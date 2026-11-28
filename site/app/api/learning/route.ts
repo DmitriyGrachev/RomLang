@@ -20,7 +20,7 @@ export async function POST(request:Request){
  const body=JSON.parse(raw);if(!Array.isArray(body.events)||body.events.length<1||body.events.length>100)throw new Error('Ожидается список событий');
  const accountScope=await learningAccountScope(user.userId);
  // Legacy clients may keep their older event protocol; all new clients and new event families bind writes to their verified account.
- if(body.expectedAccountScope!==undefined||body.events.some((e:LearningEvent)=>e?.type==='study'||e?.type==='exam'))assertLearningAccountScope(body.expectedAccountScope,accountScope);
+ if(body.expectedAccountScope!==undefined||body.events.some((e:LearningEvent)=>e?.type==='study'||e?.type==='exam'||e?.type==='endingReview'))assertLearningAccountScope(body.expectedAccountScope,accountScope);
  const existing=await read(user.userId);const seen=new Set(existing.map(e=>e.id));const accumulator=createAccumulator(catalog,existing);let state=accumulator.snapshot;const fresh:LearningEvent[]=[];
  for(const rawEvent of body.events){if(seen.has(rawEvent?.id))continue;const e=validateEvent(rawEvent,catalog,state);fresh.push(e);seen.add(e.id);accumulator.append(e);state=accumulator.snapshot}
  if(fresh.length){const db=getDb();const now=new Date().toISOString();for(let i=0;i<fresh.length;i+=50){await db.batch(fresh.slice(i,i+50).map((e,j)=>db.insert(learningEvents).values({userId:user.userId,id:e.id,type:e.type,payload:JSON.stringify(e.payload),at:e.at,createdAt:`${now}:${String(i+j).padStart(6,'0')}`}).onConflictDoNothing()) as [any,...any[]])}}

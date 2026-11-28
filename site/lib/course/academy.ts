@@ -2,10 +2,15 @@ import a1 from '../../content/academy/A1.json' with {type:'json'};
 import a2 from '../../content/academy/A2.json' with {type:'json'};
 import b1 from '../../content/academy/B1.json' with {type:'json'};
 import b2 from '../../content/academy/B2.json' with {type:'json'};
-import type {AcademyUnit} from './academy-types.ts';
+import university from '../../content/academic-workshops.json' with {type:'json'};
+import survey from '../../content/academy/survey-workshop.json' with {type:'json'};
+import type {AcademyUnit,WorkshopTask} from './academy-types.ts';
 import type {WordEntry,WordRecallItem} from './types.ts';
 
 export const academyUnits=([...a1,...a2,...b1,...b2] as unknown as AcademyUnit[]).map(u=>({...u,readings:u.readings.map(r=>({...r,questions:r.questions.map(q=>({...q,skill:'reading' as const,text:r.text}))}))}));
+export const surveyWorkshop = survey as unknown as WorkshopTask;
+export const universityWorkshops = university as unknown as (WorkshopTask & {level:AcademyUnit['level'];unitId:string})[];
+export const academyWritingTasks = [...academyUnits.map(u => ({...u.writing,level:u.level,unitId:u.id})),{...surveyWorkshop,level:'B2' as const,unitId:'ACA.B2.13'}, ...universityWorkshops];
 export const academyMap=new Map(academyUnits.map(u=>[u.id,u]));
 export const academyExercises=academyUnits.flatMap(u=>[...u.readings.flatMap(r=>r.questions),...u.exercises,...u.checkpoint]);
 export const academyWords:WordEntry[]=academyUnits.flatMap(u=>u.words.map((w,i)=>({id:u.id+'.w'+(i+1),word:w.ro,ru:w.ru,en:'',stress:'',pos:'слово / выражение',forms:w.forms,examples:[w.example],productive:w.example.ro,lessonId:u.id,moduleId:u.level+'.ACA.'+u.id.split('.').at(-1)})));

@@ -1,3 +1,7 @@
+import {coverageLink} from './coverage-material.ts';
+import {writingAssignment} from './deep-writing.ts';
+import {omitsRomanianMarks} from './engine.ts';
+import {currentPracticeRevision} from './practice-progress.ts';
 import type {DeepChapter,DeepExercise,StudyEvidence,StudyEvaluation} from './deep-types.ts';
 export const DEEP_VERSION='3.0.0';
 export const studyIssueCategories={spelling:'Написание',form:'Форма слова',syntax:'Построение фразы',vocabulary:'Выбор слова',cohesion:'Связность',register:'Регистр и тон'};
@@ -5,15 +9,14 @@ const DAY=86_400_000;
 export function normalizeDeep(value:string){return value.normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş','ș').replaceAll('ţ','ț').replace(/[’‘]/g,"'").replace(/[‐‑]/g,'-').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim()}
 export function gradeDeepAnswer(answer:string,item:Pick<DeepExercise,'answers'|'kind'|'caseSensitive'|'punctuationSensitive'>):{status:'correct'|'spelling'|'incorrect'|'pending';canonical:string}{
  if(item.kind==='explain')return {status:'pending',canonical:''};
- const normalize=(s:string)=>{let n=s.normalize('NFC').replaceAll('ş','ș').replaceAll('ţ','ț').replaceAll('Ş','Ș').replaceAll('Ţ','Ț').replace(/[’‘]/g,"'").replace(/[‐‑]/g,'-').replace(/\s+/g,' ').trim();if(!item.caseSensitive)n=n.toLocaleLowerCase('ro');if(!item.punctuationSensitive)n=n.replace(/[.!?]+$/,'').trim();return n};
+ const normalize=(s:string)=>{let n=s.normalize('NFC').replaceAll('ş','ș').replaceAll('ţ','ț').replaceAll('Ş','Ș').replaceAll('Ţ','Ț').replace(/[’‘]/g,"'").replace(/[‐‑]/g,'-').replace(/\s+/g,' ').trim();if(!item.caseSensitive&&item.kind!=='choice')n=n.toLocaleLowerCase('ro');if(!item.punctuationSensitive&&item.kind!=='choice')n=n.replace(/[.!?]+$/,'').trim();return n};
  const value=normalize(answer);const canonical=item.answers.find(a=>normalize(a)===value);
  if(value&&canonical)return {status:'correct',canonical};
- const fold=(s:string)=>normalize(s).normalize('NFD').replace(/\p{M}/gu,'');
- const missing=item.answers.find(a=>fold(a)===fold(answer));
+ const missing=item.kind==='choice'?undefined:item.answers.find(a=>omitsRomanianMarks(value,normalize(a)));
  return {status:value&&missing?'spelling':'incorrect',canonical:missing??item.answers[0]??''};
 }
 function readText(value:unknown,max:number,required=false){if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw new Error('Проверьте текст ответа');return value}
-export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,DeepChapter>,history:StudyEvidence[],_at:string):Record<string,unknown>{
+export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,DeepChapter>,history:StudyEvidence[],at:string):Record<string,unknown>{
  const chapterId=readText(p.chapterId,100,true);const chapter=chapters.get(chapterId);if(!chapter)throw new Error('Неизвестная глава');
  const chapterVersion=p.chapterVersion===undefined?DEEP_VERSION:readText(p.chapterVersion,24,true);
  if(!/^\d+\.\d+\.\d+$/.test(chapterVersion))throw new Error('Некорректная версия главы');
@@ -22,7 +25,9 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
  if(scenario!=='main'&&scenario!=='transfer')throw new Error('Неизвестная ситуация');
  const base={chapterId,chapterVersion,action:p.action,assisted:p.assisted===true,skill:'grammar'};
  const helped=(targetId:string)=>p.assisted===true||prior.some(e=>e.action==='help'&&e.targetId===targetId);
- if(p.action==='view')return base;
+ if(p.action==='view')return {...base,...(p.viewIntent==='reference'||p.viewIntent==='study'?{viewIntent:p.viewIntent}:{})};
+ // Reading is an explicit learner acknowledgement. It is never an assessment.
+ if(p.action==='read')return {...base,assisted:false,viewIntent:'study'};
  if(p.action==='draft'){
   if(p.skill!=='writing'&&p.skill!=='speaking')throw new Error('Неизвестный тип черновика');
   return {...base,answer:readText(p.answer,20000),scenario,skill:p.skill};
@@ -37,8 +42,24 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   const exercise=chapter.exercises.find(e=>e.id===p.exerciseId);if(!exercise)throw new Error('Неизвестное задание этой главы');
   const answer=readText(p.answer,4000,true);const result=gradeDeepAnswer(answer,exercise);
   const objective=chapter.objectives.find(o=>o.id===exercise.objectiveId);if(!objective)throw new Error('Нет учебной цели задания');
+  const checks=prior.filter(e=>e.chapterVersion===chapterVersion&&e.familyId===exercise.familyId&&e.action==='attempt');
+  const lastExposure=prior.filter(e=>e.chapterVersion===chapterVersion&&((e.action==='attempt'&&e.familyId===exercise.familyId)||(e.action==='help'&&e.targetId===exercise.id)));
+  // A familiar task can support a spaced recheck only after three weeks without seeing it.
+  const reassessment=exercise.mode!=='practice'&&checks.length>0&&lastExposure.every(e=>Date.parse(at)-Date.parse(e.at)>=21*DAY);
+  let practiceRevision:number|undefined;
+  if(exercise.mode==='practice'){
+   const current=currentPracticeRevision(chapter);
+   // Saved events already carry courseVersion. Older exports and offline queues
+   // predate practiceRevision and must retain the series originally answered.
+   const revision=p.practiceRevision??(p.courseVersion===undefined?current:1);
+   if(typeof revision!=='number'||!Number.isInteger(revision)||revision<(exercise.practiceRevision??1)||revision>current)
+    throw new Error('Некорректная версия тренировки');
+   if(current>1)practiceRevision=revision;
+  }
   return {...base,answer,exerciseId:exercise.id,objectiveId:objective.id,familyId:exercise.familyId,mode:exercise.mode,skill:objective.skill,
-   assisted:helped(exercise.id),novel:!prior.some(e=>e.action==='attempt'&&e.familyId===exercise.familyId),status:chapterVersion===DEEP_VERSION?result.status:'pending'};
+   ...(practiceRevision===undefined?{}:{practiceRevision}),
+   ...(p.studyIntent==='review'?{studyIntent:'review'}:{}),...(reassessment?{reassessment:true}:{}),
+   assisted:reassessment?p.assisted===true:helped(exercise.id),novel:checks.length===0,status:chapterVersion===DEEP_VERSION?result.status:'pending'};
  }
  if(p.action==='writing'||p.action==='speaking'){
   const answer=readText(p.answer,20000,true);const recordingId=p.recordingId===undefined?undefined:readText(p.recordingId,80,true);
@@ -57,7 +78,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   if(!target)throw new Error('Не найдена работа для обратной связи');
   const raw=p.evaluation as StudyEvaluation|undefined;
   if(!raw||!['self','teacher-reported'].includes(raw.source))throw new Error('Укажите источник оценки');
-  const rubric=target.action==='writing'?chapter.writing.rubric:chapter.speaking.rubric;
+  const rubric=target.action==='writing'?writingAssignment(chapter,target.scenario??'main').rubric:chapter.speaking.rubric;
   if(!raw.scores||typeof raw.scores!=='object'||Array.isArray(raw.scores))throw new Error('Нужны оценки по критериям');
   const scores:Record<string,number>={};
   for(const r of rubric){const n=raw.scores[r.key];if(!Number.isInteger(n)||n<0||n>4)throw new Error('Оценка каждого критерия — от 0 до 4');scores[r.key]=n;}
@@ -65,34 +86,158 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   const issues=(raw.issues??[]).map(issue=>{if(!issue||!Object.hasOwn(studyIssueCategories,issue.category))throw new Error('Выбери тип ошибки');return {category:issue.category,fragment:readText(issue.fragment,2000,true),correction:readText(issue.correction,2000,true),why:readText(issue.why,3000,true)}});
   return {...base,targetId,skill:target.skill,status:'submitted',evaluation:{source:raw.source,scores,comment:readText(raw.comment,6000),issues}};
  }
- if(p.action==='review'){const targetId=p.targetId===undefined?undefined:readText(p.targetId,150,true);if(targetId&&!chapter.exercises.some(e=>e.id===targetId))throw new Error('Неизвестное задание для разбора');return {...base,answer:readText(p.answer,4000,true),status:'submitted',...(targetId?{targetId}:{})}};
+ if(p.action==='review'){
+  const answer=readText(p.answer,4000,true);
+  if(p.objectiveId!==undefined){
+   const objectiveId=readText(p.objectiveId,150,true);
+   const prompt=coverageLink(objectiveId).transferPrompt;
+   if(!chapter.objectives.some(o=>o.id===objectiveId)||!prompt)throw new Error('Для этой цели нет отдельного письменного задания');
+   return {...base,objectiveId,prompt,answer,skill:'writing',scenario:'transfer',status:'submitted'};
+  }
+  const targetId=p.targetId===undefined?undefined:readText(p.targetId,150,true);
+  if(targetId&&!chapter.exercises.some(e=>e.id===targetId))throw new Error('Неизвестное задание для разбора');
+  return {...base,answer,status:'submitted',...(targetId?{targetId}:{})};
+ }
  throw new Error('Неизвестное учебное действие');
 }
-export function objectiveProgress(chapter:DeepChapter,history:StudyEvidence[]){
- const relevant=history.filter(e=>e.chapterId===chapter.id&&e.chapterVersion===DEEP_VERSION&&e.action==='attempt');
- return chapter.objectives.map(o=>{
-  const all=relevant.filter(e=>e.objectiveId===o.id);
-  const checks=all.filter(e=>!e.assisted&&e.novel&&['control','retention'].includes(e.mode??'')&&e.status!=='pending');
-  const unique=[...new Map(checks.map(e=>[e.familyId,e])).values()].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
-  const recent=unique.slice(-2);const correct=unique.filter(e=>e.status==='correct');const accuracy=recent.length?recent.filter(e=>e.status==='correct').length/recent.length:0;
-  const independent=recent.length>=2&&accuracy===1;
-  const retained=independent&&correct.some(e=>e.mode==='retention'&&correct.some(before=>before.id!==e.id&&Date.parse(e.at)-Date.parse(before.at)>=DAY));
-  return {id:o.id,label:o.label,attempts:all.length,independent,retained,accuracy};
+function orderedAttempts(history:StudyEvidence[],chapterId:string){
+ const unique=new Map(history.filter(e=>e.chapterId===chapterId&&e.chapterVersion===DEEP_VERSION&&e.action==='attempt').map(e=>[e.id,e]));
+ return [...unique.values()].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)||a.id.localeCompare(b.id));
+}
+
+function checkedEvidence(items:StudyEvidence[]){
+ const seen=new Set<string>();
+ return items.filter(e=>{
+  if(!e.familyId||!['control','retention'].includes(e.mode??''))return false;
+  const first=!seen.has(e.familyId);
+  seen.add(e.familyId);
+  return !e.assisted&&(e.status==='correct'||e.status==='incorrect'||e.status==='spelling')&&((first&&e.novel)||e.reassessment);
  });
 }
-export function nextStudyReview(chapterId:string,history:StudyEvidence[]):string|undefined{
- const items=history.filter(e=>e.chapterId===chapterId&&e.chapterVersion===DEEP_VERSION&&e.action==='attempt'&&!e.assisted&&e.status!=='pending').sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
- if(!items.length)return;
- const last=items.at(-1)!;if(last.status!=='correct')return new Date(last.at).toISOString();
- const successfulDays=new Set(items.filter(e=>e.mode==='retention'&&e.status==='correct').map(e=>e.at.slice(0,10))).size;
- return new Date(Date.parse(last.at)+[1,7,21][Math.min(successfulDays,2)]*DAY).toISOString();
+
+function goalEvidence(items:StudyEvidence[]){
+ const checked=checkedEvidence(items);
+ const baseline=checked.find(e=>e.mode==='control'&&e.status==='correct');
+ const readyAt=baseline?Date.parse(baseline.at)+DAY:undefined;
+ const eligible=checked.filter(e=>e.mode==='control'||(readyAt!==undefined&&Date.parse(e.at)>=readyAt));
+ let independent=false,retained=false,achieved=false,lastFailed:StudyEvidence|undefined;
+ let lastCorrectFamily:string|undefined;
+ const retentionDays=new Set<string>();
+ for(const e of eligible){
+  if(e.status!=='correct'){
+   independent=false;retained=false;lastFailed=e;lastCorrectFamily=undefined;retentionDays.clear();
+   continue;
+  }
+  // Previous independent demonstrations remain evidence. A failure requires a
+  // different, unseen parallel task or two distinct spaced checks to recover.
+  const parallel=lastFailed&&e.novel&&e.familyId!==lastFailed.familyId;
+  if((lastCorrectFamily&&lastCorrectFamily!==e.familyId)||(achieved&&parallel))independent=true;
+  if(independent)achieved=true;
+  lastCorrectFamily=e.familyId;
+  if(independent&&e.mode==='retention'){
+   retained=true;retentionDays.add(e.at.slice(0,10));
+  }
+ }
+ const recent=eligible.slice(-2);
+ return {independent,retained,readyAt,eligible,retentionDays,lastFailed,accuracy:recent.length?recent.filter(e=>e.status==='correct').length/recent.length:0};
 }
-export function studyReviewMode(chapterId:string,history:StudyEvidence[],now=Date.now()):'practice'|'control'|'retention'{
- const checks=history.filter(e=>e.chapterId===chapterId&&e.chapterVersion===DEEP_VERSION&&e.action==='attempt'&&!e.assisted&&e.mode==='control');
- if(!checks.length)return 'control';
- return checks.some(e=>now-Date.parse(e.at)>=DAY)?'retention':'practice';
+
+export function objectiveProgress(chapter:DeepChapter,history:StudyEvidence[]){
+ const relevant=orderedAttempts(history,chapter.id);
+ return chapter.objectives.map(o=>{
+  const all=relevant.filter(e=>e.objectiveId===o.id);
+  const {independent,retained,accuracy,eligible}=goalEvidence(all);
+  const assisted=all.some(e=>e.assisted&&e.status==='correct');
+  return {id:o.id,label:o.label,attempts:all.length,assisted,independent,retained,accuracy,evidence:eligible};
+ });
+}
+
+function objectiveReview(items:StudyEvidence[]){
+ const {eligible,retentionDays,readyAt,independent}=goalEvidence(items);
+ const last=eligible.at(-1);
+ if(!last){
+  const first=items.find(e=>e.mode==='practice'&&!e.assisted&&e.status!=='pending');
+  return first?{at:Date.parse(first.at)+(first.status==='correct'?DAY:0),mode:'control' as const}:undefined;
+ }
+ if(last.status!=='correct'){
+  const mode=last.mode==='retention'?'retention' as const:'control' as const;
+  return {at:Date.parse(last.at),mode};
+ }
+ const interval=[1,7,21][Math.min(retentionDays.size,2)];
+ const mode=readyAt!==undefined?'retention' as const:'control' as const;
+ return {at:Date.parse(last.at)+(independent?interval:1)*DAY,mode};
+}
+
+export function familiarCheckAt(item:DeepExercise,history:StudyEvidence[]):number|undefined{
+ const attempted=history.some(e=>e.chapterVersion===DEEP_VERSION&&e.action==='attempt'&&e.familyId===item.familyId);
+ if(!attempted)return;
+ const exposures=history.filter(e=>e.chapterVersion===DEEP_VERSION&&
+  (e.action==='attempt'&&e.familyId===item.familyId||e.action==='help'&&e.targetId===item.id));
+ return Math.max(...exposures.map(e=>Date.parse(e.at)))+21*DAY;
+}
+
+function firstReview(chapterId:string,history:StudyEvidence[],chapter?:DeepChapter){
+ const byGoal=new Map<string,StudyEvidence[]>();
+ for(const e of orderedAttempts(history,chapterId)){
+  if(!e.objectiveId)continue;
+  const goal=byGoal.get(e.objectiveId)??[];goal.push(e);byGoal.set(e.objectiveId,goal);
+ }
+ const scheduled=[...byGoal].flatMap(([id,items])=>{
+  const review=objectiveReview(items);
+  if(!review)return [];
+  if(!chapter)return [review];
+  const checks=chapter.exercises.filter(e=>e.objectiveId===id&&e.mode===review.mode);
+  if(!checks.length)return [];
+  const times=checks.map(e=>familiarCheckAt(e,history));
+  if(times.every(t=>t!==undefined)){
+   review.at=Math.max(review.at,Math.min(...times));
+   if(review.mode==='control'){
+    const {readyAt}=goalEvidence(items);
+    const freshDelayed=chapter.exercises.some(e=>e.objectiveId===id&&e.mode==='retention'&&familiarCheckAt(e,history)===undefined);
+    if(readyAt!==undefined&&freshDelayed&&readyAt<review.at)return [{at:readyAt,mode:'retention' as const}];
+   }
+  }
+  return [review];
+ });
+ return scheduled.sort((a,b)=>a.at-b.at)[0];
+}
+
+export function nextStudyReview(chapterId:string,history:StudyEvidence[],chapter?:DeepChapter):string|undefined{
+ const first=firstReview(chapterId,history,chapter);
+ return first?new Date(first.at).toISOString():undefined;
+}
+
+export function studyReviewMode(chapterId:string,history:StudyEvidence[],now=Date.now(),chapter?:DeepChapter):'practice'|'control'|'retention'{
+ const review=firstReview(chapterId,history,chapter);
+ return review?.mode==='retention'&&review.at>now?'practice':review?.mode??'control';
 }
 export function retentionReadyAt(chapterId:string,objectiveId:string,history:StudyEvidence[]):number|undefined{
- const dates=history.filter(e=>e.chapterId===chapterId&&e.chapterVersion===DEEP_VERSION&&e.action==='attempt'&&e.objectiveId===objectiveId&&!e.assisted&&e.mode==='control').map(e=>Date.parse(e.at));
- return dates.length?Math.min(...dates)+DAY:undefined;
+ return goalEvidence(orderedAttempts(history,chapterId).filter(e=>e.objectiveId===objectiveId)).readyAt;
+}
+
+export function retentionSeries(chapter:DeepChapter,history:StudyEvidence[],now=Date.now()){
+ const relevant=orderedAttempts(history,chapter.id);
+ const seen=new Set(relevant.map(e=>e.familyId));
+ const result:DeepExercise[]=[];
+ for(const objective of chapter.objectives){
+  const candidates=chapter.exercises.filter(e=>e.objectiveId===objective.id&&e.mode==='retention');
+  const ordinary=candidates.filter(e=>!e.recovery);
+  const latest=relevant.filter(e=>e.objectiveId===objective.id&&e.mode==='retention'&&(e.novel||e.reassessment)).at(-1);
+  const needsParallel=latest&&(latest.status!=='correct'||latest.assisted);
+  const fresh=candidates.filter(e=>!seen.has(e.familyId));
+  if(fresh.length)result.push((needsParallel&&fresh.find(e=>e.recovery))||fresh[0]);
+  else {
+   // Once this objective's whole pool has been seen, rotate across distinct
+   // families. Reading feedback or reopening the task restarts its cooldown.
+   const rest=chapter.exercises.filter(e=>e.objectiveId===objective.id&&['retention','control'].includes(e.mode));
+   const ordered=rest.filter(e=>seen.has(e.familyId)).map(e=>({item:e,available:familiarCheckAt(e,history)!}))
+    .sort((a,b)=>a.available-b.available);
+   const delayed=ordered.find(e=>e.item.mode==='retention');
+   const control=ordered.find(e=>e.item.mode==='control');
+   if(control&&delayed&&control.available<=now&&delayed.available<=now)result.push(control.item);
+   if(delayed)result.push(delayed.item);
+   else if(ordinary.length)result.push(ordinary[0]);
+  }
+ }
+ return result;
 }

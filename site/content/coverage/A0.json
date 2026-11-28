@@ -1,0 +1,274 @@
+{
+  "G.A0.01.o1": {
+    "section": "formation",
+    "example": "Ana are o carte.",
+    "genre": "Учебная записка",
+    "source": {
+      "title": "DOOM³ · §1.2, пробел между словами",
+      "url": "https://doom.lingv.ro/studiu_introductiv/semne_grafice",
+      "note": "Раздел описывает пробел и границы отдельных слов и устойчивых групп."
+    },
+    "transferPrompt": "В черновике объявления склеились слова: Danareunpix. Восстановите пробелы и точку. Подчеркните слово, обозначающее предмет."
+  },
+  "G.A0.01.o2": {
+    "section": "meaning",
+    "example": "Ana citește.",
+    "genre": "Подпись к фотографии",
+    "source": {
+      "title": "UBB · A1 §2.4 · типы высказывания, с. 25",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=25",
+      "note": "Раздел сопоставляет утвердительные, отрицательные и вопросительные предложения."
+    },
+    "transferPrompt": "На фотографии Мария читает. Напишите два румынских слова под фото. Обведите имя, подчеркните действие."
+  },
+  "G.A0.01.o3": {
+    "section": "contrasts",
+    "example": "Ana este aici?",
+    "genre": "Короткий вопрос организатору",
+    "source": {
+      "title": "UBB · A1 §2.4 · типы высказывания, с. 25",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=25",
+      "note": "Раздел сопоставляет утвердительные, отрицательные и вопросительные предложения."
+    },
+    "transferPrompt": "В расписании сказано Dan este aici. Спросите, здесь ли Дан, затем напишите короткий ответ от его коллеги, если Дана ещё нет."
+  },
+  "G.A0.02.o1": {
+    "section": "formation",
+    "example": "țară",
+    "genre": "Этикетка на учебной карте",
+    "source": {
+      "title": "DOOM³ · §1.1.1, румынский алфавит",
+      "url": "https://doom.lingv.ro/studiu_introductiv/semne_grafice",
+      "note": "Таблица 1 сопоставляет прописные и строчные буквы с их названиями."
+    },
+    "transferPrompt": "Для атласа подпишите «страна» по-румынски. Отметьте, какой знак нужно поставить у первой буквы и чем последняя отличается от a."
+  },
+  "G.A0.02.o2": {
+    "section": "usage",
+    "example": "mulțumesc",
+    "genre": "Благодарность в чате",
+    "source": {
+      "title": "DOOM³ · §1.1.1, румынский алфавит",
+      "url": "https://doom.lingv.ro/studiu_introductiv/semne_grafice",
+      "note": "Таблица 1 сопоставляет прописные и строчные буквы с их названиями."
+    },
+    "transferPrompt": "После того как сосед помог найти ключ, напишите одно слово благодарности по памяти. Сверьте особую букву со словарём."
+  },
+  "G.A0.02.o3": {
+    "section": "interference",
+    "example": "Ștefan",
+    "genre": "Строка регистрации",
+    "source": {
+      "title": "DOOM³ · §1.1.1, румынский алфавит",
+      "url": "https://doom.lingv.ro/studiu_introductiv/semne_grafice",
+      "note": "Таблица 1 сопоставляет прописные и строчные буквы с их названиями."
+    },
+    "transferPrompt": "Администратор продиктовал начальную букву Ș и оставшиеся буквы t, e, f, a, n. Запишите имя одним словом в поле регистрации."
+  },
+  "G.A0.03.o1": {
+    "section": "contrasts",
+    "example": "măr",
+    "genre": "Список покупок",
+    "source": {
+      "title": "DOOM³ · §2.2, гласные и полугласные",
+      "url": "https://doom.lingv.ro/studiu_introductiv/reguli_scriere_pronuntare",
+      "note": "Здесь разбираются написание гласных и сочетания, в которых буква может передавать полугласный."
+    },
+    "transfer": true
+  },
+  "G.A0.03.o2": {
+    "section": "formation",
+    "example": "în",
+    "genre": "Подписи к карточкам со словами",
+    "source": {
+      "title": "DOOM³ · §1.1, звуковые значения букв",
+      "url": "https://doom.lingv.ro/studiu_introductiv/semne_grafice",
+      "note": "В таблице значений буквы перечислены варианты чтения в конкретных позициях."
+    },
+    "transferPrompt": "Для двух карточек напишите по одному знакомому слову: одно со звуком ă, второе со звуком, который обозначается î. Подчеркните нужную букву."
+  },
+  "G.A0.03.o3": {
+    "section": "interference",
+    "example": "merge",
+    "genre": "Помета для чтения",
+    "source": {
+      "title": "DOOM³ · §2.2, гласные и полугласные",
+      "url": "https://doom.lingv.ro/studiu_introductiv/reguli_scriere_pronuntare",
+      "note": "Здесь разбираются написание гласных и сочетания, в которых буква может передавать полугласный."
+    },
+    "transferPrompt": "Запишите merge по памяти и разделите его на слоги. Под каждой гласной отметьте, меняется ли её буква в безударном слоге."
+  },
+  "G.A0.04.o1": {
+    "section": "formation",
+    "example": "joc",
+    "genre": "Подпись к игре",
+    "source": {
+      "title": "DOOM³ · §1.1, звуковые значения букв",
+      "url": "https://doom.lingv.ro/studiu_introductiv/semne_grafice",
+      "note": "В таблице значений буквы перечислены варианты чтения в конкретных позициях."
+    },
+    "transferPrompt": "Напишите по памяти румынское слово «игра» и слово «страна». Подчеркните в каждом согласную, которая помогла их различить."
+  },
+  "G.A0.04.o2": {
+    "section": "contrasts",
+    "example": "hotel",
+    "genre": "Словарная карточка",
+    "source": {
+      "title": "DOOM³ · §2.1, согласные и сочетания букв",
+      "url": "https://doom.lingv.ro/studiu_introductiv/reguli_scriere_pronuntare",
+      "note": "Ориентир для проверки написания и чтения согласных в румынской речи."
+    },
+    "transferPrompt": "На карточках hotel и cheie обведите h. Кратко объясните по-русски, в каком слове она сама звучит, а в каком помогает прочитать сочетание."
+  },
+  "G.A0.04.o3": {
+    "section": "usage",
+    "example": "sud",
+    "genre": "Указатель направления",
+    "source": {
+      "title": "DOOM³ · §2.1, согласные и сочетания букв",
+      "url": "https://doom.lingv.ro/studiu_introductiv/reguli_scriere_pronuntare",
+      "note": "Ориентир для проверки написания и чтения согласных в румынской речи."
+    },
+    "transferPrompt": "На карте исчезла последняя буква в слове su_. Восстановите румынское название юга целиком и проверьте последнюю согласную."
+  },
+  "G.A0.05.o1": {
+    "section": "formation",
+    "example": "cer",
+    "genre": "Карточка для чтения",
+    "source": {
+      "title": "DOOM³ · §2.1, согласные и сочетания букв",
+      "url": "https://doom.lingv.ro/studiu_introductiv/reguli_scriere_pronuntare",
+      "note": "Ориентир для проверки написания и чтения согласных в румынской речи."
+    },
+    "transferPrompt": "Для ученика подпишите небо и жирафа словами cer и girafă. Выделите первые две буквы и покажите, почему их нельзя читать как к и г перед а."
+  },
+  "G.A0.05.o2": {
+    "section": "contrasts",
+    "example": "cheie",
+    "genre": "Бирка на ключе",
+    "source": {
+      "title": "DOOM³ · §2.1, согласные и сочетания букв",
+      "url": "https://doom.lingv.ro/studiu_introductiv/reguli_scriere_pronuntare",
+      "note": "Ориентир для проверки написания и чтения согласных в румынской речи."
+    },
+    "transfer": true
+  },
+  "G.A0.05.o3": {
+    "section": "usage",
+    "example": "ghid",
+    "genre": "Подпись на обложке",
+    "source": {
+      "title": "DOOM³ · §2.1, согласные и сочетания букв",
+      "url": "https://doom.lingv.ro/studiu_introductiv/reguli_scriere_pronuntare",
+      "note": "Ориентир для проверки написания и чтения согласных в румынской речи."
+    },
+    "transferPrompt": "В коробке лежат гитара и путеводитель. Подпишите оба предмета по-румынски, проверьте ch в одном слове и gh в другом."
+  },
+  "G.A0.06.o1": {
+    "section": "contrasts",
+    "example": "doi pomi",
+    "genre": "Подпись к рисунку",
+    "source": {
+      "title": "DOOM³ · §1.1, таблица значений i",
+      "url": "https://doom.lingv.ro/studiu_introductiv/semne_grafice",
+      "note": "В строке для i сопоставлены гласный, полугласный и конечное неслоговое i, включая pomi."
+    },
+    "transferPrompt": "Напишите под двумя рисунками «два дерева» и «одно такси». Отметьте, где конечное i образует отдельный слог."
+  },
+  "G.A0.06.o2": {
+    "section": "formation",
+    "example": "un copil",
+    "genre": "Подписи к семейным фотографиям",
+    "source": {
+      "title": "UBB · A1 §2.1.1 · существительное, с. 16",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=16",
+      "note": "Таблица различает род и число, показывает формы единственного и множественного числа."
+    },
+    "transferPrompt": "На первом фото один ребёнок, на втором двое. Подпишите обе фотографии, запишите существительное и число."
+  },
+  "G.A0.06.o3": {
+    "section": "interference",
+    "example": "doi copii",
+    "genre": "Опись школьной группы",
+    "source": {
+      "title": "DOOM³ · §1.1, таблица значений i",
+      "url": "https://doom.lingv.ro/studiu_introductiv/semne_grafice",
+      "note": "В строке для i сопоставлены гласный, полугласный и конечное неслоговое i, включая pomi."
+    },
+    "transferPrompt": "В тетради остались строки doi pom_ и doi copi_. Допишите столько i, сколько нужно в каждой строке, и объясните различие."
+  },
+  "G.A0.07.o1": {
+    "section": "formation",
+    "example": "ca-FEA",
+    "genre": "Произносительная карточка",
+    "source": {
+      "title": "DOOM³ · §2.4, словесное ударение",
+      "url": "https://doom.lingv.ro/studiu_introductiv/reguli_scriere_pronuntare",
+      "note": "В разделе объясняется место ударения в слове. Выделение слога заглавными — учебная запись курса."
+    },
+    "transferPrompt": "В кофейне вы услышали cafea. Разделите название напитка на слоги и заглавными обозначьте только ударный слог.",
+    "vocabulary": [
+      "cafea",
+      "casă"
+    ]
+  },
+  "G.A0.07.o2": {
+    "section": "contrasts",
+    "example": "Ro-mâ-NI-a",
+    "genre": "Подпись к карте",
+    "source": {
+      "title": "DOOM³ · §5.1, членение слова",
+      "url": "https://doom.lingv.ro/studiu_introductiv/despartire_capat_rand",
+      "note": "Звуковое членение помогает выделять слоги. Правила переноса в конце строки имеют отдельные ограничения."
+    },
+    "transferPrompt": "Подпишите страну România и разделите название на слоги. Рядом запишите отдельно число букв и число слогов.",
+    "vocabulary": [
+      "România",
+      "București"
+    ]
+  },
+  "G.A0.07.o3": {
+    "section": "usage",
+    "example": "BU-nă",
+    "genre": "Открытка с приветствием",
+    "source": {
+      "title": "DOOM³ · §1.2, пробел между словами",
+      "url": "https://doom.lingv.ro/studiu_introductiv/semne_grafice",
+      "note": "Раздел описывает пробел и границы отдельных слов и устойчивых групп."
+    },
+    "transferPrompt": "На открытке черновик BUNĂZIUA. Запишите румынское дневное приветствие в обычной орфографии, с пробелом между словами."
+  },
+  "G.A0.08.o1": {
+    "section": "formation",
+    "example": "un copil",
+    "genre": "Словарная карточка",
+    "source": {
+      "title": "DOOM³ · Ajutor pentru căutare",
+      "url": "https://doom.lingv.ro/ajutor",
+      "note": "Руководство поиска словарной статьи. На карточке курса ученик выбирает нужную форму из этой статьи."
+    },
+    "transferPrompt": "В карточке указаны un copil и doi copii. Для подписи к одному ребёнку перенесите только форму единственного числа с un."
+  },
+  "G.A0.08.o2": {
+    "section": "limits",
+    "example": "Mulțumesc!",
+    "genre": "Карточка самопроверки",
+    "source": {
+      "title": "Karpicke, Roediger · Science 319, c. 966–968",
+      "url": "https://doi.org/10.1126/science.1152408",
+      "note": "В эксперименте с иностранной лексикой сопоставлены повторное чтение и извлечение из памяти. Упражнение курса применяет это различие."
+    },
+    "transferPrompt": "Посмотрите, как пишется «спасибо», закройте карточку и напишите слово. Подпишите попытку «по памяти» или «с подсказкой» в зависимости от того, открывали ли образец."
+  },
+  "G.A0.08.o3": {
+    "section": "interference",
+    "example": "în România",
+    "genre": "Запись об исправлении",
+    "source": {
+      "title": "UBB · A1 · уточнение и исправление, с. 13",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=13",
+      "note": "Примеры показывают, как запросить повтор, объяснение или написание слова."
+    },
+    "transferPrompt": "Друг записал in Romania. Исправьте обе буквы и запишите, что именно будете сверять, когда будете писать название страны в новой фразе."
+  }
+}

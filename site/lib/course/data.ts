@@ -9,9 +9,10 @@ import lifeA2 from '../../content/life-A2.json' with {type:'json'};
 import lifeB1 from '../../content/life-B1.json' with {type:'json'};
 import lifeB2 from '../../content/life-B2.json' with {type:'json'};
 import theoryB2 from '../../content/theory-B2.json' with {type:'json'};
+import {writingCriteriaSchema} from './writing.ts';
 import {bankOwners} from './life.ts';
 import {depthContent} from './depth.ts';
-import {academyUnits,academyExercises,academyWords,academyRecall} from './academy.ts';
+import {academyUnits,academyWritingTasks,academyExercises,academyWords,academyRecall} from './academy.ts';
 import {deepChapterMap} from './deep.ts';
 import {examPaperRegistry,examProfile,examProfileRegistry} from './exams.ts';
 import type {LevelContent,Module,Lesson,ExerciseItem,PracticeTopic,WordRecallItem,LifeContent,TheorySupplement,LessonAudit,ExamB2} from './types.ts';
@@ -60,7 +61,7 @@ export const exerciseMap=new Map<string,ExerciseItem>([
 ]);
 export const moduleFor=(id:string)=>modules.find(m=>m.lessons.some(l=>l.id===id)||m.checkpoint_id===id);
 export const moduleForExercise=(id:string)=>moduleFor(exerciseOwner.get(id)??'');
-export const catalog={examPapers:examPaperRegistry,examProfile,examProfiles:examProfileRegistry,studyChapters:deepChapterMap,checkpointIds:new Set(academyUnits.flatMap(u=>u.checkpoint.map(e=>e.id))),exercises:exerciseMap,lessonIds:new Set([...lessons,...checkpoints,...academyUnits].map(x=>x.id)),wordIds:new Set(dictionary.map(x=>x.id)),wordRecall:wordRecallMap,missions:new Map(missions.map(x=>[x.id,x])),productionCriteria:new Map([...lessons,...checkpoints].map(x=>[x.id,x.production.checklist.length])),lessonExercises:new Map([...lessons,...checkpoints].map(x=>[x.id,x.exercises.map(e=>e.id)])),writingTasks:new Map([...academyUnits.map(u=>u.writing),...examB2.writing].map(t=>[t.id,t.rubric.length]))};
+export const catalog={examPapers:examPaperRegistry,examProfile,examProfiles:examProfileRegistry,studyChapters:deepChapterMap,checkpointIds:new Set(academyUnits.flatMap(u=>u.checkpoint.map(e=>e.id))),exercises:exerciseMap,lessonIds:new Set([...lessons,...checkpoints,...academyUnits].map(x=>x.id)),wordIds:new Set(dictionary.map(x=>x.id)),wordRecall:wordRecallMap,missions:new Map(missions.map(x=>[x.id,x])),productionCriteria:new Map([...lessons,...checkpoints].map(x=>[x.id,x.production.checklist.length])),lessonExercises:new Map([...lessons,...checkpoints].map(x=>[x.id,x.exercises.map(e=>e.id)])),writingTasks:new Map([...academyWritingTasks,...examB2.writing].map(t=>[t.id,writingCriteriaSchema(t)]))};
 export function getLesson(id:string){return lessonMap.get(id)}
 export function getExercise(id:string){return exerciseMap.get(id)}
 export function asLesson(id:string):Lesson|undefined{

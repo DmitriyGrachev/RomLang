@@ -6,7 +6,7 @@ import {reviewableExercises} from '../lib/course/clinic.ts';
 import {reviewSources,roundResults} from '../lib/course/round.ts';
 import {startBankRound,restoreBankRound} from '../lib/course/life.ts';
 test('all life/exam items are graded with real owners but excluded from core completion',()=>{
- assert.equal(lifeUnits.length,16);assert.equal(lifeExerciseMap.size,256);assert.equal(examExerciseMap.size,40);assert.equal(practiceTopics.length,4);assert.equal(theoryExtensions.size,46);assert.equal(coverageAudit.length,96);
+ assert.equal(lifeUnits.length,17);assert.equal(lifeExerciseMap.size,272);assert.equal(examExerciseMap.size,40);assert.equal(practiceTopics.length,4);assert.equal(theoryExtensions.size,46);assert.equal(coverageAudit.length,96);
  const core=new Set([...catalog.lessonExercises.values()].flat());
  for(const [id,item] of [...lifeExerciseMap,...examExerciseMap]){
   assert.equal(exerciseMap.get(id),item);assert.equal(catalog.exercises.get(id),item);assert.equal(practiceExerciseMap.get(id),item);assert.ok(lessonMap.has(exerciseOwner.get(id)!));assert.equal(core.has(id),false);

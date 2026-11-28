@@ -1,0 +1,40 @@
+{
+  "project": "RomLang",
+  "published_version": 17,
+  "source_branch": "main-28.11.2026",
+  "repository_commit": "b15fad984b8ea3c46f31db6d813358272e4ec237",
+  "published_source_commit": "7cc094a34187de67a8934113b6f287e6861c40b8",
+  "published_source_tree": "52bee7e1467706d2a1b8f55ce95974af1d77c454",
+  "original_tracked_file_count": 627,
+  "original_site_file_count": 501,
+  "modified_original_files": [
+    "README.md",
+    "site/package.json"
+  ],
+  "added_local_launch_files": [
+    "README_REPOSITORY.md",
+    "SETUP_LOCAL.cmd",
+    "START_LOCAL.cmd",
+    "site/wrangler.local.json",
+    "site/scripts/run-local.mjs",
+    "site/local/worker.mjs",
+    "site/local/worker.test.mjs"
+  ],
+  "checks": [
+    "production build completed",
+    "local D1 migrations applied and repeat invocation was a no-op",
+    "6 local adapter tests passed",
+    "local Worker dry run completed without publication",
+    "browser: first A0 exercise accepted correct answer",
+    "browser: theory completion saved and remained after page reload"
+  ],
+  "platform_validation": "Linux with Node.js 24.22.3; Windows .cmd launchers reviewed but not executed",
+  "excluded": [
+    ".git history",
+    "installed node_modules",
+    "generated build output",
+    "private environment files",
+    "user progress",
+    "test runtime and caches"
+  ]
+}

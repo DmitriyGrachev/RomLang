@@ -1,11 +1,33 @@
+import {spacePracticeAnswers} from './exercise-order.ts';
 import a0 from '../../content/deep/A0.json' with {type:'json'};
 import a1 from '../../content/deep/A1.json' with {type:'json'};
 import a2 from '../../content/deep/A2.json' with {type:'json'};
 import b1 from '../../content/deep/B1.json' with {type:'json'};
 import b2 from '../../content/deep/B2.json' with {type:'json'};
-import type {DeepChapter,StudyLevel} from './deep-types.ts';
+import reserveMaterial from '../../content/deep/recovery.json' with {type:'json'};
+import type {DeepChapter,DeepExercise,StudyLevel} from './deep-types.ts';
 export const studyLevels:StudyLevel[]=['A0','A1','A2','B1','B2'];
-export const deepChapters=[...a0,...a1,...a2,...b1,...b2] as unknown as DeepChapter[];
+const reserveByChapter:Record<string,string[]>=reserveMaterial;
+function addRecoveryChecks(chapter:DeepChapter):DeepChapter{
+ const reserve=chapter.objectives.map((objective):DeepExercise=>{
+  const number=Number(objective.id.split('.o').at(-1));
+  const template=reserveByChapter[chapter.id]?.[number-1];
+  const match=template?.match(/\[([^\]]+)\]/u);
+  if(!match)throw new Error('Нет задания для повторной проверки '+objective.id);
+  const answers=match[1].split('|');
+  const id=objective.id+'.recovery';
+  return {id,objectiveId:objective.id,familyId:id,mode:'retention',kind:'gap',recovery:true,
+   prompt:template.replace(match[0],'___'),answers,hint:objective.label,
+   explanation:template.replace(match[0],answers[0]),punctuationSensitive:answers.every(answer=>answer.endsWith('?'))};
+ });
+ return {...chapter,exercises:[...chapter.exercises,...reserve]};
+}
+export const deepChapters=([...a0,...a1,...a2,...b1,...b2] as unknown as DeepChapter[]).map(chapter => {
+ if(chapter.level!=='B2')return chapter;
+ const practice=spacePracticeAnswers(chapter.exercises.filter(e=>e.mode==='practice'), e=>e.answers);
+ let index=0;
+ return {...chapter,exercises:chapter.exercises.map(e=>e.mode==='practice'?practice[index++]:e)};
+}).map(addRecoveryChecks);
 export const deepChapterMap=new Map(deepChapters.map(c=>[c.id,c]));
 export const deepExerciseMap=new Map(deepChapters.flatMap(c=>c.exercises.map(e=>[e.id,e] as const)));
 export const deepCounts={chapters:deepChapters.length,objectives:deepChapters.reduce((n,c)=>n+c.objectives.length,0),practice:deepChapters.reduce((n,c)=>n+c.exercises.filter(e=>e.mode==='practice').length,0),control:deepChapters.reduce((n,c)=>n+c.exercises.filter(e=>e.mode==='control').length,0),retention:deepChapters.reduce((n,c)=>n+c.exercises.filter(e=>e.mode==='retention').length,0),audioScripts:deepChapters.length*2};

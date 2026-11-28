@@ -508,7 +508,7 @@
     "writing": {
       "id": "ACA.B1.01.write",
       "title": "Письменный перенос: истории и воспоминания",
-      "prompt": "Напишите знакомому историю о неожиданном затруднении: прежняя привычка, фон, два события, решение и полезный вывод. Все детали придумайте.",
+      "prompt": "Povestește unui prieten o întâmplare în care ai avut o dificultate neașteptată. Descrie un obicei mai vechi și împrejurările, apoi prezintă două evenimente, soluția și ce ai învățat. Inventează detaliile.",
       "targetWords": [
         130,
         180
@@ -549,7 +549,9 @@
         "Отметьте связки când, între timp, până la urmă и проверьте хронологию.",
         "Уберите подробность, которая не помогает адресату понять вывод."
       ],
-      "transferPrompt": "Расскажите коллеге о забытом пропуске: действие происходит вечером, а помощь приходит от незнакомого человека; сохраните ясную хронологию."
+      "transferPrompt": "Povestește unui coleg cum ți-ai uitat permisul de acces într-o seară și cum te-a ajutat un necunoscut. Menține clară ordinea evenimentelor.",
+      "promptRu": "Напишите знакомому историю о неожиданном затруднении: прежняя привычка, фон, два события, решение и полезный вывод. Все детали придумайте.",
+      "transferPromptRu": "Расскажите коллеге о забытом пропуске: действие происходит вечером, а помощь приходит от незнакомого человека; сохраните ясную хронологию."
     },
     "checkpoint": [
       {
@@ -1135,7 +1137,7 @@
     "writing": {
       "id": "ACA.B1.02.write",
       "title": "Письменный перенос: изменения и решения в жизни",
-      "prompt": "Объясните знакомому вымышленную перемену в жизни: прежняя ситуация, мотив, ожидание, фактический результат и конкретный пример.",
+      "prompt": "Explică unui prieten o schimbare din viața ta. Descrie situația de la început, motivul deciziei și ce așteptai. Compară așteptarea cu rezultatul printr-un exemplu concret. Poți inventa situația.",
       "targetWords": [
         130,
         180
@@ -1176,7 +1178,9 @@
         "Сопоставьте ожидание с результатом при помощи însă или în realitate.",
         "Замените одну общую оценку конкретным примером."
       ],
-      "transferPrompt": "Объясните решение остаться в прежнем городе после сравнения двух предложений учёбы; измените мотивы и итог."
+      "transferPrompt": "Explică de ce ai ales să rămâi în același oraș după ce ai comparat două oferte de studiu. Prezintă noile motive și rezultatul.",
+      "promptRu": "Объясните знакомому вымышленную перемену в жизни: прежняя ситуация, мотив, ожидание, фактический результат и конкретный пример.",
+      "transferPromptRu": "Объясните решение остаться в прежнем городе после сравнения двух предложений учёбы; измените мотивы и итог."
     },
     "checkpoint": [
       {
@@ -1758,7 +1762,7 @@
     "writing": {
       "id": "ACA.B1.03.write",
       "title": "Письменный перенос: отношения и недоразумения",
-      "prompt": "Напишите вежливый ответ на недоразумение: объясните свою версию, признайте конкретную ошибку, задайте косвенный вопрос и предложите альтернативу.",
+      "prompt": "Răspunde politicos unei persoane care a înțeles altceva din mesajul tău. Explică ce ai vrut să spui, recunoaște o greșeală concretă, pune o întrebare indirectă și propune o alternativă.",
       "targetWords": [
         130,
         180
@@ -1799,7 +1803,9 @@
         "Согласуйте vă/dumneavoastră с глагольной формой.",
         "Укажите конкретный следующий шаг вместо неопределённого poate."
       ],
-      "transferPrompt": "Друг неверно понял ваш отказ от субботней встречи. Напишите личное сообщение с пояснением и двумя новыми возможностями."
+      "transferPrompt": "Un prieten a înțeles greșit refuzul tău de a vă întâlni sâmbătă. Scrie-i un mesaj personal cu o explicație și două noi posibilități de întâlnire.",
+      "promptRu": "Напишите вежливый ответ на недоразумение: объясните свою версию, признайте конкретную ошибку, задайте косвенный вопрос и предложите альтернативу.",
+      "transferPromptRu": "Друг неверно понял ваш отказ от субботней встречи. Напишите личное сообщение с пояснением и двумя новыми возможностями."
     },
     "checkpoint": [
       {
@@ -2379,7 +2385,7 @@
     "writing": {
       "id": "ACA.B1.04.write",
       "title": "Письменный перенос: соседи и совместные интересы",
-      "prompt": "Предложите соседям решение повторяющейся проблемы общей комнаты: интересы двух групп, ограничение, компромисс, ответ на возражение и срок пересмотра.",
+      "prompt": "Propune vecinilor o soluție pentru o problemă care se repetă în sala comună. Prezintă interesele celor două grupuri și o limită. Răspunde unei obiecții și stabilește când veți revedea compromisul.",
       "targetWords": [
         130,
         180
@@ -2420,7 +2426,9 @@
         "Назовите интерес обеих сторон, затем реальный компромисс.",
         "Укажите ответственного, срок и пункт, который ещё не согласован."
       ],
-      "transferPrompt": "Подготовьте соглашение о хранении велосипедов, учитывая ширину прохода и потребность пожилого соседа в доступе."
+      "transferPrompt": "Pregătește un acord pentru păstrarea bicicletelor. Ține cont de lățimea trecerii și de nevoia unui vecin în vârstă de a intra ușor în bloc.",
+      "promptRu": "Предложите соседям решение повторяющейся проблемы общей комнаты: интересы двух групп, ограничение, компромисс, ответ на возражение и срок пересмотра.",
+      "transferPromptRu": "Подготовьте соглашение о хранении велосипедов, учитывая ширину прохода и потребность пожилого соседа в доступе."
     },
     "checkpoint": [
       {
@@ -3006,7 +3014,7 @@
     "writing": {
       "id": "ACA.B1.05.write",
       "title": "Письменный перенос: жильё и расходы",
-      "prompt": "Напишите владельцу после вымышленного осмотра: сравните вариант с нынешним жильём, уточните расходы, опишите наблюдаемую неисправность и объясните скрытую потребность.",
+      "prompt": "Scrie proprietarului după vizitarea unei locuințe. Compar-o cu cea în care stai, cere lămuriri despre cheltuieli, descrie o defecțiune observată și explică o nevoie care nu era evidentă la vizită.",
       "targetWords": [
         130,
         180
@@ -3047,7 +3055,9 @@
         "Не называйте оценку расходов подтверждённой суммой.",
         "Повторите название квартиры, если местоименная ссылка неоднозначна."
       ],
-      "transferPrompt": "Порекомендуйте родственнику квартиру без балкона, если для него важнее лифт и короткий путь до учёбы; обозначьте недостающие сведения."
+      "transferPrompt": "Recomandă unei rude un apartament fără balcon. Pentru ea contează mai mult liftul și drumul scurt până la cursuri. Indică ce informații lipsesc.",
+      "promptRu": "Напишите владельцу после вымышленного осмотра: сравните вариант с нынешним жильём, уточните расходы, опишите наблюдаемую неисправность и объясните скрытую потребность.",
+      "transferPromptRu": "Порекомендуйте родственнику квартиру без балкона, если для него важнее лифт и короткий путь до учёбы; обозначьте недостающие сведения."
     },
     "checkpoint": [
       {
@@ -3626,7 +3636,7 @@
     "writing": {
       "id": "ACA.B1.06.write",
       "title": "Письменный перенос: ремонт и последовательность действий",
-      "prompt": "Составьте фактический отчёт о вымышленной неисправности: признаки, хронология, две оценки с источниками, распределённые действия и открытый вопрос.",
+      "prompt": "Redactează un raport despre o defecțiune imaginară. Descrie semnele și ordinea evenimentelor. Prezintă două explicații și spune cui aparține fiecare. Indică cine va acționa și ce întrebare rămâne deschisă.",
       "targetWords": [
         130,
         180
@@ -3667,7 +3677,9 @@
         "Обозначьте источник каждой версии через a spus că.",
         "Отделите выполненный шаг от запланированного и от предположения."
       ],
-      "transferPrompt": "Опишите ремонт двери после двух осмотров: первая регулировка не решила проблему, повторный визит ещё не состоялся."
+      "transferPrompt": "Descrie problema cu o ușă și ce s-a stabilit după verificări. Prima reglare nu a rezolvat problema. Următoarea vizită pentru reparație nu a avut încă loc.",
+      "promptRu": "Составьте фактический отчёт о вымышленной неисправности: признаки, хронология, две оценки с источниками, распределённые действия и открытый вопрос.",
+      "transferPromptRu": "Опишите ремонт двери после двух осмотров: первая регулировка не решила проблему, повторный визит ещё не состоялся."
     },
     "checkpoint": [
       {
@@ -4262,7 +4274,7 @@
     "writing": {
       "id": "ACA.B1.07.write",
       "title": "Письменный перенос: город и передвижение",
-      "prompt": "Предложите вымышленный маршрут человеку с тяжёлым багажом: сравнение, пересадка, доступность, запасной вариант и небольшое улучшение.",
+      "prompt": "Propune un traseu pentru o persoană cu bagaj greu. Compară două variante, explică schimbarea mijlocului de transport și accesul. Oferă o soluție de rezervă și o mică îmbunătățire.",
       "targetWords": [
         130,
         180
@@ -4303,7 +4315,9 @@
         "Проверьте, что указаны оба транспорта, место пересадки и направление второго этапа.",
         "Пометьте сведения, которые ещё требуют подтверждения."
       ],
-      "transferPrompt": "Предложите путь на вечернее мероприятие человеку, которому важно ожидание под навесом; самый быстрый маршрут не имеет укрытия."
+      "transferPrompt": "Propune un traseu la un eveniment de seară. Persoana dorește să aștepte sub un acoperiș, iar drumul cel mai rapid nu are stație acoperită. Explică alegerea.",
+      "promptRu": "Предложите вымышленный маршрут человеку с тяжёлым багажом: сравнение, пересадка, доступность, запасной вариант и небольшое улучшение.",
+      "transferPromptRu": "Предложите путь на вечернее мероприятие человеку, которому важно ожидание под навесом; самый быстрый маршрут не имеет укрытия."
     },
     "checkpoint": [
       {
@@ -4885,7 +4899,7 @@
     "writing": {
       "id": "ACA.B1.08.write",
       "title": "Письменный перенос: путешествие с неожиданностями",
-      "prompt": "Подтвердите знакомому новый план поездки после отмены и изменения остановки: факты, потери времени, условная альтернатива и место встречи.",
+      "prompt": "Confirmă unui prieten planul de călătorie după anularea unei curse și mutarea unei stații. Separă faptele de posibilități. Precizează timpul pierdut, alternativa condiționată și locul de întâlnire.",
       "targetWords": [
         130,
         180
@@ -4926,7 +4940,9 @@
         "Назовите, что осталось действительным, а что заменено.",
         "Сформулируйте два действия для двух исходов условия."
       ],
-      "transferPrompt": "Перепланируйте поездку группы после переноса музейной записи и раннего окончания последнего рейса; сохраните только подтверждённые сведения."
+      "transferPrompt": "Reorganizează călătoria grupului după mutarea orei de vizitare la muzeu. Ultima cursă pleacă acum mai devreme. Prezintă ca sigure doar informațiile confirmate.",
+      "promptRu": "Подтвердите знакомому новый план поездки после отмены и изменения остановки: факты, потери времени, условная альтернатива и место встречи.",
+      "transferPromptRu": "Перепланируйте поездку группы после переноса музейной записи и раннего окончания последнего рейса; сохраните только подтверждённые сведения."
     },
     "checkpoint": [
       {
@@ -5511,7 +5527,7 @@
     "writing": {
       "id": "ACA.B1.09.write",
       "title": "Письменный перенос: претензия и сервис",
-      "prompt": "По вымышленным данным напишите жалобу о неполном комплекте: факт против оценки, хронология двух обращений, ответ на уточнение, желаемый результат и следующий шаг.",
+      "prompt": "Scrie o reclamație despre un set incomplet. Inventează datele, dar distinge ce ai observat de părerea ta. Reconstituie două mesaje, răspunde cererii de lămuriri și precizează ce soluție dorești și ce vei face în continuare.",
       "targetWords": [
         130,
         180
@@ -5552,7 +5568,9 @@
         "Сохраните официальный регистр vă и să verificați.",
         "Не называйте предложенную проверку уже выполненным решением."
       ],
-      "transferPrompt": "Вместо недостающей детали опишите неверный цвет полученного товара; ответ сервиса запрашивает фото этикетки, а не серийный номер."
+      "transferPrompt": "Explică serviciului de relații cu clienții că produsul primit are altă culoare decât cea comandată. Serviciul a cerut o fotografie a etichetei. Răspunde cererii și precizează soluția dorită.",
+      "promptRu": "По вымышленным данным напишите жалобу о неполном комплекте: факт против оценки, хронология двух обращений, ответ на уточнение, желаемый результат и следующий шаг.",
+      "transferPromptRu": "Вместо недостающей детали опишите неверный цвет полученного товара; ответ сервиса запрашивает фото этикетки, а не серийный номер."
     },
     "checkpoint": [
       {
@@ -6134,7 +6152,7 @@
     "writing": {
       "id": "ACA.B1.10.write",
       "title": "Письменный перенос: покупки и финансовые решения",
-      "prompt": "Сравните два вымышленных предложения: посчитайте полный итог, объясните ограничение акции, свой приоритет и вежливый отказ от одного варианта.",
+      "prompt": "Compară două oferte imaginare. Calculează costul total, explică limita promoției și ce contează cel mai mult pentru tine. Refuză politicos una dintre oferte.",
       "targetWords": [
         130,
         180
@@ -6175,7 +6193,9 @@
         "Сохраните в пересказе numai и срок действия скидки.",
         "Ограничьте рекомендацию своими потребностями и подтверждёнными условиями."
       ],
-      "transferPrompt": "Сравните два учебных курса с разной платой за проверку работ; новый адресат ценит гибкое расписание больше количества материалов."
+      "transferPrompt": "Compară două cursuri cu taxe diferite pentru corectarea lucrărilor. Destinatarul preferă un program flexibil unei cantități mari de materiale. Recomandă o variantă.",
+      "promptRu": "Сравните два вымышленных предложения: посчитайте полный итог, объясните ограничение акции, свой приоритет и вежливый отказ от одного варианта.",
+      "transferPromptRu": "Сравните два учебных курса с разной платой за проверку работ; новый адресат ценит гибкое расписание больше количества материалов."
     },
     "checkpoint": [
       {
@@ -6827,7 +6847,7 @@
     ],
     "writing": {
       "title": "Сопроводительное сообщение",
-      "prompt": "Напишите 130–180 слов на вымышленную вакансию координатора мероприятий: опыт, одно достижение, смена роли, два уточнения.",
+      "prompt": "Scrie pentru un post imaginar de coordonator de evenimente. Prezintă experiența ta, o realizare concretă, motivul schimbării rolului și două întrebări despre post.",
       "plan": [
         "Назовите вакансию.",
         "Свяжите опыт с задачей и результатом.",
@@ -6863,12 +6883,14 @@
         "Проверьте pentru că и pentru a.",
         "Проверьте, отвечают ли вопросы неопределённости вакансии."
       ],
-      "transferPrompt": "Вы подаётесь в библиотеку после работы в магазине. Напишите новое сообщение с другим достижением и вопросом о графике.",
+      "transferPrompt": "Scrie unei biblioteci pentru un post nou după ce ai lucrat într-un magazin. Alege o realizare relevantă și întreabă despre program.",
       "id": "ACA.B1.11.write",
       "targetWords": [
         130,
         180
-      ]
+      ],
+      "promptRu": "Напишите 130–180 слов на вымышленную вакансию координатора мероприятий: опыт, одно достижение, смена роли, два уточнения.",
+      "transferPromptRu": "Вы подаётесь в библиотеку после работы в магазине. Напишите новое сообщение с другим достижением и вопросом о графике."
     },
     "sourceIds": [
       "cefr",
@@ -7458,7 +7480,7 @@
     ],
     "writing": {
       "title": "Итог рабочей встречи",
-      "prompt": "Напишите итог вымышленной встречи о выставке: решения, три задачи, зависимость, риск и следующий шаг.",
+      "prompt": "Redactează rezumatul unei ședințe despre o expoziție. Prezintă deciziile, trei sarcini și persoanele responsabile. Arată care sarcină depinde de alta, ce risc există și care este pasul următor.",
       "plan": [
         "Назовите принятое решение.",
         "Распределите задачи со сроками.",
@@ -7494,12 +7516,14 @@
         "Замените curând точным сроком.",
         "Назовите действие для каждого риска."
       ],
-      "transferPrompt": "Подготовьте итог встречи о переезде небольшого офиса: иные роли, две зависимости и запасной вариант.",
+      "transferPrompt": "Redactează rezumatul ședinței despre mutarea unui birou mic. Împarte rolurile, arată două dependențe între sarcini și oferă o soluție de rezervă.",
       "id": "ACA.B1.12.write",
       "targetWords": [
         130,
         180
-      ]
+      ],
+      "promptRu": "Напишите итог вымышленной встречи о выставке: решения, три задачи, зависимость, риск и следующий шаг.",
+      "transferPromptRu": "Подготовьте итог встречи о переезде небольшого офиса: иные роли, две зависимости и запасной вариант."
     },
     "sourceIds": [
       "cefr",
@@ -8093,7 +8117,7 @@
     ],
     "writing": {
       "title": "Выбор курса и план",
-      "prompt": "Обоснуйте выбор из двух воображаемых программ и составьте план работы с обратной связью.",
+      "prompt": "Alege între două programe de studiu imaginare și justifică decizia. Explică ce vei face cu observațiile profesorului și cum vei verifica dacă ai progresat.",
       "plan": [
         "Выберите два общих критерия.",
         "Сравните программы относительно своей цели.",
@@ -8129,12 +8153,14 @@
         "Проверьте исполнителя gerunziu.",
         "Добавьте наблюдаемый признак улучшения."
       ],
-      "transferPrompt": "Выберите курс фотографии вместо курса письма. Измените критерии и способ проверки результата.",
+      "transferPrompt": "Alege un curs de fotografie în locul unui curs de scriere. Explică noile criterii și cum vei verifica rezultatul învățării.",
       "id": "ACA.B1.13.write",
       "targetWords": [
         130,
         180
-      ]
+      ],
+      "promptRu": "Обоснуйте выбор из двух воображаемых программ и составьте план работы с обратной связью.",
+      "transferPromptRu": "Выберите курс фотографии вместо курса письма. Измените критерии и способ проверки результата."
     },
     "sourceIds": [
       "cefr",
@@ -8729,7 +8755,7 @@
     ],
     "writing": {
       "title": "Точная история наблюдений",
-      "prompt": "Напишите другу о вымышленном изменении распорядка: последовательность, частота, личный выбор и точно переданное сообщение организатора.",
+      "prompt": "Scrie unui prieten despre o schimbare imaginară a programului tău. Indică ordinea și frecvența activităților. Separă alegerea ta de mesajul organizatorului și redă exact instrucțiunea primită.",
       "plan": [
         "Установите начало.",
         "Сопоставьте привычки.",
@@ -8765,12 +8791,14 @@
         "Не усиливайте чужое poate.",
         "Проверьте, все ли числа известны автору."
       ],
-      "transferPrompt": "Опишите иной распорядок студента и передайте изменённую инструкцию: заметки нужны за четыре вечера, а не три дня.",
+      "transferPrompt": "Descrie un alt program pentru un student. Organizatorul cere acum notițe pentru patru seri. Redă exact noua instrucțiune.",
       "id": "ACA.B1.14.write",
       "targetWords": [
         130,
         180
-      ]
+      ],
+      "promptRu": "Напишите другу о вымышленном изменении распорядка: последовательность, частота, личный выбор и точно переданное сообщение организатора.",
+      "transferPromptRu": "Опишите иной распорядок студента и передайте изменённую инструкцию: заметки нужны за четыре вечера, а не три дня."
     },
     "sourceIds": [
       "cefr",
@@ -9363,7 +9391,7 @@
     ],
     "writing": {
       "title": "Новость для знакомого",
-      "prompt": "Перескажите знакомому следующую вымышленную заметку в 130–180 словах. Сохраните источник, последовательность, дни недели, неопределённость и условие расширения. Исходная заметка (страница библиотеки): сначала библиотека опросила читателей, затем сравнила ответы с графиком сотрудников. Со следующего месяца зал планируют открывать до 20:00 по вторникам и четвергам; остальные дни сохраняют нынешний график. Точная дата зависит от завершения проверки системы доступа и пока неизвестна. Директор допускает дальнейшее расширение только при наличии достаточного персонала. Один читатель одобряет изменение, но просит также день в выходные. Итоговое объявление ещё предстоит проверить перед визитом.",
+      "prompt": "Rezumă pentru un prieten cele două texte despre programul bibliotecii. Păstrează ordinea pregătirilor, zilele și condițiile. Arată ce spune directoarea, cui îi aparține opinia personală și ce trebuie verificat înainte de vizită.",
       "plan": [
         "Выделите изменение для адресата.",
         "Назовите источник.",
@@ -9399,11 +9427,51 @@
         "Сохраните ar putea.",
         "Уберите оценку, приписанную всем без основания."
       ],
-      "transferPrompt": "Перескажите другую вымышленную заметку в 130–180 словах, сохраняя статус предложения и источник мнения. Исходная заметка (сообщение перевозчика): перевозчик обсуждает отмену остановки у рынка из-за предполагаемого изменения маршрута. Решение ещё не принято, дата неизвестна. Один житель считает остановку важной для посещения рынка. После обсуждения перевозчик обещает опубликовать решение. Не превращайте предложение в утверждённую отмену.",
+      "transferPrompt": "Rezumă pentru un prieten discuția despre stația de la piață, folosind anunțul și mesajul locuitorului. Spune clar cine propune schimbarea, ce crede locuitorul și ce decizie rămâne de luat.",
       "id": "ACA.B1.15.write",
       "targetWords": [
         130,
         180
+      ],
+      "promptRu": "Перескажите знакомому следующую вымышленную заметку в 130–180 словах. Сохраните источник, последовательность, дни недели, неопределённость и условие расширения. Исходная заметка (страница библиотеки): сначала библиотека опросила читателей, затем сравнила ответы с графиком сотрудников. Со следующего месяца зал планируют открывать до 20:00 по вторникам и четвергам; остальные дни сохраняют нынешний график. Точная дата зависит от завершения проверки системы доступа и пока неизвестна. Директор допускает дальнейшее расширение только при наличии достаточного персонала. Один читатель одобряет изменение, но просит также день в выходные. Итоговое объявление ещё предстоит проверить перед визитом.",
+      "transferPromptRu": "Перескажите другую вымышленную заметку в 130–180 словах, сохраняя статус предложения и источник мнения. Исходная заметка (сообщение перевозчика): перевозчик обсуждает отмену остановки у рынка из-за предполагаемого изменения маршрута. Решение ещё не принято, дата неизвестна. Один житель считает остановку важной для посещения рынка. После обсуждения перевозчик обещает опубликовать решение. Не превращайте предложение в утверждённую отмену.",
+      "sources": [
+        {
+          "title": "Program propus pentru luna viitoare",
+          "byline": "Comunicatul bibliotecii",
+          "text": "Am întrebat cititorii ce ore preferă, apoi am comparat răspunsurile cu programul angajaților. Plănuim să ținem sala deschisă până la 20 marțea și joia. În celelalte zile se păstrează programul de acum. Data de început depinde de verificarea sistemului de acces. Directoarea precizează că ore suplimentare ar fi posibile numai dacă avem suficient personal."
+        },
+        {
+          "title": "Mesaj după consultare",
+          "byline": "Un cititor",
+          "text": "Mă bucur că aș putea veni după serviciu. Mi-ar plăcea să avem și o zi în weekend. Voi verifica anunțul final înainte să vin."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Oprirea de la piață",
+          "byline": "Comunicatul operatorului de transport",
+          "text": "Discutăm o posibilă schimbare a traseului. În acest caz, autobuzul ar putea să nu mai oprească la piață. Nu am luat o decizie. Vom publica rezultatul după consultare."
+        },
+        {
+          "title": "Părerea mea despre traseu",
+          "byline": "Mesajul unei locuitoare",
+          "text": "Folosesc această oprire când merg la piață. Pentru mine este important să rămână."
+        }
+      ],
+      "transferRubric": [
+        {
+          "criterion": "Источник предложения",
+          "description": "Укажи, что вариант изменения маршрута рассматривает перевозчик."
+        },
+        {
+          "criterion": "Мнение",
+          "description": "Припиши оценку жительнице и сохрани её основание."
+        },
+        {
+          "criterion": "Нерешённый вопрос",
+          "description": "Не объявляй закрытие или дату до итогового сообщения."
+        }
       ]
     },
     "sourceIds": [
@@ -9998,7 +10066,7 @@
     ],
     "writing": {
       "title": "Обращение и проверка решения",
-      "prompt": "Опишите вымышленной поддержке сбой сохранения настроек, проверенные шаги, предпочтение приватности и вопрос о решении.",
+      "prompt": "Scrie serviciului de asistență despre setările care nu se salvează. Explică ce ai încercat deja, ce preferință de confidențialitate ai și ce răspuns aștepți.",
       "plan": [
         "Ожидаемое и фактическое действие.",
         "Среда и проверенные шаги.",
@@ -10034,12 +10102,14 @@
         "Проверьте nu mai и încă nu.",
         "Сохраните порядок проверенных действий."
       ],
-      "transferPrompt": "Напишите о другой проблеме: подтверждение бронирования видно на сайте, но письма нет. Измените проверки и вопрос поддержке.",
+      "transferPrompt": "Scrie serviciului de asistență: rezervarea este confirmată pe site, dar mesajul de confirmare nu a venit. Descrie verificările și adresează o întrebare precisă.",
       "id": "ACA.B1.16.write",
       "targetWords": [
         130,
         180
-      ]
+      ],
+      "promptRu": "Опишите вымышленной поддержке сбой сохранения настроек, проверенные шаги, предпочтение приватности и вопрос о решении.",
+      "transferPromptRu": "Напишите о другой проблеме: подтверждение бронирования видно на сайте, но письма нет. Измените проверки и вопрос поддержке."
     },
     "sourceIds": [
       "cefr",
@@ -10634,7 +10704,7 @@
     ],
     "writing": {
       "title": "Отзыв для конкретного читателя",
-      "prompt": "Напишите отзыв о вымышленной книге или фильме для друга: завязка, впечатление, герой, сравнение мнений и рекомендация.",
+      "prompt": "Scrie unui prieten o recenzie a unei cărți sau a unui film imaginar. Prezintă situația inițială, impresia ta și un personaj. Compară două opinii și explică în ce condiții recomanzi opera.",
       "plan": [
         "Дайте завязку без финала.",
         "Объясните одну оценку примером.",
@@ -10670,12 +10740,14 @@
         "Проверьте времена внутри пересказа.",
         "Замените bun конкретной оценкой."
       ],
-      "transferPrompt": "Посоветуйте другому человеку короткую комедию. Измените критерий, пример и ограничение рекомендации.",
+      "transferPrompt": "Recomandă altui prieten o comedie scurtă. Alege un criteriu potrivit lui, dă un exemplu și explică pentru cine ar fi mai puțin potrivită recomandarea.",
       "id": "ACA.B1.17.write",
       "targetWords": [
         130,
         180
-      ]
+      ],
+      "promptRu": "Напишите отзыв о вымышленной книге или фильме для друга: завязка, впечатление, герой, сравнение мнений и рекомендация.",
+      "transferPromptRu": "Посоветуйте другому человеку короткую комедию. Измените критерий, пример и ограничение рекомендации."
     },
     "sourceIds": [
       "cefr",
@@ -11270,7 +11342,7 @@
     ],
     "writing": {
       "title": "Реальное улучшение двора",
-      "prompt": "Предложите вымышленной группе соседей бытовое улучшение: проблема, два варианта, роли, условия и проверка.",
+      "prompt": "Propune vecinilor o îmbunătățire în viața de zi cu zi. Descrie problema și compară două soluții. Indică rolurile, condițiile și modul în care grupul poate verifica rezultatul.",
       "plan": [
         "Опишите наблюдение.",
         "Сравните два решения.",
@@ -11306,12 +11378,14 @@
         "Проверьте ca să и de aceea.",
         "Назовите судьбу оставшихся предметов."
       ],
-      "transferPrompt": "Предложите уменьшить расход бумаги в небольшом клубе. Сравните цифровой список и повторное использование чистых листов.",
+      "transferPrompt": "Propune reducerea consumului de hârtie într-un club mic. Compară o listă digitală cu refolosirea părții curate a foilor. Explică ce ați putea testa.",
       "id": "ACA.B1.18.write",
       "targetWords": [
         130,
         180
-      ]
+      ],
+      "promptRu": "Предложите вымышленной группе соседей бытовое улучшение: проблема, два варианта, роли, условия и проверка.",
+      "transferPromptRu": "Предложите уменьшить расход бумаги в небольшом клубе. Сравните цифровой список и повторное использование чистых листов."
     },
     "sourceIds": [
       "cefr",
@@ -11904,7 +11978,7 @@
     ],
     "writing": {
       "title": "Письмо из новых заметок",
-      "prompt": "Преобразуйте следующие заметки в вежливое письмо участнику (130–180 слов), не добавляя новых обещаний от организаторов: субботняя встреча отменена; новая встреча — воскресенье в 12:00, зал 2; вход со двора, главный вход закрыт; у ворот будет указатель; подтвердить участие или сообщить, что дата не подходит, до четверга вечером ответом на это письмо; старый бланк не заполнять. Сохраните все условия и разделите изменение, доступ и ответ по абзацам.",
+      "prompt": "Transformă notițele într-o scrisoare politicoasă către un participant. Întâlnirea de sâmbătă este anulată. Noua întâlnire: duminică la 12, sala 2. Intrarea principală este închisă; intrați prin curte și urmați indicatorul de la poartă. Participanții trebuie să răspundă la e-mail până joi seara, chiar dacă nu pot veni. Nu se completează formularul vechi. Grupează ideile pe paragrafe și păstrează toate condițiile.",
       "plan": [
         "Начните с изменения.",
         "Укажите место и вход.",
@@ -11940,11 +12014,27 @@
         "Замените неясное aceasta названием.",
         "Проверьте, можно ли выполнить просьбу без уточнения."
       ],
-      "transferPrompt": "Напишите знакомому краткую дружескую версию: встреча переносится с понедельника на среду в17, ответ нужен до вторника.",
+      "transferPrompt": "Scrie unui cunoscut un mesaj prietenos. Întâlnirea se mută de luni pe miercuri la ora 17. Roagă-l să răspundă până marți.",
       "id": "ACA.B1.19.write",
       "targetWords": [
         130,
         180
+      ],
+      "promptRu": "Преобразуйте следующие заметки в вежливое письмо участнику (130–180 слов), не добавляя новых обещаний от организаторов: субботняя встреча отменена; новая встреча — воскресенье в 12:00, зал 2; вход со двора, главный вход закрыт; у ворот будет указатель; подтвердить участие или сообщить, что дата не подходит, до четверга вечером ответом на это письмо; старый бланк не заполнять. Сохраните все условия и разделите изменение, доступ и ответ по абзацам.",
+      "transferPromptRu": "Напишите знакомому краткую дружескую версию: встреча переносится с понедельника на среду в17, ответ нужен до вторника.",
+      "transferRubric": [
+        {
+          "criterion": "Перенос",
+          "description": "Назови оба дня и окончательное время, среда в 17."
+        },
+        {
+          "criterion": "Адресат",
+          "description": "Используй дружеское обращение и подходящую форму глагола."
+        },
+        {
+          "criterion": "Действие",
+          "description": "Попроси подтвердить до вторника."
+        }
       ]
     },
     "sourceIds": [
@@ -12541,7 +12631,7 @@
     ],
     "writing": {
       "title": "Неделя самостоятельной жизни",
-      "prompt": "Без копирования модели напишите отчёт о трёх вымышленных делах: новое препятствие, сравнение вариантов, письменный переспрос, решение и план возврата к слабому навыку.",
+      "prompt": "Redactează un raport despre trei lucruri pe care trebuie să le rezolvi într-o situație imaginară. Introdu un obstacol nou, compară variantele și cere o lămurire în scris. Explică decizia și cum vei verifica mai târziu o dificultate proprie.",
       "plan": [
         "Назовите три дела и препятствие.",
         "Обоснуйте один выбор по ограничениям.",
@@ -12577,12 +12667,14 @@
         "Уберите придуманные сведения.",
         "Проверьте слабость на тексте с другими фактами."
       ],
-      "transferPrompt": "Составьте новый отчёт: посылку перенесли в другой пункт, курс сменил время, встреча осталась прежней. Выберите иной слабый навык для проверки.",
+      "transferPrompt": "Scrie un nou raport. Coletul a fost mutat la alt punct de ridicare, cursul și-a schimbat ora, iar întâlnirea a rămas la fel. Alege altă dificultate proprie pentru verificarea ulterioară.",
       "id": "ACA.B1.20.write",
       "targetWords": [
         130,
         180
-      ]
+      ],
+      "promptRu": "Без копирования модели напишите отчёт о трёх вымышленных делах: новое препятствие, сравнение вариантов, письменный переспрос, решение и план возврата к слабому навыку.",
+      "transferPromptRu": "Составьте новый отчёт: посылку перенесли в другой пункт, курс сменил время, встреча осталась прежней. Выберите иной слабый навык для проверки."
     },
     "sourceIds": [
       "cefr",

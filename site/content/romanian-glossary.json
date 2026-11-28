@@ -1,0 +1,1326 @@
+[
+  {
+    "word": "țară",
+    "ru": "страна",
+    "note": "Существительное, женский род. Формы: o țară / două țări; țara.",
+    "source": "content/A1.json#A1.d002"
+  },
+  {
+    "word": "student",
+    "ru": "студент-мужчина",
+    "note": "Существительное, мужской род. Формы: un student / doi studenți; studentul; ж. studentă.",
+    "source": "content/A1.json#A1.d007"
+  },
+  {
+    "word": "mulțumesc",
+    "ru": "спасибо; благодарю",
+    "note": "Вежливая формула благодарности: Mulțumesc! — Спасибо! Также форма eu mulțumesc — я благодарю.",
+    "source": "A0: curated word/form",
+    "lemma": "a mulțumi",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "aici",
+    "ru": "здесь",
+    "note": "Наречие места, не изменяется. Sunt aici — Я здесь. В сочетании с движением может передавать «сюда».",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "cheie",
+    "ru": "ключ",
+    "note": "Существительное, женский род. Формы: o cheie / două chei; cheia.",
+    "source": "content/A1.json#A1.d017"
+  },
+  {
+    "word": "cafea",
+    "ru": "кофе как напиток; порция кофе",
+    "note": "Существительное, женский род. Формы: o cafea / două cafele; cafeaua.",
+    "source": "content/A1.json#A1.d018"
+  },
+  {
+    "word": "carte",
+    "ru": "книга",
+    "note": "Существительное, женский род. Формы: o carte / două cărți; cartea; cărțile.",
+    "source": "content/A1.json#A1.d023"
+  },
+  {
+    "word": "masă",
+    "ru": "стол; также приём пищи в другом контексте",
+    "note": "Существительное, женский род. Формы: o masă / două mese; masa.",
+    "source": "content/A1.json#A1.d024"
+  },
+  {
+    "word": "telefon",
+    "ru": "телефон",
+    "note": "Существительное, средний род. Формы: un telefon / două telefoane; telefonul.",
+    "source": "content/A1.json#A1.d026"
+  },
+  {
+    "word": "copil",
+    "ru": "ребёнок",
+    "note": "Существительное, мужской род. Формы: un copil / doi copii; copilul; copiii.",
+    "source": "content/A1.json#A1.d029"
+  },
+  {
+    "word": "nou",
+    "ru": "новый",
+    "note": "Прилагательное. Формы: nou / nouă / noi / noi.",
+    "source": "content/A1.json#A1.d033"
+  },
+  {
+    "word": "nevoie",
+    "ru": "нужда; потребность",
+    "note": "Существительное, женский род. Формы: o nevoie / două nevoi; nevoia; a avea nevoie de.",
+    "source": "content/A1.json#A1.d049"
+  },
+  {
+    "word": "mâine",
+    "ru": "завтра",
+    "note": "Наречие времени. Формы: неизменяемое.",
+    "source": "content/A1.json#A1.d062"
+  },
+  {
+    "word": "an",
+    "ru": "год",
+    "note": "Существительное, мужской род. Формы: un an / doi ani; anul.",
+    "source": "content/A1.json#A1.d067"
+  },
+  {
+    "word": "zi",
+    "ru": "день",
+    "note": "Существительное, женский род. Формы: o zi / două zile; ziua.",
+    "source": "content/A1.json#A1.d071"
+  },
+  {
+    "word": "stradă",
+    "ru": "улица",
+    "note": "Существительное, женский род. Формы: o stradă / două străzi; strada.",
+    "source": "content/A1.json#A1.d075"
+  },
+  {
+    "word": "parc",
+    "ru": "парк",
+    "note": "Существительное, средний род. Формы: un parc / două parcuri; parcul.",
+    "source": "content/A1.json#A1.d082"
+  },
+  {
+    "word": "pâine",
+    "ru": "хлеб; буханка хлеба",
+    "note": "Существительное, женский род. Формы: o pâine / două pâini; pâinea.",
+    "source": "content/A1.json#A1.d091"
+  },
+  {
+    "word": "ceai",
+    "ru": "чай; порция чая",
+    "note": "Существительное, средний род. Формы: un ceai / două ceaiuri; ceaiul.",
+    "source": "content/A1.json#A1.d096"
+  },
+  {
+    "word": "măr",
+    "ru": "яблоко",
+    "note": "Существительное, средний род в значении плода. Формы: un măr / două mere; mărul.",
+    "source": "content/A1.json#A1.d098"
+  },
+  {
+    "word": "cuvânt",
+    "ru": "слово",
+    "note": "Существительное, средний род. Формы: un cuvânt / două cuvinte; cuvântul.",
+    "source": "content/A1.json#A1.d113"
+  },
+  {
+    "word": "dimineața",
+    "ru": "утро; утром",
+    "note": "Форма dimineață с определённым артиклем. Bună dimineața! — Доброе утро! В описании времени dimineața означает «утром».",
+    "source": "A0: curated word/form",
+    "lemma": "dimineață"
+  },
+  {
+    "word": "seara",
+    "ru": "вечер; вечером",
+    "note": "Форма seară с определённым артиклем. Bună seara! — Добрый вечер! В описании времени seara означает «вечером».",
+    "source": "A0: curated word/form",
+    "lemma": "seară"
+  },
+  {
+    "word": "eu",
+    "ru": "я",
+    "note": "Личное местоимение: говорящий, 1-е лицо единственного числа. Eu sunt Ana — Я Ана.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A1.03",
+    "chapterTitle": "Личные местоимения и отрицание"
+  },
+  {
+    "word": "tu",
+    "ru": "ты",
+    "note": "Личное местоимение: собеседник, 2-е лицо единственного числа. Tu ești aici — Ты здесь.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A1.03",
+    "chapterTitle": "Личные местоимения и отрицание"
+  },
+  {
+    "word": "el",
+    "ru": "он",
+    "note": "Личное местоимение: 3-е лицо единственного числа, мужской род.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A1.03",
+    "chapterTitle": "Личные местоимения и отрицание"
+  },
+  {
+    "word": "ea",
+    "ru": "она",
+    "note": "Личное местоимение: 3-е лицо единственного числа, женский род.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A1.03",
+    "chapterTitle": "Личные местоимения и отрицание"
+  },
+  {
+    "word": "noi",
+    "ru": "мы; новые",
+    "note": "Noi suntem aici — Мы здесь: личное местоимение, 1-е лицо множественного числа. В cărți noi — новые книги или Cărțile sunt noi — Книги новые это форма множественного числа прилагательного nou «новый». Роль определяется сочетанием.",
+    "source": "Course: G.A0.01; G.A1.03; G.A1.07; G.A1.08",
+    "chapterId": "G.A1.03",
+    "chapterTitle": "Личные местоимения и отрицание"
+  },
+  {
+    "word": "voi",
+    "ru": "вы; вспомогательная форма будущего («я ...»)",
+    "note": "Voi sunteți aici — Вы здесь: личное местоимение, 2-е лицо множественного числа. В eu voi merge — я пойду voi — вспомогательная форма будущего времени, 1-е лицо единственного числа; после неё идёт инфинитив без a. Роль зависит от конструкции.",
+    "source": "Course: G.A1.03; G.A1.20; G.A2.11",
+    "chapterId": "G.A1.03",
+    "chapterTitle": "Личные местоимения и отрицание"
+  },
+  {
+    "word": "ei",
+    "ru": "они; её; ей",
+    "note": "Ei sunt aici — Они здесь: личное местоимение для мужчин или смешанной группы, 3-е лицо множественного числа. В cartea ei — её книга ei — форма родительного падежа местоимения ea «она». Также ei бывает дательной формой ea: «ей». Роль определяется конструкцией.",
+    "source": "Course: G.A1.03; G.A1.09; G.A2.06",
+    "chapterId": "G.A1.03",
+    "chapterTitle": "Личные местоимения и отрицание"
+  },
+  {
+    "word": "ele",
+    "ru": "они",
+    "note": "Личное местоимение: группа женщин или существительные женского рода, 3-е лицо множественного числа.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A1.03",
+    "chapterTitle": "Личные местоимения и отрицание"
+  },
+  {
+    "word": "sunt",
+    "ru": "я есть / я являюсь / я нахожусь; они есть",
+    "note": "Форма настоящего времени: eu sunt — я есть; ei/ele sunt — они есть. В русском «есть» обычно опускается: Sunt Ana — Я Ана; Sunt aici — Я здесь.",
+    "source": "A0: curated word/form",
+    "lemma": "a fi",
+    "chapterId": "G.A1.01",
+    "chapterTitle": "A fi: быть, находиться, представляться"
+  },
+  {
+    "word": "ești",
+    "ru": "ты есть / ты являешься / ты находишься",
+    "note": "2-е лицо единственного числа настоящего времени: tu ești. В русском связку обычно опускаем: Tu ești aici — Ты здесь.",
+    "source": "A0: curated word/form",
+    "lemma": "a fi",
+    "chapterId": "G.A1.01",
+    "chapterTitle": "A fi: быть, находиться, представляться"
+  },
+  {
+    "word": "este",
+    "ru": "он/она есть / является / находится",
+    "note": "3-е лицо единственного числа настоящего времени. Ana este aici — Ана здесь. Русский перевод часто обходится без слова «есть».",
+    "source": "A0: curated word/form",
+    "lemma": "a fi",
+    "chapterId": "G.A1.01",
+    "chapterTitle": "A fi: быть, находиться, представляться"
+  },
+  {
+    "word": "e",
+    "ru": "он/она есть; является",
+    "note": "Краткая форма este в настоящем времени. Если e показано отдельно в таблице звуков, это буква e, а не глагол.",
+    "source": "A0: curated word/form",
+    "lemma": "a fi",
+    "chapterId": "G.A1.01",
+    "chapterTitle": "A fi: быть, находиться, представляться"
+  },
+  {
+    "word": "suntem",
+    "ru": "мы есть / мы являемся / мы находимся",
+    "note": "1-е лицо множественного числа настоящего времени: noi suntem. Noi suntem aici — Мы здесь. В русском «есть» обычно не произносим.",
+    "source": "A0: curated word/form",
+    "lemma": "a fi",
+    "chapterId": "G.A1.01",
+    "chapterTitle": "A fi: быть, находиться, представляться"
+  },
+  {
+    "word": "sunteți",
+    "ru": "вы есть / вы являетесь / вы находитесь",
+    "note": "2-е лицо множественного числа настоящего времени: voi sunteți; также вежливое обращение dumneavoastră sunteți.",
+    "source": "A0: curated word/form",
+    "lemma": "a fi",
+    "chapterId": "G.A1.01",
+    "chapterTitle": "A fi: быть, находиться, представляться"
+  },
+  {
+    "word": "am",
+    "ru": "у меня есть; вспомогательная форма (прошедшее, будущее, условное)",
+    "note": "Am o carte — У меня есть книга: 1-е лицо единственного числа a avea. Перед причастием am — вспомогательная форма прошедшего времени: eu am citit — я читал(а); noi am citit — мы читали. Am să sun — я позвоню (будущее). Noi am citi / am fi citit — мы читали бы / прочитали бы (условное). Роль определяется всей конструкцией.",
+    "source": "Course: G.A1.02; G.A1.21; G.A2.11; G.B1.09; G.B2.02",
+    "lemma": "a avea",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "ai",
+    "ru": "у тебя есть; вспомогательная форма; притяжательный артикль",
+    "note": "Ai o carte — У тебя есть книга: tu ai, форма a avea. Ai citit — ты читал(а): вспомогательная форма прошедшего времени. Ai să pleci — ты уедешь (будущее); ai citi / ai fi citit — ты читал(а) бы / прочитал(а) бы (условное). В pantofii sunt ai mei — туфли мои ai — притяжательный артикль мужского рода множественного числа. Роль зависит от конструкции.",
+    "source": "Course: G.A1.02; G.A1.21; G.A2.06; G.A2.11; G.B1.09; G.B2.02",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "are",
+    "ru": "у него/неё есть; в are să — будущее действие",
+    "note": "Ana are o carte — У Аны есть книга: 3-е лицо единственного числа настоящего времени a avea. В are să vină — он/она придёт are входит в конструкцию будущего; здесь не переводится отдельно как «имеет».",
+    "source": "Course: G.A0.01; G.A1.02; G.A2.11",
+    "lemma": "a avea",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "avem",
+    "ru": "у нас есть; в avem să — будущее действие",
+    "note": "Noi avem o carte — У нас есть книга: 1-е лицо множественного числа настоящего времени a avea. В avem să venim — мы придём avem входит в конструкцию будущего; здесь не переводится отдельно как «имеем».",
+    "source": "Course: G.A1.02; G.A2.11",
+    "lemma": "a avea",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "aveți",
+    "ru": "у вас есть; в aveți să — будущее действие",
+    "note": "Voi aveți o carte — У вас есть книга: 2-е лицо множественного числа настоящего времени a avea; также вежливое dumneavoastră aveți. В aveți să veniți — вы придёте aveți входит в конструкцию будущего; здесь не переводится отдельно как «имеете».",
+    "source": "Course: G.A1.02; G.A2.11",
+    "lemma": "a avea",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "au",
+    "ru": "у них есть; вспомогательная форма прошедшего или будущего",
+    "note": "Ei/ele au o carte — У них есть книга: 3-е лицо множественного числа a avea. В au citit — они читали au — вспомогательная форма прошедшего времени. Au să vină — они придут: конструкция будущего. В составных формах au не переводится отдельно как «имеют».",
+    "source": "Course: G.A1.02; G.A1.21; G.A2.11",
+    "lemma": "a avea",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "citi",
+    "ru": "читать",
+    "note": "Начальная форма глагола. В учебной записи: a citi — читать. Личные формы меняются по участнику действия: tu citești — ты читаешь, noi citim — мы читаем.",
+    "source": "A0: curated word/form",
+    "lemma": "a citi",
+    "chapterId": "G.A1.10",
+    "chapterTitle": "Настоящее время: регулярные модели"
+  },
+  {
+    "word": "citesc",
+    "ru": "я читаю; они читают",
+    "note": "Настоящее время: eu citesc — я читаю; ei/ele citesc — они читают. Участник действия уточняет значение.",
+    "source": "A0: curated word/form",
+    "lemma": "a citi",
+    "chapterId": "G.A1.10",
+    "chapterTitle": "Настоящее время: регулярные модели"
+  },
+  {
+    "word": "citești",
+    "ru": "ты читаешь",
+    "note": "2-е лицо единственного числа настоящего времени: tu citești. Это форма глагола «читать», а не отдельный глагол.",
+    "source": "A0: curated word/form",
+    "lemma": "a citi",
+    "chapterId": "G.A1.10",
+    "chapterTitle": "Настоящее время: регулярные модели"
+  },
+  {
+    "word": "citește",
+    "ru": "он/она читает; читай",
+    "note": "3-е лицо единственного числа настоящего времени: Dan citește — Дан читает. В инструкции без подлежащего Citește! — Читай!",
+    "source": "A0: curated word/form",
+    "lemma": "a citi",
+    "chapterId": "G.A1.10",
+    "chapterTitle": "Настоящее время: регулярные модели"
+  },
+  {
+    "word": "citim",
+    "ru": "мы читаем",
+    "note": "1-е лицо множественного числа настоящего времени: noi citim.",
+    "source": "A0: curated word/form",
+    "lemma": "a citi",
+    "chapterId": "G.A1.10",
+    "chapterTitle": "Настоящее время: регулярные модели"
+  },
+  {
+    "word": "citiți",
+    "ru": "вы читаете; читайте",
+    "note": "2-е лицо множественного числа настоящего времени; также форма просьбы к нескольким людям или вежливая просьба.",
+    "source": "A0: curated word/form",
+    "lemma": "a citi",
+    "chapterId": "G.A1.10",
+    "chapterTitle": "Настоящее время: регулярные модели"
+  },
+  {
+    "word": "nu",
+    "ru": "не; нет",
+    "note": "Перед глаголом выражает отрицание: Nu sunt Ana — Я не Ана. Как самостоятельный ответ Nu означает «нет».",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "da",
+    "ru": "да",
+    "note": "Утвердительный ответ: Da, sunt Dan — Да, я Дан.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "bună",
+    "ru": "добрая; привет!",
+    "note": "Женская форма прилагательного bun («хороший, добрый»). Bună! — Привет! В приветствии Bună ziua! вся фраза означает «Добрый день!».",
+    "source": "A0: curated word/form",
+    "lemma": "bun",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "bun",
+    "ru": "хороший; добрый",
+    "note": "Мужской род, единственное число. Женская форма — bună; во множественном числе — buni / bune.",
+    "source": "A0: curated word/form",
+    "lemma": "bun"
+  },
+  {
+    "word": "ziua",
+    "ru": "день; днём",
+    "note": "Форма слова zi с определённым артиклем: zi + -ua. Bună ziua! целиком означает «Добрый день!». Отдельное ziua может означать «днём».",
+    "source": "A0: curated word/form",
+    "lemma": "zi",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "acolo",
+    "ru": "там",
+    "note": "Наречие места, не изменяется. Maria este acolo — Мария там.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "acasă",
+    "ru": "дома; домой",
+    "note": "Наречие места. Este acasă — Он/она дома; merge acasă — он/она идёт домой.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "o",
+    "ru": "одна / неопределённый артикль; её; часть будущего времени; буква o",
+    "note": "В o carte — книга / одна книга это неопределённый артикль или числительное. В Cartea o citesc mâine — Книгу я прочитаю завтра o — краткое местоимение «её», отсылающее к cartea. В o să citesc — я буду читать o входит в конструкцию будущего и отдельно не переводится. В алфавите это буква o. Роль зависит от конструкции.",
+    "source": "Course: G.A1.05; G.A1.20; G.B1.06",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "un",
+    "ru": "один; неопределённый артикль мужского или среднего рода",
+    "note": "Un copil — ребёнок; un măr — яблоко. Перед существительным часто не требует отдельного слова в русском переводе.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "Ana",
+    "ru": "Ана",
+    "note": "Женское имя. В Ana este aici именно Ana называет участника, о котором говорится.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "Paul",
+    "ru": "Паул",
+    "note": "Мужское имя. В Paul este aici именно Paul называет участника, о котором говорится.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "Irina",
+    "ru": "Ирина",
+    "note": "Женское имя. Irina citește — Ирина читает.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "Dan",
+    "ru": "Дан",
+    "note": "Мужское имя. Dan citește — Дан читает.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "Maria",
+    "ru": "Мария",
+    "note": "Женское имя. Maria este acolo — Мария там.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.01",
+    "chapterTitle": "Слово, фраза и предложение"
+  },
+  {
+    "word": "Ștefan",
+    "ru": "Штефан",
+    "note": "Мужское имя. В румынском написании начальная буква — Ș, со звуком [ш].",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.02",
+    "chapterTitle": "Алфавит и диакритика"
+  },
+  {
+    "word": "România",
+    "ru": "Румыния",
+    "note": "Название страны. В середине этого слова пишется â, в конце — ia.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.02",
+    "chapterTitle": "Алфавит и диакритика"
+  },
+  {
+    "word": "București",
+    "ru": "Бухарест",
+    "note": "Название столицы Румынии. Ударение падает на последний слог: Bucuréști.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.07",
+    "chapterTitle": "Ударение, слоги и ритм"
+  },
+  {
+    "word": "apoi",
+    "ru": "затем; потом",
+    "note": "Наречие: указывает на следующее действие.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "afară",
+    "ru": "снаружи; на улице",
+    "note": "Наречие места. Copiii sunt afară — Дети на улице.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "și",
+    "ru": "и",
+    "note": "Союз, соединяющий слова или части предложения. Не путайте ș со s.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.02",
+    "chapterTitle": "Алфавит и диакритика"
+  },
+  {
+    "word": "în",
+    "ru": "в",
+    "note": "Предлог места или времени: în parc — в парке. В начале слова здесь пишется î.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.02",
+    "chapterTitle": "Алфавит и диакритика"
+  },
+  {
+    "word": "cu",
+    "ru": "с",
+    "note": "Предлог: cu Ana — с Аной; cu un creion — карандашом.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "pe",
+    "ru": "на",
+    "note": "Предлог: pe masă — на столе. В других конструкциях pe может выполнять иную грамматическую функцию.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "la",
+    "ru": "в; у; к; на",
+    "note": "Предлог; перевод зависит от места и движения: la școală — в школе / в школу; la masă — за столом / к столу.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "de",
+    "ru": "из; от; для; предлог связи",
+    "note": "Значение зависит от сочетания. Nevoie de ajutor — потребность в помощи; в русском здесь нужен предлог «в».",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "fără",
+    "ru": "без",
+    "note": "Предлог: fără ajutor — без помощи.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "lângă",
+    "ru": "рядом с; возле",
+    "note": "Предлог: lângă masă — возле стола.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "iar",
+    "ru": "а; и",
+    "note": "Союз: присоединяет ещё одну мысль или сопоставляет участников.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "a",
+    "ru": "частица инфинитива; вспомогательная форма прошедшего; притяжательный артикль; буква a",
+    "note": "Частые употребления: a citi — читать (частица перед инфинитивом); el/ea a citit — он/она читал(а) (вспомогательная форма прошедшего времени, 3-е лицо единственного числа); geanta este a mea — сумка моя (притяжательный артикль женского рода единственного числа). В алфавите это буква a. Роль и перевод определяются всей конструкцией.",
+    "source": "Course: G.A0.01; G.A0.02; G.A1.21; G.A2.06; G.B1.01"
+  },
+  {
+    "word": "doi",
+    "ru": "два",
+    "note": "Форма числительного для мужского рода: doi copii — два ребёнка.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "două",
+    "ru": "две; два",
+    "note": "Форма числительного для женского и среднего рода: două cărți — две книги; două mere — два яблока.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "trei",
+    "ru": "три",
+    "note": "Числительное, одинаковое для всех родов.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "cinci",
+    "ru": "пять",
+    "note": "Числительное. Буквосочетание ci здесь передаёт мягкое [ч].",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "șase",
+    "ru": "шесть",
+    "note": "Числительное. Первая буква ș передаёт [ш].",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.04",
+    "chapterTitle": "Согласные"
+  },
+  {
+    "word": "șapte",
+    "ru": "семь",
+    "note": "Числительное. Первая буква ș передаёт [ш].",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.02",
+    "chapterTitle": "Алфавит и диакритика"
+  },
+  {
+    "word": "toți",
+    "ru": "все",
+    "note": "Мужская форма множественного числа: toți studenții — все студенты.",
+    "source": "A0: curated word/form",
+    "lemma": "tot"
+  },
+  {
+    "word": "amândoi",
+    "ru": "оба",
+    "note": "Форма для мужского рода. Amândoi citesc — Оба читают.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "alte",
+    "ru": "другие",
+    "note": "Женская форма множественного числа прилагательного alt: alte cuvinte — другие слова (средний род во множественном числе согласуется как женский).",
+    "source": "A0: curated word/form",
+    "lemma": "alt"
+  },
+  {
+    "word": "prima",
+    "ru": "первая",
+    "note": "Женская форма порядкового числительного «первый», с определённым артиклем: prima literă — первая буква.",
+    "source": "A0: curated word/form",
+    "lemma": "prim"
+  },
+  {
+    "word": "primul",
+    "ru": "первый",
+    "note": "Мужская форма с определённым артиклем: primul cuvânt — первое слово.",
+    "source": "A0: curated word/form",
+    "lemma": "prim"
+  },
+  {
+    "word": "numără",
+    "ru": "считает; считай",
+    "note": "3-е лицо единственного числа настоящего времени или инструкция Numără! — Считай!",
+    "source": "A0: curated word/form",
+    "lemma": "a număra"
+  },
+  {
+    "word": "arată",
+    "ru": "показывает; покажи",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Arată! — Покажи!",
+    "source": "A0: curated word/form",
+    "lemma": "a arăta"
+  },
+  {
+    "word": "caută",
+    "ru": "ищет; ищи",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Caută! — Ищи!",
+    "source": "A0: curated word/form",
+    "lemma": "a căuta"
+  },
+  {
+    "word": "scrie",
+    "ru": "пишет; пиши",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Scrie! — Пиши!",
+    "source": "A0: curated word/form",
+    "lemma": "a scrie"
+  },
+  {
+    "word": "spune",
+    "ru": "говорит; скажи",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Spune! — Скажи!",
+    "source": "A0: curated word/form",
+    "lemma": "a spune"
+  },
+  {
+    "word": "spun",
+    "ru": "я говорю; они говорят",
+    "note": "Форма настоящего времени для eu и ei/ele; участник действия уточняет значение.",
+    "source": "A0: curated word/form",
+    "lemma": "a spune"
+  },
+  {
+    "word": "merge",
+    "ru": "идёт; едет",
+    "note": "3-е лицо единственного числа настоящего времени: el/ea merge.",
+    "source": "A0: curated word/form",
+    "lemma": "a merge"
+  },
+  {
+    "word": "merg",
+    "ru": "я иду/еду; они идут/едут",
+    "note": "Форма настоящего времени для eu и ei/ele; участник действия уточняет значение.",
+    "source": "A0: curated word/form",
+    "lemma": "a merge"
+  },
+  {
+    "word": "vine",
+    "ru": "приходит; приезжает",
+    "note": "3-е лицо единственного числа настоящего времени: el/ea vine.",
+    "source": "A0: curated word/form",
+    "lemma": "a veni"
+  },
+  {
+    "word": "vin",
+    "ru": "я прихожу; они приходят; вино",
+    "note": "В примере с действием это форма a veni: eu vin / ei vin. Как существительное vin означает «вино».",
+    "source": "A0: curated word/form",
+    "lemma": "a veni"
+  },
+  {
+    "word": "ia",
+    "ru": "берёт; возьми",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Ia! — Возьми!",
+    "source": "A0: curated word/form",
+    "lemma": "a lua"
+  },
+  {
+    "word": "reîncepe",
+    "ru": "начинает снова; начни снова",
+    "note": "Форма a reîncepe. Буква î сохраняется после приставки re-: re + începe.",
+    "source": "A0: curated word/form",
+    "lemma": "a reîncepe",
+    "chapterId": "G.A0.02",
+    "chapterTitle": "Алфавит и диакритика"
+  },
+  {
+    "word": "repetă",
+    "ru": "повторяет; повтори",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Repetă! — Повтори!",
+    "source": "A0: curated word/form",
+    "lemma": "a repeta"
+  },
+  {
+    "word": "închide",
+    "ru": "закрывает; закрой",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Închide! — Закрой!",
+    "source": "A0: curated word/form",
+    "lemma": "a închide"
+  },
+  {
+    "word": "întreabă",
+    "ru": "спрашивает; спроси",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Întreabă! — Спроси!",
+    "source": "A0: curated word/form",
+    "lemma": "a întreba"
+  },
+  {
+    "word": "învață",
+    "ru": "учится; учит; учись / выучи",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Învață! — Учись! / Выучи!",
+    "source": "A0: curated word/form",
+    "lemma": "a învăța"
+  },
+  {
+    "word": "răspunde",
+    "ru": "отвечает; ответь",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Răspunde! — Ответь!",
+    "source": "A0: curated word/form",
+    "lemma": "a răspunde"
+  },
+  {
+    "word": "verifică",
+    "ru": "проверяет; проверь",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Verifică! — Проверь!",
+    "source": "A0: curated word/form",
+    "lemma": "a verifica"
+  },
+  {
+    "word": "desenează",
+    "ru": "рисует; нарисуй",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Desenează! — Нарисуй!",
+    "source": "A0: curated word/form",
+    "lemma": "a desena"
+  },
+  {
+    "word": "cere",
+    "ru": "просит; попроси",
+    "note": "3-е лицо единственного числа настоящего времени; в инструкции Cere! — Попроси!",
+    "source": "A0: curated word/form",
+    "lemma": "a cere"
+  },
+  {
+    "word": "ară",
+    "ru": "пашет; паши",
+    "note": "Форма глагола a ara («пахать»). В примерах с are и ară различие в последней букве меняет слово.",
+    "source": "A0: curated word/form",
+    "lemma": "a ara",
+    "chapterId": "G.A0.03",
+    "chapterTitle": "Гласные"
+  },
+  {
+    "word": "ce",
+    "ru": "что; какой",
+    "note": "Вопросительное или относительное слово. В ceai и cer буквы ce являются частью слова, а не отдельным «что».",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "cei",
+    "ru": "те; форма артикля множественного числа",
+    "note": "Мужская форма множественного числа cel: cei doi — те двое. В звуковом упражнении ce / cei сравнивают произношение.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "caiet",
+    "ru": "тетрадь",
+    "note": "Существительное среднего рода: un caiet / două caiete; с артиклем — caietul.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "caietul",
+    "ru": "тетрадь (определённая)",
+    "note": "Caiet + определённый артикль -ul: известная из контекста тетрадь.",
+    "source": "A0: curated word/form",
+    "lemma": "caiet"
+  },
+  {
+    "word": "curs",
+    "ru": "курс; учебное занятие",
+    "note": "Существительное среднего рода: un curs / două cursuri.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "cuvântul",
+    "ru": "слово (определённое)",
+    "note": "Cuvânt + определённый артикль -ul; слово, о котором уже известно.",
+    "source": "A0: curated word/form",
+    "lemma": "cuvânt"
+  },
+  {
+    "word": "cuvinte",
+    "ru": "слова",
+    "note": "Множественное число существительного среднего рода cuvânt.",
+    "source": "A0: curated word/form",
+    "lemma": "cuvânt"
+  },
+  {
+    "word": "cuvintele",
+    "ru": "слова (определённые)",
+    "note": "Множественное число cuvinte с определённым артиклем -le.",
+    "source": "A0: curated word/form",
+    "lemma": "cuvânt"
+  },
+  {
+    "word": "litera",
+    "ru": "буква (определённая)",
+    "note": "Literă с определённым артиклем: litera a — буква a.",
+    "source": "A0: curated word/form",
+    "lemma": "literă"
+  },
+  {
+    "word": "litere",
+    "ru": "буквы",
+    "note": "Множественное число существительного literă.",
+    "source": "A0: curated word/form",
+    "lemma": "literă"
+  },
+  {
+    "word": "nor",
+    "ru": "облако",
+    "note": "Существительное мужского рода: un nor / doi nori.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "numele",
+    "ru": "имя (определённое)",
+    "note": "Форма существительного nume с артиклем: numele meu — моё имя. Такая форма бывает и единственного, и множественного числа; здесь речь об одном имени.",
+    "source": "A0: curated word/form",
+    "lemma": "nume"
+  },
+  {
+    "word": "pagină",
+    "ru": "страница",
+    "note": "Существительное женского рода: o pagină / două pagini.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "profesoara",
+    "ru": "преподавательница (определённая)",
+    "note": "Profesoară с определённым артиклем: преподавательница, о которой говорится.",
+    "source": "A0: curated word/form",
+    "lemma": "profesoară"
+  },
+  {
+    "word": "tablă",
+    "ru": "доска",
+    "note": "Существительное женского рода. Здесь классная доска; scrie pe tablă — пишет на доске.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "geantă",
+    "ru": "сумка",
+    "note": "Существительное женского рода: o geantă / două genți.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "mărul",
+    "ru": "яблоко (определённое)",
+    "note": "Măr + определённый артикль -ul. В этих примерах măr — плод; в другом контексте тем же словом называют яблоню.",
+    "source": "A0: curated word/form",
+    "lemma": "măr"
+  },
+  {
+    "word": "pomi",
+    "ru": "деревья (обычно плодовые)",
+    "note": "Множественное число pom. Конечное i обозначает множественное число; это не отдельный слог.",
+    "source": "A0: curated word/form",
+    "lemma": "pom",
+    "chapterId": "G.A0.06",
+    "chapterTitle": "Конечное i"
+  },
+  {
+    "word": "pom",
+    "ru": "дерево (обычно плодовое)",
+    "note": "Существительное мужского рода: un pom / doi pomi.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.06",
+    "chapterTitle": "Конечное i"
+  },
+  {
+    "word": "pâinea",
+    "ru": "хлеб (определённый)",
+    "note": "Pâine с определённым артиклем: pâinea.",
+    "source": "A0: curated word/form",
+    "lemma": "pâine"
+  },
+  {
+    "word": "hotel",
+    "ru": "отель; гостиница",
+    "note": "Существительное среднего рода: un hotel / două hoteluri. Начальное h произносится.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.04",
+    "chapterTitle": "Согласные"
+  },
+  {
+    "word": "hotelul",
+    "ru": "отель (определённый)",
+    "note": "Hotel + определённый артикль -ul.",
+    "source": "A0: curated word/form",
+    "lemma": "hotel"
+  },
+  {
+    "word": "job",
+    "ru": "работа",
+    "note": "Заимствованное существительное среднего рода: un job / două joburi.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "joc",
+    "ru": "игра; я играю",
+    "note": "Как существительное: un joc / două jocuri. Также eu joc — я играю. В главе о согласных слово иллюстрирует букву j.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.04",
+    "chapterTitle": "Согласные"
+  },
+  {
+    "word": "joi",
+    "ru": "четверг; в четверг",
+    "note": "Название дня недели; может обозначать время действия.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "mere",
+    "ru": "яблоки",
+    "note": "Множественное число существительного măr: două mere.",
+    "source": "A0: curated word/form",
+    "lemma": "măr"
+  },
+  {
+    "word": "numărul",
+    "ru": "число; номер (определённый)",
+    "note": "Număr + определённый артикль -ul.",
+    "source": "A0: curated word/form",
+    "lemma": "număr"
+  },
+  {
+    "word": "sare",
+    "ru": "соль; он/она прыгает",
+    "note": "В словарном примере sare — соль (женский род). В предложении с действием sare также бывает формой a sări — прыгает.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.04",
+    "chapterTitle": "Согласные"
+  },
+  {
+    "word": "sud",
+    "ru": "юг",
+    "note": "Существительное среднего рода; конечный согласный — d.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.04",
+    "chapterTitle": "Согласные"
+  },
+  {
+    "word": "taxi",
+    "ru": "такси",
+    "note": "Существительное среднего рода: un taxi / două taxiuri.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "cer",
+    "ru": "небо; я прошу; они просят",
+    "note": "В примере чтения cer — небо (средний род). Как глагольная форма cer относится к a cere — просить.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "chitară",
+    "ru": "гитара",
+    "note": "Существительное женского рода: o chitară / două chitare. Chi сохраняет звук [к] перед i.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "chitara",
+    "ru": "гитара (определённая)",
+    "note": "Chitară с определённым артиклем; chi произносится с [к].",
+    "source": "A0: curated word/form",
+    "lemma": "chitară",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "cină",
+    "ru": "ужин",
+    "note": "Существительное женского рода: o cină / două cine.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "ciorbă",
+    "ru": "чорба; суп, обычно с кислинкой",
+    "note": "Существительное женского рода: o ciorbă / două ciorbe.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "creioane",
+    "ru": "карандаши",
+    "note": "Множественное число существительного среднего рода creion.",
+    "source": "A0: curated word/form",
+    "lemma": "creion"
+  },
+  {
+    "word": "cărți",
+    "ru": "книги",
+    "note": "Множественное число существительного женского рода carte.",
+    "source": "A0: curated word/form",
+    "lemma": "carte"
+  },
+  {
+    "word": "gel",
+    "ru": "гель",
+    "note": "Существительное среднего рода: un gel / două geluri.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "gheață",
+    "ru": "лёд",
+    "note": "Существительное женского рода. Ghe сохраняет звук [г] перед e.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "ghete",
+    "ru": "ботинки",
+    "note": "Множественное число существительного женского рода gheată. Не путайте gheată (ботинок) и gheață (лёд).",
+    "source": "A0: curated word/form",
+    "lemma": "gheată",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "ghid",
+    "ru": "гид; путеводитель",
+    "note": "Лицо: un ghid / doi ghizi; книга-путеводитель: un ghid / două ghiduri. Ghi сохраняет звук [г].",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "ghidul",
+    "ru": "гид; путеводитель (определённый)",
+    "note": "Ghid + определённый артикль -ul. Значение «человек» или «книга» уточняется контекстом.",
+    "source": "A0: curated word/form",
+    "lemma": "ghid",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "ghiocel",
+    "ru": "подснежник",
+    "note": "Существительное мужского рода: un ghiocel / doi ghiocei.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "girafă",
+    "ru": "жираф",
+    "note": "В румынском существительное женского рода: o girafă / două girafe.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.05",
+    "chapterTitle": "Ce/ci, ge/gi и защитная h"
+  },
+  {
+    "word": "copii",
+    "ru": "дети",
+    "note": "Множественное число copil без определённого артикля: doi copii — двое детей. Пишется два i.",
+    "source": "A0: curated word/form",
+    "lemma": "copil",
+    "chapterId": "G.A0.06",
+    "chapterTitle": "Конечное i"
+  },
+  {
+    "word": "copiii",
+    "ru": "дети (определённые)",
+    "note": "Copii + определённый артикль -i. Это дети, известные из контекста; пишется три i.",
+    "source": "A0: curated word/form",
+    "lemma": "copil",
+    "chapterId": "G.A0.06",
+    "chapterTitle": "Конечное i"
+  },
+  {
+    "word": "copilul",
+    "ru": "ребёнок (определённый)",
+    "note": "Copil + определённый артикль -ul.",
+    "source": "A0: curated word/form",
+    "lemma": "copil",
+    "chapterId": "G.A0.06",
+    "chapterTitle": "Конечное i"
+  },
+  {
+    "word": "desenul",
+    "ru": "рисунок (определённый)",
+    "note": "Desen + определённый артикль -ul.",
+    "source": "A0: curated word/form",
+    "lemma": "desen"
+  },
+  {
+    "word": "nesilabic",
+    "ru": "неслоговой; не образующий слог",
+    "note": "Мужская форма прилагательного. В i nesilabic речь о конечном i, которое не создаёт отдельного слога.",
+    "source": "A0: curated word/form",
+    "lemma": "nesilabic",
+    "chapterId": "G.A0.06",
+    "chapterTitle": "Конечное i"
+  },
+  {
+    "word": "silabică",
+    "ru": "слоговая",
+    "note": "Женская форма прилагательного silabic: vocală silabică — гласная, образующая слог.",
+    "source": "A0: curated word/form",
+    "lemma": "silabic",
+    "chapterId": "G.A0.06",
+    "chapterTitle": "Конечное i"
+  },
+  {
+    "word": "studenți",
+    "ru": "студенты",
+    "note": "Множественное число student без определённого артикля: doi studenți.",
+    "source": "A0: curated word/form",
+    "lemma": "student",
+    "chapterId": "G.A0.06",
+    "chapterTitle": "Конечное i"
+  },
+  {
+    "word": "studenții",
+    "ru": "студенты (определённые)",
+    "note": "Studenți + определённый артикль -i. Пишется два i в конце.",
+    "source": "A0: curated word/form",
+    "lemma": "student",
+    "chapterId": "G.A0.06",
+    "chapterTitle": "Конечное i"
+  },
+  {
+    "word": "transport",
+    "ru": "транспорт; перевозка",
+    "note": "Существительное среднего рода: un transport / două transporturi.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "vocală",
+    "ru": "гласная; гласный звук",
+    "note": "Существительное женского рода: o vocală / două vocale.",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.03",
+    "chapterTitle": "Гласные"
+  },
+  {
+    "word": "școală",
+    "ru": "школа",
+    "note": "Существительное женского рода: o școală / două școli.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "casă",
+    "ru": "дом",
+    "note": "Существительное женского рода: o casă / două case.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "normal",
+    "ru": "нормально; обычный",
+    "note": "В инструкции о темпе — наречие «нормально, в обычном темпе»; также мужская форма прилагательного.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "rar",
+    "ru": "медленно; редко",
+    "note": "В инструкции о произношении — «медленно, с паузами». В другом контексте может означать «редко».",
+    "source": "A0: curated word/form",
+    "chapterId": "G.A0.07",
+    "chapterTitle": "Ударение, слоги и ритм"
+  },
+  {
+    "word": "ajutor",
+    "ru": "помощь",
+    "note": "Существительное среднего рода; fără ajutor — без помощи.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "corectare",
+    "ru": "исправление",
+    "note": "Существительное женского рода; название действия от a corecta — исправлять.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "exemple",
+    "ru": "примеры",
+    "note": "Множественное число существительного среднего рода exemplu.",
+    "source": "A0: curated word/form",
+    "lemma": "exemplu"
+  },
+  {
+    "word": "exemplele",
+    "ru": "примеры (определённые)",
+    "note": "Множественное число exemple с определённым артиклем -le.",
+    "source": "A0: curated word/form",
+    "lemma": "exemplu"
+  },
+  {
+    "word": "fișe",
+    "ru": "карточки; листки с заданиями",
+    "note": "Множественное число существительного женского рода fișă.",
+    "source": "A0: curated word/form",
+    "lemma": "fișă"
+  },
+  {
+    "word": "fișele",
+    "ru": "карточки; листки с заданиями (определённые)",
+    "note": "Множественное число fișe с определённым артиклем -le.",
+    "source": "A0: curated word/form",
+    "lemma": "fișă"
+  },
+  {
+    "word": "greșeală",
+    "ru": "ошибка",
+    "note": "Существительное женского рода: o greșeală / două greșeli.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "pronunțare",
+    "ru": "произношение",
+    "note": "Существительное женского рода; название действия от a pronunța — произносить.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "reluare",
+    "ru": "повторение; возобновление",
+    "note": "Существительное женского рода; действие, которое выполняют ещё раз.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "scriere",
+    "ru": "письмо; написание",
+    "note": "Существительное женского рода; здесь речь о написании слов.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "scrierea",
+    "ru": "написание; письмо (определённое)",
+    "note": "Scriere с определённым артиклем; scrierea cuvântului — написание слова.",
+    "source": "A0: curated word/form",
+    "lemma": "scriere"
+  },
+  {
+    "word": "sens",
+    "ru": "значение; смысл",
+    "note": "Существительное среднего рода: un sens / două sensuri.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "încercare",
+    "ru": "попытка",
+    "note": "Существительное женского рода: o încercare / două încercări.",
+    "source": "A0: curated word/form"
+  }
+]

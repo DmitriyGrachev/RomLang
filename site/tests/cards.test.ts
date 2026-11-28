@@ -94,3 +94,17 @@ test('selection returns to a populated page when deletion or refreshed search re
  assert.equal(clampCardOffset(24,24,12),12);assert.equal(clampCardOffset(13,24,12),12);assert.equal(clampCardOffset(0,12,12),0);
  assert.equal(clampCardOffset(25,12,12),12);assert.equal(clampCardOffset(25,24,12),24);
 });
+
+test('saving a familiar word from a new sentence preserves its source and meaning across replay',async()=>{
+ const {collectCards}=await import('../lib/course/cards.ts');
+ const s=store();
+ const example={ro:'Eu citesc un mesaj.',ru:'Я читаю сообщение.'};
+ s.send('word',{wordId:fixed,saved:true,context:example});
+ s.send('word',{wordId:fixed,saved:true,context:example});
+ const snapshot=reduceEvents(s.snapshot.events,catalog);
+ assert.deepEqual(snapshot.wordContexts[fixed],example);
+ assert.deepEqual(snapshot.savedWords,[fixed]);
+ assert.equal(snapshot.xp,0);
+ const cards=collectCards([{id:fixed,word:'eu',ru:'я',forms:'',examples:[],moduleId:'A1.1'}],{},snapshot.wordContexts);
+ assert.equal(cards[0].example,example.ro);assert.equal(cards[0].exampleRu,example.ru);
+});

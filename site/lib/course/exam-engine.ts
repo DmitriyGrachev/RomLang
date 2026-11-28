@@ -1,7 +1,7 @@
 import {gradeDeepAnswer} from './deep-engine.ts';
 import type {ExamPaper,ExamPart,ExamProfile,ExamReview,ExamSession} from './exam-types.ts';
 const fields=['communication','complexity','organization','accuracy'] as const;
-export const examWritingCriteria=[{key:'communication',label:'Выполнение задачи'},{key:'complexity',label:'Языковой диапазон'},{key:'organization',label:'Организация и связность'},{key:'accuracy',label:'Точность'}];
+export const examWritingCriteria=[{key:'communication',label:'Эффективность общения и выполнение задачи'},{key:'complexity',label:'Языковой диапазон'},{key:'organization',label:'Организация и связность'},{key:'accuracy',label:'Точность'}];
 export const examSpeakingCriteria=[['interaction','Взаимодействие'],['production','Развёрнутый ответ']].flatMap(([section,title])=>[{key:section+'.communication',label:title+' · выполнение задачи'},{key:section+'.complexity',label:title+' · языковой диапазон'},{key:section+'.fluency',label:title+' · беглость и связность'},{key:section+'.accuracy',label:title+' · точность и понятность'}]);
 function text(value:unknown,max=20000){if(typeof value!=='string'||value.length>max)throw new Error('Некорректный ответ');return value}
 function id(value:unknown){const s=text(value,100);if(!/^[a-zA-Z0-9_.:-]+$/.test(s))throw new Error('Некорректный идентификатор');return s}
@@ -12,16 +12,57 @@ export function examRemaining(session:ExamSession,now=Date.now()){
 }
 export function examActivePart(session:ExamSession){return session.profile.parts[session.partIndex]?.id}
 function itemsFor(paper:ExamPaper,part:ExamPart){return part==='writing'?paper.writing:part==='speaking'?paper.speaking:paper[part].flatMap(b=>b.items)}
+// A session is rebuilt on the server and after offline replay. The same session
+// seed must reproduce the displayed options while each new attempt gets its own order.
+function arrangeChoices(paper:ExamPaper,sessionId:string){
+ let state=2166136261;
+ for(const char of sessionId)state=Math.imul(state^char.charCodeAt(0),16777619);
+ function shuffle<T>(list:T[]):T[]{
+  for(let i=list.length-1;i>0;i--){
+   state=(Math.imul(state,1664525)+1013904223)>>>0;
+   const j=Math.floor((state/4294967296)*(i+1));
+   [list[i],list[j]]=[list[j],list[i]];
+  }
+  return list;
+ }
+ for(const block of [...paper.listening,...paper.reading,...paper.language]){
+  const groups=new Map<number,typeof block.items>();
+  for(const item of block.items){
+   // A/B/C and A–H refer to named sources. Keep their labels in reading order.
+   if(!item.choices||item.choices.every(c=>/^(?:[A-H]|Adevărat|Fals)$/.test(c)))continue;
+   const size=item.choices.length;
+   if(!groups.has(size))groups.set(size,[]);
+   groups.get(size)!.push(item);
+  }
+  for(const [size,items] of groups){
+   const offset=shuffle(Array.from({length:size},(_,i)=>i))[0];
+   const positions=shuffle(items.map((_,i)=>(i+offset)%size));
+   items.forEach((item,i)=>{
+    const key=item.answers.find(answer=>item.choices!.includes(answer))!;
+    const options=shuffle(item.choices!.filter(option=>option!==key));
+    options.splice(positions[i],0,key);
+    item.choices=options;
+   });
+  }
+ }
+}
+
 export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,ExamPaper>,profile:ExamProfile,sessions:Record<string,ExamSession>,at:string,profiles?:Map<string,ExamProfile>):Record<string,unknown>{
  const action=text(p.action,30);const sessionId=id(p.sessionId);
  if(action==='start'){
   if(sessions[sessionId])throw new Error('Такая попытка уже существует');
   const paperId=id(p.paperId);const paperVersion=text(p.paperVersion,30);const paper=papers.get(paperId+'@'+paperVersion);if(!paper)throw new Error('Версия пробника недоступна');
   if(p.mode!=='learning'&&p.mode!=='timed')throw new Error('Выбери режим пробника');
-  const wantedProfile=typeof p.profileVersion==='string'?p.profileVersion:(p.profile&&typeof p.profile==='object'&&'version' in p.profile?String(p.profile.version):profile.version);
-  const selectedProfile=wantedProfile===profile.version?profile:profiles?.get(wantedProfile);if(!selectedProfile)throw new Error('Версия профиля этого пробника недоступна для восстановления');
+  const requestedVersion=typeof p.profileVersion==='string'?p.profileVersion:
+   p.profile&&typeof p.profile==='object'&&'version' in p.profile?String(p.profile.version):undefined;
+  const version=requestedVersion??paper.profileVersion??profile.version;
+  if(paper.profileVersion&&version!==paper.profileVersion)throw new Error('Вариант относится к другой версии профиля');
+  const selectedProfile=version===profile.version?profile:profiles?.get(version);
+  if(!selectedProfile)throw new Error('Версия профиля этого пробника недоступна для восстановления');
   const novel=!Object.values(sessions).some(s=>s.paper.id===paperId);
-  return {action,sessionId,paperId,paperVersion,profileVersion:selectedProfile.version,paper:structuredClone(paper),profile:structuredClone(selectedProfile),mode:p.mode,novel};
+  const snapshot=structuredClone(paper);
+  if(paper.balancedChoices)arrangeChoices(snapshot,sessionId);
+  return {action,sessionId,paperId,paperVersion,profileVersion:selectedProfile.version,paper:snapshot,profile:structuredClone(selectedProfile),mode:p.mode,novel};
  }
  const session=sessions[sessionId];if(!session)throw new Error('Сначала начни пробник');
  const part=examActivePart(session);const active=!session.submittedAt&&part;
@@ -33,7 +74,8 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
   const required=target==='writing'?session.paper.writing.flatMap(t=>fields.map(f=>t.id+'.'+f)):examSpeakingCriteria.map(c=>c.key);const maximum=2.5;
   const raw=p.scores;if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('Заполни все критерии');
   const scores:Record<string,number>={};for(const key of required){const value=(raw as Record<string,unknown>)[key];if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>maximum||!Number.isInteger(value*2))throw new Error('Заполни все критерии с шагом 0,5');scores[key]=value}
-  return {action,sessionId,part:target,source:p.source,scores,total:Object.values(scores).reduce((a,b)=>a+b,0),comment:text(p.comment??'',8000)};
+  const reviewer=p.source==='teacher-reported'?text(p.reviewer??'',100).trim():'';
+  return {action,sessionId,part:target,source:p.source,...(reviewer?{reviewer}:{}),scores,total:Object.values(scores).reduce((a,b)=>a+b,0),comment:text(p.comment??'',8000)};
  }
  if(!active)throw new Error('Попытка завершена. Ответы сохранены без изменений.');
  if(Date.parse(at)<Date.parse(session.partStartedAt))throw new Error('Время ответа раньше начала компонента');
@@ -80,16 +122,31 @@ export function applyExamEvent(sessions:Record<string,ExamSession>,event:{id:str
   s.results[part]=structuredClone(p.result) as NonNullable<ExamSession['results'][ExamPart]>;
   if(p.unheard)s.assisted=true;
   s.partIndex++;s.partStartedAt=typeof p.nextPartStartedAt==='string'?p.nextPartStartedAt:event.at;if(s.partIndex>=s.profile.parts.length)s.submittedAt=event.at;
- }else if(p.action==='review')s.reviews.push({id:event.id,at:event.at,part:p.part as ExamReview['part'],source:p.source as ExamReview['source'],scores:p.scores as Record<string,number>,total:Number(p.total),comment:String(p.comment)});
+ }else if(p.action==='review')s.reviews.push({id:event.id,at:event.at,part:p.part as ExamReview['part'],source:p.source as ExamReview['source'],...(p.reviewer?{reviewer:String(p.reviewer)}:{}),scores:p.scores as Record<string,number>,total:Number(p.total),comment:String(p.comment)});
 }
 export function examScores(session:ExamSession){
  const scores:Record<ExamPart,number|null>={listening:session.results.listening?.score??null,reading:session.results.reading?.score??null,language:session.results.language?.score??null,writing:null,speaking:null};
  const sources:Partial<Record<ExamPart,string>>={};
  for(const part of ['writing','speaking'] as const){const last=session.reviews.filter(r=>r.part===part).at(-1);if(last){scores[part]=last.total;sources[part]=last.source}}
- const all=Object.values(scores);return {scores,sources,total:all.every(n=>n!==null)?all.reduce<number>((sum,n)=>sum+(n??0),0):null,objectiveTotal:(scores.listening??0)+(scores.reading??0)+(scores.language??0)};
+ const parts=session.profile.parts;
+ const maximum=parts.reduce((n,p)=>n+p.points,0);
+ const objective=parts.filter(p=>p.id!=='writing'&&p.id!=='speaking');
+ const total=parts.every(p=>scores[p.id]!==null)?parts.reduce((n,p)=>n+(scores[p.id]??0),0):null;
+ return {scores,sources,total,maximum,objectiveTotal:objective.reduce((n,p)=>n+(scores[p.id]??0),0),objectiveMaximum:objective.reduce((n,p)=>n+p.points,0)};
 }
-export function examReadiness(sessions:ExamSession[]){
- const eligible=sessions.filter(s=>{const result=examScores(s);return s.submittedAt&&s.mode==='timed'&&s.novel&&!s.assisted&&s.paper.kind==='reserve'&&result.sources.writing==='teacher-reported'&&result.sources.speaking==='teacher-reported'&&result.total!==null&&result.total>=s.profile.internalTarget.total&&Object.values(result.scores).every(n=>n!==null&&n>=s.profile.internalTarget.component)});
- const days=new Set(eligible.map(s=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(s.startedAt))));
- return {eligible,distinctDays:days.size,met:eligible.length>=2&&days.size>=2};
+export function examReadiness(sessions:ExamSession[],profile?:ExamProfile){
+ const eligible=sessions.filter(s=>{
+  if(profile&&s.profile.version!==profile.version)return false;
+  if(!s.submittedAt||s.mode!=='timed'||!s.novel||s.assisted||s.paper.kind!=='reserve')return false;
+  const result=examScores(s);
+  return result.total!==null&&result.total>=s.profile.internalTarget.total&&s.profile.parts.every(p=>{
+   const score=result.scores[p.id];
+   return score!==null&&score>=s.profile.internalTarget.component&&
+    (p.id!=='writing'&&p.id!=='speaking'||result.sources[p.id]==='teacher-reported');
+  });
+ });
+ const dayOf=(s:ExamSession)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(s.startedAt));
+ const days=new Set(eligible.map(dayOf));
+ const met=eligible.some((a,i)=>eligible.slice(i+1).some(b=>a.profile.version===b.profile.version&&a.paper.id!==b.paper.id&&dayOf(a)!==dayOf(b)));
+ return {eligible,distinctDays:days.size,met};
 }

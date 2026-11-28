@@ -1,0 +1,1022 @@
+{
+  "G.B2.01.o1": {
+    "section": "contrasts",
+    "example": "Când am ajuns, trenul plecase.",
+    "genre": "Рассказ о выставке",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 81 · Verbul",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=81",
+      "note": "Примеры предпрошедшего и соотнесения с более поздним прошлым событием."
+    },
+    "transfer": true
+  },
+  "G.B2.01.o2": {
+    "section": "formation",
+    "example": "Ei plecaseră înainte să înceapă ploaia.",
+    "genre": "Дневник поездки",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.2.1.5.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.2.1.5.1",
+      "note": "Образование предпрошедшего, основы и личные окончания."
+    },
+    "transferPrompt": "Scrieți două rânduri din jurnalul unei excursii, unul din perspectiva grupului și unul despre ceilalți participanți. Spuneți ce avea deja pregătit fiecare grup înainte de plecare, folosind verbe la mai-mult-ca-perfect."
+  },
+  "G.B2.01.o3": {
+    "section": "formation",
+    "example": "Noi fuseserăm acolo înainte de renovare.",
+    "genre": "Пояснение свидетеля",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.2.1.5.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.2.1.5.1",
+      "note": "Образование предпрошедшего, основы и личные окончания."
+    },
+    "transferPrompt": "Un martor știa unde este arhiva, deși nu o vizitase înainte de mutare. Scrieți explicația lui la persoana I, folosind o formă negativă de mai-mult-ca-perfect cu verbul a fi."
+  },
+  "G.B2.02.o1": {
+    "section": "formation",
+    "example": "Tu ai fi ales alt traseu.",
+    "genre": "Письмо о решении",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 82 · Verbul",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=82",
+      "note": "Формы условного прошедшего и пример нереализованного условия."
+    },
+    "transferPrompt": "Un coleg și o colegă au refuzat o bursă. Scrieți din perspectiva lor, la persoana I plural, ce alegere ar fi făcut în alte condiții."
+  },
+  "G.B2.02.o2": {
+    "section": "contrasts",
+    "example": "Dacă aș ști, aș veni.",
+    "genre": "Записка о переносе занятия",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.2.4.2.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.2.4.2.2",
+      "note": "Употребление прошедшего условного. В работе курса время следствия определяется по новой ситуации."
+    },
+    "transferPrompt": "Mai puteți schimba ora de mâine, dar nu și ora întâlnirii de ieri. Formulați câte o posibilitate pentru fiecare întâlnire și marcați timpul."
+  },
+  "G.B2.02.o3": {
+    "section": "usage",
+    "example": "Dacă aș fi dormit, acum aș fi mai atent.",
+    "genre": "Письмо выпускнику",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.2.4.2.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.2.4.2.2",
+      "note": "Употребление прошедшего условного. В работе курса время следствия определяется по новой ситуации."
+    },
+    "transfer": true
+  },
+  "G.B2.03.o1": {
+    "section": "formation",
+    "example": "E posibil să fi plecat deja.",
+    "genre": "Сообщение секретарю",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.2.3.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.2.3.2",
+      "note": "Образование и употребление прошедшего конъюнктива."
+    },
+    "transferPrompt": "La ora 9, lista nu era în dosar. Un voluntar a intrat la 8.30. Scrieți-i secretarei o ipoteză despre dispariția listei, folosind conjunctivul perfect. Păstrați diferența dintre observație și presupunere."
+  },
+  "G.B2.03.o2": {
+    "section": "contrasts",
+    "example": "Mi-a cerut să aștept.",
+    "genre": "Передача указаний",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 7.3.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=7.3.1",
+      "note": "Подчинительные союзы как грамматические показатели."
+    },
+    "transferPrompt": "Mara spune: „Sala este liberă. Așteptați aici!” Transmiteți-i colegului ambele informații, separând constatarea de cerință."
+  },
+  "G.B2.03.o3": {
+    "section": "limits",
+    "example": "Se spune că ar fi plecat.",
+    "genre": "Новостная заметка",
+    "source": {
+      "title": "CEFR Companion Volume · Propositional precision, p. 141",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=141",
+      "note": "Шкала точности высказывания и степени уверенности. Конкретные формы иллюстрирует учебник."
+    },
+    "transferPrompt": "O singură sursă susține că directorul a demisionat. Redactați o propoziție de știre cu ar fi și atribuiți informația sursei."
+  },
+  "G.B2.04.o1": {
+    "section": "meaning",
+    "example": "Când a venit, eu terminasem deja.",
+    "genre": "Хронологический отчёт",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 81 · Verbul",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=81",
+      "note": "Примеры предпрошедшего и соотнесения с более поздним прошлым событием."
+    },
+    "transferPrompt": "Sistemul s-a oprit la 12.00. Administratorul salvase fișierul la 11.55. Porniți relatarea de la oprirea sistemului și recuperați evenimentul anterior."
+  },
+  "G.B2.04.o2": {
+    "section": "usage",
+    "example": "În fiecare vară, ea mergea la mare.",
+    "genre": "Воспоминание",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.2.1.3.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.2.1.3.2",
+      "note": "Употребление имперфекта для фона и повторяющихся действий."
+    },
+    "transferPrompt": "Descrieți în două fraze o dimineață obișnuită din copilărie și evenimentul unic care a întrerupt-o într-o zi."
+  },
+  "G.B2.04.o3": {
+    "section": "contrasts",
+    "example": "Ea veni devreme: în registru neutru, ea a venit devreme.",
+    "genre": "Нейтральный пересказ",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 81 · Verbul",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=81",
+      "note": "Формы и повествовательные примеры простого прошедшего."
+    },
+    "transferPrompt": "În povestire apare: „Portarul deschise fereastra și privi spre gară.” Rescrieți acțiunile într-un reportaj neutru despre ce s-a întâmplat."
+  },
+  "G.B2.05.o1": {
+    "section": "formation",
+    "example": "Mara vi-l trimite: vouă, planul.",
+    "genre": "Сообщение о передаче",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.1.7.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.1.7.1",
+      "note": "Положение двух кратких местоимений с глаголом в настоящем и составном прошедшем."
+    },
+    "transferPrompt": "Tu și colegii tăi primiți planul de la arhitect. Scrieți-le colegilor ce vă arată arhitectul, înlocuind destinatarul și planul cu pronume."
+  },
+  "G.B2.05.o2": {
+    "section": "formation",
+    "example": "Ei ni le explică: nouă, regulile.",
+    "genre": "Инструкция на кафедре",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.1.7.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.1.7.1",
+      "note": "Положение двух кратких местоимений с глаголом в настоящем и составном прошедшем."
+    },
+    "transferPrompt": "Mai întâi profesoara îți arată desenul, apoi fotografiile. Transmiteți cele două acțiuni unui prieten fără a repeta numele obiectelor."
+  },
+  "G.B2.05.o3": {
+    "section": "usage",
+    "example": "Nu vreau să i-l trimit încă.",
+    "genre": "Сообщение с просьбой",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.1.7.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.1.7.2",
+      "note": "Двойное сочетание дательного и винительного местоимений с конъюнктивом."
+    },
+    "transferPrompt": "Radu cere certificatul colegei, dar documentul trebuie verificat. Cereți-i asistentei să amâne predarea până luni. Folosiți o propoziție negativă cu să și două pronume în locul certificatului și al destinatarului."
+  },
+  "G.B2.06.o1": {
+    "section": "formation",
+    "example": "Ea ni le-a trimis: nouă, actele.",
+    "genre": "Отчёт о передаче",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.1.7.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.1.7.1",
+      "note": "Положение двух кратких местоимений с глаголом в настоящем и составном прошедшем."
+    },
+    "transferPrompt": "Ieri secretara le-a trimis studenților două formulare. Scrieți confirmarea din perspectiva studenților, înlocuind destinatarul și obiectele cu forme scurte."
+  },
+  "G.B2.06.o2": {
+    "section": "contrasts",
+    "example": "El mi-a dat-o: mie, cartea.",
+    "genre": "Уведомление о доставке",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.1.7.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.1.7.1",
+      "note": "Положение двух кратких местоимений с глаголом в настоящем и составном прошедшем."
+    },
+    "transferPrompt": "Vecina ți-a adus cheia ieri. Scrieți proprietarului despre predare, înlocuind cheia și destinatarul cu două pronume."
+  },
+  "G.B2.06.o3": {
+    "section": "usage",
+    "example": "Ei vi l-au adus: vouă, aparatul.",
+    "genre": "Протокол передачи",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.1.7.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.1.7.1",
+      "note": "Положение двух кратких местоимений с глаголом в настоящем и составном прошедшем."
+    },
+    "transferPrompt": "Comisia i-a dat jurnalistului raportul. Rescrieți anunțul cu membrii comisiei ca subiect la plural și cu două pronume în locul obiectelor."
+  },
+  "G.B2.07.o1": {
+    "section": "formation",
+    "example": "Dă-mi-l acum!",
+    "genre": "Инструкция коллеге",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.2.2.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.2.2.2",
+      "note": "Расположение краткого местоимения при положительном и отрицательном императиве."
+    },
+    "transferPrompt": "Aveți nevoie de agenda de pe masă. Cereți-i unui coleg să v-o arate, la imperativ afirmativ cu tu, înlocuind obiectul și destinatarul cu pronume."
+  },
+  "G.B2.07.o2": {
+    "section": "contrasts",
+    "example": "Nu mi-l da acum!",
+    "genre": "Предупреждение",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.2.2.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.2.2.2",
+      "note": "Расположение краткого местоимения при положительном и отрицательном императиве."
+    },
+    "transferPrompt": "Un prieten vrea să îți arate rezultatele înainte de final. Formulați un singur imperativ negativ cu două forme scurte."
+  },
+  "G.B2.07.o3": {
+    "section": "usage",
+    "example": "Ați putea să mi-l trimiteți?",
+    "genre": "Вежливый запрос",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.1.7.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.1.7.2",
+      "note": "Двойное сочетание дательного и винительного местоимений с конъюнктивом."
+    },
+    "transferPrompt": "Cereți-i unei persoane pe care nu o cunoașteți să vă retrimită harta. Folosiți o întrebare politicoasă și două pronume în propoziția cu să."
+  },
+  "G.B2.08.o1": {
+    "section": "formation",
+    "example": "Raportul acestui student este clar.",
+    "genre": "Опись документов",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.1.3.1.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.1.3.1.1",
+      "note": "Склонение с неопределённым артиклем, в том числе формы родительного и дательного падежей."
+    },
+    "transferPrompt": "În mapa unui arhitect nou se află o schiță. Scrieți eticheta care indică proprietarul, apoi propoziția prin care îi predați schița aceleiași persoane."
+  },
+  "G.B2.08.o2": {
+    "section": "usage",
+    "example": "Am citit propunerea noii directoare.",
+    "genre": "Протокол передачи",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.3.3",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.3.3",
+      "note": "Согласование прилагательных внутри именной группы по роду, числу и падежу."
+    },
+    "transferPrompt": "O nouă coordonatoare preia laboratorul. Precizați în două propoziții cui îi trimiteți cheia și a cui este semnătura pe fișă."
+  },
+  "G.B2.08.o3": {
+    "section": "formation",
+    "example": "Le-am răspuns acestor oameni.",
+    "genre": "Рассылка приглашений",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.1.3.1.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.1.3.1.1",
+      "note": "Склонение с неопределённым артиклем, в том числе формы родительного и дательного падежей."
+    },
+    "transferPrompt": "Trei echipe noi vor primi aceeași invitație. Scrieți cui îi aparține primul răspuns și cui le trimiteți programul, folosind grupuri la genitiv și dativ, inclusiv un demonstrativ la plural."
+  },
+  "G.B2.09.o1": {
+    "section": "formation",
+    "example": "Autorul ale cărui cărți le citesc vine mâine.",
+    "genre": "Каталог выставки",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 80 · Adjectivul pronominal relativ",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=80",
+      "note": "Падежные формы относительного определителя при существительном и пример связи с предшествующим именем."
+    },
+    "transferPrompt": "Prezentați o autoare care are doi editori și un autor care are două traducătoare. Uniți fiecare pereche de informații într-o propoziție relativă posesivă."
+  },
+  "G.B2.09.o2": {
+    "section": "usage",
+    "example": "Colegul căruia i-am scris răspunde.",
+    "genre": "Описание адресата",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.7.5",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.7.5",
+      "note": "Относительное care как местоимение и как определитель."
+    },
+    "transferPrompt": "În registru apar o colegă și doi tutori. Identificați în două propoziții relative cui i-ați trimis afișul și cui le-ați răspuns."
+  },
+  "G.B2.09.o3": {
+    "section": "contrasts",
+    "example": "Omul în casa căruia am stat este aici.",
+    "genre": "Описание городских зданий",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.7.5",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.7.5",
+      "note": "Относительное care как местоимение и как определитель."
+    },
+    "transfer": true
+  },
+  "G.B2.10.o1": {
+    "section": "meaning",
+    "example": "Rezultatul depinde de echipă.",
+    "genre": "Протокол обсуждения",
+    "source": {
+      "title": "CEFR Companion Volume · Vocabulary control, p. 132",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=132",
+      "note": "Шкала уместного выбора слова или сочетания. Конкретные сочетания разобраны в учебнике."
+    },
+    "transferPrompt": "Veți decide traseul după numărul de participanți și veți participa la ședință. Redactați două puncte pentru procesul-verbal cu a depinde și a participa."
+  },
+  "G.B2.10.o2": {
+    "section": "usage",
+    "example": "Conform regulilor, accesul este liber.",
+    "genre": "Служебное уведомление",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 6.2.3",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=6.2.3",
+      "note": "Предлоги, требующие дательного падежа."
+    },
+    "transferPrompt": "Mulțumiți unei directoare noi și spuneți că accesul este permis potrivit deciziei ei. Formulați ambele relații, folosind grupuri la dativ."
+  },
+  "G.B2.10.o3": {
+    "section": "formation",
+    "example": "În ciuda ploii, am plecat.",
+    "genre": "Отчёт о ремонте",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 6.2.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=6.2.2",
+      "note": "Предлоги, требующие родительного падежа."
+    },
+    "transferPrompt": "Deși strada era umedă, echipa a lucrat în fața clădirii. Reformulați raportul folosind două locuțiuni prepoziționale care cer genitivul."
+  },
+  "G.B2.11.o1": {
+    "section": "formation",
+    "example": "Înainte de a semna, citește.",
+    "genre": "Инструкция участнику",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.3.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.3.1",
+      "note": "Формы и синтаксическая роль инфинитива."
+    },
+    "transferPrompt": "Precizați scopul venirii la arhivă și ce trebuie verificat înaintea plecării. Folosiți câte un infinitiv în fiecare indicație."
+  },
+  "G.B2.11.o2": {
+    "section": "usage",
+    "example": "Citind mesajul, am observat data.",
+    "genre": "Полевой отчёт",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.3.3.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.3.3.2",
+      "note": "Употребление герундия в высказывании."
+    },
+    "transferPrompt": "Tehniciana a măsurat masa și a observat fisura. Uniți acțiunile printr-un gerunziu, astfel încât executantul să rămână fără echivoc."
+  },
+  "G.B2.11.o3": {
+    "section": "contrasts",
+    "example": "Mașina de spălat este nouă.",
+    "genre": "Опись оборудования",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.3.4",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.3.4",
+      "note": "Супин и его употребление."
+    },
+    "transferPrompt": "Etichetați un aparat destinat tăierii hârtiei. Adăugați o propoziție în care îi cereți unui coleg să taie o coală; distingeți destinația de acțiunea persoanei."
+  },
+  "G.B2.12.o1": {
+    "section": "meaning",
+    "example": "Am venit ca să discutăm.",
+    "genre": "Обоснование решения",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 90 · Cauză și consecință; Scop",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=90",
+      "note": "Языковые средства причины, следствия и цели."
+    },
+    "transferPrompt": "Ploaia a stricat un afiș. Voluntarii au mutat celelalte afișe pentru a le proteja. Explicați separat cauza pierderii și scopul mutării."
+  },
+  "G.B2.12.o2": {
+    "section": "formation",
+    "example": "Era atât de frig, încât am intrat.",
+    "genre": "Отчёт об испытании",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 84 · Conjuncții",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=84",
+      "note": "Следственные и соотносительные конструкции для связи степени и результата."
+    },
+    "transferPrompt": "În sală zgomotul era puternic și publicul nu auzea întrebările. Scrieți observația într-o structură care leagă intensitatea de consecință."
+  },
+  "G.B2.12.o3": {
+    "section": "usage",
+    "example": "Accept cu condiția să verificăm costul.",
+    "genre": "Условие соглашения",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 90 · Ipoteza",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=90",
+      "note": "Выражение условия и гипотезы."
+    },
+    "transferPrompt": "Propuneți o excursie dependentă de vreme și acceptați rezervarea numai dacă prețul include transportul. Marcați cele două condiții."
+  },
+  "G.B2.13.o1": {
+    "section": "contrasts",
+    "example": "Chiar dacă va ploua, plecăm.",
+    "genre": "Записка об условиях",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 90 · Concesia",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=90",
+      "note": "Союзные и именные средства выражения уступки."
+    },
+    "transferPrompt": "Se știe că drumul este lung; nu se știe dacă va ninge. Formulați decizia de a porni, distingând obstacolul cert de cel ipotetic."
+  },
+  "G.B2.13.o2": {
+    "section": "usage",
+    "example": "În ciuda costului, acceptăm.",
+    "genre": "Сравнение предложений",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 90 · Concesia",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=90",
+      "note": "Союзные и именные средства выражения уступки."
+    },
+    "transferPrompt": "Prima ofertă este scumpă și are garanție; a doua are livrare rapidă. Scrieți o comparație cu o concesie nominală și un contrast între oferte."
+  },
+  "G.B2.13.o3": {
+    "section": "formation",
+    "example": "Nu numai prețul, ci și calitatea contează.",
+    "genre": "Редактура объявления",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 7.2.2–7.2.3",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=7.2.2",
+      "note": "Противопоставление через ci и соотносительные союзы."
+    },
+    "transferPrompt": "Corectați afirmația că doar profesorii pot veni: participă și studenții. În altă frază rectificați ziua evenimentului, care va fi vineri și nu joi."
+  },
+  "G.B2.14.o1": {
+    "section": "formation",
+    "example": "M-a întrebat dacă vin.",
+    "genre": "Краткая запись интервью",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 7.3.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=7.3.1",
+      "note": "Подчинительные союзы как грамматические показатели."
+    },
+    "transferPrompt": "Ioana a spus: „Lucrez mâine” și a întrebat: „Veniți la întâlnire?” Transmiteți ambele replici unui coleg care nu a fost prezent."
+  },
+  "G.B2.14.o2": {
+    "section": "usage",
+    "example": "Mi-a cerut să vin.",
+    "genre": "Поручение после встречи",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 7.3.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=7.3.1",
+      "note": "Подчинительные союзы как грамматические показатели."
+    },
+    "transferPrompt": "Luni, directoarea i-a spus portarului: „Deschide sala marți.” Marți dimineață consemnați cererea pentru un coleg, precizând cine trebuie să deschidă."
+  },
+  "G.B2.14.o3": {
+    "section": "contrasts",
+    "example": "Luni a spus că va veni a doua zi.",
+    "genre": "Сокращённое интервью",
+    "source": {
+      "title": "CEFR Companion Volume · Processing text in writing, pp. 99–100",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=99",
+      "note": "Ориентир для письменного пересказа и передачи чужих мыслей. Румынские конструкции разобраны в главе."
+    },
+    "transfer": true
+  },
+  "G.B2.15.o1": {
+    "section": "formation",
+    "example": "Este posibil să fie închis.",
+    "genre": "Служебное предположение",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.2.3.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.2.3.2",
+      "note": "Образование и употребление прошедшего конъюнктива."
+    },
+    "transferPrompt": "La ora 8, lumina din laborator este stinsă. Exprimați două explicații posibile, una prin probabil și una printr-o construcție cu să; evitați un verdict."
+  },
+  "G.B2.15.o2": {
+    "section": "contrasts",
+    "example": "Nu este necesar să pleci.",
+    "genre": "Памятка посетителю",
+    "source": {
+      "title": "CEFR Companion Volume · Propositional precision, p. 141",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=141",
+      "note": "Шкала точности высказывания и степени уверенности. Конкретные формы иллюстрирует учебник."
+    },
+    "transferPrompt": "La expoziție fotografia este permisă, blițul este interzis, iar ghidul este opțional. Formulați trei indicații care păstrează diferențele."
+  },
+  "G.B2.15.o3": {
+    "section": "limits",
+    "example": "Din câte știu, programul rămâne valabil.",
+    "genre": "Сообщение путешественнику",
+    "source": {
+      "title": "CEFR Companion Volume · Propositional precision, p. 141",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=141",
+      "note": "Шкала точности высказывания и степени уверенности. Конкретные формы иллюстрирует учебник."
+    },
+    "transfer": true
+  },
+  "G.B2.16.o1": {
+    "section": "formation",
+    "example": "Documentele au fost verificate.",
+    "genre": "Музейная этикетка",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.4.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.4.2",
+      "note": "Образование пассива, согласование причастия и роль исполнителя."
+    },
+    "transferPrompt": "Atelierul a restaurat o icoană și două tablouri. Scrieți două etichete în care obiectele sunt subiectul, iar participiul se acordă cu ele."
+  },
+  "G.B2.16.o2": {
+    "section": "contrasts",
+    "example": "Comisia a verificat documentele.",
+    "genre": "Протокол приёмки",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.4.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.4.2",
+      "note": "Образование пассива, согласование причастия и роль исполнителя."
+    },
+    "transferPrompt": "Redactați constatarea „Tehnicienii au montat panourile” o dată din perspectiva echipei și o dată din perspectiva pieselor. Verificați acordul."
+  },
+  "G.B2.16.o3": {
+    "section": "usage",
+    "example": "Cererile se depun online.",
+    "genre": "Инструкция посетителю",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 4.4.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=4.4.2",
+      "note": "Образование пассива, согласование причастия и роль исполнителя."
+    },
+    "transferPrompt": "Anunțați cum se predau bagajele la muzeu, apoi precizați cine a verificat depozitul. Folosiți o construcție cu se și una cu agent exprimat."
+  },
+  "G.B2.17.o1": {
+    "section": "formation",
+    "example": "Creșterea costurilor ne preocupă.",
+    "genre": "Записка координатору",
+    "sourceTitle": "DOOM³ · creștere",
+    "transfer": true
+  },
+  "G.B2.17.o2": {
+    "section": "contrasts",
+    "example": "Am analizat propunerea colegilor.",
+    "genre": "Краткий отчёт",
+    "sourceTitle": "Ecaterina Brăguță · Nominalizarea verbală în limba română, pp. 298–299",
+    "transferPrompt": "Comisia a propus schimbarea, iar propunerea sa are trei pagini. Prezentați într-o frază actul de a propune și în alta documentul rezultat, fără a le confunda."
+  },
+  "G.B2.17.o3": {
+    "section": "usage",
+    "example": "Echipa va verifica datele până joi.",
+    "genre": "Записка координатору",
+    "sourceTitle": "Ecaterina Brăguță · Nominalizarea verbală în limba română, pp. 298–299",
+    "transfer": true
+  },
+  "G.B2.18.o1": {
+    "section": "formation",
+    "example": "Cartea am citit-o ieri.",
+    "genre": "Отчёт о документах",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.1.2.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.1.2.2",
+      "note": "Ударные и краткие формы в позиции прямого дополнения."
+    },
+    "transferPrompt": "Un coleg întreabă ce s-a întâmplat cu fișa și cu rapoartele. Ați completat fișa ieri; veți trimite rapoartele mâine. În răspuns, începeți fiecare propoziție cu documentul despre care vorbiți și folosiți cliticul corespunzător."
+  },
+  "G.B2.18.o2": {
+    "section": "usage",
+    "example": "Mie mi-a răspuns.",
+    "genre": "Уточнение получателя",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.1.3.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.1.3.2",
+      "note": "Ударные и краткие формы в позиции косвенного дополнения."
+    },
+    "transferPrompt": "Corectați impresia că planul le-a fost explicat doar colegilor. Precizați, prin contrast și dublare, că și vouă vi s-a explicat planul."
+  },
+  "G.B2.18.o3": {
+    "section": "contrasts",
+    "example": "A întârziat, ceea ce ne-a surprins.",
+    "genre": "Протокол совещания",
+    "source": {
+      "title": "CEFR Companion Volume · Coherence and cohesion, p. 140",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=140",
+      "note": "Шкала связи частей высказывания, в том числе средств отсылки."
+    },
+    "transferPrompt": "Două colege au întârziat, iar întârzierea a amânat votul. Redați legătura printr-un relativ care să trimită la întreaga situație, fără ambiguitate."
+  },
+  "G.B2.19.o1": {
+    "section": "formation",
+    "example": "Alegem cursul deoarece include practică.",
+    "genre": "Предложение библиотеке",
+    "source": {
+      "title": "CEFR Companion Volume · Reports and essays, p. 68",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=68",
+      "note": "Шкала письменной аргументации, пояснения причин и рассмотрения альтернатив."
+    },
+    "transfer": true
+  },
+  "G.B2.19.o2": {
+    "section": "usage",
+    "example": "Costul depășește bugetul; prin urmare, revizuim planul.",
+    "genre": "Аргументированная записка",
+    "source": {
+      "title": "CEFR Companion Volume · Reports and essays, p. 68",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=68",
+      "note": "Шкала письменной аргументации, пояснения причин и рассмотрения альтернатив."
+    },
+    "transferPrompt": "Un atelier de seară a atras 12 persoane într-o singură zi. Folosiți observația ca exemplu și formulați separat concluzia limitată pe care o susține."
+  },
+  "G.B2.19.o3": {
+    "section": "limits",
+    "example": "Din experiența mea, exercițiul ajută.",
+    "genre": "Предложение библиотеке",
+    "source": {
+      "title": "CEFR Companion Volume · Reports and essays, p. 68",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=68",
+      "note": "Шкала письменной аргументации, пояснения причин и рассмотрения альтернатив."
+    },
+    "transfer": true
+  },
+  "G.B2.20.o1": {
+    "section": "meaning",
+    "example": "Admit că există riscuri.",
+    "genre": "Письменный ответ на возражение",
+    "source": {
+      "title": "CEFR Companion Volume · Reports and essays, p. 68",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=68",
+      "note": "Шкала письменной аргументации, пояснения причин и рассмотрения альтернатив."
+    },
+    "transfer": true
+  },
+  "G.B2.20.o2": {
+    "section": "usage",
+    "example": "Pe de altă parte, crește costul.",
+    "genre": "Сопоставление решений",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 90 · Concesia",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=90",
+      "note": "Союзные и именные средства выражения уступки."
+    },
+    "transferPrompt": "O sală centrală costă mai mult, iar una de la periferie are puține legături de transport. Recunoașteți avantajul fiecăreia și comparați criteriile."
+  },
+  "G.B2.20.o3": {
+    "section": "contrasts",
+    "example": "Nu contest scopul, ci metoda.",
+    "genre": "Условие пересмотра",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 90 · Ipoteza",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=90",
+      "note": "Выражение условия и гипотезы."
+    },
+    "transferPrompt": "Comisia acceptă scopul unui test, dar contestă durata. Redactați corectura și precizați ce rezultat v-ar face să reconsiderați durata."
+  },
+  "G.B2.21.o1": {
+    "section": "formation",
+    "example": "Dumneavoastră puteți confirma?",
+    "genre": "Письмо адресату",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.2.1",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.2.1",
+      "note": "Личные формы и согласование при вежливом обращении к собеседнику."
+    },
+    "transferPrompt": "Anunțați o schimbare de oră separat unei prietene și directorului. În fiecare mesaj cereți confirmarea și păstrați aceeași adresare până la sfârșit."
+  },
+  "G.B2.21.o2": {
+    "section": "usage",
+    "example": "Stimată doamnă, vă scriu despre curs.",
+    "genre": "Письмо после собеседования",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 92 · Producerea mesajului scris",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=92",
+      "note": "Формальные письма, обращения и претензии в перечне текстов B2."
+    },
+    "transfer": true
+  },
+  "G.B2.21.o3": {
+    "section": "formation",
+    "example": "Vă rog să confirmați ora.",
+    "genre": "Официальный запрос",
+    "source": {
+      "title": "CEFR Companion Volume · Correspondence, p. 82",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=82",
+      "note": "Шкала письменного взаимодействия с конкретным адресатом. Румынские формулы и управление представлены в учебнике."
+    },
+    "transferPrompt": "Adresați-i secretarei o cerere de confirmare a sălii și mulțumiți-i pentru răspuns. Verificați forma verbului și construcția cu să."
+  },
+  "G.B2.22.o1": {
+    "section": "formation",
+    "example": "Am înțeles corect că amânăm?",
+    "genre": "Уточняющее сообщение",
+    "source": {
+      "title": "CEFR Companion Volume · Asking for clarification, p. 89",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=89",
+      "note": "Стратегия уточнения высказывания собеседника перед ответом."
+    },
+    "transferPrompt": "Un coleg scrie doar „Mutăm întâlnirea?”. Răspundeți cu o întrebare care verifică dacă propune altă oră sau alt loc, înainte de a accepta."
+  },
+  "G.B2.22.o2": {
+    "section": "usage",
+    "example": "Poate ar fi bine să verificăm.",
+    "genre": "Переписка соседей",
+    "source": {
+      "title": "CEFR Companion Volume · Sociolinguistic appropriateness, p. 136",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=136",
+      "note": "Регистровая уместность и выбор форм общения в зависимости от адресата."
+    },
+    "transfer": true
+  },
+  "G.B2.22.o3": {
+    "section": "contrasts",
+    "example": "Doar azi lucrăm aici.",
+    "genre": "Запрос на уточнение",
+    "source": {
+      "title": "CEFR Companion Volume · Propositional precision, p. 141",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=141",
+      "note": "Шкала точности высказывания и степени уверенности. Конкретные формы иллюстрирует учебник."
+    },
+    "transferPrompt": "Un afiș spune „Acces doar mâine”; un vecin crede că restricția este permanentă. Precizați limita temporală și ce rămâne de confirmat."
+  },
+  "G.B2.23.o1": {
+    "section": "formation",
+    "example": "Ne angajăm să trimitem versiunea finală.",
+    "genre": "Резюме переговоров",
+    "source": {
+      "title": "CEFR Companion Volume · Goal-oriented co-operation, p. 76",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=76",
+      "note": "Согласование совместных действий, предложений и дальнейших шагов."
+    },
+    "transfer": true
+  },
+  "G.B2.23.o2": {
+    "section": "usage",
+    "example": "Trimitem până vineri, la ora 16.",
+    "genre": "Подтверждение поставки",
+    "source": {
+      "title": "CEFR Companion Volume · Goal-oriented co-operation, p. 76",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=76",
+      "note": "Согласование совместных действий, предложений и дальнейших шагов."
+    },
+    "transferPrompt": "Oferta indică „săptămâna viitoare”. Cereți o dată-limită și un număr de exemplare, apoi formulați condiția în care acceptați oferta."
+  },
+  "G.B2.23.o3": {
+    "section": "limits",
+    "example": "Suntem de acord în principiu.",
+    "genre": "Деловая оговорка",
+    "source": {
+      "title": "CEFR Companion Volume · Propositional precision, p. 141",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=141",
+      "note": "Шкала точности высказывания и степени уверенности. Конкретные формы иллюстрирует учебник."
+    },
+    "transferPrompt": "Puteți garanta o probă până joi, dar livrarea întregului lot depinde de aprobare. Redactați două fraze în care faceți o concesie și delimitați garanția."
+  },
+  "G.B2.24.o1": {
+    "section": "usage",
+    "example": "Livrarea era prevăzută pentru marți.",
+    "genre": "Официальная претензия",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 92 · Producerea mesajului scris",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=92",
+      "note": "Формальные письма, обращения и претензии в перечне текстов B2."
+    },
+    "transferPrompt": "La 8 mai ați comandat două scaune; la 18 mai a sosit unul. Scrieți subiectul mesajului și constatarea care poate fi verificată din comandă."
+  },
+  "G.B2.24.o2": {
+    "section": "contrasts",
+    "example": "Aștept un răspuns scris.",
+    "genre": "Письмо с претензией",
+    "source": {
+      "title": "CEFR Companion Volume · Correspondence, p. 82",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=82",
+      "note": "Шкала письменного взаимодействия с конкретным адресатом. Румынские формулы и управление представлены в учебнике."
+    },
+    "transferPrompt": "Factura conține două taxe identice pentru aceeași livrare. Cereți o corectare precisă și specificați cum doriți să primiți răspunsul."
+  },
+  "G.B2.24.o3": {
+    "section": "formation",
+    "example": "Anexez copia confirmării.",
+    "genre": "Официальное предложение",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 92 · Producerea mesajului scris",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=92",
+      "note": "Формальные письма, обращения и претензии в перечне текстов B2."
+    },
+    "transfer": true
+  },
+  "G.B2.25.o1": {
+    "section": "formation",
+    "example": "Prin urmare, propunem un test.",
+    "genre": "Редактура эссе",
+    "source": {
+      "title": "CEFR Companion Volume · Reports and essays, p. 68",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=68",
+      "note": "Шкала письменной аргументации, пояснения причин и рассмотрения альтернатив."
+    },
+    "transfer": true
+  },
+  "G.B2.25.o2": {
+    "section": "depth",
+    "example": "Nu toate soluțiile, ci unele sunt potrivite.",
+    "genre": "Сокращение аргумента",
+    "source": {
+      "title": "CEFR Companion Volume · Coherence and cohesion, p. 140",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=140",
+      "note": "Шкала связи частей высказывания, в том числе средств отсылки."
+    },
+    "transfer": true
+  },
+  "G.B2.25.o3": {
+    "section": "limits",
+    "example": "Metoda este mai clară decât înainte.",
+    "genre": "Редакторское замечание",
+    "source": {
+      "title": "CEFR Companion Volume · Monitoring and repair, p. 70",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=70",
+      "note": "Самостоятельное обнаружение и исправление ошибки в собственном высказывании."
+    },
+    "transferPrompt": "Revizuiți „Măsurile propus este costisitoare, dar rezultatele pilotului pare promițător”. Scrieți versiunea corectă și precizați pe scurt ce substantive controlează acordul."
+  },
+  "G.B2.26.o1": {
+    "section": "formation",
+    "example": "Potrivit raportului, costul a crescut.",
+    "genre": "Синтез источников",
+    "sourceTitle": "CEFR Companion Volume · Processing text in writing, pp. 99–100",
+    "transfer": true
+  },
+  "G.B2.26.o2": {
+    "section": "contrasts",
+    "example": "Primul discută prețul, în timp ce al doilea discută accesul.",
+    "genre": "Сопоставление источников",
+    "sourceTitle": "CEFR Companion Volume · Processing text in writing, pp. 99–100",
+    "transfer": true
+  },
+  "G.B2.26.o3": {
+    "section": "limits",
+    "example": "Nu se precizează dacă datele sunt complete.",
+    "genre": "Аналитическая записка",
+    "sourceTitle": "CEFR Companion Volume · Processing text in writing, pp. 99–100",
+    "transfer": true
+  },
+  "G.B2.27.o1": {
+    "section": "formation",
+    "example": "Am cumpărat romanul dintr-o librărie.",
+    "genre": "Пересказ недоразумения",
+    "source": {
+      "title": "dexonline · librărie",
+      "url": "https://dexonline.ro/definitie/libr%C4%83rie",
+      "note": "Словарная статья для значения места, где покупают книги."
+    },
+    "transfer": true
+  },
+  "G.B2.27.o2": {
+    "section": "meaning",
+    "example": "Programul actual este diferit de cel vechi.",
+    "genre": "Пояснение к расписанию",
+    "source": {
+      "title": "dexonline · actual",
+      "url": "https://dexonline.ro/definitie/actual",
+      "note": "Статья иллюстрирует временное значение прилагательного."
+    },
+    "transferPrompt": "Noul orar intră în vigoare azi, dar se poate schimba din nou. Scrieți două propoziții cu actual și eventual, astfel încât cititorul să distingă prezentul de posibilitate."
+  },
+  "G.B2.27.o3": {
+    "section": "contrasts",
+    "example": "Am asistat la prezentare, fără să ajut.",
+    "genre": "Отчёт о стажировке",
+    "source": {
+      "title": "dexonline · asista",
+      "url": "https://dexonline.ro/definitie/asista",
+      "note": "Словарь различает присутствие на мероприятии и помощь человеку."
+    },
+    "transferPrompt": "La primul consult doar ați urmărit medicul; la al doilea l-ați ajutat. Descrieți ambele roluri folosind verbul a asista cu două construcții diferite."
+  },
+  "G.B2.28.o1": {
+    "section": "formation",
+    "example": "Organizatorul coordonează evenimentul.",
+    "genre": "Программа мероприятия",
+    "source": {
+      "title": "dexonline · organizator",
+      "url": "https://dexonline.ro/definitie/organizator",
+      "note": "Значение существительного, называющего исполнителя."
+    },
+    "transferPrompt": "Anunțați cine organizează un târg și cât durează pregătirea lui. Folosiți două substantive din aceeași familie, unul pentru persoană și unul pentru proces."
+  },
+  "G.B2.28.o2": {
+    "section": "contrasts",
+    "example": "Clarificarea termenului a durat o oră.",
+    "genre": "Служебная записка",
+    "source": {
+      "title": "dexonline · clarificare",
+      "url": "https://dexonline.ro/definitie/clarificare",
+      "note": "Существительное, называющее действие уточнения или его результат."
+    },
+    "transferPrompt": "Un contract este greu de citit. Separați într-un mesaj proprietatea pe care o doriți de intervenția necesară asupra unei clauze, folosind claritate și clarificare."
+  },
+  "G.B2.28.o3": {
+    "section": "formation",
+    "example": "Planul nu este clar: este neclar.",
+    "genre": "Редакторская помета",
+    "source": {
+      "title": "dexonline · neclar",
+      "url": "https://dexonline.ro/definitie/neclar",
+      "note": "Значение и формы прилагательного с отрицательной приставкой."
+    },
+    "transferPrompt": "Două instrucțiuni nu sunt clare, dar schițele pot fi citite. Înlocuiți explicațiile prin adjective derivate, acordate cu fiecare substantiv."
+  },
+  "G.B2.29.o1": {
+    "section": "formation",
+    "example": "Trebuie să luăm o decizie.",
+    "genre": "Протокол решения",
+    "source": {
+      "title": "CEFR Companion Volume · Vocabulary control, p. 132",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=132",
+      "note": "Шкала уместного выбора слова или сочетания. Конкретные сочетания разобраны в учебнике."
+    },
+    "transferPrompt": "Redactați două rânduri de proces-verbal: comisia a ales data și a intervenit pentru a scurta așteptarea. Folosiți combinațiile uzuale cu decizie și măsuri."
+  },
+  "G.B2.29.o2": {
+    "section": "usage",
+    "example": "Ținem cont de observații.",
+    "genre": "Отчёт о рассмотрении",
+    "source": {
+      "title": "dexonline · cont",
+      "url": "https://dexonline.ro/definitie/cont",
+      "note": "Статья содержит выражение a ține cont de и объясняет его смысл."
+    },
+    "transferPrompt": "Colegii au trimis observații și cer acces la anexe. Spuneți că observațiile au fost luate în considerare și unde se găsesc anexele, cu a ține cont și a avea acces."
+  },
+  "G.B2.29.o3": {
+    "section": "usage",
+    "example": "Îmi asum responsabilitatea.",
+    "genre": "Ответ на собеседовании",
+    "source": {
+      "title": "CEFR Companion Volume · Vocabulary control, p. 132",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=132",
+      "note": "Шкала уместного выбора слова или сочетания. Конкретные сочетания разобраны в учебнике."
+    },
+    "transfer": true
+  },
+  "G.B2.30.o1": {
+    "section": "formation",
+    "example": "Numărul a crescut cu cinci.",
+    "genre": "Комментарий к данным",
+    "sourceTitle": "CEFR Companion Volume · Explaining data in writing, p. 97",
+    "transferPrompt": "Într-un centru au fost 84 de înscrieri în aprilie și 96 în mai. Scrieți cifra inițială, cifra finală și diferența absolută; precizați unitatea."
+  },
+  "G.B2.30.o2": {
+    "section": "usage",
+    "example": "De la 20% la 30% înseamnă zece puncte procentuale.",
+    "genre": "Исправление статистической заметки",
+    "sourceTitle": "CEFR Companion Volume · Explaining data in writing, p. 97",
+    "transferPrompt": "În două sondaje comparabile, proporția studenților care aleg trenul a trecut de la 25% la 35%. Un coleg scrie că a crescut cu 10%. Corectați nota indicând atât diferența în puncte procentuale, cât și creșterea relativă față de primul sondaj."
+  },
+  "G.B2.30.o3": {
+    "section": "limits",
+    "example": "Aproximativ o sută de persoane au răspuns.",
+    "genre": "Комментарий к опросу",
+    "sourceTitle": "CEFR Companion Volume · Explaining data in writing, p. 97",
+    "transferPrompt": "Din 47 de respondenți voluntari, 29 preferă un curs de seară. Dați o proporție aproximativă și explicați ce nu puteți deduce despre efectul programului asupra prezenței."
+  },
+  "G.B2.31.o1": {
+    "section": "formation",
+    "example": "Scena sugerează izolarea personajului.",
+    "genre": "Рецензия на фильм",
+    "source": {
+      "title": "CEFR Companion Volume · Analysis and criticism of creative texts, p. 107",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=107",
+      "note": "Оценка художественного решения с учётом особенностей произведения."
+    },
+    "transferPrompt": "Filmul se termină cu un cadru fix al unei uși încuiate. Descrieți ce se vede, propuneți o interpretare și exprimați o apreciere, în trei fraze distincte."
+  },
+  "G.B2.31.o2": {
+    "section": "limits",
+    "example": "Cartea aș recomanda-o cititorilor curioși.",
+    "genre": "Рекомендация читателям",
+    "source": {
+      "title": "CEFR Companion Volume · Expressing a personal response to creative texts, p. 106",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=106",
+      "note": "Обоснованная личная реакция на произведение."
+    },
+    "transferPrompt": "Într-un roman scurt, dialogul este rar, dar descrierile sunt bogate. Recomandați-l unui grup precis de cititori și explicați alegerea."
+  },
+  "G.B2.31.o3": {
+    "section": "contrasts",
+    "example": "Prima recenzie apreciază lumina, iar a doua critică ritmul.",
+    "genre": "Сопоставление рецензий",
+    "source": {
+      "title": "CEFR Companion Volume · Analysis and criticism of creative texts, p. 107",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=107",
+      "note": "Оценка художественного решения с учётом особенностей произведения."
+    },
+    "transferPrompt": "Două cronici despre același spectacol spun: „Decorul auster concentrează atenția”; „Pauzele prea lungi rup tensiunea”. Comparați criteriile și spuneți dacă observațiile se exclud."
+  },
+  "G.B2.32.o1": {
+    "section": "formation",
+    "example": "Dacă am fi avut timp, am fi testat varianta.",
+    "genre": "Проектная записка",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 82 · Verbul",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=82",
+      "note": "Формы условного прошедшего и пример нереализованного условия."
+    },
+    "transferPrompt": "Un atelier a fost anulat după ce sala fusese inundată. Redactați nota de proiect, așezând evenimentele în timp și formulând o alternativă pe care echipa nu a putut-o aplica."
+  },
+  "G.B2.32.o2": {
+    "section": "formation",
+    "example": "Autoarea al cărei raport îl cităm participă.",
+    "genre": "Сообщение партнёрам",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 3.4.7.5",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=3.4.7.5",
+      "note": "Относительное care как местоимение и как определитель."
+    },
+    "transferPrompt": "Ioana a redactat raportul. Ieri i-ați trimis lui Vlad acest raport. Prezentați autoarea printr-o relativă posesivă și relatați predarea folosind două pronume scurte."
+  },
+  "G.B2.32.o3": {
+    "section": "contrasts",
+    "example": "Nu știm dacă efectul se menține.",
+    "genre": "Проектная рекомендация",
+    "source": {
+      "title": "CEFR Companion Volume · Reports and essays, p. 68",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=68",
+      "note": "Шкала письменной аргументации, пояснения причин и рассмотрения альтернатив."
+    },
+    "transferPrompt": "Registrul atelierului arată că 18 dintre cei 30 de înscriși au venit. Organizatoarea scrie că nu știe de ce au lipsit ceilalți. Atribuiți informațiile, formulați o ipoteză prudentă și propuneți cum ați verifica-o."
+  }
+}

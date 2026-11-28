@@ -158,7 +158,8 @@
           "explanation": "В начале слова în пишется î; â в România обозначает тот же гласный звук.",
           "hint": "Это буква с крышей в начале слова.",
           "tag": "sound-ai",
-          "skill": "grammar"
+          "skill": "grammar",
+          "strictSpelling": true
         },
         {
           "id": "A1.01.e105",

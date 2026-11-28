@@ -1,0 +1,77 @@
+{
+  "EX.B2.P1": {
+    "fragments": ["E", "G", "A", "D", "H", "F", "C", "B"],
+    "distractors": [
+      "Din acest motiv, părinții au considerat suficientă măsurarea distanței până la școală.",
+      "Odată marcate trecerile, nimeni nu a mai fost însărcinat cu urmărirea sesizărilor."
+    ],
+    "writing": [
+      {
+        "prompt": "Ați participat la atelier. Răspundeți coordonatoarei pe baza celor două mesaje. Explicați cum au afectat accesul și spațiul disponibil participarea la atelier. Propuneți două măsuri concrete și solicitați un răspuns înaintea întâlnirii următoare.",
+        "sources": [
+          {"title":"A · E-mail de la coordonatoarea centrului cultural","text":"Bună ziua, vă mulțumim pentru participarea la atelierul de fotografie de sâmbătă. Am vrea să pregătim mai bine următoarea ediție. Ne puteți trimite observațiile dumneavoastră despre organizare și două propuneri pe care le-am putea pune în practică?"},
+          {"title":"B · Mesajul trimis de o participantă după atelier","text":"În confirmare apărea adresa, dar nu și faptul că trebuia folosită intrarea laterală. Două persoane au intrat după prima demonstrație. La mesele de lucru nu mai erau locuri pentru toți. Explicațiile profesorului au fost clare."}
+        ],
+        "taskCriteria":["Свяжи каждый из двух фактов с последствием для участников.","Предложи два разных улучшения, запроси ответ и обратись к координатору вежливо."]
+      },
+      {
+        "prompt":"Un oraș poate investi fie într-o piață nouă, fie în bibliotecile de cartier. Citiți cele două opinii și scrieți pentru revista locală un eseu argumentativ. Susțineți o prioritate prin două argumente dezvoltate, răspundeți unei obiecții și formulați o concluzie.",
+        "sources":[
+          {"title":"A · Punctul de vedere al unei bibliotecare","text":"Un elev care nu are unde învăța și un adult care are nevoie de ajutor la calculator pot folosi aceeași clădire. Rafturile noi singure nu ne vor ajuta: avem nevoie și de personal."},
+          {"title":"B · Scrisoarea unui locuitor","text":"Piața poate rămâne deschisă și după terminarea programului instituțiilor. Mi-aș dori un loc în aer liber în care vecinii să se poată întâlni fără să facă o rezervare."}
+        ],
+        "taskCriteria":["Разверни два основания своего выбора через последствия для жителей.","Ответь на возражение другой стороны. В выводе уточни условие успеха выбранного проекта."]
+      }
+    ]
+  },
+  "EX.B2.R1": {
+    "fragments": ["G", "D", "F", "B", "H", "C", "A", "E"],
+    "distractors": [
+      "Din acest motiv, vizitatorii au primit câte o listă de prețuri pentru fiecare ingredient.",
+      "În cele din urmă, echipa a impus aceleași cantități în toate versiunile publicate."
+    ],
+    "writing": [
+      {
+        "prompt":"Pregătiți o întâlnire pentru douăzeci de persoane, dintre care trei nu consumă produse de origine animală. Comparați confirmarea cu documentul de livrare. Scrieți furnizorului, precizați ce lipsește și explicați consecința. Propuneți două soluții compatibile cu programul și cereți confirmarea uneia.",
+        "sources":[
+          {"title":"A · Confirmarea furnizorului","text":"Comanda nr. 48: sandvișuri pentru întâlnire și două platouri cu legume. Întâlnirea începe mâine la ora 10.00. Dacă observați diferențe, scrieți-ne astăzi până la ora 17.00. Putem discuta atât livrarea, cât și ridicarea de la sediu."},
+          {"title":"B · Nota persoanei care a primit pachetul","text":"Comanda 48 a sosit astăzi la ora stabilită. Am găsit numai sandvișurile, toate cu brânză sau carne. Am fotografiat pachetul înainte de a pune produsele la rece."}
+        ],
+        "taskCriteria":["Укажи заказ, недостающие позиции и конкретное последствие для гостей.","Предложи два осуществимых решения с учётом указанного времени и запроси подтверждение."]
+      },
+      {
+        "prompt":"Redacția unei reviste întreabă cine poate reduce mai mult risipa alimentară: cumpărătorii sau magazinele. Citiți opiniile și scrieți un eseu cu o poziție argumentată. Dezvoltați două argumente, discutați o obiecție și propuneți un mod de a verifica o măsură.",
+        "sources":[
+          {"title":"A · Comentariul unui cumpărător","text":"Locuiesc singur. Uneori aș lua o cantitate mică, dar produsul este disponibil numai într-un ambalaj mare. Mi-ar fi util să pot alege cantitatea de care am nevoie."},
+          {"title":"B · Mesajul unei administratoare de magazin","text":"Când oferim porții diferite, unii clienți aleg totuși pachetul cel mai mare. Cred că și planificarea meselor acasă poate reduce cantitatea pe care o aruncăm."}
+        ],
+        "taskCriteria":["Выдели две причины, которыми можно обосновать выбранную меру.","Учти роль второй стороны и предложи показатель, по которому можно проверить изменение."]
+      }
+    ]
+  },
+  "EX.B2.R2": {
+    "fragments": ["C", "E", "H", "A", "F", "B", "G", "D"],
+    "distractors": [
+      "Prin urmare, echipa a păstrat doar filmarea întreagă și a renunțat la fișele scrise.",
+      "Această concluzie i-a convins să amâne toate probele practice până după pensionarea tehnicianului."
+    ],
+    "writing": [
+      {
+        "prompt":"Urmați cursul de fotografie și lucrați în timpul zilei. Răspundeți coordonatoarei folosind propunerea și programul. Explicați o dificultate personală și un avantaj al schimbării, propuneți două alternative și întrebați cum se va lua decizia.",
+        "sources":[
+          {"title":"A · E-mail de la coordonatoarea cursului","text":"În prezent ne întâlnim seara. Am dori să mutăm toate întâlnirile dimineața, când putem fotografia în lumină naturală. Programul este încă în discuție. Ce ați propune ca să poată continua cât mai mulți participanți?"},
+          {"title":"B · Extras din program","text":"Grupa actuală: miercuri, ora 18.30. Varianta propusă pentru luna viitoare: miercuri, ora 9.00. Cursul cuprinde explicații în sală și exerciții practice în exterior."}
+        ],
+        "taskCriteria":["Свяжи ограничение и возможное преимущество с конкретным изменением в расписании.","Предложи два разных варианта и запроси информацию о процедуре решения."]
+      },
+      {
+        "prompt":"Un centru educațional poate finanța întâlniri de grup sau materiale de studiu individual. Scrieți un eseu pentru revista centrului. Formulați o prioritate, dezvoltați două argumente, răspundeți unei obiecții și identificați o categorie de cursanți pentru care opțiunea aleasă ar fi mai puțin potrivită.",
+        "sources":[
+          {"title":"A · Observația unei formatoare","text":"La ultima întâlnire, două persoane ajunseseră la aceeași soluție prin metode diferite. Discuția le-a ajutat să explice în ce situație ar alege fiecare metodă."},
+          {"title":"B · Mesajul unui cursant","text":"Lucrez în schimburi și nu ajung la fiecare întâlnire. Dacă pot relua o explicație când sunt liber, am timp să notez întrebările pe care vreau să le trimit."}
+        ],
+        "taskCriteria":["Подкрепи два аргумента объяснением механизма обучения.","Разбери возражение и назови конкретную группу, для которой выбранный формат менее удобен."]
+      }
+    ]
+  }
+}

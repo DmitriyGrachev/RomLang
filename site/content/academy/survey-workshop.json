@@ -1,0 +1,40 @@
+{
+  "id": "ACA.B2.13.survey",
+  "title": "От студенческого опроса к рекомендации",
+  "targetWords": [55, 95],
+  "prompt": "Redactați o scurtă recomandare pentru coordonatorul seminarelor. Folosiți ambele surse, precizați o limită a sondajului și propuneți un pas verificabil.",
+  "sources": [
+    {"title":"Rezultatele sondajului studențesc","byline":"Asociația studenților","text":"Dintre cei 60 de studenți care au răspuns la sondajul voluntar, 36 vor să primească materialele înainte de seminar. Facultatea are 240 de studenți."},
+    {"title":"Organizarea seminarelor în martie","byline":"Secretariatul facultății","text":"În luna martie, materialele pot fi trimise în avans la două dintre cele patru seminare. La cerere, studenții pot primi și copii tipărite."}
+  ],
+  "plan": ["Зафиксируй, кого опросили и кто ответил.","Сопоставь пожелание группы с возможностями секретариата.","Назови действие, срок и результат, который можно проверить."],
+  "model": "Sondajul arată că 36 dintre cei 60 de respondenți preferă să primească materialele în avans. Fiindcă participarea a fost voluntară, nu știm dacă majoritatea celor 240 de studenți ar alege această variantă. Secretariatul poate începe în martie cu două seminare și poate oferi copii tipărite la cerere. Recomand să testăm soluția timp de o lună și să întrebăm apoi participanții dacă materialele i-au ajutat să se pregătească.",
+  "annotations": ["Редакторский ориентир · 8/8 (2 + 2 + 2 + 2). Доля относится к ответившим, добровольность опроса ограничивает вывод.","Из второго документа выбрана выполнимая мера. Срок и вопрос для проверки даны явно.","Можно обосновать и решение отложить пробу. Убедительная позиция сохраняет данные обоих источников."],
+  "benchmarks": [
+    {"label":"Частично · 6/8 (1 + 1 + 2 + 2)","text":"În sondaj, 36 dintre cei 60 de respondenți au cerut materialele înainte de seminar. Cred că ar fi util să începem în martie cu cele două seminare pentru care secretariatul poate pregăti textele. Astfel, studenții interesați vor avea timp să citească înainte de curs. Dacă experiența este bună, putem păstra această variantă și în lunile următoare.","comment":"Знаменатель сохранён, но добровольность участия и предел обобщения не названы. «Dacă experiența este bună» требует наблюдаемого критерия. Итог 6/8 не закрывает обязательную точность 2/2."},
+    {"label":"Требует исправления · 2/8 (0 + 0 + 1 + 1)","text":"Am văzut sondajul și cred că decizia este simplă. Șaizeci la sută dintre toți studenții vor cursurile înainte de seminar, deci toată facultatea este de acord cu schimbarea. De luni, secretariatul trebuie să trimite toate materialele la toate cele patru seminare. Programul va fi sigur mai bun și nu mai avem nevoie de întrebări după aceea.","comment":"60% относится к ответившим. Секретариат может охватить два семинара. Предложи проверку результата и исправь trebuie să trimite на trebuie să trimită."}
+  ],
+  "rubric": [
+    {"criterion":"Данные и предел вывода","description":"К какой группе относятся 36 ответов и что известно об остальных?"},
+    {"criterion":"Второй источник и решение","description":"Согласуется ли предложение с возможностями секретариата и можно ли проверить его результат?"},
+    {"criterion":"Связность и регистр","description":"Виден ли переход от факта к рекомендации для координатора?"},
+    {"criterion":"Языковые формы","description":"Сохраняются ли смысл и согласование в числительных, местоимениях и глаголах?"}
+  ],
+  "ratingBands": [
+    ["Знаменатель или доля ошибочны.","Доля указана верно, предел выборки пропущен.","Указаны 36 из 60 и предел добровольного опроса."],
+    ["Сведения секретариата отсутствуют или искажены.","Сведения верны, но результат решения нельзя проверить.","Предложение выполнимо по второму источнику и содержит проверяемый шаг."],
+    ["Логика или адресат теряются.","Общий ход понятен, но переход или тон мешает.","Факт, объяснение и рекомендация связаны и подходят адресату."],
+    ["Ошибки меняют смысл основных утверждений.","Отдельные ошибки заметны, вывод понятен.","Формы передают участников, числа и действия точно."]
+  ],
+  "revisionFocus": ["Подчеркни в своей версии знаменатель и слова, которые ограничивают вывод.","Замени общую фразу о пользе конкретным вопросом, наблюдением или сроком."],
+  "transferPrompt": "Redactați o recomandare pentru directorul bibliotecii. Puneți în legătură cele două surse, precizați cui îi aparține preferința și propuneți o probă care poate fi evaluată.",
+  "transferSources": [
+    {"title":"Preferințe privind programul sălii","byline":"Chestionar completat voluntar la ieșire","text":"Dintre cei 45 de respondenți, 27 preferă ca sala să rămână deschisă după ora 18. Biblioteca are 300 de cititori înscriși."},
+    {"title":"Programul disponibil","byline":"Responsabila sălii","text":"În aprilie putem prelungi programul doar marțea, cu o oră. Putem înregistra numărul de intrări după ora 18 și putem primi observații scrise."}
+  ],
+  "transferRubric": [
+    {"criterion":"Выборка","description":"Отнеси 27 из 45 к заполнившим анкету; сохрани различие между ними и 300 читателями."},
+    {"criterion":"Условия пробы","description":"Свяжи пожелание с одним дополнительным часом по вторникам в апреле."},
+    {"criterion":"Результат","description":"Предложи способ узнать, используется ли дополнительное время, и срок обсуждения итога."}
+  ]
+}

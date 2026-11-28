@@ -253,7 +253,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Почему восемьдесят посещений не равны восьмидесяти людям?",
+            "prompt": "De ce nu putem spune că 80 de vizite înseamnă 80 de persoane diferite?",
             "answers": [
               "Некоторые приходили несколько раз."
             ],
@@ -270,7 +270,7 @@
           },
           {
             "type": "read",
-            "prompt": "Какова функция абзаца о дождливых вечерах?",
+            "prompt": "Ce rol are paragraful despre serile ploioase?",
             "answers": [
               "Ограничить вывод о причине колебаний."
             ],
@@ -287,7 +287,7 @@
           },
           {
             "type": "read",
-            "prompt": "Какая формулировка лучше соответствует анкетам?",
+            "prompt": "Care formulare redă cel mai fidel rezultatele chestionarelor?",
             "answers": [
               "Большинство ответивших просят продолжить вечерний график."
             ],
@@ -330,7 +330,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Оспаривает ли Ирина количество отремонтированных вещей?",
+            "prompt": "Contestă Irina numărul obiectelor reparate?",
             "answers": [
               "Нет, она оспаривает расширенные выводы."
             ],
@@ -347,7 +347,7 @@
           },
           {
             "type": "read",
-            "prompt": "Зачем упомянута лампа?",
+            "prompt": "De ce este menționată lampa?",
             "answers": [
               "Как конкретный пример для живого, но точного текста."
             ],
@@ -364,7 +364,7 @@
           },
           {
             "type": "read",
-            "prompt": "Что означает astfel в последнем абзаце?",
+            "prompt": "La ce se referă „astfel” în ultimul paragraf?",
             "answers": [
               "Указывает на результат предложенных правок."
             ],
@@ -510,8 +510,8 @@
     ],
     "writing": {
       "id": "ACA.B2.01.write",
-      "title": "Самостоятельное письмо",
-      "prompt": "Напишите редактору 180–240 слов: отделите два проверяемых факта об эксперименте от оценки; исправьте обобщение; предложите дальнейшую проверку. Все данные придумайте и обозначьте как учебные.",
+      "title": "Письмо редактору о пробном графике",
+      "prompt": "Scrieți redacției despre programul de seară al centrului. Separați două fapte verificabile de o apreciere, corectați generalizarea din titlu și propuneți o verificare înaintea unei decizii definitive.",
       "targetWords": [
         180,
         240
@@ -551,7 +551,52 @@
         "Разведите число посещений и людей.",
         "Удалите несовместимые маркеры уверенности."
       ],
-      "transferPrompt": "Отредактируйте сообщение о пробной работе кружка: три успешных занятия ещё не подтверждают пользу для всех жителей."
+      "transferPrompt": "Revizuiți pentru buletinul cartierului anunțul clubului după trei ateliere. Publicați informația verificată, atribuiți opinia și propuneți o verificare a interesului locuitorilor care nu au participat.",
+      "transferRubric": [
+        {
+          "criterion": "Факт и оценка",
+          "description": "Укажи число занятий и источник отзыва. Слова участника остаются его личной оценкой."
+        },
+        {
+          "criterion": "Кому адресован вывод",
+          "description": "Проверь, не стали ли три занятия доказательством пользы для всего района."
+        },
+        {
+          "criterion": "Проверка интереса",
+          "description": "Предложи способ узнать мнение тех, кто ещё не приходил."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Registrul centrului",
+          "byline": "Recepția centrului",
+          "text": "În prima săptămână, centrul a fost folosit în fiecare seară. În registru apar 40 de intrări. O persoană care revine este înregistrată din nou."
+        },
+        {
+          "title": "Titlu propus",
+          "byline": "Redacția buletinului",
+          "text": "Patruzeci de locuitori noi într-o săptămână! Programul de seară este soluția ideală pentru întregul cartier."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Anunț pentru publicare",
+          "byline": "Coordonatorul clubului",
+          "text": "Am ținut trei ateliere cu sala plină. O participantă ne-a scris: „Mi-a fost de folos.” Prin urmare, clubul îi ajută pe toți locuitorii."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Au fost patruzeci de vizite. Cred că programul merită păstrat.",
+          "comment": "Счётчик назван верно. Укажи второй факт и кого ещё нужно опросить."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Toți locuitorii preferă programul de seară.",
+          "comment": "Замени всеобщий вывод сведениями из журнала."
+        }
+      ]
     },
     "checkpoint": [
       {
@@ -875,7 +920,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Что уже произошло к приходу Ирины?",
+            "prompt": "Ce se întâmplase deja când a sosit Irina?",
             "answers": [
               "Фотографии доставили и перенесли в шкаф."
             ],
@@ -892,7 +937,7 @@
           },
           {
             "type": "read",
-            "prompt": "Почему старый список вводил в заблуждение?",
+            "prompt": "De ce inducea în eroare lista veche?",
             "answers": [
               "В нём оставалось имя отменённого курьера."
             ],
@@ -909,7 +954,7 @@
           },
           {
             "type": "read",
-            "prompt": "Зачем в отчёте различают своевременную доставку и сбой передачи информации?",
+            "prompt": "De ce distinge raportul între livrarea la timp și problema de comunicare?",
             "answers": [
               "Уточнить вид сбоя для выбора решения."
             ],
@@ -952,7 +997,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Почему дневник тревожнее семейного рассказа?",
+            "prompt": "De ce este jurnalul mai neliniștitor decât povestirea familiei?",
             "answers": [
               "В момент записи исход ещё не был известен."
             ],
@@ -969,7 +1014,7 @@
           },
           {
             "type": "read",
-            "prompt": "Что произошло до покупки билета?",
+            "prompt": "Ce se întâmplase înainte de cumpărarea biletului?",
             "answers": [
               "Два года работы в мастерской."
             ],
@@ -986,7 +1031,7 @@
           },
           {
             "type": "read",
-            "prompt": "Какую функцию имеет mirosea?",
+            "prompt": "Ce rol are forma „mirosea” în acest pasaj?",
             "answers": [
               "Описывает фон сцены."
             ],
@@ -1132,8 +1177,8 @@
     ],
     "writing": {
       "id": "ACA.B2.02.write",
-      "title": "Самостоятельное письмо",
-      "prompt": "Восстановите в письме историю доступа к вымышленному мероприятию по двум противоречивым свидетельствам. Используйте все три прошедших времени по функции.",
+      "title": "Письмо о сорванной встрече",
+      "prompt": "Reconstituiți într-o scrisoare accesul la întâlnire pe baza celor două mărturii. Explicați de ce relatările par contradictorii. Folosiți imperfectul pentru fundal, perfectul compus pentru evenimente și mai-mult-ca-perfectul pentru un fapt anterior.",
       "targetWords": [
         180,
         240
@@ -1173,7 +1218,52 @@
         "Не подменяйте впечатление фактом.",
         "Сохраните порядок событий при пересказе."
       ],
-      "transferPrompt": "Перескажите историю от имени участника, приехавшего после начала встречи, сохранив все временные отношения."
+      "transferPrompt": "Relatați incidentul din perspectiva unui participant ajuns după începerea întâlnirii. Deosebiți ceea ce ați văzut de ceea ce ați aflat ulterior. Reconstruiți ordinea faptelor pentru organizator.",
+      "transferRubric": [
+        {
+          "criterion": "Два момента",
+          "description": "Отдели приход в 18:20 от уже начавшегося в 18:10 обсуждения."
+        },
+        {
+          "criterion": "Рассказчик",
+          "description": "Участник сам видел табличку, о звонке узнал после встречи."
+        },
+        {
+          "criterion": "Хронология на письме",
+          "description": "Объясни употребление одного imperfect и одного mai-mult-ca-perfect на своей временной линии."
+        }
+      ],
+      "sources": [
+        {
+          "title": "La intrarea principală",
+          "byline": "Elena, participantă",
+          "text": "Am ajuns la ora 19. Ușa era încuiată și nu am văzut niciun anunț. Am crezut că întâlnirea fusese anulată."
+        },
+        {
+          "title": "În sală",
+          "byline": "Administratorul centrului",
+          "text": "La 18 am anunțat organizatorii că se folosește intrarea laterală. Lista mea nu îi includea pe participanți. Voluntarii pregăteau sala când au intrat primii doi participanți. Am început la 19:15."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Jurnal de întâlnire",
+          "byline": "Participantul întârziat",
+          "text": "Am ajuns la 18:20. Pe ușa din față era un afiș cu o săgeată. În sala mică, oamenii discutau deja. După ședință, Ana mi-a spus că telefonase administratorului la 17:40 și că discuția începuse la 18:10."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Elena a găsit ușa închisă. Administratorul a trimis un mesaj.",
+          "comment": "Отношение двух моментов неясно. Было ли сообщение до прихода Елены?"
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Întâlnirea a fost anulată, fiindcă Elena a plecat.",
+          "comment": "Внутри уже готовили зал. Отметь отмену как предположение Елены."
+        }
+      ]
     },
     "checkpoint": [
       {
@@ -1497,7 +1587,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Почему ранняя бронь не гарантировала поездку?",
+            "prompt": "De ce o rezervare mai timpurie nu ar fi garantat călătoria?",
             "answers": [
               "Маршрут позже закрыли для работ."
             ],
@@ -1514,7 +1604,7 @@
           },
           {
             "type": "read",
-            "prompt": "Какое скрытое расхождение обнаружилось?",
+            "prompt": "Ce neînțelegere a ieșit la iveală?",
             "answers": [
               "Для участников была различна допустимость смены места."
             ],
@@ -1531,7 +1621,7 @@
           },
           {
             "type": "read",
-            "prompt": "Какова функция chiar dacă в конце?",
+            "prompt": "Ce rol are „chiar dacă” spre final?",
             "answers": [
               "Ограничивает пользу предлагаемого правила."
             ],
@@ -1574,7 +1664,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Как автор оценивает прошлые возможные доходы?",
+            "prompt": "Cum prezintă autorul veniturile care ar fi putut fi obținute?",
             "answers": [
               "Они не подтверждены как реальная потеря."
             ],
@@ -1591,7 +1681,7 @@
           },
           {
             "type": "read",
-            "prompt": "Зачем предусмотрен возврат к старому графику?",
+            "prompt": "De ce este prevăzută posibilitatea de a reveni la vechiul program?",
             "answers": [
               "Чтобы сделать пробу обратимой."
             ],
@@ -1608,7 +1698,7 @@
           },
           {
             "type": "read",
-            "prompt": "С чем сопоставлена простота первого варианта?",
+            "prompt": "Cu ce este pusă în balanță simplitatea primei variante?",
             "answers": [
               "С редким использованием общего помещения."
             ],
@@ -1754,8 +1844,8 @@
     ],
     "writing": {
       "id": "ACA.B2.03.write",
-      "title": "Самостоятельное письмо",
-      "prompt": "Напишите разбор отменённого учебного мероприятия: реальная причина, две альтернативы прошлого, предел их возможного эффекта, новая процедура.",
+      "title": "Разбор отменённой мастерской",
+      "prompt": "Redactați o analiză a anulării atelierului. Precizați cauza confirmată, prezentați două alternative care ar fi fost posibile și explicați ce ar fi rămas incert. Propuneți o procedură pentru ediția următoare.",
       "targetWords": [
         180,
         240
@@ -1795,7 +1885,47 @@
         "Не согласуйте причастие с родом.",
         "Уточните временной план каждого условия."
       ],
-      "transferPrompt": "Сравните раннее решение и позднюю реакцию при организации выставки; объясните, чего раннее решение всё равно не гарантировало бы."
+      "transferPrompt": "Redactați o notă după amânarea expoziției. Comparați o decizie timpurie cu reacția din ziua montării. Arătați ce ar fi putut preveni fiecare și ce nu ar fi garantat nici decizia luată la timp.",
+      "transferRubric": [
+        {
+          "criterion": "Момент решения",
+          "description": "Укажи, когда выяснили размеры и когда узнали об отсутствии фургона."
+        },
+        {
+          "criterion": "Нереализованная возможность",
+          "description": "Свяжи ранний замер с конкретным возможным изменением в плане."
+        },
+        {
+          "criterion": "Предел решения",
+          "description": "Своевременный замер сам по себе не обеспечил бы транспорт."
+        }
+      ],
+      "sources": [
+        {
+          "title": "După anulare",
+          "byline": "Echipa atelierului",
+          "text": "Sala fusese promisă verbal, dar în calendar apărea alt eveniment. Am aflat abia în dimineața atelierului. Firma care transporta materialele nu confirmase ora livrării."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Calendarul expoziției",
+          "byline": "Echipa de montaj",
+          "text": "Cu o săptămână înainte aveam dimensiunile panourilor, dar nu măsuraserăm ușa. În ziua montării, două panouri nu au încăput. Abia atunci am aflat că furgoneta de rezervă era indisponibilă."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Dacă am fi confirmat sala, am fi putut avertiza participanții.",
+          "comment": "Названа одна альтернатива. Добавь решение для материалов."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Dacă am fi verificat sala, transportul ar fi fost sigur.",
+          "comment": "Проверка зала не подтверждает доставку."
+        }
+      ]
     },
     "checkpoint": [
       {
@@ -2119,7 +2249,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Кто должен был подтвердить регистрацию?",
+            "prompt": "Cine trebuia să confirme înregistrarea?",
             "answers": [
               "Михай."
             ],
@@ -2136,7 +2266,7 @@
           },
           {
             "type": "read",
-            "prompt": "Зачем повторили имя Елены?",
+            "prompt": "De ce a fost repetat numele Elenei?",
             "answers": [
               "Чтобы устранить два возможных значения ei."
             ],
@@ -2153,7 +2283,7 @@
           },
           {
             "type": "read",
-            "prompt": "Чем отличается последняя грамматическая правка от первой?",
+            "prompt": "Prin ce se deosebește ultima corectură gramaticală de prima?",
             "answers": [
               "Она исправляет согласование, а не адресата."
             ],
@@ -2196,7 +2326,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Что конструкция al cărui позволила установить?",
+            "prompt": "Ce a putut stabili arhivista cu ajutorul construcției „al cărui”?",
             "answers": [
               "Мужской род владельца тетради."
             ],
@@ -2213,7 +2343,7 @@
           },
           {
             "type": "read",
-            "prompt": "Почему оставлена помета об неизвестном адресате?",
+            "prompt": "De ce a păstrat mențiunea despre destinatarul necunoscut?",
             "answers": [
               "i могло относиться к двум людям."
             ],
@@ -2230,7 +2360,7 @@
           },
           {
             "type": "read",
-            "prompt": "Какова позиция Лидии относительно повторов?",
+            "prompt": "Ce părere are Lidia despre repetarea unui nume sau a unui substantiv?",
             "answers": [
               "Нужные для точности повторы следует сохранять."
             ],
@@ -2374,8 +2504,8 @@
     ],
     "writing": {
       "id": "ACA.B2.04.write",
-      "title": "Самостоятельное письмо",
-      "prompt": "Перепишите письмо о трёх участниках проекта: явно распределите владельца документа, отправителя и получателя; используйте al cărui и две конструкции с клитиками.",
+      "title": "Сопроводительное письмо к заявке",
+      "prompt": "Rescrieți mesajul către doamna Pop. Precizați cui îi aparține fiecare document, cine îl transmite și cine îl primește. Folosiți o construcție cu pronumele relativ la genitiv și două construcții cu pronume personale neaccentuate. Încheiați cu o solicitare precisă.",
       "targetWords": [
         180,
         240
@@ -2415,7 +2545,52 @@
         "Проверьте две стороны согласования al cărui.",
         "Уточните, какое подтверждение требуется."
       ],
-      "transferPrompt": "Напишите письмо о двух авторах, редакторе и двух разных приложениях, не оставив неясных получателей."
+      "transferPrompt": "Scrieți editorului două paragrafe despre cele două anexe. Precizați cine le-a scris și cui trebuie să îi fie trimisă fiecare. Reformulați fraza ambiguă astfel încât un coleg nou să poată distribui documentele.",
+      "transferRubric": [
+        {
+          "criterion": "Авторство",
+          "description": "Правильно соотнеси двух авторов со схемой и перечнем."
+        },
+        {
+          "criterion": "Получатели",
+          "description": "Назови адресата каждого вложения в самом письме."
+        },
+        {
+          "criterion": "Связность",
+          "description": "Проверь, можно ли восстановить адресата каждого îi или i- из ближайшей фразы."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Documentele",
+          "byline": "Secretariatul proiectului",
+          "text": "Elena coordonează proiectul și a redactat cererea pentru sală. Ioana a verificat datele. Mihai înregistrează cererile. Raportul separat i-a fost deja transmis lui Mihai."
+        },
+        {
+          "title": "Mesaj de clarificat",
+          "byline": "Ana, expeditor",
+          "text": "Elena a vorbit cu Ioana despre cererea ei. I-am trimis-o după verificare. Vă rog să confirmați."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Instrucțiuni pentru distribuire",
+          "byline": "Editorul",
+          "text": "Radu a desenat schema, iar Mara a scris lista materialelor. Schema trebuie trimisă tehnicienei, lista trebuie trimisă administratorului. Mesajul „i-am trimis anexa lui” a creat confuzie."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Elena a redactat cererea. I-am trimis-o după verificare.",
+          "comment": "Уточни, кто получил документ."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Ioana a verificat cererea Elenei. Ea i-a trimis-o ei.",
+          "comment": "Замени неоднозначные местоимения именами и проверь, кто отправитель."
+        }
+      ]
     },
     "checkpoint": [
       {
@@ -2739,7 +2914,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Почему убрали длинные извинения другу?",
+            "prompt": "De ce au fost scurtate scuzele din mesajul către prieten?",
             "answers": [
               "Прямая ясная просьба соответствовала отношениям."
             ],
@@ -2756,7 +2931,7 @@
           },
           {
             "type": "read",
-            "prompt": "Что не так с длинным официальным письмом?",
+            "prompt": "Ce problemă avea scrisoarea oficială prea lungă?",
             "answers": [
               "Главная просьба терялась среди формул."
             ],
@@ -2773,7 +2948,7 @@
           },
           {
             "type": "read",
-            "prompt": "Почему ответ не следовало сразу считать критикой?",
+            "prompt": "De ce nu trebuia interpretat imediat răspunsul drept o critică?",
             "answers": [
               "Косвенная формулировка допускает разные намерения."
             ],
@@ -2816,7 +2991,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Как автор смягчает возражение?",
+            "prompt": "Cum formulează autorul obiecția pentru a păstra un ton politicos?",
             "answers": [
               "Признаёт цель адресата и объясняет ограничение."
             ],
@@ -2833,7 +3008,7 @@
           },
           {
             "type": "read",
-            "prompt": "О чём уточняющий вопрос?",
+            "prompt": "Ce urmărește întrebarea de clarificare?",
             "answers": [
               "О границах запрета возвращаться к обсуждению."
             ],
@@ -2850,7 +3025,7 @@
           },
           {
             "type": "read",
-            "prompt": "Почему нужна опция до четверга?",
+            "prompt": "De ce trebuie aleasă o variantă până joi?",
             "answers": [
               "Для распределения пятничных задач."
             ],
@@ -2998,8 +3173,8 @@
     ],
     "writing": {
       "id": "ACA.B2.05.write",
-      "title": "Самостоятельное письмо",
-      "prompt": "Напишите организации вежливое возражение против срока, предложите две реальные альтернативы и проверьте смысл одной неоднозначной фразы.",
+      "title": "Возражение о сроке сдачи",
+      "prompt": "Răspundeți organizației care a stabilit termenul de predare. Formulați o obiecție politicoasă, propuneți două soluții realizabile și cereți să fie clarificată o formulare ambiguă.",
       "targetWords": [
         180,
         240
@@ -3039,7 +3214,52 @@
         "Свяжите каждый срок с причиной.",
         "Уберите личные оценки адресата."
       ],
-      "transferPrompt": "Передайте ту же просьбу другу и новому коллеге; после двух коротких вариантов объясните в основном тексте, какие факты вы сохранили."
+      "transferPrompt": "Redactați două mesaje cu aceeași solicitare: unul către un prieten, celălalt către o colegă pe care abia ați cunoscut-o. Adăugați o scurtă notă în care explicați ce informație ați păstrat și cum ați adaptat registrul.",
+      "transferRubric": [
+        {
+          "criterion": "Общие факты",
+          "description": "В обеих версиях просьбы совпадают место, время и нужное действие."
+        },
+        {
+          "criterion": "Два адресата",
+          "description": "Сохрани различие между формами tu и dumneavoastră во всём сообщении."
+        },
+        {
+          "criterion": "Редакторская заметка",
+          "description": "Приведи конкретную пару формулировок из своих сообщений и объясни выбор."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Termenul",
+          "byline": "Organizatorii",
+          "text": "Vă rugăm să predați vineri dimineață materialele, fără alte intervenții."
+        },
+        {
+          "title": "Stadiul documentului",
+          "byline": "Responsabila verificării",
+          "text": "Datele despre ultimele două activități vor fi confirmate joi seara. Restul paginilor sunt aprobate. Vineri nu putem reverifica tot tabelul înainte de predare."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Solicitarea",
+          "byline": "Agenda echipei",
+          "text": "Cele două copii ale planului trebuie aduse joi la ora 16 în sala 2. Fiecare destinatar primește separat aceeași rugăminte."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Vă propun să predăm vineri paginile aprobate și luni restul.",
+          "comment": "Вариант выполним. Нужны вторая возможность и вопрос о правках."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Schimbați termenul. Nu putem vineri.",
+          "comment": "Добавь проверяемую причину и срок для каждого варианта."
+        }
+      ]
     },
     "checkpoint": [
       {
@@ -3363,7 +3583,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Что изменил вопрос Елены?",
+            "prompt": "Ce a schimbat întrebarea Elenei în discuție?",
             "answers": [
               "Разделил типы работы вместо простого выбора времени."
             ],
@@ -3380,7 +3600,7 @@
           },
           {
             "type": "read",
-            "prompt": "Почему оставили только один вечер пробы?",
+            "prompt": "De ce a rămas în program o singură seară de probă?",
             "answers": [
               "Сорина могла обеспечить ответственное присутствие один вечер."
             ],
@@ -3397,7 +3617,7 @@
           },
           {
             "type": "read",
-            "prompt": "Зачем отдельно отмечен несогласный участник?",
+            "prompt": "De ce este consemnată separat obiecția unui participant?",
             "answers": [
               "Чтобы не приравнять согласие на пробу к единодушию во всём."
             ],
@@ -3440,7 +3660,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Какой интерес администрации отражён в сокращении панелей?",
+            "prompt": "Cărei nevoi a administrației îi răspunde reducerea numărului de panouri?",
             "answers": [
               "Сохранение прохода к залам."
             ],
@@ -3457,7 +3677,7 @@
           },
           {
             "type": "read",
-            "prompt": "Каков статус будущих выставок?",
+            "prompt": "Ce s-a stabilit în privința expozițiilor viitoare?",
             "answers": [
               "Они остаются предметом отдельного решения."
             ],
@@ -3474,7 +3694,7 @@
           },
           {
             "type": "read",
-            "prompt": "Для чего предложены точечные корректировки резюме?",
+            "prompt": "De ce li se cere participanților să indice punctual ce ar corecta în rezumat?",
             "answers": [
               "Чтобы получить один общий текст соглашения."
             ],
@@ -3620,8 +3840,8 @@
     ],
     "writing": {
       "id": "ACA.B2.06.write",
-      "title": "Самостоятельное письмо",
-      "prompt": "В письменной дискуссии предложите компромисс между двумя несовместимыми исходными предпочтениями; ответьте на возражение и зафиксируйте границы согласия.",
+      "title": "Компромисс о графике выставки",
+      "prompt": "Propuneți echipei o soluție pentru programul expoziției. Prezentați ambele puncte de vedere, răspundeți unei obiecții și precizați ce își asumă fiecare parte. Indicați ce rămâne de negociat.",
       "targetWords": [
         180,
         240
@@ -3661,7 +3881,52 @@
         "У каждой обязанности укажите исполнителя.",
         "Отметьте нерешённый вопрос."
       ],
-      "transferPrompt": "В письме группе согласуйте пробный график общего сада при разных возможностях ухода, сохранив позицию несогласного участника."
+      "transferPrompt": "Propuneți grupului un program de probă pentru îngrijirea grădinii. Negociați pe baza disponibilității celor doi participanți, consemnați obiecția rămasă și indicați când veți revedea programul.",
+      "transferRubric": [
+        {
+          "criterion": "Расписание",
+          "description": "Распредели утреннюю и вечернюю работу с учётом доступности каждого."
+        },
+        {
+          "criterion": "Возражение",
+          "description": "Укажи, кто не согласился с обязательной субботой, и оставь вопрос открытым."
+        },
+        {
+          "criterion": "Пробное соглашение",
+          "description": "Назови срок, ответственных и способ пересмотра."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Perioada expoziției",
+          "byline": "Echipa expoziției",
+          "text": "Trei zile sunt prea puține pentru vizitatori. Putem renunța la o parte dintre panouri, dacă imaginile principale rămân lizibile."
+        },
+        {
+          "title": "Folosirea holului",
+          "byline": "Administrația",
+          "text": "Holul trebuie să rămână liber pentru activitățile obișnuite. Următorul eveniment va începe peste două săptămâni. Nu am discutat un acord anual."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Îngrijirea grădinii",
+          "byline": "Alina și Victor",
+          "text": "Alina: „Pot uda dimineața în timpul săptămânii.” Victor: „Eu vin seara. Nu pot promite că vin în fiecare sâmbătă.” Grupul dorește un program de probă pentru două săptămâni."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Putem păstra expoziția zece zile cu mai puține panouri.",
+          "comment": "Объясни, кто обеспечит свободный проход."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Toată lumea a acceptat expoziția anuală.",
+          "comment": "Годовое соглашение стороны не обсуждали."
+        }
+      ]
     },
     "checkpoint": [
       {
@@ -3985,7 +4250,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Какое разночтение усиливало конфликт?",
+            "prompt": "Ce interpretări diferite au agravat conflictul?",
             "answers": [
               "Разное понимание слова seară."
             ],
@@ -4002,7 +4267,7 @@
           },
           {
             "type": "read",
-            "prompt": "Почему Ана не передаёт весь график?",
+            "prompt": "De ce nu comunică Ana întregul program?",
             "answers": [
               "Нужны только действительно необходимые ограничения."
             ],
@@ -4019,7 +4284,7 @@
           },
           {
             "type": "read",
-            "prompt": "Какую функцию выполняет последний абзац?",
+            "prompt": "Ce rol are ultimul paragraf?",
             "answers": [
               "Отделяет договорённость от оценок личности и вины."
             ],
@@ -4062,7 +4327,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Какая общая задача объединяет стороны?",
+            "prompt": "Care este problema pe care cele două părți trebuie să o rezolve împreună?",
             "answers": [
               "Доступность хранения и свободного прохода."
             ],
@@ -4079,7 +4344,7 @@
           },
           {
             "type": "read",
-            "prompt": "Почему вариант с ключом неудобен?",
+            "prompt": "De ce este incomodă soluția cu cheia?",
             "answers": [
               "Ключ не всегда доступен."
             ],
@@ -4096,7 +4361,7 @@
           },
           {
             "type": "read",
-            "prompt": "Зачем просьба об исправлении пересказа в начале?",
+            "prompt": "De ce cere autoarea de la început să fie corectată dacă a redat greșit o poziție?",
             "answers": [
               "Чтобы обе стороны могли подтвердить точность своих позиций."
             ],
@@ -4242,8 +4507,8 @@
     ],
     "writing": {
       "id": "ACA.B2.07.write",
-      "title": "Самостоятельное письмо",
-      "prompt": "Составьте нейтральное письменное резюме вымышленного соседского спора: две потребности, общая задача, несколько вариантов, пробное соглашение.",
+      "title": "Записка посредника для соседей",
+      "prompt": "Ca mediator, redactați un rezumat pentru vecini. Atribuiți corect fiecăruia nevoia exprimată, formulați obiectivul comun și comparați cel puțin două soluții. Propuneți un acord care poate fi revizuit după o probă.",
       "targetWords": [
         180,
         240
@@ -4283,7 +4548,52 @@
         "Проверьте временные отсылки.",
         "Свяжите действия с названными потребностями."
       ],
-      "transferPrompt": "Помогите письменно согласовать хранение общих инструментов между соседями с разным расписанием; предложите обратимую пробу."
+      "transferPrompt": "Propuneți vecinilor un acord pentru păstrarea uneltelor comune. Explicați cum pot avea acces ambele persoane și cum poate fi anulată proba dacă nu funcționează.",
+      "transferRubric": [
+        {
+          "criterion": "Две потребности",
+          "description": "У обоих соседей есть доступ в часы, когда они могут взять инструмент."
+        },
+        {
+          "criterion": "Реализуемость",
+          "description": "Учитывай, у кого ключ, и опиши выдачу и возврат."
+        },
+        {
+          "criterion": "Обратимость",
+          "description": "Запиши срок пробы и что делать при пропаже инструмента."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Fereastra spre curte",
+          "byline": "Irina, locatară",
+          "text": "Camera mea dă spre masa din curte. Seara aud discuțiile chiar și cu fereastra închisă."
+        },
+        {
+          "title": "Întâlnirile din curte",
+          "byline": "Paul, locatar",
+          "text": "Termin serviciul târziu și numai seara îmi pot vedea prietenii. Masa se poate muta, iar pentru o ocazie specială putem anunța din timp."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Dulapul de pe palier",
+          "byline": "Vecinii Mara și Vlad",
+          "text": "Mara începe lucrul la 7 și ia uneori o unealtă înainte de plecare. Vlad ajunge după 20. Singura cheie se află la el. Asociația permite un al doilea exemplar pentru o probă de o lună."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Irina vrea liniște, iar Paul se poate întâlni cu prietenii numai seara.",
+          "comment": "Обе позиции переданы. Добавь обратимую пробу."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Paul îi deranjează intenționat pe vecini.",
+          "comment": "Опиши наблюдаемое действие и обозначь автора оценки."
+        }
+      ]
     },
     "checkpoint": [
       {
@@ -4607,7 +4917,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Почему дневное голосование не представляет весь район?",
+            "prompt": "De ce votul din timpul zilei nu reprezintă întregul cartier?",
             "answers": [
               "Работающие в это время мало участвовали."
             ],
@@ -4624,7 +4934,7 @@
           },
           {
             "type": "read",
-            "prompt": "Какое ограничение имеет оценка шести минут?",
+            "prompt": "Ce limită are estimarea de șase minute?",
             "answers": [
               "Она основана на двух проходах и не на всех маршрутах."
             ],
@@ -4641,7 +4951,7 @@
           },
           {
             "type": "read",
-            "prompt": "Почему смешанный вариант пока не решение?",
+            "prompt": "De ce varianta mixtă rămâne o propunere?",
             "answers": [
               "Его пространственная совместимость не проверена."
             ],
@@ -4684,7 +4994,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Почему авторы склоняются к мобильной пробе?",
+            "prompt": "De ce preferă autorii să testeze serviciul mobil?",
             "answers": [
               "Она проверяет потребность, не покрытую центральным пунктом."
             ],
@@ -4701,7 +5011,7 @@
           },
           {
             "type": "read",
-            "prompt": "На что указывает în ciuda acestor limite?",
+            "prompt": "Ce legătură exprimă „în ciuda acestor limite”?",
             "answers": [
               "На рекомендацию при признанных недостатках данных."
             ],
@@ -4718,7 +5028,7 @@
           },
           {
             "type": "read",
-            "prompt": "Почему одного числа выданных книг недостаточно?",
+            "prompt": "De ce nu ajunge să numărăm cărțile împrumutate?",
             "answers": [
               "Нужно учитывать надёжность выполнения графика."
             ],
@@ -4864,8 +5174,8 @@
     ],
     "writing": {
       "id": "ACA.B2.08.write",
-      "title": "Самостоятельное письмо",
-      "prompt": "Дайте обоснованную рекомендацию по двум вымышленным вариантам изменения района: разные интересы, затраты, доступность, ограничения данных и проверка.",
+      "title": "Рекомендация о городском дворе",
+      "prompt": "Scrieți grupului de consultare o recomandare privind curtea dintre blocuri. Comparați două amenajări din perspectiva unor locuitori diferiți. Discutați costul și accesul, precizați limitele informațiilor și propuneți o verificare.",
       "targetWords": [
         180,
         240
@@ -4905,7 +5215,47 @@
         "Уточните значение доступности.",
         "Не выдавайте участников встречи за всех жителей."
       ],
-      "transferPrompt": "Оцените стационарный и выездной пункт обмена книгами для района с разной транспортной доступностью."
+      "transferPrompt": "Recomandați cartierului un punct fix sau unul mobil pentru schimbul de cărți. Comparați accesul și costurile pe aceeași perioadă. Justificați opțiunea și numiți informația care ar putea schimba recomandarea.",
+      "transferRubric": [
+        {
+          "criterion": "Доступ",
+          "description": "Сопоставь доступность для жильцов центра и окраины."
+        },
+        {
+          "criterion": "Стоимость",
+          "description": "Сравни годовую стоимость обоих вариантов в одних единицах."
+        },
+        {
+          "criterion": "Основание выбора",
+          "description": "Объясни, как недостающие сведения о спросе влияют на решение."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Două propuneri pentru curte",
+          "byline": "Grupul de consultare",
+          "text": "Proiectul grădinii păstrează arborii și adaugă locuri la umbră. Proiectul aleii scurtează două trasee spre stație și include o mică zonă de odihnă. Estimările acoperă amenajarea inițială. Întreținerea nu a fost încă evaluată. Consultarea a avut loc la prânz."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Ofertele pentru cartier",
+          "byline": "Secretariatul asociației",
+          "text": "Punctul fix din centru costă 500 de lei pe lună. Microbuzul poate ajunge și la periferie o dată pe săptămână, cu un cost anual de 7 200 de lei. Cererea de la periferie nu a fost încă măsurată."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Aleea scurtează două drumuri spre stație. Recomand această variantă.",
+          "comment": "Назови группу, которой придётся уступить, и способ проверить доступ."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Aleea va fi cea mai ieftină pentru totdeauna.",
+          "comment": "Отдельно рассмотри устройство и ежегодное содержание."
+        }
+      ]
     },
     "checkpoint": [
       {
@@ -5229,7 +5579,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Почему инструкция по сборке не отвечала на проблему?",
+            "prompt": "De ce instrucțiunile de asamblare nu răspundeau sesizării?",
             "answers": [
               "Не хватало детали, а не понимания процедуры."
             ],
@@ -5246,7 +5596,7 @@
           },
           {
             "type": "read",
-            "prompt": "Что означал ответ «transmisă depozitului»?",
+            "prompt": "Ce însemna răspunsul „transmisă depozitului”?",
             "answers": [
               "Только передачу запроса на следующий этап."
             ],
@@ -5263,7 +5613,7 @@
           },
           {
             "type": "read",
-            "prompt": "Зачем краткая хронология вместо полного копирования писем?",
+            "prompt": "De ce a fost preferată o cronologie scurtă în locul copierii integrale a mesajelor?",
             "answers": [
               "Чтобы помочь адресату быстро восстановить случай."
             ],
@@ -5306,7 +5656,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Какой вопрос остался без ответа?",
+            "prompt": "Ce întrebare a rămas fără răspuns?",
             "answers": [
               "Проверяли ли оборудование именно перед этим мероприятием."
             ],
@@ -5323,7 +5673,7 @@
           },
           {
             "type": "read",
-            "prompt": "Что автор предлагает как приемлемый исход?",
+            "prompt": "Ce soluție ar accepta autoarea?",
             "answers": [
               "Проверку до следующего события и подтверждённый список."
             ],
@@ -5340,7 +5690,7 @@
           },
           {
             "type": "read",
-            "prompt": "Зачем упомянуты печатные материалы?",
+            "prompt": "De ce sunt menționate materialele tipărite?",
             "answers": [
               "Чтобы показать фактическую адаптацию и последствие сбоя."
             ],
@@ -5486,8 +5836,8 @@
     ],
     "writing": {
       "id": "ACA.B2.09.write",
-      "title": "Самостоятельное письмо",
-      "prompt": "Напишите точное обращение после двух неинформативных ответов: хронология, обещанное и полученное, конкретный вопрос, приемлемая альтернатива.",
+      "title": "Обращение о неполной поставке",
+      "prompt": "Adresați serviciului de livrări o nouă sesizare. Reconstituiți schimbul de mesaje, comparați promisiunea cu livrarea și indicați exact ce răspuns lipsește. Propuneți o soluție alternativă acceptabilă.",
       "targetWords": [
         180,
         240
@@ -5527,7 +5877,57 @@
         "Проверьте номера, даты и предмет запроса.",
         "Уберите обвинительные обобщения."
       ],
-      "transferPrompt": "Продолжите вымышленную переписку о неподготовленной учебной комнате, когда служба ответила только описанием обычного порядка уборки."
+      "transferPrompt": "Răspundeți serviciului care a trimis doar programul obișnuit de curățenie. Precizați ce s-a promis pentru sala de curs, ce ați găsit și ce soluție cereți înaintea următoarei întâlniri.",
+      "transferRubric": [
+        {
+          "criterion": "Предмет претензии",
+          "description": "Отдели обещанную подготовку зала от общего графика уборки."
+        },
+        {
+          "criterion": "Требование",
+          "description": "Запроси конкретное действие к следующему занятию."
+        },
+        {
+          "criterion": "Альтернатива",
+          "description": "Предложи реалистичный запасной вариант и попроси письменное подтверждение."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Confirmarea și livrarea",
+          "byline": "Lista atelierului",
+          "text": "Marți am primit confirmarea pentru zece dosare și două seturi de cartonașe. Coletul conține zece dosare și un set. Există o fotografie."
+        },
+        {
+          "title": "Două răspunsuri",
+          "byline": "Serviciul de livrări",
+          "text": "Miercuri: „Am transmis sesizarea către depozit.” Joi: „În mod obișnuit, verificăm conținutul coletului înainte de expediere.”"
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Rezervarea și constatarea",
+          "byline": "Coordonatorul cursului",
+          "text": "Sala 3 trebuia să fie pregătită luni la 9. La 8:55, mesele erau încă strânse. Următoarea întâlnire este miercuri la 10."
+        },
+        {
+          "title": "Răspunsul primit",
+          "byline": "Serviciul administrativ",
+          "text": "În mod obișnuit, personalul curăță sălile după fiecare curs."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Am primit un singur set. Vă rog să verificați.",
+          "comment": "Уточни обещанное количество и желаемое действие после проверки."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Depozitul a recunoscut că a pierdut setul.",
+          "comment": "Первый ответ сообщает лишь о передаче обращения."
+        }
+      ]
     },
     "checkpoint": [
       {
@@ -5851,7 +6251,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Почему сообщения не были прямым противоречием?",
+            "prompt": "De ce nu se contraziceau direct cele două mesaje?",
             "answers": [
               "Они касались разных дорог."
             ],
@@ -5868,7 +6268,7 @@
           },
           {
             "type": "read",
-            "prompt": "Какое преимущество имела южная альтернатива?",
+            "prompt": "Ce avantaj oferea ruta prin sud?",
             "answers": [
               "Не требовала пересадки."
             ],
@@ -5885,7 +6285,7 @@
           },
           {
             "type": "read",
-            "prompt": "Зачем разделены транспорт и хранение багажа в итоге?",
+            "prompt": "De ce sunt tratate separat transportul și depozitarea bagajelor în rezumat?",
             "answers": [
               "У них разный статус подтверждения."
             ],
@@ -5928,7 +6328,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Что в плане достоверно подтверждено?",
+            "prompt": "Ce parte a planului este confirmată?",
             "answers": [
               "Утреннее время музея."
             ],
@@ -5945,7 +6345,7 @@
           },
           {
             "type": "read",
-            "prompt": "Какую цену предложенного плана автор признаёт?",
+            "prompt": "Ce dezavantaj al planului propus recunoaște autoarea?",
             "answers": [
               "Сокращение прогулки в парке."
             ],
@@ -5962,7 +6362,7 @@
           },
           {
             "type": "read",
-            "prompt": "Зачем запрашиваются ещё не учтённые трудности?",
+            "prompt": "De ce li se cer participanților informații despre alte dificultăți?",
             "answers": [
               "Чтобы проверить план с точки зрения разных участников."
             ],
@@ -6108,8 +6508,8 @@
     ],
     "writing": {
       "id": "ACA.B2.10.write",
-      "title": "Самостоятельное письмо",
-      "prompt": "Убедите группу выбрать резервный маршрут на основании двух сообщений с разным статусом. Признайте цену альтернативы и запросите недостающее.",
+      "title": "Письмо группе о запасном маршруте",
+      "prompt": "Recomandați grupului un traseu pentru vineri. Stabiliți ce confirmă fiecare mesaj, ce risc prezintă ruta inițială și ce cost are alternativa. Cereți informația care v-ar putea schimba alegerea.",
       "targetWords": [
         180,
         240
@@ -6149,7 +6549,57 @@
         "Не превратите ar urma să в гарантию.",
         "Уточните, какой риск важен каждой группе."
       ],
-      "transferPrompt": "Перепланируйте посещение двух вымышленных площадок, когда одна подтверждена, а другая публикует неоднозначное обновление."
+      "transferPrompt": "Rescrieți planul de vizită al grupului pe baza mesajelor celor două spații. Distingeți confirmarea de anunțul provizoriu, propuneți un plan realizabil și stabiliți ce veți verifica înainte de plecare.",
+      "transferRubric": [
+        {
+          "criterion": "Статус сообщений",
+          "description": "Подтверждение первой площадки отделено от предварительного сообщения второй."
+        },
+        {
+          "criterion": "Изменённый маршрут",
+          "description": "Время в пути и пересадка позволяют выполнить предложенный план."
+        },
+        {
+          "criterion": "Уточнение",
+          "description": "Укажи, куда и до какого момента нужно обратиться за подтверждением."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ruta prin sud",
+          "byline": "Operatorul de transport",
+          "text": "Autobuzul de vineri este confirmat. Drumul durează cu o oră mai mult decât pe ruta de est."
+        },
+        {
+          "title": "Ruta de est",
+          "byline": "Anunț distribuit de două ori în grup",
+          "text": "Din cauza lucrărilor la pod, unele curse pot fi afectate. Numerele curselor urmează să fie publicate. Depozitarea bagajelor la destinație nu a fost confirmată."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Prima vizită",
+          "byline": "Galeria din centru",
+          "text": "Vă confirmăm intrarea grupului la ora 10. Vizita durează o oră."
+        },
+        {
+          "title": "A doua vizită",
+          "byline": "Atelierul de lângă gară",
+          "text": "S-ar putea să deschidem la 12; așteptăm confirmarea echipei. Drumul de la galerie durează 30 de minute."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Operatorul confirmă ruta sudică. Aceasta durează cu o oră mai mult.",
+          "comment": "Объясни, при какой новости решение пересмотрят."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Două mesaje identice confirmă că podul este închis.",
+          "comment": "Общие перепечатки не дают двух независимых подтверждений."
+        }
+      ]
     },
     "checkpoint": [
       {
@@ -6472,7 +6922,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Почему кандидатка не называет процент экономии времени?",
+            "prompt": "De ce nu indică persoana intervievată un procent de timp economisit?",
             "answers": [
               "Такого измерения не было."
             ],
@@ -6489,7 +6939,7 @@
           },
           {
             "type": "read",
-            "prompt": "Какой навык переносится в новую роль?",
+            "prompt": "Ce competență poate fi folosită și în noul rol?",
             "answers": [
               "Отслеживание задач и ответственности."
             ],
@@ -6506,7 +6956,7 @@
           },
           {
             "type": "read",
-            "prompt": "Зачем вопрос о критериях успеха?",
+            "prompt": "De ce întreabă candidata după ce criterii va fi evaluată?",
             "answers": [
               "Они определяют нужную работу и отчётность."
             ],
@@ -6549,7 +6999,7 @@
         "questions": [
           {
             "type": "read",
-            "prompt": "Почему flexibil не сразу преимущество для Михая?",
+            "prompt": "De ce nu este cuvântul „flexibil” în sine un avantaj pentru Mihai?",
             "answers": [
               "Неясны границы вечерней доступности."
             ],
@@ -6566,7 +7016,7 @@
           },
           {
             "type": "read",
-            "prompt": "Как различается обучение в предложениях?",
+            "prompt": "Cum diferă sprijinul pentru învățare în cele două oferte?",
             "answers": [
               "Доступ к курсам и выделенное время с заданными темами — разные условия."
             ],
@@ -6583,7 +7033,7 @@
           },
           {
             "type": "read",
-            "prompt": "Каков статус предпочтения первого варианта?",
+            "prompt": "Cât de fermă este preferința pentru prima ofertă?",
             "answers": [
               "Оно условно и зависит от уточнения графика."
             ],
@@ -6730,8 +7180,8 @@
     ],
     "writing": {
       "id": "ACA.B2.11.write",
-      "title": "Самостоятельное письмо",
-      "prompt": "Напишите профессиональное письмо о переходе в новую роль: один конкретный пример вклада, наблюдаемый результат, ограничение опыта и два содержательных вопроса.",
+      "title": "Письмо о переходе к координации",
+      "prompt": "Redactați o scrisoare pentru un post de coordonare. Descrieți o contribuție concretă și un rezultat observabil. Delimitați experiența proprie de contribuția echipei și menționați o limită. Adresați două întrebări despre noul rol.",
       "targetWords": [
         180,
         240
@@ -6771,7 +7221,52 @@
         "Объясните специальный термин простыми словами.",
         "Не обещайте компетентность в любой ситуации."
       ],
-      "transferPrompt": "Сопоставьте роль с большой автономией и роль с сильной поддержкой, затем напишите обоснованный запрос уточнений по предпочитаемому предложению."
+      "transferPrompt": "Comparați două oferte de muncă, una cu autonomie imediată, cealaltă cu îndrumare. Scrieți organizației preferate pentru a solicita lămuriri legate de alegerea dumneavoastră.",
+      "transferRubric": [
+        {
+          "criterion": "Критерий выбора",
+          "description": "Сравни самостоятельность и поддержку с учётом собственных целей."
+        },
+        {
+          "criterion": "Опора на данные",
+          "description": "Не приписывай первому работодателю наставника, а второму — полную автономию."
+        },
+        {
+          "criterion": "Запрос работодателю",
+          "description": "Сформулируй вопросы, ответы на которые могут изменить выбор."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Fișa candidatului",
+          "byline": "Note de pregătire",
+          "text": "Ați propus un registru comun pentru înscrieri. Colegii au stabilit regulile împreună cu dumneavoastră. Cererile deschise sunt acum vizibile într-un singur loc; timpul economisit nu a fost măsurat. Noul rol presupune și stabilirea priorităților."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Coordonare autonomă",
+          "byline": "Oferta A",
+          "text": "Din prima săptămână vă stabiliți singur prioritățile. Revizuim rezultatele lunar."
+        },
+        {
+          "title": "Rol cu îndrumare",
+          "byline": "Oferta B",
+          "text": "În primele două luni lucrați cu un mentor. Programul de formare este fix; apoi puteți prelua un proiect propriu."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Am propus un registru comun și am putut urmări cererile deschise.",
+          "comment": "Скажи, что делали коллеги и какой навык тебе ещё предстоит освоить."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Registrul meu a înjumătățit timpul de lucru.",
+          "comment": "Такого измерения нет в записях."
+        }
+      ]
     },
     "checkpoint": [
       {
@@ -7096,7 +7591,7 @@
           {
             "id": "ACA.B2.12.r1.e1",
             "type": "read",
-            "prompt": "Какая причина ослабляет исходное объяснение руководства?",
+            "prompt": "Ce element slăbește explicația inițială a conducerii?",
             "answers": [
               "Nu exista un responsabil pentru închiderea solicitărilor."
             ],
@@ -7114,7 +7609,7 @@
           {
             "id": "ACA.B2.12.r1.e2",
             "type": "read",
-            "prompt": "Зачем упомянут срок наблюдений в одну неделю?",
+            "prompt": "De ce este menționată durata observației, de numai o săptămână?",
             "answers": [
               "Pentru a limita generalizarea rezultatelor."
             ],
@@ -7132,7 +7627,7 @@
           {
             "id": "ACA.B2.12.r1.e3",
             "type": "read",
-            "prompt": "Что означает итоговая рекомендация?",
+            "prompt": "Cum trebuie înțeleasă recomandarea finală?",
             "answers": [
               "Procedura se corectează peste tot, aplicația se testează local."
             ],
@@ -7176,7 +7671,7 @@
           {
             "id": "ACA.B2.12.r2.e1",
             "type": "read",
-            "prompt": "По какому принципу расположены замечания?",
+            "prompt": "După ce principiu sunt ordonate observațiile?",
             "answers": [
               "După efectul asupra utilizatorului."
             ],
@@ -7194,7 +7689,7 @@
           {
             "id": "ACA.B2.12.r2.e2",
             "type": "read",
-            "prompt": "Какую функцию выполняет фраза о пяти участниках?",
+            "prompt": "De ce precizează autorul că au participat cinci persoane?",
             "answers": [
               "Arată limita dovezilor, fără a anula problema observată."
             ],
@@ -7212,7 +7707,7 @@
           {
             "id": "ACA.B2.12.r2.e3",
             "type": "read",
-            "prompt": "Что автор считает приемлемым временным решением?",
+            "prompt": "Ce soluție temporară consideră autorul acceptabilă?",
             "answers": [
               "Un câmp liber cu o instrucțiune precisă."
             ],
@@ -7416,8 +7911,8 @@
     ],
     "writing": {
       "id": "ACA.B2.12.write",
-      "title": "Самостоятельный письменный текст",
-      "prompt": "Напишите рекомендацию для команды вымышленной мастерской: сравните обучение сотрудников и замену формы заявки; бюджет ограничен, решение нужно пересмотреть через месяц.",
+      "title": "Записка о неполных заявках",
+      "prompt": "Recomandați echipei atelierului o soluție pentru cererile incomplete. Comparați instruirea angajaților cu înlocuirea formularului, ținând cont de buget. Răspundeți unei obiecții și stabiliți pe ce bază veți reexamina decizia după o lună.",
       "targetWords": [
         180,
         240
@@ -7457,7 +7952,47 @@
         "Проверьте связь причины и следствия.",
         "Назовите измеримый итог."
       ],
-      "transferPrompt": "Напишите рекомендацию для музея: очередь на входе растёт; сравните новую систему бронирования и изменение расписания сотрудников."
+      "transferPrompt": "Redactați o recomandare pentru muzeu privind coada de la intrare. Comparați un sistem nou de rezervări cu schimbarea programului angajaților. Indicați o măsură temporară și un criteriu de reexaminare.",
+      "transferRubric": [
+        {
+          "criterion": "Причина очереди",
+          "description": "Различи наблюдение у входа и предположение о причинах."
+        },
+        {
+          "criterion": "Два решения",
+          "description": "Сопоставь систему бронирования и смены по сроку и ресурсам."
+        },
+        {
+          "criterion": "Проверка",
+          "description": "Укажи, в какие часы и по какому показателю сравнивать очереди до и после."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Situația cererilor",
+          "byline": "Responsabila atelierului",
+          "text": "În două săptămâni, șapte cereri au revenit la verificare: lipsea descrierea intervenției. Avem bani fie pentru instruire imediată și o mică modificare, fie pentru proiectarea unui formular nou. Testarea și implementarea acestuia ar necesita finanțare suplimentară."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Intrarea în muzeu",
+          "byline": "Fișa de observație",
+          "text": "Sâmbăta, între 10 și 12, așteptarea a ajuns la 25 de minute. În acest interval lucrează o singură persoană la intrare. Un sistem de rezervări ar putea fi testat peste șase săptămâni. Repartizarea schimburilor poate fi modificată de săptămâna viitoare."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Instruirea poate începe imediat și costă mai puțin.",
+          "comment": "Добавь возражение и показатель для проверки через месяц."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Șapte cereri incomplete dovedesc că întregul formular trebuie înlocuit.",
+          "comment": "Определи, какое поле создало проблему, и сравни альтернативы."
+        }
+      ]
     },
     "sourceIds": [
       "cefr",
@@ -7723,7 +8258,7 @@
           {
             "id": "ACA.B2.13.r1.e1",
             "type": "read",
-            "prompt": "Почему цена недостаточна для оценки доступности?",
+            "prompt": "De ce nu este suficient prețul pentru a evalua accesibilitatea?",
             "answers": [
               "Orarul și deplasarea pot împiedica participarea."
             ],
@@ -7741,7 +8276,7 @@
           {
             "id": "ACA.B2.13.r1.e2",
             "type": "read",
-            "prompt": "Что ограничивает вывод о цифровом формате?",
+            "prompt": "Ce limite are concluzia despre formatul digital?",
             "answers": [
               "Participanții aveau experiențe anterioare diferite."
             ],
@@ -7759,7 +8294,7 @@
           {
             "id": "ACA.B2.13.r1.e3",
             "type": "read",
-            "prompt": "Зачем предложена проба до записи?",
+            "prompt": "De ce se propune o probă înainte de înscriere?",
             "answers": [
               "Pentru o alegere bazată pe experiența unei activități."
             ],
@@ -7803,7 +8338,7 @@
           {
             "id": "ACA.B2.13.r2.e1",
             "type": "read",
-            "prompt": "Как меняется позиция Влада?",
+            "prompt": "Cum se schimbă poziția lui Vlad?",
             "answers": [
               "Acceptă consultarea înaintea alegerii formatului."
             ],
@@ -7821,7 +8356,7 @@
           {
             "id": "ACA.B2.13.r2.e2",
             "type": "read",
-            "prompt": "Зачем различать предпочтение и возможность?",
+            "prompt": "De ce trebuie deosebită preferința de posibilitatea reală de participare?",
             "answers": [
               "Un format preferat poate fi imposibil în practică."
             ],
@@ -7839,7 +8374,7 @@
           {
             "id": "ACA.B2.13.r2.e3",
             "type": "read",
-            "prompt": "Какова общая позиция участников к концу?",
+            "prompt": "Asupra cărui punct sunt de acord participanții la sfârșit?",
             "answers": [
               "Formatul trebuie ales după identificarea obstacolelor."
             ],
@@ -8042,8 +8577,8 @@
     ],
     "writing": {
       "id": "ACA.B2.13.write",
-      "title": "Самостоятельный письменный текст",
-      "prompt": "Обоснуйте смешанный курс для работающих взрослых; обсудите доступность, самостоятельность и возражение о цифровых барьерах.",
+      "title": "Предложение о смешанном курсе",
+      "prompt": "Argumentați în fața conducerii centrului oportunitatea unui curs mixt pentru adulții care lucrează. Analizați accesul și autonomia, răspundeți obiecției privind dificultățile digitale și propuneți o modalitate de evaluare.",
       "targetWords": [
         180,
         240
@@ -8083,7 +8618,47 @@
         "Проверьте связь предложенной поддержки с цифровым барьером.",
         "Замените общий лозунг измеримым критерием."
       ],
-      "transferPrompt": "Сравните интенсивный летний курс и программу выходного дня для родителей; предложите критерии выбора."
+      "transferPrompt": "Comparați cursul intensiv de vară cu programul de weekend pentru părinți. Recomandați o variantă pentru un anumit grup, discutați o limită și precizați cum veți verifica dacă orarul îi permite grupului să participe.",
+      "transferRubric": [
+        {
+          "criterion": "Адресат",
+          "description": "Опиши потребности конкретной группы родителей."
+        },
+        {
+          "criterion": "Сравнение",
+          "description": "Сопоставь интенсивность и доступное время в двух форматах."
+        },
+        {
+          "criterion": "Граница рекомендации",
+          "description": "Назови тех, кому другой формат подойдёт лучше, и предложи способ это проверить."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Nevoile cursanților",
+          "byline": "Secretariatul centrului",
+          "text": "Unii adulți lucrează în schimburi. Alții au acces la internet numai la centru. Putem pregăti materiale tipărite și organiza o întâlnire comună pe săptămână. Conducerea va revedea programul după primul modul."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Oferta centrului",
+          "byline": "Secretariatul",
+          "text": "Cursul intensiv se ține trei săptămâni, de luni până vineri, între 9 și 12. Varianta de weekend durează opt săptămâni, sâmbăta, între 10 și 13. Pentru niciun format nu a fost confirmată îngrijirea copiilor."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Materialele scrise îi ajută pe cei care lucrează în schimburi.",
+          "comment": "Предложи доступный вариант для участников без домашнего интернета."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Toți adulții pot învăța singuri online.",
+          "comment": "Учти разные условия доступа и предложи проверку."
+        }
+      ]
     },
     "sourceIds": [
       "cefr",
@@ -8349,7 +8924,7 @@
           {
             "id": "ACA.B2.14.r1.e1",
             "type": "read",
-            "prompt": "Какая позиция прослеживается у редакции?",
+            "prompt": "Ce poziție exprimă redacția?",
             "answers": [
               "Încurajează folosirea pieței, recunoscând nevoia unei evaluări ulterioare."
             ],
@@ -8367,7 +8942,7 @@
           {
             "id": "ACA.B2.14.r1.e2",
             "type": "read",
-            "prompt": "Почему число 800 нельзя прямо сравнивать с другими событиями?",
+            "prompt": "De ce estimarea de 800 de persoane nu permite o comparație directă cu publicul altor evenimente?",
             "answers": [
               "Metoda numărării nu este explicată."
             ],
@@ -8385,7 +8960,7 @@
           {
             "id": "ACA.B2.14.r1.e3",
             "type": "read",
-            "prompt": "Что можно сказать об отсутствующих интервью с жильцами?",
+            "prompt": "Ce putem spune despre locatarii care nu au fost intervievați?",
             "answers": [
               "Poziția lor nu este prezentată."
             ],
@@ -8429,7 +9004,7 @@
           {
             "id": "ACA.B2.14.r2.e1",
             "type": "read",
-            "prompt": "Что ассоциация говорит о числе посетителей?",
+            "prompt": "Ce spune asociația despre numărul vizitatorilor?",
             "answers": [
               "Nu îl verifică, dar îi limitează relevanța pentru accesibilitate."
             ],
@@ -8447,7 +9022,7 @@
           {
             "id": "ACA.B2.14.r2.e2",
             "type": "read",
-            "prompt": "Почему обещание убрать стойки не названо решением?",
+            "prompt": "De ce nu este prezentată promisiunea de a muta suporturile drept o problemă deja rezolvată?",
             "answers": [
               "Nu fusese verificată executarea lui."
             ],
@@ -8465,7 +9040,7 @@
           {
             "id": "ACA.B2.14.r2.e3",
             "type": "read",
-            "prompt": "Какова связь двух материалов?",
+            "prompt": "Cum se completează cele două materiale?",
             "answers": [
               "Abordează același eveniment prin criterii diferite."
             ],
@@ -8668,8 +9243,8 @@
     ],
     "writing": {
       "id": "ACA.B2.14.write",
-      "title": "Самостоятельный письменный текст",
-      "prompt": "Составьте нейтральное резюме двух материалов о площади: событие, разные позиции, ограничения данных.",
+      "title": "Обзор двух публикаций о площади",
+      "prompt": "Redactați pentru buletinul bibliotecii o sinteză neutră despre redeschiderea pieței. Indicați evenimentul comun, atribuiți fiecărei surse perspectiva și observațiile proprii și precizați ce concluzie ar fi prematură.",
       "targetWords": [
         180,
         240
@@ -8709,7 +9284,57 @@
         "Сохраните различие обещания и проверенного результата.",
         "Уберите выводы о мнении неинтервьюированных жильцов."
       ],
-      "transferPrompt": "Сопоставьте отзыв организаторов и отчёт волонтёров о вымышленном фестивале; не смешивайте посещаемость и доступность."
+      "transferPrompt": "Redactați pentru ziarul local o sinteză a celor două surse despre festival. Atribuiți fiecăruia observațiile, comparați ce măsoară și ce nu măsoară acestea și precizați ce verificare ar completa imaginea.",
+      "transferRubric": [
+        {
+          "criterion": "Атрибуция",
+          "description": "Отчёт организаторов сообщает о входах; описание пандуса принадлежит волонтёрам."
+        },
+        {
+          "criterion": "Единицы и охват",
+          "description": "Повторные входы допустимы, а наблюдение у пандуса ограничено временем и местом."
+        },
+        {
+          "criterion": "Нейтральный синтез",
+          "description": "Свяжи посещаемость и доступность в одном выводе; предложи конкретную дополнительную проверку."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Redeschiderea pieței din Lunca",
+          "byline": "Ziarul local, ediția de duminică",
+          "text": "Piața s-a redeschis sâmbătă. Organizatorii estimează că aproximativ 800 de persoane au trecut prin piață. Doi participanți laudă băncile și traversarea mai scurtă. Vedem în această zi începutul unei vieți publice mai active."
+        },
+        {
+          "title": "Accesul după inaugurare",
+          "byline": "Asociația Loc pentru Toți, buletinul de luni",
+          "text": "În două dimineți, trei voluntari au verificat traseul. Traversarea centrală este mai ușoară. Suporturile pentru afișe ocupau însă o parte din rampa laterală. Administratorul a promis că le mută. Încă nu am revenit să verificăm. Nu am numărat publicul la inaugurare."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "La porțile festivalului",
+          "byline": "Echipa de organizare",
+          "text": "În cele două zile am înregistrat 960 de intrări. Contorul se activa și când o persoană revenea după pauză. Cele două scene au funcționat conform programului. Am dori să extindem festivalul."
+        },
+        {
+          "title": "Accesul la scena mică",
+          "byline": "Echipa de voluntari",
+          "text": "Sâmbătă, între 15 și 17, cablurile de la scena mică blocau o parte din rampă. Am însoțit patru persoane pe un traseu alternativ. Am semnalat problema, dar nu am verificat rampa duminică. Nu am numărat participanții."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Ziarul vorbește despre 800 de persoane. Voluntarii au văzut suporturi pe rampă.",
+          "comment": "Оба текста упомянуты. Укажи, от кого газета получила оценку, и свяжи пределы наблюдений."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Asociația a numărat 800 de persoane și spune că piața este accesibilă tuturor.",
+          "comment": "Авторство числа ошибочно; пандус проверили только в два утра."
+        }
+      ]
     },
     "sourceIds": [
       "cefr",
@@ -8975,7 +9600,7 @@
           {
             "id": "ACA.B2.15.r1.e1",
             "type": "read",
-            "prompt": "Что изменилось с апреля по май?",
+            "prompt": "Ce s-a schimbat din aprilie până în mai?",
             "answers": [
               "Numărul cazurilor a crescut, proporția a rămas 20%."
             ],
@@ -8993,7 +9618,7 @@
           {
             "id": "ACA.B2.15.r1.e2",
             "type": "read",
-            "prompt": "Почему примеры не названы доказанной причиной?",
+            "prompt": "De ce nu poate fi considerată dovedită influența exemplelor noi?",
             "answers": [
               "Au existat și alte schimbări, fără grup de comparație."
             ],
@@ -9011,7 +9636,7 @@
           {
             "id": "ACA.B2.15.r1.e3",
             "type": "read",
-            "prompt": "Почему нельзя утверждать улучшение у каждого человека?",
+            "prompt": "De ce nu putem afirma că fiecare cititor a înțeles mai bine formularul?",
             "answers": [
               "Unitatea numărată este cererea, nu persoana."
             ],
@@ -9025,6 +9650,41 @@
               "Unitatea numărată este cererea, nu persoana."
             ],
             "text": "Biblioteca fictivă Stejar a publicat rezultatele unui proiect prin care cititorii puteau rezerva cărți printr-un formular simplificat. În aprilie, înaintea schimbării, au fost înregistrate două sute de cereri, dintre care patruzeci necesitau clarificări. În mai, numărul cererilor a ajuns la trei sute, iar șaizeci au necesitat clarificări. Un rezumat grăbit ar putea spune că problema s-a agravat, deoarece există cu douăzeci de cazuri mai mult. Totuși, proporția cererilor problematice a rămas aceeași: una din cinci.\n\nÎn iunie, după adăugarea unor exemple lângă câmpurile formularului, au existat tot trei sute de cereri, dar numai treizeci au fost incomplete. Ponderea a scăzut astfel de la douăzeci la zece la sută, adică cu zece puncte procentuale. Pentru personal, aceasta a însemnat mai puține mesaje de clarificare. Datele nu arată însă cât timp a durat fiecare mesaj, astfel încât nu putem transforma direct reducerea cazurilor într-un număr exact de ore economisite. Unele întrebări erau foarte scurte, iar altele necesitau verificarea catalogului.\n\nEchipa ar dori să atribuie îmbunătățirea exemplelor noi. Explicația este plauzibilă, dar nu este singura posibilă. În iunie au revenit mai mulți cititori care folosiseră deja formularul, iar personalul a răspuns mai repede la întrebări. Nu a existat un grup care să folosească în același timp versiunea veche. Prin urmare, observațiile sugerează o îmbunătățire după modificare, fără să izoleze efectul fiecărui factor. Pentru decizia practică de a păstra exemplele, această informație poate fi suficientă; pentru o afirmație generală despre toate bibliotecile, nu este.\n\nRaportul recomandă urmărirea acelorași indicatori în următoarele trei luni și notarea separată a cererilor trimise de cititori noi. De asemenea, propune măsurarea timpului de clarificare pe un grup limitat de cazuri, cu o metodă constantă. Scopul nu este acumularea de cifre, ci înțelegerea muncii care rămâne după schimbare. O prezentare corectă pentru public ar spune că numărul total de cereri a crescut inițial, proporția celor incomplete a rămas apoi stabilă și a scăzut în iunie. Ar evita concluzia că fiecare utilizator a înțeles mai bine formularul, deoarece datele descriu cereri, nu persoane individuale. Bibliotecarii vor păstra definiția cererii incomplete neschimbată, altfel o aparentă îmbunătățire ar putea proveni doar dintr-o regulă nouă de clasificare."
+          }
+        ],
+        "materials": [
+          {
+            "title": "Registrul cererilor",
+            "byline": "Biblioteca Stejar · date didactice",
+            "table": {
+              "columns": [
+                "Luna",
+                "Cereri înregistrate",
+                "Cereri care necesitau clarificări"
+              ],
+              "rows": [
+                [
+                  "Aprilie",
+                  "200",
+                  "40"
+                ],
+                [
+                  "Mai",
+                  "300",
+                  "60"
+                ],
+                [
+                  "Iunie",
+                  "300",
+                  "30"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Condițiile de lucru",
+            "byline": "Nota bibliotecarei",
+            "text": "În iunie am adăugat exemple lângă câmpurile formularului. Au revenit mai mulți cititori cu experiență, iar echipa a răspuns mai repede. Am folosit același formular pentru toată lumea. Nu am măsurat durata clarificărilor."
           }
         ]
       },
@@ -9055,7 +9715,7 @@
           {
             "id": "ACA.B2.15.r2.e1",
             "type": "read",
-            "prompt": "Почему нельзя сразу сравнивать январь и март?",
+            "prompt": "De ce nu putem compara direct valorile din ianuarie și martie?",
             "answers": [
               "Se schimbă unitatea numărată."
             ],
@@ -9073,7 +9733,7 @@
           {
             "id": "ACA.B2.15.r2.e2",
             "type": "read",
-            "prompt": "Какой знаменатель нужен для 48 довольных из 60 ответивших?",
+            "prompt": "Ce numitor trebuie folosit pentru a calcula ponderea celor 48 de respondenți mulțumiți?",
             "answers": [
               "Cei șaizeci de respondenți."
             ],
@@ -9091,7 +9751,7 @@
           {
             "id": "ACA.B2.15.r2.e3",
             "type": "read",
-            "prompt": "Какова цель письма?",
+            "prompt": "Ce urmărește autorul scrisorii?",
             "answers": [
               "Corectarea interpretării și a metodei de raportare."
             ],
@@ -9294,8 +9954,8 @@
     ],
     "writing": {
       "id": "ACA.B2.15.write",
-      "title": "Самостоятельный письменный текст",
-      "prompt": "Объясните данные библиотеки неспециалисту; различите количество, долю, возможную причину и нужную проверку.",
+      "title": "Комментарий к данным библиотеки",
+      "prompt": "Explicați cititorilor bibliotecii ce arată tabelul. Comparați numărul și ponderea cererilor care au necesitat clarificări. Descrieți schimbarea din iunie, discutați o explicație posibilă și precizați ce informație ar trebui colectată înainte de a stabili cauza.",
       "targetWords": [
         180,
         240
@@ -9335,7 +9995,98 @@
         "Проверьте слова проценты и процентные пункты.",
         "Уберите причинное утверждение, если сравнение его не подтверждает."
       ],
-      "transferPrompt": "В центре посещаемость выросла с 50 до 75, но правило подсчёта изменилось; напишите пояснение к отчёту."
+      "transferPrompt": "Redactați o notă explicativă pentru raportul centrului. Interpretați cele două valori ținând cont de schimbarea regulii de numărare. Spuneți ce comparație ar fi justificată și ce date sunt necesare pentru ea.",
+      "transferRubric": [
+        {
+          "criterion": "Единица наблюдения",
+          "description": "В первом месяце учтены разные люди, во втором — все входы."
+        },
+        {
+          "criterion": "Предел сравнения",
+          "description": "Разница в 25 записях не доказывает рост числа людей на 50%."
+        },
+        {
+          "criterion": "Проверяемое продолжение",
+          "description": "Укажи, как пересчитать оба месяца по одной методике и какой вывод тогда возможен."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Registrul cererilor",
+          "byline": "Biblioteca Stejar · date didactice",
+          "table": {
+            "columns": [
+              "Luna",
+              "Cereri înregistrate",
+              "Cereri care necesitau clarificări"
+            ],
+            "rows": [
+              [
+                "Aprilie",
+                "200",
+                "40"
+              ],
+              [
+                "Mai",
+                "300",
+                "60"
+              ],
+              [
+                "Iunie",
+                "300",
+                "30"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Condițiile de lucru",
+          "byline": "Nota bibliotecarei",
+          "text": "În iunie am adăugat exemple lângă câmpurile formularului. Au revenit mai mulți cititori cu experiență, iar echipa a răspuns mai repede. Am folosit același formular pentru toată lumea. Nu am măsurat durata clarificărilor."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Evidența centrului",
+          "byline": "Biroul de primire · extras lunar",
+          "table": {
+            "columns": [
+              "Luna",
+              "Valoare înregistrată",
+              "Ce s-a numărat"
+            ],
+            "rows": [
+              [
+                "Septembrie",
+                "50",
+                "Persoane distincte"
+              ],
+              [
+                "Octombrie",
+                "75",
+                "Intrări, inclusiv reveniri"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Notă de metodă",
+          "byline": "Biroul de primire",
+          "text": "În octombrie nu am păstrat un identificator al vizitatorilor. Aceeași persoană putea intra de mai multe ori."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "În mai au fost 60 de cereri incomplete, iar în iunie au fost 30. Situația s-a îmbunătățit.",
+          "comment": "Числа верны. Добавь знаменатели и отдели наблюдение от возможной причины."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Șaizeci de cititori nu au înțeles formularul în mai. Exemplele au rezolvat sigur problema.",
+          "comment": "Единица счёта — заявка. Данные не изолируют влияние примеров."
+        }
+      ]
     },
     "sourceIds": [
       "cefr",
@@ -9601,7 +10352,7 @@
           {
             "id": "ACA.B2.16.r1.e1",
             "type": "read",
-            "prompt": "Почему исходное название вводило в заблуждение?",
+            "prompt": "De ce inducea în eroare denumirea inițială?",
             "answers": [
               "Sistemul repartiza, fără să redacteze răspunsuri."
             ],
@@ -9619,7 +10370,7 @@
           {
             "id": "ACA.B2.16.r1.e2",
             "type": "read",
-            "prompt": "Зачем привязать каждое поле к функции?",
+            "prompt": "De ce trebuie legat fiecare câmp de o funcție concretă?",
             "answers": [
               "Pentru a justifica datele cerute prin scopul actual."
             ],
@@ -9637,7 +10388,7 @@
           {
             "id": "ACA.B2.16.r1.e3",
             "type": "read",
-            "prompt": "С каким общим вопросом организации связаны и сокращение повторной работы, и опасение, что подсказки будут подтверждать без чтения?",
+            "prompt": "Ce întrebare comună ridică atât reducerea muncii repetitive, cât și riscul de a confirma sugestiile fără a le citi?",
             "answers": [
               "Organizarea controlului uman asupra sugestiilor."
             ],
@@ -9681,7 +10432,7 @@
           {
             "id": "ACA.B2.16.r2.e1",
             "type": "read",
-            "prompt": "Что уточняет Дан словом monitorizare?",
+            "prompt": "Ce încearcă Dan să clarifice când folosește cuvântul „monitorizare”?",
             "answers": [
               "Numărarea aglomerației, nu reconstruirea programului individual."
             ],
@@ -9699,7 +10450,7 @@
           {
             "id": "ACA.B2.16.r2.e2",
             "type": "read",
-            "prompt": "Какова оговорка Мары об удобстве?",
+            "prompt": "Ce precizare face Mara în privința avantajelor practice?",
             "answers": [
               "Unicul acces prin telefon îi poate exclude pe unii membri."
             ],
@@ -9717,7 +10468,7 @@
           {
             "id": "ACA.B2.16.r2.e3",
             "type": "read",
-            "prompt": "Что делает итоговую позицию условной?",
+            "prompt": "De ce este condiționată poziția finală?",
             "answers": [
               "Pilotul are criterii și permite revenirea la sistemul anterior."
             ],
@@ -9920,8 +10671,8 @@
     ],
     "writing": {
       "id": "ACA.B2.16.write",
-      "title": "Самостоятельный письменный текст",
-      "prompt": "Изложите позицию о цифровом пропуске: определите цель, удобство, приватность и условие пилота.",
+      "title": "Позиция о цифровом пропуске",
+      "prompt": "Prezentați asociației poziția dumneavoastră privind permisul digital de acces. Definiți scopul, cântăriți avantajele și riscurile pentru viața privată, apoi stabiliți în ce condiții ați susține un proiect-pilot.",
       "targetWords": [
         180,
         240
@@ -9961,7 +10712,47 @@
         "Проверьте, соответствует ли каждый запрашиваемый вид данных цели.",
         "Сделайте условие остановки связанным с описанным риском."
       ],
-      "transferPrompt": "Рассмотрите автоматическую сортировку сообщений в клубе: какие задачи передавать системе и как сохранить человеческий контроль?"
+      "transferPrompt": "Formulați o poziție pentru clubul care dorește sortarea automată a mesajelor. Delimitați sarcinile sistemului și ale persoanei responsabile și propuneți o procedură pentru corectarea unei clasificări greșite.",
+      "transferRubric": [
+        {
+          "criterion": "Полномочия системы",
+          "description": "Назови операции, которые допустимо поручить сортировке сообщений."
+        },
+        {
+          "criterion": "Ответственность",
+          "description": "Определи, кто принимает решение по срочному или спорному сообщению."
+        },
+        {
+          "criterion": "Исправление",
+          "description": "Объясни, как участник узнает о неверной классификации и получит пересмотр."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Proiectul de acces",
+          "byline": "Asociația atelierului",
+          "text": "Permisul digital ar simplifica distribuirea cheilor și ar arăta când sunt sălile aglomerate. Unii membri nu au telefon compatibil. Cardurile fizice costă, iar perioada de păstrare a istoricului nu a fost stabilită."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Proiectul de sortare",
+          "byline": "Secretariatul clubului",
+          "text": "Sistemul ar trimite automat mesajele în dosarele „program”, „înscrieri” și „altele”. Un test a clasificat cererea urgentă a unui participant în „altele”. Secretariatul poate revizui dosarele o dată pe zi."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Permisul digital poate simplifica distribuirea cheilor.",
+          "comment": "Сопоставь пользу с доступом без смартфона и сроком хранения данных."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Toți membrii au telefoane potrivite, așa că putem elimina cardurile.",
+          "comment": "Источник сообщает об участниках без совместимого телефона."
+        }
+      ]
     },
     "sourceIds": [
       "cefr",
@@ -10227,7 +11018,7 @@
           {
             "id": "ACA.B2.17.r1.e1",
             "type": "read",
-            "prompt": "Почему лозунг об экологии не отвечает возражениям?",
+            "prompt": "De ce nu răspunde sloganul ecologic obiecțiilor ridicate?",
             "answers": [
               "Obiecțiile privesc trecerea și zgomotul."
             ],
@@ -10245,7 +11036,7 @@
           {
             "id": "ACA.B2.17.r1.e2",
             "type": "read",
-            "prompt": "Почему число выдач не равно числу предотвращённых покупок?",
+            "prompt": "De ce numărul împrumuturilor nu este egal cu numărul cumpărăturilor evitate?",
             "answers": [
               "Unii ar fi împrumutat oricum obiectul."
             ],
@@ -10263,7 +11054,7 @@
           {
             "id": "ACA.B2.17.r1.e3",
             "type": "read",
-            "prompt": "Что считается условием устойчивости проекта?",
+            "prompt": "În ce condiții ar putea continua proiectul pe termen lung?",
             "answers": [
               "Folosirea reală și împărțirea echitabilă a muncii."
             ],
@@ -10307,7 +11098,7 @@
           {
             "id": "ACA.B2.17.r2.e1",
             "type": "read",
-            "prompt": "Какое ложное упрощение критикуется?",
+            "prompt": "Ce simplificare greșită este criticată?",
             "answers": [
               "Orice întârziere ar demonstra lipsa interesului."
             ],
@@ -10325,7 +11116,7 @@
           {
             "id": "ACA.B2.17.r2.e2",
             "type": "read",
-            "prompt": "Зачем начинать с двух небольших встреч?",
+            "prompt": "De ce este propusă o probă la două întâlniri mici?",
             "answers": [
               "Pentru a testa fezabilitatea într-un cadru limitat."
             ],
@@ -10343,7 +11134,7 @@
           {
             "id": "ACA.B2.17.r2.e3",
             "type": "read",
-            "prompt": "Чьи наблюдения нужно включить?",
+            "prompt": "Ale cui observații trebuie incluse în evaluare?",
             "answers": [
               "Și ale persoanelor care au făcut munca de întreținere."
             ],
@@ -10546,8 +11337,8 @@
     ],
     "writing": {
       "id": "ACA.B2.17.write",
-      "title": "Самостоятельный письменный текст",
-      "prompt": "Предложите экологический компромисс для центра: краткие и долгие последствия, возражение, распределение работы, оценка.",
+      "title": "План пробного экологического проекта",
+      "prompt": "Propuneți centrului un compromis privind folosirea paharelor lavabile la evenimente. Distingeți efectele imediate de cele pe termen lung, răspundeți obiecției voluntarilor și precizați cine se ocupă de întreținere și cum va fi evaluată proba.",
       "targetWords": [
         180,
         240
@@ -10587,7 +11378,47 @@
         "Проверьте, кто выполнит каждую дополнительную работу.",
         "Сохраните возможность пересмотра при нехватке людей."
       ],
-      "transferPrompt": "Спланируйте пробный общий шкаф для редко используемых предметов; объясните ограничения экологического вывода."
+      "transferPrompt": "Propuneți un test al dulapului cu obiecte folosite rar. Stabiliți o regulă de împrumut, repartizați întreținerea și explicați ce se poate spune despre efectul ecologic după o lună.",
+      "transferRubric": [
+        {
+          "criterion": "Организация выдачи",
+          "description": "Укажи, как выдаётся вещь и что будет при повреждении."
+        },
+        {
+          "criterion": "Распределение труда",
+          "description": "Назови ответственных и срок пересмотра пробного порядка."
+        },
+        {
+          "criterion": "Экологический вывод",
+          "description": "Выдачи измеримы; для оценки предотвращённых покупок нужны дополнительные данные."
+        }
+      ],
+      "sources": [
+        {
+          "title": "De la pahare de unică folosință la pahare lavabile",
+          "byline": "Echipa centrului",
+          "text": "La următoarele două întâlniri putem testa pahare lavabile. Cumpărarea și uscarea lor cer spațiu. Voluntarii care închid centrul spun că lucrează deja peste program. Nu avem date despre durata spălării sau despre pierderi."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Dulapul comun",
+          "byline": "Consiliul blocului",
+          "text": "Avem un dulap și cinci obiecte pe care le putem împrumuta timp de o lună. Putem nota împrumuturile și reparațiile. Nimeni nu a întrebat încă ce ar fi cumpărat locatarii fără acest serviciu."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Vom testa paharele lavabile la două întâlniri și vom număra pierderile.",
+          "comment": "Укажи ответственных за мытьё и время на него."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Paharele lavabile nu cer muncă suplimentară.",
+          "comment": "Проверь, кто сможет их собрать, вымыть и высушить."
+        }
+      ]
     },
     "sourceIds": [
       "cefr",
@@ -10853,7 +11684,7 @@
           {
             "id": "ACA.B2.18.r1.e1",
             "type": "read",
-            "prompt": "Что опровергает объяснение только через страну происхождения?",
+            "prompt": "Ce contrazice explicația bazată numai pe țara de origine?",
             "answers": [
               "Membri din același oraș interpretau mesajul diferit."
             ],
@@ -10871,7 +11702,7 @@
           {
             "id": "ACA.B2.18.r1.e2",
             "type": "read",
-            "prompt": "Какую функцию выполняет новая дата подтверждения?",
+            "prompt": "La ce folosește noul termen de confirmare?",
             "answers": [
               "Face explicită acțiunea necesară pentru pregătire."
             ],
@@ -10889,7 +11720,7 @@
           {
             "id": "ACA.B2.18.r1.e3",
             "type": "read",
-            "prompt": "Как автор понимает интеграцию?",
+            "prompt": "Cum înțelege autorul integrarea?",
             "answers": [
               "Clarificarea și negocierea unor reguli comune."
             ],
@@ -10933,7 +11764,7 @@
           {
             "id": "ACA.B2.18.r2.e1",
             "type": "read",
-            "prompt": "Что скрывалось за общей претензией Елены?",
+            "prompt": "Ce nevoie concretă se afla în spatele nemulțumirii Elenei?",
             "answers": [
               "Nevoia de a pregăti documentele cu o seară înainte."
             ],
@@ -10951,7 +11782,7 @@
           {
             "id": "ACA.B2.18.r2.e2",
             "type": "read",
-            "prompt": "Как переосмыслена гибкость?",
+            "prompt": "Cum este reinterpretată flexibilitatea?",
             "answers": [
               "Ca posibilitate de renegociere, cu informare."
             ],
@@ -10969,7 +11800,7 @@
           {
             "id": "ACA.B2.18.r2.e3",
             "type": "read",
-            "prompt": "Зачем автор ограничивает вывод одним примером?",
+            "prompt": "De ce limitează autorul concluzia la cazul descris?",
             "answers": [
               "Pentru a evita generalizarea culturală."
             ],
@@ -11172,8 +12003,8 @@
     ],
     "writing": {
       "id": "ACA.B2.18.write",
-      "title": "Самостоятельный письменный текст",
-      "prompt": "Напишите уважительное предложение общих правил для международной группы волонтёров после двух задержек; избегайте стереотипов.",
+      "title": "Правила для группы волонтёров",
+      "prompt": "Formulați reguli comune pentru un grup internațional de voluntari după două întârzieri. Explicați diferența dintre așteptări fără a atribui comportamentul originii participanților. Propuneți o regulă verificabilă și o excepție justificată.",
       "targetWords": [
         180,
         240
@@ -11213,7 +12044,52 @@
         "Уберите требование объяснять личные обстоятельства в общем чате.",
         "Проверьте, учитывает ли правило обе потребности."
       ],
-      "transferPrompt": "Объясните недоразумение из-за приглашения без срока подтверждения; отделите намерение, восприятие и новое соглашение."
+      "transferPrompt": "Explicați grupului neînțelegerea provocată de o invitație fără termen de confirmare. Prezentați intenția și interpretarea, apoi formulați un acord care permite ambelor persoane să planifice următoarea întâlnire.",
+      "transferRubric": [
+        {
+          "criterion": "Перспективы",
+          "description": "Укажи, чего ждал автор приглашения и как получатель прочитал сообщение."
+        },
+        {
+          "criterion": "Нейтральный пересказ",
+          "description": "Сошлись на формулировку приглашения и избегай оценки характера участников."
+        },
+        {
+          "criterion": "Новое соглашение",
+          "description": "Назови срок ответа, способ подтверждения и действие при отсутствии ответа."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Două întârzieri",
+          "byline": "Grupul de voluntari",
+          "text": "În două rânduri, materialele au ajuns înaintea întâlnirii, dar după ce plecaseră fișierele la tipar. Mesajul spunea doar „până marți”. Unii au înțeles marți seara, alții marți înainte de verificare."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Invitația",
+          "byline": "Mara către Alex",
+          "text": "Ne vedem sâmbătă? Dacă vii, îți păstrez un loc."
+        },
+        {
+          "title": "După întâlnire",
+          "byline": "Alex și Mara",
+          "text": "Alex: „Credeam că pot răspunde chiar sâmbătă.” Mara: „Eu trebuia să rezerv masa de vineri. Mi-ar fi fost de ajutor să știu câți venim.”"
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Propun să scriem data și ora în fiecare mesaj.",
+          "comment": "Укажи, почему это важно для типографии и как предупредить о задержке."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Oamenii din acea țară întârzie întotdeauna.",
+          "comment": "Два эпизода не дают основания судить о группе людей."
+        }
+      ]
     },
     "sourceIds": [
       "cefr",
@@ -11479,7 +12355,7 @@
           {
             "id": "ACA.B2.19.r1.e1",
             "type": "read",
-            "prompt": "Почему важно замечание программы о свидетельствах?",
+            "prompt": "De ce contează precizarea din program despre mărturii?",
             "answers": [
               "Evită confundarea ficțiunii cu documentul de arhivă."
             ],
@@ -11497,7 +12373,7 @@
           {
             "id": "ACA.B2.19.r1.e2",
             "type": "read",
-            "prompt": "Как меняется функция звука поезда?",
+            "prompt": "Cum se schimbă rolul sunetului de tren?",
             "answers": [
               "De la posibilă sosire la semn al plecării."
             ],
@@ -11515,7 +12391,7 @@
           {
             "id": "ACA.B2.19.r1.e3",
             "type": "read",
-            "prompt": "Как рецензент ограничивает рекомендацию?",
+            "prompt": "Ce limite stabilește autorul cronicii pentru recomandarea sa?",
             "answers": [
               "O leagă de interesul pentru memorie și acceptarea ambiguității."
             ],
@@ -11559,7 +12435,7 @@
           {
             "id": "ACA.B2.19.r2.e1",
             "type": "read",
-            "prompt": "Как иначе истолкована фотография?",
+            "prompt": "Ce altă interpretare primește fotografia?",
             "answers": [
               "Ca renunțare la o singură amintire comună."
             ],
@@ -11577,7 +12453,7 @@
           {
             "id": "ACA.B2.19.r2.e2",
             "type": "read",
-            "prompt": "Каково возражение к смене голосов?",
+            "prompt": "Ce obiecție este formulată în legătură cu alternarea vocilor?",
             "answers": [
               "Costul orientării poate împiedica înțelegerea replicilor."
             ],
@@ -11595,7 +12471,7 @@
           {
             "id": "ACA.B2.19.r2.e3",
             "type": "read",
-            "prompt": "Что объединяет автора письма и рецензента?",
+            "prompt": "Ce au în comun pozițiile autorului scrisorii și ale autorului cronicii?",
             "answers": [
               "Nu prezintă piesa ca sursă de istorie locală."
             ],
@@ -11798,8 +12674,8 @@
     ],
     "writing": {
       "id": "ACA.B2.19.write",
-      "title": "Самостоятельный письменный текст",
-      "prompt": "Напишите отзыв для читательской группы: художественный приём, две трактовки, возражение и рекомендация с учётом аудитории.",
+      "title": "Рецензия для читательской группы",
+      "prompt": "Scrieți o cronică a spectacolului «Ultima stație» pentru un grup de lectură. Descrieți un procedeu artistic, susțineți două interpretări prin detalii și răspundeți unei obiecții. Precizați cui i-ați recomanda spectacolul și de ce.",
       "targetWords": [
         180,
         240
@@ -11839,7 +12715,57 @@
         "Подкрепите обе интерпретации деталью.",
         "Сохраните различие вымышленной истории и документа."
       ],
-      "transferPrompt": "Вымышленная выставка «Scrisori din oraș». Факты: рядом с архивными фотографиями 1930-х годов размещены придуманные письма; каталог явно отмечает вымысел, но на стендах такой пометки нет. Мнение A: «Fotografiile și scrisorile creează o experiență emoționantă; diferența dintre document și ficțiune poate fi aflată din catalog.» Мнение B: «Lipsa unei etichete pe panou poate face vizitatorul să ia scrisorile drept mărturii autentice; nu cer eliminarea lor, ci o precizare vizibilă.» Напишите 180–240 слов для посетителей: сравните критерии двух оценок, отделите факт от трактовки, предложите ответ на возражение и объясните, кому вы рекомендуете выставку."
+      "transferPrompt": "Scrieți pentru vizitatori o cronică a expoziției «Scrisori din oraș». Comparați criteriile celor două opinii, distingeți faptele de interpretări, răspundeți unei obiecții și explicați cui recomandați expoziția.",
+      "transferRubric": [
+        {
+          "criterion": "Факт и интерпретация",
+          "description": "Отдели происхождение фотографий и писем от эмоциональной реакции зрителей."
+        },
+        {
+          "criterion": "Две позиции",
+          "description": "Первый посетитель ценит эффект, второй просит явно указать вымысел."
+        },
+        {
+          "criterion": "Рекомендация",
+          "description": "Назови аудиторию, признай возражение и предложи понятную меру."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ultima stație",
+          "byline": "Caietul spectacolului",
+          "text": "Într-o gară fictivă, o fotografie trece de la un personaj la altul. La final, fotografia rămâne pe bancă. Vocile se schimbă uneori fără un semn vizual."
+        },
+        {
+          "title": "După spectacol",
+          "byline": "Mesaj din grupul de lectură",
+          "text": "Mi-a plăcut că fiecare personaj păstrează altă amintire. La mijlocul spectacolului mi-a fost însă greu să îmi dau seama cine vorbește."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Scrisori din oraș",
+          "byline": "Catalogul expoziției",
+          "text": "Fotografiile sunt documente de arhivă din anii 1930. Scrisorile expuse lângă ele au fost inventate pentru această expoziție. Catalogul precizează acest lucru; panourile din sală nu îl menționează."
+        },
+        {
+          "title": "Două reacții",
+          "byline": "Cartea de impresii",
+          "text": "A: „Fotografiile și scrisorile creează o experiență emoționantă. Diferența dintre document și ficțiune poate fi aflată din catalog.” B: „Un vizitator poate lua scrisorile drept mărturii autentice. Cer o precizare vizibilă pe panou.”"
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Fotografia de pe bancă poate sugera păstrarea unei amintiri comune.",
+          "comment": "Подбери второе толкование и свяжи оба с конкретной сценой."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Fotografia dovedește că gara a existat în realitate.",
+          "comment": "Действие происходит в вымышленном месте; отдели приём от факта."
+        }
+      ]
     },
     "sourceIds": [
       "cefr",
@@ -12105,7 +13031,7 @@
           {
             "id": "ACA.B2.20.r1.e1",
             "type": "read",
-            "prompt": "Какова главная структурная правка?",
+            "prompt": "Care este principala modificare a structurii textului?",
             "answers": [
               "Aducerea scopului și recomandării la început."
             ],
@@ -12123,7 +13049,7 @@
           {
             "id": "ACA.B2.20.r1.e2",
             "type": "read",
-            "prompt": "Почему три комментария не подтверждают сплочённость района?",
+            "prompt": "De ce nu dovedesc trei comentarii că locuitorii cartierului au devenit mai uniți?",
             "answers": [
               "Au o întindere mai mică decât afirmația generală."
             ],
@@ -12141,7 +13067,7 @@
           {
             "id": "ACA.B2.20.r1.e3",
             "type": "read",
-            "prompt": "Почему допустим повтор существительного?",
+            "prompt": "Când se justifică repetarea substantivului?",
             "answers": [
               "Elimină ambiguitatea dintre formular și registru."
             ],
@@ -12185,7 +13111,7 @@
           {
             "id": "ACA.B2.20.r2.e1",
             "type": "read",
-            "prompt": "Почему участникам не сообщают число пропусков?",
+            "prompt": "De ce nu li se comunică participanților numărul absențelor?",
             "answers": [
               "Nu este necesar acțiunii și poate sugera evaluarea publică."
             ],
@@ -12203,7 +13129,7 @@
           {
             "id": "ACA.B2.20.r2.e2",
             "type": "read",
-            "prompt": "Чем обоснована просьба о большей комнате?",
+            "prompt": "Ce justifică solicitarea unei săli mai mari?",
             "answers": [
               "Prin legătura dintre spațiu și activitatea în perechi."
             ],
@@ -12221,7 +13147,7 @@
           {
             "id": "ACA.B2.20.r2.e3",
             "type": "read",
-            "prompt": "Что означает адаптация жанра?",
+            "prompt": "Ce presupune adaptarea textului la alt gen?",
             "answers": [
               "Schimbarea selecției, ordinii și detaliilor relevante."
             ],
@@ -12424,8 +13350,8 @@
     ],
     "writing": {
       "id": "ACA.B2.20.write",
-      "title": "Самостоятельный письменный текст",
-      "prompt": "Напишите официальную рекомендацию о помещении для мастерской; учтите адресата, варианты, условие стоимости и ясный запрос.",
+      "title": "Рекомендация о помещении",
+      "prompt": "Adresați echipei centrului o recomandare oficială privind sala atelierului de fotografie. Comparați două variante de organizare, precizați condiția legată de cost și formulați o cerere la care echipa poate răspunde concret.",
       "targetWords": [
         180,
         240
@@ -12465,7 +13391,47 @@
         "Не прячьте рекомендацию после ненужной истории.",
         "Сохраните условие стоимости при сокращении."
       ],
-      "transferPrompt": "Вымышленные заметки о книжном обмене: 14 июня, центр «Pod»; 28 участников; обменяли 100 книг; три человека в коротких отзывах похвалили возможность познакомиться; полного опроса не было; 12 книг остались; материалы с перечнем доступны на странице центра; предложение следующего обмена 20 июля пока не утверждено; замечания собирают до пятницы 21 июня; решение совета нужно до 28 июня. Напишите 180–240 слов участникам: поблагодарите, сообщите результат, укажите доступ к перечню и срок замечаний, точно передайте статус следующей встречи. Затем добавьте отдельную редакторскую заметку из 2–3 предложений: какие сведения и запрос вы включили бы в отчёт совету и почему. Заметка не входит в указанный объём письма."
+      "transferPrompt": "Redactați o scrisoare către participanții la schimbul de cărți. Mulțumiți-le, comunicați rezultatul, locul unde găsesc lista și termenul pentru observații. Precizați statutul următoarei întâlniri. După scrisoare, adăugați o notă editorială de două sau trei fraze: ce informație și ce solicitare ați include într-un raport adresat consiliului și de ce? Nota se redactează separat de cele 180–240 de cuvinte ale scrisorii.",
+      "transferRubric": [
+        {
+          "criterion": "Письмо участникам",
+          "description": "Есть благодарность, результат, доступ к перечню и срок замечаний."
+        },
+        {
+          "criterion": "Статус встречи",
+          "description": "20 июля указано как предложение; мнение трёх участников не приписано всей группе."
+        },
+        {
+          "criterion": "Заметка совету",
+          "description": "Выдели отдельную заметку, укажи нужное решение и срок 28 июня."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Atelierul de fotografie",
+          "byline": "Fișa centrului Cadru",
+          "text": "Douăsprezece persoane participă regulat. Sala permite lucrul individual, dar mesele îngreunează activitățile în perechi. Putem împărți grupul sau rezerva o sală mai mare pentru două întâlniri. Costul noii săli trebuie confirmat până vineri."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Bilanțul schimbului",
+          "byline": "Centrul Pod",
+          "text": "14 iunie: 28 de participanți și 100 de cărți schimbate; au rămas 12 volume. Trei persoane au apreciat ocazia de a cunoaște alți cititori. Nu am organizat un sondaj complet. Lista volumelor este pe pagina centrului. Primim observații până vineri, 21 iunie. Data de 20 iulie este o propunere. Consiliul trebuie să decidă până la 28 iunie."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Vă recomand o sală mai mare pentru lucrul în perechi.",
+          "comment": "Сопоставь это решение с делением группы и запроси цену."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Le-am promis deja participanților sala rezervată.",
+          "comment": "Ни стоимость, ни бронирование ещё не подтверждены."
+        }
+      ]
     },
     "sourceIds": [
       "cefr",
@@ -12731,7 +13697,7 @@
           {
             "id": "ACA.B2.21.r1.e1",
             "type": "read",
-            "prompt": "Как изменилась позиция Ады?",
+            "prompt": "Cum s-a schimbat poziția Adei?",
             "answers": [
               "Acceptă un pilot mobil cu condiții precise."
             ],
@@ -12749,7 +13715,7 @@
           {
             "id": "ACA.B2.21.r1.e2",
             "type": "read",
-            "prompt": "Что относится к условию, ещё не подтверждённому?",
+            "prompt": "Care condiție nu a fost încă îndeplinită?",
             "answers": [
               "Acceptarea returnărilor de către un punct partener."
             ],
@@ -12767,7 +13733,7 @@
           {
             "id": "ACA.B2.21.r1.e3",
             "type": "read",
-            "prompt": "Почему недостаточно числа выдач прошлого года?",
+            "prompt": "De ce nu ajunge să cunoaștem numărul împrumuturilor de anul trecut?",
             "answers": [
               "Nu arată singur claritatea organizării."
             ],
@@ -12811,7 +13777,7 @@
           {
             "id": "ACA.B2.21.r2.e1",
             "type": "read",
-            "prompt": "Почему 30 не равно числу новых читателей?",
+            "prompt": "De ce cifra 30 nu reprezintă numărul cititorilor nou înscriși?",
             "answers": [
               "Categoria include persoane cu permis care nu veniseră recent."
             ],
@@ -12829,7 +13795,7 @@
           {
             "id": "ACA.B2.21.r2.e2",
             "type": "read",
-            "prompt": "Что нельзя утверждать о рекомендации полных дат?",
+            "prompt": "Ce nu putem afirma despre propunerea de a publica datele complete?",
             "answers": [
               "Că eficiența ei a fost deja verificată în test."
             ],
@@ -12847,7 +13813,7 @@
           {
             "id": "ACA.B2.21.r2.e3",
             "type": "read",
-            "prompt": "Как отчёт соотносится с обсуждением?",
+            "prompt": "Cum se leagă observațiile din raport de discuția echipei?",
             "answers": [
               "Susține cerința unui program clar, dar descrie o altă rută."
             ],
@@ -13050,8 +14016,8 @@
     ],
     "writing": {
       "id": "ACA.B2.21.write",
-      "title": "Самостоятельный письменный текст",
-      "prompt": "Представьте письменно вывод из расшифровки и отчёта; ответьте на неожиданный вопрос: можно ли начинать без подтверждённого пункта возврата?",
+      "title": "Синтез дискуссии и отчёта",
+      "prompt": "Redactați pentru consiliu o recomandare privind biblioteca mobilă, folosind atât discuția, cât și raportul. Arătați cum s-a schimbat o poziție, ce limite are experiența anterioară și dacă proiectul poate începe fără un punct de returnare confirmat.",
       "targetWords": [
         180,
         240
@@ -13091,7 +14057,57 @@
         "Сохраните разные маршруты и периоды.",
         "Убедитесь, что ответ на новый вопрос меняет нужную часть плана."
       ],
-      "transferPrompt": "Вымышленный сценарий. Обсуждение: «Irina: Susțineam expoziția într-un singur loc. Accept trei opriri dacă publicăm datele și anunțăm anulările. Dan: Fiecare oprire cere o zi de montare.» Отчёт: «Anul trecut am testat o singură oprire: 120 de intrări, nu persoane distincte. O zi anulată nu a fost anunțată la timp.» Новое условие: вторая остановка отменена, третью нельзя перенести. Напишите 180–240 слов: сопоставьте позиции и наблюдения, сохраните пределы прошлых данных и объясните, как изменить монтаж, расписание и уведомление посетителей."
+      "transferPrompt": "Scrieți organizatorilor expoziției itinerante. Puneți în legătură discuția și raportul, precizați limitele datelor din anul trecut și explicați cum veți adapta montajul, programul și informarea publicului după anularea celei de-a doua opriri.",
+      "transferRubric": [
+        {
+          "criterion": "Атрибуция",
+          "description": "Сохрани условие Ирины и замечание Дана о монтаже."
+        },
+        {
+          "criterion": "Масштаб опыта",
+          "description": "120 входов относятся к одной остановке; число отдельных посетителей неизвестно."
+        },
+        {
+          "criterion": "Пересмотр программы",
+          "description": "После отмены второй остановки третья остаётся на прежней дате; укажи монтаж и оповещение."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Discuția despre traseu",
+          "byline": "Ada și Mihai, participanți la ședință",
+          "text": "Ada: „Preferam un punct fix. Aș accepta un traseu cu trei opriri dacă datele sunt clare și anulările sunt anunțate.” Mihai: „Cărțile ajung mai aproape de cititori, dar trebuie să știm unde pot fi returnate. Partenerul nu a confirmat încă.”"
+        },
+        {
+          "title": "Rezultatul probei",
+          "byline": "Bibliotecara responsabilă de pilot",
+          "text": "La singura oprire, cea de lângă piață, am înregistrat 90 de împrumuturi. Printre cititori au fost și persoane care nu mai veniseră de mult la sediu. Un afiș vechi a creat confuzie în privința ultimei sâmbete."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Discuția echipei",
+          "byline": "Irina și Dan",
+          "text": "Irina: „Susțineam expoziția într-un singur loc. Accept trei opriri dacă publicăm datele și anunțăm anulările.” Dan: „Fiecare oprire cere o zi de montare.”"
+        },
+        {
+          "title": "Raport și actualizare",
+          "byline": "Secretariatul expoziției",
+          "text": "Anul trecut am testat o singură oprire: 120 de intrări, nu persoane distincte. O zi anulată nu a fost anunțată la timp. Acum a doua oprire a fost anulată. A treia trebuie să rămână la data publicată."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Ada acceptă o rută previzibilă, iar raportul menționează 90 de împrumuturi.",
+          "comment": "Свяжи вывод с пунктом возврата и масштабом пилота."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Raportul dovedește că 90 de cititori noi vor veni la fiecare oprire.",
+          "comment": "Брали взаймы книги; уникальных читателей и три остановки так не считали."
+        }
+      ]
     },
     "sourceIds": [
       "cefr",
@@ -13357,7 +14373,7 @@
           {
             "id": "ACA.B2.22.r1.e1",
             "type": "read",
-            "prompt": "Что именно нужно до четверга?",
+            "prompt": "Ce trebuie transmis până joi?",
             "answers": [
               "O recomandare condiționată, nu rezervarea imediată."
             ],
@@ -13375,7 +14391,7 @@
           {
             "id": "ACA.B2.22.r1.e2",
             "type": "read",
-            "prompt": "Почему 20 стендов недостаточно для вывода о вместимости программы?",
+            "prompt": "De ce nu sunt suficiente cele 20 de standuri pentru a decide dacă încape întregul program?",
             "answers": [
               "Lipsește spațiul pentru publicul demonstrațiilor."
             ],
@@ -13393,7 +14409,7 @@
           {
             "id": "ACA.B2.22.r1.e3",
             "type": "read",
-            "prompt": "Почему замена демонстраций экспозицией требует согласия авторов?",
+            "prompt": "De ce este necesar acordul autorilor pentru înlocuirea demonstrațiilor cu o expoziție?",
             "answers": [
               "Modifică scopul activității, nu doar forma vizuală."
             ],
@@ -13437,7 +14453,7 @@
           {
             "id": "ACA.B2.22.r2.e1",
             "type": "read",
-            "prompt": "Что новая информация делает неприменимым?",
+            "prompt": "Ce parte a planului nu mai poate fi pusă în practică după noul mesaj?",
             "answers": [
               "Programul desfășurat în două zile."
             ],
@@ -13455,7 +14471,7 @@
           {
             "id": "ACA.B2.22.r2.e2",
             "type": "read",
-            "prompt": "Почему нельзя отбирать только по текущим записям?",
+            "prompt": "De ce nu ar trebui selectate activitățile numai după înscrierile de până acum?",
             "answers": [
               "Înscrierile au început la date diferite."
             ],
@@ -13473,7 +14489,7 @@
           {
             "id": "ACA.B2.22.r2.e3",
             "type": "read",
-            "prompt": "Что сохраняется в позиции Дарьи?",
+            "prompt": "Ce rămâne neschimbat în poziția Dariei?",
             "answers": [
               "Criteriul participării fără aglomerarea traseului."
             ],
@@ -13676,8 +14692,8 @@
     ],
     "writing": {
       "id": "ACA.B2.22.write",
-      "title": "Самостоятельный письменный текст",
-      "prompt": "Без копирования предыдущих ответов напишите рекомендацию после нового условия о доступности зала; добавьте шаг повторной проверки собственного слабого навыка.",
+      "title": "Пересмотр программы фестиваля",
+      "prompt": "Revedeți programul festivalului după noul mesaj despre disponibilitatea halei. Justificați selecția activităților, indicați ce trebuie comunicat și cui, apoi descrieți o sarcină viitoare prin care veți verifica o dificultate proprie de redactare.",
       "targetWords": [
         180,
         240
@@ -13717,7 +14733,57 @@
         "Не сравнивайте записи с разными сроками без оговорки.",
         "Назовите одну проверяемую слабость и отдельную новую работу."
       ],
-      "transferPrompt": "Новый сценарий: музей может принять группу только утром, а исходный план включал два сеанса; составьте новое решение и коротко объясните правки."
+      "transferPrompt": "Refaceți planul de vizitare după mesajul muzeului. Explicați cum alegeți între două sesiuni într-o singură dimineață și reprogramarea uneia dintre ele. Justificați modificările și indicați ce le veți cere să confirme celor afectați.",
+      "transferRubric": [
+        {
+          "criterion": "Новое условие",
+          "description": "План помещается в подтверждённое утреннее окно музея."
+        },
+        {
+          "criterion": "Основание правки",
+          "description": "Учитывай длительность двух сеансов, перерыв и доступность группы."
+        },
+        {
+          "criterion": "Уведомление",
+          "description": "Сообщи участникам, что уже решено и какой ответ ещё нужен."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Programul inițial",
+          "byline": "Grupul de organizare",
+          "text": "Planul prevedea două zile de ateliere participative. Unele înscrieri s-au deschis mai devreme decât altele. O parte dintre autori au nevoie de timp pentru a muta mesele."
+        },
+        {
+          "title": "Mesaj nou",
+          "byline": "Administratorul halei",
+          "text": "Hala este disponibilă numai sâmbătă. Ora de acces pentru montare rămâne de confirmat. Traseul publicului trebuie să rămână liber."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Plan inițial",
+          "byline": "Coordonatoarea grupului",
+          "text": "Un grup urma să vină dimineața, celălalt după-amiaza. Fiecare sesiune durează 60 de minute. Între sesiuni avem nevoie de 20 de minute pentru pregătirea sălii."
+        },
+        {
+          "title": "Schimbarea programului",
+          "byline": "Muzeul",
+          "text": "În ziua rezervată vă putem primi doar între 9 și 12. Pentru al doilea grup putem oferi și o altă zi, la cerere. Participanții nu au fost încă întrebați dacă pot veni dimineața."
+        }
+      ],
+      "benchmarks": [
+        {
+          "label": "Частично · фрагмент",
+          "text": "Putem organiza ateliere succesive sâmbătă și vom anunța schimbarea.",
+          "comment": "Укажи критерий отбора, адресатов и то, что остаётся уточнить."
+        },
+        {
+          "label": "Требует исправления · фрагмент",
+          "text": "Hala rămâne disponibilă duminică pentru atelierele rămase.",
+          "comment": "Новый ответ администрации подтверждает только субботу."
+        }
+      ]
     },
     "sourceIds": [
       "cefr",

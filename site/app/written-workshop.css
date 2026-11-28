@@ -1,0 +1,31 @@
+.workshop-prompt {max-width:66ch;font-size:1.15rem;line-height:1.65;white-space:pre-line}
+.workshop-layout {margin-block:1.5rem}
+.workshop-layout.with-sources {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(1rem,3vw,2.5rem)}
+.workshop-editor,.workshop-sources {min-width:0}
+.workshop-sources {border-inline-start:3px solid #546e61;padding-inline-start:1rem}
+.workshop-sources article+article {border-top:1px solid #c4cdc5;margin-block-start:1.4rem}
+.workshop-sources h3 {font-family:Georgia,serif;font-size:1.25rem;margin-block:.4rem}
+.workshop-sources p[lang=ro] {font-family:Georgia,serif;line-height:1.65}
+.workshop-sources .source-credit {font-size:.875rem;color:#49594f;margin-block:.8rem .25rem}
+.workshop-table {overflow-x:auto;max-width:100%}
+.workshop-table table {border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}
+.workshop-table :is(td,th) {text-align:start;padding:.45rem;border-bottom:1px solid #b9c6bc}
+.workshop-editor textarea {width:100%;box-sizing:border-box;font-size:1rem}
+.workshop-panes {display:none}
+.coverage-goals>div {padding-block:.6rem;border-bottom:1px solid #bdc9bf}
+.coverage-goals dt {font-weight:600}
+.coverage-goals dd {margin:.2rem 0}
+.coverage-atlas a {display:inline-block;margin-inline-end:.6rem}
+@media(max-width:760px){
+ .workshop-panes {display:flex;gap:.5rem}
+ .workshop-panes button {min-height:44px;padding:.45rem .8rem;color:inherit;border:1px solid #829185;border-radius:4px;background:transparent}
+ .workshop-panes button[aria-pressed=true] {background:#264b3b;color:white}
+ .workshop-layout.with-sources {display:block}
+ .workshop-layout.show-sources .workshop-editor,.workshop-layout.show-answer .workshop-sources {display:none}
+}
+.university-path{margin:2rem 0}
+.university-path ol{list-style:none;padding:0;margin:.7rem 0}
+.university-path li{border-top:1px solid #b7c5bb}
+.university-path button{display:flex;gap:1rem;align-items:baseline;min-height:44px;text-align:left;width:100%;background:transparent;color:inherit;border:0;padding:.7rem 0;cursor:pointer}
+.university-path button small{color:#365842;font-variant-numeric:tabular-nums}
+.university-path button:hover span,.university-path button:focus-visible span{text-decoration:underline}

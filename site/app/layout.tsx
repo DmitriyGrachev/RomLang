@@ -10,6 +10,17 @@ import './phone.css';
 import './academy.css';
 import './cards.css';
 import './deep-course.css';
-export const metadata:Metadata={title:'Română — от основ до B2',description:'Подробный курс румынского с нуля до B2: теория, практика, аудирование, речь и письмо для жизни в Бухаресте.',icons:{icon:'/favicon.svg'}};
+import './theory-visuals.css';
+import './course-roadmap.css';
+import './romanian-text.css';
+import './textbook.css';
+import './today.css';
+import './edition.css';
+import './study-workspace.css';
+import './course-hub.css';
+import './lesson-workspace.css';
+import './learning-session.css';
+import './choice-feedback.css';
+export const metadata:Metadata={title:'Română — от основ до B2',description:'Румынский с нуля до письменного B2. Учебник с примерами и переводом, грамматика, работа с источниками и экзаменационная практика.',icons:{icon:'/favicon.svg'}};
 export const viewport:Viewport={width:'device-width',initialScale:1,viewportFit:'cover'};
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="ru"><body>{children}</body></html>}

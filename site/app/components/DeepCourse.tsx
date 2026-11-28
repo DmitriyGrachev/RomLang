@@ -1,90 +1,278 @@
 'use client';
-import {useEffect,useMemo,useRef,useState} from 'react';
+import CoverageAtlas from './CoverageAtlas';
+import {answerSentence, punctuationFeedback} from '../../lib/course/exercise-feedback';
+import {orderedOptions} from '../../lib/course/exercise-order';
+import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen,Check,Headphones,Mic,PenLine,RotateCcw,Search,Target} from 'lucide-react';
-import {deepChapters,deepChapterMap,deepCounts,deepSources,studyLevels} from '../../lib/course/deep';
-import {gradeDeepAnswer,objectiveProgress,nextStudyReview,studyReviewMode,retentionReadyAt,studyIssueCategories} from '../../lib/course/deep-engine';
+import {deepChapters,deepChapterMap,deepCounts,studyLevels} from '../../lib/course/deep';
+import {DEEP_VERSION,gradeDeepAnswer,objectiveProgress,nextStudyReview,studyReviewMode,retentionReadyAt,familiarCheckAt,studyIssueCategories} from '../../lib/course/deep-engine';
 import type {DeepChapter,DeepExercise,StudyLevel} from '../../lib/course/deep-types';
 import type {Navigate} from './CourseApp';
 import type {Learning} from './useLearning';
+import {CourseStages,DeepRoadmap} from './DeepRoadmap';
+import TextbookIndex from './TextbookIndex';
+import TextbookChapter from './TextbookChapter';
+import ChoiceOptions from './ChoiceOptions';
+import {RomanianText} from './RomanianText';
+import {ExerciseLanguageHelp} from './CourseLanguageHelp';
+import {chapterNeighbors,chapterPracticeComplete} from '../../lib/course/deep-navigation';
+import {selectStudyMistakes} from '../../lib/course/study-session';
+import {practiceItems,readPracticeDraft,savePracticeDraft} from '../../lib/course/practice-draft';
+import {studyContinuation} from '../../lib/course/daily-study';
+import {chapterLearningState} from '../../lib/course/study-navigation';
 
-export function StudyLinks({id,navigate}:{id:string;navigate:Navigate}){return <div className="deep-actions"><button onClick={()=>navigate('deep',id)}><BookOpen size={17}/>Теория</button><button onClick={()=>navigate('deep-practice',id)}><Target size={17}/>Практика</button><button onClick={()=>navigate('listening',id)}><Headphones size={17}/>Аудирование</button><button onClick={()=>navigate('speaking',id)}><Mic size={17}/>Речь</button><button onClick={()=>navigate('portfolio',id)}><PenLine size={17}/>Письмо</button></div>}
-export function StudyHeader({chapter,navigate,title}:{chapter:DeepChapter;navigate:Navigate;title?:string}){return <><button className="text-button back" onClick={()=>navigate('route',chapter.level)}><ArrowLeft size={17}/>К маршруту {chapter.level}</button><p className="study-context">{chapter.level==='A0'?'Введение перед A1':chapter.level} · {chapter.strand}</p><h1>{title??chapter.title}</h1><StudyLinks id={chapter.id} navigate={navigate}/></>}
+const strandLabels:Record<string,string>={argument:'Аргументация',case:'Падежи',clitics:'Краткие местоимения',discourse:'Связность текста',evidence:'Достоверность и источники',genres:'Жанры текста',grammar:'Грамматика',integration:'Комплексная практика',interaction:'Взаимодействие',lexicon:'Лексика',modality:'Модальность',nonfinite:'Неличные формы глагола',pragmatics:'Смысл в ситуации',register:'Регистр речи',style:'Стиль',syntax:'Построение предложений',synthesis:'Обобщение',time:'Времена',voice:'Залог'};
+const strandLabel=(strand:string)=>strandLabels[strand]??strand;
+
+function useStudyTime(){
+ const [now,setNow]=useState(()=>Date.now());
+ useEffect(()=>{
+  const update=()=>setNow(Date.now());
+  const timer=window.setInterval(update,60000);
+  window.addEventListener('focus',update);
+  return ()=>{window.clearInterval(timer);window.removeEventListener('focus',update);};
+ },[]);
+ return now;
+}
+
+export function StudyLinks({id,navigate}:{id:string;navigate:Navigate}){return <div className="deep-actions"><button onClick={()=>navigate('deep',id)}><BookOpen size={17}/>Учебник</button><button onClick={()=>navigate('session',id+'~10')}><Target size={17}/>Короткое занятие</button><button onClick={()=>navigate('deep-practice',id)}><Target size={17}/>{id==='G.B2.26'?'Потренировать формы':'Практика'}</button><button onClick={()=>navigate('listening',id)}><Headphones size={17}/>Аудирование</button><button onClick={()=>navigate('speaking',id)}><Mic size={17}/>Речь</button><button onClick={()=>navigate('portfolio',id)}><PenLine size={17}/>{id==='G.B2.26'?'Написать синтез':'Письмо'}</button></div>}
+export function StudyHeader({chapter,navigate,title}:{chapter:DeepChapter;navigate:Navigate;title?:string}){
+ return <><div className="edition-study-top"><button className="text-button back" onClick={()=>navigate('deep',chapter.id)}><ArrowLeft size={16}/>К правилу</button><span className="study-context">{chapter.level} · {strandLabel(chapter.strand)}</span></div>
+  <h1>{title??chapter.title}</h1><details className="edition-study-modes"><summary>Другие занятия по главе</summary><StudyLinks id={chapter.id} navigate={navigate}/><button className="text-button" onClick={()=>navigate('grammar-guide')}>Справочник грамматики →</button></details></>;
+}
 export function MissingChapter({navigate}:{navigate:Navigate}){return <section className="deep-page"><h1>Выбери тему</h1><p>Найди нужное понятие в общем маршруте или справочнике.</p><button className="button green" onClick={()=>navigate('route')}>Открыть маршрут</button></section>}
-function progressLabel(chapter:DeepChapter,learning:Learning){const p=objectiveProgress(chapter,learning.snapshot.study);if(p.length&&p.every(x=>x.retained))return 'Удержано спустя время';if(p.length&&p.every(x=>x.independent))return 'Самостоятельно применено';if(p.some(x=>x.attempts))return 'В практике';return learning.snapshot.study.some(e=>e.chapterId===chapter.id&&e.action==='view')?'Теория открыта':'Новая глава'}
+
+function ChapterNavigation({chapter,navigate}:{chapter:DeepChapter;navigate:Navigate}){
+ const {previous,next}=chapterNeighbors(chapter.id);
+ return <nav className="deep-chapter-nav" aria-label="Переход между главами">
+  {previous?<button onClick={()=>navigate('deep',previous.id)}><small><ArrowLeft size={15}/>Предыдущая глава</small><strong>{previous.level} · {previous.title}</strong></button>:<button onClick={()=>navigate('route',chapter.level)}><small><ArrowLeft size={15}/>Карта курса</small><strong>Все главы от A0 до B2</strong></button>}
+  {next?<button onClick={()=>navigate('deep',next.id+'~study')}><small>Следующая глава<ArrowRight size={15}/></small><strong>{next.level} · {next.title}</strong></button>:<button onClick={()=>navigate('route',chapter.level)}><small>Последняя глава маршрута</small><strong>Вернуться к карте курса<ArrowRight size={15}/></strong></button>}
+ </nav>;
+}
 
 export function DeepRoute({learning,navigate,levelId}:{learning:Learning;navigate:Navigate;levelId?:string}){
- const [level,setLevel]=useState<StudyLevel>(studyLevels.includes(levelId as StudyLevel)?levelId as StudyLevel:'A0');
- const [query,setQuery]=useState('');
- useEffect(()=>{if(studyLevels.includes(levelId as StudyLevel))setLevel(levelId as StudyLevel)},[levelId]);
  const history=learning.snapshot.study;
- const studied=new Set(history.filter(e=>e.action==='view').map(e=>e.chapterId));
- const list=deepChapters.filter(c=>c.level===level&&(!query.trim()||[c.title,c.summary,c.strand,...c.examples.map(e=>e.ro)].join(' ').toLocaleLowerCase('ro').includes(query.toLocaleLowerCase('ro'))));
- const last=[...history].reverse().find(e=>deepChapterMap.has(e.chapterId));
- const next=last?deepChapterMap.get(last.chapterId)!:deepChapters[0];
- const due=deepChapters.filter(c=>{const date=nextStudyReview(c.id,history);return date&&Date.parse(date)<=Date.now()});
+ const now=useStudyTime();
+ const next=studyContinuation(deepChapters,history)?.chapter??deepChapters[0];
+ const [level,setLevel]=useState<StudyLevel>(studyLevels.includes(levelId as StudyLevel)?levelId as StudyLevel:next.level);
+ const [query,setQuery]=useState('');
+ const [view,setView]=useState<'map'|'list'>('map');
+ const chooseLevel=(value:StudyLevel)=>{setLevel(value);setQuery('')};
+ const list=deepChapters.filter(c=>c.level===level&&(!query.trim()||[c.title,c.summary,c.strand,strandLabel(c.strand),...c.examples.map(e=>e.ro)].join(' ').toLocaleLowerCase('ro').includes(query.toLocaleLowerCase('ro'))));
+ const hasHistory=history.some(e=>deepChapterMap.has(e.chapterId));
+ const due=deepChapters.filter(c=>{const date=nextStudyReview(c.id,history,c);return date&&Date.parse(date)<=now});
  return <section className="deep-page deep-route">
-  <div className="deep-hero"><div><p className="study-context">Румынский для жизни в Бухаресте</p><h1>Понять язык.<br/>Научиться пользоваться.</h1><p className="deep-lead">Последовательный маршрут от первых звуков до аргументации B2. Объяснение, самостоятельная практика и возвращение к изученному.</p><div className="button-row"><button className="button green" onClick={()=>navigate('deep',next.id)}>{last?'Продолжить тему':'Начать с основ'}<ArrowRight size={18}/></button><button className="button outline" onClick={()=>navigate('deep-reference')}>Найти понятие<Search size={17}/></button></div></div><div className="deep-hero-note"><span className="deep-number">{deepCounts.chapters}</span><strong>глав с подробным разбором</strong><p>{deepCounts.objectives} учебных целей · {deepCounts.practice} тренировочных заданий</p><small>Сложность растёт постепенно. Открытая глава и подтверждённое умение учитываются отдельно.</small></div></div>
-  <div className="deep-shortcuts"><button onClick={()=>navigate('portfolio')}>Мои письменные работы<PenLine size={18}/></button><button onClick={()=>navigate('speaking',next.id)}>Устная практика<Mic size={18}/></button><button onClick={()=>navigate('exam-lab')}>Подготовка к B2<Target size={18}/></button>{due.length>0&&<button onClick={()=>navigate('deep-practice',due[0].id+'~'+studyReviewMode(due[0].id,history))}>Повторить {due.length} {due.length===1?'тему':'тем'}<RotateCcw size={18}/></button>}</div>
-  <div className="deep-filter"><div className="deep-tabs" aria-label="Уровень">{studyLevels.map(l=><button key={l} aria-pressed={level===l} className={level===l?'selected':''} onClick={()=>setLevel(l)}>{l==='A0'?'С нуля':l}</button>)}</div><label className="deep-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Тема, форма или пример" aria-label="Поиск главы"/></label></div>
-  <p className="muted">{level==='A0'?'A0 — вводный этап перед A1. Учимся читать, слышать звуки и понимать термины.':`${level}: ${list.length} глав. Выбирай тему или следуй порядку.`}</p>
-  <ol className="deep-chapter-list">{list.map((c,i)=><li key={c.id}><span className={'deep-index '+(studied.has(c.id)?'seen':'')}>{String(i+1).padStart(2,'0')}</span><div><button className="deep-chapter-title" onClick={()=>navigate('deep',c.id)}>{c.title}</button><p>{c.summary}</p><div className="deep-chapter-meta"><span>{progressLabel(c,learning)}</span><span>{c.exercises.length} заданий</span><span>{c.academyIds.length} жизненных тем</span></div></div><button className="deep-open" aria-label={'Открыть '+c.title} onClick={()=>navigate('deep',c.id)}><ArrowRight size={20}/></button></li>)}</ol>
+  <div className="deep-hero"><div>
+   <p className="study-context">Румынский для жизни в Бухаресте · A0 → B2</p>
+   <h1>Карта курса</h1>
+   <p className="deep-lead">Понять язык, шаг за шагом. У каждой главы есть объяснение, практика и самостоятельная проверка. Все темы доступны в любом порядке.</p>
+   <div className="button-row"><button className="button green" onClick={()=>navigate('deep',next.id+'~study')}>{hasHistory?'Продолжить маршрут':'Начать с основ'}<ArrowRight size={18}/></button><button className="button outline" onClick={()=>navigate('deep-reference')}>Найти понятие<Search size={17}/></button><button className="button outline" onClick={()=>navigate('grammar-guide')}>Как устроена грамматика</button></div>
+   <p className="deep-route-next">Следующий шаг: {next.level} · {next.title}</p>
+  </div><div className="deep-hero-note"><span className="deep-number">{deepCounts.chapters}</span><strong>глав с подробным разбором</strong><p>{deepCounts.objectives} учебных целей · {deepCounts.practice} тренировочных заданий</p><small>Пройденная серия и подтверждённое умение отмечаются отдельно.</small></div></div>
+  <CourseStages level={level} onSelect={chooseLevel} learning={learning}/>
+  <div className="deep-map-heading"><h2>{level==='A0'?'A0 · С нуля':level+' · Главы по порядку'}</h2><div className="deep-tabs" aria-label="Вид маршрута"><button aria-pressed={view==='map'} className={view==='map'?'selected':''} onClick={()=>setView('map')}>Карта</button><button aria-pressed={view==='list'} className={view==='list'?'selected':''} onClick={()=>setView('list')}>Список</button></div></div>
+  <div className="deep-filter"><div className="deep-tabs" aria-label="Уровень">{studyLevels.map(l=><button key={l} aria-pressed={level===l} className={level===l?'selected':''} onClick={()=>chooseLevel(l)}>{l==='A0'?'С нуля':l}</button>)}</div><label className="deep-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Тема, форма или пример" aria-label="Поиск главы"/></label></div>
+  <p className="muted">{level==='A0'?'Начинаем с устройства предложения, затем разбираем буквы, чтение и формы слов.':'Выбирай тему или двигайся по порядку.'} {list.length} глав. Повторение спустя сутки не мешает перейти дальше.</p>
+  <div className="deep-map-legend"><span><i className="confirmed"/>Проверено самостоятельно</span><span><i className="recommended"/>Следующий шаг</span><span><i/>Можно открыть</span></div>
+  <DeepRoadmap chapters={list} learning={learning} navigate={navigate} recommendedId={next.id} view={view}/>
   {!list.length&&<p role="status">По этому запросу главы не найдены. Попробуй другую форму или уровень.</p>}
-  <details className="deep-related"><summary>Базовые уроки и жизненные темы</summary><p>Предыдущие уроки и результаты сохранены. В новых главах есть ссылки на связанные материалы.</p><div className="button-row"><button className="button outline" onClick={()=>navigate('legacy-route')}>192 базовых урока</button><button className="button outline" onClick={()=>navigate('academy')}>76 жизненных тем</button><button className="button outline" onClick={()=>navigate('life')}>Ситуации в Бухаресте</button></div></details>
+  <div className="deep-shortcuts"><button onClick={()=>navigate('today')}>План на сегодня<ArrowRight size={18}/></button><button onClick={()=>navigate('training')}>Все тренажёры<Target size={18}/></button><button onClick={()=>navigate('contexts')}>Жизненные ситуации<BookOpen size={18}/></button><button onClick={()=>navigate('portfolio')}>Мои письменные работы<PenLine size={18}/></button><button onClick={()=>navigate('speaking',next.id)}>Устная практика<Mic size={18}/></button><button onClick={()=>navigate('exam-lab')}>Подготовка к B2<Target size={18}/></button>{due.length>0&&<button onClick={()=>navigate('deep-practice',due[0].id+'~'+studyReviewMode(due[0].id,history,now,due[0]))}>Повторить {due.length} {due.length===1?'тему':'тем'}<RotateCcw size={18}/></button>}</div>
+  <details className="deep-related"><summary>Прежняя карта: базовые уроки и жизненные темы</summary><p>Результаты прежнего курса сохранены. Его карта с модулями доступна отдельно от нового маршрута A0–B2.</p><div className="button-row"><button className="button outline" onClick={()=>navigate('legacy-route')}>Карта 192 базовых уроков</button><button className="button outline" onClick={()=>navigate('academy')}>76 жизненных тем</button><button className="button outline" onClick={()=>navigate('life')}>Ситуации в Бухаресте</button></div></details>
  </section>
 }
 
 export function DeepReference({navigate}:{navigate:Navigate}){
- const [query,setQuery]=useState('');const [level,setLevel]=useState('all');const needle=query.toLocaleLowerCase('ro').trim();
- const list=deepChapters.filter(c=>(level==='all'||c.level===level)&&(!needle||[c.title,c.summary,c.strand,...c.examples.map(e=>e.ro),...c.forms.flatMap(f=>f.rows.flat())].join(' ').toLocaleLowerCase('ro').includes(needle)));
- return <section className="deep-page"><p className="study-context">Грамматика, лексика и текст</p><h1>Разобраться в понятии</h1><p className="deep-lead">Ищи название темы или конкретную форму. Из каждой главы можно перейти к предпосылкам и практике.</p><div className="deep-filter"><label className="deep-search"><Search size={18}/><input autoFocus aria-label="Поиск в справочнике" placeholder="Например: sunt, căruia, условие" value={query} onChange={e=>setQuery(e.target.value)}/></label><select aria-label="Уровень справочника" value={level} onChange={e=>setLevel(e.target.value)}><option value="all">Все уровни</option>{studyLevels.map(l=><option key={l}>{l}</option>)}</select></div><p className="fine-print" role="status">Найдено глав: {list.length}</p><div className="deep-reference-list">{list.map(c=><button key={c.id} onClick={()=>navigate('deep',c.id)}><span>{c.level} · {c.strand}</span><strong>{c.title}</strong><small>{c.summary}</small></button>)}</div><h2>Проверенные внешние ресурсы</h2><div className="deep-resource-list">{Object.entries(deepSources).map(([id,s])=><a key={id} href={s.url} target="_blank" rel="noopener noreferrer"><strong>{s.title} ↗</strong><span>{s.use}</span></a>)}</div><button className="text-button" onClick={()=>navigate('legacy-reference')}>Открыть прежние таблицы и шпаргалки<ArrowRight size={17}/></button></section>
+ return <TextbookIndex navigate={navigate}/>;
 }
 
 export function DeepChapterView({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
- const chapter=deepChapterMap.get(id??'');const [layer,setLayer]=useState<'core'|'full'|'depth'>('full');const [error,setError]=useState('');const viewed=useRef('');
- useEffect(()=>{if(chapter&&viewed.current!==chapter.id){viewed.current=chapter.id;if(!learning.snapshot.study.some(e=>e.chapterId===chapter.id&&e.action==='view')){try{learning.send('study',{chapterId:chapter.id,action:'view'})}catch(e){setError((e as Error).message)}}}},[chapter,learning]);
+ const [chapterId,initialAnchor]=(id??'').split('~');
+ const chapter=deepChapterMap.get(chapterId);
+ const [error,setError]=useState('');
+ const viewed=useRef('');
+ const pendingRead=useRef<{chapterId:string;resolve:(accepted:boolean)=>void}|null>(null);
+ const viewIntent=id?.split('~').includes('study')?'study':'reference';
+ useEffect(()=>{
+  if(!chapter||learning.status==='loading'||viewed.current===id)return;
+  viewed.current=id??'';
+  const prior=learning.snapshot.study.filter(e=>e.chapterId===chapter.id&&e.chapterVersion===DEEP_VERSION&&e.action==='view');
+  if(viewIntent==='study'||!prior.length){
+   try{learning.send('study',{chapterId:chapter.id,action:'view',viewIntent});}catch(error){queueMicrotask(()=>setError((error as Error).message));}
+  }
+ },[chapter,id,viewIntent,learning]);
+ useEffect(()=>{
+  const pending=pendingRead.current;
+  if(!pending)return;
+  if(pending.chapterId!==chapterId){pendingRead.current=null;pending.resolve(false);return;}
+  if(learning.status==='error'||learning.status==='signin'){
+   pendingRead.current=null;
+   queueMicrotask(()=>setError(learning.error||'Не удалось сохранить отметку. Попробуйте ещё раз.'));
+   pending.resolve(false);
+  }else if(learning.status==='saved'){
+   const accepted=!!chapter&&chapterLearningState(chapter,learning.snapshot.study).theoryRead;
+   pendingRead.current=null;
+   if(!accepted)queueMicrotask(()=>setError('Сохранение завершилось без отметки о чтении. Повторите попытку.'));
+   pending.resolve(accepted);
+  }
+ },[chapter,chapterId,learning.status,learning.error,learning.snapshot.study]);
+ useEffect(()=>()=>{pendingRead.current?.resolve(false);pendingRead.current=null;},[]);
  if(!chapter)return <MissingChapter navigate={navigate}/>;
- const sections=chapter.sections.filter(s=>layer==='depth'?s.key==='depth':layer==='core'?['meaning','formation','usage'].includes(s.key):s.key!=='depth');
- return <article className="deep-page deep-article"><StudyHeader chapter={chapter} navigate={navigate}/><p className="deep-lead">{chapter.summary}</p>{error&&<p role="alert" className="error-text">{error}</p>}<div className="deep-objectives"><h2>После главы ты сможешь</h2><ul>{chapter.objectives.map(o=><li key={o.id}>{o.label}</li>)}</ul></div>{chapter.prerequisites.length>0&&<div className="deep-prerequisites"><strong>Опора:</strong>{chapter.prerequisites.map(p=><button key={p} onClick={()=>navigate('deep',p)}>{deepChapterMap.get(p)?.title??p}</button>)}</div>}
-  <div className="deep-tabs deep-layer-tabs" aria-label="Глубина объяснения">{([['core','Опора'],['full','Полный разбор'],['depth','Углубление']] as const).map(([key,label])=><button key={key} className={layer===key?'selected':''} aria-pressed={layer===key} onClick={()=>setLayer(key)}>{label}</button>)}</div>
-  {sections.map(s=><section key={s.key} className="deep-theory-section"><h2>{s.title}</h2>{s.body.map((p,i)=><p key={i}>{p}</p>)}</section>)}
-  {layer!=='depth'&&<><section><h2>Формы и сборка</h2>{chapter.forms.map((table,i)=><div key={i} className="deep-form-block"><h3>{table.title}</h3><div className="deep-table-wrap" tabIndex={0}><table><thead><tr>{table.headers.map((h,j)=><th key={j} scope="col">{h}</th>)}</tr></thead><tbody>{table.rows.map((row,j)=><tr key={j}>{row.map((cell,k)=><td key={k} lang={k===0?'ro':undefined}>{cell}</td>)}</tr>)}</tbody></table></div><p className="fine-print">{table.note}</p></div>)}</section><section><h2>Примеры с объяснением</h2><div className="deep-examples">{chapter.examples.slice(0,layer==='core'?4:undefined).map((e,i)=><div key={i}><p lang="ro" className="romanian">{e.ro}</p><p>{e.ru}</p><small>{e.why}</small></div>)}</div></section></>}
-  {layer==='full'&&<><section><h2>Сравни смысл</h2>{chapter.contrasts.map((c,i)=><div className="deep-contrast" key={i}><div><strong lang="ro">{c.left.ro}</strong><span>{c.left.ru}</span></div><div><strong lang="ro">{c.right.ro}</strong><span>{c.right.ru}</span></div><p>{c.why}</p></div>)}</section><section><h2>Разбор формы, смысла и регистра</h2><p className="fine-print">В одних примерах нарушена грамматическая форма, в других изменён нужный смысл или регистр. Читай пояснение: правильная в другой ситуации фраза может не подходить к этой задаче.</p>{chapter.pitfalls.map((p,i)=><div key={i} className="deep-pitfall"><p><span className="deep-wrong-label">Проблемный вариант в этой ситуации</span> <s lang="ro">{p.wrong}</s></p><p><span className="deep-right-label">Исправление</span> <strong lang="ro">{p.right}</strong></p><p>{p.why}</p></div>)}</section><section><h2>Объясни своими словами</h2><ol>{chapter.selfExplanation.map((q,i)=><li key={i}>{q}</li>)}</ol><p className="fine-print">На начальном этапе объясняй по-русски. Позднее попробуй сформулировать правило и пример на румынском.</p></section></>}
-  <div className="deep-footer"><button className="button green" onClick={()=>navigate('deep-practice',chapter.id)}>Применить в практике<ArrowRight size={18}/></button><button className="button outline" onClick={()=>navigate('listening',chapter.id)}>Услышать в контексте<Headphones size={18}/></button></div>
-  <details className="deep-related"><summary>Связанные уроки, жизненные темы и источники</summary><div className="deep-link-list">{chapter.legacyLessonIds.map(x=><button key={x} onClick={()=>navigate('theory',x)}>Базовый урок {x} →</button>)}{chapter.academyIds.map(x=><button key={x} onClick={()=>navigate('academy',x)}>Жизненная тема {x} →</button>)}</div>{chapter.sourceIds.map(x=>deepSources[x]&&<p key={x}><a href={deepSources[x].url} target="_blank" rel="noopener noreferrer">{deepSources[x].title} ↗</a></p>)}<p className="fine-print">Авторские учебные объяснения. Источники используются для сверки форм и содержания программы.</p></details>
- </article>
+ const theoryRead=chapterLearningState(chapter,learning.snapshot.study).theoryRead;
+ const markRead=()=>{
+  if(learning.accountScope===null)return Promise.resolve(false);
+  if(learning.status==='loading'||learning.status==='signin'){
+   setError(learning.status==='signin'?(learning.error||'Восстановите вход, чтобы сохранить отметку.'):'Дождитесь загрузки прогресса и попробуйте ещё раз.');
+   return Promise.resolve(false);
+  }
+  if(theoryRead&&learning.status==='saved'){setError('');return Promise.resolve(true);}
+  return new Promise<boolean>(resolve=>{
+   if(pendingRead.current){resolve(false);return;}
+   try{
+    setError('');pendingRead.current={chapterId:chapter.id,resolve};
+    if(!theoryRead)learning.send('study',{chapterId:chapter.id,action:'read'});
+    // send accepts an optimistic event. Navigation waits for confirmed sync.
+    void learning.retry();
+   }catch(error){pendingRead.current=null;setError(error instanceof Error?error.message:'Не удалось сохранить отметку. Попробуйте ещё раз.');resolve(false);}
+  });
+ };
+ return <TextbookChapter chapter={chapter} navigate={navigate} accountScope={learning.accountScope} studying={id?.split('~').includes('study')??false} footer={<ChapterNavigation chapter={chapter} navigate={navigate}/>} error={error} initialAnchor={initialAnchor==='study'?undefined:initialAnchor} theoryRead={theoryRead} onMarkRead={markRead}/>;
 }
 
 export function DeepPracticeView({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
- const [chapterId,requested]=String(id??'').split('~');const chapter=deepChapterMap.get(chapterId);
- const [mode,setMode]=useState<'practice'|'control'|'retention'>(requested==='retention'?'retention':requested==='control'?'control':'practice');
- const [index,setIndex]=useState(0);const [answer,setAnswer]=useState('');const [help,setHelp]=useState(false);const [result,setResult]=useState<ReturnType<typeof gradeDeepAnswer>|null>(null);const [error,setError]=useState('');
- const [report,setReport]=useState('');const [reportSaved,setReportSaved]=useState(false);
- const items=chapter?.exercises.filter(e=>e.mode===mode)??[];const item=items[index];
- const switchMode=(m:typeof mode)=>{setMode(m);setIndex(0);setAnswer('');setResult(null);setHelp(false);setError('');setReport('');setReportSaved(false)};
+ const [chapterId,requested,objectiveId]=String(id??'').split('~');
+ const chapter=deepChapterMap.get(chapterId);
  if(!chapter)return <MissingChapter navigate={navigate}/>;
- const history=learning.snapshot.study;const familiar=item&&history.some(e=>e.action==='attempt'&&e.familyId===item.familyId);
- const readyAt=item?retentionReadyAt(chapter.id,item.objectiveId,history):undefined;const waitForRetention=mode==='retention'&&item&&!familiar&&(!readyAt||Date.now()<readyAt);
- const saveReport=()=>{try{learning.send('study',{chapterId:chapter.id,action:'review',targetId:item.id,answer:`Мой ответ: ${answer}\nВопрос к проверке: ${report}`});setReportSaved(true);setError('')}catch(e){setError((e as Error).message)}};
- const check=()=>{if(!item)return;try{learning.send('study',{chapterId:chapter.id,action:'attempt',exerciseId:item.id,answer,assisted:help});setResult(gradeDeepAnswer(answer,item));setError('')}catch(e){setError((e as Error).message)}};
- const revealHelp=()=>{try{learning.send('study',{chapterId:chapter.id,action:'help',targetId:item.id});setHelp(true)}catch(e){setError((e as Error).message)}};
- const next=()=>{setIndex(index+1);setAnswer('');setHelp(false);setResult(null);setError('');setReport('');setReportSaved(false)};
- return <section className="deep-page deep-practice"><StudyHeader chapter={chapter} navigate={navigate} title={'Практика · '+chapter.title}/><div className="deep-tabs" aria-label="Режим практики">{([['practice','Тренировка'],['control','Самостоятельная проверка'],['retention','Перенос спустя время']] as const).map(([m,label])=><button aria-pressed={mode===m} className={mode===m?'selected':''} key={m} onClick={()=>switchMode(m)}>{label}</button>)}</div><p className="muted">{mode==='practice'?'Подсказка помогает разобраться; её использование сохраняется.':mode==='control'?'Новые контексты без вариантов там, где важно самостоятельно построить форму.':'Возвращайся к этим заданиям минимум через сутки после самостоятельной проверки. Проверка в тот же день ещё не подтверждает удержание.'}</p>
-  {waitForRetention?<div className="deep-notice"><h2>Сохраним новый контекст для проверки спустя время</h2><p>{readyAt?`Это задание откроется ${new Date(readyAt).toLocaleString('ru-RU')}, минимум через сутки после первой самостоятельной проверки этой цели.`:'Сначала выполни самостоятельную проверку этой цели. После неё новый контекст откроется через сутки.'}</p><div className="button-row"><button className="button green" onClick={()=>switchMode(readyAt?'practice':'control')}>{readyAt?'Повторить знакомый материал':'К самостоятельной проверке'}</button><button className="button outline" onClick={next}>Проверить следующую цель</button></div></div>:!item?<div className="deep-complete"><Check size={36}/><h2>Эта серия завершена</h2><p>Проверь, какие цели подтверждены, и примени конструкцию в собственной работе.</p><div className="button-row"><button className="button green" onClick={()=>navigate('portfolio',chapter.id)}>Написать свой текст</button><button className="button outline" onClick={()=>navigate('progress')}>Посмотреть результаты</button></div></div>:<><div className="deep-exercise-position"><span>{index+1} / {items.length}</span><span>{chapter.objectives.find(o=>o.id===item.objectiveId)?.label}</span></div>{familiar&&<p className="fine-print">Это задание уже встречалось. Повторение сохраняется как практика знакомого материала.</p>}{item.context&&<blockquote className="deep-context" lang="ro">{item.context}</blockquote>}<h2 className="deep-task-title">{item.prompt}</h2><form onSubmit={e=>{e.preventDefault();if(!result)check()}}>
-   {item.kind==='choice'&&item.choices?<fieldset className="deep-options"><legend className="sr-only">Ответ</legend>{item.choices.map((v,i)=><label key={i} className={answer===v?'selected':''}><input type="radio" name={item.id} value={v} checked={answer===v} disabled={!!result} onChange={()=>setAnswer(v)}/><span lang="ro">{v}</span></label>)}</fieldset>:<><label htmlFor="deep-answer" className="deep-input-label">{item.kind==='explain'?'Твоё объяснение':'Ответ на румынском'}</label><textarea id="deep-answer" lang={item.kind==='explain'?'ru':'ro'} spellCheck={false} rows={item.kind==='explain'?5:3} value={answer} disabled={!!result} onChange={e=>setAnswer(e.target.value)} autoComplete="off"/><div className="deep-diacritics" aria-label="Румынские буквы">{['ă','â','î','ș','ț'].map(c=><button key={c} type="button" disabled={!!result} onClick={()=>setAnswer(answer+c)}>{c}</button>)}</div></>}
-   {!result&&<div className="deep-footer"><button className="button green" type="submit" disabled={!answer.trim()}>Проверить ответ</button><button className="text-button" type="button" onClick={revealHelp}>Показать подсказку</button></div>}
-  </form>{help&&<p className="deep-notice">{item.hint}</p>}{error&&<p role="alert" className="error-text">{error}</p>}{result&&<div className={'deep-feedback '+result.status} role="status"><h3>{result.status==='correct'?'Верно':result.status==='spelling'?'Проверь диакритику':result.status==='pending'?'Объяснение сохранено':'Разберём ответ'}</h3>{result.canonical&&<p lang="ro" className="romanian">{result.canonical}</p>}<p>{item.explanation}</p>{result.status==='pending'&&<p className="fine-print">Свободное объяснение требует проверки по смыслу. Оно не получает автоматическую оценку правильности.</p>}{result.status==='spelling'&&<p className="fine-print">Смысл распознан, но написание ещё нужно исправить. Для самостоятельного освоения требуется правильная форма.</p>}{result.status!=='correct'&&<details className="deep-related"><summary>Есть вопрос к оценке ответа?</summary><p className="fine-print">Если считаешь свой вариант допустимым, запиши объяснение для разбора с преподавателем. Эта заметка не меняет оценку автоматически.</p><label>Почему ответ может быть верным<textarea rows={3} value={report} onChange={e=>{setReport(e.target.value);setReportSaved(false)}}/></label><button className="text-button" disabled={!report.trim()||reportSaved} onClick={saveReport}>{reportSaved?'Вопрос записан в журнал':'Сохранить вопрос к проверке'}</button></details>}<button className="button green" onClick={next}>Следующее задание<ArrowRight size={18}/></button></div>}</>}
- </section>
+ if(learning.status==='loading')return <p role="status">Восстанавливаем занятие…</p>;
+ return <PracticeRun chapter={chapter} route={id??chapterId} initialMode={requested==='retention'?'retention':requested==='control'?'control':'practice'} objectiveId={objectiveId} learning={learning} navigate={navigate}/>;
+}
+
+function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{chapter:DeepChapter;route:string;initialMode:DeepExercise['mode'];objectiveId?:string;learning:Learning;navigate:Navigate}){
+ const history=learning.snapshot.study;
+ const now=useStudyTime();
+ const [saved]=useState(()=>readPracticeDraft(learning.accountScope,route,chapter,initialMode,history,objectiveId));
+ const [mode,setMode]=useState(saved.mode);
+ const [index,setIndex]=useState(saved.index);
+ const [ids,setIds]=useState(saved.ids);
+ const [choiceRun,setChoiceRun]=useState(()=>typeof saved.choiceRun==='number'&&Number.isFinite(saved.choiceRun)?saved.choiceRun:history.length);
+ const [answer,setAnswer]=useState(saved.answer);
+ const [help,setHelp]=useState(saved.help);
+ const [wordHelp,setWordHelp]=useState(saved.wordHelp);
+ const [receipt,setReceipt]=useState(saved.receipt);
+ const [retrying,setRetrying]=useState(saved.retrying===true);
+ const [error,setError]=useState('');
+ const [report,setReport]=useState('');
+ const [reportSaved,setReportSaved]=useState(false);
+ const items=ids.map(id=>chapter.exercises.find(e=>e.id===id)!).filter(Boolean);
+ const item=items[index];
+ const matched=item&&history.find(e=>e.id===receipt&&e.exerciseId===item.id&&e.chapterId===chapter.id&&e.answer===answer);
+ const result=matched&&item?gradeDeepAnswer(answer,item):null;
+ const markNote=result?.status==='incorrect'&&item?punctuationFeedback(item,answer):'';
+ const textarea=useRef<HTMLTextAreaElement>(null);
+ useEffect(()=>{
+  savePracticeDraft(learning.accountScope,route,{version:DEEP_VERSION,mode,ids,index,answer,help,wordHelp,receipt,retrying,choiceRun});
+ },[learning.accountScope,route,mode,ids,index,answer,help,wordHelp,receipt,retrying,choiceRun]);
+ const languageTexts=item?[item.prompt,item.context??'',...(item.choices??[])]:[];
+ const resetAnswer=()=>{setRetrying(false);setAnswer('');setReceipt('');setHelp(false);setWordHelp(false);setError('');setReport('');setReportSaved(false)};
+ const switchMode=(m:typeof mode)=>{setMode(m);setIds(practiceItems(chapter,m,history,objectiveId).map(e=>e.id));setChoiceRun(run=>run+1);setIndex(0);resetAnswer()};
+ const {next:nextChapter}=chapterNeighbors(chapter.id);
+ const goals=objectiveProgress(chapter,history);
+ const independentlyChecked=goals.length>0&&goals.every(g=>g.independent);
+ const practised=chapterPracticeComplete(chapter,history);
+ const deferredSeries=mode==='retention'&&items.some(exercise=>!history.some(event=>event.action==='attempt'&&event.exerciseId===exercise.id));
+ const familiar=item&&history.some(e=>e.action==='attempt'&&e.familyId===item.familyId);
+ const firstReady=item?retentionReadyAt(chapter.id,item.objectiveId,history):undefined;
+ const nextRecall=item?familiarCheckAt(item,history):undefined;
+ const readyAt=firstReady&&Math.max(firstReady,nextRecall??0);
+ const waitForRetention=mode==='retention'&&item&&!result&&(!readyAt||now<readyAt);
+ const nextParallel=item&&result&&result.status!=='correct'&&result.status!=='pending'&&mode!=='practice'
+  ?practiceItems(chapter,'retention',history,item.objectiveId).find(e=>e.id!==item.id&&!history.some(h=>h.action==='attempt'&&h.familyId===e.familyId)):undefined;
+ const openParallel=()=>{if(!nextParallel)return;setIds([nextParallel.id]);setMode('retention');setIndex(0);resetAnswer();};
+ const insertLetter=(letter:string)=>{
+  const field=textarea.current;if(!field)return;
+  const start=field.selectionStart,end=field.selectionEnd;
+  setAnswer(answer.slice(0,start)+letter+answer.slice(end));
+  requestAnimationFrame(()=>{field.focus();field.setSelectionRange(start+letter.length,start+letter.length);});
+ };
+ const saveReport=()=>{if(!item)return;try{learning.send('study',{chapterId:chapter.id,action:'review',targetId:item.id,answer:`Мой ответ: ${answer}\nВопрос к проверке: ${report}`});setReportSaved(true);setError('')}catch(e){setError((e as Error).message)}};
+ const check=()=>{if(!item)return;try{const event=learning.send('study',{chapterId:chapter.id,action:'attempt',exerciseId:item.id,answer,assisted:help||wordHelp||retrying});setReceipt(event.id);setError('')}catch(e){setError((e as Error).message)}};
+ const revealHelp=()=>{if(!item)return;try{learning.send('study',{chapterId:chapter.id,action:'help',targetId:item.id});setHelp(true)}catch(e){setError((e as Error).message)}};
+ const recordWordHelp=()=>{if(!item||result||wordHelp)return;setWordHelp(true);try{learning.send('study',{chapterId:chapter.id,action:'help',targetId:item.id})}catch(e){setError((e as Error).message)}};
+ const helpNavigate:Navigate=(page,target)=>{
+  if(page==='deep'&&item&&!result&&mode!=='practice'){
+   recordWordHelp();
+   savePracticeDraft(learning.accountScope,route,{version:DEEP_VERSION,mode,ids,index,answer,help,wordHelp:true,receipt,retrying,choiceRun});
+  }
+  navigate(page,target);
+ };
+ const next=()=>{setIndex(i=>i+1);resetAnswer()};
+ return <section className="deep-page deep-practice">
+  <StudyHeader chapter={chapter} navigate={helpNavigate} title={'Практика · '+chapter.title}/>
+  {index===0&&!result&&(independentlyChecked||practised)&&<div className="deep-series-notice"><strong>{independentlyChecked?'Ты уже проверил эту главу самостоятельно.':'Тренировка этой главы уже пройдена.'}</strong><p>Можно идти дальше или повторить задания ниже.</p>{nextChapter&&<button className="button green" onClick={()=>navigate('deep',nextChapter.id+'~study')}>Следующая глава: {nextChapter.title}<ArrowRight size={17}/></button>}</div>}
+  <div className="deep-tabs" aria-label="Режим практики">{([['practice','Тренировка'],['control','Самостоятельная проверка'],['retention','Перенос спустя время']] as const).map(([m,label])=><button aria-pressed={mode===m} className={mode===m?'selected':''} key={m} onClick={()=>switchMode(m)}>{label}</button>)}</div>
+  <details className="edition-practice-guide"><summary>О режиме</summary>
+  <p className="muted">{mode==='practice'?'Разбирай примеры, пробуй ответить и читай объяснение. Здесь можно пользоваться переводом и подсказкой.':mode==='control'?'Проверь понимание в другом примере. Если понадобится перевод или подсказка, ответ сохранится как работа с помощью.':'Новые задания для проверки спустя сутки после самостоятельной работы. Ожидание относится только к этому режиму; следующую главу можно открыть сейчас.'}</p>
+  {chapter.id==='G.A0.01'&&<p className="deep-word-help-note">В этой главе проверяем слова, участника, действие, вопрос и отрицание. Формы глаголов пока даны как готовые образцы с переводом. Спряжение подробно разберём в A1.</p>}
+  </details>
+  {waitForRetention?<div className="deep-notice">
+   <h2>Новый контекст — для проверки спустя время</h2>
+   <p>{readyAt&&familiar?`Вы уже работали с этим примером. Самостоятельная повторная проверка откроется ${new Date(readyAt).toLocaleString('ru-RU')}.`:readyAt?`Это задание откроется ${new Date(readyAt).toLocaleString('ru-RU')}, минимум через сутки после первой самостоятельной проверки этой цели.`:'Сначала выполни самостоятельную проверку этой цели. После неё новый контекст откроется через сутки.'}</p>
+   <div className="button-row"><button className="button green" onClick={()=>switchMode(readyAt?'practice':'control')}>{readyAt?'Повторить знакомый материал':'К самостоятельной проверке'}</button><button className="button outline" onClick={next}>Проверить следующую цель</button></div>
+  </div>:!item?<div className="deep-complete">
+   <Check size={36}/><h2>{deferredSeries?'Часть заданий ждёт повторения':'Эта серия завершена'}</h2>
+   <p>{deferredSeries?'Новые контексты откроются после указанного срока. Продолжай курс, а к этим заданиям вернись позже.':mode==='practice'?'Тренировка пройдена. Можно перейти к следующей главе или проверить себя без помощи.':'Проверка завершена. Можно перейти дальше; повторение спустя время доступно отдельно.'}</p>
+   <div className="button-row">{nextChapter?<button className="button green" onClick={()=>navigate('deep',nextChapter.id+'~study')}>Следующая глава<ArrowRight size={18}/></button>:<button className="button green" onClick={()=>navigate('route',chapter.level)}>К карте курса<ArrowRight size={18}/></button>}{mode==='practice'&&<button className="button outline" onClick={()=>switchMode('control')}>Проверить самостоятельно</button>}<button className="button outline" onClick={()=>navigate('progress')}>Мои результаты</button></div>
+   {nextChapter&&<p className="fine-print">Дальше: {nextChapter.level} · {nextChapter.title}</p>}
+   <button className="text-button" onClick={()=>switchMode(mode)}>Повторить эту серию<RotateCcw size={16}/></button>
+  </div>:<>
+   <div className="deep-exercise-position"><span>{index+1} / {items.length}</span><span>{chapter.objectives.find(o=>o.id===item.objectiveId)?.label}</span></div>
+   {familiar&&!result&&<p className="fine-print">{nextRecall&&now>=nextRecall&&mode!=='practice'?'Знакомая задача спустя три недели. Самостоятельный ответ войдёт в отдельную проверку по памяти.':'Это задание уже встречалось. Повторение сохраняется как практика знакомого материала.'}</p>}
+   {item.context&&<blockquote className="deep-context"><RomanianText key={item.id+':context'} text={item.context} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></blockquote>}
+   <h2 className="deep-task-title"><RomanianText key={item.id+':prompt'} text={item.prompt} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></h2>
+   <ExerciseLanguageHelp key={item.id+':language'} texts={languageTexts} chapterId={chapter.id} translation={item.translation} onHelp={recordWordHelp} navigate={navigate}/>
+   {wordHelp&&<p className="deep-word-help-note" role="status">Перевод открыт. Эта попытка будет сохранена с помощью.</p>}
+   <form onSubmit={e=>{e.preventDefault();if(!result)check()}}>
+    {item.kind==='choice'&&item.choices?<fieldset className="deep-options"><legend className="sr-only">Выбери ответ</legend><ChoiceOptions name={item.id} choices={orderedOptions(item.choices,item.id+':'+choiceRun)} answer={answer} onChange={setAnswer} lang="ro" gradeChoice={result?choice=>gradeDeepAnswer(choice,item).status:undefined}/></fieldset>:<>
+     <label htmlFor="deep-answer" className="deep-input-label">{item.kind==='explain'?'Твоё объяснение':'Твой ответ'}<small>{item.kind==='explain'?'Можно объяснить по-русски.':'Введи только то, что просит задание: слово, фразу или знак.'}</small></label>
+     <textarea ref={textarea} id="deep-answer" lang={item.kind==='explain'?'ru':'ro'} spellCheck={false} rows={item.kind==='explain'?5:3} value={answer} disabled={!!result} onChange={e=>setAnswer(e.target.value)} autoComplete="off"/>
+     <div className="deep-diacritics" aria-label="Румынские буквы">{['ă','â','î','ș','ț'].map(c=><button key={c} type="button" disabled={!!result} onMouseDown={e=>e.preventDefault()} onClick={()=>insertLetter(c)}>{c}</button>)}</div>
+    </>}
+    {!result&&<div className="deep-footer"><button className="button green" type="submit" disabled={!answer.trim()}>Проверить ответ</button><button className="text-button" type="button" onClick={revealHelp}>Показать подсказку</button></div>}
+   </form>
+   {help&&<p className="deep-notice"><RomanianText text={item.hint} chapterId={chapter.id} navigate={navigate}/></p>}
+   {error&&<p role="alert" className="error-text">{error}</p>}
+   {result&&<div className={'deep-feedback '+result.status} role="status">
+    <h3>{result.status==='correct'?'Верно':result.status==='spelling'?'Проверь диакритику':result.status==='pending'?'Объяснение сохранено':'Разберём ответ'}</h3>
+    {result.canonical&&<p className="romanian"><RomanianText text={answerSentence(item,result.canonical)} chapterId={chapter.id} navigate={navigate}/></p>}
+    {markNote&&<p>{markNote}</p>}
+    <p><RomanianText text={item.explanation} chapterId={chapter.id} navigate={navigate}/></p>
+    {result.status==='pending'&&<p className="fine-print">Свободное объяснение требует проверки по смыслу. Оно не получает автоматическую оценку правильности.</p>}
+    {result.status==='spelling'&&<p className="fine-print">Смысл распознан, но написание ещё нужно исправить. Для самостоятельного освоения требуется правильная форма.</p>}
+    {result.status!=='correct'&&<details className="deep-related"><summary>Есть вопрос к оценке ответа?</summary><p className="fine-print">Если считаешь свой вариант допустимым, запиши объяснение для разбора с преподавателем. Эта заметка не меняет оценку автоматически.</p><label>Почему ответ может быть верным<textarea rows={3} value={report} onChange={e=>{setReport(e.target.value);setReportSaved(false)}}/></label><button className="text-button" disabled={!report.trim()||reportSaved} onClick={saveReport}>{reportSaved?'Вопрос записан в журнал':'Сохранить вопрос к проверке'}</button></details>}
+    {(result.status==='spelling'||result.status==='incorrect')&&<button type="button" className="button outline" onClick={()=>{resetAnswer();setRetrying(true)}}>Исправить после разбора</button>}
+    {nextParallel&&<button className="button outline" onClick={openParallel}>Проверить эту цель на новом примере<ArrowRight size={17}/></button>}
+    <button className="button green" onClick={next}>{index===items.length-1?'Завершить серию':'Следующее задание'}<ArrowRight size={18}/></button>
+   </div>}
+  </>}
+  <ChapterNavigation chapter={chapter} navigate={navigate}/>
+ </section>;
 }
 
 export function StudyProgress({learning,navigate}:{learning:Learning;navigate:Navigate}){
  const history=learning.snapshot.study;const [level,setLevel]=useState<string>('all');
  const chapters=deepChapters.filter(c=>level==='all'||c.level===level);
  const progress=chapters.map(c=>({chapter:c,goals:objectiveProgress(c,history)}));
+ const mistakes=selectStudyMistakes(history,chapters);
  const all=progress.flatMap(p=>p.goals);const viewed=new Set(history.filter(e=>e.action==='view').map(e=>e.chapterId));
  const skills=[['reading','Чтение'],['listening','Аудирование'],['writing','Письмо'],['speaking','Речь']] as const;
- return <section className="deep-page"><p className="study-context">Свидетельства обучения</p><h1>Что уже получается</h1><p className="deep-lead">Посмотри, что ты изучил, применил самостоятельно и вспомнил спустя время. У каждого результата есть конкретная попытка.</p><select value={level} onChange={e=>setLevel(e.target.value)} aria-label="Уровень прогресса"><option value="all">Все уровни</option>{studyLevels.map(l=><option key={l}>{l}</option>)}</select><div className="deep-stats"><div><strong>{chapters.filter(c=>viewed.has(c.id)).length}<small> / {chapters.length}</small></strong><span>глав открыто</span></div><div><strong>{all.filter(x=>x.independent).length}<small> / {all.length}</small></strong><span>целей применено самостоятельно</span></div><div><strong>{all.filter(x=>x.retained).length}</strong><span>целей удержано спустя время</span></div></div><p className="fine-print">Самостоятельная цель: две последние новые проверочные задачи по этой цели выполнены точно, без подсказок. Ранняя ошибка не блокирует последующие успехи. Удержание дополнительно требует нового задания спустя сутки. Это внутренние критерии курса.</p>
+ return <section className="deep-page"><p className="study-context">Свидетельства обучения</p><h1>Что уже получается</h1><p className="deep-lead">Посмотри, что ты изучил, применил самостоятельно и вспомнил спустя время. У каждого результата есть конкретная попытка.</p><select value={level} onChange={e=>setLevel(e.target.value)} aria-label="Уровень прогресса"><option value="all">Все уровни</option>{studyLevels.map(l=><option key={l}>{l}</option>)}</select><div className="deep-stats"><div><strong>{chapters.filter(c=>viewed.has(c.id)).length}<small> / {chapters.length}</small></strong><span>глав открыто</span></div><div><strong>{all.filter(x=>x.independent).length}<small> / {all.length}</small></strong><span>целей применено самостоятельно</span></div><div><strong>{all.filter(x=>x.retained).length}</strong><span>целей удержано спустя время</span></div></div><p className="fine-print">Для самостоятельного результата нужны две разные проверки без помощи. После ошибки уже подтверждённое умение можно восстановить на другом новом примере. Для отметки «Удержано» нужна проверка минимум через сутки. К знакомым заданиям для оценки возвращаемся через три недели.</p>
   <div className="deep-skill-grid">{skills.map(([key,title])=>{const relevant=history.filter(e=>e.skill===key&&['attempt','writing','speaking','listening'].includes(e.action)&&chapters.some(c=>c.id===e.chapterId));const legacyReading=key==='reading'?Object.values(learning.snapshot.attempts).map(a=>a[0]).filter(a=>a?.skill==='reading'&&(level==='all'||a.exerciseId.includes(level+'.'))).length:0;const teacher=history.filter(e=>e.skill===key&&e.action==='feedback'&&e.evaluation?.source==='teacher-reported'&&chapters.some(c=>c.id===e.chapterId));return <div key={key}><h3>{title}</h3><strong>{relevant.length+legacyReading}</strong><p>{key==='reading'?'проверок понимания текста':key==='listening'?'выполненных прослушиваний':'сохранённых работ'}</p>{key==='reading'?<small>{legacyReading} первых ответов из прежнего курса; {relevant.length} ответов в новых главах. История сохраняется без пересчёта.</small>:key==='listening'?<small>Синтетическая озвучка — учебная тренировка. Добавляй записи носителей из ресурсов.</small>:<small>{teacher.length?`${teacher.length} оценок преподавателя, внесённых вручную`:'Внешняя оценка пока не внесена'}</small>}</div>})}</div>
-  <h2>Карта целей</h2><div className="deep-progress-list">{progress.map(({chapter,goals})=><details key={chapter.id}><summary><span>{chapter.level} · {chapter.title}</span><small>{goals.filter(g=>g.independent).length}/{goals.length}</small></summary><ul>{goals.map(g=><li key={g.id}><span>{g.label}</span><strong>{g.retained?'Удержано':g.independent?'Самостоятельно':g.attempts?'В практике':'Нет проверки'}</strong></li>)}</ul><div className="button-row"><button className="text-button" onClick={()=>navigate('deep-practice',chapter.id+'~control')}>Проверить самостоятельно →</button><button className="text-button" onClick={()=>navigate('deep-practice',chapter.id+'~retention')}>Вернуться спустя время →</button></div></details>)}</div>
-  <h2>Мой журнал ошибок</h2>{history.filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length).length?<div className="deep-error-journal">{[...history].reverse().filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length&&chapters.some(c=>c.id===e.chapterId)).slice(0,15).map(e=><article key={e.id}><h3>{deepChapterMap.get(e.chapterId)?.title}</h3><p className="fine-print">{e.evaluation?.source==='teacher-reported'?'Разбор преподавателя, внесённый вручную':'Самопроверка'} · {new Date(e.at).toLocaleDateString('ru-RU')}</p>{e.evaluation?.issues?.map((issue,i)=><div className="deep-pitfall" key={i}><strong>{studyIssueCategories[issue.category]}</strong><p lang="ro"><s>{issue.fragment}</s> → {issue.correction}</p><p>{issue.why}</p></div>)}<button className="text-button" onClick={()=>navigate(e.skill==='speaking'?'speaking':'portfolio',e.chapterId)}>Вернуться к работе →</button></article>)}</div>:<p className="muted">В разборе письменной или устной работы добавь фрагмент, исправление и объяснение. Эти записи соберутся здесь.</p>}<h2>Вопросы к проверке</h2>{history.filter(e=>e.action==='review'&&e.targetId).length?<ul className="deep-history">{history.filter(e=>e.action==='review'&&e.targetId).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title}</strong><p className="deep-saved-text">{e.answer}</p></li>)}</ul>:<p className="muted">Спорный ответ можно сохранить для содержательного разбора из карточки упражнения.</p>}<h2>Последние действия</h2>{history.length?<ol className="deep-history">{[...history].reverse().slice(0,20).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title??e.chapterId}</strong><span>{new Date(e.at).toLocaleString('ru-RU')} · {({view:'Открыта теория',help:'Открыта помощь',attempt:'Ответ',draft:'Черновик',writing:'Письменная работа',speaking:'Устная работа',listening:'Аудирование',review:'Разбор',feedback:'Обратная связь'} as const)[e.action]}{e.assisted?' · с помощью':''}{e.status==='correct'?' · верно':e.status==='spelling'?' · ошибка написания':e.status==='incorrect'?' · нужно повторить':''}</span>{e.answer&&e.action==='attempt'&&<p lang="ro">{e.answer}</p>}</li>)}</ol>:<p className="muted">Результаты появятся после первых действий. История прежнего курса находится ниже.</p>}
+  <CoverageAtlas learning={learning} navigate={navigate}/>
+  <h2>Мой журнал ошибок</h2>{mistakes.length>0&&<div className="deep-error-journal">{mistakes.slice(0,15).map(({chapterId,exerciseId})=>{
+   const chapter=deepChapterMap.get(chapterId)!;
+   const exercise=chapter.exercises.find(e=>e.id===exerciseId)!;
+   const last=history.filter(e=>e.action==='attempt'&&e.exerciseId===exerciseId).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0];
+   return <article key={exerciseId}><h3>{chapter.title}</h3><p>{exercise.prompt}</p><p>Твой ответ · <span lang="ro">{last?.answer}</span></p><p>{exercise.explanation}</p>
+    <button className="text-button" onClick={()=>navigate('deep-practice',chapterId+'~'+(exercise.mode==='practice'?'control':'retention')+'~'+exercise.objectiveId)}>Проверить эту цель на другом примере →</button></article>;
+  })}</div>}{history.filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length).length?<div className="deep-error-journal">{[...history].reverse().filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length&&chapters.some(c=>c.id===e.chapterId)).slice(0,15).map(e=><article key={e.id}><h3>{deepChapterMap.get(e.chapterId)?.title}</h3><p className="fine-print">{e.evaluation?.source==='teacher-reported'?'Разбор преподавателя, внесённый вручную':'Самопроверка'} · {new Date(e.at).toLocaleDateString('ru-RU')}</p>{e.evaluation?.issues?.map((issue,i)=><div className="deep-pitfall" key={i}><strong>{studyIssueCategories[issue.category]}</strong><p lang="ro"><s>{issue.fragment}</s> → {issue.correction}</p><p>{issue.why}</p></div>)}<button className="text-button" onClick={()=>navigate(e.skill==='speaking'?'speaking':'portfolio',e.chapterId)}>Вернуться к работе →</button></article>)}</div>:<p className="muted">В разборе письменной или устной работы добавь фрагмент, исправление и объяснение. Эти записи соберутся здесь.</p>}<h2>Вопросы к проверке</h2>{history.filter(e=>e.action==='review'&&e.targetId).length?<ul className="deep-history">{history.filter(e=>e.action==='review'&&e.targetId).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title}</strong><p className="deep-saved-text">{e.answer}</p></li>)}</ul>:<p className="muted">Спорный ответ можно сохранить для содержательного разбора из карточки упражнения.</p>}<h2>Последние действия</h2>{history.length?<ol className="deep-history">{[...history].reverse().slice(0,20).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title??e.chapterId}</strong><span>{new Date(e.at).toLocaleString('ru-RU')} · {({view:'Открыта теория',read:'Теория отмечена прочитанной',help:'Открыта помощь',attempt:'Ответ',draft:'Черновик',writing:'Письменная работа',speaking:'Устная работа',listening:'Аудирование',review:'Разбор',feedback:'Обратная связь'} as const)[e.action]}{e.assisted?' · с помощью':''}{e.status==='correct'?' · верно':e.status==='spelling'?' · ошибка написания':e.status==='incorrect'?' · нужно повторить':''}</span>{e.answer&&e.action==='attempt'&&<p lang="ro">{e.answer}</p>}</li>)}</ol>:<p className="muted">Результаты появятся после первых действий. История прежнего курса находится ниже.</p>}
  </section>
 }

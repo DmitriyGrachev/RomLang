@@ -1,0 +1,65 @@
+:is(.answer-options, .deep-options) .choice-option[data-choice-state="selected"] {
+  border-color: #65727a;
+  background: #f0f3f4;
+}
+
+:is(.answer-options, .deep-options) .choice-option[data-choice-state="selected"] input {
+  accent-color: #53636a;
+}
+
+:is(.answer-options, .deep-options) .choice-option[data-choice-state="correct"] {
+  border-color: #467653;
+  background: #edf5ed;
+}
+
+:is(.answer-options, .deep-options) .choice-option:is([data-choice-state="incorrect"], [data-choice-state="spelling"]) {
+  border-color: #a45d40;
+  background: #fcf0e9;
+}
+
+:is(.answer-options, .deep-options) .choice-option:is([data-choice-state="incorrect"], [data-choice-state="spelling"]) input {
+  accent-color: #86452e;
+}
+
+.practice-page .practice-answer-fields:disabled .choice-option[data-choice-state] {
+  opacity: 1;
+  box-shadow: none;
+}
+
+:is(.answer-options, .deep-options) .choice-option {
+  flex-wrap: wrap;
+}
+
+:is(.answer-options, .deep-options) .choice-option:has(input:disabled) {
+  cursor: default;
+}
+
+:is(.answer-options, .deep-options) .choice-option-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:is(.answer-options, .deep-options) .choice-option-feedback {
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  margin-inline-start: auto;
+  font-size: .875rem;
+  font-weight: 600;
+  color: #77402d;
+}
+
+:is(.answer-options, .deep-options) .choice-option[data-choice-state="correct"] .choice-option-feedback {
+  color: #315f40;
+}
+
+:is(.answer-options, .deep-options) .choice-option-feedback svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  :is(.answer-options, .deep-options) .choice-option-feedback {
+    flex-basis: 100%;
+    margin-inline-start: 1.75rem;
+  }
+}
