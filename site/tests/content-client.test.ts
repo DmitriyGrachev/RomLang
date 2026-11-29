@@ -199,7 +199,9 @@ test('rejects partial replay before an unloaded indexed exercise can lose XP', a
   assert.throws(() => reduceEvents([attempt], lazy), FragmentNotLoaded);
   const accumulator = createAccumulator(lazy);
   assert.throws(() => lazy.assertPreloaded([attempt]), FragmentNotLoaded);
-  assert.deepEqual(accumulator.snapshot.events, []);
+  const before = JSON.stringify(accumulator.snapshot);
+  assert.throws(() => accumulator.append(attempt), FragmentNotLoaded);
+  assert.equal(JSON.stringify(accumulator.snapshot), before);
   await lazy.preloadForEvents([attempt]);
   lazy.assertPreloaded([attempt]);
   accumulator.append(attempt);

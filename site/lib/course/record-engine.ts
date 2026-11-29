@@ -141,7 +141,7 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):Learn
 }
 export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[]){
  const s=emptySnapshot();const seen=new Set<string>();const xpItems=new Set<string>();
- const append=(e:LearningEvent)=>{if(seen.has(e.id))return;seen.add(e.id);s.events.push(e);const p=e.payload;
+ const append=(e:LearningEvent)=>{if(seen.has(e.id))return;const p=e.payload;
  switch(e.type){
  case 'study':s.study.push({...p,id:e.id,at:e.at} as StudyEvidence);break;
  case 'exam':applyExamEvent(s.exams,e);break;
@@ -214,6 +214,9 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[]){
  case 'mission':{if(Number(p.good)===0)break;const id=String(p.missionId)+'.'+p.variant;if(!s.missions[id])s.xp+=15;s.missions[id]={at:e.at,good:Number(p.good),total:Number(p.total),variant:Number(p.variant),mode:String(p.mode||'independent'),assisted:p.assisted===true};break;}
  case 'realLife':s.realLife[String(p.missionId)]=String(p.text);break;
  }
+ // Catalog-backed branches resolve their lookups before writing progress.
+ // A missing fragment must leave the event eligible for retry.
+ seen.add(e.id);s.events.push(e);
  };
  events.forEach(append);return {snapshot:s,append};
 }
