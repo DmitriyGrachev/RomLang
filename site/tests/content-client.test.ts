@@ -157,6 +157,40 @@ function validateWithBoth(rawEvents: LearningEvent[], lazy: LazyCatalog) {
   return full.snapshot.events;
 }
 
+for (const action of ['review', 'attempt'] as const) {
+  test(`blocks replay of a study ${action} with stale objective content`, async () => {
+    const chapterId = 'G.A0.01';
+    const objectiveId = 'G.A0.01.o2';
+    const exercise = catalog.studyChapters.get(chapterId)!.exercises.find(
+      item => item.objectiveId === objectiveId && item.answers.length > 0,
+    )!;
+    const event = validateEvent({
+      id: `stale-study-${action}`, at: '2025-12-01T15:00:00.000Z', type: 'study',
+      payload: action === 'review'
+        ? { chapterId, action, objectiveId, answer: 'Am fost la piata.' }
+        : { chapterId, action, exerciseId: exercise.id, answer: exercise.answers[0] },
+    }, catalog, createAccumulator(catalog).snapshot);
+    const client = createContentClient(async path => {
+      const response = await fetchFromDisk(path);
+      if (path !== itemPath('deep', chapterId)) return response;
+      const bundle = await response.json() as Awaited<ReturnType<typeof client.loadChapter>>;
+      if (action === 'review') {
+        delete bundle.coverage[objectiveId];
+      } else {
+        bundle.chapter.objectives = bundle.chapter.objectives.filter(item => item.id !== objectiveId);
+        bundle.chapter.exercises.find(item => item.id === exercise.id)!.objectiveId = 'G.A0.01.o1';
+      }
+      return Response.json(bundle);
+    });
+    const lazy = new LazyCatalog(client);
+    await lazy.preloadForEvents([event]);
+    const accumulator = createAccumulator(lazy);
+    const before = JSON.stringify(accumulator.snapshot);
+    assert.throws(() => accumulator.append(event), ContentVersionBehind);
+    assert.equal(JSON.stringify(accumulator.snapshot), before);
+  });
+}
+
 test('preloads a cold attempt from its life bundle despite its teaching lesson owner', async () => {
   const { client, lazy, requests } = fixture();
   const exerciseId = 'A1.22.e501';
