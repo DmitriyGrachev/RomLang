@@ -50,7 +50,9 @@ export default function TodayView({learning,navigate,sessionMemory}:{learning:Le
   ?deepChapterMap.get(saved.route.source)??deepChapterMap.get(saved.items[0]?.chapterId)
   :undefined;
  const chapter=savedChapter??(hasBookmark?remembered:continuation.chapter);
+ // eslint-disable-next-line react-hooks/preserve-manual-memoization -- Cache the chapter history scan across clock-only renders.
  const state=useMemo(()=>chapterLearningState(chapter,snapshot.study),[chapter,snapshot.study]);
+ // eslint-disable-next-line react-hooks/preserve-manual-memoization -- Cache the next action across clock-only renders.
  const next=useMemo(()=>chapterNextAction(chapter,snapshot.study),[chapter,snapshot.study]);
  const target=dailyStudyTarget(snapshot.preferences);
  const activity=useMemo(()=>dailyStudyActivity(snapshot,now),[snapshot,now]);
