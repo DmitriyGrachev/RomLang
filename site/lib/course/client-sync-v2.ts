@@ -43,6 +43,8 @@ export function createLearningSyncV2(
   let sending = new Set<string>();
   let ambiguous = new Set<string>();
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let retryTimer: ReturnType<typeof setTimeout> | undefined;
+  let failures = 0;
   let unwatchQueue: (() => void) | undefined;
   let enqueued = Promise.resolve(true);
   const listeners = new Set<() => void>();
@@ -226,6 +228,7 @@ export function createLearningSyncV2(
     const {status, code} = error as RequestError;
     if (code === 'ACCOUNT_CHANGED' || status === 401) {
       locked = true;
+      clearTimeout(retryTimer);
       base = null;
       pending = [];
       conflicts = [];
@@ -235,10 +238,13 @@ export function createLearningSyncV2(
     }
   }
 
-  function run(refresh = false) {
+  function run(refresh = false, force = false) {
     clearTimeout(timer);
     if (locked || importing) return Promise.resolve();
     if (task) return task;
+    if (retryTimer && !force) return Promise.resolve();
+    clearTimeout(retryTimer);
+    retryTimer = undefined;
     task = (async () => {
       try {
         await ensureHydrated();
@@ -262,7 +268,8 @@ export function createLearningSyncV2(
             await save(batch);
             maximum = 100;
           } catch (error) {
-            if ((error as RequestError).status !== 400) throw error;
+            const {status, code} = error as RequestError;
+            if (status !== 400 || code !== 'invalid_event') throw error;
             // The server validates the batch before inserting. Isolate a rejected
             // entry so unrelated work can still be synced.
             if (batch.length > 1) {
@@ -280,9 +287,19 @@ export function createLearningSyncV2(
             maximum = 100;
           }
         }
+        failures = 0;
         publish('saved', '');
       } catch (error) {
         handleError(error);
+        if (!locked && pending.length) {
+          const delay = Math.min(30_000, 1000 * 2 ** failures);
+          failures++;
+          retryTimer = setTimeout(() => {
+            retryTimer = undefined;
+            void run(refresh);
+          }, delay);
+          retryTimer.unref?.();
+        }
       }
     })().finally(() => {task = null});
     return task;
@@ -323,8 +340,8 @@ export function createLearningSyncV2(
       };
     },
     initialize: () => run(),
-    retry: () => run(),
-    refresh: () => run(true),
+    retry: () => run(false, true),
+    refresh: () => run(true, true),
     send,
     whenQueued: () => enqueued,
     async receipts(ids: string[]) {
@@ -389,7 +406,7 @@ export function createLearningSyncV2(
       const events = (raw as LearningEvent[]).slice().sort((a, b) =>
         (typeof a?.at === 'string' ? Date.parse(a.at) || 0 : 0) -
         (typeof b?.at === 'string' ? Date.parse(b.at) || 0 : 0));
-      await run();
+      await run(false, true);
       if (importing || state.status !== 'saved') throw new Error(state.error || 'Восстановление уже идёт.');
       importing = true;
       publish('saving', '');

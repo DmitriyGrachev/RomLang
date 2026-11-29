@@ -66,6 +66,7 @@ async function fixture() {
   let loseAck = false;
   let user = 'learner';
   let afterExportPage: (() => Promise<void>) | undefined;
+  let postError: Response | undefined;
   let serverCatalog = catalog;
   const request: typeof fetch = async (url, init) => {
     if (offline) throw new Error('offline');
@@ -83,6 +84,11 @@ async function fixture() {
         }
         assert.equal(path.search, '?v=2');
         stats.posts++;
+        if (postError) {
+          const failed = postError;
+          postError = undefined;
+          return failed;
+        }
         const ack = await postEventsV2(store, user, serverCatalog, body, timestamp);
         if (ack.rebase) stats.rebase++;
         if (loseAck) {loseAck = false; throw new TypeError('lost ACK')}
@@ -114,7 +120,7 @@ async function fixture() {
       if (error instanceof AccountScopeError) {
         return Response.json({code: error.code, error: error.message}, {status: error.status});
       }
-      return Response.json({error: (error as Error).message}, {status: 400});
+      return Response.json({code: 'invalid_event', error: (error as Error).message}, {status: 400});
     }
   };
   const cache = (key = scope) => createLearningCache(disk, key);
@@ -124,6 +130,9 @@ async function fixture() {
     goOffline: (value: boolean) => {offline = value},
     switchAccount: (value: string) => {user = value},
     loseAck: () => {loseAck = true},
+    failPost: (status: number, code?: string) => {
+      postError = Response.json({code, error: 'try again'}, {status});
+    },
     onExportPage: (callback: () => Promise<void>) => {afterExportPage = callback},
     setServerCatalog: (value: typeof catalog) => {serverCatalog = value},
   };
@@ -359,6 +368,29 @@ test('rejected offline data becomes a persisted conflict and unrelated work stil
   assert.equal(snapshot.study.length, 1);
   assert.equal(conflicts[0].event.id, rejected.id);
   assert.deepEqual((await remote.cache().read())?.conflicts, conflicts);
+});
+
+test('only invalid_event on HTTP 400 conflicts; other failures retain the answer and back off', async t => {
+  t.mock.timers.enable({apis: ['setTimeout']});
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  for (const [status, code] of [[400, undefined], [409, 'busy'], [503, 'invalid_event']] as const) {
+    remote.failPost(status, code);
+    const event = sync.send('study', {chapterId: 'G.A0.01', action: 'view'});
+    await sync.retry();
+    assert.equal(sync.getState().status, 'error');
+    assert.deepEqual(sync.getState().conflicts, []);
+    assert.deepEqual((await remote.cache().read())?.pending.map(item => item.id), [event.id]);
+    const posts = remote.stats.posts;
+    t.mock.timers.tick(999);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(remote.stats.posts, posts);
+    t.mock.timers.tick(1);
+    await sync.initialize();
+    assert.equal(remote.stats.posts, posts + 1);
+    assert.equal(sync.getState().status, 'saved');
+  }
 });
 
 test('account switch locks writes and keeps the previous account queue isolated', async () => {
