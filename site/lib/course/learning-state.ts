@@ -1,6 +1,6 @@
 import {exerciseReport, independentMissionId} from './activity.ts';
 import {bucharestDay, dailyEventKey, dailyRetentionStart, shiftCalendarDay} from './daily-study.ts';
-import {createAccumulator, emptySnapshot, type Catalog} from './records.ts';
+import {createAccumulator, emptySnapshot, validateEvent, type Catalog} from './records.ts';
 import type {LearningEvent, Snapshot} from './types.ts';
 
 export type OrderKey = {at: string; createdAt: string; id: string};
@@ -135,18 +135,28 @@ function fold(c: Catalog, snapshot: Snapshot, env: Omit<LearningEnvelope, 'state
     });
   }
 
-  return {append, envelope, snapshot: () => toWire(accumulator.snapshot)};
+  return {
+    append,
+    appendForValidation: accumulator.append,
+    envelope,
+    snapshot: () => toWire(accumulator.snapshot),
+    validate: (event: LearningEvent) => validateEvent(event, c, accumulator.snapshot),
+  };
 }
 
 // Callers pass rows from the account's D1 journal (unique by user and event ID).
 // For pending events, skip IDs already accepted before attempting to append.
-export function envelopeFromEvents(c: Catalog, ordered: OrderedEvent[]): LearningEnvelope {
+export function replayLearningEvents(c: Catalog, ordered: OrderedEvent[]) {
   return fold(c, emptySnapshot(), {
     xpItems: [],
     derived: {missionDone: {}, daily: {}, streakBefore: 0, reports: []},
     revision: 0,
     watermark: null,
-  }, ordered).envelope();
+  }, ordered);
+}
+
+export function envelopeFromEvents(c: Catalog, ordered: OrderedEvent[]): LearningEnvelope {
+  return replayLearningEvents(c, ordered).envelope();
 }
 
 // The caller retains its accepted IDs across resume. Check a pending event's ID
@@ -156,6 +166,7 @@ export function resumeEnvelope(c: Catalog, env: LearningEnvelope): {
   append(event: LearningEvent, key: OrderKey): 'applied' | 'needs-rebuild';
   envelope(): LearningEnvelope;
   snapshot(): Snapshot;
+  validate(event: LearningEvent): LearningEvent;
 } {
   const {state, ...metadata} = toWire(env);
   return fold(c, {...state, events: []}, metadata);
