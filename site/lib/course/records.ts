@@ -176,8 +176,11 @@ export function createAccumulator(c:Catalog,events:LearningEvent[]=[]){
   const answer=typeof p.answer==='string'?p.answer:'';
   const stored=p.result&&typeof p.result==='object'?p.result as Grade:undefined;
   const custom=s.customCards[wordId];
-  // Replay keeps the server-validated grade so later grading changes never rewrite history; only events without a stored result are graded here.
-  const result=stored??(mode==='recall'&&custom?grade(answer,{answers:[custom.ro]}):mode==='recall'&&c.wordRecall?.has(wordId)?grade(answer,c.wordRecall.get(wordId)!):{correct:p.recalled===true,spelling:false,canonical:''});
+  // Replay keeps the server-validated grade so later grading changes never rewrite history.
+  // A custom-card grade is reused only if it was computed against the card's current text: an
+  // offline edit can replay before an answer given to the old text (grade canonical === custom.ro).
+  const regrade=()=>mode==='recall'&&custom?grade(answer,{answers:[custom.ro]}):mode==='recall'&&c.wordRecall?.has(wordId)?grade(answer,c.wordRecall.get(wordId)!):{correct:p.recalled===true,spelling:false,canonical:''};
+  const result=stored&&!(mode==='recall'&&custom&&stored.canonical!==custom.ro)?stored:regrade();
   const assisted=p.assisted===true;
   const attempt={wordId,mode,answer,correct:result.correct,spelling:result.spelling,canonical:result.canonical,assisted,source:mode==='recall'?'checked' as const:'self' as const,at:e.at};
   (s.wordAttempts[wordId]??=[]).push(attempt);

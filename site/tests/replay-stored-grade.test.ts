@@ -45,6 +45,29 @@ test('replay keeps the stored grade of a custom-card recall', () => {
   assert.equal(review.due, reviewedAt);
 });
 
+test('replay re-grades a stored recall made against text the card no longer has', () => {
+  // Device A edits the card offline (mere -> pere); device B then answers the old text.
+  // Replay orders by time, so the edit (Jan 2) clears history before the answer (Jan 3).
+  const t1 = '2027-01-01T10:00:00.000Z';
+  const t2 = '2027-01-02T10:00:00.000Z';
+  const t3 = '2027-01-03T10:00:00.000Z';
+  const fruit = 'custom.fruit';
+  const events: LearningEvent[] = [
+    {id: 'f1', type: 'customCard', at: t1, payload: {action: 'upsert', cardId: fruit, ro: 'mere', ru: 'яблоки', example: ''}},
+    {id: 'f2', type: 'customCard', at: t2, payload: {action: 'upsert', cardId: fruit, ro: 'pere', ru: 'груши', example: ''}},
+    {
+      id: 'f3', type: 'wordReview', at: t3,
+      payload: {wordId: fruit, mode: 'recall', answer: 'mere', assisted: false, result: {correct: true, spelling: false, canonical: 'mere'}},
+    },
+  ];
+  const snapshot = reduceEvents(events, catalog);
+
+  assert.equal(snapshot.wordAttempts[fruit].at(-1)!.correct, false);
+  const review = snapshot.wordReviews[wordReviewKey(fruit, 'recall')];
+  assert.equal(review.streak, 0);
+  assert.equal(review.due, t3);
+});
+
 test('replay still grades legacy recall events that have no stored result', () => {
   const snapshot = reduceEvents([card, recall({})], catalog);
 
