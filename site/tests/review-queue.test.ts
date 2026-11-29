@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {deepChapterMap} from '../lib/course/deep.ts';
 import {nextStudyReview, objectiveProgress} from '../lib/course/deep-engine.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
+import {practiceItems} from '../lib/course/practice-draft.ts';
 import {createAccumulator, emptySnapshot, reduceEvents, validateEvent, type Catalog} from '../lib/course/records.ts';
 import {
   buildDailyQueue, endingSource, maintenanceSteps, objectiveSource, wordSource,
@@ -31,10 +33,10 @@ const dayMs = 86_400_000;
 const anchor = Date.parse('2026-01-30T12:00:00Z');
 const atDay = (days: number) => new Date(anchor + days * dayMs).toISOString();
 
-function seed() {
-  const {snapshot, append} = createAccumulator(catalog);
+function seed(activeCatalog = catalog) {
+  const {snapshot, append} = createAccumulator(activeCatalog);
   const record = (type: LearningEvent['type'], at: string, payload: LearningEvent['payload']) => {
-    append(validateEvent({id: `event.${snapshot.events.length}`, type, at, payload}, catalog, snapshot));
+    append(validateEvent({id: `event.${snapshot.events.length}`, type, at, payload}, activeCatalog, snapshot));
   };
   const attempt = (family: string, days: number, answer = 'ești', assisted = false) => {
     record('study', atDay(days), {chapterId: chapter.id, action: 'attempt', exerciseId: `G.A1.01.${family}`, answer, assisted});
@@ -48,6 +50,48 @@ function seed() {
   };
   return {snapshot, record, attempt, completeShortCycle};
 }
+
+function seedA0() {
+  const chapter = deepChapterMap.get('G.A0.01')!;
+  const goal = chapter.objectives[0].id;
+  const exercises = chapter.exercises.filter(item => item.objectiveId === goal);
+  const controls = exercises.filter(item => item.mode === 'control');
+  const [delayed, recovery] = exercises.filter(item => item.mode === 'retention');
+  const activeCatalog = {...catalog, studyChapters: deepChapterMap};
+  const {snapshot, record} = seed(activeCatalog);
+  const attempt = (item: DeepExercise, days: number, answer = item.answers[0]) => {
+    record('study', atDay(days), {chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer});
+  };
+  const help = (item: DeepExercise, days: number, chapterVersion?: string) => {
+    record('study', atDay(days), {chapterId: chapter.id, action: 'help', targetId: item.id, chapterVersion});
+  };
+  const due = (days: number) => objectiveSource.items(snapshot, Date.parse(atDay(days)), activeCatalog);
+  return {chapter, goal, controls, delayed, recovery, snapshot, attempt, help, due};
+}
+
+test('maintenance checks the retention exercise that objective practice will actually serve', t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(103))});
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, help, due} = seedA0();
+  controls.forEach(item => attempt(item, -1));
+  for (const days of [0, 21, 42]) attempt(delayed, days);
+  help(recovery, 102);
+
+  assert.equal(practiceItems(chapter, 'retention', snapshot.study, goal)[0].id, recovery.id);
+  assert.deepEqual(due(103), []);
+
+  const before = objectiveProgress(chapter, snapshot.study)[0].evidence;
+  attempt(recovery, 103);
+  assert.equal(snapshot.study.at(-1)?.assisted, true);
+  assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence, before);
+  const [review] = due(103);
+  assert.equal(review.reason, 'maintenance');
+  const [served] = practiceItems(chapter, 'retention', snapshot.study, goal);
+  assert.equal(served.id, review.exerciseId);
+  assert.equal(served.id, delayed.id);
+  attempt(served, 103);
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.length, before.length + 1);
+  assert.deepEqual(due(103), []);
+});
 
 test('word and ending adapters reuse projected due instants for validated card histories', () => {
   const {snapshot, record} = seed();

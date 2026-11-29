@@ -10,6 +10,7 @@ export type ReviewItem = {
   key: string;
   kind: ReviewKind;
   refId: string;
+  exerciseId?: string;
   due: string;
   overdueDays: number;
   estSeconds: number;
@@ -102,12 +103,11 @@ export const objectiveSource: ReviewSource = {
     return [...chapterIds].flatMap(chapterId => {
       const chapter = catalog.studyChapters?.get(chapterId);
       if (!chapter) return [];
-      return objectiveReviewSchedules(chapter, historyByChapter.get(chapterId)!).flatMap(({id, review, failed, maintenanceAnchor, evidence, eligibleAt}) => {
-        if (!review || !(eligibleAt <= now)) return [];
-        if (maintenanceAnchor) {
-          return dueItem('objective', id, nextMaintenance(maintenanceAnchor, evidence), now, 60, 'maintenance');
-        }
-        return dueItem('objective', id, new Date(review.at).toISOString(), now, 60, failed ? 'failed-recently' : 'due');
+      return objectiveReviewSchedules(chapter, historyByChapter.get(chapterId)!, now).flatMap(({id, review, failed, maintenanceAnchor, evidence, selection}) => {
+        if (!selection?.canEarnCredit) return [];
+        const due = maintenanceAnchor ? nextMaintenance(maintenanceAnchor, evidence) : new Date(review.at).toISOString();
+        const reason = maintenanceAnchor ? 'maintenance' : failed ? 'failed-recently' : 'due';
+        return dueItem('objective', id, due, now, 60, reason).map(item => ({...item, exerciseId: selection.exercise.id}));
       });
     });
   },
