@@ -21,7 +21,8 @@
     "check:language": "node scripts/build-language-index.mjs --check && node scripts/validate-language-support.mjs",
     "check:depth": "node scripts/validate-depth.mjs",
     "check:deep": "node scripts/validate-deep.mjs",
-    "check:visuals": "node --experimental-strip-types scripts/validate-theory-visuals.mjs"
+    "check:visuals": "node --experimental-strip-types scripts/validate-theory-visuals.mjs",
+    "check:bundles": "node --experimental-strip-types scripts/check-content-bundles.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
