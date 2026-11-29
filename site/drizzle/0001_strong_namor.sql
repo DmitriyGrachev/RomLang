@@ -1,0 +1,1 @@
+CREATE INDEX `learning_events_user_order` ON `learning_events` (`user_id`,`occurred_at`,`created_at`,`event_id`);
