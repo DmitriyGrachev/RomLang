@@ -64,6 +64,7 @@ type IdMap<T> = Record<string, T>;
 type TodayProjection = {
   chapterVersion: string;
   chapters: (Pick<DeepChapter, 'id' | 'summary'> & {
+    examples: Pick<DeepChapter['examples'][number], 'ro' | 'ru'>[];
     objectives: Pick<DeepChapter['objectives'][number], 'id' | 'label'>[];
     exercises: Pick<DeepChapter['exercises'][number], 'id' | 'objectiveId' | 'familyId' | 'mode' | 'practiceRevision'>[];
     lifeId?: string;

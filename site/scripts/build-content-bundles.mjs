@@ -105,6 +105,7 @@ function todayProjection() {
     chapters: deepChapters.map(chapter => ({
       id: chapter.id,
       summary: chapter.summary,
+      examples: chapter.examples.slice(0, 1).map(({ro, ru}) => ({ro, ru})),
       objectives: chapter.objectives.map(({id, label}) => ({id, label})),
       exercises: chapter.exercises.map(exerciseMembership),
       lifeId: lifeUnits.find(unit => chapter.legacyLessonIds.includes(unit.anchorLessonId))?.id,

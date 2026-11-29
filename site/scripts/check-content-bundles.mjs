@@ -147,7 +147,15 @@ try {
     modules.map(({id, lexical_coverage}) => [id, lexical_coverage]),
     'Module lexical coverage differs from the curriculum',
   );
-  verifyMembership(verifyHash(files), index.fragmentOwners.exerciseBundles);
+  const items = verifyHash(files);
+  verifyMembership(items, index.fragmentOwners.exerciseBundles);
+  assert.deepStrictEqual(
+    items.get('today.json').chapters.map(({id, examples}) => [id, examples]),
+    [...catalog.studyChapters.values()].map(chapter => [
+      chapter.id, chapter.examples.slice(0, 1).map(({ro, ru}) => ({ro, ru})),
+    ]),
+    'Today must include each selectable chapter’s first Romanian/Russian example',
+  );
   // Grading/replay equivalence of the compact catalog lives in tests/server-catalog.test.ts.
   const serverOutput = new URL('../.generated/server/grading-catalog.json', import.meta.url);
   assert.equal(readFileSync(serverOutput, 'utf8'), files.get('grading-catalog.json'),
