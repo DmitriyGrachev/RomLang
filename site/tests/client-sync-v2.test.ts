@@ -160,6 +160,29 @@ test('refreshing a second tab reconciles the first tab’s lost ACK before an of
   assert.deepEqual(reloaded.getState().snapshot.study.map(item => item.id), [event.id]);
 });
 
+test('a surviving tab exports and retries another tab’s durable queue and conflicts', async () => {
+  const remote = await fixture();
+  const surviving = remote.client();
+  const first = remote.client();
+  await surviving.initialize();
+  await first.initialize();
+  remote.goOffline(true);
+  const event = first.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  await first.retry();
+  const conflict = {event: {...event, id: 'rejected'}, reason: 'rejected'};
+  await remote.cache().update(current => ({...current, conflicts: [conflict]}));
+  await surviving.refresh();
+  assert.equal(surviving.getState().hasPending, true);
+  const backup = await surviving.exportProgress();
+  assert.deepEqual(backup.events, [event]);
+  assert.deepEqual(backup.conflicts, [conflict]);
+  remote.goOffline(false);
+  await surviving.retry();
+  assert.equal(surviving.getState().status, 'saved');
+  assert.deepEqual(surviving.getState().snapshot.study.map(item => item.id), [event.id]);
+  assert.deepEqual((await remote.cache().read())?.pending, []);
+});
+
 test('offline reload restores the envelope, exact pending IDs and migrated sessionStorage', async () => {
   const remote = await fixture();
   const sync = remote.client();
@@ -188,7 +211,7 @@ test('offline reload restores the envelope, exact pending IDs and migrated sessi
   assert.equal(await remote.store.count('learner'), 3);
 });
 
-test('two tabs preserve their outbox independently and rebase across a custom card edit', async () => {
+test('two tabs merge their outbox and reconcile across a custom card edit', async () => {
   const remote = await fixture();
   const first = remote.client();
   await first.initialize();
@@ -201,7 +224,7 @@ test('two tabs preserve their outbox independently and rebase across a custom ca
   await first.retry();
   const review = second.send('wordReview', appleReview);
   await second.retry();
-  assert.equal(second.getState().snapshot.wordAttempts[cardId][0].correct, true);
+  assert.equal(second.getState().snapshot.wordAttempts[cardId][0].correct, false);
   assert.equal((await remote.cache().read())?.pending.length, 2);
   remote.goOffline(false);
   await first.retry();

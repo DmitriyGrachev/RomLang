@@ -43,6 +43,7 @@ export function createLearningSyncV2(
   let sending = new Set<string>();
   let ambiguous = new Set<string>();
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let unwatchQueue: (() => void) | undefined;
   const listeners = new Set<() => void>();
   let state: SyncState = {
     snapshot: {...empty.state, events: []}, derived: empty.derived, status: 'loading',
@@ -50,6 +51,7 @@ export function createLearningSyncV2(
   };
 
   function publish(status = state.status, error = state.error) {
+    if (status === 'saved' && pending.length) status = 'saving';
     const fold = resumeEnvelope(catalog, base?.envelope ?? empty);
     let key = base?.envelope.watermark;
     for (const raw of pending) {
@@ -89,17 +91,44 @@ export function createLearningSyncV2(
         pending: mergeEvents(remaining, add),
         conflicts: [...current.conflicts, ...addedConflicts.filter(item => !existing.has(item.event.id))],
       };
-    }).then(() => true, () => {
+    }).then(() => {
+      if (add.length || remove.length || addedConflicts.length) cache?.notifyQueueChanged?.();
+      return true;
+    }, () => {
       warning = recoveryWarning;
       if (!locked) publish();
       return false;
     });
   }
 
+  function watchQueue() {
+    if (!listeners.size || unwatchQueue) return;
+    unwatchQueue = cache?.watchQueue?.(() => {
+      if (task) void task.then(() => run(true));
+      else void run(true);
+    });
+  }
+
+  async function mergeQueue() {
+    try {
+      const cached = await cache?.read();
+      if (!cached || locked) return;
+      const known = new Set(pending.map(event => event.id));
+      const rejected = new Map(conflicts.map(item => [item.event.id, item]));
+      for (const item of cached.conflicts) rejected.set(item.event.id, item);
+      conflicts = [...rejected.values()];
+      pending = mergeEvents(cached.pending, pending).filter(event => !rejected.has(event.id));
+      for (const event of pending) if (!known.has(event.id)) ambiguous.add(event.id);
+    } catch {
+      warning = recoveryWarning;
+    }
+  }
+
   async function hydrate() {
     hydrated = true;
     try {
       cache = getCache();
+      watchQueue();
       if (!cache) warning = recoveryWarning;
       const data = await cache?.read();
       if (data) ({base, pending, conflicts} = data);
@@ -125,17 +154,12 @@ export function createLearningSyncV2(
   }
 
   async function load() {
-    const idsToCheck = new Set(ambiguous);
-    try {
-      const cached = await cache?.read();
-      for (const event of cached?.pending ?? []) idsToCheck.add(event.id);
-    } catch {
-      warning = recoveryWarning;
-    }
+    await mergeQueue();
+    const idsToCheck = pending.map(event => event.id);
     if (locked) throw new AccountScopeError();
     // Look up receipts before GET so even a concurrent insert cannot make us drop
     // an event whose effect is absent from the envelope we receive.
-    const received = idsToCheck.size ? await transport.receipts([...idsToCheck]) : [];
+    const received = idsToCheck.length ? await transport.receipts(idsToCheck) : [];
     if (locked) throw new AccountScopeError();
     const loaded = await transport.load(base?.etag ?? null);
     if (locked) throw new AccountScopeError();
@@ -145,7 +169,7 @@ export function createLearningSyncV2(
     pending = pending.filter(event => !ids.has(event.id));
     ambiguous.clear();
     ready = true;
-    void persist({remove: [...ids], saveBase: true});
+    await persist({remove: [...ids], saveBase: true});
     publish(pending.length ? 'saving' : 'saved', '');
   }
 
@@ -176,7 +200,7 @@ export function createLearningSyncV2(
     base = {envelope: fold.envelope(), etag: null};
     pending = pending.filter(event => !original.has(event.id));
     for (const id of original.keys()) ambiguous.delete(id);
-    void persist({remove: [...original.keys()], saveBase: true});
+    await persist({remove: [...original.keys()], saveBase: true});
     publish('saving', '');
     if (payloadChanged) {
       ready = false;
@@ -204,12 +228,17 @@ export function createLearningSyncV2(
     task = (async () => {
       try {
         if (!hydrated) await hydrate();
+        await mergeQueue();
         if (!ready || refresh) {
           ready = false;
           await load();
         }
         let maximum = 100;
-        while (pending.length) {
+        while (true) {
+          if (!pending.length) {
+            await mergeQueue();
+            if (!pending.length) break;
+          }
           publish('saving', '');
           const batch = selectLearningBatch(pending, maximum);
           try {
@@ -230,7 +259,7 @@ export function createLearningSyncV2(
             conflicts = [...conflicts, conflict];
             ambiguous.delete(event.id);
             pending = pending.filter(item => item.id !== event.id);
-            void persist({remove: [event.id], addedConflicts: [conflict], saveBase: true});
+            await persist({remove: [event.id], addedConflicts: [conflict]});
             maximum = 100;
           }
         }
@@ -264,7 +293,14 @@ export function createLearningSyncV2(
     getState: () => state,
     subscribe: (listener: () => void) => {
       listeners.add(listener);
-      return () => {listeners.delete(listener)};
+      watchQueue();
+      return () => {
+        listeners.delete(listener);
+        if (!listeners.size) {
+          unwatchQueue?.();
+          unwatchQueue = undefined;
+        }
+      };
     },
     initialize: () => run(),
     retry: () => run(),
@@ -286,6 +322,9 @@ export function createLearningSyncV2(
     },
     async exportProgress() {
       if (locked) throw new AccountScopeError();
+      if (!hydrated) await hydrate();
+      await mergeQueue();
+      publish();
       const local = pending;
       const events: LearningEvent[] = [];
       let partial = false;
@@ -305,6 +344,7 @@ export function createLearningSyncV2(
         partial = true;
       }
       if (locked) throw new AccountScopeError();
+      await mergeQueue();
       const rejected = new Set(conflicts.map(item => item.event.id));
       const localEvents = mergeEvents(pending, local).filter(event => !rejected.has(event.id));
       return {events: mergeEvents(events, localEvents), conflicts, partial};

@@ -11,9 +11,20 @@ export type LearningCacheData = {
 export type LearningCache = {
   read: () => Promise<LearningCacheData | undefined>;
   update: (change: (current: LearningCacheData) => LearningCacheData) => Promise<void>;
+  notifyQueueChanged?: () => void;
+  watchQueue?: (onChange: () => void) => () => void;
 };
 
 export function createLearningCache(factory: IDBFactory, accountScope: string): LearningCache {
+  const channelName = 'romana-learning-v2:' + accountScope;
+  let watcher: BroadcastChannel | undefined;
+  function openChannel() {
+    try {
+      if (typeof window !== 'undefined') return new BroadcastChannel(channelName);
+    } catch {
+      // Refresh and retry also read the queue directly.
+    }
+  }
   const database = new Promise<IDBDatabase>((resolve, reject) => {
     const request = factory.open('romana-learning-v2', 1);
     request.onupgradeneeded = () => request.result.createObjectStore('accounts');
@@ -22,6 +33,24 @@ export function createLearningCache(factory: IDBFactory, accountScope: string): 
   });
 
   return {
+    notifyQueueChanged() {
+      if (watcher) {
+        watcher.postMessage(null);
+        return;
+      }
+      const channel = openChannel();
+      channel?.postMessage(null);
+      channel?.close();
+    },
+    watchQueue(onChange) {
+      const channel = openChannel();
+      watcher = channel;
+      if (channel) channel.onmessage = onChange;
+      return () => {
+        watcher = undefined;
+        channel?.close();
+      };
+    },
     async read() {
       const db = await database;
       return new Promise((resolve, reject) => {
