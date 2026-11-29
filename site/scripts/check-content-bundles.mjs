@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {mkdtempSync, readFileSync, readdirSync, rmSync} from 'node:fs';
 import {register} from 'node:module';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {catalog, wordMap} from '../lib/course/data.ts';
+import {catalog, modules, wordMap} from '../lib/course/data.ts';
 import {coverageLink} from '../lib/course/coverage-material.ts';
+import {deepSources} from '../lib/course/deep.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
 import {grade} from '../lib/course/engine.ts';
 import * as original from '../lib/course/records.ts';
@@ -29,26 +31,27 @@ function verifyHash(files) {
   const {contentHash, ...metadata} = JSON.parse(files.get('index.json'));
   assert.match(contentHash, /^[a-f0-9]{64}$/);
   assert.equal(files.get('index.json'), JSON.stringify({...metadata, contentHash}) + '\n');
-  const logical = new Map();
+  const hashed = new Map(files);
   const items = new Map();
-  for (const [path, bytes] of files) {
-    if (path.startsWith(contentHash + '/')) {
-      const itemPath = path.slice(contentHash.length + 1);
-      items.set(itemPath, JSON.parse(bytes));
-      logical.set(itemPath, bytes);
-    } else {
-      assert(!path.includes('/'), `Unexpected directory for ${path}`);
-      logical.set(path, bytes);
-    }
+  const indexedFiles = new Set();
+  for (const [key, path] of Object.entries(metadata.bundlePaths)) {
+    const bytes = files.get(path);
+    assert(bytes !== undefined, `Missing bundle ${path}`);
+    assert.equal(path, `${createHash('sha256').update(bytes).digest('hex')}/${key}`);
+    indexedFiles.add(path);
+    items.set(key, JSON.parse(bytes));
   }
-  logical.set('index.json', JSON.stringify(metadata) + '\n');
-  assert.equal(hashContent(logical), contentHash, 'Content hash differs from the files on disk');
+  for (const path of files.keys()) {
+    assert(!path.includes('/') || indexedFiles.has(path), `Unindexed bundle ${path}`);
+  }
+  hashed.set('index.json', JSON.stringify(metadata) + '\n');
+  assert.equal(hashContent(hashed), contentHash, 'Content hash differs from the files on disk');
   return items;
 }
 
 const serialized = value => JSON.parse(JSON.stringify(value));
 
-function verifyMembership(items) {
+function verifyMembership(items, exerciseBundles) {
   const seen = new Map();
   const exerciseFiles = new Map();
   const record = (kind, id, value, path) => {
@@ -58,23 +61,35 @@ function verifyMembership(items) {
   };
   for (const [path, bundle] of items) {
     const group = path.split('/')[0];
+    const filenameId = path.slice(group.length + 1, -'.json'.length);
+    const assertId = id => assert.equal(id, filenameId, `Bundle ID differs from filename: ${path}`);
     let exercises = [];
     if (group === 'deep') {
+      assertId(bundle.chapter.id);
+      assert.deepStrictEqual(Object.keys(bundle.sources), [...new Set(bundle.chapter.sourceIds)], path);
+      for (const id of bundle.chapter.sourceIds) {
+        assert.deepStrictEqual(bundle.sources[id], deepSources[id], `${path}: ${id}`);
+      }
       exercises = bundle.chapter.exercises;
     } else if (group === 'lesson') {
+      assertId(bundle.lesson.id);
+      if (bundle.practice) assertId(bundle.practice.id);
       exercises = [...bundle.lesson.exercises, ...(bundle.practice?.exercises ?? [])];
     } else if (group === 'academy') {
       const {unit} = bundle;
+      assertId(unit.id);
       exercises = [...unit.exercises, ...unit.checkpoint, ...unit.readings.flatMap(reading => reading.questions)];
     } else if (group === 'life') {
+      assertId(bundle.id);
       exercises = bundle.exercises;
     } else if (group === 'exam') {
       if (bundle.legacy) {
+        assertId('legacy-b2');
         exercises = [...bundle.legacy.grammar, ...bundle.legacy.reading.flatMap(reading => reading.questions)];
       } else {
         for (const paper of bundle.editions) {
           record('paper', paper.id + '@' + paper.version, paper, path);
-          assert.equal(path, `exam/${paper.id}.json`);
+          assertId(paper.id);
           for (const block of [...paper.reading, ...paper.listening, ...paper.language]) {
             for (const {id} of block.items) {
               assert(!exerciseFiles.has(id) || exerciseFiles.get(id) === path, `Exam exercise ${id} in multiple files`);
@@ -84,9 +99,15 @@ function verifyMembership(items) {
         }
       }
     } else if (group === 'dict') {
-      for (const word of bundle.words) record('word', word.id, word, path);
+      for (const word of bundle.words) {
+        assertId(word.moduleId.split('.')[0]);
+        record('word', word.id, word, path);
+      }
     } else if (group === 'endings') {
-      for (const card of bundle) record('ending', card.id, card, path);
+      for (const card of bundle) {
+        assertId(card.group);
+        record('ending', card.id, card, path);
+      }
     }
     for (const exercise of exercises) record('exercise', exercise.id, exercise, path);
   }
@@ -103,6 +124,10 @@ function verifyMembership(items) {
       seen.delete(key);
     }
   };
+  assert.equal(Object.keys(exerciseBundles).length, catalog.exercises.size);
+  for (const id of catalog.exercises.keys()) {
+    assert.equal(exerciseBundles[id]?.join('/') + '.json', seen.get('exercise:' + id)?.path, id);
+  }
   expected('exercise', catalog.exercises);
   expected('exercise', [...catalog.studyChapters.values()].flatMap(chapter =>
     chapter.exercises.map(item => [item.id, item])));
@@ -262,7 +287,13 @@ try {
   buildContentBundles(second);
   const files = readBundles(first);
   assert.deepStrictEqual(files, readBundles(second), 'Generated outputs differ between runs');
-  verifyMembership(verifyHash(files));
+  const index = JSON.parse(files.get('index.json'));
+  assert.deepStrictEqual(
+    index.modules.map(({id, lexical_coverage}) => [id, lexical_coverage]),
+    modules.map(({id, lexical_coverage}) => [id, lexical_coverage]),
+    'Module lexical coverage differs from the curriculum',
+  );
+  verifyMembership(verifyHash(files), index.fragmentOwners.exerciseBundles);
   const {generatedCount, supplementalCount} = await verifyGrading(JSON.parse(files.get('grading-catalog.json')));
   console.log(`Verified ${files.size} files, SHA-256 and deterministic output.`);
   console.log(`${generatedCount} benchmark events + ${supplementalCount} supplemental events, 0 grading, validation or replay differences.`);

@@ -26,6 +26,10 @@ import {visualsForChapter} from '../lib/course/theory-visuals.ts';
 
 const json = value => JSON.stringify(value) + '\n';
 const identify = ({id, title, level}) => ({id, title, level});
+const immutablePath = (path, contents) => {
+  const digest = createHash('sha256').update(contents).digest('hex');
+  return `${digest}/${path}`;
+};
 
 export function hashContent(files) {
   const hash = createHash('sha256');
@@ -130,17 +134,23 @@ function routeProjection() {
 
 export function buildContentBundles(out) {
   const items = new Map();
-  const add = (group, id, value) => {
+  const exerciseBundles = new Map();
+  const add = (group, id, value, exercises = []) => {
     assert.match(id, /^[\p{L}\d._-]+$/u);
     assert(id !== '.' && id !== '..', `Invalid content ID: ${id}`);
     const path = `${group}/${id}.json`;
     assert(!items.has(path), `Duplicate bundle path: ${path}`);
     items.set(path, json(value));
+    for (const exercise of exercises) {
+      assert(!exerciseBundles.has(exercise.id), `Duplicate exercise bundle: ${exercise.id}`);
+      exerciseBundles.set(exercise.id, [group, id]);
+    }
   };
 
   for (const chapter of deepChapters) {
     add('deep', chapter.id, {
       chapter,
+      sources: Object.fromEntries(chapter.sourceIds.map(id => [id, deepSources[id]])),
       visuals: visualsForChapter(chapter.id),
       coverage: Object.fromEntries(chapter.objectives.map(({id}) => [id, coverageLink(id)])),
     });
@@ -158,16 +168,17 @@ export function buildContentBundles(out) {
           missions: missions.filter(mission => mission.moduleId === moduleId).map(mission => ({
             mission, teaching: teachingForMission(mission),
           })),
-        });
+        }, lesson.exercises);
       } else {
         const words = dictionary.filter(word => word.moduleId === moduleId);
+        const practice = practiceTopics.find(topic => topic.id === meta.id);
         add('lesson', meta.id, {
           lesson,
           moduleId,
           teaching: teachingForLesson(lesson, words),
           theory: theoryExtensions.get(meta.id),
-          practice: practiceTopics.find(topic => topic.id === meta.id),
-        });
+          practice,
+        }, [...lesson.exercises, ...(practice?.exercises ?? [])]);
       }
       return {...base, prerequisites: meta.prerequisites, moduleOrder: i + 1};
     });
@@ -178,9 +189,9 @@ export function buildContentBundles(out) {
       unit,
       workshops: academyWritingTasks.filter(task => task.unitId === unit.id && task.id !== unit.writing.id),
       sources: Object.fromEntries(unit.sourceIds.map(id => [id, academySources[id]])),
-    });
+    }, [...unit.exercises, ...unit.checkpoint, ...unit.readings.flatMap(reading => reading.questions)]);
   }
-  for (const unit of lifeUnits) add('life', unit.id, unit);
+  for (const unit of lifeUnits) add('life', unit.id, unit, unit.exercises);
   const papers = [...catalog.examPapers.values()];
   const examMetadata = [];
   for (const id of new Set(papers.map(paper => paper.id))) {
@@ -193,7 +204,9 @@ export function buildContentBundles(out) {
     });
     examMetadata.push(identify(examPaperMap.get(id) ?? editions.at(-1)));
   }
-  add('exam', 'legacy-b2', {legacy: examB2});
+  add('exam', 'legacy-b2', {legacy: examB2}, [
+    ...examB2.grammar, ...examB2.reading.flatMap(reading => reading.questions),
+  ]);
   examMetadata.push({id: 'legacy-b2', title: examB2.title});
   for (const {level} of levels) {
     const words = dictionary.filter(word => word.moduleId.split('.')[0] === level);
@@ -226,14 +239,23 @@ export function buildContentBundles(out) {
     academy: academyUnits.map(unit => ({...identify(unit), goals: unit.goals})),
   });
 
+  const itemCount = items.size;
+  items.set('today.json', json(todayProjection()));
+  items.set('route.json', json(routeProjection()));
+  const bundlePaths = Object.fromEntries([...items].map(([path, contents]) => [
+    path, immutablePath(path, contents),
+  ]));
   const index = {
     courseVersion,
+    bundlePaths,
     studyLevels,
     deep: deepChapters.map((chapter, i) => ({
       ...identify(chapter), order: i + 1, prerequisites: chapter.prerequisites,
       objectiveIds: chapter.objectives.map(({id}) => id),
     })),
-    modules: modules.map((module, i) => ({...identify(module), goal: module.outcome, order: i + 1})),
+    modules: modules.map((module, i) => ({
+      ...identify(module), goal: module.outcome, order: i + 1, lexical_coverage: module.lexical_coverage,
+    })),
     lessons: lessonMetadata,
     academy: academyUnits.map(identify),
     life: lifeUnits.map(identify),
@@ -242,6 +264,19 @@ export function buildContentBundles(out) {
       ...exerciseOwner,
       ...deepChapters.flatMap(chapter => chapter.exercises.map(({id}) => [id, chapter.id])),
     ]),
+    fragmentOwners: {
+      exerciseBundles: Object.fromEntries(exerciseBundles),
+      words: Object.fromEntries(dictionary.map(word => [word.id, word.moduleId.split('.')[0]])),
+      endings: Object.fromEntries(endingCards.map(card => [card.id, card.group])),
+      missions: Object.fromEntries(missions.map(mission => [
+        mission.id, modules.find(module => module.id === mission.moduleId).checkpoint_id,
+      ])),
+      writing: Object.fromEntries([
+        ...academyWritingTasks.map(task => [task.id, ['academy', task.unitId]]),
+        ...examB2.writing.map(task => [task.id, ['exam', 'legacy-b2']]),
+      ]),
+    },
+    examProfile: catalog.examProfile,
     lessonExercises: Object.fromEntries(catalog.lessonExercises),
     productionCriteria: Object.fromEntries(catalog.productionCriteria),
     checkpointIds: [...catalog.checkpointIds],
@@ -249,27 +284,26 @@ export function buildContentBundles(out) {
   };
   const root = new Map([
     ['index.json', json(index)],
-    ['today.json', json(todayProjection())],
-    ['route.json', json(routeProjection())],
     ['grading-catalog.json', json(gradingCatalog())],
   ]);
-  const contentHash = hashContent(new Map([...root, ...items]));
+  const bundles = new Map([...items].map(([path, contents]) => [bundlePaths[path], contents]));
+  const contentHash = hashContent(new Map([...root, ...bundles]));
 
   const write = (path, contents) => {
     mkdirSync(dirname(path), {recursive: true});
     writeFileSync(path, contents);
   };
-  for (const [path, contents] of items) write(join(out, contentHash, path), contents);
+  for (const [path, contents] of bundles) write(join(out, path), contents);
   root.set('index.json', json({...index, contentHash}));
   for (const [path, contents] of root) {
     if (path !== 'index.json') write(join(out, path), contents);
   }
   write(join(out, 'index.json'), root.get('index.json'));
-  return {contentHash, itemCount: items.size};
+  return {contentHash, itemCount, bundlePaths};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {values: {out}} = parseArgs({options: {out: {type: 'string', default: '.generated/content'}}});
-  const {contentHash, itemCount} = buildContentBundles(out);
-  console.log(`Wrote ${itemCount} content bundles to ${out}/${contentHash}`);
+  const {itemCount} = buildContentBundles(out);
+  console.log(`Wrote ${itemCount} content bundles to ${out}`);
 }

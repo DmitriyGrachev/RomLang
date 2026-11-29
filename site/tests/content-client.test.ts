@@ -1,0 +1,190 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { academyUnits } from '../lib/course/academy.ts';
+import { ContentLoadError, createContentClient } from '../lib/course/content-client.ts';
+import { catalog, examB2, lifeUnits, modules } from '../lib/course/data.ts';
+import { endingCards } from '../lib/course/ending-cards.ts';
+import { LazyCatalog } from '../lib/course/lazy-catalog.ts';
+import { createAccumulator, reduceEvents, validateEvent } from '../lib/course/records.ts';
+import type { LearningEvent } from '../lib/course/types.ts';
+import { generate } from '../scripts/bench-event-log.mjs';
+import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
+
+const directory = mkdtempSync(join(tmpdir(), 'romlang-content-client-'));
+after(() => rmSync(directory, { recursive: true, force: true }));
+const { contentHash, bundlePaths } = buildContentBundles(directory);
+const indexPath = '/content/index.json';
+const itemPath = (group: string, id: string) => `/content/${encodeURI(bundlePaths[`${group}/${id}.json`])}`;
+
+async function fetchFromDisk(path: string) {
+  assert(path.startsWith('/content/'), path);
+  try {
+    return new Response(await readFile(join(directory, decodeURIComponent(path.slice('/content/'.length))), 'utf8'));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return new Response(null, { status: 404 });
+    throw error;
+  }
+}
+
+function fixture() {
+  const requests: string[] = [];
+  const client = createContentClient((path) => {
+    requests.push(path);
+    return fetchFromDisk(path);
+  });
+  return { client, requests, lazy: new LazyCatalog(client) };
+}
+
+test('caches the index and deduplicates concurrent and repeated chapter loads', async () => {
+  const { client, requests } = fixture();
+  const id = catalog.studyChapters.keys().next().value!;
+  const [first, second, index] = await Promise.all([
+    client.loadChapter(id), client.loadChapter(id), client.loadIndex(),
+  ]);
+  assert.equal(first.chapter.id, id);
+  assert.equal(index.contentHash, contentHash);
+  assert.equal(first, second);
+  assert.equal(first, await client.loadChapter(id));
+  assert.deepEqual(requests, [indexPath, itemPath('deep', id)]);
+});
+
+test('resolves the first A0 chapter’s CEFR link without loading the textbook search shard', async () => {
+  const { client, requests } = fixture();
+  const id = 'G.A0.01';
+  const { chapter, sources } = await client.loadChapter(id);
+  assert(chapter.sourceIds.includes('cefr'));
+  assert.equal(new URL(sources.cefr.url).hostname, 'www.coe.int');
+  assert.deepEqual(requests, [indexPath, itemPath('deep', id)]);
+});
+
+test('loads Today and Route from the immutable paths in the index', async () => {
+  const { client, requests } = fixture();
+  const index = await client.loadIndex();
+  const [today, route] = await Promise.all([client.loadToday(), client.loadRoute()]);
+  assert.equal(today.chapters[0].id, index.deep[0].id);
+  assert.equal(route.modules[0].id, index.modules[0].id);
+  for (const key of ['today.json', 'route.json']) {
+    assert.match(index.bundlePaths[key], /^[a-f0-9]{64}\//);
+  }
+  assert.deepEqual(requests, [indexPath,
+    `/content/${index.bundlePaths['today.json']}`, `/content/${index.bundlePaths['route.json']}`,
+  ]);
+});
+
+test('reports an unknown ID as missing', async () => {
+  const { client } = fixture();
+  await assert.rejects(client.loadLesson('absent'), (error: unknown) =>
+    error instanceof ContentLoadError && error.kind === 'missing' && error.path === 'lesson/absent.json');
+});
+
+test('reports network failures and retries the failed load', async () => {
+  const cause = new TypeError('offline');
+  let offline = true;
+  const client = createContentClient(path => {
+    if (offline) throw cause;
+    return fetchFromDisk(path);
+  });
+  await assert.rejects(client.loadIndex(), (error: unknown) =>
+    error instanceof ContentLoadError && error.kind === 'network' && error.cause === cause);
+  offline = false;
+  assert.equal((await client.loadIndex()).contentHash, contentHash);
+});
+
+function validateWithBoth(rawEvents: LearningEvent[], lazy: LazyCatalog) {
+  const full = createAccumulator(catalog);
+  const partial = createAccumulator(lazy);
+  for (const raw of rawEvents) {
+    const expected = validateEvent(raw, catalog, full.snapshot);
+    const actual = validateEvent(raw, lazy, partial.snapshot);
+    assert.equal(JSON.stringify(actual), JSON.stringify(expected), `${raw.type}/${raw.id}`);
+    full.append(expected);
+    partial.append(actual);
+  }
+  assert.equal(JSON.stringify(partial.snapshot), JSON.stringify(full.snapshot));
+  return full.snapshot.events;
+}
+
+test('preloads a cold attempt from its life bundle despite its teaching lesson owner', async () => {
+  const { client, lazy, requests } = fixture();
+  const exerciseId = 'A1.22.e501';
+  assert.equal((await client.loadIndex()).exerciseOwner[exerciseId], 'A1.22');
+  const attempt: LearningEvent = {
+    id: 'pending.life',
+    at: '2025-12-01T15:00:00.000Z',
+    type: 'attempt',
+    payload: { exerciseId, answer: catalog.exercises.get(exerciseId)!.answers[0] },
+  };
+  await lazy.preloadForEvents([attempt]);
+  assert.deepEqual(requests, [indexPath, itemPath('life', 'LIFE.A1.SHOP')]);
+  assert.equal(validateWithBoth([attempt], lazy).length, 1);
+});
+
+test('validates and replays 5,000 seeded events byte for byte with the full catalog', async () => {
+  const raw: LearningEvent[] = [];
+  const { events, rejections } = generate(5000, 1, (event: LearningEvent) => raw.push(event));
+  assert.deepEqual(rejections, {});
+  assert.equal(events.length, 5000);
+  const { lazy } = fixture();
+  await lazy.preloadForEvents(raw);
+  validateWithBoth(raw.slice(0, events.length), lazy);
+  assert.equal(JSON.stringify(reduceEvents(events, lazy)), JSON.stringify(reduceEvents(events, catalog)));
+});
+
+test('preloads only the dependencies of a cold pending queue across units', async () => {
+  const { lazy, requests } = fixture();
+  const pending: LearningEvent[] = [];
+  const add = (type: LearningEvent['type'], payload: LearningEvent['payload']) => {
+    pending.push({ id: `pending.${pending.length}`, at: '2025-12-01T15:00:00.000Z', type, payload });
+  };
+  const chapters = [...catalog.studyChapters.values()];
+  const chapterIds = [chapters[0], chapters.at(-1)!].map(chapter => {
+    const item = chapter.exercises.find(item => item.mode === 'practice' && item.answers.length)!;
+    add('study', { chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer: item.answers[0] });
+    return chapter.id;
+  });
+  const lessonId = catalog.lessonExercises.keys().next().value!;
+  const lessonExercise = catalog.exercises.get(catalog.lessonExercises.get(lessonId)![0])!;
+  add('attempt', { exerciseId: lessonExercise.id, answer: lessonExercise.answers[0] });
+  const mission = catalog.missions.values().next().value!;
+  const checkpointId = modules.find(module => module.id === mission.moduleId)!.checkpoint_id;
+  add('realLife', { missionId: mission.id, text: 'Am fost la piață.' });
+  const academy = academyUnits[0];
+  add('writing', { taskId: academy.writing.id, action: 'draft', text: '', criteria: [], modelViewed: false });
+  const life = lifeUnits[0];
+  add('attempt', { exerciseId: life.exercises[0].id, answer: life.exercises[0].answers[0] });
+  const word = [...catalog.wordRecall.values()].find(item => item.wordId.startsWith('ACA.B2.'))!;
+  add('wordReview', { wordId: word.wordId, mode: 'recall', answer: word.answers[0] });
+  add('customCard', { action: 'upsert', cardId: 'custom.pending', ro: 'carte', ru: 'книга' });
+  add('wordReview', { wordId: 'custom.pending', mode: 'recall', answer: 'carte' });
+  const ending = endingCards.find(card => card.group === 'î')!;
+  add('endingReview', { cardId: ending.id, answer: ending.answers[0] });
+  const paper = catalog.examPapers.values().next().value!;
+  add('exam', { action: 'start', sessionId: 'pending-exam', paperId: paper.id, paperVersion: paper.version,
+    profile: { version: paper.profileVersion }, mode: 'learning' });
+  const legacyExercise = examB2.grammar[0];
+  add('attempt', { exerciseId: legacyExercise.id, answer: legacyExercise.answers[0] });
+
+  await Promise.all([lazy.preloadForEvents(pending), lazy.preloadForEvents(pending)]);
+  const expectedPaths = [
+    indexPath,
+    ...chapterIds.map(id => itemPath('deep', id)),
+    itemPath('lesson', lessonId), itemPath('lesson', checkpointId), itemPath('academy', academy.id),
+    itemPath('life', life.id), itemPath('dict', 'B2'),
+    itemPath('endings', ending.group), itemPath('exam', paper.id), itemPath('exam', 'legacy-b2'),
+  ];
+  assert.deepEqual(requests.sort(), expectedPaths.sort());
+  assert.deepEqual(lazy.endingCards.get(ending.id), ending);
+
+  const validated = validateWithBoth(pending, lazy);
+  // Old replay rows can lack a stored grade and attempt metadata.
+  const historical = validated.map(event => {
+    if (event.type !== 'attempt' && event.type !== 'wordReview' && event.type !== 'endingReview') return event;
+    const { result, tag, skill, ...payload } = event.payload;
+    return { ...event, payload };
+  });
+  assert.equal(JSON.stringify(reduceEvents(historical, lazy)), JSON.stringify(reduceEvents(historical, catalog)));
+});
