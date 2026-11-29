@@ -40,10 +40,10 @@ export async function postEventsV2(
     fallback?.append(event);
   }
 
-  if (fresh.length) await store.insert(userId, fresh);
+  const inserted = new Set(fresh.length ? await store.insert(userId, fresh) : []);
   return {
-    revision: existing.length + fresh.length,
-    accepted: fresh.map(({event, key}) => ({...event, key})),
-    rebase: baseRevision !== existing.length || fallback !== undefined,
+    revision: existing.length + inserted.size,
+    accepted: fresh.filter(({event}) => inserted.has(event.id)).map(({event, key}) => ({...event, key})),
+    rebase: baseRevision !== existing.length || fallback !== undefined || inserted.size !== fresh.length,
   };
 }

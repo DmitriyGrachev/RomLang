@@ -103,6 +103,23 @@ test('late events request rebase and remain visible to subsequent batch validati
   assert.deepEqual(envelope, envelopeFromEvents(catalog, await readAll(store, user)));
 });
 
+test('POST receipts exclude an ID inserted concurrently with a different payload', async () => {
+  const winningRow = ordered([preference('raced', newer, 90)])[0];
+  const store = new class extends MemoryLearningStore {
+    override async insert(userId: string, rows: StoredEvent[]) {
+      await super.insert(userId, [winningRow]);
+      return super.insert(userId, rows);
+    }
+  }();
+  const result = await postEventsV2(store, user, catalog, {
+    baseRevision: 0, events: [preference('raced'), preference('fresh')],
+  }, now);
+  assert.equal(result.rebase, true);
+  assert.equal(result.revision, 1);
+  assert.deepEqual(result.accepted.map(event => event.id), ['fresh']);
+  assert.deepEqual(await store.readByIds(user, ['raced']), [winningRow]);
+});
+
 test('invalid event fails with the v1 validation error and inserts nothing', async () => {
   const store = new MemoryLearningStore();
   const journal = ordered([preference('existing', older)]);

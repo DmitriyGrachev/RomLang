@@ -46,6 +46,7 @@ export function createD1LearningStore(db = getDb()): LearningStore {
     },
 
     async insert(userId, rows) {
+      const inserted: string[] = [];
       // Six bindings per row. A 100-event POST fits in one atomic D1 batch.
       const insert = (offset: number) => db.insert(learningEvents)
         .values(rows.slice(offset, offset + 15).map(({event, key}) => ({
@@ -56,7 +57,8 @@ export function createD1LearningStore(db = getDb()): LearningStore {
           payload: JSON.stringify(event.payload),
           createdAt: key.createdAt,
         })))
-        .onConflictDoNothing();
+        .onConflictDoNothing()
+        .returning({id: learningEvents.id});
       for (let offset = 0; offset < rows.length;) {
         const first = insert(offset);
         offset += 15;
@@ -65,8 +67,12 @@ export function createD1LearningStore(db = getDb()): LearningStore {
           rest.push(insert(offset));
           offset += 15;
         }
-        await db.batch([first, ...rest]);
+        const results = await db.batch([first, ...rest]);
+        for (const result of results) {
+          for (const {id} of result) inserted.push(id);
+        }
       }
+      return inserted;
     },
   };
 }

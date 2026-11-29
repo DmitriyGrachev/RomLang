@@ -3,39 +3,8 @@ import test from 'node:test';
 import {catalog} from '../lib/course/data.ts';
 import {eventsByIds, exportPage, importEvents} from '../lib/course/learning-io.ts';
 import {compareOrderKey, envelopeFromEvents, type OrderKey} from '../lib/course/learning-state.ts';
-import type {LearningStore, StoredEvent} from '../lib/course/learning-store.ts';
+import {MemoryLearningStore, type LearningStore, type StoredEvent} from '../lib/course/learning-store.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
-
-class MemoryStore implements LearningStore {
-  private readonly users = new Map<string, Map<string, StoredEvent>>();
-
-  async count(userId: string) {
-    return this.users.get(userId)?.size ?? 0;
-  }
-
-  async readOrdered(userId: string, {after, limit}: {after?: OrderKey; limit: number}) {
-    return [...(this.users.get(userId)?.values() ?? [])]
-      .filter(({key}) => !after || compareOrderKey(key, after) > 0)
-      .sort((a, b) => compareOrderKey(a.key, b.key))
-      .slice(0, limit);
-  }
-
-  async readByIds(userId: string, ids: string[]) {
-    const rows = this.users.get(userId);
-    return ids.flatMap(id => {
-      const row = rows?.get(id);
-      return row ? [row] : [];
-    });
-  }
-
-  async insert(userId: string, rows: StoredEvent[]) {
-    let journal = this.users.get(userId);
-    if (!journal) this.users.set(userId, journal = new Map());
-    for (const row of rows) {
-      if (!journal.has(row.event.id)) journal.set(row.event.id, row);
-    }
-  }
-}
 
 const user = 'first';
 const at = '2026-01-01T12:00:00.000Z';
@@ -70,7 +39,7 @@ async function exportAll(store: LearningStore, userId: string, limit: number) {
 }
 
 test('export traverses ties on at and createdAt and ends on an exact page boundary', async () => {
-  const store = new MemoryStore();
+  const store = new MemoryLearningStore();
   const rows = [
     stored(preference('c'), at),
     stored(preference('d'), later),
@@ -89,7 +58,7 @@ test('export traverses ties on at and createdAt and ends on an exact page bounda
 });
 
 test('receipts match unique IDs owned by the requesting user', async () => {
-  const store = new MemoryStore();
+  const store = new MemoryLearningStore();
   const own = preference('shared', 60);
   await store.insert(user, [stored(own), stored(preference('own-unrequested'))]);
   await store.insert('other', [stored(preference('shared', 90)), stored(preference('private'))]);
@@ -98,8 +67,8 @@ test('receipts match unique IDs owned by the requesting user', async () => {
 });
 
 test('a paged export restores the identical envelope and same-time dependencies', async () => {
-  const original = new MemoryStore();
-  const copy = new MemoryStore();
+  const original = new MemoryLearningStore();
+  const copy = new MemoryLearningStore();
   const latest = preference('latest', 90, later);
   assert.deepEqual(await importEvents(original, user, catalog, [latest, card, review], now), {accepted: 3, skipped: 0});
   const events = await exportAll(original, user, 1);
@@ -115,7 +84,7 @@ test('a paged export restores the identical envelope and same-time dependencies'
 });
 
 test('import skips stored and batch duplicates before validation and validates against stored state', async () => {
-  const store = new MemoryStore();
+  const store = new MemoryLearningStore();
   await importEvents(store, user, catalog, [card], now);
   await store.insert('other', [stored(review)]);
   const invalidDuplicate = {...card, payload: {}};
@@ -129,7 +98,7 @@ test('import skips stored and batch duplicates before validation and validates a
 });
 
 test('an invalid event rejects the batch before any new events are written', async () => {
-  const store = new MemoryStore();
+  const store = new MemoryLearningStore();
   await importEvents(store, user, catalog, [preference('existing')], now);
   await assert.rejects(importEvents(store, user, catalog, [card, preference('bad', 5, later)], now));
   assert.equal(await store.count(user), 1);
@@ -137,7 +106,7 @@ test('an invalid event rejects the batch before any new events are written', asy
 });
 
 test('import accepts exactly 5000 events, rejects larger input and reads stored history across pages', async () => {
-  const store = new MemoryStore();
+  const store = new MemoryLearningStore();
   const events = Array.from({length: 5000}, (_, index) => preference(`event-${index}`));
   await assert.rejects(importEvents(store, user, catalog, [...events, events[0]], now), RangeError);
   assert.equal(await store.count(user), 0);

@@ -8,7 +8,7 @@ export interface LearningStore {
   count(userId: string): Promise<number>;
   readOrdered(userId: string, options: OrderedPage): Promise<StoredEvent[]>;
   readByIds(userId: string, ids: string[]): Promise<StoredEvent[]>;
-  insert(userId: string, rows: StoredEvent[]): Promise<void>;
+  insert(userId: string, rows: StoredEvent[]): Promise<string[]>;
 }
 
 export async function readAll(store: LearningStore, userId: string): Promise<StoredEvent[]> {
@@ -48,8 +48,12 @@ export class MemoryLearningStore implements LearningStore {
   async insert(userId: string, rows: StoredEvent[]) {
     let events = this.users.get(userId);
     if (!events) this.users.set(userId, events = new Map());
+    const inserted: string[] = [];
     for (const row of rows) {
-      if (!events.has(row.event.id)) events.set(row.event.id, row);
+      if (events.has(row.event.id)) continue;
+      events.set(row.event.id, row);
+      inserted.push(row.event.id);
     }
+    return inserted;
   }
 }
