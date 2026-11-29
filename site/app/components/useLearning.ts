@@ -2,6 +2,9 @@
 import {useState,useEffect,useSyncExternalStore} from 'react';
 import {catalog} from '../../lib/course/data';
 import {createLearningSync} from '../../lib/course/sync';
+import {createLearningSyncV2} from '../../lib/course/client-sync-v2';
+import {createLearningCache} from '../../lib/course/learning-cache';
+import {createLearningTransport} from '../../lib/course/learning-transport';
 import {createBrowserRecovery} from '../../lib/course/recovery';
 import {AccountScopeError} from '../../lib/course/account-scope';
 import type {RecoveryStore} from '../../lib/course/recovery';
@@ -23,7 +26,18 @@ function recoveryFor(accountScope:string|null):RecoveryStore|undefined{
  return {read:()=>current().read(),write:data=>current().write(data)};
 }
 export function useLearning(accountScope:string|null=null){
- const [sync]=useState(()=>createLearningSync({load:()=>request('GET',accountScope),save:events=>request('POST',accountScope,events)},catalog,recoveryFor(accountScope)));
+ const [sync]=useState(()=>{
+  const legacy=recoveryFor(accountScope);
+  if(accountScope&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('sync')!=='v1'){
+   return createLearningSyncV2(createLearningTransport(accountScope),catalog,()=>createLearningCache(window.indexedDB,accountScope),legacy);
+  }
+  const v1=createLearningSync({load:()=>request('GET',accountScope),save:events=>request('POST',accountScope,events)},catalog,legacy);
+  return {
+   ...v1,
+   receipts:async(ids:string[])=>v1.getState().snapshot.events.filter(event=>ids.includes(event.id)),
+   exportProgress:async()=>({events:v1.getState().snapshot.events,conflicts:v1.getState().conflicts,partial:false}),
+  };
+ });
  const state=useSyncExternalStore(sync.subscribe,sync.getState,sync.getState);
  useEffect(()=>{
   void sync.initialize();
@@ -34,6 +48,6 @@ export function useLearning(accountScope:string|null=null){
   return()=>{window.removeEventListener('beforeunload',warn);window.removeEventListener('online',retry);document.removeEventListener('visibilitychange',refresh)};
  },[sync]);
  const exportConflicts=()=>{const data={format:'romana-conflicts',version:1,exportedAt:new Date().toISOString(),conflicts:sync.getState().conflicts};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='romana-conflicting-answers.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
- return {...state,accountScope,send:sync.send,retry:sync.retry,restore:sync.restore,exportConflicts};
+ return {...state,accountScope,send:sync.send,retry:sync.retry,restore:sync.restore,receipts:sync.receipts,exportProgress:sync.exportProgress,exportConflicts};
 }
 export type Learning=ReturnType<typeof useLearning>;

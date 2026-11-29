@@ -55,7 +55,8 @@ export default function TodayView({learning,navigate,sessionMemory}:{learning:Le
  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- Cache the next action across clock-only renders.
  const next=useMemo(()=>chapterNextAction(chapter,snapshot.study),[chapter,snapshot.study]);
  const target=dailyStudyTarget(snapshot.preferences);
- const activity=useMemo(()=>dailyStudyActivity(snapshot,now),[snapshot,now]);
+ const {derived,watermark}=learning;
+ const activity=useMemo(()=>dailyStudyActivity(snapshot,now,derived?{derived,watermark:watermark??null}:undefined),[snapshot,now,derived,watermark]);
  const due=useMemo(()=>dueStudyChapters(deepChapters,snapshot.study,now),[snapshot.study,now]);
  const mistakes=useMemo(()=>selectStudyMistakes(snapshot.study),[snapshot.study]);
  const dueWords=useMemo(()=>{

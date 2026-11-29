@@ -1,0 +1,307 @@
+import {AccountScopeError} from './account-scope.ts';
+import {envelopeFromEvents, resumeEnvelope, type LearningEnvelope, type OrderKey} from './learning-state.ts';
+import {validateEvent, type Catalog} from './records.ts';
+import {coalesceLearningEvent, newLearningEvent, selectLearningBatch, type SyncState} from './sync.ts';
+import type {CachedBase, LearningCache} from './learning-cache.ts';
+import type {LearningConflict, RecoveryStore} from './recovery.ts';
+import type {LearningEvent} from './types.ts';
+
+type Ack = {revision: number; accepted: (LearningEvent & {key: OrderKey})[]; rebase: boolean};
+export type LearningTransportV2 = {
+  load: (etag: string | null) => Promise<CachedBase | null>;
+  save: (events: LearningEvent[], baseRevision: number) => Promise<Ack>;
+  receipts: (ids: string[]) => Promise<LearningEvent[]>;
+  exportPage: (after: OrderKey | null) => Promise<{events: LearningEvent[]; next: OrderKey | null}>;
+  importBatch: (events: LearningEvent[]) => Promise<unknown>;
+};
+
+type RequestError = Error & {status?: number; code?: string};
+const errorText = (error: unknown) => error instanceof Error ? error.message : 'Не удалось синхронизировать прогресс.';
+const recoveryWarning = 'Локальная копия недоступна. Несохранённые ответы остаются в этой вкладке.';
+
+function mergeEvents(first: LearningEvent[], second: LearningEvent[]) {
+  const events = new Map(first.map(event => [event.id, event]));
+  for (const event of second) if (!events.has(event.id)) events.set(event.id, event);
+  return [...events.values()];
+}
+
+export function createLearningSyncV2(
+  transport: LearningTransportV2, catalog: Catalog, getCache: () => LearningCache | undefined,
+  legacy?: RecoveryStore, now = () => new Date().toISOString(),
+) {
+  const empty = envelopeFromEvents(catalog, []);
+  let base: CachedBase | null = null;
+  let pending: LearningEvent[] = [];
+  let conflicts: LearningConflict[] = [];
+  let ready = false;
+  let hydrated = false;
+  let locked = false;
+  let cache: LearningCache | undefined;
+  let warning = '';
+  let task: Promise<void> | null = null;
+  let importing = false;
+  let sending = new Set<string>();
+  let ambiguous = new Set<string>();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const listeners = new Set<() => void>();
+  let state: SyncState = {
+    snapshot: {...empty.state, events: []}, derived: empty.derived, status: 'loading',
+    error: '', hasPending: false, recoveryWarning: '', conflicts: [],
+  };
+
+  function publish(status = state.status, error = state.error) {
+    const fold = resumeEnvelope(catalog, base?.envelope ?? empty);
+    let key = base?.envelope.watermark;
+    for (const event of pending) {
+      // Serialize optimistic equal-time events after the last known server key.
+      const next: OrderKey = {at: event.at, createdAt: (key?.createdAt ?? '') + '~', id: event.id};
+      if (fold.append(event, next) === 'applied') key = next;
+    }
+    const envelope = fold.envelope();
+    state = {
+      snapshot: {...envelope.state, events: []}, derived: envelope.derived, watermark: envelope.watermark, status, error,
+      hasPending: pending.length > 0, recoveryWarning: warning, conflicts,
+    };
+    listeners.forEach(listener => listener());
+  }
+
+  function persist(add: LearningEvent[] = [], remove: string[] = [], conflict?: LearningConflict) {
+    if (!cache) return Promise.resolve(false);
+    const savedBase = base;
+    const removed = new Set(remove);
+    // Merge deltas atomically. A tab with an older snapshot must not erase another tab's queue.
+    return cache.update(current => ({
+      base: savedBase && savedBase.envelope.revision >= (current.base?.envelope.revision ?? -1)
+        ? savedBase : current.base,
+      pending: mergeEvents(current.pending.filter(event => !removed.has(event.id)), add),
+      conflicts: conflict && !current.conflicts.some(item => item.event.id === conflict.event.id)
+        ? [...current.conflicts, conflict] : current.conflicts,
+    })).then(() => true, () => {
+      warning = recoveryWarning;
+      if (!locked) publish();
+      return false;
+    });
+  }
+
+  async function hydrate() {
+    hydrated = true;
+    try {
+      cache = getCache();
+      if (!cache) warning = recoveryWarning;
+      const data = await cache?.read();
+      if (data) ({base, pending, conflicts} = data);
+    } catch {
+      cache = undefined;
+      warning = recoveryWarning;
+    }
+    try {
+      const old = legacy?.read();
+      if (old && (old.pending.length || old.conflicts?.length)) {
+        pending = mergeEvents(pending, old.pending);
+        const existing = new Set(conflicts.map(item => item.event.id));
+        const migrated = (old.conflicts ?? []).filter(item => !existing.has(item.event.id));
+        conflicts = [...conflicts, ...migrated];
+        const written = await persist(old.pending);
+        const results = await Promise.all(migrated.map(item => persist([], [], item)));
+        if (written && results.every(Boolean)) legacy?.write({...old, pending: [], conflicts: []});
+      }
+    } catch {
+      warning = 'Не удалось перенести локальную копию прежней версии.';
+    }
+    ambiguous = new Set(pending.map(event => event.id));
+    publish();
+  }
+
+  async function load() {
+    // Look up receipts before GET so even a concurrent insert cannot make us drop
+    // an event whose effect is absent from the envelope we receive.
+    const received = ambiguous.size ? await transport.receipts([...ambiguous]) : [];
+    if (locked) throw new AccountScopeError();
+    const loaded = await transport.load(base?.etag ?? null);
+    if (locked) throw new AccountScopeError();
+    if (loaded) base = loaded;
+    if (!base) throw new Error('Сервер не вернул состояние прогресса.');
+    const ids = new Set(received.map(event => event.id));
+    pending = pending.filter(event => !ids.has(event.id));
+    ambiguous.clear();
+    ready = true;
+    void persist([], [...ids]);
+    publish(pending.length ? 'saving' : 'saved', '');
+  }
+
+  async function save(batch: LearningEvent[]) {
+    const original = new Map(batch.map(event => [event.id, JSON.stringify(event)]));
+    sending = new Set(original.keys());
+    for (const id of sending) ambiguous.add(id);
+    let ack: Ack;
+    try {
+      ack = await transport.save(batch, base!.envelope.revision);
+      if (locked) throw new AccountScopeError();
+    } finally {
+      sending.clear();
+    }
+    const fold = resumeEnvelope(catalog, base!.envelope);
+    if (ack.rebase || ack.accepted.length !== batch.length ||
+      ack.revision !== base!.envelope.revision + ack.accepted.length ||
+      ack.accepted.some(({key, ...event}) =>
+        original.get(event.id) !== JSON.stringify(event) || fold.append(event, key) === 'needs-rebuild')) {
+      await load();
+      return;
+    }
+    base = {envelope: fold.envelope(), etag: null};
+    pending = pending.filter(event => !original.has(event.id));
+    for (const id of original.keys()) ambiguous.delete(id);
+    void persist([], [...original.keys()]);
+    publish('saving', '');
+  }
+
+  function handleError(error: unknown) {
+    const {status, code} = error as RequestError;
+    if (code === 'ACCOUNT_CHANGED' || status === 401) {
+      locked = true;
+      base = null;
+      pending = [];
+      conflicts = [];
+      publish('signin', 'Аккаунт изменился или вход завершён. Перезагрузи страницу, чтобы продолжить.');
+    } else {
+      publish('error', errorText(error));
+    }
+  }
+
+  function run(refresh = false) {
+    clearTimeout(timer);
+    if (locked || importing) return Promise.resolve();
+    if (task) return task;
+    task = (async () => {
+      try {
+        if (!hydrated) await hydrate();
+        if (!ready || refresh) {
+          ready = false;
+          await load();
+        }
+        let maximum = 100;
+        while (pending.length) {
+          publish('saving', '');
+          const batch = selectLearningBatch(pending, maximum);
+          try {
+            await save(batch);
+            maximum = 100;
+          } catch (error) {
+            if ((error as RequestError).status !== 400) throw error;
+            // The server validates the batch before inserting. Isolate a rejected
+            // entry so unrelated work can still be synced.
+            if (batch.length > 1) {
+              maximum = 1;
+              continue;
+            }
+            const event = batch[0];
+            await load();
+            if (!pending.some(item => item.id === event.id)) continue;
+            const conflict = {event, reason: errorText(error)};
+            conflicts = [...conflicts, conflict];
+            ambiguous.delete(event.id);
+            pending = pending.filter(item => item.id !== event.id);
+            void persist([], [event.id], conflict);
+            maximum = 100;
+          }
+        }
+        publish('saved', '');
+      } catch (error) {
+        handleError(error);
+      }
+    })().finally(() => {task = null});
+    return task;
+  }
+
+  function send(type: LearningEvent['type'], payload: LearningEvent['payload']) {
+    if (locked) throw new AccountScopeError();
+    const event = validateEvent({...newLearningEvent(type, payload), at: now()}, catalog, state.snapshot);
+    const key = coalesceLearningEvent(event);
+    const dropped = key ? pending.filter(old => !sending.has(old.id) && !ambiguous.has(old.id)
+      && coalesceLearningEvent(old) === key).map(old => old.id) : [];
+    pending = [...pending.filter(old => !dropped.includes(old.id)), event];
+    void persist([event], dropped);
+    publish('saving', '');
+    if (key) {
+      clearTimeout(timer);
+      timer = setTimeout(() => void run(), 450);
+    } else {
+      void run();
+    }
+    return event;
+  }
+
+  return {
+    getState: () => state,
+    subscribe: (listener: () => void) => {
+      listeners.add(listener);
+      return () => {listeners.delete(listener)};
+    },
+    initialize: () => run(),
+    retry: () => run(),
+    refresh: () => run(true),
+    send,
+    async receipts(ids: string[]) {
+      if (locked) throw new AccountScopeError();
+      const local = pending.filter(event => ids.includes(event.id));
+      try {
+        const remote = await transport.receipts(ids);
+        if (locked) throw new AccountScopeError();
+        return mergeEvents(remote, mergeEvents(pending.filter(event => ids.includes(event.id)), local));
+      } catch (error) {
+        const {status, code} = error as RequestError;
+        if (status === 401 || code === 'ACCOUNT_CHANGED') handleError(error);
+        else if (ids.every(id => local.some(event => event.id === id))) return local;
+        throw error;
+      }
+    },
+    async exportProgress() {
+      if (locked) throw new AccountScopeError();
+      const local = pending;
+      const events: LearningEvent[] = [];
+      let partial = false;
+      try {
+        let next: OrderKey | null = null;
+        do {
+          const page = await transport.exportPage(next);
+          events.push(...page.events);
+          next = page.next;
+        } while (next);
+      } catch (error) {
+        const {status, code} = error as RequestError;
+        if (status === 401 || code === 'ACCOUNT_CHANGED') {
+          handleError(error);
+          throw error;
+        }
+        partial = true;
+      }
+      if (locked) throw new AccountScopeError();
+      return {events: mergeEvents(events, mergeEvents(pending, local)), conflicts, partial};
+    },
+    async restore(raw: unknown[]) {
+      if (raw.length > 100_000) throw new Error('В файле больше 100 000 записей');
+      if (importing) throw new Error('Восстановление уже идёт.');
+      const events = (raw as LearningEvent[]).slice().sort((a, b) =>
+        (typeof a?.at === 'string' ? Date.parse(a.at) || 0 : 0) -
+        (typeof b?.at === 'string' ? Date.parse(b.at) || 0 : 0));
+      await run();
+      if (importing || state.status !== 'saved') throw new Error(state.error || 'Восстановление уже идёт.');
+      importing = true;
+      publish('saving', '');
+      try {
+        for (let i = 0; i < events.length;) {
+          const batch = selectLearningBatch(events.slice(i, i + 5000), 5000);
+          await transport.importBatch(batch);
+          i += batch.length;
+        }
+      } catch (error) {
+        handleError(error);
+        throw error;
+      } finally {
+        importing = false;
+        if (!locked) await run(true);
+      }
+      if (state.status !== 'saved') throw new Error(state.error);
+    },
+  };
+}

@@ -72,6 +72,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    id=resumeSessionDestination(id,saved,accountScope);
   }
   const query=new URLSearchParams({page});if(id)query.set('id',id);
+  if(new URLSearchParams(window.location.search).get('sync')==='v1')query.set('sync','v1');
   history.pushState({from:loc},'','?'+query);window.dispatchEvent(new Event('romana:navigate'));window.scrollTo({top:0,behavior:'instant'});
  };
  const focus=['session','lesson','review','words','endings','clinic','life','examB2','deep-practice','diagnostic','exam-lab'].includes(loc.page);

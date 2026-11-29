@@ -19,6 +19,10 @@ export async function GET(request: Request) {
   try {
     const accountScope = await learningAccountScope(user.userId);
     if (new URL(request.url).searchParams.get('v') === '2') {
+      const expected = request.headers.get('X-Learning-Account-Scope');
+      if (expected !== null && expected !== accountScope) {
+        return NextResponse.json({code: 'ACCOUNT_CHANGED', error: 'Аккаунт изменился.'}, {status: 409, headers: noCache});
+      }
       const {revision, envelope} = await getStateV2(createD1LearningStore(), user.userId, catalog);
       const etag = learningStateETag(revision, courseVersion, accountScope);
       const headers = {...noCache, ETag: etag};

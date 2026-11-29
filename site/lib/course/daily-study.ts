@@ -2,6 +2,7 @@ import type {DeepChapter,StudyEvidence} from './deep-types.ts';
 import type {LearningEvent, Snapshot} from './types.ts';
 import {DEEP_VERSION,nextStudyReview,objectiveProgress,studyReviewMode} from './deep-engine.ts';
 import {chapterPracticeProgress} from './practice-progress.ts';
+import type {LearningEnvelope} from './learning-state.ts';
 
 export const DAILY_TARGETS=[5,10,15] as const;
 export const DAILY_STUDY_TIME_ZONE='Europe/Bucharest';
@@ -94,7 +95,7 @@ export function dailyRetentionStart(latestDay: string): string | undefined {
   return shiftCalendarDay(latestDay, -7);
 }
 
-export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date()):DailyActivity{
+export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),projection?:Pick<LearningEnvelope,'derived'|'watermark'>):DailyActivity{
  const today=bucharestDay(now);
  if(!today)throw new RangeError('Некорректная дата занятия');
  const todayTime=Date.parse(today);
@@ -116,11 +117,18 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date()):Dai
 
  // Raw history preserves work even when a later card edit resets its SRS
  // projection. Unioning projections also supports older in-memory snapshots.
- for (const event of snapshot.events ?? []) addKey(event.at, dailyEventKey(event));
- for (const event of snapshot.study ?? []) addKey(event.at, studyActivityKey(event));
- for(const [id,attempts] of Object.entries(snapshot.attempts??{}))for(const attempt of attempts)add(attempt.at,'legacy',id);
- for (const [id, attempts] of Object.entries(snapshot.wordAttempts ?? {})) {
-  for (const attempt of attempts) addKey(attempt.at, wordActivityKey(attempt.wordId || id, attempt.mode));
+ if(projection){
+  for(const [day,bucket] of Object.entries(projection.derived.daily)){
+   if(Date.parse(day)>todayTime)continue;
+   days.set(day,{deep:new Set(bucket.deep),legacy:new Set(bucket.legacy),words:new Set(bucket.words),endings:new Set(bucket.endings)});
+  }
+ }else{
+  for (const event of snapshot.events ?? []) addKey(event.at, dailyEventKey(event));
+  for (const event of snapshot.study ?? []) addKey(event.at, studyActivityKey(event));
+  for(const [id,attempts] of Object.entries(snapshot.attempts??{}))for(const attempt of attempts)add(attempt.at,'legacy',id);
+  for (const [id, attempts] of Object.entries(snapshot.wordAttempts ?? {})) {
+   for (const attempt of attempts) addKey(attempt.at, wordActivityKey(attempt.wordId || id, attempt.mode));
+  }
  }
 
  const activityFor=(date:string):ActivityDay=>{
@@ -135,6 +143,9 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date()):Dai
  let day=todayActivity.total?today:shiftCalendarDay(today,-1);
  let streak=0;
  while(day&&activityFor(day).total){streak++;day=shiftCalendarDay(day,-1)}
+ const latest=projection?.watermark&&bucharestDay(projection.watermark.at);
+ const boundary=latest&&dailyRetentionStart(latest);
+ if(boundary&&day===shiftCalendarDay(boundary,-1))streak+=projection.derived.streakBefore;
  return {today:todayActivity,week,streak,activeDaysThisWeek:week.filter(item=>item.total>0).length};
 }
 

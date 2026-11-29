@@ -11,6 +11,7 @@ import type {Grade, LearningEvent, Snapshot} from '../../lib/course/types';
 import {scheduleWordPractice} from '../../lib/course/word-memory';
 import type {Navigate} from './CourseApp';
 import type {Learning} from './useLearning';
+import {useRoundReceipts} from './useRoundReceipts';
 import '../ending-trainer.css';
 
 type Group = EndingGroup | 'all';
@@ -28,11 +29,9 @@ function outcome(cardId: string, grade: Grade, assisted: boolean, at: string): C
 }
 
 // Rebuild the queue from the actual account history. The tab stores only card and event IDs.
-function restore(key: string | null, history: LearningEvent[]) {
-  if (!key || typeof window === 'undefined') return null;
+function restore(raw: string | null, history: LearningEvent[]) {
+  if (!raw || raw.length > 12000) return null;
   try {
-    const raw = sessionStorage.getItem(key);
-    if (!raw || raw.length > 12000) return null;
     const saved: Checkpoint = JSON.parse(raw);
     if (!saved || !groups.includes(saved.group) || !['all', 'due'].includes(saved.scope) || !Number.isFinite(saved.started)
       || Date.now() - saved.started > 7 * day || saved.started > Date.now() + 60000
@@ -58,13 +57,21 @@ function restore(key: string | null, history: LearningEvent[]) {
 export default function EndingTrainer(props: Props) {
   if (props.learning.status === 'loading') return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p role="status">Загружаем карточки…</p></section>;
   if (props.learning.accountScope && props.learning.status === 'signin') return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p>Войди в свой аккаунт, чтобы вернуться к сохранённым карточкам.</p></section>;
-  return <TrainerWorkspace key={`${props.learning.accountScope ?? 'guest'}:${props.initialGroup ?? 'all'}`} {...props}/>;
+  return <TrainerRecovery key={`${props.learning.accountScope ?? 'guest'}:${props.initialGroup ?? 'all'}`} {...props}/>;
 }
 
-function TrainerWorkspace({learning, navigate, initialGroup}: Props) {
+function TrainerRecovery(props: Props) {
+  const {learning, initialGroup} = props;
+  const key = learning.accountScope ? `romana:endings:v1:${learning.accountScope}:${initialGroup ?? 'all'}` : null;
+  const {result, retry} = useRoundReceipts(key, 'events', 12_000, endingRoundSize * 2, learning.receipts);
+  if (result instanceof Error) return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p role="alert">{result.message}</p><button onClick={retry}>Повторить загрузку</button></section>;
+  if (!result) return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p role="status">Загружаем сохранённый подход…</p></section>;
+  return <TrainerWorkspace {...props} checkpointKey={key} history={result}/>;
+}
+
+function TrainerWorkspace({learning, navigate, initialGroup, checkpointKey: key, history}: Props & {checkpointKey: string | null; history: {raw: string | null; events: LearningEvent[]}}) {
   const guest = !learning.accountScope;
-  const key = guest ? null : `romana:endings:v1:${learning.accountScope}:${initialGroup ?? 'all'}`;
-  const [restored] = useState(() => restore(key, learning.snapshot.events));
+  const [restored] = useState(() => restore(history.raw, history.events));
   const [group, setGroup] = useState<Group>(restored?.saved.group ?? initialGroup ?? 'all');
   const [scope, setScope] = useState<Scope>(restored?.saved.scope ?? 'all');
   const [round, setRound] = useState<CardsRound | null>(restored?.round ?? null);

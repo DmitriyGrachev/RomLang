@@ -2,13 +2,15 @@ import {NextResponse} from 'next/server';
 import {getChatGPTUser} from '../../../chatgpt-auth';
 import {exportPage, EXPORT_PAGE_LIMIT} from '../../../../lib/course/learning-io';
 import type {OrderKey} from '../../../../lib/course/learning-state';
-import {createD1Store, noCache, signInRequired} from '../io-route';
+import {createD1Store, learningReadAccountMismatch, noCache, signInRequired} from '../io-route';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
   const user = await getChatGPTUser();
   if (!user) return signInRequired();
+  const mismatch = await learningReadAccountMismatch(request, user.userId);
+  if (mismatch) return mismatch;
   const params = new URL(request.url).searchParams;
   const cursor = params.get('after');
   const limit = Number(params.get('limit') ?? EXPORT_PAGE_LIMIT);

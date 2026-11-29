@@ -2,6 +2,7 @@ import type {LearningEvent, Snapshot} from './types.ts';
 
 type Attempts=Record<string,{at:string}[]>;
 type ModuleLike={id:string;checkpoint_id:string;lessons:{id:string}[]};
+type MissionHistory=Snapshot['events']|Record<string,true>;
 
 export function dailyAttemptCount(attempts:Attempts,now=new Date()){
  const day=(date:Date)=>`${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
@@ -12,8 +13,8 @@ export function dailyAttemptCount(attempts:Attempts,now=new Date()){
  })).length;
 }
 
-export function nextOpenModuleIndex(modules:ModuleLike[],completed:Snapshot['completed'],missionIds:Record<string,string>,finishedMissions:Snapshot['missions'],fastPassed:(id:string)=>boolean=()=>false,events:Snapshot['events']=[]){
- const index=modules.findIndex(module=>module.lessons.some(lesson=>!completed[lesson.id])||(!completed[module.checkpoint_id]&&!fastPassed(module.checkpoint_id))||!!missionIds[module.id]&&!missionCompleted(missionIds[module.id],finishedMissions,events));
+export function nextOpenModuleIndex(modules:ModuleLike[],completed:Snapshot['completed'],missionIds:Record<string,string>,finishedMissions:Snapshot['missions'],fastPassed:(id:string)=>boolean=()=>false,history:MissionHistory=[]){
+ const index=modules.findIndex(module=>module.lessons.some(lesson=>!completed[lesson.id])||(!completed[module.checkpoint_id]&&!fastPassed(module.checkpoint_id))||!!missionIds[module.id]&&!missionCompleted(missionIds[module.id],finishedMissions,history));
  return index<0?Math.max(0,modules.length-1):index;
 }
 
@@ -24,8 +25,9 @@ export function independentMissionId(event: LearningEvent): string | undefined {
   }
 }
 
-export function missionCompleted(id:string,missions:Snapshot['missions'],events:Snapshot['events']=[]){
- return Object.entries(missions).some(([key,value])=>key.startsWith(`${id}.`)&&value.mode!=='guided')||events.some(event=>independentMissionId(event)===id);
+export function missionCompleted(id:string,missions:Snapshot['missions'],history:MissionHistory=[]){
+ return Object.entries(missions).some(([key,value])=>key.startsWith(`${id}.`)&&value.mode!=='guided')
+  ||(Array.isArray(history)?history.some(event=>independentMissionId(event)===id):history[id]===true);
 }
 
 export function exerciseReport(event: LearningEvent) {
