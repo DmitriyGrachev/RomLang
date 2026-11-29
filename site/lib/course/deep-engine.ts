@@ -317,27 +317,29 @@ function selectReviewExercise(
  return exercise && {exercise, canEarnCredit: creditable.length > 0};
 }
 
-export function objectivePracticeChecks(
- chapter: DeepChapter, objectiveId: string, mode: 'control' | 'retention', history: StudyEvidence[], now = Date.now(),
-) {
- const prior = history.filter(e => e.chapterId === chapter.id && Date.parse(e.at) <= now);
- const relevant = orderedAttempts(prior, chapter.id);
- const attempts = relevant.filter(e => e.objectiveId === objectiveId);
- const seen = new Set(relevant.map(e => e.familyId));
- const exercises = chapter.exercises.filter(item => item.objectiveId === objectiveId);
- const selection = selectReviewExercise(exercises, mode, prior, attempts, seen, goalEvidence(attempts), now);
- if (!selection) return [];
- const {exercise} = selection;
- return mode === 'retention' ? [exercise] : [exercise, ...exercises.filter(item => item.mode === mode && item !== exercise)];
-}
-
-export function retentionSeries(chapter: DeepChapter, history: StudyEvidence[], now = Date.now()) {
- const relevant = orderedAttempts(history, chapter.id);
- const seen = new Set(relevant.map(e => e.familyId));
- const byGoal = attemptsByGoal(relevant);
- return chapter.objectives.flatMap(({id}) => {
-  const exercises = chapter.exercises.filter(item => item.objectiveId === id);
-  const {delayed, warmup} = retentionChecks(exercises, history, byGoal.get(id) ?? [], seen, now);
-  return warmup && delayed ? [warmup, delayed] : delayed ? [delayed] : [];
- });
+export function retentionSeries(chapter:DeepChapter,history:StudyEvidence[],now=Date.now()){
+ const relevant=orderedAttempts(history,chapter.id);
+ const seen=new Set(relevant.map(e=>e.familyId));
+ const result:DeepExercise[]=[];
+ for(const objective of chapter.objectives){
+  const candidates=chapter.exercises.filter(e=>e.objectiveId===objective.id&&e.mode==='retention');
+  const ordinary=candidates.filter(e=>!e.recovery);
+  const latest=relevant.filter(e=>e.objectiveId===objective.id&&e.mode==='retention'&&(e.novel||e.reassessment)).at(-1);
+  const needsParallel=latest&&(latest.status!=='correct'||latest.assisted);
+  const fresh=candidates.filter(e=>!seen.has(e.familyId));
+  if(fresh.length)result.push((needsParallel&&fresh.find(e=>e.recovery))||fresh[0]);
+  else {
+   // Once this objective's whole pool has been seen, rotate across distinct
+   // families. Reading feedback or reopening the task restarts its cooldown.
+   const rest=chapter.exercises.filter(e=>e.objectiveId===objective.id&&['retention','control'].includes(e.mode));
+   const ordered=rest.filter(e=>seen.has(e.familyId)).map(e=>({item:e,available:familiarCheckAt(e,history)!}))
+    .sort((a,b)=>a.available-b.available);
+   const delayed=ordered.find(e=>e.item.mode==='retention');
+   const control=ordered.find(e=>e.item.mode==='control');
+   if(control&&delayed&&control.available<=now&&delayed.available<=now)result.push(control.item);
+   if(delayed)result.push(delayed.item);
+   else if(ordinary.length)result.push(ordinary[0]);
+  }
+ }
+ return result;
 }

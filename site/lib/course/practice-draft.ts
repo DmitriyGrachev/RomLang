@@ -1,12 +1,11 @@
 import type {DeepChapter,DeepExercise,StudyEvidence} from './deep-types.ts';
-import {DEEP_VERSION,objectivePracticeChecks,retentionSeries} from './deep-engine.ts';
+import {DEEP_VERSION,retentionSeries} from './deep-engine.ts';
 
 type Mode=DeepExercise['mode'];
 export type PracticeDraft={version:string;mode:Mode;ids:string[];index:number;answer:string;help:boolean;wordHelp:boolean;receipt:string;retrying?:boolean;choiceRun?:number};
 const guestDrafts=new Map<string,string>();
 
 export function practiceItems(chapter:DeepChapter,mode:Mode,history:StudyEvidence[],objectiveId?:string){
- if(objectiveId&&mode!=='practice')return objectivePracticeChecks(chapter,objectiveId,mode,history);
  const items=mode==='retention'?retentionSeries(chapter,history):chapter.exercises.filter(e=>e.mode===mode);
  return objectiveId?items.filter(e=>e.objectiveId===objectiveId):items;
 }
