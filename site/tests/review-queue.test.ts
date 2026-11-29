@@ -93,6 +93,20 @@ test('maintenance checks the retention exercise that objective practice will act
   assert.deepEqual(due(103), []);
 });
 
+test('a hint from an older chapter version still blocks credit for a fresh exercise', t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(0))});
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, help, due} = seedA0();
+  controls.forEach(item => attempt(item, -1));
+  help(delayed, 0, '2.0.0');
+
+  assert.equal(practiceItems(chapter, 'retention', snapshot.study, goal)[0].id, delayed.id);
+  assert.deepEqual(due(0), []);
+  attempt(delayed, 0);
+  assert.equal(snapshot.study.at(-1)?.assisted, true);
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].retained, false);
+  assert.equal(due(0)[0].exerciseId, recovery.id);
+});
+
 test('word and ending adapters reuse projected due instants for validated card histories', () => {
   const {snapshot, record} = seed();
   for (const days of [-28, -27, -24, -17, -3, 27]) {

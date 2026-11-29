@@ -17,6 +17,11 @@ export function gradeDeepAnswer(answer:string,item:Pick<DeepExercise,'answers'|'
  return {status:value&&missing?'spelling':'incorrect',canonical:missing??item.answers[0]??''};
 }
 function readText(value:unknown,max:number,required=false){if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw new Error('Проверьте текст ответа');return value}
+
+function hasStudyHelp(chapterHistory: StudyEvidence[], targetId: string) {
+ return chapterHistory.some(e => e.action === 'help' && e.targetId === targetId);
+}
+
 export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,DeepChapter>,history:StudyEvidence[],at:string):Record<string,unknown>{
  const chapterId=readText(p.chapterId,100,true);const chapter=chapters.get(chapterId);if(!chapter)throw new Error('Неизвестная глава');
  const chapterVersion=p.chapterVersion===undefined?DEEP_VERSION:readText(p.chapterVersion,24,true);
@@ -25,7 +30,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
  const scenario=p.scenario===undefined?'main':p.scenario;
  if(scenario!=='main'&&scenario!=='transfer')throw new Error('Неизвестная ситуация');
  const base={chapterId,chapterVersion,action:p.action,assisted:p.assisted===true,skill:'grammar'};
- const helped=(targetId:string)=>p.assisted===true||prior.some(e=>e.action==='help'&&e.targetId===targetId);
+ const helped=(targetId:string)=>p.assisted===true||hasStudyHelp(prior,targetId);
  if(p.action==='view')return {...base,...(p.viewIntent==='reference'||p.viewIntent==='study'?{viewIntent:p.viewIntent}:{})};
  // Reading is an explicit learner acknowledgement. It is never an assessment.
  if(p.action==='read')return {...base,assisted:false,viewIntent:'study'};
@@ -295,7 +300,7 @@ function selectReviewExercise(
   if (item.kind === 'explain' || (item.mode === 'retention' && !(now >= (progress.readyAt ?? Infinity)))) return false;
   const familiarAt = familiarCheckAt(item, history);
   if (familiarAt !== undefined) return now >= familiarAt;
-  return !history.some(e => e.chapterVersion === DEEP_VERSION && e.action === 'help' && e.targetId === item.id);
+  return !hasStudyHelp(history, item.id);
  };
  if (mode === 'retention') {
   const {delayed} = retentionChecks(exercises, history, attempts, seen, now);
