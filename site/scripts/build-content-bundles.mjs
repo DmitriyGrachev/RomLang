@@ -242,6 +242,26 @@ export function buildContentBundles(out) {
       ...exerciseOwner,
       ...deepChapters.flatMap(chapter => chapter.exercises.map(({id}) => [id, chapter.id])),
     ]),
+    fragmentOwners: {
+      exercises: Object.fromEntries([
+        ...exerciseOwner.entries().map(([id, owner]) => [
+          id, [academyMap.has(owner) ? 'academy' : 'lesson', owner],
+        ]),
+        ...lifeUnits.flatMap(unit => unit.exercises.map(({id}) => [id, ['life', unit.id]])),
+        ...[...examB2.grammar, ...examB2.reading.flatMap(reading => reading.questions)]
+          .map(({id}) => [id, ['exam', 'legacy-b2']]),
+      ]),
+      words: Object.fromEntries(dictionary.map(word => [word.id, word.moduleId.split('.')[0]])),
+      endings: Object.fromEntries(endingCards.map(card => [card.id, card.group])),
+      missions: Object.fromEntries(missions.map(mission => [
+        mission.id, modules.find(module => module.id === mission.moduleId).checkpoint_id,
+      ])),
+      writing: Object.fromEntries([
+        ...academyWritingTasks.map(task => [task.id, ['academy', task.unitId]]),
+        ...examB2.writing.map(task => [task.id, ['exam', 'legacy-b2']]),
+      ]),
+    },
+    examProfile: catalog.examProfile,
     lessonExercises: Object.fromEntries(catalog.lessonExercises),
     productionCriteria: Object.fromEntries(catalog.productionCriteria),
     checkpointIds: [...catalog.checkpointIds],

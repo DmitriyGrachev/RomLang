@@ -1,0 +1,155 @@
+import type { AcademyUnit } from './academy-types.ts';
+import type { academySources, academyWritingTasks } from './academy.ts';
+import type { CoverageLink } from './coverage-material.ts';
+import type { DeepChapter, StudyLevel } from './deep-types.ts';
+import type { EndingCard, EndingGroup } from './ending-cards.ts';
+import type { ExamPaper, ExamProfile } from './exam-types.ts';
+import type { RomanianGlossaryEntry } from './romanian-glossary.ts';
+import type { LessonTeaching, MissionTeaching } from './support.ts';
+import type { TextbookIndexEntry } from './textbook.ts';
+import type { TheoryVisual } from './theory-visual-types.ts';
+import type {
+  ExamB2, Lesson, Level, LifeUnit, Mission, Module, PracticeTopic, TheorySupplement,
+  WordEntry, WordRecallItem,
+} from './types.ts';
+
+type Summary<L = Level> = { id: string; title: string; level: L };
+type DeepSummary = Summary<StudyLevel>;
+type ChapterBundle = {
+  chapter: DeepChapter;
+  visuals: TheoryVisual[];
+  coverage: Record<string, CoverageLink>;
+};
+type LessonBundle = { lesson: Lesson; moduleId: string } & (
+  | { checkpoint: true; missions: { mission: Mission; teaching: MissionTeaching }[] }
+  | { checkpoint?: never; teaching: LessonTeaching; theory?: TheorySupplement; practice?: PracticeTopic }
+);
+type AcademyBundle = {
+  unit: AcademyUnit;
+  workshops: (typeof academyWritingTasks)[number][];
+  sources: typeof academySources;
+};
+type ExamBundle = { editions: ExamPaper[]; profiles: Record<string, ExamProfile>; legacy?: never };
+type LegacyExamBundle = { legacy: ExamB2 };
+type DictionaryBundle = { words: WordEntry[]; recall: WordRecallItem[] };
+type SearchBundles = {
+  language: typeof import('../../content/course-language-index.json');
+  glossary: readonly RomanianGlossaryEntry[];
+  textbook: {
+    sources: Record<string, { title: string; url: string; use: string }>;
+    chapters: (DeepSummary & Pick<DeepChapter, 'strand' | 'summary'> & Pick<TextbookIndexEntry, 'fields'>)[];
+  };
+  situations: {
+    life: (Summary & Pick<LifeUnit, 'domain' | 'goal'> & { chapterIds: string[]; normalized: string })[];
+    academy: (Summary & Pick<AcademyUnit, 'goals'>)[];
+  };
+};
+
+type Bundle = {
+  deep: ChapterBundle;
+  lesson: LessonBundle;
+  academy: AcademyBundle;
+  life: LifeUnit;
+  exam: ExamBundle | LegacyExamBundle;
+  dict: DictionaryBundle;
+  endings: EndingCard[];
+  search: SearchBundles[keyof SearchBundles];
+};
+type Owner<G extends keyof Bundle> = [group: G, id: string];
+type IdMap<T> = Record<string, T>;
+
+export type ContentIndex = {
+  contentHash: string;
+  courseVersion: string;
+  studyLevels: StudyLevel[];
+  deep: (DeepSummary & { order: number; prerequisites: string[]; objectiveIds: string[] })[];
+  modules: (Summary<Module['level']> & { goal: string; order: number })[];
+  lessons: (Summary<Module['level']> & {
+    goal: string; moduleId: string; order: number; prerequisites?: string[]; moduleOrder: number;
+  })[];
+  academy: Summary[];
+  life: Summary[];
+  exams: { id: string; title: string }[];
+  exerciseOwner: IdMap<string>;
+  fragmentOwners: {
+    exercises: IdMap<Owner<'lesson' | 'academy' | 'life' | 'exam'>>;
+    words: IdMap<Level>;
+    endings: IdMap<EndingGroup>;
+    missions: IdMap<string>;
+    writing: IdMap<Owner<'academy' | 'exam'>>;
+  };
+  examProfile: ExamProfile;
+  lessonExercises: IdMap<string[]>;
+  productionCriteria: IdMap<number>;
+  checkpointIds: string[];
+  wordIds: string[];
+};
+
+export class ContentLoadError extends Error {
+  readonly kind: 'missing' | 'network';
+  readonly path: string;
+
+  constructor(kind: ContentLoadError['kind'], path: string, cause?: unknown) {
+    super(`Content ${kind}: ${path}`, { cause });
+    this.name = 'ContentLoadError';
+    this.kind = kind;
+    this.path = path;
+  }
+}
+
+type ContentFetch = (path: string, init?: RequestInit) => Promise<Response>;
+
+export function createContentClient(fetchContent: ContentFetch = (path, init) => fetch(path, init)) {
+  const cache = new Map<string, Promise<unknown>>();
+
+  function read<T>(path: string, init?: RequestInit): Promise<T> {
+    const cached = cache.get(path);
+    if (cached) return cached as Promise<T>;
+
+    const pending = (async () => {
+      const response = await fetchContent(path, init);
+      if (response.status === 404) throw new ContentLoadError('missing', path);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json() as T;
+    })().catch(error => {
+      cache.delete(path);
+      if (error instanceof ContentLoadError) throw error;
+      throw new ContentLoadError('network', path, error);
+    });
+    cache.set(path, pending);
+    return pending;
+  }
+
+  const loadIndex = () => read<ContentIndex>('/content/index.json', { cache: 'no-cache' });
+
+  async function load<K extends keyof Bundle>(group: K, id: string): Promise<Bundle[K]> {
+    if (!/^[\p{L}\d._-]+$/u.test(id) || id === '.' || id === '..') {
+      throw new ContentLoadError('missing', `${group}/${id}`);
+    }
+    const { contentHash } = await loadIndex();
+    return read<Bundle[K]>(`/content/${contentHash}/${group}/${encodeURIComponent(id)}.json`);
+  }
+
+  function loadExam(id: 'legacy-b2'): Promise<LegacyExamBundle>;
+  function loadExam(id: string): Promise<Bundle['exam']>;
+  function loadExam(id: string) {
+    return load('exam', id);
+  }
+
+  return {
+    loadIndex,
+    loadChapter: (id: string) => load('deep', id),
+    loadLesson: (id: string) => load('lesson', id),
+    loadAcademy: (id: string) => load('academy', id),
+    loadLife: (id: string) => load('life', id),
+    loadExam,
+    loadDictionary: (level: Level) => load('dict', level),
+    loadEndings: (group: EndingGroup) => load('endings', group),
+    loadSearch: <K extends keyof SearchBundles>(shard: K) => load('search', shard) as Promise<SearchBundles[K]>,
+  };
+}
+
+export const {
+  loadIndex, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
+  loadDictionary, loadEndings, loadSearch,
+} = createContentClient();
