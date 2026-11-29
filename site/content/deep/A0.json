@@ -546,6 +546,7 @@
         "familyId": "G.A0.01.repair-1",
         "mode": "practice",
         "kind": "edit",
+        "caseSensitive": true,
         "prompt": "В записи «Anaeste aici.» — «Ана здесь» — два слова случайно слились. Разделите имя Ana и глагол este пробелом. Запишите всю правильную строку.",
         "answers": [
           "Ana este aici."
@@ -609,6 +610,7 @@
         "familyId": "G.A0.01.restructure-1",
         "mode": "control",
         "kind": "transform",
+        "caseSensitive": true,
         "prompt": "Разделите слитую строку «Mariaesteaici» на три слова. Смысл: «Мария здесь». Менять буквы не нужно.",
         "answers": [
           "Maria este aici"
@@ -1518,6 +1520,7 @@
         "familyId": "G.A0.02.restructure-2",
         "mode": "control",
         "kind": "transform",
+        "caseSensitive": true,
         "prompt": "Перепишите нормативно «Multumesc, Stefan!», используя имя Ștefan.",
         "answers": [
           "Mulțumesc, Ștefan!"
@@ -1621,6 +1624,7 @@
         "familyId": "G.A0.02.retention.lectura-aplicata",
         "mode": "retention",
         "kind": "transform",
+        "caseSensitive": true,
         "prompt": "На карте рядом с надписью România пропущена первая буква слова «страна»: «_ara». Впишите только заглавную букву.",
         "answers": [
           "Ț"
@@ -2422,6 +2426,7 @@
         "familyId": "G.A0.03.restructure-3",
         "mode": "control",
         "kind": "transform",
+        "caseSensitive": true,
         "prompt": "Название страны должно содержать звук /ɨ/. Исправьте одну гласную в записи «Romănia» и запишите всё название.",
         "answers": [
           "România"
@@ -5727,6 +5732,7 @@
         "familyId": "G.A0.07.repair-3",
         "mode": "practice",
         "kind": "edit",
+        "caseSensitive": true,
         "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: CA-să (обычное письмо)",
         "answers": [
           "casă"
@@ -5740,6 +5746,7 @@
         "familyId": "G.A0.07.repair-3",
         "mode": "practice",
         "kind": "edit",
+        "caseSensitive": true,
         "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: caFEA (обычное письмо)",
         "answers": [
           "cafea"
@@ -5753,6 +5760,7 @@
         "familyId": "G.A0.07.repair-3",
         "mode": "practice",
         "kind": "edit",
+        "caseSensitive": true,
         "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: Bucu-rești (обычное письмо)",
         "answers": [
           "București"
@@ -5766,6 +5774,7 @@
         "familyId": "G.A0.07.repair-3",
         "mode": "practice",
         "kind": "edit",
+        "caseSensitive": true,
         "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: Mul-țu-MESC! (обычное письмо)",
         "answers": [
           "Mulțumesc!"
@@ -5817,6 +5826,7 @@
         "familyId": "G.A0.07.apply-3",
         "mode": "practice",
         "kind": "transform",
+        "caseSensitive": true,
         "prompt": "Перепишите обычным письмом «mul-țu-MESC».",
         "answers": [
           "mulțumesc"
@@ -5849,6 +5859,7 @@
         "familyId": "G.A0.07.read-evidence-1",
         "mode": "control",
         "kind": "transform",
+        "caseSensitive": true,
         "prompt": "У двух слов пометы «CA-să, ca-FEA». Выпишите слово обычным письмом с ударением на последнем слоге.",
         "answers": [
           "cafea"
@@ -5960,6 +5971,7 @@
         "familyId": "G.A0.07.retention.lectura-aplicata",
         "mode": "retention",
         "kind": "transform",
+        "caseSensitive": true,
         "prompt": "На карточке «ca-FEA» ударение показано прописными. Перепишите только ударный слог строчными буквами.",
         "answers": [
           "fea"
