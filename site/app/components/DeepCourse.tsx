@@ -1,6 +1,7 @@
 'use client';
 import CoverageAtlas from './CoverageAtlas';
 import {answerSentence, punctuationFeedback} from '../../lib/course/exercise-feedback';
+import {normalizeRomanianDiacritics} from '../../lib/course/engine';
 import {orderedOptions} from '../../lib/course/exercise-order';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen,Check,Headphones,Mic,PenLine,RotateCcw,Search,Target} from 'lucide-react';
@@ -242,7 +243,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    {error&&<p role="alert" className="error-text">{error}</p>}
    {result&&<div className={'deep-feedback '+result.status} role="status">
     <h3>{result.status==='correct'?'Верно':result.status==='spelling'?'Проверь диакритику':result.status==='pending'?'Объяснение сохранено':'Разберём ответ'}</h3>
-    {result.canonical&&<p className="romanian"><RomanianText text={answerSentence(item,result.canonical)} chapterId={chapter.id} navigate={navigate}/></p>}
+    {result.canonical&&<p className="romanian"><RomanianText text={normalizeRomanianDiacritics(answerSentence(item,result.canonical))} chapterId={chapter.id} navigate={navigate}/></p>}
     {markNote&&<p>{markNote}</p>}
     <p><RomanianText text={item.explanation} chapterId={chapter.id} navigate={navigate}/></p>
     {result.status==='pending'&&<p className="fine-print">Свободное объяснение требует проверки по смыслу. Оно не получает автоматическую оценку правильности.</p>}
