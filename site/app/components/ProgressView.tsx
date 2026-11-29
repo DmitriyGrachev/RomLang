@@ -17,11 +17,11 @@ export default function ProgressView({learning,navigate}:{learning:Learning;navi
  const download=async()=>{
   setExporting(true);setNotice('');
   try{
-   const {events,conflicts,partial}=await learning.exportProgress();
-   const data={format:'romana-progress',version:1,courseVersion,exportedAt:new Date().toISOString(),events,conflicts,...(partial?{partial:true}:{})};
+   const {events,conflicts,partial,partialReason}=await learning.exportProgress();
+   const data={format:'romana-progress',version:1,courseVersion,exportedAt:new Date().toISOString(),events,conflicts,...(partial?{partial:true,partialReason}:{})};
    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
    const a=document.createElement('a');a.href=url;a.download='romana-progress-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
-   if(partial)setNotice('Выгружены доступные записи. Для полной копии повтори экспорт, когда появится связь.');
+   if(partial)setNotice(partialReason);
   }catch(error){setNotice((error as Error).message)}finally{setExporting(false)}
  };
  const restore=async(file:File)=>{try{if(file.size>32_000_000)throw new Error('Файл больше 32 МБ');const d=JSON.parse(await file.text());if(d.format!=='romana-progress'||d.version!==1||!Array.isArray(d.events))throw new Error('Это не файл прогресса Română');await learning.restore(d.events);setNotice('Записи объединены с текущим прогрессом. Повторы не начислили XP второй раз.')}catch(e){setNotice((e as Error).message)}};

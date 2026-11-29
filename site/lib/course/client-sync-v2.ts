@@ -326,28 +326,40 @@ export function createLearningSyncV2(
       await mergeQueue();
       publish();
       const local = pending;
-      const events: LearningEvent[] = [];
-      let partial = false;
+      let events: LearningEvent[] = [];
+      let partialReason = '';
       try {
-        let next: OrderKey | null = null;
-        do {
-          const page = await transport.exportPage(next);
-          events.push(...page.events);
-          next = page.next;
-        } while (next);
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const before = await transport.load(null);
+          if (!before) throw new Error('Не удалось проверить версию прогресса.');
+          events = [];
+          let next: OrderKey | null = null;
+          do {
+            const page = await transport.exportPage(next);
+            events.push(...page.events);
+            next = page.next;
+          } while (next && events.length < before.envelope.revision);
+          const after = await transport.load(before.etag);
+          if ((!after || after.envelope.revision === before.envelope.revision) &&
+            !next && events.length === before.envelope.revision) {
+            partialReason = '';
+            break;
+          }
+          partialReason = 'Прогресс изменился во время выгрузки. Повтори экспорт для полной копии.';
+        }
       } catch (error) {
         const {status, code} = error as RequestError;
         if (status === 401 || code === 'ACCOUNT_CHANGED') {
           handleError(error);
           throw error;
         }
-        partial = true;
+        partialReason ||= 'Выгружены доступные записи. Для полной копии повтори экспорт, когда появится связь.';
       }
       if (locked) throw new AccountScopeError();
       await mergeQueue();
       const rejected = new Set(conflicts.map(item => item.event.id));
       const localEvents = mergeEvents(pending, local).filter(event => !rejected.has(event.id));
-      return {events: mergeEvents(events, localEvents), conflicts, partial};
+      return {events: mergeEvents(events, localEvents), conflicts, partial: Boolean(partialReason), partialReason};
     },
     async restore(raw: unknown[]) {
       if (raw.length > 100_000) throw new Error('В файле больше 100 000 записей');

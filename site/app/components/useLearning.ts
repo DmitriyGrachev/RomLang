@@ -35,7 +35,7 @@ export function useLearning(accountScope:string|null=null){
   return {
    ...v1,
    receipts:async(ids:string[])=>v1.getState().snapshot.events.filter(event=>ids.includes(event.id)),
-   exportProgress:async()=>({events:v1.getState().snapshot.events,conflicts:v1.getState().conflicts,partial:false}),
+   exportProgress:async()=>({events:v1.getState().snapshot.events,conflicts:v1.getState().conflicts,partial:false,partialReason:''}),
   };
  });
  const state=useSyncExternalStore(sync.subscribe,sync.getState,sync.getState);

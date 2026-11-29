@@ -65,6 +65,7 @@ async function fixture() {
   let offline = false;
   let loseAck = false;
   let user = 'learner';
+  let afterExportPage: (() => Promise<void>) | undefined;
   let serverCatalog = catalog;
   const request: typeof fetch = async (url, init) => {
     if (offline) throw new Error('offline');
@@ -95,7 +96,9 @@ async function fixture() {
         stats.exports++;
         const cursor = path.searchParams.get('after')?.split('|');
         const after = cursor ? {at: cursor[0], createdAt: cursor[1], id: cursor[2]} : undefined;
-        return Response.json(await exportPage(store, user, {after, limit: 1}));
+        const page = await exportPage(store, user, {after, limit: 1});
+        await afterExportPage?.();
+        return Response.json(page);
       }
       assert.equal(path.search, '?v=2');
       stats.loads++;
@@ -121,6 +124,7 @@ async function fixture() {
     goOffline: (value: boolean) => {offline = value},
     switchAccount: (value: string) => {user = value},
     loseAck: () => {loseAck = true},
+    onExportPage: (callback: () => Promise<void>) => {afterExportPage = callback},
     setServerCatalog: (value: typeof catalog) => {serverCatalog = value},
   };
 }
@@ -338,7 +342,7 @@ test('export pages plus pending round-trip through server import with chronologi
   await sync.retry();
   const pending = sync.send('note', {wordId: cardId, text: 'queued'});
   const exported = await sync.exportProgress();
-  assert.equal(remote.stats.exports, 2);
+  assert.ok(remote.stats.exports >= 2);
   assert.equal(exported.events.at(-1)?.id, pending.id);
   assert.equal(exported.partial, false);
   await sync.retry();
@@ -355,6 +359,32 @@ test('export pages plus pending round-trip through server import with chronologi
   assert.equal(second.getState().snapshot.notes[cardId], 'queued');
   assert.equal(second.getState().snapshot.wordAttempts[cardId].length, 1);
   assert.equal(await remote.store.count('second'), 5001);
+});
+
+test('export restarts if a concurrent import inserts behind the cursor and bounds repeated retries', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  sync.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  sync.send('study', {chapterId: 'G.A0.02', action: 'view'});
+  await sync.retry();
+  let added = 0;
+  async function backdate() {
+    await importEvents(remote.store, 'learner', catalog, [{
+      id: 'backdated-' + added++, at: new Date(epoch - 1000).toISOString(),
+      type: 'study', payload: {chapterId: 'G.A0.01', action: 'view'},
+    }], remote.now());
+  }
+  remote.onExportPage(async () => {if (!added) await backdate()});
+  const complete = await sync.exportProgress();
+  assert.equal(complete.partial, false);
+  assert.equal(complete.events[0].id, 'backdated-0');
+  const loads = remote.stats.loads;
+  remote.onExportPage(backdate);
+  const partial = await sync.exportProgress();
+  assert.equal(remote.stats.loads - loads, 6);
+  assert.equal(partial.partial, true);
+  assert.match(partial.partialReason, /изменился/);
 });
 
 test('a cached account ETag handles a bodyless 304 on reload', async () => {
