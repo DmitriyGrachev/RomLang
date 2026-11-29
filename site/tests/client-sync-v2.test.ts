@@ -409,6 +409,62 @@ test('offline reload restores the envelope, exact pending IDs and migrated sessi
   assert.equal(await remote.store.count('learner'), 3);
 });
 
+test('sessionStorage recovers an offline draft and syncs its original ID once without IndexedDB', async () => {
+  const remote = await fixture();
+  const session = new Map<string, string>();
+  const local = {...remote.cache(), read: async () => {throw new Error('IndexedDB blocked')}};
+  const client = () => remote.client(remote.scope, createBrowserRecovery({
+    getItem: key => session.get(key) ?? null,
+    setItem: (key, value) => {session.set(key, value)},
+  }, remote.scope), local);
+  const key = [...catalog.exercises.keys()][0];
+  const sync = client();
+  await sync.initialize();
+  remote.goOffline(true);
+  const draft = sync.send('draft', {key, text: 'sunt'});
+  assert.equal(await sync.whenQueued(), true);
+  await sync.retry();
+  assert.equal(sync.getState().recoveryWarning, '');
+
+  const reloaded = client();
+  await reloaded.initialize();
+  assert.equal(reloaded.getState().snapshot.drafts[key], 'sunt');
+  assert.deepEqual(await reloaded.receipts([draft.id]), [draft]);
+  remote.goOffline(false);
+  await reloaded.retry();
+  assert.equal(reloaded.getState().status, 'saved');
+  await client().initialize();
+  assert.equal(remote.stats.posts, 1);
+  assert.deepEqual(await eventsByIds(remote.store, 'learner', [draft.id]), [draft]);
+
+  remote.failPost(400, 'invalid_event');
+  const rejected = reloaded.send('draft', {key, text: 'încercare'});
+  await reloaded.retry();
+  remote.goOffline(true);
+  const withConflict = client();
+  await withConflict.initialize();
+  assert.equal(withConflict.getState().hasPending, false);
+  assert.deepEqual(withConflict.getState().conflicts.map(({event}) => event), [rejected]);
+});
+
+test('unavailable IndexedDB and sessionStorage leave the draft in memory with a warning', async () => {
+  const remote = await fixture();
+  const local = {...remote.cache(), read: async () => {throw new Error('IndexedDB blocked')}};
+  const recovery = createBrowserRecovery({
+    getItem: () => null,
+    setItem: () => {throw new Error('sessionStorage blocked')},
+  }, remote.scope);
+  remote.goOffline(true);
+  const sync = remote.client(remote.scope, recovery, local);
+  await sync.initialize();
+  const key = [...catalog.exercises.keys()][0];
+  sync.send('draft', {key, text: 'sunt'});
+  assert.equal(await sync.whenQueued(), false);
+  await sync.retry();
+  assert.equal(sync.getState().snapshot.drafts[key], 'sunt');
+  assert.match(sync.getState().recoveryWarning, /этой вкладке/);
+});
+
 test('offline upgrade seeds confirmed legacy history and retains the legacy outbox if IndexedDB fails', async () => {
   const remote = await fixture();
   remote.goOffline(true);

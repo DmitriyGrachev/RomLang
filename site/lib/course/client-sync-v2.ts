@@ -4,7 +4,7 @@ import type {LearningExportPage} from './learning-io.ts';
 import {validateEvent, type Catalog} from './records.ts';
 import {coalesceLearningEvent, newLearningEvent, selectLearningBatch, type SyncState} from './sync.ts';
 import {retainCheckpointReceipts, type CachedBase, type LearningCache, type LearningCacheUpdate} from './learning-cache.ts';
-import type {LearningConflict, RecoveryStore} from './recovery.ts';
+import {recoveryEventLimit, type LearningConflict, type RecoveryStore} from './recovery.ts';
 import type {LearningEvent} from './types.ts';
 
 type Ack = {revision: number; accepted: (LearningEvent & {key: OrderKey})[]; rebase: boolean};
@@ -28,7 +28,7 @@ function mergeEvents(first: LearningEvent[], second: LearningEvent[]) {
 
 export function createLearningSyncV2(
   transport: LearningTransportV2, catalog: Catalog, getCache: () => LearningCache | undefined,
-  legacy?: RecoveryStore, now = () => new Date().toISOString(),
+  recovery?: RecoveryStore, now = () => new Date().toISOString(),
   checkpointIds?: () => ReadonlySet<string>,
 ) {
   const empty = envelopeFromEvents(catalog, []);
@@ -40,6 +40,7 @@ export function createLearningSyncV2(
   let hydration: Promise<void> | undefined;
   let locked = false;
   let cache: LearningCache | undefined;
+  let recoveryConfirmed: LearningEvent[] | undefined;
   let warning = '';
   let task: Promise<void> | null = null;
   let importing = false;
@@ -106,7 +107,7 @@ export function createLearningSyncV2(
     const {add, remove, addedConflicts, received = []} = change;
     const reviews = received.filter(event => event.type === 'endingReview' || event.type === 'wordReview');
     if (reviews.length) checkpointReceipts = retainCheckpointReceipts(checkpointReceipts, reviews);
-    if (!cache) return Promise.resolve(false);
+    if (!cache) return Promise.resolve(persistRecovery());
     if (!add?.length && !remove?.length && !addedConflicts?.length && !change.base && !change.ack && !reviews.length) {
       return Promise.resolve(true);
     }
@@ -114,17 +115,34 @@ export function createLearningSyncV2(
       if (applied && (add?.length || remove?.length || addedConflicts?.length)) cache?.notifyQueueChanged?.();
       return applied;
     }, () => {
-      memoryOnly();
-      if (!locked) publish();
-      return false;
+      disableCache();
+      return persistRecovery();
     });
   }
 
-  function memoryOnly() {
+  function disableCache() {
     cache = undefined;
     unwatchQueue?.();
     unwatchQueue = undefined;
-    warning = recoveryWarning;
+  }
+
+  function persistRecovery() {
+    if (locked) return false;
+    let saved = false;
+    if (recovery && recoveryConfirmed && recoveryConfirmed.length + pending.length <= recoveryEventLimit) {
+      try {
+        recovery.write({confirmed: recoveryConfirmed, pending, conflicts});
+        saved = true;
+      } catch {
+        // Storage may be blocked or out of quota.
+      }
+    }
+    const nextWarning = saved ? '' : recoveryWarning;
+    if (warning !== nextWarning) {
+      warning = nextWarning;
+      publish();
+    }
+    return saved;
   }
 
   function watchQueue() {
@@ -147,7 +165,8 @@ export function createLearningSyncV2(
       if (merged.length !== pending.length || merged.some((event, i) => event.id !== pending[i].id)) pending = merged;
       for (const event of pending) if (!known.has(event.id)) ambiguous.add(event.id);
     } catch {
-      memoryOnly();
+      disableCache();
+      persistRecovery();
     }
   }
 
@@ -155,7 +174,6 @@ export function createLearningSyncV2(
     try {
       cache = getCache();
       watchQueue();
-      if (!cache) warning = recoveryWarning;
       const data = await cache?.read();
       if (data) {
         pending = mergeEvents(data.pending, pending);
@@ -174,10 +192,10 @@ export function createLearningSyncV2(
         }
       }
     } catch {
-      memoryOnly();
+      disableCache();
     }
     try {
-      const old = legacy?.read();
+      const old = recovery?.read();
       if (old) {
         if (old.pending.some(event => typeof event?.id !== 'string')) throw new Error('Некорректный ID события');
         const seedBase = !base && old.confirmed.length > 0;
@@ -191,17 +209,21 @@ export function createLearningSyncV2(
         const existing = new Set(conflicts.map(item => item.event.id));
         const migrated = (old.conflicts ?? []).filter(item => !existing.has(item.event.id));
         conflicts = [...conflicts, ...migrated];
+        recoveryConfirmed = old.confirmed;
         const missing = new Set(checkpointIds?.());
         for (const event of checkpointReceipts) missing.delete(event.id);
         const receipts = missing.size ? old.confirmed.filter(event => missing.delete(event.id)) : [];
         if (await persist({add: old.pending, addedConflicts: migrated, base: seedBase ? base ?? undefined : undefined,
-          seedBase, received: receipts})) {
-          if (old.pending.length || old.conflicts?.length) legacy?.write({...old, pending: [], conflicts: []});
+          seedBase, received: receipts}) && cache && (old.pending.length || old.conflicts?.length)) {
+          recovery?.write({...old, pending: [], conflicts: []});
         }
+      } else if (recovery) {
+        recoveryConfirmed = [];
       }
     } catch {
       warning = 'Не удалось перенести локальную копию прежней версии.';
     }
+    if (!cache) persistRecovery();
     ambiguous = new Set(pending.map(event => event.id));
     publish();
   }
@@ -268,6 +290,7 @@ export function createLearningSyncV2(
     base = {envelope: fold.envelope(), etag: null};
     pending = pending.filter(event => !original.has(event.id));
     for (const id of original.keys()) ambiguous.delete(id);
+    if (!cache) persistRecovery();
     publish('saving', '');
   }
 
@@ -402,7 +425,8 @@ export function createLearningSyncV2(
         const cached = await cache?.readReceipts();
         if (cached) checkpointReceipts = retainCheckpointReceipts(checkpointReceipts, cached);
       } catch {
-        memoryOnly();
+        disableCache();
+        persistRecovery();
       }
       if (locked) throw new AccountScopeError();
       const requested = new Set(ids);
