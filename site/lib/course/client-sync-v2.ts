@@ -472,7 +472,7 @@ export function createLearningSyncV2(
       return {events: mergeEvents(events, localEvents), conflicts, partial: Boolean(partialReason), partialReason};
     },
     async restore(raw: unknown[]) {
-      if (raw.length > 100_000) throw new Error('В файле больше 100 000 записей');
+      if (raw.length > 1_000_000) throw new Error('В файле больше 1 000 000 записей');
       if (importing) throw new Error('Восстановление уже идёт.');
       const events = raw as LearningEvent[];
       await run(false, true);

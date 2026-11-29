@@ -742,6 +742,25 @@ test('a failed later import reports newly committed events and the same file ret
   assert.equal(sync.getState().status, 'saved');
 });
 
+test('restore accepts one million events and rejects one more before importing', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  const event: LearningEvent = {
+    id: 'import-boundary', type: 'preference', at: remote.now(), payload: {minutes: 60},
+  };
+  const events = Array<LearningEvent>(1_000_001).fill(event);
+  await assert.rejects(sync.restore(events), /В файле больше 1 000 000 записей/);
+  assert.equal(remote.stats.imports.length, 0);
+
+  events.pop();
+  // Stop at the first request once the size check passes.
+  remote.failImport(1);
+  await assert.rejects(sync.restore(events), /Сервер подтвердил новые записи в количестве 0/);
+  assert.equal(remote.stats.imports.length, 1);
+  assert.equal(remote.stats.imports[0].length, 5000);
+});
+
 test('a cached account ETag handles a bodyless 304 on reload', async () => {
   const remote = await fixture();
   const first = remote.client();
