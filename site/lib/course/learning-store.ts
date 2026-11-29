@@ -1,6 +1,5 @@
-import {InvalidEventError, validateIncomingEvent} from './learning-errors.ts';
 import {compareOrderKey, type OrderKey} from './learning-state.ts';
-import {createAccumulator, UnknownWordError, type Catalog} from './records.ts';
+import {createAccumulator, type Catalog} from './records.ts';
 import type {LearningEvent} from './types.ts';
 
 export type StoredEvent = {event: LearningEvent; key: OrderKey};
@@ -110,49 +109,6 @@ export function readLearningValidationState(store: LearningStore, userId: string
       if (key.createdAt > state.lastCreatedAt) state.lastCreatedAt = key.createdAt;
     },
   );
-}
-
-export async function validateBackdatedLearningEvents(
-  store: LearningStore, userId: string, catalog: Catalog, revision: number, watermark: OrderKey | undefined,
-  fresh: StoredEvent[], restoring = false,
-) {
-  if (!fresh.some(({key}, index) => {
-    const previous = fresh[index - 1]?.key ?? watermark;
-    return previous && compareOrderKey(key, previous) < 0;
-  })) return;
-
-  const ordered = fresh.slice().sort((a, b) => compareOrderKey(a.key, b.key));
-  function check(state: {accumulator: ReturnType<typeof createAccumulator>; error?: InvalidEventError}, {event}: StoredEvent) {
-    if (state.error) return;
-    try {
-      validateIncomingEvent(event, catalog, state.accumulator.snapshot);
-    } catch (error) {
-      if (!(error instanceof InvalidEventError)) throw error;
-      // Legacy exports can contain custom word reviews that predate their card.
-      // Restore already validated the reference in acceptance order.
-      if (!(restoring && error.cause instanceof UnknownWordError &&
-        typeof event.payload.wordId === 'string' && event.payload.wordId.startsWith('custom.') &&
-        !Object.hasOwn(state.accumulator.snapshot.customCards, event.payload.wordId))) {
-        state.error = error;
-        return;
-      }
-    }
-    state.accumulator.append(event);
-  }
-
-  const replay = await foldLearningJournal(store, userId,
-    () => ({accumulator: createAccumulator(catalog, [], undefined, false), index: 0, error: undefined as InvalidEventError | undefined}),
-    (state, row) => {
-      while (state.index < ordered.length && compareOrderKey(ordered[state.index].key, row.key) < 0) {
-        check(state, ordered[state.index++]);
-      }
-      check(state, row);
-    },
-  );
-  if (replay.revision !== revision) return; // The commit guard retries against the newer journal.
-  const {state} = replay;
-  while (state.index < ordered.length && !state.error) check(state, ordered[state.index++]);
-  if (state.error) throw state.error;
 }
 
 export class MemoryLearningStore implements LearningStore {

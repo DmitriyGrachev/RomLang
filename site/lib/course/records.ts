@@ -14,10 +14,7 @@ export type Catalog={examPapers?:Map<string,ExamPaper>;examProfile?:ExamProfile;
 export function emptySnapshot():Snapshot{return {exams:{},study:[],checkpointExposures:{},wordExposures:{},customCards:{},writing:{},events:[],attempts:{},wordAttempts:{},wordReviews:{},endingReviews:{},drafts:{},cursors:{},productions:{},completed:{},savedWords:[],wordContexts:{},notes:{},preferences:{minutes:75,level:'A1'},missions:{},realLife:{},xp:0,reviews:{},assistance:{}}}
 function text(v:unknown,max=5000){if(typeof v!=='string'||v.length>max)throw new Error('Некорректный текст');return v}
 function known(v:unknown,ids:Set<string>|Map<string,unknown>,label:string){const s=text(v,100);if(!ids.has(s))throw new Error(`Неизвестное ${label}`);return s}
-export class UnknownWordError extends Error {
- constructor(){super('Неизвестное слово')}
-}
-function knownWord(v:unknown,c:Catalog,s:Snapshot){const id=text(v,100);if(!c.wordIds.has(id)&&(!Object.hasOwn(s.customCards,id)||s.customCards[id].deleted))throw new UnknownWordError();return id}
+function knownWord(v:unknown,c:Catalog,s:Snapshot){const id=text(v,100);if(!c.wordIds.has(id)&&(!Object.hasOwn(s.customCards,id)||s.customCards[id].deleted))throw new Error('Неизвестное слово');return id}
 export function validateEvent(e:LearningEvent,c:Catalog,s:Snapshot):LearningEvent{
  if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-zA-Z0-9_.:-]{1,100}$/.test(e.id))throw new Error('Некорректный ID события');
  if(!Number.isFinite(Date.parse(e.at))||Date.parse(e.at)>Date.now()+60000)throw new Error('Некорректная дата');
