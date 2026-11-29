@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
 import {catalog, courseVersion} from '../lib/course/data.ts';
-import {gradeDeepAnswer, studyAnswerFeedback, validateStudyPayload} from '../lib/course/deep-engine.ts';
+import {gradeDeepAnswer, listeningReceiptSummary, studyAnswerFeedback, validateStudyPayload} from '../lib/course/deep-engine.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
 import {emptySnapshot, reduceEvents, validateEvent} from '../lib/course/records.ts';
 import {
@@ -110,6 +110,23 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     const json = JSON.stringify(reduceEvents(unversioned, catalog));
     assert.equal(createHash('sha256').update(json).digest('hex'), hash, `size=${size} seed=${seed}`);
   }
+});
+
+test('the listening total follows the server receipt for the submitted attempt', async () => {
+  const answers = chapter.listening.questions.map(question => question.answers[0]);
+  const other = validateEvent(event('study', {chapterId, action: 'listening', answers}, 'other-listening'), catalog, emptySnapshot());
+  const sync = createLearningSync({
+    load: async () => [other],
+    save: async events => [...events.map(event => ({
+      ...event, payload: {...event.payload, score: 0, total: answers.length + 1, assisted: true},
+    })), other],
+  }, catalog);
+  await sync.initialize();
+  const receipt = sync.send('study', {chapterId, action: 'listening', answers});
+  const summary = () => listeningReceiptSummary(sync.getState().snapshot.study, receipt.id);
+  assert.deepEqual(summary(), {score: answers.length, total: answers.length, assisted: false});
+  await sync.retry();
+  assert.deepEqual(summary(), {score: 0, total: answers.length + 1, assisted: true});
 });
 
 test('import revalidates an unversioned answer before saving it', async () => {

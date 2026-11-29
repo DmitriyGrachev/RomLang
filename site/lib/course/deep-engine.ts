@@ -23,6 +23,12 @@ export function studyAnswerFeedback(answer: string, item: DeepExercise, receipt:
 }
 
 function readText(value:unknown,max:number,required=false){if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw new Error('Проверьте текст ответа');return value}
+export function listeningReceiptSummary(history: readonly StudyEvidence[], id: string) {
+ const receipt = history.find(entry => entry.id === id && entry.action === 'listening');
+ if (receipt?.score === undefined || receipt.total === undefined) return null;
+ return {score: receipt.score, total: receipt.total, assisted: receipt.assisted};
+}
+
 export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,DeepChapter>,history:StudyEvidence[],at:string):Record<string,unknown>{
  const chapterId=readText(p.chapterId,100,true);const chapter=chapters.get(chapterId);if(!chapter)throw new Error('Неизвестная глава');
  const chapterVersion=p.chapterVersion===undefined?DEEP_VERSION:readText(p.chapterVersion,24,true);
