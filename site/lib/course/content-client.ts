@@ -175,13 +175,15 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 
   const loadIndex = () => readIndex('no-cache');
 
-  async function revalidateIndex(previousHash: string): Promise<ContentIndex> {
+  async function revalidateIndex(previousHash?: string): Promise<ContentIndex> {
     if (refreshingIndex) return refreshingIndex;
-    const pending = loadIndex();
-    const current = await pending;
-    if (current.contentHash !== previousHash) return current;
-    if (cache.get(indexPath) !== pending) return loadIndex();
-    cache.delete(indexPath);
+    if (previousHash !== undefined) {
+      const pending = loadIndex();
+      const current = await pending;
+      if (current.contentHash !== previousHash) return current;
+      if (cache.get(indexPath) !== pending) return loadIndex();
+      cache.delete(indexPath);
+    }
     refreshingIndex = readIndex('no-store');
     try {
       return await refreshingIndex;

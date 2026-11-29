@@ -159,30 +159,31 @@ export class LazyCatalog implements Catalog {
   private async withContentRetry<T>(
     events: readonly LearningEvent[], operation: (refreshed: boolean) => T,
   ): Promise<T> {
-    if (!this.index) {
-      const index = await this.client.loadIndex();
-      if (!this.index) this.installIndex(index);
-    }
-    this.assertCurrentVersion();
-    const version = this.index!.contentHash;
+    let version: string | undefined;
     const run = async (reload: boolean, refreshed: boolean) => {
       await this.loadForEvents(events, reload);
       this.assertCurrentVersion();
       return operation(refreshed);
     };
     try {
+      if (!this.index) {
+        const index = await this.client.loadIndex();
+        if (!this.index) this.installIndex(index);
+      }
+      this.assertCurrentVersion();
+      version = this.index!.contentHash;
       return await run(false, false);
     } catch (error) {
       if (!(error instanceof ContentDependentError || error instanceof ContentVersionBehind ||
           error instanceof FragmentNotLoaded || (error instanceof ContentLoadError && error.kind !== 'network'))) throw error;
     }
-    const refreshed = await this.client.revalidateIndex(version);
-    if (refreshed.contentHash !== this.client.currentContentHash()) throw new ContentVersionChanged();
-    if (refreshed.contentHash !== this.index!.contentHash) {
-      if (this.loaded.size || this.hydrated.size) throw new ContentVersionChanged();
-    }
-    this.installIndex(refreshed);
     try {
+      const refreshed = await this.client.revalidateIndex(version);
+      if (refreshed.contentHash !== this.client.currentContentHash()) throw new ContentVersionChanged();
+      if (this.index && refreshed.contentHash !== this.index.contentHash) {
+        if (this.loaded.size || this.hydrated.size) throw new ContentVersionChanged();
+      }
+      this.installIndex(refreshed);
       return await run(refreshed.contentHash === version, true);
     } catch (error) {
       if (error instanceof FragmentNotLoaded) throw new ContentVersionBehind(error.id, error);

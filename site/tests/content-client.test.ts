@@ -208,6 +208,32 @@ test('keeps a new exercise pending until the newer release index is available', 
   assert.deepEqual(indexRequests, ['no-cache', 'no-store', 'no-store']);
 });
 
+test('a cold index 404 uses the one refresh available to pending validation', async () => {
+  const event: LearningEvent = {
+    id: 'cold-index', at: '2025-12-01T15:00:00.000Z', type: 'attempt',
+    payload: { exerciseId: 'A1.01.e1', answer: '' },
+  };
+  const state = createAccumulator(catalog).snapshot;
+  const lessonPath = itemPath('lesson', 'A1.01');
+  for (const failure of [null, indexPath, lessonPath]) {
+    const requests: [string, RequestCache | undefined][] = [];
+    const lazy = new LazyCatalog(createContentClient((path, init) => {
+      requests.push([path, init?.cache]);
+      if (requests.length === 1 || path === failure) return Promise.resolve(new Response(null, { status: 404 }));
+      return fetchFromDisk(path);
+    }));
+    if (failure) {
+      await assert.rejects(lazy.validatePending(event, state), { name: 'ContentVersionBehind', id: failure });
+    } else {
+      assert.deepEqual(await lazy.validatePending(event, state), validateEvent(event, catalog, state));
+    }
+    assert.deepEqual(requests, [
+      [indexPath, 'no-cache'], [indexPath, 'no-store'],
+      ...(failure === indexPath ? [] : [[lessonPath, undefined]]),
+    ]);
+  }
+});
+
 test('validatePending retries an unresolved exercise and keeps the input intact', async () => {
   const { lazy, requests } = fixture();
   const attempt: LearningEvent = {
