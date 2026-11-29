@@ -4,7 +4,7 @@ import type {LearningEvent,Snapshot} from './types.ts';
 import type {RecoveryStore,LearningConflict} from './recovery.ts';
 import type {LearningEnvelope,OrderKey} from './learning-state.ts';
 
-export type SyncState={snapshot:Snapshot;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;recoveryWarning:string;conflicts:LearningConflict[]};
+export type SyncState={snapshot:Snapshot;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;recoveryWarning:string;conflicts:LearningConflict[]};
 export type Transport={load:()=>Promise<LearningEvent[]>;save:(events:LearningEvent[])=>Promise<LearningEvent[]>};
 export function selectLearningBatch(pending:LearningEvent[],maximum=100,byteLimit=4_800_000){
  const batch:LearningEvent[]=[];const encoder=new TextEncoder();let bytes=14;

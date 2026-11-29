@@ -137,6 +137,10 @@ function fold(c: Catalog, snapshot: Snapshot, env: Omit<LearningEnvelope, 'state
 
   return {
     append,
+    appendProvisional(event: LearningEvent, key: OrderKey) {
+      const latest = watermark ?? key;
+      apply(event, latest, watermarkDay ?? bucharestDay(latest.at), bucharestDay(event.at));
+    },
     appendForValidation: accumulator.append,
     envelope,
     snapshot: () => toWire(accumulator.snapshot),
@@ -164,6 +168,7 @@ export function envelopeFromEvents(c: Catalog, ordered: OrderedEvent[]): Learnin
 // journal on 'needs-rebuild'. The envelope carries no record of discarded IDs.
 export function resumeEnvelope(c: Catalog, env: LearningEnvelope): {
   append(event: LearningEvent, key: OrderKey): 'applied' | 'needs-rebuild';
+  appendProvisional(event: LearningEvent, key: OrderKey): void;
   envelope(): LearningEnvelope;
   snapshot(): Snapshot;
   validate(event: LearningEvent): LearningEvent;

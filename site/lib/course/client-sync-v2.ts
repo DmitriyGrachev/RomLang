@@ -57,6 +57,7 @@ export function createLearningSyncV2(
     if (status === 'saved' && pending.length) status = 'saving';
     const fold = resumeEnvelope(catalog, base?.envelope ?? empty);
     let key = base?.envelope.watermark;
+    let provisional = false;
     for (const raw of pending) {
       if (raw.id === base?.envelope.watermark?.id) continue;
       let event: LearningEvent;
@@ -69,11 +70,15 @@ export function createLearningSyncV2(
       // Serialize optimistic equal-time events after the last known server key.
       const next: OrderKey = {at: event.at, createdAt: (key?.createdAt ?? '') + '~', id: event.id};
       if (fold.append(event, next) === 'applied') key = next;
+      else {
+        fold.appendProvisional(event, next);
+        provisional = true;
+      }
     }
     const envelope = fold.envelope();
     state = {
       snapshot: {...envelope.state, events: []}, derived: envelope.derived, watermark: envelope.watermark, status, error,
-      hasPending: pending.length > 0, recoveryWarning: warning, conflicts,
+      hasPending: pending.length > 0, recoveryWarning: warning, conflicts, provisional,
     };
     listeners.forEach(listener => listener());
   }

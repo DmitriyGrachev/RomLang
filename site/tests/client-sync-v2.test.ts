@@ -125,8 +125,8 @@ async function fixture() {
     }
   };
   const cache = (key = scope) => createLearningCache(disk, key);
-  const client = (key = scope, legacy?: Parameters<typeof createLearningSyncV2>[3], local = cache(key)) =>
-    createLearningSyncV2(createLearningTransport(key, request), catalog, () => local, legacy, now);
+  const client = (key = scope, legacy?: Parameters<typeof createLearningSyncV2>[3], local = cache(key), localNow = now) =>
+    createLearningSyncV2(createLearningTransport(key, request), catalog, () => local, legacy, localNow);
   return {client, cache, scope, stats, store, now,
     goOffline: (value: boolean) => {offline = value},
     switchAccount: (value: string) => {user = value},
@@ -320,6 +320,28 @@ test('rollback sends the outstanding v2 answer with its original ID', async () =
   offline = false;
   await rolledBack.retry();
   assert.equal(rolledBack.getState().status, 'saved');
+});
+
+test('a clock behind the watermark can add and review a card offline until reconciliation', async () => {
+  const remote = await fixture();
+  const normal = remote.client();
+  await normal.initialize();
+  normal.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  await normal.retry();
+  remote.goOffline(true);
+  const local = remote.client(remote.scope, undefined, remote.cache(), () => new Date(epoch - 120_000).toISOString());
+  await local.initialize();
+  local.send('customCard', apple);
+  assert.equal(local.getState().snapshot.customCards[cardId].ro, apple.ro);
+  assert.equal(local.getState().provisional, true);
+  local.send('wordReview', appleReview);
+  await local.retry();
+  assert.equal(local.getState().snapshot.wordAttempts[cardId][0].correct, true);
+  remote.goOffline(false);
+  await local.retry();
+  assert.equal(local.getState().status, 'saved');
+  assert.equal(local.getState().provisional, false);
+  assert.equal(local.getState().snapshot.wordAttempts[cardId][0].correct, true);
 });
 
 test('two tabs merge their outbox and reconcile across a custom card edit', async () => {
