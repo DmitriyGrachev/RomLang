@@ -726,7 +726,8 @@
         "prompt": "Кого приветствует Раду?",
         "answers": [
           "Ioana",
-          "Иоана"
+          "Иоана",
+          "Иоану"
         ],
         "explanation": "После Bună Раду обращается к Иоане."
       },
@@ -740,9 +741,10 @@
       {
         "prompt": "Что говорит Михай в конце?",
         "answers": [
-          "La revedere"
+          "La revedere",
+          "La revedere, doamnă!"
         ],
-        "explanation": "Михай завершает разговор формулой La revedere."
+        "explanation": "Михай говорит «La revedere, doamnă!». La revedere — формула прощания, doamnă — обращение."
       }
     ]
   },
