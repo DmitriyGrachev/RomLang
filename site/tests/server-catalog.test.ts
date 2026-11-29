@@ -122,6 +122,21 @@ const answersToTry = (answers: string[]) => [
   ...answers, '', 'nu știu', answers[0]?.normalize('NFD').replace(/\p{M}/gu, '') ?? '',
 ];
 
+test('server catalog preserves writing schemas and rejects two ratings for one criterion', () => {
+  const rebuilt = serverCatalog();
+  assert.deepEqual(rebuilt.writingTasks, catalog.writingTasks);
+  const scaledTask = [...catalog.writingTasks].find(([, schema]) => schema.scaled);
+  assert.ok(scaledTask);
+  const event: LearningEvent = {
+    id: 'duplicate-dimension', at: '2025-12-01T15:00:00.000Z', type: 'writing',
+    payload: {taskId: scaledTask[0], action: 'draft', scenario: 'main', text: '', criteria: [0, 1], modelViewed: false},
+  };
+  const snapshot = original.emptySnapshot();
+  const rejection = /Выберите одну оценку для каждого критерия/;
+  assert.throws(() => original.validateEvent(event, catalog, snapshot), rejection);
+  assert.throws(() => compact.validateEvent(event, rebuilt, snapshot), rejection);
+});
+
 test('server catalog preserves legacy grading and every ending answer key', () => {
   const rebuilt = serverCatalog();
   for (const [id, item] of [...catalog.exercises, ...catalog.wordRecall]) {
