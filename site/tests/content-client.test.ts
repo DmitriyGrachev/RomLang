@@ -402,6 +402,42 @@ test('validates a transfer submission against the loaded chapter prompt', async 
   assert.equal(validateEvent(event, catalog, snapshot).payload.prompt, coverageLink(objectiveId).transferPrompt);
 });
 
+test('rejects an exam start when its paper edition exists but its archived profile is missing', async () => {
+  const { examProfile } = catalog;
+  const paper = [...catalog.examPapers.values()].find(item =>
+    item.profileVersion && item.profileVersion !== examProfile.version)!;
+  const profileVersion = paper.profileVersion!;
+  const pathToPaper = itemPath('exam', paper.id);
+  const requests: string[] = [];
+  const client = createContentClient(async path => {
+    requests.push(path);
+    const response = await fetchFromDisk(path);
+    if (path !== pathToPaper) return response;
+    const bundle = await response.json() as Awaited<ReturnType<typeof client.loadExam>>;
+    assert('profiles' in bundle);
+    delete bundle.profiles[profileVersion];
+    return Response.json(bundle);
+  });
+  const lazy = new LazyCatalog(client);
+  const start: LearningEvent = {
+    id: 'missing-exam-profile', at: '2025-12-01T15:00:00.000Z', type: 'exam',
+    payload: { action: 'start', sessionId: 'archived-paper', paperId: paper.id, paperVersion: paper.version, mode: 'learning' },
+  };
+  const validated = validateEvent(start, catalog, createAccumulator(catalog).snapshot);
+  assert.equal(validated.payload.profileVersion, profileVersion);
+  const error = { name: 'ContentVersionBehind', id: profileVersion };
+  await assert.rejects(lazy.preloadForEvents([start]), error);
+  assert.deepEqual(requests, [indexPath, pathToPaper, indexPath]);
+  assert.deepEqual(lazy.examPapers.get(`${paper.id}@${paper.version}`), paper);
+  const accumulator = createAccumulator(lazy);
+  const before = JSON.stringify(accumulator.snapshot);
+  const original = structuredClone(validated);
+  assert.throws(() => validateEvent(start, lazy, accumulator.snapshot), error);
+  assert.throws(() => accumulator.append(validated), error);
+  assert.equal(JSON.stringify(accumulator.snapshot), before);
+  assert.deepEqual(validated, original);
+});
+
 test('preloads only the dependencies of a cold pending queue across units', async () => {
   const { lazy, requests } = fixture();
   const pending: LearningEvent[] = [];

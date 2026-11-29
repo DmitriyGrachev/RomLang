@@ -2,6 +2,7 @@ import * as contentClient from './content-client.ts';
 import { ContentLoadError, type ContentIndex } from './content-client.ts';
 import type { DeepChapter } from './deep-types.ts';
 import type { EndingCard, EndingGroup } from './ending-cards.ts';
+import { requestedExamProfileVersion } from './exam-engine.ts';
 import type { ExamPaper, ExamProfile } from './exam-types.ts';
 import type { Catalog } from './records.ts';
 import { hasStudyHelpTarget } from './study-validation.ts';
@@ -286,7 +287,14 @@ export class LazyCatalog implements Catalog {
           if (!this.examIds.has(p.paperId)) return p.paperId;
           const fragment: Fragment = ['exam', p.paperId];
           if (typeof p.paperVersion === 'string') {
-            return this.requireItem(fragment, `${p.paperId}@${p.paperVersion}`, this.examPapers);
+            const id = `${p.paperId}@${p.paperVersion}`;
+            const edition = this.requireItem(fragment, id, this.examPapers);
+            if (typeof edition === 'string' || !this.examPapers.hasLoaded(id)) return edition;
+            const paper = this.examPapers.get(id)!;
+            const version = paper.profileVersion ?? requestedExamProfileVersion(p);
+            if (version !== undefined && version !== this.examProfile?.version && !this.examProfiles.has(version)) {
+              return version;
+            }
           }
           return fragment;
         }
