@@ -104,6 +104,8 @@
         "Запомни Mă numesc как готовое начало сообщения. Следом поставь своё имя, отделив его пробелом. Numesc здесь глагол, а говорящий понятен из формы и ситуации. В коротком разговоре Mă cheamă выполняет ту же задачу. Если в анкете два поля, Nume обычно означает «фамилия», а Prenume — «имя». В Prenume впиши только личное имя.",
         "Mă numesc Ana. — Меня зовут Ана.",
         "Mă cheamă Dan. — Меня зовут Дан.",
+        "Sunt Ana. — Я Ана.",
+        "Numele meu este Ana. — Моё имя Ана.",
         "Prenume: Ioana — Имя: Иоана"
       ]
     },
@@ -444,10 +446,12 @@
       "prompt": "Ответь на «Cum te cheamă?». Тебя зовут Иоана (Ioana). Назови себя одним полным сообщением.",
       "answers": [
         "Mă numesc Ioana.",
-        "Mă cheamă Ioana."
+        "Mă cheamă Ioana.",
+        "Sunt Ioana.",
+        "Numele meu este Ioana."
       ],
-      "explanation": "Обе формулы передают имя говорящего.",
-      "hint": "Выбери изученное начало на Mă."
+      "explanation": "Можно представиться с Mă numesc, Mă cheamă, Sunt или Numele meu este и своим именем.",
+      "hint": "Вспомни одно из изученных начал для представления."
     },
     {
       "id": "G.A0.10.practice.07",
@@ -572,7 +576,9 @@
       "prompt": "У тебя на бейдже «Prenume: Elena». Представься по нему сотруднику одним изученным предложением.",
       "answers": [
         "Mă numesc Elena.",
-        "Mă cheamă Elena."
+        "Mă cheamă Elena.",
+        "Sunt Elena.",
+        "Numele meu este Elena."
       ],
       "explanation": "Из поля берём Elena и добавляем формулу представления.",
       "hint": "Используй имя с бейджа в готовой фразе."
@@ -646,7 +652,9 @@
       "prompt": "Ты озвучиваешь Ирину (Irina). Партнёр говорит «Mă numesc Radu.». Представься в ответ одним предложением от имени Ирины.",
       "answers": [
         "Mă numesc Irina.",
-        "Mă cheamă Irina."
+        "Mă cheamă Irina.",
+        "Sunt Irina.",
+        "Numele meu este Irina."
       ],
       "explanation": "Имя Radu уже назвал партнёр. Твоя реплика сообщает имя Irina.",
       "hint": "Уточни, за кого ты говоришь в этой реплике."
