@@ -1,6 +1,6 @@
 import {exerciseReport, independentMissionId} from './activity.ts';
 import {bucharestDay, dailyEventKey, dailyRetentionStart, shiftCalendarDay} from './daily-study.ts';
-import {createAccumulator, emptySnapshot, type Catalog} from './records.ts';
+import {createAccumulator, emptySnapshot, validateEvent, type Catalog} from './records.ts';
 import type {LearningEvent, Snapshot} from './types.ts';
 
 export type OrderKey = {at: string; createdAt: string; id: string};
@@ -135,7 +135,12 @@ function fold(c: Catalog, snapshot: Snapshot, env: Omit<LearningEnvelope, 'state
     });
   }
 
-  return {append, envelope, snapshot: () => toWire(accumulator.snapshot)};
+  return {
+    append,
+    envelope,
+    snapshot: () => toWire(accumulator.snapshot),
+    validate: (event: LearningEvent) => validateEvent(event, c, accumulator.snapshot),
+  };
 }
 
 // Callers pass rows from the account's D1 journal (unique by user and event ID).
@@ -156,6 +161,7 @@ export function resumeEnvelope(c: Catalog, env: LearningEnvelope): {
   append(event: LearningEvent, key: OrderKey): 'applied' | 'needs-rebuild';
   envelope(): LearningEnvelope;
   snapshot(): Snapshot;
+  validate(event: LearningEvent): LearningEvent;
 } {
   const {state, ...metadata} = toWire(env);
   return fold(c, {...state, events: []}, metadata);
