@@ -15,6 +15,8 @@
     "start": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
+    "generate:server-catalog": "node --experimental-strip-types scripts/build-content-bundles.mjs --grading-only",
+    "pretest": "npm run generate:server-catalog",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "check:content": "node scripts/validate-content.mjs",
     "check:teaching": "node scripts/validate-teaching.mjs",
@@ -22,7 +24,8 @@
     "check:depth": "node scripts/validate-depth.mjs",
     "check:deep": "node scripts/validate-deep.mjs",
     "check:visuals": "node --experimental-strip-types scripts/validate-theory-visuals.mjs",
-    "check:bundles": "node --experimental-strip-types scripts/check-content-bundles.mjs"
+    "precheck:bundles": "npm run generate:server-catalog",
+    "check:bundles": "node --experimental-strip-types scripts/check-content-bundles.mjs && node --experimental-strip-types --test tests/server-catalog.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

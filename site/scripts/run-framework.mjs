@@ -8,6 +8,14 @@ const [command, ...args] = process.argv.slice(2);
 if (!["dev", "build"].includes(command)) throw new Error("Expected dev or build.");
 const managedLinux = readExecutionProfile() === "managed-linux";
 
+const generated = spawnSync(process.execPath, [
+  "--experimental-strip-types",
+  fileURLToPath(new URL("./build-content-bundles.mjs", import.meta.url)),
+  "--grading-only",
+], { stdio: "inherit" });
+if (generated.error) throw generated.error;
+if (generated.status !== 0) process.exit(generated.status ?? 1);
+
 const { buildContentBundles } = await import("./build-content-bundles.mjs");
 const publicContent = new URL("../public/content/", import.meta.url);
 const { bundlePaths } = buildContentBundles(fileURLToPath(publicContent));
@@ -34,6 +42,9 @@ if (command === "dev") {
         "--experimental-strip-types", generator, "--out", fileURLToPath(publicContent),
       ], { stdio: "inherit" });
       if (result.status !== 0) console.error("Could not regenerate content bundles", result.error ?? result.status);
+      // Keep the server grading catalog in step with the content the browser sees.
+      const grading = spawnSync(process.execPath, ["--experimental-strip-types", generator, "--grading-only"], { stdio: "inherit" });
+      if (grading.status !== 0) console.error("Could not regenerate the server grading catalog", grading.error ?? grading.status);
     }, 200);
   });
   watcher.on("error", error => console.error("Content watcher failed", error));

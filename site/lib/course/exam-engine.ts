@@ -1,4 +1,4 @@
-import {gradeDeepAnswer} from './deep-engine.ts';
+import {gradeDeepAnswer} from './deep-grading.ts';
 import type {ExamPaper,ExamPart,ExamProfile,ExamReview,ExamSession} from './exam-types.ts';
 const fields=['communication','complexity','organization','accuracy'] as const;
 export const examWritingCriteria=[{key:'communication',label:'Эффективность общения и выполнение задачи'},{key:'complexity',label:'Языковой диапазон'},{key:'organization',label:'Организация и связность'},{key:'accuracy',label:'Точность'}];
