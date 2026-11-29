@@ -10,8 +10,10 @@ export function useModal(open: boolean, initialFocus?: RefObject<HTMLElement | n
     if (!open || !dialog) return;
 
     let active = true;
+    let opener: Element | null = null;
     function show() {
       if (!active || !dialog || dialog.open) return;
+      opener = document.activeElement;
       dialog.showModal();
       initialFocus?.current?.focus({ preventScroll: true });
     }
@@ -23,6 +25,9 @@ export function useModal(open: boolean, initialFocus?: RefObject<HTMLElement | n
     return () => {
       active = false;
       if (dialog.open) dialog.close();
+      if (opener instanceof HTMLElement && opener.isConnected) {
+        opener.focus({ preventScroll: true });
+      }
     };
   }, [open, initialFocus]);
 
