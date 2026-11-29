@@ -51,7 +51,7 @@ test('review schedules are isolated by direction and duplicate events have no ef
 
 test('failure, assistance, early and due success follow bounded spaced stages',()=>{
  const first=scheduleWordPractice(undefined,true,false,at);
- assert.deepEqual(first,{due:'2026-10-29T12:00:00.000Z',streak:1,lastAt:at,attempts:1});
+ assert.deepEqual(first,{due:'2026-10-29T12:00:00.000Z',streak:1,lastAt:at,attempts:1,lastIndependentCheck:{at,correct:true}});
  const early=scheduleWordPractice(first,true,false,'2026-10-28T13:00:00.000Z');
  assert.equal(early.streak,1);
  assert.equal(early.due,first.due);

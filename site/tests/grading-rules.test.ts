@@ -97,10 +97,13 @@ test('stored spelling feedback retains the answer variant matched by the grader'
 });
 
 test('seeded unversioned histories replay to byte-identical snapshot JSON', () => {
-  // SHA-256 of the full snapshot JSON on origin/main at 5656609, using the same benchmark seeds.
+  // SHA-256 of the full snapshot JSON on origin/main at 50eaca6, including review queue metadata.
   const cases = [
-    {size: 100, seed: 1, hash: '6856ba2f1217a37967b89ce19f0c27c97700f6fe54bc97d5ab7d7ffc9ea73253'},
-    {size: 256, seed: 29, hash: '5c9f3ccf49e56898c067f454d21699d960df796c2b9d6e02fa8e4943681d3a14'},
+    {size: 100, seed: 1, hash: '379af970a63c610ea3371a723d3dc3fdbd68fb2abbd5c5c7316447b225185caf'},
+    {size: 256, seed: 29, hash: 'c1926e693d021bcebd37d0fcddf360eb0d191d01dbd127b17fa8d6a0845b512b'},
+    {size: 5000, seed: 1, hash: '19eeb0133228734b45488ae4e3ca84e88f0ccc87e825537bec5c89e4be728338'},
+    {size: 5000, seed: 29, hash: 'a2537fc2570c55a10e36b63f087249e8a5886a0a2f31278c3e8336105b22c399'},
+    {size: 5000, seed: 1729, hash: 'c5ba07bdbcd3546ffeeec8c5ab0c33c796dacf4638e73f3b765092aeffcbb465'},
   ];
   for (const {size, seed, hash} of cases) {
     const {events, rejections} = generate(size, seed);

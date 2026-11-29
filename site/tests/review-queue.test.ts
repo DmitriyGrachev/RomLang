@@ -1,0 +1,496 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {deepChapterMap} from '../lib/course/deep.ts';
+import {nextStudyReview, objectiveProgress} from '../lib/course/deep-engine.ts';
+import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
+import {endingCardMap} from '../lib/course/ending-practice.ts';
+import {practiceItems, readPracticeDraft, savePracticeDraft} from '../lib/course/practice-draft.ts';
+import {createAccumulator, emptySnapshot, reduceEvents, validateEvent, type Catalog} from '../lib/course/records.ts';
+import {
+  buildDailyQueue, endingSource, maintenanceSteps, objectiveSource, wordSource,
+  type ReviewItem, type ReviewKind, type ReviewSource,
+} from '../lib/course/review-queue.ts';
+import type {LearningEvent} from '../lib/course/types.ts';
+
+const objectiveId = 'G.A1.01.o1';
+const exercises: DeepExercise[] = ['c1', 'c2', 'r1', 'r2', 'r3', 'r4', 'r5'].map(familyId => ({
+  id: `G.A1.01.${familyId}`, familyId, objectiveId,
+  mode: familyId.startsWith('c') ? 'control' : 'retention',
+  kind: 'gap', prompt: 'Tu ___ aici.', answers: ['ești'], hint: 'fi', explanation: 'tu',
+}));
+const chapter = {
+  id: 'G.A1.01', objectives: [{id: objectiveId, label: 'fi', skill: 'grammar'}], exercises,
+} as DeepChapter;
+const wordId = 'A1.d001';
+const ending = endingCardMap.get('ending.verb.canta.1s')!;
+const catalog: Catalog = {
+  exercises: new Map(), lessonIds: new Set(), wordIds: new Set([wordId]),
+  missions: new Map(), lessonExercises: new Map(), studyChapters: new Map([[chapter.id, chapter]]),
+  wordRecall: new Map([[wordId, {wordId, prompt: 'книга', answers: ['carte'], note: ''}]]),
+};
+const sources = [wordSource, endingSource, objectiveSource];
+const dayMs = 86_400_000;
+const anchor = Date.parse('2026-01-30T12:00:00Z');
+const atDay = (days: number) => new Date(anchor + days * dayMs).toISOString();
+
+function seed(activeCatalog = catalog) {
+  const {snapshot, append} = createAccumulator(activeCatalog);
+  const record = (type: LearningEvent['type'], at: string, payload: LearningEvent['payload']) => {
+    append(validateEvent({id: `event.${snapshot.events.length}`, type, at, payload}, activeCatalog, snapshot));
+  };
+  const attempt = (family: string, days: number, answer = 'ești', assisted = false) => {
+    record('study', atDay(days), {chapterId: chapter.id, action: 'attempt', exerciseId: `G.A1.01.${family}`, answer, assisted});
+  };
+  const completeShortCycle = () => {
+    attempt('c1', -29);
+    attempt('c2', -29);
+    attempt('r1', -28);
+    attempt('r2', -21);
+    attempt('r3', 0);
+  };
+  return {snapshot, record, attempt, completeShortCycle};
+}
+
+function seedA0() {
+  const chapter = deepChapterMap.get('G.A0.01')!;
+  const goal = chapter.objectives[0].id;
+  const exercises = chapter.exercises.filter(item => item.objectiveId === goal);
+  const controls = exercises.filter(item => item.mode === 'control');
+  const [delayed, recovery] = exercises.filter(item => item.mode === 'retention');
+  const activeCatalog = {...catalog, studyChapters: deepChapterMap};
+  const {snapshot, record} = seed(activeCatalog);
+  const attempt = (item: DeepExercise, days: number, answer = item.answers[0]) => {
+    record('study', atDay(days), {chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer});
+  };
+  const help = (item: DeepExercise, days: number, chapterVersion?: string) => {
+    record('study', atDay(days), {chapterId: chapter.id, action: 'help', targetId: item.id, chapterVersion});
+  };
+  const due = (days: number, accountScope?: string) => objectiveSource.items(snapshot, Date.parse(atDay(days)), activeCatalog, accountScope);
+  return {chapter, goal, controls, delayed, recovery, snapshot, attempt, help, due, activeCatalog};
+}
+
+test('maintenance checks the retention exercise that objective practice will actually serve', t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(103))});
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, help, due} = seedA0();
+  controls.forEach(item => attempt(item, -1));
+  for (const days of [0, 21, 42]) attempt(delayed, days);
+  help(recovery, 102);
+
+  assert.equal(practiceItems(chapter, 'retention', snapshot.study, goal)[0].id, recovery.id);
+  assert.deepEqual(due(103), []);
+
+  const before = objectiveProgress(chapter, snapshot.study)[0].evidence;
+  attempt(recovery, 103);
+  assert.equal(snapshot.study.at(-1)?.assisted, true);
+  assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence, before);
+  const [review] = due(103);
+  assert.equal(review.reason, 'maintenance');
+  const served = practiceItems(chapter, 'retention', snapshot.study, goal);
+  assert.equal(served[0].id, review.exerciseId);
+  assert.deepEqual(served.map(item => item.id), [controls[0].id, delayed.id]);
+  served.forEach(item => attempt(item, 103));
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.length, before.length + 2);
+  assert.deepEqual(due(103), []);
+});
+
+test('a hint from an older chapter version still blocks credit for a fresh exercise', t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(0))});
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, help, due} = seedA0();
+  controls.forEach(item => attempt(item, -1));
+  help(delayed, 0, '2.0.0');
+
+  assert.equal(practiceItems(chapter, 'retention', snapshot.study, goal)[0].id, delayed.id);
+  assert.deepEqual(due(0), []);
+  attempt(delayed, 0);
+  assert.equal(snapshot.study.at(-1)?.assisted, true);
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].retained, false);
+  assert.equal(due(0)[0].exerciseId, recovery.id);
+});
+
+test('a failed control retry keeps its deadline when the retention alternative cannot earn credit', t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(30))});
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, help, due} = seedA0();
+  const [correct, failed] = controls;
+  attempt(correct, 0);
+  attempt(failed, 0, 'greșit');
+  assert.equal(due(1)[0].exerciseId, delayed.id);
+  help(delayed, 0);
+  help(recovery, 0, '2.0.0');
+
+  const [review] = due(30);
+  assert.equal(review?.exerciseId, correct.id);
+  assert.equal(review.reason, 'failed-recently');
+  assert.equal(review.due, atDay(21));
+  assert.deepEqual(due(20), []);
+  assert.equal(nextStudyReview(chapter.id, snapshot.study, chapter), atDay(1));
+
+  const served = practiceItems(chapter, 'control', snapshot.study, goal);
+  assert.deepEqual(served.map(item => item.id), [correct.id, failed.id]);
+  served.forEach(item => attempt(item, 30));
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.at(-1)?.exerciseId, failed.id);
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.at(-1)?.reassessment, true);
+});
+
+test('retention review keeps the control warm-up needed to restore independence and retention', t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(40))});
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, due} = seedA0();
+  attempt(controls[0], 0);
+  attempt(controls[1], 0, 'greșit');
+  attempt(delayed, 1, 'greșit');
+  attempt(recovery, 2, 'greșit');
+
+  const progress = () => objectiveProgress(chapter, snapshot.study)[0];
+  assert.equal(progress().independent, false);
+  assert.equal(progress().retained, false);
+  const [review] = due(40);
+  assert.equal(review.route, `${chapter.id}~retention~${goal}`);
+  const served = readPracticeDraft(null, review.route!, chapter, 'retention', snapshot.study, goal);
+  assert.deepEqual(served.ids, [controls[0].id, delayed.id]);
+  assert.equal(review.exerciseId, served.ids[served.index]);
+
+  attempt(controls[0], 40);
+  assert.equal(progress().independent, false);
+  attempt(delayed, 40);
+  assert.equal(progress().independent, true);
+  assert.equal(progress().retained, true);
+  assert.deepEqual(progress().evidence.slice(-2).map(e => e.exerciseId), served.ids);
+});
+
+test('the control route keeps its original order when only the second exercise can earn credit', () => {
+  const {chapter, goal, controls, snapshot, attempt, due} = seedA0();
+  attempt(controls[0], 0, 'greșit');
+  const [review] = due(1);
+  const served = readPracticeDraft(null, review.route!, chapter, 'control', snapshot.study, goal);
+  assert.deepEqual(served.ids, controls.map(item => item.id));
+  assert.equal(review.exerciseId, controls[0].id);
+  controls.forEach(item => attempt(item, 1));
+  assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence.map(e => e.exerciseId), served.ids);
+});
+
+test('an accepted retention failure 30 seconds ahead still selects recovery in both entry points', t => {
+  const now = Date.parse(atDay(3));
+  t.mock.timers.enable({apis: ['Date'], now});
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, due} = seedA0();
+  controls.forEach(item => attempt(item, 0));
+  attempt(delayed, 3 + 30_000 / dayMs, 'greșit');
+  assert.equal(Date.parse(snapshot.study.at(-1)!.at), now + 30_000);
+
+  const [review] = due(3);
+  const served = readPracticeDraft(null, review.route!, chapter, 'retention', snapshot.study, goal);
+  assert.deepEqual(served.ids, [recovery.id]);
+  assert.equal(review.exerciseId, recovery.id);
+  assert.equal(review.reason, 'failed-recently');
+  attempt(recovery, 3);
+  assert.ok(objectiveProgress(chapter, snapshot.study)[0].evidence.some(e => e === snapshot.study.at(-1)));
+});
+
+test('an accepted retention success 30 seconds ahead retires the deadline immediately', t => {
+  const now = Date.parse(atDay(3));
+  t.mock.timers.enable({apis: ['Date'], now});
+  const {goal, controls, delayed, snapshot, attempt, due} = seedA0();
+  controls.forEach(item => attempt(item, 0));
+  attempt(delayed, 3 + 30_000 / dayMs);
+  assert.equal(Date.parse(snapshot.study.at(-1)!.at), now + 30_000);
+  assert.deepEqual(due(3).filter(item => item.refId === goal || item.key.includes(goal)), []);
+  assert.deepEqual(due(3 + 31_000 / dayMs).filter(item => item.refId === goal || item.key.includes(goal)), []);
+});
+
+test('a saved retention draft blocks queue credit until the actual route can serve a creditable exercise', t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(103))});
+  const storage = new Map<string, string>();
+  const priorWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', {configurable: true, value: {sessionStorage: {
+    getItem: (key: string) => storage.get(key),
+    setItem: (key: string, value: string) => storage.set(key, value),
+  }}});
+  t.after(() => {
+    if (priorWindow) Object.defineProperty(globalThis, 'window', priorWindow);
+    else Reflect.deleteProperty(globalThis, 'window');
+  });
+
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, due, activeCatalog} = seedA0();
+  const accountScope = 'a'.repeat(64);
+  const route = `${chapter.id}~retention~${goal}`;
+  const read = () => readPracticeDraft(accountScope, route, chapter, 'retention', snapshot.study, goal);
+  controls.forEach(item => attempt(item, -1));
+  const saved = read();
+  assert.deepEqual(saved.ids, [delayed.id]);
+  savePracticeDraft(accountScope, route, saved);
+  for (const days of [0, 21, 42, 101]) attempt(delayed, days);
+
+  assert.equal(due(103)[0].exerciseId, recovery.id);
+  assert.deepEqual(read(), saved);
+  assert.deepEqual(buildDailyQueue([objectiveSource], snapshot, activeCatalog, Date.now(), 1, accountScope).items, []);
+  const before = objectiveProgress(chapter, snapshot.study)[0].evidence;
+  attempt(delayed, 103);
+  assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence, before);
+  assert.deepEqual(due(103, accountScope), []);
+
+  storage.clear();
+  const [review] = due(103, accountScope);
+  assert.equal(review.route, route);
+  assert.equal(review.exerciseId, read().ids[0]);
+  assert.equal(review.exerciseId, recovery.id);
+});
+
+test('word and ending adapters reuse projected due instants for validated card histories', () => {
+  const {snapshot, record} = seed();
+  for (const days of [-28, -27, -24, -17, -3, 27]) {
+    record('wordReview', atDay(days), {wordId, mode: 'recognition', recalled: true});
+    record('endingReview', atDay(days), {cardId: ending.id, answer: ending.answers[0]});
+  }
+  record('wordReview', atDay(27), {wordId, mode: 'recall', answer: 'bilet'});
+  const customId = 'custom.personal:card';
+  record('customCard', atDay(27), {cardId: customId, action: 'upsert', ro: 'carte', ru: 'книга'});
+  record('wordReview', atDay(27), {wordId: customId, mode: 'recognition', recalled: false});
+  const now = Date.parse(atDay(57));
+  const words = wordSource.items(snapshot, now, catalog);
+  assert.deepEqual(words.map(({key, refId, due, reason}) => ({key, refId, due, reason})), [
+    {key: `word:${wordId}:recognition`, refId: wordId, due: atDay(57), reason: 'due'},
+    {key: `word:${wordId}:recall`, refId: wordId, due: atDay(27), reason: 'failed-recently'},
+    {key: `word:${customId}:recognition`, refId: customId, due: atDay(27), reason: 'failed-recently'},
+  ]);
+  const [item] = endingSource.items(snapshot, now, catalog);
+  assert.equal(item.due, snapshot.endingReviews[ending.id].due);
+  assert.equal(item.due, atDay(57));
+  assert.deepEqual(endingSource.items(snapshot, now - 1, catalog), []);
+  assert.deepEqual(wordSource.items(snapshot, now - 1, catalog).map(item => item.reason), ['failed-recently', 'failed-recently']);
+  record('customCard', atDay(58), {cardId: customId, action: 'delete'});
+  assert.equal(wordSource.items(snapshot, Date.parse(atDay(58)), catalog).some(item => item.refId === customId), false);
+});
+
+test('objective adapter shares the existing short schedule, including familiar task cooldowns', () => {
+  const {snapshot, attempt} = seed();
+  function assertLegacyDue() {
+    const due = nextStudyReview(chapter.id, snapshot.study, chapter)!;
+    assert.ok(due);
+    assert.deepEqual(objectiveSource.items(snapshot, Date.parse(due) - 1, catalog), []);
+    const [item] = objectiveSource.items(snapshot, Date.parse(due), catalog);
+    assert.equal(item.due, due);
+    assert.equal(item.refId, objectiveId);
+  }
+  attempt('c1', -29);
+  assertLegacyDue();
+  attempt('c2', -29);
+  attempt('r1', -28);
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].retained, true);
+  assertLegacyDue();
+  attempt('r2', -21);
+  assertLegacyDue();
+
+  // With only two retention tasks, a fresh check must wait for one to cool down.
+  const smallChapter = {...chapter, exercises: exercises.slice(0, 4)};
+  const smallCatalog = {...catalog, studyChapters: new Map([[chapter.id, smallChapter]])};
+  const due = nextStudyReview(chapter.id, snapshot.study, smallChapter)!;
+  assert.equal(objectiveSource.items(snapshot, Date.parse(due), smallCatalog)[0].due, due);
+});
+
+test('assisted corrections keep word and ending failures at the front of the queue after replay', () => {
+  const {snapshot, record} = seed();
+  record('wordReview', atDay(0), {wordId, mode: 'recall', answer: 'bilet'});
+  record('endingReview', atDay(0), {cardId: ending.id, answer: 'bilet'});
+  record('wordReview', atDay(1), {wordId, mode: 'recall', answer: 'carte', assisted: true});
+  record('endingReview', atDay(1), {cardId: ending.id, answer: ending.answers[0], assisted: true});
+
+  const now = Date.parse(atDay(2));
+  const replay = reduceEvents(snapshot.events, catalog);
+  const results = (state: typeof snapshot) => buildDailyQueue(sources, state, catalog, now, 1).items;
+  assert.deepEqual(results(replay), results(snapshot));
+  assert.deepEqual(results(replay).map(({refId, due, reason}) => ({refId, due, reason})), [
+    {refId: ending.id, due: atDay(2), reason: 'failed-recently'},
+    {refId: wordId, due: atDay(2), reason: 'failed-recently'},
+  ]);
+
+  record('wordReview', atDay(2), {wordId, mode: 'recall', answer: 'carte'});
+  record('endingReview', atDay(2), {cardId: ending.id, answer: ending.answers[0]});
+  const later = Date.parse(atDay(3));
+  assert.equal(wordSource.items(snapshot, later, catalog)[0].reason, 'due');
+  assert.equal(endingSource.items(snapshot, later, catalog)[0].reason, 'due');
+});
+
+test('an independent success before the deadline leaves word and ending failures in the queue', () => {
+  const {snapshot, record} = seed();
+  const review = (days: number, correct: boolean, assisted = false) => {
+    record('wordReview', atDay(days), {wordId, mode: 'recall', answer: correct ? 'carte' : 'bilet', assisted});
+    record('endingReview', atDay(days), {cardId: ending.id, answer: correct ? ending.answers[0] : 'bilet', assisted});
+  };
+  review(0, false);
+  review(1, true, true);
+  review(1.5, true);
+
+  const replay = reduceEvents(snapshot.events, catalog);
+  const states = [replay.wordReviews[`${wordId}:recall`], replay.endingReviews[ending.id]];
+  for (const state of states) {
+    assert.equal(state.due, atDay(2));
+    assert.equal(state.streak, 0);
+    assert.equal(state.attempts, 3);
+    assert.deepEqual(state.lastIndependentCheck, {at: atDay(0), correct: false});
+  }
+  const [word, endingItem] = [wordSource, endingSource].map(source => source.items(replay, Date.parse(atDay(2)), catalog)[0]);
+  assert.equal(word.reason, 'failed-recently');
+  assert.equal(endingItem.reason, 'failed-recently');
+
+  review(2, true);
+  assert.equal(snapshot.wordReviews[`${wordId}:recall`].streak, 1);
+  assert.equal(snapshot.endingReviews[ending.id].streak, 1);
+  assert.equal(wordSource.items(snapshot, Date.parse(atDay(3)), catalog)[0].reason, 'due');
+  assert.equal(endingSource.items(snapshot, Date.parse(atDay(3)), catalog)[0].reason, 'due');
+});
+
+test('maintenance returns at +60, +120, +240 and +480 Bucharest days', t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(480))});
+  const {snapshot, attempt, completeShortCycle} = seed();
+  completeShortCycle();
+  const offsets = [...maintenanceSteps, 480];
+  const dates = [
+    '2026-03-30T21:00:00.000Z', '2026-05-29T21:00:00.000Z',
+    '2026-09-26T21:00:00.000Z', '2027-05-24T21:00:00.000Z',
+  ];
+  // An eligible check before the first maintenance day leaves its deadline in place.
+  attempt('r4', 50);
+  for (const [index, days] of offsets.entries()) {
+    const now = Date.parse(dates[index]);
+    assert.deepEqual(objectiveSource.items(snapshot, now - 1, catalog), []);
+    const [item] = objectiveSource.items(snapshot, now, catalog);
+    assert.equal(item.reason, 'maintenance');
+    assert.equal(item.due, dates[index]);
+    assert.equal(item.overdueDays, 0);
+    attempt(index === 0 ? 'r5' : 'r1', days);
+    assert.deepEqual(objectiveSource.items(snapshot, Date.parse(atDay(days)), catalog), []);
+  }
+});
+
+test('maintenance waits for familiar tasks after hints and keeps the original deadline', () => {
+  const {snapshot, record, completeShortCycle} = seed();
+  completeShortCycle();
+  const smallChapter = {...chapter, exercises: exercises.slice(0, 5)};
+  const smallCatalog = {...catalog, studyChapters: new Map([[chapter.id, smallChapter]])};
+  for (const item of smallChapter.exercises) {
+    record('study', '2026-03-30T10:00:00.000Z', {chapterId: chapter.id, action: 'help', targetId: item.id});
+  }
+  const due = '2026-03-30T21:00:00.000Z';
+  const eligibleAt = Date.parse('2026-04-20T10:00:00.000Z');
+  assert.deepEqual(objectiveSource.items(snapshot, Date.parse(due), smallCatalog), []);
+  assert.deepEqual(objectiveSource.items(snapshot, eligibleAt - 1, smallCatalog), []);
+  const [item] = objectiveSource.items(snapshot, eligibleAt, smallCatalog);
+  assert.equal(item.due, due);
+  assert.equal(item.overdueDays, 20);
+});
+
+test('maintenance starts after three credited Bucharest days crossing UTC midnight', () => {
+  const {snapshot, record, attempt} = seed();
+  attempt('c1', -29);
+  attempt('c2', -29);
+  const check = (family: string, at: string) => record('study', at, {
+    chapterId: chapter.id, action: 'attempt', exerciseId: `${chapter.id}.${family}`, answer: exercises[0].answers[0],
+  });
+  check('r1', '2026-01-03T12:00:00Z');
+  check('r2', '2026-01-04T23:30:00Z');
+  check('r3', '2026-01-05T00:30:00Z');
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].retained, true);
+  const [shortReview] = objectiveSource.items(snapshot, Date.parse('2026-01-26T00:30:00Z'), catalog);
+  assert.equal(shortReview.reason, 'due');
+
+  check('r4', '2026-01-06T00:30:00Z');
+  const [maintenance] = objectiveSource.items(snapshot, Date.parse('2026-03-06T22:00:00Z'), catalog);
+  assert.equal(maintenance.reason, 'maintenance');
+  assert.equal(maintenance.due, '2026-03-06T22:00:00.000Z');
+});
+
+test('an overdue maintenance item persists until an eligible success or a failure', () => {
+  const {snapshot, attempt, completeShortCycle} = seed();
+  completeShortCycle();
+  attempt('r4', 60, 'ești', true);
+  const [late] = objectiveSource.items(snapshot, Date.parse(atDay(150)), catalog);
+  assert.equal(late.reason, 'maintenance');
+  assert.equal(late.overdueDays, 90);
+  attempt('r5', 150);
+  assert.deepEqual(objectiveSource.items(snapshot, Date.parse(atDay(150)), catalog), []);
+  attempt('r1', 240, 'suntem');
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].retained, false);
+  const now = Date.parse(atDay(240));
+  const [retry] = objectiveSource.items(snapshot, now, catalog);
+  assert.equal(retry.reason, 'failed-recently');
+  assert.equal(retry.due, nextStudyReview(chapter.id, snapshot.study, chapter));
+});
+
+function item(kind: ReviewKind, refId: string, estSeconds: number, overdueDays = 0, reason: ReviewItem['reason'] = 'due'): ReviewItem {
+  return {key: `${kind}:${refId}`, kind, refId, due: atDay(-overdueDays), overdueDays, estSeconds, reason};
+}
+
+function queue(items: ReviewItem[], minutes: number) {
+  const kinds: ReviewKind[] = ['word', 'ending', 'objective'];
+  const sources: ReviewSource[] = kinds.map(kind => ({kind, items: () => items.filter(item => item.kind === kind)}));
+  return buildDailyQueue(sources, emptySnapshot(), catalog, anchor, minutes);
+}
+
+test('queue prioritizes failures, overdue days, then shorter items and stops at the budget', () => {
+  const failed = item('objective', 'failed', 40, 0, 'failed-recently');
+  const short = item('ending', 'short', 20, 5);
+  const long = item('word', 'long', 30, 5);
+  const yesterday = item('word', 'yesterday', 5, 1);
+  const future = item('word', 'early', 5, -1);
+  const items = [yesterday, long, future, short, failed];
+  assert.deepEqual(queue(items, 1), {items: [failed, short], totalDue: 4, minutes: 1});
+  assert.deepEqual(queue(items, 0), {items: [failed], totalDue: 4, minutes: 40 / 60});
+  assert.deepEqual(queue(items, 10).items, [failed, short, long, yesterday]);
+});
+
+test('queue switches kind after five and leaves overflow due when only one kind remains', () => {
+  const words = Array.from({length: 11}, (_, i) => item('word', `${i}`, 10, 11 - i));
+  const ending = item('ending', 'switch', 20);
+  assert.deepEqual(queue([...words, ending], 10).items, [...words.slice(0, 5), ending, ...words.slice(5, 10)]);
+  assert.equal(queue([...words, ending], 10).totalDue, 12);
+  assert.deepEqual(queue(words, 10).items, words.slice(0, 5));
+});
+
+test('at equal priority the queue changes kind before choosing by duration', () => {
+  const first = item('word', 'first', 5);
+  const second = item('word', 'second', 10);
+  const ending = item('ending', 'switch', 20);
+  assert.deepEqual(queue([second, ending, first], 10).items, [first, ending, second]);
+});
+
+test('overdue days advance at Bucharest midnight even on a 23-hour day', () => {
+  const {snapshot, record} = seed();
+  const midnight = '2026-03-28T22:00:00.000Z';
+  record('wordReview', midnight, {wordId, mode: 'recognition', recalled: false});
+  const nextMidnight = Date.parse('2026-03-29T21:00:00Z');
+  assert.equal(wordSource.items(snapshot, nextMidnight - 1, catalog)[0].overdueDays, 0);
+  assert.equal(wordSource.items(snapshot, nextMidnight, catalog)[0].overdueDays, 1);
+});
+
+test('empty state contributes zero items, backlog and minutes', () => {
+  assert.deepEqual(buildDailyQueue(sources, emptySnapshot(), catalog, anchor, 10), {items: [], totalDue: 0, minutes: 0});
+});
+
+test('objective review scans 20,000 study events without revisiting other chapters', () => {
+  const {snapshot, attempt} = seed();
+  attempt('c1', -29);
+  const [example] = snapshot.study;
+  const chapters = Array.from({length: 120}, (_, i) => {
+    const id = `chapter.${i}`;
+    const goal = `${id}.o1`;
+    return {
+      ...chapter, id,
+      objectives: [{...chapter.objectives[0], id: goal}],
+      exercises: exercises.map(item => ({...item, id: `${id}.${item.familyId}`, objectiveId: goal})),
+    };
+  });
+  const largeCatalog = {...catalog, studyChapters: new Map(chapters.map(entry => [entry.id, entry]))};
+  let chapterReads = 0;
+  snapshot.study = Array.from({length: 20_000}, (_, i) => {
+    const {id, objectives, exercises} = chapters[i % chapters.length];
+    return {
+      ...example, id: `study.${i}`, action: i < chapters.length ? 'attempt' : 'view',
+      objectiveId: objectives[0].id, exerciseId: exercises[0].id,
+      get chapterId() { chapterReads++; return id; },
+    };
+  });
+  const started = performance.now();
+  const items = objectiveSource.items(snapshot, anchor, largeCatalog);
+  const elapsed = performance.now() - started;
+  assert.equal(items.length, chapters.length);
+  assert.ok(chapterReads <= 3 * snapshot.study.length, `${chapterReads} chapter reads`);
+  assert.ok(elapsed < 750, `objective review took ${elapsed.toFixed(1)} ms`);
+});

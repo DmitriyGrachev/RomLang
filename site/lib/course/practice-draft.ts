@@ -5,14 +5,14 @@ type Mode=DeepExercise['mode'];
 export type PracticeDraft={version:string;mode:Mode;ids:string[];index:number;answer:string;help:boolean;wordHelp:boolean;receipt:string;retrying?:boolean;choiceRun?:number};
 const guestDrafts=new Map<string,string>();
 
-export function practiceItems(chapter:DeepChapter,mode:Mode,history:StudyEvidence[],objectiveId?:string){
- const items=mode==='retention'?retentionSeries(chapter,history):chapter.exercises.filter(e=>e.mode===mode);
+export function practiceItems(chapter:DeepChapter,mode:Mode,history:StudyEvidence[],objectiveId?:string,now?:number){
+ const items=mode==='retention'?retentionSeries(chapter,history,now):chapter.exercises.filter(e=>e.mode===mode);
  return objectiveId?items.filter(e=>e.objectiveId===objectiveId):items;
 }
 
-export function readPracticeDraft(scope:string|null,route:string,chapter:DeepChapter,mode:Mode,history:StudyEvidence[],objectiveId?:string):PracticeDraft{
+export function readPracticeDraft(scope:string|null,route:string,chapter:DeepChapter,mode:Mode,history:StudyEvidence[],objectiveId?:string,now?:number):PracticeDraft{
  const key='romana-deep-practice:'+DEEP_VERSION+':'+(scope??'guest')+':'+route;
- const fresh:PracticeDraft={version:DEEP_VERSION,mode,ids:practiceItems(chapter,mode,history,objectiveId).map(e=>e.id),index:0,answer:'',help:false,wordHelp:false,receipt:''};
+ const fresh:PracticeDraft={version:DEEP_VERSION,mode,ids:practiceItems(chapter,mode,history,objectiveId,now).map(e=>e.id),index:0,answer:'',help:false,wordHelp:false,receipt:''};
  try{
   const raw=scope?window.sessionStorage.getItem(key):guestDrafts.get(key);
   if(!raw||raw.length>18000)return fresh;
