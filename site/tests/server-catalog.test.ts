@@ -38,7 +38,7 @@ function supplementalEvents(add: AddEvent) {
       while (node) {
         assert(choices.length < 20, `Cyclic first-choice path for ${missionId}`);
         choices.push(0);
-        const next = node.options[0].next;
+        const next: string = node.options[0].next;
         node = next === 'done' ? undefined : nodes.find(candidate => candidate.id === next);
       }
       add('mission', {missionId, variant, choices});

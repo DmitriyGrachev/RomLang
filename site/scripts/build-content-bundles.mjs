@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdirSync, writeFileSync} from 'node:fs';
+import {mkdirSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
@@ -276,7 +276,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (values['grading-only']) {
     const out = values.out ?? '.generated/server';
     mkdirSync(out, {recursive: true});
-    writeFileSync(join(out, 'grading-catalog.json'), json(gradingCatalog()));
+    const path = join(out, 'grading-catalog.json');
+    const temporary = path + '.' + process.pid + '.tmp';
+    try {
+      writeFileSync(temporary, json(gradingCatalog()));
+      renameSync(temporary, path);
+    } finally {
+      rmSync(temporary, {force: true});
+    }
   } else {
     const out = values.out ?? '.generated/content';
     const {contentHash, itemCount} = buildContentBundles(out);

@@ -15,9 +15,9 @@ type GradingData = {[Field in keyof CatalogFields]: Encoded<CatalogFields[Field]
 // catalog parity tests verify the generated projection against its sources.
 const data = generated as unknown as GradingData;
 
-let cached: GradingCatalog | undefined;
+let cached: Required<GradingCatalog> | undefined;
 
-export function serverCatalog(): GradingCatalog {
+export function serverCatalog(): Required<GradingCatalog> {
   if (cached) return cached;
   const transferPrompts = new Map(data.transferPrompts);
   cached = {

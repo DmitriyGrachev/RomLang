@@ -1,4 +1,5 @@
 import {DEEP_VERSION,gradeDeepAnswer,studyIssueCategories} from './deep-grading.ts';
+import {writingRubric} from './deep-writing.ts';
 import {currentPracticeRevision} from './practice-progress.ts';
 import type {DeepChapter,DeepExercise,StudyEvidence,StudyEvaluation} from './deep-types.ts';
 
@@ -77,7 +78,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   if(!target)throw new Error('Не найдена работа для обратной связи');
   const raw=p.evaluation as StudyEvaluation|undefined;
   if(!raw||!['self','teacher-reported'].includes(raw.source))throw new Error('Укажите источник оценки');
-  const rubric=target.action==='writing'?(target.scenario==='transfer'?chapter.writing.transferRubric:undefined)??chapter.writing.rubric:chapter.speaking.rubric;
+  const rubric=target.action==='writing'?writingRubric(chapter.writing,target.scenario??'main'):chapter.speaking.rubric;
   if(!raw.scores||typeof raw.scores!=='object'||Array.isArray(raw.scores))throw new Error('Нужны оценки по критериям');
   const scores:Record<string,number>={};
   for(const r of rubric){const n=raw.scores[r.key];if(!Number.isInteger(n)||n<0||n>4)throw new Error('Оценка каждого критерия — от 0 до 4');scores[r.key]=n;}
