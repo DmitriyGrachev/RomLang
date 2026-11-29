@@ -1,5 +1,5 @@
 import {AccountScopeError} from './account-scope.ts';
-import {envelopeFromEvents, resumeEnvelope, type LearningEnvelope, type OrderKey} from './learning-state.ts';
+import {envelopeFromEvents, resumeEnvelope, type OrderKey} from './learning-state.ts';
 import {validateEvent, type Catalog} from './records.ts';
 import {coalesceLearningEvent, newLearningEvent, selectLearningBatch, type SyncState} from './sync.ts';
 import type {CachedBase, LearningCache} from './learning-cache.ts';
@@ -52,7 +52,15 @@ export function createLearningSyncV2(
   function publish(status = state.status, error = state.error) {
     const fold = resumeEnvelope(catalog, base?.envelope ?? empty);
     let key = base?.envelope.watermark;
-    for (const event of pending) {
+    for (const raw of pending) {
+      if (raw.id === base?.envelope.watermark?.id) continue;
+      let event: LearningEvent;
+      try {
+        event = fold.validate(raw);
+      } catch {
+        // The server decides whether a recovered or rebased entry is a conflict.
+        continue;
+      }
       // Serialize optimistic equal-time events after the last known server key.
       const next: OrderKey = {at: event.at, createdAt: (key?.createdAt ?? '') + '~', id: event.id};
       if (fold.append(event, next) === 'applied') key = next;
@@ -65,18 +73,23 @@ export function createLearningSyncV2(
     listeners.forEach(listener => listener());
   }
 
-  function persist(add: LearningEvent[] = [], remove: string[] = [], conflict?: LearningConflict) {
+  function persist({add = [], remove = [], addedConflicts = [], saveBase = false}: {
+    add?: LearningEvent[]; remove?: string[]; addedConflicts?: LearningConflict[]; saveBase?: boolean;
+  } = {}) {
     if (!cache) return Promise.resolve(false);
-    const savedBase = base;
+    const savedBase = saveBase ? base : null;
     const removed = new Set(remove);
     // Merge deltas atomically. A tab with an older snapshot must not erase another tab's queue.
-    return cache.update(current => ({
-      base: savedBase && savedBase.envelope.revision >= (current.base?.envelope.revision ?? -1)
-        ? savedBase : current.base,
-      pending: mergeEvents(current.pending.filter(event => !removed.has(event.id)), add),
-      conflicts: conflict && !current.conflicts.some(item => item.event.id === conflict.event.id)
-        ? [...current.conflicts, conflict] : current.conflicts,
-    })).then(() => true, () => {
+    return cache.update(current => {
+      const existing = new Set(current.conflicts.map(item => item.event.id));
+      const remaining = current.pending.filter(event => !removed.has(event.id));
+      const safeBase = savedBase && savedBase.envelope.revision >= (current.base?.envelope.revision ?? -1);
+      return {
+        base: safeBase ? savedBase : current.base,
+        pending: mergeEvents(remaining, add),
+        conflicts: [...current.conflicts, ...addedConflicts.filter(item => !existing.has(item.event.id))],
+      };
+    }).then(() => true, () => {
       warning = recoveryWarning;
       if (!locked) publish();
       return false;
@@ -97,13 +110,12 @@ export function createLearningSyncV2(
     try {
       const old = legacy?.read();
       if (old && (old.pending.length || old.conflicts?.length)) {
+        if (old.pending.some(event => typeof event?.id !== 'string')) throw new Error('Некорректный ID события');
         pending = mergeEvents(pending, old.pending);
         const existing = new Set(conflicts.map(item => item.event.id));
         const migrated = (old.conflicts ?? []).filter(item => !existing.has(item.event.id));
         conflicts = [...conflicts, ...migrated];
-        const written = await persist(old.pending);
-        const results = await Promise.all(migrated.map(item => persist([], [], item)));
-        if (written && results.every(Boolean)) legacy?.write({...old, pending: [], conflicts: []});
+        if (await persist({add: old.pending, addedConflicts: migrated})) legacy?.write({...old, pending: [], conflicts: []});
       }
     } catch {
       warning = 'Не удалось перенести локальную копию прежней версии.';
@@ -113,9 +125,17 @@ export function createLearningSyncV2(
   }
 
   async function load() {
+    const idsToCheck = new Set(ambiguous);
+    try {
+      const cached = await cache?.read();
+      for (const event of cached?.pending ?? []) idsToCheck.add(event.id);
+    } catch {
+      warning = recoveryWarning;
+    }
+    if (locked) throw new AccountScopeError();
     // Look up receipts before GET so even a concurrent insert cannot make us drop
     // an event whose effect is absent from the envelope we receive.
-    const received = ambiguous.size ? await transport.receipts([...ambiguous]) : [];
+    const received = idsToCheck.size ? await transport.receipts([...idsToCheck]) : [];
     if (locked) throw new AccountScopeError();
     const loaded = await transport.load(base?.etag ?? null);
     if (locked) throw new AccountScopeError();
@@ -125,7 +145,7 @@ export function createLearningSyncV2(
     pending = pending.filter(event => !ids.has(event.id));
     ambiguous.clear();
     ready = true;
-    void persist([], [...ids]);
+    void persist({remove: [...ids], saveBase: true});
     publish(pending.length ? 'saving' : 'saved', '');
   }
 
@@ -141,18 +161,27 @@ export function createLearningSyncV2(
       sending.clear();
     }
     const fold = resumeEnvelope(catalog, base!.envelope);
+    let payloadChanged = false;
     if (ack.rebase || ack.accepted.length !== batch.length ||
       ack.revision !== base!.envelope.revision + ack.accepted.length ||
-      ack.accepted.some(({key, ...event}) =>
-        original.get(event.id) !== JSON.stringify(event) || fold.append(event, key) === 'needs-rebuild')) {
+      ack.accepted.some(({key, ...event}) => {
+        if (!original.has(event.id)) return true;
+        if (original.get(event.id) !== JSON.stringify(event)) payloadChanged = true;
+        return fold.append(event, key) === 'needs-rebuild';
+      })) {
+      ready = false;
       await load();
       return;
     }
     base = {envelope: fold.envelope(), etag: null};
     pending = pending.filter(event => !original.has(event.id));
     for (const id of original.keys()) ambiguous.delete(id);
-    void persist([], [...original.keys()]);
+    void persist({remove: [...original.keys()], saveBase: true});
     publish('saving', '');
+    if (payloadChanged) {
+      ready = false;
+      await load();
+    }
   }
 
   function handleError(error: unknown) {
@@ -201,7 +230,7 @@ export function createLearningSyncV2(
             conflicts = [...conflicts, conflict];
             ambiguous.delete(event.id);
             pending = pending.filter(item => item.id !== event.id);
-            void persist([], [event.id], conflict);
+            void persist({remove: [event.id], addedConflicts: [conflict], saveBase: true});
             maximum = 100;
           }
         }
@@ -220,7 +249,7 @@ export function createLearningSyncV2(
     const dropped = key ? pending.filter(old => !sending.has(old.id) && !ambiguous.has(old.id)
       && coalesceLearningEvent(old) === key).map(old => old.id) : [];
     pending = [...pending.filter(old => !dropped.includes(old.id)), event];
-    void persist([event], dropped);
+    void persist({add: [event], remove: dropped});
     publish('saving', '');
     if (key) {
       clearTimeout(timer);
@@ -276,7 +305,9 @@ export function createLearningSyncV2(
         partial = true;
       }
       if (locked) throw new AccountScopeError();
-      return {events: mergeEvents(events, mergeEvents(pending, local)), conflicts, partial};
+      const rejected = new Set(conflicts.map(item => item.event.id));
+      const localEvents = mergeEvents(pending, local).filter(event => !rejected.has(event.id));
+      return {events: mergeEvents(events, localEvents), conflicts, partial};
     },
     async restore(raw: unknown[]) {
       if (raw.length > 100_000) throw new Error('В файле больше 100 000 записей');

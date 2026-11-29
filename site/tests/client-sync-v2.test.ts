@@ -1,0 +1,368 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {AccountScopeError, assertLearningAccountScope, learningAccountScope, learningStateETag} from '../lib/course/account-scope.ts';
+import {collectCards, createCardsCheckpoint, initialCardFilters, restoreCardsCheckpoint} from '../lib/course/cards.ts';
+import {createLearningSyncV2} from '../lib/course/client-sync-v2.ts';
+import {dailyStudyActivity} from '../lib/course/daily-study.ts';
+import {catalog, courseVersion} from '../lib/course/data.ts';
+import {endingCardMap} from '../lib/course/ending-practice.ts';
+import {restoreEndingCheckpoint} from '../lib/course/ending-round.ts';
+import {createLearningCache} from '../lib/course/learning-cache.ts';
+import {eventsByIds, exportPage, importEvents} from '../lib/course/learning-io.ts';
+import {MemoryLearningStore} from '../lib/course/learning-store.ts';
+import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
+import {createLearningTransport} from '../lib/course/learning-transport.ts';
+import {createBrowserRecovery} from '../lib/course/recovery.ts';
+import type {LearningEvent} from '../lib/course/types.ts';
+
+// Requests are asynchronous, and all changes within a readwrite transaction
+// run before the next transaction observes the account record.
+function fakeIndexedDB() {
+  type FakeRequest = {result?: unknown; onsuccess?: () => void};
+  const rows = new Map<string, unknown>();
+  const db = {
+    createObjectStore() {},
+    transaction() {
+      const tx = {
+        oncomplete: undefined as (() => void) | undefined,
+        objectStore: () => ({
+          get(key: string) {
+            const request: FakeRequest = {};
+            queueMicrotask(() => {
+              request.result = structuredClone(rows.get(key));
+              request.onsuccess?.();
+              tx.oncomplete?.();
+            });
+            return request;
+          },
+          put(value: unknown, key: string) {rows.set(key, structuredClone(value))},
+        }),
+      };
+      return tx;
+    },
+  };
+  return {
+    open() {
+      const request = {result: db, onsuccess: undefined as (() => void) | undefined};
+      queueMicrotask(() => request.onsuccess?.());
+      return request;
+    },
+  } as unknown as IDBFactory;
+}
+
+const epoch = Date.parse('2026-01-01T10:00:00Z');
+const cardId = 'custom.fruit';
+const apple = {cardId, action: 'upsert', ro: 'mere', ru: 'apples'};
+const appleReview = {wordId: cardId, mode: 'recall', answer: 'mere'};
+
+async function fixture() {
+  const store = new MemoryLearningStore();
+  const disk = fakeIndexedDB();
+  const scope = await learningAccountScope('learner');
+  let clock = epoch;
+  const now = () => new Date(clock++).toISOString();
+  const stats = {loads: 0, notModified: 0, rebase: 0, posts: 0, exports: 0, imports: [] as LearningEvent[][]};
+  let offline = false;
+  let loseAck = false;
+  let user = 'learner';
+  let serverCatalog = catalog;
+  const request: typeof fetch = async (url, init) => {
+    if (offline) throw new Error('offline');
+    const path = new URL(String(url), 'https://local.invalid');
+    const headers = new Headers(init?.headers);
+    const accountScope = await learningAccountScope(user);
+    const timestamp = now();
+    try {
+      if (init?.method === 'POST') {
+        const body = JSON.parse(String(init.body));
+        assertLearningAccountScope(body.expectedAccountScope, accountScope);
+        if (path.pathname.endsWith('/import')) {
+          stats.imports.push(body.events);
+          return Response.json(await importEvents(store, user, serverCatalog, body.events, timestamp));
+        }
+        assert.equal(path.search, '?v=2');
+        stats.posts++;
+        const ack = await postEventsV2(store, user, serverCatalog, body, timestamp);
+        if (ack.rebase) stats.rebase++;
+        if (loseAck) {loseAck = false; throw new TypeError('lost ACK')}
+        return Response.json({accountScope, ...ack});
+      }
+      assertLearningAccountScope(headers.get('X-Learning-Account-Scope'), accountScope);
+      if (path.pathname.endsWith('/events')) {
+        return Response.json({events: await eventsByIds(store, user, path.searchParams.get('ids')!.split(','))});
+      }
+      if (path.pathname.endsWith('/export')) {
+        stats.exports++;
+        const cursor = path.searchParams.get('after')?.split('|');
+        const after = cursor ? {at: cursor[0], createdAt: cursor[1], id: cursor[2]} : undefined;
+        return Response.json(await exportPage(store, user, {after, limit: 1}));
+      }
+      assert.equal(path.search, '?v=2');
+      stats.loads++;
+      const result = await getStateV2(store, user, serverCatalog);
+      const ETag = learningStateETag(result.revision, courseVersion, accountScope);
+      if (headers.get('If-None-Match') === ETag) {
+        stats.notModified++;
+        return new Response(null, {status: 304, headers: {ETag}});
+      }
+      return Response.json({accountScope, ...result}, {headers: {ETag}});
+    } catch (error) {
+      if (error instanceof TypeError || error instanceof assert.AssertionError) throw error;
+      if (error instanceof AccountScopeError) {
+        return Response.json({code: error.code, error: error.message}, {status: error.status});
+      }
+      return Response.json({error: (error as Error).message}, {status: 400});
+    }
+  };
+  const cache = (key = scope) => createLearningCache(disk, key);
+  const client = (key = scope, legacy?: Parameters<typeof createLearningSyncV2>[3]) =>
+    createLearningSyncV2(createLearningTransport(key, request), catalog, () => cache(key), legacy, now);
+  return {client, cache, scope, stats, store, now,
+    goOffline: (value: boolean) => {offline = value},
+    switchAccount: (value: string) => {user = value},
+    loseAck: () => {loseAck = true},
+    setServerCatalog: (value: typeof catalog) => {serverCatalog = value},
+  };
+}
+
+test('a lost ACK retries the same ID and rebases without duplicating evidence', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  remote.loseAck();
+  const event = sync.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  await sync.retry();
+  assert.equal(sync.getState().hasPending, true);
+  assert.equal(await remote.store.count('learner'), 1);
+  await sync.retry();
+  assert.equal(remote.stats.posts, 2);
+  assert.equal(remote.stats.rebase, 1);
+  assert.equal(sync.getState().snapshot.study[0].id, event.id);
+  assert.equal(sync.getState().snapshot.study.length, 1);
+  assert.deepEqual(sync.getState().snapshot.events, []);
+  assert.deepEqual((await remote.cache().read())?.pending, []);
+});
+
+test('refreshing a second tab reconciles the first tab’s lost ACK before an offline reload', async () => {
+  const remote = await fixture();
+  const first = remote.client();
+  const second = remote.client();
+  await first.initialize();
+  await second.initialize();
+  remote.loseAck();
+  const event = first.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  await first.retry();
+  await second.refresh();
+  remote.goOffline(true);
+  const reloaded = remote.client();
+  await reloaded.initialize();
+  assert.equal(reloaded.getState().hasPending, false);
+  assert.deepEqual(reloaded.getState().snapshot.study.map(item => item.id), [event.id]);
+});
+
+test('offline reload restores the envelope, exact pending IDs and migrated sessionStorage', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  sync.send('customCard', apple);
+  await sync.retry();
+  remote.goOffline(true);
+  const review = sync.send('wordReview', appleReview);
+  await sync.retry();
+  const session = new Map<string, string>();
+  const legacy = createBrowserRecovery({getItem: key => session.get(key) ?? null, setItem: (key, value) => {session.set(key, value)}}, remote.scope);
+  legacy.write({
+    confirmed: [],
+    pending: [{id: 'migrated', type: 'note', at: remote.now(), payload: {wordId: cardId, text: 'offline'}}],
+  });
+  const reloaded = remote.client(remote.scope, legacy);
+  await reloaded.initialize();
+  assert.equal(reloaded.getState().status, 'error');
+  assert.equal(reloaded.getState().snapshot.wordAttempts[cardId].length, 1);
+  assert.equal(reloaded.getState().snapshot.notes[cardId], 'offline');
+  assert.equal((await reloaded.receipts([review.id]))[0].id, review.id);
+  assert.deepEqual(legacy.read()?.pending, []);
+  remote.goOffline(false);
+  await reloaded.retry();
+  assert.equal(reloaded.getState().hasPending, false);
+  assert.equal(await remote.store.count('learner'), 3);
+});
+
+test('two tabs preserve their outbox independently and rebase across a custom card edit', async () => {
+  const remote = await fixture();
+  const first = remote.client();
+  await first.initialize();
+  first.send('customCard', apple);
+  await first.retry();
+  const second = remote.client();
+  await second.initialize();
+  remote.goOffline(true);
+  first.send('customCard', {...apple, ro: 'pere'});
+  await first.retry();
+  const review = second.send('wordReview', appleReview);
+  await second.retry();
+  assert.equal(second.getState().snapshot.wordAttempts[cardId][0].correct, true);
+  assert.equal((await remote.cache().read())?.pending.length, 2);
+  remote.goOffline(false);
+  await first.retry();
+  await second.retry();
+  assert.equal(remote.stats.rebase, 1);
+  assert.deepEqual((await remote.cache().read())?.pending, []);
+  assert.equal(second.getState().snapshot.customCards[cardId].ro, 'pere');
+  assert.equal(second.getState().snapshot.wordAttempts[cardId][0].correct, false);
+  assert.equal((await second.receipts([review.id]))[0].id, review.id);
+});
+
+test('changed accepted payload fetches a new envelope even without server rebase', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  const exercise = catalog.exercises.values().next().value!;
+  const answer = exercise.answers[0];
+  remote.setServerCatalog({...catalog, exercises: new Map(catalog.exercises).set(exercise.id, {...exercise, answers: ['different']})});
+  sync.send('attempt', {exerciseId: exercise.id, answer});
+  await sync.retry();
+  assert.equal(remote.stats.rebase, 0);
+  assert.equal(remote.stats.loads, 2);
+  assert.equal(sync.getState().snapshot.attempts[exercise.id][0].correct, false);
+});
+
+test('rounds recover exact receipts with pending overlay after activity on another device', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  sync.send('customCard', apple);
+  await sync.retry();
+  const cards = collectCards([], sync.getState().snapshot.customCards);
+  const started = Date.parse(remote.now());
+  const saved = createCardsCheckpoint(remote.scope, '', {...initialCardFilters(), mode: 'recall'}, cards, started);
+  const endings = [...endingCardMap.values()].slice(0, 2);
+  const original = sync.send('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]});
+  await sync.retry();
+  const first = sync.send('wordReview', {...appleReview, answer: 'missed'});
+  await sync.retry();
+  const other = remote.client();
+  await other.initialize();
+  other.send('endingReview', {cardId: endings[0].id, answer: 'does not match'});
+  other.send('wordReview', appleReview);
+  await other.retry();
+  remote.goOffline(true);
+  const pending = sync.send('wordReview', appleReview);
+  await sync.retry();
+  remote.goOffline(false);
+
+  const receipts = await sync.receipts([first.id, pending.id]);
+  const round = restoreCardsCheckpoint(JSON.stringify({...saved, eventIds: [first.id, pending.id]}),
+    remote.scope, '', cards, receipts, Date.parse(remote.now()));
+  assert.deepEqual(round?.outcomes.map(result => result.correct), [false, true]);
+  const ending = restoreEndingCheckpoint(JSON.stringify({
+    group: 'all', scope: 'all', started, ids: endings.map(card => card.id), events: [original.id],
+  }), await sync.receipts([original.id]), Date.parse(remote.now()));
+  assert.deepEqual(ending?.round.pending, [endings[1].id]);
+  assert.equal(ending?.outcomes[0].correct, true);
+});
+
+test('rejected offline data becomes a persisted conflict and unrelated work still syncs', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  sync.send('customCard', apple);
+  await sync.retry();
+  const other = remote.client();
+  await other.initialize();
+  other.send('customCard', {action: 'delete', cardId});
+  await other.retry();
+  remote.goOffline(true);
+  const rejected = sync.send('wordReview', appleReview);
+  sync.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  await sync.retry();
+  remote.goOffline(false);
+  await sync.retry();
+  const {snapshot, status, conflicts} = sync.getState();
+  assert.equal(status, 'saved');
+  assert.equal(snapshot.customCards[cardId].deleted, true);
+  assert.equal(snapshot.study.length, 1);
+  assert.equal(conflicts[0].event.id, rejected.id);
+  assert.deepEqual((await remote.cache().read())?.conflicts, conflicts);
+});
+
+test('account switch locks writes and keeps the previous account queue isolated', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  remote.goOffline(true);
+  const old = sync.send('customCard', apple);
+  await sync.retry();
+  remote.goOffline(false);
+  remote.switchAccount('second');
+  await sync.retry();
+  assert.equal(sync.getState().status, 'signin');
+  assert.deepEqual(sync.getState().snapshot.customCards, {});
+  assert.throws(() => sync.send('customCard', apple), AccountScopeError);
+  assert.equal((await remote.cache().read())?.pending[0].id, old.id);
+  const second = remote.client(await learningAccountScope('second'));
+  await second.initialize();
+  assert.equal(second.getState().hasPending, false);
+  assert.equal(await remote.store.count('second'), 0);
+});
+
+test('export pages plus pending round-trip through server import with chronological chunks', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  sync.send('customCard', apple);
+  sync.send('wordReview', appleReview);
+  await sync.retry();
+  const pending = sync.send('note', {wordId: cardId, text: 'queued'});
+  const exported = await sync.exportProgress();
+  assert.equal(remote.stats.exports, 2);
+  assert.equal(exported.events.at(-1)?.id, pending.id);
+  assert.equal(exported.partial, false);
+  await sync.retry();
+  remote.switchAccount('second');
+  const second = remote.client(await learningAccountScope('second'));
+  await second.initialize();
+  const at = remote.now();
+  const filler: LearningEvent[] = Array.from({length: 4998}, (_, i) => ({
+    id: 'filler-' + i, type: 'preference', at, payload: {minutes: 60},
+  }));
+  await second.restore([...exported.events, ...filler].reverse());
+  assert.deepEqual(remote.stats.imports.map(batch => batch.length), [5000, 1]);
+  assert.equal(remote.stats.imports[0][0].type, 'customCard');
+  assert.equal(second.getState().snapshot.notes[cardId], 'queued');
+  assert.equal(second.getState().snapshot.wordAttempts[cardId].length, 1);
+  assert.equal(await remote.store.count('second'), 5001);
+});
+
+test('a cached account ETag handles a bodyless 304 on reload', async () => {
+  const remote = await fixture();
+  const first = remote.client();
+  await first.initialize();
+  first.send('customCard', apple);
+  await first.retry();
+  await first.refresh(); // Capture a real GET ETag after applying the POST.
+  const second = remote.client();
+  await second.initialize();
+  assert.equal(remote.stats.notModified, 1);
+  assert.equal(second.getState().status, 'saved');
+  assert.equal(second.getState().snapshot.customCards[cardId].ro, apple.ro);
+});
+
+test('daily activity uses retained days and the streak prefix after a custom card edit', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  const data: LearningEvent[] = [
+    {id: 'card', type: 'customCard', at: new Date(epoch).toISOString(), payload: apple},
+    ...Array.from({length: 12}, (_, i): LearningEvent => ({
+      id: 'review-' + i, type: 'wordReview', at: new Date(epoch + i * 86_400_000 + 1000).toISOString(), payload: appleReview,
+    })),
+    {id: 'edit', type: 'customCard', at: new Date(epoch + 11 * 86_400_000 + 2000).toISOString(), payload: {...apple, ro: 'pere'}},
+  ];
+  await sync.restore(data);
+  const {snapshot, derived, watermark} = sync.getState();
+  assert.deepEqual(snapshot.wordAttempts, {});
+  const activity = dailyStudyActivity(snapshot, new Date(data.at(-1)!.at), {derived: derived!, watermark: watermark!});
+  assert.equal(activity.streak, 12);
+  assert.equal(activity.today.words, 1);
+});
