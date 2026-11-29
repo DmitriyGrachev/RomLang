@@ -9,6 +9,7 @@ type CachedQueue = {
 };
 type AcceptedEvent = LearningEvent & {key: OrderKey};
 type CachedTail = {revision: number; accepted: AcceptedEvent[]};
+type VersionedBase = CachedBase & {schemaVersion: number};
 type LearningCacheData = CachedQueue & {
   base: CachedBase | null;
   tail?: CachedTail;
@@ -34,6 +35,14 @@ export type LearningCache = {
 
 const tailLimit = 100;
 const receiptLimit = 512;
+const baseSchemaVersion = 1;
+
+function compatibleEnvelope(base: CachedBase | null | undefined): base is CachedBase {
+  const envelope = base?.envelope;
+  return Boolean(envelope?.state && Array.isArray(envelope.xpItems) &&
+    Number.isSafeInteger(envelope.revision) && envelope.revision >= 0 &&
+    envelope.derived?.daily && envelope.derived.missionDone && Array.isArray(envelope.derived.reports));
+}
 
 export function retainCheckpointReceipts(existing: LearningEvent[], incoming: LearningEvent[]) {
   const ids = new Set(incoming.map(event => event.id));
@@ -57,8 +66,8 @@ export function createLearningCache(factory: IDBFactory, accountScope: string): 
     request.onsuccess = () => {
       const old = request.result as LearningCacheData | undefined;
       if (!old) return;
-      if (old.base) {
-        store.put(old.base, accountScope + ':base');
+      if (compatibleEnvelope(old.base)) {
+        store.put({...old.base, schemaVersion: baseSchemaVersion}, accountScope + ':base');
         store.put({revision: old.base.envelope.revision, accepted: []}, accountScope + ':tail');
       }
       store.put(old.pending, accountScope + ':pending');
@@ -108,13 +117,27 @@ export function createLearningCache(factory: IDBFactory, accountScope: string): 
     },
     async read() {
       const db = await database;
-      const store = db.transaction('accounts').objectStore('accounts');
+      const store = db.transaction('accounts', 'readwrite').objectStore('accounts');
+      const readBase = new Promise<CachedBase | null>((resolve, reject) => {
+        const request = store.get(accountScope + ':base');
+        request.onsuccess = () => {
+          const cached = request.result as VersionedBase | undefined;
+          if (!cached) return resolve(null);
+          if (cached.schemaVersion === baseSchemaVersion && compatibleEnvelope(cached)) {
+            return resolve({envelope: cached.envelope, etag: cached.etag});
+          }
+          store.delete(accountScope + ':base');
+          store.delete(accountScope + ':tail');
+          resolve(null);
+        };
+        request.onerror = () => reject(request.error);
+      });
       const [base, tail, pending, conflicts, receipts] = await Promise.all([
-        read<CachedBase | null>(store, ':base', null), read<CachedTail | undefined>(store, ':tail', undefined),
+        readBase, read<CachedTail | undefined>(store, ':tail', undefined),
         read<LearningEvent[]>(store, ':pending', []), read<LearningConflict[]>(store, ':conflicts', []),
         read<LearningEvent[]>(store, ':receipts', []),
       ]);
-      return {base, tail, pending, conflicts, receipts};
+      return {base, tail: base ? tail : undefined, pending, conflicts, receipts};
     },
     async readQueue() {
       const db = await database;
@@ -158,7 +181,7 @@ export function createLearningCache(factory: IDBFactory, accountScope: string): 
         }
         if (base || ack) change<CachedTail | undefined>(':tail', undefined, tail => {
           if (base && (seedBase ? !tail : base.envelope.revision >= (tail?.revision ?? -1))) {
-            put(':base', base);
+            put(':base', {...base, schemaVersion: baseSchemaVersion});
             put(':tail', {revision: base.envelope.revision, accepted: []});
           }
           if (ack) {

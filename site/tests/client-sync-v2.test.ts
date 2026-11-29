@@ -322,6 +322,37 @@ test('a full acknowledged tail is checkpointed by reconciliation', async () => {
   assert.equal(sync.getState().snapshot.study.at(-1)?.id, answer.id);
 });
 
+test('an incompatible base is discarded while the pending answer and conflicts survive', async () => {
+  const remote = await fixture();
+  const scope = remote.scope;
+  const answer: LearningEvent = {
+    id: 'old-pending', type: 'study', at: remote.now(), payload: {chapterId: 'G.A0.01', action: 'view'},
+  };
+  const conflict = {event: {...answer, id: 'old-conflict'}, reason: 'rejected'};
+  const rows = new Map<string, unknown>([
+    [scope + ':base', {schemaVersion: 99, etag: 'obsolete', envelope: {revision: 10_000}}],
+    [scope + ':tail', {revision: 10_000, accepted: []}],
+    [scope + ':pending', [answer]],
+    [scope + ':conflicts', [conflict]],
+  ]);
+  const disk = createLearningCache(fakeIndexedDB(rows), scope);
+  remote.goOffline(true);
+  const sync = remote.client(scope, undefined, disk);
+  await sync.initialize();
+  assert.equal(sync.getState().snapshot.study[0].id, answer.id);
+  assert.deepEqual(sync.getState().conflicts, [conflict]);
+  assert.equal(sync.getState().recoveryWarning, '');
+  assert.equal(rows.has(scope + ':base'), false);
+  remote.goOffline(false);
+  await sync.retry();
+  assert.equal(sync.getState().status, 'saved');
+  const data = await disk.read();
+  assert.equal(data.base?.envelope.revision, 1);
+  assert.equal(data.tail?.revision, 1);
+  assert.deepEqual(data.pending, []);
+  assert.deepEqual(data.conflicts, [conflict]);
+});
+
 test('offline reload restores the envelope, exact pending IDs and migrated sessionStorage', async () => {
   const remote = await fixture();
   const sync = remote.client();

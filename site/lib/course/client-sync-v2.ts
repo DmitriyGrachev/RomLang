@@ -161,10 +161,14 @@ export function createLearningSyncV2(
         checkpointReceipts = data.receipts ?? [];
         base = data.base;
         if (base && data.tail?.accepted.length) {
-          const fold = resumeEnvelope(catalog, base.envelope);
-          const valid = data.tail.revision === base.envelope.revision + data.tail.accepted.length &&
-            data.tail.accepted.every(({key, ...event}) => fold.append(event, key) === 'applied');
-          if (valid) base = {envelope: fold.envelope(), etag: null};
+          try {
+            const fold = resumeEnvelope(catalog, base.envelope);
+            const valid = data.tail.revision === base.envelope.revision + data.tail.accepted.length &&
+              data.tail.accepted.every(({key, ...event}) => fold.append(event, key) === 'applied');
+            base = valid ? {envelope: fold.envelope(), etag: null} : null;
+          } catch {
+            base = null;
+          }
         }
       }
     } catch {
