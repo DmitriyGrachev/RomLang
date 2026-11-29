@@ -64,6 +64,7 @@ type IdMap<T> = Record<string, T>;
 type TodayProjection = {
   chapterVersion: string;
   chapters: (Pick<DeepChapter, 'id' | 'summary'> & {
+    examples: Pick<DeepChapter['examples'][number], 'ro' | 'ru'>[];
     objectives: Pick<DeepChapter['objectives'][number], 'id' | 'label'>[];
     exercises: Pick<DeepChapter['exercises'][number], 'id' | 'objectiveId' | 'familyId' | 'mode' | 'practiceRevision'>[];
     lifeId?: string;
@@ -123,6 +124,8 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
   const cache = new Map<string, Promise<unknown>>();
   const updates = new EventTarget();
   const indexPath = '/content/index.json';
+  let lastContentHash: string | undefined;
+  let refreshingIndex: Promise<ContentIndex> | undefined;
 
   function onContentUpdated(listener: (index: ContentIndex) => void): () => void {
     const handler = (event: Event) => listener((event as CustomEvent<ContentIndex>).detail);
@@ -130,7 +133,7 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     return () => updates.removeEventListener('contentupdated', handler);
   }
 
-  function read<T>(path: string, init?: RequestInit): Promise<T> {
+  function read<T>(path: string, init?: RequestInit, onLoad?: (value: T) => void): Promise<T> {
     const cached = cache.get(path);
     if (cached) return cached as Promise<T>;
 
@@ -138,7 +141,9 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
       const response = await fetchContent(path, init);
       if (response.status === 404) throw new ContentLoadError('missing', path);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return await response.json() as T;
+      const value = await response.json() as T;
+      onLoad?.(value);
+      return value;
     })().catch(error => {
       cache.delete(path);
       if (error instanceof ContentLoadError) throw error;
@@ -148,39 +153,58 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     return pending;
   }
 
-  const loadIndex = () => read<ContentIndex>(indexPath, { cache: 'no-cache' });
-
-  async function loadIndexed<T>(key: string): Promise<T> {
-    const initialIndex = loadIndex();
-    const { bundlePaths, contentHash } = await initialIndex;
-    const readFrom = (paths: Record<string, string>) => {
-      const path = paths[key];
-      if (!path) throw new ContentLoadError('missing', key);
-      return read<T>(`/content/${encodeURI(path)}`);
-    };
-    try {
-      return await readFrom(bundlePaths);
-    } catch (error) {
-      if (!(error instanceof ContentLoadError) || error.kind !== 'missing') throw error;
-      // After a deploy the cached index can point at removed files: refresh it once, signal, retry.
-      if (cache.get(indexPath) === initialIndex) {
-        cache.delete(indexPath);
-        const refreshed = await read<ContentIndex>(indexPath, { cache: 'no-store' });
-        if (refreshed.contentHash !== contentHash) {
-          updates.dispatchEvent(new CustomEvent('contentupdated', { detail: refreshed }));
-        }
+  function readIndex(cacheMode: RequestCache) {
+    return read<ContentIndex>(indexPath, { cache: cacheMode }, index => {
+      const previousHash = lastContentHash;
+      lastContentHash = index.contentHash;
+      if (previousHash !== undefined && previousHash !== index.contentHash) {
+        updates.dispatchEvent(new CustomEvent('contentupdated', { detail: index }));
       }
-      const index = await loadIndex();
-      if (index.contentHash === contentHash) throw error;
-      return readFrom(index.bundlePaths);
+    });
+  }
+
+  const loadIndex = () => readIndex('no-cache');
+
+  async function revalidateIndex(previousHash: string): Promise<ContentIndex> {
+    if (refreshingIndex) return refreshingIndex;
+    const pending = loadIndex();
+    const current = await pending;
+    if (current.contentHash !== previousHash) return current;
+    if (cache.get(indexPath) !== pending) return loadIndex();
+    cache.delete(indexPath);
+    refreshingIndex = readIndex('no-store');
+    try {
+      return await refreshingIndex;
+    } finally {
+      refreshingIndex = undefined;
     }
   }
 
-  async function load<K extends keyof Bundle>(group: K, id: string): Promise<Bundle[K]> {
+  function readIndexed<T>(key: string, index: ContentIndex): Promise<T> {
+    const path = index.bundlePaths[key];
+    if (!path) throw new ContentLoadError('missing', key);
+    return read<T>(`/content/${encodeURI(path)}`);
+  }
+
+  async function loadIndexed<T>(key: string): Promise<T> {
+    const index = await loadIndex();
+    try {
+      return await readIndexed<T>(key, index);
+    } catch (error) {
+      if (!(error instanceof ContentLoadError) || error.kind !== 'missing') throw error;
+      // After a deploy the cached index can point at removed files: refresh it once, signal, retry.
+      const refreshed = await revalidateIndex(index.contentHash);
+      if (refreshed.contentHash === index.contentHash) throw error;
+      return readIndexed<T>(key, refreshed);
+    }
+  }
+
+  async function load<K extends keyof Bundle>(group: K, id: string, index?: ContentIndex): Promise<Bundle[K]> {
     if (!/^[\p{L}\d._-]+$/u.test(id) || id === '.' || id === '..') {
       throw new ContentLoadError('missing', `${group}/${id}`);
     }
-    return loadIndexed<Bundle[K]>(`${group}/${id}.json`);
+    const key = `${group}/${id}.json`;
+    return index ? readIndexed<Bundle[K]>(key, index) : loadIndexed<Bundle[K]>(key);
   }
 
   function loadExam(id: 'legacy-b2'): Promise<LegacyExamBundle>;
@@ -191,7 +215,10 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 
   return {
     loadIndex,
+    revalidateIndex,
     onContentUpdated,
+    currentContentHash: () => lastContentHash,
+    loadFragment: <K extends keyof Bundle>(index: ContentIndex, group: K, id: string) => load(group, id, index),
     loadToday: () => loadIndexed<TodayProjection>('today.json'),
     loadRoute: () => loadIndexed<RouteProjection>('route.json'),
     loadChapter: (id: string) => load('deep', id),
@@ -206,6 +233,6 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 }
 
 export const {
-  loadIndex, onContentUpdated, loadToday, loadRoute, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
+  loadIndex, revalidateIndex, onContentUpdated, currentContentHash, loadFragment, loadToday, loadRoute, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
   loadDictionary, loadEndings, loadSearch,
 } = createContentClient();

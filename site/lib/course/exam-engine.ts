@@ -47,15 +47,19 @@ function arrangeChoices(paper:ExamPaper,sessionId:string){
  }
 }
 
+export function requestedExamProfileVersion(payload: Record<string, unknown>): string | undefined {
+  if (typeof payload.profileVersion === 'string') return payload.profileVersion;
+  const profile = payload.profile;
+  if (profile && typeof profile === 'object' && 'version' in profile) return String(profile.version);
+}
+
 export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,ExamPaper>,profile:ExamProfile,sessions:Record<string,ExamSession>,at:string,profiles?:Map<string,ExamProfile>):Record<string,unknown>{
  const action=text(p.action,30);const sessionId=id(p.sessionId);
  if(action==='start'){
   if(sessions[sessionId])throw new Error('Такая попытка уже существует');
   const paperId=id(p.paperId);const paperVersion=text(p.paperVersion,30);const paper=papers.get(paperId+'@'+paperVersion);if(!paper)throw new Error('Версия пробника недоступна');
   if(p.mode!=='learning'&&p.mode!=='timed')throw new Error('Выбери режим пробника');
-  const requestedVersion=typeof p.profileVersion==='string'?p.profileVersion:
-   p.profile&&typeof p.profile==='object'&&'version' in p.profile?String(p.profile.version):undefined;
-  const version=requestedVersion??paper.profileVersion??profile.version;
+  const version=requestedExamProfileVersion(p)??paper.profileVersion??profile.version;
   if(paper.profileVersion&&version!==paper.profileVersion)throw new Error('Вариант относится к другой версии профиля');
   const selectedProfile=version===profile.version?profile:profiles?.get(version);
   if(!selectedProfile)throw new Error('Версия профиля этого пробника недоступна для восстановления');

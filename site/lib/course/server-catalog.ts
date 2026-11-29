@@ -5,7 +5,8 @@ import type {GradingCatalog} from './record-engine.ts';
 type Encoded<T> = T extends Map<infer Key, infer Value> ? [Key, Value][]
   : T extends Set<infer Value> ? Value[]
   : T;
-type CatalogFields = Omit<Required<GradingCatalog>, 'endingCards' | 'transferPrompt'>;
+type ServerCatalog = Required<Omit<GradingCatalog, 'assertPreloaded'>>;
+type CatalogFields = Omit<ServerCatalog, 'endingCards' | 'transferPrompt'>;
 type GradingData = {[Field in keyof CatalogFields]: Encoded<CatalogFields[Field]>} & {
   endingCards: (EndingAnswerKey & {id: string})[];
   transferPrompts: [string, string][];
@@ -15,9 +16,9 @@ type GradingData = {[Field in keyof CatalogFields]: Encoded<CatalogFields[Field]
 // catalog parity tests verify the generated projection against its sources.
 const data = generated as unknown as GradingData;
 
-let cached: Required<GradingCatalog> | undefined;
+let cached: ServerCatalog | undefined;
 
-export function serverCatalog(): Required<GradingCatalog> {
+export function serverCatalog(): ServerCatalog {
   if (cached) return cached;
   const transferPrompts = new Map(data.transferPrompts);
   cached = {

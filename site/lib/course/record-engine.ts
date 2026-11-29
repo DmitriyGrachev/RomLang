@@ -13,6 +13,7 @@ type ExerciseKey = Pick<ExerciseItem,'answers'|'strictSpelling'|'tag'|'skill'> &
 type MissionPath = {variants: {nodes: {id: string; options: Pick<Mission['variants'][number]['nodes'][number]['options'][number],'good'|'next'>[]}[]}[]};
 
 export type Catalog = {
+  assertPreloaded?: (events: readonly LearningEvent[]) => void;
   examPapers?: Map<string, ExamPaper>;
   examProfile?: ExamProfile;
   examProfiles?: Map<string, ExamProfile>;
@@ -39,6 +40,7 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):Learn
  if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-zA-Z0-9_.:-]{1,100}$/.test(e.id))throw new Error('Некорректный ID события');
  if(!Number.isFinite(Date.parse(e.at))||Date.parse(e.at)>Date.now()+60000)throw new Error('Некорректная дата');
  const p=e.payload;if(!p||typeof p!=='object'||Array.isArray(p))throw new Error('Некорректное событие');
+ c.assertPreloaded?.([e]);
  let q:Record<string,unknown>={};
  switch(e.type){
  case 'study':q=validateStudyPayload(p,c.studyChapters??new Map(),s.study,e.at,c.transferPrompt);break;
@@ -141,7 +143,8 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):Learn
 }
 export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[]){
  const s=emptySnapshot();const seen=new Set<string>();const xpItems=new Set<string>();
- const append=(e:LearningEvent)=>{if(seen.has(e.id))return;seen.add(e.id);s.events.push(e);const p=e.payload;
+ const append=(e:LearningEvent)=>{if(seen.has(e.id))return;const p=e.payload;
+ c.assertPreloaded?.([e]);
  switch(e.type){
  case 'study':s.study.push({...p,id:e.id,at:e.at} as StudyEvidence);break;
  case 'exam':applyExamEvent(s.exams,e);break;
@@ -214,6 +217,9 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[]){
  case 'mission':{if(Number(p.good)===0)break;const id=String(p.missionId)+'.'+p.variant;if(!s.missions[id])s.xp+=15;s.missions[id]={at:e.at,good:Number(p.good),total:Number(p.total),variant:Number(p.variant),mode:String(p.mode||'independent'),assisted:p.assisted===true};break;}
  case 'realLife':s.realLife[String(p.missionId)]=String(p.text);break;
  }
+ // Catalog-backed branches resolve their lookups before writing progress.
+ // A missing fragment must leave the event eligible for retry.
+ seen.add(e.id);s.events.push(e);
  };
  events.forEach(append);return {snapshot:s,append};
 }

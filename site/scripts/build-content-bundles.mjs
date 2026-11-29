@@ -44,7 +44,7 @@ function exerciseMembership({id, objectiveId, familyId, mode, practiceRevision})
   return {id, objectiveId, familyId, mode, practiceRevision};
 }
 
-function gradingCatalog() {
+export function gradingCatalog() {
   const rubricKeys = rubric => rubric.map(({key}) => ({key}));
   const listeningKeys = questions => questions.map(({answers}) => ({answers}));
   const studyChapters = deepChapters.map(chapter => {
@@ -105,6 +105,7 @@ function todayProjection() {
     chapters: deepChapters.map(chapter => ({
       id: chapter.id,
       summary: chapter.summary,
+      examples: chapter.examples.slice(0, 1).map(({ro, ru}) => ({ro, ru})),
       objectives: chapter.objectives.map(({id, label}) => ({id, label})),
       exercises: chapter.exercises.map(exerciseMembership),
       lifeId: lifeUnits.find(unit => chapter.legacyLessonIds.includes(unit.anchorLessonId))?.id,
@@ -284,7 +285,6 @@ export function buildContentBundles(out) {
   };
   const root = new Map([
     ['index.json', json(index)],
-    ['grading-catalog.json', json(gradingCatalog())],
   ]);
   const bundles = new Map([...items].map(([path, contents]) => [bundlePaths[path], contents]));
   const contentHash = hashContent(new Map([...root, ...bundles]));

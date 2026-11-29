@@ -7,7 +7,7 @@ import {catalog, modules, wordMap} from '../lib/course/data.ts';
 import {coverageLink} from '../lib/course/coverage-material.ts';
 import {deepSources} from '../lib/course/deep.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
-import {buildContentBundles, hashContent} from './build-content-bundles.mjs';
+import {buildContentBundles, gradingCatalog, hashContent} from './build-content-bundles.mjs';
 
 function readBundles(directory, prefix = '') {
   const files = new Map();
@@ -147,11 +147,20 @@ try {
     modules.map(({id, lexical_coverage}) => [id, lexical_coverage]),
     'Module lexical coverage differs from the curriculum',
   );
-  verifyMembership(verifyHash(files), index.fragmentOwners.exerciseBundles);
+  const items = verifyHash(files);
+  verifyMembership(items, index.fragmentOwners.exerciseBundles);
+  assert.deepStrictEqual(
+    items.get('today.json').chapters.map(({id, examples}) => [id, examples]),
+    [...catalog.studyChapters.values()].map(chapter => [
+      chapter.id, chapter.examples.slice(0, 1).map(({ro, ru}) => ({ro, ru})),
+    ]),
+    'Today must include each selectable chapter’s first Romanian/Russian example',
+  );
   // Grading/replay equivalence of the compact catalog lives in tests/server-catalog.test.ts.
   const serverOutput = new URL('../.generated/server/grading-catalog.json', import.meta.url);
-  assert.equal(readFileSync(serverOutput, 'utf8'), files.get('grading-catalog.json'),
-    'Server grading catalog differs from the full bundle generation');
+  assert(!files.has('grading-catalog.json'), 'Public content includes the server grading catalog');
+  assert.equal(readFileSync(serverOutput, 'utf8'), JSON.stringify(gradingCatalog()) + '\n',
+    'Generated server grading catalog differs from its source projection');
   console.log(`Verified ${files.size} files, SHA-256, deterministic output and server catalog bytes.`);} finally {
   rmSync(temporary, {recursive: true, force: true});
 }
