@@ -171,3 +171,33 @@ test('a v2 ETag from before the replay version forces a fresh GET at the same re
   assert.ok(etag && etag !== obsolete);
   assert.equal((await GET(request(etag))).status, 304);
 });
+
+test('v1 and v2 accept a live review dated before its card and later unrelated writes', async t => {
+  const {POST} = await import('../app/api/learning/route.ts');
+  const expectedAccountScope = await learningAccountScope(userId);
+  const cardId = 'custom.backdated';
+  const card = {
+    id: 'create-card', type: 'customCard', at: event.at,
+    payload: {cardId, action: 'upsert', ro: 'mere', ru: 'яблоки'},
+  };
+  const review = {
+    id: 'review-card', type: 'wordReview',
+    at: new Date(Date.parse(card.at) - 30_000).toISOString(),
+    payload: {wordId: cardId, mode: 'recall', answer: 'mere'},
+  };
+  const later = {...event, at: new Date(Date.parse(card.at) + 30_000).toISOString()};
+
+  for (const path of ['/api/learning', '/api/learning?v=2']) {
+    await t.test(path, async () => {
+      store = new MemoryLearningStore();
+      for (const [baseRevision, entry] of [card, review, later].entries()) {
+        const response = await POST(new Request('https://app.local' + path, {
+          method: 'POST',
+          body: JSON.stringify({baseRevision, expectedAccountScope, events: [entry]}),
+        }));
+        assert.equal(response.status, 200, await response.text());
+        assert.equal(await store.count(userId), baseRevision + 1);
+      }
+    });
+  }
+});
