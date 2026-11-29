@@ -141,6 +141,26 @@ test('maintenance waits for familiar tasks after hints and keeps the original de
   assert.equal(item.overdueDays, 20);
 });
 
+test('maintenance starts after three credited Bucharest days crossing UTC midnight', () => {
+  const {snapshot, record, attempt} = seed();
+  attempt('c1', -29);
+  attempt('c2', -29);
+  const check = (family: string, at: string) => record('study', at, {
+    chapterId: chapter.id, action: 'attempt', exerciseId: `${chapter.id}.${family}`, answer: exercises[0].answers[0],
+  });
+  check('r1', '2026-01-03T12:00:00Z');
+  check('r2', '2026-01-04T23:30:00Z');
+  check('r3', '2026-01-05T00:30:00Z');
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].retained, true);
+  const [shortReview] = objectiveSource.items(snapshot, Date.parse('2026-01-26T00:30:00Z'), catalog);
+  assert.equal(shortReview.reason, 'due');
+
+  check('r4', '2026-01-06T00:30:00Z');
+  const [maintenance] = objectiveSource.items(snapshot, Date.parse('2026-03-06T22:00:00Z'), catalog);
+  assert.equal(maintenance.reason, 'maintenance');
+  assert.equal(maintenance.due, '2026-03-06T22:00:00.000Z');
+});
+
 test('an overdue maintenance item persists until an eligible success or a failure', () => {
   const {snapshot, attempt, completeShortCycle} = seed();
   completeShortCycle();

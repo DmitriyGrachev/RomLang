@@ -1,4 +1,5 @@
 import {coverageLink} from './coverage-material.ts';
+import {bucharestDay} from './daily-study.ts';
 import {writingAssignment} from './deep-writing.ts';
 import {omitsRomanianMarks} from './engine.ts';
 import {currentPracticeRevision} from './practice-progress.ts';
@@ -123,9 +124,13 @@ function goalEvidence(items:StudyEvidence[]){
  let independent=false,retained=false,achieved=false,lastFailed:StudyEvidence|undefined;
  let lastCorrectFamily:string|undefined;
  const retentionDays=new Map<string,StudyEvidence>();
+ const maintenanceDays = new Set<string>();
+ let maintenanceAnchor: StudyEvidence | undefined;
  for(const e of eligible){
   if(e.status!=='correct'){
    independent=false;retained=false;lastFailed=e;lastCorrectFamily=undefined;retentionDays.clear();
+   maintenanceDays.clear();
+   maintenanceAnchor = undefined;
    continue;
   }
   // Previous independent demonstrations remain evidence. A failure requires a
@@ -138,10 +143,15 @@ function goalEvidence(items:StudyEvidence[]){
    retained=true;
    const day=e.at.slice(0,10);
    if(!retentionDays.has(day))retentionDays.set(day,e);
+   const maintenanceDay = bucharestDay(e.at);
+   if (maintenanceDay && !maintenanceAnchor) {
+    maintenanceDays.add(maintenanceDay);
+    if (maintenanceDays.size === 3) maintenanceAnchor = e;
+   }
   }
  }
  const recent=eligible.slice(-2);
- return {independent,retained,readyAt,eligible,retentionDays,lastFailed,accuracy:recent.length?recent.filter(e=>e.status==='correct').length/recent.length:0};
+ return {independent,retained,readyAt,eligible,retentionDays,maintenanceAnchor,lastFailed,accuracy:recent.length?recent.filter(e=>e.status==='correct').length/recent.length:0};
 }
 
 export function objectiveProgress(chapter:DeepChapter,history:StudyEvidence[]){
@@ -215,7 +225,7 @@ export function objectiveReviewSchedules(chapter: DeepChapter, history: StudyEvi
   const items = byGoal.get(id);
   if (!items) return [];
   const progress = goalEvidence(items);
-  const maintenanceAnchor = [...progress.retentionDays.values()][2];
+  const {maintenanceAnchor} = progress;
   const review = scheduledObjectiveReview(id, items, history, chapter, progress);
   const checks = chapter.exercises.filter(e => e.objectiveId === id && e.mode === (maintenanceAnchor ? 'retention' : review?.mode));
   const eligibleAt = Math.min(...checks.map(item => {
