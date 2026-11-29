@@ -46,8 +46,8 @@ test('export traverses ties on at and createdAt and ends on an exact page bounda
     stored(preference('b'), later),
     stored(preference('a', 75, later), at),
   ];
-  await store.insert(user, [...rows].reverse());
-  await store.insert('other', [stored(preference('private'))]);
+  await store.commit(user, 0, [...rows].reverse());
+  await store.commit('other', 0, [stored(preference('private'))]);
   const first = await exportPage(store, user, {limit: 2});
   assert.deepEqual(first, {events: [rows[0].event, rows[2].event], next: rows[2].key});
   const second = await exportPage(store, user, {after: first.next!, limit: 2});
@@ -60,8 +60,8 @@ test('export traverses ties on at and createdAt and ends on an exact page bounda
 test('receipts match unique IDs owned by the requesting user', async () => {
   const store = new MemoryLearningStore();
   const own = preference('shared', 60);
-  await store.insert(user, [stored(own), stored(preference('own-unrequested'))]);
-  await store.insert('other', [stored(preference('shared', 90)), stored(preference('private'))]);
+  await store.commit(user, 0, [stored(own), stored(preference('own-unrequested'))]);
+  await store.commit('other', 0, [stored(preference('shared', 90)), stored(preference('private'))]);
   assert.deepEqual(await eventsByIds(store, user, ['shared', 'private', 'missing', 'shared']), [own]);
   await assert.rejects(eventsByIds(store, user, Array(201).fill('shared')), RangeError);
 });
@@ -86,7 +86,7 @@ test('a paged export restores the identical envelope and same-time dependencies'
 test('import skips stored and batch duplicates before validation and validates against stored state', async () => {
   const store = new MemoryLearningStore();
   await importEvents(store, user, catalog, [card], now);
-  await store.insert('other', [stored(review)]);
+  await store.commit('other', 0, [stored(review)]);
   const invalidDuplicate = {...card, payload: {}};
   const invalidRepeatedReview = {...review, payload: {}};
   assert.deepEqual(
@@ -103,6 +103,17 @@ test('an invalid event rejects the batch before any new events are written', asy
   await assert.rejects(importEvents(store, user, catalog, [card, preference('bad', 5, later)], now));
   assert.equal(await store.count(user), 1);
   assert.deepEqual(await eventsByIds(store, user, [card.id]), []);
+});
+
+test('concurrent imports report only events they actually inserted', async () => {
+  const store = new MemoryLearningStore();
+  const replies = await Promise.all([1, 2].map(() =>
+    importEvents(store, user, catalog, [card], now),
+  ));
+  assert.deepEqual(replies.sort((a, b) => b.accepted - a.accepted), [
+    {accepted: 1, skipped: 0}, {accepted: 0, skipped: 1},
+  ]);
+  assert.equal(await store.count(user), 1);
 });
 
 test('import accepts exactly 5000 events, rejects larger input and reads stored history across pages', async () => {

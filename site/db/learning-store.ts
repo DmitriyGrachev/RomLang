@@ -2,7 +2,7 @@ import {and, asc, count, eq, inArray, sql} from 'drizzle-orm';
 import type {LearningStore, StoredEvent} from '../lib/course/learning-store';
 import type {LearningEvent} from '../lib/course/types';
 import {getDb} from './index';
-import {learningEvents} from './schema';
+import {learningCommits, learningEvents} from './schema';
 
 function fromRow(row: typeof learningEvents.$inferSelect): StoredEvent {
   const {id, type, at, createdAt, payload} = row;
@@ -45,9 +45,12 @@ export function createD1LearningStore(db = getDb()): LearningStore {
       return rows;
     },
 
-    async insert(userId, rows) {
-      const inserted: string[] = [];
-      // Six bindings per row. A 100-event POST fits in one atomic D1 batch.
+    async commit(userId, baseRevision, rows) {
+      if (!rows.length) return {inserted: []};
+      const guard = db.insert(learningCommits).values({
+        userId, baseRevision, createdAt: new Date().toISOString(),
+      });
+      // Six bindings per row, below D1's 100-parameter limit.
       const insert = (offset: number) => db.insert(learningEvents)
         .values(rows.slice(offset, offset + 15).map(({event, key}) => ({
           userId,
@@ -59,20 +62,27 @@ export function createD1LearningStore(db = getDb()): LearningStore {
         })))
         .onConflictDoNothing()
         .returning({id: learningEvents.id});
-      for (let offset = 0; offset < rows.length;) {
-        const first = insert(offset);
-        offset += 15;
-        const rest: (typeof first)[] = [];
-        while (offset < rows.length && rest.length < 49) {
-          rest.push(insert(offset));
-          offset += 15;
+      const writes = [];
+      for (let offset = 0; offset < rows.length; offset += 15) writes.push(insert(offset));
+      // An all-duplicate batch leaves the revision available for a later write.
+      const releaseIfUnchanged = db.delete(learningCommits).where(and(
+        eq(learningCommits.userId, userId),
+        eq(learningCommits.baseRevision, baseRevision),
+        sql`(${db.select({count: count()}).from(learningEvents).where(eq(learningEvents.userId, userId))}) = ${baseRevision}`,
+      ));
+      try {
+        const [, ...results] = await db.batch([guard, ...writes, releaseIfUnchanged]);
+        return {inserted: results.slice(0, writes.length).flatMap(result =>
+          (result as {id: string}[]).map(({id}) => id),
+        )};
+      } catch (error) {
+        for (let cause = error; cause instanceof Error; cause = cause.cause) {
+          if (cause.message.includes('UNIQUE constraint failed: learning_commits.user_id, learning_commits.base_revision')) {
+            return {conflict: true};
+          }
         }
-        const results = await db.batch([first, ...rest]);
-        for (const result of results) {
-          for (const {id} of result) inserted.push(id);
-        }
+        throw error;
       }
-      return inserted;
     },
   };
 }

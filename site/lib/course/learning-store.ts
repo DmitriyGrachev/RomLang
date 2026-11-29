@@ -8,7 +8,32 @@ export interface LearningStore {
   count(userId: string): Promise<number>;
   readOrdered(userId: string, options: OrderedPage): Promise<StoredEvent[]>;
   readByIds(userId: string, ids: string[]): Promise<StoredEvent[]>;
-  insert(userId: string, rows: StoredEvent[]): Promise<string[]>;
+  commit(userId: string, baseRevision: number, rows: StoredEvent[]): Promise<{inserted: string[]} | {conflict: true}>;
+}
+
+export class LearningBusyError extends Error {
+  readonly code = 'busy';
+
+  constructor() {
+    super('Прогресс обновляется. Попробуйте ещё раз.');
+  }
+}
+
+export async function commitLearningEvents<T extends {revision: number; fresh: StoredEvent[]}>(
+  store: LearningStore,
+  userId: string,
+  prepare: () => Promise<T>,
+) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const prepared = await prepare();
+    if (!prepared.fresh.length) return {...prepared, inserted: new Set<string>()};
+    const result = await store.commit(userId, prepared.revision, prepared.fresh);
+    if ('inserted' in result) return {...prepared, inserted: new Set(result.inserted)};
+    if (attempt < 2) {
+      await new Promise(resolve => setTimeout(resolve, 5 + Math.random() * 15));
+    }
+  }
+  throw new LearningBusyError();
 }
 
 export async function readAll(store: LearningStore, userId: string): Promise<StoredEvent[]> {
@@ -58,8 +83,9 @@ export class MemoryLearningStore implements LearningStore {
     });
   }
 
-  async insert(userId: string, rows: StoredEvent[]) {
+  async commit(userId: string, baseRevision: number, rows: StoredEvent[]) {
     let events = this.users.get(userId);
+    if ((events?.size ?? 0) !== baseRevision) return {conflict: true} as const;
     if (!events) this.users.set(userId, events = new Map());
     const inserted: string[] = [];
     for (const row of rows) {
@@ -67,6 +93,6 @@ export class MemoryLearningStore implements LearningStore {
       events.set(row.event.id, row);
       inserted.push(row.event.id);
     }
-    return inserted;
+    return {inserted};
   }
 }

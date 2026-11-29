@@ -1,5 +1,5 @@
 import {envelopeFromEvents, type OrderKey} from './learning-state.ts';
-import type {LearningStore, StoredEvent} from './learning-store.ts';
+import {commitLearningEvents, readAll, type LearningStore, type StoredEvent} from './learning-store.ts';
 import {createAccumulator, validateEvent, type Catalog} from './records.ts';
 import type {LearningEvent} from './types.ts';
 
@@ -46,36 +46,29 @@ export async function importEvents(
   }
   if (!events.length) return {accepted: 0, skipped: 0};
 
-  const existing: StoredEvent[] = [];
-  let after: OrderKey | undefined;
-  for (;;) {
-    const page = await store.readOrdered(userId, {after, limit: EXPORT_PAGE_LIMIT});
-    if (!page.length) break;
-    existing.push(...page);
-    after = page[page.length - 1].key;
-  }
-
-  const envelope = envelopeFromEvents(catalog, existing);
-  // As in v1, validate against the full stored state, even for backdated imports.
-  const accumulator = createAccumulator(catalog, [], {
-    snapshot: {...envelope.state, events: []},
-    xpItems: envelope.xpItems,
-  }, false);
-  const seen = new Set(existing.map(({event}) => event.id));
   const ordered = events.map(raw => {
     const time = typeof raw?.at === 'string' ? Date.parse(raw.at) : NaN;
     return {raw, time: Number.isFinite(time) ? time : Infinity};
   }).sort((a, b) => a.time - b.time);
-  const fresh: StoredEvent[] = [];
-  for (const {raw} of ordered) {
-    if (seen.has(raw?.id)) continue;
-    const event = validateEvent(raw, catalog, accumulator.snapshot);
-    const createdAt = `${now}:${String(fresh.length).padStart(6, '0')}`;
-    fresh.push({event, key: {at: event.at, createdAt, id: event.id}});
-    seen.add(event.id);
-    accumulator.append(event);
-  }
-
-  if (fresh.length) await store.insert(userId, fresh);
-  return {accepted: fresh.length, skipped: events.length - fresh.length};
+  const {inserted} = await commitLearningEvents(store, userId, async () => {
+    const existing = await readAll(store, userId);
+    const envelope = envelopeFromEvents(catalog, existing);
+    // Validate against the full stored state, even for backdated imports.
+    const accumulator = createAccumulator(catalog, [], {
+      snapshot: {...envelope.state, events: []},
+      xpItems: envelope.xpItems,
+    }, false);
+    const seen = new Set(existing.map(({event}) => event.id));
+    const fresh: StoredEvent[] = [];
+    for (const {raw} of ordered) {
+      if (seen.has(raw?.id)) continue;
+      const event = validateEvent(raw, catalog, accumulator.snapshot);
+      const createdAt = `${now}:${String(fresh.length).padStart(6, '0')}`;
+      fresh.push({event, key: {at: event.at, createdAt, id: event.id}});
+      seen.add(event.id);
+      accumulator.append(event);
+    }
+    return {revision: existing.length, fresh};
+  });
+  return {accepted: inserted.size, skipped: events.length - inserted.size};
 }

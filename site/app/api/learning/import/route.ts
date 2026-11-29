@@ -3,6 +3,7 @@ import {getChatGPTUser} from '../../../chatgpt-auth';
 import {assertLearningAccountScope, AccountScopeError, learningAccountScope} from '../../../../lib/course/account-scope';
 import {catalog} from '../../../../lib/course/data';
 import {importEvents, IMPORT_EVENTS_LIMIT} from '../../../../lib/course/learning-io';
+import {LearningBusyError} from '../../../../lib/course/learning-store';
 import {readBoundedBody, BodyLimitError} from '../../../../lib/course/request-body';
 import type {LearningEvent} from '../../../../lib/course/types';
 import {createD1Store, noCache, signInRequired} from '../io-route';
@@ -31,11 +32,12 @@ export async function POST(request: Request) {
     const result = await importEvents(createD1Store(), user.userId, catalog, body.events, new Date().toISOString());
     return NextResponse.json(result, {headers: noCache});
   } catch (error) {
+    const conflict = error instanceof AccountScopeError || error instanceof LearningBusyError;
     return NextResponse.json({
       error: error instanceof Error ? error.message : 'Не удалось сохранить прогресс',
-      ...(error instanceof AccountScopeError ? {code: error.code} : {}),
+      ...(conflict ? {code: error.code} : {}),
     }, {
-      status: error instanceof BodyLimitError ? 413 : error instanceof AccountScopeError ? 409 : 400,
+      status: error instanceof BodyLimitError ? 413 : conflict ? 409 : 400,
       headers: noCache,
     });
   }

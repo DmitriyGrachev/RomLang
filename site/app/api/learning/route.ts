@@ -5,11 +5,12 @@ import {getDb} from '../../../db';
 import {createD1LearningStore} from '../../../db/learning-store';
 import {learningEvents} from '../../../db/schema';
 import {catalog,courseVersion} from '../../../lib/course/data';
-import {reduceEvents,validateEvent,createAccumulator} from '../../../lib/course/records';
+import {reduceEvents} from '../../../lib/course/records';
 import type {LearningEvent} from '../../../lib/course/types';
 import {readBoundedBody,BodyLimitError} from '../../../lib/course/request-body';
 import {learningAccountScope,assertLearningPostAccountScope,learningStateETag,AccountScopeError} from '../../../lib/course/account-scope';
 import {getStateV2,postEventsV2} from '../../../lib/course/learning-sync-v2';
+import {LearningBusyError} from '../../../lib/course/learning-store';
 export const dynamic='force-dynamic';
 const noCache={'Cache-Control':'private, no-store'};
 async function read(userId:string){const rows=await getDb().select().from(learningEvents).where(eq(learningEvents.userId,userId)).orderBy(asc(learningEvents.at),asc(learningEvents.createdAt),asc(learningEvents.id));return rows.map(r=>({id:r.id,type:r.type,at:r.at,payload:JSON.parse(r.payload)} as LearningEvent))}
@@ -50,9 +51,7 @@ export async function POST(request:Request){
    const result = await postEventsV2(createD1LearningStore(), user.userId, catalog, body, new Date().toISOString());
    return NextResponse.json({courseVersion, accountScope, ...result}, {headers: noCache});
  }
- const existing=await read(user.userId);const seen=new Set(existing.map(e=>e.id));const accumulator=createAccumulator(catalog,existing);let state=accumulator.snapshot;const fresh:LearningEvent[]=[];
- for(const rawEvent of body.events){if(seen.has(rawEvent?.id))continue;const e=validateEvent(rawEvent,catalog,state);fresh.push(e);seen.add(e.id);accumulator.append(e);state=accumulator.snapshot}
- if(fresh.length){const db=getDb();const now=new Date().toISOString();for(let i=0;i<fresh.length;i+=50){const statements=fresh.slice(i,i+50).map((e,j)=>db.insert(learningEvents).values({userId:user.userId,id:e.id,type:e.type,payload:JSON.stringify(e.payload),at:e.at,createdAt:`${now}:${String(i+j).padStart(6,'0')}`}).onConflictDoNothing());await db.batch(statements as [typeof statements[number],...typeof statements])}}
+ await postEventsV2(createD1LearningStore(), user.userId, catalog, {baseRevision: 0, events: body.events}, new Date().toISOString());
  return NextResponse.json({courseVersion,accountScope,snapshot:reduceEvents(await read(user.userId),catalog)},{headers:noCache});
- }catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Не удалось сохранить прогресс',...(e instanceof AccountScopeError?{code:e.code}:{})},{status:e instanceof BodyLimitError?413:e instanceof AccountScopeError?409:400,headers:noCache})}
+ }catch(e){const conflict=e instanceof AccountScopeError||e instanceof LearningBusyError;return NextResponse.json({error:e instanceof Error?e.message:'Не удалось сохранить прогресс',...(conflict?{code:e.code}:{})},{status:e instanceof BodyLimitError?413:conflict?409:400,headers:noCache})}
 }
