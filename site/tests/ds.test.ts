@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { register } from "node:module";
 import { test } from "node:test";
 import { createElement } from "react";
@@ -150,6 +151,18 @@ test("DrawerPanel renders a dialog labelled by the article heading", () => {
   assert.doesNotMatch(html, / open=""/);
   assert.match(html, /aria-label="Закрыть учебник"/);
   assert.match(html, /<article[^>]*>Значение/);
+});
+
+test("Drawer shadow and backdrop use tokens in all theme modes", () => {
+  const css = readFileSync(new URL("../app/ds/tokens.css", import.meta.url), "utf8");
+  for (const selector of [':root, [data-theme="light"]', ':root:not([data-theme="light"])', '[data-theme="dark"]']) {
+    const block = css.split(`${selector} {`)[1]?.split("}")[0];
+    assert.ok(block, selector);
+    assert.match(block, /--rl-ds-drawer-shadow:\s*[^;]+;/);
+    assert.match(block, /--rl-ds-drawer-backdrop:\s*[^;]+;/);
+  }
+  assert.match(css, /\.rl-ds-drawer\s*\{[^}]*box-shadow: var\(--rl-ds-drawer-shadow\)/);
+  assert.match(css, /\.rl-ds-drawer::backdrop\s*\{[^}]*background: var\(--rl-ds-drawer-backdrop\)/);
 });
 
 function keyboardEvent(key: string, overrides: Partial<KeyboardEvent> = {}) {

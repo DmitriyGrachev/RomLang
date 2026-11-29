@@ -26,6 +26,8 @@
   --rl-ds-green-soft: #E1F2E8;
   --rl-ds-amber: #9A5A00;
   --rl-ds-amber-soft: #FDEFD6;
+  --rl-ds-drawer-shadow: -12px 0 40px rgb(0 0 0 / .12);
+  --rl-ds-drawer-backdrop: rgb(0 0 0 / .22);
   --rl-ds-scheme: light;
 }
 
@@ -51,6 +53,8 @@
     --rl-ds-green-soft: #16301F;
     --rl-ds-amber: #FFB54D;
     --rl-ds-amber-soft: #3A2A10;
+    --rl-ds-drawer-shadow: -12px 0 40px rgb(0 0 0 / .42);
+    --rl-ds-drawer-backdrop: rgb(0 0 0 / .48);
     --rl-ds-scheme: dark;
   }
 }
@@ -76,6 +80,8 @@
   --rl-ds-green-soft: #16301F;
   --rl-ds-amber: #FFB54D;
   --rl-ds-amber-soft: #3A2A10;
+  --rl-ds-drawer-shadow: -12px 0 40px rgb(0 0 0 / .42);
+  --rl-ds-drawer-backdrop: rgb(0 0 0 / .48);
   --rl-ds-scheme: dark;
 }
 
@@ -406,10 +412,10 @@
   inset-inline-start: auto;
   width: min(500px, 100%);
   border-inline-start: 1px solid var(--rl-ds-line);
-  box-shadow: -12px 0 40px rgb(0 0 0 / .12);
+  box-shadow: var(--rl-ds-drawer-shadow);
 }
 
-.rl-ds-drawer::backdrop { background: rgb(0 0 0 / .22); }
+.rl-ds-drawer::backdrop { background: var(--rl-ds-drawer-backdrop); }
 
 .rl-ds-drawer-top {
   display: flex;
