@@ -26,8 +26,9 @@ test('dev regenerates the index from edited nested content without restarting', 
     export function buildContentBundles(out) {
       mkdirSync(out, { recursive: true });
       writeFileSync(join(out, 'index.json'), contents);
-      return { contentHash: 'fixture' };
+      return { contentHash: 'fixture', bundlePaths: {} };
     }
+    // '--grading-only' (server catalog) is a no-op in this fixture.
     if (process.argv[2] === '--out') buildContentBundles(process.argv[3]);
   `);
   const chapter = join(root, 'content/deep/chapter.json');

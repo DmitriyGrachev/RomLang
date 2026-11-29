@@ -148,12 +148,10 @@ try {
     'Module lexical coverage differs from the curriculum',
   );
   verifyMembership(verifyHash(files), index.fragmentOwners.exerciseBundles);
-  const {generatedCount, supplementalCount} = await verifyGrading(JSON.parse(files.get('grading-catalog.json')));
+  // Grading/replay equivalence of the compact catalog lives in tests/server-catalog.test.ts.
   const serverOutput = new URL('../.generated/server/grading-catalog.json', import.meta.url);
   assert.equal(readFileSync(serverOutput, 'utf8'), files.get('grading-catalog.json'),
     'Server grading catalog differs from the full bundle generation');
-  console.log(`Verified ${files.size} files, SHA-256, deterministic output and server catalog bytes.`);
-  console.log(`${generatedCount} benchmark events + ${supplementalCount} supplemental events, 0 grading, validation or replay differences.`);
-} finally {
+  console.log(`Verified ${files.size} files, SHA-256, deterministic output and server catalog bytes.`);} finally {
   rmSync(temporary, {recursive: true, force: true});
 }
