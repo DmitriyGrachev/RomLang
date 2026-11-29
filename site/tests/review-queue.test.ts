@@ -250,3 +250,34 @@ test('overdue days advance at Bucharest midnight even on a 23-hour day', () => {
 test('empty state contributes zero items, backlog and minutes', () => {
   assert.deepEqual(buildDailyQueue(sources, emptySnapshot(), catalog, anchor, 10), {items: [], totalDue: 0, minutes: 0});
 });
+
+test('objective review scans 20,000 study events without revisiting other chapters', () => {
+  const {snapshot, attempt} = seed();
+  attempt('c1', -29);
+  const [example] = snapshot.study;
+  const chapters = Array.from({length: 120}, (_, i) => {
+    const id = `chapter.${i}`;
+    const goal = `${id}.o1`;
+    return {
+      ...chapter, id,
+      objectives: [{...chapter.objectives[0], id: goal}],
+      exercises: exercises.map(item => ({...item, id: `${id}.${item.familyId}`, objectiveId: goal})),
+    };
+  });
+  const largeCatalog = {...catalog, studyChapters: new Map(chapters.map(entry => [entry.id, entry]))};
+  let chapterReads = 0;
+  snapshot.study = Array.from({length: 20_000}, (_, i) => {
+    const {id, objectives, exercises} = chapters[i % chapters.length];
+    return {
+      ...example, id: `study.${i}`, action: i < chapters.length ? 'attempt' : 'view',
+      objectiveId: objectives[0].id, exerciseId: exercises[0].id,
+      get chapterId() { chapterReads++; return id; },
+    };
+  });
+  const started = performance.now();
+  const items = objectiveSource.items(snapshot, anchor, largeCatalog);
+  const elapsed = performance.now() - started;
+  assert.equal(items.length, chapters.length);
+  assert.ok(chapterReads <= 3 * snapshot.study.length, `${chapterReads} chapter reads`);
+  assert.ok(elapsed < 750, `objective review took ${elapsed.toFixed(1)} ms`);
+});

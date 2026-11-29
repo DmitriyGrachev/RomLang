@@ -89,12 +89,20 @@ function nextMaintenance(anchor: StudyEvidence, evidence: StudyEvidence[]): stri
 export const objectiveSource: ReviewSource = {
   kind: 'objective',
   items(snapshot, now, catalog) {
-    const history = snapshot.study.filter(event => Date.parse(event.at) <= now);
-    const chapterIds = new Set(history.filter(event => event.action === 'attempt').map(event => event.chapterId));
+    const historyByChapter = new Map<string, StudyEvidence[]>();
+    const chapterIds = new Set<string>();
+    for (const event of snapshot.study) {
+      if (!(Date.parse(event.at) <= now)) continue;
+      const chapterId = event.chapterId;
+      const history = historyByChapter.get(chapterId);
+      if (history) history.push(event);
+      else historyByChapter.set(chapterId, [event]);
+      if (event.action === 'attempt') chapterIds.add(chapterId);
+    }
     return [...chapterIds].flatMap(chapterId => {
       const chapter = catalog.studyChapters?.get(chapterId);
       if (!chapter) return [];
-      return objectiveReviewSchedules(chapter, history).flatMap(({id, review, failed, maintenanceAnchor, evidence, eligibleAt}) => {
+      return objectiveReviewSchedules(chapter, historyByChapter.get(chapterId)!).flatMap(({id, review, failed, maintenanceAnchor, evidence, eligibleAt}) => {
         if (!review || !(eligibleAt <= now)) return [];
         if (maintenanceAnchor) {
           return dueItem('objective', id, nextMaintenance(maintenanceAnchor, evidence), now, 60, 'maintenance');
