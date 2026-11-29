@@ -21,13 +21,16 @@ export async function GET(request: Request) {
   try {
     const accountScope = await learningAccountScope(user.userId);
     if (new URL(request.url).searchParams.get('v') === '2') {
-      const {revision, envelope} = await getStateV2(createD1LearningStore(), user.userId, catalog);
-      const etag = learningStateETag(revision, courseVersion, accountScope);
-      const headers = {...noCache, ETag: etag};
+      const store = createD1LearningStore();
       const tags = request.headers.get('if-none-match')?.split(',').map(tag => tag.trim());
-      if (tags?.some(tag => tag === '*' || tag === etag || tag === `W/${etag}`)) {
-        return new Response(null, {status: 304, headers});
+      if (tags?.length) {
+        const etag = learningStateETag(await store.count(user.userId), courseVersion, accountScope);
+        if (tags.some(tag => tag === '*' || tag === etag || tag === `W/${etag}`)) {
+          return new Response(null, {status: 304, headers: {...noCache, ETag: etag}});
+        }
       }
+      const {revision, envelope} = await getStateV2(store, user.userId, catalog);
+      const headers = {...noCache, ETag: learningStateETag(revision, courseVersion, accountScope)};
       return NextResponse.json({courseVersion, accountScope, revision, envelope}, {headers});
     }
     return NextResponse.json({courseVersion, accountScope, snapshot: await readSnapshot(createD1LearningStore(), user.userId)}, {headers: noCache});
@@ -45,6 +48,7 @@ export async function POST(request:Request){
  const isV2 = new URL(request.url).searchParams.get('v') === '2';
  // Legacy clients may keep their older event protocol; all new clients and new event families bind writes to their verified account.
  assertLearningPostAccountScope(isV2, body.expectedAccountScope, accountScope, body.events);
+ // In both versions, a validation error on a new event rejects the entire batch with HTTP 400.
  if (isV2) {
    if (!Number.isSafeInteger(body.baseRevision) || body.baseRevision < 0) {
      throw new Error('Некорректная ревизия прогресса');

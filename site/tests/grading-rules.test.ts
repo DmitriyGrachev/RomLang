@@ -87,8 +87,12 @@ test('stored spelling feedback retains the answer variant matched by the grader'
   assert.deepEqual(studyAnswerFeedback(answer, {...item, answers: [item.answers[0]]}, stored), {
     status: 'spelling', canonical: 'Victor nu este la gară?',
   });
-  assert.deepEqual(studyAnswerFeedback(answer, item, {...stored, canonical: undefined}), {
-    status: 'spelling', canonical: 'Nu este Victor la gară?',
+  const legacy = {...stored, canonical: undefined};
+  assert.deepEqual(studyAnswerFeedback(answer, item, legacy), {
+    status: 'spelling', canonical: 'Victor nu este la gară?',
+  });
+  assert.deepEqual(studyAnswerFeedback(answer, {...item, answers: [...item.answers, answer]}, legacy), {
+    status: 'spelling', canonical: 'Victor nu este la gară?',
   });
 });
 

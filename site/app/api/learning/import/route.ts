@@ -5,7 +5,6 @@ import {catalog} from '../../../../lib/course/data';
 import {importEvents, IMPORT_EVENTS_LIMIT} from '../../../../lib/course/learning-io';
 import {LearningBusyError} from '../../../../lib/course/learning-store';
 import {readBoundedBody, BodyLimitError} from '../../../../lib/course/request-body';
-import type {LearningEvent} from '../../../../lib/course/types';
 import {createD1Store, noCache, signInRequired} from '../io-route';
 
 export const dynamic = 'force-dynamic';
@@ -25,10 +24,7 @@ export async function POST(request: Request) {
       throw new Error('Ожидается список из не более 5000 событий');
     }
     const accountScope = await learningAccountScope(user.userId);
-    if (body.expectedAccountScope !== undefined ||
-        body.events.some((event: LearningEvent) => event?.type === 'study' || event?.type === 'exam' || event?.type === 'endingReview')) {
-      assertLearningAccountScope(body.expectedAccountScope, accountScope);
-    }
+    assertLearningAccountScope(body.expectedAccountScope, accountScope);
     const result = await importEvents(createD1Store(), user.userId, catalog, body.events, new Date().toISOString());
     return NextResponse.json(result, {headers: noCache});
   } catch (error) {
