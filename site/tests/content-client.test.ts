@@ -322,6 +322,51 @@ test('revalidates when a new study exercise is missing from an existing chapter'
   assert.equal(validateWithBoth([attempt], fresh)[0].payload.status, 'correct');
 });
 
+for (const [action, field] of [
+  ['help', 'targetId'],
+  ['review', 'targetId'],
+  ['review', 'objectiveId'],
+] as const) {
+  test(`rejects missing study ${action} ${field} before validation or replay`, async () => {
+    const { lazy, requests } = fixture();
+    const chapterId = 'G.A0.01';
+    const id = 'missing-chapter-item';
+    const event: LearningEvent = {
+      id: 'missing-study-reference', at: '2025-12-01T15:00:00.000Z', type: 'study',
+      payload: { chapterId, action, [field]: id, answer: 'Am fost la piata.' },
+    };
+    const error = { name: 'ContentVersionBehind', id };
+    await assert.rejects(lazy.preloadForEvents([event]), error);
+    assert.deepEqual(requests, [indexPath, itemPath('deep', chapterId), indexPath]);
+    const accumulator = createAccumulator(lazy);
+    const before = JSON.stringify(accumulator.snapshot);
+    const original = structuredClone(event);
+    assert.throws(() => validateEvent(event, lazy, accumulator.snapshot), error);
+    assert.throws(() => accumulator.append(event), error);
+    assert.equal(JSON.stringify(accumulator.snapshot), before);
+    assert.deepEqual(event, original);
+  });
+}
+
+test('accepts exercise and chapter-level help targets and reviews without a target', async () => {
+  const { lazy } = fixture();
+  const chapterId = 'G.A0.01';
+  const exerciseId = catalog.studyChapters.get(chapterId)!.exercises[0].id;
+  const targets = [exerciseId, ...['listen', 'writing', 'speaking'].flatMap(skill =>
+    ['main', 'transfer'].map(scenario => `${chapterId}.${skill}.${scenario}`))];
+  const help: LearningEvent[] = targets.map(targetId => ({
+    id: targetId, at: '2025-12-01T15:00:00.000Z', type: 'study',
+    payload: { chapterId, action: 'help', targetId },
+  }));
+  const review: LearningEvent = {
+    id: 'untargeted-review', at: '2025-12-01T15:00:00.000Z', type: 'study',
+    payload: { chapterId, action: 'review', answer: 'Am fost la piata.' },
+  };
+  const events = [...help, review];
+  await lazy.preloadForEvents(events);
+  assert.equal(validateWithBoth(events, lazy).length, events.length);
+});
+
 test('validates and replays 5,000 seeded events byte for byte with the full catalog', async () => {
   const raw: LearningEvent[] = [];
   const { events, rejections } = generate(5000, 1, (event: LearningEvent) => raw.push(event));

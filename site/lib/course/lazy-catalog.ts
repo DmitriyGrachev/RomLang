@@ -4,6 +4,7 @@ import type { DeepChapter } from './deep-types.ts';
 import type { EndingCard, EndingGroup } from './ending-cards.ts';
 import type { ExamPaper, ExamProfile } from './exam-types.ts';
 import type { Catalog } from './records.ts';
+import { hasStudyHelpTarget } from './study-validation.ts';
 import type { ExerciseItem, LearningEvent, Level, Mission, WordRecallItem } from './types.ts';
 import { writingCriteriaSchema, type WritingCriteriaSchema } from './writing.ts';
 
@@ -213,9 +214,22 @@ export class LazyCatalog implements Catalog {
         const owner: Fragment | undefined = this.chapterIds.has(p.chapterId) ? ['deep', p.chapterId] : undefined;
         const chapter = this.requireItem(owner, p.chapterId, this.studyChapters);
         if (typeof chapter === 'string' || !this.studyChapters.hasLoaded(p.chapterId)) return chapter;
-        const { exercises } = this.studyChapters.get(p.chapterId)!;
+        const loadedChapter = this.studyChapters.get(p.chapterId)!;
+        const { exercises, objectives } = loadedChapter;
         if (p.action === 'attempt' && typeof p.exerciseId === 'string' && !exercises.some(item => item.id === p.exerciseId)) {
           return p.exerciseId;
+        }
+        if (p.action === 'help' && typeof p.targetId === 'string' && !hasStudyHelpTarget(loadedChapter, p.targetId)) {
+          return p.targetId;
+        }
+        if (p.action === 'review') {
+          if (p.objectiveId !== undefined) {
+            if (typeof p.objectiveId === 'string' && !objectives.some(objective => objective.id === p.objectiveId)) {
+              return p.objectiveId;
+            }
+          } else if (typeof p.targetId === 'string' && !exercises.some(item => item.id === p.targetId)) {
+            return p.targetId;
+          }
         }
         return chapter;
       }

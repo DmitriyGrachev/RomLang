@@ -15,6 +15,12 @@ export type StudyValidationChapter = {
 };
 
 const DAY=86_400_000;
+export function hasStudyHelpTarget(chapter: Pick<StudyValidationChapter, 'id' | 'exercises'>, targetId: string): boolean {
+  return chapter.exercises.some(exercise => exercise.id === targetId) ||
+    ['listen.main', 'listen.transfer', 'writing.main', 'writing.transfer', 'speaking.main', 'speaking.transfer']
+      .some(suffix => targetId === `${chapter.id}.${suffix}`);
+}
+
 function readText(value:unknown,max:number,required=false){if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw new Error('Проверьте текст ответа');return value}
 export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,StudyValidationChapter>,history:StudyEvidence[],at:string,transferPrompt:(id:string)=>string|undefined):Record<string,unknown>{
  const chapterId=readText(p.chapterId,100,true);const chapter=chapters.get(chapterId);if(!chapter)throw new Error('Неизвестная глава');
@@ -34,8 +40,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
  }
  if(p.action==='help'){
   const targetId=readText(p.targetId,150,true);
-  const known=chapter.exercises.some(e=>e.id===targetId)||['listen.main','listen.transfer','writing.main','writing.transfer','speaking.main','speaking.transfer'].some(s=>targetId===chapterId+'.'+s);
-  if(!known)throw new Error('Неизвестная подсказка');
+  if(!hasStudyHelpTarget(chapter,targetId))throw new Error('Неизвестная подсказка');
   return {...base,targetId,assisted:true};
  }
  if(p.action==='attempt'){
