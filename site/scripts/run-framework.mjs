@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { readdirSync, realpathSync, rmSync } from "node:fs";
+import { readdirSync, realpathSync, rmSync, watch } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readExecutionProfile } from "./execution-profile.mjs";
@@ -21,6 +21,22 @@ for (const entry of readdirSync(publicContent, { withFileTypes: true })) {
     const path = resolve(contentRoot, entry.name);
     if (realpathSync(path) === path) rmSync(path, { recursive: true });
   }
+}
+
+if (command === "dev") {
+  let rebuildTimer;
+  const generator = fileURLToPath(new URL("./build-content-bundles.mjs", import.meta.url));
+  const watcher = watch(new URL("../content/", import.meta.url), { recursive: true, persistent: false }, () => {
+    clearTimeout(rebuildTimer);
+    rebuildTimer = setTimeout(() => {
+      // A fresh process reloads the generator's imported JSON after an edit.
+      const result = spawnSync(process.execPath, [
+        "--experimental-strip-types", generator, "--out", fileURLToPath(publicContent),
+      ], { stdio: "inherit" });
+      if (result.status !== 0) console.error("Could not regenerate content bundles", result.error ?? result.status);
+    }, 200);
+  });
+  watcher.on("error", error => console.error("Content watcher failed", error));
 }
 
 if (managedLinux && command === "build") {

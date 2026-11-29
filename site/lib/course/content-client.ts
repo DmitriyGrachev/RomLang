@@ -121,6 +121,14 @@ type ContentFetch = (path: string, init?: RequestInit) => Promise<Response>;
 
 export function createContentClient(fetchContent: ContentFetch = (path, init) => fetch(path, init)) {
   const cache = new Map<string, Promise<unknown>>();
+  const updates = new EventTarget();
+  const indexPath = '/content/index.json';
+
+  function onContentUpdated(listener: (index: ContentIndex) => void): () => void {
+    const handler = (event: Event) => listener((event as CustomEvent<ContentIndex>).detail);
+    updates.addEventListener('contentupdated', handler);
+    return () => updates.removeEventListener('contentupdated', handler);
+  }
 
   function read<T>(path: string, init?: RequestInit): Promise<T> {
     const cached = cache.get(path);
@@ -140,13 +148,32 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     return pending;
   }
 
-  const loadIndex = () => read<ContentIndex>('/content/index.json', { cache: 'no-cache' });
+  const loadIndex = () => read<ContentIndex>(indexPath, { cache: 'no-cache' });
 
   async function loadIndexed<T>(key: string): Promise<T> {
-    const { bundlePaths } = await loadIndex();
-    const path = bundlePaths[key];
-    if (!path) throw new ContentLoadError('missing', key);
-    return read<T>(`/content/${encodeURI(path)}`);
+    const initialIndex = loadIndex();
+    const { bundlePaths, contentHash } = await initialIndex;
+    const readFrom = (paths: Record<string, string>) => {
+      const path = paths[key];
+      if (!path) throw new ContentLoadError('missing', key);
+      return read<T>(`/content/${encodeURI(path)}`);
+    };
+    try {
+      return await readFrom(bundlePaths);
+    } catch (error) {
+      if (!(error instanceof ContentLoadError) || error.kind !== 'missing') throw error;
+      // After a deploy the cached index can point at removed files: refresh it once, signal, retry.
+      if (cache.get(indexPath) === initialIndex) {
+        cache.delete(indexPath);
+        const refreshed = await read<ContentIndex>(indexPath, { cache: 'no-store' });
+        if (refreshed.contentHash !== contentHash) {
+          updates.dispatchEvent(new CustomEvent('contentupdated', { detail: refreshed }));
+        }
+      }
+      const index = await loadIndex();
+      if (index.contentHash === contentHash) throw error;
+      return readFrom(index.bundlePaths);
+    }
   }
 
   async function load<K extends keyof Bundle>(group: K, id: string): Promise<Bundle[K]> {
@@ -164,6 +191,7 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 
   return {
     loadIndex,
+    onContentUpdated,
     loadToday: () => loadIndexed<TodayProjection>('today.json'),
     loadRoute: () => loadIndexed<RouteProjection>('route.json'),
     loadChapter: (id: string) => load('deep', id),
@@ -178,6 +206,6 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 }
 
 export const {
-  loadIndex, loadToday, loadRoute, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
+  loadIndex, onContentUpdated, loadToday, loadRoute, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
   loadDictionary, loadEndings, loadSearch,
 } = createContentClient();

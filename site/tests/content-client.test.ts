@@ -8,7 +8,7 @@ import { academyUnits } from '../lib/course/academy.ts';
 import { ContentLoadError, createContentClient } from '../lib/course/content-client.ts';
 import { catalog, examB2, lifeUnits, modules } from '../lib/course/data.ts';
 import { endingCards } from '../lib/course/ending-cards.ts';
-import { LazyCatalog } from '../lib/course/lazy-catalog.ts';
+import { FragmentNotLoaded, LazyCatalog } from '../lib/course/lazy-catalog.ts';
 import { createAccumulator, reduceEvents, validateEvent } from '../lib/course/records.ts';
 import type { LearningEvent } from '../lib/course/types.ts';
 import { generate } from '../scripts/bench-event-log.mjs';
@@ -76,9 +76,36 @@ test('loads Today and Route from the immutable paths in the index', async () => 
 });
 
 test('reports an unknown ID as missing', async () => {
-  const { client } = fixture();
+  const { client, requests } = fixture();
   await assert.rejects(client.loadLesson('absent'), (error: unknown) =>
     error instanceof ContentLoadError && error.kind === 'missing' && error.path === 'lesson/absent.json');
+  // An id absent from the cached index triggers exactly one index refresh before failing.
+  assert.deepEqual(requests, [indexPath, indexPath]);
+});
+
+test('refreshes a stale index once and signals the new content version', async () => {
+  const id = catalog.studyChapters.keys().next().value!;
+  const stale = `old/deep/${id}.json`;
+  const requests: [string, RequestCache | undefined][] = [];
+  const client = createContentClient(async (path, init) => {
+    requests.push([path, init?.cache]);
+    if (path === indexPath && init?.cache !== 'no-store') {
+      return Response.json({ contentHash: 'old', bundlePaths: { [`deep/${id}.json`]: stale } });
+    }
+    return fetchFromDisk(path);
+  });
+  const updates: string[] = [];
+  const unsubscribe = client.onContentUpdated(index => updates.push(index.contentHash));
+  const [first, second] = await Promise.all([client.loadChapter(id), client.loadChapter(id)]);
+  assert.equal(first.chapter.id, id);
+  assert.equal(first, second);
+  assert.equal((await client.loadIndex()).contentHash, contentHash);
+  assert.deepEqual(updates, [contentHash]);
+  assert.deepEqual(requests, [
+    [indexPath, 'no-cache'], [`/content/${encodeURI(stale)}`, undefined],
+    [indexPath, 'no-store'], [itemPath('deep', id), undefined],
+  ]);
+  unsubscribe();
 });
 
 test('reports network failures and retries the failed load', async () => {
@@ -121,6 +148,28 @@ test('preloads a cold attempt from its life bundle despite its teaching lesson o
   await lazy.preloadForEvents([attempt]);
   assert.deepEqual(requests, [indexPath, itemPath('life', 'LIFE.A1.SHOP')]);
   assert.equal(validateWithBoth([attempt], lazy).length, 1);
+});
+
+test('rejects partial replay before an unloaded indexed exercise can lose XP', async () => {
+  const { lazy } = fixture();
+  const exercise = catalog.exercises.get('A1.01.e1')!;
+  const attempt: LearningEvent = {
+    id: 'historical-attempt', at: '2025-12-01T15:00:00.000Z', type: 'attempt',
+    payload: { exerciseId: exercise.id, answer: exercise.answers[0] },
+  };
+  assert.throws(() => reduceEvents([attempt], lazy), FragmentNotLoaded);
+  await lazy.preloadForEvents([]);
+  assert.equal(lazy.exercises.get('unknown-id'), undefined);
+  assert.throws(() => lazy.exercises.has(exercise.id), FragmentNotLoaded);
+  assert.throws(() => reduceEvents([attempt], lazy), FragmentNotLoaded);
+  const accumulator = createAccumulator(lazy);
+  assert.throws(() => lazy.assertPreloaded([attempt]), FragmentNotLoaded);
+  assert.deepEqual(accumulator.snapshot.events, []);
+  await lazy.preloadForEvents([attempt]);
+  lazy.assertPreloaded([attempt]);
+  accumulator.append(attempt);
+  assert.equal(accumulator.snapshot.xp, 5);
+  assert.deepEqual(accumulator.snapshot, reduceEvents([attempt], catalog));
 });
 
 test('validates and replays 5,000 seeded events byte for byte with the full catalog', async () => {
