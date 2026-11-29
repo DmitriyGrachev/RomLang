@@ -19,7 +19,7 @@ if (generated.status !== 0) process.exit(generated.status ?? 1);
 const { buildContentBundles } = await import("./build-content-bundles.mjs");
 const publicContent = new URL("../public/content/", import.meta.url);
 const { bundlePaths } = buildContentBundles(fileURLToPath(publicContent));
-for (const name of ["today.json", "route.json"]) {
+for (const name of ["today.json", "route.json", "grading-catalog.json"]) {
   rmSync(new URL(name, publicContent), { force: true });
 }
 const activeDigests = new Set(Object.values(bundlePaths).map(path => path.split('/')[0]));
