@@ -206,6 +206,35 @@ test('assisted corrections keep word and ending failures at the front of the que
   assert.equal(endingSource.items(snapshot, later, catalog)[0].reason, 'due');
 });
 
+test('an independent success before the deadline leaves word and ending failures in the queue', () => {
+  const {snapshot, record} = seed();
+  const review = (days: number, correct: boolean, assisted = false) => {
+    record('wordReview', atDay(days), {wordId, mode: 'recall', answer: correct ? 'carte' : 'bilet', assisted});
+    record('endingReview', atDay(days), {cardId: ending.id, answer: correct ? ending.answers[0] : 'bilet', assisted});
+  };
+  review(0, false);
+  review(1, true, true);
+  review(1.5, true);
+
+  const replay = reduceEvents(snapshot.events, catalog);
+  const states = [replay.wordReviews[`${wordId}:recall`], replay.endingReviews[ending.id]];
+  for (const state of states) {
+    assert.equal(state.due, atDay(2));
+    assert.equal(state.streak, 0);
+    assert.equal(state.attempts, 3);
+    assert.deepEqual(state.lastIndependentCheck, {at: atDay(0), correct: false});
+  }
+  const [word, endingItem] = [wordSource, endingSource].map(source => source.items(replay, Date.parse(atDay(2)), catalog)[0]);
+  assert.equal(word.reason, 'failed-recently');
+  assert.equal(endingItem.reason, 'failed-recently');
+
+  review(2, true);
+  assert.equal(snapshot.wordReviews[`${wordId}:recall`].streak, 1);
+  assert.equal(snapshot.endingReviews[ending.id].streak, 1);
+  assert.equal(wordSource.items(snapshot, Date.parse(atDay(3)), catalog)[0].reason, 'due');
+  assert.equal(endingSource.items(snapshot, Date.parse(atDay(3)), catalog)[0].reason, 'due');
+});
+
 test('maintenance returns at +60, +120, +240 and +480 Bucharest days', t => {
   t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(480))});
   const {snapshot, attempt, completeShortCycle} = seed();
