@@ -42,6 +42,7 @@ export function TypedAnswer({ value, onChange, label = "Ваш ответ", read
     <div className="rl-ds-typed">
       <input
         ref={input}
+        data-autofocus=""
         className="rl-ds-input"
         type="text"
         value={value}

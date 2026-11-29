@@ -107,6 +107,7 @@ test("TypedAnswer renders all five diacritics and marks a checked invalid answer
   const html = renderToString(createElement(TypedAnswer, {
     value: "Buna", onChange: noop, invalid: true, readOnly: true,
   }));
+  assert.match(html, /<input[^>]+data-autofocus=""/);
   assert.match(html, /<input[^>]+readOnly=""[^>]+lang="ro"[^>]+aria-label="Ваш ответ"[^>]+aria-invalid="true"/);
   assert.match(html, /role="group" aria-label="Румынские буквы"/);
   for (const character of ["ă", "â", "î", "ș", "ț"]) {

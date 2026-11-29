@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { isLessonShortcut } from "../../lib/course/ds-keyboard.ts";
 import { Button } from "./Button.tsx";
 import { FeedbackBar, type FeedbackBarProps } from "./FeedbackBar.tsx";
@@ -18,15 +18,19 @@ export type LessonShellProps = {
 
 export function LessonShell({ title, steps, stepKey, feedback, onClose, children }: LessonShellProps) {
   const stage = useRef<HTMLDivElement>(null);
-  const dialog = useModal(true, stage);
+  const getStepFocus = useCallback(() => {
+    const element = stage.current;
+    return element?.querySelector<HTMLElement>("[data-autofocus]:not(:disabled):not([hidden])") ?? element;
+  }, []);
+  const dialog = useModal(true, getStepFocus);
   const previousStep = useRef(stepKey);
 
   useEffect(() => {
     if (previousStep.current === stepKey) return;
     previousStep.current = stepKey;
     if (stage.current) stage.current.scrollTop = 0;
-    if (feedback.state === "idle") stage.current?.focus({ preventScroll: true });
-  }, [stepKey, feedback.state]);
+    if (feedback.state === "idle") getStepFocus()?.focus({ preventScroll: true });
+  }, [stepKey, feedback.state, getStepFocus]);
 
   function handleEnter(event: KeyboardEvent<HTMLDialogElement>) {
     const target = event.target;

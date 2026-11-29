@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef } from "react";
 
-export function useModal(open: boolean, initialFocus?: RefObject<HTMLElement | null>) {
+export function useModal(open: boolean, initialFocus?: (dialog: HTMLDialogElement) => HTMLElement | null) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export function useModal(open: boolean, initialFocus?: RefObject<HTMLElement | n
       if (!active || !dialog || dialog.open) return;
       opener = document.activeElement;
       dialog.showModal();
-      initialFocus?.current?.focus({ preventScroll: true });
+      initialFocus?.(dialog)?.focus({ preventScroll: true });
     }
 
     // Child effects run first. Open the article after the lesson enters the top layer.
