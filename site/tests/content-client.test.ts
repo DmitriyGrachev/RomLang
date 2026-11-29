@@ -11,9 +11,10 @@ import { catalog, examB2, lifeUnits, modules } from '../lib/course/data.ts';
 import { endingCards } from '../lib/course/ending-cards.ts';
 import { ContentVersionBehind, ContentVersionChanged, FragmentNotLoaded, LazyCatalog } from '../lib/course/lazy-catalog.ts';
 import { createAccumulator, reduceEvents, validateEvent } from '../lib/course/records.ts';
-import type { LearningEvent } from '../lib/course/types.ts';
+import type { LearningEvent, Snapshot } from '../lib/course/types.ts';
 import { generate } from '../scripts/bench-event-log.mjs';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
+import { supplementalEvents } from './fixtures/learning-events.ts';
 
 const directory = mkdtempSync(join(tmpdir(), 'romlang-content-client-'));
 after(() => rmSync(directory, { recursive: true, force: true }));
@@ -170,7 +171,9 @@ for (const action of ['review', 'attempt'] as const) {
         ? { chapterId, action, objectiveId, answer: 'Am fost la piata.' }
         : { chapterId, action, exerciseId: exercise.id, answer: exercise.answers[0] },
     }, catalog, createAccumulator(catalog).snapshot);
+    const requests: string[] = [];
     const client = createContentClient(async path => {
+      requests.push(path);
       const response = await fetchFromDisk(path);
       if (path !== itemPath('deep', chapterId)) return response;
       const bundle = await response.json() as Awaited<ReturnType<typeof client.loadChapter>>;
@@ -187,6 +190,8 @@ for (const action of ['review', 'attempt'] as const) {
     const accumulator = createAccumulator(lazy);
     const before = JSON.stringify(accumulator.snapshot);
     assert.throws(() => accumulator.append(event), ContentVersionBehind);
+    await assert.rejects(lazy.appendStored(event, accumulator), ContentVersionBehind);
+    assert.deepEqual(requests, [indexPath, itemPath('deep', chapterId), indexPath, itemPath('deep', chapterId)]);
     assert.equal(JSON.stringify(accumulator.snapshot), before);
   });
 }
@@ -227,10 +232,7 @@ test('keeps a new exercise pending until the newer release index is available', 
   };
   const accumulator = createAccumulator(lazy);
   const before = JSON.stringify(accumulator.snapshot);
-  const replay = async () => {
-    await lazy.preloadForEvents([attempt]);
-    accumulator.append(attempt);
-  };
+  const replay = () => lazy.appendStored(attempt, accumulator);
   await assert.rejects(replay(), ContentVersionBehind);
   assert.equal(JSON.stringify(accumulator.snapshot), before);
   assert.deepEqual(indexRequests, ['no-cache', 'no-store']);
@@ -241,15 +243,18 @@ test('keeps a new exercise pending until the newer release index is available', 
   assert.deepEqual(indexRequests, ['no-cache', 'no-store', 'no-store']);
 });
 
-test('an unresolved exercise still fails the preload assertion after revalidation', async () => {
+test('validatePending retries an unresolved exercise and keeps the input intact', async () => {
   const { lazy, requests } = fixture();
   const attempt: LearningEvent = {
     id: 'unknown-attempt', at: '2025-12-01T15:00:00.000Z', type: 'attempt',
     payload: { exerciseId: 'unknown-exercise', answer: '' },
   };
-  await assert.rejects(lazy.preloadForEvents([attempt]), { name: 'ContentVersionBehind', id: 'unknown-exercise' });
+  const original = structuredClone(attempt);
+  const state = createAccumulator(lazy).snapshot;
+  await assert.rejects(lazy.validatePending(attempt, state), { name: 'ContentVersionBehind', id: 'unknown-exercise' });
   assert.deepEqual(requests, [indexPath, indexPath]);
-  assert.throws(() => lazy.assertPreloaded([attempt]), ContentVersionBehind);
+  assert.deepEqual(attempt, original);
+  assert.deepEqual(state, createAccumulator(lazy).snapshot);
 });
 
 test('rejects cached grading keys after another client load switches the content version', async () => {
@@ -339,17 +344,16 @@ test('revalidates when a new study exercise is missing from an existing chapter'
     id: 'new-chapter-exercise', at: '2025-12-01T15:00:00.000Z', type: 'study',
     payload: { chapterId, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0] },
   };
-  await assert.rejects(lazy.preloadForEvents([attempt]), { name: 'ContentVersionBehind', id: exercise.id });
-  assert.deepEqual(requests, [indexPath, `/content/old/deep/${chapterId}.json`, indexPath]);
   const accumulator = createAccumulator(lazy);
+  await assert.rejects(lazy.validatePending(attempt, accumulator.snapshot), { name: 'ContentVersionBehind', id: exercise.id });
+  assert.deepEqual(requests, [indexPath, `/content/old/deep/${chapterId}.json`, indexPath, `/content/old/deep/${chapterId}.json`]);
   const before = JSON.stringify(accumulator.snapshot);
-  assert.throws(() => lazy.assertPreloaded([attempt]), ContentVersionBehind);
   assert.throws(() => validateEvent(attempt, lazy, accumulator.snapshot), ContentVersionBehind);
   assert.throws(() => accumulator.append(attempt), ContentVersionBehind);
   assert.equal(JSON.stringify(accumulator.snapshot), before);
 
   published = true;
-  await assert.rejects(lazy.preloadForEvents([attempt]), ContentVersionChanged);
+  await assert.rejects(lazy.validatePending(attempt, accumulator.snapshot), ContentVersionChanged);
   const fresh = new LazyCatalog(client);
   await fresh.preloadForEvents([attempt]);
   assert.deepEqual(requests.slice(-2), [indexPath, itemPath('deep', chapterId)]);
@@ -370,9 +374,9 @@ for (const [action, field] of [
       payload: { chapterId, action, [field]: id, answer: 'Am fost la piata.' },
     };
     const error = { name: 'ContentVersionBehind', id };
-    await assert.rejects(lazy.preloadForEvents([event]), error);
-    assert.deepEqual(requests, [indexPath, itemPath('deep', chapterId), indexPath]);
     const accumulator = createAccumulator(lazy);
+    await assert.rejects(lazy.validatePending(event, accumulator.snapshot), error);
+    assert.deepEqual(requests, [indexPath, itemPath('deep', chapterId), indexPath, itemPath('deep', chapterId)]);
     const before = JSON.stringify(accumulator.snapshot);
     const original = structuredClone(event);
     assert.throws(() => validateEvent(event, lazy, accumulator.snapshot), error);
@@ -412,6 +416,136 @@ test('validates and replays 5,000 seeded events byte for byte with the full cata
   assert.equal(JSON.stringify(reduceEvents(events, lazy)), JSON.stringify(reduceEvents(events, catalog)));
 });
 
+function removeEntry<T>(map: Map<string, T>, id: unknown) {
+  const key = String(id);
+  const original = map.get(key);
+  map.delete(key);
+  return () => { if (original !== undefined) map.set(key, original); };
+}
+
+function removeId(set: Set<string>, id: unknown) {
+  const key = String(id);
+  const removed = set.delete(key);
+  return () => { if (removed) set.add(key); };
+}
+
+function damageReference(lazy: LazyCatalog, event: LearningEvent, state: Snapshot, roll: number): () => void {
+  const p = event.payload;
+  switch (event.type) {
+    case 'study': {
+      const id = String(p.chapterId);
+      const chapter = lazy.studyChapters.get(id)!;
+      const objectiveId = p.objectiveId ?? chapter.objectives[0].id;
+      const exerciseId = p.exerciseId ?? p.targetId ?? chapter.exercises[0].id;
+      switch (roll % 5) {
+        case 0: return removeEntry(lazy.studyChapters, id);
+        case 1:
+          lazy.studyChapters.set(id, { ...chapter, objectives: chapter.objectives.filter(item => item.id !== objectiveId) });
+          break;
+        case 2:
+          lazy.studyChapters.set(id, { ...chapter, exercises: chapter.exercises.filter(item => item.id !== exerciseId) });
+          break;
+        case 3: {
+          const transferPrompt = lazy.transferPrompt;
+          Object.defineProperty(lazy, 'transferPrompt', { value: (key: string) => key === objectiveId ? undefined : transferPrompt(key) });
+          return () => { Object.defineProperty(lazy, 'transferPrompt', { value: transferPrompt }); };
+        }
+        case 4:
+          lazy.studyChapters.set(id, {
+            ...chapter,
+            exercises: chapter.exercises.map(item => item.id === exerciseId ? { ...item, familyId: `${item.familyId}.changed` } : item),
+          });
+          break;
+      }
+      return () => { lazy.studyChapters.set(id, chapter); };
+    }
+    case 'attempt':
+    case 'report': return removeEntry(lazy.exercises, p.exerciseId);
+    case 'assist':
+      return lazy.lessonIds.has(String(p.key)) ? removeId(lazy.lessonIds, p.key) : removeEntry(lazy.exercises, p.key);
+    case 'draft': return removeEntry(lazy.exercises, p.key);
+    case 'writing': return removeEntry(lazy.writingTasks, p.taskId);
+    case 'mission':
+    case 'realLife': return removeEntry(lazy.missions, p.missionId);
+    case 'wordReview':
+      if (p.mode === 'recall' && lazy.wordRecall.has(String(p.wordId))) return removeEntry(lazy.wordRecall, p.wordId);
+      return removeId(lazy.wordIds, p.wordId);
+    case 'word':
+    case 'wordExposure':
+    case 'note': return removeId(lazy.wordIds, p.wordId);
+    case 'cursor':
+    case 'production':
+    case 'finish': return removeId(lazy.lessonIds, p.lessonId);
+    case 'checkpointExposure': return removeId(lazy.checkpointIds, p.exerciseId);
+    case 'endingReview': return removeEntry(lazy.endingCards, p.cardId);
+    case 'exam': {
+      const paper = state.exams[String(p.sessionId)]?.paper;
+      return removeEntry(lazy.examPapers, `${paper?.id ?? p.paperId}@${paper?.version ?? p.paperVersion}`);
+    }
+    default: throw new Error(`Expected a content reference for ${event.type}`);
+  }
+}
+
+test('damaging a referenced fragment either preserves replay bytes or leaves the event eligible for retry', async t => {
+  let identical = 0;
+  let behind = 0;
+  let changed = 0;
+  const types = new Set<string>();
+  for (const seed of [1, 17, 293]) {
+    const { events, rejections } = generate(120, seed);
+    assert.deepEqual(rejections, {});
+    const full = createAccumulator(catalog, events);
+    if (seed === 1) {
+      supplementalEvents((type, payload) => {
+        const id = `property.${full.snapshot.events.length}`;
+        full.append(validateEvent({ id, type, at: '2025-12-01T15:00:00.000Z', payload }, catalog, full.snapshot));
+        return id;
+      });
+    }
+    const client = createContentClient(fetchFromDisk);
+    let versionDrift = false;
+    const lazy = new LazyCatalog({
+      ...client,
+      currentContentHash: () => versionDrift ? 'changed' : client.currentContentHash(),
+    });
+    await lazy.preloadForEvents(full.snapshot.events);
+    const expected = createAccumulator(catalog);
+    const replay = createAccumulator(lazy);
+    let roll = seed;
+    for (const event of full.snapshot.events) {
+      types.add(event.type);
+      roll = (Math.imul(roll, 1664525) + 1013904223) >>> 0;
+      const drift = roll % 7 === 0 || event.type === 'customCard' || event.type === 'preference';
+      const undo = drift ? () => { versionDrift = false; } : damageReference(lazy, event, replay.snapshot, roll);
+      versionDrift = drift;
+      const before = JSON.stringify(replay.snapshot);
+      expected.append(event);
+      let failure: unknown;
+      try {
+        replay.append(event);
+      } catch (error) {
+        failure = error;
+      } finally {
+        undo();
+      }
+      const label = `seed=${seed} event=${event.type}/${event.id} roll=${roll}`;
+      if (failure) {
+        if (failure instanceof ContentVersionBehind) behind++;
+        else if (failure instanceof ContentVersionChanged) changed++;
+        else assert.fail(`${label}: ${failure}`);
+        assert.equal(JSON.stringify(replay.snapshot), before, label);
+        replay.append(event);
+      } else {
+        identical++;
+      }
+      assert.equal(JSON.stringify(replay.snapshot), JSON.stringify(expected.snapshot), label);
+    }
+  }
+  assert.equal(types.size, 20);
+  assert(identical > 0 && behind > 0 && changed > 0);
+  t.diagnostic(`${identical + behind + changed} cases across ${types.size} event types: ${identical} byte-identical, ${behind} behind, ${changed} changed`);
+});
+
 test('validates a transfer submission against the loaded chapter prompt', async () => {
   const chapter = [...catalog.studyChapters.values()].find(item =>
     item.objectives.some(({ id }) => coverageLink(id).transferPrompt))!;
@@ -434,6 +568,64 @@ test('validates a transfer submission against the loaded chapter prompt', async 
   const snapshot = createAccumulator(catalog).snapshot;
   assert.equal(validateEvent(event, lazy, snapshot).payload.prompt, replacement);
   assert.equal(validateEvent(event, catalog, snapshot).payload.prompt, coverageLink(objectiveId).transferPrompt);
+});
+
+test('pending and stored events recover after a one-time fragment reload', async () => {
+  const chapterId = 'G.A0.01';
+  const objectiveId = 'G.A0.01.o2';
+  const raw: LearningEvent = {
+    id: 'recover-transfer', at: '2025-12-01T15:00:00.000Z', type: 'study',
+    payload: { chapterId, objectiveId, action: 'review', answer: 'Am fost la piata.' },
+  };
+  const state = createAccumulator(catalog).snapshot;
+  const stored = validateEvent(raw, catalog, state);
+  const bundlePath = itemPath('deep', chapterId);
+  for (const replay of [false, true]) {
+    const requests: [string, RequestCache | undefined][] = [];
+    const lazy = new LazyCatalog(createContentClient(async (path, init) => {
+      requests.push([path, init?.cache]);
+      const response = await fetchFromDisk(path);
+      if (path !== bundlePath || init?.cache === 'no-store') return response;
+      const bundle = await response.json() as { coverage: Record<string, unknown> };
+      delete bundle.coverage[objectiveId];
+      return Response.json(bundle);
+    }));
+    const accumulator = createAccumulator(lazy);
+    if (replay) {
+      await lazy.appendStored(stored, accumulator);
+      assert.deepEqual(accumulator.snapshot, reduceEvents([stored], catalog));
+    } else {
+      assert.deepEqual(await lazy.validatePending(raw, accumulator.snapshot), stored);
+      assert.deepEqual(accumulator.snapshot, state);
+    }
+    assert.deepEqual(requests, [[indexPath, 'no-cache'], [bundlePath, undefined],
+      [indexPath, 'no-store'], [bundlePath, 'no-store']]);
+  }
+});
+
+test('bad answer shape keeps its validation error without refreshing the index', async () => {
+  const { lazy, requests } = fixture();
+  const bad: LearningEvent = {
+    id: 'bad-answer', at: '2025-12-01T15:00:00.000Z', type: 'attempt',
+    payload: { exerciseId: 'A1.01.e1', answer: [] },
+  };
+  await assert.rejects(lazy.validatePending(bad, createAccumulator(lazy).snapshot), { name: 'Error', message: 'Некорректный текст' });
+  assert.deepEqual(requests, [indexPath, itemPath('lesson', 'A1.01')]);
+});
+
+test('replays stored grades when grading keys change', async () => {
+  const { lazy } = fixture();
+  const raw: LearningEvent = {
+    id: 'old-grade', at: '2025-12-01T15:00:00.000Z', type: 'attempt',
+    payload: { exerciseId: 'A1.01.e1', answer: catalog.exercises.get('A1.01.e1')!.answers[0] },
+  };
+  const state = createAccumulator(catalog).snapshot;
+  const stored = validateEvent(raw, catalog, state);
+  await lazy.preloadForEvents([stored]);
+  const item = lazy.exercises.get('A1.01.e1')!;
+  lazy.exercises.set(item.id, { ...item, answers: ['other answer'] });
+  assert.notDeepEqual(validateEvent(raw, lazy, state).payload.result, stored.payload.result);
+  assert.deepEqual(reduceEvents([stored], lazy), reduceEvents([stored], catalog));
 });
 
 test('rejects an exam start when its paper edition exists but its archived profile is missing', async () => {
@@ -460,10 +652,10 @@ test('rejects an exam start when its paper edition exists but its archived profi
   const validated = validateEvent(start, catalog, createAccumulator(catalog).snapshot);
   assert.equal(validated.payload.profileVersion, profileVersion);
   const error = { name: 'ContentVersionBehind', id: profileVersion };
-  await assert.rejects(lazy.preloadForEvents([start]), error);
-  assert.deepEqual(requests, [indexPath, pathToPaper, indexPath]);
-  assert.deepEqual(lazy.examPapers.get(`${paper.id}@${paper.version}`), paper);
   const accumulator = createAccumulator(lazy);
+  await assert.rejects(lazy.validatePending(start, accumulator.snapshot), error);
+  assert.deepEqual(requests, [indexPath, pathToPaper, indexPath, pathToPaper]);
+  assert.deepEqual(lazy.examPapers.get(`${paper.id}@${paper.version}`), paper);
   const before = JSON.stringify(accumulator.snapshot);
   const original = structuredClone(validated);
   assert.throws(() => validateEvent(start, lazy, accumulator.snapshot), error);

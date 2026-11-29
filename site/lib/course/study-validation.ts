@@ -1,4 +1,5 @@
 import {DEEP_VERSION,gradeDeepAnswer,studyIssueCategories} from './deep-grading.ts';
+import {contentReferenceError} from './content-reference.ts';
 import {writingRubric} from './deep-writing.ts';
 import {currentPracticeRevision} from './practice-progress.ts';
 import type {DeepChapter,DeepExercise,StudyEvidence,StudyEvaluation} from './deep-types.ts';
@@ -22,11 +23,12 @@ export function hasStudyHelpTarget(chapter: Pick<StudyValidationChapter, 'id' | 
 }
 
 function readText(value:unknown,max:number,required=false){if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw new Error('Проверьте текст ответа');return value}
-export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,StudyValidationChapter>,history:StudyEvidence[],at:string,transferPrompt:(id:string)=>string|undefined):Record<string,unknown>{
- const chapterId=readText(p.chapterId,100,true);const chapter=chapters.get(chapterId);if(!chapter)throw new Error('Неизвестная глава');
+export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,StudyValidationChapter>,history:StudyEvidence[],at:string,transferPrompt:(id:string)=>string|undefined,contentError=contentReferenceError,replay=false):Record<string,unknown>{
+ const chapterId=readText(p.chapterId,100,true);const chapter=chapters.get(chapterId);if(!chapter)throw contentError(chapterId,'Неизвестная глава');
  const chapterVersion=p.chapterVersion===undefined?DEEP_VERSION:readText(p.chapterVersion,24,true);
  if(!/^\d+\.\d+\.\d+$/.test(chapterVersion))throw new Error('Некорректная версия главы');
- const prior=history.filter(e=>e.chapterId===chapterId);
+ // Feedback resolves a stored submission. Other history lookups only inform new evidence.
+ const prior=replay&&p.action!=='feedback'?[]:history.filter(e=>e.chapterId===chapterId);
  const scenario=p.scenario===undefined?'main':p.scenario;
  if(scenario!=='main'&&scenario!=='transfer')throw new Error('Неизвестная ситуация');
  const base={chapterId,chapterVersion,action:p.action,assisted:p.assisted===true,skill:'grammar'};
@@ -40,13 +42,16 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
  }
  if(p.action==='help'){
   const targetId=readText(p.targetId,150,true);
-  if(!hasStudyHelpTarget(chapter,targetId))throw new Error('Неизвестная подсказка');
+  if(!hasStudyHelpTarget(chapter,targetId))throw contentError(targetId,'Неизвестная подсказка');
   return {...base,targetId,assisted:true};
  }
  if(p.action==='attempt'){
-  const exercise=chapter.exercises.find(e=>e.id===p.exerciseId);if(!exercise)throw new Error('Неизвестное задание этой главы');
-  const answer=readText(p.answer,4000,true);const result=gradeDeepAnswer(answer,exercise);
-  const objective=chapter.objectives.find(o=>o.id===exercise.objectiveId);if(!objective)throw new Error('Нет учебной цели задания');
+  const exercise=chapter.exercises.find(e=>e.id===p.exerciseId);if(!exercise){
+   if(typeof p.exerciseId!=='string'||!p.exerciseId.trim()||p.exerciseId.length>150)throw new Error('Неизвестное задание этой главы');
+   throw contentError(p.exerciseId,'Неизвестное задание этой главы');
+  }
+  const answer=readText(p.answer,4000,true);const status=replay?p.status:gradeDeepAnswer(answer,exercise).status;
+  const objective=chapter.objectives.find(o=>o.id===exercise.objectiveId);if(!objective)throw contentError(exercise.objectiveId,'Нет учебной цели задания');
   const checks=prior.filter(e=>e.chapterVersion===chapterVersion&&e.familyId===exercise.familyId&&e.action==='attempt');
   const lastExposure=prior.filter(e=>e.chapterVersion===chapterVersion&&((e.action==='attempt'&&e.familyId===exercise.familyId)||(e.action==='help'&&e.targetId===exercise.id)));
   // A familiar task can support a spaced recheck only after three weeks without seeing it.
@@ -58,13 +63,14 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
    // predate practiceRevision and must retain the series originally answered.
    const revision=p.practiceRevision??(p.courseVersion===undefined?current:1);
    if(typeof revision!=='number'||!Number.isInteger(revision)||revision<(exercise.practiceRevision??1)||revision>current)
-    throw new Error('Некорректная версия тренировки');
+    throw typeof revision==='number'&&Number.isInteger(revision)&&revision>current
+     ?contentError(exercise.id,'Некорректная версия тренировки'):new Error('Некорректная версия тренировки');
    if(current>1)practiceRevision=revision;
   }
   return {...base,answer,exerciseId:exercise.id,objectiveId:objective.id,familyId:exercise.familyId,mode:exercise.mode,skill:objective.skill,
    ...(practiceRevision===undefined?{}:{practiceRevision}),
    ...(p.studyIntent==='review'?{studyIntent:'review'}:{}),...(reassessment?{reassessment:true}:{}),
-   assisted:reassessment?p.assisted===true:helped(exercise.id),novel:checks.length===0,status:chapterVersion===DEEP_VERSION?result.status:'pending'};
+   assisted:reassessment?p.assisted===true:helped(exercise.id),novel:checks.length===0,status:chapterVersion===DEEP_VERSION?status:'pending'};
  }
  if(p.action==='writing'||p.action==='speaking'){
   const answer=readText(p.answer,20000,true);const recordingId=p.recordingId===undefined?undefined:readText(p.recordingId,80,true);
@@ -75,7 +81,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   const questions=scenario==='main'?chapter.listening.questions:chapter.listening.transferQuestions;
   if(!Array.isArray(p.answers)||p.answers.length!==questions.length)throw new Error('Ответьте на все вопросы аудирования');
   const answers=p.answers.map(a=>readText(a,1000,true));
-  const score=answers.reduce((n,a,i)=>n+(gradeDeepAnswer(a,{kind:'gap',answers:questions[i].answers}).status==='correct'?1:0),0);
+  const score=replay?p.score:answers.reduce((n,a,i)=>n+(gradeDeepAnswer(a,{kind:'gap',answers:questions[i].answers}).status==='correct'?1:0),0);
   return {...base,answers,answer:JSON.stringify(answers),scenario,skill:'listening',score,total:questions.length,status:'submitted',assisted:helped(`${chapterId}.listen.${scenario}`),mode:'synthetic',novel:!prior.some(e=>e.action==='listening'&&e.scenario===scenario)};
  }
  if(p.action==='feedback'){
@@ -96,11 +102,11 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   if(p.objectiveId!==undefined){
    const objectiveId=readText(p.objectiveId,150,true);
    const prompt=transferPrompt(objectiveId);
-   if(!chapter.objectives.some(o=>o.id===objectiveId)||!prompt)throw new Error('Для этой цели нет отдельного письменного задания');
+   if(!chapter.objectives.some(o=>o.id===objectiveId)||!prompt)throw contentError(objectiveId,'Для этой цели нет отдельного письменного задания');
    return {...base,objectiveId,prompt,answer,skill:'writing',scenario:'transfer',status:'submitted'};
   }
   const targetId=p.targetId===undefined?undefined:readText(p.targetId,150,true);
-  if(targetId&&!chapter.exercises.some(e=>e.id===targetId))throw new Error('Неизвестное задание для разбора');
+  if(targetId&&!chapter.exercises.some(e=>e.id===targetId))throw contentError(targetId,'Неизвестное задание для разбора');
   return {...base,answer,status:'submitted',...(targetId?{targetId}:{})};
  }
  throw new Error('Неизвестное учебное действие');

@@ -1,4 +1,5 @@
 import {gradeEndingAnswer,type EndingAnswerKey} from './ending-grading.ts';
+import {contentReferenceError} from './content-reference.ts';
 import {grade,scheduleReview} from './engine.ts';
 import {hasRecentWordExposure} from './word-ui.ts';
 import {transferWritingRubric,type WritingCriteriaSchema} from './writing.ts';
@@ -14,6 +15,8 @@ type MissionPath = {variants: {nodes: {id: string; options: Pick<Mission['varian
 
 export type Catalog = {
   assertPreloaded?: (events: readonly LearningEvent[]) => void;
+  assertReplayable?: (event: LearningEvent, snapshot: Snapshot) => void;
+  contentError?: typeof contentReferenceError;
   examPapers?: Map<string, ExamPaper>;
   examProfile?: ExamProfile;
   examProfiles?: Map<string, ExamProfile>;
@@ -34,17 +37,25 @@ export type Catalog = {
 export type GradingCatalog = Catalog & Required<Pick<Catalog,'endingCards'|'transferPrompt'>>;
 export function emptySnapshot():Snapshot{return {exams:{},study:[],checkpointExposures:{},wordExposures:{},customCards:{},writing:{},events:[],attempts:{},wordAttempts:{},wordReviews:{},endingReviews:{},drafts:{},cursors:{},productions:{},completed:{},savedWords:[],wordContexts:{},notes:{},preferences:{minutes:75,level:'A1'},missions:{},realLife:{},xp:0,reviews:{},assistance:{}}}
 function text(v:unknown,max=5000){if(typeof v!=='string'||v.length>max)throw new Error('Некорректный текст');return v}
-function known(v:unknown,ids:Set<string>|Map<string,unknown>,label:string){const s=text(v,100);if(!ids.has(s))throw new Error(`Неизвестное ${label}`);return s}
-function knownWord(v:unknown,c:GradingCatalog,s:Snapshot){const id=text(v,100);if(!c.wordIds.has(id)&&(!Object.hasOwn(s.customCards,id)||s.customCards[id].deleted))throw new Error('Неизвестное слово');return id}
-export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):LearningEvent{
+function known(v:unknown,ids:Set<string>|Map<string,unknown>,label:string,error:typeof contentReferenceError){const s=text(v,100);if(!ids.has(s))throw error(s,`Неизвестное ${label}`);return s}
+function knownWord(v: unknown, c: GradingCatalog, s: Snapshot) {
+ const id = text(v, 100);
+ if (!c.wordIds.has(id) && (!Object.hasOwn(s.customCards, id) || s.customCards[id].deleted)) {
+  const error = id.startsWith('custom.') ? contentReferenceError : c.contentError ?? contentReferenceError;
+  throw error(id, 'Неизвестное слово');
+ }
+ return id;
+}
+export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,replay=false):LearningEvent{
  if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-zA-Z0-9_.:-]{1,100}$/.test(e.id))throw new Error('Некорректный ID события');
  if(!Number.isFinite(Date.parse(e.at))||Date.parse(e.at)>Date.now()+60000)throw new Error('Некорректная дата');
  const p=e.payload;if(!p||typeof p!=='object'||Array.isArray(p))throw new Error('Некорректное событие');
  c.assertPreloaded?.([e]);
+ const contentError=c.contentError??contentReferenceError;
  let q:Record<string,unknown>={};
  switch(e.type){
- case 'study':q=validateStudyPayload(p,c.studyChapters??new Map(),s.study,e.at,c.transferPrompt);break;
- case 'exam':if(!c.examProfile)throw new Error('Профиль экзамена недоступен');q=validateExamPayload(p,c.examPapers??new Map(),c.examProfile,s.exams,e.at,c.examProfiles);break;
+ case 'study':q=validateStudyPayload(p,c.studyChapters??new Map(),s.study,e.at,c.transferPrompt,contentError,replay);break;
+ case 'exam':if(!c.examProfile)throw contentError('examProfile','Профиль экзамена недоступен');q=validateExamPayload(p,c.examPapers??new Map(),c.examProfile,s.exams,e.at,c.examProfiles,contentError);break;
  case 'customCard':{
   const cardId=text(p.cardId,100);
   if(!/^custom\.[a-zA-Z0-9_.:-]+$/.test(cardId)||c.wordIds.has(cardId))throw new Error('Некорректный ID своей карточки');
@@ -60,7 +71,7 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):Learn
   break;
  }
  case 'writing':{
-  const taskId=known(p.taskId,c.writingTasks??new Map(),'письменное задание');
+  const taskId=known(p.taskId,c.writingTasks??new Map(),'письменное задание',contentError);
   if(p.action!=='draft'&&p.action!=='revision')throw new Error('Некорректное действие письма');
   const scenario=p.scenario??'main';
   if(scenario!=='main'&&scenario!=='transfer')throw new Error('Некорректная ситуация письма');
@@ -74,18 +85,18 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):Learn
   q={taskId,scenario,action:p.action,text:value,criteria:[...p.criteria],modelViewed:p.modelViewed||s.writing[taskId]?.modelViewed===true};
   break;
  }
- case 'checkpointExposure':q={exerciseId:known(p.exerciseId,c.checkpointIds??new Set(),'контрольное задание')};break;
+ case 'checkpointExposure':q={exerciseId:known(p.exerciseId,c.checkpointIds??new Set(),'контрольное задание',contentError)};break;
  case 'wordExposure':{
   const wordId=knownWord(p.wordId,c,s);
   if(p.mode!=='recognition'&&p.mode!=='recall')throw new Error('Некорректный режим показа слова');
   q={wordId,mode:p.mode};break;
  }
- case 'attempt':{const id=known(p.exerciseId,c.exercises,'задание');const answer=text(p.answer,2000);q={exerciseId:id,answer,assisted:p.assisted===true||s.assistance[id]===true||s.assistance[id.split('.e')[0]]===true,result:grade(answer,c.exercises.get(id)!),tag:c.exercises.get(id)!.tag,skill:c.exercises.get(id)!.skill};break;}
- case 'assist':q={key:known(p.key,c.exercises.has(String(p.key))?c.exercises:c.lessonIds,'тема или задание')};break;
- case 'draft':q={key:known(p.key,c.exercises,'задание'),text:text(p.text,2000)};break;
- case 'cursor':{const id=known(p.lessonId,c.lessonIds,'урок');const n=Number(p.index);if(!Number.isInteger(n)||n<0||n>(c.lessonExercises.get(id)?.length??0)+2)throw new Error('Некорректный шаг');q={lessonId:id,index:n};break;}
- case 'production':{const id=known(p.lessonId,c.lessonIds,'урок');const criteria=Array.isArray(p.criteria)?p.criteria.filter(x=>Number.isInteger(x)&&Number(x)>=0&&Number(x)<(c.productionCriteria?.get(id)??3)):[];q={lessonId:id,text:text(p.text,12000),criteria:[...new Set(criteria)],modelViewed:p.modelViewed===true||s.productions[id]?.modelViewed===true,spoken:p.spoken===true};break;}
- case 'finish':{const id=known(p.lessonId,c.lessonIds,'урок');const items=c.lessonExercises.get(id)??[];if(!items.length||!items.every(x=>s.attempts[x]?.length))throw new Error('Сначала выполните все задания практики');const prod=s.productions[id];if(id.startsWith('CHECK.')&&(!prod||prod.criteria.length<(c.productionCriteria?.get(id)??3)||(!(prod as {spoken?:boolean}).spoken&&prod.text.trim().length<20)))throw new Error('Завершите самостоятельную практику и отметьте критерии');q={lessonId:id};break;}
+ case 'attempt':{const id=known(p.exerciseId,c.exercises,'задание',contentError);const answer=text(p.answer,2000);q={exerciseId:id,answer,assisted:p.assisted===true||s.assistance[id]===true||s.assistance[id.split('.e')[0]]===true,result:replay?p.result:grade(answer,c.exercises.get(id)!),tag:c.exercises.get(id)!.tag,skill:c.exercises.get(id)!.skill};break;}
+ case 'assist':q={key:known(p.key,c.exercises.has(String(p.key))?c.exercises:c.lessonIds,'тема или задание',contentError)};break;
+ case 'draft':q={key:known(p.key,c.exercises,'задание',contentError),text:text(p.text,2000)};break;
+ case 'cursor':{const id=known(p.lessonId,c.lessonIds,'урок',contentError);const n=Number(p.index);if(!Number.isInteger(n)||n<0||n>(c.lessonExercises.get(id)?.length??0)+2)throw new Error('Некорректный шаг');q={lessonId:id,index:n};break;}
+ case 'production':{const id=known(p.lessonId,c.lessonIds,'урок',contentError);const criteria=Array.isArray(p.criteria)?p.criteria.filter(x=>Number.isInteger(x)&&Number(x)>=0&&Number(x)<(c.productionCriteria?.get(id)??3)):[];q={lessonId:id,text:text(p.text,12000),criteria:[...new Set(criteria)],modelViewed:p.modelViewed===true||s.productions[id]?.modelViewed===true,spoken:p.spoken===true};break;}
+ case 'finish':{const id=known(p.lessonId,c.lessonIds,'урок',contentError);const items=c.lessonExercises.get(id)??[];if(!items.length||!items.every(x=>s.attempts[x]?.length))throw new Error('Сначала выполните все задания практики');const prod=s.productions[id];if(id.startsWith('CHECK.')&&(!prod||prod.criteria.length<(c.productionCriteria?.get(id)??3)||(!(prod as {spoken?:boolean}).spoken&&prod.text.trim().length<20)))throw new Error('Завершите самостоятельную практику и отметьте критерии');q={lessonId:id};break;}
  case 'word':{
   const saved=p.saved===true;
   q={wordId:knownWord(p.wordId,c,s),saved};
@@ -99,13 +110,13 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):Learn
   break;
  }
  case 'endingReview':{
-  const cardId=known(p.cardId,c.endingCards,'задание на окончания');
+  const cardId=known(p.cardId,c.endingCards,'задание на окончания',contentError);
   const card=c.endingCards.get(cardId)!;
   const answer=text(p.answer,200).trim();
   if(!answer && p.assisted!==true)throw new Error('Введите форму или откройте ответ');
   const seen=s.endingReviews[cardId]?.lastHelpAt;
   const elapsed=seen===undefined?Infinity:Date.parse(e.at)-seen;
-  q={cardId,answer,assisted:p.assisted===true||(elapsed>=0&&elapsed<86_400_000),result:gradeEndingAnswer(answer,card)};
+  q={cardId,answer,assisted:p.assisted===true||(elapsed>=0&&elapsed<86_400_000),result:replay?p.result:gradeEndingAnswer(answer,card)};
   break;
  }
  case 'wordReview':{
@@ -119,10 +130,10 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):Learn
   }else{
    const custom=s.customCards[wordId];
    const item=custom&&!custom.deleted?{answers:[custom.ro]}:c.wordRecall?.get(wordId);
-   if(!item)throw new Error('Для слова нет проверенного воспроизведения');
+   if(!item)throw contentError(wordId,'Для слова нет проверенного воспроизведения');
    const answer=text(p.answer,200);
    if(!answer.trim()&&!assisted)throw new Error('Введите ответ');
-   q={wordId,mode,answer,assisted,source:'checked',result:grade(answer,item)};
+   q={wordId,mode,answer,assisted,source:'checked',result:replay?p.result:grade(answer,item)};
   }
   break;
  }
@@ -134,9 +145,9 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):Learn
   q={...(p.minutes!==undefined?{minutes:Number(p.minutes)}:{}),...(p.level!==undefined?{level:p.level}:{}),...(p.dailyTarget!==undefined?{dailyTarget:Number(p.dailyTarget)}:{})};
   break;
  }
- case 'mission':{const id=known(p.missionId,c.missions,'диалог');const m=c.missions.get(id)!;const v=Number(p.variant);const variant=m.variants[v];if(!variant||!Array.isArray(p.choices)||p.choices.length>20)throw new Error('Некорректный диалог');let node=variant.nodes[0];let good=0;let done=false;for(const i of p.choices){if(done||!Number.isInteger(i)||!node.options[Number(i)])throw new Error('Неверный шаг диалога');const option=node.options[Number(i)];if(option.good)good++;done=option.next==='done';if(!done){const next=variant.nodes.find(x=>x.id===option.next);if(!next)throw new Error('Неверная ветка диалога');node=next;}}if(!done)throw new Error('Диалог ещё не завершён');q={missionId:id,variant:v,choices:p.choices,good,total:p.choices.length,mode:p.mode==='guided'?'guided':'independent',assisted:p.mode==='guided'||p.assisted===true};break;}
- case 'realLife':q={missionId:known(p.missionId,c.missions,'диалог'),text:text(p.text,3000)};break;
- case 'report':q={exerciseId:known(p.exerciseId,c.exercises,'задание'),text:text(p.text,3000)};break;
+ case 'mission':{const id=known(p.missionId,c.missions,'диалог',contentError);const m=c.missions.get(id)!;const v=Number(p.variant);const variant=m.variants[v];if(!variant||!Array.isArray(p.choices)||p.choices.length>20)throw new Error('Некорректный диалог');let node=variant.nodes[0];let good=0;let done=false;for(const i of p.choices){if(done||!Number.isInteger(i)||!node.options[Number(i)])throw new Error('Неверный шаг диалога');const option=node.options[Number(i)];if(option.good)good++;done=option.next==='done';if(!done){const next=variant.nodes.find(x=>x.id===option.next);if(!next)throw contentError(option.next,'Неверная ветка диалога');node=next;}}if(!done)throw new Error('Диалог ещё не завершён');q={missionId:id,variant:v,choices:p.choices,good,total:p.choices.length,mode:p.mode==='guided'?'guided':'independent',assisted:p.mode==='guided'||p.assisted===true};break;}
+ case 'realLife':q={missionId:known(p.missionId,c.missions,'диалог',contentError),text:text(p.text,3000)};break;
+ case 'report':q={exerciseId:known(p.exerciseId,c.exercises,'задание',contentError),text:text(p.text,3000)};break;
  default:throw new Error('Неизвестный тип события');
  }
  return {id:e.id,type:e.type,at:new Date(e.at).toISOString(),payload:{...q,courseVersion}};
@@ -144,7 +155,7 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):Learn
 export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[]){
  const s=emptySnapshot();const seen=new Set<string>();const xpItems=new Set<string>();
  const append=(e:LearningEvent)=>{if(seen.has(e.id))return;const p=e.payload;
- c.assertPreloaded?.([e]);
+ if(c.assertReplayable)c.assertReplayable(e,s);else c.assertPreloaded?.([e]);
  switch(e.type){
  case 'study':s.study.push({...p,id:e.id,at:e.at} as StudyEvidence);break;
  case 'exam':applyExamEvent(s.exams,e);break;

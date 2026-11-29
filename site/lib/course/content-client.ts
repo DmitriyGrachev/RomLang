@@ -145,7 +145,7 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
       onLoad?.(value);
       return value;
     })().catch(error => {
-      cache.delete(path);
+      if (cache.get(path) === pending) cache.delete(path);
       if (error instanceof ContentLoadError) throw error;
       throw new ContentLoadError('network', path, error);
     });
@@ -180,10 +180,12 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     }
   }
 
-  function readIndexed<T>(key: string, index: ContentIndex): Promise<T> {
+  function readIndexed<T>(key: string, index: ContentIndex, reload = false): Promise<T> {
     const path = index.bundlePaths[key];
     if (!path) throw new ContentLoadError('missing', key);
-    return read<T>(`/content/${encodeURI(path)}`);
+    const url = `/content/${encodeURI(path)}`;
+    if (reload) cache.delete(url);
+    return read<T>(url, reload ? { cache: 'no-store' } : undefined);
   }
 
   async function loadIndexed<T>(key: string): Promise<T> {
@@ -199,12 +201,12 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     }
   }
 
-  async function load<K extends keyof Bundle>(group: K, id: string, index?: ContentIndex): Promise<Bundle[K]> {
+  async function load<K extends keyof Bundle>(group: K, id: string, index?: ContentIndex, reload = false): Promise<Bundle[K]> {
     if (!/^[\p{L}\d._-]+$/u.test(id) || id === '.' || id === '..') {
       throw new ContentLoadError('missing', `${group}/${id}`);
     }
     const key = `${group}/${id}.json`;
-    return index ? readIndexed<Bundle[K]>(key, index) : loadIndexed<Bundle[K]>(key);
+    return index ? readIndexed<Bundle[K]>(key, index, reload) : loadIndexed<Bundle[K]>(key);
   }
 
   function loadExam(id: 'legacy-b2'): Promise<LegacyExamBundle>;
@@ -218,7 +220,8 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     revalidateIndex,
     onContentUpdated,
     currentContentHash: () => lastContentHash,
-    loadFragment: <K extends keyof Bundle>(index: ContentIndex, group: K, id: string) => load(group, id, index),
+    loadFragment: <K extends keyof Bundle>(index: ContentIndex, group: K, id: string, reload = false) =>
+      load(group, id, index, reload),
     loadToday: () => loadIndexed<TodayProjection>('today.json'),
     loadRoute: () => loadIndexed<RouteProjection>('route.json'),
     loadChapter: (id: string) => load('deep', id),
