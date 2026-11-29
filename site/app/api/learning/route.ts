@@ -52,7 +52,7 @@ export async function POST(request:Request){
  }
  const existing=await read(user.userId);const seen=new Set(existing.map(e=>e.id));const accumulator=createAccumulator(catalog,existing);let state=accumulator.snapshot;const fresh:LearningEvent[]=[];
  for(const rawEvent of body.events){if(seen.has(rawEvent?.id))continue;const e=validateEvent(rawEvent,catalog,state);fresh.push(e);seen.add(e.id);accumulator.append(e);state=accumulator.snapshot}
- if(fresh.length){const db=getDb();const now=new Date().toISOString();for(let i=0;i<fresh.length;i+=50){await db.batch(fresh.slice(i,i+50).map((e,j)=>db.insert(learningEvents).values({userId:user.userId,id:e.id,type:e.type,payload:JSON.stringify(e.payload),at:e.at,createdAt:`${now}:${String(i+j).padStart(6,'0')}`}).onConflictDoNothing()) as [any,...any[]])}}
+ if(fresh.length){const db=getDb();const now=new Date().toISOString();for(let i=0;i<fresh.length;i+=50){const statements=fresh.slice(i,i+50).map((e,j)=>db.insert(learningEvents).values({userId:user.userId,id:e.id,type:e.type,payload:JSON.stringify(e.payload),at:e.at,createdAt:`${now}:${String(i+j).padStart(6,'0')}`}).onConflictDoNothing());await db.batch(statements as [typeof statements[number],...typeof statements])}}
  return NextResponse.json({courseVersion,accountScope,snapshot:reduceEvents(await read(user.userId),catalog)},{headers:noCache});
  }catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Не удалось сохранить прогресс',...(e instanceof AccountScopeError?{code:e.code}:{})},{status:e instanceof BodyLimitError?413:e instanceof AccountScopeError?409:400,headers:noCache})}
 }
