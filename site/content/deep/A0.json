@@ -1594,6 +1594,7 @@
         "familyId": "G.A0.02.transfer.keyboard-two-repairs",
         "mode": "retention",
         "kind": "transform",
+        "caseSensitive": true,
         "prompt": "Телефон убрал диакритику из «Buna, Stefan!». Это приветствие человеку с именем Ștefan. Восстановите обе особые буквы.",
         "answers": [
           "Bună, Ștefan!"
