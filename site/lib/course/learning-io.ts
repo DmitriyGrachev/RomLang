@@ -1,6 +1,6 @@
 import {validateIncomingEvent} from './learning-errors.ts';
 import type {OrderKey} from './learning-state.ts';
-import {commitLearningEvents, LEARNING_PAGE_LIMIT, nextCommitTimestamp, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
+import {commitLearningEvents, LEARNING_PAGE_LIMIT, nextCommitTimestamp, readLearningValidationState, validateBackdatedLearningEvents, type LearningStore, type StoredEvent} from './learning-store.ts';
 import type {Catalog} from './records.ts';
 import type {LearningEvent} from './types.ts';
 
@@ -54,7 +54,7 @@ export async function importEvents(
 
   const {inserted} = await commitLearningEvents(store, userId, async () => {
     // Validate against the full stored state, even for backdated imports.
-    const {revision, state: {accumulator, seen, lastCreatedAt}} = await readLearningValidationState(store, userId, catalog);
+    const {revision, state: {accumulator, seen, lastCreatedAt}, watermark} = await readLearningValidationState(store, userId, catalog);
     const timestamp = nextCommitTimestamp(now, lastCreatedAt);
     const fresh: StoredEvent[] = [];
     for (const raw of events) {
@@ -65,6 +65,7 @@ export async function importEvents(
       seen.add(event.id);
       accumulator.append(event);
     }
+    await validateBackdatedLearningEvents(store, userId, catalog, revision, watermark, fresh, true);
     return {revision, fresh};
   });
   return {accepted: inserted.size, skipped: events.length - inserted.size};

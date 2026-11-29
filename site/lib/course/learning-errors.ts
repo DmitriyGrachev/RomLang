@@ -6,8 +6,8 @@ export class InvalidRequestError extends Error {}
 export class InvalidEventError extends Error {
   readonly eventId: string | null;
 
-  constructor(message: string, eventId: string | null) {
-    super(message);
+  constructor(message: string, eventId: string | null, cause?: unknown) {
+    super(message, {cause});
     this.eventId = eventId;
   }
 }
@@ -19,6 +19,7 @@ export function validateIncomingEvent(event: LearningEvent, catalog: Catalog, sn
     throw new InvalidEventError(
       error instanceof Error ? error.message : 'Некорректное событие',
       typeof event?.id === 'string' ? event.id : null,
+      error,
     );
   }
 }

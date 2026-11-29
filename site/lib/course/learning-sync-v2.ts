@@ -1,7 +1,7 @@
 import {bucharestDay} from './daily-study.ts';
 import {validateIncomingEvent} from './learning-errors.ts';
 import {compareOrderKey, createLearningReplay} from './learning-state.ts';
-import {commitLearningEvents, foldLearningJournal, nextCommitTimestamp, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
+import {commitLearningEvents, foldLearningJournal, nextCommitTimestamp, readLearningValidationState, validateBackdatedLearningEvents, type LearningStore, type StoredEvent} from './learning-store.ts';
 import type {Catalog} from './records.ts';
 import type {LearningEvent} from './types.ts';
 
@@ -43,6 +43,7 @@ export async function postEventsV2(
       previous = key;
       accumulator.append(event);
     }
+    await validateBackdatedLearningEvents(store, userId, catalog, revision, watermark, fresh);
     return {revision, fresh, needsRebuild};
   });
 

@@ -3,6 +3,7 @@ import {register} from 'node:module';
 import test from 'node:test';
 import {learningAccountScope} from '../lib/course/account-scope.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
+import type {LearningEvent} from '../lib/course/types.ts';
 
 const userId = 'route-error-test';
 let store = new MemoryLearningStore();
@@ -127,4 +128,44 @@ test('learning read routes return unavailable for store failures', async () => {
   await expectError(await eventsGet(new Request('https://app.local/api/learning/events?ids=answer-1')), 503, {code: 'unavailable'});
   await expectError(await exportGet(new Request('https://app.local/api/learning/export?limit=0')), 400, {code: 'invalid_request'});
   await expectError(await eventsGet(new Request('https://app.local/api/learning/events')), 400, {code: 'invalid_request'});
+});
+
+test('v1, v2 and import reject a backdated delete that would bypass the card cap', async t => {
+  const {POST} = await import('../app/api/learning/route.ts');
+  const {POST: importPost} = await import('../app/api/learning/import/route.ts');
+  const expectedAccountScope = await learningAccountScope(userId);
+  const upsert = (i: number): LearningEvent => ({
+    id: 'create-' + i, type: 'customCard', at: event.at,
+    payload: {cardId: 'custom.word-' + i, action: 'upsert', ro: 'mere', ru: 'яблоки'},
+  });
+  const initial = Array.from({length: 1000}, (_, i) => upsert(i));
+  const remove: LearningEvent = {
+    id: 'delete-before-create', type: 'customCard', at: '2026-01-01T11:59:30.000Z',
+    payload: {cardId: initial[0].payload.cardId, action: 'delete'},
+  };
+  for (const [path, post] of [
+    ['/api/learning', POST], ['/api/learning?v=2', POST], ['/api/learning/import', importPost],
+  ] as const) {
+    await t.test(path, async () => {
+      store = new MemoryLearningStore();
+      await store.commit(userId, 0, initial.map(card => ({
+        event: card, key: {at: card.at, createdAt: card.at, id: card.id},
+      })));
+      const send = (deletion: LearningEvent) => post(new Request('https://app.local' + path, {
+        method: 'POST', body: JSON.stringify({baseRevision: 1000, expectedAccountScope, events: [deletion, upsert(1000)]}),
+      }));
+      await expectError(await send(remove), 400, {code: 'invalid_event', eventId: remove.id});
+      assert.equal(await store.count(userId), 1000);
+      const lateReplacement = await post(new Request('https://app.local' + path, {
+        method: 'POST', body: JSON.stringify({baseRevision: 1000, expectedAccountScope, events: [
+          {...remove, at: '2026-01-01T12:00:30.000Z'}, {...upsert(1000), at: remove.at},
+        ]}),
+      }));
+      // Inserting a card in the past can also invalidate a later, previously accepted upsert.
+      await expectError(lateReplacement, 400, {code: 'invalid_event', eventId: 'create-999'});
+      assert.equal(await store.count(userId), 1000);
+      assert.equal((await send({...remove, at: event.at})).status, 200);
+      assert.equal(await store.count(userId), 1002);
+    });
+  }
 });
