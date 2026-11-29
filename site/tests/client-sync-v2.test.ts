@@ -405,15 +405,16 @@ test('rounds recover exact receipts with pending overlay after activity on anoth
   remote.goOffline(true);
   const pending = sync.send('wordReview', appleReview);
   await sync.retry();
-  remote.goOffline(false);
+  const reloaded = remote.client();
+  await reloaded.initialize();
 
-  const receipts = await sync.receipts([first.id, pending.id]);
+  const receipts = await reloaded.receipts([first.id, pending.id]);
   const round = restoreCardsCheckpoint(JSON.stringify({...saved, eventIds: [first.id, pending.id]}),
     remote.scope, '', cards, receipts, Date.parse(remote.now()));
   assert.deepEqual(round?.outcomes.map(result => result.correct), [false, true]);
   const ending = restoreEndingCheckpoint(JSON.stringify({
     group: 'all', scope: 'all', started, ids: endings.map(card => card.id), events: [original.id],
-  }), await sync.receipts([original.id]), Date.parse(remote.now()));
+  }), await reloaded.receipts([original.id]), Date.parse(remote.now()));
   assert.deepEqual(ending?.round.pending, [endings[1].id]);
   assert.equal(ending?.outcomes[0].correct, true);
 });

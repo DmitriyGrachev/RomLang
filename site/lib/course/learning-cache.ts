@@ -7,6 +7,7 @@ export type LearningCacheData = {
   base: CachedBase | null;
   pending: LearningEvent[];
   conflicts: LearningConflict[];
+  receipts?: LearningEvent[];
 };
 export type LearningCache = {
   read: () => Promise<LearningCacheData | undefined>;

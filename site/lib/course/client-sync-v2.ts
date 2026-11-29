@@ -18,6 +18,7 @@ export type LearningTransportV2 = {
 type RequestError = Error & {status?: number; code?: string};
 const errorText = (error: unknown) => error instanceof Error ? error.message : 'Не удалось синхронизировать прогресс.';
 const recoveryWarning = 'Локальная копия недоступна. Несохранённые ответы остаются в этой вкладке.';
+const receiptLimit = 512;
 
 function mergeEvents(first: LearningEvent[], second: LearningEvent[]) {
   const events = new Map(first.map(event => [event.id, event]));
@@ -33,6 +34,7 @@ export function createLearningSyncV2(
   let base: CachedBase | null = null;
   let pending: LearningEvent[] = [];
   let conflicts: LearningConflict[] = [];
+  let checkpointReceipts: LearningEvent[] = [];
   let ready = false;
   let hydration: Promise<void> | undefined;
   let locked = false;
@@ -83,9 +85,16 @@ export function createLearningSyncV2(
     listeners.forEach(listener => listener());
   }
 
-  function persist({add = [], remove = [], addedConflicts = [], saveBase = false, seedBase = false}: {
+  function persist({add = [], remove = [], addedConflicts = [], saveBase = false, seedBase = false, received = []}: {
     add?: LearningEvent[]; remove?: string[]; addedConflicts?: LearningConflict[]; saveBase?: boolean; seedBase?: boolean;
+    received?: LearningEvent[];
   } = {}) {
+    const reviews = received.filter(event => event.type === 'endingReview' || event.type === 'wordReview');
+    function retainReceipts(existing: LearningEvent[]) {
+      const incoming = new Set(reviews.map(event => event.id));
+      return [...existing.filter(event => !incoming.has(event.id)), ...reviews].slice(-receiptLimit);
+    }
+    if (reviews.length) checkpointReceipts = retainReceipts(checkpointReceipts);
     if (!cache) return Promise.resolve(false);
     const savedBase = saveBase ? base : null;
     const removed = new Set(remove);
@@ -99,6 +108,7 @@ export function createLearningSyncV2(
         base: safeBase ? savedBase : current.base,
         pending: mergeEvents(remaining, add),
         conflicts: [...current.conflicts, ...addedConflicts.filter(item => !existing.has(item.event.id))],
+        receipts: reviews.length ? retainReceipts(current.receipts ?? []) : current.receipts,
       };
     }).then(() => {
       if (add.length || remove.length || addedConflicts.length) cache?.notifyQueueChanged?.();
@@ -135,6 +145,7 @@ export function createLearningSyncV2(
       conflicts = [...rejected.values()];
       pending = mergeEvents(cached.pending, pending).filter(event => !rejected.has(event.id));
       for (const event of pending) if (!known.has(event.id)) ambiguous.add(event.id);
+      checkpointReceipts = mergeEvents(cached.receipts ?? [], checkpointReceipts).slice(-receiptLimit);
     } catch {
       memoryOnly();
     }
@@ -150,6 +161,7 @@ export function createLearningSyncV2(
         base = data.base;
         pending = mergeEvents(data.pending, pending);
         conflicts = data.conflicts;
+        checkpointReceipts = data.receipts ?? [];
       }
     } catch {
       memoryOnly();
@@ -201,7 +213,7 @@ export function createLearningSyncV2(
     pending = pending.filter(event => !ids.has(event.id));
     ambiguous.clear();
     ready = true;
-    await persist({remove: [...ids], saveBase: true});
+    await persist({remove: [...ids], saveBase: true, received});
     publish(pending.length ? 'saving' : 'saved', '');
   }
 
@@ -217,6 +229,7 @@ export function createLearningSyncV2(
       sending.clear();
     }
     const fold = resumeEnvelope(catalog, base!.envelope);
+    const accepted = ack.accepted.map(({key: _key, ...event}) => event);
     let payloadChanged = false;
     if (ack.rebase || ack.accepted.length !== batch.length ||
       ack.revision !== base!.envelope.revision + ack.accepted.length ||
@@ -225,6 +238,7 @@ export function createLearningSyncV2(
         if (original.get(event.id) !== JSON.stringify(event)) payloadChanged = true;
         return fold.append(event, key) === 'needs-rebuild';
       })) {
+      await persist({received: accepted});
       ready = false;
       await load();
       return;
@@ -232,7 +246,7 @@ export function createLearningSyncV2(
     base = {envelope: fold.envelope(), etag: null};
     pending = pending.filter(event => !original.has(event.id));
     for (const id of original.keys()) ambiguous.delete(id);
-    await persist({remove: [...original.keys()], saveBase: true});
+    await persist({remove: [...original.keys()], saveBase: true, received: accepted});
     publish('saving', '');
     if (payloadChanged) {
       ready = false;
@@ -248,6 +262,7 @@ export function createLearningSyncV2(
       base = null;
       pending = [];
       conflicts = [];
+      checkpointReceipts = [];
       publish('signin', 'Аккаунт изменился или вход завершён. Перезагрузи страницу, чтобы продолжить.');
     } else {
       publish('error', errorText(error));
@@ -362,15 +377,27 @@ export function createLearningSyncV2(
     whenQueued: () => enqueued,
     async receipts(ids: string[]) {
       if (locked) throw new AccountScopeError();
-      const local = pending.filter(event => ids.includes(event.id));
+      await ensureHydrated();
+      await mergeQueue();
+      if (locked) throw new AccountScopeError();
+      const requested = new Set(ids);
+      function localReceipts() {
+        return mergeEvents(checkpointReceipts, pending).filter(event => requested.has(event.id));
+      }
+      const local = localReceipts();
       try {
         const remote = await transport.receipts(ids);
         if (locked) throw new AccountScopeError();
-        return mergeEvents(remote, mergeEvents(pending.filter(event => ids.includes(event.id)), local));
+        if (remote.length) await persist({received: remote});
+        if (locked) throw new AccountScopeError();
+        return mergeEvents(remote, mergeEvents(localReceipts(), local));
       } catch (error) {
         const {status, code} = error as RequestError;
         if (status === 401 || code === 'ACCOUNT_CHANGED') handleError(error);
-        else if (ids.every(id => local.some(event => event.id === id))) return local;
+        else {
+          const available = mergeEvents(localReceipts(), local);
+          if (ids.every(id => available.some(event => event.id === id))) return available;
+        }
         throw error;
       }
     },
