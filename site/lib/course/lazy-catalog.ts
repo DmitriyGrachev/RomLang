@@ -30,6 +30,16 @@ export class FragmentNotLoaded extends Error {
   }
 }
 
+export class ContentVersionBehind extends Error {
+  readonly id: string;
+
+  constructor(id: string) {
+    super(`Content ID unavailable in the current version: ${id}`);
+    this.name = 'ContentVersionBehind';
+    this.id = id;
+  }
+}
+
 class FragmentMap<T> extends Map<string, T> {
   private readonly requiresLoad: (id: string) => boolean;
 
@@ -90,7 +100,7 @@ export class LazyCatalog implements Catalog {
     for (const event of events) {
       if (!this.index) throw new FragmentNotLoaded('index');
       const fragment = this.dependencyForEvent(event);
-      if (typeof fragment === 'string') throw new FragmentNotLoaded(fragment);
+      if (typeof fragment === 'string') throw new ContentVersionBehind(fragment);
       if (fragment && !this.loaded.has(fragment.join('/'))) {
         throw new FragmentNotLoaded(fragment.join('/'));
       }
@@ -104,18 +114,26 @@ export class LazyCatalog implements Catalog {
       const index = await this.client.loadIndex();
       if (!this.index) this.installIndex(index);
     }
-    if (events.some(event => typeof this.dependencyForEvent(event) === 'string')) {
-      const refreshed = await this.client.revalidateIndex(this.index!.contentHash);
+    const version = this.index!.contentHash;
+    const missing = await this.loadForEvents(events);
+    if (missing !== undefined) {
+      const refreshed = await this.client.revalidateIndex(version);
+      if (refreshed.contentHash === version) throw new ContentVersionBehind(missing);
       if (refreshed.contentHash !== this.index!.contentHash) {
         if (this.hydrated.size) throw new Error('Content updated. Create a new LazyCatalog before replay or validation.');
         this.installIndex(refreshed);
       }
+      await this.loadForEvents(events);
     }
+    this.assertPreloaded(events);
+  }
 
+  private async loadForEvents(events: readonly LearningEvent[]): Promise<string | undefined> {
     const required = new Map<string, Fragment>();
     for (const event of events) {
       const fragment = this.dependencyForEvent(event);
-      if (Array.isArray(fragment)) required.set(fragment.join('/'), fragment);
+      if (typeof fragment === 'string') return fragment;
+      if (fragment) required.set(fragment.join('/'), fragment);
     }
     await Promise.all([...required].map(([key, fragment]) => {
       const existing = this.hydrated.get(key);
@@ -129,6 +147,10 @@ export class LazyCatalog implements Catalog {
       this.hydrated.set(key, pending);
       return pending;
     }));
+    for (const event of events) {
+      const fragment = this.dependencyForEvent(event);
+      if (typeof fragment === 'string') return fragment;
+    }
   }
 
   private async readFragment<T>(pending: Promise<T>): Promise<T> {
