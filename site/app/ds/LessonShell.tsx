@@ -1,0 +1,78 @@
+"use client";
+
+import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { isLessonShortcut } from "../../lib/course/ds-keyboard.ts";
+import { Button } from "./Button.tsx";
+import { FeedbackBar, type FeedbackBarProps } from "./FeedbackBar.tsx";
+import { ProgressSegments, type SegmentState } from "./ProgressSegments.tsx";
+import { useModal } from "./useModal.ts";
+
+export type LessonShellProps = {
+  title: string;
+  steps: readonly SegmentState[];
+  stepKey: string | number;
+  feedback: FeedbackBarProps;
+  onClose: () => void;
+  children?: ReactNode;
+};
+
+export function LessonShell({ title, steps, stepKey, feedback, onClose, children }: LessonShellProps) {
+  const stage = useRef<HTMLDivElement>(null);
+  const dialog = useModal(true, stage);
+  const previousStep = useRef(stepKey);
+
+  useEffect(() => {
+    if (previousStep.current === stepKey) return;
+    previousStep.current = stepKey;
+    if (stage.current) stage.current.scrollTop = 0;
+    if (feedback.state === "idle") stage.current?.focus({ preventScroll: true });
+  }, [stepKey, feedback.state]);
+
+  function handleEnter(event: KeyboardEvent<HTMLDialogElement>) {
+    const target = event.target;
+    if (event.key !== "Enter" || !(target instanceof Element) ||
+      target.closest("dialog") !== event.currentTarget) return;
+
+    if (event.repeat) {
+      event.preventDefault();
+      return;
+    }
+    if (!isLessonShortcut(event.nativeEvent) || event.defaultPrevented) return;
+
+    if (target.closest("textarea, select, [contenteditable]:not([contenteditable='false']), a[href], summary")) return;
+    const button = target.closest("button, [role='button']");
+    if (button && !button.matches(".rl-ds-option[aria-pressed='true'], [data-token-index][aria-disabled='true']")) return;
+
+    event.preventDefault();
+    if (!feedback.disabled) feedback.onAction();
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      className="rl-ds rl-ds-lesson"
+      aria-label={title}
+      aria-modal="true"
+      onKeyDown={handleEnter}
+      onCancel={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        onClose();
+      }}
+    >
+      <div className="rl-ds-lesson-grid">
+        <header className="rl-ds-lesson-top">
+          <Button variant="icon" aria-label="Выйти из урока" onClick={onClose}>
+            <span aria-hidden="true">✕</span>
+          </Button>
+          <span className="rl-ds-lesson-title">{title}</span>
+          <ProgressSegments steps={steps} />
+        </header>
+        <div className="rl-ds-stage" ref={stage} tabIndex={-1}>
+          <div className="rl-ds-step">{children}</div>
+        </div>
+        <FeedbackBar {...feedback} />
+      </div>
+    </dialog>
+  );
+}
