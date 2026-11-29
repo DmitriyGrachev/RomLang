@@ -53,9 +53,33 @@ test('caches the index and deduplicates concurrent and repeated chapter loads', 
 });
 
 test('reports an unknown ID as missing', async () => {
-  const { client } = fixture();
+  const { client, requests } = fixture();
   await assert.rejects(client.loadLesson('absent'), (error: unknown) =>
     error instanceof ContentLoadError && error.kind === 'missing' && error.path === itemPath('lesson', 'absent'));
+  assert.deepEqual(requests, [indexPath, itemPath('lesson', 'absent'), indexPath]);
+});
+
+test('refreshes a stale index once and signals the new content version', async () => {
+  const id = catalog.studyChapters.keys().next().value!;
+  const oldPath = `/content/old/deep/${encodeURIComponent(id)}.json`;
+  const requests: [string, RequestCache | undefined][] = [];
+  const client = createContentClient(async (path, init) => {
+    requests.push([path, init?.cache]);
+    if (path === indexPath && init?.cache !== 'no-store') return Response.json({ contentHash: 'old' });
+    return fetchFromDisk(path);
+  });
+  const updates: string[] = [];
+  const unsubscribe = client.onContentUpdated(index => updates.push(index.contentHash));
+  const [first, second] = await Promise.all([client.loadChapter(id), client.loadChapter(id)]);
+  assert.equal(first.chapter.id, id);
+  assert.equal(first, second);
+  assert.equal((await client.loadIndex()).contentHash, contentHash);
+  assert.deepEqual(updates, [contentHash]);
+  assert.deepEqual(requests, [
+    [indexPath, 'no-cache'], [oldPath, undefined],
+    [indexPath, 'no-store'], [itemPath('deep', id), undefined],
+  ]);
+  unsubscribe();
 });
 
 test('reports network failures and retries the failed load', async () => {

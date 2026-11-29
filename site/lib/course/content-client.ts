@@ -101,6 +101,14 @@ type ContentFetch = (path: string, init?: RequestInit) => Promise<Response>;
 
 export function createContentClient(fetchContent: ContentFetch = (path, init) => fetch(path, init)) {
   const cache = new Map<string, Promise<unknown>>();
+  const updates = new EventTarget();
+  const indexPath = '/content/index.json';
+
+  function onContentUpdated(listener: (index: ContentIndex) => void): () => void {
+    const handler = (event: Event) => listener((event as CustomEvent<ContentIndex>).detail);
+    updates.addEventListener('contentupdated', handler);
+    return () => updates.removeEventListener('contentupdated', handler);
+  }
 
   function read<T>(path: string, init?: RequestInit): Promise<T> {
     const cached = cache.get(path);
@@ -120,14 +128,31 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     return pending;
   }
 
-  const loadIndex = () => read<ContentIndex>('/content/index.json', { cache: 'no-cache' });
+  const loadIndex = () => read<ContentIndex>(indexPath, { cache: 'no-cache' });
 
   async function load<K extends keyof Bundle>(group: K, id: string): Promise<Bundle[K]> {
     if (!/^[\p{L}\d._-]+$/u.test(id) || id === '.' || id === '..') {
       throw new ContentLoadError('missing', `${group}/${id}`);
     }
-    const { contentHash } = await loadIndex();
-    return read<Bundle[K]>(`/content/${contentHash}/${group}/${encodeURIComponent(id)}.json`);
+    const initialIndex = loadIndex();
+    const { contentHash } = await initialIndex;
+    const readItem = (hash: string) => read<Bundle[K]>(`/content/${hash}/${group}/${encodeURIComponent(id)}.json`);
+    try {
+      return await readItem(contentHash);
+    } catch (error) {
+      if (!(error instanceof ContentLoadError) || error.kind !== 'missing') throw error;
+      if (cache.get(indexPath) === initialIndex) {
+        cache.delete(indexPath);
+        const refreshed = read<ContentIndex>(indexPath, { cache: 'no-store' });
+        const index = await refreshed;
+        if (index.contentHash !== contentHash) {
+          updates.dispatchEvent(new CustomEvent('contentupdated', { detail: index }));
+        }
+      }
+      const index = await loadIndex();
+      if (index.contentHash === contentHash) throw error;
+      return readItem(index.contentHash);
+    }
   }
 
   function loadExam(id: 'legacy-b2'): Promise<LegacyExamBundle>;
@@ -138,6 +163,7 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 
   return {
     loadIndex,
+    onContentUpdated,
     loadChapter: (id: string) => load('deep', id),
     loadLesson: (id: string) => load('lesson', id),
     loadAcademy: (id: string) => load('academy', id),
@@ -150,6 +176,6 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 }
 
 export const {
-  loadIndex, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
+  loadIndex, onContentUpdated, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
   loadDictionary, loadEndings, loadSearch,
 } = createContentClient();
