@@ -6,6 +6,9 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "local:db": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 migrations apply DB --local --config wrangler.local.json --persist-to .wrangler/state",
+    "local:start": "npm run local:db && node --import ./scripts/sites-env.mjs ./scripts/run-local.mjs",
+    "test:local": "node --test local/worker.test.mjs",
     "install:ci": "bash scripts/install-pnpm.sh",
     "dev": "node scripts/run-framework.mjs dev",
     "build": "node scripts/run-framework.mjs build",
@@ -15,8 +18,10 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "check:content": "node scripts/validate-content.mjs",
     "check:teaching": "node scripts/validate-teaching.mjs",
+    "check:language": "node scripts/build-language-index.mjs --check && node scripts/validate-language-support.mjs",
     "check:depth": "node scripts/validate-depth.mjs",
-    "check:deep": "node scripts/validate-deep.mjs"
+    "check:deep": "node scripts/validate-deep.mjs",
+    "check:visuals": "node --experimental-strip-types scripts/validate-theory-visuals.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

@@ -1,0 +1,790 @@
+{
+  "G.A1.01.o1": {
+    "section": "formation",
+    "example": "Noi suntem vecini.",
+    "genre": "Записка о жильцах",
+    "source": {
+      "title": "Dexonline · a fi, глагольная статья",
+      "url": "https://dexonline.ro/definitie/fi",
+      "note": "В статье есть формы настоящего времени и примеры представления, признака и местонахождения."
+    },
+    "transferPrompt": "В записке соседям представьте себя и двух новых жильцов. Начните первое сообщение с Eu, второе с Noi и выберите подходящую форму a fi."
+  },
+  "G.A1.01.o2": {
+    "section": "contrasts",
+    "example": "Ana nu este acasă.",
+    "genre": "Обмен сообщениями",
+    "source": {
+      "title": "UBB · A1 §2.4 · отрицание и ответ, с. 25",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=25",
+      "note": "Даны отрицательные сообщения, общие вопросы и образцы ответа на них."
+    },
+    "transferPrompt": "Спросите у друга, дома ли он, и запишите, как он ответит, если его нет дома. Сохраните второе лицо в вопросе и первое в ответе."
+  },
+  "G.A1.01.o3": {
+    "section": "meaning",
+    "example": "Ana este acasă.",
+    "genre": "Анкета гостя",
+    "source": {
+      "title": "UBB · A1 · идентификация и обоснование, с. 11",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=11",
+      "note": "В образцах показано, как представить человека, узнать, кто он, и указать предмет."
+    },
+    "transferPrompt": "Представьте Ирину одной фразой с профессией и отдельной фразой сообщите, где она сейчас. Укажите, какую информацию добавляет каждая фраза."
+  },
+  "G.A1.02.o1": {
+    "section": "formation",
+    "example": "Noi avem două chei.",
+    "genre": "Опись общих вещей",
+    "source": {
+      "title": "Dexonline · a avea, формы и значения",
+      "url": "https://dexonline.ro/definitie/avea/paradigma",
+      "note": "В статье можно сопоставить формы настоящего времени и употребление глагола для возраста и обладания."
+    },
+    "transferPrompt": "На столе один ваш ключ и две общие книги. Напишите, чем владеете вы и чем владеете вместе с соседом. Используйте eu и noi."
+  },
+  "G.A1.02.o2": {
+    "section": "usage",
+    "example": "Ana are douăzeci de ani.",
+    "genre": "Запрос организатору",
+    "source": {
+      "title": "Dexonline · a avea, формы и значения",
+      "url": "https://dexonline.ro/definitie/avea/paradigma",
+      "note": "В статье можно сопоставить формы настоящего времени и употребление глагола для возраста и обладания."
+    },
+    "transferPrompt": "Представьте участницу Анну, 19 лет, и напишите, что ей нужен билет. Выразите возраст и потребность двумя фразами с a avea."
+  },
+  "G.A1.02.o3": {
+    "section": "contrasts",
+    "example": "Ai nevoie de apă?",
+    "genre": "Запрос перед встречей",
+    "source": {
+      "title": "UBB · A1 §2.4 · отрицание и ответ, с. 25",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=25",
+      "note": "Даны отрицательные сообщения, общие вопросы и образцы ответа на них."
+    },
+    "transferPrompt": "Спросите друга, есть ли у него ручка. Запишите ответ от его имени, если ручки у него нет."
+  },
+  "G.A1.03.o1": {
+    "section": "meaning",
+    "example": "Paul și Ana: ei sunt acasă.",
+    "genre": "Заметка о группе",
+    "source": {
+      "title": "UBB · A1 §2.1.4 · личные местоимения, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "Раздел показывает формы личных местоимений, их референты и вежливое обращение."
+    },
+    "transferPrompt": "Мария и Ирина в аудитории. Во второй фразе замените оба имени личным местоимением и сообщите, что у них две книги."
+  },
+  "G.A1.03.o2": {
+    "section": "interference",
+    "example": "Noi nu avem timp.",
+    "genre": "Ответ об участии",
+    "source": {
+      "title": "UBB · A1 §2.4 · отрицание и ответ, с. 25",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=25",
+      "note": "Даны отрицательные сообщения, общие вопросы и образцы ответа на них."
+    },
+    "transferPrompt": "От имени всей группы ответьте на приглашение: сегодня у вас нет времени, завтра оно есть. Оставьте одного и того же говорящего в обеих частях."
+  },
+  "G.A1.03.o3": {
+    "section": "usage",
+    "example": "Dumneavoastră sunteți vecinul meu?",
+    "genre": "Сообщение другу и соседу",
+    "source": {
+      "title": "UBB · A1 §2.1.4 · личные местоимения, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "Раздел показывает формы личных местоимений, их референты и вежливое обращение."
+    },
+    "transfer": true
+  },
+  "G.A1.04.o1": {
+    "section": "formation",
+    "example": "un scaun — două scaune",
+    "genre": "Опись мебели",
+    "source": {
+      "title": "UBB · A1 §2.1.1 · существительное, с. 16",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=16",
+      "note": "Таблица различает род и число, показывает формы единственного и множественного числа."
+    },
+    "transferPrompt": "Для описи укажите сначала один стул, затем два стула и две книги. Проверьте каждое числительное по форме названия вещи."
+  },
+  "G.A1.04.o2": {
+    "section": "usage",
+    "example": "o carte — două cărți",
+    "genre": "Библиотечная ведомость",
+    "source": {
+      "title": "UBB · A1 §2.1.1 · существительное, с. 16",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=16",
+      "note": "Таблица различает род и число, показывает формы единственного и множественного числа."
+    },
+    "transferPrompt": "В описи была одна книга и один студент. Обновите обе строки: теперь книг две и студентов двое. Напишите полные группы."
+  },
+  "G.A1.04.o3": {
+    "section": "contrasts",
+    "example": "un hotel — două hoteluri",
+    "genre": "Заметка путешественника",
+    "source": {
+      "title": "UBB · A1 §2.1.1 · существительное, с. 16",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=16",
+      "note": "Таблица различает род и число, показывает формы единственного и множественного числа."
+    },
+    "transferPrompt": "Добавьте к заметке «одна гостиница» и «две гостиницы» по-румынски. Поясните по этой паре, как вы определили средний род."
+  },
+  "G.A1.05.o1": {
+    "section": "formation",
+    "example": "Am o carte.",
+    "genre": "Список для школы",
+    "source": {
+      "title": "UBB · A1 §2.1.2 · артикль, с. 16",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=16",
+      "note": "Сопоставлены неопределённый и определённый артикли в единственном и множественном числе."
+    },
+    "transferPrompt": "Попросите у соседа одну книгу и одну ручку: carte и pix. Поставьте перед каждым впервые названным предметом неопределённый артикль."
+  },
+  "G.A1.05.o2": {
+    "section": "usage",
+    "example": "Vreau niște apă.",
+    "genre": "Список для новосёла",
+    "source": {
+      "title": "UBB · A1 §2.1.2 · артикль, с. 16",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=16",
+      "note": "Сопоставлены неопределённый и определённый артикли в единственном и множественном числе."
+    },
+    "transfer": true
+  },
+  "G.A1.05.o3": {
+    "section": "contrasts",
+    "example": "Sunt student.",
+    "genre": "Самопредставление",
+    "source": {
+      "title": "UBB · A1 §2.1.1 · существительное, с. 16",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=16",
+      "note": "Таблица различает род и число, показывает формы единственного и множественного числа."
+    },
+    "transferPrompt": "Представьтесь как студент. Во второй фразе расскажите другу, что увидели одного студента у двери. Выберите артикль для каждого употребления."
+  },
+  "G.A1.06.o1": {
+    "section": "formation",
+    "example": "Scaunele sunt albe.",
+    "genre": "Подписи к мебели",
+    "source": {
+      "title": "UBB · A1 §2.1.2 · артикль, с. 16",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=16",
+      "note": "Сопоставлены неопределённый и определённый артикли в единственном и множественном числе."
+    },
+    "transferPrompt": "Ученик уже знает, о каких столе и стульях идёт речь. Подпишите вещи словами masă и scaune в определённой форме."
+  },
+  "G.A1.06.o2": {
+    "section": "contrasts",
+    "example": "Cartea este pe masă.",
+    "genre": "Записка о находке",
+    "source": {
+      "title": "UBB · A1 §2.1.2 · артикль, с. 16",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=16",
+      "note": "Сопоставлены неопределённый и определённый артикли в единственном и множественном числе."
+    },
+    "transferPrompt": "Сообщите о найденной книге впервые, а затем скажите, где именно лежит эта книга. Проверьте артикль во второй фразе."
+  },
+  "G.A1.06.o3": {
+    "section": "usage",
+    "example": "Casa este mică.",
+    "genre": "Описание жилья",
+    "source": {
+      "title": "UBB · A1 §2.1.2 · артикль, с. 16",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=16",
+      "note": "Сопоставлены неопределённый и определённый артикли в единственном и множественном числе."
+    },
+    "transferPrompt": "Коллега уже знает комнату и стулья. Напишите, что комната мала, а стулья белые. Используйте определённые формы обоих существительных."
+  },
+  "G.A1.07.o1": {
+    "section": "formation",
+    "example": "două fete bune",
+    "genre": "Фотоподпись",
+    "source": {
+      "title": "UBB · A1 §2.1.3 · прилагательное, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "В качестве образца согласования даны четыре формы прилагательного и употребление в описании."
+    },
+    "transferPrompt": "Для двух фотографий подпишите по-румынски «добрый мальчик» и «две добрые девочки». Проверьте окончания bun и существительных."
+  },
+  "G.A1.07.o2": {
+    "section": "contrasts",
+    "example": "Camerele sunt mari.",
+    "genre": "Описание номера",
+    "source": {
+      "title": "UBB · A1 §2.1.3 · прилагательное, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "В качестве образца согласования даны четыре формы прилагательного и употребление в описании."
+    },
+    "transferPrompt": "Для объявления сопоставьте одну большую комнату и два больших стула. Используйте mare или mari, выбирая форму по числу."
+  },
+  "G.A1.07.o3": {
+    "section": "meaning",
+    "example": "două scaune albe",
+    "genre": "Опись предметов",
+    "source": {
+      "title": "UBB · A1 §2.1.3 · прилагательное, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "В качестве образца согласования даны четыре формы прилагательного и употребление в описании."
+    },
+    "transferPrompt": "Предмет тот же: сначала стул белый, затем синий. Напишите две строки и отметьте, какое слово изменилось вместе с цветом."
+  },
+  "G.A1.08.o1": {
+    "section": "formation",
+    "example": "Aceste scaune sunt libere.",
+    "genre": "Записка о свободных местах",
+    "source": {
+      "title": "UBB · A2 §2.1.3 · указательные формы, с. 36",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=36",
+      "note": "Приведены модели близкого указания перед и после существительного. Эта тема вводится в курсе раньше, чем в описании UBB."
+    },
+    "transferPrompt": "На столе лежат эта книга и эти книги. Подпишите обе группы с указанием перед существительным."
+  },
+  "G.A1.08.o2": {
+    "section": "usage",
+    "example": "Cartea aceasta este nouă.",
+    "genre": "Ценник",
+    "source": {
+      "title": "UBB · A2 §2.1.3 · указательные формы, с. 36",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=36",
+      "note": "Приведены модели близкого указания перед и после существительного. Эта тема вводится в курсе раньше, чем в описании UBB."
+    },
+    "transferPrompt": "Подпишите «эта сумка» двумя способами, поставив указательное слово сначала перед geantă, затем после. Проверьте определённый артикль."
+  },
+  "G.A1.08.o3": {
+    "section": "contrasts",
+    "example": "Acel scaun este alb.",
+    "genre": "Сообщение в магазине",
+    "source": {
+      "title": "UBB · A2 §2.1.3 · дальнее указание, с. 37",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=37",
+      "note": "В продолжении таблицы приведены формы указания на удалённый предмет."
+    },
+    "transferPrompt": "У кассы два стула: этот свободен, тот занят. Передайте обе детали письменно, чтобы собеседник выбрал нужный."
+  },
+  "G.A1.09.o1": {
+    "section": "formation",
+    "example": "Cărțile mele sunt în geantă.",
+    "genre": "Бирки владельца",
+    "source": {
+      "title": "UBB · A1 §2.1.3–4 · принадлежность, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "Приведены притяжательные формы и отдельный ряд родительных форм lui, ei, lor."
+    },
+    "transferPrompt": "Подпишите от своего имени один билет и две книги. Для каждого выберите форму «мой», которая согласуется с вещью."
+  },
+  "G.A1.09.o2": {
+    "section": "contrasts",
+    "example": "Cartea ei este nouă.",
+    "genre": "Ведомость находок",
+    "source": {
+      "title": "UBB · A1 §2.1.3–4 · принадлежность, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "Приведены притяжательные формы и отдельный ряд родительных форм lui, ei, lor."
+    },
+    "transferPrompt": "Чья книга? Одна принадлежит Паулу, другая Анне. Составьте две подписи, заменив имя владельца на lui или ei."
+  },
+  "G.A1.09.o3": {
+    "section": "usage",
+    "example": "Casa noastră este mică.",
+    "genre": "Сообщение хозяину",
+    "source": {
+      "title": "UBB · A1 §2.1.3–4 · принадлежность, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "Приведены притяжательные формы и отдельный ряд родительных форм lui, ei, lor."
+    },
+    "transferPrompt": "Напишите, что ваша общая квартира маленькая, а ключ вашей группы лежит на столе. Проверьте артикль и притяжательное слово в каждой группе."
+  },
+  "G.A1.10.o1": {
+    "section": "formation",
+    "example": "Tu citești un mesaj.",
+    "genre": "Вопрос о занятии",
+    "sourceTitle": "Romanian Reference Grammar · Group IV, Indicative Present Diagram, p. 35",
+    "transferPrompt": "Напишите другу: вы читаете объявление, а он спит. Затем поменяйтесь ролями и запишите две новые фразы с формами a citi и a dormi."
+  },
+  "G.A1.10.o2": {
+    "section": "usage",
+    "example": "Noi lucrăm dimineața.",
+    "genre": "Заметка о распорядке",
+    "source": {
+      "title": "UBB · A1 §2.3 · время и повторяемость, с. 23",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=23",
+      "note": "Указаны момент, последовательность, длительность и повторение события."
+    },
+    "transferPrompt": "Сосед хочет позвонить. Напишите, в какое время дня вы обычно работаете и когда по воскресеньям читаете сообщения."
+  },
+  "G.A1.10.o3": {
+    "section": "contrasts",
+    "example": "Tu lucrezi luni?",
+    "genre": "Уточнение в переписке",
+    "source": {
+      "title": "UBB · A1 §2.4 · типы высказывания, с. 25",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=25",
+      "note": "Раздел сопоставляет утвердительные, отрицательные и вопросительные предложения."
+    },
+    "transferPrompt": "Уточните у подруги, читает ли она книгу по воскресеньям. Затем напишите от её имени отрицательный ответ, сохранив действие и день."
+  },
+  "G.A1.11.o1": {
+    "section": "formation",
+    "example": "Noi mergem cu metroul.",
+    "genre": "План встречи",
+    "source": {
+      "title": "UBB · A1 §2.1.5 · формы глагола, с. 18",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=18",
+      "note": "Сверка перечня глагольных конструкций и времён. Полные парадигмы разбираются в таблицах урока."
+    },
+    "transferPrompt": "Сообщите, что вы идёте в магазин, а ваши друзья готовят кофе. Затем поменяйте исполнителей у обоих действий."
+  },
+  "G.A1.11.o2": {
+    "section": "usage",
+    "example": "Tu iei un bilet?",
+    "genre": "Список покупок",
+    "source": {
+      "title": "Dexonline · a lua, глагольная статья",
+      "url": "https://dexonline.ro/definitie/lua",
+      "note": "В статье приведены формы глагола и значения действия. Учебный пример использует значение «брать»."
+    },
+    "transferPrompt": "Вы покупаете хлеб, знакомый берёт кофе. Передайте продавцу в двух строках, кто что берёт, с формами a lua."
+  },
+  "G.A1.11.o3": {
+    "section": "meaning",
+    "example": "Eu merg la curs.",
+    "genre": "Сообщение о дороге",
+    "source": {
+      "title": "UBB · A1 §2.1.8 · предлоги, с. 19",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=19",
+      "note": "Названы простые и составные предлоги места, времени и исходной точки."
+    },
+    "transferPrompt": "Уточните другу в двух фразах, куда вы идёте и что сделаете там. Назовите место и действие разными словами."
+  },
+  "G.A1.12.o1": {
+    "section": "formation",
+    "example": "Noi ne trezim devreme.",
+    "genre": "Утреннее расписание",
+    "source": {
+      "title": "UBB · A1 §2.1.4 · возвратное местоимение, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "Приведена возвратная форма при глаголе в настоящем времени."
+    },
+    "transferPrompt": "Напишите гостю, когда просыпаетесь вы лично и когда просыпаются двое хозяев. Согласуйте возвратную форму с участником."
+  },
+  "G.A1.12.o2": {
+    "section": "interference",
+    "example": "Ei nu se trezesc târziu.",
+    "genre": "Записка о распорядке",
+    "source": {
+      "title": "UBB · A1 §2.4 · отрицание и ответ, с. 25",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=25",
+      "note": "Даны отрицательные сообщения, общие вопросы и образцы ответа на них."
+    },
+    "transferPrompt": "Вы не умываетесь в семь, а сосед не просыпается в восемь. Передайте обе детали, сохранив порядок nu и возвратного местоимения."
+  },
+  "G.A1.12.o3": {
+    "section": "contrasts",
+    "example": "Eu spăl o cană.",
+    "genre": "Заметка по хозяйству",
+    "source": {
+      "title": "UBB · A1 §2.1.4 · возвратное местоимение, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "Приведена возвратная форма при глаголе в настоящем времени."
+    },
+    "transferPrompt": "В сообщении соседу различите два действия: сначала вы умываетесь, затем моете чашку. Добавьте предмет только там, где он нужен."
+  },
+  "G.A1.13.o1": {
+    "section": "formation",
+    "example": "Geanta este lângă ușă.",
+    "genre": "Письмо о находке",
+    "source": {
+      "title": "UBB · A1 §2.3 · место, с. 23",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=23",
+      "note": "Даны модели ответа о местонахождении предмета, в том числе с pe, sub, lângă и de la."
+    },
+    "transfer": true
+  },
+  "G.A1.13.o2": {
+    "section": "contrasts",
+    "example": "În cameră sunt două scaune.",
+    "genre": "Описание комнаты",
+    "source": {
+      "title": "UBB · A1 §2.3 · место, с. 23",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=23",
+      "note": "Даны модели ответа о местонахождении предмета, в том числе с pe, sub, lângă и de la."
+    },
+    "transferPrompt": "Сначала сообщите, что в комнате есть два стула. Затем укажите, где стоят эти конкретные стулья. Напишите два полных предложения."
+  },
+  "G.A1.13.o3": {
+    "section": "usage",
+    "example": "Cartea este pe masă.",
+    "genre": "Описание комнаты",
+    "source": {
+      "title": "UBB · A1 §2.3 · место, с. 23",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=23",
+      "note": "Даны модели ответа о местонахождении предмета, в том числе с pe, sub, lângă и de la."
+    },
+    "transferPrompt": "Чтобы друг забрал книгу, опишите комнату двумя ориентирами: ключ под столом, книга рядом с дверью."
+  },
+  "G.A1.14.o1": {
+    "section": "formation",
+    "example": "Vin din parc.",
+    "genre": "Маршрут на записке",
+    "source": {
+      "title": "UBB · A1 §2.1.8 · предлоги, с. 19",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=19",
+      "note": "Названы простые и составные предлоги места, времени и исходной точки."
+    },
+    "transferPrompt": "Вы вышли из парка и направились на вокзал. Запишите начало и цель пути разными предлогами."
+  },
+  "G.A1.14.o2": {
+    "section": "contrasts",
+    "example": "Merg spre gară.",
+    "genre": "Уточнение маршрута",
+    "source": {
+      "title": "UBB · A2 §2.1.8 · направление со spre, с. 39",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=39",
+      "note": "В перечне предлогов места есть spre для движения в сторону цели; эта форма вводится в курсе раньше."
+    },
+    "transferPrompt": "Друг спрашивает, добрались ли вы до вокзала. Сначала напишите, что идёте в его сторону, затем представьте отдельную фразу, когда уже пришли на вокзал."
+  },
+  "G.A1.14.o3": {
+    "section": "usage",
+    "example": "Merg cu metroul.",
+    "genre": "Инструкция гостю",
+    "source": {
+      "title": "UBB · A1 §2.3 · время и повторяемость, с. 23",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=23",
+      "note": "Указаны момент, последовательность, длительность и повторение события."
+    },
+    "transferPrompt": "Нужны два шага: сначала на метро до центра, затем пешком до парка. Напишите гостю маршрут с mai întâi и apoi."
+  },
+  "G.A1.15.o1": {
+    "section": "formation",
+    "example": "Douăzeci și doi de lei.",
+    "genre": "Ценник в киоске",
+    "source": {
+      "title": "UBB · A1 §2.1.7 · числительное, с. 19",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=19",
+      "note": "На примерах doi и două показан выбор формы числительного в именной группе."
+    },
+    "transferPrompt": "Выпишите словами «22 лея» и «22 книги». Проверьте форму числа перед каждым названием."
+  },
+  "G.A1.15.o2": {
+    "section": "usage",
+    "example": "Un kilogram de mere.",
+    "genre": "Заказ на рынке",
+    "source": {
+      "title": "ÎOOP⁶ · §3.4, Numeralul",
+      "url": "https://doom.lingv.ro/ioop?page=107",
+      "note": "Нормативные рекомендации по числительным. Конструкции с единицами измерения даны в таблице урока."
+    },
+    "transferPrompt": "Закажите два килограмма яблок и запишите стоимость в 30 леев. Покажите в обеих группах, где ставится de."
+  },
+  "G.A1.15.o3": {
+    "section": "meaning",
+    "example": "Douăzeci de lei.",
+    "genre": "Уточнение цены",
+    "source": {
+      "title": "UBB · A1 §2.3 · количество, с. 24",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=24",
+      "note": "Даны выражения количества и вопрос о цене."
+    },
+    "transferPrompt": "На ценнике написано «mere · 8 lei/kg». Напишите, сколько стоит один килограмм и сколько стоят два. При каждой сумме укажите единицу."
+  },
+  "G.A1.16.o1": {
+    "section": "formation",
+    "example": "Ne vedem la ora două.",
+    "genre": "Подтверждение встречи",
+    "source": {
+      "title": "UBB · A1 §2.2 · дни, месяцы, время, с. 20",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=20",
+      "note": "Список содержит названия дней и месяцев, слова для часов и долей часа."
+    },
+    "transfer": true
+  },
+  "G.A1.16.o2": {
+    "section": "contrasts",
+    "example": "Lucrez lunea.",
+    "genre": "Заметка о расписании",
+    "source": {
+      "title": "UBB · A1 §2.3 · время и повторяемость, с. 23",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=23",
+      "note": "Указаны момент, последовательность, длительность и повторение события."
+    },
+    "transferPrompt": "Один понедельник отведён на встречу, по понедельникам вы обычно работаете. Напишите два предложения и отличите разовое событие от привычки."
+  },
+  "G.A1.16.o3": {
+    "section": "usage",
+    "example": "Întâlnirea este pe doi iunie.",
+    "genre": "Короткий ответ на приглашение",
+    "source": {
+      "title": "UBB · A1 §2.2 · дни, месяцы, время, с. 20",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=20",
+      "note": "Список содержит названия дней и месяцев, слова для часов и долей часа."
+    },
+    "transferPrompt": "В приглашении: Seminarul are loc pe 6 mai, la ora zece. Ответьте организатору, повторив дату и время без изменения."
+  },
+  "G.A1.17.o1": {
+    "section": "meaning",
+    "example": "Cine este la ușă?",
+    "genre": "Уточнение по объявлению",
+    "source": {
+      "title": "UBB · A1 §2.1.6 · вопросительные наречия, с. 18",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=18",
+      "note": "Сопоставлены вопросы о месте, времени, количестве и способе действия."
+    },
+    "transferPrompt": "В объявлении пропущены имя преподавателя, место и время урока. Напишите по одному точному вопросу к каждой из трёх деталей."
+  },
+  "G.A1.17.o2": {
+    "section": "formation",
+    "example": "Unde locuiți?",
+    "genre": "Вопрос собеседнику",
+    "source": {
+      "title": "UBB · A1 §2.4 · типы высказывания, с. 25",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=25",
+      "note": "Раздел сопоставляет утвердительные, отрицательные и вопросительные предложения."
+    },
+    "transferPrompt": "Используйте реплику коллеге Locuiți în Cluj. Спросите его, где он живёт, сохранив форму обращения."
+  },
+  "G.A1.17.o3": {
+    "section": "contrasts",
+    "example": "De ce nu lucrezi azi?",
+    "genre": "Уточнение об отмене занятия",
+    "source": {
+      "title": "UBB · A1 · просьба назвать причину, с. 11",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=11",
+      "note": "Указаны вопрос о причине и ответ с pentru că."
+    },
+    "transferPrompt": "Занятие перенесли. В одном вопросе выясните причину, в другом — новое время. Проверьте начальные слова."
+  },
+  "G.A1.18.o1": {
+    "section": "meaning",
+    "example": "Pot veni luni.",
+    "genre": "Ответ на приглашение",
+    "source": {
+      "title": "UBB · A1 · потребность, желание и предпочтение, с. 12",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=12",
+      "note": "Раздел различает просьбу, желание, потребность в вещи и субъективное предпочтение."
+    },
+    "transferPrompt": "Вас зовут в библиотеку: вы хотите пойти, можете прийти во вторник и должны уйти в пять. Сообщите эти три разных смысла."
+  },
+  "G.A1.18.o2": {
+    "section": "formation",
+    "example": "Noi vrem să mergem.",
+    "genre": "План группы",
+    "source": {
+      "title": "Dexonline · a vrea, парадигма",
+      "url": "https://dexonline.ro/definitie/vrea/paradigma",
+      "note": "В парадигме можно проверить личные формы глагола желания."
+    },
+    "transferPrompt": "Напишите от имени группы, чего вы хотите. Затем обратитесь к двум коллегам и спросите, могут ли они присоединиться."
+  },
+  "G.A1.18.o3": {
+    "section": "contrasts",
+    "example": "Am nevoie de apă.",
+    "genre": "Просьба в поездке",
+    "source": {
+      "title": "UBB · A1 · потребность, желание и предпочтение, с. 12",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=12",
+      "note": "Раздел различает просьбу, желание, потребность в вещи и субъективное предпочтение."
+    },
+    "transferPrompt": "Попросите стакан воды, затем сообщите, что вам нужно уйти раньше. Выберите конструкцию отдельно для вещи и для действия."
+  },
+  "G.A1.19.o1": {
+    "section": "formation",
+    "example": "Trebuie să fim aici.",
+    "genre": "План общего дела",
+    "source": {
+      "title": "UBB · A1 §2.1.5 · conjunctiv prezent, с. 18",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=18",
+      "note": "Здесь вводятся формы с să первого и второго лица после глагола желания."
+    },
+    "transferPrompt": "Скажите, что вы хотите прийти в восемь, а вся группа хочет прийти в девять. Покажите исполнителя в каждой части после să."
+  },
+  "G.A1.19.o2": {
+    "section": "usage",
+    "example": "Ea vrea să meargă.",
+    "genre": "План однокурсницы",
+    "source": {
+      "title": "UBB · A2 §2.1.5 · третье лицо после să, с. 38",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=38",
+      "note": "Формы третьего лица в описании UBB отнесены к A2. Курс знакомит с ними раньше на конкретных примерах."
+    },
+    "transferPrompt": "Ирина хочет пойти на занятие и сделать конспект. Запишите её намерения в третьем лице с a merge и a face."
+  },
+  "G.A1.19.o3": {
+    "section": "contrasts",
+    "example": "Vreau să nu plec.",
+    "genre": "Личная записка",
+    "source": {
+      "title": "UBB · A1 §2.1.5 · conjunctiv prezent, с. 18",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=18",
+      "note": "Здесь вводятся формы с să первого и второго лица после глагола желания."
+    },
+    "transferPrompt": "В одной фразе откажитесь от желания уехать; в другой выразите желание остаться, сохранив глагол a pleca. Расположите nu так, чтобы различался смысл."
+  },
+  "G.A1.20.o1": {
+    "section": "formation",
+    "example": "Eu o să merg mâine.",
+    "genre": "Подтверждение визита",
+    "source": {
+      "title": "UBB · A1 §2.1.5 · будущее время, с. 18",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=18",
+      "note": "Сопоставлены форма с voi и разговорное будущее с o să. В описании A1 формы o să ограничены первым и вторым лицом."
+    },
+    "transferPrompt": "Сначала сообщите, что завтра придёте сами, затем что придёт и сосед. В обеих фразах используйте o să."
+  },
+  "G.A1.20.o2": {
+    "section": "usage",
+    "example": "Noi vom veni luni.",
+    "genre": "Программа поездки",
+    "source": {
+      "title": "UBB · A1 §2.1.5 · будущее время, с. 18",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=18",
+      "note": "Сопоставлены форма с voi и разговорное будущее с o să. В описании A1 формы o să ограничены первым и вторым лицом."
+    },
+    "transferPrompt": "Напишите в одном сообщении, куда поедете вы, куда поедет Ана и куда поедет вся группа. Используйте литературное будущее с a merge."
+  },
+  "G.A1.20.o3": {
+    "section": "contrasts",
+    "example": "Nu voi pleca azi.",
+    "genre": "Записка с планами",
+    "source": {
+      "title": "UBB · A1 §2.1.5 · формы глагола, с. 18",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=18",
+      "note": "Сверка перечня глагольных конструкций и времён. Полные парадигмы разбираются в таблицах урока."
+    },
+    "transferPrompt": "Напишите три отдельные детали: сегодня вы работаете, завтра будете читать, потом хотите поехать в гости. Сохраните разницу между фактом, планом и желанием."
+  },
+  "G.A1.21.o1": {
+    "section": "formation",
+    "example": "Noi am mers la curs.",
+    "genre": "Отчёт о поездке",
+    "source": {
+      "title": "UBB · A1 §2.1.5 · perfect compus, с. 18",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=18",
+      "note": "Раздел сопоставляет действия вчера, сегодня и завтра. Славянский вид обсуждается в авторском объяснении курса."
+    },
+    "transfer": true
+  },
+  "G.A1.21.o2": {
+    "section": "formation",
+    "example": "Ei au luat autobuzul.",
+    "genre": "Дневниковая запись",
+    "source": {
+      "title": "UBB · A1 §2.1.5 · perfect compus, с. 18",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=18",
+      "note": "Раздел сопоставляет действия вчера, сегодня и завтра. Славянский вид обсуждается в авторском объяснении курса."
+    },
+    "transferPrompt": "Запишите вчерашние действия от первого лица: вы взяли автобус, сходили на занятие, приготовили кофе. Подчеркните три причастия."
+  },
+  "G.A1.21.o3": {
+    "section": "contrasts",
+    "example": "Am citit o oră.",
+    "genre": "Заметка о чтении",
+    "source": {
+      "title": "UBB · A1 §2.1.5 · perfect compus, с. 18",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=18",
+      "note": "Раздел сопоставляет действия вчера, сегодня и завтра. Славянский вид обсуждается в авторском объяснении курса."
+    },
+    "transferPrompt": "Расскажите о вчерашнем чтении: в одной фразе укажите, что читали час, в другой — что прочли книгу. Какие слова подсказывают длительность и результат?"
+  },
+  "G.A1.22.o1": {
+    "section": "formation",
+    "example": "Îmi plac cărțile.",
+    "genre": "Отзыв об экскурсии",
+    "source": {
+      "title": "UBB · A1 §2.1.4 · дательный падеж, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "Показаны краткие формы дательного падежа при a plăcea и в конструкциях состояния."
+    },
+    "transferPrompt": "В отзыве напишите, что вам нравится парк и нравятся музеи. Выберите глагол по тому, о скольких местах идёт речь."
+  },
+  "G.A1.22.o2": {
+    "section": "usage",
+    "example": "Vă place camera?",
+    "genre": "Вопросы гостям",
+    "source": {
+      "title": "UBB · A1 §2.1.4 · дательный падеж, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "Показаны краткие формы дательного падежа при a plăcea и в конструкциях состояния."
+    },
+    "transferPrompt": "Спросите друга, нравится ли ему район. Затем задайте тот же вопрос незнакомым гостям в вежливой форме."
+  },
+  "G.A1.22.o3": {
+    "section": "contrasts",
+    "example": "Îmi place să citesc.",
+    "genre": "Сообщение о планах",
+    "source": {
+      "title": "UBB · A1 · потребность, желание и предпочтение, с. 12",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=12",
+      "note": "Раздел различает просьбу, желание, потребность в вещи и субъективное предпочтение."
+    },
+    "transferPrompt": "Напишите, что вам нравится читать, но сегодня вы хотите погулять. Обозначьте привычное удовольствие и сегодняшнее желание отдельно."
+  },
+  "G.A1.23.o1": {
+    "section": "formation",
+    "example": "Mi-e sete.",
+    "genre": "Просьба в кафе",
+    "source": {
+      "title": "UBB · A1 §2.1.4 · дательный падеж, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "Показаны краткие формы дательного падежа при a plăcea и в конструкциях состояния."
+    },
+    "transferPrompt": "После прогулки вам жарко и хочется пить. Сообщите об обоих ощущениях и попросите воды."
+  },
+  "G.A1.23.o2": {
+    "section": "contrasts",
+    "example": "Mă dor picioarele.",
+    "genre": "Сообщение о самочувствии",
+    "source": {
+      "title": "DEX · a durea, значения и формы",
+      "url": "https://www.dex.ro/durea",
+      "note": "Глагольная статья показывает употребление при названии больной части тела. В учебной таблице сопоставлены единственное и множественное число."
+    },
+    "transferPrompt": "В записке укажите, что утром болела голова, а сейчас болят ноги. Можно написать две подписи «утро» и «сейчас», используя настоящее время и нужную форму doare или dor."
+  },
+  "G.A1.23.o3": {
+    "section": "usage",
+    "example": "Am nevoie de ajutor.",
+    "genre": "Письмо в регистратуру",
+    "source": {
+      "title": "UBB · A1 · уточнение и исправление, с. 13",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=13",
+      "note": "Примеры показывают, как запросить повтор, объяснение или написание слова."
+    },
+    "transfer": true
+  },
+  "G.A1.24.o1": {
+    "section": "usage",
+    "example": "Nu vin pentru că lucrez.",
+    "genre": "Просьба сменить время",
+    "source": {
+      "title": "UBB · A1 §2.5 · связность текста, с. 26",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=26",
+      "note": "Показаны добавление, противопоставление и причинная связь между частями сообщения."
+    },
+    "transfer": true
+  },
+  "G.A1.24.o2": {
+    "section": "formation",
+    "example": "Mâine o să vin la opt.",
+    "genre": "Сообщение о договорённости",
+    "source": {
+      "title": "UBB · A1 §2.3 · время и повторяемость, с. 23",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=23",
+      "note": "Указаны момент, последовательность, длительность и повторение события."
+    },
+    "transferPrompt": "Вчера вы были на занятии, сегодня работаете, завтра придёте в восемь. Соберите эти детали в три предложения для знакомого."
+  },
+  "G.A1.24.o3": {
+    "section": "contrasts",
+    "example": "Ana este acasă, iar geanta ei este aici.",
+    "genre": "Сообщение о забытой вещи",
+    "source": {
+      "title": "UBB · A1 §2.1.4 · личные местоимения, с. 17",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=17",
+      "note": "Раздел показывает формы личных местоимений, их референты и вежливое обращение."
+    },
+    "transferPrompt": "У Ирины есть новая сумка. Сообщите коллеге, что Ирина дома, а сумка здесь. Проверьте, к чему относится каждое местоимение."
+  }
+}

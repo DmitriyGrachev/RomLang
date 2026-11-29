@@ -1,5 +1,5 @@
-import type {Snapshot,WritingScenario,WritingTask} from './types.ts';
-import type {AcademyUnit} from './academy-types.ts';
+import type {Snapshot,WritingScenario} from './types.ts';
+import type {AcademyUnit,WorkshopTask} from './academy-types.ts';
 
 export function writingChecks(text:string,target:[number,number]){
  const words=text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)??[];
@@ -36,10 +36,51 @@ export const transferWritingRubric=[
  {criterion:'Содержание и связность',description:'Сверь факты и позиции с источниками новой ситуации, если они даны. Раздели идеи на абзацы и обозначь связи между ними.'},
  {criterion:'Редактура',description:'Проверь подходящий регистр, формы слов и написание. Устрани пропуски и повторы, которые мешают смыслу.'},
 ];
-export function writingWorkspace(task:WritingTask&{revisionFocus?:string[]},scenario:WritingScenario){
- return scenario==='main'?{prompt:task.prompt,plan:task.plan,rubric:task.rubric,revisionFocus:task.revisionFocus??[]}:{prompt:task.transferPrompt,plan:['Выдели адресата, цель и все пункты нового условия.','Подбери факты и аргументы именно для новой ситуации.','Составь текст, затем сверь его с новым условием и отредактируй.'],rubric:transferWritingRubric,revisionFocus:['Сверь ответ с новой ситуацией, а не с условиями первого задания.','Проверь точность передачи источников, если они указаны в новом условии.']};
+export type WritingCriteriaSchema = {main:number;transfer:number;scaled:boolean};
+export function writingCriteriaSchema(task:WorkshopTask):WritingCriteriaSchema {
+ return {
+  main:task.rubric.length * (task.ratingBands ? 3 : 1),
+  transfer:(task.transferRubric ?? transferWritingRubric).length,
+  scaled:!!task.ratingBands
+ };
+}
+export function writingWorkspace(task:WorkshopTask, scenario:WritingScenario) {
+ if (scenario === 'main') return {
+  prompt:task.prompt, translation:task.promptRu, plan:task.plan, rubric:task.rubric,
+  revisionFocus:task.revisionFocus ?? [], sources:task.sources ?? [], benchmarks:task.benchmarks ?? [],
+  ratingBands:task.ratingBands
+ };
+ const rubric = task.transferRubric ?? transferWritingRubric;
+ return {
+  prompt:task.transferPrompt, translation:task.transferPromptRu, rubric, sources:task.transferSources ?? [],
+  benchmarks:task.transferBenchmarks ?? [], ratingBands:undefined,
+  plan:task.transferRubric ? rubric.map(item => item.description) : ['Выдели адресата и цель нового сообщения.','Запиши нужные сведения из нового условия.','Перечитай текст от лица адресата.'],
+  revisionFocus:task.transferRubric ? [] : ['Сверь даты, роли и действие с новым условием.']
+ };
+}
+
+// A score of zero is an explicit mark. An empty group means the criterion has not been rated.
+export function rubricRating(marks:number[], criterion:number):number | undefined {
+ const encoded = marks.find(mark => Math.floor(mark / 3) === criterion);
+ return encoded === undefined ? undefined : encoded % 3;
+}
+export function withRubricRating(marks:number[], criterion:number, score:number):number[] {
+ return [...marks.filter(mark => Math.floor(mark / 3) !== criterion), criterion * 3 + score];
 }
 export function unansweredCheckpointSupport(ids:string[],s:Snapshot,tab:string):string[]{
  if(!['theory','words','practice','writing'].includes(tab))return [];
  return ids.filter(id=>s.checkpointExposures?.[id]&&!s.attempts[id]?.length&&!s.assistance[id]);
+}
+
+const editorialNoteSeparator = '\n\n[Notă editorială]\n';
+export function workshopTextParts(taskId:string, scenario:WritingScenario, value:string){
+ const separateNote = taskId === 'ACA.B2.20.write' && scenario === 'transfer';
+ const where = separateNote ? value.indexOf(editorialNoteSeparator) : -1;
+ return {
+  separateNote, body:where < 0 ? value : value.slice(0,where),
+  note:where < 0 ? '' : value.slice(where + editorialNoteSeparator.length)
+ };
+}
+export function withEditorialNote(body:string,note:string){
+ return note ? body + editorialNoteSeparator + note : body;
 }

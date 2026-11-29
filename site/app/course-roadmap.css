@@ -1,0 +1,72 @@
+.deep-stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:28px 0 32px}
+.deep-stages>button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:17px 15px;border:1px solid #d3dccb;border-radius:9px;background:#faf9f2;text-align:left;color:var(--ink);min-width:0}
+.deep-stages>button.selected{border-color:#57714b;background:#e8eddf;box-shadow:inset 0 3px #57714b}
+.deep-stage-level{font:25px var(--serif);color:var(--green)}
+.deep-stages strong{font-size:12px;line-height:1.5;font-weight:500}
+.deep-stages small{font-size:11px;color:#5a6b51;line-height:1.5}
+.deep-map-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:28px 0 8px}
+.deep-map-heading h2{margin:0;font-size:28px}
+.deep-map-heading .deep-tabs{flex-shrink:0}
+.deep-route-next{font-size:13px;margin:15px 0 0;color:#52654b}
+.deep-map-legend{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:12px;color:#5f6e57;margin:17px 0 23px}
+.deep-map-legend span{display:flex;align-items:center;gap:7px}
+.deep-map-legend i{width:11px;height:11px;border-radius:50%;border:1px solid #95a588;display:inline-block;background:#faf9f2}
+.deep-map-legend .confirmed{background:var(--green);border-color:var(--green)}
+.deep-map-legend .recommended{background:#e4ead8;border:2px solid #748c62}
+.deep-roadmap{list-style:none;padding:0;margin:0 0 38px}
+.deep-roadmap>li{position:relative;display:grid;grid-template-columns:47px minmax(0,1fr);gap:18px;padding-bottom:21px}
+.deep-roadmap>li:not(:last-child)::before{content:'';position:absolute;left:23px;top:39px;bottom:-9px;width:2px;background:#d8dece}
+.deep-roadmap-node{position:relative;z-index:1;width:47px;height:47px;display:flex;justify-content:center;align-items:center;background:#f5f4eb;border:1px solid #c6d0bb;border-radius:50%;font:20px var(--serif);color:#617253;margin-top:17px}
+.deep-roadmap .confirmed .deep-roadmap-node{background:var(--green);color:#fff;border-color:var(--green)}
+.deep-roadmap .recommended .deep-roadmap-node{box-shadow:0 0 0 5px #e6eadc;border:2px solid #748c62}
+.deep-roadmap-card{min-width:0;padding:22px 25px;border:1px solid #d6ddcc;border-radius:10px;background:#fbfaf4}
+.deep-roadmap .recommended .deep-roadmap-card{border-color:#91a580;background:#f3f5ea}
+.deep-roadmap-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 15px;margin-bottom:10px;font-size:11px;color:#66745c}
+.deep-roadmap-meta strong{font-weight:500;color:var(--green)}
+.deep-roadmap-card>p{font-size:14px;line-height:1.7;color:#5e6b56;margin:9px 0 14px}
+.deep-roadmap-actions{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;margin-top:18px}
+.deep-roadmap-actions .button{font-size:13px;min-height:43px;padding:10px 14px}
+.deep-roadmap-actions .text-button{font-size:13px;min-height:38px;display:flex;align-items:center;gap:7px}
+.deep-roadmap.compact>li{padding-bottom:0}
+.deep-roadmap.compact>li::before{display:none}
+.deep-roadmap.compact .deep-roadmap-card{background:none;border-width:0 0 1px;border-radius:0;padding:20px 0}
+.deep-roadmap.compact .deep-roadmap-card>p{display:none}
+.deep-roadmap.compact .deep-roadmap-actions{margin-top:8px}
+.deep-roadmap.compact .deep-roadmap-node{margin-top:25px}
+.deep-chapter-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:23px 0;margin:30px 0;border-top:1px solid var(--line)}
+.deep-chapter-nav button{display:flex;flex-direction:column;gap:7px;align-items:flex-start;justify-content:center;padding:17px 20px;background:#f3f4e9;color:var(--green);border:1px solid #cbd6c0;border-radius:8px;text-align:left;min-width:0}
+.deep-chapter-nav button:last-child{background:#e8eddf}
+.deep-chapter-nav button small{display:flex;gap:8px;align-items:center;font-size:11px}
+.deep-chapter-nav button strong{font-size:15px;font-weight:500;line-height:1.6}
+.deep-series-notice{border:1px solid #c5d3b8;border-radius:8px;background:#eff3e5;padding:17px 20px;margin:22px 0}
+.deep-series-notice p{font-size:13px;margin:8px 0 12px}
+.deep-series-notice .button-row{gap:10px}
+.deep-series-notice .button{font-size:13px}
+.deep-word-help-note{font-size:13px;color:#52664b;line-height:1.7;margin:18px 0}
+.deep-exercise-words{margin:15px 0 25px;border:1px solid #d7dfcc;background:#f7f7ef;border-radius:7px;padding:12px 16px}
+.deep-exercise-words summary{font-size:13px}
+.deep-exercise-words p{font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+.deep-input-label small{display:block;font-size:12px;font-weight:400;color:#67745f;margin-top:6px}
+.deep-beginner-guide{border:1px solid #ccd7bf;border-radius:8px;padding:20px 24px;background:#f6f6e9;margin:25px 0}
+.deep-beginner-guide h2{font-size:20px;margin:0 0 12px}
+.deep-beginner-guide p{font-size:14px;line-height:1.8}
+.deep-beginner-guide .deep-link-list{margin-bottom:0}
+@media(max-width:700px){
+ .deep-stages{gap:7px;margin:20px 0 25px;grid-template-columns:repeat(5,minmax(112px,1fr));overflow-x:auto;padding-bottom:9px}
+ .deep-stages>button{padding:13px 11px}
+ .deep-map-heading{align-items:flex-start;flex-direction:column;gap:11px}
+ .deep-map-heading h2{font-size:25px;margin:0}
+ .deep-roadmap>li{grid-template-columns:34px minmax(0,1fr);gap:12px;padding-bottom:17px}
+ .deep-roadmap>li:not(:last-child)::before{left:16px}
+ .deep-roadmap-node{width:34px;height:34px;font-size:16px;margin-top:18px}
+ .deep-roadmap-card{padding:18px 16px}
+ .deep-roadmap-meta{font-size:10px}
+ .deep-roadmap .deep-chapter-title{font-size:21px!important}
+ .deep-roadmap-card>p{font-size:13px}
+ .deep-roadmap-actions{gap:6px 12px;margin-top:15px}
+ .deep-roadmap-actions .text-button{font-size:12px}
+ .deep-chapter-nav{grid-template-columns:1fr;gap:10px}
+ .deep-chapter-nav button{padding:14px 17px}
+ .deep-beginner-guide{padding:17px}
+ .deep-series-notice{padding:16px}
+}

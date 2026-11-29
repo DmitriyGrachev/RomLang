@@ -1,41 +1,88 @@
 'use client';
-import {useState,useEffect} from 'react';
-import {BookOpen,ChartNoAxesColumnIncreasing,Check,Cloud,Dumbbell,House,Library,ArrowRight} from 'lucide-react';
-import {useLearning} from './useLearning';
+import {lazy,Suspense,useMemo,useState,useSyncExternalStore,type ReactNode} from 'react';
+import {Check,Cloud,ArrowRight} from 'lucide-react';
+import {useLearning,type Learning} from './useLearning';
+import {RomanianTextProvider} from './RomanianText';
+import GrammarSystemGuide from './GrammarSystemGuide';
 import RouteView from './RouteView';
 import LessonView from './LessonView';
 import TheoryView from './TheoryView';
 import DictionaryView from './DictionaryView';
 import ReferenceView from './ReferenceView';
 import ProgressView from './ProgressView';
-import ReviewView from './ReviewView';
 import MissionView from './MissionView';
 import TrainingView from './TrainingView';
 import WordTrainer from './WordTrainer';
-import ClinicView from './ClinicView';
-import LifeView from './LifeView';
-import ExamView from './ExamView';
 import AcademyView from './AcademyView';
 import WritingStudio from './WritingStudio';
 import CardsView from './CardsView';
-import {DeepRoute,DeepChapterView,DeepPracticeView,DeepReference,StudyProgress} from './DeepCourse';
+import {DeepChapterView,DeepPracticeView,DeepReference,StudyProgress} from './DeepCourse';
 import {ListeningStudio,SpeakingStudio,WritingPortfolio} from './StudyStudio';
-import {StudyDiagnostic,StudyTraining} from './StudyDiagnostic';
+import {StudyDiagnostic} from './StudyDiagnostic';
 import ExamLab from './ExamLab';
+import TodayView from './TodayView';
+import LearningSession from './LearningSession';
+import ContextLibrary from './ContextLibrary';
+import EditionHeader from './EditionHeader';
+import CourseOverview from './CourseOverview';
+import PracticeHub from './PracticeHub';
+import ProgressOverview from './ProgressOverview';
+import {ActiveStudySession} from '../../lib/course/active-study-session';
+import {readStoredStudySession} from '../../lib/course/study-session';
+import {resumeSessionDestination} from '../../lib/course/study-navigation';
+import {isEndingGroup} from '../../lib/course/ending-practice';
+const EndingTrainer=lazy(()=>import('./EndingTrainer'));
+const ReviewView=lazy(()=>import('./ReviewView'));
+const LifeView=lazy(()=>import('./LifeView'));
+const ExamView=lazy(()=>import('./ExamView'));
+const ClinicView=lazy(()=>import('./ClinicView'));
+
+// Preserve in-flight rounds on navigation, but only build a trainer after its first visit.
+function RetainedTrainer({active,children}:{active:boolean;children:ReactNode}){
+ const [visited,setVisited]=useState(active);
+ if(active&&!visited)setVisited(true);
+ if(!active&&!visited)return null;
+ return <div hidden={!active} inert={!active}><Suspense fallback={<p role="status">Открываем тренажёр…</p>}>{children}</Suspense></div>;
+}
+
 export type Location={page:string;id?:string};
 export type Navigate=(page:string,id?:string)=>void;
-const navItems=[{page:'route',title:'Учиться',Icon:House},{page:'training',title:'Тренировка',Icon:Dumbbell},{page:'cards',title:'Карточки',Icon:BookOpen},{page:'reference',title:'Справочник',Icon:Library},{page:'progress',title:'Прогресс',Icon:ChartNoAxesColumnIncreasing}];
-function readLocation():Location{const q=new URLSearchParams(window.location.search);return {page:q.get('page')||'route',id:q.get('id')||undefined}}
+const currentSearch=()=>window.location.search;
+const serverSearch=()=>'';
+function subscribeRoute(notify:()=>void){
+ window.addEventListener('popstate',notify);
+ window.addEventListener('romana:navigate',notify);
+ return()=>{window.removeEventListener('popstate',notify);window.removeEventListener('romana:navigate',notify)};
+}
+function readLocation(search:string):Location{const q=new URLSearchParams(search);return {page:q.get('page')||'today',id:q.get('id')||undefined}}
 export default function CourseApp({accountScope=null}:{accountScope?:string|null}){
- const learning=useLearning(accountScope);const [loc,setLoc]=useState<Location>({page:'route'});
- useEffect(()=>{setLoc(readLocation());const pop=()=>setLoc(readLocation());window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop)},[]);
- const navigate:Navigate=(page,id)=>{const query=new URLSearchParams({page});if(id)query.set('id',id);history.pushState(null,'','?'+query);setLoc({page,id});window.scrollTo({top:0,behavior:'instant'})};
- const selected=['lesson','theory','mission','academy','readings','writing','legacy-route','deep','portfolio'].includes(loc.page)?'route':['review','words','clinic','life','examB2','exam-lab','deep-practice','listening','speaking','diagnostic'].includes(loc.page)?'training':['legacy-reference','deep-reference'].includes(loc.page)?'reference':loc.page==='dictionary'?'cards':loc.page;
- const focus=['lesson','review','words','clinic','life','examB2','deep-practice','diagnostic','exam-lab'].includes(loc.page);
+ const learning=useLearning(accountScope);
+ return <CourseWorkspace learning={learning}/>;
+}
+export function CourseWorkspace({learning}:{learning:Learning}){
+ const {accountScope}=learning;
+ const search=useSyncExternalStore(subscribeRoute,currentSearch,serverSearch);
+ const loc=useMemo(()=>readLocation(search),[search]);
+ const [sessionMemory]=useState(()=>new ActiveStudySession());
+ const guest=accountScope===null&&learning.status!=='loading';
+ const navigate:Navigate=(page,id)=>{
+  if(page==='session'&&loc.page!=='session'){
+   let saved=sessionMemory.read();
+   if(!saved)try{saved=readStoredStudySession(window.sessionStorage,accountScope,learning.snapshot.study)}catch{}
+   id=resumeSessionDestination(id,saved,accountScope);
+  }
+  const query=new URLSearchParams({page});if(id)query.set('id',id);
+  history.pushState({from:loc},'','?'+query);window.dispatchEvent(new Event('romana:navigate'));window.scrollTo({top:0,behavior:'instant'});
+ };
+ const focus=['session','lesson','review','words','endings','clinic','life','examB2','deep-practice','diagnostic','exam-lab'].includes(loc.page);
  const primary=()=>{
   if(learning.status==='loading')return <div className="loading-state">Загружаем твой курс…</div>;
   switch(loc.page){
+   case 'today':return <TodayView learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
+   case 'session':return <LearningSession sessionMemory={sessionMemory} key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   case 'contexts':return <ContextLibrary navigate={navigate}/>;
    case 'deep':return <DeepChapterView key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   case 'grammar-guide':return <GrammarSystemGuide navigate={navigate}/>;
    case 'deep-practice':return <DeepPracticeView key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'listening':return <ListeningStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'speaking':return <SpeakingStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
@@ -44,41 +91,43 @@ export default function CourseApp({accountScope=null}:{accountScope?:string|null
    case 'legacy-route':return <RouteView learning={learning} navigate={navigate}/>;
    case 'academy':case 'readings':return <AcademyView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate} readingOnly={loc.page==='readings'}/>;
    case 'writing':return <WritingStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
-   case 'cards':return <><CardsView learning={learning}/><button className="text-button" onClick={()=>navigate('dictionary')}>Открыть полный словарь и заметки <ArrowRight size={17}/></button></>;
+   case 'cards':return <><CardsView key={loc.id} learning={learning} navigate={navigate} id={loc.id}/><button className="text-button" onClick={()=>navigate('dictionary')}>Открыть полный словарь и заметки <ArrowRight size={17}/></button></>;
+   case 'endings':{
+    const group=isEndingGroup(loc.id)?loc.id:undefined;
+    return <Suspense fallback={<p role="status">Открываем карточки…</p>}><EndingTrainer key={group} initialGroup={group} learning={learning} navigate={navigate}/></Suspense>;
+   }
    case 'theory':return <TheoryView key={loc.id} id={loc.id||'A1.01'} navigate={navigate}/>;
    case 'lesson':return <LessonView key={loc.id} id={loc.id||'A1.01'} learning={learning} navigate={navigate}/>;
-   case 'training':return <><StudyTraining learning={learning} navigate={navigate}/><details className="deep-legacy-panel"><summary>Тренажёры прежнего курса</summary><TrainingView learning={learning} navigate={navigate}/></details></>;
+   case 'training':return <PracticeHub learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
+   case 'legacy-training':return <><button className="text-button" onClick={()=>navigate('training')}>← К практике</button><TrainingView learning={learning} navigate={navigate}/></>;
    case 'words':return <WordTrainer learning={learning} navigate={navigate}/>;
    case 'dictionary':return <DictionaryView initialId={loc.id} learning={learning} navigate={navigate}/>;
    case 'reference':return loc.id?<ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>:<DeepReference navigate={navigate}/>;
    case 'legacy-reference':return <ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>;
-   case 'deep-reference':return <DeepReference navigate={navigate}/>;
-   case 'progress':return <><StudyProgress learning={learning} navigate={navigate}/><details className="deep-legacy-panel"><summary>Прежний курс, экспорт и восстановление всей истории</summary><ProgressView learning={learning} navigate={navigate}/></details></>;
+   case 'textbook':case 'deep-reference':return <DeepReference navigate={navigate}/>;
+   case 'progress':return <><ProgressOverview learning={learning} navigate={navigate}/><details className="workspace-more"><summary>Подробный журнал, навыки и история ответов</summary><StudyProgress learning={learning} navigate={navigate}/></details><details className="workspace-more"><summary>Экспорт, восстановление истории и прежний курс</summary><ProgressView learning={learning} navigate={navigate}/></details></>;
    case 'mission':return <MissionView key={loc.id} id={loc.id||'MISSION.A1.1'} learning={learning} navigate={navigate}/>;
    case 'exam-lab':return <ExamLab id={loc.id} learning={learning} navigate={navigate}/>;
    case 'review':case 'life':case 'examB2':case 'clinic':return null;
-   default:return <DeepRoute learning={learning} navigate={navigate} levelId={loc.id}/>;
+   case 'course':case 'route':default:return <CourseOverview key={loc.id} learning={learning} navigate={navigate} levelId={loc.id}/>;
   }
  };
- return <div className={'app-shell'+(focus?' app-focus':'')}>
+ return <RomanianTextProvider learning={learning} resetKey={loc.page+'~'+(loc.id??'')}><div className={'app-shell'+(focus?' app-focus':'')}>
   <a className="skip-link" href="#main">К содержимому</a>
-  <aside className="sidebar" aria-label="Навигация">
-   <button className="wordmark" onClick={()=>navigate('route')}>Română</button>
-   <nav>{navItems.map(({page,title,Icon})=><button key={page} className={'nav-item '+(selected===page?'active':'')} onClick={()=>navigate(page)} aria-current={selected===page?'page':undefined}><Icon size={23}/><span>{title}</span></button>)}</nav>
-   <button className="profile" onClick={()=>navigate('progress')}><span className="avatar">Д</span><span>Дима</span><ArrowRight size={18}/></button>
-  </aside>
-  <header className="mobile-header"><button className="wordmark" onClick={()=>navigate('route')}>Română</button></header>
+  <EditionHeader loc={loc} navigate={navigate} guest={guest}/>
   <main id="main" className={'main-content '+(loc.page==='route'?'route-main':'')}>
-   {learning.status==='error'||learning.status==='signin'?<div className="sync-banner" role="alert"><span>{learning.error}</span>{learning.status==='signin'?<a href="/signin-with-chatgpt?return_to=/" target="_top">Войти через ChatGPT <ArrowRight size={16}/></a>:<button onClick={learning.retry}>Повторить сохранение</button>}</div>:null}
+    {learning.status==='error'||(!guest&&learning.status==='signin')?<div className="sync-banner" role="alert"><span>{learning.error}</span>{guest||learning.status==='signin'?<a href={'/signin-with-chatgpt?return_to='+encodeURIComponent(window.location.pathname+window.location.search)} target="_top">Войти через ChatGPT <ArrowRight size={16}/></a>:<button onClick={learning.retry}>Повторить сохранение</button>}</div>:null}
    {learning.recoveryWarning?<div className="sync-banner" role="alert">{learning.recoveryWarning}</div>:null}
    {learning.conflicts.length?<div className="sync-banner" role="alert"><div><strong>{learning.conflicts.length} ответов требуют разбора.</strong><p>Сохранённая попытка изменилась в другой вкладке или на другом устройстве. Эти локальные ответы сохранены отдельно в текущей вкладке; завершённые результаты не изменены. Остальная работа синхронизируется.</p><details><summary>Посмотреть причины</summary>{learning.conflicts.map(c=><p key={c.event.id}>{String(c.event.payload.itemId??c.event.payload.exerciseId??c.event.payload.chapterId??c.event.id)}: {c.reason}</p>)}</details></div><button onClick={learning.exportConflicts}>Скачать ответы для разбора</button></div>:null}
    {primary()}
-   {learning.status!=='loading'?<div hidden={loc.page!=='review'} inert={loc.page!=='review'}><ReviewView learning={learning} navigate={navigate}/></div>:null}
-   {learning.status!=='loading'?<div hidden={loc.page!=='life'} inert={loc.page!=='life'}><LifeView id={loc.page==='life'?loc.id:undefined} active={loc.page==='life'} learning={learning} navigate={navigate}/></div>:null}
-   {learning.status!=='loading'?<div hidden={loc.page!=='examB2'} inert={loc.page!=='examB2'}><ExamView id={loc.page==='examB2'?loc.id:undefined} active={loc.page==='examB2'} learning={learning} navigate={navigate}/></div>:null}
-   {learning.status!=='loading'?<div hidden={loc.page!=='clinic'} inert={loc.page!=='clinic'}><ClinicView learning={learning} navigate={navigate}/></div>:null}
+   {learning.status!=='loading'?<RetainedTrainer active={loc.page==='review'}><ReviewView learning={learning} navigate={navigate}/></RetainedTrainer>:null}
+   {learning.status!=='loading'?<RetainedTrainer active={loc.page==='life'}><LifeView id={loc.page==='life'?loc.id:undefined} active={loc.page==='life'} learning={learning} navigate={navigate}/></RetainedTrainer>:null}
+   {learning.status!=='loading'?<RetainedTrainer active={loc.page==='examB2'}><ExamView id={loc.page==='examB2'?loc.id:undefined} active={loc.page==='examB2'} learning={learning} navigate={navigate}/></RetainedTrainer>:null}
+   {learning.status!=='loading'?<RetainedTrainer active={loc.page==='clinic'}><ClinicView learning={learning} navigate={navigate}/></RetainedTrainer>:null}
   </main>
-  <div className={'save-status '+learning.status} aria-live="polite">{learning.status==='saved'?<Check size={13}/>:<Cloud size={13}/>} {learning.conflicts.length?'Есть ответы для разбора':learning.status==='loading'?'Загружаем прогресс':learning.status==='saved'?'Прогресс сохранён':learning.status==='saving'?'Сохраняем…':learning.status==='signin'?'Войдите для сохранения':'Есть несохранённые ответы'}</div>
-  <nav className="bottom-nav" aria-label="Основная навигация">{navItems.map(({page,title,Icon})=><button className={selected===page?'active':''} aria-current={selected===page?'page':undefined} key={page} onClick={()=>navigate(page)}><Icon size={22}/><span>{title}</span></button>)}</nav>
- </div>
+   <footer className="edition-footer">
+    <span>Română <span aria-hidden="true">/</span> Румынский язык</span>
+    {guest?<a href={'/signin-with-chatgpt?return_to='+encodeURIComponent(window.location.pathname+window.location.search)} target="_top">Войти для сохранения прогресса <ArrowRight size={14}/></a>:<span className="edition-save" aria-live="polite">{learning.status==='saved'?<Check size={14}/>:<Cloud size={14}/>} {learning.conflicts.length?'Есть ответы для разбора':learning.status==='loading'?'Загружаем прогресс':learning.status==='saved'?'Прогресс сохранён':learning.status==='saving'?'Сохраняем…':learning.status==='signin'?'Войдите для сохранения':'Есть несохранённые ответы'}</span>}
+   </footer>
+ </div></RomanianTextProvider>
 }

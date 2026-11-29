@@ -1,0 +1,926 @@
+{
+  "G.B1.01.o1": {
+    "section": "formation",
+    "example": "Lucram când a sosit curierul.",
+    "genre": "Рассказ о происшествии",
+    "transferPrompt": "La ora șapte, ușa s-a deschis brusc. Scrie ce făceai deja în cameră când s-a deschis ușa.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · imperfect",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "Приведены личные формы и примеры повторявшихся действий. Временную перспективу проверяет учебная задача."
+    }
+  },
+  "G.B1.01.o2": {
+    "section": "usage",
+    "example": "În total, am lucrat acolo trei ani.",
+    "genre": "Дневниковая запись",
+    "transferPrompt": "Ai lucrat la o cafenea timp de șase luni, apoi ai plecat. Rezumă această etapă în două propoziții la persoana I.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 70 · B1 · 3, Producerea mesajului scris",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=70",
+      "note": "Письменный жанр включает повествование о событиях. Чередование двух времён разбирается в главе курса."
+    }
+  },
+  "G.B1.01.o3": {
+    "section": "contrasts",
+    "example": "Pe atunci mergeam mereu pe jos.",
+    "genre": "Личное воспоминание",
+    "transferPrompt": "În trecut luai tramvaiul zilnic. Într-o zi ai ales bicicleta. Povestește schimbarea în două fraze.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · imperfect",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "Приведены личные формы и примеры повторявшихся действий. Временную перспективу проверяет учебная задача."
+    }
+  },
+  "G.B1.02.o1": {
+    "section": "meaning",
+    "example": "În timp ce găteam, Ana citea.",
+    "genre": "Хроника подготовки",
+    "transferPrompt": "La 10.00, tu pregăteai afișul, iar un coleg aranja mesele. Prezintă ambele acțiuni într-o frază despre ce se întâmpla simultan.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 61 · B1 · 2.1, Conjuncții temporale",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=61",
+      "note": "Даны союзы и примеры временных отношений; последовательность конкретной истории выбирает ученик."
+    }
+  },
+  "G.B1.02.o2": {
+    "section": "formation",
+    "example": "Am plecat înainte să vină curierul.",
+    "genre": "Записка о порядке действий",
+    "transferPrompt": "Ai încuiat ușa înainte de sosirea tehnicienilor. Scrie o frază cu „înainte să” în care tehnicienii sunt subiectul celui de-al doilea verb.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 61 · B1 · 2.1, Conjuncții temporale",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=61",
+      "note": "Даны союзы и примеры временных отношений; последовательность конкретной истории выбирает ученик."
+    }
+  },
+  "G.B1.02.o3": {
+    "section": "usage",
+    "example": "Am găsit adresa. Apoi am sunat la ușă.",
+    "genre": "Короткий рассказ",
+    "transferPrompt": "Ai primit o adresă, ai găsit sala și ai cerut un ecuson. Relatează cele trei etape în ordine, cu doi marcatori diferiți.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 61 · B1 · 2.1, Conjuncții temporale",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=61",
+      "note": "Даны союзы и примеры временных отношений; последовательность конкретной истории выбирает ученик."
+    }
+  },
+  "G.B1.03.o1": {
+    "section": "formation",
+    "example": "Îi scriu unei colege noi.",
+    "genre": "Записка коллеге",
+    "transferPrompt": "Scrie cui i-ai dat harta: era o turistă nouă. Folosește un articol nehotărât și un adjectiv în grupul destinatarului.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 36 · A2 · 2.1, Substantivul și articolul",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=36",
+      "note": "Предварительная грамматика: определённые и неопределённые именные формы genitiv–dativ. В B1 курс расширяет группу прилагательным."
+    }
+  },
+  "G.B1.03.o2": {
+    "section": "usage",
+    "example": "I-am răspuns profesoarei.",
+    "genre": "Сообщение об отправке",
+    "transferPrompt": "Ai verificat orarul școlii și ai răspuns directoarei. Numește clar ce aparține cui și cine a primit răspunsul.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 36 · A2 · 2.1, Substantivul și articolul",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=36",
+      "note": "Предварительная грамматика: определённые и неопределённые именные формы genitiv–dativ. В B1 курс расширяет группу прилагательным."
+    }
+  },
+  "G.B1.03.o3": {
+    "section": "contrasts",
+    "example": "I-am trimis lui Andrei documentul.",
+    "genre": "Запись в рабочем журнале",
+    "transferPrompt": "Trimite același anunț către Vlad și către Maria. Redactează o propoziție care îi numește pe ambii destinatari.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 66 · B1 · Excepția",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=66",
+      "note": "На странице есть предложная группа с lui перед личным именем. Форму женского имени ученик сопоставляет с примером в главе."
+    }
+  },
+  "G.B1.04.o1": {
+    "section": "formation",
+    "example": "Această cameră este a mea.",
+    "genre": "Ответ о принадлежности",
+    "transferPrompt": "Pe masă sunt două genți, una a ta și una a vecinului. Răspunde la întrebarea „A cui este geanta albastră?” fără să repeți „geanta”.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 58 · B1 · 2.1, Articolul posesiv-genitival",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=58",
+      "note": "Указаны четыре формы притяжательной опоры в вопросах и конструкциях с a fi."
+    }
+  },
+  "G.B1.04.o2": {
+    "section": "usage",
+    "example": "Dintre camere, aleg cea liniștită.",
+    "genre": "Запрос в магазин",
+    "transferPrompt": "Alegi dintre mai multe scaune și vrei scaunele ușoare. Spune ce alegi fără să repeți substantivul.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 2 · La țară sau la oraș · Gramatică",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В программе вместе изучаются прилагательное, указательный и притяжательный артикли. Правило согласования дано в учебном разделе курса."
+    }
+  },
+  "G.B1.04.o3": {
+    "section": "contrasts",
+    "example": "Aceasta este cea mai luminoasă cameră.",
+    "genre": "Описание вещи",
+    "transferPrompt": "Ai două jachete. Spune în două fraze că cea verde îți aparține și că ea este cea mai ușoară.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 2 · La țară sau la oraș · Gramatică",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В программе вместе изучаются прилагательное, указательный и притяжательный артикли. Правило согласования дано в учебном разделе курса."
+    }
+  },
+  "G.B1.05.o1": {
+    "section": "formation",
+    "example": "Raportul pe care îl citesc este scurt.",
+    "genre": "Описание для каталога",
+    "transferPrompt": "Un ghid recomandă un film. Prezintă mai întâi ghidul care face recomandarea, apoi filmul pe care îl recomandă.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Gramatică",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "Учебный план относит сюда относительные местоимения, сочетания с предлогами и косвенную речь. Пример и ключ принадлежат курсу."
+    }
+  },
+  "G.B1.05.o2": {
+    "section": "formation",
+    "example": "Cursul la care particip începe luni.",
+    "genre": "Описание мастерской",
+    "transferPrompt": "Participi la un atelier și lucrezi cu o arhitectă. Descrie atelierul și arhitecta prin două relative, păstrând prepoziția fiecărui verb.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Gramatică",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "Учебный план относит сюда относительные местоимения, сочетания с предлогами и косвенную речь. Пример и ключ принадлежат курсу."
+    }
+  },
+  "G.B1.05.o3": {
+    "section": "contrasts",
+    "example": "Colegul căruia îi scriu este plecat.",
+    "genre": "Короткое знакомство",
+    "transferPrompt": "Prezintă un birou unde se eliberează permise și colega căreia i-ai scris. Leagă fiecare detaliu de referentul său.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Gramatică",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "Учебный план относит сюда относительные местоимения, сочетания с предлогами и косвенную речь. Пример и ключ принадлежат курсу."
+    }
+  },
+  "G.B1.06.o1": {
+    "section": "formation",
+    "example": "O invit pe Mara.",
+    "genre": "Приглашение",
+    "transferPrompt": "Ai invitat-o pe Lia și l-ai invitat pe Vlad la expoziție. Redactează o singură frază cu ambele nume.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 37 · A2 · 2.1, Pronumele personal la acuzativ",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=37",
+      "note": "На примерах показаны объектная клитика, одушевлённое дополнение и позиция перед личным глаголом или при причастии."
+    }
+  },
+  "G.B1.06.o2": {
+    "section": "contrasts",
+    "example": "Mă cheamă pe mine, nu pe tine.",
+    "genre": "Уточнение в переписке",
+    "transferPrompt": "Un coleg crede că Mara îl așteaptă pe el. Corectează informația: Mara te așteaptă pe tine. Scoate în evidență persoana potrivită.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 37 · A2 · 2.1, Pronumele personal la acuzativ",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=37",
+      "note": "На примерах показаны объектная клитика, одушевлённое дополнение и позиция перед личным глаголом или при причастии."
+    }
+  },
+  "G.B1.06.o3": {
+    "section": "usage",
+    "example": "Documentele le trimit seara.",
+    "genre": "Записка о задачах",
+    "transferPrompt": "Începe două propoziții cu „Formularele” și „Cheia”. Spune ce vei face cu fiecare și reia obiectul prin pronumele potrivit.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 37 · A2 · 2.1, Pronumele personal la acuzativ",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=37",
+      "note": "На примерах показаны объектная клитика, одушевлённое дополнение и позиция перед личным глаголом или при причастии."
+    }
+  },
+  "G.B1.07.o1": {
+    "section": "formation",
+    "example": "Ana îi scrie lui Dan.",
+    "genre": "Сопроводительное сообщение",
+    "transferPrompt": "Dai o copie unei vecine și două bilete unor prieteni. Scrie două fraze care indică destinatarul prin substantiv și pronume.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 59 · B1 · 2.1, Pronumele personal la dativ",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=59",
+      "note": "Даны краткие формы получателя в нескольких глагольных конструкциях."
+    }
+  },
+  "G.B1.07.o2": {
+    "section": "usage",
+    "example": "Ana îi cumpără o carte lui Dan.",
+    "genre": "Записка о покупках",
+    "transferPrompt": "Într-o singură vizită, Ada cumpără ceva pentru ea și altceva pentru Ionuț. Folosește două pronume care arată diferența.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 59 · B1 · 2.1, Pronumele reflexiv",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=59",
+      "note": "Представлены возвратные формы в винительном и дательном падежах. Роль владельца или второго участника устанавливается по контексту главы."
+    }
+  },
+  "G.B1.07.o3": {
+    "section": "contrasts",
+    "example": "Ea își spală mâinile.",
+    "genre": "Запись о распорядке",
+    "transferPrompt": "Povestește la persoana a III-a cum Paul își caută ochelarii și își spală mâinile înainte de plecare.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 59 · B1 · 2.1, Pronumele reflexiv",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=59",
+      "note": "Представлены возвратные формы в винительном и дательном падежах. Роль владельца или второго участника устанавливается по контексту главы."
+    }
+  },
+  "G.B1.08.o1": {
+    "section": "formation",
+    "example": "Raportul? L-am citit ieri.",
+    "genre": "Сводка за два дня",
+    "transferPrompt": "Raportul e pe masă. Spune că îl verifici acum și că ieri l-ai trimis. Evită să repeți substantivul.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 37 · A2 · 2.1, Pronumele personal la acuzativ",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=37",
+      "note": "На примерах показаны объектная клитика, одушевлённое дополнение и позиция перед личным глаголом или при причастии."
+    }
+  },
+  "G.B1.08.o2": {
+    "section": "usage",
+    "example": "Raportul? Vreau să-l citesc.",
+    "genre": "Рабочая записка",
+    "transferPrompt": "Ai ridicat dosarul și două plicuri. Scrie ce vrei să faci cu fiecare, folosind „să” și pronumele de obiect potrivit.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 37 · A2 · 2.1, Pronumele personal la acuzativ",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=37",
+      "note": "На примерах показаны объектная клитика, одушевлённое дополнение и позиция перед личным глаголом или при причастии."
+    }
+  },
+  "G.B1.08.o3": {
+    "section": "contrasts",
+    "example": "Biletul? Nu-l pierde!",
+    "genre": "Инструкция напарнику",
+    "transferPrompt": "Un coleg are o fotografie și un bilet. Cere-i să păstreze fotografia și să nu piardă biletul. Înlocuiește obiectele cu pronume.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 1 · Orașul meu · Gramatică",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В содержании выделен императив с местоимениями. Порядок при запрете сопоставляется с утвердительной командой в главе."
+    }
+  },
+  "G.B1.09.o1": {
+    "section": "formation",
+    "example": "Tu ai merge cu noi.",
+    "genre": "Сравнение вариантов",
+    "transferPrompt": "Scrie ce ai alege tu și ce ar alege doi prieteni dacă ați putea călători gratuit. Schimbă corect persoana verbului.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · condițional prezent",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "На странице перечислены формы условного настоящего. Адресат и цель реплики заданы отдельно."
+    }
+  },
+  "G.B1.09.o2": {
+    "section": "formation",
+    "example": "Am putea schimba ora.",
+    "genre": "Предложение для команды",
+    "transferPrompt": "Propune două schimbări pentru orarul școlii. În prima persoană plural, folosește condiționalul cu „a putea” și cu „a începe”.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · condițional prezent",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "На странице перечислены формы условного настоящего. Адресат и цель реплики заданы отдельно."
+    }
+  },
+  "G.B1.09.o3": {
+    "section": "usage",
+    "example": "Ați putea vorbi mai rar?",
+    "genre": "Вежливое сообщение",
+    "transferPrompt": "În două fraze separate cere-i recepționerei o copie și explică ce ai face cu ea acasă. Folosește condiționalul cu două funcții distincte.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · condițional prezent",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "На странице перечислены формы условного настоящего. Адресат и цель реплики заданы отдельно."
+    }
+  },
+  "G.B1.10.o1": {
+    "section": "formation",
+    "example": "Dacă am timp mâine, vin.",
+    "genre": "Условие для встречи",
+    "transferPrompt": "Întâlnirea poate avea loc mâine. Scrie-i echipei un plan realizabil pentru cazul în care sala este liberă.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 4 · Călătorii reale și imaginare · Gramatică, discurs",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "Учебный план связывает условные формы с гипотетическими ситуациями и обоснованием выбора."
+    }
+  },
+  "G.B1.10.o2": {
+    "section": "usage",
+    "example": "Dacă aș avea timp, aș veni.",
+    "genre": "Обсуждение возможности",
+    "transferPrompt": "Nu ai acum o sală mai mare. Imaginează ce ai organiza dacă ai avea una; păstrează situația ipotetică în ambele părți ale frazei.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 4 · Călătorii reale și imaginare · Gramatică, discurs",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "Учебный план связывает условные формы с гипотетическими ситуациями и обоснованием выбора."
+    }
+  },
+  "G.B1.10.o3": {
+    "section": "contrasts",
+    "example": "Nu știu dacă trenul circulă.",
+    "genre": "Запрос о доступности",
+    "transferPrompt": "Scrie două fraze cu „dacă”: într-una întreabă indirect dacă biblioteca este deschisă, în cealaltă spune ce faci dacă este deschisă.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 67 · B1 · 2.4, Vorbire indirectă",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=67",
+      "note": "Источник сопоставляет передачу утверждения, просьбы и вопроса. В задании дополнительно заданы роли и время пересказа."
+    }
+  },
+  "G.B1.11.o1": {
+    "section": "formation",
+    "example": "Cererea este verificată.",
+    "genre": "Уведомление о документах",
+    "transferPrompt": "Un bilet și două facturi au fost verificate azi. Redactează două enunțuri pasive, cu acordul necesar.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · diateza pasivă",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "Даны согласованные пассивные формы в нескольких временах и примеры с выраженным исполнителем."
+    }
+  },
+  "G.B1.11.o2": {
+    "section": "formation",
+    "example": "Raportul va fi verificat mâine.",
+    "genre": "Сводка о работе",
+    "transferPrompt": "Listele au fost afișate ieri; confirmările vor fi trimise joi. Scrie un anunț care păstrează timpul fiecărui pas.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · diateza pasivă",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "Даны согласованные пассивные формы в нескольких временах и примеры с выраженным исполнителем."
+    }
+  },
+  "G.B1.11.o3": {
+    "section": "usage",
+    "example": "Raportul este scris de către echipă.",
+    "genre": "Отчёт о решении",
+    "transferPrompt": "Consiliul a aprobat bugetul. Redactează o frază de raport cu „bugetul” ca subiect și cu agentul numit explicit.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · diateza pasivă",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "Даны согласованные пассивные формы в нескольких временах и примеры с выраженным исполнителем."
+    }
+  },
+  "G.B1.12.o1": {
+    "section": "formation",
+    "example": "Se primesc cereri până vineri.",
+    "genre": "Объявление",
+    "transferPrompt": "La ghișeu se eliberează un permis și se vând trei tipuri de abonamente. Scrie două enunțuri cu „se”, unul la singular și unul la plural.",
+    "source": {
+      "title": "Impersonal reflexives in Romance and Slavic · с. 89, примеры (1–2)",
+      "url": "https://linguistics.ucdavis.edu/sites/g/files/dgvnsk12211/files/inline-files/Balkan_Syntax_and_-Universal-_Principles_of_Gramma..._-_-Impersonal_reflexives_in_Romance_and_Slavic_Contact_effects_in_the_Bal..._0.pdf#page=2",
+      "note": "Исследование сопоставляет безличную конструкцию с непереходным глаголом и согласование с именной группой в румынском. Термины для двух случаев в курсе даны на уровне B1."
+    }
+  },
+  "G.B1.12.o2": {
+    "section": "usage",
+    "example": "Aici se lucrează mult.",
+    "genre": "Инструкция посетителю",
+    "transferPrompt": "Anunță că în această sală se citește în liniște și că se intră doar la pauză. Lasă autorul acțiunii nespecificat.",
+    "source": {
+      "title": "Impersonal reflexives in Romance and Slavic · с. 89, примеры (1–2)",
+      "url": "https://linguistics.ucdavis.edu/sites/g/files/dgvnsk12211/files/inline-files/Balkan_Syntax_and_-Universal-_Principles_of_Gramma..._-_-Impersonal_reflexives_in_Romance_and_Slavic_Contact_effects_in_the_Bal..._0.pdf#page=2",
+      "note": "Исследование сопоставляет безличную конструкцию с непереходным глаголом и согласование с именной группой в румынском. Термины для двух случаев в курсе даны на уровне B1."
+    }
+  },
+  "G.B1.12.o3": {
+    "section": "contrasts",
+    "example": "Vecinii se salută unul pe altul.",
+    "genre": "Наблюдение за группой",
+    "transferPrompt": "O elevă își face singură toaleta, apoi doi colegi își dau binețe unul altuia. Descrie cele două acțiuni și arată cine le face.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 59 · B1 · 2.1, Pronumele reflexiv",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=59",
+      "note": "Представлены возвратные формы в винительном и дательном падежах. Роль владельца или второго участника устанавливается по контексту главы."
+    }
+  },
+  "G.B1.13.o1": {
+    "section": "formation",
+    "example": "Avem de făcut un plan.",
+    "genre": "Список дел",
+    "transferPrompt": "Mai sunt două formulare și trei adrese de verificat. Scrie ce ai de completat și ce ai de verificat înainte de plecare.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · supin",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "Приведена конструкция с de и неизменяемой формой. Различия задачи, результата и назначения раскрывает глава."
+    }
+  },
+  "G.B1.13.o2": {
+    "section": "contrasts",
+    "example": "Acestea sunt documentele verificate; sunt deja gata.",
+    "genre": "Статус работы",
+    "transferPrompt": "Unele fotografii sunt deja selectate, altele așteaptă selecția. Redactează două etichete cu „selectat” pentru cele două grupuri.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · supin",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "Приведена конструкция с de и неизменяемой формой. Различия задачи, результата и назначения раскрывает глава."
+    }
+  },
+  "G.B1.13.o3": {
+    "section": "usage",
+    "example": "Avem o mașină de spălat.",
+    "genre": "Объявление о поиске",
+    "transferPrompt": "Cauți un loc pentru parcare și un aparat pentru cusut. Redactează un mesaj cu „de” și forma verbală care exprimă destinația fiecăruia.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · supin",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "Приведена конструкция с de и неизменяемой формой. Различия задачи, результата и назначения раскрывает глава."
+    }
+  },
+  "G.B1.14.o1": {
+    "section": "formation",
+    "example": "Mergând spre casă, am văzut-o pe Ana.",
+    "genre": "Миниатюра о дороге",
+    "transferPrompt": "Povestește o plimbare: folosește gerunziul verbului „a traversa” și spune ce ai observat tu în același timp.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · gerunziu",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "Даны формы gerunziu и образцы употребления. Перефразирование и проверка исполнителя — задание курса."
+    }
+  },
+  "G.B1.14.o2": {
+    "section": "contrasts",
+    "example": "Mergând la serviciu, Ana a întâlnit un vecin.",
+    "genre": "Редактура заметки",
+    "transferPrompt": "Corectează „Citind afișul, mi-a sunat telefonul”. Spune explicit cine citea și cine sau ce a sunat.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · gerunziu",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "Даны формы gerunziu и образцы употребления. Перефразирование и проверка исполнителя — задание курса."
+    }
+  },
+  "G.B1.14.o3": {
+    "section": "usage",
+    "example": "Citind, am notat: am notat în timp ce citeam.",
+    "genre": "Пересказ события",
+    "transferPrompt": "Un martor notează „Coborând din autobuz, am auzit un strigăt”. Rescrie enunțul cu două verbe personale, păstrând momentul și persoana.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 60 · B1 · 2.1, Verbul · gerunziu",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=60",
+      "note": "Даны формы gerunziu и образцы употребления. Перефразирование и проверка исполнителя — задание курса."
+    }
+  },
+  "G.B1.15.o1": {
+    "section": "meaning",
+    "example": "Nu știu unde este intrarea.",
+    "genre": "Запрос маршрута",
+    "transferPrompt": "Formulează o întrebare indirectă despre locul rezervării și una despre existența locurilor libere. Fă clar ce tip de răspuns cauți.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 67 · B1 · 2.4, Vorbire indirectă",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=67",
+      "note": "Источник сопоставляет передачу утверждения, просьбы и вопроса. В задании дополнительно заданы роли и время пересказа."
+    }
+  },
+  "G.B1.15.o2": {
+    "section": "formation",
+    "example": "Nu știu cui îi scrie Ana.",
+    "genre": "Запрос сведений",
+    "transferPrompt": "Secretariatul a trimis un dosar. Scrie două întrebări indirecte: cine l-a trimis și cui i-a fost destinat.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Gramatică",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "Учебный план относит сюда относительные местоимения, сочетания с предлогами и косвенную речь. Пример и ключ принадлежат курсу."
+    }
+  },
+  "G.B1.15.o3": {
+    "section": "usage",
+    "example": "Întreb cât durează vizita.",
+    "genre": "Уточнение расписания",
+    "transferPrompt": "Scrie colegului că vrei să afli cât durează repetiția și la ce oră începe. Pune ambele întrebări în interiorul unei fraze.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 67 · B1 · 2.4, Vorbire indirectă",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=67",
+      "note": "Источник сопоставляет передачу утверждения, просьбы и вопроса. В задании дополнительно заданы роли и время пересказа."
+    }
+  },
+  "G.B1.16.o1": {
+    "section": "formation",
+    "example": "Dan spune: „Lucrez.” Dan spune că lucrează.",
+    "genre": "Пересказ сообщения",
+    "transferPrompt": "Ioana spune „Eu predau marțea”. Transmite vestea unui prieten fără ghilimele, păstrând persoana profesoarei.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 67 · B1 · 2.4, Vorbire indirectă",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=67",
+      "note": "Источник сопоставляет передачу утверждения, просьбы и вопроса. В задании дополнительно заданы роли и время пересказа."
+    }
+  },
+  "G.B1.16.o2": {
+    "section": "meaning",
+    "example": "M-a rugat să aștept.",
+    "genre": "Запись разговора",
+    "transferPrompt": "Lia spune „Biroul e deschis”, apoi întreabă „Ai cheia?”. Redă ambele intervenții, marcând ce afirmă și ce întreabă ea.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 67 · B1 · 2.4, Vorbire indirectă",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=67",
+      "note": "Источник сопоставляет передачу утверждения, просьбы и вопроса. В задании дополнительно заданы роли и время пересказа."
+    }
+  },
+  "G.B1.16.o3": {
+    "section": "contrasts",
+    "example": "Luni a spus „Vin mâine”. Relatând miercuri: a spus că vine a doua zi.",
+    "genre": "Хронология разговора",
+    "transferPrompt": "Luni, Matei a spus „Mă întorc mâine aici”. E miercuri și ești în alt loc. Relatează vorbele lui, precizând ziua și locul.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 67 · B1 · 2.4, Vorbire indirectă",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=67",
+      "note": "Источник сопоставляет передачу утверждения, просьбы и вопроса. В задании дополнительно заданы роли и время пересказа."
+    }
+  },
+  "G.B1.17.o1": {
+    "section": "formation",
+    "example": "Cererea nu este completă, deoarece lipsește semnătura.",
+    "genre": "Пояснительная записка",
+    "transferPrompt": "Echipa a mutat întâlnirea deoarece proiectorul nu funcționa. Explică motivul într-un e-mail cu o propoziție cauzală completă.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 68 · B1 · 2.5, Cauză și concluzie",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=68",
+      "note": "Приведены средства связи основания с объяснением и вывода с предшествующей мыслью."
+    }
+  },
+  "G.B1.17.o2": {
+    "section": "formation",
+    "example": "Am întârziat din cauza ploii.",
+    "genre": "Сообщение о задержке",
+    "transferPrompt": "O avarie a întrerupt trenurile, iar colegii te-au ajutat să ajungi. Exprimă ambele cauze prin grupuri nominale, una nefavorabilă și una favorabilă.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 45 · A2 · Cauză",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=45",
+      "note": "Описание базового уровня сопоставляет причинный предлог с союзом. В B1 добавлен выбор оценки причины."
+    }
+  },
+  "G.B1.17.o3": {
+    "section": "contrasts",
+    "example": "Era frig, așa că am intrat.",
+    "genre": "Пояснение решения",
+    "transferPrompt": "Biletele s-au epuizat și grupul a ales alt spectacol. Scrie o frază pornind de la cauză și alta pornind de la rezultat.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 68 · B1 · 2.5, Cauză și concluzie",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=68",
+      "note": "Приведены средства связи основания с объяснением и вывода с предшествующей мыслью."
+    }
+  },
+  "G.B1.18.o1": {
+    "section": "formation",
+    "example": "Scriu clar ca să înțelegi.",
+    "genre": "Объяснение плана",
+    "transferPrompt": "Scrie-i unui turist de ce îi trimiți o hartă. Folosește o propoziție de scop în care cel care primește harta face acțiunea dorită.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 62 · B1 · Conjuncții de scop",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=62",
+      "note": "Представлены формы (ca) să для обозначения цели действия."
+    }
+  },
+  "G.B1.18.o2": {
+    "section": "formation",
+    "example": "Scriu pentru a confirma primirea.",
+    "genre": "Сопроводительная записка",
+    "transferPrompt": "Spune de ce ai venit la arhivă și ce document vrei să consulți. Folosește „pentru a” într-o singură frază.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 4 · Călătorii reale și imaginare · Gramatică",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В программе указан инфинитив и его употребление; инфинитив цели в данном материале показан на примере."
+    }
+  },
+  "G.B1.18.o3": {
+    "section": "contrasts",
+    "example": "Era atât de zgomotos, încât nu auzeam.",
+    "genre": "Отчёт о событии",
+    "transferPrompt": "Semnalul a fost foarte slab și grupul nu a auzit instrucțiunile. Scrie efectul real cu „atât de … încât”.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 68 · B1 · 2.5, Corelare",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=68",
+      "note": "Показана связь степени признака с фактическим результатом через încât."
+    }
+  },
+  "G.B1.19.o1": {
+    "section": "meaning",
+    "example": "Chiar dacă va ploua, vom merge; încă nu știm vremea.",
+    "genre": "Комментарий о поездке",
+    "transferPrompt": "Prețul mare este confirmat, ploaia de mâine este nesigură. Formulează o concesie despre fiecare, păstrând diferența de certitudine.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 68 · B1 · 2.5, Concesia",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=68",
+      "note": "Страница сопоставляет маркеры уступки в придаточном, между предложениями и при имени."
+    }
+  },
+  "G.B1.19.o2": {
+    "section": "formation",
+    "example": "Era frig. Totuși, am ieșit.",
+    "genre": "Отзыв о помещении",
+    "transferPrompt": "Sala e departe, însă echipa a ales-o. Scrie motivul alegerii într-un mesaj și folosește „totuși” pentru concluzie.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 68 · B1 · 2.5, Concesia",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=68",
+      "note": "Страница сопоставляет маркеры уступки в придаточном, между предложениями и при имени."
+    }
+  },
+  "G.B1.19.o3": {
+    "section": "formation",
+    "example": "În ciuda ploii, am plecat.",
+    "genre": "Хроника встречи",
+    "transferPrompt": "Întâlnirea a avut loc în condiții de zgomot. Redactează relatarea într-o frază cu „în ciuda” și un substantiv.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 68 · B1 · 2.5, Concesia",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=68",
+      "note": "Страница сопоставляет маркеры уступки в придаточном, между предложениями и при имени."
+    }
+  },
+  "G.B1.20.o1": {
+    "section": "formation",
+    "example": "De exemplu, biletul lunar este mai ieftin.",
+    "genre": "Абзац с аргументом",
+    "transferPrompt": "Propune un abonament comun pentru colegi. În trei propoziții scrie ideea, un exemplu care o sprijină și concluzia.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 68 · B1 · 2.5, Coeziunea și coerența",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=68",
+      "note": "Указаны средства добавления, противопоставления и вывода. Отсылку к конкретному документу ученик выстраивает в своём абзаце."
+    }
+  },
+  "G.B1.20.o2": {
+    "section": "usage",
+    "example": "Am primit o ofertă. Aceasta este valabilă până vineri.",
+    "genre": "Записка о предложении",
+    "transferPrompt": "Ai primit un plan și o ofertă. Scrie care dintre ele expiră luni; asigură-te că termenul se leagă fără ambiguitate de documentul corect.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 68 · B1 · 2.5, Coeziunea și coerența",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=68",
+      "note": "Указаны средства добавления, противопоставления и вывода. Отсылку к конкретному документу ученик выстраивает в своём абзаце."
+    }
+  },
+  "G.B1.20.o3": {
+    "section": "contrasts",
+    "example": "Era dificil. Totuși, am reușit.",
+    "genre": "Сравнение вариантов",
+    "transferPrompt": "Scrie un paragraf despre două trasee: adaugă un avantaj, introdu un contrast și încheie cu alegerea ta.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 68 · B1 · 2.5, Coeziunea și coerența",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=68",
+      "note": "Указаны средства добавления, противопоставления и вывода. Отсылку к конкретному документу ученик выстраивает в своём абзаце."
+    }
+  },
+  "G.B1.21.o1": {
+    "section": "meaning",
+    "example": "După părerea mea, merită încercat.",
+    "genre": "Отзыв о новом курсе",
+    "transferPrompt": "Noul curs începe la 8.30. Distinge într-un comentariu ora anunțată de părerea ta despre ea.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Funcții",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В перечне коммуникативных действий есть выражение мнения, приоритетов и аргументация. Уместная формула зависит от собеседника."
+    }
+  },
+  "G.B1.21.o2": {
+    "section": "formation",
+    "example": "Îți recomand să întrebi la recepție.",
+    "genre": "Совет знакомому",
+    "transferPrompt": "Un prieten ezită între un autobuz direct și un metrou cu schimbare. Recomandă-i o variantă și motivează sfatul.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Funcții",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В перечне коммуникативных действий есть выражение мнения, приоритетов и аргументация. Уместная формула зависит от собеседника."
+    }
+  },
+  "G.B1.21.o3": {
+    "section": "usage",
+    "example": "Înțeleg avantajul, dar costul este mare.",
+    "genre": "Ответ коллеге",
+    "transferPrompt": "Un coleg recomandă un atelier pentru prețul mic, dar pentru tine contează orarul. Recunoaște avantajul și formulează o obiecție precisă.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Funcții",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В перечне коммуникативных действий есть выражение мнения, приоритетов и аргументация. Уместная формула зависит от собеседника."
+    }
+  },
+  "G.B1.22.o1": {
+    "section": "formation",
+    "example": "Vă rog să veniți la cinci.",
+    "genre": "Две версии приглашения",
+    "transferPrompt": "Cheamă un prieten și apoi o profesoară la aceeași întâlnire de vineri. Scrie cele două invitații și păstrează aceeași oră.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 50 · B1 · 1.A, Convențiile sociale · adresarea",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=50",
+      "note": "Приведены формы обращения и начала или завершения переписки. Официальный регистр уточняется по адресату задачи."
+    }
+  },
+  "G.B1.22.o2": {
+    "section": "usage",
+    "example": "Ați putea verifica documentul?",
+    "genre": "Официальная просьба",
+    "transferPrompt": "Roagă serviciul de înscrieri să corecteze numărul sălii de pe confirmare. Alege o formulă politicoasă și numește documentul.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 59 · B1 · 2.1, Pronumele de politețe",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=59",
+      "note": "Указана вежливая форма dumneavoastră. Смягчение просьбы и форма глагола сопоставляются в главе."
+    }
+  },
+  "G.B1.22.o3": {
+    "section": "usage",
+    "example": "Vă scriu în legătură cu rezervarea.",
+    "genre": "Деловое письмо",
+    "transferPrompt": "Scrie un e-mail scurt despre returnarea unui manual. Numește subiectul în prima frază și încheie adecvat pentru secretariat.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 50 · B1 · 1.A, Convențiile sociale · adresarea",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=50",
+      "note": "Приведены формы обращения и начала или завершения переписки. Официальный регистр уточняется по адресату задачи."
+    }
+  },
+  "G.B1.23.o1": {
+    "section": "formation",
+    "example": "Verificarea documentelor durează zece minute.",
+    "genre": "Описание процедуры",
+    "transferPrompt": "Explică un pas al înscrierii printr-un verb personal, apoi rescrie-l cu un substantiv care numește acțiunea.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Vocabular",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В этой теме предусмотрено образование существительных и прилагательных с суффиксами. Слова и предложения в задаче подобраны для курса."
+    }
+  },
+  "G.B1.23.o2": {
+    "section": "formation",
+    "example": "Ea este organizatoarea cursului.",
+    "genre": "Представление организатора",
+    "transferPrompt": "Oana organizează o expoziție. Prezint-o printr-un nume de persoană derivat și descrie expoziția printr-un adjectiv din aceeași familie.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Vocabular",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В этой теме предусмотрено образование существительных и прилагательных с суффиксами. Слова и предложения в задаче подобраны для курса."
+    }
+  },
+  "G.B1.23.o3": {
+    "section": "contrasts",
+    "example": "Acesta este un text informativ.",
+    "genre": "Анонс семинара",
+    "transferPrompt": "Descrie pe rând un text, o acțiune și conținutul unui mesaj folosind trei membri potriviți ai familiei „a informa”.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Vocabular",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В этой теме предусмотрено образование существительных и прилагательных с суффиксами. Слова и предложения в задаче подобраны для курса."
+    }
+  },
+  "G.B1.24.o1": {
+    "section": "formation",
+    "example": "Trebuie să luăm o decizie.",
+    "genre": "Подготовка обращения",
+    "transferPrompt": "Ai nevoie de o programare și apoi de depunerea unei cereri. Redactează două fraze, alegând verbul firesc cu fiecare substantiv.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Vocabular",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В тематическом перечне указаны устойчивые сочетания профессионального общения. Конкретное управление приведено в разобранном примере."
+    }
+  },
+  "G.B1.24.o2": {
+    "section": "formation",
+    "example": "Ținem cont de costuri.",
+    "genre": "Письмо команде",
+    "transferPrompt": "Spune de ce costuri trebuie să țină cont echipa și la ce ședință ia parte. Scrie ambele combinații cu prepozițiile lor.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Vocabular",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В тематическом перечне указаны устойчивые сочетания профессионального общения. Конкретное управление приведено в разобранном примере."
+    }
+  },
+  "G.B1.24.o3": {
+    "section": "contrasts",
+    "example": "Eu fac parte din echipa de proiect.",
+    "genre": "Представление в группе",
+    "transferPrompt": "Precizează că faci parte dintr-un club, iei parte la o întâlnire și răspunzi de program. Scrie un mesaj de prezentare în trei fraze.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Vocabular",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В тематическом перечне указаны устойчивые сочетания профессионального общения. Конкретное управление приведено в разобранном примере."
+    }
+  },
+  "G.B1.25.o1": {
+    "section": "meaning",
+    "example": "Nu am auzit ultima cifră.",
+    "genre": "Сообщение о сбое связи",
+    "transferPrompt": "Ai auzit adresa, dar ultima cifră s-a pierdut. Spune exact ce parte lipsește și ce informație ai deja.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 55 · B1 · 1.E, Acte reparatorii",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=55",
+      "note": "Раздел охватывает уточнение, приблизительное описание и исправление собственной формулировки."
+    }
+  },
+  "G.B1.25.o2": {
+    "section": "usage",
+    "example": "Ați spus cincisprezece sau cincizeci?",
+    "genre": "Уточнение брони",
+    "transferPrompt": "Nu ai distins între treisprezece și treizeci de locuri. Cere o confirmare care oferă explicit ambele variante.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Asking for clarification",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Дескриптор относится к уточнению уже сообщённой информации; языковую форму выбирает ученик."
+    }
+  },
+  "G.B1.25.o3": {
+    "section": "contrasts",
+    "example": "De fapt, întâlnirea este la șase, nu la cinci.",
+    "genre": "Исправление собственной реплики",
+    "transferPrompt": "I-ai spus unui coleg să vină la intrarea nordică, dar te refereai la cea estică. Trimite o corectare care înlocuiește clar informația greșită.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 55 · B1 · 1.E, Acte reparatorii",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=55",
+      "note": "Раздел охватывает уточнение, приблизительное описание и исправление собственной формулировки."
+    }
+  },
+  "G.B1.26.o1": {
+    "section": "formation",
+    "example": "Este un loc unde împrumuți cărți.",
+    "genre": "Описание без названия",
+    "transferPrompt": "Ai uitat cuvântul „bibliotecar”. Descrie persoana prin locul unde lucrează și prin ce face, fără să folosești cuvântul uitat.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 55 · B1 · 1.E, Acte reparatorii",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=55",
+      "note": "Раздел охватывает уточнение, приблизительное описание и исправление собственной формулировки."
+    }
+  },
+  "G.B1.26.o2": {
+    "section": "formation",
+    "example": "Se folosește pentru a măsura timpul.",
+    "genre": "Описание инструмента",
+    "transferPrompt": "Un turist nu știe ce este o busolă. Explică în două fraze la ce servește, inclusiv o construcție de scop.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 4 · Călătorii reale și imaginare · Gramatică",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В программе указан инфинитив и его употребление; инфинитив цели в данном материале показан на примере."
+    }
+  },
+  "G.B1.26.o3": {
+    "section": "contrasts",
+    "example": "Ea spune că probabil va întârzia.",
+    "genre": "Передача сообщения",
+    "transferPrompt": "Mara a scris „Poate ajung cu zece minute mai târziu”. Transmite mesajul grupului, numind sursa și păstrând incertitudinea.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Processing text in writing",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Ориентир — передать главное в простом информационном тексте. Задание указывает, авторство или степень уверенности какой фразы требуется сохранить."
+    }
+  },
+  "G.B1.27.o1": {
+    "section": "formation",
+    "example": "Conform mesajului, ora s-a schimbat.",
+    "genre": "Резюме объявления",
+    "transferPrompt": "Afișul bibliotecii spune: „Sala de lectură se închide joi la 15.00”. Rezumă informația pentru colegi și numește sursa.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Processing text in writing",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Ориентир — передать главное в простом информационном тексте. Задание указывает, авторство или степень уверенности какой фразы требуется сохранить."
+    }
+  },
+  "G.B1.27.o2": {
+    "section": "usage",
+    "example": "Am citit doar două capitole.",
+    "genre": "Короткий отзыв",
+    "transferPrompt": "Ai citit numai introducerea unei cărți și ți s-a părut clară. Scrie ce ai verificat și limitează aprecierea la partea citită.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Processing text in writing",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Ориентир — передать главное в простом информационном тексте. Задание указывает, авторство или степень уверенности какой фразы требуется сохранить."
+    }
+  },
+  "G.B1.27.o3": {
+    "section": "contrasts",
+    "example": "Nu se precizează dacă există reducere.",
+    "genre": "Запрос недостающих сведений",
+    "transferPrompt": "Pe afiș scrie „Atelier duminică, ora 11”, fără preț. Redă informația sigură, apoi întreabă dacă se plătește o taxă.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Asking for clarification",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Дескриптор относится к уточнению уже сообщённой информации; языковую форму выбирает ученик."
+    }
+  },
+  "G.B1.28.o1": {
+    "section": "formation",
+    "example": "Lucram la raport când a venit răspunsul.",
+    "genre": "Отчёт о проекте",
+    "transferPrompt": "Echipa verifica numele când a sosit ultima confirmare. Redactează două fraze din raport, păstrând fundalul și evenimentul punctual.",
+    "source": {
+      "title": "UBB · Descrierea minimală, с. 70 · B1 · 3, Producerea mesajului scris",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=70",
+      "note": "Письменный жанр включает повествование о событиях. Чередование двух времён разбирается в главе курса."
+    }
+  },
+  "G.B1.28.o2": {
+    "section": "usage",
+    "example": "Am putea schimba ordinea etapelor.",
+    "genre": "Краткий отчёт",
+    "transferPrompt": "Echipa a testat un traseu ca să afle durata: a măsurat 25 de minute. Desparte în raport scopul, rezultatul și propunerea ta pentru pasul următor.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Reports and essays",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Ориентир — коротко изложить знакомые факты в отчёте и пояснить причины действий. Критерии конкретной работы задаёт курс."
+    }
+  },
+  "G.B1.28.o3": {
+    "section": "contrasts",
+    "example": "Nu știu dacă rezultatul este final.",
+    "genre": "Запрос после отчёта",
+    "transferPrompt": "Ai numărat 18 formulare, dar nu știi dacă toate sunt complete. Prezintă rezultatul sigur și adresează o întrebare care ar clarifica lipsa.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Asking for clarification",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Дескриптор относится к уточнению уже сообщённой информации; языковую форму выбирает ученик."
+    }
+  }
+}

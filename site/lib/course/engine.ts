@@ -1,13 +1,40 @@
 import type {Grade} from './types.ts';
-export function normalize(text:string){return text.normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş','ș').replaceAll('ţ','ț').replace(/[’‘]/g,"'").replace(/[.,!?;:"„”«»…]/g,'').replace(/\s+/g,' ').trim()}
-export function fold(text:string){return normalize(text).normalize('NFD').replace(/\p{M}/gu,'')}
-export function grade(answer:string,item:{answers:string[]}):Grade{
- const entered=normalize(answer);
- const exact=item.answers.find(a=>normalize(a)===entered);
- if(entered&&exact)return {correct:true,spelling:false,canonical:exact};
- const omitted=item.answers.find(a=>fold(a)===fold(entered));
- if(entered&&omitted)return {correct:true,spelling:true,canonical:omitted};
- return {correct:false,spelling:false,canonical:item.answers[0]??''};
+const oldLetters: Record<string,string> = {'ş':'ș', 'Ş':'Ș', 'ţ':'ț', 'Ţ':'Ț'};
+
+function typography(text: string) {
+  return text.normalize('NFC').replace(/[şŞţŢ]/gu, letter => oldLetters[letter])
+    .replace(/[’‘]/gu, "'").replace(/[‐‑]/gu, '-').replace(/\s+/gu, ' ').trim();
+}
+
+export function normalize(text: string) {
+  return typography(text).toLocaleLowerCase('ro').replace(/[.,!?;:"„”«»…]/gu, '').trim();
+}
+
+export function fold(text: string) {
+  return normalize(text).normalize('NFD').replace(/\p{M}/gu, '');
+}
+
+// Allow plain keyboard equivalents only where the learner omitted a Romanian mark.
+// Replacing one written mark with another (fâcut / făcut) changes the form.
+export function omitsRomanianMarks(entered: string, expected: string) {
+  return entered.length === expected.length && [...expected].every((letter, i) =>
+    letter === entered[i] || (/[ăâîșț]/iu.test(letter) && letter.normalize('NFD')[0] === entered[i]));
+}
+
+export function grade(answer: string, item: {answers: string[]; choices?: string[]; strictSpelling?: boolean}): Grade {
+  function compare(value: string) {
+    if (item.choices?.length) return typography(value);
+    if (item.strictSpelling) return typography(value).toLocaleLowerCase('ro');
+    return normalize(value);
+  }
+  const entered = compare(answer);
+  const exact = item.answers.find(key => compare(key) === entered);
+  if (entered && exact) return {correct:true, spelling:false, canonical:exact};
+  if (entered && !item.strictSpelling && !item.choices?.length) {
+    const omitted = item.answers.find(key => omitsRomanianMarks(entered, compare(key)));
+    if (omitted) return {correct:true, spelling:true, canonical:omitted};
+  }
+  return {correct:false, spelling:false, canonical:item.answers[0] ?? ''};
 }
 export function scheduleReview(streak:number,correct:boolean,now:string){const steps=[1,3,7,14,30];return {due:new Date(Date.parse(now)+(correct?steps[Math.min(Math.max(streak,0),4)]:0)*86400000).toISOString(),streak:correct?streak+1:0}}
 export function sessionPlan(minutes:60|75|90){const times=minutes===60?[8,12,12,12,12,4]:minutes===90?[10,20,20,17,18,5]:[10,15,15,15,15,5];return ['Повторение','Теория','Практика','Чтение','Письмо','Разбор ошибок'].map((label,i)=>({label,minutes:times[i]}))}

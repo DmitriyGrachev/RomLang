@@ -1,0 +1,338 @@
+[
+  {
+    "id": "UNI.A1.program",
+    "unitId": "ACA.A1.03",
+    "level": "A1",
+    "title": "Подтвердить занятие по расписанию",
+    "targetWords": [
+      12,
+      35
+    ],
+    "prompt": "Citește orarul și mesajul Anei. Scrie-i unde și la ce oră este cursul pentru grupa ei. Salut-o și încheie mesajul.",
+    "promptRu": "Прочитай расписание и сообщение Аны. Поздоровайся, сообщи ей время и место занятия её группы и заверши сообщение.",
+    "sources": [
+      {
+        "title": "Curs de limba română · luni",
+        "byline": "Secretariatul · orar de exercițiu",
+        "table": {
+          "columns": [
+            "Grupa",
+            "Ora",
+            "Sala"
+          ],
+          "rows": [
+            [
+              "A",
+              "9:00",
+              "12"
+            ],
+            [
+              "B",
+              "11:00",
+              "21"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Mesaj",
+        "byline": "Ana",
+        "text": "Bună! Sunt în grupa B. Unde și la ce oră este cursul meu?"
+      }
+    ],
+    "plan": [
+      "Сначала найди в сообщении группу Аны. Сверь время и аудиторию только в её строке.",
+      "Для времени нужна конструкция la ora + число. Для аудитории — în sala + номер.",
+      "Bună, Ana! — приветствие. La ora unsprezece — в одиннадцать. În sala 21 — в аудитории 21."
+    ],
+    "model": "Bună, Ana! Cursul pentru grupa B este luni la ora unsprezece, în sala 21. Ne vedem luni!",
+    "annotations": [
+      "Два числа выполняют разные роли. La ora unsprezece отвечает на când, în sala 21 — на unde.",
+      "Обращение Ana отделено запятой. Информацию о группе A в ответ включать не нужно."
+    ],
+    "rubric": [
+      {
+        "criterion": "Строка расписания",
+        "description": "Даны понедельник, 11 часов и аудитория 21."
+      },
+      {
+        "criterion": "Форма",
+        "description": "Время оформлено с la, помещение с în."
+      },
+      {
+        "criterion": "Адресат",
+        "description": "Ответ обращён к Ане и понятен без таблицы."
+      }
+    ],
+    "transferPrompt": "Răspunde-i lui Dan. El este în grupa C. Precizează ziua, ora și sala. Scrie un mesaj scurt.",
+    "transferPromptRu": "Дан из группы C. Ответь ему коротким сообщением, назови день, время и аудиторию.",
+    "transferSources": [
+      {
+        "title": "Atelier · program",
+        "byline": "Centrul de limbi",
+        "table": {
+          "columns": [
+            "Grupa",
+            "Ziua",
+            "Ora",
+            "Sala"
+          ],
+          "rows": [
+            [
+              "D",
+              "joi",
+              "15:00",
+              "8"
+            ],
+            [
+              "C",
+              "vineri",
+              "14:00",
+              "18"
+            ]
+          ]
+        }
+      }
+    ],
+    "transferRubric": [
+      {
+        "criterion": "Новая группа",
+        "description": "Выбрана группа C, а не первая строка таблицы."
+      },
+      {
+        "criterion": "День и часы",
+        "description": "Указано vineri la ora 14 / la două după-amiaza."
+      },
+      {
+        "criterion": "Аудитория",
+        "description": "Написано în sala 18."
+      }
+    ]
+  },
+  {
+    "id": "UNI.A2.schimbare",
+    "unitId": "ACA.A2.03",
+    "level": "A2",
+    "title": "Ответить на письмо о переносе семинара",
+    "targetWords": [
+      35,
+      65
+    ],
+    "prompt": "Scrie un e-mail secretariatului. Confirmă când și unde poți veni acum. Explică de ce nu poți ajunge mai devreme și întreabă până când poți trimite fișa.",
+    "promptRu": "Подтверди новые время и место. Объясни, почему раньше не можешь, и уточни крайний срок отправки бланка.",
+    "sources": [
+      {
+        "title": "Modificarea programului",
+        "byline": "Secretariatul facultății",
+        "text": "Bună ziua! Seminarul de joi, ora 10, din sala 4 se mută vineri la ora 14, în sala 7. Aduceți fișa de înscriere sau trimiteți-o prin e-mail. Secretariatul va anunța termenul separat."
+      }
+    ],
+    "plan": [
+      "Выпиши две пары: было joi / sala 4, стало vineri / sala 7. В подтверждении используй новые данные.",
+      "Pot veni… сообщает о возможности. Deoarece связывает причину с ограничением.",
+      "Până când pot trimite…? спрашивает о сроке. Когда срок неизвестен, оставь его вопросом."
+    ],
+    "model": "Bună ziua! Vă mulțumesc pentru mesaj. Pot veni vineri la ora 14, în sala 7. Nu pot ajunge mai devreme, deoarece dimineața lucrez. Aș dori să trimit fișa prin e-mail. Îmi puteți spune până când o pot trimite? Cu stimă, Irina",
+    "annotations": [
+      "Vineri la ora 14, în sala 7 подтверждает новое назначение. Причина относится к доступности автора.",
+      "O в o pot trimite отсылает к fișa. Вежливое обращение последовательно выдержано во всём письме."
+    ],
+    "rubric": [
+      {
+        "criterion": "Новые условия",
+        "description": "В письме верны день, время и помещение."
+      },
+      {
+        "criterion": "Задача",
+        "description": "Есть причина и ясный вопрос о неизвестном сроке."
+      },
+      {
+        "criterion": "Оформление",
+        "description": "Приветствие, личная форма глагола, вежливое завершение."
+      }
+    ],
+    "transferPrompt": "Scrie coordonatoarei bibliotecii. Refuză politicos ora propusă, alege una dintre celelalte ore disponibile și întreabă dacă ai nevoie de un permis.",
+    "transferPromptRu": "Вежливо откажись от предложенного времени, выбери доступную альтернативу и уточни, нужен ли пропуск.",
+    "transferSources": [
+      {
+        "title": "Vizită la bibliotecă",
+        "byline": "Coordonatoarea",
+        "text": "Vă propun marți la ora 9. Dacă nu este posibil, vă pot primi miercuri la ora 16 sau joi la ora 12. Ne întâlnim la intrarea principală."
+      }
+    ],
+    "transferRubric": [
+      {
+        "criterion": "Вариант",
+        "description": "Предложено одно из двух доступных альтернативных времён."
+      },
+      {
+        "criterion": "Вопрос",
+        "description": "О пропуске задан вопрос, ответ источнику не приписан."
+      },
+      {
+        "criterion": "Тон",
+        "description": "Отказ вежлив, адресату понятно, какую встречу подтвердить."
+      }
+    ]
+  },
+  {
+    "id": "UNI.B1.rezumat",
+    "unitId": "ACA.B1.19",
+    "level": "B1",
+    "title": "От ключевых слов к нейтральному резюме",
+    "targetWords": [
+      55,
+      90
+    ],
+    "prompt": "Citește anunțul și răspunsul tutorelui. Alege cinci cuvinte-cheie. În ciornă, fă un plan cu trei idei. În versiunea finală, scrie un rezumat neutru pentru un coleg absent: ce s-a decis, de ce și ce rămâne deschis?",
+    "promptRu": "Выдели пять ключевых слов и набросай план из трёх пунктов в черновике. В итоговом резюме отдели принятое решение от объяснения и ещё открытого вопроса.",
+    "sources": [
+      {
+        "title": "Mod de lucru în aprilie",
+        "byline": "Echipa bibliotecii · material didactic",
+        "text": "În aprilie, sala de lectură va avea zece locuri care pot fi rezervate online. Restul locurilor rămân libere, fără rezervare. După prima lună, echipa va număra rezervările folosite și va discuta cu cititorii înainte de a decide dacă păstrează sistemul."
+      },
+      {
+        "title": "Ce ne interesează",
+        "byline": "Tutorele grupei · mesaj didactic",
+        "text": "Pentru studenții care vin de departe, un loc sigur poate fi important. Deocamdată nu știm câți dintre ei vor folosi rezervarea. Aș vrea să aflăm și de ce unele locuri rezervate rămân goale."
+      }
+    ],
+    "plan": [
+      "Ключевые слова должны помогать восстановить факты: de exemplu, aprilie, zece locuri, rezervare, evaluare, motiv.",
+      "План: решение библиотеки → возможная польза по мнению тьютора → неизвестные результаты. Конспект можно писать словосочетаниями.",
+      "В резюме замени отдельные пометы полными предложениями. A decis передаёт решение; consideră, ar putea вводят мнение или возможность."
+    ],
+    "model": "În aprilie, biblioteca va permite rezervarea online a zece locuri, iar celelalte vor rămâne disponibile fără rezervare. Tutorele consideră că măsura i-ar putea ajuta pe studenții care locuiesc departe. Nu se știe câți vor folosi sistemul sau de ce unele locuri ar putea rămâne goale. Echipa va analiza utilizarea și va discuta cu cititorii înainte de a lua o decizie.",
+    "annotations": [
+      "Сначала решение передано от лица библиотеки, затем гипотеза отнесена к тьютору.",
+      "Переход nu se știe отделяет прогноз от результата. Последнее предложение сообщает только о запланированной проверке."
+    ],
+    "rubric": [
+      {
+        "criterion": "Отбор",
+        "description": "Сохранено число мест и условие для остальных."
+      },
+      {
+        "criterion": "Нейтральность",
+        "description": "Указан автор предположения, результаты не выдуманы."
+      },
+      {
+        "criterion": "Связность",
+        "description": "Текст можно понять без конспекта и без копирования исходного порядка фраз."
+      }
+    ],
+    "transferPrompt": "Pentru buletinul studențesc, rezumă separat ce s-a aprobat și ce propune reprezentanta studenților. Încheie cu o informație care lipsește pentru decizia finală.",
+    "transferPromptRu": "Для студенческого бюллетеня различи принятое решение и предложение представительницы студентов. Укажи недостающие данные.",
+    "transferSources": [
+      {
+        "title": "Ședința de marți",
+        "byline": "Proces-verbal didactic",
+        "text": "Consiliul a aprobat un atelier de redactare în fiecare miercuri din mai. Înscrierea este gratuită. Data unui al doilea atelier nu a fost stabilită."
+      },
+      {
+        "title": "Mesaj după ședință",
+        "byline": "Reprezentanta studenților",
+        "text": "Aș propune și o ediție de seară pentru cei care lucrează. Încă nu am întrebat câți ar veni. Putem strânge răspunsurile săptămâna viitoare."
+      }
+    ],
+    "transferRubric": [
+      {
+        "criterion": "Решение",
+        "description": "Подтверждён дневной цикл по средам в мае."
+      },
+      {
+        "criterion": "Атрибуция",
+        "description": "Вечерний выпуск обозначен как предложение представительницы."
+      },
+      {
+        "criterion": "Неизвестное",
+        "description": "Назван отсутствующий показатель интереса или неназначенная новая дата."
+      }
+    ]
+  },
+  {
+    "id": "UNI.B2.nota",
+    "unitId": "ACA.B2.21",
+    "level": "B2",
+    "title": "Академическая заметка по двум исследованиям",
+    "targetWords": [
+      100,
+      145
+    ],
+    "prompt": "Redactați o notă de sinteză pentru un seminar de didactică. Prezentați întrebarea comună, comparați metodele și indicați ce afirmație permite fiecare studiu. Explicați o limită și propuneți o verificare. Atribuiți ambele surse prin nume și an.",
+    "sources": [
+      {
+        "title": "Feedback și revizuire",
+        "byline": "Mara Luca (2024) · rezumat fictiv pentru exercițiu",
+        "text": "Într-un atelier opțional, 24 de studenți au rescris același paragraf după ce au primit observații scrise. La a doua versiune, evaluatorul a identificat mai puține erori de acord în 18 texte. Atelierul nu a inclus un grup de comparație și nu a cerut un text nou."
+      },
+      {
+        "title": "Cum aleg studenții ce schimbă",
+        "byline": "Andrei Pavel (2025) · rezumat fictiv pentru exercițiu",
+        "text": "Doisprezece studenți din alt program au discutat într-un interviu despre ultima lor revizie. Nouă au spus că au corectat mai întâi greșelile marcate explicit. Interviurile descriu alegerile declarate, fără a compara versiunile efective ale textelor."
+      }
+    ],
+    "plan": [
+      "Заметки для каждого источника: вопрос, выборка, метод, результат, ограничение. Здесь 18 из 24 работ и 9 из 12 опрошенных измеряют разное.",
+      "Для нейтрального пересказа подойдут Luca (2024) observă… и Potrivit lui Pavel (2025)… . Утверждение должно оставаться у правильного автора.",
+      "Сопоставь тексты по одному критерию: наблюдаемые правки и заявленные привычки. Заверши предложением проверки на новом тексте.",
+      "Условная запись в списке материалов: Luca, M. (2024). Feedback și revizuire. У реальной публикации дальше приводят журнал или издателя по требованиям преподавателя."
+    ],
+    "model": "Ambele texte examinează felul în care studenții folosesc observațiile primite la redactare. Luca (2024) compară două versiuni ale aceluiași paragraf și observă mai puține erori de acord în 18 dintre cele 24 de texte. Pavel (2025) folosește interviuri: nouă dintre cei doisprezece participanți declară că încep cu greșelile marcate explicit. Primul rezultat privește schimbări observate, iar al doilea privește alegeri declarate. Datele nu arată dacă studenții aplică independent regula într-o lucrare nouă. Pentru a verifica transferul, aș cere ambelor grupuri un paragraf pe altă temă după două săptămâni și aș compara tipurile de erori folosind aceeași grilă pentru toate textele.",
+    "annotations": [
+      "Автор и год привязаны к факту. Глаголы observă и declară сохраняют различие между наблюдением и самоотчётом.",
+      "Числа остаются при своих группах; две доли не превращаются в соревнование методов.",
+      "Последняя фраза — собственное предложение автора заметки. Это отделено от результатов статей."
+    ],
+    "rubric": [
+      {
+        "criterion": "Атрибуция",
+        "description": "Оба источника названы с годом у соответствующих фактов."
+      },
+      {
+        "criterion": "Метод",
+        "description": "Отличены проверка рукописей и сообщение в интервью."
+      },
+      {
+        "criterion": "Предел вывода",
+        "description": "Рост навыка на незнакомом задании не представлен установленным."
+      },
+      {
+        "criterion": "Академическая форма",
+        "description": "Нейтральные глаголы, связное сопоставление, выполнимая следующая проверка."
+      }
+    ],
+    "transferPrompt": "Scrieți o adnotare comparativă pentru un dosar despre lectura universitară. Formulați contribuția fiecărui rezumat. Arătați dacă măsurile de frecvență și înțelegere pot fi comparate direct și explicați ce date ar mai fi necesare.",
+    "transferSources": [
+      {
+        "title": "Utilizarea glosarului digital",
+        "byline": "Ioana Radu (2023) · rezumat fictiv pentru exercițiu",
+        "text": "Jurnalul platformei a înregistrat 150 de deschideri ale glosarului într-un curs cu 30 de studenți. Aceeași persoană putea deschide o intrare de mai multe ori. Nu au fost păstrate identificatoare individuale."
+      },
+      {
+        "title": "Parafrazarea după lectură",
+        "byline": "Dan Mureșan (2024) · rezumat fictiv pentru exercițiu",
+        "text": "La finalul unui alt curs, 14 dintre cei 20 de participanți au reformulat corect ideea centrală a unui articol. Nu s-a înregistrat dacă participanții au consultat un glosar. Nu a existat o probă inițială."
+      }
+    ],
+    "transferRubric": [
+      {
+        "criterion": "Вклад",
+        "description": "Radu измеряет открытия, Mureșan — результат перефразирования."
+      },
+      {
+        "criterion": "Сопоставимость",
+        "description": "150 открытий не превращены в 150 пользователей, 14 из 20 не названы приростом."
+      },
+      {
+        "criterion": "Проект проверки",
+        "description": "Обоснована потребность связать использование и проверку понимания в сопоставимых группах."
+      },
+      {
+        "criterion": "Форма аннотации",
+        "description": "Обе работы кратко атрибутированы, оценочная лексика подтверждена содержанием."
+      }
+    ]
+  }
+]

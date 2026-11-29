@@ -84,7 +84,8 @@
           "hint": "Нужна буква t с запятой снизу.",
           "tag": "orthography-t",
           "skill": "grammar",
-          "id": "A1.01.e2"
+          "id": "A1.01.e2",
+          "strictSpelling": true
         },
         {
           "type": "order",
@@ -147,7 +148,8 @@
           "hint": "Посмотрите на пример с /ə/.",
           "tag": "sound-schwa",
           "skill": "grammar",
-          "id": "A1.01.e6"
+          "id": "A1.01.e6",
+          "strictSpelling": true
         },
         {
           "type": "order",
