@@ -18,19 +18,22 @@ export type LessonShellProps = {
 
 export function LessonShell({ title, steps, stepKey, feedback, onClose, children }: LessonShellProps) {
   const stage = useRef<HTMLDivElement>(null);
-  const getStepFocus = useCallback(() => {
-    const element = stage.current;
-    return element?.querySelector<HTMLElement>("[data-autofocus]:not(:disabled):not([hidden])") ?? element;
+  const getLessonFocus = useCallback((element: HTMLDialogElement) => {
+    const action = element.querySelector<HTMLButtonElement>(
+      ":scope > .rl-ds-lesson-grid > .rl-ds-feedback button[data-verdict-action]:enabled",
+    );
+    const input = stage.current?.querySelector<HTMLElement>("[data-autofocus]:not(:disabled):not([hidden])");
+    return action ?? input ?? stage.current;
   }, []);
-  const dialog = useModal(true, getStepFocus);
+  const dialog = useModal(true, getLessonFocus);
   const previousStep = useRef(stepKey);
 
   useEffect(() => {
     if (previousStep.current === stepKey) return;
     previousStep.current = stepKey;
     if (stage.current) stage.current.scrollTop = 0;
-    if (feedback.state === "idle") getStepFocus()?.focus({ preventScroll: true });
-  }, [stepKey, feedback.state, getStepFocus]);
+    if (dialog.current?.open) getLessonFocus(dialog.current)?.focus({ preventScroll: true });
+  }, [stepKey, dialog, getLessonFocus]);
 
   function handleEnter(event: KeyboardEvent<HTMLDialogElement>) {
     const target = event.target;

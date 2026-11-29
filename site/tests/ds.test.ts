@@ -75,13 +75,14 @@ test("FeedbackBar renders its action in every state and announces verdict text",
   const idle = renderToString(createElement(FeedbackBar, { state: "idle", disabled: true, onAction: noop }));
   assert.match(idle, /data-state="idle"/);
   assert.match(idle, /<button[^>]+disabled=""[^>]*>Проверить/);
+  assert.doesNotMatch(idle, /data-verdict-action/);
 
   for (const [state, title] of [["ok", "Верно"], ["bad", "Неверно"], ["warn", "Почти — не хватает диакритики"]] as const) {
     const html = renderToString(createElement(FeedbackBar, { state, body: "Причина", onAction: noop }));
     assert.ok(html.includes(`data-state="${state}"`));
     assert.ok(html.includes(`role="status">${title}</div>Причина`));
     assert.match(html, /aria-hidden="true"/);
-    assert.match(html, /<button[^>]+>Дальше/);
+    assert.match(html, /<button[^>]+data-verdict-action=""[^>]*>Дальше/);
     assert.doesNotMatch(html, /disabled=""/);
   }
 });

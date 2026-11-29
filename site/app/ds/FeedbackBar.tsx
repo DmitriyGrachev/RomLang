@@ -38,7 +38,7 @@ export function FeedbackBar({ state, title, body, actionLabel, disabled, onActio
             {body}
           </div>
         </div>
-        <Button ref={action} variant="primary" disabled={disabled} onClick={onAction}>
+        <Button ref={action} variant="primary" data-verdict-action={verdict ? "" : undefined} disabled={disabled} onClick={onAction}>
           {actionLabel ?? (verdict ? "Дальше" : "Проверить")}
         </Button>
       </div>
