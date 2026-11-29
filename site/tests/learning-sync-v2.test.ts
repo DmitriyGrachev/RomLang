@@ -3,7 +3,7 @@ import test from 'node:test';
 import {generate, seededRandom} from '../scripts/bench-event-log.mjs';
 import {catalog} from '../lib/course/data.ts';
 import {compareOrderKey, envelopeFromEvents, resumeEnvelope, toWire} from '../lib/course/learning-state.ts';
-import {MemoryLearningStore, readAll, type StoredEvent} from '../lib/course/learning-store.ts';
+import {MemoryLearningStore, readAll, type OrderedPage, type StoredEvent} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import {reduceEvents, validateEvent, emptySnapshot} from '../lib/course/records.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
@@ -149,4 +149,35 @@ test('keyset pagination reads 5,000 events across time and creation-time ties', 
   assert.deepEqual(await store.readOrdered(user, {after: rows[1_999].key, limit: 2_000}), rows.slice(2_000, 4_000));
   assert.deepEqual(await readAll(store, user), rows);
   assert.deepEqual(await store.readByIds(user, ['absent', rows[1_999].event.id]), [rows[1_999]]);
+});
+
+test('readAll retries when a concurrent insert lands behind the page cursor', async () => {
+  const backdated = ordered([preference('backdated', older)])[0];
+  let firstPageReads = 0;
+  const store = new class extends MemoryLearningStore {
+    override async readOrdered(userId: string, options: OrderedPage) {
+      assert.equal(options.limit, 500);
+      const page = await super.readOrdered(userId, options);
+      if (!options.after && ++firstPageReads === 1) await super.insert(userId, [backdated]);
+      return page;
+    }
+  }();
+  const rows = ordered(Array.from({length: 501}, (_, i) => preference(`row-${i}`)));
+  await store.insert(user, rows);
+  assert.deepEqual(await readAll(store, user), [backdated, ...rows]);
+  assert.equal(firstPageReads, 2);
+});
+
+test('readAll fails after three attempts when the last page repeats the cursor', async () => {
+  let lastPageReads = 0;
+  const store = new class extends MemoryLearningStore {
+    override async readOrdered(userId: string, options: OrderedPage) {
+      if (!options.after) return super.readOrdered(userId, options);
+      lastPageReads++;
+      return super.readByIds(userId, [options.after.id]);
+    }
+  }();
+  await store.insert(user, ordered(Array.from({length: 501}, (_, i) => preference(`row-${i}`))));
+  await assert.rejects(readAll(store, user), /consistent learning journal after 3 attempts/);
+  assert.equal(lastPageReads, 3);
 });

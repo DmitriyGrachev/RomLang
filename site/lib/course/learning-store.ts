@@ -12,15 +12,28 @@ export interface LearningStore {
 }
 
 export async function readAll(store: LearningStore, userId: string): Promise<StoredEvent[]> {
-  const limit = 2_000;
-  const rows: StoredEvent[] = [];
-  let after: OrderKey | undefined;
-  for (;;) {
-    const page = await store.readOrdered(userId, {after, limit});
-    rows.push(...page);
-    if (page.length < limit) return rows;
-    after = page[page.length - 1].key;
+  const limit = 500;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const before = await store.count(userId);
+    const rows: StoredEvent[] = [];
+    let after: OrderKey | undefined;
+    let ordered = true;
+    while (rows.length < before) {
+      const page = await store.readOrdered(userId, {after, limit});
+      for (const row of page) {
+        if (after && compareOrderKey(row.key, after) <= 0) {
+          ordered = false;
+          break;
+        }
+        rows.push(row);
+        after = row.key;
+      }
+      if (!ordered || page.length < limit) break;
+    }
+    const afterCount = await store.count(userId);
+    if (ordered && rows.length === before && before === afterCount) return rows;
   }
+  throw new Error('Could not read a consistent learning journal after 3 attempts');
 }
 
 export class MemoryLearningStore implements LearningStore {
