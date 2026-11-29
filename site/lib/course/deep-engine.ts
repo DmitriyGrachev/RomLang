@@ -207,6 +207,7 @@ function scheduledObjectiveReview(
  history: StudyEvidence[],
  chapter?: DeepChapter,
  progress = goalEvidence(items),
+ allowRetentionFallback?: () => boolean,
 ) {
  const review = objectiveReview(items, progress);
  if (!review || !chapter) return review;
@@ -218,7 +219,9 @@ function scheduledObjectiveReview(
   review.at = Math.max(review.at, Math.min(...times));
   if (review.mode === 'control' && progress.readyAt !== undefined && progress.readyAt < review.at) {
    const freshDelayed = chapter.exercises.some(e => e.objectiveId === id && e.mode === 'retention' && familiarCheckAt(e, history) === undefined);
-   if (freshDelayed) return {at: progress.readyAt, mode: 'retention' as const};
+   if (freshDelayed && (allowRetentionFallback?.() ?? true)) {
+    return {at: progress.readyAt, mode: 'retention' as const};
+   }
   }
  }
  return review;
@@ -233,14 +236,14 @@ export function objectiveReviewSchedules(chapter: DeepChapter, history: StudyEvi
   if (!items) return [];
   const progress = goalEvidence(items);
   const {maintenanceAnchor} = progress;
-  const review = scheduledObjectiveReview(id, items, history, chapter, progress);
-  if (!review) return [];
   const exercises = chapter.exercises.filter(e => e.objectiveId === id);
-  const selection = selectReviewExercise(exercises, maintenanceAnchor ? 'retention' : review.mode, history, items, seen, progress, now);
+  const select = (mode: 'control' | 'retention') => selectReviewExercise(exercises, mode, history, items, seen, progress, now);
+  const review = scheduledObjectiveReview(id, items, history, chapter, progress, () => select('retention')?.canEarnCredit === true);
+  if (!review) return [];
   return [{
    id,
    review,
-   selection,
+   selection: select(maintenanceAnchor ? 'retention' : review.mode),
    failed: progress.eligible.at(-1) === progress.lastFailed && progress.lastFailed !== undefined,
    maintenanceAnchor,
    evidence: progress.eligible,

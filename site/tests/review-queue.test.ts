@@ -107,6 +107,30 @@ test('a hint from an older chapter version still blocks credit for a fresh exerc
   assert.equal(due(0)[0].exerciseId, recovery.id);
 });
 
+test('a failed control retry keeps its deadline when the retention alternative cannot earn credit', t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(30))});
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, help, due} = seedA0();
+  const [correct, failed] = controls;
+  attempt(correct, 0);
+  attempt(failed, 0, 'greșit');
+  assert.equal(due(1)[0].exerciseId, delayed.id);
+  help(delayed, 0);
+  help(recovery, 0, '2.0.0');
+
+  const [review] = due(30);
+  assert.equal(review?.exerciseId, failed.id);
+  assert.equal(review.reason, 'failed-recently');
+  assert.equal(review.due, atDay(21));
+  assert.deepEqual(due(20), []);
+  assert.equal(nextStudyReview(chapter.id, snapshot.study, chapter), atDay(1));
+
+  const [served] = practiceItems(chapter, 'control', snapshot.study, goal);
+  assert.equal(served.id, failed.id);
+  attempt(served, 30);
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.at(-1)?.exerciseId, failed.id);
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.at(-1)?.reassessment, true);
+});
+
 test('word and ending adapters reuse projected due instants for validated card histories', () => {
   const {snapshot, record} = seed();
   for (const days of [-28, -27, -24, -17, -3, 27]) {
