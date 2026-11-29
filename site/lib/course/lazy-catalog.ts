@@ -1,5 +1,5 @@
 import * as contentClient from './content-client.ts';
-import type { ContentIndex } from './content-client.ts';
+import { ContentLoadError, type ContentIndex } from './content-client.ts';
 import type { DeepChapter } from './deep-types.ts';
 import type { EndingCard, EndingGroup } from './ending-cards.ts';
 import type { ExamPaper, ExamProfile } from './exam-types.ts';
@@ -37,6 +37,13 @@ export class ContentVersionBehind extends Error {
     super(`Content ID unavailable in the current version: ${id}`);
     this.name = 'ContentVersionBehind';
     this.id = id;
+  }
+}
+
+export class ContentVersionChanged extends Error {
+  constructor() {
+    super('Content updated. Recreate the LazyCatalog and replay the history before processing pending events.');
+    this.name = 'ContentVersionChanged';
   }
 }
 
@@ -95,8 +102,8 @@ export class LazyCatalog implements Catalog {
     return new FragmentMap<T>(id => !this.index || Object.hasOwn(this.index.fragmentOwners[group], id));
   }
 
-  // Call before appending to an existing accumulator so a failed check leaves it untouched.
-  assertPreloaded(events: readonly LearningEvent[]): void {
+  readonly assertPreloaded = (events: readonly LearningEvent[]): void => {
+    this.assertCurrentVersion();
     for (const event of events) {
       if (!this.index) throw new FragmentNotLoaded('index');
       const fragment = this.dependencyForEvent(event);
@@ -105,7 +112,7 @@ export class LazyCatalog implements Catalog {
         throw new FragmentNotLoaded(fragment.join('/'));
       }
     }
-  }
+  };
 
   // Await before synchronous validation or replay. Fetch failures propagate so a
   // pending retry does not mistake unavailable content for an unknown event ID.
@@ -114,16 +121,19 @@ export class LazyCatalog implements Catalog {
       const index = await this.client.loadIndex();
       if (!this.index) this.installIndex(index);
     }
+    this.assertCurrentVersion();
     const version = this.index!.contentHash;
     const missing = await this.loadForEvents(events);
     if (missing !== undefined) {
       const refreshed = await this.client.revalidateIndex(version);
+      if (refreshed.contentHash !== this.client.currentContentHash()) throw new ContentVersionChanged();
       if (refreshed.contentHash === version) throw new ContentVersionBehind(missing);
       if (refreshed.contentHash !== this.index!.contentHash) {
-        if (this.hydrated.size) throw new Error('Content updated. Create a new LazyCatalog before replay or validation.');
+        if (this.hydrated.size) throw new ContentVersionChanged();
         this.installIndex(refreshed);
       }
-      await this.loadForEvents(events);
+      const stillMissing = await this.loadForEvents(events);
+      if (stillMissing !== undefined) throw new ContentVersionBehind(stillMissing);
     }
     this.assertPreloaded(events);
   }
@@ -135,30 +145,33 @@ export class LazyCatalog implements Catalog {
       if (typeof fragment === 'string') return fragment;
       if (fragment) required.set(fragment.join('/'), fragment);
     }
-    await Promise.all([...required].map(([key, fragment]) => {
-      const existing = this.hydrated.get(key);
-      if (existing) return existing;
-      const pending = this.hydrate(fragment).then(() => {
-        this.loaded.add(key);
-      }).catch(error => {
-        this.hydrated.delete(key);
-        throw error;
-      });
-      this.hydrated.set(key, pending);
-      return pending;
-    }));
+    try {
+      await Promise.all([...required].map(([key, fragment]) => {
+        const existing = this.hydrated.get(key);
+        if (existing) return existing;
+        const pending = this.hydrate(this.index!, fragment).then(() => {
+          this.loaded.add(key);
+        }).catch(error => {
+          this.hydrated.delete(key);
+          throw error;
+        });
+        this.hydrated.set(key, pending);
+        return pending;
+      }));
+    } catch (error) {
+      if (error instanceof ContentLoadError && error.kind === 'missing') return error.path;
+      throw error;
+    }
     for (const event of events) {
       const fragment = this.dependencyForEvent(event);
       if (typeof fragment === 'string') return fragment;
     }
   }
 
-  private async readFragment<T>(pending: Promise<T>): Promise<T> {
-    const value = await pending;
-    if ((await this.client.loadIndex()).contentHash !== this.index?.contentHash) {
-      throw new Error('Content updated. Create a new LazyCatalog before replay or validation.');
+  private assertCurrentVersion(): void {
+    if (this.index && this.index.contentHash !== this.client.currentContentHash()) {
+      throw new ContentVersionChanged();
     }
-    return value;
   }
 
   private installIndex(index: ContentIndex) {
@@ -243,10 +256,10 @@ export class LazyCatalog implements Catalog {
     }
   }
 
-  private async hydrate([group, id]: Fragment) {
+  private async hydrate(index: ContentIndex, [group, id]: Fragment) {
     switch (group) {
       case 'deep': {
-        const { chapter, coverage } = await this.readFragment(this.client.loadChapter(id));
+        const { chapter, coverage } = await this.client.loadFragment(index, group, id);
         for (const [objectiveId, link] of Object.entries(coverage)) {
           if (link.transferPrompt) this.transferPrompts.set(objectiveId, link.transferPrompt);
         }
@@ -254,7 +267,7 @@ export class LazyCatalog implements Catalog {
         break;
       }
       case 'lesson': {
-        const bundle = await this.readFragment(this.client.loadLesson(id));
+        const bundle = await this.client.loadFragment(index, group, id);
         indexItems(this.exercises, bundle.lesson.exercises);
         if (bundle.checkpoint) {
           indexItems(this.missions, bundle.missions.map(({ mission }) => mission));
@@ -264,7 +277,7 @@ export class LazyCatalog implements Catalog {
         break;
       }
       case 'academy': {
-        const { unit, workshops } = await this.readFragment(this.client.loadAcademy(id));
+        const { unit, workshops } = await this.client.loadFragment(index, group, id);
         indexItems(this.exercises, unit.exercises);
         indexItems(this.exercises, unit.checkpoint);
         for (const reading of unit.readings) indexItems(this.exercises, reading.questions);
@@ -274,16 +287,16 @@ export class LazyCatalog implements Catalog {
         break;
       }
       case 'life':
-        indexItems(this.exercises, (await this.readFragment(this.client.loadLife(id))).exercises);
+        indexItems(this.exercises, (await this.client.loadFragment(index, group, id)).exercises);
         break;
       case 'dict':
-        for (const item of (await this.readFragment(this.client.loadDictionary(id))).recall) this.wordRecall.set(item.wordId, item);
+        for (const item of (await this.client.loadFragment(index, group, id)).recall) this.wordRecall.set(item.wordId, item);
         break;
       case 'endings':
-        indexItems(this.endingCards, await this.readFragment(this.client.loadEndings(id)));
+        indexItems(this.endingCards, await this.client.loadFragment(index, group, id));
         break;
       case 'exam': {
-        const bundle = await this.readFragment(this.client.loadExam(id));
+        const bundle = await this.client.loadFragment(index, group, id);
         if (bundle.legacy) {
           indexItems(this.exercises, bundle.legacy.grammar);
           for (const reading of bundle.legacy.reading) indexItems(this.exercises, reading.questions);

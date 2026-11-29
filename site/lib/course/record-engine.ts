@@ -13,6 +13,7 @@ type ExerciseKey = Pick<ExerciseItem,'answers'|'strictSpelling'|'tag'|'skill'> &
 type MissionPath = {variants: {nodes: {id: string; options: Pick<Mission['variants'][number]['nodes'][number]['options'][number],'good'|'next'>[]}[]}[]};
 
 export type Catalog = {
+  assertPreloaded?: (events: readonly LearningEvent[]) => void;
   examPapers?: Map<string, ExamPaper>;
   examProfile?: ExamProfile;
   examProfiles?: Map<string, ExamProfile>;
@@ -39,6 +40,7 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):Learn
  if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-zA-Z0-9_.:-]{1,100}$/.test(e.id))throw new Error('Некорректный ID события');
  if(!Number.isFinite(Date.parse(e.at))||Date.parse(e.at)>Date.now()+60000)throw new Error('Некорректная дата');
  const p=e.payload;if(!p||typeof p!=='object'||Array.isArray(p))throw new Error('Некорректное событие');
+ c.assertPreloaded?.([e]);
  let q:Record<string,unknown>={};
  switch(e.type){
  case 'study':q=validateStudyPayload(p,c.studyChapters??new Map(),s.study,e.at,c.transferPrompt);break;
@@ -142,6 +144,7 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot):Learn
 export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[]){
  const s=emptySnapshot();const seen=new Set<string>();const xpItems=new Set<string>();
  const append=(e:LearningEvent)=>{if(seen.has(e.id))return;const p=e.payload;
+ c.assertPreloaded?.([e]);
  switch(e.type){
  case 'study':s.study.push({...p,id:e.id,at:e.at} as StudyEvidence);break;
  case 'exam':applyExamEvent(s.exams,e);break;

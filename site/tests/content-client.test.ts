@@ -9,7 +9,7 @@ import { ContentLoadError, createContentClient } from '../lib/course/content-cli
 import { coverageLink } from '../lib/course/coverage-material.ts';
 import { catalog, examB2, lifeUnits, modules } from '../lib/course/data.ts';
 import { endingCards } from '../lib/course/ending-cards.ts';
-import { ContentVersionBehind, FragmentNotLoaded, LazyCatalog } from '../lib/course/lazy-catalog.ts';
+import { ContentVersionBehind, ContentVersionChanged, FragmentNotLoaded, LazyCatalog } from '../lib/course/lazy-catalog.ts';
 import { createAccumulator, reduceEvents, validateEvent } from '../lib/course/records.ts';
 import type { LearningEvent } from '../lib/course/types.ts';
 import { generate } from '../scripts/bench-event-log.mjs';
@@ -216,6 +216,45 @@ test('an unresolved exercise still fails the preload assertion after revalidatio
   await assert.rejects(lazy.preloadForEvents([attempt]), { name: 'ContentVersionBehind', id: 'unknown-exercise' });
   assert.deepEqual(requests, [indexPath, indexPath]);
   assert.throws(() => lazy.assertPreloaded([attempt]), ContentVersionBehind);
+});
+
+test('rejects cached grading keys after another client load switches the content version', async () => {
+  const current = await fixture().client.loadIndex();
+  const exercise = catalog.exercises.get('A1.01.e1')!;
+  const old = structuredClone(current);
+  old.contentHash = 'old';
+  old.bundlePaths['lesson/A1.01.json'] = 'old/lesson/A1.01.json';
+  let published = false;
+  const client = createContentClient(async path => {
+    if (path === indexPath) return Response.json(published ? current : old);
+    if (path !== '/content/old/lesson/A1.01.json') return fetchFromDisk(path);
+    const bundle = await (await fetchFromDisk(itemPath('lesson', 'A1.01'))).json() as Awaited<ReturnType<typeof client.loadLesson>>;
+    bundle.lesson.exercises.find(item => item.id === exercise.id)!.answers = ['answer from release A'];
+    return Response.json(bundle);
+  });
+  const attempt: LearningEvent = {
+    id: 'changed-answer', at: '2025-12-01T15:00:00.000Z', type: 'attempt',
+    payload: { exerciseId: exercise.id, answer: exercise.answers[0] },
+  };
+  const lazy = new LazyCatalog(client);
+  await lazy.preloadForEvents([attempt]);
+  const accumulator = createAccumulator(lazy);
+  const before = JSON.stringify(accumulator.snapshot);
+  const validate = () => validateEvent(attempt, lazy, accumulator.snapshot);
+  assert.equal((validate().payload.result as { correct: boolean }).correct, false);
+
+  published = true;
+  await client.revalidateIndex(old.contentHash);
+  assert.throws(() => lazy.assertPreloaded([attempt]), ContentVersionChanged);
+  await assert.rejects(lazy.preloadForEvents([attempt]), ContentVersionChanged);
+  assert.throws(validate, ContentVersionChanged);
+  assert.throws(() => accumulator.append(attempt), ContentVersionChanged);
+  assert.equal(JSON.stringify(accumulator.snapshot), before);
+
+  const fresh = new LazyCatalog(client);
+  await fresh.preloadForEvents([attempt]);
+  assert.equal(validateWithBoth([attempt], fresh).length, 1);
+  assert.equal(reduceEvents([attempt], fresh).xp, 5);
 });
 
 test('rejects partial replay before an unloaded indexed exercise can lose XP', async () => {

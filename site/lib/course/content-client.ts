@@ -180,29 +180,31 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     }
   }
 
+  function readIndexed<T>(key: string, index: ContentIndex): Promise<T> {
+    const path = index.bundlePaths[key];
+    if (!path) throw new ContentLoadError('missing', key);
+    return read<T>(`/content/${encodeURI(path)}`);
+  }
+
   async function loadIndexed<T>(key: string): Promise<T> {
-    const { bundlePaths, contentHash } = await loadIndex();
-    const readFrom = (paths: Record<string, string>) => {
-      const path = paths[key];
-      if (!path) throw new ContentLoadError('missing', key);
-      return read<T>(`/content/${encodeURI(path)}`);
-    };
+    const index = await loadIndex();
     try {
-      return await readFrom(bundlePaths);
+      return await readIndexed<T>(key, index);
     } catch (error) {
       if (!(error instanceof ContentLoadError) || error.kind !== 'missing') throw error;
       // After a deploy the cached index can point at removed files: refresh it once, signal, retry.
-      const index = await revalidateIndex(contentHash);
-      if (index.contentHash === contentHash) throw error;
-      return readFrom(index.bundlePaths);
+      const refreshed = await revalidateIndex(index.contentHash);
+      if (refreshed.contentHash === index.contentHash) throw error;
+      return readIndexed<T>(key, refreshed);
     }
   }
 
-  async function load<K extends keyof Bundle>(group: K, id: string): Promise<Bundle[K]> {
+  async function load<K extends keyof Bundle>(group: K, id: string, index?: ContentIndex): Promise<Bundle[K]> {
     if (!/^[\p{L}\d._-]+$/u.test(id) || id === '.' || id === '..') {
       throw new ContentLoadError('missing', `${group}/${id}`);
     }
-    return loadIndexed<Bundle[K]>(`${group}/${id}.json`);
+    const key = `${group}/${id}.json`;
+    return index ? readIndexed<Bundle[K]>(key, index) : loadIndexed<Bundle[K]>(key);
   }
 
   function loadExam(id: 'legacy-b2'): Promise<LegacyExamBundle>;
@@ -215,6 +217,8 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     loadIndex,
     revalidateIndex,
     onContentUpdated,
+    currentContentHash: () => lastContentHash,
+    loadFragment: <K extends keyof Bundle>(index: ContentIndex, group: K, id: string) => load(group, id, index),
     loadToday: () => loadIndexed<TodayProjection>('today.json'),
     loadRoute: () => loadIndexed<RouteProjection>('route.json'),
     loadChapter: (id: string) => load('deep', id),
@@ -229,6 +233,6 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 }
 
 export const {
-  loadIndex, revalidateIndex, onContentUpdated, loadToday, loadRoute, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
+  loadIndex, revalidateIndex, onContentUpdated, currentContentHash, loadFragment, loadToday, loadRoute, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
   loadDictionary, loadEndings, loadSearch,
 } = createContentClient();
