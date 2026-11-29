@@ -150,9 +150,21 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 
   const loadIndex = () => read<ContentIndex>(indexPath, { cache: 'no-cache' });
 
+  async function revalidateIndex(previousHash: string): Promise<ContentIndex> {
+    const pending = loadIndex();
+    const current = await pending;
+    if (current.contentHash !== previousHash) return current;
+    if (cache.get(indexPath) !== pending) return loadIndex();
+    cache.delete(indexPath);
+    const refreshed = await read<ContentIndex>(indexPath, { cache: 'no-store' });
+    if (refreshed.contentHash !== previousHash) {
+      updates.dispatchEvent(new CustomEvent('contentupdated', { detail: refreshed }));
+    }
+    return refreshed;
+  }
+
   async function loadIndexed<T>(key: string): Promise<T> {
-    const initialIndex = loadIndex();
-    const { bundlePaths, contentHash } = await initialIndex;
+    const { bundlePaths, contentHash } = await loadIndex();
     const readFrom = (paths: Record<string, string>) => {
       const path = paths[key];
       if (!path) throw new ContentLoadError('missing', key);
@@ -163,14 +175,7 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     } catch (error) {
       if (!(error instanceof ContentLoadError) || error.kind !== 'missing') throw error;
       // After a deploy the cached index can point at removed files: refresh it once, signal, retry.
-      if (cache.get(indexPath) === initialIndex) {
-        cache.delete(indexPath);
-        const refreshed = await read<ContentIndex>(indexPath, { cache: 'no-store' });
-        if (refreshed.contentHash !== contentHash) {
-          updates.dispatchEvent(new CustomEvent('contentupdated', { detail: refreshed }));
-        }
-      }
-      const index = await loadIndex();
+      const index = await revalidateIndex(contentHash);
       if (index.contentHash === contentHash) throw error;
       return readFrom(index.bundlePaths);
     }
@@ -191,6 +196,7 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 
   return {
     loadIndex,
+    revalidateIndex,
     onContentUpdated,
     loadToday: () => loadIndexed<TodayProjection>('today.json'),
     loadRoute: () => loadIndexed<RouteProjection>('route.json'),
@@ -206,6 +212,6 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 }
 
 export const {
-  loadIndex, onContentUpdated, loadToday, loadRoute, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
+  loadIndex, revalidateIndex, onContentUpdated, loadToday, loadRoute, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
   loadDictionary, loadEndings, loadSearch,
 } = createContentClient();

@@ -10,6 +10,7 @@ import { writingCriteriaSchema, type WritingCriteriaSchema } from './writing.ts'
 type ContentClient = ReturnType<typeof contentClient.createContentClient>;
 type Fragment = [group: 'dict', id: Level] | [group: 'endings', id: EndingGroup] |
   [group: 'deep' | 'lesson' | 'academy' | 'life' | 'exam', id: string];
+type Dependency = Fragment | string | undefined;
 
 function lookup<T>(owners: Record<string, T>, id: unknown): T | undefined {
   return typeof id === 'string' && Object.hasOwn(owners, id) ? owners[id] : undefined;
@@ -86,7 +87,8 @@ export class LazyCatalog implements Catalog {
   assertPreloaded(events: readonly LearningEvent[]): void {
     for (const event of events) {
       if (!this.index) throw new FragmentNotLoaded('index');
-      const fragment = this.fragmentForEvent(event, this.index.fragmentOwners);
+      const fragment = this.dependencyForEvent(event);
+      if (typeof fragment === 'string') throw new FragmentNotLoaded(fragment);
       if (fragment && !this.loaded.has(fragment.join('/'))) {
         throw new FragmentNotLoaded(fragment.join('/'));
       }
@@ -96,13 +98,22 @@ export class LazyCatalog implements Catalog {
   // Await before synchronous validation or replay. Fetch failures propagate so a
   // pending retry does not mistake unavailable content for an unknown event ID.
   async preloadForEvents(events: readonly LearningEvent[]): Promise<void> {
-    const index = this.index ?? await this.client.loadIndex();
-    if (!this.index) this.installIndex(index);
+    if (!this.index) {
+      const index = await this.client.loadIndex();
+      if (!this.index) this.installIndex(index);
+    }
+    if (events.some(event => typeof this.dependencyForEvent(event) === 'string')) {
+      const refreshed = await this.client.revalidateIndex(this.index!.contentHash);
+      if (refreshed.contentHash !== this.index!.contentHash) {
+        if (this.hydrated.size) throw new Error('Content updated. Create a new LazyCatalog before replay or validation.');
+        this.installIndex(refreshed);
+      }
+    }
 
     const required = new Map<string, Fragment>();
     for (const event of events) {
-      const fragment = this.fragmentForEvent(event, index.fragmentOwners);
-      if (fragment) required.set(fragment.join('/'), fragment);
+      const fragment = this.dependencyForEvent(event);
+      if (Array.isArray(fragment)) required.set(fragment.join('/'), fragment);
     }
     await Promise.all([...required].map(([key, fragment]) => {
       const existing = this.hydrated.get(key);
@@ -127,6 +138,13 @@ export class LazyCatalog implements Catalog {
   }
 
   private installIndex(index: ContentIndex) {
+    this.lessonIds.clear();
+    this.chapterIds.clear();
+    this.examIds.clear();
+    this.wordIds.clear();
+    this.checkpointIds.clear();
+    this.lessonExercises.clear();
+    this.productionCriteria.clear();
     for (const { id } of [...index.lessons, ...index.academy]) this.lessonIds.add(id);
     for (const { id } of index.deep) this.chapterIds.add(id);
     for (const { id } of index.exams) this.examIds.add(id);
@@ -138,41 +156,64 @@ export class LazyCatalog implements Catalog {
     this.index = index;
   }
 
-  private fragmentForEvent(event: LearningEvent, owners: ContentIndex['fragmentOwners']): Fragment | undefined {
+  // A string denotes an unresolved ID. Undefined means the index or event is sufficient.
+  private dependencyForEvent(event: LearningEvent): Dependency {
     const p = event?.payload;
     if (!p) return;
+    const { fragmentOwners: owners } = this.index!;
     switch (event.type) {
       case 'study':
-        if (typeof p.chapterId === 'string' && this.chapterIds.has(p.chapterId)) return ['deep', p.chapterId];
+        if (typeof p.chapterId === 'string') return this.chapterIds.has(p.chapterId) ? ['deep', p.chapterId] : p.chapterId;
         break;
       case 'attempt':
       case 'report':
-        return lookup(owners.exerciseBundles, p.exerciseId);
+        if (typeof p.exerciseId === 'string') return lookup(owners.exerciseBundles, p.exerciseId) ?? p.exerciseId;
+        break;
       case 'assist':
-      case 'draft':
-        return lookup(owners.exerciseBundles, p.key);
+      case 'draft': {
+        if (typeof p.key !== 'string') break;
+        const owner = lookup(owners.exerciseBundles, p.key);
+        if (owner) return owner;
+        if (event.type === 'assist' && this.lessonIds.has(p.key)) return;
+        return p.key;
+      }
       case 'writing':
-        return lookup(owners.writing, p.taskId);
+        if (typeof p.taskId === 'string') return lookup(owners.writing, p.taskId) ?? p.taskId;
+        break;
       case 'mission':
       case 'realLife': {
+        if (typeof p.missionId !== 'string') break;
         const checkpoint = lookup(owners.missions, p.missionId);
-        if (checkpoint) return ['lesson', checkpoint];
-        break;
+        return checkpoint ? ['lesson', checkpoint] : p.missionId;
       }
       case 'wordReview': {
-        // Custom cards are reconstructed from customCard events or the base snapshot.
-        const level = p.mode === 'recall' && lookup(owners.words, p.wordId);
-        if (level) return ['dict', level];
-        break;
+        if (p.mode === 'recall' && typeof p.wordId === 'string' && !p.wordId.startsWith('custom.')) {
+          const level = lookup(owners.words, p.wordId);
+          return level ? ['dict', level] : p.wordId;
+        }
+        // Recognition uses the index, and custom cards come from the snapshot.
       }
-      case 'endingReview': {
-        const group = lookup(owners.endings, p.cardId);
-        if (group) return ['endings', group];
+      case 'word':
+      case 'wordExposure':
+      case 'note':
+        if (typeof p.wordId === 'string' && !p.wordId.startsWith('custom.') && !this.wordIds.has(p.wordId)) return p.wordId;
         break;
+      case 'cursor':
+      case 'finish':
+      case 'production':
+        if (typeof p.lessonId === 'string' && !this.lessonIds.has(p.lessonId)) return p.lessonId;
+        break;
+      case 'checkpointExposure':
+        if (typeof p.exerciseId === 'string' && !this.checkpointIds.has(p.exerciseId)) return p.exerciseId;
+        break;
+      case 'endingReview': {
+        if (typeof p.cardId !== 'string') break;
+        const group = lookup(owners.endings, p.cardId);
+        return group ? ['endings', group] : p.cardId;
       }
       case 'exam':
-        if (p.action === 'start' && typeof p.paperId === 'string' && this.examIds.has(p.paperId)) {
-          return ['exam', p.paperId];
+        if (p.action === 'start' && typeof p.paperId === 'string') {
+          return this.examIds.has(p.paperId) ? ['exam', p.paperId] : p.paperId;
         }
         break;
     }

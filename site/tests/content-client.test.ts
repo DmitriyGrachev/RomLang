@@ -150,6 +150,41 @@ test('preloads a cold attempt from its life bundle despite its teaching lesson o
   assert.equal(validateWithBoth([attempt], lazy).length, 1);
 });
 
+test('revalidates an old index before replaying an exercise introduced in a newer release', async () => {
+  const current = await fixture().client.loadIndex();
+  const exercise = catalog.exercises.get('A1.01.e1')!;
+  const old = structuredClone(current);
+  old.contentHash = 'old';
+  delete old.fragmentOwners.exerciseBundles[exercise.id];
+  const indexRequests: (RequestCache | undefined)[] = [];
+  const client = createContentClient(async (path, init) => {
+    if (path !== indexPath) return fetchFromDisk(path);
+    indexRequests.push(init?.cache);
+    return Response.json(init?.cache === 'no-store' ? current : old);
+  });
+  const lazy = new LazyCatalog(client);
+  await lazy.preloadForEvents([]);
+  const attempt: LearningEvent = {
+    id: 'new-release-attempt', at: '2025-12-01T15:00:00.000Z', type: 'attempt',
+    payload: { exerciseId: exercise.id, answer: exercise.answers[0] },
+  };
+  await lazy.preloadForEvents([attempt]);
+  lazy.assertPreloaded([attempt]);
+  assert.equal(reduceEvents([attempt], lazy).xp, 5);
+  assert.deepEqual(indexRequests, ['no-cache', 'no-store']);
+});
+
+test('an unresolved exercise still fails the preload assertion after revalidation', async () => {
+  const { lazy, requests } = fixture();
+  const attempt: LearningEvent = {
+    id: 'unknown-attempt', at: '2025-12-01T15:00:00.000Z', type: 'attempt',
+    payload: { exerciseId: 'unknown-exercise', answer: '' },
+  };
+  await lazy.preloadForEvents([attempt]);
+  assert.deepEqual(requests, [indexPath, indexPath]);
+  assert.throws(() => lazy.assertPreloaded([attempt]), { name: 'FragmentNotLoaded', id: 'unknown-exercise' });
+});
+
 test('rejects partial replay before an unloaded indexed exercise can lose XP', async () => {
   const { lazy } = fixture();
   const exercise = catalog.exercises.get('A1.01.e1')!;
