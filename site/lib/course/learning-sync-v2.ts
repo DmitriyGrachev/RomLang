@@ -1,11 +1,15 @@
-import {envelopeFromEvents, replayLearningEvents} from './learning-state.ts';
-import {commitLearningEvents, readAll, type LearningStore, type StoredEvent} from './learning-store.ts';
-import type {Catalog} from './records.ts';
+import {bucharestDay} from './daily-study.ts';
+import {compareOrderKey, createLearningReplay} from './learning-state.ts';
+import {commitLearningEvents, foldLearningJournal, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
+import {validateEvent, type Catalog} from './records.ts';
 import type {LearningEvent} from './types.ts';
 
 export async function getStateV2(store: LearningStore, userId: string, catalog: Catalog) {
-  const rows = await readAll(store, userId);
-  return {revision: rows.length, envelope: envelopeFromEvents(catalog, rows)};
+  const {revision, state} = await foldLearningJournal(store, userId,
+    async () => createLearningReplay(catalog, await store.lastKey(userId)),
+    (replay, row) => replay.appendStored(row),
+  );
+  return {revision, envelope: state.envelope()};
 }
 
 export async function postEventsV2(
@@ -16,15 +20,14 @@ export async function postEventsV2(
   now: string,
 ) {
   const {revision, fresh, needsRebuild, inserted} = await commitLearningEvents(store, userId, async () => {
-    const existing = await readAll(store, userId);
-    const seen = new Set(existing.map(({event}) => event.id));
-    const replay = replayLearningEvents(catalog, existing);
+    const {revision, state: {accumulator, seen}, watermark} = await readLearningValidationState(store, userId, catalog);
     const fresh: StoredEvent[] = [];
     let needsRebuild = false;
+    let previous = watermark;
 
     for (const raw of events) {
       if (seen.has(raw?.id)) continue;
-      const event = replay.validate(raw);
+      const event = validateEvent(raw, catalog, accumulator.snapshot);
       const key = {
         at: event.at,
         createdAt: `${now}:${String(fresh.length).padStart(6, '0')}`,
@@ -33,13 +36,12 @@ export async function postEventsV2(
       fresh.push({event, key});
       seen.add(event.id);
 
-      if (needsRebuild || replay.append(event, key) === 'needs-rebuild') {
-        // Validate the rest against events applied in request order.
-        needsRebuild = true;
-        replay.appendForValidation(event);
-      }
+      needsRebuild ||= !!previous && (compareOrderKey(key, previous) <= 0 ||
+        Date.parse(bucharestDay(key.at) ?? '') < Date.parse(bucharestDay(previous.at) ?? ''));
+      previous = key;
+      accumulator.append(event);
     }
-    return {revision: existing.length, fresh, needsRebuild};
+    return {revision, fresh, needsRebuild};
   });
 
   return {

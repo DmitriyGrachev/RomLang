@@ -1,19 +1,20 @@
 import {NextResponse} from 'next/server';
-import {eq,asc} from 'drizzle-orm';
 import {getChatGPTUser} from '../../chatgpt-auth';
-import {getDb} from '../../../db';
 import {createD1LearningStore} from '../../../db/learning-store';
-import {learningEvents} from '../../../db/schema';
 import {catalog,courseVersion} from '../../../lib/course/data';
-import {reduceEvents} from '../../../lib/course/records';
-import type {LearningEvent} from '../../../lib/course/types';
+import {createAccumulator} from '../../../lib/course/records';
 import {readBoundedBody,BodyLimitError} from '../../../lib/course/request-body';
 import {learningAccountScope,assertLearningPostAccountScope,learningStateETag,AccountScopeError} from '../../../lib/course/account-scope';
 import {getStateV2,postEventsV2} from '../../../lib/course/learning-sync-v2';
-import {LearningBusyError} from '../../../lib/course/learning-store';
+import {foldLearningJournal, LearningBusyError, type LearningStore} from '../../../lib/course/learning-store';
 export const dynamic='force-dynamic';
 const noCache={'Cache-Control':'private, no-store'};
-async function read(userId:string){const rows=await getDb().select().from(learningEvents).where(eq(learningEvents.userId,userId)).orderBy(asc(learningEvents.at),asc(learningEvents.createdAt),asc(learningEvents.id));return rows.map(r=>({id:r.id,type:r.type,at:r.at,payload:JSON.parse(r.payload)} as LearningEvent))}
+async function readSnapshot(store: LearningStore, userId: string) {
+  const {state} = await foldLearningJournal(store, userId, () => createAccumulator(catalog),
+    (accumulator, {event}) => accumulator.append(event),
+  );
+  return state.snapshot;
+}
 export async function GET(request: Request) {
   const user = await getChatGPTUser();
   if (!user) return NextResponse.json({error: 'Войдите через ChatGPT, чтобы сохранять прогресс.'}, {status: 401, headers: noCache});
@@ -29,7 +30,7 @@ export async function GET(request: Request) {
       }
       return NextResponse.json({courseVersion, accountScope, revision, envelope}, {headers});
     }
-    return NextResponse.json({courseVersion, accountScope, snapshot: reduceEvents(await read(user.userId), catalog)}, {headers: noCache});
+    return NextResponse.json({courseVersion, accountScope, snapshot: await readSnapshot(createD1LearningStore(), user.userId)}, {headers: noCache});
   } catch {
     return NextResponse.json({error: 'Не удалось загрузить прогресс. Попробуйте ещё раз.'}, {status: 503, headers: noCache});
   }
@@ -51,7 +52,8 @@ export async function POST(request:Request){
    const result = await postEventsV2(createD1LearningStore(), user.userId, catalog, body, new Date().toISOString());
    return NextResponse.json({courseVersion, accountScope, ...result}, {headers: noCache});
  }
- await postEventsV2(createD1LearningStore(), user.userId, catalog, {baseRevision: 0, events: body.events}, new Date().toISOString());
- return NextResponse.json({courseVersion,accountScope,snapshot:reduceEvents(await read(user.userId),catalog)},{headers:noCache});
+ const store = createD1LearningStore();
+ await postEventsV2(store, user.userId, catalog, {baseRevision: 0, events: body.events}, new Date().toISOString());
+ return NextResponse.json({courseVersion,accountScope,snapshot:await readSnapshot(store, user.userId)},{headers:noCache});
  }catch(e){const conflict=e instanceof AccountScopeError||e instanceof LearningBusyError;return NextResponse.json({error:e instanceof Error?e.message:'Не удалось сохранить прогресс',...(conflict?{code:e.code}:{})},{status:e instanceof BodyLimitError?413:conflict?409:400,headers:noCache})}
 }
