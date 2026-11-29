@@ -74,6 +74,24 @@ test('validation stamps current rules on graded events only', () => {
   }
 });
 
+test('stored spelling feedback retains the answer variant matched by the grader', () => {
+  const item = {...exercise, kind: 'transform' as const, answers: ['Nu este Victor la gară?', 'Victor nu este la gară?']};
+  const customChapter = {...chapter, exercises: [item]};
+  const customCatalog = {...catalog, studyChapters: new Map([[chapterId, customChapter]])};
+  const answer = 'Victor nu este la gara?';
+  const receipt = validateEvent(event('study', {
+    chapterId, exerciseId, action: 'attempt', answer, canonical: 'untrusted',
+  }), customCatalog, emptySnapshot());
+  assert.equal(receipt.payload.canonical, 'Victor nu este la gară?');
+  const {study: [stored]} = reduceEvents([receipt], customCatalog);
+  assert.deepEqual(studyAnswerFeedback(answer, {...item, answers: [item.answers[0]]}, stored), {
+    status: 'spelling', canonical: 'Victor nu este la gară?',
+  });
+  assert.deepEqual(studyAnswerFeedback(answer, item, {...stored, canonical: undefined}), {
+    status: 'spelling', canonical: 'Nu este Victor la gară?',
+  });
+});
+
 test('seeded unversioned histories replay to byte-identical snapshot JSON', () => {
   // SHA-256 of the full snapshot JSON on origin/main at 5656609, using the same benchmark seeds.
   const cases = [
@@ -86,6 +104,7 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     const unversioned: LearningEvent[] = events.map(event => {
       const payload = {...event.payload};
       delete payload.rules;
+      if (event.type === 'study') delete payload.canonical;
       return {...event, payload};
     });
     const json = JSON.stringify(reduceEvents(unversioned, catalog));

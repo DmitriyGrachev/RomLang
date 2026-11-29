@@ -19,7 +19,7 @@ export function studyAnswerFeedback(answer: string, item: DeepExercise, receipt:
  const {status} = receipt;
  if (status === undefined || status === 'submitted') return gradeDeepAnswer(answer, item);
  const exact = status === 'correct' ? item.answers.find(candidate => candidate === answer) : undefined;
- return {status, canonical: status === 'pending' ? '' : exact ?? item.answers[0] ?? ''};
+ return {status, canonical: status === 'pending' ? '' : receipt.canonical ?? exact ?? item.answers[0] ?? ''};
 }
 
 function readText(value:unknown,max:number,required=false){if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw new Error('Проверьте текст ответа');return value}
@@ -65,6 +65,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   }
   return {...base,answer,exerciseId:exercise.id,objectiveId:objective.id,familyId:exercise.familyId,mode:exercise.mode,skill:objective.skill,
    ...(practiceRevision===undefined?{}:{practiceRevision}),
+   ...(chapterVersion === DEEP_VERSION && (result.status === 'correct' || result.status === 'spelling') ? {canonical: result.canonical} : {}),
    ...(p.studyIntent==='review'?{studyIntent:'review'}:{}),...(reassessment?{reassessment:true}:{}),
    assisted:reassessment?p.assisted===true:helped(exercise.id),novel:checks.length===0,status:chapterVersion===DEEP_VERSION?result.status:'pending'};
  }
