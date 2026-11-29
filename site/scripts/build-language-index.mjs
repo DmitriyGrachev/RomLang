@@ -71,7 +71,8 @@ function visit(dir) {
     const file=path.join(dir,name);
     if (fs.statSync(file).isDirectory()) {if(name!=='visuals' && name!=='exams')visit(file);continue;}
     if (!name.endsWith('.json') || file===target || name==='romanian-glossary.json') continue;
-    walk(JSON.parse(fs.readFileSync(file,'utf8')),undefined,path.relative(process.cwd(),file));
+    // Index sources use forward slashes on every OS so `--check` matches on Windows too.
+    walk(JSON.parse(fs.readFileSync(file,'utf8')),undefined,path.relative(process.cwd(),file).split(path.sep).join('/'));
   }
 }
 visit(content);
