@@ -89,8 +89,12 @@ export function createD1LearningStore(db = getDb()): LearningStore {
 
     async commit(userId, baseRevision, rows) {
       if (!rows.length) return {inserted: []};
+      const journalCount = db.select({count: count()}).from(learningEvents).where(eq(learningEvents.userId, userId));
+      // Legacy workers can advance the journal without a guard row.
       const guard = db.insert(learningCommits).values({
-        userId, baseRevision, createdAt: new Date().toISOString(),
+        userId,
+        baseRevision: sql`(SELECT CASE WHEN (${journalCount}) = ${baseRevision} THEN ${baseRevision} ELSE NULL END)`,
+        createdAt: new Date().toISOString(),
       });
       // Six bindings per row, below D1's 100-parameter limit.
       const insert = (offset: number) => db.insert(learningEvents)
@@ -110,7 +114,7 @@ export function createD1LearningStore(db = getDb()): LearningStore {
       const releaseIfUnchanged = db.delete(learningCommits).where(and(
         eq(learningCommits.userId, userId),
         eq(learningCommits.baseRevision, baseRevision),
-        sql`(${db.select({count: count()}).from(learningEvents).where(eq(learningEvents.userId, userId))}) = ${baseRevision}`,
+        sql`(${journalCount}) = ${baseRevision}`,
       ));
       try {
         const [, ...results] = await db.batch([guard, ...writes, releaseIfUnchanged]);
@@ -119,7 +123,8 @@ export function createD1LearningStore(db = getDb()): LearningStore {
         )};
       } catch (error) {
         for (let cause = error; cause instanceof Error; cause = cause.cause) {
-          if (cause.message.includes('UNIQUE constraint failed: learning_commits.user_id, learning_commits.base_revision')) {
+          if (cause.message.includes('UNIQUE constraint failed: learning_commits.user_id, learning_commits.base_revision') ||
+              cause.message.includes('NOT NULL constraint failed: learning_commits.base_revision')) {
             return {conflict: true};
           }
         }
