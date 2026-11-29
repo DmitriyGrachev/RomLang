@@ -17,7 +17,13 @@ export type WordReviewMode = 'recognition'|'recall';
 export type WordRecallItem = {wordId:string;prompt:string;answers:string[];note:string};
 export type PracticeTopic = {id:string;title:string;explanation:string;examples:Example[];words:{ro:string;ru:string}[];exercises:ExerciseItem[]};
 export type WordAttempt = {wordId:string;mode:WordReviewMode;answer:string;correct:boolean;spelling:boolean;canonical:string;assisted:boolean;source:'self'|'checked';at:string};
-export type WordReviewState = {due:string;streak:number;lastAt:string;attempts:number};
+export type WordReviewState = {
+  due: string;
+  streak: number;
+  lastAt: string;
+  attempts: number;
+  lastIndependentCheck?: {at: string; correct: boolean};
+};
 export type CustomCard = {id:string;ro:string;ru:string;example:string;deleted:boolean};
 export type WritingScenario = 'main'|'transfer';
 export type WritingDraft = {text:string;criteria:number[]};
