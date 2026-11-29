@@ -15,6 +15,13 @@ export function gradeDeepAnswer(answer:string,item:Pick<DeepExercise,'answers'|'
  const missing=item.kind==='choice'?undefined:item.answers.find(a=>omitsRomanianMarks(value,normalize(a)));
  return {status:value&&missing?'spelling':'incorrect',canonical:missing??item.answers[0]??''};
 }
+export function studyAnswerFeedback(answer: string, item: DeepExercise, receipt: StudyEvidence): ReturnType<typeof gradeDeepAnswer> {
+ const {status} = receipt;
+ if (status === undefined || status === 'submitted') return gradeDeepAnswer(answer, item);
+ const exact = status === 'correct' ? item.answers.find(candidate => candidate === answer) : undefined;
+ return {status, canonical: status === 'pending' ? '' : exact ?? item.answers[0] ?? ''};
+}
+
 function readText(value:unknown,max:number,required=false){if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw new Error('Проверьте текст ответа');return value}
 export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,DeepChapter>,history:StudyEvidence[],at:string):Record<string,unknown>{
  const chapterId=readText(p.chapterId,100,true);const chapter=chapters.get(chapterId);if(!chapter)throw new Error('Неизвестная глава');

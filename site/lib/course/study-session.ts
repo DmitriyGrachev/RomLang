@@ -1,6 +1,6 @@
 import {spacePracticeAnswers} from './exercise-order.ts';
 import {deepChapters, deepChapterMap} from './deep.ts';
-import {DEEP_VERSION, gradeDeepAnswer, normalizeDeep} from './deep-engine.ts';
+import {DEEP_VERSION, normalizeDeep, studyAnswerFeedback} from './deep-engine.ts';
 import {studyContinuation} from './daily-study.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
 
@@ -181,7 +181,7 @@ function checkedAttempt(evidence: StudyEvidence, item: StudySessionItem, pass: P
     || !evidence.answer.trim() || evidence.answer.length > 4000 || !Number.isFinite(Date.parse(evidence.at))) {
     throw new Error('Эта учебная запись не относится к текущему заданию.');
   }
-  const result = gradeDeepAnswer(evidence.answer, exercise);
+  const result = studyAnswerFeedback(evidence.answer, exercise, evidence);
   return {...item, eventId: evidence.id, at: evidence.at, pass, answer: evidence.answer, ...result, assisted: evidence.assisted === true || pass === 'repair'};
 }
 

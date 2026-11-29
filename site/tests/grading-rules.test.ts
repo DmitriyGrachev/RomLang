@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import test from 'node:test';
+import {catalog, courseVersion} from '../lib/course/data.ts';
+import {gradeDeepAnswer, studyAnswerFeedback, validateStudyPayload} from '../lib/course/deep-engine.ts';
+import {endingCards} from '../lib/course/ending-cards.ts';
+import {emptySnapshot, reduceEvents, validateEvent} from '../lib/course/records.ts';
+import {
+  advanceStudySession,
+  reconcileStudySession,
+  startStudySession,
+  studySessionReport,
+  studySessionStep,
+} from '../lib/course/study-session.ts';
+import {createLearningSync} from '../lib/course/sync.ts';
+import type {LearningEvent} from '../lib/course/types.ts';
+import {generate} from '../scripts/bench-event-log.mjs';
+
+const chapterId = 'G.A0.02';
+const exerciseId = 'G.A0.02.retention.02';
+const chapter = catalog.studyChapters!.get(chapterId)!;
+const exercise = chapter.exercises.find(item => item.id === exerciseId)!;
+const answer = 'Bună, ștefan!';
+const at = '2026-11-28T12:00:00.000Z';
+
+function event(type: LearningEvent['type'], payload: LearningEvent['payload'], id = 'grading-test'): LearningEvent {
+  return {id, at, type, payload};
+}
+
+const oldReceipt = event('study', {
+  ...validateStudyPayload({chapterId, exerciseId, action: 'attempt', answer}, catalog.studyChapters!, [], at),
+  status: 'correct',
+  courseVersion,
+});
+
+test('an accepted unversioned study answer keeps its grade in feedback and the repair queue', () => {
+  const earlierMiss = {...oldReceipt, id: 'prior-miss', at: '2026-11-27T12:00:00.000Z',
+    payload: {...oldReceipt.payload, status: 'incorrect'}};
+  const {study} = reduceEvents([earlierMiss, oldReceipt], catalog);
+  assert.equal(gradeDeepAnswer(answer, exercise).status, 'incorrect');
+  assert.equal(study[1].status, 'correct');
+  assert.equal(studyAnswerFeedback(answer, exercise, study[1]).status, 'correct');
+  assert.equal(studyAnswerFeedback(answer, exercise, {...study[1], status: undefined}).status, 'incorrect');
+
+  const started = startStudySession({id: 'mistakes~5', source: 'mistakes', size: 5}, [study[0]], null,
+    {now: Date.parse(at) - 1000, id: 'grading-round', chapters: [chapter]});
+  assert.ok(started);
+  const round = reconcileStudySession({...started, draft: answer}, study, [chapter]);
+  assert.equal(studySessionStep(round)?.feedback?.status, 'correct');
+  assert.equal(reconcileStudySession(round, study, [chapter]), round);
+  assert.equal(studySessionReport(round).repairRemaining, 0);
+  assert.equal(advanceStudySession(round, Date.parse(at)).phase, 'complete');
+});
+
+test('validation stamps current rules on graded events only', () => {
+  const legacy = [...catalog.exercises.values()][0];
+  const word = [...catalog.wordRecall!.values()][0];
+  const card = endingCards[0];
+  const state = emptySnapshot();
+  for (const input of [
+    oldReceipt,
+    event('study', {chapterId, action: 'listening', answers: chapter.listening.questions.map(question => question.answers[0])}),
+    event('attempt', {exerciseId: legacy.id, answer: legacy.answers[0], rules: 999}),
+    event('wordReview', {wordId: word.wordId, mode: 'recall', answer: word.answers[0]}),
+    event('endingReview', {cardId: card.id, answer: card.answers[0]}),
+  ]) {
+    assert.equal(validateEvent(input, catalog, state).payload.rules, 2, `${input.type} ${input.payload.action ?? ''}`);
+  }
+  for (const input of [
+    event('study', {chapterId, action: 'view', rules: 999}),
+    event('wordReview', {wordId: word.wordId, mode: 'recognition', recalled: true, rules: 999}),
+  ]) {
+    assert.equal(Object.hasOwn(validateEvent(input, catalog, state).payload, 'rules'), false);
+  }
+});
+
+test('seeded unversioned histories replay to byte-identical snapshot JSON', () => {
+  // SHA-256 of the full snapshot JSON on origin/main at 5656609, using the same benchmark seeds.
+  const cases = [
+    {size: 100, seed: 1, hash: '6856ba2f1217a37967b89ce19f0c27c97700f6fe54bc97d5ab7d7ffc9ea73253'},
+    {size: 256, seed: 29, hash: '5c9f3ccf49e56898c067f454d21699d960df796c2b9d6e02fa8e4943681d3a14'},
+  ];
+  for (const {size, seed, hash} of cases) {
+    const {events, rejections} = generate(size, seed);
+    assert.deepEqual(rejections, {});
+    const unversioned: LearningEvent[] = events.map(event => {
+      const payload = {...event.payload};
+      delete payload.rules;
+      return {...event, payload};
+    });
+    const json = JSON.stringify(reduceEvents(unversioned, catalog));
+    assert.equal(createHash('sha256').update(json).digest('hex'), hash, `size=${size} seed=${seed}`);
+  }
+});
+
+test('import revalidates an unversioned answer before saving it', async () => {
+  const store = createLearningSync({load: async () => [], save: async events => events}, catalog);
+  assert.equal(Object.hasOwn(oldReceipt.payload, 'rules'), false);
+  await store.restore([oldReceipt]);
+  const {snapshot} = store.getState();
+  assert.equal(snapshot.events[0].payload.rules, 2);
+  assert.equal(snapshot.study[0].status, 'incorrect');
+});
