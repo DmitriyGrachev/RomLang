@@ -67,8 +67,10 @@ export class LazyCatalog implements Catalog {
   });
   readonly examProfiles = new Map<string, ExamProfile>();
   examProfile?: ExamProfile;
+  readonly transferPrompt = (id: string) => this.transferPrompts.get(id);
 
   private readonly client: ContentClient;
+  private readonly transferPrompts = new Map<string, string>();
   private readonly hydrated = new Map<string, Promise<void>>();
   private readonly loaded = new Set<string>();
   private index?: ContentIndex;
@@ -222,7 +224,10 @@ export class LazyCatalog implements Catalog {
   private async hydrate([group, id]: Fragment) {
     switch (group) {
       case 'deep': {
-        const { chapter } = await this.readFragment(this.client.loadChapter(id));
+        const { chapter, coverage } = await this.readFragment(this.client.loadChapter(id));
+        for (const [objectiveId, link] of Object.entries(coverage)) {
+          if (link.transferPrompt) this.transferPrompts.set(objectiveId, link.transferPrompt);
+        }
         this.studyChapters.set(chapter.id, chapter);
         break;
       }

@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { academyUnits } from '../lib/course/academy.ts';
 import { ContentLoadError, createContentClient } from '../lib/course/content-client.ts';
+import { coverageLink } from '../lib/course/coverage-material.ts';
 import { catalog, examB2, lifeUnits, modules } from '../lib/course/data.ts';
 import { endingCards } from '../lib/course/ending-cards.ts';
 import { FragmentNotLoaded, LazyCatalog } from '../lib/course/lazy-catalog.ts';
@@ -239,6 +240,30 @@ test('validates and replays 5,000 seeded events byte for byte with the full cata
   await lazy.preloadForEvents(raw);
   validateWithBoth(raw.slice(0, events.length), lazy);
   assert.equal(JSON.stringify(reduceEvents(events, lazy)), JSON.stringify(reduceEvents(events, catalog)));
+});
+
+test('validates a transfer submission against the loaded chapter prompt', async () => {
+  const chapter = [...catalog.studyChapters.values()].find(item =>
+    item.objectives.some(({ id }) => coverageLink(id).transferPrompt))!;
+  const { id: objectiveId } = chapter.objectives.find(({ id }) => coverageLink(id).transferPrompt)!;
+  const bundlePath = itemPath('deep', chapter.id);
+  const replacement = 'Describe a different situation.';
+  const client = createContentClient(async path => {
+    const response = await fetchFromDisk(path);
+    if (path !== bundlePath) return response;
+    const bundle = await response.json() as Awaited<ReturnType<typeof client.loadChapter>>;
+    bundle.coverage[objectiveId].transferPrompt = replacement;
+    return Response.json(bundle);
+  });
+  const event: LearningEvent = {
+    id: 'transfer-review', at: '2025-12-01T15:00:00.000Z', type: 'study',
+    payload: { chapterId: chapter.id, objectiveId, action: 'review', answer: 'Am fost la piata.' },
+  };
+  const lazy = new LazyCatalog(client);
+  await lazy.preloadForEvents([event]);
+  const snapshot = createAccumulator(catalog).snapshot;
+  assert.equal(validateEvent(event, lazy, snapshot).payload.prompt, replacement);
+  assert.equal(validateEvent(event, catalog, snapshot).payload.prompt, coverageLink(objectiveId).transferPrompt);
 });
 
 test('preloads only the dependencies of a cold pending queue across units', async () => {
