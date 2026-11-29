@@ -1,8 +1,12 @@
 import type {Grade} from './types.ts';
 const oldLetters: Record<string,string> = {'ş':'ș', 'Ş':'Ș', 'ţ':'ț', 'Ţ':'Ț'};
 
+export function normalizeRomanianDiacritics(text: string) {
+  return text.normalize('NFC').replace(/[şŞţŢ]/gu, letter => oldLetters[letter]);
+}
+
 function typography(text: string) {
-  return text.normalize('NFC').replace(/[şŞţŢ]/gu, letter => oldLetters[letter])
+  return normalizeRomanianDiacritics(text)
     .replace(/[’‘]/gu, "'").replace(/[‐‑]/gu, '-').replace(/\s+/gu, ' ').trim();
 }
 
@@ -17,8 +21,10 @@ export function fold(text: string) {
 // Allow plain keyboard equivalents only where the learner omitted a Romanian mark.
 // Replacing one written mark with another (fâcut / făcut) changes the form.
 export function omitsRomanianMarks(entered: string, expected: string) {
-  return entered.length === expected.length && [...expected].every((letter, i) =>
-    letter === entered[i] || (/[ăâîșț]/iu.test(letter) && letter.normalize('NFD')[0] === entered[i]));
+  const enteredLetters = [...entered];
+  const expectedLetters = [...expected];
+  return enteredLetters.length === expectedLetters.length && expectedLetters.every((letter, i) =>
+    letter === enteredLetters[i] || (/[ăâîșț]/iu.test(letter) && letter.normalize('NFD')[0] === enteredLetters[i]));
 }
 
 export function grade(answer: string, item: {answers: string[]; choices?: string[]; strictSpelling?: boolean}): Grade {
