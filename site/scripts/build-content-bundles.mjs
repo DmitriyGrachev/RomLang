@@ -269,7 +269,17 @@ export function buildContentBundles(out) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const {values: {out}} = parseArgs({options: {out: {type: 'string', default: '.generated/content'}}});
-  const {contentHash, itemCount} = buildContentBundles(out);
-  console.log(`Wrote ${itemCount} content bundles to ${out}/${contentHash}`);
+  const {values} = parseArgs({options: {
+    out: {type: 'string'},
+    'grading-only': {type: 'boolean'},
+  }});
+  if (values['grading-only']) {
+    const out = values.out ?? '.generated/server';
+    mkdirSync(out, {recursive: true});
+    writeFileSync(join(out, 'grading-catalog.json'), json(gradingCatalog()));
+  } else {
+    const out = values.out ?? '.generated/content';
+    const {contentHash, itemCount} = buildContentBundles(out);
+    console.log(`Wrote ${itemCount} content bundles to ${out}/${contentHash}`);
+  }
 }

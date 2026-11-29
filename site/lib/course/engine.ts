@@ -27,7 +27,7 @@ export function omitsRomanianMarks(entered: string, expected: string) {
     letter === enteredLetters[i] || (/[ăâîșț]/iu.test(letter) && letter.normalize('NFD')[0] === enteredLetters[i]));
 }
 
-export function grade(answer: string, item: {answers: string[]; choices?: string[]; strictSpelling?: boolean}): Grade {
+export function grade(answer: string, item: {answers: string[]; choices?: readonly unknown[]; strictSpelling?: boolean}): Grade {
   function compare(value: string) {
     if (item.choices?.length) return typography(value);
     if (item.strictSpelling) return typography(value).toLocaleLowerCase('ro');

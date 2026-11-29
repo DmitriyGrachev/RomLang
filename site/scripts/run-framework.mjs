@@ -6,6 +6,14 @@ const [command, ...args] = process.argv.slice(2);
 if (!["dev", "build"].includes(command)) throw new Error("Expected dev or build.");
 const managedLinux = readExecutionProfile() === "managed-linux";
 
+const generated = spawnSync(process.execPath, [
+  "--experimental-strip-types",
+  fileURLToPath(new URL("./build-content-bundles.mjs", import.meta.url)),
+  "--grading-only",
+], { stdio: "inherit" });
+if (generated.error) throw generated.error;
+if (generated.status !== 0) process.exit(generated.status ?? 1);
+
 if (managedLinux && command === "build") {
   const result = spawnSync("bash", [
     fileURLToPath(new URL("./build-verified.sh", import.meta.url)), ...args,

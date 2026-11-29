@@ -1,20 +1,12 @@
 import {endingCards,type EndingCard,type EndingGroup} from './ending-cards.ts';
-import {grade,omitsRomanianMarks} from './engine.ts';
-import type {Grade,WordReviewState} from './types.ts';
+import type {WordReviewState} from './types.ts';
 
 export const endingGroups:readonly EndingGroup[]=['a','ea','e','i','î','articles'];
 export const isEndingGroup=(value:unknown):value is EndingGroup=>endingGroups.some(group=>group===value);
 export const endingCardMap=new Map(endingCards.map(card=>[card.id,card]));
 export const endingRoundSize=10;
 
-export function gradeEndingAnswer(answer:string,card:Pick<EndingCard,'answers'>):Grade{
- const word=answer.trim().replace(/[.!?]+$/u,'').trim();
- const result=grade(word,{answers:card.answers,strictSpelling:true});
- if(result.correct)return result;
- const lower=word.normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş','ș').replaceAll('ţ','ț');
- const near=card.answers.find(expected=>omitsRomanianMarks(lower,expected.toLocaleLowerCase('ro')));
- return near?{correct:false,spelling:true,canonical:near}:result;
-}
+export {gradeEndingAnswer} from './ending-grading.ts';
 
 function shuffle<T>(items:T[]):T[]{
  for(let i=items.length-1;i>0;i--){
