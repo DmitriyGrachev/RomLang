@@ -34,7 +34,7 @@ export function createLearningSyncV2(
   let pending: LearningEvent[] = [];
   let conflicts: LearningConflict[] = [];
   let ready = false;
-  let hydrated = false;
+  let hydration: Promise<void> | undefined;
   let locked = false;
   let cache: LearningCache | undefined;
   let warning = '';
@@ -44,6 +44,7 @@ export function createLearningSyncV2(
   let ambiguous = new Set<string>();
   let timer: ReturnType<typeof setTimeout> | undefined;
   let unwatchQueue: (() => void) | undefined;
+  let enqueued = Promise.resolve(true);
   const listeners = new Set<() => void>();
   let state: SyncState = {
     snapshot: {...empty.state, events: []}, derived: empty.derived, status: 'loading',
@@ -95,10 +96,17 @@ export function createLearningSyncV2(
       if (add.length || remove.length || addedConflicts.length) cache?.notifyQueueChanged?.();
       return true;
     }, () => {
-      warning = recoveryWarning;
+      memoryOnly();
       if (!locked) publish();
       return false;
     });
+  }
+
+  function memoryOnly() {
+    cache = undefined;
+    unwatchQueue?.();
+    unwatchQueue = undefined;
+    warning = recoveryWarning;
   }
 
   function watchQueue() {
@@ -120,21 +128,23 @@ export function createLearningSyncV2(
       pending = mergeEvents(cached.pending, pending).filter(event => !rejected.has(event.id));
       for (const event of pending) if (!known.has(event.id)) ambiguous.add(event.id);
     } catch {
-      warning = recoveryWarning;
+      memoryOnly();
     }
   }
 
   async function hydrate() {
-    hydrated = true;
     try {
       cache = getCache();
       watchQueue();
       if (!cache) warning = recoveryWarning;
       const data = await cache?.read();
-      if (data) ({base, pending, conflicts} = data);
+      if (data) {
+        base = data.base;
+        pending = mergeEvents(data.pending, pending);
+        conflicts = data.conflicts;
+      }
     } catch {
-      cache = undefined;
-      warning = recoveryWarning;
+      memoryOnly();
     }
     try {
       const old = legacy?.read();
@@ -151,6 +161,10 @@ export function createLearningSyncV2(
     }
     ambiguous = new Set(pending.map(event => event.id));
     publish();
+  }
+
+  function ensureHydrated() {
+    return hydration ??= hydrate();
   }
 
   async function load() {
@@ -227,7 +241,7 @@ export function createLearningSyncV2(
     if (task) return task;
     task = (async () => {
       try {
-        if (!hydrated) await hydrate();
+        await ensureHydrated();
         await mergeQueue();
         if (!ready || refresh) {
           ready = false;
@@ -241,6 +255,9 @@ export function createLearningSyncV2(
           }
           publish('saving', '');
           const batch = selectLearningBatch(pending, maximum);
+          sending = new Set(batch.map(event => event.id));
+          await enqueued;
+          if (locked) return;
           try {
             await save(batch);
             maximum = 100;
@@ -278,7 +295,10 @@ export function createLearningSyncV2(
     const dropped = key ? pending.filter(old => !sending.has(old.id) && !ambiguous.has(old.id)
       && coalesceLearningEvent(old) === key).map(old => old.id) : [];
     pending = [...pending.filter(old => !dropped.includes(old.id)), event];
-    void persist({add: [event], remove: dropped});
+    enqueued = enqueued.then(async () => {
+      await ensureHydrated();
+      return persist({add: [event], remove: dropped});
+    });
     publish('saving', '');
     if (key) {
       clearTimeout(timer);
@@ -306,6 +326,7 @@ export function createLearningSyncV2(
     retry: () => run(),
     refresh: () => run(true),
     send,
+    whenQueued: () => enqueued,
     async receipts(ids: string[]) {
       if (locked) throw new AccountScopeError();
       const local = pending.filter(event => ids.includes(event.id));
@@ -322,7 +343,8 @@ export function createLearningSyncV2(
     },
     async exportProgress() {
       if (locked) throw new AccountScopeError();
-      if (!hydrated) await hydrate();
+      await ensureHydrated();
+      await enqueued;
       await mergeQueue();
       publish();
       const local = pending;

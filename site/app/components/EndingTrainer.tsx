@@ -74,10 +74,13 @@ function TrainerWorkspace({learning, navigate, initialGroup, checkpointKey: key,
   function save(value: EndingCheckpoint | null) {
     checkpoint.current = value;
     if (!key) return;
-    try {
-      if (value) sessionStorage.setItem(key, JSON.stringify(value));
-      else sessionStorage.removeItem(key);
-    } catch { setNotice('Браузер не сохранил место в подходе. Проверенные ответы видны в истории аккаунта после синхронизации.'); }
+    void learning.whenQueued().then(durable => {
+      if (checkpoint.current !== value || (!durable && value)) return;
+      try {
+        if (value) sessionStorage.setItem(key, JSON.stringify(value));
+        else sessionStorage.removeItem(key);
+      } catch { setNotice('Браузер не сохранил место в подходе. Проверенные ответы видны в истории аккаунта после синхронизации.'); }
+    });
   }
 
   function clearAnswer() {

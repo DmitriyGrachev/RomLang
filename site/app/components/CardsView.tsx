@@ -162,8 +162,12 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
  const persistCheckpoint=(checkpoint:CardsCheckpoint|null)=>{
   checkpointRef.current=checkpoint;
   if(!learning.accountScope)return;
-  try{const key=cardsCheckpointKey(learning.accountScope,routeId);if(checkpoint)sessionStorage.setItem(key,JSON.stringify(checkpoint));else sessionStorage.removeItem(key);}
-  catch{setCursorNotice('Браузер не сохранил место в подходе. После ухода к теории очередь начнётся заново; записанные ответы останутся в истории.');}
+  const key=cardsCheckpointKey(learning.accountScope,routeId);
+  void learning.whenQueued().then(durable=>{
+   if(checkpointRef.current!==checkpoint||(!durable&&checkpoint))return;
+   try{if(checkpoint)sessionStorage.setItem(key,JSON.stringify(checkpoint));else sessionStorage.removeItem(key);}
+   catch{setCursorNotice('Браузер не сохранил место в подходе. После ухода к теории очередь начнётся заново; записанные ответы останутся в истории.');}
+  });
  };
  const reset=()=>{setRevealed(false);setAnswer('');setFeedback(null);setError('')};
  const configure=(patch:Partial<CardFilters>)=>{setFilters(previous=>({...previous,...patch}));setOffset(0);setManagePage(0);setNotice('');setError('')};

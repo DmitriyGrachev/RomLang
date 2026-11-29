@@ -111,14 +111,16 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     sessionMemory.remember(value);
     const key = studySessionStorageKey(learning.accountScope);
     if (!key || value.accountScope !== learning.accountScope) return;
-    try {
-      window.sessionStorage.setItem(key, JSON.stringify(value));
-      setStorageWarning(false);
-    } catch {setStorageWarning(true);}
-  }, [learning.accountScope,sessionMemory]);
+    void learning.whenQueued().then(durable => {
+      if (!durable || roundRef.current !== value) return;
+      try {
+        window.sessionStorage.setItem(key, JSON.stringify(value));
+        setStorageWarning(false);
+      } catch {setStorageWarning(true);}
+    });
+  }, [learning.accountScope,learning.whenQueued,sessionMemory]);
 
   const commit = useCallback((value: StudySessionState) => {
-    // Write in the interaction itself: navigating to the textbook may unmount this component.
     roundRef.current = value;
     setRound(value);
     persist(value);

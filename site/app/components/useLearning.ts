@@ -34,6 +34,7 @@ export function useLearning(accountScope:string|null=null){
   const v1=createLearningSync({load:()=>request('GET',accountScope),save:events=>request('POST',accountScope,events)},catalog,legacy);
   return {
    ...v1,
+   whenQueued:()=>Promise.resolve(true),
    receipts:async(ids:string[])=>v1.getState().snapshot.events.filter(event=>ids.includes(event.id)),
    exportProgress:async()=>({events:v1.getState().snapshot.events,conflicts:v1.getState().conflicts,partial:false,partialReason:''}),
   };
@@ -48,6 +49,6 @@ export function useLearning(accountScope:string|null=null){
   return()=>{window.removeEventListener('beforeunload',warn);window.removeEventListener('online',retry);document.removeEventListener('visibilitychange',refresh)};
  },[sync]);
  const exportConflicts=()=>{const data={format:'romana-conflicts',version:1,exportedAt:new Date().toISOString(),conflicts:sync.getState().conflicts};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='romana-conflicting-answers.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
- return {...state,accountScope,send:sync.send,retry:sync.retry,restore:sync.restore,receipts:sync.receipts,exportProgress:sync.exportProgress,exportConflicts};
+ return {...state,accountScope,send:sync.send,whenQueued:sync.whenQueued,retry:sync.retry,restore:sync.restore,receipts:sync.receipts,exportProgress:sync.exportProgress,exportConflicts};
 }
 export type Learning=ReturnType<typeof useLearning>;

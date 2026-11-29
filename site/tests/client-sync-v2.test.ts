@@ -7,7 +7,7 @@ import {dailyStudyActivity} from '../lib/course/daily-study.ts';
 import {catalog, courseVersion} from '../lib/course/data.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
 import {restoreEndingCheckpoint} from '../lib/course/ending-round.ts';
-import {createLearningCache} from '../lib/course/learning-cache.ts';
+import {createLearningCache, type LearningCache} from '../lib/course/learning-cache.ts';
 import {eventsByIds, exportPage, importEvents} from '../lib/course/learning-io.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
@@ -118,8 +118,8 @@ async function fixture() {
     }
   };
   const cache = (key = scope) => createLearningCache(disk, key);
-  const client = (key = scope, legacy?: Parameters<typeof createLearningSyncV2>[3]) =>
-    createLearningSyncV2(createLearningTransport(key, request), catalog, () => cache(key), legacy, now);
+  const client = (key = scope, legacy?: Parameters<typeof createLearningSyncV2>[3], local = cache(key)) =>
+    createLearningSyncV2(createLearningTransport(key, request), catalog, () => local, legacy, now);
   return {client, cache, scope, stats, store, now,
     goOffline: (value: boolean) => {offline = value},
     switchAccount: (value: string) => {user = value},
@@ -185,6 +185,54 @@ test('a surviving tab exports and retries another tab’s durable queue and conf
   assert.equal(surviving.getState().status, 'saved');
   assert.deepEqual(surviving.getState().snapshot.study.map(item => item.id), [event.id]);
   assert.deepEqual((await remote.cache().read())?.pending, []);
+});
+
+test('an answer waits for durable enqueue before dispatch or checkpoint completion', async () => {
+  const remote = await fixture();
+  const disk = remote.cache();
+  const gate = Promise.withResolvers<void>();
+  const local: LearningCache = {...disk, update: async change => {
+    await gate.promise;
+    await disk.update(change);
+  }};
+  await remote.client().initialize();
+  // Avoid blocking the initial base write in the tab taking the answer.
+  let hold = false;
+  const sync = remote.client(remote.scope, undefined, {...local, update: change =>
+    hold ? local.update(change) : disk.update(change)});
+  await sync.initialize();
+  hold = true;
+  remote.loseAck();
+  const event = sync.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  let checkpointAdvanced = false;
+  const checkpoint = sync.whenQueued().then(durable => {checkpointAdvanced = durable});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(remote.stats.posts, 0);
+  assert.equal(checkpointAdvanced, false);
+  gate.resolve();
+  await checkpoint;
+  await sync.retry();
+  assert.equal(checkpointAdvanced, true);
+  assert.equal((await disk.read())?.pending[0].id, event.id);
+});
+
+test('an IndexedDB write failure exposes memory-only mode before the answer is sent', async () => {
+  const remote = await fixture();
+  const disk = remote.cache();
+  let fail = false;
+  const sync = remote.client(remote.scope, undefined, {...disk, update: async change => {
+    if (fail) throw new Error('quota');
+    await disk.update(change);
+  }});
+  await sync.initialize();
+  fail = true;
+  remote.goOffline(true);
+  const event = sync.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  assert.equal(await sync.whenQueued(), false);
+  await sync.retry();
+  assert.match(sync.getState().recoveryWarning, /этой вкладке/);
+  assert.equal(sync.getState().hasPending, true);
+  assert.deepEqual((await sync.exportProgress()).events, [event]);
 });
 
 test('offline reload restores the envelope, exact pending IDs and migrated sessionStorage', async () => {
