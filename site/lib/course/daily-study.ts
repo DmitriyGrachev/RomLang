@@ -38,7 +38,7 @@ export function bucharestDay(value:Date|string|number):string|undefined{
 
 // These are calendar labels, not elapsed 24-hour intervals. A Bucharest day can
 // have 23 or 25 hours; shifting the label in UTC keeps both DST changes correct.
-function shiftCalendarDay(day:string,offset:number):string{
+export function shiftCalendarDay(day:string,offset:number):string{
  const date=new Date(day+'T12:00:00.000Z');
  date.setUTCDate(date.getUTCDate()+offset);
  return date.toISOString().slice(0,10);
