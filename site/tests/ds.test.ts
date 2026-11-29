@@ -17,7 +17,7 @@ const [
   { Panel },
   { ProgressSegments },
   { RomanianText },
-  { SayButton },
+  { SayButton, speechPlan },
   { TypedAnswer },
   { WordBank },
 ] = await Promise.all([
@@ -61,6 +61,16 @@ test("SayButton names its icon button and provides a fallback live region", () =
 
   const externalFallback = renderToString(createElement(SayButton, { text: "Bună", onFallback: noop }));
   assert.doesNotMatch(externalFallback, /role="status"/);
+});
+
+test("SayButton reports a missing Romanian voice even when voices loaded before mount", () => {
+  // Voices already loaded (no voiceschanged seen by this button) and none is Romanian.
+  assert.equal(speechPlan([{ lang: "en-US" }, { lang: "ru-RU" }], false), "missing-voice");
+  assert.equal(speechPlan([{ lang: "en-US" }], true), "missing-voice");
+  // Nothing loaded yet: speak with lang ro-RO and decide after voiceschanged.
+  assert.equal(speechPlan([], false), "speak-and-wait");
+  assert.equal(speechPlan([{ lang: "ro-RO" }], false), "speak");
+  assert.equal(speechPlan([{ lang: "ro_RO" }, { lang: "en-GB" }], true), "speak");
 });
 
 test("ProgressSegments announces the current step and earlier verdicts", () => {

@@ -17,6 +17,17 @@ function romanianVoice(synth: SpeechSynthesis) {
   return synth.getVoices().find(({ lang }) => /^ro(?:[-_]|$)/i.test(lang));
 }
 
+export type SpeechPlan = "speak" | "speak-and-wait" | "missing-voice";
+
+/**
+ * Decide what a click does. The voice list counts as loaded once `voiceschanged` fired or the
+ * browser already returns voices (they may have loaded before this button mounted).
+ */
+export function speechPlan(voices: readonly { lang: string }[], voicesChanged: boolean): SpeechPlan {
+  if (voices.some(({ lang }) => /^ro(?:[-_]|$)/i.test(lang))) return "speak";
+  return voicesChanged || voices.length > 0 ? "missing-voice" : "speak-and-wait";
+}
+
 export function SayButton({ text, label = "Послушать", rate = 0.9, onFallback }: SayButtonProps) {
   const [message, setMessage] = useState("");
   const voicesChanged = useRef(false);
@@ -48,8 +59,9 @@ export function SayButton({ text, label = "Послушать", rate = 0.9, onFa
     try {
       const synth = window.speechSynthesis;
       const voice = romanianVoice(synth);
-      awaitingVoices.current = !voice && !voicesChanged.current;
-      if (!voice && voicesChanged.current) {
+      const plan = speechPlan(synth.getVoices(), voicesChanged.current);
+      awaitingVoices.current = plan === "speak-and-wait";
+      if (plan === "missing-voice") {
         fallback(missingVoice);
         return;
       }
