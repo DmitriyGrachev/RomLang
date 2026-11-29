@@ -77,6 +77,7 @@ async function fixture() {
   let user = 'learner';
   let afterExportPage: (() => Promise<void>) | undefined;
   let postError: Response | undefined;
+  let failingImport = -1;
   let serverCatalog = catalog;
   const request: typeof fetch = async (url, init) => {
     if (offline) throw new Error('offline');
@@ -90,6 +91,7 @@ async function fixture() {
         assertLearningAccountScope(body.expectedAccountScope, accountScope);
         if (path.pathname.endsWith('/import')) {
           stats.imports.push(body.events);
+          if (stats.imports.length === failingImport) return Response.json({code: 'busy'}, {status: 409});
           return Response.json(await importEvents(store, user, serverCatalog, body.events, timestamp));
         }
         assert.equal(path.search, '?v=2');
@@ -143,6 +145,7 @@ async function fixture() {
     failPost: (status: number, code?: string) => {
       postError = Response.json({code, error: 'try again'}, {status});
     },
+    failImport: (number: number) => {failingImport = number},
     onExportPage: (callback: () => Promise<void>) => {afterExportPage = callback},
     setServerCatalog: (value: typeof catalog) => {serverCatalog = value},
   };
@@ -277,7 +280,7 @@ test('an answer over 20,000 events leaves the cached base untouched and reuses t
     }),
     receipts: async () => [],
     exportPage: async () => ({events: [], next: null}),
-    importBatch: async () => ({}),
+    importBatch: async () => ({accepted: 0}),
   };
   const client = () => createLearningSyncV2(transport, catalog, () => createLearningCache(disk, scope),
     undefined, () => new Date(epoch + 1000).toISOString());
@@ -646,6 +649,23 @@ test('export restarts if a concurrent import inserts behind the cursor and bound
   assert.equal(remote.stats.loads - loads, 6);
   assert.equal(partial.partial, true);
   assert.match(partial.partialReason, /изменился/);
+});
+
+test('a failed later import reports newly committed events and the same file retries without duplicates', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  const at = remote.now();
+  const events: LearningEvent[] = Array.from({length: 5001}, (_, i) => ({
+    id: 'import-' + i, type: 'preference', at, payload: {minutes: 60},
+  }));
+  events[1] = events[0];
+  remote.failImport(2);
+  await assert.rejects(sync.restore(events), /4999\. Повторный импорт того же файла безопасен/);
+  assert.equal(await remote.store.count('learner'), 4999);
+  await sync.restore(events);
+  assert.equal(await remote.store.count('learner'), 5000);
+  assert.equal(sync.getState().status, 'saved');
 });
 
 test('a cached account ETag handles a bodyless 304 on reload', async () => {

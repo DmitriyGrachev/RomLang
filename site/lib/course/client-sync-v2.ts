@@ -12,7 +12,7 @@ export type LearningTransportV2 = {
   save: (events: LearningEvent[], baseRevision: number) => Promise<Ack>;
   receipts: (ids: string[]) => Promise<LearningEvent[]>;
   exportPage: (after: OrderKey | null) => Promise<{events: LearningEvent[]; next: OrderKey | null}>;
-  importBatch: (events: LearningEvent[]) => Promise<unknown>;
+  importBatch: (events: LearningEvent[]) => Promise<{accepted: number}>;
 };
 
 type RequestError = Error & {status?: number; code?: string};
@@ -472,20 +472,26 @@ export function createLearningSyncV2(
       if (importing || state.status !== 'saved') throw new Error(state.error || 'Восстановление уже идёт.');
       importing = true;
       publish('saving', '');
+      let committed = 0;
+      const importError = (cause: unknown) => new Error(
+        `Сервер подтвердил новые записи в количестве ${committed}. Повторный импорт того же файла безопасен. Сервер пропустит уже сохранённые записи. ${errorText(cause)}`,
+        {cause},
+      );
       try {
         for (let i = 0; i < events.length;) {
           const batch = selectLearningBatch(events.slice(i, i + 5000), 5000);
-          await transport.importBatch(batch);
+          const {accepted} = await transport.importBatch(batch);
+          committed += accepted;
           i += batch.length;
         }
       } catch (error) {
         handleError(error);
-        throw error;
+        throw importError(error);
       } finally {
         importing = false;
         if (!locked) await run(true);
       }
-      if (state.status !== 'saved') throw new Error(state.error);
+      if (state.status !== 'saved') throw importError(new Error(state.error));
     },
   };
 }

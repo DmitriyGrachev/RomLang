@@ -58,6 +58,12 @@ export function createLearningTransport(accountScope: string, request = fetch): 
       if (after) query.set('after', [after.at, after.createdAt, after.id].join('|'));
       return json(await get('/export?' + query));
     },
-    importBatch: events => post('/import', {events}),
+    async importBatch(events) {
+      const result = await post<{accepted: number}>('/import', {events});
+      if (!Number.isInteger(result?.accepted) || result.accepted < 0 || result.accepted > events.length) {
+        throw new Error('Сервер вернул некорректный результат импорта.');
+      }
+      return result;
+    },
   };
 }
