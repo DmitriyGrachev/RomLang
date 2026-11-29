@@ -32,6 +32,7 @@ export default function CourseOverview({learning,navigate,levelId}:{learning:Lea
  const searching=Boolean(query.trim());
  const selectLevel=(value:StudyLevel|'all')=>{setLevel(value);setExplicitLevel(true)};
 
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- Apply the route level after navigation commits and keep subsequent local selections.
  useEffect(()=>{if(validLevel(levelId)){setLevel(levelId);setExplicitLevel(false)}},[levelId]);
 
  const chapters=useMemo(()=>searchTextbook(searchIndex,query,searchLevel),[query,searchLevel]);

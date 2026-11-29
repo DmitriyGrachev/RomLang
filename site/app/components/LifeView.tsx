@@ -17,6 +17,7 @@ export function Transfer({task}:{task:Production}){const [copied,setCopied]=useS
 export function ObjectiveBank({bankId,title,items,learning,navigate,onClose,transfer}:{bankId:string;title:string;items:ExerciseItem[];learning:Learning;navigate:Navigate;onClose:()=>void;transfer?:Production}){
  const s=learning.snapshot;const ids=items.map(x=>x.id);const storageKey='romana-bank-v1:'+bankId;
  const [round,setRound]=useState<BankRound|null>(null);const [ready,setReady]=useState(false);const [run,setRun]=useState(0);
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore the browser session after hydration and freeze membership for this bank.
  useEffect(()=>{setRound(restoreBankRound(readStored(storageKey),bankId,ids,s)??null);setReady(true)},[bankId]); // One frozen round per mounted bank; history never changes its membership.
  const update=(next:BankRound)=>{setRound(next);saveStored(storageKey,JSON.stringify(next));window.scrollTo({top:0,behavior:'instant'})};
  const start=(resume:boolean)=>{if(!resume)for(const id of ids)learning.send('draft',{key:id,text:''});setRun(n=>n+1);update(startBankRound(bankId,ids,s,resume))};
@@ -31,6 +32,7 @@ export function ObjectiveBank({bankId,title,items,learning,navigate,onClose,tran
 
 export default function LifeView({id,active,learning,navigate}:{id?:string;active:boolean;learning:Learning;navigate:Navigate}){
  const [level,setLevel]=useState('A1');const [selected,setSelected]=useState<string|undefined>();const [practice,setPractice]=useState(false);
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset practice after route changes while keeping local selections between navigations.
  useEffect(()=>{if(active&&id!==selected){setSelected(id);setPractice(false);if(id&&lifeUnitMap.has(id))setLevel(lifeUnitMap.get(id)!.level)}},[id,active]);
  const unit=selected?lifeUnitMap.get(selected):undefined;
  if(selected&&!unit)return <section className="empty-state"><h1>Ситуация не найдена</h1><button className="button green" onClick={()=>navigate('life')}>Выбрать ситуацию</button></section>;

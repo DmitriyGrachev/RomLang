@@ -4,13 +4,14 @@ import {useState} from 'react';
 import {ArrowRight,Compass,RotateCcw} from 'lucide-react';
 import {deepChapters,deepChapterMap,studyLevels} from '../../lib/course/deep';
 import {studyContinuation} from '../../lib/course/daily-study';
-import {gradeDeepAnswer,nextStudyReview,studyReviewMode} from '../../lib/course/deep-engine';
+import {nextStudyReview,studyReviewMode} from '../../lib/course/deep-engine';
 import type {DeepChapter,DeepExercise,StudyLevel} from '../../lib/course/deep-types';
 import type {Learning} from './useLearning';
 import type {Navigate} from './CourseApp';
 type Question={chapter:DeepChapter;exercise:DeepExercise};
 export function StudyTraining({learning,navigate}:{learning:Learning;navigate:Navigate}){
  const chapter=studyContinuation(deepChapters,learning.snapshot.study)?.chapter??deepChapters[0];
+ // eslint-disable-next-line react-hooks/purity -- Check due reviews against the current time on each render.
  const reviews=deepChapters.map(c=>({chapter:c,due:nextStudyReview(c.id,learning.snapshot.study,c)})).filter(x=>x.due).sort((a,b)=>a.due!.localeCompare(b.due!));const due=reviews.filter(x=>Date.parse(x.due!)<=Date.now());
  return <section className="deep-page"><p className="study-context">Разные способы применить язык</p><h1>Практика с понятной целью</h1><p className="deep-lead">Продолжи последнюю тему или выбери навык. Проверяй не только знакомые формы, но и способность ответить в новом контексте.</p><div className="deep-training-grid">{[
  ['session','Короткое занятие','Десять заданий, объяснение и один круг работы над ошибками',chapter.id+'~10'],
