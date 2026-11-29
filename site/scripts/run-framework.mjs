@@ -11,6 +11,9 @@ const managedLinux = readExecutionProfile() === "managed-linux";
 const { buildContentBundles } = await import("./build-content-bundles.mjs");
 const publicContent = new URL("../public/content/", import.meta.url);
 const { bundlePaths } = buildContentBundles(fileURLToPath(publicContent));
+for (const name of ["today.json", "route.json"]) {
+  rmSync(new URL(name, publicContent), { force: true });
+}
 const activeDigests = new Set(Object.values(bundlePaths).map(path => path.split('/')[0]));
 const contentRoot = realpathSync(publicContent);
 for (const entry of readdirSync(publicContent, { withFileTypes: true })) {

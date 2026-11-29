@@ -238,6 +238,9 @@ export function buildContentBundles(out) {
     academy: academyUnits.map(unit => ({...identify(unit), goals: unit.goals})),
   });
 
+  const itemCount = items.size;
+  items.set('today.json', json(todayProjection()));
+  items.set('route.json', json(routeProjection()));
   const bundlePaths = Object.fromEntries([...items].map(([path, contents]) => [
     path, immutablePath(path, contents),
   ]));
@@ -280,8 +283,6 @@ export function buildContentBundles(out) {
   };
   const root = new Map([
     ['index.json', json(index)],
-    ['today.json', json(todayProjection())],
-    ['route.json', json(routeProjection())],
     ['grading-catalog.json', json(gradingCatalog())],
   ]);
   const bundles = new Map([...items].map(([path, contents]) => [bundlePaths[path], contents]));
@@ -297,7 +298,7 @@ export function buildContentBundles(out) {
     if (path !== 'index.json') write(join(out, path), contents);
   }
   write(join(out, 'index.json'), root.get('index.json'));
-  return {contentHash, itemCount: items.size, bundlePaths};
+  return {contentHash, itemCount, bundlePaths};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

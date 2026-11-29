@@ -1,6 +1,7 @@
 import type { AcademyUnit } from './academy-types.ts';
-import type { academySources, academyWritingTasks } from './academy.ts';
+import type { academyCounts, academySources, academyWritingTasks } from './academy.ts';
 import type { CoverageLink } from './coverage-material.ts';
+import type { curriculumCounts } from './curriculum.ts';
 import type { DeepChapter, StudyLevel } from './deep-types.ts';
 import type { EndingCard, EndingGroup } from './ending-cards.ts';
 import type { ExamPaper, ExamProfile } from './exam-types.ts';
@@ -57,6 +58,22 @@ type Bundle = {
 };
 type Owner<G extends keyof Bundle> = [group: G, id: string];
 type IdMap<T> = Record<string, T>;
+
+type TodayProjection = {
+  chapterVersion: string;
+  chapters: (Pick<DeepChapter, 'id' | 'summary'> & {
+    objectives: Pick<DeepChapter['objectives'][number], 'id' | 'label'>[];
+    exercises: Pick<DeepChapter['exercises'][number], 'id' | 'objectiveId' | 'familyId' | 'mode' | 'practiceRevision'>[];
+    lifeId?: string;
+    academyId?: string;
+  })[];
+  wordIds: string[];
+};
+type RouteProjection = {
+  counts: Record<Level | 'all', ReturnType<typeof curriculumCounts>>;
+  academyCounts: typeof academyCounts;
+  modules: { id: string; lessonIds: string[]; checkpointId: string; mission?: Pick<Mission, 'id' | 'title'> }[];
+};
 
 export type ContentIndex = {
   contentHash: string;
@@ -123,15 +140,18 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 
   const loadIndex = () => read<ContentIndex>('/content/index.json', { cache: 'no-cache' });
 
+  async function loadIndexed<T>(key: string): Promise<T> {
+    const { bundlePaths } = await loadIndex();
+    const path = bundlePaths[key];
+    if (!path) throw new ContentLoadError('missing', key);
+    return read<T>(`/content/${encodeURI(path)}`);
+  }
+
   async function load<K extends keyof Bundle>(group: K, id: string): Promise<Bundle[K]> {
     if (!/^[\p{L}\d._-]+$/u.test(id) || id === '.' || id === '..') {
       throw new ContentLoadError('missing', `${group}/${id}`);
     }
-    const { bundlePaths } = await loadIndex();
-    const key = `${group}/${id}.json`;
-    const path = bundlePaths[key];
-    if (!path) throw new ContentLoadError('missing', key);
-    return read<Bundle[K]>(`/content/${encodeURI(path)}`);
+    return loadIndexed<Bundle[K]>(`${group}/${id}.json`);
   }
 
   function loadExam(id: 'legacy-b2'): Promise<LegacyExamBundle>;
@@ -142,6 +162,8 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 
   return {
     loadIndex,
+    loadToday: () => loadIndexed<TodayProjection>('today.json'),
+    loadRoute: () => loadIndexed<RouteProjection>('route.json'),
     loadChapter: (id: string) => load('deep', id),
     loadLesson: (id: string) => load('lesson', id),
     loadAcademy: (id: string) => load('academy', id),
@@ -154,6 +176,6 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
 }
 
 export const {
-  loadIndex, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
+  loadIndex, loadToday, loadRoute, loadChapter, loadLesson, loadAcademy, loadLife, loadExam,
   loadDictionary, loadEndings, loadSearch,
 } = createContentClient();

@@ -52,6 +52,20 @@ test('caches the index and deduplicates concurrent and repeated chapter loads', 
   assert.deepEqual(requests, [indexPath, itemPath('deep', id)]);
 });
 
+test('loads Today and Route from the immutable paths in the index', async () => {
+  const { client, requests } = fixture();
+  const index = await client.loadIndex();
+  const [today, route] = await Promise.all([client.loadToday(), client.loadRoute()]);
+  assert.equal(today.chapters[0].id, index.deep[0].id);
+  assert.equal(route.modules[0].id, index.modules[0].id);
+  for (const key of ['today.json', 'route.json']) {
+    assert.match(index.bundlePaths[key], /^[a-f0-9]{64}\//);
+  }
+  assert.deepEqual(requests, [indexPath,
+    `/content/${index.bundlePaths['today.json']}`, `/content/${index.bundlePaths['route.json']}`,
+  ]);
+});
+
 test('reports an unknown ID as missing', async () => {
   const { client } = fixture();
   await assert.rejects(client.loadLesson('absent'), (error: unknown) =>
