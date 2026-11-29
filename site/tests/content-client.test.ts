@@ -15,6 +15,7 @@ import { createAccumulator, reduceEvents, validateEvent } from '../lib/course/re
 import type { LearningEvent } from '../lib/course/types.ts';
 import { generate } from '../scripts/bench-event-log.mjs';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
+import { supplementalEvents } from './fixtures/learning-events.ts';
 
 const directory = mkdtempSync(join(tmpdir(), 'romlang-content-client-'));
 after(() => rmSync(directory, { recursive: true, force: true }));
@@ -370,6 +371,111 @@ test('validates 5,000 seeded pending events byte for byte with the full catalog'
   const { lazy } = fixture();
   await lazy.preloadForEvents(raw);
   validateWithBoth(raw.slice(0, events.length), lazy);
+});
+
+test('pending validation preserves full-catalog bytes or reports a damaged fragment', async t => {
+  const types = new Set<LearningEvent['type']>();
+  const counts = { identical: 0, missing: 0, integrity: 0, recovered: 0 };
+  const trusted = createContentClient(fetchFromDisk);
+  const index = await trusted.loadIndex();
+
+  for (const seed of [1, 17, 293]) {
+    const rawEvents: LearningEvent[] = [];
+    const { events, rejections } = generate(120, seed, (raw: LearningEvent) => rawEvents.push(raw));
+    assert.deepEqual(rejections, {});
+    rawEvents.length = events.length;
+    if (seed === 1) {
+      supplementalEvents((type, payload) => {
+        const id = 'property.' + rawEvents.length;
+        rawEvents.push({ id, type, at: '2025-12-01T15:00:00.000Z', payload });
+        return id;
+      });
+    }
+
+    // Use the actual preload calls to associate each event with its grading fragment.
+    const representatives = new Map<string, LearningEvent>();
+    const paths: (string | undefined)[] = [];
+    for (const raw of rawEvents) {
+      let path: string | undefined;
+      const probe = new LazyCatalog({
+        ...trusted,
+        loadFragment: (release, group, id, reload) => {
+          path = itemPath(group, id);
+          return trusted.loadFragment(release, group, id, reload);
+        },
+      });
+      await probe.preloadForEvents([raw]);
+      if (path) representatives.set(path, raw);
+      paths.push(path);
+    }
+    const referencedPaths = [...representatives.keys()];
+    const full = createAccumulator(catalog);
+    let roll = seed;
+    for (const [i, raw] of rawEvents.entries()) {
+      types.add(raw.type);
+      roll = (Math.imul(roll, 1664525) + 1013904223) >>> 0;
+      const dependency = paths[i];
+      const damagedPath = (roll % 4 !== 0 && dependency) || referencedPaths[roll % referencedPaths.length];
+      const fault = (roll & 8) === 0 ? 'missing' : 'integrity';
+      const repair = (roll & 16) === 0;
+      const label = 'seed=' + seed + ', event=' + raw.type + '/' + raw.id;
+      let faults = 0;
+      const damagedClient = createContentClient(async (path, init) => {
+        assert.equal(path, damagedPath, label);
+        if (repair && init?.cache === 'no-store') return fetchFromDisk(path);
+        faults++;
+        if (fault === 'missing') return new Response(null, { status: 404 });
+        const bundle = await (await fetchFromDisk(path)).json();
+        const body = JSON.stringify(bundle, (key, value) => {
+          if (key === 'answers' && Array.isArray(value) && value.every(item => typeof item === 'string')) {
+            return ['stale answer key'];
+          }
+          if (key === 'title' || key === 'transferPrompt' || key === 'tag') return 'Stale text';
+          return value;
+        });
+        return new Response(body + '\n');
+      });
+      const lazy = new LazyCatalog({
+        ...trusted,
+        loadIndex: () => Promise.resolve(index),
+        revalidateIndex: () => Promise.resolve(index),
+        loadFragment: (release, group, id, reload) =>
+          (itemPath(group, id) === damagedPath ? damagedClient : trusted).loadFragment(release, group, id, reload),
+      });
+      await lazy.preloadForEvents(
+        [...representatives].filter(([path]) => path !== damagedPath).map(([, event]) => event),
+      );
+
+      const state = full.snapshot;
+      const expected = validateEvent(raw, catalog, state);
+      const before = JSON.stringify(state);
+      if (damagedPath === dependency && !repair) {
+        await assert.rejects(lazy.validatePending(raw, state), error => {
+          assert(error instanceof ContentVersionBehind, label);
+          assert(error.cause instanceof ContentLoadError, label);
+          assert.equal(error.cause.kind, fault, label);
+          return true;
+        });
+        counts[fault]++;
+        assert.equal(faults, 2, label);
+      } else {
+        const actual = await lazy.validatePending(raw, state);
+        assert.equal(JSON.stringify(actual), JSON.stringify(expected), label);
+        counts.identical++;
+        if (damagedPath === dependency) counts.recovered++;
+        assert.equal(faults, damagedPath === dependency ? 1 : 0, label);
+      }
+      assert.equal(JSON.stringify(state), before, label);
+      full.append(expected);
+    }
+  }
+  assert.equal(types.size, 20);
+  assert(counts.missing > 0 && counts.integrity > 0 && counts.recovered > 0);
+  t.diagnostic(
+    (counts.identical + counts.missing + counts.integrity) + ' cases across ' + types.size + ' types. ' +
+    counts.identical + ' byte-identical (' + counts.recovered + ' recovered), ' +
+    counts.missing + ' missing and ' + counts.integrity + ' altered fragments rejected.',
+  );
 });
 
 test('validates a transfer submission against the loaded chapter prompt', async () => {
