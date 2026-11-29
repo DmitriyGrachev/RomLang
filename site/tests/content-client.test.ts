@@ -121,6 +121,27 @@ test('reports network failures and retries the failed load', async () => {
   assert.equal((await client.loadIndex()).contentHash, contentHash);
 });
 
+test('signals a new content version on the first successful index load after a failed refresh', async () => {
+  const id = 'G.A0.01';
+  let indexRequests = 0;
+  const client = createContentClient(async path => {
+    if (path === indexPath) {
+      indexRequests++;
+      if (indexRequests === 1) return Response.json({ contentHash: 'old', bundlePaths: {} });
+      if (indexRequests === 2) return new Response(null, { status: 503 });
+    }
+    return fetchFromDisk(path);
+  });
+  const updates: string[] = [];
+  client.onContentUpdated(index => updates.push(index.contentHash));
+  await assert.rejects(client.loadChapter(id), { kind: 'network' });
+  assert.deepEqual(updates, []);
+  assert.equal((await client.loadChapter(id)).chapter.id, id);
+  await client.loadIndex();
+  assert.deepEqual(updates, [contentHash]);
+  assert.equal(indexRequests, 3);
+});
+
 function validateWithBoth(rawEvents: LearningEvent[], lazy: LazyCatalog) {
   const full = createAccumulator(catalog);
   const partial = createAccumulator(lazy);

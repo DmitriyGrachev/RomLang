@@ -123,6 +123,8 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
   const cache = new Map<string, Promise<unknown>>();
   const updates = new EventTarget();
   const indexPath = '/content/index.json';
+  let lastContentHash: string | undefined;
+  let refreshingIndex: Promise<ContentIndex> | undefined;
 
   function onContentUpdated(listener: (index: ContentIndex) => void): () => void {
     const handler = (event: Event) => listener((event as CustomEvent<ContentIndex>).detail);
@@ -130,7 +132,7 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     return () => updates.removeEventListener('contentupdated', handler);
   }
 
-  function read<T>(path: string, init?: RequestInit): Promise<T> {
+  function read<T>(path: string, init?: RequestInit, onLoad?: (value: T) => void): Promise<T> {
     const cached = cache.get(path);
     if (cached) return cached as Promise<T>;
 
@@ -138,7 +140,9 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
       const response = await fetchContent(path, init);
       if (response.status === 404) throw new ContentLoadError('missing', path);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return await response.json() as T;
+      const value = await response.json() as T;
+      onLoad?.(value);
+      return value;
     })().catch(error => {
       cache.delete(path);
       if (error instanceof ContentLoadError) throw error;
@@ -148,19 +152,31 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     return pending;
   }
 
-  const loadIndex = () => read<ContentIndex>(indexPath, { cache: 'no-cache' });
+  function readIndex(cacheMode: RequestCache) {
+    return read<ContentIndex>(indexPath, { cache: cacheMode }, index => {
+      const previousHash = lastContentHash;
+      lastContentHash = index.contentHash;
+      if (previousHash !== undefined && previousHash !== index.contentHash) {
+        updates.dispatchEvent(new CustomEvent('contentupdated', { detail: index }));
+      }
+    });
+  }
+
+  const loadIndex = () => readIndex('no-cache');
 
   async function revalidateIndex(previousHash: string): Promise<ContentIndex> {
+    if (refreshingIndex) return refreshingIndex;
     const pending = loadIndex();
     const current = await pending;
     if (current.contentHash !== previousHash) return current;
     if (cache.get(indexPath) !== pending) return loadIndex();
     cache.delete(indexPath);
-    const refreshed = await read<ContentIndex>(indexPath, { cache: 'no-store' });
-    if (refreshed.contentHash !== previousHash) {
-      updates.dispatchEvent(new CustomEvent('contentupdated', { detail: refreshed }));
+    refreshingIndex = readIndex('no-store');
+    try {
+      return await refreshingIndex;
+    } finally {
+      refreshingIndex = undefined;
     }
-    return refreshed;
   }
 
   async function loadIndexed<T>(key: string): Promise<T> {
