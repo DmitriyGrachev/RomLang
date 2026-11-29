@@ -19,30 +19,78 @@ function indexItems<T extends { id: string }>(map: Map<string, T>, items: Iterab
   for (const item of items) map.set(item.id, item);
 }
 
+export class FragmentNotLoaded extends Error {
+  readonly id: string;
+
+  constructor(id: string) {
+    super(`Content fragment not loaded: ${id}. Await preloadForEvents before replay or validation.`);
+    this.name = 'FragmentNotLoaded';
+    this.id = id;
+  }
+}
+
+class FragmentMap<T> extends Map<string, T> {
+  private readonly requiresLoad: (id: string) => boolean;
+
+  constructor(requiresLoad: (id: string) => boolean) {
+    super();
+    this.requiresLoad = requiresLoad;
+  }
+
+  override has(id: string): boolean {
+    if (super.has(id)) return true;
+    if (this.requiresLoad(id)) throw new FragmentNotLoaded(id);
+    return false;
+  }
+
+  override get(id: string): T | undefined {
+    return this.has(id) ? super.get(id) : undefined;
+  }
+}
+
 export class LazyCatalog implements Catalog {
-  readonly studyChapters = new Map<string, DeepChapter>();
-  readonly exercises = new Map<string, ExerciseItem>();
+  readonly studyChapters = new FragmentMap<DeepChapter>(id => !this.index || this.chapterIds.has(id));
+  readonly exercises = this.ownedMap<ExerciseItem>('exercises');
   readonly lessonIds = new Set<string>();
   readonly wordIds = new Set<string>();
-  readonly missions = new Map<string, Mission>();
+  readonly missions = this.ownedMap<Mission>('missions');
   readonly lessonExercises = new Map<string, string[]>();
   readonly productionCriteria = new Map<string, number>();
-  readonly wordRecall = new Map<string, WordRecallItem>();
-  readonly writingTasks = new Map<string, WritingCriteriaSchema>();
+  readonly wordRecall = this.ownedMap<WordRecallItem>('words');
+  readonly writingTasks = this.ownedMap<WritingCriteriaSchema>('writing');
   readonly checkpointIds = new Set<string>();
-  readonly endingCards = new Map<string, EndingCard>();
-  readonly examPapers = new Map<string, ExamPaper>();
+  readonly endingCards = this.ownedMap<EndingCard>('endings');
+  readonly examPapers = new FragmentMap<ExamPaper>(id => {
+    const paperId = id.split('@')[0];
+    return !this.index || (this.examIds.has(paperId) && !this.loaded.has(`exam/${paperId}`));
+  });
   readonly examProfiles = new Map<string, ExamProfile>();
   examProfile?: ExamProfile;
 
   private readonly client: ContentClient;
   private readonly hydrated = new Map<string, Promise<void>>();
+  private readonly loaded = new Set<string>();
   private index?: ContentIndex;
   private readonly chapterIds = new Set<string>();
   private readonly examIds = new Set<string>();
 
   constructor(client: ContentClient = contentClient) {
     this.client = client;
+  }
+
+  private ownedMap<T>(group: keyof ContentIndex['fragmentOwners']) {
+    return new FragmentMap<T>(id => !this.index || Object.hasOwn(this.index.fragmentOwners[group], id));
+  }
+
+  // Call before appending to an existing accumulator so a failed check leaves it untouched.
+  assertPreloaded(events: readonly LearningEvent[]): void {
+    for (const event of events) {
+      if (!this.index) throw new FragmentNotLoaded('index');
+      const fragment = this.fragmentForEvent(event, this.index.fragmentOwners);
+      if (fragment && !this.loaded.has(fragment.join('/'))) {
+        throw new FragmentNotLoaded(fragment.join('/'));
+      }
+    }
   }
 
   // Await before synchronous validation or replay. Fetch failures propagate so a
@@ -59,13 +107,23 @@ export class LazyCatalog implements Catalog {
     await Promise.all([...required].map(([key, fragment]) => {
       const existing = this.hydrated.get(key);
       if (existing) return existing;
-      const pending = this.hydrate(fragment).catch(error => {
+      const pending = this.hydrate(fragment).then(() => {
+        this.loaded.add(key);
+      }).catch(error => {
         this.hydrated.delete(key);
         throw error;
       });
       this.hydrated.set(key, pending);
       return pending;
     }));
+  }
+
+  private async readFragment<T>(pending: Promise<T>): Promise<T> {
+    const value = await pending;
+    if ((await this.client.loadIndex()).contentHash !== this.index?.contentHash) {
+      throw new Error('Content updated. Create a new LazyCatalog before replay or validation.');
+    }
+    return value;
   }
 
   private installIndex(index: ContentIndex) {
@@ -123,12 +181,12 @@ export class LazyCatalog implements Catalog {
   private async hydrate([group, id]: Fragment) {
     switch (group) {
       case 'deep': {
-        const { chapter } = await this.client.loadChapter(id);
+        const { chapter } = await this.readFragment(this.client.loadChapter(id));
         this.studyChapters.set(chapter.id, chapter);
         break;
       }
       case 'lesson': {
-        const bundle = await this.client.loadLesson(id);
+        const bundle = await this.readFragment(this.client.loadLesson(id));
         indexItems(this.exercises, bundle.lesson.exercises);
         if (bundle.checkpoint) {
           indexItems(this.missions, bundle.missions.map(({ mission }) => mission));
@@ -138,7 +196,7 @@ export class LazyCatalog implements Catalog {
         break;
       }
       case 'academy': {
-        const { unit, workshops } = await this.client.loadAcademy(id);
+        const { unit, workshops } = await this.readFragment(this.client.loadAcademy(id));
         indexItems(this.exercises, unit.exercises);
         indexItems(this.exercises, unit.checkpoint);
         for (const reading of unit.readings) indexItems(this.exercises, reading.questions);
@@ -148,16 +206,16 @@ export class LazyCatalog implements Catalog {
         break;
       }
       case 'life':
-        indexItems(this.exercises, (await this.client.loadLife(id)).exercises);
+        indexItems(this.exercises, (await this.readFragment(this.client.loadLife(id))).exercises);
         break;
       case 'dict':
-        for (const item of (await this.client.loadDictionary(id)).recall) this.wordRecall.set(item.wordId, item);
+        for (const item of (await this.readFragment(this.client.loadDictionary(id))).recall) this.wordRecall.set(item.wordId, item);
         break;
       case 'endings':
-        indexItems(this.endingCards, await this.client.loadEndings(id));
+        indexItems(this.endingCards, await this.readFragment(this.client.loadEndings(id)));
         break;
       case 'exam': {
-        const bundle = await this.client.loadExam(id);
+        const bundle = await this.readFragment(this.client.loadExam(id));
         if (bundle.legacy) {
           indexItems(this.exercises, bundle.legacy.grammar);
           for (const reading of bundle.legacy.reading) indexItems(this.exercises, reading.questions);

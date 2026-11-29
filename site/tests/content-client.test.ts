@@ -8,7 +8,7 @@ import { academyUnits } from '../lib/course/academy.ts';
 import { ContentLoadError, createContentClient } from '../lib/course/content-client.ts';
 import { catalog, examB2, lifeUnits, modules } from '../lib/course/data.ts';
 import { endingCards } from '../lib/course/ending-cards.ts';
-import { LazyCatalog } from '../lib/course/lazy-catalog.ts';
+import { FragmentNotLoaded, LazyCatalog } from '../lib/course/lazy-catalog.ts';
 import { createAccumulator, reduceEvents, validateEvent } from '../lib/course/records.ts';
 import type { LearningEvent } from '../lib/course/types.ts';
 import { generate } from '../scripts/bench-event-log.mjs';
@@ -108,6 +108,28 @@ function validateWithBoth(rawEvents: LearningEvent[], lazy: LazyCatalog) {
   assert.equal(JSON.stringify(partial.snapshot), JSON.stringify(full.snapshot));
   return full.snapshot.events;
 }
+
+test('rejects partial replay before an unloaded indexed exercise can lose XP', async () => {
+  const { lazy } = fixture();
+  const exercise = catalog.exercises.get('A1.01.e1')!;
+  const attempt: LearningEvent = {
+    id: 'historical-attempt', at: '2025-12-01T15:00:00.000Z', type: 'attempt',
+    payload: { exerciseId: exercise.id, answer: exercise.answers[0] },
+  };
+  assert.throws(() => reduceEvents([attempt], lazy), FragmentNotLoaded);
+  await lazy.preloadForEvents([]);
+  assert.equal(lazy.exercises.get('unknown-id'), undefined);
+  assert.throws(() => lazy.exercises.has(exercise.id), FragmentNotLoaded);
+  assert.throws(() => reduceEvents([attempt], lazy), FragmentNotLoaded);
+  const accumulator = createAccumulator(lazy);
+  assert.throws(() => lazy.assertPreloaded([attempt]), FragmentNotLoaded);
+  assert.deepEqual(accumulator.snapshot.events, []);
+  await lazy.preloadForEvents([attempt]);
+  lazy.assertPreloaded([attempt]);
+  accumulator.append(attempt);
+  assert.equal(accumulator.snapshot.xp, 5);
+  assert.deepEqual(accumulator.snapshot, reduceEvents([attempt], catalog));
+});
 
 test('validates and replays 5,000 seeded events byte for byte with the full catalog', async () => {
   const raw: LearningEvent[] = [];
