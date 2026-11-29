@@ -8,7 +8,7 @@ import {catalog,courseVersion} from '../../../lib/course/data';
 import {reduceEvents,validateEvent,createAccumulator} from '../../../lib/course/records';
 import type {LearningEvent} from '../../../lib/course/types';
 import {readBoundedBody,BodyLimitError} from '../../../lib/course/request-body';
-import {learningAccountScope,assertLearningAccountScope,AccountScopeError} from '../../../lib/course/account-scope';
+import {learningAccountScope,assertLearningPostAccountScope,learningStateETag,AccountScopeError} from '../../../lib/course/account-scope';
 import {getStateV2,postEventsV2} from '../../../lib/course/learning-sync-v2';
 export const dynamic='force-dynamic';
 const noCache={'Cache-Control':'private, no-store'};
@@ -20,7 +20,7 @@ export async function GET(request: Request) {
     const accountScope = await learningAccountScope(user.userId);
     if (new URL(request.url).searchParams.get('v') === '2') {
       const {revision, envelope} = await getStateV2(createD1LearningStore(), user.userId, catalog);
-      const etag = `"r${revision}-${courseVersion}"`;
+      const etag = learningStateETag(revision, courseVersion, accountScope);
       const headers = {...noCache, ETag: etag};
       const tags = request.headers.get('if-none-match')?.split(',').map(tag => tag.trim());
       if (tags?.some(tag => tag === '*' || tag === etag || tag === `W/${etag}`)) {
@@ -40,9 +40,10 @@ export async function POST(request:Request){
  const raw=new TextDecoder().decode(await readBoundedBody(request,6_000_000));
  const body=JSON.parse(raw);if(!Array.isArray(body.events)||body.events.length<1||body.events.length>100)throw new Error('Ожидается список событий');
  const accountScope=await learningAccountScope(user.userId);
+ const isV2 = new URL(request.url).searchParams.get('v') === '2';
  // Legacy clients may keep their older event protocol; all new clients and new event families bind writes to their verified account.
- if(body.expectedAccountScope!==undefined||body.events.some((e:LearningEvent)=>e?.type==='study'||e?.type==='exam'||e?.type==='endingReview'))assertLearningAccountScope(body.expectedAccountScope,accountScope);
- if (new URL(request.url).searchParams.get('v') === '2') {
+ assertLearningPostAccountScope(isV2, body.expectedAccountScope, accountScope, body.events);
+ if (isV2) {
    if (!Number.isSafeInteger(body.baseRevision) || body.baseRevision < 0) {
      throw new Error('Некорректная ревизия прогресса');
    }

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {generate, seededRandom} from '../scripts/bench-event-log.mjs';
-import {catalog} from '../lib/course/data.ts';
+import {catalog, courseVersion} from '../lib/course/data.ts';
+import {assertLearningPostAccountScope, learningAccountScope, learningStateETag} from '../lib/course/account-scope.ts';
 import {compareOrderKey, envelopeFromEvents, resumeEnvelope, toWire} from '../lib/course/learning-state.ts';
 import {MemoryLearningStore, readAll, type OrderedPage, type StoredEvent} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
@@ -23,6 +24,25 @@ function ordered(events: LearningEvent[]): StoredEvent[] {
     key: {at: event.at, createdAt: `${now}:${String(i).padStart(6, '0')}`, id: event.id},
   })).sort((a, b) => compareOrderKey(a.key, b.key));
 }
+
+test('equal revisions in different accounts have separate ETags and v2 requires a matching scope', async () => {
+  const store = new MemoryLearningStore();
+  await store.insert(user, ordered([preference('own')]));
+  await store.insert('other', ordered([preference('theirs', newer, 90)]));
+  const own = await learningAccountScope(user);
+  const other = await learningAccountScope('other');
+  const [ownRevision, otherRevision] = await Promise.all([store.count(user), store.count('other')]);
+  assert.equal(ownRevision, otherRevision);
+  assert.notEqual(learningStateETag(ownRevision, courseVersion, own), learningStateETag(otherRevision, courseVersion, other));
+
+  const events = [preference('pending')];
+  const conflict = {status: 409, code: 'ACCOUNT_CHANGED'};
+  assert.throws(() => assertLearningPostAccountScope(true, undefined, other, events), conflict);
+  assert.throws(() => assertLearningPostAccountScope(true, own, other, events), conflict);
+  assert.doesNotThrow(() => assertLearningPostAccountScope(true, other, other, events));
+  assert.doesNotThrow(() => assertLearningPostAccountScope(false, undefined, other, events));
+  assert.throws(() => assertLearningPostAccountScope(false, undefined, other, [{...events[0], type: 'study'}]), conflict);
+});
 
 test('GET v2 replays stored history with v1 snapshot state', async () => {
   const {events}: {events: LearningEvent[]} = generate(500, 1);
