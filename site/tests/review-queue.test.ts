@@ -3,7 +3,7 @@ import test from 'node:test';
 import {nextStudyReview, objectiveProgress} from '../lib/course/deep-engine.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
-import {createAccumulator, emptySnapshot, validateEvent, type Catalog} from '../lib/course/records.ts';
+import {createAccumulator, emptySnapshot, reduceEvents, validateEvent, type Catalog} from '../lib/course/records.ts';
 import {
   buildDailyQueue, endingSource, maintenanceSteps, objectiveSource, wordSource,
   type ReviewItem, type ReviewKind, type ReviewSource,
@@ -19,8 +19,8 @@ const exercises: DeepExercise[] = ['c1', 'c2', 'r1', 'r2', 'r3', 'r4', 'r5'].map
 const chapter = {
   id: 'G.A1.01', objectives: [{id: objectiveId, label: 'fi', skill: 'grammar'}], exercises,
 } as DeepChapter;
-const wordId = 'A1.word';
-const ending = endingCardMap.values().next().value!;
+const wordId = 'A1.d001';
+const ending = endingCardMap.get('ending.verb.canta.1s')!;
 const catalog: Catalog = {
   exercises: new Map(), lessonIds: new Set(), wordIds: new Set([wordId]),
   missions: new Map(), lessonExercises: new Map(), studyChapters: new Map([[chapter.id, chapter]]),
@@ -99,6 +99,29 @@ test('objective adapter shares the existing short schedule, including familiar t
   const smallCatalog = {...catalog, studyChapters: new Map([[chapter.id, smallChapter]])};
   const due = nextStudyReview(chapter.id, snapshot.study, smallChapter)!;
   assert.equal(objectiveSource.items(snapshot, Date.parse(due), smallCatalog)[0].due, due);
+});
+
+test('assisted corrections keep word and ending failures at the front of the queue after replay', () => {
+  const {snapshot, record} = seed();
+  record('wordReview', atDay(0), {wordId, mode: 'recall', answer: 'bilet'});
+  record('endingReview', atDay(0), {cardId: ending.id, answer: 'bilet'});
+  record('wordReview', atDay(1), {wordId, mode: 'recall', answer: 'carte', assisted: true});
+  record('endingReview', atDay(1), {cardId: ending.id, answer: ending.answers[0], assisted: true});
+
+  const now = Date.parse(atDay(2));
+  const replay = reduceEvents(snapshot.events, catalog);
+  const results = (state: typeof snapshot) => buildDailyQueue(sources, state, catalog, now, 1).items;
+  assert.deepEqual(results(replay), results(snapshot));
+  assert.deepEqual(results(replay).map(({refId, due, reason}) => ({refId, due, reason})), [
+    {refId: ending.id, due: atDay(2), reason: 'failed-recently'},
+    {refId: wordId, due: atDay(2), reason: 'failed-recently'},
+  ]);
+
+  record('wordReview', atDay(2), {wordId, mode: 'recall', answer: 'carte'});
+  record('endingReview', atDay(2), {cardId: ending.id, answer: ending.answers[0]});
+  const later = Date.parse(atDay(3));
+  assert.equal(wordSource.items(snapshot, later, catalog)[0].reason, 'due');
+  assert.equal(endingSource.items(snapshot, later, catalog)[0].reason, 'due');
 });
 
 test('maintenance returns at +60, +120, +240 and +480 Bucharest days', t => {

@@ -46,7 +46,7 @@ function dueItem(
 }
 
 function cardReason(state: WordReviewState): ReviewItem['reason'] {
-  return state.streak === 0 && state.due === state.lastAt ? 'failed-recently' : 'due';
+  return state.lastIndependentCheck?.correct === false ? 'failed-recently' : 'due';
 }
 
 export const wordSource: ReviewSource = {
