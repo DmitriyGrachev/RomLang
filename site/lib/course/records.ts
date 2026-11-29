@@ -118,9 +118,9 @@ export function validateEvent(e:LearningEvent,c:Catalog,s:Snapshot):LearningEven
  }
  return {id:e.id,type:e.type,at:new Date(e.at).toISOString(),payload:{...q,courseVersion}};
 }
-export function createAccumulator(c:Catalog,events:LearningEvent[]=[]){
- const s=emptySnapshot();const seen=new Set<string>();const xpItems=new Set<string>();
- const append=(e:LearningEvent)=>{if(seen.has(e.id))return;seen.add(e.id);s.events.push(e);const p=e.payload;
+export function createAccumulator(c:Catalog,events:LearningEvent[]=[],initial?:{snapshot:Snapshot;xpItems:string[]},keepEvents=true){
+ const s=initial?.snapshot??emptySnapshot();const seen=new Set(s.events.map(e=>e.id));const xpItems=new Set(initial?.xpItems);
+ const append=(e:LearningEvent)=>{if(keepEvents){if(seen.has(e.id))return;seen.add(e.id);s.events.push(e)}const p=e.payload;
  switch(e.type){
  case 'study':s.study.push({...p,id:e.id,at:e.at} as StudyEvidence);break;
  case 'exam':applyExamEvent(s.exams,e);break;
@@ -194,7 +194,7 @@ export function createAccumulator(c:Catalog,events:LearningEvent[]=[]){
  case 'realLife':s.realLife[String(p.missionId)]=String(p.text);break;
  }
  };
- events.forEach(append);return {snapshot:s,append};
+ events.forEach(append);return {snapshot:s,append,xpItems};
 }
 export function reduceEvents(events:LearningEvent[],c:Catalog):Snapshot{return createAccumulator(c,events).snapshot}
 

@@ -1,0 +1,162 @@
+import {exerciseReport, independentMissionId} from './activity.ts';
+import {bucharestDay, dailyEventKey, dailyRetentionStart, shiftCalendarDay} from './daily-study.ts';
+import {createAccumulator, emptySnapshot, type Catalog} from './records.ts';
+import type {LearningEvent, Snapshot} from './types.ts';
+
+export type OrderKey = {at: string; createdAt: string; id: string};
+type OrderedEvent = {event: LearningEvent; key: OrderKey};
+
+export function compareOrderKey(a: OrderKey, b: OrderKey): number {
+  for (const field of ['at', 'createdAt', 'id'] as const) {
+    if (a[field] < b[field]) return -1;
+    if (a[field] > b[field]) return 1;
+  }
+  return 0;
+}
+
+export type LearningEnvelope = {
+  state: Omit<Snapshot, 'events'>;
+  xpItems: string[];
+  derived: {
+    missionDone: Record<string, true>;
+    daily: Record<string, Record<string, string[]>>;
+    // Number of consecutive active days ending immediately before the retention window.
+    streakBefore: number;
+    reports: {id: string; exerciseId: string; text: string}[];
+  };
+  revision: number;
+  watermark: OrderKey | null;
+};
+
+export function toWire<T>(value: T): T {
+  // Use the actual JSON representation, including nulls for holes in arrays.
+  return JSON.parse(JSON.stringify(value));
+}
+
+function fold(c: Catalog, snapshot: Snapshot, env: Omit<LearningEnvelope, 'state'>, replay?: OrderedEvent[]) {
+  const {derived} = env;
+  const accumulator = createAccumulator(c, [], {snapshot, xpItems: env.xpItems}, false);
+  const missionDone = new Set(Object.keys(derived.missionDone));
+  const daily = new Map(Object.entries(derived.daily).map(([day, categories]) => [
+    day, new Map(Object.entries(categories).map(([kind, keys]) => [kind, new Set(keys)])),
+  ]));
+  const reports = derived.reports;
+  let {revision, watermark} = env;
+  let watermarkDay = watermark ? bucharestDay(watermark.at) : undefined;
+  const finalDay = replay?.length ? bucharestDay(replay[replay.length - 1].key.at) : watermarkDay;
+  let firstDay = finalDay && dailyRetentionStart(finalDay);
+  let {streakBefore} = derived;
+
+  function apply(event: LearningEvent, key: OrderKey, day: string | undefined, activityDay: string | undefined, olderActivity?: Set<string>) {
+    accumulator.append(event);
+    const missionId = independentMissionId(event);
+    if (missionId !== undefined) missionDone.add(missionId);
+    const report = exerciseReport(event);
+    if (report) reports.push(report);
+
+    const action = dailyEventKey(event);
+    if (action && activityDay && firstDay && Date.parse(activityDay) < Date.parse(firstDay)) {
+      olderActivity?.add(activityDay);
+    } else if (action && activityDay) {
+      const [kind, id] = action;
+      let categories = daily.get(activityDay);
+      if (!categories) daily.set(activityDay, categories = new Map());
+      let keys = categories.get(kind);
+      if (!keys) categories.set(kind, keys = new Set());
+      keys.add(id);
+    }
+    revision++;
+    watermark = {...key};
+    watermarkDay = day;
+  }
+
+  function trim(nextFirst: string) {
+    if (firstDay === nextFirst) return;
+    const previousBoundary = firstDay && shiftCalendarDay(firstDay, -1);
+    let day = shiftCalendarDay(nextFirst, -1);
+    let streak = 0;
+    while (day && daily.has(day)) {
+      streak++;
+      day = shiftCalendarDay(day, -1);
+    }
+    streakBefore = streak + (day && day === previousBoundary ? streakBefore : 0);
+    const firstTime = Date.parse(nextFirst);
+    for (const retainedDay of daily.keys()) {
+      if (Date.parse(retainedDay) < firstTime) daily.delete(retainedDay);
+    }
+    firstDay = nextFirst;
+  }
+
+  if (replay) {
+    // Calendar days can arrive out of order. Only their presence is needed before
+    // the final window, even when building from the entire journal.
+    const olderActivity = new Set<string>();
+    for (const {event, key} of replay) {
+      const day = key.at === watermark?.at ? watermarkDay : bucharestDay(key.at);
+      apply(event, key, day, event.at === key.at ? day : bucharestDay(event.at), olderActivity);
+    }
+    let day = firstDay && shiftCalendarDay(firstDay, -1);
+    while (day && olderActivity.has(day)) {
+      streakBefore++;
+      day = shiftCalendarDay(day, -1);
+    }
+  }
+
+  function append(event: LearningEvent, key: OrderKey): 'applied' | 'needs-rebuild' {
+    if (watermark && compareOrderKey(key, watermark) <= 0) return 'needs-rebuild';
+    const day = key.at === watermark?.at ? watermarkDay : bucharestDay(key.at);
+    const eventDay = event.at === key.at ? day : bucharestDay(event.at);
+    const previousTime = Date.parse(watermarkDay ?? '');
+    const eventTime = Date.parse(eventDay ?? '');
+    const nextFirst = day && dailyRetentionStart(day);
+    if (Date.parse(day ?? '') < previousTime || eventTime < previousTime
+      || (nextFirst && eventTime < Date.parse(nextFirst))) return 'needs-rebuild';
+    if (nextFirst) trim(nextFirst);
+    apply(event, key, day, eventDay);
+    return 'applied';
+  }
+
+  function envelope(): LearningEnvelope {
+    const state: Omit<Snapshot, 'events'> & {events?: LearningEvent[]} = {...accumulator.snapshot};
+    delete state.events;
+    return toWire({
+      state,
+      xpItems: [...accumulator.xpItems],
+      derived: {
+        missionDone: Object.fromEntries([...missionDone].map(id => [id, true])),
+        daily: Object.fromEntries([...daily].map(([day, categories]) => [
+          day, Object.fromEntries([...categories].map(([kind, keys]) => [kind, [...keys].sort()])),
+        ])),
+        streakBefore,
+        reports,
+      },
+      revision,
+      watermark,
+    });
+  }
+
+  return {append, envelope, snapshot: () => toWire(accumulator.snapshot)};
+}
+
+// Callers pass rows from the account's D1 journal (unique by user and event ID).
+// For pending events, skip IDs already accepted before attempting to append.
+export function envelopeFromEvents(c: Catalog, ordered: OrderedEvent[]): LearningEnvelope {
+  return fold(c, emptySnapshot(), {
+    xpItems: [],
+    derived: {missionDone: {}, daily: {}, streakBefore: 0, reports: []},
+    revision: 0,
+    watermark: null,
+  }, ordered).envelope();
+}
+
+// The caller retains its accepted IDs across resume. Check a pending event's ID
+// before append, then record it only after 'applied'. Rebuild from the deduplicated
+// journal on 'needs-rebuild'. The envelope carries no record of discarded IDs.
+export function resumeEnvelope(c: Catalog, env: LearningEnvelope): {
+  append(event: LearningEvent, key: OrderKey): 'applied' | 'needs-rebuild';
+  envelope(): LearningEnvelope;
+  snapshot(): Snapshot;
+} {
+  const {state, ...metadata} = toWire(env);
+  return fold(c, {...state, events: []}, metadata);
+}
