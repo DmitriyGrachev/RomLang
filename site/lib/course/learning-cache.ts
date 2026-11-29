@@ -4,6 +4,7 @@ import {endingCheckpointPrefix} from './ending-round.ts';
 import type {LearningEnvelope, OrderKey} from './learning-state.ts';
 import type {LearningConflict} from './recovery.ts';
 import type {LearningEvent} from './types.ts';
+import {REPLAY_SEMANTICS_VERSION} from './version.ts';
 
 export type CachedBase = {envelope: LearningEnvelope; etag: string | null};
 type CachedQueue = {
@@ -12,7 +13,7 @@ type CachedQueue = {
 };
 type AcceptedEvent = LearningEvent & {key: OrderKey};
 type CachedTail = {revision: number; accepted: AcceptedEvent[]};
-type VersionedBase = CachedBase & {schemaVersion: number};
+type VersionedBase = CachedBase & {schemaVersion: string};
 type LearningCacheData = CachedQueue & {
   base: CachedBase | null;
   tail?: CachedTail;
@@ -38,7 +39,7 @@ export type LearningCache = {
 
 const tailLimit = 100;
 const receiptLimit = 512;
-const baseSchemaVersion = 1;
+const baseSchemaVersion = `1:replay${REPLAY_SEMANTICS_VERSION}`;
 
 export function activeCheckpointReceiptIds(storage: Pick<Storage, 'length' | 'key' | 'getItem'>, accountScope: string, now: number) {
   const cards = cardsCheckpointPrefix(accountScope);
@@ -96,10 +97,6 @@ export function createLearningCache(factory: IDBFactory, accountScope: string): 
     request.onsuccess = () => {
       const old = request.result as LearningCacheData | undefined;
       if (!old) return;
-      if (compatibleEnvelope(old.base)) {
-        store.put({...old.base, schemaVersion: baseSchemaVersion}, accountScope + ':base');
-        store.put({revision: old.base.envelope.revision, accepted: []}, accountScope + ':tail');
-      }
       store.put(old.pending, accountScope + ':pending');
       store.put(old.conflicts, accountScope + ':conflicts');
       if (old.receipts?.length) store.put(old.receipts, accountScope + ':receipts');

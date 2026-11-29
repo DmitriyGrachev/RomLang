@@ -156,6 +156,22 @@ test('learning read routes return unavailable for store failures', async () => {
   await expectError(await eventsGet(new Request('https://app.local/api/learning/events')), 400, {code: 'invalid_request'});
 });
 
+test('a v2 ETag from before the replay version forces a fresh GET at the same revision', async () => {
+  const {GET} = await import('../app/api/learning/route.ts');
+  const scope = await learningAccountScope(userId);
+  const request = (tag: string) => new Request('https://app.local/api/learning?v=2', {
+    headers: {'If-None-Match': tag, 'X-Learning-Account-Scope': scope},
+  });
+  store = new MemoryLearningStore();
+  const obsolete = `"r0-${courseVersion}-${scope}"`;
+  const fresh = await GET(request(obsolete));
+  assert.equal(fresh.status, 200);
+  assert.equal((await fresh.json<{revision: number}>()).revision, 0);
+  const etag = fresh.headers.get('ETag');
+  assert.ok(etag && etag !== obsolete);
+  assert.equal((await GET(request(etag))).status, 304);
+});
+
 test('v1, v2 and import reject a backdated delete that would bypass the card cap', async t => {
   const {POST} = await import('../app/api/learning/route.ts');
   const {POST: importPost} = await import('../app/api/learning/import/route.ts');

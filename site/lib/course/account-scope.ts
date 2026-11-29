@@ -1,4 +1,5 @@
 import type {LearningEvent} from './types.ts';
+import {REPLAY_SEMANTICS_VERSION} from './version.ts';
 
 export class AccountScopeError extends Error{
  readonly status=409;
@@ -12,7 +13,7 @@ export async function learningAccountScope(userId:string){
 export function assertLearningAccountScope(expected:unknown,actual:string){if(expected!==actual)throw new AccountScopeError()}
 
 export function learningStateETag(revision: number, courseVersion: string, accountScope: string) {
-  return `"r${revision}-${courseVersion}-${accountScope}"`;
+  return `"r${revision}-${courseVersion}-${accountScope}-replay${REPLAY_SEMANTICS_VERSION}"`;
 }
 
 export function assertLearningPostAccountScope(

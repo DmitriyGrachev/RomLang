@@ -348,16 +348,18 @@ test('a full acknowledged tail is checkpointed by reconciliation', async () => {
   assert.equal(sync.getState().snapshot.study.at(-1)?.id, answer.id);
 });
 
-test('an incompatible base is discarded while the pending answer and conflicts survive', async () => {
+test('a pre-version replay base is discarded while the outbox survives and refetches', async () => {
   const remote = await fixture();
   const scope = remote.scope;
   const answer: LearningEvent = {
     id: 'old-pending', type: 'study', at: remote.now(), payload: {chapterId: 'G.A0.01', action: 'view'},
   };
   const conflict = {event: {...answer, id: 'old-conflict'}, reason: 'rejected'};
+  const obsolete = {...answer, id: 'obsolete-view'};
+  const envelope = envelopeFromEvents(catalog, [{event: obsolete, key: {at: obsolete.at, createdAt: obsolete.at, id: obsolete.id}}]);
   const rows = new Map<string, unknown>([
-    [scope + ':base', {schemaVersion: 99, etag: 'obsolete', envelope: {revision: 10_000}}],
-    [scope + ':tail', {revision: 10_000, accepted: []}],
+    [scope + ':base', {schemaVersion: 1, etag: `"r1-${courseVersion}-${scope}"`, envelope}],
+    [scope + ':tail', {revision: 1, accepted: []}],
     [scope + ':pending', [answer]],
     [scope + ':conflicts', [conflict]],
   ]);
@@ -365,7 +367,7 @@ test('an incompatible base is discarded while the pending answer and conflicts s
   remote.goOffline(true);
   const sync = remote.client(scope, undefined, disk);
   await sync.initialize();
-  assert.equal(sync.getState().snapshot.study[0].id, answer.id);
+  assert.deepEqual(sync.getState().snapshot.study.map(item => item.id), [answer.id]);
   assert.deepEqual(sync.getState().conflicts, [conflict]);
   assert.equal(sync.getState().recoveryWarning, '');
   assert.equal(rows.has(scope + ':base'), false);
