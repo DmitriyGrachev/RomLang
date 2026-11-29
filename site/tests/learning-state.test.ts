@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {gzipSync} from 'node:zlib';
 import {missionCompleted} from '../lib/course/activity.ts';
-import {dailyStudyActivity} from '../lib/course/daily-study.ts';
+import {bucharestDay, dailyRetentionStart, dailyStudyActivity, shiftCalendarDay} from '../lib/course/daily-study.ts';
 import {catalog} from '../lib/course/data.ts';
+import {endingCardMap} from '../lib/course/ending-practice.ts';
 import {
   compareOrderKey, envelopeFromEvents, resumeEnvelope, toWire,
   type LearningEnvelope, type OrderKey,
 } from '../lib/course/learning-state.ts';
-import {reduceEvents} from '../lib/course/records.ts';
+import {createAccumulator, emptySnapshot, reduceEvents, validateEvent} from '../lib/course/records.ts';
 import type {LearningEvent, Snapshot} from '../lib/course/types.ts';
 import {generate, seededRandom} from '../scripts/bench-event-log.mjs';
 
@@ -59,7 +60,7 @@ function correctAttempt(id: string, at: string): LearningEvent {
 }
 
 function assertDerivedEquivalent(envelope: LearningEnvelope, snapshot: Snapshot, now: Date) {
-  const {daily, missionDone, reports} = envelope.derived;
+  const {daily, missionDone, reports, streakBefore} = envelope.derived;
   for (const id of catalog.missions.keys()) {
     assert.equal(Object.hasOwn(missionDone, id), missionCompleted(id, snapshot.missions, snapshot.events), id);
   }
@@ -75,17 +76,20 @@ function assertDerivedEquivalent(envelope: LearningEnvelope, snapshot: Snapshot,
       total: deep.length + legacy.length + words.length + endings.length};
   };
   const activity = dailyStudyActivity(snapshot, now);
-  const week = activity.week.map(({date}) => counts(date));
+  const today = bucharestDay(now)!;
+  const week = Array.from({length: 7}, (_, index) => counts(shiftCalendarDay(today, index - 6)!));
+  assert.deepEqual(counts(today), activity.today);
   assert.deepEqual(week, activity.week);
   assert.equal(week.filter(day => day.total > 0).length, activity.activeDaysThisWeek);
 
   let streak = 0;
-  const date = new Date(activity.today.date + 'T12:00:00Z');
-  if (!counts(activity.today.date).total) date.setUTCDate(date.getUTCDate() - 1);
-  while (counts(date.toISOString().slice(0, 10)).total > 0) {
+  const first = dailyRetentionStart(bucharestDay(envelope.watermark!.at)!)!;
+  let date = counts(today).total ? today : shiftCalendarDay(today, -1);
+  while (date && counts(date).total > 0) {
     streak++;
-    date.setUTCDate(date.getUTCDate() - 1);
+    date = shiftCalendarDay(date, -1);
   }
+  if (date === shiftCalendarDay(first, -1)) streak += streakBefore;
   assert.equal(streak, activity.streak);
 }
 
@@ -111,6 +115,155 @@ for (let seed = 1; seed <= 5; seed++) {
     }
   });
 }
+
+test('all 20 validated event types replay identically at every resume cut', () => {
+  const lessonId = 'A1.01';
+  const missionId = 'MISSION.A1.1';
+  const chapter = catalog.studyChapters!.values().next().value!;
+  const item = chapter.exercises.find(item => item.mode === 'practice')!;
+  const paper = catalog.examPapers!.values().next().value!;
+  const fixtures: Record<LearningEvent['type'], Record<string, unknown>> = {
+    study: {chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer: item.answers[0] ?? 'answer'},
+    exam: {action: 'start', sessionId: 'session', paperId: paper.id, paperVersion: paper.version, mode: 'learning'},
+    customCard: {action: 'upsert', cardId, ro: 'mere', ru: 'fruit'},
+    writing: {taskId: catalog.writingTasks!.keys().next().value!, action: 'revision',
+      text: 'Bună ziua', criteria: [0], modelViewed: false},
+    checkpointExposure: {exerciseId: catalog.checkpointIds!.values().next().value!},
+    wordExposure: {wordId: cardId, mode: 'recognition'},
+    attempt: {exerciseId, answer: 'answer'},
+    assist: {key: exerciseId},
+    draft: {key: exerciseId, text: 'draft'},
+    cursor: {lessonId, index: 1},
+    production: {lessonId, text: 'Bună ziua', criteria: [0], spoken: true},
+    finish: {lessonId},
+    word: {wordId: cardId, saved: true, context: {ro: 'Am mere.', ru: 'У меня есть яблоки.'}},
+    endingReview: {cardId: endingCardMap.keys().next().value!, answer: 'answer'},
+    wordReview: {wordId: cardId, mode: 'recall', answer: 'mere'},
+    note: {wordId: cardId, text: 'note'},
+    preference: {dailyTarget: 15},
+    mission: {missionId, variant: 0, choices: [0, 0]},
+    realLife: {missionId, text: 'Hello'},
+    report: {exerciseId, text: 'Question'},
+  };
+  const validation = createAccumulator(catalog);
+  function add(type: LearningEvent['type'], payload: Record<string, unknown>) {
+    const index = validation.snapshot.events.length;
+    const at = new Date(Date.UTC(2026, 0, 1 + index, 12)).toISOString();
+    validation.append(validateEvent({id: `fixture-${index}`, at, type, payload}, catalog, validation.snapshot));
+  }
+  for (const type of Object.keys(fixtures) as LearningEvent['type'][]) {
+    if (type === 'finish') {
+      for (const id of catalog.lessonExercises.get(lessonId)!) {
+        if (!validation.snapshot.attempts[id]) add('attempt', {...fixtures.attempt, exerciseId: id});
+      }
+    }
+    add(type, fixtures[type]);
+  }
+  const journal = ordered(validation.snapshot.events);
+  const envelope = envelopeFromEvents(catalog, journal);
+  const snapshot = reduceEvents(validation.snapshot.events, catalog);
+  assert.deepEqual(envelope.state, withoutEvents(snapshot));
+  assertDerivedEquivalent(envelope, snapshot, new Date(journal.at(-1)!.key.at));
+  for (let cut = 0; cut <= journal.length; cut++) {
+    const resumed = resumeEnvelope(catalog, envelopeFromEvents(catalog, journal.slice(0, cut)));
+    for (const {event, key} of journal.slice(cut)) assert.equal(resumed.append(event, key), 'applied');
+    assert.deepEqual(resumed.envelope(), envelope, `cut at ${cut}`);
+  }
+});
+
+test('caller skips an accepted ID across resume even when its new key is later', () => {
+  const [first, resend, fresh] = ordered([
+    correctAttempt('accepted-id', '2026-01-01T12:00:00Z'),
+    correctAttempt('accepted-id', '2026-01-02T12:00:00Z'),
+    correctAttempt('new-id', '2026-01-03T12:00:00Z'),
+  ]);
+  const accepted = new Set([first.event.id]);
+  const resumed = resumeEnvelope(catalog, envelopeFromEvents(catalog, [first]));
+  for (const {event, key} of [resend, fresh, fresh]) {
+    if (accepted.has(event.id)) continue;
+    assert.equal(resumed.append(event, key), 'applied');
+    accepted.add(event.id);
+  }
+  assert.deepEqual(resumed.envelope(), envelopeFromEvents(catalog, [first, fresh]));
+});
+
+test('wire normalization matches JSON replay for sparse writing criteria', () => {
+  const taskId = catalog.writingTasks!.keys().next().value!;
+  const criteria = Array(1);
+  assert.deepEqual(toWire(criteria), [null]);
+  const event = validateEvent({
+    id: 'sparse-writing', at: '2026-01-01T12:00:00Z', type: 'writing',
+    payload: {taskId, action: 'revision', scenario: 'transfer', text: 'Bună ziua', criteria, modelViewed: false},
+  }, catalog, emptySnapshot());
+  const journal = ordered([event]);
+  const envelope = envelopeFromEvents(catalog, journal);
+  const expected = JSON.parse(JSON.stringify(reduceEvents([event], catalog))) as Snapshot;
+  assert.deepEqual(expected.writing[taskId].criteria, [null]);
+  assert.deepEqual({...envelope.state, events: expected.events}, expected);
+  const resumed = resumeEnvelope(catalog, envelopeFromEvents(catalog, []));
+  assert.equal(resumed.append(event, journal[0].key), 'applied');
+  assert.deepEqual(resumed.snapshot(), {...expected, events: []});
+  assert.deepEqual(resumeEnvelope(catalog, envelope).snapshot(), resumed.snapshot());
+});
+
+const exoticDates = [
+  ['0999-11-29T12:00:00Z', '0999-11-29'],
+  ['0000-01-01T12:00:00Z', '0000-01-01'],
+  ['-271821-04-20T00:00:00Z', '-271821-04-20'],
+  ['9999-12-31T23:00:00Z', '+010000-01-01'],
+];
+for (const [at, day] of exoticDates) {
+  test(`accepted timestamp ${at} can be replayed and resumed`, t => {
+    if (at.startsWith('9999')) t.mock.method(Date, 'now', () => Date.parse(at));
+    const event = validateEvent({
+      id: 'exotic-preference', at, type: 'preference', payload: {minutes: 60},
+    }, catalog, emptySnapshot());
+    assert.equal(bucharestDay(event.at), day);
+    const journal = ordered([event]);
+    const envelope = envelopeFromEvents(catalog, journal);
+    assert.deepEqual(envelope.state, withoutEvents(reduceEvents([event], catalog)));
+    assert.deepEqual(resumeEnvelope(catalog, envelope).envelope(), envelope);
+    const resumed = resumeEnvelope(catalog, envelopeFromEvents(catalog, []));
+    assert.equal(resumed.append(event, journal[0].key), 'applied');
+    assert.deepEqual(resumed.envelope(), envelope);
+  });
+}
+
+test('retains activity when the window crosses the minimum calendar date', () => {
+  const endingId = endingCardMap.keys().next().value!;
+  const ending = validateEvent({
+    id: 'min-date-review', at: '-271821-04-20T00:00:00Z', type: 'endingReview',
+    payload: {cardId: endingId, answer: 'answer'},
+  }, catalog, emptySnapshot());
+  const next = validateEvent({
+    id: 'next-day', at: '-271821-04-21T00:00:00Z', type: 'preference',
+    payload: {minutes: 60},
+  }, catalog, emptySnapshot());
+  const journal = ordered([ending, next]);
+  const resumed = resumeEnvelope(catalog, envelopeFromEvents(catalog, journal.slice(0, 1)));
+  assert.equal(resumed.append(journal[1].event, journal[1].key), 'applied');
+  const envelope = envelopeFromEvents(catalog, journal);
+  assert.deepEqual(envelope.derived.daily, {'-271821-04-20': {endings: [endingId]}});
+  assert.deepEqual(resumed.envelope(), envelope);
+});
+
+test('a later D1 text key with an earlier Bucharest day requires rebuild before mutation', () => {
+  const journal = ordered([
+    {id: 'ending', at: '2026-01-02T12:00:00Z', type: 'endingReview',
+      payload: {cardId: endingCardMap.keys().next().value!, answer: 'answer'}},
+    {id: 'first-pref', at: '2026-01-10T23:00:00Z', type: 'preference', payload: {minutes: 60}},
+    {id: 'second-pref', at: '2026-01-10T23:30:00+14:00', type: 'preference', payload: {minutes: 90}},
+  ]);
+  const prefix = envelopeFromEvents(catalog, journal.slice(0, 2));
+  const resumed = resumeEnvelope(catalog, prefix);
+  const {event, key} = journal[2];
+  assert.equal(compareOrderKey(key, prefix.watermark!), 1);
+  assert.equal(resumed.append(event, key), 'needs-rebuild');
+  assert.deepEqual(resumed.envelope(), prefix);
+  const rebuilt = envelopeFromEvents(catalog, journal);
+  assert.equal(rebuilt.derived.streakBefore, 1);
+  assertDerivedEquivalent(rebuilt, reduceEvents(journal.map(({event}) => event), catalog), new Date(event.at));
+});
 
 test('replay retains input order for ties and resume rejects earlier and equal keys', () => {
   const at = '2026-10-25T12:00:00.000Z';
@@ -189,12 +342,29 @@ test('daily retention drops days across gaps and keeps a streak longer than the 
   ];
   const envelope = envelopeFromEvents(catalog, ordered(events));
   assert.equal(Object.hasOwn(envelope.derived.daily, '2026-01-01'), false);
-  assert.equal(Object.keys(envelope.derived.daily).length, 20);
-  assertDerivedEquivalent(envelope, reduceEvents(events, catalog), new Date(at(30)));
+  assert.equal(Object.keys(envelope.derived.daily).length, 7);
+  assert.equal(envelope.derived.streakBefore, 13);
+  const snapshot = reduceEvents(events, catalog);
+  for (const day of [29, 30, 31, 32]) assertDerivedEquivalent(envelope, snapshot, new Date(at(day)));
+  const journal = ordered(events);
+  const resumed = resumeEnvelope(catalog, envelopeFromEvents(catalog, journal.slice(0, 16)));
+  for (const {event, key} of journal.slice(16)) assert.equal(resumed.append(event, key), 'applied');
+  assert.deepEqual(resumed.envelope(), envelope);
+  const afterGap = ordered([{id: 'after-gap', at: at(60), type: 'preference', payload: {minutes: 60}}])[0];
+  assert.equal(resumed.append(afterGap.event, afterGap.key), 'applied');
+  assert.deepEqual(resumed.envelope().derived.daily, {});
+  assert.equal(resumed.envelope().derived.streakBefore, 0);
 });
 
-test('logs wire size for the 20k-event benchmark', t => {
+test('bounds daily and total wire size for the 20k-event benchmark', t => {
   const {events}: {events: LearningEvent[]} = generate(20_000, 1);
-  const body = JSON.stringify(envelopeFromEvents(catalog, ordered(events)));
-  t.diagnostic(`${events.length} events: ${Buffer.byteLength(body)} bytes raw, ${gzipSync(body).length} bytes gzip`);
+  const envelope = envelopeFromEvents(catalog, ordered(events));
+  const body = JSON.stringify(envelope);
+  const stateBytes = Buffer.byteLength(JSON.stringify(envelope.state));
+  const dailyBytes = Buffer.byteLength(JSON.stringify(envelope.derived.daily));
+  const totalBytes = Buffer.byteLength(body);
+  assert.equal(Object.keys(envelope.derived.daily).length, 8);
+  assert.ok(dailyBytes < 16_000, `${dailyBytes} daily bytes`);
+  assert.ok(totalBytes < 7_000_000, `${totalBytes} total bytes`);
+  t.diagnostic(`${events.length} events: ${stateBytes} state, ${dailyBytes} daily, ${totalBytes} total, ${gzipSync(body).length} gzip (bytes)`);
 });
