@@ -62,9 +62,9 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
    // Saved events already carry courseVersion. Older exports and offline queues
    // predate practiceRevision and must retain the series originally answered.
    const revision=p.practiceRevision??(p.courseVersion===undefined?current:1);
-   if(typeof revision!=='number'||!Number.isInteger(revision)||revision<(exercise.practiceRevision??1)||revision>current)
-    throw typeof revision==='number'&&Number.isInteger(revision)&&revision>current
-     ?contentError(exercise.id,'Некорректная версия тренировки'):new Error('Некорректная версия тренировки');
+   if(typeof revision!=='number'||!Number.isInteger(revision)||revision<1)throw new Error('Некорректная версия тренировки');
+   if(revision>current)throw contentError(exercise.id,'Некорректная версия тренировки');
+   if(revision<(exercise.practiceRevision??1))throw contentError(exercise.id,'Некорректная версия тренировки','constraint');
    if(current>1)practiceRevision=revision;
   }
   return {...base,answer,exerciseId:exercise.id,objectiveId:objective.id,familyId:exercise.familyId,mode:exercise.mode,skill:objective.skill,
@@ -79,7 +79,8 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
  }
  if(p.action==='listening'){
   const questions=scenario==='main'?chapter.listening.questions:chapter.listening.transferQuestions;
-  if(!Array.isArray(p.answers)||p.answers.length!==questions.length)throw new Error('Ответьте на все вопросы аудирования');
+  if(!Array.isArray(p.answers))throw new Error('Ответьте на все вопросы аудирования');
+  if(p.answers.length!==questions.length)throw contentError(chapterId,'Ответьте на все вопросы аудирования','constraint');
   const answers=p.answers.map(a=>readText(a,1000,true));
   const score=replay?p.score:answers.reduce((n,a,i)=>n+(gradeDeepAnswer(a,{kind:'gap',answers:questions[i].answers}).status==='correct'?1:0),0);
   return {...base,answers,answer:JSON.stringify(answers),scenario,skill:'listening',score,total:questions.length,status:'submitted',assisted:helped(`${chapterId}.listen.${scenario}`),mode:'synthetic',novel:!prior.some(e=>e.action==='listening'&&e.scenario===scenario)};
@@ -92,7 +93,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   const rubric=target.action==='writing'?writingRubric(chapter.writing,target.scenario??'main'):chapter.speaking.rubric;
   if(!raw.scores||typeof raw.scores!=='object'||Array.isArray(raw.scores))throw new Error('Нужны оценки по критериям');
   const scores:Record<string,number>={};
-  for(const r of rubric){const n=raw.scores[r.key];if(!Number.isInteger(n)||n<0||n>4)throw new Error('Оценка каждого критерия — от 0 до 4');scores[r.key]=n;}
+  for(const r of rubric){const n=raw.scores[r.key];if(!Number.isInteger(n)||n<0||n>4)throw contentError(chapterId,'Оценка каждого критерия — от 0 до 4','constraint');scores[r.key]=n;}
   if(raw.issues!==undefined&&(!Array.isArray(raw.issues)||raw.issues.length>12))throw new Error('Можно добавить до 12 разборов фрагментов');
   const issues=(raw.issues??[]).map(issue=>{if(!issue||!Object.hasOwn(studyIssueCategories,issue.category))throw new Error('Выбери тип ошибки');return {category:issue.category,fragment:readText(issue.fragment,2000,true),correction:readText(issue.correction,2000,true),why:readText(issue.why,3000,true)}});
   return {...base,targetId,skill:target.skill,status:'submitted',evaluation:{source:raw.source,scores,comment:readText(raw.comment,6000),issues}};

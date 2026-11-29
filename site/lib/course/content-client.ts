@@ -107,7 +107,7 @@ export type ContentIndex = {
 };
 
 export class ContentLoadError extends Error {
-  readonly kind: 'missing' | 'network';
+  readonly kind: 'missing' | 'integrity' | 'network';
   readonly path: string;
 
   constructor(kind: ContentLoadError['kind'], path: string, cause?: unknown) {
@@ -133,23 +133,33 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     return () => updates.removeEventListener('contentupdated', handler);
   }
 
-  function read<T>(path: string, init?: RequestInit, onLoad?: (value: T) => void): Promise<T> {
-    const cached = cache.get(path);
+  function read<T>(path: string, init?: RequestInit, onLoad?: (value: T) => void, digest?: string): Promise<T> {
+    const key = digest === undefined ? path : 'verified:' + path;
+    const cached = cache.get(key);
     if (cached) return cached as Promise<T>;
 
     const pending = (async () => {
       const response = await fetchContent(path, init);
       if (response.status === 404) throw new ContentLoadError('missing', path);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const value = await response.json() as T;
+      let value: T;
+      if (digest === undefined) {
+        value = await response.json() as T;
+      } else {
+        const bytes = await response.arrayBuffer();
+        const hash = await crypto.subtle.digest('SHA-256', bytes);
+        const actual = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+        if (actual !== digest) throw new ContentLoadError('integrity', path);
+        value = JSON.parse(new TextDecoder().decode(bytes)) as T;
+      }
       onLoad?.(value);
       return value;
     })().catch(error => {
-      if (cache.get(path) === pending) cache.delete(path);
+      if (cache.get(key) === pending) cache.delete(key);
       if (error instanceof ContentLoadError) throw error;
       throw new ContentLoadError('network', path, error);
     });
-    cache.set(path, pending);
+    cache.set(key, pending);
     return pending;
   }
 
@@ -180,12 +190,12 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     }
   }
 
-  function readIndexed<T>(key: string, index: ContentIndex, reload = false): Promise<T> {
+  function readIndexed<T>(key: string, index: ContentIndex, verify = false, reload = false): Promise<T> {
     const path = index.bundlePaths[key];
     if (!path) throw new ContentLoadError('missing', key);
     const url = `/content/${encodeURI(path)}`;
-    if (reload) cache.delete(url);
-    return read<T>(url, reload ? { cache: 'no-store' } : undefined);
+    if (reload) cache.delete('verified:' + url);
+    return read<T>(url, reload ? { cache: 'no-store' } : undefined, undefined, verify ? path.split('/')[0] : undefined);
   }
 
   async function loadIndexed<T>(key: string): Promise<T> {
@@ -206,7 +216,7 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
       throw new ContentLoadError('missing', `${group}/${id}`);
     }
     const key = `${group}/${id}.json`;
-    return index ? readIndexed<Bundle[K]>(key, index, reload) : loadIndexed<Bundle[K]>(key);
+    return index ? readIndexed<Bundle[K]>(key, index, true, reload) : loadIndexed<Bundle[K]>(key);
   }
 
   function loadExam(id: 'legacy-b2'): Promise<LegacyExamBundle>;

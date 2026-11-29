@@ -1,5 +1,6 @@
 import * as contentClient from './content-client.ts';
 import { ContentLoadError, type ContentIndex } from './content-client.ts';
+import { ContentDependentError, contentReferenceError } from './content-reference.ts';
 import type { DeepChapter } from './deep-types.ts';
 import type { EndingCard, EndingGroup } from './ending-cards.ts';
 import type { ExamPaper, ExamProfile } from './exam-types.ts';
@@ -141,8 +142,10 @@ export class LazyCatalog implements Catalog {
     }
   };
 
-  readonly contentError = (id: string, message: string): Error =>
-    new ContentVersionBehind(id, new Error(message));
+  readonly contentError: typeof contentReferenceError = (id, message, kind) =>
+    kind === 'constraint'
+      ? new ContentDependentError(id, new Error(message))
+      : new ContentVersionBehind(id, new Error(message));
 
   async preloadForEvents(events: readonly LearningEvent[]): Promise<void> {
     await this.withContentRetry(events, () => this.assertPreloaded(events));
@@ -150,11 +153,11 @@ export class LazyCatalog implements Catalog {
 
   // Use the async entry points when the caller can retry against refreshed content.
   async validatePending(event: LearningEvent, state: Snapshot): Promise<LearningEvent> {
-    return this.withContentRetry([event], () => validateEvent(event, this, state), true);
+    return this.withContentRetry([event], () => validateEvent(event, this, state));
   }
 
   private async withContentRetry<T>(
-    events: readonly LearningEvent[], operation: () => T, reloadFragment = false,
+    events: readonly LearningEvent[], operation: () => T,
   ): Promise<T> {
     if (!this.index) {
       const index = await this.client.loadIndex();
@@ -167,25 +170,24 @@ export class LazyCatalog implements Catalog {
       this.assertCurrentVersion();
       return operation();
     };
-    const contentFailure = (error: unknown) => error instanceof ContentVersionBehind ||
-      error instanceof FragmentNotLoaded || (error instanceof ContentLoadError && error.kind === 'missing');
-
     try {
       return await run(false);
     } catch (error) {
-      if (!contentFailure(error)) throw error;
+      if (!(error instanceof ContentDependentError || error instanceof ContentVersionBehind ||
+          error instanceof FragmentNotLoaded || (error instanceof ContentLoadError && error.kind !== 'network'))) throw error;
     }
     const refreshed = await this.client.revalidateIndex(version);
     if (refreshed.contentHash !== this.client.currentContentHash()) throw new ContentVersionChanged();
     if (refreshed.contentHash !== this.index!.contentHash) {
       if (this.loaded.size || this.hydrated.size) throw new ContentVersionChanged();
-      this.installIndex(refreshed);
     }
+    this.installIndex(refreshed);
     try {
-      return await run(reloadFragment && refreshed.contentHash === version);
+      return await run(refreshed.contentHash === version);
     } catch (error) {
       if (error instanceof FragmentNotLoaded) throw new ContentVersionBehind(error.id, error);
-      if (error instanceof ContentLoadError && error.kind === 'missing') throw new ContentVersionBehind(error.path, error);
+      if (error instanceof ContentLoadError && error.kind !== 'network') throw new ContentVersionBehind(error.path, error);
+      if (error instanceof ContentDependentError) throw error.cause;
       throw error;
     }
   }

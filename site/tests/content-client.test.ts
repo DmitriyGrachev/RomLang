@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { academyUnits } from '../lib/course/academy.ts';
-import { ContentLoadError, createContentClient } from '../lib/course/content-client.ts';
+import { ContentLoadError, createContentClient, type ContentIndex } from '../lib/course/content-client.ts';
 import { coverageLink } from '../lib/course/coverage-material.ts';
 import { catalog, examB2, lifeUnits, modules } from '../lib/course/data.ts';
 import { endingCards } from '../lib/course/ending-cards.ts';
@@ -20,6 +21,13 @@ after(() => rmSync(directory, { recursive: true, force: true }));
 const { contentHash, bundlePaths } = buildContentBundles(directory);
 const indexPath = '/content/index.json';
 const itemPath = (group: string, id: string) => `/content/${encodeURI(bundlePaths[`${group}/${id}.json`])}`;
+
+function indexFixtureFragment(index: ContentIndex, key: string, bundle: unknown) {
+  const body = JSON.stringify(bundle) + '\n';
+  const hash = createHash('sha256').update(body).digest('hex');
+  index.bundlePaths[key] = hash + '/' + key;
+  return { path: '/content/' + index.bundlePaths[key], body };
+}
 
 async function fetchFromDisk(path: string) {
   assert(path.startsWith('/content/'), path);
@@ -214,18 +222,18 @@ test('validatePending retries an unresolved exercise and keeps the input intact'
 });
 
 test('rejects cached grading keys after another client load switches the content version', async () => {
-  const current = await fixture().client.loadIndex();
+  const source = fixture().client;
+  const current = await source.loadIndex();
   const exercise = catalog.exercises.get('A1.01.e1')!;
   const old = structuredClone(current);
   old.contentHash = 'old';
-  old.bundlePaths['lesson/A1.01.json'] = 'old/lesson/A1.01.json';
+  const bundle = await source.loadLesson('A1.01');
+  bundle.lesson.exercises.find(item => item.id === exercise.id)!.answers = ['answer from release A'];
+  const fragment = indexFixtureFragment(old, 'lesson/A1.01.json', bundle);
   let published = false;
   const client = createContentClient(async path => {
     if (path === indexPath) return Response.json(published ? current : old);
-    if (path !== '/content/old/lesson/A1.01.json') return fetchFromDisk(path);
-    const bundle = await (await fetchFromDisk(itemPath('lesson', 'A1.01'))).json() as Awaited<ReturnType<typeof client.loadLesson>>;
-    bundle.lesson.exercises.find(item => item.id === exercise.id)!.answers = ['answer from release A'];
-    return Response.json(bundle);
+    return path === fragment.path ? new Response(fragment.body) : fetchFromDisk(path);
   });
   const attempt: LearningEvent = {
     id: 'changed-answer', at: '2025-12-01T15:00:00.000Z', type: 'attempt',
@@ -256,7 +264,10 @@ test('rejects replay with a cold or loaded LazyCatalog before inspecting events'
     id: 'historical-attempt', at: '2025-12-01T15:00:00.000Z', type: 'attempt',
     payload: { exerciseId: 'A1.01.e1', answer: '' },
   };
-  const unreadable = { get id(): never { assert.fail('replay inspected a stored event'); } } as LearningEvent;
+  const unreadable: LearningEvent = {
+    ...attempt,
+    get id() { return assert.fail('replay inspected a stored event'); },
+  };
   const assertGuard = () => {
     assert.throws(() => reduceEvents([unreadable], lazy), LazyCatalogReplayUnsupported);
     assert.throws(() => createAccumulator(lazy, [unreadable]), LazyCatalogReplayUnsupported);
@@ -272,20 +283,20 @@ test('revalidates when a new study exercise is missing from an existing chapter'
   const chapterId = 'G.A0.01';
   const exercise = catalog.studyChapters.get(chapterId)!.exercises.find(item =>
     item.mode === 'practice' && item.answers.length > 0)!;
-  const current = await fixture().client.loadIndex();
+  const source = fixture().client;
+  const current = await source.loadIndex();
   const old = structuredClone(current);
   old.contentHash = 'old';
-  old.bundlePaths[`deep/${chapterId}.json`] = `old/deep/${chapterId}.json`;
   delete old.exerciseOwner[exercise.id];
+  const bundle = await source.loadChapter(chapterId);
+  bundle.chapter.exercises = bundle.chapter.exercises.filter(item => item.id !== exercise.id);
+  const fragment = indexFixtureFragment(old, 'deep/' + chapterId + '.json', bundle);
   let published = false;
   const requests: string[] = [];
   const client = createContentClient(async path => {
     requests.push(path);
     if (path === indexPath) return Response.json(published ? current : old);
-    if (path !== `/content/old/deep/${chapterId}.json`) return fetchFromDisk(path);
-    const bundle = await (await fetchFromDisk(itemPath('deep', chapterId))).json() as Awaited<ReturnType<typeof client.loadChapter>>;
-    bundle.chapter.exercises = bundle.chapter.exercises.filter(item => item.id !== exercise.id);
-    return Response.json(bundle);
+    return path === fragment.path ? new Response(fragment.body) : fetchFromDisk(path);
   });
   const lazy = new LazyCatalog(client);
   const attempt: LearningEvent = {
@@ -294,7 +305,7 @@ test('revalidates when a new study exercise is missing from an existing chapter'
   };
   const accumulator = createAccumulator(catalog);
   await assert.rejects(lazy.validatePending(attempt, accumulator.snapshot), { name: 'ContentVersionBehind', id: exercise.id });
-  assert.deepEqual(requests, [indexPath, `/content/old/deep/${chapterId}.json`, indexPath, `/content/old/deep/${chapterId}.json`]);
+  assert.deepEqual(requests, [indexPath, fragment.path, indexPath, fragment.path]);
   const before = JSON.stringify(accumulator.snapshot);
   assert.throws(() => validateEvent(attempt, lazy, accumulator.snapshot), ContentVersionBehind);
   assert.equal(JSON.stringify(accumulator.snapshot), before);
@@ -365,24 +376,15 @@ test('validates a transfer submission against the loaded chapter prompt', async 
   const chapter = [...catalog.studyChapters.values()].find(item =>
     item.objectives.some(({ id }) => coverageLink(id).transferPrompt))!;
   const { id: objectiveId } = chapter.objectives.find(({ id }) => coverageLink(id).transferPrompt)!;
-  const bundlePath = itemPath('deep', chapter.id);
-  const replacement = 'Describe a different situation.';
-  const client = createContentClient(async path => {
-    const response = await fetchFromDisk(path);
-    if (path !== bundlePath) return response;
-    const bundle = await response.json() as Awaited<ReturnType<typeof client.loadChapter>>;
-    bundle.coverage[objectiveId].transferPrompt = replacement;
-    return Response.json(bundle);
-  });
+  const { lazy } = fixture();
   const event: LearningEvent = {
     id: 'transfer-review', at: '2025-12-01T15:00:00.000Z', type: 'study',
     payload: { chapterId: chapter.id, objectiveId, action: 'review', answer: 'Am fost la piata.' },
   };
-  const lazy = new LazyCatalog(client);
-  await lazy.preloadForEvents([event]);
   const snapshot = createAccumulator(catalog).snapshot;
-  assert.equal(validateEvent(event, lazy, snapshot).payload.prompt, replacement);
-  assert.equal(validateEvent(event, catalog, snapshot).payload.prompt, coverageLink(objectiveId).transferPrompt);
+  const validated = await lazy.validatePending(event, snapshot);
+  assert.deepEqual(validated, validateEvent(event, catalog, snapshot));
+  assert.equal(validated.payload.prompt, coverageLink(objectiveId).transferPrompt);
 });
 
 test('pending events recover after a one-time fragment reload', async () => {
@@ -419,21 +421,44 @@ test('bad answer shape keeps its validation error without refreshing the index',
   assert.deepEqual(requests, [indexPath, itemPath('lesson', 'A1.01')]);
 });
 
+test('refreshes a cached academy writing schema before rejecting a criterion', async () => {
+  const { lazy, requests } = fixture();
+  const taskId = 'ACA.A1.01.write';
+  const schema = lazy.writingTasks;
+  const path = itemPath('academy', 'ACA.A1.01');
+  const event: LearningEvent = {
+    id: 'writing-criteria', at: '2025-12-01T15:00:00.000Z', type: 'writing',
+    payload: { taskId, action: 'revision', text: 'Scriu un mesaj.', criteria: [], modelViewed: false },
+  };
+  const state = createAccumulator(catalog).snapshot;
+  await lazy.preloadForEvents([event]);
+  const current = schema.get(taskId)!;
+  event.payload.criteria = [current.main - 1];
+  schema.set(taskId, { ...current, main: current.main - 1 });
+  assert.deepEqual(await lazy.validatePending(event, state), validateEvent(event, catalog, state));
+  assert.deepEqual(requests, [indexPath, path, indexPath, path]);
+
+  event.payload.criteria = [current.main];
+  await assert.rejects(lazy.validatePending(event, state), { name: 'Error', message: 'Некорректные критерии письма' });
+  assert.deepEqual(requests, [indexPath, path, indexPath, path, indexPath, path]);
+});
+
 test('rejects an exam start when its paper edition exists but its archived profile is missing', async () => {
   const { examProfile } = catalog;
   const paper = [...catalog.examPapers.values()].find(item =>
     item.profileVersion && item.profileVersion !== examProfile.version)!;
   const profileVersion = paper.profileVersion!;
-  const pathToPaper = itemPath('exam', paper.id);
+  const source = fixture().client;
+  const index = await source.loadIndex();
+  const bundle = await source.loadExam(paper.id);
+  assert('profiles' in bundle);
+  delete bundle.profiles[profileVersion];
+  const fragment = indexFixtureFragment(index, 'exam/' + paper.id + '.json', bundle);
   const requests: string[] = [];
   const client = createContentClient(async path => {
     requests.push(path);
-    const response = await fetchFromDisk(path);
-    if (path !== pathToPaper) return response;
-    const bundle = await response.json() as Awaited<ReturnType<typeof client.loadExam>>;
-    assert('profiles' in bundle);
-    delete bundle.profiles[profileVersion];
-    return Response.json(bundle);
+    if (path === indexPath) return Response.json(index);
+    return path === fragment.path ? new Response(fragment.body) : fetchFromDisk(path);
   });
   const lazy = new LazyCatalog(client);
   const start: LearningEvent = {
@@ -445,7 +470,7 @@ test('rejects an exam start when its paper edition exists but its archived profi
   const error = { name: 'ContentVersionBehind', id: profileVersion };
   const accumulator = createAccumulator(catalog);
   await assert.rejects(lazy.validatePending(start, accumulator.snapshot), error);
-  assert.deepEqual(requests, [indexPath, pathToPaper, indexPath, pathToPaper]);
+  assert.deepEqual(requests, [indexPath, fragment.path, indexPath, fragment.path]);
   assert.deepEqual(lazy.examPapers.get(`${paper.id}@${paper.version}`), paper);
   const before = JSON.stringify(accumulator.snapshot);
   const original = structuredClone(validated);
