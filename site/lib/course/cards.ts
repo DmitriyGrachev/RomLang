@@ -70,7 +70,10 @@ export function summarizeCardsRound(ids:readonly string[],outcomes:readonly Card
 
 /** Only a cursor and validated event IDs are stored, never cached grading or help flags. */
 export type CardsCheckpoint={version:1;accountScope:string;route:string;startedAt:number;filters:CardFilters;cards:Array<{id:string;content:string}>;eventIds:string[];stopped:boolean};
-export function cardsCheckpointKey(accountScope:string,route=''){return `romana:cards:v1:${encodeURIComponent(accountScope)}:${encodeURIComponent(route||'default')}`}
+export function cardsCheckpointPrefix(accountScope: string) {
+ return `romana:cards:v1:${encodeURIComponent(accountScope)}:`;
+}
+export function cardsCheckpointKey(accountScope:string,route=''){return cardsCheckpointPrefix(accountScope)+encodeURIComponent(route||'default')}
 export function createCardsCheckpoint(accountScope:string,route:string,filters:CardFilters,cards:StudyCard[],now:number):CardsCheckpoint{
  return {version:1,accountScope,route,startedAt:now,filters:{...filters},cards:cards.map(card=>({id:card.id,content:JSON.stringify([card.ro,card.ru])})),eventIds:[],stopped:false};
 }

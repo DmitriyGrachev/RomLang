@@ -3,7 +3,7 @@ import {useState,useEffect,useSyncExternalStore} from 'react';
 import {catalog} from '../../lib/course/data';
 import {createLearningSync} from '../../lib/course/sync';
 import {createLearningSyncV2} from '../../lib/course/client-sync-v2';
-import {createLearningCache} from '../../lib/course/learning-cache';
+import {activeCheckpointReceiptIds,createLearningCache} from '../../lib/course/learning-cache';
 import {createLearningTransport} from '../../lib/course/learning-transport';
 import {createBrowserRecovery} from '../../lib/course/recovery';
 import {AccountScopeError} from '../../lib/course/account-scope';
@@ -29,7 +29,8 @@ export function useLearning(accountScope:string|null=null){
  const [sync]=useState(()=>{
   const legacy=recoveryFor(accountScope);
   if(accountScope&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('sync')!=='v1'){
-   return createLearningSyncV2(createLearningTransport(accountScope),catalog,()=>createLearningCache(window.indexedDB,accountScope),legacy);
+   return createLearningSyncV2(createLearningTransport(accountScope),catalog,()=>createLearningCache(window.indexedDB,accountScope),legacy,
+    undefined,()=>activeCheckpointReceiptIds(window.sessionStorage,accountScope,Date.now()));
   }
   const recoverV2Pending=accountScope&&typeof window!=='undefined'?async()=>
    (await createLearningCache(window.indexedDB,accountScope).readQueue()).pending:undefined;

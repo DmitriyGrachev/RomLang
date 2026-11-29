@@ -5,7 +5,7 @@ import {ArrowLeft, ArrowRight, Check, Layers, RotateCcw} from 'lucide-react';
 import {rateCard, startCardsRound, summarizeCardsRound} from '../../lib/course/cards';
 import type {CardRoundOutcome, CardsRound} from '../../lib/course/cards';
 import {russianCount} from '../../lib/course/curriculum';
-import {endingRoundOutcome, restoreEndingCheckpoint, type EndingCheckpoint} from '../../lib/course/ending-round';
+import {endingCheckpointPrefix, endingRoundOutcome, restoreEndingCheckpoint, type EndingCheckpoint} from '../../lib/course/ending-round';
 import type {EndingCard, EndingGroup} from '../../lib/course/ending-cards';
 import {buildEndingRound, endingCardMap, endingGroups, endingRoundSize, gradeEndingAnswer} from '../../lib/course/ending-practice';
 import type {Grade, LearningEvent, Snapshot} from '../../lib/course/types';
@@ -32,7 +32,7 @@ export default function EndingTrainer(props: Props) {
 
 function TrainerRecovery(props: Props) {
   const {learning, initialGroup} = props;
-  const key = learning.accountScope ? `romana:endings:v1:${learning.accountScope}:${initialGroup ?? 'all'}` : null;
+  const key = learning.accountScope ? endingCheckpointPrefix(learning.accountScope) + (initialGroup ?? 'all') : null;
   const {result, retry} = useRoundReceipts(key, 'events', 12_000, endingRoundSize * 2, learning.receipts);
   if (result instanceof Error) return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p role="alert">{result.message}</p><button onClick={retry}>Повторить загрузку</button></section>;
   if (!result) return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p role="status">Загружаем сохранённый подход…</p></section>;

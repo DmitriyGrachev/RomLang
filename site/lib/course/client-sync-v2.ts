@@ -29,6 +29,7 @@ function mergeEvents(first: LearningEvent[], second: LearningEvent[]) {
 export function createLearningSyncV2(
   transport: LearningTransportV2, catalog: Catalog, getCache: () => LearningCache | undefined,
   legacy?: RecoveryStore, now = () => new Date().toISOString(),
+  checkpointIds?: () => ReadonlySet<string>,
 ) {
   const empty = envelopeFromEvents(catalog, []);
   let base: CachedBase | null = null;
@@ -190,8 +191,11 @@ export function createLearningSyncV2(
         const existing = new Set(conflicts.map(item => item.event.id));
         const migrated = (old.conflicts ?? []).filter(item => !existing.has(item.event.id));
         conflicts = [...conflicts, ...migrated];
-        if ((seedBase || old.pending.length || migrated.length) &&
-          await persist({add: old.pending, addedConflicts: migrated, base: seedBase ? base ?? undefined : undefined, seedBase})) {
+        const missing = new Set(checkpointIds?.());
+        for (const event of checkpointReceipts) missing.delete(event.id);
+        const receipts = missing.size ? old.confirmed.filter(event => missing.delete(event.id)) : [];
+        if (await persist({add: old.pending, addedConflicts: migrated, base: seedBase ? base ?? undefined : undefined,
+          seedBase, received: receipts})) {
           if (old.pending.length || old.conflicts?.length) legacy?.write({...old, pending: [], conflicts: []});
         }
       }

@@ -11,6 +11,10 @@ export type EndingCheckpoint = {
   events: string[];
 };
 
+export function endingCheckpointPrefix(accountScope: string) {
+  return `romana:endings:v1:${accountScope}:`;
+}
+
 export function endingRoundOutcome(cardId: string, grade: Grade, assisted: boolean, at: string): CardRoundOutcome {
   return {cardId, correct: grade.correct, spelling: grade.spelling, assisted, at, mode: 'recall', source: 'checked'};
 }

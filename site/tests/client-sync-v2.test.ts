@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {AccountScopeError, assertLearningAccountScope, learningAccountScope, learningStateETag} from '../lib/course/account-scope.ts';
-import {collectCards, createCardsCheckpoint, initialCardFilters, restoreCardsCheckpoint} from '../lib/course/cards.ts';
+import {cardsCheckpointKey, collectCards, createCardsCheckpoint, initialCardFilters, restoreCardsCheckpoint} from '../lib/course/cards.ts';
 import {createLearningSyncV2} from '../lib/course/client-sync-v2.ts';
 import {dailyStudyActivity} from '../lib/course/daily-study.ts';
 import {catalog, courseVersion} from '../lib/course/data.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
-import {restoreEndingCheckpoint} from '../lib/course/ending-round.ts';
-import {createLearningCache, type LearningCache} from '../lib/course/learning-cache.ts';
+import {endingCheckpointPrefix, restoreEndingCheckpoint} from '../lib/course/ending-round.ts';
+import {activeCheckpointReceiptIds, createLearningCache, type LearningCache} from '../lib/course/learning-cache.ts';
 import {eventsByIds, exportPage, importEvents} from '../lib/course/learning-io.ts';
 import {envelopeFromEvents} from '../lib/course/learning-state.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
@@ -136,8 +136,9 @@ async function fixture() {
     }
   };
   const cache = (key = scope) => createLearningCache(disk, key);
-  const client = (key = scope, legacy?: Parameters<typeof createLearningSyncV2>[3], local = cache(key), localNow = now) =>
-    createLearningSyncV2(createLearningTransport(key, request), catalog, () => local, legacy, localNow);
+  const client = (key = scope, legacy?: Parameters<typeof createLearningSyncV2>[3], local = cache(key), localNow = now,
+    checkpointIds?: Parameters<typeof createLearningSyncV2>[5]) =>
+    createLearningSyncV2(createLearningTransport(key, request), catalog, () => local, legacy, localNow, checkpointIds);
   return {client, cache, scope, stats, store, now,
     goOffline: (value: boolean) => {offline = value},
     switchAccount: (value: string) => {user = value},
@@ -428,6 +429,54 @@ test('offline upgrade seeds confirmed legacy history and retains the legacy outb
   assert.equal(data?.base?.envelope.state.customCards[cardId].ro, apple.ro);
   assert.deepEqual(data?.pending, [note]);
   assert.deepEqual(legacy.read()?.pending, []);
+});
+
+test('offline upgrade saves receipts for active legacy word and ending checkpoints', async () => {
+  const remote = await fixture();
+  const {scope} = remote;
+  const at = remote.now();
+  const started = Date.parse(at) - 1000;
+  const endings = [...endingCardMap.values()].slice(0, 2);
+  const events: LearningEvent[] = [
+    {id: 'card', at, type: 'customCard', payload: apple},
+    {id: 'word', at, type: 'wordReview', payload: appleReview},
+    {id: 'ending', at, type: 'endingReview', payload: {cardId: endings[0].id, answer: endings[0].answers[0]}},
+    {id: 'unrelated', at, type: 'wordReview', payload: appleReview},
+  ];
+  const {accepted} = await postEventsV2(remote.store, 'learner', catalog, {baseRevision: 0, events}, at);
+  const {envelope} = await getStateV2(remote.store, 'learner', catalog);
+  const cards = collectCards([], envelope.state.customCards);
+  const wordCheckpoint = JSON.stringify({
+    ...createCardsCheckpoint(scope, '', {...initialCardFilters(), mode: 'recall'}, cards, started), eventIds: ['word'],
+  });
+  const endingCheckpoint = JSON.stringify({
+    group: 'all', scope: 'all', started, ids: endings.map(card => card.id), events: ['ending'],
+  });
+  const session = new Map([
+    [cardsCheckpointKey(scope), wordCheckpoint],
+    [endingCheckpointPrefix(scope) + 'all', endingCheckpoint],
+    [cardsCheckpointKey('other'), JSON.stringify({startedAt: started, eventIds: ['unrelated']})],
+    [cardsCheckpointKey(scope, 'expired'), JSON.stringify({startedAt: 0, eventIds: ['unrelated']})],
+  ]);
+  const storage = {
+    get length() {return session.size},
+    key: (i: number) => [...session.keys()][i] ?? null,
+    getItem: (key: string) => session.get(key) ?? null,
+    setItem: (key: string, value: string) => {session.set(key, value)},
+  };
+  const legacy = createBrowserRecovery(storage, scope);
+  legacy.write({confirmed: accepted.map(({id, type, at, payload}) => ({id, type, at, payload})), pending: []});
+  remote.goOffline(true);
+  const upgraded = remote.client(scope, legacy, remote.cache(), remote.now,
+    () => activeCheckpointReceiptIds(storage, scope, Date.parse(at)));
+  await upgraded.initialize();
+  assert.deepEqual((await remote.cache().readReceipts()).map(event => event.id), ['word', 'ending']);
+
+  const reloaded = remote.client();
+  const word = restoreCardsCheckpoint(wordCheckpoint, scope, '', cards, await reloaded.receipts(['word']), Date.parse(at));
+  const ending = restoreEndingCheckpoint(endingCheckpoint, await reloaded.receipts(['ending']), Date.parse(at));
+  assert.equal(word?.outcomes[0].correct, true);
+  assert.deepEqual(ending?.round.pending, [endings[1].id]);
 });
 
 test('rollback sends the outstanding v2 answer with its original ID', async () => {
