@@ -53,7 +53,7 @@ function knownWord(v: unknown, c: GradingCatalog, s: Snapshot) {
  }
  return id;
 }
-export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,replay=false):LearningEvent{
+export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,replay=false,contentRefreshed=false):LearningEvent{
  if(replay&&c.pendingOnly)throw new LazyCatalogReplayUnsupported();
  if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-zA-Z0-9_.:-]{1,100}$/.test(e.id))throw new Error('Некорректный ID события');
  if(!Number.isFinite(Date.parse(e.at))||Date.parse(e.at)>Date.now()+60000)throw new Error('Некорректная дата');
@@ -105,7 +105,20 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,replay
  case 'assist':q={key:known(p.key,c.exercises.has(String(p.key))?c.exercises:c.lessonIds,'тема или задание',contentError)};break;
  case 'draft':q={key:known(p.key,c.exercises,'задание',contentError),text:text(p.text,2000)};break;
  case 'cursor':{const id=known(p.lessonId,c.lessonIds,'урок',contentError);const n=Number(p.index);if(!Number.isInteger(n)||n<0)throw new Error('Некорректный шаг');if(n>(c.lessonExercises.get(id)?.length??0)+2)throw contentError(id,'Некорректный шаг','constraint');q={lessonId:id,index:n};break;}
- case 'production':{const id=known(p.lessonId,c.lessonIds,'урок',contentError);const criteria=Array.isArray(p.criteria)?p.criteria.filter(x=>Number.isInteger(x)&&Number(x)>=0&&Number(x)<(c.productionCriteria?.get(id)??3)):[];q={lessonId:id,text:text(p.text,12000),criteria:[...new Set(criteria)],modelViewed:p.modelViewed===true||s.productions[id]?.modelViewed===true,spoken:p.spoken===true};break;}
+ case 'production': {
+  const id = known(p.lessonId, c.lessonIds, 'урок', contentError);
+  const value = text(p.text, 12000);
+  const count = c.productionCriteria?.get(id) ?? 3;
+  const criteria = Array.isArray(p.criteria)
+   ? p.criteria.filter(x => Number.isInteger(x) && Number(x) >= 0)
+   : [];
+  if (c.pendingOnly && !contentRefreshed && criteria.some(x => x >= count)) {
+   throw contentError(id, 'Некорректные критерии самостоятельной практики', 'constraint');
+  }
+  q = {lessonId: id, text: value, criteria: [...new Set(criteria.filter(x => x < count))],
+   modelViewed: p.modelViewed === true || s.productions[id]?.modelViewed === true, spoken: p.spoken === true};
+  break;
+ }
  case 'finish':{
   const id=known(p.lessonId,c.lessonIds,'урок',contentError);
   const items=c.lessonExercises.get(id)??[];

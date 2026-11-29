@@ -527,6 +527,31 @@ test('bad answer shape keeps its validation error without refreshing the index',
   assert.deepEqual(requests, [indexPath, itemPath('lesson', 'A1.01')]);
 });
 
+test('refreshes a stale production rubric before filtering criteria', async () => {
+  const requests: [string, RequestCache | undefined][] = [];
+  const lazy = new LazyCatalog(createContentClient(async (path, init) => {
+    requests.push([path, init?.cache]);
+    const response = await fetchFromDisk(path);
+    if (path !== indexPath || init?.cache === 'no-store') return response;
+    const index: ContentIndex = await response.json();
+    index.productionCriteria['A1.01'] = 2;
+    return Response.json(index);
+  }));
+  const event: LearningEvent = {
+    id: 'production-criteria', at: '2025-12-01T15:00:00.000Z', type: 'production',
+    payload: { lessonId: 'A1.01', text: 'Scriu un mesaj.', criteria: [2] },
+  };
+  const state = createAccumulator(catalog).snapshot;
+  const expected = validateEvent(event, catalog, state);
+  assert.deepEqual(expected.payload.criteria, [2]);
+  assert.deepEqual(await lazy.validatePending(event, state), expected);
+  assert.deepEqual(requests, [[indexPath, 'no-cache'], [indexPath, 'no-store']]);
+
+  event.payload.criteria = [2, 2, -1, 999, '1'];
+  assert.deepEqual(await lazy.validatePending(event, state), validateEvent(event, catalog, state));
+  assert.deepEqual(requests, [[indexPath, 'no-cache'], [indexPath, 'no-store'], [indexPath, 'no-store']]);
+});
+
 test('refreshes a cached academy writing schema before rejecting a criterion', async () => {
   const { lazy, requests } = fixture();
   const taskId = 'ACA.A1.01.write';

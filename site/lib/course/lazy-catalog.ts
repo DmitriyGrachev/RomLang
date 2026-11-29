@@ -153,11 +153,11 @@ export class LazyCatalog implements Catalog {
 
   // Use the async entry points when the caller can retry against refreshed content.
   async validatePending(event: LearningEvent, state: Snapshot): Promise<LearningEvent> {
-    return this.withContentRetry([event], () => validateEvent(event, this, state));
+    return this.withContentRetry([event], refreshed => validateEvent(event, this, state, false, refreshed));
   }
 
   private async withContentRetry<T>(
-    events: readonly LearningEvent[], operation: () => T,
+    events: readonly LearningEvent[], operation: (refreshed: boolean) => T,
   ): Promise<T> {
     if (!this.index) {
       const index = await this.client.loadIndex();
@@ -165,13 +165,13 @@ export class LazyCatalog implements Catalog {
     }
     this.assertCurrentVersion();
     const version = this.index!.contentHash;
-    const run = async (reload: boolean) => {
+    const run = async (reload: boolean, refreshed: boolean) => {
       await this.loadForEvents(events, reload);
       this.assertCurrentVersion();
-      return operation();
+      return operation(refreshed);
     };
     try {
-      return await run(false);
+      return await run(false, false);
     } catch (error) {
       if (!(error instanceof ContentDependentError || error instanceof ContentVersionBehind ||
           error instanceof FragmentNotLoaded || (error instanceof ContentLoadError && error.kind !== 'network'))) throw error;
@@ -183,7 +183,7 @@ export class LazyCatalog implements Catalog {
     }
     this.installIndex(refreshed);
     try {
-      return await run(refreshed.contentHash === version);
+      return await run(refreshed.contentHash === version, true);
     } catch (error) {
       if (error instanceof FragmentNotLoaded) throw new ContentVersionBehind(error.id, error);
       if (error instanceof ContentLoadError && error.kind !== 'network') throw new ContentVersionBehind(error.path, error);
