@@ -281,6 +281,47 @@ test('rejects partial replay before an unloaded indexed exercise can lose XP', a
   assert.deepEqual(accumulator.snapshot, reduceEvents([attempt], catalog));
 });
 
+test('revalidates when a new study exercise is missing from an existing chapter', async () => {
+  const chapterId = 'G.A0.01';
+  const exercise = catalog.studyChapters.get(chapterId)!.exercises.find(item =>
+    item.mode === 'practice' && item.answers.length > 0)!;
+  const current = await fixture().client.loadIndex();
+  const old = structuredClone(current);
+  old.contentHash = 'old';
+  old.bundlePaths[`deep/${chapterId}.json`] = `old/deep/${chapterId}.json`;
+  delete old.exerciseOwner[exercise.id];
+  let published = false;
+  const requests: string[] = [];
+  const client = createContentClient(async path => {
+    requests.push(path);
+    if (path === indexPath) return Response.json(published ? current : old);
+    if (path !== `/content/old/deep/${chapterId}.json`) return fetchFromDisk(path);
+    const bundle = await (await fetchFromDisk(itemPath('deep', chapterId))).json() as Awaited<ReturnType<typeof client.loadChapter>>;
+    bundle.chapter.exercises = bundle.chapter.exercises.filter(item => item.id !== exercise.id);
+    return Response.json(bundle);
+  });
+  const lazy = new LazyCatalog(client);
+  const attempt: LearningEvent = {
+    id: 'new-chapter-exercise', at: '2025-12-01T15:00:00.000Z', type: 'study',
+    payload: { chapterId, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0] },
+  };
+  await assert.rejects(lazy.preloadForEvents([attempt]), { name: 'ContentVersionBehind', id: exercise.id });
+  assert.deepEqual(requests, [indexPath, `/content/old/deep/${chapterId}.json`, indexPath]);
+  const accumulator = createAccumulator(lazy);
+  const before = JSON.stringify(accumulator.snapshot);
+  assert.throws(() => lazy.assertPreloaded([attempt]), ContentVersionBehind);
+  assert.throws(() => validateEvent(attempt, lazy, accumulator.snapshot), ContentVersionBehind);
+  assert.throws(() => accumulator.append(attempt), ContentVersionBehind);
+  assert.equal(JSON.stringify(accumulator.snapshot), before);
+
+  published = true;
+  await assert.rejects(lazy.preloadForEvents([attempt]), ContentVersionChanged);
+  const fresh = new LazyCatalog(client);
+  await fresh.preloadForEvents([attempt]);
+  assert.deepEqual(requests.slice(-2), [indexPath, itemPath('deep', chapterId)]);
+  assert.equal(validateWithBoth([attempt], fresh)[0].payload.status, 'correct');
+});
+
 test('validates and replays 5,000 seeded events byte for byte with the full catalog', async () => {
   const raw: LearningEvent[] = [];
   const { events, rejections } = generate(5000, 1, (event: LearningEvent) => raw.push(event));

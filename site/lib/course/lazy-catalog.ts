@@ -56,13 +56,17 @@ class FragmentMap<T> extends Map<string, T> {
   }
 
   override has(id: string): boolean {
-    if (super.has(id)) return true;
+    if (this.hasLoaded(id)) return true;
     if (this.requiresLoad(id)) throw new FragmentNotLoaded(id);
     return false;
   }
 
   override get(id: string): T | undefined {
     return this.has(id) ? super.get(id) : undefined;
+  }
+
+  hasLoaded(id: string): boolean {
+    return super.has(id);
   }
 }
 
@@ -193,40 +197,55 @@ export class LazyCatalog implements Catalog {
     this.index = index;
   }
 
+  private requireItem(fragment: Fragment | undefined, id: string, items: FragmentMap<unknown>): Dependency {
+    if (!fragment || (this.loaded.has(fragment.join('/')) && !items.hasLoaded(id))) return id;
+    return fragment;
+  }
+
   // A string denotes an unresolved ID. Undefined means the index or event is sufficient.
   private dependencyForEvent(event: LearningEvent): Dependency {
     const p = event?.payload;
     if (!p) return;
     const { fragmentOwners: owners } = this.index!;
     switch (event.type) {
-      case 'study':
-        if (typeof p.chapterId === 'string') return this.chapterIds.has(p.chapterId) ? ['deep', p.chapterId] : p.chapterId;
-        break;
+      case 'study': {
+        if (typeof p.chapterId !== 'string') break;
+        const owner: Fragment | undefined = this.chapterIds.has(p.chapterId) ? ['deep', p.chapterId] : undefined;
+        const chapter = this.requireItem(owner, p.chapterId, this.studyChapters);
+        if (typeof chapter === 'string' || !this.studyChapters.hasLoaded(p.chapterId)) return chapter;
+        const { exercises } = this.studyChapters.get(p.chapterId)!;
+        if (p.action === 'attempt' && typeof p.exerciseId === 'string' && !exercises.some(item => item.id === p.exerciseId)) {
+          return p.exerciseId;
+        }
+        return chapter;
+      }
       case 'attempt':
       case 'report':
-        if (typeof p.exerciseId === 'string') return lookup(owners.exerciseBundles, p.exerciseId) ?? p.exerciseId;
+        if (typeof p.exerciseId === 'string') {
+          return this.requireItem(lookup(owners.exerciseBundles, p.exerciseId), p.exerciseId, this.exercises);
+        }
         break;
       case 'assist':
       case 'draft': {
         if (typeof p.key !== 'string') break;
         const owner = lookup(owners.exerciseBundles, p.key);
-        if (owner) return owner;
+        if (owner) return this.requireItem(owner, p.key, this.exercises);
         if (event.type === 'assist' && this.lessonIds.has(p.key)) return;
         return p.key;
       }
       case 'writing':
-        if (typeof p.taskId === 'string') return lookup(owners.writing, p.taskId) ?? p.taskId;
+        if (typeof p.taskId === 'string') return this.requireItem(lookup(owners.writing, p.taskId), p.taskId, this.writingTasks);
         break;
       case 'mission':
       case 'realLife': {
         if (typeof p.missionId !== 'string') break;
         const checkpoint = lookup(owners.missions, p.missionId);
-        return checkpoint ? ['lesson', checkpoint] : p.missionId;
+        return this.requireItem(checkpoint ? ['lesson', checkpoint] : undefined, p.missionId, this.missions);
       }
       case 'wordReview': {
         if (p.mode === 'recall' && typeof p.wordId === 'string' && !p.wordId.startsWith('custom.')) {
           const level = lookup(owners.words, p.wordId);
-          return level ? ['dict', level] : p.wordId;
+          return this.requireItem(level ? ['dict', level] : undefined, p.wordId, this.wordRecall);
         }
         // Recognition uses the index, and custom cards come from the snapshot.
       }
@@ -246,11 +265,16 @@ export class LazyCatalog implements Catalog {
       case 'endingReview': {
         if (typeof p.cardId !== 'string') break;
         const group = lookup(owners.endings, p.cardId);
-        return group ? ['endings', group] : p.cardId;
+        return this.requireItem(group ? ['endings', group] : undefined, p.cardId, this.endingCards);
       }
       case 'exam':
         if (p.action === 'start' && typeof p.paperId === 'string') {
-          return this.examIds.has(p.paperId) ? ['exam', p.paperId] : p.paperId;
+          if (!this.examIds.has(p.paperId)) return p.paperId;
+          const fragment: Fragment = ['exam', p.paperId];
+          if (typeof p.paperVersion === 'string') {
+            return this.requireItem(fragment, `${p.paperId}@${p.paperVersion}`, this.examPapers);
+          }
+          return fragment;
         }
         break;
     }
