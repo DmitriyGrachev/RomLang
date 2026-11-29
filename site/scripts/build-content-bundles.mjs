@@ -130,12 +130,17 @@ function routeProjection() {
 
 export function buildContentBundles(out) {
   const items = new Map();
-  const add = (group, id, value) => {
+  const exerciseBundles = new Map();
+  const add = (group, id, value, exercises = []) => {
     assert.match(id, /^[\p{L}\d._-]+$/u);
     assert(id !== '.' && id !== '..', `Invalid content ID: ${id}`);
     const path = `${group}/${id}.json`;
     assert(!items.has(path), `Duplicate bundle path: ${path}`);
     items.set(path, json(value));
+    for (const exercise of exercises) {
+      assert(!exerciseBundles.has(exercise.id), `Duplicate exercise bundle: ${exercise.id}`);
+      exerciseBundles.set(exercise.id, [group, id]);
+    }
   };
 
   for (const chapter of deepChapters) {
@@ -158,16 +163,17 @@ export function buildContentBundles(out) {
           missions: missions.filter(mission => mission.moduleId === moduleId).map(mission => ({
             mission, teaching: teachingForMission(mission),
           })),
-        });
+        }, lesson.exercises);
       } else {
         const words = dictionary.filter(word => word.moduleId === moduleId);
+        const practice = practiceTopics.find(topic => topic.id === meta.id);
         add('lesson', meta.id, {
           lesson,
           moduleId,
           teaching: teachingForLesson(lesson, words),
           theory: theoryExtensions.get(meta.id),
-          practice: practiceTopics.find(topic => topic.id === meta.id),
-        });
+          practice,
+        }, [...lesson.exercises, ...(practice?.exercises ?? [])]);
       }
       return {...base, prerequisites: meta.prerequisites, moduleOrder: i + 1};
     });
@@ -178,9 +184,9 @@ export function buildContentBundles(out) {
       unit,
       workshops: academyWritingTasks.filter(task => task.unitId === unit.id && task.id !== unit.writing.id),
       sources: Object.fromEntries(unit.sourceIds.map(id => [id, academySources[id]])),
-    });
+    }, [...unit.exercises, ...unit.checkpoint, ...unit.readings.flatMap(reading => reading.questions)]);
   }
-  for (const unit of lifeUnits) add('life', unit.id, unit);
+  for (const unit of lifeUnits) add('life', unit.id, unit, unit.exercises);
   const papers = [...catalog.examPapers.values()];
   const examMetadata = [];
   for (const id of new Set(papers.map(paper => paper.id))) {
@@ -193,7 +199,9 @@ export function buildContentBundles(out) {
     });
     examMetadata.push(identify(examPaperMap.get(id) ?? editions.at(-1)));
   }
-  add('exam', 'legacy-b2', {legacy: examB2});
+  add('exam', 'legacy-b2', {legacy: examB2}, [
+    ...examB2.grammar, ...examB2.reading.flatMap(reading => reading.questions),
+  ]);
   examMetadata.push({id: 'legacy-b2', title: examB2.title});
   for (const {level} of levels) {
     const words = dictionary.filter(word => word.moduleId.split('.')[0] === level);
@@ -243,14 +251,7 @@ export function buildContentBundles(out) {
       ...deepChapters.flatMap(chapter => chapter.exercises.map(({id}) => [id, chapter.id])),
     ]),
     fragmentOwners: {
-      exercises: Object.fromEntries([
-        ...exerciseOwner.entries().map(([id, owner]) => [
-          id, [academyMap.has(owner) ? 'academy' : 'lesson', owner],
-        ]),
-        ...lifeUnits.flatMap(unit => unit.exercises.map(({id}) => [id, ['life', unit.id]])),
-        ...[...examB2.grammar, ...examB2.reading.flatMap(reading => reading.questions)]
-          .map(({id}) => [id, ['exam', 'legacy-b2']]),
-      ]),
+      exerciseBundles: Object.fromEntries(exerciseBundles),
       words: Object.fromEntries(dictionary.map(word => [word.id, word.moduleId.split('.')[0]])),
       endings: Object.fromEntries(endingCards.map(card => [card.id, card.group])),
       missions: Object.fromEntries(missions.map(mission => [

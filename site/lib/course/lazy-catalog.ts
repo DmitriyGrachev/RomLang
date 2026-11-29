@@ -89,10 +89,10 @@ export class LazyCatalog implements Catalog {
         break;
       case 'attempt':
       case 'report':
-        return lookup(owners.exercises, p.exerciseId);
+        return lookup(owners.exerciseBundles, p.exerciseId);
       case 'assist':
       case 'draft':
-        return lookup(owners.exercises, p.key);
+        return lookup(owners.exerciseBundles, p.key);
       case 'writing':
         return lookup(owners.writing, p.taskId);
       case 'mission':

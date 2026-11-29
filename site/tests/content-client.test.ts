@@ -85,6 +85,21 @@ function validateWithBoth(rawEvents: LearningEvent[], lazy: LazyCatalog) {
   return full.snapshot.events;
 }
 
+test('preloads a cold attempt from its life bundle despite its teaching lesson owner', async () => {
+  const { client, lazy, requests } = fixture();
+  const exerciseId = 'A1.22.e501';
+  assert.equal((await client.loadIndex()).exerciseOwner[exerciseId], 'A1.22');
+  const attempt: LearningEvent = {
+    id: 'pending.life',
+    at: '2025-12-01T15:00:00.000Z',
+    type: 'attempt',
+    payload: { exerciseId, answer: catalog.exercises.get(exerciseId)!.answers[0] },
+  };
+  await lazy.preloadForEvents([attempt]);
+  assert.deepEqual(requests, [indexPath, itemPath('life', 'LIFE.A1.SHOP')]);
+  assert.equal(validateWithBoth([attempt], lazy).length, 1);
+});
+
 test('validates and replays 5,000 seeded events byte for byte with the full catalog', async () => {
   const raw: LearningEvent[] = [];
   const { events, rejections } = generate(5000, 1, (event: LearningEvent) => raw.push(event));

@@ -72,7 +72,7 @@ export type ContentIndex = {
   exams: { id: string; title: string }[];
   exerciseOwner: IdMap<string>;
   fragmentOwners: {
-    exercises: IdMap<Owner<'lesson' | 'academy' | 'life' | 'exam'>>;
+    exerciseBundles: IdMap<Owner<'lesson' | 'academy' | 'life' | 'exam'>>;
     words: IdMap<Level>;
     endings: IdMap<EndingGroup>;
     missions: IdMap<string>;

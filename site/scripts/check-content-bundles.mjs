@@ -48,7 +48,7 @@ function verifyHash(files) {
 
 const serialized = value => JSON.parse(JSON.stringify(value));
 
-function verifyMembership(items) {
+function verifyMembership(items, exerciseBundles) {
   const seen = new Map();
   const exerciseFiles = new Map();
   const record = (kind, id, value, path) => {
@@ -103,6 +103,10 @@ function verifyMembership(items) {
       seen.delete(key);
     }
   };
+  assert.equal(Object.keys(exerciseBundles).length, catalog.exercises.size);
+  for (const id of catalog.exercises.keys()) {
+    assert.equal(exerciseBundles[id]?.join('/') + '.json', seen.get('exercise:' + id)?.path, id);
+  }
   expected('exercise', catalog.exercises);
   expected('exercise', [...catalog.studyChapters.values()].flatMap(chapter =>
     chapter.exercises.map(item => [item.id, item])));
@@ -262,7 +266,8 @@ try {
   buildContentBundles(second);
   const files = readBundles(first);
   assert.deepStrictEqual(files, readBundles(second), 'Generated outputs differ between runs');
-  verifyMembership(verifyHash(files));
+  const index = JSON.parse(files.get('index.json'));
+  verifyMembership(verifyHash(files), index.fragmentOwners.exerciseBundles);
   const {generatedCount, supplementalCount} = await verifyGrading(JSON.parse(files.get('grading-catalog.json')));
   console.log(`Verified ${files.size} files, SHA-256 and deterministic output.`);
   console.log(`${generatedCount} benchmark events + ${supplementalCount} supplemental events, 0 grading, validation or replay differences.`);
