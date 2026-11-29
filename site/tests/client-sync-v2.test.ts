@@ -209,6 +209,28 @@ test('a surviving tab exports and retries another tab’s durable queue and conf
   assert.deepEqual((await remote.cache().read())?.pending, []);
 });
 
+test('an account-scoped broadcast prompts another tab to read the durable queue', {timeout: 2000}, async t => {
+  Object.defineProperty(globalThis, 'window', {configurable: true, value: {}});
+  t.after(() => {Reflect.deleteProperty(globalThis, 'window')});
+  const remote = await fixture();
+  const first = remote.client();
+  const other = remote.client();
+  const differentAccount = remote.client(await learningAccountScope('different'));
+  await Promise.all([first.initialize(), other.initialize(), differentAccount.initialize()]);
+  const received = Promise.withResolvers<void>();
+  t.after(other.subscribe(() => {
+    if (other.getState().hasPending) received.resolve();
+  }));
+  let foreignUpdates = 0;
+  t.after(differentAccount.subscribe(() => {foreignUpdates++}));
+  remote.goOffline(true);
+  const event = first.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  await first.retry();
+  await received.promise;
+  assert.equal(other.getState().snapshot.study[0].id, event.id);
+  assert.equal(foreignUpdates, 0);
+});
+
 test('an answer waits for durable enqueue before dispatch or checkpoint completion', async () => {
   const remote = await fixture();
   const disk = remote.cache();

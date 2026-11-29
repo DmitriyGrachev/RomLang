@@ -238,7 +238,7 @@ export function createLearningSyncV2(
       sending.clear();
     }
     const fold = resumeEnvelope(catalog, base!.envelope);
-    const accepted = ack.accepted.map(({key: _key, ...event}) => event);
+    const accepted = ack.accepted.map(({id, type, at, payload}) => ({id, type, at, payload}));
     if (ack.rebase || ack.accepted.length !== batch.length ||
       ack.revision !== base!.envelope.revision + ack.accepted.length ||
       ack.accepted.some(({key, ...event}) => {
@@ -292,10 +292,11 @@ export function createLearningSyncV2(
       try {
         await ensureHydrated();
         await enqueued;
-        await mergeQueue();
         if (!ready || refresh) {
           ready = false;
           await load();
+        } else {
+          await mergeQueue();
         }
         let maximum = 100;
         while (true) {
@@ -394,7 +395,7 @@ export function createLearningSyncV2(
       await mergeQueue();
       try {
         const cached = await cache?.readReceipts();
-        if (cached) checkpointReceipts = retainCheckpointReceipts(cached, checkpointReceipts);
+        if (cached) checkpointReceipts = retainCheckpointReceipts(checkpointReceipts, cached);
       } catch {
         memoryOnly();
       }

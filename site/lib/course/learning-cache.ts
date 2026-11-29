@@ -98,13 +98,14 @@ export function createLearningCache(factory: IDBFactory, accountScope: string): 
 
   return {
     notifyQueueChanged() {
-      if (watcher) {
-        watcher.postMessage(null);
-        return;
+      const channel = watcher ?? openChannel();
+      try {
+        channel?.postMessage(null);
+      } catch {
+        // Notification failure does not affect the committed queue.
+      } finally {
+        if (!watcher) channel?.close();
       }
-      const channel = openChannel();
-      channel?.postMessage(null);
-      channel?.close();
     },
     watchQueue(onChange) {
       const channel = openChannel();
