@@ -7,6 +7,7 @@
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {arch, cpus, platform, release} from 'node:os';
+import {pathToFileURL} from 'node:url';
 import {isDeepStrictEqual, parseArgs} from 'node:util';
 import {gzipSync} from 'node:zlib';
 import {learningAccountScope} from '../lib/course/account-scope.ts';
@@ -48,7 +49,7 @@ function seededRandom(seed) {
   };
 }
 
-function generate(size, seed) {
+export function generate(size, seed) {
   const next = seededRandom(seed);
   const random = () => next() / 2 ** 32;
   const pick = values => values[Math.floor(random() * values.length)];
@@ -241,34 +242,36 @@ function benchmark(size, seed) {
   return {size, accepted: events.length, mix, rejections, batchRejections, roundTrip, medians};
 }
 
-const {values} = parseArgs({options: {
-  sizes: {type: 'string', default: '1000,5000,20000,50000'},
-  seed: {type: 'string', default: '1'},
-  json: {type: 'string'},
-}});
-const sizes = values.sizes.split(',').map(Number);
-const seed = Number(values.seed);
-assert(sizes.every(size => Number.isSafeInteger(size) && size > 0), 'Expected positive integer --sizes');
-assert(/^\d+$/.test(values.seed) && seed <= 0xffffffff, 'Expected an unsigned 32-bit integer --seed');
-const rows = sizes.map(size => benchmark(size, seed));
-const report = {seed, runs, batchSize, courseVersion, machine: {
-  node: process.version, platform: platform(), release: release(), arch: arch(), cpu: cpus()[0]?.model,
-}, rows};
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const {values} = parseArgs({options: {
+    sizes: {type: 'string', default: '1000,5000,20000,50000'},
+    seed: {type: 'string', default: '1'},
+    json: {type: 'string'},
+  }});
+  const sizes = values.sizes.split(',').map(Number);
+  const seed = Number(values.seed);
+  assert(sizes.every(size => Number.isSafeInteger(size) && size > 0), 'Expected positive integer --sizes');
+  assert(/^\d+$/.test(values.seed) && seed <= 0xffffffff, 'Expected an unsigned 32-bit integer --seed');
+  const rows = sizes.map(size => benchmark(size, seed));
+  const report = {seed, runs, batchSize, courseVersion, machine: {
+    node: process.version, platform: platform(), release: release(), arch: arch(), cpu: cpus()[0]?.model,
+  }, rows};
 
-const count = reasons => Object.values(reasons).reduce((sum, value) => sum + value, 0);
-const ms = value => value === null ? '—' : value.toFixed(2);
-const mib = value => value === null ? '—' : (value / 2 ** 20).toFixed(2);
-console.log('| N | Rejected history / batch | GET ms | POST ms | Full raw B | Full gzip B | Without events raw B | Without events gzip B | GET heap Δ MiB | POST heap Δ MiB |');
-console.log('| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
-for (const {size, rejections, batchRejections, medians: m} of rows) {
-  console.log(`| ${size} | ${count(rejections)} / ${count(batchRejections)} | ${ms(m.getMs)} | ${ms(m.postMs)} | ${m.fullRawBytes} | ${m.fullGzipBytes} | ${m.withoutEventsRawBytes} | ${m.withoutEventsGzipBytes} | ${mib(m.getHeapBytes)} | ${mib(m.postHeapBytes)} |`);
-}
-for (const {size, mix, rejections, batchRejections, roundTrip} of rows) {
-  console.log(`\nN=${size} mix ${JSON.stringify(mix)}`);
-  console.log(`N=${size} JSON round-trip ${JSON.stringify(roundTrip)}`);
-  if (count(rejections) || count(batchRejections)) {
-    console.error(`N=${size} validation failures ${JSON.stringify({history: rejections, post: batchRejections})}`);
-    process.exitCode = 1;
+  const count = reasons => Object.values(reasons).reduce((sum, value) => sum + value, 0);
+  const ms = value => value === null ? '—' : value.toFixed(2);
+  const mib = value => value === null ? '—' : (value / 2 ** 20).toFixed(2);
+  console.log('| N | Rejected history / batch | GET ms | POST ms | Full raw B | Full gzip B | Without events raw B | Without events gzip B | GET heap Δ MiB | POST heap Δ MiB |');
+  console.log('| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+  for (const {size, rejections, batchRejections, medians: m} of rows) {
+    console.log(`| ${size} | ${count(rejections)} / ${count(batchRejections)} | ${ms(m.getMs)} | ${ms(m.postMs)} | ${m.fullRawBytes} | ${m.fullGzipBytes} | ${m.withoutEventsRawBytes} | ${m.withoutEventsGzipBytes} | ${mib(m.getHeapBytes)} | ${mib(m.postHeapBytes)} |`);
   }
+  for (const {size, mix, rejections, batchRejections, roundTrip} of rows) {
+    console.log(`\nN=${size} mix ${JSON.stringify(mix)}`);
+    console.log(`N=${size} JSON round-trip ${JSON.stringify(roundTrip)}`);
+    if (count(rejections) || count(batchRejections)) {
+      console.error(`N=${size} validation failures ${JSON.stringify({history: rejections, post: batchRejections})}`);
+      process.exitCode = 1;
+    }
+  }
+  if (values.json) writeFileSync(values.json, JSON.stringify(report, null, 2) + '\n');
 }
-if (values.json) writeFileSync(values.json, JSON.stringify(report, null, 2) + '\n');

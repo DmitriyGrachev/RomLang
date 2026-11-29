@@ -4,7 +4,7 @@ import {deepChapterMap} from '../lib/course/deep.ts';
 import {nextStudyReview, objectiveProgress} from '../lib/course/deep-engine.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
-import {practiceItems} from '../lib/course/practice-draft.ts';
+import {practiceItems, readPracticeDraft, savePracticeDraft} from '../lib/course/practice-draft.ts';
 import {createAccumulator, emptySnapshot, reduceEvents, validateEvent, type Catalog} from '../lib/course/records.ts';
 import {
   buildDailyQueue, endingSource, maintenanceSteps, objectiveSource, wordSource,
@@ -65,8 +65,8 @@ function seedA0() {
   const help = (item: DeepExercise, days: number, chapterVersion?: string) => {
     record('study', atDay(days), {chapterId: chapter.id, action: 'help', targetId: item.id, chapterVersion});
   };
-  const due = (days: number) => objectiveSource.items(snapshot, Date.parse(atDay(days)), activeCatalog);
-  return {chapter, goal, controls, delayed, recovery, snapshot, attempt, help, due};
+  const due = (days: number, accountScope?: string) => objectiveSource.items(snapshot, Date.parse(atDay(days)), activeCatalog, accountScope);
+  return {chapter, goal, controls, delayed, recovery, snapshot, attempt, help, due, activeCatalog};
 }
 
 test('maintenance checks the retention exercise that objective practice will actually serve', t => {
@@ -129,6 +129,96 @@ test('a failed control retry keeps its deadline when the retention alternative c
   served.forEach(item => attempt(item, 30));
   assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.at(-1)?.exerciseId, failed.id);
   assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.at(-1)?.reassessment, true);
+});
+
+test('retention review keeps the control warm-up needed to restore independence and retention', t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(40))});
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, due} = seedA0();
+  attempt(controls[0], 0);
+  attempt(controls[1], 0, 'greșit');
+  attempt(delayed, 1, 'greșit');
+  attempt(recovery, 2, 'greșit');
+
+  const progress = () => objectiveProgress(chapter, snapshot.study)[0];
+  assert.equal(progress().independent, false);
+  assert.equal(progress().retained, false);
+  const [review] = due(40);
+  assert.equal(review.route, `${chapter.id}~retention~${goal}`);
+  const served = readPracticeDraft(null, review.route!, chapter, 'retention', snapshot.study, goal);
+  assert.deepEqual(served.ids, [controls[0].id, delayed.id]);
+  assert.equal(review.exerciseId, served.ids[served.index]);
+
+  attempt(controls[0], 40);
+  assert.equal(progress().independent, false);
+  attempt(delayed, 40);
+  assert.equal(progress().independent, true);
+  assert.equal(progress().retained, true);
+  assert.deepEqual(progress().evidence.slice(-2).map(e => e.exerciseId), served.ids);
+});
+
+test('the control route keeps its original order when only the second exercise can earn credit', () => {
+  const {chapter, goal, controls, snapshot, attempt, due} = seedA0();
+  attempt(controls[0], 0, 'greșit');
+  const [review] = due(1);
+  const served = readPracticeDraft(null, review.route!, chapter, 'control', snapshot.study, goal);
+  assert.deepEqual(served.ids, controls.map(item => item.id));
+  assert.equal(review.exerciseId, controls[0].id);
+  controls.forEach(item => attempt(item, 1));
+  assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence.map(e => e.exerciseId), served.ids);
+});
+
+test('an accepted retention failure 30 seconds ahead still selects recovery in both entry points', t => {
+  const now = Date.parse(atDay(3));
+  t.mock.timers.enable({apis: ['Date'], now});
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, due} = seedA0();
+  controls.forEach(item => attempt(item, 0));
+  attempt(delayed, 3 + 30_000 / dayMs, 'greșit');
+  assert.equal(Date.parse(snapshot.study.at(-1)!.at), now + 30_000);
+
+  const [review] = due(3);
+  const served = readPracticeDraft(null, review.route!, chapter, 'retention', snapshot.study, goal);
+  assert.deepEqual(served.ids, [recovery.id]);
+  assert.equal(review.exerciseId, recovery.id);
+  attempt(recovery, 3);
+  assert.ok(objectiveProgress(chapter, snapshot.study)[0].evidence.some(e => e === snapshot.study.at(-1)));
+});
+
+test('a saved retention draft blocks queue credit until the actual route can serve a creditable exercise', t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(103))});
+  const storage = new Map<string, string>();
+  const priorWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', {configurable: true, value: {sessionStorage: {
+    getItem: (key: string) => storage.get(key),
+    setItem: (key: string, value: string) => storage.set(key, value),
+  }}});
+  t.after(() => {
+    if (priorWindow) Object.defineProperty(globalThis, 'window', priorWindow);
+    else Reflect.deleteProperty(globalThis, 'window');
+  });
+
+  const {chapter, goal, controls, delayed, recovery, snapshot, attempt, due, activeCatalog} = seedA0();
+  const accountScope = 'a'.repeat(64);
+  const route = `${chapter.id}~retention~${goal}`;
+  const read = () => readPracticeDraft(accountScope, route, chapter, 'retention', snapshot.study, goal);
+  controls.forEach(item => attempt(item, -1));
+  const saved = read();
+  assert.deepEqual(saved.ids, [delayed.id]);
+  savePracticeDraft(accountScope, route, saved);
+  for (const days of [0, 21, 42, 101]) attempt(delayed, days);
+
+  assert.equal(due(103)[0].exerciseId, recovery.id);
+  assert.deepEqual(read(), saved);
+  assert.deepEqual(buildDailyQueue([objectiveSource], snapshot, activeCatalog, Date.now(), 1, accountScope).items, []);
+  const before = objectiveProgress(chapter, snapshot.study)[0].evidence;
+  attempt(delayed, 103);
+  assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence, before);
+  assert.deepEqual(due(103, accountScope), []);
+
+  storage.clear();
+  const [review] = due(103, accountScope);
+  assert.equal(review.route, route);
+  assert.equal(review.exerciseId, read().ids[0]);
+  assert.equal(review.exerciseId, recovery.id);
 });
 
 test('word and ending adapters reuse projected due instants for validated card histories', () => {
