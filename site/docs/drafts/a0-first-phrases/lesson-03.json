@@ -538,7 +538,8 @@
       "punctuationSensitive": true,
       "answers": [
         "De unde ești?",
-        "De unde ești tu?"
+        "De unde ești tu?",
+        "Tu de unde ești?"
       ],
       "explanation": "Обращение к другу меняет форму на ești.",
       "hint": "Проверь, чья реплика нужна."

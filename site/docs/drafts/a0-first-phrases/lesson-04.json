@@ -622,9 +622,17 @@
         "Scuzați-mă / Mulțumesc",
         "Scuzați-mă/Mulțumesc",
         "Scuzați-mă/ Mulțumesc",
-        "Scuzați-mă /Mulțumesc"
+        "Scuzați-mă /Mulțumesc",
+        "Scuzați / Mersi",
+        "Scuzați/Mersi",
+        "Scuzați/ Mersi",
+        "Scuzați /Mersi",
+        "Scuzați-mă / Mersi",
+        "Scuzați-mă/Mersi",
+        "Scuzați-mă/ Mersi",
+        "Scuzați-mă /Mersi"
       ],
-      "explanation": "Для внимания подходит Scuzați или Scuzați-mă, после получения — Mulțumesc.",
+      "explanation": "Для внимания подходит Scuzați или Scuzați-mă, после получения — Mulțumesc (нейтрально) или Mersi (разговорно).",
       "hint": "Восстанови, что нужно сделать в начале и в конце."
     },
     {

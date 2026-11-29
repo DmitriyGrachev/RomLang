@@ -416,14 +416,15 @@
       "objectiveId": "G.A0.10.o1",
       "familyId": "G.A0.10.register.question-mark",
       "mode": "practice",
-      "kind": "edit",
-      "prompt": "В записи «Cum vă numiți.» замени знак в конце, чтобы получился вопрос. Перепиши всю строку.",
+      "kind": "transform",
+      "prompt": "Официальная встреча: ты хочешь вежливо узнать имя пожилой собеседницы. Задай вопрос по-румынски.",
       "punctuationSensitive": true,
       "answers": [
-        "Cum vă numiți?"
+        "Cum vă numiți?",
+        "Cum vă cheamă?"
       ],
-      "explanation": "Вопросительный знак заменяет точку.",
-      "hint": "Слова остаются на своих местах."
+      "explanation": "С незнакомым старшим человеком — форма на «Вы»: Cum vă numiți? (или Cum vă cheamă?). Вопрос на письме заканчивается знаком «?».",
+      "hint": "Нужна вежливая форма и знак вопроса."
     },
     {
       "id": "G.A0.10.practice.05",
@@ -449,7 +450,10 @@
         "Mă numesc Ioana.",
         "Mă cheamă Ioana.",
         "Sunt Ioana.",
-        "Numele meu este Ioana."
+        "Numele meu este Ioana.",
+        "Eu mă numesc Ioana.",
+        "Eu sunt Ioana.",
+        "Numele meu e Ioana."
       ],
       "explanation": "Можно представиться с Mă numesc, Mă cheamă, Sunt или Numele meu este и своим именем.",
       "hint": "Вспомни одно из изученных начал для представления."
@@ -579,7 +583,10 @@
         "Mă numesc Elena.",
         "Mă cheamă Elena.",
         "Sunt Elena.",
-        "Numele meu este Elena."
+        "Numele meu este Elena.",
+        "Eu mă numesc Elena.",
+        "Eu sunt Elena.",
+        "Numele meu e Elena."
       ],
       "explanation": "Из поля берём Elena и добавляем формулу представления.",
       "hint": "Используй имя с бейджа в готовой фразе."
@@ -590,15 +597,16 @@
       "familyId": "G.A0.10.introduce.correct-tag",
       "mode": "control",
       "kind": "transform",
-      "prompt": "На регистрации тебя просят представиться. В этой сцене тебя зовут Андрей. Назови своё имя одним полным предложением по-румынски.",
+      "prompt": "На регистрации человек говорит: «Mă numesc Andrei Popescu.» Заполни за него анкету: впиши через / сначала Prenume, потом Nume.",
       "answers": [
-        "Mă numesc Andrei.",
-        "Mă cheamă Andrei.",
-        "Sunt Andrei.",
-        "Numele meu este Andrei."
+        "Andrei / Popescu",
+        "Andrei/Popescu",
+        "Andrei/ Popescu",
+        "Andrei /Popescu"
       ],
-      "explanation": "В полной реплике к имени Andrei добавляем формулу знакомства, например Mă numesc.",
-      "hint": "Начни с изученной формулы представления."
+      "explanation": "Prenume — личное имя (Andrei), Nume в анкете с двумя полями — фамилия (Popescu).",
+      "hint": "Сначала имя, которое называют друзья, потом фамилия.",
+      "caseSensitive": true
     },
     {
       "id": "G.A0.10.control.05",
@@ -655,7 +663,10 @@
         "Mă numesc Irina.",
         "Mă cheamă Irina.",
         "Sunt Irina.",
-        "Numele meu este Irina."
+        "Numele meu este Irina.",
+        "Eu mă numesc Irina.",
+        "Eu sunt Irina.",
+        "Numele meu e Irina."
       ],
       "explanation": "Имя Radu уже назвал партнёр. Твоя реплика сообщает имя Irina.",
       "hint": "Уточни, за кого ты говоришь в этой реплике."
