@@ -4,11 +4,19 @@ import {InvalidEventError, InvalidRequestError} from '../../../lib/course/learni
 import {LearningBusyError, type LearningStore} from '../../../lib/course/learning-store';
 import {BodyLimitError, readBoundedBody} from '../../../lib/course/request-body';
 import {createD1LearningStore} from '../../../db/learning-store';
+import {learningAccountScope} from '../../../lib/course/account-scope';
 
 export const noCache = {'Cache-Control': 'private, no-store'};
 
 export function signInRequired() {
   return NextResponse.json({error: 'Войдите через ChatGPT, чтобы сохранять прогресс.'}, {status: 401, headers: noCache});
+}
+
+export async function assertLearningReadAccountScope(request: Request, userId: string, accountScope?: string) {
+  const expected = request.headers.get('X-Learning-Account-Scope');
+  if (expected !== null && expected !== (accountScope ?? await learningAccountScope(userId))) {
+    throw new AccountScopeError();
+  }
 }
 
 export function createD1Store(): LearningStore {

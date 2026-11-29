@@ -50,11 +50,11 @@ test('export traverses ties on at and createdAt and ends on an exact page bounda
   await store.commit(user, 0, [...rows].reverse());
   await store.commit('other', 0, [stored(preference('private'))]);
   const first = await exportPage(store, user, {limit: 2});
-  assert.deepEqual(first, {events: [rows[0].event, rows[2].event], next: rows[2].key});
+  assert.deepEqual(first, {events: [rows[0].event, rows[2].event], next: rows[2].key, revision: 4});
   const second = await exportPage(store, user, {after: first.next!, limit: 2});
-  assert.deepEqual(second, {events: [rows[1].event, rows[3].event], next: null});
+  assert.deepEqual(second, {events: [rows[1].event, rows[3].event], next: null, revision: 4});
   assert.deepEqual(await exportAll(store, user, 1), [...first.events, ...second.events]);
-  assert.deepEqual(await exportPage(store, 'missing', {limit: 2}), {events: [], next: null});
+  assert.deepEqual(await exportPage(store, 'missing', {limit: 2}), {events: [], next: null, revision: 0});
   await assert.rejects(exportPage(store, user, {limit: 2001}), RangeError);
 });
 

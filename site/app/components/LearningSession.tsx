@@ -104,21 +104,24 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const priorFocus = useRef('');
   const history = learning.snapshot.study;
   const route = initial.route;
-  const guest = !learning.accountScope;
+  const {accountScope, whenQueued} = learning;
+  const guest = !accountScope;
   const guestNotice = guest ? <p className="session-guest-note" role="status">Черновик доступен до обновления страницы. Войди, чтобы сохранить результаты в аккаунте.</p> : null;
 
   const persist = useCallback((value: StudySessionState) => {
     sessionMemory.remember(value);
-    const key = studySessionStorageKey(learning.accountScope);
-    if (!key || value.accountScope !== learning.accountScope) return;
-    try {
-      window.sessionStorage.setItem(key, JSON.stringify(value));
-      setStorageWarning(false);
-    } catch {setStorageWarning(true);}
-  }, [learning.accountScope,sessionMemory]);
+    const key = studySessionStorageKey(accountScope);
+    if (!key || value.accountScope !== accountScope) return;
+    void whenQueued().then(durable => {
+      if (!durable || roundRef.current !== value) return;
+      try {
+        window.sessionStorage.setItem(key, JSON.stringify(value));
+        setStorageWarning(false);
+      } catch {setStorageWarning(true);}
+    });
+  }, [accountScope,whenQueued,sessionMemory]);
 
   const commit = useCallback((value: StudySessionState) => {
-    // Write in the interaction itself: navigating to the textbook may unmount this component.
     roundRef.current = value;
     setRound(value);
     persist(value);

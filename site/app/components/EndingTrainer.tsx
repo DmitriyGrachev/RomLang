@@ -5,66 +5,43 @@ import {ArrowLeft, ArrowRight, Check, Layers, RotateCcw} from 'lucide-react';
 import {rateCard, startCardsRound, summarizeCardsRound} from '../../lib/course/cards';
 import type {CardRoundOutcome, CardsRound} from '../../lib/course/cards';
 import {russianCount} from '../../lib/course/curriculum';
+import {endingRoundOutcome, restoreEndingCheckpoint, type EndingCheckpoint} from '../../lib/course/ending-round';
 import type {EndingCard, EndingGroup} from '../../lib/course/ending-cards';
 import {buildEndingRound, endingCardMap, endingGroups, endingRoundSize, gradeEndingAnswer} from '../../lib/course/ending-practice';
 import type {Grade, LearningEvent, Snapshot} from '../../lib/course/types';
 import {scheduleWordPractice} from '../../lib/course/word-memory';
 import type {Navigate} from './CourseApp';
 import type {Learning} from './useLearning';
+import {useRoundReceipts} from './useRoundReceipts';
 import '../ending-trainer.css';
 
 type Group = EndingGroup | 'all';
 type Scope = 'all' | 'due';
 type Props = {learning: Learning; navigate: Navigate; initialGroup?: EndingGroup};
 type Feedback = Grade & {revealed: boolean};
-type Checkpoint = {group: Group; scope: Scope; started: number; ids: string[]; events: string[]};
 const groups: Group[] = ['all', ...endingGroups];
 const label = (group: Group) => group === 'all' ? 'Все формы' : group === 'articles' ? 'Артикли' : `Глаголы на -${group}`;
 const cardCount = (count: number) => russianCount(count, ['карточка', 'карточки', 'карточек']);
 const day = 86_400_000;
 
-function outcome(cardId: string, grade: Grade, assisted: boolean, at: string): CardRoundOutcome {
-  return {cardId, correct: grade.correct, spelling: grade.spelling, assisted, at, mode: 'recall', source: 'checked'};
-}
-
-// Rebuild the queue from the actual account history. The tab stores only card and event IDs.
-function restore(key: string | null, history: LearningEvent[]) {
-  if (!key || typeof window === 'undefined') return null;
-  try {
-    const raw = sessionStorage.getItem(key);
-    if (!raw || raw.length > 12000) return null;
-    const saved: Checkpoint = JSON.parse(raw);
-    if (!saved || !groups.includes(saved.group) || !['all', 'due'].includes(saved.scope) || !Number.isFinite(saved.started)
-      || Date.now() - saved.started > 7 * day || saved.started > Date.now() + 60000
-      || !Array.isArray(saved.ids) || !saved.ids.length || saved.ids.length > endingRoundSize || new Set(saved.ids).size !== saved.ids.length
-      || !Array.isArray(saved.events) || saved.events.length > saved.ids.length * 2 || new Set(saved.events).size !== saved.events.length) return null;
-    if (saved.ids.some(id => !endingCardMap.has(id) || (saved.group !== 'all' && endingCardMap.get(id)?.group !== saved.group))) return null;
-    let round = startCardsRound(saved.ids);
-    const outcomes: CardRoundOutcome[] = [];
-    const byId = new Map(history.map(event => [event.id, event]));
-    for (const id of saved.events) {
-      const event = byId.get(id);
-      if (!event || event.type !== 'endingReview' || Date.parse(event.at) < saved.started) return null;
-      const cardId = round.pending[0];
-      const result = event.payload.result as Grade | undefined;
-      if (!cardId || event.payload.cardId !== cardId || typeof result?.correct !== 'boolean') return null;
-      outcomes.push(outcome(cardId, result, event.payload.assisted === true, event.at));
-      round = rateCard(round, result.correct);
-    }
-    return {saved, round, outcomes};
-  } catch { return null; }
-}
-
 export default function EndingTrainer(props: Props) {
   if (props.learning.status === 'loading') return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p role="status">Загружаем карточки…</p></section>;
   if (props.learning.accountScope && props.learning.status === 'signin') return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p>Войди в свой аккаунт, чтобы вернуться к сохранённым карточкам.</p></section>;
-  return <TrainerWorkspace key={`${props.learning.accountScope ?? 'guest'}:${props.initialGroup ?? 'all'}`} {...props}/>;
+  return <TrainerRecovery key={`${props.learning.accountScope ?? 'guest'}:${props.initialGroup ?? 'all'}`} {...props}/>;
 }
 
-function TrainerWorkspace({learning, navigate, initialGroup}: Props) {
+function TrainerRecovery(props: Props) {
+  const {learning, initialGroup} = props;
+  const key = learning.accountScope ? `romana:endings:v1:${learning.accountScope}:${initialGroup ?? 'all'}` : null;
+  const {result, retry} = useRoundReceipts(key, 'events', 12_000, endingRoundSize * 2, learning.receipts);
+  if (result instanceof Error) return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p role="alert">{result.message}</p><button onClick={retry}>Повторить загрузку</button></section>;
+  if (!result) return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p role="status">Загружаем сохранённый подход…</p></section>;
+  return <TrainerWorkspace {...props} checkpointKey={key} history={result}/>;
+}
+
+function TrainerWorkspace({learning, navigate, initialGroup, checkpointKey: key, history}: Props & {checkpointKey: string | null; history: {raw: string | null; events: LearningEvent[]}}) {
   const guest = !learning.accountScope;
-  const key = guest ? null : `romana:endings:v1:${learning.accountScope}:${initialGroup ?? 'all'}`;
-  const [restored] = useState(() => restore(key, learning.snapshot.events));
+  const [restored] = useState(() => restoreEndingCheckpoint(history.raw, history.events, Date.now()));
   const [group, setGroup] = useState<Group>(restored?.saved.group ?? initialGroup ?? 'all');
   const [scope, setScope] = useState<Scope>(restored?.saved.scope ?? 'all');
   const [round, setRound] = useState<CardsRound | null>(restored?.round ?? null);
@@ -76,7 +53,7 @@ function TrainerWorkspace({learning, navigate, initialGroup}: Props) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState(restored ? 'Сохранённые ответы этого подхода учтены.' : '');
   const [now, setNow] = useState(Date.now);
-  const checkpoint = useRef<Checkpoint | null>(restored?.saved ?? null);
+  const checkpoint = useRef<EndingCheckpoint | null>(restored?.saved ?? null);
   const submitted = useRef(false);
   const field = useRef<HTMLInputElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
@@ -94,13 +71,16 @@ function TrainerWorkspace({learning, navigate, initialGroup}: Props) {
     return () => clearInterval(timer);
   }, []);
 
-  function save(value: Checkpoint | null) {
+  function save(value: EndingCheckpoint | null) {
     checkpoint.current = value;
     if (!key) return;
-    try {
-      if (value) sessionStorage.setItem(key, JSON.stringify(value));
-      else sessionStorage.removeItem(key);
-    } catch { setNotice('Браузер не сохранил место в подходе. Проверенные ответы видны в истории аккаунта после синхронизации.'); }
+    void learning.whenQueued().then(durable => {
+      if (checkpoint.current !== value || (!durable && value)) return;
+      try {
+        if (value) sessionStorage.setItem(key, JSON.stringify(value));
+        else sessionStorage.removeItem(key);
+      } catch { setNotice('Браузер не сохранил место в подходе. Проверенные ответы видны в истории аккаунта после синхронизации.'); }
+    });
   }
 
   function clearAnswer() {
@@ -142,7 +122,7 @@ function TrainerWorkspace({learning, navigate, initialGroup}: Props) {
         assisted = event.payload.assisted === true;
         if (checkpoint.current) save({...checkpoint.current, events: [...checkpoint.current.events, event.id]});
       }
-      const checked = outcome(current.id, result, assisted, at);
+      const checked = endingRoundOutcome(current.id, result, assisted, at);
       setOutcomes(prev => [...prev, checked]);
       setFeedback({...result, revealed});
       setError('');

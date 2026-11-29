@@ -8,21 +8,25 @@ export const EXPORT_PAGE_LIMIT = LEARNING_PAGE_LIMIT;
 export const EVENT_IDS_LIMIT = 200;
 export const IMPORT_EVENTS_LIMIT = 5000;
 
+export type LearningExportPage = {events: LearningEvent[]; next: OrderKey | null; revision: number};
+
 export async function exportPage(
   store: LearningStore,
   userId: string,
   {after, limit}: {after?: OrderKey; limit: number},
-): Promise<{events: LearningEvent[]; next: OrderKey | null}> {
+): Promise<LearningExportPage> {
   if (!Number.isInteger(limit) || limit < 1 || limit > EXPORT_PAGE_LIMIT) {
     throw new RangeError('Некорректный размер страницы экспорта');
   }
+  const revision = await store.count(userId);
   for await (const {rows, hasMore} of store.readOrdered(userId, {after, limit})) {
     return {
       events: rows.map(({event}) => event),
       next: hasMore ? rows[rows.length - 1].key : null,
+      revision,
     };
   }
-  return {events: [], next: null};
+  return {events: [], next: null, revision};
 }
 
 export async function eventsByIds(

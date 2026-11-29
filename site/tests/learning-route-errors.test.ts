@@ -119,6 +119,10 @@ test('learning read routes return unavailable for store failures', async () => {
 
   await expectError(await GET(new Request('https://app.local/api/learning')), 503, {code: 'unavailable'});
   await expectError(await GET(new Request('https://app.local/api/learning?v=2')), 503, {code: 'unavailable'});
+  const headers = {'X-Learning-Account-Scope': 'other', 'If-None-Match': '*'};
+  await expectError(await GET(new Request('https://app.local/api/learning?v=2', {headers})), 409, {code: 'ACCOUNT_CHANGED'});
+  await expectError(await exportGet(new Request('https://app.local/api/learning/export', {headers})), 409, {code: 'ACCOUNT_CHANGED'});
+  await expectError(await eventsGet(new Request('https://app.local/api/learning/events?ids=answer-1', {headers})), 409, {code: 'ACCOUNT_CHANGED'});
   await expectError(await exportGet(new Request('https://app.local/api/learning/export')), 503, {code: 'unavailable'});
   await expectError(await eventsGet(new Request('https://app.local/api/learning/events?ids=answer-1')), 503, {code: 'unavailable'});
   await expectError(await exportGet(new Request('https://app.local/api/learning/export?limit=0')), 400, {code: 'invalid_request'});

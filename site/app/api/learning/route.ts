@@ -6,7 +6,7 @@ import {InvalidRequestError} from '../../../lib/course/learning-errors';
 import {learningAccountScope,assertLearningPostAccountScope,learningStateETag} from '../../../lib/course/account-scope';
 import {getStateV2,postEventsV2} from '../../../lib/course/learning-sync-v2';
 import {foldLearningJournal, type LearningStore} from '../../../lib/course/learning-store';
-import {createD1Store, learningErrorResponse, noCache, readLearningBody, signInRequired} from './io-route';
+import {assertLearningReadAccountScope, createD1Store, learningErrorResponse, noCache, readLearningBody, signInRequired} from './io-route';
 export const dynamic='force-dynamic';
 async function readSnapshot(store: LearningStore, userId: string) {
   const {state} = await foldLearningJournal(store, userId, () => createAccumulator(catalog),
@@ -20,6 +20,7 @@ export async function GET(request: Request) {
     if (!user) return signInRequired();
     const accountScope = await learningAccountScope(user.userId);
     if (new URL(request.url).searchParams.get('v') === '2') {
+      await assertLearningReadAccountScope(request, user.userId, accountScope);
       const store = createD1Store();
       const tags = request.headers.get('if-none-match')?.split(',').map(tag => tag.trim());
       if (tags?.length) {
