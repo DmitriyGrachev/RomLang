@@ -108,17 +108,21 @@ test('late events request rebase and remain visible to subsequent batch validati
   const store = new MemoryLearningStore();
   await store.insert(user, ordered([preference('existing')]));
   const card = {cardId: 'custom.late', action: 'upsert', ro: 'mere', ru: 'яблоки'};
+  const inOrderCard = {...card, cardId: 'custom.in-order'};
   const result = await postEventsV2(store, user, catalog, {
     baseRevision: 1, events: [
+      {id: 'in-order', at: now, type: 'customCard', payload: inOrderCard},
       {id: 'late', at: older, type: 'customCard', payload: card},
       {id: 'note', at: newer, type: 'note', payload: {wordId: card.cardId, text: 'note'}},
+      {id: 'next-note', at: now, type: 'note', payload: {wordId: inOrderCard.cardId, text: 'retained'}},
       preference('late-preference', older, 90),
     ],
   }, now);
   assert.equal(result.rebase, true);
-  assert.equal(result.revision, 4);
+  assert.equal(result.revision, 6);
   const {envelope} = await getStateV2(store, user, catalog);
   assert.equal(envelope.state.notes[card.cardId], 'note');
+  assert.equal(envelope.state.notes[inOrderCard.cardId], 'retained');
   assert.equal(envelope.state.preferences.minutes, 60);
   assert.deepEqual(envelope, envelopeFromEvents(catalog, await readAll(store, user)));
 });
