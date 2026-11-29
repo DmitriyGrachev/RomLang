@@ -10,6 +10,8 @@ export function selectLearningBatch(pending:LearningEvent[],maximum=100,byteLimi
  for(const event of pending.slice(0,maximum)){const size=encoder.encode(JSON.stringify(event)).byteLength+1;if(bytes+size>byteLimit){if(!batch.length)throw new Error('Учебная запись слишком большая для сохранения');break}batch.push(event);bytes+=size}return batch;
 }
 
+// TODO(lazy): Keep the full catalog for v1 projection, recovery, reconciliation and restore.
+// When offline migration drops full-catalog replay, keep the outbox and wait for the server envelope.
 export function createLearningSync(transport:Transport,catalog:Catalog,recovery?:RecoveryStore){
  let confirmed:LearningEvent[]=[];let pending:LearningEvent[]=[];let ready=false;let task:Promise<void>|null=null;let refreshWanted=false;
  let conflicts:LearningConflict[]=[];
