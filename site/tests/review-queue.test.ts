@@ -124,6 +124,23 @@ test('maintenance returns at +60, +120, +240 and +480 Bucharest days', t => {
   }
 });
 
+test('maintenance waits for familiar tasks after hints and keeps the original deadline', () => {
+  const {snapshot, record, completeShortCycle} = seed();
+  completeShortCycle();
+  const smallChapter = {...chapter, exercises: exercises.slice(0, 5)};
+  const smallCatalog = {...catalog, studyChapters: new Map([[chapter.id, smallChapter]])};
+  for (const item of smallChapter.exercises) {
+    record('study', '2026-03-30T10:00:00.000Z', {chapterId: chapter.id, action: 'help', targetId: item.id});
+  }
+  const due = '2026-03-30T21:00:00.000Z';
+  const eligibleAt = Date.parse('2026-04-20T10:00:00.000Z');
+  assert.deepEqual(objectiveSource.items(snapshot, Date.parse(due), smallCatalog), []);
+  assert.deepEqual(objectiveSource.items(snapshot, eligibleAt - 1, smallCatalog), []);
+  const [item] = objectiveSource.items(snapshot, eligibleAt, smallCatalog);
+  assert.equal(item.due, due);
+  assert.equal(item.overdueDays, 20);
+});
+
 test('an overdue maintenance item persists until an eligible success or a failure', () => {
   const {snapshot, attempt, completeShortCycle} = seed();
   completeShortCycle();

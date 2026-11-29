@@ -216,9 +216,20 @@ export function objectiveReviewSchedules(chapter: DeepChapter, history: StudyEvi
   if (!items) return [];
   const progress = goalEvidence(items);
   const maintenanceAnchor = [...progress.retentionDays.values()][2];
+  const review = scheduledObjectiveReview(id, items, history, chapter, progress);
+  const checks = chapter.exercises.filter(e => e.objectiveId === id && e.mode === (maintenanceAnchor ? 'retention' : review?.mode));
+  const eligibleAt = Math.min(...checks.map(item => {
+   const familiarAt = familiarCheckAt(item, history);
+   if (familiarAt === undefined && history.some(e => e.chapterVersion === DEEP_VERSION && e.action === 'help' && e.targetId === item.id)) {
+    return Infinity;
+   }
+   const readyAt = item.mode === 'retention' ? progress.readyAt ?? Infinity : -Infinity;
+   return Math.max(familiarAt ?? -Infinity, readyAt);
+  }));
   return [{
    id,
-   review: scheduledObjectiveReview(id, items, history, chapter, progress),
+   review,
+   eligibleAt,
    failed: progress.eligible.at(-1) === progress.lastFailed && progress.lastFailed !== undefined,
    maintenanceAnchor,
    evidence: progress.eligible,

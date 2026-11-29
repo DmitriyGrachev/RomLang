@@ -94,8 +94,8 @@ export const objectiveSource: ReviewSource = {
     return [...chapterIds].flatMap(chapterId => {
       const chapter = catalog.studyChapters?.get(chapterId);
       if (!chapter) return [];
-      return objectiveReviewSchedules(chapter, history).flatMap(({id, review, failed, maintenanceAnchor, evidence}) => {
-        if (!review) return [];
+      return objectiveReviewSchedules(chapter, history).flatMap(({id, review, failed, maintenanceAnchor, evidence, eligibleAt}) => {
+        if (!review || !(eligibleAt <= now)) return [];
         if (maintenanceAnchor) {
           return dueItem('objective', id, nextMaintenance(maintenanceAnchor, evidence), now, 60, 'maintenance');
         }
