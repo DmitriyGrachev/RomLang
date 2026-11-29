@@ -1,0 +1,824 @@
+{
+  "id": "G.A0.11",
+  "level": "A0",
+  "strand": "Первые фразы",
+  "title": "Откуда ты?",
+  "summary": "Спросите, откуда собеседник, и скажите, откуда вы и где вы сейчас. Узнайте ș в Iași и ești.",
+  "prerequisites": [
+    "G.A0.10"
+  ],
+  "legacyLessonIds": [],
+  "academyIds": [],
+  "vocabulary": [
+    {
+      "ro": "De unde ești?",
+      "ru": "Откуда ты?"
+    },
+    {
+      "ro": "De unde sunteți?",
+      "ru": "Откуда вы?"
+    },
+    {
+      "ro": "Sunt din…",
+      "ru": "Я из…"
+    },
+    {
+      "ro": "Sunt în…",
+      "ru": "Я нахожусь в…"
+    },
+    {
+      "ro": "Nu sunt din…",
+      "ru": "Я не из…"
+    },
+    {
+      "ro": "aici",
+      "ru": "здесь"
+    },
+    {
+      "ro": "acum",
+      "ru": "сейчас"
+    },
+    {
+      "ro": "și",
+      "ru": "и; также"
+    },
+    {
+      "ro": "Iași",
+      "ru": "Яссы"
+    },
+    {
+      "ro": "București",
+      "ru": "Бухарест"
+    },
+    {
+      "ro": "România",
+      "ru": "Румыния"
+    },
+    {
+      "ro": "Ucraina",
+      "ru": "Украина"
+    },
+    {
+      "ro": "Cluj",
+      "ru": "Клуж"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "G.A0.11.o1",
+      "label": "Спрашивать о происхождении на «ты» и на «вы»",
+      "skill": "writing"
+    },
+    {
+      "id": "G.A0.11.o2",
+      "label": "Сообщать о происхождении и текущем месте, используя sunt",
+      "skill": "writing"
+    },
+    {
+      "id": "G.A0.11.o3",
+      "label": "Сохранять ș, диакритику и написание географических названий",
+      "skill": "writing"
+    }
+  ],
+  "sections": [
+    {
+      "key": "meaning",
+      "title": "Скажи, откуда ты",
+      "body": [
+        "Начни с Sunt din и назови свой город или страну. Sunt здесь форма первого лица глагола a fi «быть». По-русски в переводе «Я из…» отдельного глагола нет, а в румынской модели sunt сохраняется. Eu «я» можно написать для акцента на говорящем. В обычном ответе достаточно начать с Sunt.",
+        "Sunt din Iași. — Я из Ясс.",
+        "Eu sunt din Ucraina. — Я из Украины."
+      ]
+    },
+    {
+      "key": "formation",
+      "title": "Спроси, откуда собеседник",
+      "body": [
+        "На «ты» задай вопрос De unde ești? На «вы» спроси De unde sunteți? De unde означает «откуда». Форма глагола меняется по обращению. Произнеси вопрос целиком и подожди ответ. Для письма сохрани разделение De и unde, а после последнего слова поставь вопросительный знак. Эти вопросы можно выучить как две готовые фразы.",
+        "De unde ești? — Откуда ты?",
+        "De unde sunteți? — Откуда вы?"
+      ]
+    },
+    {
+      "key": "usage",
+      "title": "Различай происхождение и место сейчас",
+      "body": [
+        "Din отвечает на «откуда», în в этих образцах — на «где». Человек может ответить на оба вопроса разными городами. Для положения в городе или стране используй готовое Sunt în. Для простого «Я здесь» можно сказать Sunt aici. Aici учи целиком: в русском переводе это одно слово «здесь», у которого уже есть румынский образец.",
+        "Sunt din București. — Я из Бухареста.",
+        "Sunt în București. — Я в Бухаресте.",
+        "Sunt aici. — Я здесь."
+      ]
+    },
+    {
+      "key": "contrasts",
+      "title": "Отрицай с nu перед sunt",
+      "body": [
+        "Если собеседник ошибся с городом, начни полное отрицание с Nu sunt din. Короткое Nu. может само быть ответом «Нет». В предложении nu означает «не» и стоит перед глаголом. Для полного исправления можно дать две фразы: сначала отрицание ошибочного города, затем свое происхождение. Во второй фразе снова ставится sunt.",
+        "Nu sunt din Iași. — Я не из Ясс.",
+        "Nu sunt din Cluj. Sunt din Iași. — Я не из Клужа. Я из Ясс."
+      ]
+    },
+    {
+      "key": "limits",
+      "title": "Уточни место одним вопросом",
+      "body": [
+        "Если предполагаешь, что собеседник из Ясс, уточни «Ești din Iași?». Сравни с утверждением «Ești din Iași.». Вопрос слышен по контуру интонации, а в письме его показывает знак ?. В обоих примерах те же слова и тот же порядок. Когда человек спрашивает De unde, он ждёт название места, а такой уточняющий вопрос допускает ответ «да» или «нет».",
+        "Ești din Iași. — Ты из Ясс.",
+        "Ești din Iași? — Ты из Ясс?"
+      ]
+    },
+    {
+      "key": "interference",
+      "title": "Услышь ș и сохрани запятую под буквой",
+      "body": [
+        "В Sunt первая буква s даёт звук, близкий к русскому с. В și согласный ș звучит примерно как ш. Нижняя запятая является частью буквы. Сравни эти буквы внутри небольшой реплики. В названии Iași тоже нужна ș. В начале имени или слова знак у заглавной Ș остаётся, как в имени Ștefan.",
+        "Sunt și eu din Iași. — Я тоже из Ясс.",
+        "Ștefan — Штефан"
+      ]
+    },
+    {
+      "key": "depth",
+      "title": "Сохрани короткое i в названиях",
+      "body": [
+        "Сравни și и Iași. В și гласная i образует слог. В Iași конечная i после ș краткая, отдельного слога ей не соответствует. Сохраняй её в письме и сверяй звучание по целому слову. В ești конечная i тоже краткая, а начало слова звучит примерно как «йэ». В aici сочетание ci слышится с согласным, близким к ч.",
+        "Iași — Яссы",
+        "și — и",
+        "ești — ты есть / находишься"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "title": "Происхождение и место",
+      "headers": [
+        "Когда",
+        "Реплика",
+        "Перевод"
+      ],
+      "rows": [
+        [
+          "Вопрос на «ты»",
+          "De unde ești?",
+          "Откуда ты?"
+        ],
+        [
+          "Вопрос на «вы»",
+          "De unde sunteți?",
+          "Откуда вы?"
+        ],
+        [
+          "Происхождение",
+          "(Eu) sunt din Iași.",
+          "Я из Ясс."
+        ],
+        [
+          "Текущее место",
+          "Sunt în București.",
+          "Я в Бухаресте."
+        ],
+        [
+          "Отрицание",
+          "Nu sunt din Cluj.",
+          "Я не из Клужа."
+        ]
+      ],
+      "note": "Названия мест в примерах сохраняют прописную букву и диакритику."
+    }
+  ],
+  "examples": [
+    {
+      "ro": "Sunt din Iași.",
+      "ru": "Я из Ясс.",
+      "why": "Sunt показывает, что говорящий сообщает о себе."
+    },
+    {
+      "ro": "Eu sunt din Ucraina.",
+      "ru": "Я из Украины.",
+      "why": "Говорящий явно назвал себя словом eu."
+    },
+    {
+      "ro": "De unde ești?",
+      "ru": "Откуда ты?",
+      "why": "Вопрос на «ты»."
+    },
+    {
+      "ro": "De unde sunteți?",
+      "ru": "Откуда вы?",
+      "why": "Вопрос на «вы»."
+    },
+    {
+      "ro": "Sunt din București.",
+      "ru": "Я из Бухареста.",
+      "why": "Речь о происхождении."
+    },
+    {
+      "ro": "Sunt în București.",
+      "ru": "Я в Бухаресте.",
+      "why": "Речь о текущем местоположении."
+    },
+    {
+      "ro": "Sunt aici.",
+      "ru": "Я здесь.",
+      "why": "Слово aici обозначает место."
+    },
+    {
+      "ro": "Nu sunt din Iași.",
+      "ru": "Я не из Ясс.",
+      "why": "Nu стоит перед sunt."
+    },
+    {
+      "ro": "Nu sunt din Cluj. Sunt din Iași.",
+      "ru": "Я не из Клужа. Я из Ясс.",
+      "why": "Две фразы помогают исправить предположение."
+    },
+    {
+      "ro": "Ești din Iași.",
+      "ru": "Ты из Ясс.",
+      "why": "Утверждение с точкой."
+    },
+    {
+      "ro": "Ești din Iași?",
+      "ru": "Ты из Ясс?",
+      "why": "Уточнение с тем же порядком слов."
+    },
+    {
+      "ro": "Sunt și eu din Iași.",
+      "ru": "Я тоже из Ясс.",
+      "why": "Начальные согласные в Sunt и și различаются."
+    },
+    {
+      "ro": "Ștefan",
+      "ru": "Штефан",
+      "why": "У заглавной Ș сохраняется запятая снизу."
+    },
+    {
+      "ro": "Iași",
+      "ru": "Яссы",
+      "why": "Конечное i пишется при кратком произношении."
+    },
+    {
+      "ro": "și",
+      "ru": "и",
+      "why": "Здесь i — гласная слога."
+    },
+    {
+      "ro": "ești",
+      "ru": "ты есть / находишься",
+      "why": "Прочитай всю форму по образцу."
+    }
+  ],
+  "contrasts": [
+    {
+      "left": {
+        "ro": "De unde ești?",
+        "ru": "Откуда ты?",
+        "why": "Вопрос на «ты»."
+      },
+      "right": {
+        "ro": "De unde sunteți?",
+        "ru": "Откуда вы?",
+        "why": "Вопрос на «вы»."
+      },
+      "why": "Форма ești соответствует «ты», sunteți — «вы»."
+    },
+    {
+      "left": {
+        "ro": "Sunt din București.",
+        "ru": "Я из Бухареста.",
+        "why": "Речь о происхождении."
+      },
+      "right": {
+        "ro": "Sunt în București.",
+        "ru": "Я в Бухаресте.",
+        "why": "Речь о текущем местоположении."
+      },
+      "why": "Din даёт происхождение, în — текущее место."
+    },
+    {
+      "left": {
+        "ro": "Ești din Iași.",
+        "ru": "Ты из Ясс.",
+        "why": "Утверждение с точкой."
+      },
+      "right": {
+        "ro": "Ești din Iași?",
+        "ru": "Ты из Ясс?",
+        "why": "Уточнение с тем же порядком слов."
+      },
+      "why": "Слова те же. Знак вопроса превращает утверждение в вопрос на письме."
+    }
+  ],
+  "pitfalls": [
+    {
+      "wrong": "Eu din Iași.",
+      "right": "Eu sunt din Iași.",
+      "why": "В этой фразе нужен глагол sunt."
+    },
+    {
+      "wrong": "Sunt în Iași. (если нужно сказать «Я из Ясс»)",
+      "right": "Sunt din Iași.",
+      "why": "О происхождении говорим с din."
+    },
+    {
+      "wrong": "Sunt nu din Cluj.",
+      "right": "Nu sunt din Cluj.",
+      "why": "В обычном отрицании nu стоит перед глаголом."
+    },
+    {
+      "wrong": "Sunt din Iasi.",
+      "right": "Sunt din Iași.",
+      "why": "Название города пишется с ș."
+    },
+    {
+      "wrong": "De unde ești. (вопрос)",
+      "right": "De unde ești?",
+      "why": "В конце вопроса ставится ?."
+    },
+    {
+      "wrong": "Sunt din Iaș.",
+      "right": "Sunt din Iași.",
+      "why": "Краткое конечное i сохраняется в записи имени города."
+    }
+  ],
+  "selfExplanation": [
+    "Как меняется вопрос «Откуда ты?», если перейти на «вы»?",
+    "Что поймёт собеседник из Sunt din București и Sunt în București?",
+    "Какой звук передаёт ș? Как найти короткое конечное i в Iași?"
+  ],
+  "exercises": [
+    {
+      "id": "G.A0.11.practice.01",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.origin.scene",
+      "mode": "practice",
+      "kind": "choice",
+      "prompt": "Как спросить «Откуда вы?» у взрослого посетителя, с которым говоришь на «вы»?",
+      "choices": [
+        "De unde ești?",
+        "De unde sunteți?",
+        "Cum vă numiți?"
+      ],
+      "answers": [
+        "De unde sunteți?"
+      ],
+      "explanation": "В вежливом вопросе употребляется sunteți.",
+      "hint": "Выбери полную формулу для обращения на «вы»."
+    },
+    {
+      "id": "G.A0.11.practice.02",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.origin.order",
+      "mode": "practice",
+      "kind": "transform",
+      "prompt": "Собери «Откуда ты?» из «ești / unde / De». Запиши с вопросительным знаком.",
+      "punctuationSensitive": true,
+      "answers": [
+        "De unde ești?"
+      ],
+      "explanation": "De unde стоит в начале, ești — форма на «ты».",
+      "hint": "Поставь два слова со значением «откуда» перед глаголом."
+    },
+    {
+      "id": "G.A0.11.practice.03",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.origin.form",
+      "mode": "practice",
+      "kind": "gap",
+      "prompt": "Впиши только глагол в вопрос на «вы»: «De unde ___?»",
+      "answers": [
+        "sunteți"
+      ],
+      "explanation": "В вопросе на «вы» нужна форма sunteți.",
+      "hint": "Вспомни последнюю часть вежливой формулы."
+    },
+    {
+      "id": "G.A0.11.practice.04",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.origin.question",
+      "mode": "practice",
+      "kind": "edit",
+      "prompt": "Преврати «Ești din Iași.» в вопрос, изменив конечный знак. Перепиши всё.",
+      "punctuationSensitive": true,
+      "answers": [
+        "Ești din Iași?"
+      ],
+      "explanation": "Вопрос сохраняет слова утверждения и заканчивается вопросительным знаком.",
+      "hint": "Слова уже в нужном порядке."
+    },
+    {
+      "id": "G.A0.11.practice.05",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.place.meaning",
+      "mode": "practice",
+      "kind": "choice",
+      "prompt": "Ты сейчас в Яссах и хочешь сказать только это. Что выбрать?",
+      "choices": [
+        "Sunt din Iași.",
+        "Sunt în Iași.",
+        "Nu sunt din Iași."
+      ],
+      "answers": [
+        "Sunt în Iași."
+      ],
+      "explanation": "Sunt în Iași. сообщает, где ты находишься.",
+      "hint": "Различи место сейчас и место, откуда ты."
+    },
+    {
+      "id": "G.A0.11.practice.06",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.place.verb",
+      "mode": "practice",
+      "kind": "gap",
+      "prompt": "Впиши только глагол: «Eu ___ din Cluj.» означает «Я из Клужа».",
+      "answers": [
+        "sunt"
+      ],
+      "explanation": "С eu используется форма sunt.",
+      "hint": "Вспомни форму «быть», когда человек говорит о себе."
+    },
+    {
+      "id": "G.A0.11.practice.07",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.place.no",
+      "mode": "practice",
+      "kind": "transform",
+      "prompt": "Образец «Sunt din Cluj.» Сделай полное отрицание «Я не из Клужа», добавив только nu.",
+      "answers": [
+        "Nu sunt din Cluj."
+      ],
+      "explanation": "Nu ставится перед sunt.",
+      "hint": "Поставь отрицание перед глаголом."
+    },
+    {
+      "id": "G.A0.11.practice.08",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.place.answer",
+      "mode": "practice",
+      "kind": "transform",
+      "prompt": "Тебя спрашивают «De unde ești?». Ты из Украины. Напиши полное сообщение, используя название Ucraina.",
+      "answers": [
+        "Sunt din Ucraina.",
+        "Eu sunt din Ucraina."
+      ],
+      "explanation": "Ответ о происхождении строится с sunt din.",
+      "hint": "Используй «откуда» как подсказку для выбора предлога."
+    },
+    {
+      "id": "G.A0.11.practice.09",
+      "objectiveId": "G.A0.11.o3",
+      "familyId": "G.A0.11.mark.initial",
+      "mode": "practice",
+      "kind": "gap",
+      "prompt": "Впиши одну заглавную букву в имя «_tefan» (Штефан).",
+      "caseSensitive": true,
+      "answers": [
+        "Ș"
+      ],
+      "explanation": "В начале Ștefan пишется заглавная Ș с нижней запятой.",
+      "hint": "Покажи знак даже у прописной буквы."
+    },
+    {
+      "id": "G.A0.11.practice.10",
+      "objectiveId": "G.A0.11.o3",
+      "familyId": "G.A0.11.mark.city",
+      "mode": "practice",
+      "kind": "edit",
+      "prompt": "Верни нижнюю запятую в названии «Bucuresti» (Бухарест). Напиши только название города.",
+      "caseSensitive": true,
+      "answers": [
+        "București"
+      ],
+      "explanation": "București пишется через ș.",
+      "hint": "Знак нужен на букве перед t."
+    },
+    {
+      "id": "G.A0.11.practice.11",
+      "objectiveId": "G.A0.11.o3",
+      "familyId": "G.A0.11.mark.read",
+      "mode": "practice",
+      "kind": "choice",
+      "prompt": "В какой реплике есть буква, которая передаёт звук, близкий к ш?",
+      "choices": [
+        "Sunt din Iași.",
+        "Sunt din Cluj.",
+        "Sunt în România."
+      ],
+      "answers": [
+        "Sunt din Iași."
+      ],
+      "explanation": "В Iași есть ș.",
+      "hint": "Смотри на нижний знак у s."
+    },
+    {
+      "id": "G.A0.11.practice.12",
+      "objectiveId": "G.A0.11.o3",
+      "familyId": "G.A0.11.mark.country",
+      "mode": "practice",
+      "kind": "edit",
+      "prompt": "Исправь название страны «romania». Напиши его с прописной и подходящей диакритикой.",
+      "caseSensitive": true,
+      "answers": [
+        "România"
+      ],
+      "explanation": "В названии страны нужны прописная R и â.",
+      "hint": "Внутри слова /ɨ/ передаёт буква с «крышей» над a."
+    },
+    {
+      "id": "G.A0.11.control.01",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.origin.two-roles",
+      "mode": "control",
+      "kind": "transform",
+      "prompt": "На занятии ведущий уже вежливо спросил «De unde sunteți?». Теперь участник спрашивает друга: «Откуда ты?». Напиши его вопрос со знаком вопроса.",
+      "punctuationSensitive": true,
+      "answers": [
+        "De unde ești?"
+      ],
+      "explanation": "Обращение к другу меняет форму на ești.",
+      "hint": "Проверь, чья реплика нужна."
+    },
+    {
+      "id": "G.A0.11.control.02",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.origin.formal-new",
+      "mode": "control",
+      "kind": "transform",
+      "prompt": "В анкете для взрослых посетителей сотрудник задаёт вопрос «Откуда вы?». Запиши этот вопрос на «вы» и сохрани знак вопроса.",
+      "punctuationSensitive": true,
+      "answers": [
+        "De unde sunteți?"
+      ],
+      "explanation": "Для вежливого вопроса нужна форма sunteți.",
+      "hint": "Здесь вежливое обращение и вопрос о происхождении."
+    },
+    {
+      "id": "G.A0.11.control.03",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.place.postcard",
+      "mode": "control",
+      "kind": "transform",
+      "prompt": "Ты из Ясс (Iași), а открытку пишешь из Бухареста (București). Сообщи по изученной модели, где ты находишься сейчас, одним предложением.",
+      "answers": [
+        "Sunt în București.",
+        "Eu sunt în București."
+      ],
+      "explanation": "Текущее место — București; модель Sunt în.",
+      "hint": "Нужен один город, связанный с моментом разговора."
+    },
+    {
+      "id": "G.A0.11.control.04",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.place.correct-origin",
+      "mode": "control",
+      "kind": "transform",
+      "prompt": "Собеседник ошибся: решил, что ты из Бухареста (București). Напиши полное предложение с Nu sunt… о том, откуда ты не родом.",
+      "answers": [
+        "Nu sunt din București.",
+        "Eu nu sunt din București."
+      ],
+      "explanation": "Пользуемся отрицанием Nu sunt din.",
+      "hint": "Верни данное название после предлога происхождения."
+    },
+    {
+      "id": "G.A0.11.control.05",
+      "objectiveId": "G.A0.11.o3",
+      "familyId": "G.A0.11.mark.form",
+      "mode": "control",
+      "kind": "edit",
+      "prompt": "Ученик написал вопрос «De unde esti?». Восстанови только диакритику и перепиши вопрос со знаком ?.",
+      "punctuationSensitive": true,
+      "answers": [
+        "De unde ești?"
+      ],
+      "explanation": "В ești между e и t пишется ș.",
+      "hint": "В форме на «ты» найди место для нижней запятой."
+    },
+    {
+      "id": "G.A0.11.control.06",
+      "objectiveId": "G.A0.11.o3",
+      "familyId": "G.A0.11.mark.full-city",
+      "mode": "control",
+      "kind": "transform",
+      "prompt": "Для этикетки дано «iasi». Напиши только правильное название города Яссы, сохранив последнюю букву.",
+      "caseSensitive": true,
+      "answers": [
+        "Iași"
+      ],
+      "explanation": "Пишется Iași: прописная I, буква ș и конечная i.",
+      "hint": "Проверь первую, предпоследнюю и последнюю буквы."
+    },
+    {
+      "id": "G.A0.11.retention.01",
+      "objectiveId": "G.A0.11.o1",
+      "familyId": "G.A0.11.origin.change-topic",
+      "mode": "retention",
+      "kind": "transform",
+      "prompt": "Администратор уже спросил «Cum vă numiți?». Теперь он хочет узнать, откуда посетитель. Запиши его следующий изученный вопрос на «вы» со знаком ?.",
+      "punctuationSensitive": true,
+      "answers": [
+        "De unde sunteți?"
+      ],
+      "explanation": "Сохраняем вежливый регистр, а вопрос об имени меняем на вопрос о происхождении.",
+      "hint": "Отдели новую тему от нужной формы обращения."
+    },
+    {
+      "id": "G.A0.11.retention.02",
+      "objectiveId": "G.A0.11.o2",
+      "familyId": "G.A0.11.place.two-facts",
+      "mode": "retention",
+      "kind": "transform",
+      "prompt": "Ты из Украины (Ucraina) и сейчас в Яссах (Iași). Напиши два предложения: сначала откуда ты, затем где ты. Раздели предложения точкой.",
+      "answers": [
+        "Sunt din Ucraina. Sunt în Iași.",
+        "Eu sunt din Ucraina. Sunt în Iași.",
+        "Sunt din Ucraina. Eu sunt în Iași.",
+        "Eu sunt din Ucraina. Eu sunt în Iași."
+      ],
+      "explanation": "Первое предложение содержит din, второе — în.",
+      "hint": "Распредели два места по двум вопросам и проверь глагол."
+    },
+    {
+      "id": "G.A0.11.retention.03",
+      "objectiveId": "G.A0.11.o3",
+      "familyId": "G.A0.11.mark.itinerary",
+      "mode": "retention",
+      "kind": "edit",
+      "prompt": "Турфирма напечатала «bucuresti / iasi». Восстанови оба названия и их диакритику. Оставь разделитель /.",
+      "caseSensitive": true,
+      "answers": [
+        "București / Iași",
+        "București/Iași",
+        "București/ Iași",
+        "București /Iași"
+      ],
+      "explanation": "Оба названия пишутся с прописной и с ș.",
+      "hint": "Сверь знаки в обоих названиях, включая конец Iași."
+    }
+  ],
+  "writing": {
+    "prompt": "Представься в двух-трёх коротких фразах. Укажи своё имя, откуда ты и где сейчас находишься. Можно выбрать вымышленные данные.",
+    "transferPrompt": "Напиши ответ новому одногруппнику. Поправь его предположение, что ты из Клужа, добавь, что ты из Ясс, и спроси, откуда он.",
+    "targetWords": [
+      8,
+      18
+    ],
+    "plan": [
+      "Запиши названия мест в оригинале.",
+      "Различи происхождение и место сейчас или сформулируй отрицание по условию.",
+      "Проверь sunt, предлоги, особые буквы и конечные знаки."
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Задача",
+        "description": "Есть все запрошенные сведения или реплики."
+      },
+      {
+        "key": "organisation",
+        "label": "Понятность",
+        "description": "Каждое сообщение и вопрос имеют собственную границу."
+      },
+      {
+        "key": "meaning",
+        "label": "Смысл",
+        "description": "Din указывает происхождение, în — место."
+      },
+      {
+        "key": "accuracy",
+        "label": "Точность",
+        "description": "Глаголы и географические названия записаны верно."
+      }
+    ]
+  },
+  "speaking": {
+    "prompt": "Разыграй беседу на занятии. Одногруппник спрашивает, откуда ты. Ответь о происхождении и скажи, где ты сейчас. Затем спроси его, откуда он.",
+    "followUps": [
+      "Задай тот же вопрос на «вы».",
+      "Исправь предположение «Ești din Cluj?» одной отрицательной фразой.",
+      "Повтори Iași и și по образцу и сравни конечный звук."
+    ],
+    "rubric": [
+      {
+        "key": "task",
+        "label": "Задача",
+        "description": "Указаны происхождение и место, задан вопрос."
+      },
+      {
+        "key": "interaction",
+        "label": "Общение",
+        "description": "Форма вопроса соответствует собеседнику."
+      },
+      {
+        "key": "clarity",
+        "label": "Понятность",
+        "description": "Названия мест и ключевые слова различимы."
+      },
+      {
+        "key": "accuracy",
+        "label": "Точность",
+        "description": "Формы sunt, din и în выражают нужный смысл."
+      }
+    ]
+  },
+  "listening": {
+    "title": "Происхождение и город встречи",
+    "script": "Ana: Bună, Dan! De unde ești? Dan: Sunt din Iași. Sunt în București acum. De unde ești tu? Ana: Sunt din Cluj. Sunt și eu în București.",
+    "questions": [
+      {
+        "prompt": "Из какого города Дан?",
+        "answers": [
+          "Iași",
+          "Яссы",
+          "из Ясс"
+        ],
+        "explanation": "Дан отвечает Sunt din Iași."
+      },
+      {
+        "prompt": "Где сейчас Дан? Запиши название города.",
+        "answers": [
+          "București",
+          "Бухарест"
+        ],
+        "explanation": "После sunt în звучит București."
+      },
+      {
+        "prompt": "Из какого города Ана?",
+        "answers": [
+          "Cluj",
+          "Клуж",
+          "из Клужа"
+        ],
+        "explanation": "Ана привязывает Cluj к din."
+      }
+    ],
+    "transferScript": "Mara: Bună ziua! Cum vă numiți? Irina: Mă numesc Irina. Mara: De unde sunteți? Irina: Sunt din Ucraina. Mara: Sunteți în Cluj acum? Irina: Nu, sunt în Iași.",
+    "transferQuestions": [
+      {
+        "prompt": "Как зовут посетительницу?",
+        "answers": [
+          "Irina",
+          "Ирина"
+        ],
+        "explanation": "Она представляется словами Mă numesc Irina."
+      },
+      {
+        "prompt": "Из какой страны она приехала?",
+        "answers": [
+          "Ucraina",
+          "Украина",
+          "из Украины"
+        ],
+        "explanation": "Irina говорит Sunt din Ucraina."
+      },
+      {
+        "prompt": "В каком городе она сейчас?",
+        "answers": [
+          "Iași",
+          "Яссы",
+          "в Яссах"
+        ],
+        "explanation": "В последней реплике она называет Iași."
+      }
+    ]
+  },
+  "ruleReferences": [
+    {
+      "title": "Слово, фраза и предложение",
+      "url": "../../../content/deep/A0.json#L3",
+      "note": "Как пробелы, глагол и знаки помогают разобрать фразу."
+    },
+    {
+      "title": "Алфавит и диакритика",
+      "url": "../../../content/deep/A0.json#L1071",
+      "note": "Все особые буквы, их заглавные формы и словарное написание."
+    },
+    {
+      "title": "Гласные: семь звуков, пять знакомых букв",
+      "url": "../../../content/deep/A0.json#L1946",
+      "note": "Семь основных гласных и выбор между â и î."
+    },
+    {
+      "title": "Согласные и ясные границы слов",
+      "url": "../../../content/deep/A0.json#L2822",
+      "note": "Чтение согласных, в том числе ș, ț, j и h."
+    },
+    {
+      "title": "Ce/ci, ge/gi и защитная h",
+      "url": "../../../content/deep/A0.json#L3671",
+      "note": "Когда c и g меняют звучание и зачем внутри группы нужна h."
+    },
+    {
+      "title": "Конечное i: буква и окончание",
+      "url": "../../../content/deep/A0.json#L4540",
+      "note": "Когда конечное i образует слог и как оно связано с формой слова."
+    },
+    {
+      "title": "DOOM³ · Правила письма и произношения",
+      "url": "https://doom.lingv.ro/studiu_introductiv/reguli_scriere_pronuntare",
+      "note": "Нормативное написание и звуковые соответствия."
+    }
+  ],
+  "sourceIds": [
+    "doom"
+  ]
+}
