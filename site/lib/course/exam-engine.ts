@@ -61,8 +61,10 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
   const paperId=id(p.paperId);const paperVersion=text(p.paperVersion,30);const paper=papers.get(paperId+'@'+paperVersion);if(!paper)throw contentError(paperId+'@'+paperVersion,'Версия пробника недоступна');
   if(p.mode!=='learning'&&p.mode!=='timed')throw new Error('Выбери режим пробника');
   const version=requestedExamProfileVersion(p)??paper.profileVersion??profile.version;
-  if(paper.profileVersion&&version!==paper.profileVersion)throw contentError(version,'Вариант относится к другой версии профиля');
   const selectedProfile=version===profile.version?profile:profiles?.get(version);
+  if (paper.profileVersion && version !== paper.profileVersion) {
+   throw contentError(version, 'Вариант относится к другой версии профиля', selectedProfile ? 'constraint' : undefined);
+  }
   if(!selectedProfile)throw contentError(version,'Версия профиля этого пробника недоступна для восстановления');
   const novel=!Object.values(sessions).some(s=>s.paper.id===paperId);
   const snapshot=structuredClone(paper);

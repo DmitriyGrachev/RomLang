@@ -574,6 +574,23 @@ test('refreshes a cached academy writing schema before rejecting a criterion', a
   assert.deepEqual(requests, [indexPath, path, indexPath, path, indexPath, path]);
 });
 
+test('preserves the validation error for an incompatible exam paper and profile', async () => {
+  const { lazy, requests } = fixture();
+  const start: LearningEvent = {
+    id: 'incompatible-exam-profile', at: '2025-12-01T15:00:00.000Z', type: 'exam',
+    payload: {
+      action: 'start', sessionId: 'incompatible-paper', paperId: 'EX.B2.P1', paperVersion: '1.0.0',
+      profileVersion: '2026-11-23-written', mode: 'learning',
+    },
+  };
+  const state = createAccumulator(catalog).snapshot;
+  const error = { name: 'Error', message: 'Вариант относится к другой версии профиля' };
+  assert.throws(() => validateEvent(start, catalog, state), error);
+  await assert.rejects(lazy.validatePending(start, state), error);
+  const paperPath = itemPath('exam', 'EX.B2.P1');
+  assert.deepEqual(requests, [indexPath, paperPath, indexPath, paperPath]);
+});
+
 test('rejects an exam start when its paper edition exists but its archived profile is missing', async () => {
   const { examProfile } = catalog;
   const paper = [...catalog.examPapers.values()].find(item =>
