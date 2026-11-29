@@ -63,7 +63,7 @@ export type ContentIndex = {
   courseVersion: string;
   studyLevels: StudyLevel[];
   deep: (DeepSummary & { order: number; prerequisites: string[]; objectiveIds: string[] })[];
-  modules: (Summary<Module['level']> & { goal: string; order: number })[];
+  modules: (Summary<Module['level']> & Pick<Module, 'lexical_coverage'> & { goal: string; order: number })[];
   lessons: (Summary<Module['level']> & {
     goal: string; moduleId: string; order: number; prerequisites?: string[]; moduleOrder: number;
   })[];

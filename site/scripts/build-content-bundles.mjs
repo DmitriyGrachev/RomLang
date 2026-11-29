@@ -241,7 +241,9 @@ export function buildContentBundles(out) {
       ...identify(chapter), order: i + 1, prerequisites: chapter.prerequisites,
       objectiveIds: chapter.objectives.map(({id}) => id),
     })),
-    modules: modules.map((module, i) => ({...identify(module), goal: module.outcome, order: i + 1})),
+    modules: modules.map((module, i) => ({
+      ...identify(module), goal: module.outcome, order: i + 1, lexical_coverage: module.lexical_coverage,
+    })),
     lessons: lessonMetadata,
     academy: academyUnits.map(identify),
     life: lifeUnits.map(identify),

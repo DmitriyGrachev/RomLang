@@ -3,7 +3,7 @@ import {mkdtempSync, readFileSync, readdirSync, rmSync} from 'node:fs';
 import {register} from 'node:module';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {catalog, wordMap} from '../lib/course/data.ts';
+import {catalog, modules, wordMap} from '../lib/course/data.ts';
 import {coverageLink} from '../lib/course/coverage-material.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
 import {grade} from '../lib/course/engine.ts';
@@ -267,6 +267,11 @@ try {
   const files = readBundles(first);
   assert.deepStrictEqual(files, readBundles(second), 'Generated outputs differ between runs');
   const index = JSON.parse(files.get('index.json'));
+  assert.deepStrictEqual(
+    index.modules.map(({id, lexical_coverage}) => [id, lexical_coverage]),
+    modules.map(({id, lexical_coverage}) => [id, lexical_coverage]),
+    'Module lexical coverage differs from the curriculum',
+  );
   verifyMembership(verifyHash(files), index.fragmentOwners.exerciseBundles);
   const {generatedCount, supplementalCount} = await verifyGrading(JSON.parse(files.get('grading-catalog.json')));
   console.log(`Verified ${files.size} files, SHA-256 and deterministic output.`);
