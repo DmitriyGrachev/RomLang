@@ -4,7 +4,7 @@ import {generate, seededRandom} from '../scripts/bench-event-log.mjs';
 import {catalog, courseVersion} from '../lib/course/data.ts';
 import {assertLearningPostAccountScope, learningAccountScope, learningStateETag} from '../lib/course/account-scope.ts';
 import {compareOrderKey, envelopeFromEvents, resumeEnvelope, toWire} from '../lib/course/learning-state.ts';
-import {MemoryLearningStore, readAll, type OrderedPage, type StoredEvent} from '../lib/course/learning-store.ts';
+import {foldLearningJournal, MemoryLearningStore, type OrderedPage, type StoredEvent} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import {reduceEvents, validateEvent, emptySnapshot} from '../lib/course/records.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
@@ -25,10 +25,15 @@ function ordered(events: LearningEvent[]): StoredEvent[] {
   })).sort((a, b) => compareOrderKey(a.key, b.key));
 }
 
+async function readAll(store: MemoryLearningStore, userId: string) {
+  const {state} = await foldLearningJournal(store, userId, () => [] as StoredEvent[], (rows, row) => rows.push(row));
+  return state;
+}
+
 test('equal revisions in different accounts have separate ETags and v2 requires a matching scope', async () => {
   const store = new MemoryLearningStore();
-  await store.insert(user, ordered([preference('own')]));
-  await store.insert('other', ordered([preference('theirs', newer, 90)]));
+  await store.commit(user, 0, ordered([preference('own')]));
+  await store.commit('other', 0, ordered([preference('theirs', newer, 90)]));
   const own = await learningAccountScope(user);
   const other = await learningAccountScope('other');
   const [ownRevision, otherRevision] = await Promise.all([store.count(user), store.count('other')]);
@@ -48,8 +53,8 @@ test('GET v2 replays stored history with v1 snapshot state', async () => {
   const {events}: {events: LearningEvent[]} = generate(500, 1);
   const journal = ordered(events);
   const store = new MemoryLearningStore();
-  await store.insert(user, journal.toReversed());
-  await store.insert('other-user', ordered([preference('private')]));
+  await store.commit(user, 0, journal.toReversed());
+  await store.commit('other-user', 0, ordered([preference('private')]));
 
   const {revision, envelope} = await getStateV2(store, user, catalog);
   assert.equal(revision, events.length);
@@ -62,7 +67,7 @@ test('random POST batches and client resume agree with GET v2', async () => {
   const {events, batch}: {events: LearningEvent[]; batch: LearningEvent[]} = generate(500, 2);
   const inputs = [...events, ...batch];
   const store = new MemoryLearningStore();
-  await store.insert(user, ordered(inputs.slice(0, 125)));
+  await store.commit(user, 0, ordered(inputs.slice(0, 125)));
   const random = seededRandom(31);
   let confirmed = await getStateV2(store, user, catalog);
 
@@ -89,7 +94,7 @@ test('stale revision requests rebase and skips stored and in-batch duplicates', 
   const store = new MemoryLearningStore();
   const existing = preference('existing', older);
   const fresh = preference('fresh');
-  await store.insert(user, ordered([existing]));
+  await store.commit(user, 0, ordered([existing]));
   const result = await postEventsV2(store, user, catalog, {
     baseRevision: 0, events: [{...existing, payload: {}}, fresh, {...fresh, payload: {minutes: 0}}],
   }, now);
@@ -106,7 +111,7 @@ test('stale revision requests rebase and skips stored and in-batch duplicates', 
 
 test('late events request rebase and remain visible to subsequent batch validation', async () => {
   const store = new MemoryLearningStore();
-  await store.insert(user, ordered([preference('existing')]));
+  await store.commit(user, 0, ordered([preference('existing')]));
   const card = {cardId: 'custom.late', action: 'upsert', ro: 'mere', ru: 'яблоки'};
   const inOrderCard = {...card, cardId: 'custom.in-order'};
   const result = await postEventsV2(store, user, catalog, {
@@ -130,24 +135,81 @@ test('late events request rebase and remain visible to subsequent batch validati
 test('POST receipts exclude an ID inserted concurrently with a different payload', async () => {
   const winningRow = ordered([preference('raced', newer, 90)])[0];
   const store = new class extends MemoryLearningStore {
-    override async insert(userId: string, rows: StoredEvent[]) {
-      await super.insert(userId, [winningRow]);
-      return super.insert(userId, rows);
+    override async commit(userId: string, revision: number, rows: StoredEvent[]) {
+      if (revision === 0) await super.commit(userId, revision, [winningRow]);
+      return super.commit(userId, revision, rows);
     }
   }();
   const result = await postEventsV2(store, user, catalog, {
     baseRevision: 0, events: [preference('raced'), preference('fresh')],
   }, now);
   assert.equal(result.rebase, true);
-  assert.equal(result.revision, 1);
+  assert.equal(result.revision, 2);
   assert.deepEqual(result.accepted.map(event => event.id), ['fresh']);
   assert.deepEqual(await store.readByIds(user, ['raced']), [winningRow]);
+});
+
+test('concurrent POSTs at one revision acknowledge distinct commits', async () => {
+  const store = new MemoryLearningStore();
+  const replies = await Promise.all(['a', 'b'].map(id =>
+    postEventsV2(store, user, catalog, {baseRevision: 0, events: [preference(id)]}, now),
+  ));
+  replies.sort((a, b) => a.revision - b.revision);
+  assert.deepEqual(replies.map(({revision, rebase}) => [revision, rebase]), [[1, false], [2, true]]);
+  assert.deepEqual(replies.map(({accepted}) => accepted[0].id).sort(), ['a', 'b']);
+});
+
+test('concurrent custom cards are validated again at the 1000-card limit', async () => {
+  const customCard = (i: number): LearningEvent => ({
+    id: `card-${i}`, at: newer, type: 'customCard',
+    payload: {cardId: `custom.card-${i}`, action: 'upsert', ro: 'mere', ru: 'яблоки'},
+  });
+  const store = new MemoryLearningStore();
+  await store.commit(user, 0, ordered(Array.from({length: 999}, (_, i) => customCard(i))));
+  const replies = await Promise.allSettled([999, 1000].map(i =>
+    postEventsV2(store, user, catalog, {baseRevision: 999, events: [customCard(i)]}, now),
+  ));
+  assert.equal(replies.filter(reply => reply.status === 'fulfilled').length, 1);
+  const failure = replies.find(reply => reply.status === 'rejected');
+  assert.match(failure?.reason.message, /не более 1000/);
+  assert.equal(await store.count(user), 1000);
+});
+
+test('concurrent control attempts grant novelty only once', async () => {
+  const store = new MemoryLearningStore();
+  const chapter = catalog.studyChapters!.get('G.A1.01')!;
+  const exercise = chapter.exercises.find(item => item.mode === 'control')!;
+  const replies = await Promise.all(['a', 'b'].map(id =>
+    postEventsV2(store, user, catalog, {baseRevision: 0, events: [{
+      id, at: newer, type: 'study',
+      payload: {chapterId: chapter.id, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0]},
+    }]}, now),
+  ));
+  replies.sort((a, b) => a.revision - b.revision);
+  assert.deepEqual(replies.map(reply => reply.accepted[0].payload.novel), [true, false]);
+  const {envelope} = await getStateV2(store, user, catalog);
+  assert.equal(envelope.state.study.filter(attempt => attempt.novel).length, 1);
+});
+
+test('POST gives up with busy after three commit conflicts', async () => {
+  let commits = 0;
+  const store = new class extends MemoryLearningStore {
+    override async commit() {
+      commits++;
+      return {conflict: true} as const;
+    }
+  }();
+  await assert.rejects(postEventsV2(store, user, catalog, {
+    baseRevision: 0, events: [preference('busy')],
+  }, now), {code: 'busy'});
+  assert.equal(commits, 3);
+  assert.equal(await store.count(user), 0);
 });
 
 test('invalid event fails with the v1 validation error and inserts nothing', async () => {
   const store = new MemoryLearningStore();
   const journal = ordered([preference('existing', older)]);
-  await store.insert(user, journal);
+  await store.commit(user, 0, journal);
   const invalid = preference('invalid', newer, 0);
   let expected: Error | undefined;
   try {
@@ -169,8 +231,11 @@ test('keyset pagination reads 5,000 events across time and creation-time ties', 
     return {event: preference(id, at), key: {at, createdAt: now, id}};
   });
   const store = new MemoryLearningStore();
-  await store.insert(user, rows.toReversed());
-  assert.deepEqual(await store.readOrdered(user, {after: rows[1_999].key, limit: 2_000}), rows.slice(2_000, 4_000));
+  await store.commit(user, 0, rows.toReversed());
+  const page = await store.readOrdered(user, {after: rows[1_999].key, limit: 2_000}).next();
+  assert.deepEqual(page.value, {
+    rows: rows.slice(2_000, 4_000), hasMore: true,
+  });
   assert.deepEqual(await readAll(store, user), rows);
   assert.deepEqual(await store.readByIds(user, ['absent', rows[1_999].event.id]), [rows[1_999]]);
 });
@@ -179,15 +244,18 @@ test('readAll retries when a concurrent insert lands behind the page cursor', as
   const backdated = ordered([preference('backdated', older)])[0];
   let firstPageReads = 0;
   const store = new class extends MemoryLearningStore {
-    override async readOrdered(userId: string, options: OrderedPage) {
-      assert.equal(options.limit, 500);
-      const page = await super.readOrdered(userId, options);
-      if (!options.after && ++firstPageReads === 1) await super.insert(userId, [backdated]);
-      return page;
+    override async *readOrdered(userId: string, options: OrderedPage) {
+      assert.equal(options.limit, 2000);
+      let first = true;
+      for await (const page of super.readOrdered(userId, options)) {
+        if (first && ++firstPageReads === 1) await super.commit(userId, 2001, [backdated]);
+        first = false;
+        yield page;
+      }
     }
   }();
-  const rows = ordered(Array.from({length: 501}, (_, i) => preference(`row-${i}`)));
-  await store.insert(user, rows);
+  const rows = ordered(Array.from({length: 2001}, (_, i) => preference(`row-${i}`)));
+  await store.commit(user, 0, rows);
   assert.deepEqual(await readAll(store, user), [backdated, ...rows]);
   assert.equal(firstPageReads, 2);
 });
@@ -195,13 +263,21 @@ test('readAll retries when a concurrent insert lands behind the page cursor', as
 test('readAll fails after three attempts when the last page repeats the cursor', async () => {
   let lastPageReads = 0;
   const store = new class extends MemoryLearningStore {
-    override async readOrdered(userId: string, options: OrderedPage) {
-      if (!options.after) return super.readOrdered(userId, options);
-      lastPageReads++;
-      return super.readByIds(userId, [options.after.id]);
+    override async *readOrdered(userId: string, options: OrderedPage) {
+      let last: StoredEvent | undefined;
+      for await (const page of super.readOrdered(userId, options)) {
+        if (page.hasMore) {
+          last = page.rows.at(-1);
+          yield page;
+        } else {
+          lastPageReads++;
+          assert.ok(last);
+          yield {rows: [last], hasMore: false};
+        }
+      }
     }
   }();
-  await store.insert(user, ordered(Array.from({length: 501}, (_, i) => preference(`row-${i}`))));
+  await store.commit(user, 0, ordered(Array.from({length: 2001}, (_, i) => preference(`row-${i}`))));
   await assert.rejects(readAll(store, user), /consistent learning journal after 3 attempts/);
   assert.equal(lastPageReads, 3);
 });

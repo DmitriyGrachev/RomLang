@@ -1,9 +1,10 @@
-import {envelopeFromEvents, type OrderKey} from './learning-state.ts';
-import type {LearningStore, StoredEvent} from './learning-store.ts';
-import {createAccumulator, validateEvent, type Catalog} from './records.ts';
+import {validateIncomingEvent} from './learning-errors.ts';
+import type {OrderKey} from './learning-state.ts';
+import {commitLearningEvents, LEARNING_PAGE_LIMIT, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
+import type {Catalog} from './records.ts';
 import type {LearningEvent} from './types.ts';
 
-export const EXPORT_PAGE_LIMIT = 2000;
+export const EXPORT_PAGE_LIMIT = LEARNING_PAGE_LIMIT;
 export const EVENT_IDS_LIMIT = 200;
 export const IMPORT_EVENTS_LIMIT = 5000;
 
@@ -15,12 +16,13 @@ export async function exportPage(
   if (!Number.isInteger(limit) || limit < 1 || limit > EXPORT_PAGE_LIMIT) {
     throw new RangeError('Некорректный размер страницы экспорта');
   }
-  const rows = await store.readOrdered(userId, {after, limit: limit + 1});
-  const page = rows.slice(0, limit);
-  return {
-    events: page.map(({event}) => event),
-    next: rows.length > limit ? page[page.length - 1].key : null,
-  };
+  for await (const {rows, hasMore} of store.readOrdered(userId, {after, limit})) {
+    return {
+      events: rows.map(({event}) => event),
+      next: hasMore ? rows[rows.length - 1].key : null,
+    };
+  }
+  return {events: [], next: null};
 }
 
 export async function eventsByIds(
@@ -46,36 +48,23 @@ export async function importEvents(
   }
   if (!events.length) return {accepted: 0, skipped: 0};
 
-  const existing: StoredEvent[] = [];
-  let after: OrderKey | undefined;
-  for (;;) {
-    const page = await store.readOrdered(userId, {after, limit: EXPORT_PAGE_LIMIT});
-    if (!page.length) break;
-    existing.push(...page);
-    after = page[page.length - 1].key;
-  }
-
-  const envelope = envelopeFromEvents(catalog, existing);
-  // As in v1, validate against the full stored state, even for backdated imports.
-  const accumulator = createAccumulator(catalog, [], {
-    snapshot: {...envelope.state, events: []},
-    xpItems: envelope.xpItems,
-  }, false);
-  const seen = new Set(existing.map(({event}) => event.id));
   const ordered = events.map(raw => {
     const time = typeof raw?.at === 'string' ? Date.parse(raw.at) : NaN;
     return {raw, time: Number.isFinite(time) ? time : Infinity};
   }).sort((a, b) => a.time - b.time);
-  const fresh: StoredEvent[] = [];
-  for (const {raw} of ordered) {
-    if (seen.has(raw?.id)) continue;
-    const event = validateEvent(raw, catalog, accumulator.snapshot);
-    const createdAt = `${now}:${String(fresh.length).padStart(6, '0')}`;
-    fresh.push({event, key: {at: event.at, createdAt, id: event.id}});
-    seen.add(event.id);
-    accumulator.append(event);
-  }
-
-  if (fresh.length) await store.insert(userId, fresh);
-  return {accepted: fresh.length, skipped: events.length - fresh.length};
+  const {inserted} = await commitLearningEvents(store, userId, async () => {
+    // Validate against the full stored state, even for backdated imports.
+    const {revision, state: {accumulator, seen}} = await readLearningValidationState(store, userId, catalog);
+    const fresh: StoredEvent[] = [];
+    for (const {raw} of ordered) {
+      if (seen.has(raw?.id)) continue;
+      const event = validateIncomingEvent(raw, catalog, accumulator.snapshot);
+      const createdAt = `${now}:${String(fresh.length).padStart(6, '0')}`;
+      fresh.push({event, key: {at: event.at, createdAt, id: event.id}});
+      seen.add(event.id);
+      accumulator.append(event);
+    }
+    return {revision, fresh};
+  });
+  return {accepted: inserted.size, skipped: events.length - inserted.size};
 }

@@ -4,6 +4,7 @@ import {catalog} from '../lib/course/data.ts';
 import {eventsByIds, exportPage, importEvents} from '../lib/course/learning-io.ts';
 import {compareOrderKey, envelopeFromEvents, type OrderKey} from '../lib/course/learning-state.ts';
 import {MemoryLearningStore, type LearningStore, type StoredEvent} from '../lib/course/learning-store.ts';
+import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
 const user = 'first';
@@ -46,8 +47,8 @@ test('export traverses ties on at and createdAt and ends on an exact page bounda
     stored(preference('b'), later),
     stored(preference('a', 75, later), at),
   ];
-  await store.insert(user, [...rows].reverse());
-  await store.insert('other', [stored(preference('private'))]);
+  await store.commit(user, 0, [...rows].reverse());
+  await store.commit('other', 0, [stored(preference('private'))]);
   const first = await exportPage(store, user, {limit: 2});
   assert.deepEqual(first, {events: [rows[0].event, rows[2].event], next: rows[2].key});
   const second = await exportPage(store, user, {after: first.next!, limit: 2});
@@ -60,10 +61,37 @@ test('export traverses ties on at and createdAt and ends on an exact page bounda
 test('receipts match unique IDs owned by the requesting user', async () => {
   const store = new MemoryLearningStore();
   const own = preference('shared', 60);
-  await store.insert(user, [stored(own), stored(preference('own-unrequested'))]);
-  await store.insert('other', [stored(preference('shared', 90)), stored(preference('private'))]);
+  await store.commit(user, 0, [stored(own), stored(preference('own-unrequested'))]);
+  await store.commit('other', 0, [stored(preference('shared', 90)), stored(preference('private'))]);
   assert.deepEqual(await eventsByIds(store, user, ['shared', 'private', 'missing', 'shared']), [own]);
   await assert.rejects(eventsByIds(store, user, Array(201).fill('shared')), RangeError);
+});
+
+test('UTF-8 byte-bounded pages keep a cursor and replay through a short page', async () => {
+  const store = new MemoryLearningStore();
+  const text = 'я'.repeat(12_000);
+  const lessonId = catalog.lessonIds.values().next().value!;
+  const rows = Array.from({length: 360}, (_, i) => stored({
+    id: `draft-${1000 + i}`, at, type: 'production', payload: {lessonId, text, criteria: []},
+  }));
+  await store.commit(user, 0, rows);
+
+  const first = await exportPage(store, user, {limit: 2000});
+  const payloadBytes = Buffer.byteLength(JSON.stringify(rows[0].event.payload));
+  const capacity = Math.floor(8_000_000 / payloadBytes);
+  assert.equal(first.events.length, capacity);
+  assert.equal(first.next?.id, rows[capacity - 1].event.id);
+  assert.deepEqual(await exportAll(store, user, 2000), rows.map(row => row.event));
+
+  const {revision, envelope} = await getStateV2(store, user, catalog);
+  assert.equal(revision, rows.length);
+  assert.deepEqual(envelope, envelopeFromEvents(catalog, rows));
+  assert.deepEqual(await importEvents(store, user, catalog, [rows.at(-1)!.event], now), {accepted: 0, skipped: 1});
+  const result = await postEventsV2(store, user, catalog, {
+    baseRevision: revision, events: [preference('after-drafts', 90, later)],
+  }, now);
+  assert.equal(result.revision, rows.length + 1);
+  assert.equal(result.rebase, false);
 });
 
 test('a paged export restores the identical envelope and same-time dependencies', async () => {
@@ -75,10 +103,11 @@ test('a paged export restores the identical envelope and same-time dependencies'
   assert.deepEqual(events.map(event => event.id), [card.id, review.id, latest.id]);
 
   assert.deepEqual(await importEvents(copy, user, catalog, events, now), {accepted: 3, skipped: 0});
-  const originalRows = await original.readOrdered(user, {limit: 10});
-  const copyRows = await copy.readOrdered(user, {limit: 10});
-  const envelope = envelopeFromEvents(catalog, originalRows);
-  assert.deepEqual(envelopeFromEvents(catalog, copyRows), envelope);
+  const originalPage = await original.readOrdered(user, {limit: 10}).next();
+  const copyPage = await copy.readOrdered(user, {limit: 10}).next();
+  assert.ok(!originalPage.done && !copyPage.done);
+  const envelope = envelopeFromEvents(catalog, originalPage.value.rows);
+  assert.deepEqual(envelopeFromEvents(catalog, copyPage.value.rows), envelope);
   assert.deepEqual(envelope.watermark, {at: later, createdAt: `${now}:000002`, id: latest.id});
   assert.equal(envelope.state.wordAttempts[cardId]?.[0]?.correct, true);
 });
@@ -86,7 +115,7 @@ test('a paged export restores the identical envelope and same-time dependencies'
 test('import skips stored and batch duplicates before validation and validates against stored state', async () => {
   const store = new MemoryLearningStore();
   await importEvents(store, user, catalog, [card], now);
-  await store.insert('other', [stored(review)]);
+  await store.commit('other', 0, [stored(review)]);
   const invalidDuplicate = {...card, payload: {}};
   const invalidRepeatedReview = {...review, payload: {}};
   assert.deepEqual(
@@ -103,6 +132,17 @@ test('an invalid event rejects the batch before any new events are written', asy
   await assert.rejects(importEvents(store, user, catalog, [card, preference('bad', 5, later)], now));
   assert.equal(await store.count(user), 1);
   assert.deepEqual(await eventsByIds(store, user, [card.id]), []);
+});
+
+test('concurrent imports report only events they actually inserted', async () => {
+  const store = new MemoryLearningStore();
+  const replies = await Promise.all([1, 2].map(() =>
+    importEvents(store, user, catalog, [card], now),
+  ));
+  assert.deepEqual(replies.sort((a, b) => b.accepted - a.accepted), [
+    {accepted: 1, skipped: 0}, {accepted: 0, skipped: 1},
+  ]);
+  assert.equal(await store.count(user), 1);
 });
 
 test('import accepts exactly 5000 events, rejects larger input and reads stored history across pages', async () => {

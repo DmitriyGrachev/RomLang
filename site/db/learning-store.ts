@@ -1,8 +1,9 @@
-import {and, asc, count, eq, inArray, sql} from 'drizzle-orm';
-import type {LearningStore, StoredEvent} from '../lib/course/learning-store';
+import {and, asc, count, desc, eq, inArray, sql} from 'drizzle-orm';
+import {fittingRowCount, LEARNING_PAGE_LIMIT, type LearningStore, type StoredEvent} from '../lib/course/learning-store';
+import type {OrderKey} from '../lib/course/learning-state';
 import type {LearningEvent} from '../lib/course/types';
 import {getDb} from './index';
-import {learningEvents} from './schema';
+import {learningCommits, learningEvents} from './schema';
 
 function fromRow(row: typeof learningEvents.$inferSelect): StoredEvent {
   const {id, type, at, createdAt, payload} = row;
@@ -13,6 +14,13 @@ function fromRow(row: typeof learningEvents.$inferSelect): StoredEvent {
 }
 
 export function createD1LearningStore(db = getDb()): LearningStore {
+  const {at, createdAt, id, payload} = learningEvents;
+  const key = {at, createdAt, id};
+  const rowId = sql<number>`${learningEvents}._rowid_`;
+  const afterKey = (after?: OrderKey) => after
+    ? sql`(${at}, ${createdAt}, ${id}) > (${after.at}, ${after.createdAt}, ${after.id})`
+    : undefined;
+
   return {
     async count(userId) {
       const [result] = await db.select({count: count()}).from(learningEvents)
@@ -20,16 +28,47 @@ export function createD1LearningStore(db = getDb()): LearningStore {
       return result.count;
     },
 
-    async readOrdered(userId, {after, limit}) {
-      const {at, createdAt, id} = learningEvents;
-      const cursor = after
-        ? sql`(${at}, ${createdAt}, ${id}) > (${after.at}, ${after.createdAt}, ${after.id})`
-        : undefined;
-      const rows = await db.select().from(learningEvents)
-        .where(and(eq(learningEvents.userId, userId), cursor))
-        .orderBy(asc(at), asc(createdAt), asc(id))
-        .limit(limit);
-      return rows.map(fromRow);
+    async lastKey(userId) {
+      const [last] = await db.select(key).from(learningEvents)
+        .where(eq(learningEvents.userId, userId))
+        .orderBy(desc(at), desc(createdAt), desc(id)).limit(1);
+      return last;
+    },
+
+    async *readOrdered(userId, {after, limit}) {
+      const owner = eq(learningEvents.userId, userId);
+      const metadataLimit = Math.min(limit + 1, LEARNING_PAGE_LIMIT);
+      while (true) {
+        const metadata = await db.select({...key, rowId, bytes: sql<number>`length(cast(${payload} as blob))`})
+          .from(learningEvents).where(and(owner, afterKey(after)))
+          .orderBy(asc(at), asc(createdAt), asc(id)).limit(metadataLimit);
+        if (!metadata.length) return;
+
+        let hasMore = false;
+        for (let offset = 0; offset < metadata.length;) {
+          const length = fittingRowCount(metadata, limit, row => row.bytes, offset);
+          const end = offset + length;
+          const last = metadata[end - 1];
+          // The journal is append-only. Exclude inserts made after the size scan.
+          const maxRowId = Math.max(...metadata.slice(offset, end).map(row => row.rowId));
+          const rows = await db.select().from(learningEvents)
+            .where(and(owner, afterKey(after),
+              sql`(${at}, ${createdAt}, ${id}) <= (${last.at}, ${last.createdAt}, ${last.id})`,
+              sql`${rowId} <= ${maxRowId}`,
+            ))
+            .orderBy(asc(at), asc(createdAt), asc(id));
+          hasMore = end < metadata.length;
+          if (!hasMore && metadata.length === metadataLimit) {
+            const [next] = await db.select({id}).from(learningEvents)
+              .where(and(owner, afterKey(last))).orderBy(asc(at), asc(createdAt), asc(id)).limit(1);
+            hasMore = next !== undefined;
+          }
+          after = last;
+          offset = end;
+          yield {rows: rows.map(fromRow), hasMore};
+        }
+        if (!hasMore) return;
+      }
     },
 
     async readByIds(userId, ids) {
@@ -45,9 +84,12 @@ export function createD1LearningStore(db = getDb()): LearningStore {
       return rows;
     },
 
-    async insert(userId, rows) {
-      const inserted: string[] = [];
-      // Six bindings per row. A 100-event POST fits in one atomic D1 batch.
+    async commit(userId, baseRevision, rows) {
+      if (!rows.length) return {inserted: []};
+      const guard = db.insert(learningCommits).values({
+        userId, baseRevision, createdAt: new Date().toISOString(),
+      });
+      // Six bindings per row, below D1's 100-parameter limit.
       const insert = (offset: number) => db.insert(learningEvents)
         .values(rows.slice(offset, offset + 15).map(({event, key}) => ({
           userId,
@@ -59,20 +101,27 @@ export function createD1LearningStore(db = getDb()): LearningStore {
         })))
         .onConflictDoNothing()
         .returning({id: learningEvents.id});
-      for (let offset = 0; offset < rows.length;) {
-        const first = insert(offset);
-        offset += 15;
-        const rest: (typeof first)[] = [];
-        while (offset < rows.length && rest.length < 49) {
-          rest.push(insert(offset));
-          offset += 15;
+      const writes = [];
+      for (let offset = 0; offset < rows.length; offset += 15) writes.push(insert(offset));
+      // An all-duplicate batch leaves the revision available for a later write.
+      const releaseIfUnchanged = db.delete(learningCommits).where(and(
+        eq(learningCommits.userId, userId),
+        eq(learningCommits.baseRevision, baseRevision),
+        sql`(${db.select({count: count()}).from(learningEvents).where(eq(learningEvents.userId, userId))}) = ${baseRevision}`,
+      ));
+      try {
+        const [, ...results] = await db.batch([guard, ...writes, releaseIfUnchanged]);
+        return {inserted: results.slice(0, writes.length).flatMap(result =>
+          (result as {id: string}[]).map(({id}) => id),
+        )};
+      } catch (error) {
+        for (let cause = error; cause instanceof Error; cause = cause.cause) {
+          if (cause.message.includes('UNIQUE constraint failed: learning_commits.user_id, learning_commits.base_revision')) {
+            return {conflict: true};
+          }
         }
-        const results = await db.batch([first, ...rest]);
-        for (const result of results) {
-          for (const {id} of result) inserted.push(id);
-        }
+        throw error;
       }
-      return inserted;
     },
   };
 }
