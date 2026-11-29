@@ -1,6 +1,7 @@
+import {validateIncomingEvent} from './learning-errors.ts';
 import type {OrderKey} from './learning-state.ts';
 import {commitLearningEvents, LEARNING_PAGE_LIMIT, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
-import {validateEvent, type Catalog} from './records.ts';
+import type {Catalog} from './records.ts';
 import type {LearningEvent} from './types.ts';
 
 export const EXPORT_PAGE_LIMIT = LEARNING_PAGE_LIMIT;
@@ -57,7 +58,7 @@ export async function importEvents(
     const fresh: StoredEvent[] = [];
     for (const {raw} of ordered) {
       if (seen.has(raw?.id)) continue;
-      const event = validateEvent(raw, catalog, accumulator.snapshot);
+      const event = validateIncomingEvent(raw, catalog, accumulator.snapshot);
       const createdAt = `${now}:${String(fresh.length).padStart(6, '0')}`;
       fresh.push({event, key: {at: event.at, createdAt, id: event.id}});
       seen.add(event.id);

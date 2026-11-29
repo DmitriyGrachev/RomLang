@@ -1,7 +1,8 @@
 import {bucharestDay} from './daily-study.ts';
+import {validateIncomingEvent} from './learning-errors.ts';
 import {compareOrderKey, createLearningReplay} from './learning-state.ts';
 import {commitLearningEvents, foldLearningJournal, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
-import {validateEvent, type Catalog} from './records.ts';
+import type {Catalog} from './records.ts';
 import type {LearningEvent} from './types.ts';
 
 export async function getStateV2(store: LearningStore, userId: string, catalog: Catalog) {
@@ -27,7 +28,7 @@ export async function postEventsV2(
 
     for (const raw of events) {
       if (seen.has(raw?.id)) continue;
-      const event = validateEvent(raw, catalog, accumulator.snapshot);
+      const event = validateIncomingEvent(raw, catalog, accumulator.snapshot);
       const key = {
         at: event.at,
         createdAt: `${now}:${String(fresh.length).padStart(6, '0')}`,
