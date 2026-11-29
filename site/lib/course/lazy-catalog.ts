@@ -2,9 +2,9 @@ import * as contentClient from './content-client.ts';
 import { ContentLoadError, type ContentIndex } from './content-client.ts';
 import type { DeepChapter } from './deep-types.ts';
 import type { EndingCard, EndingGroup } from './ending-cards.ts';
-import { requestedExamProfileVersion } from './exam-engine.ts';
 import type { ExamPaper, ExamProfile } from './exam-types.ts';
 import { validateEvent, type Catalog } from './record-engine.ts';
+export { LazyCatalogReplayUnsupported } from './record-engine.ts';
 import type { ExerciseItem, LearningEvent, Level, Mission, Snapshot, WordRecallItem } from './types.ts';
 import { writingCriteriaSchema, type WritingCriteriaSchema } from './writing.ts';
 
@@ -12,11 +12,6 @@ type ContentClient = ReturnType<typeof contentClient.createContentClient>;
 type Fragment = [group: 'dict', id: Level] | [group: 'endings', id: EndingGroup] |
   [group: 'deep' | 'lesson' | 'academy' | 'life' | 'exam', id: string];
 type OwnerGroup = keyof ContentIndex['fragmentOwners'];
-const references = [
-  'chapterId', 'exerciseId', 'objectiveId', 'familyId', 'targetId', 'key', 'lessonId', 'taskId',
-  'missionId', 'wordId', 'cardId', 'sessionId', 'paperId', 'paperVersion', 'itemId', 'blockId', 'part',
-] as const;
-const studyReferences = [...references, 'mode', 'skill', 'prompt'] as const;
 
 function lookup<T>(owners: Record<string, T>, id: unknown): T | undefined {
   return typeof id === 'string' && Object.hasOwn(owners, id) ? owners[id] : undefined;
@@ -26,7 +21,7 @@ export class FragmentNotLoaded extends Error {
   readonly id: string;
 
   constructor(id: string) {
-    super(`Content fragment not loaded: ${id}. Await preloadForEvents before replay or validation.`);
+    super(`Content fragment not loaded: ${id}. Await preloadForEvents before validation.`);
     this.name = 'FragmentNotLoaded';
     this.id = id;
   }
@@ -44,7 +39,7 @@ export class ContentVersionBehind extends Error {
 
 export class ContentVersionChanged extends Error {
   constructor() {
-    super('Content updated. Recreate the LazyCatalog and replay the history before processing pending events.');
+    super('Content updated. Recreate the LazyCatalog before processing pending events.');
     this.name = 'ContentVersionChanged';
   }
 }
@@ -69,6 +64,7 @@ class FragmentMap<T> extends Map<string, T> {
 }
 
 export class LazyCatalog implements Catalog {
+  readonly pendingOnly = true;
   readonly studyChapters = new FragmentMap<DeepChapter>(id =>
     !this.index || (this.chapterIds.has(id) && !this.loaded.has(`deep/${id}`)));
   readonly exercises = this.ownedMap<ExerciseItem>('exerciseBundles');
@@ -95,7 +91,6 @@ export class LazyCatalog implements Catalog {
   private readonly loaded = new Set<string>();
   private readonly removeFragment = new Map<string, () => void>();
   private index?: ContentIndex;
-  private replayed = false;
   private readonly chapterIds = new Set<string>();
   private readonly examIds = new Set<string>();
 
@@ -149,42 +144,6 @@ export class LazyCatalog implements Catalog {
   readonly contentError = (id: string, message: string): Error =>
     new ContentVersionBehind(id, new Error(message));
 
-  readonly assertReplayable = (event: LearningEvent, state: Snapshot): void => {
-    let checked: LearningEvent;
-    try {
-      checked = validateEvent(event, this, state, true);
-    } catch (error) {
-      if (error instanceof ContentVersionBehind || error instanceof ContentVersionChanged || error instanceof FragmentNotLoaded) {
-        throw error;
-      }
-      throw new ContentVersionBehind(event.id, error);
-    }
-    const stored = event.payload;
-    const current = checked.payload;
-    const fields = event.type === 'study' ? studyReferences : references;
-    for (const field of fields) {
-      if (stored[field] !== current[field]) {
-        throw new ContentVersionBehind(String(stored.objectiveId ?? stored[field] ?? event.id));
-      }
-    }
-    if (event.type === 'study') {
-      if ((stored.practiceRevision ?? 1) !== (current.practiceRevision ?? 1) ||
-          (stored.scenario ?? 'main') !== (current.scenario ?? 'main')) {
-        throw new ContentVersionBehind(String(stored.objectiveId ?? stored.exerciseId ?? event.id));
-      }
-    }
-    if (event.type === 'exam' && stored.action === 'start') {
-      const paper = stored.paper as ExamPaper | undefined;
-      const profile = stored.profile as ExamProfile | undefined;
-      if (paper?.id !== current.paperId || paper?.version !== current.paperVersion ||
-          profile?.version !== current.profileVersion || requestedExamProfileVersion(stored) !== current.profileVersion) {
-        throw new ContentVersionBehind(String(stored.paperId));
-      }
-    }
-    this.replayed = true;
-  };
-
-  // Bulk preloading fetches dependencies. The accumulator checks each event against its replay position.
   async preloadForEvents(events: readonly LearningEvent[]): Promise<void> {
     await this.withContentRetry(events, () => this.assertPreloaded(events));
   }
@@ -192,10 +151,6 @@ export class LazyCatalog implements Catalog {
   // Use the async entry points when the caller can retry against refreshed content.
   async validatePending(event: LearningEvent, state: Snapshot): Promise<LearningEvent> {
     return this.withContentRetry([event], () => validateEvent(event, this, state), true);
-  }
-
-  async appendStored(event: LearningEvent, accumulator: { append(event: LearningEvent): void }): Promise<void> {
-    await this.withContentRetry([event], () => accumulator.append(event), true);
   }
 
   private async withContentRetry<T>(
@@ -223,7 +178,7 @@ export class LazyCatalog implements Catalog {
     const refreshed = await this.client.revalidateIndex(version);
     if (refreshed.contentHash !== this.client.currentContentHash()) throw new ContentVersionChanged();
     if (refreshed.contentHash !== this.index!.contentHash) {
-      if (this.loaded.size || this.hydrated.size || this.replayed) throw new ContentVersionChanged();
+      if (this.loaded.size || this.hydrated.size) throw new ContentVersionChanged();
       this.installIndex(refreshed);
     }
     try {

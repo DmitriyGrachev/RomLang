@@ -15,7 +15,7 @@ type MissionPath = {variants: {nodes: {id: string; options: Pick<Mission['varian
 
 export type Catalog = {
   assertPreloaded?: (events: readonly LearningEvent[]) => void;
-  assertReplayable?: (event: LearningEvent, snapshot: Snapshot) => void;
+  pendingOnly?: true;
   contentError?: typeof contentReferenceError;
   examPapers?: Map<string, ExamPaper>;
   examProfile?: ExamProfile;
@@ -35,6 +35,13 @@ export type Catalog = {
 };
 
 export type GradingCatalog = Catalog & Required<Pick<Catalog,'endingCards'|'transferPrompt'>>;
+export class LazyCatalogReplayUnsupported extends Error {
+  constructor() {
+    super('Stored events require the full catalog. Use the server snapshot for pending validation.');
+    this.name = 'LazyCatalogReplayUnsupported';
+  }
+}
+
 export function emptySnapshot():Snapshot{return {exams:{},study:[],checkpointExposures:{},wordExposures:{},customCards:{},writing:{},events:[],attempts:{},wordAttempts:{},wordReviews:{},endingReviews:{},drafts:{},cursors:{},productions:{},completed:{},savedWords:[],wordContexts:{},notes:{},preferences:{minutes:75,level:'A1'},missions:{},realLife:{},xp:0,reviews:{},assistance:{}}}
 function text(v:unknown,max=5000){if(typeof v!=='string'||v.length>max)throw new Error('Некорректный текст');return v}
 function known(v:unknown,ids:Set<string>|Map<string,unknown>,label:string,error:typeof contentReferenceError){const s=text(v,100);if(!ids.has(s))throw error(s,`Неизвестное ${label}`);return s}
@@ -47,6 +54,7 @@ function knownWord(v: unknown, c: GradingCatalog, s: Snapshot) {
  return id;
 }
 export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,replay=false):LearningEvent{
+ if(replay&&c.pendingOnly)throw new LazyCatalogReplayUnsupported();
  if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-zA-Z0-9_.:-]{1,100}$/.test(e.id))throw new Error('Некорректный ID события');
  if(!Number.isFinite(Date.parse(e.at))||Date.parse(e.at)>Date.now()+60000)throw new Error('Некорректная дата');
  const p=e.payload;if(!p||typeof p!=='object'||Array.isArray(p))throw new Error('Некорректное событие');
@@ -153,9 +161,9 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,replay
  return {id:e.id,type:e.type,at:new Date(e.at).toISOString(),payload:{...q,courseVersion}};
 }
 export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[]){
+ if(c.pendingOnly)throw new LazyCatalogReplayUnsupported();
  const s=emptySnapshot();const seen=new Set<string>();const xpItems=new Set<string>();
  const append=(e:LearningEvent)=>{if(seen.has(e.id))return;const p=e.payload;
- if(c.assertReplayable)c.assertReplayable(e,s);else c.assertPreloaded?.([e]);
  switch(e.type){
  case 'study':s.study.push({...p,id:e.id,at:e.at} as StudyEvidence);break;
  case 'exam':applyExamEvent(s.exams,e);break;
@@ -228,8 +236,6 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[]){
  case 'mission':{if(Number(p.good)===0)break;const id=String(p.missionId)+'.'+p.variant;if(!s.missions[id])s.xp+=15;s.missions[id]={at:e.at,good:Number(p.good),total:Number(p.total),variant:Number(p.variant),mode:String(p.mode||'independent'),assisted:p.assisted===true};break;}
  case 'realLife':s.realLife[String(p.missionId)]=String(p.text);break;
  }
- // Catalog-backed branches resolve their lookups before writing progress.
- // A missing fragment must leave the event eligible for retry.
  seen.add(e.id);s.events.push(e);
  };
  events.forEach(append);return {snapshot:s,append};

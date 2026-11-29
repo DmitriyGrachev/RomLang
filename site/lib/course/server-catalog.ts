@@ -5,7 +5,7 @@ import type {GradingCatalog} from './record-engine.ts';
 type Encoded<T> = T extends Map<infer Key, infer Value> ? [Key, Value][]
   : T extends Set<infer Value> ? Value[]
   : T;
-type ServerCatalog = Required<Omit<GradingCatalog, 'assertPreloaded' | 'assertReplayable' | 'contentError'>>;
+type ServerCatalog = Required<Omit<GradingCatalog, 'assertPreloaded' | 'pendingOnly' | 'contentError'>>;
 type CatalogFields = Omit<ServerCatalog, 'endingCards' | 'transferPrompt'>;
 type GradingData = {[Field in keyof CatalogFields]: Encoded<CatalogFields[Field]>} & {
   endingCards: (EndingAnswerKey & {id: string})[];
