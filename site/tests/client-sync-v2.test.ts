@@ -9,6 +9,7 @@ import {endingCardMap} from '../lib/course/ending-practice.ts';
 import {restoreEndingCheckpoint} from '../lib/course/ending-round.ts';
 import {createLearningCache, type LearningCache} from '../lib/course/learning-cache.ts';
 import {eventsByIds, exportPage, importEvents} from '../lib/course/learning-io.ts';
+import {envelopeFromEvents} from '../lib/course/learning-state.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import {createLearningTransport} from '../lib/course/learning-transport.ts';
@@ -18,27 +19,35 @@ import type {LearningEvent} from '../lib/course/types.ts';
 
 // Requests are asynchronous, and all changes within a readwrite transaction
 // run before the next transaction observes the account record.
-function fakeIndexedDB() {
+function fakeIndexedDB(rows = new Map<string, unknown>(), access?: (op: 'read' | 'write', key: string) => void) {
   type FakeRequest = {result?: unknown; onsuccess?: () => void};
-  const rows = new Map<string, unknown>();
   const db = {
     createObjectStore() {},
     transaction() {
+      let requests = 0;
       const tx = {
         oncomplete: undefined as (() => void) | undefined,
         objectStore: () => ({
           get(key: string) {
             const request: FakeRequest = {};
+            requests++;
             queueMicrotask(() => {
+              access?.('read', key);
               request.result = structuredClone(rows.get(key));
               request.onsuccess?.();
-              tx.oncomplete?.();
+              requests--;
+              if (!requests) tx.oncomplete?.();
             });
             return request;
           },
-          put(value: unknown, key: string) {rows.set(key, structuredClone(value))},
+          put(value: unknown, key: string) {
+            access?.('write', key);
+            rows.set(key, structuredClone(value));
+          },
+          delete(key: string) {rows.delete(key)},
         }),
       };
+      queueMicrotask(() => {if (!requests) tx.oncomplete?.()});
       return tx;
     },
   };
@@ -184,7 +193,7 @@ test('a surviving tab exports and retries another tab’s durable queue and conf
   const event = first.send('study', {chapterId: 'G.A0.01', action: 'view'});
   await first.retry();
   const conflict = {event: {...event, id: 'rejected'}, reason: 'rejected'};
-  await remote.cache().update(current => ({...current, conflicts: [conflict]}));
+  await remote.cache().update({addedConflicts: [conflict]});
   await surviving.refresh();
   assert.equal(surviving.getState().hasPending, true);
   const backup = await surviving.exportProgress();
@@ -203,7 +212,7 @@ test('an answer waits for durable enqueue before dispatch or checkpoint completi
   const gate = Promise.withResolvers<void>();
   const local: LearningCache = {...disk, update: async change => {
     await gate.promise;
-    await disk.update(change);
+    return disk.update(change);
   }};
   await remote.client().initialize();
   // Avoid blocking the initial base write in the tab taking the answer.
@@ -232,7 +241,7 @@ test('an IndexedDB write failure exposes memory-only mode before the answer is s
   let fail = false;
   const sync = remote.client(remote.scope, undefined, {...disk, update: async change => {
     if (fail) throw new Error('quota');
-    await disk.update(change);
+    return disk.update(change);
   }});
   await sync.initialize();
   fail = true;
@@ -243,6 +252,74 @@ test('an IndexedDB write failure exposes memory-only mode before the answer is s
   assert.match(sync.getState().recoveryWarning, /этой вкладке/);
   assert.equal(sync.getState().hasPending, true);
   assert.deepEqual((await sync.exportProgress()).events, [event]);
+});
+
+test('an answer over 20,000 events leaves the cached base untouched and reuses the pending projection', async () => {
+  const scope = 'large';
+  const at = new Date(epoch).toISOString();
+  const payload = {chapterId: 'G.A0.01', action: 'view'};
+  const rows = Array.from({length: 20_000}, (_, i) => {
+    const id = 'old-' + String(i).padStart(5, '0');
+    return {event: {id, type: 'study' as const, at, payload}, key: {at, createdAt: at, id}};
+  });
+  const base = {envelope: envelopeFromEvents(catalog, rows), etag: 'original'};
+  const calls: string[] = [];
+  const disk = fakeIndexedDB(new Map([[scope, {base, pending: [], conflicts: []}]]), (op, key) => calls.push(op + ' ' + key));
+  let offline = false;
+  const transport = {
+    load: async (etag: string | null) => {
+      if (offline) throw new Error('offline');
+      return etag === base.etag ? null : base;
+    },
+    save: async (events: LearningEvent[], revision: number) => ({
+      revision: revision + events.length, rebase: false,
+      accepted: events.map(event => ({...event, key: {at: event.at, createdAt: event.at, id: event.id}})),
+    }),
+    receipts: async () => [],
+    exportPage: async () => ({events: [], next: null}),
+    importBatch: async () => ({}),
+  };
+  const client = () => createLearningSyncV2(transport, catalog, () => createLearningCache(disk, scope),
+    undefined, () => new Date(epoch + 1000).toISOString());
+  const sync = client();
+  await sync.initialize();
+  assert.equal(sync.getState().snapshot.study.length, 20_000);
+  calls.length = 0;
+  const snapshots: unknown[] = [];
+  const unsubscribe = sync.subscribe(() => {
+    if (sync.getState().hasPending) snapshots.push(sync.getState().snapshot);
+  });
+  const answer = sync.send('study', payload);
+  await sync.retry();
+  unsubscribe();
+  assert.equal(sync.getState().status, 'saved');
+  assert.ok(snapshots.length > 1);
+  assert.ok(snapshots.every(snapshot => snapshot === snapshots[0]));
+  assert.deepEqual(calls.filter(call => call.endsWith(':base')), []);
+  assert.equal(calls.filter(call => call === 'write large:pending').length, 2);
+  offline = true;
+  const reloaded = client();
+  await reloaded.initialize();
+  assert.equal(reloaded.getState().snapshot.study.length, 20_001);
+  assert.equal(reloaded.getState().snapshot.study.at(-1)?.id, answer.id);
+});
+
+test('a full acknowledged tail is checkpointed by reconciliation', async () => {
+  const remote = await fixture();
+  const sync = remote.client();
+  await sync.initialize();
+  for (let i = 0; i < 100; i++) sync.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  await sync.retry();
+  const disk = remote.cache();
+  assert.equal((await disk.read()).tail?.accepted.length, 100);
+  assert.equal(remote.stats.loads, 1);
+  const answer = sync.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  await sync.retry();
+  const {base, tail, pending} = await disk.read();
+  assert.equal(base?.envelope.revision, 101);
+  assert.deepEqual(tail?.accepted, []);
+  assert.deepEqual(pending, []);
+  assert.equal(sync.getState().snapshot.study.at(-1)?.id, answer.id);
 });
 
 test('offline reload restores the envelope, exact pending IDs and migrated sessionStorage', async () => {

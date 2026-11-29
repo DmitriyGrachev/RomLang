@@ -32,7 +32,7 @@ export function useLearning(accountScope:string|null=null){
    return createLearningSyncV2(createLearningTransport(accountScope),catalog,()=>createLearningCache(window.indexedDB,accountScope),legacy);
   }
   const recoverV2Pending=accountScope&&typeof window!=='undefined'?async()=>
-   (await createLearningCache(window.indexedDB,accountScope).read())?.pending??[]:undefined;
+   (await createLearningCache(window.indexedDB,accountScope).readQueue()).pending:undefined;
   const v1=createLearningSync({load:()=>request('GET',accountScope),save:events=>request('POST',accountScope,events)},catalog,legacy,recoverV2Pending);
   return {
    ...v1,

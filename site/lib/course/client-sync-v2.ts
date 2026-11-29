@@ -2,7 +2,7 @@ import {AccountScopeError} from './account-scope.ts';
 import {envelopeFromEvents, resumeEnvelope, type OrderKey} from './learning-state.ts';
 import {validateEvent, type Catalog} from './records.ts';
 import {coalesceLearningEvent, newLearningEvent, selectLearningBatch, type SyncState} from './sync.ts';
-import type {CachedBase, LearningCache} from './learning-cache.ts';
+import {retainCheckpointReceipts, type CachedBase, type LearningCache, type LearningCacheUpdate} from './learning-cache.ts';
 import type {LearningConflict, RecoveryStore} from './recovery.ts';
 import type {LearningEvent} from './types.ts';
 
@@ -18,7 +18,6 @@ export type LearningTransportV2 = {
 type RequestError = Error & {status?: number; code?: string};
 const errorText = (error: unknown) => error instanceof Error ? error.message : 'Не удалось синхронизировать прогресс.';
 const recoveryWarning = 'Локальная копия недоступна. Несохранённые ответы остаются в этой вкладке.';
-const receiptLimit = 512;
 
 function mergeEvents(first: LearningEvent[], second: LearningEvent[]) {
   const events = new Map(first.map(event => [event.id, event]));
@@ -50,14 +49,18 @@ export function createLearningSyncV2(
   let unwatchQueue: (() => void) | undefined;
   let enqueued = Promise.resolve(true);
   const listeners = new Set<() => void>();
+  let projectedBase: CachedBase | null | undefined;
+  let projectedPending: LearningEvent[] | undefined;
+  let projection: Pick<SyncState, 'snapshot' | 'derived' | 'watermark' | 'provisional'>;
   let state: SyncState = {
     snapshot: {...empty.state, events: []}, derived: empty.derived, status: 'loading',
     error: '', hasPending: false, recoveryWarning: '', conflicts: [],
   };
 
-  function publish(status = state.status, error = state.error) {
-    if (status === 'saved' && pending.length) status = 'saving';
-    const fold = resumeEnvelope(catalog, base?.envelope ?? empty);
+  function project() {
+    const envelope = base?.envelope ?? empty;
+    if (!pending.length) return projectionFrom(envelope, false);
+    const fold = resumeEnvelope(catalog, envelope);
     let key = base?.envelope.watermark;
     let provisional = false;
     for (const raw of pending) {
@@ -77,42 +80,37 @@ export function createLearningSyncV2(
         provisional = true;
       }
     }
-    const envelope = fold.envelope();
+    return projectionFrom(fold.envelope(), provisional);
+  }
+
+  function projectionFrom(envelope: typeof empty, provisional: boolean) {
+    return {snapshot: {...envelope.state, events: []}, derived: envelope.derived, watermark: envelope.watermark, provisional};
+  }
+
+  function publish(status = state.status, error = state.error) {
+    if (status === 'saved' && pending.length) status = 'saving';
+    if (base !== projectedBase || pending !== projectedPending) {
+      projectedBase = base;
+      projectedPending = pending;
+      projection = project();
+    }
     state = {
-      snapshot: {...envelope.state, events: []}, derived: envelope.derived, watermark: envelope.watermark, status, error,
-      hasPending: pending.length > 0, recoveryWarning: warning, conflicts, provisional,
+      ...projection, status, error, hasPending: pending.length > 0, recoveryWarning: warning, conflicts,
     };
     listeners.forEach(listener => listener());
   }
 
-  function persist({add = [], remove = [], addedConflicts = [], saveBase = false, seedBase = false, received = []}: {
-    add?: LearningEvent[]; remove?: string[]; addedConflicts?: LearningConflict[]; saveBase?: boolean; seedBase?: boolean;
-    received?: LearningEvent[];
-  } = {}) {
+  function persist(change: LearningCacheUpdate) {
+    const {add, remove, addedConflicts, received = []} = change;
     const reviews = received.filter(event => event.type === 'endingReview' || event.type === 'wordReview');
-    function retainReceipts(existing: LearningEvent[]) {
-      const incoming = new Set(reviews.map(event => event.id));
-      return [...existing.filter(event => !incoming.has(event.id)), ...reviews].slice(-receiptLimit);
-    }
-    if (reviews.length) checkpointReceipts = retainReceipts(checkpointReceipts);
+    if (reviews.length) checkpointReceipts = retainCheckpointReceipts(checkpointReceipts, reviews);
     if (!cache) return Promise.resolve(false);
-    const savedBase = saveBase ? base : null;
-    const removed = new Set(remove);
-    // Merge deltas atomically. A tab with an older snapshot must not erase another tab's queue.
-    return cache.update(current => {
-      const existing = new Set(current.conflicts.map(item => item.event.id));
-      const remaining = current.pending.filter(event => !removed.has(event.id));
-      const safeBase = savedBase && (seedBase ? !current.base :
-        savedBase.envelope.revision >= (current.base?.envelope.revision ?? -1));
-      return {
-        base: safeBase ? savedBase : current.base,
-        pending: mergeEvents(remaining, add),
-        conflicts: [...current.conflicts, ...addedConflicts.filter(item => !existing.has(item.event.id))],
-        receipts: reviews.length ? retainReceipts(current.receipts ?? []) : current.receipts,
-      };
-    }).then(() => {
-      if (add.length || remove.length || addedConflicts.length) cache?.notifyQueueChanged?.();
-      return true;
+    if (!add?.length && !remove?.length && !addedConflicts?.length && !change.base && !change.ack && !reviews.length) {
+      return Promise.resolve(true);
+    }
+    return cache.update({...change, received: reviews}).then(applied => {
+      if (applied && (add?.length || remove?.length || addedConflicts?.length)) cache?.notifyQueueChanged?.();
+      return applied;
     }, () => {
       memoryOnly();
       if (!locked) publish();
@@ -137,15 +135,15 @@ export function createLearningSyncV2(
 
   async function mergeQueue() {
     try {
-      const cached = await cache?.read();
+      const cached = await cache?.readQueue();
       if (!cached || locked) return;
       const known = new Set(pending.map(event => event.id));
       const rejected = new Map(conflicts.map(item => [item.event.id, item]));
       for (const item of cached.conflicts) rejected.set(item.event.id, item);
-      conflicts = [...rejected.values()];
-      pending = mergeEvents(cached.pending, pending).filter(event => !rejected.has(event.id));
+      if (rejected.size !== conflicts.length) conflicts = [...rejected.values()];
+      const merged = mergeEvents(cached.pending, pending).filter(event => !rejected.has(event.id));
+      if (merged.length !== pending.length || merged.some((event, i) => event.id !== pending[i].id)) pending = merged;
       for (const event of pending) if (!known.has(event.id)) ambiguous.add(event.id);
-      checkpointReceipts = mergeEvents(cached.receipts ?? [], checkpointReceipts).slice(-receiptLimit);
     } catch {
       memoryOnly();
     }
@@ -158,10 +156,16 @@ export function createLearningSyncV2(
       if (!cache) warning = recoveryWarning;
       const data = await cache?.read();
       if (data) {
-        base = data.base;
         pending = mergeEvents(data.pending, pending);
         conflicts = data.conflicts;
         checkpointReceipts = data.receipts ?? [];
+        base = data.base;
+        if (base && data.tail?.accepted.length) {
+          const fold = resumeEnvelope(catalog, base.envelope);
+          const valid = data.tail.revision === base.envelope.revision + data.tail.accepted.length &&
+            data.tail.accepted.every(({key, ...event}) => fold.append(event, key) === 'applied');
+          if (valid) base = {envelope: fold.envelope(), etag: null};
+        }
       }
     } catch {
       memoryOnly();
@@ -182,7 +186,7 @@ export function createLearningSyncV2(
         const migrated = (old.conflicts ?? []).filter(item => !existing.has(item.event.id));
         conflicts = [...conflicts, ...migrated];
         if ((seedBase || old.pending.length || migrated.length) &&
-          await persist({add: old.pending, addedConflicts: migrated, saveBase: seedBase, seedBase})) {
+          await persist({add: old.pending, addedConflicts: migrated, base: seedBase ? base ?? undefined : undefined, seedBase})) {
           if (old.pending.length || old.conflicts?.length) legacy?.write({...old, pending: [], conflicts: []});
         }
       }
@@ -210,11 +214,12 @@ export function createLearningSyncV2(
     if (loaded) base = loaded;
     if (!base) throw new Error('Сервер не вернул состояние прогресса.');
     const ids = new Set(received.map(event => event.id));
-    pending = pending.filter(event => !ids.has(event.id));
+    if (ids.size) pending = pending.filter(event => !ids.has(event.id));
     ambiguous.clear();
     ready = true;
-    await persist({remove: [...ids], saveBase: true, received});
-    publish(pending.length ? 'saving' : 'saved', '');
+    await persist({remove: [...ids], base: loaded ?? undefined, received});
+    if (locked) throw new AccountScopeError();
+    publish('saving', '');
   }
 
   async function save(batch: LearningEvent[]) {
@@ -230,12 +235,10 @@ export function createLearningSyncV2(
     }
     const fold = resumeEnvelope(catalog, base!.envelope);
     const accepted = ack.accepted.map(({key: _key, ...event}) => event);
-    let payloadChanged = false;
     if (ack.rebase || ack.accepted.length !== batch.length ||
       ack.revision !== base!.envelope.revision + ack.accepted.length ||
       ack.accepted.some(({key, ...event}) => {
-        if (!original.has(event.id)) return true;
-        if (original.get(event.id) !== JSON.stringify(event)) payloadChanged = true;
+        if (original.get(event.id) !== JSON.stringify(event)) return true;
         return fold.append(event, key) === 'needs-rebuild';
       })) {
       await persist({received: accepted});
@@ -243,15 +246,20 @@ export function createLearningSyncV2(
       await load();
       return;
     }
+    const persisted = await persist({
+      remove: [...original.keys()], received: accepted,
+      ack: {baseRevision: base!.envelope.revision, accepted: ack.accepted},
+    });
+    if (locked) throw new AccountScopeError();
+    if (!persisted && cache) {
+      ready = false;
+      await load();
+      return;
+    }
     base = {envelope: fold.envelope(), etag: null};
     pending = pending.filter(event => !original.has(event.id));
     for (const id of original.keys()) ambiguous.delete(id);
-    await persist({remove: [...original.keys()], saveBase: true, received: accepted});
     publish('saving', '');
-    if (payloadChanged) {
-      ready = false;
-      await load();
-    }
   }
 
   function handleError(error: unknown) {
@@ -279,6 +287,7 @@ export function createLearningSyncV2(
     task = (async () => {
       try {
         await ensureHydrated();
+        await enqueued;
         await mergeQueue();
         if (!ready || refresh) {
           ready = false;
@@ -379,6 +388,12 @@ export function createLearningSyncV2(
       if (locked) throw new AccountScopeError();
       await ensureHydrated();
       await mergeQueue();
+      try {
+        const cached = await cache?.readReceipts();
+        if (cached) checkpointReceipts = retainCheckpointReceipts(cached, checkpointReceipts);
+      } catch {
+        memoryOnly();
+      }
       if (locked) throw new AccountScopeError();
       const requested = new Set(ids);
       function localReceipts() {
