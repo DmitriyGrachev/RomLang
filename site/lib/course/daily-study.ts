@@ -1,5 +1,5 @@
 import type {DeepChapter,StudyEvidence} from './deep-types.ts';
-import type {Snapshot} from './types.ts';
+import type {LearningEvent, Snapshot} from './types.ts';
 import {DEEP_VERSION,nextStudyReview,objectiveProgress,studyReviewMode} from './deep-engine.ts';
 import {chapterPracticeProgress} from './practice-progress.ts';
 
@@ -44,6 +44,58 @@ function shiftCalendarDay(day:string,offset:number):string{
  return date.toISOString().slice(0,10);
 }
 
+type ActivityKind = 'deep' | 'legacy' | 'words' | 'endings';
+type ActivityKey = [kind: ActivityKind, key: string];
+const identifier = (value: unknown) => typeof value === 'string' && value.trim() ? value : undefined;
+
+function studyActivityKey(payload: {action?: unknown; chapterId?: unknown; exerciseId?: unknown; scenario?: unknown}): ActivityKey | undefined {
+  const chapter = identifier(payload.chapterId);
+  if (!chapter) return;
+  if (payload.action === 'attempt') {
+    const exercise = identifier(payload.exerciseId);
+    if (exercise) return ['deep', chapter + '|' + exercise];
+  } else if (['writing', 'speaking', 'listening'].includes(String(payload.action))) {
+    const scenario = payload.scenario === 'transfer' ? 'transfer' : 'main';
+    return ['deep', chapter + '|submission:' + payload.action + ':' + scenario];
+  }
+}
+
+function wordActivityKey(wordId: unknown, mode: unknown): ActivityKey | undefined {
+  const word = identifier(wordId);
+  if (word && (mode === 'recognition' || mode === 'recall')) return ['words', word + '|' + mode];
+}
+
+export function dailyEventKey(event: LearningEvent): ActivityKey | undefined {
+  const {payload} = event;
+  switch (event.type) {
+    case 'study': return studyActivityKey(payload);
+    case 'wordReview': return wordActivityKey(payload.wordId, payload.mode);
+    case 'attempt': {
+      const id = identifier(payload.exerciseId);
+      if (id) return ['legacy', id];
+      break;
+    }
+    case 'endingReview': {
+      const id = identifier(payload.cardId);
+      if (id && identifier(payload.answer)) return ['endings', id];
+      break;
+    }
+  }
+}
+
+export function dailyRetentionStart(latestDay: string, hasActivity: (day: string) => boolean): string {
+  // Keep the seven-day view and an extra day for a watermark just after midnight.
+  // Preserve any streak leading into that window, including a streak ending on
+  // the day before the oldest day in the window.
+  let first = shiftCalendarDay(latestDay, -7);
+  let previous = shiftCalendarDay(first, -1);
+  while (hasActivity(previous)) {
+    first = previous;
+    previous = shiftCalendarDay(first, -1);
+  }
+  return first;
+}
+
 export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date()):DailyActivity{
  const today=bucharestDay(now);
  if(!today)throw new RangeError('Некорректная дата занятия');
@@ -59,37 +111,18 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date()):Dai
   if(!bucket){bucket={deep:new Set(),legacy:new Set(),words:new Set(),endings:new Set()};days.set(day,bucket)}
   bucket[kind].add(key);
  };
- const identifier=(value:unknown)=>typeof value==='string'&&value.trim()?value:undefined;
- const addDeep=(at:string,chapterId:unknown,exerciseId:unknown)=>{
-  const chapter=identifier(chapterId);const exercise=identifier(exerciseId);
-  if(chapter&&exercise)add(at,'deep',chapter+'|'+exercise);
- };
- const addStudy=(at:string,payload:{action?:unknown;chapterId?:unknown;exerciseId?:unknown;scenario?:unknown})=>{
-  if(payload.action==='attempt')addDeep(at,payload.chapterId,payload.exerciseId);
-  else if(['writing','speaking','listening'].includes(String(payload.action))){
-   addDeep(at,payload.chapterId,'submission:'+payload.action+':'+(payload.scenario==='transfer'?'transfer':'main'));
-  }
- };
- const addWord=(at:string,wordId:unknown,mode:unknown)=>{
-  const word=identifier(wordId);
-  if(word&&(mode==='recognition'||mode==='recall'))add(at,'words',word+'|'+mode);
+ const addKey = (at: string, key: ActivityKey | undefined) => {
+  if (key) add(at, ...key);
  };
 
  // Raw history preserves work even when a later card edit resets its SRS
  // projection. Unioning projections also supports older in-memory snapshots.
- for(const event of snapshot.events??[]){
-  const payload=event.payload;
-  if(event.type==='study')addStudy(event.at,payload);
-  else if(event.type==='attempt'){
-   const id=identifier(payload.exerciseId);if(id)add(event.at,'legacy',id);
-  }else if(event.type==='endingReview'){
-   const id=identifier(payload.cardId);
-   if(id&&identifier(payload.answer))add(event.at,'endings',id);
-  }else if(event.type==='wordReview')addWord(event.at,payload.wordId,payload.mode);
- }
- for(const event of snapshot.study??[])addStudy(event.at,event);
+ for (const event of snapshot.events ?? []) addKey(event.at, dailyEventKey(event));
+ for (const event of snapshot.study ?? []) addKey(event.at, studyActivityKey(event));
  for(const [id,attempts] of Object.entries(snapshot.attempts??{}))for(const attempt of attempts)add(attempt.at,'legacy',id);
- for(const [id,attempts] of Object.entries(snapshot.wordAttempts??{}))for(const attempt of attempts)addWord(attempt.at,attempt.wordId||id,attempt.mode);
+ for (const [id, attempts] of Object.entries(snapshot.wordAttempts ?? {})) {
+  for (const attempt of attempts) addKey(attempt.at, wordActivityKey(attempt.wordId || id, attempt.mode));
+ }
 
  const activityFor=(date:string):ActivityDay=>{
   const bucket=days.get(date);
