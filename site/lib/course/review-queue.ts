@@ -137,8 +137,12 @@ export const objectiveSource: ReviewSource = {
     return [...historyByChapter].flatMap(([chapterId, history]) => {
       const chapter = catalog.studyChapters?.get(chapterId);
       if (!chapter) return [];
-      // Deadlines are computed as of now. Practice and validation see all accepted events, including clock skew.
-      const scheduledHistory = history.filter(event => Date.parse(event.at) <= now);
+      // The validator accepts events up to 60 s ahead (clock skew). Keep them, but clamp their time to now for
+      // scheduling: an accepted success retires its deadline and an accepted failure gets failed-recently priority
+      // with recovery due immediately.
+      const scheduledHistory = history.map(event => Date.parse(event.at) > now
+        ? {...event, at: new Date(now).toISOString()}
+        : event);
       return objectiveReviewSchedules(chapter, scheduledHistory).flatMap(({id, review, retentionFallback, failed, maintenanceAnchor, evidence}) => {
         const check = (mode: 'control' | 'retention', due: string, reason: ReviewItem['reason']) => {
           const items = dueItem('objective', id, due, now, 60, reason);

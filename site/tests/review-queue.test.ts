@@ -179,8 +179,20 @@ test('an accepted retention failure 30 seconds ahead still selects recovery in b
   const served = readPracticeDraft(null, review.route!, chapter, 'retention', snapshot.study, goal);
   assert.deepEqual(served.ids, [recovery.id]);
   assert.equal(review.exerciseId, recovery.id);
+  assert.equal(review.reason, 'failed-recently');
   attempt(recovery, 3);
   assert.ok(objectiveProgress(chapter, snapshot.study)[0].evidence.some(e => e === snapshot.study.at(-1)));
+});
+
+test('an accepted retention success 30 seconds ahead retires the deadline immediately', t => {
+  const now = Date.parse(atDay(3));
+  t.mock.timers.enable({apis: ['Date'], now});
+  const {goal, controls, delayed, snapshot, attempt, due} = seedA0();
+  controls.forEach(item => attempt(item, 0));
+  attempt(delayed, 3 + 30_000 / dayMs);
+  assert.equal(Date.parse(snapshot.study.at(-1)!.at), now + 30_000);
+  assert.deepEqual(due(3).filter(item => item.refId === goal || item.key.includes(goal)), []);
+  assert.deepEqual(due(3 + 31_000 / dayMs).filter(item => item.refId === goal || item.key.includes(goal)), []);
 });
 
 test('a saved retention draft blocks queue credit until the actual route can serve a creditable exercise', t => {
