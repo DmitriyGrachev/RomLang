@@ -2,6 +2,7 @@ import type { AcademyUnit } from './academy-types.ts';
 import type { academyCounts, academySources, academyWritingTasks } from './academy.ts';
 import type { CoverageLink } from './coverage-material.ts';
 import type { curriculumCounts } from './curriculum.ts';
+import type { deepSources } from './deep.ts';
 import type { DeepChapter, StudyLevel } from './deep-types.ts';
 import type { EndingCard, EndingGroup } from './ending-cards.ts';
 import type { ExamPaper, ExamProfile } from './exam-types.ts';
@@ -18,6 +19,7 @@ type Summary<L = Level> = { id: string; title: string; level: L };
 type DeepSummary = Summary<StudyLevel>;
 type ChapterBundle = {
   chapter: DeepChapter;
+  sources: typeof deepSources;
   visuals: TheoryVisual[];
   coverage: Record<string, CoverageLink>;
 };
@@ -37,7 +39,7 @@ type SearchBundles = {
   language: typeof import('../../content/course-language-index.json');
   glossary: readonly RomanianGlossaryEntry[];
   textbook: {
-    sources: Record<string, { title: string; url: string; use: string }>;
+    sources: typeof deepSources;
     chapters: (DeepSummary & Pick<DeepChapter, 'strand' | 'summary'> & Pick<TextbookIndexEntry, 'fields'>)[];
   };
   situations: {

@@ -52,6 +52,15 @@ test('caches the index and deduplicates concurrent and repeated chapter loads', 
   assert.deepEqual(requests, [indexPath, itemPath('deep', id)]);
 });
 
+test('resolves the first A0 chapter’s CEFR link without loading the textbook search shard', async () => {
+  const { client, requests } = fixture();
+  const id = 'G.A0.01';
+  const { chapter, sources } = await client.loadChapter(id);
+  assert(chapter.sourceIds.includes('cefr'));
+  assert.equal(new URL(sources.cefr.url).hostname, 'www.coe.int');
+  assert.deepEqual(requests, [indexPath, itemPath('deep', id)]);
+});
+
 test('loads Today and Route from the immutable paths in the index', async () => {
   const { client, requests } = fixture();
   const index = await client.loadIndex();

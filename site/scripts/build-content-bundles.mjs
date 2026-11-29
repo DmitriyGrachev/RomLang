@@ -150,6 +150,7 @@ export function buildContentBundles(out) {
   for (const chapter of deepChapters) {
     add('deep', chapter.id, {
       chapter,
+      sources: Object.fromEntries(chapter.sourceIds.map(id => [id, deepSources[id]])),
       visuals: visualsForChapter(chapter.id),
       coverage: Object.fromEntries(chapter.objectives.map(({id}) => [id, coverageLink(id)])),
     });

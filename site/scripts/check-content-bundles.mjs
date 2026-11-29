@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {catalog, modules, wordMap} from '../lib/course/data.ts';
 import {coverageLink} from '../lib/course/coverage-material.ts';
+import {deepSources} from '../lib/course/deep.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
 import {grade} from '../lib/course/engine.ts';
 import * as original from '../lib/course/records.ts';
@@ -65,6 +66,10 @@ function verifyMembership(items, exerciseBundles) {
     let exercises = [];
     if (group === 'deep') {
       assertId(bundle.chapter.id);
+      assert.deepStrictEqual(Object.keys(bundle.sources), [...new Set(bundle.chapter.sourceIds)], path);
+      for (const id of bundle.chapter.sourceIds) {
+        assert.deepStrictEqual(bundle.sources[id], deepSources[id], `${path}: ${id}`);
+      }
       exercises = bundle.chapter.exercises;
     } else if (group === 'lesson') {
       assertId(bundle.lesson.id);
