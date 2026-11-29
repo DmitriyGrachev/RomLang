@@ -60,23 +60,31 @@ function verifyMembership(items, exerciseBundles) {
   };
   for (const [path, bundle] of items) {
     const group = path.split('/')[0];
+    const filenameId = path.slice(group.length + 1, -'.json'.length);
+    const assertId = id => assert.equal(id, filenameId, `Bundle ID differs from filename: ${path}`);
     let exercises = [];
     if (group === 'deep') {
+      assertId(bundle.chapter.id);
       exercises = bundle.chapter.exercises;
     } else if (group === 'lesson') {
+      assertId(bundle.lesson.id);
+      if (bundle.practice) assertId(bundle.practice.id);
       exercises = [...bundle.lesson.exercises, ...(bundle.practice?.exercises ?? [])];
     } else if (group === 'academy') {
       const {unit} = bundle;
+      assertId(unit.id);
       exercises = [...unit.exercises, ...unit.checkpoint, ...unit.readings.flatMap(reading => reading.questions)];
     } else if (group === 'life') {
+      assertId(bundle.id);
       exercises = bundle.exercises;
     } else if (group === 'exam') {
       if (bundle.legacy) {
+        assertId('legacy-b2');
         exercises = [...bundle.legacy.grammar, ...bundle.legacy.reading.flatMap(reading => reading.questions)];
       } else {
         for (const paper of bundle.editions) {
           record('paper', paper.id + '@' + paper.version, paper, path);
-          assert.equal(path, `exam/${paper.id}.json`);
+          assertId(paper.id);
           for (const block of [...paper.reading, ...paper.listening, ...paper.language]) {
             for (const {id} of block.items) {
               assert(!exerciseFiles.has(id) || exerciseFiles.get(id) === path, `Exam exercise ${id} in multiple files`);
@@ -86,9 +94,15 @@ function verifyMembership(items, exerciseBundles) {
         }
       }
     } else if (group === 'dict') {
-      for (const word of bundle.words) record('word', word.id, word, path);
+      for (const word of bundle.words) {
+        assertId(word.moduleId.split('.')[0]);
+        record('word', word.id, word, path);
+      }
     } else if (group === 'endings') {
-      for (const card of bundle) record('ending', card.id, card, path);
+      for (const card of bundle) {
+        assertId(card.group);
+        record('ending', card.id, card, path);
+      }
     }
     for (const exercise of exercises) record('exercise', exercise.id, exercise, path);
   }
