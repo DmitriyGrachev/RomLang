@@ -18,10 +18,6 @@ export function gradeDeepAnswer(answer:string,item:Pick<DeepExercise,'answers'|'
 }
 function readText(value:unknown,max:number,required=false){if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw new Error('Проверьте текст ответа');return value}
 
-function hasStudyHelp(chapterHistory: StudyEvidence[], targetId: string) {
- return chapterHistory.some(e => e.action === 'help' && e.targetId === targetId);
-}
-
 export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,DeepChapter>,history:StudyEvidence[],at:string):Record<string,unknown>{
  const chapterId=readText(p.chapterId,100,true);const chapter=chapters.get(chapterId);if(!chapter)throw new Error('Неизвестная глава');
  const chapterVersion=p.chapterVersion===undefined?DEEP_VERSION:readText(p.chapterVersion,24,true);
@@ -30,7 +26,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
  const scenario=p.scenario===undefined?'main':p.scenario;
  if(scenario!=='main'&&scenario!=='transfer')throw new Error('Неизвестная ситуация');
  const base={chapterId,chapterVersion,action:p.action,assisted:p.assisted===true,skill:'grammar'};
- const helped=(targetId:string)=>p.assisted===true||hasStudyHelp(prior,targetId);
+ const helped=(targetId:string)=>p.assisted===true||prior.some(e=>e.action==='help'&&e.targetId===targetId);
  if(p.action==='view')return {...base,...(p.viewIntent==='reference'||p.viewIntent==='study'?{viewIntent:p.viewIntent}:{})};
  // Reading is an explicit learner acknowledgement. It is never an assessment.
  if(p.action==='read')return {...base,assisted:false,viewIntent:'study'};
@@ -128,7 +124,7 @@ function goalEvidence(items:StudyEvidence[]){
  const eligible=checked.filter(e=>e.mode==='control'||(readyAt!==undefined&&Date.parse(e.at)>=readyAt));
  let independent=false,retained=false,achieved=false,lastFailed:StudyEvidence|undefined;
  let lastCorrectFamily:string|undefined;
- const retentionDays=new Map<string,StudyEvidence>();
+ const retentionDays=new Set<string>();
  const maintenanceDays = new Set<string>();
  let maintenanceAnchor: StudyEvidence | undefined;
  for(const e of eligible){
@@ -146,8 +142,7 @@ function goalEvidence(items:StudyEvidence[]){
   lastCorrectFamily=e.familyId;
   if(independent&&e.mode==='retention'){
    retained=true;
-   const day=e.at.slice(0,10);
-   if(!retentionDays.has(day))retentionDays.set(day,e);
+   retentionDays.add(e.at.slice(0,10));
    const maintenanceDay = bucharestDay(e.at);
    if (maintenanceDay && !maintenanceAnchor) {
     maintenanceDays.add(maintenanceDay);
@@ -207,43 +202,39 @@ function scheduledObjectiveReview(
  history: StudyEvidence[],
  chapter?: DeepChapter,
  progress = goalEvidence(items),
- allowRetentionFallback?: () => boolean,
 ) {
  const review = objectiveReview(items, progress);
- if (!review || !chapter) return review;
+ if (!review || !chapter) return {review};
 
  const checks = chapter.exercises.filter(e => e.objectiveId === id && e.mode === review.mode);
- if (!checks.length) return;
+ if (!checks.length) return {review: undefined};
  const times = checks.map(e => familiarCheckAt(e, history));
  if (times.every(t => t !== undefined)) {
   review.at = Math.max(review.at, Math.min(...times));
   if (review.mode === 'control' && progress.readyAt !== undefined && progress.readyAt < review.at) {
    const freshDelayed = chapter.exercises.some(e => e.objectiveId === id && e.mode === 'retention' && familiarCheckAt(e, history) === undefined);
-   if (freshDelayed && (allowRetentionFallback?.() ?? true)) {
-    return {at: progress.readyAt, mode: 'retention' as const};
+   if (freshDelayed) {
+    return {review, retentionFallback: {at: progress.readyAt, mode: 'retention' as const}};
    }
   }
  }
- return review;
+ return {review};
 }
 
-export function objectiveReviewSchedules(chapter: DeepChapter, history: StudyEvidence[], now: number) {
+export function objectiveReviewSchedules(chapter: DeepChapter, history: StudyEvidence[]) {
  const attempts = orderedAttempts(history, chapter.id);
  const byGoal = attemptsByGoal(attempts);
- const seen = new Set(attempts.map(e => e.familyId));
  return chapter.objectives.flatMap(({id}) => {
   const items = byGoal.get(id);
   if (!items) return [];
   const progress = goalEvidence(items);
   const {maintenanceAnchor} = progress;
-  const exercises = chapter.exercises.filter(e => e.objectiveId === id);
-  const select = (mode: 'control' | 'retention') => selectReviewExercise(exercises, mode, history, items, seen, progress, now);
-  const review = scheduledObjectiveReview(id, items, history, chapter, progress, () => select('retention')?.canEarnCredit === true);
+  const {review, retentionFallback} = scheduledObjectiveReview(id, items, history, chapter, progress);
   if (!review) return [];
   return [{
    id,
    review,
-   selection: select(maintenanceAnchor ? 'retention' : review.mode),
+   retentionFallback,
    failed: progress.eligible.at(-1) === progress.lastFailed && progress.lastFailed !== undefined,
    maintenanceAnchor,
    evidence: progress.eligible,
@@ -253,7 +244,8 @@ export function objectiveReviewSchedules(chapter: DeepChapter, history: StudyEvi
 
 function firstReview(chapterId:string,history:StudyEvidence[],chapter?:DeepChapter){
  const scheduled=[...attemptsByGoal(orderedAttempts(history,chapterId))].flatMap(([id,items])=>{
-  const review=scheduledObjectiveReview(id,items,history,chapter);
+  const {review,retentionFallback}=scheduledObjectiveReview(id,items,history,chapter);
+  if(retentionFallback)return [retentionFallback];
   return review?[review]:[];
  });
  return scheduled.sort((a,b)=>a.at-b.at)[0];
@@ -270,51 +262,6 @@ export function studyReviewMode(chapterId:string,history:StudyEvidence[],now=Dat
 }
 export function retentionReadyAt(chapterId:string,objectiveId:string,history:StudyEvidence[]):number|undefined{
  return goalEvidence(orderedAttempts(history,chapterId).filter(e=>e.objectiveId===objectiveId)).readyAt;
-}
-
-function retentionChecks(
- exercises: DeepExercise[], history: StudyEvidence[], attempts: StudyEvidence[], seen: Set<string | undefined>, now: number,
-) {
- const candidates = exercises.filter(item => item.mode === 'retention');
- const fresh = candidates.filter(item => !seen.has(item.familyId));
- if (fresh.length) {
-  const latest = attempts.filter(e => e.mode === 'retention' && (e.novel || e.reassessment)).at(-1);
-  const recovery = latest && (latest.status !== 'correct' || latest.assisted) && fresh.find(item => item.recovery);
-  return {delayed: recovery || fresh[0]};
- }
-
- // Once the pool has been seen, rotate across distinct families after cooldown.
- const ordered = exercises.filter(item => item.mode !== 'practice' && seen.has(item.familyId))
-  .map(item => ({item, available: familiarCheckAt(item, history)!}))
-  .sort((a, b) => a.available - b.available);
- const delayed = ordered.find(e => e.item.mode === 'retention');
- const control = ordered.find(e => e.item.mode === 'control');
- return {
-  delayed: delayed?.item ?? candidates.find(item => !item.recovery),
-  warmup: control && delayed && control.available <= now && delayed.available <= now ? control.item : undefined,
- };
-}
-
-function selectReviewExercise(
- exercises: DeepExercise[], mode: 'control' | 'retention', history: StudyEvidence[],
- attempts: StudyEvidence[], seen: Set<string | undefined>, progress: ReturnType<typeof goalEvidence>, now: number,
-) {
- const canEarnCredit = (item: DeepExercise) => {
-  if (item.kind === 'explain' || (item.mode === 'retention' && !(now >= (progress.readyAt ?? Infinity)))) return false;
-  const familiarAt = familiarCheckAt(item, history);
-  if (familiarAt !== undefined) return now >= familiarAt;
-  return !hasStudyHelp(history, item.id);
- };
- if (mode === 'retention') {
-  const {delayed} = retentionChecks(exercises, history, attempts, seen, now);
-  return delayed && {exercise: delayed, canEarnCredit: canEarnCredit(delayed)};
- }
-
- const controls = exercises.filter(item => item.mode === 'control');
- const creditable = controls.filter(canEarnCredit);
- const failed = progress.eligible.at(-1) === progress.lastFailed ? progress.lastFailed : undefined;
- const exercise = creditable.find(item => item.id === failed?.exerciseId) ?? creditable[0] ?? controls[0];
- return exercise && {exercise, canEarnCredit: creditable.length > 0};
 }
 
 export function retentionSeries(chapter:DeepChapter,history:StudyEvidence[],now=Date.now()){

@@ -85,11 +85,11 @@ test('maintenance checks the retention exercise that objective practice will act
   assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence, before);
   const [review] = due(103);
   assert.equal(review.reason, 'maintenance');
-  const [served] = practiceItems(chapter, 'retention', snapshot.study, goal);
-  assert.equal(served.id, review.exerciseId);
-  assert.equal(served.id, delayed.id);
-  attempt(served, 103);
-  assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.length, before.length + 1);
+  const served = practiceItems(chapter, 'retention', snapshot.study, goal);
+  assert.equal(served[0].id, review.exerciseId);
+  assert.deepEqual(served.map(item => item.id), [controls[0].id, delayed.id]);
+  served.forEach(item => attempt(item, 103));
+  assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.length, before.length + 2);
   assert.deepEqual(due(103), []);
 });
 
@@ -118,15 +118,15 @@ test('a failed control retry keeps its deadline when the retention alternative c
   help(recovery, 0, '2.0.0');
 
   const [review] = due(30);
-  assert.equal(review?.exerciseId, failed.id);
+  assert.equal(review?.exerciseId, correct.id);
   assert.equal(review.reason, 'failed-recently');
   assert.equal(review.due, atDay(21));
   assert.deepEqual(due(20), []);
   assert.equal(nextStudyReview(chapter.id, snapshot.study, chapter), atDay(1));
 
-  const [served] = practiceItems(chapter, 'control', snapshot.study, goal);
-  assert.equal(served.id, failed.id);
-  attempt(served, 30);
+  const served = practiceItems(chapter, 'control', snapshot.study, goal);
+  assert.deepEqual(served.map(item => item.id), [correct.id, failed.id]);
+  served.forEach(item => attempt(item, 30));
   assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.at(-1)?.exerciseId, failed.id);
   assert.equal(objectiveProgress(chapter, snapshot.study)[0].evidence.at(-1)?.reassessment, true);
 });

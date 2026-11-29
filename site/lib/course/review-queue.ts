@@ -1,7 +1,8 @@
 import {bucharestDay, DAILY_STUDY_TIME_ZONE, shiftCalendarDay} from './daily-study.ts';
-import {objectiveReviewSchedules} from './deep-engine.ts';
-import type {StudyEvidence} from './deep-types.ts';
+import {familiarCheckAt, objectiveProgress, objectiveReviewSchedules, retentionReadyAt, validateStudyPayload} from './deep-engine.ts';
+import type {DeepChapter, StudyEvidence} from './deep-types.ts';
 import {endingCardMap} from './ending-practice.ts';
+import {readPracticeDraft} from './practice-draft.ts';
 import type {Catalog} from './records.ts';
 import type {Snapshot, WordReviewState} from './types.ts';
 
@@ -11,6 +12,7 @@ export type ReviewItem = {
   kind: ReviewKind;
   refId: string;
   exerciseId?: string;
+  route?: string;
   due: string;
   overdueDays: number;
   estSeconds: number;
@@ -18,7 +20,7 @@ export type ReviewItem = {
 };
 export interface ReviewSource {
   kind: ReviewKind;
-  items(snapshot: Snapshot, now: number, catalog: Catalog): ReviewItem[];
+  items(snapshot: Snapshot, now: number, catalog: Catalog, accountScope?: string | null): ReviewItem[];
 }
 
 export const maintenanceSteps = [60, 120, 240] as const;
@@ -87,27 +89,70 @@ function nextMaintenance(anchor: StudyEvidence, evidence: StudyEvidence[]): stri
   return bucharestMidnight(shiftCalendarDay(anchorDay, offset));
 }
 
+function creditablePractice(
+  chapter: DeepChapter, id: string, mode: 'control' | 'retention', history: StudyEvidence[],
+  now: number, accountScope: string | null,
+) {
+  const route = `${chapter.id}~${mode}~${id}`;
+  const draft = readPracticeDraft(accountScope, route, chapter, mode, history, id, now);
+  const exerciseId = draft.ids[draft.index];
+  const simulated = [...history];
+  const chapters = new Map([[chapter.id, chapter]]);
+  const at = new Date(now).toISOString();
+  for (let index = draft.index; index < draft.ids.length; index++) {
+    const item = chapter.exercises.find(item => item.id === draft.ids[index])!;
+    const resumed = index === draft.index;
+    if (resumed && history.some(e => e.id === draft.receipt && e.exerciseId === item.id && e.answer === draft.answer)) continue;
+    if (draft.mode === 'retention') {
+      const ready = retentionReadyAt(chapter.id, id, simulated);
+      if (ready === undefined || now < Math.max(ready, familiarCheckAt(item, simulated) ?? 0)) continue;
+    }
+    const answer = item.answers[0];
+    if (!answer?.trim()) continue;
+    // A warm-up or a saved assisted attempt can affect credit for the next task.
+    const payload = validateStudyPayload({
+      chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer,
+      assisted: resumed && (draft.help || draft.wordHelp || draft.retrying === true),
+    }, chapters, simulated, at);
+    const attempt = {...payload, id: `~queue:${index}`, at} as StudyEvidence;
+    simulated.push(attempt);
+    if (item.mode === mode && attempt.status === 'correct'
+      && objectiveProgress(chapter, simulated).find(goal => goal.id === id)?.evidence.includes(attempt)) {
+      return {route, exerciseId};
+    }
+  }
+}
+
 export const objectiveSource: ReviewSource = {
   kind: 'objective',
-  items(snapshot, now, catalog) {
+  items(snapshot, now, catalog, accountScope = null) {
     const historyByChapter = new Map<string, StudyEvidence[]>();
-    const chapterIds = new Set<string>();
     for (const event of snapshot.study) {
-      if (!(Date.parse(event.at) <= now)) continue;
+      if (event.action !== 'attempt' && event.action !== 'help') continue;
       const chapterId = event.chapterId;
       const history = historyByChapter.get(chapterId);
       if (history) history.push(event);
       else historyByChapter.set(chapterId, [event]);
-      if (event.action === 'attempt') chapterIds.add(chapterId);
     }
-    return [...chapterIds].flatMap(chapterId => {
+    return [...historyByChapter].flatMap(([chapterId, history]) => {
       const chapter = catalog.studyChapters?.get(chapterId);
       if (!chapter) return [];
-      return objectiveReviewSchedules(chapter, historyByChapter.get(chapterId)!, now).flatMap(({id, review, failed, maintenanceAnchor, evidence, selection}) => {
-        if (!selection?.canEarnCredit) return [];
-        const due = maintenanceAnchor ? nextMaintenance(maintenanceAnchor, evidence) : new Date(review.at).toISOString();
-        const reason = maintenanceAnchor ? 'maintenance' : failed ? 'failed-recently' : 'due';
-        return dueItem('objective', id, due, now, 60, reason).map(item => ({...item, exerciseId: selection.exercise.id}));
+      // Deadlines are computed as of now. Practice and validation see all accepted events, including clock skew.
+      const scheduledHistory = history.filter(event => Date.parse(event.at) <= now);
+      return objectiveReviewSchedules(chapter, scheduledHistory).flatMap(({id, review, retentionFallback, failed, maintenanceAnchor, evidence}) => {
+        const check = (mode: 'control' | 'retention', due: string, reason: ReviewItem['reason']) => {
+          const items = dueItem('objective', id, due, now, 60, reason);
+          if (!items.length) return [];
+          const selection = creditablePractice(chapter, id, mode, history, now, accountScope);
+          return selection ? items.map(item => ({...item, ...selection})) : [];
+        };
+        if (maintenanceAnchor) return check('retention', nextMaintenance(maintenanceAnchor, evidence), 'maintenance');
+        const reason = failed ? 'failed-recently' : 'due';
+        if (retentionFallback) {
+          const items = check('retention', new Date(retentionFallback.at).toISOString(), reason);
+          if (items.length) return items;
+        }
+        return check(review.mode, new Date(review.at).toISOString(), reason);
       });
     });
   },
@@ -123,12 +168,12 @@ function compareDuration(a: ReviewItem, b: ReviewItem): number {
 }
 
 export function buildDailyQueue(
-  sources: ReviewSource[], snapshot: Snapshot, catalog: Catalog, now: number, budgetMinutes: number,
+  sources: ReviewSource[], snapshot: Snapshot, catalog: Catalog, now: number, budgetMinutes: number, accountScope?: string | null,
 ): {items: ReviewItem[]; totalDue: number; minutes: number} {
   const byKind = new Map<ReviewKind, ReviewItem[]>();
   let totalDue = 0;
   for (const source of sources) {
-    for (const item of source.items(snapshot, now, catalog)) {
+    for (const item of source.items(snapshot, now, catalog, accountScope)) {
       if (!(Date.parse(item.due) <= now)) continue;
       const group = byKind.get(item.kind);
       if (group) group.push(item);
