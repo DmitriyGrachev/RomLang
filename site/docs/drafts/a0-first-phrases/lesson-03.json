@@ -107,6 +107,7 @@
         "Din отвечает на «откуда», în в этих образцах — на «где». Человек может ответить на оба вопроса разными городами. Для положения в городе или стране используй готовое Sunt în. Для простого «Я здесь» можно сказать Sunt aici. Aici учи целиком: в русском переводе это одно слово «здесь», у которого уже есть румынский образец.",
         "Sunt din București. — Я из Бухареста.",
         "Sunt în București. — Я в Бухаресте.",
+        "Acum sunt în București. — Сейчас я в Бухаресте. Acum означает «сейчас».",
         "Sunt aici. — Я здесь."
       ]
     },
@@ -533,7 +534,8 @@
       "prompt": "На занятии ведущий уже вежливо спросил «De unde sunteți?». Теперь участник спрашивает друга: «Откуда ты?». Напиши его вопрос со знаком вопроса.",
       "punctuationSensitive": true,
       "answers": [
-        "De unde ești?"
+        "De unde ești?",
+        "De unde ești tu?"
       ],
       "explanation": "Обращение к другу меняет форму на ești.",
       "hint": "Проверь, чья реплика нужна."
@@ -561,7 +563,14 @@
       "prompt": "Ты из Ясс (Iași), а открытку пишешь из Бухареста (București). Сообщи по изученной модели, где ты находишься сейчас, одним предложением.",
       "answers": [
         "Sunt în București.",
-        "Eu sunt în București."
+        "Eu sunt în București.",
+        "Sunt în București acum.",
+        "Eu sunt în București acum.",
+        "Acum sunt în București.",
+        "Acum eu sunt în București.",
+        "Sunt acum în București.",
+        "Eu sunt acum în București.",
+        "Eu acum sunt în București."
       ],
       "explanation": "Текущее место — București; модель Sunt în.",
       "hint": "Нужен один город, связанный с моментом разговора."
@@ -633,7 +642,21 @@
         "Sunt din Ucraina. Sunt în Iași.",
         "Eu sunt din Ucraina. Sunt în Iași.",
         "Sunt din Ucraina. Eu sunt în Iași.",
-        "Eu sunt din Ucraina. Eu sunt în Iași."
+        "Eu sunt din Ucraina. Eu sunt în Iași.",
+        "Sunt din Ucraina. Sunt în Iași acum.",
+        "Sunt din Ucraina. Eu sunt în Iași acum.",
+        "Sunt din Ucraina. Acum sunt în Iași.",
+        "Sunt din Ucraina. Acum eu sunt în Iași.",
+        "Sunt din Ucraina. Sunt acum în Iași.",
+        "Sunt din Ucraina. Eu sunt acum în Iași.",
+        "Sunt din Ucraina. Eu acum sunt în Iași.",
+        "Eu sunt din Ucraina. Sunt în Iași acum.",
+        "Eu sunt din Ucraina. Eu sunt în Iași acum.",
+        "Eu sunt din Ucraina. Acum sunt în Iași.",
+        "Eu sunt din Ucraina. Acum eu sunt în Iași.",
+        "Eu sunt din Ucraina. Sunt acum în Iași.",
+        "Eu sunt din Ucraina. Eu sunt acum în Iași.",
+        "Eu sunt din Ucraina. Eu acum sunt în Iași."
       ],
       "explanation": "Первое предложение содержит din, второе — în.",
       "hint": "Распредели два места по двум вопросам и проверь глагол."
@@ -763,11 +786,13 @@
         "explanation": "Она представляется словами Mă numesc Irina."
       },
       {
-        "prompt": "Из какой страны она приехала?",
+        "prompt": "Откуда Ирина родом?",
         "answers": [
           "Ucraina",
           "Украина",
-          "из Украины"
+          "из Украины",
+          "Din Ucraina",
+          "Sunt din Ucraina"
         ],
         "explanation": "Irina говорит Sunt din Ucraina."
       },
