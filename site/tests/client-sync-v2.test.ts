@@ -13,6 +13,7 @@ import {MemoryLearningStore} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import {createLearningTransport} from '../lib/course/learning-transport.ts';
 import {createBrowserRecovery} from '../lib/course/recovery.ts';
+import {createLearningSync} from '../lib/course/sync.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
 // Requests are asynchronous, and all changes within a readwrite transaction
@@ -270,6 +271,55 @@ test('offline reload restores the envelope, exact pending IDs and migrated sessi
   await reloaded.retry();
   assert.equal(reloaded.getState().hasPending, false);
   assert.equal(await remote.store.count('learner'), 3);
+});
+
+test('offline upgrade seeds confirmed legacy history and retains the legacy outbox if IndexedDB fails', async () => {
+  const remote = await fixture();
+  remote.goOffline(true);
+  const session = new Map<string, string>();
+  const legacy = createBrowserRecovery({getItem: key => session.get(key) ?? null, setItem: (key, value) => {session.set(key, value)}}, remote.scope);
+  const card: LearningEvent = {id: 'legacy-card', type: 'customCard', at: remote.now(), payload: apple};
+  const note: LearningEvent = {id: 'legacy-note', type: 'note', at: remote.now(), payload: {wordId: cardId, text: 'legacy'}};
+  legacy.write({confirmed: [card], pending: [note]});
+  const disk = remote.cache();
+  const failed = remote.client(remote.scope, legacy, {...disk, update: async () => {throw new Error('quota')}});
+  await failed.initialize();
+  assert.equal(failed.getState().snapshot.customCards[cardId].ro, apple.ro);
+  assert.deepEqual(legacy.read()?.pending, [note]);
+
+  const upgraded = remote.client(remote.scope, legacy);
+  await upgraded.initialize();
+  assert.equal(upgraded.getState().snapshot.customCards[cardId].ro, apple.ro);
+  assert.equal(upgraded.getState().snapshot.notes[cardId], 'legacy');
+  const data = await disk.read();
+  assert.equal(data?.base?.envelope.state.customCards[cardId].ro, apple.ro);
+  assert.deepEqual(data?.pending, [note]);
+  assert.deepEqual(legacy.read()?.pending, []);
+});
+
+test('rollback sends the outstanding v2 answer with its original ID', async () => {
+  const remote = await fixture();
+  const upgraded = remote.client();
+  await upgraded.initialize();
+  remote.goOffline(true);
+  const event = upgraded.send('study', {chapterId: 'G.A0.01', action: 'view'});
+  await upgraded.retry();
+  let offline = true;
+  const rolledBack = createLearningSync({
+    load: async () => {
+      if (offline) throw new Error('offline');
+      return [];
+    },
+    save: async events => {
+      assert.deepEqual(events.map(item => item.id), [event.id]);
+      return events;
+    },
+  }, catalog, undefined, async () => (await remote.cache().read())?.pending ?? []);
+  await rolledBack.initialize();
+  assert.equal(rolledBack.getState().snapshot.study[0].id, event.id);
+  offline = false;
+  await rolledBack.retry();
+  assert.equal(rolledBack.getState().status, 'saved');
 });
 
 test('two tabs merge their outbox and reconcile across a custom card edit', async () => {

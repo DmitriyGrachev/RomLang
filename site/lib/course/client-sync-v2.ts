@@ -78,8 +78,8 @@ export function createLearningSyncV2(
     listeners.forEach(listener => listener());
   }
 
-  function persist({add = [], remove = [], addedConflicts = [], saveBase = false}: {
-    add?: LearningEvent[]; remove?: string[]; addedConflicts?: LearningConflict[]; saveBase?: boolean;
+  function persist({add = [], remove = [], addedConflicts = [], saveBase = false, seedBase = false}: {
+    add?: LearningEvent[]; remove?: string[]; addedConflicts?: LearningConflict[]; saveBase?: boolean; seedBase?: boolean;
   } = {}) {
     if (!cache) return Promise.resolve(false);
     const savedBase = saveBase ? base : null;
@@ -88,7 +88,8 @@ export function createLearningSyncV2(
     return cache.update(current => {
       const existing = new Set(current.conflicts.map(item => item.event.id));
       const remaining = current.pending.filter(event => !removed.has(event.id));
-      const safeBase = savedBase && savedBase.envelope.revision >= (current.base?.envelope.revision ?? -1);
+      const safeBase = savedBase && (seedBase ? !current.base :
+        savedBase.envelope.revision >= (current.base?.envelope.revision ?? -1));
       return {
         base: safeBase ? savedBase : current.base,
         pending: mergeEvents(remaining, add),
@@ -150,13 +151,23 @@ export function createLearningSyncV2(
     }
     try {
       const old = legacy?.read();
-      if (old && (old.pending.length || old.conflicts?.length)) {
+      if (old) {
         if (old.pending.some(event => typeof event?.id !== 'string')) throw new Error('Некорректный ID события');
+        const seedBase = !base && old.confirmed.length > 0;
+        if (seedBase) {
+          const rows = mergeEvents(old.confirmed, []).map((event, index) => ({
+            event, key: {at: event.at, createdAt: String(index).padStart(6, '0'), id: event.id},
+          }));
+          base = {envelope: envelopeFromEvents(catalog, rows), etag: null};
+        }
         pending = mergeEvents(pending, old.pending);
         const existing = new Set(conflicts.map(item => item.event.id));
         const migrated = (old.conflicts ?? []).filter(item => !existing.has(item.event.id));
         conflicts = [...conflicts, ...migrated];
-        if (await persist({add: old.pending, addedConflicts: migrated})) legacy?.write({...old, pending: [], conflicts: []});
+        if ((seedBase || old.pending.length || migrated.length) &&
+          await persist({add: old.pending, addedConflicts: migrated, saveBase: seedBase, seedBase})) {
+          if (old.pending.length || old.conflicts?.length) legacy?.write({...old, pending: [], conflicts: []});
+        }
       }
     } catch {
       warning = 'Не удалось перенести локальную копию прежней версии.';

@@ -11,9 +11,10 @@ export function selectLearningBatch(pending:LearningEvent[],maximum=100,byteLimi
  for(const event of pending.slice(0,maximum)){const size=encoder.encode(JSON.stringify(event)).byteLength+1;if(bytes+size>byteLimit){if(!batch.length)throw new Error('Учебная запись слишком большая для сохранения');break}batch.push(event);bytes+=size}return batch;
 }
 
-export function createLearningSync(transport:Transport,catalog:Catalog,recovery?:RecoveryStore){
+export function createLearningSync(transport:Transport,catalog:Catalog,recovery?:RecoveryStore,recoverV2Pending?:()=>Promise<LearningEvent[]>){
  let confirmed:LearningEvent[]=[];let pending:LearningEvent[]=[];let ready=false;let task:Promise<void>|null=null;let refreshWanted=false;
  let conflicts:LearningConflict[]=[];
+ let loadedV2=false;let rollbackWarning='';const recoveredIds=new Set<string>();
  let timer:ReturnType<typeof setTimeout>|undefined;let sending=new Set<string>();let hydrated=false;let locked=false;let recoveryBlocked=false;let recoveryWarning='';
  let state:SyncState={snapshot:emptySnapshot(),status:'loading',error:'',hasPending:false,recoveryWarning:'',conflicts:[]};const listeners=new Set<()=>void>();
  const persist=()=>{
@@ -21,7 +22,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   try{recovery.write({confirmed,pending,conflicts});recoveryWarning=''}catch{recoveryWarning='Локальная копия восстановления недоступна. Несохранённые ответы остаются в этой вкладке: дождись связи с сервером или экспортируй прогресс.'}
  };
  const publish=(status:SyncState['status']=state.status,error=state.error)=>{
-  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),status,error,hasPending:pending.length>0,recoveryWarning,conflicts};listeners.forEach(f=>f());
+  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),status,error,hasPending:pending.length>0,recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
  };
  const hydrate=()=>{
   if(hydrated)return;hydrated=true;if(!recovery)return;
@@ -42,6 +43,16 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   hydrate();
   task=(async()=>{
    try{
+    if(recoverV2Pending&&!loadedV2){
+     try{
+      const seen=new Set([...confirmed,...pending].map(event=>event.id));
+      for(const event of await recoverV2Pending()){
+       recoveredIds.add(event.id);
+       if(!seen.has(event.id)){pending.push(event);seen.add(event.id)}
+      }
+      loadedV2=true;rollbackWarning='';
+     }catch{rollbackWarning='Не удалось прочитать ожидающие ответы из локальной копии новой версии.'}
+    }
     do{
      if(!ready||refreshWanted){
       refreshWanted=false;publish(!ready&&state.status==='loading'&&!pending.length?'loading':'saving','');
@@ -68,7 +79,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
  const send=(type:LearningEvent['type'],payload:Record<string,unknown>)=>{
   if(locked)throw new Error('Перезагрузи страницу: эта вкладка привязана к прежнему аккаунту.');
   const e=validateEvent(newLearningEvent(type,payload),catalog,state.snapshot);
-  const key=coalesceLearningEvent(e);if(key)pending=pending.filter(old=>sending.has(old.id)||coalesceLearningEvent(old)!==key);pending.push(e);
+  const key=coalesceLearningEvent(e);if(key)pending=pending.filter(old=>recoveredIds.has(old.id)||sending.has(old.id)||coalesceLearningEvent(old)!==key);pending.push(e);
   publish(state.status==='signin'?'signin':'saving',state.status==='signin'?state.error:'');
   if(key){if(timer)clearTimeout(timer);timer=setTimeout(()=>void run(),450)}else void run();return e;
  };

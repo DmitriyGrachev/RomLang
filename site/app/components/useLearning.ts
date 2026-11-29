@@ -31,7 +31,9 @@ export function useLearning(accountScope:string|null=null){
   if(accountScope&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('sync')!=='v1'){
    return createLearningSyncV2(createLearningTransport(accountScope),catalog,()=>createLearningCache(window.indexedDB,accountScope),legacy);
   }
-  const v1=createLearningSync({load:()=>request('GET',accountScope),save:events=>request('POST',accountScope,events)},catalog,legacy);
+  const recoverV2Pending=accountScope&&typeof window!=='undefined'?async()=>
+   (await createLearningCache(window.indexedDB,accountScope).read())?.pending??[]:undefined;
+  const v1=createLearningSync({load:()=>request('GET',accountScope),save:events=>request('POST',accountScope,events)},catalog,legacy,recoverV2Pending);
   return {
    ...v1,
    whenQueued:()=>Promise.resolve(true),
