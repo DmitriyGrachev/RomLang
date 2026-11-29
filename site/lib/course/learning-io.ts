@@ -1,6 +1,6 @@
 import {validateIncomingEvent} from './learning-errors.ts';
 import type {OrderKey} from './learning-state.ts';
-import {commitLearningEvents, LEARNING_PAGE_LIMIT, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
+import {commitLearningEvents, LEARNING_PAGE_LIMIT, nextCommitTimestamp, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
 import type {Catalog} from './records.ts';
 import type {LearningEvent} from './types.ts';
 
@@ -19,7 +19,7 @@ export async function exportPage(
     throw new RangeError('Некорректный размер страницы экспорта');
   }
   const revision = await store.count(userId);
-  for await (const {rows, hasMore} of store.readOrdered(userId, {after, limit})) {
+  for await (const {rows, hasMore} of store.readOrdered(userId, {after, limit, order: 'commit'})) {
     return {
       events: rows.map(({event}) => event),
       next: hasMore ? rows[rows.length - 1].key : null,
@@ -52,18 +52,15 @@ export async function importEvents(
   }
   if (!events.length) return {accepted: 0, skipped: 0};
 
-  const ordered = events.map(raw => {
-    const time = typeof raw?.at === 'string' ? Date.parse(raw.at) : NaN;
-    return {raw, time: Number.isFinite(time) ? time : Infinity};
-  }).sort((a, b) => a.time - b.time);
   const {inserted} = await commitLearningEvents(store, userId, async () => {
     // Validate against the full stored state, even for backdated imports.
-    const {revision, state: {accumulator, seen}} = await readLearningValidationState(store, userId, catalog);
+    const {revision, state: {accumulator, seen, lastCreatedAt}} = await readLearningValidationState(store, userId, catalog);
+    const timestamp = nextCommitTimestamp(now, lastCreatedAt);
     const fresh: StoredEvent[] = [];
-    for (const {raw} of ordered) {
+    for (const raw of events) {
       if (seen.has(raw?.id)) continue;
       const event = validateIncomingEvent(raw, catalog, accumulator.snapshot);
-      const createdAt = `${now}:${String(fresh.length).padStart(6, '0')}`;
+      const createdAt = `${timestamp}:${String(fresh.length).padStart(6, '0')}`;
       fresh.push({event, key: {at: event.at, createdAt, id: event.id}});
       seen.add(event.id);
       accumulator.append(event);

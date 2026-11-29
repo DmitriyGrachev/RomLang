@@ -619,7 +619,7 @@ test('account switch locks writes and keeps the previous account queue isolated'
   assert.equal(await remote.store.count('second'), 0);
 });
 
-test('export pages plus pending round-trip through server import with chronological chunks', async () => {
+test('export pages plus pending round-trip through server import in file order across chunks', async () => {
   const remote = await fixture();
   const sync = remote.client();
   await sync.initialize();
@@ -639,15 +639,16 @@ test('export pages plus pending round-trip through server import with chronologi
   const filler: LearningEvent[] = Array.from({length: 4998}, (_, i) => ({
     id: 'filler-' + i, type: 'preference', at, payload: {minutes: 60},
   }));
-  await second.restore([...exported.events, ...filler].reverse());
+  await second.restore([...filler, ...exported.events]);
   assert.deepEqual(remote.stats.imports.map(batch => batch.length), [5000, 1]);
-  assert.equal(remote.stats.imports[0][0].type, 'customCard');
+  assert.equal(remote.stats.imports[0][0].id, filler[0].id);
+  assert.equal(remote.stats.imports[0].at(-1)?.type, 'wordReview');
   assert.equal(second.getState().snapshot.notes[cardId], 'queued');
   assert.equal(second.getState().snapshot.wordAttempts[cardId].length, 1);
   assert.equal(await remote.store.count('second'), 5001);
 });
 
-test('export restarts if a concurrent import inserts behind the cursor and bounds repeated retries', async () => {
+test('export restarts if the journal changes during pagination and bounds repeated retries', async () => {
   const remote = await fixture();
   const sync = remote.client();
   await sync.initialize();
@@ -664,7 +665,7 @@ test('export restarts if a concurrent import inserts behind the cursor and bound
   remote.onExportPage(async () => {if (!added) await backdate()});
   const complete = await sync.exportProgress();
   assert.equal(complete.partial, false);
-  assert.equal(complete.events[0].id, 'backdated-0');
+  assert.equal(complete.events.at(-1)?.id, 'backdated-0');
   const loads = remote.stats.loads;
   remote.onExportPage(backdate);
   const partial = await sync.exportProgress();

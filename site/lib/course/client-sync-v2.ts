@@ -470,9 +470,7 @@ export function createLearningSyncV2(
     async restore(raw: unknown[]) {
       if (raw.length > 100_000) throw new Error('В файле больше 100 000 записей');
       if (importing) throw new Error('Восстановление уже идёт.');
-      const events = (raw as LearningEvent[]).slice().sort((a, b) =>
-        (typeof a?.at === 'string' ? Date.parse(a.at) || 0 : 0) -
-        (typeof b?.at === 'string' ? Date.parse(b.at) || 0 : 0));
+      const events = raw as LearningEvent[];
       await run(false, true);
       if (importing || state.status !== 'saved') throw new Error(state.error || 'Восстановление уже идёт.');
       importing = true;

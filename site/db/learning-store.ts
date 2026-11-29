@@ -17,9 +17,6 @@ export function createD1LearningStore(db = getDb()): LearningStore {
   const {at, createdAt, id, payload} = learningEvents;
   const key = {at, createdAt, id};
   const rowId = sql<number>`${learningEvents}._rowid_`;
-  const afterKey = (after?: OrderKey) => after
-    ? sql`(${at}, ${createdAt}, ${id}) > (${after.at}, ${after.createdAt}, ${after.id})`
-    : undefined;
 
   return {
     async count(userId) {
@@ -35,13 +32,19 @@ export function createD1LearningStore(db = getDb()): LearningStore {
       return last;
     },
 
-    async *readOrdered(userId, {after, limit}) {
+    async *readOrdered(userId, {after, limit, order}) {
       const owner = eq(learningEvents.userId, userId);
+      const columns = order === 'commit' ? [createdAt, id] : [at, createdAt, id];
+      const ordering = columns.map(column => asc(column));
+      const tuple = sql.join(columns, sql`, `);
+      const values = (key: OrderKey) => order === 'commit'
+        ? sql`${key.createdAt}, ${key.id}` : sql`${key.at}, ${key.createdAt}, ${key.id}`;
+      const afterKey = (key?: OrderKey) => key ? sql`(${tuple}) > (${values(key)})` : undefined;
       const metadataLimit = Math.min(limit + 1, LEARNING_PAGE_LIMIT);
       while (true) {
         const metadata = await db.select({...key, rowId, bytes: sql<number>`length(cast(${payload} as blob))`})
           .from(learningEvents).where(and(owner, afterKey(after)))
-          .orderBy(asc(at), asc(createdAt), asc(id)).limit(metadataLimit);
+          .orderBy(...ordering).limit(metadataLimit);
         if (!metadata.length) return;
 
         let hasMore = false;
@@ -53,14 +56,14 @@ export function createD1LearningStore(db = getDb()): LearningStore {
           const maxRowId = Math.max(...metadata.slice(offset, end).map(row => row.rowId));
           const rows = await db.select().from(learningEvents)
             .where(and(owner, afterKey(after),
-              sql`(${at}, ${createdAt}, ${id}) <= (${last.at}, ${last.createdAt}, ${last.id})`,
+              sql`(${tuple}) <= (${values(last)})`,
               sql`${rowId} <= ${maxRowId}`,
             ))
-            .orderBy(asc(at), asc(createdAt), asc(id));
+            .orderBy(...ordering);
           hasMore = end < metadata.length;
           if (!hasMore && metadata.length === metadataLimit) {
             const [next] = await db.select({id}).from(learningEvents)
-              .where(and(owner, afterKey(last))).orderBy(asc(at), asc(createdAt), asc(id)).limit(1);
+              .where(and(owner, afterKey(last))).orderBy(...ordering).limit(1);
             hasMore = next !== undefined;
           }
           after = last;

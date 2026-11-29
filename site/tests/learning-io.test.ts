@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {catalog} from '../lib/course/data.ts';
 import {eventsByIds, exportPage, importEvents} from '../lib/course/learning-io.ts';
-import {compareOrderKey, envelopeFromEvents, type OrderKey} from '../lib/course/learning-state.ts';
-import {MemoryLearningStore, type LearningStore, type StoredEvent} from '../lib/course/learning-store.ts';
+import {envelopeFromEvents, type OrderKey} from '../lib/course/learning-state.ts';
+import {compareCommitKey, MemoryLearningStore, type LearningStore, type StoredEvent} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
+import {createAccumulator, validateEvent} from '../lib/course/records.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
 const user = 'first';
@@ -34,12 +35,12 @@ async function exportAll(store: LearningStore, userId: string, limit: number) {
     const page = await exportPage(store, userId, {after, limit});
     events.push(...page.events);
     if (!page.next) return events;
-    assert.ok(!after || compareOrderKey(page.next, after) > 0);
+    assert.ok(!after || compareCommitKey(page.next, after) > 0);
     after = page.next;
   }
 }
 
-test('export traverses ties on at and createdAt and ends on an exact page boundary', async () => {
+test('export traverses ties on createdAt by ID and ends on an exact page boundary', async () => {
   const store = new MemoryLearningStore();
   const rows = [
     stored(preference('c'), at),
@@ -50,9 +51,9 @@ test('export traverses ties on at and createdAt and ends on an exact page bounda
   await store.commit(user, 0, [...rows].reverse());
   await store.commit('other', 0, [stored(preference('private'))]);
   const first = await exportPage(store, user, {limit: 2});
-  assert.deepEqual(first, {events: [rows[0].event, rows[2].event], next: rows[2].key, revision: 4});
+  assert.deepEqual(first, {events: [rows[3].event, rows[0].event], next: rows[0].key, revision: 4});
   const second = await exportPage(store, user, {after: first.next!, limit: 2});
-  assert.deepEqual(second, {events: [rows[1].event, rows[3].event], next: null, revision: 4});
+  assert.deepEqual(second, {events: [rows[2].event, rows[1].event], next: null, revision: 4});
   assert.deepEqual(await exportAll(store, user, 1), [...first.events, ...second.events]);
   assert.deepEqual(await exportPage(store, 'missing', {limit: 2}), {events: [], next: null, revision: 0});
   await assert.rejects(exportPage(store, user, {limit: 2001}), RangeError);
@@ -100,7 +101,7 @@ test('a paged export restores the identical envelope and same-time dependencies'
   const latest = preference('latest', 90, later);
   assert.deepEqual(await importEvents(original, user, catalog, [latest, card, review], now), {accepted: 3, skipped: 0});
   const events = await exportAll(original, user, 1);
-  assert.deepEqual(events.map(event => event.id), [card.id, review.id, latest.id]);
+  assert.deepEqual(events.map(event => event.id), [latest.id, card.id, review.id]);
 
   assert.deepEqual(await importEvents(copy, user, catalog, events, now), {accepted: 3, skipped: 0});
   const originalPage = await original.readOrdered(user, {limit: 10}).next();
@@ -108,8 +109,38 @@ test('a paged export restores the identical envelope and same-time dependencies'
   assert.ok(!originalPage.done && !copyPage.done);
   const envelope = envelopeFromEvents(catalog, originalPage.value.rows);
   assert.deepEqual(envelopeFromEvents(catalog, copyPage.value.rows), envelope);
-  assert.deepEqual(envelope.watermark, {at: later, createdAt: `${now}:000002`, id: latest.id});
+  assert.deepEqual(envelope.watermark, {at: later, createdAt: `${now}:000000`, id: latest.id});
   assert.equal(envelope.state.wordAttempts[cardId]?.[0]?.correct, true);
+});
+
+test('an export restores a legacy review accepted after its card despite a device clock skew', async () => {
+  const store = new MemoryLearningStore();
+  // Legacy workers accepted the review using the state at the time of the write.
+  const sourceCard = validateEvent(card, catalog, createAccumulator(catalog).snapshot);
+  const skewed = validateEvent({...review, at: '2026-01-01T11:59:30.000Z'},
+    catalog, createAccumulator(catalog, [sourceCard]).snapshot);
+  await store.commit(user, 0, [stored(sourceCard, at), stored(skewed, later)]);
+  const backup = await exportAll(store, user, 1);
+  assert.deepEqual(backup, [sourceCard, skewed]);
+  assert.deepEqual(await importEvents(store, 'copy', catalog, backup, now), {accepted: 2, skipped: 0});
+  const {envelope: original} = await getStateV2(store, user, catalog);
+  const {envelope} = await getStateV2(store, 'copy', catalog);
+  assert.deepEqual(envelope.state, original.state);
+  assert.deepEqual(envelope.derived, original.derived);
+  assert.equal(envelope.state.wordAttempts[cardId]?.[0]?.correct, true);
+
+  // Restore also works across chunk boundaries when the review is backdated.
+  for (const event of backup) await importEvents(store, 'chunked', catalog, [event], now);
+  assert.deepEqual((await getStateV2(store, 'chunked', catalog)).envelope.state, envelope.state);
+});
+
+test('export preserves acceptance order when the server request clock repeats or moves backwards', async () => {
+  const store = new MemoryLearningStore();
+  const events = [preference('z'), preference('y'), preference('a')];
+  await postEventsV2(store, user, catalog, {baseRevision: 0, events: [events[0]]}, later);
+  await postEventsV2(store, user, catalog, {baseRevision: 1, events: [events[1]]}, later);
+  await postEventsV2(store, user, catalog, {baseRevision: 2, events: [events[2]]}, at);
+  assert.deepEqual((await exportAll(store, user, 1)).map(event => event.id), ['z', 'y', 'a']);
 });
 
 test('import skips stored and batch duplicates before validation and validates against stored state', async () => {

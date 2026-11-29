@@ -1,7 +1,7 @@
 import {bucharestDay} from './daily-study.ts';
 import {validateIncomingEvent} from './learning-errors.ts';
 import {compareOrderKey, createLearningReplay} from './learning-state.ts';
-import {commitLearningEvents, foldLearningJournal, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
+import {commitLearningEvents, foldLearningJournal, nextCommitTimestamp, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
 import type {Catalog} from './records.ts';
 import type {LearningEvent} from './types.ts';
 
@@ -21,7 +21,8 @@ export async function postEventsV2(
   now: string,
 ) {
   const {revision, fresh, needsRebuild, inserted} = await commitLearningEvents(store, userId, async () => {
-    const {revision, state: {accumulator, seen}, watermark} = await readLearningValidationState(store, userId, catalog);
+    const {revision, state: {accumulator, seen, lastCreatedAt}, watermark} = await readLearningValidationState(store, userId, catalog);
+    const timestamp = nextCommitTimestamp(now, lastCreatedAt);
     const fresh: StoredEvent[] = [];
     let needsRebuild = false;
     let previous = watermark;
@@ -31,7 +32,7 @@ export async function postEventsV2(
       const event = validateIncomingEvent(raw, catalog, accumulator.snapshot);
       const key = {
         at: event.at,
-        createdAt: `${now}:${String(fresh.length).padStart(6, '0')}`,
+        createdAt: `${timestamp}:${String(fresh.length).padStart(6, '0')}`,
         id: event.id,
       };
       fresh.push({event, key});

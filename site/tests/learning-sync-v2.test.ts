@@ -103,7 +103,7 @@ test('stale revision requests rebase and skips stored and in-batch duplicates', 
     rebase: true,
     accepted: [{
       ...validateEvent(fresh, catalog, emptySnapshot()),
-      key: {at: newer, createdAt: `${now}:000000`, id: fresh.id},
+      key: {at: newer, createdAt: '2026-01-04T12:00:00.001Z:000000', id: fresh.id},
     }],
   });
   assert.equal(await store.count(user), 2);

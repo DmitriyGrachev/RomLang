@@ -3,9 +3,20 @@ import {createAccumulator, type Catalog} from './records.ts';
 import type {LearningEvent} from './types.ts';
 
 export type StoredEvent = {event: LearningEvent; key: OrderKey};
-export type OrderedPage = {after?: OrderKey; limit: number};
+export type OrderedPage = {after?: OrderKey; limit: number; order?: 'commit'};
 export const LEARNING_PAGE_LIMIT = 2000;
 const PAYLOAD_PAGE_BYTES = 8_000_000;
+
+export function compareCommitKey(a: OrderKey, b: OrderKey): number {
+  if (a.createdAt !== b.createdAt) return a.createdAt < b.createdAt ? -1 : 1;
+  return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+}
+
+export function nextCommitTimestamp(now: string, lastCreatedAt: string) {
+  // Concurrent requests can share a millisecond or retry with an earlier timestamp.
+  return `${now}:000000` > lastCreatedAt ? now
+    : new Date(Date.parse(lastCreatedAt.slice(0, 24)) + 1).toISOString();
+}
 
 export function fittingRowCount<T>(rows: T[], limit: number, bytesOf: (row: T) => number, offset: number): number {
   let bytes = 0;
@@ -91,10 +102,11 @@ export async function foldLearningJournal<T>(
 
 export function readLearningValidationState(store: LearningStore, userId: string, catalog: Catalog) {
   return foldLearningJournal(store, userId,
-    () => ({accumulator: createAccumulator(catalog, [], undefined, false), seen: new Set<string>()}),
-    ({accumulator, seen}, {event}) => {
-      accumulator.append(event);
-      seen.add(event.id);
+    () => ({accumulator: createAccumulator(catalog, [], undefined, false), seen: new Set<string>(), lastCreatedAt: ''}),
+    (state, {event, key}) => {
+      state.accumulator.append(event);
+      state.seen.add(event.id);
+      if (key.createdAt > state.lastCreatedAt) state.lastCreatedAt = key.createdAt;
     },
   );
 }
@@ -114,10 +126,11 @@ export class MemoryLearningStore implements LearningStore {
     return last;
   }
 
-  async *readOrdered(userId: string, {after, limit}: OrderedPage) {
+  async *readOrdered(userId: string, {after, limit, order}: OrderedPage) {
+    const compare = order === 'commit' ? compareCommitKey : compareOrderKey;
     const rows = [...(this.users.get(userId)?.values() ?? [])];
-    const ordered = rows.filter(row => !after || compareOrderKey(row.key, after) > 0)
-      .sort((a, b) => compareOrderKey(a.key, b.key));
+    const ordered = rows.filter(row => !after || compare(row.key, after) > 0)
+      .sort((a, b) => compare(a.key, b.key));
     const encoder = new TextEncoder();
     const bytesOf = (row: StoredEvent) => encoder.encode(JSON.stringify(row.event.payload)).length;
     for (let offset = 0; offset < ordered.length;) {
