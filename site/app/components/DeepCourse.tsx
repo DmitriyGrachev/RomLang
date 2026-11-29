@@ -6,7 +6,7 @@ import {orderedOptions} from '../../lib/course/exercise-order';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen,Check,Headphones,Mic,PenLine,RotateCcw,Search,Target} from 'lucide-react';
 import {deepChapters,deepChapterMap,deepCounts,studyLevels} from '../../lib/course/deep';
-import {DEEP_VERSION,gradeDeepAnswer,objectiveProgress,nextStudyReview,studyReviewMode,retentionReadyAt,familiarCheckAt,studyIssueCategories} from '../../lib/course/deep-engine';
+import {DEEP_VERSION,gradeDeepAnswer,objectiveProgress,nextStudyReview,studyReviewMode,retentionReadyAt,familiarCheckAt,studyIssueCategories,studyAnswerFeedback} from '../../lib/course/deep-engine';
 import type {DeepChapter,DeepExercise,StudyLevel} from '../../lib/course/deep-types';
 import type {Navigate} from './CourseApp';
 import type {Learning} from './useLearning';
@@ -165,8 +165,8 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const [reportSaved,setReportSaved]=useState(false);
  const items=ids.map(id=>chapter.exercises.find(e=>e.id===id)!).filter(Boolean);
  const item=items[index];
- const matched=item&&history.find(e=>e.id===receipt&&e.exerciseId===item.id&&e.chapterId===chapter.id&&e.answer===answer);
- const result=matched&&item?gradeDeepAnswer(answer,item):null;
+ const matched=item&&history.find(e=>e.id===receipt&&e.action==='attempt'&&e.exerciseId===item.id&&e.chapterId===chapter.id&&e.answer===answer);
+ const result=matched&&item?studyAnswerFeedback(answer,item,matched):null;
  const markNote=result?.status==='incorrect'&&item?punctuationFeedback(item,answer):'';
  const textarea=useRef<HTMLTextAreaElement>(null);
  useEffect(()=>{
@@ -232,7 +232,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    <ExerciseLanguageHelp key={item.id+':language'} texts={languageTexts} chapterId={chapter.id} translation={item.translation} onHelp={recordWordHelp} navigate={navigate}/>
    {wordHelp&&<p className="deep-word-help-note" role="status">Перевод открыт. Эта попытка будет сохранена с помощью.</p>}
    <form onSubmit={e=>{e.preventDefault();if(!result)check()}}>
-    {item.kind==='choice'&&item.choices?<fieldset className="deep-options"><legend className="sr-only">Выбери ответ</legend><ChoiceOptions name={item.id} choices={orderedOptions(item.choices,item.id+':'+choiceRun)} answer={answer} onChange={setAnswer} lang="ro" gradeChoice={result?choice=>gradeDeepAnswer(choice,item).status:undefined}/></fieldset>:<>
+    {item.kind==='choice'&&item.choices?<fieldset className="deep-options"><legend className="sr-only">Выбери ответ</legend><ChoiceOptions name={item.id} choices={orderedOptions(item.choices,item.id+':'+choiceRun)} answer={answer} onChange={setAnswer} lang="ro" gradeChoice={result?choice=>choice===answer?result.status:gradeDeepAnswer(choice,item).status:undefined}/></fieldset>:<>
      <label htmlFor="deep-answer" className="deep-input-label">{item.kind==='explain'?'Твоё объяснение':'Твой ответ'}<small>{item.kind==='explain'?'Можно объяснить по-русски.':'Введи только то, что просит задание: слово, фразу или знак.'}</small></label>
      <textarea ref={textarea} id="deep-answer" lang={item.kind==='explain'?'ru':'ro'} spellCheck={false} rows={item.kind==='explain'?5:3} value={answer} disabled={!!result} onChange={e=>setAnswer(e.target.value)} autoComplete="off"/>
      <div className="deep-diacritics" aria-label="Румынские буквы">{['ă','â','î','ș','ț'].map(c=><button key={c} type="button" disabled={!!result} onMouseDown={e=>e.preventDefault()} onClick={()=>insertLetter(c)}>{c}</button>)}</div>

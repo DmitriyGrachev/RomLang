@@ -5,6 +5,7 @@ import {transferWritingRubric,type WritingCriteriaSchema} from './writing.ts';
 import {courseVersion} from './version.ts';
 import {scheduleWordPractice,wordReviewKey} from './word-memory.ts';
 import {validateStudyPayload} from './deep-engine.ts';
+import {GRADING_RULES} from './grading-rules.ts';
 import {validateExamPayload,applyExamEvent} from './exam-engine.ts';
 import type {ExamPaper,ExamProfile} from './exam-types.ts';
 import type {DeepChapter,StudyEvidence} from './deep-types.ts';
@@ -116,6 +117,8 @@ export function validateEvent(e:LearningEvent,c:Catalog,s:Snapshot):LearningEven
  case 'report':q={exerciseId:known(p.exerciseId,c.exercises,'задание'),text:text(p.text,3000)};break;
  default:throw new Error('Неизвестный тип события');
  }
+ if(e.type==='attempt'||e.type==='endingReview'||(e.type==='wordReview'&&q.mode==='recall')
+  ||(e.type==='study'&&(q.action==='attempt'||q.action==='listening')))q.rules=GRADING_RULES;
  return {id:e.id,type:e.type,at:new Date(e.at).toISOString(),payload:{...q,courseVersion}};
 }
 export function createAccumulator(c:Catalog,events:LearningEvent[]=[],initial?:{snapshot:Snapshot;xpItems:string[]},keepEvents=true){
