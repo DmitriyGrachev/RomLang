@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import {register} from 'node:module';
 import test from 'node:test';
 import {learningAccountScope} from '../lib/course/account-scope.ts';
+import {catalog} from '../lib/course/data.ts';
+import {GRADING_RULES} from '../lib/course/grading-rules.ts';
+import {courseVersion} from '../lib/course/version.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
@@ -99,6 +102,29 @@ test('learning v1, v2 and import return distinguishable write errors', async t =
       await expectError(await send(), 503, {code: 'unavailable'});
     });
   }
+});
+
+test('v1 success still returns a snapshot with additive grading receipt fields', async () => {
+  const {POST} = await import('../app/api/learning/route.ts');
+  const chapterId = 'G.A0.02';
+  const exerciseId = 'G.A0.02.retention.02';
+  const answer = catalog.studyChapters!.get(chapterId)!.exercises.find(item => item.id === exerciseId)!.answers[0];
+  store = new MemoryLearningStore();
+  const expectedAccountScope = await learningAccountScope(userId);
+  const response = await POST(new Request('https://app.local/api/learning', {
+    method: 'POST',
+    body: JSON.stringify({expectedAccountScope, events: [{
+      ...event, type: 'study', payload: {chapterId, exerciseId, action: 'attempt', answer},
+    }]}),
+  }));
+  assert.equal(response.status, 200);
+  const data = await response.json<{courseVersion: string; accountScope: string; snapshot: {events: LearningEvent[]}}>();
+  assert.equal(data.courseVersion, courseVersion);
+  assert.equal(data.accountScope, expectedAccountScope);
+  const [receipt] = data.snapshot.events;
+  assert.equal(receipt.id, event.id);
+  assert.equal(receipt.payload.rules, GRADING_RULES);
+  assert.equal(receipt.payload.canonical, answer);
 });
 
 test('learning read routes return unavailable for store failures', async () => {
