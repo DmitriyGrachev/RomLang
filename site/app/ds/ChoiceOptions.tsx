@@ -26,7 +26,7 @@ export function ChoiceOptions({
 
     const lesson = element.closest<HTMLDialogElement>("dialog.rl-ds-lesson");
     const scope: HTMLElement = lesson ?? element;
-    function handleKey(event: KeyboardEvent) {
+    const handleKey = (event: KeyboardEvent) => {
       const target = event.target;
       if (!(target instanceof Element) || (lesson && target.closest("dialog") !== lesson)) return;
       if (target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
@@ -35,8 +35,9 @@ export function ChoiceOptions({
       if (index === null) return;
 
       event.preventDefault();
+      element.querySelector<HTMLButtonElement>(`button[aria-keyshortcuts="${index + 1}"]`)?.focus();
       onSelect(index);
-    }
+    };
 
     scope.addEventListener("keydown", handleKey);
     return () => scope.removeEventListener("keydown", handleKey);
