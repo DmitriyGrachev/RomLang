@@ -16,9 +16,9 @@ import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
 
 const directory = mkdtempSync(join(tmpdir(), 'romlang-content-client-'));
 after(() => rmSync(directory, { recursive: true, force: true }));
-const { contentHash } = buildContentBundles(directory);
+const { contentHash, bundlePaths } = buildContentBundles(directory);
 const indexPath = '/content/index.json';
-const itemPath = (group: string, id: string) => `/content/${contentHash}/${group}/${encodeURIComponent(id)}.json`;
+const itemPath = (group: string, id: string) => `/content/${encodeURI(bundlePaths[`${group}/${id}.json`])}`;
 
 async function fetchFromDisk(path: string) {
   assert(path.startsWith('/content/'), path);
@@ -55,7 +55,7 @@ test('caches the index and deduplicates concurrent and repeated chapter loads', 
 test('reports an unknown ID as missing', async () => {
   const { client } = fixture();
   await assert.rejects(client.loadLesson('absent'), (error: unknown) =>
-    error instanceof ContentLoadError && error.kind === 'missing' && error.path === itemPath('lesson', 'absent'));
+    error instanceof ContentLoadError && error.kind === 'missing' && error.path === 'lesson/absent.json');
 });
 
 test('reports network failures and retries the failed load', async () => {

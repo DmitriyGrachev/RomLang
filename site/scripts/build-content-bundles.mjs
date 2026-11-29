@@ -26,6 +26,10 @@ import {visualsForChapter} from '../lib/course/theory-visuals.ts';
 
 const json = value => JSON.stringify(value) + '\n';
 const identify = ({id, title, level}) => ({id, title, level});
+const immutablePath = (path, contents) => {
+  const digest = createHash('sha256').update(contents).digest('hex');
+  return `${digest}/${path}`;
+};
 
 export function hashContent(files) {
   const hash = createHash('sha256');
@@ -234,8 +238,12 @@ export function buildContentBundles(out) {
     academy: academyUnits.map(unit => ({...identify(unit), goals: unit.goals})),
   });
 
+  const bundlePaths = Object.fromEntries([...items].map(([path, contents]) => [
+    path, immutablePath(path, contents),
+  ]));
   const index = {
     courseVersion,
+    bundlePaths,
     studyLevels,
     deep: deepChapters.map((chapter, i) => ({
       ...identify(chapter), order: i + 1, prerequisites: chapter.prerequisites,
@@ -276,23 +284,24 @@ export function buildContentBundles(out) {
     ['route.json', json(routeProjection())],
     ['grading-catalog.json', json(gradingCatalog())],
   ]);
-  const contentHash = hashContent(new Map([...root, ...items]));
+  const bundles = new Map([...items].map(([path, contents]) => [bundlePaths[path], contents]));
+  const contentHash = hashContent(new Map([...root, ...bundles]));
 
   const write = (path, contents) => {
     mkdirSync(dirname(path), {recursive: true});
     writeFileSync(path, contents);
   };
-  for (const [path, contents] of items) write(join(out, contentHash, path), contents);
+  for (const [path, contents] of bundles) write(join(out, path), contents);
   root.set('index.json', json({...index, contentHash}));
   for (const [path, contents] of root) {
     if (path !== 'index.json') write(join(out, path), contents);
   }
   write(join(out, 'index.json'), root.get('index.json'));
-  return {contentHash, itemCount: items.size};
+  return {contentHash, itemCount: items.size, bundlePaths};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {values: {out}} = parseArgs({options: {out: {type: 'string', default: '.generated/content'}}});
-  const {contentHash, itemCount} = buildContentBundles(out);
-  console.log(`Wrote ${itemCount} content bundles to ${out}/${contentHash}`);
+  const {itemCount} = buildContentBundles(out);
+  console.log(`Wrote ${itemCount} content bundles to ${out}`);
 }

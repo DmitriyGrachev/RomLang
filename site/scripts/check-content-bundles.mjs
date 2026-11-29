@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {mkdtempSync, readFileSync, readdirSync, rmSync} from 'node:fs';
 import {register} from 'node:module';
 import {tmpdir} from 'node:os';
@@ -29,20 +30,21 @@ function verifyHash(files) {
   const {contentHash, ...metadata} = JSON.parse(files.get('index.json'));
   assert.match(contentHash, /^[a-f0-9]{64}$/);
   assert.equal(files.get('index.json'), JSON.stringify({...metadata, contentHash}) + '\n');
-  const logical = new Map();
+  const hashed = new Map(files);
   const items = new Map();
-  for (const [path, bytes] of files) {
-    if (path.startsWith(contentHash + '/')) {
-      const itemPath = path.slice(contentHash.length + 1);
-      items.set(itemPath, JSON.parse(bytes));
-      logical.set(itemPath, bytes);
-    } else {
-      assert(!path.includes('/'), `Unexpected directory for ${path}`);
-      logical.set(path, bytes);
-    }
+  const indexedFiles = new Set();
+  for (const [key, path] of Object.entries(metadata.bundlePaths)) {
+    const bytes = files.get(path);
+    assert(bytes !== undefined, `Missing bundle ${path}`);
+    assert.equal(path, `${createHash('sha256').update(bytes).digest('hex')}/${key}`);
+    indexedFiles.add(path);
+    items.set(key, JSON.parse(bytes));
   }
-  logical.set('index.json', JSON.stringify(metadata) + '\n');
-  assert.equal(hashContent(logical), contentHash, 'Content hash differs from the files on disk');
+  for (const path of files.keys()) {
+    assert(!path.includes('/') || indexedFiles.has(path), `Unindexed bundle ${path}`);
+  }
+  hashed.set('index.json', JSON.stringify(metadata) + '\n');
+  assert.equal(hashContent(hashed), contentHash, 'Content hash differs from the files on disk');
   return items;
 }
 

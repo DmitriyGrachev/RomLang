@@ -60,6 +60,7 @@ type IdMap<T> = Record<string, T>;
 
 export type ContentIndex = {
   contentHash: string;
+  bundlePaths: IdMap<string>;
   courseVersion: string;
   studyLevels: StudyLevel[];
   deep: (DeepSummary & { order: number; prerequisites: string[]; objectiveIds: string[] })[];
@@ -126,8 +127,11 @@ export function createContentClient(fetchContent: ContentFetch = (path, init) =>
     if (!/^[\p{L}\d._-]+$/u.test(id) || id === '.' || id === '..') {
       throw new ContentLoadError('missing', `${group}/${id}`);
     }
-    const { contentHash } = await loadIndex();
-    return read<Bundle[K]>(`/content/${contentHash}/${group}/${encodeURIComponent(id)}.json`);
+    const { bundlePaths } = await loadIndex();
+    const key = `${group}/${id}.json`;
+    const path = bundlePaths[key];
+    if (!path) throw new ContentLoadError('missing', key);
+    return read<Bundle[K]>(`/content/${encodeURI(path)}`);
   }
 
   function loadExam(id: 'legacy-b2'): Promise<LegacyExamBundle>;
