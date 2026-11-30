@@ -1,13 +1,14 @@
 .app-shell.rl-app-shell {
-  --rl-shell-bar: calc(64px + env(safe-area-inset-bottom));
+  --rl-shell-sidebar: 0px;
+  --rl-shell-bottom: 0px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  padding-bottom: var(--rl-shell-bar);
+  padding-bottom: var(--rl-shell-bottom);
 }
 
-.app-shell.rl-app-shell[data-lesson="true"] {
-  padding-bottom: 0;
+.rl-app-shell[data-lesson="false"] {
+  --rl-shell-bottom: calc(64px + env(safe-area-inset-bottom));
 }
 
 .rl-shell-content {
@@ -23,7 +24,7 @@
     minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1.23fr)
     minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1.25fr);
   align-items: stretch;
-  min-height: var(--rl-shell-bar);
+  min-height: var(--rl-shell-bottom);
   padding: 6px max(4px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
   border-top: 1px solid var(--rl-ds-line);
   background: var(--rl-ds-surface);
@@ -106,7 +107,27 @@
 }
 
 .rl-shell-exit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   margin-bottom: 12px;
+}
+
+.rl-shell-account {
+  display: flex;
+  flex: 1 1 180px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--rl-ds-ink-2);
+  font: 500 12px/1.4 var(--rl-ds-ui);
+}
+
+.rl-shell-account a {
+  color: var(--rl-ds-blue);
 }
 
 .rl-app-shell .rl-shell-footer {
@@ -124,19 +145,16 @@
   color: var(--rl-ds-blue);
 }
 
-@media (width < 880px) {
-  .app-shell.rl-app-shell .practice-action-bar {
-    bottom: var(--rl-shell-bar);
-  }
+.rl-app-shell .practice-action-bar {
+  left: var(--rl-shell-sidebar);
+  bottom: var(--rl-shell-bottom);
 }
 
 @media (width >= 880px) {
-  .app-shell.rl-app-shell {
-    padding-bottom: 0;
-  }
-
   .rl-app-shell[data-lesson="false"] {
-    grid-template-columns: 220px minmax(0, 1fr);
+    --rl-shell-sidebar: 220px;
+    --rl-shell-bottom: 0px;
+    grid-template-columns: var(--rl-shell-sidebar) minmax(0, 1fr);
   }
 
   .rl-app-shell .rl-shell-nav {

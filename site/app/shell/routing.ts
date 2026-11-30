@@ -1,6 +1,15 @@
 export type Location = { page: string; id?: string };
 export type NavPage = 'today' | 'course' | 'review' | 'dictionary' | 'progress' | 'reference';
 
+export function shouldExitLesson(
+  event: Pick<KeyboardEvent, 'key' | 'defaultPrevented' | 'isComposing' | 'repeat'>,
+  target: Pick<HTMLElement, 'isContentEditable' | 'matches'> | undefined,
+  dialogOpen: boolean,
+): boolean {
+  return event.key === 'Escape' && !event.defaultPrevented && !event.isComposing && !event.repeat &&
+    !dialogOpen && !target?.isContentEditable && !target?.matches('input, textarea, select');
+}
+
 export function readLocation(search: string): Location {
   const query = new URLSearchParams(search);
   const page = query.get('page') || 'today';

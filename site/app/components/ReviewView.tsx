@@ -9,10 +9,10 @@ import type {Learning} from './useLearning';
 import type {Navigate} from './CourseApp';
 import Exercise from './Exercise';
 const labels:Record<ReviewMode,string>={due:'На сегодня',errors:'Ошибки',fresh:'Новые задания'};
-export default function ReviewView({learning,navigate}:{learning:Learning;navigate:Navigate}){
+export default function ReviewView({learning,navigate,active}:{learning:Learning;navigate:Navigate;active:boolean}){
  const s=learning.snapshot;const [mode,setMode]=useState<ReviewMode>('due');const [stage,setStage]=useState<'intro'|'round'|'end'>('intro');
  const [batch,setBatch]=useState<string[]>([]);const [index,setIndex]=useState(0);const [baseline,setBaseline]=useState<Record<string,number>>({});const [startXp,setStartXp]=useState(0);
- const sources=reviewSources(s,reviewableExercises(s,[...exerciseMap.values()],new Set(practiceExerciseMap.keys())),new Date());
+ const sources=active?reviewSources(s,reviewableExercises(s,[...exerciseMap.values()],new Set(practiceExerciseMap.keys())),new Date()):{due:[],errors:[],fresh:[]};
  const start=(ids:string[])=>{setBatch([...ids]);setBaseline(Object.fromEntries(ids.map(id=>[id,s.attempts[id]?.length??0])));setStartXp(s.xp);setIndex(0);setStage(ids.length?'round':'intro')};
  const item=stage==='round'?exerciseMap.get(batch[index]):undefined;
  const ownerId=item?exerciseOwner.get(item.id):undefined;

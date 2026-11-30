@@ -1,9 +1,9 @@
 import { ArrowLeft, BookOpen, ChartColumn, House, Library, Map, RotateCcw } from 'lucide-react';
-import { useEffect, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import type { Navigate } from '../components/CourseApp';
 import { Button } from '../ds/Button';
 import { RomanianText } from '../ds/RomanianText';
-import { navPage, pageHref, type NavPage } from './routing';
+import { navPage, pageHref, shouldExitLesson, type NavPage } from './routing';
 
 const items = [
   { page: 'today', label: 'Сегодня', Icon: House },
@@ -22,21 +22,26 @@ type AppShellProps = {
   navigate: Navigate;
   onExitLesson: () => void;
   children: ReactNode;
-  footer: ReactNode;
+  saveStatus: ReactNode;
+  signInHref: string | null;
   legacyFocus: boolean;
 };
 
 export function AppShell({
-  page, sync, reviewCount, savedWordCount, navigate, onExitLesson, children, footer, legacyFocus,
+  page, sync, reviewCount, savedWordCount, navigate, onExitLesson, children, saveStatus, signInHref, legacyFocus,
 }: AppShellProps) {
   const lesson = page === 'learn';
+  const main = useRef<HTMLElement>(null);
   const active = navPage(page);
   const counts: Partial<Record<NavPage, number>> = { review: reviewCount, dictionary: savedWordCount };
 
   useEffect(() => {
     if (!lesson) return;
     function escape(event: KeyboardEvent) {
-      if (event.key !== 'Escape' || event.defaultPrevented || event.repeat || document.querySelector('dialog[open]')) return;
+      if (event.key !== 'Escape') return;
+      const target = event.composedPath().find(node => node instanceof HTMLElement);
+      const dialogOpen = !!document.querySelector('dialog[open], [role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]');
+      if (!shouldExitLesson(event, target, dialogOpen)) return;
       event.preventDefault();
       onExitLesson();
     }
@@ -50,9 +55,15 @@ export function AppShell({
     navigate(destination);
   }
 
+  const signIn = signInHref && <a href={signInHref} target="_top">Войти для сохранения прогресса</a>;
+
   return (
     <div className={'app-shell rl-app-shell' + (lesson || legacyFocus ? ' app-focus' : '')} data-lesson={lesson}>
-      <a className="rl-shell-skip" href="#main">К содержимому</a>
+      <a className="rl-shell-skip" href="#main" onClick={event => {
+        event.preventDefault();
+        main.current?.focus({ preventScroll: true });
+        main.current?.scrollIntoView();
+      }}>К содержимому</a>
       {!lesson && (
         <nav className="rl-shell-nav rl-ds" aria-label="Основные разделы">
           <a className="rl-shell-brand" href={pageHref('today', undefined, sync)} onClick={event => follow(event, 'today')}>
@@ -74,15 +85,16 @@ export function AppShell({
         </nav>
       )}
       <div className="rl-shell-content">
-        <main id="main" className="main-content" tabIndex={-1}>
+        <main ref={main} id="main" className="main-content" tabIndex={-1}>
           {lesson && (
-            <div className="rl-shell-exit">
+            <div className="rl-shell-exit rl-ds">
               <Button onClick={onExitLesson}><ArrowLeft size={16} aria-hidden="true" /> Назад</Button>
+              <div className="rl-shell-account">{saveStatus}{signIn}</div>
             </div>
           )}
           {children}
         </main>
-        {!lesson && footer}
+        {!lesson && <footer className="edition-footer rl-shell-footer">{signIn || saveStatus}</footer>}
       </div>
     </div>
   );
