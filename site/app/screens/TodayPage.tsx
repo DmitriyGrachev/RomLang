@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
+import type { ActiveStudySession } from '../../lib/course/active-study-session.ts';
 import { ContentLoadError } from '../../lib/course/content-client.ts';
 import { russianCount } from '../../lib/course/curriculum.ts';
 import { isLessonShortcut } from '../../lib/course/ds-keyboard.ts';
-import { loadTodayContent, todayQueue } from '../../lib/course/view-data/today-content.ts';
+import { readingStorage } from '../../lib/course/reading-place.ts';
+import { subscribeTodayContent, type TodayLoadResult } from '../../lib/course/view-data/today-content.ts';
 import { todayViewData, type TodayData } from '../../lib/course/view-data/today.ts';
 import type { Navigate } from '../components/CourseApp';
 import type { Learning } from '../components/useLearning';
@@ -19,24 +21,23 @@ import './today.css';
 
 export function TodayPageContent({ data, navigate }: { data: TodayData; navigate: Navigate }) {
   const { next, done, firstLesson, plan, minutes } = data;
-  const startId = done ? undefined : next?.destination.id;
-  const canReview = done || (!firstLesson && !plan[0].done);
+  const startButton = useRef<HTMLButtonElement>(null);
+  const reviewButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (!isLessonShortcut(event) || document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return;
       if (event.target instanceof Element && event.target.closest('button, a, input, select, textarea, [contenteditable], [role="button"]')) return;
-      if (event.key === 'Enter' && startId) {
+      const button = event.key === 'Enter' ? startButton.current
+        : event.key.toLowerCase() === 'r' ? reviewButton.current : null;
+      if (button) {
         event.preventDefault();
-        navigate('learn', startId);
-      } else if (event.key.toLowerCase() === 'r' && canReview) {
-        event.preventDefault();
-        navigate('review');
+        button.click();
       }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [canReview, navigate, startId]);
+  }, []);
 
   return (
     <section className="rl-ds rl-today" aria-labelledby="rl-today-title">
@@ -49,7 +50,9 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
           {done ? (
             <Panel className="rl-today-next">
               <h2>План на сегодня выполнен</h2>
-              <Button aria-keyshortcuts="R" onClick={() => navigate('review')}>Повторить заранее <kbd>R</kbd></Button>
+              <Button ref={reviewButton} aria-keyshortcuts="R" onClick={() => navigate('review')}>
+                Повторить заранее <kbd aria-hidden="true">R</kbd>
+              </Button>
             </Panel>
           ) : next ? (
             <Panel className="rl-today-next">
@@ -65,8 +68,9 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
                   <p>{next.example.ru}</p>
                 </div>}
               </>}
-              <Button variant="primary" aria-keyshortcuts="Enter" onClick={() => navigate('learn', next.destination.id)}>
-                {next.action} <kbd>Enter</kbd>
+              <Button ref={startButton} variant="primary" aria-keyshortcuts="Enter"
+                onClick={() => navigate(next.destination.page, next.destination.id)}>
+                {next.action} <kbd aria-hidden="true">Enter</kbd>
               </Button>
             </Panel>
           ) : null}
@@ -86,13 +90,14 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
                     <strong>{item.title}</strong>
                     {item.detail && <p>{item.detail}</p>}
                   </div>
-                  {!item.done && item.destination.page !== 'learn' && (
+                  {!item.done && item.destination !== next?.destination && (
                     <Button
-                      aria-label={item.title}
+                      ref={item.destination.page === 'review' ? reviewButton : undefined}
+                      aria-label={item.destination.page === 'review' ? 'Начать повторение' : `Открыть «${item.title}»`}
                       aria-keyshortcuts={item.destination.page === 'review' ? 'R' : undefined}
                       onClick={() => navigate(item.destination.page, item.destination.id)}
                     >
-                      {item.destination.page === 'review' ? <>Начать <kbd>R</kbd></> : 'Открыть'}
+                      {item.destination.page === 'review' ? <>Начать повторение <kbd aria-hidden="true">R</kbd></> : 'Открыть'}
                     </Button>
                   )}
                 </li>
@@ -131,26 +136,28 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
   );
 }
 
-type LoadResult = { content: Awaited<ReturnType<typeof loadTodayContent>> } | { error: unknown };
-
-export default function TodayPage({ learning, navigate }: { learning: Learning; navigate: Navigate }) {
+export default function TodayPage({ learning, navigate, sessionMemory }: {
+  learning: Learning;
+  navigate: Navigate;
+  sessionMemory: ActiveStudySession;
+}) {
   const { snapshot, accountScope, derived, watermark, status } = learning;
-  const history = snapshot.study;
+  const { study: history, preferences: { dailyTarget } } = snapshot;
   const ready = status !== 'loading';
   const [now, setNow] = useState(() => new Date());
   const [retry, setRetry] = useState(0);
-  const [result, setResult] = useState<{ history: typeof history; scope: typeof accountScope; retry: number; data: LoadResult }>();
+  const [result, setResult] = useState<{
+    history: typeof history; scope: typeof accountScope; dailyTarget: typeof dailyTarget;
+    retry: number; data: TodayLoadResult | undefined;
+  }>();
 
   useEffect(() => {
-    let active = true;
-    if (ready) {
-      const save = (data: LoadResult) => {
-        if (active) setResult({ history, scope: accountScope, retry, data });
-      };
-      void loadTodayContent(history, accountScope).then(content => save({ content }), error => save({ error }));
-    }
-    return () => { active = false; };
-  }, [history, accountScope, retry, ready]);
+    if (!ready) return;
+    return subscribeTodayContent(
+      { history, preferences: { dailyTarget }, accountScope, memory: sessionMemory.read(), storage: readingStorage() },
+      data => setResult({ history, scope: accountScope, dailyTarget, retry, data }),
+    );
+  }, [history, dailyTarget, accountScope, retry, ready, sessionMemory]);
 
   useEffect(() => {
     const update = () => setNow(new Date());
@@ -159,16 +166,15 @@ export default function TodayPage({ learning, navigate }: { learning: Learning; 
     return () => { window.clearInterval(timer); window.removeEventListener('focus', update); };
   }, []);
 
-  const loaded = result?.history === history && result.scope === accountScope && result.retry === retry ? result.data : undefined;
+  const loaded = ready && result?.history === history && result.scope === accountScope
+    && result.dailyTarget === dailyTarget && result.retry === retry ? result.data : undefined;
   const data = useMemo(() => {
     if (!loaded || !('content' in loaded)) return;
-    const { content } = loaded;
     return todayViewData({
-      ...content, snapshot, now,
-      queue: todayQueue(content, snapshot, now, accountScope),
+      content: loaded.content, snapshot, now,
       daily: derived ? { derived, watermark: watermark ?? null } : undefined,
     });
-  }, [loaded, snapshot, now, accountScope, derived, watermark]);
+  }, [loaded, snapshot, now, derived, watermark]);
   if (data) return <TodayPageContent data={data} navigate={navigate} />;
 
   return (

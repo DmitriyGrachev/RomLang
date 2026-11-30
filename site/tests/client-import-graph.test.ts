@@ -74,3 +74,11 @@ test('the import walk reports the route to a prohibited dependency', () => {
   assert.throws(() => assertCatalogFree(['lib/course/deep-engine.ts']),
     /deep-engine\.ts → lib\/course\/coverage-material\.ts → content\/coverage\/.*\.json/);
 });
+
+test('Today imports no course JSON, data.ts or server catalog at runtime', () => {
+  assertCatalogFree([
+    'app/screens/TodayPage.tsx',
+    'lib/course/view-data/today.ts',
+    'lib/course/view-data/today-content.ts',
+  ]);
+});
