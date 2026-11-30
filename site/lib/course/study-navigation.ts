@@ -1,7 +1,10 @@
-import type {DeepChapter,StudyEvidence} from './deep-types.ts';
-import {DEEP_VERSION,objectiveProgress} from './deep-engine.ts';
+import type {StudyEvidence} from './deep-types.ts';
+import {DEEP_VERSION} from './deep-grading.ts';
+import {objectiveProgress} from './deep-progress.ts';
 import {chapterPracticeProgress} from './practice-progress.ts';
-import type {StudySessionState} from './study-session.ts';
+import type {StudySessionState} from './study-session-core.ts';
+
+export type StudyProgressChapter = Parameters<typeof objectiveProgress>[0] & Parameters<typeof chapterPracticeProgress>[0];
 
 export type StudyStage='theory'|'practice'|'check';
 
@@ -21,9 +24,9 @@ export function resumeSessionDestination(requestedId:string|undefined,saved:Stud
  return requestedId.split('~')[0]===saved.route.source?saved.route.id:requestedId;
 }
 
-export function chapterLearningState(chapter:DeepChapter,history:readonly StudyEvidence[]){
+export function chapterLearningState(chapter:StudyProgressChapter,history:readonly StudyEvidence[]){
  const relevant=history.filter(event=>event.chapterId===chapter.id&&event.chapterVersion===DEEP_VERSION);
- const objectives=objectiveProgress(chapter,[...history]);
+ const objectives=objectiveProgress(chapter,history);
  const objectiveTotal=objectives.length;
  const independentObjectives=objectives.filter(objective=>objective.independent).length;
  const retainedObjectives=objectives.filter(objective=>objective.retained).length;
@@ -37,7 +40,7 @@ export function chapterLearningState(chapter:DeepChapter,history:readonly StudyE
  };
 }
 
-export function chapterNextAction(chapter:DeepChapter,history:readonly StudyEvidence[]):{page:string;id:string;label:string;stage:StudyStage;description:string}{
+export function chapterNextAction(chapter:StudyProgressChapter,history:readonly StudyEvidence[]):{page:string;id:string;label:string;stage:StudyStage;description:string}{
  const state=chapterLearningState(chapter,history);
  if(state.independent)return {page:'deep-practice',id:chapter.id+'~retention',label:'Повторить тему',stage:'check',description:state.retained?'Поддержите навык короткой проверкой.':'Следующий шаг — проверка через время.'};
  if(state.practiceComplete)return {page:'deep-practice',id:chapter.id+'~control',label:'Проверить себя',stage:'check',description:'Практика завершена. Попробуйте задания без подсказок.'};

@@ -1,5 +1,6 @@
 import type {DeepChapter,DeepExercise,StudyEvidence} from './deep-types.ts';
-import {DEEP_VERSION,retentionSeries} from './deep-engine.ts';
+import {DEEP_VERSION} from './deep-grading.ts';
+import {retentionSeries} from './deep-progress.ts';
 
 type Mode=DeepExercise['mode'];
 export type PracticeDraft={version:string;mode:Mode;ids:string[];index:number;answer:string;help:boolean;wordHelp:boolean;receipt:string;retrying?:boolean;choiceRun?:number};
