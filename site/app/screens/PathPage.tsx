@@ -118,7 +118,7 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
         {levels.map(item => <button key={item.id} type="button" aria-current={item.id === level.id ? 'true' : undefined}
           onClick={() => { setSelected(item.id); setJump(undefined); }}>
           <strong>{item.id}</strong>
-          <small><span className="rl-ds-number">{item.completed} / {item.chapters.length}</span> глав зачтено</small>
+          <small><span className="rl-ds-number">{item.completed} / {item.chapters.length}</span> глав закреплено</small>
         </button>)}
       </nav>
       <PathLevel key={level.id} level={level.id} sections={sections} nextId={next?.id}

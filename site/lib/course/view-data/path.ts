@@ -1,5 +1,5 @@
 import { loadIndex, loadRoute, loadToday, type ContentIndex, type RouteProjection, type TodayProjection, type loadSearch } from '../content-client.ts';
-import { chapterCheckTarget, chapterDisplayStatus, courseContinuation, replayEntry, type ChapterDisplayStatus } from '../next-action.ts';
+import { chapterCheckTarget, chapterDisplayStatus, courseContinuation, replayEntry, type ChapterDisplayStatus, completedChapterCount } from '../next-action.ts';
 import { chapterLearningState } from '../study-navigation.ts';
 import type { StudyEvidence, StudyLevel } from '../deep-types.ts';
 import { normalizeTextbookSearch } from '../textbook.ts';
@@ -38,6 +38,7 @@ export function pathProgress(
   route: Pick<RouteProjection, 'chapters'>,
   today: Pick<TodayProjection, 'chapters'>,
   history: readonly StudyEvidence[],
+  now: Date | number = Date.now(),
 ) {
   const byId = new Map(index.deep.map(chapter => [chapter.id, chapter]));
   const byProgress = new Map(today.chapters.map(chapter => [chapter.id, chapter]));
@@ -59,7 +60,8 @@ export function pathProgress(
         status: chapterDisplayStatus(chapter, history), credited: confirmed.has(chapter.id),
       };
     });
-    return { id, chapters, completed: chapters.filter(chapter => chapter.credited).length };
+    // Same rule as Today's «Закреплено»: every objective passed its delayed check.
+    return { id, chapters, completed: completedChapterCount(chapters, history, now) };
   });
   return { levels, next: courseContinuation({ study: history }, { chapters: ordered })?.chapter };
 }

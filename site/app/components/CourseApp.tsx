@@ -20,10 +20,10 @@ import {DeepChapterView,DeepPracticeView,DeepReference,StudyProgress} from './De
 import {ListeningStudio,SpeakingStudio,WritingPortfolio} from './StudyStudio';
 import {StudyDiagnostic} from './StudyDiagnostic';
 import ExamLab from './ExamLab';
-import TodayView from './TodayView';
+import TodayPage from '../screens/TodayPage';
 import LearningSession from './LearningSession';
 import ContextLibrary from './ContextLibrary';
-import CourseOverview from './CourseOverview';
+import PathPage from '../screens/PathPage';
 import PracticeHub from './PracticeHub';
 import ProgressOverview from './ProgressOverview';
 import {ActiveStudySession} from '../../lib/course/active-study-session';
@@ -106,7 +106,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
  const primary=()=>{
   if(learning.status==='loading')return <div className="loading-state">Загружаем твой курс…</div>;
   switch(loc.page){
-   case 'today':return <TodayView learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
+   case 'today':return <TodayPage learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
    case 'session':return <LearningSession sessionMemory={sessionMemory} key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'contexts':return <ContextLibrary navigate={navigate}/>;
    case 'deep':case 'learn':return <DeepChapterView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
@@ -136,7 +136,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'mission':return <MissionView key={loc.id} id={loc.id||'MISSION.A1.1'} learning={learning} navigate={navigate}/>;
    case 'exam-lab':return <ExamLab id={loc.id} learning={learning} navigate={navigate}/>;
    case 'review':case 'life':case 'examB2':case 'clinic':return null;
-   case 'course':default:return <CourseOverview key={loc.id} learning={learning} navigate={navigate} levelId={loc.id}/>;
+   case 'course':default:return <PathPage key={loc.id} learning={learning} navigate={navigate} levelId={loc.id}/>;
   }
  };
  const saveStatus=<span className="edition-save" aria-live="polite">{learning.status==='saved'?<Check size={14}/>:<Cloud size={14}/>} {guest?'Вход не выполнен':learning.conflicts.length?'Есть ответы для разбора':learning.status==='loading'?'Загружаем прогресс':learning.status==='saved'?'Прогресс сохранён':learning.status==='saving'?'Сохраняем…':learning.status==='signin'?'Войдите для сохранения':'Есть несохранённые ответы'}</span>;

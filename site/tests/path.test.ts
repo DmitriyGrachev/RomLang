@@ -107,7 +107,8 @@ test('next chapter and progress match CourseOverview for diagnostics, reference 
         if (chapter.status === 'studying') assert(state.practiceAnswered > 0);
       }
     }
-    if (history === completed) assert(path.levels.every(level => level.completed === level.chapters.length));
+    // Control answers alone are independent credit, not consolidation: the level count waits for the delayed check.
+    if (history === completed) assert(path.levels.every(level => level.completed === 0 && level.chapters.every(chapter => chapter.credited)));
   }
 });
 
