@@ -1,0 +1,211 @@
+.app-shell.rl-app-shell {
+  --rl-shell-sidebar: 0px;
+  --rl-shell-bottom: 0px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  padding-bottom: var(--rl-shell-bottom);
+}
+
+.rl-app-shell[data-lesson="false"] {
+  --rl-shell-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+.rl-shell-content {
+  min-width: 0;
+}
+
+.rl-app-shell .rl-shell-nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1.23fr)
+    minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: stretch;
+  min-height: var(--rl-shell-bottom);
+  padding: 6px max(4px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+  border-top: 1px solid var(--rl-ds-line);
+  background: var(--rl-ds-surface);
+}
+
+.rl-shell-brand {
+  display: none;
+}
+
+.rl-shell-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 4px 1px;
+  border-radius: 7px;
+  color: var(--rl-ds-ink-2);
+  font: 500 clamp(9px, 2.45vw, 11px)/1.2 var(--rl-ds-ui);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.rl-shell-link:hover {
+  background: var(--rl-ds-sunken);
+  color: var(--rl-ds-ink);
+}
+
+.rl-shell-link[aria-current="page"] {
+  color: var(--rl-ds-blue);
+  background: var(--rl-ds-blue-soft);
+  font-weight: 600;
+}
+
+.rl-shell-link:last-child {
+  margin-inline-start: 2px;
+  border-inline-start: 1px solid var(--rl-ds-line);
+}
+
+.rl-shell-icon {
+  display: flex;
+  flex: none;
+}
+
+.rl-shell-count {
+  position: absolute;
+  top: 1px;
+  inset-inline-start: calc(50% + 8px);
+  padding: 0 3px;
+  border-radius: 6px;
+  background: var(--rl-ds-sunken);
+  color: var(--rl-ds-ink-2);
+  font: 500 9px/1.4 var(--rl-ds-mono);
+}
+
+.rl-shell-skip {
+  position: fixed;
+  z-index: 60;
+  inset: 8px auto auto 8px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: var(--rl-ds-surface);
+  color: var(--rl-ds-ink);
+  font: 500 14px/1.4 var(--rl-ds-ui);
+}
+
+.rl-shell-skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.rl-shell-nav a:focus-visible,
+.rl-shell-skip:focus-visible,
+.rl-shell-exit button:focus-visible {
+  outline: 2px solid var(--rl-ds-blue);
+  outline-offset: 2px;
+}
+
+.rl-shell-exit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.rl-shell-account {
+  display: flex;
+  flex: 1 1 180px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--rl-ds-ink-2);
+  font: 500 12px/1.4 var(--rl-ds-ui);
+}
+
+.rl-shell-account a {
+  color: var(--rl-ds-blue);
+}
+
+.rl-app-shell .rl-shell-footer {
+  background: var(--rl-ds-bg);
+  border-color: var(--rl-ds-line);
+}
+
+.rl-app-shell .rl-shell-footer,
+.rl-app-shell .rl-shell-footer .edition-save {
+  color: var(--rl-ds-ink-2);
+  font-family: var(--rl-ds-ui);
+}
+
+.rl-app-shell .rl-shell-footer a {
+  color: var(--rl-ds-blue);
+}
+
+.rl-app-shell .practice-action-bar {
+  left: var(--rl-shell-sidebar);
+  bottom: var(--rl-shell-bottom);
+}
+
+@media (width >= 880px) {
+  .rl-app-shell[data-lesson="false"] {
+    --rl-shell-sidebar: 220px;
+    --rl-shell-bottom: 0px;
+    grid-template-columns: var(--rl-shell-sidebar) minmax(0, 1fr);
+  }
+
+  .rl-app-shell .rl-shell-nav {
+    position: sticky;
+    inset: 0 auto auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: 100dvh;
+    overflow: auto;
+    padding: 20px 12px;
+    border: 0;
+    border-inline-end: 1px solid var(--rl-ds-line);
+    background: var(--rl-ds-bg);
+  }
+
+  .rl-shell-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 0 10px 22px;
+    color: var(--rl-ds-ink);
+    font: 600 21px/1.3 var(--rl-ds-ro);
+    text-decoration: none;
+  }
+
+  .rl-shell-brand > span:last-child {
+    color: var(--rl-ds-ink-2);
+    font: 400 12px/1.3 var(--rl-ds-ui);
+  }
+
+  .rl-shell-link {
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    gap: 10px;
+    padding: 8px 10px;
+    font-size: 14px;
+    text-align: start;
+  }
+
+  .rl-shell-link:last-child {
+    margin: auto 0 0;
+    border-inline-start: 0;
+  }
+
+  .rl-shell-count {
+    position: static;
+    margin-inline-start: auto;
+    padding: 0;
+    background: none;
+    font-size: 12px;
+  }
+}

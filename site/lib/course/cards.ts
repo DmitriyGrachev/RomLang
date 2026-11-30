@@ -9,6 +9,10 @@ export function initialCardFilters(id?:string):CardFilters{
  return {deck:deck==='due'||deck==='saved'||deck==='custom'?deck:'all',mode:mode==='recall'?'recall':'recognition',level:'all',topic:'all',query:''};
 }
 type DictionaryCard=Pick<WordEntry,'id'|'word'|'ru'|'forms'|'examples'|'moduleId'>;
+export function countSavedDictionaryWords(savedWords: readonly string[], dictionary: ReadonlyMap<string, unknown>): number {
+  return savedWords.filter(id => dictionary.has(id)).length;
+}
+
 export function collectCards(words:DictionaryCard[],customCards:Record<string,CustomCard>,contexts:Snapshot['wordContexts']={}):StudyCard[]{
  return [
   ...words.map(word=>({id:word.id,ro:word.word,ru:word.ru,forms:word.forms,example:contexts[word.id]?.ro??word.examples[0]?.ro??'',exampleRu:contexts[word.id]?.ru??word.examples[0]?.ru??'',level:word.moduleId.split('.')[0] as Level,topic:word.moduleId,custom:false})),
