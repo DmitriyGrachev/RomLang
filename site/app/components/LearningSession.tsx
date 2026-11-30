@@ -104,21 +104,24 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const priorFocus = useRef('');
   const history = learning.snapshot.study;
   const route = initial.route;
-  const guest = !learning.accountScope;
+  const {accountScope, whenQueued} = learning;
+  const guest = !accountScope;
   const guestNotice = guest ? <p className="session-guest-note" role="status">Черновик доступен до обновления страницы. Войди, чтобы сохранить результаты в аккаунте.</p> : null;
 
   const persist = useCallback((value: StudySessionState) => {
     sessionMemory.remember(value);
-    const key = studySessionStorageKey(learning.accountScope);
-    if (!key || value.accountScope !== learning.accountScope) return;
-    try {
-      window.sessionStorage.setItem(key, JSON.stringify(value));
-      setStorageWarning(false);
-    } catch {setStorageWarning(true);}
-  }, [learning.accountScope,sessionMemory]);
+    const key = studySessionStorageKey(accountScope);
+    if (!key || value.accountScope !== accountScope) return;
+    void whenQueued().then(durable => {
+      if (!durable || roundRef.current !== value) return;
+      try {
+        window.sessionStorage.setItem(key, JSON.stringify(value));
+        setStorageWarning(false);
+      } catch {setStorageWarning(true);}
+    });
+  }, [accountScope,whenQueued,sessionMemory]);
 
   const commit = useCallback((value: StudySessionState) => {
-    // Write in the interaction itself: navigating to the textbook may unmount this component.
     roundRef.current = value;
     setRound(value);
     persist(value);
@@ -379,7 +382,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
           <form onSubmit={event => {event.preventDefault(); check();}}>
             {presentation.gap ? <div className={'session-sentence' + (presentation.gap.fragment ? ' has-fragment' : '')} lang="ro"><span>{translatedText(presentation.gap.before)}</span>{shortField}<span>{translatedText(presentation.gap.after)}</span></div> : <>
               {presentation.task && <p className="session-prompt" lang="ro">{translatedText(presentation.task)}</p>}
-              {item.kind === 'choice' && item.choices ? <fieldset className="session-options"><legend className="sr-only">Выбери один ответ</legend><ChoiceOptions name={`answer-${item.id}`} choices={orderedOptions(item.choices, round.id + ':' + item.id)} answer={round.draft} onChange={editDraft} gradeChoice={feedback ? choice => gradeDeepAnswer(choice,item).status : undefined} renderChoice={choice => <RomanianText text={choice} chapterId={chapter.id} interactive={false}/>}/></fieldset> : <div className="session-written-answer">
+              {item.kind === 'choice' && item.choices ? <fieldset className="session-options"><legend className="sr-only">Выбери один ответ</legend><ChoiceOptions name={`answer-${item.id}`} choices={orderedOptions(item.choices, round.id + ':' + item.id)} answer={round.draft} onChange={editDraft} gradeChoice={feedback ? choice => choice === feedback.answer ? feedback.status : gradeDeepAnswer(choice,item).status : undefined} renderChoice={choice => <RomanianText text={choice} chapterId={chapter.id} interactive={false}/>}/></fieldset> : <div className="session-written-answer">
                 <label htmlFor="session-answer">{item.kind === 'explain' ? 'Твоё объяснение' : presentation.input === 'long' ? 'Твой ответ целиком' : 'Твой ответ'}</label>
                 {presentation.input === 'short' ? shortField : <textarea ref={element => {answerRef.current = element;}} id="session-answer" lang={item.kind === 'explain' ? 'ru' : 'ro'} rows={item.kind === 'explain' ? 5 : 3} maxLength={4000} autoComplete="off" autoCapitalize="off" spellCheck={false} value={round.draft} disabled={!!feedback} onChange={event => editDraft(event.target.value)} onKeyDown={event => {if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !event.nativeEvent.isComposing) {event.preventDefault(); check();}}}/>}
                 {item.kind === 'explain' && <p className="session-input-note">Можно по-русски. После ответа появится ориентир для самопроверки.</p>}

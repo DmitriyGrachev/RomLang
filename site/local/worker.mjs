@@ -53,7 +53,7 @@ export function prepareLocalRequest(request) {
   return new Request(request, { headers });
 }
 
-export default {
+const worker = {
   async fetch(request, env, ctx) {
     const prepared = prepareLocalRequest(request);
     if (prepared instanceof Response) return prepared;
@@ -61,3 +61,5 @@ export default {
     return app.fetch(prepared, env, ctx);
   },
 };
+
+export default worker;

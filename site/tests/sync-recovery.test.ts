@@ -8,7 +8,7 @@ import {reduceEvents,validateEvent} from '../lib/course/records.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
 function storage(){const values=new Map<string,string>();return {getItem:(key:string)=>values.get(key)??null,setItem:(key:string,value:string)=>{values.set(key,value)},removeItem:(key:string)=>{values.delete(key)}}}
-function server(){let saved:LearningEvent[]=[];let online=true;let failAfterCommit=false;return {
+function server(){const saved:LearningEvent[]=[];let online=true;let failAfterCommit=false;return {
  setOnline:(value:boolean)=>{online=value},failAfterCommit:()=>{failAfterCommit=true},events:()=>saved,
  transport:{load:async()=>{if(!online)throw new Error('offline');return saved},save:async(batch:LearningEvent[])=>{
   if(!online)throw new Error('offline');

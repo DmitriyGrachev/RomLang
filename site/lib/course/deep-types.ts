@@ -48,6 +48,6 @@ export type StudyEvidence = {
  practiceRevision?:number;
  exerciseId?:string;objectiveId?:string;familyId?:string;mode?:string;
  answer?:string;prompt?:string;assisted:boolean;status?:'correct'|'spelling'|'incorrect'|'pending'|'submitted';
- skill:StudySkill;score?:number;total?:number;scenario?:'main'|'transfer';
+ skill:StudySkill;score?:number;total?:number;scenario?:'main'|'transfer';canonical?:string;
  evaluation?:StudyEvaluation;targetId?:string;novel?:boolean;recordingId?:string;
 };
