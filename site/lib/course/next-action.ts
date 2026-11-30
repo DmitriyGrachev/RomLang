@@ -40,7 +40,9 @@ export function courseContinuation<Chapter extends StudyProgressChapter & {order
 
 export function chapterCheckTarget(
   chapterId: string, history: readonly StudyEvidence[], now: number | Date,
-  chapter?: Parameters<typeof studyReviewMode>[3],
+  // Required: without the chapter's exercise metadata the engine cannot see exhausted control
+  // and would send the learner back to familiar control items instead of a due retention check.
+  chapter: NonNullable<Parameters<typeof studyReviewMode>[3]>,
 ): {page: 'deep-practice'; id: string} {
   const mode = studyReviewMode(chapterId, history, Number(now), chapter);
   return {page: 'deep-practice', id: chapterId + (mode === 'retention' ? '~retention' : '~control')};

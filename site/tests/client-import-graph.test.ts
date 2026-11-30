@@ -35,6 +35,10 @@ function runtimeImports(file: string) {
       specifier = node.arguments[0];
       assert(specifier && ts.isStringLiteralLike(specifier), `${file} has a non-literal module import`);
     }
+    // import.meta.glob pulls files into the client bundle without an import statement; never allow it here.
+    if (ts.isPropertyAccessExpression(node) && ts.isMetaProperty(node.expression) && node.name.text === 'glob') {
+      assert.fail(`${file} uses import.meta.glob, which the import walk cannot follow`);
+    }
     if (specifier && ts.isStringLiteralLike(specifier)) imports.push(specifier.text);
     ts.forEachChild(node, visit);
   }
@@ -81,4 +85,8 @@ test('Today imports no course JSON, data.ts or server catalog at runtime', () =>
     'lib/course/view-data/today.ts',
     'lib/course/view-data/today-content.ts',
   ]);
+});
+
+test('import.meta.glob in a guarded module is rejected', () => {
+  assert.throws(() => assertCatalogFree(['tests/fixtures/glob-import-probe.ts']), /import\.meta\.glob/);
 });
