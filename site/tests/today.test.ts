@@ -595,3 +595,38 @@ test('a revision clears a stale round from guest and signed-in shared memory and
     }
   }
 });
+
+test('a stored round rejected by current content is removed, so session entry cannot restore its draft', async () => {
+  const chapter = deepChapterMap.get(studyChapter.id)!;
+  const route = { source: chapter.id, id: chapter.id + '~5', size: 5 } as const;
+  const round = { ...startStudySession(route, [], accountScope)!, draft: 'Un răspuns vechi' };
+  const currentId = studySessionStep(round)?.item.exerciseId;
+  const chapterKey = `deep/${chapter.id}.json`;
+  const client = createContentClient(async path => {
+    if (path === '/content/index.json') return Response.json({
+      ...index, contentHash: 'changed', bundlePaths: { 'today.json': 'changed/today.json', [chapterKey]: `changed/${chapterKey}` },
+    });
+    if (path.endsWith('/today.json')) return Response.json(projection);
+    return Response.json({ chapter: { ...chapter, exercises: chapter.exercises.map(exercise =>
+      exercise.id === currentId ? { ...exercise, prompt: exercise.prompt + ' (nou)' } : exercise) } });
+  });
+  const key = studySessionStorageKey(accountScope)!;
+  const rows = new Map([[key, JSON.stringify(round)]]);
+  const storage = {
+    getItem: (name: string) => rows.get(name) ?? null,
+    setItem: (name: string, value: string) => { rows.set(name, value); },
+    removeItem: (name: string) => { rows.delete(name); },
+  };
+  const content = (await loadTodayContent({ ...request(), accountScope, sessionMemory: new ActiveStudySession(), storage }, client))!;
+  assert.equal(content.savedSession, false);
+  assert.equal(rows.has(key), false);
+  // CourseApp and LearningSession re-read the same key before opening a session.
+  assert.equal(readStoredStudySession(storage, accountScope, []), null);
+
+  // A round saved after Today read the old copy is a different value and is kept.
+  rows.set(key, JSON.stringify(round));
+  let reads = 0;
+  const replaced = { ...storage, getItem: (name: string) => name === key && ++reads > 1 ? JSON.stringify({ ...round, draft: 'nou' }) : rows.get(name) ?? null };
+  await loadTodayContent({ ...request(), accountScope, sessionMemory: new ActiveStudySession(), storage: replaced }, client);
+  assert.equal(rows.has(key), true);
+});

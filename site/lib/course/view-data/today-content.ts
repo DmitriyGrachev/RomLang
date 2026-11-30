@@ -2,7 +2,7 @@ import * as contentClient from '../content-client.ts';
 import { courseContinuation } from '../next-action.ts';
 import { readingPlace } from '../reading-place.ts';
 import { resumableStudySession } from '../study-navigation.ts';
-import { readStoredStudySessionCandidate, restoreStudySession, type StudySessionState } from '../study-session-core.ts';
+import { readStoredStudySessionCandidate, restoreStudySession, studySessionStorageKey, type StudySessionState } from '../study-session-core.ts';
 import type { Snapshot } from '../types.ts';
 
 type Client = Pick<typeof contentClient, 'loadIndex' | 'loadToday' | 'loadChapter' | 'onContentUpdated' | 'currentContentHash'>;
@@ -17,8 +17,20 @@ type Request = {
   preferences: Pick<Snapshot['preferences'], 'dailyTarget'>;
   accountScope: string | null;
   sessionMemory: SessionMemory | null;
-  storage: Pick<Storage, 'getItem' | 'setItem'> | null;
+  storage: (Pick<Storage, 'getItem' | 'setItem'> & Partial<Pick<Storage, 'removeItem'>>) | null;
 };
+
+// A stored round that the current content rejects must not come back through another screen
+// (CourseApp and LearningSession re-read the same key). Compare first, so a round saved while
+// Today was loading is kept.
+function discardRejectedStoredSession(storage: NonNullable<Request['storage']>, accountScope: string | null, raw: string) {
+  const key = studySessionStorageKey(accountScope);
+  try {
+    if (key && storage.removeItem && storage.getItem(key) === raw) storage.removeItem(key);
+  } catch {
+    // Storage may be blocked; Today still ignores the rejected round.
+  }
+}
 
 function matchesSessionContent(session: StudySessionState, chapters: readonly Chapter[]) {
   const byId = new Map(chapters.map(chapter => [chapter.id, chapter]));
@@ -68,7 +80,9 @@ export async function loadTodayContent(
     if (candidate && candidate.chapterIds.every(id => known.has(id))) {
       const chapters = await loadSessionChapters(candidate.chapterIds);
       if (!sameRevision()) return;
-      session = resumableStudySession(restoreStudySession(candidate.raw, accountScope, history, { chapters }), accountScope);
+      const restored = restoreStudySession(candidate.raw, accountScope, history, { chapters });
+      if (!restored) discardRejectedStoredSession(storage, accountScope, candidate.raw);
+      session = resumableStudySession(restored, accountScope);
     }
   }
 
