@@ -23,10 +23,10 @@
 
 | # | Задача | Файлы (владение) | Зависит | Статус |
 |---|---|---|---|---|
-| R3.1 | Каркас приложения: боковое меню, нижняя панель на узких экранах, адреса и редиректы старых `?page=` | `app/components/CourseApp.tsx`, `app/shell/**`, `app/shell.css` | — | 🔨 |
-| R3.2 | Экран «Сегодня»: следующий шаг, план дня, цель и серия | `lib/course/view-data/today.ts`, `app/screens/TodayPage.tsx`, `app/screens/today.css`, тесты | — | 🔨 |
-| R3.3 | Урок по шагам: нарезка главы на карточки + упражнения, отклик, повтор ошибок, итог | `lib/course/lesson-steps.ts`, `app/screens/LessonFlow.tsx`, `app/screens/lesson.css`, тесты | — | 🔨 |
-| R3.4 | Экран «Путь»: уровни A0–B2, разделы, состав главы | `lib/course/view-data/path.ts`, `app/screens/PathPage.tsx`, `app/screens/path.css`, тесты | — | 🔨 |
+| R3.1 | Каркас приложения: боковое меню, нижняя панель на узких экранах, адреса и редиректы старых `?page=` | `app/components/CourseApp.tsx`, `app/shell/**`, `app/shell.css` | — | 🔨 исправления после ревью (6 замечаний) |
+| R3.2 | Экран «Сегодня»: следующий шаг, план дня, цель и серия | `lib/course/view-data/today.ts`, `app/screens/TodayPage.tsx`, `app/screens/today.css`, тесты | — | 🔍 `t3/r3-2-today` f9bf32b |
+| R3.3 | Урок по шагам: нарезка главы на карточки + упражнения, отклик, повтор ошибок, итог | `lib/course/lesson-steps.ts`, `app/screens/LessonFlow.tsx`, `app/screens/lesson.css`, тесты | — | 🔍 `t3/r3-3-lesson` 7844324 |
+| R3.4 | Экран «Путь»: уровни A0–B2, разделы, состав главы | `lib/course/view-data/path.ts`, `app/screens/PathPage.tsx`, `app/screens/path.css`, тесты | — | 🔍 `t3/r3-4-path` def90b5 |
 | R3.5 | Сведение: подключить экраны в каркас, браузерная проверка 1280/390, тёмная тема | координатор | R3.1–R3.4 | ⏳ |
 
 Порядок каждой задачи: исполнитель (Codex sol medium) → ревью (Codex astra high) → исправления → сведение координатором → PR → слияние после ревью владельца.
