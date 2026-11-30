@@ -1,5 +1,7 @@
 import type {DeepChapter, DeepExample} from '../../lib/course/deep-types.ts';
 import type {TheoryVisual} from '../../lib/course/theory-visual-types.ts';
+import type {loadChapter} from '../../lib/course/content-client.ts';
+import {TheoryVisualFigure} from '../components/TheoryVisualFigure.tsx';
 import {RomanianText} from '../ds/RomanianText.tsx';
 import {SayButton} from '../ds/SayButton.tsx';
 
@@ -16,38 +18,11 @@ export function LessonExample({example, explain}: {example: DeepExample; explain
   );
 }
 
-function RuleVisual({visual}: {visual: TheoryVisual}) {
-  return (
-    <figure className="rl-lesson-visual">
-      <figcaption><h4>{visual.title}</h4><p>{visual.intro}</p></figcaption>
-      {visual.frames.map(frame => {
-        const nodes = new Map(frame.nodes.map(node => [node.id, node]));
-        return <div key={frame.id}>
-          <h5>{frame.label}</h5>
-          <p>{frame.caption}</p>
-          {frame.axis && <p>{frame.axis.start} → {frame.axis.end}</p>}
-          <dl className="rl-lesson-visual-nodes">
-            {frame.nodes.map(node => <div key={node.id}>
-              <dt>{node.label}</dt>
-              <dd>{node.lang === 'ro' ? <RomanianText>{node.text}</RomanianText> : node.text}</dd>
-              <dd>{node.note}</dd>
-            </div>)}
-          </dl>
-          {frame.links.length > 0 && <ul>
-            {frame.links.map(({from, to, label}) => <li key={`${from}:${to}`}>
-              {nodes.get(from)?.label} → {nodes.get(to)?.label} — {label}
-            </li>)}
-          </ul>}
-          <p>{frame.explanation}</p>
-        </div>;
-      })}
-      <p>{visual.takeaway}</p>
-      <p>{visual.caution}</p>
-    </figure>
-  );
-}
-
-export function LessonArticle({chapter, visuals}: {chapter: DeepChapter; visuals: TheoryVisual[]}) {
+export function LessonArticle({chapter, visuals, sources}: {
+  chapter: DeepChapter;
+  visuals: readonly TheoryVisual[];
+  sources: Awaited<ReturnType<typeof loadChapter>>['sources'];
+}) {
   return (
     <div className="rl-lesson-article">
       <h3>{chapter.title}</h3>
@@ -55,8 +30,11 @@ export function LessonArticle({chapter, visuals}: {chapter: DeepChapter; visuals
       {chapter.sections.map((section, index) => <section key={index}>
         <h4>{section.title}</h4>
         {section.body.map((paragraph, position) => <p key={position}>{paragraph}</p>)}
-        {visuals.filter(visual => visual.section === section.key).map(visual => <RuleVisual key={visual.id} visual={visual} />)}
+        {visuals.filter(visual => chapter.sections.findIndex(item => item.key === visual.section) === index)
+          .map(visual => <TheoryVisualFigure key={visual.id} visual={visual} />)}
       </section>)}
+      {visuals.filter(visual => !chapter.sections.some(section => section.key === visual.section))
+        .map(visual => <TheoryVisualFigure key={visual.id} visual={visual} />)}
       {chapter.forms.map((form, index) => <section key={index}>
         <h4>{form.title}</h4>
         <div className="rl-lesson-table" tabIndex={0} role="region" aria-label={form.title}>
@@ -92,6 +70,26 @@ export function LessonArticle({chapter, visuals}: {chapter: DeepChapter; visuals
         <h4>Объясните своими словами</h4>
         <ol>{chapter.selfExplanation.map((question, index) => <li key={index}>{question}</li>)}</ol>
       </section>
+      {Boolean(chapter.vocabulary?.length) && <section>
+        <h4>Слова этой главы</h4>
+        <dl className="rl-lesson-vocabulary">
+          {chapter.vocabulary?.map(({ro, ru, note}, index) => <div key={index}>
+            <dt><RomanianText>{ro}</RomanianText></dt>
+            <dd>{ru}{note && <p>{note}</p>}</dd>
+          </div>)}
+        </dl>
+      </section>}
+      {Boolean(chapter.ruleReferences?.length || Object.keys(sources).length) && <section>
+        <h4>Источники</h4>
+        <ul>
+          {chapter.ruleReferences?.map(({title, url, note}) => <li key={url + title}>
+            <a href={url} target="_blank" rel="noreferrer">{title}</a> {note}
+          </li>)}
+          {Object.entries(sources).map(([id, {title, url, use}]) => <li key={id}>
+            <a href={url} target="_blank" rel="noreferrer">{title}</a> {use}
+          </li>)}
+        </ul>
+      </section>}
     </div>
   );
 }

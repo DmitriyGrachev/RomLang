@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readdirSync, readFileSync} from 'node:fs';
 import {relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
@@ -68,6 +68,14 @@ test('screen foundations reach no course JSON, data.ts or server catalog at runt
     'active-study-session', 'content-client', 'daily-event', 'daily-study', 'deep-progress',
     'next-action', 'practice-draft', 'review-queue', 'study-navigation', 'study-session-core',
   ].map(name => `lib/course/${name}.ts`));
+});
+
+test('LessonFlow and its lesson modules reach no course JSON at runtime', () => {
+  const entries = readdirSync(resolve(root, 'app/screens')).filter(name => /^lesson-.*\.tsx$/.test(name));
+  assertCatalogFree([
+    'lib/course/lesson-steps.ts', 'app/screens/LessonFlow.tsx',
+    ...entries.map(name => `app/screens/${name}`),
+  ]);
 });
 
 test('the import walk reports the route to a prohibited dependency', () => {

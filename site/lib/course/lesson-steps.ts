@@ -1,5 +1,6 @@
 import {orderedOptions} from './exercise-order.ts';
-import {studyAnswerFeedback} from './deep-grading.ts';
+import {normalizeDeep, studyAnswerFeedback} from './deep-grading.ts';
+import {needsStudyRepair} from './study-session-core.ts';
 import type {CoverageLink} from './coverage-material.ts';
 import type {DeepChapter, DeepExample, DeepExercise, StudyEvidence} from './deep-types.ts';
 import type {LearningEvent} from './types.ts';
@@ -61,12 +62,13 @@ function practiceBatches(items: DeepExercise[], gaps: number) {
   });
 }
 
-export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEvidence[], coverage: Record<string, CoverageLink> = {}): LessonStep[] {
-  const batches = practiceBatches(chapter.exercises.filter(item => item.mode === 'practice'), chapter.sections.length - 1);
+export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEvidence[], coverage: Record<string, CoverageLink> = {}, choiceSeed = history.length): LessonStep[] {
+  const authored = chapter.exercises.filter(item => item.mode === 'practice');
+  const batches = practiceBatches(authored, chapter.sections.length - 1);
   const links = chapter.objectives.map(objective => coverage[objective.id]).filter(link => link !== undefined);
   const makePractice = (exercise: DeepExercise): LessonStep => ({
     kind: 'practice', id: exercise.id, exercise, repair: false,
-    choices: exercise.choices && orderedOptions(exercise.choices, `${exercise.id}:${history.length}`),
+    choices: exercise.choices && orderedOptions(exercise.choices, `${exercise.id}:${choiceSeed}`),
   });
   const steps = chapter.sections.flatMap((section, index): LessonStep[] => {
     // Prefer the teaching section recorded in the published coverage.
@@ -81,20 +83,36 @@ export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEv
       ...(batch ?? []).map(makePractice),
     ];
   });
-  return [...steps, ...batches.flatMap(batch => batch.map(makePractice))];
+  steps.push(...batches.flatMap(batch => batch.map(makePractice)));
+  const sharesAnswer = (left: DeepExercise, right: DeepExercise) =>
+    left.answers.some(answer => right.answers.some(candidate => normalizeDeep(answer) === normalizeDeep(candidate)));
+  const originalNeighbors = new Map(authored.map((item, index) => [item.id, authored[index + 1]?.id]));
+  const scheduled = steps.flatMap(step => step.kind === 'practice' ? [step.exercise] : []);
+  const revealsAnswer = scheduled.some((item, index) => {
+    const next = scheduled[index + 1];
+    return next && originalNeighbors.get(item.id) !== next.id && sharesAnswer(item, next);
+  });
+  if (!revealsAnswer) return steps;
+
+  // Keep the theory card cadence and the authored spacing when regrouping would leak a key.
+  let index = 0;
+  return steps.map(step => step.kind === 'theory' ? step : makePractice(authored[index++]));
 }
 
 export function lessonPracticePayload(chapterId: string, step: Extract<LessonStep, {kind: 'practice'}>, answer: string, helped: boolean) {
   return {chapterId, action: 'attempt', exerciseId: step.exercise.id, answer, assisted: helped || step.repair};
 }
 
-export function lessonFeedback(event: LearningEvent, exercise: DeepExercise) {
-  const receipt = {...event.payload, id: event.id, at: event.at} as StudyEvidence;
+export function lessonEvidence(event: LearningEvent): StudyEvidence {
+  return {...event.payload, id: event.id, at: event.at} as StudyEvidence;
+}
+
+export function lessonFeedback(receipt: StudyEvidence, exercise: DeepExercise) {
   return studyAnswerFeedback(receipt.answer ?? '', exercise, receipt);
 }
 
 export function lessonRepair(step: Extract<LessonStep, {kind: 'practice'}>, status: StudyEvidence['status']) {
   // Same first-pass miss policy as study-session. Each missed step appends once.
-  if (step.repair || (status !== 'incorrect' && status !== 'spelling')) return;
+  if (step.repair || !needsStudyRepair({status})) return;
   return {...step, id: `${step.id}:repair`, repair: true};
 }

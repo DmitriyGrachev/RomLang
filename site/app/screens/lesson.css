@@ -75,7 +75,7 @@
   margin: 0;
 }
 
-.rl-lesson-facts > div, .rl-lesson-visual {
+.rl-lesson-facts > div {
   padding: .875rem;
   border: 1px solid var(--rl-ds-line);
   border-radius: .625rem;
@@ -97,22 +97,15 @@
   text-align: start;
 }
 
-.rl-lesson-visual {
-  margin: .75rem 0;
-}
-
-.rl-lesson-visual-nodes {
-  display: flex;
-  flex-wrap: wrap;
+.rl-lesson-vocabulary, .rl-lesson-report {
+  display: grid;
   gap: .5rem;
 }
 
-.rl-lesson-visual-nodes > div {
-  flex: 1 1 9rem;
-  padding: .5rem;
-  background: var(--rl-ds-blue-soft);
+.rl-lesson-vocabulary dd {
+  margin-inline-start: 0;
 }
 
-.rl-lesson-visual-nodes dd {
-  margin: 0;
+.rl-lesson-report {
+  margin-block: .5rem;
 }

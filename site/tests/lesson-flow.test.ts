@@ -2,14 +2,16 @@ import assert from 'node:assert/strict';
 import {register} from 'node:module';
 import test from 'node:test';
 import {createElement} from 'react';
-import {renderToString} from 'react-dom/server';
+import {renderToStaticMarkup, renderToString} from 'react-dom/server';
 import type {Learning} from '../app/components/useLearning';
-import {deepChapters} from '../lib/course/deep.ts';
+import {deepChapters, deepSources} from '../lib/course/deep.ts';
 import {emptySnapshot} from '../lib/course/records.ts';
+import {visualsForChapter} from '../lib/course/theory-visuals.ts';
 
-register('./fixtures/ds-jsx-loader.mjs', import.meta.url);
-register('./fixtures/lesson-jsx-loader.mjs', import.meta.url);
+register('./fixtures/jsx-loader.mjs', import.meta.url);
 const {default: LessonFlow, LessonRun} = await import('../app/screens/LessonFlow.tsx');
+const {LessonArticle} = await import('../app/screens/lesson-article.tsx');
+const {LessonLanguageHelp, LessonPrompt} = await import('../app/screens/lesson-help.tsx');
 const chapter = deepChapters[0];
 
 test('LessonFlow renders its loading shell and the loaded run renders the first card', () => {
@@ -30,4 +32,63 @@ test('LessonFlow renders its loading shell and the loaded run renders the first 
   assert.ok(lesson.includes('Полное объяснение'));
   assert.ok(lesson.includes('Дальше'));
   assert.equal(lesson.match(/aria-label="Послушать"/g)?.length, 2);
+});
+
+const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
+
+test('the explanation renders every bundled visual, self-check, timeline interval, vocabulary item and source', () => {
+  let checks = 0;
+  let timelines = 0;
+  for (const chapter of deepChapters) {
+    const visuals = visualsForChapter(chapter.id);
+    const sources = Object.fromEntries(chapter.sourceIds.map(id => [id, deepSources[id]]));
+    const html = renderToStaticMarkup(createElement(LessonArticle, {chapter, visuals, sources}));
+    assert.deepEqual([...html.matchAll(/data-visual-id="([^"]+)"/g)].map(match => match[1]).sort(),
+      visuals.map(visual => visual.id).sort(), chapter.id);
+    for (const visual of visuals) {
+      if (visual.check) {
+        checks++;
+        assert.ok(html.includes(escaped(visual.check.prompt)), visual.id);
+      }
+      if (visual.kind === 'timeline') {
+        timelines++;
+        for (const node of visual.frames[0].nodes) {
+          if (node.end !== undefined) {
+            assert.ok(html.includes(`left:${node.at}%;width:${node.end - node.at!}%`), visual.id);
+          }
+        }
+      }
+    }
+    const entries = html.match(/<dl class="rl-lesson-vocabulary">([\s\S]*?)<\/dl>/)?.[1].split('</div>') ?? [];
+    for (const [index, {ro, ru, note}] of (chapter.vocabulary ?? []).entries()) {
+      const entry = entries[index] ?? '';
+      assert.ok(entry.includes(escaped(ro)) && entry.includes(escaped(ru)), `${chapter.id} · ${ro}`);
+      if (note) assert.ok(entry.includes(escaped(note)), ro);
+    }
+    for (const source of [...Object.values(sources), ...chapter.ruleReferences ?? []]) {
+      assert.ok(html.includes(`href="${escaped(source.url)}"`) && html.includes(escaped(source.title)), chapter.id);
+    }
+  }
+  assert.equal(checks, 41);
+  assert.equal(timelines, 8);
+});
+
+test('authored practice translations and visible words preserve their language and omit hidden answers', () => {
+  let translations = 0;
+  for (const chapter of deepChapters) {
+    for (const exercise of chapter.exercises.filter(exercise => exercise.mode === 'practice' && exercise.translation)) {
+      const html = renderToStaticMarkup(createElement(LessonLanguageHelp, {chapter, exercise}));
+      assert.ok(html.includes(escaped(exercise.translation!)), exercise.id);
+      translations++;
+    }
+  }
+  assert.equal(translations, 16);
+  const localChapter = {...chapter, vocabulary: [{ro: 'gară', ru: 'вокзал'}, {ro: 'aici', ru: 'здесь'}]};
+  const exercise = {...chapter.exercises[0], prompt: 'Дополните Sunt la gară.', context: undefined, choices: undefined,
+    translation: undefined, answers: ['aici']};
+  const help = renderToStaticMarkup(createElement(LessonLanguageHelp, {chapter: localChapter, exercise}));
+  assert.match(help, /lang="ro"[^>]*>gară<\/span>.*вокзал/);
+  assert.doesNotMatch(help, /aici|здесь/);
+  const prompt = renderToStaticMarkup(createElement(LessonPrompt, {text: exercise.prompt}));
+  assert.match(prompt, /^Дополните <span[^>]*lang="ro"[^>]*>Sunt la gară\.<\/span>$/);
 });
