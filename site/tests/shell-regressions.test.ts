@@ -70,3 +70,13 @@ test('the badge matches Review and wakes at the next eligible deadline', () => {
   assertSummary(start, 1, start + 500);
   assertSummary(future, 3, Infinity);
 });
+
+test('return_to never resolves off-origin after URL normalisation', async () => {
+  const {prepareLocalRequest} = await import('../local/worker.mjs');
+  for (const attack of ['/.//evil.example/x', '/a/..//evil.example', '/%2e//evil.example', '//evil.example', '/\evil.example']) {
+    const link = new URL(chatGPTSignInPath(attack), 'https://app.local');
+    assert.equal(new URL(link.searchParams.get('return_to')!, 'https://app.local').origin, 'https://app.local', attack);
+    const response = prepareLocalRequest(new Request(`http://localhost:5173/signin-with-chatgpt?return_to=${encodeURIComponent(attack)}`)) as Response;
+    assert.equal(new URL(response.headers.get('Location')!, 'http://localhost:5173').origin, 'http://localhost:5173', attack);
+  }
+});
