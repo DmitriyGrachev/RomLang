@@ -1,5 +1,6 @@
-import {bucharestDay, DAILY_STUDY_TIME_ZONE, shiftCalendarDay} from './daily-study.ts';
-import {familiarCheckAt, objectiveProgress, objectiveReviewSchedules, retentionReadyAt, validateStudyPayload} from './deep-engine.ts';
+import {bucharestDay, DAILY_STUDY_TIME_ZONE, shiftCalendarDay} from './daily-event.ts';
+import {familiarCheckAt, objectiveProgress, objectiveReviewSchedules, retentionReadyAt} from './deep-progress.ts';
+import {validateStudyPayload} from './study-validation.ts';
 import type {DeepChapter, StudyEvidence} from './deep-types.ts';
 import {endingCardMap} from './ending-practice.ts';
 import {readPracticeDraft} from './practice-draft.ts';
@@ -114,10 +115,11 @@ function creditablePractice(
     const answer = item.answers[0];
     if (!answer?.trim()) continue;
     // A warm-up or a saved assisted attempt can affect credit for the next task.
+    // The validator only needs the transfer prompt lookup for feedback.
     const payload = validateStudyPayload({
       chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer,
       assisted: resumed && (draft.help || draft.wordHelp || draft.retrying === true),
-    }, chapters, simulated, at);
+    }, chapters, simulated, at, () => undefined);
     const attempt = {...payload, id: `~queue:${index}`, at} as StudyEvidence;
     simulated.push(attempt);
     if (item.mode === mode && attempt.status === 'correct'

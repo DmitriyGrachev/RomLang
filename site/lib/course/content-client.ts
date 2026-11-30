@@ -61,9 +61,27 @@ type Bundle = {
 type Owner<G extends keyof Bundle> = [group: G, id: string];
 type IdMap<T> = Record<string, T>;
 
-type TodayProjection = {
+type PathChapterProjection = Pick<DeepChapter, 'id' | 'level' | 'strand' | 'legacyLessonIds' | 'academyIds'> & {
+  order: number;
+  sectionId: string;
+};
+type PathProjection = {
+  chapters: PathChapterProjection[];
+  academy: { id: string; writingId: string }[];
+  life: (Pick<LifeUnit, 'id' | 'level' | 'anchorLessonId'> & { sectionId: string })[];
+  sections: {
+    id: string;
+    level: StudyLevel;
+    title: string;
+    order: number;
+    checkpointId?: string;
+    chapterIds: string[];
+    situationIds: string[];
+  }[];
+};
+export type TodayProjection = Omit<PathProjection, 'chapters'> & {
   chapterVersion: string;
-  chapters: (Pick<DeepChapter, 'id' | 'summary'> & {
+  chapters: (PathChapterProjection & Pick<DeepChapter, 'summary'> & {
     examples: Pick<DeepChapter['examples'][number], 'ro' | 'ru'>[];
     objectives: Pick<DeepChapter['objectives'][number], 'id' | 'label'>[];
     exercises: Pick<DeepChapter['exercises'][number], 'id' | 'objectiveId' | 'familyId' | 'mode' | 'practiceRevision'>[];
@@ -72,7 +90,7 @@ type TodayProjection = {
   })[];
   wordIds: string[];
 };
-type RouteProjection = {
+export type RouteProjection = PathProjection & {
   counts: Record<Level | 'all', ReturnType<typeof curriculumCounts>>;
   academyCounts: typeof academyCounts;
   modules: { id: string; lessonIds: string[]; checkpointId: string; mission?: Pick<Mission, 'id' | 'title'> }[];

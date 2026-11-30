@@ -4,7 +4,7 @@ export function currentPracticeRevision(chapter:{exercises: Pick<DeepChapter['ex
  return chapter.exercises.reduce((latest,item)=>item.mode==='practice'?Math.max(latest,item.practiceRevision??1):latest,1);
 }
 
-export function chapterPracticeProgress(chapter:DeepChapter,history:readonly StudyEvidence[],chapterVersion:string){
+export function chapterPracticeProgress(chapter:{id:string;exercises:readonly Pick<DeepChapter['exercises'][number],'id'|'mode'|'practiceRevision'>[]},history:readonly StudyEvidence[],chapterVersion:string){
  const practice=chapter.exercises.filter(item=>item.mode==='practice');
  const revisions=[...new Set(practice.map(item=>item.practiceRevision??1))].sort((a,b)=>b-a);
  const firstRevisionByExercise=new Map<string,number>();

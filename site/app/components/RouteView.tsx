@@ -7,7 +7,8 @@ import {canFastPass,sessionPlan} from '../../lib/course/engine';
 import {curriculumCounts,russianCount} from '../../lib/course/curriculum';
 import CurriculumView from './CurriculumView';
 import {bucharestDay} from '../../lib/course/daily-study';
-import {dailyAttemptCount,lessonEntryPage,missionCompleted,nextOpenModuleIndex,replayIntent} from '../../lib/course/activity';
+import {dailyAttemptCount,lessonEntryPage,missionCompleted,nextOpenModuleIndex} from '../../lib/course/activity';
+import {replayEntry} from '../../lib/course/next-action';
 import type {Level} from '../../lib/course/types';
 import type {Learning} from './useLearning';
 import type {Navigate} from './CourseApp';
@@ -39,7 +40,10 @@ export default function RouteView({learning,navigate}:{learning:Learning;navigat
  const enter=(node:typeof nodes[number])=>{
   if(node.kind!=='mission'&&isDone(node)){
    const items=(lessonMap.get(node.id)||checkpointMap.get(node.id))?.exercises||[];
-   for(const event of replayIntent(node.id,items.map(item=>item.id)))send(event.type,event.payload);
+   const entry=replayEntry(node.kind==='topic'?'lesson':'checkpoint',node.id);
+   for(const event of entry.events(items.map(item=>item.id)))send(event.type,event.payload);
+   navigate(entry.page,entry.id);
+   return;
   }
   navigate(node.kind==='topic'?lessonEntryPage(node.id,s.attempts,s.completed,catalog.lessonExercises.get(node.id)??[]):node.kind==='mission'?'mission':'lesson',node.id);
  };
