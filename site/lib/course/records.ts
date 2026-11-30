@@ -7,7 +7,7 @@ import type {LearningEvent,Snapshot} from './types.ts';
 export {emptySnapshot} from './record-engine.ts';
 export type {Catalog} from './record-engine.ts';
 
-function withGradingData(catalog: Catalog): GradingCatalog {
+export function withGradingData<T extends Catalog>(catalog: T): T & Pick<GradingCatalog, 'endingCards' | 'transferPrompt'> {
   return {
     ...catalog,
     endingCards: catalog.endingCards ?? endingCardMap,

@@ -1,7 +1,8 @@
 import {NextResponse} from 'next/server';
 import {getChatGPTUser} from '../../chatgpt-auth';
-import {catalog,courseVersion} from '../../../lib/course/data';
-import {createAccumulator} from '../../../lib/course/records';
+import {serverCatalog} from '../../../lib/course/server-catalog';
+import {courseVersion} from '../../../lib/course/version';
+import {createAccumulator} from '../../../lib/course/record-engine';
 import {InvalidRequestError} from '../../../lib/course/learning-errors';
 import {learningAccountScope,assertLearningPostAccountScope,learningStateETag} from '../../../lib/course/account-scope';
 import {getStateV2,postEventsV2} from '../../../lib/course/learning-sync-v2';
@@ -9,7 +10,7 @@ import {foldLearningJournal, type LearningStore} from '../../../lib/course/learn
 import {assertLearningReadAccountScope, createD1Store, learningErrorResponse, noCache, readLearningBody, signInRequired} from './io-route';
 export const dynamic='force-dynamic';
 async function readSnapshot(store: LearningStore, userId: string) {
-  const {state} = await foldLearningJournal(store, userId, () => createAccumulator(catalog),
+  const {state} = await foldLearningJournal(store, userId, () => createAccumulator(serverCatalog()),
     (accumulator, {event}) => accumulator.append(event),
   );
   return state.snapshot;
@@ -29,7 +30,7 @@ export async function GET(request: Request) {
           return new Response(null, {status: 304, headers: {...noCache, ETag: etag}});
         }
       }
-      const {revision, envelope} = await getStateV2(store, user.userId, catalog);
+      const {revision, envelope} = await getStateV2(store, user.userId, serverCatalog());
       const headers = {...noCache, ETag: learningStateETag(revision, courseVersion, accountScope)};
       return NextResponse.json({courseVersion, accountScope, revision, envelope}, {headers});
     }
@@ -52,11 +53,11 @@ export async function POST(request:Request){
  assertLearningPostAccountScope(isV2, body.expectedAccountScope, accountScope, body.events);
  // In both versions, a validation error on a new event rejects the entire batch with HTTP 400.
  if (isV2) {
-   const result = await postEventsV2(createD1Store(), user.userId, catalog, body, new Date().toISOString());
+   const result = await postEventsV2(createD1Store(), user.userId, serverCatalog(), body, new Date().toISOString());
    return NextResponse.json({courseVersion, accountScope, ...result}, {headers: noCache});
  }
  const store = createD1Store();
- await postEventsV2(store, user.userId, catalog, {baseRevision: 0, events: body.events}, new Date().toISOString());
+ await postEventsV2(store, user.userId, serverCatalog(), {baseRevision: 0, events: body.events}, new Date().toISOString());
  return NextResponse.json({courseVersion,accountScope,snapshot:await readSnapshot(store, user.userId)},{headers:noCache});
  }catch(error){return learningErrorResponse(error,'Не удалось сохранить прогресс. Попробуйте ещё раз.')}
 }

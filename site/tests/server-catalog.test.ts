@@ -4,12 +4,68 @@ import {catalog} from '../lib/course/data.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
 import {gradeEndingAnswer} from '../lib/course/ending-grading.ts';
 import {grade} from '../lib/course/engine.ts';
+import {examPaperMap} from '../lib/course/exams.ts';
+import {InvalidEventError} from '../lib/course/learning-errors.ts';
+import {importEvents} from '../lib/course/learning-io.ts';
+import {MemoryLearningStore} from '../lib/course/learning-store.ts';
+import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import * as compact from '../lib/course/record-engine.ts';
 import * as original from '../lib/course/records.ts';
 import {serverCatalog} from '../lib/course/server-catalog.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 import {generate} from '../scripts/bench-event-log.mjs';
 import {supplementalEvents} from './fixtures/learning-events.ts';
+
+test('learning API operations return byte-identical results with the compact catalog', async () => {
+  const user = 'catalog-parity';
+  const now = '2025-12-01T15:00:00.000Z';
+  const size = 2200;
+  const rawEvents: LearningEvent[] = [];
+  const {batch, rejections} = generate(size, 1, (raw: LearningEvent) => rawEvents.push(raw));
+  assert.deepEqual(rejections, {});
+  const history = rawEvents.slice(0, size);
+  const invalid = {id: 'invalid-chapter', at: now, type: 'study', payload: {
+    action: 'attempt', chapterId: 'unknown.catalog-parity', exerciseId: 'unknown', answer: 'Da',
+  }} satisfies LearningEvent;
+  const valid = {id: 'uncommitted', at: now, type: 'preference', payload: {minutes: 75}} satisfies LearningEvent;
+
+  async function exercise(c: compact.GradingCatalog) {
+    const store = new MemoryLearningStore();
+    const imported = await importEvents(store, user, c, [...history, history[0]], now);
+    assert.deepEqual(imported, {accepted: size, skipped: 1});
+    const before = await getStateV2(store, user, c);
+    const receipt = await postEventsV2(store, user, c, {
+      baseRevision: before.revision, events: [history[0], ...batch],
+    }, now);
+    assert.equal(receipt.accepted.length, batch.length);
+    assert.equal(receipt.revision, size + batch.length);
+    const after = await getStateV2(store, user, c);
+
+    const errors: {eventId: string | null; message: string}[] = [];
+    for (const operation of [
+      () => postEventsV2(store, user, c, {baseRevision: after.revision, events: [valid, invalid]}, now),
+      () => importEvents(store, user, c, [valid, invalid], now),
+    ]) {
+      await assert.rejects(operation, error => {
+        assert.ok(error instanceof InvalidEventError);
+        assert.equal(error.eventId, invalid.id);
+        errors.push({eventId: error.eventId, message: error.message});
+        return true;
+      });
+      assert.equal(await store.count(user), after.revision);
+    }
+
+    return JSON.stringify({imported, before, receipt, after, errors});
+  }
+
+  assert.equal(await exercise(serverCatalog()), await exercise(catalog));
+});
+
+test('the compact catalog preserves recording chapter and exam scope IDs', () => {
+  const server = serverCatalog();
+  assert.deepEqual(new Set(server.studyChapters.keys()), new Set(catalog.studyChapters.keys()));
+  assert.deepEqual(new Set([...server.examPapers.values()].map(paper => paper.id)), new Set(examPaperMap.keys()));
+});
 
 test('server catalog matches validation and replay across seeded history and all event types', () => {
   const rebuilt = serverCatalog();

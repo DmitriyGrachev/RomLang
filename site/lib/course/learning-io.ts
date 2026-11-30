@@ -1,7 +1,7 @@
 import {validateIncomingEvent} from './learning-errors.ts';
 import type {OrderKey} from './learning-state.ts';
 import {commitLearningEvents, LEARNING_PAGE_LIMIT, nextCommitTimestamp, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
-import type {Catalog} from './records.ts';
+import type {GradingCatalog} from './record-engine.ts';
 import type {LearningEvent} from './types.ts';
 
 export const EXPORT_PAGE_LIMIT = LEARNING_PAGE_LIMIT;
@@ -43,7 +43,7 @@ export async function eventsByIds(
 export async function importEvents(
   store: LearningStore,
   userId: string,
-  catalog: Catalog,
+  catalog: GradingCatalog,
   events: LearningEvent[],
   now: string,
 ): Promise<{accepted: number; skipped: number}> {

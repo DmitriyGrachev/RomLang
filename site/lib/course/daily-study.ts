@@ -1,11 +1,13 @@
 import type {DeepChapter,StudyEvidence} from './deep-types.ts';
-import type {LearningEvent, Snapshot} from './types.ts';
+import type {Snapshot} from './types.ts';
 import {DEEP_VERSION,nextStudyReview,objectiveProgress,studyReviewMode} from './deep-engine.ts';
 import {chapterPracticeProgress} from './practice-progress.ts';
 import type {LearningEnvelope} from './learning-state.ts';
+import {bucharestDay, dailyEventKey, dailyRetentionStart, shiftCalendarDay, studyActivityKey, wordActivityKey, type ActivityKey} from './daily-event.ts';
+
+export {bucharestDay, dailyEventKey, dailyRetentionStart, DAILY_STUDY_TIME_ZONE, shiftCalendarDay} from './daily-event.ts';
 
 export const DAILY_TARGETS=[5,10,15] as const;
-export const DAILY_STUDY_TIME_ZONE='Europe/Bucharest';
 export type DailyTarget=typeof DAILY_TARGETS[number];
 export type ActivityDay={date:string;total:number;deep:number;legacy:number;words:number;endings:number};
 export type DailyActivity={today:ActivityDay;week:ActivityDay[];streak:number;activeDaysThisWeek:number};
@@ -26,73 +28,6 @@ export function dailyWordDestination(due:{recall:number;recognition:number},card
  if(cards.some(card=>saved.has(card.id)))return {page:'cards',id:'saved~recognition'};
  if(cards.some(card=>card.custom))return {page:'cards',id:'custom~recognition'};
  return {page:'deep',id:chapterId+'~textbook-vocabulary'};
-}
-
-const calendar = new Intl.DateTimeFormat('en-CA', {
-  timeZone: DAILY_STUDY_TIME_ZONE, calendar: 'gregory', era: 'short',
-  year: 'numeric', month: '2-digit', day: '2-digit',
-});
-export function bucharestDay(value:Date|string|number):string|undefined{
- const date=value instanceof Date?value:new Date(value);
- if(!Number.isFinite(date.valueOf()))return;
- const parts=calendar.formatToParts(date);
- const get=(type:'year'|'month'|'day'|'era')=>parts.find(part=>part.type===type)!.value;
- const year = get('era') === 'BC' ? 1 - Number(get('year')) : Number(get('year'));
- const isoYear = year >= 0 && year <= 9999
-   ? String(year).padStart(4, '0')
-   : (year < 0 ? '-' : '+') + String(Math.abs(year)).padStart(6, '0');
- return `${isoYear}-${get('month')}-${get('day')}`;
-}
-
-// These are calendar labels, not elapsed 24-hour intervals. A Bucharest day can
-// have 23 or 25 hours; shifting the label in UTC keeps both DST changes correct.
-export function shiftCalendarDay(day: string, offset: number): string | undefined {
-  const date = new Date(Date.parse(day) + offset * 86_400_000);
-  if (Number.isFinite(date.valueOf())) return date.toISOString().split('T')[0];
-}
-
-type ActivityKind = 'deep' | 'legacy' | 'words' | 'endings';
-type ActivityKey = [kind: ActivityKind, key: string];
-const identifier = (value: unknown) => typeof value === 'string' && value.trim() ? value : undefined;
-
-function studyActivityKey(payload: {action?: unknown; chapterId?: unknown; exerciseId?: unknown; scenario?: unknown}): ActivityKey | undefined {
-  const chapter = identifier(payload.chapterId);
-  if (!chapter) return;
-  if (payload.action === 'attempt') {
-    const exercise = identifier(payload.exerciseId);
-    if (exercise) return ['deep', chapter + '|' + exercise];
-  } else if (['writing', 'speaking', 'listening'].includes(String(payload.action))) {
-    const scenario = payload.scenario === 'transfer' ? 'transfer' : 'main';
-    return ['deep', chapter + '|submission:' + payload.action + ':' + scenario];
-  }
-}
-
-function wordActivityKey(wordId: unknown, mode: unknown): ActivityKey | undefined {
-  const word = identifier(wordId);
-  if (word && (mode === 'recognition' || mode === 'recall')) return ['words', word + '|' + mode];
-}
-
-export function dailyEventKey(event: LearningEvent): ActivityKey | undefined {
-  const {payload} = event;
-  switch (event.type) {
-    case 'study': return studyActivityKey(payload);
-    case 'wordReview': return wordActivityKey(payload.wordId, payload.mode);
-    case 'attempt': {
-      const id = identifier(payload.exerciseId);
-      if (id) return ['legacy', id];
-      break;
-    }
-    case 'endingReview': {
-      const id = identifier(payload.cardId);
-      if (id && identifier(payload.answer)) return ['endings', id];
-      break;
-    }
-  }
-}
-
-export function dailyRetentionStart(latestDay: string): string | undefined {
-  // Keep the seven-day view and an extra day for a watermark just after midnight.
-  return shiftCalendarDay(latestDay, -7);
 }
 
 export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),projection?:Pick<LearningEnvelope,'derived'|'watermark'>):DailyActivity{

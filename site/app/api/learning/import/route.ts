@@ -1,7 +1,7 @@
 import {NextResponse} from 'next/server';
 import {getChatGPTUser} from '../../../chatgpt-auth';
 import {assertLearningAccountScope, learningAccountScope} from '../../../../lib/course/account-scope';
-import {catalog} from '../../../../lib/course/data';
+import {serverCatalog} from '../../../../lib/course/server-catalog';
 import {InvalidRequestError} from '../../../../lib/course/learning-errors';
 import {importEvents, IMPORT_EVENTS_LIMIT} from '../../../../lib/course/learning-io';
 import {createD1Store, learningErrorResponse, noCache, readLearningBody, signInRequired} from '../io-route';
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     }
     const accountScope = await learningAccountScope(user.userId);
     assertLearningAccountScope(body.expectedAccountScope, accountScope);
-    const result = await importEvents(createD1Store(), user.userId, catalog, body.events, new Date().toISOString());
+    const result = await importEvents(createD1Store(), user.userId, serverCatalog(), body.events, new Date().toISOString());
     return NextResponse.json(result, {headers: noCache});
   } catch (error) {
     return learningErrorResponse(error, 'Не удалось сохранить прогресс. Попробуйте ещё раз.');

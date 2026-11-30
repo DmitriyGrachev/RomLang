@@ -1,5 +1,5 @@
 import {compareOrderKey, type OrderKey} from './learning-state.ts';
-import {createAccumulator, type Catalog} from './records.ts';
+import {createAccumulator, type GradingCatalog} from './record-engine.ts';
 import type {LearningEvent} from './types.ts';
 
 export type StoredEvent = {event: LearningEvent; key: OrderKey};
@@ -100,7 +100,7 @@ export async function foldLearningJournal<T>(
   throw new Error('Could not read a consistent learning journal after 3 attempts');
 }
 
-export function readLearningValidationState(store: LearningStore, userId: string, catalog: Catalog) {
+export function readLearningValidationState(store: LearningStore, userId: string, catalog: GradingCatalog) {
   return foldLearningJournal(store, userId,
     () => ({accumulator: createAccumulator(catalog, [], undefined, false), seen: new Set<string>(), lastCreatedAt: ''}),
     (state, {event, key}) => {

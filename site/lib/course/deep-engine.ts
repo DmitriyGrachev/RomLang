@@ -1,5 +1,5 @@
 import {coverageLink} from './coverage-material.ts';
-import {bucharestDay} from './daily-study.ts';
+import {bucharestDay} from './daily-event.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
 import {validateStudyPayload as validateStudy} from './study-validation.ts';
 import type {DeepChapter,DeepExercise,StudyEvidence} from './deep-types.ts';

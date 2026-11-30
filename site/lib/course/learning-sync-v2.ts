@@ -1,11 +1,11 @@
-import {bucharestDay} from './daily-study.ts';
+import {bucharestDay} from './daily-event.ts';
 import {validateIncomingEvent} from './learning-errors.ts';
 import {compareOrderKey, createLearningReplay} from './learning-state.ts';
 import {commitLearningEvents, foldLearningJournal, nextCommitTimestamp, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
-import type {Catalog} from './records.ts';
+import type {GradingCatalog} from './record-engine.ts';
 import type {LearningEvent} from './types.ts';
 
-export async function getStateV2(store: LearningStore, userId: string, catalog: Catalog) {
+export async function getStateV2(store: LearningStore, userId: string, catalog: GradingCatalog) {
   const {revision, state} = await foldLearningJournal(store, userId,
     async () => createLearningReplay(catalog, await store.lastKey(userId)),
     (replay, row) => replay.appendStored(row),
@@ -16,7 +16,7 @@ export async function getStateV2(store: LearningStore, userId: string, catalog: 
 export async function postEventsV2(
   store: LearningStore,
   userId: string,
-  catalog: Catalog,
+  catalog: GradingCatalog,
   {baseRevision, events}: {baseRevision: number; events: LearningEvent[]},
   now: string,
 ) {
