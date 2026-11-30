@@ -21,24 +21,33 @@ export function LessonExample({example, explain}: {example: DeepExample; explain
   );
 }
 
-export function LessonArticle({chapter, visuals, sources, navigate}: {
+export function LessonArticle({chapter, visuals, sources, chapterTitles, navigate}: {
   chapter: DeepChapter;
   visuals: readonly TheoryVisual[];
   sources: Awaited<ReturnType<typeof loadChapter>>['sources'];
+  chapterTitles?: ReadonlyMap<string, string>;
   navigate?: Navigate;
 }) {
-  function relatedLink(page: 'lesson' | 'academy', id: string, label: string) {
+  function chapterLink(page: 'theory' | 'academy' | 'deep', id: string, label: string) {
     function follow(event: MouseEvent<HTMLAnchorElement>) {
       if (!navigate || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       navigate(page, id);
     }
-    return <li key={id}><a href={pageHref(page, id)} onClick={follow}>{label} {id} →</a></li>;
+    return <li key={id}><a href={pageHref(page, id)} onClick={follow}>{label}</a></li>;
   }
   return (
     <div className="rl-lesson-article">
       <h3>{chapter.title}</h3>
       <p>{chapter.summary}</p>
+      <section>
+        <h4>О теме и учебных целях</h4>
+        <ul>{chapter.objectives.map(objective => <li key={objective.id}>{objective.label}</li>)}</ul>
+        {chapter.prerequisites.length > 0 && <>
+          <h5>Подготовка</h5>
+          <ul>{chapter.prerequisites.map(id => chapterLink('deep', id, chapterTitles?.get(id) ?? id))}</ul>
+        </>}
+      </section>
       {chapter.sections.map((section, index) => <section key={index}>
         <h4>{section.title}</h4>
         {section.body.map((paragraph, position) => <p key={position}>{paragraph}</p>)}
@@ -94,8 +103,8 @@ export function LessonArticle({chapter, visuals, sources, navigate}: {
       {(chapter.legacyLessonIds.length > 0 || chapter.academyIds.length > 0) && <section>
         <h4>Связанные уроки и темы</h4>
         <ul>
-          {chapter.legacyLessonIds.map(id => relatedLink('lesson', id, 'Базовый урок'))}
-          {chapter.academyIds.map(id => relatedLink('academy', id, 'Жизненная тема'))}
+          {chapter.legacyLessonIds.map(id => chapterLink('theory', id, `Базовый урок ${id} →`))}
+          {chapter.academyIds.map(id => chapterLink('academy', id, `Жизненная тема ${id} →`))}
         </ul>
       </section>}
       {Boolean(chapter.ruleReferences?.length || Object.keys(sources).length) && <section>

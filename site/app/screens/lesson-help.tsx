@@ -42,7 +42,9 @@ export function LessonLanguageHelp({help}: {help: Help}) {
     {help.words.length > 0 && <dl className="rl-lesson-vocabulary" aria-label="Значения слов">
       {help.words.map(({surface, entry}) => <div key={surface}>
         <dt><RomanianText>{surface}</RomanianText></dt>
-        <dd>{entry.ru}{entry.meaningKind === 'lemma' && <p>Значение основы «{entry.lemma}»</p>}</dd>
+        <dd>{entry.ru}{entry.meaningKind === 'lemma' && <p>Значение основы «{entry.lemma}»</p>}
+          {entry.note && <p className="ro-lookup-note">{entry.note}</p>}
+        </dd>
       </div>)}
     </dl>}
   </div>;

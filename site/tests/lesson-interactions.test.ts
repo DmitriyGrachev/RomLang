@@ -5,10 +5,12 @@ import {register} from 'node:module';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test, {before, after} from 'node:test';
-import {createElement, isValidElement, type ReactElement, type ReactNode} from 'react';
+import {Children, createElement, isValidElement, type ReactElement, type ReactNode} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import type {Learning} from '../app/components/useLearning';
-import {deepChapters} from '../lib/course/deep.ts';
+import {deepChapters, deepSources} from '../lib/course/deep.ts';
+import {loadIndex} from '../lib/course/content-client.ts';
+import {pageHref} from '../app/shell/routing.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {readLessonSession, lessonStorageKey} from '../lib/course/lesson-session.ts';
 import {buildLessonSteps, lessonEvidence} from '../lib/course/lesson-steps.ts';
@@ -21,6 +23,8 @@ import {mount} from './fixtures/lesson-hook-harness.mjs';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true}});
 const {DeepChapterView, DeepPracticeView} = await import('../app/components/DeepCourse.tsx');
+const {default: TextbookChapter} = await import('../app/components/TextbookChapter.tsx');
+const {LessonArticle} = await import('../app/screens/lesson-article.tsx');
 const {LessonRun} = await import('../app/screens/LessonFlow.tsx');
 const {ChoiceOptions} = await import('../app/ds/ChoiceOptions.tsx');
 const {TypedAnswer} = await import('../app/ds/TypedAnswer.tsx');
@@ -47,17 +51,15 @@ after(async () => {
   if (directory) await rm(directory, {recursive: true, force: true});
 });
 
-function storage(fails = () => false) {
+function storage() {
   const values = new Map<string, string>();
   Object.defineProperty(globalThis, 'window', {configurable: true, value: {
     sessionStorage: {
       getItem: (key: string) => values.get(key) ?? null,
-      setItem: (key: string, value: string) => {
-        if (fails()) throw new DOMException('Quota exceeded', 'QuotaExceededError');
-        values.set(key, value);
-      },
+      setItem: (key: string, value: string) => values.set(key, value),
       removeItem: (key: string) => values.delete(key),
     },
+    history: {},
     setInterval: () => 0, clearInterval: () => {}, addEventListener: () => {}, removeEventListener: () => {},
   }});
   return values;
@@ -183,6 +185,7 @@ test('PracticeRun and LessonRun send matching help, attempt and review payloads 
   const legacyAttempt = legacy.sent.at(-1)!;
   assert.equal(legacyAttempt.payload.action, 'attempt');
   assert.equal(sentAttempt.payload.assisted, true);
+  lesson.publish({pending: true});
   assert.equal(feedback(flow.render()).state, 'ok');
   // The legacy screen's snapshot already includes the queued event.
   legacy.publish({pending: true});
@@ -276,6 +279,7 @@ test('the lesson journals opening and only the last theory acknowledgement, then
       if (id === 'x.familiar') assert.equal(sentAttempt.payload.novel, false);
       if (id === 'x.assisted') assert.equal(sentAttempt.payload.assisted, true);
       if (id === 'x.corrected') {
+        publish({replacements});
         assert.equal(feedback(flow.render()).state, 'bad');
         replacements.push({...sentAttempt, payload: {...sentAttempt.payload, status: 'correct', canonical: answers[0]}});
       }
@@ -300,7 +304,7 @@ test('the lesson journals opening and only the last theory acknowledgement, then
   feedback(flow.render()).onAction();
   assert.equal(sent.at(-1)?.payload.assisted, true);
   append({id: 'other-finish', at: new Date().toISOString(), type: 'finish', payload: {lessonId: 'A1.01'}});
-  publish({replacements, pending: true});
+  publish({replacements});
   assert.equal(learning.snapshot.xp, 60);
   feedback(flow.render()).onAction();
   const summary = find(flow.render(), node => Boolean(node.props.results));
@@ -332,7 +336,7 @@ test('an optimistic correct grade receives no first-try credit until sync confir
   flow.unmount();
 });
 
-test('a missing snapshot receipt is restored from learning.receipts and stale checkpoints are isolated', async () => {
+test('a missing snapshot receipt is restored by its exact ID and the checkpoint is isolated', async () => {
   const values = storage();
   const {learning, publish, sent, remote} = driver(fixture);
   let closed = 0;
@@ -347,7 +351,7 @@ test('a missing snapshot receipt is restored from learning.receipts and stale ch
   flow.unmount();
   remote.set(attempt.id, {...attempt, payload: {...attempt.payload, status: 'spelling'}});
   flow = openLesson(fixture, learning);
-  assert.equal(feedback(flow.render()).state, 'ok');
+  assert.equal(feedback(flow.render()).actionLabel, 'Ожидает подтверждения');
   await Promise.resolve();
   assert.equal(feedback(flow.render()).state, 'warn');
   assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 1);
@@ -356,17 +360,13 @@ test('a missing snapshot receipt is restored from learning.receipts and stale ch
 
   const key = lessonStorageKey(learning.accountScope, fixture.id, bundleFor(fixture));
   const saved = JSON.parse(values.get(key)!);
-  assert.equal(saved.attempts['x.fresh'].id, attempt.id);
-  assert.deepEqual(saved.repairIds, ['x.fresh:repair']);
+  assert.deepEqual(saved, {index: 2, draft: {answer: '', selected: [], hint: false, languageHelp: false},
+    receipts: {'x.fresh': attempt.id}, repairIds: ['x.fresh']});
   const other = {...learning, accountScope: 'b'.repeat(64)};
   assert.equal(find(openLesson(fixture, other).render(), node => typeof node.props.stepKey === 'string').props.stepKey,
     `${fixture.id}:section:0`);
   const revised = {...fixture, summary: 'Новая редакция'};
   assert.equal(find(openLesson(revised, learning).render(), node => typeof node.props.stepKey === 'string').props.stepKey,
-    `${fixture.id}:section:0`);
-  saved.updatedAt -= 8 * 86_400_000;
-  values.set(key, JSON.stringify(saved));
-  assert.equal(find(openLesson(fixture, learning).render(), node => typeof node.props.stepKey === 'string').props.stepKey,
     `${fixture.id}:section:0`);
 });
 
@@ -381,7 +381,10 @@ test('opening on the first card survives an effect replay and reopen, and readin
   flow.render();
   flow.replayEffects();
   assert.deepEqual(sent.map(event => event.payload.action), ['view']);
-  assert.equal(JSON.parse(values.get(lessonStorageKey(learning.accountScope, single.id, bundleFor(single)))!).view.id, sent[0].id);
+  assert.deepEqual(JSON.parse(values.get(lessonStorageKey(learning.accountScope, single.id, bundleFor(single)))!), {
+    index: 0, draft: {answer: '', selected: [], hint: false, languageHelp: false}, receipts: {}, repairIds: [],
+  });
+  publish();
   flow.unmount();
   flow = openLesson(single, learning);
   const acknowledge = feedback(flow.render()).onAction;
@@ -407,15 +410,19 @@ test('opening on the first card survives an effect replay and reopen, and readin
   legacyRenderer.unmount();
 });
 
-test('an explicit attempt conflict reopens the answer from the summary and requires a new submission', () => {
+test('an explicit attempt conflict reopens the answer from the summary and keeps its assistance', async () => {
   storage();
   const {learning, sent, publish} = driver(single);
   let flow = openLesson(single, learning);
   feedback(flow.render()).onAction();
+  flow.render();
+  await loadLessonLanguage();
+  await Promise.resolve();
+  press(flow.render(), 'Слова и перевод задания');
   edit(flow.render(), 'aici');
   feedback(flow.render()).onAction();
   const rejected = sent.at(-1)!;
-  publish({omit: [rejected.id], pending: true});
+  publish({pending: true});
   assert.equal(feedback(flow.render()).state, 'ok');
   feedback(flow.render()).onAction();
   assert.equal(stepKey(flow.render()), 'summary');
@@ -432,55 +439,48 @@ test('an explicit attempt conflict reopens the answer from the summary and requi
   learning.conflicts = [];
   flow = openLesson(single, learning);
   assert.equal(fieldValue(flow.render()), 'aici');
+  assert.ok(descendants(flow.render()).some(node => node.props.children === 'Подсказка'));
   assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 1);
   feedback(flow.render()).onAction();
   assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 2);
+  assert.equal(sent.at(-1)?.payload.assisted, true);
   assert.notEqual(sent.at(-1)?.id, rejected.id);
   flow.unmount();
 });
 
-test('a quota failure preserves the submitted receipt across component remounts', () => {
-  let full = false;
-  const values = storage(() => full);
-  const {learning, sent} = driver(single);
-  let flow = openLesson(single, learning);
+test('reopen without a read acknowledgement restores the last theory card', () => {
+  storage();
+  const chapter = {...fixture, exercises: []};
+  const {learning, publish, sent} = driver(chapter);
+  let flow = openLesson(chapter, learning);
   feedback(flow.render()).onAction();
-  edit(flow.render(), 'aici');
-  const savedDraft = [...values.values()][0];
-  full = true;
   feedback(flow.render()).onAction();
-  assert.equal([...values.values()][0], savedDraft);
+  publish({omit: [sent.at(-1)!.id]});
+  assert.equal(stepKey(flow.render()), 'summary');
   flow.unmount();
-  flow = openLesson(single, learning);
-  assert.equal(feedback(flow.render()).state, 'ok');
-  assert.equal(feedback(flow.render()).actionLabel, 'Дальше');
-  assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 1);
+  flow = openLesson(chapter, learning);
+  assert.equal(stepKey(flow.render()), `${chapter.id}:section:1`);
+  assert.equal(feedback(flow.render()).actionLabel, 'Понятно');
   flow.unmount();
 });
 
-test('a cold restore reconciles an older draft with a later attempt in the journal', () => {
+test('a guest restores an editable answer without writing to sessionStorage', () => {
   const values = storage();
-  const {learning, sent, publish} = driver(single);
-  let flow = openLesson(single, learning);
+  const chapter = {...single, summary: 'Гостевой урок'};
+  const {learning, publish} = driver(chapter);
+  learning.accountScope = null;
+  let flow = openLesson(chapter, learning);
   feedback(flow.render()).onAction();
+  publish();
   edit(flow.render(), 'aici');
   flow.unmount();
-  const key = lessonStorageKey(learning.accountScope, single.id, bundleFor(single));
-  const checkpoint = JSON.parse(values.get(key)!);
-  checkpoint.updatedAt -= 1000;
-  // A different account key simulates a reload with disk data and no in-memory checkpoint.
-  learning.accountScope = 'c'.repeat(64);
-  values.set(lessonStorageKey(learning.accountScope, single.id, bundleFor(single)), JSON.stringify(checkpoint));
-  const accepted = learning.send('study', {chapterId: single.id, action: 'attempt', exerciseId: single.exercises[0].id, answer: 'acum'});
-  publish({replacements: [{...accepted, payload: {...accepted.payload, status: 'spelling', canonical: 'aici'}}]});
-  flow = openLesson(single, learning);
-  assert.equal(feedback(flow.render()).state, 'warn');
-  assert.equal(fieldValue(flow.render()), 'acum');
-  assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 1);
+  flow = openLesson(chapter, learning);
+  assert.equal(fieldValue(flow.render()), 'aici');
+  assert.equal(values.size, 0);
   flow.unmount();
 });
 
-test('malformed checkpoints fall back rather than skipping cards or rendering unsafe receipt shapes', async t => {
+test('malformed checkpoints start a fresh run', async t => {
   const values = storage();
   const {learning} = driver(single);
   const flow = openLesson(single, learning);
@@ -492,24 +492,112 @@ test('malformed checkpoints fall back rather than skipping cards or rendering un
   const key = lessonStorageKey(learning.accountScope, single.id, bundleFor(single));
   const saved = JSON.parse(values.get(key)!);
   const id = single.exercises[0].id;
-  assert.ok(readLessonSession(key, single.id, steps));
+  assert.ok(readLessonSession(learning.accountScope, key, steps));
   const damaged = {
-    'summary without required attempts': {...saved, attempts: {}, draft: {stepId: '', answer: '', selected: [], hint: false, languageHelp: false}, index: steps.length},
-    'fabricated repair': {...saved, repairIds: [id + ':repair']},
-    'object canonical': {...saved, attempts: {[id]: {...saved.attempts[id], canonical: {text: 'aici'}}}},
-    'invalid time': {...saved, attempts: {[id]: {...saved.attempts[id], at: 42}}},
-    'unknown grade': {...saved, attempts: {[id]: {...saved.attempts[id], status: 'great'}}},
-    'nonboolean assistance': {...saved, attempts: {[id]: {...saved.attempts[id], assisted: 'false'}}},
-    'wrong skill': {...saved, attempts: {[id]: {...saved.attempts[id], skill: []}}},
-    'unexpected nested field': {...saved, attempts: {[id]: {...saved.attempts[id], evaluation: {}}}},
+    'skipped exercise': {...saved, receipts: {}, draft: {answer: '', selected: [], hint: false, languageHelp: false}, index: steps.length},
+    'unknown repair': {...saved, repairIds: ['nonexistent']},
+    'duplicate repair': {...saved, repairIds: [id, id]},
+    'unknown step': {...saved, receipts: {'other.exercise': 'other-event'}},
+    'bad receipt ID': {...saved, receipts: {[id]: 'space in id'}},
+    'receipt object': {...saved, receipts: {[id]: {status: 'correct'}}},
+    'duplicate receipt ID': {...saved, repairIds: [id], receipts: {...saved.receipts, [id + ':repair']: saved.receipts[id]}},
+    'persisted grade': {...saved, grade: 'correct'},
     'invalid draft indices': {...saved, draft: {...saved.draft, selected: [1, 1]}},
+    'nonboolean assistance': {...saved, draft: {...saved.draft, hint: 'false'}},
   };
   for (const [name, value] of Object.entries(damaged)) {
     await t.test(name, () => {
       values.set(key, JSON.stringify(value));
-      assert.equal(readLessonSession(key, single.id, steps), undefined);
+      const reopened = openLesson(single, learning);
+      assert.equal(readLessonSession(learning.accountScope, key, steps), undefined);
+      assert.equal(stepKey(reopened.render()), `${single.id}:section:0`);
+      reopened.unmount();
     });
   }
+});
+
+test('PracticeRun and LessonFlow give the same answer and grade or draft after reopen', async t => {
+  for (const state of ['pending', 'confirmed', 'conflicted', 'absent'] as const) {
+    await t.test(state, async () => {
+      const values = storage();
+      const read: LearningEvent = {id: 'history-read', at: '2026-01-01T00:00:00.000Z', type: 'study',
+        payload: {action: 'read', chapterId: original.id}};
+      const lesson = driver(original, [read]);
+      const legacy = driver(original);
+      let flow = openLesson(original, lesson.learning);
+      let practice = openPractice(legacy.learning);
+      const first = original.exercises[0];
+      const answer = first.answers[0];
+      // This fixture enters first practice after acknowledging the opening card.
+      feedback(flow.render()).onAction();
+      const choice = find(flow.render(), node => node.type === ChoiceOptions);
+      (choice.props.onSelect as (index: number) => void)((choice.props.options as string[]).indexOf(answer));
+      (find(practice.render(), node => node.props.name === first.id).props.onChange as (value: string) => void)(answer);
+      const legacyForm = find(practice.render(), node => node.type === 'form');
+      (legacyForm.props.onSubmit as (event: {preventDefault: () => void}) => void)({preventDefault() {}});
+      practice.render();
+      feedback(flow.render()).onAction();
+      const key = lessonStorageKey(lesson.learning.accountScope, original.id, bundleFor(original));
+      assert.equal(JSON.parse(values.get(key)!).receipts[first.id], lesson.sent.at(-1)!.id,
+        'the ID is stored before the next render');
+      flow.unmount();
+      practice.unmount();
+
+      for (const run of [lesson, legacy]) {
+        const receipt = run.sent.at(-1)!;
+        if (state === 'pending') run.publish({pending: true});
+        if (state === 'confirmed') run.publish({replacements: [{...receipt, payload: {...receipt.payload, status: 'spelling'}}]});
+        if (state === 'conflicted' || state === 'absent') {
+          // A different journal receipt for the same answer must not surface a grade.
+          run.append({...receipt, id: 'other-tab', at: new Date(Date.parse(receipt.at) + 1000).toISOString()});
+          run.publish({omit: [receipt.id]});
+        }
+        if (state === 'conflicted') run.learning.conflicts = [{event: receipt, reason: 'Ответ отклонён сервером'}];
+      }
+      flow = openLesson(original, lesson.learning);
+      practice = openPractice(legacy.learning);
+      const initial = flow.render();
+      if (state === 'absent') assert.equal(feedback(initial).actionLabel, 'Ожидает подтверждения');
+      await Promise.resolve();
+      const resumed = flow.render();
+      const legacyTree = practice.render();
+      const legacyGrade = descendants(legacyTree).find(node => String(node.props.className).startsWith('deep-feedback '));
+      const expected = legacyGrade?.props.className === 'deep-feedback correct' ? 'ok'
+        : legacyGrade?.props.className === 'deep-feedback spelling' ? 'warn' : 'idle';
+      assert.equal(feedback(resumed).state, expected);
+      assert.equal(feedback(resumed).actionLabel, legacyGrade ? 'Дальше' : 'Проверить');
+      const resumedChoice = find(resumed, node => node.type === ChoiceOptions);
+      assert.equal((resumedChoice.props.options as string[])[resumedChoice.props.selectedIndex as number], answer);
+      assert.equal(find(legacyTree, node => node.props.name === first.id).props.answer, answer);
+      assert.equal(lesson.sent.filter(event => event.payload.action === 'attempt').length, 1);
+      assert.equal(legacy.sent.length, 1);
+      flow.unmount();
+      practice.unmount();
+    });
+  }
+});
+
+test('a submitted receipt absent from an optimistic snapshot waits for sync', async () => {
+  storage();
+  const {learning, sent, publish} = driver(single);
+  let flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  const id = sent.at(-1)!.id;
+  flow.unmount();
+  publish({pending: true, omit: [id]});
+  flow = openLesson(single, learning);
+  flow.render();
+  await Promise.resolve();
+  const tree = flow.render();
+  assert.equal(feedback(tree).actionLabel, 'Ожидает подтверждения');
+  assert.equal(fieldValue(tree), 'aici');
+  feedback(tree).onAction();
+  assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 1);
+  publish();
+  assert.equal(feedback(flow.render()).state, 'ok');
+  flow.unmount();
 });
 
 test('LessonFlow hides empty language help where PracticeRun has no help', async () => {
@@ -534,7 +622,7 @@ test('LessonFlow hides empty language help where PracticeRun has no help', async
   flow.unmount();
 });
 
-test('all practice help triggers match PracticeRun and the bundled matcher preserves the authored phrases', async () => {
+test('all practice help triggers match PracticeRun and the panel shows authored phrases and word notes', async () => {
   const matcher = await loadLessonLanguage();
   const legacyOutput = [];
   let authored = 0;
@@ -565,13 +653,21 @@ test('all practice help triggers match PracticeRun and the bundled matcher prese
       await Promise.resolve();
       const tree = flow.render();
       assert.equal(descendants(tree).some(node => node.props.children === 'Слова и перевод задания'), legacyOffersHelp, id);
+      const help = lessonLanguageHelp(exercise, chapter.id, matcher);
+      const markup = help ? renderToStaticMarkup(LessonLanguageHelp({help})) : '';
+      const wordList = markup.match(/aria-label="Значения слов">([\s\S]*?)<\/dl>/)?.[1] ?? '';
+      const definitions = [...wordList.matchAll(/<dd>([\s\S]*?)<\/dd>/g)];
+      assert.equal(definitions.length, legacy.words.length, id);
+      for (const [position, {entry}] of legacy.words.entries()) {
+        const note = definitions[position][1].match(/<p class="ro-lookup-note">([\s\S]*?)<\/p>/)?.[1];
+        assert.equal(note, entry.note ? escaped(entry.note) : undefined, `${id} · ${legacy.words[position].surface}`);
+      }
       if (legacy.phrases.length) {
         authored++;
         press(tree, 'Слова и перевод задания');
         const panel = find(flow.render(), node => node.type === LessonLanguageHelp);
         assert.deepEqual((panel.props.help as {phrases: unknown}).phrases, legacy.phrases, id);
         if (id === 'G.A0.01.practice.cine-citeste') {
-          const markup = renderToStaticMarkup(LessonLanguageHelp({help: lessonLanguageHelp(exercise, chapter.id, matcher)!}));
           assert.match(markup, /Ana citește\..*Ана читает\./);
         }
       }
@@ -585,3 +681,55 @@ test('all practice help triggers match PracticeRun and the bundled matcher prese
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
     '356dd4a3bf2523bc17443c4b954917f3993796ed75413be5b752b5a4480c8758');
 });
+
+const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
+
+test('related links use the textbook destinations in their rendered URLs and click handlers', async () => {
+  await checkArticleLinks('related');
+});
+
+test('every chapter drawer shows the textbook objective labels and prerequisite chapter links', async () => {
+  await checkArticleLinks('objectives');
+});
+
+async function checkArticleLinks(section: 'related' | 'objectives') {
+  storage();
+  const chapterTitles = new Map((await loadIndex()).deep.map(({id, title}) => [id, title]));
+  const click = () => ({button: 0, preventDefault() {}});
+  let links = 0;
+  for (const chapter of deepChapters) {
+    const expected: [string, string][] = [];
+    const actual: [string, string][] = [];
+    const legacy = mount().render(TextbookChapter, {
+      chapter, accountScope: null, studying: false, footer: null, error: '', theoryRead: true,
+      navigate: (page: string, id: string) => expected.push([page, id]), onMarkRead: async () => true,
+    });
+    const output = LessonArticle({
+      chapter, visuals: [], sources: Object.fromEntries(chapter.sourceIds.map(id => [id, deepSources[id]])),
+      chapterTitles, navigate: (page, id) => actual.push([page, id!]),
+    });
+    const group = section === 'related' ? 'Связанные уроки и источники' : 'О теме и учебных целях';
+    const textbook = find(legacy, node => node.type === 'details'
+      && Children.toArray(node.props.children as ReactNode).some(child =>
+        isValidElement<{children: ReactNode}>(child) && child.type === 'summary' && child.props.children === group));
+    const article = descendants(output).find(node => node.type === 'section'
+      && descendants(node.props.children as ReactNode).some(child => child.type === 'h4'
+        && child.props.children === (section === 'related' ? 'Связанные уроки и темы' : group)));
+    const legacyLinks = descendants(textbook).filter(node => node.type === 'button' && typeof node.props.onClick === 'function');
+    for (const node of legacyLinks) (node.props.onClick as () => void)();
+    const anchors = descendants(article).filter(node => node.type === 'a');
+    for (const node of anchors) (node.props.onClick as (event: ReturnType<typeof click>) => void)(click());
+    assert.deepEqual(actual, expected, chapter.id);
+    const html = article ? renderToStaticMarkup(article) : '';
+    assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
+      expected.map(([page, id]) => escaped(pageHref(page, id))), chapter.id);
+    if (section === 'objectives') {
+      assert.deepEqual(descendants(article).filter(node => node.type === 'li' && typeof node.props.children === 'string')
+        .map(node => node.props.children), descendants(textbook).filter(node => node.type === 'li').map(node => node.props.children),
+      chapter.id);
+      assert.deepEqual(anchors.map(node => node.props.children), legacyLinks.map(node => node.props.children), chapter.id);
+    }
+    links += expected.length;
+  }
+  assert.equal(links, section === 'related' ? 736 : 227);
+}

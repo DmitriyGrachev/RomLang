@@ -1,5 +1,6 @@
 // Run the screen's own handlers without a browser or a React renderer dependency.
 // The JSX loader uses these hooks only for the explicitly selected screens.
+export {Fragment} from 'react';
 let active;
 
 export function mount() {
@@ -49,6 +50,10 @@ export function useState(initial) {
 
 export function useRef(initial) {
   return active.slot(() => ({current: initial})).value;
+}
+
+export function useId() {
+  return active.slot(() => ':reading-mode:').value;
 }
 
 export function useMemo(factory, deps) {

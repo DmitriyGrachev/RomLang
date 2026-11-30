@@ -3,7 +3,6 @@ import {register} from 'node:module';
 import test from 'node:test';
 import {createElement} from 'react';
 import {renderToStaticMarkup, renderToString} from 'react-dom/server';
-import {pageHref} from '../app/shell/routing.ts';
 import type {Learning} from '../app/components/useLearning';
 import {deepChapters, deepSources} from '../lib/course/deep.ts';
 import {emptySnapshot} from '../lib/course/records.ts';
@@ -89,22 +88,10 @@ test('authored practice translations and visible words preserve their language a
   }
   assert.equal(translations, 16);
   const exercise = {...chapter.exercises[0], prompt: 'Дополните Sunt la gară.', context: undefined, choices: undefined,
-    translation: undefined, answers: ['aici']};
+    translation: undefined, answers: ['mâine']};
   const help = renderToStaticMarkup(createElement(LessonLanguageHelp, {help: visibleLanguageSupport([exercise.prompt], chapter.id)}));
   assert.match(help, /lang="ro"[^>]*>gară<\/span>.*вокзал/);
-  assert.doesNotMatch(help, /aici|здесь/);
+  assert.doesNotMatch(help, /mâine|завтра/);
   const prompt = renderToStaticMarkup(createElement(LessonPrompt, {text: exercise.prompt}));
   assert.match(prompt, /^Дополните <span[^>]*lang="ro"[^>]*>Sunt la gară\.<\/span>$/);
-});
-
-test('the full explanation links every related legacy lesson and academy topic', () => {
-  let links = 0;
-  for (const chapter of deepChapters) {
-    const html = renderToStaticMarkup(createElement(LessonArticle, {chapter, visuals: [], sources: {}}));
-    const expected = [...chapter.legacyLessonIds.map(id => pageHref('lesson', id)),
-      ...chapter.academyIds.map(id => pageHref('academy', id))].map(escaped);
-    assert.deepEqual([...html.matchAll(/href="(\?page=[^"]+)"/g)].map(match => match[1]), expected, chapter.id);
-    links += expected.length;
-  }
-  assert.equal(links, 736);
 });

@@ -1,17 +1,15 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {ContentLoadError, loadChapter} from '../../lib/course/content-client.ts';
+import {ContentLoadError, loadChapter, loadIndex} from '../../lib/course/content-client.ts';
 import {dailyStudyActivity} from '../../lib/course/daily-study.ts';
-import {gradeDeepAnswer} from '../../lib/course/deep-grading.ts';
+import {DEEP_VERSION, gradeDeepAnswer} from '../../lib/course/deep-grading.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
 import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair} from '../../lib/course/lesson-steps.ts';
-import {clearLessonSession, emptyLessonDraft, lessonRepairs, lessonResults, lessonStorageKey, readLessonSession,
-  recoverLessonAttempt, rejectedLessonDraft, resolveLessonSession, saveLessonSession,
-  type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
-import {chapterLearningState} from '../../lib/course/study-navigation.ts';
+import {emptyLessonDraft, emptyLessonSession, lessonRepairs, lessonResults, lessonStorageKey, matchesLessonReceipt,
+  readLessonSession, rejectedLessonDraft, saveLessonSession, type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
 import {Button} from '../ds/Button.tsx';
@@ -87,78 +85,97 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
   bundle: ChapterBundle; learning: Learning; onClose: () => void; navigate?: Navigate;
 }) {
   const {chapter, coverage, visuals, sources} = bundle;
-  const [storageKey] = useState(() => lessonStorageKey(learning.accountScope, chapter.id, bundle));
-  const conflicts = useMemo(() => new Map(learning.conflicts.map(({event, reason}) => [event.id, reason])), [learning.conflicts]);
+  const {accountScope, receipts, send, status, hasPending} = learning;
+  const [storageKey] = useState(() => lessonStorageKey(accountScope, chapter.id, bundle));
+  // Stable choice positions let an editable choice survive journal updates and reopen.
+  const base = useMemo(() => buildLessonSteps(chapter, [], coverage), [chapter, coverage]);
+  const lastTheoryIndex = base.findLastIndex(step => step.kind === 'theory');
+  const chapterHistory = useMemo(() => learning.snapshot.study.filter(event =>
+    event.chapterId === chapter.id && event.chapterVersion === DEEP_VERSION), [learning.snapshot.study, chapter.id]);
+  const theoryRead = chapterHistory.some(event => event.action === 'read');
+  const [saved] = useState(() => readLessonSession(accountScope, storageKey, base));
   const [checkpointState, setSession] = useState<LessonSession>(() => {
-    const {study} = learning.snapshot;
-    const steps = buildLessonSteps(chapter, study, coverage);
-    const saved = readLessonSession(storageKey, chapter.id, steps);
-    if (saved) return recoverLessonAttempt(saved, chapter.id, steps, study, conflicts);
-    return {
-      updatedAt: Date.now(), index: 0, choiceSeed: study.length, draft: emptyLessonDraft, attempts: {}, confirmedIds: [],
-    };
+    if (!saved) return emptyLessonSession;
+    if (!theoryRead && lastTheoryIndex >= 0 && saved.index > lastTheoryIndex) {
+      return {...saved, index: lastTheoryIndex, draft: emptyLessonDraft};
+    }
+    return saved;
   });
-  const {choiceSeed} = checkpointState;
-  const base = useMemo(() => buildLessonSteps(chapter, [], coverage, choiceSeed), [chapter, coverage, choiceSeed]);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [retrieved, setRetrieved] = useState<Record<string, StudyEvidence>>({});
+  const [chapterTitles, setChapterTitles] = useState<ReadonlyMap<string, string>>();
   const [error, setError] = useState('');
   const [report, setReport] = useState('');
   const [reportSaved, setReportSaved] = useState(false);
-  const view = useRef(checkpointState.view);
-  const persistedState = useRef<LessonSession>(null);
-  const submitted = useRef('');
+  const [lookup, setLookup] = useState<{ids: string; events: Map<string, StudyEvidence>; hasPending: boolean}>();
+  const viewed = useRef(false);
+  const submitted = useRef<LessonSession>(null);
   const advanced = useRef<LessonSession>(null);
   const scene = useRef<HTMLElement>(null);
-  const history = useMemo(() => new Map(learning.snapshot.study.map(event => [event.id, event])), [learning.snapshot.study]);
-  const {receipts, send, status, hasPending} = learning;
-  const session = useMemo(() => resolveLessonSession(checkpointState, chapter.id, base, history, retrieved, conflicts, hasPending),
-    [checkpointState, chapter.id, base, history, retrieved, conflicts, hasPending]);
-  if (session !== checkpointState) setSession(session);
-  const {index, attempts} = session;
-  const confirmed = new Set(session.confirmedIds);
-  const rejected = new Set(session.rejectedIds);
-  const missingIds = Object.values(attempts).filter(event => !rejected.has(event.id) && !history.has(event.id))
-    .map(event => event.id).join(' ');
 
   useEffect(() => {
-    if (status === 'loading') return;
+    if (status === 'loading' || viewed.current) return;
+    viewed.current = true;
+    if (saved && chapterHistory.some(event => event.action === 'view' && event.viewIntent === 'study')) return;
     try {
-      if (!view.current) {
-        view.current = lessonEvidence(send('study', {chapterId: chapter.id, action: 'view', viewIntent: 'study'}));
-      }
-      if (session !== persistedState.current) {
-        saveLessonSession(storageKey, {...session, view: view.current}, lessonRepairs(base, session.attempts));
-        persistedState.current = session;
-      }
+      send('study', {chapterId: chapter.id, action: 'view', viewIntent: 'study'});
     } catch (issue) {
       queueMicrotask(() => setError(issue instanceof Error ? issue.message : 'Не удалось сохранить открытие главы.'));
     }
-  }, [base, chapter.id, send, session, status, storageKey]);
+  }, [chapter.id, chapterHistory, saved, send, status]);
 
+  const repairs = useMemo(() => lessonRepairs(base, checkpointState.repairIds), [base, checkpointState.repairIds]);
+  const steps = useMemo(() => [...base, ...repairs], [base, repairs]);
+  const conflicts = useMemo(() => new Map(learning.conflicts.map(({event, reason}) => [event.id, {event, reason}])), [learning.conflicts]);
+  const rejectedIndex = steps.findIndex((step, index) => index <= checkpointState.index
+    && conflicts.has(checkpointState.receipts[step.id]));
+  const rejectedStep = steps[rejectedIndex];
+  let session = checkpointState;
+  if (rejectedStep?.kind === 'practice') {
+    const ids = {...checkpointState.receipts};
+    const conflict = conflicts.get(ids[rejectedStep.id])!;
+    delete ids[rejectedStep.id];
+    const draft = rejectedIndex === checkpointState.index && checkpointState.draft.answer ? checkpointState.draft
+      : rejectedLessonDraft(rejectedStep, lessonEvidence(conflict.event));
+    session = {...checkpointState, index: rejectedIndex, draft, receipts: ids};
+    setSession(session);
+    setError(conflict.reason || 'Ответ отклонён сервером. Проверьте ответ и отправьте его снова.');
+  }
+
+  useEffect(() => {
+    saveLessonSession(accountScope, storageKey, session);
+  }, [accountScope, session, storageKey]);
+
+  const history = useMemo(() => new Map(chapterHistory.map(event => [event.id, event])), [chapterHistory]);
+  const missingIds = Object.values(session.receipts).filter(id => !history.has(id) && !conflicts.has(id)).join(' ');
   useEffect(() => {
     if (!missingIds || status === 'loading') return;
     let current = true;
     void receipts(missingIds.split(' ')).then(events => {
-      if (current) setRetrieved(Object.fromEntries(events.filter(event => event.type === 'study')
-        .map(event => [event.id, lessonEvidence(event)])));
+      if (current) setLookup({ids: missingIds, hasPending, events: new Map(events.filter(event => event.type === 'study')
+        .map(event => [event.id, lessonEvidence(event)]))});
     }, () => {});
     return () => { current = false; };
   }, [missingIds, receipts, status, hasPending]);
 
-  const repairs = lessonRepairs(base, attempts);
-  const steps = [...base, ...repairs];
+  const attempts = new Map<string, StudyEvidence>();
+  for (const step of steps) {
+    if (step.kind !== 'practice') continue;
+    const id = session.receipts[step.id];
+    if (!id || conflicts.has(id)) continue;
+    const receipt = history.get(id) ?? lookup?.events.get(id);
+    if (matchesLessonReceipt(receipt, chapter.id, step)) attempts.set(step.id, receipt);
+  }
+  const {index, draft} = session;
   const step = steps[index];
   const practice = step?.kind === 'practice' ? step : undefined;
   const exercise = practice?.exercise;
-  const currentAttempt = practice && attempts[practice.id];
-  const rejectedAttempt = currentAttempt && rejected.has(currentAttempt.id) ? currentAttempt : undefined;
-  const receipt = rejectedAttempt ? undefined : currentAttempt;
+  const receipt = practice && attempts.get(practice.id);
   const result = receipt && exercise ? lessonFeedback(receipt, exercise) : undefined;
   const pending = result?.status === 'pending';
-  const lastTheory = step?.kind === 'theory' && !base.slice(index + 1).some(item => item.kind === 'theory');
-  const draft = practice && session.draft.stepId === practice.id ? session.draft
-    : practice && rejectedAttempt ? rejectedLessonDraft(practice, rejectedAttempt) : emptyLessonDraft;
+  const submittedId = practice && session.receipts[practice.id];
+  const waiting = Boolean(submittedId && !history.has(submittedId) && !receipt
+    && (hasPending || lookup?.ids !== missingIds || lookup.hasPending));
+  const lastTheory = index === lastTheoryIndex;
   const answer = receipt?.answer ?? draft.answer;
   const {selected, hint, languageHelp} = draft;
   const tokens = practice && exercise?.tokens ? orderedOptions(exercise.tokens, practice.id) : undefined;
@@ -177,30 +194,41 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
   const help = useMemo(() => exercise && lessonLanguageHelp(exercise, chapter.id, language), [exercise, chapter.id, language]);
 
   useEffect(() => {
+    if (!drawerOpen || !chapter.prerequisites.length || chapterTitles) return;
+    let current = true;
+    void loadIndex().then(index => {
+      if (current) setChapterTitles(new Map(index.deep.map(entry => [entry.id, entry.title])));
+    }, () => {});
+    return () => { current = false; };
+  }, [chapter.prerequisites.length, chapterTitles, drawerOpen]);
+
+  useEffect(() => {
     if (pending) scene.current?.closest('dialog')?.querySelector<HTMLButtonElement>('.rl-ds-feedback-inner > button')
       ?.focus({preventScroll: true});
   }, [pending, receipt?.id]);
 
   function checkpoint(change: Partial<LessonSession>) {
-    const next = {...session, view: view.current, ...change, updatedAt: Date.now()};
-    saveLessonSession(storageKey, next, lessonRepairs(base, next.attempts));
-    persistedState.current = next;
+    const next = {...session, ...change};
+    saveLessonSession(accountScope, storageKey, next);
     setSession(next);
   }
 
   function editDraft(change: Partial<LessonDraft>) {
-    if (practice && !result) checkpoint({draft: {...draft, ...change, stepId: practice.id}});
+    if (!practice || result || waiting) return;
+    const ids = {...session.receipts};
+    if (change.answer !== undefined && change.answer !== draft.answer) delete ids[practice.id];
+    checkpoint({draft: {...draft, ...change}, receipts: ids});
   }
 
   function advance() {
     if (advanced.current === session) return;
     try {
-      let read = session.read;
-      if (lastTheory && (!read || conflicts.has(read.id)) && !chapterLearningState(chapter, learning.snapshot.study).theoryRead) {
-        read = lessonEvidence(send('study', {chapterId: chapter.id, action: 'read'}));
-      }
+      if (lastTheory && !theoryRead) send('study', {chapterId: chapter.id, action: 'read'});
+      const repair = practice && lessonRepair(practice, result?.status);
+      const repairIds = repair && !session.repairIds.includes(repair.exercise.id)
+        ? [...session.repairIds, repair.exercise.id] : session.repairIds;
       advanced.current = session;
-      checkpoint({index: index + 1, draft: emptyLessonDraft, read});
+      checkpoint({index: index + 1, draft: emptyLessonDraft, repairIds});
       setError('');
       setReport('');
       setReportSaved(false);
@@ -210,26 +238,22 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
   }
 
   function check() {
-    const submission = JSON.stringify([practice?.id, rejectedAttempt?.id]);
-    if (!practice || receipt || submitted.current === submission || !answer.trim()) return;
+    if (!practice || receipt || waiting || submitted.current === session || !answer.trim()) return;
     try {
-      submitted.current = submission;
-      const event = send('study', lessonPracticePayload(chapter.id, practice, answer, hint || languageHelp || rejectedAttempt?.assisted === true));
-      checkpoint({
-        attempts: {...attempts, [practice.id]: lessonEvidence(event)},
-        rejectedIds: session.rejectedIds?.filter(id => id !== rejectedAttempt?.id),
-      });
+      submitted.current = session;
+      const event = send('study', lessonPracticePayload(chapter.id, practice, answer, hint || languageHelp || draft.retryAssisted === true));
+      checkpoint({receipts: {...session.receipts, [practice.id]: event.id}});
       setError('');
       setReport('');
       setReportSaved(false);
     } catch (issue) {
-      submitted.current = '';
+      submitted.current = null;
       setError(issue instanceof Error ? issue.message : 'Не удалось сохранить ответ.');
     }
   }
 
   function revealHelp(kind: 'hint' | 'languageHelp') {
-    if (!exercise || draft[kind] || receipt || (kind === 'languageHelp' && !help)) return;
+    if (!exercise || draft[kind] || receipt || waiting || (kind === 'languageHelp' && !help)) return;
     try {
       send('study', {chapterId: chapter.id, action: 'help', targetId: exercise.id});
       editDraft({[kind]: true});
@@ -252,15 +276,15 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
   }
 
   function closeLesson() {
-    if (!step && !hasPending && confirmed.size === Object.keys(attempts).length) {
-      clearLessonSession(storageKey);
+    if (!step && !hasPending && attempts.size === Object.keys(session.receipts).length) {
+      saveLessonSession(accountScope, storageKey);
     }
     onClose();
   }
 
   const segments: SegmentState[] = steps.map((entry, position) => {
-    const attempt = attempts[entry.id];
-    if (entry.kind === 'practice' && attempt && !rejected.has(attempt.id)) return marks[lessonFeedback(attempt, entry.exercise).status];
+    const attempt = attempts.get(entry.id);
+    if (entry.kind === 'practice' && attempt) return marks[lessonFeedback(attempt, entry.exercise).status];
     if (position === index) return 'current';
     return position < index ? 'done' : 'pending';
   });
@@ -277,6 +301,8 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
       {result.status === 'pending' && <p>Свободное объяснение требует проверки по смыслу.</p>}
       {lessonRepair(practice, result.status) && <p>Задание вернётся в конце урока.</p>}
     </div>,
+  } : waiting ? {
+    state: 'idle', actionLabel: 'Ожидает подтверждения', disabled: true, onAction: check,
   } : step ? {
     state: 'idle',
     actionLabel: !exercise ? (lastTheory ? 'Понятно' : 'Дальше') : exercise.kind === 'explain' ? 'Сохранить ответ' : 'Проверить',
@@ -311,12 +337,12 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
                   || (!result.canonical && gradeDeepAnswer(choice, exercise).status === 'correct'))))}
               onSelect={choice => editDraft({selected: [choice], answer: practice.choices![choice]})} />
           ) : tokens ? (
-            <WordBank tokens={tokens} selectedIndices={selected} checked={Boolean(result)} onChange={indices => {
+            <WordBank tokens={tokens} selectedIndices={selected} checked={Boolean(result) || waiting} onChange={indices => {
               editDraft({selected: indices, answer: indices.map(position => tokens[position]).join(' ')});
             }} />
           ) : exercise.kind === 'explain' ? (
             <textarea className="rl-ds-input rl-lesson-open-answer" data-autofocus="" rows={5} maxLength={4000}
-              aria-label="Объяснение своими словами" value={answer} readOnly={Boolean(result)}
+              aria-label="Объяснение своими словами" value={answer} readOnly={Boolean(result) || waiting}
               onChange={event => editDraft({answer: event.currentTarget.value})}
               onKeyDown={event => {
                 if (event.key !== 'Enter') return;
@@ -326,10 +352,11 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
                 if (!feedback.disabled) feedback.onAction();
               }} />
           ) : (
-            <TypedAnswer value={answer} readOnly={Boolean(result)} invalid={result?.status === 'incorrect'}
+            <TypedAnswer value={answer} readOnly={Boolean(result) || waiting} invalid={result?.status === 'incorrect'}
               onChange={value => editDraft({answer: value.slice(0, 4000)})} />
           )}
-          {!result && <>
+          {waiting && <p role="status">Ответ ожидает подтверждения.</p>}
+          {!result && !waiting && <>
             {exercise.hint && (hint
               ? <p className="rl-lesson-hint"><LessonPrompt text={exercise.hint} /></p>
               : <Button className="rl-lesson-more" onClick={() => revealHelp('hint')}>Подсказка</Button>)}
@@ -352,12 +379,11 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
           </details>}
         </section>
       )}
-      {(error || rejectedAttempt) && <p role="alert">{error || (rejectedAttempt && conflicts.get(rejectedAttempt.id))
-        || 'Ответ отклонён сервером. Проверьте ответ и отправьте его снова.'}</p>}
-      {!step && <LessonSummary chapterTitle={chapter.title} results={lessonResults(base, attempts, confirmed)}
+      {error && <p role="alert">{error}</p>}
+      {!step && <LessonSummary chapterTitle={chapter.title} results={lessonResults(base, attempts, hasPending)}
         repairs={repairs.length} learning={learning} />}
       {drawerOpen && <DrawerPanel title="Полное объяснение" open onClose={() => setDrawerOpen(false)}>
-        <LessonArticle chapter={chapter} visuals={visuals} sources={sources} navigate={navigate} />
+        <LessonArticle chapter={chapter} visuals={visuals} sources={sources} chapterTitles={chapterTitles} navigate={navigate} />
       </DrawerPanel>}
     </LessonShell>
   );
