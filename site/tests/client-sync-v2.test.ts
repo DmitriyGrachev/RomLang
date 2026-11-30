@@ -489,7 +489,7 @@ test('offline upgrade seeds confirmed legacy history and retains the legacy outb
   assert.deepEqual(legacy.read()?.pending, []);
 });
 
-test('an offline partial export keeps confirmed legacy history held on the device', async () => {
+test('an offline partial export carries only the outbox, never unordered confirmed history', async () => {
   const remote = await fixture();
   remote.goOffline(true);
   const session = new Map<string, string>();
@@ -500,7 +500,7 @@ test('an offline partial export keeps confirmed legacy history held on the devic
   await sync.initialize();
   const backup = await sync.exportProgress();
   assert.equal(backup.partial, true);
-  assert.deepEqual(backup.events.map(event => event.id), ['legacy-card']);
+  assert.deepEqual(backup.events, []);
 });
 
 test('offline upgrade saves receipts for active legacy word and ending checkpoints', async () => {

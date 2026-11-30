@@ -492,10 +492,9 @@ export function createLearningSyncV2(
       if (locked) throw new AccountScopeError();
       await mergeQueue();
       const rejected = new Set(conflicts.map(item => item.event.id));
-      // A partial export also carries confirmed records this device still holds (legacy recovery
-      // history, checkpoint receipts); server pages come first, so their copies win on duplicate IDs.
-      const held = partialReason ? mergeEvents(recoveryConfirmed ?? [], checkpointReceipts) : [];
-      const localEvents = mergeEvents(mergeEvents(pending, local), held).filter(event => !rejected.has(event.id));
+      // A partial export carries only the outbox. Confirmed history the device still holds is not
+      // ordered or complete (edits, deletions, card prerequisites), so adding it could restore wrong data.
+      const localEvents = mergeEvents(pending, local).filter(event => !rejected.has(event.id));
       return {events: mergeEvents(events, localEvents), conflicts, partial: Boolean(partialReason), partialReason};
     },
     async restore(raw: unknown[]) {
