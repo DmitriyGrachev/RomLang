@@ -131,6 +131,7 @@ export function levelRows(level: StudyLevel): PathRow[] {
 
 export type PathSection = {
   id: string;
+  level: StudyLevel;
   title: string;
   entries: { chapter: PathChapter; rows: PathRow[] }[];
   end: PathRow[];
@@ -158,7 +159,7 @@ export function pathSections(
           actions: [{ title, page: 'lesson', id: section.checkpointId, replay: 'checkpoint' }],
         });
       }
-      return { id: section.id, title: section.title, entries, end };
+      return { id: section.id, level, title: section.title, entries, end };
     });
 }
 
@@ -204,24 +205,23 @@ export function searchPath(
     return terms.every(term => normalized.includes(term));
   };
 
-  const rows = (items: PathRow[], context: string, ownerId: string, sectionId?: string, chapterId?: string) =>
+  const rows = (rowLevel: StudyLevel, items: PathRow[], context: string, ownerId: string, sectionId?: string, chapterId?: string) =>
     items.filter(row => matches([row.title, ...row.actions.flatMap(action => [action.title, action.id])].join(' ')))
-      .map(row => ({ level, sectionId, chapterId, title: row.title, context, target: pathTargetId(ownerId, row.key) }));
+      .map(row => ({ level: rowLevel, sectionId, chapterId, title: row.title, context, target: pathTargetId(ownerId, row.key) }));
 
-  const local = sections.flatMap(section => [
-    ...(matches(section.title) ? [{
-      level, title: section.title, sectionId: section.id, target: pathTargetId('section-' + section.id),
-    }] : []),
-    ...section.entries.flatMap(({ chapter, rows: items }) => rows(items, chapter.title, chapter.id, section.id, chapter.id)),
-    ...rows(section.end, section.title, section.id, section.id),
+  // `sections` covers every level, so section titles, their checks and level-end rows are found
+  // from whichever level is open; the open level's hits come first.
+  const levelsInOrder = [level, ...new Set(sections.map(section => section.level).filter(item => item !== level))];
+  const local = levelsInOrder.flatMap(current => [
+    ...sections.filter(section => section.level === current).flatMap(section => [
+      ...(matches(section.title) ? [{
+        level: current, title: section.title, sectionId: section.id, target: pathTargetId('section-' + section.id),
+      }] : []),
+      ...section.entries.flatMap(({ chapter, rows: items }) => rows(current, items, chapter.title, chapter.id, section.id, chapter.id)),
+      ...rows(current, section.end, section.title, section.id, section.id),
+    ]),
+    ...rows(current, levelRows(current), current, current),
   ]);
-  const localTargets = new Set(local.map(result => result.target));
-  const modules = catalog ? catalog.modules.flatMap(module => {
-    const level = catalog.studyLevels.find(level => level === module.level);
-    const target = pathTargetId('section-' + module.id);
-    return level && !localTargets.has(target) && matches(module.title + ' ' + module.id)
-      ? [{ level, title: module.title, sectionId: module.id, target }] : [];
-  }) : [];
   const chapters = search.chapters.map(chapter => ({
     chapter,
     titleMatch: matches(chapter.title + ' ' + chapter.id),
@@ -248,6 +248,5 @@ export function searchPath(
     }) : [];
 
   return [...chapterResults(true),
-    ...local, ...modules, ...rows(levelRows(level), level, level),
-    ...materials, ...chapterResults(false)].slice(0, 18);
+    ...local, ...materials, ...chapterResults(false)].slice(0, 18);
 }

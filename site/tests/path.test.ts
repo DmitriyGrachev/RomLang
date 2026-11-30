@@ -212,7 +212,8 @@ test('search finds chapters, material rows and module titles from other levels',
   const search = await fixture().client.loadSearch('textbook');
   const sections = sectionsFor('A1');
   const query = 'Уверенное повседневное общение';
-  const hit = searchPath(query, search, 'A1', sections, index).find(result => result.sectionId === 'A2.6');
+  const all = (['A0', 'A1', 'A2', 'B1', 'B2'] as const).flatMap(level => sectionsFor(level));
+  const hit = searchPath(query, search, 'A1', all, index).find(result => result.sectionId === 'A2.6' && !result.chapterId);
   assert.deepEqual(hit, { level: 'A2', title: query, sectionId: 'A2.6', target: pathTargetId('section-A2.6') });
   const output = renderToStaticMarkup(createElement(PathLevel, {
     level: 'A2', sections: sectionsFor('A2'), jump: hit, onAction: noop, onJump: noop, onManualExpand: noop,
@@ -224,6 +225,24 @@ test('search finds chapters, material rows and module titles from other levels',
   const practice = rows.find(row => row.key === 'practice')!;
   const material = searchPath(practice.actions[0].id!, search, 'B2', [], index).find(result => result.actionId === practice.actions[0].id)!;
   assert.equal(resolvePathTarget(material, sections).target, pathTargetId(chapter.id, 'practice'));
+});
+
+test('search finds sections, section checks and level-end rows of every level from any open level', async () => {
+  const search = await fixture().client.loadSearch('textbook');
+  const all = (['A0', 'A1', 'A2', 'B1', 'B2'] as const).flatMap(level => sectionsFor(level));
+  const a0 = all.find(section => section.level === 'A0')!;
+  const fromB2 = searchPath(a0.title, search, 'B2', all, index).find(result => result.sectionId === a0.id && !result.chapterId);
+  assert.equal(fromB2?.level, 'A0');
+  assert.equal(fromB2?.target, pathTargetId('section-' + a0.id));
+  const mock = searchPath('Пробный экзамен', search, 'A1', all, index).find(result => result.target === pathTargetId('B2', 'mock-exam'));
+  assert.equal(mock?.level, 'B2');
+  const levelCheck = searchPath('Проверка уровня B2', search, 'A1', all, index)[0];
+  assert.deepEqual([levelCheck.level, levelCheck.target], ['B2', pathTargetId('B2', 'level-check')]);
+  for (const section of all) {
+    for (const open of ['A0', 'B2'] as const) {
+      assert.ok(searchPath(section.title, search, open, all, index).some(result => result.sectionId === section.id), section.title + ' from ' + open);
+    }
+  }
 });
 
 test('PathPage renders its loading state and chapter titles mark only Romanian fragments', () => {

@@ -72,9 +72,11 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
   const activeLevel = level?.id;
   const search = usePathContent(searchStarted ? loadPathSearch : undefined);
   const sections = useMemo(() => level ? pathSections(level.id, level.chapters, index, route) : [], [level, index, route]);
+  // Search spans every level; sections come from the projection only, so this loads no chapters.
+  const allSections = useMemo(() => levels.flatMap(item => pathSections(item.id, item.chapters, index, route)), [levels, index, route]);
   const results = useMemo(() => activeLevel && search.value && query.trim()
-    ? searchPath(query, search.value, activeLevel, sections, index)
-    : [], [activeLevel, query, search.value, sections, index]);
+    ? searchPath(query, search.value, activeLevel, allSections, index)
+    : [], [activeLevel, query, search.value, allSections, index]);
 
   const selectResult = useCallback((result: PathSearchResult) => {
     setSelected(result.level);
