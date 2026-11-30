@@ -40,6 +40,6 @@ export function lessonEntryPage(id:string,attempts:Attempts,completed:Snapshot['
  return completed[id]||coreExerciseIds.some(key=>attempts[key]?.length)?'lesson':'theory';
 }
 
-export function replayIntent(lessonId:string,exerciseIds:string[]){
+export function replayIntent(lessonId:string,exerciseIds:readonly string[]){
  return [...exerciseIds.map(key=>({type:'draft' as const,payload:{key,text:''}})),{type:'cursor' as const,payload:{lessonId,index:0}}];
 }
