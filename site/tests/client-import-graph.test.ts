@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readdirSync, readFileSync} from 'node:fs';
 import {relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
@@ -72,6 +72,16 @@ test('screen foundations reach no course JSON, data.ts or server catalog at runt
     'active-study-session', 'content-client', 'daily-event', 'daily-study', 'deep-progress',
     'next-action', 'practice-draft', 'review-queue', 'study-navigation', 'study-session-core',
   ].map(name => `lib/course/${name}.ts`));
+});
+
+test('the Path screen and view data have catalog-free runtime imports', () => {
+  assertCatalogFree([
+    'app/screens/PathPage.tsx',
+    ...readdirSync(resolve(root, 'app/screens')).filter(name => /^path-.*\.tsx$/.test(name))
+      .map(name => `app/screens/${name}`),
+    ...readdirSync(resolve(root, 'lib/course/view-data')).filter(name => /^path.*\.ts$/.test(name))
+      .map(name => `lib/course/view-data/${name}`),
+  ]);
 });
 
 test('the import walk reports the route to a prohibited dependency', () => {
