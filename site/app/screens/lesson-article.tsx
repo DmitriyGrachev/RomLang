@@ -1,9 +1,12 @@
+import type {MouseEvent} from 'react';
 import type {DeepChapter, DeepExample} from '../../lib/course/deep-types.ts';
 import type {TheoryVisual} from '../../lib/course/theory-visual-types.ts';
 import type {loadChapter} from '../../lib/course/content-client.ts';
+import type {Navigate} from '../components/CourseApp';
 import {TheoryVisualFigure} from '../components/TheoryVisualFigure.tsx';
 import {RomanianText} from '../ds/RomanianText.tsx';
 import {SayButton} from '../ds/SayButton.tsx';
+import {pageHref} from '../shell/routing.ts';
 
 export function LessonExample({example, explain}: {example: DeepExample; explain?: boolean}) {
   return (
@@ -18,11 +21,20 @@ export function LessonExample({example, explain}: {example: DeepExample; explain
   );
 }
 
-export function LessonArticle({chapter, visuals, sources}: {
+export function LessonArticle({chapter, visuals, sources, navigate}: {
   chapter: DeepChapter;
   visuals: readonly TheoryVisual[];
   sources: Awaited<ReturnType<typeof loadChapter>>['sources'];
+  navigate?: Navigate;
 }) {
+  function relatedLink(page: 'lesson' | 'academy', id: string, label: string) {
+    function follow(event: MouseEvent<HTMLAnchorElement>) {
+      if (!navigate || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate(page, id);
+    }
+    return <li key={id}><a href={pageHref(page, id)} onClick={follow}>{label} {id} →</a></li>;
+  }
   return (
     <div className="rl-lesson-article">
       <h3>{chapter.title}</h3>
@@ -78,6 +90,13 @@ export function LessonArticle({chapter, visuals, sources}: {
             <dd>{ru}{note && <p>{note}</p>}</dd>
           </div>)}
         </dl>
+      </section>}
+      {(chapter.legacyLessonIds.length > 0 || chapter.academyIds.length > 0) && <section>
+        <h4>Связанные уроки и темы</h4>
+        <ul>
+          {chapter.legacyLessonIds.map(id => relatedLink('lesson', id, 'Базовый урок'))}
+          {chapter.academyIds.map(id => relatedLink('academy', id, 'Жизненная тема'))}
+        </ul>
       </section>}
       {Boolean(chapter.ruleReferences?.length || Object.keys(sources).length) && <section>
         <h4>Источники</h4>

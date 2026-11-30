@@ -27,6 +27,13 @@ export function mount() {
     commit() {
       for (const effect of effects.splice(0)) effect();
     },
+    replayEffects() {
+      for (const value of values) {
+        if (!value?.setup) continue;
+        value.cleanup?.();
+        value.cleanup = value.setup();
+      }
+    },
     unmount() {
       for (const value of values) value?.cleanup?.();
     },
@@ -55,7 +62,7 @@ export function useEffect(callback, deps) {
   if (changed(slot.value.deps, deps)) {
     active.effects.push(() => {
       slot.value.cleanup?.();
-      slot.value = {deps, cleanup: callback()};
+      slot.value = {deps, setup: callback, cleanup: callback()};
     });
   }
 }

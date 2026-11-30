@@ -3,9 +3,11 @@ import {register} from 'node:module';
 import test from 'node:test';
 import {createElement} from 'react';
 import {renderToStaticMarkup, renderToString} from 'react-dom/server';
+import {pageHref} from '../app/shell/routing.ts';
 import type {Learning} from '../app/components/useLearning';
 import {deepChapters, deepSources} from '../lib/course/deep.ts';
 import {emptySnapshot} from '../lib/course/records.ts';
+import {visibleLanguageSupport} from '../lib/course/romanian-glossary.ts';
 import {visualsForChapter} from '../lib/course/theory-visuals.ts';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url);
@@ -77,18 +79,32 @@ test('authored practice translations and visible words preserve their language a
   let translations = 0;
   for (const chapter of deepChapters) {
     for (const exercise of chapter.exercises.filter(exercise => exercise.mode === 'practice' && exercise.translation)) {
-      const html = renderToStaticMarkup(createElement(LessonLanguageHelp, {chapter, exercise}));
+      const html = renderToStaticMarkup(createElement(LessonLanguageHelp, {
+        help: {...visibleLanguageSupport([exercise.prompt, exercise.context ?? '', ...exercise.choices ?? []], chapter.id),
+          translation: exercise.translation},
+      }));
       assert.ok(html.includes(escaped(exercise.translation!)), exercise.id);
       translations++;
     }
   }
   assert.equal(translations, 16);
-  const localChapter = {...chapter, vocabulary: [{ro: 'gară', ru: 'вокзал'}, {ro: 'aici', ru: 'здесь'}]};
   const exercise = {...chapter.exercises[0], prompt: 'Дополните Sunt la gară.', context: undefined, choices: undefined,
     translation: undefined, answers: ['aici']};
-  const help = renderToStaticMarkup(createElement(LessonLanguageHelp, {chapter: localChapter, exercise}));
+  const help = renderToStaticMarkup(createElement(LessonLanguageHelp, {help: visibleLanguageSupport([exercise.prompt], chapter.id)}));
   assert.match(help, /lang="ro"[^>]*>gară<\/span>.*вокзал/);
   assert.doesNotMatch(help, /aici|здесь/);
   const prompt = renderToStaticMarkup(createElement(LessonPrompt, {text: exercise.prompt}));
   assert.match(prompt, /^Дополните <span[^>]*lang="ro"[^>]*>Sunt la gară\.<\/span>$/);
+});
+
+test('the full explanation links every related legacy lesson and academy topic', () => {
+  let links = 0;
+  for (const chapter of deepChapters) {
+    const html = renderToStaticMarkup(createElement(LessonArticle, {chapter, visuals: [], sources: {}}));
+    const expected = [...chapter.legacyLessonIds.map(id => pageHref('lesson', id)),
+      ...chapter.academyIds.map(id => pageHref('academy', id))].map(escaped);
+    assert.deepEqual([...html.matchAll(/href="(\?page=[^"]+)"/g)].map(match => match[1]), expected, chapter.id);
+    links += expected.length;
+  }
+  assert.equal(links, 736);
 });
