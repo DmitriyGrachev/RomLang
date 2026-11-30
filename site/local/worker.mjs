@@ -9,7 +9,8 @@ function safeReturn(value, origin) {
   if (!value?.startsWith('/') || value.startsWith('//')) return '/';
   try {
     const target = new URL(value, origin);
-    if (target.origin !== origin || authPaths.has(target.pathname)) return '/';
+    // Normalisation can turn "/.//host" into "//host", which a Location header would treat as another origin.
+    if (target.origin !== origin || target.pathname.startsWith('//') || authPaths.has(target.pathname)) return '/';
     return target.pathname + target.search + target.hash;
   } catch {
     return '/';

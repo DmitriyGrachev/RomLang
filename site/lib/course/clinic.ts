@@ -2,8 +2,12 @@ import type {Snapshot} from './types.ts';
 
 export type ErrorGroup={ownerId:string;exerciseIds:string[];failures:number;lastFailedAt:string};
 
+export function isReviewableExercise(id: string, attempts: Snapshot['attempts'], bankIds: ReadonlySet<string>): boolean {
+  return !bankIds.has(id) || !!attempts[id]?.length;
+}
+
 export function reviewableExercises<T extends {id:string}>(snapshot:Snapshot,items:T[],bankIds:Set<string>):T[]{
- return items.filter(item=>!bankIds.has(item.id)||!!snapshot.attempts[item.id]?.length);
+ return items.filter(item=>isReviewableExercise(item.id,snapshot.attempts,bankIds));
 }
 
 export function targetedBankIds(failedIds:string[],catalog:Map<string,{tag:string}>,bank:{id:string;tag:string}[]):string[]{
