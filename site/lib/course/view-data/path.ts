@@ -1,54 +1,52 @@
-import type { ContentIndex, loadRoute, loadSearch } from '../content-client.ts';
-import { DEEP_VERSION, objectiveProgress } from '../deep-engine.ts';
-import type { DeepChapter, StudyEvidence, StudyLevel } from '../deep-types.ts';
+import { loadIndex, loadRoute, loadToday, type ContentIndex, type RouteProjection, type TodayProjection, type loadSearch } from '../content-client.ts';
+import { chapterCheckTarget, chapterDisplayStatus, courseContinuation, replayEntry, type ChapterDisplayStatus } from '../next-action.ts';
+import { chapterLearningState } from '../study-navigation.ts';
+import type { StudyEvidence, StudyLevel } from '../deep-types.ts';
 import { normalizeTextbookSearch } from '../textbook.ts';
-import type { LifeUnit } from '../types.ts';
+import type { Snapshot } from '../types.ts';
 
 type ChapterSummary = ContentIndex['deep'][number];
-type Route = Awaited<ReturnType<typeof loadRoute>>;
 type SearchIndex = Awaited<ReturnType<typeof loadSearch<'textbook'>>>;
-type SearchCatalog = Pick<ContentIndex, 'lessons' | 'academy' | 'life' | 'studyLevels'>;
-type ChapterLinks = Pick<DeepChapter, 'id' | 'strand' | 'legacyLessonIds' | 'academyIds'>;
-type SituationLink = Pick<LifeUnit, 'id' | 'title' | 'anchorLessonId'>;
-export type PathStatus = 'done' | 'in-progress' | 'available' | 'locked';
-export type PathChapter = ChapterSummary & {
-  status: PathStatus;
+type SearchCatalog = Pick<ContentIndex, 'modules' | 'lessons' | 'academy' | 'life' | 'studyLevels'>;
+type ChapterProjection = RouteProjection['chapters'][number] & Pick<TodayProjection['chapters'][number], 'objectives' | 'exercises'>;
+export type PathChapter = ChapterSummary & ChapterProjection & {
+  status: ChapterDisplayStatus;
+  credited: boolean;
   position: number;
   missing: ChapterSummary[];
 };
 
-export const pathStatusLabels: Record<PathStatus, string> = {
-  done: 'Зачтена',
-  'in-progress': 'В процессе',
-  available: 'Доступна',
-  locked: 'Закрыта',
+export const pathStatusLabels: Record<ChapterDisplayStatus, string> = {
+  unseen: 'Не начата',
+  viewed: 'Теория открыта',
+  studying: 'В процессе',
+  credited: 'Зачтена',
+  'pending-delayed-check': 'Ожидает отложенной проверки',
 };
 
-export function pathProgress(index: Pick<ContentIndex, 'deep' | 'studyLevels'>, history: StudyEvidence[]) {
-  const activity = new Map<string, StudyEvidence[]>();
-  const startedAt = new Map<string, string>();
-  for (const event of history) {
-    if (event.chapterVersion !== DEEP_VERSION) continue;
-    const chapterEvents = activity.get(event.chapterId) ?? [];
-    chapterEvents.push(event);
-    activity.set(event.chapterId, chapterEvents);
-    const started = event.action === 'attempt' || event.action === 'read' ||
-      (event.action === 'view' && event.viewIntent !== 'reference');
-    if (started && event.at > (startedAt.get(event.chapterId) ?? '')) startedAt.set(event.chapterId, event.at);
+export async function loadPath(client = { loadIndex, loadRoute, loadToday }) {
+  for (;;) {
+    const index = await client.loadIndex();
+    const [route, today] = await Promise.all([client.loadRoute(), client.loadToday()]);
+    // Either projection can refresh the index after a deploy.
+    if (index === await client.loadIndex()) return { index, route, today };
   }
+}
 
-  const ordered = [...index.deep].sort((a, b) => a.order - b.order);
-  const byId = new Map(ordered.map(chapter => [chapter.id, chapter]));
-  const confirmed = new Set(ordered.filter(chapter => {
-    const attempts = activity.get(chapter.id);
-    if (!attempts || !chapter.objectiveIds.length) return false;
-    // objectiveProgress reads only the chapter ID and objective IDs/labels.
-    const projection = {
-      id: chapter.id,
-      objectives: chapter.objectiveIds.map(id => ({ id, label: id })),
-    } as DeepChapter;
-    return objectiveProgress(projection, attempts).every(goal => goal.independent);
-  }).map(chapter => chapter.id));
+export function pathProgress(
+  index: Pick<ContentIndex, 'deep' | 'studyLevels'>,
+  route: Pick<RouteProjection, 'chapters'>,
+  today: Pick<TodayProjection, 'chapters'>,
+  history: readonly StudyEvidence[],
+) {
+  const byId = new Map(index.deep.map(chapter => [chapter.id, chapter]));
+  const byProgress = new Map(today.chapters.map(chapter => [chapter.id, chapter]));
+  const ordered = route.chapters.map(chapter => {
+    const { objectives, exercises } = byProgress.get(chapter.id)!;
+    return { ...byId.get(chapter.id)!, ...chapter, objectives, exercises };
+  }).sort((a, b) => a.order - b.order);
+  const confirmed = new Set(ordered.filter(chapter => chapterLearningState(chapter, history).independent)
+    .map(chapter => chapter.id));
 
   const levels = index.studyLevels.map(id => {
     const chapters: PathChapter[] = ordered.filter(chapter => chapter.level === id).map((chapter, i) => {
@@ -56,21 +54,17 @@ export function pathProgress(index: Pick<ContentIndex, 'deep' | 'studyLevels'>, 
         const required = byId.get(prerequisite);
         return required && !confirmed.has(prerequisite) ? [required] : [];
       });
-      const status = confirmed.has(chapter.id) ? 'done'
-        : startedAt.has(chapter.id) ? 'in-progress'
-        : missing.length ? 'locked' : 'available';
-      return { ...chapter, position: i + 1, missing, status };
+      return {
+        ...chapter, position: i + 1, missing,
+        status: chapterDisplayStatus(chapter, history), credited: confirmed.has(chapter.id),
+      };
     });
-    return { id, chapters, completed: chapters.filter(chapter => chapter.status === 'done').length };
+    return { id, chapters, completed: chapters.filter(chapter => chapter.credited).length };
   });
-  const chapters = levels.flatMap(level => level.chapters);
-  const next = chapters.filter(chapter => chapter.status === 'in-progress')
-    .sort((a, b) => (startedAt.get(b.id) ?? '').localeCompare(startedAt.get(a.id) ?? ''))[0]
-    ?? chapters.find(chapter => chapter.status === 'available');
-  return { levels, next };
+  return { levels, next: courseContinuation({ study: history }, { chapters: ordered })?.chapter };
 }
 
-export type PathAction = { title: string; page: string; id?: string };
+export type PathAction = { title: string; page: string; id?: string; replay?: 'lesson' | 'checkpoint'; check?: ChapterProjection };
 export type PathRow = {
   key: string;
   title: string;
@@ -83,27 +77,40 @@ function actionRow(key: string, title: string, page: string, id?: string, label?
   return { key, title, label, detail, actions: [{ title, page, id }] };
 }
 
+export function pathDestination(
+  action: PathAction, index: Pick<ContentIndex, 'lessonExercises'>,
+  snapshot: Pick<Snapshot, 'completed' | 'study'>, now: number,
+) {
+  if (action.check) return chapterCheckTarget(action.check.id, snapshot.study, now, action.check);
+  if (action.replay && action.id && snapshot.completed[action.id]) {
+    const entry = replayEntry(action.replay, action.id);
+    return { page: entry.page, id: entry.id, events: entry.events(index.lessonExercises[action.id] ?? []) };
+  }
+  return { page: action.page, id: action.id };
+}
+
 export function chapterRows(
   chapter: PathChapter,
-  links: ChapterLinks,
   index: Pick<ContentIndex, 'lessons' | 'academy'>,
 ): PathRow[] {
   const rows = [
     actionRow('lesson', 'Урок', 'learn', chapter.id, 'обязательно'),
-    actionRow('check', 'Проверка главы', 'deep-practice',
-      chapter.id + (chapter.status === 'done' ? '~retention' : '~control'), 'для зачёта', 'Без подсказок.'),
+    {
+      key: 'check', title: 'Проверка главы', label: 'для зачёта', detail: 'Без подсказок.',
+      actions: [{ title: 'Проверка главы', page: 'deep-practice', id: chapter.id, check: chapter }],
+    },
   ];
-  const practice = links.legacyLessonIds.flatMap(id => index.lessons.filter(lesson => lesson.id === id));
+  const practice = chapter.legacyLessonIds.flatMap(id => index.lessons.filter(lesson => lesson.id === id));
   if (practice.length) {
     rows.push({
       key: 'practice',
       title: 'Ещё практика по теме',
       label: 'если трудно',
       detail: 'Если в главе три ошибки или больше, начни с первого урока ниже.',
-      actions: practice.map(lesson => ({ title: lesson.title, page: 'lesson', id: lesson.id })),
+      actions: practice.map(lesson => ({ title: lesson.title, page: 'lesson', id: lesson.id, replay: 'lesson' })),
     });
   }
-  const reading = links.academyIds.flatMap(id => index.academy.filter(unit => unit.id === id));
+  const reading = chapter.academyIds.flatMap(id => index.academy.filter(unit => unit.id === id));
   if (reading.length) {
     rows.push({
       key: 'reading',
@@ -132,46 +139,27 @@ export type PathSection = {
 export function pathSections(
   level: StudyLevel,
   chapters: PathChapter[],
-  index: Pick<ContentIndex, 'modules' | 'lessons' | 'academy'>,
-  route: Pick<Route, 'modules'>,
-  links: ChapterLinks[],
-  situations: SituationLink[],
+  index: Pick<ContentIndex, 'lessons' | 'academy' | 'life'>,
+  route: Pick<RouteProjection, 'sections'>,
 ): PathSection[] {
-  const byChapter = new Map(links.map(link => [link.id, link]));
-  const routeModules = new Map(route.modules.map(module => [module.id, module]));
-  const modules = index.modules.filter(module => module.level === level).sort((a, b) => a.order - b.order);
-  const lessonModules = new Map(modules.flatMap(module =>
-    (routeModules.get(module.id)?.lessonIds ?? []).map(lessonId => [lessonId, module.id] as const),
-  ));
-  const sections = new Map<string, PathSection>(modules.map(module => [module.id, {
-    id: module.id, title: module.title, entries: [], end: [],
-  }]));
-  for (const chapter of chapters) {
-    const link = byChapter.get(chapter.id);
-    if (!link) continue;
-    // A chapter can reinforce several modules. Its first same-level link owns its place on the path.
-    const moduleId = link.legacyLessonIds.map(id => lessonModules.get(id)).find(Boolean);
-    const sectionId = moduleId ?? level;
-    const section = sections.get(sectionId) ?? { id: sectionId, title: link.strand, entries: [], end: [] };
-    section.entries.push({ chapter, rows: chapterRows(chapter, link, index) });
-    sections.set(sectionId, section);
-  }
-  for (const situation of situations) {
-    const moduleId = lessonModules.get(situation.anchorLessonId);
-    const relatedSection = [...sections.values()].find(section =>
-      section.entries.some(({ chapter }) => byChapter.get(chapter.id)?.legacyLessonIds.includes(situation.anchorLessonId)),
-    );
-    const section = (moduleId && sections.get(moduleId)?.entries.length ? sections.get(moduleId) : undefined)
-      ?? relatedSection;
-    section?.end.push(actionRow('life-' + situation.id, 'Ситуация · ' + situation.title, 'life', situation.id));
-  }
-  for (const section of sections.values()) {
-    const checkpointId = routeModules.get(section.id)?.checkpointId;
-    if (checkpointId) {
-      section.end.push(actionRow('section-check', 'Проверка раздела', 'lesson', checkpointId, 'можно досрочно'));
-    }
-  }
-  return [...sections.values()].filter(section => section.entries.length);
+  const lifeById = new Map(index.life.map(situation => [situation.id, situation]));
+  return route.sections.filter(section => section.level === level).sort((a, b) => a.order - b.order)
+    .map(section => {
+      const entries = chapters.filter(chapter => chapter.sectionId === section.id)
+        .map(chapter => ({ chapter, rows: chapterRows(chapter, index) }));
+      const end = section.situationIds.flatMap(id => {
+        const situation = lifeById.get(id);
+        return situation ? [actionRow('life-' + id, 'Ситуация · ' + situation.title, 'life', id)] : [];
+      });
+      if (section.checkpointId) {
+        const title = 'Проверка раздела';
+        end.push({
+          key: 'section-check', title, label: 'можно досрочно',
+          actions: [{ title, page: 'lesson', id: section.checkpointId, replay: 'checkpoint' }],
+        });
+      }
+      return { id: section.id, title: section.title, entries, end };
+    });
 }
 
 export const pathTargetId = (id: string, row?: string) => 'path-' + id + (row ? '-' + row : '');
@@ -184,6 +172,7 @@ export type PathSearchResult = {
   chapterId?: string;
   actionId?: string;
   fallbackLevel?: StudyLevel;
+  chapterTitle?: boolean;
   target: string;
 };
 
@@ -226,6 +215,13 @@ export function searchPath(
     ...section.entries.flatMap(({ chapter, rows: items }) => rows(items, chapter.title, chapter.id, section.id, chapter.id)),
     ...rows(section.end, section.title, section.id, section.id),
   ]);
+  const localTargets = new Set(local.map(result => result.target));
+  const modules = catalog ? catalog.modules.flatMap(module => {
+    const level = catalog.studyLevels.find(level => level === module.level);
+    const target = pathTargetId('section-' + module.id);
+    return level && !localTargets.has(target) && matches(module.title + ' ' + module.id)
+      ? [{ level, title: module.title, sectionId: module.id, target }] : [];
+  }) : [];
   const chapters = search.chapters.map(chapter => ({
     chapter,
     titleMatch: matches(chapter.title + ' ' + chapter.id),
@@ -234,7 +230,7 @@ export function searchPath(
   ).sort((a, b) => Number(b.chapter.level === level) - Number(a.chapter.level === level));
   const chapterResults = (titleMatch: boolean) => chapters.filter(match => match.titleMatch === titleMatch)
     .map(({ chapter }) => ({
-      level: chapter.level, title: chapter.title, chapterId: chapter.id, target: pathTargetId(chapter.id),
+      level: chapter.level, title: chapter.title, chapterId: chapter.id, chapterTitle: true, target: pathTargetId(chapter.id),
     }));
 
   const visibleIds = new Set(sections.flatMap(section =>
@@ -252,6 +248,6 @@ export function searchPath(
     }) : [];
 
   return [...chapterResults(true),
-    ...local, ...rows(levelRows(level), level, level),
+    ...local, ...modules, ...rows(levelRows(level), level, level),
     ...materials, ...chapterResults(false)].slice(0, 18);
 }

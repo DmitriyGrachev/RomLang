@@ -1,150 +1,235 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { register } from 'node:module';
-import { test } from 'node:test';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
 import { createElement } from 'react';
-import { renderToString } from 'react-dom/server';
+import { renderToStaticMarkup } from 'react-dom/server';
 import type { Learning } from '../app/components/useLearning';
-import type { ContentIndex } from '../lib/course/content-client.ts';
-import { DEEP_VERSION, objectiveProgress } from '../lib/course/deep-engine.ts';
-import type { DeepChapter, StudyEvidence } from '../lib/course/deep-types.ts';
-import { levelRows, pathProgress, pathSections, pathTargetId, resolvePathTarget, searchPath } from '../lib/course/view-data/path.ts';
+import { pageHref, readLocation } from '../app/shell/routing.ts';
+import { replayIntent } from '../lib/course/activity.ts';
+import { createContentClient } from '../lib/course/content-client.ts';
+import { studyContinuation } from '../lib/course/daily-study.ts';
+import { asLesson } from '../lib/course/data.ts';
+import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
+import { deepChapterMap, deepChapters, studyLevels } from '../lib/course/deep.ts';
+import type { DeepExercise, StudyEvidence, StudyLevel } from '../lib/course/deep-types.ts';
+import { chapterLearningState } from '../lib/course/study-navigation.ts';
+import { levelRows, loadPath, pathDestination, pathProgress, pathSections, pathTargetId, resolvePathTarget, searchPath } from '../lib/course/view-data/path.ts';
+import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
 
-const first = { id: 'G.A0.01', title: 'Буквы', level: 'A0', order: 1, prerequisites: [], objectiveIds: ['a'] } as const;
-const index = {
-  studyLevels: ['A0', 'A1', 'B2'],
-  deep: [
-    { ...first, prerequisites: [], objectiveIds: ['a'] },
-    { id: 'G.A1.01', title: 'Знакомство', level: 'A1', order: 2, prerequisites: [first.id], objectiveIds: ['b'] },
-    { id: 'G.B2.01', title: 'Аргументация', level: 'B2', order: 3, prerequisites: ['G.A1.01'], objectiveIds: ['c'] },
-  ],
-  modules: [{
-    id: 'A1.1', title: 'Первые разговоры', level: 'A1', order: 1, goal: '',
-    lexical_coverage: { domains: '', seed: '', patterns: [] },
-  }],
-  lessons: [{ id: 'A1.01', title: 'Гостиница', level: 'A1', moduleId: 'A1.1', order: 1, moduleOrder: 1, goal: '' }],
-  academy: [{ id: 'ACA.A1.01', title: 'Анкета', level: 'A1' }],
-} satisfies Pick<ContentIndex, 'studyLevels' | 'deep' | 'modules' | 'lessons' | 'academy'>;
+const directory = mkdtempSync(join(tmpdir(), 'romlang-path-'));
+after(() => rmSync(directory, { recursive: true, force: true }));
+const { bundlePaths } = buildContentBundles(directory);
 
-function attempt(familyId: string, extra: Partial<StudyEvidence> = {}): StudyEvidence {
+function fixture() {
+  const requests: string[] = [];
+  const client = createContentClient(path => {
+    requests.push(path);
+    assert.match(path, /^\/content\//);
+    return Promise.resolve(new Response(readFileSync(join(directory, decodeURI(path.slice('/content/'.length))), 'utf8')));
+  });
+  return { client, requests };
+}
+
+const { index, route, today } = await loadPath(fixture().client);
+const now = Date.parse('2026-11-30T09:00:00Z');
+const day = 86_400_000;
+const first = deepChapters[0];
+const diagnostic = deepChapterMap.get('G.A1.05')!;
+const snapshot = { completed: {}, study: [] };
+
+function attempt(chapterId: string, exercise: DeepExercise, offset = 0, status: StudyEvidence['status'] = 'correct'): StudyEvidence {
   return {
-    id: familyId, familyId, chapterId: first.id, objectiveId: 'a',
-    at: '2026-11-30T09:00:00Z', action: 'attempt', chapterVersion: DEEP_VERSION,
-    mode: 'control', status: 'correct', novel: true, assisted: false, skill: 'grammar', ...extra,
+    id: exercise.id, chapterId, action: 'attempt', at: new Date(now + offset).toISOString(), chapterVersion: DEEP_VERSION,
+    exerciseId: exercise.id, objectiveId: exercise.objectiveId, familyId: exercise.familyId, mode: exercise.mode,
+    practiceRevision: exercise.practiceRevision, status, novel: true, assisted: false, skill: 'grammar',
   };
 }
 
-test('new learner sees the first available chapter and unfinished prerequisites', () => {
-  const path = pathProgress(index, []);
-  assert.equal(path.next?.id, first.id);
-  assert.deepEqual(path.levels.map(level => level.completed), [0, 0, 0]);
-  assert.deepEqual(path.levels.flatMap(level => level.chapters.map(chapter => chapter.status)),
-    ['available', 'locked', 'locked']);
-  assert.equal(path.levels[1].chapters[0].missing[0].id, first.id);
-});
+function sectionsFor(level: StudyLevel, history: StudyEvidence[] = []) {
+  const path = pathProgress(index, route, today, history);
+  return pathSections(level, path.levels.find(item => item.id === level)!.chapters, index, route);
+}
 
-test('reference views, assisted answers and repeated families preserve the existing evidence rules', () => {
-  const reference = attempt('ref', { action: 'view', viewIntent: 'reference' });
-  assert.equal(pathProgress(index, [reference]).next?.status, 'available');
-
-  const history = [
-    attempt('one'),
-    attempt('two', { assisted: true }),
-    attempt('one', { id: 'repeat' }),
-    attempt('three', { mode: 'retention', at: '2026-11-30T13:00:00Z' }),
-  ];
-  assert.equal(pathProgress(index, history).next?.status, 'in-progress');
-  assert.equal(pathProgress(index, history).levels[1].chapters[0].status, 'locked');
-
-  history.push(attempt('four'));
-  const engineChapter = { id: first.id, objectives: [{ id: 'a', label: 'Буквы', skill: 'grammar' }] } as DeepChapter;
-  assert.equal(objectiveProgress(engineChapter, history)[0].independent, true);
-  const completed = pathProgress(index, history);
-  assert.equal(completed.levels[0].completed, 1);
-  assert.equal(completed.levels[0].chapters[0].status, 'done');
-  assert.equal(completed.next?.id, 'G.A1.01');
-  assert.equal(completed.next?.status, 'available');
-});
-
-test('existing practice can resume out of order, and a completed course has no next chapter', () => {
-  const started = attempt('practice', { mode: 'practice', chapterId: 'G.B2.01', objectiveId: 'c' });
-  assert.equal(pathProgress(index, [started]).next?.id, 'G.B2.01');
-  const history = index.deep.flatMap(chapter => ['one', 'two'].map(familyId =>
-    attempt(familyId, { id: chapter.id + familyId, chapterId: chapter.id, objectiveId: chapter.objectiveIds[0] })));
-  const path = pathProgress(index, history);
-  assert.deepEqual(path.levels.map(level => level.completed), [1, 1, 1]);
-  assert.equal(path.next, undefined);
-});
-
-const route = { modules: [{ id: 'A1.1', lessonIds: ['A1.01'], checkpointId: 'A1.CP1' }] };
-const links = [{ id: 'G.A1.01', strand: 'Грамматика', legacyLessonIds: ['A1.01'], academyIds: ['ACA.A1.01'] }];
-const life = [{ id: 'LIFE.A1.TRAVEL', title: 'Бронь', anchorLessonId: 'A1.01' }];
-const current = pathProgress(index, [attempt('one'), attempt('two')]).levels[1];
-const sections = pathSections('A1', current.chapters, index, route, links, life);
-
-test('a chapter is assigned via legacy lesson membership and gets the correct composition and section end', () => {
-  const [section] = sections;
-  assert.equal(section.title, index.modules[0].title);
-  const rows = section.entries[0].rows;
-  assert.deepEqual(rows.map(row => [row.label, row.actions[0].page, row.actions[0].id]), [
-    ['обязательно', 'learn', 'G.A1.01'],
-    ['для зачёта', 'deep-practice', 'G.A1.01~control'],
-    ['если трудно', 'lesson', 'A1.01'],
-    ['по желанию', 'academy', 'ACA.A1.01'],
-  ]);
-  assert.match(rows[2].detail ?? '', /три ошибки/);
-  assert.deepEqual(section.end.map(row => row.actions[0]), [
-    { title: 'Ситуация · Бронь', page: 'life', id: life[0].id },
-    { title: 'Проверка раздела', page: 'lesson', id: 'A1.CP1' },
-  ]);
-});
-
-test('unmapped chapters retain the course strand and upper levels label reading for the section', () => {
-  const level = pathProgress(index, []).levels[2];
-  const [section] = pathSections(level.id, level.chapters, index, route,
-    [{ ...links[0], id: level.chapters[0].id, legacyLessonIds: [] }], []);
-  assert.equal(section.title, 'Грамматика');
-  assert.deepEqual(section.entries[0].rows.map(row => row.label), ['обязательно', 'для зачёта', 'для раздела']);
-  assert.deepEqual(levelRows('A0').map(row => row.actions[0].page), ['diagnostic']);
-  assert.deepEqual(levelRows('B2').map(row => row.actions[0].page), ['diagnostic', 'exam-lab']);
-});
-
-test('search jumps to chapters in other levels, sections and material rows', () => {
-  const search = {
-    sources: {},
-    chapters: [
-      { ...index.deep[2], strand: 'argument', summary: '', fields: [
-        { normalized: 'in concluzie', label: 'Пример', value: 'în concluzie', weight: 4 },
-      ] },
-    ],
-  };
-  assert.equal(searchPath('În concluzie', search, 'A1', sections)[0].target, pathTargetId('G.B2.01'));
-  assert.equal(searchPath('разговоры', search, 'A1', sections)[0].target, pathTargetId('section-A1.1'));
-  assert.equal(searchPath('гостиница', search, 'A1', sections)[0].target, pathTargetId('G.A1.01', 'practice'));
-  assert.equal(searchPath('бронь', search, 'A1', sections)[0].target, pathTargetId('A1.1', 'life-' + life[0].id));
-  const [material] = searchPath('гостиница', search, 'B2', [], { ...index, life: [] });
-  assert.equal(material.level, 'A1');
-  assert.equal(material.fallbackLevel, 'A0');
-  assert.equal(resolvePathTarget(material, sections).target, pathTargetId('G.A1.01', 'practice'));
-});
-
-register('./fixtures/path-jsx-loader.mjs', import.meta.url);
-const [{ default: PathPage }, { PathLevel }] = await Promise.all([
+register('./fixtures/jsx-loader.mjs', import.meta.url);
+const [{ default: PathPage }, { ChapterTitle, PathLevel }, { StudyDiagnostic }] = await Promise.all([
   import('../app/screens/PathPage.tsx'),
   import('../app/screens/path-level.tsx'),
+  import('../app/components/StudyDiagnostic.tsx'),
 ]);
+const noop = () => {};
 
-test('PathPage and a loaded section render on the server', () => {
-  const navigate = () => {};
-  const pending = renderToString(createElement(PathPage, { learning: {} as Learning, navigate }));
+test('all chapters are available to a new learner, with a prerequisite hint and enabled actions', () => {
+  const path = pathProgress(index, route, today, []);
+  assert.equal(path.next?.id, first.id);
+  const chapters = path.levels.flatMap(level => level.chapters);
+  assert.equal(chapters.length, deepChapters.length);
+  assert(chapters.every(chapter => chapter.status === 'unseen' && !chapter.credited));
+
+  const later = chapters.at(-1)!;
+  assert(later.missing.length > 0);
+  const output = renderToStaticMarkup(createElement(PathLevel, {
+    level: later.level, sections: sectionsFor(later.level), nextId: later.id,
+    onAction: noop, onJump: noop, onManualExpand: noop,
+  }));
+  assert.match(output, /Рекомендуем сначала:/);
+  assert.match(output, /aria-current="step"/);
+  assert.match(output, />Урок<svg/);
+  assert.match(output, />Проверка главы<svg/);
+  assert.doesNotMatch(output, /\bdisabled\b/);
+});
+
+test('next chapter and progress match CourseOverview for diagnostics, reference views, practice and a completed course', () => {
+  const check = attempt(diagnostic.id, diagnostic.exercises.find(ex => ex.mode === 'control')!);
+  const reference: StudyEvidence = { ...check, id: 'reference', action: 'view', viewIntent: 'reference' };
+  const practice = attempt(diagnostic.id, diagnostic.exercises.find(ex => ex.mode === 'practice')!);
+  const completed = deepChapters.flatMap(chapter => chapter.exercises.filter(ex => ex.mode === 'control')
+    .map((ex, i) => attempt(chapter.id, ex, i)));
+
+  for (const [history, expected, diagnosticStatus] of [
+    [[check], first.id, 'pending-delayed-check'],
+    [[reference], first.id, 'viewed'],
+    [[practice], diagnostic.id, 'studying'],
+    [completed, deepChapters.at(-1)!.id, 'pending-delayed-check'],
+  ] as const) {
+    const path = pathProgress(index, route, today, history);
+    const legacy = studyContinuation(deepChapters, history)!;
+    assert.equal(path.next?.id, legacy.chapter.id);
+    assert.equal(path.next?.id, expected);
+    for (const chapter of path.levels.flatMap(level => level.chapters)) {
+      const state = chapterLearningState(deepChapterMap.get(chapter.id)!, history);
+      assert.equal(chapter.credited, state.independent);
+      if (chapter.id === diagnostic.id) {
+        assert.equal(chapter.status, diagnosticStatus);
+        if (chapter.status === 'viewed') assert(state.theoryOpened && !state.theoryRead && !state.practiceAnswered);
+        if (chapter.status === 'studying') assert(state.practiceAnswered > 0);
+      }
+    }
+    if (history === completed) assert(path.levels.every(level => level.completed === level.chapters.length));
+  }
+});
+
+test('the chapter check offers a due delayed check before the chapter earns credit', () => {
+  const controls = first.exercises.filter(ex => ex.mode === 'control' && ex.objectiveId === first.objectives[0].id);
+  const study = controls.map((exercise, i) => attempt(first.id, exercise, i, i === 0 ? 'correct' : 'incorrect'));
+  const entry = sectionsFor(first.level, study).flatMap(section => section.entries).find(entry => entry.chapter.id === first.id)!;
+  assert.equal(entry.chapter.credited, false);
+  assert.equal(entry.chapter.status, 'pending-delayed-check');
+  const action = entry.rows.find(row => row.key === 'check')!.actions[0];
+  assert.deepEqual(pathDestination(action, index, { ...snapshot, study }, now), { page: 'deep-practice', id: `${first.id}~control` });
+  assert.deepEqual(pathDestination(action, index, { ...snapshot, study }, now + day), { page: 'deep-practice', id: `${first.id}~retention` });
+});
+
+test('the B2 level check reaches B2 diagnostics, and missing or invalid links default to A0', () => {
+  const action = levelRows('B2')[0].actions[0];
+  const loc = readLocation(pageHref(action.page, action.id));
+  assert.deepEqual(loc, { page: 'diagnostic', id: 'B2' });
+  const router = readFileSync(new URL('../app/components/CourseApp.tsx', import.meta.url), 'utf8');
+  assert.match(router, /case 'diagnostic':return <StudyDiagnostic[^>]*levelId=\{loc\.id\}/);
+  for (const [levelId, expected] of [[loc.id, 'B2'], [undefined, 'A0'], ['C2', 'A0']]) {
+    const output = renderToStaticMarkup(createElement(StudyDiagnostic, { levelId, learning: {} as Learning, navigate: noop }));
+    assert(output.includes(`<option value="${expected}" selected="">`));
+  }
+  assert.equal(levelRows('B2')[1].actions[0].page, 'exam-lab');
+});
+
+test('completed section checks and extra lessons use the RouteView resets', () => {
+  const sections = sectionsFor('A1');
+  const check = sections.flatMap(section => section.end).find(row => row.key === 'section-check')!.actions[0];
+  const practice = sections.flatMap(section => section.entries).flatMap(entry => entry.rows)
+    .find(row => row.key === 'practice')!;
+  assert.match(practice.detail ?? '', /три ошибки/);
+  for (const action of [check, practice.actions[0]]) {
+    const id = action.id!;
+    const exerciseIds = asLesson(id)!.exercises.map(exercise => exercise.id);
+    assert(exerciseIds.length > 0);
+    assert.deepEqual(pathDestination(action, index, snapshot, now), { page: 'lesson', id });
+    assert.deepEqual(pathDestination(action, index, { ...snapshot, completed: { [id]: new Date(now).toISOString() } }, now), {
+      page: 'lesson', id, events: replayIntent(id, exerciseIds),
+    });
+  }
+});
+
+test('section assignments, all 48 checkpoints and sections without chapters follow the Route projection', () => {
+  const sections = studyLevels.flatMap(level => sectionsFor(level));
+  const checks = sections.flatMap(section => section.end.filter(row => row.key === 'section-check'));
+  assert.equal(checks.length, 48);
+  assert.deepEqual(checks.map(check => check.actions[0].id), route.modules.map(module => module.checkpointId));
+  assert.deepEqual(sections.filter(section => !section.entries.length).map(section => section.id), ['A2.6', 'B1.9', 'B1.11', 'B2.5', 'B2.7']);
+  for (const section of sections) {
+    const projected = route.sections.find(item => item.id === section.id)!;
+    assert.equal(section.title, projected.title);
+    assert.deepEqual(section.entries.map(entry => entry.chapter.id), projected.chapterIds);
+    assert.deepEqual(section.end.filter(row => row.key.startsWith('life-')).map(row => row.actions[0].id), projected.situationIds);
+  }
+  for (const [level, label] of [['A1', 'по желанию'], ['B2', 'для раздела']] as const) {
+    const reading = sectionsFor(level).flatMap(section => section.entries).flatMap(entry => entry.rows)
+      .find(row => row.key === 'reading');
+    assert.equal(reading?.label, label);
+    assert.equal(reading.actions[0].page, 'academy');
+  }
+  const empty = sections.find(section => section.id === 'A2.6')!;
+  const output = renderToStaticMarkup(createElement(PathLevel, {
+    level: 'A2', sections: [empty], onAction: noop, onJump: noop, onManualExpand: noop,
+  }));
+  assert.match(output, /Ситуация · /);
+  assert.match(output, /Проверка раздела/);
+});
+
+test('opening any of the five levels downloads only three shared files and zero chapters', async () => {
+  for (const level of studyLevels) {
+    const { client, requests } = fixture();
+    const { index, route, today } = await loadPath(client);
+    const progress = pathProgress(index, route, today, []);
+    const sections = pathSections(level, progress.levels.find(item => item.id === level)!.chapters, index, route);
+    const nextId = sections[0].entries[0]?.chapter.id;
+    renderToStaticMarkup(createElement(PathLevel, { level, sections, nextId, onAction: noop, onJump: noop, onManualExpand: noop }));
+    assert.equal(requests.filter(path => path.includes('/deep/')).length, 0, level);
+    assert.deepEqual(requests, ['/content/index.json', `/content/${bundlePaths['route.json']}`, `/content/${bundlePaths['today.json']}`]);
+  }
+});
+
+test('an index refresh during a cold Path open reloads the other projection', async () => {
+  const oldIndex = { ...index, contentHash: 'old' };
+  const oldRoute = { ...route, chapters: [] };
+  let current = oldIndex;
+  const result = await loadPath({
+    loadIndex: async () => current,
+    loadRoute: async () => current === oldIndex ? oldRoute : route,
+    loadToday: async () => {
+      current = index;
+      return today;
+    },
+  });
+  assert.equal(result.index, index);
+  assert.equal(result.route, route);
+  assert.equal(result.today, today);
+});
+
+test('search finds chapters, material rows and module titles from other levels', async () => {
+  const search = await fixture().client.loadSearch('textbook');
+  const sections = sectionsFor('A1');
+  const query = 'Уверенное повседневное общение';
+  const hit = searchPath(query, search, 'A1', sections, index).find(result => result.sectionId === 'A2.6');
+  assert.deepEqual(hit, { level: 'A2', title: query, sectionId: 'A2.6', target: pathTargetId('section-A2.6') });
+  const output = renderToStaticMarkup(createElement(PathLevel, {
+    level: 'A2', sections: sectionsFor('A2'), jump: hit, onAction: noop, onJump: noop, onManualExpand: noop,
+  }));
+  assert.match(output, /id="path-section-A2\.6" aria-expanded="true"/);
+  assert.equal(searchPath('G.B2.32', search, 'A1', sections, index)[0].target, pathTargetId('G.B2.32'));
+
+  const { chapter, rows } = sections.flatMap(section => section.entries).find(entry => entry.rows.some(row => row.key === 'practice'))!;
+  const practice = rows.find(row => row.key === 'practice')!;
+  const material = searchPath(practice.actions[0].id!, search, 'B2', [], index).find(result => result.actionId === practice.actions[0].id)!;
+  assert.equal(resolvePathTarget(material, sections).target, pathTargetId(chapter.id, 'practice'));
+});
+
+test('PathPage renders its loading state and chapter titles mark only Romanian fragments', () => {
+  const pending = renderToStaticMarkup(createElement(PathPage, { learning: {} as Learning, navigate: noop }));
   assert.match(pending, /Путь/);
   assert.match(pending, /Загружаем путь курса/);
-  const loaded = renderToString(createElement(PathLevel, {
-    level: 'A1', sections, nextId: 'G.A1.01', navigate,
-    onJump: () => {}, onManualExpand: () => {},
-  }));
-  assert.match(loaded, /aria-current="step"/);
-  assert.match(loaded, /Ещё практика по теме/);
-  assert.match(loaded, /Чтение и письмо/);
-  assert.match(loaded, /Проверка раздела/);
-  assert.match(loaded, /Проверка уровня A1/);
+  const title = renderToStaticMarkup(createElement(ChapterTitle, { title: 'Будущее B2: o să, am să и voi' }));
+  assert.match(title, /^Будущее B2: <span[^>]*lang="ro"[^>]*>o să, am să<\/span> и <span[^>]*lang="ro"[^>]*>voi<\/span>$/);
 });

@@ -121,12 +121,8 @@
   color: var(--rl-ds-ink-2);
 }
 
-.rl-path-chapter[data-status='done'] .rl-path-chapter-number {
+.rl-path-chapter[data-credited] .rl-path-chapter-number {
   color: var(--rl-ds-green);
-}
-
-.rl-path-chapter[data-status='locked'] > button {
-  color: var(--rl-ds-ink-2);
 }
 
 .rl-path-chapter-content {
@@ -167,10 +163,6 @@
   align-items: center;
   gap: 8px;
   min-height: 30px;
-}
-
-.rl-path-row button:disabled {
-  color: var(--rl-ds-ink-2);
 }
 
 .rl-path button:not(:disabled):hover {

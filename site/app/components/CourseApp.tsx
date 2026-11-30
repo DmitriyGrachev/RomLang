@@ -115,7 +115,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'listening':return <ListeningStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'speaking':return <SpeakingStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'portfolio':return <WritingPortfolio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
-   case 'diagnostic':return <StudyDiagnostic learning={learning} navigate={navigate}/>;
+   case 'diagnostic':return <StudyDiagnostic key={loc.id} levelId={loc.id} learning={learning} navigate={navigate}/>;
    case 'legacy-route':return <RouteView learning={learning} navigate={navigate}/>;
    case 'academy':case 'readings':return <AcademyView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate} readingOnly={loc.page==='readings'}/>;
    case 'writing':return <WritingStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;

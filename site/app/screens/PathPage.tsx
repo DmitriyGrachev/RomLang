@@ -1,14 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  ContentLoadError, loadChapter, loadIndex, loadLife, loadRoute, loadSearch,
-} from '../../lib/course/content-client.ts';
-import { pathProgress, pathSections, searchPath, type PathSearchResult } from '../../lib/course/view-data/path.ts';
+import { ContentLoadError, loadSearch } from '../../lib/course/content-client.ts';
+import { loadPath, pathDestination, pathProgress, pathSections, searchPath, type PathAction, type PathSearchResult } from '../../lib/course/view-data/path.ts';
 import type { StudyLevel } from '../../lib/course/deep-types.ts';
 import type { Navigate } from '../components/CourseApp';
 import type { Learning } from '../components/useLearning';
-import { PathLevel } from './path-level.tsx';
+import { ChapterTitle, PathLevel } from './path-level.tsx';
 import { Button } from '../ds/Button.tsx';
 import './path.css';
 
@@ -47,11 +45,6 @@ function LoadError({ error, retry }: { error: unknown; retry: () => void }) {
   </div>;
 }
 
-const loadPath = async () => {
-  const route = await loadRoute();
-  const index = await loadIndex();
-  return { index, route };
-};
 const loadPathSearch = () => loadSearch('textbook');
 
 export default function PathPage({ learning, navigate, levelId }: PathPageProps) {
@@ -66,9 +59,9 @@ export default function PathPage({ learning, navigate, levelId }: PathPageProps)
   </section>;
 }
 
-function LoadedPath({ index, route, learning, navigate, levelId }: PathPageProps & Awaited<ReturnType<typeof loadPath>>) {
+function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPageProps & Awaited<ReturnType<typeof loadPath>>) {
   const history = learning.snapshot.study;
-  const { levels, next } = useMemo(() => pathProgress(index, history), [index, history]);
+  const { levels, next } = useMemo(() => pathProgress(index, route, today, history), [index, route, today, history]);
   const [selected, setSelected] = useState<StudyLevel>();
   const [query, setQuery] = useState('');
   const [searchStarted, setSearchStarted] = useState(false);
@@ -77,18 +70,8 @@ function LoadedPath({ index, route, learning, navigate, levelId }: PathPageProps
     ?? levels.find(item => item.id === next?.level)
     ?? levels.at(-1);
   const activeLevel = level?.id;
-  const loadLevel = useCallback(async () => {
-    const [chapters, situations] = await Promise.all([
-      Promise.all(index.deep.filter(chapter => chapter.level === activeLevel).map(chapter => loadChapter(chapter.id))),
-      Promise.all(index.life.filter(situation => situation.level === activeLevel).map(situation => loadLife(situation.id))),
-    ]);
-    return { links: chapters.map(bundle => bundle.chapter), situations };
-  }, [activeLevel, index]);
-  const content = usePathContent(activeLevel ? loadLevel : undefined);
   const search = usePathContent(searchStarted ? loadPathSearch : undefined);
-  const sections = useMemo(() => level && content.value
-    ? pathSections(level.id, level.chapters, index, route, content.value.links, content.value.situations)
-    : [], [level, index, route, content.value]);
+  const sections = useMemo(() => level ? pathSections(level.id, level.chapters, index, route) : [], [level, index, route]);
   const results = useMemo(() => activeLevel && search.value && query.trim()
     ? searchPath(query, search.value, activeLevel, sections, index)
     : [], [activeLevel, query, search.value, sections, index]);
@@ -98,6 +81,14 @@ function LoadedPath({ index, route, learning, navigate, levelId }: PathPageProps
     setJump(result);
     setQuery('');
   }, []);
+
+  function openAction(action: PathAction) {
+    const target = pathDestination(action, index, learning.snapshot, Date.now());
+    if ('events' in target && target.events) {
+      for (const event of target.events) learning.send(event.type, event.payload);
+    }
+    navigate(target.page, target.id);
+  }
 
   if (!level) return <p>Главы пока недоступны.</p>;
   return <>
@@ -112,7 +103,7 @@ function LoadedPath({ index, route, learning, navigate, levelId }: PathPageProps
             : results.length ? <ul aria-label="Результаты поиска">
               {results.map(result => <li key={result.target}>
                 <button type="button" onClick={() => selectResult(result)}>
-                  <strong>{result.title}</strong>
+                  <strong>{result.chapterTitle ? <ChapterTitle title={result.title} /> : result.title}</strong>
                   <small>{result.level}{result.context && ' · ' + result.context}</small>
                 </button>
               </li>)}
@@ -128,10 +119,8 @@ function LoadedPath({ index, route, learning, navigate, levelId }: PathPageProps
           <small><span className="rl-ds-number">{item.completed} / {item.chapters.length}</span> глав зачтено</small>
         </button>)}
       </nav>
-      {content.value ? <PathLevel key={level.id} level={level.id} sections={sections} nextId={next?.id}
-        navigate={navigate} jump={jump} onJump={selectResult} onManualExpand={() => setJump(undefined)} />
-        : content.error ? <LoadError error={content.error} retry={content.retry} />
-          : <p role="status">Загружаем разделы {level.id}…</p>}
+      <PathLevel key={level.id} level={level.id} sections={sections} nextId={next?.id}
+        onAction={openAction} jump={jump} onJump={selectResult} onManualExpand={() => setJump(undefined)} />
     </div>
   </>;
 }
