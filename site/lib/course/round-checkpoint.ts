@@ -1,0 +1,23 @@
+const maxAge = 7 * 86_400_000;
+const maxSkew = 60_000;
+
+// Event IDs whose receipts are needed to resume a saved round.
+// An expired, future-dated or malformed checkpoint needs none, so the round starts fresh
+// even when receipts cannot be fetched (offline).
+export function checkpointReceiptIds(
+  raw: string | null, field: 'eventIds' | 'events', maxBytes: number, maxIds: number, now: number,
+): string[] {
+  if (!raw || raw.length > maxBytes) return [];
+  let saved: Record<string, unknown> | null;
+  try {
+    saved = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  // Word-card checkpoints store `startedAt`; ending checkpoints store `started`.
+  const started = field === 'eventIds' ? saved?.startedAt : saved?.started;
+  if (typeof started !== 'number' || !Number.isFinite(started) || started > now + maxSkew || now - started > maxAge) return [];
+  const ids = saved?.[field];
+  if (!Array.isArray(ids) || ids.length === 0 || ids.length > maxIds || !ids.every(id => typeof id === 'string')) return [];
+  return ids;
+}

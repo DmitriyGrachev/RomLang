@@ -1,5 +1,6 @@
 'use client';
 import {useEffect, useState} from 'react';
+import {checkpointReceiptIds} from '../../lib/course/round-checkpoint';
 import type {LearningEvent} from '../../lib/course/types';
 import type {Learning} from './useLearning';
 
@@ -14,17 +15,14 @@ export function useRoundReceipts(
     let active = true;
     async function read(): Promise<CheckpointHistory> {
       let raw: string | null = null;
-      let ids: unknown;
       try {
         raw = key ? sessionStorage.getItem(key) : null;
-        if (raw && raw.length <= maxBytes) ids = JSON.parse(raw)?.[field];
       } catch {
         return {raw, events: []};
       }
-      if (Array.isArray(ids) && ids.length > 0 && ids.length <= maxIds && ids.every(id => typeof id === 'string')) {
-        return {raw, events: await receipts(ids)};
-      }
-      return {raw, events: []};
+      // Expiry is checked before any receipt request, so an old round never blocks a new one offline.
+      const ids = checkpointReceiptIds(raw, field, maxBytes, maxIds, Date.now());
+      return {raw, events: ids.length ? await receipts(ids) : []};
     }
     void read().then(value => {if (active) setResult(value)}, () => {
       if (active) setResult(new Error('Не удалось загрузить ответы сохранённого подхода.'));
