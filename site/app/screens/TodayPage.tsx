@@ -50,9 +50,7 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
           {done ? (
             <Panel className="rl-today-next">
               <h2>План на сегодня выполнен</h2>
-              <Button ref={reviewButton} aria-keyshortcuts="R" onClick={() => navigate('review')}>
-                Повторить заранее <kbd aria-hidden="true">R</kbd>
-              </Button>
+              <Button onClick={() => navigate('training')}>Открыть тренировку</Button>
             </Panel>
           ) : next ? (
             <Panel className="rl-today-next">
@@ -81,7 +79,7 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
             </div>
             <ol className="rl-today-plan" role="list" aria-labelledby="rl-today-plan">
               {plan.map((item, index) => (
-                <li key={item.destination.page}>
+                <li key={`${item.destination.page}:${item.destination.id ?? ''}`}>
                   <span className="rl-today-check rl-ds-number" data-done={item.done} aria-hidden="true">
                     {item.done ? <Check size={15} /> : index + 1}
                   </span>
@@ -129,7 +127,7 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
           </section>
           <section>
             <h2>До B2</h2>
-            <p><strong className="rl-ds-number">{data.completed} из {data.chapterTotal}</strong> глав</p>
+            <p>Закреплено: <strong className="rl-ds-number">{data.completed} из {data.chapterTotal}</strong> глав</p>
             {!firstLesson && <Button onClick={() => navigate('course')}>Весь путь <ArrowRight size={15} aria-hidden="true" /></Button>}
           </section>
         </aside>
@@ -138,7 +136,7 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
   );
 }
 
-export function scheduleTodayReview(nextDue: number, update: () => void) {
+function scheduleTodayReview(nextDue: number, update: () => void) {
   if (!Number.isFinite(nextDue)) return;
   const delay = Math.min(2_147_483_647, Math.max(0, nextDue - Date.now()));
   const timer = setTimeout(update, delay);
@@ -163,7 +161,7 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
   useEffect(() => {
     if (!ready) return;
     return subscribeTodayContent(
-      { history, preferences: { dailyTarget }, accountScope, memory: sessionMemory.read(), storage: readingStorage() },
+      { history, preferences: { dailyTarget }, accountScope, sessionMemory, storage: readingStorage() },
       data => setResult({ history, scope: accountScope, dailyTarget, retry, data }),
     );
   }, [history, dailyTarget, accountScope, retry, ready, sessionMemory]);

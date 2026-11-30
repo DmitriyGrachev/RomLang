@@ -1,8 +1,9 @@
 import { russianCount } from '../curriculum.ts';
 import { DAILY_STUDY_TIME_ZONE, dailyStudyActivity, shiftCalendarDay } from '../daily-study.ts';
+import { nextStudyReview } from '../deep-progress.ts';
 import type { StudyEvidence } from '../deep-types.ts';
 import type { LearningEnvelope } from '../learning-state.ts';
-import { chapterCheckTarget } from '../next-action.ts';
+import { chapterCheckTarget, completedChapterCount } from '../next-action.ts';
 import { dueReviewSummary } from '../round.ts';
 import { chapterLearningState } from '../study-navigation.ts';
 import type { Snapshot } from '../types.ts';
@@ -110,20 +111,38 @@ export function todayViewData({
     if (events) events.push(event);
     else history.set(event.chapterId, [event]);
   }
-  const retained = new Set(projection.chapters.filter(chapter =>
-    history.has(chapter.id) && chapterLearningState(chapter, history.get(chapter.id)!).retained,
-  ).map(chapter => chapter.id));
+  const retained = new Set(projection.chapters.filter(chapter => {
+    const events = history.get(chapter.id);
+    return events && completedChapterCount([chapter], events, now) > 0;
+  }).map(chapter => chapter.id));
   const allRetained = projection.chapters.length > 0 && retained.size === projection.chapters.length;
 
   const review = todayReviewSummary(index, snapshot, now);
-  const reviewDone = review.count === 0;
-  const plan: PlanItem[] = [{
-    title: 'Повторение',
-    detail: reviewDone ? 'На сегодня всё повторено' : russianCount(review.count, ['задание', 'задания', 'заданий']),
-    minutes: Math.ceil(review.count / 2),
-    done: reviewDone,
-    destination: { page: 'review' },
-  }];
+  let nextReviewDue = review.nextDue;
+  const dueChecks = projection.chapters.flatMap(chapter => {
+    if (!history.has(chapter.id)) return [];
+    const due = Date.parse(nextStudyReview(chapter.id, snapshot.study, chapter) ?? '');
+    if (due <= now.getTime()) return [{ chapter, due }];
+    if (due < nextReviewDue) nextReviewDue = due;
+    return [];
+  }).sort((a, b) => a.due - b.due);
+  const reviewDone = review.count === 0 && dueChecks.length === 0;
+  const plan: PlanItem[] = [];
+  if (review.count || reviewDone) {
+    plan.push({
+      title: 'Повторение',
+      detail: reviewDone ? 'На сегодня всё повторено' : russianCount(review.count, ['задание', 'задания', 'заданий']),
+      minutes: Math.ceil(review.count / 2),
+      done: reviewDone,
+      destination: { page: 'review' },
+    });
+  }
+  const duePlan: PlanItem[] = dueChecks.map(({ chapter }) => {
+    const destination = chapterCheckTarget(chapter.id, snapshot.study, now, chapter);
+    const title = index.deep.find(item => item.id === chapter.id)?.title ?? chapter.id;
+    return { title: `Проверка главы «${title}»`, minutes: 2, done: false, destination };
+  });
+  plan.push(...duePlan);
 
   let firstLesson = false;
   let next;
@@ -142,16 +161,19 @@ export function todayViewData({
     const resume = savedSession || bookmarked || progress.theoryOpened || progress.practiceAnswered > 0;
     const checking = page === 'deep-practice';
     const destination = checking
-      ? (id.endsWith('~retention') ? { page, id } as const : chapterCheckTarget(chapter.id, relevant, now, chapter))
-      : { page: savedSession ? 'session' : 'learn', id } as const;
+      ? (id.endsWith('~retention') ? { page, id } as const : chapterCheckTarget(chapter.id, snapshot.study, now, chapter))
+      : page === 'session' ? { page, id } as const : { page: 'learn', id: chapter.id } as const;
+    const inDuePlan = duePlan.some(item => item.destination.page === destination.page && item.destination.id === destination.id);
     const action = destination.page === 'deep-practice'
       ? (destination.id.endsWith('~retention') ? 'Повторить тему' : 'Проверить себя')
       : (resume ? 'Продолжить урок' : 'Начать урок');
     const minutes = checking ? 2 : 2 + Math.ceil(chapter.exercises.filter(item => item.mode === 'practice').length / 2);
-    plan.push({
-      title: `${checking ? 'Проверка главы' : 'Урок'} «${title}»`,
-      minutes, done: false, destination,
-    });
+    if (!inDuePlan) {
+      plan.push({
+        title: `${checking ? 'Проверка главы' : 'Урок'} «${title}»`,
+        minutes, done: false, destination,
+      });
+    }
     const extra = extraStep(content, chapter, section, relevant, retained, snapshot);
     if (extra) plan.push(extra);
 
@@ -170,7 +192,7 @@ export function todayViewData({
     completed: retained.size, chapterTotal: projection.chapters.length,
     next, plan, firstLesson, done: allRetained && !savedSession && reviewDone,
     minutes: minutesDone + minutesRemaining,
-    minutesDone, minutesRemaining, nextReviewDue: review.nextDue,
+    minutesDone, minutesRemaining, nextReviewDue,
   };
 }
 

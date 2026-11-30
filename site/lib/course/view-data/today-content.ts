@@ -7,11 +7,16 @@ import type { Snapshot } from '../types.ts';
 
 type Client = Pick<typeof contentClient, 'loadIndex' | 'loadToday' | 'loadChapter' | 'onContentUpdated' | 'currentContentHash'>;
 type Chapter = Awaited<ReturnType<Client['loadChapter']>>['chapter'];
+type SessionMemory = {
+  read(): StudySessionState | null;
+  // ActiveStudySession.remember assigns directly to its nullable slot.
+  remember(value: StudySessionState | null): void;
+};
 type Request = {
   history: Snapshot['study'];
   preferences: Pick<Snapshot['preferences'], 'dailyTarget'>;
   accountScope: string | null;
-  memory: StudySessionState | null;
+  sessionMemory: SessionMemory | null;
   storage: Pick<Storage, 'getItem' | 'setItem'> | null;
 };
 
@@ -29,7 +34,7 @@ function matchesSessionContent(session: StudySessionState, chapters: readonly Ch
 }
 
 export async function loadTodayContent(
-  { history, preferences, accountScope, memory, storage }: Request,
+  { history, preferences, accountScope, sessionMemory, storage }: Request,
   client: Client = contentClient,
   isCurrent = () => true,
 ) {
@@ -38,7 +43,7 @@ export async function loadTodayContent(
   const sameRevision = () => isCurrent() && client.currentContentHash() === index.contentHash;
   if (!sameRevision()) return;
 
-  let session = resumableStudySession(memory, accountScope);
+  let session = resumableStudySession(sessionMemory?.read() ?? null, accountScope);
   const chapterBundles = new Map<string, Awaited<ReturnType<Client['loadChapter']>>>();
   const known = new Set(projection.chapters.map(chapter => chapter.id));
   async function loadSessionChapters(ids: readonly string[]) {
@@ -53,8 +58,12 @@ export async function loadTodayContent(
     const ids = [...new Set(session.items.map(item => item.chapterId))];
     const chapters = ids.every(id => known.has(id)) ? await loadSessionChapters(ids) : [];
     if (!sameRevision()) return;
-    if (!matchesSessionContent(session, chapters)) session = null;
-  } else if (storage) {
+    if (!matchesSessionContent(session, chapters)) {
+      if (sessionMemory?.read() === session) sessionMemory.remember(null);
+      session = null;
+    }
+  }
+  if (!session && storage) {
     const candidate = readStoredStudySessionCandidate(storage, accountScope);
     if (candidate && candidate.chapterIds.every(id => known.has(id))) {
       const chapters = await loadSessionChapters(candidate.chapterIds);

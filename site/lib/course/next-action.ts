@@ -1,7 +1,7 @@
 import {replayIntent} from './activity.ts';
 import {dailyStudyTarget, studyContinuation} from './daily-study.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
-import {objectiveReviewSchedules, studyReviewMode} from './deep-progress.ts';
+import {objectiveProgress, objectiveReviewSchedules, studyReviewMode} from './deep-progress.ts';
 import type {StudyEvidence} from './deep-types.ts';
 import type {ReadingPlace} from './reading-place.ts';
 import {chapterLearningState, chapterNextAction, resumableStudySession, type StudyProgressChapter} from './study-navigation.ts';
@@ -47,6 +47,26 @@ export function chapterCheckTarget(
 ): {page: 'deep-practice'; id: string} {
   const mode = studyReviewMode(chapterId, history, Number(now), chapter);
   return {page: 'deep-practice', id: chapterId + (mode === 'retention' ? '~retention' : '~control')};
+}
+
+export function completedChapterCount(
+  chapters: readonly Parameters<typeof objectiveProgress>[0][],
+  history: readonly StudyEvidence[],
+  now: Date | number,
+): number {
+  const cutoff = Number(now);
+  const byChapter = new Map<string, StudyEvidence[]>();
+  for (const event of history) {
+    if (event.chapterVersion !== DEEP_VERSION || event.action !== 'attempt' || !(Date.parse(event.at) <= cutoff)) continue;
+    const events = byChapter.get(event.chapterId);
+    if (events) events.push(event);
+    else byChapter.set(event.chapterId, [event]);
+  }
+  return chapters.filter(chapter => {
+    const events = byChapter.get(chapter.id);
+    if (!events || !chapter.objectives.length) return false;
+    return objectiveProgress(chapter, events).every(objective => objective.retained);
+  }).length;
 }
 
 export function replayEntry(_kind: 'lesson' | 'checkpoint', id: string) {

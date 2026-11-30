@@ -5,19 +5,22 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setImmediate } from 'node:timers/promises';
 import { after, test } from 'node:test';
-import { createElement } from 'react';
+import { act, createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import type { Learning } from '../app/components/useLearning';
 import { ActiveStudySession } from '../lib/course/active-study-session.ts';
 import { academyUnits } from '../lib/course/academy.ts';
+import { reviewableExercises } from '../lib/course/clinic.ts';
 import { createContentClient, type ContentIndex, type TodayProjection } from '../lib/course/content-client.ts';
+import { dueStudyChapters } from '../lib/course/daily-study.ts';
 import { exerciseMap, practiceExerciseMap } from '../lib/course/data.ts';
-import { deepChapterMap } from '../lib/course/deep.ts';
+import { deepChapterMap, deepChapters } from '../lib/course/deep.ts';
 import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
-import { courseContinuation } from '../lib/course/next-action.ts';
+import { completedChapterCount, courseContinuation } from '../lib/course/next-action.ts';
+import { chapterLearningState, resumeSessionDestination } from '../lib/course/study-navigation.ts';
 import { emptySnapshot } from '../lib/course/records.ts';
-import { dueReviewSummary } from '../lib/course/round.ts';
+import { dueReviewSummary, reviewSources } from '../lib/course/round.ts';
 import {
   advanceStudySession, parseStudySessionRoute, readStoredStudySession, recordStudySessionAttempt,
   startStudySession, studySessionStep, studySessionStorageKey,
@@ -27,9 +30,12 @@ import { loadTodayContent, subscribeTodayContent, type TodayLoadResult } from '.
 import { todayReviewSummary, todayViewData } from '../lib/course/view-data/today.ts';
 import { unitEvidence } from '../lib/course/writing.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
+import { todayRoot } from './fixtures/today-dom.ts';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url);
-const { default: TodayPage, scheduleTodayReview, TodayPageContent } = await import('../app/screens/TodayPage.tsx');
+register('./fixtures/today-jsx-loader.mjs', import.meta.url);
+const { default: TodayPage, TodayPageContent } = await import('../app/screens/TodayPage.tsx');
+const { default: PracticeHub } = await import('../app/components/PracticeHub.tsx');
 
 const directory = mkdtempSync(join(tmpdir(), 'romlang-today-'));
 after(() => rmSync(directory, { recursive: true, force: true }));
@@ -63,14 +69,18 @@ function studyAttempt(
 }
 
 function request(history: StudyEvidence[] = []) {
-  return { history, preferences: emptySnapshot().preferences, accountScope: null, memory: null, storage: null };
+  return { history, preferences: emptySnapshot().preferences, accountScope: null, sessionMemory: null, storage: null };
+}
+
+function bundleResponse(path: string) {
+  return Promise.resolve(new Response(readFileSync(join(directory, decodeURIComponent(path.slice('/content/'.length))), 'utf8')));
 }
 
 function fixture() {
   const requests: string[] = [];
   const client = createContentClient(path => {
     requests.push(path);
-    return Promise.resolve(new Response(readFileSync(join(directory, decodeURIComponent(path.slice('/content/'.length))), 'utf8')));
+    return bundleResponse(path);
   });
   return { client, chapterLoads: () => requests.filter(path => /\/deep\/.*\.json$/.test(path)) };
 }
@@ -92,12 +102,25 @@ function render(data: ReturnType<typeof view>) {
 test('the first lesson has one start action and the loading shell renders with session memory', () => {
   const data = view();
   assert.equal(data.firstLesson, true);
-  assert.deepEqual(data.next?.destination, { page: 'learn', id: first.id + '~study' });
+  assert.deepEqual(data.next?.destination, { page: 'learn', id: first.id });
   assert.match(render(data), /Начните с первого урока/);
   assert.equal((render(data).match(/<button/g) ?? []).length, 1);
   const learning = { snapshot: emptySnapshot(), accountScope: null, status: 'saved' } as Learning;
   const shell = renderToString(createElement(TodayPage, { learning, navigate() {}, sessionMemory: new ActiveStudySession() }));
   assert.match(shell, /Загружаем план на сегодня/);
+});
+
+test('reading or an initial practice answer opens a new practice session at the daily target', () => {
+  const read: StudyEvidence = { ...visit(studyChapter), action: 'read' };
+  const practice = studyAttempt(studyChapter, studyChapter.exercises.find(item => item.mode === 'practice')!);
+  for (const event of [read, practice]) {
+    const snapshot = emptySnapshot();
+    snapshot.preferences.dailyTarget = 15;
+    snapshot.study = [event];
+    const data = view(snapshot);
+    assert.deepEqual(data.next?.destination, { page: 'session', id: 'G.A1.03~15' }, event.action);
+    assert.equal(data.plan.find(item => item.destination.page === 'session')?.destination, data.next?.destination);
+  }
 });
 
 test('the projection supplies the section, chapter title and Romanian example', () => {
@@ -189,19 +212,24 @@ test('guest memory and current-account memory take precedence, and invalid stora
     setItem() {},
   };
   const { client, chapterLoads } = fixture();
-  const content = (await loadTodayContent({ ...request(), memory: guest, storage }, client))!;
+  const sessionMemory = new ActiveStudySession();
+  sessionMemory.remember(guest);
+  const content = (await loadTodayContent({ ...request(), sessionMemory, storage }, client))!;
   const destination = todayViewData({ content, snapshot: emptySnapshot(), now }).next?.destination;
   assert.deepEqual(destination, { page: 'session', id: route.id });
   assert.deepEqual(parseStudySessionRoute(destination?.id, []), guest.route);
   assert.equal(studySessionStep(guest)?.position, 1);
   assert.equal(guest.draft, 'Un răspuns');
-  assert.equal((await loadTodayContent({ ...request(), memory: { ...guest, accountScope }, accountScope, storage }, client))?.continuation?.id, route.id);
+  sessionMemory.remember({ ...guest, accountScope });
+  assert.equal((await loadTodayContent({ ...request(), sessionMemory, accountScope, storage }, client))?.continuation?.id, route.id);
   assert.equal(storageReads, 0);
   assert.equal(chapterLoads().length, 1);
-  const invalid = await loadTodayContent({ ...request(), memory: guest, accountScope, storage }, client);
+  sessionMemory.remember(guest);
+  const invalid = await loadTodayContent({ ...request(), sessionMemory, accountScope, storage }, client);
   assert.equal(invalid?.savedSession, false);
   assert.equal(invalid?.continuation?.id, first.id + '~study');
   assert.equal(storageReads, 1);
+  assert.equal(sessionMemory.read(), guest);
 });
 
 test('completed practice opens control', () => {
@@ -240,22 +268,81 @@ test('exhausted control selects a due retention task using projected exercise me
   assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>Повторить тему/);
 });
 
+test('due chapter checks follow the existing scheduler order after the course continuation moves on', () => {
+  const chapters = projection.chapters.slice(0, 2);
+  const checks = chapters.map((chapter, i) => chapter.exercises
+    .filter(item => item.mode === 'control')
+    .map(item => studyAttempt(chapter, item, new Date(+now - (3 + i) * 86_400_000).toISOString())));
+  for (const count of [1, 2]) {
+    const study = checks.slice(0, count).flat();
+    const due = dueStudyChapters(deepChapters, study, now);
+    const expected = chapters.slice(0, count).reverse().map(chapter => chapter.id + '~retention');
+    assert.deepEqual(due.map(({ chapter, mode }) => chapter.id + '~' + mode), expected);
+    const data = view({ ...emptySnapshot(), study });
+    assert.deepEqual(data.next?.destination, { page: 'learn', id: projection.chapters[count].id });
+    assert.deepEqual(data.plan.filter(item => item.destination.page === 'deep-practice').map(item => item.destination.id), expected);
+    const html = render(data);
+    assert.equal((html.match(/>Открыть<\/button>/g) ?? []).length, count);
+    assert.doesNotMatch(html, /На сегодня всё повторено/);
+  }
+});
+
+test('the B2 count and label require delayed confirmation of all objectives', () => {
+  const controls = first.exercises.filter(item => item.mode === 'control').map(item =>
+    studyAttempt(first, item, '2026-11-27T22:00:00Z'));
+  const delayed = first.objectives.map(objective => studyAttempt(first,
+    first.exercises.find(item => item.objectiveId === objective.id && item.mode === 'retention')!,
+    '2026-11-30T20:00:00Z'));
+  assert.equal(chapterLearningState(first, controls).independent, true);
+  for (const [study, expected] of [
+    [[], 0], [controls, 0], [[...controls, ...delayed.slice(1)], 0], [[...controls, ...delayed], 1],
+  ] as const) {
+    const data = view({ ...emptySnapshot(), study: [...study] });
+    assert.equal(completedChapterCount(projection.chapters, study, now), expected);
+    assert.equal(data.completed, expected);
+    assert.match(render(data).replaceAll('<!-- -->', ''), new RegExp(`Закреплено: <strong[^>]*>${expected} из 120</strong> глав`));
+  }
+});
+
 function retainedStudy(): StudyEvidence[] {
   return projection.chapters.flatMap(chapter => chapter.objectives.flatMap(objective =>
     (['control', 'control', 'retention'] as const).map((mode, i) => ({
-      ...visit(chapter, `2026-11-${20 + i}T10:00:00Z`), id: objective.id + '.' + i, action: 'attempt',
+      ...visit(chapter, `2026-11-${24 + i}T10:00:00Z`), id: objective.id + '.' + i, action: 'attempt',
       status: 'correct', novel: true, mode, exerciseId: objective.id + '.e' + i,
       familyId: objective.id + '.f' + i, objectiveId: objective.id,
     })),
   ));
 }
 
-test('all retained chapters and an empty review queue offer early review', () => {
-  const data = view({ ...emptySnapshot(), study: retainedStudy() });
+test('a completed plan with an empty Review screen opens the practice hub', async () => {
+  const snapshot = { ...emptySnapshot(), study: retainedStudy() };
+  const sources = reviewSources(snapshot, reviewableExercises(snapshot, [...exerciseMap.values()],
+    new Set(practiceExerciseMap.keys())), now);
+  assert.deepEqual(sources, { due: [], errors: [], fresh: [] });
+  const data = view(snapshot);
   assert.equal(data.completed, 120);
   assert.equal(data.done, true);
-  assert.match(render(data), /План на сегодня выполнен/);
-  assert.match(render(data), /Повторить заранее/);
+  const { container, root, close } = todayRoot();
+  const destinations: string[] = [];
+  const learning = { snapshot, accountScope: null, status: 'saved' } as Learning;
+  const sessionMemory = new ActiveStudySession();
+  const navigate = (page: string) => { destinations.push(page); };
+  try {
+    await act(() => root.render(createElement(TodayPageContent, { data, navigate })));
+    assert.match(container.textContent, /План на сегодня выполнен/);
+    const training = container.findButton('Открыть тренировку');
+    assert(training);
+    training.click();
+    assert.deepEqual(destinations, ['training']);
+    await act(() => root.render(createElement(PracticeHub, { learning, sessionMemory, navigate })));
+    assert.match(container.textContent, /Практика/);
+    const reviewTopic = container.findButton('Повторить тему');
+    assert(reviewTopic);
+    reviewTopic.click();
+    assert.deepEqual(destinations, ['training', 'deep-practice']);
+  } finally {
+    await close();
+  }
 });
 
 test('Today Review matches the shell for the whole catalog, including unattempted practice bank items', () => {
@@ -280,34 +367,27 @@ test('Today Review matches the shell for the whole catalog, including unattempte
   assert.match(render(data), /aria-label="Начать повторение"[^>]*>Начать повторение/);
 });
 
-test('the review plan updates at the badge deadline and cancels replaced or unmounted timers', t => {
+test('mounted Today makes a review startable at the deadline without a focus or snapshot change', async t => {
   t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now });
+  t.mock.method(globalThis, 'fetch', (url: string) => bundleResponse(url));
   const exerciseId = Object.values(index.lessonExercises).flat()[0];
   const snapshot = emptySnapshot();
-  const due = (delay: number) => { snapshot.reviews[exerciseId] = { due: new Date(+now + delay).toISOString(), streak: 1 }; };
-  due(1000);
-  let data = view(snapshot, new Date());
-  let updates = 0;
-  const update = () => { updates++; data = view(snapshot, new Date()); };
-  assert.equal(data.plan[0].detail, 'На сегодня всё повторено');
-  assert.equal(data.nextReviewDue, +now + 1000);
-  const cancelOld = scheduleTodayReview(data.nextReviewDue, update)!;
-  due(2000);
-  cancelOld();
-  const cancel = scheduleTodayReview(view(snapshot, new Date()).nextReviewDue, update)!;
-  t.mock.timers.tick(1999);
-  assert.equal(updates, 0);
-  t.mock.timers.tick(1);
-  assert.equal(updates, 1);
-  assert.equal(data.plan[0].detail, '1 задание');
-  assert.equal(data.nextReviewDue, Infinity);
-  cancel();
-
-  due(3000);
-  const unmount = scheduleTodayReview(view(snapshot, new Date()).nextReviewDue, update)!;
-  unmount();
-  t.mock.timers.tick(1000);
-  assert.equal(updates, 1);
+  snapshot.study = [visit(studyChapter)];
+  snapshot.reviews[exerciseId] = { due: new Date(+now + 1000).toISOString(), streak: 1 };
+  const learning = { snapshot, accountScope: null, status: 'saved' } as Learning;
+  const { container, root, close } = todayRoot();
+  try {
+    await act(() => root.render(createElement(TodayPage, { learning, navigate() {}, sessionMemory: new ActiveStudySession() })));
+    assert.match(container.textContent, /На сегодня всё повторено/);
+    assert.equal(container.findButton('Начать повторение'), undefined);
+    await act(() => t.mock.timers.tick(999));
+    assert.equal(container.findButton('Начать повторение'), undefined);
+    await act(() => t.mock.timers.tick(1));
+    assert.match(container.textContent, /1 задание/);
+    assert(container.findButton('Начать повторение'));
+  } finally {
+    await close();
+  }
 });
 
 test('finishing the last review keeps the earned minute in the goal without a zero denominator', () => {
@@ -461,7 +541,7 @@ test('a content update discards an in-flight chapter fallback and publishes one 
   }
 });
 
-test('a revision preserves compatible guest and signed-in rounds but rejects a changed exercise draft', async () => {
+test('a revision clears a stale round from guest and signed-in shared memory and rejects its stored copy', async () => {
   const chapter = deepChapterMap.get(studyChapter.id)!;
   const route = { source: chapter.id, id: chapter.id + '~5', size: 5 } as const;
   for (const scope of [null, accountScope]) {
@@ -479,7 +559,13 @@ test('a revision preserves compatible guest and signed-in rounds but rejects a c
         exercise.id === currentId ? { ...exercise, prompt: exercise.prompt + ' (nou)' } : exercise) : chapter.exercises;
       return Response.json({ chapter: { ...chapter, exercises } });
     });
-    const input = { ...request(), accountScope: scope, memory: round };
+    const sessionMemory = new ActiveStudySession();
+    sessionMemory.remember(round);
+    const storage = {
+      getItem: (key: string) => key === studySessionStorageKey(scope) ? JSON.stringify(round) : null,
+      setItem() {},
+    };
+    const input = { ...request(), accountScope: scope, sessionMemory, storage };
     let published = Promise.withResolvers<TodayLoadResult>();
     const unsubscribe = subscribeTodayContent(input, result => { if (result) published.resolve(result); }, client);
     try {
@@ -495,9 +581,13 @@ test('a revision preserves compatible guest and signed-in rounds but rejects a c
         const { content } = result;
         assert.equal(content.index.contentHash, next);
         assert.equal(content.savedSession, next !== 'changed');
+        assert.equal(sessionMemory.read(), next === 'changed' ? null : round, scope ?? 'guest');
+        if (next === 'changed') {
+          assert.equal(resumeSessionDestination(chapter.id + '~15', sessionMemory.read(), scope), chapter.id + '~15');
+        }
         const data = todayViewData({ content, snapshot: emptySnapshot(), now });
         assert.deepEqual(data.next?.destination, next === 'changed'
-          ? { page: 'learn', id: first.id + '~study' }
+          ? { page: 'learn', id: first.id }
           : { page: 'session', id: route.id });
       }
     } finally {
