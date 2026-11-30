@@ -1,4 +1,4 @@
-import type {StudySessionState} from './study-session.ts';
+import type {StudySessionState} from './study-session-core.ts';
 
 /** Lives with one mounted course account. A guest can consult a rule without losing the draft. */
 export class ActiveStudySession {

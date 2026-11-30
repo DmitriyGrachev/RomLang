@@ -1,7 +1,8 @@
 import type {DeepChapter,StudyEvidence} from './deep-types.ts';
 import type {Snapshot} from './types.ts';
-import {DEEP_VERSION,nextStudyReview,objectiveProgress,studyReviewMode} from './deep-engine.ts';
-import {chapterPracticeProgress} from './practice-progress.ts';
+import {DEEP_VERSION} from './deep-grading.ts';
+import {nextStudyReview,objectiveProgress,studyReviewMode} from './deep-progress.ts';
+import {chapterLearningState,type StudyProgressChapter} from './study-navigation.ts';
 import type {LearningEnvelope} from './learning-state.ts';
 import {bucharestDay, dailyEventKey, dailyRetentionStart, shiftCalendarDay, studyActivityKey, wordActivityKey, type ActivityKey} from './daily-event.ts';
 
@@ -12,7 +13,7 @@ export type DailyTarget=typeof DAILY_TARGETS[number];
 export type ActivityDay={date:string;total:number;deep:number;legacy:number;words:number;endings:number};
 export type DailyActivity={today:ActivityDay;week:ActivityDay[];streak:number;activeDaysThisWeek:number};
 type ActivitySnapshot=Partial<Pick<Snapshot,'events'|'study'|'attempts'|'wordAttempts'>>;
-export type StudyContinuation={chapter:DeepChapter;theoryOpened:boolean;entry:'theory'|'practice';practiceAnswered:number;practiceTotal:number;practiceComplete:boolean;independentObjectives:number;objectiveTotal:number};
+export type StudyContinuation<Chapter = DeepChapter>={chapter:Chapter;theoryOpened:boolean;entry:'theory'|'practice';practiceAnswered:number;practiceTotal:number;practiceComplete:boolean;independentObjectives:number;objectiveTotal:number};
 export type StudyMilestones={openedChapters:number;practiceCompletedChapters:number;independentObjectives:number;retainedObjectives:number;chapterTotal:number;objectiveTotal:number};
 export type DueStudyChapter={chapter:DeepChapter;due:string;mode:'practice'|'control'|'retention'};
 
@@ -84,20 +85,12 @@ export function dailyStudyActivity(snapshot:ActivitySnapshot,now=new Date(),proj
  return {today:todayActivity,week,streak,activeDaysThisWeek:week.filter(item=>item.total>0).length};
 }
 
-function chapterState(chapter:DeepChapter,history:StudyEvidence[]):StudyContinuation{
- const relevant=history.filter(event=>event.chapterId===chapter.id&&event.chapterVersion===DEEP_VERSION);
- const practice=chapterPracticeProgress(chapter,relevant,DEEP_VERSION);
- const theoryOpened=relevant.some(event=>event.action==='view'||event.action==='read');
- const objectives=objectiveProgress(chapter,history);
- return {
-  chapter,theoryOpened,entry:theoryOpened?'practice':'theory',
-  ...practice,
-  independentObjectives:objectives.filter(objective=>objective.independent).length,
-  objectiveTotal:objectives.length,
- };
+function chapterState<Chapter extends StudyProgressChapter>(chapter:Chapter,history:readonly StudyEvidence[]):StudyContinuation<Chapter>{
+ const {theoryOpened,practiceAnswered,practiceTotal,practiceComplete,independentObjectives,objectiveTotal}=chapterLearningState(chapter,history);
+ return {chapter,theoryOpened,entry:theoryOpened?'practice':'theory',practiceAnswered,practiceTotal,practiceComplete,independentObjectives,objectiveTotal};
 }
 
-export function studyContinuation(chapters:readonly DeepChapter[],history:readonly StudyEvidence[]):StudyContinuation|undefined{
+export function studyContinuation<Chapter extends StudyProgressChapter>(chapters:readonly Chapter[],history:readonly StudyEvidence[]):StudyContinuation<Chapter>|undefined{
  if(!chapters.length)return;
  const indices=new Map(chapters.map((chapter,index)=>[chapter.id,index]));
  const ordered=[...history].filter(e=>e.chapterVersion===DEEP_VERSION&&indices.has(e.chapterId))
@@ -112,9 +105,8 @@ export function studyContinuation(chapters:readonly DeepChapter[],history:readon
  // has never chosen a study location or submitted a practice answer.
  const legacy=ordered.filter(e=>e.action==='view'&&!e.viewIntent);
  const anchor=active?indices.get(active.chapterId)!:legacy.reduce((max,e)=>Math.max(max,indices.get(e.chapterId)!),0);
- const evidence=[...history];
  for(let index=anchor;index<chapters.length;index++){
-  const state=chapterState(chapters[index],evidence);
+  const state=chapterState(chapters[index],history);
   const independent=state.objectiveTotal>0&&state.independentObjectives===state.objectiveTotal;
   // Completing assisted practice leaves a real next step: an independent check.
   if(!independent||index===chapters.length-1)return state;
