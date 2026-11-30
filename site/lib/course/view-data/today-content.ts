@@ -6,6 +6,7 @@ import { readStoredStudySessionCandidate, restoreStudySession, type StudySession
 import type { Snapshot } from '../types.ts';
 
 type Client = Pick<typeof contentClient, 'loadIndex' | 'loadToday' | 'loadChapter' | 'onContentUpdated' | 'currentContentHash'>;
+type Chapter = Awaited<ReturnType<Client['loadChapter']>>['chapter'];
 type Request = {
   history: Snapshot['study'];
   preferences: Pick<Snapshot['preferences'], 'dailyTarget'>;
@@ -13,6 +14,19 @@ type Request = {
   memory: StudySessionState | null;
   storage: Pick<Storage, 'getItem' | 'setItem'> | null;
 };
+
+function matchesSessionContent(session: StudySessionState, chapters: readonly Chapter[]) {
+  const byId = new Map(chapters.map(chapter => [chapter.id, chapter]));
+  const exercises = session.items.map(({ chapterId, exerciseId }) =>
+    byId.get(chapterId)?.exercises.find(exercise => exercise.id === exerciseId));
+  if (exercises.some(exercise => !exercise)) return false;
+
+  // Match the persisted study session contentKey for guest and pending in-memory rounds.
+  const text = JSON.stringify(session.items.map(({ chapterId }, i) => [chapterId, exercises[i]]));
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+  return session.contentKey === (hash >>> 0).toString(16);
+}
 
 export async function loadTodayContent(
   { history, preferences, accountScope, memory, storage }: Request,
@@ -26,16 +40,24 @@ export async function loadTodayContent(
 
   let session = resumableStudySession(memory, accountScope);
   const chapterBundles = new Map<string, Awaited<ReturnType<Client['loadChapter']>>>();
-  if (!session && storage) {
+  const known = new Set(projection.chapters.map(chapter => chapter.id));
+  async function loadSessionChapters(ids: readonly string[]) {
+    return Promise.all(ids.map(async id => {
+      const bundle = await client.loadChapter(id);
+      chapterBundles.set(id, bundle);
+      return bundle.chapter;
+    }));
+  }
+
+  if (session) {
+    const ids = [...new Set(session.items.map(item => item.chapterId))];
+    const chapters = ids.every(id => known.has(id)) ? await loadSessionChapters(ids) : [];
+    if (!sameRevision()) return;
+    if (!matchesSessionContent(session, chapters)) session = null;
+  } else if (storage) {
     const candidate = readStoredStudySessionCandidate(storage, accountScope);
-    const known = new Set(projection.chapters.map(chapter => chapter.id));
     if (candidate && candidate.chapterIds.every(id => known.has(id))) {
-      // The stored content key includes the complete exercise for every selected item.
-      const chapters = await Promise.all(candidate.chapterIds.map(async id => {
-        const bundle = await client.loadChapter(id);
-        chapterBundles.set(id, bundle);
-        return bundle.chapter;
-      }));
+      const chapters = await loadSessionChapters(candidate.chapterIds);
       if (!sameRevision()) return;
       session = resumableStudySession(restoreStudySession(candidate.raw, accountScope, history, { chapters }), accountScope);
     }

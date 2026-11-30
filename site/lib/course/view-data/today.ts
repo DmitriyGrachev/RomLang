@@ -9,7 +9,7 @@ import type { Snapshot } from '../types.ts';
 import { hasWritingDraft } from '../writing.ts';
 import type { TodayContent } from './today-content.ts';
 
-type Destination = { page: 'learn' | 'deep-practice' | 'review' | 'lesson' | 'life' | 'academy'; id?: string };
+type Destination = { page: 'learn' | 'session' | 'deep-practice' | 'review' | 'lesson' | 'life' | 'academy'; id?: string };
 type PlanItem = {
   title: string;
   detail?: string;
@@ -143,7 +143,7 @@ export function todayViewData({
     const checking = page === 'deep-practice';
     const destination = checking
       ? (id.endsWith('~retention') ? { page, id } as const : chapterCheckTarget(chapter.id, relevant, now, chapter))
-      : { page: 'learn', id } as const;
+      : { page: savedSession ? 'session' : 'learn', id } as const;
     const action = destination.page === 'deep-practice'
       ? (destination.id.endsWith('~retention') ? 'Повторить тему' : 'Проверить себя')
       : (resume ? 'Продолжить урок' : 'Начать урок');
@@ -164,12 +164,13 @@ export function todayViewData({
 
   // Estimate from distinct activities on the Bucharest study date, including deep reviews.
   const minutesDone = Math.ceil(((today.deep + today.legacy) * 30 + today.words * 15 + today.endings * 20) / 60);
+  const minutesRemaining = plan.reduce((sum, item) => sum + (item.done ? 0 : item.minutes), 0);
   return {
     date: today.date, dateLabel: dateFormat.format(now), weekdays, streak,
     completed: retained.size, chapterTotal: projection.chapters.length,
     next, plan, firstLesson, done: allRetained && !savedSession && reviewDone,
-    minutes: plan.reduce((sum, item) => sum + item.minutes, 0),
-    minutesDone,
+    minutes: minutesDone + minutesRemaining,
+    minutesDone, minutesRemaining, nextReviewDue: review.nextDue,
   };
 }
 

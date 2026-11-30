@@ -77,7 +77,7 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
           {!firstLesson && <Panel>
             <div className="rl-today-plan-heading">
               <h2 id="rl-today-plan">План на сегодня</h2>
-              <span className="rl-ds-number">≈ {minutes} мин</span>
+              {data.minutesRemaining > 0 && <span className="rl-ds-number">≈ {minutes} мин</span>}
             </div>
             <ol className="rl-today-plan" role="list" aria-labelledby="rl-today-plan">
               {plan.map((item, index) => (
@@ -107,11 +107,13 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
         </div>
 
         <aside className="rl-today-side" aria-label="Учебный прогресс">
-          <section>
+          {data.minutesRemaining > 0 ? <section>
             <h2 id="rl-today-goal">Цель дня</h2>
             <p><strong className="rl-ds-number">{data.minutesDone}/{minutes}</strong> мин</p>
-            <progress aria-labelledby="rl-today-goal" max={minutes || 1} value={done && !minutes ? 1 : data.minutesDone} />
-          </section>
+            <progress aria-labelledby="rl-today-goal" max={minutes} value={data.minutesDone} />
+          </section> : <section>
+            <h2>Сегодня: <strong className="rl-ds-number">{data.minutesDone}</strong> мин</h2>
+          </section>}
           <section>
             <h2>Серия</h2>
             <p><strong>{russianCount(data.streak, ['день', 'дня', 'дней'])}</strong></p>
@@ -134,6 +136,13 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
       </div>
     </section>
   );
+}
+
+export function scheduleTodayReview(nextDue: number, update: () => void) {
+  if (!Number.isFinite(nextDue)) return;
+  const delay = Math.min(2_147_483_647, Math.max(0, nextDue - Date.now()));
+  const timer = setTimeout(update, delay);
+  return () => clearTimeout(timer);
 }
 
 export default function TodayPage({ learning, navigate, sessionMemory }: {
@@ -175,6 +184,8 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
       daily: derived ? { derived, watermark: watermark ?? null } : undefined,
     });
   }, [loaded, snapshot, now, derived, watermark]);
+  const nextReviewDue = data?.nextReviewDue ?? Infinity;
+  useEffect(() => scheduleTodayReview(nextReviewDue, () => setNow(new Date())), [nextReviewDue, now]);
   if (data) return <TodayPageContent data={data} navigate={navigate} />;
 
   return (

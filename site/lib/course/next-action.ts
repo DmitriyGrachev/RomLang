@@ -5,7 +5,7 @@ import {objectiveReviewSchedules, studyReviewMode} from './deep-progress.ts';
 import type {StudyEvidence} from './deep-types.ts';
 import type {ReadingPlace} from './reading-place.ts';
 import {chapterLearningState, chapterNextAction, resumableStudySession, type StudyProgressChapter} from './study-navigation.ts';
-import type {StudySessionState} from './study-session-core.ts';
+import {studySessionStep, type StudySessionState} from './study-session-core.ts';
 
 type ContinuationState = {
   study: readonly StudyEvidence[];
@@ -29,7 +29,8 @@ export function courseContinuation<Chapter extends StudyProgressChapter & {order
     event.chapterVersion === DEEP_VERSION && byId.has(event.chapterId)
       && (event.action === 'attempt' || event.action === 'read')
       ? Math.max(latest, Date.parse(event.at) || 0) : latest, 0) : 0;
-  const savedChapter = saved && (byId.get(saved.route.source) ?? byId.get(saved.items[0]?.chapterId));
+  const step = saved && studySessionStep(saved);
+  const savedChapter = step && byId.get(step.item.chapterId);
   const chapter = savedChapter ?? (place && place.at >= latestWorkAt ? bookmark : undefined)
     ?? studyContinuation(chapters, state.study)?.chapter;
   if (!chapter) return;
