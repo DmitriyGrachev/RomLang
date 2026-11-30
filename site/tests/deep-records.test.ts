@@ -25,7 +25,7 @@ test('export and repeated restore preserve old and new history without duplicate
  saved=JSON.parse(JSON.stringify(saved));const restored=reduceEvents(saved,catalog);assert.equal(restored.study[0].chapterId,chapter.id);assert.deepEqual(restored.savedWords,['word']);
 });
 test('new studio drafts coalesce without losing a saved version or the transfer draft',async()=>{
- let saved:LearningEvent[]=[];const sync=createLearningSync({load:async()=>saved,save:async batch=>{saved.push(...batch);return saved}},catalog);await sync.initialize();
+ const saved:LearningEvent[]=[];const sync=createLearningSync({load:async()=>saved,save:async batch=>{saved.push(...batch);return saved}},catalog);await sync.initialize();
  sync.send('study',{chapterId:chapter.id,action:'writing',scenario:'main',answer:'Версия до правки'});await sync.retry();
  sync.send('study',{chapterId:chapter.id,action:'draft',skill:'writing',scenario:'main',answer:'P'});
  sync.send('study',{chapterId:chapter.id,action:'draft',skill:'writing',scenario:'main',answer:'Prima versiune'});

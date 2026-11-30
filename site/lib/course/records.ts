@@ -19,8 +19,13 @@ export function validateEvent(event: LearningEvent, catalog: Catalog, snapshot: 
   return engine.validateEvent(event, withGradingData(catalog), snapshot);
 }
 
-export function createAccumulator(catalog: Catalog, events?: LearningEvent[]) {
-  return engine.createAccumulator(withGradingData(catalog), events);
+export function createAccumulator(
+  catalog: Catalog,
+  events?: LearningEvent[],
+  initial?: Parameters<typeof engine.createAccumulator>[2],
+  keepEvents?: boolean,
+) {
+  return engine.createAccumulator(withGradingData(catalog), events, initial, keepEvents);
 }
 
 export function reduceEvents(events: LearningEvent[], catalog: Catalog): Snapshot {

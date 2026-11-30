@@ -13,6 +13,7 @@ import {wordReviewKey} from '../../lib/course/word-memory';
 import {wordIsAssisted} from '../../lib/course/word-ui';
 import type {Grade,LearningEvent,Level,WordReviewMode} from '../../lib/course/types';
 import type {Learning} from './useLearning';
+import {useRoundReceipts} from './useRoundReceipts';
 
 type Editor={id:string;ro:string;ru:string;example:string};
 const pageSize=12;
@@ -92,20 +93,30 @@ function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:
 type CardsViewProps={learning:Learning;navigate?:(page:string,id?:string)=>void;id?:string};
 export default function CardsView(props:CardsViewProps){
  if(props.learning.status==='loading')return <section className="cards-view"><h1>Карточки</h1><p className="cards-note" role="status">Загружаем ваши карточки и сохранённый подход…</p></section>;
- return <CardsWorkspace key={JSON.stringify([props.learning.accountScope,props.id??''])} {...props}/>;
+ if(props.learning.accountScope&&props.learning.status==='signin')return <section className="cards-view"><h1>Карточки</h1><p>Войди в свой аккаунт, чтобы продолжить подход.</p></section>;
+ return <CardsRecovery key={JSON.stringify([props.learning.accountScope,props.id??''])} {...props}/>;
 }
 
-function CardsWorkspace({learning,navigate,id}:CardsViewProps){
+function CardsRecovery(props:CardsViewProps){
+ const {learning,id}=props;
+ const key=learning.accountScope?cardsCheckpointKey(learning.accountScope,id??''):null;
+ const {result,retry}=useRoundReceipts(key,'eventIds',60_000,24,learning.receipts);
+ if(result instanceof Error)return <section className="cards-view"><h1>Карточки</h1><p role="alert">{result.message}</p><button onClick={retry}>Повторить загрузку</button></section>;
+ if(!result)return <section className="cards-view"><h1>Карточки</h1><p role="status">Загружаем сохранённый подход…</p></section>;
+ return <CardsWorkspace {...props} checkpoint={result}/>;
+}
+
+function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkpoint:{raw:string|null;events:LearningEvent[]}}){
  const s=learning.snapshot;
  const routeId=id??'';
  const cards=useMemo(()=>collectCards(dictionary,s.customCards,s.wordContexts),[s.customCards,s.wordContexts]);
  const [restoration]=useState(()=>{
   const empty={restored:null as ReturnType<typeof restoreCardsCheckpoint>,notice:''};
-  if(!learning.accountScope||typeof window==='undefined')return empty;
+  if(!learning.accountScope)return empty;
   try{
-   const raw=sessionStorage.getItem(cardsCheckpointKey(learning.accountScope,routeId));
+   const {raw,events}=checkpoint;
    if(!raw)return empty;
-   const restored=restoreCardsCheckpoint(raw,learning.accountScope,routeId,cards,s.events,Date.now());
+   const restored=restoreCardsCheckpoint(raw,learning.accountScope,routeId,cards,events,Date.now());
    return {restored,notice:restored?'':'Предыдущий подход не восстановлен: карточки или доступная история изменились. Сохранённые ответы остаются в истории.'};
   }catch{return {...empty,notice:'Браузер не разрешил восстановить подход. Ответы по-прежнему сохраняются в аккаунте.'};}
  });
@@ -151,8 +162,12 @@ function CardsWorkspace({learning,navigate,id}:CardsViewProps){
  const persistCheckpoint=(checkpoint:CardsCheckpoint|null)=>{
   checkpointRef.current=checkpoint;
   if(!learning.accountScope)return;
-  try{const key=cardsCheckpointKey(learning.accountScope,routeId);if(checkpoint)sessionStorage.setItem(key,JSON.stringify(checkpoint));else sessionStorage.removeItem(key);}
-  catch{setCursorNotice('Браузер не сохранил место в подходе. После ухода к теории очередь начнётся заново; записанные ответы останутся в истории.');}
+  const key=cardsCheckpointKey(learning.accountScope,routeId);
+  void learning.whenQueued().then(durable=>{
+   if(checkpointRef.current!==checkpoint||(!durable&&checkpoint))return;
+   try{if(checkpoint)sessionStorage.setItem(key,JSON.stringify(checkpoint));else sessionStorage.removeItem(key);}
+   catch{setCursorNotice('Браузер не сохранил место в подходе. После ухода к теории очередь начнётся заново; записанные ответы останутся в истории.');}
+  });
  };
  const reset=()=>{setRevealed(false);setAnswer('');setFeedback(null);setError('')};
  const configure=(patch:Partial<CardFilters>)=>{setFilters(previous=>({...previous,...patch}));setOffset(0);setManagePage(0);setNotice('');setError('')};

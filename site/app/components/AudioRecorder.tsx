@@ -1,12 +1,14 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import {Download,Mic,Square,Trash2} from 'lucide-react';
 type SavedRecording={id:string;size:number;createdAt:string;mime:string};
 export default function AudioRecorder({scopeId,onSaved}:{scopeId:string;onSaved?:(id:string)=>void}){
  const [recording,setRecording]=useState(false);const [requesting,setRequesting]=useState(false);const [blob,setBlob]=useState<Blob|null>(null);const [url,setUrl]=useState('');const [seconds,setSeconds]=useState(0);const [error,setError]=useState('');const [notice,setNotice]=useState('');const [cloudId,setCloudId]=useState('');const [saving,setSaving]=useState(false);const [saved,setSaved]=useState<SavedRecording[]>([]);const [confirmDelete,setConfirmDelete]=useState<string|null>(null);
  const recorder=useRef<MediaRecorder|null>(null);const stream=useRef<MediaStream|null>(null);const chunks=useRef<Blob[]>([]);const startAt=useRef(0);const alive=useRef(true);
- const load=async()=>{try{const r=await fetch('/api/recordings?chapterId='+encodeURIComponent(scopeId),{cache:'no-store'});const data=await r.json() as {recordings?:SavedRecording[];error?:string};if(!alive.current)return;if(r.ok)setSaved((data.recordings??[]).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)));else if(r.status!==401)setNotice(data.error??'Список записей временно недоступен')}catch{if(alive.current)setNotice('Список записей пока недоступен. Новую запись можно скачать на устройство.')}};
- useEffect(()=>{alive.current=true;void load();return()=>{alive.current=false;const r=recorder.current;if(r?.state==='recording')r.stop();stream.current?.getTracks().forEach(t=>t.stop())}},[scopeId]);
+ const load=useCallback(async()=>{try{const r=await fetch('/api/recordings?chapterId='+encodeURIComponent(scopeId),{cache:'no-store'});const data=await r.json() as {recordings?:SavedRecording[];error?:string};if(!alive.current)return;if(r.ok)setSaved((data.recordings??[]).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)));else if(r.status!==401)setNotice(data.error??'Список записей временно недоступен')}catch{if(alive.current)setNotice('Список записей пока недоступен. Новую запись можно скачать на устройство.')}},[scopeId]);
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- Preserve the immediate notice if starting the recording-list request throws.
+ useEffect(()=>{alive.current=true;void load();return()=>{alive.current=false;const r=recorder.current;if(r?.state==='recording')r.stop();stream.current?.getTracks().forEach(t=>t.stop())}},[load]);
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- Publish the browser object URL when its blob commits and revoke it on cleanup.
  useEffect(()=>{if(!blob){setUrl('');return}const value=URL.createObjectURL(blob);setUrl(value);return()=>URL.revokeObjectURL(value)},[blob]);
  useEffect(()=>{if(!recording)return;const timer=setInterval(()=>{const n=Math.floor((Date.now()-startAt.current)/1000);setSeconds(n);if(n>=300&&recorder.current?.state==='recording')recorder.current.stop()},500);return()=>clearInterval(timer)},[recording]);
  useEffect(()=>{if(!recording&&(!blob||cloudId))return;const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue=''};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)},[recording,blob,cloudId]);

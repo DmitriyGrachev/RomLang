@@ -79,7 +79,7 @@ export const endingSource: ReviewSource = {
   },
 };
 
-function nextMaintenance(anchor: StudyEvidence, evidence: StudyEvidence[]): string {
+function nextMaintenance(anchor: StudyEvidence, evidence: StudyEvidence[]): string | undefined {
   const anchorDay = bucharestDay(anchor.at)!;
   const repeat = maintenanceSteps[2];
   let offset: number = maintenanceSteps[0];
@@ -89,7 +89,8 @@ function nextMaintenance(anchor: StudyEvidence, evidence: StudyEvidence[]): stri
     if (days < offset) continue;
     offset = maintenanceSteps.find(step => step > days) ?? (Math.floor(days / repeat) + 1) * repeat;
   }
-  return bucharestMidnight(shiftCalendarDay(anchorDay, offset));
+  const day = shiftCalendarDay(anchorDay, offset);
+  if (day) return bucharestMidnight(day);
 }
 
 function creditablePractice(
@@ -153,7 +154,10 @@ export const objectiveSource: ReviewSource = {
           const selection = creditablePractice(chapter, id, mode, history, now, accountScope);
           return selection ? items.map(item => ({...item, ...selection})) : [];
         };
-        if (maintenanceAnchor) return check('retention', nextMaintenance(maintenanceAnchor, evidence), 'maintenance');
+        if (maintenanceAnchor) {
+          const due = nextMaintenance(maintenanceAnchor, evidence);
+          return due ? check('retention', due, 'maintenance') : [];
+        }
         const reason = failed ? 'failed-recently' : 'due';
         if (retentionFallback) {
           const items = check('retention', new Date(retentionFallback.at).toISOString(), reason);

@@ -50,7 +50,9 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
    if(typeof p.exerciseId!=='string'||!p.exerciseId.trim()||p.exerciseId.length>150)throw new Error('Неизвестное задание этой главы');
    throw contentError(p.exerciseId,'Неизвестное задание этой главы');
   }
-  const answer=readText(p.answer,4000,true);const status=replay?p.status:gradeDeepAnswer(answer,exercise).status;
+  const answer=readText(p.answer,4000,true);
+  const result=replay?{status:p.status,canonical:p.canonical}:gradeDeepAnswer(answer,exercise);
+  const status=chapterVersion===DEEP_VERSION?result.status:'pending';
   const objective=chapter.objectives.find(o=>o.id===exercise.objectiveId);if(!objective)throw contentError(exercise.objectiveId,'Нет учебной цели задания');
   const checks=prior.filter(e=>e.chapterVersion===chapterVersion&&e.familyId===exercise.familyId&&e.action==='attempt');
   const lastExposure=prior.filter(e=>e.chapterVersion===chapterVersion&&((e.action==='attempt'&&e.familyId===exercise.familyId)||(e.action==='help'&&e.targetId===exercise.id)));
@@ -69,8 +71,9 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   }
   return {...base,answer,exerciseId:exercise.id,objectiveId:objective.id,familyId:exercise.familyId,mode:exercise.mode,skill:objective.skill,
    ...(practiceRevision===undefined?{}:{practiceRevision}),
+   ...((status==='correct'||status==='spelling')&&typeof result.canonical==='string'?{canonical:result.canonical}:{}),
    ...(p.studyIntent==='review'?{studyIntent:'review'}:{}),...(reassessment?{reassessment:true}:{}),
-   assisted:reassessment?p.assisted===true:helped(exercise.id),novel:checks.length===0,status:chapterVersion===DEEP_VERSION?status:'pending'};
+   assisted:reassessment?p.assisted===true:helped(exercise.id),novel:checks.length===0,status};
  }
  if(p.action==='writing'||p.action==='speaking'){
   const answer=readText(p.answer,20000,true);const recordingId=p.recordingId===undefined?undefined:readText(p.recordingId,80,true);

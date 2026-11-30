@@ -24,7 +24,7 @@ export default function CurriculumView({level,learning,navigate,openModule}:{lev
    return <details className="curriculum-module" key={module.id} open={q.trim()?true:undefined}>
     <summary><span className="curriculum-module-number">{module.id}</span><span><strong>{module.title}</strong><small>Пройдено: {completed} / {module.lessons.length}</small></span></summary>
     <div className="curriculum-module-body"><p>{module.outcome}</p><ol>{metas.map(meta=>{const lesson=lessonMap.get(meta.id)!;return <li key={meta.id}><div><span className="curriculum-lesson-id">{meta.id}{s.completed[meta.id]?<Check size={14} aria-label="Пройдено"/>:null}</span><h3>{lesson.shortTitle}</h3><p>{lesson.goal}</p></div><div className="curriculum-lesson-links">{link('theory',meta.id,'Теория')}{link('lesson',meta.id,'Практика')}</div></li>})}</ol>
-     <div className="curriculum-module-actions">{link('lesson',module.checkpoint_id,s.completed[module.checkpoint_id]?'Повторить проверку':'Проверка модуля')}{mission?link('mission',mission.id,missionCompleted(mission.id,s.missions,s.events)?'Повторить диалог':'Диалог'):null}<button onClick={()=>openModule(module.id)}>На маршрут<ArrowRight size={15}/></button></div>
+     <div className="curriculum-module-actions">{link('lesson',module.checkpoint_id,s.completed[module.checkpoint_id]?'Повторить проверку':'Проверка модуля')}{mission?link('mission',mission.id,missionCompleted(mission.id,s.missions,learning.derived?.missionDone??s.events)?'Повторить диалог':'Диалог'):null}<button onClick={()=>openModule(module.id)}>На маршрут<ArrowRight size={15}/></button></div>
     </div>
    </details>;
   })}</div>

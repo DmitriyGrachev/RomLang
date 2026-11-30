@@ -72,6 +72,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    id=resumeSessionDestination(id,saved,accountScope);
   }
   const query=new URLSearchParams({page});if(id)query.set('id',id);
+  if(new URLSearchParams(window.location.search).get('sync')==='v1')query.set('sync','v1');
   history.pushState({from:loc},'','?'+query);window.dispatchEvent(new Event('romana:navigate'));window.scrollTo({top:0,behavior:'instant'});
  };
  const focus=['session','lesson','review','words','endings','clinic','life','examB2','deep-practice','diagnostic','exam-lab'].includes(loc.page);
@@ -118,6 +119,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
   <main id="main" className={'main-content '+(loc.page==='route'?'route-main':'')}>
     {learning.status==='error'||(!guest&&learning.status==='signin')?<div className="sync-banner" role="alert"><span>{learning.error}</span>{guest||learning.status==='signin'?<a href={'/signin-with-chatgpt?return_to='+encodeURIComponent(window.location.pathname+window.location.search)} target="_top">Войти через ChatGPT <ArrowRight size={16}/></a>:<button onClick={learning.retry}>Повторить сохранение</button>}</div>:null}
    {learning.recoveryWarning?<div className="sync-banner" role="alert">{learning.recoveryWarning}</div>:null}
+   {learning.provisional?<div className="sync-banner" role="status">Показан предварительный прогресс. После сверки с сервером результаты обновятся.</div>:null}
    {learning.conflicts.length?<div className="sync-banner" role="alert"><div><strong>{learning.conflicts.length} ответов требуют разбора.</strong><p>Сохранённая попытка изменилась в другой вкладке или на другом устройстве. Эти локальные ответы сохранены отдельно в текущей вкладке; завершённые результаты не изменены. Остальная работа синхронизируется.</p><details><summary>Посмотреть причины</summary>{learning.conflicts.map(c=><p key={c.event.id}>{String(c.event.payload.itemId??c.event.payload.exerciseId??c.event.payload.chapterId??c.event.id)}: {c.reason}</p>)}</details></div><button onClick={learning.exportConflicts}>Скачать ответы для разбора</button></div>:null}
    {primary()}
    {learning.status!=='loading'?<RetainedTrainer active={loc.page==='review'}><ReviewView learning={learning} navigate={navigate}/></RetainedTrainer>:null}

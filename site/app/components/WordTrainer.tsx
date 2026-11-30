@@ -29,7 +29,7 @@ export default function WordTrainer({learning,navigate}:{learning:Learning;navig
  const [answer,setAnswer]=useState('');
  const [feedback,setFeedback]=useState<Feedback|null>(null);
  const [error,setError]=useState('');
- const s=learning.snapshot;
+ const {snapshot:s,send}=learning;
  const level=s.preferences.level;
  const eligible=dictionary.filter(w=>mode==='recognition'||wordRecallMap.has(w.id));
  const due=eligible.filter(w=>{const state=s.wordReviews[wordReviewKey(w.id,mode)];return state&&Date.parse(state.due)<=now}).sort((a,b)=>Date.parse(s.wordReviews[wordReviewKey(a.id,mode)].due)-Date.parse(s.wordReviews[wordReviewKey(b.id,mode)].due));
@@ -42,7 +42,8 @@ export default function WordTrainer({learning,navigate}:{learning:Learning;navig
  const recall=current?wordRecallMap.get(current.id):undefined;
  const currentHelp=!!current&&wordIsAssisted(current.id,mode,new Map(),round.missedIds,s.wordAttempts[current.id]||[],now,s.wordExposures);
  const expose=(ids:string[],direction:Mode=mode)=>{ids.forEach(wordId=>learning.send('wordExposure',{wordId,mode:direction}));setNow(Date.now())};
- useEffect(()=>{if(deck&&stage==='prepare'){for(const wordId of prepIds){learning.send('wordExposure',{wordId,mode:'recall'});learning.send('wordExposure',{wordId,mode:'recognition'})}setNow(Date.now())}},[deck,stage,prepIds,learning.send]);
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- Timestamp the preparation view after logging exposure for the committed deck.
+ useEffect(()=>{if(deck&&stage==='prepare'){for(const wordId of prepIds){send('wordExposure',{wordId,mode:'recall'});send('wordExposure',{wordId,mode:'recognition'})}setNow(Date.now())}},[deck,stage,prepIds,send]);
  const resetCard=()=>{setAnswer('');setFeedback(null);setRevealed(false);setError('')};
  const configure=(nextSource:Source,nextMode:Mode)=>{if(revealed&&current)expose([current.id]);setSource(nextSource);setMode(nextMode);setCheckedDue(new Set());setOffset(0);setDeck(null);setPrepIds([]);setStage('prepare');setRound(startWordRound([]));resetCard()};
  const start=()=>{const ids=available.map(w=>w.id);const fresh=preparationIds(ids,s.wordAttempts);setDeck(ids);setPrepIds(fresh);setRound(startWordRound(ids));setStage(fresh.length?'prepare':'drill');resetCard()};

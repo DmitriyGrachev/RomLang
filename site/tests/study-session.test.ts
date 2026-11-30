@@ -141,6 +141,31 @@ test('wrong and spelling answers return exactly once after the first pass, then 
   assert.ok(objectiveProgress(chapter, history).every(value => !value.independent && !value.retained));
 });
 
+test('a confirmed first-pass correction keeps the answered repair attached to its exercise', () => {
+  const history = [view()];
+  let round = start(history);
+  for (const [index, answer] of ['este', 'esti', 'Bună ziua!', 'Explicație'].entries()) {
+    round = answerCurrent(round, answer, history, index + 1);
+    round = advanceStudySession(round, now + (index + 1) * 1000 + 100);
+  }
+  round = answerCurrent(round, 'sunt', history, 5, true);
+  history[1] = {...history[1], status: 'correct'};
+  const reconciled = reconcileStudySession(round, history, chapters);
+  const restored = restoreStudySession(JSON.stringify(round), scopeA, history, {...options, now: now + 6000});
+  assert.ok(restored);
+  for (const current of [reconciled, restored]) {
+    assert.equal(studySessionStep(current)?.feedback?.eventId, history[5].id);
+    assert.equal(studySessionStep(current)?.item.exerciseId, `${chapterId}.choice`);
+    const next = advanceStudySession(current, now + 6000);
+    assert.equal(studySessionStep(next)?.item.exerciseId, `${chapterId}.gap`);
+    assert.equal(studySessionStep(next)?.feedback, undefined);
+    assert.equal(studySessionReport(next).repairRemaining, 1);
+    assert.equal(advanceStudySession(next), next);
+    const resumed = restoreStudySession(JSON.stringify(next), scopeA, history, {...options, now: now + 6000});
+    assert.deepEqual(resumed && studySessionStep(resumed), studySessionStep(next));
+  }
+});
+
 test('validated sticky help remains separate from independent first answers and successful repairs', () => {
   const history: StudyEvidence[] = [view(), {...view(), id: 'help.choice', action: 'help', targetId: `${chapterId}.choice`, assisted: true}];
   let round = start(history);

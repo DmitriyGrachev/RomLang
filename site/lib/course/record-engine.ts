@@ -4,6 +4,7 @@ import {grade,scheduleReview} from './engine.ts';
 import {hasRecentWordExposure} from './word-ui.ts';
 import {transferWritingRubric,type WritingCriteriaSchema} from './writing.ts';
 import {courseVersion} from './version.ts';
+import {GRADING_RULES} from './grading-rules.ts';
 import {scheduleWordPractice,wordReviewKey} from './word-memory.ts';
 import {validateStudyPayload,type StudyValidationChapter} from './study-validation.ts';
 import {validateExamPayload,applyExamEvent} from './exam-engine.ts';
@@ -204,12 +205,17 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,replay
  case 'report':q={exerciseId:known(p.exerciseId,c.exercises,'задание',contentError),text:text(p.text,3000)};break;
  default:throw new Error('Неизвестный тип события');
  }
+ if(e.type==='attempt'||e.type==='endingReview'||(e.type==='wordReview'&&q.mode==='recall')
+  ||(e.type==='study'&&(q.action==='attempt'||q.action==='listening'))){
+  if(!replay)q.rules=GRADING_RULES;
+  else if(p.rules!==undefined)q.rules=p.rules;
+ }
  return {id:e.id,type:e.type,at:new Date(e.at).toISOString(),payload:{...q,courseVersion}};
 }
-export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[]){
+export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[],initial?:{snapshot:Snapshot;xpItems:string[]},keepEvents=true){
  if(c.pendingOnly)throw new LazyCatalogReplayUnsupported();
- const s=emptySnapshot();const seen=new Set<string>();const xpItems=new Set<string>();
- const append=(e:LearningEvent)=>{if(seen.has(e.id))return;const p=e.payload;
+ const s=initial?.snapshot??emptySnapshot();const seen=new Set(s.events.map(e=>e.id));const xpItems=new Set(initial?.xpItems);
+ const append=(e:LearningEvent)=>{if(keepEvents&&seen.has(e.id))return;const p=e.payload;
  switch(e.type){
  case 'study':s.study.push({...p,id:e.id,at:e.at} as StudyEvidence);break;
  case 'exam':applyExamEvent(s.exams,e);break;
@@ -282,9 +288,9 @@ export function createAccumulator(c:GradingCatalog,events:LearningEvent[]=[]){
  case 'mission':{if(Number(p.good)===0)break;const id=String(p.missionId)+'.'+p.variant;if(!s.missions[id])s.xp+=15;s.missions[id]={at:e.at,good:Number(p.good),total:Number(p.total),variant:Number(p.variant),mode:String(p.mode||'independent'),assisted:p.assisted===true};break;}
  case 'realLife':s.realLife[String(p.missionId)]=String(p.text);break;
  }
- seen.add(e.id);s.events.push(e);
+ if(keepEvents){seen.add(e.id);s.events.push(e)}
  };
- events.forEach(append);return {snapshot:s,append};
+ events.forEach(append);return {snapshot:s,append,xpItems};
 }
 export function reduceEvents(events:LearningEvent[],c:GradingCatalog):Snapshot{return createAccumulator(c,events).snapshot}
 

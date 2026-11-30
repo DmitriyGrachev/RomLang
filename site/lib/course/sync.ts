@@ -2,8 +2,9 @@ import {emptySnapshot,reduceEvents,validateEvent,createAccumulator} from './reco
 import type {Catalog} from './records.ts';
 import type {LearningEvent,Snapshot} from './types.ts';
 import type {RecoveryStore,LearningConflict} from './recovery.ts';
+import type {LearningEnvelope,OrderKey} from './learning-state.ts';
 
-export type SyncState={snapshot:Snapshot;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;recoveryWarning:string;conflicts:LearningConflict[]};
+export type SyncState={snapshot:Snapshot;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;recoveryWarning:string;conflicts:LearningConflict[]};
 export type Transport={load:()=>Promise<LearningEvent[]>;save:(events:LearningEvent[])=>Promise<LearningEvent[]>};
 export function selectLearningBatch(pending:LearningEvent[],maximum=100,byteLimit=4_800_000){
  const batch:LearningEvent[]=[];const encoder=new TextEncoder();let bytes=14;
@@ -12,9 +13,10 @@ export function selectLearningBatch(pending:LearningEvent[],maximum=100,byteLimi
 
 // TODO(lazy): Keep the full catalog for v1 projection, recovery, reconciliation and restore.
 // When offline migration drops full-catalog replay, keep the outbox and wait for the server envelope.
-export function createLearningSync(transport:Transport,catalog:Catalog,recovery?:RecoveryStore){
+export function createLearningSync(transport:Transport,catalog:Catalog,recovery?:RecoveryStore,recoverV2Pending?:()=>Promise<LearningEvent[]>){
  let confirmed:LearningEvent[]=[];let pending:LearningEvent[]=[];let ready=false;let task:Promise<void>|null=null;let refreshWanted=false;
  let conflicts:LearningConflict[]=[];
+ let loadedV2=false;let rollbackWarning='';const recoveredIds=new Set<string>();
  let timer:ReturnType<typeof setTimeout>|undefined;let sending=new Set<string>();let hydrated=false;let locked=false;let recoveryBlocked=false;let recoveryWarning='';
  let state:SyncState={snapshot:emptySnapshot(),status:'loading',error:'',hasPending:false,recoveryWarning:'',conflicts:[]};const listeners=new Set<()=>void>();
  const persist=()=>{
@@ -22,7 +24,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   try{recovery.write({confirmed,pending,conflicts});recoveryWarning=''}catch{recoveryWarning='Локальная копия восстановления недоступна. Несохранённые ответы остаются в этой вкладке: дождись связи с сервером или экспортируй прогресс.'}
  };
  const publish=(status:SyncState['status']=state.status,error=state.error)=>{
-  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),status,error,hasPending:pending.length>0,recoveryWarning,conflicts};listeners.forEach(f=>f());
+  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),status,error,hasPending:pending.length>0,recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
  };
  const hydrate=()=>{
   if(hydrated)return;hydrated=true;if(!recovery)return;
@@ -43,6 +45,16 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   hydrate();
   task=(async()=>{
    try{
+    if(recoverV2Pending&&!loadedV2){
+     try{
+      const seen=new Set([...confirmed,...pending].map(event=>event.id));
+      for(const event of await recoverV2Pending()){
+       recoveredIds.add(event.id);
+       if(!seen.has(event.id)){pending.push(event);seen.add(event.id)}
+      }
+      loadedV2=true;rollbackWarning='';
+     }catch{rollbackWarning='Не удалось прочитать ожидающие ответы из локальной копии новой версии.'}
+    }
     do{
      if(!ready||refreshWanted){
       refreshWanted=false;publish(!ready&&state.status==='loading'&&!pending.length?'loading':'saving','');
@@ -66,11 +78,10 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   })().finally(()=>{task=null});
   return task;
  };
- const coalesce=(e:LearningEvent)=>e.type==='exam'&&e.payload.action==='answer'?'exam-answer:'+e.payload.sessionId+':'+e.payload.itemId:e.type==='study'&&e.payload.action==='draft'?'study-draft:'+e.payload.chapterId+':'+e.payload.skill+':'+e.payload.scenario:e.type==='writing'&&e.payload.action==='draft'?'writing:'+e.payload.taskId+':'+(e.payload.scenario??'main'):e.type==='draft'?'draft:'+e.payload.key:e.type==='production'?'production:'+e.payload.lessonId:e.type==='note'?'note:'+e.payload.wordId:e.type==='cursor'?'cursor:'+e.payload.lessonId:e.type==='preference'?'preference:'+Object.keys(e.payload).sort().join(','):null;
  const send=(type:LearningEvent['type'],payload:Record<string,unknown>)=>{
   if(locked)throw new Error('Перезагрузи страницу: эта вкладка привязана к прежнему аккаунту.');
-  const e=validateEvent({id:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),type,payload,at:new Date().toISOString()},catalog,state.snapshot);
-  const key=coalesce(e);if(key)pending=pending.filter(old=>sending.has(old.id)||coalesce(old)!==key);pending.push(e);
+  const e=validateEvent(newLearningEvent(type,payload),catalog,state.snapshot);
+  const key=coalesceLearningEvent(e);if(key)pending=pending.filter(old=>recoveredIds.has(old.id)||sending.has(old.id)||coalesceLearningEvent(old)!==key);pending.push(e);
   publish(state.status==='signin'?'signin':'saving',state.status==='signin'?state.error:'');
   if(key){if(timer)clearTimeout(timer);timer=setTimeout(()=>void run(),450)}else void run();return e;
  };
@@ -84,4 +95,22 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
    pending.push(...fresh);publish('saving','');await run();if(state.status!=='saved')throw new Error(state.error);
   },
  };
+}
+
+export function newLearningEvent(type:LearningEvent['type'],payload:LearningEvent['payload']):LearningEvent {
+ const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ return {id,type,payload,at:new Date().toISOString()};
+}
+
+export function coalesceLearningEvent(e:LearningEvent) {
+ const p=e.payload;
+ if(e.type==='exam'&&p.action==='answer')return 'exam-answer:'+p.sessionId+':'+p.itemId;
+ if(e.type==='study'&&p.action==='draft')return 'study-draft:'+p.chapterId+':'+p.skill+':'+p.scenario;
+ if(e.type==='writing'&&p.action==='draft')return 'writing:'+p.taskId+':'+(p.scenario??'main');
+ if(e.type==='draft')return 'draft:'+p.key;
+ if(e.type==='production')return 'production:'+p.lessonId;
+ if(e.type==='note')return 'note:'+p.wordId;
+ if(e.type==='cursor')return 'cursor:'+p.lessonId;
+ if(e.type==='preference')return 'preference:'+Object.keys(p).sort().join(',');
+ return null;
 }

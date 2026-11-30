@@ -1,6 +1,6 @@
 import {spacePracticeAnswers} from './exercise-order.ts';
 import {deepChapters, deepChapterMap} from './deep.ts';
-import {DEEP_VERSION, gradeDeepAnswer, normalizeDeep} from './deep-engine.ts';
+import {DEEP_VERSION, normalizeDeep, studyAnswerFeedback} from './deep-engine.ts';
 import {studyContinuation} from './daily-study.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
 
@@ -135,9 +135,13 @@ function contentKey(items: readonly StudySessionItem[], chapters: readonly DeepC
 
 function queueFor(round: StudySessionState) {
   const missed = new Set(round.attempts.filter(attempt => attempt.pass === 'first' && isMiss(attempt)).map(attempt => attempt.exerciseId));
+  const repairs = round.attempts.filter(attempt => attempt.pass === 'repair');
+  const answeredRepairs = new Set(repairs.map(attempt => attempt.exerciseId));
   return [
     ...round.items.map(item => ({item, pass: 'first' as const})),
-    ...round.items.filter(item => missed.has(item.exerciseId)).map(item => ({item, pass: 'repair' as const})),
+    ...repairs.map(({chapterId, exerciseId}) => ({item: {chapterId, exerciseId}, pass: 'repair' as const})),
+    ...round.items.filter(item => missed.has(item.exerciseId) && !answeredRepairs.has(item.exerciseId))
+      .map(item => ({item, pass: 'repair' as const})),
   ];
 }
 
@@ -167,10 +171,12 @@ export function studySessionStep(round: StudySessionState): StudySessionStep | n
   const queue = queueFor(round);
   const current = queue[round.acknowledged];
   if (!current) return null;
+  const feedback = round.attempts.find(attempt => attempt.pass === current.pass
+    && attempt.exerciseId === current.item.exerciseId && attempt.chapterId === current.item.chapterId);
   return {...current,
     position: current.pass === 'first' ? round.acknowledged + 1 : round.acknowledged - round.items.length + 1,
     total: current.pass === 'first' ? round.items.length : queue.length - round.items.length,
-    ...(round.attempts[round.acknowledged] ? {feedback: round.attempts[round.acknowledged]} : {}),
+    ...(feedback ? {feedback} : {}),
   };
 }
 
@@ -181,7 +187,7 @@ function checkedAttempt(evidence: StudyEvidence, item: StudySessionItem, pass: P
     || !evidence.answer.trim() || evidence.answer.length > 4000 || !Number.isFinite(Date.parse(evidence.at))) {
     throw new Error('Эта учебная запись не относится к текущему заданию.');
   }
-  const result = gradeDeepAnswer(evidence.answer, exercise);
+  const result = studyAnswerFeedback(evidence.answer, exercise, evidence);
   return {...item, eventId: evidence.id, at: evidence.at, pass, answer: evidence.answer, ...result, assisted: evidence.assisted === true || pass === 'repair'};
 }
 
@@ -213,7 +219,7 @@ export function studySessionReport(round: StudySessionState) {
     repaired: repairs.filter(attempt => attempt.status === 'correct').length,
     deferred: repairs.filter(isMiss).length,
     pending: first.filter(attempt => attempt.status === 'pending').length,
-    repairRemaining: first.filter(isMiss).length - repairs.length,
+    repairRemaining: queueFor(round).length - round.items.length - repairs.length,
   };
 }
 
@@ -230,6 +236,10 @@ export function reconcileStudySession(round: StudySessionState, history: readonl
   });
   let next = changed ? withPhase({...round, attempts}) : round;
   const step = studySessionStep(next);
+  const previous = studySessionStep(round);
+  if (changed && (step?.item.exerciseId !== previous?.item.exerciseId || step?.pass !== previous?.pass)) {
+    next = {...next, draft: '', hintOpen: false};
+  }
   if (!step || step.feedback || !next.draft.trim()) return next;
   const excluded = new Set([...next.baselineEventIds, ...next.attempts.map(attempt => attempt.eventId)]);
   const earliest = Math.max(Date.parse(next.createdAt), Date.parse(next.attempts.at(-1)?.at ?? next.createdAt));
@@ -295,17 +305,34 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
       attempts: [], acknowledged: 0, draft: '', helpedExerciseIds: [...saved.helpedExerciseIds], hintOpen: false, phase: 'first',
     };
     const used = new Set<string>();
+    const repaired = new Set<string>();
     for (let i = 0; i < saved.attempts.length; i++) {
-      const id = saved.attempts[i]?.eventId;
+      const cached = saved.attempts[i];
+      const id = cached?.eventId;
       const evidence = byId.get(id);
       if (!validId(id) || used.has(id) || !evidence) return null;
       used.add(id);
-      const before = round.attempts.length;
-      round = recordStudySessionAttempt(round, evidence, chapters);
-      if (round.attempts.length !== before + 1) return null;
+      const pass = i < round.items.length ? 'first' : 'repair';
+      if (cached.pass !== pass || cached.exerciseId !== evidence.exerciseId || cached.chapterId !== evidence.chapterId) return null;
+      if (pass === 'first') {
+        const before = round.attempts.length;
+        round = recordStudySessionAttempt(round, evidence, chapters);
+        if (round.attempts.length !== before + 1) return null;
+      } else {
+        const item = round.items.find(item => item.exerciseId === cached.exerciseId);
+        if (!item || repaired.has(item.exerciseId) || saved.baselineEventIds.includes(id)
+          || Date.parse(evidence.at) < created) return null;
+        repaired.add(item.exerciseId);
+        // A confirmed first-pass grade can remove the miss after the repair was sent.
+        const receipt = checkedAttempt(evidence, item, pass, chapters);
+        round = withPhase({...round, attempts: [...round.attempts, receipt]});
+      }
       if (i < saved.acknowledged) round = advanceStudySession(round, updated);
     }
-    round = {...round, updatedAt: saved.updatedAt, draft: studySessionStep(round)?.feedback?.answer ?? saved.draft, hintOpen: saved.hintOpen};
+    const cachedStep = queueFor(saved)[saved.acknowledged];
+    const restoredStep = studySessionStep(round);
+    const sameStep = cachedStep?.pass === restoredStep?.pass && cachedStep?.item.exerciseId === restoredStep?.item.exerciseId;
+    round = {...round, updatedAt: saved.updatedAt, draft: restoredStep?.feedback?.answer ?? (sameStep ? saved.draft : ''), hintOpen: sameStep && saved.hintOpen};
     if (round.hintOpen) {
       const current = studySessionStep(round);
       if (current && !round.helpedExerciseIds.includes(current.item.exerciseId)) round.helpedExerciseIds.push(current.item.exerciseId);

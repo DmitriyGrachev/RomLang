@@ -7,6 +7,7 @@ import type {Navigate} from './CourseApp';
 import {ObjectiveBank} from './LifeView';
 export default function ExamView({id,active,learning,navigate}:{id?:string;active:boolean;learning:Learning;navigate:Navigate}){
  const [tab,setTab]=useState('readiness');const [bank,setBank]=useState<string|null>(null);
+ // eslint-disable-next-line react-hooks/set-state-in-effect -- Apply the route after navigation commits while keeping local tab and bank selections.
  useEffect(()=>{if(active&&id!==bank){if(id==='grammar'){setTab('grammar');setBank('grammar')}else if(id&&examB2.reading.some(x=>x.id===id)){setTab('reading');setBank(id)}else setBank(null)}},[id,active]);
  if(active&&id&&id!=='grammar'&&!examB2.reading.some(x=>x.id===id))return <section className="empty-state"><h1>Раздел B2 не найден</h1><button className="button green" onClick={()=>navigate('examB2')}>К карте готовности</button></section>;
  const reading=examB2.reading.find(x=>x.id===bank);

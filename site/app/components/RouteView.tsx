@@ -6,6 +6,7 @@ import {academyCounts} from '../../lib/course/academy';
 import {canFastPass,sessionPlan} from '../../lib/course/engine';
 import {curriculumCounts,russianCount} from '../../lib/course/curriculum';
 import CurriculumView from './CurriculumView';
+import {bucharestDay} from '../../lib/course/daily-study';
 import {dailyAttemptCount,lessonEntryPage,missionCompleted,nextOpenModuleIndex,replayIntent} from '../../lib/course/activity';
 import type {Level} from '../../lib/course/types';
 import type {Learning} from './useLearning';
@@ -14,6 +15,7 @@ import type {Navigate} from './CourseApp';
 const levels:Level[]=['A1','A2','B1','B2'];
 export default function RouteView({learning,navigate}:{learning:Learning;navigate:Navigate}){
  const {snapshot:s,send}=learning;
+ const missionHistory=learning.derived?.missionDone??s.events;
  const level=s.preferences.level;
  const list=modules.filter(module=>module.level===level);
  const [view,setView]=useState<'path'|'program'>('program');
@@ -23,7 +25,7 @@ export default function RouteView({learning,navigate}:{learning:Learning;navigat
  const [chosen,setChosen]=useState<string|null>(null);
  const moduleIndex=Math.max(0,list.findIndex(module=>module.id===opened));
  const missionIds=Object.fromEntries(missions.map(item=>[item.moduleId,item.id]));
- const fallbackIndex=nextOpenModuleIndex(list,s.completed,missionIds,s.missions,id=>canFastPass(id,checkpointMap.get(id)?.exercises.map(item=>item.id)||[],s),s.events);
+ const fallbackIndex=nextOpenModuleIndex(list,s.completed,missionIds,s.missions,id=>canFastPass(id,checkpointMap.get(id)?.exercises.map(item=>item.id)||[],s),missionHistory);
  const currentIndex=opened&&list.some(module=>module.id===opened)?moduleIndex:fallbackIndex;
  const selected=list[currentIndex];
  const mission=missions.find(item=>item.moduleId===selected.id);
@@ -32,7 +34,7 @@ export default function RouteView({learning,navigate}:{learning:Learning;navigat
   {id:mission?.id||'',title:mission?.title||'Диалог',kind:'mission' as const,number:selected.lessons.length+2,Icon:MessagesSquare}];
  const defaultNode=nodes.find(node=>!isDone(node))?.id||nodes[0].id;
  const active=nodes.find(node=>node.id===chosen)||nodes.find(node=>node.id===defaultNode)!;
- const today=dailyAttemptCount(s.attempts);
+ const today=learning.derived?(learning.derived.daily[bucharestDay(new Date())??'']?.legacy?.length??0):dailyAttemptCount(s.attempts);
  const setModule=(index:number)=>{setOpened(list[index].id);setChosen(null)};
  const enter=(node:typeof nodes[number])=>{
   if(node.kind!=='mission'&&isDone(node)){
@@ -41,7 +43,7 @@ export default function RouteView({learning,navigate}:{learning:Learning;navigat
   }
   navigate(node.kind==='topic'?lessonEntryPage(node.id,s.attempts,s.completed,catalog.lessonExercises.get(node.id)??[]):node.kind==='mission'?'mission':'lesson',node.id);
  };
- function isDone(node:typeof nodes[number]){return node.kind==='mission'?missionCompleted(node.id,s.missions,s.events):!!s.completed[node.id]}
+ function isDone(node:typeof nodes[number]){return node.kind==='mission'?missionCompleted(node.id,s.missions,missionHistory):!!s.completed[node.id]}
  const isStarted=(node:typeof nodes[number])=>node.kind==='topic'&&lessonEntryPage(node.id,s.attempts,s.completed,catalog.lessonExercises.get(node.id)??[])==='lesson'&&!isDone(node);
  const action=(node:typeof nodes[number])=>node.kind==='topic'?(isDone(node)?'Повторить урок':isStarted(node)?'Продолжить':'Начать урок'):node.kind==='checkpoint'?(isDone(node)?'Повторить проверку':'Начать проверку'):(isDone(node)?'Повторить диалог':'Начать диалог');
  return <div className="learning-dashboard">

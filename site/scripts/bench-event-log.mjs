@@ -20,7 +20,6 @@ const batchSize = 10;
 const days = 365;
 const dayMs = 86_400_000;
 const start = Date.UTC(2024, 10, 29, 15);
-const accountScope = await learningAccountScope('synthetic-benchmark');
 const studyItems = {practice: [], control: [], retention: []};
 for (const chapter of catalog.studyChapters.values()) {
   for (const item of chapter.exercises) {
@@ -39,7 +38,7 @@ const writingSamples = [
 ];
 
 // Mulberry32, including deterministic 128-bit hex IDs of the same length as on the client.
-function seededRandom(seed) {
+export function seededRandom(seed) {
   let state = seed;
   return () => {
     state = (state + 0x6d2b79f5) >>> 0;
@@ -159,7 +158,7 @@ function measure(operation) {
   return {snapshot, ms, heapBytes: process.memoryUsage().heapUsed - before};
 }
 
-function responseSize(snapshot) {
+function responseSize(snapshot, accountScope) {
   const body = JSON.stringify({courseVersion, accountScope, snapshot});
   return {rawBytes: Buffer.byteLength(body), gzipBytes: gzipSync(body).length};
 }
@@ -193,7 +192,7 @@ function median(values) {
   return values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)];
 }
 
-function benchmark(size, seed) {
+function benchmark(size, seed, accountScope) {
   const {events, batch, mix, rejections} = generate(size, seed);
   const samples = [];
   let batchRejections = {};
@@ -226,8 +225,8 @@ function benchmark(size, seed) {
     if (post.snapshot) assert.equal(post.snapshot.events.length, events.length + batchSize);
     const {events: history, ...withoutEvents} = get.snapshot;
     assert.equal(history.length, events.length);
-    const full = responseSize(get.snapshot);
-    const compact = responseSize(withoutEvents);
+    const full = responseSize(get.snapshot, accountScope);
+    const compact = responseSize(withoutEvents, accountScope);
     if (run === 0) roundTrip = verifyJson(withoutEvents);
     samples.push({
       getMs: get.ms, postMs: post.ms, getHeapBytes: get.heapBytes, postHeapBytes: post.heapBytes,
@@ -243,7 +242,8 @@ function benchmark(size, seed) {
   return {size, accepted: events.length, mix, rejections, batchRejections, roundTrip, medians};
 }
 
-function main() {
+async function main() {
+  const accountScope = await learningAccountScope('synthetic-benchmark');
   const {values} = parseArgs({options: {
     sizes: {type: 'string', default: '1000,5000,20000,50000'},
     seed: {type: 'string', default: '1'},
@@ -253,7 +253,7 @@ function main() {
   const seed = Number(values.seed);
   assert(sizes.every(size => Number.isSafeInteger(size) && size > 0), 'Expected positive integer --sizes');
   assert(/^\d+$/.test(values.seed) && seed <= 0xffffffff, 'Expected an unsigned 32-bit integer --seed');
-  const rows = sizes.map(size => benchmark(size, seed));
+  const rows = sizes.map(size => benchmark(size, seed, accountScope));
   const report = {seed, runs, batchSize, courseVersion, machine: {
     node: process.version, platform: platform(), release: release(), arch: arch(), cpu: cpus()[0]?.model,
   }, rows};
@@ -277,4 +277,4 @@ function main() {
   if (values.json) writeFileSync(values.json, JSON.stringify(report, null, 2) + '\n');
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
