@@ -1,15 +1,21 @@
 import {NextResponse} from 'next/server';
 import {env} from 'cloudflare:workers';
 import {getChatGPTUser} from '../../chatgpt-auth';
-import {deepChapterMap} from '../../../lib/course/deep';
-import {examPaperMap} from '../../../lib/course/exams';
+import {serverCatalog} from '../../../lib/course/server-catalog';
 import {recordingKey,validateRecording,MAX_RECORDING_BYTES} from '../../../lib/course/recordings';
 import {readBoundedBody,BodyLimitError} from '../../../lib/course/request-body';
 export const dynamic='force-dynamic';
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'};
 const bucket=()=>{const b=(env as unknown as {BUCKET?:R2Bucket}).BUCKET;if(!b)throw new Error('Хранилище записей временно недоступно. Скачайте запись на устройство.');return b};
 const fail=(error:string,status=400)=>NextResponse.json({error},{status,headers});
-function validScope(id:string){return deepChapterMap.has(id)||examPaperMap.has(id)}
+function validScope(id: string) {
+  const {studyChapters, examPapers} = serverCatalog();
+  if (studyChapters.has(id)) return true;
+  for (const paper of examPapers.values()) {
+    if (paper.id === id) return true;
+  }
+  return false;
+}
 function chapterFrom(request:Request){const id=new URL(request.url).searchParams.get('chapterId')??'';if(!validScope(id))throw new Error('Неизвестная глава или пробник');return id}
 function sameOrigin(request:Request){const origin=request.headers.get('origin');return !origin||origin===new URL(request.url).origin}
 export async function GET(request:Request){

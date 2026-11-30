@@ -489,6 +489,20 @@ test('offline upgrade seeds confirmed legacy history and retains the legacy outb
   assert.deepEqual(legacy.read()?.pending, []);
 });
 
+test('an offline partial export carries only the outbox, never unordered confirmed history', async () => {
+  const remote = await fixture();
+  remote.goOffline(true);
+  const session = new Map<string, string>();
+  const legacy = createBrowserRecovery({getItem: key => session.get(key) ?? null, setItem: (key, value) => {session.set(key, value)}}, remote.scope);
+  const card: LearningEvent = {id: 'legacy-card', type: 'customCard', at: remote.now(), payload: apple};
+  legacy.write({confirmed: [card], pending: []});
+  const sync = remote.client(remote.scope, legacy);
+  await sync.initialize();
+  const backup = await sync.exportProgress();
+  assert.equal(backup.partial, true);
+  assert.deepEqual(backup.events, []);
+});
+
 test('offline upgrade saves receipts for active legacy word and ending checkpoints', async () => {
   const remote = await fixture();
   const {scope} = remote;

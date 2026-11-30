@@ -1,0 +1,326 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {mkdirSync, renameSync, rmSync, writeFileSync} from 'node:fs';
+import {dirname, join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {parseArgs} from 'node:util';
+import courseLanguageIndex from '../content/course-language-index.json' with {type: 'json'};
+import {
+  academyCounts, academyMap, academySources, academyUnits, academyWritingTasks,
+} from '../lib/course/academy.ts';
+import {coverageLink} from '../lib/course/coverage-material.ts';
+import {curriculumCounts} from '../lib/course/curriculum.ts';
+import {
+  asLesson, catalog, checkpoints, courseVersion, dictionary, examB2, exerciseOwner,
+  lessons, levels, lifeUnits, missions, modules, practiceTopics, theoryExtensions,
+} from '../lib/course/data.ts';
+import {DEEP_VERSION} from '../lib/course/deep-engine.ts';
+import {deepChapters, deepSources, studyLevels} from '../lib/course/deep.ts';
+import {endingCards} from '../lib/course/ending-cards.ts';
+import {endingGroups} from '../lib/course/ending-practice.ts';
+import {examPaperMap} from '../lib/course/exams.ts';
+import {romanianGlossary} from '../lib/course/romanian-glossary.ts';
+import {teachingForLesson, teachingForMission} from '../lib/course/support.ts';
+import {buildTextbookIndex, normalizeTextbookSearch} from '../lib/course/textbook.ts';
+import {visualsForChapter} from '../lib/course/theory-visuals.ts';
+
+const json = value => JSON.stringify(value) + '\n';
+const identify = ({id, title, level}) => ({id, title, level});
+const immutablePath = (path, contents) => {
+  const digest = createHash('sha256').update(contents).digest('hex');
+  return `${digest}/${path}`;
+};
+
+export function hashContent(files) {
+  const hash = createHash('sha256');
+  for (const path of [...files.keys()].sort()) {
+    // JSON has no literal NUL bytes, so paths and payloads are unambiguous.
+    hash.update(path).update('\0').update(files.get(path)).update('\0');
+  }
+  return hash.digest('hex');
+}
+
+function exerciseMembership({id, objectiveId, familyId, mode, practiceRevision}) {
+  return {id, objectiveId, familyId, mode, practiceRevision};
+}
+
+export function gradingCatalog() {
+  const rubricKeys = rubric => rubric.map(({key}) => ({key}));
+  const listeningKeys = questions => questions.map(({answers}) => ({answers}));
+  const studyChapters = deepChapters.map(chapter => {
+    const {id, exercises, objectives, listening, writing, speaking} = chapter;
+    return [id, {
+      id,
+      exercises: exercises.map(item => {
+        const {answers, kind, caseSensitive, punctuationSensitive} = item;
+        return {...exerciseMembership(item), answers, kind, caseSensitive, punctuationSensitive};
+      }),
+      objectives: objectives.map(({id, skill}) => ({id, skill})),
+      listening: {
+        questions: listeningKeys(listening.questions),
+        transferQuestions: listeningKeys(listening.transferQuestions),
+      },
+      writing: {
+        rubric: rubricKeys(writing.rubric),
+        transferRubric: writing.transferRubric && rubricKeys(writing.transferRubric),
+      },
+      speaking: {rubric: rubricKeys(speaking.rubric)},
+    }];
+  });
+  const transferPrompts = deepChapters.flatMap(chapter => chapter.objectives.flatMap(({id}) => {
+    const prompt = coverageLink(id).transferPrompt;
+    return prompt ? [[id, prompt]] : [];
+  }));
+  return {
+    studyChapters,
+    transferPrompts,
+    examPapers: [...catalog.examPapers],
+    examProfile: catalog.examProfile,
+    examProfiles: [...catalog.examProfiles],
+    // Legacy grading checks only whether choices is non-empty.
+    exercises: [...catalog.exercises].map(([id, {answers, choices, strictSpelling, tag, skill}]) => [
+      id, {answers, choices: choices?.length ? [true] : undefined, strictSpelling, tag, skill},
+    ]),
+    lessonIds: [...catalog.lessonIds],
+    wordIds: [...catalog.wordIds],
+    wordRecall: [...catalog.wordRecall].map(([id, {answers}]) => [id, {answers}]),
+    endingCards: endingCards.map(({id, answers}) => ({id, answers})),
+    missions: missions.map(({id, variants}) => [id, {
+      variants: variants.map(({nodes}) => ({
+        nodes: nodes.map(({id, options}) => ({
+          id, options: options.map(({good, next}) => ({good, next})),
+        })),
+      })),
+    }]),
+    productionCriteria: [...catalog.productionCriteria],
+    lessonExercises: [...catalog.lessonExercises],
+    writingTasks: [...catalog.writingTasks],
+    checkpointIds: [...catalog.checkpointIds],
+  };
+}
+
+function todayProjection() {
+  return {
+    chapterVersion: DEEP_VERSION,
+    chapters: deepChapters.map(chapter => ({
+      id: chapter.id,
+      summary: chapter.summary,
+      examples: chapter.examples.slice(0, 1).map(({ro, ru}) => ({ro, ru})),
+      objectives: chapter.objectives.map(({id, label}) => ({id, label})),
+      exercises: chapter.exercises.map(exerciseMembership),
+      lifeId: lifeUnits.find(unit => chapter.legacyLessonIds.includes(unit.anchorLessonId))?.id,
+      academyId: chapter.academyIds.find(id => academyMap.has(id)),
+    })),
+    // Today filters an unscoped due deck with no query and only displays counts.
+    wordIds: dictionary.map(({id}) => id),
+  };
+}
+
+function routeProjection() {
+  const counts = level => curriculumCounts(modules, lessons, checkpoints, missions, level);
+  return {
+    counts: {all: counts(), ...Object.fromEntries(levels.map(({level}) => [level, counts(level)]))},
+    academyCounts,
+    modules: modules.map(module => {
+      const mission = missions.find(item => item.moduleId === module.id);
+      return {
+        id: module.id,
+        lessonIds: module.lessons.map(({id}) => id),
+        checkpointId: module.checkpoint_id,
+        mission: mission && identify(mission),
+      };
+    }),
+  };
+}
+
+export function buildContentBundles(out) {
+  const items = new Map();
+  const exerciseBundles = new Map();
+  const add = (group, id, value, exercises = []) => {
+    assert.match(id, /^[\p{L}\d._-]+$/u);
+    assert(id !== '.' && id !== '..', `Invalid content ID: ${id}`);
+    const path = `${group}/${id}.json`;
+    assert(!items.has(path), `Duplicate bundle path: ${path}`);
+    items.set(path, json(value));
+    for (const exercise of exercises) {
+      assert(!exerciseBundles.has(exercise.id), `Duplicate exercise bundle: ${exercise.id}`);
+      exerciseBundles.set(exercise.id, [group, id]);
+    }
+  };
+
+  for (const chapter of deepChapters) {
+    add('deep', chapter.id, {
+      chapter,
+      sources: Object.fromEntries(chapter.sourceIds.map(id => [id, deepSources[id]])),
+      visuals: visualsForChapter(chapter.id),
+      coverage: Object.fromEntries(chapter.objectives.map(({id}) => [id, coverageLink(id)])),
+    });
+  }
+
+  const lessonMetadata = modules.flatMap((module, i) => {
+    const {id: moduleId, level} = module;
+    return [...module.lessons, {id: module.checkpoint_id}].map((meta, order) => {
+      const lesson = asLesson(meta.id);
+      const base = {id: lesson.id, title: lesson.shortTitle, goal: lesson.goal, moduleId, level, order: order + 1};
+      if (meta.id === module.checkpoint_id) {
+        const checkpoint = checkpoints.find(item => item.id === meta.id);
+        add('lesson', meta.id, {
+          lesson, checkpoint: true, moduleId: checkpoint.moduleId,
+          missions: missions.filter(mission => mission.moduleId === moduleId).map(mission => ({
+            mission, teaching: teachingForMission(mission),
+          })),
+        }, lesson.exercises);
+      } else {
+        const words = dictionary.filter(word => word.moduleId === moduleId);
+        const practice = practiceTopics.find(topic => topic.id === meta.id);
+        add('lesson', meta.id, {
+          lesson,
+          moduleId,
+          teaching: teachingForLesson(lesson, words),
+          theory: theoryExtensions.get(meta.id),
+          practice,
+        }, [...lesson.exercises, ...(practice?.exercises ?? [])]);
+      }
+      return {...base, prerequisites: meta.prerequisites, moduleOrder: i + 1};
+    });
+  });
+
+  for (const unit of academyUnits) {
+    add('academy', unit.id, {
+      unit,
+      workshops: academyWritingTasks.filter(task => task.unitId === unit.id && task.id !== unit.writing.id),
+      sources: Object.fromEntries(unit.sourceIds.map(id => [id, academySources[id]])),
+    }, [...unit.exercises, ...unit.checkpoint, ...unit.readings.flatMap(reading => reading.questions)]);
+  }
+  for (const unit of lifeUnits) add('life', unit.id, unit, unit.exercises);
+  const papers = [...catalog.examPapers.values()];
+  const examMetadata = [];
+  for (const id of new Set(papers.map(paper => paper.id))) {
+    const editions = papers.filter(paper => paper.id === id);
+    add('exam', id, {
+      editions,
+      profiles: Object.fromEntries(editions.map(({profileVersion}) => [
+        profileVersion, catalog.examProfiles.get(profileVersion),
+      ])),
+    });
+    examMetadata.push(identify(examPaperMap.get(id) ?? editions.at(-1)));
+  }
+  add('exam', 'legacy-b2', {legacy: examB2}, [
+    ...examB2.grammar, ...examB2.reading.flatMap(reading => reading.questions),
+  ]);
+  examMetadata.push({id: 'legacy-b2', title: examB2.title});
+  for (const {level} of levels) {
+    const words = dictionary.filter(word => word.moduleId.split('.')[0] === level);
+    add('dict', level, {words, recall: words.map(({id}) => catalog.wordRecall.get(id))});
+  }
+  for (const group of endingGroups) add('endings', group, endingCards.filter(card => card.group === group));
+
+  add('search', 'language', courseLanguageIndex);
+  add('search', 'glossary', romanianGlossary);
+  add('search', 'textbook', {
+    sources: deepSources,
+    chapters: buildTextbookIndex(deepChapters).map(({chapter, fields}) => ({
+      ...identify(chapter), strand: chapter.strand, summary: chapter.summary, fields,
+    })),
+  });
+  add('search', 'situations', {
+    life: lifeUnits.map(unit => {
+      const related = deepChapters.filter(chapter => chapter.legacyLessonIds.includes(unit.anchorLessonId));
+      return {
+        ...identify(unit), domain: unit.domain, goal: unit.goal,
+        chapterIds: related.map(({id}) => id),
+        normalized: normalizeTextbookSearch([
+          unit.title, unit.domain, unit.goal,
+          ...unit.words.flatMap(word => [word.ro, word.ru]),
+          ...unit.phrases.flatMap(phrase => [phrase.ro, phrase.ru]),
+          ...related.map(chapter => chapter.title),
+        ].join(' ')),
+      };
+    }),
+    academy: academyUnits.map(unit => ({...identify(unit), goals: unit.goals})),
+  });
+
+  const itemCount = items.size;
+  items.set('today.json', json(todayProjection()));
+  items.set('route.json', json(routeProjection()));
+  const bundlePaths = Object.fromEntries([...items].map(([path, contents]) => [
+    path, immutablePath(path, contents),
+  ]));
+  const index = {
+    courseVersion,
+    bundlePaths,
+    studyLevels,
+    deep: deepChapters.map((chapter, i) => ({
+      ...identify(chapter), order: i + 1, prerequisites: chapter.prerequisites,
+      objectiveIds: chapter.objectives.map(({id}) => id),
+    })),
+    modules: modules.map((module, i) => ({
+      ...identify(module), goal: module.outcome, order: i + 1, lexical_coverage: module.lexical_coverage,
+    })),
+    lessons: lessonMetadata,
+    academy: academyUnits.map(identify),
+    life: lifeUnits.map(identify),
+    exams: examMetadata,
+    exerciseOwner: Object.fromEntries([
+      ...exerciseOwner,
+      ...deepChapters.flatMap(chapter => chapter.exercises.map(({id}) => [id, chapter.id])),
+    ]),
+    fragmentOwners: {
+      exerciseBundles: Object.fromEntries(exerciseBundles),
+      words: Object.fromEntries(dictionary.map(word => [word.id, word.moduleId.split('.')[0]])),
+      endings: Object.fromEntries(endingCards.map(card => [card.id, card.group])),
+      missions: Object.fromEntries(missions.map(mission => [
+        mission.id, modules.find(module => module.id === mission.moduleId).checkpoint_id,
+      ])),
+      writing: Object.fromEntries([
+        ...academyWritingTasks.map(task => [task.id, ['academy', task.unitId]]),
+        ...examB2.writing.map(task => [task.id, ['exam', 'legacy-b2']]),
+      ]),
+    },
+    examProfile: catalog.examProfile,
+    lessonExercises: Object.fromEntries(catalog.lessonExercises),
+    productionCriteria: Object.fromEntries(catalog.productionCriteria),
+    checkpointIds: [...catalog.checkpointIds],
+    wordIds: [...catalog.wordIds],
+  };
+  const root = new Map([
+    ['index.json', json(index)],
+  ]);
+  const bundles = new Map([...items].map(([path, contents]) => [bundlePaths[path], contents]));
+  const contentHash = hashContent(new Map([...root, ...bundles]));
+
+  const write = (path, contents) => {
+    mkdirSync(dirname(path), {recursive: true});
+    writeFileSync(path, contents);
+  };
+  for (const [path, contents] of bundles) write(join(out, path), contents);
+  root.set('index.json', json({...index, contentHash}));
+  for (const [path, contents] of root) {
+    if (path !== 'index.json') write(join(out, path), contents);
+  }
+  write(join(out, 'index.json'), root.get('index.json'));
+  return {contentHash, itemCount, bundlePaths};
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const {values} = parseArgs({options: {
+    out: {type: 'string'},
+    'grading-only': {type: 'boolean'},
+  }});
+  if (values['grading-only']) {
+    const out = values.out ?? '.generated/server';
+    mkdirSync(out, {recursive: true});
+    const path = join(out, 'grading-catalog.json');
+    const temporary = path + '.' + process.pid + '.tmp';
+    try {
+      writeFileSync(temporary, json(gradingCatalog()));
+      renameSync(temporary, path);
+    } finally {
+      rmSync(temporary, {force: true});
+    }
+  } else {
+    const out = values.out ?? '.generated/content';
+    const {itemCount} = buildContentBundles(out);
+    console.log(`Wrote ${itemCount} content bundles to ${out}`);
+  }
+}

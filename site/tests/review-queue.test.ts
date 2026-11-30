@@ -23,17 +23,17 @@ const chapter = {
 } as DeepChapter;
 const wordId = 'A1.d001';
 const ending = endingCardMap.get('ending.verb.canta.1s')!;
-const catalog: Catalog = {
+const catalog = {
   exercises: new Map(), lessonIds: new Set(), wordIds: new Set([wordId]),
   missions: new Map(), lessonExercises: new Map(), studyChapters: new Map([[chapter.id, chapter]]),
   wordRecall: new Map([[wordId, {wordId, prompt: 'книга', answers: ['carte'], note: ''}]]),
-};
+} satisfies Catalog;
 const sources = [wordSource, endingSource, objectiveSource];
 const dayMs = 86_400_000;
 const anchor = Date.parse('2026-01-30T12:00:00Z');
 const atDay = (days: number) => new Date(anchor + days * dayMs).toISOString();
 
-function seed(activeCatalog = catalog) {
+function seed(activeCatalog: Catalog = catalog) {
   const {snapshot, append} = createAccumulator(activeCatalog);
   const record = (type: LearningEvent['type'], at: string, payload: LearningEvent['payload']) => {
     append(validateEvent({id: `event.${snapshot.events.length}`, type, at, payload}, activeCatalog, snapshot));

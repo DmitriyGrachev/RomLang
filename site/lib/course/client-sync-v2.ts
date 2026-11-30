@@ -1,7 +1,7 @@
 import {AccountScopeError} from './account-scope.ts';
 import {envelopeFromEvents, resumeEnvelope, type OrderKey} from './learning-state.ts';
 import type {LearningExportPage} from './learning-io.ts';
-import {validateEvent, type Catalog} from './records.ts';
+import {validateEvent, type GradingCatalog} from './record-engine.ts';
 import {coalesceLearningEvent, newLearningEvent, selectLearningBatch, type SyncState} from './sync.ts';
 import {retainCheckpointReceipts, type CachedBase, type LearningCache, type LearningCacheUpdate} from './learning-cache.ts';
 import {recoveryEventLimit, type LearningConflict, type RecoveryStore} from './recovery.ts';
@@ -27,7 +27,7 @@ function mergeEvents(first: LearningEvent[], second: LearningEvent[]) {
 }
 
 export function createLearningSyncV2(
-  transport: LearningTransportV2, catalog: Catalog, getCache: () => LearningCache | undefined,
+  transport: LearningTransportV2, catalog: GradingCatalog, getCache: () => LearningCache | undefined,
   recovery?: RecoveryStore, now = () => new Date().toISOString(),
   checkpointIds?: () => ReadonlySet<string>,
 ) {
@@ -492,6 +492,8 @@ export function createLearningSyncV2(
       if (locked) throw new AccountScopeError();
       await mergeQueue();
       const rejected = new Set(conflicts.map(item => item.event.id));
+      // A partial export carries only the outbox. Confirmed history the device still holds is not
+      // ordered or complete (edits, deletions, card prerequisites), so adding it could restore wrong data.
       const localEvents = mergeEvents(pending, local).filter(event => !rejected.has(event.id));
       return {events: mergeEvents(events, localEvents), conflicts, partial: Boolean(partialReason), partialReason};
     },

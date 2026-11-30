@@ -1,4 +1,4 @@
-import {validateEvent, type Catalog} from './records.ts';
+import {validateEvent, type GradingCatalog} from './record-engine.ts';
 import type {LearningEvent, Snapshot} from './types.ts';
 
 export class InvalidRequestError extends Error {}
@@ -12,7 +12,7 @@ export class InvalidEventError extends Error {
   }
 }
 
-export function validateIncomingEvent(event: LearningEvent, catalog: Catalog, snapshot: Snapshot) {
+export function validateIncomingEvent(event: LearningEvent, catalog: GradingCatalog, snapshot: Snapshot) {
   try {
     return validateEvent(event, catalog, snapshot);
   } catch (error) {

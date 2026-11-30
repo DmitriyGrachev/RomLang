@@ -48,7 +48,7 @@ export function seededRandom(seed) {
   };
 }
 
-export function generate(size, seed) {
+export function generate(size, seed, observeRaw) {
   const next = seededRandom(seed);
   const random = () => next() / 2 ** 32;
   const pick = values => values[Math.floor(random() * values.length)];
@@ -127,6 +127,7 @@ export function generate(size, seed) {
     const at = new Date(start + day * dayMs + Math.floor((progress - day) * 7_200_000)).toISOString();
     const id = Array.from({length: 4}, () => next().toString(16).padStart(8, '0')).join('');
     const raw = {id, at, ...(scheduled.get(i) ?? activity())};
+    observeRaw?.(raw);
     if (i >= size) {
       batch.push(raw);
       continue;
@@ -241,7 +242,7 @@ function benchmark(size, seed, accountScope) {
   return {size, accepted: events.length, mix, rejections, batchRejections, roundTrip, medians};
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+async function main() {
   const accountScope = await learningAccountScope('synthetic-benchmark');
   const {values} = parseArgs({options: {
     sizes: {type: 'string', default: '1000,5000,20000,50000'},
@@ -275,3 +276,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   if (values.json) writeFileSync(values.json, JSON.stringify(report, null, 2) + '\n');
 }
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

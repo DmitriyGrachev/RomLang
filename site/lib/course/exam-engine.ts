@@ -1,4 +1,5 @@
-import {gradeDeepAnswer} from './deep-engine.ts';
+import {gradeDeepAnswer} from './deep-grading.ts';
+import {contentReferenceError} from './content-reference.ts';
 import type {ExamPaper,ExamPart,ExamProfile,ExamReview,ExamSession} from './exam-types.ts';
 const fields=['communication','complexity','organization','accuracy'] as const;
 export const examWritingCriteria=[{key:'communication',label:'Эффективность общения и выполнение задачи'},{key:'complexity',label:'Языковой диапазон'},{key:'organization',label:'Организация и связность'},{key:'accuracy',label:'Точность'}];
@@ -47,18 +48,24 @@ function arrangeChoices(paper:ExamPaper,sessionId:string){
  }
 }
 
-export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,ExamPaper>,profile:ExamProfile,sessions:Record<string,ExamSession>,at:string,profiles?:Map<string,ExamProfile>):Record<string,unknown>{
+export function requestedExamProfileVersion(payload: Record<string, unknown>): string | undefined {
+  if (typeof payload.profileVersion === 'string') return payload.profileVersion;
+  const profile = payload.profile;
+  if (profile && typeof profile === 'object' && 'version' in profile) return String(profile.version);
+}
+
+export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,ExamPaper>,profile:ExamProfile,sessions:Record<string,ExamSession>,at:string,profiles?:Map<string,ExamProfile>,contentError=contentReferenceError):Record<string,unknown>{
  const action=text(p.action,30);const sessionId=id(p.sessionId);
  if(action==='start'){
   if(sessions[sessionId])throw new Error('Такая попытка уже существует');
-  const paperId=id(p.paperId);const paperVersion=text(p.paperVersion,30);const paper=papers.get(paperId+'@'+paperVersion);if(!paper)throw new Error('Версия пробника недоступна');
+  const paperId=id(p.paperId);const paperVersion=text(p.paperVersion,30);const paper=papers.get(paperId+'@'+paperVersion);if(!paper)throw contentError(paperId+'@'+paperVersion,'Версия пробника недоступна');
   if(p.mode!=='learning'&&p.mode!=='timed')throw new Error('Выбери режим пробника');
-  const requestedVersion=typeof p.profileVersion==='string'?p.profileVersion:
-   p.profile&&typeof p.profile==='object'&&'version' in p.profile?String(p.profile.version):undefined;
-  const version=requestedVersion??paper.profileVersion??profile.version;
-  if(paper.profileVersion&&version!==paper.profileVersion)throw new Error('Вариант относится к другой версии профиля');
+  const version=requestedExamProfileVersion(p)??paper.profileVersion??profile.version;
   const selectedProfile=version===profile.version?profile:profiles?.get(version);
-  if(!selectedProfile)throw new Error('Версия профиля этого пробника недоступна для восстановления');
+  if (paper.profileVersion && version !== paper.profileVersion) {
+   throw contentError(version, 'Вариант относится к другой версии профиля', selectedProfile ? 'constraint' : undefined);
+  }
+  if(!selectedProfile)throw contentError(version,'Версия профиля этого пробника недоступна для восстановления');
   const novel=!Object.values(sessions).some(s=>s.paper.id===paperId);
   const snapshot=structuredClone(paper);
   if(paper.balancedChoices)arrangeChoices(snapshot,sessionId);

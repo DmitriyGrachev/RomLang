@@ -1,6 +1,6 @@
 import {exerciseReport, independentMissionId} from './activity.ts';
-import {bucharestDay, dailyEventKey, dailyRetentionStart, shiftCalendarDay} from './daily-study.ts';
-import {createAccumulator, emptySnapshot, validateEvent, type Catalog} from './records.ts';
+import {bucharestDay, dailyEventKey, dailyRetentionStart, shiftCalendarDay} from './daily-event.ts';
+import {createAccumulator, emptySnapshot, validateEvent, type GradingCatalog} from './record-engine.ts';
 import type {LearningEvent, Snapshot} from './types.ts';
 
 export type OrderKey = {at: string; createdAt: string; id: string};
@@ -33,7 +33,7 @@ export function toWire<T>(value: T): T {
   return JSON.parse(JSON.stringify(value));
 }
 
-function fold(c: Catalog, snapshot: Snapshot, env: Omit<LearningEnvelope, 'state'>, history?: {lastKey?: OrderKey}) {
+function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope, 'state'>, history?: {lastKey?: OrderKey}) {
   const {derived} = env;
   const accumulator = createAccumulator(c, [], {snapshot, xpItems: env.xpItems}, false);
   const missionDone = new Set(Object.keys(derived.missionDone));
@@ -148,7 +148,7 @@ function fold(c: Catalog, snapshot: Snapshot, env: Omit<LearningEnvelope, 'state
 }
 
 // The journal's last key fixes the daily retention window before replay starts.
-export function createLearningReplay(c: Catalog, lastKey: OrderKey | undefined) {
+export function createLearningReplay(c: GradingCatalog, lastKey: OrderKey | undefined) {
   return fold(c, emptySnapshot(), {
     xpItems: [],
     derived: {missionDone: {}, daily: {}, streakBefore: 0, reports: []},
@@ -157,7 +157,7 @@ export function createLearningReplay(c: Catalog, lastKey: OrderKey | undefined) 
   }, {lastKey});
 }
 
-export function envelopeFromEvents(c: Catalog, ordered: OrderedEvent[]): LearningEnvelope {
+export function envelopeFromEvents(c: GradingCatalog, ordered: OrderedEvent[]): LearningEnvelope {
   const replay = createLearningReplay(c, ordered.at(-1)?.key);
   ordered.forEach(replay.appendStored);
   return replay.envelope();
@@ -166,7 +166,7 @@ export function envelopeFromEvents(c: Catalog, ordered: OrderedEvent[]): Learnin
 // The caller retains its accepted IDs across resume. Check a pending event's ID
 // before append, then record it only after 'applied'. Rebuild from the deduplicated
 // journal on 'needs-rebuild'. The envelope carries no record of discarded IDs.
-export function resumeEnvelope(c: Catalog, env: LearningEnvelope): {
+export function resumeEnvelope(c: GradingCatalog, env: LearningEnvelope): {
   append(event: LearningEvent, key: OrderKey): 'applied' | 'needs-rebuild';
   appendProvisional(event: LearningEvent, key: OrderKey): void;
   envelope(): LearningEnvelope;

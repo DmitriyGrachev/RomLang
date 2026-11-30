@@ -6,6 +6,9 @@ import {readPracticeDraft} from './practice-draft.ts';
 import type {Catalog} from './records.ts';
 import type {Snapshot, WordReviewState} from './types.ts';
 
+// Queue selection uses full chapters to choose recovery exercises.
+type ReviewCatalog = Omit<Catalog, 'studyChapters'> & {studyChapters?: Map<string, DeepChapter>};
+
 export type ReviewKind = 'word' | 'ending' | 'objective';
 export type ReviewItem = {
   key: string;
@@ -20,7 +23,7 @@ export type ReviewItem = {
 };
 export interface ReviewSource {
   kind: ReviewKind;
-  items(snapshot: Snapshot, now: number, catalog: Catalog, accountScope?: string | null): ReviewItem[];
+  items(snapshot: Snapshot, now: number, catalog: ReviewCatalog, accountScope?: string | null): ReviewItem[];
 }
 
 export const maintenanceSteps = [60, 120, 240] as const;
@@ -176,7 +179,7 @@ function compareDuration(a: ReviewItem, b: ReviewItem): number {
 }
 
 export function buildDailyQueue(
-  sources: ReviewSource[], snapshot: Snapshot, catalog: Catalog, now: number, budgetMinutes: number, accountScope?: string | null,
+  sources: ReviewSource[], snapshot: Snapshot, catalog: ReviewCatalog, now: number, budgetMinutes: number, accountScope?: string | null,
 ): {items: ReviewItem[]; totalDue: number; minutes: number} {
   const byKind = new Map<ReviewKind, ReviewItem[]>();
   let totalDue = 0;
