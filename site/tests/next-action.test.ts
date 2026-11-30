@@ -143,7 +143,18 @@ test('check uses the engine cooldown and offers a due retention task before inde
   assert.equal(studyReviewMode(first.id, history, now + day, compact), legacyEngine.studyReviewMode(first.id, history, now + day, first));
   assert.deepStrictEqual(chapterCheckTarget(first.id, history, now, compact), {page: 'deep-practice', id: first.id + '~control'});
   assert.deepStrictEqual(chapterCheckTarget(first.id, history, now + day, compact), {page: 'deep-practice', id: first.id + '~retention'});
-  assert.deepStrictEqual(chapterCheckTarget(first.id, history.slice(0, 1), now + day), {page: 'deep-practice', id: first.id + '~retention'});
+  assert.deepStrictEqual(chapterCheckTarget(first.id, history.slice(0, 1), now + day, compact), {page: 'deep-practice', id: first.id + '~retention'});
+});
+
+test('check after one correct and one wrong control answer goes to retention, not exhausted control', () => {
+  const first = deepChapters[0];
+  const controls = first.exercises.filter(item => item.mode === 'control').slice(0, 2);
+  const history: StudyEvidence[] = [];
+  history.push(receipt(first, controls[0], history, now, controls[0].answers[0]));
+  history.push(receipt(first, controls[1], history, now + 1, 'răspuns greșit'));
+  const compact = projected(first.id);
+  assert.equal(legacyEngine.studyReviewMode(first.id, history, now + day, first), 'retention');
+  assert.deepStrictEqual(chapterCheckTarget(first.id, history, now + day, compact), {page: 'deep-practice', id: first.id + '~retention'});
 });
 
 test('replay of a completed lesson or checkpoint emits the RouteView resets before opening', () => {
