@@ -1,11 +1,11 @@
 import {replayIntent} from './activity.ts';
 import {dailyStudyTarget, studyContinuation} from './daily-study.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
-import {objectiveReviewSchedules, studyReviewMode} from './deep-progress.ts';
+import {objectiveProgress, objectiveReviewSchedules, studyReviewMode} from './deep-progress.ts';
 import type {StudyEvidence} from './deep-types.ts';
 import type {ReadingPlace} from './reading-place.ts';
 import {chapterLearningState, chapterNextAction, resumableStudySession, type StudyProgressChapter} from './study-navigation.ts';
-import type {StudySessionState} from './study-session-core.ts';
+import {studySessionStep, type StudySessionState} from './study-session-core.ts';
 
 type ContinuationState = {
   study: readonly StudyEvidence[];
@@ -29,7 +29,8 @@ export function courseContinuation<Chapter extends StudyProgressChapter & {order
     event.chapterVersion === DEEP_VERSION && byId.has(event.chapterId)
       && (event.action === 'attempt' || event.action === 'read')
       ? Math.max(latest, Date.parse(event.at) || 0) : latest, 0) : 0;
-  const savedChapter = saved && (byId.get(saved.route.source) ?? byId.get(saved.items[0]?.chapterId));
+  const step = saved && studySessionStep(saved);
+  const savedChapter = step && byId.get(step.item.chapterId);
   const chapter = savedChapter ?? (place && place.at >= latestWorkAt ? bookmark : undefined)
     ?? studyContinuation(chapters, state.study)?.chapter;
   if (!chapter) return;
@@ -46,6 +47,26 @@ export function chapterCheckTarget(
 ): {page: 'deep-practice'; id: string} {
   const mode = studyReviewMode(chapterId, history, Number(now), chapter);
   return {page: 'deep-practice', id: chapterId + (mode === 'retention' ? '~retention' : '~control')};
+}
+
+export function completedChapterCount(
+  chapters: readonly Parameters<typeof objectiveProgress>[0][],
+  history: readonly StudyEvidence[],
+  now: Date | number,
+): number {
+  const cutoff = Number(now);
+  const byChapter = new Map<string, StudyEvidence[]>();
+  for (const event of history) {
+    if (event.chapterVersion !== DEEP_VERSION || event.action !== 'attempt' || !(Date.parse(event.at) <= cutoff)) continue;
+    const events = byChapter.get(event.chapterId);
+    if (events) events.push(event);
+    else byChapter.set(event.chapterId, [event]);
+  }
+  return chapters.filter(chapter => {
+    const events = byChapter.get(chapter.id);
+    if (!events || !chapter.objectives.length) return false;
+    return objectiveProgress(chapter, events).every(objective => objective.retained);
+  }).length;
 }
 
 export function replayEntry(_kind: 'lesson' | 'checkpoint', id: string) {

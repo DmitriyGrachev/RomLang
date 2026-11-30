@@ -89,6 +89,14 @@ test('the import walk reports the route to a prohibited dependency', () => {
     /deep-engine\.ts → lib\/course\/coverage-material\.ts → content\/coverage\/.*\.json/);
 });
 
+test('Today imports no course JSON, data.ts or server catalog at runtime', () => {
+  assertCatalogFree([
+    'app/screens/TodayPage.tsx',
+    'lib/course/view-data/today.ts',
+    'lib/course/view-data/today-content.ts',
+  ]);
+});
+
 test('import.meta.glob in a guarded module is rejected', () => {
   assert.throws(() => assertCatalogFree(['tests/fixtures/glob-import-probe.ts']), /import\.meta\.glob/);
 });
