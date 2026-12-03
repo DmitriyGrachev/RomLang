@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { register } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { after, test } from 'node:test';
+import { after, test, type TestContext } from 'node:test';
 import { act, createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Learning } from '../app/components/useLearning';
@@ -17,7 +17,10 @@ import { deepChapterMap, deepChapters, studyLevels } from '../lib/course/deep.ts
 import type { DeepExercise, StudyEvidence, StudyLevel } from '../lib/course/deep-types.ts';
 import { emptySnapshot } from '../lib/course/record-engine.ts';
 import { chapterLearningState } from '../lib/course/study-navigation.ts';
-import { levelRows, loadPath, pathDestination, pathProgress, pathSections, pathTargetId, resolvePathTarget, searchPath } from '../lib/course/view-data/path.ts';
+import {
+  levelRows, loadPath, pathDestination, pathProgress, pathReturnTargets, pathScrollDelta, pathSections,
+  pathTargetId, resolvePathTarget, searchPath, validatePathPosition,
+} from '../lib/course/view-data/path.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
 import { todayRoot } from './fixtures/today-dom.ts';
 
@@ -74,7 +77,7 @@ test('all chapters are available to a new learner, with a prerequisite hint and 
   assert(later.missing.length > 0);
   const output = renderToStaticMarkup(createElement(PathLevel, {
     level: later.level, sections: sectionsFor(later.level), nextId: later.id,
-    onAction: noop, onJump: noop, onManualExpand: noop,
+    onAction: noop, onJump: noop,
   }));
   assert.match(output, /Рекомендуем сначала:/);
   assert.match(output, /aria-current="step"/);
@@ -175,7 +178,7 @@ test('section assignments, all 48 checkpoints and sections without chapters foll
   }
   const empty = sections.find(section => section.id === 'A2.6')!;
   const output = renderToStaticMarkup(createElement(PathLevel, {
-    level: 'A2', sections: [empty], onAction: noop, onJump: noop, onManualExpand: noop,
+    level: 'A2', sections: [empty], onAction: noop, onJump: noop,
   }));
   assert.match(output, /Ситуация · /);
   assert.match(output, /Проверка раздела/);
@@ -188,7 +191,7 @@ test('opening any of the five levels downloads only three shared files and zero 
     const progress = pathProgress(index, route, today, []);
     const sections = pathSections(level, progress.levels.find(item => item.id === level)!.chapters, index, route);
     const nextId = sections[0].entries[0]?.chapter.id;
-    renderToStaticMarkup(createElement(PathLevel, { level, sections, nextId, onAction: noop, onJump: noop, onManualExpand: noop }));
+    renderToStaticMarkup(createElement(PathLevel, { level, sections, nextId, onAction: noop, onJump: noop }));
     assert.equal(requests.filter(path => path.includes('/deep/')).length, 0, level);
     assert.deepEqual(requests, ['/content/index.json', `/content/${bundlePaths['route.json']}`, `/content/${bundlePaths['today.json']}`]);
   }
@@ -219,7 +222,7 @@ test('search finds chapters, material rows and module titles from other levels',
   const hit = searchPath(query, search, 'A1', all, index).find(result => result.sectionId === 'A2.6' && !result.chapterId);
   assert.deepEqual(hit, { level: 'A2', title: query, sectionId: 'A2.6', target: pathTargetId('section-A2.6') });
   const output = renderToStaticMarkup(createElement(PathLevel, {
-    level: 'A2', sections: sectionsFor('A2'), jump: hit, onAction: noop, onJump: noop, onManualExpand: noop,
+    level: 'A2', sections: sectionsFor('A2'), jump: hit, onAction: noop, onJump: noop,
   }));
   assert.match(output, /id="path-section-A2\.6" aria-expanded="true"/);
   assert.equal(searchPath('G.B2.32', search, 'A1', sections, index)[0].target, pathTargetId('G.B2.32'));
@@ -260,51 +263,182 @@ test('the B2 situation title has a Romanian language and font marker', () => {
   const sections = sectionsFor('B2');
   const sectionId = sections[4].id;
   const output = renderToStaticMarkup(createElement(PathLevel, {
-    level: 'B2', sections, onAction: noop, onJump: noop, onManualExpand: noop,
+    level: 'B2', sections, onAction: noop, onJump: noop,
     jump: { level: 'B2', sectionId, title: sections[4].title, target: pathTargetId('section-' + sectionId) },
   }));
   assert.match(output, /Ситуация · <span lang="ro" class="rl-ds-ro">Spațiul comun: propunere și obiecție<\/span>/);
 });
 
-test('Path selects the URL level, restores its chapter and scroll target by account, and tolerates blocked storage', async t => {
+function mountPath(t: TestContext) {
   t.mock.method(globalThis, 'fetch', (path: string) =>
     Promise.resolve(new Response(readFileSync(join(directory, decodeURI(path.slice('/content/'.length))), 'utf8'))));
   const { container, root, close } = todayRoot();
   const storage = new Map<string, string>();
-  const scrolled: string[] = [];
+  const viewportActions: unknown[] = [];
+  const targets = new Map<string, { getBoundingClientRect: () => { top: number; height: number } }>();
   const frames = new Map<number, FrameRequestCallback>();
   let lastFrame = 0;
   Object.assign(window, {
     requestAnimationFrame: (callback: FrameRequestCallback) => { frames.set(++lastFrame, callback); return lastFrame; },
     cancelAnimationFrame: (frame: number) => frames.delete(frame),
+    innerHeight: 844,
+    scrollBy: (options: ScrollToOptions) => viewportActions.push(['scrollBy', options]),
+    scrollTo: (options: ScrollToOptions) => viewportActions.push(['scrollTo', options]),
   });
   let blocked = false;
   Object.defineProperty(window, 'sessionStorage', {
     get() {
       if (blocked) throw new DOMException('Storage blocked', 'SecurityError');
-      return { getItem: (key: string) => storage.get(key), setItem: (key: string, value: string) => storage.set(key, value) };
+      return {
+        getItem: (key: string) => storage.get(key) ?? null,
+        setItem: (key: string, value: string) => storage.set(key, value),
+        removeItem: (key: string) => storage.delete(key),
+      };
     },
   });
   Object.assign(document, {
-    getElementById: (id: string) => ({
-      scrollIntoView: () => { scrolled.push(id); },
-    }),
+    getElementById: (id: string) => targets.get(id),
+    querySelector: () => null,
   });
 
   const navigate = t.mock.fn();
   const learnerSnapshot = emptySnapshot();
-  const chapter = sectionsFor('A1')[0].entries[0].chapter;
-  const chapterButton = () => container.findButton(chapter.title);
-  const lessonButton = () => container.findButton('Урок');
   const show = (levelId?: string, accountScope = 'account-a') =>
     act(() => root.render(createElement(PathPage, {
       learning: { snapshot: learnerSnapshot, accountScope } as Learning, navigate, levelId,
     })));
+  function flushFrames() {
+    for (const [frame, callback] of frames) {
+      frames.delete(frame);
+      callback(0);
+    }
+  }
+  function stubTarget(id: string, top: number, height: number) {
+    const node = {
+      getClientRects: () => [{}],
+      getBoundingClientRect: () => ({ top, height }),
+      focus: (options: FocusOptions) => viewportActions.push(['focus', id, options]),
+    };
+    targets.set(id, node);
+    return node;
+  }
+  function stubRowButton(label: string, top: number) {
+    const button = container.findButton(label)!;
+    return Object.assign(button, { closest: () => ({ getBoundingClientRect: () => ({ top }) }) });
+  }
+  return {
+    container, root, close, navigate, show, storage, viewportActions, flushFrames, stubTarget, stubRowButton,
+    blockStorage: () => { blocked = true; },
+  };
+}
+
+const positionKey = (level: StudyLevel) => 'romlang:path-position:account-a:' + level;
+
+test('switching levels keeps focus on the level button and restores expansion without moving the viewport', async t => {
+  const path = mountPath(t);
+  const section = sectionsFor('B2').find(item => item.entries.some(({ chapter }) => chapter.id === 'G.B2.31'))!;
+  const entry = section.entries.find(({ chapter }) => chapter.id === 'G.B2.31')!;
+  const target = pathTargetId(entry.chapter.id);
+  path.storage.set(positionKey('B2'), JSON.stringify({ sectionId: section.id, chapterId: entry.chapter.id, target }));
+  path.stubTarget(target, 1100, 60);
+  try {
+    await path.show('A0');
+    const button = path.container.findButton('B2')!;
+    const focus = t.mock.fn();
+    Object.assign(button, { focus });
+    await act(() => button.click());
+    await path.show('B2');
+    assert.deepEqual(path.navigate.mock.calls[0].arguments, ['course', 'B2', { replace: true }]);
+    assert.deepEqual(focus.mock.calls[0]?.arguments, [{ preventScroll: true }]);
+    assert.equal(path.container.findButton('B2'), button);
+    assert.ok(path.container.findButton(entry.chapter.title));
+    assert.ok(path.container.findButton('Урок'));
+    path.flushFrames();
+    assert.deepEqual(path.viewportActions, []);
+  } finally {
+    await path.close();
+  }
+});
+
+test('Back from a mock exam restores the activated row offset and focuses it', async t => {
+  const path = mountPath(t);
+  const chapter = sectionsFor('B2')[0].entries[0].chapter;
+  const target = pathTargetId('B2', 'mock-exam');
+  path.stubTarget(pathTargetId(chapter.id), 1110, 60);
+  path.stubTarget(target, 1800, 52);
+  try {
+    await path.show('B2');
+    await act(() => path.container.findButton(chapter.title)?.click());
+    await act(() => path.stubRowButton('Пробный экзамен', 635).click());
+    assert.deepEqual(path.navigate.mock.calls[0].arguments, ['exam-lab', undefined]);
+    assert.equal(JSON.parse(path.storage.get(positionKey('B2'))!).target, target);
+    assert.equal(JSON.parse(path.storage.get(positionKey('B2'))!).top, 635);
+
+    await act(() => path.root.render(null));
+    await path.show('B2');
+    path.flushFrames();
+    assert.deepEqual(path.viewportActions, [
+      ['scrollBy', { top: 1165, behavior: 'instant' }],
+      ['focus', target, { preventScroll: true }],
+    ]);
+  } finally {
+    await path.close();
+  }
+});
+
+test('a stale Path chapter is discarded and the current chapter opens', async t => {
+  const path = mountPath(t);
+  const section = sectionsFor('A0')[0];
+  path.storage.set(positionKey('A0'), JSON.stringify({
+    sectionId: section.id, chapterId: 'G.A9.99', target: pathTargetId('G.A9.99'),
+  }));
+  try {
+    await path.show('A0');
+    assert.ok(path.container.findButton('Урок'));
+    assert.equal(path.storage.has(positionKey('A0')), false);
+  } finally {
+    await path.close();
+  }
+});
+
+test('Path validates the stored chapter, section and target, and accepts an explicit collapse', () => {
+  const sections = sectionsFor('B2');
+  const section = sections[0];
+  const chapterId = section.entries[0].chapter.id;
+  const position = { sectionId: section.id, chapterId, target: pathTargetId(chapterId, 'lesson'), top: 300 };
+  assert.deepEqual(validatePathPosition(position, 'B2', sections), position);
+  assert.equal(validatePathPosition({ ...position, chapterId: 'G.A9.99' }, 'B2', sections), undefined);
+  assert.equal(validatePathPosition({ ...position, sectionId: sections[1].id }, 'B2', sections), undefined);
+  assert.equal(validatePathPosition({ ...position, target: pathTargetId(chapterId, 'missing') }, 'B2', sections), undefined);
+  const collapsed = { sectionId: section.id, chapterId: null, target: pathTargetId(chapterId) };
+  assert.equal(validatePathPosition(collapsed, 'B2', sections)?.chapterId, null);
+});
+
+test('Path return clamps a row above the bottom bar and falls back to the expanded chapter', () => {
+  const chapterId = 'G.B2.01';
+  const target = pathTargetId('B2', 'mock-exam');
+  assert.deepEqual(pathReturnTargets({ chapterId, target, top: 760 }), [
+    { id: target, top: 760 },
+    { id: pathTargetId(chapterId), top: undefined },
+  ]);
+  assert.equal(pathScrollDelta({ top: 1000, height: 50 }, 780, 760), 270);
+  assert.equal(pathScrollDelta({ top: 1000, height: 50 }, 780, -15), 1000);
+});
+
+test('Path restores the chosen lesson by account and tolerates blocked storage', async t => {
+  const path = mountPath(t);
+  const { close, container, navigate, root, show, viewportActions } = path;
+  const chapter = sectionsFor('A1')[0].entries[0].chapter;
+  const target = pathTargetId(chapter.id, 'lesson');
+  path.stubTarget(target, 760, 50);
+  const chapterButton = () => container.findButton(chapter.title);
+  const lessonButton = () => container.findButton('Урок');
   try {
     await show('invalid');
     assert.ok(container.findButton(first.title));
     const levelButton = container.findButton('A1');
     assert.ok(levelButton);
+    Object.assign(levelButton, { focus: noop });
     await act(() => levelButton.click());
     assert.deepEqual(navigate.mock.calls[0].arguments, ['course', 'A1', { replace: true }]);
 
@@ -313,33 +447,33 @@ test('Path selects the URL level, restores its chapter and scroll target by acco
     assert.equal(lessonButton(), undefined);
     await act(() => chapterButton()?.click());
     assert.ok(lessonButton());
-    await act(() => lessonButton()?.click());
+    await act(() => path.stubRowButton('Урок', 700).click());
     assert.deepEqual(navigate.mock.calls[1].arguments, ['learn', chapter.id]);
 
     await act(() => root.render(null));
     await show('A1');
     assert.ok(lessonButton());
-    assert.equal(frames.size, 1);
-    for (const [frame, scroll] of frames) {
-      frames.delete(frame);
-      scroll(0);
-    }
-    assert.deepEqual(scrolled, [pathTargetId(chapter.id)]);
+    path.flushFrames();
+    assert.deepEqual(viewportActions, [
+      ['scrollBy', { top: 60, behavior: 'instant' }],
+      ['focus', target, { preventScroll: true }],
+    ]);
 
     await show('B2');
     assert.ok(container.findButton('Пробный экзамен'));
     assert.equal(chapterButton(), undefined);
     await show('A1', 'account-b');
     assert.equal(lessonButton(), undefined);
-    assert.deepEqual(scrolled, [pathTargetId(chapter.id)]);
+    path.flushFrames();
+    assert.equal(viewportActions.length, 2);
 
-    blocked = true;
+    path.blockStorage();
     await show('A1', 'account-a');
     assert.ok(chapterButton());
     assert.equal(lessonButton(), undefined);
     await act(() => chapterButton()?.click());
     assert.ok(lessonButton());
-    await act(() => lessonButton()?.click());
+    await act(() => path.stubRowButton('Урок', 700).click());
     assert.deepEqual(navigate.mock.calls[2].arguments, ['learn', chapter.id]);
   } finally {
     await close();

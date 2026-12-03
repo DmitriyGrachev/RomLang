@@ -167,24 +167,59 @@ export function pathSections(
 
 export const pathTargetId = (id: string, row?: string) => 'path-' + id + (row ? '-' + row : '');
 
-export type PathPosition = { sectionId?: string; chapterId?: string; target: string };
+export type PathPosition = { sectionId?: string; chapterId: string | null; target: string; top?: number };
+
+export function validatePathPosition(value: unknown, level: StudyLevel, sections: PathSection[]): PathPosition | undefined {
+  if (!value || typeof value !== 'object') return;
+  const { sectionId, chapterId = null, target, top } = value as Partial<PathPosition>;
+  if (typeof target !== 'string' ||
+    (sectionId !== undefined && typeof sectionId !== 'string') ||
+    (chapterId !== null && typeof chapterId !== 'string') ||
+    (top !== undefined && !Number.isFinite(top))) return;
+
+  const levelSections = sections.filter(section => section.level === level);
+  const chapterSection = chapterId === null ? undefined : levelSections.find(section =>
+    section.entries.some(({ chapter }) => chapter.id === chapterId));
+  if (chapterId !== null && (!chapterSection || (sectionId !== undefined && chapterSection.id !== sectionId))) return;
+  if (sectionId !== undefined && !levelSections.some(section => section.id === sectionId)) return;
+
+  const matchesRow = (owner: string, rows: PathRow[]) => rows.some(row => target === pathTargetId(owner, row.key));
+  const targetExists = target === pathTargetId('level-' + level) || matchesRow(level, levelRows(level)) ||
+    levelSections.some(section => target === pathTargetId('section-' + section.id) ||
+      matchesRow(section.id, section.end) ||
+      section.entries.some(({ chapter, rows }) => target === pathTargetId(chapter.id) || matchesRow(chapter.id, rows)));
+  if (targetExists) return { sectionId: sectionId ?? chapterSection?.id, chapterId, target, top };
+}
+
+export function pathReturnTargets(position: PathPosition) {
+  return [
+    { id: position.target, top: position.top },
+    ...(position.chapterId ? [{ id: pathTargetId(position.chapterId), top: undefined }] : []),
+  ];
+}
+
+export function pathScrollDelta(row: Pick<DOMRect, 'top' | 'height'>, visibleBottom: number, savedTop = row.top) {
+  const maxTop = Math.max(0, visibleBottom - row.height);
+  return row.top - Math.max(0, Math.min(savedTop, maxTop));
+}
 
 function pathPositionKey(accountScope: string | null, level: StudyLevel) {
   return `romlang:path-position:${accountScope ?? 'guest'}:${level}`;
 }
 
-export function readPathPosition(accountScope: string | null, level: StudyLevel): PathPosition | undefined {
+export function readPathPosition(accountScope: string | null, level: StudyLevel): unknown {
   try {
     const stored = window.sessionStorage.getItem(pathPositionKey(accountScope, level));
     if (!stored) return;
-    const position: unknown = JSON.parse(stored);
-    if (!position || typeof position !== 'object') return;
-    const { sectionId, chapterId, target } = position as Partial<PathPosition>;
-    if (typeof target === 'string' &&
-      (sectionId === undefined || typeof sectionId === 'string') &&
-      (chapterId === undefined || typeof chapterId === 'string')) {
-      return { sectionId, chapterId, target };
-    }
+    return JSON.parse(stored) as unknown;
+  } catch {
+    // The browser may disable session storage.
+  }
+}
+
+export function clearPathPosition(accountScope: string | null, level: StudyLevel) {
+  try {
+    window.sessionStorage.removeItem(pathPositionKey(accountScope, level));
   } catch {
     // The browser may disable session storage.
   }

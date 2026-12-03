@@ -136,6 +136,10 @@
   padding: 10px 16px;
 }
 
+.rl-path-row:focus-visible {
+  outline-offset: -2px;
+}
+
 .rl-path-row-heading {
   display: flex;
   align-items: baseline;

@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import {
-  levelRows, pathStatusLabels, pathTargetId, readPathPosition, savePathPosition,
+  clearPathPosition, levelRows, pathReturnTargets, pathScrollDelta, pathStatusLabels, pathTargetId,
+  readPathPosition, savePathPosition, validatePathPosition,
   type PathAction, type PathPosition, type PathRow, type PathSearchResult, type PathSection,
 } from '../../lib/course/view-data/path.ts';
 import type { StudyLevel } from '../../lib/course/deep-types.ts';
@@ -19,54 +20,60 @@ export function ChapterTitle({ title }: { title: string }) {
     : part);
 }
 
-export function PathLevel({ level, sections, nextId, accountScope = null, onAction, jump, onJump, onManualExpand }: {
+export function PathLevel({ level, sections, nextId, accountScope = null, onAction, restore = true, jump, onJump }: {
   level: StudyLevel;
   sections: PathSection[];
   nextId?: string;
   accountScope?: string | null;
   onAction: (action: PathAction) => void;
+  restore?: boolean;
   jump?: PathSearchResult;
   onJump: (target: PathSearchResult) => void;
-  onManualExpand: () => void;
 }) {
-  const [expanded, setExpanded] = useState(() => readPathPosition(accountScope, level));
-  const restoreTarget = useRef(expanded?.target);
-  const jumpSection = jump && (jump.sectionId ??
-    sections.find(section => section.entries.some(entry => entry.chapter.id === jump.chapterId))?.id);
+  const [stored] = useState(() => readPathPosition(accountScope, level));
+  const [remembered] = useState(() => validatePathPosition(stored, level, sections));
+  const [searchPosition] = useState(() => jump && validatePathPosition(jump, level, sections));
+  const [expanded, setExpanded] = useState(searchPosition ?? remembered);
   const defaultSection = sections.find(section => section.entries.some(entry => entry.chapter.id === nextId))
     ?? sections[0];
-  const openSection = jump ? jumpSection : expanded ? expanded.sectionId : defaultSection?.id;
-  const openChapter = jump ? jump.chapterId : expanded ? expanded.chapterId :
-    defaultSection?.entries.find(entry => entry.chapter.id === nextId)?.chapter.id;
+  const openSection = expanded ? expanded.sectionId : defaultSection?.id;
+  const openChapter = expanded ? expanded.chapterId :
+    defaultSection?.entries.find(entry => entry.chapter.id === nextId)?.chapter.id ?? null;
   useEffect(() => {
+    if (stored !== undefined && !remembered) clearPathPosition(accountScope, level);
     if (jump) {
-      restoreTarget.current = undefined;
-      savePathPosition(accountScope, level, { sectionId: jumpSection, chapterId: jump.chapterId, target: jump.target });
+      if (searchPosition) savePathPosition(accountScope, level, searchPosition);
       const target = document.getElementById(jump.target);
       target?.focus({ preventScroll: true });
       target?.scrollIntoView({ block: 'nearest' });
       return;
     }
-    const targetId = restoreTarget.current;
-    if (!targetId) return;
+    if (!restore || !remembered) return;
     // History traversal restores its saved scroll position after popstate.
     const frame = window.requestAnimationFrame(() => {
-      restoreTarget.current = undefined;
-      document.getElementById(targetId)?.scrollIntoView({ block: 'nearest' });
+      for (const { id, top } of pathReturnTargets(remembered)) {
+        const target = document.getElementById(id);
+        if (!target?.getClientRects().length) continue;
+        const nav = document.querySelector('.rl-shell-nav');
+        const visibleBottom = nav && getComputedStyle(nav).position === 'fixed'
+          ? nav.getBoundingClientRect().top : window.innerHeight;
+        const delta = pathScrollDelta(target.getBoundingClientRect(), visibleBottom, top);
+        if (delta) window.scrollBy({ top: delta, behavior: 'instant' });
+        target.focus({ preventScroll: true });
+        return;
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [accountScope, jump, jumpSection, level]);
+  }, [accountScope, jump, level, remembered, restore, searchPosition, stored]);
 
   function expand(position: PathPosition) {
     setExpanded(position);
     savePathPosition(accountScope, level, position);
-    onManualExpand();
   }
 
-  function openAction(action: PathAction) {
-    const target = jump?.target ?? expanded?.target ??
-      (openChapter ? pathTargetId(openChapter) : pathTargetId(openSection ? 'section-' + openSection : 'level-' + level));
-    savePathPosition(accountScope, level, { sectionId: openSection, chapterId: openChapter, target });
+  function openAction(action: PathAction, target: string, top: number) {
+    savePathPosition(accountScope, level, { sectionId: openSection, chapterId: openChapter, target, top });
     onAction(action);
   }
 
@@ -79,7 +86,9 @@ export function PathLevel({ level, sections, nextId, accountScope = null, onActi
       return <Panel key={section.id} className="rl-path-section">
         <h2>
           <button type="button" id={headingId} aria-expanded={isOpen} aria-controls={bodyId}
-            className="rl-path-disclosure" onClick={() => expand({ sectionId: isOpen ? undefined : section.id, target: headingId })}>
+            className="rl-path-disclosure" onClick={() => expand({
+              sectionId: isOpen ? undefined : section.id, chapterId: null, target: headingId,
+            })}>
             <span><small>Раздел {i + 1}{section.entries.length > 0 && ` · ${done} / ${section.entries.length} глав зачтено`}</small>
               <strong>{section.title}</strong></span>
             <ChevronDown size={18} aria-hidden="true" />
@@ -99,7 +108,7 @@ export function PathLevel({ level, sections, nextId, accountScope = null, onActi
                     aria-current={current ? 'step' : undefined}
                     onClick={() => expand({
                       sectionId: section.id,
-                      chapterId: chapterOpen ? undefined : chapter.id,
+                      chapterId: chapterOpen ? null : chapter.id,
                       target: pathTargetId(chapter.id),
                     })}>
                     <span className="rl-ds-number rl-path-chapter-number">{String(chapter.position).padStart(2, '0')}</span>
@@ -138,14 +147,19 @@ export function PathLevel({ level, sections, nextId, accountScope = null, onActi
 function PathRows({ rows, ownerId, onAction }: {
   rows: PathRow[];
   ownerId: string;
-  onAction: (action: PathAction) => void;
+  onAction: (action: PathAction, target: string, top: number) => void;
 }) {
   if (!rows.length) return null;
   return <ul className="rl-path-rows">{rows.map(row => {
     const primary = row.actions.length === 1 && row.actions[0].title === row.title ? row.actions[0] : undefined;
-    return <li key={row.key} className="rl-path-row" id={pathTargetId(ownerId, row.key)} tabIndex={-1}>
+    const target = pathTargetId(ownerId, row.key);
+    function follow(action: PathAction, button: HTMLButtonElement) {
+      const row = button.closest('.rl-path-row')!;
+      onAction(action, target, row.getBoundingClientRect().top);
+    }
+    return <li key={row.key} className="rl-path-row" id={target} tabIndex={-1}>
       <div className="rl-path-row-heading">
-        {primary ? <button type="button" onClick={() => onAction(primary)}>
+        {primary ? <button type="button" onClick={event => follow(primary, event.currentTarget)}>
           <span><ChapterTitle title={row.title} /></span><ArrowRight size={16} aria-hidden="true" />
         </button> : <strong><ChapterTitle title={row.title} /></strong>}
         {row.label && <small className="rl-path-label">{row.label}</small>}
@@ -153,7 +167,7 @@ function PathRows({ rows, ownerId, onAction }: {
       {row.detail && <p>{row.detail}</p>}
       {!primary && <ul className="rl-path-links">
         {row.actions.map(action => <li key={action.id}>
-          <button type="button" onClick={() => onAction(action)}>
+          <button type="button" onClick={event => follow(action, event.currentTarget)}>
             <span><ChapterTitle title={action.title} /></span><ArrowRight size={14} aria-hidden="true" />
           </button>
         </li>)}
