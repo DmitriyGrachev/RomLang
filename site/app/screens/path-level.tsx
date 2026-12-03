@@ -3,13 +3,14 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import {
-  clearPathPosition, levelRows, pathReturnTargets, pathScrollDelta, pathStatusLabels, pathTargetId,
-  readPathPosition, savePathPosition, validatePathPosition,
-  type PathAction, type PathPosition, type PathRow, type PathSearchResult, type PathSection,
+  levelRows, pathReturnTargets, pathScrollDelta, pathStatusLabels, pathTargetId,
+  resolvePathVisit, validatePathPosition,
+  type PathAction, type PathPosition, type PathReturn, type PathRow, type PathSearchResult, type PathSection,
 } from '../../lib/course/view-data/path.ts';
 import type { StudyLevel } from '../../lib/course/deep-types.ts';
 import { Panel } from '../ds/Panel.tsx';
 import { RomanianText } from '../ds/RomanianText.tsx';
+import { replacePathReturn } from '../shell/routing.ts';
 
 // The titles use Latin script for Romanian forms, as does the glossary tokenizer.
 const romanianRun = /(?<![\p{L}\p{N}])([\p{Script=Latin}\p{M}]+(?:[ ,:/’'‐‑-]+[\p{Script=Latin}\p{M}]+)*)(?![\p{L}\p{N}])/u;
@@ -20,38 +21,41 @@ export function ChapterTitle({ title }: { title: string }) {
     : part);
 }
 
-export function PathLevel({ level, sections, nextId, accountScope = null, onAction, restore = true, jump, onJump }: {
+export function PathLevel({ level, levelId, sections, nextId, accountScope = null, onAction, restore = false, jump, onJump }: {
   level: StudyLevel;
+  levelId?: string;
   sections: PathSection[];
   nextId?: string;
   accountScope?: string | null;
-  onAction: (action: PathAction) => void;
+  onAction: (action: PathAction, position: PathReturn) => void;
   restore?: boolean;
   jump?: PathSearchResult;
   onJump: (target: PathSearchResult) => void;
 }) {
-  const [stored] = useState(() => readPathPosition(accountScope, level));
-  const [remembered] = useState(() => validatePathPosition(stored, level, sections));
-  const [searchPosition] = useState(() => jump && validatePathPosition(jump, level, sections));
-  const [expanded, setExpanded] = useState(searchPosition ?? remembered);
+  const [entry] = useState(() => {
+    const state: unknown = restore && typeof window !== 'undefined' ? window.history.state : null;
+    return { state, ...resolvePathVisit(state, accountScope, level, levelId, sections) };
+  });
+  const [expanded, setExpanded] = useState<Pick<PathPosition, 'sectionId' | 'chapterId'> | undefined>(
+    () => jump ? validatePathPosition(jump, level, sections) : entry.position,
+  );
   const defaultSection = sections.find(section => section.entries.some(entry => entry.chapter.id === nextId))
     ?? sections[0];
   const openSection = expanded ? expanded.sectionId : defaultSection?.id;
   const openChapter = expanded ? expanded.chapterId :
     defaultSection?.entries.find(entry => entry.chapter.id === nextId)?.chapter.id ?? null;
   useEffect(() => {
-    if (stored !== undefined && !remembered) clearPathPosition(accountScope, level);
+    if (entry.discard && window.history.state === entry.state) replacePathReturn();
     if (jump) {
-      if (searchPosition) savePathPosition(accountScope, level, searchPosition);
       const target = document.getElementById(jump.target);
       target?.focus({ preventScroll: true });
       target?.scrollIntoView({ block: 'nearest' });
       return;
     }
-    if (!restore || !remembered) return;
+    if (!restore) return;
     // History traversal restores its saved scroll position after popstate.
     const frame = window.requestAnimationFrame(() => {
-      for (const { id, top } of pathReturnTargets(remembered)) {
+      for (const { id, top } of entry.position ? pathReturnTargets(entry.position) : []) {
         const target = document.getElementById(id);
         if (!target?.getClientRects().length) continue;
         const nav = document.querySelector('.rl-shell-nav');
@@ -65,16 +69,10 @@ export function PathLevel({ level, sections, nextId, accountScope = null, onActi
       window.scrollTo({ top: 0, behavior: 'instant' });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [accountScope, jump, level, remembered, restore, searchPosition, stored]);
+  }, [entry, jump, restore]);
 
-  function expand(position: PathPosition) {
-    setExpanded(position);
-    savePathPosition(accountScope, level, position);
-  }
-
-  function openAction(action: PathAction, target: string, top: number) {
-    savePathPosition(accountScope, level, { sectionId: openSection, chapterId: openChapter, target, top });
-    onAction(action);
+  function openAction(action: PathAction, target: string, offset: number) {
+    onAction(action, { accountScope, level, sectionId: openSection, chapterId: openChapter, target, offset });
   }
 
   return <div className="rl-path-sections" aria-label={'Разделы ' + level}>
@@ -86,8 +84,8 @@ export function PathLevel({ level, sections, nextId, accountScope = null, onActi
       return <Panel key={section.id} className="rl-path-section">
         <h2>
           <button type="button" id={headingId} aria-expanded={isOpen} aria-controls={bodyId}
-            className="rl-path-disclosure" onClick={() => expand({
-              sectionId: isOpen ? undefined : section.id, chapterId: null, target: headingId,
+            className="rl-path-disclosure" onClick={() => setExpanded({
+              sectionId: isOpen ? undefined : section.id, chapterId: null,
             })}>
             <span><small>Раздел {i + 1}{section.entries.length > 0 && ` · ${done} / ${section.entries.length} глав зачтено`}</small>
               <strong>{section.title}</strong></span>
@@ -106,10 +104,9 @@ export function PathLevel({ level, sections, nextId, accountScope = null, onActi
                   <button type="button" className="rl-path-disclosure" id={pathTargetId(chapter.id)}
                     aria-expanded={chapterOpen} aria-controls={contentId}
                     aria-current={current ? 'step' : undefined}
-                    onClick={() => expand({
+                    onClick={() => setExpanded({
                       sectionId: section.id,
                       chapterId: chapterOpen ? null : chapter.id,
-                      target: pathTargetId(chapter.id),
                     })}>
                     <span className="rl-ds-number rl-path-chapter-number">{String(chapter.position).padStart(2, '0')}</span>
                     <span><strong><ChapterTitle title={chapter.title} /></strong>

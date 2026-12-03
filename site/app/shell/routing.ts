@@ -1,3 +1,5 @@
+import { withPathReturn, type PathReturn } from '../../lib/course/view-data/path.ts';
+
 export type Location = { page: string; id?: string };
 export type NavPage = 'today' | 'course' | 'review' | 'dictionary' | 'progress' | 'reference';
 
@@ -60,8 +62,16 @@ export function writeLocation(
 ) {
   const href = pageHref(to.page, to.id, sync);
   if (replace || (from.page === 'learn' && to.page === 'learn')) {
-    history.replaceState(history.state, '', href);
+    const changedLevel = from.page === 'course' && to.page === 'course' && from.id !== to.id;
+    history.replaceState(changedLevel ? withPathReturn(history.state) : history.state, '', href);
   } else {
     history.pushState({ from }, '', href);
   }
+}
+
+export function replacePathReturn(position?: PathReturn) {
+  const { history, location } = window;
+  const current: unknown = history.state;
+  const state = withPathReturn(current, position);
+  if (state !== current) history.replaceState(state, '', location.href);
 }

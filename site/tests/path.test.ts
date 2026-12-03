@@ -7,7 +7,7 @@ import { after, test, type TestContext } from 'node:test';
 import { act, createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Learning } from '../app/components/useLearning';
-import { pageHref, readLocation } from '../app/shell/routing.ts';
+import { pageHref, readLocation, writeLocation } from '../app/shell/routing.ts';
 import { replayIntent } from '../lib/course/activity.ts';
 import { createContentClient } from '../lib/course/content-client.ts';
 import { studyContinuation } from '../lib/course/daily-study.ts';
@@ -19,7 +19,7 @@ import { emptySnapshot } from '../lib/course/record-engine.ts';
 import { chapterLearningState } from '../lib/course/study-navigation.ts';
 import {
   levelRows, loadPath, pathDestination, pathProgress, pathReturnTargets, pathScrollDelta, pathSections,
-  pathTargetId, resolvePathTarget, searchPath, validatePathPosition,
+  pathTargetId, resolvePathTarget, resolvePathVisit, searchPath, validatePathPosition, withPathReturn, type PathReturn,
 } from '../lib/course/view-data/path.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
 import { todayRoot } from './fixtures/today-dom.ts';
@@ -274,11 +274,25 @@ function mountPath(t: TestContext) {
     Promise.resolve(new Response(readFileSync(join(directory, decodeURI(path.slice('/content/'.length))), 'utf8'))));
   const { container, root, close } = todayRoot();
   const storage = new Map<string, string>();
+  const entries: { href: string; state: unknown }[] = [{ href: 'http://localhost/?page=course&id=A0', state: null }];
+  let cursor = 0;
+  const history = {
+    get state() { return entries[cursor].state; },
+    replaceState(state: unknown, _unused: string, href: string) {
+      entries[cursor] = { href: new URL(href, entries[cursor].href).href, state };
+    },
+    pushState(state: unknown, _unused: string, href: string) {
+      entries.splice(cursor + 1, Infinity, { href: new URL(href, entries[cursor].href).href, state });
+      cursor++;
+    },
+  };
   const viewportActions: unknown[] = [];
   const targets = new Map<string, { getBoundingClientRect: () => { top: number; height: number } }>();
   const frames = new Map<number, FrameRequestCallback>();
   let lastFrame = 0;
   Object.assign(window, {
+    history,
+    location: { get href() { return entries[cursor].href; } },
     requestAnimationFrame: (callback: FrameRequestCallback) => { frames.set(++lastFrame, callback); return lastFrame; },
     cancelAnimationFrame: (frame: number) => frames.delete(frame),
     innerHeight: 844,
@@ -290,8 +304,8 @@ function mountPath(t: TestContext) {
     get() {
       if (blocked) throw new DOMException('Storage blocked', 'SecurityError');
       return {
-        getItem: (key: string) => storage.get(key) ?? null,
-        setItem: (key: string, value: string) => storage.set(key, value),
+        length: storage.size,
+        key: (i: number) => [...storage.keys()][i] ?? null,
         removeItem: (key: string) => storage.delete(key),
       };
     },
@@ -301,9 +315,10 @@ function mountPath(t: TestContext) {
     querySelector: () => null,
   });
 
-  const navigate = t.mock.fn();
+  const navigate = t.mock.fn((page: string, id?: string, options?: { replace?: boolean }) =>
+    writeLocation(history, readLocation(new URL(window.location.href).search), { page, id }, null, options?.replace));
   const learnerSnapshot = emptySnapshot();
-  const show = (levelId?: string, accountScope = 'account-a') =>
+  const show = (levelId = readLocation(new URL(window.location.href).search).id, accountScope = 'account-a') =>
     act(() => root.render(createElement(PathPage, {
       learning: { snapshot: learnerSnapshot, accountScope } as Learning, navigate, levelId,
     })));
@@ -326,35 +341,61 @@ function mountPath(t: TestContext) {
     const button = container.findButton(label)!;
     return Object.assign(button, { closest: () => ({ getBoundingClientRect: () => ({ top }) }) });
   }
+  async function remount(accountScope?: string) {
+    await act(() => root.render(null));
+    await show(undefined, accountScope);
+    flushFrames();
+  }
   return {
-    container, root, close, navigate, show, storage, viewportActions, flushFrames, stubTarget, stubRowButton,
+    container, close, navigate, show, storage, history, viewportActions, flushFrames, stubTarget, stubRowButton, remount,
+    back: (steps = 1) => { cursor -= steps; return remount(); },
     blockStorage: () => { blocked = true; },
   };
 }
 
 const positionKey = (level: StudyLevel) => 'romlang:path-position:account-a:' + level;
+const routerState = { from: { page: 'today' }, __NA: true, routerTree: ['root'] };
+const levelCheck: PathReturn = {
+  accountScope: 'account-a', level: 'A0', chapterId: null, target: pathTargetId('A0', 'level-check'), offset: 635,
+};
 
-test('switching levels keeps focus on the level button and restores expansion without moving the viewport', async t => {
+test('switching levels clears the return and keeps focus on the level button without moving the viewport', async t => {
   const path = mountPath(t);
-  const section = sectionsFor('B2').find(item => item.entries.some(({ chapter }) => chapter.id === 'G.B2.31'))!;
-  const entry = section.entries.find(({ chapter }) => chapter.id === 'G.B2.31')!;
-  const target = pathTargetId(entry.chapter.id);
-  path.storage.set(positionKey('B2'), JSON.stringify({ sectionId: section.id, chapterId: entry.chapter.id, target }));
-  path.stubTarget(target, 1100, 60);
+  path.history.replaceState(withPathReturn(routerState, levelCheck), '', '?page=course&id=A0');
   try {
-    await path.show('A0');
+    await path.show();
+    path.flushFrames();
+    path.viewportActions.length = 0;
     const button = path.container.findButton('B2')!;
     const focus = t.mock.fn();
     Object.assign(button, { focus });
     await act(() => button.click());
-    await path.show('B2');
+    await path.show();
+    path.flushFrames();
     assert.deepEqual(path.navigate.mock.calls[0].arguments, ['course', 'B2', { replace: true }]);
     assert.deepEqual(focus.mock.calls[0]?.arguments, [{ preventScroll: true }]);
     assert.equal(path.container.findButton('B2'), button);
-    assert.ok(path.container.findButton(entry.chapter.title));
-    assert.ok(path.container.findButton('Урок'));
-    path.flushFrames();
+    assert.deepEqual(path.history.state, routerState);
     assert.deepEqual(path.viewportActions, []);
+  } finally {
+    await path.close();
+  }
+});
+
+test('a fresh Path entry opens at the top after leaving for a level check', async t => {
+  const path = mountPath(t);
+  path.stubTarget(levelCheck.target, 1200, 60);
+  try {
+    await path.show();
+    path.flushFrames();
+    await act(() => path.stubRowButton('Проверка уровня A0', 635).click());
+    path.navigate('today');
+    path.navigate('course');
+    path.viewportActions.length = 0;
+    await path.remount();
+    assert.ok(path.container.findButton('Урок'));
+    assert.deepEqual(path.viewportActions, [['scrollTo', { top: 0, behavior: 'instant' }]]);
+    assert.deepEqual(path.history.state, { from: readLocation('?page=today') });
   } finally {
     await path.close();
   }
@@ -364,19 +405,17 @@ test('Back from a mock exam restores the activated row offset and focuses it', a
   const path = mountPath(t);
   const chapter = sectionsFor('B2')[0].entries[0].chapter;
   const target = pathTargetId('B2', 'mock-exam');
-  path.stubTarget(pathTargetId(chapter.id), 1110, 60);
+  path.history.replaceState(null, '', '?page=course&id=B2');
   path.stubTarget(target, 1800, 52);
   try {
-    await path.show('B2');
-    await act(() => path.container.findButton(chapter.title)?.click());
+    await path.show();
+    path.flushFrames();
+    await act(() => path.container.findButton(chapter.title)!.click());
     await act(() => path.stubRowButton('Пробный экзамен', 635).click());
     assert.deepEqual(path.navigate.mock.calls[0].arguments, ['exam-lab', undefined]);
-    assert.equal(JSON.parse(path.storage.get(positionKey('B2'))!).target, target);
-    assert.equal(JSON.parse(path.storage.get(positionKey('B2'))!).top, 635);
-
-    await act(() => path.root.render(null));
-    await path.show('B2');
-    path.flushFrames();
+    path.viewportActions.length = 0;
+    await path.back();
+    assert.ok(path.container.findButton('Урок'));
     assert.deepEqual(path.viewportActions, [
       ['scrollBy', { top: 1165, behavior: 'instant' }],
       ['focus', target, { preventScroll: true }],
@@ -386,30 +425,118 @@ test('Back from a mock exam restores the activated row offset and focuses it', a
   }
 });
 
-test('a stale Path chapter is discarded and the current chapter opens', async t => {
+test('two history entries at the same Path level restore their own row and offset', async t => {
   const path = mountPath(t);
-  const section = sectionsFor('A0')[0];
-  path.storage.set(positionKey('A0'), JSON.stringify({
-    sectionId: section.id, chapterId: 'G.A9.99', target: pathTargetId('G.A9.99'),
-  }));
+  const target = pathTargetId(first.id, 'check');
+  path.history.replaceState(routerState, '', '?page=course&id=A0');
+  path.stubTarget(target, 800, 75);
+  path.stubTarget(levelCheck.target, 1200, 60);
   try {
-    await path.show('A0');
-    assert.ok(path.container.findButton('Урок'));
-    assert.equal(path.storage.has(positionKey('A0')), false);
+    await path.show();
+    path.flushFrames();
+    await act(() => path.stubRowButton('Проверка главы', 354).click());
+    path.navigate('course', 'A0');
+    await path.remount();
+    await act(() => path.stubRowButton('Проверка уровня A0', 635).click());
+
+    path.viewportActions.length = 0;
+    await path.back();
+    assert.deepEqual(path.viewportActions, [
+      ['scrollBy', { top: 565, behavior: 'instant' }],
+      ['focus', levelCheck.target, { preventScroll: true }],
+    ]);
+    path.viewportActions.length = 0;
+    await path.back(2);
+    assert.deepEqual(path.viewportActions, [
+      ['scrollBy', { top: 446, behavior: 'instant' }],
+      ['focus', target, { preventScroll: true }],
+    ]);
+    assert.deepEqual(path.history.state, { ...routerState, pathReturn: {
+      accountScope: 'account-a', level: 'A0', chapterId: first.id, sectionId: sectionsFor('A0')[0].id, target, offset: 354,
+    } });
   } finally {
     await path.close();
   }
 });
 
-test('Path validates the stored chapter, section and target, and accepts an explicit collapse', () => {
+test('Back expands and restores the chosen B2 lesson when accessing sessionStorage throws', async t => {
+  const path = mountPath(t);
+  const chapterId = 'G.B2.31';
+  const section = sectionsFor('B2').find(item => item.entries.some(({ chapter }) => chapter.id === chapterId))!;
+  const { chapter } = section.entries.find(({ chapter }) => chapter.id === chapterId)!;
+  const target = pathTargetId(chapterId, 'lesson');
+  path.blockStorage();
+  path.stubTarget(target, 900, 50);
+  path.history.replaceState(null, '', '?page=course&id=B2');
+  try {
+    await path.show();
+    path.flushFrames();
+    await act(() => path.container.findButton(section.title)!.click());
+    await act(() => path.container.findButton(chapter.title)!.click());
+    await act(() => path.stubRowButton('Урок', 700).click());
+    assert.deepEqual(path.navigate.mock.calls[0].arguments, ['learn', chapterId]);
+    path.viewportActions.length = 0;
+    await path.back();
+    assert.ok(path.container.findButton('Урок'));
+    assert.deepEqual(path.viewportActions, [
+      ['scrollBy', { top: 200, behavior: 'instant' }],
+      ['focus', target, { preventScroll: true }],
+    ]);
+  } finally {
+    await path.close();
+  }
+});
+
+test('a stale Path chapter or foreign account is discarded without removing router fields', async t => {
+  const path = mountPath(t);
+  const stale = { ...levelCheck, chapterId: 'G.A9.99', target: pathTargetId('G.A9.99') };
+  path.stubTarget(levelCheck.target, 1200, 60);
+  try {
+    for (const invalid of [stale, { ...levelCheck, accountScope: 'account-b' }]) {
+      path.history.replaceState(withPathReturn(routerState, invalid), '', '?page=course&id=A0');
+      path.viewportActions.length = 0;
+      await path.remount();
+      assert.ok(path.container.findButton('Урок'));
+      assert.deepEqual(path.viewportActions, [['scrollTo', { top: 0, behavior: 'instant' }]]);
+      assert.deepEqual(path.history.state, routerState);
+    }
+  } finally {
+    await path.close();
+  }
+});
+
+test('Path removes obsolete storage keys at mount and preserves unrelated keys', async t => {
+  const path = mountPath(t);
+  path.storage.set(positionKey('A0'), '{malformed');
+  path.storage.set(positionKey('B2'), '{}');
+  path.storage.set('romlang:other', 'keep');
+  try {
+    await path.show();
+    assert.deepEqual([...path.storage], [['romlang:other', 'keep']]);
+  } finally {
+    await path.close();
+  }
+});
+
+test('Path accepts a return for the matching URL and validates its chapter, section, offset and target', () => {
   const sections = sectionsFor('B2');
   const section = sections[0];
   const chapterId = section.entries[0].chapter.id;
-  const position = { sectionId: section.id, chapterId, target: pathTargetId(chapterId, 'lesson'), top: 300 };
-  assert.deepEqual(validatePathPosition(position, 'B2', sections), position);
-  assert.equal(validatePathPosition({ ...position, chapterId: 'G.A9.99' }, 'B2', sections), undefined);
-  assert.equal(validatePathPosition({ ...position, sectionId: sections[1].id }, 'B2', sections), undefined);
-  assert.equal(validatePathPosition({ ...position, target: pathTargetId(chapterId, 'missing') }, 'B2', sections), undefined);
+  const position = { sectionId: section.id, chapterId, target: pathTargetId(chapterId, 'lesson'), offset: 300 };
+  const pathReturn = { accountScope: 'account-a', level: 'B2' as const, ...position };
+  const resolve = (stored: unknown, levelId: string | undefined = 'B2') =>
+    resolvePathVisit({ pathReturn: stored }, 'account-a', 'B2', levelId, sections);
+
+  assert.deepEqual(resolve(pathReturn), { position, discard: false });
+  for (const invalid of [
+    null, { ...pathReturn, chapterId: 'G.A9.99' }, { ...pathReturn, sectionId: sections[1].id },
+    { ...pathReturn, target: pathTargetId(chapterId, 'missing') }, { ...pathReturn, offset: '300' },
+    { ...pathReturn, offset: Infinity }, { ...pathReturn, level: 'A0' },
+    { ...pathReturn, chapterId: section.entries[1].chapter.id },
+  ]) assert.equal(resolve(invalid).discard, true);
+  assert.equal(resolve(pathReturn, 'A1').discard, true);
+  assert.deepEqual(resolvePathVisit(routerState, 'account-a', 'A0', 'A0', []), { discard: false });
+
   const collapsed = { sectionId: section.id, chapterId: null, target: pathTargetId(chapterId) };
   assert.equal(validatePathPosition(collapsed, 'B2', sections)?.chapterId, null);
 });
@@ -417,65 +544,10 @@ test('Path validates the stored chapter, section and target, and accepts an expl
 test('Path return clamps a row above the bottom bar and falls back to the expanded chapter', () => {
   const chapterId = 'G.B2.01';
   const target = pathTargetId('B2', 'mock-exam');
-  assert.deepEqual(pathReturnTargets({ chapterId, target, top: 760 }), [
+  assert.deepEqual(pathReturnTargets({ chapterId, target, offset: 760 }), [
     { id: target, top: 760 },
     { id: pathTargetId(chapterId), top: undefined },
   ]);
   assert.equal(pathScrollDelta({ top: 1000, height: 50 }, 780, 760), 270);
   assert.equal(pathScrollDelta({ top: 1000, height: 50 }, 780, -15), 1000);
-});
-
-test('Path restores the chosen lesson by account and tolerates blocked storage', async t => {
-  const path = mountPath(t);
-  const { close, container, navigate, root, show, viewportActions } = path;
-  const chapter = sectionsFor('A1')[0].entries[0].chapter;
-  const target = pathTargetId(chapter.id, 'lesson');
-  path.stubTarget(target, 760, 50);
-  const chapterButton = () => container.findButton(chapter.title);
-  const lessonButton = () => container.findButton('Урок');
-  try {
-    await show('invalid');
-    assert.ok(container.findButton(first.title));
-    const levelButton = container.findButton('A1');
-    assert.ok(levelButton);
-    Object.assign(levelButton, { focus: noop });
-    await act(() => levelButton.click());
-    assert.deepEqual(navigate.mock.calls[0].arguments, ['course', 'A1', { replace: true }]);
-
-    await show('A1');
-    assert.ok(chapterButton());
-    assert.equal(lessonButton(), undefined);
-    await act(() => chapterButton()?.click());
-    assert.ok(lessonButton());
-    await act(() => path.stubRowButton('Урок', 700).click());
-    assert.deepEqual(navigate.mock.calls[1].arguments, ['learn', chapter.id]);
-
-    await act(() => root.render(null));
-    await show('A1');
-    assert.ok(lessonButton());
-    path.flushFrames();
-    assert.deepEqual(viewportActions, [
-      ['scrollBy', { top: 60, behavior: 'instant' }],
-      ['focus', target, { preventScroll: true }],
-    ]);
-
-    await show('B2');
-    assert.ok(container.findButton('Пробный экзамен'));
-    assert.equal(chapterButton(), undefined);
-    await show('A1', 'account-b');
-    assert.equal(lessonButton(), undefined);
-    path.flushFrames();
-    assert.equal(viewportActions.length, 2);
-
-    path.blockStorage();
-    await show('A1', 'account-a');
-    assert.ok(chapterButton());
-    assert.equal(lessonButton(), undefined);
-    await act(() => chapterButton()?.click());
-    assert.ok(lessonButton());
-    await act(() => path.stubRowButton('Урок', 700).click());
-    assert.deepEqual(navigate.mock.calls[2].arguments, ['learn', chapter.id]);
-  } finally {
-    await close();
-  }
 });
