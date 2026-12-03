@@ -514,6 +514,98 @@ test('a fresh snapshot retries a failed receipt lookup with the same sync status
   flow.unmount();
 });
 
+test('a v1 reopen before the server load keeps the saved receipt and never asks for a second attempt', async () => {
+  storage();
+  const {createLearningSync, settledSnapshotReceipts} = await import('../lib/course/sync.ts');
+  const run = driver(single);
+  let flow = openLesson(single, run.learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  run.publish();
+  assert.equal(feedback(flow.render()).state, 'ok');
+  flow.unmount();
+
+  // The tab reopens from an older recovery copy while the first GET fails.
+  const before = run.sent.filter(event => event.payload.action !== 'attempt');
+  const all = [...run.sent];
+  const catalog: Catalog = {studyChapters: new Map([[single.id, single]]), exercises: new Map(), lessonIds: new Set(),
+    wordIds: new Set(), missions: new Map(), lessonExercises: new Map()};
+  let online = false;
+  const v1 = createLearningSync({
+    load: async () => { if (!online) throw new Error('offline'); return all; },
+    save: async () => all,
+  }, catalog, {read: () => ({confirmed: before, pending: [], conflicts: []}), write() {}});
+  await v1.initialize();
+  assert.equal(v1.getState().status, 'error');
+  assert.equal(v1.getState().hasPending, false);
+  let lookups = 0;
+  const adopt = () => Object.assign(run.learning, v1.getState());
+  adopt();
+  run.learning.receipts = async ids => { lookups++; return settledSnapshotReceipts(v1.getState(), ids); };
+
+  flow = openLesson(single, run.learning);
+  flow.render();
+  await Promise.resolve();
+  const offline = flow.render();
+  assert.equal(feedback(offline).actionLabel, 'Проверить снова');
+  assert.ok(find(offline, node => node.props.children === 'Не удалось проверить ответ на сервере'));
+
+  online = true;
+  await v1.retry();
+  adopt();
+  flow.render();
+  await Promise.resolve();
+  assert.equal(feedback(flow.render()).state, 'ok');
+  assert.equal(run.sent.filter(event => event.payload.action === 'attempt').length, 1);
+  assert.ok(lookups >= 1);
+  flow.unmount();
+});
+
+test('a retry after a rejected or lost attempt is assisted, because its feedback was already shown', async () => {
+  for (const loss of ['conflict', 'absent'] as const) {
+    storage();
+    const run = driver(single);
+    const flow = openLesson(single, run.learning);
+    feedback(flow.render()).onAction();
+    edit(flow.render(), 'nu');
+    feedback(flow.render()).onAction();
+    const first = run.sent.at(-1)!;
+    run.publish({pending: true});
+    assert.equal(feedback(flow.render()).state, 'bad');
+    if (loss === 'conflict') run.learning.conflicts = [{event: first, reason: 'Отклонено'}];
+    run.publish({omit: [first.id]});
+    flow.render();
+    await Promise.resolve();
+    assert.equal(feedback(flow.render()).actionLabel, 'Проверить', loss);
+    edit(flow.render(), 'aici');
+    feedback(flow.render()).onAction();
+    const retry = run.sent.at(-1)!;
+    assert.notEqual(retry.id, first.id);
+    assert.equal(retry.payload.action, 'attempt');
+    assert.equal(retry.payload.assisted, true, loss);
+    flow.unmount();
+  }
+});
+
+test('a confirmed word-bank answer stays visible in its tokens', () => {
+  storage();
+  const chapter = {...single, exercises: [{...single.exercises[0], answers: ['Ana vine'], tokens: ['Ana', 'vine']}]};
+  const run = driver(chapter);
+  const flow = openLesson(chapter, run.learning);
+  feedback(flow.render()).onAction();
+  const bank = () => find(flow.render(), node => Array.isArray(node.props.selectedIndices));
+  const tokens = bank().props.tokens as string[];
+  (bank().props.onChange as (indices: number[]) => void)(['Ana', 'vine'].map(word => tokens.indexOf(word)));
+  feedback(flow.render()).onAction();
+  run.publish({pending: true});
+  assert.equal((bank().props.selectedIndices as number[]).length, 2);
+  run.publish();
+  assert.equal(feedback(flow.render()).state, 'ok');
+  assert.deepEqual((bank().props.selectedIndices as number[]).map(index => tokens[index]), ['Ana', 'vine']);
+  flow.unmount();
+});
+
 test('retrying a lookup on the waiting step sends no attempts', async () => {
   storage();
   const {learning, sent, publish} = driver(single);

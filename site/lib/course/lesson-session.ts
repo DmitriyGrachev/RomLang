@@ -42,8 +42,8 @@ export const emptyLessonDraft: LessonDraft = {answer: '', selected: [], hint: fa
 export const emptyLessonSession: LessonSession = {index: 0, drafts: {}, receipts: {}, repairIds: []};
 export const missingLessonAnswer = 'Этот ответ не сохранился на сервере — ответьте ещё раз';
 
-export function rejectedLessonDraft(step: PracticeStep, receipt: StudyEvidence): LessonDraft {
-  const answer = receipt.answer ?? '';
+/** Choice or word-bank positions that spell `answer`, so a stored answer can be shown in the same layout. */
+export function lessonAnswerSelection(step: PracticeStep, answer: string): number[] {
   const selected: number[] = [];
   if (step.choices) {
     const choice = step.choices.indexOf(answer);
@@ -59,7 +59,14 @@ export function rejectedLessonDraft(step: PracticeStep, receipt: StudyEvidence):
       rest = rest.slice(tokens[index].length).trimStart();
     }
   }
-  return {...emptyLessonDraft, answer, selected, retryAssisted: receipt.assisted};
+  return selected;
+}
+
+// The learner already saw feedback (and the expected answer) for the rejected attempt,
+// so the next answer to this step is never an independent one.
+export function rejectedLessonDraft(step: PracticeStep, receipt: StudyEvidence): LessonDraft {
+  const answer = receipt.answer ?? '';
+  return {...emptyLessonDraft, answer, selected: lessonAnswerSelection(step, answer), retryAssisted: true};
 }
 
 export function lessonStorageKey(accountScope: string | null, chapterId: string, bundle: object) {
@@ -167,9 +174,12 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
       rejected.set(step.id, conflict
         ? conflict.reason || 'Ответ отклонён сервером. Проверьте ответ и отправьте его снова.'
         : missingLessonAnswer);
+      if (drafts === saved.drafts) drafts = {...drafts};
       if (conflict && !Object.hasOwn(drafts, step.id)) {
-        if (drafts === saved.drafts) drafts = {...drafts};
         drafts[step.id] = rejectedLessonDraft(step, conflict.evidence);
+      } else {
+        // Optimistic feedback for the lost attempt was already shown, so the retry is assisted.
+        drafts[step.id] = {...(drafts[step.id] ?? emptyLessonDraft), retryAssisted: true};
       }
     }
   }

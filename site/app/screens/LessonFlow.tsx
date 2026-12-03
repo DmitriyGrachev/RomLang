@@ -8,7 +8,7 @@ import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
 import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair} from '../../lib/course/lesson-steps.ts';
-import {emptyLessonDraft, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonStorageKey,
+import {emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonStorageKey,
   missingLessonAnswer, readLessonSession, reconcileLessonSession, saveLessonSession,
   type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
 import type {Navigate} from '../components/CourseApp';
@@ -343,7 +343,7 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
                   || (!result.canonical && gradeDeepAnswer(choice, exercise).status === 'correct'))))}
               onSelect={choice => editDraft({selected: [choice], answer: practice.choices![choice]})} />
           ) : tokens ? (
-            <WordBank tokens={tokens} selectedIndices={selected} checked={Boolean(result) || waiting} onChange={indices => {
+            <WordBank tokens={tokens} selectedIndices={receipt ? lessonAnswerSelection(practice, answer) : selected} checked={Boolean(result) || waiting} onChange={indices => {
               editDraft({selected: indices, answer: indices.map(position => tokens[position]).join(' ')});
             }} />
           ) : exercise.kind === 'explain' ? (

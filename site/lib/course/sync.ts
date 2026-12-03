@@ -114,3 +114,11 @@ export function coalesceLearningEvent(e:LearningEvent) {
  if(e.type==='preference')return 'preference:'+Object.keys(p).sort().join(',');
  return null;
 }
+
+// v1 has no receipt endpoint, so its snapshot answers receipt lookups. It is authoritative only after a
+// successful server load: before that (or while a load fails) an absent id would look lost and invite a
+// second attempt, so the lookup fails and the caller keeps the id and offers a retry.
+export function settledSnapshotReceipts(state: Pick<SyncState, 'status' | 'snapshot'>, ids: readonly string[]) {
+  if (state.status !== 'saved') throw new Error('История ещё не загружена с сервера');
+  return state.snapshot.events.filter(event => ids.includes(event.id));
+}

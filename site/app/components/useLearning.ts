@@ -1,7 +1,7 @@
 'use client';
 import {useState,useEffect,useSyncExternalStore} from 'react';
 import {catalog} from '../../lib/course/data';
-import {createLearningSync} from '../../lib/course/sync';
+import {createLearningSync,settledSnapshotReceipts} from '../../lib/course/sync';
 import {createLearningSyncV2} from '../../lib/course/client-sync-v2';
 import {activeCheckpointReceiptIds,createLearningCache} from '../../lib/course/learning-cache';
 import {createLearningTransport} from '../../lib/course/learning-transport';
@@ -38,7 +38,7 @@ export function useLearning(accountScope:string|null=null){
   return {
    ...v1,
    whenQueued:()=>Promise.resolve(true),
-   receipts:async(ids:string[])=>v1.getState().snapshot.events.filter(event=>ids.includes(event.id)),
+   receipts:async(ids:string[])=>settledSnapshotReceipts(v1.getState(),ids),
    exportProgress:async()=>({events:v1.getState().snapshot.events,conflicts:v1.getState().conflicts,partial:false,partialReason:''}),
   };
  });
