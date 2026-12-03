@@ -1,7 +1,7 @@
 'use client';
 import {useState,useEffect,useSyncExternalStore} from 'react';
 import {catalog} from '../../lib/course/data';
-import {createLearningSync,settledSnapshotReceipts} from '../../lib/course/sync';
+import {createLearningSync,v1LearningAdapter} from '../../lib/course/sync';
 import {createLearningSyncV2} from '../../lib/course/client-sync-v2';
 import {activeCheckpointReceiptIds,createLearningCache} from '../../lib/course/learning-cache';
 import {createLearningTransport} from '../../lib/course/learning-transport';
@@ -35,12 +35,7 @@ export function useLearning(accountScope:string|null=null){
   const recoverV2Pending=accountScope&&typeof window!=='undefined'?async()=>
    (await createLearningCache(window.indexedDB,accountScope).readQueue()).pending:undefined;
   const v1=createLearningSync({load:()=>request('GET',accountScope),save:events=>request('POST',accountScope,events)},catalog,legacy,recoverV2Pending);
-  return {
-   ...v1,
-   whenQueued:()=>Promise.resolve(true),
-   receipts:async(ids:string[])=>settledSnapshotReceipts(v1.getState(),ids),
-   exportProgress:async()=>({events:v1.getState().snapshot.events,conflicts:v1.getState().conflicts,partial:false,partialReason:''}),
-  };
+  return v1LearningAdapter(v1);
  });
  const state=useSyncExternalStore(sync.subscribe,sync.getState,sync.getState);
  useEffect(()=>{

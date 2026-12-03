@@ -516,7 +516,7 @@ test('a fresh snapshot retries a failed receipt lookup with the same sync status
 
 test('a v1 reopen before the server load keeps the saved receipt and never asks for a second attempt', async () => {
   storage();
-  const {createLearningSync, settledSnapshotReceipts} = await import('../lib/course/sync.ts');
+  const {createLearningSync, v1LearningAdapter} = await import('../lib/course/sync.ts');
   const run = driver(single);
   let flow = openLesson(single, run.learning);
   feedback(flow.render()).onAction();
@@ -532,27 +532,31 @@ test('a v1 reopen before the server load keeps the saved receipt and never asks 
   const catalog: Catalog = {studyChapters: new Map([[single.id, single]]), exercises: new Map(), lessonIds: new Set(),
     wordIds: new Set(), missions: new Map(), lessonExercises: new Map()};
   let online = false;
-  const v1 = createLearningSync({
+  const v1 = v1LearningAdapter(createLearningSync({
     load: async () => { if (!online) throw new Error('offline'); return all; },
     save: async () => all,
-  }, catalog, {read: () => ({confirmed: before, pending: [], conflicts: []}), write() {}});
+  }, catalog, {read: () => ({confirmed: before, pending: [], conflicts: []}), write() {}}));
   await v1.initialize();
   assert.equal(v1.getState().status, 'error');
   assert.equal(v1.getState().hasPending, false);
   let lookups = 0;
   const adopt = () => Object.assign(run.learning, v1.getState());
   adopt();
-  run.learning.receipts = async ids => { lookups++; return settledSnapshotReceipts(v1.getState(), ids); };
+  run.learning.receipts = async ids => { lookups++; return v1.receipts(ids); };
+  run.learning.retry = v1.retry;
 
   flow = openLesson(single, run.learning);
   flow.render();
-  await Promise.resolve();
+  await new Promise(resolve => setTimeout(resolve, 0));
   const offline = flow.render();
   assert.equal(feedback(offline).actionLabel, 'Проверить снова');
   assert.ok(find(offline, node => node.props.children === 'Не удалось проверить ответ на сервере'));
 
+  // The lesson's own «Проверить снова» reloads v1 history; no other action is needed.
   online = true;
-  await v1.retry();
+  feedback(offline).onAction();
+  for (let tick = 0; tick < 10 && v1.getState().status !== 'saved'; tick++) await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(v1.getState().status, 'saved');
   adopt();
   flow.render();
   await Promise.resolve();
@@ -586,6 +590,45 @@ test('a retry after a rejected or lost attempt is assisted, because its feedback
     assert.equal(retry.payload.assisted, true, loss);
     flow.unmount();
   }
+});
+
+test('a later conflict on a confirmed step without a draft still makes the retry assisted', () => {
+  storage();
+  const run = driver(single);
+  const flow = openLesson(single, run.learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'nu');
+  feedback(flow.render()).onAction();
+  const first = run.sent.at(-1)!;
+  run.publish();
+  assert.equal(feedback(flow.render()).state, 'bad');
+  run.learning.conflicts = [{event: first, reason: 'Отклонено'}];
+  run.publish({omit: [first.id]});
+  assert.equal(feedback(flow.render()).actionLabel, 'Проверить');
+  assert.equal(fieldValue(flow.render()), 'nu');
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  assert.equal(run.sent.at(-1)!.payload.assisted, true);
+  flow.unmount();
+});
+
+test('a confirmed word-bank answer keeps its full spelling, or is shown as text when the tokens cannot spell it', () => {
+  storage();
+  const chapter = {...single, exercises: [{...single.exercises[0], answers: ['la mare'], tokens: ['la', 'la mare', 'Ana']}]};
+  const run = driver(chapter);
+  const flow = openLesson(chapter, run.learning);
+  feedback(flow.render()).onAction();
+  const bank = () => find(flow.render(), node => Array.isArray(node.props.selectedIndices));
+  const tokens = bank().props.tokens as string[];
+  (bank().props.onChange as (indices: number[]) => void)([tokens.indexOf('la mare')]);
+  feedback(flow.render()).onAction();
+  run.publish();
+  assert.deepEqual((bank().props.selectedIndices as number[]).map(index => tokens[index]), ['la mare']);
+  const attempt = run.sent.at(-1)!;
+  run.publish({replacements: [{...attempt, payload: {...attempt.payload, answer: 'Ana pleacă'}}]});
+  assert.deepEqual(bank().props.selectedIndices, []);
+  assert.ok(find(flow.render(), node => node.props.className === 'rl-lesson-answer-verbatim' && node.props.children === 'Ana pleacă'));
+  flow.unmount();
 });
 
 test('a confirmed word-bank answer stays visible in its tokens', () => {

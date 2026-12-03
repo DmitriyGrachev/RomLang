@@ -42,31 +42,41 @@ export const emptyLessonDraft: LessonDraft = {answer: '', selected: [], hint: fa
 export const emptyLessonSession: LessonSession = {index: 0, drafts: {}, receipts: {}, repairIds: []};
 export const missingLessonAnswer = 'Этот ответ не сохранился на сервере — ответьте ещё раз';
 
-/** Choice or word-bank positions that spell `answer`, so a stored answer can be shown in the same layout. */
-export function lessonAnswerSelection(step: PracticeStep, answer: string): number[] {
-  const selected: number[] = [];
+// Distinct token positions that spell all of `rest`, trying each candidate so a token that is a prefix
+// of another (`la` / `la mare`) cannot hide the full spelling. Word banks are short, so this stays cheap.
+function spellWithTokens(tokens: readonly string[], rest: string, used: ReadonlySet<number>): number[] | null {
+  if (!rest) return [];
+  for (let index = 0; index < tokens.length; index++) {
+    const token = tokens[index];
+    if (used.has(index) || !token || (rest !== token && !rest.startsWith(token + ' '))) continue;
+    const tail = spellWithTokens(tokens, rest.slice(token.length).trimStart(), new Set([...used, index]));
+    if (tail) return [index, ...tail];
+  }
+  return null;
+}
+
+/**
+ * Choice or word-bank positions that spell the whole `answer`, so a stored answer can be shown in the same
+ * layout. `null` when the options cannot spell it (content changed); callers then show the answer as text.
+ * Steps without options have no positions: `[]`.
+ */
+export function lessonAnswerSelection(step: PracticeStep, answer: string): number[] | null {
   if (step.choices) {
     const choice = step.choices.indexOf(answer);
-    if (choice !== -1) selected.push(choice);
-  } else if (step.exercise.tokens) {
-    const tokens = orderedOptions(step.exercise.tokens, step.id);
-    let rest = answer;
-    while (rest) {
-      const index = tokens.findIndex((token, position) =>
-        !selected.includes(position) && (rest === token || rest.startsWith(token + ' ')));
-      if (index === -1) break;
-      selected.push(index);
-      rest = rest.slice(tokens[index].length).trimStart();
-    }
+    return choice === -1 ? null : [choice];
   }
-  return selected;
+  if (step.exercise.tokens) return spellWithTokens(orderedOptions(step.exercise.tokens, step.id), answer, new Set());
+  return [];
 }
 
 // The learner already saw feedback (and the expected answer) for the rejected attempt,
 // so the next answer to this step is never an independent one.
 export function rejectedLessonDraft(step: PracticeStep, receipt: StudyEvidence): LessonDraft {
   const answer = receipt.answer ?? '';
-  return {...emptyLessonDraft, answer, selected: lessonAnswerSelection(step, answer), retryAssisted: true};
+  const selected = lessonAnswerSelection(step, answer);
+  // An answer the current options cannot spell is not restored: the draft must stay a valid selection.
+  if (!selected) return {...emptyLessonDraft, retryAssisted: true};
+  return {...emptyLessonDraft, answer, selected, retryAssisted: true};
 }
 
 export function lessonStorageKey(accountScope: string | null, chapterId: string, bundle: object) {

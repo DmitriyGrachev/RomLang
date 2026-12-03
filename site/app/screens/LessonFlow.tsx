@@ -175,6 +175,7 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
   const answer = receipt?.answer ?? draft.answer;
   const {selected, hint, languageHelp} = draft;
   const tokens = practice && exercise?.tokens ? orderedOptions(exercise.tokens, practice.id) : undefined;
+  const confirmedSelection = receipt && practice ? lessonAnswerSelection(practice, answer) : undefined;
   const romanianChoices = exercise?.choicesInRomanian ?? !practice?.choices?.some(choice => /\p{Script=Cyrillic}/u.test(choice));
   const hasExercise = Boolean(exercise);
   const [language, setLanguage] = useState<Awaited<ReturnType<typeof loadLessonLanguage>>>();
@@ -215,6 +216,8 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
   }
 
   function retryLookup() {
+    // v1 answers lookups from its snapshot, so after a failed load the lookup needs a fresh load first.
+    if (status === 'error') void learning.retry();
     setLookup(undefined);
     setLookupRetry(retry => retry + 1);
   }
@@ -343,9 +346,12 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
                   || (!result.canonical && gradeDeepAnswer(choice, exercise).status === 'correct'))))}
               onSelect={choice => editDraft({selected: [choice], answer: practice.choices![choice]})} />
           ) : tokens ? (
-            <WordBank tokens={tokens} selectedIndices={receipt ? lessonAnswerSelection(practice, answer) : selected} checked={Boolean(result) || waiting} onChange={indices => {
-              editDraft({selected: indices, answer: indices.map(position => tokens[position]).join(' ')});
-            }} />
+            <>
+              <WordBank tokens={tokens} selectedIndices={receipt ? confirmedSelection ?? [] : selected} checked={Boolean(result) || waiting} onChange={indices => {
+                editDraft({selected: indices, answer: indices.map(position => tokens[position]).join(' ')});
+              }} />
+              {receipt && !confirmedSelection && <p className="rl-lesson-answer-verbatim" lang="ro">{answer}</p>}
+            </>
           ) : exercise.kind === 'explain' ? (
             <textarea className="rl-ds-input rl-lesson-open-answer" data-autofocus="" rows={5} maxLength={4000}
               aria-label="Объяснение своими словами" value={answer} readOnly={Boolean(result) || waiting}
