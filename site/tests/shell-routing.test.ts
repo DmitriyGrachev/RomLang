@@ -30,3 +30,13 @@ test('legacy screens and the lesson route retain their parameters', () => {
     assert.deepEqual(readLocation(pageHref(page, id)), { page, id }, page);
   }
 });
+
+test('learn addresses open the step-by-step lesson unless they point at a textbook anchor', async () => {
+  const {lessonChapterId} = await import('../app/shell/routing.ts');
+  assert.equal(lessonChapterId('G.A0.01'), 'G.A0.01');
+  assert.equal(lessonChapterId('G.A0.01~study'), 'G.A0.01');
+  assert.equal(lessonChapterId('G.A0.01~section-2'), undefined);
+  assert.equal(lessonChapterId('G.A0.01~study~x'), undefined);
+  assert.equal(lessonChapterId(''), undefined);
+  assert.equal(lessonChapterId(undefined), undefined);
+});

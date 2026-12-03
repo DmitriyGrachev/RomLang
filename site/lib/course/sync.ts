@@ -114,3 +114,24 @@ export function coalesceLearningEvent(e:LearningEvent) {
  if(e.type==='preference')return 'preference:'+Object.keys(p).sort().join(',');
  return null;
 }
+
+// v1 has no receipt endpoint, so its snapshot answers receipt lookups. Ids the snapshot (including the
+// account's recovery copy) holds are known at any time, so a round can resume offline. Reporting an id
+// *absent* is authoritative only after a successful server load: before that it would look lost and invite
+// a second attempt, so the lookup fails and the caller keeps the id and offers a retry.
+export function settledSnapshotReceipts(state: Pick<SyncState, 'status' | 'snapshot'>, ids: readonly string[]) {
+  if (state.status === 'signin') throw new Error('Войдите снова, чтобы проверить ответы');
+  const found = state.snapshot.events.filter(event => ids.includes(event.id));
+  if (state.status === 'saved' || ids.every(id => found.some(event => event.id === id))) return found;
+  throw new Error('История ещё не загружена с сервера');
+}
+
+/** The v1 sync with the client-v2 surface (`whenQueued`, `receipts`, `exportProgress`) used by the screens. */
+export function v1LearningAdapter(v1: ReturnType<typeof createLearningSync>) {
+  return {
+    ...v1,
+    whenQueued: () => Promise.resolve(true),
+    receipts: async (ids: string[]) => settledSnapshotReceipts(v1.getState(), ids),
+    exportProgress: async () => ({events: v1.getState().snapshot.events, conflicts: v1.getState().conflicts, partial: false, partialReason: ''}),
+  };
+}

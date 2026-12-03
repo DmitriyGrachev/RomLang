@@ -84,6 +84,14 @@ test('the Path screen and view data have catalog-free runtime imports', () => {
   ]);
 });
 
+test('LessonFlow and its lesson modules reach no course JSON at runtime', () => {
+  const entries = readdirSync(resolve(root, 'app/screens')).filter(name => /^lesson-.*\.tsx$/.test(name));
+  assertCatalogFree([
+    'lib/course/glossary-match.ts', 'lib/course/lesson-steps.ts', 'app/screens/LessonFlow.tsx',
+    ...entries.map(name => `app/screens/${name}`),
+  ]);
+});
+
 test('the import walk reports the route to a prohibited dependency', () => {
   assert.throws(() => assertCatalogFree(['lib/course/deep-engine.ts']),
     /deep-engine\.ts → lib\/course\/coverage-material\.ts → content\/coverage\/.*\.json/);

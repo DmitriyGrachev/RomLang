@@ -35,11 +35,12 @@ import {dueReviewSummary} from '../../lib/course/round';
 import {countSavedDictionaryWords} from '../../lib/course/cards';
 import {chatGPTSignInPath} from '../../lib/auth-paths';
 import {AppShell} from '../shell/AppShell';
-import {pageHref,readLocation} from '../shell/routing';
+import {pageHref,readLocation,lessonChapterId} from '../shell/routing';
 const EndingTrainer=lazy(()=>import('./EndingTrainer'));
 const ReviewView=lazy(()=>import('./ReviewView'));
 const LifeView=lazy(()=>import('./LifeView'));
 const ExamView=lazy(()=>import('./ExamView'));
+const LessonFlow=lazy(()=>import('../screens/LessonFlow'));
 const ClinicView=lazy(()=>import('./ClinicView'));
 
 // Preserve in-flight rounds on navigation, but only build a trainer after its first visit.
@@ -109,7 +110,10 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'today':return <TodayPage learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
    case 'session':return <LearningSession sessionMemory={sessionMemory} key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'contexts':return <ContextLibrary navigate={navigate}/>;
-   case 'deep':case 'learn':return <DeepChapterView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   case 'learn':{const chapterId=lessonChapterId(loc.id);
+    if(chapterId)return <Suspense fallback={<p role="status">Открываем урок…</p>}><LessonFlow key={chapterId} chapterId={chapterId} learning={learning} navigate={navigate} onClose={exitLesson}/></Suspense>;
+    return <DeepChapterView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate}/>;}
+   case 'deep':return <DeepChapterView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'grammar-guide':return <GrammarSystemGuide navigate={navigate}/>;
    case 'deep-practice':return <DeepPracticeView key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'listening':return <ListeningStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;

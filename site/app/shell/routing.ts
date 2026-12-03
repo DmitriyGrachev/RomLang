@@ -50,3 +50,12 @@ export function pageHref(page: string, id?: string, sync?: string | null): strin
   if (sync === 'v1') query.set('sync', sync);
   return '?' + query;
 }
+
+/**
+ * The chapter a `?page=learn` address opens in the step-by-step lesson. Older addresses may carry
+ * `~study`; any other suffix is a textbook anchor, so that address stays on the full chapter page.
+ */
+export function lessonChapterId(id: string | undefined): string | undefined {
+  const [chapterId, anchor, ...rest] = (id ?? '').split('~');
+  return chapterId && rest.length === 0 && (anchor === undefined || anchor === 'study') ? chapterId : undefined;
+}

@@ -1,0 +1,117 @@
+.rl-lesson-scene {
+  display: grid;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.rl-lesson-scene h2 {
+  margin: 0;
+  font: 650 clamp(1.45rem, 4vw, 2rem) / 1.25 var(--rl-ds-ro);
+}
+
+.rl-lesson-scene p, .rl-lesson-example p, .rl-lesson-feedback-detail p {
+  margin: 0;
+}
+
+.rl-lesson-label {
+  font-size: .8125rem;
+  color: var(--rl-ds-ink-2);
+}
+
+.rl-lesson-examples {
+  display: grid;
+  gap: .625rem;
+}
+
+.rl-lesson-example {
+  display: grid;
+  gap: .25rem;
+  padding: .625rem .875rem;
+  border: 1px solid var(--rl-ds-line);
+  border-radius: .625rem;
+  background: var(--rl-ds-surface);
+}
+
+.rl-lesson-example p, .rl-lesson-hint {
+  color: var(--rl-ds-ink-2);
+}
+
+.rl-lesson-phrase {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.rl-lesson-more {
+  justify-self: start;
+}
+
+.rl-lesson-listen .rl-ds-say {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.rl-lesson-listen svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.rl-lesson-open-answer {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.rl-lesson-answer-verbatim {
+  margin: .5rem 0 0;
+  font: 1.125rem / 1.4 var(--rl-ds-ro);
+  overflow-wrap: anywhere;
+}
+
+.rl-lesson-feedback-detail {
+  display: grid;
+  gap: .25rem;
+  overflow-wrap: anywhere;
+}
+
+.rl-lesson-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  gap: .5rem;
+  margin: 0;
+}
+
+.rl-lesson-facts > div {
+  padding: .875rem;
+  border: 1px solid var(--rl-ds-line);
+  border-radius: .625rem;
+  background: var(--rl-ds-surface);
+}
+
+.rl-lesson-facts dd {
+  margin: 0;
+  font: 650 1.375rem var(--rl-ds-mono);
+}
+
+.rl-lesson-table {
+  overflow: auto;
+}
+
+.rl-lesson-table td, .rl-lesson-table th {
+  padding: .375rem .625rem;
+  border-bottom: 1px solid var(--rl-ds-line);
+  text-align: start;
+}
+
+.rl-lesson-vocabulary, .rl-lesson-report {
+  display: grid;
+  gap: .5rem;
+}
+
+.rl-lesson-vocabulary dd {
+  margin-inline-start: 0;
+}
+
+.rl-lesson-report {
+  margin-block: .5rem;
+}
