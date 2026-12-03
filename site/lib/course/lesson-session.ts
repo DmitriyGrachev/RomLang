@@ -1,4 +1,12 @@
 /*
+ * Контрольная точка хранит позицию, черновики по шагам и точные ID попыток.
+ * Черновик остаётся до подтверждения. Отклонённый или отсутствующий ответ
+ * становится незавершённым: текущий шаг остаётся на месте, а пропущенные
+ * ответы возвращаются перед итогом в порядке основной очереди и повторов.
+ * Повторы сверяются с сохранёнными оценками, а уже открытая часть очереди
+ * сохраняет порядок. Сбой поиска ID можно повторить вручную или с новым
+ * снимком журнала, без повторной отправки попытки.
+ *
  * Известные ограничения
  * Как в PracticeRun, вкладки работают независимо, а сбой или переполнение
  * хранилища может привести к повторной отправке после открытия.
@@ -8,7 +16,7 @@
 import {DEEP_VERSION} from './deep-grading.ts';
 import type {StudyEvidence} from './deep-types.ts';
 import {orderedOptions} from './exercise-order.ts';
-import type {LessonStep} from './lesson-steps.ts';
+import {lessonRepair, type LessonStep} from './lesson-steps.ts';
 import {needsStudyRepair} from './study-session-core.ts';
 
 type PracticeStep = Extract<LessonStep, {kind: 'practice'}>;
@@ -20,8 +28,10 @@ export type LessonDraft = {
   retryAssisted?: boolean;
 };
 export type LessonSession = {
+  // The regular queue position also keeps reached repairs in place during a revisit.
   index: number;
-  draft: LessonDraft;
+  revisitId?: string;
+  drafts: Record<string, LessonDraft>;
   receipts: Record<string, string>;
   repairIds: string[];
 };
@@ -29,7 +39,8 @@ export type LessonSession = {
 const guestDrafts = new Map<string, string>();
 const eventId = /^[a-zA-Z0-9_.:-]{1,100}$/;
 export const emptyLessonDraft: LessonDraft = {answer: '', selected: [], hint: false, languageHelp: false};
-export const emptyLessonSession: LessonSession = {index: 0, draft: emptyLessonDraft, receipts: {}, repairIds: []};
+export const emptyLessonSession: LessonSession = {index: 0, drafts: {}, receipts: {}, repairIds: []};
+export const missingLessonAnswer = 'Этот ответ не сохранился на сервере — ответьте ещё раз';
 
 export function rejectedLessonDraft(step: PracticeStep, receipt: StudyEvidence): LessonDraft {
   const answer = receipt.answer ?? '';
@@ -68,7 +79,7 @@ function record(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-function validDraft(draft: LessonDraft, step: LessonStep | undefined) {
+function validDraft(draft: unknown, step: LessonStep | undefined): draft is LessonDraft {
   if (!record(draft) || Object.keys(draft).some(key => !['answer', 'selected', 'hint', 'languageHelp', 'retryAssisted'].includes(key))
     || typeof draft.answer !== 'string' || draft.answer.length > 4000
     || !Array.isArray(draft.selected) || new Set(draft.selected).size !== draft.selected.length
@@ -90,24 +101,96 @@ export function lessonRepairs(steps: readonly LessonStep[], ids: readonly string
 export function readLessonSession(scope: string | null, key: string, steps: readonly LessonStep[]): LessonSession | undefined {
   try {
     const raw = scope ? window.sessionStorage.getItem(key) : guestDrafts.get(key);
-    if (!raw || raw.length > 100_000) return;
-    const saved = JSON.parse(raw) as LessonSession;
-    if (!record(saved) || Object.keys(saved).length !== 4 || !Array.isArray(saved.repairIds)
+    // Each practice can have a base and a repair draft of up to 4,000 characters.
+    if (!raw || raw.length > 100_000 + steps.length * 2 * 24_000) return;
+    const saved = JSON.parse(raw) as LessonSession & {draft?: unknown};
+    if (!record(saved) || !Array.isArray(saved.repairIds)
       || new Set(saved.repairIds).size !== saved.repairIds.length || !record(saved.receipts)) return;
     const exerciseIds = new Set(steps.flatMap(step => step.kind === 'practice' ? [step.exercise.id] : []));
     if (saved.repairIds.some(id => !exerciseIds.has(id))) return;
     const queue = [...steps, ...lessonRepairs(steps, saved.repairIds)];
-    const practiceIds = new Set(queue.flatMap(step => step.kind === 'practice' ? [step.id] : []));
+    const practice = new Map(queue.flatMap(step => step.kind === 'practice' ? [[step.id, step] as const] : []));
     const receipts = Object.entries(saved.receipts);
     if (!Number.isInteger(saved.index) || saved.index < 0 || saved.index > queue.length
-      || receipts.some(([id, receipt]) => !practiceIds.has(id) || typeof receipt !== 'string' || !eventId.test(receipt))
-      || new Set(receipts.map(([, receipt]) => receipt)).size !== receipts.length
-      || queue.slice(0, saved.index).some(step => step.kind === 'practice' && !Object.hasOwn(saved.receipts, step.id))
-      || !validDraft(saved.draft, queue[saved.index])) return;
+      || receipts.some(([id, receipt]) => !practice.has(id) || typeof receipt !== 'string' || !eventId.test(receipt))
+      || new Set(receipts.map(([, receipt]) => receipt)).size !== receipts.length) return;
+    if (Object.hasOwn(saved, 'draft')) {
+      const {draft, index, receipts, repairIds} = saved;
+      const step = queue[index];
+      if (Object.keys(saved).length !== 4 || !validDraft(draft, step)
+        || queue.slice(0, index).some(step => step.kind === 'practice' && !Object.hasOwn(receipts, step.id))) return;
+      return {index, drafts: step?.kind === 'practice' ? {[step.id]: draft} : {}, receipts, repairIds};
+    }
+    if (Object.keys(saved).some(key => !['index', 'revisitId', 'drafts', 'receipts', 'repairIds'].includes(key))
+      || !record(saved.drafts) || Object.entries(saved.drafts).some(([id, draft]) =>
+        !practice.has(id) || !validDraft(draft, practice.get(id)))
+      || (saved.revisitId !== undefined && !queue.slice(0, saved.index)
+        .some(step => step.kind === 'practice' && step.id === saved.revisitId))) return;
     return saved;
   } catch {
     // Invalid checkpoint or unavailable browser storage.
   }
+}
+
+export function firstUnansweredLessonStep(steps: readonly LessonStep[], receipts: LessonSession['receipts']) {
+  return steps.find(step => step.kind === 'practice' && !Object.hasOwn(receipts, step.id))?.id;
+}
+
+export function reconcileLessonSession(base: readonly LessonStep[], saved: LessonSession, journal: {
+  chapterId: string;
+  history: ReadonlyMap<string, StudyEvidence>;
+  conflicts: ReadonlyMap<string, {evidence: StudyEvidence; reason: string}>;
+  remote?: ReadonlyMap<string, StudyEvidence>;
+  hasPending: boolean;
+}) {
+  const {chapterId, history, conflicts, remote, hasPending} = journal;
+  const previousRepairs = lessonRepairs(base, saved.repairIds);
+  const attempts = new Map<string, StudyEvidence>();
+  const rejected = new Map<string, string>();
+  let {drafts, receipts} = saved;
+  for (const step of [...base, ...previousRepairs]) {
+    if (step.kind !== 'practice') continue;
+    const id = receipts[step.id];
+    if (!id) continue;
+
+    const conflict = conflicts.get(id);
+    const receipt = history.get(id) ?? remote?.get(id);
+    if (!conflict && matchesLessonReceipt(receipt, chapterId, step)) {
+      attempts.set(step.id, receipt);
+      if (!hasPending && Object.hasOwn(drafts, step.id)) {
+        if (drafts === saved.drafts) drafts = {...drafts};
+        delete drafts[step.id];
+      }
+    } else if (conflict || (!hasPending && (history.has(id) || remote))) {
+      if (receipts === saved.receipts) receipts = {...receipts};
+      delete receipts[step.id];
+      rejected.set(step.id, conflict
+        ? conflict.reason || 'Ответ отклонён сервером. Проверьте ответ и отправьте его снова.'
+        : missingLessonAnswer);
+      if (conflict && !Object.hasOwn(drafts, step.id)) {
+        if (drafts === saved.drafts) drafts = {...drafts};
+        drafts[step.id] = rejectedLessonDraft(step, conflict.evidence);
+      }
+    }
+  }
+
+  const reachedThrough = saved.revisitId ? saved.index - 1 : saved.index;
+  const frozen = previousRepairs.filter((step, position) =>
+    base.length + position <= reachedThrough || Object.hasOwn(saved.receipts, step.id));
+  const repairIds = new Set(frozen.map(step => step.exercise.id));
+  for (const step of base) {
+    if (step.kind === 'practice' && lessonRepair(step, attempts.get(step.id)?.status)) {
+      repairIds.add(step.exercise.id);
+    }
+  }
+  const ids = [...repairIds];
+  const steps = [...base, ...lessonRepairs(base, ids)];
+  const revisitId = saved.revisitId ?? (saved.index >= base.length + previousRepairs.length
+    ? firstUnansweredLessonStep(steps.slice(0, saved.index), receipts) : undefined);
+  const unchanged = drafts === saved.drafts && receipts === saved.receipts && revisitId === saved.revisitId
+    && ids.length === saved.repairIds.length && ids.every((id, position) => id === saved.repairIds[position]);
+  const session = unchanged ? saved : {...saved, drafts, receipts, repairIds: ids, revisitId};
+  return {session, steps, attempts, rejected};
 }
 
 export function saveLessonSession(scope: string | null, key: string, session?: LessonSession) {
