@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {deepChapters} from '../lib/course/deep.ts';
 import {orderedOptions} from '../lib/course/exercise-order.ts';
-import {emptyLessonDraft, rejectedLessonDraft} from '../lib/course/lesson-session.ts';
+import {emptyLessonDraft, lessonStorageKey, readLessonSession, rejectedLessonDraft, saveLessonSession} from '../lib/course/lesson-session.ts';
 import {buildLessonSteps} from '../lib/course/lesson-steps.ts';
 import type {Catalog} from '../lib/course/records.ts';
 import {createLearningSync, settledSnapshotReceipts, v1LearningAdapter} from '../lib/course/sync.ts';
@@ -41,6 +41,39 @@ test('a rejected word-bank answer the tokens cannot spell restores an empty, val
   assert.equal(full.answer, 'la mare');
   assert.equal(full.retryAssisted, true);
   assert.deepEqual(rejectedLessonDraft(step, {answer: 'Ana pleacă'} as never), {...emptyLessonDraft, retryAssisted: true});
+  // Spacing the tokens cannot rebuild is not a valid selection either.
+  assert.deepEqual(rejectedLessonDraft(step, {answer: 'la  mare'} as never), {...emptyLessonDraft, retryAssisted: true});
+  assert.deepEqual(rejectedLessonDraft(step, {answer: ' la mare'} as never), {...emptyLessonDraft, retryAssisted: true});
+});
+
+test('a draftless conflict with unspellable spacing keeps the whole checkpoint, other drafts included', () => {
+  const base = deepChapters[0];
+  const practice = base.exercises.filter(exercise => exercise.mode === 'practice').slice(0, 2);
+  const chapter = {...base, exercises: [
+    {...practice[0], kind: 'gap' as const, choices: undefined, tokens: ['Ana', 'vine']},
+    {...practice[1], kind: 'gap' as const, choices: undefined, tokens: undefined},
+  ]};
+  const steps = buildLessonSteps(chapter, [], {});
+  const [bank, typed] = steps.filter(step => step.kind === 'practice');
+  assert.ok(bank?.kind === 'practice' && typed?.kind === 'practice');
+  const values = new Map<string, string>();
+  Object.defineProperty(globalThis, 'window', {configurable: true, value: {sessionStorage: {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => values.set(key, value),
+    removeItem: (key: string) => values.delete(key),
+  }}});
+  const scope = 'f'.repeat(64);
+  const key = lessonStorageKey(scope, chapter.id, {chapter} as never);
+  const session = {index: steps.indexOf(typed), receipts: {}, repairIds: [], drafts: {
+    [bank.id]: rejectedLessonDraft(bank, {answer: 'Ana  vine'} as never),
+    [typed.id]: {...emptyLessonDraft, answer: 'aici', hint: true},
+  }};
+  saveLessonSession(scope, key, session);
+  const restored = readLessonSession(scope, key, steps);
+  assert.ok(restored, 'the checkpoint must survive');
+  assert.equal(restored.drafts[typed.id]?.answer, 'aici');
+  assert.equal(restored.drafts[typed.id]?.hint, true);
+  assert.equal(restored.drafts[bank.id]?.retryAssisted, true);
 });
 
 test('the app wires v1 sync through the receipt-safe adapter', async () => {

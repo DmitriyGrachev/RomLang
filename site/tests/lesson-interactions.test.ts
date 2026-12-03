@@ -631,6 +631,35 @@ test('a confirmed word-bank answer keeps its full spelling, or is shown as text 
   flow.unmount();
 });
 
+test('a round retry reloads history before looking up its receipts again', async () => {
+  const {useRoundReceipts} = await import('../app/components/useRoundReceipts.ts');
+  const raw = JSON.stringify({startedAt: Date.now(), eventIds: ['card-1']});
+  Object.defineProperty(globalThis, 'sessionStorage', {configurable: true, value: {getItem: () => raw}});
+  const order: string[] = [];
+  let finishReload = () => {};
+  const props = {
+    receipts: async (ids: string[]) => { order.push('lookup ' + ids.join()); return []; },
+    reload: () => new Promise<void>(resolve => { order.push('reload'); finishReload = resolve; }),
+  };
+  const Probe = (p: typeof props) => useRoundReceipts('round', 'eventIds', 60_000, 24, p.receipts, p.reload);
+  const hook = mount();
+  const settle = async () => { hook.commit(); await new Promise(resolve => setTimeout(resolve, 0)); };
+  const first = hook.render(Probe, props);
+  await settle();
+  const retried = first.retry();
+  // While history reloads, the round does not look its receipts up again.
+  hook.render(Probe, props);
+  await settle();
+  assert.deepEqual(order, ['lookup card-1', 'reload']);
+  finishReload();
+  await retried;
+  hook.render(Probe, props);
+  await settle();
+  assert.deepEqual(order, ['lookup card-1', 'reload', 'lookup card-1']);
+  hook.unmount();
+  Reflect.deleteProperty(globalThis, 'sessionStorage');
+});
+
 test('a confirmed word-bank answer stays visible in its tokens', () => {
   storage();
   const chapter = {...single, exercises: [{...single.exercises[0], answers: ['Ana vine'], tokens: ['Ana', 'vine']}]};

@@ -33,7 +33,8 @@ export default function EndingTrainer(props: Props) {
 function TrainerRecovery(props: Props) {
   const {learning, initialGroup} = props;
   const key = learning.accountScope ? endingCheckpointPrefix(learning.accountScope) + (initialGroup ?? 'all') : null;
-  const {result, retry} = useRoundReceipts(key, 'events', 12_000, endingRoundSize * 2, learning.receipts);
+  const {result, retry} = useRoundReceipts(key, 'events', 12_000, endingRoundSize * 2, learning.receipts,
+    learning.status === 'error' ? learning.retry : undefined);
   if (result instanceof Error) return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p role="alert">{result.message}</p><button onClick={retry}>Повторить загрузку</button></section>;
   if (!result) return <section className="ending-trainer"><h1>Тренажёр окончаний</h1><p role="status">Загружаем сохранённый подход…</p></section>;
   return <TrainerWorkspace {...props} checkpointKey={key} history={result}/>;

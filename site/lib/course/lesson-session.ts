@@ -65,7 +65,12 @@ export function lessonAnswerSelection(step: PracticeStep, answer: string): numbe
     const choice = step.choices.indexOf(answer);
     return choice === -1 ? null : [choice];
   }
-  if (step.exercise.tokens) return spellWithTokens(orderedOptions(step.exercise.tokens, step.id), answer, new Set());
+  if (step.exercise.tokens) {
+    const tokens = orderedOptions(step.exercise.tokens, step.id);
+    const selected = spellWithTokens(tokens, answer, new Set());
+    // Only a selection that rebuilds the stored text exactly (spacing included) is a valid draft.
+    return selected && selected.map(index => tokens[index]).join(' ') === answer ? selected : null;
+  }
   return [];
 }
 

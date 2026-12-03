@@ -100,7 +100,7 @@ export default function CardsView(props:CardsViewProps){
 function CardsRecovery(props:CardsViewProps){
  const {learning,id}=props;
  const key=learning.accountScope?cardsCheckpointKey(learning.accountScope,id??''):null;
- const {result,retry}=useRoundReceipts(key,'eventIds',60_000,24,learning.receipts);
+ const {result,retry}=useRoundReceipts(key,'eventIds',60_000,24,learning.receipts,learning.status==='error'?learning.retry:undefined);
  if(result instanceof Error)return <section className="cards-view"><h1>Карточки</h1><p role="alert">{result.message}</p><button onClick={retry}>Повторить загрузку</button></section>;
  if(!result)return <section className="cards-view"><h1>Карточки</h1><p role="status">Загружаем сохранённый подход…</p></section>;
  return <CardsWorkspace {...props} checkpoint={result}/>;
