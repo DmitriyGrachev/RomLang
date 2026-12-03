@@ -909,7 +909,7 @@ test('a guest restores an editable answer without writing to sessionStorage', ()
   flow.unmount();
 });
 
-test('malformed checkpoints start a fresh run', async t => {
+test('malformed checkpoints start a fresh run; a damaged draft alone is recovered', async t => {
   const values = storage();
   const {learning} = driver(single);
   const flow = openLesson(single, learning);
@@ -933,9 +933,24 @@ test('malformed checkpoints start a fresh run', async t => {
     'duplicate receipt ID': {...saved, repairIds: [id], receipts: {[id]: 'same', [id + ':repair']: 'same'}},
     'persisted grade': {...saved, grade: 'correct'},
     'unknown draft step': {...saved, drafts: {'invalid': saved.drafts[id]}},
+  };
+  // A damaged draft is recovered on its own: the session, its receipts and position survive, and the
+  // next attempt for that step counts as assisted.
+  const recoverable = {
     'invalid draft indices': {...saved, drafts: {[id]: {...saved.drafts[id], selected: [1, 1]}}},
     'nonboolean assistance': {...saved, drafts: {[id]: {...saved.drafts[id], hint: 'false'}}},
   };
+  for (const [name, value] of Object.entries(recoverable)) {
+    await t.test(name, () => {
+      values.set(key, JSON.stringify(value));
+      const restored = readLessonSession(learning.accountScope, key, steps);
+      assert.ok(restored);
+      assert.equal(restored.index, saved.index);
+      assert.deepEqual(restored.receipts, saved.receipts);
+      assert.equal(restored.drafts[id]?.retryAssisted, true);
+      assert.equal(restored.drafts[id]?.hint, false);
+    });
+  }
   for (const [name, value] of Object.entries(damaged)) {
     await t.test(name, () => {
       values.set(key, JSON.stringify(value));

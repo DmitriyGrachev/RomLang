@@ -115,6 +115,20 @@ function validDraft(draft: unknown, step: LessonStep | undefined): draft is Less
     && draft.answer === draft.selected.map(index => options[index]).join(' ');
 }
 
+// A saved practice draft is recovered per step, so one bad draft (for example from an older build)
+// never discards the other drafts, receipts and position. A valid draft is kept; an explicit
+// `retryAssisted: false` is only ever written for a retry after shown feedback, so it is read as assisted.
+// A draft whose selection does not spell its answer is rebuilt from the answer, or reset; either way the
+// next attempt is assisted, because what the learner saw before is unknown.
+function recoveredDraft(draft: unknown, step: PracticeStep): LessonDraft {
+  if (validDraft(draft, step)) return draft.retryAssisted === false ? {...draft, retryAssisted: true} : draft;
+  const flags = record(draft) ? {hint: draft.hint === true, languageHelp: draft.languageHelp === true} : {};
+  const answer = record(draft) && typeof draft.answer === 'string' && draft.answer.length <= 4000 ? draft.answer : '';
+  const selected = answer ? lessonAnswerSelection(step, answer) : null;
+  return selected ? {...emptyLessonDraft, ...flags, answer, selected, retryAssisted: true}
+    : {...emptyLessonDraft, ...flags, retryAssisted: true};
+}
+
 export function lessonRepairs(steps: readonly LessonStep[], ids: readonly string[]): PracticeStep[] {
   const practice = new Map(steps.filter(step => step.kind === 'practice').map(step => [step.exercise.id, step]));
   return ids.map(id => ({...practice.get(id)!, id: `${id}:repair`, repair: true}));
@@ -139,16 +153,17 @@ export function readLessonSession(scope: string | null, key: string, steps: read
     if (Object.hasOwn(saved, 'draft')) {
       const {draft, index, receipts, repairIds} = saved;
       const step = queue[index];
-      if (Object.keys(saved).length !== 4 || !validDraft(draft, step)
+      if (Object.keys(saved).length !== 4
         || queue.slice(0, index).some(step => step.kind === 'practice' && !Object.hasOwn(receipts, step.id))) return;
-      return {index, drafts: step?.kind === 'practice' ? {[step.id]: draft} : {}, receipts, repairIds};
+      return {index, drafts: step?.kind === 'practice' ? {[step.id]: recoveredDraft(draft, step)} : {}, receipts, repairIds};
     }
     if (Object.keys(saved).some(key => !['index', 'revisitId', 'drafts', 'receipts', 'repairIds'].includes(key))
-      || !record(saved.drafts) || Object.entries(saved.drafts).some(([id, draft]) =>
-        !practice.has(id) || !validDraft(draft, practice.get(id)))
+      || !record(saved.drafts) || Object.keys(saved.drafts).some(id => !practice.has(id))
       || (saved.revisitId !== undefined && !queue.slice(0, saved.index)
         .some(step => step.kind === 'practice' && step.id === saved.revisitId))) return;
-    return saved;
+    const drafts = Object.fromEntries(Object.entries(saved.drafts)
+      .map(([id, draft]) => [id, recoveredDraft(draft, practice.get(id)!)]));
+    return {...saved, drafts};
   } catch {
     // Invalid checkpoint or unavailable browser storage.
   }

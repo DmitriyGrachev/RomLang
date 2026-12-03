@@ -82,3 +82,43 @@ test('the app wires v1 sync through the receipt-safe adapter', async () => {
   assert.match(source, /return v1LearningAdapter\(v1\);/);
   assert.doesNotMatch(source, /receipts:async/);
 });
+
+test('checkpoints from older builds recover a bad draft on its own and never keep an unassisted retry', () => {
+  const base = deepChapters[0];
+  const practice = base.exercises.filter(exercise => exercise.mode === 'practice').slice(0, 2);
+  const chapter = {...base, exercises: [
+    {...practice[0], kind: 'gap' as const, choices: undefined, tokens: ['Ana', 'vine']},
+    {...practice[1], kind: 'gap' as const, choices: undefined, tokens: undefined},
+  ]};
+  const steps = buildLessonSteps(chapter, [], {});
+  const [bank, typed] = steps.filter(step => step.kind === 'practice');
+  assert.ok(bank?.kind === 'practice' && typed?.kind === 'practice');
+  const values = new Map<string, string>();
+  Object.defineProperty(globalThis, 'window', {configurable: true, value: {sessionStorage: {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => values.set(key, value),
+    removeItem: (key: string) => values.delete(key),
+  }}});
+  const scope = 'e'.repeat(64);
+  const key = lessonStorageKey(scope, chapter.id, {chapter} as never);
+  const tokens = orderedOptions(['Ana', 'vine'], bank.id);
+  // Written by an older build: a double-spaced answer with both token positions, and an explicit
+  // unassisted retry flag next to a valid hinted draft and a receipt.
+  values.set(key, JSON.stringify({index: steps.indexOf(typed), receipts: {[bank.id]: 'event-1'}, repairIds: [], drafts: {
+    [bank.id]: {answer: 'Ana  vine', selected: [tokens.indexOf('Ana'), tokens.indexOf('vine')], hint: false, languageHelp: false, retryAssisted: false},
+    [typed.id]: {answer: 'aici', selected: [], hint: true, languageHelp: false, retryAssisted: false},
+  }}));
+  const restored = readLessonSession(scope, key, steps);
+  assert.ok(restored, 'the checkpoint must survive');
+  assert.equal(restored.receipts[bank.id], 'event-1');
+  assert.deepEqual(restored.drafts[bank.id], {...emptyLessonDraft, retryAssisted: true});
+  assert.deepEqual(restored.drafts[typed.id], {...emptyLessonDraft, answer: 'aici', hint: true, retryAssisted: true});
+
+  // The old single-draft format recovers the same way.
+  values.set(key, JSON.stringify({index: steps.indexOf(bank), receipts: {}, repairIds: [],
+    draft: {answer: 'Ana vine', selected: [tokens.indexOf('vine')], hint: false, languageHelp: false}}));
+  const migrated = readLessonSession(scope, key, steps);
+  assert.ok(migrated);
+  assert.deepEqual(migrated.drafts[bank.id]?.selected.map(index => tokens[index]), ['Ana', 'vine']);
+  assert.equal(migrated.drafts[bank.id]?.retryAssisted, true);
+});
