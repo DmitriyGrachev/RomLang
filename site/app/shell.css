@@ -1,18 +1,33 @@
+:root {
+  --rl-shell-mobile-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+@media (width < 880px) {
+  :root:has(.rl-app-shell[data-lesson="false"]) {
+    scroll-padding-bottom: var(--rl-shell-mobile-bottom);
+  }
+}
+
+body:has(.rl-today, .rl-path) {
+  background: var(--rl-ds-bg);
+}
+
 .app-shell.rl-app-shell {
   --rl-shell-sidebar: 0px;
   --rl-shell-bottom: 0px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  padding-bottom: var(--rl-shell-bottom);
+  padding-bottom: 0;
 }
 
 .rl-app-shell[data-lesson="false"] {
-  --rl-shell-bottom: calc(64px + env(safe-area-inset-bottom));
+  --rl-shell-bottom: var(--rl-shell-mobile-bottom);
 }
 
 .rl-shell-content {
   min-width: 0;
+  padding-bottom: var(--rl-shell-bottom);
 }
 
 .rl-app-shell .rl-shell-nav {

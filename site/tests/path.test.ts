@@ -4,7 +4,7 @@ import { register } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
-import { createElement } from 'react';
+import { act, createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Learning } from '../app/components/useLearning';
 import { pageHref, readLocation } from '../app/shell/routing.ts';
@@ -15,9 +15,11 @@ import { asLesson } from '../lib/course/data.ts';
 import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
 import { deepChapterMap, deepChapters, studyLevels } from '../lib/course/deep.ts';
 import type { DeepExercise, StudyEvidence, StudyLevel } from '../lib/course/deep-types.ts';
+import { emptySnapshot } from '../lib/course/record-engine.ts';
 import { chapterLearningState } from '../lib/course/study-navigation.ts';
 import { levelRows, loadPath, pathDestination, pathProgress, pathSections, pathTargetId, resolvePathTarget, searchPath } from '../lib/course/view-data/path.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
+import { todayRoot } from './fixtures/today-dom.ts';
 
 const directory = mkdtempSync(join(tmpdir(), 'romlang-path-'));
 after(() => rmSync(directory, { recursive: true, force: true }));
@@ -76,8 +78,8 @@ test('all chapters are available to a new learner, with a prerequisite hint and 
   }));
   assert.match(output, /Рекомендуем сначала:/);
   assert.match(output, /aria-current="step"/);
-  assert.match(output, />Урок<svg/);
-  assert.match(output, />Проверка главы<svg/);
+  assert.match(output, />Урок<\/span><svg/);
+  assert.match(output, />Проверка главы<\/span><svg/);
   assert.doesNotMatch(output, /\bdisabled\b/);
 });
 
@@ -252,4 +254,94 @@ test('PathPage renders its loading state and chapter titles mark only Romanian f
   assert.match(pending, /Загружаем путь курса/);
   const title = renderToStaticMarkup(createElement(ChapterTitle, { title: 'Будущее B2: o să, am să и voi' }));
   assert.match(title, /^Будущее B2: <span[^>]*lang="ro"[^>]*>o să, am să<\/span> и <span[^>]*lang="ro"[^>]*>voi<\/span>$/);
+});
+
+test('the B2 situation title has a Romanian language and font marker', () => {
+  const sections = sectionsFor('B2');
+  const sectionId = sections[4].id;
+  const output = renderToStaticMarkup(createElement(PathLevel, {
+    level: 'B2', sections, onAction: noop, onJump: noop, onManualExpand: noop,
+    jump: { level: 'B2', sectionId, title: sections[4].title, target: pathTargetId('section-' + sectionId) },
+  }));
+  assert.match(output, /Ситуация · <span lang="ro" class="rl-ds-ro">Spațiul comun: propunere și obiecție<\/span>/);
+});
+
+test('Path selects the URL level, restores its chapter and scroll target by account, and tolerates blocked storage', async t => {
+  t.mock.method(globalThis, 'fetch', (path: string) =>
+    Promise.resolve(new Response(readFileSync(join(directory, decodeURI(path.slice('/content/'.length))), 'utf8'))));
+  const { container, root, close } = todayRoot();
+  const storage = new Map<string, string>();
+  const scrolled: string[] = [];
+  const frames = new Map<number, FrameRequestCallback>();
+  let lastFrame = 0;
+  Object.assign(window, {
+    requestAnimationFrame: (callback: FrameRequestCallback) => { frames.set(++lastFrame, callback); return lastFrame; },
+    cancelAnimationFrame: (frame: number) => frames.delete(frame),
+  });
+  let blocked = false;
+  Object.defineProperty(window, 'sessionStorage', {
+    get() {
+      if (blocked) throw new DOMException('Storage blocked', 'SecurityError');
+      return { getItem: (key: string) => storage.get(key), setItem: (key: string, value: string) => storage.set(key, value) };
+    },
+  });
+  Object.assign(document, {
+    getElementById: (id: string) => ({
+      scrollIntoView: () => { scrolled.push(id); },
+    }),
+  });
+
+  const navigate = t.mock.fn();
+  const learnerSnapshot = emptySnapshot();
+  const chapter = sectionsFor('A1')[0].entries[0].chapter;
+  const chapterButton = () => container.findButton(chapter.title);
+  const lessonButton = () => container.findButton('Урок');
+  const show = (levelId?: string, accountScope = 'account-a') =>
+    act(() => root.render(createElement(PathPage, {
+      learning: { snapshot: learnerSnapshot, accountScope } as Learning, navigate, levelId,
+    })));
+  try {
+    await show('invalid');
+    assert.ok(container.findButton(first.title));
+    const levelButton = container.findButton('A1');
+    assert.ok(levelButton);
+    await act(() => levelButton.click());
+    assert.deepEqual(navigate.mock.calls[0].arguments, ['course', 'A1', { replace: true }]);
+
+    await show('A1');
+    assert.ok(chapterButton());
+    assert.equal(lessonButton(), undefined);
+    await act(() => chapterButton()?.click());
+    assert.ok(lessonButton());
+    await act(() => lessonButton()?.click());
+    assert.deepEqual(navigate.mock.calls[1].arguments, ['learn', chapter.id]);
+
+    await act(() => root.render(null));
+    await show('A1');
+    assert.ok(lessonButton());
+    assert.equal(frames.size, 1);
+    for (const [frame, scroll] of frames) {
+      frames.delete(frame);
+      scroll(0);
+    }
+    assert.deepEqual(scrolled, [pathTargetId(chapter.id)]);
+
+    await show('B2');
+    assert.ok(container.findButton('Пробный экзамен'));
+    assert.equal(chapterButton(), undefined);
+    await show('A1', 'account-b');
+    assert.equal(lessonButton(), undefined);
+    assert.deepEqual(scrolled, [pathTargetId(chapter.id)]);
+
+    blocked = true;
+    await show('A1', 'account-a');
+    assert.ok(chapterButton());
+    assert.equal(lessonButton(), undefined);
+    await act(() => chapterButton()?.click());
+    assert.ok(lessonButton());
+    await act(() => lessonButton()?.click());
+    assert.deepEqual(navigate.mock.calls[2].arguments, ['learn', chapter.id]);
+  } finally {
+    await close();
+  }
 });

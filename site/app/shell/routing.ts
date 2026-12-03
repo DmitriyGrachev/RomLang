@@ -50,3 +50,18 @@ export function pageHref(page: string, id?: string, sync?: string | null): strin
   if (sync === 'v1') query.set('sync', sync);
   return '?' + query;
 }
+
+export function writeLocation(
+  history: Pick<History, 'state' | 'pushState' | 'replaceState'>,
+  from: Location,
+  to: Location,
+  sync: string | null,
+  replace = false,
+) {
+  const href = pageHref(to.page, to.id, sync);
+  if (replace || (from.page === 'learn' && to.page === 'learn')) {
+    history.replaceState(history.state, '', href);
+  } else {
+    history.pushState({ from }, '', href);
+  }
+}

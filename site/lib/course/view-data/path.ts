@@ -167,6 +167,37 @@ export function pathSections(
 
 export const pathTargetId = (id: string, row?: string) => 'path-' + id + (row ? '-' + row : '');
 
+export type PathPosition = { sectionId?: string; chapterId?: string; target: string };
+
+function pathPositionKey(accountScope: string | null, level: StudyLevel) {
+  return `romlang:path-position:${accountScope ?? 'guest'}:${level}`;
+}
+
+export function readPathPosition(accountScope: string | null, level: StudyLevel): PathPosition | undefined {
+  try {
+    const stored = window.sessionStorage.getItem(pathPositionKey(accountScope, level));
+    if (!stored) return;
+    const position: unknown = JSON.parse(stored);
+    if (!position || typeof position !== 'object') return;
+    const { sectionId, chapterId, target } = position as Partial<PathPosition>;
+    if (typeof target === 'string' &&
+      (sectionId === undefined || typeof sectionId === 'string') &&
+      (chapterId === undefined || typeof chapterId === 'string')) {
+      return { sectionId, chapterId, target };
+    }
+  } catch {
+    // The browser may disable session storage.
+  }
+}
+
+export function savePathPosition(accountScope: string | null, level: StudyLevel, position: PathPosition) {
+  try {
+    window.sessionStorage.setItem(pathPositionKey(accountScope, level), JSON.stringify(position));
+  } catch {
+    // Expanding and following chapters still works with storage disabled.
+  }
+}
+
 export type PathSearchResult = {
   level: StudyLevel;
   title: string;
