@@ -35,7 +35,7 @@ import {dueReviewSummary} from '../../lib/course/round';
 import {countSavedDictionaryWords} from '../../lib/course/cards';
 import {chatGPTSignInPath} from '../../lib/auth-paths';
 import {AppShell} from '../shell/AppShell';
-import {pageHref,readLocation,lessonChapterId} from '../shell/routing';
+import {pageHref,readLocation,writeLocation,lessonChapterId} from '../shell/routing';
 const EndingTrainer=lazy(()=>import('./EndingTrainer'));
 const ReviewView=lazy(()=>import('./ReviewView'));
 const LifeView=lazy(()=>import('./LifeView'));
@@ -52,7 +52,7 @@ function RetainedTrainer({active,children}:{active:boolean;children:ReactNode}){
 }
 
 export type {Location} from '../shell/routing';
-export type Navigate=(page:string,id?:string)=>void;
+export type Navigate=(page:string,id?:string,options?:{replace?:boolean})=>void;
 const currentSearch=()=>window.location.search;
 const serverSearch=()=>'';
 function subscribeRoute(notify:()=>void){
@@ -92,16 +92,15 @@ export function CourseWorkspace({learning}:{learning:Learning}){
   history.replaceState(null,'',pageHref('course',undefined,sync));
   window.dispatchEvent(new Event('romana:navigate'));window.scrollTo({top:0,behavior:'instant'});
  },[sync]);
- const navigate:Navigate=(page,id)=>{
+ const navigate:Navigate=(page,id,options)=>{
   if(page==='session'&&loc.page!=='session'){
    let saved=sessionMemory.read();
    if(!saved)try{saved=readStoredStudySession(window.sessionStorage,accountScope,learning.snapshot.study)}catch{}
    id=resumeSessionDestination(id,saved,accountScope);
   }
-  const href=pageHref(page,id,sync);
-  if(page==='learn'&&loc.page==='learn')history.replaceState(history.state,'',href);
-  else history.pushState({from:loc},'',href);
-  window.dispatchEvent(new Event('romana:navigate'));window.scrollTo({top:0,behavior:'instant'});
+  writeLocation(history,loc,{page,id},sync,options?.replace);
+  window.dispatchEvent(new Event('romana:navigate'));
+  if(!options?.replace)window.scrollTo({top:0,behavior:'instant'});
  };
  const focus=['session','lesson','review','words','endings','clinic','life','examB2','deep-practice','diagnostic','exam-lab'].includes(loc.page);
  const primary=()=>{
@@ -140,7 +139,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'mission':return <MissionView key={loc.id} id={loc.id||'MISSION.A1.1'} learning={learning} navigate={navigate}/>;
    case 'exam-lab':return <ExamLab id={loc.id} learning={learning} navigate={navigate}/>;
    case 'review':case 'life':case 'examB2':case 'clinic':return null;
-   case 'course':default:return <PathPage key={loc.id} learning={learning} navigate={navigate} levelId={loc.id}/>;
+   case 'course':default:return <PathPage learning={learning} navigate={navigate} levelId={loc.id}/>;
   }
  };
  const saveStatus=<span className="edition-save" aria-live="polite">{learning.status==='saved'?<Check size={14}/>:<Cloud size={14}/>} {guest?'Вход не выполнен':learning.conflicts.length?'Есть ответы для разбора':learning.status==='loading'?'Загружаем прогресс':learning.status==='saved'?'Прогресс сохранён':learning.status==='saving'?'Сохраняем…':learning.status==='signin'?'Войдите для сохранения':'Есть несохранённые ответы'}</span>;

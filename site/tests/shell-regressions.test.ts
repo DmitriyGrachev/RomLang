@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { shouldExitLesson } from '../app/shell/routing.ts';
 import { chatGPTSignInPath } from '../lib/auth-paths.ts';
@@ -7,6 +8,19 @@ import { reviewableExercises } from '../lib/course/clinic.ts';
 import { emptySnapshot } from '../lib/course/record-engine.ts';
 import { dueReviewSummary, reviewSources } from '../lib/course/round.ts';
 import type { Snapshot } from '../lib/course/types.ts';
+
+const shellCss = readFileSync(new URL('../app/shell.css', import.meta.url), 'utf8');
+
+test('the mobile shell reserves the bottom bar and its safe area in the content and the viewport', () => {
+  assert.match(shellCss, /--rl-shell-mobile-bottom:\s*calc\(64px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(shellCss, /:root:has\(\.rl-app-shell\[data-lesson="false"\]\)\s*\{[^}]*scroll-padding-bottom:\s*var\(--rl-shell-mobile-bottom\)/);
+  assert.match(shellCss, /\.rl-app-shell\[data-lesson="false"\]\s*\{[^}]*--rl-shell-bottom:\s*var\(--rl-shell-mobile-bottom\)/);
+  assert.match(shellCss, /\.rl-shell-content\s*\{[^}]*padding-bottom:\s*var\(--rl-shell-bottom\)/);
+});
+
+test('the Today and Path canvas uses the design-system background on the body', () => {
+  assert.match(shellCss, /body:has\(\.rl-today, \.rl-path\)\s*\{[^}]*background:\s*var\(--rl-ds-bg\)/);
+});
 
 test('Escape exits only outside editable controls and dialogs, without IME or a handled event', () => {
   const escape = { key: 'Escape', defaultPrevented: false, isComposing: false, repeat: false };

@@ -1,3 +1,5 @@
+import { withPathReturn, type PathReturn } from '../../lib/course/view-data/path.ts';
+
 export type Location = { page: string; id?: string };
 export type NavPage = 'today' | 'course' | 'review' | 'dictionary' | 'progress' | 'reference';
 
@@ -58,4 +60,27 @@ export function pageHref(page: string, id?: string, sync?: string | null): strin
 export function lessonChapterId(id: string | undefined): string | undefined {
   const [chapterId, anchor, ...rest] = (id ?? '').split('~');
   return chapterId && rest.length === 0 && (anchor === undefined || anchor === 'study') ? chapterId : undefined;
+}
+
+export function writeLocation(
+  history: Pick<History, 'state' | 'pushState' | 'replaceState'>,
+  from: Location,
+  to: Location,
+  sync: string | null,
+  replace = false,
+) {
+  const href = pageHref(to.page, to.id, sync);
+  if (replace || (from.page === 'learn' && to.page === 'learn')) {
+    const changedLevel = from.page === 'course' && to.page === 'course' && from.id !== to.id;
+    history.replaceState(changedLevel ? withPathReturn(history.state) : history.state, '', href);
+  } else {
+    history.pushState({ from }, '', href);
+  }
+}
+
+export function replacePathReturn(position?: PathReturn) {
+  const { history, location } = window;
+  const current: unknown = history.state;
+  const state = withPathReturn(current, position);
+  if (state !== current) history.replaceState(state, '', location.href);
 }

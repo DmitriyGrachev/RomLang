@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { navPage, pageHref, readLocation } from '../app/shell/routing.ts';
+import { navPage, pageHref, readLocation, writeLocation } from '../app/shell/routing.ts';
 
 test('shell links retain existing page values and the v1 sync opt-in', () => {
   assert.equal(readLocation('').page, 'today');
@@ -39,4 +39,22 @@ test('learn addresses open the step-by-step lesson unless they point at a textbo
   assert.equal(lessonChapterId('G.A0.01~study~x'), undefined);
   assert.equal(lessonChapterId(''), undefined);
   assert.equal(lessonChapterId(undefined), undefined);
+});
+
+test('switching Path levels replaces the history entry and retains the Back destination', () => {
+  const state = { from: { page: 'today' } };
+  const history = {
+    state,
+    replaceState: test.mock.fn(),
+    pushState: test.mock.fn(),
+  };
+  const from = readLocation('?page=course&id=A0');
+  const to = { page: 'course', id: 'A1' };
+  writeLocation(history, from, to, 'v1', true);
+  assert.deepEqual(history.replaceState.mock.calls[0].arguments, [state, '', '?page=course&id=A1&sync=v1']);
+  assert.equal(history.pushState.mock.callCount(), 0);
+
+  const lesson = { page: 'learn', id: 'G.A1.01' };
+  writeLocation(history, to, lesson, 'v1');
+  assert.deepEqual(history.pushState.mock.calls[0].arguments, [{ from: to }, '', '?page=learn&id=G.A1.01&sync=v1']);
 });

@@ -32,6 +32,7 @@ export function AppShell({
 }: AppShellProps) {
   const lesson = page === 'learn';
   const main = useRef<HTMLElement>(null);
+  const nav = useRef<HTMLElement>(null);
   const active = navPage(page);
   const counts: Partial<Record<NavPage, number>> = { review: reviewCount, dictionary: savedWordCount };
 
@@ -65,7 +66,7 @@ export function AppShell({
         main.current?.scrollIntoView();
       }}>К содержимому</a>
       {!lesson && (
-        <nav className="rl-shell-nav rl-ds" aria-label="Основные разделы">
+        <nav ref={nav} className="rl-shell-nav rl-ds" aria-label="Основные разделы">
           <a className="rl-shell-brand" href={pageHref('today', undefined, sync)} onClick={event => follow(event, 'today')}>
             <RomanianText>Română</RomanianText> <span>A0–B2</span>
           </a>
@@ -84,7 +85,14 @@ export function AppShell({
           ))}
         </nav>
       )}
-      <div className="rl-shell-content">
+      <div className="rl-shell-content" onFocus={event => {
+        const bar = nav.current;
+        const target = event.target;
+        if (bar && event.currentTarget.contains(target) && getComputedStyle(bar).position === 'fixed' &&
+          target.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) {
+          target.scrollIntoView({ block: 'nearest' });
+        }
+      }}>
         <main ref={main} id="main" className="main-content" tabIndex={-1}>
           {lesson && (
             <div className="rl-shell-exit rl-ds">

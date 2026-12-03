@@ -1,13 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ContentLoadError, loadSearch } from '../../lib/course/content-client.ts';
-import { loadPath, pathDestination, pathProgress, pathSections, searchPath, type PathAction, type PathSearchResult } from '../../lib/course/view-data/path.ts';
+import { loadPath, pathDestination, pathProgress, pathSections, pathTargetId, resolvePathTarget, searchPath, type PathAction, type PathReturn, type PathSearchResult } from '../../lib/course/view-data/path.ts';
 import type { StudyLevel } from '../../lib/course/deep-types.ts';
 import type { Navigate } from '../components/CourseApp';
 import type { Learning } from '../components/useLearning';
 import { ChapterTitle, PathLevel } from './path-level.tsx';
 import { Button } from '../ds/Button.tsx';
+import { replacePathReturn } from '../shell/routing.ts';
 import './path.css';
 
 type PathPageProps = { learning: Learning; navigate: Navigate; levelId?: string };
@@ -49,10 +50,20 @@ const loadPathSearch = () => loadSearch('textbook');
 
 export default function PathPage({ learning, navigate, levelId }: PathPageProps) {
   const content = usePathContent(loadPath);
+  useEffect(() => {
+    try {
+      const storage = window.sessionStorage;
+      const obsoleteKeys = Array.from({ length: storage.length }, (_, i) => storage.key(i))
+        .filter((key): key is string => key?.startsWith('romlang:path-position:') === true);
+      for (const key of obsoleteKeys) storage.removeItem(key);
+    } catch {
+      // Some browsers disable session storage.
+    }
+  }, []);
   return <section className="rl-ds rl-path" aria-labelledby="rl-path-heading">
     <h1 id="rl-path-heading">Путь</h1>
     {content.value
-      ? <LoadedPath key={levelId} {...content.value} learning={learning} navigate={navigate} levelId={levelId} />
+      ? <LoadedPath key={learning.accountScope} {...content.value} learning={learning} navigate={navigate} levelId={levelId} />
       : content.error
         ? <LoadError error={content.error} retry={content.retry} />
         : <p role="status">Загружаем путь курса…</p>}
@@ -62,11 +73,19 @@ export default function PathPage({ learning, navigate, levelId }: PathPageProps)
 function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPageProps & Awaited<ReturnType<typeof loadPath>>) {
   const history = learning.snapshot.study;
   const { levels, next } = useMemo(() => pathProgress(index, route, today, history), [index, route, today, history]);
-  const [selected, setSelected] = useState<StudyLevel>();
   const [query, setQuery] = useState('');
   const [searchStarted, setSearchStarted] = useState(false);
-  const [jump, setJump] = useState<PathSearchResult>();
-  const level = levels.find(item => item.id === selected || (!selected && item.id === levelId))
+  const [visit, setVisit] = useState<{ revision: number; restore: boolean; jump?: PathSearchResult }>({
+    revision: 0, restore: true,
+  });
+  useEffect(() => {
+    function returnToPath() {
+      setVisit(current => ({ revision: current.revision + 1, restore: true }));
+    }
+    window.addEventListener('popstate', returnToPath);
+    return () => window.removeEventListener('popstate', returnToPath);
+  }, []);
+  const level = levels.find(item => item.id === levelId)
     ?? levels.find(item => item.id === next?.level)
     ?? levels.at(-1);
   const activeLevel = level?.id;
@@ -78,17 +97,35 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
     ? searchPath(query, search.value, activeLevel, allSections, index)
     : [], [activeLevel, query, search.value, allSections, index]);
 
-  const selectResult = useCallback((result: PathSearchResult) => {
-    setSelected(result.level);
-    setJump(result);
+  function selectResult(result: PathSearchResult) {
+    let target = resolvePathTarget(result, allSections.filter(section => section.level === result.level));
+    if (result.fallbackLevel && target.target === pathTargetId('level-' + result.level)) {
+      const fallbackLevel = result.fallbackLevel;
+      target = resolvePathTarget({ ...result, level: fallbackLevel }, allSections.filter(section => section.level === fallbackLevel));
+    }
+    replacePathReturn();
+    setVisit(current => ({ revision: current.revision + 1, restore: false, jump: target }));
     setQuery('');
-  }, []);
+    navigate('course', target.level, { replace: true });
+  }
 
-  function openAction(action: PathAction) {
+  function selectLevel(id: StudyLevel, button: HTMLButtonElement) {
+    button.focus({ preventScroll: true });
+    if (id !== activeLevel) {
+      setVisit(current => ({ revision: current.revision + 1, restore: false }));
+    }
+    navigate('course', id, { replace: true });
+  }
+
+  function openAction(action: PathAction, position: PathReturn) {
     const target = pathDestination(action, index, learning.snapshot, Date.now());
+    if (level && level.id !== levelId) {
+      navigate('course', level.id, { replace: true });
+    }
     if ('events' in target && target.events) {
       for (const event of target.events) learning.send(event.type, event.payload);
     }
+    replacePathReturn(position);
     navigate(target.page, target.id);
   }
 
@@ -116,13 +153,14 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
     <div className="rl-path-grid">
       <nav aria-label="Уровни курса" className="rl-path-levels">
         {levels.map(item => <button key={item.id} type="button" aria-current={item.id === level.id ? 'true' : undefined}
-          onClick={() => { setSelected(item.id); setJump(undefined); }}>
+          onClick={event => selectLevel(item.id, event.currentTarget)}>
           <strong>{item.id}</strong>
           <small><span className="rl-ds-number">{item.completed} / {item.chapters.length}</span> глав закреплено</small>
         </button>)}
       </nav>
-      <PathLevel key={level.id} level={level.id} sections={sections} nextId={next?.id}
-        onAction={openAction} jump={jump} onJump={selectResult} onManualExpand={() => setJump(undefined)} />
+      <PathLevel key={level.id + ':' + visit.revision} level={level.id} sections={sections} nextId={next?.id}
+        accountScope={learning.accountScope} levelId={levelId} onAction={openAction} restore={visit.restore}
+        jump={visit.jump?.level === level.id ? visit.jump : undefined} onJump={selectResult} />
     </div>
   </>;
 }

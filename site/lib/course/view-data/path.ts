@@ -167,6 +167,72 @@ export function pathSections(
 
 export const pathTargetId = (id: string, row?: string) => 'path-' + id + (row ? '-' + row : '');
 
+export type PathPosition = { sectionId?: string; chapterId: string | null; target: string; offset?: number };
+export type PathReturn = PathPosition & { accountScope: string | null; level: StudyLevel; offset: number };
+
+export function validatePathPosition(value: unknown, level: StudyLevel, sections: PathSection[]): PathPosition | undefined {
+  if (!value || typeof value !== 'object') return;
+  const { sectionId, chapterId = null, target, offset } = value as Partial<PathPosition>;
+  if (typeof target !== 'string' ||
+    (sectionId !== undefined && typeof sectionId !== 'string') ||
+    (chapterId !== null && typeof chapterId !== 'string') ||
+    (offset !== undefined && !Number.isFinite(offset))) return;
+
+  const levelSections = sections.filter(section => section.level === level);
+  const chapterSection = chapterId === null ? undefined : levelSections.find(section =>
+    section.entries.some(({ chapter }) => chapter.id === chapterId));
+  if (chapterId !== null && (!chapterSection || (sectionId !== undefined && chapterSection.id !== sectionId))) return;
+  if (sectionId !== undefined && !levelSections.some(section => section.id === sectionId)) return;
+
+  const matchesRow = (owner: string, rows: PathRow[]) => rows.some(row => target === pathTargetId(owner, row.key));
+  const openSection = sectionId ?? chapterSection?.id;
+  const targetExists = target === pathTargetId('level-' + level) || matchesRow(level, levelRows(level)) ||
+    levelSections.some(section => target === pathTargetId('section-' + section.id) || section.id === openSection && (
+      matchesRow(section.id, section.end) ||
+      section.entries.some(({ chapter, rows }) => target === pathTargetId(chapter.id) ||
+        chapter.id === chapterId && matchesRow(chapter.id, rows))));
+  if (targetExists) return { sectionId: openSection, chapterId, target, offset };
+}
+
+function historyFields(state: unknown): Record<string, unknown> {
+  return state && typeof state === 'object' ? state as Record<string, unknown> : {};
+}
+
+export function withPathReturn(state: unknown, position?: PathReturn): unknown {
+  const fields = historyFields(state);
+  if (position) return { ...fields, pathReturn: position };
+  if (!Object.hasOwn(fields, 'pathReturn')) return state;
+  const next = { ...fields };
+  delete next.pathReturn;
+  return next;
+}
+
+export function resolvePathVisit(
+  state: unknown, accountScope: string | null, level: StudyLevel, levelId: string | undefined, sections: PathSection[],
+): { position?: PathPosition; discard: boolean } {
+  const fields = historyFields(state);
+  if (!Object.hasOwn(fields, 'pathReturn')) return { discard: false };
+  const stored = historyFields(fields.pathReturn);
+  if (stored.accountScope !== accountScope || stored.level !== level || levelId !== level ||
+    stored.chapterId === undefined || typeof stored.offset !== 'number' || !Number.isFinite(stored.offset)) {
+    return { discard: true };
+  }
+  const position = validatePathPosition(stored, level, sections);
+  return { position, discard: !position };
+}
+
+export function pathReturnTargets(position: PathPosition) {
+  return [
+    { id: position.target, top: position.offset },
+    ...(position.chapterId ? [{ id: pathTargetId(position.chapterId), top: undefined }] : []),
+  ];
+}
+
+export function pathScrollDelta(row: Pick<DOMRect, 'top' | 'height'>, visibleBottom: number, savedTop = row.top) {
+  const maxTop = Math.max(0, visibleBottom - row.height);
+  return row.top - Math.max(0, Math.min(savedTop, maxTop));
+}
+
 export type PathSearchResult = {
   level: StudyLevel;
   title: string;
