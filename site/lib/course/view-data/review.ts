@@ -1,4 +1,3 @@
-import {bucharestDay} from '../daily-event.ts';
 import {loadChapter, loadIndex, loadToday, type ContentIndex, type TodayProjection} from '../content-client.ts';
 import type {DeepChapter, StudyEvidence} from '../deep-types.ts';
 import {endingCardMap} from '../ending-practice.ts';
@@ -120,52 +119,84 @@ export function reviewOutcome(event: LearningEvent) {
   }
 }
 
-type ReviewWrite = {key: string; event: LearningEvent; confirmed?: true};
-export type ReviewCheckpoint = {
-  v: 2;
+type ReviewWrite = {key: string; event: LearningEvent};
+type LegacyReviewWrite = ReviewWrite & {confirmed?: true};
+export type ReviewPortion = {
   startedAt: number;
   keys: string[];
   previousKeys: string[];
   shownWordIds: string[];
   index: number;
-  prepared: ReviewWrite[];
+  pendingIds: string[];
+  feedback: ReviewWrite[];
 };
+export type ReviewOutbox = {prepared: ReviewWrite[]; shownAt: Record<string, number>};
+export type ReviewCheckpoint = {v: 3; outbox: ReviewOutbox; portion: ReviewPortion | null};
 
-export function parseReviewCheckpoint(raw: string | null, now: number): ReviewCheckpoint | null {
-  if (!raw) return null;
+const helpAge = 86_400_000;
+
+export function newReviewCheckpoint(): ReviewCheckpoint {
+  return {v: 3, outbox: {prepared: [], shownAt: {}}, portion: null};
+}
+
+export function parseReviewCheckpoint(raw: string | null, now: number): ReviewCheckpoint {
   try {
-    const saved: ReviewCheckpoint = JSON.parse(raw);
-    if (saved?.v !== 2 || !Number.isFinite(saved.startedAt) || saved.startedAt > now + 60_000
-      || !Array.isArray(saved.keys) || !saved.keys.length || saved.keys.length > reviewPortionMaxItems
-      || !Array.isArray(saved.previousKeys)
-      || !Array.isArray(saved.shownWordIds)
-      || !saved.shownWordIds.every(id => typeof id === 'string' && id.length > 0 && id.length <= 100)
-      || !Array.isArray(saved.prepared)
-      || !Number.isInteger(saved.index) || saved.index < 0 || saved.index > saved.keys.length) return null;
-    const keys = new Set([...saved.keys, ...saved.previousKeys]);
-    if (keys.size !== saved.keys.length + saved.previousKeys.length
-      || ![...keys].every(key => typeof key === 'string' && reviewTarget(key))
-      || !saved.prepared.every(write => validReviewWrite(write, keys))
-      || new Set(saved.prepared.map(write => write.event.id)).size !== saved.prepared.length) return null;
-    // Let stale portions refill once all their writes have reached the journal.
-    if (saved.prepared.every(write => write.confirmed) && (now - saved.startedAt > 7 * 86_400_000
-      || (saved.index === saved.keys.length && bucharestDay(saved.startedAt) !== bucharestDay(now)))) return null;
-    return saved;
+    const saved: ReviewCheckpoint | {v: 2; startedAt: number; shownWordIds: string[];
+      prepared: LegacyReviewWrite[]} | null = raw ? JSON.parse(raw) : null;
+    if (saved?.v !== 2 && saved?.v !== 3) return newReviewCheckpoint();
+    const writes = saved.v === 2 ? saved.prepared : saved.outbox?.prepared;
+    const prepared = new Map<string, ReviewWrite>();
+    let shownAt = recentReviewHelp(saved.v === 3 ? saved.outbox?.shownAt : undefined, now);
+    if (saved.v === 2 && Array.isArray(saved.shownWordIds)) {
+      shownAt = recentReviewHelp(Object.fromEntries(saved.shownWordIds
+        .filter(id => typeof id === 'string').map(id => [id, saved.startedAt])), now);
+    }
+    if (Array.isArray(writes)) {
+      for (const write of writes) {
+        if (!validReviewWrite(write)) continue;
+        if (saved.v === 2) markReviewHelp(shownAt, write.event);
+        if (saved.v === 3 || (write as LegacyReviewWrite).confirmed !== true) {
+          prepared.set(write.event.id, {key: write.key, event: write.event});
+        }
+      }
+    }
+    const portion = saved.v === 3 && validReviewPortion(saved.portion, prepared, now) ? saved.portion : null;
+    return {v: 3, outbox: {prepared: [...prepared.values()], shownAt: recentReviewHelp(shownAt, now)}, portion};
   } catch {
-    return null;
+    return newReviewCheckpoint();
   }
 }
 
-function validReviewWrite(write: ReviewWrite, keys: ReadonlySet<string>) {
+function validReviewPortion(portion: ReviewPortion | null, prepared: ReadonlyMap<string, ReviewWrite>, now: number) {
+  if (!portion || !Number.isFinite(portion.startedAt) || portion.startedAt > now + 60_000
+    || now - portion.startedAt > 7 * helpAge
+    || !Array.isArray(portion.keys) || !portion.keys.length || portion.keys.length > reviewPortionMaxItems
+    || !Array.isArray(portion.previousKeys) || !Array.isArray(portion.shownWordIds)
+    || !portion.shownWordIds.every(id => typeof id === 'string' && id.length > 0 && id.length <= 100)
+    || !Number.isInteger(portion.index) || portion.index < 0 || portion.index >= portion.keys.length
+    || !Array.isArray(portion.pendingIds) || !Array.isArray(portion.feedback)) return false;
+  const keys = new Set(portion.keys);
+  const allKeys = new Set([...keys, ...portion.previousKeys]);
+  return allKeys.size === portion.keys.length + portion.previousKeys.length
+    && [...allKeys].every(key => typeof key === 'string' && reviewTarget(key))
+    && portion.pendingIds.every(id => {
+      const write = prepared.get(id);
+      return write && keys.has(write.key);
+    })
+    && portion.feedback.every(write => {
+      if (!validReviewWrite(write) || !keys.has(write.key)) return false;
+      if (write.event.type === 'wordExposure') return true;
+      const grade = reviewOutcome(write.event)?.grade;
+      return grade && typeof grade.spelling === 'boolean' && typeof grade.canonical === 'string';
+    });
+}
+
+function validReviewWrite(write: ReviewWrite) {
   const event = write?.event;
-  if (!event || !keys.has(write.key) || typeof event.id !== 'string' || !/^[a-zA-Z0-9_.:-]{1,100}$/.test(event.id)
+  if (!event || typeof write.key !== 'string' || typeof event.id !== 'string' || !/^[a-zA-Z0-9_.:-]{1,100}$/.test(event.id)
     || typeof event.at !== 'string' || !Number.isFinite(Date.parse(event.at))
-    || !event.payload || typeof event.payload !== 'object' || Array.isArray(event.payload)
-    || (write.confirmed !== undefined && write.confirmed !== true)) return false;
-  const {answer, assisted, recalled, result} = event.payload;
-  const grade = result as Grade | undefined;
-  if (write.confirmed && event.type !== 'wordExposure' && (!grade || typeof grade.correct !== 'boolean'
-    || typeof grade.spelling !== 'boolean' || typeof grade.canonical !== 'string')) return false;
+    || !event.payload || typeof event.payload !== 'object' || Array.isArray(event.payload)) return false;
+  const {answer, assisted, recalled} = event.payload;
   const target = reviewTarget(write.key);
   if (target?.kind === 'ending') return event.type === 'endingReview' && event.payload.cardId === target.refId
     && typeof answer === 'string' && answer.length <= 200 && typeof assisted === 'boolean';
@@ -175,33 +206,68 @@ function validReviewWrite(write: ReviewWrite, keys: ReadonlySet<string>) {
       && (target.mode === 'recognition' ? typeof recalled === 'boolean' : typeof answer === 'string' && answer.length <= 200);
 }
 
-export function withReviewWrites(checkpoint: ReviewCheckpoint, key: string, events: LearningEvent[]) {
-  const shown = new Set(checkpoint.shownWordIds);
+export function recentReviewHelp(shownAt: ReviewOutbox['shownAt'] | undefined, now: number) {
+  return Object.assign(Object.create(null) as ReviewOutbox['shownAt'], Object.fromEntries(
+    Object.entries(shownAt ?? {}).filter(([id, at]) => id.length > 0 && id.length <= 100
+      && Number.isFinite(at) && now - at < helpAge).map(([id, at]) => [id, Math.min(at, now)]),
+  ));
+}
+
+function markReviewHelp(shownAt: ReviewOutbox['shownAt'], event: LearningEvent) {
+  const id = event.payload.wordId;
+  if (event.type === 'wordExposure' && typeof id === 'string') {
+    shownAt[id] = Math.max(shownAt[id] ?? -Infinity, Date.parse(event.at));
+  }
+}
+
+export function withReviewWrites(
+  outbox: ReviewOutbox, portion: ReviewPortion, key: string, events: LearningEvent[], now: number, guest: boolean,
+) {
+  const shownAt = recentReviewHelp(outbox.shownAt, now);
+  const shownWordIds = new Set(portion.shownWordIds);
+  const writes = events.map(event => ({key, event}));
   for (const event of events) {
-    if (event.type === 'wordExposure' && typeof event.payload.wordId === 'string') shown.add(event.payload.wordId);
+    markReviewHelp(shownAt, event);
+    if (event.type === 'wordExposure') shownWordIds.add(String(event.payload.wordId));
   }
   return {
-    ...checkpoint,
-    shownWordIds: [...shown],
-    prepared: [...checkpoint.prepared, ...events.map(event => ({key, event}))],
+    outbox: {shownAt, prepared: guest ? outbox.prepared : [...outbox.prepared, ...writes]},
+    portion: {
+      ...portion, shownWordIds: [...shownWordIds],
+      pendingIds: guest ? portion.pendingIds : [...portion.pendingIds, ...events.map(event => event.id)],
+      feedback: guest ? [...portion.feedback, ...writes] : portion.feedback,
+    },
   };
+}
+
+export function hasReviewHelp(outbox: ReviewOutbox, portion: ReviewPortion, wordId: string, now: number) {
+  return portion.shownWordIds.includes(wordId) || now - (outbox.shownAt[wordId] ?? -Infinity) < helpAge;
 }
 
 export function settleReviewCheckpoint(
   checkpoint: ReviewCheckpoint, received: ReadonlyMap<string, LearningEvent>, rejected: ReadonlySet<string>,
 ): ReviewCheckpoint {
-  const key = checkpoint.keys[checkpoint.index];
-  const portionKeys = new Set(checkpoint.keys);
+  const {outbox, portion} = checkpoint;
+  const attached = new Set(portion?.pendingIds);
+  const feedback = [...portion?.feedback ?? []];
   let skip = false;
-  const prepared = checkpoint.prepared.flatMap(write => {
-    if (write.confirmed) return [write];
-    const event = received.get(write.event.id);
-    if (event) return portionKeys.has(write.key) ? [{...write, event, confirmed: true as const}] : [];
-    if (!rejected.has(write.event.id)) return [write];
-    if (write.key === key) skip = true;
-    return [];
+  const prepared = outbox.prepared.filter(write => {
+    const id = write.event.id;
+    const event = received.get(id);
+    if (attached.has(id) && portion) {
+      if (event) feedback.push({key: write.key, event});
+      else if (rejected.has(id) && write.key === portion.keys[portion.index]) skip = true;
+    }
+    return !event && !rejected.has(id);
   });
-  return {...checkpoint, index: checkpoint.index + Number(skip), prepared};
+  if (prepared.length === outbox.prepared.length) return checkpoint;
+  const pendingIds = portion?.pendingIds.filter(id => !received.has(id) && !rejected.has(id));
+  return {
+    ...checkpoint, outbox: {...outbox, prepared},
+    portion: portion && pendingIds && pendingIds.length !== portion.pendingIds.length
+      ? {...portion, pendingIds, feedback, index: portion.index + Number(skip)}
+      : portion,
+  };
 }
 
 export function prepareReviewAnswer(

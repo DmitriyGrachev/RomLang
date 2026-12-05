@@ -59,7 +59,7 @@ export function createLearningSyncV2(
   let pendingEventIds: ReadonlySet<string> = new Set();
   let projection: Pick<SyncState, 'snapshot' | 'derived' | 'watermark' | 'provisional'>;
   let state: SyncState = {
-    snapshot: {...empty.state, events: []}, derived: empty.derived, status: 'loading',
+    snapshot: {...empty.state, events: []}, hasSnapshot: false, derived: empty.derived, status: 'loading',
     error: '', hasPending: false, recoveryWarning: '', conflicts: [],
   };
 
@@ -102,7 +102,8 @@ export function createLearningSyncV2(
       projection = project();
     }
     state = {
-      ...projection, status, error, hasPending: pending.length > 0, pendingEventIds, recoveryWarning: warning, conflicts,
+      ...projection, hasSnapshot: base !== null && !locked,
+      status, error, hasPending: pending.length > 0, pendingEventIds, recoveryWarning: warning, conflicts,
     };
     listeners.forEach(listener => listener());
   }

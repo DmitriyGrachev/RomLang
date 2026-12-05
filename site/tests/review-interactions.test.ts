@@ -5,6 +5,7 @@ import {isValidElement, type ReactElement, type ReactNode} from 'react';
 import type {Learning} from '../app/components/useLearning';
 import {deepChapters} from '../lib/course/deep.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
+import {InvalidEventError} from '../lib/course/learning-errors.ts';
 import {createAccumulator, emptySnapshot, validateEvent, type Catalog} from '../lib/course/records.ts';
 import {reviewCheckpointKey} from '../lib/course/round-checkpoint.ts';
 import {createLearningSync, v1LearningAdapter} from '../lib/course/sync.ts';
@@ -58,9 +59,9 @@ before(() => {
 });
 after(() => { globalThis.fetch = originalFetch; });
 
-function driver(t: TestContext) {
+function driver(t: TestContext, mockTimeouts = false) {
   const now = Date.parse('2026-12-05T12:00:00Z');
-  t.mock.timers.enable({apis: ['Date'], now});
+  t.mock.timers.enable({apis: mockTimeouts ? ['Date', 'setTimeout'] : ['Date'], now});
   const storage = new Map<string, string>();
   const sessionStorage = {
     getItem: (key: string) => storage.get(key) ?? null,
@@ -91,12 +92,12 @@ function driver(t: TestContext) {
     return event;
   };
   const learning: Learning = {
-    accountScope: 'a'.repeat(64), snapshot: fold.snapshot, status: 'saved', error: '',
+    accountScope: 'a'.repeat(64), snapshot: fold.snapshot, hasSnapshot: true, status: 'saved', error: '',
     hasPending: false, recoveryWarning: '', conflicts: [],
     send: () => { throw new Error('Review must checkpoint prepared writes'); },
     sendPrepared(prepared) {
       const saved = storage.get(reviewCheckpointKey(learning.accountScope!));
-      assert.ok(saved && JSON.parse(saved).prepared.some(({event}: {event: LearningEvent}) =>
+      assert.ok(saved && JSON.parse(saved).outbox.prepared.some(({event}: {event: LearningEvent}) =>
         JSON.stringify(event) === JSON.stringify(prepared)), 'The complete write is saved before sending');
       writes.push(prepared);
       calls.push({type: prepared.type, payload: prepared.payload});
@@ -113,7 +114,11 @@ function driver(t: TestContext) {
     exportProgress: async () => ({events: [], conflicts: [], partial: false, partialReason: ''}),
     exportConflicts: () => {},
   };
-  return {learning, navigate, destinations, calls, writes, record, lookups, storage, window};
+  function check(...args: Parameters<typeof submitTyped>) {
+    submitTyped(...args);
+    t.mock.timers.tick(1);
+  }
+  return {learning, navigate, destinations, calls, writes, record, lookups, storage, window, check};
 }
 
 type Node = ReactElement<Record<string, unknown>>;
@@ -133,7 +138,7 @@ function press(tree: ReactNode, label: string) {
   (node.props.onClick as () => void)();
 }
 
-function check(tree: ReactNode, value: string, render: () => ReactNode) {
+function submitTyped(tree: ReactNode, value: string, render: () => ReactNode) {
   const field = find(tree, node => node.type === TypedAnswer);
   (field.props.onChange as (value: string) => void)(value);
   const form = find(render(), node => node.type === 'form');
@@ -224,7 +229,7 @@ test('Review recognition resumes a revealed translation and records one self-ass
 });
 
 test('Review recall and ending submit checked answers, mark reveals assisted and resume mid-portion', async t => {
-  const {learning, navigate, calls, record, lookups} = driver(t);
+  const {learning, navigate, calls, record, lookups, check} = driver(t);
   record('customCard', {cardId: custom, action: 'upsert', ro: 'bună', ru: 'привет'}, -12);
   record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -11);
   record('wordReview', {wordId: custom, mode: 'recall', answer: 'bună'}, -9);
@@ -243,6 +248,7 @@ test('Review recall and ending submit checked answers, mark reveals assisted and
   assert.equal(lookups.length, 1);
   advance(review.render());
   press(review.render(), 'Показать ответ');
+  t.mock.timers.tick(1);
   await review.settle();
   assert.equal(feedback(review.render()).state, 'bad');
   advance(review.render());
@@ -282,7 +288,7 @@ test('Review opens the objective practice route and the legacy review route with
 });
 
 test('Review replays an absent answer with its original ID and keeps the second card', async t => {
-  const {learning, navigate, record, writes} = driver(t);
+  const {learning, navigate, record, writes, check} = driver(t);
   record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]}, -7);
   record('endingReview', {cardId: endings[1].id, answer: endings[1].answers[0]}, -5);
   const send = learning.sendPrepared;
@@ -317,7 +323,7 @@ test('Review replays an absent answer with its original ID and keeps the second 
 });
 
 test('Review keeps the first card pending after a receipt lookup error and retries it', async t => {
-  const {learning, navigate, record, writes} = driver(t);
+  const {learning, navigate, record, writes, check} = driver(t);
   record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]}, -7);
   record('endingReview', {cardId: endings[1].id, answer: endings[1].answers[0]}, -5);
   let review = await openReview({learning, navigate});
@@ -349,7 +355,7 @@ test('Review replays a lost translation exposure with the same ID and marks the 
   press(review.render(), 'Показать перевод');
   // Leave before the send effect runs, with only the checkpoint on disk.
   const raw = JSON.parse(storage.get(reviewCheckpointKey(learning.accountScope!))!);
-  const exposure = raw.prepared[0].event;
+  const exposure = raw.outbox.prepared[0].event;
   assert.equal(exposure.type, 'wordExposure');
   assert.equal(writes.length, 0);
   review.close();
@@ -364,7 +370,7 @@ test('Review replays a lost translation exposure with the same ID and marks the 
 });
 
 test('Review keeps a typed answer independent if only its later exposure reached the journal', async t => {
-  const {learning, navigate, record, writes} = driver(t);
+  const {learning, navigate, record, writes, check} = driver(t);
   record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
   const send = learning.sendPrepared;
   let lost: LearningEvent | undefined;
@@ -391,6 +397,7 @@ test('Review shows recovered due words and preserves a started portion across sn
   const {learning, navigate, record} = driver(t);
   const history = learning.snapshot;
   learning.snapshot = emptySnapshot();
+  learning.hasSnapshot = false;
   learning.status = 'error';
   learning.error = 'История недоступна';
   let retries = 0;
@@ -402,7 +409,7 @@ test('Review shows recovered due words and preserves a started portion across sn
   assert.equal(retries, 1);
 
   record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
-  Object.assign(learning, {snapshot: {...history}, status: 'saved', error: ''});
+  Object.assign(learning, {snapshot: {...history}, hasSnapshot: true, status: 'saved', error: ''});
   await review.settle();
   find(review.render(), node => node.props.children === 'вокзал');
   const field = find(review.render(), node => node.type === TypedAnswer);
@@ -418,7 +425,7 @@ test('Review shows recovered due words and preserves a started portion across sn
 });
 
 test('Review unmounts previous-account feedback on signin and scopes the checkpoint', async t => {
-  const {learning, navigate, record, storage} = driver(t);
+  const {learning, navigate, record, storage, check} = driver(t);
   record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]}, -7);
   const review = await openReview({learning, navigate});
   check(review.render(), endings[0].answers[0], review.render);
@@ -440,7 +447,7 @@ test('Review unmounts previous-account feedback on signin and scopes the checkpo
 });
 
 test('Guest Review schedules ending attempts and excludes success within 24 hours of help', async t => {
-  const {learning, navigate, record, writes} = driver(t);
+  const {learning, navigate, record, writes, check} = driver(t);
   record('endingReview', {cardId: endings[1].id, answer: endings[1].answers[0]}, -7);
   learning.accountScope = null;
   let review = await openReview({learning, navigate});
@@ -463,7 +470,7 @@ test('Guest Review schedules ending attempts and excludes success within 24 hour
 });
 
 test('Guest Review remembers a word exposure when opening the next portion', async t => {
-  const {learning, navigate, record, writes} = driver(t);
+  const {learning, navigate, record, writes, check} = driver(t);
   record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
   learning.accountScope = null;
   let review = await openReview({learning, navigate});
@@ -481,11 +488,11 @@ test('Guest Review remembers a word exposure when opening the next portion', asy
 });
 
 test('Review v1 retries loading history before replaying an absent prepared answer', async t => {
-  const {learning, navigate, record, storage} = driver(t);
+  const {learning, navigate, record, storage, check} = driver(t);
   const due = record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]}, -7);
   let review = await openReview({learning, navigate});
   check(review.render(), endings[0].answers[0], review.render);
-  const prepared = JSON.parse(storage.get(reviewCheckpointKey(learning.accountScope!))!).prepared[0].event;
+  const prepared = JSON.parse(storage.get(reviewCheckpointKey(learning.accountScope!))!).outbox.prepared[0].event;
   review.close();
 
   let offline = true;
@@ -517,8 +524,111 @@ test('Review v1 retries loading history before replaying an absent prepared answ
   review.close();
 });
 
+test('Review keeps a custom-card answer until account history reloads', async t => {
+  const {learning, navigate, record, storage, writes, check} = driver(t);
+  record('customCard', {cardId: custom, action: 'upsert', ro: 'bună', ru: 'привет'}, -12);
+  record('wordReview', {wordId: custom, mode: 'recall', answer: 'bună'}, -11);
+  const history = learning.snapshot;
+  const checkpointKey = reviewCheckpointKey(learning.accountScope!);
+  let review = await openReview({learning, navigate});
+  check(review.render(), 'bună', review.render);
+  const prepared = JSON.parse(storage.get(checkpointKey)!).outbox.prepared;
+  review.close();
+
+  Object.assign(learning, {snapshot: emptySnapshot(), hasSnapshot: false, status: 'error', error: 'История недоступна'});
+  const send = learning.sendPrepared;
+  learning.sendPrepared = event => {
+    try {
+      validateEvent(event, catalog, learning.snapshot);
+    } catch (problem) {
+      throw new InvalidEventError((problem as Error).message, event.id);
+    }
+    return send(event);
+  };
+  learning.retry = async () => {
+    Object.assign(learning, {snapshot: history, hasSnapshot: true, status: 'saved', error: ''});
+  };
+  review = await openReview({learning, navigate});
+  assert.equal(writes.length, 0);
+  assert.deepEqual(JSON.parse(storage.get(checkpointKey)!).outbox.prepared, prepared);
+  press(review.render(), 'Повторить');
+  await review.settle();
+  assert.deepEqual(writes, prepared.map(({event}: {event: LearningEvent}) => event));
+  assert.equal(feedback(review.render()).state, 'ok');
+  review.close();
+});
+
+test('Review resets a future v2 portion and replays its original answer when the clock catches up', async t => {
+  const {learning, navigate, record, storage, writes, check} = driver(t, true);
+  record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
+  const checkpointKey = reviewCheckpointKey(learning.accountScope!);
+  const key = `ending:${endings[0].id}`;
+  const future = Date.now() + 120_000;
+  const event: LearningEvent = {id: 'future-review', type: 'endingReview', at: new Date(future).toISOString(),
+    payload: {cardId: endings[0].id, answer: endings[0].answers[0], assisted: false}};
+  storage.set(checkpointKey, JSON.stringify({
+    v: 2, startedAt: future, keys: [key], previousKeys: [], shownWordIds: [second], index: 0, prepared: [{key, event}],
+  }));
+  const review = await openReview({learning, navigate});
+  find(review.render(), node => node.props.children === 'вокзал');
+  assert.equal(writes.length, 0);
+  const migrated = JSON.parse(storage.get(checkpointKey)!);
+  assert.equal(migrated.v, 3);
+  assert.equal(migrated.portion, null);
+  assert.deepEqual(migrated.outbox.prepared, [{key, event}]);
+
+  check(review.render(), 'gară', review.render);
+  await review.settle();
+  assert.equal(writes[0].payload.assisted, true);
+  assert.equal(writes.some(write => write.id === event.id), false);
+  learning.conflicts = [{event, reason: 'Некорректная дата'}];
+  t.mock.timers.tick(120_000);
+  await review.settle();
+  assert.deepEqual(writes.filter(write => write.id === event.id), [event]);
+  review.close();
+});
+
+test('Review leaves a retired summary closed when its last receipt arrives late', async t => {
+  const {learning, navigate, record, storage, destinations, check} = driver(t);
+  record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]}, -7);
+  const checkpointKey = reviewCheckpointKey(learning.accountScope!);
+  const send = learning.sendPrepared;
+  let prepared!: LearningEvent;
+  learning.sendPrepared = event => {
+    prepared = event;
+    learning.pendingEventIds = new Set([event.id]);
+    return validateEvent(event, catalog, learning.snapshot);
+  };
+  let review = await openReview({learning, navigate});
+  check(review.render(), endings[0].answers[0], review.render);
+  await review.settle();
+  advance(review.render());
+  assert.equal(JSON.parse(storage.get(checkpointKey)!).portion, null);
+
+  let confirm!: (event: LearningEvent) => void;
+  learning.pendingEventIds = new Set();
+  learning.lookupReceipts = () => new Promise(resolve => {
+    confirm = event => resolve({events: [event], queuedEventIds: new Set()});
+  });
+  press(review.render(), 'На сегодня всё');
+  assert.deepEqual(destinations, [['today']]);
+  const receipt = send(prepared);
+  record('endingReview', {cardId: endings[1].id, answer: endings[1].answers[0]}, -7);
+  confirm(receipt);
+  await review.settle();
+  review.close();
+
+  const saved = JSON.parse(storage.get(checkpointKey)!);
+  assert.equal(saved.portion, null);
+  assert.deepEqual(saved.outbox.prepared, []);
+  review = await openReview({learning, navigate});
+  find(review.render(), node => node.type === TypedAnswer);
+  assert.equal(nodes(review.render()).some(node => node.props.children === 'Подход завершён'), false);
+  review.close();
+});
+
 test('Review restores help for both directions throughout the same portion', async t => {
-  const {learning, navigate, record, writes} = driver(t);
+  const {learning, navigate, record, writes, check} = driver(t);
   record('wordReview', {wordId: second, mode: 'recognition', recalled: true}, -10);
   record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
   let review = await openReview({learning, navigate});
@@ -540,7 +650,7 @@ test('Review restores help for both directions throughout the same portion', asy
 });
 
 test('Review replaces the provisional summary with the confirmed v1 grade', async t => {
-  const {learning, navigate, record} = driver(t);
+  const {learning, navigate, record, check} = driver(t);
   const due = record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]}, -7);
   let confirm!: () => void;
   const adapter = v1LearningAdapter(createLearningSync({
@@ -564,7 +674,7 @@ test('Review replaces the provisional summary with the confirmed v1 grade', asyn
   review.close();
 
   review = await openReview({learning, navigate});
-  assert.equal(independentCount(review.render()), 0);
+  assert.equal(nodes(review.render()).some(node => node.props.children === 'Подход завершён'), false);
   review.close();
 });
 
@@ -597,11 +707,11 @@ test('Review keeps five offline writes through More and replays the same IDs aft
     advance(review.render());
   }
   assert.ok(learning.recoveryWarning);
-  const original = JSON.parse(storage.get(checkpointKey)!).prepared.map((write: {event: LearningEvent}) => write.event);
+  const original = JSON.parse(storage.get(checkpointKey)!).outbox.prepared.map((write: {event: LearningEvent}) => write.event);
   assert.equal(original.length, 5);
   const more = find(review.render(), node => Array.isArray(node.props.children) && node.props.children.join('') === 'Ещё 1');
   (more.props.onClick as () => void)();
-  assert.equal(JSON.parse(storage.get(checkpointKey)!).prepared.length, 5);
+  assert.equal(JSON.parse(storage.get(checkpointKey)!).outbox.prepared.length, 5);
   review.close();
   unsubscribe();
 
@@ -613,7 +723,7 @@ test('Review keeps five offline writes through More and replays the same IDs aft
   press(review.render(), 'Повторить сохранение');
   await review.settle();
   assert.deepEqual(received.map(event => event.id), original.map((event: LearningEvent) => event.id));
-  assert.deepEqual(JSON.parse(storage.get(checkpointKey)!).prepared, []);
+  assert.deepEqual(JSON.parse(storage.get(checkpointKey)!).outbox.prepared, []);
   find(review.render(), node => node.type === TypedAnswer);
   review.close();
 });
@@ -621,7 +731,7 @@ test('Review keeps five offline writes through More and replays the same IDs aft
 test('Review skips a permanently rejected deleted card and opens the next item', async suite => {
   for (const rejection of ['local validation', 'server rejection'] as const) {
     await suite.test(rejection, async t => {
-      const {learning, navigate, record, storage} = driver(t);
+      const {learning, navigate, record, storage, check} = driver(t);
       record('customCard', {cardId: custom, action: 'upsert', ro: 'bună', ru: 'привет'}, -12);
       record('wordReview', {wordId: custom, mode: 'recall', answer: 'bună'}, -11);
       record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]}, -7);
@@ -645,7 +755,7 @@ test('Review skips a permanently rejected deleted card and opens the next item',
       find(review.render(), node => node.props.children === 'Карточка удалена — ответ не сохранён');
       find(review.render(), node => Array.isArray(node.props.children) && node.props.children.join('') === '2 / 2');
       find(review.render(), node => node.type === TypedAnswer);
-      assert.deepEqual(JSON.parse(storage.get(reviewCheckpointKey(learning.accountScope!))!).prepared, []);
+      assert.deepEqual(JSON.parse(storage.get(reviewCheckpointKey(learning.accountScope!))!).outbox.prepared, []);
       assert.equal(posts.length, rejection === 'local validation' ? 0 : 2);
       assert.equal(new Set(posts).size, posts.length);
       review.close();
