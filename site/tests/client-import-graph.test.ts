@@ -105,6 +105,10 @@ test('Today imports no course JSON, data.ts or server catalog at runtime', () =>
   ]);
 });
 
+test('Dictionary screen and view data have catalog-free runtime imports', () => {
+  assertCatalogFree(['app/screens/DictionaryPage.tsx', 'lib/course/view-data/dictionary.ts']);
+});
+
 test('import.meta.glob in a guarded module is rejected', () => {
   assert.throws(() => assertCatalogFree(['tests/fixtures/glob-import-probe.ts']), /import\.meta\.glob/);
 });
