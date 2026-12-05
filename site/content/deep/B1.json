@@ -2053,8 +2053,8 @@
       },
       {
         "wrong": "I-am trimis lui Andra documentul.",
-        "right": "I-am trimis lui Andrei documentul.",
-        "why": "Andrei — мужское имя: в дательном падеже перед ним стоит lui, а само имя не меняется: lui Andrei. Andra — женское имя на -a; такие имена получают падежное окончание (Andrei, как Anei, Mariei) и обычно без lui, поэтому «lui Andra» неверно."
+        "right": "I-am trimis Andrei documentul.",
+        "why": "Женское имя на -a в дательном падеже само получает окончание -ei, без lui: Andra → Andrei, Maria → Mariei. «Lui Andra» встречается в разговорной речи, но в норме — Andrei. Не путай с мужским именем Andrei (Андрей): перед мужскими именами как раз ставят lui — lui Andrei."
       }
     ],
     "selfExplanation": [
