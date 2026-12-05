@@ -770,3 +770,12 @@
   overscroll-behavior: contain;
   padding: 18px max(22px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) 22px;
 }
+
+/* ---------- R5.3: lesson step counter (kept separate to ease merges) ---------- */
+.rl-ds-lesson-counter {
+  flex: none;
+  color: var(--rl-ds-ink-2);
+  font: 500 13px/1 var(--rl-ds-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

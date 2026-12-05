@@ -119,3 +119,139 @@
 .rl-lesson-scene > details > summary {
   color: var(--rl-ds-ink);
 }
+
+/* ---------- R5.3 «Воздух»: тихий экран урока ---------- */
+
+.rl-lesson-layout {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Desktop: the rule sticker sits to the right of the exercise column. */
+@media (min-width: 1024px) {
+  @supports selector(:has(a)) {
+    .rl-ds-lesson .rl-ds-step:has(> .rl-lesson-layout) { max-width: 1000px; }
+
+    .rl-lesson-layout:has(> .rl-lesson-sticker) {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+      align-items: start;
+      column-gap: 32px;
+    }
+  }
+
+  .rl-lesson-sticker {
+    position: sticky;
+    top: 0;
+    margin-top: 2.5rem;
+    transform: rotate(1.2deg);
+  }
+}
+
+.rl-lesson-sticker {
+  box-sizing: border-box;
+  display: grid;
+  gap: .625rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--rl-ds-glass-line);
+  border-top: 4px solid var(--rl-ds-yellow);
+  border-radius: var(--rl-ds-radius-m);
+  background: var(--rl-ds-glass);
+  box-shadow: var(--rl-ds-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  color: var(--rl-ds-ink-2);
+  font-size: .9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.rl-lesson-sticker p { margin: 0; }
+.rl-lesson-sticker .rl-lesson-hint { color: var(--rl-ds-ink); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .rl-lesson-sticker, .rl-lesson-summary {
+    background: var(--rl-ds-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* The prompt: a large phrase with the Romanian in the reading face. */
+.rl-lesson-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  font: 500 clamp(1.25rem, 2.4vw, 1.5rem) / 1.3 var(--rl-ds-ui);
+}
+
+.rl-lesson-prompt .rl-ds-ro { font-size: clamp(1.5rem, 3.4vw, 2.25rem); line-height: 1.3; }
+
+.rl-lesson-label { font-size: .8125rem; letter-spacing: .02em; }
+
+/* Larger, comfortable answer controls. */
+.rl-lesson-scene .rl-ds-input { min-height: 4.5rem; font-size: clamp(1.375rem, 3vw, 1.75rem); }
+.rl-lesson-scene .rl-ds-option.rl-ds-button { min-height: 4.25rem; font-size: clamp(1.0625rem, 2.4vw, 1.25rem); }
+.rl-lesson-scene .rl-ds-keys .rl-ds-button {
+  border: 1px solid var(--rl-ds-glass-line);
+  background: var(--rl-ds-glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Theory: a readable column. */
+.rl-lesson-theory {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 68ch;
+  justify-self: center;
+}
+
+.rl-lesson-theory h2 { font: 650 clamp(1.5rem, 4vw, 2rem) / 1.25 var(--rl-ds-ui); }
+.rl-lesson-theory > p:not(.rl-lesson-label) { font-size: 1.0625rem; line-height: 1.65; }
+.rl-lesson-theory .rl-lesson-example .rl-ds-ro { font-size: 1.25rem; }
+
+/* Tables (also in the full-explanation drawer) scroll inside their box, never the page. */
+.rl-lesson-table {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--rl-ds-line);
+  border-radius: var(--rl-ds-radius-s);
+  background: var(--rl-ds-surface);
+}
+
+.rl-lesson-table table { min-width: 100%; border-collapse: collapse; }
+.rl-lesson-table th { color: var(--rl-ds-ink-2); font-weight: 600; white-space: nowrap; }
+.rl-lesson-table tr:last-child td { border-bottom: 0; }
+
+/* The end screen: a calm glass panel with one big number. */
+.rl-lesson-summary {
+  box-sizing: border-box;
+  justify-self: center;
+  width: 100%;
+  max-width: 40rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--rl-ds-glass-line);
+  border-radius: var(--rl-ds-radius-l);
+  background: var(--rl-ds-glass);
+  box-shadow: var(--rl-ds-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.rl-lesson-summary .rl-lesson-facts dd {
+  font: 700 clamp(1.5rem, 5vw, 2.25rem) / 1.1 var(--rl-ds-display);
+  letter-spacing: -.02em;
+}
+
+.rl-lesson-summary .rl-lesson-facts > div { background: var(--rl-ds-sunken); border-color: transparent; }
+
+/* The feedback sheet floats at the bottom in the exercise column's width. */
+.rl-ds-lesson .rl-ds-feedback-inner { max-width: 720px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-lesson-sticker { transform: none; }
+}
