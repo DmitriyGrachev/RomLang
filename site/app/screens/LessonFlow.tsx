@@ -477,10 +477,10 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         <section className="rl-lesson-scene" ref={scene}>
           <p className="rl-lesson-label">{practice.repair ? 'Повтор задания' : exercise.audio ? 'Аудирование' : 'Практика'}</p>
           {exercise.audio && <div className="rl-lesson-listen"><SayButton text={exercise.audio} /></div>}
-          <h2 className="rl-lesson-prompt">
-            <LessonPrompt text={exercise.prompt} />
+          <div className="rl-lesson-prompt-row">
+            <h2 className="rl-lesson-prompt"><LessonPrompt text={exercise.prompt} /></h2>
             {promptSpeech && <SayButton text={promptSpeech} />}
-          </h2>
+          </div>
           {exercise.context && <p><LessonPrompt text={exercise.context} /></p>}
           {practice.choices ? (
             <ChoiceOptions options={practice.choices} selectedIndex={receipt ? practice.choices.indexOf(answer) : selected[0] ?? null}
