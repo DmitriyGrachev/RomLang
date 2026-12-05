@@ -326,6 +326,12 @@
 
 .rl-ds-input[aria-invalid="true"] { border-color: var(--rl-ds-red); }
 
+/* Beat the legacy `.app-shell select` paper background, which is unreadable in the dark theme. */
+.rl-ds select.rl-ds-input {
+  background: var(--rl-ds-surface);
+  color: var(--rl-ds-ink);
+}
+
 .rl-ds-keys, .rl-ds-slot, .rl-ds-bank {
   display: flex;
   flex-wrap: wrap;

@@ -42,6 +42,10 @@ const ReviewView=lazy(()=>import('./ReviewView'));
 const LifeView=lazy(()=>import('./LifeView'));
 const ExamView=lazy(()=>import('./ExamView'));
 const ClinicView=lazy(()=>import('./ClinicView'));
+const DictionaryPage=lazy(()=>import('../screens/DictionaryPage'));
+const ProgressPage=lazy(()=>import('../screens/ProgressPage'));
+const ReferencePage=lazy(()=>import('../screens/ReferencePage'));
+const screenFallback=<p role="status">Открываем раздел…</p>;
 
 // Preserve in-flight rounds on navigation, but only build a trainer after its first visit.
 function RetainedTrainer({active,children}:{active:boolean;children:ReactNode}){
@@ -140,10 +144,13 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'training':return <PracticeHub learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
    case 'legacy-training':return <><button className="text-button" onClick={()=>navigate('training')}>← К практике</button><TrainingView learning={learning} navigate={navigate}/></>;
    case 'words':return <WordTrainer learning={learning} navigate={navigate}/>;
-   case 'dictionary':return <DictionaryView initialId={loc.id} learning={learning} navigate={navigate}/>;
-   case 'reference':return loc.id?<ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>:<DeepReference navigate={navigate}/>;
+   case 'dictionary':return <Suspense fallback={screenFallback}><DictionaryPage key={loc.id} initialId={loc.id} learning={learning} navigate={navigate}/></Suspense>;
+   case 'legacy-dictionary':return <DictionaryView initialId={loc.id} learning={learning} navigate={navigate}/>;
+   case 'reference':return loc.id?<ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>:<Suspense fallback={screenFallback}><ReferencePage navigate={navigate}/></Suspense>;
+   case 'legacy-textbook':return <DeepReference navigate={navigate}/>;
    case 'legacy-reference':return <ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>;
-   case 'progress':return <><ProgressOverview learning={learning} navigate={navigate}/><details className="workspace-more"><summary>Подробный журнал, навыки и история ответов</summary><StudyProgress learning={learning} navigate={navigate}/></details><details className="workspace-more"><summary>Экспорт, восстановление истории и прежний курс</summary><ProgressView learning={learning} navigate={navigate}/></details></>;
+   case 'progress':return <Suspense fallback={screenFallback}><ProgressPage learning={learning} navigate={navigate}/></Suspense>;
+   case 'legacy-progress':return <><ProgressOverview learning={learning} navigate={navigate}/><details className="workspace-more"><summary>Подробный журнал, навыки и история ответов</summary><StudyProgress learning={learning} navigate={navigate}/></details><details className="workspace-more"><summary>Экспорт, восстановление истории и прежний курс</summary><ProgressView learning={learning} navigate={navigate}/></details></>;
    case 'mission':return <MissionView key={loc.id} id={loc.id||'MISSION.A1.1'} learning={learning} navigate={navigate}/>;
    case 'exam-lab':return <ExamLab id={loc.id} learning={learning} navigate={navigate}/>;
    case 'review':case 'life':case 'examB2':case 'clinic':return null;

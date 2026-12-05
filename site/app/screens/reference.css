@@ -69,6 +69,8 @@
 .rl-reference-results .rl-ds-button {
   display: grid;
   justify-items: start;
+  justify-content: start;
+  align-content: start;
   width: 100%;
   text-align: start;
   white-space: normal;
