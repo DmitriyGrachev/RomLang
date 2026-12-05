@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { isLessonShortcut } from "../../lib/course/ds-keyboard.ts";
+import { lessonStepCounter } from "../../lib/course/lesson-chrome.ts";
 import { Button } from "./Button.tsx";
 import { FeedbackBar, type FeedbackBarProps } from "./FeedbackBar.tsx";
 import { ProgressSegments, type SegmentState } from "./ProgressSegments.tsx";
@@ -27,6 +28,7 @@ export function LessonShell({ title, steps, stepKey, feedback, onClose, children
   }, []);
   const dialog = useModal(true, getLessonFocus);
   const previousStep = useRef(stepKey);
+  const counter = lessonStepCounter(steps);
 
   useEffect(() => {
     if (previousStep.current === stepKey) return;
@@ -74,6 +76,7 @@ export function LessonShell({ title, steps, stepKey, feedback, onClose, children
           </Button>
           <span className="rl-ds-lesson-title">{title}</span>
           <ProgressSegments steps={steps} />
+          {counter && <span className="rl-ds-lesson-counter">{counter}</span>}
         </header>
         <div className="rl-ds-stage" ref={stage} tabIndex={-1}>
           <div className="rl-ds-step">{children}</div>

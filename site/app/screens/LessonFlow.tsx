@@ -24,6 +24,7 @@ import {RomanianText} from '../ds/RomanianText.tsx';
 import {SayButton} from '../ds/SayButton.tsx';
 import {TypedAnswer} from '../ds/TypedAnswer.tsx';
 import {WordBank} from '../ds/WordBank.tsx';
+import {speakablePrompt} from '../../lib/course/lesson-chrome.ts';
 import {lessonReturnLabel} from '../shell/routing.ts';
 import {LessonArticle, LessonExample} from './lesson-article.tsx';
 import {lessonLanguageHelp, LessonLanguageHelp, LessonPrompt, loadLessonLanguage} from './lesson-help.tsx';
@@ -222,6 +223,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (exposureId) ids.add(exposureId);
     if (ids.size !== previousSize) saveLessonExposure(accountScope, exposureKey, ids);
   }, [accountScope, base, exposureId, exposureKey, saved]);
+  const promptSpeech = exercise && !exercise.audio ? speakablePrompt(exercise.prompt) : undefined;
   const hasExercise = Boolean(exercise);
   const [language, setLanguage] = useState<Awaited<ReturnType<typeof loadLessonLanguage>>>();
   const [languageError, setLanguageError] = useState(false);
@@ -460,7 +462,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   return (
     <LessonShell title={`${chapter.level} · Глава`} steps={segments} stepKey={step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
       {step?.kind === 'theory' && (
-        <section className="rl-lesson-scene">
+        <section className="rl-lesson-scene rl-lesson-theory">
           <p className="rl-lesson-label">Теория · {chapter.title}</p>
           <h2>{step.section.title}</h2>
           {step.paragraphs.map((paragraph, position) => <p key={position}>{paragraph}</p>)}
@@ -471,10 +473,14 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         </section>
       )}
       {practice && exercise && (
+        <div className="rl-lesson-layout">
         <section className="rl-lesson-scene" ref={scene}>
           <p className="rl-lesson-label">{practice.repair ? 'Повтор задания' : exercise.audio ? 'Аудирование' : 'Практика'}</p>
           {exercise.audio && <div className="rl-lesson-listen"><SayButton text={exercise.audio} /></div>}
-          <h2><LessonPrompt text={exercise.prompt} /></h2>
+          <h2 className="rl-lesson-prompt">
+            <LessonPrompt text={exercise.prompt} />
+            {promptSpeech && <SayButton text={promptSpeech} />}
+          </h2>
           {exercise.context && <p><LessonPrompt text={exercise.context} /></p>}
           {practice.choices ? (
             <ChoiceOptions options={practice.choices} selectedIndex={receipt ? practice.choices.indexOf(answer) : selected[0] ?? null}
@@ -514,11 +520,8 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
           {session.revisitId === practice.id && !receipt && !waiting && (rejection ?? error) !== missingLessonAnswer
             && <p role="status">{missingLessonAnswer}</p>}
           {!result && !waiting && <>
-            {exercise.hint && (hint
-              ? <p className="rl-lesson-hint"><LessonPrompt text={exercise.hint} /></p>
-              : <Button className="rl-lesson-more" onClick={() => revealHelp('hint')}>Подсказка</Button>)}
-            {help && (languageHelp ? <LessonLanguageHelp help={help} />
-              : <Button className="rl-lesson-more" onClick={() => revealHelp('languageHelp')}>Слова и перевод задания</Button>)}
+            {exercise.hint && !hint && <Button className="rl-lesson-more" onClick={() => revealHelp('hint')}>Подсказка</Button>}
+            {help && !languageHelp && <Button className="rl-lesson-more" onClick={() => revealHelp('languageHelp')}>Слова и перевод задания</Button>}
             {languageError && <Button className="rl-lesson-more" onClick={() => {
               setLanguageError(false);
               setLanguageRetry(retry => retry + 1);
@@ -529,6 +532,11 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
             {renderQuestion(practice)}
           </details>}
         </section>
+        {!result && !waiting && ((exercise.hint && hint) || (help && languageHelp)) && <aside className="rl-lesson-sticker" aria-label="Подсказка к заданию">
+          {exercise.hint && hint && <p className="rl-lesson-hint"><LessonPrompt text={exercise.hint} /></p>}
+          {help && languageHelp && <LessonLanguageHelp help={help} />}
+        </aside>}
+        </div>
       )}
       {(rejection ?? error) && <p role="alert">{rejection ?? error}</p>}
       {!step && <LessonSummary chapterTitle={chapter.title} results={lessonResults(base, attempts, unconfirmedAttempts)}
@@ -563,7 +571,7 @@ function LessonSummary({chapterTitle, results, repairs, waiting, learning, retry
   const {snapshot, derived, watermark} = learning;
   const {streak} = dailyStudyActivity(snapshot, new Date(), derived ? {derived, watermark: watermark ?? null} : undefined);
   return (
-    <section className="rl-lesson-scene">
+    <section className="rl-lesson-scene rl-lesson-summary">
       <p className="rl-lesson-label">Урок завершён</p>
       <h2>{chapterTitle}</h2>
       <dl className="rl-lesson-facts">
