@@ -8,6 +8,7 @@ const site = new URL('../../', import.meta.url);
 const jsx = new Set([
   'screens/TodayPage.tsx',
   'screens/LessonFlow.tsx',
+  'screens/lesson-route.tsx',
   'screens/lesson-article.tsx',
   'screens/lesson-help.tsx',
   'components/TheoryVisualFigure.tsx',
@@ -29,7 +30,7 @@ export function resolve(specifier, context, nextResolve) {
   const parent = context.parentURL;
   if (lessonInteractions && parent?.startsWith(site.href)) {
     if (specifier === 'react' && ['screens/LessonFlow.tsx', 'shell/AppShell.tsx', 'components/DeepCourse.tsx', 'components/TextbookChapter.tsx',
-      'components/useRoundReceipts.ts']
+      'components/useRoundReceipts.ts', 'ds/LessonShell.tsx', 'ds/useModal.ts']
       .some(path => parent === new URL(path, app).href)) {
       return nextResolve(new URL('lesson-hook-harness.mjs', import.meta.url).href, context);
     }

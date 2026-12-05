@@ -9,7 +9,7 @@ import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair} from '../../lib/course/lesson-steps.ts';
 import {emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonStorageKey,
-  lessonReportLimit, missingLessonAnswer, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
+  lessonReportBudget, lessonReportText, missingLessonAnswer, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
   type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
@@ -92,6 +92,7 @@ function LoadLesson({chapterId, learning, navigate, onClose, returnLabel, accoun
 
 const marks = {correct: 'ok', spelling: 'warn', incorrect: 'bad', pending: 'done'} as const;
 const lookupError = 'Не удалось проверить ответ на сервере';
+const reportLookupError = 'Не удалось проверить вопрос на сервере';
 type ReceiptLookup = {
   ids: string;
   snapshot: Learning['snapshot'];
@@ -122,6 +123,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const [lookupRetry, setLookupRetry] = useState(0);
   const viewed = useRef(false);
   const submitted = useRef<LessonSession>(null);
+  const submittedReport = useRef<LessonSession>(null);
   const advanced = useRef<LessonSession>(null);
   const scene = useRef<HTMLElement>(null);
 
@@ -139,7 +141,9 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const history = useMemo(() => new Map(chapterHistory.map(event => [event.id, event])), [chapterHistory]);
   const conflicts = useMemo(() => new Map(learning.conflicts.map(({event, reason}) =>
     [event.id, {evidence: lessonEvidence(event), reason}])), [learning.conflicts]);
-  const missingIds = Object.values(checkpointState.receipts).filter(id => !history.has(id) && !conflicts.has(id)).join(' ');
+  const reportIds = Object.values(checkpointState.drafts).flatMap(draft => draft.reportReceipt ? [draft.reportReceipt] : []);
+  const missingIds = [...new Set([...Object.values(checkpointState.receipts), ...reportIds])]
+    .filter(id => !history.has(id) && !conflicts.has(id)).join(' ');
   useEffect(() => {
     if (!missingIds || status === 'loading') return;
     let current = true;
@@ -154,7 +158,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const currentLookup = lookup?.ids === missingIds && lookup.snapshot === snapshot
     && lookup.hasPending === hasPending ? lookup : undefined;
   const remote = currentLookup && !currentLookup.error ? currentLookup.events : undefined;
-  const {session, steps, attempts, rejected} = useMemo(() => reconcileLessonSession(base, checkpointState, {
+  const {session, steps, attempts, rejected, savedReports} = useMemo(() => reconcileLessonSession(base, checkpointState, {
     chapterId: chapter.id, history, conflicts, remote, hasPending,
   }), [base, checkpointState, chapter.id, history, conflicts, remote, hasPending]);
   // A resumed read can be acknowledged without moving the saved queue position.
@@ -182,7 +186,11 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const waitingCount = Object.keys(session.receipts).length - attempts.size;
   const lastTheory = index === lastTheoryIndex;
   const answer = receipt?.answer ?? draft.answer;
-  const {selected, hint, languageHelp, report = '', reportSaved} = draft;
+  const {selected, hint, languageHelp, report = '', reportReceipt} = draft;
+  const reportSaved = Boolean(practice && savedReports.has(practice.id));
+  const reportWaiting = Boolean(reportReceipt && !reportSaved);
+  const reportBudget = lessonReportBudget(answer);
+  const reportRemaining = reportBudget - report.length;
   const tokens = practice && exercise?.tokens ? orderedOptions(exercise.tokens, practice.id) : undefined;
   const confirmedSelection = receipt && practice ? lessonAnswerSelection(practice, answer) : undefined;
   const romanianChoices = exercise?.choicesInRomanian ?? !practice?.choices?.some(choice => /\p{Script=Cyrillic}/u.test(choice));
@@ -224,11 +232,11 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     checkpoint({drafts: {...session.drafts, [practice.id]: {...draft, ...change}}});
   }
 
-  function editReport(text: string, saved?: true) {
-    if (!practice || !receipt) return;
+  function editReport(text: string, reportId?: string) {
+    if (!practice || !receipt || reportReceipt) return;
     const previous = session.drafts[practice.id] ?? rejectedLessonDraft(practice, receipt);
     checkpoint({drafts: {...session.drafts, [practice.id]: {
-      ...previous, report: text.slice(0, lessonReportLimit), reportSaved: saved,
+      ...previous, report: text, reportReceipt: reportId,
     }}});
   }
 
@@ -283,19 +291,23 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   }
 
   function saveReport() {
-    if (!exercise || !receipt || !report.trim() || reportSaved) return;
+    if (!exercise || !receipt || !report.trim() || reportRemaining < 0 || reportReceipt
+      || submittedReport.current === session) return;
     try {
-      send('study', {chapterId: chapter.id, action: 'review', targetId: exercise.id,
-        answer: `Мой ответ: ${answer}\nВопрос к проверке: ${report}`});
-      editReport(report, true);
+      submittedReport.current = session;
+      const event = send('study', {chapterId: chapter.id, action: 'review', targetId: exercise.id,
+        answer: lessonReportText(answer, report)});
+      editReport(report, event.id);
       setError('');
     } catch (issue) {
+      submittedReport.current = null;
       setError(issue instanceof Error ? issue.message : 'Не удалось сохранить вопрос.');
     }
   }
 
   function closeLesson() {
-    if (!step && !hasPending && !waitingCount) {
+    const waitingForReport = Object.entries(session.drafts).some(([id, entry]) => entry.reportReceipt && !savedReports.has(id));
+    if (!step && !hasPending && !waitingCount && !waitingForReport) {
       saveLessonSession(accountScope, storageKey);
     }
     onClose();
@@ -399,13 +411,22 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
           {result && result.status !== 'correct' && <details key={practice.id}>
             <summary>Вопрос преподавателю</summary>
             <label className="rl-lesson-report">Почему ответ может быть верным
-              <textarea className="rl-ds-input" rows={3} maxLength={lessonReportLimit} value={report}
+              <textarea className="rl-ds-input" rows={3} maxLength={reportBudget} value={report} readOnly={Boolean(reportReceipt)}
                 onChange={event => editReport(event.currentTarget.value)} />
             </label>
-            <Button disabled={!report.trim() || reportSaved} onClick={saveReport}>
+            {!reportReceipt && reportRemaining <= 100 && <p>
+              {reportRemaining < 0 ? `Сократите вопрос на ${-reportRemaining} симв.`
+                : reportBudget === 0 ? 'Длина ответа исчерпала лимит текста.'
+                : `Осталось символов: ${reportRemaining}`}
+            </p>}
+            <Button disabled={!report.trim() || reportRemaining < 0 || Boolean(reportReceipt)} onClick={saveReport}>
               {reportSaved ? 'Вопрос записан в журнал' : 'Сохранить вопрос к проверке'}
             </Button>
           </details>}
+          {reportWaiting && (currentLookup?.error ? <>
+            <p role="alert">{reportLookupError}</p>
+            <Button onClick={retryLookup}>Проверить снова</Button>
+          </> : <p role="status">Вопрос ожидает подтверждения.</p>)}
         </section>
       )}
       {(rejection ?? error) && <p role="alert">{rejection ?? error}</p>}
@@ -443,7 +464,7 @@ function LessonSummary({chapterTitle, results, repairs, waiting, learning, retry
         <div><dt>Серия, дней</dt><dd>{streak}</dd></div>
       </dl>
       {retryLookup && <>
-        <p role="alert">{lookupError}</p>
+        <p role="alert">{waiting ? lookupError : reportLookupError}</p>
         <Button onClick={retryLookup}>Проверить снова</Button>
       </>}
       <p>Освоение темы засчитается после самостоятельной проверки и проверки через сутки.</p>

@@ -56,10 +56,16 @@ export function useId() {
   return active.slot(() => ':reading-mode:').value;
 }
 
-export function useMemo(factory, deps) {
+function memo(factory, deps) {
   const slot = active.slot(() => ({}));
   if (changed(slot.value.deps, deps)) slot.value = {deps, value: factory()};
   return slot.value.value;
+}
+
+export {memo as useMemo};
+
+export function useCallback(callback, deps) {
+  return memo(() => callback, deps);
 }
 
 export function useEffect(callback, deps) {

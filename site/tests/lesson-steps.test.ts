@@ -4,8 +4,25 @@ import {publishedCoverage} from '../lib/course/coverage-material.ts';
 import {deepChapters} from '../lib/course/deep.ts';
 import {normalizeDeep} from '../lib/course/deep-grading.ts';
 import type {DeepExercise} from '../lib/course/deep-types.ts';
+import {lessonReportBudget, lessonReportText} from '../lib/course/lesson-session.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonRepair, theoryWordLimit, type LessonStep} from '../lib/course/lesson-steps.ts';
 import {practiceItems} from '../lib/course/practice-draft.ts';
+import {validateStudyPayload} from '../lib/course/study-validation.ts';
+
+test('the teacher question budget accounts for the complete review payload', () => {
+  const chapter = deepChapters[0];
+  const targetId = chapter.exercises[0].id;
+  const answer = 'Bună! 🙂\n';
+  const question = 'x'.repeat(lessonReportBudget(answer));
+  const payload = lessonReportText(answer, question);
+  const validate = (answer: string) => validateStudyPayload({chapterId: chapter.id, action: 'review', targetId, answer},
+    new Map([[chapter.id, chapter]]), [], '2026-11-30T12:00:00Z', () => undefined);
+  assert.equal(payload, `Мой ответ: ${answer}\nВопрос к проверке: ${question}`);
+  assert.equal(payload.length, 4000);
+  assert.equal(validate(payload).answer, payload);
+  assert.throws(() => validate(payload + 'x'), /Проверьте текст ответа/);
+  assert.equal(lessonReportBudget('x'.repeat(4000)), 0);
+});
 
 test('all 120 chapters keep every section and practice task, in engine order within each objective', () => {
   assert.equal(deepChapters.length, 120);

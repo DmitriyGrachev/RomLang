@@ -11,6 +11,7 @@ import {visualsForChapter} from '../lib/course/theory-visuals.ts';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url);
 const {default: LessonFlow, LessonRun} = await import('../app/screens/LessonFlow.tsx');
+const {LessonRoute} = await import('../app/screens/lesson-route.tsx');
 const {LessonArticle} = await import('../app/screens/lesson-article.tsx');
 const {LessonLanguageHelp, LessonPrompt} = await import('../app/screens/lesson-help.tsx');
 const chapter = deepChapters[0];
@@ -25,6 +26,15 @@ test('LessonFlow renders its loading shell and the loaded run renders the first 
   };
   const loading = renderToString(createElement(LessonFlow, {chapterId: chapter.id, learning, navigate: () => {}}));
   assert.ok(loading.includes('Загружаем главу…'));
+  const pending = renderToString(createElement(LessonRoute, {
+    chapterId: chapter.id, learning, navigate: () => {}, onClose: () => {},
+    account: createElement('div', null, 'Вход не выполнен', createElement('a', {href: '/signin'}, 'Войти')),
+  }));
+  assert.match(pending, /<dialog[^>]+aria-label="Глава"/);
+  assert.ok(pending.includes('Открываем урок…'));
+  assert.ok(pending.includes('Выйти из урока'));
+  assert.ok(pending.includes('Вход не выполнен'));
+  assert.ok(pending.includes('href="/signin"'));
   const bundle = {chapter, sources: {}, visuals: [], coverage: {}};
   const lesson = renderToString(createElement(LessonRun, {bundle, learning, onClose: () => {}}));
   assert.ok(lesson.includes('A0 · Глава'));

@@ -21,6 +21,7 @@ import {ListeningStudio,SpeakingStudio,WritingPortfolio} from './StudyStudio';
 import {StudyDiagnostic} from './StudyDiagnostic';
 import ExamLab from './ExamLab';
 import TodayPage from '../screens/TodayPage';
+import {LessonRoute} from '../screens/lesson-route';
 import LearningSession from './LearningSession';
 import ContextLibrary from './ContextLibrary';
 import PathPage from '../screens/PathPage';
@@ -40,7 +41,6 @@ const EndingTrainer=lazy(()=>import('./EndingTrainer'));
 const ReviewView=lazy(()=>import('./ReviewView'));
 const LifeView=lazy(()=>import('./LifeView'));
 const ExamView=lazy(()=>import('./ExamView'));
-const LessonFlow=lazy(()=>import('../screens/LessonFlow'));
 const ClinicView=lazy(()=>import('./ClinicView'));
 
 // Preserve in-flight rounds on navigation, but only build a trainer after its first visit.
@@ -109,12 +109,10 @@ export function CourseWorkspace({learning}:{learning:Learning}){
   if(chapterId){
    const returnLabel=lessonReturnLabel(typeof window==='undefined'?undefined:history.state?.from?.page);
    const account=<div className="rl-shell-account rl-lesson-account">{saveStatus}
-    {(guest||learning.status==='signin')&&<a href={signInHref} target="_top">Войти для сохранения прогресса</a>}
+    {(accountScope===null||learning.status==='signin')&&<a href={signInHref} target="_top">Войти для сохранения прогресса</a>}
    </div>;
-   return <Suspense fallback={<p role="status">Открываем урок…</p>}>
-    <LessonFlow key={chapterId} chapterId={chapterId} learning={learning} navigate={navigate} onClose={exitLesson}
-      returnLabel={returnLabel} account={account}/>
-   </Suspense>;
+   return <LessonRoute chapterId={chapterId} learning={learning} navigate={navigate} onClose={exitLesson}
+    returnLabel={returnLabel} account={account}/>;
   }
   if(learning.status==='loading')return <div className="loading-state">Загружаем твой курс…</div>;
   switch(loc.page){

@@ -27,7 +27,7 @@ export type LessonDraft = {
   languageHelp: boolean;
   retryAssisted?: boolean;
   report?: string;
-  reportSaved?: true;
+  reportReceipt?: string;
 };
 export type LessonSession = {
   // The regular queue position also keeps reached repairs in place during a revisit.
@@ -41,9 +41,17 @@ export type LessonSession = {
 const guestDrafts = new Map<string, string>();
 const eventId = /^[a-zA-Z0-9_.:-]{1,100}$/;
 export const emptyLessonDraft: LessonDraft = {answer: '', selected: [], hint: false, languageHelp: false};
-export const lessonReportLimit = 4000;
+const lessonReportLimit = 4000;
 export const emptyLessonSession: LessonSession = {index: 0, drafts: {}, receipts: {}, repairIds: []};
 export const missingLessonAnswer = 'Этот ответ не сохранился на сервере — ответьте ещё раз';
+
+export function lessonReportText(answer: string, report: string) {
+  return `Мой ответ: ${answer}\nВопрос к проверке: ${report}`;
+}
+
+export function lessonReportBudget(answer: string) {
+  return Math.max(0, lessonReportLimit - lessonReportText(answer, '').length);
+}
 
 // Distinct token positions that spell all of `rest`, trying each candidate so a token that is a prefix
 // of another (`la` / `la mare`) cannot hide the full spelling. Word banks are short, so this stays cheap.
@@ -106,13 +114,11 @@ function record(value: unknown): value is Record<string, unknown> {
 
 function validDraft(draft: unknown, step: LessonStep | undefined): draft is LessonDraft {
   if (!record(draft) || Object.keys(draft).some(key =>
-    !['answer', 'selected', 'hint', 'languageHelp', 'retryAssisted', 'report', 'reportSaved'].includes(key))
+    !['answer', 'selected', 'hint', 'languageHelp', 'retryAssisted'].includes(key))
     || typeof draft.answer !== 'string' || draft.answer.length > 4000
     || !Array.isArray(draft.selected) || new Set(draft.selected).size !== draft.selected.length
     || typeof draft.hint !== 'boolean' || typeof draft.languageHelp !== 'boolean'
-    || (draft.retryAssisted !== undefined && typeof draft.retryAssisted !== 'boolean')
-    || (draft.report !== undefined && (typeof draft.report !== 'string' || draft.report.length > lessonReportLimit))
-    || (draft.reportSaved !== undefined && (draft.reportSaved !== true || !draft.report?.trim()))) return false;
+    || (draft.retryAssisted !== undefined && typeof draft.retryAssisted !== 'boolean')) return false;
   if (step?.kind !== 'practice') return !draft.answer && !draft.selected.length && !draft.hint && !draft.languageHelp && !draft.retryAssisted;
   const options = step.choices ?? (step.exercise.tokens && orderedOptions(step.exercise.tokens, step.id)) ?? [];
   if (!options.length) return !draft.selected.length;
@@ -127,15 +133,25 @@ function validDraft(draft: unknown, step: LessonStep | undefined): draft is Less
 // A draft whose selection does not spell its answer is rebuilt from the answer, or reset; either way the
 // next attempt is assisted, because what the learner saw before is unknown.
 function recoveredDraft(draft: unknown, step: PracticeStep): LessonDraft {
-  if (validDraft(draft, step)) return draft.retryAssisted === false ? {...draft, retryAssisted: true} : draft;
-  const flags = record(draft) ? {hint: draft.hint === true, languageHelp: draft.languageHelp === true} : {};
-  const answer = record(draft) && typeof draft.answer === 'string' && draft.answer.length <= 4000 ? draft.answer : '';
-  const report: Partial<LessonDraft> = record(draft) && typeof draft.report === 'string' && draft.report.length <= lessonReportLimit
-    ? {report: draft.report, reportSaved: draft.reportSaved === true && draft.report.trim() ? true : undefined}
-    : {};
+  if (!record(draft)) return {...emptyLessonDraft, retryAssisted: true};
+  // The legacy flag has no journal ID to verify. Keep its question as an editable draft.
+  const {report, reportReceipt, ...attempt} = draft;
+  delete attempt.reportSaved;
+  const question: Pick<LessonDraft, 'report' | 'reportReceipt'> = {};
+  if (typeof report === 'string' && report.length <= lessonReportLimit) {
+    question.report = report;
+    if (report.trim() && typeof reportReceipt === 'string' && eventId.test(reportReceipt)) {
+      question.reportReceipt = reportReceipt;
+    }
+  }
+  if (validDraft(attempt, step)) {
+    return {...attempt, ...question, ...(attempt.retryAssisted === false ? {retryAssisted: true} : {})};
+  }
+  const flags = {hint: attempt.hint === true, languageHelp: attempt.languageHelp === true};
+  const answer = typeof attempt.answer === 'string' && attempt.answer.length <= 4000 ? attempt.answer : '';
   const selected = answer ? lessonAnswerSelection(step, answer) : null;
-  return selected ? {...emptyLessonDraft, ...flags, ...report, answer, selected, retryAssisted: true}
-    : {...emptyLessonDraft, ...flags, ...report, retryAssisted: true};
+  return selected ? {...emptyLessonDraft, ...flags, ...question, answer, selected, retryAssisted: true}
+    : {...emptyLessonDraft, ...flags, ...question, retryAssisted: true};
 }
 
 export function lessonRepairs(steps: readonly LessonStep[], ids: readonly string[]): PracticeStep[] {
@@ -192,10 +208,22 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
   const {chapterId, history, conflicts, remote, hasPending} = journal;
   const previousRepairs = lessonRepairs(base, saved.repairIds);
   const attempts = new Map<string, StudyEvidence>();
+  const savedReports = new Set<string>();
   const rejected = new Map<string, string>();
   let {drafts, receipts} = saved;
   for (const step of [...base, ...previousRepairs]) {
     if (step.kind !== 'practice') continue;
+    const reportId = drafts[step.id]?.reportReceipt;
+    if (reportId) {
+      const report = history.get(reportId) ?? remote?.get(reportId);
+      if (!conflicts.has(reportId) && report?.action === 'review' && report.chapterVersion === DEEP_VERSION
+        && report.chapterId === chapterId && report.targetId === step.exercise.id) {
+        savedReports.add(step.id);
+      } else if (conflicts.has(reportId) || (!hasPending && (history.has(reportId) || remote))) {
+        if (drafts === saved.drafts) drafts = {...drafts};
+        drafts[step.id] = {...drafts[step.id], reportReceipt: undefined};
+      }
+    }
     const id = receipts[step.id];
     if (!id) continue;
 
@@ -239,7 +267,7 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
   const unchanged = drafts === saved.drafts && receipts === saved.receipts && revisitId === saved.revisitId
     && ids.length === saved.repairIds.length && ids.every((id, position) => id === saved.repairIds[position]);
   const session = unchanged ? saved : {...saved, drafts, receipts, repairIds: ids, revisitId};
-  return {session, steps, attempts, rejected};
+  return {session, steps, attempts, rejected, savedReports};
 }
 
 export function saveLessonSession(scope: string | null, key: string, session?: LessonSession) {

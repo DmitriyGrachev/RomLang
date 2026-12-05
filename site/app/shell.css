@@ -145,6 +145,10 @@ body:has(.rl-today, .rl-path) {
   color: var(--rl-ds-blue);
 }
 
+.rl-lesson-account .edition-save {
+  color: inherit;
+}
+
 .rl-app-shell .rl-shell-footer {
   background: var(--rl-ds-bg);
   border-color: var(--rl-ds-line);
