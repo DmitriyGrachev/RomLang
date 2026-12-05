@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Направления дизайна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Literata:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .wrap { display: grid; gap: 28px; padding: 4px 0 8px; }
+  .dir h2 { margin: 0 0 4px; font-size: 17px; }
+  .dir p.note { margin: 0 0 12px; font-size: 13px; line-height: 1.45; opacity: .8; }
+  .frame { position: relative; width: 100%; aspect-ratio: 1200 / 760; overflow: hidden; border-radius: 12px;
+    box-shadow: 0 1px 0 rgb(0 0 0 / .06), 0 8px 30px rgb(0 0 0 / .12); }
+  .mock { position: absolute; top: 0; left: 0; width: 1200px; height: 760px; transform-origin: top left; overflow: hidden; }
+  .mock * { margin: 0; }
+  svg { display: block; }
+
+  /* ---------- A. Тёплое ---------- */
+  .a { background: radial-gradient(1200px 700px at 85% 10%, #FFB49A 0%, #FFD9C7 45%, #FFF1E8 100%);
+    font-family: Nunito, system-ui, sans-serif; color: #1E2433; display: grid; grid-template-columns: 230px 1fr; }
+  .a-side { margin: 20px 0 20px 20px; background: rgb(255 255 255 / .75); backdrop-filter: blur(8px); border-radius: 28px; padding: 22px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .a-logo { font-family: Nunito; font-weight: 800; font-size: 26px; padding: 0 10px 14px; display: flex; align-items: center; gap: 8px; }
+  .a-logo i { width: 30px; height: 30px; border-radius: 10px; background: #FF6B5B; display: inline-block; }
+  .a-nav { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-radius: 16px; font-weight: 600; font-size: 15px; color: #4A5165; }
+  .a-nav.on { background: #1E2433; color: #fff; }
+  .a-nav b { background: #FF6B5B; color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 99px; }
+  .a-main { padding: 34px 40px; display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-content: start; }
+  .a-greet { grid-column: 1 / -1; display: flex; align-items: end; justify-content: space-between; }
+  .a-greet h1 { font-family: Nunito; font-weight: 800; font-size: 54px; letter-spacing: -1.5px; line-height: 1; }
+  .a-greet span { font-weight: 600; color: #6B5A55; }
+  .a-hero { position: relative; background: #fff; border-radius: 32px; padding: 30px 32px; min-height: 300px; box-shadow: 0 20px 50px rgb(255 107 91 / .18); overflow: hidden; }
+  .a-tag { display: inline-block; background: #FFE9E2; color: #D2432F; font-weight: 700; font-size: 12px; padding: 6px 12px; border-radius: 99px; letter-spacing: .3px; text-transform: uppercase; }
+  .a-hero h2 { font-family: Nunito; font-size: 36px; font-weight: 900; letter-spacing: -.8px; margin-top: 14px; max-width: 400px; line-height: 1.08; }
+  .a-ro { margin-top: 16px; background: #FFF6F2; border-radius: 20px; padding: 14px 18px; max-width: 330px; }
+  .a-ro strong { font-family: Nunito; font-size: 22px; font-weight: 700; }
+  .a-ro strong u { text-decoration-color: #FF6B5B; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .a-ro div { color: #7A6E6A; font-size: 14px; margin-top: 2px; }
+  .a-cta { margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; background: #FF6B5B; color: #fff; font-weight: 700; font-size: 17px; padding: 15px 26px; border-radius: 99px; box-shadow: 0 8px 0 #D94A3A; }
+  .a-bear { position: absolute; right: -24px; bottom: -40px; }
+  .a-plan { background: rgb(255 255 255 / .8); border-radius: 28px; padding: 22px 24px; }
+  .a-plan h3 { font-family: Nunito; font-size: 20px; margin-bottom: 10px; }
+  .a-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-weight: 600; font-size: 15px; }
+  .a-row .ic { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; font-size: 18px; }
+  .a-row small { margin-left: auto; color: #8A7F7B; font-weight: 600; }
+  .a-row.done { opacity: .5; text-decoration: line-through; }
+  .a-side2 { display: grid; gap: 16px; align-content: start; grid-row: span 2; }
+  .a-card { background: #fff; border-radius: 26px; padding: 20px 22px; }
+  .a-card h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: #9A8E8A; }
+  .a-big { font-family: Nunito; font-weight: 800; font-size: 40px; letter-spacing: -1px; display: flex; align-items: center; gap: 10px; }
+  .a-days { display: flex; gap: 6px; margin-top: 10px; }
+  .a-days i { flex: 1; height: 30px; border-radius: 10px; background: #FFE9E2; }
+  .a-days i.f { background: linear-gradient(#FFB03A, #FF6B5B); }
+  .a-bar { height: 14px; background: #FFE9E2; border-radius: 99px; margin-top: 12px; overflow: hidden; }
+  .a-bar i { display: block; height: 100%; width: 12%; background: linear-gradient(90deg, #FFB03A, #FF6B5B); border-radius: 99px; }
+
+  /* ---------- B. Воздух ---------- */
+  .b { background: #F3F4F6; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #0E0F12;
+    background-image: linear-gradient(rgb(0 0 0 / .035) 1px, transparent 1px), linear-gradient(90deg, rgb(0 0 0 / .035) 1px, transparent 1px); background-size: 48px 48px; }
+  .b-top { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); background: #fff; border-radius: 99px; padding: 8px 8px 8px 10px; display: flex; align-items: center; gap: 4px; box-shadow: 0 4px 20px rgb(0 0 0 / .06); }
+  .b-top .lg { width: 38px; height: 38px; border-radius: 50%; background: #0E0F12; color: #FCD116; display: grid; place-items: center; font-weight: 800; font-size: 15px; margin-right: 8px; }
+  .b-top a { padding: 9px 16px; border-radius: 99px; font-size: 14px; font-weight: 600; color: #50545E; }
+  .b-top a.on { background: #0E0F12; color: #fff; }
+  .b-top a b { color: #2F6BFF; margin-left: 4px; }
+  .b-top a.on b { color: #FCD116; }
+  .b-head { position: absolute; top: 112px; left: 0; right: 0; text-align: center; }
+  .b-pill { display: inline-block; background: #fff; border-radius: 99px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: #50545E; box-shadow: 0 2px 10px rgb(0 0 0 / .05); }
+  .b-head h1 { font-size: 64px; font-weight: 800; letter-spacing: -2.5px; line-height: 1.02; margin-top: 16px; }
+  .b-head h1 span { color: #2F6BFF; }
+  .b-head p { margin-top: 12px; color: #6A6E78; font-size: 17px; }
+  .b-cta { display: inline-flex; gap: 10px; align-items: center; margin-top: 20px; background: #0E0F12; color: #fff; font-weight: 700; padding: 14px 24px; border-radius: 14px; box-shadow: 0 10px 24px rgb(0 0 0 / .2); }
+  .b-stack { position: absolute; left: 50%; transform: translateX(-50%); top: 420px; width: 560px; background: rgb(255 255 255 / .7); border-radius: 28px; padding: 18px; box-shadow: 0 30px 60px rgb(0 0 0 / .08); }
+  .b-stack h3 { font-size: 18px; font-weight: 700; padding: 4px 6px 12px; display: flex; justify-content: space-between; }
+  .b-stack h3 small { font-weight: 600; color: #8A8E98; font-size: 14px; }
+  .b-item { background: #fff; border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+  .b-item .t { font-size: 11px; font-weight: 700; color: #fff; padding: 3px 9px; border-radius: 6px; }
+  .b-item .n { font-weight: 600; font-size: 15px; }
+  .b-item .m { margin-left: auto; color: #8A8E98; font-size: 13px; font-weight: 600; }
+  .b-item.ghost { opacity: .45; }
+  .b-item.lift { transform: translateX(-46px) rotate(-1.2deg); box-shadow: 0 14px 30px rgb(0 0 0 / .12); }
+  .b-chip { position: absolute; background: #fff; border-radius: 12px; padding: 9px 14px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 24px rgb(0 0 0 / .08); display: flex; align-items: center; gap: 8px; }
+  .b-chip .ar { display: block; width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 14px solid currentColor; position: absolute; }
+  .b-chip.c1 { left: 120px; top: 470px; color: #2F6BFF; }
+  .b-chip.c2 { right: 110px; top: 520px; color: #12A27A; }
+  .b-chip.c3 { left: 150px; top: 610px; color: #E0A400; }
+  .b-chip span { color: #0E0F12; }
+  .b-ring { position: absolute; right: 120px; top: 150px; background: #fff; border-radius: 22px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 10px 30px rgb(0 0 0 / .07); transform: rotate(3deg); }
+  .b-ring div b { display: block; font-size: 22px; font-weight: 800; }
+  .b-ring div small { color: #8A8E98; font-weight: 600; font-size: 12px; }
+  .b-flag { position: absolute; left: 110px; top: 190px; display: flex; transform: rotate(-8deg); border-radius: 10px; overflow: hidden; box-shadow: 0 12px 30px rgb(0 0 0 / .12); }
+  .b-flag i { width: 22px; height: 52px; display: block; }
+
+  /* ---------- C. Вышивка ---------- */
+  .c { background: #F6F0E4; font-family: Manrope, system-ui, sans-serif; color: #15213F; display: grid; grid-template-columns: 240px 1fr; }
+  .c-side { background: #15213F; color: #E9E2D2; padding: 26px 18px; display: flex; flex-direction: column; gap: 4px; position: relative; }
+  .c-side::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 12px; background: var(--stitch-v); }
+  .c-logo { font-family: "Playfair Display"; font-weight: 700; font-size: 30px; padding: 0 10px 18px; color: #F6F0E4; }
+  .c-logo span { color: #E3A72F; }
+  .c-nav { padding: 11px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; color: #B9B3A5; display: flex; justify-content: space-between; }
+  .c-nav.on { background: #22305A; color: #fff; box-shadow: inset 3px 0 0 #D0283E; }
+  .c-nav b { color: #E3A72F; }
+  .c-main { padding: 34px 44px; display: grid; grid-template-columns: 1fr 290px; gap: 26px; align-content: start; }
+  .c-head { grid-column: 1 / -1; }
+  .c-head small { font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 12px; color: #A0442F; }
+  .c-head h1 { font-family: "Playfair Display"; font-weight: 600; font-size: 46px; letter-spacing: -1px; margin-top: 4px; }
+  .c-head h1 em { color: #D0283E; font-style: italic; }
+  .c-hero { background: #FFFBF3; border: 1px solid #E5DAC4; border-radius: 6px; position: relative; overflow: hidden; }
+  .c-band { height: 22px; background: var(--stitch-h); border-bottom: 1px solid #E5DAC4; }
+  .c-body { padding: 24px 28px 28px; }
+  .c-meta { font-size: 13px; color: #7C7462; font-weight: 600; }
+  .c-hero h2 { font-family: "Playfair Display"; font-size: 34px; font-weight: 600; margin-top: 8px; line-height: 1.1; }
+  .c-quote { margin-top: 16px; border-left: 3px solid #D0283E; padding: 4px 0 4px 16px; }
+  .c-quote strong { font-family: Literata; font-size: 22px; font-weight: 600; }
+  .c-quote div { color: #7C7462; font-size: 14px; }
+  .c-cta { margin-top: 22px; display: inline-flex; gap: 12px; align-items: center; background: #15213F; color: #fff; font-weight: 700; padding: 14px 24px; border-radius: 4px; box-shadow: 4px 4px 0 #D0283E; }
+  .c-path { margin-top: 24px; display: flex; align-items: center; gap: 0; }
+  .c-path i { width: 20px; height: 20px; transform: rotate(45deg); border: 2px solid #15213F; background: #FFFBF3; }
+  .c-path i.d { background: #D0283E; border-color: #D0283E; }
+  .c-path i.n { background: #E3A72F; border-color: #E3A72F; box-shadow: 0 0 0 5px rgb(227 167 47 / .25); }
+  .c-path s { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, #15213F 0 6px, transparent 6px 11px); }
+  .c-plan { background: transparent; }
+  .c-plan h3 { font-family: "Playfair Display"; font-size: 21px; font-weight: 600; margin-bottom: 8px; }
+  .c-row { display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px dashed #D6C9AE; font-weight: 600; }
+  .c-row .k { width: 30px; height: 30px; border: 2px solid #15213F; transform: rotate(45deg); display: grid; place-items: center; }
+  .c-row .k span { transform: rotate(-45deg); font-size: 13px; font-weight: 800; }
+  .c-row small { margin-left: auto; color: #7C7462; }
+  .c-aside { display: grid; gap: 16px; align-content: start; grid-row: span 2; }
+  .c-card { background: #FFFBF3; border: 1px solid #E5DAC4; border-radius: 6px; padding: 18px 20px; }
+  .c-card h4 { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: #A0442F; }
+  .c-big { font-family: "Playfair Display"; font-size: 40px; font-weight: 700; margin-top: 4px; }
+  .c-week { display: flex; gap: 8px; margin-top: 10px; }
+  .c-week i { width: 26px; height: 26px; transform: rotate(45deg); border: 2px solid #D6C9AE; }
+  .c-week i.f { background: #D0283E; border-color: #D0283E; }
+  .c-bar { height: 10px; margin-top: 12px; background: #EDE3CF; position: relative; }
+  .c-bar i { position: absolute; inset: 0 88% 0 0; background: #15213F; }
+
+  .mock { --stitch-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cg fill='%23D0283E'%3E%3Cpath d='M11 2l9 9-9 9-9-9z'/%3E%3C/g%3E%3Cg fill='%2315213F'%3E%3Cpath d='M11 7l4 4-4 4-4-4z' fill='%23FFFBF3'/%3E%3Crect x='26' y='9' width='4' height='4'/%3E%3Crect x='32' y='9' width='4' height='4'/%3E%3Crect x='29' y='5' width='4' height='4' fill='%23E3A72F'/%3E%3Crect x='29' y='13' width='4' height='4' fill='%23E3A72F'/%3E%3C/g%3E%3C/svg%3E");
+    --stitch-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='24' viewBox='0 0 12 24'%3E%3Cpath d='M6 2l5 5-5 5-5-5z' fill='%23D0283E'/%3E%3Crect x='4' y='16' width='4' height='4' fill='%23E3A72F'/%3E%3C/svg%3E"); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- A -->
+  <section class="dir">
+    <h2>A. «Тёплое» — живой характер</h2>
+    <p class="note">Тёплый коралловый градиент, мягкий персонаж (медвежонок из Карпат), крупные округлые заголовки, «таблеточные» кнопки с объёмом. Ближе всего к Duolingo/первому референсу: дружелюбно, игриво, но без мишуры.</p>
+    <div class="frame"><div class="mock a">
+      <aside class="a-side">
+        <div class="a-logo"><i></i>Română</div>
+        <div class="a-nav on">Сегодня</div>
+        <div class="a-nav">Путь</div>
+        <div class="a-nav">Повторение <b>12</b></div>
+        <div class="a-nav">Словарь</div>
+        <div class="a-nav">Прогресс</div>
+      </aside>
+      <main class="a-main">
+        <div class="a-greet"><h1>Bună ziua! 👋</h1><span>Воскресенье, 6 декабря</span></div>
+        <section class="a-hero">
+          <span class="a-tag">A1 · Глава 3 из 24</span>
+          <h2>Ещё 8 минут — и артикль покорён</h2>
+          <div class="a-ro"><strong>Am o <u>carte</u> nouă.</strong><div>У меня новая книга. 🔊</div></div>
+          <span class="a-cta">Продолжить урок →</span>
+          <svg class="a-bear" width="210" height="210" viewBox="0 0 230 230">
+            <defs><radialGradient id="fur" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#C98B5E"/><stop offset="1" stop-color="#8E5634"/></radialGradient></defs>
+            <circle cx="62" cy="62" r="34" fill="url(#fur)"/><circle cx="62" cy="62" r="17" fill="#F4C9A8"/>
+            <circle cx="172" cy="62" r="34" fill="url(#fur)"/><circle cx="172" cy="62" r="17" fill="#F4C9A8"/>
+            <circle cx="117" cy="135" r="95" fill="url(#fur)"/>
+            <ellipse cx="117" cy="168" rx="46" ry="36" fill="#F4C9A8"/>
+            <circle cx="84" cy="120" r="15" fill="#fff"/><circle cx="150" cy="120" r="15" fill="#fff"/>
+            <circle cx="87" cy="123" r="9" fill="#1E2433"/><circle cx="147" cy="123" r="9" fill="#1E2433"/>
+            <circle cx="90" cy="119" r="3" fill="#fff"/><circle cx="150" cy="119" r="3" fill="#fff"/>
+            <ellipse cx="117" cy="152" rx="13" ry="9" fill="#1E2433"/>
+            <path d="M104 172 q13 12 26 0" stroke="#1E2433" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="66" cy="160" r="11" fill="#FF8A7A" opacity=".55"/><circle cx="168" cy="160" r="11" fill="#FF8A7A" opacity=".55"/>
+          </svg>
+        </section>
+        <aside class="a-side2">
+          <div class="a-card"><h4>Серия</h4><div class="a-big">🔥 5 дней</div>
+            <div class="a-days"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></div>
+          <div class="a-card"><h4>Цель дня</h4><div class="a-big">9<span style="font-size:22px;color:#9A8E8A">/15 мин</span></div>
+            <div class="a-bar"><i style="width:60%"></i></div></div>
+          <div class="a-card"><h4>До B2</h4><div class="a-big">12%</div><div class="a-bar"><i></i></div></div>
+        </aside>
+        <section class="a-plan">
+          <h3>План на сегодня · 15 мин</h3>
+          <div class="a-row done"><span class="ic" style="background:#E3F6EC">✓</span>Повторение: 12 слов<small>5 мин</small></div>
+          <div class="a-row"><span class="ic" style="background:#FFE9E2">📖</span>Урок «Определённый артикль»<small>8 мин</small></div>
+          <div class="a-row"><span class="ic" style="background:#E8EEFF">🎧</span>Послушай диалог «В кафе»<small>2 мин</small></div>
+        </section>
+      </main>
+    </div></div>
+  </section>
+
+  <!-- B -->
+  <section class="dir">
+    <h2>B. «Воздух» — чистый и современный</h2>
+    <p class="note">Светлый фон с тонкой сеткой, огромный жирный гротеск, меню-«таблетка» сверху, карточки стопкой с глубиной, цветные метки видов заданий и «летающие» подсказки. Ближе ко второму референсу: спокойно, дорого, минимум декора.</p>
+    <div class="frame"><div class="mock b">
+      <nav class="b-top"><span class="lg">Ro</span><a class="on">Сегодня</a><a>Путь</a><a>Повторение<b>12</b></a><a>Словарь</a><a>Прогресс</a></nav>
+      <div class="b-flag"><i style="background:#1D3F9A"></i><i style="background:#FCD116"></i><i style="background:#C3112A"></i></div>
+      <div class="b-ring">
+        <svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" stroke="#EEF0F4" stroke-width="7" fill="none"/><circle cx="27" cy="27" r="22" stroke="#2F6BFF" stroke-width="7" fill="none" stroke-dasharray="83 139" stroke-linecap="round" transform="rotate(-90 27 27)"/></svg>
+        <div><b>9 / 15</b><small>минут сегодня</small></div>
+      </div>
+      <header class="b-head">
+        <span class="b-pill">🔥 5 дней подряд · A1, глава 3 из 24</span>
+        <h1>Сегодня — <span>артикль</span><br>и 12 слов</h1>
+        <p>15 минут, три шага. Начни с того, что важнее всего.</p>
+        <span class="b-cta">▶ Продолжить урок</span>
+      </header>
+      <section class="b-stack">
+        <h3>План на сегодня <small>≈ 15 мин</small></h3>
+        <div class="b-item lift"><span class="t" style="background:#7C5CFF">Грамматика</span><span class="n">Урок «Определённый артикль»</span><span class="m">8 мин</span></div>
+        <div class="b-item"><span class="t" style="background:#2F6BFF">Слова</span><span class="n">Повторение: 12 слов</span><span class="m">5 мин</span></div>
+        <div class="b-item ghost"><span class="t" style="background:#12A27A">Аудио</span><span class="n">Диалог «В кафе»</span><span class="m">2 мин</span></div>
+      </section>
+      <div class="b-chip c1"><i class="ar" style="right:-6px;top:-8px;transform:rotate(40deg)"></i>📚 <span>Слово дня: <i>prieten</i></span></div>
+      <div class="b-chip c2"><i class="ar" style="left:-6px;top:-8px;transform:rotate(-40deg)"></i>🎧 <span>Новое: аудирование</span></div>
+      <div class="b-chip c3"><i class="ar" style="right:-6px;top:-8px;transform:rotate(40deg)"></i>⭐ <span>До B2: 12%</span></div>
+    </div></div>
+  </section>
+
+  <!-- C -->
+  <section class="dir">
+    <h2>C. «Вышивка» — своё лицо (моё предложение)</h2>
+    <p class="note">Тёплая «бумага», глубокий синий, красный и охра из румынской вышивки (ie). Узор-стежок как фирменный знак: полоса на карточках, ромбы вместо точек пути и дней серии. Выразительная антиква в заголовках. Между учебником и игрой — то, что вы и хотели; ни на кого не похоже.</p>
+    <div class="frame"><div class="mock c">
+      <aside class="c-side">
+        <div class="c-logo">Română<span>.</span></div>
+        <div class="c-nav on">Сегодня</div>
+        <div class="c-nav">Путь</div>
+        <div class="c-nav">Повторение <b>12</b></div>
+        <div class="c-nav">Словарь</div>
+        <div class="c-nav">Прогресс</div>
+      </aside>
+      <main class="c-main">
+        <header class="c-head"><small>Воскресенье · 6 декабря</small><h1>Bună ziua — <em>сегодня артикль</em></h1></header>
+        <section class="c-hero">
+          <div class="c-band"></div>
+          <div class="c-body">
+            <div class="c-meta">A1 · Раздел «Предметы и люди» · глава 3 из 24</div>
+            <h2>Определённый артикль: carte → cartea</h2>
+            <div class="c-quote"><strong>Am citit cartea.</strong><div>Я прочитал(а) книгу. 🔊</div></div>
+            <span class="c-cta">Продолжить урок →</span>
+            <div class="c-path"><i class="d"></i><s></s><i class="d"></i><s></s><i class="n"></i><s></s><i></i><s></s><i></i><s></s><i></i></div>
+          </div>
+        </section>
+        <aside class="c-aside">
+          <div class="c-card"><h4>Серия</h4><div class="c-big">5 дней</div>
+            <div class="c-week"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></div>
+          <div class="c-card"><h4>Цель дня</h4><div class="c-big">9 / 15 <span style="font-size:18px">мин</span></div><div class="c-bar"><i style="right:40%"></i></div></div>
+          <div class="c-card"><h4>До B2</h4><div class="c-big">12%</div><div class="c-bar"><i></i></div></div>
+        </aside>
+        <section class="c-plan">
+          <h3>План на сегодня · 15 мин</h3>
+          <div class="c-row"><span class="k"><span>1</span></span>Повторение: 12 слов<small>5 мин</small></div>
+          <div class="c-row"><span class="k"><span>2</span></span>Урок «Определённый артикль»<small>8 мин</small></div>
+          <div class="c-row"><span class="k"><span>3</span></span>Диалог «В кафе» — послушай<small>2 мин</small></div>
+        </section>
+      </main>
+    </div></div>
+  </section>
+
+</div>
+<script>
+  function fit() {
+    document.querySelectorAll('.frame').forEach(frame => {
+      frame.querySelector('.mock').style.transform = `scale(${frame.clientWidth / 1200})`;
+    });
+  }
+  fit();
+  addEventListener('resize', fit);
+</script>
+</body>
+</html>

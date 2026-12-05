@@ -49,3 +49,6 @@
 /source/drizzle.config.ts
 /source/eslint.config.mjs
 /source/components.json
+
+# Claude Code agent worktrees
+/.claude/worktrees/
