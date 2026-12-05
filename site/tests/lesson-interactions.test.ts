@@ -91,7 +91,7 @@ function driver(chapter: DeepChapter, baseline: LearningEvent[] = []) {
   const receiptEvents = (ids: string[]) => ids.flatMap(id => remote.has(id) ? [remote.get(id)!] : []);
   const learning: Learning = {
     accountScope: (++accounts).toString(16).padStart(64, '0'),
-    snapshot: {...fold.snapshot, study: [...fold.snapshot.study], xp: 40}, status: 'saved', error: '', hasPending: false,
+    snapshot: {...fold.snapshot, study: [...fold.snapshot.study], xp: 40}, hasSnapshot: true, status: 'saved', error: '', hasPending: false,
     recoveryWarning: '', conflicts: [],
     send(type, payload) {
       raw.push(payload);

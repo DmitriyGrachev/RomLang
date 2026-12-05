@@ -1,0 +1,181 @@
+.rl-progress {
+  display: grid;
+  gap: 1rem;
+  max-width: 1040px;
+  margin-inline: auto;
+  background: var(--rl-ds-bg);
+  color: var(--rl-ds-ink);
+}
+
+.rl-progress :is(h1, h2, h3, ul, ol, dl, dd, p) {
+  margin: 0;
+}
+
+.rl-progress h1 {
+  font-size: 1.65rem;
+  font-weight: 650;
+  padding-block-end: 1rem;
+  border-bottom: 1px solid var(--rl-ds-line);
+}
+
+.rl-progress h2 {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.rl-progress h3 {
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.rl-progress-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.rl-progress-aside,
+.rl-progress-panel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.rl-progress-panel {
+  padding: clamp(14px, 2.5vw, 22px);
+}
+
+.rl-progress-levels,
+.rl-progress-week {
+  padding: 0;
+  list-style: none;
+}
+
+.rl-progress-levels li + li,
+.rl-progress-skills > div + div {
+  border-top: 1px solid var(--rl-ds-line);
+}
+
+.rl-progress-level {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: .75rem;
+  padding: .8rem .35rem;
+  min-height: 44px;
+  border-radius: .4rem;
+  color: var(--rl-ds-ink-2);
+  text-decoration: none;
+  font-size: .875rem;
+}
+
+.rl-progress-level strong {
+  color: var(--rl-ds-blue);
+  font-family: var(--rl-ds-mono);
+}
+
+.rl-progress-level:hover {
+  background: var(--rl-ds-blue-soft);
+}
+
+.rl-progress-level-main {
+  display: grid;
+  gap: .3rem;
+}
+
+.rl-progress-track {
+  overflow: hidden;
+  height: .4rem;
+  border-radius: .4rem;
+  background: var(--rl-ds-sunken);
+}
+
+.rl-progress-track > span {
+  display: block;
+  height: 100%;
+  background: var(--rl-ds-blue);
+}
+
+.rl-progress-skills > div {
+  padding: .65rem 0;
+}
+
+.rl-progress-skills > div:first-child {
+  padding-top: 0;
+}
+
+.rl-progress-skills > div:last-child {
+  padding-bottom: 0;
+}
+
+.rl-progress-skills dt,
+.rl-progress-activity dt {
+  font-weight: 600;
+}
+
+.rl-progress-skills dd span {
+  display: block;
+}
+
+.rl-progress-note,
+.rl-progress-skills dd,
+.rl-progress-goals {
+  color: var(--rl-ds-ink-2);
+  font-size: .875rem;
+}
+
+.rl-progress-activity {
+  display: grid;
+  gap: .5rem;
+}
+
+.rl-progress-activity > div {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.rl-progress-activity dd {
+  white-space: nowrap;
+  font-family: var(--rl-ds-mono);
+}
+
+.rl-progress-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .25rem;
+  text-align: center;
+  font-size: .8rem;
+}
+
+.rl-progress-week time {
+  display: block;
+  padding: .4rem 0;
+  border: 1px solid var(--rl-ds-line);
+  border-radius: .4rem;
+  color: var(--rl-ds-ink-2);
+}
+
+.rl-progress-week [data-active="true"] time {
+  background: var(--rl-ds-blue);
+  border-color: var(--rl-ds-blue);
+  color: var(--rl-ds-blue-ink);
+  font-weight: 700;
+}
+
+.rl-progress-week [data-future="true"] time {
+  border-style: dashed;
+}
+
+.rl-progress-details {
+  width: fit-content;
+  color: var(--rl-ds-blue);
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .rl-progress-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

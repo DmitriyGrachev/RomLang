@@ -5,7 +5,7 @@ import type {RecoveryStore,LearningConflict} from './recovery.ts';
 import type {LearningEnvelope,OrderKey} from './learning-state.ts';
 import {newLearningEvent} from './learning-event.ts';
 
-export type SyncState={snapshot:Snapshot;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;pendingEventIds?:ReadonlySet<string>;recoveryWarning:string;conflicts:LearningConflict[]};
+export type SyncState={snapshot:Snapshot;hasSnapshot:boolean;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;pendingEventIds?:ReadonlySet<string>;recoveryWarning:string;conflicts:LearningConflict[]};
 export type Transport={load:()=>Promise<LearningEvent[]>;save:(events:LearningEvent[])=>Promise<LearningEvent[]>};
 export function selectLearningBatch(pending:LearningEvent[],maximum=100,byteLimit=4_800_000){
  const batch:LearningEvent[]=[];const encoder=new TextEncoder();let bytes=14;
@@ -19,13 +19,14 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
  let conflicts:LearningConflict[]=[];
  let loadedV2=false;let rollbackWarning='';const recoveredIds=new Set<string>();
  let timer:ReturnType<typeof setTimeout>|undefined;let sending=new Set<string>();let hydrated=false;let locked=false;let recoveryBlocked=false;let recoveryWarning='';
- let state:SyncState={snapshot:emptySnapshot(),status:'loading',error:'',hasPending:false,recoveryWarning:'',conflicts:[]};const listeners=new Set<()=>void>();
+ let hasSnapshot = false;
+ let state:SyncState={snapshot:emptySnapshot(),hasSnapshot,status:'loading',error:'',hasPending:false,recoveryWarning:'',conflicts:[]};const listeners=new Set<()=>void>();
  const persist=()=>{
   if(!recovery||!hydrated||locked||recoveryBlocked)return;
   try{recovery.write({confirmed,pending,conflicts});recoveryWarning=''}catch{recoveryWarning='Локальная копия восстановления недоступна. Несохранённые ответы остаются в этой вкладке: дождись связи с сервером или экспортируй прогресс.'}
  };
  const publish=(status:SyncState['status']=state.status,error=state.error)=>{
-  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),status,error,hasPending:pending.length>0,pendingEventIds:new Set(pending.map(event=>event.id)),recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
+  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),hasSnapshot,status,error,hasPending:pending.length>0,pendingEventIds:new Set(pending.map(event=>event.id)),recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
  };
  const hydrate=()=>{
   if(hydrated)return;hydrated=true;if(!recovery)return;
@@ -34,6 +35,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
    const accumulator=createAccumulator(catalog,cached.confirmed);const seen=new Set(cached.confirmed.map(e=>e.id));const restored:LearningEvent[]=[];
    for(const raw of cached.pending){if(seen.has(raw.id))continue;const event=validateEvent(raw,catalog,accumulator.snapshot);restored.push(event);seen.add(event.id);accumulator.append(event)}
    confirmed=cached.confirmed;pending=restored;conflicts=cached.conflicts??[];
+   hasSnapshot = confirmed.length > 0;
   }catch{recoveryBlocked=true;recoveryWarning='Не удалось прочитать локальную копию восстановления. Она оставлена без изменений; история загружается с сервера. Новые несохранённые ответы остаются в этой вкладке до подтверждения.'}
  };
  const reconcilePending=()=>{
@@ -60,6 +62,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
      if(!ready||refreshWanted){
       refreshWanted=false;publish(!ready&&state.status==='loading'&&!pending.length?'loading':'saving','');
       confirmed=await transport.load();if(locked)return;ready=true;
+      hasSnapshot = true;
       reconcilePending();publish('saving','');
      }
      while(pending.length){
@@ -70,6 +73,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
     publish('saved','');
    }catch(e){
     const err=e as Error&{status?:number;code?:string};
+    if (err.code === 'ACCOUNT_CHANGED' || err.status === 401) hasSnapshot = false;
     if(err.code==='ACCOUNT_CHANGED'||(err.status===401&&recovery)){
      // Keep the old account's disk copy, but never display or send it under a new identity.
      locked=true;if(recovery){confirmed=[];pending=[];conflicts=[]}ready=false;refreshWanted=false;
