@@ -8,7 +8,9 @@ import { after, test } from 'node:test';
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { lessonChapterId } from '../app/shell/routing.ts';
+import { academyUnits } from '../lib/course/academy.ts';
 import { createContentClient } from '../lib/course/content-client.ts';
+import { suggestedCourseSituations } from '../lib/course/course-search.ts';
 import { deepChapters } from '../lib/course/deep.ts';
 import { buildTextbookIndex, searchTextbook, type TextbookSearchResult } from '../lib/course/textbook.ts';
 import { referenceMaterials, referenceResultId, referenceSearchIndex, searchReference } from '../lib/course/view-data/reference.ts';
@@ -27,7 +29,9 @@ function response(path: string) {
 }
 
 const client = createContentClient(async path => response(path));
-const [index, route, shard] = await Promise.all([client.loadIndex(), client.loadRoute(), client.loadSearch('textbook')]);
+const [index, route, shard, situations] = await Promise.all([
+  client.loadIndex(), client.loadRoute(), client.loadSearch('textbook'), client.loadSearch('situations'),
+]);
 const oldIndex = buildTextbookIndex(deepChapters);
 const searchIndex = referenceSearchIndex(shard);
 
@@ -59,6 +63,16 @@ test('Reference search folds all Romanian accents and both cedilla variants', ()
   }
 });
 
+test('Reference situation shard preserves legacy housing suggestions', () => {
+  for (const query of ['снять квартиру', 'închiriere']) {
+    for (const [level, id] of [['all', 'ACA.A2.04'], ['A1', 'ACA.A1.05'], ['B2', undefined]] as const) {
+      const actual = suggestedCourseSituations(query, level, situations.academy);
+      assert.deepEqual(actual, suggestedCourseSituations(query, level, academyUnits));
+      assert.deepEqual(actual.map(item => item.id), id ? [id] : []);
+    }
+  }
+});
+
 test('Reference maps every material to its first chapter or actual situation section', () => {
   const rows = referenceMaterials(index, { ...route, chapters: [...route.chapters].reverse() });
   for (const [page, ids, count] of [
@@ -86,8 +100,10 @@ test('Reference maps every material to its first chapter or actual situation sec
   }
 });
 
+type LinkClick = { button: number; ctrlKey?: boolean; preventDefault: () => void };
 type Element = ReactElement<{
-  children?: ReactNode; type?: string; onClick?: () => void; onFocus?: () => void;
+  children?: ReactNode; type?: string; onClick?: (event?: LinkClick) => void; onFocus?: () => void;
+  href?: string; role?: string;
   retry?: () => void;
   onChange?: (event: { target: { value: string } }) => void; 'aria-label'?: string; 'aria-pressed'?: boolean;
 }>;
@@ -102,6 +118,7 @@ function elements(tree: ReactNode): Element[] {
 test('Reference fetches on focus or input, retries, opens a section and filters materials', async t => {
   const calls: string[] = [];
   const textbook = '/content/' + bundlePaths['search/textbook.json'];
+  const situationsPath = '/content/' + bundlePaths['search/situations.json'];
   let fail = true;
   t.mock.method(globalThis, 'fetch', async (path: string) => {
     calls.push(path);
@@ -119,12 +136,14 @@ test('Reference fetches on focus or input, retries, opens a section and filters 
   const beforeFocus = focused.render(ReferencePage, { navigate });
   focused.commit();
   await setImmediate();
-  assert(!calls.includes(textbook));
+  assert(!calls.includes(textbook) && !calls.includes(situationsPath));
+  assert(elements(beforeFocus).find(node => node.props.role === 'status'));
   elements(beforeFocus).find(node => node.props.type === 'search')!.props.onFocus!();
   assert.match(renderToStaticMarkup(focused.render(ReferencePage, { navigate })), /Загружаем поиск/);
   focused.commit();
   await setImmediate();
   assert.equal(calls.filter(path => path === textbook).length, 1);
+  assert.equal(calls.filter(path => path === situationsPath).length, 1);
   const failed = focused.render(ReferencePage, { navigate });
   assert.match(renderToStaticMarkup(failed), /Не удалось загрузить поиск/);
   assert.match(renderToStaticMarkup(failed), /Повторить загрузку/);
@@ -150,8 +169,34 @@ test('Reference fetches on focus or input, retries, opens a section and filters 
 
   const loaded = render();
   const resultList = elements(loaded).find(node => node.props['aria-label'] === 'Результаты поиска')!;
-  elements(resultList).find(node => node.props.onClick)!.props.onClick!();
+  const chapterLink = elements(resultList).find(node => node.type === 'a')!;
+  assert.equal(chapterLink.props.href, '?page=learn&id=G.A2.09%7Etextbook-formation');
+  const preventDefault = t.mock.fn();
+  chapterLink.props.onClick!({ button: 0, ctrlKey: true, preventDefault });
+  assert.equal(preventDefault.mock.callCount(), 0);
+  assert.equal(destinations.length, 0);
+  chapterLink.props.onClick!({ button: 0, preventDefault });
+  assert.equal(preventDefault.mock.callCount(), 1);
   assert.deepEqual(destinations.pop(), ['learn', 'G.A2.09~textbook-formation']);
+  await t.test('Reference shows housing suggestions at all levels and A1', () => {
+    const changeQuery = elements(loaded).find(node => node.props.type === 'search')!.props.onChange!;
+    const changeLevel = elements(loaded).find(node => node.type === 'select')!.props.onChange!;
+    for (const query of ['снять квартиру', 'închiriere']) {
+      changeQuery({ target: { value: query } });
+      for (const [level, id] of [['all', 'ACA.A2.04'], ['A1', 'ACA.A1.05']] as const) {
+        changeLevel({ target: { value: level } });
+        const tree = render();
+        const list = elements(tree).find(node => node.props['aria-label'] === 'Результаты поиска')!;
+        const links = elements(list).filter(node => node.type === 'a');
+        assert.equal(links[0].props.href, '?page=academy&id=' + id);
+        links[0].props.onClick!({ button: 0, preventDefault });
+        assert.deepEqual(destinations.pop(), ['academy', id]);
+        const status = elements(tree).find(node => node.props.role === 'status')!;
+        assert.match(renderToStaticMarkup(status), new RegExp(`>${links.length} результат`));
+        assert.doesNotMatch(renderToStaticMarkup(tree), /Совпадений нет/);
+      }
+    }
+  });
   const materialButtons = (tree: ReactNode) => elements(tree).filter(node => node.props['aria-label']?.startsWith('Открыть «'));
   const rows = referenceMaterials(index, route);
   assert.equal(materialButtons(loaded).length, rows.filter(row => row.level === 'A1').length);

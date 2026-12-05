@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { loadIndex, loadRoute, loadSearch } from '../../lib/course/content-client.ts';
+import { suggestedCourseSituations } from '../../lib/course/course-search.ts';
 import { russianCount } from '../../lib/course/curriculum.ts';
 import type { StudyLevel } from '../../lib/course/deep-types.ts';
 import {
@@ -11,13 +12,17 @@ import type { Navigate } from '../components/CourseApp';
 import { Button } from '../ds/Button.tsx';
 import { Panel } from '../ds/Panel.tsx';
 import { RomanianText } from '../ds/RomanianText.tsx';
+import { pageHref } from '../shell/routing.ts';
 import './reference.css';
 
 const loadMaterials = async () => {
   const [index, route] = await Promise.all([loadIndex(), loadRoute()]);
   return { rows: referenceMaterials(index, route), chapters: route.chapters.length };
 };
-const loadSearchIndex = async () => referenceSearchIndex(await loadSearch('textbook'));
+const loadSearchIndex = async () => {
+  const [textbook, situations] = await Promise.all([loadSearch('textbook'), loadSearch('situations')]);
+  return { chapters: referenceSearchIndex(textbook), academy: situations.academy };
+};
 const searchLevels = ['A0', 'A1', 'A2', 'B1', 'B2'] as const;
 const materialLevels = searchLevels.slice(1);
 const materialKinds = { lesson: 'Урок', academy: 'Текст', life: 'Ситуация' };
@@ -61,9 +66,22 @@ export default function ReferencePage({ navigate }: { navigate: Navigate }) {
   const [materialLevel, setMaterialLevel] = useState<StudyLevel>('A1');
   const search = useReferenceContent(searchStarted ? loadSearchIndex : undefined);
   const materials = useReferenceContent(loadMaterials);
-  const results = useMemo(() => search.value && query.trim()
-    ? searchReference(search.value, query, searchLevel) : [], [search.value, query, searchLevel]);
+  const searching = Boolean(query.trim());
+  const { results, suggestions } = useMemo(() => search.value && searching ? {
+    results: searchReference(search.value.chapters, query, searchLevel),
+    suggestions: suggestedCourseSituations(query.slice(0, 200), searchLevel, search.value.academy),
+  } : { results: [], suggestions: [] }, [search.value, searching, query, searchLevel]);
+  const resultCount = results.length + suggestions.length;
   const rows = materials.value?.rows.filter(row => row.level === materialLevel);
+
+  function openResult(page: string, id: string) {
+    return (event: MouseEvent<HTMLAnchorElement>) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate(page, id);
+    };
+  }
 
   return <section className="rl-ds rl-reference" aria-labelledby="rl-reference-heading">
     <h1 id="rl-reference-heading">Справочник</h1>
@@ -88,22 +106,34 @@ export default function ReferencePage({ navigate }: { navigate: Navigate }) {
           </select>
         </label>
       </div>
-      {searchStarted && (search.failed
-        ? <LoadError message="Не удалось загрузить поиск по учебнику." retry={search.retry} />
-        : !search.value
-          ? <p role="status">Загружаем поиск по учебнику…</p>
-          : query.trim() && (results.length
-            ? <ul className="rl-reference-results" aria-label="Результаты поиска">
-              {results.map(result => <li key={result.chapter.id}>
-                <Button onClick={() => navigate('learn', referenceResultId(result))}>
-                  <span className="rl-reference-meta">{result.chapter.level}</span>
-                  <strong><MixedText text={result.chapter.title} /></strong>
-                  {result.matchedIn && <span className="rl-reference-meta"><MixedText text={result.matchedIn} /></span>}
-                  {result.snippet && <span><MixedText text={result.snippet} /></span>}
-                </Button>
-              </li>)}
-            </ul>
-            : <p role="status">Совпадений нет.</p>))}
+      <p role="status" aria-atomic="true" className="rl-reference-meta">
+        {searchStarted && !search.failed && (search.value
+          ? searching && (resultCount
+            ? russianCount(resultCount, ['результат', 'результата', 'результатов'])
+            : 'Совпадений нет.')
+          : 'Загружаем поиск по учебнику…')}
+      </p>
+      {search.failed && <LoadError message="Не удалось загрузить поиск по учебнику." retry={search.retry} />}
+      {resultCount > 0 && <ul className="rl-reference-results" aria-label="Результаты поиска">
+        {suggestions.map(({ page, id, level, title, description }) => <li key={id}>
+          <a className="rl-ds-button" href={pageHref(page, id)} onClick={openResult(page, id)}>
+            <span className="rl-reference-meta">{level} · Жизненная ситуация</span>
+            <strong><MixedText text={title} /></strong>
+            <span><MixedText text={description} /></span>
+          </a>
+        </li>)}
+        {results.map(result => {
+          const id = referenceResultId(result);
+          return <li key={result.chapter.id}>
+            <a className="rl-ds-button" href={pageHref('learn', id)} onClick={openResult('learn', id)}>
+              <span className="rl-reference-meta">{result.chapter.level}</span>
+              <strong><MixedText text={result.chapter.title} /></strong>
+              {result.matchedIn && <span className="rl-reference-meta"><MixedText text={result.matchedIn} /></span>}
+              {result.snippet && <span><MixedText text={result.snippet} /></span>}
+            </a>
+          </li>;
+        })}
+      </ul>}
     </div>
 
     <p className="rl-reference-note">Учиться по справочнику не нужно. Прежние уроки, тексты для чтения и жизненные ситуации

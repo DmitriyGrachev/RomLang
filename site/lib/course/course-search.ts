@@ -34,7 +34,7 @@ const housingQueries=new Set([
 export type CourseSituationSuggestion={page:'academy';id:string;level:StudyLevel;title:string;description:string};
 
 // Resolve against the actual catalogue: a renamed or removed lesson cannot leave a dead link.
-export function suggestedCourseSituations(query:string,level:StudyLevel|'all',units:readonly AcademyUnit[]):CourseSituationSuggestion[]{
+export function suggestedCourseSituations(query:string,level:StudyLevel|'all',units:readonly Pick<AcademyUnit,'id'|'level'|'title'|'goals'>[]):CourseSituationSuggestion[]{
  if(!housingQueries.has(normalizeCourseSearch(query)))return [];
  const unit=['ACA.A2.04','ACA.A1.05'].map(id=>units.find(item=>item.id===id))
   .find(item=>item&&(level==='all'||item.level===level));
