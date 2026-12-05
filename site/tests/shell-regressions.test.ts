@@ -18,8 +18,13 @@ test('the mobile shell reserves the bottom bar and its safe area in the content 
   assert.match(shellCss, /\.rl-shell-content\s*\{[^}]*padding-bottom:\s*var\(--rl-shell-bottom\)/);
 });
 
-test('the Today and Path canvas uses the design-system background on the body', () => {
-  assert.match(shellCss, /body:has\(\.rl-today, \.rl-path\)\s*\{[^}]*background:\s*var\(--rl-ds-bg\)/);
+test('the redesigned screens use the design-system background on the body', () => {
+  const rule = shellCss.match(/body:has\(([^)]*)\)\s*\{[^}]*background:\s*var\(--rl-ds-bg\)/);
+  assert.ok(rule, 'body background rule');
+  const screens = rule[1].split(',').map(item => item.trim());
+  for (const screen of ['today', 'path', 'review', 'dictionary', 'progress', 'reference']) {
+    assert.ok(screens.includes(`.rl-${screen}`), screen);
+  }
 });
 
 test('Escape exits only outside editable controls and dialogs, without IME or a handled event', () => {
