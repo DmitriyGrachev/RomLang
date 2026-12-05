@@ -1,0 +1,280 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { register } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createLearningSyncV2 } from '../lib/course/client-sync-v2.ts';
+import { createContentClient, loadToday } from '../lib/course/content-client.ts';
+import { catalog } from '../lib/course/data.ts';
+import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
+import type { StudyEvidence } from '../lib/course/deep-types.ts';
+import { envelopeFromEvents } from '../lib/course/learning-state.ts';
+import { createLearningTransport } from '../lib/course/learning-transport.ts';
+import { emptySnapshot } from '../lib/course/record-engine.ts';
+import { createLearningSync, v1LearningAdapter } from '../lib/course/sync.ts';
+import { loadPath, pathProgress } from '../lib/course/view-data/path.ts';
+import { progressViewData } from '../lib/course/view-data/progress.ts';
+import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
+import { mount } from './fixtures/lesson-hook-harness.mjs';
+
+const directory = mkdtempSync(join(tmpdir(), 'romlang-progress-'));
+after(() => rmSync(directory, { recursive: true, force: true }));
+buildContentBundles(directory);
+const content = new Map<string, string>();
+const client = createContentClient(path => {
+  const body = readFileSync(join(directory, decodeURI(path.slice('/content/'.length))), 'utf8');
+  content.set(path, body);
+  return Promise.resolve(new Response(body));
+});
+const { index, route, today } = await loadPath(client);
+const now = new Date('2026-12-05T10:00:00Z');
+const [chapter, partial, assisted, theory] = today.chapters;
+const readingExercise = chapter.exercises[0];
+
+function evidence(id: string, fields: Partial<StudyEvidence> = {}): StudyEvidence {
+  return {
+    id, at: '2026-12-04T10:00:00Z', chapterId: chapter.id, chapterVersion: DEEP_VERSION,
+    action: 'attempt', skill: 'grammar', status: 'correct', novel: true, assisted: false, ...fields,
+  };
+}
+
+function checks(ch: typeof chapter, limit: number, withHelp = false): StudyEvidence[] {
+  return ch.objectives.slice(0, limit).flatMap(goal => {
+    const control = ch.exercises.find(item => item.objectiveId === goal.id && item.mode === 'control')!;
+    const retention = ch.exercises.find(item => item.objectiveId === goal.id && item.mode === 'retention' && item.familyId !== control.familyId)!;
+    return [control, retention].map(item => evidence(item.id, {
+      chapterId: ch.id, objectiveId: goal.id, exerciseId: item.id, familyId: item.familyId,
+      mode: item.mode, assisted: withHelp, at: (item.mode === 'control' ? '2026-12-01' : '2026-12-03') + 'T09:00:00Z',
+    }));
+  });
+}
+
+const snapshot = emptySnapshot();
+const advanced = {
+  ...snapshot,
+  study: [
+    ...checks(chapter, Infinity),
+    ...checks(partial, 1),
+    ...checks(assisted, Infinity, true),
+    evidence('practice', { chapterId: partial.id, mode: 'practice', exerciseId: partial.exercises.find(item => item.mode === 'practice')!.id }),
+    evidence('theory', { chapterId: theory.id, action: 'read' }),
+  ],
+};
+
+test('Progress matches Path by level and only an entirely retained chapter counts', () => {
+  assert(partial.objectives.length > 1);
+  const { levels, goals } = progressViewData(today, advanced, now);
+  const path = pathProgress(index, route, today, advanced.study, now);
+  assert.deepEqual(levels.map(row => row.retained), path.levels.map(row => row.completed));
+  assert.deepEqual(levels.map(row => row.total), [8, 24, 28, 28, 32]);
+  assert.deepEqual(levels.map(row => row.retained), [1, 0, 0, 0, 0]);
+  assert.deepEqual(levels.map(row => row.studying), [1, 0, 0, 0, 0]);
+  assert.equal(goals.independent, chapter.objectives.length + 1);
+  assert.equal(goals.retained, chapter.objectives.length + 1);
+  assert.equal(goals.total, today.chapters.reduce((sum, item) => sum + item.objectives.length, 0));
+});
+
+test('Progress counts all reading attempts through now and grades only the first of each exercise', () => {
+  const feedback = (id: string, targetId: string, source: 'self' | 'teacher-reported') =>
+    evidence(id, { action: 'feedback', targetId, evaluation: { source, scores: {}, comment: '' } });
+  const skills = progressViewData(today, {
+    ...snapshot,
+    study: [
+      evidence('retry', { skill: 'reading', exerciseId: readingExercise.id }),
+      evidence('first', { skill: 'reading', exerciseId: readingExercise.id, status: 'incorrect', at: '2026-12-03T10:00:00Z' }),
+      evidence('listen-1', { action: 'listening', score: 2, total: 3 }),
+      evidence('listen-2', { action: 'listening', score: 1, total: 2 }),
+      evidence('essay', { action: 'writing', assisted: true }),
+      evidence('essay-2', { action: 'writing' }),
+      evidence('recording', { action: 'speaking', recordingId: 'audio' }),
+      evidence('spoken', { action: 'speaking', assisted: true }),
+      feedback('teacher', 'essay', 'teacher-reported'),
+      feedback('teacher-again', 'essay', 'teacher-reported'),
+      feedback('teacher-speaking', 'recording', 'teacher-reported'),
+      feedback('self', 'essay-2', 'self'),
+    ],
+    attempts: { old: [
+      { exerciseId: 'old', skill: 'reading', at: '2026-12-04T09:00:00Z', tag: '', answer: 'da', correct: true, spelling: false, assisted: false },
+      { exerciseId: 'old', skill: 'reading', at: '2026-12-04T10:00:00Z', tag: '', answer: 'nu', correct: false, spelling: false, assisted: false },
+      { exerciseId: 'old', skill: 'reading', at: '2026-12-06T09:00:00Z', tag: '', answer: 'da', correct: true, spelling: false, assisted: false },
+    ] },
+  }, now).skills;
+  assert.deepEqual(skills, {
+    reading: { answers: 4, correctFirst: 1, first: 2 },
+    listening: { submissions: 2, score: 3, total: 5, scored: 2 },
+    writing: { submissions: 2, teacherFeedback: 1, assisted: 1 },
+    speaking: { submissions: 2, recordings: 1, assisted: 1 },
+  });
+});
+
+test('Progress counts old-version submissions without awarding chapter or goal credit', () => {
+  const chapterVersion = 'old';
+  const { skills, levels, goals } = progressViewData(today, {
+    ...snapshot,
+    study: [
+      ...checks(chapter, Infinity).map(event => ({ ...event, chapterVersion })),
+      evidence('old-listening', { chapterVersion, action: 'listening', score: 2, total: 3 }),
+      evidence('old-writing', { chapterVersion, action: 'writing' }),
+      evidence('old-speaking', { chapterVersion, action: 'speaking', recordingId: 'audio' }),
+      evidence('old-feedback', { chapterVersion, action: 'feedback', targetId: 'old-writing',
+        evaluation: { source: 'teacher-reported', scores: {}, comment: '' } }),
+    ],
+  }, now);
+  assert.deepEqual(skills.listening, { submissions: 1, score: 2, total: 3, scored: 1 });
+  assert.deepEqual(skills.writing, { submissions: 1, teacherFeedback: 1, assisted: 0 });
+  assert.deepEqual(skills.speaking, { submissions: 1, recordings: 1, assisted: 0 });
+  assert.equal(levels[0].retained, 0);
+  assert.equal(goals.independent, 0);
+  assert.equal(goals.retained, 0);
+});
+
+test('Progress preserves snapshot order for reading attempts with equal timestamps', () => {
+  const { skills } = progressViewData(today, {
+    ...snapshot,
+    study: [
+      evidence('z', { skill: 'reading', exerciseId: readingExercise.id, status: 'incorrect' }),
+      evidence('a', { skill: 'reading', exerciseId: readingExercise.id }),
+    ],
+  }, now);
+  assert.deepEqual(skills.reading, { answers: 2, correctFirst: 0, first: 1 });
+});
+
+test('Progress activity uses the Bucharest calendar and preserves the known lifetime minimum', () => {
+  const at = '2026-12-04T22:30:00Z';
+  const study = [
+    evidence('old', { action: 'writing', at: '2026-11-02T09:00:00Z' }),
+    evidence('overlap', { action: 'writing', at: '2026-11-27T09:00:00Z' }),
+    evidence('present', { action: 'writing', at }),
+  ];
+  const daily = Object.fromEntries(Array.from({ length: 8 }, (_, offset) => [
+    new Date(Date.parse('2026-11-28') + offset * 86_400_000).toISOString().slice(0, 10), { deep: ['task'] },
+  ]));
+  const { activity } = progressViewData(today, { ...snapshot, study }, now, {
+    derived: { daily, streakBefore: 2, missionDone: {}, reports: [] },
+    watermark: { id: 'present', at, createdAt: at },
+  });
+  assert.equal(activity.streak, 10);
+  assert.equal(activity.activeDays, 11);
+  assert.equal(activity.activeDaysAreMinimum, true);
+  assert.deepEqual(activity.week.map(day => day.total), [1, 1, 1, 1, 1, 1, undefined]);
+  assert.equal(activity.week[0].date, '2026-11-30');
+  const raw = progressViewData(today, { ...snapshot, study }, now).activity;
+  assert.equal(raw.activeDays, 3);
+  assert.equal(raw.activeDaysAreMinimum, false);
+  assert.equal(raw.week[5].total, 1);
+});
+
+register('./fixtures/jsx-loader.mjs', import.meta.url, { data: { progressInteractions: true } });
+const { ProgressPageContent, default: ProgressPage } = await import('../app/screens/ProgressPage.tsx');
+const { Button } = await import('../app/ds/Button.tsx');
+const navigate = () => {};
+
+test('Progress renders new and advanced learners and keeps the legacy history link during loading', () => {
+  const render = (state: typeof snapshot) => renderToStaticMarkup(
+    createElement(ProgressPageContent, { data: progressViewData(today, state, now), navigate }),
+  );
+  const fresh = render(snapshot);
+  assert.match(fresh, /закреплено 0 из 8/);
+  assert.equal([...fresh.matchAll(/ещё не было/g)].length, 4);
+  assert.match(fresh, /href="\?page=course&amp;id=B2"/);
+
+  const experienced = render({ ...advanced, study: [...advanced.study, evidence('essay', { action: 'writing' })] });
+  assert.match(experienced, /закреплено 1 из 8/);
+  assert.match(experienced, /изучается 1/);
+  assert.match(experienced, /Сдано работ: 1/);
+  assert.match(experienced, /data-active="true"/);
+
+  const shell = renderToStaticMarkup(mount().render(ProgressPage, {
+    accountScope: null, learning: { snapshot, status: 'loading', hasSnapshot: false, retry: async () => {} }, navigate,
+  }));
+  assert.match(shell, /role="status">Загружаем прогресс/);
+  assert.match(shell, /href="\?page=legacy-progress"/);
+  assert.match(shell, /Уровень CEFR курс не присваивает/);
+});
+
+test('Progress offers a history retry when the catalog is ready but the first history load failed', async t => {
+  t.mock.method(globalThis, 'fetch', (path: string) => {
+    const body = content.get(path);
+    return Promise.resolve(body ? new Response(body) : new Response(null, { status: 404 }));
+  });
+  const window = Object.assign(new EventTarget(), { setInterval, clearInterval });
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: window });
+  const renderer = mount();
+  t.after(() => {
+    renderer.unmount();
+    if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
+    else Reflect.deleteProperty(globalThis, 'window');
+  });
+  const accountScope = 'progress-test';
+  let historyAvailable = false;
+  const request = t.mock.fn(async () => historyAvailable
+    ? Response.json({ accountScope, revision: 0, envelope: envelopeFromEvents(catalog, []) })
+    : Response.json({ error: 'Unavailable' }, { status: 503 }));
+  const sync = createLearningSyncV2(createLearningTransport(accountScope, request), catalog, () => undefined);
+  const render = () => renderer.render(ProgressPage, {
+    accountScope, learning: { ...sync.getState(), retry: sync.retry }, navigate,
+  });
+  render();
+  renderer.commit();
+  await loadToday();
+  await sync.initialize();
+
+  const tree = render();
+  const html = renderToStaticMarkup(tree);
+  assert.match(html, /Не удалось загрузить историю занятий/);
+  assert.doesNotMatch(html, /закреплено 0|Всего дней с занятиями|ещё не было/);
+  const button = tree.props.children[1].props.children[1];
+  assert.equal(button.type, Button);
+  assert.equal(button.props.children, 'Повторить');
+  historyAvailable = true;
+  await button.props.onClick();
+  assert.equal(request.mock.callCount(), 2);
+  assert.match(renderToStaticMarkup(render()), /закреплено 0 из 8/);
+  historyAvailable = false;
+  await sync.refresh();
+  assert.equal(sync.getState().status, 'error');
+  assert.match(renderToStaticMarkup(render()), /закреплено 0 из 8/);
+});
+
+test('Progress shows a guest chapter answer from v1 session history and reports a signed-in failure', async t => {
+  t.mock.method(globalThis, 'fetch', (path: string) => {
+    const body = content.get(path);
+    return Promise.resolve(body ? new Response(body) : new Response(null, { status: 404 }));
+  });
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true, value: Object.assign(new EventTarget(), { setInterval, clearInterval }),
+  });
+  const renderer = mount();
+  t.after(() => {
+    renderer.unmount();
+    if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
+    else Reflect.deleteProperty(globalThis, 'window');
+  });
+  const unauthorized = Object.assign(new Error('Sign in'), { status: 401 });
+  const sync = v1LearningAdapter(createLearningSync({
+    load: async () => { throw unauthorized; },
+    save: async () => { throw unauthorized; },
+  }, catalog));
+  await sync.initialize();
+  const exercise = catalog.studyChapters!.get(chapter.id)!.exercises.find(item => item.mode === 'practice')!;
+  sync.send('study', { chapterId: chapter.id, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0] });
+  await sync.retry();
+  const state = sync.getState();
+  assert.equal(state.status, 'signin');
+  assert.equal(state.hasSnapshot, false);
+  const render = (accountScope: string | null) => renderer.render(ProgressPage, {
+    accountScope, learning: { ...state, retry: sync.retry }, navigate,
+  });
+  render(null);
+  renderer.commit();
+  await loadToday();
+  const guest = renderToStaticMarkup(render(null));
+  assert.match(guest, /<dt>Всего дней с занятиями<\/dt><dd>1<\/dd>/);
+  assert.doesNotMatch(guest, /Не удалось загрузить историю занятий/);
+  assert.match(renderToStaticMarkup(render('progress-test')), /Не удалось загрузить историю занятий/);
+});

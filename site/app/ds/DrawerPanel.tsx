@@ -8,10 +8,11 @@ export type DrawerPanelProps = {
   open: boolean;
   title: ReactNode;
   onClose: () => void;
+  closeLabel?: string;
   children?: ReactNode;
 };
 
-export function DrawerPanel({ open, title, onClose, children }: DrawerPanelProps) {
+export function DrawerPanel({ open, title, onClose, closeLabel = "Закрыть учебник", children }: DrawerPanelProps) {
   const dialog = useModal(open);
   const titleId = useId();
 
@@ -30,7 +31,7 @@ export function DrawerPanel({ open, title, onClose, children }: DrawerPanelProps
       <div className="rl-ds-drawer-grid">
         <header className="rl-ds-drawer-top">
           <h2 id={titleId}>{title}</h2>
-          <Button variant="icon" aria-label="Закрыть учебник" onClick={onClose}>
+          <Button variant="icon" aria-label={closeLabel} onClick={onClose}>
             <span aria-hidden="true">✕</span>
           </Button>
         </header>

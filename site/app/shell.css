@@ -8,7 +8,7 @@
   }
 }
 
-body:has(.rl-today, .rl-path) {
+body:has(.rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-progress, .rl-reference) {
   background: var(--rl-ds-bg);
 }
 

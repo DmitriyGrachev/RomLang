@@ -19,7 +19,9 @@ import { SayButton } from '../ds/SayButton.tsx';
 import '../ds/tokens.css';
 import './today.css';
 
-export function TodayPageContent({ data, navigate }: { data: TodayData; navigate: Navigate }) {
+export function TodayPageContent({ data, navigate, retryReview }: {
+  data: TodayData; navigate: Navigate; retryReview?: () => void;
+}) {
   const { next, done, firstLesson, plan, minutes } = data;
   const startButton = useRef<HTMLButtonElement>(null);
   const reviewButton = useRef<HTMLButtonElement>(null);
@@ -88,7 +90,9 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
                     <strong>{item.title}</strong>
                     {item.detail && <p>{item.detail}</p>}
                   </div>
-                  {!item.done && item.destination !== next?.destination && (
+                  {item.destination.page === 'review' && retryReview ? (
+                    <Button onClick={retryReview}>Повторить</Button>
+                  ) : !item.done && item.destination !== next?.destination ? (
                     <Button
                       ref={item.destination.page === 'review' ? reviewButton : undefined}
                       aria-label={item.destination.page === 'review' ? 'Начать повторение' : `Открыть «${item.title}»`}
@@ -97,7 +101,7 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
                     >
                       {item.destination.page === 'review' ? <>Начать повторение <kbd aria-hidden="true">R</kbd></> : 'Открыть'}
                     </Button>
-                  )}
+                  ) : null}
                 </li>
               ))}
             </ol>
@@ -149,22 +153,22 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
   sessionMemory: ActiveStudySession;
 }) {
   const { snapshot, accountScope, derived, watermark, status } = learning;
-  const { study: history, preferences: { dailyTarget } } = snapshot;
   const ready = status !== 'loading';
   const [now, setNow] = useState(() => new Date());
   const [retry, setRetry] = useState(0);
+  const [reviewRefresh, setReviewRefresh] = useState(0);
   const [result, setResult] = useState<{
-    history: typeof history; scope: typeof accountScope; dailyTarget: typeof dailyTarget;
+    snapshot: typeof snapshot; scope: typeof accountScope;
     retry: number; data: TodayLoadResult | undefined;
   }>();
 
   useEffect(() => {
     if (!ready) return;
     return subscribeTodayContent(
-      { history, preferences: { dailyTarget }, accountScope, sessionMemory, storage: readingStorage() },
-      data => setResult({ history, scope: accountScope, dailyTarget, retry, data }),
+      { snapshot, accountScope, sessionMemory, storage: readingStorage() },
+      data => setResult({ snapshot, scope: accountScope, retry, data }),
     );
-  }, [history, dailyTarget, accountScope, retry, ready, sessionMemory]);
+  }, [snapshot, accountScope, retry, ready, sessionMemory, reviewRefresh]);
 
   useEffect(() => {
     const update = () => setNow(new Date());
@@ -173,8 +177,8 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
     return () => { window.clearInterval(timer); window.removeEventListener('focus', update); };
   }, []);
 
-  const loaded = ready && result?.history === history && result.scope === accountScope
-    && result.dailyTarget === dailyTarget && result.retry === retry ? result.data : undefined;
+  const loaded = ready && result?.snapshot === snapshot && result.scope === accountScope
+    && result.retry === retry ? result.data : undefined;
   const data = useMemo(() => {
     if (!loaded || !('content' in loaded)) return;
     return todayViewData({
@@ -183,8 +187,13 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
     });
   }, [loaded, snapshot, now, derived, watermark]);
   const nextReviewDue = data?.nextReviewDue ?? Infinity;
-  useEffect(() => scheduleTodayReview(nextReviewDue, () => setNow(new Date())), [nextReviewDue, now]);
-  if (data) return <TodayPageContent data={data} navigate={navigate} />;
+  useEffect(() => scheduleTodayReview(nextReviewDue, () => {
+    setNow(new Date());
+    setReviewRefresh(value => value + 1);
+  }), [nextReviewDue, loaded]);
+  if (data && loaded && 'content' in loaded) {
+    return <TodayPageContent data={data} navigate={navigate} retryReview={loaded.retryReview} />;
+  }
 
   return (
     <section className="rl-ds rl-today" aria-labelledby="rl-today-title">

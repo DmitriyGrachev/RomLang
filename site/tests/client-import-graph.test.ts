@@ -105,6 +105,22 @@ test('Today imports no course JSON, data.ts or server catalog at runtime', () =>
   ]);
 });
 
+test('Dictionary screen and view data have catalog-free runtime imports', () => {
+  assertCatalogFree(['app/screens/DictionaryPage.tsx', 'lib/course/view-data/dictionary.ts']);
+});
+
 test('import.meta.glob in a guarded module is rejected', () => {
   assert.throws(() => assertCatalogFree(['tests/fixtures/glob-import-probe.ts']), /import\.meta\.glob/);
+});
+
+test('Progress screen and view data have catalog-free runtime imports', () => {
+  assertCatalogFree(['app/screens/ProgressPage.tsx', 'lib/course/view-data/progress.ts']);
+});
+
+test('Reference and its view data have catalog-free runtime imports', () => {
+  assertCatalogFree(['app/screens/ReferencePage.tsx', 'lib/course/view-data/reference.ts']);
+});
+
+test('Review imports no course JSON, data.ts or server catalog at runtime', () => {
+  assertCatalogFree(['app/screens/ReviewPage.tsx', 'app/components/useReviewCount.ts', 'lib/course/view-data/review.ts']);
 });

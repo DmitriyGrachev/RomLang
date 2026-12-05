@@ -4,11 +4,10 @@ import {validateStudyPayload} from './study-validation.ts';
 import type {DeepChapter, StudyEvidence} from './deep-types.ts';
 import {endingCardMap} from './ending-practice.ts';
 import {readPracticeDraft} from './practice-draft.ts';
-import type {Catalog} from './records.ts';
 import type {Snapshot, WordReviewState} from './types.ts';
 
 // Queue selection uses full chapters to choose recovery exercises.
-type ReviewCatalog = Omit<Catalog, 'studyChapters'> & {studyChapters?: Map<string, DeepChapter>};
+export type ReviewCatalog = {wordIds: ReadonlySet<string>; studyChapters?: ReadonlyMap<string, DeepChapter>};
 
 export type ReviewKind = 'word' | 'ending' | 'objective';
 export type ReviewItem = {
@@ -129,45 +128,63 @@ function creditablePractice(
   }
 }
 
+type ScheduleChapter = Parameters<typeof objectiveReviewSchedules>[0];
+type ScheduledCheck = {
+  mode: 'control' | 'retention';
+  due: string;
+  reason: ReviewItem['reason'];
+};
+
+export function objectiveQueueSchedules<T extends ScheduleChapter>(
+  chapters: ReadonlyMap<string, T>, study: readonly StudyEvidence[], now: number,
+) {
+  const historyByChapter = new Map<string, StudyEvidence[]>();
+  for (const event of study) {
+    if (event.action !== 'attempt' && event.action !== 'help') continue;
+    const history = historyByChapter.get(event.chapterId);
+    if (history) history.push(event);
+    else historyByChapter.set(event.chapterId, [event]);
+  }
+  return [...historyByChapter].flatMap(([chapterId, history]) => {
+    const chapter = chapters.get(chapterId);
+    if (!chapter) return [];
+    // Keep clock-skewed events for scheduling without delaying an accepted failure.
+    const scheduledHistory = history.map(event => Date.parse(event.at) > now
+      ? {...event, at: new Date(now).toISOString()}
+      : event);
+    const goals = objectiveReviewSchedules(chapter, scheduledHistory).map((schedule) => {
+      const {id, review, retentionFallback, failed, maintenanceAnchor, evidence} = schedule;
+      const checks: ScheduledCheck[] = [];
+      if (maintenanceAnchor) {
+        const due = nextMaintenance(maintenanceAnchor, evidence);
+        if (due) checks.push({mode: 'retention', due, reason: 'maintenance'});
+      } else {
+        const reason = failed ? 'failed-recently' : 'due';
+        for (const check of [retentionFallback, review]) {
+          if (check) checks.push({mode: check.mode, due: new Date(check.at).toISOString(), reason});
+        }
+      }
+      return {id, checks, lastCheck: evidence.at(-1)?.at};
+    });
+    return [{chapter, history, goals}];
+  });
+}
+
 export const objectiveSource: ReviewSource = {
   kind: 'objective',
   items(snapshot, now, catalog, accountScope = null) {
-    const historyByChapter = new Map<string, StudyEvidence[]>();
-    for (const event of snapshot.study) {
-      if (event.action !== 'attempt' && event.action !== 'help') continue;
-      const chapterId = event.chapterId;
-      const history = historyByChapter.get(chapterId);
-      if (history) history.push(event);
-      else historyByChapter.set(chapterId, [event]);
-    }
-    return [...historyByChapter].flatMap(([chapterId, history]) => {
-      const chapter = catalog.studyChapters?.get(chapterId);
-      if (!chapter) return [];
-      // The validator accepts events up to 60 s ahead (clock skew). Keep them, but clamp their time to now for
-      // scheduling: an accepted success retires its deadline and an accepted failure gets failed-recently priority
-      // with recovery due immediately.
-      const scheduledHistory = history.map(event => Date.parse(event.at) > now
-        ? {...event, at: new Date(now).toISOString()}
-        : event);
-      return objectiveReviewSchedules(chapter, scheduledHistory).flatMap(({id, review, retentionFallback, failed, maintenanceAnchor, evidence}) => {
-        const check = (mode: 'control' | 'retention', due: string, reason: ReviewItem['reason']) => {
+    if (!catalog.studyChapters) return [];
+    return objectiveQueueSchedules(catalog.studyChapters, snapshot.study, now).flatMap(({chapter, history, goals}) =>
+      goals.flatMap(({id, checks}) => {
+        for (const {mode, due, reason} of checks) {
           const items = dueItem('objective', id, due, now, 60, reason);
-          if (!items.length) return [];
+          if (!items.length) continue;
           const selection = creditablePractice(chapter, id, mode, history, now, accountScope);
-          return selection ? items.map(item => ({...item, ...selection})) : [];
-        };
-        if (maintenanceAnchor) {
-          const due = nextMaintenance(maintenanceAnchor, evidence);
-          return due ? check('retention', due, 'maintenance') : [];
+          if (selection) return items.map(item => ({...item, ...selection}));
         }
-        const reason = failed ? 'failed-recently' : 'due';
-        if (retentionFallback) {
-          const items = check('retention', new Date(retentionFallback.at).toISOString(), reason);
-          if (items.length) return items;
-        }
-        return check(review.mode, new Date(review.at).toISOString(), reason);
-      });
-    });
+        return [];
+      }),
+    );
   },
 };
 
@@ -183,16 +200,19 @@ function compareDuration(a: ReviewItem, b: ReviewItem): number {
 export function buildDailyQueue(
   sources: ReviewSource[], snapshot: Snapshot, catalog: ReviewCatalog, now: number, budgetMinutes: number, accountScope?: string | null,
 ): {items: ReviewItem[]; totalDue: number; minutes: number} {
+  const items = sources.flatMap(source => source.items(snapshot, now, catalog, accountScope));
+  return selectDailyQueue(items, now, budgetMinutes);
+}
+
+export function selectDailyQueue(dueItems: readonly ReviewItem[], now: number, budgetMinutes: number) {
   const byKind = new Map<ReviewKind, ReviewItem[]>();
   let totalDue = 0;
-  for (const source of sources) {
-    for (const item of source.items(snapshot, now, catalog, accountScope)) {
-      if (!(Date.parse(item.due) <= now)) continue;
-      const group = byKind.get(item.kind);
-      if (group) group.push(item);
-      else byKind.set(item.kind, [item]);
-      totalDue++;
-    }
+  for (const item of dueItems) {
+    if (!(Date.parse(item.due) <= now)) continue;
+    const group = byKind.get(item.kind);
+    if (group) group.push(item);
+    else byKind.set(item.kind, [item]);
+    totalDue++;
   }
   // The top-ranked item is at the end so each removal is constant time.
   for (const group of byKind.values()) {

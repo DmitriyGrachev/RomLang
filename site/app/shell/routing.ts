@@ -31,13 +31,19 @@ export function navPage(page: string): NavPage {
     case 'review':
       return page;
     case 'legacy-reference':
+    case 'legacy-textbook':
     case 'grammar-guide':
       return 'reference';
+    case 'legacy-progress':
+      return 'progress';
+    case 'legacy-dictionary':
+      return 'dictionary';
     case 'cards':
     case 'words':
       return 'dictionary';
     case 'training':
     case 'legacy-training':
+    case 'legacy-review':
     case 'endings':
     case 'clinic':
       return 'review';

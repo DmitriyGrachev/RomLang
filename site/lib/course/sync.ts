@@ -1,11 +1,12 @@
-import {emptySnapshot,reduceEvents,validateEvent,createAccumulator} from './records.ts';
+import {emptySnapshot,reduceEvents,validateEvent,createAccumulator,withGradingData} from './records.ts';
 import type {Catalog} from './records.ts';
 import type {LearningEvent,Snapshot} from './types.ts';
 import type {RecoveryStore,LearningConflict} from './recovery.ts';
 import type {LearningEnvelope,OrderKey} from './learning-state.ts';
 import {newLearningEvent} from './learning-event.ts';
+import {validateIncomingEvent} from './learning-errors.ts';
 
-export type SyncState={snapshot:Snapshot;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;pendingEventIds?:ReadonlySet<string>;recoveryWarning:string;conflicts:LearningConflict[]};
+export type SyncState={snapshot:Snapshot;hasSnapshot:boolean;hasServerSnapshot?:boolean;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;pendingEventIds?:ReadonlySet<string>;recoveryWarning:string;conflicts:LearningConflict[]};
 export type Transport={load:()=>Promise<LearningEvent[]>;save:(events:LearningEvent[])=>Promise<LearningEvent[]>};
 export function selectLearningBatch(pending:LearningEvent[],maximum=100,byteLimit=4_800_000){
  const batch:LearningEvent[]=[];const encoder=new TextEncoder();let bytes=14;
@@ -19,13 +20,15 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
  let conflicts:LearningConflict[]=[];
  let loadedV2=false;let rollbackWarning='';const recoveredIds=new Set<string>();
  let timer:ReturnType<typeof setTimeout>|undefined;let sending=new Set<string>();let hydrated=false;let locked=false;let recoveryBlocked=false;let recoveryWarning='';
- let state:SyncState={snapshot:emptySnapshot(),status:'loading',error:'',hasPending:false,recoveryWarning:'',conflicts:[]};const listeners=new Set<()=>void>();
+ let hasSnapshot = false;
+ let hasServerSnapshot = false;
+ let state:SyncState={snapshot:emptySnapshot(),hasSnapshot,hasServerSnapshot:false,status:'loading',error:'',hasPending:false,recoveryWarning:'',conflicts:[]};const listeners=new Set<()=>void>();
  const persist=()=>{
   if(!recovery||!hydrated||locked||recoveryBlocked)return;
   try{recovery.write({confirmed,pending,conflicts});recoveryWarning=''}catch{recoveryWarning='Локальная копия восстановления недоступна. Несохранённые ответы остаются в этой вкладке: дождись связи с сервером или экспортируй прогресс.'}
  };
  const publish=(status:SyncState['status']=state.status,error=state.error)=>{
-  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),status,error,hasPending:pending.length>0,pendingEventIds:new Set(pending.map(event=>event.id)),recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
+  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),hasSnapshot,hasServerSnapshot,status,error,hasPending:pending.length>0,pendingEventIds:new Set(pending.map(event=>event.id)),recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
  };
  const hydrate=()=>{
   if(hydrated)return;hydrated=true;if(!recovery)return;
@@ -34,6 +37,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
    const accumulator=createAccumulator(catalog,cached.confirmed);const seen=new Set(cached.confirmed.map(e=>e.id));const restored:LearningEvent[]=[];
    for(const raw of cached.pending){if(seen.has(raw.id))continue;const event=validateEvent(raw,catalog,accumulator.snapshot);restored.push(event);seen.add(event.id);accumulator.append(event)}
    confirmed=cached.confirmed;pending=restored;conflicts=cached.conflicts??[];
+   hasSnapshot = confirmed.length > 0;
   }catch{recoveryBlocked=true;recoveryWarning='Не удалось прочитать локальную копию восстановления. Она оставлена без изменений; история загружается с сервера. Новые несохранённые ответы остаются в этой вкладке до подтверждения.'}
  };
  const reconcilePending=()=>{
@@ -60,16 +64,38 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
      if(!ready||refreshWanted){
       refreshWanted=false;publish(!ready&&state.status==='loading'&&!pending.length?'loading':'saving','');
       confirmed=await transport.load();if(locked)return;ready=true;
+      hasSnapshot = true;
+      hasServerSnapshot = true;
       reconcilePending();publish('saving','');
      }
      while(pending.length){
       publish('saving','');const batch=selectLearningBatch(pending);sending=new Set(batch.map(e=>e.id));
-      try{const server=await transport.save(batch);if(locked)return;confirmed=server;pending=pending.filter(e=>!sending.has(e.id));publish('saving','')}finally{sending.clear()}
+      try {
+       const server = await transport.save(batch);
+       if (locked) return;
+       confirmed = server;
+       pending = pending.filter(event => !sending.has(event.id));
+       publish('saving', '');
+      } catch (problem) {
+       const error = problem as Error & {status?: number; code?: string; eventId?: string};
+       const rejected = batch.find(event => event.id === error?.eventId
+         && (event.type === 'wordReview' || event.type === 'wordExposure' || event.type === 'endingReview'));
+       if (error?.status !== 400 || error.code !== 'invalid_event' || !rejected) throw problem;
+       conflicts = [...conflicts, {event: rejected, reason: error.message}];
+       pending = pending.filter(event => event.id !== rejected.id);
+       publish('saving', '');
+      } finally {
+       sending.clear();
+      }
      }
     }while(refreshWanted);
     publish('saved','');
    }catch(e){
     const err=e as Error&{status?:number;code?:string};
+    if (err.code === 'ACCOUNT_CHANGED' || err.status === 401) {
+     hasSnapshot = false;
+     hasServerSnapshot = false;
+    }
     if(err.code==='ACCOUNT_CHANGED'||(err.status===401&&recovery)){
      // Keep the old account's disk copy, but never display or send it under a new identity.
      locked=true;if(recovery){confirmed=[];pending=[];conflicts=[]}ready=false;refreshWanted=false;
@@ -82,7 +108,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
  const send=(type:LearningEvent['type'],payload:LearningEvent['payload'])=>sendPrepared(newLearningEvent(type,payload));
  const sendPrepared=(prepared:LearningEvent)=>{
   if(locked)throw new Error('Перезагрузи страницу: эта вкладка привязана к прежнему аккаунту.');
-  const e=validateEvent(prepared,catalog,state.snapshot);
+  const e=validateIncomingEvent(prepared,withGradingData(catalog),state.snapshot);
   const queued=pending.find(event=>event.id===e.id);
   if(queued){void run();return queued}
   const saved=confirmed.find(event=>event.id===e.id);

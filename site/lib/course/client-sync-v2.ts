@@ -1,8 +1,9 @@
 import {AccountScopeError} from './account-scope.ts';
 import {newLearningEvent} from './learning-event.ts';
+import {validateIncomingEvent} from './learning-errors.ts';
 import {envelopeFromEvents, resumeEnvelope, type OrderKey} from './learning-state.ts';
 import type {LearningExportPage} from './learning-io.ts';
-import {validateEvent, type GradingCatalog} from './record-engine.ts';
+import type {GradingCatalog} from './record-engine.ts';
 import {coalesceLearningEvent, selectLearningBatch, type SyncState} from './sync.ts';
 import {retainCheckpointReceipts, type CachedBase, type LearningCache, type LearningCacheUpdate} from './learning-cache.ts';
 import {recoveryEventLimit, type LearningConflict, type RecoveryStore} from './recovery.ts';
@@ -38,6 +39,7 @@ export function createLearningSyncV2(
   let conflicts: LearningConflict[] = [];
   let checkpointReceipts: LearningEvent[] = [];
   let ready = false;
+  let hasServerSnapshot = false;
   let hydration: Promise<void> | undefined;
   let locked = false;
   let cache: LearningCache | undefined;
@@ -58,7 +60,7 @@ export function createLearningSyncV2(
   let pendingEventIds: ReadonlySet<string> = new Set();
   let projection: Pick<SyncState, 'snapshot' | 'derived' | 'watermark' | 'provisional'>;
   let state: SyncState = {
-    snapshot: {...empty.state, events: []}, derived: empty.derived, status: 'loading',
+    snapshot: {...empty.state, events: []}, hasSnapshot: false, hasServerSnapshot: false, derived: empty.derived, status: 'loading',
     error: '', hasPending: false, recoveryWarning: '', conflicts: [],
   };
 
@@ -101,14 +103,15 @@ export function createLearningSyncV2(
       projection = project();
     }
     state = {
-      ...projection, status, error, hasPending: pending.length > 0, pendingEventIds, recoveryWarning: warning, conflicts,
+      ...projection, hasSnapshot: base !== null && !locked, hasServerSnapshot,
+      status, error, hasPending: pending.length > 0, pendingEventIds, recoveryWarning: warning, conflicts,
     };
     listeners.forEach(listener => listener());
   }
 
   function persist(change: LearningCacheUpdate) {
     const {add, remove, addedConflicts, received = []} = change;
-    const reviews = received.filter(event => event.type === 'endingReview' || event.type === 'wordReview');
+    const reviews = received.filter(event => event.type === 'endingReview' || event.type === 'wordReview' || event.type === 'wordExposure');
     if (reviews.length) checkpointReceipts = retainCheckpointReceipts(checkpointReceipts, reviews);
     if (!cache) return Promise.resolve(persistRecovery());
     if (!add?.length && !remove?.length && !addedConflicts?.length && !change.base && !change.ack && !reviews.length) {
@@ -251,6 +254,7 @@ export function createLearningSyncV2(
     if (ids.size) pending = pending.filter(event => !ids.has(event.id));
     ambiguous.clear();
     ready = true;
+    hasServerSnapshot = true;
     await persist({remove: [...ids], base: loaded ?? undefined, received});
     if (locked) throw new AccountScopeError();
     publish('saving', '');
@@ -301,6 +305,7 @@ export function createLearningSyncV2(
     const {status, code} = error as RequestError;
     if (code === 'ACCOUNT_CHANGED' || status === 401) {
       locked = true;
+      hasServerSnapshot = false;
       clearTimeout(retryTimer);
       base = null;
       pending = [];
@@ -387,7 +392,7 @@ export function createLearningSyncV2(
 
   function sendPrepared(prepared: LearningEvent) {
     if (locked) throw new AccountScopeError();
-    const event = validateEvent(prepared, catalog, state.snapshot);
+    const event = validateIncomingEvent(prepared, catalog, state.snapshot);
     const queued = pending.find(item => item.id === event.id);
     if (queued) {
       void run(false, true);

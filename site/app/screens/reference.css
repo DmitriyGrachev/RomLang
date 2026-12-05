@@ -1,0 +1,135 @@
+.rl-reference {
+  display: grid;
+  gap: 16px;
+  max-width: 1040px;
+  margin-inline: auto;
+  background: var(--rl-ds-bg);
+  overflow-wrap: anywhere;
+}
+
+.rl-reference h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 700;
+}
+
+.rl-reference h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.rl-reference p {
+  margin: 0;
+}
+
+.rl-reference-search,
+.rl-reference-fields label {
+  display: grid;
+  gap: 6px;
+}
+
+.rl-reference-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+.rl-reference-fields label {
+  font-weight: 600;
+}
+
+.rl-reference-fields .rl-ds-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.rl-reference-note,
+.rl-reference-meta,
+.rl-reference-heading p {
+  color: var(--rl-ds-ink-2);
+}
+
+.rl-reference-meta {
+  font-size: .875rem;
+}
+
+.rl-reference-results,
+.rl-reference-materials {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rl-reference-results {
+  display: grid;
+  gap: 6px;
+}
+
+.rl-reference-results .rl-ds-button {
+  display: grid;
+  justify-items: start;
+  justify-content: start;
+  align-content: start;
+  width: 100%;
+  text-align: start;
+  white-space: normal;
+}
+
+.rl-reference-heading,
+.rl-reference-levels,
+.rl-reference-error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.rl-reference-heading {
+  justify-content: space-between;
+}
+
+.rl-reference-heading,
+.rl-reference-materials li,
+.rl-reference-error,
+.rl-reference-status {
+  padding: 12px 16px;
+}
+
+.rl-reference-levels {
+  gap: 6px;
+}
+
+.rl-reference-levels [aria-pressed="true"] {
+  color: var(--rl-ds-blue);
+  background: var(--rl-ds-blue-soft);
+  border-color: var(--rl-ds-blue);
+}
+
+.rl-reference-materials li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  border-top: 1px solid var(--rl-ds-line);
+}
+
+@media (max-width: 600px) {
+  .rl-reference-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rl-reference-materials li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .rl-reference-materials li > span,
+  .rl-reference-materials li > strong {
+    grid-column: 1;
+  }
+
+  .rl-reference-materials li > button {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+}

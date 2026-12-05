@@ -12,8 +12,8 @@ import type {LearningEvent,Snapshot} from '../../lib/course/types';
 
 async function request(method:'GET'|'POST',expectedAccountScope:string|null,events?:LearningEvent[]){
  const r=await fetch('/api/learning',{method,cache:'no-store',...(method==='POST'?{headers:{'Content-Type':'application/json'},body:JSON.stringify({events,expectedAccountScope})}:{})});
- const d=await r.json() as {snapshot?:Snapshot;accountScope?:string;error?:string;code?:string};
- if(!r.ok||!d.snapshot){const e=new Error(d.error||'Нет связи. Повтори сохранение; не закрывай вкладку до подтверждения.') as Error&{status:number;code?:string};e.status=r.status;e.code=d.code;throw e}
+ const d=await r.json() as {snapshot?:Snapshot;accountScope?:string;error?:string;code?:string;eventId?:string};
+ if(!r.ok||!d.snapshot){const e=new Error(d.error||'Нет связи. Повтори сохранение; не закрывай вкладку до подтверждения.') as Error&{status:number;code?:string;eventId?:string};e.status=r.status;e.code=d.code;e.eventId=d.eventId;throw e}
  if(d.accountScope!==expectedAccountScope)throw new AccountScopeError();
  return d.snapshot.events;
 }

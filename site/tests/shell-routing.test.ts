@@ -19,6 +19,13 @@ test('old aliases resolve to the same screens without changing their content', (
   }
 });
 
+test('the legacy review address stays distinct and highlights Review', () => {
+  assert.equal(readLocation(pageHref('legacy-review')).page, 'legacy-review');
+  assert.equal(navPage('legacy-review'), 'review');
+  const route = 'G.A0.01~retention~OBJ.1';
+  assert.deepEqual(readLocation(pageHref('deep-practice', route)), { page: 'deep-practice', id: route });
+});
+
 test('legacy screens and the lesson route retain their parameters', () => {
   for (const page of [
     'session', 'contexts', 'deep', 'grammar-guide', 'deep-practice', 'listening', 'speaking',
