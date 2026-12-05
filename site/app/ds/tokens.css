@@ -730,7 +730,16 @@
   padding: 24px var(--rl-ds-pad-right) 40px var(--rl-ds-pad-left);
 }
 
-.rl-ds-stage:focus-visible { outline-offset: -2px; }
+/* The stage takes focus programmatically on every step so screen readers start there;
+   a frame around the whole lesson on each step is noise, not a focus cue. */
+.rl-ds-stage:focus, .rl-ds-stage:focus-visible { outline: none; }
+
+/* Long lessons on phones: tighter gaps keep 20–30 segments visible. */
+@media (width < 720px) {
+  .rl-ds-lesson-top .rl-ds-segments { gap: 2px; }
+  .rl-ds-lesson-top .rl-ds-segments li { min-width: 3px; }
+  .rl-ds-lesson-title { display: none; }
+}
 
 .rl-ds-step {
   display: grid;
