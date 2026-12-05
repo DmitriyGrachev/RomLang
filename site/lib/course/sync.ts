@@ -3,6 +3,7 @@ import type {Catalog} from './records.ts';
 import type {LearningEvent,Snapshot} from './types.ts';
 import type {RecoveryStore,LearningConflict} from './recovery.ts';
 import type {LearningEnvelope,OrderKey} from './learning-state.ts';
+import {newLearningEvent} from './learning-event.ts';
 
 export type SyncState={snapshot:Snapshot;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;pendingEventIds?:ReadonlySet<string>;recoveryWarning:string;conflicts:LearningConflict[]};
 export type Transport={load:()=>Promise<LearningEvent[]>;save:(events:LearningEvent[])=>Promise<LearningEvent[]>};
@@ -78,15 +79,20 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   })().finally(()=>{task=null});
   return task;
  };
- const send=(type:LearningEvent['type'],payload:Record<string,unknown>)=>{
+ const send=(type:LearningEvent['type'],payload:LearningEvent['payload'])=>sendPrepared(newLearningEvent(type,payload));
+ const sendPrepared=(prepared:LearningEvent)=>{
   if(locked)throw new Error('Перезагрузи страницу: эта вкладка привязана к прежнему аккаунту.');
-  const e=validateEvent(newLearningEvent(type,payload),catalog,state.snapshot);
+  const e=validateEvent(prepared,catalog,state.snapshot);
+  const queued=pending.find(event=>event.id===e.id);
+  if(queued){void run();return queued}
+  const saved=confirmed.find(event=>event.id===e.id);
+  if(saved)return saved;
   const key=coalesceLearningEvent(e);if(key)pending=pending.filter(old=>recoveredIds.has(old.id)||sending.has(old.id)||coalesceLearningEvent(old)!==key);pending.push(e);
   publish(state.status==='signin'?'signin':'saving',state.status==='signin'?state.error:'');
   if(key){if(timer)clearTimeout(timer);timer=setTimeout(()=>void run(),450)}else void run();return e;
  };
  return {
-  getState:()=>state,subscribe:(f:()=>void)=>{listeners.add(f);return()=>{listeners.delete(f)}},initialize:()=>run(),retry:()=>run(),send,
+  getState:()=>state,subscribe:(f:()=>void)=>{listeners.add(f);return()=>{listeners.delete(f)}},initialize:()=>run(),retry:()=>run(),send,sendPrepared,
   refresh:()=>{if(locked||!ready||pending.length)return Promise.resolve();refreshWanted=true;return run()},
   restore:async(events:unknown[])=>{
    if(events.length>100000)throw new Error('В файле больше 100 000 записей');await run();if(state.status!=='saved')throw new Error(state.error);
@@ -95,11 +101,6 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
    pending.push(...fresh);publish('saving','');await run();if(state.status!=='saved')throw new Error(state.error);
   },
  };
-}
-
-export function newLearningEvent(type:LearningEvent['type'],payload:LearningEvent['payload']):LearningEvent {
- const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
- return {id,type,payload,at:new Date().toISOString()};
 }
 
 export function coalesceLearningEvent(e:LearningEvent) {

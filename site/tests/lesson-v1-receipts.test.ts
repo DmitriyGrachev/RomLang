@@ -69,7 +69,7 @@ test('a draftless conflict with unspellable spacing keeps the whole checkpoint, 
     [typed.id]: {...emptyLessonDraft, answer: 'aici', hint: true},
   }};
   saveLessonSession(scope, key, session);
-  const restored = readLessonSession(scope, key, steps);
+  const restored = readLessonSession(scope, key, steps, chapter.id);
   assert.ok(restored, 'the checkpoint must survive');
   assert.equal(restored.drafts[typed.id]?.answer, 'aici');
   assert.equal(restored.drafts[typed.id]?.hint, true);
@@ -108,7 +108,7 @@ test('checkpoints from older builds recover a bad draft on its own and never kee
     [bank.id]: {answer: 'Ana  vine', selected: [tokens.indexOf('Ana'), tokens.indexOf('vine')], hint: false, languageHelp: false, retryAssisted: false},
     [typed.id]: {answer: 'aici', selected: [], hint: true, languageHelp: false, retryAssisted: false},
   }}));
-  const restored = readLessonSession(scope, key, steps);
+  const restored = readLessonSession(scope, key, steps, chapter.id);
   assert.ok(restored, 'the checkpoint must survive');
   assert.equal(restored.receipts[bank.id], 'event-1');
   assert.deepEqual(restored.drafts[bank.id], {...emptyLessonDraft, retryAssisted: true});
@@ -117,7 +117,7 @@ test('checkpoints from older builds recover a bad draft on its own and never kee
   // The old single-draft format recovers the same way.
   values.set(key, JSON.stringify({index: steps.indexOf(bank), receipts: {}, repairIds: [],
     draft: {answer: 'Ana vine', selected: [tokens.indexOf('vine')], hint: false, languageHelp: false}}));
-  const migrated = readLessonSession(scope, key, steps);
+  const migrated = readLessonSession(scope, key, steps, chapter.id);
   assert.ok(migrated);
   assert.deepEqual(migrated.drafts[bank.id]?.selected.map(index => tokens[index]), ['Ana', 'vine']);
   assert.equal(migrated.drafts[bank.id]?.retryAssisted, true);

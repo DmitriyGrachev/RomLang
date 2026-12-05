@@ -16,10 +16,13 @@
 import {DEEP_VERSION} from './deep-grading.ts';
 import type {StudyEvidence} from './deep-types.ts';
 import {orderedOptions} from './exercise-order.ts';
+import {newLearningEvent} from './learning-event.ts';
 import {lessonRepair, type LessonStep} from './lesson-steps.ts';
 import {needsStudyRepair} from './study-session-core.ts';
+import type {LearningEvent} from './types.ts';
 
 type PracticeStep = Extract<LessonStep, {kind: 'practice'}>;
+type ReportContext = {answer: string; attemptId?: string};
 export type LessonDraft = {
   answer: string;
   selected: number[];
@@ -27,7 +30,8 @@ export type LessonDraft = {
   languageHelp: boolean;
   retryAssisted?: boolean;
   report?: string;
-  reportReceipt?: string;
+  reportContext?: ReportContext;
+  reportEvent?: LearningEvent;
 };
 export type LessonSession = {
   // The regular queue position also keeps reached repairs in place during a revisit.
@@ -51,6 +55,26 @@ export function lessonReportText(answer: string, report: string) {
 
 export function lessonReportBudget(answer: string) {
   return Math.max(0, lessonReportLimit - lessonReportText(answer, '').length);
+}
+
+export function editLessonReport(draft: LessonDraft, text: string, context: ReportContext): LessonDraft {
+  if (text === draft.report) return draft;
+  // An edit replaces the local prepared question. Any copy already queued can still reach the journal.
+  return {
+    ...draft, report: text, reportEvent: undefined,
+    reportContext: text.trim() ? (!draft.reportEvent && draft.reportContext) || context : undefined,
+  };
+}
+
+export function prepareLessonReport(draft: LessonDraft, chapterId: string, step: PracticeStep, context: ReportContext) {
+  if (draft.reportEvent) return draft;
+  const reportContext = draft.reportContext ?? context;
+  if (!draft.report?.trim() || draft.report.length > lessonReportBudget(reportContext.answer)) return;
+  const reportEvent = newLearningEvent('study', {
+    chapterId, chapterVersion: DEEP_VERSION, action: 'review', targetId: step.exercise.id,
+    answer: lessonReportText(reportContext.answer, draft.report),
+  });
+  return {...draft, reportContext, reportEvent};
 }
 
 // Distinct token positions that spell all of `rest`, trying each candidate so a token that is a prefix
@@ -112,6 +136,23 @@ function record(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
+function validReportContext(context: unknown): context is ReportContext {
+  return record(context) && typeof context.answer === 'string' && context.answer.length <= lessonReportLimit
+    && (context.attemptId === undefined || (typeof context.attemptId === 'string' && eventId.test(context.attemptId)));
+}
+
+function validReportEvent(event: unknown, chapterId: string, step: PracticeStep, answer: string): event is LearningEvent {
+  if (!record(event) || typeof event.at !== 'string' || event.at.length !== 24) return false;
+  const timestamp = Date.parse(event.at);
+  return Object.keys(event).length === 4 && event.type === 'study'
+    && typeof event.id === 'string' && eventId.test(event.id)
+    && timestamp <= Date.now() + 60_000 && new Date(timestamp).toISOString() === event.at
+    && record(event.payload) && Object.keys(event.payload).length === 5
+    && event.payload.action === 'review' && event.payload.chapterId === chapterId
+    && event.payload.chapterVersion === DEEP_VERSION && event.payload.targetId === step.exercise.id
+    && answer.length <= lessonReportLimit && event.payload.answer === answer;
+}
+
 function validDraft(draft: unknown, step: LessonStep | undefined): draft is LessonDraft {
   if (!record(draft) || Object.keys(draft).some(key =>
     !['answer', 'selected', 'hint', 'languageHelp', 'retryAssisted'].includes(key))
@@ -132,16 +173,21 @@ function validDraft(draft: unknown, step: LessonStep | undefined): draft is Less
 // `retryAssisted: false` is only ever written for a retry after shown feedback, so it is read as assisted.
 // A draft whose selection does not spell its answer is rebuilt from the answer, or reset; either way the
 // next attempt is assisted, because what the learner saw before is unknown.
-function recoveredDraft(draft: unknown, step: PracticeStep): LessonDraft {
+function recoveredDraft(draft: unknown, step: PracticeStep, chapterId: string): LessonDraft {
   if (!record(draft)) return {...emptyLessonDraft, retryAssisted: true};
-  // The legacy flag has no journal ID to verify. Keep its question as an editable draft.
-  const {report, reportReceipt, ...attempt} = draft;
+  const {report, reportContext, reportEvent, ...attempt} = draft;
+  // Legacy receipt IDs lack the original timestamp and quote. Recover the text as unsent.
+  // Sending it again may duplicate a legacy question that already reached the journal.
+  delete attempt.reportReceipt;
   delete attempt.reportSaved;
-  const question: Pick<LessonDraft, 'report' | 'reportReceipt'> = {};
+  const question: Pick<LessonDraft, 'report' | 'reportContext' | 'reportEvent'> = {};
   if (typeof report === 'string' && report.length <= lessonReportLimit) {
     question.report = report;
-    if (report.trim() && typeof reportReceipt === 'string' && eventId.test(reportReceipt)) {
-      question.reportReceipt = reportReceipt;
+    if (report.trim() && validReportContext(reportContext)) {
+      question.reportContext = {answer: reportContext.answer, attemptId: reportContext.attemptId};
+      if (validReportEvent(reportEvent, chapterId, step, lessonReportText(reportContext.answer, report))) {
+        question.reportEvent = reportEvent;
+      }
     }
   }
   if (validDraft(attempt, step)) {
@@ -159,11 +205,11 @@ export function lessonRepairs(steps: readonly LessonStep[], ids: readonly string
   return ids.map(id => ({...practice.get(id)!, id: `${id}:repair`, repair: true}));
 }
 
-export function readLessonSession(scope: string | null, key: string, steps: readonly LessonStep[]): LessonSession | undefined {
+export function readLessonSession(scope: string | null, key: string, steps: readonly LessonStep[], chapterId: string): LessonSession | undefined {
   try {
     const raw = scope ? window.sessionStorage.getItem(key) : guestDrafts.get(key);
-    // Both the base and repair may contain an answer and a question of 4,000 characters each.
-    if (!raw || raw.length > 100_000 + steps.length * 2 * 48_000) return;
+    // Per step: the attempt, quote and question plus the prepared payload, with JSON escaping.
+    if (!raw || raw.length > 100_000 + steps.length * 2 * 74_000) return;
     const saved = JSON.parse(raw) as LessonSession & {draft?: unknown};
     if (!record(saved) || !Array.isArray(saved.repairIds)
       || new Set(saved.repairIds).size !== saved.repairIds.length || !record(saved.receipts)) return;
@@ -180,14 +226,14 @@ export function readLessonSession(scope: string | null, key: string, steps: read
       const step = queue[index];
       if (Object.keys(saved).length !== 4
         || queue.slice(0, index).some(step => step.kind === 'practice' && !Object.hasOwn(receipts, step.id))) return;
-      return {index, drafts: step?.kind === 'practice' ? {[step.id]: recoveredDraft(draft, step)} : {}, receipts, repairIds};
+      return {index, drafts: step?.kind === 'practice' ? {[step.id]: recoveredDraft(draft, step, chapterId)} : {}, receipts, repairIds};
     }
     if (Object.keys(saved).some(key => !['index', 'revisitId', 'drafts', 'receipts', 'repairIds'].includes(key))
       || !record(saved.drafts) || Object.keys(saved.drafts).some(id => !practice.has(id))
       || (saved.revisitId !== undefined && !queue.slice(0, saved.index)
         .some(step => step.kind === 'practice' && step.id === saved.revisitId))) return;
     const drafts = Object.fromEntries(Object.entries(saved.drafts)
-      .map(([id, draft]) => [id, recoveredDraft(draft, practice.get(id)!)]));
+      .map(([id, draft]) => [id, recoveredDraft(draft, practice.get(id)!, chapterId)]));
     return {...saved, drafts};
   } catch {
     // Invalid checkpoint or unavailable browser storage.
@@ -214,17 +260,15 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
   let {drafts, receipts} = saved;
   for (const step of [...base, ...previousRepairs]) {
     if (step.kind !== 'practice') continue;
-    const reportId = drafts[step.id]?.reportReceipt;
-    if (reportId) {
-      const report = history.get(reportId) ?? remote?.get(reportId);
+    const prepared = drafts[step.id]?.reportEvent;
+    if (prepared) {
+      const report = history.get(prepared.id) ?? remote?.get(prepared.id);
       // The snapshot and the receipt adapter may still include the optimistic queue.
-      const reportPending = pendingEventIds?.has(reportId) ?? hasPending;
-      if (!reportPending && !conflicts.has(reportId) && report?.action === 'review' && report.chapterVersion === DEEP_VERSION
-        && report.chapterId === chapterId && report.targetId === step.exercise.id) {
+      const reportPending = pendingEventIds?.has(prepared.id) ?? hasPending;
+      if (!reportPending && report?.action === 'review' && report.chapterVersion === DEEP_VERSION
+        && report.chapterId === chapterId && report.targetId === step.exercise.id
+        && report.at === prepared.at && report.answer === prepared.payload.answer) {
         savedReports.add(step.id);
-      } else if (conflicts.has(reportId) || (!reportPending && (history.has(reportId) || remote))) {
-        if (drafts === saved.drafts) drafts = {...drafts};
-        drafts[step.id] = {...drafts[step.id], reportReceipt: undefined};
       }
     }
     const id = receipts[step.id];

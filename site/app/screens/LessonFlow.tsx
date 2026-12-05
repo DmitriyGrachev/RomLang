@@ -8,8 +8,8 @@ import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
 import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair} from '../../lib/course/lesson-steps.ts';
-import {emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonStorageKey,
-  lessonReportBudget, lessonReportText, missingLessonAnswer, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
+import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonStorageKey,
+  lessonReportBudget, missingLessonAnswer, prepareLessonReport, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
   type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
@@ -104,7 +104,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   returnLabel?: string; account?: ReactNode;
 }) {
   const {chapter, coverage, visuals, sources} = bundle;
-  const {accountScope, receipts, send, status, hasPending, pendingEventIds, snapshot} = learning;
+  const {accountScope, receipts, send, sendPrepared, status, hasPending, pendingEventIds, snapshot} = learning;
   const [storageKey] = useState(() => lessonStorageKey(accountScope, chapter.id, bundle));
   // Stable choice positions let an editable choice survive journal updates and reopen.
   const base = useMemo(() => buildLessonSteps(chapter, [], coverage), [chapter, coverage]);
@@ -112,7 +112,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const chapterHistory = useMemo(() => learning.snapshot.study.filter(event =>
     event.chapterId === chapter.id && event.chapterVersion === DEEP_VERSION), [learning.snapshot.study, chapter.id]);
   const theoryRead = chapterHistory.some(event => event.action === 'read');
-  const [saved] = useState(() => readLessonSession(accountScope, storageKey, base));
+  const [saved] = useState(() => readLessonSession(accountScope, storageKey, base, chapter.id));
   const [checkpointState, setSession] = useState(() => saved ?? emptyLessonSession);
   const [restoreTheory, setRestoreTheory] = useState(() =>
     !theoryRead && lastTheoryIndex >= 0 && (saved?.index ?? 0) > lastTheoryIndex);
@@ -142,10 +142,10 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const history = useMemo(() => new Map(chapterHistory.map(event => [event.id, event])), [chapterHistory]);
   const conflicts = useMemo(() => new Map(learning.conflicts.map(({event, reason}) =>
     [event.id, {evidence: lessonEvidence(event), reason}])), [learning.conflicts]);
-  const reportIds = Object.values(checkpointState.drafts).flatMap(({reportReceipt}) =>
-    reportReceipt && !(pendingEventIds?.has(reportReceipt) ?? hasPending) ? [reportReceipt] : []);
-  const missingIds = [...new Set([...Object.values(checkpointState.receipts), ...reportIds])]
-    .filter(id => !history.has(id) && !conflicts.has(id)).join(' ');
+  const reportIds = Object.values(checkpointState.drafts).flatMap(({reportEvent}) =>
+    reportEvent && !(pendingEventIds?.has(reportEvent.id) ?? hasPending) ? [reportEvent.id] : []);
+  const attemptIds = Object.values(checkpointState.receipts).filter(id => !conflicts.has(id));
+  const missingIds = [...new Set([...attemptIds, ...reportIds])].filter(id => !history.has(id)).join(' ');
   useEffect(() => {
     if (!missingIds || status === 'loading') return;
     let current = true;
@@ -192,8 +192,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const {selected, hint, languageHelp} = draft;
   const summaryQuestions = step ? [] : steps.flatMap(entry => {
     const report = session.drafts[entry.id]?.report;
-    return entry.kind === 'practice' && !savedReports.has(entry.id)
-      && (report?.trim() || editingReport === entry.id) ? [entry] : [];
+    return entry.kind === 'practice' && (report?.trim() || editingReport === entry.id) ? [entry] : [];
   });
   const tokens = practice && exercise?.tokens ? orderedOptions(exercise.tokens, practice.id) : undefined;
   const confirmedSelection = receipt && practice ? lessonAnswerSelection(practice, answer) : undefined;
@@ -236,13 +235,21 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     checkpoint({drafts: {...session.drafts, [practice.id]: {...draft, ...change}}});
   }
 
-  function editReport(entry: NonNullable<typeof practice>, text: string, reportId?: string) {
+  function reportDraft(entry: NonNullable<typeof practice>) {
     const attempt = attempts.get(entry.id);
-    const previous = session.drafts[entry.id] ?? (attempt ? rejectedLessonDraft(entry, attempt) : emptyLessonDraft);
-    if (previous.reportReceipt) return;
-    checkpoint({drafts: {...session.drafts, [entry.id]: {
-      ...previous, report: text, reportReceipt: reportId,
-    }}});
+    return session.drafts[entry.id] ?? (attempt ? rejectedLessonDraft(entry, attempt) : emptyLessonDraft);
+  }
+
+  function reportContext(entry: NonNullable<typeof practice>, previous: LessonDraft) {
+    const attempt = attempts.get(entry.id);
+    if (attempt) return {answer: attempt.answer ?? previous.answer, attemptId: attempt.id};
+    return previous.reportContext ?? {answer: previous.answer};
+  }
+
+  function editReport(entry: NonNullable<typeof practice>, text: string) {
+    const previous = reportDraft(entry);
+    const next = editLessonReport(previous, text, reportContext(entry, previous));
+    if (next !== previous) checkpoint({drafts: {...session.drafts, [entry.id]: next}});
   }
 
   function retryLookup() {
@@ -295,15 +302,15 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     }
   }
 
-  function saveReport(entry: NonNullable<typeof practice>, originalAnswer: string) {
-    const {report, reportReceipt} = session.drafts[entry.id] ?? emptyLessonDraft;
-    if (!report?.trim() || report.length > lessonReportBudget(originalAnswer)
-      || reportReceipt || submittedReport.current === session) return;
+  function saveReport(entry: NonNullable<typeof practice>) {
+    if (savedReports.has(entry.id) || submittedReport.current === session) return;
+    const previous = reportDraft(entry);
     try {
+      const next = prepareLessonReport(previous, chapter.id, entry, reportContext(entry, previous));
+      if (!next?.reportEvent) return;
       submittedReport.current = session;
-      const event = send('study', {chapterId: chapter.id, action: 'review', targetId: entry.exercise.id,
-        answer: lessonReportText(originalAnswer, report)});
-      editReport(entry, report, event.id);
+      if (next !== previous) checkpoint({drafts: {...session.drafts, [entry.id]: next}});
+      sendPrepared(next.reportEvent);
       setError('');
     } catch (issue) {
       submittedReport.current = null;
@@ -314,38 +321,63 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   function closeLesson() {
     const hasUnconfirmedQuestion = Object.entries(session.drafts).some(([id, entry]) =>
       entry.report?.trim() && !savedReports.has(id));
-    if (!step && !hasPending && !waitingCount && !hasUnconfirmedQuestion) {
+    if (!step && !hasUnconfirmedQuestion) {
       saveLessonSession(accountScope, storageKey);
     }
     onClose();
   }
 
-  function renderQuestion(entry: NonNullable<typeof practice>, originalAnswer: string, inSummary = false) {
-    const {report = '', reportReceipt} = session.drafts[entry.id] ?? emptyLessonDraft;
+  function renderQuestion(entry: NonNullable<typeof practice>, inSummary = false) {
+    const previous = reportDraft(entry);
+    const {report = '', reportEvent} = previous;
     const reportSaved = savedReports.has(entry.id);
-    const budget = lessonReportBudget(originalAnswer);
+    const budget = lessonReportBudget((previous.reportContext ?? reportContext(entry, previous)).answer);
     const remaining = budget - report.length;
     const prompt = entry.exercise.prompt;
+    const label = inSummary ? <LessonPrompt text={prompt.length > 120 ? prompt.slice(0, 119).trimEnd() + '…' : prompt} />
+      : 'Почему ответ может быть верным';
+    const reportPending = reportEvent && (pendingEventIds?.has(reportEvent.id) ?? hasPending);
+    const failed = reportEvent && failedReceiptIds?.has(reportEvent.id);
+    const conflict = reportEvent && conflicts.get(reportEvent.id);
+    if (reportSaved) return <>
+      {inSummary && <p>{label}</p>}
+      <p role="status">Вопрос записан в журнал</p>
+      <Button onClick={() => {
+        editReport(entry, '');
+        setEditingReport(entry.id);
+      }}>Задать ещё вопрос</Button>
+    </>;
     return <>
       <label className="rl-lesson-report">
-        {inSummary ? <LessonPrompt text={prompt.length > 120 ? prompt.slice(0, 119).trimEnd() + '…' : prompt} />
-          : 'Почему ответ может быть верным'}
-        <textarea className="rl-ds-input" rows={3} maxLength={budget} value={report} readOnly={Boolean(reportReceipt)}
+        {label}
+        <textarea className="rl-ds-input" rows={3} maxLength={budget} value={report}
           onFocus={inSummary ? () => setEditingReport(entry.id) : undefined}
           onBlur={inSummary ? () => setEditingReport(undefined) : undefined}
           onChange={event => editReport(entry, event.currentTarget.value)} />
       </label>
-      {!reportReceipt && remaining <= 100 && <p>
+      {remaining <= 100 && <p>
         {remaining < 0 ? `Сократите вопрос на ${-remaining} симв.`
           : budget === 0 ? 'Длина ответа исчерпала лимит текста.'
           : `Осталось символов: ${remaining}`}
       </p>}
-      <Button disabled={!report.trim() || remaining < 0 || Boolean(reportReceipt)}
-        onClick={() => saveReport(entry, originalAnswer)}>
-        {reportSaved ? 'Вопрос записан в журнал' : inSummary ? 'Отправить' : 'Сохранить вопрос к проверке'}
+      <Button disabled={!report.trim() || remaining < 0 || Boolean(conflict || (reportPending && status !== 'error'))}
+        onClick={() => saveReport(entry)}>
+        {reportEvent ? 'Отправить снова' : 'Отправить'}
       </Button>
-      <div role="status">{reportReceipt && !reportSaved && !failedReceiptIds?.has(reportReceipt)
-        ? 'Вопрос отправлен, ждёт подтверждения' : ''}</div>
+      {report.trim() && <>
+        <Button onClick={() => {
+          editReport(entry, '');
+          setEditingReport(undefined);
+          setError('');
+        }}>Убрать из урока</Button>
+        {reportEvent && <p>Если вопрос уже дошёл до журнала, он там останется</p>}
+      </>}
+      {conflict ? <p role="alert">{conflict.reason || 'Вопрос отклонён. Измените текст или уберите вопрос из урока.'}</p>
+        : failed && !inSummary ? <>
+          <p role="alert">{reportLookupError}</p>
+          <Button onClick={retryLookup}>Проверить снова</Button>
+        </> : reportEvent && !failed && (reportPending || !currentLookup) &&
+          <div role="status">Вопрос отправлен, ждёт подтверждения</div>}
     </>;
   }
 
@@ -444,29 +476,21 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
               setLanguageRetry(retry => retry + 1);
             }}>Повторить загрузку словаря</Button>}
           </>}
-          {result && result.status !== 'correct' && <details key={practice.id}>
+          {((result && result.status !== 'correct') || draft.report?.trim() || editingReport === practice.id) && <details key={practice.id}>
             <summary>Вопрос преподавателю</summary>
-            {renderQuestion(practice, answer)}
+            {renderQuestion(practice)}
           </details>}
-          {draft.reportReceipt && failedReceiptIds?.has(draft.reportReceipt) && <>
-            <p role="alert">{reportLookupError}</p>
-            <Button onClick={retryLookup}>Проверить снова</Button>
-          </>}
         </section>
       )}
       {(rejection ?? error) && <p role="alert">{rejection ?? error}</p>}
       {!step && <LessonSummary chapterTitle={chapter.title} results={lessonResults(base, attempts, hasPending)}
         repairs={steps.length - base.length} waiting={waitingCount} learning={learning}
         retryLookup={currentLookup?.error ? retryLookup : undefined}>
-        {(summaryQuestions.length > 0 || savedReports.size > 0) && <section className="rl-lesson-scene">
-          {summaryQuestions.length > 0 && <>
-            <h3>Неотправленные вопросы преподавателю</h3>
-            {summaryQuestions.map(entry => <div key={entry.id}>
-              {renderQuestion(entry, attempts.get(entry.id)?.answer ?? session.drafts[entry.id]?.answer ?? '', true)}
-            </div>)}
-          </>}
-          <div role="status">{savedReports.size === 1 ? 'Вопрос записан в журнал'
-            : savedReports.size > 1 ? `Вопросы записаны в журнал: ${savedReports.size}` : ''}</div>
+        {summaryQuestions.length > 0 && <section className="rl-lesson-scene">
+          <h3>Вопросы преподавателю</h3>
+          {summaryQuestions.map(entry => <div key={entry.id}>
+            {renderQuestion(entry, true)}
+          </div>)}
         </section>}
       </LessonSummary>}
       {account}

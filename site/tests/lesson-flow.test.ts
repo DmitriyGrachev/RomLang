@@ -20,6 +20,7 @@ test('LessonFlow renders its loading shell and the loaded run renders the first 
   const learning: Learning = {
     accountScope: null, snapshot: emptySnapshot(), status: 'saved', error: '', hasPending: false,
     recoveryWarning: '', conflicts: [], send: () => { throw new Error('Rendering must never send events'); },
+    sendPrepared: () => { throw new Error('Rendering must never send events'); },
     whenQueued: async () => true, retry: async () => {}, restore: async () => {},
     receipts: async () => [], exportProgress: async () => ({events: [], conflicts: [], partial: false, partialReason: ''}),
     exportConflicts: () => {},
