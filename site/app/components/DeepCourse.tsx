@@ -11,7 +11,6 @@ import type {DeepChapter,DeepExercise,StudyLevel} from '../../lib/course/deep-ty
 import type {Navigate} from './CourseApp';
 import type {Learning} from './useLearning';
 import {CourseStages,DeepRoadmap} from './DeepRoadmap';
-import TextbookIndex from './TextbookIndex';
 import TextbookChapter from './TextbookChapter';
 import ChoiceOptions from './ChoiceOptions';
 import {RomanianText} from './RomanianText';
@@ -80,10 +79,6 @@ export function DeepRoute({learning,navigate,levelId}:{learning:Learning;navigat
   <div className="deep-shortcuts"><button onClick={()=>navigate('today')}>План на сегодня<ArrowRight size={18}/></button><button onClick={()=>navigate('training')}>Все тренажёры<Target size={18}/></button><button onClick={()=>navigate('contexts')}>Жизненные ситуации<BookOpen size={18}/></button><button onClick={()=>navigate('portfolio')}>Мои письменные работы<PenLine size={18}/></button><button onClick={()=>navigate('speaking',next.id)}>Устная практика<Mic size={18}/></button><button onClick={()=>navigate('exam-lab')}>Подготовка к B2<Target size={18}/></button>{due.length>0&&<button onClick={()=>navigate('deep-practice',due[0].id+'~'+studyReviewMode(due[0].id,history,now,due[0]))}>Повторить {due.length} {due.length===1?'тему':'тем'}<RotateCcw size={18}/></button>}</div>
   <details className="deep-related"><summary>Прежняя карта: базовые уроки и жизненные темы</summary><p>Результаты прежнего курса сохранены. Его карта с модулями доступна отдельно от нового маршрута A0–B2.</p><div className="button-row"><button className="button outline" onClick={()=>navigate('legacy-route')}>Карта 192 базовых уроков</button><button className="button outline" onClick={()=>navigate('academy')}>76 жизненных тем</button><button className="button outline" onClick={()=>navigate('life')}>Ситуации в Бухаресте</button></div></details>
  </section>
-}
-
-export function DeepReference({navigate}:{navigate:Navigate}){
- return <TextbookIndex navigate={navigate}/>;
 }
 
 export function DeepChapterView({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
