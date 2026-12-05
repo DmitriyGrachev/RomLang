@@ -100252,6 +100252,69 @@
       "source": "content/deep/B2.json"
     },
     {
+      "word": "Contractul? Ana mi-l arată astăzi.",
+      "ru": "Ана показывает его мне",
+      "note": "",
+      "scope": "G.B2.05",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Factura? Ana mi-o arată mâine.",
+      "ru": "Ана показывает её мне",
+      "note": "",
+      "scope": "G.B2.05",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Regulile? Ei ni le explică luni.",
+      "ru": "Они объясняют их нам",
+      "note": "",
+      "scope": "G.B2.05",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Regula? Ei ne-o explică acum.",
+      "ru": "Они объясняют её нам",
+      "note": "",
+      "scope": "G.B2.05",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Colegii? Radu ți-i prezintă mâine.",
+      "ru": "Раду представляет их тебе",
+      "note": "",
+      "scope": "G.B2.05",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Planul? Mara vi-l trimite azi.",
+      "ru": "Мара посылает его вам",
+      "note": "",
+      "scope": "G.B2.05",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Cheia? Eu i-o dau acum.",
+      "ru": "Я даю её ей",
+      "note": "",
+      "scope": "G.B2.05",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Cărțile? Noi li le aducem mâine.",
+      "ru": "Мы приносим их им",
+      "note": "",
+      "scope": "G.B2.05",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Nu vreau să i-l trimit încă.",
+      "ru": "Я пока не хочу отправлять ему или ей этот предмет.",
+      "note": "",
+      "scope": "G.B2.05",
+      "source": "content/deep/B2.json"
+    },
+    {
       "word": "Ana mi-l arată: mie, contractul.",
       "ru": "Ана показывает его мне",
       "note": "Целая фраза из разобранного примера.",
@@ -100304,13 +100367,6 @@
       "word": "Noi li le aducem: lor, cărțile.",
       "ru": "Мы приносим их им",
       "note": "Целая фраза из разобранного примера.",
-      "scope": "G.B2.05",
-      "source": "content/deep/B2.json"
-    },
-    {
-      "word": "Nu vreau să i-l trimit încă.",
-      "ru": "Я пока не хочу отправлять ему или ей этот предмет.",
-      "note": "",
       "scope": "G.B2.05",
       "source": "content/deep/B2.json"
     },

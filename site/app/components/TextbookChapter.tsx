@@ -110,7 +110,7 @@ export default function TextbookChapter({chapter,navigate,accountScope,studying,
  blocks.forms=<section>{sectionHeading('forms','Формы и сборка')}{chapter.forms.map((table,index)=><div key={index} className="deep-form-block">
   <h3 id={textbookAnchor('form-'+(index+1))} data-reading-label={table.title} tabIndex={-1}>{table.title}</h3>
   <div className="deep-table-wrap" tabIndex={0} role="region" aria-label={table.title}><table><thead><tr>{table.headers.map((heading,i)=><th key={i} scope="col">{heading}</th>)}</tr></thead><tbody>{table.rows.map((row,i)=><tr key={i}>{row.map((cell,j)=><td key={j}><RomanianText text={cell} sentence={/[.!?]\s*$/u.test(cell)&&!/\p{Script=Cyrillic}/u.test(cell)?cell:null} chapterId={chapter.id} navigate={navigate}/></td>)}</tr>)}</tbody></table></div>
-  <p className="fine-print"><RomanianText text={table.note} chapterId={chapter.id} navigate={navigate}/></p>
+  {table.note&&<p className="fine-print"><RomanianText text={table.note} chapterId={chapter.id} navigate={navigate}/></p>}
  </div>)}</section>;
  blocks.examples=<section>{sectionHeading('examples','Примеры с объяснением')}<div className="deep-examples">{chapter.examples.slice(0,layer==='core'?4:undefined).map((example,index)=><div key={index} id={textbookAnchor('example-'+(index+1))} data-reading-label={'Пример '+(index+1)} tabIndex={-1}>
   <p lang="ro" className="romanian"><RomanianText text={example.ro} sentence={example.ro} translation={example.ru} chapterId={chapter.id} navigate={navigate}/></p><p>{example.ru}</p><small><RomanianText text={example.why} chapterId={chapter.id} navigate={navigate}/></small>

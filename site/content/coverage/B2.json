@@ -133,7 +133,7 @@
   },
   "G.B2.05.o1": {
     "section": "formation",
-    "example": "Mara vi-l trimite: vouă, planul.",
+    "example": "Planul? Mara vi-l trimite azi.",
     "genre": "Сообщение о передаче",
     "source": {
       "title": "D. Cojocaru · Romanian Grammar, § 3.4.1.7.1",
@@ -144,7 +144,7 @@
   },
   "G.B2.05.o2": {
     "section": "formation",
-    "example": "Ei ni le explică: nouă, regulile.",
+    "example": "Regulile? Ei ni le explică luni.",
     "genre": "Инструкция на кафедре",
     "source": {
       "title": "D. Cojocaru · Romanian Grammar, § 3.4.1.7.1",
