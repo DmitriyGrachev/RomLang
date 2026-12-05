@@ -191,7 +191,8 @@ export function parseReviewCheckpoint(raw: string | null, now: number): ReviewCh
         }
       }
     }
-    const portion = saved.v === 3 && validReviewPortion(saved.portion, prepared, now) ? saved.portion : null;
+    const portion = saved.v === 3 && validReviewPortion(saved.portion, prepared, now)
+      ? restoreReviewPortion(saved.portion, [...prepared.values()]) : null;
     const endingShownAt = recentReviewHelp(saved.v === 3 ? saved.outbox?.endingShownAt : undefined, now);
     return {v: 3, outbox: {prepared: [...prepared.values()], shownAt: recentReviewHelp(shownAt, now), endingShownAt}, portion};
   } catch {
@@ -199,7 +200,9 @@ export function parseReviewCheckpoint(raw: string | null, now: number): ReviewCh
   }
 }
 
-function validReviewPortion(portion: ReviewPortion | null, prepared: ReadonlyMap<string, ReviewWrite>, now: number) {
+function validReviewPortion(
+  portion: ReviewPortion | null, prepared: ReadonlyMap<string, ReviewWrite>, now: number,
+): portion is ReviewPortion {
   if (!portion || !Number.isFinite(portion.startedAt) || !isReviewPortionRecent(portion, now)
     || !Array.isArray(portion.keys) || !portion.keys.length || portion.keys.length > reviewPortionMaxItems
     || !Array.isArray(portion.previousKeys) || !Array.isArray(portion.shownWordIds)
@@ -215,12 +218,31 @@ function validReviewPortion(portion: ReviewPortion | null, prepared: ReadonlyMap
       const write = prepared.get(id);
       return write && keys.has(write.key);
     })
-    && portion.feedback.every(write => {
-      if (!validReviewWrite(write) || !keys.has(write.key)) return false;
-      if (write.event.type === 'wordExposure') return true;
-      const grade = reviewOutcome(write.event)?.grade;
-      return grade && typeof grade.spelling === 'boolean' && typeof grade.canonical === 'string';
-    });
+    && portion.feedback.every(write => validReviewWrite(write) && keys.has(write.key)
+      && (write.event.type === 'wordExposure' || reviewOutcome(write.event)));
+}
+
+/**
+ * A restored portion never displays a saved solution, saved feedback or a revealed translation: they are shown only
+ * in the mount that produced them, while their journal exposure is current. Answered items are skipped, a revealed
+ * item resumes unrevealed, and the Review-local help (shownWordIds, outbox.shownAt) keeps the next answer assisted.
+ * Exposures stay in the outbox and are replayed with their original IDs.
+ */
+export function restoreReviewPortion(portion: ReviewPortion, prepared: readonly ReviewWrite[]): ReviewPortion {
+  const outbox = new Map(prepared.map(write => [write.event.id, write]));
+  const answers = portion.feedback.filter(write => write.event.type !== 'wordExposure');
+  const pendingIds = portion.pendingIds.filter(id => outbox.get(id)?.event.type !== 'wordExposure');
+  const answered = new Set(answers.map(write => write.key));
+  for (const id of pendingIds) {
+    const write = outbox.get(id);
+    if (write) answered.add(write.key);
+  }
+  let index = portion.index;
+  while (index < portion.keys.length && answered.has(portion.keys[index])) index++;
+  const restored = {...portion, feedback: answers, pendingIds, index};
+  // A draft belongs to the item it was typed for.
+  if (index !== portion.index) delete restored.draft;
+  return restored;
 }
 
 function validReviewWrite(write: ReviewWrite) {
@@ -289,8 +311,9 @@ export function hasReviewHelp(outbox: ReviewOutbox, portion: ReviewPortion, targ
   return portion.shownWordIds.includes(refId) || now - (outbox.shownAt[refId] ?? -Infinity) < helpAge;
 }
 
+/** Receipts never touch `updatedAt`: the resume window follows learner activity only. */
 export function settleReviewCheckpoint(
-  checkpoint: ReviewCheckpoint, received: ReadonlyMap<string, LearningEvent>, rejected: ReadonlySet<string>, now: number,
+  checkpoint: ReviewCheckpoint, received: ReadonlyMap<string, LearningEvent>, rejected: ReadonlySet<string>,
 ): ReviewCheckpoint {
   const {outbox, portion} = checkpoint;
   const attached = new Set(portion?.pendingIds);
@@ -310,7 +333,7 @@ export function settleReviewCheckpoint(
   return {
     ...checkpoint, outbox: {...outbox, prepared},
     portion: portion && pendingIds && pendingIds.length !== portion.pendingIds.length
-      ? {...portion, updatedAt: now, pendingIds, feedback, index: portion.index + Number(skip),
+      ? {...portion, pendingIds, feedback, index: portion.index + Number(skip),
         draft: skip ? undefined : portion.draft}
       : portion,
   };

@@ -249,35 +249,46 @@ async function openReview(props: Parameters<typeof ReviewPage>[0], onFocus?: (no
   return {render, settle, close: () => { renderer.unmount(); screen.unmount(); }};
 }
 
-test('Review recognition resumes a revealed translation and records one self-assessment', async t => {
+test('Review recognition resumes a revealed translation unrevealed and records one self-assessment', async t => {
   const {learning, navigate, calls, record, lookups} = driver(t);
   record('wordReview', {wordId: first, mode: 'recognition', recalled: true}, -4);
   const props = {learning, navigate};
+  const translated = (tree: ReactNode) => nodes(tree).some(node => node.props.children === 'книга');
   let review = await openReview(props);
   press(review.render(), 'Показать перевод');
   await review.settle();
+  assert.equal(translated(review.render()), true);
   assert.deepEqual(calls, [{type: 'wordExposure', payload: {wordId: first, mode: 'recall'}}]);
   review.close();
 
   review = await openReview(props);
+  const restored = await review.settle();
+  assert.equal(translated(restored), false);
+  assert.equal(nodes(restored).some(node => node.props['aria-keyshortcuts'] === '2'), false);
+  press(restored, 'Показать перевод');
   await review.settle();
+  assert.equal(translated(review.render()), true);
+  assert.deepEqual(calls[1], {type: 'wordExposure', payload: {wordId: first, mode: 'recall'}});
+  const [, firstExposure, secondExposure] = learning.snapshot.events;
+  assert.notEqual(secondExposure.id, firstExposure.id);
   const remember = find(review.render(), node => node.props['aria-keyshortcuts'] === '2');
   (remember.props.onClick as () => void)();
   (remember.props.onClick as () => void)();
   await review.settle();
-  assert.deepEqual(calls[1], {type: 'wordReview', payload: {wordId: first, mode: 'recognition', recalled: true, assisted: true}});
-  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[2], {type: 'wordReview', payload: {wordId: first, mode: 'recognition', recalled: true, assisted: true}});
+  assert.equal(calls.length, 3);
   assert.equal(feedback(review.render()).title, 'Помню · самооценка');
   review.close();
 
   review = await openReview(props);
-  assert.equal(feedback(await review.settle()).title, 'Помню · самооценка');
-  const [, exposure, answer] = learning.snapshot.events;
-  assert.ok(lookups.flat().includes(exposure.id));
+  const summary = await review.settle();
+  find(summary, node => node.props.children === 'Подход завершён');
+  assert.equal(nodes(summary).some(node => node.type === FeedbackBar), false);
+  assert.equal(translated(summary), false);
+  const answer = learning.snapshot.events[3];
+  assert.ok(lookups.flat().includes(secondExposure.id));
   assert.ok(lookups.flat().includes(answer.id));
-  advance(review.render());
-  find(review.render(), node => node.props.children === 'Подход завершён');
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 3);
   assert.ok(requested.includes('dictionary'));
   assert.ok(!requested.includes('chapter'));
   review.close();
@@ -298,10 +309,11 @@ test('Review recall and ending submit checked answers, mark reveals assisted and
   review.close();
 
   review = await openReview(props);
-  assert.equal(feedback(await review.settle()).state, 'ok');
+  const resumed = await review.settle();
+  assert.equal(nodes(resumed).some(node => node.type === FeedbackBar), false);
+  find(resumed, node => Array.isArray(node.props.children) && node.props.children.join('') === '2 / 4');
   assert.equal(calls.length, 2);
   assert.ok(lookups.length >= 1);
-  advance(review.render());
   press(review.render(), 'Показать ответ');
   t.mock.timers.tick(1);
   await review.settle();
@@ -367,8 +379,7 @@ test('Review replays an absent answer with its original ID and keeps the second 
   learning.whenQueued = async () => true;
   review = await openReview({learning, navigate});
   assert.deepEqual(writes, lost);
-  assert.equal(feedback(review.render()).state, 'ok');
-  advance(review.render());
+  assert.equal(nodes(review.render()).some(node => node.type === FeedbackBar), false);
   find(review.render(), node => Array.isArray(node.props.children) && node.props.children.join('') === '2 / 2');
   check(review.render(), endings[1].answers[0], review.render);
   await review.settle();
@@ -377,10 +388,11 @@ test('Review replays an absent answer with its original ID and keeps the second 
   review.close();
 });
 
-test('Review keeps the first card pending after a receipt lookup error and retries it', async t => {
-  const {learning, navigate, record, writes, check} = driver(t);
+test('Review keeps the first answer in the outbox after a receipt lookup error and retries it', async t => {
+  const {learning, navigate, record, writes, check, storage} = driver(t);
   record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]}, -7);
   record('endingReview', {cardId: endings[1].id, answer: endings[1].answers[0]}, -5);
+  const checkpointKey = reviewCheckpointKey(learning.accountScope!);
   let review = await openReview({learning, navigate});
   const lookup = learning.lookupReceipts;
   learning.lookupReceipts = async () => { throw new Error('Квитанции недоступны'); };
@@ -390,14 +402,17 @@ test('Review keeps the first card pending after a receipt lookup error and retri
 
   review = await openReview({learning, navigate});
   const tree = review.render();
-  find(tree, node => node.props.role === 'alert' && node.props.children === 'Квитанции недоступны');
-  find(tree, node => Array.isArray(node.props.children) && node.props.children.join('') === '1 / 2');
-  assert.equal(nodes(tree).some(node => node.type === FeedbackBar || node.type === TypedAnswer), false);
+  find(tree, node => node.props.role === 'status' && node.props.children === 'Квитанции недоступны');
+  find(tree, node => Array.isArray(node.props.children) && node.props.children.join('') === '2 / 2');
+  assert.equal(nodes(tree).some(node => node.type === FeedbackBar), false);
+  find(tree, node => node.type === TypedAnswer);
   assert.equal(writes.length, 1);
+  assert.equal(JSON.parse(storage.get(checkpointKey)!).outbox.prepared.length, 1);
   learning.lookupReceipts = lookup;
-  press(tree, 'Повторить');
+  press(tree, 'Повторить сохранение');
   await review.settle();
-  assert.equal(feedback(review.render()).state, 'ok');
+  assert.deepEqual(JSON.parse(storage.get(checkpointKey)!).outbox.prepared, []);
+  assert.equal(nodes(review.render()).some(node => node.type === FeedbackBar), false);
   assert.equal(writes.length, 1);
   review.close();
 });
@@ -417,10 +432,15 @@ test('Review replays a lost translation exposure with the same ID and marks the 
 
   review = await openReview(props);
   assert.deepEqual(writes, [exposure]);
+  assert.equal(nodes(review.render()).some(node => node.props.children === 'книга'), false);
+  press(review.render(), 'Показать перевод');
+  await review.settle();
+  assert.equal(writes[1].type, 'wordExposure');
+  assert.notEqual(writes[1].id, exposure.id);
   const remember = find(review.render(), node => node.props['aria-keyshortcuts'] === '2');
   (remember.props.onClick as () => void)();
   await review.settle();
-  assert.equal(writes[1].payload.assisted, true);
+  assert.equal(writes[2].payload.assisted, true);
   review.close();
 });
 
@@ -444,7 +464,10 @@ test('Review keeps a typed answer independent if only its later exposure reached
   assert.deepEqual(writes.map(event => event.type), ['wordExposure', 'wordReview']);
   assert.deepEqual(writes[1], lost);
   assert.equal(learning.snapshot.events.find(event => event.id === lost?.id)?.payload.assisted, false);
-  assert.equal(feedback(review.render()).state, 'ok');
+  const summary = await review.settle();
+  find(summary, node => node.props.children === 'Подход завершён');
+  assert.equal(nodes(summary).some(node => node.type === FeedbackBar || node.props.children === 'gară'), false);
+  assert.equal(independentCount(summary), 1);
   review.close();
 });
 
@@ -657,12 +680,14 @@ test('Review v1 retries loading history before replaying an absent prepared answ
   const unsubscribe = adapter.subscribe(() => Object.assign(learning, adapter.getState()));
   t.after(unsubscribe);
   review = await openReview({learning, navigate});
-  find(review.render(), node => node.props.role === 'alert' && node.props.children === 'История ещё не загружена с сервера');
+  find(review.render(), node => node.props.role === 'status' && node.props.children === 'История ещё не загружена с сервера');
+  find(review.render(), node => node.props.children === 'Подход завершён');
   assert.equal(sent.length, 0);
   offline = false;
-  press(review.render(), 'Повторить');
+  press(review.render(), 'Повторить сохранение');
   await review.settle();
-  assert.equal(feedback(review.render()).state, 'ok');
+  assert.equal(nodes(review.render()).some(node => node.type === FeedbackBar), false);
+  assert.equal(independentCount(review.render()), 1);
   assert.equal(sent.length, 1);
   const {id, at, type, payload} = sent[0];
   assert.deepEqual({id, at, type, payload: {cardId: payload.cardId, answer: payload.answer, assisted: payload.assisted}}, prepared);
@@ -696,10 +721,11 @@ test('Review keeps a custom-card answer until account history reloads', async t 
   review = await openReview({learning, navigate});
   assert.equal(writes.length, 0);
   assert.deepEqual(JSON.parse(storage.get(checkpointKey)!).outbox.prepared, prepared);
-  press(review.render(), 'Повторить');
+  press(review.render(), 'Повторить сохранение');
   await review.settle();
   assert.deepEqual(writes, prepared.map(({event}: {event: LearningEvent}) => event));
-  assert.equal(feedback(review.render()).state, 'ok');
+  assert.equal(nodes(review.render()).some(node => node.type === FeedbackBar), false);
+  assert.equal(independentCount(review.render()), 1);
   review.close();
 });
 
@@ -767,14 +793,15 @@ test('Review keeps both writes when receipts succeed but cached history predates
   assert.equal(journal.posts.length, 0);
 
   offline = false;
-  press(review.render(), 'Повторить');
+  press(review.render(), 'Повторить сохранение');
   await review.settle();
   await adapter.retry();
   await review.settle();
   assert.equal(learning.hasServerSnapshot, true);
   assert.deepEqual(journal.posts.map(event => event.id), ids);
   assert.deepEqual(JSON.parse(storage.get(checkpointKey)!).outbox.prepared, []);
-  assert.equal(feedback(review.render()).state, 'ok');
+  assert.equal(nodes(review.render()).some(node => node.type === FeedbackBar), false);
+  assert.equal(independentCount(review.render()), 1);
   review.close();
 });
 
@@ -872,6 +899,9 @@ test('Review restores help for both directions throughout the same portion', asy
 
   t.mock.timers.setTime(Date.now() + 29 * 60_000);
   review = await openReview({learning, navigate});
+  assert.equal(nodes(review.render()).some(node => node.props.children === 'вокзал'), false);
+  press(review.render(), 'Показать перевод');
+  await review.settle();
   const remember = find(review.render(), node => node.props['aria-keyshortcuts'] === '2');
   (remember.props.onClick as () => void)();
   await review.settle();
@@ -883,7 +913,7 @@ test('Review restores help for both directions throughout the same portion', asy
   review.close();
 });
 
-test('Review resumes feedback, cursor and draft after 29 minutes without another exposure', async t => {
+test('Review resumes the next item and its draft after 29 minutes without redisplaying feedback', async t => {
   const {learning, navigate, record, writes, check} = driver(t);
   record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]}, -10);
   record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
@@ -904,10 +934,8 @@ test('Review resumes feedback, cursor and draft after 29 minutes without another
   t.mock.timers.tick(29 * 60_000);
   review = await openReview(props);
   const restored = review.render();
-  assert.equal(feedback(restored).state, 'bad');
-  find(feedback(restored).body as ReactNode, node => node.props.children === 'gară');
-  find(restored, node => Array.isArray(node.props.children) && node.props.children.join('') === '2 / 3');
-  advance(restored);
+  assert.equal(nodes(restored).some(node => node.type === FeedbackBar || node.props.children === 'gară'), false);
+  find(restored, node => Array.isArray(node.props.children) && node.props.children.join('') === '3 / 3');
   const field = (tree: ReactNode) => find(tree, node => node.type === TypedAnswer);
   assert.equal(field(review.render()).props.value, '');
   (field(review.render()).props.onChange as (value: string) => void)('черновик');
@@ -966,7 +994,8 @@ test('Review discards v3 portions with missing or excessively future timestamps 
   for (const updatedAt of [undefined, now + 2 * 60_000, now + 2 * 60_000 + 1]) {
     const saved = {...portion, updatedAt};
     const restored = parseReviewCheckpoint(JSON.stringify({v: 3, outbox, portion: saved}), now);
-    assert.deepEqual(restored.portion, updatedAt === now + 2 * 60_000 ? saved : null);
+    // The answered item is not redisplayed: a kept portion resumes after it.
+    assert.deepEqual(restored.portion, updatedAt === now + 2 * 60_000 ? {...saved, index: 1} : null);
     assert.deepEqual(JSON.parse(JSON.stringify(restored.outbox)), outbox);
   }
 });
@@ -1056,6 +1085,112 @@ test('After 48 hours Review discards ending feedback and allows an independent a
   advance(review.render());
   assert.equal(independentCount(review.render()), 1);
   review.close();
+});
+
+function cardsRecallAssisted(learning: Learning, wordId: string) {
+  return wordIsAssisted(wordId, 'recall', new Map(), [], learning.snapshot.wordAttempts[wordId] ?? [], Date.now(),
+    learning.snapshot.wordExposures);
+}
+
+test('After the clock moves back Review resumes past an answered recall without its solution', async t => {
+  const {learning, navigate, record, writes, check} = driver(t);
+  record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
+  record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]}, -5);
+  const props = {learning, navigate};
+  let review = await openReview(props);
+  find(review.render(), node => node.props.children === 'вокзал');
+  check(review.render(), 'wrong', review.render);
+  await review.settle();
+  find(feedback(review.render()).body as ReactNode, node => node.props.children === 'gară');
+  assert.deepEqual(writes.map(event => event.type), ['wordReview', 'wordExposure']);
+  review.close();
+
+  // The clock is corrected by one minute: the journal exposure is now in the future, so Cards ignores it.
+  t.mock.timers.setTime(Date.now() - 60_000);
+  assert.equal(cardsRecallAssisted(learning, second), false);
+  review = await openReview(props);
+  const tree = await review.settle();
+  assert.equal(nodes(tree).some(node => node.type === FeedbackBar || node.props.children === 'gară'), false);
+  find(tree, node => Array.isArray(node.props.children) && node.props.children.join('') === '2 / 2');
+  assert.equal(find(tree, node => node.type === TypedAnswer).props.value, '');
+  assert.equal(writes.length, 2);
+  review.close();
+
+  const cardsAnswer = record('wordReview', {wordId: second, mode: 'recall', answer: 'gară',
+    assisted: cardsRecallAssisted(learning, second)}, -60_000 / 86_400_000);
+  assert.equal(cardsAnswer.payload.assisted, false);
+});
+
+test('A receipt arriving 48 hours later neither extends the Review portion nor redisplays its solution', async t => {
+  const {learning, navigate, record, writes, check, storage} = driver(t);
+  record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
+  const checkpointKey = reviewCheckpointKey(learning.accountScope!);
+  const send = learning.sendPrepared;
+  learning.sendPrepared = event => validateEvent(event, catalog, learning.snapshot);
+  const props = {learning, navigate};
+  let review = await openReview(props);
+  check(review.render(), 'wrong', review.render);
+  await review.settle();
+  find(feedback(review.render()).body as ReactNode, node => node.props.children === 'gară');
+  const answered = JSON.parse(storage.get(checkpointKey)!);
+  const originals = answered.outbox.prepared.map(({event}: {event: LearningEvent}) => event) as LearningEvent[];
+  assert.deepEqual(originals.map(event => event.type), ['wordReview', 'wordExposure']);
+
+  // The tab stays open; the original writes reach the journal two days later.
+  t.mock.timers.setTime(Date.now() + 2 * 86_400_000);
+  learning.sendPrepared = send;
+  for (const event of originals) send(event);
+  learning.snapshot = {...learning.snapshot};
+  await review.settle();
+  const settled = JSON.parse(storage.get(checkpointKey)!);
+  assert.deepEqual(settled.outbox.prepared, []);
+  review.close();
+
+  assert.equal(cardsRecallAssisted(learning, second), false);
+  review = await openReview(props);
+  const tree = await review.settle();
+  assert.equal(nodes(tree).some(node => node.type === FeedbackBar || node.props.children === 'gară'), false);
+  assert.equal(find(tree, node => node.type === TypedAnswer).props.value, '');
+  assert.deepEqual(writes.map(event => event.id), originals.map(event => event.id));
+  review.close();
+  assert.equal(settled.portion.updatedAt, answered.portion.updatedAt);
+
+  const cardsAnswer = record('wordReview', {wordId: second, mode: 'recall', answer: 'gară',
+    assisted: cardsRecallAssisted(learning, second)}, 2);
+  assert.equal(cardsAnswer.payload.assisted, false);
+});
+
+test('A translation revealed 48 hours earlier in an open tab is not redisplayed after «Помню»', async t => {
+  const {learning, navigate, record, writes} = driver(t);
+  record('wordReview', {wordId: second, mode: 'recognition', recalled: true}, -4);
+  const translated = (tree: ReactNode) => nodes(tree).some(node => node.props.children === 'вокзал');
+  const props = {learning, navigate};
+  let review = await openReview(props);
+  press(review.render(), 'Показать перевод');
+  await review.settle();
+  assert.equal(translated(review.render()), true);
+  assert.deepEqual(writes.map(event => event.type), ['wordExposure']);
+
+  t.mock.timers.setTime(Date.now() + 2 * 86_400_000);
+  const remember = find(review.render(), node => node.props['aria-keyshortcuts'] === '2');
+  (remember.props.onClick as () => void)();
+  await review.settle();
+  assert.equal(feedback(review.render()).title, 'Помню · самооценка');
+  assert.deepEqual(writes.map(event => event.type), ['wordExposure', 'wordReview']);
+  review.close();
+
+  assert.equal(cardsRecallAssisted(learning, second), false);
+  review = await openReview(props);
+  const tree = await review.settle();
+  assert.equal(translated(tree), false);
+  assert.equal(nodes(tree).some(node => node.type === FeedbackBar), false);
+  find(tree, node => node.props.children === 'Подход завершён');
+  assert.equal(writes.length, 2);
+  review.close();
+
+  const cardsAnswer = record('wordReview', {wordId: second, mode: 'recall', answer: 'gară',
+    assisted: cardsRecallAssisted(learning, second)}, 2);
+  assert.equal(cardsAnswer.payload.assisted, false);
 });
 
 test('Review replaces the provisional summary with the confirmed v1 grade', async t => {

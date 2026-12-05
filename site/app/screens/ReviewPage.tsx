@@ -12,8 +12,8 @@ import {reviewCheckpointKey} from '../../lib/course/round-checkpoint.ts';
 import type {LearningEvent, Level, WordRecallItem} from '../../lib/course/types.ts';
 import {
   gradeGuestReview, guestReviewSnapshot, loadReviewQueueData, parseReviewCheckpoint, prepareReviewAnswer,
-  hasReviewHelp, isReviewPortionRecent, newReviewCheckpoint, recentReviewHelp, reviewOutcome, reviewPortion, reviewTarget,
-  settleReviewCheckpoint, withReviewHelpShown, withReviewWrites, type ReviewCheckpoint, type ReviewPortion,
+  hasReviewHelp, isReviewPortionRecent, newReviewCheckpoint, recentReviewHelp, restoreReviewPortion, reviewOutcome,
+  reviewPortion, reviewTarget, settleReviewCheckpoint, withReviewHelpShown, withReviewWrites, type ReviewCheckpoint, type ReviewPortion,
 } from '../../lib/course/view-data/review.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
@@ -151,8 +151,11 @@ function useReviewProgress(
     hasPending, hasSnapshot, hasServerSnapshot} = learning;
   const [checkpoint, setCheckpoint] = useState(() => {
     const now = Date.now();
-    if (!storageKey) return isReviewPortionRecent(guestCheckpoint.portion, now)
-      ? guestCheckpoint : {...guestCheckpoint, portion: null};
+    if (!storageKey) {
+      const {portion, outbox} = guestCheckpoint;
+      return {...guestCheckpoint, portion: portion && isReviewPortionRecent(portion, now)
+        ? restoreReviewPortion(portion, outbox.prepared) : null};
+    }
     try {
       return parseReviewCheckpoint(sessionStorage.getItem(storageKey), now);
     } catch {
@@ -277,7 +280,7 @@ function useReviewProgress(
       if (!active) return;
 
       const previous = current.current;
-      const next = settleReviewCheckpoint(previous, received, new Set(rejected.keys()), Date.now());
+      const next = settleReviewCheckpoint(previous, received, new Set(rejected.keys()));
       if (next !== previous) store(next);
       if (rejected.size) {
         const deleted = previous.outbox.prepared.some(({event}) => rejected.get(event.id) === 'Неизвестное слово'
