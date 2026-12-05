@@ -11,11 +11,27 @@ import type { Snapshot } from '../lib/course/types.ts';
 
 const shellCss = readFileSync(new URL('../app/shell.css', import.meta.url), 'utf8');
 
-test('the mobile shell reserves the bottom bar and its safe area in the content and the viewport', () => {
+test('the dock and the mobile bottom bar reserve their space and safe area in the content and the viewport', () => {
+  assert.match(shellCss, /--rl-shell-dock-bottom:\s*calc\(\d+px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(shellCss, /--rl-shell-mobile-bottom:\s*calc\(64px \+ env\(safe-area-inset-bottom\)\)/);
-  assert.match(shellCss, /:root:has\(\.rl-app-shell\[data-lesson="false"\]\)\s*\{[^}]*scroll-padding-bottom:\s*var\(--rl-shell-mobile-bottom\)/);
-  assert.match(shellCss, /\.rl-app-shell\[data-lesson="false"\]\s*\{[^}]*--rl-shell-bottom:\s*var\(--rl-shell-mobile-bottom\)/);
+  // Wide screens: the floating dock; under 720px: the full-width bar.
+  assert.match(shellCss, /:root:has\(\.rl-app-shell\[data-lesson="false"\]\)\s*\{[^}]*scroll-padding-bottom:\s*var\(--rl-shell-dock-bottom\)/);
+  assert.match(shellCss, /@media \(width < 720px\)\s*\{\s*:root:has\(\.rl-app-shell\[data-lesson="false"\]\)\s*\{[^}]*scroll-padding-bottom:\s*var\(--rl-shell-mobile-bottom\)/);
+  assert.match(shellCss, /\.rl-app-shell\[data-lesson="false"\]\s*\{[^}]*--rl-shell-bottom:\s*var\(--rl-shell-dock-bottom\)/);
+  assert.match(shellCss, /@media \(width < 720px\)\s*\{\s*\.rl-app-shell\[data-lesson="false"\]\s*\{[^}]*--rl-shell-bottom:\s*var\(--rl-shell-mobile-bottom\)/);
   assert.match(shellCss, /\.rl-shell-content\s*\{[^}]*padding-bottom:\s*var\(--rl-shell-bottom\)/);
+  assert.match(shellCss, /\.rl-app-shell \.rl-shell-nav\s*\{[^}]*inset:\s*auto 0 0;/);
+});
+
+test('the shell renders the sky once, behind the content, and keeps old screens on a solid surface', () => {
+  const shell = readFileSync(new URL('../app/shell/AppShell.tsx', import.meta.url), 'utf8');
+  assert.equal(shell.match(/<SkyBackdrop \/>/g)?.length, 1);
+  assert.match(shell, /rl-legacy-surface/);
+  assert.match(shellCss, /\.rl-legacy-surface\s*\{[^}]*background:\s*#FFFFFF/);
+  const tokens = readFileSync(new URL('../app/ds/tokens.css', import.meta.url), 'utf8');
+  assert.match(tokens, /\.rl-ds-sky\s*\{[^}]*pointer-events:\s*none/);
+  assert.match(shell, /aria-label="Основные разделы"/);
+  assert.match(shell, /aria-current=\{active === destination \? 'page' : undefined\}/);
 });
 
 test('the redesigned screens use the design-system background on the body', () => {

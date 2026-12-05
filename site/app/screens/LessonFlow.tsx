@@ -431,7 +431,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (entry.kind === 'practice' && attempt) return marks[lessonFeedback(attempt, entry.exercise).status];
     if (position === index) return 'current';
     const visited = entry.kind === 'theory' ? position < (clamped ? index : session.index) : session.receipts[entry.id];
-    return visited ? 'done' : 'pending';
+    return visited ? 'done' : entry.kind === 'theory' ? 'theory' : 'pending';
   });
   const feedback: FeedbackBarProps = result && practice ? {
     state: result.status === 'pending' ? 'idle' : marks[result.status],
