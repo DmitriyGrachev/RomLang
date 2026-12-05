@@ -1,4 +1,4 @@
-import type { TodayProjection } from '../content-client.ts';
+import type { ContentIndex, TodayProjection } from '../content-client.ts';
 import { bucharestDay, DAILY_STUDY_TIME_ZONE, shiftCalendarDay } from '../daily-event.ts';
 import { fold } from '../engine.ts';
 import { courseContinuation } from '../next-action.ts';
@@ -6,6 +6,17 @@ import type { Level, Snapshot, WordEntry } from '../types.ts';
 import { wordReviewKey } from '../word-memory.ts';
 
 export const dictionaryLevels = ['A1', 'A2', 'B1', 'B2'] as const satisfies readonly Level[];
+
+export function dictionaryTopics(words: readonly WordEntry[], index?: ContentIndex) {
+  const titles = new Map(index?.modules.map(({ id, title }) => [id, title]));
+  for (const { id, level, title } of index?.academy ?? []) {
+    titles.set(`${level}.ACA.${id.split('.').at(-1)}`, title);
+  }
+  return [...new Set(words.map(word => word.moduleId))].map(id => ({
+    id,
+    title: titles.has(id) ? `${id} · ${titles.get(id)}` : id,
+  }));
+}
 
 export function dictionaryLevel(projection: TodayProjection, history: Snapshot['study']): Level {
   const level = courseContinuation({ study: history }, projection)?.chapter.level;
