@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { copyFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createSnapshot } from './local-backup.mjs';
+import { createSnapshot, isPortOpen } from './local-backup.mjs';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let host = '127.0.0.1';
@@ -27,7 +27,11 @@ if (!existsSync(resolve(projectRoot, 'dist/server/index.js')) || !existsSync(res
 }
 
 // Copy the SQLite state before wrangler opens it. A failed copy must not block studying.
-try {
+// If the port is already taken, a server may be writing the state now: skip the copy rather than
+// snapshot live SQLite files (wrangler will report the port conflict itself).
+if (await isPortOpen(Number(port))) {
+  console.warn(`Внимание: порт ${port} уже занят — копия прогресса пропущена.`);
+} else try {
   const snapshot = createSnapshot(resolve(projectRoot, '.wrangler/state'), resolve(projectRoot, 'backups'));
   if (snapshot.skipped) console.log('Копия прогресса пропущена: папки .wrangler/state ещё нет.');
   else console.log(`Копия прогресса: backups/${snapshot.name} (хранится последних 10).`);

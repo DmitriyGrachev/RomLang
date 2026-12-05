@@ -82,3 +82,19 @@ test('isPortOpen reports listening and closed ports', async () => {
   }
   assert.equal(await isPortOpen(port), false);
 });
+
+test('a snapshot leaves no temporary folder and a same-second start keeps the first copy', () => {
+  const root = mkdtempSync(join(tmpdir(), 'romlang-snap-'));
+  const state = join(root, 'state');
+  const backups = join(root, 'backups');
+  mkdirSync(state);
+  writeFileSync(join(state, 'db.sqlite'), 'first');
+  const at = new Date(2026, 11, 6, 14, 5, 9);
+  const first = createSnapshot(state, backups, at);
+  writeFileSync(join(state, 'db.sqlite'), 'second');
+  const again = createSnapshot(state, backups, at);
+  assert.equal(again.name, first.name);
+  assert.deepEqual(readdirSync(backups), [first.name]);
+  assert.equal(readFileSync(join(backups, first.name, 'db.sqlite'), 'utf8'), 'first');
+  rmSync(root, { recursive: true, force: true });
+});

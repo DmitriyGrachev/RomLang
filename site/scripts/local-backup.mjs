@@ -45,8 +45,19 @@ export function pruneSnapshots(backupsDir, keep = KEEP_SNAPSHOTS) {
 export function createSnapshot(stateDir, backupsDir, date = new Date(), keep = KEEP_SNAPSHOTS) {
   if (!existsSync(stateDir)) return { skipped: true };
   const name = snapshotName(date);
+  const target = join(backupsDir, name);
+  // Two starts in the same second: the first copy already holds this state.
+  if (existsSync(target)) return { name, pruned: [] };
   mkdirSync(backupsDir, { recursive: true });
-  cpSync(stateDir, join(backupsDir, name), { recursive: true });
+  // Copy under a temporary name so a failed copy never looks like a good snapshot.
+  const temporary = join(backupsDir, `.tmp-${name}`);
+  try {
+    cpSync(stateDir, temporary, { recursive: true });
+    renameSync(temporary, target);
+  } catch (error) {
+    rmSync(temporary, { recursive: true, force: true });
+    throw error;
+  }
   return { name, pruned: pruneSnapshots(backupsDir, keep) };
 }
 
