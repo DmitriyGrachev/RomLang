@@ -8,8 +8,9 @@ import { backupReminderDue, browserLocalStorage, readLastBackup } from '../../li
 import { russianCount } from '../../lib/course/curriculum.ts';
 import { isLessonShortcut } from '../../lib/course/ds-keyboard.ts';
 import { readingStorage } from '../../lib/course/reading-place.ts';
-import { subscribeTodayContent, type TodayLoadResult } from '../../lib/course/view-data/today-content.ts';
+import { loadVocabulary, subscribeTodayContent, vocabularySourceIds, type TodayLoadResult } from '../../lib/course/view-data/today-content.ts';
 import { todayViewData, type TodayData } from '../../lib/course/view-data/today.ts';
+import { altitudeShare, planSegments, wordsOfDay, type VocabularyWord } from '../../lib/course/view-data/today-visuals.ts';
 import type { Navigate } from '../components/CourseApp';
 import type { Learning } from '../components/useLearning';
 import { Button } from '../ds/Button.tsx';
@@ -17,13 +18,19 @@ import { Panel } from '../ds/Panel.tsx';
 import { ProgressSegments } from '../ds/ProgressSegments.tsx';
 import { RomanianText } from '../ds/RomanianText.tsx';
 import { SayButton } from '../ds/SayButton.tsx';
+import { Constellation } from './today/Constellation.tsx';
+import { WordChips } from './today/WordChips.tsx';
 import '../ds/tokens.css';
 import './today.css';
 
-export function TodayPageContent({ data, navigate, retryReview, backupReminder }: {
+export function TodayPageContent({ data, navigate, retryReview, backupReminder, vocabulary }: {
   data: TodayData; navigate: Navigate; retryReview?: () => void; backupReminder?: boolean;
+  /** Vocabulary of the current (or previous) chapter; the words of the day are picked from it. */
+  vocabulary?: readonly VocabularyWord[];
 }) {
   const { next, done, firstLesson, plan, minutes } = data;
+  const words = useMemo(() => wordsOfDay(vocabulary, data.date), [vocabulary, data.date]);
+  const segments = useMemo(() => planSegments(plan), [plan]);
   const startButton = useRef<HTMLButtonElement>(null);
   const reviewButton = useRef<HTMLButtonElement>(null);
 
@@ -44,9 +51,13 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder }
 
   return (
     <section className="rl-ds rl-today" aria-labelledby="rl-today-title">
+      {/* The visible heading is the greeting; the h1 stays for the page outline and screen readers. */}
       <header className="rl-today-heading">
-        <time dateTime={data.date}>{data.dateLabel}</time>
-        <h1 id="rl-today-title">Сегодня</h1>
+        <h1 id="rl-today-title" className="rl-ds-visually-hidden">Сегодня</h1>
+        <p className="rl-today-greeting">
+          <RomanianText>{data.greeting.ro}</RomanianText>
+          <span>{data.greeting.ru}</span>
+        </p>
       </header>
       <div className="rl-today-layout">
         <div className="rl-today-main">
@@ -56,20 +67,24 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder }
               <Button onClick={() => navigate('training')}>Открыть тренировку</Button>
             </Panel>
           ) : next ? (
-            <Panel className="rl-today-next">
-              {firstLesson ? <h2>Начните с первого урока</h2> : <>
-                <p className="rl-today-context">{next.context}</p>
-                <ProgressSegments steps={next.steps} label="Прогресс раздела" />
-                <h2>{next.title.split(/(\p{Script=Latin}+(?:[ ,/'-]+\p{Script=Latin}+)*)/u).map((part, index) =>
-                  index % 2 ? <RomanianText key={index}>{part}</RomanianText> : part,
-                )}</h2>
-                <p className="rl-today-goal">{next.goal}</p>
-                {next.example && <div className="rl-today-example">
-                  <div><RomanianText>{next.example.ro}</RomanianText> <SayButton text={next.example.ro} label="Послушать пример" /></div>
-                  <p>{next.example.ru}</p>
-                </div>}
-              </>}
-              <Button ref={startButton} variant="primary" aria-keyshortcuts="Enter"
+            <Panel className="rl-today-next" data-first={firstLesson || undefined}>
+              <div className="rl-today-next-text">
+                {firstLesson ? <h2>Начните с первого урока</h2> : <>
+                  <p className="rl-today-context">{next.context}</p>
+                  <ProgressSegments steps={next.steps} label="Прогресс раздела" />
+                  {next.example && <div className="rl-today-example">
+                    <p className="rl-today-phrase">
+                      <RomanianText>{next.example.ro}</RomanianText> <SayButton text={next.example.ro} label="Послушать пример" />
+                    </p>
+                    <p>{next.example.ru}</p>
+                  </div>}
+                  <h2>{next.title.split(/(\p{Script=Latin}+(?:[ ,/'-]+\p{Script=Latin}+)*)/u).map((part, index) =>
+                    index % 2 ? <RomanianText key={index}>{part}</RomanianText> : part,
+                  )}</h2>
+                  <p className="rl-today-goal">{next.goal}</p>
+                </>}
+              </div>
+              <Button ref={startButton} variant="go" progress={firstLesson ? 0 : next.progress} aria-keyshortcuts="Enter"
                 onClick={() => navigate(next.destination.page, next.destination.id)}>
                 {next.action} <kbd aria-hidden="true">Enter</kbd>
               </Button>
@@ -80,9 +95,14 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder }
               <h2 id="rl-today-plan">План на сегодня</h2>
               {data.minutesRemaining > 0 && <span className="rl-ds-number">≈ {minutes} мин</span>}
             </div>
+            <div className="rl-today-strip" aria-hidden="true">
+              {segments.map((segment, index) => (
+                <span key={index} data-state={segment.state} style={{ flexGrow: segment.share }} />
+              ))}
+            </div>
             <ol className="rl-today-plan" role="list" aria-labelledby="rl-today-plan">
               {plan.map((item, index) => (
-                <li key={`${item.destination.page}:${item.destination.id ?? ''}`}>
+                <li key={`${item.destination.page}:${item.destination.id ?? ''}`} data-state={segments[index].state}>
                   <span className="rl-today-check rl-ds-number" data-done={item.done} aria-hidden="true">
                     {item.done ? <Check size={15} /> : index + 1}
                   </span>
@@ -114,31 +134,37 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder }
         </div>
 
         <aside className="rl-today-side" aria-label="Учебный прогресс">
-          {data.minutesRemaining > 0 ? <section>
-            <h2 id="rl-today-goal">Цель дня</h2>
-            <p><strong className="rl-ds-number">{data.minutesDone}/{minutes}</strong> мин</p>
-            <progress aria-labelledby="rl-today-goal" max={minutes} value={data.minutesDone} />
-          </section> : <section>
-            <h2>Сегодня: <strong className="rl-ds-number">{data.minutesDone}</strong> мин</h2>
-          </section>}
-          <section>
-            <h2>Серия</h2>
-            <p><strong>{russianCount(data.streak, ['день', 'дня', 'дней'])}</strong></p>
-            <ol className="rl-today-week" role="list" aria-label="Дни с практикой на этой неделе">
-              {data.weekdays.map(day => (
-                <li key={day.date} data-active={day.active}>
-                  <time dateTime={day.date} aria-current={day.current ? 'date' : undefined}>
-                    {day.label}<span className="rl-ds-visually-hidden">{day.active ? ' · была практика' : ' · без практики'}</span>
-                  </time>
-                </li>
-              ))}
-            </ol>
-          </section>
-          <section>
-            <h2>До B2</h2>
-            <p>Закреплено: <strong className="rl-ds-number">{data.completed} из {data.chapterTotal}</strong> глав</p>
-            {!firstLesson && <Button onClick={() => navigate('course')}>Весь путь <ArrowRight size={15} aria-hidden="true" /></Button>}
-          </section>
+          <Panel className="rl-today-card">
+            {data.minutesRemaining > 0 ? <section>
+              <h2 id="rl-today-goal">Цель дня</h2>
+              <p><strong className="rl-ds-number">{data.minutesDone}/{minutes}</strong> мин</p>
+              <progress aria-labelledby="rl-today-goal" max={minutes} value={data.minutesDone} />
+            </section> : <section>
+              <h2>Сегодня: <strong className="rl-ds-number">{data.minutesDone}</strong> мин</h2>
+            </section>}
+          </Panel>
+          <Panel className="rl-today-card">
+            <section>
+              <h2>Серия</h2>
+              <p className="rl-today-streak"><strong>{data.streak}</strong> <span>{russianCount(data.streak, ['день', 'дня', 'дней']).split(' ')[1]}</span></p>
+              <Constellation days={data.weekdays} />
+            </section>
+          </Panel>
+          <Panel className="rl-today-card">
+            <section className="rl-today-altitude">
+              <h2>До B2</h2>
+              <div className="rl-today-altitude-body">
+                <div className="rl-today-meter" aria-hidden="true">
+                  <span style={{ height: `${(altitudeShare(data.completed, data.chapterTotal) * 100).toFixed(1)}%` }} />
+                </div>
+                <div>
+                  <p>Закреплено: <strong className="rl-ds-number">{data.completed} из {data.chapterTotal}</strong> глав</p>
+                  {!firstLesson && <Button onClick={() => navigate('course')}>Весь путь <ArrowRight size={15} aria-hidden="true" /></Button>}
+                </div>
+              </div>
+            </section>
+          </Panel>
+          <WordChips words={words} />
         </aside>
       </div>
     </section>
@@ -202,8 +228,23 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
     setNow(new Date());
     setReviewRefresh(value => value + 1);
   }), [nextReviewDue, loaded]);
+  // The words of the day are decoration: loaded after the plan, silently absent on failure.
+  const content = loaded && 'content' in loaded ? loaded.content : undefined;
+  const vocabularyIds = useMemo(() => {
+    const id = content?.continuation?.chapter.id;
+    return content && id ? vocabularySourceIds(content.projection, id) : [];
+  }, [content]);
+  const [vocabulary, setVocabulary] = useState<{ ids: string; words: readonly VocabularyWord[] }>();
+  const vocabularyKey = vocabularyIds.join();
+  useEffect(() => {
+    if (!vocabularyKey) return;
+    let current = true;
+    void loadVocabulary(vocabularyKey.split(',')).then(words => { if (current) setVocabulary({ ids: vocabularyKey, words }); });
+    return () => { current = false; };
+  }, [vocabularyKey]);
   if (data && loaded && 'content' in loaded) {
-    return <TodayPageContent data={data} navigate={navigate} retryReview={loaded.retryReview} backupReminder={backupReminder} />;
+    return <TodayPageContent data={data} navigate={navigate} retryReview={loaded.retryReview} backupReminder={backupReminder}
+      vocabulary={vocabulary?.ids === vocabularyKey ? vocabulary.words : undefined} />;
   }
 
   return (
