@@ -4,7 +4,7 @@ import {endingCheckpointPrefix} from './ending-round.ts';
 import type {LearningEnvelope, OrderKey} from './learning-state.ts';
 import type {LearningConflict} from './recovery.ts';
 import type {LearningEvent} from './types.ts';
-import {checkpointReceiptIds, reviewCheckpointKey, reviewCheckpointMaxBytes, reviewCheckpointMaxIds} from './round-checkpoint.ts';
+import {checkpointReceiptIds} from './round-checkpoint.ts';
 import {REPLAY_SEMANTICS_VERSION} from './version.ts';
 
 export type CachedBase = {envelope: LearningEnvelope; etag: string | null};
@@ -45,14 +45,12 @@ const baseSchemaVersion = `1:replay${REPLAY_SEMANTICS_VERSION}`;
 export function activeCheckpointReceiptIds(storage: Pick<Storage, 'length' | 'key' | 'getItem'>, accountScope: string, now: number) {
   const cards = cardsCheckpointPrefix(accountScope);
   const endings = endingCheckpointPrefix(accountScope);
-  const review = reviewCheckpointKey(accountScope);
   const wanted = new Set<string>();
   for (let index = 0; index < storage.length; index++) {
     const key = storage.key(index);
     if (!key) continue;
     const config = key.startsWith(cards) ? ['eventIds', 60_000, 24] as const
       : key.startsWith(endings) ? ['events', 12_000, endingRoundSize * 2] as const
-      : key === review ? ['eventIds', reviewCheckpointMaxBytes, reviewCheckpointMaxIds] as const
       : null;
     if (!config) continue;
     const [field, maxBytes, maxIds] = config;

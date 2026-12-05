@@ -1,9 +1,10 @@
-import {emptySnapshot,reduceEvents,validateEvent,createAccumulator} from './records.ts';
+import {emptySnapshot,reduceEvents,validateEvent,createAccumulator,withGradingData} from './records.ts';
 import type {Catalog} from './records.ts';
 import type {LearningEvent,Snapshot} from './types.ts';
 import type {RecoveryStore,LearningConflict} from './recovery.ts';
 import type {LearningEnvelope,OrderKey} from './learning-state.ts';
 import {newLearningEvent} from './learning-event.ts';
+import {validateIncomingEvent} from './learning-errors.ts';
 
 export type SyncState={snapshot:Snapshot;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;pendingEventIds?:ReadonlySet<string>;recoveryWarning:string;conflicts:LearningConflict[]};
 export type Transport={load:()=>Promise<LearningEvent[]>;save:(events:LearningEvent[])=>Promise<LearningEvent[]>};
@@ -64,7 +65,23 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
      }
      while(pending.length){
       publish('saving','');const batch=selectLearningBatch(pending);sending=new Set(batch.map(e=>e.id));
-      try{const server=await transport.save(batch);if(locked)return;confirmed=server;pending=pending.filter(e=>!sending.has(e.id));publish('saving','')}finally{sending.clear()}
+      try {
+       const server = await transport.save(batch);
+       if (locked) return;
+       confirmed = server;
+       pending = pending.filter(event => !sending.has(event.id));
+       publish('saving', '');
+      } catch (problem) {
+       const error = problem as Error & {status?: number; code?: string; eventId?: string};
+       const rejected = batch.find(event => event.id === error?.eventId
+         && (event.type === 'wordReview' || event.type === 'wordExposure' || event.type === 'endingReview'));
+       if (error?.status !== 400 || error.code !== 'invalid_event' || !rejected) throw problem;
+       conflicts = [...conflicts, {event: rejected, reason: error.message}];
+       pending = pending.filter(event => event.id !== rejected.id);
+       publish('saving', '');
+      } finally {
+       sending.clear();
+      }
      }
     }while(refreshWanted);
     publish('saved','');
@@ -82,7 +99,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
  const send=(type:LearningEvent['type'],payload:LearningEvent['payload'])=>sendPrepared(newLearningEvent(type,payload));
  const sendPrepared=(prepared:LearningEvent)=>{
   if(locked)throw new Error('Перезагрузи страницу: эта вкладка привязана к прежнему аккаунту.');
-  const e=validateEvent(prepared,catalog,state.snapshot);
+  const e=validateIncomingEvent(prepared,withGradingData(catalog),state.snapshot);
   const queued=pending.find(event=>event.id===e.id);
   if(queued){void run();return queued}
   const saved=confirmed.find(event=>event.id===e.id);

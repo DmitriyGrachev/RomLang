@@ -14,7 +14,6 @@ import {MemoryLearningStore} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import {createLearningTransport} from '../lib/course/learning-transport.ts';
 import {createBrowserRecovery} from '../lib/course/recovery.ts';
-import {reviewCheckpointKey, reviewCheckpointMaxIds} from '../lib/course/round-checkpoint.ts';
 import {createLearningSync} from '../lib/course/sync.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
@@ -504,7 +503,7 @@ test('an offline partial export carries only the outbox, never unordered confirm
   assert.deepEqual(backup.events, []);
 });
 
-test('offline upgrade saves receipts for active word, ending and scoped Review checkpoints', async () => {
+test('offline upgrade saves receipts for active word and ending checkpoints', async () => {
   const remote = await fixture();
   const {scope} = remote;
   const at = remote.now();
@@ -514,7 +513,6 @@ test('offline upgrade saves receipts for active word, ending and scoped Review c
     {id: 'card', at, type: 'customCard', payload: apple},
     {id: 'word', at, type: 'wordReview', payload: appleReview},
     {id: 'ending', at, type: 'endingReview', payload: {cardId: endings[0].id, answer: endings[0].answers[0]}},
-    {id: 'exposure', at, type: 'wordExposure', payload: {wordId: appleReview.wordId, mode: 'recall'}},
     {id: 'unrelated', at, type: 'wordReview', payload: appleReview},
   ];
   const {accepted} = await postEventsV2(remote.store, 'learner', catalog, {baseRevision: 0, events}, at);
@@ -529,11 +527,6 @@ test('offline upgrade saves receipts for active word, ending and scoped Review c
   const session = new Map([
     [cardsCheckpointKey(scope), wordCheckpoint],
     [endingCheckpointPrefix(scope) + 'all', endingCheckpoint],
-    [reviewCheckpointKey(scope), JSON.stringify({startedAt: started, eventIds: [
-      'exposure', ...Array.from({length: reviewCheckpointMaxIds - 1}, (_, index) => `review-${index}`),
-    ]})],
-    [reviewCheckpointKey('other'), JSON.stringify({startedAt: started, eventIds: ['unrelated']})],
-    [reviewCheckpointKey(scope) + 'extra', JSON.stringify({startedAt: started, eventIds: ['unrelated']})],
     [cardsCheckpointKey('other'), JSON.stringify({startedAt: started, eventIds: ['unrelated']})],
     [cardsCheckpointKey(scope, 'expired'), JSON.stringify({startedAt: 0, eventIds: ['unrelated']})],
   ]);
@@ -549,16 +542,13 @@ test('offline upgrade saves receipts for active word, ending and scoped Review c
   const upgraded = remote.client(scope, legacy, remote.cache(), remote.now,
     () => activeCheckpointReceiptIds(storage, scope, Date.parse(at)));
   await upgraded.initialize();
-  assert.deepEqual((await remote.cache().readReceipts()).map(event => event.id), ['word', 'ending', 'exposure']);
+  assert.deepEqual((await remote.cache().readReceipts()).map(event => event.id), ['word', 'ending']);
 
   const reloaded = remote.client();
   const word = restoreCardsCheckpoint(wordCheckpoint, scope, '', cards, await reloaded.receipts(['word']), Date.parse(at));
   const ending = restoreEndingCheckpoint(endingCheckpoint, await reloaded.receipts(['ending']), Date.parse(at));
-  const exposure = await reloaded.lookupReceipts(['exposure']);
   assert.equal(word?.outcomes[0].correct, true);
   assert.deepEqual(ending?.round.pending, [endings[1].id]);
-  assert.equal(exposure.events[0]?.type, 'wordExposure');
-  assert.equal(exposure.queuedEventIds.size, 0);
 });
 
 test('rollback sends the outstanding v2 answer with its original ID', async () => {

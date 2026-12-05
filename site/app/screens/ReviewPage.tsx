@@ -1,17 +1,18 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {loadDictionary} from '../../lib/course/content-client.ts';
 import {russianCount} from '../../lib/course/curriculum.ts';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
 import {endingCardMap} from '../../lib/course/ending-practice.ts';
 import {newLearningEvent} from '../../lib/course/learning-event.ts';
-import {reviewCheckpointKey, reviewCheckpointMaxBytes} from '../../lib/course/round-checkpoint.ts';
+import {InvalidEventError} from '../../lib/course/learning-errors.ts';
+import {reviewCheckpointKey} from '../../lib/course/round-checkpoint.ts';
 import type {LearningEvent, Level, WordRecallItem} from '../../lib/course/types.ts';
 import {
   gradeGuestReview, guestReviewSnapshot, loadReviewQueueData, parseReviewCheckpoint, prepareReviewAnswer,
-  reviewOutcome, reviewPortion, reviewTarget, withReviewWrites, type ReviewCheckpoint,
+  reviewOutcome, reviewPortion, reviewTarget, settleReviewCheckpoint, withReviewWrites, type ReviewCheckpoint,
 } from '../../lib/course/view-data/review.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
@@ -121,9 +122,7 @@ function reviewHistoryError(learning: Learning) {
 }
 
 function storeReviewCheckpoint(key: string, checkpoint: ReviewCheckpoint) {
-  const raw = JSON.stringify(checkpoint);
-  if (raw.length > reviewCheckpointMaxBytes) throw new Error('Подход слишком велик для сохранения.');
-  sessionStorage.setItem(key, raw);
+  sessionStorage.setItem(key, JSON.stringify(checkpoint));
 }
 
 function ReviewRound({loaded, storageKey, learning, navigate, onGuestEvents}: Props & {
@@ -132,7 +131,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, onGuestEvents}: Pr
   onGuestEvents: (events: LearningEvent[]) => void;
 }) {
   const {data, index, chapters, now} = loaded;
-  const {lookupReceipts, retry, sendPrepared, whenQueued} = learning;
+  const {lookupReceipts, retry, sendPrepared, whenQueued, conflicts, pendingEventIds, status} = learning;
   const [round, setRound] = useState<SavedRound | null>(() => {
     if (!storageKey) return guestRound;
     try {
@@ -143,22 +142,28 @@ function ReviewRound({loaded, storageKey, learning, navigate, onGuestEvents}: Pr
     }
   });
   const initialCheckpoint = useMemo<ReviewCheckpoint>(() => ({
-    startedAt: now, keys: data.items.map(item => item.key), previousKeys: [], eventIds: [], index: 0, prepared: [],
+    v: 2, startedAt: now, keys: data.items.map(item => item.key), previousKeys: [], shownWordIds: [], index: 0, prepared: [],
   }), [data.items, now]);
   const checkpoint = round?.checkpoint ?? initialCheckpoint;
   const {keys, index: cursor, previousKeys} = checkpoint;
   const key = keys[cursor];
   const [request, setRequest] = useState<SaveRequest | null>(() => storageKey && round
-    && (checkpoint.eventIds.length || checkpoint.legacyReveal) ? {checkpoint} : null);
+    && checkpoint.prepared.some(write => !write.confirmed) ? {checkpoint} : null);
   const [writeError, setWriteError] = useState('');
+  const [syncNote, setSyncNote] = useState('');
+  const checking = Boolean(request && request.checkpoint.prepared.some(write => !write.confirmed && write.key === key
+    && (!request.writes || request.writes.some(event => event.id === write.event.id))));
   const actedOn = useRef<ReviewCheckpoint | null>(null);
+  const replayedInBackground = useRef(new Set<string>());
   const [pinnedContent, setPinnedContent] = useState<Loaded | null>(() => round ? loaded : null);
-  const byKey = new Map((round?.events ?? []).flatMap(event => {
-    const outcome = reviewOutcome(event);
+  const provisional = new Map(round?.events.map(event => [event.id, event]));
+  const byKey = new Map(checkpoint.prepared.flatMap(write => {
+    const event = write.confirmed ? write.event : provisional.get(write.event.id);
+    const outcome = event && reviewOutcome(event);
     return outcome ? [[outcome.key, outcome] as const] : [];
   }));
   const outcomes = keys.flatMap(key => byKey.get(key) ?? []);
-  const feedback = key && !request && !writeError ? byKey.get(key) : undefined;
+  const feedback = key && !checking && !writeError ? byKey.get(key) : undefined;
   const revealed = checkpoint.prepared.some(write => write.key === key && write.event.type === 'wordExposure');
   const target = key ? reviewTarget(key) : undefined;
   const seen = new Set([...previousKeys, ...keys]);
@@ -183,66 +188,125 @@ function ReviewRound({loaded, storageKey, learning, navigate, onGuestEvents}: Pr
       : dictionary instanceof Map ? dictionary.get(target.refId) : undefined
     : undefined;
 
+  const applyReceipts = useCallback((
+    current: ReviewCheckpoint, received: ReadonlyMap<string, LearningEvent>, rejected: ReadonlySet<string>,
+    queued: LearningEvent[] = [],
+  ) => {
+    const next = received.size || rejected.size ? settleReviewCheckpoint(current, received, rejected) : current;
+    if (rejected.size) {
+      const deleted = current.prepared.some(({event}) => rejected.has(event.id)
+        && typeof event.payload.wordId === 'string' && event.payload.wordId.startsWith('custom.'));
+      setError(deleted ? 'Карточка удалена — ответ не сохранён' : 'Ответ не сохранён. Можно продолжить повторение.');
+      if (current.index !== next.index) setAnswer('');
+    }
+    if (storageKey && next !== current) {
+      try {
+        storeReviewCheckpoint(storageKey, next);
+      } catch {
+        setError('Браузер не сохранил место в очереди.');
+      }
+    }
+    setRound(previous => {
+      const events = new Map(previous?.events.map(event => [event.id, event]));
+      for (const event of queued) events.set(event.id, event);
+      for (const id of [...received.keys(), ...rejected]) events.delete(id);
+      return {checkpoint: next, events: [...events.values()]};
+    });
+    return next;
+  }, [storageKey]);
+
   useEffect(() => {
     if (!storageKey || !request) return;
-    const storage = storageKey;
     const pending = request;
     let active = true;
     async function settle() {
-      let next = pending.checkpoint;
+      const current = pending.checkpoint;
       if (pending.reload) await retry();
-      const receipts = !pending.writes
-        ? await (next.eventIds.length ? lookupReceipts(next.eventIds) : undefined)
-        : undefined;
-      if (!active) return;
+      const writes = pending.writes ?? current.prepared.filter(write => !write.confirmed).map(write => write.event);
+      const receipts = !pending.writes && writes.length ? await lookupReceipts(writes.map(event => event.id)) : undefined;
+      if (!active || actedOn.current === current) return;
 
-      if (next.legacyReveal) {
-        const target = reviewTarget(next.legacyReveal);
-        const {legacyReveal, ...rest} = next;
-        next = target?.kind === 'word' ? withReviewWrites(rest, legacyReveal, [
-          newLearningEvent('wordExposure', {wordId: target.refId, mode: 'recall'}),
-        ]) : rest;
-        storeReviewCheckpoint(storage, next);
-        setRound({checkpoint: next, events: []});
+      const received = new Map<string, LearningEvent>();
+      const queued = new Map<string, LearningEvent>();
+      for (const event of receipts?.events ?? []) {
+        (receipts?.queuedEventIds.has(event.id) ? queued : received).set(event.id, event);
       }
-
-      const received = new Map(receipts?.events.map(event => [event.id, event]));
-      const writes = pending.writes ?? next.prepared.map(write => write.event);
+      const conflicted = new Set(conflicts.map(({event}) => event.id));
+      const rejected = new Set<string>();
       let sent = false;
       for (const event of writes) {
-        if (received.has(event.id) && !receipts?.queuedEventIds.has(event.id)) continue;
-        received.set(event.id, sendPrepared(event));
-        sent = true;
+        if (received.has(event.id) || queued.has(event.id)) continue;
+        if (conflicted.has(event.id)) {
+          rejected.add(event.id);
+          continue;
+        }
+        try {
+          queued.set(event.id, sendPrepared(event));
+          sent = true;
+        } catch (problem) {
+          if (!(problem instanceof InvalidEventError)) throw problem;
+          rejected.add(event.id);
+        }
       }
-      if (sent && !await whenQueued()) throw new Error('Не удалось записать ответы в очередь сохранения.');
-      if (!active) return;
-
-      const missing = next.eventIds.filter(id => !received.has(id));
-      if (!pending.writes && missing.length) {
-        // Old checkpoints only stored IDs. Reopen unanswered cards and keep the grades we recovered.
-        const answered = new Set([...received.values()].map(event => reviewOutcome(event)?.key));
-        const firstMissing = next.keys.findIndex((key, index) =>
-          index <= next.index && reviewTarget(key)?.kind !== 'objective' && !answered.has(key));
-        next = {...next, index: firstMissing === -1 ? next.index : firstMissing,
-          eventIds: next.eventIds.filter(id => received.has(id))};
-        storeReviewCheckpoint(storage, next);
-        setError('Некоторые ответы из прежнего подхода нужно ввести снова.');
-      }
-
-      setRound(previous => ({
-        checkpoint: next,
-        events: [...(pending.writes ? previous?.events ?? [] : []), ...received.values()],
-      }));
+      const durable = !sent || await whenQueued();
+      if (!active || actedOn.current === current) return;
+      applyReceipts(current, received, rejected, [...queued.values()]);
+      setSyncNote(durable ? '' : 'Ответы ждут сохранения.');
       setRequest(null);
     }
 
     void settle().catch(problem => {
-      if (!active) return;
-      setWriteError(problem instanceof Error ? problem.message : 'Не удалось сохранить подход.');
+      if (!active || actedOn.current === pending.checkpoint) return;
+      const message = problem instanceof Error ? problem.message : 'Не удалось сохранить подход.';
+      if (checking) setWriteError(message);
+      else setSyncNote(message);
       setRequest(null);
     });
     return () => { active = false; };
-  }, [storageKey, request, lookupReceipts, retry, sendPrepared, whenQueued]);
+  }, [storageKey, request, checking, conflicts, lookupReceipts, retry, sendPrepared, whenQueued, applyReceipts]);
+
+  useEffect(() => {
+    if (!storageKey || request || writeError) return;
+    const outstanding = new Set(checkpoint.prepared.flatMap(write => write.confirmed ? [] : [write.event.id]));
+    const rejected = new Set(conflicts.flatMap(({event}) => outstanding.has(event.id) ? [event.id] : []));
+    const ids = [...outstanding].filter(id => !rejected.has(id) && !pendingEventIds?.has(id));
+    if (!ids.length && !rejected.size) return;
+    let active = true;
+    const isCurrent = () => active && actedOn.current !== checkpoint;
+    void Promise.resolve().then(async () => {
+      if (!isCurrent()) return;
+      const receipts = ids.length ? await lookupReceipts(ids) : undefined;
+      if (!isCurrent()) return;
+      const received = new Map(receipts?.events.filter(event => !receipts.queuedEventIds.has(event.id))
+        .map(event => [event.id, event]));
+      const next = received.size || rejected.size ? applyReceipts(checkpoint, received, rejected) : checkpoint;
+      if (status !== 'saved') return;
+      // A lookup for a previous portion can be interrupted when the learner submits a new answer.
+      const absent = new Set(ids);
+      for (const event of receipts?.events ?? []) absent.delete(event.id);
+      const writes = next.prepared.filter(({key, event}) => !next.keys.includes(key) && absent.has(event.id)
+        && !replayedInBackground.current.has(event.id)).map(write => write.event);
+      if (writes.length) {
+        for (const event of writes) replayedInBackground.current.add(event.id);
+        setRequest({checkpoint: next, writes});
+      }
+    }).catch(() => {
+      if (!isCurrent()) return;
+      if (rejected.size) applyReceipts(checkpoint, new Map(), rejected);
+      setSyncNote('Не удалось проверить сохранение ответов.');
+    });
+    return () => { active = false; };
+  }, [storageKey, checkpoint, request, writeError, conflicts, pendingEventIds, status, lookupReceipts, applyReceipts]);
+
+  useEffect(() => {
+    if (!storageKey || request || !checkpoint.prepared.some(write => !write.confirmed)) return;
+    function onOnline() {
+      setWriteError('');
+      setRequest({checkpoint, reload: true});
+    }
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, [storageKey, checkpoint, request]);
 
   useEffect(() => {
     const levels = new Set<Level>();
@@ -269,16 +333,16 @@ function ReviewRound({loaded, storageKey, learning, navigate, onGuestEvents}: Pr
 
   const waitingForWord = target?.kind === 'word' && !custom && !dictionary;
   useEffect(() => {
-    if (waitingForWord || feedback || request) return;
+    if (waitingForWord || feedback || checking) return;
     panel.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus({preventScroll: true});
-  }, [key, waitingForWord, revealed, feedback, request, writeError]);
+  }, [key, waitingForWord, revealed, feedback, checking, writeError]);
 
   function save(next: ReviewCheckpoint, writes: LearningEvent[] = [], reset = false) {
-    if (actedOn.current === checkpoint || request || writeError) return false;
+    if (actedOn.current === checkpoint || checking || writeError) return false;
     const finished = next.index === next.keys.length && !remaining;
     try {
       if (storageKey) {
-        if (finished && !learning.recoveryWarning) sessionStorage.removeItem(storageKey);
+        if (finished && next.prepared.every(write => write.confirmed)) sessionStorage.removeItem(storageKey);
         else storeReviewCheckpoint(storageKey, next);
       }
     } catch (problem) {
@@ -294,6 +358,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, onGuestEvents}: Pr
     setError('');
     if (storageKey) {
       if (writes.length) setRequest({checkpoint: next, writes});
+      else if (request) setRequest({checkpoint: next});
     } else {
       onGuestEvents(saveGuestProgress(finished ? null : value, writes));
     }
@@ -334,7 +399,8 @@ function ReviewRound({loaded, storageKey, learning, navigate, onGuestEvents}: Pr
     try {
       if (typed.length > 200) throw new Error('Ответ должен быть не длиннее 200 символов.');
       const event = prepareReviewAnswer(target, typed, hasRecall ? response.recalled : undefined,
-        reveal || revealed, learning.snapshot, now);
+        reveal || revealed || (target.kind === 'word' && checkpoint.shownWordIds.includes(target.refId)),
+        learning.snapshot, now);
       const writes = [event];
       if (target.kind === 'word' && !hasRecall) {
         // A replay of this answer must grade it before the solution it displays.
@@ -370,8 +436,8 @@ function ReviewRound({loaded, storageKey, learning, navigate, onGuestEvents}: Pr
     const history = [...seen];
     const portion = reviewPortion(data.dueItems, now, history);
     if (save({
-      startedAt: checkpoint.startedAt, keys: portion.items.map(item => item.key), previousKeys: history, eventIds: [],
-      index: 0, prepared: [],
+      ...checkpoint, keys: portion.items.map(item => item.key), previousKeys: history, shownWordIds: [], index: 0,
+      prepared: storageKey ? checkpoint.prepared.filter(write => !write.confirmed) : [],
     }, [], true)) setAnswer('');
   }
 
@@ -381,7 +447,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, onGuestEvents}: Pr
   }
 
   let card;
-  if (request) {
+  if (checking) {
     card = <p role="status">Проверяем сохранение подхода…</p>;
   } else if (writeError) {
     card = <>
@@ -479,6 +545,12 @@ function ReviewRound({loaded, storageKey, learning, navigate, onGuestEvents}: Pr
       <div className="rl-review-body">
         {card}
         {error && <p role="alert">{error}</p>}
+        {!request && !writeError && storageKey && checkpoint.prepared.some(write => !write.confirmed
+          && (syncNote || status === 'error' || (!keys.includes(write.key) && !pendingEventIds?.has(write.event.id)))) &&
+          <div>
+            <p role="status">{syncNote || 'Ответы ждут сохранения.'}</p>
+            <Button onClick={() => setRequest({checkpoint, reload: true})}>Повторить сохранение</Button>
+          </div>}
         {learning.accountScope && learning.status === 'error' && <p role="status">{learning.error}</p>}
       </div>
       {feedback && <FeedbackBar state={feedback.grade.correct ? 'ok' : feedback.grade.spelling ? 'warn' : 'bad'}

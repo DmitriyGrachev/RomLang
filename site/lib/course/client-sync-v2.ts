@@ -1,8 +1,9 @@
 import {AccountScopeError} from './account-scope.ts';
 import {newLearningEvent} from './learning-event.ts';
+import {validateIncomingEvent} from './learning-errors.ts';
 import {envelopeFromEvents, resumeEnvelope, type OrderKey} from './learning-state.ts';
 import type {LearningExportPage} from './learning-io.ts';
-import {validateEvent, type GradingCatalog} from './record-engine.ts';
+import type {GradingCatalog} from './record-engine.ts';
 import {coalesceLearningEvent, selectLearningBatch, type SyncState} from './sync.ts';
 import {retainCheckpointReceipts, type CachedBase, type LearningCache, type LearningCacheUpdate} from './learning-cache.ts';
 import {recoveryEventLimit, type LearningConflict, type RecoveryStore} from './recovery.ts';
@@ -387,7 +388,7 @@ export function createLearningSyncV2(
 
   function sendPrepared(prepared: LearningEvent) {
     if (locked) throw new AccountScopeError();
-    const event = validateEvent(prepared, catalog, state.snapshot);
+    const event = validateIncomingEvent(prepared, catalog, state.snapshot);
     const queued = pending.find(item => item.id === event.id);
     if (queued) {
       void run(false, true);

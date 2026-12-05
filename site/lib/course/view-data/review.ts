@@ -9,7 +9,7 @@ import {
   type ReviewItem, type ReviewKind,
 } from '../review-queue.ts';
 import type {Grade, LearningEvent, Snapshot} from '../types.ts';
-import {reviewCheckpointMaxBytes, reviewCheckpointMaxIds, reviewPortionMaxItems} from '../round-checkpoint.ts';
+import {reviewPortionMaxItems} from '../round-checkpoint.ts';
 import {wordIsAssisted} from '../word-ui.ts';
 import {todayReviewSummary} from './today.ts';
 
@@ -120,63 +120,88 @@ export function reviewOutcome(event: LearningEvent) {
   }
 }
 
-type ReviewWrite = {key: string; event: LearningEvent};
+type ReviewWrite = {key: string; event: LearningEvent; confirmed?: true};
 export type ReviewCheckpoint = {
+  v: 2;
   startedAt: number;
   keys: string[];
   previousKeys: string[];
-  eventIds: string[];
+  shownWordIds: string[];
   index: number;
   prepared: ReviewWrite[];
-  legacyReveal?: string;
 };
 
 export function parseReviewCheckpoint(raw: string | null, now: number): ReviewCheckpoint | null {
-  if (!raw || raw.length > reviewCheckpointMaxBytes) return null;
+  if (!raw) return null;
   try {
-    const saved: ReviewCheckpoint & {feedback?: boolean; revealed?: boolean} = JSON.parse(raw);
-    if (!saved || !Number.isFinite(saved.startedAt) || saved.startedAt > now + 60_000
-      || now - saved.startedAt > 7 * 86_400_000
+    const saved: ReviewCheckpoint = JSON.parse(raw);
+    if (saved?.v !== 2 || !Number.isFinite(saved.startedAt) || saved.startedAt > now + 60_000
       || !Array.isArray(saved.keys) || !saved.keys.length || saved.keys.length > reviewPortionMaxItems
       || !Array.isArray(saved.previousKeys)
-      || ![...saved.keys, ...saved.previousKeys].every(key => typeof key === 'string' && reviewTarget(key))
-      || !Array.isArray(saved.eventIds) || saved.eventIds.length > reviewCheckpointMaxIds
-      || !saved.eventIds.every(id => typeof id === 'string' && /^[a-zA-Z0-9_.:-]{1,100}$/.test(id))
+      || !Array.isArray(saved.shownWordIds)
+      || !saved.shownWordIds.every(id => typeof id === 'string' && id.length > 0 && id.length <= 100)
+      || !Array.isArray(saved.prepared)
       || !Number.isInteger(saved.index) || saved.index < 0 || saved.index > saved.keys.length) return null;
-    const {feedback, revealed, ...checkpoint} = saved;
-    if (checkpoint.prepared === undefined) {
-      if (typeof feedback !== 'boolean' || (feedback && !saved.index) || typeof revealed !== 'boolean') return null;
-      if (feedback) checkpoint.index--;
-      if (revealed) checkpoint.legacyReveal = checkpoint.keys[checkpoint.index];
-      checkpoint.prepared = [];
-    }
-    if (!Array.isArray(checkpoint.prepared) || checkpoint.prepared.length > checkpoint.eventIds.length
-      || !checkpoint.prepared.every(write => validReviewWrite(write, checkpoint))) return null;
-    // Keep an unfinished portion across days, but allow a completed queue to refill.
-    if (checkpoint.index === saved.keys.length && bucharestDay(saved.startedAt) !== bucharestDay(now)) return null;
-    return checkpoint;
+    const keys = new Set([...saved.keys, ...saved.previousKeys]);
+    if (keys.size !== saved.keys.length + saved.previousKeys.length
+      || ![...keys].every(key => typeof key === 'string' && reviewTarget(key))
+      || !saved.prepared.every(write => validReviewWrite(write, keys))
+      || new Set(saved.prepared.map(write => write.event.id)).size !== saved.prepared.length) return null;
+    // Let stale portions refill once all their writes have reached the journal.
+    if (saved.prepared.every(write => write.confirmed) && (now - saved.startedAt > 7 * 86_400_000
+      || (saved.index === saved.keys.length && bucharestDay(saved.startedAt) !== bucharestDay(now)))) return null;
+    return saved;
   } catch {
     return null;
   }
 }
 
-function validReviewWrite(write: ReviewWrite, checkpoint: ReviewCheckpoint) {
+function validReviewWrite(write: ReviewWrite, keys: ReadonlySet<string>) {
   const event = write?.event;
-  if (!event || !checkpoint.keys.includes(write.key) || !checkpoint.eventIds.includes(event.id)
-    || !Number.isFinite(Date.parse(event.at)) || !event.payload) return false;
+  if (!event || !keys.has(write.key) || typeof event.id !== 'string' || !/^[a-zA-Z0-9_.:-]{1,100}$/.test(event.id)
+    || typeof event.at !== 'string' || !Number.isFinite(Date.parse(event.at))
+    || !event.payload || typeof event.payload !== 'object' || Array.isArray(event.payload)
+    || (write.confirmed !== undefined && write.confirmed !== true)) return false;
+  const {answer, assisted, recalled, result} = event.payload;
+  const grade = result as Grade | undefined;
+  if (write.confirmed && event.type !== 'wordExposure' && (!grade || typeof grade.correct !== 'boolean'
+    || typeof grade.spelling !== 'boolean' || typeof grade.canonical !== 'string')) return false;
   const target = reviewTarget(write.key);
-  if (target?.kind === 'ending') return event.type === 'endingReview' && event.payload.cardId === target.refId;
+  if (target?.kind === 'ending') return event.type === 'endingReview' && event.payload.cardId === target.refId
+    && typeof answer === 'string' && answer.length <= 200 && typeof assisted === 'boolean';
   if (target?.kind !== 'word' || event.payload.wordId !== target.refId) return false;
   return event.type === 'wordExposure' ? event.payload.mode === 'recall'
-    : event.type === 'wordReview' && event.payload.mode === target.mode;
+    : event.type === 'wordReview' && event.payload.mode === target.mode && typeof assisted === 'boolean'
+      && (target.mode === 'recognition' ? typeof recalled === 'boolean' : typeof answer === 'string' && answer.length <= 200);
 }
 
 export function withReviewWrites(checkpoint: ReviewCheckpoint, key: string, events: LearningEvent[]) {
+  const shown = new Set(checkpoint.shownWordIds);
+  for (const event of events) {
+    if (event.type === 'wordExposure' && typeof event.payload.wordId === 'string') shown.add(event.payload.wordId);
+  }
   return {
     ...checkpoint,
-    eventIds: [...checkpoint.eventIds, ...events.map(event => event.id)],
+    shownWordIds: [...shown],
     prepared: [...checkpoint.prepared, ...events.map(event => ({key, event}))],
   };
+}
+
+export function settleReviewCheckpoint(
+  checkpoint: ReviewCheckpoint, received: ReadonlyMap<string, LearningEvent>, rejected: ReadonlySet<string>,
+): ReviewCheckpoint {
+  const key = checkpoint.keys[checkpoint.index];
+  const portionKeys = new Set(checkpoint.keys);
+  let skip = false;
+  const prepared = checkpoint.prepared.flatMap(write => {
+    if (write.confirmed) return [write];
+    const event = received.get(write.event.id);
+    if (event) return portionKeys.has(write.key) ? [{...write, event, confirmed: true as const}] : [];
+    if (!rejected.has(write.event.id)) return [write];
+    if (write.key === key) skip = true;
+    return [];
+  });
+  return {...checkpoint, index: checkpoint.index + Number(skip), prepared};
 }
 
 export function prepareReviewAnswer(
