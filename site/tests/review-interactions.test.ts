@@ -92,7 +92,7 @@ function driver(t: TestContext) {
   };
   const learning: Learning = {
     accountScope: 'a'.repeat(64), snapshot: fold.snapshot, status: 'saved', error: '',
-    hasPending: false, recoveryWarning: '', conflicts: [],
+    hasPending: false, hasSnapshot: true, recoveryWarning: '', conflicts: [],
     send: () => { throw new Error('Review must checkpoint prepared writes'); },
     sendPrepared(prepared) {
       const saved = storage.get(reviewCheckpointKey(learning.accountScope!));

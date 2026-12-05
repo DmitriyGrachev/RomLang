@@ -4,6 +4,7 @@ import type {DeepChapter, StudyEvidence} from '../deep-types.ts';
 import {endingCardMap} from '../ending-practice.ts';
 import {newLearningEvent} from '../learning-event.ts';
 import {createAccumulator, validateEvent, type GradingCatalog} from '../record-engine.ts';
+import {dueReviewSummary} from '../round.ts';
 import {
   endingSource, objectiveQueueSchedules, objectiveSource, selectDailyQueue, wordSource,
   type ReviewItem, type ReviewKind,
@@ -11,10 +12,19 @@ import {
 import type {Grade, LearningEvent, Snapshot} from '../types.ts';
 import {reviewPortionMaxItems} from '../round-checkpoint.ts';
 import {wordIsAssisted} from '../word-ui.ts';
-import {todayReviewSummary} from './today.ts';
-
-export {todayReviewSummary};
 export const reviewBudgetMinutes = 15;
+
+export function todayReviewSummary(index: ContentIndex, snapshot: Snapshot, now: Date) {
+  const lessonIds = new Set(Object.values(index.lessonExercises).flat());
+  const catalog = new Map<string, unknown>();
+  const bankIds = new Set<string>();
+  for (const [id, [group, owner]] of Object.entries(index.fragmentOwners.exerciseBundles)) {
+    if (group === 'exam' && owner !== 'legacy-b2') continue;
+    catalog.set(id, owner);
+    if (!lessonIds.has(id)) bankIds.add(id);
+  }
+  return dueReviewSummary(snapshot.reviews, snapshot.attempts, catalog, bankIds, now.getTime());
+}
 
 type ChapterProjection = Pick<TodayProjection['chapters'][number], 'id' | 'objectives' | 'exercises'>;
 
@@ -82,15 +92,23 @@ export function reviewQueueData({projection, index, chapters, snapshot, now, acc
 
 export async function loadReviewQueueData(snapshot: Snapshot, now: number, accountScope: string | null) {
   const [projection, index] = await Promise.all([loadToday(), loadIndex()]);
+  return loadProjectedReviewQueue({projection, index, snapshot, now, accountScope}, loadChapter);
+}
+
+export async function loadProjectedReviewQueue(
+  input: Omit<ReviewDataInput, 'chapters'>,
+  readChapter: typeof loadChapter,
+) {
+  const {projection, index, snapshot, now} = input;
   const ids = reviewCandidateChapterIds(projection.chapters, snapshot.study, now);
   const chapters = new Map<string, DeepChapter>();
   for (let start = 0; start < ids.length; start += 4) {
-    const bundles = await Promise.all(ids.slice(start, start + 4).map(loadChapter));
+    const bundles = await Promise.all(ids.slice(start, start + 4).map(readChapter));
     for (const {chapter} of bundles) chapters.set(chapter.id, chapter);
   }
   return {
     index, chapters, now,
-    data: reviewQueueData({projection, index, chapters, snapshot, now, accountScope}),
+    data: reviewQueueData({...input, chapters}),
   };
 }
 

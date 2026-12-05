@@ -4,6 +4,7 @@ import { readingPlace } from '../reading-place.ts';
 import { resumableStudySession } from '../study-navigation.ts';
 import { readStoredStudySessionCandidate, restoreStudySession, studySessionStorageKey, type StudySessionState } from '../study-session-core.ts';
 import type { Snapshot } from '../types.ts';
+import { loadProjectedReviewQueue } from './review.ts';
 
 type Client = Pick<typeof contentClient, 'loadIndex' | 'loadToday' | 'loadChapter' | 'onContentUpdated' | 'currentContentHash'>;
 type Chapter = Awaited<ReturnType<Client['loadChapter']>>['chapter'];
@@ -13,8 +14,7 @@ type SessionMemory = {
   remember(value: StudySessionState | null): void;
 };
 type Request = {
-  history: Snapshot['study'];
-  preferences: Pick<Snapshot['preferences'], 'dailyTarget'>;
+  snapshot: Snapshot;
   accountScope: string | null;
   sessionMemory: SessionMemory | null;
   storage: (Pick<Storage, 'getItem' | 'setItem'> & Partial<Pick<Storage, 'removeItem'>>) | null;
@@ -46,10 +46,11 @@ function matchesSessionContent(session: StudySessionState, chapters: readonly Ch
 }
 
 export async function loadTodayContent(
-  { history, preferences, accountScope, sessionMemory, storage }: Request,
+  { snapshot, accountScope, sessionMemory, storage }: Request,
   client: Client = contentClient,
   isCurrent = () => true,
 ) {
+  const { study: history, preferences } = snapshot;
   const index = await client.loadIndex();
   const projection = await client.loadToday();
   const sameRevision = () => isCurrent() && client.currentContentHash() === index.contentHash;
@@ -89,15 +90,19 @@ export async function loadTodayContent(
   const bookmark = readingPlace(storage, accountScope);
   const continuation = courseContinuation({ study: history, accountScope, session, bookmark, preferences }, projection);
   const chapter = continuation?.chapter;
-  let example = chapter?.examples?.[0];
-  if (chapter && !example) {
-    const bundle = chapterBundles.get(chapter.id) ?? await client.loadChapter(chapter.id);
-    example = bundle.chapter.examples[0];
+  const readChapter = async (id: string) => chapterBundles.get(id) ?? client.loadChapter(id);
+  async function loadExample() {
+    if (chapter && !chapter.examples?.[0]) return (await readChapter(chapter.id)).chapter.examples[0];
+    return chapter?.examples?.[0];
   }
+  const [example, { data: review }] = await Promise.all([
+    loadExample(),
+    loadProjectedReviewQueue({ projection, index, snapshot, now: Date.now(), accountScope }, readChapter),
+  ]);
   if (!sameRevision()) return;
 
   return {
-    index, projection, continuation, example,
+    index, projection, continuation, example, review,
     savedSession: !!session,
     bookmarked: !!chapter && bookmark?.chapterId === chapter.id,
   };

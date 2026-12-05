@@ -8,6 +8,7 @@ import { after, test } from 'node:test';
 import { act, createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import type { Learning } from '../app/components/useLearning';
+import { useReviewCount } from '../app/components/useReviewCount.ts';
 import { ActiveStudySession } from '../lib/course/active-study-session.ts';
 import { academyUnits } from '../lib/course/academy.ts';
 import { reviewableExercises } from '../lib/course/clinic.ts';
@@ -17,6 +18,7 @@ import { exerciseMap, practiceExerciseMap } from '../lib/course/data.ts';
 import { deepChapterMap, deepChapters } from '../lib/course/deep.ts';
 import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
+import { endingCardMap } from '../lib/course/ending-practice.ts';
 import { completedChapterCount, courseContinuation } from '../lib/course/next-action.ts';
 import { chapterLearningState, resumeSessionDestination } from '../lib/course/study-navigation.ts';
 import { emptySnapshot } from '../lib/course/records.ts';
@@ -27,7 +29,8 @@ import {
 } from '../lib/course/study-session.ts';
 import type { Snapshot } from '../lib/course/types.ts';
 import { loadTodayContent, subscribeTodayContent, type TodayLoadResult } from '../lib/course/view-data/today-content.ts';
-import { todayReviewSummary, todayViewData } from '../lib/course/view-data/today.ts';
+import { reviewQueueData, todayReviewSummary } from '../lib/course/view-data/review.ts';
+import { todayViewData } from '../lib/course/view-data/today.ts';
 import { unitEvidence } from '../lib/course/writing.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
 import { todayRoot } from './fixtures/today-dom.ts';
@@ -69,7 +72,7 @@ function studyAttempt(
 }
 
 function request(history: StudyEvidence[] = []) {
-  return { history, preferences: emptySnapshot().preferences, accountScope: null, sessionMemory: null, storage: null };
+  return { snapshot: { ...emptySnapshot(), study: history }, accountScope: null, sessionMemory: null, storage: null };
 }
 
 function bundleResponse(path: string) {
@@ -89,8 +92,9 @@ function view(
   snapshot = emptySnapshot(), at = now,
   continuation = courseContinuation({ study: snapshot.study, preferences: snapshot.preferences }, projection),
 ) {
+  const review = reviewQueueData({ index, projection, chapters: deepChapterMap, snapshot, now: +at });
   return todayViewData({
-    content: { index, projection, continuation, example: continuation?.chapter.examples[0], savedSession: false, bookmarked: false },
+    content: { index, projection, continuation, example: continuation?.chapter.examples[0], savedSession: false, bookmarked: false, review },
     snapshot, now: at,
   });
 }
@@ -163,7 +167,8 @@ test('saved chapter and mistakes rounds navigate to LearningSession and restore 
     assert.deepEqual(parseStudySessionRoute(destination?.id, history), restored.route);
     assert.deepEqual(studySessionStep(restored), studySessionStep(round));
     assert.equal(restored.draft, round.draft);
-    assert.equal(chapterLoads().length, source === 'mistakes' ? 2 : 1);
+    // Both failed attempts are review candidates, even when the resumed round uses one chapter.
+    assert.equal(chapterLoads().length, 2);
   }
 });
 
@@ -269,7 +274,7 @@ test('exhausted control selects a due retention task using projected exercise me
   assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>Повторить тему/);
 });
 
-test('due chapter checks follow the existing scheduler order after the course continuation moves on', () => {
+test('due chapter checks follow scheduler order and remove their rules from the Today review row', () => {
   const chapters = projection.chapters.slice(0, 2);
   const checks = chapters.map((chapter, i) => chapter.exercises
     .filter(item => item.mode === 'control')
@@ -279,9 +284,13 @@ test('due chapter checks follow the existing scheduler order after the course co
     const due = dueStudyChapters(deepChapters, study, now);
     const expected = chapters.slice(0, count).reverse().map(chapter => chapter.id + '~retention');
     assert.deepEqual(due.map(({ chapter, mode }) => chapter.id + '~' + mode), expected);
-    const data = view({ ...emptySnapshot(), study });
+    const snapshot = { ...emptySnapshot(), study };
+    const review = reviewQueueData({ index, projection, chapters: deepChapterMap, snapshot, now: +now });
+    assert.ok(review.breakdown.objective > 0);
+    const data = view(snapshot);
     assert.deepEqual(data.next?.destination, { page: 'learn', id: projection.chapters[count].id });
     assert.deepEqual(data.plan.filter(item => item.destination.page === 'deep-practice').map(item => item.destination.id), expected);
+    assert.equal(data.plan.some(item => item.destination.page === 'review'), false);
     const html = render(data);
     assert.equal((html.match(/>Открыть<\/button>/g) ?? []).length, count);
     assert.doesNotMatch(html, /На сегодня всё повторено/);
@@ -346,7 +355,7 @@ test('a completed plan with an empty Review screen opens the practice hub', asyn
   }
 });
 
-test('Today Review matches the shell for the whole catalog, including unattempted practice bank items', () => {
+test('the legacy review count matches the previous shell for the whole catalog', () => {
   const snapshot = emptySnapshot();
   const ids = new Set([...Object.keys(index.exerciseOwner), ...Object.keys(index.fragmentOwners.exerciseBundles)]);
   for (const id of ids) snapshot.reviews[id] = { due: today, streak: 0 };
@@ -358,14 +367,90 @@ test('Today Review matches the shell for the whole catalog, including unattempte
   for (const id of ids) snapshot.attempts[id] = [legacyAttempt(id)];
   assert.deepEqual(todayReviewSummary(index, snapshot, now), shellSummary());
 
-  const sample = emptySnapshot();
-  const exerciseId = [...exerciseMap.keys()].find(id => !bankIds.has(id))!;
-  sample.reviews[exerciseId] = { due: today, streak: 0 };
-  sample.wordReviews['word:recall'] = { due: today, streak: 0, lastAt: beforeToday, attempts: 1 };
-  const data = view(sample);
-  assert.equal(data.plan[0].detail, '1 задание');
+});
+
+test('Today lists the review kinds with Russian plurals and estimates minutes', () => {
+  const snapshot = emptySnapshot();
+  const scheduled = { due: today, streak: 0, lastAt: beforeToday, attempts: 1 };
+  for (const id of projection.wordIds.slice(0, 8)) snapshot.wordReviews[id + ':recall'] = scheduled;
+  for (const id of [...endingCardMap.keys()].slice(0, 4)) snapshot.endingReviews[id] = scheduled;
+  for (const id of Object.values(index.lessonExercises).flat().slice(0, 5)) snapshot.reviews[id] = scheduled;
+  const data = view(snapshot);
+  assert.equal(data.plan[0].detail, '8 слов, 4 окончания, 5 заданий уроков');
+  assert.equal(data.plan[0].minutes, 7);
   assert.deepEqual(data.plan[0].destination, { page: 'review' });
   assert.match(render(data), /aria-label="Начать повторение"[^>]*>Начать повторение/);
+
+  // The queue corrects future-dated failures for clock skew before the chapter check is due.
+  const future = new Date(+now + 60_000).toISOString();
+  snapshot.study = projection.chapters.slice(0, 2).map(chapter => ({
+    ...studyAttempt(chapter, chapter.exercises.find(item => item.mode === 'practice')!, future),
+    status: 'incorrect',
+  }));
+  const mixed = view(snapshot).plan.find(item => item.destination.page === 'review');
+  assert.equal(mixed?.detail, '8 слов, 4 окончания, 2 правила, 5 заданий уроков');
+  assert.equal(mixed?.minutes, 9);
+});
+
+test('the menu review count debounces, ignores stale loads and rearms at each deadline', async t => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now });
+  const pending = Promise.withResolvers<Response>();
+  const fetch = t.mock.method(globalThis, 'fetch', (path: string) =>
+    /\/deep\/.*\.json$/.test(path) ? pending.promise : bundleResponse(path));
+  const { container, root, close } = todayRoot();
+  function Counter({ snapshot, enabled }: { snapshot: Snapshot; enabled: boolean }) {
+    return createElement('span', null, String(useReviewCount(snapshot, null, enabled)));
+  }
+  const show = (snapshot: Snapshot, enabled = true) => act(() => root.render(createElement(Counter, { snapshot, enabled })));
+  const tick = (ms: number) => act(async () => {
+    t.mock.timers.tick(ms);
+    await setImmediate();
+  });
+  const earlier = emptySnapshot();
+  const checkedAt = new Date(+now - 3 * 86_400_000).toISOString();
+  earlier.study = first.exercises.filter(item => item.mode === 'control').map(item => studyAttempt(first, item, checkedAt));
+  const latest = emptySnapshot();
+  const scheduled = { due: today, streak: 0, lastAt: beforeToday, attempts: 1 };
+  latest.wordReviews[projection.wordIds[0] + ':recall'] = scheduled;
+  latest.reviews[Object.values(index.lessonExercises).flat()[0]] = scheduled;
+  const endingIds = [...endingCardMap.keys()];
+  latest.endingReviews[endingIds[0]] = { ...scheduled, due: new Date(+now + 2000).toISOString() };
+  latest.endingReviews[endingIds[1]] = { ...scheduled, due: new Date(+now + 3000).toISOString() };
+  try {
+    await show(earlier, false);
+    await tick(499);
+    assert.equal(fetch.mock.callCount(), 0);
+    await show(latest);
+    await tick(499);
+    await show(earlier);
+    await tick(499);
+    assert.equal(fetch.mock.callCount(), 0);
+    await tick(1);
+    const chapter = fetch.mock.calls.find(({ arguments: [path] }) => String(path).includes('/deep/'));
+    assert.ok(chapter, 'the first calculation is pending on a candidate chapter');
+    await show(latest);
+    assert.equal(container.textContent, '0');
+    await tick(500);
+    assert.equal(container.textContent, '2');
+    await act(async () => {
+      pending.resolve(await bundleResponse(String(chapter.arguments[0])));
+      await setImmediate();
+    });
+    assert.equal(container.textContent, '2');
+    await tick(1);
+    assert.equal(container.textContent, '2');
+    await tick(1);
+    assert.equal(container.textContent, '3');
+    await tick(1000);
+    assert.equal(container.textContent, '4');
+    await show(earlier);
+    await tick(500);
+    const earlierQueue = reviewQueueData({ index, projection, chapters: deepChapterMap, snapshot: earlier, now: Date.now() });
+    assert.equal(container.textContent, String(earlierQueue.dueItems.length));
+    assert.equal(fetch.mock.callCount(), 3);
+  } finally {
+    await close();
+  }
 });
 
 test('mounted Today makes a review startable at the deadline without a focus or snapshot change', async t => {
@@ -384,7 +469,7 @@ test('mounted Today makes a review startable at the deadline without a focus or 
     await act(() => t.mock.timers.tick(999));
     assert.equal(container.findButton('Начать повторение'), undefined);
     await act(() => t.mock.timers.tick(1));
-    assert.match(container.textContent, /1 задание/);
+    assert.match(container.textContent, /1 задание урока/);
     assert(container.findButton('Начать повторение'));
   } finally {
     await close();

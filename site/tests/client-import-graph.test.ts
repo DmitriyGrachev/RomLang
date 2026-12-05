@@ -122,5 +122,5 @@ test('Reference and its view data have catalog-free runtime imports', () => {
 });
 
 test('Review imports no course JSON, data.ts or server catalog at runtime', () => {
-  assertCatalogFree(['app/screens/ReviewPage.tsx', 'lib/course/view-data/review.ts']);
+  assertCatalogFree(['app/screens/ReviewPage.tsx', 'app/components/useReviewCount.ts', 'lib/course/view-data/review.ts']);
 });

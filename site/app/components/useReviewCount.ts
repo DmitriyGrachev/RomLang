@@ -1,0 +1,36 @@
+'use client';
+
+import {useEffect, useState} from 'react';
+import type {Snapshot} from '../../lib/course/types.ts';
+import {loadReviewQueueData} from '../../lib/course/view-data/review.ts';
+
+export function useReviewCount(snapshot: Snapshot, accountScope: string | null, enabled: boolean) {
+  const [last, setLast] = useState<{scope: string | null; count: number}>();
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    let timer = setTimeout(refresh, 500);
+
+    async function refresh() {
+      try {
+        const {data} = await loadReviewQueueData(snapshot, Date.now(), accountScope);
+        if (!active) return;
+        const count = data.dueItems.length + data.legacyCount;
+        setLast(previous => previous?.scope === accountScope && previous.count === count
+          ? previous : {scope: accountScope, count});
+        if (Number.isFinite(data.nextDue)) {
+          timer = setTimeout(refresh, Math.min(2_147_483_647, Math.max(0, data.nextDue - Date.now())));
+        }
+      } catch {
+        // Keep the last count while content is unavailable.
+      }
+    }
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [snapshot, accountScope, enabled]);
+
+  return last?.scope === accountScope ? last.count : 0;
+}

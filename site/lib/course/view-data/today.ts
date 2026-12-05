@@ -4,10 +4,11 @@ import { nextStudyReview } from '../deep-progress.ts';
 import type { StudyEvidence } from '../deep-types.ts';
 import type { LearningEnvelope } from '../learning-state.ts';
 import { chapterCheckTarget, completedChapterCount } from '../next-action.ts';
-import { dueReviewSummary } from '../round.ts';
+import type { ReviewKind } from '../review-queue.ts';
 import { chapterLearningState } from '../study-navigation.ts';
 import type { Snapshot } from '../types.ts';
 import { hasWritingDraft } from '../writing.ts';
+import { reviewPortion } from './review.ts';
 import type { TodayContent } from './today-content.ts';
 
 type Destination = { page: 'learn' | 'session' | 'deep-practice' | 'review' | 'lesson' | 'life' | 'academy'; id?: string };
@@ -23,18 +24,6 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', {
   weekday: 'long', month: 'long', day: 'numeric', timeZone: DAILY_STUDY_TIME_ZONE,
 });
 const weekdayFormat = new Intl.DateTimeFormat('ru-RU', { weekday: 'short', timeZone: 'UTC' });
-
-export function todayReviewSummary(index: TodayContent['index'], snapshot: Snapshot, now: Date) {
-  const lessonIds = new Set(Object.values(index.lessonExercises).flat());
-  const catalog = new Map<string, unknown>();
-  const bankIds = new Set<string>();
-  for (const [id, [group, owner]] of Object.entries(index.fragmentOwners.exerciseBundles)) {
-    if (group === 'exam' && owner !== 'legacy-b2') continue;
-    catalog.set(id, owner);
-    if (!lessonIds.has(id)) bankIds.add(id);
-  }
-  return dueReviewSummary(snapshot.reviews, snapshot.attempts, catalog, bankIds, now.getTime());
-}
 
 function extraStep(
   { index, projection }: TodayContent,
@@ -90,7 +79,7 @@ export function todayViewData({
   now: Date;
   daily?: Pick<LearningEnvelope, 'derived' | 'watermark'>;
 }) {
-  const { index, projection, continuation, savedSession, bookmarked, example } = content;
+  const { index, projection, continuation, savedSession, bookmarked, example, review } = content;
   const { today, week, streak } = dailyStudyActivity(snapshot, now, daily);
   const weekday = new Date(today.date).getUTCDay();
   const monday = shiftCalendarDay(today.date, -((weekday + 6) % 7))!;
@@ -117,7 +106,6 @@ export function todayViewData({
   }).map(chapter => chapter.id));
   const allRetained = projection.chapters.length > 0 && retained.size === projection.chapters.length;
 
-  const review = todayReviewSummary(index, snapshot, now);
   let nextReviewDue = review.nextDue;
   const dueChecks = projection.chapters.flatMap(chapter => {
     if (!history.has(chapter.id)) return [];
@@ -126,13 +114,27 @@ export function todayViewData({
     if (due < nextReviewDue) nextReviewDue = due;
     return [];
   }).sort((a, b) => a.due - b.due);
-  const reviewDone = review.count === 0 && dueChecks.length === 0;
+  const checkedChapterIds = new Set(dueChecks.map(({ chapter }) => chapter.id));
+  const dueItems = review.dueItems.filter(item =>
+    item.kind !== 'objective' || !checkedChapterIds.has(item.route?.split('~', 1)[0] ?? ''));
+  const reviewCount = dueItems.length + review.legacyCount;
+  const reviewDone = reviewCount === 0 && dueChecks.length === 0;
   const plan: PlanItem[] = [];
-  if (review.count || reviewDone) {
+  if (reviewCount || reviewDone) {
+    const counts: Record<ReviewKind, number> = { word: 0, ending: 0, objective: 0 };
+    for (const { kind } of dueItems) counts[kind]++;
+    const detail = [
+      counts.word && russianCount(counts.word, ['слово', 'слова', 'слов']),
+      counts.ending && russianCount(counts.ending, ['окончание', 'окончания', 'окончаний']),
+      counts.objective && russianCount(counts.objective, ['правило', 'правила', 'правил']),
+      review.legacyCount && russianCount(review.legacyCount, ['задание урока', 'задания уроков', 'заданий уроков']),
+    ].filter(Boolean).join(', ');
+    const queueMinutes = dueItems.length === review.dueItems.length
+      ? review.minutes : reviewPortion(dueItems, now.getTime()).minutes;
     plan.push({
       title: 'Повторение',
-      detail: reviewDone ? 'На сегодня всё повторено' : russianCount(review.count, ['задание', 'задания', 'заданий']),
-      minutes: Math.ceil(review.count / 2),
+      detail: reviewDone ? 'На сегодня всё повторено' : detail,
+      minutes: Math.ceil(queueMinutes) + Math.ceil(review.legacyCount / 2),
       done: reviewDone,
       destination: { page: 'review' },
     });

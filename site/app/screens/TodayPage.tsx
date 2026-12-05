@@ -149,22 +149,22 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
   sessionMemory: ActiveStudySession;
 }) {
   const { snapshot, accountScope, derived, watermark, status } = learning;
-  const { study: history, preferences: { dailyTarget } } = snapshot;
   const ready = status !== 'loading';
   const [now, setNow] = useState(() => new Date());
   const [retry, setRetry] = useState(0);
+  const [reviewRefresh, setReviewRefresh] = useState(0);
   const [result, setResult] = useState<{
-    history: typeof history; scope: typeof accountScope; dailyTarget: typeof dailyTarget;
+    snapshot: typeof snapshot; scope: typeof accountScope;
     retry: number; data: TodayLoadResult | undefined;
   }>();
 
   useEffect(() => {
     if (!ready) return;
     return subscribeTodayContent(
-      { history, preferences: { dailyTarget }, accountScope, sessionMemory, storage: readingStorage() },
-      data => setResult({ history, scope: accountScope, dailyTarget, retry, data }),
+      { snapshot, accountScope, sessionMemory, storage: readingStorage() },
+      data => setResult({ snapshot, scope: accountScope, retry, data }),
     );
-  }, [history, dailyTarget, accountScope, retry, ready, sessionMemory]);
+  }, [snapshot, accountScope, retry, ready, sessionMemory, reviewRefresh]);
 
   useEffect(() => {
     const update = () => setNow(new Date());
@@ -173,8 +173,8 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
     return () => { window.clearInterval(timer); window.removeEventListener('focus', update); };
   }, []);
 
-  const loaded = ready && result?.history === history && result.scope === accountScope
-    && result.dailyTarget === dailyTarget && result.retry === retry ? result.data : undefined;
+  const loaded = ready && result?.snapshot === snapshot && result.scope === accountScope
+    && result.retry === retry ? result.data : undefined;
   const data = useMemo(() => {
     if (!loaded || !('content' in loaded)) return;
     return todayViewData({
@@ -183,7 +183,10 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
     });
   }, [loaded, snapshot, now, derived, watermark]);
   const nextReviewDue = data?.nextReviewDue ?? Infinity;
-  useEffect(() => scheduleTodayReview(nextReviewDue, () => setNow(new Date())), [nextReviewDue, now]);
+  useEffect(() => scheduleTodayReview(nextReviewDue, () => {
+    setNow(new Date());
+    setReviewRefresh(value => value + 1);
+  }), [nextReviewDue, loaded]);
   if (data) return <TodayPageContent data={data} navigate={navigate} />;
 
   return (
