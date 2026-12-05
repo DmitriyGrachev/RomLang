@@ -1,18 +1,22 @@
-import type {SegmentState} from '../../app/ds/ProgressSegments.tsx';
-
-/** «3 из 12» for the step strip, or undefined when no step is current (loading, summary). */
-export function lessonStepCounter(steps: readonly SegmentState[]): string | undefined {
-  const current = steps.indexOf('current');
-  return current < 0 ? undefined : `${current + 1} из ${steps.length}`;
+/** «3 из 12» for the step strip, or undefined when no step is shown (loading, summary). */
+export function lessonStepCounter(total: number, index: number | undefined): string | undefined {
+  return index === undefined || index < 0 || index >= total ? undefined : `${index + 1} из ${total}`;
 }
 
+/** Kinds whose prompt shows deliberately wrong Romanian or only metalanguage: never read aloud. */
+const silentKinds: ReadonlySet<string> = new Set(['edit', 'explain']);
+
 /**
- * The speakable Romanian part of an exercise prompt, or undefined when there is none
- * or the prompt contains a blank (reading a gap aloud would be noise, not help).
+ * The speakable Romanian part of an exercise prompt, or undefined when there is none, when the
+ * prompt contains a blank, mixes several Romanian fragments with Russian glosses (a voice would
+ * read broken pieces), or belongs to an exercise kind that shows incorrect Romanian.
  */
-export function speakablePrompt(prompt: string): string | undefined {
+export function speakablePrompt(prompt: string, kind?: string): string | undefined {
+  if (kind && silentKinds.has(kind)) return undefined;
   if (/_{2,}|…|\.{3}/u.test(prompt)) return undefined;
   const chunks = prompt.split(/([\p{Script=Latin}\p{M}][^\p{Script=Cyrillic}\n]*)/gu).filter((_, index) => index % 2);
-  const text = chunks.join(' ').replace(/[\s:;—–»”"-]+$/u, '').replace(/^[\s«"“]+/u, '').trim();
+  if (chunks.length !== 1) return undefined;
+  const text = chunks[0].replace(/[\s:;—–»”"-]+$/u, '').replace(/^[\s«"“]+/u, '').trim();
+  if (/[«»—–]/u.test(text)) return undefined;
   return /\p{Letter}{2,}/u.test(text) ? text : undefined;
 }

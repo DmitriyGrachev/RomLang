@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { isLessonShortcut } from "../../lib/course/ds-keyboard.ts";
-import { lessonStepCounter } from "../../lib/course/lesson-chrome.ts";
 import { Button } from "./Button.tsx";
 import { FeedbackBar, type FeedbackBarProps } from "./FeedbackBar.tsx";
 import { ProgressSegments, type SegmentState } from "./ProgressSegments.tsx";
@@ -12,12 +11,14 @@ export type LessonShellProps = {
   title: string;
   steps: readonly SegmentState[];
   stepKey: string | number;
+  /** Optional «3 из 12» label for the current step (visual only: the segments already announce it). */
+  counter?: string;
   feedback: FeedbackBarProps;
   onClose: () => void;
   children?: ReactNode;
 };
 
-export function LessonShell({ title, steps, stepKey, feedback, onClose, children }: LessonShellProps) {
+export function LessonShell({ title, steps, stepKey, counter, feedback, onClose, children }: LessonShellProps) {
   const stage = useRef<HTMLDivElement>(null);
   const getLessonFocus = useCallback((element: HTMLDialogElement) => {
     const action = element.querySelector<HTMLButtonElement>(
@@ -28,7 +29,6 @@ export function LessonShell({ title, steps, stepKey, feedback, onClose, children
   }, []);
   const dialog = useModal(true, getLessonFocus);
   const previousStep = useRef(stepKey);
-  const counter = lessonStepCounter(steps);
 
   useEffect(() => {
     if (previousStep.current === stepKey) return;
@@ -76,7 +76,7 @@ export function LessonShell({ title, steps, stepKey, feedback, onClose, children
           </Button>
           <span className="rl-ds-lesson-title">{title}</span>
           <ProgressSegments steps={steps} />
-          {counter && <span className="rl-ds-lesson-counter">{counter}</span>}
+          {counter && <span className="rl-ds-lesson-counter" aria-hidden="true">{counter}</span>}
         </header>
         <div className="rl-ds-stage" ref={stage} tabIndex={-1}>
           <div className="rl-ds-step">{children}</div>

@@ -24,7 +24,7 @@ import {RomanianText} from '../ds/RomanianText.tsx';
 import {SayButton} from '../ds/SayButton.tsx';
 import {TypedAnswer} from '../ds/TypedAnswer.tsx';
 import {WordBank} from '../ds/WordBank.tsx';
-import {speakablePrompt} from '../../lib/course/lesson-chrome.ts';
+import {lessonStepCounter, speakablePrompt} from '../../lib/course/lesson-chrome.ts';
 import {lessonReturnLabel} from '../shell/routing.ts';
 import {LessonArticle, LessonExample} from './lesson-article.tsx';
 import {lessonLanguageHelp, LessonLanguageHelp, LessonPrompt, loadLessonLanguage} from './lesson-help.tsx';
@@ -223,7 +223,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (exposureId) ids.add(exposureId);
     if (ids.size !== previousSize) saveLessonExposure(accountScope, exposureKey, ids);
   }, [accountScope, base, exposureId, exposureKey, saved]);
-  const promptSpeech = exercise && !exercise.audio ? speakablePrompt(exercise.prompt) : undefined;
+  const promptSpeech = exercise && !exercise.audio ? speakablePrompt(exercise.prompt, exercise.kind) : undefined;
   const hasExercise = Boolean(exercise);
   const [language, setLanguage] = useState<Awaited<ReturnType<typeof loadLessonLanguage>>>();
   const [languageError, setLanguageError] = useState(false);
@@ -460,7 +460,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   } : {state: 'idle', actionLabel: returnLabel, onAction: closeLesson};
 
   return (
-    <LessonShell title={`${chapter.level} · Глава`} steps={segments} stepKey={step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
+    <LessonShell title={`${chapter.level} · Глава`} steps={segments} counter={lessonStepCounter(steps.length, step ? index : undefined)} stepKey={step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
       {step?.kind === 'theory' && (
         <section className="rl-lesson-scene rl-lesson-theory">
           <p className="rl-lesson-label">Теория · {chapter.title}</p>
