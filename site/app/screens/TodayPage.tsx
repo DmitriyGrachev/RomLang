@@ -19,7 +19,9 @@ import { SayButton } from '../ds/SayButton.tsx';
 import '../ds/tokens.css';
 import './today.css';
 
-export function TodayPageContent({ data, navigate }: { data: TodayData; navigate: Navigate }) {
+export function TodayPageContent({ data, navigate, retryReview }: {
+  data: TodayData; navigate: Navigate; retryReview?: () => void;
+}) {
   const { next, done, firstLesson, plan, minutes } = data;
   const startButton = useRef<HTMLButtonElement>(null);
   const reviewButton = useRef<HTMLButtonElement>(null);
@@ -88,7 +90,9 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
                     <strong>{item.title}</strong>
                     {item.detail && <p>{item.detail}</p>}
                   </div>
-                  {!item.done && item.destination !== next?.destination && (
+                  {item.destination.page === 'review' && retryReview ? (
+                    <Button onClick={retryReview}>Повторить</Button>
+                  ) : !item.done && item.destination !== next?.destination ? (
                     <Button
                       ref={item.destination.page === 'review' ? reviewButton : undefined}
                       aria-label={item.destination.page === 'review' ? 'Начать повторение' : `Открыть «${item.title}»`}
@@ -97,7 +101,7 @@ export function TodayPageContent({ data, navigate }: { data: TodayData; navigate
                     >
                       {item.destination.page === 'review' ? <>Начать повторение <kbd aria-hidden="true">R</kbd></> : 'Открыть'}
                     </Button>
-                  )}
+                  ) : null}
                 </li>
               ))}
             </ol>
@@ -187,7 +191,9 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
     setNow(new Date());
     setReviewRefresh(value => value + 1);
   }), [nextReviewDue, loaded]);
-  if (data) return <TodayPageContent data={data} navigate={navigate} />;
+  if (data && loaded && 'content' in loaded) {
+    return <TodayPageContent data={data} navigate={navigate} retryReview={loaded.retryReview} />;
+  }
 
   return (
     <section className="rl-ds rl-today" aria-labelledby="rl-today-title">

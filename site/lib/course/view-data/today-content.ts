@@ -95,9 +95,10 @@ export async function loadTodayContent(
     if (chapter && !chapter.examples?.[0]) return (await readChapter(chapter.id)).chapter.examples[0];
     return chapter?.examples?.[0];
   }
-  const [example, { data: review }] = await Promise.all([
+  const [example, review] = await Promise.all([
     loadExample(),
-    loadProjectedReviewQueue({ projection, index, snapshot, now: Date.now(), accountScope }, readChapter),
+    loadProjectedReviewQueue({ projection, index, snapshot, now: Date.now(), accountScope }, readChapter)
+      .then(({ data }) => data, () => null),
   ]);
   if (!sameRevision()) return;
 
@@ -109,7 +110,7 @@ export async function loadTodayContent(
 }
 
 export type TodayContent = NonNullable<Awaited<ReturnType<typeof loadTodayContent>>>;
-export type TodayLoadResult = { content: TodayContent } | { error: unknown };
+export type TodayLoadResult = { content: TodayContent; retryReview?: () => void } | { error: unknown };
 
 export function subscribeTodayContent(
   request: Request,
@@ -121,7 +122,34 @@ export function subscribeTodayContent(
     const token = ++generation;
     const isCurrent = () => token === generation;
     void loadTodayContent(request, client, isCurrent).then(
-      content => { if (isCurrent() && content) publish({ content }); },
+      content => {
+        if (!isCurrent() || !content) return;
+        if (content.review) {
+          publish({ content });
+          return;
+        }
+
+        const { projection, index } = content;
+        const { snapshot, accountScope } = request;
+        let retrying = false;
+        const retryReview = async () => {
+          if (!isCurrent() || retrying) return;
+          retrying = true;
+          try {
+            const { data: review } = await loadProjectedReviewQueue(
+              { projection, index, snapshot, now: Date.now(), accountScope }, client.loadChapter,
+            );
+            if (isCurrent() && index.contentHash === client.currentContentHash()) {
+              publish({ content: { ...content, review } });
+            }
+          } catch {
+            // Keep the retry action available while the queue is unavailable.
+          } finally {
+            retrying = false;
+          }
+        };
+        publish({ content, retryReview });
+      },
       error => { if (isCurrent()) publish({ error }); },
     );
   }

@@ -106,7 +106,7 @@ export function todayViewData({
   }).map(chapter => chapter.id));
   const allRetained = projection.chapters.length > 0 && retained.size === projection.chapters.length;
 
-  let nextReviewDue = review.nextDue;
+  let nextReviewDue = review?.nextDue ?? Infinity;
   const dueChecks = projection.chapters.flatMap(chapter => {
     if (!history.has(chapter.id)) return [];
     const due = Date.parse(nextStudyReview(chapter.id, snapshot.study, chapter) ?? '');
@@ -114,36 +114,42 @@ export function todayViewData({
     if (due < nextReviewDue) nextReviewDue = due;
     return [];
   }).sort((a, b) => a.due - b.due);
-  const checkedChapterIds = new Set(dueChecks.map(({ chapter }) => chapter.id));
-  const dueItems = review.dueItems.filter(item =>
-    item.kind !== 'objective' || !checkedChapterIds.has(item.route?.split('~', 1)[0] ?? ''));
-  const reviewCount = dueItems.length + review.legacyCount;
-  const reviewDone = reviewCount === 0 && dueChecks.length === 0;
+  const duePlan = dueChecks.map(({ chapter }) => {
+    const destination = chapterCheckTarget(chapter.id, snapshot.study, now, chapter);
+    const title = index.deep.find(item => item.id === chapter.id)?.title ?? chapter.id;
+    return { title: `Проверка главы «${title}»`, minutes: 2, done: false, destination };
+  });
+  const checkedRoutes = new Set(duePlan.map(item => item.destination.id));
+  const dueItems = review?.dueItems.filter(item =>
+    item.kind !== 'objective' || !checkedRoutes.has(item.route?.split('~', 2).join('~') ?? '')) ?? [];
+  const legacyCount = review?.legacyCount ?? 0;
+  const reviewCount = dueItems.length + legacyCount;
+  const reviewDone = !!review && reviewCount === 0 && dueChecks.length === 0;
   const plan: PlanItem[] = [];
-  if (reviewCount || reviewDone) {
+  if (!review) {
+    plan.push({
+      title: 'Повторение', detail: 'Не удалось загрузить повторение', minutes: 0, done: false,
+      destination: { page: 'review' },
+    });
+  } else if (reviewCount || reviewDone) {
     const counts: Record<ReviewKind, number> = { word: 0, ending: 0, objective: 0 };
     for (const { kind } of dueItems) counts[kind]++;
     const detail = [
       counts.word && russianCount(counts.word, ['слово', 'слова', 'слов']),
       counts.ending && russianCount(counts.ending, ['окончание', 'окончания', 'окончаний']),
       counts.objective && russianCount(counts.objective, ['правило', 'правила', 'правил']),
-      review.legacyCount && russianCount(review.legacyCount, ['задание урока', 'задания уроков', 'заданий уроков']),
+      legacyCount && russianCount(legacyCount, ['задание урока', 'задания уроков', 'заданий уроков']),
     ].filter(Boolean).join(', ');
     const queueMinutes = dueItems.length === review.dueItems.length
       ? review.minutes : reviewPortion(dueItems, now.getTime()).minutes;
     plan.push({
       title: 'Повторение',
       detail: reviewDone ? 'На сегодня всё повторено' : detail,
-      minutes: Math.ceil(queueMinutes) + Math.ceil(review.legacyCount / 2),
+      minutes: Math.ceil(queueMinutes) + Math.ceil(legacyCount / 2),
       done: reviewDone,
       destination: { page: 'review' },
     });
   }
-  const duePlan: PlanItem[] = dueChecks.map(({ chapter }) => {
-    const destination = chapterCheckTarget(chapter.id, snapshot.study, now, chapter);
-    const title = index.deep.find(item => item.id === chapter.id)?.title ?? chapter.id;
-    return { title: `Проверка главы «${title}»`, minutes: 2, done: false, destination };
-  });
   plan.push(...duePlan);
 
   let firstLesson = false;

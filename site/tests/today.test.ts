@@ -297,6 +297,26 @@ test('due chapter checks follow scheduler order and remove their rules from the 
   }
 });
 
+test('Today keeps rules for the other mode of a due chapter check', () => {
+  const chapter = projection.chapters.find(chapter => chapter.id === 'G.A0.01')!;
+  const practice = chapter.exercises.find(item => item.objectiveId === chapter.objectives[0].id && item.mode === 'practice')!;
+  const control = chapter.exercises.find(item => item.objectiveId === chapter.objectives[1].id && item.mode === 'control')!;
+  const attemptedAt = new Date(+now - 3 * 86_400_000).toISOString();
+  const study = [
+    { ...studyAttempt(chapter, practice, attemptedAt), status: 'incorrect' as const },
+    studyAttempt(chapter, control, attemptedAt),
+  ];
+  const snapshot = request(study).snapshot;
+  const queue = reviewQueueData({ index, projection, chapters: deepChapterMap, snapshot, now: +now });
+  assert.deepEqual(new Set(queue.dueItems.map(item => item.route)), new Set([
+    'G.A0.01~control~G.A0.01.o1', 'G.A0.01~retention~G.A0.01.o2',
+  ]));
+
+  const { plan } = view(snapshot);
+  assert.deepEqual(plan.filter(item => item.destination.page === 'deep-practice').map(item => item.destination.id), ['G.A0.01~control']);
+  assert.equal(plan.find(item => item.destination.page === 'review')?.detail, '1 правило');
+});
+
 test('the B2 count and label require delayed confirmation of all objectives', () => {
   const controls = first.exercises.filter(item => item.mode === 'control').map(item =>
     studyAttempt(first, item, '2026-11-27T22:00:00Z'));
@@ -448,6 +468,119 @@ test('the menu review count debounces, ignores stale loads and rearms at each de
     const earlierQueue = reviewQueueData({ index, projection, chapters: deepChapterMap, snapshot: earlier, now: Date.now() });
     assert.equal(container.textContent, String(earlierQueue.dueItems.length));
     assert.equal(fetch.mock.callCount(), 3);
+  } finally {
+    await close();
+  }
+});
+
+test('the menu review count recovers without a snapshot change and cancels retries on input change or unmount', async t => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now });
+  const [, transient, unavailable] = projection.chapters;
+  let transientLoads = 0;
+  let unavailableLoads = 0;
+  t.mock.method(globalThis, 'fetch', async (path: string) => {
+    if (path.endsWith(`/deep/${transient.id}.json`) && ++transientLoads === 1) throw new Error('offline');
+    if (path.endsWith(`/deep/${unavailable.id}.json`)) {
+      unavailableLoads++;
+      throw new Error('offline');
+    }
+    return bundleResponse(path);
+  });
+  const baseline = emptySnapshot();
+  baseline.reviews[Object.values(index.lessonExercises).flat()[0]] = { due: today, streak: 1 };
+  const checkedAt = new Date(+now - 3 * 86_400_000).toISOString();
+  const withDueCheck = (chapter: typeof first) => ({
+    ...baseline,
+    study: [studyAttempt(chapter, chapter.exercises.find(item => item.mode === 'control')!, checkedAt)],
+  });
+  const recovering = withDueCheck(transient);
+  const failing = withDueCheck(unavailable);
+  const { container, root, close } = todayRoot();
+  function Counter({ snapshot }: { snapshot: Snapshot }) {
+    return createElement('span', null, String(useReviewCount(snapshot, null, true)));
+  }
+  const show = (snapshot: Snapshot) => act(() => root.render(createElement(Counter, { snapshot })));
+  const tick = (ms: number) => act(async () => { t.mock.timers.tick(ms); await setImmediate(); });
+  try {
+    await show(baseline);
+    await tick(500);
+    assert.equal(container.textContent, '1');
+    await show(recovering);
+    await tick(500);
+    assert.equal(transientLoads, 1);
+    assert.equal(container.textContent, '1');
+    await tick(4_999);
+    assert.equal(transientLoads, 1);
+    await tick(1);
+    assert.equal(transientLoads, 2);
+    assert.equal(container.textContent, '2');
+
+    await show(failing);
+    await tick(500);
+    await tick(5_000);
+    assert.equal(unavailableLoads, 2);
+    assert.equal(container.textContent, '2');
+    await tick(29_999);
+    assert.equal(unavailableLoads, 2);
+    await tick(1);
+    assert.equal(unavailableLoads, 3);
+    await show(baseline);
+    await tick(120_000);
+    assert.equal(unavailableLoads, 3);
+
+    await show(failing);
+    await tick(500);
+    assert.equal(unavailableLoads, 4);
+  } finally {
+    await close();
+  }
+  await tick(5_000);
+  assert.equal(unavailableLoads, 4);
+});
+
+test('Today keeps the lesson, activity and plan when a review chapter fails and retries only the queue', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now });
+  const pending = Promise.withResolvers<Response>();
+  const chapterPath = `/deep/${studyChapter.id}.json`;
+  const requests: string[] = [];
+  t.mock.method(globalThis, 'fetch', async (path: string) => {
+    if (!path.endsWith(chapterPath)) return bundleResponse(path);
+    requests.push(path);
+    if (requests.length === 1) throw new Error('offline');
+    return pending.promise;
+  });
+  const checkedAt = new Date(+now - 3 * 86_400_000).toISOString();
+  const check = studyChapter.exercises.find(item => item.mode === 'control')!;
+  const snapshot = request([studyAttempt(studyChapter, check, checkedAt)]).snapshot;
+  const exerciseId = Object.values(index.lessonExercises).flat()[0];
+  snapshot.attempts[exerciseId] = [legacyAttempt(exerciseId)];
+  snapshot.reviews[exerciseId] = { due: today, streak: 1 };
+  const learning = { snapshot, accountScope: null, status: 'saved' } as Learning;
+  const sessionMemory = new ActiveStudySession();
+  const readSession = t.mock.method(sessionMemory, 'read');
+  const { container, root, close } = todayRoot();
+  try {
+    await act(() => root.render(createElement(TodayPage, {
+      learning, sessionMemory, navigate() { assert.fail('retry must stay on Today'); },
+    })));
+    assert.equal(requests.length, 1);
+    assert(container.findButton('Начать урок'));
+    assert.match(container.textContent, /План на сегодня/);
+    assert.match(container.textContent, /Проверка главы/);
+    assert.match(container.textContent, /Серия1 день/);
+    assert.match(container.textContent, /Не удалось загрузить повторение/);
+    const retry = container.findButton('Повторить');
+    assert(retry);
+
+    await act(() => retry.click());
+    assert.equal(requests.length, 2);
+    assert(container.findButton('Начать урок'));
+    assert.match(container.textContent, /План на сегодня/);
+    await act(async () => pending.resolve(await bundleResponse(requests[1])));
+    assert.equal(readSession.mock.callCount(), 1);
+    assert.doesNotMatch(container.textContent, /Не удалось загрузить повторение/);
+    assert.match(container.textContent, /1 задание урока/);
+    assert(container.findButton('Начать повторение'));
   } finally {
     await close();
   }
