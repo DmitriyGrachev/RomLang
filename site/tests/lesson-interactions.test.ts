@@ -144,6 +144,7 @@ const questionsHeading = 'Вопросы преподавателю';
 const resendQuestionLabel = 'Отправить снова';
 const discardQuestionLabel = 'Убрать из урока';
 const followUpLabel = 'Задать ещё вопрос';
+const restartLabel = 'Начать урок заново';
 const questionText = 'Почему мой ответ не подходит?';
 
 function questionField(tree: ReactNode) {
@@ -681,6 +682,35 @@ test('a live receipt confirms the question and a follow-up gets a new id', async
   reopened.unmount();
 });
 
+test('a reopened question can be resent with the same id after a sync failure', async () => {
+  storage();
+  const {run, flow} = prepareQuestion();
+  press(flow.render(), saveQuestionLabel);
+  const prepared = run.sent.at(-1)!;
+  flow.unmount();
+
+  run.publish({omit: [prepared.id]});
+  const sendPrepared = test.mock.method(run.learning, 'sendPrepared');
+  const reopened = openLesson(single, run.learning);
+  reopened.render();
+  await Promise.resolve();
+  const ready = reopened.render();
+  assert.equal(questionButton(ready, resendQuestionLabel).props.disabled, false);
+  press(ready, resendQuestionLabel);
+  assert.equal(sendPrepared.mock.callCount(), 1);
+
+  run.publish({pending: true});
+  assert.equal(questionButton(reopened.render(), resendQuestionLabel).props.disabled, true);
+  await Promise.resolve();
+  run.learning.status = 'error';
+  const failed = reopened.render();
+  assert.equal(questionButton(failed, resendQuestionLabel).props.disabled, false);
+  press(failed, resendQuestionLabel);
+  assert.deepEqual(sendPrepared.mock.calls.map(call => call.arguments[0].id), [prepared.id, prepared.id]);
+  assert.deepEqual(sendPrepared.mock.calls[0].arguments[0], sendPrepared.mock.calls[1].arguments[0]);
+  reopened.unmount();
+});
+
 test('discard after persistent lookup failures lets a finished lesson reopen as a fresh run', async () => {
   const values = storage();
   const {run, flow} = prepareQuestion();
@@ -701,6 +731,7 @@ test('discard after persistent lookup failures lets a finished lesson reopen as 
   press(failed, discardQuestionLabel);
   // Even pending outbox work can finish independently of the checkpoint.
   run.publish({omit: [question.id], pending: true});
+  run.learning.pendingEventIds = new Set([question.id]);
   feedback(reopened.render()).onAction();
   assert.equal(values.size, 0);
   reopened.unmount();
@@ -738,7 +769,11 @@ test('a guest keeps an unconfirmed question in memory and can discard it after s
   assert.equal(questionField(summary).props.value, questionText);
   assert.equal(descendants(summary).some(node => node.props.children === savedQuestionLabel), false);
   press(summary, discardQuestionLabel);
-  feedback(reopened.render()).onAction();
+  const withoutQuestion = reopened.render();
+  assert.equal(descendants(withoutQuestion).some(node => node.props.children === questionsHeading), false);
+  Object.assign(window, {confirm: () => true});
+  press(withoutQuestion, restartLabel);
+  assert.equal(stepKey(reopened.render()), single.id + ':section:0');
   reopened.unmount();
   assert.equal(readLessonSession(null, lessonStorageKey(null, single.id, bundleFor(single)), buildLessonSteps(single, []), single.id),
     undefined);
@@ -949,20 +984,31 @@ test('retrying a rejected read restores the practice draft after the theory clam
   flow.unmount();
 });
 
-test('a settled absent receipt reopens a finished run on its editable answer', async () => {
-  storage();
+test('closing a finished run keeps a queued final answer and a lost write can be retried on reopen', async () => {
+  const values = storage();
   const {learning, sent, publish} = driver(single);
-  let flow = openLesson(single, learning);
+  const onClose = test.mock.fn();
+  let flow = openLesson(single, learning, onClose);
   feedback(flow.render()).onAction();
   edit(flow.render(), 'aici');
   feedback(flow.render()).onAction();
   const attempt = sent.at(-1)!;
   publish({pending: true});
+  learning.pendingEventIds = new Set([attempt.id]);
   feedback(flow.render()).onAction();
-  assert.equal(stepKey(flow.render()), 'summary');
+  const optimisticSummary = flow.render();
+  assert.equal(stepKey(optimisticSummary), 'summary');
+  assert.ok(find(optimisticSummary, node => node.props.children === restartLabel));
+  feedback(optimisticSummary).onAction();
+  assert.equal(onClose.mock.callCount(), 1);
+  const key = lessonStorageKey(learning.accountScope, single.id, bundleFor(single));
+  const saved = readLessonSession(learning.accountScope, key, buildLessonSteps(single, []), single.id);
+  assert.equal(saved?.receipts[single.exercises[0].id], attempt.id);
+  assert.equal(saved?.drafts[single.exercises[0].id]?.answer, 'aici');
   flow.unmount();
 
   publish({omit: [attempt.id]});
+  learning.pendingEventIds = new Set();
   flow = openLesson(single, learning);
   const waiting = flow.render();
   assert.equal(stepKey(waiting), 'summary');
@@ -978,7 +1024,75 @@ test('a settled absent receipt reopens a finished run on its editable answer', a
   flow = openLesson(single, learning);
   assert.equal(stepKey(flow.render()), single.exercises[0].id);
   assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 1);
+  feedback(flow.render()).onAction();
+  assert.equal(sent.at(-1)?.payload.answer, 'aici');
+  assert.equal(sent.at(-1)?.payload.assisted, true);
+  assert.notEqual(sent.at(-1)?.id, attempt.id);
+  publish({omit: [attempt.id]});
+  feedback(flow.render()).onAction();
+  const confirmedSummary = flow.render();
+  assert.equal(stepKey(confirmedSummary), 'summary');
+  assert.equal(descendants(confirmedSummary).some(node => node.props.children === restartLabel), false);
+  feedback(confirmedSummary).onAction();
+  assert.equal(values.has(key), false);
   flow.unmount();
+});
+
+test('a persistent attempt lookup failure can be cleared by restarting the lesson', async t => {
+  for (const fromSummary of [false, true]) {
+    await t.test(fromSummary ? 'from the summary' : 'from the exercise', async () => {
+      const values = storage();
+      const {learning, sent, publish} = driver(single);
+      const onClose = test.mock.fn();
+      const flow = openLesson(single, learning, onClose);
+      feedback(flow.render()).onAction();
+      edit(flow.render(), 'aici');
+      feedback(flow.render()).onAction();
+      const attempt = sent.at(-1)!;
+      if (fromSummary) {
+        publish({pending: true});
+        feedback(flow.render()).onAction();
+      }
+
+      const receipts = test.mock.fn(async () => { throw new Error('offline'); });
+      learning.receipts = receipts;
+      publish({omit: [attempt.id]});
+      flow.render();
+      await Promise.resolve();
+      const failed = flow.render();
+      const retryLookup = fromSummary ? find(failed, node => typeof node.props.retryLookup === 'function').props.retryLookup
+        : feedback(failed).onAction;
+      (retryLookup as () => void)();
+      flow.render();
+      await Promise.resolve();
+      const failedAgain = flow.render();
+      assert.equal(receipts.mock.callCount(), 2);
+
+      const before = [...sent];
+      const saved = Array.from(values);
+      const snapshot = learning.snapshot;
+      const confirm = test.mock.fn<(message: string) => boolean>(() => false);
+      Object.assign(window, {confirm});
+      press(failedAgain, restartLabel);
+      assert.deepEqual(Array.from(values), saved);
+      assert.equal(stepKey(flow.render()), fromSummary ? 'summary' : single.exercises[0].id);
+      assert.match(confirm.mock.calls[0].arguments[0], /сохранённые в журнале, останутся там/);
+      assert.match(confirm.mock.calls[0].arguments[0], /Неподтверждённые ответы и вопросы/);
+
+      Object.assign(window, {confirm: () => true});
+      press(flow.render(), restartLabel);
+      const fresh = flow.render();
+      assert.equal(stepKey(fresh), single.id + ':section:0');
+      assert.equal(values.size, 0);
+      assert.equal(onClose.mock.callCount(), 0);
+      assert.deepEqual(sent, before);
+      assert.equal(learning.snapshot, snapshot);
+      feedback(fresh).onAction();
+      assert.equal(stepKey(flow.render()), single.exercises[0].id);
+      assert.equal(fieldValue(flow.render()), '');
+      flow.unmount();
+    });
+  }
 });
 
 test('a grade corrected to incorrect after optimistic advance adds the required repair', () => {

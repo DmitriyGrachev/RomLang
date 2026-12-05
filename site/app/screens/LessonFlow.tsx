@@ -10,7 +10,7 @@ import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair} from '../../lib/course/lesson-steps.ts';
 import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonStorageKey,
   lessonReportBudget, missingLessonAnswer, prepareLessonReport, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
-  type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
+  shouldKeepLessonCheckpoint, type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
 import {Button} from '../ds/Button.tsx';
@@ -113,7 +113,8 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     event.chapterId === chapter.id && event.chapterVersion === DEEP_VERSION), [learning.snapshot.study, chapter.id]);
   const theoryRead = chapterHistory.some(event => event.action === 'read');
   const [saved] = useState(() => readLessonSession(accountScope, storageKey, base, chapter.id));
-  const [checkpointState, setSession] = useState(() => saved ?? emptyLessonSession);
+  const [checkpointState, setSession] = useState<LessonSession | null>(() => saved ?? emptyLessonSession);
+  const checkpointSession = checkpointState ?? emptyLessonSession;
   const [restoreTheory, setRestoreTheory] = useState(() =>
     !theoryRead && lastTheoryIndex >= 0 && (saved?.index ?? 0) > lastTheoryIndex);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -124,7 +125,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const [lookupRetry, setLookupRetry] = useState(0);
   const viewed = useRef(false);
   const submitted = useRef<LessonSession>(null);
-  const submittedReport = useRef<LessonSession>(null);
+  const submittingReport = useRef<LessonSession>(null);
   const advanced = useRef<LessonSession>(null);
   const scene = useRef<HTMLElement>(null);
 
@@ -142,9 +143,9 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const history = useMemo(() => new Map(chapterHistory.map(event => [event.id, event])), [chapterHistory]);
   const conflicts = useMemo(() => new Map(learning.conflicts.map(({event, reason}) =>
     [event.id, {evidence: lessonEvidence(event), reason}])), [learning.conflicts]);
-  const reportIds = Object.values(checkpointState.drafts).flatMap(({reportEvent}) =>
+  const reportIds = Object.values(checkpointSession.drafts).flatMap(({reportEvent}) =>
     reportEvent && !(pendingEventIds?.has(reportEvent.id) ?? hasPending) ? [reportEvent.id] : []);
-  const attemptIds = Object.values(checkpointState.receipts).filter(id => !conflicts.has(id));
+  const attemptIds = Object.values(checkpointSession.receipts).filter(id => !conflicts.has(id));
   const missingIds = [...new Set([...attemptIds, ...reportIds])].filter(id => !history.has(id)).join(' ');
   useEffect(() => {
     if (!missingIds || status === 'loading') return;
@@ -161,9 +162,9 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     && lookup.hasPending === hasPending ? lookup : undefined;
   const failedReceiptIds = currentLookup?.error ? new Set(missingIds.split(' ')) : undefined;
   const remote = currentLookup && !currentLookup.error ? currentLookup.events : undefined;
-  const {session, steps, attempts, rejected, savedReports} = useMemo(() => reconcileLessonSession(base, checkpointState, {
+  const {session, steps, attempts, rejected, savedReports} = useMemo(() => reconcileLessonSession(base, checkpointSession, {
     chapterId: chapter.id, history, conflicts, remote, hasPending, pendingEventIds,
-  }), [base, checkpointState, chapter.id, history, conflicts, remote, hasPending, pendingEventIds]);
+  }), [base, checkpointSession, chapter.id, history, conflicts, remote, hasPending, pendingEventIds]);
   // A resumed read can be acknowledged without moving the saved queue position.
   const clamped = restoreTheory && !theoryRead;
   const index = clamped ? lastTheoryIndex : session.revisitId
@@ -171,6 +172,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const step = steps[index];
   const rejection = step && rejected.get(step.id);
   useEffect(() => {
+    if (!checkpointState) return;
     saveLessonSession(accountScope, storageKey, session);
     if (session !== checkpointState) {
       // Commit the reconciled checkpoint so later snapshots cannot bring back discarded IDs.
@@ -187,6 +189,9 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const pending = result?.status === 'pending';
   const waiting = Boolean(practice && session.receipts[practice.id] && !receipt);
   const waitingCount = Object.keys(session.receipts).length - attempts.size;
+  const keepSummaryCheckpoint = !step && shouldKeepLessonCheckpoint(steps, session, {
+    attempts, savedReports, hasPending, pendingEventIds,
+  });
   const lastTheory = index === lastTheoryIndex;
   const answer = receipt?.answer ?? draft.answer;
   const {selected, hint, languageHelp} = draft;
@@ -303,28 +308,42 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   }
 
   function saveReport(entry: NonNullable<typeof practice>) {
-    if (savedReports.has(entry.id) || submittedReport.current === session) return;
+    if (savedReports.has(entry.id) || submittingReport.current === session) return;
     const previous = reportDraft(entry);
     try {
       const next = prepareLessonReport(previous, chapter.id, entry, reportContext(entry, previous));
       if (!next?.reportEvent) return;
-      submittedReport.current = session;
+      submittingReport.current = session;
       if (next !== previous) checkpoint({drafts: {...session.drafts, [entry.id]: next}});
       sendPrepared(next.reportEvent);
       setError('');
     } catch (issue) {
-      submittedReport.current = null;
       setError(issue instanceof Error ? issue.message : 'Не удалось сохранить вопрос.');
+    } finally {
+      // Suppress a duplicate invocation in this turn, even if React has not rendered the queue yet.
+      queueMicrotask(() => {
+        if (submittingReport.current === session) submittingReport.current = null;
+      });
     }
   }
 
   function closeLesson() {
-    const hasUnconfirmedQuestion = Object.entries(session.drafts).some(([id, entry]) =>
-      entry.report?.trim() && !savedReports.has(id));
-    if (!step && !hasUnconfirmedQuestion) {
+    if (!step && !keepSummaryCheckpoint) {
       saveLessonSession(accountScope, storageKey);
     }
     onClose();
+  }
+
+  function restartLesson() {
+    if (!window.confirm('Начать урок заново? Ответы, уже сохранённые в журнале, останутся там. '
+      + 'Неподтверждённые ответы и вопросы, сохранённые на этом устройстве, будут удалены из урока.')) return;
+    saveLessonSession(accountScope, storageKey);
+    advanced.current = null;
+    setSession(null);
+    setRestoreTheory(false);
+    setEditingReport(undefined);
+    setLookup(undefined);
+    setError('');
   }
 
   function renderQuestion(entry: NonNullable<typeof practice>, inSummary = false) {
@@ -461,7 +480,10 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
               onChange={value => editDraft({answer: value.slice(0, 4000)})} />
           )}
           {waiting && (currentLookup?.error
-            ? <p role="alert">{lookupError}</p>
+            ? <>
+              <p role="alert">{lookupError}</p>
+              <Button onClick={restartLesson}>Начать урок заново</Button>
+            </>
             : <p role="status">Ответ ожидает подтверждения.</p>)}
           {session.revisitId === practice.id && !receipt && !waiting && (rejection ?? error) !== missingLessonAnswer
             && <p role="status">{missingLessonAnswer}</p>}
@@ -492,6 +514,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
             {renderQuestion(entry, true)}
           </div>)}
         </section>}
+        {keepSummaryCheckpoint && <Button onClick={restartLesson}>Начать урок заново</Button>}
       </LessonSummary>}
       {account}
       {drawerOpen && <DrawerPanel title="Полное объяснение" open onClose={() => setDrawerOpen(false)}>

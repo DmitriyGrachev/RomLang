@@ -244,6 +244,23 @@ export function firstUnansweredLessonStep(steps: readonly LessonStep[], receipts
   return steps.find(step => step.kind === 'practice' && !Object.hasOwn(receipts, step.id))?.id;
 }
 
+export function shouldKeepLessonCheckpoint(steps: readonly LessonStep[], session: LessonSession, {
+  attempts, savedReports, hasPending, pendingEventIds,
+}: {
+  attempts: ReadonlyMap<string, StudyEvidence>;
+  savedReports: ReadonlySet<string>;
+  hasPending: boolean;
+  pendingEventIds?: ReadonlySet<string>;
+}) {
+  const hasUnconfirmedAnswer = steps.some(step => {
+    if (step.kind !== 'practice') return false;
+    const id = session.receipts[step.id];
+    return !id || !attempts.has(step.id) || (pendingEventIds?.has(id) ?? hasPending);
+  });
+  return hasUnconfirmedAnswer || Object.entries(session.drafts).some(([id, draft]) =>
+    draft.report?.trim() && !savedReports.has(id));
+}
+
 export function reconcileLessonSession(base: readonly LessonStep[], saved: LessonSession, journal: {
   chapterId: string;
   history: ReadonlyMap<string, StudyEvidence>;

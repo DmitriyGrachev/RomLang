@@ -4,7 +4,7 @@ import {publishedCoverage} from '../lib/course/coverage-material.ts';
 import {deepChapters} from '../lib/course/deep.ts';
 import {normalizeDeep} from '../lib/course/deep-grading.ts';
 import type {DeepExercise} from '../lib/course/deep-types.ts';
-import {lessonReportBudget, lessonReportText} from '../lib/course/lesson-session.ts';
+import {emptyLessonDraft, emptyLessonSession, lessonReportBudget, lessonReportText, shouldKeepLessonCheckpoint} from '../lib/course/lesson-session.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonRepair, theoryWordLimit, type LessonStep} from '../lib/course/lesson-steps.ts';
 import {practiceItems} from '../lib/course/practice-draft.ts';
 import {validateStudyPayload} from '../lib/course/study-validation.ts';
@@ -22,6 +22,30 @@ test('the teacher question budget accounts for the complete review payload', () 
   assert.equal(validate(payload).answer, payload);
   assert.throws(() => validate(payload + 'x'), /Проверьте текст ответа/);
   assert.equal(lessonReportBudget('x'.repeat(4000)), 0);
+});
+
+test('finished checkpoints keep unconfirmed attempts and undiscarded questions', () => {
+  const chapter = deepChapters[0];
+  const step = buildLessonSteps(chapter, []).find(step => step.kind === 'practice')!;
+  const receipt = lessonEvidence({id: 'answer', at: '2026-01-01T00:00:00.000Z', type: 'study',
+    payload: {chapterId: chapter.id, action: 'attempt', exerciseId: step.exercise.id, status: 'pending'}});
+  const session = {...emptyLessonSession, index: 1, receipts: {[step.id]: receipt.id}};
+  const journal = {attempts: new Map([[step.id, receipt]]), savedReports: new Set<string>(), hasPending: true};
+  const steps = [step];
+
+  assert.equal(shouldKeepLessonCheckpoint(steps, session, journal), true, 'optimistic grade in the queue');
+  const unrelatedPending = {...journal, pendingEventIds: new Set(['other'])};
+  assert.equal(shouldKeepLessonCheckpoint(steps, session, unrelatedPending), false, 'confirmed self-check');
+  assert.equal(shouldKeepLessonCheckpoint(steps, session, {...unrelatedPending, attempts: new Map()}), true,
+    'receipt lookup unresolved');
+  assert.equal(shouldKeepLessonCheckpoint(steps, {...session, receipts: {}}, unrelatedPending), true,
+    'missing or rejected receipt removed during reconciliation');
+
+  const withQuestion = {...session, drafts: {[step.id]: {...emptyLessonDraft, report: 'Есть вопрос'}}};
+  assert.equal(shouldKeepLessonCheckpoint(steps, withQuestion, unrelatedPending), true);
+  assert.equal(shouldKeepLessonCheckpoint(steps, withQuestion, {...unrelatedPending, savedReports: new Set([step.id])}), false);
+  const discarded = {...withQuestion, drafts: {[step.id]: {...emptyLessonDraft, report: ''}}};
+  assert.equal(shouldKeepLessonCheckpoint(steps, discarded, unrelatedPending), false);
 });
 
 test('all 120 chapters keep every section and practice task, in engine order within each objective', () => {
