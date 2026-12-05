@@ -23,6 +23,12 @@ test('the dock and the mobile bottom bar reserve their space and safe area in th
   assert.match(shellCss, /\.rl-app-shell \.rl-shell-nav\s*\{[^}]*inset:\s*auto 0 0;/);
 });
 
+test('the legacy exercise bar stays flush with the bottom and pads itself by the dock height', () => {
+  assert.match(shellCss, /@media \(width > 760px\)\s*\{\s*\.rl-app-shell\[data-lesson="false"\] \.practice-action-bar\s*\{[^}]*bottom:\s*0;[^}]*padding-bottom:\s*var\(--rl-shell-bottom\)/);
+  const tokens = readFileSync(new URL('../app/ds/tokens.css', import.meta.url), 'utf8');
+  assert.match(tokens, /prefers-reduced-transparency: reduce\) \{[^@]*\.rl-app-shell \.rl-shell-nav\.rl-ds/);
+});
+
 test('the shell renders the sky once, behind the content, and keeps old screens on a solid surface', () => {
   const shell = readFileSync(new URL('../app/shell/AppShell.tsx', import.meta.url), 'utf8');
   assert.equal(shell.match(/<SkyBackdrop \/>/g)?.length, 1);

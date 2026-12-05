@@ -324,11 +324,13 @@
 
 /* No blur available (or the user asked for less transparency): glass becomes a solid surface. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .rl-ds-panel, .rl-shell-nav, .rl-ds-feedback-inner { background: var(--rl-ds-surface); }
+  .rl-ds-panel, .rl-app-shell .rl-shell-nav.rl-ds, .rl-ds-feedback-inner { background: var(--rl-ds-surface); }
+  .rl-ds-feedback:not([data-state="idle"]) .rl-ds-feedback-inner { background: var(--rl-ds-verdict-bg); }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .rl-ds-panel, .rl-shell-nav, .rl-ds-feedback-inner { background: var(--rl-ds-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .rl-ds-panel, .rl-app-shell .rl-shell-nav.rl-ds, .rl-ds-feedback-inner { background: var(--rl-ds-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .rl-ds-feedback:not([data-state="idle"]) .rl-ds-feedback-inner { background: var(--rl-ds-verdict-bg); }
 }
 
 /* ---------- SayButton: a small round dark "play" ---------- */

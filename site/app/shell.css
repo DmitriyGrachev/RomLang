@@ -269,6 +269,22 @@ body:has(.rl-app-shell, .rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-pro
   bottom: var(--rl-shell-bottom);
 }
 
+/*
+ * The old exercise bar is fixed to the viewport (phone.css makes it static under 761px). It stays flush with
+ * the bottom edge and pads itself by the dock height, so the dock floats over its padding instead of the bar
+ * hanging above it.
+ */
+@media (width > 760px) {
+  .rl-app-shell[data-lesson="false"] .practice-action-bar {
+    bottom: 0;
+    padding-bottom: var(--rl-shell-bottom);
+  }
+
+  .rl-app-shell .academy-practice .practice-action-bar {
+    padding-bottom: 0;
+  }
+}
+
 @media (width < 900px) {
   .rl-topbar {
     width: calc(100% - 48px);
