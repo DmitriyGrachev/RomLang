@@ -108,7 +108,7 @@ export function createLearningSyncV2(
 
   function persist(change: LearningCacheUpdate) {
     const {add, remove, addedConflicts, received = []} = change;
-    const reviews = received.filter(event => event.type === 'endingReview' || event.type === 'wordReview');
+    const reviews = received.filter(event => event.type === 'endingReview' || event.type === 'wordReview' || event.type === 'wordExposure');
     if (reviews.length) checkpointReceipts = retainCheckpointReceipts(checkpointReceipts, reviews);
     if (!cache) return Promise.resolve(persistRecovery());
     if (!add?.length && !remove?.length && !addedConflicts?.length && !change.base && !change.ack && !reviews.length) {

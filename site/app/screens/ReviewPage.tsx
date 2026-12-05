@@ -1,21 +1,20 @@
 'use client';
 
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {loadDictionary} from '../../lib/course/content-client.ts';
 import {russianCount} from '../../lib/course/curriculum.ts';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
-import {endingCardMap, gradeEndingAnswer} from '../../lib/course/ending-practice.ts';
+import {endingCardMap} from '../../lib/course/ending-practice.ts';
 import {newLearningEvent} from '../../lib/course/learning-event.ts';
+import {reviewCheckpointKey, reviewCheckpointMaxBytes} from '../../lib/course/round-checkpoint.ts';
 import type {LearningEvent, Level, WordRecallItem} from '../../lib/course/types.ts';
 import {
-  loadReviewQueueData, parseReviewCheckpoint, reviewCheckpointMaxBytes, reviewCheckpointMaxIds,
-  reviewOutcome, reviewPortion, reviewTarget, type ReviewCheckpoint,
+  gradeGuestReview, guestReviewSnapshot, loadReviewQueueData, parseReviewCheckpoint, prepareReviewAnswer,
+  reviewOutcome, reviewPortion, reviewTarget, withReviewWrites, type ReviewCheckpoint,
 } from '../../lib/course/view-data/review.ts';
-import {wordIsAssisted} from '../../lib/course/word-ui.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
-import {useRoundReceipts} from '../components/useRoundReceipts';
 import {Button} from '../ds/Button.tsx';
 import {FeedbackBar} from '../ds/FeedbackBar.tsx';
 import {Panel} from '../ds/Panel.tsx';
@@ -28,6 +27,7 @@ import './review.css';
 type Props = {learning: Learning; navigate: Navigate};
 type Loaded = Awaited<ReturnType<typeof loadReviewQueueData>>;
 type SavedRound = {checkpoint: ReviewCheckpoint; events: LearningEvent[]};
+type SaveRequest = {checkpoint: ReviewCheckpoint; writes?: LearningEvent[]; reload?: boolean};
 type WordDisplay = {ro: string; ru: string; recall?: Pick<WordRecallItem, 'prompt' | 'answers'>};
 
 const names = {word: 'Слова и фразы', ending: 'Окончания и артикли', objective: 'Правила'};
@@ -35,11 +35,18 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', {
   day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: DAILY_STUDY_TIME_ZONE,
 });
 let guestRound: SavedRound | null = null;
-function saveGuestRound(round: SavedRound | null) {
+let guestEvents: LearningEvent[] = [];
+
+function saveGuestProgress(round: SavedRound | null, writes: LearningEvent[]) {
   guestRound = round;
+  if (writes.length) guestEvents = [...guestEvents, ...writes];
+  return guestEvents;
 }
 
 export default function ReviewPage(props: Props) {
+  if (props.learning.accountScope && props.learning.status === 'signin') return <ReviewShell>
+    <Panel className="rl-review-state"><p>Войди в свой аккаунт, чтобы продолжить повторение.</p></Panel>
+  </ReviewShell>;
   if (props.learning.status === 'loading') return <ReviewShell><ReviewLoading /></ReviewShell>;
   return <ReviewScreen key={props.learning.accountScope ?? 'guest'} {...props} />;
 }
@@ -58,23 +65,25 @@ function ReviewLoading() {
 }
 
 function ReviewScreen({learning, navigate}: Props) {
-  const {accountScope, snapshot, status} = learning;
-  const storageKey = accountScope ? `romana:review:v1:${encodeURIComponent(accountScope)}` : null;
-  const {result: receipts, retry: retryReceipts} = useRoundReceipts(
-    storageKey, 'eventIds', reviewCheckpointMaxBytes, reviewCheckpointMaxIds, learning.receipts,
-    status === 'error' ? learning.retry : undefined,
-  );
+  const {accountScope, snapshot: history, status} = learning;
+  const storageKey = accountScope ? reviewCheckpointKey(accountScope) : null;
+  const [localEvents, setLocalEvents] = useState(() => guestEvents);
+  const snapshot = useMemo(() => accountScope ? history : guestReviewSnapshot(history, localEvents),
+    [accountScope, history, localEvents]);
   const [loaded, setLoaded] = useState<Loaded | Error | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
-    if (loaded) return;
     let active = true;
     void loadReviewQueueData(snapshot, Date.now(), accountScope).then(
       data => { if (active) setLoaded(data); },
-      () => { if (active) setLoaded(new Error('Не удалось загрузить очередь.')); },
+      () => {
+        if (active) setLoaded(previous => previous && !(previous instanceof Error) && previous.data.hasHistory
+          ? previous : new Error('Не удалось загрузить очередь.'));
+      },
     );
     return () => { active = false; };
-  }, [accountScope, loaded, snapshot]);
+  }, [accountScope, snapshot, loadAttempt]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -88,67 +97,83 @@ function ReviewScreen({learning, navigate}: Props) {
   }, [navigate]);
 
   let content;
-  if (loaded instanceof Error || receipts instanceof Error) {
-    const problem = loaded instanceof Error ? loaded : receipts as Error;
+  if ((!loaded || loaded instanceof Error) && accountScope && status === 'error') {
+    content = reviewHistoryError(learning);
+  } else if (loaded instanceof Error) {
     content = <Panel className="rl-review-state">
-      <p role="alert">{problem.message}</p>
-      <Button onClick={() => {
-        if (loaded instanceof Error) setLoaded(null);
-        if (receipts instanceof Error) void retryReceipts();
-      }}>Загрузить снова</Button>
+      <p role="alert">{loaded.message}</p>
+      <Button onClick={() => setLoadAttempt(value => value + 1)}>Загрузить снова</Button>
     </Panel>;
-  } else if (!loaded || !receipts) {
+  } else if (!loaded) {
     content = <ReviewLoading />;
   } else {
-    content = <ReviewRound loaded={loaded} receipts={receipts} storageKey={storageKey} learning={learning} navigate={navigate} />;
+    content = <ReviewRound loaded={loaded} storageKey={storageKey} learning={{...learning, snapshot}} navigate={navigate}
+      onGuestEvents={setLocalEvents} />;
   }
   return <ReviewShell>{content}</ReviewShell>;
 }
 
-function ReviewRound({loaded, receipts, storageKey, learning, navigate}: Props & {
+function reviewHistoryError(learning: Learning) {
+  return <Panel className="rl-review-state">
+    <p role="alert">{learning.error || 'Не удалось загрузить историю повторения.'}</p>
+    <Button onClick={() => void learning.retry()}>Повторить</Button>
+  </Panel>;
+}
+
+function storeReviewCheckpoint(key: string, checkpoint: ReviewCheckpoint) {
+  const raw = JSON.stringify(checkpoint);
+  if (raw.length > reviewCheckpointMaxBytes) throw new Error('Подход слишком велик для сохранения.');
+  sessionStorage.setItem(key, raw);
+}
+
+function ReviewRound({loaded, storageKey, learning, navigate, onGuestEvents}: Props & {
   loaded: Loaded;
-  receipts: {raw: string | null; events: LearningEvent[]};
   storageKey: string | null;
+  onGuestEvents: (events: LearningEvent[]) => void;
 }) {
   const {data, index, chapters, now} = loaded;
-  const [round, setRound] = useState<SavedRound>(() => {
-    const raw = storageKey ? receipts.raw : JSON.stringify(guestRound?.checkpoint ?? null);
-    const checkpoint = parseReviewCheckpoint(raw, now);
-    if (checkpoint) return {checkpoint, events: storageKey ? receipts.events : guestRound?.events ?? []};
-    return {
-      checkpoint: {
-        startedAt: now, keys: data.items.map(item => item.key), previousKeys: [], eventIds: [],
-        index: 0, feedback: false, revealed: false,
-      },
-      events: [],
-    };
+  const {lookupReceipts, retry, sendPrepared, whenQueued} = learning;
+  const [round, setRound] = useState<SavedRound | null>(() => {
+    if (!storageKey) return guestRound;
+    try {
+      const checkpoint = parseReviewCheckpoint(sessionStorage.getItem(storageKey), now);
+      return checkpoint ? {checkpoint, events: []} : null;
+    } catch {
+      return null;
+    }
   });
-  const {checkpoint, events} = round;
-  const {keys, index: cursor, revealed, previousKeys} = checkpoint;
-  const receiptIds = new Set(checkpoint.eventIds);
-  const byKey = new Map(events.filter(event => receiptIds.has(event.id)).flatMap(event => {
+  const initialCheckpoint = useMemo<ReviewCheckpoint>(() => ({
+    startedAt: now, keys: data.items.map(item => item.key), previousKeys: [], eventIds: [], index: 0, prepared: [],
+  }), [data.items, now]);
+  const checkpoint = round?.checkpoint ?? initialCheckpoint;
+  const {keys, index: cursor, previousKeys} = checkpoint;
+  const key = keys[cursor];
+  const [request, setRequest] = useState<SaveRequest | null>(() => storageKey && round
+    && (checkpoint.eventIds.length || checkpoint.legacyReveal) ? {checkpoint} : null);
+  const [writeError, setWriteError] = useState('');
+  const actedOn = useRef<ReviewCheckpoint | null>(null);
+  const [pinnedContent, setPinnedContent] = useState<Loaded | null>(() => round ? loaded : null);
+  const byKey = new Map((round?.events ?? []).flatMap(event => {
     const outcome = reviewOutcome(event);
     return outcome ? [[outcome.key, outcome] as const] : [];
   }));
   const outcomes = keys.flatMap(key => byKey.get(key) ?? []);
-  const unconfirmed = checkpoint.eventIds.length - outcomes.length;
-  const feedbackKey = checkpoint.feedback ? keys[cursor - 1] : undefined;
-  const feedback = feedbackKey ? byKey.get(feedbackKey) : undefined;
-  const key = feedback ? feedbackKey! : keys[cursor];
+  const feedback = key && !request && !writeError ? byKey.get(key) : undefined;
+  const revealed = checkpoint.prepared.some(write => write.key === key && write.event.type === 'wordExposure');
   const target = key ? reviewTarget(key) : undefined;
   const seen = new Set([...previousKeys, ...keys]);
   const remaining = data.dueItems.filter(item => !seen.has(item.key)).length;
-  const current = target?.kind === 'objective' ? data.dueItems.find(item => item.key === key) : undefined;
-  const objective = current?.route ? chapters.get(current.route.split('~')[0]) : undefined;
+  const current = target?.kind === 'objective' ? data.dueItems.find(item => item.key === key)
+    ?? pinnedContent?.data.dueItems.find(item => item.key === key) : undefined;
+  const chapterId = current?.route?.split('~')[0];
+  const objective = chapterId ? chapters.get(chapterId) ?? pinnedContent?.chapters.get(chapterId) : undefined;
   const custom = target?.kind === 'word' ? learning.snapshot.customCards[target.refId] : undefined;
   const ending = target?.kind === 'ending' ? endingCardMap.get(target.refId) : undefined;
-  const [dictionary, setDictionary] = useState<Map<string, WordDisplay> | Error | null>(null);
+  const [wordLoad, setWordLoad] = useState<{keys: string[]; contents: Map<string, WordDisplay> | Error} | null>(null);
+  const dictionary = wordLoad?.keys === keys ? wordLoad.contents : null;
   const [dictionaryAttempt, setDictionaryAttempt] = useState(0);
   const [answer, setAnswer] = useState('');
   const [error, setError] = useState('');
-  const [storageError, setStorageError] = useState(false);
-  const submitted = useRef(false);
-  const translationSent = useRef(false);
   const panel = useRef<HTMLDivElement>(null);
   const remember = useRef<HTMLButtonElement>(null);
   const forget = useRef<HTMLButtonElement>(null);
@@ -157,6 +182,67 @@ function ReviewRound({loaded, receipts, storageKey, learning, navigate}: Props &
     ? custom ? (!custom.deleted ? {ro: custom.ro, ru: custom.ru, recall: {prompt: custom.ru, answers: [custom.ro]}} : undefined)
       : dictionary instanceof Map ? dictionary.get(target.refId) : undefined
     : undefined;
+
+  useEffect(() => {
+    if (!storageKey || !request) return;
+    const storage = storageKey;
+    const pending = request;
+    let active = true;
+    async function settle() {
+      let next = pending.checkpoint;
+      if (pending.reload) await retry();
+      const receipts = !pending.writes
+        ? await (next.eventIds.length ? lookupReceipts(next.eventIds) : undefined)
+        : undefined;
+      if (!active) return;
+
+      if (next.legacyReveal) {
+        const target = reviewTarget(next.legacyReveal);
+        const {legacyReveal, ...rest} = next;
+        next = target?.kind === 'word' ? withReviewWrites(rest, legacyReveal, [
+          newLearningEvent('wordExposure', {wordId: target.refId, mode: 'recall'}),
+        ]) : rest;
+        storeReviewCheckpoint(storage, next);
+        setRound({checkpoint: next, events: []});
+      }
+
+      const received = new Map(receipts?.events.map(event => [event.id, event]));
+      const writes = pending.writes ?? next.prepared.map(write => write.event);
+      let sent = false;
+      for (const event of writes) {
+        if (received.has(event.id) && !receipts?.queuedEventIds.has(event.id)) continue;
+        received.set(event.id, sendPrepared(event));
+        sent = true;
+      }
+      if (sent && !await whenQueued()) throw new Error('Не удалось записать ответы в очередь сохранения.');
+      if (!active) return;
+
+      const missing = next.eventIds.filter(id => !received.has(id));
+      if (!pending.writes && missing.length) {
+        // Old checkpoints only stored IDs. Reopen unanswered cards and keep the grades we recovered.
+        const answered = new Set([...received.values()].map(event => reviewOutcome(event)?.key));
+        const firstMissing = next.keys.findIndex((key, index) =>
+          index <= next.index && reviewTarget(key)?.kind !== 'objective' && !answered.has(key));
+        next = {...next, index: firstMissing === -1 ? next.index : firstMissing,
+          eventIds: next.eventIds.filter(id => received.has(id))};
+        storeReviewCheckpoint(storage, next);
+        setError('Некоторые ответы из прежнего подхода нужно ввести снова.');
+      }
+
+      setRound(previous => ({
+        checkpoint: next,
+        events: [...(pending.writes ? previous?.events ?? [] : []), ...received.values()],
+      }));
+      setRequest(null);
+    }
+
+    void settle().catch(problem => {
+      if (!active) return;
+      setWriteError(problem instanceof Error ? problem.message : 'Не удалось сохранить подход.');
+      setRequest(null);
+    });
+    return () => { active = false; };
+  }, [storageKey, request, lookupReceipts, retry, sendPrepared, whenQueued]);
 
   useEffect(() => {
     const levels = new Set<Level>();
@@ -174,112 +260,94 @@ function ReviewRound({loaded, receipts, storageKey, learning, navigate}: Props &
         const recall = new Map(shard.recall.map(item => [item.wordId, item]));
         for (const entry of shard.words) words.set(entry.id, {ro: entry.word, ru: entry.ru, recall: recall.get(entry.id)});
       }
-      setDictionary(words);
+      setWordLoad({keys, contents: words});
     }, () => {
-      if (active) setDictionary(new Error('Не удалось загрузить слова.'));
+      if (active) setWordLoad({keys, contents: new Error('Не удалось загрузить слова.')});
     });
     return () => { active = false; };
   }, [keys, index.fragmentOwners.words, dictionaryAttempt]);
 
   const waitingForWord = target?.kind === 'word' && !custom && !dictionary;
   useEffect(() => {
-    if (waitingForWord || feedback) return;
+    if (waitingForWord || feedback || request) return;
     panel.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus({preventScroll: true});
-  }, [key, waitingForWord, revealed, feedback]);
+  }, [key, waitingForWord, revealed, feedback, request, writeError]);
 
-  function save(next: ReviewCheckpoint, nextEvents = events, completed = false) {
-    const value = {checkpoint: next, events: nextEvents};
-    if (storageKey) {
-      try {
-        if (completed) sessionStorage.removeItem(storageKey);
-        else sessionStorage.setItem(storageKey, JSON.stringify(next));
-      } catch {
-        setStorageError(true);
+  function save(next: ReviewCheckpoint, writes: LearningEvent[] = [], reset = false) {
+    if (actedOn.current === checkpoint || request || writeError) return false;
+    const finished = next.index === next.keys.length && !remaining;
+    try {
+      if (storageKey) {
+        if (finished && !learning.recoveryWarning) sessionStorage.removeItem(storageKey);
+        else storeReviewCheckpoint(storageKey, next);
       }
-    } else {
-      saveGuestRound(completed ? null : value);
+    } catch (problem) {
+      setError(problem instanceof Error ? problem.message : 'Браузер не сохранил место в очереди.');
+      return false;
     }
+    const value = {checkpoint: next, events: [
+      ...(reset ? [] : round?.events ?? []), ...(storageKey ? [] : writes),
+    ]};
+    actedOn.current = checkpoint;
+    setPinnedContent(previous => reset ? loaded : previous ?? loaded);
     setRound(value);
-  }
-
-  function clearCard() {
-    setAnswer('');
     setError('');
-    submitted.current = false;
-    translationSent.current = false;
+    if (storageKey) {
+      if (writes.length) setRequest({checkpoint: next, writes});
+    } else {
+      onGuestEvents(saveGuestProgress(finished ? null : value, writes));
+    }
+    return true;
   }
 
   function next() {
-    const index = feedback ? cursor : cursor + 1;
-    save({...checkpoint, index, feedback: false, revealed: false}, events, index === keys.length && !remaining);
-    clearCard();
+    if (!key) return false;
+    const saved = save({...checkpoint, index: cursor + 1});
+    if (saved) setAnswer('');
+    return saved;
   }
 
-  function expose(wordId: string) {
-    learning.send('wordExposure', {wordId, mode: 'recall'});
+  function write(writes: LearningEvent[]) {
+    if (!key) return;
+    const events = storageKey ? writes : writes.map(event =>
+      gradeGuestReview(event, learning.snapshot, word?.recall?.answers));
+    save(withReviewWrites(checkpoint, key, events), events);
   }
 
   function openTranslation() {
-    if (target?.kind !== 'word' || revealed || translationSent.current) return;
-    translationSent.current = true;
+    if (target?.kind !== 'word' || revealed || actedOn.current === checkpoint) return;
     try {
       // Showing the translation helps the opposite (RU → RO) direction.
-      expose(target.refId);
-      save({...checkpoint, revealed: true});
-      setError('');
+      write([newLearningEvent('wordExposure', {wordId: target.refId, mode: 'recall'})]);
     } catch (problem) {
-      translationSent.current = false;
       setError(problem instanceof Error ? problem.message : 'Не удалось открыть перевод.');
     }
   }
 
   function submit(response: {recalled: boolean} | {reveal: boolean}, now: number) {
-    if (!target || target.kind === 'objective' || feedback || submitted.current) return;
+    if (!target || target.kind === 'objective' || feedback || actedOn.current === checkpoint) return;
     if (target.kind === 'ending' && !ending) return;
     const hasRecall = 'recalled' in response;
     const reveal = 'reveal' in response && response.reveal;
     const typed = reveal ? '' : answer.trim();
     if (hasRecall ? !recognition || !revealed : recognition || (!typed && !reveal)) return;
-    submitted.current = true;
     try {
-      let event: LearningEvent;
-      if (target.kind === 'word') {
-        const {refId: wordId, mode} = target;
-        const assisted = reveal || wordIsAssisted(
-          wordId, mode, new Map(), [], learning.snapshot.wordAttempts[wordId] ?? [], now, learning.snapshot.wordExposures,
-        );
-        event = learning.send('wordReview', {
-          wordId, mode, assisted, ...(hasRecall ? {recalled: response.recalled} : {answer: typed}),
-        });
-      } else {
-        const payload = {cardId: target.refId, answer: typed, assisted: reveal};
-        event = learning.accountScope
-          ? learning.send('endingReview', payload)
-          : newLearningEvent('endingReview', {...payload, result: gradeEndingAnswer(typed, ending!)}, new Date(now).toISOString());
+      if (typed.length > 200) throw new Error('Ответ должен быть не длиннее 200 символов.');
+      const event = prepareReviewAnswer(target, typed, hasRecall ? response.recalled : undefined,
+        reveal || revealed, learning.snapshot, now);
+      const writes = [event];
+      if (target.kind === 'word' && !hasRecall) {
+        // A replay of this answer must grade it before the solution it displays.
+        writes.push(newLearningEvent('wordExposure', {wordId: target.refId, mode: 'recall'}, new Date(now + 1).toISOString()));
       }
-      save({
-        ...checkpoint, index: cursor + 1, eventIds: [...checkpoint.eventIds, event.id],
-        feedback: true, revealed: false,
-      }, [...events, event]);
-      setError('');
+      write(writes);
     } catch (problem) {
-      submitted.current = false;
       setError(problem instanceof Error ? problem.message : 'Не удалось записать ответ.');
-      return;
-    }
-    if (target.kind === 'word' && !hasRecall) {
-      try {
-        expose(target.refId);
-      } catch {
-        setError('Не удалось записать показ ответа.');
-      }
     }
   }
 
   function openObjective() {
-    if (!current?.route) return;
-    next();
-    navigate('deep-practice', current.route);
+    if (current?.route && next()) navigate('deep-practice', current.route);
   }
 
   useEffect(() => {
@@ -301,19 +369,32 @@ function ReviewRound({loaded, receipts, storageKey, learning, navigate}: Props &
   function more() {
     const history = [...seen];
     const portion = reviewPortion(data.dueItems, now, history);
-    setDictionary(null);
-    save({
+    if (save({
       startedAt: checkpoint.startedAt, keys: portion.items.map(item => item.key), previousKeys: history, eventIds: [],
-      index: 0, feedback: false, revealed: false,
-    }, []);
-    clearCard();
+      index: 0, prepared: [],
+    }, [], true)) setAnswer('');
+  }
+
+  if (!round && !data.hasHistory && storageKey) {
+    if (learning.status === 'error') return reviewHistoryError(learning);
+    if (learning.status === 'saving') return <ReviewLoading />;
   }
 
   let card;
-  if (!target) {
+  if (request) {
+    card = <p role="status">Проверяем сохранение подхода…</p>;
+  } else if (writeError) {
+    card = <>
+      <p role="alert">{writeError}</p>
+      <Button data-autofocus="" onClick={() => {
+        setRequest({checkpoint, reload: learning.status === 'error'});
+        setWriteError('');
+      }}>Повторить</Button>
+    </>;
+  } else if (!target) {
     if (keys.length) {
       card = <>
-        <h2>Подход завершён</h2>
+        <h2 tabIndex={-1} data-autofocus="">Подход завершён</h2>
         <dl className="rl-review-results">
           <div><dt>Повторено</dt><dd>{outcomes.length}</dd></div>
           <div><dt>Верно без подсказок</dt><dd>{outcomes.filter(item => !item.self && item.grade.correct && !item.assisted).length}</dd></div>
@@ -347,7 +428,7 @@ function ReviewRound({loaded, receipts, storageKey, learning, navigate}: Props &
   } else if (target.kind === 'word' && !custom && dictionary instanceof Error) {
     card = <>
       <p role="alert">{dictionary.message}</p>
-      <Button onClick={() => { setDictionary(null); setDictionaryAttempt(value => value + 1); }}>Загрузить снова</Button>
+      <Button onClick={() => { setWordLoad(null); setDictionaryAttempt(value => value + 1); }}>Загрузить снова</Button>
     </>;
   } else if (!ending && (!word || (!recognition && !word.recall))) {
     card = <>
@@ -373,7 +454,13 @@ function ReviewRound({loaded, receipts, storageKey, learning, navigate}: Props &
       }} onKeyDown={event => {
         if (event.key === 'Enter' && !isLessonShortcut(event.nativeEvent)) event.preventDefault();
       }}>
-        <TypedAnswer value={answer} onChange={setAnswer} />
+        <TypedAnswer value={answer} onChange={value => {
+          if (!round) {
+            setRound({checkpoint, events: []});
+            setPinnedContent(loaded);
+          }
+          setAnswer(value);
+        }} />
         <div className="rl-review-actions">
           <Button type="submit" variant="primary" disabled={!answer.trim()}>Проверить</Button>
           <Button onClick={() => submit({reveal: true}, Date.now())}>Показать ответ</Button>
@@ -387,14 +474,12 @@ function ReviewRound({loaded, receipts, storageKey, learning, navigate}: Props &
     <Panel className="rl-review-card">
       {target && <header className="rl-review-card-heading">
         <span>{target.kind === 'word' ? (recognition ? 'Узнавание · RO → RU' : 'Вспоминание · RU → RO') : names[target.kind]}</span>
-        <span>{feedback ? cursor : cursor + 1} / {keys.length}</span>
+        <span>{cursor + 1} / {keys.length}</span>
       </header>}
       <div className="rl-review-body">
         {card}
         {error && <p role="alert">{error}</p>}
         {learning.accountScope && learning.status === 'error' && <p role="status">{learning.error}</p>}
-        {storageError && <p role="status">Браузер не сохранил место в очереди.</p>}
-        {unconfirmed > 0 && <p role="status">Не удалось подтвердить ответы из сохранённого подхода · {unconfirmed}</p>}
       </div>
       {feedback && <FeedbackBar state={feedback.grade.correct ? 'ok' : feedback.grade.spelling ? 'warn' : 'bad'}
         title={feedback.self ? (feedback.grade.correct ? 'Помню · самооценка' : 'Не помню · самооценка') : undefined}

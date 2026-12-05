@@ -2,11 +2,15 @@ import {bucharestDay} from '../daily-event.ts';
 import {loadChapter, loadIndex, loadToday, type ContentIndex, type TodayProjection} from '../content-client.ts';
 import type {DeepChapter, StudyEvidence} from '../deep-types.ts';
 import {endingCardMap} from '../ending-practice.ts';
+import {newLearningEvent} from '../learning-event.ts';
+import {createAccumulator, validateEvent, type GradingCatalog} from '../record-engine.ts';
 import {
   endingSource, objectiveQueueSchedules, objectiveSource, selectDailyQueue, wordSource,
   type ReviewItem, type ReviewKind,
 } from '../review-queue.ts';
 import type {Grade, LearningEvent, Snapshot} from '../types.ts';
+import {reviewCheckpointMaxBytes, reviewCheckpointMaxIds, reviewPortionMaxItems} from '../round-checkpoint.ts';
+import {wordIsAssisted} from '../word-ui.ts';
 import {todayReviewSummary} from './today.ts';
 
 export {todayReviewSummary};
@@ -79,8 +83,11 @@ export function reviewQueueData({projection, index, chapters, snapshot, now, acc
 export async function loadReviewQueueData(snapshot: Snapshot, now: number, accountScope: string | null) {
   const [projection, index] = await Promise.all([loadToday(), loadIndex()]);
   const ids = reviewCandidateChapterIds(projection.chapters, snapshot.study, now);
-  const bundles = await Promise.all(ids.map(loadChapter));
-  const chapters = new Map(bundles.map(({chapter}) => [chapter.id, chapter]));
+  const chapters = new Map<string, DeepChapter>();
+  for (let start = 0; start < ids.length; start += 4) {
+    const bundles = await Promise.all(ids.slice(start, start + 4).map(loadChapter));
+    for (const {chapter} of bundles) chapters.set(chapter.id, chapter);
+  }
   return {
     index, chapters, now,
     data: reviewQueueData({projection, index, chapters, snapshot, now, accountScope}),
@@ -113,37 +120,105 @@ export function reviewOutcome(event: LearningEvent) {
   }
 }
 
-// The shortest card takes ten seconds. A portion of 15 minutes holds at most 90 reviews.
-export const reviewCheckpointMaxIds = 90;
-export const reviewCheckpointMaxBytes = 60_000;
+type ReviewWrite = {key: string; event: LearningEvent};
 export type ReviewCheckpoint = {
   startedAt: number;
   keys: string[];
   previousKeys: string[];
   eventIds: string[];
   index: number;
-  feedback: boolean;
-  revealed: boolean;
+  prepared: ReviewWrite[];
+  legacyReveal?: string;
 };
 
 export function parseReviewCheckpoint(raw: string | null, now: number): ReviewCheckpoint | null {
   if (!raw || raw.length > reviewCheckpointMaxBytes) return null;
   try {
-    const saved: ReviewCheckpoint = JSON.parse(raw);
+    const saved: ReviewCheckpoint & {feedback?: boolean; revealed?: boolean} = JSON.parse(raw);
     if (!saved || !Number.isFinite(saved.startedAt) || saved.startedAt > now + 60_000
       || now - saved.startedAt > 7 * 86_400_000
-      || !Array.isArray(saved.keys) || !saved.keys.length || saved.keys.length > reviewCheckpointMaxIds
+      || !Array.isArray(saved.keys) || !saved.keys.length || saved.keys.length > reviewPortionMaxItems
       || !Array.isArray(saved.previousKeys)
       || ![...saved.keys, ...saved.previousKeys].every(key => typeof key === 'string' && reviewTarget(key))
-      || !Array.isArray(saved.eventIds) || saved.eventIds.length > saved.keys.length
-      || !saved.eventIds.every(id => typeof id === 'string')
-      || !Number.isInteger(saved.index) || saved.index < saved.eventIds.length || saved.index > saved.keys.length
-      || typeof saved.feedback !== 'boolean' || (saved.feedback && saved.index === 0)
-      || typeof saved.revealed !== 'boolean') return null;
+      || !Array.isArray(saved.eventIds) || saved.eventIds.length > reviewCheckpointMaxIds
+      || !saved.eventIds.every(id => typeof id === 'string' && /^[a-zA-Z0-9_.:-]{1,100}$/.test(id))
+      || !Number.isInteger(saved.index) || saved.index < 0 || saved.index > saved.keys.length) return null;
+    const {feedback, revealed, ...checkpoint} = saved;
+    if (checkpoint.prepared === undefined) {
+      if (typeof feedback !== 'boolean' || (feedback && !saved.index) || typeof revealed !== 'boolean') return null;
+      if (feedback) checkpoint.index--;
+      if (revealed) checkpoint.legacyReveal = checkpoint.keys[checkpoint.index];
+      checkpoint.prepared = [];
+    }
+    if (!Array.isArray(checkpoint.prepared) || checkpoint.prepared.length > checkpoint.eventIds.length
+      || !checkpoint.prepared.every(write => validReviewWrite(write, checkpoint))) return null;
     // Keep an unfinished portion across days, but allow a completed queue to refill.
-    if (saved.index === saved.keys.length && !saved.feedback && bucharestDay(saved.startedAt) !== bucharestDay(now)) return null;
-    return saved;
+    if (checkpoint.index === saved.keys.length && bucharestDay(saved.startedAt) !== bucharestDay(now)) return null;
+    return checkpoint;
   } catch {
     return null;
   }
+}
+
+function validReviewWrite(write: ReviewWrite, checkpoint: ReviewCheckpoint) {
+  const event = write?.event;
+  if (!event || !checkpoint.keys.includes(write.key) || !checkpoint.eventIds.includes(event.id)
+    || !Number.isFinite(Date.parse(event.at)) || !event.payload) return false;
+  const target = reviewTarget(write.key);
+  if (target?.kind === 'ending') return event.type === 'endingReview' && event.payload.cardId === target.refId;
+  if (target?.kind !== 'word' || event.payload.wordId !== target.refId) return false;
+  return event.type === 'wordExposure' ? event.payload.mode === 'recall'
+    : event.type === 'wordReview' && event.payload.mode === target.mode;
+}
+
+export function withReviewWrites(checkpoint: ReviewCheckpoint, key: string, events: LearningEvent[]) {
+  return {
+    ...checkpoint,
+    eventIds: [...checkpoint.eventIds, ...events.map(event => event.id)],
+    prepared: [...checkpoint.prepared, ...events.map(event => ({key, event}))],
+  };
+}
+
+export function prepareReviewAnswer(
+  target: Exclude<ReturnType<typeof reviewTarget>, undefined | {kind: 'objective'}>,
+  answer: string, recalled: boolean | undefined, helped: boolean, snapshot: Snapshot, now: number,
+) {
+  const at = new Date(now).toISOString();
+  if (target.kind === 'ending') {
+    const elapsed = now - (snapshot.endingReviews[target.refId]?.lastHelpAt ?? -Infinity);
+    return newLearningEvent('endingReview', {
+      cardId: target.refId, answer, assisted: helped || (elapsed >= 0 && elapsed < 86_400_000),
+    }, at);
+  }
+  const {refId: wordId, mode} = target;
+  const assisted = helped || wordIsAssisted(
+    wordId, mode, new Map(), [], snapshot.wordAttempts[wordId] ?? [], now, snapshot.wordExposures,
+  );
+  return newLearningEvent('wordReview', {
+    wordId, mode, assisted, ...(recalled === undefined ? {answer} : {recalled}),
+  }, at);
+}
+
+const guestReviewCatalog: GradingCatalog = {
+  endingCards: endingCardMap, transferPrompt: () => undefined,
+  exercises: new Map(), lessonIds: new Set(), wordIds: new Set(), missions: new Map(), lessonExercises: new Map(),
+};
+
+export function gradeGuestReview(event: LearningEvent, snapshot: Snapshot, answers?: string[]) {
+  const wordId = event.payload.wordId;
+  const catalog = typeof wordId === 'string' ? {
+    ...guestReviewCatalog, wordIds: new Set([wordId]),
+    wordRecall: answers && new Map([[wordId, {answers}]]),
+  } : guestReviewCatalog;
+  return validateEvent(event, catalog, snapshot);
+}
+
+export function guestReviewSnapshot(snapshot: Snapshot, events: LearningEvent[]) {
+  if (!events.length) return snapshot;
+  return createAccumulator(guestReviewCatalog, events, {xpItems: [], snapshot: {
+    ...snapshot, events: [...snapshot.events],
+    endingReviews: {...snapshot.endingReviews}, wordReviews: {...snapshot.wordReviews},
+    wordExposures: {...snapshot.wordExposures},
+    wordAttempts: Object.fromEntries(Object.entries(snapshot.wordAttempts).map(([id, attempts]) => [id, [...attempts]])),
+  }}).snapshot;
 }

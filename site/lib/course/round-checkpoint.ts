@@ -1,6 +1,12 @@
 const maxAge = 7 * 86_400_000;
 const maxSkew = 60_000;
 
+// At ten seconds per card, a 15-minute portion holds at most 90 cards.
+export const reviewPortionMaxItems = 90;
+export const reviewCheckpointMaxIds = reviewPortionMaxItems * 2;
+export const reviewCheckpointMaxBytes = 192_000;
+export const reviewCheckpointKey = (accountScope: string) => `romana:review:v1:${encodeURIComponent(accountScope)}`;
+
 // Event IDs whose receipts are needed to resume a saved round.
 // An expired, future-dated or malformed checkpoint needs none, so the round starts fresh
 // even when receipts cannot be fetched (offline).
