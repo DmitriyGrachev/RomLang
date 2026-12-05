@@ -16,7 +16,12 @@
 }
 
 .rl-today-heading time {
-  text-transform: capitalize;
+  display: block;
+}
+
+/* Only the first letter: "Воскресенье, 6 декабря", not "6 Декабря". */
+.rl-today-heading time::first-letter {
+  text-transform: uppercase;
 }
 
 .rl-today-heading h1 {
@@ -146,7 +151,8 @@
 }
 
 .rl-today-side strong {
-  font: 500 21px/1.2 var(--rl-ds-mono);
+  font: 600 20px/1.2 var(--rl-ds-display);
+  font-variant-numeric: tabular-nums;
 }
 
 .rl-today-side .rl-ds-button {
@@ -190,6 +196,11 @@
 .rl-today-week time {
   display: block;
   text-transform: capitalize;
+}
+
+/* The hidden status text keeps its case: "· без практики". */
+.rl-today-week time > * {
+  text-transform: none;
 }
 
 .rl-today-week time::before {

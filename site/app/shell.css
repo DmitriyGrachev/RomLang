@@ -84,6 +84,11 @@ body:has(.rl-app-shell, .rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-pro
   background: transparent;
 }
 
+/* .rl-ds paints a solid surface; the top bar sits on the sky. */
+.rl-app-shell .rl-topbar.rl-ds {
+  background: transparent;
+}
+
 .rl-shell-brand {
   display: flex;
   align-items: center;
