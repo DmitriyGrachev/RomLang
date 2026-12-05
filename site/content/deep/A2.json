@@ -3909,7 +3909,7 @@
       {
         "wrong": "Este adresa unei hotel.",
         "right": "Este adresa unui hotel.",
-        "why": "Hotel — мужской (или средний) род единственного числа, поэтому «одного отеля» — unui hotel. Unei стоит только перед женскими именами."
+        "why": "Hotel — существительное среднего рода (un hotel, два отеля — două hoteluri); в родительном падеже при неопределённом артикле у него форма unui hotel, как у мужского рода. Unei стоит только перед женскими словами."
       },
       {
         "wrong": "Îi dau cheia vecina.",
@@ -7655,7 +7655,7 @@
       {
         "wrong": "l-am văzut pe Dan.",
         "right": "Nu l-am văzut pe Dan.",
-        "why": "L-am văzut pe Dan. означает «Я видел Дана». Чтобы сохранить смысл отрицания, добавляем nu перед всей группой."
+        "why": "L-am văzut pe Dan значит «Я видел Дана». Чтобы сказать «не видел», nu ставится перед всей группой: nu l-am văzut."
       }
     ],
     "selfExplanation": [
@@ -13403,7 +13403,7 @@
       {
         "wrong": "Câte lapte cumpărăm?",
         "right": "Cât lapte cumpărăm?",
-        "why": "Lapte в этой модели берём как мужской род единственного числа: cât lapte. Câte — форма для множественного числа."
+        "why": "Lapte стоит в единственном числе (неисчисляемое слово), поэтому «сколько» — cât: cât lapte. Câte нужно при множественном числе (câte mere, câte cărți)."
       },
       {
         "wrong": "Câți apă avem?",

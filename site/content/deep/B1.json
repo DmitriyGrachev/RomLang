@@ -2054,7 +2054,7 @@
       {
         "wrong": "I-am trimis lui Andra documentul.",
         "right": "I-am trimis lui Andrei documentul.",
-        "why": "Мужское имя в дативе берёт lui и остаётся в обычной форме: lui Andrei. Форма Andra создана как женская и с lui не сочетается."
+        "why": "Andrei — мужское имя: в дательном падеже перед ним стоит lui, а само имя не меняется: lui Andrei. Andra — женское имя на -a; такие имена получают падежное окончание (Andrei, как Anei, Mariei) и обычно без lui, поэтому «lui Andra» неверно."
       }
     ],
     "selfExplanation": [
@@ -16576,7 +16576,7 @@
       {
         "wrong": "În ciuda ploaie, am plecat.",
         "right": "În ciuda ploii, am plecat.",
-        "why": "După în ciuda имя ставится в генитив: ploii. Ploaie — именительная форма."
+        "why": "После în ciuda имя ставится в генитив: ploii. Ploaie — именительная форма."
       }
     ],
     "selfExplanation": [
