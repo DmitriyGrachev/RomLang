@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {readFile, mkdtemp, rm} from 'node:fs/promises';
 import {register} from 'node:module';
 import {tmpdir} from 'node:os';
@@ -10,7 +11,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import type {Learning} from '../app/components/useLearning';
 import {deepChapters, deepSources} from '../lib/course/deep.ts';
 import {loadIndex} from '../lib/course/content-client.ts';
-import {pageHref} from '../app/shell/routing.ts';
+import {lessonChapterId, pageHref} from '../app/shell/routing.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {readLessonSession, lessonStorageKey} from '../lib/course/lesson-session.ts';
 import {buildLessonSteps, lessonEvidence} from '../lib/course/lesson-steps.ts';
@@ -26,6 +27,7 @@ const {DeepChapterView, DeepPracticeView} = await import('../app/components/Deep
 const {default: TextbookChapter} = await import('../app/components/TextbookChapter.tsx');
 const {LessonArticle} = await import('../app/screens/lesson-article.tsx');
 const {LessonRun} = await import('../app/screens/LessonFlow.tsx');
+const {AppShell} = await import('../app/shell/AppShell.tsx');
 const {ChoiceOptions} = await import('../app/ds/ChoiceOptions.tsx');
 const {TypedAnswer} = await import('../app/ds/TypedAnswer.tsx');
 const {LessonLanguageHelp, loadLessonLanguage, lessonLanguageHelp} = await import('../app/screens/lesson-help.tsx');
@@ -124,6 +126,60 @@ function feedback(tree: ReactNode) {
     onAction: () => void; actionLabel: string; state: string; body?: ReactNode;
   };
 }
+
+test('only an anchored chapter uses the shell Back bar and Escape listener', () => {
+  storage();
+  const renderer = mount();
+  const listen = test.mock.method(window, 'addEventListener');
+  const onExitLesson = test.mock.fn();
+  const render = (id: string) => {
+    const tree = renderer.render(AppShell, {
+      page: 'learn', modalLesson: Boolean(lessonChapterId(id)), sync: null, reviewCount: 0, savedWordCount: 0,
+      navigate, onExitLesson, children: null, saveStatus: 'Прогресс сохранён', signInHref: '/signin', legacyFocus: false,
+    });
+    renderer.commit();
+    return renderToStaticMarkup(tree);
+  };
+  assert.doesNotMatch(render('G.A0.01'), /rl-shell-exit|Назад/);
+  assert.equal(listen.mock.callCount(), 0, 'only the native dialog handles Escape on the modal route');
+  const anchored = render('G.A0.01~section-2');
+  assert.match(anchored, /rl-shell-exit/);
+  assert.match(anchored, /Назад/);
+  assert.match(anchored, /Прогресс сохранён/);
+  assert.match(anchored, /href="\/signin"/);
+  assert.equal(listen.mock.callCount(), 1);
+  assert.equal(listen.mock.calls[0].arguments[0], 'keydown');
+  renderer.unmount();
+});
+
+test('the teacher question disclosure has at least 4.5:1 contrast in light and dark', () => {
+  const css = readFileSync(new URL('../app/screens/lesson.css', import.meta.url), 'utf8');
+  const tokens = readFileSync(new URL('../app/ds/tokens.css', import.meta.url), 'utf8');
+  const foreground = css.match(/\.rl-lesson-scene > details > summary\s*\{[^}]*color:\s*var\((--rl-ds-[\w-]+)\)/)?.[1];
+  assert.ok(foreground);
+  const background = tokens.match(/\.rl-ds\s*\{[^}]*background:\s*var\((--rl-ds-[\w-]+)\)/)?.[1];
+  assert.ok(background);
+  const luminance = (hex: string) => {
+    const [r, g, b] = [0, 2, 4].map(start => {
+      const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const palettes = [...tokens.matchAll(/\{([^{}]*--rl-ds-scheme:\s*(light|dark);[^{}]*)\}/g)];
+  assert.deepEqual(palettes.map(match => match[2]), ['light', 'dark', 'dark']);
+  for (const [, palette, theme] of palettes) {
+    const color = (token: string) => {
+      const hex = palette.match(new RegExp(`${token}:\\s*#([0-9a-fA-F]{6});`))?.[1];
+      assert.ok(hex, token);
+      return luminance(hex);
+    };
+    const a = color(foreground);
+    const b = color(background);
+    const contrast = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    assert.ok(contrast >= 4.5, `${theme}: ${contrast.toFixed(2)}:1`);
+  }
+});
 
 function openLesson(chapter: DeepChapter, learning: Learning, onClose = navigate) {
   const renderer = mount();
@@ -310,7 +366,7 @@ test('the lesson journals opening and only the last theory acknowledgement, then
   const summary = find(flow.render(), node => Boolean(node.props.results));
   assert.deepEqual(summary.props.results, {firstRight: 2, total: 5, pending: 1});
   const html = renderToStaticMarkup((summary.type as (props: Node['props']) => ReactNode)(summary.props));
-  assert.match(html, /С первого раза<\/dt><dd>2 из 5/);
+  assert.match(html, /Верно без подсказок в новых заданиях<\/dt><dd>2 из 5/);
   assert.doesNotMatch(html, /Очки за урок/);
   assert.match(html, /На самопроверке<\/dt><dd>1/);
   assert.match(html, /Повторено заданий<\/dt><dd>1/);
@@ -371,6 +427,45 @@ test('a missing snapshot receipt is restored by its exact ID and the checkpoint 
 });
 
 const single = {...fixture, sections: fixture.sections.slice(0, 1), exercises: fixture.exercises.slice(0, 1)};
+
+test('the teacher question survives reload before and after sending it exactly once', () => {
+  storage();
+  const {learning, publish, sent} = driver(single);
+  const reviews = () => sent.filter(event => event.payload.action === 'review');
+  let flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  publish();
+  edit(flow.render(), 'greșit');
+  feedback(flow.render()).onAction();
+  publish();
+  const field = () => find(flow.render(), node => node.type === 'textarea');
+  const question = 'Допустим ли мой вариант в разговоре?';
+  const change = (value: string) =>
+    (field().props.onChange as (event: {currentTarget: {value: string}}) => void)({currentTarget: {value}});
+  const reopen = () => {
+    flow.unmount();
+    flow = openLesson(single, learning);
+  };
+
+  change('ă'.repeat(4001));
+  reopen();
+  assert.equal(field().props.value, 'ă'.repeat(4000));
+  change(question);
+  assert.equal(reviews().length, 0);
+  reopen();
+  assert.equal(field().props.value, question);
+  press(flow.render(), 'Сохранить вопрос к проверке');
+  assert.equal(reviews().length, 1);
+  assert.equal(reviews()[0].payload.answer, `Мой ответ: greșit\nВопрос к проверке: ${question}`);
+  publish();
+  reopen();
+  assert.equal(field().props.value, question);
+  const saved = find(flow.render(), node => node.props.children === 'Вопрос записан в журнал');
+  assert.equal(saved.props.disabled, true);
+  (saved.props.onClick as () => void)();
+  assert.equal(reviews().length, 1);
+  flow.unmount();
+});
 const stepKey = (tree: ReactNode) => find(tree, node => typeof node.props.stepKey === 'string').props.stepKey;
 const fieldValue = (tree: ReactNode) => find(tree, node => node.type === TypedAnswer).props.value;
 

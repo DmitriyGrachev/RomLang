@@ -28,7 +28,7 @@ export function initialize(data) {
 export function resolve(specifier, context, nextResolve) {
   const parent = context.parentURL;
   if (lessonInteractions && parent?.startsWith(site.href)) {
-    if (specifier === 'react' && ['screens/LessonFlow.tsx', 'components/DeepCourse.tsx', 'components/TextbookChapter.tsx',
+    if (specifier === 'react' && ['screens/LessonFlow.tsx', 'shell/AppShell.tsx', 'components/DeepCourse.tsx', 'components/TextbookChapter.tsx',
       'components/useRoundReceipts.ts']
       .some(path => parent === new URL(path, app).href)) {
       return nextResolve(new URL('lesson-hook-harness.mjs', import.meta.url).href, context);

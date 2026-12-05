@@ -62,6 +62,12 @@ export function lessonChapterId(id: string | undefined): string | undefined {
   return chapterId && rest.length === 0 && (anchor === undefined || anchor === 'study') ? chapterId : undefined;
 }
 
+export function lessonReturnLabel(fromPage?: string): string {
+  if (fromPage === 'course') return 'Вернуться к пути';
+  if (fromPage === 'today') return 'Вернуться к Сегодня';
+  return 'Закрыть урок';
+}
+
 export function writeLocation(
   history: Pick<History, 'state' | 'pushState' | 'replaceState'>,
   from: Location,

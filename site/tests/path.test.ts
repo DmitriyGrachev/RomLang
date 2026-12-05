@@ -86,6 +86,14 @@ test('all chapters are available to a new learner, with a prerequisite hint and 
   assert.doesNotMatch(output, /\bdisabled\b/);
 });
 
+test('Path opens a chapter in the lesson after a practice answer', () => {
+  const study = [attempt(first.id, first.exercises.find(exercise => exercise.mode === 'practice')!)];
+  const sections = sectionsFor(first.level, study);
+  const chapter = sections.flatMap(section => section.entries).find(entry => entry.chapter.id === first.id)!;
+  const lesson = chapter.rows.find(row => row.key === 'lesson')!.actions[0];
+  assert.deepEqual(pathDestination(lesson, index, {...snapshot, study}, now), {page: 'learn', id: first.id});
+});
+
 test('next chapter and progress match CourseOverview for diagnostics, reference views, practice and a completed course', () => {
   const check = attempt(diagnostic.id, diagnostic.exercises.find(ex => ex.mode === 'control')!);
   const reference: StudyEvidence = { ...check, id: 'reference', action: 'view', viewIntent: 'reference' };

@@ -110,7 +110,7 @@ test('the first lesson has one start action and the loading shell renders with s
   assert.match(shell, /Загружаем план на сегодня/);
 });
 
-test('reading or an initial practice answer opens a new practice session at the daily target', () => {
+test('Today continues an interrupted lesson after reading or practice without a saved legacy round', () => {
   const read: StudyEvidence = { ...visit(studyChapter), action: 'read' };
   const practice = studyAttempt(studyChapter, studyChapter.exercises.find(item => item.mode === 'practice')!);
   for (const event of [read, practice]) {
@@ -118,8 +118,9 @@ test('reading or an initial practice answer opens a new practice session at the 
     snapshot.preferences.dailyTarget = 15;
     snapshot.study = [event];
     const data = view(snapshot);
-    assert.deepEqual(data.next?.destination, { page: 'session', id: 'G.A1.03~15' }, event.action);
-    assert.equal(data.plan.find(item => item.destination.page === 'session')?.destination, data.next?.destination);
+    assert.equal(data.next?.action, 'Продолжить урок', event.action);
+    assert.deepEqual(data.next?.destination, { page: 'learn', id: 'G.A1.03' }, event.action);
+    assert.equal(data.plan.find(item => item.destination.page === 'learn')?.destination, data.next?.destination);
   }
 });
 

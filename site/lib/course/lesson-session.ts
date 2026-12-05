@@ -26,6 +26,8 @@ export type LessonDraft = {
   hint: boolean;
   languageHelp: boolean;
   retryAssisted?: boolean;
+  report?: string;
+  reportSaved?: true;
 };
 export type LessonSession = {
   // The regular queue position also keeps reached repairs in place during a revisit.
@@ -39,6 +41,7 @@ export type LessonSession = {
 const guestDrafts = new Map<string, string>();
 const eventId = /^[a-zA-Z0-9_.:-]{1,100}$/;
 export const emptyLessonDraft: LessonDraft = {answer: '', selected: [], hint: false, languageHelp: false};
+export const lessonReportLimit = 4000;
 export const emptyLessonSession: LessonSession = {index: 0, drafts: {}, receipts: {}, repairIds: []};
 export const missingLessonAnswer = 'Этот ответ не сохранился на сервере — ответьте ещё раз';
 
@@ -102,11 +105,14 @@ function record(value: unknown): value is Record<string, unknown> {
 }
 
 function validDraft(draft: unknown, step: LessonStep | undefined): draft is LessonDraft {
-  if (!record(draft) || Object.keys(draft).some(key => !['answer', 'selected', 'hint', 'languageHelp', 'retryAssisted'].includes(key))
+  if (!record(draft) || Object.keys(draft).some(key =>
+    !['answer', 'selected', 'hint', 'languageHelp', 'retryAssisted', 'report', 'reportSaved'].includes(key))
     || typeof draft.answer !== 'string' || draft.answer.length > 4000
     || !Array.isArray(draft.selected) || new Set(draft.selected).size !== draft.selected.length
     || typeof draft.hint !== 'boolean' || typeof draft.languageHelp !== 'boolean'
-    || (draft.retryAssisted !== undefined && typeof draft.retryAssisted !== 'boolean')) return false;
+    || (draft.retryAssisted !== undefined && typeof draft.retryAssisted !== 'boolean')
+    || (draft.report !== undefined && (typeof draft.report !== 'string' || draft.report.length > lessonReportLimit))
+    || (draft.reportSaved !== undefined && (draft.reportSaved !== true || !draft.report?.trim()))) return false;
   if (step?.kind !== 'practice') return !draft.answer && !draft.selected.length && !draft.hint && !draft.languageHelp && !draft.retryAssisted;
   const options = step.choices ?? (step.exercise.tokens && orderedOptions(step.exercise.tokens, step.id)) ?? [];
   if (!options.length) return !draft.selected.length;
@@ -124,9 +130,12 @@ function recoveredDraft(draft: unknown, step: PracticeStep): LessonDraft {
   if (validDraft(draft, step)) return draft.retryAssisted === false ? {...draft, retryAssisted: true} : draft;
   const flags = record(draft) ? {hint: draft.hint === true, languageHelp: draft.languageHelp === true} : {};
   const answer = record(draft) && typeof draft.answer === 'string' && draft.answer.length <= 4000 ? draft.answer : '';
+  const report: Partial<LessonDraft> = record(draft) && typeof draft.report === 'string' && draft.report.length <= lessonReportLimit
+    ? {report: draft.report, reportSaved: draft.reportSaved === true && draft.report.trim() ? true : undefined}
+    : {};
   const selected = answer ? lessonAnswerSelection(step, answer) : null;
-  return selected ? {...emptyLessonDraft, ...flags, answer, selected, retryAssisted: true}
-    : {...emptyLessonDraft, ...flags, retryAssisted: true};
+  return selected ? {...emptyLessonDraft, ...flags, ...report, answer, selected, retryAssisted: true}
+    : {...emptyLessonDraft, ...flags, ...report, retryAssisted: true};
 }
 
 export function lessonRepairs(steps: readonly LessonStep[], ids: readonly string[]): PracticeStep[] {
@@ -137,8 +146,8 @@ export function lessonRepairs(steps: readonly LessonStep[], ids: readonly string
 export function readLessonSession(scope: string | null, key: string, steps: readonly LessonStep[]): LessonSession | undefined {
   try {
     const raw = scope ? window.sessionStorage.getItem(key) : guestDrafts.get(key);
-    // Each practice can have a base and a repair draft of up to 4,000 characters.
-    if (!raw || raw.length > 100_000 + steps.length * 2 * 24_000) return;
+    // Both the base and repair may contain an answer and a question of 4,000 characters each.
+    if (!raw || raw.length > 100_000 + steps.length * 2 * 48_000) return;
     const saved = JSON.parse(raw) as LessonSession & {draft?: unknown};
     if (!record(saved) || !Array.isArray(saved.repairIds)
       || new Set(saved.repairIds).size !== saved.repairIds.length || !record(saved.receipts)) return;
@@ -194,7 +203,7 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
     const receipt = history.get(id) ?? remote?.get(id);
     if (!conflict && matchesLessonReceipt(receipt, chapterId, step)) {
       attempts.set(step.id, receipt);
-      if (!hasPending && Object.hasOwn(drafts, step.id)) {
+      if (!hasPending && Object.hasOwn(drafts, step.id) && !drafts[step.id].report) {
         if (drafts === saved.drafts) drafts = {...drafts};
         delete drafts[step.id];
       }

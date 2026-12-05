@@ -115,3 +115,11 @@
 .rl-lesson-report {
   margin-block: .5rem;
 }
+
+.rl-lesson-scene > details > summary {
+  color: var(--rl-ds-ink);
+}
+
+.rl-lesson-account .edition-save {
+  color: inherit;
+}

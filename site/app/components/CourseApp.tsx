@@ -35,7 +35,7 @@ import {dueReviewSummary} from '../../lib/course/round';
 import {countSavedDictionaryWords} from '../../lib/course/cards';
 import {chatGPTSignInPath} from '../../lib/auth-paths';
 import {AppShell} from '../shell/AppShell';
-import {pageHref,readLocation,writeLocation,lessonChapterId} from '../shell/routing';
+import {pageHref,readLocation,writeLocation,lessonChapterId,lessonReturnLabel} from '../shell/routing';
 const EndingTrainer=lazy(()=>import('./EndingTrainer'));
 const ReviewView=lazy(()=>import('./ReviewView'));
 const LifeView=lazy(()=>import('./LifeView'));
@@ -69,6 +69,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
  const {accountScope}=learning;
  const search=useSyncExternalStore(subscribeRoute,currentSearch,serverSearch);
  const loc=useMemo(()=>readLocation(search),[search]);
+ const chapterId=loc.page==='learn'?lessonChapterId(loc.id):undefined;
  const sync=new URLSearchParams(search).get('sync');
  const [sessionMemory]=useState(()=>new ActiveStudySession());
  const guest=accountScope===null&&learning.status!=='loading';
@@ -103,15 +104,24 @@ export function CourseWorkspace({learning}:{learning:Learning}){
   if(!options?.replace)window.scrollTo({top:0,behavior:'instant'});
  };
  const focus=['session','lesson','review','words','endings','clinic','life','examB2','deep-practice','diagnostic','exam-lab'].includes(loc.page);
+ const saveStatus=<span className="edition-save" aria-live="polite">{learning.status==='saved'?<Check size={14}/>:<Cloud size={14}/>} {guest?'Вход не выполнен':learning.conflicts.length?'Есть ответы для разбора':learning.status==='loading'?'Загружаем прогресс':learning.status==='saved'?'Прогресс сохранён':learning.status==='saving'?'Сохраняем…':learning.status==='signin'?'Войдите для сохранения':'Есть несохранённые ответы'}</span>;
  const primary=()=>{
+  if(chapterId){
+   const returnLabel=lessonReturnLabel(typeof window==='undefined'?undefined:history.state?.from?.page);
+   const account=<div className="rl-shell-account rl-lesson-account">{saveStatus}
+    {(guest||learning.status==='signin')&&<a href={signInHref} target="_top">Войти для сохранения прогресса</a>}
+   </div>;
+   return <Suspense fallback={<p role="status">Открываем урок…</p>}>
+    <LessonFlow key={chapterId} chapterId={chapterId} learning={learning} navigate={navigate} onClose={exitLesson}
+      returnLabel={returnLabel} account={account}/>
+   </Suspense>;
+  }
   if(learning.status==='loading')return <div className="loading-state">Загружаем твой курс…</div>;
   switch(loc.page){
    case 'today':return <TodayPage learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
    case 'session':return <LearningSession sessionMemory={sessionMemory} key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'contexts':return <ContextLibrary navigate={navigate}/>;
-   case 'learn':{const chapterId=lessonChapterId(loc.id);
-    if(chapterId)return <Suspense fallback={<p role="status">Открываем урок…</p>}><LessonFlow key={chapterId} chapterId={chapterId} learning={learning} navigate={navigate} onClose={exitLesson}/></Suspense>;
-    return <DeepChapterView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate}/>;}
+   case 'learn':
    case 'deep':return <DeepChapterView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'grammar-guide':return <GrammarSystemGuide navigate={navigate}/>;
    case 'deep-practice':return <DeepPracticeView key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
@@ -142,8 +152,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'course':default:return <PathPage learning={learning} navigate={navigate} levelId={loc.id}/>;
   }
  };
- const saveStatus=<span className="edition-save" aria-live="polite">{learning.status==='saved'?<Check size={14}/>:<Cloud size={14}/>} {guest?'Вход не выполнен':learning.conflicts.length?'Есть ответы для разбора':learning.status==='loading'?'Загружаем прогресс':learning.status==='saved'?'Прогресс сохранён':learning.status==='saving'?'Сохраняем…':learning.status==='signin'?'Войдите для сохранения':'Есть несохранённые ответы'}</span>;
- return <RomanianTextProvider learning={learning} resetKey={loc.page+'~'+(loc.id??'')}><AppShell page={loc.page} sync={sync} reviewCount={reviewSummary?.count ?? 0} savedWordCount={savedWordCount} navigate={navigate} onExitLesson={exitLesson} saveStatus={saveStatus} signInHref={guest ? signInHref : null} legacyFocus={focus}>
+ return <RomanianTextProvider learning={learning} resetKey={loc.page+'~'+(loc.id??'')}><AppShell page={loc.page} modalLesson={Boolean(chapterId)} sync={sync} reviewCount={reviewSummary?.count ?? 0} savedWordCount={savedWordCount} navigate={navigate} onExitLesson={exitLesson} saveStatus={saveStatus} signInHref={guest ? signInHref : null} legacyFocus={focus}>
     {learning.status==='error'||(!guest&&learning.status==='signin')?<div className="sync-banner" role="alert"><span>{learning.error}</span>{guest||learning.status==='signin'?<a href={signInHref} target="_top">Войти через ChatGPT <ArrowRight size={16}/></a>:<button onClick={learning.retry}>Повторить сохранение</button>}</div>:null}
    {learning.recoveryWarning?<div className="sync-banner" role="alert">{learning.recoveryWarning}</div>:null}
    {learning.provisional?<div className="sync-banner" role="status">Показан предварительный прогресс. После сверки с сервером результаты обновятся.</div>:null}

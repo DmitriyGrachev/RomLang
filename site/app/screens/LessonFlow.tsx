@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {ContentLoadError, loadChapter, loadIndex} from '../../lib/course/content-client.ts';
 import {dailyStudyActivity} from '../../lib/course/daily-study.ts';
 import {DEEP_VERSION, gradeDeepAnswer} from '../../lib/course/deep-grading.ts';
@@ -9,7 +9,7 @@ import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair} from '../../lib/course/lesson-steps.ts';
 import {emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonStorageKey,
-  missingLessonAnswer, readLessonSession, reconcileLessonSession, saveLessonSession,
+  lessonReportLimit, missingLessonAnswer, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
   type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
@@ -23,6 +23,7 @@ import {RomanianText} from '../ds/RomanianText.tsx';
 import {SayButton} from '../ds/SayButton.tsx';
 import {TypedAnswer} from '../ds/TypedAnswer.tsx';
 import {WordBank} from '../ds/WordBank.tsx';
+import {lessonReturnLabel} from '../shell/routing.ts';
 import {LessonArticle, LessonExample} from './lesson-article.tsx';
 import {lessonLanguageHelp, LessonLanguageHelp, LessonPrompt, loadLessonLanguage} from './lesson-help.tsx';
 import '../ds/tokens.css';
@@ -39,19 +40,23 @@ function chapterLoadMessage(error: unknown) {
   return 'Не удалось загрузить главу.';
 }
 
-export default function LessonFlow({chapterId, learning, navigate, onClose}: {
+export default function LessonFlow({chapterId, learning, navigate, onClose, returnLabel, account}: {
   chapterId: string;
   learning: Learning;
   navigate: Navigate;
   /** Leaves the lesson; the shell returns to where the learner came from. Defaults to «Сегодня». */
   onClose?: () => void;
+  returnLabel?: string;
+  account?: ReactNode;
 }) {
   return <LoadLesson key={JSON.stringify([learning.accountScope, chapterId])} chapterId={chapterId}
-    learning={learning} navigate={navigate} onClose={onClose ?? (() => navigate('today'))} />;
+    learning={learning} navigate={navigate} onClose={onClose ?? (() => navigate('today'))}
+    returnLabel={returnLabel ?? lessonReturnLabel(onClose ? undefined : 'today')} account={account} />;
 }
 
-function LoadLesson({chapterId, learning, navigate, onClose}: {
+function LoadLesson({chapterId, learning, navigate, onClose, returnLabel, account}: {
   chapterId: string; learning: Learning; navigate: Navigate; onClose: () => void;
+  returnLabel: string; account?: ReactNode;
 }) {
   const [load, setLoad] = useState<LoadState>(null);
   const [retry, setRetry] = useState(0);
@@ -66,7 +71,8 @@ function LoadLesson({chapterId, learning, navigate, onClose}: {
   }, [chapterId, retry]);
 
   if (load && 'bundle' in load && learning.status !== 'loading') {
-    return <LessonRun bundle={load.bundle} learning={learning} onClose={onClose} navigate={navigate} />;
+    return <LessonRun bundle={load.bundle} learning={learning} onClose={onClose} navigate={navigate}
+      returnLabel={returnLabel} account={account} />;
   }
 
   const error = load && 'error' in load ? load.error : undefined;
@@ -79,6 +85,7 @@ function LoadLesson({chapterId, learning, navigate, onClose}: {
       },
     }}>
       <p role={error ? 'alert' : 'status'}>{error ?? 'Загружаем главу…'}</p>
+      {account}
     </LessonShell>
   );
 }
@@ -91,8 +98,9 @@ type ReceiptLookup = {
   hasPending: boolean;
 } & ({events: Map<string, StudyEvidence>; error?: false} | {error: true});
 
-export function LessonRun({bundle, learning, onClose, navigate}: {
+export function LessonRun({bundle, learning, onClose, navigate, returnLabel = lessonReturnLabel(), account}: {
   bundle: ChapterBundle; learning: Learning; onClose: () => void; navigate?: Navigate;
+  returnLabel?: string; account?: ReactNode;
 }) {
   const {chapter, coverage, visuals, sources} = bundle;
   const {accountScope, receipts, send, status, hasPending, snapshot} = learning;
@@ -110,8 +118,6 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [chapterTitles, setChapterTitles] = useState<ReadonlyMap<string, string>>();
   const [error, setError] = useState('');
-  const [report, setReport] = useState('');
-  const [reportSaved, setReportSaved] = useState(false);
   const [lookup, setLookup] = useState<ReceiptLookup>();
   const [lookupRetry, setLookupRetry] = useState(0);
   const viewed = useRef(false);
@@ -176,7 +182,7 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
   const waitingCount = Object.keys(session.receipts).length - attempts.size;
   const lastTheory = index === lastTheoryIndex;
   const answer = receipt?.answer ?? draft.answer;
-  const {selected, hint, languageHelp} = draft;
+  const {selected, hint, languageHelp, report = '', reportSaved} = draft;
   const tokens = practice && exercise?.tokens ? orderedOptions(exercise.tokens, practice.id) : undefined;
   const confirmedSelection = receipt && practice ? lessonAnswerSelection(practice, answer) : undefined;
   const romanianChoices = exercise?.choicesInRomanian ?? !practice?.choices?.some(choice => /\p{Script=Cyrillic}/u.test(choice));
@@ -218,6 +224,14 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
     checkpoint({drafts: {...session.drafts, [practice.id]: {...draft, ...change}}});
   }
 
+  function editReport(text: string, saved?: true) {
+    if (!practice || !receipt) return;
+    const previous = session.drafts[practice.id] ?? rejectedLessonDraft(practice, receipt);
+    checkpoint({drafts: {...session.drafts, [practice.id]: {
+      ...previous, report: text.slice(0, lessonReportLimit), reportSaved: saved,
+    }}});
+  }
+
   function retryLookup() {
     // v1 answers lookups from its snapshot, so after a failed load the lookup needs a fresh load first.
     if (status === 'error') void learning.retry();
@@ -239,8 +253,6 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
         checkpoint({index: session.index + 1});
       }
       setError('');
-      setReport('');
-      setReportSaved(false);
     } catch (issue) {
       setError(issue instanceof Error ? issue.message : 'Не удалось сохранить чтение.');
     }
@@ -253,8 +265,6 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
       const event = send('study', lessonPracticePayload(chapter.id, practice, answer, hint || languageHelp || draft.retryAssisted === true));
       checkpoint({receipts: {...session.receipts, [practice.id]: event.id}});
       setError('');
-      setReport('');
-      setReportSaved(false);
     } catch (issue) {
       submitted.current = null;
       setError(issue instanceof Error ? issue.message : 'Не удалось сохранить ответ.');
@@ -277,7 +287,7 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
     try {
       send('study', {chapterId: chapter.id, action: 'review', targetId: exercise.id,
         answer: `Мой ответ: ${answer}\nВопрос к проверке: ${report}`});
-      setReportSaved(true);
+      editReport(report, true);
       setError('');
     } catch (issue) {
       setError(issue instanceof Error ? issue.message : 'Не удалось сохранить вопрос.');
@@ -320,7 +330,7 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
     actionLabel: !exercise ? (lastTheory ? 'Понятно' : 'Дальше') : exercise.kind === 'explain' ? 'Сохранить ответ' : 'Проверить',
     disabled: Boolean(exercise && !answer.trim()),
     onAction: exercise ? check : advance,
-  } : {state: 'idle', actionLabel: 'Вернуться к Сегодня', onAction: closeLesson};
+  } : {state: 'idle', actionLabel: returnLabel, onAction: closeLesson};
 
   return (
     <LessonShell title={`${chapter.level} · Глава`} steps={segments} stepKey={step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
@@ -389,8 +399,8 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
           {result && result.status !== 'correct' && <details key={practice.id}>
             <summary>Вопрос преподавателю</summary>
             <label className="rl-lesson-report">Почему ответ может быть верным
-              <textarea className="rl-ds-input" rows={3} maxLength={4000} value={report}
-                onChange={event => { setReport(event.currentTarget.value); setReportSaved(false); }} />
+              <textarea className="rl-ds-input" rows={3} maxLength={lessonReportLimit} value={report}
+                onChange={event => editReport(event.currentTarget.value)} />
             </label>
             <Button disabled={!report.trim() || reportSaved} onClick={saveReport}>
               {reportSaved ? 'Вопрос записан в журнал' : 'Сохранить вопрос к проверке'}
@@ -402,6 +412,7 @@ export function LessonRun({bundle, learning, onClose, navigate}: {
       {!step && <LessonSummary chapterTitle={chapter.title} results={lessonResults(base, attempts, hasPending)}
         repairs={steps.length - base.length} waiting={waitingCount} learning={learning}
         retryLookup={currentLookup?.error ? retryLookup : undefined} />}
+      {account}
       {drawerOpen && <DrawerPanel title="Полное объяснение" open onClose={() => setDrawerOpen(false)}>
         <LessonArticle chapter={chapter} visuals={visuals} sources={sources} chapterTitles={chapterTitles} navigate={navigate} />
       </DrawerPanel>}
@@ -425,7 +436,7 @@ function LessonSummary({chapterTitle, results, repairs, waiting, learning, retry
       <p className="rl-lesson-label">Урок завершён</p>
       <h2>{chapterTitle}</h2>
       <dl className="rl-lesson-facts">
-        <div><dt>С первого раза</dt><dd>{firstRight} из {total}</dd></div>
+        <div><dt>Верно без подсказок в новых заданиях</dt><dd>{firstRight} из {total}</dd></div>
         {pending > 0 && <div><dt>На самопроверке</dt><dd>{pending}</dd></div>}
         {waiting > 0 && <div><dt>Ожидает подтверждения</dt><dd>{waiting}</dd></div>}
         {repairs > 0 && <div><dt>Повторено заданий</dt><dd>{repairs}</dd></div>}

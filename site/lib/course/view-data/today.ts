@@ -162,7 +162,7 @@ export function todayViewData({
     const checking = page === 'deep-practice';
     const destination = checking
       ? (id.endsWith('~retention') ? { page, id } as const : chapterCheckTarget(chapter.id, snapshot.study, now, chapter))
-      : page === 'session' ? { page, id } as const : { page: 'learn', id: chapter.id } as const;
+      : savedSession && page === 'session' ? { page, id } as const : { page: 'learn', id: chapter.id } as const;
     const inDuePlan = duePlan.some(item => item.destination.page === destination.page && item.destination.id === destination.id);
     const action = destination.page === 'deep-practice'
       ? (destination.id.endsWith('~retention') ? 'Повторить тему' : 'Проверить себя')

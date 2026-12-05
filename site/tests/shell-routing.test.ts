@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { navPage, pageHref, readLocation, writeLocation } from '../app/shell/routing.ts';
+import { lessonReturnLabel, navPage, pageHref, readLocation, writeLocation } from '../app/shell/routing.ts';
 
 test('shell links retain existing page values and the v1 sync opt-in', () => {
   assert.equal(readLocation('').page, 'today');
@@ -39,6 +39,13 @@ test('learn addresses open the step-by-step lesson unless they point at a textbo
   assert.equal(lessonChapterId('G.A0.01~study~x'), undefined);
   assert.equal(lessonChapterId(''), undefined);
   assert.equal(lessonChapterId(undefined), undefined);
+});
+
+test('the lesson summary names the previous screen when it is Today or Path', () => {
+  assert.equal(lessonReturnLabel('today'), 'Вернуться к Сегодня');
+  assert.equal(lessonReturnLabel('course'), 'Вернуться к пути');
+  assert.equal(lessonReturnLabel('reference'), 'Закрыть урок');
+  assert.equal(lessonReturnLabel(), 'Закрыть урок');
 });
 
 test('switching Path levels replaces the history entry and retains the Back destination', () => {

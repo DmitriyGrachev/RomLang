@@ -16,6 +16,7 @@ const items = [
 
 type AppShellProps = {
   page: string;
+  modalLesson: boolean;
   sync: string | null;
   reviewCount: number;
   savedWordCount: number;
@@ -28,16 +29,17 @@ type AppShellProps = {
 };
 
 export function AppShell({
-  page, sync, reviewCount, savedWordCount, navigate, onExitLesson, children, saveStatus, signInHref, legacyFocus,
+  page, modalLesson, sync, reviewCount, savedWordCount, navigate, onExitLesson, children, saveStatus, signInHref, legacyFocus,
 }: AppShellProps) {
   const lesson = page === 'learn';
+  const shellExit = lesson && !modalLesson;
   const main = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);
   const active = navPage(page);
   const counts: Partial<Record<NavPage, number>> = { review: reviewCount, dictionary: savedWordCount };
 
   useEffect(() => {
-    if (!lesson) return;
+    if (!shellExit) return;
     function escape(event: KeyboardEvent) {
       if (event.key !== 'Escape') return;
       const target = event.composedPath().find(node => node instanceof HTMLElement);
@@ -48,7 +50,7 @@ export function AppShell({
     }
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
-  }, [lesson, onExitLesson]);
+  }, [shellExit, onExitLesson]);
 
   function follow(event: MouseEvent<HTMLAnchorElement>, destination: NavPage) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -94,7 +96,7 @@ export function AppShell({
         }
       }}>
         <main ref={main} id="main" className="main-content" tabIndex={-1}>
-          {lesson && (
+          {shellExit && (
             <div className="rl-shell-exit rl-ds">
               <Button onClick={onExitLesson}><ArrowLeft size={16} aria-hidden="true" /> Назад</Button>
               <div className="rl-shell-account">{saveStatus}{signIn}</div>
