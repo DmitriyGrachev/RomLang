@@ -22,7 +22,8 @@ test('LessonFlow renders its loading shell and the loaded run renders the first 
     recoveryWarning: '', conflicts: [], send: () => { throw new Error('Rendering must never send events'); },
     sendPrepared: () => { throw new Error('Rendering must never send events'); },
     whenQueued: async () => true, retry: async () => {}, restore: async () => {},
-    receipts: async () => [], exportProgress: async () => ({events: [], conflicts: [], partial: false, partialReason: ''}),
+    receipts: async () => [], lookupReceipts: async () => ({events: [], queuedEventIds: new Set<string>()}),
+    exportProgress: async () => ({events: [], conflicts: [], partial: false, partialReason: ''}),
     exportConflicts: () => {},
   };
   const loading = renderToString(createElement(LessonFlow, {chapterId: chapter.id, learning, navigate: () => {}}));

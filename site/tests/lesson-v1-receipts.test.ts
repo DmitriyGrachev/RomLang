@@ -30,6 +30,26 @@ test('v1 receipts: known ids resolve offline, absence needs a settled server loa
   assert.throws(() => settledSnapshotReceipts({status: 'signin', snapshot: sync.getState().snapshot}, ['known-1']));
 });
 
+test('v1 detailed receipts distinguish a queued event from its later server receipt', async () => {
+  const catalog: Catalog = {studyChapters: new Map(), exercises: new Map(), lessonIds: new Set(),
+    wordIds: new Set(), missions: new Map(), lessonExercises: new Map()};
+  const allowSave = Promise.withResolvers<void>();
+  const sync = v1LearningAdapter(createLearningSync({
+    load: async () => [],
+    save: async events => { await allowSave.promise; return events; },
+  }, catalog));
+  await sync.initialize();
+  const event = sync.send('preference', {dailyGoal: 15});
+  try {
+    assert.deepEqual(await sync.receipts([event.id]), [event]);
+    assert.deepEqual(await sync.lookupReceipts([event.id]), {events: [event], queuedEventIds: new Set([event.id])});
+  } finally {
+    allowSave.resolve();
+    await sync.retry();
+  }
+  assert.deepEqual(await sync.lookupReceipts([event.id]), {events: [event], queuedEventIds: new Set()});
+});
+
 test('a rejected word-bank answer the tokens cannot spell restores an empty, valid, assisted draft', () => {
   const base = deepChapters[0];
   const practice = base.exercises.find(exercise => exercise.mode === 'practice')!;

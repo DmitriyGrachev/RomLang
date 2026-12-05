@@ -77,3 +77,5 @@ export function useEffect(callback, deps) {
     });
   }
 }
+
+export {useEffect as useLayoutEffect};

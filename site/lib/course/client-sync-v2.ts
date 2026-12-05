@@ -411,6 +411,51 @@ export function createLearningSyncV2(
     return event;
   }
 
+  async function lookupReceipts(ids: string[]) {
+    if (locked) throw new AccountScopeError();
+    await ensureHydrated();
+    await mergeQueue();
+    try {
+      const cached = await cache?.readReceipts();
+      if (cached) checkpointReceipts = retainCheckpointReceipts(checkpointReceipts, cached);
+    } catch {
+      disableCache();
+      persistRecovery();
+    }
+    if (locked) throw new AccountScopeError();
+    const requested = new Set(ids);
+    function localReceipts() {
+      return mergeEvents(checkpointReceipts, pending).filter(event => requested.has(event.id));
+    }
+    function result(events: LearningEvent[], remote: LearningEvent[] = []) {
+      const confirmed = new Set([...remote, ...checkpointReceipts].map(event => event.id));
+      return {events, queuedEventIds: new Set(events.filter(event => !confirmed.has(event.id)).map(event => event.id))};
+    }
+    const isLessonQuestion = (event: LearningEvent) => event.type === 'study' && event.payload.action === 'review';
+    const local = localReceipts();
+    try {
+      const remote = await transport.receipts(ids);
+      if (locked) throw new AccountScopeError();
+      if (remote.length) await persist({received: remote});
+      if (locked) throw new AccountScopeError();
+      const available = mergeEvents(localReceipts(), local);
+      // A queue merge can find questions that the caller's snapshot has not seen yet.
+      // Keep their receipts unresolved until the server can confirm them.
+      if (available.some(event => isLessonQuestion(event) && !remote.some(receipt => receipt.id === event.id))) {
+        throw new Error('Вопрос ещё не подтверждён сервером');
+      }
+      return result(mergeEvents(remote, available), remote);
+    } catch (error) {
+      const {status, code} = error as RequestError;
+      if (status === 401 || code === 'ACCOUNT_CHANGED') handleError(error);
+      else {
+        const available = mergeEvents(localReceipts(), local).filter(event => !isLessonQuestion(event));
+        if (ids.every(id => available.some(event => event.id === id))) return result(available);
+      }
+      throw error;
+    }
+  }
+
   return {
     getState: () => state,
     subscribe: (listener: () => void) => {
@@ -430,46 +475,8 @@ export function createLearningSyncV2(
     send,
     sendPrepared,
     whenQueued: () => enqueued,
-    async receipts(ids: string[]) {
-      if (locked) throw new AccountScopeError();
-      await ensureHydrated();
-      await mergeQueue();
-      try {
-        const cached = await cache?.readReceipts();
-        if (cached) checkpointReceipts = retainCheckpointReceipts(checkpointReceipts, cached);
-      } catch {
-        disableCache();
-        persistRecovery();
-      }
-      if (locked) throw new AccountScopeError();
-      const requested = new Set(ids);
-      function localReceipts() {
-        return mergeEvents(checkpointReceipts, pending).filter(event => requested.has(event.id));
-      }
-      const isLessonQuestion = (event: LearningEvent) => event.type === 'study' && event.payload.action === 'review';
-      const local = localReceipts();
-      try {
-        const remote = await transport.receipts(ids);
-        if (locked) throw new AccountScopeError();
-        if (remote.length) await persist({received: remote});
-        if (locked) throw new AccountScopeError();
-        const available = mergeEvents(localReceipts(), local);
-        // A queue merge can find questions that the caller's snapshot has not seen yet.
-        // Keep their receipts unresolved until the server can confirm them.
-        if (available.some(event => isLessonQuestion(event) && !remote.some(receipt => receipt.id === event.id))) {
-          throw new Error('Вопрос ещё не подтверждён сервером');
-        }
-        return mergeEvents(remote, available);
-      } catch (error) {
-        const {status, code} = error as RequestError;
-        if (status === 401 || code === 'ACCOUNT_CHANGED') handleError(error);
-        else {
-          const available = mergeEvents(localReceipts(), local).filter(event => !isLessonQuestion(event));
-          if (ids.every(id => available.some(event => event.id === id))) return available;
-        }
-        throw error;
-      }
-    },
+    lookupReceipts,
+    receipts: async (ids: string[]) => (await lookupReceipts(ids)).events,
     async exportProgress() {
       if (locked) throw new AccountScopeError();
       await ensureHydrated();

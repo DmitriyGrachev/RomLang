@@ -133,6 +133,11 @@ export function v1LearningAdapter(v1: ReturnType<typeof createLearningSync>) {
     ...v1,
     whenQueued: () => Promise.resolve(true),
     receipts: async (ids: string[]) => settledSnapshotReceipts(v1.getState(), ids),
+    lookupReceipts: async (ids: string[]) => {
+      const state = v1.getState();
+      const events = settledSnapshotReceipts(state, ids);
+      return {events, queuedEventIds: new Set(events.filter(event => state.pendingEventIds?.has(event.id)).map(event => event.id))};
+    },
     exportProgress: async () => ({events: v1.getState().snapshot.events, conflicts: v1.getState().conflicts, partial: false, partialReason: ''}),
   };
 }

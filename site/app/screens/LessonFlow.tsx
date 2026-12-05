@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
+import {useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {ContentLoadError, loadChapter, loadIndex} from '../../lib/course/content-client.ts';
 import {dailyStudyActivity} from '../../lib/course/daily-study.ts';
 import {DEEP_VERSION, gradeDeepAnswer} from '../../lib/course/deep-grading.ts';
@@ -10,7 +10,8 @@ import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair} from '../../lib/course/lesson-steps.ts';
 import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonStorageKey,
   lessonReportBudget, missingLessonAnswer, prepareLessonReport, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
-  shouldKeepLessonCheckpoint, type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
+  lessonExposureKey, lessonRepairs, readLessonExposure, saveLessonExposure, shouldKeepLessonCheckpoint,
+  type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
 import {Button} from '../ds/Button.tsx';
@@ -97,15 +98,16 @@ type ReceiptLookup = {
   ids: string;
   snapshot: Learning['snapshot'];
   hasPending: boolean;
-} & ({events: Map<string, StudyEvidence>; error?: false} | {error: true});
+} & ({events: Map<string, StudyEvidence>; queuedEventIds: ReadonlySet<string>; error?: false} | {error: true});
 
 export function LessonRun({bundle, learning, onClose, navigate, returnLabel = lessonReturnLabel(), account}: {
   bundle: ChapterBundle; learning: Learning; onClose: () => void; navigate?: Navigate;
   returnLabel?: string; account?: ReactNode;
 }) {
   const {chapter, coverage, visuals, sources} = bundle;
-  const {accountScope, receipts, send, sendPrepared, status, hasPending, pendingEventIds, snapshot} = learning;
+  const {accountScope, lookupReceipts, send, sendPrepared, status, hasPending, pendingEventIds, snapshot} = learning;
   const [storageKey] = useState(() => lessonStorageKey(accountScope, chapter.id, bundle));
+  const exposureKey = lessonExposureKey(accountScope, chapter.id);
   // Stable choice positions let an editable choice survive journal updates and reopen.
   const base = useMemo(() => buildLessonSteps(chapter, [], coverage), [chapter, coverage]);
   const lastTheoryIndex = base.findLastIndex(step => step.kind === 'theory');
@@ -128,6 +130,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const submittingReport = useRef<LessonSession>(null);
   const advanced = useRef<LessonSession>(null);
   const scene = useRef<HTMLElement>(null);
+  const exposed = useRef<Set<string>>(null);
 
   useEffect(() => {
     if (status === 'loading' || viewed.current) return;
@@ -151,19 +154,19 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (!missingIds || status === 'loading') return;
     let current = true;
     const request = {ids: missingIds, snapshot, hasPending};
-    void receipts(missingIds.split(' ')).then(events => {
-      if (current) setLookup({...request, events: new Map(events.filter(event => event.type === 'study')
+    void lookupReceipts(missingIds.split(' ')).then(({events, queuedEventIds}) => {
+      if (current) setLookup({...request, queuedEventIds, events: new Map(events.filter(event => event.type === 'study')
         .map(event => [event.id, lessonEvidence(event)]))});
     }, () => { if (current) setLookup({...request, error: true}); });
     return () => { current = false; };
-  }, [missingIds, receipts, status, hasPending, snapshot, lookupRetry]);
+  }, [missingIds, lookupReceipts, status, hasPending, snapshot, lookupRetry]);
 
   const currentLookup = lookup?.ids === missingIds && lookup.snapshot === snapshot
     && lookup.hasPending === hasPending ? lookup : undefined;
   const failedReceiptIds = currentLookup?.error ? new Set(missingIds.split(' ')) : undefined;
-  const remote = currentLookup && !currentLookup.error ? currentLookup.events : undefined;
-  const {session, steps, attempts, rejected, savedReports} = useMemo(() => reconcileLessonSession(base, checkpointSession, {
-    chapterId: chapter.id, history, conflicts, remote, hasPending, pendingEventIds,
+  const remote = currentLookup?.error ? undefined : currentLookup;
+  const {session, steps, attempts, unconfirmedAttempts, rejected, savedReports} = useMemo(() => reconcileLessonSession(base, checkpointSession, {
+    chapterId: chapter.id, history, conflicts, remote: remote?.events, queuedEventIds: remote?.queuedEventIds, hasPending, pendingEventIds,
   }), [base, checkpointSession, chapter.id, history, conflicts, remote, hasPending, pendingEventIds]);
   // A resumed read can be acknowledged without moving the saved queue position.
   const clamped = restoreTheory && !theoryRead;
@@ -188,9 +191,9 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const result = receipt && exercise ? lessonFeedback(receipt, exercise) : undefined;
   const pending = result?.status === 'pending';
   const waiting = Boolean(practice && session.receipts[practice.id] && !receipt);
-  const waitingCount = Object.keys(session.receipts).length - attempts.size;
+  const waitingCount = Object.keys(session.receipts).length - attempts.size + unconfirmedAttempts.size;
   const keepSummaryCheckpoint = !step && shouldKeepLessonCheckpoint(steps, session, {
-    attempts, savedReports, hasPending, pendingEventIds,
+    attempts, savedReports, unconfirmedAttempts,
   });
   const lastTheory = index === lastTheoryIndex;
   const answer = receipt?.answer ?? draft.answer;
@@ -202,6 +205,23 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const tokens = practice && exercise?.tokens ? orderedOptions(exercise.tokens, practice.id) : undefined;
   const confirmedSelection = receipt && practice ? lessonAnswerSelection(practice, answer) : undefined;
   const romanianChoices = exercise?.choicesInRomanian ?? !practice?.choices?.some(choice => /\p{Script=Cyrillic}/u.test(choice));
+  const exposureId = result && exercise && (result.canonical || practice?.choices || exercise.explanation)
+    ? exercise.id : undefined;
+  useLayoutEffect(() => {
+    const ids = exposed.current ?? readLessonExposure(accountScope, exposureKey, base);
+    const previousSize = ids.size;
+    if (!exposed.current) {
+      // Older checkpoints already carry assistance for hints and retries.
+      for (const step of [...base, ...lessonRepairs(base, saved?.repairIds ?? [])]) {
+        const draft = saved?.drafts[step.id];
+        if (step.kind === 'practice' && (draft?.hint || draft?.languageHelp || draft?.retryAssisted)) ids.add(step.exercise.id);
+      }
+      exposed.current = ids;
+    }
+    // Persist the feedback exposure before the learner can leave or reload.
+    if (exposureId) ids.add(exposureId);
+    if (ids.size !== previousSize) saveLessonExposure(accountScope, exposureKey, ids);
+  }, [accountScope, base, exposureId, exposureKey, saved]);
   const hasExercise = Boolean(exercise);
   const [language, setLanguage] = useState<Awaited<ReturnType<typeof loadLessonLanguage>>>();
   const [languageError, setLanguageError] = useState(false);
@@ -287,7 +307,8 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (!practice || receipt || waiting || submitted.current === session || !answer.trim()) return;
     try {
       submitted.current = session;
-      const event = send('study', lessonPracticePayload(chapter.id, practice, answer, hint || languageHelp || draft.retryAssisted === true));
+      const assisted = hint || languageHelp || draft.retryAssisted === true || exposed.current?.has(practice.exercise.id) === true;
+      const event = send('study', lessonPracticePayload(chapter.id, practice, answer, assisted));
       checkpoint({receipts: {...session.receipts, [practice.id]: event.id}});
       setError('');
     } catch (issue) {
@@ -300,6 +321,10 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (!exercise || draft[kind] || receipt || waiting || (kind === 'languageHelp' && !help)) return;
     try {
       send('study', {chapterId: chapter.id, action: 'help', targetId: exercise.id});
+      const ids = exposed.current ?? new Set<string>();
+      ids.add(exercise.id);
+      exposed.current = ids;
+      saveLessonExposure(accountScope, exposureKey, ids);
       editDraft({[kind]: true});
       setError('');
     } catch (issue) {
@@ -355,7 +380,8 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     const prompt = entry.exercise.prompt;
     const label = inSummary ? <LessonPrompt text={prompt.length > 120 ? prompt.slice(0, 119).trimEnd() + '…' : prompt} />
       : 'Почему ответ может быть верным';
-    const reportPending = reportEvent && (pendingEventIds?.has(reportEvent.id) ?? hasPending);
+    const reportPending = reportEvent && (remote?.queuedEventIds.has(reportEvent.id)
+      || (pendingEventIds?.has(reportEvent.id) ?? hasPending));
     const failed = reportEvent && failedReceiptIds?.has(reportEvent.id);
     const conflict = reportEvent && conflicts.get(reportEvent.id);
     if (reportSaved) return <>
@@ -505,7 +531,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         </section>
       )}
       {(rejection ?? error) && <p role="alert">{rejection ?? error}</p>}
-      {!step && <LessonSummary chapterTitle={chapter.title} results={lessonResults(base, attempts, hasPending)}
+      {!step && <LessonSummary chapterTitle={chapter.title} results={lessonResults(base, attempts, unconfirmedAttempts)}
         repairs={steps.length - base.length} waiting={waitingCount} learning={learning}
         retryLookup={currentLookup?.error ? retryLookup : undefined}>
         {summaryQuestions.length > 0 && <section className="rl-lesson-scene">

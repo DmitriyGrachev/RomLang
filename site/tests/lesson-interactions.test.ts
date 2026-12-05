@@ -13,8 +13,10 @@ import {deepChapters, deepSources} from '../lib/course/deep.ts';
 import {loadIndex} from '../lib/course/content-client.ts';
 import {lessonChapterId, pageHref} from '../app/shell/routing.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
-import {emptyLessonDraft, lessonReportBudget, lessonReportText, prepareLessonReport, readLessonSession, lessonStorageKey} from '../lib/course/lesson-session.ts';
+import {emptyLessonDraft, lessonExposureKey, lessonReportBudget, lessonReportText, prepareLessonReport, readLessonExposure,
+  readLessonSession, lessonStorageKey} from '../lib/course/lesson-session.ts';
 import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
+import type {LearningCache} from '../lib/course/learning-cache.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import {createLearningSync, v1LearningAdapter} from '../lib/course/sync.ts';
@@ -42,6 +44,7 @@ const original = deepChapters[0];
 let accounts = 0;
 const bundleFor = (chapter: DeepChapter) => ({chapter, sources: {}, visuals: [], coverage: {}});
 const navigate = () => {};
+const foundReceipts = (events: LearningEvent[]) => ({events, queuedEventIds: new Set<string>()});
 
 let directory: string;
 const originalFetch = globalThis.fetch;
@@ -85,6 +88,7 @@ function driver(chapter: DeepChapter, baseline: LearningEvent[] = []) {
   const sent: LearningEvent[] = [];
   const raw: LearningEvent['payload'][] = [];
   const remote = new Map<string, LearningEvent>();
+  const receiptEvents = (ids: string[]) => ids.flatMap(id => remote.has(id) ? [remote.get(id)!] : []);
   const learning: Learning = {
     accountScope: (++accounts).toString(16).padStart(64, '0'),
     snapshot: {...fold.snapshot, study: [...fold.snapshot.study], xp: 40}, status: 'saved', error: '', hasPending: false,
@@ -103,7 +107,8 @@ function driver(chapter: DeepChapter, baseline: LearningEvent[] = []) {
       return event;
     },
     whenQueued: async () => true, retry: async () => {}, restore: async () => {},
-    receipts: async ids => ids.flatMap(id => remote.has(id) ? [remote.get(id)!] : []),
+    receipts: async ids => receiptEvents(ids),
+    lookupReceipts: async ids => foundReceipts(receiptEvents(ids)),
     exportProgress: async () => ({events: [], conflicts: [], partial: false, partialReason: ''}),
     exportConflicts: () => {},
   };
@@ -504,6 +509,20 @@ test('a missing snapshot receipt is restored by its exact ID and the checkpoint 
 
 const single = {...fixture, sections: fixture.sections.slice(0, 1), exercises: fixture.exercises.slice(0, 1)};
 
+function lessonJournal(chapter: DeepChapter) {
+  const catalog = withGradingData(lessonCatalog(chapter));
+  const store = new MemoryLearningStore();
+  const user = 'learner';
+  const transport: LearningTransportV2 = {
+    load: async () => ({etag: null, envelope: (await getStateV2(store, user, catalog)).envelope}),
+    save: (events, baseRevision) => postEventsV2(store, user, catalog, {baseRevision, events}, new Date().toISOString()),
+    receipts: async ids => (await store.readByIds(user, ids)).map(row => row.event),
+    exportPage: async () => { throw new Error('Unexpected export'); },
+    importBatch: async () => { throw new Error('Unexpected import'); },
+  };
+  return {catalog, store, user, transport};
+}
+
 function prepareQuestion(run = driver(single), onRepair = false) {
   const flow = openLesson(single, run.learning);
   feedback(flow.render()).onAction();
@@ -558,7 +577,7 @@ test('v2 replays the identical question after absence and a late original leaves
   };
   const sync = createLearningSyncV2(transport, catalog, () => undefined);
   await sync.initialize();
-  const learning = {...run.learning, ...sync.getState(), send: sync.send, sendPrepared: sync.sendPrepared, receipts: sync.receipts};
+  const learning = {...run.learning, ...sync, ...sync.getState()};
   const sending = openLesson(single, learning);
   press(sending.render(), saveQuestionLabel);
   await originalInFlight;
@@ -575,7 +594,7 @@ test('v2 replays the identical question after absence and a late original leaves
 
   const reloaded = createLearningSyncV2(transport, catalog, () => undefined);
   await reloaded.initialize();
-  const restored = {...learning, ...reloaded.getState(), send: reloaded.send, sendPrepared: reloaded.sendPrepared, receipts: reloaded.receipts};
+  const restored = {...learning, ...reloaded, ...reloaded.getState()};
   const reopened = openLesson(single, restored);
   assert.equal(stepKey(reopened.render()), 'summary');
   await new Promise(resolve => setImmediate(resolve));
@@ -596,7 +615,7 @@ test('v2 replays the identical question after absence and a late original leaves
   const confirmed = reopened.render();
   assert.ok(find(confirmed, node => node.props.role === 'status' && node.props.children === savedQuestionLabel));
   feedback(confirmed).onAction();
-  assert.equal(values.size, 0);
+  assert.equal(values.has(lessonStorageKey(restored.accountScope, single.id, bundleFor(single))), false);
   reopened.unmount();
 });
 
@@ -718,7 +737,7 @@ test('discard after persistent lookup failures lets a finished lesson reopen as 
   const question = run.sent.at(-1)!;
   finishAfterQuestion(flow, run.publish);
   flow.unmount();
-  run.learning.receipts = async () => { throw new Error('offline'); };
+  run.learning.lookupReceipts = async () => { throw new Error('offline'); };
   run.publish({omit: [question.id]});
 
   const reopened = openLesson(single, run.learning);
@@ -733,7 +752,7 @@ test('discard after persistent lookup failures lets a finished lesson reopen as 
   run.publish({omit: [question.id], pending: true});
   run.learning.pendingEventIds = new Set([question.id]);
   feedback(reopened.render()).onAction();
-  assert.equal(values.size, 0);
+  assert.equal(values.has(lessonStorageKey(run.learning.accountScope, single.id, bundleFor(single))), false);
   reopened.unmount();
   const fresh = openLesson(single, run.learning);
   assert.equal(stepKey(fresh.render()), single.id + ':section:0');
@@ -789,7 +808,7 @@ test('blank questions do not keep a finished lesson checkpoint', () => {
   assert.equal(descendants(summary).some(node => node.props.children === questionsHeading), false);
   feedback(summary).onAction();
   flow.unmount();
-  assert.equal(values.size, 0);
+  assert.equal(values.has(lessonStorageKey(run.learning.accountScope, single.id, bundleFor(single))), false);
   assert.equal(run.sent.filter(event => event.payload.action === 'review').length, 0);
 });
 
@@ -811,7 +830,7 @@ test('the v1 adapter sends the prepared event and confirms it during unrelated p
   const v1 = v1LearningAdapter(createLearningSync({load: async () => confirmed, save}, lessonCatalog(single)));
   await v1.initialize();
   assert.throws(() => v1.sendPrepared({...review, at: 'invalid'}));
-  const learning = {...run.learning, ...v1.getState(), send: v1.send, sendPrepared: v1.sendPrepared, receipts: v1.receipts};
+  const learning = {...run.learning, ...v1, ...v1.getState()};
   const live = openLesson(single, learning);
   live.render();
   await Promise.resolve();
@@ -1038,6 +1057,199 @@ test('closing a finished run keeps a queued final answer and a lost write can be
   flow.unmount();
 });
 
+test('a shown ă correction survives a held IndexedDB write, reload, failed lookup and restart', async () => {
+  storage();
+  const source = deepChapters.find(chapter => chapter.id === 'G.A0.02')!;
+  const exercise = source.exercises.find(exercise => exercise.id === 'G.A0.02.practice.01')!;
+  const chapter = {...source, sections: source.sections.slice(0, 1), exercises: [exercise]};
+  const {catalog, transport} = lessonJournal(chapter);
+  const queue = {pending: [], conflicts: []};
+  const heldWrite = Promise.withResolvers<boolean>();
+  const writeStarted = Promise.withResolvers<void>();
+  const cache: LearningCache = {
+    read: async () => ({...queue, base: null}), readQueue: async () => queue, readReceipts: async () => [],
+    update: async ({add}) => {
+      if (add?.some(event => event.payload.action === 'attempt')) {
+        writeStarted.resolve();
+        return heldWrite.promise;
+      }
+      return true;
+    },
+  };
+  const first = createLearningSyncV2({...transport, save: (events, revision) => {
+    if (events.some(event => event.payload.action === 'attempt')) {
+      // The old tab leaves before its attempt can reach the server.
+      throw Object.assign(new Error('Tab closed'), {status: 401});
+    }
+    return transport.save(events, revision);
+  }}, catalog, () => cache);
+  await first.initialize();
+  const learning = {...driver(chapter).learning, ...first, ...first.getState()};
+  let flow = openLesson(chapter, learning);
+  try {
+    feedback(flow.render()).onAction();
+    await first.retry();
+    Object.assign(learning, first.getState());
+    edit(flow.render(), 'x');
+    feedback(flow.render()).onAction();
+    await writeStarted.promise;
+    Object.assign(learning, first.getState());
+    const shown = feedback(flow.render());
+    assert.equal(shown.state, 'bad');
+    assert.match(renderToStaticMarkup(shown.body), /ă/);
+    flow.unmount();
+
+    const receipts = test.mock.fn(async () => { throw new Error('Receipt lookup failed'); });
+    const second = createLearningSyncV2({...transport, receipts}, catalog, () => cache);
+    await second.initialize();
+    Object.assign(learning, second, second.getState());
+    flow = openLesson(chapter, learning);
+    assert.equal(feedback(flow.render()).actionLabel, 'Ожидает подтверждения');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(receipts.mock.callCount(), 1);
+    const failed = flow.render();
+    assert.equal(feedback(failed).actionLabel, 'Проверить снова');
+    Object.assign(window, {confirm: () => true});
+    press(failed, restartLabel);
+    feedback(flow.render()).onAction();
+    edit(flow.render(), 'ă');
+    feedback(flow.render()).onAction();
+    // Let the new tab finish writing. The first tab's request still cannot reach the journal.
+    heldWrite.resolve(true);
+    await second.retry();
+    const key = lessonStorageKey(learning.accountScope, chapter.id, bundleFor(chapter));
+    const checkpoint = readLessonSession(learning.accountScope, key, buildLessonSteps(chapter, []), chapter.id);
+    assert.ok(checkpoint?.receipts[exercise.id]);
+    const [stored] = await transport.receipts([checkpoint.receipts[exercise.id]]);
+    assert.equal(stored.payload.status, 'correct');
+    assert.equal(stored.payload.novel, true);
+    assert.equal(stored.payload.assisted, true);
+  } finally {
+    heldWrite.resolve(false);
+    await first.retry();
+    flow.unmount();
+  }
+});
+
+test('exposure survives reload, malformed checkpoints and content-hash changes', async t => {
+  for (const reset of ['reload', 'malformed checkpoint', 'content edit']) {
+    await t.test(reset, async () => {
+      const values = storage();
+      const before = {...single, exercises: [{...single.exercises[0], translation: 'Авторский перевод'}]};
+      const {learning, publish, sent, raw} = driver(before);
+      let flow = openLesson(before, learning);
+      feedback(flow.render()).onAction();
+      await loadLessonLanguage();
+      await Promise.resolve();
+      press(flow.render(), reset === 'content edit' ? 'Слова и перевод задания' : 'Подсказка');
+      flow.unmount();
+      const key = lessonStorageKey(learning.accountScope, before.id, bundleFor(before));
+      const chapter = reset === 'content edit' ? {...before, summary: 'Новая редакция'} : before;
+      if (reset === 'malformed checkpoint') values.set(key, '{');
+
+      // No help event made it to the journal. Make the persisted marker the only evidence of exposure.
+      publish({omit: sent.filter(event => event.payload.action === 'help').map(event => event.id)});
+      if (reset === 'reload') {
+        const checkpoint = JSON.parse(values.get(key)!);
+        checkpoint.drafts = {};
+        values.set(key, JSON.stringify(checkpoint));
+      }
+      flow = openLesson(chapter, learning);
+      if (reset !== 'reload') feedback(flow.render()).onAction();
+      edit(flow.render(), 'aici');
+      feedback(flow.render()).onAction();
+      assert.equal(sent.at(-1)?.payload.action, 'attempt');
+      assert.equal(raw.at(-1)?.assisted, true);
+      flow.unmount();
+    });
+  }
+});
+
+test('the exposure decoder keeps only distinct current exercise IDs from bounded storage', () => {
+  const values = storage();
+  const {learning: {accountScope}} = driver(single);
+  const id = single.exercises[0].id;
+  const key = lessonExposureKey(accountScope, single.id);
+  const steps = buildLessonSteps(single, []);
+  values.set(key, JSON.stringify([1, null, {}, [id], id + ':repair', 'other.exercise', id, id]));
+  assert.deepEqual([...readLessonExposure(accountScope, key, steps)], [id]);
+  for (const invalid of ['{', JSON.stringify({[id]: true}), JSON.stringify([id, 'x'.repeat(32_001)])]) {
+    values.set(key, invalid);
+    assert.equal(readLessonExposure(accountScope, key, steps).size, 0);
+  }
+});
+
+test('a summary retains a cross-tab queued answer until its server grade is confirmed', async () => {
+  const values = storage();
+  const {learning: initial, sent, publish} = driver(single);
+  const original = openLesson(single, initial);
+  feedback(original.render()).onAction();
+  edit(original.render(), 'aici');
+  feedback(original.render()).onAction();
+  publish();
+  feedback(original.render()).onAction();
+  const attempt = sent.at(-1)!;
+  original.unmount();
+
+  const {catalog, transport} = lessonJournal(single);
+  const initialEvents = sent.filter(event => event.id !== attempt.id);
+  await transport.save(initialEvents, 0);
+  const saving = Promise.withResolvers<void>();
+  const finishSave = Promise.withResolvers<void>();
+  const shared: LearningEvent[] = [];
+  const cache: LearningCache = {
+    read: async () => ({pending: [], conflicts: [], base: null}),
+    readQueue: async () => ({pending: [...shared], conflicts: []}),
+    readReceipts: async () => [],
+    update: async ({remove}) => {
+      if (remove?.includes(attempt.id)) shared.length = 0;
+      return true;
+    },
+  };
+  const sync = createLearningSyncV2({...transport, save: async (events, revision) => {
+    saving.resolve();
+    await finishSave.promise;
+    return transport.save(events, revision);
+  }}, catalog, () => cache);
+  await sync.initialize();
+  const other = sync.send('study', {chapterId: single.id, action: 'view'});
+  await saving.promise;
+  const learning = {...initial, ...sync, ...sync.getState()};
+  const key = lessonStorageKey(learning.accountScope, single.id, bundleFor(single));
+  const steps = buildLessonSteps(single, []);
+  let reopened = openLesson(single, learning);
+  try {
+    assert.deepEqual(learning.pendingEventIds, new Set([other.id]));
+    assert.deepEqual(await transport.receipts([attempt.id]), []);
+    shared.push(attempt);
+
+    assert.equal(stepKey(reopened.render()), 'summary');
+    await new Promise(resolve => setImmediate(resolve));
+    const queued = reopened.render();
+    assert.deepEqual(find(queued, node => Boolean(node.props.results)).props.results, {firstRight: 0, total: 0, pending: 0});
+    assert.deepEqual(find(queued, node => Boolean(node.props.results)).props.waiting, 1);
+    assert.deepEqual(find(queued, node => typeof node.props.stepKey === 'string').props.steps, ['done', 'ok']);
+    feedback(queued).onAction();
+    assert.equal(readLessonSession(learning.accountScope, key, steps, single.id)?.receipts[single.exercises[0].id], attempt.id);
+    assert.ok(values.has(key));
+    reopened.unmount();
+
+    // Another tab settles the same ID with a different grade in the journal.
+    await transport.save([{...attempt, payload: {...attempt.payload, assisted: true}}], initialEvents.length);
+    reopened = openLesson(single, learning);
+    reopened.render();
+    await new Promise(resolve => setImmediate(resolve));
+    const confirmed = reopened.render();
+    assert.deepEqual(find(confirmed, node => Boolean(node.props.results)).props.results, {firstRight: 0, total: 1, pending: 0});
+    feedback(confirmed).onAction();
+    assert.equal(values.has(key), false);
+  } finally {
+    finishSave.resolve();
+    await sync.retry();
+    reopened.unmount();
+  }
+});
+
 test('a persistent attempt lookup failure can be cleared by restarting the lesson', async t => {
   for (const fromSummary of [false, true]) {
     await t.test(fromSummary ? 'from the summary' : 'from the exercise', async () => {
@@ -1055,7 +1267,7 @@ test('a persistent attempt lookup failure can be cleared by restarting the lesso
       }
 
       const receipts = test.mock.fn(async () => { throw new Error('offline'); });
-      learning.receipts = receipts;
+      learning.lookupReceipts = receipts;
       publish({omit: [attempt.id]});
       flow.render();
       await Promise.resolve();
@@ -1083,7 +1295,7 @@ test('a persistent attempt lookup failure can be cleared by restarting the lesso
       press(flow.render(), restartLabel);
       const fresh = flow.render();
       assert.equal(stepKey(fresh), single.id + ':section:0');
-      assert.equal(values.size, 0);
+      assert.equal(values.has(lessonStorageKey(learning.accountScope, single.id, bundleFor(single))), false);
       assert.equal(onClose.mock.callCount(), 0);
       assert.deepEqual(sent, before);
       assert.equal(learning.snapshot, snapshot);
@@ -1128,10 +1340,10 @@ test('a fresh snapshot retries a failed receipt lookup with the same sync status
   feedback(flow.render()).onAction();
   const attempt = sent.at(-1)!;
   let calls = 0;
-  learning.receipts = async ids => {
+  learning.lookupReceipts = async ids => {
     assert.deepEqual(ids, [attempt.id]);
     if (++calls === 1) throw new Error('Временный сбой');
-    return [attempt];
+    return foundReceipts([attempt]);
   };
   publish({omit: [attempt.id]});
   flow.render();
@@ -1175,7 +1387,7 @@ test('a v1 reopen before the server load keeps the saved receipt and never asks 
   let lookups = 0;
   const adopt = () => Object.assign(run.learning, v1.getState());
   adopt();
-  run.learning.receipts = async ids => { lookups++; return v1.receipts(ids); };
+  run.learning.lookupReceipts = async ids => { lookups++; return v1.lookupReceipts(ids); };
   run.learning.retry = v1.retry;
 
   flow = openLesson(single, run.learning);
@@ -1320,10 +1532,10 @@ test('retrying a lookup on the waiting step sends no attempts', async () => {
   feedback(flow.render()).onAction();
   const attempt = sent.at(-1)!;
   const requested: string[][] = [];
-  learning.receipts = async ids => {
+  learning.lookupReceipts = async ids => {
     requested.push(ids);
     if (requested.length === 1) throw new Error('Временный сбой');
-    return [attempt];
+    return foundReceipts([attempt]);
   };
   publish({omit: [attempt.id]});
   flow.render();

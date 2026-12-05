@@ -126,6 +126,37 @@ export function lessonStorageKey(accountScope: string | null, chapterId: string,
   return `romana-lesson-v2:${JSON.stringify([accountScope, chapterId, (hash >>> 0).toString(16), content.length])}`;
 }
 
+export function lessonExposureKey(accountScope: string | null, chapterId: string) {
+  // Exercise IDs survive content updates, even when the checkpoint's bundle hash changes.
+  return `romana-lesson-exposure-v1:${JSON.stringify([accountScope, chapterId])}`;
+}
+
+export function readLessonExposure(scope: string | null, key: string, steps: readonly LessonStep[]): Set<string> {
+  const ids = new Set(steps.flatMap(step => step.kind === 'practice' ? [step.exercise.id] : []));
+  try {
+    const raw = scope ? window.sessionStorage.getItem(key) : guestDrafts.get(key);
+    if (raw && raw.length <= 32_000) {
+      const saved: unknown = JSON.parse(raw);
+      if (Array.isArray(saved)) {
+        return new Set(saved.filter((id): id is string => typeof id === 'string' && ids.has(id)));
+      }
+    }
+  } catch {
+    // Invalid marker or unavailable browser storage.
+  }
+  return new Set();
+}
+
+export function saveLessonExposure(scope: string | null, key: string, ids: ReadonlySet<string>) {
+  try {
+    const value = JSON.stringify([...ids]);
+    if (scope) window.sessionStorage.setItem(key, value);
+    else guestDrafts.set(key, value);
+  } catch {
+    // The current run still has its in-memory exposure markers.
+  }
+}
+
 export function matchesLessonReceipt(evidence: StudyEvidence | undefined, chapterId: string, step: PracticeStep): evidence is StudyEvidence {
   return evidence?.action === 'attempt' && evidence.chapterVersion === DEEP_VERSION && evidence.chapterId === chapterId
     && evidence.exerciseId === step.exercise.id && evidence.mode === 'practice'
@@ -245,18 +276,14 @@ export function firstUnansweredLessonStep(steps: readonly LessonStep[], receipts
 }
 
 export function shouldKeepLessonCheckpoint(steps: readonly LessonStep[], session: LessonSession, {
-  attempts, savedReports, hasPending, pendingEventIds,
+  attempts, savedReports, unconfirmedAttempts,
 }: {
   attempts: ReadonlyMap<string, StudyEvidence>;
   savedReports: ReadonlySet<string>;
-  hasPending: boolean;
-  pendingEventIds?: ReadonlySet<string>;
+  unconfirmedAttempts: ReadonlySet<string>;
 }) {
-  const hasUnconfirmedAnswer = steps.some(step => {
-    if (step.kind !== 'practice') return false;
-    const id = session.receipts[step.id];
-    return !id || !attempts.has(step.id) || (pendingEventIds?.has(id) ?? hasPending);
-  });
+  const hasUnconfirmedAnswer = steps.some(step => step.kind === 'practice' &&
+    (!session.receipts[step.id] || !attempts.has(step.id) || unconfirmedAttempts.has(step.id)));
   return hasUnconfirmedAnswer || Object.entries(session.drafts).some(([id, draft]) =>
     draft.report?.trim() && !savedReports.has(id));
 }
@@ -266,12 +293,14 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
   history: ReadonlyMap<string, StudyEvidence>;
   conflicts: ReadonlyMap<string, {evidence: StudyEvidence; reason: string}>;
   remote?: ReadonlyMap<string, StudyEvidence>;
+  queuedEventIds?: ReadonlySet<string>;
   hasPending: boolean;
   pendingEventIds?: ReadonlySet<string>;
 }) {
-  const {chapterId, history, conflicts, remote, hasPending, pendingEventIds} = journal;
+  const {chapterId, history, conflicts, remote, queuedEventIds, hasPending, pendingEventIds} = journal;
   const previousRepairs = lessonRepairs(base, saved.repairIds);
   const attempts = new Map<string, StudyEvidence>();
+  const unconfirmedAttempts = new Set<string>();
   const savedReports = new Set<string>();
   const rejected = new Map<string, string>();
   let {drafts, receipts} = saved;
@@ -281,7 +310,7 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
     if (prepared) {
       const report = history.get(prepared.id) ?? remote?.get(prepared.id);
       // The snapshot and the receipt adapter may still include the optimistic queue.
-      const reportPending = pendingEventIds?.has(prepared.id) ?? hasPending;
+      const reportPending = queuedEventIds?.has(prepared.id) || (pendingEventIds?.has(prepared.id) ?? hasPending);
       if (!reportPending && report?.action === 'review' && report.chapterVersion === DEEP_VERSION
         && report.chapterId === chapterId && report.targetId === step.exercise.id
         && report.at === prepared.at && report.answer === prepared.payload.answer) {
@@ -292,10 +321,13 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
     if (!id) continue;
 
     const conflict = conflicts.get(id);
-    const receipt = history.get(id) ?? remote?.get(id);
+    const fromLookup = remote?.get(id);
+    const queued = fromLookup ? queuedEventIds?.has(id) : (pendingEventIds?.has(id) ?? hasPending);
+    const receipt = fromLookup ?? history.get(id);
     if (!conflict && matchesLessonReceipt(receipt, chapterId, step)) {
       attempts.set(step.id, receipt);
-      if (!hasPending && Object.hasOwn(drafts, step.id) && !drafts[step.id].report?.trim()) {
+      if (queued) unconfirmedAttempts.add(step.id);
+      if (!queued && Object.hasOwn(drafts, step.id) && !drafts[step.id].report?.trim()) {
         if (drafts === saved.drafts) drafts = {...drafts};
         delete drafts[step.id];
       }
@@ -331,7 +363,7 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
   const unchanged = drafts === saved.drafts && receipts === saved.receipts && revisitId === saved.revisitId
     && ids.length === saved.repairIds.length && ids.every((id, position) => id === saved.repairIds[position]);
   const session = unchanged ? saved : {...saved, drafts, receipts, repairIds: ids, revisitId};
-  return {session, steps, attempts, rejected, savedReports};
+  return {session, steps, attempts, unconfirmedAttempts, rejected, savedReports};
 }
 
 export function saveLessonSession(scope: string | null, key: string, session?: LessonSession) {
@@ -349,16 +381,17 @@ export function saveLessonSession(scope: string | null, key: string, session?: L
   }
 }
 
-export function lessonResults(steps: readonly LessonStep[], attempts: ReadonlyMap<string, StudyEvidence>, hasPending: boolean) {
+export function lessonResults(steps: readonly LessonStep[], attempts: ReadonlyMap<string, StudyEvidence>,
+  unconfirmedAttempts: ReadonlySet<string>) {
   let firstRight = 0;
   let total = 0;
   let pending = 0;
   for (const step of steps) {
-    if (step.kind !== 'practice') continue;
+    if (step.kind !== 'practice' || unconfirmedAttempts.has(step.id)) continue;
     const receipt = attempts.get(step.id);
     if (receipt?.status === 'pending') {
       pending++;
-    } else if (!hasPending && receipt && (receipt.status === 'correct' || needsStudyRepair(receipt))) {
+    } else if (receipt && (receipt.status === 'correct' || needsStudyRepair(receipt))) {
       total++;
       if (receipt.status === 'correct' && receipt.novel === true && receipt.assisted === false) firstRight++;
     }

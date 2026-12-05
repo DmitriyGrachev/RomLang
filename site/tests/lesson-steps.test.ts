@@ -30,11 +30,12 @@ test('finished checkpoints keep unconfirmed attempts and undiscarded questions',
   const receipt = lessonEvidence({id: 'answer', at: '2026-01-01T00:00:00.000Z', type: 'study',
     payload: {chapterId: chapter.id, action: 'attempt', exerciseId: step.exercise.id, status: 'pending'}});
   const session = {...emptyLessonSession, index: 1, receipts: {[step.id]: receipt.id}};
-  const journal = {attempts: new Map([[step.id, receipt]]), savedReports: new Set<string>(), hasPending: true};
+  const journal = {attempts: new Map([[step.id, receipt]]), savedReports: new Set<string>(),
+    unconfirmedAttempts: new Set([step.id])};
   const steps = [step];
 
   assert.equal(shouldKeepLessonCheckpoint(steps, session, journal), true, 'optimistic grade in the queue');
-  const unrelatedPending = {...journal, pendingEventIds: new Set(['other'])};
+  const unrelatedPending = {...journal, unconfirmedAttempts: new Set<string>()};
   assert.equal(shouldKeepLessonCheckpoint(steps, session, unrelatedPending), false, 'confirmed self-check');
   assert.equal(shouldKeepLessonCheckpoint(steps, session, {...unrelatedPending, attempts: new Map()}), true,
     'receipt lookup unresolved');
