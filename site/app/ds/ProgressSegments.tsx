@@ -5,6 +5,7 @@ const labels = {
   ok: "Верно",
   bad: "Неверно",
   warn: "Не хватает диакритики",
+  theory: "Теория",
 };
 
 export type SegmentState = keyof typeof labels;

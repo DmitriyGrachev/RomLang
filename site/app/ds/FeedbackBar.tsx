@@ -31,6 +31,9 @@ export function FeedbackBar({ state, title, body, actionLabel, disabled, onActio
   return (
     <footer className="rl-ds-feedback" data-state={state}>
       <div className="rl-ds-feedback-inner">
+        {state === "ok" && (
+          <span className="rl-ds-burst" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>
+        )}
         <div className="rl-ds-feedback-message">
           {verdict && <span className="rl-ds-verdict-icon" aria-hidden="true">{verdict.icon}</span>}
           <div className="rl-ds-feedback-copy">

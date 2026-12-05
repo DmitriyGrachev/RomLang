@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { Volume2 } from "lucide-react";
 import { Button } from "./Button.tsx";
 
 export type SayButtonProps = {
@@ -83,7 +82,7 @@ export function SayButton({ text, label = "Послушать", rate = 0.9, onFa
   return (
     <span className="rl-ds-speech">
       <Button variant="icon" className="rl-ds-say" aria-label={label} onClick={speak}>
-        <Volume2 size={17} aria-hidden="true" />
+        <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
       </Button>
       {!onFallback && <span role="status">{message}</span>}
     </span>

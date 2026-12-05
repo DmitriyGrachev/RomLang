@@ -1,31 +1,54 @@
-/* Romana UI and Romana Reading are loaded locally by app/study-workspace.css. */
+/*
+ * "Air" design system tokens and component styles (spec: docs/superpowers/specs/2026-12-06-air-design-system.md).
+ * Onest, Fraunces and Unbounded are local files (fonts.css). Merriweather and Noto Sans (app/study-workspace.css) stay as fallbacks.
+ */
+@import "./fonts.css";
+
 :root {
-  --rl-ds-ui: "IBM Plex Sans", "Romana UI", system-ui, sans-serif;
-  --rl-ds-ro: Literata, "Romana Reading", Georgia, serif;
+  --rl-ds-ui: Onest, "IBM Plex Sans", "Romana UI", system-ui, sans-serif;
+  --rl-ds-ro: Fraunces, Literata, "Romana Reading", Georgia, serif;
+  --rl-ds-display: Unbounded, Onest, "Romana UI", system-ui, sans-serif;
   --rl-ds-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --rl-ds-radius-l: 28px;
+  --rl-ds-radius-m: 16px;
+  --rl-ds-radius-s: 10px;
 }
 
 :root, [data-theme="light"] {
-  --rl-ds-bg: #F6F7F9;
+  --rl-ds-bg: #F4F5F8;
   --rl-ds-surface: #FFFFFF;
+  --rl-ds-glass: rgb(255 255 255 / .66);
+  --rl-ds-glass-line: rgb(255 255 255 / .95);
   --rl-ds-sunken: #EEF0F4;
-  --rl-ds-line: #E1E4EA;
-  --rl-ds-line-2: #CDD2DB;
-  --rl-ds-ink: #13171E;
-  --rl-ds-ink-2: #4A5262;
-  --rl-ds-ink-3: #7A8292;
-  --rl-ds-blue: #1D3F9A;
+  --rl-ds-line: rgb(11 13 18 / .08);
+  --rl-ds-line-2: rgb(11 13 18 / .16);
+  --rl-ds-ink: #0B0D12;
+  --rl-ds-ink-2: #5A5F6B;
+  --rl-ds-ink-3: #8A8F9A;
+  --rl-ds-blue: #2D5BFF;
   --rl-ds-blue-ink: #FFFFFF;
-  --rl-ds-blue-soft: #E7ECF8;
-  --rl-ds-yellow: #FCD116;
-  --rl-ds-yellow-soft: #FFF6CC;
+  --rl-ds-blue-soft: #E4EAFF;
+  --rl-ds-yellow: #FFC23D;
+  --rl-ds-yellow-soft: #FFF4D6;
   --rl-ds-yellow-ink: #4A3B00;
-  --rl-ds-red: #C3112A;
-  --rl-ds-red-soft: #FCE6E8;
-  --rl-ds-green: #1F7A4D;
-  --rl-ds-green-soft: #E1F2E8;
-  --rl-ds-amber: #9A5A00;
-  --rl-ds-amber-soft: #FDEFD6;
+  --rl-ds-red: #E5384B;
+  --rl-ds-red-soft: #FFE5E8;
+  --rl-ds-green: #0E9F6E;
+  --rl-ds-green-soft: #DDF6EC;
+  --rl-ds-amber: #B86E00;
+  --rl-ds-amber-soft: #FFEFD0;
+  --rl-ds-green-text: #087A55;
+  --rl-ds-red-text: #C42A3C;
+  --rl-ds-amber-text: #8F5400;
+  --rl-ds-action: #0B0D12;
+  --rl-ds-action-ink: #FFFFFF;
+  --rl-ds-badge: #C42A3C;
+  --rl-ds-badge-ink: #FFFFFF;
+  --rl-ds-sky-1: #D8E2FF;
+  --rl-ds-sky-2: #FFF0C2;
+  --rl-ds-sky-3: #FFDDE2;
+  --rl-ds-star: transparent;
+  --rl-ds-shadow: 0 24px 60px rgb(24 32 70 / .09), 0 2px 6px rgb(24 32 70 / .05);
   --rl-ds-drawer-shadow: -12px 0 40px rgb(0 0 0 / .12);
   --rl-ds-drawer-backdrop: rgb(0 0 0 / .22);
   --rl-ds-scheme: light;
@@ -33,26 +56,40 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --rl-ds-bg: #0E1116;
-    --rl-ds-surface: #151920;
-    --rl-ds-sunken: #1B2029;
-    --rl-ds-line: #262C36;
-    --rl-ds-line-2: #333B48;
-    --rl-ds-ink: #E7EAF0;
-    --rl-ds-ink-2: #B1B8C6;
-    --rl-ds-ink-3: #7E8798;
-    --rl-ds-blue: #8FA8F0;
+    --rl-ds-bg: #080A12;
+    --rl-ds-surface: #151927;
+    --rl-ds-glass: rgb(24 28 44 / .62);
+    --rl-ds-glass-line: rgb(255 255 255 / .08);
+    --rl-ds-sunken: #1B2030;
+    --rl-ds-line: rgb(255 255 255 / .08);
+    --rl-ds-line-2: rgb(255 255 255 / .16);
+    --rl-ds-ink: #EEF0F7;
+    --rl-ds-ink-2: #A5ABBC;
+    --rl-ds-ink-3: #767C8F;
+    --rl-ds-blue: #7C9BFF;
     --rl-ds-blue-ink: #0B1020;
-    --rl-ds-blue-soft: #1C2540;
-    --rl-ds-yellow: #FCD116;
-    --rl-ds-yellow-soft: #3A3212;
+    --rl-ds-blue-soft: #1B2445;
+    --rl-ds-yellow: #FFCF5C;
+    --rl-ds-yellow-soft: #3A2F12;
     --rl-ds-yellow-ink: #FFE680;
-    --rl-ds-red: #FF7B86;
-    --rl-ds-red-soft: #3B1A1E;
-    --rl-ds-green: #5CC98F;
-    --rl-ds-green-soft: #16301F;
+    --rl-ds-red: #FF7482;
+    --rl-ds-red-soft: #3B1820;
+    --rl-ds-green: #3DDCA2;
+    --rl-ds-green-soft: #113226;
     --rl-ds-amber: #FFB54D;
     --rl-ds-amber-soft: #3A2A10;
+    --rl-ds-green-text: #3DDCA2;
+    --rl-ds-red-text: #FF7482;
+    --rl-ds-amber-text: #FFB54D;
+    --rl-ds-action: #7C9BFF;
+    --rl-ds-action-ink: #0B1020;
+    --rl-ds-badge: #FF7482;
+    --rl-ds-badge-ink: #0B1020;
+    --rl-ds-sky-1: #1A2558;
+    --rl-ds-sky-2: #3A2A10;
+    --rl-ds-sky-3: #3D1426;
+    --rl-ds-star: rgb(255 255 255 / .7);
+    --rl-ds-shadow: 0 24px 60px rgb(0 0 0 / .5);
     --rl-ds-drawer-shadow: -12px 0 40px rgb(0 0 0 / .42);
     --rl-ds-drawer-backdrop: rgb(0 0 0 / .48);
     --rl-ds-scheme: dark;
@@ -60,26 +97,40 @@
 }
 
 [data-theme="dark"] {
-  --rl-ds-bg: #0E1116;
-  --rl-ds-surface: #151920;
-  --rl-ds-sunken: #1B2029;
-  --rl-ds-line: #262C36;
-  --rl-ds-line-2: #333B48;
-  --rl-ds-ink: #E7EAF0;
-  --rl-ds-ink-2: #B1B8C6;
-  --rl-ds-ink-3: #7E8798;
-  --rl-ds-blue: #8FA8F0;
+  --rl-ds-bg: #080A12;
+  --rl-ds-surface: #151927;
+  --rl-ds-glass: rgb(24 28 44 / .62);
+  --rl-ds-glass-line: rgb(255 255 255 / .08);
+  --rl-ds-sunken: #1B2030;
+  --rl-ds-line: rgb(255 255 255 / .08);
+  --rl-ds-line-2: rgb(255 255 255 / .16);
+  --rl-ds-ink: #EEF0F7;
+  --rl-ds-ink-2: #A5ABBC;
+  --rl-ds-ink-3: #767C8F;
+  --rl-ds-blue: #7C9BFF;
   --rl-ds-blue-ink: #0B1020;
-  --rl-ds-blue-soft: #1C2540;
-  --rl-ds-yellow: #FCD116;
-  --rl-ds-yellow-soft: #3A3212;
+  --rl-ds-blue-soft: #1B2445;
+  --rl-ds-yellow: #FFCF5C;
+  --rl-ds-yellow-soft: #3A2F12;
   --rl-ds-yellow-ink: #FFE680;
-  --rl-ds-red: #FF7B86;
-  --rl-ds-red-soft: #3B1A1E;
-  --rl-ds-green: #5CC98F;
-  --rl-ds-green-soft: #16301F;
+  --rl-ds-red: #FF7482;
+  --rl-ds-red-soft: #3B1820;
+  --rl-ds-green: #3DDCA2;
+  --rl-ds-green-soft: #113226;
   --rl-ds-amber: #FFB54D;
   --rl-ds-amber-soft: #3A2A10;
+  --rl-ds-green-text: #3DDCA2;
+  --rl-ds-red-text: #FF7482;
+  --rl-ds-amber-text: #FFB54D;
+  --rl-ds-action: #7C9BFF;
+  --rl-ds-action-ink: #0B1020;
+  --rl-ds-badge: #FF7482;
+  --rl-ds-badge-ink: #0B1020;
+  --rl-ds-sky-1: #1A2558;
+  --rl-ds-sky-2: #3A2A10;
+  --rl-ds-sky-3: #3D1426;
+  --rl-ds-star: rgb(255 255 255 / .7);
+  --rl-ds-shadow: 0 24px 60px rgb(0 0 0 / .5);
   --rl-ds-drawer-shadow: -12px 0 40px rgb(0 0 0 / .42);
   --rl-ds-drawer-backdrop: rgb(0 0 0 / .48);
   --rl-ds-scheme: dark;
@@ -93,14 +144,15 @@
   font: 400 15px/1.55 var(--rl-ds-ui);
 }
 
-.rl-ds :where(button, input, a, [tabindex]):focus-visible,
+/* A 3px blue ring with a 2px gap reads on light glass, on dark glass and next to the dark action pill. */
+.rl-ds :where(button, input, a, select, textarea, [tabindex]):focus-visible,
 .rl-ds-button:focus-visible, .rl-ds-input:focus-visible {
-  outline: 2px solid var(--rl-ds-blue);
+  outline: 3px solid var(--rl-ds-blue);
   outline-offset: 2px;
 }
 
 .rl-ds-ro {
-  font: 600 1em/1.55 var(--rl-ds-ro);
+  font: 500 1em/1.55 var(--rl-ds-ro);
 }
 
 .rl-ds-number, .rl-ds-option-number {
@@ -108,15 +160,55 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- SkyBackdrop ---------- */
+.rl-ds-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+
+.rl-ds-sky > i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .9;
+}
+
+.rl-ds-sky > i:nth-child(1) { width: 620px; height: 420px; inset: -140px auto auto -120px; background: var(--rl-ds-sky-1); }
+.rl-ds-sky > i:nth-child(2) { width: 520px; height: 380px; inset: -60px -80px auto auto; background: var(--rl-ds-sky-2); }
+.rl-ds-sky > i:nth-child(3) { width: 560px; height: 360px; inset: auto 120px -220px auto; background: var(--rl-ds-sky-3); }
+
+.rl-ds-sky > b {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, var(--rl-ds-star), transparent), radial-gradient(1px 1px at 32% 8%, var(--rl-ds-star), transparent),
+    radial-gradient(1.2px 1.2px at 58% 22%, var(--rl-ds-star), transparent), radial-gradient(1px 1px at 76% 12%, var(--rl-ds-star), transparent),
+    radial-gradient(1.6px 1.6px at 88% 30%, var(--rl-ds-star), transparent), radial-gradient(1px 1px at 22% 46%, var(--rl-ds-star), transparent),
+    radial-gradient(1.2px 1.2px at 64% 52%, var(--rl-ds-star), transparent), radial-gradient(1px 1px at 44% 70%, var(--rl-ds-star), transparent),
+    radial-gradient(1.4px 1.4px at 8% 80%, var(--rl-ds-star), transparent), radial-gradient(1px 1px at 93% 76%, var(--rl-ds-star), transparent);
+}
+
+@media (width < 720px) {
+  .rl-ds-sky > i:nth-child(1) { width: 400px; height: 300px; }
+  .rl-ds-sky > i:nth-child(2) { width: 300px; height: 260px; }
+  .rl-ds-sky > i:nth-child(3) { width: 320px; height: 260px; right: -60px; }
+}
+
+/* ---------- Button ---------- */
 .rl-ds-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 9px 16px;
+  min-height: 44px;
+  padding: 10px 18px;
   border: 1px solid var(--rl-ds-line-2);
-  border-radius: 8px;
-  background: var(--rl-ds-surface);
+  border-radius: var(--rl-ds-radius-m);
+  background: var(--rl-ds-glass);
   color: var(--rl-ds-ink);
   font: 600 15px/1.4 var(--rl-ds-ui);
   cursor: pointer;
@@ -127,17 +219,25 @@
 }
 
 .rl-ds-button[data-variant="primary"] {
-  border-color: var(--rl-ds-blue);
-  background: var(--rl-ds-blue);
-  color: var(--rl-ds-blue-ink);
+  border-color: var(--rl-ds-action);
+  background: var(--rl-ds-action);
+  color: var(--rl-ds-action-ink);
+  box-shadow: 0 10px 22px rgb(11 13 18 / .2);
+}
+
+.rl-ds-button[data-variant="primary"]:not(:disabled):not([aria-disabled="true"]):hover {
+  border-color: var(--rl-ds-action);
+  box-shadow: 0 12px 28px rgb(11 13 18 / .3);
 }
 
 .rl-ds-button[data-variant="icon"] {
   width: 36px;
   height: 36px;
+  min-height: 0;
   flex: none;
   padding: 0;
   border: 1px solid transparent;
+  border-radius: 12px;
   background: transparent;
 }
 
@@ -150,20 +250,113 @@
   cursor: default;
 }
 
-.rl-ds-panel {
-  border: 1px solid var(--rl-ds-line);
-  border-radius: 10px;
-  background: var(--rl-ds-surface);
-  color: var(--rl-ds-ink);
-  font-family: var(--rl-ds-ui);
+/* go: a big round "continue" button with a progress ring */
+.rl-ds-button[data-variant="go"] {
+  --rl-ds-go-size: 132px;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 700;
 }
 
+.rl-ds-button[data-variant="go"]:not(:disabled):hover { border-color: transparent; }
+
+.rl-ds-go-ring {
+  position: relative;
+  display: block;
+  width: var(--rl-ds-go-size);
+  height: var(--rl-ds-go-size);
+}
+
+.rl-ds-go-ring > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.rl-ds-go-track { stroke: var(--rl-ds-line-2); }
+.rl-ds-go-value { stroke: var(--rl-ds-blue); }
+
+.rl-ds-go-disc {
+  position: absolute;
+  inset: calc(var(--rl-ds-go-size) * .106);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rl-ds-action);
+  color: var(--rl-ds-action-ink);
+  box-shadow: 0 14px 30px rgb(11 13 18 / .28);
+}
+
+.rl-ds-go-disc svg { width: 28%; height: 28%; margin-inline-start: 6%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rl-ds-go-value { transition: stroke-dasharray .5s ease; }
+  .rl-ds-go-disc { transition: transform .15s ease; }
+  .rl-ds-button[data-variant="go"]:not(:disabled):hover .rl-ds-go-disc { transform: scale(1.05); }
+}
+
+/* ---------- Panel ---------- */
+.rl-ds-panel {
+  border: 1px solid var(--rl-ds-glass-line);
+  border-radius: var(--rl-ds-radius-l);
+  background: var(--rl-ds-glass);
+  box-shadow: var(--rl-ds-shadow);
+  color: var(--rl-ds-ink);
+  font-family: var(--rl-ds-ui);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.rl-ds-panel[data-variant="solid"] {
+  border-color: var(--rl-ds-line);
+  background: var(--rl-ds-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* No blur available (or the user asked for less transparency): glass becomes a solid surface. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .rl-ds-panel, .rl-app-shell .rl-shell-nav.rl-ds, .rl-ds-feedback-inner { background: var(--rl-ds-surface); }
+  .rl-ds-feedback:not([data-state="idle"]) .rl-ds-feedback-inner { background: var(--rl-ds-verdict-bg); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .rl-ds-panel, .rl-app-shell .rl-shell-nav.rl-ds, .rl-ds-feedback-inner { background: var(--rl-ds-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .rl-ds-feedback:not([data-state="idle"]) .rl-ds-feedback-inner { background: var(--rl-ds-verdict-bg); }
+}
+
+/* ---------- SayButton: a small round dark "play" ---------- */
 .rl-ds-say.rl-ds-button {
+  position: relative;
   width: 28px;
   height: 28px;
   vertical-align: middle;
-  color: var(--rl-ds-blue);
+  border: 0;
+  border-radius: 50%;
+  background: var(--rl-ds-ink);
+  color: var(--rl-ds-bg);
 }
+
+.rl-ds-say.rl-ds-button::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.rl-ds-say.rl-ds-button:not(:disabled):hover {
+  background: var(--rl-ds-blue);
+  color: var(--rl-ds-blue-ink);
+}
+
+.rl-ds-say svg { margin-inline-start: 2px; }
 
 .rl-ds-speech [role="status"] {
   color: var(--rl-ds-ink-2);
@@ -174,10 +367,11 @@
   margin-inline-start: 6px;
 }
 
+/* ---------- ProgressSegments ---------- */
 .rl-ds-segments {
   display: flex;
   flex: 1;
-  gap: 3px;
+  gap: 5px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -185,9 +379,9 @@
 
 .rl-ds-segments li {
   flex: 1;
-  height: 5px;
-  border-radius: 2px;
-  background: var(--rl-ds-sunken);
+  height: 6px;
+  border-radius: 6px;
+  background: var(--rl-ds-line);
 }
 
 .rl-ds-segments [data-state="current"] { background: var(--rl-ds-blue); }
@@ -195,6 +389,7 @@
 .rl-ds-segments [data-state="ok"] { background: var(--rl-ds-green); }
 .rl-ds-segments [data-state="bad"] { background: var(--rl-ds-red); }
 .rl-ds-segments [data-state="warn"] { background: var(--rl-ds-amber); }
+.rl-ds-segments [data-state="theory"] { flex: .45; background: var(--rl-ds-yellow); }
 
 .rl-ds-visually-hidden {
   position: absolute;
@@ -206,48 +401,81 @@
   white-space: nowrap;
 }
 
+/* ---------- FeedbackBar: a floating glass sheet ---------- */
 .rl-ds-feedback {
-  --rl-ds-verdict: var(--rl-ds-ink);
-  --rl-ds-verdict-bg: var(--rl-ds-bg);
-  border-block-start: 1px solid var(--rl-ds-line);
-  background: var(--rl-ds-verdict-bg);
+  --rl-ds-verdict: var(--rl-ds-ink-2);
+  --rl-ds-verdict-text: var(--rl-ds-ink);
+  --rl-ds-verdict-bg: var(--rl-ds-glass);
+  padding: 0 var(--rl-ds-pad-right, 16px) calc(16px + env(safe-area-inset-bottom)) var(--rl-ds-pad-left, 16px);
   color: var(--rl-ds-ink);
   font: 400 15px/1.55 var(--rl-ds-ui);
 }
 
 .rl-ds-feedback[data-state="ok"] {
   --rl-ds-verdict: var(--rl-ds-green);
+  --rl-ds-verdict-text: var(--rl-ds-green-text);
   --rl-ds-verdict-bg: var(--rl-ds-green-soft);
 }
 
 .rl-ds-feedback[data-state="bad"] {
   --rl-ds-verdict: var(--rl-ds-red);
+  --rl-ds-verdict-text: var(--rl-ds-red-text);
   --rl-ds-verdict-bg: var(--rl-ds-red-soft);
 }
 
 .rl-ds-feedback[data-state="warn"] {
   --rl-ds-verdict: var(--rl-ds-amber);
+  --rl-ds-verdict-text: var(--rl-ds-amber-text);
   --rl-ds-verdict-bg: var(--rl-ds-amber-soft);
 }
 
 .rl-ds-feedback-inner {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 16px;
+  gap: 12px 18px;
   max-width: 820px;
   margin-inline: auto;
-  padding: 12px var(--rl-ds-pad-right, 16px) calc(12px + env(safe-area-inset-bottom)) var(--rl-ds-pad-left, 16px);
+  padding: 16px 20px;
+  border: 1px solid var(--rl-ds-glass-line);
+  border-radius: var(--rl-ds-radius-l);
+  background: var(--rl-ds-verdict-bg);
+  box-shadow: var(--rl-ds-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.rl-ds-feedback:not([data-state="idle"]) .rl-ds-feedback-inner {
+  border-color: color-mix(in srgb, var(--rl-ds-verdict) 40%, transparent);
+}
+
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .rl-ds-feedback:not([data-state="idle"]) .rl-ds-feedback-inner {
+    background: color-mix(in srgb, var(--rl-ds-verdict-bg) 82%, transparent);
+  }
 }
 
 .rl-ds-feedback-message {
   display: flex;
-  flex: 1 1 240px;
-  gap: 12px;
-  align-items: baseline;
+  flex: 1 1 260px;
+  gap: 16px;
+  align-items: center;
   min-width: 0;
+}
+
+.rl-ds-verdict-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--rl-ds-verdict);
+  color: var(--rl-ds-blue-ink);
+  font: 700 24px/1 var(--rl-ds-ui);
 }
 
 .rl-ds-feedback-copy {
@@ -257,25 +485,84 @@
   color: var(--rl-ds-ink-2);
 }
 
-.rl-ds-feedback-copy > [role="status"], .rl-ds-verdict-icon {
-  color: var(--rl-ds-verdict);
-  font-weight: 600;
+.rl-ds-feedback-copy > [role="status"] {
+  margin-bottom: 2px;
+  color: var(--rl-ds-verdict-text);
+  font: 600 clamp(16px, 2.4vw, 20px)/1.25 var(--rl-ds-display);
+  letter-spacing: -.01em;
 }
 
 .rl-ds-feedback-inner > .rl-ds-button {
   margin-inline-start: auto;
 }
 
+/* The Enter hint is decoration only: the empty alternative keeps it out of the button's name. */
+@media (hover: hover) and (pointer: fine) {
+  .rl-ds-feedback-inner > .rl-ds-button::after {
+    content: "Enter";
+    content: "Enter" / "";
+    padding: 2px 7px;
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: .85;
+  }
+}
+
+/* A three-colour burst (flag colours) on a correct answer; off unless motion is welcome. */
+.rl-ds-burst { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rl-ds-burst {
+    position: absolute;
+    inset: 50% auto auto 44px;
+    display: block;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .rl-ds-burst > i {
+    position: absolute;
+    inset: -4px auto auto -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    opacity: 0;
+    background: var(--rl-ds-blue);
+    animation: rl-ds-burst .7s ease-out forwards;
+  }
+
+  .rl-ds-burst > i:nth-child(3n + 2) { background: var(--rl-ds-yellow); }
+  .rl-ds-burst > i:nth-child(3n) { background: var(--rl-ds-red); }
+  .rl-ds-burst > i:nth-child(1) { --x: -34px; --y: -42px; }
+  .rl-ds-burst > i:nth-child(2) { --x: 6px; --y: -52px; }
+  .rl-ds-burst > i:nth-child(3) { --x: 40px; --y: -34px; }
+  .rl-ds-burst > i:nth-child(4) { --x: 50px; --y: 6px; }
+  .rl-ds-burst > i:nth-child(5) { --x: 28px; --y: 44px; }
+  .rl-ds-burst > i:nth-child(6) { --x: -30px; --y: 40px; }
+
+  @keyframes rl-ds-burst {
+    0% { opacity: 1; transform: translate(0, 0) scale(.4); }
+    70% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1); }
+  }
+}
+
+/* ---------- Answer controls ---------- */
 .rl-ds-options, .rl-ds-typed, .rl-ds-word-bank {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .rl-ds-option.rl-ds-button {
   justify-content: flex-start;
-  gap: 12px;
-  min-height: 54px;
-  padding: 10px 14px;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 18px;
+  border-radius: var(--rl-ds-radius-m);
+  font-size: 19px;
   white-space: normal;
   text-align: start;
 }
@@ -284,9 +571,9 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 25px;
-  height: 25px;
-  border-radius: 5px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rl-ds-radius-s);
   background: var(--rl-ds-sunken);
   color: var(--rl-ds-ink-2);
   font-size: 13px;
@@ -295,6 +582,7 @@
 .rl-ds-option[aria-pressed="true"]:not(:disabled) {
   border-color: var(--rl-ds-blue);
   background: var(--rl-ds-blue-soft);
+  box-shadow: 0 0 0 1px var(--rl-ds-blue);
 }
 
 .rl-ds-option:disabled { opacity: 1; }
@@ -302,29 +590,34 @@
 .rl-ds-option[data-mark="right"] {
   border-color: var(--rl-ds-green);
   background: var(--rl-ds-green-soft);
+  box-shadow: 0 0 0 1px var(--rl-ds-green);
 }
 
 .rl-ds-option[data-mark="wrong"] {
   border-color: var(--rl-ds-red);
   background: var(--rl-ds-red-soft);
+  box-shadow: 0 0 0 1px var(--rl-ds-red);
 }
 
-.rl-ds-option[data-mark="right"] .rl-ds-option-mark { color: var(--rl-ds-green); }
-.rl-ds-option[data-mark="wrong"] .rl-ds-option-mark { color: var(--rl-ds-red); }
+.rl-ds-option-mark { margin-inline-start: auto; font-weight: 700; }
+.rl-ds-option[data-mark="right"] .rl-ds-option-mark { color: var(--rl-ds-green-text); }
+.rl-ds-option[data-mark="wrong"] .rl-ds-option-mark { color: var(--rl-ds-red-text); }
 
 .rl-ds-input {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  padding: 12px 14px;
+  min-height: 64px;
+  padding: 14px 18px;
   border: 1px solid var(--rl-ds-line-2);
-  border-radius: 8px;
+  border-radius: var(--rl-ds-radius-m);
   background: var(--rl-ds-surface);
   color: var(--rl-ds-ink);
-  font: 600 18px/1.5 var(--rl-ds-ro);
+  font: 500 24px/1.4 var(--rl-ds-ro);
 }
 
-.rl-ds-input[aria-invalid="true"] { border-color: var(--rl-ds-red); }
+.rl-ds-input:focus { border-color: var(--rl-ds-blue); }
+.rl-ds-input[aria-invalid="true"] { border-color: var(--rl-ds-red); background: var(--rl-ds-red-soft); }
 
 /* Beat the legacy `.app-shell select` paper background, which is unreadable in the dark theme. */
 .rl-ds select.rl-ds-input {
@@ -336,7 +629,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .rl-ds-keys > span {
@@ -345,16 +638,28 @@
 }
 
 .rl-ds-keys .rl-ds-button {
-  padding: 5px 10px;
-  font-family: var(--rl-ds-ro);
+  min-width: 48px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  font: 500 22px/1.2 var(--rl-ds-ro);
 }
 
 .rl-ds-slot {
-  min-height: 56px;
-  padding: 8px;
-  border: 1px dashed var(--rl-ds-line-2);
-  border-radius: 8px;
-  background: var(--rl-ds-bg);
+  min-height: 68px;
+  padding: 10px;
+  border: 1.5px dashed var(--rl-ds-line-2);
+  border-radius: var(--rl-ds-radius-m);
+  background: var(--rl-ds-glass);
+}
+
+.rl-ds-slot .rl-ds-button, .rl-ds-bank .rl-ds-button {
+  min-height: 48px;
+  padding: 8px 16px;
+  font-size: 20px;
+}
+
+.rl-ds-bank .rl-ds-button[aria-disabled="true"] {
+  opacity: .4;
 }
 
 .rl-ds-lesson, .rl-ds-drawer {
@@ -371,6 +676,15 @@
   padding: 0;
   overflow: hidden;
   border: 0;
+}
+
+/* The modal lesson is opaque, so it paints its own light version of the sky instead of the shell backdrop. */
+.rl-ds-lesson {
+  background:
+    radial-gradient(60% 45% at 8% 0%, var(--rl-ds-sky-1), transparent),
+    radial-gradient(50% 40% at 96% 0%, var(--rl-ds-sky-2), transparent),
+    radial-gradient(50% 40% at 80% 100%, var(--rl-ds-sky-3), transparent),
+    var(--rl-ds-bg);
 }
 
 .rl-ds-lesson-grid, .rl-ds-drawer-grid {
@@ -410,7 +724,7 @@
 .rl-ds-step {
   display: grid;
   gap: 20px;
-  max-width: 640px;
+  max-width: 720px;
   margin-inline: auto;
 }
 
