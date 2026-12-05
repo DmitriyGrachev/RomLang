@@ -18,7 +18,7 @@ const chapter = deepChapters[0];
 
 test('LessonFlow renders its loading shell and the loaded run renders the first card', () => {
   const learning: Learning = {
-    accountScope: null, snapshot: emptySnapshot(), status: 'saved', error: '', hasPending: false,
+    accountScope: null, snapshot: emptySnapshot(), hasSnapshot: true, status: 'saved', error: '', hasPending: false,
     recoveryWarning: '', conflicts: [], send: () => { throw new Error('Rendering must never send events'); },
     sendPrepared: () => { throw new Error('Rendering must never send events'); },
     whenQueued: async () => true, retry: async () => {}, restore: async () => {},

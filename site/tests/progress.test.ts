@@ -6,20 +6,28 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { createContentClient } from '../lib/course/content-client.ts';
+import { createLearningSyncV2 } from '../lib/course/client-sync-v2.ts';
+import { createContentClient, loadToday } from '../lib/course/content-client.ts';
+import { catalog } from '../lib/course/data.ts';
 import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
+import { envelopeFromEvents } from '../lib/course/learning-state.ts';
+import { createLearningTransport } from '../lib/course/learning-transport.ts';
 import { emptySnapshot } from '../lib/course/record-engine.ts';
 import { loadPath, pathProgress } from '../lib/course/view-data/path.ts';
 import { progressViewData } from '../lib/course/view-data/progress.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
+import { mount } from './fixtures/lesson-hook-harness.mjs';
 
 const directory = mkdtempSync(join(tmpdir(), 'romlang-progress-'));
 after(() => rmSync(directory, { recursive: true, force: true }));
 buildContentBundles(directory);
-const client = createContentClient(path => Promise.resolve(
-  new Response(readFileSync(join(directory, decodeURI(path.slice('/content/'.length))))),
-));
+const content = new Map<string, string>();
+const client = createContentClient(path => {
+  const body = readFileSync(join(directory, decodeURI(path.slice('/content/'.length))), 'utf8');
+  content.set(path, body);
+  return Promise.resolve(new Response(body));
+});
 const { index, route, today } = await loadPath(client);
 const now = new Date('2026-12-05T10:00:00Z');
 const [chapter, partial, assisted, theory] = today.chapters;
@@ -68,7 +76,7 @@ test('Progress matches Path by level and only an entirely retained chapter count
   assert.equal(goals.total, today.chapters.reduce((sum, item) => sum + item.objectives.length, 0));
 });
 
-test('Progress skills count first reading results, listening scores and submission evidence', () => {
+test('Progress counts all reading attempts through now and grades only the first of each exercise', () => {
   const feedback = (id: string, targetId: string, source: 'self' | 'teacher-reported') =>
     evidence(id, { action: 'feedback', targetId, evaluation: { source, scores: {}, comment: '' } });
   const skills = progressViewData(today, {
@@ -90,14 +98,47 @@ test('Progress skills count first reading results, listening scores and submissi
     attempts: { old: [
       { exerciseId: 'old', skill: 'reading', at: '2026-12-04T09:00:00Z', tag: '', answer: 'da', correct: true, spelling: false, assisted: false },
       { exerciseId: 'old', skill: 'reading', at: '2026-12-04T10:00:00Z', tag: '', answer: 'nu', correct: false, spelling: false, assisted: false },
+      { exerciseId: 'old', skill: 'reading', at: '2026-12-06T09:00:00Z', tag: '', answer: 'da', correct: true, spelling: false, assisted: false },
     ] },
   }, now).skills;
   assert.deepEqual(skills, {
-    reading: { answers: 3, correctFirst: 1, first: 2 },
+    reading: { answers: 4, correctFirst: 1, first: 2 },
     listening: { submissions: 2, score: 3, total: 5, scored: 2 },
     writing: { submissions: 2, teacherFeedback: 1, assisted: 1 },
     speaking: { submissions: 2, recordings: 1, assisted: 1 },
   });
+});
+
+test('Progress counts old-version submissions without awarding chapter or goal credit', () => {
+  const chapterVersion = 'old';
+  const { skills, levels, goals } = progressViewData(today, {
+    ...snapshot,
+    study: [
+      ...checks(chapter, Infinity).map(event => ({ ...event, chapterVersion })),
+      evidence('old-listening', { chapterVersion, action: 'listening', score: 2, total: 3 }),
+      evidence('old-writing', { chapterVersion, action: 'writing' }),
+      evidence('old-speaking', { chapterVersion, action: 'speaking', recordingId: 'audio' }),
+      evidence('old-feedback', { chapterVersion, action: 'feedback', targetId: 'old-writing',
+        evaluation: { source: 'teacher-reported', scores: {}, comment: '' } }),
+    ],
+  }, now);
+  assert.deepEqual(skills.listening, { submissions: 1, score: 2, total: 3, scored: 1 });
+  assert.deepEqual(skills.writing, { submissions: 1, teacherFeedback: 1, assisted: 0 });
+  assert.deepEqual(skills.speaking, { submissions: 1, recordings: 1, assisted: 0 });
+  assert.equal(levels[0].retained, 0);
+  assert.equal(goals.independent, 0);
+  assert.equal(goals.retained, 0);
+});
+
+test('Progress preserves snapshot order for reading attempts with equal timestamps', () => {
+  const { skills } = progressViewData(today, {
+    ...snapshot,
+    study: [
+      evidence('z', { skill: 'reading', exerciseId: readingExercise.id, status: 'incorrect' }),
+      evidence('a', { skill: 'reading', exerciseId: readingExercise.id }),
+    ],
+  }, now);
+  assert.deepEqual(skills.reading, { answers: 2, correctFirst: 0, first: 1 });
 });
 
 test('Progress activity uses the Bucharest calendar and preserves the known lifetime minimum', () => {
@@ -125,8 +166,9 @@ test('Progress activity uses the Bucharest calendar and preserves the known life
   assert.equal(raw.week[5].total, 1);
 });
 
-register('./fixtures/jsx-loader.mjs', import.meta.url);
+register('./fixtures/jsx-loader.mjs', import.meta.url, { data: { progressInteractions: true } });
 const { ProgressPageContent, default: ProgressPage } = await import('../app/screens/ProgressPage.tsx');
+const { Button } = await import('../app/ds/Button.tsx');
 const navigate = () => {};
 
 test('Progress renders new and advanced learners and keeps the legacy history link during loading', () => {
@@ -144,10 +186,55 @@ test('Progress renders new and advanced learners and keeps the legacy history li
   assert.match(experienced, /Сдано работ: 1/);
   assert.match(experienced, /data-active="true"/);
 
-  const shell = renderToStaticMarkup(createElement(ProgressPage, {
-    learning: { snapshot } as React.ComponentProps<typeof ProgressPage>['learning'], navigate,
+  const shell = renderToStaticMarkup(mount().render(ProgressPage, {
+    learning: { snapshot, status: 'loading', hasSnapshot: false, retry: async () => {} }, navigate,
   }));
   assert.match(shell, /role="status">Загружаем прогресс/);
   assert.match(shell, /href="\?page=legacy-progress"/);
   assert.match(shell, /Уровень CEFR курс не присваивает/);
+});
+
+test('Progress offers a history retry when the catalog is ready but the first history load failed', async t => {
+  t.mock.method(globalThis, 'fetch', (path: string) => {
+    const body = content.get(path);
+    return Promise.resolve(body ? new Response(body) : new Response(null, { status: 404 }));
+  });
+  const window = Object.assign(new EventTarget(), { setInterval, clearInterval });
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: window });
+  const renderer = mount();
+  t.after(() => {
+    renderer.unmount();
+    if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
+    else Reflect.deleteProperty(globalThis, 'window');
+  });
+  const accountScope = 'progress-test';
+  let historyAvailable = false;
+  const request = t.mock.fn(async () => historyAvailable
+    ? Response.json({ accountScope, revision: 0, envelope: envelopeFromEvents(catalog, []) })
+    : Response.json({ error: 'Unavailable' }, { status: 503 }));
+  const sync = createLearningSyncV2(createLearningTransport(accountScope, request), catalog, () => undefined);
+  const render = () => renderer.render(ProgressPage, {
+    learning: { ...sync.getState(), retry: sync.retry }, navigate,
+  });
+  render();
+  renderer.commit();
+  await loadToday();
+  await sync.initialize();
+
+  const tree = render();
+  const html = renderToStaticMarkup(tree);
+  assert.match(html, /Не удалось загрузить историю занятий/);
+  assert.doesNotMatch(html, /закреплено 0|Всего дней с занятиями|ещё не было/);
+  const button = tree.props.children[1].props.children[1];
+  assert.equal(button.type, Button);
+  assert.equal(button.props.children, 'Повторить');
+  historyAvailable = true;
+  await button.props.onClick();
+  assert.equal(request.mock.callCount(), 2);
+  assert.match(renderToStaticMarkup(render()), /закреплено 0 из 8/);
+  historyAvailable = false;
+  await sync.refresh();
+  assert.equal(sync.getState().status, 'error');
+  assert.match(renderToStaticMarkup(render()), /закреплено 0 из 8/);
 });

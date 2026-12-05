@@ -85,11 +85,14 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
   </div>;
 }
 
-export default function ProgressPage({ learning, navigate }: { learning: Learning; navigate: Navigate }) {
+export default function ProgressPage({ learning, navigate }: {
+  learning: Pick<Learning, 'snapshot' | 'hasSnapshot' | 'derived' | 'watermark' | 'status' | 'retry'>;
+  navigate: Navigate;
+}) {
   const [request, setRequest] = useState(0);
   const [result, setResult] = useState<{ projection: TodayProjection } | { error: true }>();
   const [now, setNow] = useState(() => new Date());
-  const { snapshot, derived, watermark, status } = learning;
+  const { snapshot, hasSnapshot, derived, watermark, status } = learning;
   useEffect(() => {
     let active = true;
     const unsubscribe = onContentUpdated(() => {
@@ -108,13 +111,18 @@ export default function ProgressPage({ learning, navigate }: { learning: Learnin
     window.addEventListener('focus', update);
     return () => { window.clearInterval(timer); window.removeEventListener('focus', update); };
   }, []);
-  const data = useMemo(() => status !== 'loading' && result && 'projection' in result
+  const data = useMemo(() => hasSnapshot && result && 'projection' in result
     ? progressViewData(result.projection, snapshot, now, derived ? { derived, watermark: watermark ?? null } : undefined)
-    : undefined, [result, snapshot, now, derived, watermark, status]);
+    : undefined, [result, snapshot, now, derived, watermark, hasSnapshot]);
+  const historyFailed = !hasSnapshot && (status === 'error' || status === 'signin');
 
   return <section className="rl-ds rl-progress" aria-labelledby="rl-progress-title">
     <h1 id="rl-progress-title">Прогресс</h1>
     {data ? <ProgressPageContent data={data} navigate={navigate} />
+      : historyFailed ? <Panel className="rl-progress-panel">
+        <p role="alert">Не удалось загрузить историю занятий.</p>
+        {status === 'error' && <Button onClick={learning.retry}>Повторить</Button>}
+      </Panel>
       : result && 'error' in result ? <Panel className="rl-progress-panel">
         <p role="alert">Не удалось загрузить прогресс.</p>
         <Button onClick={() => { setResult(undefined); setRequest(current => current + 1); }}>Повторить загрузку</Button>

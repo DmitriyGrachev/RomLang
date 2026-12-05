@@ -27,8 +27,7 @@ function skillCounts(study: readonly StudyEvidence[], attempts: Snapshot['attemp
       reading.answers++;
       const key = event.chapterId + '|' + event.exerciseId;
       const first = firstReading.get(key);
-      if (!first || Date.parse(event.at) < Date.parse(first.at) ||
-        (Date.parse(event.at) === Date.parse(first.at) && event.id < first.id)) {
+      if (!first || Date.parse(event.at) < Date.parse(first.at)) {
         firstReading.set(key, event);
       }
     } else if (event.action === 'listening') {
@@ -56,9 +55,14 @@ function skillCounts(study: readonly StudyEvidence[], attempts: Snapshot['attemp
     reading.first++;
     reading.correctFirst += Number(first.status === 'correct' && !first.assisted);
   }
-  for (const [first] of Object.values(attempts)) {
-    if (first?.skill !== 'reading' || !(Date.parse(first.at) <= cutoff)) continue;
-    reading.answers++;
+  for (const exerciseAttempts of Object.values(attempts)) {
+    let first: (typeof exerciseAttempts)[number] | undefined;
+    for (const attempt of exerciseAttempts) {
+      if (attempt.skill !== 'reading' || !(Date.parse(attempt.at) <= cutoff)) continue;
+      reading.answers++;
+      if (!first || Date.parse(attempt.at) < Date.parse(first.at)) first = attempt;
+    }
+    if (!first) continue;
     reading.first++;
     reading.correctFirst += Number(first.correct && !first.assisted);
   }
@@ -139,9 +143,7 @@ export function progressViewData(
     }
     return { id, total: chapters.length, retained: completedChapterCount(chapters, history, now), studying };
   });
-  const chapterIds = new Set(projection.chapters.map(chapter => chapter.id));
-  const skills = skillCounts(history.filter(event => event.chapterVersion === DEEP_VERSION && chapterIds.has(event.chapterId)),
-    snapshot.attempts, now.getTime());
+  const skills = skillCounts(history, snapshot.attempts, now.getTime());
   return { levels: rows, goals, skills, activity: activityData(snapshot, now, daily) };
 }
 
