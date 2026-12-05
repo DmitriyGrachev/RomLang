@@ -1,7 +1,7 @@
 'use client';
 import {useState,useEffect,useSyncExternalStore} from 'react';
 import {catalog} from '../../lib/course/data';
-import {createLearningSync} from '../../lib/course/sync';
+import {createLearningSync,v1LearningAdapter} from '../../lib/course/sync';
 import {createLearningSyncV2} from '../../lib/course/client-sync-v2';
 import {activeCheckpointReceiptIds,createLearningCache} from '../../lib/course/learning-cache';
 import {createLearningTransport} from '../../lib/course/learning-transport';
@@ -35,12 +35,7 @@ export function useLearning(accountScope:string|null=null){
   const recoverV2Pending=accountScope&&typeof window!=='undefined'?async()=>
    (await createLearningCache(window.indexedDB,accountScope).readQueue()).pending:undefined;
   const v1=createLearningSync({load:()=>request('GET',accountScope),save:events=>request('POST',accountScope,events)},catalog,legacy,recoverV2Pending);
-  return {
-   ...v1,
-   whenQueued:()=>Promise.resolve(true),
-   receipts:async(ids:string[])=>v1.getState().snapshot.events.filter(event=>ids.includes(event.id)),
-   exportProgress:async()=>({events:v1.getState().snapshot.events,conflicts:v1.getState().conflicts,partial:false,partialReason:''}),
-  };
+  return v1LearningAdapter(v1);
  });
  const state=useSyncExternalStore(sync.subscribe,sync.getState,sync.getState);
  useEffect(()=>{
@@ -52,6 +47,6 @@ export function useLearning(accountScope:string|null=null){
   return()=>{window.removeEventListener('beforeunload',warn);window.removeEventListener('online',retry);document.removeEventListener('visibilitychange',refresh)};
  },[sync]);
  const exportConflicts=()=>{const data={format:'romana-conflicts',version:1,exportedAt:new Date().toISOString(),conflicts:sync.getState().conflicts};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='romana-conflicting-answers.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
- return {...state,accountScope,send:sync.send,whenQueued:sync.whenQueued,retry:sync.retry,restore:sync.restore,receipts:sync.receipts,exportProgress:sync.exportProgress,exportConflicts};
+ return {...state,accountScope,send:sync.send,sendPrepared:sync.sendPrepared,whenQueued:sync.whenQueued,retry:sync.retry,restore:sync.restore,receipts:sync.receipts,lookupReceipts:sync.lookupReceipts,exportProgress:sync.exportProgress,exportConflicts};
 }
 export type Learning=ReturnType<typeof useLearning>;

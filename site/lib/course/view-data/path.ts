@@ -1,0 +1,320 @@
+import { loadIndex, loadRoute, loadToday, type ContentIndex, type RouteProjection, type TodayProjection, type loadSearch } from '../content-client.ts';
+import { chapterCheckTarget, chapterDisplayStatus, courseContinuation, replayEntry, type ChapterDisplayStatus, completedChapterCount } from '../next-action.ts';
+import { chapterLearningState } from '../study-navigation.ts';
+import type { StudyEvidence, StudyLevel } from '../deep-types.ts';
+import { normalizeTextbookSearch } from '../textbook.ts';
+import type { Snapshot } from '../types.ts';
+
+type ChapterSummary = ContentIndex['deep'][number];
+type SearchIndex = Awaited<ReturnType<typeof loadSearch<'textbook'>>>;
+type SearchCatalog = Pick<ContentIndex, 'modules' | 'lessons' | 'academy' | 'life' | 'studyLevels'>;
+type ChapterProjection = RouteProjection['chapters'][number] & Pick<TodayProjection['chapters'][number], 'objectives' | 'exercises'>;
+export type PathChapter = ChapterSummary & ChapterProjection & {
+  status: ChapterDisplayStatus;
+  credited: boolean;
+  position: number;
+  missing: ChapterSummary[];
+};
+
+export const pathStatusLabels: Record<ChapterDisplayStatus, string> = {
+  unseen: 'Не начата',
+  viewed: 'Теория открыта',
+  studying: 'В процессе',
+  credited: 'Зачтена',
+  'pending-delayed-check': 'Ожидает отложенной проверки',
+};
+
+export async function loadPath(client = { loadIndex, loadRoute, loadToday }) {
+  for (;;) {
+    const index = await client.loadIndex();
+    const [route, today] = await Promise.all([client.loadRoute(), client.loadToday()]);
+    // Either projection can refresh the index after a deploy.
+    if (index === await client.loadIndex()) return { index, route, today };
+  }
+}
+
+export function pathProgress(
+  index: Pick<ContentIndex, 'deep' | 'studyLevels'>,
+  route: Pick<RouteProjection, 'chapters'>,
+  today: Pick<TodayProjection, 'chapters'>,
+  history: readonly StudyEvidence[],
+  now: Date | number = Date.now(),
+) {
+  const byId = new Map(index.deep.map(chapter => [chapter.id, chapter]));
+  const byProgress = new Map(today.chapters.map(chapter => [chapter.id, chapter]));
+  const ordered = route.chapters.map(chapter => {
+    const { objectives, exercises } = byProgress.get(chapter.id)!;
+    return { ...byId.get(chapter.id)!, ...chapter, objectives, exercises };
+  }).sort((a, b) => a.order - b.order);
+  const confirmed = new Set(ordered.filter(chapter => chapterLearningState(chapter, history).independent)
+    .map(chapter => chapter.id));
+
+  const levels = index.studyLevels.map(id => {
+    const chapters: PathChapter[] = ordered.filter(chapter => chapter.level === id).map((chapter, i) => {
+      const missing = chapter.prerequisites.flatMap(prerequisite => {
+        const required = byId.get(prerequisite);
+        return required && !confirmed.has(prerequisite) ? [required] : [];
+      });
+      return {
+        ...chapter, position: i + 1, missing,
+        status: chapterDisplayStatus(chapter, history), credited: confirmed.has(chapter.id),
+      };
+    });
+    // Same rule as Today's «Закреплено»: every objective passed its delayed check.
+    return { id, chapters, completed: completedChapterCount(chapters, history, now) };
+  });
+  return { levels, next: courseContinuation({ study: history }, { chapters: ordered })?.chapter };
+}
+
+export type PathAction = { title: string; page: string; id?: string; replay?: 'lesson' | 'checkpoint'; check?: ChapterProjection };
+export type PathRow = {
+  key: string;
+  title: string;
+  label?: string;
+  detail?: string;
+  actions: PathAction[];
+};
+
+function actionRow(key: string, title: string, page: string, id?: string, label?: string, detail?: string): PathRow {
+  return { key, title, label, detail, actions: [{ title, page, id }] };
+}
+
+export function pathDestination(
+  action: PathAction, index: Pick<ContentIndex, 'lessonExercises'>,
+  snapshot: Pick<Snapshot, 'completed' | 'study'>, now: number,
+) {
+  if (action.check) return chapterCheckTarget(action.check.id, snapshot.study, now, action.check);
+  if (action.replay && action.id && snapshot.completed[action.id]) {
+    const entry = replayEntry(action.replay, action.id);
+    return { page: entry.page, id: entry.id, events: entry.events(index.lessonExercises[action.id] ?? []) };
+  }
+  return { page: action.page, id: action.id };
+}
+
+export function chapterRows(
+  chapter: PathChapter,
+  index: Pick<ContentIndex, 'lessons' | 'academy'>,
+): PathRow[] {
+  const rows = [
+    actionRow('lesson', 'Урок', 'learn', chapter.id, 'обязательно'),
+    {
+      key: 'check', title: 'Проверка главы', label: 'для зачёта', detail: 'Без подсказок.',
+      actions: [{ title: 'Проверка главы', page: 'deep-practice', id: chapter.id, check: chapter }],
+    },
+  ];
+  const practice = chapter.legacyLessonIds.flatMap(id => index.lessons.filter(lesson => lesson.id === id));
+  if (practice.length) {
+    rows.push({
+      key: 'practice',
+      title: 'Ещё практика по теме',
+      label: 'если трудно',
+      detail: 'Если в главе три ошибки или больше, начни с первого урока ниже.',
+      actions: practice.map(lesson => ({ title: lesson.title, page: 'lesson', id: lesson.id, replay: 'lesson' })),
+    });
+  }
+  const reading = chapter.academyIds.flatMap(id => index.academy.filter(unit => unit.id === id));
+  if (reading.length) {
+    rows.push({
+      key: 'reading',
+      title: 'Чтение и письмо',
+      label: chapter.level === 'B1' || chapter.level === 'B2' ? 'для раздела' : 'по желанию',
+      actions: reading.map(unit => ({ title: unit.title, page: 'academy', id: unit.id })),
+    });
+  }
+  return rows;
+}
+
+export function levelRows(level: StudyLevel): PathRow[] {
+  const rows = [actionRow('level-check', 'Проверка уровня ' + level, 'diagnostic', level, undefined,
+    'Короткая проверка опорных тем.')];
+  if (level === 'B2') rows.push(actionRow('mock-exam', 'Пробный экзамен', 'exam-lab'));
+  return rows;
+}
+
+export type PathSection = {
+  id: string;
+  level: StudyLevel;
+  title: string;
+  entries: { chapter: PathChapter; rows: PathRow[] }[];
+  end: PathRow[];
+};
+
+export function pathSections(
+  level: StudyLevel,
+  chapters: PathChapter[],
+  index: Pick<ContentIndex, 'lessons' | 'academy' | 'life'>,
+  route: Pick<RouteProjection, 'sections'>,
+): PathSection[] {
+  const lifeById = new Map(index.life.map(situation => [situation.id, situation]));
+  return route.sections.filter(section => section.level === level).sort((a, b) => a.order - b.order)
+    .map(section => {
+      const entries = chapters.filter(chapter => chapter.sectionId === section.id)
+        .map(chapter => ({ chapter, rows: chapterRows(chapter, index) }));
+      const end = section.situationIds.flatMap(id => {
+        const situation = lifeById.get(id);
+        return situation ? [actionRow('life-' + id, 'Ситуация · ' + situation.title, 'life', id)] : [];
+      });
+      if (section.checkpointId) {
+        const title = 'Проверка раздела';
+        end.push({
+          key: 'section-check', title, label: 'можно досрочно',
+          actions: [{ title, page: 'lesson', id: section.checkpointId, replay: 'checkpoint' }],
+        });
+      }
+      return { id: section.id, level, title: section.title, entries, end };
+    });
+}
+
+export const pathTargetId = (id: string, row?: string) => 'path-' + id + (row ? '-' + row : '');
+
+export type PathPosition = { sectionId?: string; chapterId: string | null; target: string; offset?: number };
+export type PathReturn = PathPosition & { accountScope: string | null; level: StudyLevel; offset: number };
+
+export function validatePathPosition(value: unknown, level: StudyLevel, sections: PathSection[]): PathPosition | undefined {
+  if (!value || typeof value !== 'object') return;
+  const { sectionId, chapterId = null, target, offset } = value as Partial<PathPosition>;
+  if (typeof target !== 'string' ||
+    (sectionId !== undefined && typeof sectionId !== 'string') ||
+    (chapterId !== null && typeof chapterId !== 'string') ||
+    (offset !== undefined && !Number.isFinite(offset))) return;
+
+  const levelSections = sections.filter(section => section.level === level);
+  const chapterSection = chapterId === null ? undefined : levelSections.find(section =>
+    section.entries.some(({ chapter }) => chapter.id === chapterId));
+  if (chapterId !== null && (!chapterSection || (sectionId !== undefined && chapterSection.id !== sectionId))) return;
+  if (sectionId !== undefined && !levelSections.some(section => section.id === sectionId)) return;
+
+  const matchesRow = (owner: string, rows: PathRow[]) => rows.some(row => target === pathTargetId(owner, row.key));
+  const openSection = sectionId ?? chapterSection?.id;
+  const targetExists = target === pathTargetId('level-' + level) || matchesRow(level, levelRows(level)) ||
+    levelSections.some(section => target === pathTargetId('section-' + section.id) || section.id === openSection && (
+      matchesRow(section.id, section.end) ||
+      section.entries.some(({ chapter, rows }) => target === pathTargetId(chapter.id) ||
+        chapter.id === chapterId && matchesRow(chapter.id, rows))));
+  if (targetExists) return { sectionId: openSection, chapterId, target, offset };
+}
+
+function historyFields(state: unknown): Record<string, unknown> {
+  return state && typeof state === 'object' ? state as Record<string, unknown> : {};
+}
+
+export function withPathReturn(state: unknown, position?: PathReturn): unknown {
+  const fields = historyFields(state);
+  if (position) return { ...fields, pathReturn: position };
+  if (!Object.hasOwn(fields, 'pathReturn')) return state;
+  const next = { ...fields };
+  delete next.pathReturn;
+  return next;
+}
+
+export function resolvePathVisit(
+  state: unknown, accountScope: string | null, level: StudyLevel, levelId: string | undefined, sections: PathSection[],
+): { position?: PathPosition; discard: boolean } {
+  const fields = historyFields(state);
+  if (!Object.hasOwn(fields, 'pathReturn')) return { discard: false };
+  const stored = historyFields(fields.pathReturn);
+  if (stored.accountScope !== accountScope || stored.level !== level || levelId !== level ||
+    stored.chapterId === undefined || typeof stored.offset !== 'number' || !Number.isFinite(stored.offset)) {
+    return { discard: true };
+  }
+  const position = validatePathPosition(stored, level, sections);
+  return { position, discard: !position };
+}
+
+export function pathReturnTargets(position: PathPosition) {
+  return [
+    { id: position.target, top: position.offset },
+    ...(position.chapterId ? [{ id: pathTargetId(position.chapterId), top: undefined }] : []),
+  ];
+}
+
+export function pathScrollDelta(row: Pick<DOMRect, 'top' | 'height'>, visibleBottom: number, savedTop = row.top) {
+  const maxTop = Math.max(0, visibleBottom - row.height);
+  return row.top - Math.max(0, Math.min(savedTop, maxTop));
+}
+
+export type PathSearchResult = {
+  level: StudyLevel;
+  title: string;
+  context?: string;
+  sectionId?: string;
+  chapterId?: string;
+  actionId?: string;
+  fallbackLevel?: StudyLevel;
+  chapterTitle?: boolean;
+  target: string;
+};
+
+export function resolvePathTarget(result: PathSearchResult, sections: PathSection[]): PathSearchResult {
+  if (!result.actionId) return result;
+  const matches = (row: PathRow) => row.actions.some(action => action.id === result.actionId);
+  for (const section of sections) {
+    for (const { chapter, rows } of section.entries) {
+      const row = rows.find(matches);
+      if (row) return { ...result, sectionId: section.id, chapterId: chapter.id, target: pathTargetId(chapter.id, row.key) };
+    }
+    const row = section.end.find(matches);
+    if (row) return { ...result, sectionId: section.id, target: pathTargetId(section.id, row.key) };
+  }
+  return { ...result, target: pathTargetId('level-' + result.level) };
+}
+
+export function searchPath(
+  query: string,
+  search: SearchIndex,
+  level: StudyLevel,
+  sections: PathSection[],
+  catalog?: SearchCatalog,
+): PathSearchResult[] {
+  const terms = normalizeTextbookSearch(query).split(' ').filter(Boolean);
+  if (!terms.length) return [];
+  const matches = (text: string) => {
+    const normalized = normalizeTextbookSearch(text);
+    return terms.every(term => normalized.includes(term));
+  };
+
+  const rows = (rowLevel: StudyLevel, items: PathRow[], context: string, ownerId: string, sectionId?: string, chapterId?: string) =>
+    items.filter(row => matches([row.title, ...row.actions.flatMap(action => [action.title, action.id])].join(' ')))
+      .map(row => ({ level: rowLevel, sectionId, chapterId, title: row.title, context, target: pathTargetId(ownerId, row.key) }));
+
+  // `sections` covers every level, so section titles, their checks and level-end rows are found
+  // from whichever level is open; the open level's hits come first.
+  const levelsInOrder = [level, ...new Set(sections.map(section => section.level).filter(item => item !== level))];
+  const local = levelsInOrder.flatMap(current => [
+    ...sections.filter(section => section.level === current).flatMap(section => [
+      ...(matches(section.title) ? [{
+        level: current, title: section.title, sectionId: section.id, target: pathTargetId('section-' + section.id),
+      }] : []),
+      ...section.entries.flatMap(({ chapter, rows: items }) => rows(current, items, chapter.title, chapter.id, section.id, chapter.id)),
+      ...rows(current, section.end, section.title, section.id, section.id),
+    ]),
+    ...rows(current, levelRows(current), current, current),
+  ]);
+  const chapters = search.chapters.map(chapter => ({
+    chapter,
+    titleMatch: matches(chapter.title + ' ' + chapter.id),
+  })).filter(({ chapter, titleMatch }) =>
+    titleMatch || terms.every(term => chapter.fields.some(field => field.normalized.includes(term))),
+  ).sort((a, b) => Number(b.chapter.level === level) - Number(a.chapter.level === level));
+  const chapterResults = (titleMatch: boolean) => chapters.filter(match => match.titleMatch === titleMatch)
+    .map(({ chapter }) => ({
+      level: chapter.level, title: chapter.title, chapterId: chapter.id, chapterTitle: true, target: pathTargetId(chapter.id),
+    }));
+
+  const visibleIds = new Set(sections.flatMap(section =>
+    [...section.entries.flatMap(entry => entry.rows), ...section.end]
+      .flatMap(row => row.actions.map(action => action.id)),
+  ));
+  const materials = catalog ? [...catalog.lessons, ...catalog.academy, ...catalog.life]
+    .filter(item => !visibleIds.has(item.id) && !item.id.startsWith('CHECK.') && matches(item.title + ' ' + item.id))
+    .flatMap(item => {
+      const destination = catalog.studyLevels.find(candidate => candidate === item.level);
+      if (!destination) return [];
+      // A0 links to legacy lessons catalogued under A1.
+      const fallbackLevel = destination === 'A1' && 'moduleId' in item ? 'A0' as const : undefined;
+      return [{ level: destination, title: item.title, actionId: item.id, fallbackLevel, target: pathTargetId(item.id) }];
+    }) : [];
+
+  return [...chapterResults(true),
+    ...local, ...materials, ...chapterResults(false)].slice(0, 18);
+}

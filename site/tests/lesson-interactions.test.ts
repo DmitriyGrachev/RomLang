@@ -1,0 +1,2026 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {readFile, mkdtemp, rm} from 'node:fs/promises';
+import {register} from 'node:module';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import test, {before, after} from 'node:test';
+import {Children, createElement, isValidElement, type ReactElement, type ReactNode} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import type {Learning} from '../app/components/useLearning';
+import {deepChapters, deepSources} from '../lib/course/deep.ts';
+import {loadIndex} from '../lib/course/content-client.ts';
+import {lessonChapterId, pageHref} from '../app/shell/routing.ts';
+import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
+import {emptyLessonDraft, lessonExposureKey, lessonReportBudget, lessonReportText, prepareLessonReport, readLessonExposure,
+  readLessonSession, lessonStorageKey} from '../lib/course/lesson-session.ts';
+import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
+import type {LearningCache} from '../lib/course/learning-cache.ts';
+import {MemoryLearningStore} from '../lib/course/learning-store.ts';
+import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
+import {createLearningSync, v1LearningAdapter} from '../lib/course/sync.ts';
+import {buildLessonSteps, lessonEvidence} from '../lib/course/lesson-steps.ts';
+import {createAccumulator, validateEvent, withGradingData, type Catalog} from '../lib/course/records.ts';
+import {chapterLearningState} from '../lib/course/study-navigation.ts';
+import {visibleLanguageSupport, romanianTextSegments, findRomanianPhraseMatches} from '../lib/course/romanian-glossary.ts';
+import type {LearningEvent} from '../lib/course/types.ts';
+import {buildContentBundles} from '../scripts/build-content-bundles.mjs';
+import {mount} from './fixtures/lesson-hook-harness.mjs';
+
+register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true}});
+const {DeepChapterView, DeepPracticeView} = await import('../app/components/DeepCourse.tsx');
+const {default: TextbookChapter} = await import('../app/components/TextbookChapter.tsx');
+const {LessonArticle} = await import('../app/screens/lesson-article.tsx');
+const {LessonRun} = await import('../app/screens/LessonFlow.tsx');
+const {LessonRoute} = await import('../app/screens/lesson-route.tsx');
+const {LessonShell} = await import('../app/ds/LessonShell.tsx');
+const {AppShell} = await import('../app/shell/AppShell.tsx');
+const {ChoiceOptions} = await import('../app/ds/ChoiceOptions.tsx');
+const {TypedAnswer} = await import('../app/ds/TypedAnswer.tsx');
+const {LessonLanguageHelp, loadLessonLanguage, lessonLanguageHelp} = await import('../app/screens/lesson-help.tsx');
+const {ExerciseLanguageHelp} = await import('../app/components/CourseLanguageHelp.tsx');
+const original = deepChapters[0];
+let accounts = 0;
+const bundleFor = (chapter: DeepChapter) => ({chapter, sources: {}, visuals: [], coverage: {}});
+const navigate = () => {};
+const foundReceipts = (events: LearningEvent[]) => ({events, queuedEventIds: new Set<string>()});
+
+let directory: string;
+const originalFetch = globalThis.fetch;
+before(async () => {
+  directory = await mkdtemp(join(tmpdir(), 'romlang-lesson-language-'));
+  buildContentBundles(directory);
+  globalThis.fetch = async (path) => {
+    const url = String(path);
+    assert.ok(url.startsWith('/content/'), url);
+    return new Response(await readFile(join(directory, decodeURI(url.slice('/content/'.length)))));
+  };
+});
+after(async () => {
+  globalThis.fetch = originalFetch;
+  if (directory) await rm(directory, {recursive: true, force: true});
+});
+
+function storage() {
+  const values = new Map<string, string>();
+  Object.defineProperty(globalThis, 'window', {configurable: true, value: {
+    sessionStorage: {
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => values.set(key, value),
+      removeItem: (key: string) => values.delete(key),
+    },
+    history: {},
+    setInterval: () => 0, clearInterval: () => {}, addEventListener: () => {}, removeEventListener: () => {},
+  }});
+  return values;
+}
+
+function lessonCatalog(chapter: DeepChapter): Catalog {
+  return {studyChapters: new Map([[chapter.id, chapter]]), exercises: new Map(), lessonIds: new Set(),
+    wordIds: new Set(), missions: new Map(), lessonExercises: new Map()};
+}
+
+function driver(chapter: DeepChapter, baseline: LearningEvent[] = []) {
+  const catalog = lessonCatalog(chapter);
+  const fold = createAccumulator(catalog);
+  for (const event of baseline) fold.append(validateEvent(event, catalog, fold.snapshot));
+  const sent: LearningEvent[] = [];
+  const raw: LearningEvent['payload'][] = [];
+  const remote = new Map<string, LearningEvent>();
+  const receiptEvents = (ids: string[]) => ids.flatMap(id => remote.has(id) ? [remote.get(id)!] : []);
+  const learning: Learning = {
+    accountScope: (++accounts).toString(16).padStart(64, '0'),
+    snapshot: {...fold.snapshot, study: [...fold.snapshot.study], xp: 40}, status: 'saved', error: '', hasPending: false,
+    recoveryWarning: '', conflicts: [],
+    send(type, payload) {
+      raw.push(payload);
+      const event = validateEvent({id: `sent-${sent.length}`, at: new Date().toISOString(), type, payload}, catalog, fold.snapshot);
+      fold.append(event);
+      sent.push(event);
+      return event;
+    },
+    sendPrepared(prepared) {
+      const event = validateEvent(prepared, catalog, fold.snapshot);
+      fold.append(event);
+      sent.push(event);
+      return event;
+    },
+    whenQueued: async () => true, retry: async () => {}, restore: async () => {},
+    receipts: async ids => receiptEvents(ids),
+    lookupReceipts: async ids => foundReceipts(receiptEvents(ids)),
+    exportProgress: async () => ({events: [], conflicts: [], partial: false, partialReason: ''}),
+    exportConflicts: () => {},
+  };
+  function publish({replacements = [], pending = false, omit = [] as string[]}: {
+    replacements?: LearningEvent[]; pending?: boolean; omit?: string[];
+  } = {}) {
+    const byId = new Map(replacements.map(event => [event.id, lessonEvidence(event)]));
+    learning.snapshot = {...fold.snapshot, xp: 40 + fold.snapshot.xp, study: fold.snapshot.study.filter(event => !omit.includes(event.id))
+      .map(event => byId.get(event.id) ?? event)};
+    learning.hasPending = pending;
+    learning.status = pending ? 'saving' : 'saved';
+  }
+  return {learning, publish, sent, raw, remote, append: fold.append};
+}
+
+type Node = ReactElement<Record<string, unknown>>;
+function descendants(value: ReactNode): Node[] {
+  if (Array.isArray(value)) return value.flatMap(descendants);
+  if (!isValidElement<Record<string, unknown>>(value)) return [];
+  return [value, ...descendants(value.props.children as ReactNode)];
+}
+
+function find(tree: ReactNode, predicate: (node: Node) => boolean) {
+  const node = descendants(tree).find(predicate);
+  assert.ok(node, 'Expected to find a control in the rendered screen');
+  return node;
+}
+
+function press(tree: ReactNode, label: string) {
+  const button = find(tree, node => typeof node.props.onClick === 'function' && node.props.children === label);
+  (button.props.onClick as () => void)();
+}
+
+const saveQuestionLabel = 'Отправить';
+const savedQuestionLabel = 'Вопрос записан в журнал';
+const pendingQuestionLabel = 'Вопрос отправлен, ждёт подтверждения';
+const questionsHeading = 'Вопросы преподавателю';
+const resendQuestionLabel = 'Отправить снова';
+const discardQuestionLabel = 'Убрать из урока';
+const followUpLabel = 'Задать ещё вопрос';
+const restartLabel = 'Начать урок заново';
+const questionText = 'Почему мой ответ не подходит?';
+
+function questionField(tree: ReactNode) {
+  return find(tree, node => node.type === 'textarea' && node.props.rows === 3);
+}
+
+function editQuestion(tree: ReactNode, value: string) {
+  (questionField(tree).props.onChange as (event: {currentTarget: {value: string}}) => void)({currentTarget: {value}});
+}
+
+function questionButton(tree: ReactNode, label = saveQuestionLabel) {
+  return find(tree, node => node.props.children === label && typeof node.props.onClick === 'function');
+}
+
+function feedback(tree: ReactNode) {
+  return find(tree, node => Boolean(node.props.feedback)).props.feedback as {
+    onAction: () => void; actionLabel: string; state: string; body?: ReactNode;
+  };
+}
+
+test('only an anchored chapter uses the shell Back bar and Escape listener', () => {
+  storage();
+  const renderer = mount();
+  const listen = test.mock.method(window, 'addEventListener');
+  const onExitLesson = test.mock.fn();
+  const render = (id: string) => {
+    const tree = renderer.render(AppShell, {
+      page: 'learn', modalLesson: Boolean(lessonChapterId(id)), sync: null, reviewCount: 0, savedWordCount: 0,
+      navigate, onExitLesson, children: null, saveStatus: 'Прогресс сохранён', signInHref: '/signin', legacyFocus: false,
+    });
+    renderer.commit();
+    return renderToStaticMarkup(tree);
+  };
+  assert.doesNotMatch(render('G.A0.01'), /rl-shell-exit|Назад/);
+  assert.equal(listen.mock.callCount(), 0, 'only the native dialog handles Escape on the modal route');
+  const anchored = render('G.A0.01~section-2');
+  assert.match(anchored, /rl-shell-exit/);
+  assert.match(anchored, /Назад/);
+  assert.match(anchored, /Прогресс сохранён/);
+  assert.match(anchored, /href="\/signin"/);
+  assert.equal(listen.mock.callCount(), 1);
+  assert.equal(listen.mock.calls[0].arguments[0], 'keydown');
+  renderer.unmount();
+});
+
+test('the teacher question disclosure has at least 4.5:1 contrast in light and dark', () => {
+  const css = readFileSync(new URL('../app/screens/lesson.css', import.meta.url), 'utf8');
+  const tokens = readFileSync(new URL('../app/ds/tokens.css', import.meta.url), 'utf8');
+  const foreground = css.match(/\.rl-lesson-scene > details > summary\s*\{[^}]*color:\s*var\((--rl-ds-[\w-]+)\)/)?.[1];
+  assert.ok(foreground);
+  const background = tokens.match(/\.rl-ds\s*\{[^}]*background:\s*var\((--rl-ds-[\w-]+)\)/)?.[1];
+  assert.ok(background);
+  const luminance = (hex: string) => {
+    const [r, g, b] = [0, 2, 4].map(start => {
+      const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const palettes = [...tokens.matchAll(/\{([^{}]*--rl-ds-scheme:\s*(light|dark);[^{}]*)\}/g)];
+  assert.deepEqual(palettes.map(match => match[2]), ['light', 'dark', 'dark']);
+  for (const [, palette, theme] of palettes) {
+    const color = (token: string) => {
+      const hex = palette.match(new RegExp(`${token}:\\s*#([0-9a-fA-F]{6});`))?.[1];
+      assert.ok(hex, token);
+      return luminance(hex);
+    };
+    const a = color(foreground);
+    const b = color(background);
+    const contrast = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    assert.ok(contrast >= 4.5, `${theme}: ${contrast.toFixed(2)}:1`);
+  }
+});
+
+function openLesson(chapter: DeepChapter, learning: Learning, onClose = navigate) {
+  const renderer = mount();
+  const bundle = bundleFor(chapter);
+  return {
+    render(attach?: (tree: ReactNode) => void): ReactNode {
+      const tree = renderer.render(LessonRun, {bundle, learning, onClose});
+      attach?.(tree);
+      renderer.commit();
+      return tree;
+    },
+    replayEffects: renderer.replayEffects,
+    unmount: renderer.unmount,
+  };
+}
+
+test('the lazy lesson fallback closes by Escape or × and the loaded dialog handles Escape once', () => {
+  storage();
+  const onClose = test.mock.fn();
+  const listen = test.mock.method(window, 'addEventListener');
+  const {learning} = driver(original);
+  const props = {chapterId: original.id, learning, navigate, onClose};
+  const route = LessonRoute(props);
+  const loaded = openLesson(original, learning, onClose);
+  const shell = mount();
+  const renderDialog = (lesson: ReactNode) => {
+    const element = find(lesson, node => node.type === LessonShell);
+    const tree = shell.render(LessonShell, element.props);
+    return find(tree, node => node.type === 'dialog');
+  };
+  const appShell = mount();
+  appShell.render(AppShell, {page: 'learn', modalLesson: true, sync: null, reviewCount: 0, savedWordCount: 0,
+    navigate, onExitLesson: onClose, children: route, saveStatus: 'Прогресс сохранён', signInHref: null, legacyFocus: false});
+  appShell.commit();
+  const escape = (dialog: Node) => {
+    const event = {preventDefault: test.mock.fn(), stopPropagation: test.mock.fn()};
+    (dialog.props.onCancel as (event: unknown) => void)(event);
+    assert.equal(event.preventDefault.mock.callCount(), 1);
+    assert.equal(event.stopPropagation.mock.callCount(), 1);
+  };
+  const pending = renderDialog(route.props.fallback);
+  escape(pending);
+  assert.equal(onClose.mock.callCount(), 1);
+  const close = find(pending, node => node.props['aria-label'] === 'Выйти из урока');
+  (close.props.onClick as () => void)();
+  assert.equal(onClose.mock.callCount(), 2);
+
+  escape(renderDialog(loaded.render()));
+  assert.equal(onClose.mock.callCount(), 3);
+  assert.equal(listen.mock.callCount(), 0, 'the app shell does not install a second Escape handler');
+  loaded.unmount();
+  appShell.unmount();
+});
+
+function openPractice(learning: Learning) {
+  const renderer = mount();
+  const route = DeepPracticeView({id: original.id, learning, navigate});
+  assert.equal(typeof route.type, 'function');
+  return {
+    render(): ReactNode {
+      const tree = renderer.render(route.type, route.props);
+      renderer.commit();
+      return tree;
+    },
+    unmount: renderer.unmount,
+  };
+}
+
+test('PracticeRun and LessonRun send matching help, attempt and review payloads across reopen and changed receipts', async () => {
+  storage();
+  const lesson = driver(original);
+  const legacy = driver(original);
+  let flow = openLesson(original, lesson.learning);
+  let practice = openPractice(legacy.learning);
+  feedback(flow.render()).onAction();
+  press(flow.render(), 'Подсказка');
+  press(practice.render(), 'Показать подсказку');
+  await loadLessonLanguage();
+  await Promise.resolve();
+  press(flow.render(), 'Слова и перевод задания');
+  const legacyWords = find(practice.render(), node => typeof node.props.onHelp === 'function');
+  (legacyWords.props.onHelp as () => void)();
+  const choice = find(flow.render(), node => node.type === ChoiceOptions);
+  (choice.props.onSelect as (index: number) => void)((choice.props.options as string[]).indexOf('Ana'));
+  const legacyChoice = find(practice.render(), node => node.props.name === original.exercises[0].id);
+  (legacyChoice.props.onChange as (value: string) => void)('Ana');
+  practice.render();
+  flow.unmount();
+  practice.unmount();
+  flow = openLesson(original, lesson.learning);
+  practice = openPractice(legacy.learning);
+  assert.equal(feedback(flow.render()).actionLabel, 'Проверить');
+  feedback(flow.render()).onAction();
+  const form = find(practice.render(), node => node.type === 'form');
+  (form.props.onSubmit as (event: {preventDefault: () => void}) => void)({preventDefault() {}});
+  const sentAttempt = lesson.sent.at(-1)!;
+  const legacyAttempt = legacy.sent.at(-1)!;
+  assert.equal(legacyAttempt.payload.action, 'attempt');
+  assert.equal(sentAttempt.payload.assisted, true);
+  lesson.publish({pending: true});
+  assert.equal(feedback(flow.render()).state, 'ok');
+  // The legacy screen's snapshot already includes the queued event.
+  legacy.publish({pending: true});
+  assert.ok(find(practice.render(), node => node.props.className === 'deep-feedback correct'));
+
+  flow.unmount();
+  practice.unmount();
+  flow = openLesson(original, lesson.learning);
+  practice = openPractice(legacy.learning);
+  assert.equal(feedback(flow.render()).actionLabel, 'Дальше');
+  assert.ok(find(practice.render(), node => node.props.className === 'deep-feedback correct'));
+  assert.equal(lesson.sent.filter(event => event.payload.action === 'attempt').length, 1);
+  assert.equal(legacy.sent.filter(event => event.payload.action === 'attempt').length, 1);
+
+  const wrong = (event: LearningEvent): LearningEvent => ({...event, payload: {...event.payload, status: 'incorrect', canonical: 'Ana'}});
+  lesson.publish({replacements: [wrong(sentAttempt)]});
+  legacy.publish({replacements: [wrong(legacyAttempt)]});
+  assert.equal(feedback(flow.render()).state, 'bad');
+  const current = flow.render();
+  const gradedChoice = find(current, node => node.type === ChoiceOptions);
+  assert.notEqual(gradedChoice.props.correctIndex, gradedChoice.props.selectedIndex);
+  assert.ok(descendants(feedback(current).body).some(node => node.props.children === 'Задание вернётся в конце урока.'));
+  assert.ok(find(practice.render(), node => node.props.className === 'deep-feedback incorrect'));
+  for (const [render, label] of [[flow.render, saveQuestionLabel], [practice.render, 'Сохранить вопрос к проверке']] as const) {
+    const notes = find(render(), node => node.type === 'textarea' && !node.props.id);
+    (notes.props.onChange as (event: {target: {value: string}; currentTarget: {value: string}}) => void)({
+      target: {value: 'Почему?'}, currentTarget: {value: 'Почему?'},
+    });
+    press(render(), label);
+  }
+  assert.deepEqual(lesson.raw.filter(payload => payload.action !== 'view'), legacy.raw.filter(payload => payload.action !== 'review'));
+  assert.deepEqual(lesson.sent.filter(event => event.payload.action !== 'view').map(event => event.payload),
+    legacy.sent.map(event => event.payload));
+  flow.unmount();
+  practice.unmount();
+});
+
+const makeExercise = (id: string, answer: string, kind: DeepExercise['kind'] = 'gap'): DeepExercise => ({
+  id, kind, answers: answer ? [answer] : [], objectiveId: original.objectives[0].id, familyId: id, mode: 'practice',
+  prompt: 'Переведите Sunt la gară.', context: 'Ana citește.', hint: 'Подсказка для задания.',
+  explanation: 'Объяснение для задания.',
+});
+const fixture = {
+  ...original, sections: original.sections.slice(0, 2), exercises: [
+    makeExercise('x.fresh', 'aici'), {...makeExercise('x.assisted', 'gară'), translation: 'Авторский перевод'},
+    makeExercise('x.familiar', 'azi'), makeExercise('x.pending', '', 'explain'),
+    makeExercise('x.corrected', 'acum'), makeExercise('x.repair', 'mâine'),
+  ],
+};
+
+function edit(tree: ReactNode, value: string) {
+  const field = find(tree, node => node.type === TypedAnswer || node.props['aria-label'] === 'Объяснение своими словами');
+  const change = field.props.onChange as (value: unknown) => void;
+  change(field.type === TypedAnswer ? value : {currentTarget: {value}});
+}
+
+test('the lesson journals opening and only the last theory acknowledgement, then reports accepted grades without unrelated XP', () => {
+  storage();
+  const familiar = fixture.exercises[2];
+  const baseline: LearningEvent = {id: 'old', at: '2026-01-01T00:00:00.000Z', type: 'study',
+    payload: {chapterId: fixture.id, action: 'attempt', exerciseId: familiar.id, answer: familiar.answers[0]}};
+  const {learning, publish, sent, raw, append} = driver(fixture, [baseline]);
+  const flow = openLesson(fixture, learning);
+  let tree = flow.render();
+  publish();
+  assert.equal(chapterLearningState(fixture, learning.snapshot.study).theoryOpened, true);
+  assert.equal(chapterLearningState(fixture, learning.snapshot.study).theoryRead, false);
+  assert.deepEqual(raw, [{chapterId: fixture.id, action: 'view', viewIntent: 'study'}]);
+  const steps = buildLessonSteps(fixture, []);
+  let focused = 0;
+  const replacements: LearningEvent[] = [];
+  for (const [index, step] of steps.entries()) {
+    if (step.kind === 'theory') {
+      const last = !steps.slice(index + 1).some(item => item.kind === 'theory');
+      assert.equal(feedback(tree).actionLabel, last ? 'Понятно' : 'Дальше');
+      feedback(tree).onAction();
+      publish({replacements});
+      assert.equal(chapterLearningState(fixture, learning.snapshot.study).theoryRead, last);
+    } else {
+      const {id, answers} = step.exercise;
+      if (id === 'x.assisted') {
+        press(tree, 'Слова и перевод задания');
+        tree = flow.render();
+        assert.equal((find(tree, node => node.type === LessonLanguageHelp).props.help as {translation: string}).translation,
+          step.exercise.translation);
+        assert.deepEqual(raw.at(-1), {chapterId: fixture.id, action: 'help', targetId: id});
+      }
+      edit(tree, id === 'x.corrected' || id === 'x.repair' ? 'greșit' : answers[0] ?? 'Объяснение по-русски');
+      feedback(flow.render()).onAction();
+      const sentAttempt = sent.at(-1)!;
+      if (id === 'x.familiar') assert.equal(sentAttempt.payload.novel, false);
+      if (id === 'x.assisted') assert.equal(sentAttempt.payload.assisted, true);
+      if (id === 'x.corrected') {
+        publish({replacements});
+        assert.equal(feedback(flow.render()).state, 'bad');
+        replacements.push({...sentAttempt, payload: {...sentAttempt.payload, status: 'correct', canonical: answers[0]}});
+      }
+      publish({replacements});
+      const graded = flow.render(current => {
+        const scene = descendants(current).find(node => node.type === 'section' && node.props.ref);
+        if (scene) (scene.props.ref as {current: unknown}).current = {closest: () => ({
+          querySelector: () => ({focus: () => { focused++; }}),
+        })};
+      });
+      if (id === 'x.pending') {
+        assert.equal(feedback(graded).actionLabel, 'Дальше');
+        assert.equal(focused, 1);
+      }
+      feedback(graded).onAction();
+    }
+    tree = flow.render();
+  }
+  assert.deepEqual(raw.filter(payload => payload.action === 'read'), [{chapterId: fixture.id, action: 'read'}]);
+  assert.equal(find(tree, node => typeof node.props.stepKey === 'string').props.stepKey, 'x.repair:repair');
+  edit(tree, 'mâine');
+  feedback(flow.render()).onAction();
+  assert.equal(sent.at(-1)?.payload.assisted, true);
+  append({id: 'other-finish', at: new Date().toISOString(), type: 'finish', payload: {lessonId: 'A1.01'}});
+  publish({replacements});
+  assert.equal(learning.snapshot.xp, 60);
+  feedback(flow.render()).onAction();
+  const summary = find(flow.render(), node => Boolean(node.props.results));
+  assert.deepEqual(summary.props.results, {firstRight: 2, total: 5, pending: 1});
+  const html = renderToStaticMarkup((summary.type as (props: Node['props']) => ReactNode)(summary.props));
+  assert.match(html, /Верно без подсказок в новых заданиях<\/dt><dd>2 из 5/);
+  assert.doesNotMatch(html, /Очки за урок/);
+  assert.match(html, /На самопроверке<\/dt><dd>1/);
+  assert.match(html, /Повторено заданий<\/dt><dd>1/);
+  assert.doesNotMatch(html, /Слов отправлено в повторение/);
+  flow.unmount();
+});
+
+test('an optimistic correct grade receives no first-try credit until sync confirms it', () => {
+  storage();
+  const single = {...fixture, sections: fixture.sections.slice(0, 1), exercises: fixture.exercises.slice(0, 1)};
+  const {learning, publish} = driver(single);
+  const flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  publish({pending: true});
+  assert.equal(feedback(flow.render()).state, 'ok');
+  feedback(flow.render()).onAction();
+  const result = () => find(flow.render(), node => Boolean(node.props.results)).props.results;
+  assert.deepEqual(result(), {firstRight: 0, total: 0, pending: 0});
+  publish();
+  assert.deepEqual(result(), {firstRight: 1, total: 1, pending: 0});
+  flow.unmount();
+});
+
+test('a missing snapshot receipt is restored by its exact ID and the checkpoint is isolated', async () => {
+  const values = storage();
+  const {learning, publish, sent, remote} = driver(fixture);
+  let closed = 0;
+  let flow = openLesson(fixture, learning, () => { closed++; });
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  const attempt = sent.at(-1)!;
+  publish({omit: [attempt.id]});
+  (find(flow.render(), node => typeof node.props.onClose === 'function').props.onClose as () => void)();
+  assert.equal(closed, 1);
+  flow.unmount();
+  remote.set(attempt.id, {...attempt, payload: {...attempt.payload, status: 'spelling'}});
+  flow = openLesson(fixture, learning);
+  assert.equal(feedback(flow.render()).actionLabel, 'Ожидает подтверждения');
+  await Promise.resolve();
+  assert.equal(feedback(flow.render()).state, 'warn');
+  assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 1);
+  feedback(flow.render()).onAction();
+  flow.unmount();
+
+  const key = lessonStorageKey(learning.accountScope, fixture.id, bundleFor(fixture));
+  const saved = JSON.parse(values.get(key)!);
+  assert.deepEqual(saved, {index: 2, drafts: {},
+    receipts: {'x.fresh': attempt.id}, repairIds: ['x.fresh']});
+  const other = {...learning, accountScope: 'b'.repeat(64)};
+  assert.equal(find(openLesson(fixture, other).render(), node => typeof node.props.stepKey === 'string').props.stepKey,
+    `${fixture.id}:section:0`);
+  const revised = {...fixture, summary: 'Новая редакция'};
+  assert.equal(find(openLesson(revised, learning).render(), node => typeof node.props.stepKey === 'string').props.stepKey,
+    `${fixture.id}:section:0`);
+});
+
+const single = {...fixture, sections: fixture.sections.slice(0, 1), exercises: fixture.exercises.slice(0, 1)};
+
+function lessonJournal(chapter: DeepChapter) {
+  const catalog = withGradingData(lessonCatalog(chapter));
+  const store = new MemoryLearningStore();
+  const user = 'learner';
+  const transport: LearningTransportV2 = {
+    load: async () => ({etag: null, envelope: (await getStateV2(store, user, catalog)).envelope}),
+    save: (events, baseRevision) => postEventsV2(store, user, catalog, {baseRevision, events}, new Date().toISOString()),
+    receipts: async ids => (await store.readByIds(user, ids)).map(row => row.event),
+    exportPage: async () => { throw new Error('Unexpected export'); },
+    importBatch: async () => { throw new Error('Unexpected import'); },
+  };
+  return {catalog, store, user, transport};
+}
+
+function prepareQuestion(run = driver(single), onRepair = false) {
+  const flow = openLesson(single, run.learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'nu');
+  feedback(flow.render()).onAction();
+  run.publish();
+  if (onRepair) {
+    feedback(flow.render()).onAction();
+    edit(flow.render(), 'nu');
+    feedback(flow.render()).onAction();
+    run.publish();
+  }
+  editQuestion(flow.render(), questionText);
+  return {run, flow};
+}
+
+function finishAfterQuestion(flow: ReturnType<typeof openLesson>, publish: ReturnType<typeof driver>['publish']) {
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  publish();
+  feedback(flow.render()).onAction();
+  assert.equal(stepKey(flow.render()), 'summary');
+}
+
+test('v2 replays the identical question after absence and a late original leaves one journal row', async () => {
+  const values = storage();
+  const {run, flow} = prepareQuestion(driver(single), true);
+  flow.unmount();
+  const catalog = withGradingData(lessonCatalog(single));
+  const store = new MemoryLearningStore();
+  const user = 'learner';
+  await postEventsV2(store, user, catalog, {baseRevision: 0, events: run.sent}, new Date().toISOString());
+  const load = async () => ({etag: null, envelope: (await getStateV2(store, user, catalog)).envelope});
+  const receipts = test.mock.fn(async (ids: string[]) => (await store.readByIds(user, ids)).map(row => row.event));
+  let releaseOriginal = () => {};
+  const originalWaiting = new Promise<void>(resolve => { releaseOriginal = resolve; });
+  let originalStarted = () => {};
+  const originalInFlight = new Promise<void>(resolve => { originalStarted = resolve; });
+  let posts = 0;
+  const save = test.mock.fn(async (events: LearningEvent[], baseRevision: number) => {
+    if (++posts === 1) {
+      originalStarted();
+      await originalWaiting;
+    }
+    return postEventsV2(store, user, catalog, {baseRevision, events}, new Date().toISOString());
+  });
+  const transport: LearningTransportV2 = {
+    load, receipts, save,
+    exportPage: async () => { throw new Error('Unexpected export'); },
+    importBatch: async () => { throw new Error('Unexpected import'); },
+  };
+  const sync = createLearningSyncV2(transport, catalog, () => undefined);
+  await sync.initialize();
+  const learning = {...run.learning, ...sync, ...sync.getState()};
+  const sending = openLesson(single, learning);
+  press(sending.render(), saveQuestionLabel);
+  await originalInFlight;
+  const [original] = save.mock.calls[0].arguments[0];
+  assert.throws(() => sync.sendPrepared({...original, at: 'invalid'}));
+  sync.sendPrepared(original);
+  Object.assign(learning, sync.getState());
+  assert.equal(sync.getState().pendingEventIds?.size, 1);
+  assert.equal(questionButton(sending.render(), resendQuestionLabel).props.disabled, true);
+  assert.ok(find(sending.render(), node => node.props.children === pendingQuestionLabel));
+  feedback(sending.render()).onAction();
+  assert.equal(stepKey(sending.render()), 'summary');
+  sending.unmount();
+
+  const reloaded = createLearningSyncV2(transport, catalog, () => undefined);
+  await reloaded.initialize();
+  const restored = {...learning, ...reloaded, ...reloaded.getState()};
+  const reopened = openLesson(single, restored);
+  assert.equal(stepKey(reopened.render()), 'summary');
+  await new Promise(resolve => setImmediate(resolve));
+  const summary = reopened.render();
+  assert.deepEqual(receipts.mock.calls.map(call => call.arguments[0]), [[original.id]]);
+  assert.ok(find(summary, node => node.type === 'h3' && node.props.children === questionsHeading));
+  assert.equal(questionField(summary).props.value, questionText);
+  assert.equal(questionButton(summary, resendQuestionLabel).props.disabled, false);
+  press(summary, resendQuestionLabel);
+  await reloaded.retry();
+  releaseOriginal();
+  await sync.retry();
+
+  assert.deepEqual(save.mock.calls.map(call => call.arguments[0]), [[original], [original]]);
+  assert.equal(await store.count(user), run.sent.length + 1);
+  assert.equal((await store.readByIds(user, [original.id]))[0]?.event.payload.answer, lessonReportText('nu', questionText));
+  Object.assign(restored, reloaded.getState());
+  const confirmed = reopened.render();
+  assert.ok(find(confirmed, node => node.props.role === 'status' && node.props.children === savedQuestionLabel));
+  feedback(confirmed).onAction();
+  assert.equal(values.has(lessonStorageKey(restored.accountScope, single.id, bundleFor(single))), false);
+  reopened.unmount();
+});
+
+test('editing a sent question starts a new event while the original can still reach the journal', () => {
+  storage();
+  const {run, flow} = prepareQuestion();
+  press(flow.render(), saveQuestionLabel);
+  const original = run.sent.at(-1)!;
+  run.publish({pending: true});
+  editQuestion(flow.render(), 'Почему здесь другой ответ?');
+  press(flow.render(), saveQuestionLabel);
+  const edited = run.sent.at(-1)!;
+  assert.notEqual(edited.id, original.id);
+  assert.equal(original.payload.answer, lessonReportText('nu', questionText));
+  assert.equal(edited.payload.answer, lessonReportText('nu', 'Почему здесь другой ответ?'));
+  run.publish();
+  assert.equal(run.learning.snapshot.study.filter(event => event.action === 'review').length, 2);
+  assert.ok(find(flow.render(), node => node.props.children === savedQuestionLabel));
+  flow.unmount();
+});
+
+test('the question quote and budget survive a later graded attempt on the same step', async () => {
+  storage();
+  const {run, flow} = prepareQuestion();
+  const original = run.sent.find(event => event.payload.action === 'attempt')!;
+  run.publish({omit: [original.id]});
+  flow.render();
+  await Promise.resolve();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  run.publish({omit: [original.id]});
+  assert.equal(fieldValue(flow.render()), 'aici');
+  assert.equal(questionField(flow.render()).props.maxLength, lessonReportBudget('nu'));
+  feedback(flow.render()).onAction();
+  const summary = flow.render();
+  assert.equal(stepKey(summary), 'summary');
+  press(summary, saveQuestionLabel);
+  assert.equal(run.sent.at(-1)?.payload.answer, lessonReportText('nu', questionText));
+  run.publish({omit: [original.id]});
+  press(flow.render(), followUpLabel);
+  assert.equal(questionField(flow.render()).props.maxLength, lessonReportBudget('aici'));
+  editQuestion(flow.render(), questionText);
+  press(flow.render(), saveQuestionLabel);
+  assert.equal(run.sent.at(-1)?.payload.answer, lessonReportText('aici', questionText));
+  flow.unmount();
+});
+
+test('a live receipt confirms the question and a follow-up gets a new id', async () => {
+  storage();
+  const {run, flow} = prepareQuestion();
+  const submit = questionButton(flow.render()).props.onClick as () => void;
+  submit();
+  submit();
+  const first = run.sent.at(-1)!;
+  run.publish({pending: true});
+  assert.ok(find(flow.render(), node => node.props.children === pendingQuestionLabel));
+  run.remote.set(first.id, first);
+  run.publish({omit: [first.id]});
+  flow.render();
+  await Promise.resolve();
+  assert.ok(find(flow.render(), node => node.props.children === savedQuestionLabel));
+  assert.equal(run.sent.filter(event => event.payload.action === 'review').length, 1);
+  flow.unmount();
+
+  const reopened = openLesson(single, run.learning);
+  reopened.render();
+  await Promise.resolve();
+  press(reopened.render(), followUpLabel);
+  assert.equal(questionField(reopened.render()).props.value, '');
+  editQuestion(reopened.render(), 'А в разговоре?');
+  press(reopened.render(), saveQuestionLabel);
+  const second = run.sent.at(-1)!;
+  assert.notEqual(second.id, first.id);
+  assert.equal(second.payload.answer, lessonReportText('nu', 'А в разговоре?'));
+  run.publish();
+  assert.deepEqual(run.learning.snapshot.study.filter(event => event.action === 'review').map(event => event.id),
+    [first.id, second.id]);
+  press(reopened.render(), followUpLabel);
+  editQuestion(reopened.render(), 'Черновик');
+  press(reopened.render(), discardQuestionLabel);
+  assert.equal(questionField(reopened.render()).props.value, '');
+  assert.equal(run.sent.filter(event => event.payload.action === 'review').length, 2);
+  reopened.unmount();
+});
+
+test('a reopened question can be resent with the same id after a sync failure', async () => {
+  storage();
+  const {run, flow} = prepareQuestion();
+  press(flow.render(), saveQuestionLabel);
+  const prepared = run.sent.at(-1)!;
+  flow.unmount();
+
+  run.publish({omit: [prepared.id]});
+  const sendPrepared = test.mock.method(run.learning, 'sendPrepared');
+  const reopened = openLesson(single, run.learning);
+  reopened.render();
+  await Promise.resolve();
+  const ready = reopened.render();
+  assert.equal(questionButton(ready, resendQuestionLabel).props.disabled, false);
+  press(ready, resendQuestionLabel);
+  assert.equal(sendPrepared.mock.callCount(), 1);
+
+  run.publish({pending: true});
+  assert.equal(questionButton(reopened.render(), resendQuestionLabel).props.disabled, true);
+  await Promise.resolve();
+  run.learning.status = 'error';
+  const failed = reopened.render();
+  assert.equal(questionButton(failed, resendQuestionLabel).props.disabled, false);
+  press(failed, resendQuestionLabel);
+  assert.deepEqual(sendPrepared.mock.calls.map(call => call.arguments[0].id), [prepared.id, prepared.id]);
+  assert.deepEqual(sendPrepared.mock.calls[0].arguments[0], sendPrepared.mock.calls[1].arguments[0]);
+  reopened.unmount();
+});
+
+test('discard after persistent lookup failures lets a finished lesson reopen as a fresh run', async () => {
+  const values = storage();
+  const {run, flow} = prepareQuestion();
+  press(flow.render(), saveQuestionLabel);
+  const question = run.sent.at(-1)!;
+  finishAfterQuestion(flow, run.publish);
+  flow.unmount();
+  run.learning.lookupReceipts = async () => { throw new Error('offline'); };
+  run.publish({omit: [question.id]});
+
+  const reopened = openLesson(single, run.learning);
+  reopened.render();
+  await Promise.resolve();
+  const failed = reopened.render();
+  assert.equal(stepKey(failed), 'summary');
+  assert.ok(find(failed, node => typeof node.props.retryLookup === 'function'));
+  assert.ok(find(failed, node => node.props.children === 'Если вопрос уже дошёл до журнала, он там останется'));
+  press(failed, discardQuestionLabel);
+  // Even pending outbox work can finish independently of the checkpoint.
+  run.publish({omit: [question.id], pending: true});
+  run.learning.pendingEventIds = new Set([question.id]);
+  feedback(reopened.render()).onAction();
+  assert.equal(values.has(lessonStorageKey(run.learning.accountScope, single.id, bundleFor(single))), false);
+  reopened.unmount();
+  const fresh = openLesson(single, run.learning);
+  assert.equal(stepKey(fresh.render()), single.id + ':section:0');
+  assert.equal(run.sent.filter(event => event.payload.action === 'review').length, 1);
+  fresh.unmount();
+});
+
+test('a guest keeps an unconfirmed question in memory and can discard it after sign-in is required', async () => {
+  const values = storage();
+  const signInRequired = async () => { throw Object.assign(new Error('Войдите'), {status: 401}); };
+  const guest = v1LearningAdapter(createLearningSync({load: signInRequired, save: signInRequired}, lessonCatalog(single)));
+  await guest.initialize();
+  const learning = {...driver(single).learning, ...guest.getState(), ...guest, accountScope: null};
+  const refresh = () => Object.assign(learning, guest.getState());
+  const flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'nu');
+  feedback(flow.render()).onAction();
+  refresh();
+  editQuestion(flow.render(), questionText);
+  press(flow.render(), saveQuestionLabel);
+  await guest.retry();
+  refresh();
+  assert.equal(learning.status, 'signin');
+  finishAfterQuestion(flow, refresh);
+  feedback(flow.render()).onAction();
+  flow.unmount();
+  assert.equal(values.size, 0);
+
+  const reopened = openLesson(single, learning);
+  const summary = reopened.render();
+  assert.equal(stepKey(summary), 'summary');
+  assert.equal(questionField(summary).props.value, questionText);
+  assert.equal(descendants(summary).some(node => node.props.children === savedQuestionLabel), false);
+  press(summary, discardQuestionLabel);
+  const withoutQuestion = reopened.render();
+  assert.equal(descendants(withoutQuestion).some(node => node.props.children === questionsHeading), false);
+  Object.assign(window, {confirm: () => true});
+  press(withoutQuestion, restartLabel);
+  assert.equal(stepKey(reopened.render()), single.id + ':section:0');
+  reopened.unmount();
+  assert.equal(readLessonSession(null, lessonStorageKey(null, single.id, bundleFor(single)), buildLessonSteps(single, []), single.id),
+    undefined);
+});
+
+test('blank questions do not keep a finished lesson checkpoint', () => {
+  const values = storage();
+  const {run, flow} = prepareQuestion();
+  editQuestion(flow.render(), ' \n ');
+  finishAfterQuestion(flow, run.publish);
+  const summary = flow.render();
+  assert.equal(stepKey(summary), 'summary');
+  assert.equal(descendants(summary).some(node => node.props.children === questionsHeading), false);
+  feedback(summary).onAction();
+  flow.unmount();
+  assert.equal(values.has(lessonStorageKey(run.learning.accountScope, single.id, bundleFor(single))), false);
+  assert.equal(run.sent.filter(event => event.payload.action === 'review').length, 0);
+});
+
+test('the v1 adapter sends the prepared event and confirms it during unrelated pending work', async () => {
+  storage();
+  const {run, flow} = prepareQuestion();
+  press(flow.render(), saveQuestionLabel);
+  const review = run.sent.at(-1)!;
+  flow.unmount();
+
+  const confirmed = run.sent.slice(0, -1);
+  let releaseSave = () => {};
+  const saveReady = new Promise<void>(resolve => { releaseSave = resolve; });
+  const save = test.mock.fn(async (events: LearningEvent[]) => {
+    await saveReady;
+    confirmed.push(...events);
+    return [...confirmed];
+  });
+  const v1 = v1LearningAdapter(createLearningSync({load: async () => confirmed, save}, lessonCatalog(single)));
+  await v1.initialize();
+  assert.throws(() => v1.sendPrepared({...review, at: 'invalid'}));
+  const learning = {...run.learning, ...v1, ...v1.getState()};
+  const live = openLesson(single, learning);
+  live.render();
+  await Promise.resolve();
+  press(live.render(), resendQuestionLabel);
+  Object.assign(learning, v1.getState());
+  assert.ok(find(live.render(), node => node.props.children === pendingQuestionLabel));
+  releaseSave();
+  await v1.retry();
+  Object.assign(learning, v1.getState());
+  assert.ok(find(live.render(), node => node.props.children === savedQuestionLabel));
+  assert.deepEqual(save.mock.calls.map(call => call.arguments[0]), [[review]]);
+  v1.send('study', {chapterId: single.id, action: 'view', viewIntent: 'study'});
+  Object.assign(learning, v1.getState());
+  assert.equal(learning.hasPending, true);
+  assert.ok(find(live.render(), node => node.props.children === savedQuestionLabel));
+  await v1.retry();
+  live.unmount();
+});
+
+test('the question field shows the remaining space and saves a payload at the exact limit', () => {
+  storage();
+  const {run, flow} = prepareQuestion();
+  const field = questionField(flow.render());
+  const limit = lessonReportBudget('nu');
+  assert.equal(field.props.maxLength, limit);
+  editQuestion(flow.render(), 'x'.repeat(limit - 1));
+  assert.ok(find(flow.render(), node => node.type === 'p' && node.props.children === 'Осталось символов: 1'));
+  editQuestion(flow.render(), 'x'.repeat(limit));
+  press(flow.render(), saveQuestionLabel);
+  assert.equal((run.sent.at(-1)?.payload.answer as string).length, 4000);
+  flow.unmount();
+});
+
+test('the checkpoint decoder drops malformed prepared events and retains the question, attempt and position', () => {
+  const values = storage();
+  const scope = 'scope';
+  const key = 'lesson';
+  const steps = buildLessonSteps(single, []);
+  const index = steps.findIndex(step => step.kind === 'practice');
+  const step = steps[index];
+  assert.equal(step.kind, 'practice');
+  const id = step.id;
+  const answer = {...emptyLessonDraft, answer: 'nu'};
+  const checkpoint = {index, receipts: {[id]: 'attempt-1'}, repairIds: []};
+  const reportContext = {answer: 'nu', attemptId: 'attempt-1'};
+  const report = {report: questionText, reportContext};
+  const prepared = prepareLessonReport({...answer, ...report}, single.id, step, reportContext)?.reportEvent;
+  assert.ok(prepared);
+  const cases = [
+    {stored: {}, expected: {}},
+    {stored: {report: questionText, reportSaved: true}, expected: {report: questionText}},
+    {stored: {report: questionText, reportSaved: 'yes', reportReceipt: {id: 'bad'}}, expected: {report: questionText}},
+    {stored: {report: questionText, reportReceipt: 'x'.repeat(101)}, expected: {report: questionText}},
+    {stored: {report: questionText, reportReceipt: 'bad id'}, expected: {report: questionText}},
+    {stored: {report: 'x'.repeat(4001), reportReceipt: 'review-1'}, expected: {}},
+    {stored: {report: 123, reportReceipt: 'review-1'}, expected: {}},
+    {stored: {report: ' ', reportReceipt: 'review-1'}, expected: {report: ' '}},
+    {stored: {report: questionText, reportReceipt: 'review-1'}, expected: {report: questionText}},
+    {stored: {...report, reportEvent: prepared}, expected: {...report, reportEvent: prepared}},
+    {stored: {...report, reportEvent: {...prepared, id: 'bad id'}}, expected: report},
+    {stored: {...report, reportEvent: {...prepared, at: '2026-02-31T12:00:00.000Z'}}, expected: report},
+    {stored: {...report, reportEvent: {...prepared, at: new Date(Date.now() + 120_000).toISOString()}}, expected: report},
+    {stored: {...report, reportEvent: {...prepared, type: 'word'}}, expected: report},
+    {stored: {...report, reportEvent: {...prepared, payload: {...prepared.payload, chapterId: 'other'}}}, expected: report},
+    {stored: {...report, reportEvent: {...prepared, payload: {...prepared.payload, targetId: 'other'}}}, expected: report},
+    {stored: {...report, reportEvent: {...prepared, payload: {...prepared.payload, answer: 'x'.repeat(4001)}}}, expected: report},
+    {stored: {...report, reportEvent: {...prepared, payload: {...prepared.payload, answer: lessonReportText('aici', questionText)}}}, expected: report},
+    {stored: {...report, reportEvent: {...prepared, payload: {...prepared.payload, extra: true}}}, expected: report},
+    {stored: {...report, reportContext: {answer: 'nu', attemptId: {}}, reportEvent: prepared}, expected: {report: questionText}},
+  ];
+  for (const {stored, expected} of cases) {
+    values.set(key, JSON.stringify({...checkpoint, drafts: {[id]: {...answer, ...stored}}}));
+    assert.deepEqual(readLessonSession(scope, key, steps, single.id), {...checkpoint, drafts: {[id]: {...answer, ...expected}}});
+  }
+});
+
+test('the teacher question survives reload before and after sending it exactly once', () => {
+  storage();
+  const {learning, publish, sent} = driver(single);
+  const reviews = () => sent.filter(event => event.payload.action === 'review');
+  let flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  publish();
+  edit(flow.render(), 'greșit');
+  feedback(flow.render()).onAction();
+  publish();
+  const field = () => find(flow.render(), node => node.type === 'textarea');
+  const question = 'Допустим ли мой вариант в разговоре?';
+  const change = (value: string) =>
+    (field().props.onChange as (event: {currentTarget: {value: string}}) => void)({currentTarget: {value}});
+  const reopen = () => {
+    flow.unmount();
+    flow = openLesson(single, learning);
+  };
+
+  const limit = lessonReportBudget('greșit');
+  assert.equal(field().props.maxLength, limit);
+  change('ă'.repeat(limit));
+  reopen();
+  assert.equal(field().props.value, 'ă'.repeat(limit));
+  change(question);
+  assert.equal(reviews().length, 0);
+  reopen();
+  assert.equal(field().props.value, question);
+  press(flow.render(), saveQuestionLabel);
+  assert.equal(reviews().length, 1);
+  assert.equal(reviews()[0].payload.answer, `Мой ответ: greșit\nВопрос к проверке: ${question}`);
+  publish();
+  reopen();
+  assert.ok(find(flow.render(), node => node.props.children === savedQuestionLabel));
+  assert.equal(reviews().length, 1);
+  flow.unmount();
+});
+const stepKey = (tree: ReactNode) => find(tree, node => typeof node.props.stepKey === 'string').props.stepKey;
+const fieldValue = (tree: ReactNode) => find(tree, node => node.type === TypedAnswer).props.value;
+
+test('an earlier conflict leaves a later draft and hint open until the learner finishes the queue', () => {
+  storage();
+  const chapter = {...single, exercises: fixture.exercises.slice(0, 2)};
+  const {learning, sent, publish} = driver(chapter);
+  const flow = openLesson(chapter, learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  const rejected = sent.at(-1)!;
+  publish({pending: true});
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'gar');
+  press(flow.render(), 'Подсказка');
+  publish({omit: [rejected.id]});
+  learning.conflicts = [{event: rejected, reason: 'Ответ отклонён сервером'}];
+
+  const editing = flow.render();
+  assert.equal(stepKey(editing), chapter.exercises[1].id);
+  assert.equal(fieldValue(editing), 'gar');
+  assert.ok(find(editing, node => node.props.className === 'rl-lesson-hint'));
+  assert.deepEqual(find(editing, node => Boolean(node.props.feedback)).props.steps, ['done', 'pending', 'current']);
+
+  edit(editing, 'gară');
+  feedback(flow.render()).onAction();
+  publish({omit: [rejected.id]});
+  feedback(flow.render()).onAction();
+  const revisit = flow.render();
+  assert.equal(stepKey(revisit), chapter.exercises[0].id);
+  assert.equal(fieldValue(revisit), 'aici');
+  assert.ok(find(revisit, node => node.props.children === 'Этот ответ не сохранился на сервере — ответьте ещё раз'));
+  flow.unmount();
+});
+
+test('retrying a rejected read restores the practice draft after the theory clamp', () => {
+  storage();
+  const {learning, sent, publish} = driver(single);
+  let flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  publish({pending: true});
+  edit(flow.render(), 'learner draft');
+  press(flow.render(), 'Подсказка');
+  const read = sent.find(event => event.payload.action === 'read')!;
+  publish({omit: [read.id]});
+  learning.conflicts = [{event: read, reason: 'Отклонено'}];
+  flow.unmount();
+
+  flow = openLesson(single, learning);
+  assert.equal(stepKey(flow.render()), single.id + ':section:0');
+  feedback(flow.render()).onAction();
+  const practice = flow.render();
+  assert.equal(fieldValue(practice), 'learner draft');
+  assert.ok(find(practice, node => node.props.className === 'rl-lesson-hint'));
+  assert.equal(sent.filter(event => event.payload.action === 'read').length, 2);
+  flow.unmount();
+});
+
+test('closing a finished run keeps a queued final answer and a lost write can be retried on reopen', async () => {
+  const values = storage();
+  const {learning, sent, publish} = driver(single);
+  const onClose = test.mock.fn();
+  let flow = openLesson(single, learning, onClose);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  const attempt = sent.at(-1)!;
+  publish({pending: true});
+  learning.pendingEventIds = new Set([attempt.id]);
+  feedback(flow.render()).onAction();
+  const optimisticSummary = flow.render();
+  assert.equal(stepKey(optimisticSummary), 'summary');
+  assert.ok(find(optimisticSummary, node => node.props.children === restartLabel));
+  feedback(optimisticSummary).onAction();
+  assert.equal(onClose.mock.callCount(), 1);
+  const key = lessonStorageKey(learning.accountScope, single.id, bundleFor(single));
+  const saved = readLessonSession(learning.accountScope, key, buildLessonSteps(single, []), single.id);
+  assert.equal(saved?.receipts[single.exercises[0].id], attempt.id);
+  assert.equal(saved?.drafts[single.exercises[0].id]?.answer, 'aici');
+  flow.unmount();
+
+  publish({omit: [attempt.id]});
+  learning.pendingEventIds = new Set();
+  flow = openLesson(single, learning);
+  const waiting = flow.render();
+  assert.equal(stepKey(waiting), 'summary');
+  await Promise.resolve();
+  const revisit = flow.render();
+  assert.equal(stepKey(revisit), single.exercises[0].id);
+  const summary = find(waiting, node => Boolean(node.props.results));
+  const html = renderToStaticMarkup((summary.type as (props: Node['props']) => ReactNode)(summary.props));
+  assert.match(html, /Ожидает подтверждения<\/dt><dd>1/);
+  assert.equal(fieldValue(revisit), 'aici');
+  assert.equal(feedback(revisit).actionLabel, 'Проверить');
+  flow.unmount();
+  flow = openLesson(single, learning);
+  assert.equal(stepKey(flow.render()), single.exercises[0].id);
+  assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 1);
+  feedback(flow.render()).onAction();
+  assert.equal(sent.at(-1)?.payload.answer, 'aici');
+  assert.equal(sent.at(-1)?.payload.assisted, true);
+  assert.notEqual(sent.at(-1)?.id, attempt.id);
+  publish({omit: [attempt.id]});
+  feedback(flow.render()).onAction();
+  const confirmedSummary = flow.render();
+  assert.equal(stepKey(confirmedSummary), 'summary');
+  assert.equal(descendants(confirmedSummary).some(node => node.props.children === restartLabel), false);
+  feedback(confirmedSummary).onAction();
+  assert.equal(values.has(key), false);
+  flow.unmount();
+});
+
+test('a shown ă correction survives a held IndexedDB write, reload, failed lookup and restart', async () => {
+  storage();
+  const source = deepChapters.find(chapter => chapter.id === 'G.A0.02')!;
+  const exercise = source.exercises.find(exercise => exercise.id === 'G.A0.02.practice.01')!;
+  const chapter = {...source, sections: source.sections.slice(0, 1), exercises: [exercise]};
+  const {catalog, transport} = lessonJournal(chapter);
+  const queue = {pending: [], conflicts: []};
+  const heldWrite = Promise.withResolvers<boolean>();
+  const writeStarted = Promise.withResolvers<void>();
+  const cache: LearningCache = {
+    read: async () => ({...queue, base: null}), readQueue: async () => queue, readReceipts: async () => [],
+    update: async ({add}) => {
+      if (add?.some(event => event.payload.action === 'attempt')) {
+        writeStarted.resolve();
+        return heldWrite.promise;
+      }
+      return true;
+    },
+  };
+  const first = createLearningSyncV2({...transport, save: (events, revision) => {
+    if (events.some(event => event.payload.action === 'attempt')) {
+      // The old tab leaves before its attempt can reach the server.
+      throw Object.assign(new Error('Tab closed'), {status: 401});
+    }
+    return transport.save(events, revision);
+  }}, catalog, () => cache);
+  await first.initialize();
+  const learning = {...driver(chapter).learning, ...first, ...first.getState()};
+  let flow = openLesson(chapter, learning);
+  try {
+    feedback(flow.render()).onAction();
+    await first.retry();
+    Object.assign(learning, first.getState());
+    edit(flow.render(), 'x');
+    feedback(flow.render()).onAction();
+    await writeStarted.promise;
+    Object.assign(learning, first.getState());
+    const shown = feedback(flow.render());
+    assert.equal(shown.state, 'bad');
+    assert.match(renderToStaticMarkup(shown.body), /ă/);
+    flow.unmount();
+
+    const receipts = test.mock.fn(async () => { throw new Error('Receipt lookup failed'); });
+    const second = createLearningSyncV2({...transport, receipts}, catalog, () => cache);
+    await second.initialize();
+    Object.assign(learning, second, second.getState());
+    flow = openLesson(chapter, learning);
+    assert.equal(feedback(flow.render()).actionLabel, 'Ожидает подтверждения');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(receipts.mock.callCount(), 1);
+    const failed = flow.render();
+    assert.equal(feedback(failed).actionLabel, 'Проверить снова');
+    Object.assign(window, {confirm: () => true});
+    press(failed, restartLabel);
+    feedback(flow.render()).onAction();
+    edit(flow.render(), 'ă');
+    feedback(flow.render()).onAction();
+    // Let the new tab finish writing. The first tab's request still cannot reach the journal.
+    heldWrite.resolve(true);
+    await second.retry();
+    const key = lessonStorageKey(learning.accountScope, chapter.id, bundleFor(chapter));
+    const checkpoint = readLessonSession(learning.accountScope, key, buildLessonSteps(chapter, []), chapter.id);
+    assert.ok(checkpoint?.receipts[exercise.id]);
+    const [stored] = await transport.receipts([checkpoint.receipts[exercise.id]]);
+    assert.equal(stored.payload.status, 'correct');
+    assert.equal(stored.payload.novel, true);
+    assert.equal(stored.payload.assisted, true);
+  } finally {
+    heldWrite.resolve(false);
+    await first.retry();
+    flow.unmount();
+  }
+});
+
+test('exposure survives reload, malformed checkpoints and content-hash changes', async t => {
+  for (const reset of ['reload', 'malformed checkpoint', 'content edit']) {
+    await t.test(reset, async () => {
+      const values = storage();
+      const before = {...single, exercises: [{...single.exercises[0], translation: 'Авторский перевод'}]};
+      const {learning, publish, sent, raw} = driver(before);
+      let flow = openLesson(before, learning);
+      feedback(flow.render()).onAction();
+      await loadLessonLanguage();
+      await Promise.resolve();
+      press(flow.render(), reset === 'content edit' ? 'Слова и перевод задания' : 'Подсказка');
+      flow.unmount();
+      const key = lessonStorageKey(learning.accountScope, before.id, bundleFor(before));
+      const chapter = reset === 'content edit' ? {...before, summary: 'Новая редакция'} : before;
+      if (reset === 'malformed checkpoint') values.set(key, '{');
+
+      // No help event made it to the journal. Make the persisted marker the only evidence of exposure.
+      publish({omit: sent.filter(event => event.payload.action === 'help').map(event => event.id)});
+      if (reset === 'reload') {
+        const checkpoint = JSON.parse(values.get(key)!);
+        checkpoint.drafts = {};
+        values.set(key, JSON.stringify(checkpoint));
+      }
+      flow = openLesson(chapter, learning);
+      if (reset !== 'reload') feedback(flow.render()).onAction();
+      edit(flow.render(), 'aici');
+      feedback(flow.render()).onAction();
+      assert.equal(sent.at(-1)?.payload.action, 'attempt');
+      assert.equal(raw.at(-1)?.assisted, true);
+      flow.unmount();
+    });
+  }
+});
+
+test('the exposure decoder keeps only distinct current exercise IDs from bounded storage', () => {
+  const values = storage();
+  const {learning: {accountScope}} = driver(single);
+  const id = single.exercises[0].id;
+  const key = lessonExposureKey(accountScope, single.id);
+  const steps = buildLessonSteps(single, []);
+  values.set(key, JSON.stringify([1, null, {}, [id], id + ':repair', 'other.exercise', id, id]));
+  assert.deepEqual([...readLessonExposure(accountScope, key, steps)], [id]);
+  for (const invalid of ['{', JSON.stringify({[id]: true}), JSON.stringify([id, 'x'.repeat(32_001)])]) {
+    values.set(key, invalid);
+    assert.equal(readLessonExposure(accountScope, key, steps).size, 0);
+  }
+});
+
+test('a summary retains a cross-tab queued answer until its server grade is confirmed', async () => {
+  const values = storage();
+  const {learning: initial, sent, publish} = driver(single);
+  const original = openLesson(single, initial);
+  feedback(original.render()).onAction();
+  edit(original.render(), 'aici');
+  feedback(original.render()).onAction();
+  publish();
+  feedback(original.render()).onAction();
+  const attempt = sent.at(-1)!;
+  original.unmount();
+
+  const {catalog, transport} = lessonJournal(single);
+  const initialEvents = sent.filter(event => event.id !== attempt.id);
+  await transport.save(initialEvents, 0);
+  const saving = Promise.withResolvers<void>();
+  const finishSave = Promise.withResolvers<void>();
+  const shared: LearningEvent[] = [];
+  const cache: LearningCache = {
+    read: async () => ({pending: [], conflicts: [], base: null}),
+    readQueue: async () => ({pending: [...shared], conflicts: []}),
+    readReceipts: async () => [],
+    update: async ({remove}) => {
+      if (remove?.includes(attempt.id)) shared.length = 0;
+      return true;
+    },
+  };
+  const sync = createLearningSyncV2({...transport, save: async (events, revision) => {
+    saving.resolve();
+    await finishSave.promise;
+    return transport.save(events, revision);
+  }}, catalog, () => cache);
+  await sync.initialize();
+  const other = sync.send('study', {chapterId: single.id, action: 'view'});
+  await saving.promise;
+  const learning = {...initial, ...sync, ...sync.getState()};
+  const key = lessonStorageKey(learning.accountScope, single.id, bundleFor(single));
+  const steps = buildLessonSteps(single, []);
+  let reopened = openLesson(single, learning);
+  try {
+    assert.deepEqual(learning.pendingEventIds, new Set([other.id]));
+    assert.deepEqual(await transport.receipts([attempt.id]), []);
+    shared.push(attempt);
+
+    assert.equal(stepKey(reopened.render()), 'summary');
+    await new Promise(resolve => setImmediate(resolve));
+    const queued = reopened.render();
+    assert.deepEqual(find(queued, node => Boolean(node.props.results)).props.results, {firstRight: 0, total: 0, pending: 0});
+    assert.deepEqual(find(queued, node => Boolean(node.props.results)).props.waiting, 1);
+    assert.deepEqual(find(queued, node => typeof node.props.stepKey === 'string').props.steps, ['done', 'ok']);
+    feedback(queued).onAction();
+    assert.equal(readLessonSession(learning.accountScope, key, steps, single.id)?.receipts[single.exercises[0].id], attempt.id);
+    assert.ok(values.has(key));
+    reopened.unmount();
+
+    // Another tab settles the same ID with a different grade in the journal.
+    await transport.save([{...attempt, payload: {...attempt.payload, assisted: true}}], initialEvents.length);
+    reopened = openLesson(single, learning);
+    reopened.render();
+    await new Promise(resolve => setImmediate(resolve));
+    const confirmed = reopened.render();
+    assert.deepEqual(find(confirmed, node => Boolean(node.props.results)).props.results, {firstRight: 0, total: 1, pending: 0});
+    feedback(confirmed).onAction();
+    assert.equal(values.has(key), false);
+  } finally {
+    finishSave.resolve();
+    await sync.retry();
+    reopened.unmount();
+  }
+});
+
+test('a persistent attempt lookup failure can be cleared by restarting the lesson', async t => {
+  for (const fromSummary of [false, true]) {
+    await t.test(fromSummary ? 'from the summary' : 'from the exercise', async () => {
+      const values = storage();
+      const {learning, sent, publish} = driver(single);
+      const onClose = test.mock.fn();
+      const flow = openLesson(single, learning, onClose);
+      feedback(flow.render()).onAction();
+      edit(flow.render(), 'aici');
+      feedback(flow.render()).onAction();
+      const attempt = sent.at(-1)!;
+      if (fromSummary) {
+        publish({pending: true});
+        feedback(flow.render()).onAction();
+      }
+
+      const receipts = test.mock.fn(async () => { throw new Error('offline'); });
+      learning.lookupReceipts = receipts;
+      publish({omit: [attempt.id]});
+      flow.render();
+      await Promise.resolve();
+      const failed = flow.render();
+      const retryLookup = fromSummary ? find(failed, node => typeof node.props.retryLookup === 'function').props.retryLookup
+        : feedback(failed).onAction;
+      (retryLookup as () => void)();
+      flow.render();
+      await Promise.resolve();
+      const failedAgain = flow.render();
+      assert.equal(receipts.mock.callCount(), 2);
+
+      const before = [...sent];
+      const saved = Array.from(values);
+      const snapshot = learning.snapshot;
+      const confirm = test.mock.fn<(message: string) => boolean>(() => false);
+      Object.assign(window, {confirm});
+      press(failedAgain, restartLabel);
+      assert.deepEqual(Array.from(values), saved);
+      assert.equal(stepKey(flow.render()), fromSummary ? 'summary' : single.exercises[0].id);
+      assert.match(confirm.mock.calls[0].arguments[0], /сохранённые в журнале, останутся там/);
+      assert.match(confirm.mock.calls[0].arguments[0], /Неподтверждённые ответы и вопросы/);
+
+      Object.assign(window, {confirm: () => true});
+      press(flow.render(), restartLabel);
+      const fresh = flow.render();
+      assert.equal(stepKey(fresh), single.id + ':section:0');
+      assert.equal(values.has(lessonStorageKey(learning.accountScope, single.id, bundleFor(single))), false);
+      assert.equal(onClose.mock.callCount(), 0);
+      assert.deepEqual(sent, before);
+      assert.equal(learning.snapshot, snapshot);
+      feedback(fresh).onAction();
+      assert.equal(stepKey(flow.render()), single.exercises[0].id);
+      assert.equal(fieldValue(flow.render()), '');
+      flow.unmount();
+    });
+  }
+});
+
+test('a grade corrected to incorrect after optimistic advance adds the required repair', () => {
+  storage();
+  const {learning, sent, publish} = driver(single);
+  const flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  const attempt = sent.at(-1)!;
+  publish({pending: true});
+  feedback(flow.render()).onAction();
+  assert.equal(stepKey(flow.render()), 'summary');
+
+  publish({replacements: [{...attempt, payload: {...attempt.payload, status: 'incorrect'}}]});
+  const repair = flow.render();
+  assert.equal(stepKey(repair), single.exercises[0].id + ':repair');
+  edit(repair, 'aici');
+  feedback(flow.render()).onAction();
+  publish({replacements: [{...attempt, payload: {...attempt.payload, status: 'incorrect'}}]});
+  feedback(flow.render()).onAction();
+  assert.deepEqual(find(flow.render(), node => Boolean(node.props.results)).props.results,
+    {firstRight: 0, total: 1, pending: 0});
+  flow.unmount();
+});
+
+test('a fresh snapshot retries a failed receipt lookup with the same sync status', async () => {
+  storage();
+  const {learning, sent, publish} = driver(single);
+  const flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  const attempt = sent.at(-1)!;
+  let calls = 0;
+  learning.lookupReceipts = async ids => {
+    assert.deepEqual(ids, [attempt.id]);
+    if (++calls === 1) throw new Error('Временный сбой');
+    return foundReceipts([attempt]);
+  };
+  publish({omit: [attempt.id]});
+  flow.render();
+  await Promise.resolve();
+  const failed = flow.render();
+  publish({omit: [attempt.id]});
+  flow.render();
+  await Promise.resolve();
+  assert.equal(calls, 2);
+  assert.equal(feedback(flow.render()).state, 'ok');
+  assert.equal(feedback(failed).actionLabel, 'Проверить снова');
+  assert.ok(find(failed, node => node.props.children === 'Не удалось проверить ответ на сервере'));
+  flow.unmount();
+});
+
+test('a v1 reopen before the server load keeps the saved receipt and never asks for a second attempt', async () => {
+  storage();
+  const {createLearningSync, v1LearningAdapter} = await import('../lib/course/sync.ts');
+  const run = driver(single);
+  let flow = openLesson(single, run.learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  run.publish();
+  assert.equal(feedback(flow.render()).state, 'ok');
+  flow.unmount();
+
+  // The tab reopens from an older recovery copy while the first GET fails.
+  const before = run.sent.filter(event => event.payload.action !== 'attempt');
+  const all = [...run.sent];
+  const catalog: Catalog = {studyChapters: new Map([[single.id, single]]), exercises: new Map(), lessonIds: new Set(),
+    wordIds: new Set(), missions: new Map(), lessonExercises: new Map()};
+  let online = false;
+  const v1 = v1LearningAdapter(createLearningSync({
+    load: async () => { if (!online) throw new Error('offline'); return all; },
+    save: async () => all,
+  }, catalog, {read: () => ({confirmed: before, pending: [], conflicts: []}), write() {}}));
+  await v1.initialize();
+  assert.equal(v1.getState().status, 'error');
+  assert.equal(v1.getState().hasPending, false);
+  let lookups = 0;
+  const adopt = () => Object.assign(run.learning, v1.getState());
+  adopt();
+  run.learning.lookupReceipts = async ids => { lookups++; return v1.lookupReceipts(ids); };
+  run.learning.retry = v1.retry;
+
+  flow = openLesson(single, run.learning);
+  flow.render();
+  await new Promise(resolve => setTimeout(resolve, 0));
+  const offline = flow.render();
+  assert.equal(feedback(offline).actionLabel, 'Проверить снова');
+  assert.ok(find(offline, node => node.props.children === 'Не удалось проверить ответ на сервере'));
+
+  // The lesson's own «Проверить снова» reloads v1 history; no other action is needed.
+  online = true;
+  feedback(offline).onAction();
+  for (let tick = 0; tick < 10 && v1.getState().status !== 'saved'; tick++) await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(v1.getState().status, 'saved');
+  adopt();
+  flow.render();
+  await Promise.resolve();
+  assert.equal(feedback(flow.render()).state, 'ok');
+  assert.equal(run.sent.filter(event => event.payload.action === 'attempt').length, 1);
+  assert.ok(lookups >= 1);
+  flow.unmount();
+});
+
+test('a retry after a rejected or lost attempt is assisted, because its feedback was already shown', async () => {
+  for (const loss of ['conflict', 'absent'] as const) {
+    storage();
+    const run = driver(single);
+    const flow = openLesson(single, run.learning);
+    feedback(flow.render()).onAction();
+    edit(flow.render(), 'nu');
+    feedback(flow.render()).onAction();
+    const first = run.sent.at(-1)!;
+    run.publish({pending: true});
+    assert.equal(feedback(flow.render()).state, 'bad');
+    if (loss === 'conflict') run.learning.conflicts = [{event: first, reason: 'Отклонено'}];
+    run.publish({omit: [first.id]});
+    flow.render();
+    await Promise.resolve();
+    assert.equal(feedback(flow.render()).actionLabel, 'Проверить', loss);
+    edit(flow.render(), 'aici');
+    feedback(flow.render()).onAction();
+    const retry = run.sent.at(-1)!;
+    assert.notEqual(retry.id, first.id);
+    assert.equal(retry.payload.action, 'attempt');
+    assert.equal(retry.payload.assisted, true, loss);
+    flow.unmount();
+  }
+});
+
+test('a later conflict on a confirmed step without a draft still makes the retry assisted', () => {
+  storage();
+  const run = driver(single);
+  const flow = openLesson(single, run.learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'nu');
+  feedback(flow.render()).onAction();
+  const first = run.sent.at(-1)!;
+  run.publish();
+  assert.equal(feedback(flow.render()).state, 'bad');
+  run.learning.conflicts = [{event: first, reason: 'Отклонено'}];
+  run.publish({omit: [first.id]});
+  assert.equal(feedback(flow.render()).actionLabel, 'Проверить');
+  assert.equal(fieldValue(flow.render()), 'nu');
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  assert.equal(run.sent.at(-1)!.payload.assisted, true);
+  flow.unmount();
+});
+
+test('a confirmed word-bank answer keeps its full spelling, or is shown as text when the tokens cannot spell it', () => {
+  storage();
+  const chapter = {...single, exercises: [{...single.exercises[0], answers: ['la mare'], tokens: ['la', 'la mare', 'Ana']}]};
+  const run = driver(chapter);
+  const flow = openLesson(chapter, run.learning);
+  feedback(flow.render()).onAction();
+  const bank = () => find(flow.render(), node => Array.isArray(node.props.selectedIndices));
+  const tokens = bank().props.tokens as string[];
+  (bank().props.onChange as (indices: number[]) => void)([tokens.indexOf('la mare')]);
+  feedback(flow.render()).onAction();
+  run.publish();
+  assert.deepEqual((bank().props.selectedIndices as number[]).map(index => tokens[index]), ['la mare']);
+  const attempt = run.sent.at(-1)!;
+  run.publish({replacements: [{...attempt, payload: {...attempt.payload, answer: 'Ana pleacă'}}]});
+  assert.deepEqual(bank().props.selectedIndices, []);
+  assert.ok(find(flow.render(), node => node.props.className === 'rl-lesson-answer-verbatim' && node.props.children === 'Ana pleacă'));
+  flow.unmount();
+});
+
+test('a round retry reloads history before looking up its receipts again', async () => {
+  const {useRoundReceipts} = await import('../app/components/useRoundReceipts.ts');
+  const raw = JSON.stringify({startedAt: Date.now(), eventIds: ['card-1']});
+  Object.defineProperty(globalThis, 'sessionStorage', {configurable: true, value: {getItem: () => raw}});
+  const order: string[] = [];
+  let finishReload = () => {};
+  const props = {
+    receipts: async (ids: string[]) => { order.push('lookup ' + ids.join()); return []; },
+    reload: () => new Promise<void>(resolve => { order.push('reload'); finishReload = resolve; }),
+  };
+  const Probe = (p: typeof props) => useRoundReceipts('round', 'eventIds', 60_000, 24, p.receipts, p.reload);
+  const hook = mount();
+  const settle = async () => { hook.commit(); await new Promise(resolve => setTimeout(resolve, 0)); };
+  const first = hook.render(Probe, props);
+  await settle();
+  const retried = first.retry();
+  // While history reloads, the round does not look its receipts up again.
+  hook.render(Probe, props);
+  await settle();
+  assert.deepEqual(order, ['lookup card-1', 'reload']);
+  finishReload();
+  await retried;
+  hook.render(Probe, props);
+  await settle();
+  assert.deepEqual(order, ['lookup card-1', 'reload', 'lookup card-1']);
+  hook.unmount();
+  Reflect.deleteProperty(globalThis, 'sessionStorage');
+});
+
+test('a confirmed word-bank answer stays visible in its tokens', () => {
+  storage();
+  const chapter = {...single, exercises: [{...single.exercises[0], answers: ['Ana vine'], tokens: ['Ana', 'vine']}]};
+  const run = driver(chapter);
+  const flow = openLesson(chapter, run.learning);
+  feedback(flow.render()).onAction();
+  const bank = () => find(flow.render(), node => Array.isArray(node.props.selectedIndices));
+  const tokens = bank().props.tokens as string[];
+  (bank().props.onChange as (indices: number[]) => void)(['Ana', 'vine'].map(word => tokens.indexOf(word)));
+  feedback(flow.render()).onAction();
+  run.publish({pending: true});
+  assert.equal((bank().props.selectedIndices as number[]).length, 2);
+  run.publish();
+  assert.equal(feedback(flow.render()).state, 'ok');
+  assert.deepEqual((bank().props.selectedIndices as number[]).map(index => tokens[index]), ['Ana', 'vine']);
+  flow.unmount();
+});
+
+test('retrying a lookup on the waiting step sends no attempts', async () => {
+  storage();
+  const {learning, sent, publish} = driver(single);
+  const flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  const attempt = sent.at(-1)!;
+  const requested: string[][] = [];
+  learning.lookupReceipts = async ids => {
+    requested.push(ids);
+    if (requested.length === 1) throw new Error('Временный сбой');
+    return foundReceipts([attempt]);
+  };
+  publish({omit: [attempt.id]});
+  flow.render();
+  await Promise.resolve();
+  const retry = feedback(flow.render());
+  assert.equal(retry.actionLabel, 'Проверить снова');
+  retry.onAction();
+  assert.equal(feedback(flow.render()).actionLabel, 'Ожидает подтверждения');
+  await Promise.resolve();
+  assert.equal(feedback(flow.render()).state, 'ok');
+  assert.deepEqual(requested, [[attempt.id], [attempt.id]]);
+  assert.deepEqual(sent.filter(event => event.payload.action === 'attempt'), [attempt]);
+  flow.unmount();
+});
+
+test('a reached repair keeps its draft and place after a corrected base grade and reopen', () => {
+  storage();
+  const {learning, sent, publish} = driver(single);
+  let flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'greșit');
+  feedback(flow.render()).onAction();
+  const attempt = sent.at(-1)!;
+  publish({pending: true});
+  feedback(flow.render()).onAction();
+  const id = single.exercises[0].id + ':repair';
+  assert.equal(stepKey(flow.render()), id);
+  edit(flow.render(), 'draft for repair');
+  publish({replacements: [{...attempt, payload: {...attempt.payload, status: 'correct'}}]});
+  assert.equal(stepKey(flow.render()), id);
+  flow.unmount();
+  flow = openLesson(single, learning);
+  assert.equal(stepKey(flow.render()), id);
+  assert.equal(fieldValue(flow.render()), 'draft for repair');
+  flow.unmount();
+});
+
+test('revisits follow base order and then repair order', () => {
+  storage();
+  const chapter = {...single, exercises: fixture.exercises.slice(0, 2)};
+  const {learning, sent, publish} = driver(chapter);
+  const flow = openLesson(chapter, learning);
+  const [a, b] = chapter.exercises.map(exercise => exercise.id);
+  const order = [a, b, a + ':repair', b + ':repair'];
+  feedback(flow.render()).onAction();
+  const submit = (id: string, value: string) => {
+    const tree = flow.render();
+    assert.equal(stepKey(tree), id);
+    edit(tree, value);
+    feedback(flow.render()).onAction();
+    return sent.at(-1)!;
+  };
+  const attempts = order.map(id => {
+    const attempt = submit(id, 'greșit');
+    publish({pending: true});
+    feedback(flow.render()).onAction();
+    return attempt;
+  });
+  assert.equal(stepKey(flow.render()), 'summary');
+  const omit = attempts.map(event => event.id);
+  publish({omit});
+  learning.conflicts = attempts.toReversed().map(event => ({event, reason: 'Отклонено'}));
+  for (const id of order) {
+    submit(id, id.startsWith(a) ? 'aici' : 'gară');
+    publish({omit});
+    feedback(flow.render()).onAction();
+  }
+  assert.equal(stepKey(flow.render()), 'summary');
+  flow.unmount();
+});
+
+test('an old single-draft checkpoint migrates to the matching step with its help flags', () => {
+  const values = storage();
+  const {learning} = driver(single);
+  const key = lessonStorageKey(learning.accountScope, single.id, bundleFor(single));
+  const draft = {answer: 'aici', selected: [], hint: true, languageHelp: true, retryAssisted: true};
+  values.set(key, JSON.stringify({index: 1, draft, receipts: {}, repairIds: []}));
+  assert.deepEqual(readLessonSession(learning.accountScope, key, buildLessonSteps(single, []), single.id), {
+    index: 1, drafts: {[single.exercises[0].id]: draft}, receipts: {}, repairIds: [],
+  });
+});
+
+test('a late repair stays unreached while a base step is being revisited', () => {
+  storage();
+  const chapter = {...single, exercises: fixture.exercises.slice(0, 2)};
+  const {learning, sent, publish} = driver(chapter);
+  const flow = openLesson(chapter, learning);
+  feedback(flow.render()).onAction();
+  const [first, second] = chapter.exercises.map(exercise => {
+    edit(flow.render(), exercise.answers[0]);
+    feedback(flow.render()).onAction();
+    const attempt = sent.at(-1)!;
+    publish({pending: true});
+    feedback(flow.render()).onAction();
+    return attempt;
+  });
+  assert.equal(stepKey(flow.render()), 'summary');
+  learning.conflicts = [{event: first, reason: 'Отклонено'}];
+  const omit = [first.id];
+  publish({omit, replacements: [{...second, payload: {...second.payload, status: 'incorrect'}}]});
+  const revisit = flow.render();
+  assert.equal(stepKey(revisit), chapter.exercises[0].id);
+  assert.equal((find(revisit, node => Boolean(node.props.feedback)).props.steps as string[]).length, 4);
+  publish({omit});
+  assert.equal((find(flow.render(), node => Boolean(node.props.feedback)).props.steps as string[]).length, 3);
+  feedback(flow.render()).onAction();
+  publish({omit});
+  feedback(flow.render()).onAction();
+  assert.equal(stepKey(flow.render()), 'summary');
+  flow.unmount();
+});
+
+test('opening on the first card survives an effect replay and reopen, and reading matches the legacy chapter', async () => {
+  const values = storage();
+  const {learning, sent, publish} = driver(single);
+  let flow = openLesson(single, learning);
+  flow.render();
+  flow.replayEffects();
+  assert.deepEqual(sent.map(event => event.payload.action), ['view']);
+  assert.deepEqual(JSON.parse(values.get(lessonStorageKey(learning.accountScope, single.id, bundleFor(single)))!), {
+    index: 0, drafts: {}, receipts: {}, repairIds: [],
+  });
+  publish();
+  flow.unmount();
+  flow = openLesson(single, learning);
+  const acknowledge = feedback(flow.render()).onAction;
+  acknowledge();
+  acknowledge();
+  flow.replayEffects();
+  publish();
+  assert.deepEqual(sent.map(event => event.payload.action), ['view', 'read']);
+  const read = sent.at(-1)!;
+  flow.unmount();
+
+  const alreadyRead = driver(single, [read]);
+  const legacy = driver(original, [read]);
+  const legacyRenderer = mount();
+  const textbook = legacyRenderer.render(DeepChapterView, {id: original.id + '~study', learning: legacy.learning, navigate});
+  legacyRenderer.commit();
+  assert.ok(await (find(textbook, node => typeof node.props.onMarkRead === 'function').props.onMarkRead as () => Promise<boolean>)());
+  const revisit = openLesson(single, alreadyRead.learning);
+  feedback(revisit.render()).onAction();
+  assert.deepEqual(alreadyRead.raw, legacy.raw);
+  assert.deepEqual(alreadyRead.raw.map(payload => payload.action), ['view']);
+  revisit.unmount();
+  legacyRenderer.unmount();
+});
+
+test('an explicit attempt conflict reopens the answer from the summary and keeps its assistance', async () => {
+  storage();
+  const {learning, sent, publish} = driver(single);
+  let flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  flow.render();
+  await loadLessonLanguage();
+  await Promise.resolve();
+  press(flow.render(), 'Слова и перевод задания');
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  const rejected = sent.at(-1)!;
+  publish({pending: true});
+  assert.equal(feedback(flow.render()).state, 'ok');
+  feedback(flow.render()).onAction();
+  assert.equal(stepKey(flow.render()), 'summary');
+  publish({omit: [rejected.id]});
+  learning.conflicts = [{event: rejected, reason: 'Ответ отклонён сервером'}];
+
+  assert.equal(stepKey(flow.render()), single.exercises[0].id);
+  assert.equal(feedback(flow.render()).state, 'idle');
+  assert.equal(fieldValue(flow.render()), 'aici');
+  assert.match(String(find(flow.render(), node => node.props.role === 'alert').props.children), /Ответ отклонён сервером/);
+  const close = find(flow.render(), node => typeof node.props.onClose === 'function').props.onClose as () => void;
+  close();
+  flow.unmount();
+  learning.conflicts = [];
+  flow = openLesson(single, learning);
+  assert.equal(fieldValue(flow.render()), 'aici');
+  assert.ok(descendants(flow.render()).some(node => node.props.children === 'Подсказка'));
+  assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 1);
+  feedback(flow.render()).onAction();
+  assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 2);
+  assert.equal(sent.at(-1)?.payload.assisted, true);
+  assert.notEqual(sent.at(-1)?.id, rejected.id);
+  flow.unmount();
+});
+
+test('reopen without a read acknowledgement restores the last theory card', () => {
+  storage();
+  const chapter = {...fixture, exercises: []};
+  const {learning, publish, sent} = driver(chapter);
+  let flow = openLesson(chapter, learning);
+  feedback(flow.render()).onAction();
+  feedback(flow.render()).onAction();
+  publish({omit: [sent.at(-1)!.id]});
+  assert.equal(stepKey(flow.render()), 'summary');
+  flow.unmount();
+  flow = openLesson(chapter, learning);
+  assert.equal(stepKey(flow.render()), `${chapter.id}:section:1`);
+  assert.equal(feedback(flow.render()).actionLabel, 'Понятно');
+  flow.unmount();
+});
+
+test('a guest restores an editable answer without writing to sessionStorage', () => {
+  const values = storage();
+  const chapter = {...single, summary: 'Гостевой урок'};
+  const {learning, publish} = driver(chapter);
+  learning.accountScope = null;
+  let flow = openLesson(chapter, learning);
+  feedback(flow.render()).onAction();
+  publish();
+  edit(flow.render(), 'aici');
+  flow.unmount();
+  flow = openLesson(chapter, learning);
+  assert.equal(fieldValue(flow.render()), 'aici');
+  assert.equal(values.size, 0);
+  flow.unmount();
+});
+
+test('malformed checkpoints start a fresh run; a damaged draft alone is recovered', async t => {
+  const values = storage();
+  const {learning} = driver(single);
+  const flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  flow.unmount();
+  const steps = buildLessonSteps(single, []);
+  const key = lessonStorageKey(learning.accountScope, single.id, bundleFor(single));
+  const saved = JSON.parse(values.get(key)!);
+  const id = single.exercises[0].id;
+  assert.ok(readLessonSession(learning.accountScope, key, steps, single.id));
+  const damaged = {
+    'legacy skipped exercise': {receipts: {}, repairIds: [], draft: {answer: '', selected: [], hint: false, languageHelp: false},
+      index: steps.length},
+    'unknown repair': {...saved, repairIds: ['nonexistent']},
+    'duplicate repair': {...saved, repairIds: [id, id]},
+    'unknown step': {...saved, receipts: {'other.exercise': 'other-event'}},
+    'bad receipt ID': {...saved, receipts: {[id]: 'space in id'}},
+    'receipt object': {...saved, receipts: {[id]: {status: 'correct'}}},
+    'duplicate receipt ID': {...saved, repairIds: [id], receipts: {[id]: 'same', [id + ':repair']: 'same'}},
+    'persisted grade': {...saved, grade: 'correct'},
+    'unknown draft step': {...saved, drafts: {'invalid': saved.drafts[id]}},
+  };
+  // A damaged draft is recovered on its own: the session, its receipts and position survive, and the
+  // next attempt for that step counts as assisted.
+  const recoverable = {
+    'invalid draft indices': {...saved, drafts: {[id]: {...saved.drafts[id], selected: [1, 1]}}},
+    'nonboolean assistance': {...saved, drafts: {[id]: {...saved.drafts[id], hint: 'false'}}},
+  };
+  for (const [name, value] of Object.entries(recoverable)) {
+    await t.test(name, () => {
+      values.set(key, JSON.stringify(value));
+      const restored = readLessonSession(learning.accountScope, key, steps, single.id);
+      assert.ok(restored);
+      assert.equal(restored.index, saved.index);
+      assert.deepEqual(restored.receipts, saved.receipts);
+      assert.equal(restored.drafts[id]?.retryAssisted, true);
+      assert.equal(restored.drafts[id]?.hint, false);
+    });
+  }
+  for (const [name, value] of Object.entries(damaged)) {
+    await t.test(name, () => {
+      values.set(key, JSON.stringify(value));
+      const reopened = openLesson(single, learning);
+      assert.equal(readLessonSession(learning.accountScope, key, steps, single.id), undefined);
+      assert.equal(stepKey(reopened.render()), `${single.id}:section:0`);
+      reopened.unmount();
+    });
+  }
+});
+
+test('PracticeRun and LessonFlow give the same answer and grade or draft after reopen', async t => {
+  for (const state of ['pending', 'confirmed', 'conflicted', 'absent'] as const) {
+    await t.test(state, async () => {
+      const values = storage();
+      const read: LearningEvent = {id: 'history-read', at: '2026-01-01T00:00:00.000Z', type: 'study',
+        payload: {action: 'read', chapterId: original.id}};
+      const lesson = driver(original, [read]);
+      const legacy = driver(original);
+      let flow = openLesson(original, lesson.learning);
+      let practice = openPractice(legacy.learning);
+      const first = original.exercises[0];
+      const answer = first.answers[0];
+      // This fixture enters first practice after acknowledging the opening card.
+      feedback(flow.render()).onAction();
+      const choice = find(flow.render(), node => node.type === ChoiceOptions);
+      (choice.props.onSelect as (index: number) => void)((choice.props.options as string[]).indexOf(answer));
+      (find(practice.render(), node => node.props.name === first.id).props.onChange as (value: string) => void)(answer);
+      const legacyForm = find(practice.render(), node => node.type === 'form');
+      (legacyForm.props.onSubmit as (event: {preventDefault: () => void}) => void)({preventDefault() {}});
+      practice.render();
+      feedback(flow.render()).onAction();
+      const key = lessonStorageKey(lesson.learning.accountScope, original.id, bundleFor(original));
+      assert.equal(JSON.parse(values.get(key)!).receipts[first.id], lesson.sent.at(-1)!.id,
+        'the ID is stored before the next render');
+      flow.unmount();
+      practice.unmount();
+
+      for (const run of [lesson, legacy]) {
+        const receipt = run.sent.at(-1)!;
+        if (state === 'pending') run.publish({pending: true});
+        if (state === 'confirmed') run.publish({replacements: [{...receipt, payload: {...receipt.payload, status: 'spelling'}}]});
+        if (state === 'conflicted' || state === 'absent') {
+          // A different journal receipt for the same answer must not surface a grade.
+          run.append({...receipt, id: 'other-tab', at: new Date(Date.parse(receipt.at) + 1000).toISOString()});
+          run.publish({omit: [receipt.id]});
+        }
+        if (state === 'conflicted') run.learning.conflicts = [{event: receipt, reason: 'Ответ отклонён сервером'}];
+      }
+      flow = openLesson(original, lesson.learning);
+      practice = openPractice(legacy.learning);
+      const initial = flow.render();
+      if (state === 'absent') assert.equal(feedback(initial).actionLabel, 'Ожидает подтверждения');
+      await Promise.resolve();
+      const resumed = flow.render();
+      const legacyTree = practice.render();
+      const legacyGrade = descendants(legacyTree).find(node => String(node.props.className).startsWith('deep-feedback '));
+      const expected = legacyGrade?.props.className === 'deep-feedback correct' ? 'ok'
+        : legacyGrade?.props.className === 'deep-feedback spelling' ? 'warn' : 'idle';
+      assert.equal(feedback(resumed).state, expected);
+      assert.equal(feedback(resumed).actionLabel, legacyGrade ? 'Дальше' : 'Проверить');
+      const resumedChoice = find(resumed, node => node.type === ChoiceOptions);
+      assert.equal((resumedChoice.props.options as string[])[resumedChoice.props.selectedIndex as number], answer);
+      assert.equal(find(legacyTree, node => node.props.name === first.id).props.answer, answer);
+      assert.equal(lesson.sent.filter(event => event.payload.action === 'attempt').length, 1);
+      assert.equal(legacy.sent.length, 1);
+      flow.unmount();
+      practice.unmount();
+    });
+  }
+});
+
+test('a submitted receipt absent from an optimistic snapshot waits for sync', async () => {
+  storage();
+  const {learning, sent, publish} = driver(single);
+  let flow = openLesson(single, learning);
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  const id = sent.at(-1)!.id;
+  flow.unmount();
+  publish({pending: true, omit: [id]});
+  flow = openLesson(single, learning);
+  flow.render();
+  await Promise.resolve();
+  const tree = flow.render();
+  assert.equal(feedback(tree).actionLabel, 'Ожидает подтверждения');
+  assert.equal(fieldValue(tree), 'aici');
+  feedback(tree).onAction();
+  assert.equal(sent.filter(event => event.payload.action === 'attempt').length, 1);
+  publish();
+  assert.equal(feedback(flow.render()).state, 'ok');
+  flow.unmount();
+});
+
+test('LessonFlow hides empty language help where PracticeRun has no help', async () => {
+  storage();
+  const chapter = deepChapters.find(chapter => chapter.id === 'G.A0.02')!;
+  const exercise = chapter.exercises.find(exercise => exercise.id === 'G.A0.02.practice.02')!;
+  const narrowed = {...chapter, sections: chapter.sections.slice(0, 1), exercises: [exercise]};
+  const {learning, sent} = driver(narrowed);
+  const flow = openLesson(narrowed, learning);
+  feedback(flow.render()).onAction();
+  flow.render();
+  await loadLessonLanguage();
+  await Promise.resolve();
+  const tree = flow.render();
+  assert.ok(!descendants(tree).some(node => node.props.children === 'Слова и перевод задания'), exercise.id);
+  const choice = descendants(tree).find(node => node.type === ChoiceOptions);
+  if (choice) (choice.props.onSelect as (index: number) => void)(0);
+  else edit(tree, 'răspuns');
+  feedback(flow.render()).onAction();
+  assert.equal(sent.at(-1)?.payload.assisted, false);
+  assert.ok(sent.every(event => event.payload.action !== 'help'));
+  flow.unmount();
+});
+
+test('all practice help triggers match PracticeRun and the panel shows authored phrases and word notes', async () => {
+  const matcher = await loadLessonLanguage();
+  const legacyOutput = [];
+  let authored = 0;
+  let empty = 0;
+  for (const chapter of deepChapters) {
+    for (const exercise of chapter.exercises.filter(exercise => exercise.mode === 'practice')) {
+      const {id, prompt, context, choices, translation} = exercise;
+      const texts = [prompt, context ?? '', ...choices ?? []];
+      const legacy = visibleLanguageSupport(texts, chapter.id);
+      const segments = texts.map(text => romanianTextSegments(text, {chapterId: chapter.id}));
+      const phrases = texts.map(text => findRomanianPhraseMatches(text, chapter.id));
+      legacyOutput.push([id, legacy, segments, phrases]);
+      assert.deepEqual(matcher.visibleLanguageSupport(texts, chapter.id), legacy, id);
+      assert.deepEqual(texts.map(text => matcher.romanianTextSegments(text, {chapterId: chapter.id})), segments, id);
+      assert.deepEqual(texts.map(text => matcher.findRomanianPhraseMatches(text, chapter.id)), phrases, id);
+      const legacyMarkup = renderToStaticMarkup(createElement(ExerciseLanguageHelp, {
+        texts, chapterId: chapter.id, translation, onHelp: navigate,
+      }));
+      const legacyOffersHelp = legacyMarkup.includes('<summary>Слова и перевод задания</summary>');
+      if (!legacyOffersHelp) empty++;
+
+      storage();
+      const narrowed = {...chapter, sections: chapter.sections.slice(0, 1), exercises: [exercise]};
+      const flow = openLesson(narrowed, driver(narrowed).learning);
+      feedback(flow.render()).onAction();
+      flow.render();
+      await loadLessonLanguage();
+      await Promise.resolve();
+      const tree = flow.render();
+      assert.equal(descendants(tree).some(node => node.props.children === 'Слова и перевод задания'), legacyOffersHelp, id);
+      const help = lessonLanguageHelp(exercise, chapter.id, matcher);
+      const markup = help ? renderToStaticMarkup(LessonLanguageHelp({help})) : '';
+      const wordList = markup.match(/aria-label="Значения слов">([\s\S]*?)<\/dl>/)?.[1] ?? '';
+      const definitions = [...wordList.matchAll(/<dd>([\s\S]*?)<\/dd>/g)];
+      assert.equal(definitions.length, legacy.words.length, id);
+      for (const [position, {entry}] of legacy.words.entries()) {
+        const note = definitions[position][1].match(/<p class="ro-lookup-note">([\s\S]*?)<\/p>/)?.[1];
+        assert.equal(note, entry.note ? escaped(entry.note) : undefined, `${id} · ${legacy.words[position].surface}`);
+      }
+      if (legacy.phrases.length) {
+        authored++;
+        press(tree, 'Слова и перевод задания');
+        const panel = find(flow.render(), node => node.type === LessonLanguageHelp);
+        assert.deepEqual((panel.props.help as {phrases: unknown}).phrases, legacy.phrases, id);
+        if (id === 'G.A0.01.practice.cine-citeste') {
+          assert.match(markup, /Ana citește\..*Ана читает\./);
+        }
+      }
+      flow.unmount();
+    }
+  }
+  assert.equal(legacyOutput.length, 1837);
+  assert.equal(empty, 218);
+  assert.equal(authored, 473);
+  // Snapshot of the old adapter on the same catalog, before extracting the matcher.
+  assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
+    '356dd4a3bf2523bc17443c4b954917f3993796ed75413be5b752b5a4480c8758');
+});
+
+const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
+
+test('related links use the textbook destinations in their rendered URLs and click handlers', async () => {
+  await checkArticleLinks('related');
+});
+
+test('every chapter drawer shows the textbook objective labels and prerequisite chapter links', async () => {
+  await checkArticleLinks('objectives');
+});
+
+async function checkArticleLinks(section: 'related' | 'objectives') {
+  storage();
+  const chapterTitles = new Map((await loadIndex()).deep.map(({id, title}) => [id, title]));
+  const click = () => ({button: 0, preventDefault() {}});
+  let links = 0;
+  for (const chapter of deepChapters) {
+    const expected: [string, string][] = [];
+    const actual: [string, string][] = [];
+    const legacy = mount().render(TextbookChapter, {
+      chapter, accountScope: null, studying: false, footer: null, error: '', theoryRead: true,
+      navigate: (page: string, id: string) => expected.push([page, id]), onMarkRead: async () => true,
+    });
+    const output = LessonArticle({
+      chapter, visuals: [], sources: Object.fromEntries(chapter.sourceIds.map(id => [id, deepSources[id]])),
+      chapterTitles, navigate: (page, id) => actual.push([page, id!]),
+    });
+    const group = section === 'related' ? 'Связанные уроки и источники' : 'О теме и учебных целях';
+    const textbook = find(legacy, node => node.type === 'details'
+      && Children.toArray(node.props.children as ReactNode).some(child =>
+        isValidElement<{children: ReactNode}>(child) && child.type === 'summary' && child.props.children === group));
+    const article = descendants(output).find(node => node.type === 'section'
+      && descendants(node.props.children as ReactNode).some(child => child.type === 'h4'
+        && child.props.children === (section === 'related' ? 'Связанные уроки и темы' : group)));
+    const legacyLinks = descendants(textbook).filter(node => node.type === 'button' && typeof node.props.onClick === 'function');
+    for (const node of legacyLinks) (node.props.onClick as () => void)();
+    const anchors = descendants(article).filter(node => node.type === 'a');
+    for (const node of anchors) (node.props.onClick as (event: ReturnType<typeof click>) => void)(click());
+    assert.deepEqual(actual, expected, chapter.id);
+    const html = article ? renderToStaticMarkup(article) : '';
+    assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]),
+      expected.map(([page, id]) => escaped(pageHref(page, id))), chapter.id);
+    if (section === 'objectives') {
+      assert.deepEqual(descendants(article).filter(node => node.type === 'li' && typeof node.props.children === 'string')
+        .map(node => node.props.children), descendants(textbook).filter(node => node.type === 'li').map(node => node.props.children),
+      chapter.id);
+      assert.deepEqual(anchors.map(node => node.props.children), legacyLinks.map(node => node.props.children), chapter.id);
+    }
+    links += expected.length;
+  }
+  assert.equal(links, section === 'related' ? 736 : 227);
+}

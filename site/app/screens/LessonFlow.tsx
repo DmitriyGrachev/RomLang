@@ -1,0 +1,584 @@
+'use client';
+
+import {useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
+import {ContentLoadError, loadChapter, loadIndex} from '../../lib/course/content-client.ts';
+import {dailyStudyActivity} from '../../lib/course/daily-study.ts';
+import {DEEP_VERSION, gradeDeepAnswer} from '../../lib/course/deep-grading.ts';
+import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
+import {orderedOptions} from '../../lib/course/exercise-order.ts';
+import type {StudyEvidence} from '../../lib/course/deep-types.ts';
+import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair} from '../../lib/course/lesson-steps.ts';
+import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonStorageKey,
+  lessonReportBudget, missingLessonAnswer, prepareLessonReport, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
+  lessonExposureKey, lessonRepairs, readLessonExposure, saveLessonExposure, shouldKeepLessonCheckpoint,
+  type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
+import type {Navigate} from '../components/CourseApp';
+import type {Learning} from '../components/useLearning';
+import {Button} from '../ds/Button.tsx';
+import {ChoiceOptions} from '../ds/ChoiceOptions.tsx';
+import {DrawerPanel} from '../ds/DrawerPanel.tsx';
+import type {FeedbackBarProps} from '../ds/FeedbackBar.tsx';
+import {LessonShell} from '../ds/LessonShell.tsx';
+import type {SegmentState} from '../ds/ProgressSegments.tsx';
+import {RomanianText} from '../ds/RomanianText.tsx';
+import {SayButton} from '../ds/SayButton.tsx';
+import {TypedAnswer} from '../ds/TypedAnswer.tsx';
+import {WordBank} from '../ds/WordBank.tsx';
+import {lessonReturnLabel} from '../shell/routing.ts';
+import {LessonArticle, LessonExample} from './lesson-article.tsx';
+import {lessonLanguageHelp, LessonLanguageHelp, LessonPrompt, loadLessonLanguage} from './lesson-help.tsx';
+import '../ds/tokens.css';
+import './lesson.css';
+
+type ChapterBundle = Awaited<ReturnType<typeof loadChapter>>;
+type LoadState = {bundle: ChapterBundle} | {error: string} | null;
+
+function chapterLoadMessage(error: unknown) {
+  if (error instanceof ContentLoadError) {
+    if (error.kind === 'missing') return 'Глава недоступна.';
+    if (error.kind === 'integrity') return 'Не удалось проверить данные главы.';
+  }
+  return 'Не удалось загрузить главу.';
+}
+
+export default function LessonFlow({chapterId, learning, navigate, onClose, returnLabel, account}: {
+  chapterId: string;
+  learning: Learning;
+  navigate: Navigate;
+  /** Leaves the lesson; the shell returns to where the learner came from. Defaults to «Сегодня». */
+  onClose?: () => void;
+  returnLabel?: string;
+  account?: ReactNode;
+}) {
+  return <LoadLesson key={JSON.stringify([learning.accountScope, chapterId])} chapterId={chapterId}
+    learning={learning} navigate={navigate} onClose={onClose ?? (() => navigate('today'))}
+    returnLabel={returnLabel ?? lessonReturnLabel(onClose ? undefined : 'today')} account={account} />;
+}
+
+function LoadLesson({chapterId, learning, navigate, onClose, returnLabel, account}: {
+  chapterId: string; learning: Learning; navigate: Navigate; onClose: () => void;
+  returnLabel: string; account?: ReactNode;
+}) {
+  const [load, setLoad] = useState<LoadState>(null);
+  const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    let current = true;
+    void loadChapter(chapterId).then(
+      bundle => { if (current) setLoad({bundle}); },
+      error => { if (current) setLoad({error: chapterLoadMessage(error)}); },
+    );
+    return () => { current = false; };
+  }, [chapterId, retry]);
+
+  if (load && 'bundle' in load && learning.status !== 'loading') {
+    return <LessonRun bundle={load.bundle} learning={learning} onClose={onClose} navigate={navigate}
+      returnLabel={returnLabel} account={account} />;
+  }
+
+  const error = load && 'error' in load ? load.error : undefined;
+  return (
+    <LessonShell title="Глава" steps={[]} stepKey={retry} onClose={onClose} feedback={{
+      state: 'idle', actionLabel: error ? 'Повторить загрузку' : 'Загрузка…', disabled: !error,
+      onAction: () => {
+        setLoad(null);
+        setRetry(attempt => attempt + 1);
+      },
+    }}>
+      <p role={error ? 'alert' : 'status'}>{error ?? 'Загружаем главу…'}</p>
+      {account}
+    </LessonShell>
+  );
+}
+
+const marks = {correct: 'ok', spelling: 'warn', incorrect: 'bad', pending: 'done'} as const;
+const lookupError = 'Не удалось проверить ответ на сервере';
+const reportLookupError = 'Не удалось проверить вопрос на сервере';
+type ReceiptLookup = {
+  ids: string;
+  snapshot: Learning['snapshot'];
+  hasPending: boolean;
+} & ({events: Map<string, StudyEvidence>; queuedEventIds: ReadonlySet<string>; error?: false} | {error: true});
+
+export function LessonRun({bundle, learning, onClose, navigate, returnLabel = lessonReturnLabel(), account}: {
+  bundle: ChapterBundle; learning: Learning; onClose: () => void; navigate?: Navigate;
+  returnLabel?: string; account?: ReactNode;
+}) {
+  const {chapter, coverage, visuals, sources} = bundle;
+  const {accountScope, lookupReceipts, send, sendPrepared, status, hasPending, pendingEventIds, snapshot} = learning;
+  const [storageKey] = useState(() => lessonStorageKey(accountScope, chapter.id, bundle));
+  const exposureKey = lessonExposureKey(accountScope, chapter.id);
+  // Stable choice positions let an editable choice survive journal updates and reopen.
+  const base = useMemo(() => buildLessonSteps(chapter, [], coverage), [chapter, coverage]);
+  const lastTheoryIndex = base.findLastIndex(step => step.kind === 'theory');
+  const chapterHistory = useMemo(() => learning.snapshot.study.filter(event =>
+    event.chapterId === chapter.id && event.chapterVersion === DEEP_VERSION), [learning.snapshot.study, chapter.id]);
+  const theoryRead = chapterHistory.some(event => event.action === 'read');
+  const [saved] = useState(() => readLessonSession(accountScope, storageKey, base, chapter.id));
+  const [checkpointState, setSession] = useState<LessonSession | null>(() => saved ?? emptyLessonSession);
+  const checkpointSession = checkpointState ?? emptyLessonSession;
+  const [restoreTheory, setRestoreTheory] = useState(() =>
+    !theoryRead && lastTheoryIndex >= 0 && (saved?.index ?? 0) > lastTheoryIndex);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [chapterTitles, setChapterTitles] = useState<ReadonlyMap<string, string>>();
+  const [error, setError] = useState('');
+  const [editingReport, setEditingReport] = useState<string>();
+  const [lookup, setLookup] = useState<ReceiptLookup>();
+  const [lookupRetry, setLookupRetry] = useState(0);
+  const viewed = useRef(false);
+  const submitted = useRef<LessonSession>(null);
+  const submittingReport = useRef<LessonSession>(null);
+  const advanced = useRef<LessonSession>(null);
+  const scene = useRef<HTMLElement>(null);
+  const exposed = useRef<Set<string>>(null);
+
+  useEffect(() => {
+    if (status === 'loading' || viewed.current) return;
+    viewed.current = true;
+    if (saved && chapterHistory.some(event => event.action === 'view' && event.viewIntent === 'study')) return;
+    try {
+      send('study', {chapterId: chapter.id, action: 'view', viewIntent: 'study'});
+    } catch (issue) {
+      queueMicrotask(() => setError(issue instanceof Error ? issue.message : 'Не удалось сохранить открытие главы.'));
+    }
+  }, [chapter.id, chapterHistory, saved, send, status]);
+
+  const history = useMemo(() => new Map(chapterHistory.map(event => [event.id, event])), [chapterHistory]);
+  const conflicts = useMemo(() => new Map(learning.conflicts.map(({event, reason}) =>
+    [event.id, {evidence: lessonEvidence(event), reason}])), [learning.conflicts]);
+  const reportIds = Object.values(checkpointSession.drafts).flatMap(({reportEvent}) =>
+    reportEvent && !(pendingEventIds?.has(reportEvent.id) ?? hasPending) ? [reportEvent.id] : []);
+  const attemptIds = Object.values(checkpointSession.receipts).filter(id => !conflicts.has(id));
+  const missingIds = [...new Set([...attemptIds, ...reportIds])].filter(id => !history.has(id)).join(' ');
+  useEffect(() => {
+    if (!missingIds || status === 'loading') return;
+    let current = true;
+    const request = {ids: missingIds, snapshot, hasPending};
+    void lookupReceipts(missingIds.split(' ')).then(({events, queuedEventIds}) => {
+      if (current) setLookup({...request, queuedEventIds, events: new Map(events.filter(event => event.type === 'study')
+        .map(event => [event.id, lessonEvidence(event)]))});
+    }, () => { if (current) setLookup({...request, error: true}); });
+    return () => { current = false; };
+  }, [missingIds, lookupReceipts, status, hasPending, snapshot, lookupRetry]);
+
+  const currentLookup = lookup?.ids === missingIds && lookup.snapshot === snapshot
+    && lookup.hasPending === hasPending ? lookup : undefined;
+  const failedReceiptIds = currentLookup?.error ? new Set(missingIds.split(' ')) : undefined;
+  const remote = currentLookup?.error ? undefined : currentLookup;
+  const {session, steps, attempts, unconfirmedAttempts, rejected, savedReports} = useMemo(() => reconcileLessonSession(base, checkpointSession, {
+    chapterId: chapter.id, history, conflicts, remote: remote?.events, queuedEventIds: remote?.queuedEventIds, hasPending, pendingEventIds,
+  }), [base, checkpointSession, chapter.id, history, conflicts, remote, hasPending, pendingEventIds]);
+  // A resumed read can be acknowledged without moving the saved queue position.
+  const clamped = restoreTheory && !theoryRead;
+  const index = clamped ? lastTheoryIndex : session.revisitId
+    ? steps.findIndex(step => step.id === session.revisitId) : session.index;
+  const step = steps[index];
+  const rejection = step && rejected.get(step.id);
+  useEffect(() => {
+    if (!checkpointState) return;
+    saveLessonSession(accountScope, storageKey, session);
+    if (session !== checkpointState) {
+      // Commit the reconciled checkpoint so later snapshots cannot bring back discarded IDs.
+      setSession(current => current === checkpointState ? session : current);
+      if (rejection) setError(rejection);
+    }
+  }, [accountScope, checkpointState, rejection, session, storageKey]);
+
+  const practice = step?.kind === 'practice' ? step : undefined;
+  const draft = (practice && session.drafts[practice.id]) ?? emptyLessonDraft;
+  const exercise = practice?.exercise;
+  const receipt = practice && attempts.get(practice.id);
+  const result = receipt && exercise ? lessonFeedback(receipt, exercise) : undefined;
+  const pending = result?.status === 'pending';
+  const waiting = Boolean(practice && session.receipts[practice.id] && !receipt);
+  const waitingCount = Object.keys(session.receipts).length - attempts.size + unconfirmedAttempts.size;
+  const keepSummaryCheckpoint = !step && shouldKeepLessonCheckpoint(steps, session, {
+    attempts, savedReports, unconfirmedAttempts,
+  });
+  const lastTheory = index === lastTheoryIndex;
+  const answer = receipt?.answer ?? draft.answer;
+  const {selected, hint, languageHelp} = draft;
+  const summaryQuestions = step ? [] : steps.flatMap(entry => {
+    const report = session.drafts[entry.id]?.report;
+    return entry.kind === 'practice' && (report?.trim() || editingReport === entry.id) ? [entry] : [];
+  });
+  const tokens = practice && exercise?.tokens ? orderedOptions(exercise.tokens, practice.id) : undefined;
+  const confirmedSelection = receipt && practice ? lessonAnswerSelection(practice, answer) : undefined;
+  const romanianChoices = exercise?.choicesInRomanian ?? !practice?.choices?.some(choice => /\p{Script=Cyrillic}/u.test(choice));
+  const exposureId = result && exercise && (result.canonical || practice?.choices || exercise.explanation)
+    ? exercise.id : undefined;
+  useLayoutEffect(() => {
+    const ids = exposed.current ?? readLessonExposure(accountScope, exposureKey, base);
+    const previousSize = ids.size;
+    if (!exposed.current) {
+      // Older checkpoints already carry assistance for hints and retries.
+      for (const step of [...base, ...lessonRepairs(base, saved?.repairIds ?? [])]) {
+        const draft = saved?.drafts[step.id];
+        if (step.kind === 'practice' && (draft?.hint || draft?.languageHelp || draft?.retryAssisted)) ids.add(step.exercise.id);
+      }
+      exposed.current = ids;
+    }
+    // Persist the feedback exposure before the learner can leave or reload.
+    if (exposureId) ids.add(exposureId);
+    if (ids.size !== previousSize) saveLessonExposure(accountScope, exposureKey, ids);
+  }, [accountScope, base, exposureId, exposureKey, saved]);
+  const hasExercise = Boolean(exercise);
+  const [language, setLanguage] = useState<Awaited<ReturnType<typeof loadLessonLanguage>>>();
+  const [languageError, setLanguageError] = useState(false);
+  const [languageRetry, setLanguageRetry] = useState(0);
+  useEffect(() => {
+    if (!hasExercise || language) return;
+    let current = true;
+    void loadLessonLanguage().then(matcher => { if (current) setLanguage(matcher); },
+      () => { if (current) setLanguageError(true); });
+    return () => { current = false; };
+  }, [hasExercise, language, languageRetry]);
+  const help = useMemo(() => exercise && lessonLanguageHelp(exercise, chapter.id, language), [exercise, chapter.id, language]);
+
+  useEffect(() => {
+    if (!drawerOpen || !chapter.prerequisites.length || chapterTitles) return;
+    let current = true;
+    void loadIndex().then(index => {
+      if (current) setChapterTitles(new Map(index.deep.map(entry => [entry.id, entry.title])));
+    }, () => {});
+    return () => { current = false; };
+  }, [chapter.prerequisites.length, chapterTitles, drawerOpen]);
+
+  useEffect(() => {
+    if (pending) scene.current?.closest('dialog')?.querySelector<HTMLButtonElement>('.rl-ds-feedback-inner > button')
+      ?.focus({preventScroll: true});
+  }, [pending, receipt?.id]);
+
+  function checkpoint(change: Partial<LessonSession>) {
+    const next = {...session, ...change};
+    saveLessonSession(accountScope, storageKey, next);
+    setSession(next);
+  }
+
+  function editDraft(change: Partial<LessonDraft>) {
+    if (!practice || result || waiting) return;
+    checkpoint({drafts: {...session.drafts, [practice.id]: {...draft, ...change}}});
+  }
+
+  function reportDraft(entry: NonNullable<typeof practice>) {
+    const attempt = attempts.get(entry.id);
+    return session.drafts[entry.id] ?? (attempt ? rejectedLessonDraft(entry, attempt) : emptyLessonDraft);
+  }
+
+  function reportContext(entry: NonNullable<typeof practice>, previous: LessonDraft) {
+    const attempt = attempts.get(entry.id);
+    if (attempt) return {answer: attempt.answer ?? previous.answer, attemptId: attempt.id};
+    return previous.reportContext ?? {answer: previous.answer};
+  }
+
+  function editReport(entry: NonNullable<typeof practice>, text: string) {
+    const previous = reportDraft(entry);
+    const next = editLessonReport(previous, text, reportContext(entry, previous));
+    if (next !== previous) checkpoint({drafts: {...session.drafts, [entry.id]: next}});
+  }
+
+  function retryLookup() {
+    // v1 answers lookups from its snapshot, so after a failed load the lookup needs a fresh load first.
+    if (status === 'error') void learning.retry();
+    setLookup(undefined);
+    setLookupRetry(retry => retry + 1);
+  }
+
+  function advance() {
+    if (advanced.current === session) return;
+    try {
+      if (lastTheory && !theoryRead) send('study', {chapterId: chapter.id, action: 'read'});
+      advanced.current = session;
+      if (clamped) {
+        setRestoreTheory(false);
+        checkpoint({});
+      } else if (session.revisitId) {
+        checkpoint({revisitId: firstUnansweredLessonStep(steps.slice(0, session.index), session.receipts)});
+      } else {
+        checkpoint({index: session.index + 1});
+      }
+      setError('');
+    } catch (issue) {
+      setError(issue instanceof Error ? issue.message : 'Не удалось сохранить чтение.');
+    }
+  }
+
+  function check() {
+    if (!practice || receipt || waiting || submitted.current === session || !answer.trim()) return;
+    try {
+      submitted.current = session;
+      const assisted = hint || languageHelp || draft.retryAssisted === true || exposed.current?.has(practice.exercise.id) === true;
+      const event = send('study', lessonPracticePayload(chapter.id, practice, answer, assisted));
+      checkpoint({receipts: {...session.receipts, [practice.id]: event.id}});
+      setError('');
+    } catch (issue) {
+      submitted.current = null;
+      setError(issue instanceof Error ? issue.message : 'Не удалось сохранить ответ.');
+    }
+  }
+
+  function revealHelp(kind: 'hint' | 'languageHelp') {
+    if (!exercise || draft[kind] || receipt || waiting || (kind === 'languageHelp' && !help)) return;
+    try {
+      send('study', {chapterId: chapter.id, action: 'help', targetId: exercise.id});
+      const ids = exposed.current ?? new Set<string>();
+      ids.add(exercise.id);
+      exposed.current = ids;
+      saveLessonExposure(accountScope, exposureKey, ids);
+      editDraft({[kind]: true});
+      setError('');
+    } catch (issue) {
+      setError(issue instanceof Error ? issue.message : 'Не удалось открыть подсказку.');
+    }
+  }
+
+  function saveReport(entry: NonNullable<typeof practice>) {
+    if (savedReports.has(entry.id) || submittingReport.current === session) return;
+    const previous = reportDraft(entry);
+    try {
+      const next = prepareLessonReport(previous, chapter.id, entry, reportContext(entry, previous));
+      if (!next?.reportEvent) return;
+      submittingReport.current = session;
+      if (next !== previous) checkpoint({drafts: {...session.drafts, [entry.id]: next}});
+      sendPrepared(next.reportEvent);
+      setError('');
+    } catch (issue) {
+      setError(issue instanceof Error ? issue.message : 'Не удалось сохранить вопрос.');
+    } finally {
+      // Suppress a duplicate invocation in this turn, even if React has not rendered the queue yet.
+      queueMicrotask(() => {
+        if (submittingReport.current === session) submittingReport.current = null;
+      });
+    }
+  }
+
+  function closeLesson() {
+    if (!step && !keepSummaryCheckpoint) {
+      saveLessonSession(accountScope, storageKey);
+    }
+    onClose();
+  }
+
+  function restartLesson() {
+    if (!window.confirm('Начать урок заново? Ответы, уже сохранённые в журнале, останутся там. '
+      + 'Неподтверждённые ответы и вопросы, сохранённые на этом устройстве, будут удалены из урока.')) return;
+    saveLessonSession(accountScope, storageKey);
+    advanced.current = null;
+    setSession(null);
+    setRestoreTheory(false);
+    setEditingReport(undefined);
+    setLookup(undefined);
+    setError('');
+  }
+
+  function renderQuestion(entry: NonNullable<typeof practice>, inSummary = false) {
+    const previous = reportDraft(entry);
+    const {report = '', reportEvent} = previous;
+    const reportSaved = savedReports.has(entry.id);
+    const budget = lessonReportBudget((previous.reportContext ?? reportContext(entry, previous)).answer);
+    const remaining = budget - report.length;
+    const prompt = entry.exercise.prompt;
+    const label = inSummary ? <LessonPrompt text={prompt.length > 120 ? prompt.slice(0, 119).trimEnd() + '…' : prompt} />
+      : 'Почему ответ может быть верным';
+    const reportPending = reportEvent && (remote?.queuedEventIds.has(reportEvent.id)
+      || (pendingEventIds?.has(reportEvent.id) ?? hasPending));
+    const failed = reportEvent && failedReceiptIds?.has(reportEvent.id);
+    const conflict = reportEvent && conflicts.get(reportEvent.id);
+    if (reportSaved) return <>
+      {inSummary && <p>{label}</p>}
+      <p role="status">Вопрос записан в журнал</p>
+      <Button onClick={() => {
+        editReport(entry, '');
+        setEditingReport(entry.id);
+      }}>Задать ещё вопрос</Button>
+    </>;
+    return <>
+      <label className="rl-lesson-report">
+        {label}
+        <textarea className="rl-ds-input" rows={3} maxLength={budget} value={report}
+          onFocus={inSummary ? () => setEditingReport(entry.id) : undefined}
+          onBlur={inSummary ? () => setEditingReport(undefined) : undefined}
+          onChange={event => editReport(entry, event.currentTarget.value)} />
+      </label>
+      {remaining <= 100 && <p>
+        {remaining < 0 ? `Сократите вопрос на ${-remaining} симв.`
+          : budget === 0 ? 'Длина ответа исчерпала лимит текста.'
+          : `Осталось символов: ${remaining}`}
+      </p>}
+      <Button disabled={!report.trim() || remaining < 0 || Boolean(conflict || (reportPending && status !== 'error'))}
+        onClick={() => saveReport(entry)}>
+        {reportEvent ? 'Отправить снова' : 'Отправить'}
+      </Button>
+      {report.trim() && <>
+        <Button onClick={() => {
+          editReport(entry, '');
+          setEditingReport(undefined);
+          setError('');
+        }}>Убрать из урока</Button>
+        {reportEvent && <p>Если вопрос уже дошёл до журнала, он там останется</p>}
+      </>}
+      {conflict ? <p role="alert">{conflict.reason || 'Вопрос отклонён. Измените текст или уберите вопрос из урока.'}</p>
+        : failed && !inSummary ? <>
+          <p role="alert">{reportLookupError}</p>
+          <Button onClick={retryLookup}>Проверить снова</Button>
+        </> : reportEvent && !failed && (reportPending || !currentLookup) &&
+          <div role="status">Вопрос отправлен, ждёт подтверждения</div>}
+    </>;
+  }
+
+  const segments: SegmentState[] = steps.map((entry, position) => {
+    const attempt = attempts.get(entry.id);
+    if (entry.kind === 'practice' && attempt) return marks[lessonFeedback(attempt, entry.exercise).status];
+    if (position === index) return 'current';
+    const visited = entry.kind === 'theory' ? position < (clamped ? index : session.index) : session.receipts[entry.id];
+    return visited ? 'done' : 'pending';
+  });
+  const feedback: FeedbackBarProps = result && practice ? {
+    state: result.status === 'pending' ? 'idle' : marks[result.status],
+    title: result.status === 'pending' ? 'Ответ сохранён для самопроверки' : undefined,
+    actionLabel: 'Дальше',
+    onAction: advance,
+    body: <div className="rl-lesson-feedback-detail">
+      {result.canonical && (!romanianChoices || /\p{Script=Cyrillic}/u.test(result.canonical)
+        ? <span>{result.canonical}</span>
+        : <span className="rl-lesson-phrase"><RomanianText>{result.canonical}</RomanianText><SayButton text={result.canonical} /></span>)}
+      {practice.exercise.explanation && <p>{practice.exercise.explanation}</p>}
+      {result.status === 'pending' && <p>Свободное объяснение требует проверки по смыслу.</p>}
+      {lessonRepair(practice, result.status) && <p>Задание вернётся в конце урока.</p>}
+    </div>,
+  } : waiting && currentLookup?.error ? {
+    state: 'idle', actionLabel: 'Проверить снова', onAction: retryLookup,
+  } : waiting ? {
+    state: 'idle', actionLabel: 'Ожидает подтверждения', disabled: true, onAction: check,
+  } : step ? {
+    state: 'idle',
+    actionLabel: !exercise ? (lastTheory ? 'Понятно' : 'Дальше') : exercise.kind === 'explain' ? 'Сохранить ответ' : 'Проверить',
+    disabled: Boolean(exercise && !answer.trim()),
+    onAction: exercise ? check : advance,
+  } : {state: 'idle', actionLabel: returnLabel, onAction: closeLesson};
+
+  return (
+    <LessonShell title={`${chapter.level} · Глава`} steps={segments} stepKey={step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
+      {step?.kind === 'theory' && (
+        <section className="rl-lesson-scene">
+          <p className="rl-lesson-label">Теория · {chapter.title}</p>
+          <h2>{step.section.title}</h2>
+          {step.paragraphs.map((paragraph, position) => <p key={position}>{paragraph}</p>)}
+          <div className="rl-lesson-examples">
+            {step.examples.map((example, position) => <LessonExample key={position} example={example} />)}
+          </div>
+          <Button className="rl-lesson-more" onClick={() => setDrawerOpen(true)}>Полное объяснение</Button>
+        </section>
+      )}
+      {practice && exercise && (
+        <section className="rl-lesson-scene" ref={scene}>
+          <p className="rl-lesson-label">{practice.repair ? 'Повтор задания' : exercise.audio ? 'Аудирование' : 'Практика'}</p>
+          {exercise.audio && <div className="rl-lesson-listen"><SayButton text={exercise.audio} /></div>}
+          <h2><LessonPrompt text={exercise.prompt} /></h2>
+          {exercise.context && <p><LessonPrompt text={exercise.context} /></p>}
+          {practice.choices ? (
+            <ChoiceOptions options={practice.choices} selectedIndex={receipt ? practice.choices.indexOf(answer) : selected[0] ?? null}
+              romanian={romanianChoices}
+              correctIndex={result && (result.status === 'correct' ? practice.choices.indexOf(answer)
+                : practice.choices.findIndex(choice => choice !== answer && (choice === result.canonical
+                  || (!result.canonical && gradeDeepAnswer(choice, exercise).status === 'correct'))))}
+              onSelect={choice => editDraft({selected: [choice], answer: practice.choices![choice]})} />
+          ) : tokens ? (
+            <>
+              <WordBank tokens={tokens} selectedIndices={receipt ? confirmedSelection ?? [] : selected} checked={Boolean(result) || waiting} onChange={indices => {
+                editDraft({selected: indices, answer: indices.map(position => tokens[position]).join(' ')});
+              }} />
+              {receipt && !confirmedSelection && <p className="rl-lesson-answer-verbatim" lang="ro">{answer}</p>}
+            </>
+          ) : exercise.kind === 'explain' ? (
+            <textarea className="rl-ds-input rl-lesson-open-answer" data-autofocus="" rows={5} maxLength={4000}
+              aria-label="Объяснение своими словами" value={answer} readOnly={Boolean(result) || waiting}
+              onChange={event => editDraft({answer: event.currentTarget.value})}
+              onKeyDown={event => {
+                if (event.key !== 'Enter') return;
+                if (event.repeat) event.preventDefault();
+                if (!isLessonShortcut(event.nativeEvent)) return;
+                event.preventDefault();
+                if (!feedback.disabled) feedback.onAction();
+              }} />
+          ) : (
+            <TypedAnswer value={answer} readOnly={Boolean(result) || waiting} invalid={result?.status === 'incorrect'}
+              onChange={value => editDraft({answer: value.slice(0, 4000)})} />
+          )}
+          {waiting && (currentLookup?.error
+            ? <>
+              <p role="alert">{lookupError}</p>
+              <Button onClick={restartLesson}>Начать урок заново</Button>
+            </>
+            : <p role="status">Ответ ожидает подтверждения.</p>)}
+          {session.revisitId === practice.id && !receipt && !waiting && (rejection ?? error) !== missingLessonAnswer
+            && <p role="status">{missingLessonAnswer}</p>}
+          {!result && !waiting && <>
+            {exercise.hint && (hint
+              ? <p className="rl-lesson-hint"><LessonPrompt text={exercise.hint} /></p>
+              : <Button className="rl-lesson-more" onClick={() => revealHelp('hint')}>Подсказка</Button>)}
+            {help && (languageHelp ? <LessonLanguageHelp help={help} />
+              : <Button className="rl-lesson-more" onClick={() => revealHelp('languageHelp')}>Слова и перевод задания</Button>)}
+            {languageError && <Button className="rl-lesson-more" onClick={() => {
+              setLanguageError(false);
+              setLanguageRetry(retry => retry + 1);
+            }}>Повторить загрузку словаря</Button>}
+          </>}
+          {((result && result.status !== 'correct') || draft.report?.trim() || editingReport === practice.id) && <details key={practice.id}>
+            <summary>Вопрос преподавателю</summary>
+            {renderQuestion(practice)}
+          </details>}
+        </section>
+      )}
+      {(rejection ?? error) && <p role="alert">{rejection ?? error}</p>}
+      {!step && <LessonSummary chapterTitle={chapter.title} results={lessonResults(base, attempts, unconfirmedAttempts)}
+        repairs={steps.length - base.length} waiting={waitingCount} learning={learning}
+        retryLookup={currentLookup?.error ? retryLookup : undefined}>
+        {summaryQuestions.length > 0 && <section className="rl-lesson-scene">
+          <h3>Вопросы преподавателю</h3>
+          {summaryQuestions.map(entry => <div key={entry.id}>
+            {renderQuestion(entry, true)}
+          </div>)}
+        </section>}
+        {keepSummaryCheckpoint && <Button onClick={restartLesson}>Начать урок заново</Button>}
+      </LessonSummary>}
+      {account}
+      {drawerOpen && <DrawerPanel title="Полное объяснение" open onClose={() => setDrawerOpen(false)}>
+        <LessonArticle chapter={chapter} visuals={visuals} sources={sources} chapterTitles={chapterTitles} navigate={navigate} />
+      </DrawerPanel>}
+    </LessonShell>
+  );
+}
+
+function LessonSummary({chapterTitle, results, repairs, waiting, learning, retryLookup, children}: {
+  chapterTitle: string;
+  results: ReturnType<typeof lessonResults>;
+  repairs: number;
+  waiting: number;
+  learning: Learning;
+  retryLookup?: () => void;
+  children?: ReactNode;
+}) {
+  const {total, firstRight, pending} = results;
+  const {snapshot, derived, watermark} = learning;
+  const {streak} = dailyStudyActivity(snapshot, new Date(), derived ? {derived, watermark: watermark ?? null} : undefined);
+  return (
+    <section className="rl-lesson-scene">
+      <p className="rl-lesson-label">Урок завершён</p>
+      <h2>{chapterTitle}</h2>
+      <dl className="rl-lesson-facts">
+        <div><dt>Верно без подсказок в новых заданиях</dt><dd>{firstRight} из {total}</dd></div>
+        {pending > 0 && <div><dt>На самопроверке</dt><dd>{pending}</dd></div>}
+        {waiting > 0 && <div><dt>Ожидает подтверждения</dt><dd>{waiting}</dd></div>}
+        {repairs > 0 && <div><dt>Повторено заданий</dt><dd>{repairs}</dd></div>}
+        <div><dt>Серия, дней</dt><dd>{streak}</dd></div>
+      </dl>
+      {retryLookup && <>
+        <p role="alert">{waiting ? lookupError : reportLookupError}</p>
+        <Button onClick={retryLookup}>Проверить снова</Button>
+      </>}
+      {children}
+      <p>Освоение темы засчитается после самостоятельной проверки и проверки через сутки.</p>
+    </section>
+  );
+}

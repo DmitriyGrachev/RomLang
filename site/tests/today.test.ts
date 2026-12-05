@@ -1,0 +1,633 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { register } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { setImmediate } from 'node:timers/promises';
+import { after, test } from 'node:test';
+import { act, createElement } from 'react';
+import { renderToString } from 'react-dom/server';
+import type { Learning } from '../app/components/useLearning';
+import { ActiveStudySession } from '../lib/course/active-study-session.ts';
+import { academyUnits } from '../lib/course/academy.ts';
+import { reviewableExercises } from '../lib/course/clinic.ts';
+import { createContentClient, type ContentIndex, type TodayProjection } from '../lib/course/content-client.ts';
+import { dueStudyChapters } from '../lib/course/daily-study.ts';
+import { exerciseMap, practiceExerciseMap } from '../lib/course/data.ts';
+import { deepChapterMap, deepChapters } from '../lib/course/deep.ts';
+import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
+import type { StudyEvidence } from '../lib/course/deep-types.ts';
+import { completedChapterCount, courseContinuation } from '../lib/course/next-action.ts';
+import { chapterLearningState, resumeSessionDestination } from '../lib/course/study-navigation.ts';
+import { emptySnapshot } from '../lib/course/records.ts';
+import { dueReviewSummary, reviewSources } from '../lib/course/round.ts';
+import {
+  advanceStudySession, parseStudySessionRoute, readStoredStudySession, recordStudySessionAttempt,
+  startStudySession, studySessionStep, studySessionStorageKey,
+} from '../lib/course/study-session.ts';
+import type { Snapshot } from '../lib/course/types.ts';
+import { loadTodayContent, subscribeTodayContent, type TodayLoadResult } from '../lib/course/view-data/today-content.ts';
+import { todayReviewSummary, todayViewData } from '../lib/course/view-data/today.ts';
+import { unitEvidence } from '../lib/course/writing.ts';
+import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
+import { todayRoot } from './fixtures/today-dom.ts';
+
+register('./fixtures/jsx-loader.mjs', import.meta.url);
+register('./fixtures/today-jsx-loader.mjs', import.meta.url);
+const { default: TodayPage, TodayPageContent } = await import('../app/screens/TodayPage.tsx');
+const { default: PracticeHub } = await import('../app/components/PracticeHub.tsx');
+
+const directory = mkdtempSync(join(tmpdir(), 'romlang-today-'));
+after(() => rmSync(directory, { recursive: true, force: true }));
+const { bundlePaths } = buildContentBundles(directory);
+const index = JSON.parse(readFileSync(join(directory, 'index.json'), 'utf8')) as ContentIndex;
+const projection = JSON.parse(readFileSync(join(directory, bundlePaths['today.json']), 'utf8')) as TodayProjection;
+const first = projection.chapters[0];
+const studyChapter = projection.chapters.find(chapter => chapter.id === 'G.A1.03')!;
+const today = '2026-11-30T22:00:00Z';
+const beforeToday = '2026-11-30T21:59:59Z';
+const now = new Date(today);
+const accountScope = 'a'.repeat(64);
+const visit = (chapter: { id: string }, at = today): StudyEvidence => ({
+  id: chapter.id + '.view', chapterId: chapter.id, chapterVersion: DEEP_VERSION,
+  action: 'view', viewIntent: 'study', at, skill: 'grammar', assisted: false,
+});
+const legacyAttempt = (exerciseId: string): Snapshot['attempts'][string][number] => ({
+  exerciseId, at: today, answer: 'răspuns', correct: true, spelling: false, assisted: false, skill: 'grammar', tag: 'grammar',
+});
+
+function studyAttempt(
+  chapter: TodayProjection['chapters'][number],
+  item: TodayProjection['chapters'][number]['exercises'][number],
+  at = today,
+): StudyEvidence {
+  return {
+    ...visit(chapter, at), id: item.id, action: 'attempt', exerciseId: item.id, mode: item.mode,
+    objectiveId: item.objectiveId, familyId: item.familyId, status: 'correct', novel: true,
+    practiceRevision: item.practiceRevision, answer: 'răspuns',
+  };
+}
+
+function request(history: StudyEvidence[] = []) {
+  return { history, preferences: emptySnapshot().preferences, accountScope: null, sessionMemory: null, storage: null };
+}
+
+function bundleResponse(path: string) {
+  return Promise.resolve(new Response(readFileSync(join(directory, decodeURIComponent(path.slice('/content/'.length))), 'utf8')));
+}
+
+function fixture() {
+  const requests: string[] = [];
+  const client = createContentClient(path => {
+    requests.push(path);
+    return bundleResponse(path);
+  });
+  return { client, chapterLoads: () => requests.filter(path => /\/deep\/.*\.json$/.test(path)) };
+}
+
+function view(
+  snapshot = emptySnapshot(), at = now,
+  continuation = courseContinuation({ study: snapshot.study, preferences: snapshot.preferences }, projection),
+) {
+  return todayViewData({
+    content: { index, projection, continuation, example: continuation?.chapter.examples[0], savedSession: false, bookmarked: false },
+    snapshot, now: at,
+  });
+}
+
+function render(data: ReturnType<typeof view>) {
+  return renderToString(createElement(TodayPageContent, { data, navigate() {} }));
+}
+
+test('the first lesson has one start action and the loading shell renders with session memory', () => {
+  const data = view();
+  assert.equal(data.firstLesson, true);
+  assert.deepEqual(data.next?.destination, { page: 'learn', id: first.id });
+  assert.match(render(data), /Начните с первого урока/);
+  assert.equal((render(data).match(/<button/g) ?? []).length, 1);
+  const learning = { snapshot: emptySnapshot(), accountScope: null, status: 'saved' } as Learning;
+  const shell = renderToString(createElement(TodayPage, { learning, navigate() {}, sessionMemory: new ActiveStudySession() }));
+  assert.match(shell, /Загружаем план на сегодня/);
+});
+
+test('Today continues an interrupted lesson after reading or practice without a saved legacy round', () => {
+  const read: StudyEvidence = { ...visit(studyChapter), action: 'read' };
+  const practice = studyAttempt(studyChapter, studyChapter.exercises.find(item => item.mode === 'practice')!);
+  for (const event of [read, practice]) {
+    const snapshot = emptySnapshot();
+    snapshot.preferences.dailyTarget = 15;
+    snapshot.study = [event];
+    const data = view(snapshot);
+    assert.equal(data.next?.action, 'Продолжить урок', event.action);
+    assert.deepEqual(data.next?.destination, { page: 'learn', id: 'G.A1.03' }, event.action);
+    assert.equal(data.plan.find(item => item.destination.page === 'learn')?.destination, data.next?.destination);
+  }
+});
+
+test('the projection supplies the section, chapter title and Romanian example', () => {
+  const data = view({ ...emptySnapshot(), study: [visit(studyChapter)] });
+  const section = projection.sections.find(item => item.id === studyChapter.sectionId)!;
+  assert.equal(data.next?.steps.length, section.chapterIds.length);
+  assert.equal(data.next?.steps[section.chapterIds.indexOf(studyChapter.id)], 'current');
+  assert(data.next?.context.includes(section.title));
+  assert.deepEqual(data.next?.example, studyChapter.examples[0]);
+  const html = render(data);
+  assert.match(html, /<h1[^>]*>Сегодня/);
+  assert.match(html, /lang="ro"/);
+  assert.match(html, /Послушать пример/);
+  assert.match(html, /Продолжить урок/);
+  assert.match(html, /aria-keyshortcuts="Enter"/);
+});
+
+test('saved chapter and mistakes rounds navigate to LearningSession and restore the current step and draft', async () => {
+  const other = projection.chapters.find(chapter => chapter.id === 'G.B1.01')!;
+  const attemptedAt = new Date(Date.now() - 60_000).toISOString();
+  const history = [studyChapter, other].map(chapter => ({
+    ...studyAttempt(chapter, chapter.exercises.find(item => item.mode === 'practice')!, attemptedAt),
+    status: 'incorrect' as const,
+  }));
+  const chapters = [studyChapter, other].map(chapter => deepChapterMap.get(chapter.id)!);
+  for (const source of [studyChapter.id, 'mistakes']) {
+    const id = source + '~5';
+    const round = { ...startStudySession({ source, id, size: 5 }, history, accountScope, { chapters })!, draft: 'Un răspuns în lucru' };
+    const storage = {
+      getItem: (key: string) => key === studySessionStorageKey(accountScope) ? JSON.stringify(round) : null,
+      setItem() {},
+    };
+    const { client, chapterLoads } = fixture();
+    const content = (await loadTodayContent({ ...request(history), accountScope, storage }, client))!;
+    assert.equal(content.savedSession, true, id);
+    const destination = todayViewData({ content, snapshot: { ...emptySnapshot(), study: history }, now }).next?.destination;
+    assert.deepEqual(destination, { page: 'session', id });
+    const restored = readStoredStudySession(storage, accountScope, history)!;
+    assert.deepEqual(parseStudySessionRoute(destination?.id, history), restored.route);
+    assert.deepEqual(studySessionStep(restored), studySessionStep(round));
+    assert.equal(restored.draft, round.draft);
+    assert.equal(chapterLoads().length, source === 'mistakes' ? 2 : 1);
+  }
+});
+
+test('an advanced mistakes round displays the chapter of the current step', async () => {
+  const other = projection.chapters.find(chapter => chapter.id === 'G.B1.01')!;
+  const chapters = [studyChapter, other].map(chapter => deepChapterMap.get(chapter.id)!);
+  const startedAt = Date.now();
+  const history: StudyEvidence[] = [studyChapter, other].map((chapter, i) => {
+    const exercise = chapters[i].exercises.find(item => item.mode === 'practice' && item.kind === 'gap')!;
+    return { ...studyAttempt(chapter, exercise, new Date(startedAt - 1000 - i).toISOString()), status: 'incorrect' };
+  });
+  const round = startStudySession({ source: 'mistakes', id: 'mistakes~5', size: 5 }, history, accountScope, { chapters, now: startedAt })!;
+  assert.deepEqual(round.items.map(item => item.chapterId), ['G.A1.03', 'G.B1.01']);
+  const confirmed = { ...history[0], id: 'confirmed-first', at: new Date(startedAt).toISOString(), status: 'correct' as const };
+  const advanced = { ...advanceStudySession(recordStudySessionAttempt(round, confirmed), startedAt), draft: 'draft for B1' };
+  history.push(confirmed);
+  const input = { ...request(history), accountScope };
+  const storage = {
+    getItem: (key: string) => key === studySessionStorageKey(accountScope) ? JSON.stringify(advanced) : null,
+    setItem() {},
+  };
+  const restored = readStoredStudySession(storage, accountScope, history)!;
+  assert.equal(studySessionStep(restored)?.position, 2);
+  assert.equal(studySessionStep(restored)?.item.chapterId, other.id);
+  assert.equal(restored.draft, advanced.draft);
+  const { client } = fixture();
+  const content = (await loadTodayContent({ ...input, storage }, client))!;
+  assert.equal(content.continuation?.chapter.id, other.id);
+  const data = todayViewData({ content, snapshot: { ...emptySnapshot(), study: history }, now });
+  assert.deepEqual(data.next?.destination, { page: 'session', id: 'mistakes~5' });
+  assert.equal(data.next?.title, index.deep.find(chapter => chapter.id === other.id)?.title);
+});
+
+test('guest memory and current-account memory take precedence, and invalid storage is rejected', async () => {
+  const source = studyChapter.id;
+  const chapters = [deepChapterMap.get(source)!];
+  const route = { source, id: source + '~5', size: 5 } as const;
+  const guest = { ...startStudySession(route, [], null, { chapters })!, draft: 'Un răspuns' };
+  const missingDraft = { ...guest, accountScope, contentKey: 'invalid' };
+  let storageReads = 0;
+  const storage = {
+    getItem(key: string) {
+      if (key !== studySessionStorageKey(accountScope)) return null;
+      storageReads++;
+      return JSON.stringify(missingDraft);
+    },
+    setItem() {},
+  };
+  const { client, chapterLoads } = fixture();
+  const sessionMemory = new ActiveStudySession();
+  sessionMemory.remember(guest);
+  const content = (await loadTodayContent({ ...request(), sessionMemory, storage }, client))!;
+  const destination = todayViewData({ content, snapshot: emptySnapshot(), now }).next?.destination;
+  assert.deepEqual(destination, { page: 'session', id: route.id });
+  assert.deepEqual(parseStudySessionRoute(destination?.id, []), guest.route);
+  assert.equal(studySessionStep(guest)?.position, 1);
+  assert.equal(guest.draft, 'Un răspuns');
+  sessionMemory.remember({ ...guest, accountScope });
+  assert.equal((await loadTodayContent({ ...request(), sessionMemory, accountScope, storage }, client))?.continuation?.id, route.id);
+  assert.equal(storageReads, 0);
+  assert.equal(chapterLoads().length, 1);
+  sessionMemory.remember(guest);
+  const invalid = await loadTodayContent({ ...request(), sessionMemory, accountScope, storage }, client);
+  assert.equal(invalid?.savedSession, false);
+  assert.equal(invalid?.continuation?.id, first.id + '~study');
+  assert.equal(storageReads, 1);
+  assert.equal(sessionMemory.read(), guest);
+});
+
+test('completed practice opens control', () => {
+  const practice = first.exercises.filter(item => item.mode === 'practice').map(item => studyAttempt(first, item));
+  const snapshot = { ...emptySnapshot(), study: practice };
+  const control = view(snapshot);
+  assert.deepEqual(control.next?.destination, { page: 'deep-practice', id: first.id + '~control' });
+  assert.equal(control.plan[1].destination, control.next?.destination);
+  assert.equal(control.done, false);
+  assert.equal((render(control).match(/data-variant="primary"/g) ?? []).length, 1);
+  assert.match(render(control), /aria-keyshortcuts="Enter"[^>]*>Проверить себя/);
+});
+
+test('an already-chosen retention target is preserved before the scheduler would select it', () => {
+  const controls = first.exercises.filter(item => item.mode === 'control');
+  const snapshot = { ...emptySnapshot(), study: controls.map(item => studyAttempt(first, item)) };
+  const continuation = courseContinuation({ study: snapshot.study, bookmark: { chapterId: first.id, at: +now } }, projection);
+  assert.equal(continuation?.id, first.id + '~retention');
+  const delayed = view(snapshot, now, continuation);
+  assert.deepEqual(delayed.next?.destination, { page: 'deep-practice', id: first.id + '~retention' });
+  assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>Повторить тему/);
+});
+
+test('exhausted control selects a due retention task using projected exercise metadata', () => {
+  const checkedAt = '2026-11-28T20:00:00Z';
+  const controls = first.exercises.filter(item => item.mode === 'control');
+  const study = first.exercises.filter(item => item.mode === 'practice').map(item => studyAttempt(first, item));
+  study.push(...controls.map((item, i) => ({
+    ...studyAttempt(first, item, new Date(Date.parse(checkedAt) + i).toISOString()),
+    status: i === 0 ? 'correct' as const : 'incorrect' as const,
+  })));
+  const snapshot = { ...emptySnapshot(), study };
+  assert.equal(courseContinuation({ study }, projection)?.id, first.id + '~control');
+  const delayed = view(snapshot);
+  assert.deepEqual(delayed.next?.destination, { page: 'deep-practice', id: first.id + '~retention' });
+  assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>Повторить тему/);
+});
+
+test('due chapter checks follow the existing scheduler order after the course continuation moves on', () => {
+  const chapters = projection.chapters.slice(0, 2);
+  const checks = chapters.map((chapter, i) => chapter.exercises
+    .filter(item => item.mode === 'control')
+    .map(item => studyAttempt(chapter, item, new Date(+now - (3 + i) * 86_400_000).toISOString())));
+  for (const count of [1, 2]) {
+    const study = checks.slice(0, count).flat();
+    const due = dueStudyChapters(deepChapters, study, now);
+    const expected = chapters.slice(0, count).reverse().map(chapter => chapter.id + '~retention');
+    assert.deepEqual(due.map(({ chapter, mode }) => chapter.id + '~' + mode), expected);
+    const data = view({ ...emptySnapshot(), study });
+    assert.deepEqual(data.next?.destination, { page: 'learn', id: projection.chapters[count].id });
+    assert.deepEqual(data.plan.filter(item => item.destination.page === 'deep-practice').map(item => item.destination.id), expected);
+    const html = render(data);
+    assert.equal((html.match(/>Открыть<\/button>/g) ?? []).length, count);
+    assert.doesNotMatch(html, /На сегодня всё повторено/);
+  }
+});
+
+test('the B2 count and label require delayed confirmation of all objectives', () => {
+  const controls = first.exercises.filter(item => item.mode === 'control').map(item =>
+    studyAttempt(first, item, '2026-11-27T22:00:00Z'));
+  const delayed = first.objectives.map(objective => studyAttempt(first,
+    first.exercises.find(item => item.objectiveId === objective.id && item.mode === 'retention')!,
+    '2026-11-30T20:00:00Z'));
+  assert.equal(chapterLearningState(first, controls).independent, true);
+  for (const [study, expected] of [
+    [[], 0], [controls, 0], [[...controls, ...delayed.slice(1)], 0], [[...controls, ...delayed], 1],
+  ] as const) {
+    const data = view({ ...emptySnapshot(), study: [...study] });
+    assert.equal(completedChapterCount(projection.chapters, study, now), expected);
+    assert.equal(data.completed, expected);
+    assert.match(render(data).replaceAll('<!-- -->', ''), new RegExp(`Закреплено: <strong[^>]*>${expected} из 120</strong> глав`));
+  }
+});
+
+function retainedStudy(): StudyEvidence[] {
+  return projection.chapters.flatMap(chapter => chapter.objectives.flatMap(objective =>
+    (['control', 'control', 'retention'] as const).map((mode, i) => ({
+      ...visit(chapter, `2026-11-${24 + i}T10:00:00Z`), id: objective.id + '.' + i, action: 'attempt',
+      status: 'correct', novel: true, mode, exerciseId: objective.id + '.e' + i,
+      familyId: objective.id + '.f' + i, objectiveId: objective.id,
+    })),
+  ));
+}
+
+test('a completed plan with an empty Review screen opens the practice hub', async () => {
+  const snapshot = { ...emptySnapshot(), study: retainedStudy() };
+  const sources = reviewSources(snapshot, reviewableExercises(snapshot, [...exerciseMap.values()],
+    new Set(practiceExerciseMap.keys())), now);
+  assert.deepEqual(sources, { due: [], errors: [], fresh: [] });
+  const data = view(snapshot);
+  assert.equal(data.completed, 120);
+  assert.equal(data.done, true);
+  const { container, root, close } = todayRoot();
+  const destinations: string[] = [];
+  const learning = { snapshot, accountScope: null, status: 'saved' } as Learning;
+  const sessionMemory = new ActiveStudySession();
+  const navigate = (page: string) => { destinations.push(page); };
+  try {
+    await act(() => root.render(createElement(TodayPageContent, { data, navigate })));
+    assert.match(container.textContent, /План на сегодня выполнен/);
+    const training = container.findButton('Открыть тренировку');
+    assert(training);
+    training.click();
+    assert.deepEqual(destinations, ['training']);
+    await act(() => root.render(createElement(PracticeHub, { learning, sessionMemory, navigate })));
+    assert.match(container.textContent, /Практика/);
+    const reviewTopic = container.findButton('Повторить тему');
+    assert(reviewTopic);
+    reviewTopic.click();
+    assert.deepEqual(destinations, ['training', 'deep-practice']);
+  } finally {
+    await close();
+  }
+});
+
+test('Today Review matches the shell for the whole catalog, including unattempted practice bank items', () => {
+  const snapshot = emptySnapshot();
+  const ids = new Set([...Object.keys(index.exerciseOwner), ...Object.keys(index.fragmentOwners.exerciseBundles)]);
+  for (const id of ids) snapshot.reviews[id] = { due: today, streak: 0 };
+  const bankIds = new Set(practiceExerciseMap.keys());
+  function shellSummary() {
+    return dueReviewSummary(snapshot.reviews, snapshot.attempts, exerciseMap, bankIds, now.getTime());
+  }
+  assert.deepEqual(todayReviewSummary(index, snapshot, now), shellSummary());
+  for (const id of ids) snapshot.attempts[id] = [legacyAttempt(id)];
+  assert.deepEqual(todayReviewSummary(index, snapshot, now), shellSummary());
+
+  const sample = emptySnapshot();
+  const exerciseId = [...exerciseMap.keys()].find(id => !bankIds.has(id))!;
+  sample.reviews[exerciseId] = { due: today, streak: 0 };
+  sample.wordReviews['word:recall'] = { due: today, streak: 0, lastAt: beforeToday, attempts: 1 };
+  const data = view(sample);
+  assert.equal(data.plan[0].detail, '1 задание');
+  assert.deepEqual(data.plan[0].destination, { page: 'review' });
+  assert.match(render(data), /aria-label="Начать повторение"[^>]*>Начать повторение/);
+});
+
+test('mounted Today makes a review startable at the deadline without a focus or snapshot change', async t => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now });
+  t.mock.method(globalThis, 'fetch', (url: string) => bundleResponse(url));
+  const exerciseId = Object.values(index.lessonExercises).flat()[0];
+  const snapshot = emptySnapshot();
+  snapshot.study = [visit(studyChapter)];
+  snapshot.reviews[exerciseId] = { due: new Date(+now + 1000).toISOString(), streak: 1 };
+  const learning = { snapshot, accountScope: null, status: 'saved' } as Learning;
+  const { container, root, close } = todayRoot();
+  try {
+    await act(() => root.render(createElement(TodayPage, { learning, navigate() {}, sessionMemory: new ActiveStudySession() })));
+    assert.match(container.textContent, /На сегодня всё повторено/);
+    assert.equal(container.findButton('Начать повторение'), undefined);
+    await act(() => t.mock.timers.tick(999));
+    assert.equal(container.findButton('Начать повторение'), undefined);
+    await act(() => t.mock.timers.tick(1));
+    assert.match(container.textContent, /1 задание/);
+    assert(container.findButton('Начать повторение'));
+  } finally {
+    await close();
+  }
+});
+
+test('finishing the last review keeps the earned minute in the goal without a zero denominator', () => {
+  const exerciseId = Object.values(index.lessonExercises).flat()[0];
+  const snapshot = { ...emptySnapshot(), study: retainedStudy() };
+  snapshot.attempts[exerciseId] = [{ ...legacyAttempt(exerciseId), at: beforeToday }];
+  snapshot.reviews[exerciseId] = { due: today, streak: 1 };
+  const before = view(snapshot);
+  assert.equal(before.minutes, 1);
+  assert.equal(before.minutesDone, 0);
+  snapshot.attempts[exerciseId].push(legacyAttempt(exerciseId));
+  snapshot.reviews[exerciseId] = { due: '2026-12-03T22:00:00Z', streak: 2 };
+  const after = view(snapshot);
+  assert.equal(after.plan[0].done, true);
+  assert.equal(after.minutesDone, 1);
+  assert.equal(after.minutes, 1);
+  const html = render(after);
+  assert.match(html, /Сегодня: <strong[^>]*>1<\/strong> мин/);
+  assert.doesNotMatch(html, /1\/0|<progress/);
+});
+
+test('the goal includes earned work alongside the remaining plan', () => {
+  const chapter = first;
+  const exercise = chapter.exercises.find(item => item.mode === 'practice')!;
+  const data = view({ ...emptySnapshot(), study: [studyAttempt(chapter, exercise)] });
+  assert.equal(data.minutesDone, 1);
+  assert.equal(data.minutes, data.plan[1].minutes + 1);
+});
+
+test('opening Today loads zero chapters for a new learner and for a learner with 120 views', async () => {
+  const history = projection.chapters.map(chapter => visit(chapter));
+  assert.equal(history.length, 120);
+  for (const study of [[], history]) {
+    const { client, chapterLoads } = fixture();
+    const content = await loadTodayContent(request(study), client);
+    assert(content?.continuation);
+    assert.equal(chapterLoads().length, 0);
+  }
+});
+
+test('earned minutes roll over at midnight in Bucharest and retain a completed objective review', () => {
+  const check = first.exercises.find(item => item.mode === 'control')!;
+  const earlier = studyAttempt(first, check, beforeToday);
+  const before = view({ ...emptySnapshot(), study: [earlier] }, new Date(beforeToday));
+  const after = view({ ...emptySnapshot(), study: [earlier] });
+  assert.equal(before.date, '2026-11-30');
+  assert.equal(before.minutesDone, 1);
+  assert.equal(after.date, '2026-12-01');
+  assert.equal(after.minutesDone, 0);
+  assert.match(after.dateLabel, /1 декабря/);
+  assert.deepEqual(after.weekdays.slice(0, 2).map(day => [day.active, day.current]), [[true, false], [false, true]]);
+  assert.equal(after.streak, 1);
+  const reviewed = { ...studyAttempt(first, check), studyIntent: 'review' as const };
+  const done = view({ ...emptySnapshot(), study: [reviewed] });
+  assert.equal(done.plan[0].done, true);
+  assert.equal(done.minutesDone, 1);
+});
+
+test('an old extra stays completed without crediting five minutes today', () => {
+  const chapter = projection.chapters.find(item => item.legacyLessonIds.length
+    && item.exercises.filter(exercise => exercise.mode === 'practice').length >= 3)!;
+  const earlier = '2026-11-29T10:00:00Z';
+  const study = chapter.exercises.filter(item => item.mode === 'practice').slice(0, 3).map(item => ({
+    ...studyAttempt(chapter, item, earlier), status: 'incorrect' as const,
+  }));
+  const snapshot = { ...emptySnapshot(), study };
+  snapshot.completed[chapter.legacyLessonIds[0]] = earlier;
+  const data = view(snapshot);
+  assert.equal(data.plan.at(-1)?.title, 'Ещё практика по теме');
+  assert.equal(data.plan.at(-1)?.minutes, 5);
+  assert.equal(data.plan.at(-1)?.done, true);
+  assert.equal(data.minutesDone, 0);
+});
+
+test('the Academy extra matches unitEvidence for the projected required writing task', () => {
+  const chapter = projection.chapters.find(chapter => chapter.level === 'B2' && chapter.academyId === 'ACA.B2.13')!;
+  const academy = academyUnits.find(unit => unit.id === chapter.academyId)!;
+  const exerciseIds = [...academy.exercises, ...academy.readings.flatMap(item => item.questions), ...academy.checkpoint]
+    .map(item => item.id);
+  const snapshot = { ...emptySnapshot(), study: [visit(chapter)] };
+  snapshot.attempts = Object.fromEntries(exerciseIds.map(id => [id, [legacyAttempt(id)]]));
+  const alternate = Object.entries(index.fragmentOwners.writing).find(([id, [group, owner]]) =>
+    group === 'academy' && owner === academy.id && id !== academy.writing.id)?.[0];
+  assert(alternate);
+  const draft: Snapshot['writing'][string] = {
+    text: 'Un text', revisions: [], criteria: [], drafts: {}, scenario: 'main', modelViewed: false,
+  };
+  function assertCompletion(expected: boolean) {
+    const extra = view(snapshot).plan.at(-1);
+    assert.equal(extra?.title, 'Чтение и письмо');
+    assert.deepEqual(extra?.destination, { page: 'academy', id: academy.id });
+    assert.equal(extra?.done, unitEvidence(academy, snapshot).completed);
+    assert.equal(extra?.done, expected);
+  }
+  snapshot.writing[alternate] = draft;
+  assertCompletion(false);
+  snapshot.writing[academy.writing.id] = draft;
+  assertCompletion(true);
+  delete snapshot.attempts[academy.checkpoint[0].id];
+  assertCompletion(false);
+});
+
+test('a content update discards an in-flight chapter fallback and publishes one release', async () => {
+  const oldStarted = Promise.withResolvers<void>();
+  const oldResponse = Promise.withResolvers<Response>();
+  const fresh = Promise.withResolvers<void>();
+  const chapterKey = `deep/${first.id}.json`;
+  const chapterLoads: string[] = [];
+  const releases = ['old', 'new'].map(contentHash => ({
+    ...index, contentHash, bundlePaths: { 'today.json': `${contentHash}/today.json`, [chapterKey]: `${contentHash}/${chapterKey}` },
+    deep: index.deep.map(chapter => ({ ...chapter, title: contentHash + ' title' })),
+  }));
+  let release = releases[0];
+  const client = createContentClient(async path => {
+    if (path === '/content/index.json') return Response.json(release);
+    if (path.endsWith('/today.json')) {
+      return Response.json({
+        ...projection,
+        chapters: [{ ...first, examples: [], summary: path.split('/')[2] }, ...projection.chapters.slice(1)],
+      });
+    }
+    chapterLoads.push(path);
+    if (path === '/content/old/' + chapterKey) {
+      oldStarted.resolve();
+      return oldResponse.promise;
+    }
+    return Response.json({ chapter: { ...first, examples: [{ ro: 'Un exemplu nou', ru: 'Новый пример' }] } });
+  });
+  const results: (TodayLoadResult | undefined)[] = [];
+  const unsubscribe = subscribeTodayContent(request(), result => {
+    results.push(result);
+    if (result) fresh.resolve();
+  }, client);
+  try {
+    await oldStarted.promise;
+    release = releases[1];
+    await client.revalidateIndex('old');
+    await fresh.promise;
+    oldResponse.resolve(Response.json({ chapter: { ...first, examples: [{ ro: 'Vechi', ru: 'Старый пример' }] } }));
+    await setImmediate();
+    assert.equal(results.length, 2);
+    assert.equal(results[0], undefined);
+    const result = results[1];
+    assert(result && 'content' in result);
+    assert.equal(result.content.index.contentHash, 'new');
+    assert.equal(result.content.continuation?.chapter.summary, 'new');
+    assert.equal(result.content.example?.ro, 'Un exemplu nou');
+    assert.deepEqual(chapterLoads, ['/content/old/' + chapterKey, '/content/new/' + chapterKey]);
+  } finally {
+    unsubscribe();
+  }
+});
+
+test('a revision clears a stale round from guest and signed-in shared memory and rejects its stored copy', async () => {
+  const chapter = deepChapterMap.get(studyChapter.id)!;
+  const route = { source: chapter.id, id: chapter.id + '~5', size: 5 } as const;
+  for (const scope of [null, accountScope]) {
+    const round = { ...startStudySession(route, [], scope)!, draft: 'Un răspuns în lucru' };
+    const currentId = studySessionStep(round)?.item.exerciseId;
+    const chapterKey = `deep/${chapter.id}.json`;
+    let revision = 'old';
+    const client = createContentClient(async path => {
+      if (path === '/content/index.json') return Response.json({
+        ...index, contentHash: revision,
+        bundlePaths: { 'today.json': `${revision}/today.json`, [chapterKey]: `${revision}/${chapterKey}` },
+      });
+      if (path.endsWith('/today.json')) return Response.json(projection);
+      const exercises = path.startsWith('/content/changed/') ? chapter.exercises.map(exercise =>
+        exercise.id === currentId ? { ...exercise, prompt: exercise.prompt + ' (nou)' } : exercise) : chapter.exercises;
+      return Response.json({ chapter: { ...chapter, exercises } });
+    });
+    const sessionMemory = new ActiveStudySession();
+    sessionMemory.remember(round);
+    const storage = {
+      getItem: (key: string) => key === studySessionStorageKey(scope) ? JSON.stringify(round) : null,
+      setItem() {},
+    };
+    const input = { ...request(), accountScope: scope, sessionMemory, storage };
+    let published = Promise.withResolvers<TodayLoadResult>();
+    const unsubscribe = subscribeTodayContent(input, result => { if (result) published.resolve(result); }, client);
+    try {
+      for (const next of ['old', 'compatible', 'changed']) {
+        if (next !== revision) {
+          published = Promise.withResolvers<TodayLoadResult>();
+          const previous = revision;
+          revision = next;
+          await client.revalidateIndex(previous);
+        }
+        const result = await published.promise;
+        assert('content' in result);
+        const { content } = result;
+        assert.equal(content.index.contentHash, next);
+        assert.equal(content.savedSession, next !== 'changed');
+        assert.equal(sessionMemory.read(), next === 'changed' ? null : round, scope ?? 'guest');
+        if (next === 'changed') {
+          assert.equal(resumeSessionDestination(chapter.id + '~15', sessionMemory.read(), scope), chapter.id + '~15');
+        }
+        const data = todayViewData({ content, snapshot: emptySnapshot(), now });
+        assert.deepEqual(data.next?.destination, next === 'changed'
+          ? { page: 'learn', id: first.id }
+          : { page: 'session', id: route.id });
+      }
+    } finally {
+      unsubscribe();
+    }
+  }
+});
+
+test('a stored round rejected by current content is removed, so session entry cannot restore its draft', async () => {
+  const chapter = deepChapterMap.get(studyChapter.id)!;
+  const route = { source: chapter.id, id: chapter.id + '~5', size: 5 } as const;
+  const round = { ...startStudySession(route, [], accountScope)!, draft: 'Un răspuns vechi' };
+  const currentId = studySessionStep(round)?.item.exerciseId;
+  const chapterKey = `deep/${chapter.id}.json`;
+  const client = createContentClient(async path => {
+    if (path === '/content/index.json') return Response.json({
+      ...index, contentHash: 'changed', bundlePaths: { 'today.json': 'changed/today.json', [chapterKey]: `changed/${chapterKey}` },
+    });
+    if (path.endsWith('/today.json')) return Response.json(projection);
+    return Response.json({ chapter: { ...chapter, exercises: chapter.exercises.map(exercise =>
+      exercise.id === currentId ? { ...exercise, prompt: exercise.prompt + ' (nou)' } : exercise) } });
+  });
+  const key = studySessionStorageKey(accountScope)!;
+  const rows = new Map([[key, JSON.stringify(round)]]);
+  const storage = {
+    getItem: (name: string) => rows.get(name) ?? null,
+    setItem: (name: string, value: string) => { rows.set(name, value); },
+    removeItem: (name: string) => { rows.delete(name); },
+  };
+  const content = (await loadTodayContent({ ...request(), accountScope, sessionMemory: new ActiveStudySession(), storage }, client))!;
+  assert.equal(content.savedSession, false);
+  assert.equal(rows.has(key), false);
+  // CourseApp and LearningSession re-read the same key before opening a session.
+  assert.equal(readStoredStudySession(storage, accountScope, []), null);
+
+  // A round saved after Today read the old copy is a different value and is kept.
+  rows.set(key, JSON.stringify(round));
+  let reads = 0;
+  const replaced = { ...storage, getItem: (name: string) => name === key && ++reads > 1 ? JSON.stringify({ ...round, draft: 'nou' }) : rows.get(name) ?? null };
+  await loadTodayContent({ ...request(), accountScope, sessionMemory: new ActiveStudySession(), storage: replaced }, client);
+  assert.equal(rows.has(key), true);
+});

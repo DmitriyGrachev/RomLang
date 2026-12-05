@@ -1,0 +1,199 @@
+import { russianCount } from '../curriculum.ts';
+import { DAILY_STUDY_TIME_ZONE, dailyStudyActivity, shiftCalendarDay } from '../daily-study.ts';
+import { nextStudyReview } from '../deep-progress.ts';
+import type { StudyEvidence } from '../deep-types.ts';
+import type { LearningEnvelope } from '../learning-state.ts';
+import { chapterCheckTarget, completedChapterCount } from '../next-action.ts';
+import { dueReviewSummary } from '../round.ts';
+import { chapterLearningState } from '../study-navigation.ts';
+import type { Snapshot } from '../types.ts';
+import { hasWritingDraft } from '../writing.ts';
+import type { TodayContent } from './today-content.ts';
+
+type Destination = { page: 'learn' | 'session' | 'deep-practice' | 'review' | 'lesson' | 'life' | 'academy'; id?: string };
+type PlanItem = {
+  title: string;
+  detail?: string;
+  minutes: number;
+  done: boolean;
+  destination: Destination;
+};
+
+const dateFormat = new Intl.DateTimeFormat('ru-RU', {
+  weekday: 'long', month: 'long', day: 'numeric', timeZone: DAILY_STUDY_TIME_ZONE,
+});
+const weekdayFormat = new Intl.DateTimeFormat('ru-RU', { weekday: 'short', timeZone: 'UTC' });
+
+export function todayReviewSummary(index: TodayContent['index'], snapshot: Snapshot, now: Date) {
+  const lessonIds = new Set(Object.values(index.lessonExercises).flat());
+  const catalog = new Map<string, unknown>();
+  const bankIds = new Set<string>();
+  for (const [id, [group, owner]] of Object.entries(index.fragmentOwners.exerciseBundles)) {
+    if (group === 'exam' && owner !== 'legacy-b2') continue;
+    catalog.set(id, owner);
+    if (!lessonIds.has(id)) bankIds.add(id);
+  }
+  return dueReviewSummary(snapshot.reviews, snapshot.attempts, catalog, bankIds, now.getTime());
+}
+
+function extraStep(
+  { index, projection }: TodayContent,
+  chapter: TodayContent['projection']['chapters'][number],
+  section: TodayContent['projection']['sections'][number] | undefined,
+  history: readonly StudyEvidence[],
+  retained: ReadonlySet<string>,
+  snapshot: Snapshot,
+): PlanItem | undefined {
+  const exerciseIds = new Set(chapter.exercises.map(item => item.id));
+  const mistakes = history.filter(event => event.action === 'attempt' && event.exerciseId
+    && exerciseIds.has(event.exerciseId) && (event.status === 'incorrect' || event.status === 'spelling')).length;
+  const legacy = chapter.legacyLessonIds.map(id => index.lessons.find(item => item.id === id)).find(Boolean);
+  if (mistakes >= 3 && legacy) {
+    return {
+      title: 'Ещё практика по теме', detail: legacy.title, minutes: 5, done: !!snapshot.completed[legacy.id],
+      destination: { page: 'lesson', id: legacy.id },
+    };
+  }
+
+  const unitExercises = (group: 'academy' | 'life', unitId: string) =>
+    Object.entries(index.fragmentOwners.exerciseBundles)
+      .filter(([, owner]) => owner[0] === group && owner[1] === unitId)
+      .map(([id]) => id);
+  const attempted = (id: string) => !!snapshot.attempts[id]?.length;
+  const lifeId = chapter.lifeId ?? section?.situationIds[0];
+  const life = index.life.find(item => item.id === lifeId);
+  if (life && section && section.chapterIds.filter(id => retained.has(id)).length * 2 >= section.chapterIds.length) {
+    const exercises = unitExercises('life', life.id);
+    return {
+      title: 'Ситуация раздела', detail: life.title, minutes: 5, done: exercises.length > 0 && exercises.every(attempted),
+      destination: { page: 'life', id: life.id },
+    };
+  }
+
+  const academy = index.academy.find(item => item.id === chapter.academyId);
+  const unit = projection.academy.find(item => item.id === academy?.id);
+  if (academy && unit && (chapter.level === 'B1' || chapter.level === 'B2')) {
+    // unitEvidence requires attempts across readings, practice and checkpoints, plus the unit draft.
+    const done = hasWritingDraft(snapshot.writing[unit.writingId]) && unitExercises('academy', unit.id).every(attempted);
+    return {
+      title: 'Чтение и письмо', detail: academy.title, minutes: 8, done,
+      destination: { page: 'academy', id: academy.id },
+    };
+  }
+}
+
+export function todayViewData({
+  content, snapshot, now, daily,
+}: {
+  content: TodayContent;
+  snapshot: Snapshot;
+  now: Date;
+  daily?: Pick<LearningEnvelope, 'derived' | 'watermark'>;
+}) {
+  const { index, projection, continuation, savedSession, bookmarked, example } = content;
+  const { today, week, streak } = dailyStudyActivity(snapshot, now, daily);
+  const weekday = new Date(today.date).getUTCDay();
+  const monday = shiftCalendarDay(today.date, -((weekday + 6) % 7))!;
+  const weekdays = Array.from({ length: 7 }, (_, offset) => {
+    const date = shiftCalendarDay(monday, offset)!;
+    return {
+      date,
+      label: weekdayFormat.format(new Date(date)),
+      active: week.some(day => day.date === date && day.total > 0),
+      current: date === today.date,
+    };
+  });
+
+  const history = new Map<string, StudyEvidence[]>();
+  for (const event of snapshot.study) {
+    if (event.chapterVersion !== projection.chapterVersion) continue;
+    const events = history.get(event.chapterId);
+    if (events) events.push(event);
+    else history.set(event.chapterId, [event]);
+  }
+  const retained = new Set(projection.chapters.filter(chapter => {
+    const events = history.get(chapter.id);
+    return events && completedChapterCount([chapter], events, now) > 0;
+  }).map(chapter => chapter.id));
+  const allRetained = projection.chapters.length > 0 && retained.size === projection.chapters.length;
+
+  const review = todayReviewSummary(index, snapshot, now);
+  let nextReviewDue = review.nextDue;
+  const dueChecks = projection.chapters.flatMap(chapter => {
+    if (!history.has(chapter.id)) return [];
+    const due = Date.parse(nextStudyReview(chapter.id, snapshot.study, chapter) ?? '');
+    if (due <= now.getTime()) return [{ chapter, due }];
+    if (due < nextReviewDue) nextReviewDue = due;
+    return [];
+  }).sort((a, b) => a.due - b.due);
+  const reviewDone = review.count === 0 && dueChecks.length === 0;
+  const plan: PlanItem[] = [];
+  if (review.count || reviewDone) {
+    plan.push({
+      title: 'Повторение',
+      detail: reviewDone ? 'На сегодня всё повторено' : russianCount(review.count, ['задание', 'задания', 'заданий']),
+      minutes: Math.ceil(review.count / 2),
+      done: reviewDone,
+      destination: { page: 'review' },
+    });
+  }
+  const duePlan: PlanItem[] = dueChecks.map(({ chapter }) => {
+    const destination = chapterCheckTarget(chapter.id, snapshot.study, now, chapter);
+    const title = index.deep.find(item => item.id === chapter.id)?.title ?? chapter.id;
+    return { title: `Проверка главы «${title}»`, minutes: 2, done: false, destination };
+  });
+  plan.push(...duePlan);
+
+  let firstLesson = false;
+  let next;
+  if (continuation && (!allRetained || savedSession)) {
+    const { chapter, id, page } = continuation;
+    const title = index.deep.find(item => item.id === chapter.id)?.title ?? chapter.id;
+    const sections = projection.sections.filter(item => item.level === chapter.level);
+    const sectionIndex = sections.findIndex(item => item.id === chapter.sectionId);
+    const section = sections[sectionIndex];
+    const chapterIds = section?.chapterIds ?? [chapter.id];
+    const sectionLabel = section ? `Раздел ${sectionIndex + 1} «${section.title}»` : 'Раздел уровня';
+    const steps = chapterIds.map(item => item === chapter.id ? 'current' as const
+      : retained.has(item) ? 'done' as const : 'pending' as const);
+    const relevant = history.get(chapter.id) ?? [];
+    const progress = chapterLearningState(chapter, relevant);
+    const resume = savedSession || bookmarked || progress.theoryOpened || progress.practiceAnswered > 0;
+    const checking = page === 'deep-practice';
+    const destination = checking
+      ? (id.endsWith('~retention') ? { page, id } as const : chapterCheckTarget(chapter.id, snapshot.study, now, chapter))
+      : savedSession && page === 'session' ? { page, id } as const : { page: 'learn', id: chapter.id } as const;
+    const inDuePlan = duePlan.some(item => item.destination.page === destination.page && item.destination.id === destination.id);
+    const action = destination.page === 'deep-practice'
+      ? (destination.id.endsWith('~retention') ? 'Повторить тему' : 'Проверить себя')
+      : (resume ? 'Продолжить урок' : 'Начать урок');
+    const minutes = checking ? 2 : 2 + Math.ceil(chapter.exercises.filter(item => item.mode === 'practice').length / 2);
+    if (!inDuePlan) {
+      plan.push({
+        title: `${checking ? 'Проверка главы' : 'Урок'} «${title}»`,
+        minutes, done: false, destination,
+      });
+    }
+    const extra = extraStep(content, chapter, section, relevant, retained, snapshot);
+    if (extra) plan.push(extra);
+
+    next = {
+      context: `${chapter.level} · ${sectionLabel} · глава ${chapterIds.indexOf(chapter.id) + 1} из ${chapterIds.length}`,
+      steps, title, goal: chapter.objectives[0]?.label ?? chapter.summary, example, action, destination,
+    };
+    firstLesson = !checking && !resume && history.size === 0 && today.total === 0 && reviewDone;
+  }
+
+  // Estimate from distinct activities on the Bucharest study date, including deep reviews.
+  const minutesDone = Math.ceil(((today.deep + today.legacy) * 30 + today.words * 15 + today.endings * 20) / 60);
+  const minutesRemaining = plan.reduce((sum, item) => sum + (item.done ? 0 : item.minutes), 0);
+  return {
+    date: today.date, dateLabel: dateFormat.format(now), weekdays, streak,
+    completed: retained.size, chapterTotal: projection.chapters.length,
+    next, plan, firstLesson, done: allRetained && !savedSession && reviewDone,
+    minutes: minutesDone + minutesRemaining,
+    minutesDone, minutesRemaining, nextReviewDue,
+  };
+}
+
+export type TodayData = ReturnType<typeof todayViewData>;

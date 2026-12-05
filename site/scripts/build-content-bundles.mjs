@@ -23,6 +23,7 @@ import {romanianGlossary} from '../lib/course/romanian-glossary.ts';
 import {teachingForLesson, teachingForMission} from '../lib/course/support.ts';
 import {buildTextbookIndex, normalizeTextbookSearch} from '../lib/course/textbook.ts';
 import {visualsForChapter} from '../lib/course/theory-visuals.ts';
+import {requiredUnitWritingId} from '../lib/course/writing.ts';
 
 const json = value => JSON.stringify(value) + '\n';
 const identify = ({id, title, level}) => ({id, title, level});
@@ -99,11 +100,53 @@ export function gradingCatalog() {
   };
 }
 
-function todayProjection() {
+export function pathProjection() {
+  const sections = new Map(modules.map(({id, level, title, checkpoint_id}, index) => [id, {
+    id, level, title, order: index + 1, checkpointId: checkpoint_id, chapterIds: [], situationIds: [],
+  }]));
+  const moduleByLesson = new Map(modules.flatMap(module => module.lessons.map(({id}) => [id, module])));
+  const chapters = deepChapters.map(({id, level, strand, legacyLessonIds, academyIds}, index) => {
+    const order = index + 1;
+    let sectionId;
+    if (level === 'A0') {
+      sectionId = `A0:${encodeURIComponent(strand)}`;
+      if (!sections.has(sectionId)) {
+        sections.set(sectionId, {id: sectionId, level, title: strand, order, chapterIds: [], situationIds: []});
+      }
+    } else {
+      const links = new Map();
+      for (const lessonId of new Set(legacyLessonIds)) {
+        const owner = moduleByLesson.get(lessonId);
+        if (owner?.level === level) links.set(owner.id, (links.get(owner.id) ?? 0) + 1);
+      }
+      [sectionId] = [...links.keys()].sort((a, b) => links.get(b) - links.get(a)
+        || sections.get(a).order - sections.get(b).order);
+      assert(sectionId, `${id} needs a same-level legacy lesson for its section`);
+    }
+    sections.get(sectionId).chapterIds.push(id);
+    return {id, level, order, strand, legacyLessonIds, academyIds, sectionId};
+  });
+  const life = lifeUnits.map(({id, level, anchorLessonId}) => {
+    const owner = moduleByLesson.get(anchorLessonId);
+    assert(owner?.level === level, `${id} needs a same-level anchor lesson`);
+    sections.get(owner.id).situationIds.push(id);
+    return {id, level, anchorLessonId, sectionId: owner.id};
+  });
+  const academy = academyUnits.map(unit => ({id: unit.id, writingId: requiredUnitWritingId(unit)}));
   return {
+    chapters, academy, life,
+    sections: [...sections.values()]
+      .filter(section => section.checkpointId || section.situationIds.length || section.chapterIds.length)
+      .sort((a, b) => Number(a.level !== 'A0') - Number(b.level !== 'A0') || a.order - b.order),
+  };
+}
+
+function todayProjection(path) {
+  return {
+    ...path,
     chapterVersion: DEEP_VERSION,
-    chapters: deepChapters.map(chapter => ({
-      id: chapter.id,
+    chapters: deepChapters.map((chapter, index) => ({
+      ...path.chapters[index],
       summary: chapter.summary,
       examples: chapter.examples.slice(0, 1).map(({ro, ru}) => ({ro, ru})),
       objectives: chapter.objectives.map(({id, label}) => ({id, label})),
@@ -116,9 +159,10 @@ function todayProjection() {
   };
 }
 
-function routeProjection() {
+function routeProjection(path) {
   const counts = level => curriculumCounts(modules, lessons, checkpoints, missions, level);
   return {
+    ...path,
     counts: {all: counts(), ...Object.fromEntries(levels.map(({level}) => [level, counts(level)]))},
     academyCounts,
     modules: modules.map(module => {
@@ -241,8 +285,9 @@ export function buildContentBundles(out) {
   });
 
   const itemCount = items.size;
-  items.set('today.json', json(todayProjection()));
-  items.set('route.json', json(routeProjection()));
+  const pathProjectionData = pathProjection();
+  items.set('today.json', json(todayProjection(pathProjectionData)));
+  items.set('route.json', json(routeProjection(pathProjectionData)));
   const bundlePaths = Object.fromEntries([...items].map(([path, contents]) => [
     path, immutablePath(path, contents),
   ]));

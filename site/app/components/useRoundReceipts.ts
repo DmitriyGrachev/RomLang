@@ -8,6 +8,9 @@ type CheckpointHistory = {raw: string | null; events: LearningEvent[]};
 
 export function useRoundReceipts(
   key: string | null, field: 'eventIds' | 'events', maxBytes: number, maxIds: number, receipts: Learning['receipts'],
+  // Reloads history first when the last sync failed: v1 answers lookups from its snapshot, so without a
+  // fresh load an unknown receipt stays unknown however often the round retries.
+  reloadHistory?: () => Promise<unknown>,
 ) {
   const [result, setResult] = useState<CheckpointHistory | Error | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -31,8 +34,9 @@ export function useRoundReceipts(
   }, [key, field, maxBytes, maxIds, receipts, attempt]);
   return {
     result,
-    retry: () => {
+    retry: async () => {
       setResult(null);
+      if (reloadHistory) await reloadHistory().catch(() => {});
       setAttempt(value => value + 1);
     },
   };

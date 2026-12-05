@@ -1,0 +1,200 @@
+'use client';
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
+import type { ActiveStudySession } from '../../lib/course/active-study-session.ts';
+import { ContentLoadError } from '../../lib/course/content-client.ts';
+import { russianCount } from '../../lib/course/curriculum.ts';
+import { isLessonShortcut } from '../../lib/course/ds-keyboard.ts';
+import { readingStorage } from '../../lib/course/reading-place.ts';
+import { subscribeTodayContent, type TodayLoadResult } from '../../lib/course/view-data/today-content.ts';
+import { todayViewData, type TodayData } from '../../lib/course/view-data/today.ts';
+import type { Navigate } from '../components/CourseApp';
+import type { Learning } from '../components/useLearning';
+import { Button } from '../ds/Button.tsx';
+import { Panel } from '../ds/Panel.tsx';
+import { ProgressSegments } from '../ds/ProgressSegments.tsx';
+import { RomanianText } from '../ds/RomanianText.tsx';
+import { SayButton } from '../ds/SayButton.tsx';
+import '../ds/tokens.css';
+import './today.css';
+
+export function TodayPageContent({ data, navigate }: { data: TodayData; navigate: Navigate }) {
+  const { next, done, firstLesson, plan, minutes } = data;
+  const startButton = useRef<HTMLButtonElement>(null);
+  const reviewButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (!isLessonShortcut(event) || document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return;
+      if (event.target instanceof Element && event.target.closest('button, a, input, select, textarea, [contenteditable], [role="button"]')) return;
+      const button = event.key === 'Enter' ? startButton.current
+        : event.key.toLowerCase() === 'r' ? reviewButton.current : null;
+      if (button) {
+        event.preventDefault();
+        button.click();
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return (
+    <section className="rl-ds rl-today" aria-labelledby="rl-today-title">
+      <header className="rl-today-heading">
+        <time dateTime={data.date}>{data.dateLabel}</time>
+        <h1 id="rl-today-title">Сегодня</h1>
+      </header>
+      <div className="rl-today-layout">
+        <div className="rl-today-main">
+          {done ? (
+            <Panel className="rl-today-next">
+              <h2>План на сегодня выполнен</h2>
+              <Button onClick={() => navigate('training')}>Открыть тренировку</Button>
+            </Panel>
+          ) : next ? (
+            <Panel className="rl-today-next">
+              {firstLesson ? <h2>Начните с первого урока</h2> : <>
+                <p className="rl-today-context">{next.context}</p>
+                <ProgressSegments steps={next.steps} label="Прогресс раздела" />
+                <h2>{next.title.split(/(\p{Script=Latin}+(?:[ ,/'-]+\p{Script=Latin}+)*)/u).map((part, index) =>
+                  index % 2 ? <RomanianText key={index}>{part}</RomanianText> : part,
+                )}</h2>
+                <p className="rl-today-goal">{next.goal}</p>
+                {next.example && <div className="rl-today-example">
+                  <div><RomanianText>{next.example.ro}</RomanianText> <SayButton text={next.example.ro} label="Послушать пример" /></div>
+                  <p>{next.example.ru}</p>
+                </div>}
+              </>}
+              <Button ref={startButton} variant="primary" aria-keyshortcuts="Enter"
+                onClick={() => navigate(next.destination.page, next.destination.id)}>
+                {next.action} <kbd aria-hidden="true">Enter</kbd>
+              </Button>
+            </Panel>
+          ) : null}
+          {!firstLesson && <Panel>
+            <div className="rl-today-plan-heading">
+              <h2 id="rl-today-plan">План на сегодня</h2>
+              {data.minutesRemaining > 0 && <span className="rl-ds-number">≈ {minutes} мин</span>}
+            </div>
+            <ol className="rl-today-plan" role="list" aria-labelledby="rl-today-plan">
+              {plan.map((item, index) => (
+                <li key={`${item.destination.page}:${item.destination.id ?? ''}`}>
+                  <span className="rl-today-check rl-ds-number" data-done={item.done} aria-hidden="true">
+                    {item.done ? <Check size={15} /> : index + 1}
+                  </span>
+                  <div>
+                    <span className="rl-ds-visually-hidden">{index + 1}. {item.done ? 'Выполнено. ' : ''}</span>
+                    <strong>{item.title}</strong>
+                    {item.detail && <p>{item.detail}</p>}
+                  </div>
+                  {!item.done && item.destination !== next?.destination && (
+                    <Button
+                      ref={item.destination.page === 'review' ? reviewButton : undefined}
+                      aria-label={item.destination.page === 'review' ? 'Начать повторение' : `Открыть «${item.title}»`}
+                      aria-keyshortcuts={item.destination.page === 'review' ? 'R' : undefined}
+                      onClick={() => navigate(item.destination.page, item.destination.id)}
+                    >
+                      {item.destination.page === 'review' ? <>Начать повторение <kbd aria-hidden="true">R</kbd></> : 'Открыть'}
+                    </Button>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </Panel>}
+        </div>
+
+        <aside className="rl-today-side" aria-label="Учебный прогресс">
+          {data.minutesRemaining > 0 ? <section>
+            <h2 id="rl-today-goal">Цель дня</h2>
+            <p><strong className="rl-ds-number">{data.minutesDone}/{minutes}</strong> мин</p>
+            <progress aria-labelledby="rl-today-goal" max={minutes} value={data.minutesDone} />
+          </section> : <section>
+            <h2>Сегодня: <strong className="rl-ds-number">{data.minutesDone}</strong> мин</h2>
+          </section>}
+          <section>
+            <h2>Серия</h2>
+            <p><strong>{russianCount(data.streak, ['день', 'дня', 'дней'])}</strong></p>
+            <ol className="rl-today-week" role="list" aria-label="Дни с практикой на этой неделе">
+              {data.weekdays.map(day => (
+                <li key={day.date} data-active={day.active}>
+                  <time dateTime={day.date} aria-current={day.current ? 'date' : undefined}>
+                    {day.label}<span className="rl-ds-visually-hidden">{day.active ? ' · была практика' : ' · без практики'}</span>
+                  </time>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section>
+            <h2>До B2</h2>
+            <p>Закреплено: <strong className="rl-ds-number">{data.completed} из {data.chapterTotal}</strong> глав</p>
+            {!firstLesson && <Button onClick={() => navigate('course')}>Весь путь <ArrowRight size={15} aria-hidden="true" /></Button>}
+          </section>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+function scheduleTodayReview(nextDue: number, update: () => void) {
+  if (!Number.isFinite(nextDue)) return;
+  const delay = Math.min(2_147_483_647, Math.max(0, nextDue - Date.now()));
+  const timer = setTimeout(update, delay);
+  return () => clearTimeout(timer);
+}
+
+export default function TodayPage({ learning, navigate, sessionMemory }: {
+  learning: Learning;
+  navigate: Navigate;
+  sessionMemory: ActiveStudySession;
+}) {
+  const { snapshot, accountScope, derived, watermark, status } = learning;
+  const { study: history, preferences: { dailyTarget } } = snapshot;
+  const ready = status !== 'loading';
+  const [now, setNow] = useState(() => new Date());
+  const [retry, setRetry] = useState(0);
+  const [result, setResult] = useState<{
+    history: typeof history; scope: typeof accountScope; dailyTarget: typeof dailyTarget;
+    retry: number; data: TodayLoadResult | undefined;
+  }>();
+
+  useEffect(() => {
+    if (!ready) return;
+    return subscribeTodayContent(
+      { history, preferences: { dailyTarget }, accountScope, sessionMemory, storage: readingStorage() },
+      data => setResult({ history, scope: accountScope, dailyTarget, retry, data }),
+    );
+  }, [history, dailyTarget, accountScope, retry, ready, sessionMemory]);
+
+  useEffect(() => {
+    const update = () => setNow(new Date());
+    const timer = window.setInterval(update, 60_000);
+    window.addEventListener('focus', update);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', update); };
+  }, []);
+
+  const loaded = ready && result?.history === history && result.scope === accountScope
+    && result.dailyTarget === dailyTarget && result.retry === retry ? result.data : undefined;
+  const data = useMemo(() => {
+    if (!loaded || !('content' in loaded)) return;
+    return todayViewData({
+      content: loaded.content, snapshot, now,
+      daily: derived ? { derived, watermark: watermark ?? null } : undefined,
+    });
+  }, [loaded, snapshot, now, derived, watermark]);
+  const nextReviewDue = data?.nextReviewDue ?? Infinity;
+  useEffect(() => scheduleTodayReview(nextReviewDue, () => setNow(new Date())), [nextReviewDue, now]);
+  if (data) return <TodayPageContent data={data} navigate={navigate} />;
+
+  return (
+    <section className="rl-ds rl-today" aria-labelledby="rl-today-title">
+      <header className="rl-today-heading"><h1 id="rl-today-title">Сегодня</h1></header>
+      {loaded && 'error' in loaded ? <Panel className="rl-today-next">
+        <p role="alert">{loaded.error instanceof ContentLoadError && loaded.error.kind === 'network'
+          ? 'Не удалось загрузить материалы. Проверьте подключение.'
+          : 'Не удалось загрузить материалы курса.'}</p>
+        <Button onClick={() => setRetry(value => value + 1)}>Повторить загрузку</Button>
+      </Panel> : <p role="status">Загружаем план на сегодня…</p>}
+    </section>
+  );
+}

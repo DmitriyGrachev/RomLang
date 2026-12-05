@@ -1,4 +1,23 @@
 import type {Snapshot} from './types.ts';
+import {isReviewableExercise} from './clinic.ts';
+
+export function dueReviewSummary(
+  reviews: Snapshot['reviews'],
+  attempts: Snapshot['attempts'],
+  catalog: ReadonlyMap<string, unknown>,
+  bankIds: ReadonlySet<string>,
+  now: number,
+) {
+  let count = 0;
+  let nextDue = Infinity;
+  for (const id of Object.keys(reviews)) {
+    if (!catalog.has(id) || !isReviewableExercise(id, attempts, bankIds)) continue;
+    const due = Date.parse(reviews[id].due);
+    if (due <= now) count++;
+    else if (due < nextDue) nextDue = due;
+  }
+  return { count, nextDue };
+}
 
 export type ReviewMode='due'|'errors'|'fresh';
 export function reviewSources(s:Snapshot,items:{id:string;tag:string}[],now:Date){

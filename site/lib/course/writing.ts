@@ -14,13 +14,17 @@ export function hasWritingDraft(record?:{text:string;drafts?:Partial<Record<Writ
  return !!record?.text.trim()||Object.values(record?.drafts??{}).some(draft=>!!draft?.text.trim());
 }
 
+export function requiredUnitWritingId(unit: Pick<AcademyUnit, 'writing'>): string {
+ return unit.writing.id;
+}
+
 export function unitEvidence(unit:AcademyUnit,s:Snapshot){
  const practice=[...unit.readings.flatMap(r=>r.questions),...unit.exercises];
  const checkpoints=unit.checkpoint;
  const attempted=practice.filter(e=>s.attempts[e.id]?.length).length;
  const checkTried=checkpoints.filter(e=>s.attempts[e.id]?.length).length;
  const firstIndependent=checkpoints.filter(e=>{const a=s.attempts[e.id]?.[0];return a?.correct&&!a.assisted&&!a.spelling}).length;
- const writing=s.writing?.[unit.writing.id];
+ const writing=s.writing?.[requiredUnitWritingId(unit)];
  const written=hasWritingDraft(writing);
  const revised=(writing?.revisions.length??0)>1;
  const completed=attempted===practice.length&&checkTried===checkpoints.length&&written;
