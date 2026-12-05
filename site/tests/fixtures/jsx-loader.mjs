@@ -15,6 +15,7 @@ const jsx = new Set([
   'components/TheoryVisualFigure.tsx',
   'screens/PathPage.tsx',
   'screens/ProgressPage.tsx',
+  'screens/BackupPanel.tsx',
   'screens/path-level.tsx',
   'components/StudyDiagnostic.tsx',
 ].map(path => new URL(path, app).href));

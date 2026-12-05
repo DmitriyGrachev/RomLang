@@ -18,6 +18,7 @@
 | Dev-сервер (HMR) | `npm run dev` → вход: `/signin-with-chatgpt?return_to=/` |
 | Сборка | `npm run build` |
 | Локальный запуск собранного | `npm run local:start` (применяет миграции, порт 5173). Не одновременно с `dev` |
+| Копия прогресса | `local:start` сам копирует `.wrangler/state` в `backups/` (последние 10). Откат: `npm run local:restore -- state-ГГГГ-ММ-ДД_чч-мм-сс` при остановленном сервере. Подробнее: `site/docs/local-backup.md` |
 | Тесты | `npm test` (node:test, `tests/*.test.ts`) и `npm run test:local` |
 | Типы | `npx --no-install tsc --noEmit` |
 | Линт | `npm run lint` |

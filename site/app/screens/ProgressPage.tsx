@@ -7,6 +7,7 @@ import type { Navigate } from '../components/CourseApp';
 import type { Learning } from '../components/useLearning';
 import { Button } from '../ds/Button.tsx';
 import { Panel } from '../ds/Panel.tsx';
+import { BackupPanel } from './BackupPanel.tsx';
 import '../ds/tokens.css';
 import './progress.css';
 
@@ -87,7 +88,7 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
 
 export default function ProgressPage({ accountScope, learning, navigate }: {
   accountScope: string | null;
-  learning: Pick<Learning, 'snapshot' | 'hasSnapshot' | 'derived' | 'watermark' | 'status' | 'retry'>;
+  learning: Pick<Learning, 'snapshot' | 'hasSnapshot' | 'derived' | 'watermark' | 'status' | 'retry' | 'exportProgress' | 'restore'>;
   navigate: Navigate;
 }) {
   const [request, setRequest] = useState(0);
@@ -129,6 +130,7 @@ export default function ProgressPage({ accountScope, learning, navigate }: {
         <p role="alert">Не удалось загрузить прогресс.</p>
         <Button onClick={() => { setResult(undefined); setRequest(current => current + 1); }}>Повторить загрузку</Button>
       </Panel> : <p role="status">Загружаем прогресс…</p>}
+    <BackupPanel accountScope={accountScope} learning={learning} />
     <p className="rl-progress-note">Глава засчитывается после ответов без подсказки и проверки через сутки. Уровень CEFR курс не присваивает.</p>
     <a className="rl-progress-details" href="?page=legacy-progress" onClick={event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { copyFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createSnapshot } from './local-backup.mjs';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let host = '127.0.0.1';
@@ -23,6 +24,15 @@ if (!['127.0.0.1', 'localhost', '::1', '0.0.0.0'].includes(host)) {
 if (!existsSync(resolve(projectRoot, 'dist/server/index.js')) || !existsSync(resolve(projectRoot, 'dist/client'))) {
   console.error('Build missing. Run npm run build in the site folder, then start again.');
   process.exit(1);
+}
+
+// Copy the SQLite state before wrangler opens it. A failed copy must not block studying.
+try {
+  const snapshot = createSnapshot(resolve(projectRoot, '.wrangler/state'), resolve(projectRoot, 'backups'));
+  if (snapshot.skipped) console.log('Копия прогресса пропущена: папки .wrangler/state ещё нет.');
+  else console.log(`Копия прогресса: backups/${snapshot.name} (хранится последних 10).`);
+} catch (error) {
+  console.warn(`Внимание: не удалось сделать копию прогресса (${error.message}). Запускаю без неё.`);
 }
 
 // Keep Wrangler's module discovery inside the built output, away from source
