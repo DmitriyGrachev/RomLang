@@ -4,6 +4,7 @@ import {endingCheckpointPrefix} from './ending-round.ts';
 import type {LearningEnvelope, OrderKey} from './learning-state.ts';
 import type {LearningConflict} from './recovery.ts';
 import type {LearningEvent} from './types.ts';
+import {checkpointReceiptIds} from './round-checkpoint.ts';
 import {REPLAY_SEMANTICS_VERSION} from './version.ts';
 
 export type CachedBase = {envelope: LearningEnvelope; etag: string | null};
@@ -48,22 +49,12 @@ export function activeCheckpointReceiptIds(storage: Pick<Storage, 'length' | 'ke
   for (let index = 0; index < storage.length; index++) {
     const key = storage.key(index);
     if (!key) continue;
-    const isCards = key.startsWith(cards);
-    if (!isCards && !key.startsWith(endings)) continue;
-    const raw = storage.getItem(key);
-    if (!raw || raw.length > (isCards ? 60_000 : 12_000)) continue;
-    try {
-      const checkpoint = JSON.parse(raw);
-      const started = isCards ? checkpoint?.startedAt : checkpoint?.started;
-      if (!Number.isFinite(started) || started > now + 60_000 || now - started > 7 * 86_400_000) continue;
-      const ids = isCards ? checkpoint.eventIds : checkpoint.events;
-      if (Array.isArray(ids) && ids.length <= (isCards ? 24 : endingRoundSize * 2) &&
-          ids.every(id => typeof id === 'string')) {
-        for (const id of ids) wanted.add(id);
-      }
-    } catch {
-      // A malformed checkpoint must not prevent migrating the outbox.
-    }
+    const config = key.startsWith(cards) ? ['eventIds', 60_000, 24] as const
+      : key.startsWith(endings) ? ['events', 12_000, endingRoundSize * 2] as const
+      : null;
+    if (!config) continue;
+    const [field, maxBytes, maxIds] = config;
+    for (const id of checkpointReceiptIds(storage.getItem(key), field, maxBytes, maxIds, now)) wanted.add(id);
   }
   return wanted;
 }

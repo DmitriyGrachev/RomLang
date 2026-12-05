@@ -503,7 +503,7 @@ test('an offline partial export carries only the outbox, never unordered confirm
   assert.deepEqual(backup.events, []);
 });
 
-test('offline upgrade saves receipts for active legacy word and ending checkpoints', async () => {
+test('offline upgrade saves receipts for active word and ending checkpoints', async () => {
   const remote = await fixture();
   const {scope} = remote;
   const at = remote.now();

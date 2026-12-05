@@ -1,16 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {deepChapterMap} from '../lib/course/deep.ts';
+import type {ContentIndex, TodayProjection} from '../lib/course/content-client.ts';
 import {nextStudyReview, objectiveProgress} from '../lib/course/deep-engine.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
 import {practiceItems, readPracticeDraft, savePracticeDraft} from '../lib/course/practice-draft.ts';
 import {createAccumulator, emptySnapshot, reduceEvents, validateEvent, type Catalog} from '../lib/course/records.ts';
 import {
-  buildDailyQueue, endingSource, maintenanceSteps, objectiveSource, wordSource,
+  buildDailyQueue, endingSource, maintenanceSteps, objectiveQueueSchedules, objectiveSource, wordSource,
   type ReviewItem, type ReviewKind, type ReviewSource,
 } from '../lib/course/review-queue.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
+import {reviewCandidateChapterIds, reviewPortion, reviewQueueData} from '../lib/course/view-data/review.ts';
 
 const objectiveId = 'G.A1.01.o1';
 const exercises: DeepExercise[] = ['c1', 'c2', 'r1', 'r2', 'r3', 'r4', 'r5'].map(familyId => ({
@@ -493,4 +495,88 @@ test('objective review scans 20,000 study events without revisiting other chapte
   assert.equal(items.length, chapters.length);
   assert.ok(chapterReads <= 3 * snapshot.study.length, `${chapterReads} chapter reads`);
   assert.ok(elapsed < 750, `objective review took ${elapsed.toFixed(1)} ms`);
+});
+
+function project(chapter: DeepChapter) {
+  return {
+    id: chapter.id,
+    objectives: chapter.objectives.map(({id, label}) => ({id, label})),
+    exercises: chapter.exercises.map(({id, mode, objectiveId, familyId, practiceRevision}) =>
+      ({id, mode, objectiveId, familyId, practiceRevision})),
+  };
+}
+
+test('Review projection includes actual maintenance and retention-fallback chapters', t => {
+  const now = Date.parse(atDay(103));
+  t.mock.timers.enable({apis: ['Date'], now});
+  const maintenance = seed();
+  maintenance.completeShortCycle();
+  const fallback = seedA0();
+  fallback.attempt(fallback.controls[0], 102);
+  fallback.attempt(fallback.controls[1], 102, 'greșit');
+  const snapshot = {...emptySnapshot(), study: [...maintenance.snapshot.study, ...fallback.snapshot.study]};
+  const studyChapters = new Map([[chapter.id, chapter], [fallback.chapter.id, fallback.chapter]]);
+  const projections = [...studyChapters.values()].map(project);
+  const actual = objectiveSource.items(snapshot, now, {...catalog, studyChapters});
+  assert.deepEqual(actual.map(item => item.reason), ['maintenance', 'failed-recently']);
+  assert.equal(actual[1].route, `${fallback.chapter.id}~retention~${fallback.goal}`);
+  assert.deepEqual(objectiveQueueSchedules(studyChapters, snapshot.study, now)[1].goals[0].checks.map(check => check.mode),
+    ['retention', 'control']);
+  assert.deepEqual(new Set(reviewCandidateChapterIds(projections, snapshot.study, now)),
+    new Set(actual.map(item => item.route!.split('~')[0])));
+  assert.deepEqual(reviewCandidateChapterIds(projections, maintenance.snapshot.study, Date.parse(atDay(50))), []);
+});
+
+test('Review projection keeps an accepted future-dated failure and can include blocked chapters', t => {
+  const now = Date.parse(atDay(3));
+  t.mock.timers.enable({apis: ['Date'], now});
+  const {chapter, controls, delayed, recovery, snapshot, attempt, help, due} = seedA0();
+  controls.forEach(item => attempt(item, 0));
+  attempt(delayed, 3 + 30_000 / dayMs, 'greșit');
+  const candidates = () => reviewCandidateChapterIds([project(chapter)], snapshot.study, now);
+  assert.equal(due(3)[0].exerciseId, recovery.id);
+  assert.deepEqual(candidates(), [chapter.id]);
+  help(recovery, 3);
+  assert.deepEqual(due(3), []);
+  assert.deepEqual(candidates(), [chapter.id]);
+});
+
+test('Review breakdown includes all due kinds and preserves the legacy exercise count', () => {
+  const {snapshot, record, attempt} = seed();
+  attempt('c1', -3);
+  record('wordReview', atDay(-3), {wordId, mode: 'recognition', recalled: true});
+  record('wordReview', atDay(-3), {wordId, mode: 'recall', answer: 'carte'});
+  record('endingReview', atDay(-3), {cardId: ending.id, answer: ending.answers[0]});
+  for (const id of ['lesson', 'future', 'bank', 'unknown', 'official']) {
+    snapshot.reviews[id] = {due: atDay(id === 'future' ? 3 : -1), streak: 0};
+  }
+  const projection = {wordIds: [wordId], chapters: [project(chapter)]} as TodayProjection;
+  const index = {
+    lessonExercises: {lessonId: ['lesson', 'future']},
+    fragmentOwners: {exerciseBundles: {
+      lesson: ['lesson', 'lessonId'], future: ['lesson', 'lessonId'],
+      bank: ['lesson', 'checkpoint'], official: ['exam', 'official'],
+    }},
+  } as unknown as ContentIndex;
+  const data = reviewQueueData({projection, index, chapters: catalog.studyChapters, snapshot, now: anchor});
+  assert.deepEqual(data.breakdown, {word: 2, ending: 1, objective: 1});
+  assert.equal(data.totalDue, 4);
+  assert.equal(data.legacyCount, 1);
+  assert.equal(data.nextDue, Date.parse(atDay(3)));
+});
+
+test('Review portions keep the 15 minute budget and leave only unseen cards for Ещё N', () => {
+  const items = Array.from({length: 12}, (_, id) => [
+    item('objective', `rule-${id}`, 60, 1), item('ending', `ending-${id}`, 20), item('word', `word-${id}`, 20),
+  ]).flat();
+  const first = reviewPortion(items, anchor);
+  const second = reviewPortion(items, anchor, first.items.map(item => item.key));
+  assert.equal(first.minutes, 15);
+  assert.equal(first.totalDue, items.length);
+  assert.equal(first.remaining, second.totalDue);
+  assert.equal(second.remaining, 0);
+  assert.equal(new Set([...first.items, ...second.items].map(item => item.key)).size, items.length);
+  const words = items.filter(item => item.kind === 'word');
+  assert.equal(reviewPortion(words, anchor).remaining, 7);
+  assert.equal(reviewPortion(words, anchor, words.slice(0, 5).map(item => item.key)).remaining, 2);
 });
