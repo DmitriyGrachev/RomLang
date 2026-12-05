@@ -79,6 +79,12 @@ type PathProjection = {
     situationIds: string[];
   }[];
 };
+/** What the path needs to describe a chapter's listening, speaking and writing tasks without loading the chapter. */
+export type ChapterSkills = {
+  listening?: { questions: number; transferQuestions: number };
+  speaking?: { followUps: number };
+  writing?: { targetWords: [number, number] };
+};
 export type TodayProjection = Omit<PathProjection, 'chapters'> & {
   chapterVersion: string;
   chapters: (PathChapterProjection & Pick<DeepChapter, 'summary'> & {
@@ -101,7 +107,7 @@ export type ContentIndex = {
   bundlePaths: IdMap<string>;
   courseVersion: string;
   studyLevels: StudyLevel[];
-  deep: (DeepSummary & { order: number; prerequisites: string[]; objectiveIds: string[] })[];
+  deep: (DeepSummary & { order: number; prerequisites: string[]; objectiveIds: string[]; skills?: ChapterSkills })[];
   modules: (Summary<Module['level']> & Pick<Module, 'lexical_coverage'> & { goal: string; order: number })[];
   lessons: (Summary<Module['level']> & {
     goal: string; moduleId: string; order: number; prerequisites?: string[]; moduleOrder: number;

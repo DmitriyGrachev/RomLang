@@ -35,7 +35,7 @@ import {wordMap} from '../../lib/course/data';
 import {countSavedDictionaryWords} from '../../lib/course/cards';
 import {chatGPTSignInPath} from '../../lib/auth-paths';
 import {AppShell} from '../shell/AppShell';
-import {pageHref,readLocation,writeLocation,lessonChapterId,lessonReturnLabel} from '../shell/routing';
+import {pageHref,readLocation,writeLocation,lessonChapterId,lessonReturnLabel,showPathBack} from '../shell/routing';
 const EndingTrainer=lazy(()=>import('./EndingTrainer'));
 const ReviewView=lazy(()=>import('./ReviewView'));
 const ReviewPage=lazy(()=>import('../screens/ReviewPage'));
@@ -108,6 +108,12 @@ export function CourseWorkspace({learning}:{learning:Learning}){
     returnLabel={returnLabel} account={account}/>;
   }
   if(learning.status==='loading')return <div className="loading-state">Загружаем твой курс…</div>;
+  if(showPathBack(loc.page,typeof window==='undefined'?undefined:history.state?.from?.page)){
+   const screen=loc.page==='listening'?<ListeningStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>
+    :loc.page==='speaking'?<SpeakingStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>
+    :<WritingPortfolio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   return <><button className="text-button" onClick={()=>history.back()}>← К пути</button>{screen}</>;
+  }
   switch(loc.page){
    case 'today':return <TodayPage learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
    case 'session':return <LearningSession sessionMemory={sessionMemory} key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
