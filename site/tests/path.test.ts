@@ -18,8 +18,8 @@ import type { DeepExercise, StudyEvidence, StudyLevel } from '../lib/course/deep
 import { emptySnapshot } from '../lib/course/record-engine.ts';
 import { chapterLearningState } from '../lib/course/study-navigation.ts';
 import {
-  levelRows, loadPath, pathDestination, pathProgress, pathReturnTargets, pathScrollDelta, pathSections,
-  pathTargetId, resolvePathTarget, resolvePathVisit, searchPath, validatePathPosition, withPathReturn, type PathReturn,
+  chapterRows, levelRows, loadPath, pathDestination, pathProgress, pathReturnTargets, pathScrollDelta, pathSections,
+  pathTargetId, resolvePathTarget, resolvePathVisit, searchPath, validatePathPosition, withPathReturn, type PathChapter, type PathReturn,
 } from '../lib/course/view-data/path.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
 import { todayRoot } from './fixtures/today-dom.ts';
@@ -558,4 +558,55 @@ test('Path return clamps a row above the bottom bar and falls back to the expand
   ]);
   assert.equal(pathScrollDelta({ top: 1000, height: 50 }, 780, 760), 270);
   assert.equal(pathScrollDelta({ top: 1000, height: 50 }, 780, -15), 1000);
+});
+
+function pathChapter(id: string, history: StudyEvidence[] = []) {
+  const path = pathProgress(index, route, today, history);
+  return path.levels.flatMap(level => level.chapters).find(chapter => chapter.id === id)!;
+}
+
+function studyEvent(chapterId: string, action: StudyEvidence['action'], skill: StudyEvidence['skill']): StudyEvidence {
+  return { id: action + '-' + chapterId, at: new Date(now).toISOString(), chapterId, chapterVersion: DEEP_VERSION, action, assisted: false, skill };
+}
+
+test('every chapter lists listening, speaking and writing after the chapter check, with the legacy page and chapter id', () => {
+  for (const chapter of deepChapters) {
+    const rows = chapterRows(pathChapter(chapter.id), index);
+    const keys = rows.map(row => row.key);
+    assert.deepEqual(keys.slice(0, 5), ['lesson', 'check', 'listening', 'speaking', 'writing'], chapter.id);
+    const byKey = new Map(rows.map(row => [row.key, row]));
+    assert.deepEqual(byKey.get('listening')!.actions.map(({ page, id }) => ({ page, id })), [{ page: 'listening', id: chapter.id }]);
+    assert.deepEqual(byKey.get('speaking')!.actions.map(({ page, id }) => ({ page, id })), [{ page: 'speaking', id: chapter.id }]);
+    assert.deepEqual(byKey.get('writing')!.actions.map(({ page, id }) => ({ page, id })), [{ page: 'portfolio', id: chapter.id }]);
+    assert.equal(byKey.get('listening')!.title, 'Аудирование');
+    assert.equal(byKey.get('speaking')!.detail, 'Самопроверка');
+    assert.equal(byKey.get('writing')!.detail, 'Самопроверка · ' + chapter.writing.targetWords.join('–') + ' слов');
+    assert.match(byKey.get('listening')!.detail!, new RegExp('^' + chapter.listening.questions.length + ' вопрос'));
+  }
+});
+
+test('skill rows show done only for saved results of the same chapter', () => {
+  const id = first.id;
+  const pending = new Map(chapterRows(pathChapter(id), index).map(row => [row.key, row]));
+  assert(['listening', 'speaking', 'writing'].every(key => pending.get(key)!.done === false));
+
+  const drafting = chapterRows(pathChapter(id, [studyEvent(id, 'draft', 'writing'), studyEvent(id, 'help', 'listening')]), index);
+  assert(drafting.filter(row => row.done !== undefined).every(row => row.done === false), 'drafts and help are not completion');
+
+  const done = chapterRows(pathChapter(id, [studyEvent(id, 'listening', 'listening'), studyEvent(id, 'writing', 'writing'),
+    studyEvent('other-chapter', 'speaking', 'speaking')]), index);
+  const state = Object.fromEntries(done.filter(row => row.done !== undefined).map(row => [row.key, row.done]));
+  assert.deepEqual(state, { listening: true, speaking: false, writing: true });
+  assert.equal(done.find(row => row.key === 'listening')!.label, 'выполнено');
+  assert.equal(done.find(row => row.key === 'speaking')!.label, 'по желанию');
+});
+
+test('a skill without chapter data gets no row', () => {
+  const chapter = pathChapter(first.id);
+  const keysFor = (skills: PathChapter['skills']) => chapterRows({ ...chapter, skills }, index).map(row => row.key);
+  assert.deepEqual(keysFor(undefined).slice(0, 2), ['lesson', 'check']);
+  assert(!keysFor(undefined).some(key => ['listening', 'speaking', 'writing'].includes(key)));
+  const keys = keysFor({ speaking: { followUps: 2 } });
+  assert(keys.includes('speaking') && !keys.includes('listening') && !keys.includes('writing'));
+  assert(!keysFor({ listening: { questions: 0, transferQuestions: 0 }, writing: chapter.skills!.writing }).includes('listening'));
 });

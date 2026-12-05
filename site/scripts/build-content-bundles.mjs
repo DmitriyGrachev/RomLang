@@ -298,6 +298,11 @@ export function buildContentBundles(out) {
     deep: deepChapters.map((chapter, i) => ({
       ...identify(chapter), order: i + 1, prerequisites: chapter.prerequisites,
       objectiveIds: chapter.objectives.map(({id}) => id),
+      skills: {
+        listening: {questions: chapter.listening.questions.length, transferQuestions: chapter.listening.transferQuestions.length},
+        speaking: {followUps: chapter.speaking.followUps.length},
+        writing: {targetWords: chapter.writing.targetWords},
+      },
     })),
     modules: modules.map((module, i) => ({
       ...identify(module), goal: module.outcome, order: i + 1, lexical_coverage: module.lexical_coverage,

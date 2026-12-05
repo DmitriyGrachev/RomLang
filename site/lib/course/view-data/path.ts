@@ -14,6 +14,8 @@ export type PathChapter = ChapterSummary & ChapterProjection & {
   credited: boolean;
   position: number;
   missing: ChapterSummary[];
+  /** Skills practised at least once, from existing study events (self-report, not mastery). */
+  skillsDone: Record<'listening' | 'speaking' | 'writing', boolean>;
 };
 
 export const pathStatusLabels: Record<ChapterDisplayStatus, string> = {
@@ -58,6 +60,7 @@ export function pathProgress(
       return {
         ...chapter, position: i + 1, missing,
         status: chapterDisplayStatus(chapter, history), credited: confirmed.has(chapter.id),
+        skillsDone: skillsDone(chapter.id, history),
       };
     });
     // Same rule as Today's «Закреплено»: every objective passed its delayed check.
@@ -66,12 +69,26 @@ export function pathProgress(
   return { levels, next: courseContinuation({ study: history }, { chapters: ordered })?.chapter };
 }
 
+/** A saved listening check, writing version or speaking report for the chapter. Drafts and help requests do not count. */
+function skillsDone(chapterId: string, history: readonly StudyEvidence[]): PathChapter['skillsDone'] {
+  const done = { listening: false, speaking: false, writing: false };
+  for (const entry of history) {
+    if (entry.chapterId !== chapterId) continue;
+    if (entry.action === 'listening') done.listening = true;
+    else if (entry.action === 'speaking') done.speaking = true;
+    else if (entry.action === 'writing') done.writing = true;
+  }
+  return done;
+}
+
 export type PathAction = { title: string; page: string; id?: string; replay?: 'lesson' | 'checkpoint'; check?: ChapterProjection };
 export type PathRow = {
   key: string;
   title: string;
   label?: string;
   detail?: string;
+  /** Set for skill rows: the task has been done at least once. */
+  done?: boolean;
   actions: PathAction[];
 };
 
@@ -91,6 +108,27 @@ export function pathDestination(
   return { page: action.page, id: action.id };
 }
 
+const questionsLabel = (n: number) =>
+  n + (n % 10 === 1 && n % 100 !== 11 ? ' вопрос' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? ' вопроса' : ' вопросов');
+
+/** Rows for the three skills the chapter data actually has; a skill without data gets no row. */
+export function skillRows(chapter: Pick<PathChapter, 'id' | 'skills'> & Partial<Pick<PathChapter, 'skillsDone'>>): PathRow[] {
+  const skills = chapter.skills;
+  if (!skills) return [];
+  const rows: PathRow[] = [];
+  const add = (key: 'listening' | 'speaking' | 'writing', title: string, page: string, detail: string) => {
+    const done = chapter.skillsDone?.[key] ?? false;
+    rows.push({ ...actionRow(key, title, page, chapter.id, done ? 'выполнено' : 'по желанию', detail), done });
+  };
+  if (skills.listening?.questions) add('listening', 'Аудирование', 'listening', questionsLabel(skills.listening.questions));
+  if (skills.speaking) add('speaking', 'Говорение', 'speaking', 'Самопроверка');
+  if (skills.writing) {
+    const [min, max] = skills.writing.targetWords;
+    add('writing', 'Письмо', 'portfolio', 'Самопроверка · ' + min + '–' + max + ' слов');
+  }
+  return rows;
+}
+
 export function chapterRows(
   chapter: PathChapter,
   index: Pick<ContentIndex, 'lessons' | 'academy'>,
@@ -102,6 +140,7 @@ export function chapterRows(
       actions: [{ title: 'Проверка главы', page: 'deep-practice', id: chapter.id, check: chapter }],
     },
   ];
+  rows.push(...skillRows(chapter));
   const practice = chapter.legacyLessonIds.flatMap(id => index.lessons.filter(lesson => lesson.id === id));
   if (practice.length) {
     rows.push({

@@ -65,6 +65,11 @@ export function lessonChapterId(id: string | undefined): string | undefined {
   return chapterId && rest.length === 0 && (anchor === undefined || anchor === 'study') ? chapterId : undefined;
 }
 
+/** Skill screens opened from a path row get a way back to the path (browser history restores its position). */
+export function showPathBack(page: string, fromPage?: string): boolean {
+  return (page === 'listening' || page === 'speaking' || page === 'portfolio') && fromPage === 'course';
+}
+
 export function lessonReturnLabel(fromPage?: string): string {
   if (fromPage === 'course') return 'Вернуться к пути';
   if (fromPage === 'today') return 'Вернуться к Сегодня';

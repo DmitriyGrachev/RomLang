@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { lessonReturnLabel, navPage, pageHref, readLocation, writeLocation } from '../app/shell/routing.ts';
+import { lessonReturnLabel, navPage, pageHref, readLocation, showPathBack, writeLocation } from '../app/shell/routing.ts';
 
 test('shell links retain existing page values and the v1 sync opt-in', () => {
   assert.equal(readLocation('').page, 'today');
@@ -24,6 +24,16 @@ test('the legacy review address stays distinct and highlights Review', () => {
   assert.equal(navPage('legacy-review'), 'review');
   const route = 'G.A0.01~retention~OBJ.1';
   assert.deepEqual(readLocation(pageHref('deep-practice', route)), { page: 'deep-practice', id: route });
+});
+
+test('listening, speaking and writing screens highlight the path and offer a way back only when opened from it', () => {
+  for (const page of ['listening', 'speaking', 'portfolio']) {
+    assert.equal(navPage(page), 'course');
+    assert.equal(showPathBack(page, 'course'), true);
+    assert.equal(showPathBack(page, 'today'), false);
+    assert.equal(showPathBack(page, undefined), false);
+  }
+  assert.equal(showPathBack('learn', 'course'), false);
 });
 
 test('legacy screens and the lesson route retain their parameters', () => {
