@@ -473,6 +473,22 @@ test('Review shows recovered due words and preserves a started portion across sn
   review.close();
 });
 
+test('an open Review reloads its queue when the next item falls due', async t => {
+  const {learning, navigate, record} = driver(t, true);
+  record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'});
+  const {data} = await loadReviewQueueData(learning.snapshot, Date.now(), learning.accountScope);
+  assert.equal(data.dueItems.length, 0);
+  assert.ok(Number.isFinite(data.nextDue));
+  const review = await openReview({learning, navigate});
+  const prompt = (tree: ReactNode) => nodes(tree).some(node => node.props.children === 'вокзал');
+  assert.equal(prompt(review.render()), false);
+
+  t.mock.timers.tick(data.nextDue - Date.now());
+  await review.settle();
+  assert.equal(prompt(review.render()), true);
+  review.close();
+});
+
 test('Review unmounts previous-account feedback on signin and scopes the checkpoint', async t => {
   const {learning, navigate, record, storage, check} = driver(t);
   record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]}, -7);

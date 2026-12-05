@@ -79,6 +79,15 @@ function ReviewScreen({learning, navigate}: Props) {
     return () => { active = false; };
   }, [accountScope, snapshot, loadAttempt]);
 
+  // Reload the queue when the next item falls due, as the menu counter does.
+  const nextDue = loaded && !(loaded instanceof Error) ? loaded.data.nextDue : Infinity;
+  useEffect(() => {
+    if (!Number.isFinite(nextDue)) return;
+    const delay = Math.min(2_147_483_647, Math.max(1_000, nextDue - Date.now()));
+    const timer = setTimeout(() => setLoadAttempt(value => value + 1), delay);
+    return () => clearTimeout(timer);
+  }, [nextDue]);
+
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.key !== 'Escape' || !isLessonShortcut(event)
