@@ -66,7 +66,7 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
             </tr>)}</tbody>
           </table>
         </div>
-        <p>{form.note}</p>
+        {form.note && <p>{form.note}</p>}
       </section>)}
       <section>
         <h4>Примеры с объяснением</h4>
