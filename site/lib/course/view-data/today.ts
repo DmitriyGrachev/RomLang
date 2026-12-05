@@ -9,6 +9,7 @@ import { chapterLearningState } from '../study-navigation.ts';
 import type { Snapshot } from '../types.ts';
 import { hasWritingDraft } from '../writing.ts';
 import { reviewPortion } from './review.ts';
+import { chapterProgressShare, greetingFor } from './today-visuals.ts';
 import type { TodayContent } from './today-content.ts';
 
 type Destination = { page: 'learn' | 'session' | 'deep-practice' | 'review' | 'lesson' | 'life' | 'academy'; id?: string };
@@ -188,6 +189,7 @@ export function todayViewData({
     next = {
       context: `${chapter.level} · ${sectionLabel} · глава ${chapterIds.indexOf(chapter.id) + 1} из ${chapterIds.length}`,
       steps, title, goal: chapter.objectives[0]?.label ?? chapter.summary, example, action, destination,
+      progress: chapterProgressShare(progress),
     };
     firstLesson = !checking && !resume && history.size === 0 && today.total === 0 && reviewDone;
   }
@@ -196,7 +198,7 @@ export function todayViewData({
   const minutesDone = Math.ceil(((today.deep + today.legacy) * 30 + today.words * 15 + today.endings * 20) / 60);
   const minutesRemaining = plan.reduce((sum, item) => sum + (item.done ? 0 : item.minutes), 0);
   return {
-    date: today.date, dateLabel: dateFormat.format(now), weekdays, streak,
+    date: today.date, dateLabel: dateFormat.format(now), greeting: greetingFor(now), weekdays, streak,
     completed: retained.size, chapterTotal: projection.chapters.length,
     next, plan, firstLesson, done: allRetained && !savedSession && reviewDone,
     minutes: minutesDone + minutesRemaining,

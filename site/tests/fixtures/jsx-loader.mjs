@@ -7,6 +7,8 @@ const app = new URL('../../app/', import.meta.url);
 const site = new URL('../../', import.meta.url);
 const jsx = new Set([
   'screens/TodayPage.tsx',
+  'screens/today/Constellation.tsx',
+  'screens/today/WordChips.tsx',
   'screens/ReviewPage.tsx',
   'screens/LessonFlow.tsx',
   'screens/lesson-route.tsx',

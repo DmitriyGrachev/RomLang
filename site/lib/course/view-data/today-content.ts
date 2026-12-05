@@ -110,7 +110,31 @@ export async function loadTodayContent(
 }
 
 export type TodayContent = NonNullable<Awaited<ReturnType<typeof loadTodayContent>>>;
-export type TodayLoadResult = { content: TodayContent; retryReview?: () => void } | { error: unknown };
+/** The current chapter first, then the one before it in course order. */
+export function vocabularySourceIds(projection: Pick<TodayContent['projection'], 'chapters'>, chapterId: string) {
+  const chapters = projection.chapters.toSorted((a, b) => a.order - b.order);
+  const position = chapters.findIndex(chapter => chapter.id === chapterId);
+  if (position < 0) return [];
+  return [chapterId, ...(position > 0 ? [chapters[position - 1].id] : [])];
+}
+
+/**
+ * Vocabulary for the "words of the day" chips: the first chapter in `ids` that has any.
+ * Reading it creates no journal event. Failures yield an empty list, never an error.
+ */
+export async function loadVocabulary(ids: readonly string[], client: Pick<Client, 'loadChapter'> = contentClient) {
+  for (const id of ids) {
+    try {
+      const { chapter } = await client.loadChapter(id);
+      if (chapter.vocabulary?.length) return chapter.vocabulary;
+    } catch {
+      // The chips are decoration; Today works without them.
+    }
+  }
+  return [];
+}
+
+export type TodayLoadResult ={ content: TodayContent; retryReview?: () => void } | { error: unknown };
 
 export function subscribeTodayContent(
   request: Request,

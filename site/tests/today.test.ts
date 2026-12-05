@@ -28,7 +28,7 @@ import {
   startStudySession, studySessionStep, studySessionStorageKey,
 } from '../lib/course/study-session.ts';
 import type { Snapshot } from '../lib/course/types.ts';
-import { loadTodayContent, subscribeTodayContent, type TodayLoadResult } from '../lib/course/view-data/today-content.ts';
+import { loadTodayContent, loadVocabulary, subscribeTodayContent, vocabularySourceIds, type TodayLoadResult } from '../lib/course/view-data/today-content.ts';
 import { reviewQueueData, todayReviewSummary } from '../lib/course/view-data/review.ts';
 import { todayViewData } from '../lib/course/view-data/today.ts';
 import { unitEvidence } from '../lib/course/writing.ts';
@@ -245,8 +245,8 @@ test('completed practice opens control', () => {
   assert.deepEqual(control.next?.destination, { page: 'deep-practice', id: first.id + '~control' });
   assert.equal(control.plan[1].destination, control.next?.destination);
   assert.equal(control.done, false);
-  assert.equal((render(control).match(/data-variant="primary"/g) ?? []).length, 1);
-  assert.match(render(control), /aria-keyshortcuts="Enter"[^>]*>Проверить себя/);
+  assert.equal((render(control).match(/data-variant="go"/g) ?? []).length, 1);
+  assert.match(render(control), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Проверить себя/);
 });
 
 test('an already-chosen retention target is preserved before the scheduler would select it', () => {
@@ -256,7 +256,7 @@ test('an already-chosen retention target is preserved before the scheduler would
   assert.equal(continuation?.id, first.id + '~retention');
   const delayed = view(snapshot, now, continuation);
   assert.deepEqual(delayed.next?.destination, { page: 'deep-practice', id: first.id + '~retention' });
-  assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>Повторить тему/);
+  assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Повторить тему/);
 });
 
 test('exhausted control selects a due retention task using projected exercise metadata', () => {
@@ -271,7 +271,7 @@ test('exhausted control selects a due retention task using projected exercise me
   assert.equal(courseContinuation({ study }, projection)?.id, first.id + '~control');
   const delayed = view(snapshot);
   assert.deepEqual(delayed.next?.destination, { page: 'deep-practice', id: first.id + '~retention' });
-  assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>Повторить тему/);
+  assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Повторить тему/);
 });
 
 test('due chapter checks follow scheduler order and remove their rules from the Today review row', () => {
@@ -848,4 +848,54 @@ test('a stored round rejected by current content is removed, so session entry ca
   const replaced = { ...storage, getItem: (name: string) => name === key && ++reads > 1 ? JSON.stringify({ ...round, draft: 'nou' }) : rows.get(name) ?? null };
   await loadTodayContent({ ...request(), accountScope, sessionMemory: new ActiveStudySession(), storage: replaced }, client);
   assert.equal(rows.has(key), true);
+});
+
+test('the Air layout: greeting, hero ring, plan strip, constellation, altitude', () => {
+  const data = view({ ...emptySnapshot(), study: [visit(studyChapter)] });
+  const html = render(data);
+  assert.match(html, /<h1[^>]*rl-ds-visually-hidden[^>]*>Сегодня<\/h1>/);
+  assert.match(html, /class="rl-today-greeting"><span lang="ro" class="rl-ds-ro">Bună (dimineața|ziua|seara)<\/span><span>[^<]+<\/span>/);
+  assert.doesNotMatch(html, /<time dateTime=[^>]*>[^<]*(понедельник|вторник|среда|четверг|пятница|суббота|воскресенье)/i, 'the date lives in the top bar');
+  assert.match(html, /data-variant="go"/);
+  assert.match(html, /rl-ds-go-value/);
+  assert.equal((html.match(/<span data-state="(done|current|pending)" style="flex-grow:/g) ?? []).length, data.plan.length);
+  assert.match(html, /aria-label="Дни с практикой на этой неделе"/);
+  assert.equal((html.match(/class="rl-today-star"/g) ?? []).length, 7);
+  assert.match(html.replaceAll('<!-- -->', ''), /Закреплено: <strong[^>]*>\d+ из \d+<\/strong> глав/);
+  assert.match(html, /class="rl-today-meter" aria-hidden="true"/);
+  assert.doesNotMatch(html, /Слова дня/, 'without vocabulary no chips are drawn');
+});
+
+test('the hero ring shows the progress of the current chapter', () => {
+  const none = view({ ...emptySnapshot(), study: [visit(studyChapter)] });
+  assert.equal(none.next?.progress, 0);
+  const answered = view({ ...emptySnapshot(), study: [studyAttempt(studyChapter, studyChapter.exercises.find(item => item.mode === 'practice')!)] });
+  assert.ok(answered.next!.progress > 0 && answered.next!.progress < 1);
+});
+
+test('words of the day render with listening buttons and without side effects', () => {
+  const data = view({ ...emptySnapshot(), study: [visit(studyChapter)] });
+  const html = renderToString(createElement(TodayPageContent, {
+    data, navigate() {}, vocabulary: [{ ro: 'apă', ru: 'вода' }, { ro: 'pâine', ru: 'хлеб' }, { ro: 'casă', ru: 'дом' }],
+  }));
+  assert.match(html, /Слова дня/);
+  assert.equal((html.match(/aria-label="Послушать «/g) ?? []).length, 2);
+  assert.match(html, /lang="ro" class="rl-ds-ro">(apă|pâine|casă)</);
+});
+
+test('vocabulary comes from the current chapter, else the previous one, and failures are silent', async () => {
+  const ordered = projection.chapters.toSorted((a, b) => a.order - b.order);
+  assert.deepEqual(vocabularySourceIds(projection, ordered[0].id), [ordered[0].id]);
+  assert.deepEqual(vocabularySourceIds(projection, ordered[1].id), [ordered[1].id, ordered[0].id]);
+  assert.deepEqual(vocabularySourceIds(projection, 'missing'), []);
+  const words = [{ ro: 'apă', ru: 'вода' }];
+  const chapters: Record<string, unknown> = { a: { vocabulary: [] }, b: { vocabulary: words }, c: {} };
+  const client = { loadChapter: async (id: string) => {
+    if (id === 'x') throw new Error('offline');
+    return { chapter: chapters[id] } as never;
+  } };
+  assert.deepEqual(await loadVocabulary(['a', 'b'], client), words);
+  assert.deepEqual(await loadVocabulary(['x', 'b'], client), words);
+  assert.deepEqual(await loadVocabulary(['a', 'c', 'x'], client), []);
+  assert.deepEqual(await loadVocabulary([], client), []);
 });
