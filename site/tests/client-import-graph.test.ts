@@ -108,3 +108,7 @@ test('Today imports no course JSON, data.ts or server catalog at runtime', () =>
 test('import.meta.glob in a guarded module is rejected', () => {
   assert.throws(() => assertCatalogFree(['tests/fixtures/glob-import-probe.ts']), /import\.meta\.glob/);
 });
+
+test('Review imports no course JSON, data.ts or server catalog at runtime', () => {
+  assertCatalogFree(['app/screens/ReviewPage.tsx', 'lib/course/view-data/review.ts']);
+});
