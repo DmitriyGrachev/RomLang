@@ -102,7 +102,8 @@ export function createLearningSyncV2(
       projection = project();
     }
     state = {
-      ...projection, hasSnapshot: base !== null, status, error, hasPending: pending.length > 0, pendingEventIds, recoveryWarning: warning, conflicts,
+      ...projection, hasSnapshot: base !== null && !locked,
+      status, error, hasPending: pending.length > 0, pendingEventIds, recoveryWarning: warning, conflicts,
     };
     listeners.forEach(listener => listener());
   }
