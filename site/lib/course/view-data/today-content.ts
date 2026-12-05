@@ -134,7 +134,7 @@ export async function loadVocabulary(ids: readonly string[], client: Pick<Client
   return [];
 }
 
-export type TodayLoadResult ={ content: TodayContent; retryReview?: () => void } | { error: unknown };
+export type TodayLoadResult = { content: TodayContent; retryReview?: () => void } | { error: unknown };
 
 export function subscribeTodayContent(
   request: Request,

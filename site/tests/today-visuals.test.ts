@@ -88,3 +88,18 @@ test('words of the day cope with short, empty and missing vocabulary', () => {
   assert.deepEqual(wordsOfDay([], '2026-12-06'), []);
   assert.deepEqual(wordsOfDay([{ ro: 'apă', ru: 'вода' }], '2026-12-06'), [{ ro: 'apă', ru: 'вода' }]);
 });
+
+test('words of the day prefer short entries over whole sentences', () => {
+  const vocabulary = [
+    { ro: 'Când am ajuns, trenul plecase.', ru: 'Когда мы приехали, поезд ушёл.' },
+    { ro: 'apă', ru: 'вода' },
+    { ro: 'Apă', ru: 'вода' },
+    { ro: 'pâine', ru: 'хлеб' },
+  ];
+  for (const date of ['2026-12-01', '2026-12-02', '2026-12-03']) {
+    const words = wordsOfDay(vocabulary, date);
+    assert.equal(words.length, 2);
+    assert.ok(words.every(word => !word.ro.includes(',')));
+  }
+  assert.equal(wordsOfDay([{ ro: 'Nu terminasem raportul când ai sunat.', ru: 'x' }], '2026-12-01').length, 1);
+});

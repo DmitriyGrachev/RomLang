@@ -76,17 +76,27 @@ function hashText(text: string) {
   return hash >>> 0;
 }
 
+/** A word or a short phrase, not a sentence. */
+function isShortEntry(text: string) {
+  const trimmed = text.trim();
+  return trimmed.length <= 28 && trimmed.split(/\s+/).length <= 3 && !/[.!?,;:]/.test(trimmed);
+}
+
 /**
  * Words of the day: a deterministic pick by Bucharest date, so a reload shows the same words.
  * Entries without both a Romanian word and a Russian meaning are skipped.
  */
 export function wordsOfDay(vocabulary: readonly VocabularyWord[] | undefined, dateKey: string, count = 2): VocabularyWord[] {
   const seen = new Set<string>();
-  const unique = (vocabulary ?? []).filter(word => {
-    if (!word?.ro?.trim() || !word.ru?.trim() || seen.has(word.ro)) return false;
-    seen.add(word.ro);
+  const valid = (vocabulary ?? []).filter(word => {
+    const key = word?.ro?.trim().toLowerCase();
+    if (!key || !word.ru?.trim() || seen.has(key)) return false;
+    seen.add(key);
     return true;
   });
+  // Some chapters (B2) list whole example sentences as vocabulary; words and short phrases come first.
+  const short = valid.filter(word => isShortEntry(word.ro));
+  const unique = short.length ? short : valid;
   if (!unique.length) return [];
   const start = hashText(dateKey) % unique.length;
   return Array.from({ length: Math.min(count, unique.length) }, (_, offset) => unique[(start + offset) % unique.length]);
