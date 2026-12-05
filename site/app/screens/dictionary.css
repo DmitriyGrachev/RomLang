@@ -1,0 +1,134 @@
+.rl-dictionary {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  justify-items: start;
+}
+
+.rl-dictionary-header,
+.rl-dictionary-options,
+.rl-dictionary-word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rl-dictionary-header {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.rl-dictionary-header h1 {
+  margin: 0;
+}
+
+.rl-dictionary-controls {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.rl-dictionary-controls input {
+  width: min(100%, 36rem);
+}
+
+.rl-dictionary-options [aria-pressed="true"] {
+  color: var(--rl-ds-blue);
+  border-color: var(--rl-ds-blue);
+  background: var(--rl-ds-blue-soft);
+}
+
+.rl-dictionary .rl-dictionary-table {
+  width: 100%;
+  padding: 0;
+}
+
+.rl-dictionary-table table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.rl-dictionary-table th,
+.rl-dictionary-table td {
+  padding: 10px 14px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.rl-dictionary-table th {
+  color: var(--rl-ds-ink-2);
+}
+
+.rl-dictionary-table th:last-child {
+  width: 26%;
+}
+
+.rl-dictionary-table tbody tr {
+  border-top: 1px solid var(--rl-ds-line);
+  cursor: pointer;
+}
+
+.rl-dictionary-table tbody tr:hover,
+.rl-dictionary-table tbody tr:focus-within {
+  background: var(--rl-ds-sunken);
+}
+
+.rl-dictionary-word > span {
+  min-width: 0;
+}
+
+.rl-dictionary .rl-dictionary-open {
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--rl-ds-blue);
+  text-align: left;
+  white-space: normal;
+}
+
+.rl-dictionary-detail {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  overflow-wrap: anywhere;
+}
+
+.rl-dictionary-detail :is(h3, p, dl, ol) {
+  margin: 0;
+}
+
+.rl-dictionary-detail section {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.rl-dictionary-detail dd {
+  margin: 0 0 6px;
+  color: var(--rl-ds-ink-2);
+}
+
+.rl-dictionary-detail li {
+  margin-block: 4px;
+}
+
+.rl-dictionary-note {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+
+@media (max-width: 520px) {
+  .rl-dictionary-table :is(th, td) {
+    padding: 8px 6px;
+  }
+
+  .rl-dictionary-table .rl-dictionary-word {
+    gap: 4px;
+  }
+}
