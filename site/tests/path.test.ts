@@ -606,7 +606,7 @@ test('a skill without chapter data gets no row', () => {
   const keysFor = (skills: PathChapter['skills']) => chapterRows({ ...chapter, skills }, index).map(row => row.key);
   assert.deepEqual(keysFor(undefined).slice(0, 2), ['lesson', 'check']);
   assert(!keysFor(undefined).some(key => ['listening', 'speaking', 'writing'].includes(key)));
-  const keys = keysFor({ speaking: { followUps: 2 } });
+  const keys = keysFor({ speaking: true });
   assert(keys.includes('speaking') && !keys.includes('listening') && !keys.includes('writing'));
-  assert(!keysFor({ listening: { questions: 0, transferQuestions: 0 }, writing: chapter.skills!.writing }).includes('listening'));
+  assert(!keysFor({ listening: { questions: 0 }, writing: chapter.skills!.writing }).includes('listening'));
 });

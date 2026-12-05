@@ -81,8 +81,8 @@ type PathProjection = {
 };
 /** What the path needs to describe a chapter's listening, speaking and writing tasks without loading the chapter. */
 export type ChapterSkills = {
-  listening?: { questions: number; transferQuestions: number };
-  speaking?: { followUps: number };
+  listening?: { questions: number };
+  speaking?: true;
   writing?: { targetWords: [number, number] };
 };
 export type TodayProjection = Omit<PathProjection, 'chapters'> & {
