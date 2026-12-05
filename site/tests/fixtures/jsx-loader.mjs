@@ -13,11 +13,13 @@ const jsx = new Set([
   'screens/lesson-help.tsx',
   'components/TheoryVisualFigure.tsx',
   'screens/PathPage.tsx',
+  'screens/ProgressPage.tsx',
   'screens/path-level.tsx',
   'components/StudyDiagnostic.tsx',
 ].map(path => new URL(path, app).href));
 const css = new Set([
   'ds/tokens.css', 'screens/today.css', 'screens/lesson.css', 'screens/path.css',
+  'screens/progress.css',
 ].map(path => new URL(path, app).href));
 
 let lessonInteractions = false;

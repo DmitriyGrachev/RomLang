@@ -1,0 +1,148 @@
+import type { TodayProjection } from '../content-client.ts';
+import { dailyEventKey, dailyRetentionStart, studyActivityKey, wordActivityKey } from '../daily-event.ts';
+import { bucharestDay, dailyStudyActivity, shiftCalendarDay } from '../daily-study.ts';
+import { DEEP_VERSION } from '../deep-grading.ts';
+import { objectiveProgress } from '../deep-progress.ts';
+import type { StudyEvidence, StudyLevel } from '../deep-types.ts';
+import type { LearningEnvelope } from '../learning-state.ts';
+import { completedChapterCount } from '../next-action.ts';
+import { chapterPracticeProgress } from '../practice-progress.ts';
+import type { Snapshot } from '../types.ts';
+
+type ProgressSnapshot = Pick<Snapshot, 'study' | 'attempts' | 'wordAttempts' | 'events'>;
+type ActivityProjection = Pick<LearningEnvelope, 'derived' | 'watermark'>;
+const levels: readonly StudyLevel[] = ['A0', 'A1', 'A2', 'B1', 'B2'];
+
+function skillCounts(study: readonly StudyEvidence[], attempts: Snapshot['attempts'], cutoff: number) {
+  const reading = { answers: 0, correctFirst: 0, first: 0 };
+  const listening = { submissions: 0, score: 0, total: 0, scored: 0 };
+  const writing = { submissions: 0, teacherFeedback: 0, assisted: 0 };
+  const speaking = { submissions: 0, recordings: 0, assisted: 0 };
+  const firstReading = new Map<string, StudyEvidence>();
+  const writingIds = new Set<string>();
+  const teacherTargets = new Set<string>();
+
+  for (const event of study) {
+    if (event.action === 'attempt' && event.skill === 'reading' && event.exerciseId) {
+      reading.answers++;
+      const key = event.chapterId + '|' + event.exerciseId;
+      const first = firstReading.get(key);
+      if (!first || Date.parse(event.at) < Date.parse(first.at) ||
+        (Date.parse(event.at) === Date.parse(first.at) && event.id < first.id)) {
+        firstReading.set(key, event);
+      }
+    } else if (event.action === 'listening') {
+      listening.submissions++;
+      const { score, total } = event;
+      if (score !== undefined && total !== undefined && total > 0 && score >= 0 && score <= total) {
+        listening.scored++;
+        listening.score += score;
+        listening.total += total;
+      }
+    } else if (event.action === 'writing') {
+      writing.submissions++;
+      writing.assisted += Number(event.assisted);
+      writingIds.add(event.id);
+    } else if (event.action === 'speaking') {
+      speaking.submissions++;
+      speaking.recordings += Number(!!event.recordingId);
+      speaking.assisted += Number(event.assisted);
+    } else if (event.action === 'feedback' && event.targetId && event.evaluation?.source === 'teacher-reported') {
+      teacherTargets.add(event.targetId);
+    }
+  }
+  for (const first of firstReading.values()) {
+    if (first.status !== 'correct' && first.status !== 'incorrect' && first.status !== 'spelling') continue;
+    reading.first++;
+    reading.correctFirst += Number(first.status === 'correct' && !first.assisted);
+  }
+  for (const [first] of Object.values(attempts)) {
+    if (first?.skill !== 'reading' || !(Date.parse(first.at) <= cutoff)) continue;
+    reading.answers++;
+    reading.first++;
+    reading.correctFirst += Number(first.correct && !first.assisted);
+  }
+  writing.teacherFeedback = [...teacherTargets].filter(id => writingIds.has(id)).length;
+  return { reading, listening, writing, speaking };
+}
+
+function activityData(snapshot: ProgressSnapshot, now: Date, projection?: ActivityProjection) {
+  const activity = dailyStudyActivity(snapshot, now, projection);
+  const today = activity.today.date;
+  const days = new Set<string>();
+  function addDay(day: string | undefined) {
+    if (day && day <= today) days.add(day);
+  }
+  function add(at: string) {
+    addDay(bucharestDay(at));
+  }
+
+  for (const event of snapshot.events) if (dailyEventKey(event)) add(event.at);
+  for (const event of snapshot.study) if (studyActivityKey(event)) add(event.at);
+  for (const attempts of Object.values(snapshot.attempts)) for (const attempt of attempts) add(attempt.at);
+  for (const [id, attempts] of Object.entries(snapshot.wordAttempts)) {
+    for (const attempt of attempts) if (wordActivityKey(attempt.wordId || id, attempt.mode)) add(attempt.at);
+  }
+
+  const latestDay = projection?.watermark && bucharestDay(projection.watermark.at);
+  const boundary = latestDay && dailyRetentionStart(latestDay);
+  if (projection) {
+    for (const [day, bucket] of Object.entries(projection.derived.daily)) {
+      if (Object.values(bucket).some(keys => keys.length > 0)) addDay(day);
+    }
+    // The old streak and dates still represented in the snapshot may overlap.
+    for (let offset = 1; boundary && offset <= projection.derived.streakBefore; offset++) {
+      addDay(shiftCalendarDay(boundary, -offset));
+    }
+  }
+
+  const weekday = (new Date(today).getUTCDay() + 6) % 7;
+  const week = Array.from({ length: 7 }, (_, index) => {
+    const date = shiftCalendarDay(today, index - weekday)!;
+    return { date, total: activity.week.find(day => day.date === date)?.total };
+  });
+  return {
+    streak: activity.streak,
+    week,
+    activeDays: days.size,
+    // Old ending reviews and deleted cards can survive only in the pruned activity buckets.
+    activeDaysAreMinimum: !!boundary,
+  };
+}
+
+export function progressViewData(
+  projection: Pick<TodayProjection, 'chapters'>,
+  snapshot: ProgressSnapshot,
+  now: Date,
+  daily?: ActivityProjection,
+) {
+  const history = snapshot.study.filter(event => Date.parse(event.at) <= now.getTime());
+  const byChapter = new Map<string, StudyEvidence[]>();
+  for (const event of history) {
+    const events = byChapter.get(event.chapterId);
+    if (events) events.push(event);
+    else byChapter.set(event.chapterId, [event]);
+  }
+
+  const goals = { independent: 0, retained: 0, total: 0 };
+  const rows = levels.map(id => {
+    const chapters = projection.chapters.filter(chapter => chapter.level === id);
+    let studying = 0;
+    for (const chapter of chapters) {
+      const events = byChapter.get(chapter.id) ?? [];
+      const objectives = objectiveProgress(chapter, events);
+      goals.total += objectives.length;
+      goals.independent += objectives.filter(goal => goal.independent).length;
+      goals.retained += objectives.filter(goal => goal.retained).length;
+      const retained = objectives.length > 0 && objectives.every(goal => goal.retained);
+      if (!retained && chapterPracticeProgress(chapter, events, DEEP_VERSION).practiceAnswered > 0) studying++;
+    }
+    return { id, total: chapters.length, retained: completedChapterCount(chapters, history, now), studying };
+  });
+  const chapterIds = new Set(projection.chapters.map(chapter => chapter.id));
+  const skills = skillCounts(history.filter(event => event.chapterVersion === DEEP_VERSION && chapterIds.has(event.chapterId)),
+    snapshot.attempts, now.getTime());
+  return { levels: rows, goals, skills, activity: activityData(snapshot, now, daily) };
+}
+
+export type ProgressData = ReturnType<typeof progressViewData>;
