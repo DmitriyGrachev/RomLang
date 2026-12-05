@@ -4,7 +4,7 @@ import type {LearningEvent,Snapshot} from './types.ts';
 import type {RecoveryStore,LearningConflict} from './recovery.ts';
 import type {LearningEnvelope,OrderKey} from './learning-state.ts';
 
-export type SyncState={snapshot:Snapshot;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;recoveryWarning:string;conflicts:LearningConflict[]};
+export type SyncState={snapshot:Snapshot;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;pendingEventIds?:ReadonlySet<string>;recoveryWarning:string;conflicts:LearningConflict[]};
 export type Transport={load:()=>Promise<LearningEvent[]>;save:(events:LearningEvent[])=>Promise<LearningEvent[]>};
 export function selectLearningBatch(pending:LearningEvent[],maximum=100,byteLimit=4_800_000){
  const batch:LearningEvent[]=[];const encoder=new TextEncoder();let bytes=14;
@@ -24,7 +24,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   try{recovery.write({confirmed,pending,conflicts});recoveryWarning=''}catch{recoveryWarning='Локальная копия восстановления недоступна. Несохранённые ответы остаются в этой вкладке: дождись связи с сервером или экспортируй прогресс.'}
  };
  const publish=(status:SyncState['status']=state.status,error=state.error)=>{
-  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),status,error,hasPending:pending.length>0,recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
+  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),status,error,hasPending:pending.length>0,pendingEventIds:new Set(pending.map(event=>event.id)),recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
  };
  const hydrate=()=>{
   if(hydrated)return;hydrated=true;if(!recovery)return;

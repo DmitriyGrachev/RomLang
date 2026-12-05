@@ -54,6 +54,7 @@ export function createLearningSyncV2(
   const listeners = new Set<() => void>();
   let projectedBase: CachedBase | null | undefined;
   let projectedPending: LearningEvent[] | undefined;
+  let pendingEventIds: ReadonlySet<string> = new Set();
   let projection: Pick<SyncState, 'snapshot' | 'derived' | 'watermark' | 'provisional'>;
   let state: SyncState = {
     snapshot: {...empty.state, events: []}, derived: empty.derived, status: 'loading',
@@ -95,10 +96,11 @@ export function createLearningSyncV2(
     if (base !== projectedBase || pending !== projectedPending) {
       projectedBase = base;
       projectedPending = pending;
+      pendingEventIds = new Set(pending.map(event => event.id));
       projection = project();
     }
     state = {
-      ...projection, status, error, hasPending: pending.length > 0, recoveryWarning: warning, conflicts,
+      ...projection, status, error, hasPending: pending.length > 0, pendingEventIds, recoveryWarning: warning, conflicts,
     };
     listeners.forEach(listener => listener());
   }
@@ -433,18 +435,25 @@ export function createLearningSyncV2(
       function localReceipts() {
         return mergeEvents(checkpointReceipts, pending).filter(event => requested.has(event.id));
       }
+      const isLessonQuestion = (event: LearningEvent) => event.type === 'study' && event.payload.action === 'review';
       const local = localReceipts();
       try {
         const remote = await transport.receipts(ids);
         if (locked) throw new AccountScopeError();
         if (remote.length) await persist({received: remote});
         if (locked) throw new AccountScopeError();
-        return mergeEvents(remote, mergeEvents(localReceipts(), local));
+        const available = mergeEvents(localReceipts(), local);
+        // A queue merge can find questions that the caller's snapshot has not seen yet.
+        // Keep their receipts unresolved until the server can confirm them.
+        if (available.some(event => isLessonQuestion(event) && !remote.some(receipt => receipt.id === event.id))) {
+          throw new Error('Вопрос ещё не подтверждён сервером');
+        }
+        return mergeEvents(remote, available);
       } catch (error) {
         const {status, code} = error as RequestError;
         if (status === 401 || code === 'ACCOUNT_CHANGED') handleError(error);
         else {
-          const available = mergeEvents(localReceipts(), local);
+          const available = mergeEvents(localReceipts(), local).filter(event => !isLessonQuestion(event));
           if (ids.every(id => available.some(event => event.id === id))) return available;
         }
         throw error;

@@ -131,6 +131,8 @@ function press(tree: ReactNode, label: string) {
 
 const saveQuestionLabel = 'Сохранить вопрос к проверке';
 const savedQuestionLabel = 'Вопрос записан в журнал';
+const pendingQuestionLabel = 'Вопрос отправлен, ждёт подтверждения';
+const unsentQuestionsHeading = 'Неотправленные вопросы преподавателю';
 const questionText = 'Почему мой ответ не подходит?';
 
 function questionField(tree: ReactNode) {
@@ -490,26 +492,46 @@ test('a missing snapshot receipt is restored by its exact ID and the checkpoint 
 
 const single = {...fixture, sections: fixture.sections.slice(0, 1), exercises: fixture.exercises.slice(0, 1)};
 
-function prepareQuestion() {
-  const run = driver(single);
+function prepareQuestion(run = driver(single), onRepair = false) {
   const flow = openLesson(single, run.learning);
   feedback(flow.render()).onAction();
   edit(flow.render(), 'nu');
   feedback(flow.render()).onAction();
   run.publish();
+  if (onRepair) {
+    feedback(flow.render()).onAction();
+    edit(flow.render(), 'nu');
+    feedback(flow.render()).onAction();
+    run.publish();
+  }
   editQuestion(flow.render(), questionText);
   return {run, flow};
 }
 
-test('a review lost before the v2 queue write reopens with the question ready to retry', async () => {
-  storage();
-  const {run, flow} = prepareQuestion();
+function finishAfterQuestion(flow: ReturnType<typeof openLesson>, publish: ReturnType<typeof driver>['publish']) {
+  feedback(flow.render()).onAction();
+  edit(flow.render(), 'aici');
+  feedback(flow.render()).onAction();
+  publish();
+  feedback(flow.render()).onAction();
+  assert.equal(stepKey(flow.render()), 'summary');
+}
+
+test('a v2 question lost after advancing is resent once from the summary and cleared on close', async () => {
+  const values = storage();
+  const {run, flow} = prepareQuestion(driver(single), true);
   flow.unmount();
   const catalog = withGradingData(lessonCatalog(single));
   const envelope = envelopeFromEvents(catalog, run.sent.map((event, index) =>
     ({event, key: {at: event.at, createdAt: String(index), id: event.id}})));
   const receipts = test.mock.fn(async (ids: string[]) => run.sent.filter(event => ids.includes(event.id)));
-  const save = test.mock.fn(async () => { throw new Error('Review must wait for the queue write'); });
+  let releaseSave = () => {};
+  const saveReady = new Promise<void>(resolve => { releaseSave = resolve; });
+  const save = test.mock.fn(async (events: LearningEvent[], baseRevision: number) => {
+    await saveReady;
+    return {accepted: events.map(event => ({...event, key: {at: event.at, createdAt: 'next', id: event.id}})),
+      rebase: false, revision: baseRevision + events.length};
+  });
   const transport: LearningTransportV2 = {
     load: async () => ({envelope, etag: null}), receipts, save,
     exportPage: async () => { throw new Error('Unexpected export'); },
@@ -527,38 +549,92 @@ test('a review lost before the v2 queue write reopens with the question ready to
     },
   }));
   await sync.initialize();
-  const sending = openLesson(single, {...run.learning, ...sync.getState(), send: sync.send, receipts: sync.receipts});
+  const live = {...run.learning, ...sync.getState(), send: sync.send, receipts: sync.receipts};
+  const sending = openLesson(single, live);
   press(sending.render(), saveQuestionLabel);
   await writeStarted;
+  Object.assign(live, sync.getState());
   assert.equal(sync.getState().hasPending, true);
   assert.equal(save.mock.callCount(), 0);
   const review = sync.getState().snapshot.study.find(event => event.action === 'review');
   assert.ok(review);
+  const pending = sending.render();
+  assert.ok(find(pending, node => node.props.children === pendingQuestionLabel));
+  assert.equal(questionButton(pending).props.disabled, true);
+  assert.equal(descendants(pending).some(node => node.props.children === savedQuestionLabel), false);
+  assert.equal(receipts.mock.callCount(), 0);
+  await assert.rejects(sync.receipts([review.id]), /ещё не подтверждён сервером/);
+  receipts.mock.resetCalls();
+  feedback(pending).onAction();
+  assert.equal(stepKey(sending.render()), 'summary');
   sending.unmount();
 
   // Only sessionStorage and the confirmed server history survive this interruption.
   const reloaded = createLearningSyncV2(transport, catalog, () => undefined);
   await reloaded.initialize();
-  const reopened = openLesson(single, {...run.learning, ...reloaded.getState(), receipts: reloaded.receipts});
-  assert.equal(questionButton(reopened.render()).props.disabled, true);
+  const learning = {...run.learning, ...reloaded.getState(), send: reloaded.send, receipts: reloaded.receipts};
+  let closed = 0;
+  let reopened = openLesson(single, learning, () => { closed++; });
+  assert.equal(questionButton(reopened.render(), 'Отправить').props.disabled, true);
   await new Promise(resolve => setImmediate(resolve));
   const retry = reopened.render();
+  assert.equal(stepKey(retry), 'summary');
   assert.deepEqual(receipts.mock.calls.map(call => call.arguments[0]), [[review.id]]);
+  assert.ok(find(retry, node => node.type === 'h3' && node.props.children === unsentQuestionsHeading));
+  assert.ok(find(retry, node => node.props.text === single.exercises[0].prompt));
   assert.equal(questionField(retry).props.value, questionText);
-  assert.equal(questionButton(retry).props.disabled, false);
+  assert.equal(questionButton(retry, 'Отправить').props.disabled, false);
+  feedback(retry).onAction();
+  reopened.unmount();
+  assert.equal(closed, 1);
+  assert.equal(values.size, 1);
+  reopened = openLesson(single, learning, () => { closed++; });
+  const kept = reopened.render();
+  assert.equal(stepKey(kept), 'summary');
+  assert.equal(questionField(kept).props.value, questionText);
+  const updatedQuestion = 'Почему мой вариант здесь не подходит?';
+  (questionField(kept).props.onFocus as () => void)();
+  editQuestion(kept, '');
+  const cleared = reopened.render();
+  assert.equal(questionField(cleared).props.value, '');
+  assert.equal(questionButton(cleared, 'Отправить').props.disabled, true);
+  editQuestion(cleared, updatedQuestion);
+  const resend = questionButton(reopened.render(), 'Отправить').props.onClick as () => void;
+  resend();
+  resend();
+  Object.assign(learning, reloaded.getState());
+  assert.ok(find(reopened.render(), node => node.props.children === pendingQuestionLabel));
+  releaseSave();
+  await reloaded.retry();
+  Object.assign(learning, reloaded.getState());
+  const confirmed = reopened.render();
+  assert.ok(find(confirmed, node => node.props.role === 'status' && node.props.children === savedQuestionLabel));
+  assert.equal(descendants(confirmed).some(node => node.props.children === unsentQuestionsHeading), false);
+  assert.equal(save.mock.callCount(), 1);
+  assert.deepEqual(save.mock.calls[0].arguments[0].map(event => event.payload.answer),
+    [`Мой ответ: nu\nВопрос к проверке: ${updatedQuestion}`]);
+  assert.equal(receipts.mock.callCount(), 1);
+  feedback(confirmed).onAction();
+  assert.equal(closed, 2);
+  assert.equal(values.size, 0);
   reopened.unmount();
 });
 
-test('an exact review receipt restores the saved question without writing twice', async () => {
+test('an exact review receipt confirms the open question and restores it without writing twice', async () => {
   storage();
   const {run, flow} = prepareQuestion();
   const submit = questionButton(flow.render()).props.onClick as () => void;
   submit();
   submit();
-  flow.unmount();
   const review = run.sent.at(-1)!;
+  run.publish({pending: true});
+  assert.ok(find(flow.render(), node => node.props.children === pendingQuestionLabel));
   run.remote.set(review.id, review);
   run.publish({omit: [review.id]});
+  assert.equal(questionButton(flow.render()).props.disabled, true);
+  await Promise.resolve();
+  assert.equal(questionButton(flow.render(), savedQuestionLabel).props.disabled, true);
+  flow.unmount();
   const reopened = openLesson(single, run.learning);
   reopened.render();
   await Promise.resolve();
@@ -571,18 +647,61 @@ test('an exact review receipt restores the saved question without writing twice'
   reopened.unmount();
 });
 
-test('a rejected review unlocks the unchanged question for another submission', () => {
+test('a rejected review unlocks the unchanged question in the summary', () => {
   storage();
   const {run, flow} = prepareQuestion();
   press(flow.render(), saveQuestionLabel);
   const review = run.sent.at(-1)!;
+  finishAfterQuestion(flow, run.publish);
   run.learning.conflicts = [{event: review, reason: 'Отклонено'}];
   run.publish({omit: [review.id], pending: true});
   const retry = flow.render();
   assert.equal(questionField(retry).props.value, questionText);
   assert.equal(questionField(retry).props.readOnly, false);
-  assert.equal(questionButton(retry).props.disabled, false);
+  assert.equal(questionButton(retry, 'Отправить').props.disabled, false);
   flow.unmount();
+});
+
+test('a guest can close and reopen the summary with a typed question in memory', () => {
+  const values = storage();
+  const run = driver(single);
+  run.learning.accountScope = null;
+  const {flow} = prepareQuestion(run);
+  finishAfterQuestion(flow, run.publish);
+  const summary = flow.render();
+  assert.equal(stepKey(summary), 'summary');
+  assert.equal(questionField(summary).props.value, questionText);
+  feedback(summary).onAction();
+  flow.unmount();
+  assert.equal(values.size, 0);
+  assert.equal(run.sent.filter(event => event.payload.action === 'review').length, 0);
+
+  const reopened = openLesson(single, run.learning);
+  assert.equal(stepKey(reopened.render()), 'summary');
+  assert.equal(questionField(reopened.render()).props.value, questionText);
+  press(reopened.render(), 'Отправить');
+  assert.ok(find(reopened.render(), node => node.props.children === pendingQuestionLabel));
+  run.publish();
+  const confirmed = reopened.render();
+  assert.ok(find(confirmed, node => node.props.children === savedQuestionLabel));
+  feedback(confirmed).onAction();
+  reopened.unmount();
+  assert.equal(readLessonSession(null, lessonStorageKey(null, single.id, bundleFor(single)), buildLessonSteps(single, [])),
+    undefined);
+});
+
+test('blank questions do not keep a finished lesson checkpoint', () => {
+  const values = storage();
+  const {run, flow} = prepareQuestion();
+  editQuestion(flow.render(), ' \n ');
+  finishAfterQuestion(flow, run.publish);
+  const summary = flow.render();
+  assert.equal(stepKey(summary), 'summary');
+  assert.equal(descendants(summary).some(node => node.props.children === unsentQuestionsHeading), false);
+  feedback(summary).onAction();
+  flow.unmount();
+  assert.equal(values.size, 0);
+  assert.equal(run.sent.filter(event => event.payload.action === 'review').length, 0);
 });
 
 test('a v1 review lookup failure preserves the question and retries without a duplicate', async () => {
@@ -618,6 +737,45 @@ test('a v1 review lookup failure preserves the question and retries without a du
   assert.equal(questionButton(reopened.render(), savedQuestionLabel).props.disabled, true);
   assert.equal(run.sent.filter(event => event.payload.action === 'review').length, 1);
   reopened.unmount();
+});
+
+test('a v1 question confirms live and stays saved during unrelated pending work', async () => {
+  storage();
+  const {createLearningSync, v1LearningAdapter} = await import('../lib/course/sync.ts');
+  const {run, flow} = prepareQuestion();
+  flow.unmount();
+  const confirmed = [...run.sent];
+  let releaseSave = () => {};
+  const saveReady = new Promise<void>(resolve => { releaseSave = resolve; });
+  const save = test.mock.fn(async (events: LearningEvent[]) => {
+    await saveReady;
+    confirmed.push(...events);
+    return [...confirmed];
+  });
+  const v1 = v1LearningAdapter(createLearningSync({load: async () => confirmed, save}, lessonCatalog(single)));
+  await v1.initialize();
+  const learning = {...run.learning, ...v1.getState(), send: v1.send, receipts: v1.receipts};
+  const live = openLesson(single, learning);
+  const submit = questionButton(live.render()).props.onClick as () => void;
+  submit();
+  submit();
+  Object.assign(learning, v1.getState());
+  const pending = live.render();
+  assert.ok(find(pending, node => node.props.children === pendingQuestionLabel));
+  assert.equal(questionButton(pending).props.disabled, true);
+  assert.equal(descendants(pending).some(node => node.props.children === savedQuestionLabel), false);
+  releaseSave();
+  await v1.retry();
+  Object.assign(learning, v1.getState());
+  assert.equal(questionButton(live.render(), savedQuestionLabel).props.disabled, true);
+  assert.equal(save.mock.callCount(), 1);
+  assert.equal(save.mock.calls[0].arguments[0].length, 1);
+  v1.send('study', {chapterId: single.id, action: 'view', viewIntent: 'study'});
+  Object.assign(learning, v1.getState());
+  assert.equal(learning.hasPending, true);
+  assert.equal(questionButton(live.render(), savedQuestionLabel).props.disabled, true);
+  await v1.retry();
+  live.unmount();
 });
 
 test('the question field shows the remaining space and saves a payload at the exact limit', () => {

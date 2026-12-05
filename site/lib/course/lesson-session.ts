@@ -204,8 +204,9 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
   conflicts: ReadonlyMap<string, {evidence: StudyEvidence; reason: string}>;
   remote?: ReadonlyMap<string, StudyEvidence>;
   hasPending: boolean;
+  pendingEventIds?: ReadonlySet<string>;
 }) {
-  const {chapterId, history, conflicts, remote, hasPending} = journal;
+  const {chapterId, history, conflicts, remote, hasPending, pendingEventIds} = journal;
   const previousRepairs = lessonRepairs(base, saved.repairIds);
   const attempts = new Map<string, StudyEvidence>();
   const savedReports = new Set<string>();
@@ -216,10 +217,12 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
     const reportId = drafts[step.id]?.reportReceipt;
     if (reportId) {
       const report = history.get(reportId) ?? remote?.get(reportId);
-      if (!conflicts.has(reportId) && report?.action === 'review' && report.chapterVersion === DEEP_VERSION
+      // The snapshot and the receipt adapter may still include the optimistic queue.
+      const reportPending = pendingEventIds?.has(reportId) ?? hasPending;
+      if (!reportPending && !conflicts.has(reportId) && report?.action === 'review' && report.chapterVersion === DEEP_VERSION
         && report.chapterId === chapterId && report.targetId === step.exercise.id) {
         savedReports.add(step.id);
-      } else if (conflicts.has(reportId) || (!hasPending && (history.has(reportId) || remote))) {
+      } else if (conflicts.has(reportId) || (!reportPending && (history.has(reportId) || remote))) {
         if (drafts === saved.drafts) drafts = {...drafts};
         drafts[step.id] = {...drafts[step.id], reportReceipt: undefined};
       }
@@ -231,7 +234,7 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
     const receipt = history.get(id) ?? remote?.get(id);
     if (!conflict && matchesLessonReceipt(receipt, chapterId, step)) {
       attempts.set(step.id, receipt);
-      if (!hasPending && Object.hasOwn(drafts, step.id) && !drafts[step.id].report) {
+      if (!hasPending && Object.hasOwn(drafts, step.id) && !drafts[step.id].report?.trim()) {
         if (drafts === saved.drafts) drafts = {...drafts};
         delete drafts[step.id];
       }
