@@ -85,7 +85,8 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
   </div>;
 }
 
-export default function ProgressPage({ learning, navigate }: {
+export default function ProgressPage({ accountScope, learning, navigate }: {
+  accountScope: string | null;
   learning: Pick<Learning, 'snapshot' | 'hasSnapshot' | 'derived' | 'watermark' | 'status' | 'retry'>;
   navigate: Navigate;
 }) {
@@ -111,10 +112,11 @@ export default function ProgressPage({ learning, navigate }: {
     window.addEventListener('focus', update);
     return () => { window.clearInterval(timer); window.removeEventListener('focus', update); };
   }, []);
-  const data = useMemo(() => hasSnapshot && result && 'projection' in result
+  const canShowHistory = hasSnapshot || (accountScope === null && status !== 'loading');
+  const data = useMemo(() => canShowHistory && result && 'projection' in result
     ? progressViewData(result.projection, snapshot, now, derived ? { derived, watermark: watermark ?? null } : undefined)
-    : undefined, [result, snapshot, now, derived, watermark, hasSnapshot]);
-  const historyFailed = !hasSnapshot && (status === 'error' || status === 'signin');
+    : undefined, [result, snapshot, now, derived, watermark, canShowHistory]);
+  const historyFailed = accountScope !== null && !hasSnapshot && (status === 'error' || status === 'signin');
 
   return <section className="rl-ds rl-progress" aria-labelledby="rl-progress-title">
     <h1 id="rl-progress-title">Прогресс</h1>

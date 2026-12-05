@@ -39,6 +39,7 @@ export function createLearningSyncV2(
   let conflicts: LearningConflict[] = [];
   let checkpointReceipts: LearningEvent[] = [];
   let ready = false;
+  let hasServerSnapshot = false;
   let hydration: Promise<void> | undefined;
   let locked = false;
   let cache: LearningCache | undefined;
@@ -102,7 +103,7 @@ export function createLearningSyncV2(
       projection = project();
     }
     state = {
-      ...projection, hasSnapshot: base !== null && !locked, hasServerSnapshot: ready && !locked,
+      ...projection, hasSnapshot: base !== null && !locked, hasServerSnapshot,
       status, error, hasPending: pending.length > 0, pendingEventIds, recoveryWarning: warning, conflicts,
     };
     listeners.forEach(listener => listener());
@@ -253,6 +254,7 @@ export function createLearningSyncV2(
     if (ids.size) pending = pending.filter(event => !ids.has(event.id));
     ambiguous.clear();
     ready = true;
+    hasServerSnapshot = true;
     await persist({remove: [...ids], base: loaded ?? undefined, received});
     if (locked) throw new AccountScopeError();
     publish('saving', '');
@@ -303,6 +305,7 @@ export function createLearningSyncV2(
     const {status, code} = error as RequestError;
     if (code === 'ACCOUNT_CHANGED' || status === 401) {
       locked = true;
+      hasServerSnapshot = false;
       clearTimeout(retryTimer);
       base = null;
       pending = [];

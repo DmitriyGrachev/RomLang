@@ -14,6 +14,7 @@ import type { StudyEvidence } from '../lib/course/deep-types.ts';
 import { envelopeFromEvents } from '../lib/course/learning-state.ts';
 import { createLearningTransport } from '../lib/course/learning-transport.ts';
 import { emptySnapshot } from '../lib/course/record-engine.ts';
+import { createLearningSync, v1LearningAdapter } from '../lib/course/sync.ts';
 import { loadPath, pathProgress } from '../lib/course/view-data/path.ts';
 import { progressViewData } from '../lib/course/view-data/progress.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
@@ -187,7 +188,7 @@ test('Progress renders new and advanced learners and keeps the legacy history li
   assert.match(experienced, /data-active="true"/);
 
   const shell = renderToStaticMarkup(mount().render(ProgressPage, {
-    learning: { snapshot, status: 'loading', hasSnapshot: false, retry: async () => {} }, navigate,
+    accountScope: null, learning: { snapshot, status: 'loading', hasSnapshot: false, retry: async () => {} }, navigate,
   }));
   assert.match(shell, /role="status">Загружаем прогресс/);
   assert.match(shell, /href="\?page=legacy-progress"/);
@@ -215,7 +216,7 @@ test('Progress offers a history retry when the catalog is ready but the first hi
     : Response.json({ error: 'Unavailable' }, { status: 503 }));
   const sync = createLearningSyncV2(createLearningTransport(accountScope, request), catalog, () => undefined);
   const render = () => renderer.render(ProgressPage, {
-    learning: { ...sync.getState(), retry: sync.retry }, navigate,
+    accountScope, learning: { ...sync.getState(), retry: sync.retry }, navigate,
   });
   render();
   renderer.commit();
@@ -237,4 +238,43 @@ test('Progress offers a history retry when the catalog is ready but the first hi
   await sync.refresh();
   assert.equal(sync.getState().status, 'error');
   assert.match(renderToStaticMarkup(render()), /закреплено 0 из 8/);
+});
+
+test('Progress shows a guest chapter answer from v1 session history and reports a signed-in failure', async t => {
+  t.mock.method(globalThis, 'fetch', (path: string) => {
+    const body = content.get(path);
+    return Promise.resolve(body ? new Response(body) : new Response(null, { status: 404 }));
+  });
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true, value: Object.assign(new EventTarget(), { setInterval, clearInterval }),
+  });
+  const renderer = mount();
+  t.after(() => {
+    renderer.unmount();
+    if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
+    else Reflect.deleteProperty(globalThis, 'window');
+  });
+  const unauthorized = Object.assign(new Error('Sign in'), { status: 401 });
+  const sync = v1LearningAdapter(createLearningSync({
+    load: async () => { throw unauthorized; },
+    save: async () => { throw unauthorized; },
+  }, catalog));
+  await sync.initialize();
+  const exercise = catalog.studyChapters!.get(chapter.id)!.exercises.find(item => item.mode === 'practice')!;
+  sync.send('study', { chapterId: chapter.id, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0] });
+  await sync.retry();
+  const state = sync.getState();
+  assert.equal(state.status, 'signin');
+  assert.equal(state.hasSnapshot, false);
+  const render = (accountScope: string | null) => renderer.render(ProgressPage, {
+    accountScope, learning: { ...state, retry: sync.retry }, navigate,
+  });
+  render(null);
+  renderer.commit();
+  await loadToday();
+  const guest = renderToStaticMarkup(render(null));
+  assert.match(guest, /<dt>Всего дней с занятиями<\/dt><dd>1<\/dd>/);
+  assert.doesNotMatch(guest, /Не удалось загрузить историю занятий/);
+  assert.match(renderToStaticMarkup(render('progress-test')), /Не удалось загрузить историю занятий/);
 });

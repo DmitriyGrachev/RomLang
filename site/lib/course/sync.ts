@@ -21,13 +21,14 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
  let loadedV2=false;let rollbackWarning='';const recoveredIds=new Set<string>();
  let timer:ReturnType<typeof setTimeout>|undefined;let sending=new Set<string>();let hydrated=false;let locked=false;let recoveryBlocked=false;let recoveryWarning='';
  let hasSnapshot = false;
+ let hasServerSnapshot = false;
  let state:SyncState={snapshot:emptySnapshot(),hasSnapshot,hasServerSnapshot:false,status:'loading',error:'',hasPending:false,recoveryWarning:'',conflicts:[]};const listeners=new Set<()=>void>();
  const persist=()=>{
   if(!recovery||!hydrated||locked||recoveryBlocked)return;
   try{recovery.write({confirmed,pending,conflicts});recoveryWarning=''}catch{recoveryWarning='Локальная копия восстановления недоступна. Несохранённые ответы остаются в этой вкладке: дождись связи с сервером или экспортируй прогресс.'}
  };
  const publish=(status:SyncState['status']=state.status,error=state.error)=>{
-  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),hasSnapshot,hasServerSnapshot:ready&&!locked,status,error,hasPending:pending.length>0,pendingEventIds:new Set(pending.map(event=>event.id)),recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
+  persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),hasSnapshot,hasServerSnapshot,status,error,hasPending:pending.length>0,pendingEventIds:new Set(pending.map(event=>event.id)),recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
  };
  const hydrate=()=>{
   if(hydrated)return;hydrated=true;if(!recovery)return;
@@ -64,6 +65,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
       refreshWanted=false;publish(!ready&&state.status==='loading'&&!pending.length?'loading':'saving','');
       confirmed=await transport.load();if(locked)return;ready=true;
       hasSnapshot = true;
+      hasServerSnapshot = true;
       reconcilePending();publish('saving','');
      }
      while(pending.length){
@@ -90,7 +92,10 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
     publish('saved','');
    }catch(e){
     const err=e as Error&{status?:number;code?:string};
-    if (err.code === 'ACCOUNT_CHANGED' || err.status === 401) hasSnapshot = false;
+    if (err.code === 'ACCOUNT_CHANGED' || err.status === 401) {
+     hasSnapshot = false;
+     hasServerSnapshot = false;
+    }
     if(err.code==='ACCOUNT_CHANGED'||(err.status===401&&recovery)){
      // Keep the old account's disk copy, but never display or send it under a new identity.
      locked=true;if(recovery){confirmed=[];pending=[];conflicts=[]}ready=false;refreshWanted=false;

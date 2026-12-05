@@ -14,7 +14,7 @@ import {MemoryLearningStore} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import {createLearningTransport} from '../lib/course/learning-transport.ts';
 import {createBrowserRecovery} from '../lib/course/recovery.ts';
-import {createLearningSync} from '../lib/course/sync.ts';
+import {createLearningSync, v1LearningAdapter} from '../lib/course/sync.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
 // Requests are asynchronous, and all changes within a readwrite transaction
@@ -738,6 +738,31 @@ test('account switch locks writes and keeps the previous account queue isolated'
   await second.initialize();
   assert.equal(second.getState().hasPending, false);
   assert.equal(await remote.store.count('second'), 0);
+});
+
+test('Both sync adapters retain server history after a failed POST and clear it on 401', async () => {
+  let v1Status = 503;
+  const v1 = v1LearningAdapter(createLearningSync({
+    load: async () => [],
+    save: async () => { throw Object.assign(new Error('Save failed'), {status: v1Status}); },
+  }, catalog));
+  const remote = await fixture();
+  const v2 = remote.client();
+  for (const sync of [v1, v2]) {
+    assert.equal(sync.getState().hasServerSnapshot, false);
+    await sync.initialize();
+    assert.equal(sync.getState().hasServerSnapshot, true);
+    remote.failPost(503);
+    sync.send('study', {chapterId: 'G.A0.01', action: 'view'});
+    await sync.retry();
+    assert.equal(sync.getState().status, 'error');
+    assert.equal(sync.getState().hasServerSnapshot, true);
+    v1Status = 401;
+    remote.failPost(401);
+    await sync.retry();
+    assert.equal(sync.getState().status, 'signin');
+    assert.equal(sync.getState().hasServerSnapshot, false);
+  }
 });
 
 test('export pages plus pending round-trip through server import in file order across chunks', async () => {

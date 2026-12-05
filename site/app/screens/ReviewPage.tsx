@@ -13,7 +13,7 @@ import type {LearningEvent, Level, WordRecallItem} from '../../lib/course/types.
 import {
   gradeGuestReview, guestReviewSnapshot, loadReviewQueueData, parseReviewCheckpoint, prepareReviewAnswer,
   hasReviewHelp, newReviewCheckpoint, recentReviewHelp, reviewOutcome, reviewPortion, reviewTarget, settleReviewCheckpoint,
-  withReviewWrites, type ReviewCheckpoint, type ReviewPortion,
+  withReviewRedisplay, withReviewWrites, type ReviewCheckpoint, type ReviewPortion,
 } from '../../lib/course/view-data/review.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
@@ -31,6 +31,7 @@ type Loaded = Awaited<ReturnType<typeof loadReviewQueueData>>;
 type WordDisplay = {ro: string; ru: string; recall?: Pick<WordRecallItem, 'prompt' | 'answers'>};
 
 const names = {word: 'Слова и фразы', ending: 'Окончания и артикли', objective: 'Правила'};
+const queueRetryDelays = [5_000, 30_000, 120_000];
 const dateFormat = new Intl.DateTimeFormat('ru-RU', {
   day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: DAILY_STUDY_TIME_ZONE,
 });
@@ -69,24 +70,27 @@ function ReviewScreen({learning, navigate}: Props) {
 
   useEffect(() => {
     let active = true;
-    void loadReviewQueueData(snapshot, Date.now(), accountScope).then(
-      data => { if (active) setLoaded(data); },
-      () => {
-        if (active) setLoaded(previous => previous && !(previous instanceof Error) && previous.data.hasHistory
-          ? previous : new Error('Не удалось загрузить очередь.'));
-      },
-    );
-    return () => { active = false; };
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let failures = 0;
+    async function load() {
+      try {
+        const result = await loadReviewQueueData(snapshot, Date.now(), accountScope);
+        if (!active) return;
+        setLoaded(result);
+        failures = 0;
+        if (Number.isFinite(result.data.nextDue)) {
+          const delay = Math.min(2_147_483_647, Math.max(1_000, result.data.nextDue - Date.now()));
+          timer = setTimeout(load, delay);
+        }
+      } catch {
+        if (!active) return;
+        setLoaded(previous => previous ?? new Error('Не удалось загрузить очередь.'));
+        timer = setTimeout(load, queueRetryDelays[Math.min(failures++, queueRetryDelays.length - 1)]);
+      }
+    }
+    void load();
+    return () => { active = false; clearTimeout(timer); };
   }, [accountScope, snapshot, loadAttempt]);
-
-  // Reload the queue when the next item falls due, as the menu counter does.
-  const nextDue = loaded && !(loaded instanceof Error) ? loaded.data.nextDue : Infinity;
-  useEffect(() => {
-    if (!Number.isFinite(nextDue)) return;
-    const delay = Math.min(2_147_483_647, Math.max(1_000, nextDue - Date.now()));
-    const timer = setTimeout(() => setLoadAttempt(value => value + 1), delay);
-    return () => clearTimeout(timer);
-  }, [nextDue]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -161,9 +165,13 @@ function useReviewProgress(
   const [writeError, setWriteError] = useState('');
 
   const store = useCallback((next: ReviewCheckpoint) => {
+    const now = Date.now();
     const saved = {
       ...next,
-      outbox: {...next.outbox, shownAt: recentReviewHelp(next.outbox.shownAt, Date.now())},
+      outbox: {
+        ...next.outbox, shownAt: recentReviewHelp(next.outbox.shownAt, now),
+        endingShownAt: recentReviewHelp(next.outbox.endingShownAt, now),
+      },
       // Keep the summary on screen until navigation, including updates from late receipts.
       portion: next.portion && next.portion.index < next.portion.keys.length ? next.portion : null,
     };
@@ -187,18 +195,33 @@ function useReviewProgress(
     void retry().then(() => setAttempt(value => value + 1));
   }, [retry]);
 
-  const markHelpShown = useCallback((wordId: string) => {
+  const persistWrites = useCallback((next: ReviewCheckpoint, writes: LearningEvent[]) => {
+    store(next);
+    if (storageKey) {
+      for (const event of writes) fresh.current.add(event.id);
+    } else if (writes.length) {
+      guestEvents = [...guestEvents, ...writes];
+      onGuestEvents(guestEvents);
+    }
+  }, [storageKey, store, onGuestEvents]);
+
+  const markHelpShown = useCallback((key: string) => {
     const previous = current.current;
-    const {outbox} = previous;
-    const next = {...previous, outbox: {...outbox, shownAt: {...outbox.shownAt, [wordId]: Date.now()}}};
+    if (!previous.portion || previous.portion.keys[previous.portion.index] !== key) return;
+    // Older v3 checkpoints did not record the first visible frame of saved feedback.
+    const redisplayed = previous.shownHelpKey === undefined || previous.shownHelpKey === key;
+    const {outbox, events} = redisplayed ? withReviewRedisplay(previous.outbox, key, Date.now(), !storageKey)
+      : {outbox: previous.outbox, events: []};
+    const next = {...previous, outbox, shownHelpKey: key};
     try {
-      store(next);
+      persistWrites(next, events);
     } catch {
-      current.current = next;
-      setCheckpoint(next);
+      const local = {...next, outbox: {...outbox, prepared: previous.outbox.prepared}};
+      current.current = local;
+      setCheckpoint(local);
       setWriteError('Браузер не сохранил отметку о подсказке.');
     }
-  }, [store]);
+  }, [persistWrites, storageKey]);
 
   useEffect(() => {
     if (!storageKey || !checkpoint.outbox.prepared.length) return;
@@ -299,14 +322,9 @@ function useReviewProgress(
     const updated = writes.length
       ? withReviewWrites(previous.outbox, next, next.keys[next.index], writes, Date.now(), !storageKey)
       : {outbox: previous.outbox, portion: next};
-    store({v: 3, ...updated});
+    const key = next.keys[next.index];
+    persistWrites({v: 3, ...updated, shownHelpKey: previous.shownHelpKey === key ? key ?? null : null}, writes);
     setWriteError('');
-    if (storageKey) {
-      for (const event of writes) fresh.current.add(event.id);
-    } else if (writes.length) {
-      guestEvents = [...guestEvents, ...writes];
-      onGuestEvents(guestEvents);
-    }
     return true;
   }
 
@@ -367,17 +385,16 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
       : dictionary instanceof Map ? dictionary.get(target.refId) : undefined
     : undefined;
   const solution = feedback?.grade.canonical || ending?.answers[0] || word?.recall?.answers[0];
-  const shownWordId = target?.kind === 'word' && (recognition
-    ? word && !checking && (revealed || feedback)
-    : feedback && !feedback.self && solution) ? target.refId : undefined;
-  const shownKey = shownWordId ? key : undefined;
+  const showingHelp = Boolean(recognition ? word && !checking && (revealed || feedback)
+    : feedback && !feedback.self && solution);
   const lastShownKey = useRef<string | undefined>(undefined);
 
   useEffect(() => {
-    if (lastShownKey.current === shownKey) return;
-    lastShownKey.current = shownKey;
-    if (shownWordId) markHelpShown(shownWordId);
-  }, [shownKey, shownWordId, markHelpShown]);
+    if (!key) lastShownKey.current = undefined;
+    if (!key || !showingHelp || lastShownKey.current === key) return;
+    lastShownKey.current = key;
+    markHelpShown(key);
+  }, [key, showingHelp, markHelpShown]);
 
   useEffect(() => {
     const levels = new Set<Level>();
@@ -455,7 +472,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     try {
       if (typed.length > 200) throw new Error('Ответ должен быть не длиннее 200 символов.');
       const event = prepareReviewAnswer(target, typed, hasRecall ? response.recalled : undefined,
-        reveal || revealed || (target.kind === 'word' && hasReviewHelp(outbox, portion, target.refId, now)),
+        reveal || revealed || hasReviewHelp(outbox, portion, target, now),
         learning.snapshot, now);
       const writes = [event];
       if (target.kind === 'word' && !hasRecall) {

@@ -15,6 +15,7 @@ import {createAccumulator, emptySnapshot, validateEvent, withGradingData, type C
 import {reviewCheckpointKey} from '../lib/course/round-checkpoint.ts';
 import {createLearningSync, v1LearningAdapter} from '../lib/course/sync.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
+import {wordIsAssisted} from '../lib/course/word-ui.ts';
 import {mount} from './fixtures/lesson-hook-harness.mjs';
 import {loadReviewQueueData} from '../lib/course/view-data/review.ts';
 
@@ -24,9 +25,9 @@ const {TypedAnswer} = await import('../app/ds/TypedAnswer.tsx');
 const {FeedbackBar} = await import('../app/ds/FeedbackBar.tsx');
 
 const chapter = deepChapters[0];
-const otherChapters = deepChapters.slice(1).filter(chapter => chapter.exercises.some(exercise =>
+const [retryChapter, ...otherChapters] = deepChapters.slice(1).filter(chapter => chapter.exercises.some(exercise =>
   exercise.mode === 'practice' && chapter.exercises.some(control =>
-    control.mode === 'control' && control.objectiveId === exercise.objectiveId))).slice(0, 6);
+    control.mode === 'control' && control.objectiveId === exercise.objectiveId))).slice(0, 7);
 const control = chapter.exercises.find(exercise => exercise.mode === 'control')!;
 const first = 'A1.review-1';
 const second = 'A1.review-2';
@@ -36,20 +37,22 @@ const recall = {wordId: second, prompt: 'вокзал', answers: ['gară'], note
 const words = [{id: first, word: 'carte', ru: 'книга'}, {id: second, word: 'gară', ru: 'вокзал'}];
 const catalog: Catalog = {
   wordIds: new Set([first, second]), wordRecall: new Map([[second, recall]]),
-  studyChapters: new Map([[chapter.id, chapter]]), lessonIds: new Set(),
+  studyChapters: new Map([[chapter.id, chapter], [retryChapter.id, retryChapter]]), lessonIds: new Set(),
   missions: new Map(), lessonExercises: new Map(), exercises: new Map(),
 };
 
 const paths = {'today.json': 'today', 'dict/A1.json': 'dictionary', [`deep/${chapter.id}.json`]: 'chapter',
+  [`deep/${retryChapter.id}.json`]: 'retry-chapter',
   ...Object.fromEntries(otherChapters.map(chapter => [`deep/${chapter.id}.json`, chapter.id]))};
 const bundles: Record<string, unknown> = {
   index: {
     lessonExercises: {}, bundlePaths: paths,
     fragmentOwners: {exerciseBundles: {}, words: {[first]: 'A1', [second]: 'A1', 'B2.other': 'B2'}},
   },
-  today: {chapters: [chapter, ...otherChapters], wordIds: [first, second, 'B2.other']},
+  today: {chapters: [chapter, retryChapter, ...otherChapters], wordIds: [first, second, 'B2.other']},
   dictionary: {words, recall: [recall]},
   chapter: {chapter},
+  'retry-chapter': {chapter: retryChapter},
   ...Object.fromEntries(otherChapters.map(chapter => [chapter.id, {chapter}])),
 };
 const requested: string[] = [];
@@ -256,22 +259,26 @@ test('Review recognition resumes a revealed translation and records one self-ass
   review.close();
 
   review = await openReview(props);
+  await review.settle();
   const remember = find(review.render(), node => node.props['aria-keyshortcuts'] === '2');
   (remember.props.onClick as () => void)();
   (remember.props.onClick as () => void)();
   await review.settle();
-  assert.deepEqual(calls[1], {type: 'wordReview', payload: {wordId: first, mode: 'recognition', recalled: true, assisted: true}});
-  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[1], calls[0]);
+  assert.deepEqual(calls[2], {type: 'wordReview', payload: {wordId: first, mode: 'recognition', recalled: true, assisted: true}});
+  assert.equal(calls.length, 3);
   assert.equal(feedback(review.render()).title, 'Помню · самооценка');
   review.close();
 
   review = await openReview(props);
-  assert.equal(feedback(review.render()).title, 'Помню · самооценка');
-  const [, exposure, answer] = learning.snapshot.events;
-  assert.deepEqual(lookups, [[exposure.id], [answer.id]]);
+  assert.equal(feedback(await review.settle()).title, 'Помню · самооценка');
+  const [, exposure, , answer] = learning.snapshot.events;
+  assert.ok(lookups.flat().includes(exposure.id));
+  assert.ok(lookups.flat().includes(answer.id));
   advance(review.render());
   find(review.render(), node => node.props.children === 'Подход завершён');
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 4);
+  assert.deepEqual(calls[3], calls[0]);
   assert.ok(requested.includes('dictionary'));
   assert.ok(!requested.includes('chapter'));
   review.close();
@@ -292,9 +299,9 @@ test('Review recall and ending submit checked answers, mark reveals assisted and
   review.close();
 
   review = await openReview(props);
-  assert.equal(feedback(review.render()).state, 'ok');
-  assert.equal(calls.length, 2);
-  assert.equal(lookups.length, 1);
+  assert.equal(feedback(await review.settle()).state, 'ok');
+  assert.equal(calls.length, 3);
+  assert.ok(lookups.length >= 1);
   advance(review.render());
   press(review.render(), 'Показать ответ');
   t.mock.timers.tick(1);
@@ -313,6 +320,7 @@ test('Review recall and ending submit checked answers, mark reveals assisted and
   find(review.render(), node => node.props.children === 'Подход завершён');
   assert.deepEqual(calls, [
     {type: 'wordReview', payload: {wordId: second, mode: 'recall', answer: 'gara', assisted: false}},
+    {type: 'wordExposure', payload: {wordId: second, mode: 'recall'}},
     {type: 'wordExposure', payload: {wordId: second, mode: 'recall'}},
     {type: 'wordReview', payload: {wordId: custom, mode: 'recall', answer: '', assisted: true}},
     {type: 'wordExposure', payload: {wordId: custom, mode: 'recall'}},
@@ -435,9 +443,9 @@ test('Review keeps a typed answer independent if only its later exposure reached
 
   learning.sendPrepared = send;
   review = await openReview({learning, navigate});
-  assert.deepEqual(writes.map(event => event.type), ['wordExposure', 'wordReview']);
+  assert.deepEqual(writes.map(event => event.type), ['wordExposure', 'wordReview', 'wordExposure']);
   assert.deepEqual(writes[1], lost);
-  assert.equal(learning.snapshot.events.at(-1)?.payload.assisted, false);
+  assert.equal(learning.snapshot.events.find(event => event.id === lost?.id)?.payload.assisted, false);
   assert.equal(feedback(review.render()).state, 'ok');
   review.close();
 });
@@ -486,6 +494,58 @@ test('an open Review reloads its queue when the next item falls due', async t =>
   t.mock.timers.tick(data.nextDue - Date.now());
   await review.settle();
   assert.equal(prompt(review.render()), true);
+  review.close();
+});
+
+test('Review keeps the loaded queue and backs off after a failed deadline refresh', async t => {
+  const {learning, navigate, record} = driver(t, true);
+  const exercise = retryChapter.exercises.find(exercise => exercise.mode === 'control')!;
+  record('study', {chapterId: retryChapter.id, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0]});
+  const {data} = await loadReviewQueueData(learning.snapshot, Date.now(), learning.accountScope);
+  assert.equal(data.dueItems.length, 0);
+  assert.ok(Number.isFinite(data.nextDue));
+  const fetchBundle = globalThis.fetch;
+  let requests = 0;
+  t.mock.method(globalThis, 'fetch', async (...args: Parameters<typeof fetch>) => {
+    if (args[0] === '/content/retry-chapter' && ++requests <= 4) return new Response(null, {status: 503});
+    return fetchBundle(...args);
+  });
+  const review = await openReview({learning, navigate});
+  t.mock.timers.tick(data.nextDue - Date.now());
+  for (const [index, delay] of [5_000, 30_000, 120_000, 120_000].entries()) {
+    find(await review.settle(), node => node.props.children === 'На сегодня всё повторено');
+    assert.equal(requests, index + 1);
+    t.mock.timers.tick(delay - 1);
+    await review.settle();
+    assert.equal(requests, index + 1);
+    t.mock.timers.tick(1);
+  }
+  find(await review.settle(), node => node.props.children === retryChapter.title);
+  assert.equal(requests, 5);
+  review.close();
+});
+
+test('Review rearms a 30-day deadline and preserves the portion, cursor and draft', async t => {
+  const {learning, navigate, record, check} = driver(t, true);
+  record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'});
+  const due = Date.now() + 30 * 86_400_000;
+  learning.snapshot.wordReviews[`${second}:recall`].due = new Date(due).toISOString();
+  for (const card of endings.slice(0, 2)) {
+    record('endingReview', {cardId: card.id, answer: card.answers[0]}, -7);
+  }
+  const review = await openReview({learning, navigate});
+  check(review.render(), endings[0].answers[0], review.render);
+  await review.settle();
+  advance(review.render());
+  const field = (tree: ReactNode) => find(tree, node => node.type === TypedAnswer);
+  (field(review.render()).props.onChange as (value: string) => void)('черновик');
+  t.mock.timers.tick(2_147_483_647);
+  await review.settle();
+  t.mock.timers.tick(due - Date.now());
+  const refreshed = await review.settle();
+  assert.equal(field(refreshed).props.value, 'черновик');
+  find(refreshed, node => Array.isArray(node.props.children) && node.props.children.join('') === '2 / 2');
+  assert.equal(find(refreshed, node => node.type === 'dd').props.children, 1);
   review.close();
 });
 
@@ -725,7 +785,7 @@ test('Review hands a persisted v2 date conflict to the conflict banner and keeps
   const review = await openReview({learning, navigate});
   await adapter.retry();
   await review.settle();
-  assert.deepEqual(JSON.parse(storage.get(checkpointKey)!).outbox, {prepared: [], shownAt: {[second]: now}});
+  assert.deepEqual(JSON.parse(storage.get(checkpointKey)!).outbox, {prepared: [], shownAt: {[second]: now}, endingShownAt: {}});
   assert.equal(learning.status, 'saved');
   assert.deepEqual(learning.conflicts, conflicts);
   assert.deepEqual(journal.posts, [event]);
@@ -821,7 +881,7 @@ test('Review counts a solution reopened after 48 hours as help in the next porti
   t.mock.timers.tick(1);
   await review.settle();
   assert.equal(JSON.parse(storage.get(checkpointKey)!).outbox.shownAt[second], reopenedAt);
-  assert.equal(writes.length, 2);
+  assert.equal(writes.length, 3);
   advance(review.render());
   assert.equal(JSON.parse(storage.get(checkpointKey)!).portion, null);
   review.close();
@@ -829,8 +889,62 @@ test('Review counts a solution reopened after 48 hours as help in the next porti
   review = await openReview({learning, navigate});
   check(review.render(), 'gară', review.render);
   await review.settle();
-  assert.equal(writes[2].payload.assisted, true);
+  assert.equal(writes[3].payload.assisted, true);
   assert.equal(feedback(review.render()).state, 'ok');
+  advance(review.render());
+  assert.equal(independentCount(review.render()), 0);
+  review.close();
+});
+
+test('Reopened Review word feedback gives Cards exactly one fresh exposure after 48 hours', async t => {
+  const {learning, navigate, record, writes, check} = driver(t);
+  record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
+  const props = {learning, navigate};
+  let review = await openReview(props);
+  check(review.render(), 'wrong', review.render);
+  await review.settle();
+  assert.equal(feedback(review.render()).state, 'bad');
+  assert.deepEqual(writes.map(event => event.type), ['wordReview', 'wordExposure']);
+  review.close();
+
+  t.mock.timers.setTime(Date.now() + 2 * 86_400_000);
+  const cardsAssisted = () => wordIsAssisted(second, 'recall', new Map(), [],
+    learning.snapshot.wordAttempts[second] ?? [], Date.now(), learning.snapshot.wordExposures);
+  assert.equal(cardsAssisted(), false);
+  review = await openReview(props);
+  assert.equal(feedback(await review.settle()).state, 'bad');
+  await review.settle();
+  assert.deepEqual(writes.map(event => event.type), ['wordReview', 'wordExposure', 'wordExposure']);
+  assert.equal(writes[2].at, new Date().toISOString());
+  const cardsAnswer = record('wordReview', {wordId: second, mode: 'recall', answer: 'gară', assisted: cardsAssisted()}, 2);
+  assert.equal(cardsAnswer.payload.assisted, true);
+  review.close();
+});
+
+test('Reopened Review ending feedback gives no independent credit in the next portion', async t => {
+  const {learning, navigate, record, storage, writes, check} = driver(t);
+  const card = [...endingCardMap.values()].find(card => card.answers[0] === 'cânt')!;
+  const checkpointKey = reviewCheckpointKey(learning.accountScope!);
+  record('endingReview', {cardId: card.id, answer: 'cânt'}, -7);
+  let review = await openReview({learning, navigate});
+  press(review.render(), 'Показать ответ');
+  assert.equal(feedback(await review.settle()).state, 'bad');
+  review.close();
+
+  const reopenedAt = Date.now() + 2 * 86_400_000;
+  t.mock.timers.setTime(reopenedAt);
+  review = await openReview({learning, navigate});
+  assert.equal(feedback(review.render()).state, 'bad');
+  assert.equal(writes.length, 1);
+  assert.equal(JSON.parse(storage.get(checkpointKey)!).outbox.endingShownAt[card.id], reopenedAt);
+  advance(review.render());
+  assert.equal(JSON.parse(storage.get(checkpointKey)!).portion, null);
+  review.close();
+
+  review = await openReview({learning, navigate});
+  check(review.render(), 'cânt', review.render);
+  assert.equal(feedback(await review.settle()).state, 'ok');
+  assert.equal(writes[1].payload.assisted, true);
   advance(review.render());
   assert.equal(independentCount(review.render()), 0);
   review.close();

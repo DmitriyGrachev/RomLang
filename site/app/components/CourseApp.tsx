@@ -139,7 +139,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'reference':return loc.id?<ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>:<Suspense fallback={screenFallback}><ReferencePage navigate={navigate}/></Suspense>;
    case 'legacy-textbook':return <DeepReference navigate={navigate}/>;
    case 'legacy-reference':return <ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>;
-   case 'progress':return <Suspense fallback={screenFallback}><ProgressPage learning={learning} navigate={navigate}/></Suspense>;
+   case 'progress':return <Suspense fallback={screenFallback}><ProgressPage accountScope={accountScope} learning={learning} navigate={navigate}/></Suspense>;
    case 'legacy-progress':return <><ProgressOverview learning={learning} navigate={navigate}/><details className="workspace-more"><summary>Подробный журнал, навыки и история ответов</summary><StudyProgress learning={learning} navigate={navigate}/></details><details className="workspace-more"><summary>Экспорт, восстановление истории и прежний курс</summary><ProgressView learning={learning} navigate={navigate}/></details></>;
    case 'mission':return <MissionView key={loc.id} id={loc.id||'MISSION.A1.1'} learning={learning} navigate={navigate}/>;
    case 'exam-lab':return <ExamLab id={loc.id} learning={learning} navigate={navigate}/>;
