@@ -12,8 +12,8 @@ import {reviewCheckpointKey} from '../../lib/course/round-checkpoint.ts';
 import type {LearningEvent, Level, WordRecallItem} from '../../lib/course/types.ts';
 import {
   gradeGuestReview, guestReviewSnapshot, loadReviewQueueData, parseReviewCheckpoint, prepareReviewAnswer,
-  hasReviewHelp, newReviewCheckpoint, recentReviewHelp, reviewOutcome, reviewPortion, reviewTarget, settleReviewCheckpoint,
-  withReviewRedisplay, withReviewWrites, type ReviewCheckpoint, type ReviewPortion,
+  hasReviewHelp, isReviewPortionRecent, newReviewCheckpoint, recentReviewHelp, reviewOutcome, reviewPortion, reviewTarget,
+  settleReviewCheckpoint, withReviewHelpShown, withReviewWrites, type ReviewCheckpoint, type ReviewPortion,
 } from '../../lib/course/view-data/review.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
@@ -84,7 +84,8 @@ function ReviewScreen({learning, navigate}: Props) {
         }
       } catch {
         if (!active) return;
-        setLoaded(previous => previous ?? new Error('Не удалось загрузить очередь.'));
+        setLoaded(previous => previous && !(previous instanceof Error) && previous.data.hasHistory
+          ? previous : new Error('Не удалось загрузить очередь.'));
         timer = setTimeout(load, queueRetryDelays[Math.min(failures++, queueRetryDelays.length - 1)]);
       }
     }
@@ -149,9 +150,11 @@ function useReviewProgress(
   const {lookupReceipts, retry, sendPrepared, whenQueued, conflicts, pendingEventIds, status, snapshot,
     hasPending, hasSnapshot, hasServerSnapshot} = learning;
   const [checkpoint, setCheckpoint] = useState(() => {
-    if (!storageKey) return guestCheckpoint;
+    const now = Date.now();
+    if (!storageKey) return isReviewPortionRecent(guestCheckpoint.portion, now)
+      ? guestCheckpoint : {...guestCheckpoint, portion: null};
     try {
-      return parseReviewCheckpoint(sessionStorage.getItem(storageKey), Date.now());
+      return parseReviewCheckpoint(sessionStorage.getItem(storageKey), now);
     } catch {
       return newReviewCheckpoint();
     }
@@ -182,7 +185,10 @@ function useReviewProgress(
   }, [storageKey]);
 
   useEffect(() => {
-    if (!storageKey) return;
+    if (!storageKey) {
+      if (guestCheckpoint.portion && !current.current.portion) guestCheckpoint = current.current;
+      return;
+    }
     try {
       if (sessionStorage.getItem(storageKey) !== null) store(current.current);
     } catch {
@@ -195,33 +201,18 @@ function useReviewProgress(
     void retry().then(() => setAttempt(value => value + 1));
   }, [retry]);
 
-  const persistWrites = useCallback((next: ReviewCheckpoint, writes: LearningEvent[]) => {
-    store(next);
-    if (storageKey) {
-      for (const event of writes) fresh.current.add(event.id);
-    } else if (writes.length) {
-      guestEvents = [...guestEvents, ...writes];
-      onGuestEvents(guestEvents);
-    }
-  }, [storageKey, store, onGuestEvents]);
-
   const markHelpShown = useCallback((key: string) => {
     const previous = current.current;
     if (!previous.portion || previous.portion.keys[previous.portion.index] !== key) return;
-    // Older v3 checkpoints did not record the first visible frame of saved feedback.
-    const redisplayed = previous.shownHelpKey === undefined || previous.shownHelpKey === key;
-    const {outbox, events} = redisplayed ? withReviewRedisplay(previous.outbox, key, Date.now(), !storageKey)
-      : {outbox: previous.outbox, events: []};
-    const next = {...previous, outbox, shownHelpKey: key};
+    const next = {...previous, outbox: withReviewHelpShown(previous.outbox, key, Date.now())};
     try {
-      persistWrites(next, events);
+      store(next);
     } catch {
-      const local = {...next, outbox: {...outbox, prepared: previous.outbox.prepared}};
-      current.current = local;
-      setCheckpoint(local);
+      current.current = next;
+      setCheckpoint(next);
       setWriteError('Браузер не сохранил отметку о подсказке.');
     }
-  }, [persistWrites, storageKey]);
+  }, [store]);
 
   useEffect(() => {
     if (!storageKey || !checkpoint.outbox.prepared.length) return;
@@ -286,7 +277,7 @@ function useReviewProgress(
       if (!active) return;
 
       const previous = current.current;
-      const next = settleReviewCheckpoint(previous, received, new Set(rejected.keys()));
+      const next = settleReviewCheckpoint(previous, received, new Set(rejected.keys()), Date.now());
       if (next !== previous) store(next);
       if (rejected.size) {
         const deleted = previous.outbox.prepared.some(({event}) => rejected.get(event.id) === 'Неизвестное слово'
@@ -319,11 +310,18 @@ function useReviewProgress(
   function save(expected: ReviewPortion | null, next: ReviewPortion, writes: LearningEvent[]) {
     const previous = current.current;
     if (expected !== previous.portion) return false;
+    const now = Date.now();
+    const portion = {...next, updatedAt: now};
     const updated = writes.length
-      ? withReviewWrites(previous.outbox, next, next.keys[next.index], writes, Date.now(), !storageKey)
-      : {outbox: previous.outbox, portion: next};
-    const key = next.keys[next.index];
-    persistWrites({v: 3, ...updated, shownHelpKey: previous.shownHelpKey === key ? key ?? null : null}, writes);
+      ? withReviewWrites(previous.outbox, portion, portion.keys[portion.index], writes, now, !storageKey)
+      : {outbox: previous.outbox, portion};
+    store({v: 3, ...updated});
+    if (storageKey) {
+      for (const event of writes) fresh.current.add(event.id);
+    } else if (writes.length) {
+      guestEvents = [...guestEvents, ...writes];
+      onGuestEvents(guestEvents);
+    }
     setWriteError('');
     return true;
   }
@@ -340,7 +338,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   const {checkpoint, provisional, syncError, writeError, markHelpShown} = progress;
   const {outbox, portion: savedPortion} = checkpoint;
   const initialPortion = useMemo<ReviewPortion>(() => ({
-    startedAt: now, keys: data.items.map(item => item.key), previousKeys: [], shownWordIds: [], index: 0,
+    startedAt: now, updatedAt: now, keys: data.items.map(item => item.key), previousKeys: [], shownWordIds: [], index: 0,
     pendingIds: [], feedback: [],
   }), [data.items, now]);
   const portion = savedPortion ?? initialPortion;
@@ -373,8 +371,8 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   const [wordLoad, setWordLoad] = useState<{keys: string[]; contents: Map<string, WordDisplay> | Error} | null>(null);
   const dictionary = wordLoad?.keys === keys ? wordLoad.contents : null;
   const [dictionaryAttempt, setDictionaryAttempt] = useState(0);
-  const [draft, setDraft] = useState<{key: string | undefined; text: string}>();
-  const answer = draft?.key === key ? draft?.text ?? '' : '';
+  const [unsavedDraft, setUnsavedDraft] = useState<{key: string | undefined; text: string}>();
+  const answer = (unsavedDraft?.key === key ? unsavedDraft?.text : undefined) ?? portion.draft ?? '';
   const [error, setError] = useState('');
   const panel = useRef<HTMLDivElement>(null);
   const remember = useRef<HTMLButtonElement>(null);
@@ -440,8 +438,8 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
 
   function next() {
     if (!key) return false;
-    const saved = save({...portion, index: cursor + 1});
-    if (saved) setDraft(undefined);
+    const saved = save({...portion, index: cursor + 1, draft: undefined});
+    if (saved) setUnsavedDraft(undefined);
     return saved;
   }
 
@@ -510,7 +508,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     const next = reviewPortion(data.dueItems, now, history);
     if (save({
       ...initialPortion, keys: next.items.map(item => item.key), previousKeys: history,
-    }, [], true)) setDraft(undefined);
+    }, [], true)) setUnsavedDraft(undefined);
   }
 
   if (!savedPortion && !data.hasHistory && storageKey && !outbox.prepared.length) {
@@ -587,8 +585,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
         if (event.key === 'Enter' && !isLessonShortcut(event.nativeEvent)) event.preventDefault();
       }}>
         <TypedAnswer value={answer} onChange={value => {
-          if (!savedPortion) save(portion);
-          setDraft({key, text: value});
+          setUnsavedDraft(save({...portion, draft: value}) ? undefined : {key, text: value});
         }} />
         <div className="rl-review-actions">
           <Button type="submit" variant="primary" disabled={!answer.trim()}>Проверить</Button>

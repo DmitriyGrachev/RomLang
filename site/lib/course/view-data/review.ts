@@ -141,10 +141,12 @@ type ReviewWrite = {key: string; event: LearningEvent};
 type LegacyReviewWrite = ReviewWrite & {confirmed?: true};
 export type ReviewPortion = {
   startedAt: number;
+  updatedAt: number;
   keys: string[];
   previousKeys: string[];
   shownWordIds: string[];
   index: number;
+  draft?: string;
   pendingIds: string[];
   feedback: ReviewWrite[];
 };
@@ -153,9 +155,16 @@ export type ReviewOutbox = {
   shownAt: Record<string, number>;
   endingShownAt: Record<string, number>;
 };
-export type ReviewCheckpoint = {v: 3; outbox: ReviewOutbox; portion: ReviewPortion | null; shownHelpKey?: string | null};
+export type ReviewCheckpoint = {v: 3; outbox: ReviewOutbox; portion: ReviewPortion | null};
 
+export const reviewPortionResumeMs = 30 * 60_000;
 const helpAge = 86_400_000;
+
+export function isReviewPortionRecent(portion: ReviewPortion | null, now: number) {
+  if (!portion || !Number.isFinite(portion.updatedAt)) return false;
+  const age = now - portion.updatedAt;
+  return age >= -2 * 60_000 && age <= reviewPortionResumeMs;
+}
 
 export function newReviewCheckpoint(): ReviewCheckpoint {
   return {v: 3, outbox: {prepared: [], shownAt: {}, endingShownAt: {}}, portion: null};
@@ -184,21 +193,19 @@ export function parseReviewCheckpoint(raw: string | null, now: number): ReviewCh
     }
     const portion = saved.v === 3 && validReviewPortion(saved.portion, prepared, now) ? saved.portion : null;
     const endingShownAt = recentReviewHelp(saved.v === 3 ? saved.outbox?.endingShownAt : undefined, now);
-    const shownHelpKey = saved.v === 3 && portion ? saved.shownHelpKey : null;
-    return {v: 3, outbox: {prepared: [...prepared.values()], shownAt: recentReviewHelp(shownAt, now), endingShownAt},
-      portion, shownHelpKey};
+    return {v: 3, outbox: {prepared: [...prepared.values()], shownAt: recentReviewHelp(shownAt, now), endingShownAt}, portion};
   } catch {
     return newReviewCheckpoint();
   }
 }
 
 function validReviewPortion(portion: ReviewPortion | null, prepared: ReadonlyMap<string, ReviewWrite>, now: number) {
-  if (!portion || !Number.isFinite(portion.startedAt) || portion.startedAt > now + 60_000
-    || now - portion.startedAt > 7 * helpAge
+  if (!portion || !Number.isFinite(portion.startedAt) || !isReviewPortionRecent(portion, now)
     || !Array.isArray(portion.keys) || !portion.keys.length || portion.keys.length > reviewPortionMaxItems
     || !Array.isArray(portion.previousKeys) || !Array.isArray(portion.shownWordIds)
     || !portion.shownWordIds.every(id => typeof id === 'string' && id.length > 0 && id.length <= 100)
     || !Number.isInteger(portion.index) || portion.index < 0 || portion.index >= portion.keys.length
+    || (portion.draft !== undefined && typeof portion.draft !== 'string')
     || !Array.isArray(portion.pendingIds) || !Array.isArray(portion.feedback)) return false;
   const keys = new Set(portion.keys);
   const allKeys = new Set([...keys, ...portion.previousKeys]);
@@ -267,21 +274,13 @@ export function withReviewWrites(
 
 type ReviewAnswerTarget = Exclude<ReturnType<typeof reviewTarget>, undefined | {kind: 'objective'}>;
 
-export function withReviewRedisplay(outbox: ReviewOutbox, key: string, now: number, guest: boolean) {
+export function withReviewHelpShown(outbox: ReviewOutbox, key: string, now: number): ReviewOutbox {
   const target = reviewTarget(key);
-  if (!target || target.kind === 'objective') return {outbox, events: []};
+  if (!target || target.kind === 'objective') return outbox;
   if (target.kind === 'ending') return {
-    outbox: {...outbox, endingShownAt: {...outbox.endingShownAt, [target.refId]: now}},
-    events: [],
+    ...outbox, endingShownAt: {...outbox.endingShownAt, [target.refId]: now},
   };
-  const event = newLearningEvent('wordExposure', {wordId: target.refId, mode: 'recall'}, new Date(now).toISOString());
-  return {
-    outbox: {
-      ...outbox, shownAt: {...outbox.shownAt, [target.refId]: now},
-      prepared: guest ? outbox.prepared : [...outbox.prepared, {key, event}],
-    },
-    events: [event],
-  };
+  return {...outbox, shownAt: {...outbox.shownAt, [target.refId]: now}};
 }
 
 export function hasReviewHelp(outbox: ReviewOutbox, portion: ReviewPortion, target: ReviewAnswerTarget, now: number) {
@@ -291,7 +290,7 @@ export function hasReviewHelp(outbox: ReviewOutbox, portion: ReviewPortion, targ
 }
 
 export function settleReviewCheckpoint(
-  checkpoint: ReviewCheckpoint, received: ReadonlyMap<string, LearningEvent>, rejected: ReadonlySet<string>,
+  checkpoint: ReviewCheckpoint, received: ReadonlyMap<string, LearningEvent>, rejected: ReadonlySet<string>, now: number,
 ): ReviewCheckpoint {
   const {outbox, portion} = checkpoint;
   const attached = new Set(portion?.pendingIds);
@@ -311,7 +310,8 @@ export function settleReviewCheckpoint(
   return {
     ...checkpoint, outbox: {...outbox, prepared},
     portion: portion && pendingIds && pendingIds.length !== portion.pendingIds.length
-      ? {...portion, pendingIds, feedback, index: portion.index + Number(skip)}
+      ? {...portion, updatedAt: now, pendingIds, feedback, index: portion.index + Number(skip),
+        draft: skip ? undefined : portion.draft}
       : portion,
   };
 }
