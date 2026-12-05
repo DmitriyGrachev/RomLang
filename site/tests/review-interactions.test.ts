@@ -3,10 +3,15 @@ import {register} from 'node:module';
 import {after, before, test, type TestContext} from 'node:test';
 import {isValidElement, type ReactElement, type ReactNode} from 'react';
 import type {Learning} from '../app/components/useLearning';
+import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
 import {deepChapters} from '../lib/course/deep.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
+import type {LearningCache} from '../lib/course/learning-cache.ts';
 import {InvalidEventError} from '../lib/course/learning-errors.ts';
-import {createAccumulator, emptySnapshot, validateEvent, type Catalog} from '../lib/course/records.ts';
+import {eventsByIds} from '../lib/course/learning-io.ts';
+import {MemoryLearningStore} from '../lib/course/learning-store.ts';
+import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
+import {createAccumulator, emptySnapshot, validateEvent, withGradingData, type Catalog} from '../lib/course/records.ts';
 import {reviewCheckpointKey} from '../lib/course/round-checkpoint.ts';
 import {createLearningSync, v1LearningAdapter} from '../lib/course/sync.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
@@ -119,6 +124,50 @@ function driver(t: TestContext, mockTimeouts = false) {
     t.mock.timers.tick(1);
   }
   return {learning, navigate, destinations, calls, writes, record, lookups, storage, window, check};
+}
+
+function reviewJournal(learning: Learning) {
+  const grading = withGradingData(catalog);
+  const server = new MemoryLearningStore();
+  const user = learning.accountScope!;
+  const disk: Awaited<ReturnType<LearningCache['read']>> = {base: null, pending: [], conflicts: []};
+  const cache: LearningCache = {
+    read: async () => ({...disk}),
+    readQueue: async () => ({pending: disk.pending, conflicts: disk.conflicts}),
+    readReceipts: async () => [],
+    update: async ({base, add = [], remove = [], addedConflicts = []}) => {
+      if (base) disk.base = base;
+      disk.pending = [...disk.pending, ...add].filter(event => !remove.includes(event.id));
+      disk.conflicts = [...disk.conflicts, ...addedConflicts];
+      return true;
+    },
+  };
+  const posts: LearningEvent[] = [];
+  const post = (events: LearningEvent[], baseRevision: number) =>
+    postEventsV2(server, user, grading, {events, baseRevision}, new Date().toISOString());
+  const transport: LearningTransportV2 = {
+    load: async () => ({envelope: (await getStateV2(server, user, grading)).envelope, etag: null}),
+    save: async (events, revision) => {
+      posts.push(...events);
+      try {
+        return await post(events, revision);
+      } catch (problem) {
+        if (!(problem instanceof InvalidEventError)) throw problem;
+        throw Object.assign(problem, {status: 400, code: 'invalid_event'});
+      }
+    },
+    receipts: ids => eventsByIds(server, user, ids),
+    exportPage: async () => { throw new Error('Unexpected export'); },
+    importBatch: async () => { throw new Error('Unexpected import'); },
+  };
+  async function connect() {
+    const adapter = createLearningSyncV2(transport, grading, () => cache);
+    await adapter.initialize();
+    Object.assign(learning, adapter, adapter.getState());
+    const unsubscribe = adapter.subscribe(() => Object.assign(learning, adapter.getState()));
+    return {adapter, unsubscribe};
+  }
+  return {cache, connect, post, posts, transport};
 }
 
 type Node = ReactElement<Record<string, unknown>>;
@@ -581,10 +630,99 @@ test('Review resets a future v2 portion and replays its original answer when the
   await review.settle();
   assert.equal(writes[0].payload.assisted, true);
   assert.equal(writes.some(write => write.id === event.id), false);
-  learning.conflicts = [{event, reason: 'Некорректная дата'}];
   t.mock.timers.tick(120_000);
   await review.settle();
   assert.deepEqual(writes.filter(write => write.id === event.id), [event]);
+  review.close();
+});
+
+test('Review keeps both writes when receipts succeed but cached history predates a custom card', async t => {
+  const {learning, navigate, record, storage, check} = driver(t);
+  const journal = reviewJournal(learning);
+  const earlier = record('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]});
+  await journal.post([earlier], 0);
+  await journal.cache.update({base: (await journal.transport.load(null))!});
+  const card = record('customCard', {cardId: custom, action: 'upsert', ro: 'bună', ru: 'привет'}, -12);
+  const due = record('wordReview', {wordId: custom, mode: 'recall', answer: 'bună'}, -11);
+  await journal.post([card, due], 1);
+  const checkpointKey = reviewCheckpointKey(learning.accountScope!);
+  let review = await openReview({learning, navigate});
+  check(review.render(), 'bună', review.render);
+  const {prepared} = JSON.parse(storage.get(checkpointKey)!).outbox;
+  review.close();
+
+  const load = journal.transport.load;
+  let offline = true;
+  journal.transport.load = async etag => {
+    if (offline) throw new Error('История недоступна');
+    return load(etag);
+  };
+  const receipts = t.mock.method(journal.transport, 'receipts');
+  const {adapter, unsubscribe} = await journal.connect();
+  t.after(unsubscribe);
+  assert.equal(learning.hasSnapshot, true);
+  assert.equal(learning.hasServerSnapshot, false);
+  assert.equal(learning.snapshot.customCards[custom], undefined);
+  review = await openReview({learning, navigate});
+  const ids = prepared.map(({event}: {event: LearningEvent}) => event.id);
+  assert.deepEqual(receipts.mock.calls[0].arguments[0], ids);
+  assert.deepEqual(await receipts.mock.calls[0].result, []);
+  assert.deepEqual(JSON.parse(storage.get(checkpointKey)!).outbox.prepared, prepared);
+  assert.equal(journal.posts.length, 0);
+
+  offline = false;
+  press(review.render(), 'Повторить');
+  await review.settle();
+  await adapter.retry();
+  await review.settle();
+  assert.equal(learning.hasServerSnapshot, true);
+  assert.deepEqual(journal.posts.map(event => event.id), ids);
+  assert.deepEqual(JSON.parse(storage.get(checkpointKey)!).outbox.prepared, []);
+  assert.equal(feedback(review.render()).state, 'ok');
+  review.close();
+});
+
+test('Review hands a persisted v2 date conflict to the conflict banner and keeps its help', async t => {
+  const {learning, navigate, record, storage} = driver(t);
+  const journal = reviewJournal(learning);
+  const due = record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
+  await journal.post([due], 0);
+  const now = Date.now();
+  const future = now + 120_000;
+  const key = `word:${second}:recall`;
+  const event: LearningEvent = {id: 'date-conflict', type: 'wordReview', at: new Date(future).toISOString(),
+    payload: {wordId: second, mode: 'recall', answer: 'gară', assisted: true}};
+  const checkpointKey = reviewCheckpointKey(learning.accountScope!);
+  storage.set(checkpointKey, JSON.stringify({
+    v: 3, outbox: {prepared: [{key, event}], shownAt: {[second]: now}}, portion: null,
+  }));
+  await journal.cache.update({add: [event]});
+  const first = await journal.connect();
+  const conflicts = [{event, reason: 'Некорректная дата'}];
+  assert.deepEqual((await journal.cache.readQueue()).conflicts, conflicts);
+  assert.deepEqual(journal.posts, [event]);
+  first.unsubscribe();
+
+  t.mock.timers.setTime(future);
+  const {adapter, unsubscribe} = await journal.connect();
+  t.after(unsubscribe);
+  const review = await openReview({learning, navigate});
+  await adapter.retry();
+  await review.settle();
+  assert.deepEqual(JSON.parse(storage.get(checkpointKey)!).outbox, {prepared: [], shownAt: {[second]: now}});
+  assert.equal(learning.status, 'saved');
+  assert.deepEqual(learning.conflicts, conflicts);
+  assert.deepEqual(journal.posts, [event]);
+  review.close();
+});
+
+test('Review status counts an unsaved answer and its exposure as two records', async t => {
+  const {learning, navigate, record, check} = driver(t);
+  record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
+  const review = await openReview({learning, navigate});
+  check(review.render(), 'gară', review.render);
+  find(review.render(), node => node.props.role === 'status'
+    && Array.isArray(node.props.children) && node.props.children.join('') === 'Записей ждут сохранения: 2');
   review.close();
 });
 
@@ -646,6 +784,39 @@ test('Review restores help for both directions throughout the same portion', asy
   await review.settle();
   assert.equal(writes.find(event => event.type === 'wordReview' && event.payload.mode === 'recall')?.payload.assisted, true);
   assert.equal(feedback(review.render()).state, 'ok');
+  review.close();
+});
+
+test('Review counts a solution reopened after 48 hours as help in the next portion', async t => {
+  const {learning, navigate, record, writes, check, storage} = driver(t);
+  record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -7);
+  const checkpointKey = reviewCheckpointKey(learning.accountScope!);
+  let review = await openReview({learning, navigate});
+  check(review.render(), 'wrong', review.render);
+  await review.settle();
+  assert.equal(feedback(review.render()).state, 'bad');
+  assert.equal(writes.length, 2);
+  review.close();
+
+  const reopenedAt = Date.now() + 2 * 86_400_000;
+  t.mock.timers.setTime(reopenedAt);
+  review = await openReview({learning, navigate});
+  assert.equal(feedback(review.render()).state, 'bad');
+  t.mock.timers.tick(1);
+  await review.settle();
+  assert.equal(JSON.parse(storage.get(checkpointKey)!).outbox.shownAt[second], reopenedAt);
+  assert.equal(writes.length, 2);
+  advance(review.render());
+  assert.equal(JSON.parse(storage.get(checkpointKey)!).portion, null);
+  review.close();
+
+  review = await openReview({learning, navigate});
+  check(review.render(), 'gară', review.render);
+  await review.settle();
+  assert.equal(writes[2].payload.assisted, true);
+  assert.equal(feedback(review.render()).state, 'ok');
+  advance(review.render());
+  assert.equal(independentCount(review.render()), 0);
   review.close();
 });
 

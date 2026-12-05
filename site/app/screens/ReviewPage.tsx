@@ -121,7 +121,7 @@ function reviewSaveStatus(progress: ReturnType<typeof useReviewProgress>, learni
   const count = progress.checkpoint.outbox.prepared.length;
   if (!count) return null;
   return <div>
-    <p role="status">Ответов ждут сохранения: {count}</p>
+    <p role="status">Записей ждут сохранения: {count}</p>
     {!checking && progress.syncError && <p role="status">{progress.syncError}</p>}
     {(progress.syncError || learning.status === 'error' || learning.recoveryWarning) &&
       <Button data-autofocus={checking ? '' : undefined} onClick={progress.retryWrites}>
@@ -133,7 +133,8 @@ function reviewSaveStatus(progress: ReturnType<typeof useReviewProgress>, learni
 function useReviewProgress(
   learning: Learning, storageKey: string | null, onGuestEvents: (events: LearningEvent[]) => void,
 ) {
-  const {lookupReceipts, retry, sendPrepared, whenQueued, conflicts, pendingEventIds, status, snapshot, hasSnapshot} = learning;
+  const {lookupReceipts, retry, sendPrepared, whenQueued, conflicts, pendingEventIds, status, snapshot,
+    hasPending, hasSnapshot, hasServerSnapshot} = learning;
   const [checkpoint, setCheckpoint] = useState(() => {
     if (!storageKey) return guestCheckpoint;
     try {
@@ -144,7 +145,6 @@ function useReviewProgress(
   });
   const current = useRef(checkpoint);
   const fresh = useRef(new Set<string>());
-  const clockRetryAt = useRef(new Map<string, number>());
   const [provisional, setProvisional] = useState<ReadonlyMap<string, LearningEvent>>(() => new Map());
   const queuedLocally = useRef(provisional);
   const [attempt, setAttempt] = useState(0);
@@ -178,21 +178,34 @@ function useReviewProgress(
     void retry().then(() => setAttempt(value => value + 1));
   }, [retry]);
 
+  const markHelpShown = useCallback((wordId: string) => {
+    const previous = current.current;
+    const {outbox} = previous;
+    const next = {...previous, outbox: {...outbox, shownAt: {...outbox.shownAt, [wordId]: Date.now()}}};
+    try {
+      store(next);
+    } catch {
+      current.current = next;
+      setCheckpoint(next);
+      setWriteError('Браузер не сохранил отметку о подсказке.');
+    }
+  }, [store]);
+
   useEffect(() => {
     if (!storageKey || !checkpoint.outbox.prepared.length) return;
     window.addEventListener('online', retryWrites);
     return () => window.removeEventListener('online', retryWrites);
   }, [storageKey, checkpoint.outbox.prepared.length, retryWrites]);
 
+  const {prepared} = checkpoint.outbox;
   useEffect(() => {
-    const {prepared} = checkpoint.outbox;
     if (!storageKey || !prepared.length || status === 'loading') return;
     let active = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
     async function reconcile() {
       const received = new Map<string, LearningEvent>();
       const queued = new Map<string, LearningEvent>();
-      const rejected = new Set<string>();
+      const rejected = new Map<string, string>();
       const conflicting = new Map(conflicts.map(({event, reason}) => [event.id, reason]));
       const ids = prepared.filter(({event: {id}}) => !fresh.current.has(id)
         && !(pendingEventIds?.has(id) && queuedLocally.current.has(id))).map(({event}) => event.id);
@@ -212,52 +225,48 @@ function useReviewProgress(
       let sent = false;
       let nextAt = Infinity;
       for (const {event} of prepared) {
-        if (received.has(event.id) || queued.has(event.id)) continue;
-        const isFresh = fresh.current.has(event.id);
-        const at = Date.parse(event.at);
+        if (received.has(event.id)) continue;
         const conflict = conflicting.get(event.id);
-        // Sync can have tried a recovered write before Review saw the clock change.
-        const clockConflict = conflict === 'Некорректная дата';
-        const readyAt = Math.max(at, clockConflict ? clockRetryAt.current.get(event.id) ?? at : at);
-        if (readyAt > Date.now()) {
-          nextAt = Math.min(nextAt, readyAt);
+        if (conflict !== undefined) {
+          rejected.set(event.id, conflict);
+          continue;
+        }
+        if (queued.has(event.id)) continue;
+        const at = Date.parse(event.at);
+        if (at > Date.now()) {
+          nextAt = Math.min(nextAt, at);
           continue;
         }
         if (!hasSnapshot) continue;
-        if (conflicting.has(event.id) && !clockConflict) {
-          rejected.add(event.id);
-          continue;
-        }
-        if (pendingEventIds?.has(event.id) || (!isFresh && lookupError)) continue;
+        if (pendingEventIds?.has(event.id) || (!fresh.current.has(event.id) && lookupError)) continue;
         try {
           queued.set(event.id, sendPrepared(event));
           sent = true;
           fresh.current.delete(event.id);
-          if (clockConflict) clockRetryAt.current.set(event.id, Date.now() + 60_000);
         } catch (problem) {
           if (!(problem instanceof InvalidEventError)) throw problem;
           if (at > Date.now()) nextAt = Math.min(nextAt, at);
-          else rejected.add(event.id);
+          // A cached or optimistic snapshot may be missing a card that still exists on the server.
+          else if (hasServerSnapshot && !hasPending) rejected.set(event.id, problem.message);
         }
       }
       const durable = !sent || await whenQueued();
       if (!active) return;
 
       const previous = current.current;
-      const next = settleReviewCheckpoint(previous, received, rejected);
+      const next = settleReviewCheckpoint(previous, received, new Set(rejected.keys()));
       if (next !== previous) store(next);
       if (rejected.size) {
-        const deleted = previous.outbox.prepared.some(({event}) => rejected.has(event.id)
+        const deleted = previous.outbox.prepared.some(({event}) => rejected.get(event.id) === 'Неизвестное слово'
           && typeof event.payload.wordId === 'string' && event.payload.wordId.startsWith('custom.'));
         setWriteError(deleted ? 'Карточка удалена — ответ не сохранён' : 'Ответ не сохранён. Можно продолжить повторение.');
       }
       if (queued.size || received.size || rejected.size) {
         const events = new Map(queuedLocally.current);
         for (const [id, event] of queued) events.set(id, event);
-        for (const id of [...received.keys(), ...rejected]) {
+        for (const id of [...received.keys(), ...rejected.keys()]) {
           events.delete(id);
           fresh.current.delete(id);
-          clockRetryAt.current.delete(id);
         }
         queuedLocally.current = events;
         setProvisional(events);
@@ -272,7 +281,7 @@ function useReviewProgress(
       if (active) setSyncError(problem instanceof Error ? problem.message : 'Не удалось сохранить подход.');
     });
     return () => { active = false; clearTimeout(timer); };
-  }, [storageKey, checkpoint.outbox, status, snapshot, hasSnapshot, pendingEventIds, conflicts,
+  }, [storageKey, prepared, status, snapshot, hasPending, hasSnapshot, hasServerSnapshot, pendingEventIds, conflicts,
     lookupReceipts, sendPrepared, whenQueued, store, attempt]);
 
   function save(expected: ReviewPortion | null, next: ReviewPortion, writes: LearningEvent[]) {
@@ -292,7 +301,7 @@ function useReviewProgress(
     return true;
   }
 
-  return {checkpoint, provisional, syncError, writeError, retryWrites, save};
+  return {checkpoint, provisional, syncError, writeError, retryWrites, markHelpShown, save};
 }
 
 function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props & {
@@ -301,7 +310,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   progress: ReturnType<typeof useReviewProgress>;
 }) {
   const {data, index, chapters, now} = loaded;
-  const {checkpoint, provisional, syncError, writeError} = progress;
+  const {checkpoint, provisional, syncError, writeError, markHelpShown} = progress;
   const {outbox, portion: savedPortion} = checkpoint;
   const initialPortion = useMemo<ReviewPortion>(() => ({
     startedAt: now, keys: data.items.map(item => item.key), previousKeys: [], shownWordIds: [], index: 0,
@@ -348,6 +357,18 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     ? custom ? (!custom.deleted ? {ro: custom.ro, ru: custom.ru, recall: {prompt: custom.ru, answers: [custom.ro]}} : undefined)
       : dictionary instanceof Map ? dictionary.get(target.refId) : undefined
     : undefined;
+  const solution = feedback?.grade.canonical || ending?.answers[0] || word?.recall?.answers[0];
+  const shownWordId = target?.kind === 'word' && (recognition
+    ? word && !checking && (revealed || feedback)
+    : feedback && !feedback.self && solution) ? target.refId : undefined;
+  const shownKey = shownWordId ? key : undefined;
+  const lastShownKey = useRef<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (lastShownKey.current === shownKey) return;
+    lastShownKey.current = shownKey;
+    if (shownWordId) markHelpShown(shownWordId);
+  }, [shownKey, shownWordId, markHelpShown]);
 
   useEffect(() => {
     const levels = new Set<Level>();
@@ -551,7 +572,6 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     </>;
   }
 
-  const solution = feedback?.grade.canonical || ending?.answers[0] || word?.recall?.answers[0];
   return <div className="rl-review-layout" ref={panel}>
     <Panel className="rl-review-card">
       {target && <header className="rl-review-card-heading">
