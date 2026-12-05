@@ -8,7 +8,8 @@
   "scripts": {
     "local:db": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 migrations apply DB --local --config wrangler.local.json --persist-to .wrangler/state",
     "local:start": "npm run local:db && node --import ./scripts/sites-env.mjs ./scripts/run-local.mjs",
-    "test:local": "node --test local/worker.test.mjs",
+    "local:restore": "node ./scripts/restore-local.mjs",
+    "test:local": "node --test local/worker.test.mjs tests/local-backup.test.mjs",
     "install:ci": "bash scripts/install-pnpm.sh",
     "dev": "node --experimental-strip-types scripts/run-framework.mjs dev",
     "build": "node --experimental-strip-types scripts/run-framework.mjs build",

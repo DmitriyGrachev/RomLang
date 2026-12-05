@@ -179,3 +179,19 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.rl-progress-backup {
+  display: grid;
+  gap: .5rem;
+}
+
+.rl-progress-backup-note {
+  color: var(--rl-ds-ink-2);
+  font-size: .875rem;
+}
+
+.rl-progress-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import type { ActiveStudySession } from '../../lib/course/active-study-session.ts';
 import { ContentLoadError } from '../../lib/course/content-client.ts';
+import { backupReminderDue, browserLocalStorage, readLastBackup } from '../../lib/course/backup.ts';
 import { russianCount } from '../../lib/course/curriculum.ts';
 import { isLessonShortcut } from '../../lib/course/ds-keyboard.ts';
 import { readingStorage } from '../../lib/course/reading-place.ts';
@@ -19,8 +20,8 @@ import { SayButton } from '../ds/SayButton.tsx';
 import '../ds/tokens.css';
 import './today.css';
 
-export function TodayPageContent({ data, navigate, retryReview }: {
-  data: TodayData; navigate: Navigate; retryReview?: () => void;
+export function TodayPageContent({ data, navigate, retryReview, backupReminder }: {
+  data: TodayData; navigate: Navigate; retryReview?: () => void; backupReminder?: boolean;
 }) {
   const { next, done, firstLesson, plan, minutes } = data;
   const startButton = useRef<HTMLButtonElement>(null);
@@ -106,6 +107,10 @@ export function TodayPageContent({ data, navigate, retryReview }: {
               ))}
             </ol>
           </Panel>}
+          {backupReminder && <Panel className="rl-today-backup">
+            <p>Сделай резервную копию прогресса</p>
+            <Button onClick={() => navigate('progress')}>Открыть копию</Button>
+          </Panel>}
         </div>
 
         <aside className="rl-today-side" aria-label="Учебный прогресс">
@@ -186,13 +191,19 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
       daily: derived ? { derived, watermark: watermark ?? null } : undefined,
     });
   }, [loaded, snapshot, now, derived, watermark]);
+  const [lastBackup, setLastBackup] = useState<number | null | undefined>(undefined);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the per-browser backup date after hydration so the server render matches.
+  useEffect(() => setLastBackup(readLastBackup(browserLocalStorage(), accountScope)), [accountScope]);
+  const backupReminder = backupReminderDue({
+    accountScope, hasProgress: snapshot.events.length > 0, last: lastBackup ?? null, now: now.getTime(),
+  }) && lastBackup !== undefined;
   const nextReviewDue = data?.nextReviewDue ?? Infinity;
   useEffect(() => scheduleTodayReview(nextReviewDue, () => {
     setNow(new Date());
     setReviewRefresh(value => value + 1);
   }), [nextReviewDue, loaded]);
   if (data && loaded && 'content' in loaded) {
-    return <TodayPageContent data={data} navigate={navigate} retryReview={loaded.retryReview} />;
+    return <TodayPageContent data={data} navigate={navigate} retryReview={loaded.retryReview} backupReminder={backupReminder} />;
   }
 
   return (

@@ -4,6 +4,7 @@ import {Download,Upload,Check,BookOpen,Star,MessageCircle,Flag,ArrowRight} from 
 import {courseVersion,lessons,wordMap} from '../../lib/course/data';
 import {exerciseReport} from '../../lib/course/activity';
 import {readProgressFile} from '../../lib/course/progress-file';
+import {downloadProgressFile} from '../../lib/course/backup';
 import {wordReviewKey} from '../../lib/course/word-memory';
 import type {Learning} from './useLearning';
 import type {Navigate} from './CourseApp';
@@ -18,11 +19,8 @@ export default function ProgressView({learning,navigate}:{learning:Learning;navi
  const download=async()=>{
   setExporting(true);setNotice('');
   try{
-   const {events,conflicts,partial,partialReason}=await learning.exportProgress();
-   const data={format:'romana-progress',version:1,courseVersion,exportedAt:new Date().toISOString(),events,conflicts,...(partial?{partial:true,partialReason}:{})};
-   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
-   const a=document.createElement('a');a.href=url;a.download='romana-progress-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
-   if(partial)setNotice(partialReason);
+   const warning=await downloadProgressFile(()=>learning.exportProgress(),learning.accountScope);
+   if(warning)setNotice(warning);
   }catch(error){setNotice((error as Error).message)}finally{setExporting(false)}
  };
  const restore = async (file: File) => {
