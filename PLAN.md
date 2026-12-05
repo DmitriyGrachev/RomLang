@@ -17,6 +17,20 @@
 | 2 | Контент частями + сервер на компактном каталоге (Worker 6,57 → 4,18 МБ gzip) | ✅ PR #8 (30.11, одобрено владельцем) |
 | R3 | Редизайн, группа 1: каркас, «Сегодня», «Путь», пошаговый урок | ✅ PR #9 (05.12, одобрено владельцем) |
 
+## Волна 2 — редизайн, группа 2 (ветка `feat/r4-screens`, от `main` после PR #9)
+
+Спецификация: `site/docs/superpowers/specs/2026-12-05-r4-group2-screens.md`. Решения по умолчанию — её §6 (владелец может поменять).
+
+| # | Задача | Файлы (владение) | Статус |
+|---|---|---|---|
+| R4.1 | Повторение: единая очередь (слова, окончания, правила) + задания прежних уроков отдельной строкой | `lib/course/view-data/review.ts`, `review-queue.ts`, `app/screens/ReviewPage.tsx`, тесты | 🔨 Codex sol high |
+| R4.2 | Словарь: таблица по уровням, поиск, фильтры, срок повторения, карточка слова | `lib/course/view-data/dictionary.ts`, `app/screens/DictionaryPage.tsx`, тесты | 🔨 Codex sol medium |
+| R4.3 | Прогресс: главы по уровням, цели, навыки честными числами, активность | `lib/course/view-data/progress.ts`, `app/screens/ProgressPage.tsx`, тесты | 🔨 Codex sol medium |
+| R4.4 | Справочник: поиск + «Дополнительная практика и где она в пути» | `lib/course/view-data/reference.ts`, `app/screens/ReferencePage.tsx`, тесты | 🔨 Codex sol medium |
+| R4.5 | Сведение: `CourseApp`, счётчик меню и «Сегодня» из очереди, `legacy-review`/`legacy-progress`, браузер | координатор | ⏳ |
+
+Отложено, ждёт решения владельца: функции на ключе OpenAI (озвучка, ответ на вопрос преподавателю и др.).
+
 ## Волна 1 — редизайн, группа 1 (ветка `feat/r3-screens`, от PR #8)
 
 Спецификация: `site/docs/superpowers/specs/2026-11-30-r3-group1-screens.md`.
