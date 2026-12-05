@@ -112,3 +112,7 @@ test('import.meta.glob in a guarded module is rejected', () => {
 test('Progress screen and view data have catalog-free runtime imports', () => {
   assertCatalogFree(['app/screens/ProgressPage.tsx', 'lib/course/view-data/progress.ts']);
 });
+
+test('Reference and its view data have catalog-free runtime imports', () => {
+  assertCatalogFree(['app/screens/ReferencePage.tsx', 'lib/course/view-data/reference.ts']);
+});
