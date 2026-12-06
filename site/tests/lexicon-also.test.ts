@@ -113,3 +113,41 @@ test('old history replays to the same snapshot with alsoIds enrichment of severa
   assert.deepEqual(run(after), run(before));
   assert.deepEqual(after.map(word => word.id), before.map(word => word.id));
 });
+
+const citi: LexEntry = {
+  id: 'T.10', lemma: 'citi', stress: 'cití', ru: 'читать', pos: 'verb', level: 'A1', theme: 'study',
+  verb: {conjugation: 'IV', eu: 'citesc', el: 'citește', participle: 'citit'}, example: {ro: 'Citesc o carte.', ru: 'Я читаю книгу.'},
+};
+
+test('a card that holds a form of the lemma gets pos and forms but never the lemma stress', () => {
+  const infinitive = card('T.10', 'a citi');
+  const euForm = card('T.11', 'citesc', {ru: 'я читаю'});
+  const euWithStress = card('T.12', 'citești', {stress: 'cité-ști'});
+  const [lemmaCard, formCard, stressedForm] = mergeLexicon([infinitive, euForm, euWithStress], [{...citi, alsoIds: ['T.11', 'T.12']}]);
+  assert.equal(lemmaCard.stress, 'cití');
+  assert.equal(formCard.stress, '', 'the stress belongs to the lemma, not to the form on the card');
+  assert.equal(formCard.pos, 'глагол');
+  assert.equal(formCard.forms, 'IV спр.; eu citesc, el citește; причастие citit');
+  assert.equal(formCard.word, 'citesc');
+  assert.equal(formCard.ru, 'я читаю');
+  assert.equal(stressedForm.stress, 'cité-ști');
+});
+
+test('check:lexicon accepts a card that holds a form of the lemma and counts it as info', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'lexicon-form-'));
+  try {
+    cpSync(lexiconDir, dir, {recursive: true});
+    const entry = {...citi, id: 'A1.d044'};
+    writeFileSync(path.join(dir, 'cards-02.json'), JSON.stringify([{...entry, alsoIds: ['ACA.A1.06.w4']}]));
+    const ok = runValidator('--dir', dir);
+    assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+    assert.match(ok.stdout, /cards that hold a form of the lemma: [1-9]/);
+    assert.match(ok.stdout, /card ACA\.A1\.06\.w4 holds form «citesc» of lemma «citi»/);
+    writeFileSync(path.join(dir, 'cards-02.json'), JSON.stringify([{...entry, alsoIds: ['A1.d006']}]));
+    const broken = runValidator('--dir', dir);
+    assert.notEqual(broken.status, 0);
+    assert.match(broken.stdout + broken.stderr, /alsoIds A1\.d006: card word «profesor» has a different lemma/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});

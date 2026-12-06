@@ -2,7 +2,7 @@
 // Usage: node --experimental-strip-types scripts/validate-lexicon.mjs [--dir <lexicon dir>]
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {POS_LABEL, POS_PLACEHOLDER, lexiconForms} from '../lib/course/lexicon.ts';
+import {POS_LABEL, POS_PLACEHOLDER, cardHoldsForm, lexiconForms} from '../lib/course/lexicon.ts';
 import {LEVELS, isSingleWord, lemmaKey, loadBaseDictionary, loadDeepChapters, loadLexiconFiles, normalize, plain} from './lexicon-shared.mjs';
 
 export const POS = ['noun', 'verb', 'adj', 'adv', 'pron', 'num', 'prep', 'conj', 'interj', 'part', 'expr'];
@@ -111,6 +111,8 @@ function checkGrammarFields(entry, error) {
 export function validateLexicon({files, baseDictionary, chapterIds}) {
   const errors = [];
   const warnings = [];
+  const warningKinds = {};
+  const infos = [];
   const entries = [];
   const baseById = new Map(baseDictionary.map(card => [card.id, card]));
   const baseLemmas = new Set(baseDictionary.map(card => lemmaKey(card.word)));
@@ -132,7 +134,16 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
     list.forEach((entry, index) => {
       const label = `${name}[${index}] ${entry?.id ?? '?'}`;
       const error = message => errors.push(`${label}: ${message}`);
-      const warn = message => warnings.push(`${label}: ${message}`);
+      const warn = (message, kind = 'other') => {
+        warnings.push(`${label}: ${message}`);
+        (warningKinds[kind] ??= []).push(`${label}: ${message}`);
+      };
+      // A card matches the entry when its word is the lemma or one of the entry's own forms.
+      const cardMatches = (card, role) => {
+        if (lemmaKey(card.word) === lemmaKey(entry.lemma)) return true;
+        if (cardHoldsForm(card.word, entry)) { infos.push(`${label}: ${role} card ${card.id} holds form «${card.word}» of lemma «${entry.lemma}»`); return true; }
+        return false;
+      };
       entries.push({...entry, file: stem});
       if (!entry || typeof entry !== 'object') return error('entry must be an object');
 
@@ -172,7 +183,7 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
           seenIds.add(id);
           const other = baseById.get(id);
           if (!other) error(`alsoIds ${id} does not exist in the current dictionary`);
-          else if (lemmaKey(other.word) !== lemmaKey(entry.lemma)) error(`alsoIds ${id}: card word «${other.word}» has a different lemma than «${entry.lemma}»`);
+          else if (!cardMatches(other, 'alsoIds')) error(`alsoIds ${id}: card word «${other.word}» has a different lemma than «${entry.lemma}»`);
         }
       }
       if (isNew) {
@@ -181,19 +192,19 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
         else if (match[1] !== entry.level) error(`id level ${match[1]} does not match level ${entry.level}`);
         if (baseById.has(entry.id)) error('id already exists in the card dictionary');
         const nearCard = basePlain.get(plain(lemmaKey(entry.lemma)));
-        if (nearCard && !baseLemmas.has(lemmaKey(entry.lemma))) warn(`lemma «${entry.lemma}» matches card «${nearCard}» once diacritics are ignored`);
+        if (nearCard && !baseLemmas.has(lemmaKey(entry.lemma))) warn(`lemma «${entry.lemma}» matches card «${nearCard}» once diacritics are ignored`, 'near homograph');
         if (baseLemmas.has(lemmaKey(entry.lemma))) error(`lemma «${entry.lemma}» already has a card; enrich it by its id instead of adding a new one`);
       } else {
         const card = baseById.get(entry.id);
         if (!card) error('enrichment id does not exist in the current dictionary');
-        else if (lemmaKey(card.word) !== lemmaKey(entry.lemma)) error(`lemma «${entry.lemma}» differs from card word «${card.word}»`);
+        else if (!cardMatches(card, 'main')) error(`lemma «${entry.lemma}» differs from card word «${card.word}» and is not one of the entry's forms`);
         else if (POS.includes(entry.pos)) {
           enrichments += 1;
           const filled = (value, placeholder) => nonEmpty(value) && value !== placeholder;
-          if (filled(card.stress) && card.stress !== entry.stress) warn(`card stress «${card.stress}» differs from entry «${entry.stress}» and is kept`);
-          if (filled(card.pos, POS_PLACEHOLDER) && card.pos !== POS_LABEL[entry.pos]) warn(`card pos «${card.pos}» differs from entry «${POS_LABEL[entry.pos]}» and is kept`);
+          if (filled(card.stress) && card.stress !== entry.stress && !cardHoldsForm(card.word, entry)) warn(`card stress «${card.stress}» differs from entry «${entry.stress}» and is kept`, 'card stress differs');
+          if (filled(card.pos, POS_PLACEHOLDER) && card.pos !== POS_LABEL[entry.pos]) warn(`card pos «${card.pos}» differs from entry «${POS_LABEL[entry.pos]}» and is kept`, 'card pos differs');
           const forms = lexiconForms(entry);
-          if (filled(card.forms) && forms && card.forms !== forms) warn(`card forms «${card.forms}» differ from entry «${forms}» and are kept`);
+          if (filled(card.forms) && forms && card.forms !== forms) warn(`card forms «${card.forms}» differ from entry «${forms}» and are kept`, 'card forms text differs');
         }
       }
 
@@ -202,7 +213,7 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
       if (seenLemmas.has(key)) error(`duplicate lemma+pos, already used by ${seenLemmas.get(key)}`);
       else {
         const near = plainLemmas.get(`${plain(lemmaKey(entry.lemma))}|${entry.pos}`);
-        if (near) warn(`lemma «${entry.lemma}» matches «${near.lemma}» (${near.id}) once diacritics are ignored; check that they are real homographs`);
+        if (near) warn(`lemma «${entry.lemma}» matches «${near.lemma}» (${near.id}) once diacritics are ignored; check that they are real homographs`, 'near homograph');
         seenLemmas.set(key, entry.id);
         plainLemmas.set(`${plain(lemmaKey(entry.lemma))}|${entry.pos}`, {id: entry.id, lemma: entry.lemma});
       }
@@ -222,7 +233,7 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
     });
   }
   if (enrichments) warnings.unshift(`${enrichments} enrichment entries: ru/example/level/theme kept only in the lexicon (cards keep their own; only empty stress, pos and forms are filled)`);
-  return {errors, warnings, entries};
+  return {errors, warnings, warningKinds, infos, entries};
 }
 
 const count = (items, pick) => {
@@ -253,7 +264,7 @@ function main() {
   const files = loadLexiconFiles(dir);
   const baseDictionary = loadBaseDictionary();
   const chapterIds = new Set(loadDeepChapters().map(chapter => chapter.id));
-  const {errors, warnings, entries} = validateLexicon({files, baseDictionary, chapterIds});
+  const {errors, warnings, warningKinds, infos, entries} = validateLexicon({files, baseDictionary, chapterIds});
   const totals = lemmaTotals(baseDictionary, entries);
   const newLemmas = entries.filter(entry => entry.id.startsWith('LX.'));
   console.log(`lexicon entries: ${entries.length} (new ${newLemmas.length}, enrichments ${entries.length - newLemmas.length})`);
@@ -261,10 +272,18 @@ function main() {
   console.log(`by theme: ${table(count(entries, entry => entry.theme))}`);
   console.log(`by pos:   ${table(count(entries, entry => entry.pos))}`);
   console.log(`unique lemmas (cards + lexicon): ${totals.single} single words, ${totals.expressions} expressions`);
+  if (infos.length) {
+    console.log(`\ncards that hold a form of the lemma: ${infos.length}`);
+    for (const message of infos.slice(0, 10)) console.log(`  - ${message}`);
+    if (infos.length > 10) console.log(`  ... and ${infos.length - 10} more`);
+  }
   if (warnings.length) {
-    console.log(`
-warnings (${warnings.length}, do not fail the check):`);
-    for (const message of warnings.slice(0, 50)) console.log(`  - ${message}`);
+    console.log(`\nwarnings (${warnings.length}, do not fail the check), by kind:`);
+    for (const [kind, list] of Object.entries(warningKinds)) console.log(`  ${kind}: ${list.length}`);
+    for (const [kind, list] of Object.entries(warningKinds)) {
+      console.log(`\n  [${kind}] first ${Math.min(10, list.length)} of ${list.length}:`);
+      for (const message of list.slice(0, 10)) console.log(`    - ${message}`);
+    }
   }
   if (errors.length) {
     console.error(`\nlexicon check failed (${errors.length}):`);

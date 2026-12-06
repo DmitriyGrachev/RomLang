@@ -1970,7 +1970,7 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
   assert.equal(authored, 473);
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    'b6a6d8fd840fa27fe295b5139086d3d24790148cc267049209b0b165587cdcba');
+    '356dd4a3bf2523bc17443c4b954917f3993796ed75413be5b752b5a4480c8758');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);

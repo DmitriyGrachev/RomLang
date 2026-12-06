@@ -76,8 +76,8 @@
       "definite": "banul"
     },
     "example": {
-      "ro": "Un ban este o sută dintr-un leu.",
-      "ru": "Бан — это одна сотая лея."
+      "ro": "Un leu are o sută de bani.",
+      "ru": "В одном лее сто бань."
     },
     "note": "Мн. ч. bani значит «деньги» и употребляется почти всегда: Nu am bani — «У меня нет денег»."
   },
@@ -85,7 +85,7 @@
     "id": "ACA.A1.09.w8",
     "lemma": "brânză",
     "stress": "brấnză",
-    "ru": "сыр; творог",
+    "ru": "сыр",
     "pos": "noun",
     "level": "A1",
     "theme": "food",
@@ -98,13 +98,13 @@
       "ro": "Mănânc pâine cu brânză.",
       "ru": "Я ем хлеб с сыром."
     },
-    "note": "Мн. ч. brânzeturi — «сорта сыра»; в обычной речи brânza — неисчисляемое."
+    "note": "Творог — brânză de vaci. Мн. ч. brânzeturi — «сорта сыра»; в обычной речи brânza — неисчисляемое."
   },
   {
     "id": "ACA.A1.07.w9",
     "lemma": "bucată",
     "stress": "bucátă",
-    "ru": "штука",
+    "ru": "кусок; штука",
     "pos": "noun",
     "level": "A1",
     "theme": "food",
@@ -140,7 +140,7 @@
     "id": "ACA.A1.08.w5",
     "lemma": "cartof",
     "stress": "cartóf",
-    "ru": "картофелина",
+    "ru": "картофель; картофелина",
     "pos": "noun",
     "level": "A1",
     "theme": "food",
@@ -210,46 +210,6 @@
     }
   },
   {
-    "id": "ACA.A1.06.w4",
-    "lemma": "citesc",
-    "stress": "citésc",
-    "ru": "читать",
-    "pos": "verb",
-    "level": "A1",
-    "theme": "study",
-    "verb": {
-      "conjugation": "IV",
-      "eu": "citesc",
-      "el": "citește",
-      "participle": "citit"
-    },
-    "example": {
-      "ro": "Eu citesc o carte.",
-      "ru": "Я читаю книгу."
-    },
-    "note": "Карточка — форма «eu citesc»; инфинитив — a citi."
-  },
-  {
-    "id": "ACA.A1.11.w12",
-    "lemma": "cobor",
-    "stress": "cobór",
-    "ru": "спускаться; выходить из транспорта",
-    "pos": "verb",
-    "level": "A1",
-    "theme": "city-transport",
-    "verb": {
-      "conjugation": "IV",
-      "eu": "cobor",
-      "el": "coboară",
-      "participle": "coborât"
-    },
-    "example": {
-      "ro": "Cobor la stația următoare.",
-      "ru": "Я выхожу на следующей остановке."
-    },
-    "note": "Карточка — форма «eu cobor»; инфинитив — a coborî."
-  },
-  {
     "id": "ACA.A1.14.w1",
     "alsoIds": [
       "ACA.A2.10.w1"
@@ -274,7 +234,7 @@
     "id": "ACA.A1.08.w8",
     "lemma": "copt",
     "stress": "copt",
-    "ru": "спелый",
+    "ru": "печёный; спелый",
     "pos": "adj",
     "level": "A1",
     "theme": "food",
@@ -447,7 +407,7 @@
     },
     "example": {
       "ro": "Locuiesc la etajul trei.",
-      "ru": "Я живу на третьем этаже."
+      "ru": "Я живу на третьем этаже (по-русски — на четвёртом)."
     },
     "note": "Нумерация: parter — первый этаж, etajul 1 — второй этаж."
   },
@@ -473,7 +433,7 @@
   {
     "id": "ACA.A1.02.w5",
     "lemma": "fiică",
-    "stress": "fiícă",
+    "stress": "fíică",
     "ru": "дочь",
     "pos": "noun",
     "level": "A1",
@@ -505,25 +465,6 @@
       "ro": "Fiul meu merge la școală.",
       "ru": "Мой сын ходит в школу."
     }
-  },
-  {
-    "id": "ACA.A1.08.w10",
-    "lemma": "grame",
-    "stress": "gráme",
-    "ru": "граммы",
-    "pos": "noun",
-    "level": "A1",
-    "theme": "numbers-measure",
-    "noun": {
-      "gender": "n",
-      "plural": "grame",
-      "definite": "gramele"
-    },
-    "example": {
-      "ro": "Vreau două sute de grame de brânză.",
-      "ru": "Я хочу двести граммов сыра."
-    },
-    "note": "Карточка — форма мн. ч.; единственное число — gram. После числительных: două sute de grame."
   },
   {
     "id": "ACA.A1.12.w6",
@@ -597,26 +538,6 @@
     "note": "Подходит и для людей, и для предметов (о доме, дереве)."
   },
   {
-    "id": "ACA.A1.15.w6",
-    "lemma": "închid",
-    "stress": "închíd",
-    "ru": "закрывать",
-    "pos": "verb",
-    "level": "A1",
-    "theme": "home",
-    "verb": {
-      "conjugation": "III",
-      "eu": "închid",
-      "el": "închide",
-      "participle": "închis"
-    },
-    "example": {
-      "ro": "Eu închid fereastra.",
-      "ru": "Я закрываю окно."
-    },
-    "note": "Карточка — форма «eu închid»; инфинитив — a închide."
-  },
-  {
     "id": "ACA.A1.04.w11",
     "lemma": "între",
     "stress": "î́ntre",
@@ -682,26 +603,6 @@
     }
   },
   {
-    "id": "ACA.A1.06.w3",
-    "lemma": "lucrez",
-    "stress": "lucréz",
-    "ru": "работать",
-    "pos": "verb",
-    "level": "A1",
-    "theme": "work",
-    "verb": {
-      "conjugation": "I",
-      "eu": "lucrez",
-      "el": "lucrează",
-      "participle": "lucrat"
-    },
-    "example": {
-      "ro": "Eu lucrez într-un birou.",
-      "ru": "Я работаю в офисе."
-    },
-    "note": "Карточка — форма «eu lucrez»; инфинитив — a lucra."
-  },
-  {
     "id": "ACA.A1.03.w9",
     "lemma": "luni",
     "stress": "lúni",
@@ -719,26 +620,6 @@
       "ru": "В понедельник я иду на работу."
     },
     "note": "Luni без артикля значит «в понедельник» (на какой-то день); lunea — «по понедельникам»."
-  },
-  {
-    "id": "ACA.A1.06.w5",
-    "lemma": "merg",
-    "stress": "merg",
-    "ru": "идти; ехать",
-    "pos": "verb",
-    "level": "A1",
-    "theme": "city-transport",
-    "verb": {
-      "conjugation": "III",
-      "eu": "merg",
-      "el": "merge",
-      "participle": "mers"
-    },
-    "example": {
-      "ro": "Merg la școală cu autobuzul.",
-      "ru": "Я езжу в школу на автобусе."
-    },
-    "note": "Карточка — форма «eu merg»; инфинитив — a merge. Глагол подходит и для «пешком», и для «на транспорте»."
   },
   {
     "id": "ACA.A1.05.w12",
@@ -817,25 +698,6 @@
     "note": "Обычно неисчисляемое: orez fiert — «варёный рис»."
   },
   {
-    "id": "ACA.A1.10.w6",
-    "lemma": "pantofi",
-    "stress": "pantófi",
-    "ru": "туфли; обувь",
-    "pos": "noun",
-    "level": "A1",
-    "theme": "shopping-money",
-    "noun": {
-      "gender": "m",
-      "plural": "pantofi",
-      "definite": "pantofii"
-    },
-    "example": {
-      "ro": "Pantofii mei sunt noi.",
-      "ru": "Мои туфли новые."
-    },
-    "note": "Карточка — форма мн. ч.; единственное число — pantof. Говорят: o pereche de pantofi — «пара туфель»."
-  },
-  {
     "id": "ACA.A1.08.w2",
     "lemma": "pară",
     "stress": "páră",
@@ -858,7 +720,7 @@
     "id": "ACA.A1.05.w11",
     "lemma": "parter",
     "stress": "partér",
-    "ru": "нижний этаж",
+    "ru": "первый этаж",
     "pos": "noun",
     "level": "A1",
     "theme": "home",
@@ -1191,26 +1053,6 @@
     "note": "Обычно неисчисляемое: puțin unt."
   },
   {
-    "id": "ACA.A1.15.w8",
-    "lemma": "vin",
-    "stress": "vin",
-    "ru": "приходить; приезжать",
-    "pos": "verb",
-    "level": "A1",
-    "theme": "city-transport",
-    "verb": {
-      "conjugation": "IV",
-      "eu": "vin",
-      "el": "vine",
-      "participle": "venit"
-    },
-    "example": {
-      "ro": "Eu vin acasă la șase.",
-      "ru": "Я прихожу домой в шесть."
-    },
-    "note": "Карточка — форма «eu vin»; инфинитив — a veni."
-  },
-  {
     "id": "ACA.A1.03.w10",
     "lemma": "vineri",
     "stress": "víneri",
@@ -1256,6 +1098,147 @@
       "ru": "Температура — ноль градусов."
     },
     "note": "Zero — неизменяемое слово."
+  },
+  {
+    "id": "ACA.A1.08.w10",
+    "lemma": "gram",
+    "stress": "gram",
+    "ru": "грамм",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "n",
+      "plural": "grame",
+      "definite": "gramul"
+    },
+    "example": {
+      "ro": "Vreau două sute de grame de brânză.",
+      "ru": "Я хочу двести граммов сыра."
+    },
+    "note": "После числительных: două sute de grame (de обязателен от 20: douăzeci de grame)."
+  },
+  {
+    "id": "ACA.A1.15.w6",
+    "lemma": "închide",
+    "stress": "închíde",
+    "ru": "закрывать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "home",
+    "verb": {
+      "conjugation": "III",
+      "eu": "închid",
+      "el": "închide",
+      "participle": "închis"
+    },
+    "example": {
+      "ro": "Eu închid fereastra.",
+      "ru": "Я закрываю окно."
+    }
+  },
+  {
+    "id": "ACA.A1.10.w6",
+    "lemma": "pantof",
+    "stress": "pantóf",
+    "ru": "туфля",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "m",
+      "plural": "pantofi",
+      "definite": "pantoful"
+    },
+    "example": {
+      "ro": "Pantofii mei sunt noi.",
+      "ru": "Мои туфли новые."
+    },
+    "note": "Обычно во мн. ч.: o pereche de pantofi — «пара туфель»."
+  },
+  {
+    "id": "ACA.A2.10.w7",
+    "alsoIds": [
+      "ACA.B1.09.w7"
+    ],
+    "lemma": "înlocuire",
+    "stress": "înlocuíre",
+    "ru": "замена",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "înlocuiri",
+      "definite": "înlocuirea"
+    },
+    "example": {
+      "ro": "Înlocuirea bateriei este gratuită.",
+      "ru": "Замена батареи бесплатна."
+    }
+  },
+  {
+    "id": "ACA.A2.04.w8",
+    "lemma": "liber",
+    "stress": "libér",
+    "ru": "свободный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "abstract",
+    "adj": {
+      "f": "liberă",
+      "mpl": "liberi",
+      "fpl": "libere"
+    },
+    "example": {
+      "ro": "Locul acesta este liber.",
+      "ru": "Это место свободно."
+    },
+    "note": "Liber — «свободный» и о месте, и о человеке; «занято» — ocupat."
+  },
+  {
+    "id": "ACA.A2.06.w3",
+    "alsoIds": [
+      "ACA.B1.04.w10"
+    ],
+    "lemma": "liniște",
+    "stress": "líniște",
+    "ru": "тишина; спокойствие",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "liniști",
+      "definite": "liniștea"
+    },
+    "example": {
+      "ro": "În bibliotecă este liniște.",
+      "ru": "В библиотеке тихо."
+    },
+    "note": "Liniște! — «Тише!»; обычно в ед. ч. без артикля."
+  },
+  {
+    "id": "ACA.A2.10.w6",
+    "alsoIds": [
+      "ACA.B1.12.w10"
+    ],
+    "lemma": "lipsi",
+    "stress": "lipsí",
+    "ru": "отсутствовать; не хватать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "lipsesc",
+      "el": "lipsește",
+      "participle": "lipsit"
+    },
+    "example": {
+      "ro": "Ion lipsește de la curs.",
+      "ru": "Ион отсутствует на занятии."
+    }
   },
   {
     "id": "ACA.A2.15.w7",
@@ -1374,7 +1357,7 @@
     "id": "ACA.A2.02.w1",
     "lemma": "aniversare",
     "stress": "aniversáre",
-    "ru": "день рождения, годовщина",
+    "ru": "годовщина; день рождения",
     "pos": "noun",
     "level": "A2",
     "theme": "leisure-sport",
@@ -1417,7 +1400,7 @@
     ],
     "lemma": "anunța",
     "stress": "anunțá",
-    "ru": "сообщать",
+    "ru": "объявлять; сообщать",
     "pos": "verb",
     "level": "A2",
     "theme": "communication",
@@ -1597,14 +1580,14 @@
     "theme": "family",
     "noun": {
       "gender": "f",
-      "plural": "bunici",
+      "plural": "bunice",
       "definite": "bunica"
     },
     "example": {
       "ro": "Bunica mea locuiește la sat.",
       "ru": "Моя бабушка живёт в деревне."
     },
-    "note": "Мн. ч. bunici — «бабушка и дедушка» (о паре)."
+    "note": "Bunici — мн. ч. от bunic («дедушка»), а также «бабушка и дедушка»."
   },
   {
     "id": "ACA.A2.17.w8",
@@ -1838,7 +1821,7 @@
     ],
     "lemma": "deranja",
     "stress": "deranjá",
-    "ru": "мешать",
+    "ru": "беспокоить; мешать",
     "pos": "verb",
     "level": "A2",
     "theme": "communication",
@@ -2155,7 +2138,7 @@
   {
     "id": "ACA.A2.09.w11",
     "lemma": "încăpea",
-    "stress": "încăpéa",
+    "stress": "încăpeá",
     "ru": "помещаться",
     "pos": "verb",
     "level": "A2",
@@ -2212,7 +2195,7 @@
     "id": "ACA.A2.13.w5",
     "lemma": "începe",
     "stress": "încépe",
-    "ru": "начинаться",
+    "ru": "начинать; начинаться",
     "pos": "verb",
     "level": "A2",
     "theme": "time-calendar",

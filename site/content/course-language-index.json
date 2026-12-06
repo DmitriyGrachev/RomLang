@@ -115157,8 +115157,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Un ban este o sută dintr-un leu.",
-      "ru": "Бан — это одна сотая лея.",
+      "word": "Un leu are o sută de bani.",
+      "ru": "В одном лее сто бань.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -115201,18 +115201,6 @@
     {
       "word": "La micul dejun mănânc o chiflă.",
       "ru": "На завтрак я ем булочку.",
-      "note": "",
-      "source": "content/lexicon/cards-01.json"
-    },
-    {
-      "word": "Eu citesc o carte.",
-      "ru": "Я читаю книгу.",
-      "note": "",
-      "source": "content/lexicon/cards-01.json"
-    },
-    {
-      "word": "Cobor la stația următoare.",
-      "ru": "Я выхожу на следующей остановке.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -115278,7 +115266,7 @@
     },
     {
       "word": "Locuiesc la etajul trei.",
-      "ru": "Я живу на третьем этаже.",
+      "ru": "Я живу на третьем этаже (по-русски — на четвёртом).",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -115297,12 +115285,6 @@
     {
       "word": "Fiul meu merge la școală.",
       "ru": "Мой сын ходит в школу.",
-      "note": "",
-      "source": "content/lexicon/cards-01.json"
-    },
-    {
-      "word": "Vreau două sute de grame de brânză.",
-      "ru": "Я хочу двести граммов сыра.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -115331,12 +115313,6 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Eu închid fereastra.",
-      "ru": "Я закрываю окно.",
-      "note": "",
-      "source": "content/lexicon/cards-01.json"
-    },
-    {
       "word": "Banca este între școală și gară.",
       "ru": "Банк находится между школой и вокзалом.",
       "note": "",
@@ -115361,20 +115337,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Eu lucrez într-un birou.",
-      "ru": "Я работаю в офисе.",
-      "note": "",
-      "source": "content/lexicon/cards-01.json"
-    },
-    {
       "word": "Luni merg la serviciu.",
       "ru": "В понедельник я иду на работу.",
-      "note": "",
-      "source": "content/lexicon/cards-01.json"
-    },
-    {
-      "word": "Merg la școală cu autobuzul.",
-      "ru": "Я езжу в школу на автобусе.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -115399,12 +115363,6 @@
     {
       "word": "Orezul este în oală.",
       "ru": "Рис в кастрюле.",
-      "note": "",
-      "source": "content/lexicon/cards-01.json"
-    },
-    {
-      "word": "Pantofii mei sunt noi.",
-      "ru": "Мои туфли новые.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -115529,12 +115487,6 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Eu vin acasă la șase.",
-      "ru": "Я прихожу домой в шесть.",
-      "note": "",
-      "source": "content/lexicon/cards-01.json"
-    },
-    {
       "word": "Vineri seara mergem la film.",
       "ru": "В пятницу вечером мы идём в кино.",
       "note": "",
@@ -115549,6 +115501,48 @@
     {
       "word": "Temperatura este zero grade.",
       "ru": "Температура — ноль градусов.",
+      "note": "",
+      "source": "content/lexicon/cards-01.json"
+    },
+    {
+      "word": "Vreau două sute de grame de brânză.",
+      "ru": "Я хочу двести граммов сыра.",
+      "note": "",
+      "source": "content/lexicon/cards-01.json"
+    },
+    {
+      "word": "Eu închid fereastra.",
+      "ru": "Я закрываю окно.",
+      "note": "",
+      "source": "content/lexicon/cards-01.json"
+    },
+    {
+      "word": "Pantofii mei sunt noi.",
+      "ru": "Мои туфли новые.",
+      "note": "",
+      "source": "content/lexicon/cards-01.json"
+    },
+    {
+      "word": "Înlocuirea bateriei este gratuită.",
+      "ru": "Замена батареи бесплатна.",
+      "note": "",
+      "source": "content/lexicon/cards-01.json"
+    },
+    {
+      "word": "Locul acesta este liber.",
+      "ru": "Это место свободно.",
+      "note": "",
+      "source": "content/lexicon/cards-01.json"
+    },
+    {
+      "word": "În bibliotecă este liniște.",
+      "ru": "В библиотеке тихо.",
+      "note": "",
+      "source": "content/lexicon/cards-01.json"
+    },
+    {
+      "word": "Ion lipsește de la curs.",
+      "ru": "Ион отсутствует на занятии.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
