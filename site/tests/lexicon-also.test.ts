@@ -138,6 +138,46 @@ test('a card that holds a form of the lemma gets pos and forms but never the lem
   assert.equal(stressedForm.stress, 'cité-ști');
 });
 
+test('cardForms lets a card holding another inflected form join its lemma, and must name a real card word', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'lexicon-cardforms-'));
+  const confirma: LexEntry = {
+    id: 'A1.d118', lemma: 'confirma', stress: 'confirmá', ru: 'подтверждать', pos: 'verb', level: 'A1', theme: 'communication',
+    verb: {conjugation: 'I', eu: 'confirm', el: 'confirmă', participle: 'confirmat'},
+    example: {ro: 'Confirmăm rezervarea.', ru: 'Мы подтверждаем бронь.'}, alsoIds: ['A2.d2103'], cardForms: ['confirmăm'],
+  };
+  try {
+    copyLexicon(dir);
+    writeFileSync(path.join(dir, 'cards-08.json'), JSON.stringify([confirma]));
+    const ok = runValidator('--dir', dir);
+    assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+    assert.match(ok.stdout, /card A2\.d2103 holds form «confirmăm» of lemma «confirma»/);
+    writeFileSync(path.join(dir, 'cards-08.json'), JSON.stringify([{...confirma, cardForms: ['confirmăm', 'confirmați']}]));
+    const unused = runValidator('--dir', dir);
+    assert.notEqual(unused.status, 0);
+    assert.match(unused.stdout + unused.stderr, /cardForms «confirmați» is not the word of the entry's card/);
+    writeFileSync(path.join(dir, 'cards-08.json'), JSON.stringify([{...confirma, cardForms: undefined}]));
+    const missing = runValidator('--dir', dir);
+    assert.notEqual(missing.status, 0, 'without cardForms the 1st-plural card does not match the lemma');
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('the â/î rule ignores the stress acute (neînțelégere)', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'lexicon-acute-'));
+  try {
+    copyLexicon(dir);
+    writeFileSync(path.join(dir, 'A2.json'), JSON.stringify([{
+      id: 'LX.A2.0901', lemma: 'neînțelegere', stress: 'neînțelégere', ru: 'недоразумение', pos: 'noun', level: 'A2', theme: 'communication',
+      noun: {gender: 'f', plural: 'neînțelegeri', definite: 'neînțelegerea'}, example: {ro: 'A fost o neînțelegere.', ru: 'Это было недоразумение.'},
+    }]));
+    const run = runValidator('--dir', dir);
+    assert.doesNotMatch(run.stdout + run.stderr, /«î» inside/);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
+
 test('check:lexicon accepts a card that holds a form of the lemma and counts it as info', () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'lexicon-form-'));
   try {
