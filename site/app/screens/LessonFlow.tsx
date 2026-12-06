@@ -6,6 +6,7 @@ import {dailyStudyActivity} from '../../lib/course/daily-study.ts';
 import {DEEP_VERSION, gradeDeepAnswer} from '../../lib/course/deep-grading.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
 import {explainKeyTerms} from '../../lib/course/explain-check.ts';
+import {gapWord} from '../../lib/course/gap-word.ts';
 import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair} from '../../lib/course/lesson-steps.ts';
@@ -445,7 +446,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     body: <div className="rl-lesson-feedback-detail">
       {result.canonical && (!romanianChoices || /\p{Script=Cyrillic}/u.test(result.canonical)
         ? <span>{result.canonical}</span>
-        : <span className="rl-lesson-phrase"><RomanianText>{result.canonical}</RomanianText><SayButton text={result.canonical} /></span>)}
+        : <GapAnswer prompt={practice.exercise.prompt} canonical={result.canonical} />)}
       {practice.exercise.kind === 'explain' && result.status === 'pending' && <ExplainChecklist answer={answer} terms={explainKeyTerms(practice.exercise)} />}
       {practice.exercise.explanation && <p>{practice.exercise.explanation}</p>}
       {result.status === 'pending' && <p>Свободное объяснение требует проверки по смыслу.</p>}
@@ -592,5 +593,17 @@ function LessonSummary({chapterTitle, results, repairs, waiting, learning, retry
       {children}
       <p>Освоение темы засчитается после самостоятельной проверки и проверки через сутки.</p>
     </section>
+  );
+}
+
+// A fragment answer (ă in «bun___») is shown and voiced as the whole word.
+function GapAnswer({prompt, canonical}: {prompt: string; canonical: string}) {
+  const word = gapWord(prompt, canonical);
+  return (
+    <span className="rl-lesson-phrase">
+      <RomanianText>{word ?? canonical}</RomanianText>
+      <SayButton text={word ?? canonical} />
+      {word && <small className="rl-lesson-gap-fill">вставка: <span lang="ro">{canonical}</span></small>}
+    </span>
   );
 }

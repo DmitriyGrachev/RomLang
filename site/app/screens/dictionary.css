@@ -113,6 +113,18 @@
   width: 26%;
 }
 
+/* Phones: the due label is at most «через 7 дн.», so the word column gets the room. */
+@media (max-width: 600px) {
+  .rl-dictionary-table th:last-child {
+    width: 20%;
+  }
+
+  .rl-dictionary-table th:last-child,
+  .rl-dictionary-table td:last-child {
+    font-size: 13px;
+  }
+}
+
 .rl-dictionary-table tbody tr {
   border-top: 1px solid var(--rl-ds-line);
   cursor: pointer;
