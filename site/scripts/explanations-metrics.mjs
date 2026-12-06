@@ -12,21 +12,41 @@ export const METRICS = {
   distinctExampleWhy: { direction: 'up', tol: 0, label: 'разных why у примеров' },
   distinctContrastWhy: { direction: 'up', tol: 0, label: 'разных why у контрастов' },
   templatedExplanationShare: { direction: 'down', tol: 0.02, label: 'доля шаблонных разборов упражнений' },
+  templatedExplanationCount: { direction: 'down', tol: 0, label: 'число шаблонных разборов (абсолютное)' },
   templatedHintShare: { direction: 'down', tol: 0.02, label: 'доля шаблонных подсказок' },
-  medianExplanationWords: { direction: 'up', tol: 0.5, label: 'медиана слов в разборе' },
+  templatedHintCount: { direction: 'down', tol: 0, label: 'число шаблонных подсказок (абсолютное)' },
+  meanExplanationWords: { direction: 'up', tol: 1, label: 'среднее слов в разборе' },
   uncoveredExercises: { direction: 'down', tol: 0, label: 'упражнений с формой вне теории' },
 };
 
-/** Absolute floors for chapters that have no baseline entry. */
+/**
+ * Absolute floors for chapters that have no baseline entry. `uncoveredExercises` is checked separately:
+ * at most UNCOVERED_FLOOR_SHARE of the chapter's exercises, but at least UNCOVERED_FLOOR_MIN are always allowed.
+ */
 export const FLOORS = {
   limitsWords: 80,
   interferenceWords: 80,
   repeatedWhyShare: 0.2,
   whyCopiesNote: 0.2,
+  distinctExampleWhy: 5,
+  distinctContrastWhy: 2,
   templatedExplanationShare: 0.3,
   templatedHintShare: 0.3,
-  medianExplanationWords: 15,
+  meanExplanationWords: 15,
 };
+export const UNCOVERED_FLOOR_SHARE = 0.05;
+export const UNCOVERED_FLOOR_MIN = 1;
+
+export function floorViolations(id, m) {
+  const out = [];
+  for (const [metric, floor] of Object.entries(FLOORS)) {
+    const ok = METRICS[metric].direction === 'up' ? m[metric] >= floor : m[metric] <= floor;
+    if (!ok) out.push({ id, metric, value: m[metric], floor });
+  }
+  const limit = Math.max(UNCOVERED_FLOOR_MIN, UNCOVERED_FLOOR_SHARE * (m.exercises ?? 0));
+  if (m.uncoveredExercises > limit) out.push({ id, metric: 'uncoveredExercises', value: m.uncoveredExercises, floor: limit });
+  return out;
+}
 
 export const words = (s) => (String(s ?? '').match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu) ?? []).length;
 const trim = (s) => String(s ?? '').trim().replace(/\s+/g, ' ');
@@ -40,15 +60,23 @@ export function median(values) {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-const sectionWords = (chapter, key) =>
+export const mean = (values) => (values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0);
+
+const sectionWords =(chapter, key) =>
   words((chapter.sections ?? []).filter((s) => s.key === key).flatMap((s) => s.body ?? []).join(' '));
 
-/** Share of items whose key occurs at least twice among all items. */
-export function duplicateShare(keys) {
-  if (!keys.length) return 0;
+/** Number of items whose key occurs at least twice. Empty keys are ignored. */
+export function duplicateCount(allKeys) {
+  const keys = allKeys.filter((k) => k !== '');
   const counts = new Map();
   for (const k of keys) counts.set(k, (counts.get(k) ?? 0) + 1);
-  return keys.filter((k) => counts.get(k) > 1).length / keys.length;
+  return keys.filter((k) => counts.get(k) > 1).length;
+}
+
+/** Share of non-empty keys that occur at least twice. */
+export function duplicateShare(allKeys) {
+  const total = allKeys.filter((k) => k !== '').length;
+  return total ? duplicateCount(allKeys) / total : 0;
 }
 
 export function repeatedWhyShare(chapter) {
@@ -80,15 +108,26 @@ export function whyCopiesNoteShare(chapter) {
   return copies.length / whys.length;
 }
 
-/** Explanation with the expected answer masked: «Нужная форма: «X». …» becomes «Нужная форма: «_». …». */
-export function maskExplanation(exercise) {
-  return trim(nfc(exercise.explanation)).replace(/(Нужная форма:\s*)«[^»]*»/i, '$1«_»');
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * Masks everything that varies per exercise: every «…» fragment becomes «_», then every whole-word occurrence of
+ * any accepted answer (also without its trailing punctuation) becomes «_». What is left is the template.
+ */
+export function maskTemplate(text, exercise) {
+  let out = trim(nfc(text)).replace(/«[^»]*»/g, '«_»');
+  const answers = (exercise.answers ?? []).flatMap((a) => {
+    const t = trim(nfc(a));
+    return [t, t.replace(/[.!?…]+$/u, '')];
+  });
+  for (const a of [...new Set(answers)].filter((x) => x && x !== '_').sort((x, y) => y.length - x.length)) {
+    out = out.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(a)}(?![\\p{L}\\p{N}])`, 'giu'), '_');
+  }
+  return out;
 }
 
-/** Hint with the target masked: «цель «…»» becomes «цель «_»» (other quoted forms stay, they carry real content). */
-export function maskHint(exercise) {
-  return trim(nfc(exercise.hint)).replace(/(цел[ьи]\s*)«[^»]*»/gi, '$1«_»');
-}
+export const maskExplanation = (exercise) => maskTemplate(exercise.explanation, exercise);
+export const maskHint = (exercise) => maskTemplate(exercise.hint, exercise);
 
 /** Lower-cased words (hyphenated compounds stay whole), diacritics folded: «București» matches «Bucuresti». */
 export const tokens = (s) => nfc(s).toLocaleLowerCase('ro').normalize('NFD').replace(/\p{M}/gu, '').match(/\p{L}+(?:[-’']\p{L}+)*/gu) ?? [];
@@ -112,8 +151,9 @@ export function theoryText(chapter) {
  * Chapters must be passed in course order. For each exercise, the tokens of its first correct answer are
  * checked against theory of this and earlier chapters; tokens already given in the exercise prompt/context are
  * not required to be in theory (the prompt is not theory, but it is the exercise's own material). This matching
- * reproduces the 2026-12-06 audit closest (see the script header for the resulting totals). Returns per-chapter { uncovered, nowhere } id lists;
- * `nowhere` are the uncovered exercises with a token that occurs in no chapter's theory at all.
+ * reproduces the 2026-12-06 audit closest (see the script header for the resulting totals). Returns per-chapter
+ * { uncovered, nowhere, missing } where `uncovered`/`nowhere` are exercise id lists (`nowhere`: a token occurs in
+ * no chapter's theory at all) and `missing` maps an uncovered exercise id to its missing tokens.
  */
 export function uncoveredByChapter(chapters) {
   const perChapter = chapters.map((c) => new Set(tokens(theoryText(c))));
@@ -124,6 +164,7 @@ export function uncoveredByChapter(chapters) {
     for (const t of perChapter[index]) seen.add(t);
     const uncovered = [];
     const nowhere = [];
+    const missingByExercise = {};
     for (const e of chapter.exercises ?? []) {
       if (e.kind === 'explain') continue;
       const answer = e.answers?.[0];
@@ -132,9 +173,10 @@ export function uncoveredByChapter(chapters) {
       const missing = tokens(answer).filter((t) => !given.has(t) && !seen.has(t));
       if (!missing.length) continue;
       uncovered.push(e.id);
+      missingByExercise[e.id] = [...new Set(missing)];
       if (missing.some((t) => !allTheory.has(t))) nowhere.push(e.id);
     }
-    return { uncovered, nowhere };
+    return { uncovered, nowhere, missing: missingByExercise };
   });
 }
 
@@ -151,10 +193,13 @@ export function computeChapterMetrics(chapter, coverage = { uncovered: [], nowhe
     distinctExampleWhy: distinctWhy(chapter.examples),
     distinctContrastWhy: distinctWhy(chapter.contrasts),
     templatedExplanationShare: round(duplicateShare(exercises.map(maskExplanation))),
+    templatedExplanationCount: duplicateCount(exercises.map(maskExplanation)),
     templatedHintShare: round(duplicateShare(exercises.map(maskHint))),
-    medianExplanationWords: median(exercises.map((e) => words(e.explanation))),
+    templatedHintCount: duplicateCount(exercises.map(maskHint)),
+    meanExplanationWords: round(mean(exercises.map((e) => words(e.explanation))), 2),
     uncoveredExercises: coverage.uncovered.length,
     uncoveredNowhere: coverage.nowhere.length,
+    uncoveredIds: [...coverage.uncovered],
   };
 }
 
@@ -163,24 +208,33 @@ export function sortChapters(chapters) {
   return [...chapters].sort((a, b) => rank(a) - rank(b));
 }
 
-export function computeAll(chaptersInput) {
+/** Per-chapter metrics plus, for uncovered exercises, the missing tokens: { metrics, missing: { [exerciseId]: tokens } }. */
+export function computeWithDetails(chaptersInput) {
   const chapters = sortChapters(chaptersInput);
   const coverage = uncoveredByChapter(chapters);
-  return Object.fromEntries(chapters.map((c, i) => [c.id, computeChapterMetrics(c, coverage[i])]));
+  const metrics = Object.fromEntries(chapters.map((c, i) => [c.id, computeChapterMetrics(c, coverage[i])]));
+  const missing = Object.assign({}, ...coverage.map((c) => c.missing ?? {}));
+  return { metrics, missing };
 }
 
-/** Compare current metrics with baseline. Returns { worse, better, floors, removed }. */
+export const computeAll = (chapters) => computeWithDetails(chapters).metrics;
+
+/**
+ * Compare current metrics with baseline. Returns { worse, better, floors, newChapters, removed, newlyUncovered }.
+ * `newlyUncovered`: for chapters whose uncoveredExercises grew, the exercise ids that the baseline did not list
+ * (all current ones if the baseline has no id list).
+ */
 export function compareToBaseline(current, baseline) {
   const worse = [];
   const better = [];
   const floors = [];
+  const newChapters = [];
+  const newlyUncovered = {};
   for (const [id, m] of Object.entries(current)) {
     const base = baseline[id];
     if (!base) {
-      for (const [metric, floor] of Object.entries(FLOORS)) {
-        const ok = METRICS[metric].direction === 'up' ? m[metric] >= floor : m[metric] <= floor;
-        if (!ok) floors.push({ id, metric, value: m[metric], floor });
-      }
+      newChapters.push(id);
+      floors.push(...floorViolations(id, m));
       continue;
     }
     for (const [metric, spec] of Object.entries(METRICS)) {
@@ -189,9 +243,31 @@ export function compareToBaseline(current, baseline) {
       if (delta > spec.tol + 1e-9) worse.push({ id, metric, from: base[metric], to: m[metric] });
       else if (delta < -1e-9) better.push({ id, metric, from: base[metric], to: m[metric] });
     }
+    if (m.uncoveredExercises > base.uncoveredExercises) {
+      const known = new Set(base.uncoveredIds ?? []);
+      newlyUncovered[id] = (m.uncoveredIds ?? []).filter((e) => !known.has(e));
+    }
   }
   const removed = Object.keys(baseline).filter((id) => !current[id]);
-  return { worse, better, floors, removed };
+  return { worse, better, floors, newChapters, removed, newlyUncovered };
+}
+
+/**
+ * Baseline with only the improved metrics replaced by current values; nothing is ever loosened, chapters not in
+ * the baseline are not added. An improved `uncoveredExercises` also refreshes `uncoveredIds` and `uncoveredNowhere`.
+ */
+export function tightenBaseline(current, baseline) {
+  const next = structuredClone(baseline);
+  const changed = [];
+  for (const { id, metric, to } of compareToBaseline(current, baseline).better) {
+    next[id][metric] = to;
+    changed.push({ id, metric });
+    if (metric === 'uncoveredExercises') {
+      next[id].uncoveredIds = current[id].uncoveredIds;
+      next[id].uncoveredNowhere = current[id].uncoveredNowhere;
+    }
+  }
+  return { baseline: next, changed };
 }
 
 // ---- Terminology ----
@@ -258,7 +334,9 @@ export function levelTotals(chaptersInput, metrics) {
       avgDistinctContrastWhy: avg('distinctContrastWhy'),
       avgTemplatedExplanation: avg('templatedExplanationShare'),
       avgTemplatedHint: avg('templatedHintShare'),
-      medianExplanationWords: median(ms.map((m) => m.medianExplanationWords)),
+      avgTemplatedExplanationCount: avg('templatedExplanationCount'),
+      avgTemplatedHintCount: avg('templatedHintCount'),
+      meanExplanationWords: avg('meanExplanationWords'),
       uncovered: sum('uncoveredExercises'),
       uncoveredNowhere: sum('uncoveredNowhere'),
     });
