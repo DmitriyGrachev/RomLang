@@ -63,11 +63,18 @@ export function lexiconForms(entry: LexEntry): string {
  */
 const cardShard = (level: LexLevel) => (level === 'A0' ? 'A1' : level);
 
+/** Card `word`: verbs show the infinitive marker ("a desena", "a se trezi"), matching all existing verb cards. */
+export function cardWord(entry: LexEntry): string {
+  if (entry.pos !== 'verb') return entry.lemma;
+  const marker = entry.verb?.reflexive === 'se' ? 'a se ' : entry.verb?.reflexive === 'și' ? 'a și ' : 'a ';
+  return marker + entry.lemma;
+}
+
 /** Build the card shape the rest of the app already understands. */
 export function lexiconToWordEntry(entry: LexEntry): WordEntry {
   return {
     id: entry.id,
-    word: entry.lemma,
+    word: cardWord(entry),
     stress: entry.stress,
     ru: entry.ru,
     en: '',

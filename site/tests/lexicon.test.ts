@@ -4,8 +4,10 @@ import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {dictionary, wordMap} from '../lib/course/data.ts';
-import {lexiconForms, lexiconToWordEntry, mergeLexicon, type LexEntry} from '../lib/course/lexicon.ts';
+import {dictionary, wordMap, wordRecallMap} from '../lib/course/data.ts';
+import {grade} from '../lib/course/engine.ts';
+import {checkAcircumflex} from '../scripts/validate-lexicon.mjs';
+import {cardWord, lexiconForms, lexiconToWordEntry, mergeLexicon, type LexEntry} from '../lib/course/lexicon.ts';
 import {createAccumulator, validateEvent, type Catalog} from '../lib/course/records.ts';
 import type {LearningEvent, WordEntry} from '../lib/course/types.ts';
 
@@ -148,4 +150,28 @@ test('check:lexicon fails on a broken lexicon directory', () => {
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }
+});
+
+test('verb cards show the infinitive marker and recall grades «a desena», not the bare lemma', () => {
+  assert.equal(cardWord(verb), 'a desena');
+  assert.equal(cardWord({...verb, verb: {...verb.verb!, reflexive: 'se'}}), 'a se desena');
+  assert.equal(cardWord({...verb, verb: {...verb.verb!, reflexive: 'și'}}), 'a și desena');
+  assert.equal(cardWord(casa), 'casă');
+  const [, added] = mergeLexicon([card('T.1', 'oraș')], [verb]);
+  assert.equal(added.word, 'a desena');
+  const merged = mergeLexicon([card('T.1', 'oraș')], [verb])[1];
+  const item = {answers: [merged.word]};
+  assert.equal(grade('a desena', item).correct, true);
+  assert.equal(grade('desena', item).correct, false);
+  assert.equal(grade('a desena', {answers: ['desena']}).correct, false);
+  assert.deepEqual(wordRecallMap.get('LX.A1.0001')?.answers, ['a desena']);
+});
+
+test('prefix exception for internal î is limited to known î roots', () => {
+  assert.deepEqual(checkAcircumflex('Este neîncrederea mea.'), []);
+  assert.deepEqual(checkAcircumflex('reîncepe'), []);
+  assert.equal(checkAcircumflex('coîntâlnire').length, 1, 'prefix + unknown root is rejected');
+  assert.equal(checkAcircumflex('romîn').length, 1);
+  assert.equal(checkAcircumflex('sînt').length, 1);
+  assert.equal(checkAcircumflex('România, înțeleg, a coborî, mâine').length, 0);
 });
