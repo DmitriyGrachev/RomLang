@@ -32,6 +32,11 @@ export type LexEntry = {
   chapterIds?: string[];
   /** Other cards with the same lemma (enrichment only): they receive the same empty stress, pos and forms as `id`. */
   alsoIds?: string[];
+  /**
+   * Other inflected forms that existing cards hold (definite plural «regulile», other persons «confirmăm»).
+   * A card whose word is one of these counts as a form card of the lemma, like the forms in the grammar block.
+   */
+  cardForms?: string[];
 };
 
 export const POS_LABEL: Record<LexPos, string> = {
@@ -98,6 +103,7 @@ export const lexLemmaKey = (value: string) => value.normalize('NFC').toLocaleLow
 export function entryFormKeys(entry: LexEntry): string[] {
   const forms = [entry.noun?.plural, entry.noun?.definite, entry.verb?.eu, entry.verb?.el, entry.verb?.participle];
   if (entry.adj && !('invariable' in entry.adj)) forms.push(entry.adj.f, entry.adj.mpl, entry.adj.fpl);
+  forms.push(...(entry.cardForms ?? []));
   return forms.filter((form): form is string => typeof form === 'string' && form.trim() !== '').map(lexLemmaKey);
 }
 
