@@ -33,3 +33,12 @@
 | 6 | plăcea | verb.eu | eu plac формально есть, но глагол почти всегда в 3-м лице с дательным; безличным не помечен. |
 | 6 | întâmpla | verb.impersonal | помечен impersonal + reflexive se (практически только 3-е лицо). |
 | 6 | teamă, garnitură, apel, sarcină, termen, ghid, ulei | ru / note | набор значений и примечания по памяти. |
+| 8 | politețe, învățare, mobilitate, educație, fezabilitate | noun.plural (note) | помечены неисчисляемыми; редкие формы мн. ч. в note даны по памяти (politeți, învățări, mobilități, educații, fezabilități), для politețe возможен вариант politețuri. |
+| 8 | formulare | lemma | омограф: formulare (ж., формулировка, мн. formulări) и мн. ч. от formular (A1.d2085, batch 4). Создана отдельная запись, формы formular проверять отдельно. |
+| 8 | regret | pos | карточка regret (сущ.) не дублирует запись regreta (гл., ACA.B2.03.w4 в cards-03): разные части речи. |
+| 8 | impact, prototip | noun.plural | impacturi, prototipuri взяты как основные; возможны impacte / prototipe. |
+| 8 | prioritiza | note | регистр: калька с английского, нормативность по памяти. |
+| 8 | revizie | ru | карточка даёт «проверка»; основные значения (ревизия, техосмотр) добавлены по памяти. |
+| 8 | pasaj, referință, trimitere, unitate, secvență, ton, transfer | ru | дополнительные значения сверх карточки добавлены по памяти. |
+
+| 8 | conveni, recunoaște | verb.conjugation | группа условна (как a veni / a cunoaște); для conveni принято IV. |
