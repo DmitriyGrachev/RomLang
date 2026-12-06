@@ -5,8 +5,8 @@
 }
 
 .rl-path h1 {
-  font-size: clamp(1.75rem, 3vw, 2.4rem);
-  font-weight: 700;
+  font: 650 clamp(26px, 4vw, 36px)/1.15 var(--rl-ds-display);
+  letter-spacing: -.01em;
   margin: 0 0 16px;
 }
 
