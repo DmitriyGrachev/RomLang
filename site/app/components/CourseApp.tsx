@@ -1,41 +1,45 @@
 'use client';
-import {lazy,Suspense,useCallback,useMemo,useState,useSyncExternalStore,type ReactNode} from 'react';
+import {lazy,Suspense,useCallback,useEffect,useMemo,useRef,useState,useSyncExternalStore,type ReactNode} from 'react';
 import {Check,Cloud,ArrowRight} from 'lucide-react';
 import {useLearning,type Learning} from './useLearning';
 import {useReviewCount} from './useReviewCount';
 import {RomanianTextProvider} from './RomanianText';
-import GrammarSystemGuide from './GrammarSystemGuide';
-import RouteView from './RouteView';
-import LessonView from './LessonView';
-import TheoryView from './TheoryView';
-import ReferenceView from './ReferenceView';
-import ProgressView from './ProgressView';
-import MissionView from './MissionView';
-import TrainingView from './TrainingView';
-import WordTrainer from './WordTrainer';
-import AcademyView from './AcademyView';
-import WritingStudio from './WritingStudio';
-import CardsView from './CardsView';
-import {DeepChapterView,DeepPracticeView,StudyProgress} from './DeepCourse';
-import {ListeningStudio,SpeakingStudio,WritingPortfolio} from './StudyStudio';
-import {StudyDiagnostic} from './StudyDiagnostic';
-import ExamLab from './ExamLab';
 import TodayPage from '../screens/TodayPage';
 import {LessonRoute} from '../screens/lesson-route';
-import LearningSession from './LearningSession';
-import ContextLibrary from './ContextLibrary';
 import PathPage from '../screens/PathPage';
-import PracticeHub from './PracticeHub';
-import ProgressOverview from './ProgressOverview';
 import {ActiveStudySession} from '../../lib/course/active-study-session';
-import {readStoredStudySession} from '../../lib/course/study-session';
 import {resumeSessionDestination} from '../../lib/course/study-navigation';
 import {isEndingGroup} from '../../lib/course/ending-practice';
-import {wordMap} from '../../lib/course/data';
 import {countSavedDictionaryWords} from '../../lib/course/cards';
+import {loadIndex} from '../../lib/course/content-client';
 import {chatGPTSignInPath} from '../../lib/auth-paths';
 import {AppShell} from '../shell/AppShell';
 import {pageHref,readLocation,writeLocation,lessonChapterId,lessonReturnLabel,showPathBack} from '../shell/routing';
+// Every screen below reaches the course catalog, so each is its own chunk (see lib/course/content-client.ts).
+const GrammarSystemGuide=lazy(()=>import('./GrammarSystemGuide'));
+const RouteView=lazy(()=>import('./RouteView'));
+const LessonView=lazy(()=>import('./LessonView'));
+const TheoryView=lazy(()=>import('./TheoryView'));
+const ReferenceView=lazy(()=>import('./ReferenceView'));
+const ProgressView=lazy(()=>import('./ProgressView'));
+const MissionView=lazy(()=>import('./MissionView'));
+const TrainingView=lazy(()=>import('./TrainingView'));
+const WordTrainer=lazy(()=>import('./WordTrainer'));
+const AcademyView=lazy(()=>import('./AcademyView'));
+const WritingStudio=lazy(()=>import('./WritingStudio'));
+const CardsView=lazy(()=>import('./CardsView'));
+const DeepChapterView=lazy(()=>import('./DeepCourse').then(m=>({default:m.DeepChapterView})));
+const DeepPracticeView=lazy(()=>import('./DeepCourse').then(m=>({default:m.DeepPracticeView})));
+const StudyProgress=lazy(()=>import('./DeepCourse').then(m=>({default:m.StudyProgress})));
+const ListeningStudio=lazy(()=>import('./StudyStudio').then(m=>({default:m.ListeningStudio})));
+const SpeakingStudio=lazy(()=>import('./StudyStudio').then(m=>({default:m.SpeakingStudio})));
+const WritingPortfolio=lazy(()=>import('./StudyStudio').then(m=>({default:m.WritingPortfolio})));
+const StudyDiagnostic=lazy(()=>import('./StudyDiagnostic').then(m=>({default:m.StudyDiagnostic})));
+const ExamLab=lazy(()=>import('./ExamLab'));
+const LearningSession=lazy(()=>import('./LearningSession'));
+const ContextLibrary=lazy(()=>import('./ContextLibrary'));
+const PracticeHub=lazy(()=>import('./PracticeHub'));
+const ProgressOverview=lazy(()=>import('./ProgressOverview'));
 const EndingTrainer=lazy(()=>import('./EndingTrainer'));
 const ReviewView=lazy(()=>import('./ReviewView'));
 const ReviewPage=lazy(()=>import('../screens/ReviewPage'));
@@ -79,22 +83,42 @@ export function CourseWorkspace({learning}:{learning:Learning}){
  const {savedWords}=learning.snapshot;
  const showNav=loc.page!=='learn';
  const reviewCount=useReviewCount(learning.snapshot,accountScope,showNav&&learning.status!=='loading');
- const savedWordCount=useMemo(() => showNav ? countSavedDictionaryWords(savedWords, wordMap) : 0, [showNav, savedWords]);
+ // The dictionary ids come from the small content index, not from the bundled catalog; 0 until it loads.
+ const [dictionaryIds,setDictionaryIds]=useState<ReadonlySet<string>|null>(null);
+ useEffect(()=>{
+  if(!showNav||dictionaryIds)return;
+  let live=true;
+  loadIndex().then(index=>{if(live)setDictionaryIds(new Set(index.wordIds))},()=>{});
+  return()=>{live=false};
+ },[showNav,dictionaryIds]);
+ const savedWordCount=useMemo(() => showNav&&dictionaryIds ? countSavedDictionaryWords(savedWords, dictionaryIds) : 0, [showNav, savedWords, dictionaryIds]);
  const signInHref=chatGPTSignInPath((typeof window==='undefined'?'/':window.location.pathname)+search);
  const exitLesson=useCallback(()=>{
   if(history.state?.from&&history.state.from.page!=='learn'){history.back();return;}
   history.replaceState(null,'',pageHref('course',undefined,sync));
   window.dispatchEvent(new Event('romana:navigate'));window.scrollTo({top:0,behavior:'instant'});
  },[sync]);
+ // Reading a stored practice round needs the course chapters, so that module is loaded on demand.
+ const studySession=useRef<typeof import('../../lib/course/study-session')|null>(null);
  const navigate:Navigate=(page,id,options)=>{
+  const go=(target:string|undefined)=>{
+   writeLocation(history,loc,{page,id:target},sync,options?.replace);
+   window.dispatchEvent(new Event('romana:navigate'));
+   if(!options?.replace)window.scrollTo({top:0,behavior:'instant'});
+  };
   if(page==='session'&&loc.page!=='session'){
-   let saved=sessionMemory.read();
-   if(!saved)try{saved=readStoredStudySession(window.sessionStorage,accountScope,learning.snapshot.study)}catch{}
-   id=resumeSessionDestination(id,saved,accountScope);
+   const resume=(module:NonNullable<typeof studySession.current>)=>{
+    let saved=sessionMemory.read();
+    if(!saved)try{saved=module.readStoredStudySession(window.sessionStorage,accountScope,learning.snapshot.study)}catch{}
+    return resumeSessionDestination(id,saved,accountScope);
+   };
+   if(studySession.current)return go(resume(studySession.current));
+   // The round in memory needs no chapters; only the stored one does.
+   if(!id||sessionMemory.read()){const saved=sessionMemory.read();return go(resumeSessionDestination(id,saved,accountScope))}
+   void import('../../lib/course/study-session').then(module=>{studySession.current=module;go(resume(module))},()=>go(id));
+   return;
   }
-  writeLocation(history,loc,{page,id},sync,options?.replace);
-  window.dispatchEvent(new Event('romana:navigate'));
-  if(!options?.replace)window.scrollTo({top:0,behavior:'instant'});
+  go(id);
  };
  const focus=['session','lesson','legacy-review','words','endings','clinic','life','examB2','deep-practice','diagnostic','exam-lab'].includes(loc.page);
  const saveStatus=<span className="edition-save" aria-live="polite">{learning.status==='saved'?<Check size={14}/>:<Cloud size={14}/>} {guest?'Вход не выполнен':learning.conflicts.length?'Есть ответы для разбора':learning.status==='loading'?'Загружаем прогресс':learning.status==='saved'?'Прогресс сохранён':learning.status==='saving'?'Сохраняем…':learning.status==='signin'?'Войдите для сохранения':'Есть несохранённые ответы'}</span>;
@@ -156,7 +180,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    {learning.recoveryWarning?<div className="sync-banner" role="alert">{learning.recoveryWarning}</div>:null}
    {learning.provisional?<div className="sync-banner" role="status">Показан предварительный прогресс. После сверки с сервером результаты обновятся.</div>:null}
    {learning.conflicts.length?<div className="sync-banner" role="alert"><div><strong>{learning.conflicts.length} ответов требуют разбора.</strong><p>Сохранённая попытка изменилась в другой вкладке или на другом устройстве. Эти локальные ответы сохранены отдельно в текущей вкладке; завершённые результаты не изменены. Остальная работа синхронизируется.</p><details><summary>Посмотреть причины</summary>{learning.conflicts.map(c=><p key={c.event.id}>{String(c.event.payload.itemId??c.event.payload.exerciseId??c.event.payload.chapterId??c.event.id)}: {c.reason}</p>)}</details></div><button onClick={learning.exportConflicts}>Скачать ответы для разбора</button></div>:null}
-   {primary()}
+   <Suspense fallback={screenFallback}>{primary()}</Suspense>
    {learning.status!=='loading'?<RetainedTrainer active={loc.page==='legacy-review'}><ReviewView active={loc.page==='legacy-review'} learning={learning} navigate={navigate}/></RetainedTrainer>:null}
    {learning.status!=='loading'?<RetainedTrainer active={loc.page==='life'}><LifeView id={loc.page==='life'?loc.id:undefined} active={loc.page==='life'} learning={learning} navigate={navigate}/></RetainedTrainer>:null}
    {learning.status!=='loading'?<RetainedTrainer active={loc.page==='examB2'}><ExamView id={loc.page==='examB2'?loc.id:undefined} active={loc.page==='examB2'} learning={learning} navigate={navigate}/></RetainedTrainer>:null}
