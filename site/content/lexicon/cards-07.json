@@ -221,7 +221,7 @@
     },
     "example": {
       "ro": "Putem negocia ora, dar nu durata întâlnirii.",
-      "ru": "Время можно обсудить, но не продолжительность встречи."
+      "ru": "Время можно согласовать, но не продолжительность встречи."
     },
     "note": "A negocia ceva cu cineva."
   },
@@ -315,7 +315,7 @@
       "ACA.B1.15.w8"
     ],
     "lemma": "opinie",
-    "stress": "opínie",
+    "stress": "opiníe",
     "ru": "мнение",
     "pos": "noun",
     "level": "B1",
@@ -335,7 +335,7 @@
     "id": "B1.d2064",
     "lemma": "orientare",
     "stress": "orientáre",
-    "ru": "ориентация; ориентирование; направленность",
+    "ru": "введение в работу; ориентация; ориентирование",
     "pos": "noun",
     "level": "B1",
     "theme": "abstract",
@@ -346,7 +346,7 @@
     },
     "example": {
       "ro": "Aș avea nevoie de orientare la început.",
-      "ru": "Мне в начале понадобится помощь сориентироваться."
+      "ru": "Мне в начале понадобится введение в работу."
     },
     "note": "Orientare profesională — «профориентация»."
   },
@@ -704,7 +704,7 @@
       "ro": "Îți explic procesul în trei etape.",
       "ru": "Объясню тебе процесс в три этапа."
     },
-    "note": "Также «судебный процесс»: a face proces — «подать в суд»."
+    "note": "Также «судебный процесс»: подать в суд — a da în judecată / a intenta un proces."
   },
   {
     "id": "B1.d2069",
@@ -858,7 +858,7 @@
     ],
     "lemma": "recenzie",
     "stress": "recénzie",
-    "ru": "рецензия; отзыв",
+    "ru": "отзыв; рецензия",
     "pos": "noun",
     "level": "B1",
     "theme": "culture-media",
@@ -1314,7 +1314,7 @@
     },
     "example": {
       "ro": "Sunt la serviciu până după-amiază.",
-      "ru": "Я на работе до вечера."
+      "ru": "Я на работе до второй половины дня."
     },
     "note": "La serviciu — «на работе». Также «услуга»: servicii medicale."
   },
@@ -1450,7 +1450,7 @@
     },
     "example": {
       "ro": "Stabilim ora după răspunsurile vecinilor.",
-      "ru": "Мы назначим время после ответов соседей."
+      "ru": "Мы назначаем время по ответам соседей."
     }
   },
   {
@@ -1480,7 +1480,7 @@
     ],
     "lemma": "sugera",
     "stress": "sugerá",
-    "ru": "намекать; предлагать; наводить на мысль",
+    "ru": "предлагать; подсказывать; намекать",
     "pos": "verb",
     "level": "B1",
     "theme": "communication",
@@ -1958,7 +1958,7 @@
     },
     "example": {
       "ro": "Coordonatoarea aprobă textul după verificare.",
-      "ru": "Координатор утверждает текст после проверки."
+      "ru": "Координаторка утверждает текст после проверки."
     }
   },
   {
@@ -2022,7 +2022,7 @@
     "id": "B2.d2084",
     "lemma": "asociere",
     "stress": "asociére",
-    "ru": "ассоциация; связь; объединение",
+    "ru": "связь; взаимосвязь; ассоциация",
     "pos": "noun",
     "level": "B2",
     "theme": "abstract",
@@ -2055,8 +2055,8 @@
       "definite": "așteptarea"
     },
     "example": {
-      "ro": "Așteptarea Irinei era un text redactat, nu aprobat.",
-      "ru": "Ирина ожидала готового текста, а не утверждённого."
+      "ro": "Avem mari așteptări de la acest proiect.",
+      "ru": "У нас большие ожидания от этого проекта."
     },
     "note": "Sală de așteptare — «зал ожидания». Мн. ч. așteptări — «ожидания, надежды»."
   },

@@ -17,11 +17,10 @@
 | 2 | conector | noun.gender | принят м. р. (conectori, conectorul); в технике (разъём) — ср. р., мн. conectoare (в note). Владелец может проверить по DOOM3. |
 | 4 | stângă | lemma / pos | карточка stânga — определённая форма существительного stângă (ж.), мн. ч. stângi; возможна трактовка как прилагательное stâng. |
 | 4 | picior, om, ochi, sticlă, program, programare, notă, rest | ru / note | порядок значений и примечания по памяти. |
-| 7 | orientare | ru / example | карточка даёт «введение в работу»; в словаре — «ориентация; ориентирование; направленность», перевод примера свободный. |
 | 7 | prilej | noun.gender / plural | принят ср. р., мн. ч. prilejuri; ударение на последнем слоге (priléj) по памяти. |
 | 7 | risipă, trecut, acces, accesibilitate, cauzalitate, coerență, confidențialitate, întreținere | noun.plural | помечены uncountable без мн. ч.; у acces мн. accese («приступы») указано в note, у trecut возможное мн. trecuturi не вводилось. |
 | 7 | trecut | pos | карточка трактована как существительное «прошлое»; причастие-прилагательное — в note. |
 | 7 | original | pos | карточка трактована как существительное «оригинал» (ср. р.); прилагательное — в note. Форма originalul (карточка A2.d2085, пакет 6) относится сюда. |
 | 7 | recepționeră, candidată | lemma | женские формы взяты как самостоятельные леммы (мн. recepționere, candidate); муж. лемма — в note. |
-| 7 | sesizare, asociere, asista, proces | ru / note | значения и примечания написаны по памяти. |
+| 7 | sesizare, asista | ru / note | значения и примечания написаны по памяти. |
 | 7 | asociere | stress | ударение asociére (по аналогии с -iere), по памяти. |
