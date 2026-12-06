@@ -9,7 +9,7 @@ export function initialCardFilters(id?:string):CardFilters{
  return {deck:deck==='due'||deck==='saved'||deck==='custom'?deck:'all',mode:mode==='recall'?'recall':'recognition',level:'all',topic:'all',query:''};
 }
 type DictionaryCard=Pick<WordEntry,'id'|'word'|'ru'|'forms'|'examples'|'moduleId'>;
-export function countSavedDictionaryWords(savedWords: readonly string[], dictionary: ReadonlyMap<string, unknown>): number {
+export function countSavedDictionaryWords(savedWords: readonly string[], dictionary: Pick<ReadonlyMap<string, unknown>, 'has'>): number {
   return savedWords.filter(id => dictionary.has(id)).length;
 }
 

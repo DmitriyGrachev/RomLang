@@ -3,10 +3,15 @@
 import {Fragment, createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {normalizeRomanianWord, romanianTextSegments, type RomanianGlossaryEntry} from '../../lib/course/romanian-glossary';
-import {dictionary} from '../../lib/course/data';
+import {loadDictionary} from '../../lib/course/content-client';
+import {createWordLookup} from '../../lib/course/word-lookup';
+import type {WordEntry} from '../../lib/course/types';
 import {contextCardDraft,CUSTOM_CARD_LIMIT,findMatchingCard,lookupSentence,newCustomCardId,validateCardDraft} from '../../lib/course/context-cards';
 import type {Learning} from './useLearning';
 import '../romanian-text.css';
+
+// The dictionary is a few hundred KB per level, so it is fetched on the first word lookup, not with the page.
+const loadWords = createWordLookup(loadDictionary);
 
 export type RomanianTextProps = {
   text: string;
@@ -38,6 +43,8 @@ type Lookup = {
   onOpenChapter?: (chapterId: string) => void;
   exposedCardId?: string;
   saveError?: string;
+  /** The dictionary, used to find a card for this word. Absent when it could not be loaded. */
+  words?: readonly WordEntry[];
 };
 type LookupContextValue = {
   open: (lookup: Lookup) => void;
@@ -56,10 +63,14 @@ export function RomanianTextProvider({children, resetKey, learning}: {children: 
   const lookup=state.scope===scope?state.lookup:null;
   const dialogId = useId();
   const [panelHost,setPanelHost]=useState<HTMLDivElement|null>(null);
+  // The first lookup waits for the dictionary, so read the learning state as it is then, not as it was at the click.
+  const learningRef=useRef(learning);
+  useEffect(()=>{learningRef.current=learning;},[learning]);
   const open=useCallback((next:Lookup)=>{
+    const learning=learningRef.current;
     let opened=next;
-    if(learning){
-      const match=findMatchingCard(contextCardDraft(next.entry,next.surface,next.sentence),dictionary,learning.snapshot.customCards);
+    if(learning&&next.words){
+      const match=findMatchingCard(contextCardDraft(next.entry,next.surface,next.sentence),next.words,learning.snapshot.customCards);
       if(match)try{
         // A click is one exposure even for an already-saved word. No membership changes.
         learning.send('wordExposure',{wordId:match.id,mode:'recognition'});
@@ -68,7 +79,7 @@ export function RomanianTextProvider({children, resetKey, learning}: {children: 
       }catch(error){opened={...next,saveError:error instanceof Error?error.message:'Не удалось записать показ перевода.'};}
     }
     setState(previous=>({scope,lookup:opened,serial:previous.serial+1}));
-  },[learning,scope]);
+  },[scope]);
   const close=useCallback(()=>setState(previous=>({...previous,lookup:null})),[]);
   return <LookupContext.Provider value={{open, activeTrigger: lookup?.trigger ?? null, dialogId, registerHost:setPanelHost}}>
     {children}
@@ -124,7 +135,7 @@ function WordDialog({lookup, dialogId, onClose, learning, panelHost}: {lookup: L
   const {entry, surface} = lookup;
   const inferredDraft=contextCardDraft(entry,surface,lookup.sentence);
   const draft=lookup.authoredSentence&&lookup.sentence?{...inferredDraft,example:lookup.sentence.normalize('NFC').trim()}:inferredDraft;
-  const duplicate=learning?findMatchingCard(draft,dictionary,learning.snapshot.customCards):undefined;
+  const duplicate=learning&&lookup.words?findMatchingCard(draft,lookup.words,learning.snapshot.customCards):undefined;
   const alreadySaved=!!duplicate&&!!learning?.snapshot.savedWords.includes(duplicate.id);
   const sameText=(first:string|undefined,second:string)=>first?.normalize('NFC').trim()===second.normalize('NFC').trim();
   const phraseTranslation=sameText(lookup.sentence,draft.example)&&lookup.translation?lookup.translation:sameText(entry.context?.ro,draft.example)?entry.context?.ru??'':'';
@@ -135,6 +146,7 @@ function WordDialog({lookup, dialogId, onClose, learning, panelHost}: {lookup: L
   const atLimit=!!learning&&!duplicate&&Object.values(learning.snapshot.customCards).filter(card=>!card.deleted).length>=CUSTOM_CARD_LIMIT;
   const saveCard=()=>{
     if(!learning||savingRef.current||saveResult||learning.status==='loading')return;
+    if(!lookup.words){setSaveError('Словарь не загрузился, сохранить слово пока нельзя. Проверьте связь и откройте слово ещё раз.');return;}
     if(draftErrors.length||atLimit){setSaveError(draftErrors.join(' ')||`Можно добавить не более ${CUSTOM_CARD_LIMIT} своих карточек.`);return;}
     savingRef.current=true;
     try{
@@ -202,11 +214,11 @@ function WordDialog({lookup, dialogId, onClose, learning, panelHost}: {lookup: L
 
 /** A visible infinitive can share its spelling with a personal form (a dormi / tu dormi).
  * Resolve only a literal a + word with an exact authored dictionary meaning. */
-function explicitInfinitiveLookup(text:string,start:number,surface:string,entry:RomanianGlossaryEntry):{entry:RomanianGlossaryEntry;surface:string;start:number}|undefined {
+function explicitInfinitiveLookup(words:readonly WordEntry[]|undefined,text:string,start:number,surface:string,entry:RomanianGlossaryEntry):{entry:RomanianGlossaryEntry;surface:string;start:number}|undefined {
   const prefix=text.slice(0,start).match(/(?:^|[^\p{L}\p{M}\p{N}_’'\-])([aA]\s+)$/u);
   if(!prefix)return;
   const key=normalizeRomanianWord('a '+surface);
-  const exact=dictionary.find(word=>normalizeRomanianWord(word.word)===key);
+  const exact=words?.find(word=>normalizeRomanianWord(word.word)===key);
   // This format is authored in the chapter glossary. Do not derive a meaning
   // from endings, the exercise answer, or the personal-form translation.
   const authored=entry.note.match(/^Форма настоящего времени (a [\p{Script=Latin}\p{M}]+)\s+—\s+([^;\n]+);/u);
@@ -250,13 +262,19 @@ export function RomanianText({text, chapterId, className, emphasis, sentence, tr
         data-ro-word-token={`${localDialogId}-${index}`}
         onClick={event => {
           const wordStart=emphasis?offset:segmentOffset(index);
-          const infinitive=explicitInfinitiveLookup(text,wordStart,segment.text,entry);
+          const trigger=event.currentTarget;
+          // Wait for the word list (cached after the first click); if it cannot load, the help still opens without saving.
+          void loadWords().then(words=>words,()=>undefined).then(words=>{
+          // The reader may have navigated away while the dictionary was loading.
+          if(!trigger.isConnected)return;
+          const infinitive=explicitInfinitiveLookup(words,text,wordStart,segment.text,entry);
           const selectedEntry=infinitive?.entry??entry;
           const selectedSurface=infinitive?.surface??segment.text;
           const inferred=lookupSentence(text,infinitive?.start??wordStart,selectedSurface.length);
-          const next: Lookup = {entry:selectedEntry, surface:selectedSurface, sentence:sentence===null?'':sentence??inferred, authoredSentence:typeof sentence==='string', translation:typeof sentence==='string'||inferred===text.trim()?translation:undefined, trigger: event.currentTarget, onOpenChapter: onOpenChapter ?? (navigate ? id => navigate('deep', id) : undefined)};
+          const next: Lookup = {entry:selectedEntry, surface:selectedSurface, sentence:sentence===null?'':sentence??inferred, authoredSentence:typeof sentence==='string', translation:typeof sentence==='string'||inferred===text.trim()?translation:undefined, trigger, words, onOpenChapter: onOpenChapter ?? (navigate ? id => navigate('deep', id) : undefined)};
           if (shared) shared.open(next); else setLocalLookup(next);
           onLookup?.(selectedEntry, selectedSurface);
+          });
         }}
       >{display}</button>;
     })}</span>

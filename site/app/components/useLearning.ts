@@ -1,11 +1,11 @@
 'use client';
 import {useState,useEffect,useSyncExternalStore} from 'react';
-import {catalog} from '../../lib/course/data';
 import {createLearningSync,v1LearningAdapter} from '../../lib/course/sync';
 import {createLearningSyncV2} from '../../lib/course/client-sync-v2';
 import {activeCheckpointReceiptIds,createLearningCache} from '../../lib/course/learning-cache';
 import {createLearningTransport} from '../../lib/course/learning-transport';
 import {createBrowserRecovery} from '../../lib/course/recovery';
+import {createDeferredLearningSync} from '../../lib/course/deferred-learning-sync';
 import {AccountScopeError} from '../../lib/course/account-scope';
 import type {RecoveryStore} from '../../lib/course/recovery';
 import type {LearningEvent,Snapshot} from '../../lib/course/types';
@@ -26,7 +26,10 @@ function recoveryFor(accountScope:string|null):RecoveryStore|undefined{
  return {read:()=>current().read(),write:data=>current().write(data)};
 }
 export function useLearning(accountScope:string|null=null){
- const [sync]=useState(()=>{
+ // The course catalog is several megabytes, so it is downloaded after the first paint.
+ // Until it arrives the facade reports the normal loading state and refuses to record answers.
+ const [sync]=useState(()=>createDeferredLearningSync(async()=>{
+  const {catalog}=await import('../../lib/course/data');
   const legacy=recoveryFor(accountScope);
   if(accountScope&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('sync')!=='v1'){
    return createLearningSyncV2(createLearningTransport(accountScope),catalog,()=>createLearningCache(window.indexedDB,accountScope),legacy,
@@ -36,13 +39,13 @@ export function useLearning(accountScope:string|null=null){
    (await createLearningCache(window.indexedDB,accountScope).readQueue()).pending:undefined;
   const v1=createLearningSync({load:()=>request('GET',accountScope),save:events=>request('POST',accountScope,events)},catalog,legacy,recoverV2Pending);
   return v1LearningAdapter(v1);
- });
+ }));
  const state=useSyncExternalStore(sync.subscribe,sync.getState,sync.getState);
  useEffect(()=>{
-  void sync.initialize();
+  sync.initialize().catch(()=>{});
   const warn=(e:BeforeUnloadEvent)=>{if(sync.getState().hasPending||sync.getState().conflicts.length){e.preventDefault();e.returnValue=''}};
-  const retry=()=>void sync.retry();
-  const refresh=()=>{if(document.visibilityState==='visible'){if(sync.getState().hasPending)void sync.retry();else void sync.refresh()}};
+  const retry=()=>void Promise.resolve(sync.retry()).catch(()=>{});
+  const refresh=()=>{if(document.visibilityState==='visible'){if(sync.getState().hasPending)void Promise.resolve(sync.retry()).catch(()=>{});else void Promise.resolve(sync.refresh()).catch(()=>{})}};
   window.addEventListener('beforeunload',warn);window.addEventListener('online',retry);document.addEventListener('visibilitychange',refresh);
   return()=>{window.removeEventListener('beforeunload',warn);window.removeEventListener('online',retry);document.removeEventListener('visibilitychange',refresh)};
  },[sync]);
