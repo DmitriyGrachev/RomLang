@@ -199,7 +199,7 @@
     "id": "ACA.A2.05.w5",
     "lemma": "opri",
     "stress": "oprí",
-    "ru": "останавливаться; останавливать",
+    "ru": "останавливать; останавливаться",
     "pos": "verb",
     "level": "A2",
     "theme": "city-transport",
@@ -207,14 +207,13 @@
       "conjugation": "IV",
       "eu": "opresc",
       "el": "oprește",
-      "participle": "oprit",
-      "reflexive": "se"
+      "participle": "oprit"
     },
     "example": {
       "ro": "Mașina s-a oprit brusc.",
       "ru": "Машина резко остановилась."
     },
-    "note": "Без «se» a opri — «останавливать» (a opri mașina); с «se» — «останавливаться»."
+    "note": "С «se»: a se opri — «останавливаться»; без «se»: a opri mașina — «остановить машину»."
   },
   {
     "id": "ACA.A2.18.w10",
@@ -500,7 +499,7 @@
     "id": "ACA.A2.14.w11",
     "lemma": "ridica",
     "stress": "ridicá",
-    "ru": "забирать; поднимать; получать",
+    "ru": "поднимать; забирать; получать",
     "pos": "verb",
     "level": "A2",
     "theme": "communication",
@@ -630,7 +629,7 @@
     "id": "ACA.A2.01.w3",
     "lemma": "studia",
     "stress": "studiá",
-    "ru": "учиться; изучать",
+    "ru": "изучать; учиться",
     "pos": "verb",
     "level": "A2",
     "theme": "study",
@@ -689,7 +688,7 @@
       "ACA.B1.11.w7"
     ],
     "lemma": "termen-limită",
-    "stress": "térmen-limită",
+    "stress": "térmen-límită",
     "ru": "крайний срок; дедлайн",
     "pos": "noun",
     "level": "A2",
@@ -739,7 +738,10 @@
       "ro": "Utilitățile nu sunt incluse.",
       "ru": "Коммунальные услуги не включены."
     },
-    "note": "В значении «коммунальные услуги» слово почти всегда во мн. ч.: utilitățile."
+    "note": "В значении «коммунальные услуги» слово почти всегда во мн. ч.: utilitățile.",
+    "alsoIds": [
+      "B1.d2020"
+    ]
   },
   {
     "id": "ACA.A2.01.w6",
@@ -789,7 +791,7 @@
     ],
     "lemma": "adapta",
     "stress": "adaptá",
-    "ru": "адаптироваться; приспосабливать",
+    "ru": "адаптировать; (a se adapta) приспосабливаться",
     "pos": "verb",
     "level": "B1",
     "theme": "abstract",
@@ -797,14 +799,13 @@
       "conjugation": "I",
       "eu": "adaptez",
       "el": "adaptează",
-      "participle": "adaptat",
-      "reflexive": "se"
+      "participle": "adaptat"
     },
     "example": {
       "ro": "M-am adaptat la noul program.",
       "ru": "Я привык к новому графику."
     },
-    "note": "Возвратный: a se adapta la + сущ. — «адаптироваться к чему-то»."
+    "note": "Чаще с «se»: a se adapta la + сущ. — «адаптироваться к чему-то»."
   },
   {
     "id": "ACA.B1.02.w7",
@@ -897,7 +898,7 @@
     },
     "example": {
       "ro": "Așteptăm aprobarea coordonatoarei.",
-      "ru": "Мы ждём одобрения координатора."
+      "ru": "Мы ждём одобрения координатора (она)."
     }
   },
   {
@@ -957,7 +958,10 @@
       "ro": "Chiria este mică, dar cheltuielile sunt variabile.",
       "ru": "Аренда небольшая, но расходы переменные."
     },
-    "note": "Чаще встречается мн. ч. cheltuieli — «расходы»."
+    "note": "Чаще встречается мн. ч. cheltuieli — «расходы».",
+    "alsoIds": [
+      "B2.d2108"
+    ]
   },
   {
     "id": "ACA.B1.19.w3",
@@ -1020,7 +1024,7 @@
     "id": "ACA.B1.16.w5",
     "lemma": "conecta",
     "stress": "conectá",
-    "ru": "подключаться; подключать",
+    "ru": "подключать; подключаться",
     "pos": "verb",
     "level": "B1",
     "theme": "science-tech",
@@ -1028,14 +1032,13 @@
       "conjugation": "I",
       "eu": "conectez",
       "el": "conectează",
-      "participle": "conectat",
-      "reflexive": "se"
+      "participle": "conectat"
     },
     "example": {
       "ro": "Mă conectez de pe calculator.",
       "ru": "Я захожу с компьютера."
     },
-    "note": "Возвратный: a se conecta la ... — «подключаться к ...»; без «se» a conecta — «подключать»."
+    "note": "С «se»: a se conecta la ... — «подключаться к ...»; без «se»: a conecta — «подключать»."
   },
   {
     "id": "ACA.B1.19.w10",
@@ -1053,13 +1056,14 @@
     "example": {
       "ro": "Aleg conectorul după sens.",
       "ru": "Я выбираю связующее слово по смыслу."
-    }
+    },
+    "note": "В технике (разъём) — ср. р., мн. conectoare."
   },
   {
     "id": "ACA.B1.16.w1",
     "lemma": "cont",
     "stress": "cont",
-    "ru": "учётная запись; счёт",
+    "ru": "счёт; учётная запись",
     "pos": "noun",
     "level": "B1",
     "theme": "science-tech",
@@ -1343,8 +1347,8 @@
       "definite": "frecvența"
     },
     "example": {
-      "ro": "Frecvența este importantă în descriere.",
-      "ru": "Частота важна в описании."
+      "ro": "Frecvența trenurilor este mare.",
+      "ru": "Поезда ходят часто."
     }
   },
   {
@@ -1665,7 +1669,7 @@
   {
     "id": "ACA.B1.12.w9",
     "lemma": "proces-verbal",
-    "stress": "procés-verbal",
+    "stress": "procés-verbál",
     "ru": "протокол",
     "pos": "noun",
     "level": "B1",
@@ -1895,7 +1899,7 @@
     "id": "ACA.B1.01.w9",
     "lemma": "stinge",
     "stress": "stínge",
-    "ru": "гаснуть; выключать",
+    "ru": "выключать; тушить; гаснуть",
     "pos": "verb",
     "level": "B1",
     "theme": "home",
@@ -1903,14 +1907,13 @@
       "conjugation": "III",
       "eu": "sting",
       "el": "stinge",
-      "participle": "stins",
-      "reflexive": "se"
+      "participle": "stins"
     },
     "example": {
       "ro": "Lumina s-a stins brusc.",
       "ru": "Свет внезапно погас."
     },
-    "note": "Без «se» a stinge — «выключать, тушить» (a stinge lumina); с «se» — «гаснуть»."
+    "note": "С «se»: a se stinge — «гаснуть»; без «se»: a stinge lumina — «выключить свет»."
   },
   {
     "id": "ACA.B1.04.w8",
@@ -2066,7 +2069,7 @@
     "id": "ACA.B1.03.w10",
     "lemma": "vedea",
     "stress": "vedeá",
-    "ru": "встречаться; видеть",
+    "ru": "видеть; (a se vedea) встречаться",
     "pos": "verb",
     "level": "B1",
     "theme": "communication",
@@ -2074,14 +2077,13 @@
       "conjugation": "II",
       "eu": "văd",
       "el": "vede",
-      "participle": "văzut",
-      "reflexive": "se"
+      "participle": "văzut"
     },
     "example": {
       "ro": "Aș prefera să ne vedem luni.",
       "ru": "Я бы предпочёл, чтобы мы встретились в понедельник."
     },
-    "note": "Возвратный a se vedea — «встречаться, видеться»: Ne vedem mâine! — «До завтра!»; без «se» a vedea — «видеть». Чередование e → ă: văd."
+    "note": "С «se»: a se vedea — «встречаться, видеться»: Ne vedem mâine! — «До завтра!». Чередование e → ă: văd."
   },
   {
     "id": "ACA.B1.05.w5",

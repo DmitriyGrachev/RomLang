@@ -71,12 +71,20 @@ function exampleContains(entry) {
   });
 }
 
-function checkStress(entry, error) {
+export function checkStress(entry, error) {
   const {lemma, stress} = entry;
   if (stripAcute(stress) !== lemma.normalize('NFC')) error(`stress «${stress}» without the acute must equal the lemma «${lemma}»`);
   const words = stress.normalize('NFC').split(/\s+/).filter(Boolean);
   const single = words.length === 1;
-  if (single) {
+  if (single && stress.includes("-")) {
+    // Hyphenated compound: every part of two or more syllables carries its own acute.
+    for (const part of stress.normalize("NFC").split("-")) {
+      const groups = vowelGroups(part);
+      const marks = acuteCount(part);
+      if (groups >= 2 && marks !== 1) error(`stress «${stress}»: the part «${stripAcute(part)}» needs exactly one acute (found ${marks})`);
+      if (groups < 2 && marks > 1) error(`stress «${stress}»: more than one acute in «${stripAcute(part)}»`);
+    }
+  } else if (single) {
     const groups = vowelGroups(stress);
     const marks = acuteCount(stress);
     if (groups >= 2 && marks !== 1) error(`stress «${stress}»: a polysyllabic word needs exactly one acute (found ${marks})`);

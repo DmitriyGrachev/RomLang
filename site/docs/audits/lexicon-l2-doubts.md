@@ -13,13 +13,4 @@
 | 1 | inițial | pos | наречие по карточке; слово также прилагательное (inițial, inițială). |
 | 1 | gram | noun.definite | gramul (ср. р.); карточка хранит форму мн. ч. grame; ударение на форму не переносится. |
 | 1 | ceas, curte, coloană, garanție, comanda, lipsi | note / ru | примечания и значения о многозначности написаны по памяти. |
-| 2 | părinți, utilități, cheltuieli, naveta | lemma | карточки хранят формы (мн. ч. / определённая форма); лемма дана как părinte, utilitate, cheltuială, navetă; карточки-формы ударения не получают. |
-| 2 | termen-limită, proces-verbal | stress | валидатор требует ровно один акут в слове с дефисом, поэтому ударение стоит только на первой части (térmen-limită, procés-verbal); вторая часть тоже ударная (limítă, verbál). |
-| 2 | termen-limită, proces-verbal | example | валидатор разбивал слова с дефисом на части и не находил лемму в примере; в scripts/validate-lexicon.mjs исправлена токенизация (отдельный коммит). |
-| 2 | design | stress | desígn (читается «дизайн»); ударение по произношению. |
-| 2 | conector | noun.gender | принят м. р. (conectori, conectorul) по карточке; возможен ср. р. |
-| 2 | ciornă | stress | ciórnă принято по памяти. |
-| 2 | dura, picura | verb.eu | dura: durez / durează (-ez); picura: picur / picură (без -ez); оба по памяти. |
-| 2 | bancă, post, piesă, serie, scurgere, lipsă, taxă, material, comunicat | ru / note | значения и пометки о многозначности написаны по памяти; порядок значений (bancă: банк первым) выбран автором. |
-| 2 | probabil, integral, voluntar | pos | по карточке наречия / существительное; слова также бывают прилагательными. |
-| 2 | opri, stinge, vedea, adapta, conecta | verb.reflexive | карточки записаны с «a se», в лексиконе reflexive «se»; вариант без «se» описан в note. |
+| 2 | conector | noun.gender | принят м. р. (conectori, conectorul); в технике (разъём) — ср. р., мн. conectoare (в note). Владелец может проверить по DOOM3. |
