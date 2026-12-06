@@ -425,7 +425,7 @@
     },
     "example": {
       "ro": "Elevii cer îndrumare concretă.",
-      "ru": "Ученики просят конкретной помощи и руководства."
+      "ru": "Ученики просят конкретных указаний."
     }
   },
   {
@@ -488,7 +488,7 @@
     "id": "ACA.B2.02.w8",
     "lemma": "întrerupe",
     "stress": "întrerúpe",
-    "ru": "прерываться; прерывать",
+    "ru": "прерывать; прерываться",
     "pos": "verb",
     "level": "B2",
     "theme": "communication",
@@ -496,14 +496,13 @@
       "conjugation": "III",
       "eu": "întrerup",
       "el": "întrerupe",
-      "participle": "întrerupt",
-      "reflexive": "se"
+      "participle": "întrerupt"
     },
     "example": {
       "ro": "Lumina s-a întrerupt.",
       "ru": "Свет прервался."
     },
-    "note": "Без «se» — «прервать»: «a întrerupe o discuție»."
+    "note": "a se întrerupe — прерываться: «Lumina s-a întrerupt» — «Свет прервался»."
   },
   {
     "id": "ACA.B2.19.w7",
@@ -699,7 +698,8 @@
     "example": {
       "ro": "Orarul oferă predictibilitate.",
       "ru": "Расписание даёт предсказуемость."
-    }
+    },
+    "note": "чаще previzibilitate"
   },
   {
     "id": "ACA.B2.16.w3",
@@ -741,16 +741,20 @@
   {
     "id": "ACA.B2.19.w12",
     "lemma": "public-țintă",
-    "stress": "públic-țintă",
+    "stress": "públic-țíntă",
     "ru": "целевая аудитория",
-    "pos": "expr",
+    "pos": "noun",
     "level": "B2",
     "theme": "culture-media",
     "example": {
       "ro": "Fiecare recomandare are un public-țintă.",
       "ru": "У каждой рекомендации есть целевая аудитория."
     },
-    "note": "Существительное ср. р.: мн. ч. publicuri-țintă, с артиклем publicul-țintă."
+    "noun": {
+      "gender": "n",
+      "plural": "publicuri-țintă",
+      "definite": "publicul-țintă"
+    }
   },
   {
     "id": "ACA.B2.02.w11",
@@ -1123,7 +1127,8 @@
   {
     "id": "A1.d067",
     "alsoIds": [
-      "ACA.A1.02.w12"
+      "ACA.A1.02.w12",
+      "A1.d2007"
     ],
     "lemma": "an",
     "stress": "an",
@@ -1140,26 +1145,7 @@
       "ro": "Am 30 de ani.",
       "ru": "Мне 30 лет."
     },
-    "note": "Возраст: «Am 30 de ani» — буквально «Я имею 30 лет»."
-  },
-  {
-    "id": "A1.d2007",
-    "lemma": "ani",
-    "stress": "áni",
-    "ru": "годы; лет",
-    "pos": "noun",
-    "level": "A1",
-    "theme": "time-calendar",
-    "noun": {
-      "gender": "m",
-      "plural": "ani",
-      "definite": "anii"
-    },
-    "example": {
-      "ro": "Am 28 de ani.",
-      "ru": "Мне 28 лет."
-    },
-    "note": "Форма мн. ч. от «an»; в возрасте — «de ani»: «Am 28 de ani»."
+    "note": "Возраст: «Am 30 de ani» — буквально «Я имею 30 лет»; «Am 28 de ani» — форма мн. ч. ani после числа берёт «de»."
   },
   {
     "id": "A1.d036",
@@ -1258,7 +1244,7 @@
       "ro": "Am un telefon.",
       "ru": "У меня есть телефон."
     },
-    "note": "Возраст и потребность: «am 30 de ani», «am nevoie de» — по-русски другие глаголы."
+    "note": "Возраст и потребность: «am 30 de ani», «am nevoie de» — по-русски другие глаголы. Спряжение условно: глагол неправильный, формы нужно учить наизусть."
   },
   {
     "id": "A1.d060",
@@ -1354,7 +1340,8 @@
     "example": {
       "ro": "Beau apă.",
       "ru": "Я пью воду."
-    }
+    },
+    "note": "Спряжение условно: глагол неправильный, формы нужно учить наизусть."
   },
   {
     "id": "A1.d2062",
@@ -1465,7 +1452,7 @@
     "id": "A1.d042",
     "lemma": "bucuros",
     "stress": "bucurós",
-    "ru": "радостный; рад",
+    "ru": "рад; радостный",
     "pos": "adj",
     "level": "A1",
     "theme": "feelings-character",
@@ -1665,7 +1652,7 @@
     "id": "A1.d2068",
     "lemma": "cazare",
     "stress": "cazáre",
-    "ru": "заселение; проживание",
+    "ru": "проживание; размещение; заселение",
     "pos": "noun",
     "level": "A1",
     "theme": "travel",
@@ -1943,7 +1930,7 @@
     "id": "A1.d2033",
     "lemma": "culca",
     "stress": "culcá",
-    "ru": "укладывать; ложиться спать",
+    "ru": "укладывать спать; ложиться спать",
     "pos": "verb",
     "level": "A1",
     "theme": "body-health",
@@ -1951,13 +1938,13 @@
       "conjugation": "I",
       "eu": "culc",
       "el": "culcă",
-      "participle": "culcat",
-      "reflexive": "se"
+      "participle": "culcat"
     },
     "example": {
       "ro": "Mă culc la zece.",
       "ru": "Я ложусь спать в десять."
-    }
+    },
+    "note": "a se culca — ложиться спать."
   },
   {
     "id": "A1.d2110",
@@ -2147,7 +2134,7 @@
     "id": "A1.d086",
     "lemma": "dreaptă",
     "stress": "dréaptă",
-    "ru": "правая сторона; право (направление)",
+    "ru": "правая сторона; правое направление",
     "pos": "noun",
     "level": "A1",
     "theme": "city-transport",
@@ -2160,7 +2147,7 @@
       "ro": "Luați-o la dreapta.",
       "ru": "Идите направо."
     },
-    "note": "«La dreapta» — направо, справа; противоположное — «la stânga»."
+    "note": "прилагательное — drept / dreaptă (правый). «La dreapta» — направо, справа; противоположное — «la stânga»."
   },
   {
     "id": "A1.d2108",
@@ -2296,7 +2283,7 @@
       "ro": "Sunt aici.",
       "ru": "Я здесь."
     },
-    "note": "Неправильный глагол: sunt, ești, este, suntem, sunteți, sunt."
+    "note": "Неправильный глагол: sunt, ești, este, suntem, sunteți, sunt. Спряжение условно: глагол неправильный, формы нужно учить наизусть."
   },
   {
     "id": "A1.d2101",
