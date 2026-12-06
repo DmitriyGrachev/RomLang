@@ -7,8 +7,7 @@
 }
 
 .rl-path-levels {
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   border-inline-start: 0;
   padding-inline-start: 0;
   gap: 8px;
@@ -20,6 +19,14 @@
   border-radius: 999px;
   backdrop-filter: blur(14px);
   padding: 8px 16px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .rl-path-search input,
+  .rl-path-levels button {
+    background: var(--rl-ds-surface);
+    backdrop-filter: none;
+  }
 }
 
 .rl-path-levels button[aria-current] {
@@ -43,6 +50,7 @@
   position: sticky;
   top: 16px;
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow-y: auto;
 }
 
@@ -157,7 +165,6 @@
 
 @media (max-width: 640px) {
   .rl-path-levels {
-    grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

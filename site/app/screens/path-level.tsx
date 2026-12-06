@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type FocusEvent, type ReactNode } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import {
   levelRows, pathNodeState, pathReturnTargets, pathScrollDelta, pathStatusLabels, pathTargetId,
@@ -22,17 +22,17 @@ export function ChapterTitle({ title }: { title: string }) {
 }
 
 // Two-column route + chapter card from 1024px; below it the chapter opens inline.
+const desktopQuery = '(min-width: 1024px)';
+const hasMatchMedia = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function';
+function subscribeDesktop(notify: () => void) {
+  if (!hasMatchMedia()) return () => {};
+  const query = window.matchMedia(desktopQuery);
+  query.addEventListener('change', notify);
+  return () => query.removeEventListener('change', notify);
+}
+const desktopSnapshot = () => hasMatchMedia() && window.matchMedia(desktopQuery).matches;
 function useDesktopRoute() {
-  const [desktop, setDesktop] = useState(false);
-  useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return;
-    const query = window.matchMedia('(min-width: 1024px)');
-    const update = () => setDesktop(query.matches);
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, []);
-  return desktop;
+  return useSyncExternalStore(subscribeDesktop, desktopSnapshot, () => false);
 }
 
 export function PathLevel({ level, levelId, sections, nextId, accountScope = null, onAction, restore = false, jump, onJump }: {
@@ -56,15 +56,21 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
   const defaultSection = sections.find(section => section.entries.some(entry => entry.chapter.id === nextId))
     ?? sections[0];
   const desktop = useDesktopRoute();
+  const settled = useRef(false);
+  const focusCard = useRef(false);
+  const lastChapter = useRef<string | null>(null);
+  const wasDesktop = useRef(desktop);
   const openSection = expanded ? expanded.sectionId : defaultSection?.id;
   const openChapter = expanded ? expanded.chapterId :
     defaultSection?.entries.find(entry => entry.chapter.id === nextId)?.chapter.id ?? null;
   useEffect(() => {
+    if (settled.current) return;
     if (entry.discard && window.history.state === entry.state) replacePathReturn();
     if (jump) {
       const target = document.getElementById(jump.target);
       target?.focus({ preventScroll: true });
       target?.scrollIntoView({ block: 'nearest' });
+      settled.current = true;
       return;
     }
     if (!restore) return;
@@ -79,19 +85,41 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
         const delta = pathScrollDelta(target.getBoundingClientRect(), visibleBottom, top);
         if (delta) window.scrollBy({ top: delta, behavior: 'instant' });
         target.focus({ preventScroll: true });
+        settled.current = true;
         return;
       }
       window.scrollTo({ top: 0, behavior: 'instant' });
+      settled.current = true;
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [entry, jump, restore]);
+  }, [entry, jump, restore, desktop]);
+
+  // Opening a chapter by hand on desktop moves focus into the card; initial load and restore never do.
+  useEffect(() => {
+    if (!focusCard.current || !desktop || !openChapter) return;
+    focusCard.current = false;
+    document.getElementById(pathTargetId(openChapter, 'details'))?.focus({ preventScroll: true });
+  }, [desktop, openChapter]);
+
+  // Crossing 1024px unmounts the block that held focus; hand it back to the chapter button.
+  useEffect(() => {
+    if (wasDesktop.current === desktop) return;
+    wasDesktop.current = desktop;
+    const active = document.activeElement;
+    if ((!active || active === document.body) && lastChapter.current)
+      document.getElementById(pathTargetId(lastChapter.current))?.focus({ preventScroll: true });
+  }, [desktop]);
+
+  function trackFocus(event: FocusEvent) {
+    lastChapter.current = (event.target as HTMLElement).closest<HTMLElement>('[data-chapter]')?.dataset.chapter ?? null;
+  }
 
   function openAction(action: PathAction, target: string, offset: number) {
     onAction(action, { accountScope, level, sectionId: openSection, chapterId: openChapter, target, offset });
   }
 
   const openEntry = desktop ? sections.flatMap(section => section.entries).find(entry => entry.chapter.id === openChapter) : undefined;
-  const card: ReactNode = openEntry && <aside id={pathTargetId(openEntry.chapter.id, 'details')} className="rl-path-card"
+  const card: ReactNode = openEntry && <aside id={pathTargetId(openEntry.chapter.id, 'details')} className="rl-path-card" tabIndex={-1} data-chapter={openEntry.chapter.id}
     aria-label={'Глава ' + openEntry.chapter.position}>
     <Panel>
       <header>
@@ -129,18 +157,18 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
                 return <li key={chapter.id} className="rl-path-chapter" data-current={current || undefined}
                   data-credited={chapter.credited || undefined} data-node={pathNodeState(chapter, nextId)}>
                   <button type="button" className="rl-path-disclosure" id={pathTargetId(chapter.id)}
-                    aria-expanded={chapterOpen} aria-controls={contentId}
+                    aria-expanded={chapterOpen} aria-controls={desktop && !chapterOpen ? undefined : contentId}
                     aria-current={current ? 'step' : undefined}
-                    onClick={() => setExpanded({
-                      sectionId: section.id,
-                      chapterId: chapterOpen ? null : chapter.id,
-                    })}>
+                    onClick={() => {
+                      if (desktop && !chapterOpen) focusCard.current = true;
+                      setExpanded({ sectionId: section.id, chapterId: chapterOpen ? null : chapter.id });
+                    }}>
                     <span className="rl-ds-number rl-path-chapter-number">{String(chapter.position).padStart(2, '0')}</span>
                     <span><strong><ChapterTitle title={chapter.title} /></strong>
                       <small>{pathStatusLabels[chapter.status]}{current && ' · Следующая глава'}</small></span>
                     <ChevronDown size={16} aria-hidden="true" />
                   </button>
-                  {!desktop && <div id={contentId} hidden={!chapterOpen} className="rl-path-chapter-content">
+                  {!desktop && <div id={contentId} hidden={!chapterOpen} className="rl-path-chapter-content" data-chapter={chapter.id}>
                     {content}
                   </div>}
                 </li>;
@@ -155,7 +183,7 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
       <PathRows rows={levelRows(level)} ownerId={level} onAction={openAction} />
     </Panel>
   </div>;
-  return <div className="rl-path-route" data-desktop={desktop || undefined}>
+  return <div className="rl-path-route" data-desktop={desktop || undefined} onFocusCapture={trackFocus}>
     {body}
     {card}
   </div>;
