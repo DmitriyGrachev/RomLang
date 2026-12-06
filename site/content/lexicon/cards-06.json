@@ -185,7 +185,7 @@
     "id": "A2.d2100",
     "lemma": "preda",
     "stress": "predá",
-    "ru": "преподавать; сдавать, передавать",
+    "ru": "преподавать; передавать; сдавать (дела, пост)",
     "pos": "verb",
     "level": "A2",
     "theme": "study",
@@ -199,7 +199,7 @@
       "ro": "Profesoara predă româna.",
       "ru": "Преподавательница преподаёт румынский."
     },
-    "note": "Формы разные по основе: eu predau, el predă, ei predau. Группа условная (глагол с нерегулярным спряжением)."
+    "note": "I спр., правильный: predau, predai, predă."
   },
   {
     "id": "A2.d011",
@@ -284,6 +284,27 @@
     }
   },
   {
+    "id": "A2.d2032",
+    "lemma": "regulă",
+    "stress": "régulă",
+    "ru": "правило",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "reguli",
+      "definite": "regula"
+    },
+    "cardForms": [
+      "regulile"
+    ],
+    "example": {
+      "ro": "Care sunt regulile blocului?",
+      "ru": "Какие правила в доме?"
+    }
+  },
+  {
     "id": "A2.d2082",
     "lemma": "rar",
     "stress": "rar",
@@ -304,7 +325,7 @@
     ],
     "lemma": "rău",
     "stress": "rău",
-    "ru": "плохой; злой",
+    "ru": "плохой; злой; (нареч.) плохо",
     "pos": "adj",
     "level": "A2",
     "theme": "feelings-character",
@@ -317,7 +338,7 @@
       "ro": "Este o idee rea.",
       "ru": "Это плохая идея."
     },
-    "note": "Наречие rău — «плохо»; mi-e rău — «мне плохо», при этом rău не изменяется."
+    "note": "Наречие rău — «плохо»; mi-e rău — «мне плохо», îmi pare rău — «мне жаль»; при этом rău не изменяется."
   },
   {
     "id": "A2.d082",
@@ -544,7 +565,7 @@
       "ro": "Care este termenul pentru răspuns?",
       "ru": "Какой срок для ответа?"
     },
-    "note": "Termen-limită — «крайний срок»; la termen — «в срок»."
+    "note": "Termen-limită — «крайний срок»; la termen — «в срок».; в значении «термин» — м. р., мн. ч. termeni"
   },
   {
     "id": "A2.d021",
@@ -975,8 +996,8 @@
       "participle": "apreciat"
     },
     "example": {
-      "ro": "Diana apreciază apropierea evenimentelor.",
-      "ru": "Диана ценит близость мероприятий."
+      "ro": "Diana apreciază atmosfera evenimentului.",
+      "ru": "Диана ценит атмосферу мероприятия."
     }
   },
   {
@@ -1100,7 +1121,7 @@
     },
     "example": {
       "ro": "Verific cererea prin alt canal.",
-      "ru": "Проверяю просьбу по другому каналу."
+      "ru": "Проверяю заявку по другому каналу."
     }
   },
   {
@@ -1132,7 +1153,7 @@
     ],
     "lemma": "chirie",
     "stress": "chiríe",
-    "ru": "аренда; арендная плата",
+    "ru": "арендная плата; аренда (жилья)",
     "pos": "noun",
     "level": "B1",
     "theme": "home",
@@ -1143,7 +1164,7 @@
     },
     "example": {
       "ro": "Chiria include internetul.",
-      "ru": "Аренда включает интернет."
+      "ru": "Арендная плата включает интернет."
     },
     "note": "A închiria — «снимать» и «сдавать»; chiriaș — «жилец, арендатор»."
   },
@@ -1429,7 +1450,7 @@
       "definite": "decizia"
     },
     "example": {
-      "ro": "Nu am luat încă o decizie.",
+      "ro": "Încă nu am luat o decizie.",
       "ru": "Я ещё не принял решение."
     },
     "note": "«Принять решение» — a lua o decizie."
@@ -1451,8 +1472,8 @@
       "definite": "defectul"
     },
     "example": {
-      "ro": "Aparatul pare defect, dar nu cunosc cauza.",
-      "ru": "Прибор кажется неисправным, но я не знаю причину."
+      "ro": "Am descris defectul în mesaj.",
+      "ru": "Я описал неисправность в сообщении."
     },
     "note": "Как прилагательное defect (ж. р. defectă) — «неисправный, сломанный»."
   },
