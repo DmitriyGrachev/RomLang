@@ -71,6 +71,19 @@ function exampleContains(entry) {
   });
 }
 
+/** A combining acute (U+0301) must follow a vowel letter directly; precomposed á é í ó ú are fine. */
+export function checkAcutePlacement(stress) {
+  const problems = [];
+  const text = stress.normalize('NFD');
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] !== '\u0301') continue;
+    let j = i - 1;
+    while (j >= 0 && (text[j] === '\u0306' || text[j] === '\u0302')) j--; // breve / circumflex sit between the base vowel and the acute
+    if (j < 0 || !/[aeiouAEIOU]/.test(text[j])) problems.push(`stress «${stress}»: the acute must stand on a vowel`);
+  }
+  return problems;
+}
+
 export function checkStress(entry, error) {
   const {lemma, stress} = entry;
   if (stripAcute(stress) !== lemma.normalize('NFC')) error(`stress «${stress}» without the acute must equal the lemma «${lemma}»`);
@@ -100,11 +113,11 @@ function checkGrammarFields(entry, error) {
   const required = (field, ok) => { if (!ok) error(`${pos} needs a valid «${field}» block`); };
   if (pos === 'noun') {
     const n = entry.noun;
-    required('noun', n && GENDERS.includes(n.gender) && nonEmpty(n.plural) && nonEmpty(n.definite));
+    required('noun', n && GENDERS.includes(n.gender) && (n.uncountable === true || nonEmpty(n.plural)) && nonEmpty(n.definite) && (n.uncountable === undefined || n.uncountable === true));
   } else if (entry.noun) error('«noun» is allowed only for nouns');
   if (pos === 'verb') {
     const v = entry.verb;
-    required('verb', v && CONJUGATIONS.includes(v.conjugation) && nonEmpty(v.eu) && nonEmpty(v.el) && nonEmpty(v.participle) && (v.reflexive === undefined || ['se', 'și'].includes(v.reflexive)));
+    required('verb', v && CONJUGATIONS.includes(v.conjugation) && (v.impersonal === true || nonEmpty(v.eu)) && (v.impersonal === undefined || v.impersonal === true) && nonEmpty(v.el) && nonEmpty(v.participle) && (v.reflexive === undefined || ['se', 'și'].includes(v.reflexive)));
   } else if (entry.verb) error('«verb» is allowed only for verbs');
   if (pos === 'adj') {
     const a = entry.adj;
@@ -235,6 +248,7 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
       if (entry.lemma !== entry.lemma.normalize('NFC').trim()) error('lemma is not NFC-trimmed');
       if (/^a\s/i.test(entry.lemma) && entry.pos === 'verb') error('verb lemma is written without «a»');
 
+      for (const problem of checkAcutePlacement(entry.stress ?? '')) error(problem);
       checkStress(entry, error);
       checkGrammarFields(entry, error);
       if (entry.example?.ro && !exampleContains(entry)) error(`example «${entry.example.ro}» does not contain the lemma or one of its forms`);

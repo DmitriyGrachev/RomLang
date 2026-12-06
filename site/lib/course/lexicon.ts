@@ -24,8 +24,8 @@ export type LexEntry = {
   pos: LexPos;
   level: LexLevel;
   theme: LexTheme;
-  noun?: {gender: 'm' | 'f' | 'n'; plural: string; definite: string};
-  verb?: {conjugation: 'I' | 'II' | 'III' | 'IV'; eu: string; el: string; participle: string; reflexive?: 'se' | 'și'};
+  noun?: {gender: 'm' | 'f' | 'n'; plural: string; definite: string; /** No usable plural: `plural` may be empty and is left out of the grammar line. */ uncountable?: true};
+  verb?: {conjugation: 'I' | 'II' | 'III' | 'IV'; eu: string; el: string; participle: string; reflexive?: 'se' | 'și'; /** Only 3rd-person forms: `eu` may be empty and is left out of the grammar line. */ impersonal?: true};
   adj?: {f: string; mpl: string; fpl: string} | {invariable: true};
   example: Example;
   note?: string;
@@ -44,13 +44,14 @@ const GENDER_LABEL = {m: 'м. р.', f: 'ж. р.', n: 'ср. р.'} as const;
 /** Readable grammar line built from the typed fields (Russian labels, Romanian forms). */
 export function lexiconForms(entry: LexEntry): string {
   if (entry.noun) {
-    const {gender, plural, definite} = entry.noun;
-    return `${GENDER_LABEL[gender]}; мн. ч. ${plural}; с артиклем ${definite}`;
+    const {gender, plural, definite, uncountable} = entry.noun;
+    return uncountable || !plural ? `${GENDER_LABEL[gender]}; с артиклем ${definite}` : `${GENDER_LABEL[gender]}; мн. ч. ${plural}; с артиклем ${definite}`;
   }
   if (entry.verb) {
-    const {conjugation, eu, el, participle, reflexive} = entry.verb;
+    const {conjugation, eu, el, participle, reflexive, impersonal} = entry.verb;
     const [euClitic, elClitic] = reflexive === 'se' ? ['mă ', 'se '] : reflexive === 'și' ? ['îmi ', 'își '] : ['', ''];
-    return `${conjugation} спр.; eu ${euClitic}${eu}, el ${elClitic}${el}; причастие ${participle}`;
+    const euPart = impersonal || !eu ? '' : `eu ${euClitic}${eu}, `;
+    return `${conjugation} спр.; ${euPart}el ${elClitic}${el}; причастие ${participle}`;
   }
   if (entry.adj) {
     if ('invariable' in entry.adj) return 'не изменяется';
@@ -90,7 +91,7 @@ export function lexiconToWordEntry(entry: LexEntry): WordEntry {
 }
 
 /** NFC, lower case, cedilla -> comma-below, leading «a » / «a se » removed: how a card word is compared with a lemma. */
-export const lexLemmaKey = (value: string) => value.normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş', 'ș').replaceAll('ţ', 'ț').trim()
+export const lexLemmaKey = (value: string) => value.normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş', 'ș').replaceAll('ţ', 'ț').trim().split(' / ')[0]
   .replace(/^a\s+(?:se\s+)?(?=\S)/u, '').replace(/\s+/g, ' ');
 
 /** Keys of the inflected forms the entry lists (verb eu/el/participle, noun plural/definite, adjective f/mpl/fpl). */

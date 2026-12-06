@@ -6,8 +6,8 @@ import path from 'node:path';
 import test from 'node:test';
 import {dictionary, wordMap, wordRecallMap} from '../lib/course/data.ts';
 import {grade} from '../lib/course/engine.ts';
-import {checkAcircumflex, checkStress} from '../scripts/validate-lexicon.mjs';
-import {cardWord, lexiconForms, lexiconToWordEntry, mergeLexicon, type LexEntry} from '../lib/course/lexicon.ts';
+import {checkAcircumflex, checkAcutePlacement, checkStress} from '../scripts/validate-lexicon.mjs';
+import {cardWord, lexLemmaKey, lexiconForms, lexiconToWordEntry, mergeLexicon, type LexEntry} from '../lib/course/lexicon.ts';
 import {createAccumulator, validateEvent, type Catalog} from '../lib/course/records.ts';
 import type {LearningEvent, WordEntry} from '../lib/course/types.ts';
 
@@ -187,4 +187,22 @@ test('hyphenated lemmas need one acute per part of two or more syllables', () =>
   assert.equal(problems('termen-limită', 'térmen-limită'.normalize('NFC')).length, 1, 'second part has no acute');
   assert.equal(problems('termen-limită', 'térmén-límită'.normalize('NFC')).length, 1, 'two acutes in one part');
   assert.equal(problems('proces-verbale', 'procés-verbál'.normalize('NFC')).length, 1, 'stress must equal the lemma');
+});
+
+test('the stress acute must stand on a vowel', () => {
+  assert.deepEqual(checkAcutePlacement('încét'), []);
+  assert.deepEqual(checkAcutePlacement('scáun'), []);
+  assert.deepEqual(checkAcutePlacement('mâ\u0301ine'), []);
+  assert.deepEqual(checkAcutePlacement('ma\u0306\u0301re'), []);
+  assert.equal(checkAcutePlacement('încet\u0301').length, 1);
+  assert.equal(checkAcutePlacement('\u0301abc').length, 1);
+});
+
+test('uncountable nouns and impersonal verbs leave the missing form out of the grammar line', () => {
+  assert.equal(lexiconForms({...casa, noun: {gender: 'n', plural: '', definite: 'numerarul', uncountable: true}}), 'ср. р.; с артиклем numerarul');
+  assert.equal(lexiconForms({...verb, verb: {conjugation: 'I', eu: '', el: 'plouă', participle: 'plouat', impersonal: true}}), 'I спр.; el plouă; причастие plouat');
+});
+
+test('a card word with variants is matched by its first variant', () => {
+  assert.equal(lexLemmaKey('total / totală'), 'total');
 });
