@@ -28,3 +28,8 @@
 | 7 | recepționeră, candidată | lemma | женские формы взяты как самостоятельные леммы (мн. recepționere, candidate); муж. лемма — в note. |
 | 7 | sesizare, asista | ru / note | значения и примечания написаны по памяти. |
 | 7 | asociere | stress | ударение asociére (по аналогии с -iere), по памяти. |
+| 6 | feedback | stress / noun.definite | ударение féedback (на первом е) принято условно; определённая форма feedbackul (по карточке), возможна feedback-ul через дефис; мн. ч. feedback-uri редкое, запись помечена uncountable. |
+| 6 | surprins | lemma / pos | карточка surprinsă (ж. р. «удивлена»); лемма взята как прилагательное surprins (причастие от surprinde); глагол surprinde лежит в cards-02. |
+| 6 | plăcea | verb.eu | eu plac формально есть, но глагол почти всегда в 3-м лице с дательным; безличным не помечен. |
+| 6 | întâmpla | verb.impersonal | помечен impersonal + reflexive se (практически только 3-е лицо). |
+| 6 | teamă, garnitură, apel, sarcină, termen, ghid, ulei | ru / note | набор значений и примечания по памяти. |
