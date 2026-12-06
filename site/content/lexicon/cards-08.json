@@ -160,7 +160,7 @@
   {
     "id": "B2.d008",
     "lemma": "deja",
-    "stress": "déja",
+    "stress": "dejá",
     "ru": "уже",
     "pos": "adv",
     "level": "B2",
@@ -597,7 +597,7 @@
       "ro": "Impactul trebuie comparat pe aceeași perioadă.",
       "ru": "Воздействие нужно сравнивать за один и тот же период."
     },
-    "note": "Нейтральное слово: impact не обязательно отрицательное. Сочетание: impact asupra (+ ac.) — влияние на.",
+    "note": "Нейтральное слово: impact не обязательно отрицательное. Сочетание: impact asupra (+ ac.) — влияние на. Также impacte.",
     "alsoIds": [
       "ACA.B2.17.w8"
     ]
@@ -1183,7 +1183,7 @@
     "id": "B2.d072",
     "lemma": "păi",
     "stress": "păi",
-    "ru": "ну; так; ведь",
+    "ru": "ну; так вот; да ведь",
     "pos": "part",
     "level": "B2",
     "theme": "grammar-words",
@@ -1511,7 +1511,7 @@
   {
     "id": "B2.d2018",
     "lemma": "recunoaște",
-    "stress": "recunóaște",
+    "stress": "recunoáște",
     "ru": "признавать; узнавать",
     "pos": "verb",
     "level": "B2",
@@ -2084,7 +2084,7 @@
     "level": "B2",
     "theme": "communication",
     "verb": {
-      "conjugation": "IV",
+      "conjugation": "III",
       "eu": "susțin",
       "el": "susține",
       "participle": "susținut"
@@ -2093,7 +2093,7 @@
       "ro": "Susțin o probă limitată, nu o schimbare imediată.",
       "ru": "Я выступаю за ограниченный пробный период, а не за немедленную перемену."
     },
-    "note": "Спрягается как a ține (susțin, susține); группа условна. a susține că… — утверждать, что…; a susține un examen — сдавать экзамен.",
+    "note": "Спрягается как a ține/a menține (susțin, susține). a susține că… — утверждать, что…; a susține un examen — сдавать экзамен.",
     "alsoIds": [
       "B2.d2080",
       "ACA.B1.15.w7",
@@ -2155,7 +2155,7 @@
     },
     "example": {
       "ro": "Teza susține un test de o lună.",
-      "ru": "Тезис предполагает месячный тест."
+      "ru": "Тезис выступает за ежемесячный тест."
     },
     "note": "teză de doctorat — докторская диссертация; в школе teză — письменная контрольная."
   },
@@ -2211,7 +2211,7 @@
   {
     "id": "B2.d2027",
     "lemma": "treaptă",
-    "stress": "tréaptă",
+    "stress": "treáptă",
     "ru": "ступень; ступенька",
     "pos": "noun",
     "level": "B2",

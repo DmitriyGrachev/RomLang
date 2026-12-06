@@ -17,12 +17,12 @@
 | 2 | conector | noun.gender | принят м. р. (conectori, conectorul); в технике (разъём) — ср. р., мн. conectoare (в note). Владелец может проверить по DOOM3. |
 | 4 | stângă | lemma / pos | карточка stânga — определённая форма существительного stângă (ж.), мн. ч. stângi; возможна трактовка как прилагательное stâng. |
 | 4 | picior, om, ochi, sticlă, program, programare, notă, rest | ru / note | порядок значений и примечания по памяти. |
-| 8 | neînțelegere | stress | валидатор check:lexicon ошибочно отклоняет «neînțelégere» («î» внутри слова): корень «înțele» не совпадает с «înțelé» из-за акута; орфография верна (ne- + înțelegere), нужно добавить исключение в validate-lexicon.mjs. |
 | 8 | politețe, învățare, mobilitate, educație, fezabilitate | noun.plural (note) | помечены неисчисляемыми; редкие формы мн. ч. в note даны по памяти (politeți, învățări, mobilități, educații, fezabilități), для politețe возможен вариант politețuri. |
 | 8 | formulare | lemma | омограф: formulare (ж., формулировка, мн. formulări) и мн. ч. от formular (A1.d2085, batch 4). Создана отдельная запись, формы formular проверять отдельно. |
 | 8 | regret | pos | карточка regret (сущ.) не дублирует запись regreta (гл., ACA.B2.03.w4 в cards-03): разные части речи. |
 | 8 | impact, prototip | noun.plural | impacturi, prototipuri взяты как основные; возможны impacte / prototipe. |
-| 8 | conveni, susține, recunoaște | verb.conjugation | группа условна (спряжение как a veni / a ține / a cunoaște); для conveni и susține принято IV. |
 | 8 | prioritiza | note | регистр: калька с английского, нормативность по памяти. |
 | 8 | revizie | ru | карточка даёт «проверка»; основные значения (ревизия, техосмотр) добавлены по памяти. |
 | 8 | pasaj, referință, trimitere, unitate, secvență, ton, transfer | ru | дополнительные значения сверх карточки добавлены по памяти. |
+
+| 8 | conveni, recunoaște | verb.conjugation | группа условна (как a veni / a cunoaște); для conveni принято IV. |
