@@ -30,6 +30,8 @@ export type LexEntry = {
   example: Example;
   note?: string;
   chapterIds?: string[];
+  /** Other cards with the same lemma (enrichment only): they receive the same empty stress, pos and forms as `id`. */
+  alsoIds?: string[];
 };
 
 export const POS_LABEL: Record<LexPos, string> = {
@@ -87,6 +89,21 @@ export function lexiconToWordEntry(entry: LexEntry): WordEntry {
   };
 }
 
+/** NFC, lower case, cedilla -> comma-below, leading «a » / «a se » removed: how a card word is compared with a lemma. */
+export const lexLemmaKey = (value: string) => value.normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş', 'ș').replaceAll('ţ', 'ț').trim()
+  .replace(/^a\s+(?:se\s+)?(?=\S)/u, '').replace(/\s+/g, ' ');
+
+/** Keys of the inflected forms the entry lists (verb eu/el/participle, noun plural/definite, adjective f/mpl/fpl). */
+export function entryFormKeys(entry: LexEntry): string[] {
+  const forms = [entry.noun?.plural, entry.noun?.definite, entry.verb?.eu, entry.verb?.el, entry.verb?.participle];
+  if (entry.adj && !('invariable' in entry.adj)) forms.push(entry.adj.f, entry.adj.mpl, entry.adj.fpl);
+  return forms.filter((form): form is string => typeof form === 'string' && form.trim() !== '').map(lexLemmaKey);
+}
+
+/** True when the card word is not the lemma itself but one of the entry's own forms (e.g. «citesc» for «citi»). */
+export const cardHoldsForm = (cardWord: string, entry: LexEntry) =>
+  lexLemmaKey(cardWord) !== lexLemmaKey(entry.lemma) && entryFormKeys(entry).includes(lexLemmaKey(cardWord));
+
 const isEmpty = (value: unknown) => typeof value !== 'string' || !value.trim();
 /** Academy cards carry this filler instead of a real part of speech; it counts as missing. */
 export const POS_PLACEHOLDER = 'слово / выражение';
@@ -95,6 +112,7 @@ export const POS_PLACEHOLDER = 'слово / выражение';
  * Overlay the lexicon on the card dictionary.
  * - existing id: only empty stress / forms and empty or placeholder pos are filled; id, word, ru, examples, lessonId, moduleId stay;
  * - `LX.*` id: appended as a new card (must be new);
+ * - `alsoIds` get the same enrichment as `id`; a card whose word is a form of the lemma gets pos and forms only, never stress;
  * - any other id must already exist, otherwise the content is broken and we throw.
  */
 export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): WordEntry[] {
@@ -102,22 +120,31 @@ export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): Word
   const index = new Map(merged.map((word, i) => [word.id, i]));
   const seen = new Set<string>();
   const added: WordEntry[] = [];
+  const claim = (id: string) => {
+    if (seen.has(id)) throw new Error(`Duplicate lexicon id ${id}`);
+    seen.add(id);
+  };
   for (const entry of lexicon) {
-    if (seen.has(entry.id)) throw new Error(`Duplicate lexicon id ${entry.id}`);
-    seen.add(entry.id);
+    claim(entry.id);
     const at = index.get(entry.id);
     if (entry.id.startsWith('LX.')) {
+      if (entry.alsoIds?.length) throw new Error(`Lexicon entry ${entry.id} adds a new card and cannot have alsoIds`);
       if (at !== undefined) throw new Error(`Lexicon id ${entry.id} already exists in the dictionary`);
       added.push(lexiconToWordEntry(entry));
       continue;
     }
-    if (at === undefined) throw new Error(`Lexicon enrichment targets unknown card ${entry.id}`);
-    const card = {...merged[at]};
-    merged[at] = card;
     const derived = lexiconToWordEntry(entry);
-    if (isEmpty(card.stress)) card.stress = derived.stress;
-    if (isEmpty(card.pos) || card.pos === POS_PLACEHOLDER) card.pos = derived.pos;
-    if (isEmpty(card.forms)) card.forms = derived.forms;
+    for (const id of entry.alsoIds ?? []) claim(id);
+    for (const id of [entry.id, ...(entry.alsoIds ?? [])]) {
+      const target = index.get(id);
+      if (target === undefined) throw new Error(`Lexicon enrichment targets unknown card ${id}`);
+      const card = {...merged[target]};
+      merged[target] = card;
+      // The entry's stress belongs to the lemma; a card that holds another form of it keeps its own (possibly empty) stress.
+      if (isEmpty(card.stress) && lexLemmaKey(card.word) === lexLemmaKey(entry.lemma)) card.stress = derived.stress;
+      if (isEmpty(card.pos) || card.pos === POS_PLACEHOLDER) card.pos = derived.pos;
+      if (isEmpty(card.forms)) card.forms = derived.forms;
+    }
   }
   return [...merged, ...added];
 }

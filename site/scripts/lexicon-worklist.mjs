@@ -1,0 +1,105 @@
+// Worklist for lexicon stage L2: every single-word card lemma, grouped by lemmaKey and split into 8 batches.
+// Writes docs/audits/lexicon-worklist.json (batch k belongs to content/lexicon/cards-0k.json).
+// Usage: node --experimental-strip-types scripts/lexicon-worklist.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import {POS_PLACEHOLDER} from '../lib/course/lexicon.ts';
+import {LEVELS, isSingleWord, lemmaKey, loadBaseDictionary, loadLexiconFiles, siteRoot} from './lexicon-shared.mjs';
+
+export const BATCHES = 8;
+const filled = (value, placeholder) => typeof value === 'string' && value.trim() !== '' && value !== placeholder;
+const levelRank = level => {
+  const at = LEVELS.indexOf(level);
+  return at < 0 ? LEVELS.length : at;
+};
+
+/**
+ * Some cards hold a form instead of the lemma: a verb in the «eu» form (citesc) or a noun in the plural / definite (pantofi).
+ * The heuristic below flags them; FORM_OF is the hand-checked lemma for every flagged card. A flagged card joins the
+ * group of its lemma (so the lemma gets one entry, the form card goes to alsoIds) and never receives the entry's stress.
+ */
+export const FORM_OF = {
+  citesc: 'citi', cobor: 'coborî', închid: 'închide', lucrez: 'lucra', merg: 'merge', vin: 'veni',
+  pantofi: 'pantof', grame: 'gram', ani: 'an', mesaje: 'mesaj', documente: 'document', fratele: 'frate', prenumele: 'prenume',
+};
+
+/** Best guess whether the card word is an «eu» verb form or a plural / definite noun form (never for «a …» verbs). */
+export function looksLikeForm(card) {
+  const word = lemmaKey(card.word);
+  if (!word || !isSingleWord(word) || /^a\s/i.test(card.word)) return false;
+  const forms = card.forms ?? '';
+  if (/^я\s/.test(card.ru) || /^\S+i;\s*\S+[eă]$/u.test(forms)) return true;
+  const first = (forms.split(/[;,]/)[0] ?? '').trim().replace(/^(un|o)\s+/, '').toLowerCase();
+  return Boolean(first) && first !== word && word.startsWith(first) && /^(i|e|uri|le|ii|ri)$/.test(word.slice(first.length));
+}
+
+export function buildWorklist(dictionary, lexiconEntries) {
+  const covered = new Set(lexiconEntries.map(entry => lemmaKey(entry.lemma)));
+  const groups = new Map();
+  let expressions = 0;
+  const seenExpressions = new Set();
+  const flagged = [];
+  for (const card of dictionary) {
+    const word = lemmaKey(card.word);
+    if (!word) continue;
+    if (!isSingleWord(word)) {
+      if (!seenExpressions.has(word)) { seenExpressions.add(word); expressions += 1; }
+      continue;
+    }
+    const holdsForm = looksLikeForm(card);
+    if (holdsForm) flagged.push(card);
+    const key = holdsForm ? (FORM_OF[word] ?? word) : word;
+    if (!groups.has(key)) groups.set(key, {lemmaCards: [], formCards: []});
+    groups.get(key)[holdsForm ? 'formCards' : 'lemmaCards'].push(card);
+  }
+  const lemmas = [...groups.entries()].map(([key, {lemmaCards, formCards}]) => {
+    const cards = [...lemmaCards, ...formCards];
+    const first = cards[0];
+    const pick = (field, placeholder) => cards.map(card => card[field]).find(value => filled(value, placeholder)) ?? '';
+    // A form card never receives the lemma's stress; a lemma without any card of its own needs everything.
+    const needsStress = !lemmaCards.some(card => filled(card.stress));
+    const needsPos = !cards.some(card => filled(card.pos, POS_PLACEHOLDER));
+    return {
+      key,
+      ids: cards.map(card => card.id),
+      word: lemmaCards.length ? first.word : key,
+      ru: first.ru,
+      stress: lemmaCards.map(card => card.stress).find(value => filled(value)) ?? '',
+      pos: pick('pos', POS_PLACEHOLDER),
+      forms: pick('forms'),
+      level: first.moduleId.split('.')[0],
+      example: cards.find(card => card.examples?.length)?.examples[0] ?? null,
+      needsStress,
+      needsPos,
+      cardHoldsForm: formCards.length > 0,
+      ...(formCards.length ? {formCardIds: formCards.map(card => card.id), formCardWords: formCards.map(card => card.word)} : {}),
+      covered: covered.has(key),
+    };
+  });
+  const lacking = lemma => lemma.needsStress || lemma.needsPos;
+  lemmas.sort((a, b) =>
+    Number(lacking(b)) - Number(lacking(a)) || levelRank(a.level) - levelRank(b.level) || a.key.localeCompare(b.key, 'ro'));
+  const size = Math.ceil(lemmas.length / BATCHES);
+  lemmas.forEach((lemma, index) => { lemma.batch = Math.floor(index / size) + 1; });
+  return {lemmas, expressions, flaggedCards: flagged.length, unresolvedForms: flagged.filter(card => !FORM_OF[lemmaKey(card.word)]).map(card => card.word)};
+}
+
+function main() {
+  const dictionary = loadBaseDictionary();
+  const lexiconEntries = loadLexiconFiles().flatMap(({data}) => (Array.isArray(data) ? data : data.entries));
+  const {lemmas, expressions, flaggedCards, unresolvedForms} = buildWorklist(dictionary, lexiconEntries);
+  const target = path.join(siteRoot, 'docs', 'audits', 'lexicon-worklist.json');
+  fs.writeFileSync(target, JSON.stringify({
+    note: 'Generated by scripts/lexicon-worklist.mjs. ids[0] is the canonical card id; ids.slice(1) go to alsoIds. Batch k belongs to content/lexicon/cards-0k.json. cardHoldsForm: the group contains cards whose word is a form of the lemma (formCardIds): they go to alsoIds, the entry lemma is `key`, and they never get the entry stress.',
+    lemmaCount: lemmas.length, expressionsExcluded: expressions, cardHoldsFormCards: flaggedCards, lemmas,
+  }, null, 1) + '\n');
+  const perBatch = Array.from({length: BATCHES}, (_, i) => lemmas.filter(lemma => lemma.batch === i + 1).length);
+  console.log(`single-word lemmas: ${lemmas.length} (multi-word expressions excluded: ${expressions})`);
+  console.log(`per batch: ${perBatch.map((n, i) => `${i + 1}=${n}`).join('  ')}`);
+  console.log(`need stress: ${lemmas.filter(l => l.needsStress).length}, need pos: ${lemmas.filter(l => l.needsPos).length}, need either: ${lemmas.filter(l => l.needsStress || l.needsPos).length}`);
+  console.log(`cards holding a form instead of the lemma (cardHoldsForm): ${flaggedCards}; groups with such cards: ${lemmas.filter(l => l.cardHoldsForm).length}; without a hand-checked lemma: ${unresolvedForms.length ? unresolvedForms.join(', ') : 'none'}`);
+  console.log(`already covered by a lexicon entry: ${lemmas.filter(l => l.covered).length}`);
+  console.log(`wrote ${path.relative(siteRoot, target)}`);
+}
+
+main();
