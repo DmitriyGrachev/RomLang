@@ -12,6 +12,7 @@ const jsx = new Set([
   'screens/lesson-route.tsx',
   'screens/lesson-article.tsx',
   'screens/lesson-help.tsx',
+  'screens/explain-checklist.tsx',
   'components/TheoryVisualFigure.tsx',
   'screens/PathPage.tsx',
   'screens/ProgressPage.tsx',
