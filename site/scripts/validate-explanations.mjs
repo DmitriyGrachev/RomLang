@@ -11,9 +11,12 @@
 // Metrics per chapter (code: scripts/explanations-metrics.mjs; tolerance = how much worse is still accepted):
 //   limitsWords / interferenceWords   words in sections «Границы правила» (key limits) / «Ловушки перевода» (interference); tol 2
 //   repeatedWhyShare                  share of examples+contrasts whose `why` equals another one's (trimmed); tol 0.02
-//   templatedExplanationShare         share of exercises (kind != explain) whose post-answer explanation equals another's
+//   whyCopiesNote                     share of examples+contrasts whose `why` equals/contains/is contained in a forms-table `note`
+//                                     (trim, lower-case; notes and why under 5 words never match); tol 0.02
+//   distinctExampleWhy / distinctContrastWhy  count of different `why` among examples / contrasts (higher is better); tol 0
+//   templatedExplanationShare         share of exercises (all kinds, as in the audit) whose post-answer explanation equals another's
 //                                     once the answer is masked («Нужная форма: «X».» -> «_»); tol 0.02
-//   templatedHintShare                same for hints with every «quoted» target masked; tol 0.02
+//   templatedHintShare                same for hints with «цель «…»» masked; tol 0.02
 //   medianExplanationWords            median words of exercise explanations; tol 0.5
 //   uncoveredExercises                exercises whose first correct answer has a token absent from this and earlier
 //                                     chapters' theory (sections, forms, examples, contrasts, pitfalls, vocabulary);
@@ -22,7 +25,7 @@
 //
 // Absolute floors for new chapters (derived from docs/audits/2026-12-06-explanations.md: A2/B1 «Границы» and
 // «Ловушки» ~30 words, 81% templated explanations/hints, 94-100% repeated `why`):
-//   «Границы» >= 80 words, «Ловушки» >= 80 words, repeated why <= 20%, templated explanations <= 30%,
+//   «Границы» >= 80 words, «Ловушки» >= 80 words, repeated why <= 20%, why copying a table note <= 20%, templated explanations <= 30%,
 //   templated hints <= 30%, median explanation >= 15 words.
 // (Floors apply only to chapters absent from the baseline, so today's thin chapters are not blocked.)
 //
@@ -49,6 +52,8 @@ function printLevelReport() {
     'границы, медиана слов': num(r.medianLimitsWords),
     'ловушки, медиана слов': num(r.medianInterferenceWords),
     'повтор why, средн.': pct(r.avgRepeatedWhy),
+    'why = примечание к таблице, средн.': pct(r.avgWhyCopiesNote),
+    'разных why пример./контраст., средн.': `${num(r.avgDistinctExampleWhy)}/${num(r.avgDistinctContrastWhy)}`,
     'шаблонных разборов, средн.': pct(r.avgTemplatedExplanation),
     'шаблонных подсказок, средн.': pct(r.avgTemplatedHint),
     'разбор, медиана слов': num(r.medianExplanationWords),

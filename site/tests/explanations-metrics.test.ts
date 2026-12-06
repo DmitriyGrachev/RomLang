@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   FLOORS, compareToBaseline, computeChapterMetrics, duplicateShare, maskExplanation, maskHint, median,
-  repeatedWhyShare, terminology, uncoveredByChapter, words,
+  repeatedWhyShare, whyCopiesNoteShare, distinctWhy, terminology, uncoveredByChapter, words,
 } from '../scripts/explanations-metrics.mjs';
 
 const lorem = (n: number) => Array.from({ length: n }, (_, i) => `слово${'абвгд'[i % 5]}`).join(' ');
@@ -107,6 +107,7 @@ test('uncovered exercises use theory of this and earlier chapters, ignoring prom
 
 const good = {
   exercises: 10, limitsWords: 100, interferenceWords: 100, repeatedWhyShare: 0.1, templatedExplanationShare: 0.2,
+  whyCopiesNote: 0, distinctExampleWhy: 8, distinctContrastWhy: 2,
   templatedHintShare: 0.2, medianExplanationWords: 20, uncoveredExercises: 0, uncoveredNowhere: 0,
 };
 
@@ -181,4 +182,52 @@ test('terminology: first use, first definition and warnings', () => {
   assert.match(by['antecedent'].warning ?? '',/определения нет/);
   assert.equal(by['клитика'].firstUsed, null);
   assert.equal(by['клитика'].warning, null);
+});
+
+test('whyCopiesNote: why equal to, containing or contained in a long forms note', () => {
+  const note = 'Личное имя как определённый прямой объект требует pe перед именем.';
+  const c = chapter('G.A2.01', {
+    forms: [{ note }, { note: 'Коротко.' }],
+    examples: [
+      { why: ` ${note.toUpperCase()} ` }, // equal after trim/lowercase
+      { why: `Выбран фрагмент «pe». ${note}` }, // contains the note
+      { why: 'Личное имя как определённый прямой объект' }, // contained in the note
+      { why: 'Совсем другое объяснение для этого примера.' },
+    ],
+    contrasts: [{ why: 'Коротко.' }, { why: 'Контраст про предлог la и его значение.' }],
+  });
+  assert.equal(whyCopiesNoteShare(c), 0.5);
+  assert.equal(computeChapterMetrics(c).whyCopiesNote, 0.5);
+});
+
+test('whyCopiesNote: short notes and chapters without notes never match', () => {
+  const short = chapter('G.A2.01', { forms: [{ note: 'Один два три.' }], examples: [{ why: 'Один два три.' }] });
+  assert.equal(whyCopiesNoteShare(short), 0);
+  assert.equal(whyCopiesNoteShare(chapter('G.A2.02', { examples: [{ why: 'Любое длинное объяснение примера здесь.' }] })), 0);
+  assert.equal(whyCopiesNoteShare(chapter('G.A2.03')), 0);
+});
+
+test('distinct why counts for examples and contrasts', () => {
+  const c = chapter('G.A2.01', {
+    examples: [{ why: 'А' }, { why: ' а ' }, { why: 'Б' }, { why: '' }],
+    contrasts: [{ why: 'В' }, { why: 'В' }],
+  });
+  assert.equal(distinctWhy(c.examples), 2);
+  const m = computeChapterMetrics(c);
+  assert.deepEqual([m.distinctExampleWhy, m.distinctContrastWhy], [2, 1]);
+});
+
+test('ratchet: whyCopiesNote and distinct counts', () => {
+  const baseline = { 'G.A2.01': { ...good, whyCopiesNote: 0.5, distinctExampleWhy: 5, distinctContrastWhy: 2 } };
+  const ok = compareToBaseline({ 'G.A2.01': { ...baseline['G.A2.01'], whyCopiesNote: 0.51, distinctExampleWhy: 6 } }, baseline);
+  assert.equal(ok.worse.length, 0);
+  assert.equal(ok.better.length, 1);
+  const bad = compareToBaseline({ 'G.A2.01': { ...baseline['G.A2.01'], whyCopiesNote: 0.6, distinctExampleWhy: 4 } }, baseline);
+  assert.deepEqual(bad.worse.map((w: { metric: string }) => w.metric).sort(), ['distinctExampleWhy', 'whyCopiesNote']);
+});
+
+test('floor: whyCopiesNote at most 20% for new chapters', () => {
+  assert.equal(compareToBaseline({ 'G.B2.99': { ...good, whyCopiesNote: 0.2 } }, {}).floors.length, 0);
+  const r = compareToBaseline({ 'G.B2.99': { ...good, whyCopiesNote: 0.21 } }, {});
+  assert.deepEqual(r.floors.map((f: { metric: string }) => f.metric), ['whyCopiesNote']);
 });

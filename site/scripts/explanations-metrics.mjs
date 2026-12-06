@@ -8,6 +8,9 @@ export const METRICS = {
   limitsWords: { direction: 'up', tol: 2, label: 'слов в «Границы правила»' },
   interferenceWords: { direction: 'up', tol: 2, label: 'слов в «Ловушки перевода»' },
   repeatedWhyShare: { direction: 'down', tol: 0.02, label: 'доля повторяющихся why (примеры/контрасты)' },
+  whyCopiesNote: { direction: 'down', tol: 0.02, label: 'доля why, копирующих примечание к таблице форм' },
+  distinctExampleWhy: { direction: 'up', tol: 0, label: 'разных why у примеров' },
+  distinctContrastWhy: { direction: 'up', tol: 0, label: 'разных why у контрастов' },
   templatedExplanationShare: { direction: 'down', tol: 0.02, label: 'доля шаблонных разборов упражнений' },
   templatedHintShare: { direction: 'down', tol: 0.02, label: 'доля шаблонных подсказок' },
   medianExplanationWords: { direction: 'up', tol: 0.5, label: 'медиана слов в разборе' },
@@ -19,6 +22,7 @@ export const FLOORS = {
   limitsWords: 80,
   interferenceWords: 80,
   repeatedWhyShare: 0.2,
+  whyCopiesNote: 0.2,
   templatedExplanationShare: 0.3,
   templatedHintShare: 0.3,
   medianExplanationWords: 15,
@@ -53,6 +57,27 @@ export function repeatedWhyShare(chapter) {
     ...(chapter.contrasts ?? []).map((x) => trim(x.why)),
   ].filter(Boolean);
   return duplicateShare(whys);
+}
+
+const norm = (s) => trim(nfc(s)).toLocaleLowerCase('ro');
+const MIN_NOTE_WORDS = 5;
+
+/** Number of distinct non-empty `why` values among items (examples or contrasts). */
+export function distinctWhy(items) {
+  return new Set((items ?? []).map((x) => norm(x?.why)).filter(Boolean)).size;
+}
+
+/**
+ * Share of examples and contrasts whose `why` equals, contains or is contained in a forms-table `note`
+ * (trimmed, lower-cased). Notes shorter than 5 words are ignored, and so are `why` values shorter than 5 words
+ * (otherwise a one-word `why` would be "contained" in any long note).
+ */
+export function whyCopiesNoteShare(chapter) {
+  const notes = (chapter.forms ?? []).map((t) => norm(t.note)).filter((n) => words(n) >= MIN_NOTE_WORDS);
+  const whys = [...(chapter.examples ?? []), ...(chapter.contrasts ?? [])].map((x) => norm(x.why)).filter(Boolean);
+  if (!whys.length || !notes.length) return 0;
+  const copies = whys.filter((w) => words(w) >= MIN_NOTE_WORDS && notes.some((n) => n === w || n.includes(w) || w.includes(n)));
+  return copies.length / whys.length;
 }
 
 /** Explanation with the expected answer masked: «Нужная форма: «X». …» becomes «Нужная форма: «_». …». */
@@ -122,6 +147,9 @@ export function computeChapterMetrics(chapter, coverage = { uncovered: [], nowhe
     limitsWords: sectionWords(chapter, 'limits'),
     interferenceWords: sectionWords(chapter, 'interference'),
     repeatedWhyShare: round(repeatedWhyShare(chapter)),
+    whyCopiesNote: round(whyCopiesNoteShare(chapter)),
+    distinctExampleWhy: distinctWhy(chapter.examples),
+    distinctContrastWhy: distinctWhy(chapter.contrasts),
     templatedExplanationShare: round(duplicateShare(exercises.map(maskExplanation))),
     templatedHintShare: round(duplicateShare(exercises.map(maskHint))),
     medianExplanationWords: median(exercises.map((e) => words(e.explanation))),
@@ -225,6 +253,9 @@ export function levelTotals(chaptersInput, metrics) {
       medianLimitsWords: median(ms.map((m) => m.limitsWords)),
       medianInterferenceWords: median(ms.map((m) => m.interferenceWords)),
       avgRepeatedWhy: avg('repeatedWhyShare'),
+      avgWhyCopiesNote: avg('whyCopiesNote'),
+      avgDistinctExampleWhy: avg('distinctExampleWhy'),
+      avgDistinctContrastWhy: avg('distinctContrastWhy'),
       avgTemplatedExplanation: avg('templatedExplanationShare'),
       avgTemplatedHint: avg('templatedHintShare'),
       medianExplanationWords: median(ms.map((m) => m.medianExplanationWords)),
