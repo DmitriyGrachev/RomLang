@@ -5,6 +5,7 @@ import {ContentLoadError, loadChapter, loadIndex} from '../../lib/course/content
 import {dailyStudyActivity} from '../../lib/course/daily-study.ts';
 import {DEEP_VERSION, gradeDeepAnswer} from '../../lib/course/deep-grading.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
+import {explainKeyTerms} from '../../lib/course/explain-check.ts';
 import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair} from '../../lib/course/lesson-steps.ts';
@@ -26,6 +27,7 @@ import {TypedAnswer} from '../ds/TypedAnswer.tsx';
 import {WordBank} from '../ds/WordBank.tsx';
 import {lessonStepCounter, speakablePrompt} from '../../lib/course/lesson-chrome.ts';
 import {lessonReturnLabel} from '../shell/routing.ts';
+import {ExplainChecklist} from './explain-checklist.tsx';
 import {LessonArticle, LessonExample} from './lesson-article.tsx';
 import {lessonLanguageHelp, LessonLanguageHelp, LessonPrompt, loadLessonLanguage} from './lesson-help.tsx';
 import '../ds/tokens.css';
@@ -444,6 +446,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
       {result.canonical && (!romanianChoices || /\p{Script=Cyrillic}/u.test(result.canonical)
         ? <span>{result.canonical}</span>
         : <span className="rl-lesson-phrase"><RomanianText>{result.canonical}</RomanianText><SayButton text={result.canonical} /></span>)}
+      {practice.exercise.kind === 'explain' && result.status === 'pending' && <ExplainChecklist answer={answer} terms={explainKeyTerms(practice.exercise)} />}
       {practice.exercise.explanation && <p>{practice.exercise.explanation}</p>}
       {result.status === 'pending' && <p>Свободное объяснение требует проверки по смыслу.</p>}
       {lessonRepair(practice, result.status) && <p>Задание вернётся в конце урока.</p>}
@@ -496,7 +499,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
               }} />
               {receipt && !confirmedSelection && <p className="rl-lesson-answer-verbatim" lang="ro">{answer}</p>}
             </>
-          ) : exercise.kind === 'explain' ? (
+          ) : exercise.kind === 'explain' ? (<>
             <textarea className="rl-ds-input rl-lesson-open-answer" data-autofocus="" rows={5} maxLength={4000}
               aria-label="Объяснение своими словами" value={answer} readOnly={Boolean(result) || waiting}
               onChange={event => editDraft({answer: event.currentTarget.value})}
@@ -507,7 +510,8 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
                 event.preventDefault();
                 if (!feedback.disabled) feedback.onAction();
               }} />
-          ) : (
+            {!result && <p className="rl-lesson-selfcheck-note">Самопроверка: сравните ответ с образцом — автоматически не засчитывается</p>}
+          </>) : (
             <TypedAnswer value={answer} readOnly={Boolean(result) || waiting} invalid={result?.status === 'incorrect'}
               onChange={value => editDraft({answer: value.slice(0, 4000)})} />
           )}
