@@ -8,7 +8,7 @@ import type {CardFilters,CardRoundOutcome,CardsCheckpoint,CardsRound,StudyCard} 
 import {exportCustomCardsCsv,MAX_CARD_IMPORT_BYTES,MAX_CARD_IMPORT_ROWS,previewCardImport} from '../../lib/course/card-import';
 import type {CardDelimiter} from '../../lib/course/card-import';
 import {cardIdentity,findMatchingCard,newCustomCardId} from '../../lib/course/context-cards';
-import {lookupRomanianWord} from '../../lib/course/romanian-glossary';
+import {useGlossary} from './useGlossary';
 import {wordReviewKey} from '../../lib/course/word-memory';
 import {wordIsAssisted} from '../../lib/course/word-ui';
 import type {Grade,LearningEvent,Level,WordReviewMode} from '../../lib/course/types';
@@ -138,6 +138,7 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
  const headingRef=useRef<HTMLHeadingElement>(null);
  const answerRef=useRef<HTMLInputElement>(null);
  const finishRef=useRef<HTMLHeadingElement>(null);
+ const glossary=useGlossary();
  const pool=useMemo(()=>filterCards(cards,s,filters,now),[cards,s,filters,now]);
  const pageOffset=filters.deck==='due'?0:clampCardOffset(pool.length,offset,pageSize);
  const available=pool.slice(pageOffset,pageOffset+pageSize);
@@ -145,7 +146,7 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
  const own=cards.filter(card=>card.custom&&(!filters.query||[card.ro,card.ru,card.example].join(' ').toLocaleLowerCase().includes(filters.query.toLocaleLowerCase())));
  const current=round?.pending.length?roundCards.find(card=>card.id===round.pending[0]):undefined;
  const curated=current&&!current.custom?wordRecallMap.get(current.id):undefined;
- const theory=current&&!current.custom?lookupRomanianWord(current.ro):undefined;
+ const theory=current&&!current.custom?glossary?.lookupRomanianWord(current.ro):undefined;
  const mode=filters.mode;
  const exactTarget=!!current&&(!curated||(curated.answers.length===1&&curated.answers[0]===current.ro));
  const assisted=!!current&&wordIsAssisted(current.id,mode,new Map(),round?.missedIds??[],s.wordAttempts[current.id]??[],now,s.wordExposures);

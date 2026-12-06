@@ -1,12 +1,15 @@
 'use client';
 import {useMemo} from 'react';
-import {visibleLanguageSupport} from '../../lib/course/romanian-glossary';
+import {useGlossary} from './useGlossary';
+import type {GlossaryMatcher} from '../../lib/course/glossary-runtime';
 import {RomanianText} from './RomanianText';
 import type {Navigate} from './CourseApp';
 import type {DeepChapter} from '../../lib/course/deep-types';
 
-export function ExerciseLanguageHelp({texts,chapterId,translation,onHelp,navigate}:{texts:readonly string[];chapterId?:string;translation?:string;onHelp:()=>void;navigate?:Navigate}){
-  const support=useMemo(()=>visibleLanguageSupport(texts,chapterId),[texts,chapterId]);
+export function ExerciseLanguageHelp({texts,chapterId,translation,onHelp,navigate,matcher}:{texts:readonly string[];chapterId?:string;translation?:string;onHelp:()=>void;navigate?:Navigate;/** Overrides the shared matcher; for tests and static rendering. */matcher?:GlossaryMatcher|null}){
+  const shared=useGlossary();
+  const glossary=matcher??shared;
+  const support=useMemo(()=>glossary?.visibleLanguageSupport(texts,chapterId)??{words:[],phrases:[]},[glossary,texts,chapterId]);
   if(!support.words.length&&!support.phrases.length&&!translation)return null;
   return <details className="deep-exercise-words course-language-help" onToggle={event=>{if(event.currentTarget.open)onHelp();}}>
     <summary>Слова и перевод задания</summary>
