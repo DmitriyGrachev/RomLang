@@ -13,3 +13,12 @@
 | 1 | inițial | pos | наречие по карточке; слово также прилагательное (inițial, inițială). |
 | 1 | gram | noun.definite | gramul (ср. р.); карточка хранит форму мн. ч. grame; ударение на форму не переносится. |
 | 1 | ceas, curte, coloană, garanție, comanda, lipsi | note / ru | примечания и значения о многозначности написаны по памяти. |
+| 4 | foame, sete | noun.plural | foamete, seți — формы редкие, мн. ч. дан для заполнения блока. |
+| 4 | frig, lapte, numerar, spate | noun.plural | friguri, lapturi, numerare, spate — формы редкие/неисчисляемые; сверить с DEX. |
+| 4 | oraș | covered | лемма уже есть в A1.json (ACA.A1.01.w7); записи для A1.d003, A1.d2107 нет (дубль лемма+pos), ударение и pos у них уже заполнены. |
+| 4 | mulțumi | lemma | карточка A1.d013 содержит форму mulțumesc; лемма принята как глагол mulțumi (IV, -esc). |
+| 4 | stângă | lemma / pos | карточка stânga — определённая форма существительного stângă (ж.), мн. ч. stângi; возможна трактовка как прилагательное stâng. |
+| 4 | română, rusă | noun.plural | названия языков; мн. ч. române/ruse условное, на деле не употребляется. |
+| 4 | ploua | verb.eu | безличный глагол; eu = plouă условно. |
+| 4 | total | pos | карточка «total / totală» (сущ./прил.); принято как существительное (totaluri). |
+| 4 | picior, om, ochi, sticlă, program, programare, notă, rest | ru / note | порядок значений и примечания по памяти. |
