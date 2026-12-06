@@ -15,7 +15,17 @@ test('key terms keep explanation spelling and ignore case and diacritics', () =>
     prompt: 'Объясните: sunt / SUNTEM / ŞI mereu',
     explanation: 'Формы Sunt и suntem; și — союз. Mereu не меняется.',
   });
-  assert.deepEqual(terms, ['Sunt', 'suntem', 'și', 'Mereu']);
+  // Sentence-initial capitals fall back to the prompt's lowercase; function words (și) are dropped.
+  assert.deepEqual(terms, ['sunt', 'suntem', 'mereu']);
+});
+
+test('key terms keep proper names and skip function words and own-sentence tasks', () => {
+  assert.deepEqual(explainKeyTerms({prompt: 'Vreau să merg. Ana este aici.', explanation: 'Ana, este și să.'}), ['Ana', 'este']);
+  assert.deepEqual(explainKeyTerms({prompt: 'Новая задача: составьте пару с merg и nu.', explanation: 'Например: merg / nu merg.'}), []);
+});
+
+test('coverage treats a Cyrillic neighbour as a word boundary', () => {
+  assert.deepEqual(explainCoverage('Ana-подлежащее, este-глагол', ['Ana', 'este']).map(item => item.found), [true, true]);
 });
 
 test('key terms are deduplicated, skip single letters and cap at six', () => {

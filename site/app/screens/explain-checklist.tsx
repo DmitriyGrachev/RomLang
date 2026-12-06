@@ -11,7 +11,7 @@ export function ExplainChecklist({answer, terms}: {answer: string; terms: string
   const coverage = explainCoverage(answer, terms);
   return (
     <div className="rl-lesson-keyterms">
-      <p>Ключевые формы в вашем ответе:</p>
+      <p>Ключевые формы образца:</p>
       <ul>
         {coverage.map(({term, found}) => (
           <li key={term} className={found ? 'rl-lesson-keyterm rl-lesson-keyterm-found' : 'rl-lesson-keyterm'}>
