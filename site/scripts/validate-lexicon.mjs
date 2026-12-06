@@ -1,0 +1,258 @@
+// Validator for content/lexicon/*.json (spec: docs/superpowers/specs/2026-12-06-t1-lexicon.md).
+// Usage: node --experimental-strip-types scripts/validate-lexicon.mjs [--dir <lexicon dir>]
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {POS_LABEL, POS_PLACEHOLDER, lexiconForms} from '../lib/course/lexicon.ts';
+import {LEVELS, isSingleWord, lemmaKey, loadBaseDictionary, loadDeepChapters, loadLexiconFiles, normalize, plain} from './lexicon-shared.mjs';
+
+export const POS = ['noun', 'verb', 'adj', 'adv', 'pron', 'num', 'prep', 'conj', 'interj', 'part', 'expr'];
+export const THEMES = [
+  'people', 'family', 'body-health', 'home', 'food', 'shopping-money', 'city-transport', 'travel',
+  'time-calendar', 'numbers-measure', 'work', 'study', 'nature-weather', 'feelings-character',
+  'communication', 'leisure-sport', 'culture-media', 'society-law', 'science-tech', 'abstract', 'grammar-words',
+];
+const GENDERS = ['m', 'f', 'n'];
+const CONJUGATIONS = ['I', 'II', 'III', 'IV'];
+
+// Prefixes after which a word-internal "î" is legitimate (1993 spelling keeps î at the morpheme boundary).
+const I_PREFIXES = ['ne', 're', 'pre', 'co', 'dez', 'des', 'sub', 'supra', 'inter', 'contra', 'auto', 'semi', 'vice', 'non', 'ante', 'post', 'anti', 'mini', 'multi', 'ultra', 'pan', 'bine', 'prea'];
+// Roots that begin with î (stems). An internal î is accepted only as prefix + one of these roots.
+const I_ROOTS = ['încred', 'încep', 'început', 'încerc', 'întâmpin', 'închiri', 'închid', 'îngrij', 'înțele', 'întoarc', 'întorc', 'înain', 'înapoi', 'încălz', 'închei', 'înscri', 'înlocui', 'îndrept', 'întrerup', 'întreb', 'înveli', 'învăț', 'înțeg'];
+// Whole words that legitimately break the rule. Extend deliberately, one word at a time.
+const AI_EXCEPTIONS = new Set(['neîncredere', 'reîntoarcere', 'reîncepe', 'neîntrerupt', 'preîncălzire', 'bineînțeles', 'coîntreprinzător']);
+
+const cyrillic = /\p{Script=Cyrillic}/u;
+const latin = /\p{Script=Latin}/u;
+const nonEmpty = value => typeof value === 'string' && value.trim().length > 0;
+const vowelGroups = word => (plain(word).match(/[aeiouăâî]+/g) ?? []).length;
+const acuteCount = value => (value.normalize('NFD').match(/́/g) ?? []).length;
+const stripAcute = value => value.normalize('NFD').replace(/́/g, '').normalize('NFC');
+const romanianWords = text => text.normalize('NFC').match(/[\p{L}]+/gu) ?? [];
+
+/** Flags spelling that violates the 1993 â/î rule. Conservative: returns messages, never guesses a fix. */
+export function checkAcircumflex(text) {
+  const problems = [];
+  for (const word of romanianWords(text)) {
+    const lower = word.toLowerCase();
+    if (AI_EXCEPTIONS.has(lower)) continue;
+    if (/^sînt(?:em|eți)?$/.test(lower)) { problems.push('«'+word+'»: use «sunt/suntem/sunteți» (u, not î)'); continue; }
+    if (lower.startsWith('â')) problems.push(`«${word}»: «â» at the start of a word, use «î»`);
+    else if (lower.endsWith('â')) problems.push(`«${word}»: «â» at the end of a word, use «î»`);
+    const inner = lower.slice(1, -1);
+    if (inner.includes('î')) {
+      const prefixed = I_PREFIXES.some(prefix => I_ROOTS.some(root => lower.startsWith(prefix + root)));
+      if (!prefixed) problems.push(`«${word}»: «î» inside a word; use «â» or add an exception if it follows a prefix`);
+    }
+  }
+  return problems;
+}
+
+const romanianFields = entry => {
+  const grammar = [entry.noun?.plural, entry.noun?.definite, entry.verb?.eu, entry.verb?.el, entry.verb?.participle, entry.adj?.f, entry.adj?.mpl, entry.adj?.fpl];
+  return [entry.lemma, entry.stress, entry.example?.ro, ...grammar].filter(nonEmpty);
+};
+
+/** Stem used to find the lemma or one of its forms in the example. */
+const stemOf = form => {
+  const word = plain(form);
+  if (word.length <= 3) return word;
+  return word.slice(0, word.length <= 5 ? word.length - 1 : word.length - 2);
+};
+
+function exampleContains(entry) {
+  const example = plain(entry.example.ro);
+  if (entry.pos === 'expr' || !isSingleWord(lemmaKey(entry.lemma))) return example.includes(plain(lemmaKey(entry.lemma)));
+  const tokens = example.match(/[a-z]+/g) ?? [];
+  const forms = [lemmaKey(entry.lemma), entry.noun?.plural, entry.noun?.definite, entry.verb?.eu, entry.verb?.el, entry.verb?.participle, entry.adj?.f, entry.adj?.mpl, entry.adj?.fpl].filter(nonEmpty);
+  return forms.some(form => {
+    const stem = stemOf(form);
+    const short = plain(form).length <= 3;
+    return tokens.some(token => (short ? token === stem : token.startsWith(stem)));
+  });
+}
+
+function checkStress(entry, error) {
+  const {lemma, stress} = entry;
+  if (stripAcute(stress) !== lemma.normalize('NFC')) error(`stress «${stress}» without the acute must equal the lemma «${lemma}»`);
+  const words = stress.normalize('NFC').split(/\s+/).filter(Boolean);
+  const single = words.length === 1;
+  if (single) {
+    const groups = vowelGroups(stress);
+    const marks = acuteCount(stress);
+    if (groups >= 2 && marks !== 1) error(`stress «${stress}»: a polysyllabic word needs exactly one acute (found ${marks})`);
+    if (groups < 2 && marks > 1) error(`stress «${stress}»: more than one acute`);
+  } else {
+    if (acuteCount(stress) < 1) error(`stress «${stress}»: an expression needs at least one acute`);
+    for (const word of words) if (acuteCount(word) > 1) error(`stress «${stress}»: more than one acute in «${stripAcute(word)}»`);
+  }
+}
+
+function checkGrammarFields(entry, error) {
+  const {pos} = entry;
+  const required = (field, ok) => { if (!ok) error(`${pos} needs a valid «${field}» block`); };
+  if (pos === 'noun') {
+    const n = entry.noun;
+    required('noun', n && GENDERS.includes(n.gender) && nonEmpty(n.plural) && nonEmpty(n.definite));
+  } else if (entry.noun) error('«noun» is allowed only for nouns');
+  if (pos === 'verb') {
+    const v = entry.verb;
+    required('verb', v && CONJUGATIONS.includes(v.conjugation) && nonEmpty(v.eu) && nonEmpty(v.el) && nonEmpty(v.participle) && (v.reflexive === undefined || ['se', 'și'].includes(v.reflexive)));
+  } else if (entry.verb) error('«verb» is allowed only for verbs');
+  if (pos === 'adj') {
+    const a = entry.adj;
+    required('adj', a && (a.invariable === true || (nonEmpty(a.f) && nonEmpty(a.mpl) && nonEmpty(a.fpl))));
+  } else if (entry.adj) error('«adj» is allowed only for adjectives');
+}
+
+/**
+ * files: [{name, data}] from content/lexicon; baseDictionary: cards before the overlay;
+ * chapterIds: Set of existing deep chapter ids (optional).
+ */
+export function validateLexicon({files, baseDictionary, chapterIds}) {
+  const errors = [];
+  const warnings = [];
+  const entries = [];
+  const baseById = new Map(baseDictionary.map(card => [card.id, card]));
+  const baseLemmas = new Set(baseDictionary.map(card => lemmaKey(card.word)));
+  const seenIds = new Set();
+  const seenLemmas = new Map();
+  const plainLemmas = new Map();
+  const basePlain = new Map(baseDictionary.map(card => [plain(lemmaKey(card.word)), card.word]));
+
+  for (const {name, data} of files) {
+    const fileLevel = name.replace(/\.json$/, '');
+    if (!LEVELS.includes(fileLevel)) { errors.push(`${name}: file name must be one of ${LEVELS.join(', ')}`); continue; }
+    if (data?.level !== fileLevel) errors.push(`${name}: "level" must be ${fileLevel}`);
+    if (!Array.isArray(data?.entries)) { errors.push(`${name}: "entries" must be an array`); continue; }
+    data.entries.forEach((entry, index) => {
+      const label = `${name}[${index}] ${entry?.id ?? '?'}`;
+      const error = message => errors.push(`${label}: ${message}`);
+      const warn = message => warnings.push(`${label}: ${message}`);
+      entries.push({...entry, file: fileLevel});
+      if (!entry || typeof entry !== 'object') return error('entry must be an object');
+
+      // Closed lists and required fields.
+      if (!POS.includes(entry.pos)) error(`pos «${entry.pos}» is not in the closed list`);
+      if (!LEVELS.includes(entry.level)) error(`level «${entry.level}» is not in the closed list`);
+      if (!THEMES.includes(entry.theme)) error(`theme «${entry.theme}» is not in the closed list`);
+      if (entry.level !== fileLevel) error(`level «${entry.level}» does not match the file ${fileLevel}`);
+      for (const field of ['id', 'lemma', 'stress', 'ru']) if (!nonEmpty(entry[field])) error(`missing «${field}»`);
+      if (!nonEmpty(entry.example?.ro) || !nonEmpty(entry.example?.ru)) error('missing example.ro / example.ru');
+      else {
+        if (!latin.test(entry.example.ro) || cyrillic.test(entry.example.ro)) error('example.ro must be Romanian (Latin script only)');
+        if (!cyrillic.test(entry.example.ru)) error('example.ru must be a Russian translation');
+      }
+      if (nonEmpty(entry.ru)) {
+        if (!cyrillic.test(entry.ru)) error('ru must be Russian');
+        if (entry.ru.split(';').length > 3) error('ru: at most 3 meanings separated by «; »');
+      }
+      if (entry.note !== undefined && !nonEmpty(entry.note)) error('note must be non-empty when present');
+      if (entry.chapterIds !== undefined) {
+        if (!Array.isArray(entry.chapterIds) || !entry.chapterIds.every(nonEmpty)) error('chapterIds must be an array of strings');
+        else if (chapterIds) for (const id of entry.chapterIds) if (!chapterIds.has(id)) error(`unknown chapter ${id}`);
+      }
+      if (!nonEmpty(entry.id) || !nonEmpty(entry.lemma) || !POS.includes(entry.pos)) return;
+
+      // Ids.
+      if (seenIds.has(entry.id)) error('duplicate id');
+      seenIds.add(entry.id);
+      const isNew = entry.id.startsWith('LX.');
+      if (isNew) {
+        const match = /^LX\.(A0|A1|A2|B1|B2)\.(\d{4})$/.exec(entry.id);
+        if (!match) error('new ids must look like LX.<level>.<4 digits>');
+        else if (match[1] !== entry.level) error(`id level ${match[1]} does not match level ${entry.level}`);
+        if (baseById.has(entry.id)) error('id already exists in the card dictionary');
+        const nearCard = basePlain.get(plain(lemmaKey(entry.lemma)));
+        if (nearCard && !baseLemmas.has(lemmaKey(entry.lemma))) warn(`lemma «${entry.lemma}» matches card «${nearCard}» once diacritics are ignored`);
+        if (baseLemmas.has(lemmaKey(entry.lemma))) error(`lemma «${entry.lemma}» already has a card; enrich it by its id instead of adding a new one`);
+      } else {
+        const card = baseById.get(entry.id);
+        if (!card) error('enrichment id does not exist in the current dictionary');
+        else if (lemmaKey(card.word) !== lemmaKey(entry.lemma)) error(`lemma «${entry.lemma}» differs from card word «${card.word}»`);
+        else if (POS.includes(entry.pos)) {
+          warn('enrichment ignores ru, example, level and theme (only empty stress, pos and forms of the card are filled)');
+          const filled = (value, placeholder) => nonEmpty(value) && value !== placeholder;
+          if (filled(card.stress) && card.stress !== entry.stress) warn(`card stress «${card.stress}» differs from entry «${entry.stress}» and is kept`);
+          if (filled(card.pos, POS_PLACEHOLDER) && card.pos !== POS_LABEL[entry.pos]) warn(`card pos «${card.pos}» differs from entry «${POS_LABEL[entry.pos]}» and is kept`);
+          const forms = lexiconForms(entry);
+          if (filled(card.forms) && forms && card.forms !== forms) warn(`card forms «${card.forms}» differ from entry «${forms}» and are kept`);
+        }
+      }
+
+      // Duplicates of lemma + pos inside the lexicon.
+      const key = `${lemmaKey(entry.lemma)}|${entry.pos}`;
+      if (seenLemmas.has(key)) error(`duplicate lemma+pos, already used by ${seenLemmas.get(key)}`);
+      else {
+        const near = plainLemmas.get(`${plain(lemmaKey(entry.lemma))}|${entry.pos}`);
+        if (near) warn(`lemma «${entry.lemma}» matches «${near.lemma}» (${near.id}) once diacritics are ignored; check that they are real homographs`);
+        seenLemmas.set(key, entry.id);
+        plainLemmas.set(`${plain(lemmaKey(entry.lemma))}|${entry.pos}`, {id: entry.id, lemma: entry.lemma});
+      }
+
+      // Spelling.
+      for (const text of romanianFields(entry)) {
+        if (/[şţŞŢ]/u.test(text)) error(`cedilla ş/ţ in «${text}»; use comma-below ș/ț`);
+        if (cyrillic.test(text)) error(`Cyrillic inside a Romanian field «${text}»`);
+        for (const problem of checkAcircumflex(text)) error(problem);
+      }
+      if (entry.lemma !== entry.lemma.normalize('NFC').trim()) error('lemma is not NFC-trimmed');
+      if (/^a\s/i.test(entry.lemma) && entry.pos === 'verb') error('verb lemma is written without «a»');
+
+      checkStress(entry, error);
+      checkGrammarFields(entry, error);
+      if (entry.example?.ro && !exampleContains(entry)) error(`example «${entry.example.ro}» does not contain the lemma or one of its forms`);
+    });
+  }
+  return {errors, warnings, entries};
+}
+
+const count = (items, pick) => {
+  const result = {};
+  for (const item of items) result[pick(item)] = (result[pick(item)] ?? 0) + 1;
+  return result;
+};
+const table = counts => Object.entries(counts).sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => `${key}=${value}`).join('  ') || '-';
+
+export function lemmaTotals(baseDictionary, entries) {
+  const single = new Set();
+  const expressions = new Set();
+  const add = (word, forceExpression) => {
+    const key = lemmaKey(word);
+    if (!key) return;
+    (forceExpression || !isSingleWord(key) ? expressions : single).add(key);
+  };
+  baseDictionary.forEach(card => add(card.word, false));
+  entries.forEach(entry => add(entry.lemma, entry.pos === 'expr'));
+  for (const key of expressions) single.delete(key);
+  return {single: single.size, expressions: expressions.size};
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const dirArg = args[args.indexOf('--dir') + 1];
+  const dir = args.includes('--dir') && dirArg ? path.resolve(dirArg) : undefined;
+  const files = loadLexiconFiles(dir);
+  const baseDictionary = loadBaseDictionary();
+  const chapterIds = new Set(loadDeepChapters().map(chapter => chapter.id));
+  const {errors, warnings, entries} = validateLexicon({files, baseDictionary, chapterIds});
+  const totals = lemmaTotals(baseDictionary, entries);
+  const newLemmas = entries.filter(entry => entry.id.startsWith('LX.'));
+  console.log(`lexicon entries: ${entries.length} (new ${newLemmas.length}, enrichments ${entries.length - newLemmas.length})`);
+  console.log(`by level: ${table(count(entries, entry => entry.level))}`);
+  console.log(`by theme: ${table(count(entries, entry => entry.theme))}`);
+  console.log(`by pos:   ${table(count(entries, entry => entry.pos))}`);
+  console.log(`unique lemmas (cards + lexicon): ${totals.single} single words, ${totals.expressions} expressions`);
+  if (warnings.length) {
+    console.log(`
+warnings (${warnings.length}, do not fail the check):`);
+    for (const message of warnings.slice(0, 50)) console.log(`  - ${message}`);
+  }
+  if (errors.length) {
+    console.error(`\nlexicon check failed (${errors.length}):`);
+    for (const message of errors.slice(0, 200)) console.error(`  - ${message}`);
+    process.exit(1);
+  }
+  console.log('lexicon check passed');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

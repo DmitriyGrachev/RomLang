@@ -1,0 +1,18 @@
+{
+  "level": "A2",
+  "entries": [
+    {
+      "id": "LX.A2.0001",
+      "lemma": "pe curând",
+      "stress": "pe curấnd",
+      "ru": "до скорого",
+      "pos": "expr",
+      "level": "A2",
+      "theme": "communication",
+      "example": {
+        "ro": "Pe curând, Maria!",
+        "ru": "До скорого, Мария!"
+      }
+    }
+  ]
+}

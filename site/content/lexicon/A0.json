@@ -1,0 +1,23 @@
+{
+  "level": "A0",
+  "entries": [
+    {
+      "id": "LX.A0.0001",
+      "lemma": "casă",
+      "stress": "cásă",
+      "ru": "дом; квартира",
+      "pos": "noun",
+      "level": "A0",
+      "theme": "home",
+      "noun": {
+        "gender": "f",
+        "plural": "case",
+        "definite": "casa"
+      },
+      "example": {
+        "ro": "Casa mea este mică.",
+        "ru": "Мой дом маленький."
+      }
+    }
+  ]
+}
