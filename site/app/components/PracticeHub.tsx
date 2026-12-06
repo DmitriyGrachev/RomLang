@@ -58,7 +58,7 @@ export default function PracticeHub({learning,navigate,sessionMemory}:{learning:
   </section>
   <section className="workspace-section"><h2>Выбрать навык</h2><div className="workspace-tool-grid">{tools.map(tool=><button key={tool.page} onClick={()=>navigate(tool.page)}><strong>{tool.title}</strong><span>{tool.description}</span><ArrowRight size={18}/></button>)}</div></section>
   <details className="workspace-more"><summary>Другие форматы и проверка уровня</summary><div className="workspace-link-grid">{[
-   ['diagnostic','С чего начать'],['portfolio','Письменные работы и разбор'],['readings','Чтение по темам'],['speaking','Устная практика'],['listening','Аудирование'],['exam-lab','Подготовка к B2'],['legacy-training','Тренажёры прежнего курса'],
+   ['diagnostic','С чего начать'],['portfolio','Письменные работы и разбор'],['readings','Чтение по темам'],['speaking','Устная практика'],['listening','Аудирование'],['exam-lab','Подготовка к B2'],['clinic','Работа над ошибками по темам'],
   ].map(([page,label])=><button className="text-button" key={page} onClick={()=>navigate(page,['speaking','listening'].includes(page)?chapter.id:undefined)}>{label}<ArrowRight size={16}/></button>)}</div></details>
  </section>;
 }

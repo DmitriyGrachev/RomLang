@@ -24,8 +24,6 @@ const TheoryView=lazy(()=>import('./TheoryView'));
 const ReferenceView=lazy(()=>import('./ReferenceView'));
 const ProgressView=lazy(()=>import('./ProgressView'));
 const MissionView=lazy(()=>import('./MissionView'));
-const TrainingView=lazy(()=>import('./TrainingView'));
-const WordTrainer=lazy(()=>import('./WordTrainer'));
 const AcademyView=lazy(()=>import('./AcademyView'));
 const WritingStudio=lazy(()=>import('./WritingStudio'));
 const CardsView=lazy(()=>import('./CardsView'));
@@ -138,7 +136,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
   }
   go(id);
  };
- const focus=['session','lesson','legacy-review','words','endings','clinic','life','examB2','deep-practice','diagnostic','exam-lab'].includes(loc.page);
+ const focus=['session','lesson','legacy-review','endings','clinic','life','examB2','deep-practice','diagnostic','exam-lab'].includes(loc.page);
  const saveStatus=<span className="edition-save" aria-live="polite">{learning.status==='saved'?<Check size={14}/>:<Cloud size={14}/>} {guest?'Вход не выполнен':learning.conflicts.length?'Есть ответы для разбора':learning.status==='loading'?'Загружаем прогресс':learning.status==='saved'?'Прогресс сохранён':learning.status==='saving'?'Сохраняем…':learning.status==='signin'?'Войдите для сохранения':'Есть несохранённые ответы'}</span>;
  const primary=()=>{
   // Nothing to show without any progress data (the catalog or the first load failed): the banner above offers a retry.
@@ -181,8 +179,6 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'theory':return <TheoryView key={loc.id} id={loc.id||'A1.01'} navigate={navigate}/>;
    case 'lesson':return <LessonView key={loc.id} id={loc.id||'A1.01'} learning={learning} navigate={navigate}/>;
    case 'training':return <PracticeHub learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
-   case 'legacy-training':return <><button className="text-button" onClick={()=>navigate('training')}>← К практике</button><TrainingView learning={learning} navigate={navigate}/></>;
-   case 'words':return <WordTrainer learning={learning} navigate={navigate}/>;
    case 'dictionary':return <Suspense fallback={screenFallback}><DictionaryPage key={loc.id} initialId={loc.id} learning={learning} navigate={navigate}/></Suspense>;
    case 'reference':return loc.id?<ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>:<Suspense fallback={screenFallback}><ReferencePage navigate={navigate}/></Suspense>;
    case 'legacy-reference':return <ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>;

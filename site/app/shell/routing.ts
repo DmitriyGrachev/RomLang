@@ -19,6 +19,9 @@ export function readLocation(search: string): Location {
 
   if (page === 'route') return { page: 'course', id };
   if (page === 'textbook' || page === 'deep-reference') return { page: 'reference' };
+  // B10: the old word trainer and the old practice menu duplicated Cards and the practice hub.
+  if (page === 'words') return { page: 'cards' };
+  if (page === 'legacy-training') return { page: 'training' };
   return { page, id };
 }
 
@@ -36,10 +39,8 @@ export function navPage(page: string): NavPage {
     case 'legacy-progress':
       return 'progress';
     case 'cards':
-    case 'words':
       return 'dictionary';
     case 'training':
-    case 'legacy-training':
     case 'legacy-review':
     case 'endings':
     case 'clinic':

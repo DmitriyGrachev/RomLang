@@ -19,6 +19,13 @@ test('old aliases resolve to the same screens without changing their content', (
   }
 });
 
+test('removed duplicate screens redirect to the screens that replaced them', () => {
+  assert.deepEqual(readLocation('?page=words'), { page: 'cards' });
+  assert.deepEqual(readLocation('?page=legacy-training'), { page: 'training' });
+  assert.equal(navPage(readLocation('?page=words').page), 'dictionary');
+  assert.equal(navPage(readLocation('?page=legacy-training').page), 'review');
+});
+
 test('the legacy review address stays distinct and highlights Review', () => {
   assert.equal(readLocation(pageHref('legacy-review')).page, 'legacy-review');
   assert.equal(navPage('legacy-review'), 'review');
@@ -40,7 +47,7 @@ test('legacy screens and the lesson route retain their parameters', () => {
   for (const page of [
     'session', 'contexts', 'deep', 'grammar-guide', 'deep-practice', 'listening', 'speaking',
     'portfolio', 'diagnostic', 'legacy-route', 'academy', 'readings', 'writing', 'cards',
-    'endings', 'theory', 'lesson', 'training', 'legacy-training', 'words', 'legacy-reference',
+    'endings', 'theory', 'lesson', 'training', 'legacy-reference',
     'mission', 'exam-lab', 'life', 'examB2', 'clinic', 'learn',
   ]) {
     const id = 'G.A0.01~study';
