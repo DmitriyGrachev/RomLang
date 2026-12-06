@@ -63,7 +63,11 @@ export function RomanianTextProvider({children, resetKey, learning}: {children: 
   const lookup=state.scope===scope?state.lookup:null;
   const dialogId = useId();
   const [panelHost,setPanelHost]=useState<HTMLDivElement|null>(null);
+  // The first lookup waits for the dictionary, so read the learning state as it is then, not as it was at the click.
+  const learningRef=useRef(learning);
+  useEffect(()=>{learningRef.current=learning;},[learning]);
   const open=useCallback((next:Lookup)=>{
+    const learning=learningRef.current;
     let opened=next;
     if(learning&&next.words){
       const match=findMatchingCard(contextCardDraft(next.entry,next.surface,next.sentence),next.words,learning.snapshot.customCards);
@@ -75,7 +79,7 @@ export function RomanianTextProvider({children, resetKey, learning}: {children: 
       }catch(error){opened={...next,saveError:error instanceof Error?error.message:'Не удалось записать показ перевода.'};}
     }
     setState(previous=>({scope,lookup:opened,serial:previous.serial+1}));
-  },[learning,scope]);
+  },[scope]);
   const close=useCallback(()=>setState(previous=>({...previous,lookup:null})),[]);
   return <LookupContext.Provider value={{open, activeTrigger: lookup?.trigger ?? null, dialogId, registerHost:setPanelHost}}>
     {children}
@@ -261,6 +265,8 @@ export function RomanianText({text, chapterId, className, emphasis, sentence, tr
           const trigger=event.currentTarget;
           // Wait for the word list (cached after the first click); if it cannot load, the help still opens without saving.
           void loadWords().then(words=>words,()=>undefined).then(words=>{
+          // The reader may have navigated away while the dictionary was loading.
+          if(!trigger.isConnected)return;
           const infinitive=explicitInfinitiveLookup(words,text,wordStart,segment.text,entry);
           const selectedEntry=infinitive?.entry??entry;
           const selectedSurface=infinitive?.surface??segment.text;

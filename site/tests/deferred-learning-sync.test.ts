@@ -94,14 +94,19 @@ test('a failed catalog load reports an error state and can be retried', async ()
   let attempts = 0;
   const fake = fakeSync();
   const deferred = createDeferredLearningSync(async () => {
-    if (++attempts === 1) throw new Error('chunk failed');
+    if (++attempts <= 2) throw new Error("chunk failed");
     return fake.sync;
   });
-  await assert.rejects(deferred.initialize() as Promise<unknown>, /chunk failed/);
+  // Fire-and-forget callers get no rejection; the failure is reported through the state.
+  await deferred.initialize();
   assert.equal(deferred.getState().status, 'error');
+  assert.equal(deferred.getState().hasSnapshot, false);
+  assert.throws(() => (deferred.send as (...a: unknown[]) => unknown)('word'),
+    error => error instanceof LearningNotReady && error.message === LEARNING_LOAD_ERROR);
+  await assert.rejects(deferred.exportProgress() as Promise<unknown>, /chunk failed/);
   assert.equal(deferred.getState().error, LEARNING_LOAD_ERROR);
   await (deferred.retry() as Promise<unknown>);
-  assert.equal(attempts, 2);
+  assert.equal(attempts, 3);
   assert.equal(deferred.getState(), fake.sync.getState());
   assert.ok(fake.calls.includes('retry'));
 });

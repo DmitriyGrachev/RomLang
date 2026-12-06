@@ -85,12 +85,15 @@ export function CourseWorkspace({learning}:{learning:Learning}){
  const reviewCount=useReviewCount(learning.snapshot,accountScope,showNav&&learning.status!=='loading');
  // The dictionary ids come from the small content index, not from the bundled catalog; 0 until it loads.
  const [dictionaryIds,setDictionaryIds]=useState<ReadonlySet<string>|null>(null);
+ const [indexAttempt,setIndexAttempt]=useState(0);
  useEffect(()=>{
   if(!showNav||dictionaryIds)return;
   let live=true;
-  loadIndex().then(index=>{if(live)setDictionaryIds(new Set(index.wordIds))},()=>{});
-  return()=>{live=false};
- },[showNav,dictionaryIds]);
+  // A failed load is retried when the connection returns or when the menu is shown again.
+  const again=()=>setIndexAttempt(attempt=>attempt+1);
+  loadIndex().then(index=>{if(live)setDictionaryIds(new Set(index.wordIds))},()=>{if(live)window.addEventListener('online',again,{once:true})});
+  return()=>{live=false;window.removeEventListener('online',again)};
+ },[showNav,dictionaryIds,indexAttempt]);
  const savedWordCount=useMemo(() => showNav&&dictionaryIds ? countSavedDictionaryWords(savedWords, dictionaryIds) : 0, [showNav, savedWords, dictionaryIds]);
  const signInHref=chatGPTSignInPath((typeof window==='undefined'?'/':window.location.pathname)+search);
  const exitLesson=useCallback(()=>{
@@ -100,7 +103,11 @@ export function CourseWorkspace({learning}:{learning:Learning}){
  },[sync]);
  // Reading a stored practice round needs the course chapters, so that module is loaded on demand.
  const studySession=useRef<typeof import('../../lib/course/study-session')|null>(null);
+ const navSeq=useRef(0);
+ const sessionPending=useRef(false);
  const navigate:Navigate=(page,id,options)=>{
+  if(sessionPending.current&&page==='session')return;
+  const token=++navSeq.current;
   const go=(target:string|undefined)=>{
    writeLocation(history,loc,{page,id:target},sync,options?.replace);
    window.dispatchEvent(new Event('romana:navigate'));
@@ -115,7 +122,15 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    if(studySession.current)return go(resume(studySession.current));
    // The round in memory needs no chapters; only the stored one does.
    if(!id||sessionMemory.read()){const saved=sessionMemory.read();return go(resumeSessionDestination(id,saved,accountScope))}
-   void import('../../lib/course/study-session').then(module=>{studySession.current=module;go(resume(module))},()=>go(id));
+   // Only the latest navigation counts: leaving or going Back while the module loads must not be undone.
+   const startedAt=JSON.stringify(readLocation(window.location.search));
+   const stillHere=()=>token===navSeq.current&&JSON.stringify(readLocation(window.location.search))===startedAt;
+   sessionPending.current=true;
+   void import('../../lib/course/study-session').then(module=>{
+    sessionPending.current=false;
+    studySession.current=module;
+    if(stillHere())go(resume(module));
+   },()=>{sessionPending.current=false;if(stillHere())go(id)});
    return;
   }
   go(id);
@@ -123,6 +138,8 @@ export function CourseWorkspace({learning}:{learning:Learning}){
  const focus=['session','lesson','legacy-review','words','endings','clinic','life','examB2','deep-practice','diagnostic','exam-lab'].includes(loc.page);
  const saveStatus=<span className="edition-save" aria-live="polite">{learning.status==='saved'?<Check size={14}/>:<Cloud size={14}/>} {guest?'Вход не выполнен':learning.conflicts.length?'Есть ответы для разбора':learning.status==='loading'?'Загружаем прогресс':learning.status==='saved'?'Прогресс сохранён':learning.status==='saving'?'Сохраняем…':learning.status==='signin'?'Войдите для сохранения':'Есть несохранённые ответы'}</span>;
  const primary=()=>{
+  // Nothing to show without any progress data (the catalog or the first load failed): the banner above offers a retry.
+  if(learning.status==='error'&&!learning.hasSnapshot)return null;
   if(chapterId){
    const returnLabel=lessonReturnLabel(typeof window==='undefined'?undefined:history.state?.from?.page);
    const account=<div className="rl-shell-account rl-lesson-account">{saveStatus}
@@ -176,7 +193,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
   }
  };
  return <RomanianTextProvider learning={learning} resetKey={loc.page+'~'+(loc.id??'')}><AppShell page={loc.page} modalLesson={Boolean(chapterId)} sync={sync} reviewCount={reviewCount} savedWordCount={savedWordCount} navigate={navigate} onExitLesson={exitLesson} saveStatus={saveStatus} signInHref={guest ? signInHref : null} legacyFocus={focus}>
-    {learning.status==='error'||(!guest&&learning.status==='signin')?<div className="sync-banner" role="alert"><span>{learning.error}</span>{guest||learning.status==='signin'?<a href={signInHref} target="_top">Войти через ChatGPT <ArrowRight size={16}/></a>:<button onClick={learning.retry}>Повторить сохранение</button>}</div>:null}
+    {learning.status==='error'||(!guest&&learning.status==='signin')?<div className="sync-banner" role="alert"><span>{learning.error}</span>{guest||learning.status==='signin'?<a href={signInHref} target="_top">Войти через ChatGPT <ArrowRight size={16}/></a>:<button onClick={()=>void Promise.resolve(learning.retry()).catch(()=>{})}>Повторить сохранение</button>}</div>:null}
    {learning.recoveryWarning?<div className="sync-banner" role="alert">{learning.recoveryWarning}</div>:null}
    {learning.provisional?<div className="sync-banner" role="status">Показан предварительный прогресс. После сверки с сервером результаты обновятся.</div>:null}
    {learning.conflicts.length?<div className="sync-banner" role="alert"><div><strong>{learning.conflicts.length} ответов требуют разбора.</strong><p>Сохранённая попытка изменилась в другой вкладке или на другом устройстве. Эти локальные ответы сохранены отдельно в текущей вкладке; завершённые результаты не изменены. Остальная работа синхронизируется.</p><details><summary>Посмотреть причины</summary>{learning.conflicts.map(c=><p key={c.event.id}>{String(c.event.payload.itemId??c.event.payload.exerciseId??c.event.payload.chapterId??c.event.id)}: {c.reason}</p>)}</details></div><button onClick={learning.exportConflicts}>Скачать ответы для разбора</button></div>:null}

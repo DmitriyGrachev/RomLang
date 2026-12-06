@@ -44,8 +44,8 @@ export function useLearning(accountScope:string|null=null){
  useEffect(()=>{
   sync.initialize().catch(()=>{});
   const warn=(e:BeforeUnloadEvent)=>{if(sync.getState().hasPending||sync.getState().conflicts.length){e.preventDefault();e.returnValue=''}};
-  const retry=()=>void sync.retry();
-  const refresh=()=>{if(document.visibilityState==='visible'){if(sync.getState().hasPending)void sync.retry();else void sync.refresh()}};
+  const retry=()=>void Promise.resolve(sync.retry()).catch(()=>{});
+  const refresh=()=>{if(document.visibilityState==='visible'){if(sync.getState().hasPending)void Promise.resolve(sync.retry()).catch(()=>{});else void Promise.resolve(sync.refresh()).catch(()=>{})}};
   window.addEventListener('beforeunload',warn);window.addEventListener('online',retry);document.addEventListener('visibilitychange',refresh);
   return()=>{window.removeEventListener('beforeunload',warn);window.removeEventListener('online',retry);document.removeEventListener('visibilitychange',refresh)};
  },[sync]);

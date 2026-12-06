@@ -35,6 +35,7 @@ export type SyncSurface = {
   refresh: AnyFn;
 };
 
+const quietOnLoadFailure: ReadonlySet<string> = new Set(['retry', 'refresh', 'initialize']);
 const asyncMethods = ['whenQueued', 'retry', 'restore', 'receipts', 'lookupReceipts', 'exportProgress', 'initialize', 'refresh'] as const;
 
 /**
@@ -77,6 +78,9 @@ export function createDeferredLearningSync<S extends SyncSurface>(build: () => P
     return attempt;
   };
 
+  // After a failed load "still loading" would be wrong: say what happened.
+  const notReady = () => new LearningNotReady(failedState ? LEARNING_LOAD_ERROR : undefined);
+
   const facade: Record<string, unknown> = {
     getState: () => real ? real.getState() : failedState ?? loadingSyncState,
     subscribe: (listener: () => void) => {
@@ -88,17 +92,27 @@ export function createDeferredLearningSync<S extends SyncSurface>(build: () => P
       };
     },
     send: (...args: unknown[]) => {
-      if (!real) throw new LearningNotReady();
+      if (!real) throw notReady();
       return (real.send as (...a: unknown[]) => unknown)(...args);
     },
     sendPrepared: (...args: unknown[]) => {
-      if (!real) throw new LearningNotReady();
+      if (!real) throw notReady();
       return (real.sendPrepared as (...a: unknown[]) => unknown)(...args);
     },
   };
   for (const name of asyncMethods) {
     facade[name] = async (...args: unknown[]) => {
-      const sync = real ?? await start();
+      let sync = real;
+      if (!sync) {
+        try {
+          sync = await start();
+        } catch (error) {
+          // The failed download is already reported through the error state, and these callers
+          // (effects, event listeners, a banner button) have nowhere to handle a rejection.
+          if (quietOnLoadFailure.has(name)) return undefined;
+          throw error;
+        }
+      }
       return (sync[name] as (...a: unknown[]) => unknown)(...args);
     };
   }
