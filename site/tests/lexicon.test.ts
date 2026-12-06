@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {dictionary, wordMap, wordRecallMap} from '../lib/course/data.ts';
 import {grade} from '../lib/course/engine.ts';
-import {checkAcircumflex} from '../scripts/validate-lexicon.mjs';
+import {checkAcircumflex, checkStress} from '../scripts/validate-lexicon.mjs';
 import {cardWord, lexiconForms, lexiconToWordEntry, mergeLexicon, type LexEntry} from '../lib/course/lexicon.ts';
 import {createAccumulator, validateEvent, type Catalog} from '../lib/course/records.ts';
 import type {LearningEvent, WordEntry} from '../lib/course/types.ts';
@@ -174,4 +174,17 @@ test('prefix exception for internal î is limited to known î roots', () => {
   assert.equal(checkAcircumflex('romîn').length, 1);
   assert.equal(checkAcircumflex('sînt').length, 1);
   assert.equal(checkAcircumflex('România, înțeleg, a coborî, mâine').length, 0);
+});
+
+test('hyphenated lemmas need one acute per part of two or more syllables', () => {
+  const problems = (lemma: string, stress: string) => {
+    const errors: string[] = [];
+    checkStress({lemma, stress}, (message: string) => errors.push(message));
+    return errors;
+  };
+  assert.deepEqual(problems('termen-limită', 'térmen-límită'.normalize('NFC')), []);
+  assert.deepEqual(problems('proces-verbal', 'procés-verbál'.normalize('NFC')), []);
+  assert.equal(problems('termen-limită', 'térmen-limită'.normalize('NFC')).length, 1, 'second part has no acute');
+  assert.equal(problems('termen-limită', 'térmén-límită'.normalize('NFC')).length, 1, 'two acutes in one part');
+  assert.equal(problems('proces-verbale', 'procés-verbál'.normalize('NFC')).length, 1, 'stress must equal the lemma');
 });

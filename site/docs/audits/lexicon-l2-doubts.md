@@ -13,3 +13,4 @@
 | 1 | inițial | pos | наречие по карточке; слово также прилагательное (inițial, inițială). |
 | 1 | gram | noun.definite | gramul (ср. р.); карточка хранит форму мн. ч. grame; ударение на форму не переносится. |
 | 1 | ceas, curte, coloană, garanție, comanda, lipsi | note / ru | примечания и значения о многозначности написаны по памяти. |
+| 2 | conector | noun.gender | принят м. р. (conectori, conectorul); в технике (разъём) — ср. р., мн. conectoare (в note). Владелец может проверить по DOOM3. |
