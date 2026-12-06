@@ -10,6 +10,7 @@ import { ChapterTitle, PathLevel } from './path-level.tsx';
 import { Button } from '../ds/Button.tsx';
 import { replacePathReturn } from '../shell/routing.ts';
 import './path.css';
+import './path-route.css';
 
 type PathPageProps = { learning: Learning; navigate: Navigate; levelId?: string };
 

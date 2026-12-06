@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import {
-  levelRows, pathReturnTargets, pathScrollDelta, pathStatusLabels, pathTargetId,
+  levelRows, pathNodeState, pathReturnTargets, pathScrollDelta, pathStatusLabels, pathTargetId,
   resolvePathVisit, validatePathPosition,
   type PathAction, type PathPosition, type PathReturn, type PathRow, type PathSearchResult, type PathSection,
 } from '../../lib/course/view-data/path.ts';
@@ -19,6 +19,20 @@ export function ChapterTitle({ title }: { title: string }) {
   return title.split(romanianRun).map((part, index) => index % 2
     ? <RomanianText key={index}>{part}</RomanianText>
     : part);
+}
+
+// Two-column route + chapter card from 1024px; below it the chapter opens inline.
+function useDesktopRoute() {
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const query = window.matchMedia('(min-width: 1024px)');
+    const update = () => setDesktop(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return desktop;
 }
 
 export function PathLevel({ level, levelId, sections, nextId, accountScope = null, onAction, restore = false, jump, onJump }: {
@@ -41,6 +55,7 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
   );
   const defaultSection = sections.find(section => section.entries.some(entry => entry.chapter.id === nextId))
     ?? sections[0];
+  const desktop = useDesktopRoute();
   const openSection = expanded ? expanded.sectionId : defaultSection?.id;
   const openChapter = expanded ? expanded.chapterId :
     defaultSection?.entries.find(entry => entry.chapter.id === nextId)?.chapter.id ?? null;
@@ -75,7 +90,18 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
     onAction(action, { accountScope, level, sectionId: openSection, chapterId: openChapter, target, offset });
   }
 
-  return <div className="rl-path-sections" aria-label={'Разделы ' + level}>
+  const openEntry = desktop ? sections.flatMap(section => section.entries).find(entry => entry.chapter.id === openChapter) : undefined;
+  const card: ReactNode = openEntry && <aside id={pathTargetId(openEntry.chapter.id, 'details')} className="rl-path-card"
+    aria-label={'Глава ' + openEntry.chapter.position}>
+    <Panel>
+      <header>
+        <small>Глава {openEntry.chapter.position} · {pathStatusLabels[openEntry.chapter.status]}</small>
+        <h3><ChapterTitle title={openEntry.chapter.title} /></h3>
+      </header>
+      <ChapterBody rows={openEntry.rows} chapter={openEntry.chapter} onJump={onJump} onAction={openAction} />
+    </Panel>
+  </aside>;
+  const body = <div className="rl-path-sections" aria-label={'Разделы ' + level}>
     {sections.map((section, i) => {
       const isOpen = section.id === openSection;
       const headingId = pathTargetId('section-' + section.id);
@@ -99,8 +125,9 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
                 const chapterOpen = chapter.id === openChapter;
                 const current = chapter.id === nextId;
                 const contentId = pathTargetId(chapter.id, 'details');
+                const content = chapterOpen && <ChapterBody rows={rows} chapter={chapter} onJump={onJump} onAction={openAction} />;
                 return <li key={chapter.id} className="rl-path-chapter" data-current={current || undefined}
-                  data-credited={chapter.credited || undefined}>
+                  data-credited={chapter.credited || undefined} data-node={pathNodeState(chapter, nextId)}>
                   <button type="button" className="rl-path-disclosure" id={pathTargetId(chapter.id)}
                     aria-expanded={chapterOpen} aria-controls={contentId}
                     aria-current={current ? 'step' : undefined}
@@ -113,20 +140,9 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
                       <small>{pathStatusLabels[chapter.status]}{current && ' · Следующая глава'}</small></span>
                     <ChevronDown size={16} aria-hidden="true" />
                   </button>
-                  <div id={contentId} hidden={!chapterOpen} className="rl-path-chapter-content">
-                    {chapterOpen && <>
-                      {chapter.missing.length > 0 && <div className="rl-path-prerequisites">
-                        <p>Рекомендуем сначала:</p>
-                        <ul>{chapter.missing.map(required => <li key={required.id}>
-                          <button type="button" onClick={() => onJump({
-                            level: required.level, title: required.title, chapterId: required.id,
-                            target: pathTargetId(required.id),
-                          })}><ChapterTitle title={required.title} /></button>
-                        </li>)}</ul>
-                      </div>}
-                      <PathRows rows={rows} ownerId={chapter.id} onAction={openAction} />
-                    </>}
-                  </div>
+                  {!desktop && <div id={contentId} hidden={!chapterOpen} className="rl-path-chapter-content">
+                    {content}
+                  </div>}
                 </li>;
               })}
             </ol>}
@@ -139,6 +155,30 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
       <PathRows rows={levelRows(level)} ownerId={level} onAction={openAction} />
     </Panel>
   </div>;
+  return <div className="rl-path-route" data-desktop={desktop || undefined}>
+    {body}
+    {card}
+  </div>;
+}
+
+function ChapterBody({ chapter, rows, onJump, onAction }: {
+  chapter: PathSection['entries'][number]['chapter'];
+  rows: PathRow[];
+  onJump: (target: PathSearchResult) => void;
+  onAction: (action: PathAction, target: string, top: number) => void;
+}) {
+  return <>
+    {chapter.missing.length > 0 && <div className="rl-path-prerequisites">
+      <p>Рекомендуем сначала:</p>
+      <ul>{chapter.missing.map(required => <li key={required.id}>
+        <button type="button" onClick={() => onJump({
+          level: required.level, title: required.title, chapterId: required.id,
+          target: pathTargetId(required.id),
+        })}><ChapterTitle title={required.title} /></button>
+      </li>)}</ul>
+    </div>}
+    <PathRows rows={rows} ownerId={chapter.id} onAction={onAction} />
+  </>;
 }
 
 function PathRows({ rows, ownerId, onAction }: {

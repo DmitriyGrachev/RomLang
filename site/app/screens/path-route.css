@@ -1,0 +1,167 @@
+/* R5.4: route ("Воздух") — loaded after path.css. */
+.rl-path-search input {
+  background: var(--rl-ds-glass);
+  border: 1px solid var(--rl-ds-glass-line);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+}
+
+.rl-path-levels {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-inline-start: 0;
+  padding-inline-start: 0;
+  gap: 8px;
+}
+
+.rl-path-levels button {
+  background: var(--rl-ds-glass);
+  border: 1px solid var(--rl-ds-glass-line);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  padding: 8px 16px;
+}
+
+.rl-path-levels button[aria-current] {
+  background: var(--rl-ds-blue-soft);
+  border-color: var(--rl-ds-blue);
+}
+
+.rl-path-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.rl-path-route[data-desktop] {
+  display: grid;
+  grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.rl-path-card {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.rl-path-card > .rl-ds-panel {
+  padding: 20px;
+}
+
+.rl-path-card h3 {
+  margin: 2px 0 8px;
+  font: 700 1.35rem/1.25 var(--rl-ds-display);
+}
+
+.rl-path-card .rl-path-row:first-of-type {
+  border-top: 0;
+}
+
+.rl-path-section h2 strong {
+  font-family: var(--rl-ds-display);
+  font-size: 1rem;
+}
+
+/* Route line and nodes: decorative, drawn over the semantic ordered list. */
+.rl-path-chapter {
+  position: relative;
+  border-top: 0;
+}
+
+.rl-path-chapter > .rl-path-disclosure {
+  padding-inline-start: 44px;
+}
+
+.rl-path-chapter::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 21px;
+  width: 2px;
+  background: var(--rl-ds-line-2);
+}
+
+.rl-path-chapter[data-node='done']::before {
+  background: var(--rl-ds-green);
+}
+
+.rl-path-chapter::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 18px;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--rl-ds-ink-3);
+  background: var(--rl-ds-bg);
+}
+
+.rl-path-chapter[data-node='done']::after {
+  border-color: var(--rl-ds-green);
+  background: var(--rl-ds-green);
+}
+
+.rl-path-chapter[data-node='current']::after {
+  border-color: var(--rl-ds-blue);
+  background: var(--rl-ds-blue);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--rl-ds-blue) 20%, transparent),
+    0 0 18px color-mix(in srgb, var(--rl-ds-blue) 50%, transparent);
+}
+
+.rl-path-chapter[data-current] {
+  background: color-mix(in srgb, var(--rl-ds-blue-soft) 70%, transparent);
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rl-path-chapter[data-node='current']::after {
+    animation: rl-path-glow 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes rl-path-glow {
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--rl-ds-blue) 10%, transparent),
+      0 0 24px color-mix(in srgb, var(--rl-ds-blue) 55%, transparent);
+  }
+}
+
+/* Checks (section and level ends) are diamonds. */
+.rl-path-section > div > .rl-path-rows > .rl-path-row,
+.rl-path-sections > .rl-ds-panel:last-child > .rl-path-rows > .rl-path-row {
+  position: relative;
+  padding-inline-start: 44px;
+}
+
+.rl-path-section > div > .rl-path-rows > .rl-path-row::before,
+.rl-path-sections > .rl-ds-panel:last-child > .rl-path-rows > .rl-path-row::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 15px;
+  top: 16px;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  border: 2px solid var(--rl-ds-amber);
+  background: var(--rl-ds-bg);
+}
+
+.rl-path-chapter-content {
+  padding-inline-start: 36px;
+}
+
+@media (max-width: 640px) {
+  .rl-path-levels {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rl-path-chapter-content {
+    padding-inline-start: 24px;
+  }
+}

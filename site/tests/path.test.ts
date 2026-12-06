@@ -610,3 +610,11 @@ test('a skill without chapter data gets no row', () => {
   assert(keys.includes('speaking') && !keys.includes('listening') && !keys.includes('writing'));
   assert(!keysFor({ listening: { questions: 0 }, writing: chapter.skills!.writing }).includes('listening'));
 });
+
+test("route node state: credited wins over current, others are todo", async () => {
+  const { pathNodeState } = await import("../lib/course/view-data/path.ts");
+  assert.equal(pathNodeState({ id: "a", credited: true }, "a"), "done");
+  assert.equal(pathNodeState({ id: "a", credited: false }, "a"), "current");
+  assert.equal(pathNodeState({ id: "b", credited: false }, "a"), "todo");
+  assert.equal(pathNodeState({ id: "b", credited: false }), "todo");
+});
