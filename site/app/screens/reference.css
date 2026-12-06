@@ -9,8 +9,52 @@
 
 .rl-reference h1 {
   margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.4rem);
-  font-weight: 700;
+  font: 650 clamp(26px, 4vw, 36px)/1.15 var(--rl-ds-display);
+  letter-spacing: -.01em;
+}
+
+/* Only the search fields stick (wider screens); on phones everything flows with the page. */
+.rl-reference-fields {
+  padding: 12px;
+  border: 1px solid var(--rl-ds-glass-line);
+  border-radius: var(--rl-ds-radius-l);
+  background: var(--rl-ds-glass);
+  box-shadow: var(--rl-ds-shadow);
+  backdrop-filter: blur(18px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .rl-reference-fields { background: var(--rl-ds-surface); backdrop-filter: none; }
+}
+
+@media (min-width: 601px) {
+  .rl-reference-fields {
+    position: sticky;
+    top: 8px;
+    z-index: 5;
+  }
+
+  .rl-reference-results {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+}
+
+.rl-reference-search .rl-ds-input {
+  min-height: 48px;
+  padding: 10px 16px;
+  font: 500 17px/1.4 var(--rl-ds-ui);
+}
+
+.rl-reference-results .rl-ds-button {
+  border-radius: var(--rl-ds-radius-m);
+  background: var(--rl-ds-glass);
+  text-decoration: none;
+}
+
+.rl-reference-levels .rl-ds-button {
+  min-height: 40px;
+  border-radius: 999px;
 }
 
 .rl-reference h2 {
@@ -98,6 +142,17 @@
 
 .rl-reference-levels {
   gap: 6px;
+}
+
+@media (max-width: 600px) {
+  .rl-reference-materials li {
+    padding: 8px 12px;
+    gap: 2px 10px;
+  }
+
+  .rl-reference-meta {
+    font-size: .8125rem;
+  }
 }
 
 .rl-reference-levels [aria-pressed="true"] {

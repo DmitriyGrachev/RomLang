@@ -152,7 +152,7 @@ export default function ReferencePage({ navigate }: { navigate: Navigate }) {
       {materialLevels.map(level => <Button key={level} aria-pressed={materialLevel === level}
         onClick={() => setMaterialLevel(level)}>{level}</Button>)}
     </div>
-    <Panel>
+    <Panel variant="solid">
       <div className="rl-reference-heading">
         <h2>Дополнительная практика и где она в пути</h2>
         {rows && <span className="rl-reference-meta" role="status">
