@@ -30,6 +30,8 @@ export type LexEntry = {
   example: Example;
   note?: string;
   chapterIds?: string[];
+  /** Other cards with the same lemma (enrichment only): they receive the same empty stress, pos and forms as `id`. */
+  alsoIds?: string[];
 };
 
 export const POS_LABEL: Record<LexPos, string> = {
@@ -95,6 +97,7 @@ export const POS_PLACEHOLDER = 'слово / выражение';
  * Overlay the lexicon on the card dictionary.
  * - existing id: only empty stress / forms and empty or placeholder pos are filled; id, word, ru, examples, lessonId, moduleId stay;
  * - `LX.*` id: appended as a new card (must be new);
+ * - `alsoIds` get the same enrichment as `id`;
  * - any other id must already exist, otherwise the content is broken and we throw.
  */
 export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): WordEntry[] {
@@ -102,22 +105,30 @@ export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): Word
   const index = new Map(merged.map((word, i) => [word.id, i]));
   const seen = new Set<string>();
   const added: WordEntry[] = [];
+  const claim = (id: string) => {
+    if (seen.has(id)) throw new Error(`Duplicate lexicon id ${id}`);
+    seen.add(id);
+  };
   for (const entry of lexicon) {
-    if (seen.has(entry.id)) throw new Error(`Duplicate lexicon id ${entry.id}`);
-    seen.add(entry.id);
+    claim(entry.id);
     const at = index.get(entry.id);
     if (entry.id.startsWith('LX.')) {
+      if (entry.alsoIds?.length) throw new Error(`Lexicon entry ${entry.id} adds a new card and cannot have alsoIds`);
       if (at !== undefined) throw new Error(`Lexicon id ${entry.id} already exists in the dictionary`);
       added.push(lexiconToWordEntry(entry));
       continue;
     }
-    if (at === undefined) throw new Error(`Lexicon enrichment targets unknown card ${entry.id}`);
-    const card = {...merged[at]};
-    merged[at] = card;
     const derived = lexiconToWordEntry(entry);
-    if (isEmpty(card.stress)) card.stress = derived.stress;
-    if (isEmpty(card.pos) || card.pos === POS_PLACEHOLDER) card.pos = derived.pos;
-    if (isEmpty(card.forms)) card.forms = derived.forms;
+    for (const id of entry.alsoIds ?? []) claim(id);
+    for (const id of [entry.id, ...(entry.alsoIds ?? [])]) {
+      const target = index.get(id);
+      if (target === undefined) throw new Error(`Lexicon enrichment targets unknown card ${id}`);
+      const card = {...merged[target]};
+      merged[target] = card;
+      if (isEmpty(card.stress)) card.stress = derived.stress;
+      if (isEmpty(card.pos) || card.pos === POS_PLACEHOLDER) card.pos = derived.pos;
+      if (isEmpty(card.forms)) card.forms = derived.forms;
+    }
   }
   return [...merged, ...added];
 }

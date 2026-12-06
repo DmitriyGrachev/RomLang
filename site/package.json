@@ -28,7 +28,8 @@
     "check:visuals": "node --experimental-strip-types scripts/validate-theory-visuals.mjs",
     "precheck:bundles": "npm run generate:server-catalog",
     "check:bundles": "node --experimental-strip-types scripts/check-content-bundles.mjs && node --experimental-strip-types --test tests/server-catalog.test.ts",
-    "check:lexicon": "node --experimental-strip-types scripts/validate-lexicon.mjs"
+    "check:lexicon": "node --experimental-strip-types scripts/validate-lexicon.mjs",
+    "lexicon:worklist": "node --experimental-strip-types scripts/lexicon-worklist.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
