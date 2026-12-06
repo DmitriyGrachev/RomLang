@@ -9,7 +9,7 @@ test('academy items support server grading, separate banks, useful review contex
  for(const e of academyExercises){assert.ok(catalog.exercises.has(e.id));assert.ok(practiceExerciseMap.has(e.id));assert.ok(exerciseOwner.get(e.id)?.startsWith('ACA.'));const result=validateEvent({id:'check',at:'2026-10-27T10:00:00Z',type:'attempt',payload:{exerciseId:e.id,answer:e.answers[0],result:{correct:false}}},catalog,emptySnapshot());assert.equal((result.payload.result as {correct:boolean}).correct,true)}
  for(const u of academyUnits)for(const r of u.readings)for(const e of r.questions){assert.equal(e.skill,'reading');assert.equal(catalog.exercises.get(e.id)?.text,r.text)}
  assert.equal(reviewableExercises(emptySnapshot(),academyExercises,new Set(practiceExerciseMap.keys())).length,0);
- for(const w of academyWords){assert.equal(wordMap.get(w.id),w);assert.ok(wordRecallMap.get(w.id)?.answers.includes(w.word))}
+ for(const w of academyWords){assert.deepEqual(wordMap.get(w.id)?.word,w.word);assert.equal(wordMap.get(w.id)?.ru,w.ru);assert.equal(wordMap.get(w.id)?.moduleId,w.moduleId);assert.deepEqual(wordMap.get(w.id)?.examples,w.examples);assert.ok(wordRecallMap.get(w.id)?.answers.includes(w.word))}
  assert.equal(wordRecallMap.size,wordMap.size);
 });
 test('academy writing drafts and checks coexist with historic lesson progress through replay',()=>{

@@ -1,0 +1,73 @@
+{
+  "level": "A1",
+  "entries": [
+    {
+      "id": "ACA.A1.01.w7",
+      "lemma": "oraș",
+      "stress": "oráș",
+      "ru": "город",
+      "pos": "noun",
+      "level": "A1",
+      "theme": "city-transport",
+      "noun": {
+        "gender": "n",
+        "plural": "orașe",
+        "definite": "orașul"
+      },
+      "example": {
+        "ro": "București este un oraș mare.",
+        "ru": "Бухарест — большой город."
+      }
+    },
+    {
+      "id": "LX.A1.0001",
+      "lemma": "desena",
+      "stress": "desená",
+      "ru": "рисовать",
+      "pos": "verb",
+      "level": "A1",
+      "theme": "leisure-sport",
+      "verb": {
+        "conjugation": "I",
+        "eu": "desenez",
+        "el": "desenează",
+        "participle": "desenat"
+      },
+      "example": {
+        "ro": "Copilul desenează o casă.",
+        "ru": "Ребёнок рисует дом."
+      }
+    },
+    {
+      "id": "LX.A1.0002",
+      "lemma": "frumos",
+      "stress": "frumós",
+      "ru": "красивый; хороший",
+      "pos": "adj",
+      "level": "A1",
+      "theme": "feelings-character",
+      "adj": {
+        "f": "frumoasă",
+        "mpl": "frumoși",
+        "fpl": "frumoase"
+      },
+      "example": {
+        "ro": "Este o zi frumoasă.",
+        "ru": "Это прекрасный день."
+      }
+    },
+    {
+      "id": "LX.A1.0003",
+      "lemma": "pentru",
+      "stress": "péntru",
+      "ru": "для; за",
+      "pos": "prep",
+      "level": "A1",
+      "theme": "grammar-words",
+      "example": {
+        "ro": "Cadoul este pentru tine.",
+        "ru": "Подарок для тебя."
+      }
+    }
+  ]
+}

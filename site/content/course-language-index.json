@@ -115097,6 +115097,42 @@
       "source": "content/depth-B2.json"
     },
     {
+      "word": "Casa mea este mică.",
+      "ru": "Мой дом маленький.",
+      "note": "",
+      "source": "content/lexicon/A0.json"
+    },
+    {
+      "word": "București este un oraș mare.",
+      "ru": "Бухарест — большой город.",
+      "note": "",
+      "source": "content/lexicon/A1.json"
+    },
+    {
+      "word": "Copilul desenează o casă.",
+      "ru": "Ребёнок рисует дом.",
+      "note": "",
+      "source": "content/lexicon/A1.json"
+    },
+    {
+      "word": "Este o zi frumoasă.",
+      "ru": "Это прекрасный день.",
+      "note": "",
+      "source": "content/lexicon/A1.json"
+    },
+    {
+      "word": "Cadoul este pentru tine.",
+      "ru": "Подарок для тебя.",
+      "note": "",
+      "source": "content/lexicon/A1.json"
+    },
+    {
+      "word": "Pe curând, Maria!",
+      "ru": "До скорого, Мария!",
+      "note": "",
+      "source": "content/lexicon/A2.json"
+    },
+    {
       "word": "Aveți acest tricou în mărimea M?",
       "ru": "У вас есть эта футболка размера M?",
       "note": "",

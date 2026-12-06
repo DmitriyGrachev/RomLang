@@ -26,7 +26,8 @@ for (const chapter of catalog.studyChapters.values()) {
     studyItems[item.mode].push({chapterId: chapter.id, item});
   }
 }
-const words = [...catalog.wordRecall.values()];
+// The seeded pool excludes appended lexicon cards (LX.*) so growing the lexicon does not change the pinned histories.
+const words = [...catalog.wordRecall.values()].filter(item => !item.wordId.startsWith('LX.'));
 const draftKeys = [...catalog.exercises.keys()];
 const writingIds = [...catalog.writingTasks.keys()];
 const paper = [...catalog.examPapers.values()].find(item => item.listening.length > 0);
