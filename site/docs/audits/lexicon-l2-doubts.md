@@ -17,3 +17,7 @@
 | 2 | conector | noun.gender | принят м. р. (conectori, conectorul); в технике (разъём) — ср. р., мн. conectoare (в note). Владелец может проверить по DOOM3. |
 | 4 | stângă | lemma / pos | карточка stânga — определённая форма существительного stângă (ж.), мн. ч. stângi; возможна трактовка как прилагательное stâng. |
 | 4 | picior, om, ochi, sticlă, program, programare, notă, rest | ru / note | порядок значений и примечания по памяти. |
+| 5 | durere, întârziere, alegere, cerere | stress | ударение durére, întârziére, alégere, cérere выведено по правилу (II гр. -ére, III гр. корень); по памяти. |
+| 5 | grăbi, odihni | verb.reflexive | оба имеют редкое переходное употребление (a grăbi «ускорять», a odihni «давать отдых»); флаг se оставлен, переходное — в note (grăbi) или опущено (odihni). |
+| 5 | vreme, vase, zahăr, copie, mână | note | примечания о многозначности и мн. ч. написаны по памяти. |
+| 5 | anulat | pos / lemma | карточка anulată (ж. р.) оформлена как прил. anulat; возможна трактовка как причастие a anula. |
