@@ -25,6 +25,11 @@ const casa: LexEntry = {
 
 const siteRoot = path.resolve(import.meta.dirname, '..');
 const lexiconDir = path.join(siteRoot, 'content', 'lexicon');
+/** Copies the lexicon into a temp dir and empties the cards-NN batches except `keep`, so fixtures never collide with real batch content. */
+const copyLexicon = (dir: string, keep: number[] = []) => {
+  cpSync(lexiconDir, dir, {recursive: true});
+  for (let n = 1; n <= 8; n += 1) if (!keep.includes(n)) writeFileSync(path.join(dir, `cards-0${n}.json`), '[]');
+};
 const runValidator = (...args: string[]) => spawnSync(process.execPath, ['--experimental-strip-types', 'scripts/validate-lexicon.mjs', ...args], {cwd: siteRoot, encoding: 'utf8'});
 
 test('alsoIds gives the same enrichment to every card of the lemma and keeps their identity', () => {
@@ -59,7 +64,7 @@ test('alsoIds with unknown, repeated or LX ids make the merge throw', () => {
 test('check:lexicon rejects broken alsoIds in a cards-NN batch file', () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'lexicon-also-'));
   try {
-    cpSync(lexiconDir, dir, {recursive: true});
+    copyLexicon(dir, [1]);
     const committed = JSON.parse(readFileSync(path.join(lexiconDir, 'cards-01.json'), 'utf8')) as LexEntry[];
     const withAlso = committed.find(entry => entry.alsoIds?.length);
     assert.ok(withAlso, 'cards-01.json has at least one entry with alsoIds');
@@ -136,7 +141,7 @@ test('a card that holds a form of the lemma gets pos and forms but never the lem
 test('check:lexicon accepts a card that holds a form of the lemma and counts it as info', () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'lexicon-form-'));
   try {
-    cpSync(lexiconDir, dir, {recursive: true});
+    copyLexicon(dir);
     const entry = {...citi, id: 'A1.d044'};
     writeFileSync(path.join(dir, 'cards-02.json'), JSON.stringify([{...entry, alsoIds: ['ACA.A1.06.w4']}]));
     const ok = runValidator('--dir', dir);
