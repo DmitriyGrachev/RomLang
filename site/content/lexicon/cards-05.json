@@ -24,7 +24,7 @@
     "id": "A1.d2025",
     "lemma": "vas",
     "stress": "vas",
-    "ru": "посуда; сосуд",
+    "ru": "сосуд; (мн.) посуда",
     "pos": "noun",
     "level": "A1",
     "theme": "home",
@@ -226,7 +226,7 @@
     "id": "A2.d2107",
     "lemma": "aceea",
     "stress": "acéea",
-    "ru": "та; поэтому (de aceea)",
+    "ru": "поэтому (de aceea); та (ж. р. от acela)",
     "pos": "pron",
     "level": "A2",
     "theme": "grammar-words",
@@ -786,7 +786,7 @@
       "ACA.A2.14.w5"
     ],
     "lemma": "copie",
-    "stress": "copíe",
+    "stress": "cópie",
     "ru": "копия; дубликат",
     "pos": "noun",
     "level": "A2",
@@ -1010,7 +1010,7 @@
       "ro": "Mă doare mâna stângă.",
       "ru": "У меня болит левая рука."
     },
-    "note": "Подлежащее — то, что болит; человек стоит в винительном: mă doare capul — «у меня болит голова». 3 л. мн. ч.: mă dor picioarele. Группа условна, глагол неправильный."
+    "note": "Подлежащее — то, что болит; человек стоит в винительном: mă doare capul — «у меня болит голова». 3 л. мн. ч.: mă dor picioarele. Группа условна, глагол неправильный. Личный глагол с подлежащим в 3-м лице: capul mă doare, picioarele mă dor."
   },
   {
     "id": "A2.d2087",
@@ -1036,17 +1036,26 @@
   },
   {
     "id": "A2.d2018",
-    "lemma": "doriți",
-    "stress": "doríți",
-    "ru": "желаете; хотите (вежливо)",
-    "pos": "expr",
+    "lemma": "dori",
+    "stress": "dorí",
+    "ru": "желать; хотеть",
+    "pos": "verb",
     "level": "A2",
     "theme": "communication",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "doresc",
+      "el": "dorește",
+      "participle": "dorit"
+    },
+    "cardForms": [
+      "doriți"
+    ],
     "example": {
       "ro": "Doriți să veniți la cafea joi?",
       "ru": "Хотите прийти на кофе в четверг?"
     },
-    "note": "Форма 2 л. мн. ч. (вежливое «Вы») от a dori — «желать, хотеть»: Doriți ceva? — «Что-нибудь желаете?»."
+    "note": "Doriți…? — вежливое «Вы желаете… / Не хотите ли…»."
   },
   {
     "id": "A2.d049",
@@ -1449,7 +1458,7 @@
     "id": "A2.d069",
     "lemma": "împrumut",
     "stress": "împrumút",
-    "ru": "заём; одалживание",
+    "ru": "заём; ссуда",
     "pos": "noun",
     "level": "A2",
     "theme": "shopping-money",
