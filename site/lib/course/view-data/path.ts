@@ -357,3 +357,11 @@ export function searchPath(
   return [...chapterResults(true),
     ...local, ...materials, ...chapterResults(false)].slice(0, 18);
 }
+
+export type PathNodeState = "done" | "current" | "todo";
+
+/** Visual state of a chapter node on the route; presentation only, never feeds mastery. */
+export function pathNodeState(chapter: { id: string; credited: boolean }, nextId?: string): PathNodeState {
+  if (chapter.credited) return "done";
+  return chapter.id === nextId ? "current" : "todo";
+}
