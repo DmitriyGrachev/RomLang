@@ -62,7 +62,7 @@ const stemOf = form => {
 function exampleContains(entry) {
   const example = plain(entry.example.ro);
   if (entry.pos === 'expr' || !isSingleWord(lemmaKey(entry.lemma))) return example.includes(plain(lemmaKey(entry.lemma)));
-  const tokens = example.match(/[a-z]+/g) ?? [];
+  const tokens = example.match(/[a-z]+(?:-[a-z]+)*/g) ?? [];
   const forms = [lemmaKey(entry.lemma), entry.noun?.plural, entry.noun?.definite, entry.verb?.eu, entry.verb?.el, entry.verb?.participle, entry.adj?.f, entry.adj?.mpl, entry.adj?.fpl].filter(nonEmpty);
   return forms.some(form => {
     const stem = stemOf(form);
