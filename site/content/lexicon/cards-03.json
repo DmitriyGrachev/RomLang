@@ -1,1 +1,2308 @@
-[]
+[
+  {
+    "id": "ACA.B2.12.w8",
+    "lemma": "blocaj",
+    "stress": "blocáj",
+    "ru": "блокировка; затор; препятствие",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "work",
+    "noun": {
+      "gender": "n",
+      "plural": "blocaje",
+      "definite": "blocajul"
+    },
+    "example": {
+      "ro": "Descrie blocajul principal.",
+      "ru": "Опиши основное препятствие."
+    }
+  },
+  {
+    "id": "ACA.B2.13.w2",
+    "lemma": "bursă",
+    "stress": "búrsă",
+    "ru": "стипендия; биржа",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "burse",
+      "definite": "bursa"
+    },
+    "example": {
+      "ro": "Bursa acoperă taxa.",
+      "ru": "Стипендия покрывает оплату."
+    }
+  },
+  {
+    "id": "ACA.B2.22.w1",
+    "lemma": "capacitate",
+    "stress": "capacitáte",
+    "ru": "вместимость; мощность; способность",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "capacități",
+      "definite": "capacitatea"
+    },
+    "example": {
+      "ro": "Capacitatea sălii limitează programul.",
+      "ru": "Вместимость зала ограничивает программу."
+    }
+  },
+  {
+    "id": "ACA.B2.14.w8",
+    "lemma": "cita",
+    "stress": "citá",
+    "ru": "цитировать; ссылаться на",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "citez",
+      "el": "citează",
+      "participle": "citat"
+    },
+    "example": {
+      "ro": "Articolul citează organizatorii.",
+      "ru": "Статья цитирует организаторов."
+    }
+  },
+  {
+    "id": "ACA.B2.20.w7",
+    "lemma": "comprima",
+    "stress": "comprimá",
+    "ru": "сжимать; сокращать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "comprim",
+      "el": "comprimă",
+      "participle": "comprimat"
+    },
+    "example": {
+      "ro": "Comprimăm introducerea.",
+      "ru": "Мы сокращаем введение."
+    }
+  },
+  {
+    "id": "ACA.B2.14.w9",
+    "lemma": "confirmat",
+    "stress": "confirmát",
+    "ru": "подтверждённый",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "communication",
+    "adj": {
+      "f": "confirmată",
+      "mpl": "confirmați",
+      "fpl": "confirmate"
+    },
+    "example": {
+      "ro": "Programul nu este confirmat.",
+      "ru": "Программа не подтверждена."
+    }
+  },
+  {
+    "id": "ACA.B2.21.w3",
+    "lemma": "consemna",
+    "stress": "consemná",
+    "ru": "фиксировать; записывать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "consemnez",
+      "el": "consemnează",
+      "participle": "consemnat"
+    },
+    "example": {
+      "ro": "Raportul consemnează observațiile.",
+      "ru": "Отчёт фиксирует наблюдения."
+    }
+  },
+  {
+    "id": "ACA.B2.16.w6",
+    "lemma": "consimțământ",
+    "stress": "consimțămấnt",
+    "ru": "согласие",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "consimțăminte",
+      "definite": "consimțământul"
+    },
+    "example": {
+      "ro": "Cerem consimțământ separat.",
+      "ru": "Мы просим отдельное согласие."
+    },
+    "note": "Почти всегда в ед. ч.: «a da consimțământul» — дать согласие."
+  },
+  {
+    "id": "ACA.B2.02.w4",
+    "lemma": "constata",
+    "stress": "constatá",
+    "ru": "обнаружить; констатировать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "constat",
+      "el": "constată",
+      "participle": "constatat"
+    },
+    "example": {
+      "ro": "Am constatat lipsa cheii.",
+      "ru": "Я обнаружил, что ключа нет."
+    }
+  },
+  {
+    "id": "ACA.B2.21.w5",
+    "lemma": "convergență",
+    "stress": "convergénță",
+    "ru": "схождение; сближение (позиций)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "convergențe",
+      "definite": "convergența"
+    },
+    "example": {
+      "ro": "Observăm o convergență parțială.",
+      "ru": "Мы наблюдаем частичное сближение."
+    }
+  },
+  {
+    "id": "ACA.B2.21.w10",
+    "lemma": "corobora",
+    "stress": "coroborá",
+    "ru": "сопоставлять для подтверждения; подкреплять",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "coroborez",
+      "el": "coroborează",
+      "participle": "coroborat"
+    },
+    "example": {
+      "ro": "Coroborăm observațiile cu registrul.",
+      "ru": "Мы сопоставляем наблюдения с журналом."
+    }
+  },
+  {
+    "id": "ACA.B2.15.w7",
+    "lemma": "crește",
+    "stress": "créște",
+    "ru": "расти; увеличиваться; растить",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "III",
+      "eu": "cresc",
+      "el": "crește",
+      "participle": "crescut"
+    },
+    "example": {
+      "ro": "Participarea a crescut cu zece persoane.",
+      "ru": "Участие выросло на десять человек."
+    },
+    "note": "Переходный: «a crește copii» — растить детей; непереходный: «prețul crește» — цена растёт."
+  },
+  {
+    "id": "ACA.B2.08.w10",
+    "lemma": "deservi",
+    "stress": "deserví",
+    "ru": "обслуживать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "city-transport",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "deservesc",
+      "el": "deservește",
+      "participle": "deservit"
+    },
+    "example": {
+      "ro": "Ruta deservește trei străzi.",
+      "ru": "Маршрут обслуживает три улицы."
+    }
+  },
+  {
+    "id": "ACA.B2.02.w5",
+    "lemma": "dispărea",
+    "stress": "dispăréa",
+    "ru": "исчезать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "II",
+      "eu": "dispar",
+      "el": "dispare",
+      "participle": "dispărut"
+    },
+    "example": {
+      "ro": "Dosarul dispăruse.",
+      "ru": "Папка пропала."
+    }
+  },
+  {
+    "id": "ACA.B2.19.w4",
+    "lemma": "evoca",
+    "stress": "evocá",
+    "ru": "вызывать образ; напоминать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "I",
+      "eu": "evoc",
+      "el": "evocă",
+      "participle": "evocat"
+    },
+    "example": {
+      "ro": "Lumina evocă o sală de așteptare.",
+      "ru": "Свет напоминает зал ожидания."
+    }
+  },
+  {
+    "id": "ACA.B2.18.w8",
+    "lemma": "excepție",
+    "stress": "excépție",
+    "ru": "исключение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "excepții",
+      "definite": "excepția"
+    },
+    "example": {
+      "ro": "Există și excepții.",
+      "ru": "Бывают и исключения."
+    }
+  },
+  {
+    "id": "ACA.B2.19.w11",
+    "lemma": "expresiv",
+    "stress": "expresív",
+    "ru": "выразительный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "culture-media",
+    "adj": {
+      "f": "expresivă",
+      "mpl": "expresivi",
+      "fpl": "expresive"
+    },
+    "example": {
+      "ro": "Decorul este expresiv.",
+      "ru": "Декорации выразительны."
+    }
+  },
+  {
+    "id": "ACA.B2.12.w6",
+    "lemma": "fezabil",
+    "stress": "fezábil",
+    "ru": "осуществимый; реализуемый",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "fezabilă",
+      "mpl": "fezabili",
+      "fpl": "fezabile"
+    },
+    "example": {
+      "ro": "Planul este fezabil.",
+      "ru": "План осуществим."
+    }
+  },
+  {
+    "id": "ACA.B2.18.w9",
+    "lemma": "generaliza",
+    "stress": "generalizá",
+    "ru": "обобщать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "generalizez",
+      "el": "generalizează",
+      "participle": "generalizat"
+    },
+    "example": {
+      "ro": "Nu generalizăm două experiențe.",
+      "ru": "Мы не обобщаем два опыта."
+    }
+  },
+  {
+    "id": "ACA.B2.11.w5",
+    "lemma": "implementa",
+    "stress": "implementá",
+    "ru": "внедрять; реализовывать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "implementez",
+      "el": "implementează",
+      "participle": "implementat"
+    },
+    "example": {
+      "ro": "Am implementat o listă comună.",
+      "ru": "Мы внедрили общий список."
+    }
+  },
+  {
+    "id": "ACA.B2.14.w4",
+    "lemma": "interpretare",
+    "stress": "interpretáre",
+    "ru": "трактовка; толкование; исполнение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "interpretări",
+      "definite": "interpretarea"
+    },
+    "example": {
+      "ro": "Aceasta este o interpretare.",
+      "ru": "Это одна из трактовок."
+    }
+  },
+  {
+    "id": "ACA.B2.04.w4",
+    "lemma": "înainta",
+    "stress": "înaintá",
+    "ru": "направлять по инстанции; продвигаться",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "work",
+    "verb": {
+      "conjugation": "I",
+      "eu": "înaintez",
+      "el": "înaintează",
+      "participle": "înaintat"
+    },
+    "example": {
+      "ro": "Înaintez cererea comisiei.",
+      "ru": "Я направляю заявление комиссии."
+    },
+    "note": "Официально: «a înainta o cerere» — передать заявление по инстанции."
+  },
+  {
+    "id": "ACA.B2.13.w6",
+    "lemma": "îndrumare",
+    "stress": "îndrumáre",
+    "ru": "руководство; наставничество",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "îndrumări",
+      "definite": "îndrumarea"
+    },
+    "example": {
+      "ro": "Elevii cer îndrumare concretă.",
+      "ru": "Ученики просят конкретных указаний."
+    }
+  },
+  {
+    "id": "ACA.B2.19.w3",
+    "lemma": "înfățișa",
+    "stress": "înfățișá",
+    "ru": "изображать; представлять",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "I",
+      "eu": "înfățișez",
+      "el": "înfățișează",
+      "participle": "înfățișat"
+    },
+    "example": {
+      "ro": "Piesa înfățișează o comunitate.",
+      "ru": "Пьеса изображает сообщество."
+    }
+  },
+  {
+    "id": "ACA.B2.09.w4",
+    "lemma": "înregistra",
+    "stress": "înregistrá",
+    "ru": "регистрировать; записывать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "înregistrez",
+      "el": "înregistrează",
+      "participle": "înregistrat"
+    },
+    "example": {
+      "ro": "Ați înregistrat solicitarea?",
+      "ru": "Вы зарегистрировали заявку?"
+    }
+  },
+  {
+    "id": "ACA.B2.19.w2",
+    "lemma": "înscenare",
+    "stress": "înscenáre",
+    "ru": "постановка; инсценировка",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "înscenări",
+      "definite": "înscenarea"
+    },
+    "example": {
+      "ro": "Înscenarea folosește puține obiecte.",
+      "ru": "В постановке используется мало предметов."
+    }
+  },
+  {
+    "id": "ACA.B2.02.w8",
+    "lemma": "întrerupe",
+    "stress": "întrerúpe",
+    "ru": "прерывать; прерываться",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "III",
+      "eu": "întrerup",
+      "el": "întrerupe",
+      "participle": "întrerupt"
+    },
+    "example": {
+      "ro": "Lumina s-a întrerupt.",
+      "ru": "Свет прервался."
+    },
+    "note": "a se întrerupe — прерываться: «Lumina s-a întrerupt» — «Свет прервался»."
+  },
+  {
+    "id": "ACA.B2.19.w7",
+    "lemma": "mărturie",
+    "stress": "mărturíe",
+    "ru": "свидетельство; показание",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "mărturii",
+      "definite": "mărturia"
+    },
+    "example": {
+      "ro": "Mărturia este atribuită unui personaj.",
+      "ru": "Свидетельство приписано одному из персонажей."
+    }
+  },
+  {
+    "id": "ACA.B2.15.w3",
+    "lemma": "medie",
+    "stress": "médie",
+    "ru": "среднее значение; средний балл",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "medii",
+      "definite": "media"
+    },
+    "example": {
+      "ro": "Media ascunde diferențe.",
+      "ru": "Среднее значение скрывает различия."
+    }
+  },
+  {
+    "id": "ACA.B2.22.w5",
+    "lemma": "menține",
+    "stress": "mențíne",
+    "ru": "сохранять; поддерживать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "III",
+      "eu": "mențin",
+      "el": "menține",
+      "participle": "menținut"
+    },
+    "example": {
+      "ro": "Mențin recomandarea inițială.",
+      "ru": "Я сохраняю первоначальную рекомендацию."
+    }
+  },
+  {
+    "id": "ACA.B2.16.w8",
+    "lemma": "monitoriza",
+    "stress": "monitorizá",
+    "ru": "отслеживать; контролировать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "monitorizez",
+      "el": "monitorizează",
+      "participle": "monitorizat"
+    },
+    "example": {
+      "ro": "Monitorizăm erorile sistemului.",
+      "ru": "Мы отслеживаем ошибки системы."
+    }
+  },
+  {
+    "id": "ACA.B2.21.w8",
+    "lemma": "oprire",
+    "stress": "opríre",
+    "ru": "остановка; прекращение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "opriri",
+      "definite": "oprirea"
+    },
+    "example": {
+      "ro": "Oprirea trebuie anunțată.",
+      "ru": "Об остановке нужно объявлять."
+    }
+  },
+  {
+    "id": "ACA.B2.18.w12",
+    "lemma": "opțional",
+    "stress": "opționál",
+    "ru": "необязательный; факультативный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "study",
+    "adj": {
+      "f": "opțională",
+      "mpl": "opționali",
+      "fpl": "opționale"
+    },
+    "example": {
+      "ro": "Participarea la masă este opțională.",
+      "ru": "Участие в обеде необязательно."
+    }
+  },
+  {
+    "id": "ACA.B2.13.w4",
+    "lemma": "parcurs",
+    "stress": "parcúrs",
+    "ru": "путь; траектория; ход",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "n",
+      "plural": "parcursuri",
+      "definite": "parcursul"
+    },
+    "example": {
+      "ro": "Fiecare are un parcurs diferit.",
+      "ru": "У каждого свой путь."
+    }
+  },
+  {
+    "id": "ACA.B2.15.w1",
+    "lemma": "pondere",
+    "stress": "póndere",
+    "ru": "доля; удельный вес",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "ponderi",
+      "definite": "ponderea"
+    },
+    "example": {
+      "ro": "Ponderea răspunsurilor complete crește.",
+      "ru": "Доля полных ответов растёт."
+    }
+  },
+  {
+    "id": "ACA.B2.22.w6",
+    "lemma": "portofoliu",
+    "stress": "portofóliu",
+    "ru": "портфолио; портфель",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "work",
+    "noun": {
+      "gender": "n",
+      "plural": "portofolii",
+      "definite": "portofoliul"
+    },
+    "example": {
+      "ro": "Portofoliul arată progresul.",
+      "ru": "Портфолио показывает прогресс."
+    }
+  },
+  {
+    "id": "ACA.B2.14.w1",
+    "lemma": "potrivit",
+    "stress": "potrívit",
+    "ru": "согласно; по словам",
+    "pos": "prep",
+    "level": "B2",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Potrivit raportului, accesul a crescut.",
+      "ru": "Согласно отчёту, доступ вырос."
+    },
+    "note": "После potrivit — дательный падеж: «potrivit raportului», «potrivit lui Dan». Как прилагательное — «подходящий»."
+  },
+  {
+    "id": "ACA.B2.18.w3",
+    "lemma": "predictibilitate",
+    "stress": "predictibilitáte",
+    "ru": "предсказуемость",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "uncountable": true,
+      "definite": "predictibilitatea"
+    },
+    "example": {
+      "ro": "Orarul oferă predictibilitate.",
+      "ru": "Расписание даёт предсказуемость."
+    },
+    "note": "чаще previzibilitate"
+  },
+  {
+    "id": "ACA.B2.16.w3",
+    "lemma": "prelucrare",
+    "stress": "prelucráre",
+    "ru": "обработка; переработка",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "prelucrări",
+      "definite": "prelucrarea"
+    },
+    "example": {
+      "ro": "Prelucrarea are un scop precis.",
+      "ru": "У обработки есть чёткая цель."
+    }
+  },
+  {
+    "id": "ACA.B2.17.w10",
+    "lemma": "preveni",
+    "stress": "prevení",
+    "ru": "предотвращать; предупреждать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "previn",
+      "el": "previne",
+      "participle": "prevenit"
+    },
+    "example": {
+      "ro": "Instrucțiunea previne confuzia.",
+      "ru": "Инструкция предотвращает путаницу."
+    }
+  },
+  {
+    "id": "ACA.B2.19.w12",
+    "lemma": "public-țintă",
+    "stress": "públic-țíntă",
+    "ru": "целевая аудитория",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "example": {
+      "ro": "Fiecare recomandare are un public-țintă.",
+      "ru": "У каждой рекомендации есть целевая аудитория."
+    },
+    "noun": {
+      "gender": "n",
+      "plural": "publicuri-țintă",
+      "definite": "publicul-țintă"
+    }
+  },
+  {
+    "id": "ACA.B2.02.w11",
+    "lemma": "răsfoi",
+    "stress": "răsfoí",
+    "ru": "перелистывать; просматривать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "răsfoiesc",
+      "el": "răsfoiește",
+      "participle": "răsfoit"
+    },
+    "example": {
+      "ro": "Răsfoise caietul înainte.",
+      "ru": "Он заранее перелистал тетрадь."
+    }
+  },
+  {
+    "id": "ACA.B2.18.w11",
+    "lemma": "reciproc",
+    "stress": "recipróc",
+    "ru": "взаимный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "reciprocă",
+      "mpl": "reciproci",
+      "fpl": "reciproce"
+    },
+    "example": {
+      "ro": "Acordul cere respect reciproc.",
+      "ru": "Соглашение требует взаимного уважения."
+    }
+  },
+  {
+    "id": "ACA.B2.22.w4",
+    "lemma": "reconsidera",
+    "stress": "reconsiderá",
+    "ru": "пересматривать; переосмысливать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "reconsider",
+      "el": "reconsideră",
+      "participle": "reconsiderat"
+    },
+    "example": {
+      "ro": "Reconsiderăm ordinea atelierelor.",
+      "ru": "Мы пересматриваем порядок мастер-классов."
+    }
+  },
+  {
+    "id": "ACA.B2.19.w8",
+    "lemma": "reconstituire",
+    "stress": "reconstituíre",
+    "ru": "реконструкция; восстановление",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "reconstituiri",
+      "definite": "reconstituirea"
+    },
+    "example": {
+      "ro": "Reconstituirea este imaginară.",
+      "ru": "Реконструкция воображаемая."
+    }
+  },
+  {
+    "id": "ACA.B2.10.w4",
+    "lemma": "redirecționa",
+    "stress": "redirecționá",
+    "ru": "переадресовывать; пересылать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "redirecționez",
+      "el": "redirecționează",
+      "participle": "redirecționat"
+    },
+    "example": {
+      "ro": "Ai redirecționat același mesaj.",
+      "ru": "Ты переслал то же самое сообщение."
+    }
+  },
+  {
+    "id": "ACA.B2.20.w8",
+    "lemma": "redundanță",
+    "stress": "redundánță",
+    "ru": "избыточность; лишний повтор",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "redundanțe",
+      "definite": "redundanța"
+    },
+    "example": {
+      "ro": "Eliminăm redundanțele.",
+      "ru": "Мы убираем избыточные повторы."
+    }
+  },
+  {
+    "id": "ACA.B2.03.w4",
+    "lemma": "regreta",
+    "stress": "regretá",
+    "ru": "сожалеть",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "feelings-character",
+    "verb": {
+      "conjugation": "I",
+      "eu": "regret",
+      "el": "regretă",
+      "participle": "regretat"
+    },
+    "example": {
+      "ro": "Regret că nu am verificat.",
+      "ru": "Сожалею, что не проверил."
+    }
+  },
+  {
+    "id": "ACA.B2.18.w7",
+    "lemma": "respectuos",
+    "stress": "respectuós",
+    "ru": "уважительный; почтительный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "respectuoasă",
+      "mpl": "respectuoși",
+      "fpl": "respectuoase"
+    },
+    "example": {
+      "ro": "Răspunsul rămâne respectuos.",
+      "ru": "Ответ остаётся уважительным."
+    }
+  },
+  {
+    "id": "ACA.B2.16.w10",
+    "lemma": "respinge",
+    "stress": "respínge",
+    "ru": "отклонять; отвергать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "III",
+      "eu": "resping",
+      "el": "respinge",
+      "participle": "respins"
+    },
+    "example": {
+      "ro": "Angajatul poate respinge sugestia.",
+      "ru": "Сотрудник может отклонить предложение."
+    }
+  },
+  {
+    "id": "ACA.B2.17.w3",
+    "lemma": "reutiliza",
+    "stress": "reutilizá",
+    "ru": "использовать повторно",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "reutilizez",
+      "el": "reutilizează",
+      "participle": "reutilizat"
+    },
+    "example": {
+      "ro": "Reutilizăm cutiile intacte.",
+      "ru": "Мы повторно используем целые коробки."
+    }
+  },
+  {
+    "id": "ACA.B2.15.w6",
+    "lemma": "scădea",
+    "stress": "scădéa",
+    "ru": "снижаться; уменьшаться; вычитать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "verb": {
+      "conjugation": "II",
+      "eu": "scad",
+      "el": "scade",
+      "participle": "scăzut"
+    },
+    "example": {
+      "ro": "Numărul a scăzut la patruzeci.",
+      "ru": "Число снизилось до сорока."
+    }
+  },
+  {
+    "id": "ACA.B2.16.w4",
+    "lemma": "stocare",
+    "stress": "stocáre",
+    "ru": "хранение; складирование",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "stocări",
+      "definite": "stocarea"
+    },
+    "example": {
+      "ro": "Durata stocării trebuie precizată.",
+      "ru": "Срок хранения нужно уточнить."
+    }
+  },
+  {
+    "id": "ACA.B2.16.w5",
+    "lemma": "șterge",
+    "stress": "ștérge",
+    "ru": "стирать; удалять; вытирать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "III",
+      "eu": "șterg",
+      "el": "șterge",
+      "participle": "șters"
+    },
+    "example": {
+      "ro": "Utilizatorul poate șterge istoricul.",
+      "ru": "Пользователь может удалить историю."
+    }
+  },
+  {
+    "id": "ACA.B2.14.w7",
+    "lemma": "titlu",
+    "stress": "títlu",
+    "ru": "заголовок; название; звание",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "titluri",
+      "definite": "titlul"
+    },
+    "example": {
+      "ro": "Titlul sugerează un conflict.",
+      "ru": "Заголовок намекает на конфликт."
+    }
+  },
+  {
+    "id": "ACA.B2.21.w2",
+    "lemma": "transcriere",
+    "stress": "transcríere",
+    "ru": "расшифровка; транскрипция",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "transcrieri",
+      "definite": "transcrierea"
+    },
+    "example": {
+      "ro": "Citim transcrierea discuției.",
+      "ru": "Мы читаем расшифровку обсуждения."
+    }
+  },
+  {
+    "id": "A1.d112",
+    "alsoIds": [
+      "A2.d081",
+      "B1.d024",
+      "ACA.A1.14.w5"
+    ],
+    "lemma": "adresă",
+    "stress": "adrésă",
+    "ru": "адрес",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "adrese",
+      "definite": "adresa"
+    },
+    "example": {
+      "ro": "Aceasta este adresa mea.",
+      "ru": "Это мой адрес."
+    }
+  },
+  {
+    "id": "A1.d016",
+    "lemma": "aici",
+    "stress": "aíci",
+    "ru": "здесь; сюда",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Cheia este aici.",
+      "ru": "Ключ здесь."
+    }
+  },
+  {
+    "id": "A1.d034",
+    "lemma": "alb",
+    "stress": "alb",
+    "ru": "белый",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "nature-weather",
+    "adj": {
+      "f": "albă",
+      "mpl": "albi",
+      "fpl": "albe"
+    },
+    "example": {
+      "ro": "Masa este albă.",
+      "ru": "Стол белый."
+    }
+  },
+  {
+    "id": "A1.d106",
+    "lemma": "albastru",
+    "stress": "albástru",
+    "ru": "синий; голубой",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "nature-weather",
+    "adj": {
+      "f": "albastră",
+      "mpl": "albaștri",
+      "fpl": "albastre"
+    },
+    "example": {
+      "ro": "Tricoul este albastru.",
+      "ru": "Футболка синяя."
+    }
+  },
+  {
+    "id": "A1.d2015",
+    "lemma": "amabil",
+    "stress": "amábil",
+    "ru": "любезный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "amabilă",
+      "mpl": "amabili",
+      "fpl": "amabile"
+    },
+    "example": {
+      "ro": "Dan este amabil.",
+      "ru": "Дан любезен."
+    }
+  },
+  {
+    "id": "A1.d067",
+    "alsoIds": [
+      "ACA.A1.02.w12",
+      "A1.d2007"
+    ],
+    "lemma": "an",
+    "stress": "an",
+    "ru": "год",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "m",
+      "plural": "ani",
+      "definite": "anul"
+    },
+    "example": {
+      "ro": "Am 30 de ani.",
+      "ru": "Мне 30 лет."
+    },
+    "note": "Возраст: «Am 30 de ani» — буквально «Я имею 30 лет»; «Am 28 de ani» — форма мн. ч. ani после числа берёт «de»."
+  },
+  {
+    "id": "A1.d036",
+    "alsoIds": [
+      "ACA.A1.05.w1"
+    ],
+    "lemma": "apartament",
+    "stress": "apartamént",
+    "ru": "квартира",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "apartamente",
+      "definite": "apartamentul"
+    },
+    "example": {
+      "ro": "Apartamentul este mic.",
+      "ru": "Квартира маленькая."
+    }
+  },
+  {
+    "id": "A1.d092",
+    "lemma": "apă",
+    "stress": "ápă",
+    "ru": "вода",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "ape",
+      "definite": "apa"
+    },
+    "example": {
+      "ro": "Beau apă.",
+      "ru": "Я пью воду."
+    },
+    "note": "Обычно неисчисляемое; мн. ч. ape — «воды» (реки, озёра, минеральные воды)."
+  },
+  {
+    "id": "A1.d088",
+    "alsoIds": [
+      "A2.d015"
+    ],
+    "lemma": "aproape",
+    "stress": "apróape",
+    "ru": "близко; почти",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "city-transport",
+    "example": {
+      "ro": "Stația este aproape.",
+      "ru": "Остановка рядом."
+    },
+    "note": "«Aproape de + существительное» — «рядом с»: aproape de centru."
+  },
+  {
+    "id": "A1.d090",
+    "alsoIds": [
+      "A1.d2064",
+      "ACA.A1.11.w4"
+    ],
+    "lemma": "autobuz",
+    "stress": "autobúz",
+    "ru": "автобус",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "autobuze",
+      "definite": "autobuzul"
+    },
+    "example": {
+      "ro": "Merg cu autobuzul.",
+      "ru": "Я еду на автобусе."
+    }
+  },
+  {
+    "id": "A1.d037",
+    "lemma": "avea",
+    "stress": "avéa",
+    "ru": "иметь; быть у кого-л.",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "grammar-words",
+    "verb": {
+      "conjugation": "II",
+      "eu": "am",
+      "el": "are",
+      "participle": "avut"
+    },
+    "example": {
+      "ro": "Am un telefon.",
+      "ru": "У меня есть телефон."
+    },
+    "note": "Возраст и потребность: «am 30 de ani», «am nevoie de» — по-русски другие глаголы. Спряжение условно: глагол неправильный, формы нужно учить наизусть."
+  },
+  {
+    "id": "A1.d060",
+    "lemma": "azi",
+    "stress": "ázi",
+    "ru": "сегодня",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "time-calendar",
+    "example": {
+      "ro": "Azi lucrez acasă.",
+      "ru": "Сегодня я работаю дома."
+    },
+    "note": "Разговорный вариант слова astăzi."
+  },
+  {
+    "id": "A1.d079",
+    "alsoIds": [
+      "A1.d2022",
+      "ACA.A1.05.w4"
+    ],
+    "lemma": "baie",
+    "stress": "báie",
+    "ru": "ванная; ванна",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "băi",
+      "definite": "baia"
+    },
+    "example": {
+      "ro": "Baia este aici.",
+      "ru": "Ванная здесь."
+    }
+  },
+  {
+    "id": "A1.d078",
+    "alsoIds": [
+      "ACA.A1.05.w6",
+      "ACA.B1.05.w4"
+    ],
+    "lemma": "balcon",
+    "stress": "balcón",
+    "ru": "балкон",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "balcoane",
+      "definite": "balconul"
+    },
+    "example": {
+      "ro": "Apartamentul are un balcon.",
+      "ru": "В квартире есть балкон."
+    }
+  },
+  {
+    "id": "A1.d051",
+    "lemma": "bani",
+    "stress": "báni",
+    "ru": "деньги",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "m",
+      "plural": "bani",
+      "definite": "banii"
+    },
+    "example": {
+      "ro": "Nu am bani.",
+      "ru": "У меня нет денег."
+    },
+    "note": "Почти всегда во мн. ч.: «bani mulți» — много денег. Ед. ч. ban — мелкая монета."
+  },
+  {
+    "id": "A1.d040",
+    "lemma": "bea",
+    "stress": "bea",
+    "ru": "пить",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "food",
+    "verb": {
+      "conjugation": "II",
+      "eu": "beau",
+      "el": "bea",
+      "participle": "băut"
+    },
+    "example": {
+      "ro": "Beau apă.",
+      "ru": "Я пью воду."
+    },
+    "note": "Спряжение условно: глагол неправильный, формы нужно учить наизусть."
+  },
+  {
+    "id": "A1.d2062",
+    "alsoIds": [
+      "A2.d095",
+      "ACA.A1.11.w7"
+    ],
+    "lemma": "bilet",
+    "stress": "bilét",
+    "ru": "билет",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "bilete",
+      "definite": "biletul"
+    },
+    "example": {
+      "ro": "Un bilet, vă rog.",
+      "ru": "Один билет, пожалуйста."
+    }
+  },
+  {
+    "id": "A1.d027",
+    "alsoIds": [
+      "ACA.B1.05.w3"
+    ],
+    "lemma": "birou",
+    "stress": "biróu",
+    "ru": "письменный стол; кабинет; офис",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "work",
+    "noun": {
+      "gender": "n",
+      "plural": "birouri",
+      "definite": "biroul"
+    },
+    "example": {
+      "ro": "Cartea este pe birou.",
+      "ru": "Книга лежит на письменном столе."
+    }
+  },
+  {
+    "id": "A1.d083",
+    "lemma": "bloc",
+    "stress": "bloc",
+    "ru": "многоквартирный дом; блок",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "blocuri",
+      "definite": "blocul"
+    },
+    "example": {
+      "ro": "Blocul este lângă magazin.",
+      "ru": "Многоэтажный дом рядом с магазином."
+    }
+  },
+  {
+    "id": "A1.d2056",
+    "alsoIds": [
+      "A2.d2052",
+      "ACA.A1.07.w10"
+    ],
+    "lemma": "bon",
+    "stress": "bon",
+    "ru": "чек; талон",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "bonuri",
+      "definite": "bonul"
+    },
+    "example": {
+      "ro": "Am bonul.",
+      "ru": "У меня есть чек."
+    }
+  },
+  {
+    "id": "A1.d074",
+    "alsoIds": [
+      "A1.d2021",
+      "ACA.A1.05.w3"
+    ],
+    "lemma": "bucătărie",
+    "stress": "bucătăríe",
+    "ru": "кухня",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "bucătării",
+      "definite": "bucătăria"
+    },
+    "example": {
+      "ro": "Bucătăria este mare.",
+      "ru": "Кухня большая."
+    }
+  },
+  {
+    "id": "A1.d042",
+    "lemma": "bucuros",
+    "stress": "bucurós",
+    "ru": "рад; радостный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "bucuroasă",
+      "mpl": "bucuroși",
+      "fpl": "bucuroase"
+    },
+    "example": {
+      "ro": "Sunt bucuros.",
+      "ru": "Я рад."
+    }
+  },
+  {
+    "id": "A1.d018",
+    "alsoIds": [
+      "ACA.A1.09.w1"
+    ],
+    "lemma": "cafea",
+    "stress": "caféa",
+    "ru": "кофе",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "cafele",
+      "definite": "cafeaua"
+    },
+    "example": {
+      "ro": "Vreau o cafea.",
+      "ru": "Хочу чашку кофе."
+    }
+  },
+  {
+    "id": "A1.d2109",
+    "lemma": "cafenea",
+    "stress": "cafenéa",
+    "ru": "кафе; кофейня",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "cafenele",
+      "definite": "cafeneaua"
+    },
+    "example": {
+      "ro": "Ne vedem la cafenea.",
+      "ru": "Увидимся в кафе."
+    }
+  },
+  {
+    "id": "A1.d058",
+    "alsoIds": [
+      "ACA.A1.09.w12"
+    ],
+    "lemma": "cald",
+    "stress": "cald",
+    "ru": "тёплый; горячий",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "nature-weather",
+    "adj": {
+      "f": "caldă",
+      "mpl": "calzi",
+      "fpl": "calde"
+    },
+    "example": {
+      "ro": "Azi e cald.",
+      "ru": "Сегодня тепло."
+    },
+    "note": "«E cald» — тепло (о погоде); очень горячее — «fierbinte»."
+  },
+  {
+    "id": "A1.d2017",
+    "lemma": "calm",
+    "stress": "calm",
+    "ru": "спокойный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "calmă",
+      "mpl": "calmi",
+      "fpl": "calme"
+    },
+    "example": {
+      "ro": "El este calm azi.",
+      "ru": "Сегодня он спокоен."
+    }
+  },
+  {
+    "id": "A1.d073",
+    "alsoIds": [
+      "A1.d2019"
+    ],
+    "lemma": "cameră",
+    "stress": "cámeră",
+    "ru": "комната; камера",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "camere",
+      "definite": "camera"
+    },
+    "example": {
+      "ro": "Camera este mică.",
+      "ru": "Комната маленькая."
+    }
+  },
+  {
+    "id": "A1.d2077",
+    "alsoIds": [
+      "A2.d092",
+      "ACA.A1.13.w1"
+    ],
+    "lemma": "cap",
+    "stress": "cap",
+    "ru": "голова; начало",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "body-health",
+    "noun": {
+      "gender": "n",
+      "plural": "capete",
+      "definite": "capul"
+    },
+    "example": {
+      "ro": "Mă doare capul.",
+      "ru": "У меня болит голова."
+    }
+  },
+  {
+    "id": "A1.d107",
+    "alsoIds": [
+      "A2.d2090"
+    ],
+    "lemma": "card",
+    "stress": "card",
+    "ru": "банковская карта; карточка",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "carduri",
+      "definite": "cardul"
+    },
+    "example": {
+      "ro": "Pot plăti cu cardul?",
+      "ru": "Можно заплатить картой?"
+    }
+  },
+  {
+    "id": "A1.d023",
+    "alsoIds": [
+      "ACA.A1.04.w1"
+    ],
+    "lemma": "carte",
+    "stress": "cárte",
+    "ru": "книга",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "cărți",
+      "definite": "cartea"
+    },
+    "example": {
+      "ro": "Cartea este nouă.",
+      "ru": "Книга новая."
+    }
+  },
+  {
+    "id": "A1.d080",
+    "lemma": "cartier",
+    "stress": "cartiér",
+    "ru": "городской район; квартал",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "cartiere",
+      "definite": "cartierul"
+    },
+    "example": {
+      "ro": "Locuiesc în cartierul Militari.",
+      "ru": "Я живу в районе Милитарь."
+    }
+  },
+  {
+    "id": "A1.d2068",
+    "lemma": "cazare",
+    "stress": "cazáre",
+    "ru": "проживание; размещение; заселение",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "cazări",
+      "definite": "cazarea"
+    },
+    "example": {
+      "ro": "Cazarea începe la ora două.",
+      "ru": "Заселение начинается в два часа."
+    }
+  },
+  {
+    "id": "A1.d2013",
+    "alsoIds": [
+      "ACA.A1.02.w10"
+    ],
+    "lemma": "cămașă",
+    "stress": "cămáșă",
+    "ru": "рубашка",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "cămăși",
+      "definite": "cămașa"
+    },
+    "example": {
+      "ro": "Am o cămașă albă.",
+      "ru": "У меня есть белая рубашка."
+    }
+  },
+  {
+    "id": "A1.d2086",
+    "alsoIds": [
+      "A2.d2083",
+      "ACA.A2.14.w1"
+    ],
+    "lemma": "câmp",
+    "stress": "câmp",
+    "ru": "поле; сфера",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "câmpuri",
+      "definite": "câmpul"
+    },
+    "example": {
+      "ro": "Ce înseamnă acest câmp?",
+      "ru": "Что означает это поле?"
+    }
+  },
+  {
+    "id": "A1.d2046",
+    "lemma": "cântar",
+    "stress": "cântár",
+    "ru": "весы",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "cântare",
+      "definite": "cântarul"
+    },
+    "example": {
+      "ro": "Cântarul este aici.",
+      "ru": "Весы здесь."
+    },
+    "note": "Обычно в ед. ч.: un cântar — одни весы."
+  },
+  {
+    "id": "A1.d096",
+    "alsoIds": [
+      "ACA.A1.09.w2"
+    ],
+    "lemma": "ceai",
+    "stress": "ceai",
+    "ru": "чай",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "ceaiuri",
+      "definite": "ceaiul"
+    },
+    "example": {
+      "ro": "Beau ceai.",
+      "ru": "Я пью чай."
+    }
+  },
+  {
+    "id": "A1.d017",
+    "alsoIds": [
+      "A2.d059",
+      "ACA.A1.04.w3"
+    ],
+    "lemma": "cheie",
+    "stress": "chéie",
+    "ru": "ключ",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "chei",
+      "definite": "cheia"
+    },
+    "example": {
+      "ro": "Unde este cheia?",
+      "ru": "Где ключ?"
+    }
+  },
+  {
+    "id": "A1.d2100",
+    "lemma": "cinema",
+    "stress": "cinemá",
+    "ru": "кинотеатр; кино",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "cinemauri",
+      "definite": "cinemaul"
+    },
+    "example": {
+      "ro": "Mergem la cinema?",
+      "ru": "Пойдём в кино?"
+    },
+    "note": "«La cinema» — в кино; здание часто называют cinematograf."
+  },
+  {
+    "id": "A1.d044",
+    "alsoIds": [
+      "ACA.A1.06.w4"
+    ],
+    "lemma": "citi",
+    "stress": "cití",
+    "ru": "читать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "study",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "citesc",
+      "el": "citește",
+      "participle": "citit"
+    },
+    "example": {
+      "ro": "Citesc o carte.",
+      "ru": "Я читаю книгу."
+    }
+  },
+  {
+    "id": "A1.d2066",
+    "alsoIds": [
+      "ACA.A1.11.w12"
+    ],
+    "lemma": "coborî",
+    "stress": "coborî́",
+    "ru": "спускаться; выходить из транспорта",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "city-transport",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "cobor",
+      "el": "coboară",
+      "participle": "coborât"
+    },
+    "example": {
+      "ro": "Cobor la centru.",
+      "ru": "Я выхожу в центре."
+    },
+    "note": "Выйти из автобуса — «a coborî din autobuz»."
+  },
+  {
+    "id": "A1.d2090",
+    "alsoIds": [
+      "A2.d077",
+      "A2.d2088",
+      "ACA.A1.14.w2",
+      "ACA.B1.09.w2"
+    ],
+    "lemma": "colet",
+    "stress": "colét",
+    "ru": "посылка",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "colete",
+      "definite": "coletul"
+    },
+    "example": {
+      "ro": "Aștept un colet.",
+      "ru": "Жду посылку."
+    }
+  },
+  {
+    "id": "A1.d2060",
+    "lemma": "colț",
+    "stress": "colț",
+    "ru": "угол",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "colțuri",
+      "definite": "colțul"
+    },
+    "example": {
+      "ro": "Stația este după colț.",
+      "ru": "Остановка за углом."
+    },
+    "note": "Colț — угол улицы или предмета; геометрический угол — «unghi»."
+  },
+  {
+    "id": "A1.d118",
+    "alsoIds": [
+      "A1.d2105",
+      "A2.d044",
+      "B1.d090",
+      "B1.d2086",
+      "B2.d010",
+      "ACA.A2.03.w10",
+      "ACA.B1.03.w11",
+      "ACA.B1.12.w12",
+      "ACA.B1.15.w4"
+    ],
+    "lemma": "confirma",
+    "stress": "confirmá",
+    "ru": "подтверждать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "confirm",
+      "el": "confirmă",
+      "participle": "confirmat"
+    },
+    "example": {
+      "ro": "Puteți confirma ora?",
+      "ru": "Вы можете подтвердить время?"
+    }
+  },
+  {
+    "id": "A1.d029",
+    "lemma": "copil",
+    "stress": "copíl",
+    "ru": "ребёнок",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "copii",
+      "definite": "copilul"
+    },
+    "example": {
+      "ro": "Copilul este aici.",
+      "ru": "Ребёнок здесь."
+    }
+  },
+  {
+    "id": "A1.d2033",
+    "lemma": "culca",
+    "stress": "culcá",
+    "ru": "укладывать спать; ложиться спать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "body-health",
+    "verb": {
+      "conjugation": "I",
+      "eu": "culc",
+      "el": "culcă",
+      "participle": "culcat"
+    },
+    "example": {
+      "ro": "Mă culc la zece.",
+      "ru": "Я ложусь спать в десять."
+    },
+    "note": "a se culca — ложиться спать."
+  },
+  {
+    "id": "A1.d2110",
+    "lemma": "cumpăra",
+    "stress": "cumpărá",
+    "ru": "покупать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "cumpăr",
+      "el": "cumpără",
+      "participle": "cumpărat"
+    },
+    "example": {
+      "ro": "Cumpăr o sticlă de apă.",
+      "ru": "Я покупаю бутылку воды."
+    }
+  },
+  {
+    "id": "A1.d2024",
+    "lemma": "curat",
+    "stress": "curát",
+    "ru": "чистый; чисто",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "home",
+    "adj": {
+      "f": "curată",
+      "mpl": "curați",
+      "fpl": "curate"
+    },
+    "example": {
+      "ro": "Fac curat azi.",
+      "ru": "Сегодня я убираюсь."
+    },
+    "note": "«A face curat» — убираться, делать уборку."
+  },
+  {
+    "id": "A1.d2091",
+    "alsoIds": [
+      "ACA.A1.14.w3"
+    ],
+    "lemma": "curier",
+    "stress": "curiér",
+    "ru": "курьер",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "curieri",
+      "definite": "curierul"
+    },
+    "example": {
+      "ro": "Curierul sună mâine.",
+      "ru": "Курьер позвонит завтра."
+    }
+  },
+  {
+    "id": "A1.d113",
+    "lemma": "cuvânt",
+    "stress": "cuvấnt",
+    "ru": "слово",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "communication",
+    "noun": {
+      "gender": "n",
+      "plural": "cuvinte",
+      "definite": "cuvântul"
+    },
+    "example": {
+      "ro": "Nu înțeleg acest cuvânt.",
+      "ru": "Я не понимаю это слово."
+    },
+    "note": "Мн. ч. cuvinte: â меняется на i."
+  },
+  {
+    "id": "A1.d2010",
+    "lemma": "dată",
+    "stress": "dátă",
+    "ru": "дата; раз",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "date",
+      "definite": "data"
+    },
+    "example": {
+      "ro": "Care este data?",
+      "ru": "Какое сегодня число?"
+    },
+    "note": "«O dată» — один раз; мн. ч. date — ещё и «данные»."
+  },
+  {
+    "id": "A1.d089",
+    "lemma": "departe",
+    "stress": "depárte",
+    "ru": "далеко",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "city-transport",
+    "example": {
+      "ro": "Magazinul este departe.",
+      "ru": "Магазин далеко."
+    },
+    "note": "«Departe de + существительное» — далеко от: departe de centru."
+  },
+  {
+    "id": "A1.d2035",
+    "lemma": "deschis",
+    "stress": "deschís",
+    "ru": "открытый; открыто",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "deschisă",
+      "mpl": "deschiși",
+      "fpl": "deschise"
+    },
+    "example": {
+      "ro": "Este deschis acum.",
+      "ru": "Сейчас открыто."
+    }
+  },
+  {
+    "id": "A1.d2029",
+    "alsoIds": [
+      "ACA.A1.06.w7"
+    ],
+    "lemma": "dimineața",
+    "stress": "diminéața",
+    "ru": "утром; по утрам",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "time-calendar",
+    "example": {
+      "ro": "Dimineața mă trezesc devreme.",
+      "ru": "Утром я просыпаюсь рано."
+    }
+  },
+  {
+    "id": "A1.d063",
+    "lemma": "dimineață",
+    "stress": "diminéață",
+    "ru": "утро",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "dimineți",
+      "definite": "dimineața"
+    },
+    "example": {
+      "ro": "Este o dimineață caldă.",
+      "ru": "Это тёплое утро."
+    }
+  },
+  {
+    "id": "A1.d2020",
+    "alsoIds": [
+      "ACA.A1.05.w2"
+    ],
+    "lemma": "dormitor",
+    "stress": "dormitór",
+    "ru": "спальня",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "dormitoare",
+      "definite": "dormitorul"
+    },
+    "example": {
+      "ro": "Biroul este în dormitor.",
+      "ru": "Письменный стол стоит в спальне."
+    }
+  },
+  {
+    "id": "A1.d086",
+    "lemma": "dreaptă",
+    "stress": "dréaptă",
+    "ru": "правая сторона; правое направление",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "drepte",
+      "definite": "dreapta"
+    },
+    "example": {
+      "ro": "Luați-o la dreapta.",
+      "ru": "Идите направо."
+    },
+    "note": "прилагательное — drept / dreaptă (правый). «La dreapta» — направо, справа; противоположное — «la stânga»."
+  },
+  {
+    "id": "A1.d2108",
+    "alsoIds": [
+      "A2.d023"
+    ],
+    "lemma": "drum",
+    "stress": "drum",
+    "ru": "дорога; путь",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "drumuri",
+      "definite": "drumul"
+    },
+    "example": {
+      "ro": "Întreb despre drum.",
+      "ru": "Я спрашиваю о дороге."
+    }
+  },
+  {
+    "id": "A1.d010",
+    "lemma": "engleză",
+    "stress": "engléză",
+    "ru": "английский язык",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "uncountable": true,
+      "definite": "engleza"
+    },
+    "example": {
+      "ro": "Vorbesc engleză.",
+      "ru": "Я говорю по-английски."
+    },
+    "note": "Названия языков — без артикля: «vorbesc engleză»."
+  },
+  {
+    "id": "A1.d046",
+    "lemma": "face",
+    "stress": "fáce",
+    "ru": "делать; совершать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "III",
+      "eu": "fac",
+      "el": "face",
+      "participle": "făcut"
+    },
+    "example": {
+      "ro": "Ce faci?",
+      "ru": "Что делаешь?"
+    }
+  },
+  {
+    "id": "A1.d2075",
+    "alsoIds": [
+      "ACA.A1.11.w3"
+    ],
+    "lemma": "farmacie",
+    "stress": "farmacíe",
+    "ru": "аптека",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "farmacii",
+      "definite": "farmacia"
+    },
+    "example": {
+      "ro": "Unde este farmacia?",
+      "ru": "Где аптека?"
+    }
+  },
+  {
+    "id": "A1.d2076",
+    "lemma": "farmacist",
+    "stress": "farmacíst",
+    "ru": "фармацевт",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "farmaciști",
+      "definite": "farmacistul"
+    },
+    "example": {
+      "ro": "Farmacistul explică.",
+      "ru": "Фармацевт объясняет."
+    }
+  },
+  {
+    "id": "A1.d110",
+    "lemma": "fereastră",
+    "stress": "feréastră",
+    "ru": "окно",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "ferestre",
+      "definite": "fereastra"
+    },
+    "example": {
+      "ro": "Fereastra este mare.",
+      "ru": "Окно большое."
+    }
+  },
+  {
+    "id": "A1.d015",
+    "lemma": "fi",
+    "stress": "fi",
+    "ru": "быть; являться",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "grammar-words",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "sunt",
+      "el": "este",
+      "participle": "fost"
+    },
+    "example": {
+      "ro": "Sunt aici.",
+      "ru": "Я здесь."
+    },
+    "note": "Неправильный глагол: sunt, ești, este, suntem, sunteți, sunt. Спряжение условно: глагол неправильный, формы нужно учить наизусть."
+  },
+  {
+    "id": "A1.d2101",
+    "lemma": "film",
+    "stress": "film",
+    "ru": "фильм",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "filme",
+      "definite": "filmul"
+    },
+    "example": {
+      "ro": "Filmul începe la șase.",
+      "ru": "Фильм начинается в шесть."
+    }
+  }
+]
