@@ -115859,6 +115859,4662 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
+      "word": "Bucătăria este luminoasă.",
+      "ru": "Кухня светлая.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Materialul se curăță ușor.",
+      "ru": "Материал легко чистится.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Nu vreau doar să memorez reguli.",
+      "ru": "Я не хочу просто заучивать правила.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Îi trimit meșterului adresa.",
+      "ru": "Я отправляю мастеру адрес.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Vreau să modific data.",
+      "ru": "Я хочу изменить дату.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Spal doi morcovi.",
+      "ru": "Я мою две морковки.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Nu a răspuns nimeni.",
+      "ru": "Никто не ответил.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Nu am uitat nimic.",
+      "ru": "Я ничего не забыл.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Cursul este pentru nivelul A2.",
+      "ru": "Курс рассчитан на уровень A2.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Primesc o notificare nouă.",
+      "ru": "Я получаю новое уведомление.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Explic obstacolul principal.",
+      "ru": "Я объясняю главное препятствие.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Mașina s-a oprit brusc.",
+      "ru": "Машина резко остановилась.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Următorul pas este confirmarea.",
+      "ru": "Следующий шаг — подтверждение.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Le telefonăm părinților.",
+      "ru": "Мы звоним родителям.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Trenul pleacă de la peronul doi.",
+      "ru": "Поезд отправляется с платформы номер два.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Am pierdut o geantă.",
+      "ru": "Я потерял сумку.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Avem nevoie de o piesă nouă.",
+      "ru": "Нам нужна новая деталь.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Am plecat din oraș dimineața.",
+      "ru": "Я уехал из города утром.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Aparatul nu pornește.",
+      "ru": "Аппарат не включается.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Rețeta este pentru două porții.",
+      "ru": "Рецепт рассчитан на две порции.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Avem timp pentru pregătire.",
+      "ru": "У нас есть время на подготовку.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Vă rog să confirmați primirea.",
+      "ru": "Пожалуйста, подтвердите получение.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Probabil ajung după șase.",
+      "ru": "Я, вероятно, приеду после шести.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Ce înseamnă rambursare?",
+      "ru": "Что значит «rambursare»?",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Cine repară frigiderul?",
+      "ru": "Кто чинит холодильник?",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Respectăm programul afișat.",
+      "ru": "Мы соблюдаем объявленный график.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Cer informații despre returnare.",
+      "ru": "Я запрашиваю информацию о возврате товара.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Când pot ridica răspunsul?",
+      "ru": "Когда я могу забрать ответ?",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Robinetul din baie curge.",
+      "ru": "Кран в ванной течёт.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Vin câteva rude din Iași.",
+      "ru": "Приезжают несколько родственников из Ясс.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Salvez biletul pe telefon.",
+      "ru": "Я сохраняю билет в телефоне.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Plătim separat.",
+      "ru": "Мы платим отдельно.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Caut setarea pentru notificări.",
+      "ru": "Я ищу настройку уведомлений.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Aș dori sosul separat.",
+      "ru": "Я бы хотел соус отдельно.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Am studiat economia.",
+      "ru": "Я изучал экономику.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Completez tabelul cu adrese.",
+      "ru": "Я заполняю таблицу адресами.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Taie roșiile în bucăți.",
+      "ru": "Нарежь помидоры кусками.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Care este termenul-limită?",
+      "ru": "Какой крайний срок?",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Geanta este ușoară.",
+      "ru": "Сумка лёгкая.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Utilitățile nu sunt incluse.",
+      "ru": "Коммунальные услуги не включены.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Am venit cu trenul.",
+      "ru": "Я приехал поездом.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Strada este zgomotoasă seara.",
+      "ru": "Улица вечером шумная.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "M-am adaptat la noul program.",
+      "ru": "Я привык к новому графику.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Adaptarea a durat trei luni.",
+      "ru": "Адаптация заняла три месяца. / Адаптация длилась три месяца.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Administratorul confirmă vizita.",
+      "ru": "Управляющий подтверждает визит.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Compar două alternative disponibile.",
+      "ru": "Я сравниваю два доступных варианта.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Aplic regula într-un mesaj nou.",
+      "ru": "Я применяю правило в новом сообщении.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Așteptăm aprobarea coordonatoarei.",
+      "ru": "Мы ждём одобрения координатора (она).",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Banca este deschisă până la ora patru.",
+      "ru": "Банк открыт до четырёх часов.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Cerințele sunt scrise clar.",
+      "ru": "Требования написаны чётко.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Chiria este mică, dar cheltuielile sunt variabile.",
+      "ru": "Аренда небольшая, но расходы переменные.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Revizuiesc ciorna înainte de trimitere.",
+      "ru": "Я проверяю черновик перед отправкой.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Organizăm un punct de colectare.",
+      "ru": "Мы организуем пункт сбора.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Citesc comunicatul centrului.",
+      "ru": "Я читаю сообщение центра.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Mă conectez de pe calculator.",
+      "ru": "Я захожу с компьютера.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Aleg conectorul după sens.",
+      "ru": "Я выбираю связующее слово по смыслу.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Nu pot intra în cont.",
+      "ru": "Я не могу войти в учётную запись.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Motivul eroinei este convingător.",
+      "ru": "Мотив героини убедителен.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Am coordonat trei voluntari.",
+      "ru": "Я координировал работу трёх волонтёров.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Fac întâi corecturile de sens.",
+      "ru": "Сначала я делаю правки по смыслу.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Deodată s-a stins lumina.",
+      "ru": "Вдруг погас свет.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Refuz oferta deoarece depășește limita stabilită.",
+      "ru": "Я отказываюсь от предложения, потому что оно превышает установленный предел.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Această dependență poate întârzia proiectul.",
+      "ru": "Эта зависимость может задержать проект.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Pentru mine contează fiabilitatea, nu doar designul.",
+      "ru": "Для меня важна надёжность, а не только дизайн.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Dezactivez mesajele promoționale.",
+      "ru": "Я отключаю рекламные сообщения.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Nu voi descrie deznodământul.",
+      "ru": "Я не буду описывать развязку.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Înainte de montaj se verifică dimensiunile.",
+      "ru": "Перед установкой проверяют размеры.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Am ales un curs ca să dobândesc experiență.",
+      "ru": "Я выбрал курс, чтобы приобрести опыт.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Plecăm mai devreme ca să evităm aglomerația.",
+      "ru": "Мы выезжаем пораньше, чтобы избежать толпы.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Frecvența trenurilor este mare.",
+      "ru": "Поезда ходят часто.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Vrem să implicăm mai mulți vecini.",
+      "ru": "Мы хотим вовлечь больше соседей.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Păstrez incertitudinea din sursă.",
+      "ru": "Я сохраняю неопределённость, которая есть в источнике.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Dacă plătim integral, evităm taxa lunară.",
+      "ru": "Если мы платим полностью, мы избегаем ежемесячного сбора.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Un indicator clar ar reduce confuzia la intersecție.",
+      "ru": "Чёткий указатель уменьшил бы путаницу на перекрёстке.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Confirm noul itinerar și punctul de întâlnire.",
+      "ru": "Я подтверждаю новый маршрут и место встречи.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Formularul nu se încarcă.",
+      "ru": "Форма не загружается.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Varianta îndeplinește cerința de timp.",
+      "ru": "Этот вариант удовлетворяет требованию по времени.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Justific alegerea prin două criterii.",
+      "ru": "Я обосновываю выбор двумя критериями.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Lipsa unei piese a întârziat reparația.",
+      "ru": "Отсутствие одной детали задержало ремонт.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Coletul a fost livrat cu o piesă lipsă.",
+      "ru": "Посылку доставили с недостающей деталью.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Am schimbat programul pentru că naveta era obositoare.",
+      "ru": "Я изменил график, потому что дорога на работу была утомительной.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Semnalez neclaritatea înainte de confirmare.",
+      "ru": "Я сообщаю о неясности до подтверждения.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Naveta este obositoare.",
+      "ru": "Дорога на работу утомительна.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Aplicația cere o permisiune nouă.",
+      "ru": "Приложение запрашивает новое разрешение.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Robinetul picura înainte de verificare.",
+      "ru": "Кран капал до проверки.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "La început mă așteptam să găsesc imediat un post.",
+      "ru": "Сначала я рассчитывал сразу найти работу.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Trimit procesul-verbal al întâlnirii.",
+      "ru": "Я отправляю протокол встречи.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Am învățat să cer feedback, de aceea progresez mai repede.",
+      "ru": "Я научился просить обратную связь, поэтому продвигаюсь быстрее.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Îți mulțumesc pentru răbdare.",
+      "ru": "Спасибо тебе за терпение.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Descriu o realizare concretă.",
+      "ru": "Я описываю конкретное достижение.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Referirea la sală este neclară.",
+      "ru": "Отсылка к залу неясна.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Reiau exercițiul cu alte date.",
+      "ru": "Я повторяю упражнение с другими данными.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Repartizăm sarcinile la început.",
+      "ru": "Мы распределяем задачи в начале.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "O scenă explică alegerea.",
+      "ru": "Одна сцена объясняет выбор.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Tehnicianul a spus că scurgerea trebuie urmărită.",
+      "ru": "Техник сказал, что утечку нужно отслеживать.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Scurtez introducerea repetată.",
+      "ru": "Я сокращаю повторяющееся введение.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Deoarece seria nu se vede, atașez o fotografie mai clară.",
+      "ru": "Так как серийный номер не виден, я прикладываю более чёткое фото.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Descriu starea de dimineață.",
+      "ru": "Я описываю утреннее состояние.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Lumina s-a stins brusc.",
+      "ru": "Свет внезапно погас.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Dacă folosim o rezervare, evităm suprapunerile.",
+      "ru": "Если мы пользуемся бронированием, мы избегаем накладок.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Ultima imagine m-a surprins.",
+      "ru": "Последний кадр меня удивил.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Am observat urme de umezeală lângă tavan.",
+      "ru": "Я заметил следы сырости около потолка.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Ulterior, tehnicianul a înlocuit garnitura.",
+      "ru": "Позже техник заменил прокладку.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Biletul rămâne valabil pentru cursa alternativă.",
+      "ru": "Билет остаётся действительным для запасного рейса.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Aș prefera să ne vedem luni.",
+      "ru": "Я бы предпочёл, чтобы мы встретились в понедельник.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Vizitez un apartament mâine.",
+      "ru": "Завтра я осматриваю квартиру.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Un voluntar pregătește afișul.",
+      "ru": "Один волонтёр готовит афишу.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Zona în care lucrez este aproape de stație.",
+      "ru": "Район, где я работаю, находится рядом с остановкой.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Acoperirea mediatică este inegală.",
+      "ru": "Освещение в СМИ неравномерное.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Algoritmul propune o ordine.",
+      "ru": "Алгоритм предлагает порядок.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Fiecare alineat dezvoltă o idee.",
+      "ru": "Каждый абзац развивает одну мысль.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Amplasarea trebuie discutată.",
+      "ru": "Размещение нужно обсудить.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Apartenența nu anulează diferențele.",
+      "ru": "Принадлежность к группе не отменяет различий.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Aprofundăm tema prin proiecte.",
+      "ru": "Мы углубляем тему через проекты.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Autoevaluarea orientează studiul.",
+      "ru": "Самопроверка направляет обучение.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Descrie blocajul principal.",
+      "ru": "Опиши основное препятствие.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Bursa acoperă taxa.",
+      "ru": "Стипендия покрывает оплату.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Capacitatea sălii limitează programul.",
+      "ru": "Вместимость зала ограничивает программу.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Articolul citează organizatorii.",
+      "ru": "Статья цитирует организаторов.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Comprimăm introducerea.",
+      "ru": "Мы сокращаем введение.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Programul nu este confirmat.",
+      "ru": "Программа не подтверждена.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Raportul consemnează observațiile.",
+      "ru": "Отчёт фиксирует наблюдения.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Cerem consimțământ separat.",
+      "ru": "Мы просим отдельное согласие.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Am constatat lipsa cheii.",
+      "ru": "Я обнаружил, что ключа нет.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Observăm o convergență parțială.",
+      "ru": "Мы наблюдаем частичное сближение.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Coroborăm observațiile cu registrul.",
+      "ru": "Мы сопоставляем наблюдения с журналом.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Participarea a crescut cu zece persoane.",
+      "ru": "Участие выросло на десять человек.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Ruta deservește trei străzi.",
+      "ru": "Маршрут обслуживает три улицы.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Dosarul dispăruse.",
+      "ru": "Папка пропала.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Lumina evocă o sală de așteptare.",
+      "ru": "Свет напоминает зал ожидания.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Există și excepții.",
+      "ru": "Бывают и исключения.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Decorul este expresiv.",
+      "ru": "Декорации выразительны.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Planul este fezabil.",
+      "ru": "План осуществим.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Nu generalizăm două experiențe.",
+      "ru": "Мы не обобщаем два опыта.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Am implementat o listă comună.",
+      "ru": "Мы внедрили общий список.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Aceasta este o interpretare.",
+      "ru": "Это одна из трактовок.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Înaintez cererea comisiei.",
+      "ru": "Я направляю заявление комиссии.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Elevii cer îndrumare concretă.",
+      "ru": "Ученики просят конкретных указаний.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Piesa înfățișează o comunitate.",
+      "ru": "Пьеса изображает сообщество.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Ați înregistrat solicitarea?",
+      "ru": "Вы зарегистрировали заявку?",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Înscenarea folosește puține obiecte.",
+      "ru": "В постановке используется мало предметов.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Lumina s-a întrerupt.",
+      "ru": "Свет прервался.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Mărturia este atribuită unui personaj.",
+      "ru": "Свидетельство приписано одному из персонажей.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Media ascunde diferențe.",
+      "ru": "Среднее значение скрывает различия.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Mențin recomandarea inițială.",
+      "ru": "Я сохраняю первоначальную рекомендацию.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Monitorizăm erorile sistemului.",
+      "ru": "Мы отслеживаем ошибки системы.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Oprirea trebuie anunțată.",
+      "ru": "Об остановке нужно объявлять.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Participarea la masă este opțională.",
+      "ru": "Участие в обеде необязательно.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Fiecare are un parcurs diferit.",
+      "ru": "У каждого свой путь.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Ponderea răspunsurilor complete crește.",
+      "ru": "Доля полных ответов растёт.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Portofoliul arată progresul.",
+      "ru": "Портфолио показывает прогресс.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Potrivit raportului, accesul a crescut.",
+      "ru": "Согласно отчёту, доступ вырос.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Orarul oferă predictibilitate.",
+      "ru": "Расписание даёт предсказуемость.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Prelucrarea are un scop precis.",
+      "ru": "У обработки есть чёткая цель.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Instrucțiunea previne confuzia.",
+      "ru": "Инструкция предотвращает путаницу.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Fiecare recomandare are un public-țintă.",
+      "ru": "У каждой рекомендации есть целевая аудитория.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Răsfoise caietul înainte.",
+      "ru": "Он заранее перелистал тетрадь.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Acordul cere respect reciproc.",
+      "ru": "Соглашение требует взаимного уважения.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Reconsiderăm ordinea atelierelor.",
+      "ru": "Мы пересматриваем порядок мастер-классов.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Reconstituirea este imaginară.",
+      "ru": "Реконструкция воображаемая.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Ai redirecționat același mesaj.",
+      "ru": "Ты переслал то же самое сообщение.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Eliminăm redundanțele.",
+      "ru": "Мы убираем избыточные повторы.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Regret că nu am verificat.",
+      "ru": "Сожалею, что не проверил.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Răspunsul rămâne respectuos.",
+      "ru": "Ответ остаётся уважительным.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Angajatul poate respinge sugestia.",
+      "ru": "Сотрудник может отклонить предложение.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Reutilizăm cutiile intacte.",
+      "ru": "Мы повторно используем целые коробки.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Numărul a scăzut la patruzeci.",
+      "ru": "Число снизилось до сорока.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Durata stocării trebuie precizată.",
+      "ru": "Срок хранения нужно уточнить.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Utilizatorul poate șterge istoricul.",
+      "ru": "Пользователь может удалить историю.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Titlul sugerează un conflict.",
+      "ru": "Заголовок намекает на конфликт.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Citim transcrierea discuției.",
+      "ru": "Мы читаем расшифровку обсуждения.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Aceasta este adresa mea.",
+      "ru": "Это мой адрес.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Cheia este aici.",
+      "ru": "Ключ здесь.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Masa este albă.",
+      "ru": "Стол белый.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Tricoul este albastru.",
+      "ru": "Футболка синяя.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Dan este amabil.",
+      "ru": "Дан любезен.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Am 30 de ani.",
+      "ru": "Мне 30 лет.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Apartamentul este mic.",
+      "ru": "Квартира маленькая.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Beau apă.",
+      "ru": "Я пью воду.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Stația este aproape.",
+      "ru": "Остановка рядом. / Остановка близко.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Merg cu autobuzul.",
+      "ru": "Я еду на автобусе. / Я еду автобусом.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Am un telefon.",
+      "ru": "У меня есть телефон.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Azi lucrez acasă.",
+      "ru": "Сегодня я работаю дома.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Baia este aici.",
+      "ru": "Ванная здесь.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Apartamentul are un balcon.",
+      "ru": "В квартире есть балкон.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Nu am bani.",
+      "ru": "У меня нет денег.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Un bilet, vă rog.",
+      "ru": "Один билет, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Cartea este pe birou.",
+      "ru": "Книга лежит на письменном столе.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Blocul este lângă magazin.",
+      "ru": "Многоэтажный дом рядом с магазином.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Am bonul.",
+      "ru": "У меня есть чек.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Bucătăria este mare.",
+      "ru": "Кухня большая.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Sunt bucuros.",
+      "ru": "Я рад.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Vreau o cafea.",
+      "ru": "Хочу чашку кофе.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Ne vedem la cafenea.",
+      "ru": "Увидимся в кафе.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Azi e cald.",
+      "ru": "Сегодня тепло.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "El este calm azi.",
+      "ru": "Сегодня он спокоен.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Camera este mică.",
+      "ru": "Комната маленькая.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Mă doare capul.",
+      "ru": "У меня болит голова.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Pot plăti cu cardul?",
+      "ru": "Можно заплатить картой? / Можно оплатить картой?",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Cartea este nouă.",
+      "ru": "Книга новая.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Locuiesc în cartierul Militari.",
+      "ru": "Я живу в районе Милитарь.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Cazarea începe la ora două.",
+      "ru": "Заселение начинается в два часа.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Am o cămașă albă.",
+      "ru": "У меня есть белая рубашка.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Ce înseamnă acest câmp?",
+      "ru": "Что означает это поле?",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Cântarul este aici.",
+      "ru": "Весы здесь.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Beau ceai.",
+      "ru": "Я пью чай.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Unde este cheia?",
+      "ru": "Где ключ?",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Mergem la cinema?",
+      "ru": "Пойдём в кино?",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Citesc o carte.",
+      "ru": "Я читаю книгу.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Cobor la centru.",
+      "ru": "Я выхожу в центре.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Aștept un colet.",
+      "ru": "Жду посылку.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Stația este după colț.",
+      "ru": "Остановка за углом.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Puteți confirma ora?",
+      "ru": "Вы можете подтвердить время?",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Copilul este aici.",
+      "ru": "Ребёнок здесь.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Mă culc la zece.",
+      "ru": "Я ложусь спать в десять.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Cumpăr o sticlă de apă.",
+      "ru": "Я покупаю бутылку воды.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Fac curat azi.",
+      "ru": "Сегодня я убираюсь.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Curierul sună mâine.",
+      "ru": "Курьер позвонит завтра.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Nu înțeleg acest cuvânt.",
+      "ru": "Я не понимаю это слово.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Care este data?",
+      "ru": "Какое сегодня число?",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Magazinul este departe.",
+      "ru": "Магазин далеко.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Este deschis acum.",
+      "ru": "Сейчас открыто.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Dimineața mă trezesc devreme.",
+      "ru": "Утром я просыпаюсь рано.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Este o dimineață caldă.",
+      "ru": "Это тёплое утро.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Biroul este în dormitor.",
+      "ru": "Письменный стол стоит в спальне.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Luați-o la dreapta.",
+      "ru": "Идите направо.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Întreb despre drum.",
+      "ru": "Я спрашиваю о дороге.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Vorbesc engleză.",
+      "ru": "Я говорю по-английски.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Ce faci?",
+      "ru": "Что делаешь?",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Unde este farmacia?",
+      "ru": "Где аптека?",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Farmacistul explică.",
+      "ru": "Фармацевт объясняет.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Fereastra este mare.",
+      "ru": "Окно большое.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Sunt aici.",
+      "ru": "Я здесь.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Filmul începe la șase.",
+      "ru": "Фильм начинается в шесть.",
+      "note": "",
+      "source": "content/lexicon/cards-03.json"
+    },
+    {
+      "word": "Mi-e foame.",
+      "ru": "Я голоден.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Completez un formular.",
+      "ru": "Я заполняю анкету.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Am un frate.",
+      "ru": "У меня есть брат.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Afară e frig.",
+      "ru": "На улице холодно.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Aș dori o fustă albastră.",
+      "ru": "Я хотел бы синюю юбку.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Gătesc seara.",
+      "ru": "Я готовлю вечером.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mă doare gâtul.",
+      "ru": "У меня болит горло.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Poartă o geacă verde.",
+      "ru": "Он носит зелёную куртку.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Care este greutatea?",
+      "ru": "Каков вес?",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Duc gunoiul mâine.",
+      "ru": "Я вынесу мусор завтра.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Ieri am lucrat.",
+      "ru": "Вчера я работал.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Intrarea este aici.",
+      "ru": "Вход здесь.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mulțumesc pentru invitație.",
+      "ru": "Спасибо за приглашение.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mergeți înainte.",
+      "ru": "Идите вперёд. / Идите прямо.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Vorbiți mai încet.",
+      "ru": "Говорите помедленнее.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Este închis duminică.",
+      "ru": "В воскресенье закрыто.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Întâlnirea este luni.",
+      "ru": "Встреча в понедельник.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Azi întârzii zece minute.",
+      "ru": "Сегодня я опаздываю на десять минут.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Nu înțeleg.",
+      "ru": "Я не понимаю.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Un kilogram de mere, vă rog.",
+      "ru": "Килограмм яблок, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Nu îmi place laptele.",
+      "ru": "Я не люблю молоко.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Supa conține legume.",
+      "ru": "В супе есть овощи.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Am un leu.",
+      "ru": "У меня есть один лей.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Româna este o limbă.",
+      "ru": "Румынский — это язык.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Un litru de lapte, vă rog.",
+      "ru": "Литр молока, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Sun în legătură cu o livrare.",
+      "ru": "Я звоню по поводу доставки.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Lucrez acasă.",
+      "ru": "Я работаю дома.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Octombrie este o lună de toamnă.",
+      "ru": "Октябрь — осенний месяц.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Magazinul este lângă parc.",
+      "ru": "Магазин рядом с парком.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mama este aici.",
+      "ru": "Мама здесь.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Camera este mare.",
+      "ru": "Комната большая.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mănânc un măr.",
+      "ru": "Я ем яблоко.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Aveți mărimea M?",
+      "ru": "У вас есть размер M?",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mâine voi lucra.",
+      "ru": "Завтра я буду работать.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mănânc acasă.",
+      "ru": "Я ем дома.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Aș vrea o programare la medic.",
+      "ru": "Я бы хотел записаться к врачу.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Meniul, vă rog.",
+      "ru": "Меню, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Merg la birou.",
+      "ru": "Я иду в офис.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Scriu un mesaj pentru Ana.",
+      "ru": "Я пишу сообщение для Аны.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Merg cu metroul.",
+      "ru": "Я еду на метро.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Telefonul este mic.",
+      "ru": "Телефон маленький.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Am cinci minute.",
+      "ru": "У меня есть пять минут.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mulțumesc! Sunteți foarte amabil.",
+      "ru": "Спасибо! Вы очень любезны.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Am multă muncă azi.",
+      "ru": "У меня сегодня много работы.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Ziua de naștere este în mai.",
+      "ru": "День рождения в мае.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Am nevoie de apă.",
+      "ru": "Мне нужна вода.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Stau două nopți.",
+      "ru": "Я останусь на две ночи.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Nota de plată, vă rog.",
+      "ru": "Счёт, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Am un telefon nou.",
+      "ru": "У меня новый телефон.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mă numesc Ana. Acesta este numele meu.",
+      "ru": "Меня зовут Ана. Это моё имя.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Plătesc în numerar.",
+      "ru": "Я плачу наличными.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Sunt obosit.",
+      "ru": "Я устал.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mă dor ochii.",
+      "ru": "У меня болят глаза.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "El este un om bun.",
+      "ru": "Он хороший человек.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Este ora trei.",
+      "ru": "Сейчас три часа.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Un pachet de ceai, vă rog.",
+      "ru": "Пачку чая, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Un pahar de apă, vă rog.",
+      "ru": "Стакан воды, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mara poartă un palton.",
+      "ru": "Мара носит пальто.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Pantalonii sunt albaștri.",
+      "ru": "Брюки синие.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Parcul este mare.",
+      "ru": "Парк большой.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Patul este mare.",
+      "ru": "Кровать большая.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mănânc pâine.",
+      "ru": "Я ем хлеб.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mă doare piciorul.",
+      "ru": "У меня болит нога.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Ieșim la o plimbare.",
+      "ru": "Мы выходим на прогулку.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Este o zi cu ploaie.",
+      "ru": "Сегодня дождливый день.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Plouă azi.",
+      "ru": "Сегодня идёт дождь.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "La prânz mănânc acasă.",
+      "ru": "В обед я ем дома.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Este prea mare.",
+      "ru": "Он слишком большой.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Prenumele meu este Olena.",
+      "ru": "Моё имя — Олена.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Care este prețul?",
+      "ru": "Какая цена?",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Ioana este prietena mea.",
+      "ru": "Иоана — моя подруга.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Dan este prietenos.",
+      "ru": "Дан дружелюбный.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Pot să probez tricoul?",
+      "ru": "Можно примерить футболку?",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Am o întrebare despre produs.",
+      "ru": "У меня вопрос о товаре.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "El este profesor.",
+      "ru": "Он преподаватель.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Care este programul?",
+      "ru": "Какое расписание?",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Am o programare marți.",
+      "ru": "У меня запись на вторник.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Pot să citesc.",
+      "ru": "Я могу читать.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Aștept un răspuns.",
+      "ru": "Я жду ответа.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Merg la recepție.",
+      "ru": "Я иду на ресепшен.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Repetați, vă rog.",
+      "ru": "Повторите, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Restul este patru lei.",
+      "ru": "Сдача — четыре лея.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Am o rezervare.",
+      "ru": "У меня есть бронь.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Vorbesc română.",
+      "ru": "Я говорю по-румынски.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Cartea este roșie.",
+      "ru": "Книга красная.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Vorbesc rusă.",
+      "ru": "Я говорю по-русски.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Care este ruta?",
+      "ru": "Какой маршрут?",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Lucrez șase zile pe săptămână.",
+      "ru": "Я работаю шесть дней в неделю.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Pot folosi scara?",
+      "ru": "Можно пользоваться лестницей?",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Scaunul este mic.",
+      "ru": "Стул маленький.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Vreau să schimb tricoul.",
+      "ru": "Я хочу поменять футболку.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Puteți scrie adresa?",
+      "ru": "Не могли бы вы написать адрес?",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Seara mă culc la zece.",
+      "ru": "Вечером я ложусь спать в десять.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Este o seară frumoasă.",
+      "ru": "Это красивый вечер.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mergeți până la semafor.",
+      "ru": "Идите до светофора.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Aș dori un sendviș.",
+      "ru": "Я бы хотел сэндвич.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mi-e sete.",
+      "ru": "Я хочу пить.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Azi e soare.",
+      "ru": "Сегодня солнечно.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Sora este profesoară.",
+      "ru": "Сестра — преподавательница.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mă doare spatele.",
+      "ru": "У меня болит спина.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Spăl vasele.",
+      "ru": "Я мою посуду.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Luați-o la stânga.",
+      "ru": "Поверните налево.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Am o sticlă de apă.",
+      "ru": "У меня есть бутылка воды.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Strada este mică.",
+      "ru": "Улица маленькая.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Tu ești student?",
+      "ru": "Ты студент?",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Vreau o supă.",
+      "ru": "Я хочу суп.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Tatăl este acasă.",
+      "ru": "Отец дома.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Telefonul este aici.",
+      "ru": "Телефон здесь.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Am timp acum.",
+      "ru": "Сейчас у меня есть время.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Costul total este zece lei.",
+      "ru": "Общая стоимость — десять леев.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Întreb un trecător.",
+      "ru": "Я спрашиваю прохожего.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Mă trezesc la șapte.",
+      "ru": "Я просыпаюсь в семь.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "România este o țară.",
+      "ru": "Румыния — страна.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Puteți ține ușa?",
+      "ru": "Не могли бы вы придержать дверь?",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Urc în autobuz.",
+      "ru": "Я сажусь в автобус.",
+      "note": "",
+      "source": "content/lexicon/cards-04.json"
+    },
+    {
+      "word": "Închide ușa, te rog.",
+      "ru": "Закрой дверь, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Spăl vasele după masă.",
+      "ru": "Я мою посуду после еды.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Bate vântul.",
+      "ru": "Дует ветер.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Care este vârsta ta?",
+      "ru": "Сколько тебе лет?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Vecinul meu locuiește la etajul doi.",
+      "ru": "Мой сосед живёт на втором этаже.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Azi sunt vesel.",
+      "ru": "Сегодня я весел.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Vreau apă.",
+      "ru": "Я хочу воды.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Cum este vremea?",
+      "ru": "Какая погода?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Ceai fără zahăr, vă rog.",
+      "ru": "Чай без сахара, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Azi este o zi caldă.",
+      "ru": "Сегодня тёплый день.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Caut un abonament pentru sală.",
+      "ru": "Я ищу абонемент в зал.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "De aceea am ajuns târziu.",
+      "ru": "Поэтому я пришёл поздно.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Acum studiez româna.",
+      "ru": "Сейчас я изучаю румынский.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Trebuie să ajung la aeroport dimineața.",
+      "ru": "Мне нужно добраться в аэропорт утром.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Am ajuns acasă înainte de zece.",
+      "ru": "Я добрался домой до десяти.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Este o alegere bună pentru mine.",
+      "ru": "Это хороший выбор для меня.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Trebuie să amân întâlnirea.",
+      "ru": "Мне нужно отложить встречу.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Am antrenament după lucru.",
+      "ru": "У меня тренировка после работы.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Nu vreau să anulez întâlnirea, doar să schimb ora.",
+      "ru": "Я не хочу отменять встречу, только изменить время.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Cursa de seară este anulată.",
+      "ru": "Вечерний рейс отменён.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Aparatul nu funcționează de ieri.",
+      "ru": "Прибор не работает со вчерашнего дня.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Cheia aparține vecinei.",
+      "ru": "Ключ принадлежит соседке.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Mai întâi am mâncat, apoi am plecat.",
+      "ru": "Сначала я поел, затем ушёл.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Becul din hol nu se aprinde.",
+      "ru": "Лампочка в коридоре не загорается.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "O să aștept la intrare.",
+      "ru": "Я буду ждать у входа.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Atunci locuiam aproape de parc.",
+      "ru": "Тогда я жил возле парка.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Am un singur bagaj.",
+      "ru": "У меня только одно место багажа.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Întâlnirea a fost o bucurie pentru noi.",
+      "ru": "Встреча стала для нас радостью.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Îi ofer un cadou unei prietene.",
+      "ru": "Я дарю подарок подруге.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Călătoria a fost lungă, dar plăcută.",
+      "ru": "Поездка была долгой, но приятной.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Caut portofelul; nu îl văd nicăieri.",
+      "ru": "Я ищу кошелёк; нигде его не вижу.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Nu mănânc ceapă.",
+      "ru": "Я не ем лук.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Am trimis o cerere prin formular.",
+      "ru": "Я отправил заявку через форму.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Scaunul acesta este comod.",
+      "ru": "Этот стул удобный.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Compar cele două abonamente.",
+      "ru": "Я сравниваю два абонемента.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Am completat formularul ieri.",
+      "ru": "Я заполнил форму вчера.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Aștept o confirmare prin mesaj.",
+      "ru": "Я жду подтверждение сообщением.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Ce conține această salată?",
+      "ru": "Что содержит этот салат?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Vă rog să trimiteți o copie a facturii.",
+      "ru": "Пожалуйста, пришлите копию счёта.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "În copilărie mergeam des la bunici.",
+      "ru": "В детстве я часто ездил к бабушке и дедушке.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Aveți și altă culoare?",
+      "ru": "Есть и другой цвет?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "O cunosc pe sora vecinului.",
+      "ru": "Я знаю сестру соседа.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Când are loc cursul?",
+      "ru": "Когда проходит курс?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Dacă plouă, mergem la muzeu.",
+      "ru": "Если дождь, пойдём в музей.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Tehnicianul a găsit o defecțiune.",
+      "ru": "Специалист обнаружил неисправность.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Cine este destinatarul mesajului?",
+      "ru": "Кто адресат сообщения?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Care este destinația călătoriei?",
+      "ru": "Какой пункт назначения поездки?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Sunt disponibil după ora patru.",
+      "ru": "Я свободен после четырёх.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Mă doare mâna stângă.",
+      "ru": "У меня болит левая рука.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Ce document este necesar?",
+      "ru": "Какой документ необходим?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Doriți să veniți la cafea joi?",
+      "ru": "Хотите прийти на кофе в четверг?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Care este durata vizitei?",
+      "ru": "Какова длительность визита?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Durerea a început ieri seară.",
+      "ru": "Боль началась вчера вечером.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Am făcut o excursie cu prietenii.",
+      "ru": "Мы съездили с друзьями на экскурсию.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Puteți da un exemplu?",
+      "ru": "Можете привести пример?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "A fost o experiență nouă pentru mine.",
+      "ru": "Это был новый опыт для меня.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Factura a ajuns prin e-mail.",
+      "ru": "Счёт пришёл по электронной почте.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Aveți supă fără carne?",
+      "ru": "У вас есть суп без мяса?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "La final amestecă totul.",
+      "ru": "В конце перемешай всё.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Îi dau Mariei o floare.",
+      "ru": "Я дарю Марии цветок.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Internetul nu funcționează de dimineață.",
+      "ru": "Интернет не работает с утра.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Geanta aceasta este a mea.",
+      "ru": "Эта сумка моя.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Nu mă grăbesc, am timp.",
+      "ru": "Я не тороплюсь, у меня есть время.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Cred că este o greșeală pe bon.",
+      "ru": "Думаю, в чеке ошибка.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Numărul de telefon este greșit.",
+      "ru": "Номер телефона неверный.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Caut o sală mai ieftină.",
+      "ru": "Я ищу зал подешевле.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Interfonul nu se aude bine.",
+      "ru": "Домофон плохо слышно.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Sunt acasă în intervalul zece–douăsprezece.",
+      "ru": "Я дома в промежутке с десяти до двенадцати.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Mă îmbrac după micul dejun.",
+      "ru": "Я одеваюсь после завтрака.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Ce pot îmbunătăți?",
+      "ru": "Что я могу улучшить?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Am luat cartea cu împrumut de la un prieten.",
+      "ru": "Я взял книгу почитать у друга.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "La început nu am înțeles ora.",
+      "ru": "Вначале я не понял время.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Trimit mesajul cu întârziere.",
+      "ru": "Я отправляю сообщение с опозданием.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "M-am întors acasă pentru telefon.",
+      "ru": "Я вернулся домой за телефоном.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Am cumpărat biletul de întoarcere.",
+      "ru": "Я купил обратный билет.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Puteți repeta întrebarea?",
+      "ru": "Можете повторить вопрос?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Adaugă o lingură de ulei.",
+      "ru": "Добавь столовую ложку масла.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Mașina de spălat nu pornește.",
+      "ru": "Стиральная машина не запускается.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Țin biletul în mâna dreaptă.",
+      "ru": "Я держу билет в правой руке.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Putem muta întâlnirea pe joi?",
+      "ru": "Можно перенести встречу на четверг?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Nunta are loc sâmbătă.",
+      "ru": "Свадьба состоится в субботу.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Am obiceiul să merg pe jos după lucru.",
+      "ru": "У меня привычка гулять пешком после работы.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "După călătorie am simțit multă oboseală.",
+      "ru": "После поездки я почувствовал сильную усталость.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Am nevoie de odihnă după drum.",
+      "ru": "После дороги мне нужен отдых.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Prefer să mă odihnesc acasă.",
+      "ru": "Я предпочитаю отдыхать дома.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Îi ofer Anei o carte.",
+      "ru": "Я дарю Ане книгу.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Avem două opțiuni pentru seară.",
+      "ru": "У нас два варианта на вечер.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Mâine verific orarul.",
+      "ru": "Завтра проверю расписание.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Pașaportul meu este în geantă.",
+      "ru": "Мой паспорт в сумке.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Putem face o pauză de zece minute?",
+      "ru": "Можно сделать десятиминутный перерыв?",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Acesta este telefonul meu personal.",
+      "ru": "Это мой личный телефон.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Prefer ceva puțin picant.",
+      "ru": "Я предпочитаю что-то немного острое.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Îmi place cadoul tău.",
+      "ru": "Мне нравится твой подарок.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Accept cu plăcere invitația.",
+      "ru": "С удовольствием принимаю приглашение.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "La ce oră este plecarea?",
+      "ru": "Во сколько отправление?",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Portofelul meu este în geantă.",
+      "ru": "Мой кошелёк в сумке.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am povestit despre excursie.",
+      "ru": "Я рассказал о поездке.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Profesoara predă româna.",
+      "ru": "Преподавательница преподаёт румынский.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Prefer să lucrez dimineața.",
+      "ru": "Я предпочитаю работать утром.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Îl cunosc pe prietenul Anei.",
+      "ru": "Я знаю друга Аны.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am primit cheia de la vecin.",
+      "ru": "Я получил ключ от соседа.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Care sunt regulile blocului?",
+      "ru": "Какие правила в доме?",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Puteți vorbi mai rar?",
+      "ru": "Можете говорить медленнее?",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Este o idee rea.",
+      "ru": "Это плохая идея.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Aștept o confirmare pentru reparație.",
+      "ru": "Я жду подтверждение по ремонту.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Unde trebuie să semnez?",
+      "ru": "Где мне нужно подписать?",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Unde pun semnătura?",
+      "ru": "Где поставить подпись?",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "La sfârșit vom confirma planul.",
+      "ru": "В конце мы подтвердим план.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Care este ora de sosire?",
+      "ru": "Каково время прибытия?",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Sunt surprinsă de veste.",
+      "ru": "Я удивлена новостью.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Vizita prietenilor a fost o surpriză.",
+      "ru": "Визит друзей был неожиданностью.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am o ședință la zece.",
+      "ru": "У меня совещание в десять.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Mi-a fost teamă când am auzit zgomotul.",
+      "ru": "Мне стало страшно, когда я услышал шум.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Care este termenul pentru răspuns?",
+      "ru": "Какой срок для ответа?",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am terminat lucrul la cinci.",
+      "ru": "Я закончил работу в пять.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Îi trimit vecinei un mesaj.",
+      "ru": "Я отправляю соседке сообщение.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am uitat telefonul acasă.",
+      "ru": "Я забыл телефон дома.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am uitat o umbrelă în tren.",
+      "ru": "Я забыл зонтик в поезде.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "În vacanță aveam timp pentru plimbări.",
+      "ru": "В отпуске у меня было время на прогулки.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Vărul meu se numește Dan.",
+      "ru": "Моего двоюродного брата зовут Дан.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Vreau să verific numărul cererii.",
+      "ru": "Я хочу проверить номер заявки.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Vizita este mâine după prânz.",
+      "ru": "Визит завтра после обеда.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am auzit un zgomot lângă ușă.",
+      "ru": "Я услышал шум возле двери.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Vreau să dezvolt această abilitate.",
+      "ru": "Я хочу развить этот навык.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Accept propunerea dacă putem termina la timp.",
+      "ru": "Я принимаю предложение, если мы можем закончить вовремя.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Sunt de acord cu tine în privința orei.",
+      "ru": "Я согласен с тобой по поводу времени.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Administrația a răspuns după o săptămână.",
+      "ru": "Администрация ответила через неделю.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am pus afișul lângă intrare.",
+      "ru": "Я разместил афишу у входа.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am o amintire frumoasă din prima săptămână la București.",
+      "ru": "У меня хорошее воспоминание о первой неделе в Бухаресте.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Anexez o copie a mesajului la cerere.",
+      "ru": "Я прилагаю к заявлению копию сообщения.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Anunțul nu precizează ora exactă.",
+      "ru": "В объявлении не указано точное время.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am pierdut un apel în timpul întâlnirii.",
+      "ru": "Я пропустил звонок во время встречи.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Diana apreciază atmosfera evenimentului.",
+      "ru": "Диана ценит атмосферу мероприятия.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Argumentul are nevoie de un exemplu.",
+      "ru": "Аргументу нужен пример.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Articolul prezintă două păreri despre aceeași schimbare.",
+      "ru": "Статья представляет два мнения об одном изменении.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Aș dori să particip la un atelier de fotografie.",
+      "ru": "Я хотел бы участвовать в мастер-классе по фотографии.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Un avantaj este că putem merge pe jos.",
+      "ru": "Одно преимущество в том, что мы можем дойти пешком.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Merg la bibliotecă pentru că acolo pot citi în liniște.",
+      "ru": "Я иду в библиотеку, потому что там можно спокойно читать.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Verific cererea prin alt canal.",
+      "ru": "Проверяю заявку по другому каналу.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Nu știm cauza schimbării.",
+      "ru": "Мы не знаем причину изменения.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Chiria include internetul.",
+      "ru": "Арендная плата включает интернет.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Chitanța arată altă sumă.",
+      "ru": "Квитанция показывает другую сумму.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am nevoie de un răspuns clar.",
+      "ru": "Мне нужен ясный ответ.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Aș dori să clarific o problemă.",
+      "ru": "Я хотел бы прояснить одну проблему.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Un coleg de la birou mi-a explicat problema.",
+      "ru": "Коллега из офиса объяснил мне проблему.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am ajuns la un compromis: începem mai târziu.",
+      "ru": "Мы пришли к компромиссу: начинаем позже.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Concluzia propune un prim pas mic.",
+      "ru": "Вывод предлагает небольшой первый шаг.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Putem muta întâlnirea cu o condiție: să terminăm la timp.",
+      "ru": "Мы можем перенести встречу при одном условии: закончить вовремя.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "La consultație am explicat cronologia.",
+      "ru": "На консультации я объяснил хронологию.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Aș dori să citesc contractul înainte să îl discutăm.",
+      "ru": "Я хотел бы прочитать договор перед обсуждением.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Nu am înțeles tot conținutul mesajului.",
+      "ru": "Я понял не всё содержание сообщения.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Voi corecta adresa înainte de trimitere.",
+      "ru": "Я исправлю адрес перед отправкой.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Suma nu corespunde documentului.",
+      "ru": "Сумма не соответствует документу.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Citesc un articol despre cultura orașului.",
+      "ru": "Я читаю статью о культуре города.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Încă nu am luat o decizie.",
+      "ru": "Я ещё не принял решение.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am descris defectul în mesaj.",
+      "ru": "Я описал неисправность в сообщении.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Ora depinde de programul colegei.",
+      "ru": "Время зависит от расписания коллеги.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Așteptăm devizul înainte de lucrare.",
+      "ru": "Мы ждём смету до начала работы.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Sunt în dezacord cu această idee, dar vreau să o discutăm.",
+      "ru": "Я не согласен с этой идеей, но хочу её обсудить.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Principalul dezavantaj este distanța.",
+      "ru": "Главный недостаток — расстояние.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Care este diferența dintre cele două variante?",
+      "ru": "В чём разница между двумя вариантами?",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Filmul mi s-a părut dinamic.",
+      "ru": "Фильм показался мне динамичным.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Distanța influențează alegerea transportului.",
+      "ru": "Расстояние влияет на выбор транспорта.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am pus toate copiile în dosar.",
+      "ru": "Я положил все копии в папку.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Echipa a discutat noul tabel.",
+      "ru": "Команда обсудила новую таблицу.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Schimbarea a avut un efect pozitiv.",
+      "ru": "Изменение оказало положительное влияние.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am găsit o eroare în datele introduse.",
+      "ru": "Я нашёл ошибку во введённых данных.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Prima etapă este verificarea datelor.",
+      "ru": "Первый этап — проверка данных.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Explicația colegei m-a ajutat.",
+      "ru": "Объяснение коллеги мне помогло.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am vizitat expoziția în timpul așteptării.",
+      "ru": "Мы посетили выставку во время ожидания.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Nu înțeleg această expresie în context.",
+      "ru": "Я не понимаю это выражение в контексте.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Cursul oferă feedback la exerciții.",
+      "ru": "Курс даёт обратную связь по упражнениям.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Salvăm fișierul înainte de schimbări.",
+      "ru": "Мы сохраняем файл перед изменениями.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "La gară am auzit anunțul.",
+      "ru": "На вокзале мы услышали объявление.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Meșterul a verificat garnitura.",
+      "ru": "Мастер проверил уплотнитель.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Ghidul a răspuns la întrebări.",
+      "ru": "Гид ответил на вопросы.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Dacă plouă, ne întâlnim în hol.",
+      "ru": "Если пойдёт дождь, встретимся в холле.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Care este ideea principală a articolului?",
+      "ru": "Какова главная мысль статьи?",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Indicatorul este greu de citit.",
+      "ru": "Указатель трудно прочитать.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Aș dori o informație despre program.",
+      "ru": "Я хотел бы получить информацию о расписании.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Instalarea era planificată luni.",
+      "ru": "Установка была назначена на понедельник.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am notat instrucțiunea primită.",
+      "ru": "Я записал полученную инструкцию.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am un interes deosebit pentru istoria cartierului.",
+      "ru": "Я интересуюсь историей района.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "La interviu am dat un exemplu precis.",
+      "ru": "На собеседовании я привёл точный пример.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "I-am împrumutat Anei o carte.",
+      "ru": "Я одолжил Ане книгу.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Meșterul va înlocui garnitura joi.",
+      "ru": "Мастер заменит уплотнитель в четверг.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Îi înmânez destinatarului copia cererii.",
+      "ru": "Я вручаю адресату копию заявления.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Întreb ce fac după înregistrare.",
+      "ru": "Спрашиваю, что делать после регистрации.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Ce s-a întâmplat după ce ai plecat?",
+      "ru": "Что случилось после твоего ухода?",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Vreau să povestesc o întâmplare de ieri.",
+      "ru": "Я хочу рассказать об одном вчерашнем случае.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Clădirea are nevoie de lucrări de întreținere.",
+      "ru": "Зданию нужны работы по обслуживанию.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am cerut o lămurire despre întrebare.",
+      "ru": "Я попросил разъяснения по вопросу.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Vă scriu în legătură cu mesajul de ieri.",
+      "ru": "Пишу вам в связи со вчерашним сообщением.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Avem o limită de timp pentru discuție.",
+      "ru": "У нас есть ограничение по времени на обсуждение.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Locuitorii au propus o verificare.",
+      "ru": "Жители предложили провести проверку.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Majoritatea colegilor preferă sâmbăta.",
+      "ru": "Большинство коллег предпочитает субботу.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Un moment, vă rog.",
+      "ru": "Минутку, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Nu cunosc motivul întârzierii.",
+      "ru": "Я не знаю причины опоздания.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am primit o veste neașteptată.",
+      "ru": "Я получил неожиданную весть.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Este necesar să confirmăm ziua.",
+      "ru": "Необходимо подтвердить день.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Putem negocia ora, dar nu durata întâlnirii.",
+      "ru": "Время можно согласовать, но не продолжительность встречи.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am ascultat obiecția despre oră.",
+      "ru": "Я выслушал возражение насчёт времени.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am o obișnuință nouă după mutare.",
+      "ru": "После переезда у меня появилась новая привычка.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Vreau să clarific obligațiile fiecărei persoane.",
+      "ru": "Я хочу прояснить обязанности каждого человека.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am observat că ușa era deschisă.",
+      "ru": "Я заметил, что дверь была открыта.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Opinia autorului nu este un fapt verificat.",
+      "ru": "Мнение автора — не проверенный факт.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Aș avea nevoie de orientare la început.",
+      "ru": "Мне в начале понадобится введение в работу.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Originalul rămâne la mine.",
+      "ru": "Оригинал остаётся у меня.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Paragraful lipsește din a doua versiune.",
+      "ru": "Абзаца нет во второй версии.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Oricine poate participa la discuție.",
+      "ru": "Любой может участвовать в обсуждении.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am observat o pată pe perete.",
+      "ru": "Я заметил пятно на стене.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "După părerea mea, ideea merită discutată.",
+      "ru": "По-моему, идею стоит обсудить.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Păstrez originalul într-un loc sigur.",
+      "ru": "Я храню оригинал в надёжном месте.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "În perioada aceea locuiam cu un coleg.",
+      "ru": "В тот период я жил с коллегой.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Personajul își schimbă opinia.",
+      "ru": "Персонаж меняет своё мнение.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Există posibilitatea să mutăm întâlnirea?",
+      "ru": "Есть ли возможность перенести встречу?",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am ascultat poziția vecinei.",
+      "ru": "Я выслушал позицию соседки.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Puteți preciza ora exactă?",
+      "ru": "Вы можете уточнить точное время?",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Ai vreo preferință pentru ziua întâlnirii?",
+      "ru": "Есть ли у тебя предпочтение по дню встречи?",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Presupun că întâlnirea rămâne vineri, dar voi verifica.",
+      "ru": "Предполагаю, что встреча остаётся на пятницу, но я проверю.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Metroul este mai previzibil dimineața.",
+      "ru": "Метро утром более предсказуемо.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Clubul a fost un prilej să cunosc vecini.",
+      "ru": "Клуб стал поводом познакомиться с соседями.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Prioritatea mea este drumul scurt.",
+      "ru": "Мой приоритет — короткая дорога.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Îți explic procesul în trei etape.",
+      "ru": "Объясню тебе процесс в три этапа.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Proiectul are patru sarcini diferite.",
+      "ru": "В проекте четыре разные задачи.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am vorbit cu proprietarul apartamentului.",
+      "ru": "Я говорил с владельцем квартиры.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Casa aceasta este proprietatea mea.",
+      "ru": "Этот дом — моя собственность.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Ana își caută propriile chei, nu cheile Mariei.",
+      "ru": "Ана ищет свои собственные ключи, а не ключи Марии.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Aș propune să verificăm mai întâi sala.",
+      "ru": "Я бы предложил сначала проверить зал.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Aș vrea să fac o propunere.",
+      "ru": "Я хотел бы сделать предложение.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am ales două sesiuni de recapitulare.",
+      "ru": "Я выбрал два занятия по повторению.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Recenzia descrie și drumul până acolo.",
+      "ru": "Отзыв описывает и дорогу туда.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Recepționera a verificat condițiile.",
+      "ru": "Сотрудница ресепшена проверила условия.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am trimis o reclamație în care descriu problema.",
+      "ru": "Я отправил жалобу, в которой описываю проблему.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Aș recomanda muzeul unui prieten.",
+      "ru": "Я бы порекомендовал музей другу.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Puteți reformula întrebarea, vă rog?",
+      "ru": "Вы можете переформулировать вопрос, пожалуйста?",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "A refuzat politicos invitația.",
+      "ru": "Он вежливо отклонил приглашение.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Autorul relatează o întâmplare din copilărie.",
+      "ru": "Автор рассказывает о случае из детства.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am o relație bună cu vecinii.",
+      "ru": "У меня хорошие отношения с соседями.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Încercăm să remediem problema de legătură.",
+      "ru": "Мы пытаемся устранить проблему со связью.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Cine este responsabil de confirmarea orei?",
+      "ru": "Кто отвечает за подтверждение времени?",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am reușit să explic ideea fără ajutor.",
+      "ru": "Мне удалось объяснить идею без помощи.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Folosesc o sticlă reutilizabilă.",
+      "ru": "Я пользуюсь многоразовой бутылкой.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Rezultatul discuției a fost o schimbare de program.",
+      "ru": "Итогом обсуждения стало изменение программы.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Rezum articolul fără să adaug părerea mea.",
+      "ru": "Я кратко излагаю статью, не добавляя своего мнения.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am făcut un rezumat în trei propoziții.",
+      "ru": "Я сделал краткое изложение в трёх предложениях.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Planul reduce risipa de alimente.",
+      "ru": "План сокращает потери продуктов.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Caut un rol potrivit experienței mele.",
+      "ru": "Я ищу роль, подходящую к моему опыту.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Romanul dezvăluie motivul treptat.",
+      "ru": "Роман постепенно раскрывает мотив.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am făcut o schimbare de plan înainte să plec.",
+      "ru": "Я изменил план перед уходом.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Scopul întâlnirii este să clarificăm problema.",
+      "ru": "Цель встречи — прояснить проблему.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Senzația s-a schimbat ieri.",
+      "ru": "Ощущение изменилось вчера.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Sunt la serviciu până după-amiază.",
+      "ru": "Я на работе до второй половины дня.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am trimis o sesizare despre indicator.",
+      "ru": "Я отправил обращение по поводу указателя.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Descriu simptomul fără să ghicesc cauza.",
+      "ru": "Я описываю симптом, не гадая о причине.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Trebuie să găsim o soluție pentru zgomot.",
+      "ru": "Нужно найти решение проблемы шума.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Al doilea apartament este mai spațios.",
+      "ru": "Вторая квартира просторнее.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Ioana apreciază spațiul din locuință.",
+      "ru": "Иоана ценит пространство в жилье.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Aș vrea să merg la un spectacol în weekend.",
+      "ru": "Я хотел бы сходить на спектакль в выходные.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Stabilim ora după răspunsurile vecinilor.",
+      "ru": "Мы назначаем время по ответам соседей.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Fiecare are un stil de viață diferit.",
+      "ru": "У каждого свой образ жизни.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Ultima scenă sugerează o apropiere.",
+      "ru": "Последняя сцена намекает на сближение.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Nu știu dacă există o taxă suplimentară.",
+      "ru": "Не знаю, есть ли дополнительная плата.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Nu cunosc sursa acestei informații.",
+      "ru": "Я не знаю источника этой информации.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Mesajul pare suspect din cauza grabei.",
+      "ru": "Сообщение кажется подозрительным из-за спешки.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am citit o știre despre cartier.",
+      "ru": "Я прочитал новость о районе.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Discuția a devenit tensionată.",
+      "ru": "Обсуждение стало напряжённым.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Îi transmit proprietarului întrebarea ta.",
+      "ru": "Передаю владельцу твой вопрос.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Compar două trasee spre curs.",
+      "ru": "Я сравниваю два маршрута до курса.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "În trecut mergeam mai des la birou.",
+      "ru": "Раньше я чаще ходил в офис.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Aș dori să văd și o altă variantă.",
+      "ru": "Я хотел бы увидеть и другой вариант.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "După verificare vom decide pasul următor.",
+      "ru": "После проверки мы решим следующий шаг.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am trimis versiunea corectă echipei.",
+      "ru": "Я отправил правильную версию команде.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Accesul la înregistrări aparține doar echipei desemnate.",
+      "ru": "Доступ к записям имеет только назначенная команда.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Intrarea fără trepte este accesibilă mai multor vizitatori.",
+      "ru": "Вход без ступенек доступен большему числу посетителей.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Accesibilitatea spațiului contează pentru mai multe grupuri.",
+      "ru": "Доступность пространства важна для разных групп.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Programul actual diferă de cel anterior.",
+      "ru": "Нынешняя программа отличается от предыдущей.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Vin mai târziu, adică după întâlnire.",
+      "ru": "Я приду позже, то есть после встречи.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Vom ajusta ritmul după prima lună.",
+      "ru": "Мы скорректируем темп после первого месяца.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am înțeles replica drept o aluzie la tabel.",
+      "ru": "Я понял реплику как намёк на таблицу.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Ambiguitatea dispare dacă numim persoana.",
+      "ru": "Двусмысленность исчезает, если назвать человека.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Amenajarea curții ar trebui discutată cu locatarii.",
+      "ru": "Обустройство двора следует обсудить с жильцами.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Anexa mi-a trimis-o separat.",
+      "ru": "Приложение он прислал мне отдельно.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am consultat versiunea anterioară.",
+      "ru": "Я посмотрел предыдущую версию.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Coordonatoarea aprobă textul după verificare.",
+      "ru": "Координаторка утверждает текст после проверки.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Argumentarea include o obiecție și un răspuns.",
+      "ru": "Аргументация включает возражение и ответ.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Ada a găsit raportul arhivat.",
+      "ru": "Ада нашла архивированный отчёт.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Mirela nu a asistat la anunț.",
+      "ru": "Мирела не присутствовала при объявлении.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Asocierea dintre program și înscrieri nu dovedește cauza.",
+      "ru": "Связь между программой и записями не доказывает причину.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Avem mari așteptări de la acest proiect.",
+      "ru": "У нас большие ожидания от этого проекта.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Atitudinea deschisă a făcut discuția mai ușoară.",
+      "ru": "Открытое отношение облегчило обсуждение.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Nu atribui întregul rezultat unei singure persoane.",
+      "ru": "Я не приписываю весь результат одному человеку.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Autocorectarea a fost posibilă după ce am identificat cauza.",
+      "ru": "Самокоррекция стала возможной после того, как я нашёл причину.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Automatizarea primei etape nu elimină verificarea.",
+      "ru": "Автоматизация первого этапа не отменяет проверки.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Treptele sunt o barieră pe ruta scurtă.",
+      "ru": "Ступеньки — препятствие на коротком маршруте.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Candidata a descris rolul ei în echipă.",
+      "ru": "Кандидатка описала свою роль в команде.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Cauzalitatea nu rezultă doar din ordinea evenimentelor.",
+      "ru": "Причинность не следует только из порядка событий.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Certificatul nu garantează un loc de muncă.",
+      "ru": "Сертификат не гарантирует рабочего места.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Nu pot vorbi cu certitudine despre cauza întârzierii.",
+      "ru": "Я не могу с уверенностью говорить о причине опоздания.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am cerut o clarificare înainte de a răspunde.",
+      "ru": "Я попросил уточнения, прежде чем отвечать.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Coerența textului depinde de legătura dintre idei.",
+      "ru": "Связность текста зависит от связи между идеями.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Expresia este colocvială, nu neapărat nepoliticoasă.",
+      "ru": "Выражение разговорное, но не обязательно невежливое.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Avem nevoie de un număr comparabil pentru fiecare perioadă.",
+      "ru": "Нам нужно сопоставимое число за каждый период.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Daria propune o sesiune nouă ca posibilă compensație.",
+      "ru": "Дария предлагает новую сессию как возможную компенсацию.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Ce competență vrem să dezvoltăm prin această sarcină?",
+      "ru": "Какую компетенцию мы хотим развить этим заданием?",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Completarea formularului durează cât este necesar pentru verificare.",
+      "ru": "Заполнение формуляра длится столько, сколько нужно для проверки.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Sprijinul meu este condiționat de rezultatul testului.",
+      "ru": "Моя поддержка зависит от результата теста.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Confidențialitatea cere un acces limitat la listă.",
+      "ru": "Конфиденциальность требует ограниченного доступа к списку.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Nu anticipasem toate consecințele schimbării.",
+      "ru": "Я не предвидел всех последствий изменения.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
+      "word": "Am comparat consumul în aceleași condiții.",
+      "ru": "Мы сравнили потребление в одинаковых условиях.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Nu contest obiectivul, ci metoda propusă.",
+      "ru": "Я оспариваю не цель, а предложенный метод.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Sensul depinde de context.",
+      "ru": "Значение зависит от контекста.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Contraargumentul se referă la alt criteriu.",
+      "ru": "Контраргумент относится к другому критерию.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Am convenit asupra unui test de o lună.",
+      "ru": "Мы договорились о месячном тесте.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Am ales un criteriu observabil pentru discuție.",
+      "ru": "Я выбрал наблюдаемый критерий для обсуждения.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Am reconstruit cronologia din mesajele păstrate.",
+      "ru": "Мы восстановили хронологию по сохранившимся сообщениям.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Nu putem deduce ora anunțului din ora intrării.",
+      "ru": "Мы не можем вывести время объявления из времени входа.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Când am ajuns, sala era deja deschisă.",
+      "ru": "Когда мы пришли, зал был уже открыт.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Exemplul nu demonstrează că regula funcționează mereu.",
+      "ru": "Пример не доказывает, что правило работает всегда.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Depozitarea bicicletelor ar ocupa jumătate din cameră.",
+      "ru": "Хранение велосипедов заняло бы полкомнаты.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Am depus cererea prin canalul indicat în exercițiu.",
+      "ru": "Я подал заявление через указанный в упражнении канал.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Descrierea turului includea vizita la atelier.",
+      "ru": "В описание тура входило посещение мастерской.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Un deșeu poate proveni și din ambalaj.",
+      "ru": "Отходом может стать и упаковка.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Mai avem de clarificat un detaliu.",
+      "ru": "Нам осталось уточнить одну деталь.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Un recipient deteriorat intră în evaluare.",
+      "ru": "Повреждённая ёмкость идёт на оценку.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Disponibilitatea sălii trebuie verificată.",
+      "ru": "Доступность зала нужно проверить.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Uneori aleg un material pentru divertisment, nu pentru analiză.",
+      "ru": "Иногда я выбираю материал для развлечения, а не для анализа.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Nu avem o dovadă că mesajul a fost citit.",
+      "ru": "У нас нет доказательства, что сообщение прочитали.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Discuția despre educație include și accesul la resurse.",
+      "ru": "Разговор об образовании включает и доступ к ресурсам.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Coordonatoarea confirmă schimbările esențiale.",
+      "ru": "Координатор подтверждает существенные изменения.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Ana nu are o estimare a costului.",
+      "ru": "У Аны нет оценки стоимости.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Eșantionul nu include toate grupurile de locatari.",
+      "ru": "Выборка не включает все группы жильцов.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Voi evalua textul după trei criterii.",
+      "ru": "Я оценю текст по трём критериям.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "O eventuală extindere ar necesita o discuție nouă.",
+      "ru": "Возможное расширение потребовало бы нового обсуждения.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Am numit explicit persoana responsabilă.",
+      "ru": "Я явно назвал ответственное лицо.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Pauza lungă arată ezitarea personajului.",
+      "ru": "Долгая пауза показывает колебание героя.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Fezabilitatea testului depinde de personalul disponibil.",
+      "ru": "Осуществимость теста зависит от доступного персонала.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Formularea poate fi interpretată în două feluri.",
+      "ru": "Формулировку можно истолковать двояко.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Adresa de contact poate identifica participantul.",
+      "ru": "Контактный адрес может идентифицировать участника.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Impactul trebuie comparat pe aceeași perioadă.",
+      "ru": "Воздействие нужно сравнивать за один и тот же период.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Vreau să pot explica independent decizia.",
+      "ru": "Я хочу уметь объяснить решение самостоятельно.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Propunerea se referă la infrastructura cartierului.",
+      "ru": "Предложение относится к инфраструктуре района.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Nu pot deduce intenția doar dintr-un cuvânt.",
+      "ru": "Я не могу вывести намерение из одного слова.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Ana a interpretat mesajul ca pe o critică.",
+      "ru": "Ана истолковала сообщение как критику.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Intriga urmărește trei vecini și sala lor.",
+      "ru": "Сюжет следует за тремя соседями и их залом.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Discutăm un caz ipotetic, nu un incident real.",
+      "ru": "Мы обсуждаем гипотетический случай, а не реальный инцидент.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Aceasta este o ipoteză care trebuie verificată.",
+      "ru": "Это гипотеза, которую нужно проверить.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Contextul sugerează ironie, dar replica izolată rămâne ambiguă.",
+      "ru": "Контекст подсказывает иронию, но отдельная реплика остаётся неоднозначной.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "În acele împrejurări, aș fi cerut ajutor.",
+      "ru": "В тех обстоятельствах я бы попросил помощи.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Înscrierea nu este confirmată doar printr-un apel.",
+      "ru": "Запись не подтверждается одним звонком.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "O întrerupere poate îngreuna studiul.",
+      "ru": "Перерыв может затруднить учёбу.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Înțelegerea mesajului depinde și de context.",
+      "ru": "Понимание сообщения зависит и от контекста.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Învățarea include încercări și corectarea lor.",
+      "ru": "Обучение включает попытки и их исправление.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Concluzia are nevoie de o justificare mai clară.",
+      "ru": "Выводу нужно более чёткое обоснование.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Un locatar a cerut o estimare a costurilor.",
+      "ru": "Один жилец попросил оценку затрат.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Un martor a văzut ușa deschisă.",
+      "ru": "Один свидетель видел открытую дверь.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "O măsură clară trebuie folosită în ambele luni.",
+      "ru": "В оба месяца нужно использовать чёткую меру.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Impactul asupra mediului trebuie definit prin criterii clare.",
+      "ru": "Воздействие на окружающую среду нужно определять по чётким критериям.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Am inclus nevoile persoanelor cu mobilitate redusă.",
+      "ru": "Мы учли потребности людей с ограниченной подвижностью.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Moderatorul a cerut un rezumat.",
+      "ru": "Ведущий попросил краткое изложение.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Mai mult nu înseamnă neapărat mai bine.",
+      "ru": "Больше не обязательно значит лучше.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Neconcordanța privește atelierul promis și ruta reală.",
+      "ru": "Расхождение касается обещанной мастерской и реального маршрута.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Anunțul rămâne neconfirmat până la răspuns.",
+      "ru": "Объявление остаётся неподтверждённым до ответа.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Neînțelegerea pornise de la un mesaj incomplet.",
+      "ru": "Недопонимание началось с неполного сообщения.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Am răspuns la o întrebare neprevăzută.",
+      "ru": "Я ответил на непредвиденный вопрос.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Traducerea a pierdut o nuanță de îndoială.",
+      "ru": "Перевод потерял оттенок сомнения.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Obiectivul meu este să răspund fără un text pregătit.",
+      "ru": "Моя цель — отвечать без заготовленного текста.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "În acest exercițiu, câmpul marcat este obligatoriu.",
+      "ru": "В этом упражнении отмеченное поле обязательно.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Versiunea scurtă poate omite cazuri rare.",
+      "ru": "В краткой версии могут быть опущены редкие случаи.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Pasajul scurt are trepte.",
+      "ru": "В коротком переходе есть ступени.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Păi, putem verifica înainte de a decide.",
+      "ru": "Ну, мы можем проверить, прежде чем решать.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Perspectiva Elenei pornește de la liniște.",
+      "ru": "Точка зрения Елены исходит из тишины.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Pliantul descrie două trasee.",
+      "ru": "В буклете описаны два маршрута.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "O formulă de politețe nu înlocuiește o cerere clară.",
+      "ru": "Формула вежливости не заменяет чёткой просьбы.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Anunțul are nevoie de o precizare despre pauză.",
+      "ru": "Объявлению нужно уточнение о перерыве.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Până atunci, era doar o presupunere.",
+      "ru": "До тех пор это было лишь предположение.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Această prevedere este menționată în instrucțiuni.",
+      "ru": "Это положение указано в инструкции.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Centrul prioritizează confirmarea înscrierilor.",
+      "ru": "Центр отдаёт приоритет подтверждению записей.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Nu putem estima probabilitatea doar din această relatare.",
+      "ru": "Мы не можем оценить вероятность только по этому рассказу.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Procedura este explicată într-un mesaj separat.",
+      "ru": "Порядок действий объяснён в отдельном сообщении.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Progresul se vede în sarcini noi, nu doar în teme parcurse.",
+      "ru": "Прогресс виден в новых задачах, а не только в пройденных темах.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Prototipul are o pagină scurtă.",
+      "ru": "У прототипа короткая страница.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Raportul aparține organizatorilor inițiativei.",
+      "ru": "Отчёт принадлежит организаторам инициативы.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "O întârziere poate face grupul să rateze legătura.",
+      "ru": "Опоздание может заставить группу упустить пересадку.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Recalificarea cere timp pentru practică individuală.",
+      "ru": "Переобучение требует времени на индивидуальную практику.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Recepționistul a notat apelurile înregistrate.",
+      "ru": "Администратор записал зарегистрированные звонки.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Un recipient se poate deteriora.",
+      "ru": "Ёмкость может испортиться.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Dan recunoaște că invitația era neclară.",
+      "ru": "Дан признаёт, что приглашение было неясным.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Redactarea răspunsului urmează după verificarea faptelor.",
+      "ru": "Составление ответа идёт после проверки фактов.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Testul urmărește să reducă numărul paharelor aruncate.",
+      "ru": "Тест нацелен на сокращение числа выброшенных стаканов.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "O reducere pentru alt atelier este doar o alternativă propusă.",
+      "ru": "Скидка на другую мастерскую — лишь предложенная альтернатива.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Pronumele are doi referenți posibili în această frază.",
+      "ru": "У местоимения в этой фразе два возможных объекта отсылки.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Referința la mesajul anterior nu era clară.",
+      "ru": "Ссылка на предыдущее сообщение была неясной.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Am schimbat registrul pentru un destinatar nou.",
+      "ru": "Я сменил стилевой регистр для нового адресата.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Nu am niciun regret în privința acelei decizii.",
+      "ru": "Я ни о чём не сожалею по поводу того решения.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Relatarea ei includea și discuția anterioară.",
+      "ru": "Её рассказ включал и предыдущий разговор.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Argumentul este relevant pentru întrebarea discutată.",
+      "ru": "Аргумент относится к обсуждаемому вопросу.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Am rememorat discuția înainte de a scrie relatarea.",
+      "ru": "Я вспомнил разговор, прежде чем писать рассказ.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Nu sunt convins că exemplul este reprezentativ.",
+      "ru": "Я не уверен, что пример показателен.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Responsabilitatea verificării trebuie precizată.",
+      "ru": "Ответственность за проверку нужно уточнить.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Trebuie să comparăm resursele necesare pregătirii.",
+      "ru": "Нужно сравнить ресурсы, необходимые для подготовки.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Textul intră în revizie joi seara.",
+      "ru": "Текст идёт на проверку в четверг вечером.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Vom revizui ghidul după test.",
+      "ru": "Мы пересмотрим руководство после теста.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Revizuirea concluziei a păstrat limita datelor.",
+      "ru": "Пересмотр вывода сохранил ограничение данных.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Lidia a rezervat vizita la atelier.",
+      "ru": "Лидия забронировала посещение мастерской.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Ruta de rezervă nu are nicio schimbare de tren.",
+      "ru": "В запасном маршруте нет ни одной пересадки.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Ritmul primului curs cere trei seri pe săptămână.",
+      "ru": "Темп первого курса требует трёх вечеров в неделю.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Schița arată ordinea argumentelor.",
+      "ru": "Набросок показывает порядок аргументов.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Secvența pașilor pune verificarea înainte de invitație.",
+      "ru": "Последовательность шагов ставит проверку перед приглашением.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Semnalarea erorii a ajutat echipa să o corecteze.",
+      "ru": "Сообщение об ошибке помогло команде её исправить.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Fiecare semnatar a citit propunerea.",
+      "ru": "Каждый подписант прочитал предложение.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "O regulă severă poate descuraja întrebările.",
+      "ru": "Строгое правило может отбить охоту задавать вопросы.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Sinteza are cinci puncte pentru ședință.",
+      "ru": "В сводке пять пунктов для заседания.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Locatarii solicită un răspuns despre test.",
+      "ru": "Жильцы запрашивают ответ о тесте.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Solicitarea a fost transmisă echipei.",
+      "ru": "Запрос передали команде.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Susțin o probă limitată, nu o schimbare imediată.",
+      "ru": "Я выступаю за ограниченный пробный период, а не за немедленную перемену.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Tehnologia este evaluată pentru o sarcină concretă.",
+      "ru": "Технологию оценивают для конкретной задачи.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Exemplul ilustrează o tendință, fără să o dovedească peste tot.",
+      "ru": "Пример иллюстрирует тенденцию, не доказывая её везде.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Teza susține un test de o lună.",
+      "ru": "Тезис выступает за ежемесячный тест.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Tonul mesajului nu este clar fără context.",
+      "ru": "Тон сообщения без контекста неясен.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Soluția este simplă. Totuși, are un cost.",
+      "ru": "Решение простое. Однако у него есть цена.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Transferul se verifică într-o situație diferită.",
+      "ru": "Перенос проверяют в другой ситуации.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "O treaptă poate bloca accesul.",
+      "ru": "Ступенька может перекрыть доступ.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Ghidul are o trimitere către documentul complet.",
+      "ru": "В руководстве есть ссылка на полный документ.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "O verificare ulterioară a clarificat problema.",
+      "ru": "Последующая проверка прояснила проблему.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Diagrama nu indică unitatea de măsură.",
+      "ru": "Диаграмма не указывает единицу измерения.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Următorul pas este să cer feedback.",
+      "ru": "Следующий шаг — попросить обратную связь.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
       "word": "Aveți acest tricou în mărimea M?",
       "ru": "У вас есть эта футболка размера M?",
       "note": "",
@@ -115877,20 +120533,8 @@
       "source": "content/life-A1.json"
     },
     {
-      "word": "Pantalonii sunt albaștri.",
-      "ru": "Брюки синие.",
-      "note": "",
-      "source": "content/life-A1.json"
-    },
-    {
       "word": "Nu avem mărimea M, dar avem L.",
       "ru": "У нас нет M, но есть L.",
-      "note": "",
-      "source": "content/life-A1.json"
-    },
-    {
-      "word": "Pot plăti cu cardul?",
-      "ru": "Можно оплатить картой?",
       "note": "",
       "source": "content/life-A1.json"
     },
@@ -115981,12 +120625,6 @@
     {
       "word": "Cât costă acest tricou?",
       "ru": "Сколько стоит эта футболка?",
-      "note": "",
-      "source": "content/life-A1.json"
-    },
-    {
-      "word": "Plătesc în numerar.",
-      "ru": "Я плачу наличными.",
       "note": "",
       "source": "content/life-A1.json"
     },
@@ -116129,12 +120767,6 @@
       "source": "content/life-A1.json"
     },
     {
-      "word": "Nota de plată, vă rog.",
-      "ru": "Счёт, пожалуйста.",
-      "note": "",
-      "source": "content/life-A1.json"
-    },
-    {
       "word": "Cum ajung la intrare?",
       "ru": "Как добраться до входа?",
       "note": "",
@@ -116155,12 +120787,6 @@
     {
       "word": "Coborâți la prima stație.",
       "ru": "Выйдите на первой остановке.",
-      "note": "",
-      "source": "content/life-A1.json"
-    },
-    {
-      "word": "Merg cu autobuzul.",
-      "ru": "Я еду автобусом.",
       "note": "",
       "source": "content/life-A1.json"
     },
@@ -116269,12 +120895,6 @@
     {
       "word": "Unde este stația?",
       "ru": "Где остановка?",
-      "note": "",
-      "source": "content/life-A1.json"
-    },
-    {
-      "word": "Mergeți înainte.",
-      "ru": "Идите прямо.",
       "note": "",
       "source": "content/life-A1.json"
     },
@@ -116675,12 +121295,6 @@
       "source": "content/life-A1.json"
     },
     {
-      "word": "Nu înțeleg.",
-      "ru": "Я не понимаю.",
-      "note": "",
-      "source": "content/life-A1.json"
-    },
-    {
       "word": "Mai încet, vă rog.",
       "ru": "Помедленнее, пожалуйста.",
       "note": "",
@@ -117070,12 +121684,6 @@
     {
       "word": "Aș vrea un bilet dus-întors.",
       "ru": "Я хотел бы билет туда и обратно.",
-      "note": "",
-      "source": "content/life-A2.json"
-    },
-    {
-      "word": "La ce oră este plecarea?",
-      "ru": "Во сколько отправление?",
       "note": "",
       "source": "content/life-A2.json"
     },

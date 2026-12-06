@@ -1040,7 +1040,8 @@
     "alsoIds": [
       "A2.d081",
       "B1.d024",
-      "ACA.A1.14.w5"
+      "ACA.A1.14.w5",
+      "A2.d2036"
     ],
     "lemma": "adresă",
     "stress": "adrésă",
@@ -1151,7 +1152,8 @@
   {
     "id": "A1.d036",
     "alsoIds": [
-      "ACA.A1.05.w1"
+      "ACA.A1.05.w1",
+      "A2.d2019"
     ],
     "lemma": "apartament",
     "stress": "apartamént",
@@ -1209,7 +1211,8 @@
     "id": "A1.d090",
     "alsoIds": [
       "A1.d2064",
-      "ACA.A1.11.w4"
+      "ACA.A1.11.w4",
+      "A2.d2063"
     ],
     "lemma": "autobuz",
     "stress": "autobúz",
@@ -1348,7 +1351,8 @@
     "id": "A1.d2062",
     "alsoIds": [
       "A2.d095",
-      "ACA.A1.11.w7"
+      "ACA.A1.11.w7",
+      "A2.d2056"
     ],
     "lemma": "bilet",
     "stress": "bilét",
@@ -1509,7 +1513,8 @@
   {
     "id": "A1.d058",
     "alsoIds": [
-      "ACA.A1.09.w12"
+      "ACA.A1.09.w12",
+      "A2.d2066"
     ],
     "lemma": "cald",
     "stress": "cald",
@@ -1549,7 +1554,9 @@
   {
     "id": "A1.d073",
     "alsoIds": [
-      "A1.d2019"
+      "A1.d2019",
+      "A2.d2065",
+      "A2.d2020"
     ],
     "lemma": "cameră",
     "stress": "cámeră",
@@ -1754,7 +1761,8 @@
     "id": "A1.d017",
     "alsoIds": [
       "A2.d059",
-      "ACA.A1.04.w3"
+      "ACA.A1.04.w3",
+      "A2.d2067"
     ],
     "lemma": "cheie",
     "stress": "chéie",
@@ -1842,7 +1850,8 @@
       "A2.d077",
       "A2.d2088",
       "ACA.A1.14.w2",
-      "ACA.B1.09.w2"
+      "ACA.B1.09.w2",
+      "A2.d2033"
     ],
     "lemma": "colet",
     "stress": "colét",
@@ -1890,7 +1899,8 @@
       "ACA.A2.03.w10",
       "ACA.B1.03.w11",
       "ACA.B1.12.w12",
-      "ACA.B1.15.w4"
+      "ACA.B1.15.w4",
+      "A2.d2103"
     ],
     "lemma": "confirma",
     "stress": "confirmá",
@@ -1907,7 +1917,10 @@
     "example": {
       "ro": "Puteți confirma ora?",
       "ru": "Вы можете подтвердить время?"
-    }
+    },
+    "cardForms": [
+      "confirmăm"
+    ]
   },
   {
     "id": "A1.d029",
@@ -2027,9 +2040,12 @@
   },
   {
     "id": "A1.d2010",
+    "alsoIds": [
+      "B1.d086"
+    ],
     "lemma": "dată",
     "stress": "dátă",
-    "ru": "дата; раз",
+    "ru": "дата; раз; (мн. date) данные",
     "pos": "noun",
     "level": "A1",
     "theme": "time-calendar",

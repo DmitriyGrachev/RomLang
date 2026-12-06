@@ -133,7 +133,8 @@
     "alsoIds": [
       "A2.d106",
       "ACA.A1.13.w2",
-      "ACA.A2.13.w2"
+      "ACA.A2.13.w2",
+      "A2.d2074"
     ],
     "lemma": "gât",
     "stress": "gât",
@@ -196,6 +197,9 @@
   },
   {
     "id": "A1.d2026",
+    "alsoIds": [
+      "A2.d2029"
+    ],
     "lemma": "gunoi",
     "stress": "gunói",
     "ru": "мусор",
@@ -258,7 +262,8 @@
     "alsoIds": [
       "B1.d2015",
       "ACA.A1.15.w12",
-      "ACA.B1.03.w1"
+      "ACA.B1.03.w1",
+      "A2.d2016"
     ],
     "lemma": "invitație",
     "stress": "invitáție",
@@ -529,7 +534,8 @@
     "alsoIds": [
       "A2.d080",
       "ACA.A1.14.w4",
-      "ACA.A2.09.w9"
+      "ACA.A2.09.w9",
+      "A2.d2035"
     ],
     "lemma": "livrare",
     "stress": "livráre",
@@ -550,7 +556,8 @@
   {
     "id": "A1.d043",
     "alsoIds": [
-      "ACA.A2.01.w2"
+      "ACA.A2.01.w2",
+      "A2.d2006"
     ],
     "lemma": "locui",
     "stress": "locuí",
@@ -573,7 +580,8 @@
   {
     "id": "A1.d038",
     "alsoIds": [
-      "ACA.A1.06.w3"
+      "ACA.A1.06.w3",
+      "A2.d2007"
     ],
     "lemma": "lucra",
     "stress": "lucrá",
@@ -636,7 +644,8 @@
     "id": "A1.d019",
     "alsoIds": [
       "A1.d2003",
-      "ACA.A1.02.w1"
+      "ACA.A1.02.w1",
+      "A2.d2001"
     ],
     "lemma": "mamă",
     "stress": "mámă",
@@ -677,7 +686,8 @@
     "id": "A1.d024",
     "alsoIds": [
       "A1.d2023",
-      "ACA.A1.04.w5"
+      "ACA.A1.04.w5",
+      "A2.d2030"
     ],
     "lemma": "masă",
     "stress": "másă",
@@ -1099,7 +1109,9 @@
   {
     "id": "A1.d041",
     "alsoIds": [
-      "ACA.A1.13.w8"
+      "ACA.A1.13.w8",
+      "A2.d2015",
+      "A2.d2075"
     ],
     "lemma": "obosit",
     "stress": "obosít",
@@ -1389,6 +1401,10 @@
   },
   {
     "id": "A1.d2073",
+    "alsoIds": [
+      "A2.d2102",
+      "ACA.A1.12.w10"
+    ],
     "lemma": "ploua",
     "stress": "plouá",
     "ru": "идти (о дожде)",
@@ -1796,6 +1812,9 @@
   },
   {
     "id": "A1.d008",
+    "alsoIds": [
+      "A2.d2010"
+    ],
     "lemma": "română",
     "stress": "romấnă",
     "ru": "румынский язык",
@@ -2096,7 +2115,8 @@
     "alsoIds": [
       "A1.d2001",
       "ACA.A1.02.w3",
-      "ACA.A2.02.w3"
+      "ACA.A2.02.w3",
+      "A2.d2003"
     ],
     "lemma": "soră",
     "stress": "sóră",
@@ -2163,7 +2183,8 @@
     "alsoIds": [
       "A1.d2058",
       "ACA.A1.11.w1",
-      "ACA.B1.05.w8"
+      "ACA.B1.05.w8",
+      "A2.d2023"
     ],
     "lemma": "stație",
     "stress": "stáție",

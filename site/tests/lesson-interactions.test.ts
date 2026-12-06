@@ -1969,8 +1969,9 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
   assert.equal(empty, 218);
   assert.equal(authored, 473);
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
+  // Re-pinned after T1 L2: lexicon examples entered the language index (counts above unchanged).
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    '356dd4a3bf2523bc17443c4b954917f3993796ed75413be5b752b5a4480c8758');
+    '3468376e35a66a6e5a0695d2e0a51ccc8def93d1cfbd88c5146eff9231a8f4be');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);

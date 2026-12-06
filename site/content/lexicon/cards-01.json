@@ -624,7 +624,8 @@
   {
     "id": "ACA.A1.05.w12",
     "alsoIds": [
-      "ACA.A2.04.w4"
+      "ACA.A2.04.w4",
+      "A2.d2021"
     ],
     "lemma": "mobilat",
     "stress": "mobilát",
@@ -897,6 +898,9 @@
   },
   {
     "id": "ACA.A1.08.w3",
+    "alsoIds": [
+      "A2.d2037"
+    ],
     "lemma": "roșie",
     "stress": "róșie",
     "ru": "помидор",
@@ -1004,6 +1008,9 @@
   },
   {
     "id": "ACA.A1.12.w3",
+    "alsoIds": [
+      "A2.d2057"
+    ],
     "lemma": "tren",
     "stress": "tren",
     "ru": "поезд",
@@ -1199,7 +1206,8 @@
   {
     "id": "ACA.A2.06.w3",
     "alsoIds": [
-      "ACA.B1.04.w10"
+      "ACA.B1.04.w10",
+      "A2.d2031"
     ],
     "lemma": "liniște",
     "stress": "líniște",
@@ -1336,6 +1344,9 @@
   },
   {
     "id": "ACA.A2.07.w6",
+    "alsoIds": [
+      "A2.d2040"
+    ],
     "lemma": "amesteca",
     "stress": "amestecá",
     "ru": "смешивать",
@@ -1530,6 +1541,9 @@
   },
   {
     "id": "ACA.A2.02.w8",
+    "alsoIds": [
+      "A2.d2011"
+    ],
     "lemma": "bucura",
     "stress": "bucurá",
     "ru": "радоваться",
@@ -1627,6 +1641,9 @@
   },
   {
     "id": "ACA.A2.13.w7",
+    "alsoIds": [
+      "A2.d2081"
+    ],
     "lemma": "cabinet",
     "stress": "cabinét",
     "ru": "кабинет",
@@ -1878,6 +1895,9 @@
   },
   {
     "id": "ACA.A2.16.w5",
+    "alsoIds": [
+      "A2.d2096"
+    ],
     "lemma": "exersa",
     "stress": "exersá",
     "ru": "практиковать",
@@ -1939,6 +1959,9 @@
   },
   {
     "id": "ACA.A2.05.w3",
+    "alsoIds": [
+      "A2.d2022"
+    ],
     "lemma": "frigider",
     "stress": "frigidér",
     "ru": "холодильник",
@@ -2013,6 +2036,9 @@
   },
   {
     "id": "ACA.A2.14.w8",
+    "alsoIds": [
+      "A2.d2089"
+    ],
     "lemma": "ghișeu",
     "stress": "ghișéu",
     "ru": "окно обслуживания",

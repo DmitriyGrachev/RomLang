@@ -3,6 +3,10 @@
   "entries": [
     {
       "id": "ACA.A1.01.w7",
+      "alsoIds": [
+        "A1.d003",
+        "A1.d2107"
+      ],
       "lemma": "oraș",
       "stress": "oráș",
       "ru": "город",

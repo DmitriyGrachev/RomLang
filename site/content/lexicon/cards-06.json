@@ -266,24 +266,6 @@
     }
   },
   {
-    "id": "A2.d2092",
-    "lemma": "raport",
-    "stress": "rapórt",
-    "ru": "отчёт; доклад",
-    "pos": "noun",
-    "level": "A2",
-    "theme": "work",
-    "noun": {
-      "gender": "n",
-      "plural": "rapoarte",
-      "definite": "raportul"
-    },
-    "example": {
-      "ro": "Termin raportul mâine.",
-      "ru": "Закончу отчёт завтра."
-    }
-  },
-  {
     "id": "A2.d2032",
     "lemma": "regulă",
     "stress": "régulă",

@@ -353,7 +353,8 @@
   {
     "id": "B1.d025",
     "alsoIds": [
-      "ACA.A2.14.w6"
+      "ACA.A2.14.w6",
+      "A2.d2085"
     ],
     "lemma": "original",
     "stress": "originál",
@@ -1685,6 +1686,9 @@
   },
   {
     "id": "B1.d2027",
+    "alsoIds": [
+      "A2.d2069"
+    ],
     "lemma": "verificare",
     "stress": "verificáre",
     "ru": "проверка",
