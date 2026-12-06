@@ -1930,7 +1930,7 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
       assert.deepEqual(texts.map(text => matcher.romanianTextSegments(text, {chapterId: chapter.id})), segments, id);
       assert.deepEqual(texts.map(text => matcher.findRomanianPhraseMatches(text, chapter.id)), phrases, id);
       const legacyMarkup = renderToStaticMarkup(createElement(ExerciseLanguageHelp, {
-        texts, chapterId: chapter.id, translation, onHelp: navigate,
+        texts, chapterId: chapter.id, translation, onHelp: navigate, matcher,
       }));
       const legacyOffersHelp = legacyMarkup.includes('<summary>Слова и перевод задания</summary>');
       if (!legacyOffersHelp) empty++;

@@ -2,7 +2,8 @@
 
 import {Fragment, createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
-import {normalizeRomanianWord, romanianTextSegments, type RomanianGlossaryEntry} from '../../lib/course/romanian-glossary';
+import {normalizeRomanianWord, type RomanianGlossaryEntry} from '../../lib/course/glossary-match';
+import {useGlossary} from './useGlossary';
 import {loadDictionary} from '../../lib/course/content-client';
 import {createWordLookup} from '../../lib/course/word-lookup';
 import type {WordEntry} from '../../lib/course/types';
@@ -240,7 +241,9 @@ export function RomanianText({text, chapterId, className, emphasis, sentence, tr
   const dialogId = shared?.dialogId ?? localDialogId;
   const activeTrigger = shared?.activeTrigger ?? localLookup?.trigger ?? null;
   const closeLocal = useCallback(() => setLocalLookup(null), []);
-  const segments = useMemo(()=>romanianTextSegments(text, {chapterId, maskedWords, interactive}),[text,chapterId,maskedWords,interactive]);
+  const glossary = useGlossary();
+  // Plain text with the same characters until the language index has loaded.
+  const segments = useMemo(()=>glossary?glossary.romanianTextSegments(text, {chapterId, maskedWords, interactive}):[{text}],[glossary,text,chapterId,maskedWords,interactive]);
   const segmentOffset=(index:number)=>segments.slice(0,index).reduce((total,item)=>total+item.text.length,0);
   return <>
     <span className={['ro-text', className].filter(Boolean).join(' ')}>{segments.map((segment, index) => {

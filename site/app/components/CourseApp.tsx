@@ -4,6 +4,7 @@ import {Check,Cloud,ArrowRight} from 'lucide-react';
 import {useLearning,type Learning} from './useLearning';
 import {useReviewCount} from './useReviewCount';
 import {RomanianTextProvider} from './RomanianText';
+import {preloadGlossary} from './useGlossary';
 import TodayPage from '../screens/TodayPage';
 import {LessonRoute} from '../screens/lesson-route';
 import PathPage from '../screens/PathPage';
@@ -86,6 +87,8 @@ export function CourseWorkspace({learning}:{learning:Learning}){
  // The dictionary ids come from the small content index, not from the bundled catalog; 0 until it loads.
  const [dictionaryIds,setDictionaryIds]=useState<ReadonlySet<string>|null>(null);
  const [indexAttempt,setIndexAttempt]=useState(0);
+ // Fetch the language index after hydration, off the first load, so word highlights appear within a moment.
+ useEffect(()=>{const idle=window.requestIdleCallback?.bind(window)??((fn:()=>void)=>window.setTimeout(fn,200));idle(preloadGlossary);},[]);
  useEffect(()=>{
   if(!showNav||dictionaryIds)return;
   let live=true;
