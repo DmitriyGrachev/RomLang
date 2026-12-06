@@ -49,7 +49,7 @@ export function checkAcircumflex(text) {
 
 const romanianFields = entry => {
   const grammar = [entry.noun?.plural, entry.noun?.definite, entry.verb?.eu, entry.verb?.el, entry.verb?.participle, entry.adj?.f, entry.adj?.mpl, entry.adj?.fpl];
-  return [entry.lemma, entry.stress, entry.example?.ro, ...grammar].filter(nonEmpty);
+  return [entry.lemma, entry.stress, entry.example?.ro, ...grammar, ...(Array.isArray(entry.cardForms) ? entry.cardForms : [])].filter(nonEmpty);
 };
 
 /** Stem used to find the lemma or one of its forms in the example. */
@@ -207,6 +207,13 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
           else if (!cardMatches(other, 'alsoIds')) error(`alsoIds ${id}: card word «${other.word}» has a different lemma than «${entry.lemma}»`);
         }
       }
+      if (entry.cardForms !== undefined) {
+        if (!Array.isArray(entry.cardForms) || !entry.cardForms.every(nonEmpty)) error('cardForms must be an array of non-empty strings');
+        else {
+          const heldBy = [entry.id, ...(entry.alsoIds ?? [])].map(id => baseById.get(id)?.word).filter(nonEmpty).map(lemmaKey);
+          for (const form of entry.cardForms) if (!heldBy.includes(lemmaKey(form))) error(`cardForms «${form}» is not the word of the entry's card or of one of its alsoIds`);
+        }
+      }
       if (isNew) {
         const match = /^LX\.(A0|A1|A2|B1|B2)\.(\d{4})$/.exec(entry.id);
         if (!match) error('new ids must look like LX.<level>.<4 digits>');
@@ -243,7 +250,7 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
       for (const text of romanianFields(entry)) {
         if (/[şţŞŢ]/u.test(text)) error(`cedilla ş/ţ in «${text}»; use comma-below ș/ț`);
         if (cyrillic.test(text)) error(`Cyrillic inside a Romanian field «${text}»`);
-        for (const problem of checkAcircumflex(text)) error(problem);
+        for (const problem of checkAcircumflex(stripAcute(text))) error(problem);
       }
       if (entry.lemma !== entry.lemma.normalize('NFC').trim()) error('lemma is not NFC-trimmed');
       if (/^a\s/i.test(entry.lemma) && entry.pos === 'verb') error('verb lemma is written without «a»');
