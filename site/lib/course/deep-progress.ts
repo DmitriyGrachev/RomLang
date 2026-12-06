@@ -1,11 +1,12 @@
 import {bucharestDay} from './daily-event.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
+import {DAY_MS,FAMILIAR_CHECK_DAYS,OBJECTIVE_RETENTION_READY_DAYS,OBJECTIVE_RETRY_DAYS,objectiveIntervalDays} from './review-schedules.ts';
 import type {DeepChapter,DeepExercise,StudyEvidence} from './deep-types.ts';
 
 type ObjectiveChapter = {id: string; objectives: readonly Pick<DeepChapter['objectives'][number], 'id' | 'label'>[]};
 type CheckChapter = {exercises: readonly Pick<DeepExercise, 'id' | 'objectiveId' | 'familyId' | 'mode'>[]};
 
-const DAY=86_400_000;
+const DAY=DAY_MS;
 function orderedAttempts(history:readonly StudyEvidence[],chapterId:string){
  const unique=new Map(history.filter(e=>e.chapterId===chapterId&&e.chapterVersion===DEEP_VERSION&&e.action==='attempt').map(e=>[e.id,e]));
  return [...unique.values()].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)||a.id.localeCompare(b.id));
@@ -24,7 +25,7 @@ function checkedEvidence(items:StudyEvidence[]){
 function goalEvidence(items:StudyEvidence[]){
  const checked=checkedEvidence(items);
  const baseline=checked.find(e=>e.mode==='control'&&e.status==='correct');
- const readyAt=baseline?Date.parse(baseline.at)+DAY:undefined;
+ const readyAt=baseline?Date.parse(baseline.at)+OBJECTIVE_RETENTION_READY_DAYS*DAY:undefined;
  const eligible=checked.filter(e=>e.mode==='control'||(readyAt!==undefined&&Date.parse(e.at)>=readyAt));
  let independent=false,retained=false,achieved=false,lastFailed:StudyEvidence|undefined;
  let lastCorrectFamily:string|undefined;
@@ -78,9 +79,9 @@ function objectiveReview(items:StudyEvidence[],{eligible,retentionDays,readyAt,i
   const mode=last.mode==='retention'?'retention' as const:'control' as const;
   return {at:Date.parse(last.at),mode};
  }
- const interval=[1,7,21][Math.min(retentionDays.size,2)];
+ const interval=objectiveIntervalDays(retentionDays.size);
  const mode=readyAt!==undefined?'retention' as const:'control' as const;
- return {at:Date.parse(last.at)+(independent?interval:1)*DAY,mode};
+ return {at:Date.parse(last.at)+(independent?interval:OBJECTIVE_RETRY_DAYS)*DAY,mode};
 }
 
 export function familiarCheckAt(item:Pick<DeepExercise,'id'|'familyId'>,history:readonly StudyEvidence[]):number|undefined{
@@ -88,7 +89,7 @@ export function familiarCheckAt(item:Pick<DeepExercise,'id'|'familyId'>,history:
  if(!attempted)return;
  const exposures=history.filter(e=>e.chapterVersion===DEEP_VERSION&&
   (e.action==='attempt'&&e.familyId===item.familyId||e.action==='help'&&e.targetId===item.id));
- return Math.max(...exposures.map(e=>Date.parse(e.at)))+21*DAY;
+ return Math.max(...exposures.map(e=>Date.parse(e.at)))+FAMILIAR_CHECK_DAYS*DAY;
 }
 
 function attemptsByGoal(attempts: StudyEvidence[]) {

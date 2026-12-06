@@ -123,8 +123,7 @@ export function todayViewData({
   const checkedRoutes = new Set(duePlan.map(item => item.destination.id));
   const dueItems = review?.dueItems.filter(item =>
     item.kind !== 'objective' || !checkedRoutes.has(item.route?.split('~', 2).join('~') ?? '')) ?? [];
-  const legacyCount = review?.legacyCount ?? 0;
-  const reviewCount = dueItems.length + legacyCount;
+  const reviewCount = dueItems.length;
   const reviewDone = !!review && reviewCount === 0 && dueChecks.length === 0;
   const plan: PlanItem[] = [];
   if (!review) {
@@ -133,20 +132,20 @@ export function todayViewData({
       destination: { page: 'review' },
     });
   } else if (reviewCount || reviewDone) {
-    const counts: Record<ReviewKind, number> = { word: 0, ending: 0, objective: 0 };
+    const counts: Record<ReviewKind, number> = { word: 0, ending: 0, objective: 0, legacy: 0 };
     for (const { kind } of dueItems) counts[kind]++;
     const detail = [
       counts.word && russianCount(counts.word, ['слово', 'слова', 'слов']),
       counts.ending && russianCount(counts.ending, ['окончание', 'окончания', 'окончаний']),
       counts.objective && russianCount(counts.objective, ['правило', 'правила', 'правил']),
-      legacyCount && russianCount(legacyCount, ['задание урока', 'задания уроков', 'заданий уроков']),
+      counts.legacy && russianCount(counts.legacy,['задание урока', 'задания уроков', 'заданий уроков']),
     ].filter(Boolean).join(', ');
     const queueMinutes = dueItems.length === review.dueItems.length
       ? review.minutes : reviewPortion(dueItems, now.getTime()).minutes;
     plan.push({
       title: 'Повторение',
       detail: reviewDone ? 'На сегодня всё повторено' : detail,
-      minutes: Math.ceil(queueMinutes) + Math.ceil(legacyCount / 2),
+      minutes: Math.ceil(queueMinutes),
       done: reviewDone,
       destination: { page: 'review' },
     });

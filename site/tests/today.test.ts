@@ -29,7 +29,8 @@ import {
 } from '../lib/course/study-session.ts';
 import type { Snapshot } from '../lib/course/types.ts';
 import { loadTodayContent, loadVocabulary, subscribeTodayContent, vocabularySourceIds, type TodayLoadResult } from '../lib/course/view-data/today-content.ts';
-import { reviewQueueData, todayReviewSummary } from '../lib/course/view-data/review.ts';
+import { legacyReviewCatalog, reviewQueueData, todayReviewSummary } from '../lib/course/view-data/review.ts';
+import { legacySource } from '../lib/course/review-queue.ts';
 import { todayViewData } from '../lib/course/view-data/today.ts';
 import { unitEvidence } from '../lib/course/writing.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
@@ -384,8 +385,13 @@ test('the legacy review count matches the previous shell for the whole catalog',
     return dueReviewSummary(snapshot.reviews, snapshot.attempts, exerciseMap, bankIds, now.getTime());
   }
   assert.deepEqual(todayReviewSummary(index, snapshot, now), shellSummary());
+  const queued = () => legacySource.items(snapshot, now.getTime(), { wordIds: new Set(), legacy: legacyReviewCatalog(index) });
+  assert.equal(queued().length, todayReviewSummary(index, snapshot, now).count);
   for (const id of ids) snapshot.attempts[id] = [legacyAttempt(id)];
   assert.deepEqual(todayReviewSummary(index, snapshot, now), shellSummary());
+  // The queue lists exactly the exercises the Today summary counts, for the whole catalog.
+  assert.equal(queued().length, todayReviewSummary(index, snapshot, now).count);
+  assert.ok(queued().length > 0);
 
 });
 

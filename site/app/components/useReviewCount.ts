@@ -19,7 +19,7 @@ export function useReviewCount(snapshot: Snapshot, accountScope: string | null, 
         const {data} = await loadReviewQueueData(snapshot, Date.now(), accountScope);
         if (!active) return;
         retryIndex = 0;
-        const count = data.dueItems.length + data.legacyCount;
+        const count = data.dueItems.length; // legacy exercises are queue items too
         setLast(previous => previous?.scope === accountScope && previous.count === count
           ? previous : {scope: accountScope, count});
         if (Number.isFinite(data.nextDue)) {

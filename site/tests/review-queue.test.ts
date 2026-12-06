@@ -8,11 +8,11 @@ import {endingCardMap} from '../lib/course/ending-practice.ts';
 import {practiceItems, readPracticeDraft, savePracticeDraft} from '../lib/course/practice-draft.ts';
 import {createAccumulator, emptySnapshot, reduceEvents, validateEvent, type Catalog} from '../lib/course/records.ts';
 import {
-  buildDailyQueue, endingSource, maintenanceSteps, objectiveQueueSchedules, objectiveSource, wordSource,
+  buildDailyQueue, endingSource, legacySource, maintenanceSteps, objectiveQueueSchedules, objectiveSource, wordSource,
   type ReviewItem, type ReviewKind, type ReviewSource,
 } from '../lib/course/review-queue.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
-import {reviewCandidateChapterIds, reviewPortion, reviewQueueData} from '../lib/course/view-data/review.ts';
+import {reviewCandidateChapterIds, reviewPortion, reviewQueueData, reviewTarget, todayReviewSummary} from '../lib/course/view-data/review.ts';
 
 const objectiveId = 'G.A1.01.o1';
 const exercises: DeepExercise[] = ['c1', 'c2', 'r1', 'r2', 'r3', 'r4', 'r5'].map(familyId => ({
@@ -559,10 +559,49 @@ test('Review breakdown includes all due kinds and preserves the legacy exercise 
     }},
   } as unknown as ContentIndex;
   const data = reviewQueueData({projection, index, chapters: catalog.studyChapters, snapshot, now: anchor});
-  assert.deepEqual(data.breakdown, {word: 2, ending: 1, objective: 1});
-  assert.equal(data.totalDue, 4);
+  assert.deepEqual(data.breakdown, {word: 2, ending: 1, objective: 1, legacy: 1});
+  assert.equal(data.totalDue, 5);
   assert.equal(data.legacyCount, 1);
   assert.equal(data.nextDue, Date.parse(atDay(3)));
+  // The queue item is the exercise todayReviewSummary counts, scheduled like any other item.
+  const legacyItem = data.dueItems.find(item => item.kind === 'legacy')!;
+  assert.deepEqual([legacyItem.key, legacyItem.refId, legacyItem.reason, legacyItem.estSeconds, legacyItem.due],
+    ['legacy:lesson', 'lesson', 'due', 30, atDay(-1)]);
+  assert.equal(data.legacyCount, todayReviewSummary(index, snapshot, new Date(anchor)).count);
+});
+
+test('legacy exercises are queue items: same set as the Today count, failed ones first, budgeted like the rest', () => {
+  const {snapshot} = seed();
+  snapshot.reviews.a = {due: atDay(-2), streak: 0};
+  snapshot.reviews.b = {due: atDay(-1), streak: 0};
+  snapshot.reviews.later = {due: atDay(1), streak: 1};
+  snapshot.reviews.bankUnused = {due: atDay(-1), streak: 0};
+  snapshot.reviews.gone = {due: atDay(-1), streak: 0};
+  snapshot.attempts.b = [{exerciseId: 'b', answer: 'x', correct: false, spelling: false, assisted: false, at: atDay(-1), tag: 't', skill: 's'}];
+  const legacy = {
+    exercises: new Map<string, unknown>([['a', 1], ['b', 1], ['later', 1], ['bankUnused', 1]]),
+    bankIds: new Set(['bankUnused']),
+  };
+  const items = legacySource.items(snapshot, anchor, {wordIds: new Set(), legacy});
+  assert.deepEqual(items.map(item => [item.key, item.reason]), [['legacy:a', 'due'], ['legacy:b', 'failed-recently']]);
+  assert.equal(items.every(item => item.estSeconds === 30 && item.kind === 'legacy' && !item.route), true);
+  assert.deepEqual(legacySource.items(snapshot, anchor, {wordIds: new Set()}), []);
+  const portion = reviewPortion(items, anchor);
+  assert.deepEqual(portion.items.map(item => item.key), ['legacy:b', 'legacy:a']);
+  assert.equal(portion.minutes, 1);
+  // Like every kind, a run of legacy items is capped at five in a row and takes part in the 15 minute budget.
+  const many = [
+    ...Array.from({length: 40}, (_, id) => item('legacy', `x${id}`, 30)),
+    ...Array.from({length: 40}, (_, id) => item('word', `w${id}`, 20)),
+  ];
+  const mixed = reviewPortion(many, anchor);
+  assert.equal(mixed.minutes, 15);
+  assert.equal(mixed.totalDue, 80);
+  assert.ok(mixed.items.some(entry => entry.kind === 'legacy') && mixed.items.some(entry => entry.kind === 'word'));
+  assert.equal(mixed.remaining, 80 - mixed.items.length);
+  assert.equal(reviewPortion(many.slice(0, 40), anchor).items.length, 5);
+  assert.deepEqual(reviewTarget('legacy:a'), {kind: 'legacy', refId: 'a'});
+  assert.equal(reviewTarget('legacy:'), undefined);
 });
 
 test('Review portions keep the 15 minute budget and leave only unseen cards for Ещё N', () => {
