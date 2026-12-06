@@ -25,10 +25,6 @@
   gap: 28px;
 }
 
-.rl-review-card {
-  overflow: hidden;
-}
-
 .rl-review-side {
   padding: 20px;
   border: 1px solid var(--rl-ds-glass-line);

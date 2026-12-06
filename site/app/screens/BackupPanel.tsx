@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
-  backupStatusText, browserLocalStorage, daysSinceBackup, downloadProgressFile, readLastBackup, type ProgressExport,
+  BACKUP_REMINDER_DAYS, backupStatusText, browserLocalStorage, daysSinceBackup, downloadProgressFile, readLastBackup, type ProgressExport,
 } from '../../lib/course/backup.ts';
 import { readProgressFile } from '../../lib/course/progress-file.ts';
 import { Button } from '../ds/Button.tsx';
@@ -15,6 +15,7 @@ export type BackupLearning = {
 
 export function BackupPanel({ accountScope, learning }: { accountScope: string | null; learning: BackupLearning }) {
   const [last, setLast] = useState<number | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
@@ -24,6 +25,7 @@ export function BackupPanel({ accountScope, learning }: { accountScope: string |
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the per-browser backup date after hydration so the server render matches.
     setLast(readLastBackup(browserLocalStorage(), accountScope));
     setNow(Date.now());
+    setLoaded(true);
   }, [accountScope]);
 
   async function download() {
@@ -51,7 +53,7 @@ export function BackupPanel({ accountScope, learning }: { accountScope: string |
   }
 
   return <Panel className="rl-progress-panel rl-progress-backup" aria-labelledby="rl-backup-title"
-    data-stale={last === null || daysSinceBackup(last, now) >= 7}>
+    data-stale={loaded && (last === null || daysSinceBackup(last, now) > BACKUP_REMINDER_DAYS)}>
     <h2 id="rl-backup-title">Резервная копия</h2>
     <p>{backupStatusText(last, now)}</p>
     <p className="rl-progress-backup-note">Аудиозаписи в копию не входят.</p>

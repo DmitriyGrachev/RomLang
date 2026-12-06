@@ -13,11 +13,8 @@
   letter-spacing: -.01em;
 }
 
-/* The search stays under the thumb while a long list scrolls. */
-.rl-reference-search {
-  position: sticky;
-  top: 8px;
-  z-index: 5;
+/* Only the search fields stick (wider screens); on phones everything flows with the page. */
+.rl-reference-fields {
   padding: 12px;
   border: 1px solid var(--rl-ds-glass-line);
   border-radius: var(--rl-ds-radius-l);
@@ -27,18 +24,26 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .rl-reference-search { background: var(--rl-ds-surface); backdrop-filter: none; }
+  .rl-reference-fields { background: var(--rl-ds-surface); backdrop-filter: none; }
+}
+
+@media (min-width: 601px) {
+  .rl-reference-fields {
+    position: sticky;
+    top: 8px;
+    z-index: 5;
+  }
+
+  .rl-reference-results {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
 }
 
 .rl-reference-search .rl-ds-input {
   min-height: 48px;
   padding: 10px 16px;
   font: 500 17px/1.4 var(--rl-ds-ui);
-}
-
-.rl-reference-results {
-  max-height: 60vh;
-  overflow-y: auto;
 }
 
 .rl-reference-results .rl-ds-button {

@@ -36,6 +36,13 @@
 
 .rl-dictionary select.rl-ds-input { background: var(--rl-ds-glass); }
 
+@media (prefers-reduced-transparency: reduce) {
+  .rl-dictionary :is(input.rl-ds-input, select.rl-ds-input, textarea.rl-ds-input) {
+    background: var(--rl-ds-surface);
+    backdrop-filter: none;
+  }
+}
+
 .rl-dictionary-options .rl-ds-button {
   min-height: 40px;
   border-radius: 999px;
