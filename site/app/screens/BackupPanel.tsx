@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
-  backupStatusText, browserLocalStorage, downloadProgressFile, readLastBackup, type ProgressExport,
+  backupStatusText, browserLocalStorage, daysSinceBackup, downloadProgressFile, readLastBackup, type ProgressExport,
 } from '../../lib/course/backup.ts';
 import { readProgressFile } from '../../lib/course/progress-file.ts';
 import { Button } from '../ds/Button.tsx';
@@ -50,7 +50,8 @@ export function BackupPanel({ accountScope, learning }: { accountScope: string |
     }
   }
 
-  return <Panel className="rl-progress-panel rl-progress-backup" aria-labelledby="rl-backup-title">
+  return <Panel className="rl-progress-panel rl-progress-backup" aria-labelledby="rl-backup-title"
+    data-stale={last === null || daysSinceBackup(last, now) >= 7}>
     <h2 id="rl-backup-title">Резервная копия</h2>
     <p>{backupStatusText(last, now)}</p>
     <p className="rl-progress-backup-note">Аудиозаписи в копию не входят.</p>

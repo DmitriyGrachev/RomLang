@@ -131,7 +131,7 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
       </label>}
     </div>
     {ready ? results.length ? <>
-      <Panel className="rl-dictionary-table">
+      <Panel variant="solid" className="rl-dictionary-table">
         <table aria-label="Слова и карточки">
           <thead><tr><th scope="col">Румынский</th><th scope="col">Перевод</th><th scope="col">Повторить</th></tr></thead>
           <tbody>{results.slice(0, limit).map(row => {

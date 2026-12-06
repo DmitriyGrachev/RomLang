@@ -21,6 +21,24 @@
 
 .rl-dictionary-header h1 {
   margin: 0;
+  font: 650 clamp(26px, 4vw, 36px)/1.15 var(--rl-ds-display);
+  letter-spacing: -.01em;
+}
+
+.rl-dictionary :is(input.rl-ds-input, select.rl-ds-input, textarea.rl-ds-input) {
+  min-height: 48px;
+  padding: 10px 16px;
+  border-color: var(--rl-ds-glass-line);
+  background: var(--rl-ds-glass);
+  font: 500 17px/1.4 var(--rl-ds-ui);
+  backdrop-filter: blur(14px);
+}
+
+.rl-dictionary select.rl-ds-input { background: var(--rl-ds-glass); }
+
+.rl-dictionary-options .rl-ds-button {
+  min-height: 40px;
+  border-radius: 999px;
 }
 
 .rl-dictionary-controls {
@@ -59,7 +77,29 @@
 }
 
 .rl-dictionary-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--rl-ds-surface);
   color: var(--rl-ds-ink-2);
+  font-size: 13px;
+  box-shadow: 0 1px 0 var(--rl-ds-line);
+}
+
+.rl-dictionary-table td:first-child .rl-ds-ro {
+  font-size: 19px;
+}
+
+.rl-dictionary-detail > .rl-dictionary-word .rl-ds-ro {
+  font: 600 clamp(28px, 6vw, 40px)/1.15 var(--rl-ds-ro);
+}
+
+.rl-dictionary-detail section,
+.rl-dictionary-note {
+  padding: 14px 16px;
+  border: 1px solid var(--rl-ds-glass-line);
+  border-radius: var(--rl-ds-radius-m);
+  background: var(--rl-ds-glass);
 }
 
 .rl-dictionary-table th:last-child {

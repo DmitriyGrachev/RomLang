@@ -12,10 +12,9 @@
 }
 
 .rl-progress h1 {
-  font-size: 1.65rem;
-  font-weight: 650;
-  padding-block-end: 1rem;
-  border-bottom: 1px solid var(--rl-ds-line);
+  font: 650 clamp(26px, 4vw, 36px)/1.15 var(--rl-ds-display);
+  letter-spacing: -.01em;
+  margin-block-end: .5rem;
 }
 
 .rl-progress h2 {
@@ -72,7 +71,8 @@
 
 .rl-progress-level strong {
   color: var(--rl-ds-blue);
-  font-family: var(--rl-ds-mono);
+  font: 600 1.05rem var(--rl-ds-display);
+  font-variant-numeric: tabular-nums;
 }
 
 .rl-progress-level:hover {
@@ -138,7 +138,31 @@
 
 .rl-progress-activity dd {
   white-space: nowrap;
-  font-family: var(--rl-ds-mono);
+  font: 600 1.6rem/1.1 var(--rl-ds-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.rl-progress-activity > div {
+  align-items: baseline;
+}
+
+.rl-progress-track {
+  height: 6px;
+  border-radius: 999px;
+}
+
+.rl-progress-track > span {
+  border-radius: 999px;
+}
+
+.rl-progress-backup[data-stale="true"] {
+  border-color: var(--rl-ds-amber);
+  box-shadow: 0 0 0 1px var(--rl-ds-amber), var(--rl-ds-shadow);
+}
+
+.rl-progress-backup[data-stale="true"] > p:first-of-type {
+  color: var(--rl-ds-amber-text);
+  font-weight: 650;
 }
 
 .rl-progress-week {
@@ -151,9 +175,9 @@
 
 .rl-progress-week time {
   display: block;
-  padding: .4rem 0;
+  padding: .5rem 0;
   border: 1px solid var(--rl-ds-line);
-  border-radius: .4rem;
+  border-radius: 999px;
   color: var(--rl-ds-ink-2);
 }
 

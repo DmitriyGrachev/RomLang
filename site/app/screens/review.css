@@ -10,21 +10,40 @@
 }
 
 .rl-review-heading {
-  padding-block-end: 18px;
-  margin-block-end: 28px;
-  border-bottom: 1px solid var(--rl-ds-line);
+  margin-block-end: 24px;
 }
 
 .rl-review-heading h1 {
-  font-size: 26px;
-  font-weight: 650;
+  font: 650 clamp(26px, 4vw, 36px)/1.15 var(--rl-ds-display);
+  letter-spacing: -.01em;
 }
 
 .rl-review-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
+  grid-template-columns: minmax(0, 720px) minmax(220px, 1fr);
   align-items: start;
   gap: 28px;
+}
+
+.rl-review-card {
+  overflow: hidden;
+}
+
+.rl-review-side {
+  padding: 20px;
+  border: 1px solid var(--rl-ds-glass-line);
+  border-radius: var(--rl-ds-radius-l);
+  background: var(--rl-ds-glass);
+  box-shadow: var(--rl-ds-shadow);
+  backdrop-filter: blur(18px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .rl-review-side { background: var(--rl-ds-surface); backdrop-filter: none; }
+}
+
+.rl-review-side dl > div {
+  align-items: baseline;
 }
 
 .rl-review-card-heading {
@@ -39,9 +58,14 @@
 }
 
 .rl-review-card-heading span:last-child,
-.rl-review dd,
 .rl-review kbd {
-  font: 500 13px/1.5 var(--rl-ds-mono);
+  font: 500 13px/1.5 var(--rl-ds-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.rl-review dd {
+  font: 600 22px/1.2 var(--rl-ds-display);
+  font-variant-numeric: tabular-nums;
 }
 
 .rl-review-body,
@@ -120,13 +144,10 @@
   border-radius: 0 0 12px 12px;
 }
 
-@media (max-width: 680px) {
-  .rl-review-heading {
-    margin-block-end: 18px;
-  }
-
+@media (max-width: 860px) {
   .rl-review-layout {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 720px);
+    justify-content: center;
     gap: 20px;
   }
 }
