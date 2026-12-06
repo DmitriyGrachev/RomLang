@@ -12,7 +12,7 @@ export const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2'];
 export const normalize = value => String(value ?? '').normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş', 'ș').replaceAll('ţ', 'ț').trim();
 
 /** Strip a leading infinitive marker so verb cards ("a merge") and lexicon lemmas ("merge") compare equal. */
-export const lemmaKey = value => normalize(value).replace(/^a\s+(?:se\s+)?(?=\S)/u, '').replace(/\s+/g, ' ');
+export const lemmaKey = value => normalize(value).split(' / ')[0].replace(/^a\s+(?:se\s+)?(?=\S)/u, '').replace(/\s+/g, ' ');
 
 /** Remove diacritics (ă â î ș ț and the stress acute) for tolerant matching. */
 export const plain = value => normalize(value).normalize('NFD').replace(/\p{M}/gu, '');

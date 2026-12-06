@@ -9,14 +9,15 @@
     "theme": "food",
     "noun": {
       "gender": "f",
-      "plural": "foamete",
-      "definite": "foamea"
+      "plural": "",
+      "definite": "foamea",
+      "uncountable": true
     },
     "example": {
       "ro": "Mi-e foame.",
       "ru": "Я голоден."
     },
-    "note": "Состояние выражается конструкцией Mi-e foame — «мне голодно», а не глаголом: Mi-e foame / Îmi este foame."
+    "note": "Mi-e foame — «я голоден»; foamete — «голод, бедствие»."
   },
   {
     "id": "A1.d2085",
@@ -27,7 +28,7 @@
     ],
     "lemma": "formular",
     "stress": "formulár",
-    "ru": "анкета; бланк; форма",
+    "ru": "бланк; анкета",
     "pos": "noun",
     "level": "A1",
     "theme": "society-law",
@@ -76,14 +77,15 @@
     "theme": "nature-weather",
     "noun": {
       "gender": "n",
-      "plural": "friguri",
-      "definite": "frigul"
+      "plural": "",
+      "definite": "frigul",
+      "uncountable": true
     },
     "example": {
       "ro": "Afară e frig.",
       "ru": "На улице холодно."
     },
-    "note": "Безличная конструкция: E frig — «холодно» (о погоде), Mi-e frig — «мне холодно»."
+    "note": "E frig — «холодно», Mi-e frig — «мне холодно»; friguri — «озноб, лихорадка», не мн. ч. от «холод»."
   },
   {
     "id": "A1.d104",
@@ -135,7 +137,7 @@
     ],
     "lemma": "gât",
     "stress": "gât",
-    "ru": "горло; шея",
+    "ru": "шея; горло",
     "pos": "noun",
     "level": "A1",
     "theme": "body-health",
@@ -297,7 +299,7 @@
   {
     "id": "A1.d2097",
     "lemma": "încet",
-    "stress": "încet́",
+    "stress": "încét",
     "ru": "медленно; тихо",
     "pos": "adv",
     "level": "A1",
@@ -429,14 +431,15 @@
     "theme": "food",
     "noun": {
       "gender": "n",
-      "plural": "lapturi",
-      "definite": "laptele"
+      "plural": "",
+      "definite": "laptele",
+      "uncountable": true
     },
     "example": {
       "ro": "Nu îmi place laptele.",
       "ru": "Я не люблю молоко."
     },
-    "note": "Неисчисляемое: un pahar de lapte."
+    "note": "Неисчисляемое: un pahar de lapte. Мн. ч. редко: lăpturi (сорта)."
   },
   {
     "id": "A1.d2050",
@@ -540,7 +543,7 @@
       "definite": "livrarea"
     },
     "example": {
-      "ro": "Sun pentru o livrare.",
+      "ro": "Sun în legătură cu o livrare.",
       "ru": "Я звоню по поводу доставки."
     }
   },
@@ -924,23 +927,17 @@
   },
   {
     "id": "A1.d013",
-    "lemma": "mulțumi",
-    "stress": "mulțumí",
-    "ru": "благодарить",
-    "pos": "verb",
+    "lemma": "mulțumesc",
+    "stress": "mulțumésc",
+    "ru": "спасибо",
+    "pos": "interj",
     "level": "A1",
     "theme": "communication",
-    "verb": {
-      "conjugation": "IV",
-      "eu": "mulțumesc",
-      "el": "mulțumește",
-      "participle": "mulțumit"
-    },
     "example": {
-      "ro": "Mulțumesc pentru ajutor.",
-      "ru": "Спасибо за помощь."
+      "ro": "Mulțumesc! Sunteți foarte amabil.",
+      "ru": "Спасибо! Вы очень любезны."
     },
-    "note": "Mulțumesc! = «Спасибо!»; a mulțumi cuiva pentru ceva — «благодарить кого-то за что-то»."
+    "note": "Полнее: Vă mulțumesc! («Благодарю вас!»); «за что» — pentru: Mulțumesc pentru ajutor."
   },
   {
     "id": "A1.d050",
@@ -956,8 +953,8 @@
       "definite": "munca"
     },
     "example": {
-      "ro": "Sunt la muncă.",
-      "ru": "Я на работе."
+      "ro": "Am multă muncă azi.",
+      "ru": "У меня сегодня много работы."
     },
     "note": "«Место службы» — чаще serviciu / loc de muncă; muncă — «труд»."
   },
@@ -1089,8 +1086,9 @@
     "theme": "shopping-money",
     "noun": {
       "gender": "n",
-      "plural": "numerare",
-      "definite": "numerarul"
+      "plural": "",
+      "definite": "numerarul",
+      "uncountable": true
     },
     "example": {
       "ro": "Plătesc în numerar.",
@@ -1364,8 +1362,8 @@
       "definite": "plimbarea"
     },
     "example": {
-      "ro": "Mergem la o plimbare.",
-      "ru": "Мы идём на прогулку."
+      "ro": "Ieșim la o plimbare.",
+      "ru": "Мы выходим на прогулку."
     }
   },
   {
@@ -1399,9 +1397,10 @@
     "theme": "nature-weather",
     "verb": {
       "conjugation": "I",
-      "eu": "plouă",
+      "eu": "",
       "el": "plouă",
-      "participle": "plouat"
+      "participle": "plouat",
+      "impersonal": true
     },
     "example": {
       "ro": "Plouă azi.",
@@ -1805,8 +1804,9 @@
     "theme": "communication",
     "noun": {
       "gender": "f",
-      "plural": "române",
-      "definite": "româna"
+      "plural": "",
+      "definite": "româna",
+      "uncountable": true
     },
     "example": {
       "ro": "Vorbesc română.",
@@ -1842,8 +1842,9 @@
     "theme": "communication",
     "noun": {
       "gender": "f",
-      "plural": "ruse",
-      "definite": "rusa"
+      "plural": "",
+      "definite": "rusa",
+      "uncountable": true
     },
     "example": {
       "ro": "Vorbesc rusă.",
@@ -1919,7 +1920,7 @@
       "ACA.A1.04.w6"
     ],
     "lemma": "scaun",
-    "stress": "scaun",
+    "stress": "scáun",
     "ru": "стул",
     "pos": "noun",
     "level": "A1",
@@ -2046,7 +2047,7 @@
       "ro": "Aș dori un sendviș.",
       "ru": "Я бы хотел сэндвич."
     },
-    "note": "Нормативный вариант — sandvici."
+    "note": "Вариант написания — sandviș."
   },
   {
     "id": "A1.d054",
@@ -2058,8 +2059,9 @@
     "theme": "body-health",
     "noun": {
       "gender": "f",
-      "plural": "seți",
-      "definite": "setea"
+      "plural": "",
+      "definite": "setea",
+      "uncountable": true
     },
     "example": {
       "ro": "Mi-e sete.",
@@ -2196,7 +2198,7 @@
       "ro": "Luați-o la stânga.",
       "ru": "Поверните налево."
     },
-    "note": "La stânga — «налево», în stânga — «слева»."
+    "note": "La stânga — «налево», în stânga — «слева»; прилагательное — stâng / stângă."
   },
   {
     "id": "A1.d100",
@@ -2349,20 +2351,20 @@
     "id": "A1.d2045",
     "lemma": "total",
     "stress": "totál",
-    "ru": "итог; сумма",
-    "pos": "noun",
+    "ru": "общий; полный; итоговый",
+    "pos": "adj",
     "level": "A1",
     "theme": "shopping-money",
-    "noun": {
-      "gender": "n",
-      "plural": "totaluri",
-      "definite": "totalul"
-    },
     "example": {
-      "ro": "Cât costă în total?",
-      "ru": "Сколько это стоит всего?"
+      "ro": "Costul total este zece lei.",
+      "ru": "Общая стоимость — десять леев."
     },
-    "note": "În total — «всего, в итоге»."
+    "note": "În total — «всего, в итоге».",
+    "adj": {
+      "f": "totală",
+      "mpl": "totali",
+      "fpl": "totale"
+    }
   },
   {
     "id": "A1.d2057",
