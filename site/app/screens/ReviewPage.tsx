@@ -30,7 +30,7 @@ type Props = {learning: Learning; navigate: Navigate};
 type Loaded = Awaited<ReturnType<typeof loadReviewQueueData>>;
 type WordDisplay = {ro: string; ru: string; recall?: Pick<WordRecallItem, 'prompt' | 'answers'>};
 
-const names = {word: 'Слова и фразы', ending: 'Окончания и артикли', objective: 'Правила'};
+const names = {word: 'Слова и фразы', ending: 'Окончания и артикли', objective: 'Правила', legacy: 'Задания прежних уроков'};
 const queueRetryDelays = [5_000, 30_000, 120_000];
 const dateFormat = new Intl.DateTimeFormat('ru-RU', {
   day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: DAILY_STUDY_TIME_ZONE,
@@ -464,7 +464,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   }
 
   function submit(response: {recalled: boolean} | {reveal: boolean}, now: number) {
-    if (!target || target.kind === 'objective' || feedback || checking) return;
+    if (!target || target.kind === 'objective' || target.kind === 'legacy' || feedback || checking) return;
     if (target.kind === 'ending' && !ending) return;
     const hasRecall = 'recalled' in response;
     const reveal = 'reveal' in response && response.reveal;
@@ -488,6 +488,11 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
 
   function openObjective() {
     if (current?.route && next()) navigate('deep-practice', current.route);
+  }
+
+  // Legacy exercises are graded by the existing legacy review screen (same engine, same `attempt` event).
+  function openLegacy() {
+    if (target?.kind === 'legacy' && next()) navigate('legacy-review', target.refId);
   }
 
   useEffect(() => {
@@ -555,6 +560,13 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
         : current.reason === 'failed-recently' ? 'Повторная проверка после ошибки'
         : `Проверка через ${russianCount(days, ['день', 'дня', 'дней'])} после ${lastCheck ? 'предыдущей проверки' : 'изучения'}`}</p>
       <Button variant="primary" data-autofocus="" onClick={openObjective}>Проверить</Button>
+    </>;
+  } else if (target.kind === 'legacy') {
+    card = <>
+      <h2>Задание прежнего урока</h2>
+      <p>{data.dueItems.find(item => item.key === key)?.reason === 'failed-recently'
+        ? 'Повторная проверка после ошибки' : 'Повторение по расписанию'}</p>
+      <Button variant="primary" data-autofocus="" onClick={openLegacy}>Открыть задание</Button>
     </>;
   } else if (waitingForWord) {
     card = <p role="status">Загружаем слово…</p>;
@@ -624,14 +636,13 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
         {Object.entries(names).map(([kind, label]) => <div key={kind}>
           <dt>{label}</dt><dd>{data.breakdown[kind as keyof typeof names]}</dd>
         </div>)}
-        <div><dt>Задания прежних уроков</dt><dd>{data.legacyCount}</dd></div>
       </dl>
       <a href="?page=legacy-review" onClick={event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         navigate('legacy-review');
       }}>Открыть <span className="sr-only">задания прежних уроков</span></a>
-      <p>Слова и окончания повторяются через 1, 3, 7, 14 и 30 дней. Правила — через 1, 7 и 21 день, затем через 60, 120 и 240 дней.</p>
+      <p>Слова, окончания и задания прежних уроков повторяются через 1, 3, 7, 14 и 30 дней. Правила — через 1, 7 и 21 день, затем через 60, 120 и 240 дней.</p>
     </aside>
   </div>;
 }

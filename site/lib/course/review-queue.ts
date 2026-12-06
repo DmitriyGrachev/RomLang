@@ -1,15 +1,31 @@
 import {bucharestDay, DAILY_STUDY_TIME_ZONE, shiftCalendarDay} from './daily-event.ts';
 import {familiarCheckAt, objectiveProgress, objectiveReviewSchedules, retentionReadyAt} from './deep-progress.ts';
+import {DAY_MS, MAINTENANCE_STEPS_DAYS} from './review-schedules.ts';
 import {validateStudyPayload} from './study-validation.ts';
 import type {DeepChapter, StudyEvidence} from './deep-types.ts';
+import {isReviewableExercise} from './clinic.ts';
 import {endingCardMap} from './ending-practice.ts';
 import {readPracticeDraft} from './practice-draft.ts';
 import type {Snapshot, WordReviewState} from './types.ts';
 
-// Queue selection uses full chapters to choose recovery exercises.
-export type ReviewCatalog = {wordIds: ReadonlySet<string>; studyChapters?: ReadonlyMap<string, DeepChapter>};
+export type LegacyReviewCatalog = {
+  /** Exercises of the earlier course that can be reviewed (the set todayReviewSummary counts). */
+  exercises: ReadonlyMap<string, unknown>;
+  /** Bank exercises: reviewable only after at least one attempt. */
+  bankIds: ReadonlySet<string>;
+};
 
-export type ReviewKind = 'word' | 'ending' | 'objective';
+// Queue selection uses full chapters to choose recovery exercises.
+export type ReviewCatalog = {
+  wordIds: ReadonlySet<string>;
+  studyChapters?: ReadonlyMap<string, DeepChapter>;
+  legacy?: LegacyReviewCatalog;
+};
+
+/** Seconds a legacy-course exercise adds to a review portion (the Today plan has always counted 30). */
+export const legacyEstimateSeconds = 30;
+
+export type ReviewKind = 'word' | 'ending' | 'objective' | 'legacy';
 export type ReviewItem = {
   key: string;
   kind: ReviewKind;
@@ -26,8 +42,8 @@ export interface ReviewSource {
   items(snapshot: Snapshot, now: number, catalog: ReviewCatalog, accountScope?: string | null): ReviewItem[];
 }
 
-export const maintenanceSteps = [60, 120, 240] as const;
-const dayMs = 86_400_000;
+export const maintenanceSteps = MAINTENANCE_STEPS_DAYS;
+const dayMs = DAY_MS;
 const zoneOffset = new Intl.DateTimeFormat('en-CA', {
   timeZone: DAILY_STUDY_TIME_ZONE,
   timeZoneName: 'longOffset',
@@ -76,6 +92,19 @@ export const endingSource: ReviewSource = {
     return Object.entries(snapshot.endingReviews).flatMap(([id, state]) =>
       endingCardMap.has(id) ? dueItem('ending', id, state.due, now, 20, cardReason(state)) : [],
     );
+  },
+};
+
+export const legacySource: ReviewSource = {
+  kind: 'legacy',
+  items(snapshot, now, catalog) {
+    const {legacy} = catalog;
+    if (!legacy) return [];
+    return Object.entries(snapshot.reviews).flatMap(([id, state]) => {
+      if (!legacy.exercises.has(id) || !isReviewableExercise(id, snapshot.attempts, legacy.bankIds)) return [];
+      const failed = snapshot.attempts[id]?.at(-1)?.correct === false;
+      return dueItem('legacy', id, state.due, now, legacyEstimateSeconds, failed ? 'failed-recently' : 'due');
+    });
   },
 };
 

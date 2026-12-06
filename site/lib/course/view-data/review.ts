@@ -5,24 +5,30 @@ import {newLearningEvent} from '../learning-event.ts';
 import {createAccumulator, validateEvent, type GradingCatalog} from '../record-engine.ts';
 import {dueReviewSummary} from '../round.ts';
 import {
-  endingSource, objectiveQueueSchedules, objectiveSource, selectDailyQueue, wordSource,
-  type ReviewItem, type ReviewKind,
+  endingSource, legacySource, objectiveQueueSchedules, objectiveSource, selectDailyQueue, wordSource,
+  type LegacyReviewCatalog, type ReviewItem, type ReviewKind,
 } from '../review-queue.ts';
 import type {Grade, LearningEvent, Snapshot} from '../types.ts';
 import {reviewPortionMaxItems} from '../round-checkpoint.ts';
 import {wordIsAssisted} from '../word-ui.ts';
 export const reviewBudgetMinutes = 15;
 
-export function todayReviewSummary(index: ContentIndex, snapshot: Snapshot, now: Date) {
+/** The earlier-course exercises that can come back for review, and which of them are bank-only. */
+export function legacyReviewCatalog(index: ContentIndex): LegacyReviewCatalog {
   const lessonIds = new Set(Object.values(index.lessonExercises).flat());
-  const catalog = new Map<string, unknown>();
+  const exercises = new Map<string, unknown>();
   const bankIds = new Set<string>();
   for (const [id, [group, owner]] of Object.entries(index.fragmentOwners.exerciseBundles)) {
     if (group === 'exam' && owner !== 'legacy-b2') continue;
-    catalog.set(id, owner);
+    exercises.set(id, owner);
     if (!lessonIds.has(id)) bankIds.add(id);
   }
-  return dueReviewSummary(snapshot.reviews, snapshot.attempts, catalog, bankIds, now.getTime());
+  return {exercises, bankIds};
+}
+
+export function todayReviewSummary(index: ContentIndex, snapshot: Snapshot, now: Date) {
+  const {exercises, bankIds} = legacyReviewCatalog(index);
+  return dueReviewSummary(snapshot.reviews, snapshot.attempts, exercises, bankIds, now.getTime());
 }
 
 type ChapterProjection = Pick<TodayProjection['chapters'][number], 'id' | 'objectives' | 'exercises'>;
@@ -53,11 +59,11 @@ type ReviewDataInput = {
 };
 
 export function reviewQueueData({projection, index, chapters, snapshot, now, accountScope}: ReviewDataInput) {
-  const catalog = {wordIds: new Set(projection.wordIds), studyChapters: chapters};
-  const dueItems = [wordSource, endingSource, objectiveSource].flatMap(source =>
+  const catalog = {wordIds: new Set(projection.wordIds), studyChapters: chapters, legacy: legacyReviewCatalog(index)};
+  const dueItems = [wordSource, endingSource, objectiveSource, legacySource].flatMap(source =>
     source.items(snapshot, now, catalog, accountScope),
   );
-  const breakdown: Record<ReviewKind, number> = {word: 0, ending: 0, objective: 0};
+  const breakdown: Record<ReviewKind, number> = {word: 0, ending: 0, objective: 0, legacy: 0};
   for (const {kind} of dueItems) breakdown[kind]++;
 
   const legacy = todayReviewSummary(index, snapshot, new Date(now));
@@ -84,8 +90,9 @@ export function reviewQueueData({projection, index, chapters, snapshot, now, acc
   }
   return {
     ...reviewPortion(dueItems, now),
-    dueItems, breakdown, legacyCount: legacy.count, nextDue, objectiveDates,
-    hasHistory: snapshot.study.length > 0 || dueItems.length > 0 || legacy.count > 0 || Number.isFinite(nextDue),
+    // Legacy exercises are ordinary queue items; the count is kept for callers that still read it.
+    dueItems, breakdown, legacyCount: breakdown.legacy, nextDue, objectiveDates,
+    hasHistory: snapshot.study.length > 0 || dueItems.length > 0 || Number.isFinite(nextDue),
   };
 }
 
@@ -122,6 +129,8 @@ export function reviewTarget(key: string) {
     return {kind: 'ending' as const, refId: key.slice(7)};
   } else if (key.startsWith('objective:') && key.length > 10) {
     return {kind: 'objective' as const, refId: key.slice(10)};
+  } else if (key.startsWith('legacy:') && key.length > 7) {
+    return {kind: 'legacy' as const, refId: key.slice(7)};
   }
 }
 
@@ -294,11 +303,12 @@ export function withReviewWrites(
   };
 }
 
-type ReviewAnswerTarget = Exclude<ReturnType<typeof reviewTarget>, undefined | {kind: 'objective'}>;
+// Objectives and legacy exercises are answered on their own screens, never inside the queue.
+type ReviewAnswerTarget = Exclude<ReturnType<typeof reviewTarget>, undefined | {kind: 'objective' | 'legacy'}>;
 
 export function withReviewHelpShown(outbox: ReviewOutbox, key: string, now: number): ReviewOutbox {
   const target = reviewTarget(key);
-  if (!target || target.kind === 'objective') return outbox;
+  if (!target || target.kind === 'objective' || target.kind === 'legacy') return outbox;
   if (target.kind === 'ending') return {
     ...outbox, endingShownAt: {...outbox.endingShownAt, [target.refId]: now},
   };

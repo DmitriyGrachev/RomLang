@@ -1,3 +1,4 @@
+import {legacyDueAfterAnswer} from './review-schedules.ts';
 import type {Grade} from './types.ts';
 const oldLetters: Record<string,string> = {'ş':'ș', 'Ş':'Ș', 'ţ':'ț', 'Ţ':'Ț'};
 
@@ -42,7 +43,7 @@ export function grade(answer: string, item: {answers: string[]; choices?: readon
   }
   return {correct:false, spelling:false, canonical:item.answers[0] ?? ''};
 }
-export function scheduleReview(streak:number,correct:boolean,now:string){const steps=[1,3,7,14,30];return {due:new Date(Date.parse(now)+(correct?steps[Math.min(Math.max(streak,0),4)]:0)*86400000).toISOString(),streak:correct?streak+1:0}}
+export function scheduleReview(streak:number,correct:boolean,now:string){return {due:new Date(legacyDueAfterAnswer(Date.parse(now),streak,correct)).toISOString(),streak:correct?streak+1:0}}
 export function sessionPlan(minutes:60|75|90){const times=minutes===60?[8,12,12,12,12,4]:minutes===90?[10,20,20,17,18,5]:[10,15,15,15,15,5];return ['Повторение','Теория','Практика','Чтение','Письмо','Разбор ошибок'].map((label,i)=>({label,minutes:times[i]}))}
 export function canFastPass(id:string,ids:string[],s:import('./types.ts').Snapshot){const p=s.productions[id];return !!s.completed[id]&&!!p&&!p.modelViewed&&ids.length>=8&&ids.filter(x=>{const a=s.attempts[x]?.[0];return a?.correct&&!a.assisted}).length/ids.length>=.85}
 export function initialExerciseAnswer(item:{type:string;choices?:string[]},draft:string){return ['choice','read'].includes(item.type)&&item.choices?.length&&!item.choices.includes(draft)?'':draft}
