@@ -692,7 +692,8 @@
     "theme": "abstract",
     "noun": {
       "gender": "f",
-      "plural": "predictibilități",
+      "plural": "",
+      "uncountable": true,
       "definite": "predictibilitatea"
     },
     "example": {
@@ -1774,7 +1775,7 @@
   {
     "id": "A1.d2100",
     "lemma": "cinema",
-    "stress": "cínema",
+    "stress": "cinemá",
     "ru": "кинотеатр; кино",
     "pos": "noun",
     "level": "A1",
@@ -2180,7 +2181,8 @@
     "theme": "communication",
     "noun": {
       "gender": "f",
-      "plural": "engleze",
+      "plural": "",
+      "uncountable": true,
       "definite": "engleza"
     },
     "example": {
