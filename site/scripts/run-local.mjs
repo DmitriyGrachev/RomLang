@@ -7,11 +7,14 @@ import { createSnapshot, isPortOpen } from './local-backup.mjs';
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let host = '127.0.0.1';
 let port = '5173';
+// --sandbox: a separate, disposable state for checks (site/.wrangler/sandbox), never the real progress.
+let sandbox = false;
 const args = process.argv.slice(2);
 for (let index = 0; index < args.length; index += 1) {
   const argument = args[index];
   if (argument === '--port') port = args[++index];
   else if (argument === '--host' || argument === '--hostname') host = args[++index];
+  else if (argument === '--sandbox') sandbox = true;
   else if (argument === '--strictPort') { /* Wrangler always fails on a port conflict. */ }
   else throw new Error(`Unknown local launch argument: ${argument}`);
 }
@@ -29,7 +32,11 @@ if (!existsSync(resolve(projectRoot, 'dist/server/index.js')) || !existsSync(res
 // Copy the SQLite state before wrangler opens it. A failed copy must not block studying.
 // If the port is already taken, a server may be writing the state now: skip the copy rather than
 // snapshot live SQLite files (wrangler will report the port conflict itself).
-if (await isPortOpen(Number(port))) {
+const stateDir = sandbox ? '.wrangler/sandbox' : '.wrangler/state';
+
+if (sandbox) {
+  console.log('Песочница: отдельная база site/.wrangler/sandbox, настоящий прогресс не затрагивается.');
+} else if (await isPortOpen(Number(port))) {
   console.warn(`Внимание: порт ${port} уже занят — копия прогресса пропущена.`);
 } else try {
   const snapshot = createSnapshot(resolve(projectRoot, '.wrangler/state'), resolve(projectRoot, 'backups'));
@@ -43,11 +50,11 @@ if (await isPortOpen(Number(port))) {
 // and node_modules. Preserve the original split production Worker modules.
 copyFileSync(resolve(projectRoot, 'local/worker.mjs'), resolve(projectRoot, 'dist/server/local-worker.mjs'));
 console.log(`RomLang local: http://127.0.0.1:${port}/`);
-console.log('Progress is stored in site/.wrangler/state. Keep this terminal open; press Ctrl+C to stop.');
+console.log(`Progress is stored in site/${stateDir}. Keep this terminal open; press Ctrl+C to stop.`);
 const child = spawn(process.execPath, [
   resolve(projectRoot, 'node_modules/wrangler/bin/wrangler.js'),
   'dev', '--config', 'wrangler.local.json', '--local',
-  '--persist-to', '.wrangler/state', '--ip', host, '--port', port,
+  '--persist-to', stateDir, '--ip', host, '--port', port,
   '--inspector-port', '0',
 ], { cwd: projectRoot, env: process.env, stdio: 'inherit' });
 
