@@ -1,1 +1,2173 @@
-[]
+[
+  {
+    "id": "LX.B2.0647",
+    "lemma": "cesiona",
+    "stress": "cesioná",
+    "ru": "уступать права; передавать право требования",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "cesionez",
+      "el": "cesionează",
+      "participle": "cesionat"
+    },
+    "example": {
+      "ro": "Firma a cesionat drepturile asupra fotografiilor.",
+      "ru": "Фирма передала права на фотографии."
+    }
+  },
+  {
+    "id": "LX.B2.0648",
+    "lemma": "curea",
+    "stress": "curéa",
+    "ru": "ремень; ремешок",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "curele",
+      "definite": "cureaua"
+    },
+    "example": {
+      "ro": "La ieșire, Dan a observat că o curea a genții era desfăcută.",
+      "ru": "У выхода Дан заметил, что один из ремней сумки расстёгнут."
+    },
+    "chapterIds": [
+      "G.B2.06"
+    ]
+  },
+  {
+    "id": "LX.B2.0649",
+    "lemma": "economisi",
+    "stress": "economisí",
+    "ru": "экономить; откладывать деньги",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "economisesc",
+      "el": "economisește",
+      "participle": "economisit"
+    },
+    "example": {
+      "ro": "Comparăm ofertele ca să economisim bani.",
+      "ru": "Мы сравниваем предложения, чтобы сэкономить деньги."
+    },
+    "chapterIds": [
+      "G.B2.02",
+      "G.B2.08",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.B2.0650",
+    "lemma": "estima",
+    "stress": "estimá",
+    "ru": "оценивать приблизительно; прикидывать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "estimez",
+      "el": "estimează",
+      "participle": "estimat"
+    },
+    "example": {
+      "ro": "Bibliotecara estimează costul rafturilor.",
+      "ru": "Библиотекарь приблизительно оценивает стоимость стеллажей."
+    },
+    "chapterIds": [
+      "G.B2.15",
+      "G.B2.18",
+      "G.B2.19"
+    ]
+  },
+  {
+    "id": "LX.B2.0651",
+    "lemma": "eșalonare",
+    "stress": "eșalonáre",
+    "ru": "разбивка на этапы; рассрочка",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "eșalonări",
+      "definite": "eșalonarea"
+    },
+    "example": {
+      "ro": "Am cerut eșalonarea plății pe șase luni.",
+      "ru": "Мы попросили разбить платёж на шесть месяцев."
+    }
+  },
+  {
+    "id": "LX.B2.0652",
+    "lemma": "factoring",
+    "stress": "fáctoring",
+    "ru": "факторинг",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "factoringul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Firma a apelat la factoring ca să încaseze mai repede banii pe facturi.",
+      "ru": "Фирма прибегла к факторингу, чтобы быстрее получить деньги по счетам."
+    }
+  },
+  {
+    "id": "LX.B2.0653",
+    "lemma": "finanțare",
+    "stress": "finanțáre",
+    "ru": "финансирование",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "finanțări",
+      "definite": "finanțarea"
+    },
+    "example": {
+      "ro": "Centrul cultural a depus o cerere de finanțare.",
+      "ru": "Культурный центр подал заявку на финансирование."
+    },
+    "chapterIds": [
+      "G.B2.10"
+    ]
+  },
+  {
+    "id": "LX.B2.0654",
+    "lemma": "fiscal",
+    "stress": "fiscál",
+    "ru": "налоговый; фискальный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "fiscală",
+      "mpl": "fiscali",
+      "fpl": "fiscale"
+    },
+    "example": {
+      "ro": "Consultantul ne-a explicat cum se aplică noua regulă fiscală.",
+      "ru": "Консультант объяснил нам, как применяется новое налоговое правило."
+    }
+  },
+  {
+    "id": "LX.B2.0655",
+    "lemma": "forfetare",
+    "stress": "forfetáre",
+    "ru": "установление фиксированной суммы по расчёту",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "forfetări",
+      "definite": "forfetarea"
+    },
+    "example": {
+      "ro": "Contractul permite forfetarea cheltuielilor de deplasare.",
+      "ru": "Договор позволяет установить фиксированную сумму командировочных расходов."
+    }
+  },
+  {
+    "id": "LX.B2.0656",
+    "lemma": "gira",
+    "stress": "girá",
+    "ru": "поручаться; индоссировать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "girez",
+      "el": "girează",
+      "participle": "girat"
+    },
+    "example": {
+      "ro": "Părinții au acceptat să gireze creditul fiicei lor.",
+      "ru": "Родители согласились поручиться по кредиту дочери."
+    }
+  },
+  {
+    "id": "LX.B2.0657",
+    "lemma": "hedging",
+    "stress": "hédging",
+    "ru": "хеджирование; страхование финансового риска",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "hedgingul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Compania folosește hedgingul pentru a limita riscul valutar.",
+      "ru": "Компания использует хеджирование, чтобы ограничить валютный риск."
+    }
+  },
+  {
+    "id": "LX.B2.0658",
+    "lemma": "impozabil",
+    "stress": "impozábil",
+    "ru": "налогооблагаемый",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "impozabilă",
+      "mpl": "impozabili",
+      "fpl": "impozabile"
+    },
+    "example": {
+      "ro": "Contabilul a calculat venitul impozabil pentru anul trecut.",
+      "ru": "Бухгалтер рассчитал налогооблагаемый доход за прошлый год."
+    }
+  },
+  {
+    "id": "LX.B2.0659",
+    "lemma": "insolvabilitate",
+    "stress": "insolvabilitáte",
+    "ru": "неплатёжеспособность",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "insolvabilitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Insolvabilitatea firmei a lăsat mai multe facturi neplătite.",
+      "ru": "Из-за неплатёжеспособности фирмы несколько счетов остались неоплаченными."
+    }
+  },
+  {
+    "id": "LX.B2.0660",
+    "lemma": "investitor",
+    "stress": "investitór",
+    "ru": "инвестор",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "m",
+      "plural": "investitori",
+      "definite": "investitorul"
+    },
+    "example": {
+      "ro": "Investitorul a cerut un plan cu termene și costuri clare.",
+      "ru": "Инвестор попросил план с чёткими сроками и расходами."
+    }
+  },
+  {
+    "id": "LX.B2.0661",
+    "lemma": "îmbogăți",
+    "stress": "îmbogățí",
+    "ru": "обогащать; обогащаться",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "îmbogățesc",
+      "el": "îmbogățește",
+      "participle": "îmbogățit"
+    },
+    "example": {
+      "ro": "Lectura în original îmbogățește vocabularul.",
+      "ru": "Чтение в оригинале обогащает словарный запас."
+    },
+    "note": "A se îmbogăți — разбогатеть.",
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0662",
+    "lemma": "leasing",
+    "stress": "léasing",
+    "ru": "лизинг",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "leasingul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Firma a luat două mașini în leasing.",
+      "ru": "Фирма взяла в лизинг две машины."
+    }
+  },
+  {
+    "id": "LX.B2.0663",
+    "lemma": "licita",
+    "stress": "licitá",
+    "ru": "делать ставки на торгах; выставлять на торги",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "licitez",
+      "el": "licitează",
+      "participle": "licitat"
+    },
+    "example": {
+      "ro": "Trei colecționari au licitat pentru același tablou.",
+      "ru": "Три коллекционера делали ставки за одну и ту же картину."
+    }
+  },
+  {
+    "id": "LX.B2.0664",
+    "lemma": "majorare",
+    "stress": "majoráre",
+    "ru": "повышение; увеличение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "majorări",
+      "definite": "majorarea"
+    },
+    "example": {
+      "ro": "Angajații au cerut o majorare de salariu.",
+      "ru": "Сотрудники попросили прибавку к зарплате."
+    }
+  },
+  {
+    "id": "LX.B2.0665",
+    "lemma": "mărunt",
+    "stress": "mărúnt",
+    "ru": "мелкий; незначительный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "măruntă",
+      "mpl": "mărunți",
+      "fpl": "mărunte"
+    },
+    "example": {
+      "ro": "O ploaie măruntă cădea peste curte.",
+      "ru": "Над двором моросил мелкий дождь."
+    },
+    "note": "Plouă mărunt — моросит. В этой фразе mărunt употребляется как наречие."
+  },
+  {
+    "id": "LX.B2.0666",
+    "lemma": "neimpozabil",
+    "stress": "neimpozábil",
+    "ru": "необлагаемый налогом",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "neimpozabilă",
+      "mpl": "neimpozabili",
+      "fpl": "neimpozabile"
+    },
+    "example": {
+      "ro": "Raportul separă sumele impozabile de cele neimpozabile.",
+      "ru": "В отчёте налогооблагаемые суммы отделены от необлагаемых."
+    }
+  },
+  {
+    "id": "LX.B2.0667",
+    "lemma": "nominal",
+    "stress": "nominál",
+    "ru": "именной; номинальный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "nominală",
+      "mpl": "nominali",
+      "fpl": "nominale"
+    },
+    "example": {
+      "ro": "Transformați propoziția într-un grup nominal pentru titlu.",
+      "ru": "Преобразуйте предложение в именную группу для заголовка."
+    },
+    "chapterIds": [
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0668",
+    "lemma": "parafiscal",
+    "stress": "parafiscál",
+    "ru": "парафискальный; относящийся к обязательным целевым сборам",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "parafiscală",
+      "mpl": "parafiscali",
+      "fpl": "parafiscale"
+    },
+    "example": {
+      "ro": "Asociația a cerut o explicație pentru noua taxă parafiscală.",
+      "ru": "Ассоциация попросила разъяснить, за что вводят новый обязательный целевой сбор."
+    }
+  },
+  {
+    "id": "LX.B2.0669",
+    "lemma": "plătire",
+    "stress": "plătíre",
+    "ru": "оплата; уплата",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "plătiri",
+      "definite": "plătirea"
+    },
+    "example": {
+      "ro": "Plătirea cotizației se poate face online.",
+      "ru": "Членский взнос можно оплатить онлайн."
+    },
+    "note": "В обычной речи чаще plata cotizației.",
+    "chapterIds": [
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0670",
+    "lemma": "reeșalonare",
+    "stress": "reeșalonáre",
+    "ru": "изменение графика платежей; перераспределение по срокам",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "reeșalonări",
+      "definite": "reeșalonarea"
+    },
+    "example": {
+      "ro": "Banca a aprobat reeșalonarea ratelor.",
+      "ru": "Банк одобрил изменение графика платежей по кредиту."
+    }
+  },
+  {
+    "id": "LX.B2.0671",
+    "lemma": "solvabilitate",
+    "stress": "solvabilitáte",
+    "ru": "платёжеспособность",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "solvabilitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Banca verifică solvabilitatea firmei înainte de a-i acorda un credit.",
+      "ru": "Банк проверяет платёжеспособность фирмы, прежде чем выдать ей кредит."
+    }
+  },
+  {
+    "id": "LX.B2.0672",
+    "lemma": "stagflație",
+    "stress": "stagfláție",
+    "ru": "стагфляция",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "stagflații",
+      "definite": "stagflația"
+    },
+    "example": {
+      "ro": "Economiștii avertizează că există riscul de stagflație.",
+      "ru": "Экономисты предупреждают о риске стагфляции."
+    },
+    "note": "Рост цен на фоне застоя в экономике."
+  },
+  {
+    "id": "LX.B2.0673",
+    "lemma": "valorifica",
+    "stress": "valorificá",
+    "ru": "использовать с пользой; извлекать выгоду; реализовывать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "valorific",
+      "el": "valorifică",
+      "participle": "valorificat"
+    },
+    "example": {
+      "ro": "Cooperativa valorifică surplusul de fructe pe piața locală.",
+      "ru": "Кооператив сбывает излишки фруктов на местном рынке."
+    }
+  },
+  {
+    "id": "LX.B2.0674",
+    "lemma": "adeverință",
+    "stress": "adeverínță",
+    "ru": "справка; документ, подтверждающий факт",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "adeverințe",
+      "definite": "adeverința"
+    },
+    "example": {
+      "ro": "Secretara mi-a înmânat adeverința dimineață.",
+      "ru": "Секретарь вручила мне справку утром."
+    },
+    "chapterIds": [
+      "G.B2.06"
+    ]
+  },
+  {
+    "id": "LX.B2.0675",
+    "lemma": "administra",
+    "stress": "administrá",
+    "ru": "управлять; вводить или давать лекарство",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "administrez",
+      "el": "administrează",
+      "participle": "administrat"
+    },
+    "example": {
+      "ro": "Clădirea este administrată de asociația de locatari.",
+      "ru": "Зданием управляет объединение жильцов."
+    },
+    "chapterIds": [
+      "G.B2.16"
+    ]
+  },
+  {
+    "id": "LX.B2.0676",
+    "lemma": "ancheta",
+    "stress": "anchetá",
+    "ru": "расследовать; допрашивать в ходе расследования",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "anchetez",
+      "el": "anchetează",
+      "participle": "anchetat"
+    },
+    "example": {
+      "ro": "Poliția anchetează dispariția unor documente.",
+      "ru": "Полиция расследует исчезновение нескольких документов."
+    },
+    "note": "Ancheta может быть и формой существительного anchetă с артиклем."
+  },
+  {
+    "id": "LX.B2.0677",
+    "lemma": "apelant",
+    "stress": "apelánt",
+    "ru": "апеллянт; податель апелляции",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "apelanți",
+      "definite": "apelantul"
+    },
+    "example": {
+      "ro": "Instanța i-a cerut apelantului să depună documentele lipsă.",
+      "ru": "Суд попросил подателя апелляции представить недостающие документы."
+    }
+  },
+  {
+    "id": "LX.B2.0678",
+    "lemma": "arhivă",
+    "stress": "arhívă",
+    "ru": "архив",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "arhive",
+      "definite": "arhiva"
+    },
+    "example": {
+      "ro": "Doar membrii echipei au acces la arhivă.",
+      "ru": "Доступ к архиву есть только у членов команды."
+    },
+    "chapterIds": [
+      "G.B2.01",
+      "G.B2.06",
+      "G.B2.29"
+    ]
+  },
+  {
+    "id": "LX.B2.0679",
+    "lemma": "asociație",
+    "stress": "asociáție",
+    "ru": "ассоциация; объединение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "asociații",
+      "definite": "asociația"
+    },
+    "example": {
+      "ro": "Am discutat despre bugetul asociației de locatari.",
+      "ru": "Мы обсудили бюджет объединения жильцов."
+    },
+    "chapterIds": [
+      "G.B2.01",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.16",
+      "G.B2.25",
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0680",
+    "lemma": "autorizație",
+    "stress": "autorizáție",
+    "ru": "разрешение; разрешительный документ",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "autorizații",
+      "definite": "autorizația"
+    },
+    "example": {
+      "ro": "Organizatorii au primit autorizația pentru festival.",
+      "ru": "Организаторы получили разрешение на проведение фестиваля."
+    },
+    "chapterIds": [
+      "G.B2.06"
+    ]
+  },
+  {
+    "id": "LX.B2.0681",
+    "lemma": "campanie",
+    "stress": "campánie",
+    "ru": "кампания",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "campanii",
+      "definite": "campania"
+    },
+    "example": {
+      "ro": "Am comparat numărul de vizitatori înainte și după campanie.",
+      "ru": "Мы сравнили число посетителей до и после кампании."
+    },
+    "chapterIds": [
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0682",
+    "lemma": "candidatură",
+    "stress": "candidatúră",
+    "ru": "кандидатура; выдвижение или подача кандидатуры",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "candidaturi",
+      "definite": "candidatura"
+    },
+    "example": {
+      "ro": "Comisia a evaluat candidaturile depuse până vineri.",
+      "ru": "Комиссия оценила кандидатуры, поданные к пятнице."
+    },
+    "chapterIds": [
+      "G.B2.17",
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.B2.0683",
+    "lemma": "comisie",
+    "stress": "comísie",
+    "ru": "комиссия",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "comisii",
+      "definite": "comisia"
+    },
+    "example": {
+      "ro": "Locatarii au primit avizul comisiei.",
+      "ru": "Жильцы получили заключение комиссии."
+    },
+    "chapterIds": [
+      "G.B2.01",
+      "G.B2.08",
+      "G.B2.10",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18"
+    ]
+  },
+  {
+    "id": "LX.B2.0684",
+    "lemma": "consiliu",
+    "stress": "consíliu",
+    "ru": "совет; коллегиальный орган",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "consilii",
+      "definite": "consiliul"
+    },
+    "example": {
+      "ro": "Echipa a pregătit o notă pentru consiliu.",
+      "ru": "Команда подготовила записку для совета."
+    },
+    "chapterIds": [
+      "G.B2.10",
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0685",
+    "lemma": "contencios",
+    "stress": "contenciós",
+    "ru": "судебный спор; производство по спору",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "contencioase",
+      "definite": "contenciosul"
+    },
+    "example": {
+      "ro": "Litigiul a ajuns la secția de contencios administrativ.",
+      "ru": "Спор дошёл до судебной коллегии по административным спорам."
+    }
+  },
+  {
+    "id": "LX.B2.0686",
+    "lemma": "cvorum",
+    "stress": "cvórum",
+    "ru": "кворум",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "cvorumuri",
+      "definite": "cvorumul"
+    },
+    "example": {
+      "ro": "Ședința a fost amânată din lipsă de cvorum.",
+      "ru": "Заседание отложили из-за отсутствия кворума."
+    }
+  },
+  {
+    "id": "LX.B2.0687",
+    "lemma": "deroga",
+    "stress": "derogá",
+    "ru": "отступать от нормы; допускать исключение",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "derog",
+      "el": "derogă",
+      "participle": "derogat"
+    },
+    "example": {
+      "ro": "În cazuri excepționale, comisia poate deroga de la regulament.",
+      "ru": "В исключительных случаях комиссия может отступить от регламента."
+    },
+    "note": "Deroga de la o regulă — отступить от правила."
+  },
+  {
+    "id": "LX.B2.0688",
+    "lemma": "dreptate",
+    "stress": "dreptáte",
+    "ru": "правота; справедливость",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "dreptatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Aveți dreptate în privința termenului.",
+      "ru": "Вы правы насчёт срока."
+    },
+    "note": "A avea dreptate — быть правым.",
+    "chapterIds": [
+      "G.B2.20",
+      "G.B2.22"
+    ]
+  },
+  {
+    "id": "LX.B2.0689",
+    "lemma": "extrajudiciar",
+    "stress": "extrajudiciár",
+    "ru": "внесудебный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "society-law",
+    "adj": {
+      "f": "extrajudiciară",
+      "mpl": "extrajudiciari",
+      "fpl": "extrajudiciare"
+    },
+    "example": {
+      "ro": "Părțile au preferat o soluție extrajudiciară.",
+      "ru": "Стороны предпочли решить спор во внесудебном порядке."
+    }
+  },
+  {
+    "id": "LX.B2.0690",
+    "lemma": "graniță",
+    "stress": "grániță",
+    "ru": "граница",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "granițe",
+      "definite": "granița"
+    },
+    "example": {
+      "ro": "Cele două sate se află de o parte și de alta a graniței.",
+      "ru": "Две деревни находятся по разные стороны границы."
+    }
+  },
+  {
+    "id": "LX.B2.0691",
+    "lemma": "hotărâre",
+    "stress": "hotărấre",
+    "ru": "решение; постановление; решимость",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "hotărâri",
+      "definite": "hotărârea"
+    },
+    "example": {
+      "ro": "Hotărârea comisiei va fi comunicată în scris.",
+      "ru": "Решение комиссии сообщат письменно."
+    },
+    "chapterIds": [
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0692",
+    "lemma": "incrimina",
+    "stress": "incriminá",
+    "ru": "инкриминировать; признавать уголовно наказуемым",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "incriminez",
+      "el": "incriminează",
+      "participle": "incriminat"
+    },
+    "example": {
+      "ro": "Legea incriminează falsificarea acestor documente.",
+      "ru": "Закон устанавливает уголовную ответственность за подделку этих документов."
+    }
+  },
+  {
+    "id": "LX.B2.0693",
+    "lemma": "inspecție",
+    "stress": "inspécție",
+    "ru": "проверка; инспекция; осмотр",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "inspecții",
+      "definite": "inspecția"
+    },
+    "example": {
+      "ro": "Data redeschiderii va fi confirmată după inspecție.",
+      "ru": "Дату возобновления работы подтвердят после проверки."
+    },
+    "chapterIds": [
+      "G.B2.14"
+    ]
+  },
+  {
+    "id": "LX.B2.0694",
+    "lemma": "instituție",
+    "stress": "institúție",
+    "ru": "учреждение; институт",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "instituții",
+      "definite": "instituția"
+    },
+    "example": {
+      "ro": "Instituția căreia i-am cerut informații a răspuns în scris.",
+      "ru": "Учреждение, у которого мы запросили сведения, ответило письменно."
+    },
+    "chapterIds": [
+      "G.B2.03",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.B2.0695",
+    "lemma": "intimat",
+    "stress": "intimát",
+    "ru": "ответчик по жалобе; другая сторона в апелляции",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "intimați",
+      "definite": "intimatul"
+    },
+    "example": {
+      "ro": "Instanța i-a trimis intimatului o copie a apelului.",
+      "ru": "Суд направил ответчику копию апелляционной жалобы."
+    }
+  },
+  {
+    "id": "LX.B2.0696",
+    "lemma": "jurisdicțional",
+    "stress": "jurisdicționál",
+    "ru": "юрисдикционный; относящийся к разрешению споров",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "society-law",
+    "adj": {
+      "f": "jurisdicțională",
+      "mpl": "jurisdicționali",
+      "fpl": "jurisdicționale"
+    },
+    "example": {
+      "ro": "Echipa a analizat ce competențe jurisdicționale are acel organism.",
+      "ru": "Команда изучила, какими полномочиями по разрешению споров обладает этот орган."
+    }
+  },
+  {
+    "id": "LX.B2.0697",
+    "lemma": "jurisprudență",
+    "stress": "jurisprudénță",
+    "ru": "судебная практика",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "jurisprudențe",
+      "definite": "jurisprudența"
+    },
+    "example": {
+      "ro": "Avocata a consultat jurisprudența în cauze similare.",
+      "ru": "Адвокат изучила судебную практику по схожим делам."
+    }
+  },
+  {
+    "id": "LX.B2.0698",
+    "lemma": "jurisprudențial",
+    "stress": "jurisprudențiál",
+    "ru": "относящийся к судебной практике",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "society-law",
+    "adj": {
+      "f": "jurisprudențială",
+      "mpl": "jurisprudențiali",
+      "fpl": "jurisprudențiale"
+    },
+    "example": {
+      "ro": "Avocata a citat un precedent jurisprudențial relevant.",
+      "ru": "Адвокат сослалась на подходящий прецедент из судебной практики."
+    }
+  },
+  {
+    "id": "LX.B2.0699",
+    "lemma": "justițiabil",
+    "stress": "justițiábil",
+    "ru": "лицо, обращающееся в суд; участник судебного разбирательства",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "justițiabili",
+      "definite": "justițiabilul"
+    },
+    "example": {
+      "ro": "Portalul le permite justițiabililor să verifice stadiul dosarului.",
+      "ru": "Портал позволяет участникам разбирательства проверить, на какой стадии находится их дело."
+    }
+  },
+  {
+    "id": "LX.B2.0700",
+    "lemma": "lege",
+    "stress": "lége",
+    "ru": "закон",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "legi",
+      "definite": "legea"
+    },
+    "example": {
+      "ro": "Noua lege intră în vigoare în ianuarie.",
+      "ru": "Новый закон вступает в силу в январе."
+    }
+  },
+  {
+    "id": "LX.B2.0701",
+    "lemma": "licenția",
+    "stress": "licențiá",
+    "ru": "лицензировать; присуждать степень лиценциата",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "licențiez",
+      "el": "licențiază",
+      "participle": "licențiat"
+    },
+    "example": {
+      "ro": "Autoritatea licențiază operatorii care îndeplinesc condițiile.",
+      "ru": "Ведомство выдаёт лицензии операторам, которые отвечают требованиям."
+    }
+  },
+  {
+    "id": "LX.B2.0702",
+    "lemma": "litigiu",
+    "stress": "litígiu",
+    "ru": "судебный спор; тяжба",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "litigii",
+      "definite": "litigiul"
+    },
+    "example": {
+      "ro": "Cele două firme au încheiat litigiul printr-un acord.",
+      "ru": "Две фирмы завершили судебный спор соглашением."
+    }
+  },
+  {
+    "id": "LX.B2.0703",
+    "lemma": "oficial",
+    "stress": "oficiál",
+    "ru": "официальный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "society-law",
+    "adj": {
+      "f": "oficială",
+      "mpl": "oficiali",
+      "fpl": "oficiale"
+    },
+    "example": {
+      "ro": "Documentul oficial îi menționează separat pe cei doi destinatari.",
+      "ru": "В официальном документе оба адресата упомянуты отдельно."
+    },
+    "chapterIds": [
+      "G.B2.08"
+    ]
+  },
+  {
+    "id": "LX.B2.0704",
+    "lemma": "opozabilitate",
+    "stress": "opozabilitáte",
+    "ru": "возможность ссылаться на правовой акт в отношении третьих лиц",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "opozabilitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Publicarea actului îi asigură opozabilitatea față de terți.",
+      "ru": "Публикация акта позволяет ссылаться на него в отношении третьих лиц."
+    }
+  },
+  {
+    "id": "LX.B2.0705",
+    "lemma": "opoziție",
+    "stress": "opozíție",
+    "ru": "противопоставление; противодействие; оппозиция",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "opoziții",
+      "definite": "opoziția"
+    },
+    "example": {
+      "ro": "Raportul prezintă cele două explicații în opoziție una cu alta.",
+      "ru": "В отчёте два объяснения противопоставлены друг другу."
+    },
+    "chapterIds": [
+      "G.B2.18"
+    ]
+  },
+  {
+    "id": "LX.B2.0706",
+    "lemma": "ordin",
+    "stress": "órdin",
+    "ru": "приказ; распоряжение; орден",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "ordine",
+      "definite": "ordinul"
+    },
+    "example": {
+      "ro": "A formulat ordinul pe un ton calm.",
+      "ru": "Он сформулировал приказ спокойным тоном."
+    },
+    "chapterIds": [
+      "G.B2.07"
+    ]
+  },
+  {
+    "id": "LX.B2.0707",
+    "lemma": "pârât",
+    "stress": "pârất",
+    "ru": "ответчик по иску",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "pârâți",
+      "definite": "pârâtul"
+    },
+    "example": {
+      "ro": "Pârâtul a depus documentele înainte de termen.",
+      "ru": "Ответчик представил документы до истечения срока."
+    }
+  },
+  {
+    "id": "LX.B2.0708",
+    "lemma": "permite",
+    "stress": "permíte",
+    "ru": "разрешать; позволять; давать возможность",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "III",
+      "eu": "permit",
+      "el": "permite",
+      "participle": "permis"
+    },
+    "example": {
+      "ro": "Un tabel editabil permite corectarea datelor.",
+      "ru": "Редактируемая таблица позволяет исправлять данные."
+    },
+    "chapterIds": [
+      "G.B2.04",
+      "G.B2.09",
+      "G.B2.15",
+      "G.B2.28",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B2.0709",
+    "lemma": "petent",
+    "stress": "petént",
+    "ru": "заявитель; податель обращения",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "petenți",
+      "definite": "petentul"
+    },
+    "example": {
+      "ro": "Petentul a primit un răspuns scris de la primărie.",
+      "ru": "Заявитель получил письменный ответ от мэрии."
+    }
+  },
+  {
+    "id": "LX.B2.0710",
+    "lemma": "pledant",
+    "stress": "pledánt",
+    "ru": "адвокат, выступающий в суде",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "pledanți",
+      "definite": "pledantul"
+    },
+    "example": {
+      "ro": "Pledantul a răspuns pe scurt obiecției ridicate de cealaltă parte.",
+      "ru": "Выступающий адвокат кратко ответил на возражение другой стороны."
+    }
+  },
+  {
+    "id": "LX.B2.0711",
+    "lemma": "procedural",
+    "stress": "procedurál",
+    "ru": "процессуальный; процедурный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "society-law",
+    "adj": {
+      "f": "procedurală",
+      "mpl": "procedurali",
+      "fpl": "procedurale"
+    },
+    "example": {
+      "ro": "Instanța a respins cererea din motive procedurale.",
+      "ru": "Суд отклонил заявление по процессуальным причинам."
+    }
+  },
+  {
+    "id": "LX.B2.0712",
+    "lemma": "public",
+    "stress": "públic",
+    "ru": "публика; аудитория",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "publicuri",
+      "definite": "publicul"
+    },
+    "example": {
+      "ro": "Recenzia este scrisă pentru un public tânăr.",
+      "ru": "Рецензия написана для молодой аудитории."
+    },
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0713",
+    "lemma": "reclama",
+    "stress": "reclamá",
+    "ru": "жаловаться на; требовать; заявлять о нарушении",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "reclam",
+      "el": "reclamă",
+      "participle": "reclamat"
+    },
+    "example": {
+      "ro": "Clienta reclamă că produsul a sosit deteriorat.",
+      "ru": "Клиентка жалуется, что товар доставили повреждённым."
+    },
+    "note": "Reclama din expresia reclama pentru curs — существительное reclamă с артиклем."
+  },
+  {
+    "id": "LX.B2.0714",
+    "lemma": "reclamant",
+    "stress": "reclamánt",
+    "ru": "истец; заявитель жалобы",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "reclamanți",
+      "definite": "reclamantul"
+    },
+    "example": {
+      "ro": "Reclamantul cere restituirea sumei plătite.",
+      "ru": "Истец требует вернуть уплаченную сумму."
+    }
+  },
+  {
+    "id": "LX.B2.0715",
+    "lemma": "regulament",
+    "stress": "regulamént",
+    "ru": "регламент; свод правил",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "regulamente",
+      "definite": "regulamentul"
+    },
+    "example": {
+      "ro": "Conform regulamentului, asociația răspunde de iluminat.",
+      "ru": "Согласно регламенту, объединение отвечает за освещение."
+    },
+    "chapterIds": [
+      "G.B2.10"
+    ]
+  },
+  {
+    "id": "LX.B2.0716",
+    "lemma": "sechestra",
+    "stress": "sechestrá",
+    "ru": "налагать арест на имущество; удерживать силой",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "sechestrez",
+      "el": "sechestrează",
+      "participle": "sechestrat"
+    },
+    "example": {
+      "ro": "Autoritățile au sechestrat bunurile firmei.",
+      "ru": "Власти наложили арест на имущество фирмы."
+    }
+  },
+  {
+    "id": "LX.B2.0717",
+    "lemma": "secțiune",
+    "stress": "secțiúne",
+    "ru": "раздел; секция; сечение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "secțiuni",
+      "definite": "secțiunea"
+    },
+    "example": {
+      "ro": "Am mutat costurile în secțiunea despre limitele proiectului.",
+      "ru": "Я перенёс расходы в раздел об ограничениях проекта."
+    },
+    "chapterIds": [
+      "G.B2.17",
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.B2.0718",
+    "lemma": "somație",
+    "stress": "somáție",
+    "ru": "официальное требование; предписание",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "somații",
+      "definite": "somația"
+    },
+    "example": {
+      "ro": "Firma a primit o somație de plată.",
+      "ru": "Фирма получила официальное требование об оплате."
+    }
+  },
+  {
+    "id": "LX.B2.0719",
+    "lemma": "unanimitate",
+    "stress": "unanimitáte",
+    "ru": "единогласие",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "unanimitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Propunerea a fost aprobată în unanimitate.",
+      "ru": "Предложение одобрили единогласно."
+    }
+  },
+  {
+    "id": "LX.B2.0720",
+    "lemma": "verdict",
+    "stress": "verdíct",
+    "ru": "вердикт; окончательное суждение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "verdicte",
+      "definite": "verdictul"
+    },
+    "example": {
+      "ro": "O evaluare nu ar trebui să fie un verdict asupra persoanei.",
+      "ru": "Оценка не должна становиться окончательным суждением о человеке."
+    },
+    "chapterIds": [
+      "G.B2.26",
+      "G.B2.29"
+    ]
+  },
+  {
+    "id": "LX.B2.0721",
+    "lemma": "vot",
+    "stress": "vot",
+    "ru": "голосование; голос на голосовании",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "voturi",
+      "definite": "votul"
+    },
+    "example": {
+      "ro": "Locatarii pot participa la vot până la ora șase.",
+      "ru": "Жильцы могут принять участие в голосовании до шести часов."
+    },
+    "chapterIds": [
+      "G.B2.10"
+    ]
+  },
+  {
+    "id": "LX.B2.0722",
+    "lemma": "vota",
+    "stress": "votá",
+    "ru": "голосовать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "votez",
+      "el": "votează",
+      "participle": "votat"
+    },
+    "example": {
+      "ro": "Majoritatea a votat împotriva propunerii.",
+      "ru": "Большинство проголосовало против предложения."
+    },
+    "chapterIds": [
+      "G.B2.10",
+      "G.B2.17",
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0723",
+    "lemma": "antologa",
+    "stress": "antologá",
+    "ru": "включать в антологию; составлять антологию из произведений",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "I",
+      "eu": "antologhez",
+      "el": "antologhează",
+      "participle": "antologat"
+    },
+    "example": {
+      "ro": "Editoarea a antologat texte publicate în reviste locale.",
+      "ru": "Редактор включила в антологию тексты, опубликованные в местных журналах."
+    }
+  },
+  {
+    "id": "LX.B2.0724",
+    "lemma": "cartonaș",
+    "stress": "cartonáș",
+    "ru": "карточка; картонная карточка",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "cartonașe",
+      "definite": "cartonașul"
+    },
+    "example": {
+      "ro": "Cartonașele galbene erau pentru verificarea din timpul cursului.",
+      "ru": "Жёлтые карточки предназначались для проверки во время занятия."
+    },
+    "chapterIds": [
+      "G.B2.01"
+    ]
+  },
+  {
+    "id": "LX.B2.0725",
+    "lemma": "cercetare",
+    "stress": "cercetáre",
+    "ru": "исследование; расследование",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "cercetări",
+      "definite": "cercetarea"
+    },
+    "example": {
+      "ro": "În recenzie, cititorul apreciază cercetarea făcută de autor.",
+      "ru": "В рецензии читатель положительно оценивает исследование, проведённое автором."
+    },
+    "chapterIds": [
+      "G.B2.26",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0726",
+    "lemma": "cercetătoare",
+    "stress": "cercetătoáre",
+    "ru": "исследовательница; научная сотрудница",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "cercetătoare",
+      "definite": "cercetătoarea"
+    },
+    "example": {
+      "ro": "Cercetătoarea ale cărei articole le cităm va participa la dezbatere.",
+      "ru": "Исследовательница, чьи статьи мы цитируем, примет участие в дискуссии."
+    },
+    "chapterIds": [
+      "G.B2.09",
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0727",
+    "lemma": "cercetător",
+    "stress": "cercetătór",
+    "ru": "исследователь; научный сотрудник",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "m",
+      "plural": "cercetători",
+      "definite": "cercetătorul"
+    },
+    "example": {
+      "ro": "Cercetătorii au tras o concluzie din datele disponibile.",
+      "ru": "Исследователи сделали вывод на основе имеющихся данных."
+    },
+    "chapterIds": [
+      "G.B2.08",
+      "G.B2.17",
+      "G.B2.29"
+    ]
+  },
+  {
+    "id": "LX.B2.0728",
+    "lemma": "citibil",
+    "stress": "citíbil",
+    "ru": "доступный для прочтения; читабельный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "study",
+    "adj": {
+      "f": "citibilă",
+      "mpl": "citibili",
+      "fpl": "citibile"
+    },
+    "example": {
+      "ro": "După scanare, manuscrisul a rămas citibil pe ecran.",
+      "ru": "После сканирования рукопись по-прежнему можно было прочитать с экрана."
+    },
+    "note": "Редкое слово. О разборчивом почерке обычно говорят lizibil.",
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0729",
+    "lemma": "compila",
+    "stress": "compilá",
+    "ru": "компилировать; составлять из разных источников",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "I",
+      "eu": "compilez",
+      "el": "compilează",
+      "participle": "compilat"
+    },
+    "example": {
+      "ro": "Cercetătoarea a compilat date din trei rapoarte.",
+      "ru": "Исследовательница собрала воедино данные из трёх отчётов."
+    }
+  },
+  {
+    "id": "LX.B2.0730",
+    "lemma": "compilație",
+    "stress": "compiláție",
+    "ru": "компиляция; сборник материалов",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "compilații",
+      "definite": "compilația"
+    },
+    "example": {
+      "ro": "Volumul este o compilație de articole apărute în ultimii ani.",
+      "ru": "Этот том представляет собой сборник статей, опубликованных за последние годы."
+    }
+  },
+  {
+    "id": "LX.B2.0731",
+    "lemma": "curricular",
+    "stress": "curriculár",
+    "ru": "относящийся к учебной программе",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "study",
+    "adj": {
+      "f": "curriculară",
+      "mpl": "curriculari",
+      "fpl": "curriculare"
+    },
+    "example": {
+      "ro": "Școala a propus o schimbare curriculară pentru anul următor.",
+      "ru": "Школа предложила изменить учебную программу на следующий год."
+    }
+  },
+  {
+    "id": "LX.B2.0732",
+    "lemma": "decodare",
+    "stress": "decodáre",
+    "ru": "декодирование; расшифровка",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "decodări",
+      "definite": "decodarea"
+    },
+    "example": {
+      "ro": "Elevii au comparat două metode de decodare a mesajului.",
+      "ru": "Ученики сравнили два способа расшифровки сообщения."
+    }
+  },
+  {
+    "id": "LX.B2.0733",
+    "lemma": "doctoral",
+    "stress": "doctorál",
+    "ru": "докторский; относящийся к докторантуре",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "study",
+    "adj": {
+      "f": "doctorală",
+      "mpl": "doctorali",
+      "fpl": "doctorale"
+    },
+    "example": {
+      "ro": "Universitatea a lansat un nou program doctoral.",
+      "ru": "Университет открыл новую программу докторантуры."
+    }
+  },
+  {
+    "id": "LX.B2.0734",
+    "lemma": "doctorand",
+    "stress": "doctoránd",
+    "ru": "докторант; аспирант",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "m",
+      "plural": "doctoranzi",
+      "definite": "doctorandul"
+    },
+    "example": {
+      "ro": "Doctorandul și-a prezentat rezultatele la seminar.",
+      "ru": "Аспирант представил свои результаты на семинаре."
+    }
+  },
+  {
+    "id": "LX.B2.0735",
+    "lemma": "doctorat",
+    "stress": "doctorát",
+    "ru": "докторантура; докторская степень",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "doctorate",
+      "definite": "doctoratul"
+    },
+    "example": {
+      "ro": "După masterat, Ioana a început un doctorat în istorie.",
+      "ru": "После магистратуры Иоана поступила в докторантуру по истории."
+    }
+  },
+  {
+    "id": "LX.B2.0736",
+    "lemma": "edita",
+    "stress": "editá",
+    "ru": "редактировать; издавать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "I",
+      "eu": "editez",
+      "el": "editează",
+      "participle": "editat"
+    },
+    "example": {
+      "ro": "Redacția a editat interviul înainte de publicare.",
+      "ru": "Редакция отредактировала интервью перед публикацией."
+    }
+  },
+  {
+    "id": "LX.B2.0737",
+    "lemma": "editare",
+    "stress": "editáre",
+    "ru": "редактирование; подготовка к публикации",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "editări",
+      "definite": "editarea"
+    },
+    "example": {
+      "ro": "La editare, verificăm ordinea argumentelor.",
+      "ru": "При редактировании мы проверяем порядок аргументов."
+    },
+    "chapterIds": [
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.B2.0738",
+    "lemma": "enciclopedist",
+    "stress": "enciclopedíst",
+    "ru": "энциклопедист",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "m",
+      "plural": "enciclopediști",
+      "definite": "enciclopedistul"
+    },
+    "example": {
+      "ro": "Enciclopedistul a adunat informații din domenii foarte diferite.",
+      "ru": "Энциклопедист собрал сведения из самых разных областей."
+    }
+  },
+  {
+    "id": "LX.B2.0739",
+    "lemma": "epistemologie",
+    "stress": "epistemologíe",
+    "ru": "эпистемология; теория познания",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "epistemologii",
+      "definite": "epistemologia"
+    },
+    "example": {
+      "ro": "La cursul de epistemologie discutăm cum justificăm o afirmație.",
+      "ru": "На курсе эпистемологии мы обсуждаем, как обосновать утверждение."
+    }
+  },
+  {
+    "id": "LX.B2.0740",
+    "lemma": "eseistică",
+    "stress": "eseístică",
+    "ru": "эссеистика",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "eseistica",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "În eseistica autoarei revin teme precum memoria și identitatea.",
+      "ru": "В эссеистике писательницы повторяются такие темы, как память и самоидентичность."
+    }
+  },
+  {
+    "id": "LX.B2.0741",
+    "lemma": "eseu",
+    "stress": "eséu",
+    "ru": "эссе",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "eseuri",
+      "definite": "eseul"
+    },
+    "example": {
+      "ro": "Am trimis un eseu argumentativ revistei facultății.",
+      "ru": "Я отправил аргументативное эссе в журнал факультета."
+    },
+    "chapterIds": [
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.B2.0742",
+    "lemma": "evaluare",
+    "stress": "evaluáre",
+    "ru": "оценка; оценивание",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "evaluări",
+      "definite": "evaluarea"
+    },
+    "example": {
+      "ro": "Comisia începe luni evaluarea candidaturilor.",
+      "ru": "Комиссия начнёт оценивать кандидатуры в понедельник."
+    },
+    "chapterIds": [
+      "G.B2.02",
+      "G.B2.10",
+      "G.B2.15",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.20",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.28",
+      "G.B2.29"
+    ]
+  },
+  {
+    "id": "LX.B2.0743",
+    "lemma": "exegeză",
+    "stress": "exegéză",
+    "ru": "экзегеза; подробное толкование текста",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "exegeze",
+      "definite": "exegeza"
+    },
+    "example": {
+      "ro": "Seminarul propune o exegeză a câtorva pasaje biblice.",
+      "ru": "На семинаре предлагается подробное толкование нескольких библейских отрывков."
+    }
+  },
+  {
+    "id": "LX.B2.0744",
+    "lemma": "facultate",
+    "stress": "facultáte",
+    "ru": "факультет; способность",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "facultăți",
+      "definite": "facultatea"
+    },
+    "example": {
+      "ro": "Studenții de la aceeași facultate au cerut un atelier suplimentar.",
+      "ru": "Студенты одного факультета попросили провести дополнительное практическое занятие."
+    },
+    "chapterIds": [
+      "G.B2.26"
+    ]
+  },
+  {
+    "id": "LX.B2.0745",
+    "lemma": "hermeneutică",
+    "stress": "hermenéutică",
+    "ru": "герменевтика; теория толкования текстов",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "hermeneutica",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Cursul de hermeneutică prezintă mai multe moduri de a interpreta același text.",
+      "ru": "Курс герменевтики знакомит с несколькими способами толкования одного и того же текста."
+    }
+  },
+  {
+    "id": "LX.B2.0746",
+    "lemma": "istorie",
+    "stress": "istórie",
+    "ru": "история",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "istorii",
+      "definite": "istoria"
+    },
+    "example": {
+      "ro": "I-am cerut unui profesor de istorie să verifice data din document.",
+      "ru": "Я попросил преподавателя истории проверить дату в документе."
+    },
+    "chapterIds": [
+      "G.B2.08"
+    ]
+  },
+  {
+    "id": "LX.B2.0747",
+    "lemma": "laborator",
+    "stress": "laboratór",
+    "ru": "лаборатория",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "laboratoare",
+      "definite": "laboratorul"
+    },
+    "example": {
+      "ro": "Cursul practic depinde de accesul la laborator.",
+      "ru": "Для проведения практического курса нужен доступ к лаборатории."
+    },
+    "chapterIds": [
+      "G.B2.10",
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.B2.0748",
+    "lemma": "linie",
+    "stress": "línie",
+    "ru": "линия; ряд; маршрут",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "linii",
+      "definite": "linia"
+    },
+    "example": {
+      "ro": "Am marcat pe o linie a timpului toate etapele proiectului.",
+      "ru": "Я отметил на временной шкале все этапы проекта."
+    },
+    "chapterIds": [
+      "G.B2.04",
+      "G.B2.13"
+    ]
+  },
+  {
+    "id": "LX.B2.0749",
+    "lemma": "lucrare",
+    "stress": "lucráre",
+    "ru": "работа; произведение; строительные или ремонтные работы",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "lucrări",
+      "definite": "lucrarea"
+    },
+    "example": {
+      "ro": "Accesul rămâne restricționat pe durata lucrărilor.",
+      "ru": "Доступ останется ограниченным на время работ."
+    },
+    "chapterIds": [
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.12",
+      "G.B2.14",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0750",
+    "lemma": "narațiune",
+    "stress": "narațiúne",
+    "ru": "повествование; рассказ",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "narațiuni",
+      "definite": "narațiunea"
+    },
+    "example": {
+      "ro": "Narațiunea alternează între copilăria personajului și viața sa de adult.",
+      "ru": "В повествовании чередуются эпизоды из детства героя и его взрослой жизни."
+    }
+  },
+  {
+    "id": "LX.B2.0751",
+    "lemma": "necitit",
+    "stress": "necitít",
+    "ru": "непрочитанный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "study",
+    "adj": {
+      "f": "necitită",
+      "mpl": "necitiți",
+      "fpl": "necitite"
+    },
+    "example": {
+      "ro": "Documentul a rămas necitit până la ședință.",
+      "ru": "Документ оставался непрочитанным до заседания."
+    },
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0752",
+    "lemma": "persuasiune",
+    "stress": "persuasiúne",
+    "ru": "убеждение; искусство убеждать",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "persuasiuni",
+      "definite": "persuasiunea"
+    },
+    "example": {
+      "ro": "Elevii au identificat două tehnici de persuasiune în discurs.",
+      "ru": "Ученики выявили в выступлении два приёма убеждения."
+    }
+  },
+  {
+    "id": "LX.B2.0753",
+    "lemma": "plagia",
+    "stress": "plagiá",
+    "ru": "заниматься плагиатом; выдавать чужую работу за свою",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "I",
+      "eu": "plagiez",
+      "el": "plagiază",
+      "participle": "plagiat"
+    },
+    "example": {
+      "ro": "Studentul a fost sancționat după ce a plagiat un articol.",
+      "ru": "Студента наказали за плагиат статьи."
+    }
+  },
+  {
+    "id": "LX.B2.0754",
+    "lemma": "postdoctoral",
+    "stress": "postdoctorál",
+    "ru": "постдокторский",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "study",
+    "adj": {
+      "f": "postdoctorală",
+      "mpl": "postdoctorali",
+      "fpl": "postdoctorale"
+    },
+    "example": {
+      "ro": "După susținerea tezei, a obținut o bursă postdoctorală.",
+      "ru": "После защиты диссертации он получил постдокторскую стипендию."
+    }
+  }
+]
