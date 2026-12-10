@@ -1,0 +1,34 @@
+# Пропуски в принятых ответах (собрано при ревью Θ3, 10.12.2026)
+
+При переписывании глав Θ3 поля `answers` не менялись: изменение принятых ответов меняет оценку и требует повышения `GRADING_RULES` (AGENTS.md). Ниже — правильные варианты, которые сейчас засчитываются как ошибка. Разборы в главах уже не называют их неверными. Исправлять одним пакетом с повышением `GRADING_RULES` и тестом на воспроизведение старых событий.
+
+## G.A2.19 (относительные местоимения)
+
+- `în care` вместо `unde` (место) — грамматично во всех: `practice.o3.1` (orașul în care locuiesc), `practice.o3.2` (cafeneaua în care ne întâlnim), `practice.o3.3` (școala în care învăț, правка — целое предложение), `control.o3.1` (parcul în care alergăm, правка), `control.o3.2` (biroul în care lucrează Ana), `retention.o3.1` (hotelul în care stăm).
+- Аудирование: `questions.0` — `prima`, `prima cameră`; `questions.1` — `un recepționer`, `recepționer`, `recepționerul hotelului`; `questions.3` — `balcon`, `balconul camerei`; `transferQuestions.3` — `liniștit`, `loc liniștit`.
+
+## G.B1.19 (уступка)
+
+- `în ciuda faptului că` и `măcar că` (разг.) — в `practice.o1.1`, `practice.o1.3`, `practice.o3.3`, `control.o1.2`, `control.o3.2`.
+- `și totuși`, `cu toate astea` (разг.) — `practice.o2.1`, `practice.o2.3`, `control.o2.2`.
+- `chiar și dacă` — `control.o1.1`, `retention.o1.1`.
+- `pe de altă parte` — `control.o2.1`, `retention.o2.1`.
+- **Ошибка в ключе:** аудирование `transferQuestions[3]` принимает «nu îl consideră acord», а `absența` женского рода → должно быть «nu o consideră acord».
+- Пример `încă nu știm vremea` — калька; естественнее `încă nu știm cum va fi vremea`. Связан с `practice.o1.2` (рамка задания и ответы) — менять вместе.
+
+## G.B2.25 (эссе)
+
+- `practice.01`: `Mai întâi`, `Pentru început`.
+- `practice.02`, `practice.10`: `De asemenea`, `Pe lângă aceasta`, `Totodată`, `Mai mult`.
+- `practice.03`, `practice.11`: `Cu toate acestea`, `Însă`.
+- `practice.04`: `Așadar`, `În consecință`, `Deci`.
+- `practice.05`, `practice.13`: `De pildă`, `Spre exemplu`, `Bunăoară` (глава сама их учит).
+- `practice.06`, `practice.14`: `În final`, `În încheiere`.
+- `control.01`: `Doar`. `control.02`: `Când`, `În cazul în care`. `control.03`, `retention.05`: `spre exemplu`. `control.05`: `nu demonstrează`, `nu confirmă`. `control.11`: `e urmat`.
+
+## Задания с неудачной формулировкой (поле `prompt`, менять осторожно)
+
+- `G.A1.08.retention.lectura-aplicata`: «несколько папок» при слове caiet → «тетрадей».
+- `G.A1.07.retention.01`: «Описывают стол, не его владелицу Ana…» — странная рамка без контекста.
+- `G.A1.08` аудирование: разборы-заглушки («Просьба дана прямо.», «Ghidul acesta.»), вопрос «О каком городе этот ближайший гид?».
+- `G.B2.25.retention.04`: в `context` нет точки («…раньше пунктуации Речь о…»).
