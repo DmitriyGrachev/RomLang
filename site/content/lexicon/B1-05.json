@@ -43,7 +43,7 @@
     "ru": "нора, логово",
     "pos": "noun",
     "level": "B1",
-    "theme": "home",
+    "theme": "nature-weather",
     "noun": {
       "gender": "f",
       "plural": "vizuini",
@@ -440,15 +440,15 @@
   {
     "id": "LX.B1.0467",
     "lemma": "play-off",
-    "stress": "play-off",
+    "stress": "pláy-off",
     "ru": "плей-офф",
     "pos": "noun",
     "level": "B1",
     "theme": "leisure-sport",
     "noun": {
       "gender": "n",
-      "plural": "play-off-uri",
-      "definite": "play-off-ul"
+      "plural": "play-offuri",
+      "definite": "play-offul"
     },
     "example": {
       "ro": "Echipa s-a calificat în play-off.",
@@ -736,18 +736,20 @@
     "theme": "nature-weather",
     "noun": {
       "gender": "n",
-      "plural": "bazalturi",
-      "definite": "bazaltul"
+      "plural": "",
+      "definite": "bazaltul",
+      "uncountable": true
     },
     "example": {
       "ro": "Treapta de la intrare este din bazalt.",
       "ru": "Ступень у входа сделана из базальта."
-    }
+    },
+    "note": "О разновидностях базальта: bazalturi."
   },
   {
     "id": "LX.B1.0484",
     "lemma": "colonie",
-    "stress": "colónie",
+    "stress": "coloníe",
     "ru": "колония; поселение",
     "pos": "noun",
     "level": "B1",
@@ -801,20 +803,20 @@
   },
   {
     "id": "LX.B1.0487",
-    "lemma": "detritus",
-    "stress": "detritús",
-    "ru": "обломочный материал; детрит, органические остатки",
+    "lemma": "aversă",
+    "stress": "avérsă",
+    "ru": "ливень, кратковременный сильный дождь",
     "pos": "noun",
     "level": "B1",
     "theme": "nature-weather",
     "noun": {
-      "gender": "n",
-      "plural": "detritusuri",
-      "definite": "detritusul"
+      "gender": "f",
+      "plural": "averse",
+      "definite": "aversa"
     },
     "example": {
-      "ro": "După viitură, pe fundul râului s-a depus detritus.",
-      "ru": "После паводка на дне реки осел обломочный материал."
+      "ro": "O aversă ne-a prins în drum spre gară.",
+      "ru": "По дороге на вокзал нас застал ливень."
     }
   },
   {
@@ -881,8 +883,9 @@
     "theme": "nature-weather",
     "noun": {
       "gender": "f",
-      "plural": "faune",
-      "definite": "fauna"
+      "plural": "",
+      "definite": "fauna",
+      "uncountable": true
     },
     "example": {
       "ro": "Am făcut un film despre fauna din Delta Dunării.",
@@ -899,8 +902,9 @@
     "theme": "nature-weather",
     "noun": {
       "gender": "f",
-      "plural": "flore",
-      "definite": "flora"
+      "plural": "",
+      "definite": "flora",
+      "uncountable": true
     },
     "example": {
       "ro": "În muzeu am aflat mai multe despre flora munților.",
@@ -917,13 +921,15 @@
     "theme": "nature-weather",
     "noun": {
       "gender": "n",
-      "plural": "granituri",
-      "definite": "granitul"
+      "plural": "",
+      "definite": "granitul",
+      "uncountable": true
     },
     "example": {
       "ro": "Pe alee sunt câteva bănci din granit.",
       "ru": "На аллее стоит несколько гранитных скамеек."
-    }
+    },
+    "note": "О разновидностях гранита: granituri."
   },
   {
     "id": "LX.B1.0494",
@@ -968,20 +974,20 @@
   },
   {
     "id": "LX.B1.0496",
-    "lemma": "impetuos",
-    "stress": "impetuós",
-    "ru": "бурный, стремительный; порывистый",
+    "lemma": "vântos",
+    "stress": "vântós",
+    "ru": "ветреный",
     "pos": "adj",
     "level": "B1",
     "theme": "nature-weather",
     "adj": {
-      "f": "impetuoasă",
-      "mpl": "impetuoși",
-      "fpl": "impetuoase"
+      "f": "vântoasă",
+      "mpl": "vântoși",
+      "fpl": "vântoase"
     },
     "example": {
-      "ro": "Râul impetuos a rupt podul de lemn.",
-      "ru": "Бурная река снесла деревянный мост."
+      "ro": "A fost un weekend vântos la mare.",
+      "ru": "Выходные на море выдались ветреными."
     }
   },
   {
@@ -1023,20 +1029,20 @@
   },
   {
     "id": "LX.B1.0499",
-    "lemma": "încețoșare",
-    "stress": "încețoșáre",
-    "ru": "затуманивание; помутнение",
+    "lemma": "rafală",
+    "stress": "rafálă",
+    "ru": "порыв (ветра); очередь (выстрелов)",
     "pos": "noun",
     "level": "B1",
     "theme": "nature-weather",
     "noun": {
       "gender": "f",
-      "plural": "încețoșări",
-      "definite": "încețoșarea"
+      "plural": "rafale",
+      "definite": "rafala"
     },
     "example": {
-      "ro": "N-am mai văzut clar drumul din cauza încețoșării parbrizului.",
-      "ru": "Из-за запотевания лобового стекла я перестал ясно видеть дорогу."
+      "ro": "O rafală de vânt mi-a luat șapca.",
+      "ru": "Порыв ветра сорвал с меня кепку."
     }
   },
   {
@@ -1067,13 +1073,15 @@
     "theme": "nature-weather",
     "noun": {
       "gender": "f",
-      "plural": "marmuri",
-      "definite": "marmura"
+      "plural": "",
+      "definite": "marmura",
+      "uncountable": true
     },
     "example": {
       "ro": "Podeaua de la intrare este din marmură.",
       "ru": "Пол у входа сделан из мрамора."
-    }
+    },
+    "note": "Сорта или изделия из мрамора — marmure."
   },
   {
     "id": "LX.B1.0502",
@@ -1282,20 +1290,21 @@
   },
   {
     "id": "LX.B1.0513",
-    "lemma": "prundiș",
-    "stress": "prundíș",
-    "ru": "галька, гравий",
+    "lemma": "polei",
+    "stress": "poléi",
+    "ru": "гололёд, ледяная корка",
     "pos": "noun",
     "level": "B1",
     "theme": "nature-weather",
     "noun": {
       "gender": "n",
-      "plural": "prundișuri",
-      "definite": "prundișul"
+      "plural": "",
+      "definite": "poleiul",
+      "uncountable": true
     },
     "example": {
-      "ro": "Pe malul râului era mult prundiș.",
-      "ru": "На берегу реки было много гальки."
+      "ro": "Din cauza poleiului, autobuzele circulă mai încet.",
+      "ru": "Из-за гололёда автобусы едут медленнее."
     }
   },
   {
@@ -1505,22 +1514,21 @@
   },
   {
     "id": "LX.B1.0525",
-    "lemma": "tuf",
-    "stress": "tuf",
-    "ru": "туф (горная порода)",
+    "lemma": "brumă",
+    "stress": "brúmă",
+    "ru": "иней; первые заморозки",
     "pos": "noun",
     "level": "B1",
     "theme": "nature-weather",
     "noun": {
-      "gender": "n",
-      "plural": "tufuri",
-      "definite": "tuful"
+      "gender": "f",
+      "plural": "brume",
+      "definite": "bruma"
     },
     "example": {
-      "ro": "Zidul vechi a fost construit din tuf vulcanic.",
-      "ru": "Старая стена была сложена из вулканического туфа."
-    },
-    "note": "Горная порода — tuf, куст или пучок растений — tufă."
+      "ro": "Dimineața, iarba era acoperită cu brumă.",
+      "ru": "Утром трава была покрыта инеем."
+    }
   },
   {
     "id": "LX.B1.0526",
@@ -1532,8 +1540,9 @@
     "theme": "nature-weather",
     "noun": {
       "gender": "f",
-      "plural": "vegetații",
-      "definite": "vegetația"
+      "plural": "",
+      "definite": "vegetația",
+      "uncountable": true
     },
     "example": {
       "ro": "Pe malul lacului crește o vegetație deasă.",
@@ -1718,57 +1727,57 @@
   },
   {
     "id": "LX.B1.0536",
-    "lemma": "cuadrant",
-    "stress": "cuadránt",
-    "ru": "квадрант, четверть координатной плоскости",
+    "lemma": "proporție",
+    "stress": "propórție",
+    "ru": "пропорция, соотношение; доля",
     "pos": "noun",
     "level": "B1",
     "theme": "numbers-measure",
     "noun": {
-      "gender": "n",
-      "plural": "cuadrante",
-      "definite": "cuadrantul"
+      "gender": "f",
+      "plural": "proporții",
+      "definite": "proporția"
     },
     "example": {
-      "ro": "Punctul se află în primul cuadrant.",
-      "ru": "Точка находится в первом квадранте."
+      "ro": "Am amestecat oțetul și apa în proporție de unu la trei.",
+      "ru": "Я смешал уксус и воду в соотношении один к трём."
     }
   },
   {
     "id": "LX.B1.0537",
-    "lemma": "cuantifica",
-    "stress": "cuantificá",
-    "ru": "давать количественную оценку; выражать числом",
+    "lemma": "măsura",
+    "stress": "măsurá",
+    "ru": "измерять, мерить",
     "pos": "verb",
     "level": "B1",
     "theme": "numbers-measure",
     "verb": {
       "conjugation": "I",
-      "eu": "cuantific",
-      "el": "cuantifică",
-      "participle": "cuantificat"
+      "eu": "măsor",
+      "el": "măsoară",
+      "participle": "măsurat"
     },
     "example": {
-      "ro": "Putem cuantifica pierderile dacă avem toate datele.",
-      "ru": "Мы можем оценить потери в числах, если у нас есть все данные."
+      "ro": "Înainte să cumpăr dulapul, măsor lățimea peretelui.",
+      "ru": "Прежде чем купить шкаф, я измерю ширину стены."
     }
   },
   {
     "id": "LX.B1.0538",
-    "lemma": "decalitru",
-    "stress": "decalítru",
-    "ru": "декалитр",
+    "lemma": "diametru",
+    "stress": "diamétru",
+    "ru": "диаметр",
     "pos": "noun",
     "level": "B1",
     "theme": "numbers-measure",
     "noun": {
-      "gender": "m",
-      "plural": "decalitri",
-      "definite": "decalitrul"
+      "gender": "n",
+      "plural": "diametre",
+      "definite": "diametrul"
     },
     "example": {
-      "ro": "Un decalitru de apă înseamnă zece litri.",
-      "ru": "Декалитр воды — это десять литров."
+      "ro": "Masa rotundă are un diametru de un metru.",
+      "ru": "Диаметр круглого стола — один метр."
     }
   },
   {
@@ -1883,21 +1892,21 @@
   },
   {
     "id": "LX.B1.0545",
-    "lemma": "grada",
-    "stress": "gradá",
-    "ru": "размечать шкалу, градуировать; распределять по ступеням",
+    "lemma": "cântări",
+    "stress": "cântărí",
+    "ru": "взвешивать; весить; обдумывать, взвешивать",
     "pos": "verb",
     "level": "B1",
     "theme": "numbers-measure",
     "verb": {
-      "conjugation": "I",
-      "eu": "gradez",
-      "el": "gradează",
-      "participle": "gradat"
+      "conjugation": "IV",
+      "eu": "cântăresc",
+      "el": "cântărește",
+      "participle": "cântărit"
     },
     "example": {
-      "ro": "Am gradat vasul din sută în sută de mililitri.",
-      "ru": "Я нанёс на ёмкость деления через каждые сто миллилитров."
+      "ro": "Vânzătorul cântărește merele înainte să le pună în pungă.",
+      "ru": "Продавец взвешивает яблоки, прежде чем положить их в пакет."
     }
   },
   {
@@ -1977,20 +1986,20 @@
   },
   {
     "id": "LX.B1.0550",
-    "lemma": "octal",
-    "stress": "octál",
-    "ru": "восьмеричный",
+    "lemma": "triplu",
+    "stress": "tríplu",
+    "ru": "тройной, втрое больший",
     "pos": "adj",
     "level": "B1",
     "theme": "numbers-measure",
     "adj": {
-      "f": "octală",
-      "mpl": "octali",
-      "fpl": "octale"
+      "f": "triplă",
+      "mpl": "tripli",
+      "fpl": "triple"
     },
     "example": {
-      "ro": "În sistemul octal se folosesc cifrele de la 0 la 7.",
-      "ru": "В восьмеричной системе используются цифры от 0 до 7."
+      "ro": "Am plătit un preț triplu față de anul trecut.",
+      "ru": "Я заплатил втрое больше, чем в прошлом году."
     }
   },
   {
