@@ -15090,7 +15090,7 @@
         "title": "Близкие конструкции",
         "body": [
           "Știu că vine. сообщает о знании факта приезда. Nu știu dacă vine. оставляет открытым вопрос, приедет ли человек. Отрицание само по себе не выбирает союз: в Nu știam că vine говорящий сообщает, что раньше не знал о приезде.",
-          "Если неизвестно, сколько мужчин придёт, берите câți перед мужским множественным participanți. Если неизвестно, сколько копий принести, берите câte перед женским copii от copie."
+          "Если неизвестно, сколько участников придёт, берите câți перед мужским множественным participanți. Если неизвестно, сколько копий принести, берите câte перед женским copii от copie."
         ]
       },
       {
@@ -15279,7 +15279,7 @@
           "ru": "Я не знал, что офис открыт.",
           "why": "Говорящий узнал об открытом офисе и говорит о прежнем незнании этого факта."
         },
-        "why": "В первой фразе статус офиса остаётся неизвестным. Во второй открытие офиса известно, хотя раньше говорящий об этом не знал."
+        "why": "В первой фразе статус офиса остаётся неизвестным. Во второй говорящему известно, что офис открыт, хотя раньше он об этом не знал."
       },
       {
         "left": {
@@ -15292,7 +15292,7 @@
           "ru": "Хочу узнать, сколько билетов осталось.",
           "why": "Bilet среднего рода. У множественного bilete форма количества совпадает с женской."
         },
-        "why": "Первая фраза просит указать место входа. Во второй pe unde спрашивает, каким путём входят в здание."
+        "why": "Первая фраза сообщает, что говорящий не знает, где вход. Во второй он хочет узнать, сколько билетов осталось."
       },
       {
         "left": {
@@ -20448,7 +20448,7 @@
         "body": [
           "Соберите абзац из трёх шагов: Transportul public este mai convenabil pentru mine. De exemplu, biletul lunar costă mai puțin decât parcarea. Prin urmare, voi merge la serviciu cu autobuzul. Сначала сформулировано преимущество транспорта, затем названы конкретные расходы, и уже из сравнения следует решение.",
           "Если нужно продолжить рассказ о названном предмете, найдите румынское существительное. Выберите указательное местоимение, то есть слово, которое здесь стоит вместо этого существительного, по его роду и числу. У среднего рода возьмите мужской образец для одного предмета и женский для нескольких. Например, un plan → acesta, două planuri → acestea.",
-          "Формы из таблицы предназначены для подлежащего, то есть того, о ком или о чём сообщается: Acest proiect durează trei luni → Acesta durează trei luni. В первом варианте acest стоит при существительном, во втором acesta употреблено самостоятельно."
+          "В примерах таблицы эти формы служат подлежащим. Они могут также стоять после существительного, например proiectul acesta. Сравните Acest proiect durează trei luni и Acesta durează trei luni. В первой фразе acest стоит перед существительным, во второй acesta употреблено самостоятельно."
         ]
       },
       {
@@ -20923,7 +20923,7 @@
         "answers": [
           "Am citit trei articole. Acestea descriu aceeași problemă."
         ],
-        "explanation": "У articol средний род, о чём говорит пара un articol и două articole. Во множественном числе местоимение берётся по женскому образцу, поэтому Acestea descriu отсылает к трём статьям. Если статья была бы одна, получилось бы Acesta descrie. У нескольких статей множественное число уже виден и по глаголу descriu.",
+        "explanation": "У articol средний род, о чём говорит пара un articol и două articole. Во множественном числе местоимение берётся по женскому образцу, поэтому Acestea descriu отсылает к трём статьям. Если статья была бы одна, получилось бы Acesta descrie. В этой фразе множественное число видно и по глаголу descriu.",
         "hint": "Проверьте ряд от одного до двух: un articol, două articole. Какой образец нужен для множественного?"
       },
       {
@@ -25562,7 +25562,7 @@
         "key": "formation",
         "title": "Как образуется",
         "body": [
-          "Perfect compus — сложное прошедшее, которое здесь передаёт отдельный завершённый эпизод. Вспомогательный глагол am, a или ați показывает лицо и число. Причастие — форма основного глагола, которая здесь называет само действие. У a auzi причастие auzit, у a înțelege — înțeles, у a pierde — pierdut. Если отрицаете эпизод, ставьте nu перед вспомогательным: nu am auzit. Слитное произношение передаётся записью n-am.",
+          "Perfect compus — сложное прошедшее, которое здесь передаёт отдельный завершённый эпизод. Форма a соответствует третьему лицу единственного числа, ați — второму лицу множественного числа. В первом лице am употребляется и с eu, и с noi. Причастие — форма основного глагола, которая здесь называет само действие. У a auzi причастие auzit, у a înțelege — înțeles, у a pierde — pierdut. Если отрицаете эпизод, ставьте nu перед вспомогательным: nu am auzit. Слитное произношение передаётся записью n-am.",
           "Для вежливой просьбы подойдёт Puteți să… Вторая форма стоит после să: это conjunctiv, то есть форма глагола, здесь обозначающая действие, о котором просят. Для обращения на «вы» у repeta и explica берите repetați и explicați; для других глаголов проверьте форму voi в настоящем времени. При том же исполнителе a putea допускает и инфинитив, то есть исходную форму глагола без a после puteți: Puteți repeta?",
           "При исправлении своей мысли используйте Vreau să spun или Am vrut să spun. В первой части выражено желание сейчас или в прошлом, а после să остаётся форма для «я». Если уже высказались неудачно, подойдёт M-am exprimat greșit. В m-am соединены возвратное mă, относящее действие к самому говорящему, и вспомогательное am."
         ]
@@ -25587,7 +25587,7 @@
         "key": "limits",
         "title": "Границы правила",
         "body": [
-          "Puteți să repetați? подходит и для вежливого обращения к одному человеку, и для обращения к нескольким. С близким собеседником возможны Poți să repeți? и te rog. При вежливом обращении с puteți сохраняйте vă rog. Conjunctiv во первом и втором лице обычно совпадает с формой настоящего времени, но есть исключения: eu sunt → să fiu, tu ești → să fii. В третьем лице у многих глаголов форма иная: el spune → să spună.",
+          "Puteți să repetați? подходит и для вежливого обращения к одному человеку, и для обращения к нескольким. С близким собеседником возможны Poți să repeți? и te rog. При вежливом обращении с puteți сохраняйте vă rog. Conjunctiv в первом и втором лице обычно совпадает с формой настоящего времени, но есть исключения: eu sunt → să fiu, tu ești → să fii. В третьем лице у многих глаголов форма иная: el spune → să spună.",
           "Вопрос с sau годится, когда названы правдоподобные варианты. Если вы пропустили целый адрес, полезнее попросить повторить или записать его, чем предлагать вымышленную цифру. Corect? уместно после пересказа, который собеседник может подтвердить или поправить."
         ]
       },
@@ -25722,9 +25722,9 @@
         "why": "Говорящий исправляет день на четверг. Spun после să обозначает действие того же «я»."
       },
       {
-        "ro": "Adică, avem nevoie de încă o copie.",
+        "ro": "Adică avem nevoie de încă o copie.",
         "ru": "То есть нам нужна ещё одна копия.",
-        "why": "Пояснение делает предыдущее сообщение конкретнее: нужна ещё одна копия. Если произнести его без отдельной паузы после adică, в письме запятая после союза не нужна."
+        "why": "Пояснение делает предыдущее сообщение конкретнее: нужна ещё одна копия. Здесь пояснительное наречие adică непосредственно вводит фразу avem nevoie de încă o copie. Запятая между ними не ставится."
       },
       {
         "ro": "De fapt, întâlnirea este la șase, nu la cinci.",
@@ -25837,9 +25837,9 @@
       },
       {
         "left": {
-          "ro": "Adică, avem nevoie de încă o copie.",
+          "ro": "Adică avem nevoie de încă o copie.",
           "ru": "То есть нам нужна ещё одна копия.",
-          "why": "Пояснение делает предыдущее сообщение конкретнее: нужна ещё одна копия. Если произнести его без отдельной паузы после adică, в письме запятая после союза не нужна."
+          "why": "Пояснение делает предыдущее сообщение конкретнее: нужна ещё одна копия. Здесь пояснительное наречие adică непосредственно вводит фразу avem nevoie de încă o copie. Запятая между ними не ставится."
         },
         "right": {
           "ro": "De fapt, întâlnirea este la șase, nu la cinci.",
@@ -25901,7 +25901,7 @@
         "answers": [
           "auzit"
         ],
-        "explanation": "В Nu am auzit вспомогательное am показывает «я», а auzit — причастие a auzi. Ultima cifră уточняет, какую часть числа нужно повторить после того, как её не расслышали. Если бы цифру услышали, но не поняли, какое число она обозначает, запрос был бы о разъяснении, а не только о повторе.",
+        "explanation": "В этом задании Nu am auzit означает «я не расслышал» по контексту. Та же форма подходит для «мы не расслышали». Auzit — причастие a auzi. Ultima cifră уточняет, какую часть числа нужно повторить после того, как её не расслышали. Если бы цифру услышали, но не поняли, какое число она обозначает, запрос был бы о разъяснении, а не только о повторе.",
         "hint": "Вспомогательный глагол уже дан. Возьмите причастие глагола «слышать»."
       },
       {
@@ -26114,7 +26114,7 @@
         "answers": [
           "Adică, avem nevoie de încă o copie."
         ],
-        "explanation": "Adică вводит пояснение. Avem nevoie de încă o copie формулирует практический смысл предыдущей реплики: собеседникам требуется ещё один экземпляр. В упражнении запятая уже дана. В нейтральной письменной фразе союз можно сразу соединить с пояснением: Adică avem nevoie de încă o copie. Собеседник получает практическое уточнение о числе оставшихся копий.",
+        "explanation": "Adică вводит пояснение. Собеседник узнаёт, что нужна ещё одна копия. В упражнении запятая уже дана. Нейтральное написание этой фразы — Adică avem nevoie de încă o copie.",
         "hint": "Следующая фраза переформулирует сказанное как конкретную потребность ещё в одной копии.",
         "punctuationSensitive": true
       },
@@ -26155,7 +26155,7 @@
           "M-am exprimat greșit."
         ],
         "explanation": "M-am состоит из mă и am, относится к говорящему и открывает возвратную форму прошедшего времени. Exprimat завершает её как причастие a se exprima. Greșit характеризует то, как он выразился. Если за признанием следует исправление даты, можно добавить De fapt, întâlnirea este joi. Первая фраза сама ещё не сообщает правильную дату.",
-        "hint": "После сокращённого вспомогательного глагола нужна прошедшая часть. Сам говорящий признаёт, что выразился неудачно."
+        "hint": "После m-am поставьте причастие глагола «выражаться»."
       },
       {
         "id": "G.B1.25.control.o3.2",
@@ -26196,7 +26196,7 @@
         "answers": [
           "sau"
         ],
-        "explanation": "Sau связывает treisprezece и treizeci как варианты услышанного времени. В ответе собеседник может сразу произнести одно число целиком и устранить сомнение между тринадцатью и тридцатью. После подтверждения полезно повторить точное время, например Am înțeles, la treisprezece, чтобы обе стороны услышали согласованную цифру.",
+        "explanation": "Sau соединяет два числа, между которыми выбирает говорящий. Тридцать может обозначать минуты, но не час суток. Чтобы обе стороны подтвердили время, полезно повторить его целиком после уточнения: Am înțeles, la treisprezece, если речь о тринадцати часах.",
         "hint": "Вы услышали начало числа и предлагаете две версии. Между ними нужен союз выбора."
       }
     ],
@@ -26268,7 +26268,7 @@
     },
     "listening": {
       "title": "Исходная ситуация: un apel cu legătură slabă",
-      "script": "Astăzi am discutat cu Ana despre un apel cu legătură slabă. Ne-am întâlnit la telefon, la ora zece. Eu am adus un număr, iar Ana a notat informațiile importante. La început nu eram sigur că am înțeles toate detaliile. Am cerut să repetăm ora și locul, apoi am citit încă o dată mesajul. Nu am vrut să aleg o variantă doar pentru că părea mai simplă. După discuție am mers la recepție. Acolo am primit o explicație clară. La final am trimis un mesaj scurt, cu datele verificate. Am păstrat și o fotografie a foii, ca să pot verifica informația mai târziu. Mai târziu am povestit conversația unei colege. Ea m-a întrebat de ce am ales această variantă și ce s-ar schimba dacă ar apărea o informație nouă. Am separat motivul deciziei de rezultatul pe care îl așteptam. Nu tot ce doream era deja realizat. Pentru partea necunoscută am propus o verificare, nu un răspuns inventat. Colega a repetat ideea principală și a confirmat că următorul pas este clar. Nu am auzit ultima cifră, nu sensul întregului mesaj. Am cerut repetarea doar a numărului. Operatorul a spus treizeci, iar eu am confirmat că am înțeles, fără să ghicesc.",
+      "script": "Astăzi am discutat cu Ana despre un apel cu legătură slabă. Am vorbit la telefon la ora zece. Pentru apel, trebuia să am la îndemână un număr. Eu i-am dictat numărul, iar Ana a notat informațiile importante. La început nu eram sigur că am înțeles toate detaliile. Am cerut să repetăm ora și locul, apoi am citit încă o dată mesajul. Nu am vrut să aleg o variantă doar pentru că părea mai simplă. După discuție am mers la recepție. Acolo am primit o explicație clară. La final am trimis un mesaj scurt, cu datele verificate. Am păstrat și o fotografie a foii, ca să pot verifica informația mai târziu. Mai târziu am povestit conversația unei colege. Ea m-a întrebat de ce am ales această variantă și ce s-ar schimba dacă ar apărea o informație nouă. Am separat motivul deciziei de rezultatul pe care îl așteptam. Nu tot ce doream era deja realizat. Pentru partea necunoscută am propus o verificare, nu un răspuns inventat. Colega a repetat ideea principală și a confirmat că următorul pas este clar. Am înțeles mesajul, dar nu am auzit clar numărul. Am cerut să mi se repete doar numărul. Operatorul a spus treizeci, iar eu am confirmat că am înțeles, fără să ghicesc.",
       "transferScript": "Vineri am pregătit o conversație nouă despre clarificarea unei sarcini comune. Am stabilit întâlnirea la birou, la ora patru și am adus un mesaj. Spre deosebire de prima situație, acum eu trebuia să explic planul altcuiva. Am vorbit în propoziții scurte și am lăsat timp pentru întrebări. Partenerul meu nu a înțeles un cuvânt, așa că l-am explicat printr-un exemplu. După aceea el a putut repeta informația corect. În plan urma să mergem la colegi. Am confirmat acest pas, apoi am verificat dacă mai lipsește ceva. La final am scris un mesaj scurt, fără detalii pe care nu le știam sigur. După această experiență am scris câteva rânduri despre ce s-a întâmplat. Am descris mai întâi situația, apoi acțiunile și rezultatul confirmat. Un prieten a citit textul și mi-a spus că o formulare putea avea două sensuri. Am înlocuit pronumele cu numele persoanei, fără să schimb faptele. La următoarea discuție am folosit versiunea mai clară și am răspuns la o întrebare nouă. Am spus din greșeală marți, apoi am corectat: voiam să spun joi. Am repetat ziua completă și ora, ca să nu rămână în mintea colegilor prima variantă greșită.",
       "questions": [
         {
@@ -26307,7 +26307,7 @@
             "treizeci",
             "30"
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Nu am auzit ultima cifră, nu sensul întregului mesaj. Am cerut repetarea doar a numărului. Operatorul a spus treizeci, iar eu am confirmat că am înțeles, fără să ghicesc.»."
+          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am înțeles mesajul, dar nu am auzit clar numărul. Am cerut să mi se repete doar numărul. Operatorul a spus treizeci, iar eu am confirmat că am înțeles, fără să ghicesc.»."
         }
       ],
       "transferQuestions": [
