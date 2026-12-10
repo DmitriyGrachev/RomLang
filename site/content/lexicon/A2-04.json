@@ -1,1 +1,2114 @@
-[]
+[
+  {
+    "id": "LX.A2.0334",
+    "lemma": "înșuruba",
+    "stress": "înșurubá",
+    "ru": "завинчивать; вкручивать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "home",
+    "verb": {
+      "conjugation": "I",
+      "eu": "înșurubez",
+      "el": "înșurubează",
+      "participle": "înșurubat"
+    },
+    "example": {
+      "ro": "Înșurubez capacul la loc.",
+      "ru": "Я завинчиваю крышку обратно."
+    }
+  },
+  {
+    "id": "LX.A2.0335",
+    "lemma": "mâner",
+    "stress": "mânér",
+    "ru": "ручка; рукоятка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "mânere",
+      "definite": "mânerul"
+    },
+    "example": {
+      "ro": "Mânerul cănii s-a rupt.",
+      "ru": "Ручка кружки сломалась."
+    }
+  },
+  {
+    "id": "LX.A2.0336",
+    "lemma": "priză",
+    "stress": "príză",
+    "ru": "розетка; захват",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "prize",
+      "definite": "priza"
+    },
+    "example": {
+      "ro": "Lângă pat este o priză.",
+      "ru": "Рядом с кроватью есть розетка."
+    },
+    "chapterIds": [
+      "G.A2.25"
+    ]
+  },
+  {
+    "id": "LX.A2.0337",
+    "lemma": "raft",
+    "stress": "raft",
+    "ru": "полка; стеллаж",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "rafturi",
+      "definite": "raftul"
+    },
+    "example": {
+      "ro": "Am pus cărțile pe raft.",
+      "ru": "Я поставил книги на полку."
+    },
+    "chapterIds": [
+      "G.A2.01",
+      "G.B2.11"
+    ]
+  },
+  {
+    "id": "LX.A2.0338",
+    "lemma": "sufragerie",
+    "stress": "sufrageríe",
+    "ru": "гостиная; столовая (комната в доме)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "sufragerii",
+      "definite": "sufrageria"
+    },
+    "example": {
+      "ro": "Masa este în sufragerie.",
+      "ru": "Стол стоит в гостиной."
+    },
+    "chapterIds": [
+      "G.A2.03"
+    ]
+  },
+  {
+    "id": "LX.A2.0339",
+    "lemma": "șindrilă",
+    "stress": "șíndrilă",
+    "ru": "дранка; деревянная кровельная плитка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "șindrile",
+      "definite": "șindrila"
+    },
+    "example": {
+      "ro": "Casa are un acoperiș de șindrilă.",
+      "ru": "Крыша дома покрыта дранкой."
+    }
+  },
+  {
+    "id": "LX.A2.0340",
+    "lemma": "șurub",
+    "stress": "șurúb",
+    "ru": "винт; шуруп",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "șuruburi",
+      "definite": "șurubul"
+    },
+    "example": {
+      "ro": "Strânge șurubul, te rog.",
+      "ru": "Затяни винт, пожалуйста."
+    }
+  },
+  {
+    "id": "LX.A2.0341",
+    "lemma": "șurubelniță",
+    "stress": "șurubelníță",
+    "ru": "отвёртка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "șurubelnițe",
+      "definite": "șurubelnița"
+    },
+    "example": {
+      "ro": "Am nevoie de o șurubelniță ca să strâng șurubul.",
+      "ru": "Мне нужна отвёртка, чтобы затянуть винт."
+    }
+  },
+  {
+    "id": "LX.A2.0342",
+    "lemma": "tencui",
+    "stress": "tencuí",
+    "ru": "штукатурить",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "home",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "tencuiesc",
+      "el": "tencuiește",
+      "participle": "tencuit"
+    },
+    "example": {
+      "ro": "Mâine tencuiesc peretele din bucătărie.",
+      "ru": "Завтра я оштукатурю стену на кухне."
+    }
+  },
+  {
+    "id": "LX.A2.0343",
+    "lemma": "tencuială",
+    "stress": "tencuiálă",
+    "ru": "штукатурка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "tencuieli",
+      "definite": "tencuiala"
+    },
+    "example": {
+      "ro": "Tencuiala a căzut de pe perete.",
+      "ru": "Штукатурка осыпалась со стены."
+    }
+  },
+  {
+    "id": "LX.A2.0344",
+    "lemma": "țiglă",
+    "stress": "țíglă",
+    "ru": "черепица; черепичная плитка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "țigle",
+      "definite": "țigla"
+    },
+    "example": {
+      "ro": "O țiglă a căzut de pe acoperiș.",
+      "ru": "С крыши упала черепица."
+    }
+  },
+  {
+    "id": "LX.A2.0345",
+    "lemma": "yală",
+    "stress": "yálă",
+    "ru": "дверной замок",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "yale",
+      "definite": "yala"
+    },
+    "example": {
+      "ro": "Cheia s-a blocat în yală.",
+      "ru": "Ключ застрял в замке."
+    }
+  },
+  {
+    "id": "LX.A2.0346",
+    "lemma": "zăvor",
+    "stress": "zăvór",
+    "ru": "засов; щеколда",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "zăvoare",
+      "definite": "zăvorul"
+    },
+    "example": {
+      "ro": "Trag zăvorul înainte să mă culc.",
+      "ru": "Я закрываю засов перед сном."
+    }
+  },
+  {
+    "id": "LX.A2.0347",
+    "lemma": "zid",
+    "stress": "zid",
+    "ru": "стена (каменная или кирпичная)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "ziduri",
+      "definite": "zidul"
+    },
+    "example": {
+      "ro": "Grădina are un zid de piatră.",
+      "ru": "Сад обнесён каменной стеной."
+    }
+  },
+  {
+    "id": "LX.A2.0348",
+    "lemma": "zugrăvi",
+    "stress": "zugrăví",
+    "ru": "красить стены; изображать (переносно)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "home",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "zugrăvesc",
+      "el": "zugrăvește",
+      "participle": "zugrăvit"
+    },
+    "example": {
+      "ro": "Zugrăvim pereții în alb.",
+      "ru": "Мы красим стены в белый цвет."
+    }
+  },
+  {
+    "id": "LX.A2.0349",
+    "lemma": "alerga",
+    "stress": "alergá",
+    "ru": "бегать; бежать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "verb": {
+      "conjugation": "I",
+      "eu": "alerg",
+      "el": "aleargă",
+      "participle": "alergat"
+    },
+    "example": {
+      "ro": "Alergăm în parc în fiecare dimineață.",
+      "ru": "Мы бегаем в парке каждое утро."
+    },
+    "chapterIds": [
+      "G.A2.19",
+      "G.B1.05",
+      "G.B1.12"
+    ]
+  },
+  {
+    "id": "LX.A2.0350",
+    "lemma": "arbitru",
+    "stress": "arbítru",
+    "ru": "судья (в спорте); арбитр",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "m",
+      "plural": "arbitri",
+      "definite": "arbitrul"
+    },
+    "example": {
+      "ro": "Arbitrul a oprit jocul.",
+      "ru": "Судья остановил игру."
+    }
+  },
+  {
+    "id": "LX.A2.0351",
+    "lemma": "atacant",
+    "stress": "atacánt",
+    "ru": "нападающий (в спорте)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "m",
+      "plural": "atacanți",
+      "definite": "atacantul"
+    },
+    "example": {
+      "ro": "Atacantul a marcat două goluri.",
+      "ru": "Нападающий забил два гола."
+    }
+  },
+  {
+    "id": "LX.A2.0352",
+    "lemma": "bate",
+    "stress": "báte",
+    "ru": "бить; стучать; побеждать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "verb": {
+      "conjugation": "III",
+      "eu": "bat",
+      "el": "bate",
+      "participle": "bătut"
+    },
+    "example": {
+      "ro": "Cine bate la ușă?",
+      "ru": "Кто стучит в дверь?"
+    },
+    "chapterIds": [
+      "G.A2.16",
+      "G.B2.13"
+    ]
+  },
+  {
+    "id": "LX.A2.0353",
+    "lemma": "box",
+    "stress": "box",
+    "ru": "бокс (вид спорта)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "boxul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Fratele meu face box de doi ani.",
+      "ru": "Мой брат занимается боксом два года."
+    }
+  },
+  {
+    "id": "LX.A2.0354",
+    "lemma": "campionat",
+    "stress": "campionát",
+    "ru": "чемпионат; первенство",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "n",
+      "plural": "campionate",
+      "definite": "campionatul"
+    },
+    "example": {
+      "ro": "Campionatul de volei începe luni.",
+      "ru": "Чемпионат по волейболу начинается в понедельник."
+    }
+  },
+  {
+    "id": "LX.A2.0355",
+    "lemma": "clasament",
+    "stress": "clasamént",
+    "ru": "рейтинг; турнирная таблица",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "n",
+      "plural": "clasamente",
+      "definite": "clasamentul"
+    },
+    "example": {
+      "ro": "Echipa noastră e pe primul loc în clasament.",
+      "ru": "Наша команда на первом месте в турнирной таблице."
+    }
+  },
+  {
+    "id": "LX.A2.0356",
+    "lemma": "cupă",
+    "stress": "cúpă",
+    "ru": "кубок; чаша",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "cupe",
+      "definite": "cupa"
+    },
+    "example": {
+      "ro": "Echipa a câștigat cupa.",
+      "ru": "Команда выиграла кубок."
+    }
+  },
+  {
+    "id": "LX.A2.0357",
+    "lemma": "dribla",
+    "stress": "driblá",
+    "ru": "обводить соперника с мячом; вести мяч (в баскетболе)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "verb": {
+      "conjugation": "I",
+      "eu": "driblez",
+      "el": "driblează",
+      "participle": "driblat"
+    },
+    "example": {
+      "ro": "Atacantul a driblat doi jucători.",
+      "ru": "Нападающий обвёл двух игроков."
+    }
+  },
+  {
+    "id": "LX.A2.0358",
+    "lemma": "duce",
+    "stress": "dúce",
+    "ru": "нести, относить; везти, отвозить; идти (a se duce)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "verb": {
+      "conjugation": "III",
+      "eu": "duc",
+      "el": "duce",
+      "participle": "dus"
+    },
+    "example": {
+      "ro": "Am dus copilul la școală.",
+      "ru": "Я отвёз ребёнка в школу."
+    },
+    "chapterIds": [
+      "G.A2.08",
+      "G.A2.13",
+      "G.B2.05"
+    ]
+  },
+  {
+    "id": "LX.A2.0359",
+    "lemma": "egala",
+    "stress": "egalá",
+    "ru": "сравнивать счёт; сравняться с кем-либо",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "verb": {
+      "conjugation": "I",
+      "eu": "egalez",
+      "el": "egalează",
+      "participle": "egalat"
+    },
+    "example": {
+      "ro": "Echipa noastră a egalat în ultimul minut.",
+      "ru": "Наша команда сравняла счёт на последней минуте."
+    }
+  },
+  {
+    "id": "LX.A2.0360",
+    "lemma": "egalitate",
+    "stress": "egalitáte",
+    "ru": "равенство; ничья",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "egalități",
+      "definite": "egalitatea"
+    },
+    "example": {
+      "ro": "Meciul s-a terminat la egalitate.",
+      "ru": "Матч закончился вничью."
+    }
+  },
+  {
+    "id": "LX.A2.0361",
+    "lemma": "finală",
+    "stress": "finálă",
+    "ru": "финал (решающий матч)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "finale",
+      "definite": "finala"
+    },
+    "example": {
+      "ro": "Mâine ne uităm la finală.",
+      "ru": "Завтра мы посмотрим финал."
+    }
+  },
+  {
+    "id": "LX.A2.0362",
+    "lemma": "fluiera",
+    "stress": "fluierá",
+    "ru": "свистеть; давать сигнал свистком",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "verb": {
+      "conjugation": "I",
+      "eu": "fluier",
+      "el": "fluieră",
+      "participle": "fluierat"
+    },
+    "example": {
+      "ro": "Arbitrul fluieră la finalul meciului.",
+      "ru": "Судья свистит в конце матча."
+    }
+  },
+  {
+    "id": "LX.A2.0363",
+    "lemma": "fotbalist",
+    "stress": "fotbalíst",
+    "ru": "футболист",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "m",
+      "plural": "fotbaliști",
+      "definite": "fotbalistul"
+    },
+    "example": {
+      "ro": "Fiul meu vrea să fie fotbalist.",
+      "ru": "Мой сын хочет стать футболистом."
+    }
+  },
+  {
+    "id": "LX.A2.0364",
+    "lemma": "fundaș",
+    "stress": "fundáș",
+    "ru": "защитник (в спорте)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "m",
+      "plural": "fundași",
+      "definite": "fundașul"
+    },
+    "example": {
+      "ro": "Fundașul a luat mingea de la atacant.",
+      "ru": "Защитник отобрал мяч у нападающего."
+    }
+  },
+  {
+    "id": "LX.A2.0365",
+    "lemma": "haltere",
+    "stress": "haltére",
+    "ru": "тяжёлая атлетика (вид спорта); штанги",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "haltere",
+      "definite": "halterele"
+    },
+    "example": {
+      "ro": "Face haltere de la doisprezece ani.",
+      "ru": "Он занимается тяжёлой атлетикой с двенадцати лет."
+    },
+    "note": "Название спорта — haltere, форма мн. ч. от halteră «штанга»."
+  },
+  {
+    "id": "LX.A2.0366",
+    "lemma": "înfrângere",
+    "stress": "înfrấngere",
+    "ru": "поражение",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "înfrângeri",
+      "definite": "înfrângerea"
+    },
+    "example": {
+      "ro": "După înfrângere, echipa s-a întors acasă.",
+      "ru": "После поражения команда вернулась домой."
+    }
+  },
+  {
+    "id": "LX.A2.0367",
+    "lemma": "juca",
+    "stress": "jucá",
+    "ru": "играть (в игру, роль); играть, забавляться (a se juca)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "verb": {
+      "conjugation": "I",
+      "eu": "joc",
+      "el": "joacă",
+      "participle": "jucat"
+    },
+    "example": {
+      "ro": "Copiii se jucau în curte.",
+      "ru": "Дети играли во дворе."
+    },
+    "note": "A juca fotbal — играть в футбол. A se juca cu un copil — играть с ребёнком.",
+    "chapterIds": [
+      "G.A2.10",
+      "G.B2.13",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A2.0368",
+    "lemma": "lupte",
+    "stress": "lúpte",
+    "ru": "спортивная борьба",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "lupte",
+      "definite": "luptele"
+    },
+    "example": {
+      "ro": "Merge la antrenamente de lupte de trei ori pe săptămână.",
+      "ru": "Он ходит на тренировки по борьбе трижды в неделю."
+    },
+    "note": "Название спорта употребляется во мн. ч. от luptă «бой, борьба»."
+  },
+  {
+    "id": "LX.A2.0369",
+    "lemma": "medalie",
+    "stress": "medálie",
+    "ru": "медаль",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "medalii",
+      "definite": "medalia"
+    },
+    "example": {
+      "ro": "A câștigat o medalie de aur.",
+      "ru": "Она выиграла золотую медаль."
+    }
+  },
+  {
+    "id": "LX.A2.0370",
+    "lemma": "puncta",
+    "stress": "punctá",
+    "ru": "набирать очки; подчёркивать (мысль)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "verb": {
+      "conjugation": "I",
+      "eu": "punctez",
+      "el": "punctează",
+      "participle": "punctat"
+    },
+    "example": {
+      "ro": "Echipa a punctat din nou.",
+      "ru": "Команда снова набрала очки."
+    }
+  },
+  {
+    "id": "LX.A2.0371",
+    "lemma": "purta",
+    "stress": "purtá",
+    "ru": "носить (одежду, аксессуар); вести (разговор)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "verb": {
+      "conjugation": "I",
+      "eu": "port",
+      "el": "poartă",
+      "participle": "purtat"
+    },
+    "example": {
+      "ro": "Ghidul purta o geacă verde.",
+      "ru": "На гиде была зелёная куртка."
+    },
+    "chapterIds": [
+      "G.A2.04",
+      "G.A2.19",
+      "G.A2.22",
+      "G.B1.06"
+    ]
+  },
+  {
+    "id": "LX.A2.0372",
+    "lemma": "scor",
+    "stress": "scor",
+    "ru": "счёт (в игре); результат в баллах",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "n",
+      "plural": "scoruri",
+      "definite": "scorul"
+    },
+    "example": {
+      "ro": "Care e scorul acum?",
+      "ru": "Какой сейчас счёт?"
+    }
+  },
+  {
+    "id": "LX.A2.0373",
+    "lemma": "semifinală",
+    "stress": "semifinálă",
+    "ru": "полуфинал",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "semifinale",
+      "definite": "semifinala"
+    },
+    "example": {
+      "ro": "Echipa noastră joacă în semifinală vineri.",
+      "ru": "Наша команда играет в полуфинале в пятницу."
+    }
+  },
+  {
+    "id": "LX.A2.0374",
+    "lemma": "șuta",
+    "stress": "șutá",
+    "ru": "бить по мячу, наносить удар (в футболе)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "verb": {
+      "conjugation": "I",
+      "eu": "șutez",
+      "el": "șutează",
+      "participle": "șutat"
+    },
+    "example": {
+      "ro": "Jucătorul a șutat spre poartă.",
+      "ru": "Игрок пробил по воротам."
+    }
+  },
+  {
+    "id": "LX.A2.0375",
+    "lemma": "trofeu",
+    "stress": "troféu",
+    "ru": "трофей; приз",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "n",
+      "plural": "trofee",
+      "definite": "trofeul"
+    },
+    "example": {
+      "ro": "Echipa a ridicat trofeul după meci.",
+      "ru": "После матча команда подняла трофей."
+    }
+  },
+  {
+    "id": "LX.A2.0376",
+    "lemma": "victorie",
+    "stress": "victórie",
+    "ru": "победа",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "victorii",
+      "definite": "victoria"
+    },
+    "example": {
+      "ro": "A fost prima victorie a echipei.",
+      "ru": "Это была первая победа команды."
+    }
+  },
+  {
+    "id": "LX.A2.0377",
+    "lemma": "aer",
+    "stress": "áer",
+    "ru": "воздух; вид, выражение",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "aeruri",
+      "definite": "aerul"
+    },
+    "example": {
+      "ro": "Deschid geamul ca să intre aer proaspăt.",
+      "ru": "Я открываю окно, чтобы впустить свежий воздух."
+    },
+    "note": "В значении «воздух» обычно ед. ч. A-și da aeruri — важничать.",
+    "chapterIds": [
+      "G.A2.20",
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.A2.0378",
+    "lemma": "alunecare",
+    "stress": "alunecáre",
+    "ru": "скольжение; оползень (alunecare de teren)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "alunecări",
+      "definite": "alunecarea"
+    },
+    "example": {
+      "ro": "Drumul e închis după o alunecare de teren.",
+      "ru": "Дорога закрыта после оползня."
+    }
+  },
+  {
+    "id": "LX.A2.0379",
+    "lemma": "arid",
+    "stress": "aríd",
+    "ru": "засушливый; сухой, утомительный (о тексте)",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "nature-weather",
+    "adj": {
+      "f": "aridă",
+      "mpl": "arizi",
+      "fpl": "aride"
+    },
+    "example": {
+      "ro": "În această zonă aridă plouă rar.",
+      "ru": "В этой засушливой местности редко идут дожди."
+    }
+  },
+  {
+    "id": "LX.A2.0380",
+    "lemma": "avalanșă",
+    "stress": "avalánșă",
+    "ru": "лавина",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "avalanșe",
+      "definite": "avalanșa"
+    },
+    "example": {
+      "ro": "O avalanșă a blocat drumul de munte.",
+      "ru": "Лавина перекрыла горную дорогу."
+    }
+  },
+  {
+    "id": "LX.A2.0381",
+    "lemma": "caniculă",
+    "stress": "canículă",
+    "ru": "сильная жара; зной",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "canicule",
+      "definite": "canicula"
+    },
+    "example": {
+      "ro": "Pe caniculă, stăm la umbră.",
+      "ru": "В сильную жару мы остаёмся в тени."
+    }
+  },
+  {
+    "id": "LX.A2.0382",
+    "lemma": "câmpie",
+    "stress": "câmpíe",
+    "ru": "равнина",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "câmpii",
+      "definite": "câmpia"
+    },
+    "example": {
+      "ro": "Satul se află la câmpie.",
+      "ru": "Деревня находится на равнине."
+    }
+  },
+  {
+    "id": "LX.A2.0383",
+    "lemma": "cordon",
+    "stress": "cordón",
+    "ru": "пояс; узкая полоса земли; оцепление",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "cordoane",
+      "definite": "cordonul"
+    },
+    "example": {
+      "ro": "Un cordon de nisip separă lacul de mare.",
+      "ru": "Песчаная коса отделяет озеро от моря."
+    }
+  },
+  {
+    "id": "LX.A2.0384",
+    "lemma": "creastă",
+    "stress": "creástă",
+    "ru": "гребень (горы, волны, птицы)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "creste",
+      "definite": "creasta"
+    },
+    "example": {
+      "ro": "Am ajuns pe creasta muntelui la prânz.",
+      "ru": "Мы поднялись на горный гребень к полудню."
+    }
+  },
+  {
+    "id": "LX.A2.0385",
+    "lemma": "cutremur",
+    "stress": "cutrémur",
+    "ru": "землетрясение",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "cutremure",
+      "definite": "cutremurul"
+    },
+    "example": {
+      "ro": "Am simțit un cutremur azi-noapte.",
+      "ru": "Прошлой ночью мы почувствовали землетрясение."
+    }
+  },
+  {
+    "id": "LX.A2.0386",
+    "lemma": "deltă",
+    "stress": "déltă",
+    "ru": "дельта реки",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "delte",
+      "definite": "delta"
+    },
+    "example": {
+      "ro": "Vara mergem în delta Dunării.",
+      "ru": "Летом мы едем в дельту Дуная."
+    }
+  },
+  {
+    "id": "LX.A2.0387",
+    "lemma": "deșert",
+    "stress": "deșért",
+    "ru": "пустыня",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "deșerturi",
+      "definite": "deșertul"
+    },
+    "example": {
+      "ro": "În deșert plouă foarte rar.",
+      "ru": "В пустыне дожди идут очень редко."
+    }
+  },
+  {
+    "id": "LX.A2.0388",
+    "lemma": "evapora",
+    "stress": "evaporá",
+    "ru": "испарять; испаряться (a se evapora)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "nature-weather",
+    "verb": {
+      "conjugation": "I",
+      "eu": "evapor",
+      "el": "evaporă",
+      "participle": "evaporat"
+    },
+    "example": {
+      "ro": "Apa se evaporă mai repede la soare.",
+      "ru": "На солнце вода испаряется быстрее."
+    }
+  },
+  {
+    "id": "LX.A2.0389",
+    "lemma": "fulgui",
+    "stress": "fulguí",
+    "ru": "слегка снежить; сыпать редкими снежинками",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "nature-weather",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "",
+      "el": "fulguie",
+      "participle": "fulguit",
+      "impersonal": true
+    },
+    "example": {
+      "ro": "A început să fulguie.",
+      "ru": "Начал падать лёгкий снег."
+    }
+  },
+  {
+    "id": "LX.A2.0390",
+    "lemma": "furtună",
+    "stress": "furtúnă",
+    "ru": "буря; шторм",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "furtuni",
+      "definite": "furtuna"
+    },
+    "example": {
+      "ro": "Furtuna a început seara.",
+      "ru": "Буря началась вечером."
+    },
+    "chapterIds": [
+      "G.A2.10",
+      "G.B1.02",
+      "G.B1.17"
+    ]
+  },
+  {
+    "id": "LX.A2.0391",
+    "lemma": "galben",
+    "stress": "gálben",
+    "ru": "жёлтый",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "nature-weather",
+    "adj": {
+      "f": "galbenă",
+      "mpl": "galbeni",
+      "fpl": "galbene"
+    },
+    "example": {
+      "ro": "Irina are o geantă galbenă.",
+      "ru": "У Ирины жёлтая сумка."
+    },
+    "chapterIds": [
+      "G.A2.04",
+      "G.B2.01"
+    ]
+  },
+  {
+    "id": "LX.A2.0392",
+    "lemma": "gloduros",
+    "stress": "glodurós",
+    "ru": "грязный, покрытый вязкой грязью",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "nature-weather",
+    "adj": {
+      "f": "gloduroasă",
+      "mpl": "gloduroși",
+      "fpl": "gloduroase"
+    },
+    "example": {
+      "ro": "După ploaie, drumul e gloduros.",
+      "ru": "После дождя дорога покрыта вязкой грязью."
+    },
+    "note": "Чаще в разговоре: noroios."
+  },
+  {
+    "id": "LX.A2.0393",
+    "lemma": "golf",
+    "stress": "golf",
+    "ru": "залив",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "golfuri",
+      "definite": "golful"
+    },
+    "example": {
+      "ro": "Bărcile stau în golf.",
+      "ru": "Лодки стоят в заливе."
+    },
+    "note": "Название игры golf пишется так же."
+  },
+  {
+    "id": "LX.A2.0394",
+    "lemma": "inunda",
+    "stress": "inundá",
+    "ru": "затапливать; заливать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "nature-weather",
+    "verb": {
+      "conjugation": "I",
+      "eu": "inund",
+      "el": "inundă",
+      "participle": "inundat"
+    },
+    "example": {
+      "ro": "Râul a inundat câmpul.",
+      "ru": "Река затопила поле."
+    }
+  },
+  {
+    "id": "LX.A2.0395",
+    "lemma": "inundație",
+    "stress": "inundáție",
+    "ru": "наводнение; затопление",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "inundații",
+      "definite": "inundația"
+    },
+    "example": {
+      "ro": "După inundație, strada a rămas închisă.",
+      "ru": "После наводнения улица осталась закрытой."
+    }
+  },
+  {
+    "id": "LX.A2.0396",
+    "lemma": "istm",
+    "stress": "istm",
+    "ru": "перешеек",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "istmuri",
+      "definite": "istmul"
+    },
+    "example": {
+      "ro": "Un istm leagă peninsula de continent.",
+      "ru": "Перешеек соединяет полуостров с материком."
+    }
+  },
+  {
+    "id": "LX.A2.0397",
+    "lemma": "îngheța",
+    "stress": "înghețá",
+    "ru": "замерзать; замораживать; мёрзнуть",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "nature-weather",
+    "verb": {
+      "conjugation": "I",
+      "eu": "îngheț",
+      "el": "îngheață",
+      "participle": "înghețat"
+    },
+    "example": {
+      "ro": "Apa din lac a înghețat peste noapte.",
+      "ru": "За ночь вода в озере замёрзла."
+    }
+  },
+  {
+    "id": "LX.A2.0398",
+    "lemma": "lagună",
+    "stress": "lagúnă",
+    "ru": "лагуна",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "lagune",
+      "definite": "laguna"
+    },
+    "example": {
+      "ro": "Apa din lagună e puțin adâncă.",
+      "ru": "В лагуне неглубоко."
+    }
+  },
+  {
+    "id": "LX.A2.0399",
+    "lemma": "mlăștinos",
+    "stress": "mlăștinós",
+    "ru": "болотистый",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "nature-weather",
+    "adj": {
+      "f": "mlăștinoasă",
+      "mpl": "mlăștinoși",
+      "fpl": "mlăștinoase"
+    },
+    "example": {
+      "ro": "Terenul de lângă râu este mlăștinos.",
+      "ru": "Местность у реки болотистая."
+    }
+  },
+  {
+    "id": "LX.A2.0400",
+    "lemma": "peninsulă",
+    "stress": "penínsulă",
+    "ru": "полуостров",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "peninsule",
+      "definite": "peninsula"
+    },
+    "example": {
+      "ro": "Italia se află în mare parte pe o peninsulă.",
+      "ru": "Большая часть Италии находится на полуострове."
+    }
+  },
+  {
+    "id": "LX.A2.0401",
+    "lemma": "pisc",
+    "stress": "pisc",
+    "ru": "горная вершина; пик",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "piscuri",
+      "definite": "piscul"
+    },
+    "example": {
+      "ro": "Se vede zăpadă pe pisc.",
+      "ru": "На вершине виден снег."
+    }
+  },
+  {
+    "id": "LX.A2.0402",
+    "lemma": "platou",
+    "stress": "platóu",
+    "ru": "плато; большое плоское блюдо; съёмочная площадка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "platouri",
+      "definite": "platoul"
+    },
+    "example": {
+      "ro": "Am urcat până la un platou de unde se vede valea.",
+      "ru": "Мы поднялись на плато, откуда видна долина."
+    }
+  },
+  {
+    "id": "LX.A2.0403",
+    "lemma": "podiș",
+    "stress": "podíș",
+    "ru": "плоскогорье; возвышенное плато",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "n",
+      "plural": "podișuri",
+      "definite": "podișul"
+    },
+    "example": {
+      "ro": "Satul este pe un podiș.",
+      "ru": "Деревня находится на плоскогорье."
+    }
+  },
+  {
+    "id": "LX.A2.0404",
+    "lemma": "prăfos",
+    "stress": "prăfós",
+    "ru": "пыльный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "nature-weather",
+    "adj": {
+      "f": "prăfoasă",
+      "mpl": "prăfoși",
+      "fpl": "prăfoase"
+    },
+    "example": {
+      "ro": "Am mers pe un drum prăfos.",
+      "ru": "Мы шли по пыльной дороге."
+    }
+  },
+  {
+    "id": "LX.A2.0405",
+    "lemma": "rece",
+    "stress": "réce",
+    "ru": "холодный; прохладный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "nature-weather",
+    "adj": {
+      "f": "rece",
+      "mpl": "reci",
+      "fpl": "reci"
+    },
+    "example": {
+      "ro": "Caloriferele sunt reci.",
+      "ru": "Батареи холодные."
+    },
+    "chapterIds": [
+      "G.A2.25"
+    ]
+  },
+  {
+    "id": "LX.A2.0406",
+    "lemma": "secetă",
+    "stress": "sécetă",
+    "ru": "засуха",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "secete",
+      "definite": "seceta"
+    },
+    "example": {
+      "ro": "Din cauza secetei, fântâna a secat.",
+      "ru": "Из-за засухи колодец пересох."
+    }
+  },
+  {
+    "id": "LX.A2.0407",
+    "lemma": "stâncos",
+    "stress": "stâncós",
+    "ru": "скалистый",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "nature-weather",
+    "adj": {
+      "f": "stâncoasă",
+      "mpl": "stâncoși",
+      "fpl": "stâncoase"
+    },
+    "example": {
+      "ro": "Am ajuns pe o coastă stâncoasă.",
+      "ru": "Мы добрались до скалистого берега."
+    }
+  },
+  {
+    "id": "LX.A2.0408",
+    "lemma": "strâmtoare",
+    "stress": "strâmtoáre",
+    "ru": "пролив; теснина; трудное положение",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "strâmtori",
+      "definite": "strâmtoarea"
+    },
+    "example": {
+      "ro": "Vaporul a trecut prin strâmtoare.",
+      "ru": "Корабль прошёл через пролив."
+    }
+  },
+  {
+    "id": "LX.A2.0409",
+    "lemma": "topi",
+    "stress": "topí",
+    "ru": "плавить; растапливать; таять (a se topi)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "nature-weather",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "topesc",
+      "el": "topește",
+      "participle": "topit"
+    },
+    "example": {
+      "ro": "Zăpada se topește la soare.",
+      "ru": "Снег тает на солнце."
+    }
+  },
+  {
+    "id": "LX.A2.0410",
+    "lemma": "tropical",
+    "stress": "tropicál",
+    "ru": "тропический",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "nature-weather",
+    "adj": {
+      "f": "tropicală",
+      "mpl": "tropicali",
+      "fpl": "tropicale"
+    },
+    "example": {
+      "ro": "Într-o pădure tropicală plouă des.",
+      "ru": "В тропическом лесу часто идут дожди."
+    }
+  },
+  {
+    "id": "LX.A2.0411",
+    "lemma": "vulcan",
+    "stress": "vulcán",
+    "ru": "вулкан",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "m",
+      "plural": "vulcani",
+      "definite": "vulcanul"
+    },
+    "example": {
+      "ro": "Din sat se vede vulcanul.",
+      "ru": "Из деревни виден вулкан."
+    }
+  },
+  {
+    "id": "LX.A2.0412",
+    "lemma": "ambii",
+    "stress": "ámbii",
+    "ru": "оба",
+    "pos": "num",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "example": {
+      "ro": "Ambii copii au venit la timp.",
+      "ru": "Оба ребёнка пришли вовремя."
+    },
+    "note": "Мужской род: ambii. Женский и средний род во мн. ч.: ambele.",
+    "chapterIds": [
+      "G.A2.07",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B2.04",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.13",
+      "G.B2.18",
+      "G.B2.20",
+      "G.B2.23",
+      "G.B2.26",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A2.0413",
+    "lemma": "capital",
+    "stress": "capitál",
+    "ru": "капитал; средства для вложения",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "n",
+      "plural": "capitaluri",
+      "definite": "capitalul"
+    },
+    "example": {
+      "ro": "Pentru a deschide un magazin, ai nevoie de capital.",
+      "ru": "Чтобы открыть магазин, нужен капитал."
+    }
+  },
+  {
+    "id": "LX.A2.0414",
+    "lemma": "duzină",
+    "stress": "duzínă",
+    "ru": "дюжина",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "duzini",
+      "definite": "duzina"
+    },
+    "example": {
+      "ro": "Am cumpărat o duzină de ouă.",
+      "ru": "Я купил дюжину яиц."
+    }
+  },
+  {
+    "id": "LX.A2.0415",
+    "lemma": "estimativ",
+    "stress": "estimatív",
+    "ru": "ориентировочный; приблизительный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "adj": {
+      "f": "estimativă",
+      "mpl": "estimativi",
+      "fpl": "estimative"
+    },
+    "example": {
+      "ro": "Acesta este un preț estimativ.",
+      "ru": "Это ориентировочная цена."
+    }
+  },
+  {
+    "id": "LX.A2.0416",
+    "lemma": "fracție",
+    "stress": "frácție",
+    "ru": "дробь",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "fracții",
+      "definite": "fracția"
+    },
+    "example": {
+      "ro": "O jumătate se poate scrie ca fracție: 1/2.",
+      "ru": "Половину можно записать дробью 1/2."
+    }
+  },
+  {
+    "id": "LX.A2.0417",
+    "lemma": "indice",
+    "stress": "índice",
+    "ru": "показатель; индекс",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "m",
+      "plural": "indici",
+      "definite": "indicele"
+    },
+    "example": {
+      "ro": "Raportul prezintă un indice al prețurilor.",
+      "ru": "В отчёте приведён индекс цен."
+    }
+  },
+  {
+    "id": "LX.A2.0418",
+    "lemma": "înmulți",
+    "stress": "înmulțí",
+    "ru": "умножать; размножать; размножаться (a se înmulți)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "înmulțesc",
+      "el": "înmulțește",
+      "participle": "înmulțit"
+    },
+    "example": {
+      "ro": "Înmulțesc trei cu patru și obțin doisprezece.",
+      "ru": "Я умножаю три на четыре и получаю двенадцать."
+    }
+  },
+  {
+    "id": "LX.A2.0419",
+    "lemma": "însuma",
+    "stress": "însumá",
+    "ru": "суммировать; составлять в сумме",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "verb": {
+      "conjugation": "I",
+      "eu": "însumez",
+      "el": "însumează",
+      "participle": "însumat"
+    },
+    "example": {
+      "ro": "Însumez prețurile celor trei produse.",
+      "ru": "Я складываю цены трёх товаров."
+    }
+  },
+  {
+    "id": "LX.A2.0420",
+    "lemma": "miime",
+    "stress": "miíme",
+    "ru": "тысячная доля",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "miimi",
+      "definite": "miimea"
+    },
+    "example": {
+      "ro": "O miime de metru este un milimetru.",
+      "ru": "Одна тысячная метра — это миллиметр."
+    }
+  },
+  {
+    "id": "LX.A2.0421",
+    "lemma": "milionime",
+    "stress": "milioníme",
+    "ru": "миллионная доля",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "milionimi",
+      "definite": "milionimea"
+    },
+    "example": {
+      "ro": "O milionime de metru este un micrometru.",
+      "ru": "Одна миллионная метра — это микрометр."
+    }
+  },
+  {
+    "id": "LX.A2.0422",
+    "lemma": "multiplu",
+    "stress": "múltiplu",
+    "ru": "кратное (в математике)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "m",
+      "plural": "multipli",
+      "definite": "multiplul"
+    },
+    "example": {
+      "ro": "Zece este un multiplu de cinci.",
+      "ru": "Десять кратно пяти."
+    }
+  },
+  {
+    "id": "LX.A2.0423",
+    "lemma": "pătrime",
+    "stress": "pătríme",
+    "ru": "четверть; одна четвёртая",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "pătrimi",
+      "definite": "pătrimea"
+    },
+    "example": {
+      "ro": "O pătrime din opt înseamnă doi.",
+      "ru": "Одна четвёртая от восьми — это два."
+    }
+  },
+  {
+    "id": "LX.A2.0424",
+    "lemma": "rectangular",
+    "stress": "rectangulár",
+    "ru": "прямоугольный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "adj": {
+      "f": "rectangulară",
+      "mpl": "rectangulari",
+      "fpl": "rectangulare"
+    },
+    "example": {
+      "ro": "Camera are o formă rectangulară.",
+      "ru": "Комната прямоугольной формы."
+    },
+    "note": "В быту также говорят dreptunghiular."
+  },
+  {
+    "id": "LX.A2.0425",
+    "lemma": "rotunji",
+    "stress": "rotunjí",
+    "ru": "округлять (число); закруглять",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "rotunjesc",
+      "el": "rotunjește",
+      "participle": "rotunjit"
+    },
+    "example": {
+      "ro": "Rotunjesc 19,8 la 20.",
+      "ru": "Я округляю 19,8 до 20."
+    }
+  },
+  {
+    "id": "LX.A2.0426",
+    "lemma": "sutime",
+    "stress": "sutíme",
+    "ru": "сотая доля",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "sutimi",
+      "definite": "sutimea"
+    },
+    "example": {
+      "ro": "O sutime de metru este un centimetru.",
+      "ru": "Одна сотая метра — это сантиметр."
+    }
+  },
+  {
+    "id": "LX.A2.0427",
+    "lemma": "treime",
+    "stress": "treíme",
+    "ru": "треть; одна третья",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "treimi",
+      "definite": "treimea"
+    },
+    "example": {
+      "ro": "O treime din nouă înseamnă trei.",
+      "ru": "Треть от девяти — это три."
+    }
+  },
+  {
+    "id": "LX.A2.0428",
+    "lemma": "zecimal",
+    "stress": "zecimál",
+    "ru": "десятичный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "adj": {
+      "f": "zecimală",
+      "mpl": "zecimali",
+      "fpl": "zecimale"
+    },
+    "example": {
+      "ro": "Scrie numărul cu o singură cifră zecimală.",
+      "ru": "Запиши число с одним знаком после запятой."
+    }
+  },
+  {
+    "id": "LX.A2.0429",
+    "lemma": "zecime",
+    "stress": "zecíme",
+    "ru": "десятая доля",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "zecimi",
+      "definite": "zecimea"
+    },
+    "example": {
+      "ro": "O zecime de metru este un decimetru.",
+      "ru": "Одна десятая метра — это дециметр."
+    }
+  },
+  {
+    "id": "LX.A2.0430",
+    "lemma": "admirator",
+    "stress": "admiratór",
+    "ru": "поклонник; почитатель",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "admiratori",
+      "definite": "admiratorul"
+    },
+    "example": {
+      "ro": "Cântăreața are mulți admiratori.",
+      "ru": "У певицы много поклонников."
+    }
+  },
+  {
+    "id": "LX.A2.0431",
+    "lemma": "adolescent",
+    "stress": "adolescént",
+    "ru": "подросток",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "adolescenți",
+      "definite": "adolescentul"
+    },
+    "example": {
+      "ro": "Când eram adolescent, jucam fotbal în fiecare zi.",
+      "ru": "Когда я был подростком, я играл в футбол каждый день."
+    }
+  },
+  {
+    "id": "LX.A2.0432",
+    "lemma": "adult",
+    "stress": "adúlt",
+    "ru": "взрослый человек",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "adulți",
+      "definite": "adultul"
+    },
+    "example": {
+      "ro": "Copiii pot intra doar cu un adult.",
+      "ru": "Дети могут войти только со взрослым."
+    }
+  },
+  {
+    "id": "LX.A2.0433",
+    "lemma": "amator",
+    "stress": "amatór",
+    "ru": "любитель; непрофессионал",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "amatori",
+      "definite": "amatorul"
+    },
+    "example": {
+      "ro": "Turneul este pentru amatori.",
+      "ru": "Турнир для любителей."
+    }
+  },
+  {
+    "id": "LX.A2.0434",
+    "lemma": "autohton",
+    "stress": "autohtón",
+    "ru": "местный; коренной; отечественный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "people",
+    "adj": {
+      "f": "autohtonă",
+      "mpl": "autohtoni",
+      "fpl": "autohtone"
+    },
+    "example": {
+      "ro": "În piață găsim produse autohtone.",
+      "ru": "На рынке можно найти местные продукты."
+    }
+  },
+  {
+    "id": "LX.A2.0435",
+    "lemma": "aventurier",
+    "stress": "aventuriér",
+    "ru": "искатель приключений; авантюрист",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "aventurieri",
+      "definite": "aventurierul"
+    },
+    "example": {
+      "ro": "În carte, un aventurier pleacă să caute o comoară.",
+      "ru": "В книге искатель приключений отправляется на поиски сокровища."
+    }
+  },
+  {
+    "id": "LX.A2.0436",
+    "lemma": "călăuză",
+    "stress": "călăúză",
+    "ru": "проводник; сопровождающий, который показывает путь",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "călăuze",
+      "definite": "călăuza"
+    },
+    "example": {
+      "ro": "Am mers prin munți cu o călăuză.",
+      "ru": "Мы шли по горам с проводником."
+    }
+  },
+  {
+    "id": "LX.A2.0437",
+    "lemma": "conducător",
+    "stress": "conducătór",
+    "ru": "руководитель; водитель (conducător auto)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "conducători",
+      "definite": "conducătorul"
+    },
+    "example": {
+      "ro": "Conducătorul grupului ne-a arătat drumul.",
+      "ru": "Руководитель группы показал нам дорогу."
+    }
+  },
+  {
+    "id": "LX.A2.0438",
+    "lemma": "confrate",
+    "stress": "confráte",
+    "ru": "собрат; коллега по профессии",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "confrați",
+      "definite": "confratele"
+    },
+    "example": {
+      "ro": "Scriitorul i-a cerut sfatul unui confrate.",
+      "ru": "Писатель попросил совета у коллеги по перу."
+    }
+  },
+  {
+    "id": "LX.A2.0439",
+    "lemma": "femeie",
+    "stress": "feméie",
+    "ru": "женщина",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "femei",
+      "definite": "femeia"
+    },
+    "example": {
+      "ro": "Femeia căreia i-am dat cheia locuiește aici.",
+      "ru": "Женщина, которой я дал ключ, живёт здесь."
+    },
+    "chapterIds": [
+      "G.A2.19",
+      "G.B2.09"
+    ]
+  },
+  {
+    "id": "LX.A2.0440",
+    "lemma": "gazdă",
+    "stress": "gázdă",
+    "ru": "хозяин, хозяйка (принимающие гостей); хозяин съёмного жилья",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "gazde",
+      "definite": "gazda"
+    },
+    "example": {
+      "ro": "Gazda ne-a întâmpinat la ușă.",
+      "ru": "Хозяйка встретила нас у двери."
+    },
+    "chapterIds": [
+      "G.A2.12"
+    ]
+  },
+  {
+    "id": "LX.A2.0441",
+    "lemma": "generație",
+    "stress": "generáție",
+    "ru": "поколение",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "generații",
+      "definite": "generația"
+    },
+    "example": {
+      "ro": "Bunicii mei sunt din altă generație.",
+      "ru": "Мои бабушка и дедушка из другого поколения."
+    }
+  },
+  {
+    "id": "LX.A2.0442",
+    "lemma": "gospodină",
+    "stress": "gospodínă",
+    "ru": "хозяйка дома; домохозяйка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "gospodine",
+      "definite": "gospodina"
+    },
+    "example": {
+      "ro": "Bunica este o gospodină pricepută.",
+      "ru": "Бабушка — умелая хозяйка."
+    }
+  },
+  {
+    "id": "LX.A2.0443",
+    "lemma": "iubitor",
+    "stress": "iubitór",
+    "ru": "любитель; ценитель",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "iubitori",
+      "definite": "iubitorul"
+    },
+    "example": {
+      "ro": "Tata este un iubitor de muzică.",
+      "ru": "Папа — любитель музыки."
+    }
+  },
+  {
+    "id": "LX.A2.0444",
+    "lemma": "însoțitor",
+    "stress": "însoțitór",
+    "ru": "сопровождающий; спутник",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "însoțitori",
+      "definite": "însoțitorul"
+    },
+    "example": {
+      "ro": "Copilul merge la muzeu cu un însoțitor.",
+      "ru": "Ребёнок идёт в музей с сопровождающим."
+    }
+  }
+]
