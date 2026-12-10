@@ -171,7 +171,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'legacy-route':return <RouteView learning={learning} navigate={navigate}/>;
    case 'academy':case 'readings':return <AcademyView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate} readingOnly={loc.page==='readings'}/>;
    case 'writing':return <WritingStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
-   case 'cards':return <><CardsView key={loc.id} learning={learning} navigate={navigate} id={loc.id}/><button className="text-button" onClick={()=>navigate('dictionary')}>Открыть полный словарь и заметки <ArrowRight size={17}/></button></>;
+   case 'cards':return <><CardsView learning={learning} navigate={navigate} id={loc.id}/><button className="text-button" onClick={()=>navigate('dictionary')}>Открыть полный словарь и заметки <ArrowRight size={17}/></button></>;
    case 'endings':{
     const group=isEndingGroup(loc.id)?loc.id:undefined;
     return <Suspense fallback={<p role="status">Открываем карточки…</p>}><EndingTrainer key={group} initialGroup={group} learning={learning} navigate={navigate}/></Suspense>;

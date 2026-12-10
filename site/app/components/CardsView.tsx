@@ -1,9 +1,10 @@
 'use client';
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useId,useMemo,useRef,useState,type Dispatch,type ReactNode,type SetStateAction} from 'react';
 import {dictionary,modules,wordRecallMap} from '../../lib/course/data';
 import {russianCount} from '../../lib/course/curriculum';
 import {academyUnits} from '../../lib/course/academy';
-import {cardOutcomeFromEvent,cardsCheckpointKey,clampCardOffset,collectCards,createCardsCheckpoint,filterCards,initialCardFilters,rateCard,restoreCardsCheckpoint,startCardsRound,stopCardsRound,summarizeCardsRound} from '../../lib/course/cards';
+import {LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, type LexLevel} from '../../lib/course/lexicon';
+import {cardOutcomeFromEvent,cardsCheckpointKey,cardsRoute,clampCardOffset,collectCards,createCardsCheckpoint,filterCards,initialCardFilters,migrateDefaultCardsCheckpoint,rateCard,restoreCardsCheckpoint,startCardsRound,stopCardsRound,summarizeCardsRound} from '../../lib/course/cards';
 import type {CardFilters,CardRoundOutcome,CardsCheckpoint,CardsRound,StudyCard} from '../../lib/course/cards';
 import {exportCustomCardsCsv,MAX_CARD_IMPORT_BYTES,MAX_CARD_IMPORT_ROWS,previewCardImport} from '../../lib/course/card-import';
 import type {CardDelimiter} from '../../lib/course/card-import';
@@ -11,7 +12,7 @@ import {cardIdentity,findMatchingCard,newCustomCardId} from '../../lib/course/co
 import {useGlossary} from './useGlossary';
 import {wordReviewKey} from '../../lib/course/word-memory';
 import {wordIsAssisted} from '../../lib/course/word-ui';
-import type {Grade,LearningEvent,Level,WordReviewMode} from '../../lib/course/types';
+import type {Grade,LearningEvent,WordReviewMode} from '../../lib/course/types';
 import type {Learning} from './useLearning';
 import {useRoundReceipts} from './useRoundReceipts';
 
@@ -20,7 +21,7 @@ const pageSize=12;
 const moduleNames=new Map([...modules.map(module=>[module.id,module.title] as [string,string]),...academyUnits.map(unit=>[unit.level+'.ACA.'+unit.id.split('.').at(-1),unit.title] as [string,string])]);
 function dueLabel(date:string|undefined){return date?new Date(date).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'ещё нет срока'}
 
-function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:number)=>void}){
+function useCardsImport(learning: Learning){
  const [source,setSource]=useState('');
  const [delimiter,setDelimiter]=useState<CardDelimiter|'auto'>('auto');
  const [previewSource,setPreviewSource]=useState<string|null>(null);
@@ -29,6 +30,7 @@ function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:
  const [fileName,setFileName]=useState('');
  const [reading,setReading]=useState(false);
  const [importing,setImporting]=useState(false);
+ const [open,setOpen]=useState(false);
  const importingRef=useRef(false);
  const fileReadRef=useRef(0);
  const preview=useMemo(()=>previewSource===null?null:previewCardImport(previewSource,dictionary,learning.snapshot.customCards,delimiter==='auto'?undefined:delimiter),[previewSource,learning.snapshot.customCards,delimiter]);
@@ -46,7 +48,7 @@ function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:
   }catch{if(token===fileReadRef.current)setProblem('Не удалось прочитать файл. Попробуйте вставить его текст.');}
   finally{if(token===fileReadRef.current)setReading(false);}
  };
- const importReady=()=>{
+ const importReady=(onImported:(count:number)=>void)=>{
   if(importingRef.current||!preview?.ready.length||preview.errors.length||learning.status==='loading')return;
   const fresh=previewCardImport(source,dictionary,learning.snapshot.customCards,delimiter==='auto'?undefined:delimiter);
   if(fresh.errors.length||JSON.stringify(fresh.ready.map(row=>cardIdentity(row.draft)))!==JSON.stringify(preview.ready.map(row=>cardIdentity(row.draft)))){
@@ -68,7 +70,9 @@ function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:
    setResult(`Подготовлен CSV: ${russianCount(ownCount,['карточка','карточки','карточек'])} — слово, перевод и пример. История повторений остаётся в аккаунте.`);setProblem('');
   }catch{setProblem('Не удалось подготовить CSV. Попробуйте ещё раз.');}
  };
- return <details className="cards-import">
+ function renderImport(onImported: (count: number) => void) {
+  return <details className="cards-import" open={open}
+  onToggle={event => setOpen(event.currentTarget.open)}>
   <summary>Импорт и экспорт своих карточек</summary>
   <div className="cards-import-content">
    <h2>Слова из вашей таблицы</h2>
@@ -83,30 +87,59 @@ function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:
     <h3>Предпросмотр</h3>
     {preview.errors.map(message=><p className="error-text" role="alert" key={message}>{message}</p>)}
     {preview.rows.length>0&&<><p>Новых: <b>{preview.ready.length}</b> · совпадений: <b>{preview.rows.filter(row=>row.status==='duplicate').length}</b> · с ошибками: <b>{preview.rows.filter(row=>row.status==='error').length}</b></p><div className="cards-table-scroll" role="region" aria-label="Строки импорта" tabIndex={0}><table><thead><tr><th scope="col">Строка</th><th scope="col">RO</th><th scope="col">RU</th><th scope="col">Пример</th><th scope="col">Результат проверки</th></tr></thead><tbody>{preview.rows.map(row=><tr key={row.line} className={'cards-import-row '+row.status}><th scope="row">{row.line}</th><td lang="ro">{row.draft.ro||'—'}</td><td>{row.draft.ru||'—'}</td><td>{row.draft.example||'—'}</td><td><strong>{row.status==='ready'?'Новая':row.status==='duplicate'?'Совпадение':'Исправить'}</strong><span>{row.message}</span></td></tr>)}</tbody></table></div></>}
-    <button type="button" className="button green" disabled={!preview.ready.length||!!preview.errors.length||importing||learning.status==='loading'} onClick={importReady}>{importing?'Добавляем…':`Добавить только новые · ${preview.ready.length}`}</button>
+    <button type="button" className="button green" disabled={!preview.ready.length||!!preview.errors.length||importing||learning.status==='loading'} onClick={()=>importReady(onImported)}>{importing?'Добавляем…':`Добавить только новые · ${preview.ready.length}`}</button>
    </section>}
    {problem&&<p className="error-text" role="alert">{problem}</p>}{result&&<p className="cards-note" role="status">{result}</p>}
   </div>
- </details>;
+  </details>;
+ }
+ return renderImport;
 }
 
-type CardsViewProps={learning:Learning;navigate?:(page:string,id?:string)=>void;id?:string};
+type CardsViewProps={learning:Learning;navigate:(page:string,id?:string,options?:{replace?:boolean})=>void;id?:string};
+type CardSelection = { filters: CardFilters; notice: string };
+type CardsRouteProps = CardsViewProps & {
+ selection?: CardSelection;
+ changeRoute: (route: string, selection: CardSelection) => void;
+ editor: Editor | null;
+ setEditor: Dispatch<SetStateAction<Editor | null>>;
+ renderImport: (onImported: (count: number) => void) => ReactNode;
+};
 export default function CardsView(props:CardsViewProps){
  if(props.learning.status==='loading')return <section className="cards-view"><h1>Карточки</h1><p className="cards-note" role="status">Загружаем ваши карточки и сохранённый подход…</p></section>;
  if(props.learning.accountScope&&props.learning.status==='signin')return <section className="cards-view"><h1>Карточки</h1><p>Войди в свой аккаунт, чтобы продолжить подход.</p></section>;
- return <CardsRecovery key={JSON.stringify([props.learning.accountScope,props.id??''])} {...props}/>;
+ return <CardsAccount key={props.learning.accountScope} {...props}/>;
 }
 
-function CardsRecovery(props:CardsViewProps){
+function CardsAccount(props: CardsViewProps) {
+ const [selection, setSelection] = useState<(CardSelection & { route: string })>();
+ const [editor, setEditor] = useState<Editor | null>(null);
+ const renderImport = useCardsImport(props.learning);
+ const route = props.id ?? '';
+ return <CardsRecovery key={route} {...props} selection={selection?.route === route ? selection : undefined}
+  editor={editor} setEditor={setEditor} renderImport={renderImport}
+  changeRoute={(nextRoute, next) => {
+   setSelection({ route: nextRoute, ...next });
+   props.navigate('cards', nextRoute || undefined, { replace: true });
+  }} />;
+}
+
+function CardsRecovery(props:CardsRouteProps){
  const {learning,id}=props;
  const key=learning.accountScope?cardsCheckpointKey(learning.accountScope,id??''):null;
+ const accountScope = learning.accountScope;
+ useEffect(() => {
+  if (!accountScope) return;
+  try { migrateDefaultCardsCheckpoint(sessionStorage, accountScope, Date.now()); }
+  catch { /* A storage failure leaves the old checkpoint available for a later attempt. */ }
+ }, [accountScope]);
  const {result,retry}=useRoundReceipts(key,'eventIds',60_000,24,learning.receipts,learning.status==='error'?learning.retry:undefined);
  if(result instanceof Error)return <section className="cards-view"><h1>Карточки</h1><p role="alert">{result.message}</p><button onClick={retry}>Повторить загрузку</button></section>;
  if(!result)return <section className="cards-view"><h1>Карточки</h1><p role="status">Загружаем сохранённый подход…</p></section>;
  return <CardsWorkspace {...props} checkpoint={result}/>;
 }
 
-function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkpoint:{raw:string|null;events:LearningEvent[]}}){
+function CardsWorkspace({learning,navigate,id,selection,changeRoute,checkpoint,editor,setEditor,renderImport}:CardsRouteProps&{checkpoint:{raw:string|null;events:LearningEvent[]}}){
  const s=learning.snapshot;
  const routeId=id??'';
  const cards=useMemo(()=>collectCards(dictionary,s.customCards,s.wordContexts),[s.customCards,s.wordContexts]);
@@ -121,7 +154,7 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
   }catch{return {...empty,notice:'Браузер не разрешил восстановить подход. Ответы по-прежнему сохраняются в аккаунте.'};}
  });
  const [now,setNow]=useState(()=>Date.now());
- const [filters,setFilters]=useState<CardFilters>(()=>restoration.restored?.checkpoint.filters??initialCardFilters(id));
+ const [filters,setFilters]=useState<CardFilters>(()=>restoration.restored?.checkpoint.filters??selection?.filters??initialCardFilters(id));
  const [offset,setOffset]=useState(0);
  const [round,setRound]=useState<CardsRound|null>(()=>restoration.restored?.round??null);
  const [roundCards,setRoundCards]=useState<StudyCard[]>(()=>restoration.restored?.cards??[]);
@@ -129,20 +162,23 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
  const [revealed,setRevealed]=useState(false);
  const [answer,setAnswer]=useState('');
  const [feedback,setFeedback]=useState<(Grade&{assisted:boolean})|null>(null);
- const [editor,setEditor]=useState<Editor|null>(null);
  const [managePage,setManagePage]=useState(0);
  const [error,setError]=useState('');
- const [notice,setNotice]=useState(()=>restoration.restored?(restoration.restored.round.pending.length?'Продолжаем сохранённый подход. Уже записанные ответы учтены.':'Восстановлен результат предыдущего подхода.'):'');
+ const [notice,setNotice]=useState(()=>restoration.restored?(restoration.restored.round.pending.length?'Продолжаем сохранённый подход. Уже записанные ответы учтены.':'Восстановлен результат предыдущего подхода.'):(selection?.notice??''));
  const [cursorNotice,setCursorNotice]=useState(restoration.notice);
  const checkpointRef=useRef<CardsCheckpoint|null>(restoration.restored?.checkpoint??null);
  const headingRef=useRef<HTMLHeadingElement>(null);
  const answerRef=useRef<HTMLInputElement>(null);
  const finishRef=useRef<HTMLHeadingElement>(null);
+ const controlId = useId();
  const glossary=useGlossary();
  const pool=useMemo(()=>filterCards(cards,s,filters,now),[cards,s,filters,now]);
  const pageOffset=filters.deck==='due'?0:clampCardOffset(pool.length,offset,pageSize);
  const available=pool.slice(pageOffset,pageOffset+pageSize);
- const topics=[...new Set(cards.filter(card=>filters.level==='all'||card.level===filters.level).map(card=>card.topic))];
+ const topics=useMemo(() => [...new Set(cards
+   .filter(card => filters.level === 'all' || card.level === filters.level)
+   .map(card => card.topic))], [cards, filters.level]);
+ const newWords = filters.deck === 'new';
  const own=cards.filter(card=>card.custom&&(!filters.query||[card.ro,card.ru,card.example].join(' ').toLocaleLowerCase().includes(filters.query.toLocaleLowerCase())));
  const current=round?.pending.length?roundCards.find(card=>card.id===round.pending[0]):undefined;
  const curated=current&&!current.custom?wordRecallMap.get(current.id):undefined;
@@ -171,7 +207,20 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
   });
  };
  const reset=()=>{setRevealed(false);setAnswer('');setFeedback(null);setError('')};
- const configure=(patch:Partial<CardFilters>)=>{setFilters(previous=>({...previous,...patch}));setOffset(0);setManagePage(0);setNotice('');setError('')};
+ const configure = (patch: Partial<CardFilters>, nextNotice = '') => {
+  const next = { ...filters, ...patch };
+  if (next.deck === 'new') next.mode = 'recognition';
+  const nextRoute = cardsRoute(next);
+  if (nextRoute !== cardsRoute(initialCardFilters(id))) {
+   changeRoute(nextRoute, { filters: next, notice: nextNotice });
+   return;
+  }
+  setFilters(next);
+  setOffset(0);
+  setManagePage(0);
+  setNotice(nextNotice);
+  setError('');
+ };
  const start=(chosen=available)=>{
   if(!chosen.length)return;
   const selected=chosen.slice(0,pageSize);setRoundCards(selected);setRound(startCardsRound(selected.map(card=>card.id)));setOutcomes([]);reset();setNotice('');setCursorNotice('');
@@ -216,7 +265,7 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
  const deleteCustom=(cardId:string)=>{try{learning.send('customCard',{action:'delete',cardId});if(editor?.id===cardId)setEditor(null);setNotice('Карточка удалена из тренировок');setManagePage(0);setError('')}catch(problem){setError((problem as Error).message)}};
  const chooseAgain=()=>{persistCheckpoint(null);setRound(null);setRoundCards([]);setOutcomes([]);setOffset(0);setNotice('');reset()};
  const openTheory=()=>{
-  if(!current||!theory?.chapterId||!navigate)return;
+  if(!current||!theory?.chapterId)return;
   try{
    if(mode==='recognition')learning.send('wordExposure',{wordId:current.id,mode:'recognition'});
    navigate('deep',theory.chapterId);
@@ -239,14 +288,39 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
  return <section className="cards-view">
   <header className="cards-heading">
    <div><p className="study-context">Слова · личная колода</p><h1>Карточки</h1><p className="subtitle">По одной карточке за раз. Вспомните значение или проверьте письменный ответ.</p>
-    {!round&&navigate&&<button className="text-button" onClick={()=>navigate('endings')}>Карточки окончаний и артиклей →</button>}
+    {!round&&<button className="text-button" onClick={()=>navigate('endings')}>Карточки окончаний и артиклей →</button>}
    </div>
    {!round&&<button className="button outline" disabled={busy} onClick={()=>{setEditor({id:'',ro:'',ru:'',example:''});setError('')}}>+ Своя карточка</button>}
   </header>
   {!round?<>
-   <div className="cards-decks" role="group" aria-label="Колода карточек">{([['all','Все'],['due','Пора повторить'],['saved','Сохранённые'],['custom','Свои']] as const).map(([value,label])=><button key={value} aria-pressed={filters.deck===value} className={filters.deck===value?'selected':''} onClick={()=>configure(value==='custom'?{deck:value,level:'all',topic:'all'}:{deck:value})}>{label}</button>)}</div>
-   <div className="cards-filters"><label>Поиск слова<input type="search" maxLength={2000} placeholder="Слово, перевод или пример" value={filters.query} onChange={event=>configure({query:event.target.value})}/></label><label>Уровень<select value={filters.level} onChange={event=>configure({level:event.target.value as Level|'all',topic:'all'})}><option value="all">Все уровни</option>{(['A1','A2','B1','B2'] as const).map(level=><option key={level}>{level}</option>)}</select></label><label>Тема / модуль<select value={filters.topic} onChange={event=>configure({topic:event.target.value})}><option value="all">Все темы</option>{topics.map(topic=><option key={topic} value={topic}>{topic==='personal'?'Личные · без уровня':`${topic} · ${moduleNames.get(topic)??'Слова модуля'}`}</option>)}</select></label></div>
-   <div className="cards-mode" role="group" aria-label="Направление карточек">{([['recognition','RO → RU · самооценка'],['recall','RU → RO · письменная проверка']] as const).map(([value,label])=><button key={value} aria-pressed={mode===value} className={mode===value?'selected':''} onClick={()=>configure({mode:value as WordReviewMode})}>{label}</button>)}</div>
+   <div className="cards-decks" role="group" aria-label="Колода карточек">
+    {([['all','Все'],['new','Новые слова'],['due','Пора повторить'],['saved','Сохранённые'],['custom','Свои']] as const)
+      .map(([value,label]) => <button key={value} aria-pressed={filters.deck === value}
+        className={filters.deck === value ? 'selected' : ''} onClick={() => configure({
+          deck: value,
+          ...(value === 'custom' ? { level: 'all' as const } : {}),
+          ...(value === 'custom' || value === 'new' || newWords ? { topic: 'all' } : {}),
+        })}>{label}</button>)}
+   </div>
+   <div className="cards-filters">
+    <label>Поиск слова<input type="search" maxLength={2000} placeholder="Слово, перевод или пример"
+      value={filters.query} onChange={event => configure({ query: event.target.value })} /></label>
+    <label htmlFor={`${controlId}-level`}>Уровень<select id={`${controlId}-level`} value={filters.level} onChange={event => configure({
+      level: event.target.value as LexLevel | 'all', ...(newWords ? {} : { topic: 'all' }),
+    })}>
+      <option value="all">Все уровни</option>
+      {LEX_LEVELS.map(level => <option key={level}>{level}</option>)}
+    </select></label>
+    <label htmlFor={`${controlId}-topic`}>{newWords ? 'Тема' : 'Тема / модуль'}<select id={`${controlId}-topic`} value={filters.topic}
+      onChange={event => configure({ topic: event.target.value })}>
+      <option value="all">Все темы</option>
+      {newWords
+        ? LEX_THEMES.map(theme => <option key={theme} value={theme}>{LEX_THEME_LABELS[theme]}</option>)
+        : topics.map(topic => <option key={topic} value={topic}>{topic === 'personal'
+          ? 'Личные · без уровня' : `${topic} · ${moduleNames.get(topic) ?? 'Слова модуля'}`}</option>)}
+    </select></label>
+   </div>
+   {!newWords && <div className="cards-mode" role="group" aria-label="Направление карточек">{([['recognition','RO → RU · самооценка'],['recall','RU → RO · письменная проверка']] as const).map(([value,label])=><button key={value} aria-pressed={mode===value} className={mode===value?'selected':''} onClick={()=>configure({mode:value as WordReviewMode})}>{label}</button>)}</div>}
    <div className="cards-start">{busy?<p>Загружаем ваши карточки…</p>:available.length?<><div><strong>{russianCount(pool.length,['карточка','карточки','карточек'])} в подборке</strong><p>В подходе до {pageSize} карточек. Ошибка вернётся один раз, затем слово останется на потом.</p></div><button className="button green" onClick={()=>start()}>Начать · {available.length}</button></>:<><h2>{filters.deck==='due'?'Нет карточек с наступившим сроком':filters.deck==='saved'?'Нет сохранённых карточек по этим фильтрам':filters.deck==='custom'?'Нет своих карточек по этим фильтрам':'Ничего не найдено'}</h2><p>{filters.deck==='due'?'Срок появится после первого ответа. Для начала выберите все карточки.':filters.deck==='custom'?'Добавьте слово и перевод или импортируйте свою таблицу ниже. Свои карточки относятся к личной теме без уровня.':'Измените поиск, тему или уровень. Сохранить слово можно на карточке или в переводе слова из учебника.'}</p><button className="button outline" onClick={()=>configure({deck:'all',level:'all',topic:'all',query:''})}>Показать все карточки</button></>}</div>
    {pool.length>pageSize&&filters.deck!=='due'&&<div className="cards-pagination"><button className="text-button" disabled={pageOffset===0} onClick={()=>setOffset(Math.max(0,pageOffset-pageSize))}>← Предыдущие</button><span>{pageOffset+1}–{Math.min(pageOffset+pageSize,pool.length)} из {pool.length}</span><button className="text-button" disabled={pageOffset+pageSize>=pool.length} onClick={()=>setOffset(pageOffset+pageSize)}>Следующие →</button></div>}
    <p className="cards-note">Узнавание — ваша самооценка. Письменная проверка и её сроки записываются отдельно. Это история практики, а не подтверждение владения словом или уровнем.</p>
@@ -254,11 +328,11 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
    <div className="cards-round-meta"><span>В очереди: {round.pending.length} · ответов: {outcomes.length}</span><button className="text-button" onClick={stopRound}>Завершить сейчас</button></div>
    <progress className="cards-progress" aria-label="Прогресс подхода" value={round.ids.length-new Set(round.pending).size} max={round.ids.length}/>
    <article className={'cards-stack '+(revealed?'is-revealed':'')} aria-label="Текущая карточка">
-    <div className="cards-card-top"><span>{current.custom?'Личная · без уровня':`${current.level} · ${current.topic}`}</span><button className="cards-bookmark" aria-label={s.savedWords.includes(current.id)?'Убрать карточку из сохранённых':'Сохранить карточку'} aria-pressed={s.savedWords.includes(current.id)} onClick={saveWord}>{s.savedWords.includes(current.id)?'★ Сохранено':'☆ Сохранить'}</button></div>
+    <div className="cards-card-top"><span>{current.custom?'Личная · без уровня':`${current.level} · ${newWords && current.theme ? LEX_THEME_LABELS[current.theme] : current.topic}`}</span><button className="cards-bookmark" aria-label={s.savedWords.includes(current.id)?'Убрать карточку из сохранённых':'Сохранить карточку'} aria-pressed={s.savedWords.includes(current.id)} onClick={saveWord}>{s.savedWords.includes(current.id)?'★ Сохранено':'☆ Сохранить'}</button></div>
     <p className="study-context">{mode==='recognition'?'Вспомните перевод':'Напишите по-румынски'}</p>
     <h2 ref={headingRef} tabIndex={-1} aria-live="polite" lang={mode==='recognition'?'ro':'ru'}>{mode==='recognition'?current.ro:curated?.prompt??current.ru}</h2>
     {mode==='recall'&&!feedback&&<form className="cards-answer" onSubmit={event=>{event.preventDefault();checkRecall()}}><label htmlFor="cards-answer">Ответ на румынском</label><input ref={answerRef} id="cards-answer" lang="ro" maxLength={200} autoComplete="off" autoCapitalize="off" spellCheck={false} value={answer} onChange={event=>setAnswer(event.target.value)}/><p>{exactTarget?'Введите форму карточки; синонимы не проверяются':curated?.note}</p><button className="button green" disabled={!answer.trim()}>Проверить ответ</button></form>}
-    {revealed?<div className="cards-back" aria-live="polite">{feedback&&<div className={'cards-feedback '+(feedback.correct?'correct':'incorrect')} role="status"><strong>{feedback.correct?feedback.spelling?'Верно, но проверьте диакритику':'Ответ совпал':'Пока не совпало'}</strong>{answer&&<p>Ваш ответ: <span lang="ro">{answer}</span></p>}<p>Форма ответа: <b lang="ro">{feedback.canonical}</b></p><small>{feedback.assisted?'Попытка с подсказкой':'Письменный ответ без подсказки'}</small></div>}<strong lang="ro">{current.ro}</strong><p>{current.ru}</p>{current.forms&&<small>Формы: <span lang="ro">{current.forms}</span></small>}{current.example&&<blockquote><span lang="ro">{current.example}</span>{current.exampleRu&&<span>{current.exampleRu}</span>}</blockquote>}{mode==='recognition'&&<p className="cards-note">Оцените, вспомнили ли значение до раскрытия.</p>}{theory?.chapterId&&navigate&&<button type="button" className="cards-theory-link" onClick={openTheory}>К полной теории: {theory.chapterTitle??'слово и его форма'} →</button>}</div>:mode==='recognition'?<p className="cards-note">Сначала сформулируйте перевод для себя.</p>:null}
+    {revealed?<div className="cards-back" aria-live="polite">{feedback&&<div className={'cards-feedback '+(feedback.correct?'correct':'incorrect')} role="status"><strong>{feedback.correct?feedback.spelling?'Верно, но проверьте диакритику':'Ответ совпал':'Пока не совпало'}</strong>{answer&&<p>Ваш ответ: <span lang="ro">{answer}</span></p>}<p>Форма ответа: <b lang="ro">{feedback.canonical}</b></p><small>{feedback.assisted?'Попытка с подсказкой':'Письменный ответ без подсказки'}</small></div>}<strong lang="ro">{current.ro}</strong><p>{current.ru}</p>{current.forms&&<small>Формы: <span lang="ro">{current.forms}</span></small>}{current.example&&<blockquote><span lang="ro">{current.example}</span>{current.exampleRu&&<span>{current.exampleRu}</span>}</blockquote>}{mode==='recognition'&&<p className="cards-note">Оцените, вспомнили ли значение до раскрытия.</p>}{theory?.chapterId&&<button type="button" className="cards-theory-link" onClick={openTheory}>К полной теории: {theory.chapterTitle??'слово и его форма'} →</button>}</div>:mode==='recognition'?<p className="cards-note">Сначала сформулируйте перевод для себя.</p>:null}
    </article>
    <div className="cards-actions">{mode==='recognition'?revealed?<><button className="button outline" onClick={()=>rateRecognition(false)}>Ещё раз</button><button className="button green" onClick={()=>rateRecognition(true)}>Вспомнил</button></>:<button className="button green" onClick={openTranslation}>Открыть перевод</button>:feedback?<button className="button green" onClick={()=>advance(feedback.correct)}>{feedback.correct?'Следующая карточка':'Повторить позже'}</button>:<button className="button outline" onClick={()=>checkRecall(true)}>Показать ответ</button>}</div>
    <p className="cards-shortcuts">{mode==='recognition'?'Клавиатура: пробел — раскрыть; после раскрытия ← — ещё раз, → — вспомнил.':'Клавиатура: Enter в поле — проверить; → после проверки — следующая карточка.'}</p>
@@ -272,7 +346,7 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
    <div className="button-row"><button className="button green" onClick={chooseAgain}>Выбрать подборку</button>{round.deferred.length>0&&<button className="button outline" onClick={()=>start(roundCards.filter(card=>round.deferred.includes(card.id)))}>Новый подход для оставшихся</button>}</div>
   </div>}
   {editor&&!round&&<form className="cards-editor" onSubmit={event=>{event.preventDefault();saveCustom()}}><h2>{editor.id?'Изменить свою карточку':'Новая карточка'}</h2><p>Изменение слова или перевода начнёт его историю повторений заново.</p><label>Слово / форма на румынском<input lang="ro" required maxLength={200} value={editor.ro} onChange={event=>setEditor({...editor,ro:event.target.value})}/></label><label>Перевод на русский<input lang="ru" required maxLength={400} value={editor.ru} onChange={event=>setEditor({...editor,ru:event.target.value})}/></label><label>Пример на румынском · необязательно<textarea lang="ro" maxLength={1000} value={editor.example} onChange={event=>setEditor({...editor,example:event.target.value})}/></label><div className="button-row"><button className="button green" disabled={!editor.ro.trim()||!editor.ru.trim()||busy}>Сохранить карточку</button><button type="button" className="text-button" onClick={()=>{setEditor(null);setError('')}}>Отмена</button></div></form>}
-  {!round&&<CardsImport learning={learning} onImported={count=>{configure({deck:'custom',level:'all',topic:'all',query:''});setNotice(`В свою колоду добавлено: ${count}.`);setEditor(null)}}/>}
+  {!round&&renderImport(count=>{configure({deck:'custom',level:'all',topic:'all',query:''},`В свою колоду добавлено: ${count}.`);setEditor(null)})}
   {!round&&own.length>0&&<details className="cards-manage"><summary>Управление своими карточками · {own.length}</summary><ul>{own.slice(managePage*pageSize,(managePage+1)*pageSize).map(card=><li key={card.id}><div><strong lang="ro">{card.ro}</strong><span>{card.ru}</span></div><div><button className="text-button" aria-label={`Изменить карточку ${card.ro}`} onClick={()=>{setEditor({id:card.id,ro:card.ro,ru:card.ru,example:card.example});setError('')}}>Изменить</button><button className="text-button" aria-label={`Удалить карточку ${card.ro}`} onClick={()=>deleteCustom(card.id)}>Удалить</button></div></li>)}</ul>{own.length>pageSize&&<div className="cards-pagination"><button className="text-button" disabled={managePage===0} onClick={()=>setManagePage(value=>Math.max(0,value-1))}>← Назад</button><span>Страница {managePage+1}</span><button className="text-button" disabled={(managePage+1)*pageSize>=own.length} onClick={()=>setManagePage(value=>value+1)}>Далее →</button></div>}</details>}
   {error&&<p className="error-text" role="alert">{error}</p>}{notice&&<p role="status" className="cards-note">{notice}</p>}{cursorNotice&&<p className="cards-note" role="status">{cursorNotice}</p>}<div className="cards-save"><span role="status">{status}</span>{(learning.status==='error'||learning.status==='signin')&&<button className="text-button" onClick={()=>void learning.retry()}>Повторить сохранение</button>}</div>
  </section>;

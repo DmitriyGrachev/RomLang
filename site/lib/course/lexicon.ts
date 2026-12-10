@@ -15,6 +15,30 @@ export const LEX_THEMES: readonly LexTheme[] = [
   'communication', 'leisure-sport', 'culture-media', 'society-law', 'science-tech', 'abstract', 'grammar-words',
 ];
 
+export const LEX_THEME_LABELS: Record<LexTheme, string> = {
+  people: 'Люди',
+  family: 'Семья',
+  'body-health': 'Тело и здоровье',
+  home: 'Дом',
+  food: 'Еда',
+  'shopping-money': 'Покупки и деньги',
+  'city-transport': 'Город и транспорт',
+  travel: 'Путешествия',
+  'time-calendar': 'Время и календарь',
+  'numbers-measure': 'Числа и меры',
+  work: 'Работа',
+  study: 'Учёба',
+  'nature-weather': 'Природа и погода',
+  'feelings-character': 'Чувства и характер',
+  communication: 'Общение',
+  'leisure-sport': 'Досуг и спорт',
+  'culture-media': 'Культура и медиа',
+  'society-law': 'Общество и право',
+  'science-tech': 'Наука и технологии',
+  abstract: 'Абстрактные понятия',
+  'grammar-words': 'Служебные слова',
+};
+
 export type LexEntry = {
   /** New lemma: `LX.<level>.<4 digits>`. Enrichment of an existing card: that card's id. */
   id: string;
@@ -46,6 +70,35 @@ export const POS_LABEL: Record<LexPos, string> = {
 
 const GENDER_LABEL = {m: 'м. р.', f: 'ж. р.', n: 'ср. р.'} as const;
 
+export function formatLexiconGrammar(entry: LexEntry): string {
+  const parts = [entry.stress];
+  if (entry.noun) {
+    const { gender, plural, uncountable } = entry.noun;
+    parts.push(GENDER_LABEL[gender], uncountable ? 'нет мн. ч.' : `мн. ч. ${plural}`);
+  }
+  if (entry.verb) {
+    const { conjugation, participle, reflexive, impersonal } = entry.verb;
+    parts.push(`${conjugation} спр.`);
+    if (reflexive) parts.push(reflexive);
+    if (impersonal) parts.push('только 3 л.');
+    parts.push(verbPersons(entry.verb), `прич. ${participle}`);
+  }
+  if (entry.adj) {
+    const adj = entry.adj;
+    parts.push('invariable' in adj
+      ? 'неизм.'
+      : `ж. р. ${adj.f}, м. мн. ${adj.mpl}, ж. мн. ${adj.fpl}`);
+  }
+  return parts.filter(Boolean).join(' · ');
+}
+
+function verbPersons({ eu, el, reflexive, impersonal }: NonNullable<LexEntry['verb']>): string {
+  const [euClitic, elClitic] = reflexive === 'se' ? ['mă ', 'se '] : reflexive === 'și' ? ['îmi ', 'își '] : ['', ''];
+  if (impersonal) return elClitic + el;
+  const third = `el ${elClitic}${el}`;
+  return eu ? `eu ${euClitic}${eu}, ${third}` : third;
+}
+
 /** Readable grammar line built from the typed fields (Russian labels, Romanian forms). */
 export function lexiconForms(entry: LexEntry): string {
   if (entry.noun) {
@@ -53,10 +106,8 @@ export function lexiconForms(entry: LexEntry): string {
     return uncountable || !plural ? `${GENDER_LABEL[gender]}; с артиклем ${definite}` : `${GENDER_LABEL[gender]}; мн. ч. ${plural}; с артиклем ${definite}`;
   }
   if (entry.verb) {
-    const {conjugation, eu, el, participle, reflexive, impersonal} = entry.verb;
-    const [euClitic, elClitic] = reflexive === 'se' ? ['mă ', 'se '] : reflexive === 'și' ? ['îmi ', 'își '] : ['', ''];
-    const euPart = impersonal || !eu ? '' : `eu ${euClitic}${eu}, `;
-    return `${conjugation} спр.; ${euPart}el ${elClitic}${el}; причастие ${participle}`;
+    const {conjugation, participle} = entry.verb;
+    return `${conjugation} спр.; ${verbPersons(entry.verb)}; причастие ${participle}`;
   }
   if (entry.adj) {
     if ('invariable' in entry.adj) return 'не изменяется';
@@ -92,12 +143,19 @@ export function lexiconToWordEntry(entry: LexEntry): WordEntry {
     productive: entry.example.ro,
     lessonId: entry.chapterIds?.[0] ?? 'LX',
     moduleId: `${cardShard(entry.level)}.LX.${entry.theme}`,
+    level: entry.level,
+    theme: entry.theme,
+    lexGrammar: formatLexiconGrammar(entry),
+    lexLemma: entry.lemma,
+    lexiconId: entry.id,
   };
 }
 
 /** NFC, lower case, cedilla -> comma-below, leading «a » / «a se » removed: how a card word is compared with a lemma. */
 export const lexLemmaKey = (value: string) => value.normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş', 'ș').replaceAll('ţ', 'ț').trim().split(' / ')[0]
   .replace(/^a\s+(?:se\s+)?(?=\S)/u, '').replace(/\s+/g, ' ');
+
+export const lexiconLookupKey = (word: string) => lexLemmaKey(word.replace(/^a\s+și\s+/iu, ''));
 
 /** Keys of the inflected forms the entry lists (verb eu/el/participle, noun plural/definite, adjective f/mpl/fpl). */
 export function entryFormKeys(entry: LexEntry): string[] {
@@ -148,9 +206,15 @@ export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): Word
       const card = {...merged[target]};
       merged[target] = card;
       // The entry's stress belongs to the lemma; a card that holds another form of it keeps its own (possibly empty) stress.
-      if (isEmpty(card.stress) && lexLemmaKey(card.word) === lexLemmaKey(entry.lemma)) card.stress = derived.stress;
+      const holdsLemma = lexLemmaKey(card.word) === lexLemmaKey(entry.lemma);
+      if (isEmpty(card.stress) && holdsLemma) card.stress = derived.stress;
       if (isEmpty(card.pos) || card.pos === POS_PLACEHOLDER) card.pos = derived.pos;
       if (isEmpty(card.forms)) card.forms = derived.forms;
+      card.level = entry.level;
+      card.theme = entry.theme;
+      card.lexGrammar = derived.lexGrammar;
+      card.lexLemma = derived.lexLemma;
+      card.lexiconId = derived.lexiconId;
     }
   }
   return [...merged, ...added];

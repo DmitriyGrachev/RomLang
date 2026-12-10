@@ -31,7 +31,17 @@ test('existing IDs, authored answers, owners and persisted histories survive the
  for(const base of baseLevels){
   for(const lesson of base.lessons){assert.deepEqual(lessonMap.get(lesson.id),lesson);assert.equal(moduleFor(lesson.id)?.id,baseModules.find(module=>module.lessons.some(item=>item.id===lesson.id))?.id)}
   for(const owner of [...base.lessons,...base.checkpoints])for(const exercise of owner.exercises){assert.deepEqual(exerciseMap.get(exercise.id),exercise);assert.equal(exerciseOwner.get(exercise.id),owner.id)}
-  for(const word of base.dictionary)assert.deepEqual(dictionary.find(item=>item.id===word.id),word);
+  for (const word of base.dictionary) {
+   const card = dictionary.find(item => item.id === word.id);
+   assert(card);
+   const authored = { ...card };
+   delete authored.level;
+   delete authored.theme;
+   delete authored.lexGrammar;
+   delete authored.lexLemma;
+   delete authored.lexiconId;
+   assert.deepEqual(authored, word);
+  }
   for(const mission of base.missions)assert.deepEqual(missions.find(item=>item.id===mission.id),mission);
  }
  const item=baseLevels[0].lessons[0].exercises[0];const at='2026-10-27T12:00:00Z';

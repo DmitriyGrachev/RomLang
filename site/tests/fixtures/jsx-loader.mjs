@@ -29,14 +29,20 @@ const css = new Set([
 
 let lessonInteractions = false;
 let progressInteractions = false;
+let cardsInteractions = false;
 export function initialize(data) {
   lessonInteractions = data?.lessonInteractions === true;
   progressInteractions = data?.progressInteractions === true;
+  cardsInteractions = data?.cardsInteractions === true;
 }
 
 // Register from an individual test file before dynamically importing its screen.
 export function resolve(specifier, context, nextResolve) {
   const parent = context.parentURL;
+  if (cardsInteractions && parent === new URL('components/CardsView.tsx', app).href) {
+    if (specifier === 'react') return nextResolve(new URL('lesson-hook-harness.mjs', import.meta.url).href, context);
+    if (specifier === './useGlossary') return nextResolve('data:text/javascript,export const useGlossary = () => null;', context);
+  }
   if (progressInteractions && specifier === 'react' && parent === new URL('screens/ProgressPage.tsx', app).href) {
     return nextResolve(new URL('lesson-hook-harness.mjs', import.meta.url).href, context);
   }
