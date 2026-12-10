@@ -50,3 +50,11 @@
 - `G.B2.16.practice.06`: `de` (Scrisorile au fost trimise de secretară). `practice.04` `sunt depuse`, `control.05` `sunt rezervate` — верный пассив с a fi (подсказка просит se; низкий приоритет).
 - `G.B2.10.practice.14`: `cu regulile` (Conform cu regulile верно) — принять или вписать запрет в `prompt`. Низкий приоритет: `retention.04` `unei întrebări`, `retention.06` `directoarei noi`.
 - Формулировки: `G.B2.17.retention.07` «безличного заголовка» → «номинального»; `G.B2.17.control.nominalizare-cereri` — условие по-румынски, остальные по-русски.
+
+## G.B2.01 / G.B2.07 / G.B2.08
+
+- **G.B2.08: порядок «существительное + указательное», который глава сама учит, не принимается:** `practice.03` `studentului acestuia`, `practice.04` `studentei acesteia`, `practice.05` `oamenilor acestora`, `control.06` `colegelor acestora`, `retention.02` `persoanei acesteia`; и с прилагательным после: `practice.06` `directoarei noi`, `control.05` `directorului nou`, `retention.05` `profesorului nou`. Либо принять оба порядка, либо указать порядок в `context` (как в `retention.01`).
+- G.B2.08: двусмысленность генитив/датив в «I-am trimis lista lui Andrei», «Am transmis mesajul unei vecine» (`control.08`), «I-am dat răspunsul acestei persoane» (`retention.02`), practice 07, 08, 15, 16, 20 — при правке `prompt` переставить адресата вперёд («I-am trimis lui Andrei lista»).
+- `G.B2.07.control.11`: `Ați putea să mi-o arătați?` — тоже верно.
+- G.B2.01: время в `context` не названо, а принимается только mai-mult-ca-perfect: `practice.01` (`a plecat deja`), `practice.08` (`a plătit deja`), `retention.01` (`locuiau`), `retention.02` (`ai făcut`), `retention.03` (`nu am știut`), `retention.04` (`ați închis`). Либо добавить «в mai-mult-ca-perfect» в `context`, либо расширить ответы. Пример `Înainte de mutare, ei locuiseră la Brașov` (examples, `retention.01`) — естественнее `locuiau`; заменить вместе с этим пакетом.
+- Формулировки: контексты без точки между переводом и инструкцией (G.B2.07 control.01/06, retention.01/05; G.B2.08 retention.02/04); `G.B2.08.control.09` начинается со строчной «i-am»; `G.B2.07.control.10` «отдать этот предмет вам» → «мне».
