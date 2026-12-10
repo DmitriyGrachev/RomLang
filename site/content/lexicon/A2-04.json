@@ -103,7 +103,7 @@
   {
     "id": "LX.A2.0339",
     "lemma": "șindrilă",
-    "stress": "șíndrilă",
+    "stress": "șindrílă",
     "ru": "дранка; деревянная кровельная плитка",
     "pos": "noun",
     "level": "A2",
@@ -139,7 +139,7 @@
   {
     "id": "LX.A2.0341",
     "lemma": "șurubelniță",
-    "stress": "șurubelníță",
+    "stress": "șurubélniță",
     "ru": "отвёртка",
     "pos": "noun",
     "level": "A2",
@@ -594,7 +594,7 @@
   {
     "id": "LX.A2.0365",
     "lemma": "haltere",
-    "stress": "haltére",
+    "stress": "háltere",
     "ru": "тяжёлая атлетика (вид спорта); штанги",
     "pos": "noun",
     "level": "A2",
@@ -835,14 +835,14 @@
     "theme": "nature-weather",
     "noun": {
       "gender": "n",
-      "plural": "aeruri",
+      "plural": "aere",
       "definite": "aerul"
     },
     "example": {
       "ro": "Deschid geamul ca să intre aer proaspăt.",
       "ru": "Я открываю окно, чтобы впустить свежий воздух."
     },
-    "note": "В значении «воздух» обычно ед. ч. A-și da aeruri — важничать.",
+    "note": "В значении «воздух» обычно ед. ч. A-și da aere — важничать.",
     "chapterIds": [
       "G.A2.20",
       "G.B2.25"
@@ -971,7 +971,7 @@
     },
     "example": {
       "ro": "Am ajuns pe creasta muntelui la prânz.",
-      "ru": "Мы поднялись на горный гребень к полудню."
+      "ru": "Мы поднялись на горный гребень в полдень."
     }
   },
   {
@@ -1006,7 +1006,7 @@
       "definite": "delta"
     },
     "example": {
-      "ro": "Vara mergem în delta Dunării.",
+      "ro": "Vara mergem în Delta Dunării.",
       "ru": "Летом мы едем в дельту Дуная."
     }
   },
@@ -1058,12 +1058,12 @@
     "verb": {
       "conjugation": "IV",
       "eu": "",
-      "el": "fulguie",
+      "el": "fulguiește",
       "participle": "fulguit",
       "impersonal": true
     },
     "example": {
-      "ro": "A început să fulguie.",
+      "ro": "A început să fulguiască.",
       "ru": "Начал падать лёгкий снег."
     }
   },
@@ -1114,22 +1114,21 @@
   },
   {
     "id": "LX.A2.0392",
-    "lemma": "gloduros",
-    "stress": "glodurós",
-    "ru": "грязный, покрытый вязкой грязью",
+    "lemma": "noroios",
+    "stress": "noroiós",
+    "ru": "грязный, покрытый грязью",
     "pos": "adj",
     "level": "A2",
     "theme": "nature-weather",
     "adj": {
-      "f": "gloduroasă",
-      "mpl": "gloduroși",
-      "fpl": "gloduroase"
+      "f": "noroioasă",
+      "mpl": "noroioși",
+      "fpl": "noroioase"
     },
     "example": {
-      "ro": "După ploaie, drumul e gloduros.",
-      "ru": "После дождя дорога покрыта вязкой грязью."
-    },
-    "note": "Чаще в разговоре: noroios."
+      "ro": "După ploaie, drumul e noroios.",
+      "ru": "После дождя дорога в грязи."
+    }
   },
   {
     "id": "LX.A2.0393",
@@ -1485,7 +1484,7 @@
     "lemma": "ambii",
     "stress": "ámbii",
     "ru": "оба",
-    "pos": "num",
+    "pos": "pron",
     "level": "A2",
     "theme": "numbers-measure",
     "example": {
@@ -1691,7 +1690,7 @@
   {
     "id": "LX.A2.0422",
     "lemma": "multiplu",
-    "stress": "múltiplu",
+    "stress": "multíplu",
     "ru": "кратное (в математике)",
     "pos": "noun",
     "level": "A2",
@@ -1980,20 +1979,20 @@
   },
   {
     "id": "LX.A2.0438",
-    "lemma": "confrate",
-    "stress": "confráte",
-    "ru": "собрат; коллега по профессии",
+    "lemma": "invitat",
+    "stress": "invitát",
+    "ru": "гость; приглашённый",
     "pos": "noun",
     "level": "A2",
     "theme": "people",
     "noun": {
       "gender": "m",
-      "plural": "confrați",
-      "definite": "confratele"
+      "plural": "invitați",
+      "definite": "invitatul"
     },
     "example": {
-      "ro": "Scriitorul i-a cerut sfatul unui confrate.",
-      "ru": "Писатель попросил совета у коллеги по перу."
+      "ro": "Invitații au ajuns la ora șapte.",
+      "ru": "Гости пришли в семь часов."
     }
   },
   {

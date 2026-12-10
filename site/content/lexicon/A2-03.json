@@ -244,7 +244,7 @@
   {
     "id": "LX.A2.0235",
     "lemma": "mânie",
-    "stress": "mấnie",
+    "stress": "mâníe",
     "ru": "гнев; ярость",
     "pos": "noun",
     "level": "A2",
@@ -269,8 +269,9 @@
     "theme": "feelings-character",
     "noun": {
       "gender": "f",
-      "plural": "mile",
-      "definite": "mila"
+      "plural": "",
+      "definite": "mila",
+      "uncountable": true
     },
     "example": {
       "ro": "Mi-e milă de câinele acela.",
@@ -336,21 +337,21 @@
   },
   {
     "id": "LX.A2.0240",
-    "lemma": "posomorî",
-    "stress": "posomorî́",
-    "ru": "омрачать; мрачнеть (о лице, настроении)",
+    "lemma": "enerva",
+    "stress": "enervá",
+    "ru": "сердить; раздражать; сердиться (a se enerva)",
     "pos": "verb",
     "level": "A2",
     "theme": "feelings-character",
     "verb": {
-      "conjugation": "IV",
-      "eu": "posomorăsc",
-      "el": "posomorăște",
-      "participle": "posomorât"
+      "conjugation": "I",
+      "eu": "enervez",
+      "el": "enervează",
+      "participle": "enervat"
     },
     "example": {
-      "ro": "S-a posomorât când a auzit vestea.",
-      "ru": "Он помрачнел, когда услышал новость."
+      "ro": "Mă enervează zgomotul de pe stradă.",
+      "ru": "Меня раздражает шум с улицы."
     }
   },
   {
@@ -402,8 +403,9 @@
     "theme": "feelings-character",
     "noun": {
       "gender": "f",
-      "plural": "rușini",
-      "definite": "rușinea"
+      "plural": "",
+      "definite": "rușinea",
+      "uncountable": true
     },
     "example": {
       "ro": "Mi-e rușine să-i spun adevărul.",
@@ -530,20 +532,20 @@
   },
   {
     "id": "LX.A2.0250",
-    "lemma": "zbucium",
-    "stress": "zbúcium",
-    "ru": "сильное волнение; душевное смятение",
+    "lemma": "zâmbet",
+    "stress": "zấmbet",
+    "ru": "улыбка",
     "pos": "noun",
     "level": "A2",
     "theme": "feelings-character",
     "noun": {
       "gender": "n",
-      "plural": "zbuciumuri",
-      "definite": "zbuciumul"
+      "plural": "zâmbete",
+      "definite": "zâmbetul"
     },
     "example": {
-      "ro": "După atâta zbucium, nu mai putea să doarmă.",
-      "ru": "После такого волнения он больше не мог уснуть."
+      "ro": "M-a întâmpinat cu un zâmbet.",
+      "ru": "Она встретила меня с улыбкой."
     }
   },
   {
@@ -602,22 +604,22 @@
   },
   {
     "id": "LX.A2.0254",
-    "lemma": "brânzet",
-    "stress": "brânzét",
-    "ru": "сыр, сырный продукт; сыры (brânzeturi)",
+    "lemma": "brânzeturi",
+    "stress": "brânzéturi",
+    "ru": "сорта сыра",
     "pos": "noun",
     "level": "A2",
     "theme": "food",
     "noun": {
       "gender": "n",
       "plural": "brânzeturi",
-      "definite": "brânzetul"
+      "definite": "brânzeturile"
     },
     "example": {
       "ro": "Am pus câteva brânzeturi pe masă.",
       "ru": "Я поставил на стол несколько видов сыра."
     },
-    "note": "В магазинах и меню обычно встречается мн. ч. brânzeturi."
+    "note": "В меню и магазинах обычно употребляется форма множественного числа."
   },
   {
     "id": "LX.A2.0255",
@@ -807,8 +809,8 @@
   },
   {
     "id": "LX.A2.0265",
-    "lemma": "icre",
-    "stress": "ícre",
+    "lemma": "icră",
+    "stress": "ícră",
     "ru": "рыбная икра",
     "pos": "noun",
     "level": "A2",
@@ -816,18 +818,18 @@
     "noun": {
       "gender": "f",
       "plural": "icre",
-      "definite": "icrele"
+      "definite": "icra"
     },
     "example": {
       "ro": "Am întins salată de icre pe pâine.",
       "ru": "Я намазал на хлеб закуску из икры."
     },
-    "note": "Существительное употребляется во множественном числе."
+    "note": "Чаще употребляется во множественном числе."
   },
   {
     "id": "LX.A2.0266",
-    "lemma": "jumări",
-    "stress": "jumắri",
+    "lemma": "jumară",
+    "stress": "jumáră",
     "ru": "шкварки",
     "pos": "noun",
     "level": "A2",
@@ -835,7 +837,7 @@
     "noun": {
       "gender": "f",
       "plural": "jumări",
-      "definite": "jumările"
+      "definite": "jumara"
     },
     "example": {
       "ro": "Bunicul mănâncă jumări cu pâine.",
@@ -976,24 +978,21 @@
   },
   {
     "id": "LX.A2.0274",
-    "lemma": "sandviș",
-    "stress": "sandvíș",
-    "ru": "сэндвич; бутерброд",
+    "lemma": "omletă",
+    "stress": "omlétă",
+    "ru": "омлет",
     "pos": "noun",
     "level": "A2",
     "theme": "food",
     "noun": {
-      "gender": "n",
-      "plural": "sandvișuri",
-      "definite": "sandvișul"
+      "gender": "f",
+      "plural": "omlete",
+      "definite": "omleta"
     },
     "example": {
-      "ro": "La bufet am luat un sandviș cu brânză.",
-      "ru": "В буфете я взял сэндвич с сыром."
-    },
-    "chapterIds": [
-      "G.A2.03"
-    ]
+      "ro": "La micul dejun am mâncat o omletă cu brânză.",
+      "ru": "На завтрак я съел омлет с сыром."
+    }
   },
   {
     "id": "LX.A2.0275",
@@ -1029,7 +1028,8 @@
     "example": {
       "ro": "Pun telemea și roșii în salată.",
       "ru": "Я кладу в салат рассольный сыр и помидоры."
-    }
+    },
+    "note": "Множественное число обозначает сорта."
   },
   {
     "id": "LX.A2.0277",
@@ -1047,7 +1047,8 @@
     "example": {
       "ro": "Bunica face plăcinte cu urdă.",
       "ru": "Бабушка печёт пироги с урдой."
-    }
+    },
+    "note": "Множественное число обозначает сорта."
   },
   {
     "id": "LX.A2.0278",
@@ -1065,7 +1066,8 @@
     "example": {
       "ro": "Mănânc pâine cu zacuscă de vinete.",
       "ru": "Я ем хлеб с баклажанной закуской."
-    }
+    },
+    "note": "Множественное число обозначает сорта."
   },
   {
     "id": "LX.A2.0279",
@@ -1144,7 +1146,7 @@
     "lemma": "așadar",
     "stress": "așadár",
     "ru": "итак; следовательно",
-    "pos": "conj",
+    "pos": "adv",
     "level": "A2",
     "theme": "grammar-words",
     "example": {
@@ -1462,17 +1464,16 @@
   },
   {
     "id": "LX.A2.0292",
-    "lemma": "dinapoia",
-    "stress": "dinapóia",
-    "ru": "позади; за",
+    "lemma": "printre",
+    "stress": "príntre",
+    "ru": "среди; между",
     "pos": "prep",
     "level": "A2",
     "theme": "grammar-words",
     "example": {
-      "ro": "Ieșim prin ușa dinapoia casei.",
-      "ru": "Мы выходим через дверь с задней стороны дома."
-    },
-    "note": "После dinapoia нужен родительный падеж: dinapoia casei."
+      "ro": "Ne-am plimbat printre copaci.",
+      "ru": "Мы гуляли среди деревьев."
+    }
   },
   {
     "id": "LX.A2.0293",
@@ -1612,7 +1613,7 @@
     "lemma": "iată",
     "stress": "iátă",
     "ru": "вот",
-    "pos": "conj",
+    "pos": "interj",
     "level": "A2",
     "theme": "grammar-words",
     "example": {
@@ -1809,7 +1810,7 @@
   {
     "id": "LX.A2.0304",
     "lemma": "niciun",
-    "stress": "niciún",
+    "stress": "níciun",
     "ru": "ни один; никакой",
     "pos": "pron",
     "level": "A2",
