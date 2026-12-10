@@ -139,3 +139,35 @@
 - (ревью B1-f) **`înainte ca să` (без слов между) принимается ошибочно**: убрать из ответов `G.B1.02.practice.o1.3` («Am verificat adresa înainte ca să plec.») и `G.B1.02.retention.o1.1`; DOOM3 — `înainte să` / `înainte ca X să`. `G.B1.24.practice.o3.1`: также `particip`; `control.o3.1`: «Noi participăm la discuție.»; `G.B1.18.practice.o2.2` («Am venit pentru a ___»): узкий ключ `discuta` — уточнить условие или расширить. G.B1.24: `atelier` переведено «мастерская» (пример, контраст, `practice.o3.1` prompt) — точнее «семинар/воркшоп»; менять вместе с prompt.
 - (ревью B1-e) G.B1.16: рамки «Relatând miercuri/de acasă/joi/vineri: …» в примерах, `prompt` и `answers` двусмысленны (субъект relatând читается как субъект a spus) — заменить согласованно на «Miercuri povestim: „A spus că …”». `G.B1.13.practice.o3.2`: также «Caut un loc de parcare.» (или указать супин в условии).
 - (ревью A2-e) `G.A2.11` цель `o3`: во всех шести заданиях рамка допускает `o să` — указать «с a avea» в условии.
+
+## Пятая партия: A2.05/07/08/21/22/25, B1.05/07/08 (B1.09/17/26 — после доработки)
+
+### G.B1.09
+- `practice.o3.1`: также `Aș vrea`; `control.o3.2`: «Aș dori să întreb ceva.»
+### G.B1.17
+- Рамки на причину: также `întrucât`; `practice.o3.1`, `practice.o3.3`, `control.o3.2`: `astfel că`; `retention.o2.1`: `colegului` (пол не уточнён).
+### G.B1.26
+- `practice.o1.3`: `în care`; `retention.o1.1`: `unde`; `practice.o3.1`: `zice că`; `control.o3.2`: `solicită`. `control.o3.1`: рамка «să schimbe ora» предполагает известного исполнителя — естественнее «să se schimbe ora» (менять рамку).
+### G.A2.05
+- **Аудирование `transferQuestions[0]`: принятый `al vecinei` не согласуется с `cheia` — должен быть `a vecinei`** (ошибочный ключ). `questions[3]`: краткий `profesoarei`.
+### G.A2.21
+- `practice.o1.2`, `control.o1.1`: `Pe urmă`; `control.o1.2`: «Înainte de a pleca», «Înainte să plec»; `retention.o1.1`: `Până la urmă`; `practice.o2.2`: `După lecție`; `retention.o3.1`: `Munceam`.
+### G.A2.22
+- `practice.o1.1`: `mai puțin scump`; `control.o1.2`: `mai puțin grea`; `control.o2.1`: `tare`; аудирование `transferQuestions[3]`: `albastră`, `culoarea albastră`; `practice.o1.2`: решить, принимать ли `ca` вместо `decât`.
+### G.A2.07
+- Аудирование `questions[3]`: также `naratorul` (и «рассказчик» — язык ответа не указан).
+### G.A2.08
+- `control.o3.1`: «N-au răspuns ieri.»; аудирование `questions[3]`: `cu un card`.
+### G.A2.25
+- Аудирование `transferQuestions[0]`: «numai dacă o împingem tare»; `transferQuestions[2]`: русское «разбирать» ≠ «să schimbăm». Рамка «Am sunat proprietarul» (конкретный владелец → «L-am sunat pe proprietar»); «De la robinet curge apă» без контекста не значит утечку.
+### G.B1.05
+- `practice.o2.2`: «Subiectul pe care îl discutăm este important.»; `practice.o3.1–2`, `control.o3.2`, `retention.o3.1`: также `în care`.
+### G.B1.08
+- `control.o3.2`: «Telefonul? Nu-l utiliza!»
+### G.B1.07
+- Рамки «își … pentru ea/el/ei» избыточны; «cina Anei» двусмысленно.
+### Из ревью пятой партии
+- G.A2.21: также `În final am urcat în tren.` (`practice.o1.3`), «Înaintea plecării am luat apă.» (`control.o1.2`). G.A2.22 `practice.o1.2`: «Camera este mai mare ca bucătăria.»; `control.o2.1`: «Este tare frumos, îmi place mult.»
+- G.A2.25 `control.o3.2`: «Care document trebuie să aduc?»; `control.o2.2`: «Am încercat o altă priză.»
+- G.B1.05: `în care` — добавить соответственно `în care`, «Ziua în care am ajuns era ploioasă.», «Sala în care ne întâlnim este la etaj.», `în care` (`practice.o3.1`, `o3.2`, `control.o3.2`, `retention.o3.1`); книжное `ce` в субъектной роли (`practice.o1.1`, «Vecinii ce vin sunt prietenoși.» в `control.o1.2`); `control.o2.1`: заменить неестественную пару на «Ajutorul de care am nevoie este greu de găsit.»
+- G.B1.07: при правке рамок убрать избыточные `pentru ea/el/ei` из примеров и ответов («Ana își cumpără o carte.», «Radu își pregătește cina.»; `practice.o2.1`, `o2.3`, `control.o2.2`), порядок «Radu îi pregătește Anei cina» (`control.o2.1`, контрасты, ловушки), «Le aleg copiilor locurile» в таблице форм.
