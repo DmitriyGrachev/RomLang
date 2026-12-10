@@ -18911,7 +18911,7 @@
     },
     {
       "word": "nesilabic",
-      "ru": "неслоговой; не образующий отдельного слога",
+      "ru": "неслоговой — не образующий отдельного слога; неслоговое i — это обычно безударное конечное i после согласной (pomi)",
       "note": "",
       "scope": "G.A0.06",
       "source": "content/deep/A0.json"
@@ -19040,6 +19040,20 @@
       "ru": "и; также",
       "note": "",
       "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "pomi",
+      "ru": "деревья / деревья (обычно плодовые); конечное i здесь не образует отдельного слога",
+      "note": "",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "ochi",
+      "ru": "глаза / глаза; глаз",
+      "note": "Один слог: конечное i неслоговое.",
+      "scope": "G.A0.07",
       "source": "content/deep/A0.json"
     },
     {
@@ -19204,13 +19218,6 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "pomi",
-      "ru": "деревья (обычно плодовые); конечное i здесь не образует отдельного слога",
-      "note": "",
-      "scope": "G.A0.07",
-      "source": "content/deep/A0.json"
-    },
-    {
       "word": "profesoara",
       "ru": "преподавательница (определённая)",
       "note": "Profesoară с определённым артиклем: преподавательница, о которой говорится.",
@@ -19312,6 +19319,97 @@
       "word": "și",
       "ru": "и; также",
       "note": "",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "oraș",
+      "ru": "город",
+      "note": "Ударение: o-RAȘ; слово на согласную.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "frumos",
+      "ru": "красивый",
+      "note": "Ударение: fru-MOS.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "copil",
+      "ru": "ребёнок",
+      "note": "Ударение: co-PIL.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "carte",
+      "ru": "книга",
+      "note": "Ударение: CAR-te.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "mașină",
+      "ru": "машина",
+      "note": "Ударение: ma-ȘI-nă.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "farmacie",
+      "ru": "аптека",
+      "note": "Ударение: far-ma-CI-e.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "familie",
+      "ru": "семья",
+      "note": "Ударение: fa-MI-li-e.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "lecție",
+      "ru": "урок",
+      "note": "Ударение: LEC-ți-e.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "sunet",
+      "ru": "звук",
+      "note": "Исключение: слово на согласную, но ударение SU-net.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "sâmbătă",
+      "ru": "суббота",
+      "note": "Исключение: слово на -ă, но ударение SÂM-ba-tă.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "lucrez",
+      "ru": "я работаю",
+      "note": "Форма a lucra; ударение lu-CREZ.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "lucru",
+      "ru": "дело; вещь",
+      "note": "Ударение: LU-cru.",
+      "scope": "G.A0.07",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "lupi",
+      "ru": "волки",
+      "note": "Один слог: конечное i неслоговое.",
       "scope": "G.A0.07",
       "source": "content/deep/A0.json"
     },
