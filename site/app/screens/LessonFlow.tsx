@@ -240,16 +240,16 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     return () => { current = false; };
   }, [hasExercise, language, languageRetry]);
   const help = useMemo(() => exercise && lessonLanguageHelp(exercise, chapter.id, language), [exercise, chapter.id, language]);
-  const [hintDictionary, setHintDictionary] = useState<Awaited<ReturnType<typeof loadDictionaryWords>>>();
+  const [hintGrammar, setHintGrammar] = useState<{words: Awaited<ReturnType<typeof loadDictionaryWords>>} | {failed: true}>();
   const showWordHelp = languageHelp && !result && !waiting && !!help?.words.length;
   useEffect(() => {
-    if (!showWordHelp || hintDictionary) return;
+    if (!showWordHelp || hintGrammar) return;
     let active = true;
     void loadDictionaryWords().then(words => {
-      if (active) setHintDictionary(words);
-    }, () => {});
+      if (active) setHintGrammar({words});
+    }, () => { if (active) setHintGrammar({failed: true}); });
     return () => { active = false; };
-  }, [showWordHelp, hintDictionary]);
+  }, [showWordHelp, hintGrammar]);
 
   useEffect(() => {
     if (!drawerOpen || !chapter.prerequisites.length || chapterTitles) return;
@@ -550,7 +550,12 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         </section>
         {!result && !waiting && ((exercise.hint && hint) || (help && languageHelp)) && <aside className="rl-lesson-sticker" aria-label="Подсказка к заданию">
           {exercise.hint && hint && <p className="rl-lesson-hint"><LessonPrompt text={exercise.hint} /></p>}
-          {help && languageHelp && <LessonLanguageHelp help={help} dictionary={hintDictionary} />}
+          {help && languageHelp && <LessonLanguageHelp help={help} answers={exercise.answers}
+            dictionary={hintGrammar && 'words' in hintGrammar ? hintGrammar.words : undefined} />}
+          {showWordHelp && hintGrammar && 'failed' in hintGrammar && <div>
+            <p role="status">Не удалось загрузить грамматику.</p>
+            <Button onClick={() => setHintGrammar(undefined)}>Повторить загрузку грамматики</Button>
+          </div>}
         </aside>}
         </div>
       )}

@@ -2,7 +2,6 @@ import type { ContentIndex, TodayProjection } from '../content-client.ts';
 import { bucharestDay, DAILY_STUDY_TIME_ZONE, shiftCalendarDay } from '../daily-event.ts';
 import { fold } from '../engine.ts';
 import type { LexLevel, LexTheme } from '../lexicon.ts';
-import { courseContinuation } from '../next-action.ts';
 import type { Level, Snapshot, WordEntry } from '../types.ts';
 import { wordReviewKey } from '../word-memory.ts';
 
@@ -17,14 +16,10 @@ export function dictionaryTopics(words: readonly WordEntry[], index?: ContentInd
   for (const { id, level, title } of index?.academy ?? []) {
     titles.set(`${level}.ACA.${id.split('.').at(-1)}`, title);
   }
-  return [...new Set(words.map(word => word.moduleId))].map(id => ({
+  return [...new Set(words.map(word => word.moduleId))].filter(id => id.split('.')[1] !== 'LX').map(id => ({
     id,
     title: titles.has(id) ? `${id} · ${titles.get(id)}` : id,
   }));
-}
-
-export function dictionaryLevel(projection: TodayProjection, history: Snapshot['study']): LexLevel {
-  return courseContinuation({ study: history }, projection)?.chapter.level ?? 'A1';
 }
 
 export function dictionaryChapter(projection: TodayProjection, lessonId?: string) {

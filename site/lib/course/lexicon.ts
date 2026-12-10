@@ -155,6 +155,8 @@ export function lexiconToWordEntry(entry: LexEntry): WordEntry {
 export const lexLemmaKey = (value: string) => value.normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş', 'ș').replaceAll('ţ', 'ț').trim().split(' / ')[0]
   .replace(/^a\s+(?:se\s+)?(?=\S)/u, '').replace(/\s+/g, ' ');
 
+export const lexiconLookupKey = (word: string) => lexLemmaKey(word.replace(/^a\s+și\s+/iu, ''));
+
 /** Keys of the inflected forms the entry lists (verb eu/el/participle, noun plural/definite, adjective f/mpl/fpl). */
 export function entryFormKeys(entry: LexEntry): string[] {
   const forms = [entry.noun?.plural, entry.noun?.definite, entry.verb?.eu, entry.verb?.el, entry.verb?.participle];

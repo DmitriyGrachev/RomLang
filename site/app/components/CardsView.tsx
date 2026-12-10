@@ -1,10 +1,10 @@
 'use client';
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useId,useMemo,useRef,useState} from 'react';
 import {dictionary,modules,wordRecallMap} from '../../lib/course/data';
 import {russianCount} from '../../lib/course/curriculum';
 import {academyUnits} from '../../lib/course/academy';
 import {LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, type LexLevel} from '../../lib/course/lexicon';
-import {cardOutcomeFromEvent,cardsCheckpointKey,clampCardOffset,collectCards,createCardsCheckpoint,filterCards,initialCardFilters,newCardsRoute,rateCard,restoreCardsCheckpoint,startCardsRound,stopCardsRound,summarizeCardsRound} from '../../lib/course/cards';
+import {cardOutcomeFromEvent,cardsCheckpointKey,cardsRoute,clampCardOffset,collectCards,createCardsCheckpoint,filterCards,initialCardFilters,rateCard,restoreCardsCheckpoint,startCardsRound,stopCardsRound,summarizeCardsRound} from '../../lib/course/cards';
 import type {CardFilters,CardRoundOutcome,CardsCheckpoint,CardsRound,StudyCard} from '../../lib/course/cards';
 import {exportCustomCardsCsv,MAX_CARD_IMPORT_BYTES,MAX_CARD_IMPORT_ROWS,previewCardImport} from '../../lib/course/card-import';
 import type {CardDelimiter} from '../../lib/course/card-import';
@@ -91,14 +91,29 @@ function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:
  </details>;
 }
 
-type CardsViewProps={learning:Learning;navigate:(page:string,id?:string)=>void;id?:string};
+type CardsViewProps={learning:Learning;navigate:(page:string,id?:string,options?:{replace?:boolean})=>void;id?:string};
+type CardSelection = { filters: CardFilters; notice: string };
+type CardsRouteProps = CardsViewProps & {
+ selection?: CardSelection;
+ changeRoute: (route: string, selection: CardSelection) => void;
+};
 export default function CardsView(props:CardsViewProps){
  if(props.learning.status==='loading')return <section className="cards-view"><h1>Карточки</h1><p className="cards-note" role="status">Загружаем ваши карточки и сохранённый подход…</p></section>;
  if(props.learning.accountScope&&props.learning.status==='signin')return <section className="cards-view"><h1>Карточки</h1><p>Войди в свой аккаунт, чтобы продолжить подход.</p></section>;
- return <CardsRecovery key={JSON.stringify([props.learning.accountScope,props.id??''])} {...props}/>;
+ return <CardsAccount key={props.learning.accountScope} {...props}/>;
 }
 
-function CardsRecovery(props:CardsViewProps){
+function CardsAccount(props: CardsViewProps) {
+ const [selection, setSelection] = useState<(CardSelection & { route: string })>();
+ const route = props.id ?? '';
+ return <CardsRecovery key={route} {...props} selection={selection?.route === route ? selection : undefined}
+  changeRoute={(nextRoute, next) => {
+   setSelection({ route: nextRoute, ...next });
+   props.navigate('cards', nextRoute || undefined, { replace: true });
+  }} />;
+}
+
+function CardsRecovery(props:CardsRouteProps){
  const {learning,id}=props;
  const key=learning.accountScope?cardsCheckpointKey(learning.accountScope,id??''):null;
  const {result,retry}=useRoundReceipts(key,'eventIds',60_000,24,learning.receipts,learning.status==='error'?learning.retry:undefined);
@@ -107,7 +122,7 @@ function CardsRecovery(props:CardsViewProps){
  return <CardsWorkspace {...props} checkpoint={result}/>;
 }
 
-function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkpoint:{raw:string|null;events:LearningEvent[]}}){
+function CardsWorkspace({learning,navigate,id,selection,changeRoute,checkpoint}:CardsRouteProps&{checkpoint:{raw:string|null;events:LearningEvent[]}}){
  const s=learning.snapshot;
  const routeId=id??'';
  const cards=useMemo(()=>collectCards(dictionary,s.customCards,s.wordContexts),[s.customCards,s.wordContexts]);
@@ -122,7 +137,7 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
   }catch{return {...empty,notice:'Браузер не разрешил восстановить подход. Ответы по-прежнему сохраняются в аккаунте.'};}
  });
  const [now,setNow]=useState(()=>Date.now());
- const [filters,setFilters]=useState<CardFilters>(()=>restoration.restored?.checkpoint.filters??initialCardFilters(id));
+ const [filters,setFilters]=useState<CardFilters>(()=>restoration.restored?.checkpoint.filters??selection?.filters??initialCardFilters(id));
  const [offset,setOffset]=useState(0);
  const [round,setRound]=useState<CardsRound|null>(()=>restoration.restored?.round??null);
  const [roundCards,setRoundCards]=useState<StudyCard[]>(()=>restoration.restored?.cards??[]);
@@ -133,12 +148,13 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
  const [editor,setEditor]=useState<Editor|null>(null);
  const [managePage,setManagePage]=useState(0);
  const [error,setError]=useState('');
- const [notice,setNotice]=useState(()=>restoration.restored?(restoration.restored.round.pending.length?'Продолжаем сохранённый подход. Уже записанные ответы учтены.':'Восстановлен результат предыдущего подхода.'):'');
+ const [notice,setNotice]=useState(()=>restoration.restored?(restoration.restored.round.pending.length?'Продолжаем сохранённый подход. Уже записанные ответы учтены.':'Восстановлен результат предыдущего подхода.'):(selection?.notice??''));
  const [cursorNotice,setCursorNotice]=useState(restoration.notice);
  const checkpointRef=useRef<CardsCheckpoint|null>(restoration.restored?.checkpoint??null);
  const headingRef=useRef<HTMLHeadingElement>(null);
  const answerRef=useRef<HTMLInputElement>(null);
  const finishRef=useRef<HTMLHeadingElement>(null);
+ const controlId = useId();
  const glossary=useGlossary();
  const pool=useMemo(()=>filterCards(cards,s,filters,now),[cards,s,filters,now]);
  const pageOffset=filters.deck==='due'?0:clampCardOffset(pool.length,offset,pageSize);
@@ -175,15 +191,18 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
   });
  };
  const reset=()=>{setRevealed(false);setAnswer('');setFeedback(null);setError('')};
- const configure = (patch: Partial<CardFilters>) => {
-  if (patch.deck && patch.deck !== filters.deck && (newWords || patch.deck === 'new')) {
-   navigate('cards', patch.deck === 'new' ? newCardsRoute : patch.deck === 'all' ? undefined : patch.deck);
+ const configure = (patch: Partial<CardFilters>, nextNotice = '') => {
+  const next = { ...filters, ...patch };
+  if (next.deck === 'new') next.mode = 'recognition';
+  const nextRoute = cardsRoute(next);
+  if (nextRoute !== cardsRoute(initialCardFilters(id))) {
+   changeRoute(nextRoute, { filters: next, notice: nextNotice });
    return;
   }
-  setFilters(previous => ({ ...previous, ...patch }));
+  setFilters(next);
   setOffset(0);
   setManagePage(0);
-  setNotice('');
+  setNotice(nextNotice);
   setError('');
  };
  const start=(chosen=available)=>{
@@ -270,13 +289,13 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
    <div className="cards-filters">
     <label>Поиск слова<input type="search" maxLength={2000} placeholder="Слово, перевод или пример"
       value={filters.query} onChange={event => configure({ query: event.target.value })} /></label>
-    <label>Уровень<select value={filters.level} onChange={event => configure({
+    <label htmlFor={`${controlId}-level`}>Уровень<select id={`${controlId}-level`} value={filters.level} onChange={event => configure({
       level: event.target.value as LexLevel | 'all', ...(newWords ? {} : { topic: 'all' }),
     })}>
       <option value="all">Все уровни</option>
       {LEX_LEVELS.map(level => <option key={level}>{level}</option>)}
     </select></label>
-    <label>{newWords ? 'Тема' : 'Тема / модуль'}<select value={filters.topic}
+    <label htmlFor={`${controlId}-topic`}>{newWords ? 'Тема' : 'Тема / модуль'}<select id={`${controlId}-topic`} value={filters.topic}
       onChange={event => configure({ topic: event.target.value })}>
       <option value="all">Все темы</option>
       {newWords
@@ -311,7 +330,7 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
    <div className="button-row"><button className="button green" onClick={chooseAgain}>Выбрать подборку</button>{round.deferred.length>0&&<button className="button outline" onClick={()=>start(roundCards.filter(card=>round.deferred.includes(card.id)))}>Новый подход для оставшихся</button>}</div>
   </div>}
   {editor&&!round&&<form className="cards-editor" onSubmit={event=>{event.preventDefault();saveCustom()}}><h2>{editor.id?'Изменить свою карточку':'Новая карточка'}</h2><p>Изменение слова или перевода начнёт его историю повторений заново.</p><label>Слово / форма на румынском<input lang="ro" required maxLength={200} value={editor.ro} onChange={event=>setEditor({...editor,ro:event.target.value})}/></label><label>Перевод на русский<input lang="ru" required maxLength={400} value={editor.ru} onChange={event=>setEditor({...editor,ru:event.target.value})}/></label><label>Пример на румынском · необязательно<textarea lang="ro" maxLength={1000} value={editor.example} onChange={event=>setEditor({...editor,example:event.target.value})}/></label><div className="button-row"><button className="button green" disabled={!editor.ro.trim()||!editor.ru.trim()||busy}>Сохранить карточку</button><button type="button" className="text-button" onClick={()=>{setEditor(null);setError('')}}>Отмена</button></div></form>}
-  {!round&&<CardsImport learning={learning} onImported={count=>{configure({deck:'custom',level:'all',topic:'all',query:''});setNotice(`В свою колоду добавлено: ${count}.`);setEditor(null)}}/>}
+  {!round&&<CardsImport learning={learning} onImported={count=>{configure({deck:'custom',level:'all',topic:'all',query:''},`В свою колоду добавлено: ${count}.`);setEditor(null)}}/>}
   {!round&&own.length>0&&<details className="cards-manage"><summary>Управление своими карточками · {own.length}</summary><ul>{own.slice(managePage*pageSize,(managePage+1)*pageSize).map(card=><li key={card.id}><div><strong lang="ro">{card.ro}</strong><span>{card.ru}</span></div><div><button className="text-button" aria-label={`Изменить карточку ${card.ro}`} onClick={()=>{setEditor({id:card.id,ro:card.ro,ru:card.ru,example:card.example});setError('')}}>Изменить</button><button className="text-button" aria-label={`Удалить карточку ${card.ro}`} onClick={()=>deleteCustom(card.id)}>Удалить</button></div></li>)}</ul>{own.length>pageSize&&<div className="cards-pagination"><button className="text-button" disabled={managePage===0} onClick={()=>setManagePage(value=>Math.max(0,value-1))}>← Назад</button><span>Страница {managePage+1}</span><button className="text-button" disabled={(managePage+1)*pageSize>=own.length} onClick={()=>setManagePage(value=>value+1)}>Далее →</button></div>}</details>}
   {error&&<p className="error-text" role="alert">{error}</p>}{notice&&<p role="status" className="cards-note">{notice}</p>}{cursorNotice&&<p className="cards-note" role="status">{cursorNotice}</p>}<div className="cards-save"><span role="status">{status}</span>{(learning.status==='error'||learning.status==='signin')&&<button className="text-button" onClick={()=>void learning.retry()}>Повторить сохранение</button>}</div>
  </section>;

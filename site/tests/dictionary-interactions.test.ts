@@ -3,6 +3,7 @@ import { register } from 'node:module';
 import test, { type TestContext } from 'node:test';
 import { setImmediate } from 'node:timers/promises';
 import { Children, isValidElement, type ElementType, type ReactElement, type ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import type { Learning } from '../app/components/useLearning';
 import { revalidateIndex } from '../lib/course/content-client.ts';
 import type { WordEntry } from '../lib/course/types.ts';
@@ -95,6 +96,13 @@ test('dictionary filters modules and lexical themes and keeps pagination, search
       ],
       recall: [],
     }));
+    if (path === '/content/dict/A2.json') return Promise.resolve(Response.json({
+      words: [{
+        ...first, id: 'A2.d2058', word: 'pleacă', stress: 'PLEA-că', level: 'A2', moduleId: 'A2.1',
+        lexLemma: 'pleca', lexGrammar: 'plecá · I спр. · eu plec, el pleacă · прич. plecat',
+      }],
+      recall: [],
+    }));
     if (path.startsWith('/content/dict/')) return Promise.resolve(Response.json({ words: [], recall: [] }));
     assert.fail(`Unexpected request: ${path}`);
   });
@@ -124,6 +132,10 @@ test('dictionary filters modules and lexical themes and keeps pagination, search
   assert.deepEqual(new Set(requests), new Set([
     '/content/index.json', '/content/today.json', ...Object.keys(dictionaryPaths).map(path => '/content/' + path),
   ]));
+  assert.equal(elements(render(), 'select')[0].props.value, 'all');
+  assert(!elements(elements(render(), 'select')[2].props.children, 'option').some(option =>
+    option.props.value === 'A1.LX.home'));
+  elements(render(), 'select')[0].props.onChange!({ target: { value: 'B1' } });
   assert.equal(elements(render(), 'tbody').flatMap(node => elements(node.props.children, 'tr')).length, 100);
   button(render(), 'Показать ещё')();
   assert.equal(elements(render(), 'tbody').flatMap(node => elements(node.props.children, 'tr')).length, 101);
@@ -161,6 +173,13 @@ test('dictionary filters modules and lexical themes and keeps pagination, search
   await setImmediate();
   assert.equal(requests.filter(path => path.includes('/dict/')).length, 4);
   assert.equal(elements(render(), 'table').length, 0);
+
+  elements(render(), 'input')[0].props.onChange!({ target: { value: 'pleaca' } });
+  const inflectedRow = elements(render(), 'tbody').flatMap(node => elements(node.props.children, 'tr'))[0];
+  inflectedRow.props.onClick!();
+  const inflectedMarkup = renderToStaticMarkup(detail(render()));
+  assert.match(inflectedMarkup, /PLEA-că/);
+  assert.match(inflectedMarkup, /Словарная форма: (?:<!-- -->)?plecá/);
 
   elements(render(), 'input')[0].props.onChange!({ target: { value: 'CASA' } });
   elements(render(), 'select')[0].props.onChange!({ target: { value: 'A0' } });

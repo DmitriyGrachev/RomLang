@@ -2,13 +2,13 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { loadDictionary, loadIndex, loadToday } from '../../lib/course/content-client.ts';
-import { LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, type LexLevel, type LexTheme } from '../../lib/course/lexicon.ts';
+import { LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, lexiconLookupKey, type LexLevel, type LexTheme } from '../../lib/course/lexicon.ts';
 import type { Level } from '../../lib/course/types.ts';
 import { dictionaryInCatalogOrder } from '../../lib/course/word-lookup.ts';
 import { wordReviewKey } from '../../lib/course/word-memory.ts';
 import {
   collectDictionaryRows, dictionaryChapter, dictionaryDateTime, dictionaryDeadlines,
-  dictionaryDueLabel, dictionaryFacets, dictionaryLevel, dictionaryLevels, dictionaryTopics, dictionaryWordLevel,
+  dictionaryDueLabel, dictionaryFacets, dictionaryLevels, dictionaryTopics, dictionaryWordLevel,
   filterDictionaryRows,
   type DictionaryFilter, type DictionaryRow,
 } from '../../lib/course/view-data/dictionary.ts';
@@ -50,7 +50,7 @@ function useContent<T>(load: (() => Promise<T>) | undefined, revision: number) {
 type Props = { learning: Learning; navigate: Navigate; initialId?: string };
 
 export default function DictionaryPage({ learning, navigate, initialId }: Props) {
-  const { study, customCards, savedWords, wordReviews } = learning.snapshot;
+  const { customCards, savedWords, wordReviews } = learning.snapshot;
   const [retry, setRetry] = useState<Partial<Record<Level, number>>>({});
   const [chapterRevision, setChapterRevision] = useState(0);
   const [levelChoice, setLevelChoice] = useState<LexLevel | 'all'>();
@@ -79,12 +79,11 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
   ), [a1?.value, a2?.value, b1?.value, b2?.value]);
   const linkedWord = initialId ? words.find(word => word.id === initialId) : undefined;
   const initialLevel = (linkedWord && dictionaryWordLevel(linkedWord)) ?? linkedLevel;
-  const defaultLevel = useMemo(() => course && dictionaryLevel(course, study), [course, study]);
   const topics = useMemo(() => dictionaryTopics(words, index?.value), [words, index?.value]);
   const moduleLink = !!initialId && !initialLevel && (
     topics.some(topic => topic.id === initialId) || index?.value?.modules.some(module => module.id === initialId)
   );
-  const level = levelChoice ?? (moduleLink ? 'all' : initialLevel ?? (filter === 'all' ? defaultLevel : undefined)) ?? 'all';
+  const level = levelChoice ?? (moduleLink ? 'all' : initialLevel ?? 'all');
   const moduleId = (topicChoice ?? (moduleLink ? initialId : undefined)) || undefined;
   const levelTopics = useMemo(() => {
     if (level === 'all') return topics;
@@ -215,13 +214,14 @@ function WordDetail({ word, learning, navigate, chapterId, retryChapter }: Omit<
   const saved = snapshot.savedWords.includes(word.id);
   const reviews = dictionaryDeadlines(word.id, snapshot.wordReviews);
   const recent = snapshot.wordAttempts[word.id]?.slice(-5).reverse();
+  const inflected = word.lexLemma && lexiconLookupKey(word.word) !== lexiconLookupKey(word.lexLemma);
   return <div className="rl-dictionary-detail">
     <div className="rl-dictionary-word">
-      {!word.lexGrammar && word.stress && <RomanianText>{word.stress}</RomanianText>}
+      {(!word.lexGrammar || inflected) && word.stress && <RomanianText>{word.stress}</RomanianText>}
       <SayButton text={word.word} label={`Послушать: ${word.word}`} />
     </div>
     {word.pos && <p>{word.pos}</p>}
-    {word.lexGrammar && <p>{word.lexGrammar}</p>}
+    {word.lexGrammar && <p>{inflected && 'Словарная форма: '}{word.lexGrammar}</p>}
     <p>{word.ru}</p>
     {word.en && <p lang="en">{word.en}</p>}
     <Button variant={saved ? 'secondary' : 'primary'} onClick={() => send('word', { wordId: word.id, saved: !saved })}>

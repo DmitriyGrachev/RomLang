@@ -6,6 +6,12 @@ import type {CustomCard,LearningEvent,Level,Snapshot,WordEntry,WordReviewMode} f
 export type StudyCard={id:string;ro:string;ru:string;forms:string;example:string;exampleRu:string;level:LexLevel|null;topic:string;theme?:LexTheme;lexiconId?:string;custom:boolean};
 export type CardFilters={deck:'all'|'due'|'saved'|'custom'|'new';level:LexLevel|'all';topic:string;query:string;mode:WordReviewMode};
 export const newCardsRoute = 'new~recognition';
+export function cardsRoute({ deck, mode }: Pick<CardFilters, 'deck' | 'mode'>): string {
+ if (deck === 'new') return newCardsRoute;
+ if (mode === 'recall') return `${deck}~recall`;
+ return deck === 'all' ? '' : deck;
+}
+
 export function initialCardFilters(id?:string):CardFilters{
  const [deck,mode]=(id??'').split('~');
  if (id === newCardsRoute) return { deck: 'new', mode: 'recognition', level: 'all', topic: 'all', query: '' };

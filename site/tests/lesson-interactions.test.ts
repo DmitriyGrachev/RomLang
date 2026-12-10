@@ -5,6 +5,7 @@ import {readFile, mkdtemp, rm} from 'node:fs/promises';
 import {register} from 'node:module';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {setImmediate as nextTurn} from 'node:timers/promises';
 import test, {before, after} from 'node:test';
 import {Children, createElement, isValidElement, type ReactElement, type ReactNode} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -292,7 +293,7 @@ function openPractice(learning: Learning) {
   };
 }
 
-test('the main lesson loads grammar when word help opens and records the answer as assisted', async t => {
+test('the main lesson retries failed grammar inside word help and records the answer as assisted', async t => {
   storage();
   const {learning, sent, publish} = driver(original);
   const route = LessonRoute({chapterId: original.id, learning, navigate, onClose: navigate});
@@ -304,8 +305,12 @@ test('the main lesson loads grammar when word help opens and records the answer 
   t.after(() => { flow.unmount(); loader.unmount(); });
   const fetchContent = globalThis.fetch;
   const requests: string[] = [];
+  let a1Requests = 0;
   t.mock.method(globalThis, 'fetch', (path: Parameters<typeof fetch>[0]) => {
     requests.push(String(path));
+    if (String(path).endsWith('/dict/A1.json') && ++a1Requests === 1) {
+      return Promise.resolve(new Response(null, {status: 503}));
+    }
     return fetchContent(path);
   });
   loader.render(load.type, load.props);
@@ -328,10 +333,17 @@ test('the main lesson loads grammar when word help opens and records the answer 
   render();
   await Promise.resolve();
   assert.equal(requests.filter(path => path.includes('/dict/')).length, 4);
+  await nextTurn();
+  const helpCount = sent.filter(event => event.payload.action === 'help').length;
+  assert.equal(helpCount, 1);
+  press(render(), 'Повторить загрузку грамматики');
+  render();
   await loadDictionaryWords();
   await Promise.resolve();
   const tree = render();
   const panel = find(tree, node => node.type === LessonLanguageHelp);
+  assert.equal(a1Requests, 2);
+  assert.equal(sent.filter(event => event.payload.action === 'help').length, helpCount);
   assert.match(renderToStaticMarkup(panel), /citește<\/span><\/dt><dd>[^]*cití · IV спр\./);
   const choice = find(tree, node => node.type === ChoiceOptions);
   (choice.props.onSelect as (index: number) => void)((choice.props.options as string[]).indexOf('Ana'));
@@ -339,6 +351,18 @@ test('the main lesson loads grammar when word help opens and records the answer 
   assert.equal(sent.at(-1)?.payload.assisted, true);
   publish();
   assert.equal(chapterLearningState(original, learning.snapshot.study).independentObjectives, 0);
+});
+
+test('the student plural stays hidden in the grammar and word note for the actual gap exercise', async () => {
+  const chapter = deepChapters.find(entry => entry.id === 'G.A1.04')!;
+  const exercise = chapter.exercises.find(item => item.prompt.includes('un student') && item.answers.includes('studenți'))!;
+  const help = lessonLanguageHelp(exercise, chapter.id, await loadLessonLanguage());
+  assert(help);
+  const dictionary = await loadDictionaryWords();
+  const markup = renderToStaticMarkup(LessonLanguageHelp({help, dictionary, answers: exercise.answers}));
+  assert.match(markup, /studént · м\. р\. · мн\. ч\. …/);
+  assert.match(markup, /Формы: un student \/ doi …/);
+  assert.doesNotMatch(markup, /studenți/iu);
 });
 
 test('PracticeRun and LessonRun send matching help, attempt and review payloads across reopen and changed receipts', async () => {
