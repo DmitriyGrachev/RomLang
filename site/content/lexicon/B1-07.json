@@ -266,7 +266,10 @@
     "example": {
       "ro": "Poliția a deschis o anchetă după accident.",
       "ru": "Полиция начала расследование после аварии."
-    }
+    },
+    "chapterIds": [
+      "G.B2.26"
+    ]
   },
   {
     "id": "LX.B1.0678",

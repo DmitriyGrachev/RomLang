@@ -167,21 +167,15 @@
   },
   {
     "id": "LX.B2.0763",
-    "lemma": "atemporalitate",
-    "stress": "atemporalitáte",
-    "ru": "вневременность",
-    "pos": "noun",
+    "lemma": "continuu",
+    "stress": "contínuu",
+    "ru": "непрерывно; постоянно",
+    "pos": "adv",
     "level": "B2",
     "theme": "time-calendar",
-    "noun": {
-      "gender": "f",
-      "plural": "",
-      "definite": "atemporalitatea",
-      "uncountable": true
-    },
     "example": {
-      "ro": "Lipsa reperelor istorice accentuează atemporalitatea poveștii.",
-      "ru": "Отсутствие исторических ориентиров подчёркивает вневременность истории."
+      "ro": "Termenul s-a schimbat continuu pe parcursul proiectului.",
+      "ru": "Срок постоянно менялся на протяжении проекта."
     }
   },
   {
@@ -239,20 +233,20 @@
   },
   {
     "id": "LX.B2.0767",
-    "lemma": "cronograf",
-    "stress": "cronográf",
-    "ru": "хронограф; часы с функцией секундомера",
+    "lemma": "numărătoare",
+    "stress": "numărătoáre",
+    "ru": "подсчёт; отсчёт",
     "pos": "noun",
     "level": "B2",
     "theme": "time-calendar",
     "noun": {
-      "gender": "n",
-      "plural": "cronografe",
-      "definite": "cronograful"
+      "gender": "f",
+      "plural": "numărători",
+      "definite": "numărătoarea"
     },
     "example": {
-      "ro": "A folosit cronograful ceasului pentru a măsura durata probei.",
-      "ru": "Он измерил продолжительность испытания с помощью хронографа на часах."
+      "ro": "Numărătoarea inversă a început cu zece secunde înainte de lansare.",
+      "ru": "Обратный отсчёт начался за десять секунд до запуска."
     }
   },
   {
@@ -277,7 +271,7 @@
     "id": "LX.B2.0769",
     "lemma": "dinainte",
     "stress": "dinaínte",
-    "ru": "заранее; прежде; раньше",
+    "ru": "прежний, предыдущий (в сочетании de dinainte)",
     "pos": "adv",
     "level": "B2",
     "theme": "time-calendar",
@@ -285,7 +279,7 @@
       "ro": "Vizitatorul a întrebat dacă mai putem consulta copia de dinainte.",
       "ru": "Посетитель спросил, можно ли ещё ознакомиться с прежней копией."
     },
-    "note": "De dinainte — прежний, бывший до этого.",
+    "note": "Самостоятельное наречие dinainte означает «заранее»: Știam dinainte ce urma să se întâmple. — Я заранее знал, что произойдёт.",
     "chapterIds": [
       "G.B2.16"
     ]
@@ -306,43 +300,44 @@
     "example": {
       "ro": "Zece minute de tăcere i s-au părut o eternitate.",
       "ru": "Десять минут молчания показались ему вечностью."
-    }
+    },
+    "note": "Множественное eternități встречается редко, главным образом в образной речи."
   },
   {
     "id": "LX.B2.0771",
-    "lemma": "eternizare",
-    "stress": "eternizáre",
-    "ru": "увековечение",
-    "pos": "noun",
+    "lemma": "preceda",
+    "stress": "precedá",
+    "ru": "предшествовать; идти перед чем-либо",
+    "pos": "verb",
     "level": "B2",
     "theme": "time-calendar",
-    "noun": {
-      "gender": "f",
-      "plural": "eternizări",
-      "definite": "eternizarea"
+    "verb": {
+      "conjugation": "I",
+      "eu": "preced",
+      "el": "precedă",
+      "participle": "precedat"
     },
     "example": {
-      "ro": "Proiectul urmărește eternizarea memoriei victimelor.",
-      "ru": "Цель проекта — увековечить память жертв."
+      "ro": "O discuție scurtă precedă votul.",
+      "ru": "Голосованию предшествует короткое обсуждение."
     }
   },
   {
     "id": "LX.B2.0772",
-    "lemma": "imuabilitate",
-    "stress": "imuabilitáte",
-    "ru": "неизменность",
-    "pos": "noun",
+    "lemma": "perimat",
+    "stress": "perimát",
+    "ru": "устаревший; утративший актуальность",
+    "pos": "adj",
     "level": "B2",
     "theme": "time-calendar",
-    "noun": {
-      "gender": "f",
-      "plural": "",
-      "definite": "imuabilitatea",
-      "uncountable": true
+    "adj": {
+      "f": "perimată",
+      "mpl": "perimați",
+      "fpl": "perimate"
     },
     "example": {
-      "ro": "Autorul contestă ideea de imuabilitate a tradițiilor.",
-      "ru": "Автор оспаривает представление о неизменности традиций."
+      "ro": "Procedura se bazează pe reguli perimate.",
+      "ru": "Процедура основана на устаревших правилах."
     }
   },
   {
@@ -397,20 +392,20 @@
   },
   {
     "id": "LX.B2.0776",
-    "lemma": "interregn",
-    "stress": "interrégn",
-    "ru": "междуцарствие",
+    "lemma": "provizorat",
+    "stress": "provizorát",
+    "ru": "временное положение; переходный период",
     "pos": "noun",
     "level": "B2",
     "theme": "time-calendar",
     "noun": {
       "gender": "n",
-      "plural": "interregnuri",
-      "definite": "interregnul"
+      "plural": "provizorate",
+      "definite": "provizoratul"
     },
     "example": {
-      "ro": "În timpul interregnului, consiliul a administrat țara.",
-      "ru": "Во время междуцарствия страной управлял совет."
+      "ro": "După trei luni de provizorat, instituția a numit un director.",
+      "ru": "После трёх месяцев временного управления учреждение назначило директора."
     }
   },
   {
@@ -467,21 +462,20 @@
   },
   {
     "id": "LX.B2.0780",
-    "lemma": "prospectivă",
-    "stress": "prospectívă",
-    "ru": "прогнозирование долгосрочных тенденций; форсайт",
-    "pos": "noun",
+    "lemma": "întârziat",
+    "stress": "întârziát",
+    "ru": "запоздалый; задержавшийся",
+    "pos": "adj",
     "level": "B2",
     "theme": "time-calendar",
-    "noun": {
-      "gender": "f",
-      "plural": "",
-      "definite": "prospectiva",
-      "uncountable": true
+    "adj": {
+      "f": "întârziată",
+      "mpl": "întârziați",
+      "fpl": "întârziate"
     },
     "example": {
-      "ro": "Studiul de prospectivă explorează mai multe scenarii pentru oraș.",
-      "ru": "В исследовании будущего города рассматриваются несколько сценариев."
+      "ro": "Un răspuns întârziat poate amâna întregul proiect.",
+      "ru": "Запоздалый ответ может отложить весь проект."
     }
   },
   {
@@ -534,17 +528,16 @@
   },
   {
     "id": "LX.B2.0784",
-    "lemma": "subsecvent",
-    "stress": "subsecvént",
-    "ru": "впоследствии; после этого",
+    "lemma": "consecutiv",
+    "stress": "consecutív",
+    "ru": "подряд; последовательно",
     "pos": "adv",
     "level": "B2",
     "theme": "time-calendar",
     "example": {
-      "ro": "Documentele depuse subsecvent au fost analizate separat.",
-      "ru": "Документы, поданные впоследствии, рассмотрели отдельно."
-    },
-    "note": "Книжное слово. В нейтральной речи подойдёт ulterior."
+      "ro": "Am lucrat trei zile consecutiv la raport.",
+      "ru": "Я работал над отчётом три дня подряд."
+    }
   },
   {
     "id": "LX.B2.0785",
@@ -571,20 +564,21 @@
   },
   {
     "id": "LX.B2.0786",
-    "lemma": "temporalitate",
-    "stress": "temporalitáte",
-    "ru": "темпоральность; временная организация",
+    "lemma": "anterioritate",
+    "stress": "anterioritáte",
+    "ru": "предшествование во времени",
     "pos": "noun",
     "level": "B2",
     "theme": "time-calendar",
     "noun": {
       "gender": "f",
-      "plural": "temporalități",
-      "definite": "temporalitatea"
+      "plural": "",
+      "definite": "anterioritatea",
+      "uncountable": true
     },
     "example": {
-      "ro": "Articolul examinează temporalitatea narațiunii și rolul amintirilor.",
-      "ru": "В статье рассматриваются временная организация повествования и роль воспоминаний."
+      "ro": "Mai-mult-ca-perfectul exprimă anterioritatea unei acțiuni față de alta în trecut.",
+      "ru": "Плюсквамперфект выражает предшествование одного действия другому в прошлом."
     }
   },
   {
@@ -597,8 +591,9 @@
     "theme": "time-calendar",
     "noun": {
       "gender": "n",
-      "plural": "viitoruri",
-      "definite": "viitorul"
+      "plural": "",
+      "definite": "viitorul",
+      "uncountable": true
     },
     "example": {
       "ro": "Pentru viitor, vom verifica volumul înainte de eveniment.",
@@ -607,7 +602,8 @@
     "chapterIds": [
       "G.B2.04",
       "G.B2.26"
-    ]
+    ],
+    "note": "Viitoruri — устаревшее множественное число в значении «перспективы»."
   },
   {
     "id": "LX.B2.0788",
@@ -643,7 +639,7 @@
     },
     "example": {
       "ro": "Agenția a cerut afilierea la o federație de turism.",
-      "ru": "Агентство запросило вступление в федерацию туризма."
+      "ru": "Агентство подало заявку на вступление в федерацию туризма."
     }
   },
   {
@@ -667,39 +663,38 @@
   },
   {
     "id": "LX.B2.0791",
-    "lemma": "andoca",
-    "stress": "andocá",
-    "ru": "ставить судно в док; стыковаться",
-    "pos": "verb",
-    "level": "B2",
-    "theme": "travel",
-    "verb": {
-      "conjugation": "I",
-      "eu": "andochez",
-      "el": "andochează",
-      "participle": "andocat"
-    },
-    "example": {
-      "ro": "Echipa a andocat nava pentru reparații.",
-      "ru": "Команда поставила судно в док для ремонта."
-    }
-  },
-  {
-    "id": "LX.B2.0792",
-    "lemma": "arondare",
-    "stress": "arondáre",
-    "ru": "закрепление за определённым районом или учреждением",
+    "lemma": "debarcare",
+    "stress": "debarcáre",
+    "ru": "высадка; сход с борта",
     "pos": "noun",
     "level": "B2",
     "theme": "travel",
     "noun": {
       "gender": "f",
-      "plural": "arondări",
-      "definite": "arondarea"
+      "plural": "debarcări",
+      "definite": "debarcarea"
     },
     "example": {
-      "ro": "Primăria a publicat arondarea străzilor la secțiile de votare.",
-      "ru": "Мэрия опубликовала распределение улиц по избирательным участкам."
+      "ro": "Debarcarea începe după ce feribotul acostează.",
+      "ru": "Высадка начинается после того, как паром причалит."
+    }
+  },
+  {
+    "id": "LX.B2.0792",
+    "lemma": "ocol",
+    "stress": "ocól",
+    "ru": "обход; объезд; крюк",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "ocoluri",
+      "definite": "ocolul"
+    },
+    "example": {
+      "ro": "Facem un ocol din cauza lucrărilor la pod.",
+      "ru": "Мы едем в объезд из-за ремонтных работ на мосту."
     }
   },
   {
@@ -774,13 +769,14 @@
     "theme": "travel",
     "noun": {
       "gender": "n",
-      "plural": "complexe",
+      "plural": "complexuri",
       "definite": "complexul"
     },
     "example": {
       "ro": "Complexul turistic include un hotel și două săli de conferințe.",
       "ru": "В туристический комплекс входят гостиница и два конференц-зала."
-    }
+    },
+    "note": "О группах зданий говорят complexuri, о психологических комплексах — complexe."
   },
   {
     "id": "LX.B2.0797",
@@ -817,25 +813,25 @@
     },
     "example": {
       "ro": "Asociația promovează ecoturismul în satele din apropierea rezervației.",
-      "ru": "Ассоциация развивает экотуризм в сёлах рядом с заповедником."
+      "ru": "Ассоциация продвигает экотуризм в сёлах рядом с заповедником."
     }
   },
   {
     "id": "LX.B2.0799",
-    "lemma": "extrateritorial",
-    "stress": "extrateritoriál",
-    "ru": "экстерриториальный",
+    "lemma": "panoramic",
+    "stress": "panorámic",
+    "ru": "панорамный",
     "pos": "adj",
     "level": "B2",
     "theme": "travel",
     "adj": {
-      "f": "extrateritorială",
-      "mpl": "extrateritoriali",
-      "fpl": "extrateritoriale"
+      "f": "panoramică",
+      "mpl": "panoramici",
+      "fpl": "panoramice"
     },
     "example": {
-      "ro": "Juristul a explicat efectele extrateritoriale ale legii.",
-      "ru": "Юрист объяснил, как закон действует за пределами страны."
+      "ro": "Am ales un traseu panoramic deasupra lacului.",
+      "ru": "Мы выбрали панорамный маршрут над озером."
     }
   },
   {
@@ -978,22 +974,21 @@
   },
   {
     "id": "LX.B2.0807",
-    "lemma": "stabiliment",
-    "stress": "stabilimént",
-    "ru": "заведение; учреждение",
+    "lemma": "popas",
+    "stress": "popás",
+    "ru": "остановка; привал",
     "pos": "noun",
     "level": "B2",
     "theme": "travel",
     "noun": {
       "gender": "n",
-      "plural": "stabilimente",
-      "definite": "stabilimentul"
+      "plural": "popasuri",
+      "definite": "popasul"
     },
     "example": {
-      "ro": "Stabilimentul balnear a fost deschis la începutul secolului trecut.",
-      "ru": "Курортную лечебницу открыли в начале прошлого века."
-    },
-    "note": "Книжное, часто устаревшее слово."
+      "ro": "Am făcut un popas înainte de ultima urcare.",
+      "ru": "Перед последним подъёмом мы сделали привал."
+    }
   },
   {
     "id": "LX.B2.0808",
@@ -1070,10 +1065,12 @@
       "ru": "Посетитель спросил, можно ли посмотреть оригинал фотографии."
     },
     "chapterIds": [
+      "G.B2.09",
       "G.B2.11",
       "G.B2.16",
       "G.B2.30"
-    ]
+    ],
+    "note": "Женская форма: o vizitatoare, vizitatoarea. Множественное число: vizitatoare."
   },
   {
     "id": "LX.B2.0812",
@@ -1095,22 +1092,21 @@
   },
   {
     "id": "LX.B2.0813",
-    "lemma": "voiajor",
-    "stress": "voiajór",
-    "ru": "коммивояжёр; разъездной торговый представитель",
+    "lemma": "sejur",
+    "stress": "sejúr",
+    "ru": "пребывание; поездка с проживанием",
     "pos": "noun",
     "level": "B2",
     "theme": "travel",
     "noun": {
-      "gender": "m",
-      "plural": "voiajori",
-      "definite": "voiajorul"
+      "gender": "n",
+      "plural": "sejururi",
+      "definite": "sejurul"
     },
     "example": {
-      "ro": "Voiajorul prezenta mostre de țesături comercianților din oraș.",
-      "ru": "Коммивояжёр показывал городским торговцам образцы тканей."
-    },
-    "note": "В сочетании porumbel voiajor это прилагательное: почтовый голубь."
+      "ro": "Am rezervat un sejur de o săptămână la munte.",
+      "ru": "Мы забронировали недельный отдых в горах."
+    }
   },
   {
     "id": "LX.B2.0814",
@@ -1157,20 +1153,18 @@
     "id": "LX.B2.0816",
     "lemma": "anticipat",
     "stress": "anticipát",
-    "ru": "заблаговременный; досрочный; ожидавшийся",
-    "pos": "adj",
+    "ru": "заранее; заблаговременно",
+    "pos": "adv",
     "level": "B2",
     "theme": "work",
-    "adj": {
-      "f": "anticipată",
-      "mpl": "anticipați",
-      "fpl": "anticipate"
-    },
     "example": {
-      "ro": "Am solicitat plata anticipată a unei părți din sumă.",
-      "ru": "Мы попросили выплатить часть суммы авансом."
+      "ro": "Vă mulțumesc anticipat.",
+      "ru": "Заранее благодарю вас."
     },
-    "note": "Vă mulțumesc anticipat — заранее благодарю вас. Здесь anticipat употребляется как наречие."
+    "note": "У прилагательного anticipat есть формы согласования: plată anticipată — досрочная оплата, предоплата.",
+    "chapterIds": [
+      "G.B2.21"
+    ]
   },
   {
     "id": "LX.B2.0817",
@@ -1182,14 +1176,14 @@
     "theme": "work",
     "noun": {
       "gender": "n",
-      "plural": "",
-      "definite": "antreprenoriatul",
-      "uncountable": true
+      "plural": "antreprenoriate",
+      "definite": "antreprenoriatul"
     },
     "example": {
       "ro": "Programul de antreprenoriat îi ajută pe studenți să-și testeze ideile de afaceri.",
       "ru": "Программа по предпринимательству помогает студентам проверить свои бизнес-идеи."
-    }
+    },
+    "note": "В значении деятельности обычно употребляется в единственном числе."
   },
   {
     "id": "LX.B2.0818",
@@ -1347,8 +1341,8 @@
       "definite": "conducerea"
     },
     "example": {
-      "ro": "Scrisoarea de candidatură descrie responsabilitatea de conducere a echipei.",
-      "ru": "В письме о выдвижении кандидатуры описана ответственность за руководство командой."
+      "ro": "În scrisoarea de candidatură am descris experiența mea în conducerea unei echipe.",
+      "ru": "В сопроводительном письме я описал свой опыт руководства командой."
     },
     "chapterIds": [
       "G.B2.27"
@@ -1753,14 +1747,14 @@
     "theme": "work",
     "noun": {
       "gender": "n",
-      "plural": "",
-      "definite": "mentoratul",
-      "uncountable": true
+      "plural": "mentorate",
+      "definite": "mentoratul"
     },
     "example": {
       "ro": "Programul de mentorat îi sprijină pe noii angajați în primele luni.",
       "ru": "Программа наставничества помогает новым сотрудникам в первые месяцы."
-    }
+    },
+    "note": "В значении деятельности обычно употребляется в единственном числе."
   },
   {
     "id": "LX.B2.0846",
@@ -1892,12 +1886,13 @@
       "invariable": true
     },
     "example": {
-      "ro": "Recomandăm o etapă pilot înainte de extinderea programului.",
-      "ru": "Мы рекомендуем провести пробный этап перед расширением программы."
+      "ro": "În etapa pilot, fiecare județ poate propune două proiecte-pilot.",
+      "ru": "На пилотном этапе каждый округ может предложить два пилотных проекта."
     },
     "chapterIds": [
       "G.B2.19"
-    ]
+    ],
+    "note": "В сочетании с proiect пишется через дефис и сохраняет форму во множественном числе: proiect-pilot, proiecte-pilot."
   },
   {
     "id": "LX.B2.0853",
@@ -1944,7 +1939,7 @@
   {
     "id": "LX.B2.0855",
     "lemma": "reporter",
-    "stress": "reportér",
+    "stress": "repórter",
     "ru": "репортёр; корреспондент",
     "pos": "noun",
     "level": "B2",
@@ -1964,27 +1959,30 @@
   },
   {
     "id": "LX.B2.0856",
-    "lemma": "reprezentanță",
-    "stress": "reprezentánță",
-    "ru": "представительство",
+    "lemma": "reprezentantă",
+    "stress": "reprezentántă",
+    "ru": "представительница",
     "pos": "noun",
     "level": "B2",
     "theme": "work",
     "noun": {
       "gender": "f",
-      "plural": "reprezentanțe",
-      "definite": "reprezentanța"
+      "plural": "reprezentante",
+      "definite": "reprezentanta"
     },
     "example": {
-      "ro": "Compania a deschis o reprezentanță la Iași.",
-      "ru": "Компания открыла представительство в Яссах."
+      "ro": "Reprezentanta asociației a prezentat propunerea.",
+      "ru": "Представительница ассоциации представила предложение."
     },
-    "note": "Reprezentantă — представительница."
+    "note": "Мужской род — reprezentant (LX.B1.0720).",
+    "chapterIds": [
+      "G.B2.09"
+    ]
   },
   {
     "id": "LX.B2.0857",
     "lemma": "respingere",
-    "stress": "respingére",
+    "stress": "respíngere",
     "ru": "отказ; отклонение; неприятие",
     "pos": "noun",
     "level": "B2",
@@ -2049,7 +2047,7 @@
     "id": "LX.B2.0860",
     "lemma": "sprijin",
     "stress": "spríjin",
-    "ru": "поддержка; помощь; опора",
+    "ru": "поддержка; помощь",
     "pos": "noun",
     "level": "B2",
     "theme": "work",
@@ -2068,7 +2066,7 @@
       "G.B2.26",
       "G.B2.29"
     ],
-    "note": "В значении «поддержка, помощь» обычно без множественного числа. Sprijinuri употребляется, например, о физических опорах."
+    "note": "О физических опорах — sprijine."
   },
   {
     "id": "LX.B2.0861",
@@ -2091,21 +2089,20 @@
   },
   {
     "id": "LX.B2.0862",
-    "lemma": "tutoriat",
-    "stress": "tutoriát",
-    "ru": "кураторская поддержка; занятия с тьютором",
+    "lemma": "perfecționare",
+    "stress": "perfecționáre",
+    "ru": "совершенствование; повышение квалификации",
     "pos": "noun",
     "level": "B2",
     "theme": "work",
     "noun": {
-      "gender": "n",
-      "plural": "",
-      "definite": "tutoriatul",
-      "uncountable": true
+      "gender": "f",
+      "plural": "perfecționări",
+      "definite": "perfecționarea"
     },
     "example": {
-      "ro": "Programul de tutoriat îi ajută pe studenți să-și planifice studiile.",
-      "ru": "Программа тьюторской поддержки помогает студентам планировать учёбу."
+      "ro": "Urmez un curs de perfecționare în gestionarea proiectelor.",
+      "ru": "Я прохожу курс повышения квалификации по управлению проектами."
     }
   }
 ]
