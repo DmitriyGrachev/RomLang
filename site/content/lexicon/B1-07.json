@@ -56,22 +56,21 @@
   },
   {
     "id": "LX.B1.0667",
-    "lemma": "soldare",
-    "stress": "soldáre",
-    "ru": "распродажа по сниженной цене",
+    "lemma": "ieftinire",
+    "stress": "ieftiníre",
+    "ru": "снижение цены, удешевление",
     "pos": "noun",
     "level": "B1",
     "theme": "shopping-money",
     "noun": {
       "gender": "f",
-      "plural": "soldări",
-      "definite": "soldarea"
+      "plural": "ieftiniri",
+      "definite": "ieftinirea"
     },
     "example": {
-      "ro": "Magazinul a anunțat o vânzare de soldare.",
-      "ru": "Магазин объявил распродажу по сниженным ценам."
-    },
-    "note": "На вывесках чаще встречается solduri — «распродажа»."
+      "ro": "Magazinul a anunțat o ieftinire a produselor de bază.",
+      "ru": "Магазин объявил о снижении цен на основные товары."
+    }
   },
   {
     "id": "LX.B1.0668",
@@ -133,22 +132,23 @@
   },
   {
     "id": "LX.B1.0671",
-    "lemma": "tranzacționa",
-    "stress": "tranzacționá",
-    "ru": "торговать, совершать сделки",
+    "lemma": "retrage",
+    "stress": "retráge",
+    "ru": "снимать (деньги со счёта); отзывать, забирать; уходить (возвр.)",
     "pos": "verb",
     "level": "B1",
     "theme": "shopping-money",
     "verb": {
-      "conjugation": "I",
-      "eu": "tranzacționez",
-      "el": "tranzacționează",
-      "participle": "tranzacționat"
+      "conjugation": "III",
+      "eu": "retrag",
+      "el": "retrage",
+      "participle": "retras"
     },
     "example": {
-      "ro": "Firma tranzacționează acțiuni la bursă.",
-      "ru": "Компания торгует акциями на бирже."
-    }
+      "ro": "Vreau să retrag bani de la bancomat.",
+      "ru": "Я хочу снять деньги в банкомате."
+    },
+    "note": "A retrage bani din cont — «снимать деньги со счёта»."
   },
   {
     "id": "LX.B1.0672",
@@ -204,13 +204,15 @@
     "theme": "society-law",
     "noun": {
       "gender": "f",
-      "plural": "acuzări",
-      "definite": "acuzarea"
+      "plural": "",
+      "definite": "acuzarea",
+      "uncountable": true
     },
     "example": {
       "ro": "Martorul a răspuns la întrebările puse de acuzare.",
       "ru": "Свидетель ответил на вопросы стороны обвинения."
-    }
+    },
+    "note": "Acuzarea — «сторона обвинения». Для отдельных обвинений употребляется acuzații (ед. ч. acuzație)."
   },
   {
     "id": "LX.B1.0675",
@@ -298,8 +300,8 @@
       "definite": "apărătorul"
     },
     "example": {
-      "ro": "Apărătorul a intervenit înainte ca mingea să intre în poartă.",
-      "ru": "Защитник сыграл на опережение, прежде чем мяч попал в ворота."
+      "ro": "Apărătorul a oprit mingea pe linia porții.",
+      "ru": "Защитник остановил мяч на линии ворот."
     }
   },
   {
@@ -324,23 +326,22 @@
   },
   {
     "id": "LX.B1.0681",
-    "lemma": "arbitrariu",
-    "stress": "arbitráriu",
-    "ru": "произвол",
+    "lemma": "abuz",
+    "stress": "abúz",
+    "ru": "злоупотребление",
     "pos": "noun",
     "level": "B1",
     "theme": "society-law",
     "noun": {
       "gender": "n",
-      "plural": "",
-      "definite": "arbitrariul",
-      "uncountable": true
+      "plural": "abuzuri",
+      "definite": "abuzul"
     },
     "example": {
-      "ro": "Regulile clare limitează arbitrariul.",
-      "ru": "Чёткие правила ограничивают произвол."
+      "ro": "Angajata a raportat un abuz la locul de muncă.",
+      "ru": "Сотрудница сообщила о злоупотреблении на работе."
     },
-    "note": "Часто также употребляется как прилагательное: o decizie arbitrară — «произвольное решение»."
+    "note": "Abuz de putere — «злоупотребление властью»."
   },
   {
     "id": "LX.B1.0682",
@@ -418,23 +419,23 @@
   },
   {
     "id": "LX.B1.0686",
-    "lemma": "conchide",
-    "stress": "conchíde",
-    "ru": "заключать, делать вывод",
+    "lemma": "acuza",
+    "stress": "acuzá",
+    "ru": "обвинять",
     "pos": "verb",
     "level": "B1",
     "theme": "society-law",
     "verb": {
-      "conjugation": "III",
-      "eu": "conchid",
-      "el": "conchide",
-      "participle": "conchis"
+      "conjugation": "I",
+      "eu": "acuz",
+      "el": "acuză",
+      "participle": "acuzat"
     },
     "example": {
-      "ro": "Din aceste date putem conchide că situația s-a îmbunătățit.",
-      "ru": "Из этих данных можно сделать вывод, что ситуация улучшилась."
+      "ro": "Poliția îl acuză pe bărbat de furt.",
+      "ru": "Полиция обвиняет мужчину в краже."
     },
-    "note": "Книжное слово. В разговоре часто говорят a trage o concluzie."
+    "note": "A acuza pe cineva de ceva — «обвинять кого-либо в чём-либо»."
   },
   {
     "id": "LX.B1.0687",
@@ -474,21 +475,22 @@
   },
   {
     "id": "LX.B1.0689",
-    "lemma": "depoziție",
-    "stress": "depozíție",
-    "ru": "показание (свидетеля)",
+    "lemma": "buletin",
+    "stress": "buletín",
+    "ru": "удостоверение личности (разг.); бюллетень, сводка",
     "pos": "noun",
     "level": "B1",
     "theme": "society-law",
     "noun": {
-      "gender": "f",
-      "plural": "depoziții",
-      "definite": "depoziția"
+      "gender": "n",
+      "plural": "buletine",
+      "definite": "buletinul"
     },
     "example": {
-      "ro": "Judecătorul a ascultat depoziția martorului.",
-      "ru": "Судья выслушал показания свидетеля."
-    }
+      "ro": "La intrare mi-au cerut buletinul.",
+      "ru": "На входе у меня попросили удостоверение личности."
+    },
+    "note": "В Румынии официальное название удостоверения — carte de identitate."
   },
   {
     "id": "LX.B1.0690",
@@ -510,23 +512,23 @@
   },
   {
     "id": "LX.B1.0691",
-    "lemma": "exonera",
-    "stress": "exonerá",
-    "ru": "освобождать от ответственности или обязанности",
+    "lemma": "despăgubi",
+    "stress": "despăgubí",
+    "ru": "возмещать ущерб, выплачивать компенсацию",
     "pos": "verb",
     "level": "B1",
     "theme": "society-law",
     "verb": {
-      "conjugation": "I",
-      "eu": "exonerez",
-      "el": "exonerează",
-      "participle": "exonerat"
+      "conjugation": "IV",
+      "eu": "despăgubesc",
+      "el": "despăgubește",
+      "participle": "despăgubit"
     },
     "example": {
-      "ro": "Contractul nu îl exonerează de răspundere.",
-      "ru": "Договор не освобождает его от ответственности."
+      "ro": "Firma de asigurări l-a despăgubit după accident.",
+      "ru": "Страховая компания выплатила ему компенсацию после аварии."
     },
-    "note": "Официальное: a exonera pe cineva de ceva."
+    "note": "A despăgubi pe cineva pentru o pagubă — «возместить кому-либо ущерб»."
   },
   {
     "id": "LX.B1.0692",
@@ -566,47 +568,47 @@
   },
   {
     "id": "LX.B1.0694",
-    "lemma": "grația",
-    "stress": "grațiá",
-    "ru": "помиловать",
+    "lemma": "sancționa",
+    "stress": "sancționá",
+    "ru": "налагать взыскание, наказывать",
     "pos": "verb",
     "level": "B1",
     "theme": "society-law",
     "verb": {
       "conjugation": "I",
-      "eu": "grațiez",
-      "el": "grațiază",
-      "participle": "grațiat"
+      "eu": "sancționez",
+      "el": "sancționează",
+      "participle": "sancționat"
     },
     "example": {
-      "ro": "Președintele a grațiat un deținut.",
-      "ru": "Президент помиловал заключённого."
+      "ro": "Poliția l-a sancționat pe șofer pentru parcare ilegală.",
+      "ru": "Полиция наказала водителя за парковку в запрещённом месте."
     }
   },
   {
     "id": "LX.B1.0695",
-    "lemma": "imputa",
-    "stress": "imputá",
-    "ru": "вменять в вину, ставить в упрёк; взыскивать (ущерб)",
+    "lemma": "suspecta",
+    "stress": "suspectá",
+    "ru": "подозревать",
     "pos": "verb",
     "level": "B1",
     "theme": "society-law",
     "verb": {
       "conjugation": "I",
-      "eu": "imput",
-      "el": "impută",
-      "participle": "imputat"
+      "eu": "suspectez",
+      "el": "suspectează",
+      "participle": "suspectat"
     },
     "example": {
-      "ro": "Firma îi impută angajatului costul reparației.",
-      "ru": "Компания взыскивает с работника стоимость ремонта."
+      "ro": "Poliția îl suspectează de furt.",
+      "ru": "Полиция подозревает его в краже."
     },
-    "note": "A imputa cuiva ceva — дательный у того, кому что-либо вменяют."
+    "note": "A suspecta pe cineva de ceva — «подозревать кого-либо в чём-либо»."
   },
   {
     "id": "LX.B1.0696",
     "lemma": "inspector",
-    "stress": "inspectór",
+    "stress": "inspéctor",
     "ru": "инспектор",
     "pos": "noun",
     "level": "B1",
@@ -775,39 +777,40 @@
   },
   {
     "id": "LX.B1.0705",
-    "lemma": "jurisdicție",
-    "stress": "jurisdícție",
-    "ru": "юрисдикция, сфера полномочий суда",
+    "lemma": "interdicție",
+    "stress": "interdícție",
+    "ru": "запрет",
     "pos": "noun",
     "level": "B1",
     "theme": "society-law",
     "noun": {
       "gender": "f",
-      "plural": "jurisdicții",
-      "definite": "jurisdicția"
+      "plural": "interdicții",
+      "definite": "interdicția"
     },
     "example": {
-      "ro": "Cazul intră în jurisdicția acestui tribunal.",
-      "ru": "Дело входит в юрисдикцию этого суда."
+      "ro": "După incendiu, a fost impusă o interdicție de acces în clădire.",
+      "ru": "После пожара ввели запрет на вход в здание."
     }
   },
   {
     "id": "LX.B1.0706",
-    "lemma": "justițiar",
-    "stress": "justițiár",
-    "ru": "борющийся за справедливость",
+    "lemma": "vinovat",
+    "stress": "vinovát",
+    "ru": "виновный, виноватый",
     "pos": "adj",
     "level": "B1",
     "theme": "society-law",
     "adj": {
-      "f": "justițiară",
-      "mpl": "justițiari",
-      "fpl": "justițiare"
+      "f": "vinovată",
+      "mpl": "vinovați",
+      "fpl": "vinovate"
     },
     "example": {
-      "ro": "Personajul principal al filmului are un spirit justițiar.",
-      "ru": "Главный герой фильма стремится восстановить справедливость."
-    }
+      "ro": "Cine este vinovat de accident?",
+      "ru": "Кто виноват в аварии?"
+    },
+    "note": "A fi vinovat de ceva — «быть виноватым в чём-либо»."
   },
   {
     "id": "LX.B1.0707",
@@ -861,7 +864,7 @@
     },
     "example": {
       "ro": "Magistratul a explicat cum funcționează instanța.",
-      "ru": "Судья объяснил, как работает суд."
+      "ru": "Магистрат объяснил, как работает суд."
     }
   },
   {
@@ -908,22 +911,21 @@
   },
   {
     "id": "LX.B1.0712",
-    "lemma": "penitență",
-    "stress": "peniténță",
-    "ru": "покаяние; епитимья",
+    "lemma": "secție",
+    "stress": "sécție",
+    "ru": "отделение, подразделение; участок",
     "pos": "noun",
     "level": "B1",
     "theme": "society-law",
     "noun": {
       "gender": "f",
-      "plural": "penitențe",
-      "definite": "penitența"
+      "plural": "secții",
+      "definite": "secția"
     },
     "example": {
-      "ro": "Călugărul a ales o perioadă de penitență.",
-      "ru": "Монах решил посвятить некоторое время покаянию."
-    },
-    "note": "Употребляется преимущественно в религиозном контексте."
+      "ro": "Am depus plângerea la secția de poliție.",
+      "ru": "Я подал заявление в полицейский участок."
+    }
   },
   {
     "id": "LX.B1.0713",
@@ -950,39 +952,40 @@
   },
   {
     "id": "LX.B1.0714",
-    "lemma": "probatoriu",
-    "stress": "probatóriu",
-    "ru": "совокупность доказательств, доказательственная база",
+    "lemma": "fraudă",
+    "stress": "fráudă",
+    "ru": "мошенничество, обман",
     "pos": "noun",
     "level": "B1",
     "theme": "society-law",
     "noun": {
-      "gender": "n",
-      "plural": "probatorii",
-      "definite": "probatoriul"
+      "gender": "f",
+      "plural": "fraude",
+      "definite": "frauda"
     },
     "example": {
-      "ro": "Avocatul a cerut completarea probatoriului.",
-      "ru": "Адвокат попросил дополнить доказательственную базу."
+      "ro": "Banca a descoperit o fraudă și a blocat cardul.",
+      "ru": "Банк обнаружил мошенничество и заблокировал карту."
     }
   },
   {
     "id": "LX.B1.0715",
-    "lemma": "procesual",
-    "stress": "procesuál",
-    "ru": "процессуальный",
+    "lemma": "fals",
+    "stress": "fals",
+    "ru": "поддельный; ложный",
     "pos": "adj",
     "level": "B1",
     "theme": "society-law",
     "adj": {
-      "f": "procesuală",
-      "mpl": "procesuali",
-      "fpl": "procesuale"
+      "f": "falsă",
+      "mpl": "falși",
+      "fpl": "false"
     },
     "example": {
-      "ro": "Părțile au aceleași drepturi procesuale.",
-      "ru": "У сторон одинаковые процессуальные права."
-    }
+      "ro": "La control, a prezentat un act fals.",
+      "ru": "При проверке он предъявил поддельный документ."
+    },
+    "note": "O semnătură falsă — «поддельная подпись»."
   },
   {
     "id": "LX.B1.0716",
@@ -1026,40 +1029,41 @@
   },
   {
     "id": "LX.B1.0718",
-    "lemma": "rechizitoriu",
-    "stress": "rechizitóriu",
-    "ru": "обвинительное заключение",
+    "lemma": "citație",
+    "stress": "citáție",
+    "ru": "судебная повестка",
     "pos": "noun",
     "level": "B1",
     "theme": "society-law",
     "noun": {
-      "gender": "n",
-      "plural": "rechizitorii",
-      "definite": "rechizitoriul"
+      "gender": "f",
+      "plural": "citații",
+      "definite": "citația"
     },
     "example": {
-      "ro": "Procurorul a trimis rechizitoriul la instanță.",
-      "ru": "Прокурор направил обвинительное заключение в суд."
+      "ro": "Am primit o citație și trebuie să mă prezint la tribunal.",
+      "ru": "Я получил повестку и должен явиться в суд."
     }
   },
   {
     "id": "LX.B1.0719",
-    "lemma": "recuza",
-    "stress": "recuzá",
-    "ru": "заявлять отвод (судье и т. п.)",
+    "lemma": "legitima",
+    "stress": "legitimá",
+    "ru": "проверять документы, удостоверять личность",
     "pos": "verb",
     "level": "B1",
     "theme": "society-law",
     "verb": {
       "conjugation": "I",
-      "eu": "recuz",
-      "el": "recuză",
-      "participle": "recuzat"
+      "eu": "legitimez",
+      "el": "legitimează",
+      "participle": "legitimat"
     },
     "example": {
-      "ro": "Avocatul a recuzat judecătorul din cauza unui conflict de interese.",
-      "ru": "Адвокат заявил отвод судье из-за конфликта интересов."
-    }
+      "ro": "Polițistul m-a legitimat la intrare.",
+      "ru": "На входе полицейский проверил мои документы."
+    },
+    "note": "В этом значении a legitima значит «проверять документы». A se legitima — «предъявлять удостоверение личности»."
   },
   {
     "id": "LX.B1.0720",
@@ -1368,21 +1372,20 @@
   },
   {
     "id": "LX.B1.0735",
-    "lemma": "didactică",
-    "stress": "didáctică",
-    "ru": "дидактика, теория обучения",
+    "lemma": "recreație",
+    "stress": "recreáție",
+    "ru": "перемена (между уроками); отдых",
     "pos": "noun",
     "level": "B1",
     "theme": "study",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "didactica",
-      "uncountable": true
+      "plural": "recreații",
+      "definite": "recreația"
     },
     "example": {
-      "ro": "La cursul de didactică discutăm cum se pregătește o lecție.",
-      "ru": "На курсе дидактики мы обсуждаем, как подготовить урок."
+      "ro": "În recreație, elevii au ieșit în curte.",
+      "ru": "На перемене ученики вышли во двор."
     }
   },
   {
@@ -1642,7 +1645,7 @@
       "ro": "În timp ce te așteptam, am intrat într-o librărie.",
       "ru": "Пока я тебя ждал, я зашёл в книжный магазин."
     },
-    "note": "Библиотека по-румынски — bibliotecă.",
+    "note": "Библиотека по-румынски — bibliotecă. Книжный магазин — librărie.",
     "chapterIds": [
       "G.B1.01",
       "G.B2.27"
@@ -1832,7 +1835,7 @@
     },
     "example": {
       "ro": "Premiantul clasei a primit o carte la sfârșitul anului.",
-      "ru": "В конце учебного года лучшему ученику класса вручили книгу."
+      "ru": "В конце учебного года ученику, отмеченному за успехи, вручили книгу."
     }
   },
   {
@@ -1862,21 +1865,20 @@
   },
   {
     "id": "LX.B1.0760",
-    "lemma": "profesorat",
-    "stress": "profesorát",
-    "ru": "работа преподавателем, преподавательская деятельность",
+    "lemma": "absolvire",
+    "stress": "absolvíre",
+    "ru": "окончание учебного заведения, выпуск",
     "pos": "noun",
     "level": "B1",
     "theme": "study",
     "noun": {
-      "gender": "n",
-      "plural": "",
-      "definite": "profesoratul",
-      "uncountable": true
+      "gender": "f",
+      "plural": "absolviri",
+      "definite": "absolvirea"
     },
     "example": {
-      "ro": "După facultate, a ales profesoratul.",
-      "ru": "После университета она выбрала работу преподавателя."
+      "ro": "După absolvire, vreau să lucrez în orașul meu.",
+      "ru": "После окончания учёбы я хочу работать в своём городе."
     }
   },
   {
@@ -2004,8 +2006,8 @@
       "definite": "testul"
     },
     "example": {
-      "ro": "După test, am schimbat harta de la intrare.",
-      "ru": "После проверки мы заменили карту у входа."
+      "ro": "La test am avut de citit o hartă.",
+      "ru": "На контрольной нам нужно было прочитать карту."
     },
     "chapterIds": [
       "G.B1.18",
@@ -2066,19 +2068,19 @@
     "theme": "time-calendar",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "actualitatea",
-      "uncountable": true
+      "plural": "actualități",
+      "definite": "actualitatea"
     },
     "example": {
       "ro": "Elevii discută o temă de actualitate.",
       "ru": "Ученики обсуждают актуальную тему."
-    }
+    },
+    "note": "Во множественном числе actualități означает «текущие события, новости»."
   },
   {
     "id": "LX.B1.0771",
     "lemma": "adeseori",
-    "stress": "adeseóri",
+    "stress": "adéseori",
     "ru": "часто, нередко",
     "pos": "adv",
     "level": "B1",
@@ -2103,21 +2105,21 @@
   },
   {
     "id": "LX.B1.0773",
-    "lemma": "anterioritate",
-    "stress": "anterioritáte",
-    "ru": "предшествование, предшествующее положение во времени",
+    "lemma": "ajun",
+    "stress": "ajún",
+    "ru": "канун",
     "pos": "noun",
     "level": "B1",
     "theme": "time-calendar",
     "noun": {
-      "gender": "f",
-      "plural": "",
-      "definite": "anterioritatea",
-      "uncountable": true
+      "gender": "n",
+      "plural": "ajunuri",
+      "definite": "ajunul"
     },
     "example": {
-      "ro": "Mai-mult-ca-perfectul exprimă anterioritatea unei acțiuni față de alta din trecut.",
-      "ru": "Предпрошедшее время выражает предшествование одного действия другому в прошлом."
-    }
+      "ro": "În ajunul plecării, am verificat toate biletele.",
+      "ru": "Накануне отъезда я проверил все билеты."
+    },
+    "note": "În ajunul unui eveniment — «накануне события»."
   }
 ]
