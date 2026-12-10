@@ -1,1 +1,2230 @@
-[]
+[
+  {
+    "id": "LX.B2.0216",
+    "lemma": "microbuz",
+    "stress": "microbúz",
+    "ru": "микроавтобус",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "microbuze",
+      "definite": "microbuzul"
+    },
+    "example": {
+      "ro": "Dacă am fi luat microbuzul, am fi ajuns la timp.",
+      "ru": "Если бы мы поехали на микроавтобусе, то успели бы вовремя."
+    },
+    "chapterIds": [
+      "G.B2.02"
+    ]
+  },
+  {
+    "id": "LX.B2.0217",
+    "lemma": "ocolitor",
+    "stress": "ocolitór",
+    "ru": "объездная дорога (сокращённо)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "ocolitoare",
+      "definite": "ocolitorul"
+    },
+    "example": {
+      "ro": "Am ieșit din oraș pe ocolitor.",
+      "ru": "Мы выехали из города по объездной дороге."
+    },
+    "note": "В нейтральной речи обычно «drum ocolitor» или «șosea de centură»."
+  },
+  {
+    "id": "LX.B2.0218",
+    "lemma": "omologa",
+    "stress": "omologá",
+    "ru": "официально сертифицировать; утверждать (тип, результат)",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "city-transport",
+    "verb": {
+      "conjugation": "I",
+      "eu": "omologhez",
+      "el": "omologhează",
+      "participle": "omologat"
+    },
+    "example": {
+      "ro": "Autoritatea omologhează acest model de autobuz.",
+      "ru": "Ведомство сертифицирует эту модель автобуса."
+    }
+  },
+  {
+    "id": "LX.B2.0219",
+    "lemma": "omologare",
+    "stress": "omologáre",
+    "ru": "сертификация; официальное утверждение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "omologări",
+      "definite": "omologarea"
+    },
+    "example": {
+      "ro": "Modelul a trecut testele pentru omologare.",
+      "ru": "Модель прошла испытания для сертификации."
+    }
+  },
+  {
+    "id": "LX.B2.0220",
+    "lemma": "parcare",
+    "stress": "parcáre",
+    "ru": "парковка, стоянка; парковка (действие)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "parcări",
+      "definite": "parcarea"
+    },
+    "example": {
+      "ro": "Deși parcarea este o problemă, locatarii vor să păstreze spațiul de joacă.",
+      "ru": "Хотя с парковкой есть проблемы, жильцы хотят сохранить игровую площадку."
+    },
+    "chapterIds": [
+      "G.B2.13"
+    ]
+  },
+  {
+    "id": "LX.B2.0221",
+    "lemma": "pietonal",
+    "stress": "pietonál",
+    "ru": "пешеходный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "city-transport",
+    "adj": {
+      "f": "pietonală",
+      "mpl": "pietonali",
+      "fpl": "pietonale"
+    },
+    "example": {
+      "ro": "Centrul ar câștiga un spațiu pietonal mai larg.",
+      "ru": "В центре стало бы больше места для пешеходов."
+    },
+    "chapterIds": [
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.B2.0222",
+    "lemma": "pod",
+    "stress": "pod",
+    "ru": "мост; чердак",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "poduri",
+      "definite": "podul"
+    },
+    "example": {
+      "ro": "Călătorul a ajuns în oraș după ce podul fusese reparat.",
+      "ru": "Путешественник прибыл в город после того, как мост отремонтировали."
+    },
+    "chapterIds": [
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.B2.0223",
+    "lemma": "semnalizare",
+    "stress": "semnalizáre",
+    "ru": "сигнализация; обозначение знаками; подача сигнала",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "semnalizări",
+      "definite": "semnalizarea"
+    },
+    "example": {
+      "ro": "Semnalizarea de la intrarea în tunel trebuie îmbunătățită.",
+      "ru": "Указатели при въезде в тоннель нужно сделать понятнее."
+    }
+  },
+  {
+    "id": "LX.B2.0224",
+    "lemma": "suprateran",
+    "stress": "supraterán",
+    "ru": "надземный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "city-transport",
+    "adj": {
+      "f": "supraterană",
+      "mpl": "supraterani",
+      "fpl": "supraterane"
+    },
+    "example": {
+      "ro": "Proiectul prevede un pasaj suprateran pentru pietoni.",
+      "ru": "Проект предусматривает надземный пешеходный переход."
+    }
+  },
+  {
+    "id": "LX.B2.0225",
+    "lemma": "șicană",
+    "stress": "șicánă",
+    "ru": "придирка, мелкая пакость; искусственное сужение или изгиб дороги",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "șicane",
+      "definite": "șicana"
+    },
+    "example": {
+      "ro": "Primăria a amenajat o șicană pentru a reduce viteza mașinilor.",
+      "ru": "Муниципалитет сделал на дороге искусственный изгиб, чтобы машины снижали скорость."
+    }
+  },
+  {
+    "id": "LX.B2.0226",
+    "lemma": "tamponare",
+    "stress": "tamponáre",
+    "ru": "столкновение (транспортных средств)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "tamponări",
+      "definite": "tamponarea"
+    },
+    "example": {
+      "ro": "Circulația a fost blocată în urma unei tamponări.",
+      "ru": "Движение перекрыли из-за столкновения машин."
+    }
+  },
+  {
+    "id": "LX.B2.0227",
+    "lemma": "urbanistic",
+    "stress": "urbanístic",
+    "ru": "градостроительный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "city-transport",
+    "adj": {
+      "f": "urbanistică",
+      "mpl": "urbanistici",
+      "fpl": "urbanistice"
+    },
+    "example": {
+      "ro": "Planul urbanistic prevede piste noi pentru biciclete.",
+      "ru": "Градостроительный план предусматривает новые велодорожки."
+    }
+  },
+  {
+    "id": "LX.B2.0228",
+    "lemma": "viabil",
+    "stress": "viábil",
+    "ru": "жизнеспособный, осуществимый; пригодный для движения",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "city-transport",
+    "adj": {
+      "f": "viabilă",
+      "mpl": "viabili",
+      "fpl": "viabile"
+    },
+    "example": {
+      "ro": "Mutarea stației este o soluție viabilă.",
+      "ru": "Перенос остановки — осуществимое решение."
+    }
+  },
+  {
+    "id": "LX.B2.0229",
+    "lemma": "acceptare",
+    "stress": "acceptáre",
+    "ru": "принятие; согласие",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "acceptări",
+      "definite": "acceptarea"
+    },
+    "example": {
+      "ro": "Acordul precizează criteriul de acceptare a traducerii.",
+      "ru": "В соглашении указан критерий приёмки перевода."
+    },
+    "chapterIds": [
+      "G.B2.23"
+    ]
+  },
+  {
+    "id": "LX.B2.0230",
+    "lemma": "adagiu",
+    "stress": "adágiu",
+    "ru": "изречение, афоризм",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "n",
+      "plural": "adagii",
+      "definite": "adagiul"
+    },
+    "example": {
+      "ro": "Autorul își încheie discursul cu un adagiu despre curaj.",
+      "ru": "В конце выступления автор приводит изречение о смелости."
+    }
+  },
+  {
+    "id": "LX.B2.0231",
+    "lemma": "adresa",
+    "stress": "adresá",
+    "ru": "адресовать, направлять; обращаться (возвр.)",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "adresez",
+      "el": "adresează",
+      "participle": "adresat"
+    },
+    "example": {
+      "ro": "Vă adresăm o rugăminte în numele echipei.",
+      "ru": "Мы обращаемся к вам с просьбой от имени команды."
+    },
+    "note": "A se adresa cuiva — «обращаться к кому-либо», с дательным падежом.",
+    "chapterIds": [
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.10",
+      "G.B2.21",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0232",
+    "lemma": "afirma",
+    "stress": "afirmá",
+    "ru": "утверждать, заявлять; заявлять о себе (возвр.)",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "afirm",
+      "el": "afirmă",
+      "participle": "afirmat"
+    },
+    "example": {
+      "ro": "Martorul afirmă că microbuzul a plecat mai devreme.",
+      "ru": "Свидетель утверждает, что микроавтобус уехал раньше."
+    },
+    "chapterIds": [
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.09",
+      "G.B2.12",
+      "G.B2.19",
+      "G.B2.24",
+      "G.B2.26",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0233",
+    "lemma": "afirmație",
+    "stress": "afirmáție",
+    "ru": "утверждение, заявление",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "afirmații",
+      "definite": "afirmația"
+    },
+    "example": {
+      "ro": "Această afirmație nu este susținută de date.",
+      "ru": "Это утверждение не подкреплено данными."
+    },
+    "chapterIds": [
+      "G.B2.09",
+      "G.B2.19",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26"
+    ]
+  },
+  {
+    "id": "LX.B2.0234",
+    "lemma": "aforism",
+    "stress": "aforísm",
+    "ru": "афоризм",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "n",
+      "plural": "aforisme",
+      "definite": "aforismul"
+    },
+    "example": {
+      "ro": "Discursul începe cu un aforism despre libertate.",
+      "ru": "Выступление начинается с афоризма о свободе."
+    }
+  },
+  {
+    "id": "LX.B2.0235",
+    "lemma": "afront",
+    "stress": "afrónt",
+    "ru": "оскорбление, унижение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "n",
+      "plural": "afronturi",
+      "definite": "afrontul"
+    },
+    "example": {
+      "ro": "A considerat acel gest un afront personal.",
+      "ru": "Он воспринял этот жест как личное оскорбление."
+    }
+  },
+  {
+    "id": "LX.B2.0236",
+    "lemma": "alitera",
+    "stress": "aliterá",
+    "ru": "использовать аллитерацию (повтор согласных)",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "aliterez",
+      "el": "aliterează",
+      "participle": "aliterat"
+    },
+    "example": {
+      "ro": "În acest vers, poetul aliterează consoana «s».",
+      "ru": "В этой строке поэт использует аллитерацию на «с»."
+    }
+  },
+  {
+    "id": "LX.B2.0237",
+    "lemma": "aminti",
+    "stress": "amintí",
+    "ru": "напоминать; упоминать; вспоминать (возвр.)",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "amintesc",
+      "el": "amintește",
+      "participle": "amintit"
+    },
+    "example": {
+      "ro": "Vă amintiți cine v-a trimis mesajul?",
+      "ru": "Вы помните, кто прислал вам сообщение?"
+    },
+    "note": "A aminti cuiva ceva — «напоминать кому-либо о чём-либо». A-și aminti de ceva — «вспоминать о чём-либо».",
+    "chapterIds": [
+      "G.B2.05"
+    ]
+  },
+  {
+    "id": "LX.B2.0238",
+    "lemma": "anunțare",
+    "stress": "anunțáre",
+    "ru": "объявление, сообщение (действие)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "anunțări",
+      "definite": "anunțarea"
+    },
+    "example": {
+      "ro": "Organizatorii răspund de anunțarea participanților.",
+      "ru": "Организаторы отвечают за уведомление участников."
+    },
+    "chapterIds": [
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0239",
+    "lemma": "apologie",
+    "stress": "apologíe",
+    "ru": "публичная защита, восхваление; апология",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "apologii",
+      "definite": "apologia"
+    },
+    "example": {
+      "ro": "Articolul a fost criticat pentru că face apologia violenței.",
+      "ru": "Статью раскритиковали за оправдание насилия."
+    },
+    "note": "«A face apologia» не означает «извиняться»."
+  },
+  {
+    "id": "LX.B2.0240",
+    "lemma": "apostrofa",
+    "stress": "apostrofá",
+    "ru": "резко одёргивать, отчитывать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "apostrofez",
+      "el": "apostrofează",
+      "participle": "apostrofat"
+    },
+    "example": {
+      "ro": "Șeful l-a apostrofat în fața colegilor.",
+      "ru": "Начальник отчитал его перед коллегами."
+    }
+  },
+  {
+    "id": "LX.B2.0241",
+    "lemma": "calomnia",
+    "stress": "calomniá",
+    "ru": "клеветать на кого-либо",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "calomniez",
+      "el": "calomniază",
+      "participle": "calomniat"
+    },
+    "example": {
+      "ro": "Articolul îl calomniază pe fostul director.",
+      "ru": "В статье клевещут на бывшего директора."
+    }
+  },
+  {
+    "id": "LX.B2.0242",
+    "lemma": "comunica",
+    "stress": "comunicá",
+    "ru": "сообщать, доводить до сведения; общаться",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "comunic",
+      "el": "comunică",
+      "participle": "comunicat"
+    },
+    "example": {
+      "ro": "Decizia va fi comunicată în scris.",
+      "ru": "О решении сообщат письменно."
+    },
+    "chapterIds": [
+      "G.B2.16",
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0243",
+    "lemma": "concesie",
+    "stress": "concésie",
+    "ru": "уступка; концессия",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "concesii",
+      "definite": "concesia"
+    },
+    "example": {
+      "ro": "Am făcut o concesie pentru a ajunge la un acord.",
+      "ru": "Мы пошли на уступку, чтобы прийти к соглашению."
+    }
+  },
+  {
+    "id": "LX.B2.0244",
+    "lemma": "considerație",
+    "stress": "consideráție",
+    "ru": "уважение, почтение; соображение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "considerația",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Vă asigur de întreaga mea considerație.",
+      "ru": "Заверяю вас в своём глубоком уважении."
+    },
+    "note": "«Cu deosebită considerație» — официальный способ закончить письмо. Мн. ч. considerații обычно означает «соображения».",
+    "chapterIds": [
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.B2.0245",
+    "lemma": "contact",
+    "stress": "contáct",
+    "ru": "контакт, связь; контактное лицо",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "n",
+      "plural": "contacte",
+      "definite": "contactul"
+    },
+    "example": {
+      "ro": "Vă rog să actualizați datele de contact.",
+      "ru": "Пожалуйста, обновите контактные данные."
+    },
+    "chapterIds": [
+      "G.B2.08",
+      "G.B2.12",
+      "G.B2.16",
+      "G.B2.21",
+      "G.B2.24",
+      "G.B2.26",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0246",
+    "lemma": "contacta",
+    "stress": "contactá",
+    "ru": "связываться с кем-либо",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "contactez",
+      "el": "contactează",
+      "participle": "contactat"
+    },
+    "example": {
+      "ro": "Vă contactez în legătură cu cererea depusă ieri.",
+      "ru": "Я связываюсь с вами по поводу заявления, поданного вчера."
+    },
+    "note": "По-румынски a contacta pe cineva, с прямым дополнением.",
+    "chapterIds": [
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.B2.0247",
+    "lemma": "critică",
+    "stress": "crítică",
+    "ru": "критика; критическое замечание",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "critici",
+      "definite": "critica"
+    },
+    "example": {
+      "ro": "Critica ritmului filmului se bazează pe două scene.",
+      "ru": "Критика темпа фильма опирается на две сцены."
+    },
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0248",
+    "lemma": "declarație",
+    "stress": "declaráție",
+    "ru": "заявление; декларация",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "declarații",
+      "definite": "declarația"
+    },
+    "example": {
+      "ro": "Purtătorul de cuvânt a făcut o declarație după ședință.",
+      "ru": "После заседания пресс-секретарь выступил с заявлением."
+    },
+    "chapterIds": [
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0249",
+    "lemma": "dezbatere",
+    "stress": "dezbátere",
+    "ru": "дебаты, обсуждение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "dezbateri",
+      "definite": "dezbaterea"
+    },
+    "example": {
+      "ro": "La dezbatere au participat și locuitorii cartierului.",
+      "ru": "В обсуждении участвовали и жители района."
+    },
+    "chapterIds": [
+      "G.B2.08",
+      "G.B2.10",
+      "G.B2.18",
+      "G.B2.20",
+      "G.B2.22"
+    ]
+  },
+  {
+    "id": "LX.B2.0250",
+    "lemma": "difama",
+    "stress": "difamá",
+    "ru": "порочить, клеветать на кого-либо",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "difamez",
+      "el": "difamează",
+      "participle": "difamat"
+    },
+    "example": {
+      "ro": "El susține că ziarul l-a difamat.",
+      "ru": "Он утверждает, что газета его опорочила."
+    }
+  },
+  {
+    "id": "LX.B2.0251",
+    "lemma": "distribui",
+    "stress": "distribuí",
+    "ru": "распределять, раздавать; распространять",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "distribui",
+      "el": "distribuie",
+      "participle": "distribuit"
+    },
+    "example": {
+      "ro": "Nu distribui documentul înainte de ședință.",
+      "ru": "Не распространяй документ до заседания."
+    },
+    "chapterIds": [
+      "G.B2.07",
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0252",
+    "lemma": "elipsă",
+    "stress": "elípsă",
+    "ru": "эллипсис, пропуск слова; эллипс",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "elipse",
+      "definite": "elipsa"
+    },
+    "example": {
+      "ro": "În răspunsul «Eu, mâine» apare o elipsă a verbului.",
+      "ru": "В ответе «Я — завтра» глагол опущен."
+    }
+  },
+  {
+    "id": "LX.B2.0253",
+    "lemma": "emfatic",
+    "stress": "emfátic",
+    "ru": "напыщенный, высокопарный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "communication",
+    "adj": {
+      "f": "emfatică",
+      "mpl": "emfatici",
+      "fpl": "emfatice"
+    },
+    "example": {
+      "ro": "Tonul emfatic al discursului i-a iritat pe ascultători.",
+      "ru": "Высокопарный тон речи раздражал слушателей."
+    }
+  },
+  {
+    "id": "LX.B2.0254",
+    "lemma": "enunț",
+    "stress": "enúnț",
+    "ru": "высказывание; формулировка (задания)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "n",
+      "plural": "enunțuri",
+      "definite": "enunțul"
+    },
+    "example": {
+      "ro": "Enunțul exprimă o condiție care nu s-a îndeplinit.",
+      "ru": "В высказывании сформулировано условие, которое не выполнилось."
+    },
+    "chapterIds": [
+      "G.B2.02",
+      "G.B2.11"
+    ]
+  },
+  {
+    "id": "LX.B2.0255",
+    "lemma": "eufemism",
+    "stress": "eufemísm",
+    "ru": "эвфемизм",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "n",
+      "plural": "eufemisme",
+      "definite": "eufemismul"
+    },
+    "example": {
+      "ro": "Expresia «a trecut în neființă» este un eufemism pentru «a murit».",
+      "ru": "Выражение «ушёл из жизни» — эвфемизм для слова «умер»."
+    }
+  },
+  {
+    "id": "LX.B2.0256",
+    "lemma": "explicativ",
+    "stress": "explicatív",
+    "ru": "пояснительный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "communication",
+    "adj": {
+      "f": "explicativă",
+      "mpl": "explicativi",
+      "fpl": "explicative"
+    },
+    "example": {
+      "ro": "Textul explicativ arată cum se completează formularul.",
+      "ru": "Пояснительный текст показывает, как заполнить бланк."
+    },
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0257",
+    "lemma": "formal",
+    "stress": "formál",
+    "ru": "официальный, формальный; поверхностный, для вида",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "communication",
+    "adj": {
+      "f": "formală",
+      "mpl": "formali",
+      "fpl": "formale"
+    },
+    "example": {
+      "ro": "Pentru acest destinatar alegem un ton formal.",
+      "ru": "Для этого адресата мы выбираем официальный тон."
+    },
+    "chapterIds": [
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.B2.0258",
+    "lemma": "formula",
+    "stress": "formulá",
+    "ru": "формулировать, выражать словами",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "formulez",
+      "el": "formulează",
+      "participle": "formulat"
+    },
+    "example": {
+      "ro": "După ce a citit raportul, a formulat o obiecție.",
+      "ru": "Прочитав отчёт, он сформулировал возражение."
+    },
+    "chapterIds": [
+      "G.B2.04",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.B2.0259",
+    "lemma": "formulă",
+    "stress": "fórmulă",
+    "ru": "формула; устойчивое выражение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "formule",
+      "definite": "formula"
+    },
+    "example": {
+      "ro": "Această formulă de politețe apare în scrisori oficiale.",
+      "ru": "Эта формула вежливости встречается в официальных письмах."
+    },
+    "chapterIds": [
+      "G.B2.05"
+    ]
+  },
+  {
+    "id": "LX.B2.0260",
+    "lemma": "hiperbolă",
+    "stress": "hiperbólă",
+    "ru": "гипербола, преувеличение; гипербола (кривая)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "hiperbole",
+      "definite": "hiperbola"
+    },
+    "example": {
+      "ro": "«Te-am așteptat o veșnicie» este o hiperbolă.",
+      "ru": "«Я ждал тебя целую вечность» — гипербола."
+    }
+  },
+  {
+    "id": "LX.B2.0261",
+    "lemma": "imperativ",
+    "stress": "imperatív",
+    "ru": "настоятельный, обязательный; повелительный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "communication",
+    "adj": {
+      "f": "imperativă",
+      "mpl": "imperativi",
+      "fpl": "imperative"
+    },
+    "example": {
+      "ro": "Este imperativ să răspundem înainte de termen.",
+      "ru": "Крайне важно ответить до истечения срока."
+    }
+  },
+  {
+    "id": "LX.B2.0262",
+    "lemma": "inscripție",
+    "stress": "inscrípție",
+    "ru": "надпись",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "inscripții",
+      "definite": "inscripția"
+    },
+    "example": {
+      "ro": "Regizorul i-a cerut să citească inscripția de pe cutie.",
+      "ru": "Режиссёр попросил его прочитать надпись на коробке."
+    },
+    "chapterIds": [
+      "G.B2.07"
+    ]
+  },
+  {
+    "id": "LX.B2.0263",
+    "lemma": "insista",
+    "stress": "insistá",
+    "ru": "настаивать; настойчиво просить",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "insist",
+      "el": "insistă",
+      "participle": "insistat"
+    },
+    "example": {
+      "ro": "Insistăm asupra respectării termenului.",
+      "ru": "Мы настаиваем на соблюдении срока."
+    },
+    "note": "A insista asupra unui lucru — с родительным падежом. Возможно и «a insista să…».",
+    "chapterIds": [
+      "G.B2.10"
+    ]
+  },
+  {
+    "id": "LX.B2.0264",
+    "lemma": "interlocutor",
+    "stress": "interlocutór",
+    "ru": "собеседник",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "m",
+      "plural": "interlocutori",
+      "definite": "interlocutorul"
+    },
+    "example": {
+      "ro": "Lasă interlocutorul să termine înainte de a răspunde.",
+      "ru": "Прежде чем отвечать, дай собеседнику договорить."
+    }
+  },
+  {
+    "id": "LX.B2.0265",
+    "lemma": "judecată",
+    "stress": "judecátă",
+    "ru": "суждение; судебное разбирательство; рассудок",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "judecăți",
+      "definite": "judecata"
+    },
+    "example": {
+      "ro": "În recenzie, susține fiecare judecată de valoare cu un exemplu.",
+      "ru": "В рецензии подкрепляй каждое оценочное суждение примером."
+    },
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0266",
+    "lemma": "mențiune",
+    "stress": "mențiúne",
+    "ru": "упоминание; отметка, запись",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "mențiuni",
+      "definite": "mențiunea"
+    },
+    "example": {
+      "ro": "Contractul include o mențiune privind data livrării.",
+      "ru": "В договоре есть запись о дате поставки."
+    },
+    "chapterIds": [
+      "G.B2.06"
+    ]
+  },
+  {
+    "id": "LX.B2.0267",
+    "lemma": "metaforă",
+    "stress": "metáforă",
+    "ru": "метафора",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "metafore",
+      "definite": "metafora"
+    },
+    "example": {
+      "ro": "Autorul folosește o metaforă pentru a descrie orașul.",
+      "ru": "Автор описывает город с помощью метафоры."
+    }
+  },
+  {
+    "id": "LX.B2.0268",
+    "lemma": "metonimie",
+    "stress": "metonimíe",
+    "ru": "метонимия",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "metonimii",
+      "definite": "metonimia"
+    },
+    "example": {
+      "ro": "Când spunem «îl citesc pe Eminescu», folosim o metonimie.",
+      "ru": "Когда мы говорим «читаю Эминеску», мы используем метонимию."
+    }
+  },
+  {
+    "id": "LX.B2.0269",
+    "lemma": "mulțumire",
+    "stress": "mulțumíre",
+    "ru": "благодарность; удовлетворение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "mulțumiri",
+      "definite": "mulțumirea"
+    },
+    "example": {
+      "ro": "I-a scris un mesaj de mulțumire pentru ajutor.",
+      "ru": "Он написал ей сообщение с благодарностью за помощь."
+    },
+    "chapterIds": [
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.B2.0270",
+    "lemma": "orator",
+    "stress": "oratór",
+    "ru": "оратор",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "m",
+      "plural": "oratori",
+      "definite": "oratorul"
+    },
+    "example": {
+      "ro": "Oratorul și-a început discursul cu o întrebare.",
+      "ru": "Оратор начал выступление с вопроса."
+    }
+  },
+  {
+    "id": "LX.B2.0271",
+    "lemma": "oratorie",
+    "stress": "oratoríe",
+    "ru": "ораторское искусство",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "oratoria",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Cursul de oratorie m-a ajutat să vorbesc în public.",
+      "ru": "Курс ораторского искусства помог мне выступать на публике."
+    }
+  },
+  {
+    "id": "LX.B2.0272",
+    "lemma": "polemică",
+    "stress": "polémică",
+    "ru": "полемика, спор",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "polemici",
+      "definite": "polemica"
+    },
+    "example": {
+      "ro": "Articolul a stârnit o polemică în presă.",
+      "ru": "Статья вызвала полемику в прессе."
+    }
+  },
+  {
+    "id": "LX.B2.0273",
+    "lemma": "pompos",
+    "stress": "pompós",
+    "ru": "напыщенный, помпезный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "communication",
+    "adj": {
+      "f": "pompoasă",
+      "mpl": "pompoși",
+      "fpl": "pompoase"
+    },
+    "example": {
+      "ro": "Un stil pompos nu face argumentul mai convingător.",
+      "ru": "Напыщенный стиль не делает довод убедительнее."
+    }
+  },
+  {
+    "id": "LX.B2.0274",
+    "lemma": "raportare",
+    "stress": "raportáre",
+    "ru": "представление отчётности; соотнесение (с чем-либо)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "raportări",
+      "definite": "raportarea"
+    },
+    "example": {
+      "ro": "Raportarea cheltuielilor se face lunar.",
+      "ru": "Отчётность по расходам представляют ежемесячно."
+    }
+  },
+  {
+    "id": "LX.B2.0275",
+    "lemma": "reclamă",
+    "stress": "reclámă",
+    "ru": "реклама, рекламное объявление",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "reclame",
+      "definite": "reclama"
+    },
+    "example": {
+      "ro": "Prețul din reclamă nu corespunde celui din factură.",
+      "ru": "Цена в рекламе не совпадает с указанной в счёте."
+    },
+    "note": "«Претензия» или «жалоба» — reclamație.",
+    "chapterIds": [
+      "G.B2.24",
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.B2.0276",
+    "lemma": "replică",
+    "stress": "réplică",
+    "ru": "реплика, ответ; копия",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "replici",
+      "definite": "replica"
+    },
+    "example": {
+      "ro": "Replica ei a sunat ironic, deși a zâmbit.",
+      "ru": "Её ответ прозвучал иронично, хотя она улыбнулась."
+    },
+    "chapterIds": [
+      "G.B2.22"
+    ]
+  },
+  {
+    "id": "LX.B2.0277",
+    "lemma": "retoric",
+    "stress": "retóric",
+    "ru": "риторический",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "communication",
+    "adj": {
+      "f": "retorică",
+      "mpl": "retorici",
+      "fpl": "retorice"
+    },
+    "example": {
+      "ro": "Finalul discursului are un rost retoric: îi face pe ascultători să se gândească la propria alegere.",
+      "ru": "У концовки выступления есть риторическая цель: она заставляет слушателей задуматься о собственном выборе."
+    }
+  },
+  {
+    "id": "LX.B2.0278",
+    "lemma": "scuză",
+    "stress": "scúză",
+    "ru": "извинение; оправдание, отговорка",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "scuze",
+      "definite": "scuza"
+    },
+    "example": {
+      "ro": "A început mesajul cu o scuză pentru întârziere.",
+      "ru": "Он начал сообщение с извинения за задержку."
+    },
+    "note": "«Îmi cer scuze» — «прошу прощения».",
+    "chapterIds": [
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.B2.0279",
+    "lemma": "sugestie",
+    "stress": "sugéstie",
+    "ru": "предложение, совет; намёк",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "sugestii",
+      "definite": "sugestia"
+    },
+    "example": {
+      "ro": "Am luat replica ei drept o sugestie.",
+      "ru": "Я воспринял её реплику как предложение."
+    },
+    "chapterIds": [
+      "G.B2.22"
+    ]
+  },
+  {
+    "id": "LX.B2.0280",
+    "lemma": "telefonic",
+    "stress": "telefónic",
+    "ru": "телефонный; по телефону (наречное употребление)",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "communication",
+    "adj": {
+      "f": "telefonică",
+      "mpl": "telefonici",
+      "fpl": "telefonice"
+    },
+    "example": {
+      "ro": "Am primit un mesaj cu un număr de contact telefonic.",
+      "ru": "Я получил сообщение с контактным номером телефона."
+    },
+    "chapterIds": [
+      "G.B2.08",
+      "G.B2.16"
+    ]
+  },
+  {
+    "id": "LX.B2.0281",
+    "lemma": "traducere",
+    "stress": "tradúcere",
+    "ru": "перевод",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "traduceri",
+      "definite": "traducerea"
+    },
+    "example": {
+      "ro": "Putem livra traducerea până vineri dacă primim textul astăzi.",
+      "ru": "Мы можем сдать перевод к пятнице, если получим текст сегодня."
+    },
+    "chapterIds": [
+      "G.B2.23"
+    ]
+  },
+  {
+    "id": "LX.B2.0282",
+    "lemma": "zice",
+    "stress": "zíce",
+    "ru": "говорить, сказать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "III",
+      "eu": "zic",
+      "el": "zice",
+      "participle": "zis"
+    },
+    "example": {
+      "ro": "Înainte să plece, mi-a zis că ne vedem a doua zi.",
+      "ru": "Перед уходом он сказал мне, что мы увидимся на следующий день."
+    },
+    "note": "Zise — форма 3-го лица ед. ч. в perfect simplu.",
+    "chapterIds": [
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.B2.0283",
+    "lemma": "actor",
+    "stress": "actór",
+    "ru": "актёр; участник (общественных процессов)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "m",
+      "plural": "actori",
+      "definite": "actorul"
+    },
+    "example": {
+      "ro": "Regizorul îi dă actorului o indicație înainte de scenă.",
+      "ru": "Режиссёр даёт актёру указание перед сценой."
+    },
+    "chapterIds": [
+      "G.B2.07"
+    ]
+  },
+  {
+    "id": "LX.B2.0284",
+    "lemma": "arheologic",
+    "stress": "arheológic",
+    "ru": "археологический",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "culture-media",
+    "adj": {
+      "f": "arheologică",
+      "mpl": "arheologici",
+      "fpl": "arheologice"
+    },
+    "example": {
+      "ro": "Muzeul a prezentat publicului un obiect arheologic rar.",
+      "ru": "Музей представил публике редкий археологический предмет."
+    }
+  },
+  {
+    "id": "LX.B2.0285",
+    "lemma": "autoare",
+    "stress": "autoáre",
+    "ru": "автор (женщина)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "autoare",
+      "definite": "autoarea"
+    },
+    "example": {
+      "ro": "La dezbatere a răspuns și autoarea cărții.",
+      "ru": "На обсуждении ответила и автор книги."
+    },
+    "chapterIds": [
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.11",
+      "G.B2.13",
+      "G.B2.17",
+      "G.B2.26",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B2.0286",
+    "lemma": "avangardă",
+    "stress": "avangárdă",
+    "ru": "авангард; передовой отряд",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "avangarde",
+      "definite": "avangarda"
+    },
+    "example": {
+      "ro": "Revista a publicat texte ale avangardei românești.",
+      "ru": "Журнал публиковал тексты румынского авангарда."
+    }
+  },
+  {
+    "id": "LX.B2.0287",
+    "lemma": "avangardism",
+    "stress": "avangardísm",
+    "ru": "авангардизм",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "avangardismul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Expoziția urmărește influența avangardismului asupra picturii.",
+      "ru": "Выставка показывает влияние авангардизма на живопись."
+    }
+  },
+  {
+    "id": "LX.B2.0288",
+    "lemma": "beatifica",
+    "stress": "beatificá",
+    "ru": "причислять к лику блаженных (в католицизме)",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "I",
+      "eu": "beatific",
+      "el": "beatifică",
+      "participle": "beatificat"
+    },
+    "example": {
+      "ro": "Papa a beatificat-o în cadrul unei ceremonii la Roma.",
+      "ru": "Папа причислил её к лику блаженных на церемонии в Риме."
+    }
+  },
+  {
+    "id": "LX.B2.0289",
+    "lemma": "canoniza",
+    "stress": "canonizá",
+    "ru": "канонизировать, причислять к лику святых",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "I",
+      "eu": "canonizez",
+      "el": "canonizează",
+      "participle": "canonizat"
+    },
+    "example": {
+      "ro": "Biserica l-a canonizat la mult timp după moarte.",
+      "ru": "Церковь причислила его к лику святых спустя много лет после смерти."
+    }
+  },
+  {
+    "id": "LX.B2.0290",
+    "lemma": "cititor",
+    "stress": "cititór",
+    "ru": "читатель",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "m",
+      "plural": "cititori",
+      "definite": "cititorul"
+    },
+    "example": {
+      "ro": "Cititorul aflase deja cine îi trimisese scrisoarea eroului.",
+      "ru": "Читатель уже знал, кто послал герою письмо."
+    },
+    "chapterIds": [
+      "G.B2.01",
+      "G.B2.04",
+      "G.B2.06",
+      "G.B2.11",
+      "G.B2.14",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.26",
+      "G.B2.28",
+      "G.B2.30",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0291",
+    "lemma": "cronică",
+    "stress": "crónică",
+    "ru": "хроника, летопись; обзор, рецензия",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "cronici",
+      "definite": "cronica"
+    },
+    "example": {
+      "ro": "Am citit o cronică veche despre cetate.",
+      "ru": "Я прочитал старую летопись о крепости."
+    },
+    "chapterIds": [
+      "G.B2.04",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0292",
+    "lemma": "cubism",
+    "stress": "cubísm",
+    "ru": "кубизм",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "cubismul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Muzeul dedică o sală întreagă cubismului.",
+      "ru": "Музей посвящает кубизму целый зал."
+    }
+  },
+  {
+    "id": "LX.B2.0293",
+    "lemma": "dadaism",
+    "stress": "dadaísm",
+    "ru": "дадаизм",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "dadaismul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Textul explică legătura dintre dadaism și arta de protest.",
+      "ru": "В тексте объясняется связь дадаизма с искусством протеста."
+    }
+  },
+  {
+    "id": "LX.B2.0294",
+    "lemma": "documentare",
+    "stress": "documentáre",
+    "ru": "сбор и изучение материалов; ознакомление с источниками",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "documentări",
+      "definite": "documentarea"
+    },
+    "example": {
+      "ro": "Documentarea autoarei se vede în detaliile romanului.",
+      "ru": "По деталям романа видно, как тщательно автор изучила материалы."
+    },
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0295",
+    "lemma": "etnografic",
+    "stress": "etnográfic",
+    "ru": "этнографический",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "culture-media",
+    "adj": {
+      "f": "etnografică",
+      "mpl": "etnografici",
+      "fpl": "etnografice"
+    },
+    "example": {
+      "ro": "La muzeul etnografic sunt expuse costume din mai multe regiuni.",
+      "ru": "В этнографическом музее выставлены костюмы из нескольких регионов."
+    }
+  },
+  {
+    "id": "LX.B2.0296",
+    "lemma": "eveniment",
+    "stress": "evenimént",
+    "ru": "событие; мероприятие",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "evenimente",
+      "definite": "evenimentul"
+    },
+    "example": {
+      "ro": "Fotograful ale cărui imagini le vedem a fost prezent la eveniment.",
+      "ru": "Фотограф, чьи снимки мы видим, присутствовал на мероприятии."
+    },
+    "chapterIds": [
+      "G.B2.09",
+      "G.B2.14",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0297",
+    "lemma": "expedia",
+    "stress": "expediá",
+    "ru": "отправлять, пересылать; отделываться от кого-либо",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "I",
+      "eu": "expediez",
+      "el": "expediază",
+      "participle": "expediat"
+    },
+    "example": {
+      "ro": "Secretara mi-a expediat documentul ieri.",
+      "ru": "Секретарь отправила мне документ вчера."
+    },
+    "chapterIds": [
+      "G.B2.06",
+      "G.B2.16"
+    ]
+  },
+  {
+    "id": "LX.B2.0298",
+    "lemma": "expresionism",
+    "stress": "expresionísm",
+    "ru": "экспрессионизм",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "expresionismul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Filmul arată cum expresionismul folosește lumina și umbrele.",
+      "ru": "Фильм показывает, как в экспрессионизме используют свет и тени."
+    }
+  },
+  {
+    "id": "LX.B2.0299",
+    "lemma": "fotograf",
+    "stress": "fotográf",
+    "ru": "фотограф",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "m",
+      "plural": "fotografi",
+      "definite": "fotograful"
+    },
+    "example": {
+      "ro": "Fotograful ale cărui imagini apar în revistă trăiește la Brașov.",
+      "ru": "Фотограф, чьи снимки публикуются в журнале, живёт в Брашове."
+    },
+    "chapterIds": [
+      "G.B2.09"
+    ]
+  },
+  {
+    "id": "LX.B2.0300",
+    "lemma": "heraldic",
+    "stress": "heráldic",
+    "ru": "геральдический",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "culture-media",
+    "adj": {
+      "f": "heraldică",
+      "mpl": "heraldici",
+      "fpl": "heraldice"
+    },
+    "example": {
+      "ro": "Scutul poartă un simbol heraldic al orașului.",
+      "ru": "На щите изображён геральдический символ города."
+    }
+  },
+  {
+    "id": "LX.B2.0301",
+    "lemma": "imagine",
+    "stress": "imágine",
+    "ru": "изображение, снимок; образ, имидж",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "imagini",
+      "definite": "imaginea"
+    },
+    "example": {
+      "ro": "Imaginea din revistă surprinde piața înainte de renovare.",
+      "ru": "На снимке в журнале запечатлена площадь до реконструкции."
+    },
+    "chapterIds": [
+      "G.B2.09"
+    ]
+  },
+  {
+    "id": "LX.B2.0302",
+    "lemma": "impresionism",
+    "stress": "impresionísm",
+    "ru": "импрессионизм",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "impresionismul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "În pictură, impresionismul pune accent pe efectele luminii.",
+      "ru": "В живописи импрессионизм уделяет особое внимание эффектам освещения."
+    }
+  },
+  {
+    "id": "LX.B2.0303",
+    "lemma": "manierism",
+    "stress": "manierísm",
+    "ru": "маньеризм (направление в искусстве); манерность",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "manierismul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "În acea sală sunt expuse picturi din perioada manierismului.",
+      "ru": "В том зале выставлены картины эпохи маньеризма."
+    }
+  },
+  {
+    "id": "LX.B2.0304",
+    "lemma": "modernism",
+    "stress": "modernísm",
+    "ru": "модернизм",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "modernismul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Cursul prezintă modernismul în literatura română.",
+      "ru": "На курсе изучают модернизм в румынской литературе."
+    }
+  },
+  {
+    "id": "LX.B2.0305",
+    "lemma": "narativ",
+    "stress": "naratív",
+    "ru": "повествовательный, нарративный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "culture-media",
+    "adj": {
+      "f": "narativă",
+      "mpl": "narativi",
+      "fpl": "narative"
+    },
+    "example": {
+      "ro": "Fragmentul narativ alternează trei timpuri ale trecutului.",
+      "ru": "В повествовательном отрывке чередуются три формы прошедшего времени."
+    },
+    "chapterIds": [
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.B2.0306",
+    "lemma": "neorealism",
+    "stress": "neorealísm",
+    "ru": "неореализм",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "neorealismul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Retrospectiva prezintă filme din perioada neorealismului italian.",
+      "ru": "В ретроспективе показывают фильмы эпохи итальянского неореализма."
+    }
+  },
+  {
+    "id": "LX.B2.0307",
+    "lemma": "nuvelă",
+    "stress": "nuvélă",
+    "ru": "новелла",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "nuvele",
+      "definite": "nuvela"
+    },
+    "example": {
+      "ro": "Nuvela a cărei autoare locuiește aici a apărut într-o revistă.",
+      "ru": "Новелла, автор которой живёт здесь, вышла в журнале."
+    },
+    "chapterIds": [
+      "G.B2.09"
+    ]
+  },
+  {
+    "id": "LX.B2.0308",
+    "lemma": "operă",
+    "stress": "óperă",
+    "ru": "произведение; опера",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "opere",
+      "definite": "opera"
+    },
+    "example": {
+      "ro": "Recenzia explică de ce opera rămâne actuală.",
+      "ru": "В рецензии объясняется, почему произведение остаётся актуальным."
+    },
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0309",
+    "lemma": "oratoriu",
+    "stress": "oratóriu",
+    "ru": "оратория (музыкальное произведение)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "oratorii",
+      "definite": "oratoriul"
+    },
+    "example": {
+      "ro": "Corul va interpreta un oratoriu de Händel.",
+      "ru": "Хор исполнит ораторию Генделя."
+    }
+  },
+  {
+    "id": "LX.B2.0310",
+    "lemma": "patrimonial",
+    "stress": "patrimoniál",
+    "ru": "имущественный; относящийся к наследию",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "culture-media",
+    "adj": {
+      "f": "patrimonială",
+      "mpl": "patrimoniali",
+      "fpl": "patrimoniale"
+    },
+    "example": {
+      "ro": "Muzeul a restaurat un obiect de interes patrimonial.",
+      "ru": "Музей отреставрировал предмет, представляющий ценность для культурного наследия."
+    }
+  },
+  {
+    "id": "LX.B2.0311",
+    "lemma": "pianist",
+    "stress": "pianíst",
+    "ru": "пианист",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "m",
+      "plural": "pianiști",
+      "definite": "pianistul"
+    },
+    "example": {
+      "ro": "Un pianist a cântat la deschiderea expoziției.",
+      "ru": "На открытии выставки выступил пианист."
+    },
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0312",
+    "lemma": "postmodernism",
+    "stress": "postmodernísm",
+    "ru": "постмодернизм",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "postmodernismul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Eseul analizează rolul ironiei în postmodernism.",
+      "ru": "В эссе анализируется роль иронии в постмодернизме."
+    }
+  },
+  {
+    "id": "LX.B2.0313",
+    "lemma": "proiecție",
+    "stress": "proiécție",
+    "ru": "кинопоказ; проекция; прогноз",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "proiecții",
+      "definite": "proiecția"
+    },
+    "example": {
+      "ro": "După proiecție, spectatorii au discutat cu regizorul.",
+      "ru": "После показа зрители поговорили с режиссёром."
+    },
+    "chapterIds": [
+      "G.B2.12"
+    ]
+  },
+  {
+    "id": "LX.B2.0314",
+    "lemma": "publica",
+    "stress": "publicá",
+    "ru": "публиковать, издавать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "I",
+      "eu": "public",
+      "el": "publică",
+      "participle": "publicat"
+    },
+    "example": {
+      "ro": "Jurnalistul susține că redacția ar fi publicat textul fără acordul lui.",
+      "ru": "Журналист утверждает, что редакция якобы опубликовала текст без его согласия."
+    },
+    "chapterIds": [
+      "G.B2.03",
+      "G.B2.09",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0315",
+    "lemma": "realism",
+    "stress": "realísm",
+    "ru": "реализм; трезвый взгляд на вещи",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "realismul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Romanul este un exemplu de realism social.",
+      "ru": "Роман служит примером социального реализма."
+    }
+  },
+  {
+    "id": "LX.B2.0316",
+    "lemma": "recuzită",
+    "stress": "recuzítă",
+    "ru": "реквизит",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "recuzita",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Actorul a lăsat scrisoarea pe masa cu recuzită.",
+      "ru": "Актёр оставил письмо на столе с реквизитом."
+    },
+    "chapterIds": [
+      "G.B2.07"
+    ]
+  },
+  {
+    "id": "LX.B2.0317",
+    "lemma": "regizor",
+    "stress": "regizór",
+    "ru": "режиссёр",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "m",
+      "plural": "regizori",
+      "definite": "regizorul"
+    },
+    "example": {
+      "ro": "Regizorul i-a cerut actorului să refacă scena.",
+      "ru": "Режиссёр попросил актёра сыграть сцену заново."
+    },
+    "chapterIds": [
+      "G.B2.07"
+    ]
+  },
+  {
+    "id": "LX.B2.0318",
+    "lemma": "rescrie",
+    "stress": "rescríe",
+    "ru": "переписывать, писать заново",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "III",
+      "eu": "rescriu",
+      "el": "rescrie",
+      "participle": "rescris"
+    },
+    "example": {
+      "ro": "Rescrie finalul fără să schimbi ordinea evenimentelor.",
+      "ru": "Перепиши концовку, сохранив порядок событий."
+    },
+    "chapterIds": [
+      "G.B2.04",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.14",
+      "G.B2.18",
+      "G.B2.21",
+      "G.B2.28",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0319",
+    "lemma": "restaurator",
+    "stress": "restauratór",
+    "ru": "реставратор; владелец ресторана",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "m",
+      "plural": "restauratori",
+      "definite": "restauratorul"
+    },
+    "example": {
+      "ro": "Un restaurator lucra încă la rama ușii.",
+      "ru": "Реставратор всё ещё работал над дверной рамой."
+    },
+    "chapterIds": [
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.B2.0320",
+    "lemma": "revistă",
+    "stress": "revístă",
+    "ru": "журнал",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "reviste",
+      "definite": "revista"
+    },
+    "example": {
+      "ro": "Revista în care a apărut nuvela poate fi citită online.",
+      "ru": "Журнал, в котором вышла новелла, можно почитать онлайн."
+    },
+    "chapterIds": [
+      "G.B2.09",
+      "G.B2.14",
+      "G.B2.25",
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.B2.0321",
+    "lemma": "romantism",
+    "stress": "romantísm",
+    "ru": "романтизм (направление); романтичность",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "romantismul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "În poezie, romantismul pune accent pe emoție.",
+      "ru": "В поэзии романтизм делает акцент на эмоциях."
+    }
+  },
+  {
+    "id": "LX.B2.0322",
+    "lemma": "rubrică",
+    "stress": "rúbrică",
+    "ru": "рубрика, раздел; графа (в бланке)",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "rubrici",
+      "definite": "rubrica"
+    },
+    "example": {
+      "ro": "Redactorul scrie o rubrică despre cărți noi.",
+      "ru": "Редактор ведёт рубрику о новых книгах."
+    },
+    "chapterIds": [
+      "G.B2.11",
+      "G.B2.18",
+      "G.B2.26"
+    ]
+  },
+  {
+    "id": "LX.B2.0323",
+    "lemma": "seculariza",
+    "stress": "secularizá",
+    "ru": "проводить секуляризацию; передавать церковное имущество в светское ведение",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "I",
+      "eu": "secularizez",
+      "el": "secularizează",
+      "participle": "secularizat"
+    },
+    "example": {
+      "ro": "Statul a secularizat averile mănăstirilor.",
+      "ru": "Государство передало монастырское имущество в светское ведение."
+    }
+  }
+]
