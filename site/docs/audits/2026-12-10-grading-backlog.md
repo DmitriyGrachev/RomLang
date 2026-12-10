@@ -58,3 +58,53 @@
 - `G.B2.07.control.11`: `Ați putea să mi-o arătați?` — тоже верно.
 - G.B2.01: время в `context` не названо, а принимается только mai-mult-ca-perfect: `practice.01` (`a plecat deja`), `practice.08` (`a plătit deja`), `retention.01` (`locuiau`), `retention.02` (`ai făcut`), `retention.03` (`nu am știut`), `retention.04` (`ați închis`). Либо добавить «в mai-mult-ca-perfect» в `context`, либо расширить ответы. Пример `Înainte de mutare, ei locuiseră la Brașov` (examples, `retention.01`) — естественнее `locuiau`; заменить вместе с этим пакетом.
 - Формулировки: контексты без точки между переводом и инструкцией (G.B2.07 control.01/06, retention.01/05; G.B2.08 retention.02/04); `G.B2.08.control.09` начинается со строчной «i-am»; `G.B2.07.control.10` «отдать этот предмет вам» → «мне».
+
+## Третья партия: A2.01/04/10/12/26/28, B1.01/06/10/11/23/28
+
+### G.A2.04
+- `practice.o2.2`, `control.o2.2`: при выборе из известной группы возможны «Pe cine îl aștepți?», «Pe cine îl cauți aici?» — ключи покрывают только нейтральные вопросы.
+### G.A2.10
+- `control.o3.2`, `retention.o3.1`: рамки допускают «Dormeam când a izbucnit furtuna.», «Mă îndreptam spre casă când l-am văzut.» — назвать глагол (a începe / a merge) в задании.
+### G.A2.12
+- `practice.o1.1`, `retention.o1.1`, `practice.o3.1`: без указания глагола возможны `ies`, `stea` («остаться»), `nu ajung târziu`.
+- `retention.o3.1`: «ошибся в номере» допускает «nu noteze greșit» — указать `a greși`.
+### G.A2.01
+- `retention.o3.1`: «коллеге» допускает `colegului`. Аудирование `transferQuestions[0]`: допустимо `bibliotecară` без артикля.
+### G.A2.26
+- `practice.o1.3`: «Putem să modificăm ora?»; `retention.o1.1`: «să alegem»; `practice.o2.3`: «Mâine o să plec mai devreme.» / «Mâine am să plec mai devreme.»; `control.o2.2`: «Acum camera nu e liberă.»; аудирование `questions[0]`: «o singură persoană»; `transferQuestions[3]`: «una mai liniștită».
+### G.A2.28
+- `retention.o1.1`: «Trimit documentele colegei.» двусмысленно (кому/чьи) — рамка без «Îi».
+- Аудирование `questions[1]`: вопрос описывает просьбу, а в записи — вопрос о возможности отправить копию. `transferQuestions[3]`: нет точного «dacă trebuie să aduc toate materialele din prima zi».
+- Аудирование: «fotografia telefonului» двусмысленно → «o fotografie făcută cu telefonul».
+### G.B1.01
+- `practice.o2.3`, `control.o2.1`, `control.o3.2`: принять `mergeam`, `locuiam`, `am citit` или уточнить ракурс; `practice.o3.2`: также `am hotărât`.
+- `retention.o1.1`: русская формулировка «Мы уже ждали, когда открылась дверь» точнее.
+### G.B1.06
+- Аудирование `questions[3]`: говорящий хотел пригласить Ирину, а вопрос «Кому предложили…» подразумевает состоявшееся. `transferQuestions[3]`: также «după eticheta scrisă de mână».
+### G.B1.10
+- `practice.o1.1`, `practice.o1.2`, `control.o1.2`: явное будущее (`voi avea`/`o să am`, `va ploua`/`o să plouă`, `vom primi`/`o să primim`); `control.o1.1`: краткое `e` наряду с `este`.
+### G.B1.11
+- `practice.o1.1`, `control.o1.1`: «проверен» допускает `controlat` / «Documentele sunt controlate.»
+- `control.o1.2`: «Комната убрана» допускает «Camera este aranjată.» — уточнить уборку/чистку.
+- `practice.o2.2`, `retention.o2.1`: «Raportul o să fie verificat mâine.»
+### G.B1.23
+- `practice.o1.1–2`: `Controlul`, «Trebuie să controlez documentele.» — указать `a verifica`.
+- `control.o1.2`, `retention.o1.1`: «Înregistrarea la curs începe luni.», `mă înregistrez`.
+- `practice.o2.1–2`, `retention.o2.1`: «organizator al întâlnirii», «Ea este organizatoare a cursului.»; «переводчица» → также `interpretă`.
+- `practice.o3.2`, `control.o3.2`: «Vreau să vă înștiințez despre schimbare.», «Trebuie să clarificăm diferența.»
+### G.B1.28
+- `practice.o1.1`: добавить «уже» в русскую формулировку (фон).
+- `practice.o2.2`, `control.o2.2`: также `astfel că`, `de aceea`.
+- `practice.o2.3`, `control.o3.1`: «Am putea să schimbăm ordinea etapelor.», «Puteți să precizați ce etapă vă interesează?»
+- `control.o3.2`: также «După câte știu», «Din ce știu».
+
+### Из лингвистического ревью третьей партии
+
+- `G.A2.04.practice.o3.2`: также `O ascult pe profesoara` (глава говорит, что артикль обычно опускается, а не запрещён).
+- `G.A2.10.control.o2.2` (`Vara ___ în grădină`, ключ `lucrați`): настоящее и imperfect различаются только русским «работали» — проверить формулировку.
+- `G.A2.01` аудирование, `transferQuestions` «Для кого рассказчик ищет роман?»: принятый `pentru sora lui` — неверно («для его сестры»); убрать, добавить `pentru sora`. Словарь главы: `"ro": "mariei"` → `Mariei`, перевод «к Марии» странный.
+- `G.A2.26.control.o3.1`: также «Dacă e posibil, aleg camera liniștită.»; `G.A2.28.control.o2.1`: «Nu știu dacă formularul e complet.»; `G.A2.28.control.o3.2`: «…rezervarea pe marți».
+- **`G.A2.28.practice.o3.3`: «Aș dori să clarific o întrebare» — калька «уточнить вопрос»**; естественнее `clarific un detaliu` / `lămuresc o problemă`. Меняется `prompt` и `answers` → только этим пакетом (старый ответ оставить принятым). Вместе с ним заменить строку в таблице форм, примере и контрасте G.A2.28 (5 мест `clarific o întrebare`, 3 места «уточнить один вопрос»).
+- `G.B1.10.control.o1.1`: «Dacă e liberă camera, o aleg.» (разбор после этого смягчить); `G.B1.10.practice.o2.3`: «Dacă ar fi mai ieftin, l-aș cumpăra».
+- `G.B1.28.practice.o2.2` / `control.o2.2`: также `deci`, `prin urmare`; `control.o3.2`: «Din câte știu eu,».
+- G.B1.06: примеры/упражнения с `Mă cheamă` в значении «зовёт меня» конфликтуют с основным «меня зовут» — при правке заменить на `Mă strigă pe mine, nu pe tine` (затрагивает `practice.o2.1`).
