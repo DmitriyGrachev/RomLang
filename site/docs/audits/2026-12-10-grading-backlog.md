@@ -108,3 +108,34 @@
 - `G.B1.10.control.o1.1`: «Dacă e liberă camera, o aleg.» (разбор после этого смягчить); `G.B1.10.practice.o2.3`: «Dacă ar fi mai ieftin, l-aș cumpăra».
 - `G.B1.28.practice.o2.2` / `control.o2.2`: также `deci`, `prin urmare`; `control.o3.2`: «Din câte știu eu,».
 - G.B1.06: примеры/упражнения с `Mă cheamă` в значении «зовёт меня» конфликтуют с основным «меня зовут» — при правке заменить на `Mă strigă pe mine, nu pe tine` (затрагивает `practice.o2.1`).
+
+## Четвёртая партия: A2.02/11/13/15/17/18, B1.02/12/13/16/18/24
+
+### G.A2.02
+- `control.o2.1`: также «Pe Ana? N-o înțeleg.» `retention.lectura-aplicata`: вопрос «Ai văzut cheia?» в прошедшем, рамка «Da, ___ văd pe raft» — в настоящем; согласовать.
+### G.A2.11
+- `practice.o3.1–3`, `control.o3.1–2`, `retention.o3.1`: рамки допускают `o să` наряду с вариантом на `a avea`. `retention.o1.1`: и `ajungă`, и `sosească`.
+### G.A2.13
+- `practice.o1.2`: «Du-te înainte!»; `control.o1.1`: «Zi adresa!»; `practice.o2.3`: «Nu zice parola!»; `retention.o2.1`: «Nu te urca în acest autobuz!». `retention.lectura-aplicata`: просьба остаться дома vs рамка «Nu veni aici!» — согласовать.
+### G.A2.15
+- Аудирование `transferQuestions[0]`, `[3]`: полные ответы «trei sticle de apă», «șase mere».
+### G.A2.17
+- `control.o1.1`: «Ne întâlnim lângă intrare.»; `practice.o3.1`: `unui magazin`; аудирование `questions[1]`: `către colț`.
+### G.A2.18
+- `practice.o3.1`: `limba română`; `practice.o3.2`: «Aștept un autobuz.»; `control.o3.2`: «Ascult niște muzică.»; `practice.o2.2`: разговорное «Vorbim de excursie.»?; `retention.o2.1`: «Discutăm programul» требует менять данное `program` — при пересмотре рамки.
+### G.B1.12
+- `control.o1.2`: «Se dau în chirie camere.»; `retention.o1.1`: `controlează`; `retention.o3.1`: `se sprijină`.
+### G.B1.13
+- `practice.o3.1`: `de spălat rufe`; `control.o3.2`: «Este ușor de utilizat.»
+### G.B1.16
+- `control.o1.1`: `e` вместо `este`; `control.o3.1`: `în aceeași zi`; `retention.o3.1`: `cu o zi mai devreme`. Аудирование `questions[2]`: ключ `o confirmare` отвечает не на тот вопрос (взять с собой — `un caiet`). Рамки «Relatând miercuri: …» звучат как учебная помета.
+### G.B1.02
+- `practice.o1.3`: `până să plec`; `retention.o1.1`: `până să`; `control.o2.1`: `a ajuns trenul`; `practice.o3.3`: `Până la urmă`. Два ключа с `înainte ca să` без слов между ca и să — DOOM3 рекомендует `înainte să`; пересмотреть ключи.
+### G.B1.18
+- `practice.o1.1`: `pun o întrebare`; `control.o1.2`: `observați diferența`; `practice.o2.2`: `purta o discuție`; `practice.o3.1`, `o3.3`, `control.o3.2`: `astfel că`. `retention.o1.1`: естественнее «Am lăsat lumina aprinsă».
+### G.B1.24
+- `practice.o1.3`: «Mâine voi depune o cerere.»; `control.o1.2`: `oferim un răspuns`; `practice.o3.1`: `particip`; `control.o3.1`: «Noi participăm la discuție.»
+- (ревью) `G.A2.18.practice.o3.1`: также `română` («Învăț română»), подсказка «в определённой форме» слишком узкая. `G.A2.17.practice.o3.2`, `control.o3.2`: `lângă școala`, `lângă stația`. Словарь G.A2.18: `tutore` = прежде всего «опекун» — заменить на `profesorul` в самообъяснении.
+- (ревью B1-f) **`înainte ca să` (без слов между) принимается ошибочно**: убрать из ответов `G.B1.02.practice.o1.3` («Am verificat adresa înainte ca să plec.») и `G.B1.02.retention.o1.1`; DOOM3 — `înainte să` / `înainte ca X să`. `G.B1.24.practice.o3.1`: также `particip`; `control.o3.1`: «Noi participăm la discuție.»; `G.B1.18.practice.o2.2` («Am venit pentru a ___»): узкий ключ `discuta` — уточнить условие или расширить. G.B1.24: `atelier` переведено «мастерская» (пример, контраст, `practice.o3.1` prompt) — точнее «семинар/воркшоп»; менять вместе с prompt.
+- (ревью B1-e) G.B1.16: рамки «Relatând miercuri/de acasă/joi/vineri: …» в примерах, `prompt` и `answers` двусмысленны (субъект relatând читается как субъект a spus) — заменить согласованно на «Miercuri povestim: „A spus că …”». `G.B1.13.practice.o3.2`: также «Caut un loc de parcare.» (или указать супин в условии).
+- (ревью A2-e) `G.A2.11` цель `o3`: во всех шести заданиях рамка допускает `o să` — указать «с a avea» в условии.
