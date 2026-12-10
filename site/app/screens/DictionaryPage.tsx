@@ -81,10 +81,13 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
   const initialLevel = (linkedWord && dictionaryWordLevel(linkedWord)) ?? linkedLevel;
   const topics = useMemo(() => dictionaryTopics(words, index?.value), [words, index?.value]);
   const moduleLink = !!initialId && !initialLevel && (
-    topics.some(topic => topic.id === initialId) || index?.value?.modules.some(module => module.id === initialId)
+    words.some(word => word.moduleId === initialId) || index?.value?.modules.some(module => module.id === initialId)
   );
-  const level = levelChoice ?? (moduleLink ? 'all' : initialLevel ?? 'all');
+  const level = levelChoice ?? initialLevel ?? 'all';
   const moduleId = (topicChoice ?? (moduleLink ? initialId : undefined)) || undefined;
+  const [, moduleKind, moduleTheme] = moduleId?.split('.') ?? [];
+  const lexiconTheme = moduleKind === 'LX' ? LEX_THEMES.find(theme => theme === moduleTheme) : undefined;
+  const moduleOption = lexiconTheme ? undefined : moduleId;
   const levelTopics = useMemo(() => {
     if (level === 'all') return topics;
     const ids = new Set(words.filter(word => dictionaryWordLevel(word) === level).map(word => word.moduleId));
@@ -153,14 +156,18 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
             setLimit(pageSize);
           }}>{filters[item]}</Button>)}
       </div>
-      {!customOnly && (levelTopics.length > 0 || moduleId) && <label className="rl-dictionary-options">
+      {!customOnly && lexiconTheme && <div className="rl-dictionary-options">
+        <span>Подборка · {LEX_THEME_LABELS[lexiconTheme]}</span>
+        <Button onClick={() => { setTopicChoice(''); setLimit(pageSize); }}>Сбросить подборку</Button>
+      </div>}
+      {!customOnly && (levelTopics.length > 0 || moduleOption) && <label className="rl-dictionary-options">
         Модуль
-        <select className="rl-ds-input" value={moduleId ?? ''} onChange={event => {
+        <select className="rl-ds-input" value={moduleOption ?? ''} onChange={event => {
           setTopicChoice(event.target.value);
           setLimit(pageSize);
         }}>
           <option value="">Все модули</option>
-          {moduleId && !levelTopics.some(topic => topic.id === moduleId) && <option value={moduleId}>{moduleId}</option>}
+          {moduleOption && !levelTopics.some(topic => topic.id === moduleOption) && <option value={moduleOption}>{moduleOption}</option>}
           {levelTopics.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
         </select>
       </label>}

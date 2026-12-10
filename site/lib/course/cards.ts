@@ -106,18 +106,41 @@ export function cardsCheckpointKey(accountScope:string,route=''){return cardsChe
 export function createCardsCheckpoint(accountScope:string,route:string,filters:CardFilters,cards:StudyCard[],now:number):CardsCheckpoint{
  return {version:1,accountScope,route,startedAt:now,filters:{...filters},cards:cards.map(card=>({id:card.id,content:JSON.stringify([card.ro,card.ru])})),eventIds:[],stopped:false};
 }
-export function restoreCardsCheckpoint(raw:string,accountScope:string,route:string,available:StudyCard[],events:readonly LearningEvent[],now:number){
+function readCardsCheckpoint(raw:string,accountScope:string,route:string,now:number){
  if(raw.length>60_000)return null;
  let saved:CardsCheckpoint;
  try{saved=JSON.parse(raw) as CardsCheckpoint;}catch{return null;}
  if(!saved||saved.version!==1||saved.accountScope!==accountScope||saved.route!==route||!Number.isFinite(saved.startedAt)||saved.startedAt>now+60_000||now-saved.startedAt>7*86400_000||typeof saved.stopped!=='boolean')return null;
  const f=saved.filters;
  if(!f||!['all','due','saved','custom','new'].includes(f.deck)||!['all','A0','A1','A2','B1','B2'].includes(f.level)||!['recognition','recall'].includes(f.mode)||typeof f.topic!=='string'||typeof f.query!=='string'||f.query.length>2000)return null;
- if (route || f.deck === 'new') {
-  const requested = initialCardFilters(route);
-  if (f.deck !== requested.deck || f.mode !== requested.mode) return null;
- }
  if(!Array.isArray(saved.cards)||saved.cards.length<1||saved.cards.length>12||!Array.isArray(saved.eventIds)||saved.eventIds.length>saved.cards.length*2||new Set(saved.eventIds).size!==saved.eventIds.length)return null;
+ return saved;
+}
+
+function checkpointMatchesRoute({filters}: CardsCheckpoint, route: string) {
+ const requested = initialCardFilters(route);
+ return filters.deck === requested.deck && filters.mode === requested.mode;
+}
+
+/** Older versions saved whatever deck was selected under the bare Cards URL. */
+export function migrateDefaultCardsCheckpoint(
+ storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>, accountScope: string, now: number,
+) {
+ const defaultKey = cardsCheckpointKey(accountScope);
+ const raw = storage.getItem(defaultKey);
+ const saved = raw && readCardsCheckpoint(raw, accountScope, '', now);
+ if (!saved || checkpointMatchesRoute(saved, '')) return;
+ const route = cardsRoute(saved.filters);
+ const targetKey = cardsCheckpointKey(accountScope, route);
+ if (!checkpointMatchesRoute(saved, route) || storage.getItem(targetKey) !== null) return;
+ storage.setItem(targetKey, JSON.stringify({ ...saved, route }));
+ storage.removeItem(defaultKey);
+}
+
+export function restoreCardsCheckpoint(raw:string,accountScope:string,route:string,available:StudyCard[],events:readonly LearningEvent[],now:number){
+ const saved = readCardsCheckpoint(raw, accountScope, route, now);
+ if (!saved || !checkpointMatchesRoute(saved, route)) return null;
+ const f = saved.filters;
  const current=new Map(available.map(card=>[card.id,card]));const chosen:StudyCard[]=[];
  for(const item of saved.cards){
   if(!item||typeof item.id!=='string'||typeof item.content!=='string')return null;

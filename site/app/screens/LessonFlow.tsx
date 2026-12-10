@@ -550,7 +550,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         </section>
         {!result && !waiting && ((exercise.hint && hint) || (help && languageHelp)) && <aside className="rl-lesson-sticker" aria-label="Подсказка к заданию">
           {exercise.hint && hint && <p className="rl-lesson-hint"><LessonPrompt text={exercise.hint} /></p>}
-          {help && languageHelp && <LessonLanguageHelp help={help} answers={exercise.answers}
+          {help && languageHelp && <LessonLanguageHelp help={help} exercise={exercise}
             dictionary={hintGrammar && 'words' in hintGrammar ? hintGrammar.words : undefined} />}
           {showWordHelp && hintGrammar && 'failed' in hintGrammar && <div>
             <p role="status">Не удалось загрузить грамматику.</p>

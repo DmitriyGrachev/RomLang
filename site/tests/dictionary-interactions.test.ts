@@ -93,6 +93,8 @@ test('dictionary filters modules and lexical themes and keeps pagination, search
     if (path === '/content/dict/A1.json') return Promise.resolve(Response.json({
       words: [
         { ...first, id: 'LX.A0.0001', word: 'casă', ru: 'дом', level: 'A0', theme: 'home', moduleId: 'A1.LX.home' },
+        { ...first, id: 'LX.A0.0002', word: 'tenis', ru: 'теннис', level: 'A0', theme: 'leisure-sport', moduleId: 'A1.LX.leisure-sport' },
+        { ...first, id: 'LX.A1.0001', word: 'alergare', ru: 'бег', level: 'A1', theme: 'leisure-sport', moduleId: 'A1.LX.leisure-sport' },
       ],
       recall: [],
     }));
@@ -206,6 +208,31 @@ test('dictionary filters modules and lexical themes and keeps pagination, search
     assert.deepEqual(elements(renderModule(), SayButton).map(node => node.props.label), ['Послушать: port']);
   } finally {
     moduleScreen.unmount();
+  }
+
+  const lexiconScreen = mount();
+  const renderLexicon = () => lexiconScreen.render(DictionaryPage, {
+    learning, navigate: () => {}, initialId: 'A1.LX.leisure-sport',
+  });
+  try {
+    renderLexicon();
+    lexiconScreen.commit();
+    await setImmediate();
+    const linked = renderLexicon();
+    assert.deepEqual(elements(linked, SayButton).map(node => node.props.label),
+      ['Послушать: tenis', 'Послушать: alergare']);
+    assert(elements(linked, 'span').some(node =>
+      Children.toArray(node.props.children).join('') === 'Подборка · Досуг и спорт'));
+    const [level, , moduleFilter] = elements(linked, 'select');
+    assert(!elements(moduleFilter.props.children, 'option').some(option =>
+      option.props.value === 'A1.LX.leisure-sport'));
+    level.props.onChange!({ target: { value: 'A0' } });
+    assert.deepEqual(elements(renderLexicon(), SayButton).map(node => node.props.label), ['Послушать: tenis']);
+    button(renderLexicon(), 'Сбросить подборку')();
+    assert.deepEqual(elements(renderLexicon(), SayButton).map(node => node.props.label),
+      ['Послушать: casă', 'Послушать: tenis']);
+  } finally {
+    lexiconScreen.unmount();
   }
 });
 

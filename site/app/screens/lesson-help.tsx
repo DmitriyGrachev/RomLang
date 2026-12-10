@@ -33,12 +33,12 @@ export function lessonLanguageHelp(exercise: DeepExercise, chapterId: string, ma
   if (support.words.length || support.phrases.length || translation) return {...support, translation};
 }
 
-export function LessonLanguageHelp({help, dictionary, answers = []}: {
+export function LessonLanguageHelp({help, dictionary, exercise}: {
   help: Help;
   dictionary?: readonly WordEntry[];
-  answers?: readonly string[];
+  exercise?: Pick<DeepExercise, 'kind' | 'choices' | 'answers'>;
 }) {
-  const mask = lessonAnswerMask(answers);
+  const mask = lessonAnswerMask((exercise?.kind === 'choice' ? exercise.choices : exercise?.answers) ?? []);
   return <div className="rl-lesson-hint">
     {help.translation && <p>{help.translation}</p>}
     {help.phrases.length > 0 && <dl className="rl-lesson-vocabulary" aria-label="Перевод фраз">

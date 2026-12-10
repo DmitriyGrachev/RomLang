@@ -4,7 +4,7 @@ import test from 'node:test';
 import {setImmediate} from 'node:timers/promises';
 import {Children, isValidElement, type ReactElement, type ReactNode} from 'react';
 import type {Learning} from '../app/components/useLearning';
-import {cardsCheckpointKey, newCardsRoute} from '../lib/course/cards.ts';
+import {cardsCheckpointKey, collectCards, createCardsCheckpoint, initialCardFilters, newCardsRoute} from '../lib/course/cards.ts';
 import {emptySnapshot} from '../lib/course/records.ts';
 import {mount} from './fixtures/lesson-hook-harness.mjs';
 
@@ -13,7 +13,9 @@ const {default: CardsView} = await import('../app/components/CardsView.tsx');
 
 type Element = ReactElement<{
   children?: ReactNode; htmlFor?: string; id?: string;
+  className?: string; value?: string; open?: boolean;
   onClick?: () => void; onChange?: (event: { target: { value: string } }) => void;
+  onToggle?: (event: { currentTarget: { open: boolean } }) => void;
 }>;
 function elements(tree: ReactNode): Element[] {
   return Children.toArray(tree).flatMap(node => isValidElement<Element['props']>(node)
@@ -38,6 +40,7 @@ test('switching from new words to saved written recall resumes that round after 
     sessionStorage: {
       getItem: (key: string) => storage.get(key) ?? null,
       setItem: (key: string, value: string) => storage.set(key, value),
+      removeItem: (key: string) => storage.delete(key),
     },
   };
   const restorations = Object.entries(globals).map(([name, value]) => {
@@ -48,6 +51,11 @@ test('switching from new words to saved written recall resumes that round after 
   const accountScope = 'cards-account';
   const snapshot = emptySnapshot();
   snapshot.savedWords = ['A1.d001', 'A1.d002'];
+  snapshot.customCards['custom.old'] = {id: 'custom.old', ro: 'ibric', ru: 'турка', example: '', deleted: false};
+  const defaultKey = cardsCheckpointKey(accountScope);
+  const legacy = createCardsCheckpoint(accountScope, '', initialCardFilters('custom~recall'),
+    collectCards([], snapshot.customCards), Date.now());
+  storage.set(defaultKey, JSON.stringify(legacy));
   const learning = {
     accountScope, snapshot, status: 'saved', whenQueued: async () => true, receipts: async () => [],
   } as unknown as Learning;
@@ -87,7 +95,12 @@ test('switching from new words to saved written recall resumes that round after 
 
   let screen = openCards();
   t.after(() => { screen.unmount(); restorations.forEach(restore => restore()); });
-  click(await screen.ready(), 'Новые слова');
+  const defaults = await screen.ready();
+  assert.equal(id, undefined);
+  assert(!elements(defaults).some(node => node.props.id === 'cards-answer'));
+  assert.equal(storage.has(defaultKey), false);
+  assert.equal(storage.has(cardsCheckpointKey(accountScope, 'custom~recall')), true);
+  click(defaults, 'Новые слова');
   assert.equal(id, newCardsRoute);
   click(await screen.ready(), 'Сохранённые');
   assert.equal(id, 'saved');
@@ -99,9 +112,32 @@ test('switching from new words to saved written recall resumes that round after 
     assert(node?.props.htmlFor);
     assert.equal(elements(node.props.children).find(element => element.type === 'select')?.props.id, node.props.htmlFor);
   }
-  click(setup, 'RU → RO · письменная проверка');
+  click(setup, '+ Своя карточка');
+  const editor = () => elements(screen.render()).find(node => node.props.className === 'cards-editor');
+  const word = () => elements(editor()?.props.children).find(node => node.type === 'input');
+  word()?.props.onChange?.({target: {value: 'scrisoare'}});
+  const editorTranslation = elements(editor()?.props.children).filter(node => node.type === 'input')[1];
+  assert(editorTranslation?.props.onChange);
+  editorTranslation.props.onChange({target: {value: 'черновик'}});
+  const importer = () => elements(screen.render()).find(node => node.props.className === 'cards-import');
+  const csv = 'ro,ru\nfelinar,фонарь у дома';
+  const importBox = importer();
+  assert(importBox?.props.onToggle);
+  importBox.props.onToggle({currentTarget: {open: true}});
+  const input = elements(importer()?.props.children).find(node => node.type === 'textarea');
+  assert(input?.props.onChange);
+  input.props.onChange({target: {value: csv}});
+  click(importer(), 'Проверить и показать предпросмотр');
+  click(screen.render(), 'RU → RO · письменная проверка');
   assert.equal(id, 'saved~recall');
-  click(await screen.ready(), /^Начать · /);
+  const recallSetup = await screen.ready();
+  const draftFields = elements(editor()?.props.children).filter(node => node.type === 'input');
+  assert.deepEqual(draftFields.map(node => node.props.value), ['scrisoare', 'черновик']);
+  const preview = importer();
+  assert.equal(preview?.props.open, true);
+  assert.equal(elements(preview?.props.children).find(node => node.type === 'textarea')?.props.value, csv);
+  assert(elements(preview?.props.children).some(node => node.props.className === 'cards-import-preview'));
+  click(recallSetup, /^Начать · /);
   assert(elements(screen.render()).some(node => node.props.id === 'cards-answer'));
   await setImmediate();
   const raw = storage.get(cardsCheckpointKey(accountScope, 'saved~recall'));

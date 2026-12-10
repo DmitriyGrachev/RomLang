@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cardsCheckpointKey,createCardsCheckpoint,initialCardFilters,restoreCardsCheckpoint} from '../lib/course/cards.ts';
+import {cardsCheckpointKey,createCardsCheckpoint,initialCardFilters,migrateDefaultCardsCheckpoint,restoreCardsCheckpoint} from '../lib/course/cards.ts';
 import type {StudyCard} from '../lib/course/cards.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
@@ -43,10 +43,37 @@ test('account changes, deleted or edited cards, missing history and forged order
  assert.equal(restoreCardsCheckpoint(raw,'account','saved~recall',cards,events,now+8*86400_000),null);
 });
 
-test('an explicit due CTA never restores a different deck or direction while the default collection stays flexible',()=>{
+test('every route requires its own deck and direction, including the bare Cards route',()=>{
  const altered=createCardsCheckpoint('account','due~recall',initialCardFilters('all~recognition'),cards,now);
  assert.equal(restoreCardsCheckpoint(JSON.stringify(altered),'account','due~recall',cards,[],now),null);
- const flexible=createCardsCheckpoint('account','',initialCardFilters('custom~recall'),cards,now);
- assert.equal(restoreCardsCheckpoint(JSON.stringify(flexible),'account','',cards,[],now)?.checkpoint.filters.mode,'recall');
- assert.equal(restoreCardsCheckpoint(JSON.stringify(flexible),'account','',cards,[],now)?.checkpoint.filters.deck,'custom');
+ const legacy=createCardsCheckpoint('account','',initialCardFilters('custom~recall'),cards,now);
+ assert.equal(restoreCardsCheckpoint(JSON.stringify(legacy),'account','',cards,[],now),null);
+ const defaults=createCardsCheckpoint('account','',initialCardFilters(),cards,now);
+ assert.deepEqual(restoreCardsCheckpoint(JSON.stringify(defaults),'account','',cards,[],now)?.round.pending,['a','b']);
+});
+
+test('a legacy default checkpoint moves to its matching route without overwriting an existing round',()=>{
+ const legacy=createCardsCheckpoint('account','',initialCardFilters('custom~recall'),cards,now);
+ legacy.eventIds=['one'];
+ const defaultKey=cardsCheckpointKey('account');
+ const targetKey=cardsCheckpointKey('account','custom~recall');
+ const map=new Map([[defaultKey,JSON.stringify(legacy)]]);
+ const storage={
+  getItem:(key:string)=>map.get(key)??null,
+  setItem:(key:string,value:string)=>map.set(key,value),
+  removeItem:(key:string)=>map.delete(key),
+ };
+ const existing=createCardsCheckpoint('account','custom~recall',initialCardFilters('custom~recall'),cards.slice(1),now);
+ storage.setItem(targetKey,JSON.stringify(existing));
+ migrateDefaultCardsCheckpoint(storage,'account',now);
+ assert.equal(storage.getItem(targetKey),JSON.stringify(existing));
+ assert.equal(storage.getItem(defaultKey),JSON.stringify(legacy));
+ storage.removeItem(targetKey);
+ migrateDefaultCardsCheckpoint(storage,'account',now);
+ assert.equal(storage.getItem(defaultKey),null);
+ const moved=storage.getItem(targetKey);
+ assert(moved);
+ const resumed=restoreCardsCheckpoint(moved,'account','custom~recall',cards,[event('one','a',true)],now+100);
+ assert.deepEqual(resumed?.round.pending,['b']);
+ assert.deepEqual(resumed?.checkpoint.eventIds,['one']);
 });

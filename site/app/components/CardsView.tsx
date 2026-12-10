@@ -1,10 +1,10 @@
 'use client';
-import {useEffect,useId,useMemo,useRef,useState} from 'react';
+import {useEffect,useId,useMemo,useRef,useState,type Dispatch,type ReactNode,type SetStateAction} from 'react';
 import {dictionary,modules,wordRecallMap} from '../../lib/course/data';
 import {russianCount} from '../../lib/course/curriculum';
 import {academyUnits} from '../../lib/course/academy';
 import {LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, type LexLevel} from '../../lib/course/lexicon';
-import {cardOutcomeFromEvent,cardsCheckpointKey,cardsRoute,clampCardOffset,collectCards,createCardsCheckpoint,filterCards,initialCardFilters,rateCard,restoreCardsCheckpoint,startCardsRound,stopCardsRound,summarizeCardsRound} from '../../lib/course/cards';
+import {cardOutcomeFromEvent,cardsCheckpointKey,cardsRoute,clampCardOffset,collectCards,createCardsCheckpoint,filterCards,initialCardFilters,migrateDefaultCardsCheckpoint,rateCard,restoreCardsCheckpoint,startCardsRound,stopCardsRound,summarizeCardsRound} from '../../lib/course/cards';
 import type {CardFilters,CardRoundOutcome,CardsCheckpoint,CardsRound,StudyCard} from '../../lib/course/cards';
 import {exportCustomCardsCsv,MAX_CARD_IMPORT_BYTES,MAX_CARD_IMPORT_ROWS,previewCardImport} from '../../lib/course/card-import';
 import type {CardDelimiter} from '../../lib/course/card-import';
@@ -21,7 +21,7 @@ const pageSize=12;
 const moduleNames=new Map([...modules.map(module=>[module.id,module.title] as [string,string]),...academyUnits.map(unit=>[unit.level+'.ACA.'+unit.id.split('.').at(-1),unit.title] as [string,string])]);
 function dueLabel(date:string|undefined){return date?new Date(date).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'ещё нет срока'}
 
-function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:number)=>void}){
+function useCardsImport(learning: Learning){
  const [source,setSource]=useState('');
  const [delimiter,setDelimiter]=useState<CardDelimiter|'auto'>('auto');
  const [previewSource,setPreviewSource]=useState<string|null>(null);
@@ -30,6 +30,7 @@ function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:
  const [fileName,setFileName]=useState('');
  const [reading,setReading]=useState(false);
  const [importing,setImporting]=useState(false);
+ const [open,setOpen]=useState(false);
  const importingRef=useRef(false);
  const fileReadRef=useRef(0);
  const preview=useMemo(()=>previewSource===null?null:previewCardImport(previewSource,dictionary,learning.snapshot.customCards,delimiter==='auto'?undefined:delimiter),[previewSource,learning.snapshot.customCards,delimiter]);
@@ -47,7 +48,7 @@ function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:
   }catch{if(token===fileReadRef.current)setProblem('Не удалось прочитать файл. Попробуйте вставить его текст.');}
   finally{if(token===fileReadRef.current)setReading(false);}
  };
- const importReady=()=>{
+ const importReady=(onImported:(count:number)=>void)=>{
   if(importingRef.current||!preview?.ready.length||preview.errors.length||learning.status==='loading')return;
   const fresh=previewCardImport(source,dictionary,learning.snapshot.customCards,delimiter==='auto'?undefined:delimiter);
   if(fresh.errors.length||JSON.stringify(fresh.ready.map(row=>cardIdentity(row.draft)))!==JSON.stringify(preview.ready.map(row=>cardIdentity(row.draft)))){
@@ -69,7 +70,9 @@ function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:
    setResult(`Подготовлен CSV: ${russianCount(ownCount,['карточка','карточки','карточек'])} — слово, перевод и пример. История повторений остаётся в аккаунте.`);setProblem('');
   }catch{setProblem('Не удалось подготовить CSV. Попробуйте ещё раз.');}
  };
- return <details className="cards-import">
+ function renderImport(onImported: (count: number) => void) {
+  return <details className="cards-import" open={open}
+  onToggle={event => setOpen(event.currentTarget.open)}>
   <summary>Импорт и экспорт своих карточек</summary>
   <div className="cards-import-content">
    <h2>Слова из вашей таблицы</h2>
@@ -84,11 +87,13 @@ function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:
     <h3>Предпросмотр</h3>
     {preview.errors.map(message=><p className="error-text" role="alert" key={message}>{message}</p>)}
     {preview.rows.length>0&&<><p>Новых: <b>{preview.ready.length}</b> · совпадений: <b>{preview.rows.filter(row=>row.status==='duplicate').length}</b> · с ошибками: <b>{preview.rows.filter(row=>row.status==='error').length}</b></p><div className="cards-table-scroll" role="region" aria-label="Строки импорта" tabIndex={0}><table><thead><tr><th scope="col">Строка</th><th scope="col">RO</th><th scope="col">RU</th><th scope="col">Пример</th><th scope="col">Результат проверки</th></tr></thead><tbody>{preview.rows.map(row=><tr key={row.line} className={'cards-import-row '+row.status}><th scope="row">{row.line}</th><td lang="ro">{row.draft.ro||'—'}</td><td>{row.draft.ru||'—'}</td><td>{row.draft.example||'—'}</td><td><strong>{row.status==='ready'?'Новая':row.status==='duplicate'?'Совпадение':'Исправить'}</strong><span>{row.message}</span></td></tr>)}</tbody></table></div></>}
-    <button type="button" className="button green" disabled={!preview.ready.length||!!preview.errors.length||importing||learning.status==='loading'} onClick={importReady}>{importing?'Добавляем…':`Добавить только новые · ${preview.ready.length}`}</button>
+    <button type="button" className="button green" disabled={!preview.ready.length||!!preview.errors.length||importing||learning.status==='loading'} onClick={()=>importReady(onImported)}>{importing?'Добавляем…':`Добавить только новые · ${preview.ready.length}`}</button>
    </section>}
    {problem&&<p className="error-text" role="alert">{problem}</p>}{result&&<p className="cards-note" role="status">{result}</p>}
   </div>
- </details>;
+  </details>;
+ }
+ return renderImport;
 }
 
 type CardsViewProps={learning:Learning;navigate:(page:string,id?:string,options?:{replace?:boolean})=>void;id?:string};
@@ -96,6 +101,9 @@ type CardSelection = { filters: CardFilters; notice: string };
 type CardsRouteProps = CardsViewProps & {
  selection?: CardSelection;
  changeRoute: (route: string, selection: CardSelection) => void;
+ editor: Editor | null;
+ setEditor: Dispatch<SetStateAction<Editor | null>>;
+ renderImport: (onImported: (count: number) => void) => ReactNode;
 };
 export default function CardsView(props:CardsViewProps){
  if(props.learning.status==='loading')return <section className="cards-view"><h1>Карточки</h1><p className="cards-note" role="status">Загружаем ваши карточки и сохранённый подход…</p></section>;
@@ -105,8 +113,11 @@ export default function CardsView(props:CardsViewProps){
 
 function CardsAccount(props: CardsViewProps) {
  const [selection, setSelection] = useState<(CardSelection & { route: string })>();
+ const [editor, setEditor] = useState<Editor | null>(null);
+ const renderImport = useCardsImport(props.learning);
  const route = props.id ?? '';
  return <CardsRecovery key={route} {...props} selection={selection?.route === route ? selection : undefined}
+  editor={editor} setEditor={setEditor} renderImport={renderImport}
   changeRoute={(nextRoute, next) => {
    setSelection({ route: nextRoute, ...next });
    props.navigate('cards', nextRoute || undefined, { replace: true });
@@ -116,13 +127,19 @@ function CardsAccount(props: CardsViewProps) {
 function CardsRecovery(props:CardsRouteProps){
  const {learning,id}=props;
  const key=learning.accountScope?cardsCheckpointKey(learning.accountScope,id??''):null;
+ const accountScope = learning.accountScope;
+ useEffect(() => {
+  if (!accountScope) return;
+  try { migrateDefaultCardsCheckpoint(sessionStorage, accountScope, Date.now()); }
+  catch { /* A storage failure leaves the old checkpoint available for a later attempt. */ }
+ }, [accountScope]);
  const {result,retry}=useRoundReceipts(key,'eventIds',60_000,24,learning.receipts,learning.status==='error'?learning.retry:undefined);
  if(result instanceof Error)return <section className="cards-view"><h1>Карточки</h1><p role="alert">{result.message}</p><button onClick={retry}>Повторить загрузку</button></section>;
  if(!result)return <section className="cards-view"><h1>Карточки</h1><p role="status">Загружаем сохранённый подход…</p></section>;
  return <CardsWorkspace {...props} checkpoint={result}/>;
 }
 
-function CardsWorkspace({learning,navigate,id,selection,changeRoute,checkpoint}:CardsRouteProps&{checkpoint:{raw:string|null;events:LearningEvent[]}}){
+function CardsWorkspace({learning,navigate,id,selection,changeRoute,checkpoint,editor,setEditor,renderImport}:CardsRouteProps&{checkpoint:{raw:string|null;events:LearningEvent[]}}){
  const s=learning.snapshot;
  const routeId=id??'';
  const cards=useMemo(()=>collectCards(dictionary,s.customCards,s.wordContexts),[s.customCards,s.wordContexts]);
@@ -145,7 +162,6 @@ function CardsWorkspace({learning,navigate,id,selection,changeRoute,checkpoint}:
  const [revealed,setRevealed]=useState(false);
  const [answer,setAnswer]=useState('');
  const [feedback,setFeedback]=useState<(Grade&{assisted:boolean})|null>(null);
- const [editor,setEditor]=useState<Editor|null>(null);
  const [managePage,setManagePage]=useState(0);
  const [error,setError]=useState('');
  const [notice,setNotice]=useState(()=>restoration.restored?(restoration.restored.round.pending.length?'Продолжаем сохранённый подход. Уже записанные ответы учтены.':'Восстановлен результат предыдущего подхода.'):(selection?.notice??''));
@@ -330,7 +346,7 @@ function CardsWorkspace({learning,navigate,id,selection,changeRoute,checkpoint}:
    <div className="button-row"><button className="button green" onClick={chooseAgain}>Выбрать подборку</button>{round.deferred.length>0&&<button className="button outline" onClick={()=>start(roundCards.filter(card=>round.deferred.includes(card.id)))}>Новый подход для оставшихся</button>}</div>
   </div>}
   {editor&&!round&&<form className="cards-editor" onSubmit={event=>{event.preventDefault();saveCustom()}}><h2>{editor.id?'Изменить свою карточку':'Новая карточка'}</h2><p>Изменение слова или перевода начнёт его историю повторений заново.</p><label>Слово / форма на румынском<input lang="ro" required maxLength={200} value={editor.ro} onChange={event=>setEditor({...editor,ro:event.target.value})}/></label><label>Перевод на русский<input lang="ru" required maxLength={400} value={editor.ru} onChange={event=>setEditor({...editor,ru:event.target.value})}/></label><label>Пример на румынском · необязательно<textarea lang="ro" maxLength={1000} value={editor.example} onChange={event=>setEditor({...editor,example:event.target.value})}/></label><div className="button-row"><button className="button green" disabled={!editor.ro.trim()||!editor.ru.trim()||busy}>Сохранить карточку</button><button type="button" className="text-button" onClick={()=>{setEditor(null);setError('')}}>Отмена</button></div></form>}
-  {!round&&<CardsImport learning={learning} onImported={count=>{configure({deck:'custom',level:'all',topic:'all',query:''},`В свою колоду добавлено: ${count}.`);setEditor(null)}}/>}
+  {!round&&renderImport(count=>{configure({deck:'custom',level:'all',topic:'all',query:''},`В свою колоду добавлено: ${count}.`);setEditor(null)})}
   {!round&&own.length>0&&<details className="cards-manage"><summary>Управление своими карточками · {own.length}</summary><ul>{own.slice(managePage*pageSize,(managePage+1)*pageSize).map(card=><li key={card.id}><div><strong lang="ro">{card.ro}</strong><span>{card.ru}</span></div><div><button className="text-button" aria-label={`Изменить карточку ${card.ro}`} onClick={()=>{setEditor({id:card.id,ro:card.ro,ru:card.ru,example:card.example});setError('')}}>Изменить</button><button className="text-button" aria-label={`Удалить карточку ${card.ro}`} onClick={()=>deleteCustom(card.id)}>Удалить</button></div></li>)}</ul>{own.length>pageSize&&<div className="cards-pagination"><button className="text-button" disabled={managePage===0} onClick={()=>setManagePage(value=>Math.max(0,value-1))}>← Назад</button><span>Страница {managePage+1}</span><button className="text-button" disabled={(managePage+1)*pageSize>=own.length} onClick={()=>setManagePage(value=>value+1)}>Далее →</button></div>}</details>}
   {error&&<p className="error-text" role="alert">{error}</p>}{notice&&<p role="status" className="cards-note">{notice}</p>}{cursorNotice&&<p className="cards-note" role="status">{cursorNotice}</p>}<div className="cards-save"><span role="status">{status}</span>{(learning.status==='error'||learning.status==='signin')&&<button className="text-button" onClick={()=>void learning.retry()}>Повторить сохранение</button>}</div>
  </section>;

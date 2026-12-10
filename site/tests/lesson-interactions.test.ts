@@ -359,10 +359,26 @@ test('the student plural stays hidden in the grammar and word note for the actua
   const help = lessonLanguageHelp(exercise, chapter.id, await loadLessonLanguage());
   assert(help);
   const dictionary = await loadDictionaryWords();
-  const markup = renderToStaticMarkup(LessonLanguageHelp({help, dictionary, answers: exercise.answers}));
+  const markup = renderToStaticMarkup(LessonLanguageHelp({help, dictionary, exercise}));
   assert.match(markup, /studént · м\. р\. · мн\. ч\. …/);
   assert.match(markup, /Формы: un student \/ doi …/);
   assert.doesNotMatch(markup, /studenți/iu);
+});
+
+test('choice word help masks notes for both Ana and citește', async () => {
+  const exercise = original.exercises.find(item => item.id === 'G.A0.01.practice.intro.03')!;
+  const help = lessonLanguageHelp(exercise, original.id, await loadLessonLanguage());
+  assert(help);
+  const dictionary = await loadDictionaryWords();
+  const markup = renderToStaticMarkup(LessonLanguageHelp({help, dictionary, exercise}));
+  const notes = [...markup.matchAll(/<p class="ro-lookup-note">(.*?)<\/p>/g)].map(match => match[1]);
+  assert.equal(notes.length, 2);
+  assert.match(notes[0], /Женское имя\. В … este aici именно …/u);
+  assert.match(notes[1], /Dan … — Дан читает/u);
+  assert.doesNotMatch(notes.join(' '), /\bAna\b|citește/iu);
+  assert.equal(renderToStaticMarkup(LessonLanguageHelp({
+    help, dictionary, exercise: {...exercise, answers: ['Ana']},
+  })), markup);
 });
 
 test('PracticeRun and LessonRun send matching help, attempt and review payloads across reopen and changed receipts', async () => {
