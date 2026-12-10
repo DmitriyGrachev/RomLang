@@ -36894,14 +36894,14 @@
     },
     {
       "word": "caut",
-      "ru": "ищу; ищут",
+      "ru": "ищу",
       "note": "",
       "scope": "G.A2.19",
       "source": "content/deep/A2.json"
     },
     {
       "word": "vinde",
-      "ru": "продаёт; продавать",
+      "ru": "продаёт",
       "note": "",
       "scope": "G.A2.19",
       "source": "content/deep/A2.json"
@@ -37148,6 +37148,230 @@
       "word": "le",
       "ru": "их (ж. / ср.) или им",
       "note": "Прямой объект мн. женского/среднего рода либо дательный мн. любого рода.",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "aici",
+      "ru": "здесь",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "vecina",
+      "ru": "соседка",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "medic",
+      "ru": "врач",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "magazin",
+      "ru": "магазин",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "trenul",
+      "ru": "поезд",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "prieten",
+      "ru": "друг",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "nouă",
+      "ru": "новая",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "camera",
+      "ru": "комната; номер",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "balcon",
+      "ru": "балкон",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "biletul",
+      "ru": "билет",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "ieftin",
+      "ru": "дешёвый",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "aproape",
+      "ru": "близко",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "luminos",
+      "ru": "светлый",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "hotelul",
+      "ru": "отель",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "fișa",
+      "ru": "бланк; карточка",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "masa",
+      "ru": "стол (определённая форма)",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "stația",
+      "ru": "остановка",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "firma",
+      "ru": "компания",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "pâine",
+      "ru": "хлеб",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "fiul",
+      "ru": "сын",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "fiica",
+      "ru": "дочь",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "copiii",
+      "ru": "дети",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "cărți",
+      "ru": "книги",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "cheia",
+      "ru": "ключ",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "drumul",
+      "ru": "дорога, путь",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "ziua",
+      "ru": "день",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "unde",
+      "ru": "где; куда, по контексту",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "o",
+      "ru": "её; в прошедшем am citit-o пишется через дефис",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "îi",
+      "ru": "их (муж. род, мн. ч.); ему / ей (кому?)",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "căruia",
+      "ru": "которому (муж. или сред. род, ед. ч.)",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "căreia",
+      "ru": "которой (кому?)",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "cărora",
+      "ru": "которым (кому?)",
+      "note": "",
       "scope": "G.A2.19",
       "source": "content/deep/A2.json"
     },
@@ -98250,8 +98474,8 @@
       "source": "content/deep/A2.json"
     },
     {
-      "word": "Acesta este trenul care pleacă la zece.",
-      "ru": "Это поезд, который отправляется в десять.",
+      "word": "Văd casele care au grădină.",
+      "ru": "Я вижу дома, у которых есть сад.",
       "note": "",
       "scope": "G.A2.19",
       "source": "content/deep/A2.json"
@@ -98264,8 +98488,15 @@
       "source": "content/deep/A2.json"
     },
     {
-      "word": "Filmul pe care îl văd este românesc.",
-      "ru": "Фильм, который я смотрю, румынский.",
+      "word": "Omul pe care îl văd este medic.",
+      "ru": "Мужчина, которого я вижу, врач.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Pantofii pe care îi port sunt comozi.",
+      "ru": "Туфли, которые я ношу, удобные.",
       "note": "",
       "scope": "G.A2.19",
       "source": "content/deep/A2.json"
@@ -98273,6 +98504,13 @@
     {
       "word": "Mesajele pe care le primesc sunt scurte.",
       "ru": "Сообщения, которые я получаю, короткие.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Fișa pe care am completat-o este pe masă.",
+      "ru": "Бланк, который я заполнил, на столе.",
       "note": "",
       "scope": "G.A2.19",
       "source": "content/deep/A2.json"
@@ -98292,8 +98530,197 @@
       "source": "content/deep/A2.json"
     },
     {
-      "word": "Aceasta este școala unde învăț.",
-      "ru": "Это школа, где я учусь.",
+      "word": "Camera în care stau are balcon.",
+      "ru": "В комнате, в которой я остановился, есть балкон.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Colega cu care lucrez vorbește românește.",
+      "ru": "Коллега, с которой я работаю, говорит по-румынски.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Stația la care cobor este aproape.",
+      "ru": "Остановка, на которой я выхожу, близко.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Filmul despre care vorbim este românesc.",
+      "ru": "Фильм, о котором мы говорим, румынский.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Firma pentru care lucrez este în Brașov.",
+      "ru": "Компания, на которую я работаю, находится в Брашове.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Omul de la care cumpăr pâine locuiește aici.",
+      "ru": "Мужчина, у которого я покупаю хлеб, живёт здесь.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Omul al cărui fiu studiază aici este medic.",
+      "ru": "Мужчина, чей сын здесь учится, врач.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Femeia ale cărei cărți sunt pe masă locuiește aici.",
+      "ru": "Женщина, чьи книги лежат на столе, живёт здесь.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Femeia căreia i-am dat cheia locuiește aici.",
+      "ru": "Женщина, которой я дал ключ, живёт здесь.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Colegii cărora le scriu lucrează aici.",
+      "ru": "Коллеги, которым я пишу, работают здесь.",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a locui",
+      "ru": "жить, проживать",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a pleca",
+      "ru": "уезжать, отправляться",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a aștepta",
+      "ru": "ждать",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a vorbi",
+      "ru": "говорить",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a citi",
+      "ru": "читать",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a purta",
+      "ru": "носить (об одежде и обуви)",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a cumpăra",
+      "ru": "покупать",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a completa",
+      "ru": "заполнять",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a coborî",
+      "ru": "спускаться; выходить из транспорта",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a da",
+      "ru": "давать",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a scrie",
+      "ru": "писать",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a studia",
+      "ru": "учиться, изучать",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a vizita",
+      "ru": "посещать",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "pe care",
+      "ru": "которого; которую; который; которые (в модели прямого дополнения)",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "i-am dat",
+      "ru": "я дал ему / ей",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "al cărui",
+      "ru": "чей; a cărui — чья, с опорным словом муж. или сред. рода",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a cărei",
+      "ru": "чья, с опорным словом жен. рода",
+      "note": "",
+      "scope": "G.A2.19",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "ai căror",
+      "ru": "чьи, с опорным словом во мн. ч. и муж. родом того, что принадлежит",
       "note": "",
       "scope": "G.A2.19",
       "source": "content/deep/A2.json"
