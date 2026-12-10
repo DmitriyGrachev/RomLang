@@ -330,6 +330,15 @@ test('monosyllables with non-syllabic final i allow stress to be unmarked', () =
   assert.deepEqual(problems('ochi', 'ochí', 'verb'), []);
 });
 
+test('mouse is monosyllabic despite its silent final e', () => {
+  const errors: string[] = [];
+  checkStress({lemma: 'mouse', stress: 'mouse', pos: 'noun'}, (message: string) => errors.push(message));
+  assert.equal(errors.length, 0);
+
+  checkStress({lemma: 'muze', stress: 'muze', pos: 'noun'}, (message: string) => errors.push(message));
+  assert.equal(errors.length, 1);
+});
+
 test('vin as a noun has its own entry alongside the original form of veni', () => {
   const wine = wordMap.get('LX.A1.0174')!;
   const verbForm = wordMap.get('ACA.A1.15.w8')!;

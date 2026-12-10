@@ -35,6 +35,7 @@ const nonSyllabicFinalI = new Set([
 ]);
 function vowelGroups(word, pos) {
   const spelling = stripAcute(word).toLowerCase();
+  if (spelling === 'mouse') return 1; // Pronounced [maus], with a silent final e.
   const syllabic = pos !== 'verb' && nonSyllabicFinalI.has(spelling) ? spelling.slice(0, -1) : spelling;
   return (plain(syllabic).match(/[aeiouăâî]+/g) ?? []).length;
 }
