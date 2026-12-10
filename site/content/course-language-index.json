@@ -127889,6 +127889,1332 @@
       "source": "content/lexicon/A1.json"
     },
     {
+      "word": "Activitatea de azi începe la zece.",
+      "ru": "Сегодняшнее занятие начинается в десять.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Spune-mi adevărul, te rog.",
+      "ru": "Скажи мне правду, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Povestea este adevărată.",
+      "ru": "Это правдивая история.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Ana a zâmbit, iar fratele ei a făcut aidoma.",
+      "ru": "Ана улыбнулась, и её брат сделал то же самое.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Vorbea aiurea și nu răspundea la întrebare.",
+      "ru": "Он говорил невпопад и не отвечал на вопрос.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Îl ajut pe Dan să gătească.",
+      "ru": "Я помогаю Дану готовить.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Alcătuim o listă de cumpărături.",
+      "ru": "Мы составляем список покупок.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am vorbit cu o prietenă apropiată.",
+      "ru": "Я поговорила с близкой подругой.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Fii atent la ce scrie pe bilet.",
+      "ru": "Обрати внимание на то, что написано на билете.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Aplicația salvează automat textul.",
+      "ru": "Приложение автоматически сохраняет текст.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Ai înțeles bine întrebarea.",
+      "ru": "Ты правильно понял вопрос.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Și-a pus câștigul de la loterie în bancă.",
+      "ru": "Он положил выигрыш в лотерею в банк.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Compararea prețurilor ia timp.",
+      "ru": "Сравнение цен отнимает время.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Continui să citesc după pauză.",
+      "ru": "Я продолжаю читать после перерыва.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Alege forma corectă a verbului.",
+      "ru": "Выбери правильную форму глагола.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Cred că vine și Ana.",
+      "ru": "Думаю, Ана тоже придёт.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Vecinul de deasupra face zgomot.",
+      "ru": "Сосед сверху шумит.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Mâine decidem unde mergem.",
+      "ru": "Завтра решим, куда поедем.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Ce deosebire este între aceste două forme?",
+      "ru": "Какая разница между этими двумя формами?",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Merg des la bibliotecă.",
+      "ru": "Я часто хожу в библиотеку.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Avem două idei diferite.",
+      "ru": "У нас две разные идеи.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Nu știu ora exactă.",
+      "ru": "Я не знаю точного времени.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "A răspuns cu o voce fermă.",
+      "ru": "Она ответила твёрдым голосом.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am greșit la ultima întrebare.",
+      "ru": "Я ошибся в последнем вопросе.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am o întrebare importantă.",
+      "ru": "У меня важный вопрос.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Răspunsul tău este incomplet.",
+      "ru": "Твой ответ неполный.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "A fost o greșeală intenționată.",
+      "ru": "Это была намеренная ошибка.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Împing căruciorul spre casa de marcat.",
+      "ru": "Я толкаю тележку к кассе.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Încerc să deschid ușa.",
+      "ru": "Я пытаюсь открыть дверь.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Miza jocului e de zece lei.",
+      "ru": "Ставка в игре — десять леев.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Un prieten m-a ajutat la necaz.",
+      "ru": "Друг помог мне в беде.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Povestea asta nu are nicio noimă.",
+      "ru": "В этой истории нет никакого смысла.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Mi-am notat adresa pe o foaie.",
+      "ru": "Я записал адрес на листке.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Eu mă ocup de bilete.",
+      "ru": "Я занимаюсь билетами.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Furtuna a făcut pagube în sat.",
+      "ru": "Буря нанесла ущерб селу.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Din păcate, nu pot veni azi.",
+      "ru": "К сожалению, сегодня я не могу прийти.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Mi se pare că am mai citit cartea asta.",
+      "ru": "Мне кажется, я уже читал эту книгу.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am anunțat pierderea cardului.",
+      "ru": "Я сообщил о потере карты.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Avem un plan pentru weekend.",
+      "ru": "У нас есть план на выходные.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Este posibil să ajung mai târziu.",
+      "ru": "Возможно, я приеду позже.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Au răspuns pozitiv la propunere.",
+      "ru": "Они дали положительный ответ на предложение.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am nevoie de un răspuns precis.",
+      "ru": "Мне нужен точный ответ.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Intrarea principală este pe strada mare.",
+      "ru": "Главный вход находится на большой улице.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "I-am explicat problema colegului meu.",
+      "ru": "Я объяснил проблему своему коллеге.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Îți promit că îți scriu mâine.",
+      "ru": "Обещаю, что напишу тебе завтра.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am găsit o soluție rapidă.",
+      "ru": "Мы нашли быстрое решение.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Vestea s-a răspândit repede.",
+      "ru": "Новость быстро разошлась.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am citit trei pagini la rând.",
+      "ru": "Я прочитал три страницы подряд.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am urmat recomandarea medicului.",
+      "ru": "Я последовал рекомендации врача.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Maria a răspuns foarte repede.",
+      "ru": "Мария ответила очень быстро.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am vizitat ruinele cetății.",
+      "ru": "Мы посетили развалины крепости.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Câinele a rupt punga.",
+      "ru": "Собака порвала пакет.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Ești sigur că ai cheia?",
+      "ru": "Ты уверен, что ключ у тебя?",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Câinele are un simț al mirosului foarte bun.",
+      "ru": "У собаки очень хорошее обоняние.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "I-am povestit mamei despre situația mea.",
+      "ru": "Я рассказал маме о своей ситуации.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Avem nevoie de o masă solidă.",
+      "ru": "Нам нужен прочный стол.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Stabilirea datei întâlnirii a durat câteva zile.",
+      "ru": "На выбор даты встречи ушло несколько дней.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Nu avem suficient timp pentru tot.",
+      "ru": "У нас недостаточно времени на всё.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Nu știu unde este gara.",
+      "ru": "Я не знаю, где вокзал.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am trecut strada pe verde.",
+      "ru": "Я перешёл улицу на зелёный свет.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Ce urmează după acest exercițiu?",
+      "ru": "Что идёт после этого упражнения?",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am văzut urme de pași în zăpadă.",
+      "ru": "Я увидел следы на снегу.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Sunt alergic la nuci.",
+      "ru": "У меня аллергия на орехи.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am o alergie la polen.",
+      "ru": "У меня аллергия на пыльцу.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Când mă ridic, simt o ușoară amețeală.",
+      "ru": "Когда я встаю, у меня немного кружится голова.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am luat un analgezic pentru durerea de cap.",
+      "ru": "Я принял обезболивающее от головной боли.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Te aud, dar nu te văd.",
+      "ru": "Я тебя слышу, но не вижу.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Nu toate bacteriile sunt periculoase.",
+      "ru": "Не все бактерии опасны.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Mi-a ieșit o bășică la călcâi.",
+      "ru": "У меня на пятке появился волдырь.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Boala aceasta este contagioasă.",
+      "ru": "Эта болезнь заразна.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Are o boală cronică.",
+      "ru": "У него хроническая болезнь.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am dezinfectat rana.",
+      "ru": "Я продезинфицировал рану.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Folosesc un dezinfectant pentru mâini.",
+      "ru": "Я пользуюсь антисептиком для рук.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am probleme cu digestia.",
+      "ru": "У меня проблемы с пищеварением.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Mi-a apărut o erupție pe braț.",
+      "ru": "У меня на руке появилась сыпь.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Asistenta mi-a pus o fașă la mână.",
+      "ru": "Медсестра наложила мне бинт на руку.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Își spală fața cu apă rece.",
+      "ru": "Он умывается холодной водой.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Copilul are o stare febrilă.",
+      "ru": "У ребёнка лихорадочное состояние.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Mi-e frică de câini.",
+      "ru": "Я боюсь собак.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Nu se fumează aici.",
+      "ru": "Здесь не курят.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am greață de dimineață.",
+      "ru": "Меня тошнит с утра.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Cutiile acestea sunt grele.",
+      "ru": "Эти коробки тяжёлые.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Medicul spune că am o infecție la ureche.",
+      "ru": "Врач говорит, что у меня ушная инфекция.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Toată familia era îndurerată după pierderea bunicului.",
+      "ru": "Вся семья скорбела после смерти дедушки.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "A leșinat în autobuz.",
+      "ru": "Она потеряла сознание в автобусе.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Medicul poartă o mască.",
+      "ru": "Врач носит маску.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am mâncărimi pe spate.",
+      "ru": "У меня чешется спина.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Organismul are nevoie de apă.",
+      "ru": "Организму нужна вода.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Medicul a găsit puroi în rană.",
+      "ru": "Врач обнаружил гной в ране.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Medicul mi-a dat o rețetă.",
+      "ru": "Врач выписал мне рецепт.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Mi-am clătit nasul cu ser fiziologic.",
+      "ru": "Я промыл нос физраствором.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Mi-e somn după prânz.",
+      "ru": "После обеда мне хочется спать.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am acoperit rana cu tifon.",
+      "ru": "Я накрыл рану марлей.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Avea tricoul ud de transpirație.",
+      "ru": "Футболка у него промокла от пота.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Bunicii mei trăiesc la țară.",
+      "ru": "Мои бабушка и дедушка живут в деревне.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am cumpărat un unguent de la farmacie.",
+      "ru": "Я купил мазь в аптеке.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Mă ustură ochii de la fum.",
+      "ru": "У меня щиплет глаза от дыма.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Gripa este cauzată de un virus.",
+      "ru": "Причина гриппа — вирус.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Copilul a vomat după masă.",
+      "ru": "Ребёнка вырвало после еды.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Pisica m-a zgâriat pe mână.",
+      "ru": "Кошка поцарапала мне руку.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Șoferul a oprit pe acostament.",
+      "ru": "Водитель остановился на обочине.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Prezintă actul de identitate la ghișeu.",
+      "ru": "Предъяви удостоверение личности в окошке.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Trebuie să schimb anvelopa din față.",
+      "ru": "Мне нужно поменять переднюю шину.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Asfaltul e ud după ploaie.",
+      "ru": "Асфальт мокрый после дождя.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Autobuzul circulă pe banda din dreapta.",
+      "ru": "Автобус едет по правой полосе.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Am venit cu bicicleta.",
+      "ru": "Я приехал на велосипеде.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Caldarâmul e alunecos după ploaie.",
+      "ru": "После дождя мостовая скользкая.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Șoferul a claxonat de două ori.",
+      "ru": "Водитель дважды посигналил.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Stația e în fața clădirii.",
+      "ru": "Остановка находится перед зданием.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Coborârea de pe munte a durat o oră.",
+      "ru": "Спуск с горы занял час.",
+      "note": "",
+      "source": "content/lexicon/A2-01.json"
+    },
+    {
+      "word": "Șoferul a încetinit înainte de curbă.",
+      "ru": "Водитель сбавил скорость перед поворотом.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "O dală din trotuar s-a spart.",
+      "ru": "Одна из плит на тротуаре треснула.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Poliția a deviat traficul pe o altă stradă.",
+      "ru": "Полиция перенаправила движение на другую улицу.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Cele două străzi se intersectează lângă parc.",
+      "ru": "Эти две улицы пересекаются рядом с парком.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am lovit bordura și am îndoit janta.",
+      "ru": "Я задел бордюр и погнул диск колеса.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Apasă maneta de frână a bicicletei.",
+      "ru": "Нажми на ручку тормоза велосипеда.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Marcajele de pe șosea sunt greu de văzut.",
+      "ru": "Разметку на шоссе плохо видно.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am ales o rută de ocolire.",
+      "ru": "Мы выбрали объездной маршрут.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Drumul urcă în pantă spre sat.",
+      "ru": "Дорога идёт в гору к селу.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Pavajul din piață este din piatră.",
+      "ru": "На площади каменное покрытие.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "La intrare este o rampă pentru scaune rulante.",
+      "ru": "У входа есть пандус для инвалидных колясок.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am așteptat pe refugiul de tramvai.",
+      "ru": "Мы ждали на островке трамвайной остановки.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Șoferul a semnalizat înainte de a vira.",
+      "ru": "Водитель включил поворотник перед поворотом.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Trenul sosește la ora nouă.",
+      "ru": "Поезд прибывает в девять.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Ei locuiesc într-o suburbie a orașului.",
+      "ru": "Они живут в пригороде.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am pornit ștergătoarele când a început ploaia.",
+      "ru": "Я включил дворники, когда пошёл дождь.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Au tractat mașina până la garaj.",
+      "ru": "Машину отбуксировали до гаража.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Urcarea până la cabană a durat o oră.",
+      "ru": "Подъём до домика занял час.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am exersat accentuarea cuvintelor noi.",
+      "ru": "Мы потренировались ставить ударение в новых словах.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Ascult o poveste la radio.",
+      "ru": "Я слушаю историю по радио.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Citește avertismentul înainte de a porni aparatul.",
+      "ru": "Прочитай предупреждение, прежде чем включать прибор.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Nu cred bârfa despre vecinul nostru.",
+      "ru": "Я не верю сплетне о нашем соседе.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Sincere condoleanțe!",
+      "ru": "Примите мои искренние соболезнования!",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am încercat să o consolez pe Ana.",
+      "ru": "Я попытался утешить Ану.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am acceptat invitația din curtoazie.",
+      "ru": "Я принял приглашение из вежливости.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Discuția cu profesorul a durat zece minute.",
+      "ru": "Разговор с преподавателем длился десять минут.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Caietul are o etichetă cu numele meu.",
+      "ru": "На тетради наклейка с моим именем.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Propoziția se termină cu un semn de exclamație.",
+      "ru": "Предложение заканчивается восклицательным знаком.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Halal ajutor! Ai plecat când aveam nevoie de tine.",
+      "ru": "Хороша помощь! Ты ушёл, когда был мне нужен.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am recunoscut întrebarea după intonație.",
+      "ru": "Я понял по интонации, что это вопрос.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Părinții mă încurajează să învăț româna.",
+      "ru": "Родители поддерживают меня в изучении румынского.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am primit o înștiințare de la primărie.",
+      "ru": "Я получил уведомление из мэрии.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Directorul a avut o întrevedere cu părinții.",
+      "ru": "Директор встретился с родителями.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Actrița a repetat monologul înainte de spectacol.",
+      "ru": "Актриса отрепетировала монолог перед спектаклем.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "A mormăit ceva și a închis ușa.",
+      "ru": "Он что-то пробормотал и закрыл дверь.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "A murmurat câteva cuvinte pe care nu le-am înțeles.",
+      "ru": "Она пробормотала несколько слов, которых я не разобрал.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Vă mulțumim pentru ospitalitate.",
+      "ru": "Спасибо вам за гостеприимство.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Poftiți, intrați!",
+      "ru": "Пожалуйста, проходите!",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Ți-o prezint pe sora mea.",
+      "ru": "Познакомлю тебя с моей сестрой.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Bunica mi-a spus un proverb despre răbdare.",
+      "ru": "Бабушка сказала мне пословицу о терпении.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "A răcnit de durere.",
+      "ru": "Он взревел от боли.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am o rugăminte: închide ușa, te rog.",
+      "ru": "У меня просьба: закрой дверь, пожалуйста.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Servus, Ana! Ce mai faci?",
+      "ru": "Привет, Ана! Как поживаешь?",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am vorbit în șoaptă ca să nu trezim copilul.",
+      "ru": "Мы говорили шёпотом, чтобы не разбудить ребёнка.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Mi-a șoptit ceva la ureche.",
+      "ru": "Она шепнула мне что-то на ухо.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Vântul șuieră printre copaci.",
+      "ru": "Ветер свистит между деревьями.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Tata a ținut un toast pentru miri.",
+      "ru": "Папа произнёс тост за молодожёнов.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Uf, în sfârșit am terminat!",
+      "ru": "Уф, наконец-то я закончил!",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Ura! Am câștigat meciul!",
+      "ru": "Ура! Мы выиграли матч!",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Despre ce e vorba?",
+      "ru": "О чём речь?",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Bunicul repeta mereu aceeași zicală.",
+      "ru": "Дедушка постоянно повторял одну и ту же поговорку.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am auzit un zvon despre închiderea magazinului.",
+      "ru": "Я слышал слух о закрытии магазина.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Școala organizează un concurs artistic.",
+      "ru": "Школа проводит творческий конкурс.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am văzut un balet la teatru.",
+      "ru": "Мы посмотрели балет в театре.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "De Bobotează, preotul sfințește apa.",
+      "ru": "На Крещение священник освящает воду.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "O caravană trece prin deșert.",
+      "ru": "Караван идёт через пустыню.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am celebrat Ziua Europei la școală.",
+      "ru": "Мы отметили День Европы в школе.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Ne vedem în fața cinematografului.",
+      "ru": "Встретимся перед кинотеатром.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "În Ajunul Crăciunului, colindătorii merg din casă în casă.",
+      "ru": "В канун Рождества колядующие ходят от дома к дому.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "În fiecare an, orașul comemorează victimele cutremurului.",
+      "ru": "Каждый год город чтит память жертв землетрясения.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Cortina s-a ridicat și spectacolul a început.",
+      "ru": "Занавес поднялся, и спектакль начался.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am participat la un eveniment cultural.",
+      "ru": "Мы приняли участие в культурном мероприятии.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "În sat se păstrează o datină veche de Crăciun.",
+      "ru": "В селе сохраняют старинный рождественский обычай.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Dramaturgul a scris o piesă nouă.",
+      "ru": "Драматург написал новую пьесу.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "La facultate studiază dramaturgia românească.",
+      "ru": "В университете она изучает румынскую драматургию.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Mergem la un festival de film.",
+      "ru": "Мы идём на кинофестиваль.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am văzut un spectacol folcloric în piață.",
+      "ru": "На площади мы посмотрели фольклорное представление.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Te aștept în sala de lectură.",
+      "ru": "Я жду тебя в читальном зале.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "I-am dăruit Anei un mărțișor de 1 martie.",
+      "ru": "Я подарил Ане мэрцишор первого марта.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Copiii modelează animale din lut.",
+      "ru": "Дети лепят животных из глины.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Copilul a pictat un oușor de Paște.",
+      "ru": "Ребёнок раскрасил маленькое яйцо к Пасхе.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Pelerinii au ajuns la mănăstire dimineața.",
+      "ru": "Паломники добрались до монастыря утром.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am spălat pensula după ce am pictat.",
+      "ru": "Я вымыл кисть после рисования.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Ana pictează flori în acuarelă.",
+      "ru": "Ана пишет цветы акварелью.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Pictorul a lucrat mult la acest tablou.",
+      "ru": "Художник долго работал над этой картиной.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am văzut o pictură frumoasă la muzeu.",
+      "ru": "В музее я увидел красивую картину.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "La festival am ascultat muzică populară.",
+      "ru": "На фестивале мы слушали народную музыку.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Bunica le spune copiilor o poveste.",
+      "ru": "Бабушка рассказывает детям сказку.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Le trimit poze părinților.",
+      "ru": "Я отправляю фотографии родителям.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am intrat în biserică în timpul unei slujbe religioase.",
+      "ru": "Мы вошли в церковь во время службы.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am luat bilete la prima reprezentație.",
+      "ru": "Мы взяли билеты на первый показ спектакля.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Acest ritual face parte din ceremonia de nuntă.",
+      "ru": "Этот обряд — часть свадебной церемонии.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Pregătim o masă pentru sărbătorirea zilei ei de naștere.",
+      "ru": "Мы готовим угощение на её день рождения.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Mi-a plăcut scenografia spectacolului.",
+      "ru": "Мне понравилось оформление сцены в спектакле.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Bunicul sculptează o pasăre din lemn.",
+      "ru": "Дедушка вырезает птицу из дерева.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Au gătit o mâncare tradițională pentru musafiri.",
+      "ru": "Они приготовили для гостей традиционное блюдо.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Ei au adoptat un copil.",
+      "ru": "Они усыновили ребёнка.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Familia a vorbit cu un avocat despre adopție.",
+      "ru": "Семья поговорила с адвокатом об усыновлении.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Căsătoria civilă a avut loc la primărie.",
+      "ru": "Гражданскую регистрацию брака провели в мэрии.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Un cuplu tânăr s-a mutat lângă noi.",
+      "ru": "Рядом с нами поселилась молодая пара.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "După despărțire, au rămas prieteni.",
+      "ru": "После расставания они остались друзьями.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "După divorț, el s-a mutat în alt oraș.",
+      "ru": "После развода он переехал в другой город.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Bunicii au o mică gospodărie la țară.",
+      "ru": "У бабушки и дедушки небольшое хозяйство в деревне.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "A venit la petrecere cu iubita lui.",
+      "ru": "Он пришёл на вечеринку со своей девушкой.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Au hotărât să înfieze o fetiță.",
+      "ru": "Они решили удочерить девочку.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Fratele meu s-a însurat anul trecut.",
+      "ru": "Мой брат женился в прошлом году.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am sărbătorit logodna lor în familie.",
+      "ru": "Мы отпраздновали их помолвку в семейном кругу.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Ea a venit cu logodnicul ei.",
+      "ru": "Она пришла со своим женихом.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "El a venit cu logodnica lui.",
+      "ru": "Он пришёл со своей невестой.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Sora mea s-a măritat vara trecută.",
+      "ru": "Моя сестра вышла замуж прошлым летом.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Și-a adus odrasla la petrecere.",
+      "ru": "Он привёл на вечеринку своё чадо.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Străbunicul meu s-a născut în acest sat.",
+      "ru": "Мой прадед родился в этом селе.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Am găsit o poză cu străbunica mea.",
+      "ru": "Я нашёл фотографию своей прабабушки.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Copilul era agitat înainte de plecare.",
+      "ru": "Ребёнок был беспокойным перед отъездом.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "A fost o ceartă între vecini.",
+      "ru": "Между соседями произошла ссора.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "După vestea bună, era copleșită de bucurie.",
+      "ru": "После хорошей новости её переполняла радость.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "A fost dezamăgit de rezultat.",
+      "ru": "Он был разочарован результатом.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Nu dispera, mai avem timp!",
+      "ru": "Не отчаивайся, у нас ещё есть время!",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Bunica ne privea cu duioșie.",
+      "ru": "Бабушка смотрела на нас с нежностью.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "În vocea lui se simțea enervarea.",
+      "ru": "В его голосе чувствовалось раздражение.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
+      "word": "Copiii sunt entuziasmați de excursie.",
+      "ru": "Дети в восторге от предстоящей поездки.",
+      "note": "",
+      "source": "content/lexicon/A2-02.json"
+    },
+    {
       "word": "Pe curând, Maria!",
       "ru": "До скорого, Мария!",
       "note": "",
