@@ -3,7 +3,7 @@
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {POS_LABEL, POS_PLACEHOLDER, cardHoldsForm, lexiconForms} from '../lib/course/lexicon.ts';
-import {LEVELS, isSingleWord, lemmaKey, loadBaseDictionary, loadDeepChapters, loadLexiconFiles, normalize, plain} from './lexicon-shared.mjs';
+import {LEVELS, isSingleWord, lemmaKey, loadBaseDictionary, loadDeepChapters, loadLexiconFiles, plain} from './lexicon-shared.mjs';
 
 export const POS = ['noun', 'verb', 'adj', 'adv', 'pron', 'num', 'prep', 'conj', 'interj', 'part', 'expr'];
 export const THEMES = [
@@ -136,22 +136,26 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
   const infos = [];
   const entries = [];
   const baseById = new Map(baseDictionary.map(card => [card.id, card]));
-  const baseLemmas = new Set(baseDictionary.map(card => lemmaKey(card.word)));
+  const enrichments = cardEnrichments(files.flatMap(({data}) =>
+    Array.isArray(data) ? data : Array.isArray(data?.entries) ? data.entries : []
+  ));
+  const baseLemmas = new Set(baseDictionary.map(card => lemmaKey(enrichments.get(card.id)?.lemma ?? card.word)));
   const seenIds = new Set();
   const seenLemmas = new Map();
   const plainLemmas = new Map();
-  let enrichments = 0;
+  let enrichedCount = 0;
   const basePlain = new Map(baseDictionary.map(card => [plain(lemmaKey(card.word)), card.word]));
 
   for (const {name, data} of files) {
     const stem = name.replace(/\.json$/, '');
-    const isBatch = /^cards-\d{2}$/.test(stem);
-    // Level files {level, entries} hold new words of one level; cards-NN files are plain arrays of enrichments of any level.
-    const fileLevel = isBatch ? undefined : stem;
-    if (!isBatch && !LEVELS.includes(stem)) { errors.push(`${name}: file name must be one of ${LEVELS.join(', ')} or cards-NN`); continue; }
-    if (!isBatch && data?.level !== fileLevel) errors.push(`${name}: "level" must be ${fileLevel}`);
-    const list = isBatch ? data : data?.entries;
-    if (!Array.isArray(list)) { errors.push(isBatch ? `${name}: must be an array of entries` : `${name}: "entries" must be an array`); continue; }
+    const isEnrichmentBatch = /^cards-\d{2}$/.test(stem);
+    const batchLevel = /^(A0|A1|A2|B1|B2)-\d{2}$/.exec(stem)?.[1];
+    const isArrayFile = isEnrichmentBatch || batchLevel !== undefined;
+    const fileLevel = isEnrichmentBatch ? undefined : batchLevel ?? stem;
+    if (fileLevel && !LEVELS.includes(fileLevel)) { errors.push(`${name}: expected a level, <level>-NN or cards-NN`); continue; }
+    if (!isArrayFile && data?.level !== fileLevel) errors.push(`${name}: "level" must be ${fileLevel}`);
+    const list = isArrayFile ? data : data?.entries;
+    if (!Array.isArray(list)) { errors.push(isArrayFile ? `${name}: must be an array of entries` : `${name}: "entries" must be an array`); continue; }
     list.forEach((entry, index) => {
       const label = `${name}[${index}] ${entry?.id ?? '?'}`;
       const error = message => errors.push(`${label}: ${message}`);
@@ -172,7 +176,7 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
       if (!POS.includes(entry.pos)) error(`pos «${entry.pos}» is not in the closed list`);
       if (!LEVELS.includes(entry.level)) error(`level «${entry.level}» is not in the closed list`);
       if (!THEMES.includes(entry.theme)) error(`theme «${entry.theme}» is not in the closed list`);
-      if (!isBatch && entry.level !== fileLevel) error(`level «${entry.level}» does not match the file ${fileLevel}`);
+      if (fileLevel && entry.level !== fileLevel) error(`level «${entry.level}» does not match the file ${fileLevel}`);
       for (const field of ['id', 'lemma', 'stress', 'ru']) if (!nonEmpty(entry[field])) error(`missing «${field}»`);
       if (!nonEmpty(entry.example?.ro) || !nonEmpty(entry.example?.ru)) error('missing example.ro / example.ru');
       else {
@@ -194,7 +198,8 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
       if (seenIds.has(entry.id)) error('duplicate id');
       seenIds.add(entry.id);
       const isNew = entry.id.startsWith('LX.');
-      if (isBatch && isNew) error('cards-NN files hold enrichments of existing cards, not new LX entries');
+      if (isEnrichmentBatch && isNew) error('cards-NN files hold enrichments of existing cards, not new LX entries');
+      if (batchLevel && !isNew) error('new-lemma batch requires an LX id');
       if (entry.alsoIds !== undefined) {
         if (!Array.isArray(entry.alsoIds) || !entry.alsoIds.every(nonEmpty)) error('alsoIds must be an array of strings');
         else if (isNew) error('alsoIds is allowed only on enrichments of existing cards');
@@ -227,7 +232,7 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
         if (!card) error('enrichment id does not exist in the current dictionary');
         else if (!cardMatches(card, 'main')) error(`lemma «${entry.lemma}» differs from card word «${card.word}» and is not one of the entry's forms`);
         else if (POS.includes(entry.pos)) {
-          enrichments += 1;
+          enrichedCount += 1;
           const filled = (value, placeholder) => nonEmpty(value) && value !== placeholder;
           if (filled(card.stress) && card.stress !== entry.stress && !cardHoldsForm(card.word, entry)) warn(`card stress «${card.stress}» differs from entry «${entry.stress}» and is kept`, 'card stress differs');
           if (filled(card.pos, POS_PLACEHOLDER) && card.pos !== POS_LABEL[entry.pos]) warn(`card pos «${card.pos}» differs from entry «${POS_LABEL[entry.pos]}» and is kept`, 'card pos differs');
@@ -261,7 +266,7 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
       if (entry.example?.ro && !exampleContains(entry)) error(`example «${entry.example.ro}» does not contain the lemma or one of its forms`);
     });
   }
-  if (enrichments) warnings.unshift(`${enrichments} enrichment entries: ru/example/level/theme kept only in the lexicon (cards keep their own; only empty stress, pos and forms are filled)`);
+  if (enrichedCount) warnings.unshift(`${enrichedCount} enrichment entries: ru/example/level/theme kept only in the lexicon (cards keep their own; only empty stress, pos and forms are filled)`);
   return {errors, warnings, warningKinds, infos, entries};
 }
 
@@ -272,18 +277,36 @@ const count = (items, pick) => {
 };
 const table = counts => Object.entries(counts).sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => `${key}=${value}`).join('  ') || '-';
 
+function cardEnrichments(entries) {
+  const enrichmentsById = new Map();
+  for (const entry of entries) {
+    if (!nonEmpty(entry?.id) || !nonEmpty(entry.lemma) || entry.id.startsWith('LX.')) continue;
+    enrichmentsById.set(entry.id, entry);
+    if (Array.isArray(entry.alsoIds)) for (const id of entry.alsoIds) enrichmentsById.set(id, entry);
+  }
+  return enrichmentsById;
+}
+
 export function lemmaTotals(baseDictionary, entries) {
-  const single = new Set();
+  const enrichmentsById = cardEnrichments(entries);
+  const single = new Map();
   const expressions = new Set();
-  const add = (word, forceExpression) => {
+  const byLevel = Object.fromEntries(LEVELS.map(level => [level, 0]));
+  const add = (word, level, forceExpression) => {
     const key = lemmaKey(word);
     if (!key) return;
-    (forceExpression || !isSingleWord(key) ? expressions : single).add(key);
+    if (forceExpression || !isSingleWord(key)) expressions.add(key);
+    else if (!single.has(key) || LEVELS.includes(level) &&
+      (!LEVELS.includes(single.get(key)) || LEVELS.indexOf(level) < LEVELS.indexOf(single.get(key)))) single.set(key, level);
   };
-  baseDictionary.forEach(card => add(card.word, false));
-  entries.forEach(entry => add(entry.lemma, entry.pos === 'expr'));
+  for (const card of baseDictionary) {
+    const enrichment = enrichmentsById.get(card.id);
+    add(enrichment?.lemma ?? card.word, card.moduleId?.split('.')[0], enrichment?.pos === 'expr');
+  }
+  for (const entry of entries) add(entry.lemma, entry.level, entry.pos === 'expr');
   for (const key of expressions) single.delete(key);
-  return {single: single.size, expressions: expressions.size};
+  for (const level of single.values()) if (LEVELS.includes(level)) byLevel[level] += 1;
+  return {single: single.size, expressions: expressions.size, byLevel};
 }
 
 function main() {
@@ -301,6 +324,7 @@ function main() {
   console.log(`by theme: ${table(count(entries, entry => entry.theme))}`);
   console.log(`by pos:   ${table(count(entries, entry => entry.pos))}`);
   console.log(`unique lemmas (cards + lexicon): ${totals.single} single words, ${totals.expressions} expressions`);
+  console.log(`unique single-word lemmas by level: ${table(totals.byLevel)}`);
   if (infos.length) {
     console.log(`\ncards that hold a form of the lemma: ${infos.length}`);
     for (const message of infos.slice(0, 10)) console.log(`  - ${message}`);

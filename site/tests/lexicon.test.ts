@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {dictionary, wordMap, wordRecallMap} from '../lib/course/data.ts';
+import {dictionary, lexiconBatches, wordMap, wordRecallMap} from '../lib/course/data.ts';
 import {grade} from '../lib/course/engine.ts';
-import {checkAcircumflex, checkAcutePlacement, checkStress} from '../scripts/validate-lexicon.mjs';
+import {checkAcircumflex, checkAcutePlacement, checkStress, lemmaTotals, validateLexicon} from '../scripts/validate-lexicon.mjs';
 import {cardWord, lexLemmaKey, lexiconForms, lexiconToWordEntry, mergeLexicon, type LexEntry} from '../lib/course/lexicon.ts';
 import {createAccumulator, validateEvent, type Catalog} from '../lib/course/records.ts';
 import type {LearningEvent, WordEntry} from '../lib/course/types.ts';
@@ -119,6 +119,86 @@ test('an event history replays to the same snapshot before and after the lexicon
 const siteRoot = path.resolve(import.meta.dirname, '..');
 const runValidator = (...args: string[]) => spawnSync(process.execPath, ['--experimental-strip-types', 'scripts/validate-lexicon.mjs', ...args], {cwd: siteRoot, encoding: 'utf8'});
 
+test('every planned lexicon batch is loaded in order and its ids are unique across files', () => {
+  const {batches, lemmas} = JSON.parse(readFileSync(path.join(siteRoot, 'docs/audits/lexicon-l3l4-worklist.json'), 'utf8')) as {
+    batches: {batch: string; file: string}[];
+    lemmas: {id: string; batch: string; lemma: string}[];
+  };
+  assert.deepEqual(Object.keys(lexiconBatches), batches.map(batch => batch.batch));
+  const filesOnDisk = readdirSync(path.join(siteRoot, 'content/lexicon')).filter(name => /^(A0|A1|A2|B1|B2)-\d{2}\.json$/.test(name)).sort();
+  assert.deepEqual(filesOnDisk, Object.keys(lexiconBatches).map(batch => batch + '.json').sort());
+  const planned = new Map(lemmas.map(lemma => [lemma.id, lemma]));
+  assert.equal(planned.size, lemmas.length);
+
+  const fixtureIds = ['A0', 'A1', 'A2', 'B1', 'B2'].flatMap(level => {
+    const data = JSON.parse(readFileSync(path.join(siteRoot, 'content/lexicon', level + '.json'), 'utf8')) as {entries: LexEntry[]};
+    return data.entries.filter(entry => entry.id.startsWith('LX.')).map(entry => entry.id);
+  });
+  for (const id of fixtureIds) assert.equal(planned.has(id), false, id);
+
+  const loadedIds = [...fixtureIds];
+  const loadedBatches: Record<string, {id: string; lemma: string}[]> = lexiconBatches;
+  for (const {batch, file} of batches) {
+    const batchEntries = loadedBatches[batch];
+    assert.deepEqual(batchEntries, JSON.parse(readFileSync(path.join(siteRoot, file), 'utf8')));
+    for (const entry of batchEntries) {
+      assert.equal(planned.get(entry.id)?.batch, batch, entry.id);
+      assert.equal(planned.get(entry.id)?.lemma, entry.lemma, entry.id);
+      loadedIds.push(entry.id);
+    }
+  }
+  assert.equal(new Set(loadedIds).size, loadedIds.length);
+  assert.deepEqual(dictionary.filter(word => word.id.startsWith('LX.')).map(word => word.id), loadedIds);
+});
+
+test('lexicon totals count canonical lemmas once and keep their earliest level', () => {
+  const enrichment = {...oras, level: 'A2' as const, alsoIds: ['T.2']};
+  const base = [
+    card('T.1', 'orașul', {moduleId: 'A1.01'}),
+    card('T.2', 'orașe', {moduleId: 'A2.01'}),
+    card('T.3', 'oraș', {moduleId: 'B1.01'}),
+  ];
+  assert.deepEqual(lemmaTotals(base, [enrichment, casa]), {
+    single: 2, expressions: 0, byLevel: {A0: 1, A1: 1, A2: 0, B1: 0, B2: 0},
+  });
+});
+
+test('an existing inflected card does not block a different canonical lemma with that spelling', () => {
+  const address: LexEntry = {
+    ...oras, lemma: 'adresă', stress: 'adrésă', ru: 'адрес',
+    noun: {gender: 'f', plural: 'adrese', definite: 'adresa'},
+    example: {ro: 'Scriu adresa.', ru: 'Пишу адрес.'},
+  };
+  const toAddress: LexEntry = {
+    ...verb, lemma: 'adresa', stress: 'adresá', ru: 'адресовать',
+    verb: {conjugation: 'I', eu: 'adresez', el: 'adresează', participle: 'adresat'},
+    example: {ro: 'Adresez o întrebare.', ru: 'Задаю вопрос.'},
+  };
+  const result = validateLexicon({
+    baseDictionary: [card(address.id, 'adresa')],
+    files: [{name: 'A1-01.json', data: [toAddress]}, {name: 'cards-01.json', data: [address]}],
+    chapterIds: new Set<string>(),
+  });
+  assert.deepEqual(result.errors, []);
+});
+
+test('homographs with distinct parts of speech have separate ids and count once as a lemma', () => {
+  const month: LexEntry = {
+    ...casa, lemma: 'mai', stress: 'mai', ru: 'май', theme: 'time-calendar',
+    noun: {gender: 'm', plural: '', definite: 'maiul', uncountable: true},
+    example: {ro: 'Aniversarea este în mai.', ru: 'Годовщина в мае.'},
+  };
+  const adverb: LexEntry = {
+    id: 'LX.A0.0002', lemma: 'mai', stress: 'mai', ru: 'ещё', pos: 'adv', level: 'A0', theme: 'grammar-words',
+    example: {ro: 'Mai avem timp.', ru: 'У нас ещё есть время.'},
+  };
+  const files = [{name: 'A0-01.json', data: [month]}, {name: 'A0-02.json', data: [adverb]}];
+  const result = validateLexicon({files, baseDictionary: [], chapterIds: new Set(['G.A0.02'])});
+  assert.deepEqual(result.errors, []);
+  assert.equal(lemmaTotals([], result.entries).single, 1);
+  assert.equal(mergeLexicon([], [month, adverb]).length, 2);
+});
+
 test('check:lexicon passes on the committed lexicon files', () => {
   const result = runValidator();
   assert.equal(result.status, 0, result.stdout + result.stderr);
@@ -134,17 +214,17 @@ test('check:lexicon fails on a broken lexicon directory', () => {
     const data = JSON.parse(readFileSync(file, 'utf8'));
     const good = data.entries.find((entry: LexEntry) => entry.id === 'LX.A1.0003');
     data.entries.push(
-      {...good, id: 'LX.A1.0003'},
       {...good, id: 'LX.A1.0004', lemma: 'şcoală', stress: 'şcoálă', pos: 'noun', noun: {gender: 'f', plural: 'școli', definite: 'școala'}, example: {ro: 'Merg la școală.', ru: 'Я иду в школу.'}},
       {...good, id: 'A1.nu-exista', lemma: 'altceva', stress: 'altcévá'},
       {...good, id: 'LX.A1.0005', lemma: 'sînt', stress: 'sînt', example: {ro: 'Eu sînt aici.', ru: 'Я здесь.'}},
       {...good, id: 'LX.A1.0006', lemma: 'mare', stress: 'mare', pos: 'adv', theme: 'nope', example: {ro: 'Nimic aici.', ru: 'Ничего.'}},
     );
     writeFileSync(file, JSON.stringify(data, null, 2));
+    writeFileSync(path.join(dir, 'A1-01.json'), JSON.stringify([good]));
     const result = runValidator('--dir', dir);
     assert.notEqual(result.status, 0);
     const output = result.stdout + result.stderr;
-    for (const expected of [/duplicate id/, /cedilla/, /does not exist in the current dictionary/, /sunt\/suntem/, /closed list/, /exactly one acute/, /does not contain the lemma/]) {
+    for (const expected of [/A1-01\.json.*duplicate id/, /cedilla/, /does not exist in the current dictionary/, /sunt\/suntem/, /closed list/, /exactly one acute/, /does not contain the lemma/]) {
       assert.match(output, expected);
     }
   } finally {
