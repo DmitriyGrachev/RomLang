@@ -178,7 +178,7 @@
       "ro": "În acest exercițiu contează ordinea cuvintelor.",
       "ru": "В этом упражнении важен порядок слов."
     },
-    "note": "A conta pe cineva — рассчитывать на кого-либо.",
+    "note": "A conta pe cineva — рассчитывать на кого-либо. A număra până la zece — считать до десяти.",
     "chapterIds": [
       "G.A1.05",
       "G.A2.19",
@@ -2199,7 +2199,7 @@
     "id": "LX.A1.0071",
     "lemma": "șold",
     "stress": "șold",
-    "ru": "бедро; тазобедренная область",
+    "ru": "бедро (в области таза); тазобедренный сустав",
     "pos": "noun",
     "level": "A1",
     "theme": "body-health",
@@ -2211,7 +2211,8 @@
     "example": {
       "ro": "Mă doare șoldul stâng.",
       "ru": "У меня болит левое бедро."
-    }
+    },
+    "note": "Бедро как часть ноги — coapsă."
   },
   {
     "id": "LX.A1.0072",

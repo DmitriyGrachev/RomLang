@@ -166,8 +166,9 @@
     "theme": "culture-media",
     "noun": {
       "gender": "n",
-      "plural": "Crăciunuri",
-      "definite": "Crăciunul"
+      "plural": "",
+      "definite": "Crăciunul",
+      "uncountable": true
     },
     "example": {
       "ro": "De Crăciun merg la bunici.",
@@ -951,7 +952,7 @@
     },
     "example": {
       "ro": "Ion e zgârcit cu banii lui.",
-      "ru": "Ион скуп, когда речь о его деньгах."
+      "ru": "Ион скуп на деньги."
     }
   },
   {
@@ -1720,7 +1721,7 @@
     "id": "LX.A1.0180",
     "lemma": "al",
     "stress": "al",
-    "ru": "чей-то; показатель принадлежности",
+    "ru": "показатель принадлежности (al meu — мой)",
     "pos": "part",
     "level": "A1",
     "theme": "grammar-words",
@@ -1865,9 +1866,10 @@
     "level": "A1",
     "theme": "grammar-words",
     "example": {
-      "ro": "Care autobuz merge la gară?",
-      "ru": "Какой автобус едет на вокзал?"
+      "ro": "Care dintre autobuze merge la gară?",
+      "ru": "Какой из автобусов едет на вокзал?"
     },
+    "note": "Для открытого вопроса перед существительным подходит ce: Ce autobuz merge la gară? Care dintre… выделяет один вариант из нескольких.",
     "chapterIds": [
       "G.A1.20",
       "G.A2.01",
@@ -2601,7 +2603,7 @@
   {
     "id": "LX.A1.0198",
     "lemma": "dumneaei",
-    "stress": "dumneaeí",
+    "stress": "dumneáei",
     "ru": "она (вежливо)",
     "pos": "pron",
     "level": "A1",
@@ -2642,13 +2644,13 @@
     "id": "LX.A1.0200",
     "lemma": "după",
     "stress": "dúpă",
-    "ru": "после; затем",
-    "pos": "adv",
+    "ru": "после; за; по (согласно)",
+    "pos": "prep",
     "level": "A1",
     "theme": "grammar-words",
     "example": {
-      "ro": "Mai întâi mănânc și după plec.",
-      "ru": "Сначала я поем, а потом уйду."
+      "ro": "După curs merg acasă.",
+      "ru": "После занятия я иду домой."
     },
     "note": "Самостоятельное după в значении «потом» разговорное. Нейтральный вариант — apoi или după aceea.",
     "chapterIds": [
@@ -3081,15 +3083,18 @@
     "id": "LX.A1.0206",
     "lemma": "gata",
     "stress": "gáta",
-    "ru": "готово; готовый",
-    "pos": "adv",
+    "ru": "готовый; (разг.) хватит, всё",
+    "pos": "adj",
     "level": "A1",
     "theme": "grammar-words",
+    "adj": {
+      "invariable": true
+    },
     "example": {
       "ro": "Scrisoarea e gata.",
       "ru": "Письмо готово."
     },
-    "note": "Gata să plec — «готов(а) уйти».",
+    "note": "Gata să plec — «готов(а) уйти». Отдельная реплика Gata! — «Хватит!» или «Всё!».",
     "chapterIds": [
       "G.A1.05",
       "G.A2.02",
