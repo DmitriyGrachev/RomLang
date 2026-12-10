@@ -25,9 +25,12 @@ const casa: LexEntry = {
 
 const siteRoot = path.resolve(import.meta.dirname, '..');
 const lexiconDir = path.join(siteRoot, 'content', 'lexicon');
-/** Copies the lexicon into a temp dir and empties the cards-NN batches except `keep`, so fixtures never collide with real batch content. */
+/** Keeps the level files and requested enrichments while isolating the fixtures from new-lemma batches. */
 const copyLexicon = (dir: string, keep: number[] = []) => {
-  cpSync(lexiconDir, dir, {recursive: true});
+  cpSync(lexiconDir, dir, {
+    recursive: true,
+    filter: source => !/^(?:A0|A1|A2|B1|B2)-\d{2}\.json$/.test(path.basename(source)),
+  });
   for (let n = 1; n <= 8; n += 1) if (!keep.includes(n)) writeFileSync(path.join(dir, `cards-0${n}.json`), '[]');
 };
 const runValidator = (...args: string[]) => spawnSync(process.execPath, ['--experimental-strip-types', 'scripts/validate-lexicon.mjs', ...args], {cwd: siteRoot, encoding: 'utf8'});

@@ -1,1 +1,3360 @@
-[]
+[
+  {
+    "id": "LX.A1.0109",
+    "lemma": "urare",
+    "stress": "uráre",
+    "ru": "пожелание; поздравление",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "urări",
+      "definite": "urarea"
+    },
+    "example": {
+      "ro": "Îți scriu o urare de ziua ta.",
+      "ru": "Я пишу тебе пожелание ко дню рождения."
+    },
+    "note": "La mulți ani! — обычное поздравление с днём рождения."
+  },
+  {
+    "id": "LX.A1.0110",
+    "lemma": "vorbi",
+    "stress": "vorbí",
+    "ru": "говорить; разговаривать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "vorbesc",
+      "el": "vorbește",
+      "participle": "vorbit"
+    },
+    "example": {
+      "ro": "Vorbesc cu Ana în română.",
+      "ru": "Я разговариваю с Аной на румынском."
+    },
+    "chapterIds": [
+      "G.A1.10",
+      "G.A1.11",
+      "G.A1.18",
+      "G.A1.19",
+      "G.A1.20",
+      "G.A2.01",
+      "G.A2.02",
+      "G.A2.03",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.10",
+      "G.A2.11",
+      "G.A2.14",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.17",
+      "G.A2.18",
+      "G.A2.19",
+      "G.A2.23",
+      "G.A2.24",
+      "G.A2.25",
+      "G.A2.26",
+      "G.A2.27",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.05",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.02",
+      "G.B2.04",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.12",
+      "G.B2.16",
+      "G.B2.18",
+      "G.B2.21",
+      "G.B2.25",
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.A1.0111",
+    "lemma": "basm",
+    "stress": "basm",
+    "ru": "сказка",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "basme",
+      "definite": "basmul"
+    },
+    "example": {
+      "ro": "Îi citesc copilului un basm.",
+      "ru": "Я читаю ребёнку сказку."
+    }
+  },
+  {
+    "id": "LX.A1.0112",
+    "lemma": "cânta",
+    "stress": "cântá",
+    "ru": "петь; играть на музыкальном инструменте",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "I",
+      "eu": "cânt",
+      "el": "cântă",
+      "participle": "cântat"
+    },
+    "example": {
+      "ro": "Ana cântă la pian.",
+      "ru": "Ана играет на пианино."
+    },
+    "note": "A cânta la pian / la chitară — играть на пианино / на гитаре.",
+    "chapterIds": [
+      "G.A1.10",
+      "G.A2.12"
+    ]
+  },
+  {
+    "id": "LX.A1.0113",
+    "lemma": "cozonac",
+    "stress": "cozonác",
+    "ru": "козонак (сдобная праздничная выпечка)",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "m",
+      "plural": "cozonaci",
+      "definite": "cozonacul"
+    },
+    "example": {
+      "ro": "Facem cozonac de Crăciun.",
+      "ru": "Мы печём козонак к Рождеству."
+    },
+    "note": "Cozonac — традиционная дрожжевая выпечка. Часто бывает с ореховой начинкой."
+  },
+  {
+    "id": "LX.A1.0114",
+    "lemma": "Crăciun",
+    "stress": "Crăciún",
+    "ru": "Рождество",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "Crăciunul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "De Crăciun merg la bunici.",
+      "ru": "На Рождество я еду к бабушке и дедушке."
+    }
+  },
+  {
+    "id": "LX.A1.0115",
+    "lemma": "fabulă",
+    "stress": "fábulă",
+    "ru": "басня",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "fabule",
+      "definite": "fabula"
+    },
+    "example": {
+      "ro": "Citim o fabulă despre o vulpe.",
+      "ru": "Мы читаем басню о лисе."
+    }
+  },
+  {
+    "id": "LX.A1.0116",
+    "lemma": "filma",
+    "stress": "filmá",
+    "ru": "снимать на видео",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "I",
+      "eu": "filmez",
+      "el": "filmează",
+      "participle": "filmat"
+    },
+    "example": {
+      "ro": "Tata filmează serbarea.",
+      "ru": "Папа снимает праздник на видео."
+    }
+  },
+  {
+    "id": "LX.A1.0117",
+    "lemma": "fotografia",
+    "stress": "fotografiá",
+    "ru": "фотографировать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "I",
+      "eu": "fotografiez",
+      "el": "fotografiază",
+      "participle": "fotografiat"
+    },
+    "example": {
+      "ro": "Fotografiez clădirea muzeului.",
+      "ru": "Я фотографирую здание музея."
+    }
+  },
+  {
+    "id": "LX.A1.0118",
+    "lemma": "fotografie",
+    "stress": "fotografíe",
+    "ru": "фотография",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "fotografii",
+      "definite": "fotografia"
+    },
+    "example": {
+      "ro": "Aceasta este o fotografie de familie.",
+      "ru": "Это семейная фотография."
+    },
+    "chapterIds": [
+      "G.A1.21",
+      "G.A2.01",
+      "G.A2.06",
+      "G.A2.09",
+      "G.A2.10",
+      "G.A2.12",
+      "G.A2.17",
+      "G.A2.19",
+      "G.A2.22",
+      "G.A2.24",
+      "G.A2.25",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.09",
+      "G.B1.14",
+      "G.B1.17",
+      "G.B1.22",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B2.01",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.16",
+      "G.B2.24",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.A1.0119",
+    "lemma": "franceză",
+    "stress": "francéză",
+    "ru": "французский язык",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "franceza",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Ana vorbește franceză.",
+      "ru": "Ана говорит по-французски."
+    },
+    "chapterIds": [
+      "G.A1.10"
+    ]
+  },
+  {
+    "id": "LX.A1.0120",
+    "lemma": "muzeu",
+    "stress": "muzéu",
+    "ru": "музей",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "muzee",
+      "definite": "muzeul"
+    },
+    "example": {
+      "ro": "Mergem la muzeu duminică.",
+      "ru": "В воскресенье мы идём в музей."
+    },
+    "chapterIds": [
+      "G.A1.10",
+      "G.A1.11",
+      "G.A1.14",
+      "G.A1.18",
+      "G.A1.20",
+      "G.A1.21",
+      "G.A2.08",
+      "G.B1.01",
+      "G.B2.09",
+      "G.B2.15"
+    ]
+  },
+  {
+    "id": "LX.A1.0121",
+    "lemma": "Paște",
+    "stress": "Páște",
+    "ru": "Пасха",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "Paști",
+      "definite": "Paștele"
+    },
+    "example": {
+      "ro": "De Paște vopsim ouă.",
+      "ru": "На Пасху мы красим яйца."
+    },
+    "note": "Употребляются также формы Paști и Paștile."
+  },
+  {
+    "id": "LX.A1.0122",
+    "lemma": "povestitor",
+    "stress": "povestitór",
+    "ru": "рассказчик",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "m",
+      "plural": "povestitori",
+      "definite": "povestitorul"
+    },
+    "example": {
+      "ro": "Povestitorul vorbește despre copilăria lui.",
+      "ru": "Рассказчик говорит о своём детстве."
+    },
+    "chapterIds": [
+      "G.A1.20",
+      "G.A2.06",
+      "G.A2.07",
+      "G.A2.18",
+      "G.A2.24",
+      "G.B1.14"
+    ]
+  },
+  {
+    "id": "LX.A1.0123",
+    "lemma": "revelion",
+    "stress": "revelión",
+    "ru": "встреча Нового года; новогодний вечер",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "revelioane",
+      "definite": "revelionul"
+    },
+    "example": {
+      "ro": "Facem revelionul la Ana.",
+      "ru": "Мы встречаем Новый год у Аны."
+    },
+    "note": "De Revelion — в новогоднюю ночь, на Новый год."
+  },
+  {
+    "id": "LX.A1.0124",
+    "lemma": "sărbătorit",
+    "stress": "sărbătorít",
+    "ru": "именинник; виновник торжества",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "m",
+      "plural": "sărbătoriți",
+      "definite": "sărbătoritul"
+    },
+    "example": {
+      "ro": "Sărbătoritul primește un cadou.",
+      "ru": "Именинник получает подарок."
+    },
+    "note": "Женский род: sărbătorită."
+  },
+  {
+    "id": "LX.A1.0125",
+    "lemma": "scenariu",
+    "stress": "scenáriu",
+    "ru": "сценарий",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "scenarii",
+      "definite": "scenariul"
+    },
+    "example": {
+      "ro": "Ana scrie un scenariu pentru film.",
+      "ru": "Ана пишет сценарий для фильма."
+    },
+    "chapterIds": [
+      "G.A1.15",
+      "G.A1.20",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.A1.0126",
+    "lemma": "teatru",
+    "stress": "teátru",
+    "ru": "театр",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "teatre",
+      "definite": "teatrul"
+    },
+    "example": {
+      "ro": "Merg la teatru cu mama.",
+      "ru": "Я иду в театр с мамой."
+    }
+  },
+  {
+    "id": "LX.A1.0127",
+    "lemma": "bunic",
+    "stress": "buníc",
+    "ru": "дедушка",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "bunici",
+      "definite": "bunicul"
+    },
+    "example": {
+      "ro": "Bunicul meu locuiește la sat.",
+      "ru": "Мой дедушка живёт в деревне."
+    },
+    "chapterIds": [
+      "G.A1.11",
+      "G.A2.10"
+    ]
+  },
+  {
+    "id": "LX.A1.0128",
+    "lemma": "cumnat",
+    "stress": "cumnát",
+    "ru": "брат супруга или супруги; муж сестры",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "cumnați",
+      "definite": "cumnatul"
+    },
+    "example": {
+      "ro": "Fratele soției mele este cumnatul meu.",
+      "ru": "Брат моей жены — мой шурин."
+    }
+  },
+  {
+    "id": "LX.A1.0129",
+    "lemma": "cumnată",
+    "stress": "cumnátă",
+    "ru": "сестра супруга или супруги; жена брата",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "f",
+      "plural": "cumnate",
+      "definite": "cumnata"
+    },
+    "example": {
+      "ro": "Soția fratelui meu este cumnata mea.",
+      "ru": "Жена моего брата — моя невестка."
+    }
+  },
+  {
+    "id": "LX.A1.0130",
+    "lemma": "geamăn",
+    "stress": "geámăn",
+    "ru": "близнец",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "gemeni",
+      "definite": "geamănul"
+    },
+    "example": {
+      "ro": "Frații mei sunt gemeni.",
+      "ru": "Мои братья — близнецы."
+    },
+    "note": "Женский род: geamănă, множественное число gemene."
+  },
+  {
+    "id": "LX.A1.0131",
+    "lemma": "ginere",
+    "stress": "gínere",
+    "ru": "зять",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "gineri",
+      "definite": "ginerele"
+    },
+    "example": {
+      "ro": "Ginerele meu vine la masă.",
+      "ru": "Мой зять придёт поесть."
+    }
+  },
+  {
+    "id": "LX.A1.0132",
+    "lemma": "mire",
+    "stress": "míre",
+    "ru": "жених на свадьбе",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "miri",
+      "definite": "mirele"
+    },
+    "example": {
+      "ro": "Mirele așteaptă lângă ușă.",
+      "ru": "Жених ждёт у двери."
+    }
+  },
+  {
+    "id": "LX.A1.0133",
+    "lemma": "mireasă",
+    "stress": "mireásă",
+    "ru": "невеста на свадьбе",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "f",
+      "plural": "mirese",
+      "definite": "mireasa"
+    },
+    "example": {
+      "ro": "Mireasa are o rochie albă.",
+      "ru": "У невесты белое платье."
+    }
+  },
+  {
+    "id": "LX.A1.0134",
+    "lemma": "noră",
+    "stress": "nóră",
+    "ru": "невестка (жена сына)",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "f",
+      "plural": "nurori",
+      "definite": "nora"
+    },
+    "example": {
+      "ro": "Nora mea vine cu fiul meu.",
+      "ru": "Моя невестка придёт с моим сыном."
+    }
+  },
+  {
+    "id": "LX.A1.0135",
+    "lemma": "soacră",
+    "stress": "soácră",
+    "ru": "свекровь; тёща",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "f",
+      "plural": "soacre",
+      "definite": "soacra"
+    },
+    "example": {
+      "ro": "Soacra mea este mama soțului meu.",
+      "ru": "Моя свекровь — мать моего мужа."
+    }
+  },
+  {
+    "id": "LX.A1.0136",
+    "lemma": "socru",
+    "stress": "sócru",
+    "ru": "свёкор; тесть",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "socri",
+      "definite": "socrul"
+    },
+    "example": {
+      "ro": "Socrul meu este tatăl soției mele.",
+      "ru": "Мой тесть — отец моей жены."
+    }
+  },
+  {
+    "id": "LX.A1.0137",
+    "lemma": "atenție",
+    "stress": "aténție",
+    "ru": "внимание; осторожность",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "feelings-character",
+    "noun": {
+      "gender": "f",
+      "plural": "atenții",
+      "definite": "atenția"
+    },
+    "example": {
+      "ro": "Citește cu atenție întrebarea.",
+      "ru": "Внимательно прочитай вопрос."
+    },
+    "note": "Atenție! — «Внимание!» или «Осторожно!».",
+    "chapterIds": [
+      "G.A1.09",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.24",
+      "G.B2.29"
+    ]
+  },
+  {
+    "id": "LX.A1.0138",
+    "lemma": "dor",
+    "stress": "dor",
+    "ru": "тоска по кому-либо или чему-либо; сильное желание",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "feelings-character",
+    "noun": {
+      "gender": "n",
+      "plural": "doruri",
+      "definite": "dorul"
+    },
+    "example": {
+      "ro": "Mi-e dor de bunica.",
+      "ru": "Я скучаю по бабушке."
+    },
+    "note": "Mi-e dor de… — «я скучаю по…».",
+    "chapterIds": [
+      "G.A1.23",
+      "G.A2.24",
+      "G.A2.27"
+    ]
+  },
+  {
+    "id": "LX.A1.0139",
+    "lemma": "furie",
+    "stress": "fúrie",
+    "ru": "ярость; сильный гнев",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "feelings-character",
+    "noun": {
+      "gender": "f",
+      "plural": "furii",
+      "definite": "furia"
+    },
+    "example": {
+      "ro": "Ion a strigat de furie.",
+      "ru": "Ион закричал от злости."
+    }
+  },
+  {
+    "id": "LX.A1.0140",
+    "lemma": "generos",
+    "stress": "generós",
+    "ru": "щедрый",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "generoasă",
+      "mpl": "generoși",
+      "fpl": "generoase"
+    },
+    "example": {
+      "ro": "Ana este generoasă cu prietenii ei.",
+      "ru": "Ана щедра со своими друзьями."
+    }
+  },
+  {
+    "id": "LX.A1.0141",
+    "lemma": "grijă",
+    "stress": "gríjă",
+    "ru": "забота; беспокойство",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "feelings-character",
+    "noun": {
+      "gender": "f",
+      "plural": "griji",
+      "definite": "grija"
+    },
+    "example": {
+      "ro": "Am grijă de pisică.",
+      "ru": "Я забочусь о кошке."
+    },
+    "note": "A avea grijă de — заботиться о ком-либо или чём-либо.",
+    "chapterIds": [
+      "G.A1.09",
+      "G.B1.24"
+    ]
+  },
+  {
+    "id": "LX.A1.0142",
+    "lemma": "iubire",
+    "stress": "iubíre",
+    "ru": "любовь",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "feelings-character",
+    "noun": {
+      "gender": "f",
+      "plural": "iubiri",
+      "definite": "iubirea"
+    },
+    "example": {
+      "ro": "Cântecul este despre iubire.",
+      "ru": "Песня о любви."
+    }
+  },
+  {
+    "id": "LX.A1.0143",
+    "lemma": "mulțumit",
+    "stress": "mulțumít",
+    "ru": "довольный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "mulțumită",
+      "mpl": "mulțumiți",
+      "fpl": "mulțumite"
+    },
+    "example": {
+      "ro": "Sunt mulțumiți de rezultat.",
+      "ru": "Они довольны результатом."
+    },
+    "note": "A fi mulțumit de — быть довольным чем-либо.",
+    "chapterIds": [
+      "G.A1.21"
+    ]
+  },
+  {
+    "id": "LX.A1.0144",
+    "lemma": "plânge",
+    "stress": "plấnge",
+    "ru": "плакать; оплакивать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "feelings-character",
+    "verb": {
+      "conjugation": "III",
+      "eu": "plâng",
+      "el": "plânge",
+      "participle": "plâns"
+    },
+    "example": {
+      "ro": "Copilul plânge.",
+      "ru": "Ребёнок плачет."
+    },
+    "note": "A se plânge de — жаловаться на что-либо."
+  },
+  {
+    "id": "LX.A1.0145",
+    "lemma": "singur",
+    "stress": "síngur",
+    "ru": "один; одинокий; единственный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "singură",
+      "mpl": "singuri",
+      "fpl": "singure"
+    },
+    "example": {
+      "ro": "Ana locuiește singură.",
+      "ru": "Ана живёт одна."
+    },
+    "chapterIds": [
+      "G.A1.06",
+      "G.A1.10",
+      "G.A2.05",
+      "G.A2.13",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.26",
+      "G.B1.05",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.21",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.11",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.17",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.23",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0146",
+    "lemma": "spera",
+    "stress": "sperá",
+    "ru": "надеяться",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "feelings-character",
+    "verb": {
+      "conjugation": "I",
+      "eu": "sper",
+      "el": "speră",
+      "participle": "sperat"
+    },
+    "example": {
+      "ro": "Sper să ajung la timp.",
+      "ru": "Надеюсь, что приду вовремя."
+    }
+  },
+  {
+    "id": "LX.A1.0147",
+    "lemma": "tristețe",
+    "stress": "tristéțe",
+    "ru": "грусть; печаль",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "feelings-character",
+    "noun": {
+      "gender": "f",
+      "plural": "tristeți",
+      "definite": "tristețea"
+    },
+    "example": {
+      "ro": "Simt tristețe când pleacă Ana.",
+      "ru": "Мне грустно, когда Ана уезжает."
+    }
+  },
+  {
+    "id": "LX.A1.0148",
+    "lemma": "uimire",
+    "stress": "uimíre",
+    "ru": "изумление; удивление",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "feelings-character",
+    "noun": {
+      "gender": "f",
+      "plural": "uimiri",
+      "definite": "uimirea"
+    },
+    "example": {
+      "ro": "Ana se uită la mine cu uimire.",
+      "ru": "Ана смотрит на меня с удивлением."
+    }
+  },
+  {
+    "id": "LX.A1.0149",
+    "lemma": "vină",
+    "stress": "vínă",
+    "ru": "вина",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "feelings-character",
+    "noun": {
+      "gender": "f",
+      "plural": "vini",
+      "definite": "vina"
+    },
+    "example": {
+      "ro": "Nu e vina ta.",
+      "ru": "Это не твоя вина."
+    }
+  },
+  {
+    "id": "LX.A1.0150",
+    "lemma": "zgârcit",
+    "stress": "zgârcít",
+    "ru": "скупой",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "zgârcită",
+      "mpl": "zgârciți",
+      "fpl": "zgârcite"
+    },
+    "example": {
+      "ro": "Ion e zgârcit cu banii lui.",
+      "ru": "Ион скуп на деньги."
+    }
+  },
+  {
+    "id": "LX.A1.0151",
+    "lemma": "bere",
+    "stress": "bére",
+    "ru": "пиво",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "beri",
+      "definite": "berea"
+    },
+    "example": {
+      "ro": "O bere mică, vă rog.",
+      "ru": "Маленькое пиво, пожалуйста."
+    }
+  },
+  {
+    "id": "LX.A1.0152",
+    "lemma": "căpșună",
+    "stress": "căpșúnă",
+    "ru": "клубника; ягода клубники",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "căpșuni",
+      "definite": "căpșuna"
+    },
+    "example": {
+      "ro": "Pun căpșuni în iaurt.",
+      "ru": "Я кладу клубнику в йогурт."
+    }
+  },
+  {
+    "id": "LX.A1.0153",
+    "lemma": "ciupercă",
+    "stress": "ciupércă",
+    "ru": "гриб",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "ciuperci",
+      "definite": "ciuperca"
+    },
+    "example": {
+      "ro": "Fac supă de ciuperci.",
+      "ru": "Я готовлю грибной суп."
+    },
+    "chapterIds": [
+      "G.A1.05"
+    ]
+  },
+  {
+    "id": "LX.A1.0154",
+    "lemma": "dulceață",
+    "stress": "dulceáță",
+    "ru": "варенье; сладость",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "dulcețuri",
+      "definite": "dulceața"
+    },
+    "example": {
+      "ro": "Mănânc pâine cu dulceață de prune.",
+      "ru": "Я ем хлеб со сливовым вареньем."
+    }
+  },
+  {
+    "id": "LX.A1.0155",
+    "lemma": "gălușcă",
+    "stress": "gălúșcă",
+    "ru": "клёцка",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "găluște",
+      "definite": "gălușca"
+    },
+    "example": {
+      "ro": "Îmi place supa cu găluște.",
+      "ru": "Мне нравится суп с клёцками."
+    }
+  },
+  {
+    "id": "LX.A1.0156",
+    "lemma": "gust",
+    "stress": "gust",
+    "ru": "вкус",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "gusturi",
+      "definite": "gustul"
+    },
+    "example": {
+      "ro": "Supa are gust bun.",
+      "ru": "У супа хороший вкус."
+    },
+    "chapterIds": [
+      "G.A1.05"
+    ]
+  },
+  {
+    "id": "LX.A1.0157",
+    "lemma": "înghețată",
+    "stress": "înghețátă",
+    "ru": "мороженое",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "înghețate",
+      "definite": "înghețata"
+    },
+    "example": {
+      "ro": "Vreau o înghețată de vanilie.",
+      "ru": "Я хочу ванильное мороженое."
+    }
+  },
+  {
+    "id": "LX.A1.0158",
+    "lemma": "lămâie",
+    "stress": "lămấie",
+    "ru": "лимон",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "lămâi",
+      "definite": "lămâia"
+    },
+    "example": {
+      "ro": "Pun o felie de lămâie în ceai.",
+      "ru": "Я кладу ломтик лимона в чай."
+    }
+  },
+  {
+    "id": "LX.A1.0159",
+    "lemma": "mazăre",
+    "stress": "mázăre",
+    "ru": "горох; зелёный горошек",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "mazărea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Pun mazăre în supă.",
+      "ru": "Я кладу горошек в суп."
+    }
+  },
+  {
+    "id": "LX.A1.0160",
+    "lemma": "mâncare",
+    "stress": "mâncáre",
+    "ru": "еда; блюдо",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "mâncăruri",
+      "definite": "mâncarea"
+    },
+    "example": {
+      "ro": "Mâncarea este pe masă.",
+      "ru": "Еда на столе."
+    },
+    "chapterIds": [
+      "G.A1.11",
+      "G.A2.12",
+      "G.A2.13"
+    ]
+  },
+  {
+    "id": "LX.A1.0161",
+    "lemma": "oțet",
+    "stress": "oțét",
+    "ru": "уксус",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "oțeturi",
+      "definite": "oțetul"
+    },
+    "example": {
+      "ro": "Pun oțet în salată.",
+      "ru": "Я добавляю в салат уксус."
+    },
+    "note": "Множественное число oțeturi употребляют, говоря о разных видах уксуса.",
+    "chapterIds": [
+      "G.A1.05"
+    ]
+  },
+  {
+    "id": "LX.A1.0162",
+    "lemma": "ou",
+    "stress": "ou",
+    "ru": "яйцо",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "ouă",
+      "definite": "oul"
+    },
+    "example": {
+      "ro": "Cumpăr șase ouă.",
+      "ru": "Я покупаю шесть яиц."
+    },
+    "chapterIds": [
+      "G.A1.04",
+      "G.A2.15"
+    ]
+  },
+  {
+    "id": "LX.A1.0163",
+    "lemma": "paste",
+    "stress": "páste",
+    "ru": "макаронные изделия; паста",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "paste",
+      "definite": "pastele"
+    },
+    "example": {
+      "ro": "Fac paste cu roșii.",
+      "ru": "Я готовлю пасту с помидорами."
+    },
+    "note": "В значении «макаронные изделия» употребляется во мн. ч.: paste, с определённым артиклем pastele."
+  },
+  {
+    "id": "LX.A1.0164",
+    "lemma": "pepene",
+    "stress": "pépene",
+    "ru": "арбуз; дыня",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "pepeni",
+      "definite": "pepenele"
+    },
+    "example": {
+      "ro": "Tai un pepene verde.",
+      "ru": "Я разрезаю арбуз."
+    },
+    "note": "Pepene verde — арбуз, pepene galben — дыня."
+  },
+  {
+    "id": "LX.A1.0165",
+    "lemma": "piper",
+    "stress": "píper",
+    "ru": "перец (пряность)",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "",
+      "definite": "piperul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Pun puțin piper în supă.",
+      "ru": "Я добавляю в суп немного перца."
+    },
+    "note": "Овощ «перец» — ardei."
+  },
+  {
+    "id": "LX.A1.0166",
+    "lemma": "prună",
+    "stress": "prúnă",
+    "ru": "слива",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "prune",
+      "definite": "pruna"
+    },
+    "example": {
+      "ro": "Mănânc o prună.",
+      "ru": "Я ем сливу."
+    }
+  },
+  {
+    "id": "LX.A1.0167",
+    "lemma": "salată",
+    "stress": "salátă",
+    "ru": "салат; листовой салат",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "salate",
+      "definite": "salata"
+    },
+    "example": {
+      "ro": "Salata are roșii și castraveți.",
+      "ru": "В салате есть помидоры и огурцы."
+    },
+    "chapterIds": [
+      "G.A1.05",
+      "G.A1.11",
+      "G.A1.20",
+      "G.A1.21"
+    ]
+  },
+  {
+    "id": "LX.A1.0168",
+    "lemma": "sandviș",
+    "stress": "sándviș",
+    "ru": "сэндвич; бутерброд",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "sandvișuri",
+      "definite": "sandvișul"
+    },
+    "example": {
+      "ro": "Iau un sandviș la școală.",
+      "ru": "Я беру сэндвич в школу."
+    },
+    "note": "Пишут также sandwich."
+  },
+  {
+    "id": "LX.A1.0169",
+    "lemma": "smântână",
+    "stress": "smântấnă",
+    "ru": "сметана; сливки",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "smântâna",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Pun smântână în ciorbă.",
+      "ru": "Я добавляю сметану в чорбу."
+    }
+  },
+  {
+    "id": "LX.A1.0170",
+    "lemma": "strugure",
+    "stress": "strúgure",
+    "ru": "виноградная гроздь; виноград",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "struguri",
+      "definite": "strugurele"
+    },
+    "example": {
+      "ro": "Cumpăr struguri de la piață.",
+      "ru": "Я покупаю виноград на рынке."
+    },
+    "note": "Одна виноградина — o boabă de strugure."
+  },
+  {
+    "id": "LX.A1.0171",
+    "lemma": "suc",
+    "stress": "suc",
+    "ru": "сок",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "sucuri",
+      "definite": "sucul"
+    },
+    "example": {
+      "ro": "Beau suc de mere.",
+      "ru": "Я пью яблочный сок."
+    },
+    "chapterIds": [
+      "G.A1.11"
+    ]
+  },
+  {
+    "id": "LX.A1.0172",
+    "lemma": "usturoi",
+    "stress": "usturói",
+    "ru": "чеснок",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "",
+      "definite": "usturoiul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Pun usturoi în sos.",
+      "ru": "Я добавляю чеснок в соус."
+    }
+  },
+  {
+    "id": "LX.A1.0173",
+    "lemma": "varză",
+    "stress": "várză",
+    "ru": "капуста",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "verze",
+      "definite": "varza"
+    },
+    "example": {
+      "ro": "Fac salată de varză.",
+      "ru": "Я готовлю салат из капусты."
+    }
+  },
+  {
+    "id": "LX.A1.0174",
+    "lemma": "vin",
+    "stress": "vin",
+    "ru": "вино",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "vinuri",
+      "definite": "vinul"
+    },
+    "example": {
+      "ro": "Un pahar de vin roșu, vă rog.",
+      "ru": "Бокал красного вина, пожалуйста."
+    }
+  },
+  {
+    "id": "LX.A1.0175",
+    "lemma": "acel",
+    "stress": "acél",
+    "ru": "тот",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Acel autobuz merge la gară.",
+      "ru": "Тот автобус едет на вокзал."
+    },
+    "note": "Перед существительным: acel autobuz. После существительного: autobuzul acela.",
+    "chapterIds": [
+      "G.A1.08",
+      "G.B1.01",
+      "G.B1.10",
+      "G.B1.16",
+      "G.B1.21",
+      "G.B2.02",
+      "G.B2.04",
+      "G.B2.11",
+      "G.B2.20",
+      "G.B2.23",
+      "G.B2.26"
+    ]
+  },
+  {
+    "id": "LX.A1.0176",
+    "lemma": "acela",
+    "stress": "acéla",
+    "ru": "тот; тот самый",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Autobuzul acela merge în centru.",
+      "ru": "Тот автобус едет в центр."
+    },
+    "note": "Самостоятельно: Îl vreau pe acela — «Я хочу вон тот». После существительного: autobuzul acela.",
+    "chapterIds": [
+      "G.A1.08",
+      "G.A1.17",
+      "G.A2.01",
+      "G.A2.03",
+      "G.A2.05",
+      "G.A2.06",
+      "G.A2.07",
+      "G.A2.09",
+      "G.A2.11",
+      "G.A2.13",
+      "G.A2.15",
+      "G.A2.17",
+      "G.A2.19",
+      "G.A2.21",
+      "G.A2.22",
+      "G.A2.23",
+      "G.A2.27",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.09",
+      "G.B1.11",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.25",
+      "G.B1.27"
+    ]
+  },
+  {
+    "id": "LX.A1.0177",
+    "lemma": "același",
+    "stress": "aceláși",
+    "ru": "тот же самый; одинаковый",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Avem același profesor.",
+      "ru": "У нас один и тот же преподаватель."
+    },
+    "chapterIds": [
+      "G.A1.01",
+      "G.A1.03",
+      "G.A1.06",
+      "G.A1.11",
+      "G.A1.17",
+      "G.A2.02",
+      "G.A2.05",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.10",
+      "G.A2.12",
+      "G.A2.13",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.18",
+      "G.A2.21",
+      "G.A2.23",
+      "G.A2.24",
+      "G.A2.26",
+      "G.B1.02",
+      "G.B1.05",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.13",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.18",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.26",
+      "G.B2.01",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.13",
+      "G.B2.15",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.23",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0178",
+    "lemma": "acest",
+    "stress": "acést",
+    "ru": "этот",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Acest tren merge la Brașov.",
+      "ru": "Этот поезд идёт в Брашов."
+    },
+    "note": "Перед существительным: acest tren. После существительного: trenul acesta.",
+    "chapterIds": [
+      "G.A1.08",
+      "G.A1.15",
+      "G.A1.24",
+      "G.A2.01",
+      "G.A2.03",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.11",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.17",
+      "G.A2.19",
+      "G.A2.22",
+      "G.A2.23",
+      "G.A2.24",
+      "G.A2.27",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0179",
+    "lemma": "acesta",
+    "stress": "acésta",
+    "ru": "этот",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Acesta este caietul meu.",
+      "ru": "Это моя тетрадь."
+    },
+    "note": "Употребляется самостоятельно или после существительного: caietul acesta.",
+    "chapterIds": [
+      "G.A1.06",
+      "G.A1.08",
+      "G.A1.09",
+      "G.A1.16",
+      "G.A2.06",
+      "G.A2.07",
+      "G.A2.19",
+      "G.A2.22",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.06",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.27",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.08",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.A1.0180",
+    "lemma": "al",
+    "stress": "al",
+    "ru": "показатель принадлежности (al meu — мой)",
+    "pos": "part",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Caietul acesta este al Anei.",
+      "ru": "Эта тетрадь принадлежит Ане."
+    },
+    "note": "Форма согласуется с предметом, который кому-то принадлежит: al / a / ai / ale.",
+    "chapterIds": [
+      "G.A1.01",
+      "G.A1.06",
+      "G.A1.09",
+      "G.A1.23",
+      "G.A2.05",
+      "G.A2.06",
+      "G.A2.08",
+      "G.A2.11",
+      "G.A2.19",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.06",
+      "G.B1.20",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.06",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0181",
+    "lemma": "așa",
+    "stress": "așá",
+    "ru": "так; вот так",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Scrie așa, te rog.",
+      "ru": "Пиши вот так, пожалуйста."
+    },
+    "chapterIds": [
+      "G.A1.14",
+      "G.A1.16",
+      "G.A1.24",
+      "G.A2.01",
+      "G.A2.03",
+      "G.A2.06",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.11",
+      "G.A2.14",
+      "G.A2.16",
+      "G.A2.17",
+      "G.A2.19",
+      "G.A2.21",
+      "G.A2.22",
+      "G.A2.24",
+      "G.A2.27",
+      "G.B1.01",
+      "G.B1.03",
+      "G.B1.06",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.11",
+      "G.B1.14",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.22",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.27",
+      "G.B2.29",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0182",
+    "lemma": "ăla",
+    "stress": "ắla",
+    "ru": "тот (разговорное)",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Cine e ăla de lângă ușă?",
+      "ru": "Кто тот человек возле двери?"
+    },
+    "note": "Нейтральный вариант — acela.",
+    "chapterIds": [
+      "G.A1.08"
+    ]
+  },
+  {
+    "id": "LX.A1.0183",
+    "lemma": "ăsta",
+    "stress": "ắsta",
+    "ru": "этот (разговорное)",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Ăsta e pixul meu.",
+      "ru": "Это моя ручка."
+    },
+    "note": "Нейтральный вариант — acesta.",
+    "chapterIds": [
+      "G.A1.08",
+      "G.B1.25"
+    ]
+  },
+  {
+    "id": "LX.A1.0184",
+    "lemma": "care",
+    "stress": "cáre",
+    "ru": "который; какой",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Care dintre autobuze merge la gară?",
+      "ru": "Какой из автобусов едет на вокзал?"
+    },
+    "note": "Для открытого вопроса перед существительным подходит ce: Ce autobuz merge la gară? Care dintre… выделяет один вариант из нескольких.",
+    "chapterIds": [
+      "G.A1.20",
+      "G.A2.01",
+      "G.A2.03",
+      "G.A2.04",
+      "G.A2.05",
+      "G.A2.06",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.12",
+      "G.A2.11",
+      "G.A2.13",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.17",
+      "G.A2.19",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.22",
+      "G.A2.23",
+      "G.A2.24",
+      "G.A2.27",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0185",
+    "lemma": "că",
+    "stress": "că",
+    "ru": "что; потому что",
+    "pos": "conj",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Știu că Ana vine mâine.",
+      "ru": "Я знаю, что Ана придёт завтра."
+    },
+    "chapterIds": [
+      "G.A1.06",
+      "G.A1.07",
+      "G.A1.12",
+      "G.A1.13",
+      "G.A1.14",
+      "G.A1.16",
+      "G.A1.17",
+      "G.A1.18",
+      "G.A1.19",
+      "G.A1.20",
+      "G.A1.21",
+      "G.A1.22",
+      "G.A1.23",
+      "G.A1.24",
+      "G.A2.01",
+      "G.A2.02",
+      "G.A2.03",
+      "G.A2.04",
+      "G.A2.05",
+      "G.A2.06",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.10",
+      "G.A2.12",
+      "G.A2.11",
+      "G.A2.13",
+      "G.A2.14",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.17",
+      "G.A2.18",
+      "G.A2.19",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.22",
+      "G.A2.23",
+      "G.A2.24",
+      "G.A2.25",
+      "G.A2.26",
+      "G.A2.27",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0186",
+    "lemma": "căci",
+    "stress": "căci",
+    "ru": "ведь; ибо",
+    "pos": "conj",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Iau umbrela, căci plouă.",
+      "ru": "Я беру зонт, ведь идёт дождь."
+    }
+  },
+  {
+    "id": "LX.A1.0187",
+    "lemma": "când",
+    "stress": "când",
+    "ru": "когда",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Când pleacă trenul?",
+      "ru": "Когда отправляется поезд?"
+    },
+    "chapterIds": [
+      "G.A1.16",
+      "G.A1.17",
+      "G.A1.20",
+      "G.A1.23",
+      "G.A2.02",
+      "G.A2.04",
+      "G.A2.05",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.10",
+      "G.A2.13",
+      "G.A2.14",
+      "G.A2.18",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.23",
+      "G.A2.25",
+      "G.A2.26",
+      "G.A2.27",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.10",
+      "G.B1.13",
+      "G.B1.15",
+      "G.B1.18",
+      "G.B1.21",
+      "G.B1.24",
+      "G.B1.26",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0188",
+    "lemma": "cât",
+    "stress": "cât",
+    "ru": "сколько; насколько",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Cât costă o cafea?",
+      "ru": "Сколько стоит кофе?"
+    },
+    "note": "Перед существительным есть согласуемые формы: cât timp, câtă apă, câți ani, câte zile.",
+    "chapterIds": [
+      "G.A1.06",
+      "G.A1.15",
+      "G.A1.17",
+      "G.A2.03",
+      "G.A2.15",
+      "G.A2.25",
+      "G.A2.26",
+      "G.B1.15",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.17",
+      "G.B2.19",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0189",
+    "lemma": "celălalt",
+    "stress": "celălált",
+    "ru": "другой; второй из двух",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Îmi place celălalt model.",
+      "ru": "Мне нравится другая модель."
+    },
+    "chapterIds": [
+      "G.A1.04",
+      "G.A1.08",
+      "G.A1.10",
+      "G.A2.22",
+      "G.B1.04",
+      "G.B1.10",
+      "G.B2.08",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.18",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.26",
+      "G.B2.29",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.A1.0190",
+    "lemma": "chiar",
+    "stress": "chiar",
+    "ru": "даже; именно; действительно",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Chiar și Ana merge la film.",
+      "ru": "Даже Ана идёт в кино."
+    },
+    "chapterIds": [
+      "G.A1.08",
+      "G.B1.19",
+      "G.B2.02",
+      "G.B2.05",
+      "G.B2.13",
+      "G.B2.22",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26"
+    ]
+  },
+  {
+    "id": "LX.A1.0191",
+    "lemma": "cine",
+    "stress": "cíne",
+    "ru": "кто",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Cine a venit?",
+      "ru": "Кто пришёл?"
+    },
+    "chapterIds": [
+      "G.A1.17",
+      "G.A2.01",
+      "G.A2.02",
+      "G.A2.04",
+      "G.A2.10",
+      "G.A2.18",
+      "G.A2.26",
+      "G.A2.27",
+      "G.B1.02",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.13",
+      "G.B1.15",
+      "G.B1.18",
+      "G.B1.21",
+      "G.B1.24",
+      "G.B1.26",
+      "G.B2.01",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.14",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.28",
+      "G.B2.30",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0192",
+    "lemma": "compus",
+    "stress": "compús",
+    "ru": "составной; сложный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "grammar-words",
+    "adj": {
+      "f": "compusă",
+      "mpl": "compuși",
+      "fpl": "compuse"
+    },
+    "example": {
+      "ro": "Azi învățăm perfectul compus.",
+      "ru": "Сегодня мы изучаем сложное прошедшее время."
+    },
+    "chapterIds": [
+      "G.A1.10",
+      "G.A1.21",
+      "G.A1.24",
+      "G.B2.04",
+      "G.B2.27",
+      "G.B2.29"
+    ]
+  },
+  {
+    "id": "LX.A1.0193",
+    "lemma": "conjunctiv",
+    "stress": "conjunctív",
+    "ru": "сослагательное наклонение",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "grammar-words",
+    "noun": {
+      "gender": "n",
+      "plural": "conjunctive",
+      "definite": "conjunctivul"
+    },
+    "example": {
+      "ro": "În „vreau să plec”, verbul „plec” este la conjunctiv.",
+      "ru": "В выражении «я хочу уйти» глагол plec стоит в сослагательном наклонении."
+    },
+    "chapterIds": [
+      "G.A1.19",
+      "G.A1.20",
+      "G.B2.05",
+      "G.B2.11"
+    ]
+  },
+  {
+    "id": "LX.A1.0194",
+    "lemma": "cum",
+    "stress": "cum",
+    "ru": "как",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Cum intru în clădire?",
+      "ru": "Как мне войти в здание?"
+    },
+    "chapterIds": [
+      "G.A1.05",
+      "G.A2.25",
+      "G.B1.15",
+      "G.B2.01",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0195",
+    "lemma": "despre",
+    "stress": "déspre",
+    "ru": "о; об; про",
+    "pos": "prep",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Vorbim despre curs.",
+      "ru": "Мы говорим о курсе."
+    },
+    "chapterIds": [
+      "G.A1.02",
+      "G.A1.08",
+      "G.A1.10",
+      "G.A1.11",
+      "G.A1.12",
+      "G.A1.13",
+      "G.A1.19",
+      "G.A1.22",
+      "G.A2.01",
+      "G.A2.02",
+      "G.A2.03",
+      "G.A2.04",
+      "G.A2.05",
+      "G.A2.06",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.10",
+      "G.A2.12",
+      "G.A2.11",
+      "G.A2.13",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.17",
+      "G.A2.18",
+      "G.A2.19",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.22",
+      "G.A2.23",
+      "G.A2.24",
+      "G.A2.26",
+      "G.A2.27",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0196",
+    "lemma": "din",
+    "stress": "din",
+    "ru": "из; с",
+    "pos": "prep",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Ies din lift.",
+      "ru": "Я выхожу из лифта."
+    },
+    "chapterIds": [
+      "G.A1.01",
+      "G.A1.03",
+      "G.A1.06",
+      "G.A1.09",
+      "G.A1.11",
+      "G.A1.12",
+      "G.A1.14",
+      "G.A2.02",
+      "G.A2.04",
+      "G.A2.10",
+      "G.A2.12",
+      "G.A2.14",
+      "G.A2.17",
+      "G.A2.18",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.24",
+      "G.A2.25",
+      "G.A2.26",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.04",
+      "G.B1.08",
+      "G.B1.10",
+      "G.B1.12",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.20",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.23",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0197",
+    "lemma": "dinspre",
+    "stress": "dínspre",
+    "ru": "со стороны; откуда-либо (о направлении)",
+    "pos": "prep",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Vântul vine dinspre mare.",
+      "ru": "Ветер дует со стороны моря."
+    }
+  },
+  {
+    "id": "LX.A1.0198",
+    "lemma": "dumneaei",
+    "stress": "dumneáei",
+    "ru": "она (вежливо)",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Dumneaei este noua directoare.",
+      "ru": "Она — новый директор."
+    },
+    "note": "Вежливое местоимение третьего лица."
+  },
+  {
+    "id": "LX.A1.0199",
+    "lemma": "dumneavoastră",
+    "stress": "dumneavoástră",
+    "ru": "вы (вежливое обращение)",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Dumneavoastră sunteți profesorul meu?",
+      "ru": "Вы мой преподаватель?"
+    },
+    "note": "Употребляется с глаголом во втором лице множественного числа, даже при обращении к одному человеку.",
+    "chapterIds": [
+      "G.A1.01",
+      "G.A1.02",
+      "G.A1.03",
+      "G.A1.09",
+      "G.A1.10",
+      "G.A1.17",
+      "G.A1.18",
+      "G.B1.06",
+      "G.B1.22",
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.A1.0200",
+    "lemma": "după",
+    "stress": "dúpă",
+    "ru": "после; за; по (согласно)",
+    "pos": "prep",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "După curs merg acasă.",
+      "ru": "После занятия я иду домой."
+    },
+    "note": "Самостоятельное după в значении «потом» разговорное. Нейтральный вариант — apoi или după aceea.",
+    "chapterIds": [
+      "G.A1.06",
+      "G.A1.10",
+      "G.A1.11",
+      "G.A1.14",
+      "G.A1.16",
+      "G.A1.19",
+      "G.A1.21",
+      "G.A1.22",
+      "G.A1.23",
+      "G.A1.24",
+      "G.A2.01",
+      "G.A2.03",
+      "G.A2.04",
+      "G.A2.05",
+      "G.A2.06",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.12",
+      "G.A2.11",
+      "G.A2.13",
+      "G.A2.14",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.17",
+      "G.A2.19",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.22",
+      "G.A2.23",
+      "G.A2.24",
+      "G.A2.25",
+      "G.A2.27",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.30",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0201",
+    "lemma": "ea",
+    "stress": "ea",
+    "ru": "она",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Ea este colega mea.",
+      "ru": "Она моя одногруппница."
+    },
+    "chapterIds": [
+      "G.A1.01",
+      "G.A1.02",
+      "G.A1.03",
+      "G.A1.05",
+      "G.A1.07",
+      "G.A1.09",
+      "G.A1.10",
+      "G.A1.11",
+      "G.A1.12",
+      "G.A1.13",
+      "G.A1.16",
+      "G.A1.17",
+      "G.A1.18",
+      "G.A1.19",
+      "G.A1.20",
+      "G.A1.21",
+      "G.A1.24",
+      "G.A2.02",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.10",
+      "G.A2.12",
+      "G.A2.11",
+      "G.A2.14",
+      "G.A2.18",
+      "G.A2.24",
+      "G.A2.26",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.A1.0202",
+    "lemma": "el",
+    "stress": "el",
+    "ru": "он",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "El locuiește aici.",
+      "ru": "Он живёт здесь."
+    },
+    "chapterIds": [
+      "G.A1.01",
+      "G.A1.02",
+      "G.A1.03",
+      "G.A1.05",
+      "G.A1.06",
+      "G.A1.07",
+      "G.A1.09",
+      "G.A1.10",
+      "G.A1.11",
+      "G.A1.12",
+      "G.A1.13",
+      "G.A1.14",
+      "G.A1.16",
+      "G.A1.17",
+      "G.A1.18",
+      "G.A1.19",
+      "G.A1.20",
+      "G.A1.21",
+      "G.A1.22",
+      "G.A1.23",
+      "G.A1.24",
+      "G.A2.01",
+      "G.A2.02",
+      "G.A2.03",
+      "G.A2.04",
+      "G.A2.05",
+      "G.A2.06",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.10",
+      "G.A2.11",
+      "G.A2.13",
+      "G.A2.14",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.17",
+      "G.A2.18",
+      "G.A2.19",
+      "G.A2.20",
+      "G.A2.22",
+      "G.A2.24",
+      "G.A2.25",
+      "G.A2.26",
+      "G.A2.27",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0203",
+    "lemma": "feminin",
+    "stress": "feminín",
+    "ru": "женский",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "grammar-words",
+    "adj": {
+      "f": "feminină",
+      "mpl": "feminini",
+      "fpl": "feminine"
+    },
+    "example": {
+      "ro": "„Carte” este un substantiv feminin.",
+      "ru": "Carte — существительное женского рода."
+    },
+    "chapterIds": [
+      "G.A1.04",
+      "G.B2.08"
+    ]
+  },
+  {
+    "id": "LX.A1.0204",
+    "lemma": "fiecare",
+    "stress": "fiecáre",
+    "ru": "каждый",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Fiecare are un caiet.",
+      "ru": "У каждого есть тетрадь."
+    },
+    "chapterIds": [
+      "G.A1.04",
+      "G.A1.09",
+      "G.A1.10",
+      "G.A2.06",
+      "G.A2.08",
+      "G.A2.10",
+      "G.A2.12",
+      "G.A2.14",
+      "G.A2.16",
+      "G.A2.22",
+      "G.A2.24",
+      "G.B1.01",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.11",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.16",
+      "G.B1.19",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B2.01",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A1.0205",
+    "lemma": "fiindcă",
+    "stress": "fiíndcă",
+    "ru": "потому что; так как",
+    "pos": "conj",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Plec fiindcă e târziu.",
+      "ru": "Я ухожу, потому что уже поздно."
+    },
+    "chapterIds": [
+      "G.A1.12",
+      "G.A2.25",
+      "G.B1.17",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.19",
+      "G.B2.21",
+      "G.B2.27",
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.A1.0206",
+    "lemma": "gata",
+    "stress": "gáta",
+    "ru": "готовый; (разг.) хватит, всё",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "grammar-words",
+    "adj": {
+      "invariable": true
+    },
+    "example": {
+      "ro": "Scrisoarea e gata.",
+      "ru": "Письмо готово."
+    },
+    "note": "Gata să plec — «готов(а) уйти». Отдельная реплика Gata! — «Хватит!» или «Всё!».",
+    "chapterIds": [
+      "G.A1.05",
+      "G.A2.02",
+      "G.A2.03",
+      "G.B1.13",
+      "G.B2.07",
+      "G.B2.11"
+    ]
+  },
+  {
+    "id": "LX.A1.0207",
+    "lemma": "jos",
+    "stress": "jos",
+    "ru": "внизу; вниз",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Copiii sunt jos.",
+      "ru": "Дети внизу."
+    },
+    "note": "Pe jos — пешком.",
+    "chapterIds": [
+      "G.A1.11",
+      "G.A1.14",
+      "G.A1.22",
+      "G.A2.08",
+      "G.A2.10",
+      "G.A2.17",
+      "G.B1.01",
+      "G.B1.10",
+      "G.B1.12",
+      "G.B1.15"
+    ]
+  },
+  {
+    "id": "LX.A1.0208",
+    "lemma": "mai-mult-ca-perfect",
+    "stress": "mai-mult-ca-perféct",
+    "ru": "предпрошедшее время; плюсквамперфект",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "grammar-words",
+    "noun": {
+      "gender": "n",
+      "plural": "mai-mult-ca-perfecte",
+      "definite": "mai-mult-ca-perfectul"
+    },
+    "example": {
+      "ro": "„Plecasem” este o formă de mai-mult-ca-perfect.",
+      "ru": "Plecasem — форма предпрошедшего времени."
+    },
+    "chapterIds": [
+      "G.A1.21",
+      "G.B2.01",
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.A1.0209",
+    "lemma": "masculin",
+    "stress": "masculín",
+    "ru": "мужской род",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "grammar-words",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "masculinul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "La masculin spunem „un băiat bun”.",
+      "ru": "В мужском роде мы говорим un băiat bun."
+    },
+    "chapterIds": [
+      "G.A1.04"
+    ]
+  },
+  {
+    "id": "LX.A1.0210",
+    "lemma": "meu",
+    "stress": "meu",
+    "ru": "мой",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Acesta este caietul meu.",
+      "ru": "Это моя тетрадь."
+    },
+    "note": "Мужской род: meu / mei. Женский род: mea / mele.",
+    "chapterIds": [
+      "G.A1.01",
+      "G.A1.02",
+      "G.A1.03",
+      "G.A1.06",
+      "G.A1.08",
+      "G.A1.09",
+      "G.A1.10",
+      "G.A1.11",
+      "G.A1.13",
+      "G.A1.24",
+      "G.A2.01",
+      "G.A2.02",
+      "G.A2.04",
+      "G.A2.05",
+      "G.A2.06",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.10",
+      "G.A2.12",
+      "G.A2.13",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.17",
+      "G.A2.18",
+      "G.A2.19",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.23",
+      "G.A2.24",
+      "G.A2.26",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.05",
+      "G.B2.17",
+      "G.B2.19",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.A1.0211",
+    "lemma": "neutru",
+    "stress": "néutru",
+    "ru": "средний род",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "grammar-words",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "neutrul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "La neutru spunem „un caiet” și „două caiete”.",
+      "ru": "В среднем роде мы говорим un caiet и două caiete."
+    },
+    "chapterIds": [
+      "G.A1.04",
+      "G.B2.04",
+      "G.B2.14"
+    ]
+  },
+  {
+    "id": "LX.A1.0212",
+    "lemma": "nicăieri",
+    "stress": "nicăiéri",
+    "ru": "нигде; никуда",
+    "pos": "adv",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Nu găsesc cheile nicăieri.",
+      "ru": "Я нигде не могу найти ключи."
+    },
+    "note": "В таком предложении нужно nu при глаголе: nu găsesc … nicăieri."
+  },
+  {
+    "id": "LX.A1.0213",
+    "lemma": "niște",
+    "stress": "níște",
+    "ru": "несколько; некоторое количество",
+    "pos": "part",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Cumpăr niște mere și niște lapte.",
+      "ru": "Я покупаю немного яблок и молока."
+    },
+    "note": "Niște — неопределённый артикль множественного числа. С неисчисляемыми словами, как lapte, он указывает на неопределённое количество.",
+    "chapterIds": [
+      "G.A1.05",
+      "G.A1.15"
+    ]
+  },
+  {
+    "id": "LX.A1.0214",
+    "lemma": "nostru",
+    "stress": "nóstru",
+    "ru": "наш",
+    "pos": "pron",
+    "level": "A1",
+    "theme": "grammar-words",
+    "example": {
+      "ro": "Acesta este profesorul nostru.",
+      "ru": "Это наш преподаватель."
+    },
+    "note": "Мужской род: nostru / noștri. Женский род: noastră / noastre.",
+    "chapterIds": [
+      "G.A1.09",
+      "G.A1.15",
+      "G.A1.20",
+      "G.A2.04",
+      "G.A2.05",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.12",
+      "G.A2.13",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.22",
+      "G.A2.24",
+      "G.A2.28",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.08",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.16",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.24",
+      "G.B1.28",
+      "G.B2.02"
+    ]
+  }
+]

@@ -24,10 +24,20 @@ const AI_EXCEPTIONS = new Set(['neîncredere', 'reîntoarcere', 'reîncepe', 'ne
 const cyrillic = /\p{Script=Cyrillic}/u;
 const latin = /\p{Script=Latin}/u;
 const nonEmpty = value => typeof value === 'string' && value.trim().length > 0;
-const vowelGroups = word => (plain(word).match(/[aeiouăâî]+/g) ?? []).length;
 const acuteCount = value => (value.normalize('NFD').match(/́/g) ?? []).length;
 const stripAcute = value => value.normalize('NFD').replace(/́/g, '').normalize('NFC');
 const romanianWords = text => text.normalize('NFC').match(/[\p{L}]+/gu) ?? [];
+// A consonant followed by final i can mark palatalization or a full vowel.
+// Keep the exception to known monosyllables, including when a verb shares the spelling.
+const nonSyllabicFinalI = new Set([
+  'azi', 'bani', 'căci', 'cinci', 'deci', 'luni', 'marți', 'mușchi', 'nici',
+  'ochi', 'ori', 'pomi', 'unchi', 'vechi', 'zori',
+]);
+function vowelGroups(word, pos) {
+  const spelling = stripAcute(word).toLowerCase();
+  const syllabic = pos !== 'verb' && nonSyllabicFinalI.has(spelling) ? spelling.slice(0, -1) : spelling;
+  return (plain(syllabic).match(/[aeiouăâî]+/g) ?? []).length;
+}
 
 /** Flags spelling that violates the 1993 â/î rule. Conservative: returns messages, never guesses a fix. */
 export function checkAcircumflex(text) {
@@ -85,20 +95,20 @@ export function checkAcutePlacement(stress) {
 }
 
 export function checkStress(entry, error) {
-  const {lemma, stress} = entry;
+  const {lemma, pos, stress} = entry;
   if (stripAcute(stress) !== lemma.normalize('NFC')) error(`stress «${stress}» without the acute must equal the lemma «${lemma}»`);
   const words = stress.normalize('NFC').split(/\s+/).filter(Boolean);
   const single = words.length === 1;
   if (single && stress.includes("-")) {
     // Hyphenated compound: every part of two or more syllables carries its own acute.
     for (const part of stress.normalize("NFC").split("-")) {
-      const groups = vowelGroups(part);
+      const groups = vowelGroups(part, pos);
       const marks = acuteCount(part);
       if (groups >= 2 && marks !== 1) error(`stress «${stress}»: the part «${stripAcute(part)}» needs exactly one acute (found ${marks})`);
       if (groups < 2 && marks > 1) error(`stress «${stress}»: more than one acute in «${stripAcute(part)}»`);
     }
   } else if (single) {
-    const groups = vowelGroups(stress);
+    const groups = vowelGroups(stress, pos);
     const marks = acuteCount(stress);
     if (groups >= 2 && marks !== 1) error(`stress «${stress}»: a polysyllabic word needs exactly one acute (found ${marks})`);
     if (groups < 2 && marks > 1) error(`stress «${stress}»: more than one acute`);
