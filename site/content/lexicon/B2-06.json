@@ -43,22 +43,21 @@
   },
   {
     "id": "LX.B2.0541",
-    "lemma": "resorbție",
+    "lemma": "infiltrare",
     "pos": "noun",
     "level": "B2",
     "theme": "nature-weather",
-    "stress": "resórbție",
-    "ru": "рассасывание; резорбция",
+    "stress": "infiltráre",
+    "ru": "просачивание, проникновение",
+    "example": {
+      "ro": "Vegetația încetinește scurgerea și favorizează infiltrarea apei în sol.",
+      "ru": "Растительность замедляет сток и способствует просачиванию воды в почву."
+    },
     "noun": {
       "gender": "f",
-      "plural": "resorbții",
-      "definite": "resorbția"
-    },
-    "example": {
-      "ro": "Medicul urmărește resorbția hematomului.",
-      "ru": "Врач наблюдает за рассасыванием гематомы."
-    },
-    "note": "Часто употребляется в медицине: resorbția unui hematom."
+      "plural": "infiltrări",
+      "definite": "infiltrarea"
+    }
   },
   {
     "id": "LX.B2.0542",
@@ -76,7 +75,8 @@
     "example": {
       "ro": "Salinitatea apei variază în apropierea gurii de vărsare.",
       "ru": "Солёность воды меняется вблизи устья."
-    }
+    },
+    "note": "Обычно в ед. ч."
   },
   {
     "id": "LX.B2.0543",
@@ -181,20 +181,20 @@
   },
   {
     "id": "LX.B2.0548",
-    "lemma": "cardinalitate",
+    "lemma": "marjă",
     "pos": "noun",
     "level": "B2",
     "theme": "numbers-measure",
-    "stress": "cardinalitáte",
-    "ru": "мощность (множества)",
+    "stress": "márjă",
+    "ru": "допуск, предел; маржа",
+    "example": {
+      "ro": "Raportul indică atât marja de eroare a estimării, cât și marja de profit a firmei.",
+      "ru": "В отчёте указаны как предел погрешности оценки, так и маржа прибыли компании."
+    },
     "noun": {
       "gender": "f",
-      "plural": "cardinalități",
-      "definite": "cardinalitatea"
-    },
-    "example": {
-      "ro": "Cardinalitatea unei mulțimi finite este numărul elementelor ei.",
-      "ru": "Мощность конечного множества равна числу его элементов."
+      "plural": "marje",
+      "definite": "marja"
     }
   },
   {
@@ -274,21 +274,21 @@
   },
   {
     "id": "LX.B2.0553",
-    "lemma": "incrementa",
+    "lemma": "cumula",
     "pos": "verb",
     "level": "B2",
     "theme": "numbers-measure",
-    "stress": "incrementá",
-    "ru": "увеличивать на заданную величину, инкрементировать",
+    "stress": "cumulá",
+    "ru": "накапливать, суммировать; совмещать",
+    "example": {
+      "ro": "Echipele cumulează puncte pe parcursul sezonului.",
+      "ru": "Команды набирают очки на протяжении сезона."
+    },
     "verb": {
       "conjugation": "I",
-      "eu": "incrementez",
-      "el": "incrementează",
-      "participle": "incrementat"
-    },
-    "example": {
-      "ro": "Programul incrementează contorul cu unu la fiecare accesare.",
-      "ru": "Программа увеличивает счётчик на единицу при каждом обращении."
+      "eu": "cumulez",
+      "el": "cumulează",
+      "participle": "cumulat"
     }
   },
   {
@@ -399,21 +399,16 @@
   {
     "id": "LX.B2.0559",
     "lemma": "mie",
-    "pos": "noun",
+    "pos": "num",
     "level": "B2",
     "theme": "numbers-measure",
     "stress": "míe",
     "ru": "тысяча",
-    "noun": {
-      "gender": "f",
-      "plural": "mii",
-      "definite": "mia"
-    },
     "example": {
       "ro": "Sondajul a strâns o mie de răspunsuri.",
       "ru": "Опрос собрал тысячу ответов."
     },
-    "note": "Омоним mie в «Mie îmi convine» означает «мне».",
+    "note": "Женский род: o mie, două mii. Омоним mie в «Mie îmi convine» означает «мне».",
     "chapterIds": [
       "G.B2.30"
     ]
@@ -421,61 +416,53 @@
   {
     "id": "LX.B2.0560",
     "lemma": "miliard",
-    "pos": "noun",
+    "pos": "num",
     "level": "B2",
     "theme": "numbers-measure",
     "stress": "miliárd",
     "ru": "миллиард",
-    "noun": {
-      "gender": "n",
-      "plural": "miliarde",
-      "definite": "miliardul"
-    },
     "example": {
       "ro": "Un miliard înseamnă o mie de milioane.",
       "ru": "Один миллиард — это тысяча миллионов."
     },
     "chapterIds": [
       "G.B2.30"
-    ]
+    ],
+    "note": "Средний род: un miliard, două miliarde."
   },
   {
     "id": "LX.B2.0561",
     "lemma": "milion",
-    "pos": "noun",
+    "pos": "num",
     "level": "B2",
     "theme": "numbers-measure",
     "stress": "milión",
     "ru": "миллион",
-    "noun": {
-      "gender": "n",
-      "plural": "milioane",
-      "definite": "milionul"
-    },
     "example": {
       "ro": "Proiectul va costa două milioane de lei.",
       "ru": "Проект обойдётся в два миллиона леев."
     },
     "chapterIds": [
       "G.B2.30"
-    ]
+    ],
+    "note": "Средний род: un milion, două milioane."
   },
   {
     "id": "LX.B2.0562",
-    "lemma": "neparametric",
-    "pos": "adj",
+    "lemma": "abatere",
+    "pos": "noun",
     "level": "B2",
     "theme": "numbers-measure",
-    "stress": "neparamétric",
-    "ru": "непараметрический",
-    "adj": {
-      "f": "neparametrică",
-      "mpl": "neparametrici",
-      "fpl": "neparametrice"
-    },
+    "stress": "abátere",
+    "ru": "отклонение; нарушение",
     "example": {
-      "ro": "Analistul a ales un test neparametric pentru aceste date.",
-      "ru": "Аналитик выбрал для этих данных непараметрический тест."
+      "ro": "Abaterea de la valoarea de referință este de doi milimetri.",
+      "ru": "Отклонение от контрольного значения составляет два миллиметра."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "abateri",
+      "definite": "abaterea"
     }
   },
   {
@@ -557,21 +544,22 @@
   },
   {
     "id": "LX.B2.0567",
-    "lemma": "parametric",
+    "lemma": "proporțional",
     "pos": "adj",
     "level": "B2",
     "theme": "numbers-measure",
-    "stress": "paramétric",
-    "ru": "параметрический",
-    "adj": {
-      "f": "parametrică",
-      "mpl": "parametrici",
-      "fpl": "parametrice"
-    },
+    "stress": "proporționál",
+    "ru": "пропорциональный, соразмерный",
     "example": {
-      "ro": "Echipa a comparat rezultatele cu cele ale unui model parametric.",
-      "ru": "Команда сравнила результаты с результатами параметрической модели."
-    }
+      "ro": "Costul este proporțional cu suprafața închiriată.",
+      "ru": "Стоимость пропорциональна площади арендуемого помещения."
+    },
+    "adj": {
+      "f": "proporțională",
+      "mpl": "proporționali",
+      "fpl": "proporționale"
+    },
+    "note": "Управление: proporțional cu ceva."
   },
   {
     "id": "LX.B2.0568",
@@ -719,20 +707,20 @@
   },
   {
     "id": "LX.B2.0575",
-    "lemma": "varianță",
-    "pos": "noun",
+    "lemma": "neglijabil",
+    "pos": "adj",
     "level": "B2",
     "theme": "numbers-measure",
-    "stress": "variánță",
-    "ru": "дисперсия (в статистике)",
-    "noun": {
-      "gender": "f",
-      "plural": "varianțe",
-      "definite": "varianța"
-    },
+    "stress": "neglijábil",
+    "ru": "незначительный, пренебрежимо малый",
     "example": {
-      "ro": "Varianța ne ajută să comparăm cât de răspândite sunt valorile în jurul mediei.",
-      "ru": "Дисперсия помогает сравнить разброс значений относительно среднего."
+      "ro": "Diferența dintre cele două măsurători este neglijabilă.",
+      "ru": "Разница между двумя измерениями пренебрежимо мала."
+    },
+    "adj": {
+      "f": "neglijabilă",
+      "mpl": "neglijabili",
+      "fpl": "neglijabile"
     }
   },
   {
@@ -929,20 +917,20 @@
   },
   {
     "id": "LX.B2.0586",
-    "lemma": "ctitor",
+    "lemma": "predecesor",
     "pos": "noun",
     "level": "B2",
     "theme": "people",
-    "stress": "ctítor",
-    "ru": "основатель, ктитор",
+    "stress": "predecesór",
+    "ru": "предшественник",
+    "example": {
+      "ro": "Noua directoare a revizuit decizia predecesorului ei.",
+      "ru": "Новая руководительница пересмотрела решение своего предшественника."
+    },
     "noun": {
       "gender": "m",
-      "plural": "ctitori",
-      "definite": "ctitorul"
-    },
-    "example": {
-      "ro": "Inscripția de la intrare păstrează numele ctitorului mănăstirii.",
-      "ru": "Надпись у входа сохраняет имя основателя монастыря."
+      "plural": "predecesori",
+      "definite": "predecesorul"
     }
   },
   {
@@ -974,39 +962,38 @@
   },
   {
     "id": "LX.B2.0588",
-    "lemma": "detractor",
+    "lemma": "contestatar",
     "pos": "noun",
     "level": "B2",
     "theme": "people",
-    "stress": "detractór",
-    "ru": "злопыхатель, очернитель",
+    "stress": "contestatár",
+    "ru": "противник, участник протеста; тот, кто что-либо оспаривает",
+    "example": {
+      "ro": "Contestatarii reformei au organizat un protest în fața parlamentului.",
+      "ru": "Противники реформы провели акцию протеста перед зданием парламента."
+    },
     "noun": {
       "gender": "m",
-      "plural": "detractori",
-      "definite": "detractorul"
-    },
-    "example": {
-      "ro": "Autoarea nu a răspuns atacurilor detractorilor săi.",
-      "ru": "Автор не ответила на выпады своих недоброжелателей."
-    },
-    "note": "Книжное слово с отрицательной оценкой."
+      "plural": "contestatari",
+      "definite": "contestatarul"
+    }
   },
   {
     "id": "LX.B2.0589",
-    "lemma": "diasporic",
-    "pos": "adj",
+    "lemma": "compatriot",
+    "pos": "noun",
     "level": "B2",
     "theme": "people",
-    "stress": "diaspóric",
-    "ru": "диаспоральный, относящийся к диаспоре",
-    "adj": {
-      "f": "diasporică",
-      "mpl": "diasporici",
-      "fpl": "diasporice"
-    },
+    "stress": "compatriót",
+    "ru": "соотечественник",
     "example": {
-      "ro": "Presa diasporică discută legăturile cu țara de origine.",
-      "ru": "Пресса диаспоры обсуждает связи со страной происхождения."
+      "ro": "La întâlnire au venit și câțiva compatrioți stabiliți în străinătate.",
+      "ru": "На встречу также пришли несколько соотечественников, обосновавшихся за рубежом."
+    },
+    "noun": {
+      "gender": "m",
+      "plural": "compatrioți",
+      "definite": "compatriotul"
     }
   },
   {
@@ -1150,22 +1137,21 @@
   },
   {
     "id": "LX.B2.0597",
-    "lemma": "pribeag",
+    "lemma": "refugiat",
     "pos": "noun",
     "level": "B2",
     "theme": "people",
-    "stress": "pribeág",
-    "ru": "скиталец, странник",
+    "stress": "refugiát",
+    "ru": "беженец",
+    "example": {
+      "ro": "Refugiații au fost nevoiți să fugă din țară din cauza războiului.",
+      "ru": "Беженцы были вынуждены покинуть страну из-за войны."
+    },
     "noun": {
       "gender": "m",
-      "plural": "pribegi",
-      "definite": "pribeagul"
-    },
-    "example": {
-      "ro": "În roman, un pribeag își caută adăpost într-un sat de munte.",
-      "ru": "В романе скиталец ищет приюта в горной деревне."
-    },
-    "note": "Слово характерно для художественной речи."
+      "plural": "refugiați",
+      "definite": "refugiatul"
+    }
   },
   {
     "id": "LX.B2.0598",
@@ -1227,22 +1213,21 @@
   },
   {
     "id": "LX.B2.0601",
-    "lemma": "surghiunit",
+    "lemma": "supraviețuitor",
     "pos": "noun",
     "level": "B2",
     "theme": "people",
-    "stress": "surghiúnit",
-    "ru": "изгнанник, ссыльный",
+    "stress": "supraviețuitór",
+    "ru": "выживший, тот, кто пережил бедствие",
+    "example": {
+      "ro": "Raportul include mărturia unui supraviețuitor al cutremurului.",
+      "ru": "В отчёт вошёл рассказ человека, пережившего землетрясение."
+    },
     "noun": {
       "gender": "m",
-      "plural": "surghiuniți",
-      "definite": "surghiunitul"
-    },
-    "example": {
-      "ro": "Scrisorile surghiunitului au fost publicate după moartea sa.",
-      "ru": "Письма ссыльного опубликовали после его смерти."
-    },
-    "note": "Историческое и литературное слово."
+      "plural": "supraviețuitori",
+      "definite": "supraviețuitorul"
+    }
   },
   {
     "id": "LX.B2.0602",
@@ -1264,50 +1249,39 @@
   },
   {
     "id": "LX.B2.0603",
-    "lemma": "vizitatoare",
+    "lemma": "donator",
     "pos": "noun",
     "level": "B2",
     "theme": "people",
-    "stress": "vizitatoáre",
-    "ru": "посетительница",
-    "noun": {
-      "gender": "f",
-      "plural": "vizitatoare",
-      "definite": "vizitatoarea"
-    },
+    "stress": "donatór",
+    "ru": "донор; даритель",
     "example": {
-      "ro": "O vizitatoare l-a întrebat pe ghid cine a proiectat clădirea.",
-      "ru": "Одна посетительница спросила гида, кто спроектировал здание."
+      "ro": "Un donator de sânge trebuie să completeze mai întâi un formular.",
+      "ru": "Донор крови должен сначала заполнить анкету."
     },
-    "note": "Мужской род: vizitator (vizitatori).",
-    "chapterIds": [
-      "G.B2.09"
-    ]
+    "noun": {
+      "gender": "m",
+      "plural": "donatori",
+      "definite": "donatorul"
+    }
   },
   {
     "id": "LX.B2.0604",
-    "lemma": "voluntară",
+    "lemma": "susținător",
     "pos": "noun",
     "level": "B2",
     "theme": "people",
-    "stress": "voluntáră",
-    "ru": "волонтёрка; доброволец (о женщине)",
-    "noun": {
-      "gender": "f",
-      "plural": "voluntare",
-      "definite": "voluntara"
-    },
+    "stress": "susținătór",
+    "ru": "сторонник; болельщик",
     "example": {
-      "ro": "O voluntară s-a oferit să centralizeze întrebările locatarilor.",
-      "ru": "Одна волонтёрка предложила собрать воедино вопросы жильцов."
+      "ro": "Un susținător al proiectului a explicat ce beneficii ar aduce renovarea.",
+      "ru": "Сторонник проекта объяснил, какую пользу принёс бы ремонт."
     },
-    "note": "Мужской род: voluntar (voluntari).",
-    "chapterIds": [
-      "G.B2.05",
-      "G.B2.07",
-      "G.B2.10",
-      "G.B2.12"
-    ]
+    "noun": {
+      "gender": "m",
+      "plural": "susținători",
+      "definite": "susținătorul"
+    }
   },
   {
     "id": "LX.B2.0605",
@@ -1335,7 +1309,7 @@
     "pos": "adj",
     "level": "B2",
     "theme": "science-tech",
-    "stress": "áudio",
+    "stress": "aúdio",
     "ru": "аудио-, звуковой",
     "adj": {
       "invariable": true
@@ -1368,21 +1342,21 @@
   },
   {
     "id": "LX.B2.0608",
-    "lemma": "centrifuga",
+    "lemma": "detecta",
     "pos": "verb",
     "level": "B2",
     "theme": "science-tech",
-    "stress": "centrifugá",
-    "ru": "центрифугировать",
+    "stress": "detectá",
+    "ru": "обнаруживать, выявлять",
+    "example": {
+      "ro": "Sistemul detectează automat modificările neobișnuite ale semnalului.",
+      "ru": "Система автоматически обнаруживает необычные изменения сигнала."
+    },
     "verb": {
       "conjugation": "I",
-      "eu": "centrifughez",
-      "el": "centrifughează",
-      "participle": "centrifugat"
-    },
-    "example": {
-      "ro": "Tehnicianul centrifughează probele înainte de analiză.",
-      "ru": "Техник центрифугирует образцы перед анализом."
+      "eu": "detectez",
+      "el": "detectează",
+      "participle": "detectat"
     }
   },
   {
@@ -1447,7 +1421,7 @@
       "ro": "Furnizorul descarcă marfa după deschiderea magazinului.",
       "ru": "Поставщик разгружает товар после открытия магазина."
     },
-    "note": "Descarc un fișier — «скачиваю файл», iar bateria se descarcă — «батарея разряжается».",
+    "note": "Descarc un fișier — «скачиваю файл»; bateria se descarcă — «батарея разряжается».",
     "chapterIds": [
       "G.B2.20",
       "G.B2.28"
@@ -1516,50 +1490,50 @@
     "stress": "genóm",
     "ru": "геном",
     "noun": {
-      "gender": "n",
-      "plural": "genomuri",
+      "gender": "m",
+      "plural": "genomi",
       "definite": "genomul"
     },
     "example": {
-      "ro": "Echipa a comparat genomul celor două specii.",
+      "ro": "Echipa a comparat genomii celor două specii.",
       "ru": "Команда сравнила геномы двух видов."
     }
   },
   {
     "id": "LX.B2.0616",
-    "lemma": "genomic",
-    "pos": "adj",
-    "level": "B2",
-    "theme": "science-tech",
-    "stress": "genómic",
-    "ru": "геномный",
-    "adj": {
-      "f": "genomică",
-      "mpl": "genomici",
-      "fpl": "genomice"
-    },
-    "example": {
-      "ro": "Analiza genomică a evidențiat asemănări între cele două plante.",
-      "ru": "Геномный анализ выявил сходство между двумя растениями."
-    }
-  },
-  {
-    "id": "LX.B2.0617",
-    "lemma": "genomică",
+    "lemma": "conectivitate",
     "pos": "noun",
     "level": "B2",
     "theme": "science-tech",
-    "stress": "genómică",
-    "ru": "геномика",
+    "stress": "conectivitáte",
+    "ru": "связность; возможность подключения",
+    "example": {
+      "ro": "Conectivitatea la internet este slabă în această zonă.",
+      "ru": "В этом районе плохо работает интернет-соединение."
+    },
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "genomica",
-      "uncountable": true
+      "plural": "conectivități",
+      "definite": "conectivitatea"
     },
+    "note": "О связи и доступе к сети обычно в ед. ч."
+  },
+  {
+    "id": "LX.B2.0617",
+    "lemma": "compatibilitate",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "compatibilitáte",
+    "ru": "совместимость",
     "example": {
-      "ro": "Genomica studiază ansamblul materialului genetic al unui organism.",
-      "ru": "Геномика изучает всю совокупность генетического материала организма."
+      "ro": "Testul verifică compatibilitatea dintre aplicație și noul sistem.",
+      "ru": "Тест проверяет совместимость приложения с новой системой."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "compatibilități",
+      "definite": "compatibilitatea"
     }
   },
   {
@@ -1666,42 +1640,43 @@
     "example": {
       "ro": "Activitatea fizică influențează metabolismul.",
       "ru": "Физическая активность влияет на обмен веществ."
-    }
+    },
+    "note": "Мн. ч. metabolisme употребляется редко, при сравнении разных типов обмена веществ."
   },
   {
     "id": "LX.B2.0623",
-    "lemma": "metabolit",
+    "lemma": "interfață",
     "pos": "noun",
     "level": "B2",
     "theme": "science-tech",
-    "stress": "metabolít",
-    "ru": "метаболит, продукт обмена веществ",
-    "noun": {
-      "gender": "m",
-      "plural": "metaboliți",
-      "definite": "metabolitul"
-    },
+    "stress": "interfáță",
+    "ru": "интерфейс",
     "example": {
-      "ro": "Laboratorul a detectat un metabolit al medicamentului în probă.",
-      "ru": "Лаборатория обнаружила в образце метаболит лекарства."
+      "ro": "Am simplificat interfața aplicației pentru a găsi mai ușor setările.",
+      "ru": "Мы упростили интерфейс приложения, чтобы настройки было легче найти."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "interfețe",
+      "definite": "interfața"
     }
   },
   {
     "id": "LX.B2.0624",
-    "lemma": "metabolizare",
+    "lemma": "funcționalitate",
     "pos": "noun",
     "level": "B2",
     "theme": "science-tech",
-    "stress": "metabolizáre",
-    "ru": "превращение вещества в организме, метаболизация",
+    "stress": "funcționalitáte",
+    "ru": "работоспособность; набор функций; функция (программы)",
+    "example": {
+      "ro": "Actualizarea adaugă o funcționalitate pentru exportul datelor.",
+      "ru": "Обновление добавляет функцию экспорта данных."
+    },
     "noun": {
       "gender": "f",
-      "plural": "metabolizări",
-      "definite": "metabolizarea"
-    },
-    "example": {
-      "ro": "Metabolizarea medicamentului are loc în principal în ficat.",
-      "ru": "Превращение лекарства в организме происходит главным образом в печени."
+      "plural": "funcționalități",
+      "definite": "funcționalitatea"
     }
   },
   {
@@ -1754,14 +1729,15 @@
     "ru": "пластик, пластмасса",
     "noun": {
       "gender": "n",
-      "plural": "plastice",
-      "definite": "plasticul"
+      "plural": "",
+      "definite": "plasticul",
+      "uncountable": true
     },
     "example": {
       "ro": "Noul ambalaj conține mai puțin plastic.",
       "ru": "В новой упаковке меньше пластика."
     },
-    "note": "В общем значении материала обычно ед. ч. Для разновидностей также говорят materiale plastice.",
+    "note": "О разновидностях материала говорят materiale plastice — «пластмассы, пластиковые материалы».",
     "chapterIds": [
       "G.B2.13"
     ]
@@ -1846,39 +1822,39 @@
   },
   {
     "id": "LX.B2.0632",
-    "lemma": "secvenția",
+    "lemma": "stoca",
     "pos": "verb",
     "level": "B2",
     "theme": "science-tech",
-    "stress": "secvențiá",
-    "ru": "секвенировать, определять последовательность",
+    "stress": "stocá",
+    "ru": "хранить, сохранять; накапливать",
+    "example": {
+      "ro": "Aplicația stochează fișierele pe dispozitiv.",
+      "ru": "Приложение хранит файлы на устройстве."
+    },
     "verb": {
       "conjugation": "I",
-      "eu": "secvențiez",
-      "el": "secvențiază",
-      "participle": "secvențiat"
-    },
-    "example": {
-      "ro": "Laboratorul secvențiază ADN-ul din probă.",
-      "ru": "Лаборатория определяет последовательность ДНК в образце."
+      "eu": "stochez",
+      "el": "stochează",
+      "participle": "stocat"
     }
   },
   {
     "id": "LX.B2.0633",
-    "lemma": "secvențiere",
+    "lemma": "autentificare",
     "pos": "noun",
     "level": "B2",
     "theme": "science-tech",
-    "stress": "secvențiére",
-    "ru": "секвенирование, определение последовательности",
+    "stress": "autentificáre",
+    "ru": "проверка подлинности; аутентификация; удостоверение",
+    "example": {
+      "ro": "Contul folosește autentificarea în doi pași.",
+      "ru": "В учётной записи используется двухэтапная аутентификация."
+    },
     "noun": {
       "gender": "f",
-      "plural": "secvențieri",
-      "definite": "secvențierea"
-    },
-    "example": {
-      "ro": "Raportul prezintă rezultatele secvențierii ADN-ului.",
-      "ru": "В отчёте представлены результаты секвенирования ДНК."
+      "plural": "autentificări",
+      "definite": "autentificarea"
     }
   },
   {
@@ -2127,9 +2103,8 @@
     "ru": "кредитоспособность; платёжеспособность",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "bonitatea",
-      "uncountable": true
+      "plural": "bonități",
+      "definite": "bonitatea"
     },
     "example": {
       "ro": "Banca a verificat bonitatea firmei înainte de a aproba creditul.",
