@@ -7,7 +7,8 @@ import test from 'node:test';
 import {dictionary, wordMap, wordRecallMap} from '../lib/course/data.ts';
 import {grade} from '../lib/course/engine.ts';
 import {checkAcircumflex, checkAcutePlacement, checkStress} from '../scripts/validate-lexicon.mjs';
-import {cardWord, lexLemmaKey, lexiconForms, lexiconToWordEntry, mergeLexicon, type LexEntry} from '../lib/course/lexicon.ts';
+import {cardWord, formatLexiconGrammar, lexLemmaKey, lexiconForms, lexiconToWordEntry, mergeLexicon, type LexEntry} from '../lib/course/lexicon.ts';
+import {lookupLexiconGrammar} from '../lib/course/word-lookup.ts';
 import {createAccumulator, validateEvent, type Catalog} from '../lib/course/records.ts';
 import type {LearningEvent, WordEntry} from '../lib/course/types.ts';
 
@@ -48,7 +49,9 @@ test('enrichment fills only empty stress, pos and forms and keeps identity field
 test('enrichment never overwrites fields that already have a value', () => {
   const existing = card('T.1', 'oraș', {stress: 'o-RAȘ', pos: 'существительное, мужской род', forms: 'un oraș / două orașe; orașul'});
   const [merged] = mergeLexicon([existing], [oras]);
-  assert.deepEqual(merged, existing);
+  assert.deepEqual(merged, {
+    ...existing, level: 'A1', theme: 'city-transport', lexGrammar: 'oráș · ср. р. · мн. ч. orașe',
+  });
 });
 
 test('new LX entries are appended after the existing cards', () => {
@@ -67,7 +70,8 @@ test('lexiconToWordEntry builds the card shape and the grammar line', () => {
   assert.deepEqual(lexiconToWordEntry(casa), {
     id: 'LX.A0.0001', word: 'casă', stress: 'cásă', ru: 'дом', en: '', pos: 'существительное',
     forms: 'ж. р.; мн. ч. case; с артиклем casa', examples: [casa.example], productive: 'Casa mea este mică.',
-    lessonId: 'G.A0.02', moduleId: 'A1.LX.home',
+    lessonId: 'G.A0.02', moduleId: 'A1.LX.home', level: 'A0', theme: 'home',
+    lexGrammar: 'cásă · ж. р. · мн. ч. case',
   });
   assert.equal(lexiconToWordEntry(verb).lessonId, 'LX');
   assert.equal(lexiconForms(verb), 'I спр.; eu desenez, el desenează; причастие desenat');
@@ -77,6 +81,32 @@ test('lexiconToWordEntry builds the card shape and the grammar line', () => {
   assert.equal(lexiconForms(adj), 'ж. р. frumoasă; мн. ч. frumoși, frumoase');
   assert.equal(lexiconForms({...adj, adj: {invariable: true}}), 'не изменяется');
   assert.equal(lexiconForms({...casa, pos: 'prep', noun: undefined}), '');
+});
+
+test('compact grammar covers stress, number, irregular person availability and adjective forms', () => {
+  assert.equal(formatLexiconGrammar(casa), 'cásă · ж. р. · мн. ч. case');
+  assert.equal(formatLexiconGrammar({
+    ...casa, noun: { ...casa.noun!, plural: '', uncountable: true },
+  }), 'cásă · ж. р. · нет мн. ч.');
+  assert.equal(formatLexiconGrammar({
+    ...verb, verb: { ...verb.verb!, reflexive: 'și' },
+  }), 'desená · I спр. · și · eu îmi desenez, el își desenează · прич. desenat');
+  assert.equal(formatLexiconGrammar({
+    ...verb, stress: 'plouá', verb: { conjugation: 'I', eu: '', el: 'plouă', participle: 'plouat', impersonal: true },
+  }), 'plouá · I спр. · только 3 л. · el plouă · прич. plouat');
+  const adj = { ...verb, stress: 'frumós', verb: undefined, pos: 'adj' } as const;
+  assert.equal(formatLexiconGrammar({ ...adj, adj: { f: 'frumoasă', mpl: 'frumoși', fpl: 'frumoase' } }),
+    'frumós · ж. р. frumoasă, м. мн. frumoși, ж. мн. frumoase');
+  assert.equal(formatLexiconGrammar({ ...adj, adj: { invariable: true } }), 'frumós · неизм.');
+});
+
+test('lesson grammar uses the explicit lemma of an inflected form and avoids ambiguous matches', () => {
+  const entry = { word: 'casa', lemma: 'casă', ru: 'дом с артиклем', note: '' };
+  const word = lexiconToWordEntry(casa);
+  assert.equal(lookupLexiconGrammar(entry, [word]), word.lexGrammar);
+  const homograph = { ...word, ru: 'свадьба', lexGrammar: 'другая форма' };
+  assert.equal(lookupLexiconGrammar(entry, [word, homograph]), undefined);
+  assert.equal(lookupLexiconGrammar({ ...entry, ru: 'дом' }, [word, homograph]), word.lexGrammar);
 });
 
 test('the course dictionary contains the lexicon overlay without touching old identities', () => {

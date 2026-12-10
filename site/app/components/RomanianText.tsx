@@ -5,13 +5,13 @@ import {createPortal} from 'react-dom';
 import {normalizeRomanianWord, type RomanianGlossaryEntry} from '../../lib/course/glossary-match';
 import {useGlossary} from './useGlossary';
 import {loadDictionary} from '../../lib/course/content-client';
-import {createWordLookup} from '../../lib/course/word-lookup';
+import {createWordLookup,lookupLexiconGrammar} from '../../lib/course/word-lookup';
 import type {WordEntry} from '../../lib/course/types';
 import {contextCardDraft,CUSTOM_CARD_LIMIT,findMatchingCard,lookupSentence,newCustomCardId,validateCardDraft} from '../../lib/course/context-cards';
 import type {Learning} from './useLearning';
 import '../romanian-text.css';
 
-// The dictionary is a few hundred KB per level, so it is fetched on the first word lookup, not with the page.
+// Fetch the dictionary on the first word lookup.
 const loadWords = createWordLookup(loadDictionary);
 
 export type RomanianTextProps = {
@@ -44,6 +44,7 @@ type Lookup = {
   onOpenChapter?: (chapterId: string) => void;
   exposedCardId?: string;
   saveError?: string;
+  grammar?: string;
   /** The dictionary, used to find a card for this word. Absent when it could not be loaded. */
   words?: readonly WordEntry[];
 };
@@ -190,6 +191,7 @@ function WordDialog({lookup, dialogId, onClose, learning, panelHost}: {lookup: L
       {surface.normalize('NFC').toLocaleLowerCase('ro') !== entry.word.toLocaleLowerCase('ro') && <p className="ro-lookup-spelling">Словарное написание: <span lang="ro">{entry.word}</span>.</p>}
       <p id={meaningId} className="ro-lookup-meaning">{entry.ru}</p>
       {entry.lemma && <p className="ro-lookup-lemma">Начальная форма: <strong lang="ro">{entry.lemma}</strong></p>}
+      {lookup.grammar && <p className="ro-lookup-lemma">{lookup.grammar}</p>}
       <p className="ro-lookup-note">{entry.note}</p>
       {draft.example&&<div className="ro-lookup-context"><p lang="ro">{draft.example}</p>{phraseTranslation&&<p>{phraseTranslation}</p>}</div>}
       {entry.context&&!sameText(entry.context.ro,draft.example)&&<details className="ro-lookup-phrase"><summary>Перевод фрагмента</summary><p lang="ro">{entry.context.ro}</p><p>{entry.context.ru}</p></details>}
@@ -272,9 +274,10 @@ export function RomanianText({text, chapterId, className, emphasis, sentence, tr
           if(!trigger.isConnected)return;
           const infinitive=explicitInfinitiveLookup(words,text,wordStart,segment.text,entry);
           const selectedEntry=infinitive?.entry??entry;
+          const grammar = words && lookupLexiconGrammar(selectedEntry, words);
           const selectedSurface=infinitive?.surface??segment.text;
           const inferred=lookupSentence(text,infinitive?.start??wordStart,selectedSurface.length);
-          const next: Lookup = {entry:selectedEntry, surface:selectedSurface, sentence:sentence===null?'':sentence??inferred, authoredSentence:typeof sentence==='string', translation:typeof sentence==='string'||inferred===text.trim()?translation:undefined, trigger, words, onOpenChapter: onOpenChapter ?? (navigate ? id => navigate('deep', id) : undefined)};
+          const next: Lookup = {entry:selectedEntry, surface:selectedSurface, sentence:sentence===null?'':sentence??inferred, authoredSentence:typeof sentence==='string', translation:typeof sentence==='string'||inferred===text.trim()?translation:undefined, trigger, words, grammar, onOpenChapter: onOpenChapter ?? (navigate ? id => navigate('deep', id) : undefined)};
           if (shared) shared.open(next); else setLocalLookup(next);
           onLookup?.(selectedEntry, selectedSurface);
           });

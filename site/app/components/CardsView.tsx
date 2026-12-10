@@ -3,6 +3,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {dictionary,modules,wordRecallMap} from '../../lib/course/data';
 import {russianCount} from '../../lib/course/curriculum';
 import {academyUnits} from '../../lib/course/academy';
+import {LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, type LexLevel} from '../../lib/course/lexicon';
 import {cardOutcomeFromEvent,cardsCheckpointKey,clampCardOffset,collectCards,createCardsCheckpoint,filterCards,initialCardFilters,rateCard,restoreCardsCheckpoint,startCardsRound,stopCardsRound,summarizeCardsRound} from '../../lib/course/cards';
 import type {CardFilters,CardRoundOutcome,CardsCheckpoint,CardsRound,StudyCard} from '../../lib/course/cards';
 import {exportCustomCardsCsv,MAX_CARD_IMPORT_BYTES,MAX_CARD_IMPORT_ROWS,previewCardImport} from '../../lib/course/card-import';
@@ -11,7 +12,7 @@ import {cardIdentity,findMatchingCard,newCustomCardId} from '../../lib/course/co
 import {useGlossary} from './useGlossary';
 import {wordReviewKey} from '../../lib/course/word-memory';
 import {wordIsAssisted} from '../../lib/course/word-ui';
-import type {Grade,LearningEvent,Level,WordReviewMode} from '../../lib/course/types';
+import type {Grade,LearningEvent,WordReviewMode} from '../../lib/course/types';
 import type {Learning} from './useLearning';
 import {useRoundReceipts} from './useRoundReceipts';
 
@@ -142,7 +143,10 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
  const pool=useMemo(()=>filterCards(cards,s,filters,now),[cards,s,filters,now]);
  const pageOffset=filters.deck==='due'?0:clampCardOffset(pool.length,offset,pageSize);
  const available=pool.slice(pageOffset,pageOffset+pageSize);
- const topics=[...new Set(cards.filter(card=>filters.level==='all'||card.level===filters.level).map(card=>card.topic))];
+ const topics=useMemo(() => [...new Set(cards
+   .filter(card => filters.level === 'all' || card.level === filters.level)
+   .map(card => card.topic))], [cards, filters.level]);
+ const newWords = filters.deck === 'new';
  const own=cards.filter(card=>card.custom&&(!filters.query||[card.ro,card.ru,card.example].join(' ').toLocaleLowerCase().includes(filters.query.toLocaleLowerCase())));
  const current=round?.pending.length?roundCards.find(card=>card.id===round.pending[0]):undefined;
  const curated=current&&!current.custom?wordRecallMap.get(current.id):undefined;
@@ -244,9 +248,35 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
    {!round&&<button className="button outline" disabled={busy} onClick={()=>{setEditor({id:'',ro:'',ru:'',example:''});setError('')}}>+ Своя карточка</button>}
   </header>
   {!round?<>
-   <div className="cards-decks" role="group" aria-label="Колода карточек">{([['all','Все'],['due','Пора повторить'],['saved','Сохранённые'],['custom','Свои']] as const).map(([value,label])=><button key={value} aria-pressed={filters.deck===value} className={filters.deck===value?'selected':''} onClick={()=>configure(value==='custom'?{deck:value,level:'all',topic:'all'}:{deck:value})}>{label}</button>)}</div>
-   <div className="cards-filters"><label>Поиск слова<input type="search" maxLength={2000} placeholder="Слово, перевод или пример" value={filters.query} onChange={event=>configure({query:event.target.value})}/></label><label>Уровень<select value={filters.level} onChange={event=>configure({level:event.target.value as Level|'all',topic:'all'})}><option value="all">Все уровни</option>{(['A1','A2','B1','B2'] as const).map(level=><option key={level}>{level}</option>)}</select></label><label>Тема / модуль<select value={filters.topic} onChange={event=>configure({topic:event.target.value})}><option value="all">Все темы</option>{topics.map(topic=><option key={topic} value={topic}>{topic==='personal'?'Личные · без уровня':`${topic} · ${moduleNames.get(topic)??'Слова модуля'}`}</option>)}</select></label></div>
-   <div className="cards-mode" role="group" aria-label="Направление карточек">{([['recognition','RO → RU · самооценка'],['recall','RU → RO · письменная проверка']] as const).map(([value,label])=><button key={value} aria-pressed={mode===value} className={mode===value?'selected':''} onClick={()=>configure({mode:value as WordReviewMode})}>{label}</button>)}</div>
+   <div className="cards-decks" role="group" aria-label="Колода карточек">
+    {([['all','Все'],['new','Новые слова'],['due','Пора повторить'],['saved','Сохранённые'],['custom','Свои']] as const)
+      .map(([value,label]) => <button key={value} aria-pressed={filters.deck === value}
+        className={filters.deck === value ? 'selected' : ''} onClick={() => configure({
+          deck: value,
+          ...(value === 'custom' ? { level: 'all' as const } : {}),
+          ...(value === 'new' ? { mode: 'recognition' as const } : {}),
+          ...(value === 'custom' || value === 'new' || newWords ? { topic: 'all' } : {}),
+        })}>{label}</button>)}
+   </div>
+   <div className="cards-filters">
+    <label>Поиск слова<input type="search" maxLength={2000} placeholder="Слово, перевод или пример"
+      value={filters.query} onChange={event => configure({ query: event.target.value })} /></label>
+    <label>Уровень<select value={filters.level} onChange={event => configure({
+      level: event.target.value as LexLevel | 'all', ...(newWords ? {} : { topic: 'all' }),
+    })}>
+      <option value="all">Все уровни</option>
+      {LEX_LEVELS.map(level => <option key={level}>{level}</option>)}
+    </select></label>
+    <label>{newWords ? 'Тема' : 'Тема / модуль'}<select value={filters.topic}
+      onChange={event => configure({ topic: event.target.value })}>
+      <option value="all">Все темы</option>
+      {newWords
+        ? LEX_THEMES.map(theme => <option key={theme} value={theme}>{LEX_THEME_LABELS[theme]}</option>)
+        : topics.map(topic => <option key={topic} value={topic}>{topic === 'personal'
+          ? 'Личные · без уровня' : `${topic} · ${moduleNames.get(topic) ?? 'Слова модуля'}`}</option>)}
+    </select></label>
+   </div>
+   {!newWords && <div className="cards-mode" role="group" aria-label="Направление карточек">{([['recognition','RO → RU · самооценка'],['recall','RU → RO · письменная проверка']] as const).map(([value,label])=><button key={value} aria-pressed={mode===value} className={mode===value?'selected':''} onClick={()=>configure({mode:value as WordReviewMode})}>{label}</button>)}</div>}
    <div className="cards-start">{busy?<p>Загружаем ваши карточки…</p>:available.length?<><div><strong>{russianCount(pool.length,['карточка','карточки','карточек'])} в подборке</strong><p>В подходе до {pageSize} карточек. Ошибка вернётся один раз, затем слово останется на потом.</p></div><button className="button green" onClick={()=>start()}>Начать · {available.length}</button></>:<><h2>{filters.deck==='due'?'Нет карточек с наступившим сроком':filters.deck==='saved'?'Нет сохранённых карточек по этим фильтрам':filters.deck==='custom'?'Нет своих карточек по этим фильтрам':'Ничего не найдено'}</h2><p>{filters.deck==='due'?'Срок появится после первого ответа. Для начала выберите все карточки.':filters.deck==='custom'?'Добавьте слово и перевод или импортируйте свою таблицу ниже. Свои карточки относятся к личной теме без уровня.':'Измените поиск, тему или уровень. Сохранить слово можно на карточке или в переводе слова из учебника.'}</p><button className="button outline" onClick={()=>configure({deck:'all',level:'all',topic:'all',query:''})}>Показать все карточки</button></>}</div>
    {pool.length>pageSize&&filters.deck!=='due'&&<div className="cards-pagination"><button className="text-button" disabled={pageOffset===0} onClick={()=>setOffset(Math.max(0,pageOffset-pageSize))}>← Предыдущие</button><span>{pageOffset+1}–{Math.min(pageOffset+pageSize,pool.length)} из {pool.length}</span><button className="text-button" disabled={pageOffset+pageSize>=pool.length} onClick={()=>setOffset(pageOffset+pageSize)}>Следующие →</button></div>}
    <p className="cards-note">Узнавание — ваша самооценка. Письменная проверка и её сроки записываются отдельно. Это история практики, а не подтверждение владения словом или уровнем.</p>
@@ -254,7 +284,7 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
    <div className="cards-round-meta"><span>В очереди: {round.pending.length} · ответов: {outcomes.length}</span><button className="text-button" onClick={stopRound}>Завершить сейчас</button></div>
    <progress className="cards-progress" aria-label="Прогресс подхода" value={round.ids.length-new Set(round.pending).size} max={round.ids.length}/>
    <article className={'cards-stack '+(revealed?'is-revealed':'')} aria-label="Текущая карточка">
-    <div className="cards-card-top"><span>{current.custom?'Личная · без уровня':`${current.level} · ${current.topic}`}</span><button className="cards-bookmark" aria-label={s.savedWords.includes(current.id)?'Убрать карточку из сохранённых':'Сохранить карточку'} aria-pressed={s.savedWords.includes(current.id)} onClick={saveWord}>{s.savedWords.includes(current.id)?'★ Сохранено':'☆ Сохранить'}</button></div>
+    <div className="cards-card-top"><span>{current.custom?'Личная · без уровня':`${current.level} · ${newWords && current.theme ? LEX_THEME_LABELS[current.theme] : current.topic}`}</span><button className="cards-bookmark" aria-label={s.savedWords.includes(current.id)?'Убрать карточку из сохранённых':'Сохранить карточку'} aria-pressed={s.savedWords.includes(current.id)} onClick={saveWord}>{s.savedWords.includes(current.id)?'★ Сохранено':'☆ Сохранить'}</button></div>
     <p className="study-context">{mode==='recognition'?'Вспомните перевод':'Напишите по-румынски'}</p>
     <h2 ref={headingRef} tabIndex={-1} aria-live="polite" lang={mode==='recognition'?'ro':'ru'}>{mode==='recognition'?current.ro:curated?.prompt??current.ru}</h2>
     {mode==='recall'&&!feedback&&<form className="cards-answer" onSubmit={event=>{event.preventDefault();checkRecall()}}><label htmlFor="cards-answer">Ответ на румынском</label><input ref={answerRef} id="cards-answer" lang="ro" maxLength={200} autoComplete="off" autoCapitalize="off" spellCheck={false} value={answer} onChange={event=>setAnswer(event.target.value)}/><p>{exactTarget?'Введите форму карточки; синонимы не проверяются':curated?.note}</p><button className="button green" disabled={!answer.trim()}>Проверить ответ</button></form>}

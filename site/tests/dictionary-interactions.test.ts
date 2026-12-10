@@ -13,6 +13,9 @@ const { default: DictionaryPage } = await import('../app/screens/DictionaryPage.
 const { Button } = await import('../app/ds/Button.tsx');
 const { DrawerPanel } = await import('../app/ds/DrawerPanel.tsx');
 const { SayButton } = await import('../app/ds/SayButton.tsx');
+const dictionaryPaths = Object.fromEntries(['A1', 'A2', 'B1', 'B2'].map(level => [
+  `dict/${level}.json`, `dict/${level}.json`,
+]));
 
 type Props = {
   children?: ReactNode;
@@ -65,7 +68,7 @@ function detail(tree: ReactNode) {
   return component.type(component.props);
 }
 
-test('dictionary filters active-shard topics and keeps pagination, search, word details and bookmarks working', async t => {
+test('dictionary filters modules and lexical themes and keeps pagination, search and bookmarks working', async t => {
   const requests: string[] = [];
   const screen = mountDictionary(t);
   t.mock.method(globalThis, 'fetch', (path: string) => {
@@ -75,7 +78,7 @@ test('dictionary filters active-shard topics and keeps pagination, search, word 
       fragmentOwners: { words: { [first.id]: 'B1' } },
       modules: [{ id: first.moduleId, title: 'Школа' }],
       academy: [{ id: 'ACA.B1.01', level: 'B1', title: 'Работа' }],
-      bundlePaths: { 'today.json': 'today.json', 'dict/B1.json': 'dict/B1.json', 'dict/A2.json': 'dict/A2.json' },
+      bundlePaths: { 'today.json': 'today.json', ...dictionaryPaths },
     }));
     if (path === '/content/today.json') return Promise.resolve(Response.json({
       chapters: [{
@@ -84,7 +87,11 @@ test('dictionary filters active-shard topics and keeps pagination, search, word 
       }],
     }));
     if (path === '/content/dict/B1.json') return Promise.resolve(Response.json({ words, recall: [] }));
-    if (path === '/content/dict/A2.json') return Promise.resolve(Response.json({ words: [], recall: [] }));
+    if (path === '/content/dict/A1.json') return Promise.resolve(Response.json({
+      words: [{ ...first, id: 'LX.A0.0001', word: 'casă', ru: 'дом', level: 'A0', theme: 'home', moduleId: 'A1.LX.home' }],
+      recall: [],
+    }));
+    if (path.startsWith('/content/dict/')) return Promise.resolve(Response.json({ words: [], recall: [] }));
     assert.fail(`Unexpected request: ${path}`);
   });
   const events: unknown[] = [];
@@ -110,16 +117,18 @@ test('dictionary filters active-shard topics and keeps pagination, search, word 
   render();
   screen.commit();
   await setImmediate();
-  assert.deepEqual(requests, ['/content/index.json', '/content/today.json', '/content/dict/B1.json']);
+  assert.deepEqual(new Set(requests), new Set([
+    '/content/index.json', '/content/today.json', ...Object.keys(dictionaryPaths).map(path => '/content/' + path),
+  ]));
   assert.equal(elements(render(), 'tbody').flatMap(node => elements(node.props.children, 'tr')).length, 100);
   button(render(), 'Показать ещё')();
   assert.equal(elements(render(), 'tbody').flatMap(node => elements(node.props.children, 'tr')).length, 101);
-  const topic = elements(render(), 'select')[0];
+  const topic = elements(render(), 'select')[2];
   assert.deepEqual(elements(topic.props.children, 'option').map(node => node.props.children),
-    ['Все темы уровня', 'B1.module1 · Школа', 'B1.ACA.01 · Работа']);
+    ['Все модули', 'B1.module1 · Школа', 'B1.ACA.01 · Работа']);
   topic.props.onChange!({ target: { value: 'B1.ACA.01' } });
   assert.deepEqual(elements(render(), SayButton).map(node => node.props.label), ['Послушать: birou']);
-  elements(render(), 'select')[0].props.onChange!({ target: { value: '' } });
+  elements(render(), 'select')[2].props.onChange!({ target: { value: '' } });
 
   elements(render(), 'input')[0].props.onChange!({ target: { value: 'SCOALA' } });
   const rows = elements(render(), 'tbody').flatMap(node => elements(node.props.children, 'tr'));
@@ -142,11 +151,19 @@ test('dictionary filters active-shard topics and keeps pagination, search, word 
   button(render(), 'Свои карточки и импорт')();
   assert.deepEqual(navigation, [['learn', 'B1.chapter1'], ['cards']]);
 
-  button(render(), 'A2')();
+  elements(render(), 'select')[0].props.onChange!({ target: { value: 'A2' } });
   render();
   screen.commit();
   await setImmediate();
-  assert.deepEqual(requests.filter(path => path.includes('/dict/')), ['/content/dict/B1.json', '/content/dict/A2.json']);
+  assert.equal(requests.filter(path => path.includes('/dict/')).length, 4);
+  assert.equal(elements(render(), 'table').length, 0);
+
+  elements(render(), 'input')[0].props.onChange!({ target: { value: 'CASA' } });
+  elements(render(), 'select')[0].props.onChange!({ target: { value: 'A0' } });
+  elements(render(), 'select')[1].props.onChange!({ target: { value: 'home' } });
+  assert.deepEqual(elements(render(), SayButton).map(node => node.props.label), ['Послушать: casă']);
+  elements(render(), 'select')[0].props.onChange!({ target: { value: 'A1' } });
+  assert.equal(elements(render(), 'table').length, 0);
 });
 
 test('dictionary B2 word link opens its drawer and chapter retry preserves the active shard', async t => {
@@ -158,7 +175,10 @@ test('dictionary B2 word link opens its drawer and chapter retry preserves the a
     requests.push(path);
     if (path === '/content/index.json') return Response.json({
       contentHash: 'dictionary-deep-link',
-      bundlePaths: { 'today.json': 'test/today.json', 'dict/B2.json': 'dict/B2.json' },
+      bundlePaths: {
+        'today.json': 'test/today.json',
+        ...Object.fromEntries(Object.keys(dictionaryPaths).map(path => [path, 'test/' + path])),
+      },
       fragmentOwners: { words: { [word.id]: 'B2' } },
       modules: [], academy: [],
     });
@@ -169,7 +189,8 @@ test('dictionary B2 word link opens its drawer and chapter retry preserves the a
         { id: 'B2.chapter1', level: 'B2', order: 1, objectives: [], exercises: [], legacyLessonIds: [], academyIds: [word.lessonId] },
       ] });
     }
-    if (path === '/content/dict/B2.json') return Response.json({ words: [word], recall: [] });
+    if (path === '/content/test/dict/B2.json') return Response.json({ words: [word], recall: [] });
+    if (path.startsWith('/content/test/dict/')) return Response.json({ words: [], recall: [] });
     assert.fail(`Unexpected request: ${path}`);
   });
   await revalidateIndex('dictionary-menu');
@@ -194,5 +215,5 @@ test('dictionary B2 word link opens its drawer and chapter retry preserves the a
   button(detail(render()), 'Открыть главу')();
   assert.deepEqual(navigation, [['learn', 'B2.chapter1']]);
   assert.equal(todayRequests, 2);
-  assert.deepEqual(requests.filter(path => path.includes('/dict/')), ['/content/dict/B2.json']);
+  assert.equal(requests.filter(path => path.includes('/dict/')).length, 4);
 });

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Snapshot, WordEntry } from '../lib/course/types.ts';
 import {
-  collectDictionaryRows, dictionaryDeadlines, dictionaryDueLabel, filterDictionaryRows,
+  collectDictionaryRows, dictionaryDeadlines, dictionaryDueLabel, dictionaryFacets, filterDictionaryRows,
 } from '../lib/course/view-data/dictionary.ts';
 
 const word: WordEntry = {
@@ -45,6 +45,22 @@ test('dictionary includes active custom cards with their examples and excludes d
   assert.deepEqual(rows.filter(row => row.custom), [{
     id: 'custom.live', word: 'acasă', ru: 'дома', examples: [{ ro: 'Sunt acasă.', ru: '' }], custom: true,
   }]);
+});
+
+test('dictionary counts a cross-shard A0 word by its level and combines theme with search and bookmarks', () => {
+  const catalog = collectDictionaryRows([
+    { ...word, id: 'LX.A0.0001', word: 'casă', level: 'A0', moduleId: 'A1.LX.home', theme: 'home' },
+    { ...word, id: 'LX.A1.0001', word: 'casă', level: 'A1', moduleId: 'A1.LX.home', theme: 'home' },
+    { ...word, id: 'LX.A0.0002', word: 'casă', level: 'A0', moduleId: 'A1.LX.family', theme: 'family' },
+    { ...word, id: 'LX.A0.0003', word: 'casă', level: 'A0', moduleId: 'A1.LX.home', theme: 'home' },
+  ], {});
+  const filtered = filterDictionaryRows(catalog, {
+    ...snapshot, savedWords: catalog.slice(0, 3).map(row => row.id),
+  }, { query: 'CASA', filter: 'saved' }, now);
+  const facets = dictionaryFacets(filtered, 'A0', 'home');
+  assert.deepEqual(facets.matches.map(row => row.id), ['LX.A0.0001']);
+  assert.deepEqual([...facets.levels], [['A0', 1], ['A1', 1]]);
+  assert.deepEqual([...facets.themes], [['home', 1], ['family', 1]]);
 });
 
 test('dictionary labels nearest deadlines using Bucharest days across midnight and DST', () => {

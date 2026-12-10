@@ -2,11 +2,13 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { loadDictionary, loadIndex, loadToday } from '../../lib/course/content-client.ts';
-import type { Level } from '../../lib/course/types.ts';
+import { LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, type LexLevel, type LexTheme } from '../../lib/course/lexicon.ts';
+import { dictionaryInCatalogOrder } from '../../lib/course/word-lookup.ts';
 import { wordReviewKey } from '../../lib/course/word-memory.ts';
 import {
   collectDictionaryRows, dictionaryChapter, dictionaryDateTime, dictionaryDeadlines,
-  dictionaryDueLabel, dictionaryLevel, dictionaryLevels, dictionaryTopics, filterDictionaryRows,
+  dictionaryDueLabel, dictionaryFacets, dictionaryLevel, dictionaryLevels, dictionaryTopics, dictionaryWordLevel,
+  filterDictionaryRows,
   type DictionaryFilter, type DictionaryRow,
 } from '../../lib/course/view-data/dictionary.ts';
 import type { Navigate } from '../components/CourseApp';
@@ -26,6 +28,11 @@ const filters: Record<DictionaryFilter, string> = {
   due: 'К повторению',
 };
 const emptyWords: Awaited<ReturnType<typeof loadDictionary>>['words'] = [];
+
+async function loadWords() {
+  const shards = await Promise.all(dictionaryLevels.map(loadDictionary));
+  return dictionaryInCatalogOrder(shards.map(shard => shard.words));
+}
 
 function useContent<T>(load: (() => Promise<T>) | undefined, revision: number) {
   const [result, setResult] = useState<{ load: typeof load; revision: number; value?: T; failed?: boolean }>();
@@ -47,7 +54,8 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
   const { study, customCards, savedWords, wordReviews } = learning.snapshot;
   const [revision, setRevision] = useState(0);
   const [chapterRevision, setChapterRevision] = useState(0);
-  const [levelChoice, setLevelChoice] = useState<Level>();
+  const [levelChoice, setLevelChoice] = useState<LexLevel | 'all'>();
+  const [theme, setTheme] = useState<LexTheme>();
   const [topicChoice, setTopicChoice] = useState<string>();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<DictionaryFilter>('all');
@@ -60,27 +68,31 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
   const linkedLevel = initialId && wordOwners && Object.hasOwn(wordOwners, initialId)
     ? wordOwners[initialId]
     : undefined;
-  const initialLevel = linkedLevel ?? dictionaryLevels.find(level => initialId?.startsWith(level + '.'));
-  const resolvingLink = !!initialId && !index?.value;
   const course = projection?.value;
-  const level = useMemo(
-    () => levelChoice ?? (resolvingLink ? undefined : initialLevel ?? (course && dictionaryLevel(course, study))),
-    [levelChoice, resolvingLink, initialLevel, course, study],
-  );
   const customOnly = filter === 'custom';
-  const loadWords = useMemo(() => level && !customOnly ? () => loadDictionary(level) : undefined,
-    [level, customOnly]);
-  const shard = useContent(loadWords, revision);
-  const words = shard?.value?.words ?? emptyWords;
+  const dictionary = useContent(customOnly ? undefined : loadWords, revision);
+  const words = dictionary?.value ?? emptyWords;
+  const linkedWord = initialId ? words.find(word => word.id === initialId) : undefined;
+  const initialLevel = (linkedWord && dictionaryWordLevel(linkedWord)) ?? linkedLevel
+    ?? dictionaryLevels.find(level => initialId?.startsWith(level + '.'));
+  const level = levelChoice ?? initialLevel ?? (filter === 'all' && course ? dictionaryLevel(course, study) : 'all');
   const topics = useMemo(() => dictionaryTopics(words, index?.value), [words, index?.value]);
+  const levelTopics = useMemo(() => {
+    if (level === 'all') return topics;
+    const ids = new Set(words.filter(word => dictionaryWordLevel(word) === level).map(word => word.moduleId));
+    return topics.filter(topic => ids.has(topic.id));
+  }, [level, topics, words]);
   const requestedTopic = topicChoice ?? initialId;
-  const moduleId = topics.some(topic => topic.id === requestedTopic) ? requestedTopic : undefined;
+  const moduleId = levelTopics.some(topic => topic.id === requestedTopic) ? requestedTopic : undefined;
   const rows = useMemo(() => collectDictionaryRows(words, customCards), [words, customCards]);
-  const results = useMemo(() => filterDictionaryRows(rows, { savedWords, wordReviews }, { query, filter, moduleId }, now),
+  const filtered = useMemo(() => filterDictionaryRows(rows, { savedWords, wordReviews }, { query, filter, moduleId }, now),
     [rows, savedWords, wordReviews, query, filter, moduleId, now]);
+  const { matches: results, levels, themes } = useMemo(() =>
+    dictionaryFacets(filtered, level === 'all' || customOnly ? undefined : level, customOnly ? undefined : theme),
+  [filtered, level, theme, customOnly]);
   const selected = rows.find(row => row.id === selectedId);
-  const failed = shard?.failed || (!level && (index?.failed || projection?.failed));
-  const ready = filter === 'custom' || !!shard?.value;
+  const failed = dictionary?.failed;
+  const ready = customOnly || !!dictionary?.value;
 
   useEffect(() => {
     const refresh = () => setNow(Date.now());
@@ -103,15 +115,30 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
           setQuery(event.target.value);
           setLimit(pageSize);
         }} />
-      <div className="rl-dictionary-options" role="group" aria-label="Уровень словаря">
-        {dictionaryLevels.map(item => <Button key={item} aria-pressed={item === level}
-          onClick={() => {
-            setLevelChoice(item);
+      {!customOnly && <div className="rl-dictionary-options">
+        <label>Уровень
+          <select className="rl-ds-input" value={level} onChange={event => {
+            setLevelChoice(event.target.value as LexLevel | 'all');
             setTopicChoice('');
             setSelectedId(undefined);
             setLimit(pageSize);
-          }}>{item}</Button>)}
-      </div>
+          }}>
+            <option value="all">Все уровни</option>
+            {LEX_LEVELS.map(item => <option key={item} value={item}>{item} ({levels.get(item) ?? 0})</option>)}
+          </select>
+        </label>
+        <label>Тема
+          <select className="rl-ds-input" value={theme ?? ''} onChange={event => {
+            setTheme((event.target.value || undefined) as LexTheme | undefined);
+            setLimit(pageSize);
+          }}>
+            <option value="">Все темы</option>
+            {LEX_THEMES.map(item => <option key={item} value={item}>
+              {LEX_THEME_LABELS[item]} ({themes.get(item) ?? 0})
+            </option>)}
+          </select>
+        </label>
+      </div>}
       <div className="rl-dictionary-options" role="group" aria-label="Фильтр словаря">
         {(Object.keys(filters) as DictionaryFilter[]).map(item => <Button key={item}
           aria-pressed={item === filter} onClick={() => {
@@ -119,14 +146,14 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
             setLimit(pageSize);
           }}>{filters[item]}</Button>)}
       </div>
-      {topics.length > 0 && <label className="rl-dictionary-options">
-        Тема
+      {levelTopics.length > 0 && <label className="rl-dictionary-options">
+        Модуль
         <select className="rl-ds-input" value={moduleId ?? ''} onChange={event => {
           setTopicChoice(event.target.value);
           setLimit(pageSize);
         }}>
-          <option value="">Все темы уровня</option>
-          {topics.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+          <option value="">Все модули</option>
+          {levelTopics.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
         </select>
       </label>}
     </div>
@@ -154,7 +181,7 @@ export default function DictionaryPage({ learning, navigate, initialId }: Props)
       ? <div>
         <p role="alert">Не удалось загрузить словарь.</p>
         <Button onClick={() => {
-          if (index?.failed || shard?.failed) setRevision(current => current + 1);
+          if (dictionary?.failed) setRevision(current => current + 1);
           if (projection?.failed) setChapterRevision(current => current + 1);
         }}>Повторить загрузку</Button>
       </div>
@@ -180,10 +207,11 @@ function WordDetail({ word, learning, navigate, chapterId, retryChapter }: Omit<
   const recent = snapshot.wordAttempts[word.id]?.slice(-5).reverse();
   return <div className="rl-dictionary-detail">
     <div className="rl-dictionary-word">
-      {word.stress && <RomanianText>{word.stress}</RomanianText>}
+      {!word.lexGrammar && word.stress && <RomanianText>{word.stress}</RomanianText>}
       <SayButton text={word.word} label={`Послушать: ${word.word}`} />
     </div>
     {word.pos && <p>{word.pos}</p>}
+    {word.lexGrammar && <p>{word.lexGrammar}</p>}
     <p>{word.ru}</p>
     {word.en && <p lang="en">{word.en}</p>}
     <Button variant={saved ? 'secondary' : 'primary'} onClick={() => send('word', { wordId: word.id, saved: !saved })}>

@@ -15,6 +15,30 @@ export const LEX_THEMES: readonly LexTheme[] = [
   'communication', 'leisure-sport', 'culture-media', 'society-law', 'science-tech', 'abstract', 'grammar-words',
 ];
 
+export const LEX_THEME_LABELS: Record<LexTheme, string> = {
+  people: 'Люди',
+  family: 'Семья',
+  'body-health': 'Тело и здоровье',
+  home: 'Дом',
+  food: 'Еда',
+  'shopping-money': 'Покупки и деньги',
+  'city-transport': 'Город и транспорт',
+  travel: 'Путешествия',
+  'time-calendar': 'Время и календарь',
+  'numbers-measure': 'Числа и меры',
+  work: 'Работа',
+  study: 'Учёба',
+  'nature-weather': 'Природа и погода',
+  'feelings-character': 'Чувства и характер',
+  communication: 'Общение',
+  'leisure-sport': 'Досуг и спорт',
+  'culture-media': 'Культура и медиа',
+  'society-law': 'Общество и право',
+  'science-tech': 'Наука и технологии',
+  abstract: 'Абстрактные понятия',
+  'grammar-words': 'Служебные слова',
+};
+
 export type LexEntry = {
   /** New lemma: `LX.<level>.<4 digits>`. Enrichment of an existing card: that card's id. */
   id: string;
@@ -46,6 +70,36 @@ export const POS_LABEL: Record<LexPos, string> = {
 
 const GENDER_LABEL = {m: 'м. р.', f: 'ж. р.', n: 'ср. р.'} as const;
 
+export function formatLexiconGrammar(entry: LexEntry, stress = entry.stress): string {
+  const parts = [stress];
+  if (entry.noun) {
+    const { gender, plural, uncountable } = entry.noun;
+    parts.push(GENDER_LABEL[gender], uncountable ? 'нет мн. ч.' : `мн. ч. ${plural}`);
+  }
+  if (entry.verb) {
+    const { conjugation, eu, el, participle, reflexive, impersonal } = entry.verb;
+    parts.push(`${conjugation} спр.`);
+    if (reflexive) parts.push(reflexive);
+    if (impersonal) parts.push('только 3 л.');
+    const [euClitic, elClitic] = reflexiveClitics(reflexive);
+    const forms = [!impersonal && eu ? `eu ${euClitic}${eu}` : '', `el ${elClitic}${el}`];
+    parts.push(forms.filter(Boolean).join(', '), `прич. ${participle}`);
+  }
+  if (entry.adj) {
+    const adj = entry.adj;
+    parts.push('invariable' in adj
+      ? 'неизм.'
+      : `ж. р. ${adj.f}, м. мн. ${adj.mpl}, ж. мн. ${adj.fpl}`);
+  }
+  return parts.filter(Boolean).join(' · ');
+}
+
+function reflexiveClitics(reflexive?: 'se' | 'și') {
+  if (reflexive === 'se') return ['mă ', 'se '];
+  if (reflexive === 'și') return ['îmi ', 'își '];
+  return ['', ''];
+}
+
 /** Readable grammar line built from the typed fields (Russian labels, Romanian forms). */
 export function lexiconForms(entry: LexEntry): string {
   if (entry.noun) {
@@ -54,7 +108,7 @@ export function lexiconForms(entry: LexEntry): string {
   }
   if (entry.verb) {
     const {conjugation, eu, el, participle, reflexive, impersonal} = entry.verb;
-    const [euClitic, elClitic] = reflexive === 'se' ? ['mă ', 'se '] : reflexive === 'și' ? ['îmi ', 'își '] : ['', ''];
+    const [euClitic, elClitic] = reflexiveClitics(reflexive);
     const euPart = impersonal || !eu ? '' : `eu ${euClitic}${eu}, `;
     return `${conjugation} спр.; ${euPart}el ${elClitic}${el}; причастие ${participle}`;
   }
@@ -92,6 +146,9 @@ export function lexiconToWordEntry(entry: LexEntry): WordEntry {
     productive: entry.example.ro,
     lessonId: entry.chapterIds?.[0] ?? 'LX',
     moduleId: `${cardShard(entry.level)}.LX.${entry.theme}`,
+    level: entry.level,
+    theme: entry.theme,
+    lexGrammar: formatLexiconGrammar(entry),
   };
 }
 
@@ -148,9 +205,15 @@ export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): Word
       const card = {...merged[target]};
       merged[target] = card;
       // The entry's stress belongs to the lemma; a card that holds another form of it keeps its own (possibly empty) stress.
-      if (isEmpty(card.stress) && lexLemmaKey(card.word) === lexLemmaKey(entry.lemma)) card.stress = derived.stress;
+      const cardKey = lexLemmaKey(card.word);
+      const holdsLemma = cardKey === lexLemmaKey(entry.lemma);
+      if (isEmpty(card.stress) && holdsLemma) card.stress = derived.stress;
       if (isEmpty(card.pos) || card.pos === POS_PLACEHOLDER) card.pos = derived.pos;
       if (isEmpty(card.forms)) card.forms = derived.forms;
+      card.level = entry.level;
+      card.theme = entry.theme;
+      const grammarStress = holdsLemma || cardKey === lexLemmaKey(derived.word) ? entry.stress : card.stress ?? '';
+      card.lexGrammar = formatLexiconGrammar(entry, grammarStress);
     }
   }
   return [...merged, ...added];
