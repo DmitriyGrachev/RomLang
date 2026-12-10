@@ -29302,7 +29302,7 @@
         "title": "Как устроена форма",
         "body": [
           "Связка (conector) — слово или выражение, которое показывает отношение между мыслями. Перед тем как её выбрать, назовите отношение по-русски: «ещё одна причина», «вопреки этому», «отсюда следует» или «вот конкретный случай». По таблице подберите румынское выражение.",
-          "Запятая отделяет начальную связку, если она выделена как вводный переход: În primul rând, …; De exemplu, …; Prin urmare, … . Внутри высказывания totuși может быть частью фразы без обособления: Costul rămâne totuși ridicat.",
+          "После связки в начале предложения ставится запятая: În primul rând, …; De exemplu, …; Prin urmare, …; Totuși, … . Исключение — очень короткие связки, тесно связанные со сказуемым (Deci am plecat), но в эссе запятую лучше ставить. Внутри высказывания totuși может быть частью фразы без обособления: Costul rămâne totuși ridicat.",
           "Союзы причины deoarece, întrucât, dat fiind că открывают часть предложения с объяснением. После самого союза запятую не ставят. Если причина стоит первой, отделите всю причинную часть: Dat fiind că sala este ocupată, elevii pot lucra în curte. В формулах мнения consider că и sunt de părere că запятая между că и сообщаемой мыслью тоже не нужна."
         ]
       },
@@ -29329,7 +29329,7 @@
         "title": "Границы и регистр",
         "body": [
           "Регистр — степень официальности высказывания. Для учебного эссе достаточно нейтрального în plus и de exemplu. В более официальном тексте естественны întrucât, în consecință и cu toate acestea. Bunăoară допустимо и звучит книжнее, чем de exemplu. Mai mult decât atât обещает довод весомее предыдущего. Для двух равных доводов достаточно de asemenea.",
-          "În final может сообщать о последнем этапе рассказа: În final, elevii au strâns mesele. В эссе для итога рассуждения яснее în concluzie. Pe scurt вводит краткую формулировку уже сказанного. Cum ar fi удобно вводит примеры внутри фразы: Avem nevoie de mobilier mobil, cum ar fi mesele pliante. После cum ar fi в таком обороте запятой нет.",
+          "În final может сообщать о последнем этапе рассказа: În final, elevii au strâns mesele. В эссе для итога чаще выбирают în concluzie; în final тоже возможно, но подчёркивает последний этап, а не вывод. Pe scurt вводит краткую формулировку уже сказанного. Cum ar fi удобно вводит примеры внутри фразы: Avem nevoie de mobilier mobil, cum ar fi mesele pliante. После cum ar fi в таком обороте запятой нет.",
           "Acest exemplu nu dovedește o regulă generală. Если вы приводите один случай или воображаемую ситуацию, покажите возможность, сохраняя её границы. Afirmațiile trebuie susținute prin exemple. Количество случаев, время и условие должны остаться в сокращённом тексте. Concluzia trebuie să răspundă întrebării. Новый довод оставьте для основной части."
         ]
       },
@@ -29351,11 +29351,11 @@
           "Первое предложение описывает ситуацию. Второе формулирует тезис и сразу ограничивает предложение по месту и времени.",
           "Первый аргумент. În primul rând, o asemenea zonă le-ar oferi elevilor un loc unde să lucreze împreună. În clasă nu pot rămâne mereu, deoarece acolo se desfășoară și alte activități. De exemplu, doi elevi care pregătesc o prezentare ar putea discuta în curte după ultima oră. Prin urmare, zona ar completa spațiile de studiu deja disponibile.",
           "Первое предложение называет пользу, второе объясняет, почему одних классов мало. Третье показывает типичную ситуацию, четвёртое связывает её с предложением обустроить двор.",
-          "Второй аргумент. În plus, școala ar putea încerca soluția cu resursele de care dispune deja. Mobilierul mobil permite schimbarea destinației spațiului în funcție de programul școlii. De pildă, două mese pliante ar putea fi aduse în curte după cursuri și strânse la sfârșitul zilei. Astfel, școala ar putea începe fără lucrări costisitoare.",
+          "Второй аргумент. În plus, școala ar putea încerca soluția cu resursele de care dispune deja. Mobilierul ușor de mutat permite schimbarea destinației spațiului în funcție de programul școlii. De pildă, două mese pliante ar putea fi aduse în curte după cursuri și strânse la sfârșitul zilei. Astfel, școala ar putea începe fără lucrări costisitoare.",
           "Первое предложение открывает второй довод, о расходах. Второе объясняет, чем помогает переносная мебель. Третье даёт пример, четвёртое показывает, как начать с имеющихся ресурсов.",
           "Контраргумент и ответ. Unii părinți s-ar putea teme că elevii vor fi deranjați de zgomot. Totuși, un loc ales departe de terenul de sport ar reduce acest inconvenient.",
           "Первое предложение признаёт конкретное возражение. Второе отвечает на него выбором места и обещает лишь уменьшить шум.",
-          "Заключение. În concluzie, merită să testăm amenajarea unei mici zone de studiu în curte, cu condiția ca aceasta să fie ferită de zgomot.",
+          "Заключение. În concluzie, merită să testăm amenajarea unei zone mici de studiu în curte, cu condiția ca zona să fie ferită de zgomot.",
           "Единственное предложение возвращает рекомендацию и сохраняет условие, которое появилось в ответе на возражение.",
           "Редактируйте в три прохода. Сначала содержание: подчеркните тезис, проверьте, где пример, и сохраните слова вроде numai и unele. Затем связность (coerență), то есть понятный ход от тезиса через доводы к выводу: проверьте порядок абзацев, функцию каждой связки и ясность отсылок. В конце проверьте язык: согласование, предлоги, диакритику и запятые. Revizuim coerența înaintea punctuației."
         ]
@@ -29403,8 +29403,8 @@
         "rows": [
           [
             "Добавление (adăugare)",
-            "în plus, de asemenea",
-            "mai mult decât atât (усиление)",
+            "în plus, de asemenea, mai mult decât atât (усиление)",
+            "totodată",
             "În plus, avem nevoie de date."
           ],
           [
@@ -29427,7 +29427,7 @@
           ],
           [
             "Пример (exemplificare)",
-            "de exemplu, cum ar fi (перед перечнем)",
+            "de exemplu, de pildă, cum ar fi (перед перечнем)",
             "bunăoară (книжное)",
             "De exemplu, putem folosi mese pliante."
           ],
@@ -29515,7 +29515,7 @@
       {
         "ro": "Întrucât nu avem date despre costuri, propunem o perioadă de probă.",
         "ru": "Поскольку у нас нет данных о расходах, предлагаем пробный период.",
-        "why": "Запятая стоит после всей причины, а её книжный союз сам по себе паузы не требует."
+        "why": "Запятая стоит после всей причинной части; сам союз întrucât запятой не требует."
       },
       {
         "ro": "Așadar, decizia poate fi luată după perioada de probă.",
@@ -29533,9 +29533,9 @@
         "why": "Связка сигнализирует, что автор сжимает уже изложенное до одной мысли."
       },
       {
-        "ro": "Biblioteca propune o perioadă de probă. Aceasta ar dura o lună.",
-        "ru": "Библиотека предлагает пробный период. Он длился бы месяц.",
-        "why": "Aceasta отсылает к perioadă: по смыслу месяц длится испытание, а не библиотека."
+        "ro": "Școala propune un program de probă. Acesta ar dura o lună.",
+        "ru": "Школа предлагает пробную программу. Она длилась бы месяц.",
+        "why": "Acesta отсылает к program: это единственное существительное мужского или среднего рода в первой фразе, а școala женского рода, поэтому двусмысленности нет."
       },
       {
         "ro": "Textul se încheie cu o recomandare.",
@@ -29647,7 +29647,7 @@
       {
         "wrong": "Curtea este liniștită și elevii pot lucra acolo.",
         "right": "Curtea este liniștită. Prin urmare, elevii pot lucra acolo.",
-        "why": "Первый вариант грамматически возможен. Второй явно показывает, что возможность работать связана с тишиной."
+        "why": "Первый вариант грамматически верен, но связь не выражена. Второй явно показывает, что возможность работать связана с тишиной."
       },
       {
         "wrong": "În plus, curtea este liniștită. În plus, elevii pot lucra acolo.",
@@ -29673,7 +29673,7 @@
     "selfExplanation": [
       "В абзаце о складных столах найдите объяснение и пример. Какое предложение связывает их с тезисом?",
       "Замените общий ответ на возражение «Totuși, proiectul este util» конкретным ответом о шуме. Какое условие вы сохраните в заключении?",
-      "В «Biblioteca a prezentat sala de studiu. Aceasta va fi deschisă seara.» найдите два возможных антецедента. Как уточнить, что вечером откроется библиотека?"
+      "В «Biblioteca a prezentat sala de studiu. Aceasta va fi deschisă seara.» найдите два возможных антецедента. Как уточнить, что вечером откроется именно sala de studiu?"
     ],
     "exercises": [
       {
@@ -29771,7 +29771,7 @@
         "answers": [
           "Prin urmare"
         ],
-        "explanation": "Prin urmare связывает решение провести проверку с предыдущим основанием. Например, если одной иллюстрации для общего вывода мало, логичным следующим действием будет испытать метод на практике.",
+        "explanation": "Prin urmare связывает решение провести проверку с предыдущим основанием. Решение провести проверку выводится из предыдущего рассуждения, поэтому нужна связка следствия.",
         "hint": "Предложение о проверке следует из предыдущих доводов. Вспомните двухсловную связку следствия."
       },
       {
@@ -29827,7 +29827,7 @@
         "answers": [
           "În concluzie"
         ],
-        "explanation": "În concluzie отмечает итог рассуждения. Alegerea depinde de scop сохраняет критерий, от которого зависит решение, поэтому итог отвечает на вопрос и учитывает установленное ограничение.",
+        "explanation": "În concluzie отмечает итог рассуждения. Alegerea depinde de scop сохраняет критерий, от которого зависит решение, поэтому итог отвечает на вопрос.",
         "hint": "Автор завершает сравнение, возвращаясь к цели выбора. Вспомните нейтральную формулу итога эссе."
       },
       {

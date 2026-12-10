@@ -42950,7 +42950,7 @@
     {
       "word": "eram",
       "ru": "был(а); были мы",
-      "note": "Imperfect a fi, eu / noi.",
+      "note": "От a fi («быть»): «я был(а)» или «мы были» в описании прошлого.",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
     },
@@ -42992,7 +42992,7 @@
     {
       "word": "era",
       "ru": "был / была",
-      "note": "Imperfect a fi, el / ea.",
+      "note": "От a fi («быть»): «он был» или «она была» в описании прошлого.",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
     },
@@ -43041,7 +43041,7 @@
     {
       "word": "ciuda",
       "ru": "досада",
-      "note": "В în ciuda + genitiv: несмотря на.",
+      "note": "В сочетании în ciuda — «несмотря на». Следующее имя ставится в родительном падеже.",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
     },
@@ -43062,7 +43062,7 @@
     {
       "word": "ajuns",
       "ru": "прибывший; прибыл(а), добрался / добралась",
-      "note": "Причастие a ajunge.",
+      "note": "В am ajuns: «я прибыл(а)» или «мы прибыли», в зависимости от контекста.",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
     },
@@ -43070,6 +43070,244 @@
       "word": "înțeles",
       "ru": "понятый; понял(а); смысл",
       "note": "Am înțeles — я понял(а); существительное înțeles — смысл.",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "deși",
+      "ru": "хотя",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "totuși",
+      "ru": "всё же; тем не менее",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "dar",
+      "ru": "но",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "faptul",
+      "ru": "факт",
+      "note": "Форма родительного падежа: faptului.",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "oricât",
+      "ru": "сколько бы ни",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "tot",
+      "ru": "всё равно",
+      "note": "В tot plecăm — «всё равно уезжаем».",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "va",
+      "ru": "будет",
+      "note": "В va ploua входит в форму будущего времени.",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ploaie",
+      "ru": "дождь",
+      "note": "Ploaia → ploii.",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "vreme",
+      "ru": "погода; время",
+      "note": "Vremea → vremii.",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "oboseală",
+      "ru": "усталость",
+      "note": "Oboseala → oboselii.",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "obosit",
+      "ru": "уставший",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "întârziere",
+      "ru": "задержка; опоздание",
+      "note": "Întârzierea → întârzierii.",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "zgomot",
+      "ru": "шум",
+      "note": "Zgomotul → zgomotului.",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "sală",
+      "ru": "зал; помещение",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "răspuns",
+      "ru": "ответ",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "doar",
+      "ru": "только; лишь",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "târziu",
+      "ru": "поздно",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "devreme",
+      "ru": "рано",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "frig",
+      "ru": "холод",
+      "note": "Era frig — «было холодно».",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "greu",
+      "ru": "трудный; тяжёлый",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ușor",
+      "ru": "лёгкий; легко",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "încet",
+      "ru": "медленно; тихо",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "bilet",
+      "ru": "билет",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "scump",
+      "ru": "дорогой",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ieftin",
+      "ru": "дешёвый",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "cameră",
+      "ru": "комната",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "balcon",
+      "ru": "балкон",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "drum",
+      "ru": "дорога; путь",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ofertă",
+      "ru": "предложение; вариант",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "proprietar",
+      "ru": "владелец; хозяин",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "vizită",
+      "ru": "посещение; визит",
+      "note": "Ora vizitei — время визита, здесь просмотра жилья.",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "încă",
+      "ru": "ещё; пока",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "dimineața",
+      "ru": "утром",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "seara",
+      "ru": "вечером",
+      "note": "",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
     },
@@ -54235,6 +54473,55 @@
       "word": "lega",
       "ru": "связывать",
       "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "teză",
+      "ru": "тезис",
+      "note": "Главный ответ автора на вопрос эссе.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "contraargument",
+      "ru": "контраргумент",
+      "note": "Довод против позиции автора.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "antecedent",
+      "ru": "антецедент",
+      "note": "Ранее названное слово или сочетание, к которому отсылает местоимение.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "coerență",
+      "ru": "связность",
+      "note": "Revizuim coerența — проверяем, как одна мысль следует из другой.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "inconvenient",
+      "ru": "неудобство",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "bunăoară",
+      "ru": "например",
+      "note": "Книжный вариант de exemplu.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "numai",
+      "ru": "только, лишь",
+      "note": "Numai două exemple — всего два примера.",
       "scope": "G.B2.25",
       "source": "content/deep/B2.json"
     },
@@ -100483,43 +100770,50 @@
       "source": "content/deep/B1.json"
     },
     {
-      "word": "Deși este scump, îl cumpăr; știu prețul.",
-      "ru": "Хотя он дорогой, я его покупаю; цена известна.",
+      "word": "Deși biletul este scump, îl cumpăr.",
+      "ru": "Хотя билет дорогой, я его покупаю.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Cu toate că e târziu, continuăm.",
+      "ru": "Хотя уже поздно, мы продолжаем.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Măcar că era târziu, a mai stat puțin.",
+      "ru": "Хоть и было поздно, он ещё немного побыл.",
       "note": "",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
     },
     {
       "word": "Chiar dacă va ploua, vom merge; încă nu știm vremea.",
-      "ru": "Даже если пойдёт дождь, мы поедем; погода пока неизвестна.",
+      "ru": "Даже если пойдёт дождь, мы поедем. Пока неизвестно, какая будет погода.",
       "note": "",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
     },
     {
-      "word": "Deși eram obosit, am continuat.",
-      "ru": "Хотя я устал, я продолжил.",
+      "word": "Chiar dacă aș avea bani, n-aș cumpăra mașina.",
+      "ru": "Даже если бы у меня были деньги, я бы не купил машину.",
       "note": "",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
     },
     {
-      "word": "Era frig. Totuși, am ieșit.",
-      "ru": "Было холодно. И всё же я вышел.",
+      "word": "Chiar dacă sunt obosit, continui.",
+      "ru": "Пусть я и устал, я продолжаю.",
       "note": "",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
     },
     {
-      "word": "Camera este mică. În schimb, are balcon.",
-      "ru": "Комната маленькая. Зато у неё есть балкон.",
-      "note": "",
-      "scope": "G.B1.19",
-      "source": "content/deep/B1.json"
-    },
-    {
-      "word": "Am sunat. Totuși, nu am primit un răspuns.",
-      "ru": "Я позвонил. Всё же ответа не получил.",
+      "word": "În ciuda vremii, au venit mulți oameni.",
+      "ru": "Несмотря на погоду, пришло много людей.",
       "note": "",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
@@ -100539,9 +100833,331 @@
       "source": "content/deep/B1.json"
     },
     {
-      "word": "Deși ploua, am plecat.",
-      "ru": "Хотя шёл дождь, мы уехали.",
+      "word": "În ciuda faptului că ploua, am plecat.",
+      "ru": "Несмотря на то, что шёл дождь, мы уехали.",
       "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Era frig. Totuși, am ieșit.",
+      "ru": "Было холодно. Всё же я вышел.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Nu era ușor. Cu toate acestea, am terminat.",
+      "ru": "Было нелегко. Тем не менее я закончил.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am sunat de două ori. Și totuși, nu a răspuns.",
+      "ru": "Я позвонил дважды. И всё же он не ответил.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Camera este mică. În schimb, are balcon.",
+      "ru": "Комната маленькая. Зато у неё есть балкон.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Oricât de greu ar fi drumul, nu renunțăm.",
+      "ru": "Какой бы трудной ни была дорога, мы не сдаёмся.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Oricât de încet ai vorbi, tot te aud.",
+      "ru": "Как бы тихо ты ни говорил, я всё равно тебя слышу.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Oricât ar ploua, tot plecăm.",
+      "ru": "Сколько бы ни лило, мы всё равно уедем.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Fie că mergem cu trenul, fie că luăm autobuzul, ajungem la timp.",
+      "ru": "Поедем ли поездом или автобусом, прибудем вовремя.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "În ciuda întârzierii, am ajuns la timp.",
+      "ru": "Несмотря на задержку, я прибыл вовремя.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Deși sala e mică, avem loc cu toții.",
+      "ru": "Хотя зал маленький, мы все помещаемся.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Deși plouă, ieșim.",
+      "ru": "Хотя идёт дождь, мы выходим.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Chiar dacă va ploua, vom pleca.",
+      "ru": "Даже если пойдёт дождь, мы уедем.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Cu toate că eram obosit, am răspuns.",
+      "ru": "Хотя я устал, я ответил.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am sunat. Totuși, nu am primit un răspuns.",
+      "ru": "Я позвонил. Всё же я не получил ответа.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Oricât de târziu ar fi, continuăm.",
+      "ru": "Как бы поздно ни было, мы продолжаем.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "cu toate că",
+      "ru": "хотя",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "chiar dacă",
+      "ru": "даже если; пусть даже",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "măcar că",
+      "ru": "хоть и; хотя (разговорно-народное)",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "și totuși",
+      "ru": "и всё же",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "cu toate acestea",
+      "ru": "несмотря на это; тем не менее",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "în schimb",
+      "ru": "зато; же",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "pentru că",
+      "ru": "потому что",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "de aceea",
+      "ru": "поэтому",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "în ciuda",
+      "ru": "несмотря на",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "în ciuda faptului că",
+      "ru": "несмотря на то, что",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "oricât de",
+      "ru": "как бы ни; какой бы ни",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "fie că … fie că …",
+      "ru": "ли … или …; независимо от того, … или …",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a ploua",
+      "ru": "идти (о дожде)",
+      "note": "Plouă — идёт, ploua — шёл, va ploua — пойдёт, ar ploua — пошёл бы.",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "la timp",
+      "ru": "вовремя",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a avea loc",
+      "ru": "иметь место; иметь достаточно места",
+      "note": "Avem loc cu toții — «мы все помещаемся».",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "cu toții",
+      "ru": "все вместе; все без исключения",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a răspunde",
+      "ru": "отвечать",
+      "note": "Nu răspunde — «не отвечает» или, в условной фразе, «не ответит».",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a trimite",
+      "ru": "отправлять",
+      "note": "Trimite un mesaj — «отправь сообщение».",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a schimba",
+      "ru": "менять",
+      "note": "A schimba ora — «поменять время».",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a renunța",
+      "ru": "отказываться; сдаваться",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a mai sta puțin",
+      "ru": "побыть ещё немного",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a continua",
+      "ru": "продолжать",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a pleca",
+      "ru": "уезжать; уходить",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a ieși",
+      "ru": "выходить",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a cumpăra",
+      "ru": "покупать",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a avea bani",
+      "ru": "иметь деньги",
+      "note": "Aș avea bani — «у меня были бы деньги».",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "de două ori",
+      "ru": "дважды",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a lua autobuzul",
+      "ru": "поехать на автобусе",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a merge cu trenul",
+      "ru": "ехать поездом",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a alege",
+      "ru": "выбирать",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a auzi",
+      "ru": "слышать",
+      "note": "Te aud — «я тебя слышу».",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
     },
@@ -102528,57 +103144,281 @@
     },
     {
       "word": "În primul rând, definim criteriul.",
-      "ru": "Во-первых, определяем критерий",
+      "ru": "Во-первых, определяем критерий. / Во-первых, определяем критерий",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.25",
       "source": "content/deep/B2.json"
     },
     {
       "word": "În plus, avem nevoie de date.",
-      "ru": "Кроме того, нужны данные",
+      "ru": "Кроме того, нам нужны данные. / Кроме того, нужны данные",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.25",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Totuși, exemplul are o limită.",
-      "ru": "Однако пример имеет ограничение",
+      "ru": "Однако у примера есть ограничение. / Однако пример имеет ограничение",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.25",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Prin urmare, propunem un test.",
-      "ru": "Следовательно, предлагаем тест",
+      "ru": "Следовательно, предлагаем проверку. / Следовательно, предлагаем тест",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.25",
       "source": "content/deep/B2.json"
     },
     {
       "word": "De exemplu, un centru poate pilota metoda.",
-      "ru": "Например, центр может испытать метод",
+      "ru": "Например, один центр может опробовать метод. / Например, центр может испытать метод",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.25",
       "source": "content/deep/B2.json"
     },
     {
       "word": "În concluzie, alegerea depinde de scop.",
-      "ru": "В заключение, выбор зависит от цели",
+      "ru": "В итоге выбор зависит от цели. / В заключение, выбор зависит от цели",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.25",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Nu toate soluțiile, ci unele sunt potrivite.",
-      "ru": "Подходят не все решения, а некоторые",
+      "ru": "Подходят не все решения, а лишь некоторые. / Подходят не все решения, а некоторые",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.25",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Metoda este mai clară decât înainte.",
-      "ru": "Метод яснее прежнего",
+      "ru": "Метод понятнее, чем раньше. / Метод яснее прежнего",
       "note": "Целая фраза из разобранного примера.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Consider că școala ar trebui să testeze soluția.",
+      "ru": "Считаю, что школе стоит испытать решение.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "De asemenea, zona ar putea fi folosită pentru proiecte de grup.",
+      "ru": "Зону также можно было бы использовать для групповых проектов.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Mai mult decât atât, spațiul ar fi accesibil și elevilor care nu au unde să lucreze acasă.",
+      "ru": "Более того, место было бы доступно и школьникам, которым негде заниматься дома.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Sala este liniștită. În schimb, în curte se aude zgomotul de pe terenul de sport.",
+      "ru": "В зале тихо. Зато во дворе слышен шум со спортивной площадки.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Cu toate acestea, școala ar putea încerca soluția timp de o lună.",
+      "ru": "Тем не менее школа могла бы испытать решение в течение месяца.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Întrucât nu avem date despre costuri, propunem o perioadă de probă.",
+      "ru": "Поскольку у нас нет данных о расходах, предлагаем пробный период.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Așadar, decizia poate fi luată după perioada de probă.",
+      "ru": "Таким образом, решение можно принять после пробного периода.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Avem nevoie de mobilier mobil, cum ar fi mesele pliante.",
+      "ru": "Нужна переносная мебель, например складные столы.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Pe scurt, recomandarea este condiționată.",
+      "ru": "Коротко говоря, рекомендация зависит от условия.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Școala propune un program de probă. Acesta ar dura o lună.",
+      "ru": "Школа предлагает пробную программу. Она длилась бы месяц.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Textul se încheie cu o recomandare.",
+      "ru": "Текст заканчивается рекомендацией.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Concluzia trebuie să răspundă întrebării.",
+      "ru": "Вывод должен отвечать на вопрос.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Dacă lipsesc datele, limităm concluzia.",
+      "ru": "Если данных нет, мы ограничиваем вывод.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am propus un program de seară. Acesta ar dura o lună.",
+      "ru": "Мы предложили вечернюю программу. Она длилась бы месяц.",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a amenaja",
+      "ru": "обустраивать",
+      "note": "A amenaja o zonă de studiu — оборудовать зону для занятий.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "la umbră",
+      "ru": "в тени",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se desfășura",
+      "ru": "проходить, проводиться",
+      "note": "Acolo se desfășoară și alte activități — там проходят и другие занятия.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mobilier mobil",
+      "ru": "переносная мебель",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "masă pliantă",
+      "ru": "складной стол",
+      "note": "Множественное число: mese pliante.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a strânge mesele",
+      "ru": "убрать столы",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a dispune de",
+      "ru": "располагать чем-либо",
+      "note": "Resursele de care dispune școala — ресурсы, которыми располагает школа.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "lucrări costisitoare",
+      "ru": "дорогостоящие работы",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a deranja",
+      "ru": "мешать, беспокоить",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "teren de sport",
+      "ru": "спортивная площадка",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "perioadă de probă",
+      "ru": "пробный период",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ferit de",
+      "ru": "защищённый от",
+      "note": "O zonă ferită de zgomot — зона, защищённая от шума.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "cu condiția ca … să",
+      "ru": "при условии, что…",
+      "note": "Cu condiția ca zona să fie ferită de zgomot — при условии, что зона защищена от шума.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se referi la",
+      "ru": "касаться чего-либо",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se încheia cu",
+      "ru": "завершаться чем-либо",
+      "note": "",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a răspunde la o întrebare",
+      "ru": "ответить на вопрос",
+      "note": "Возможна и форма без предлога: a răspunde unei întrebări, с дательным падежом.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a susține o afirmație",
+      "ru": "подкреплять утверждение",
+      "note": "Afirmațiile sunt susținute — утверждения подкреплены.",
+      "scope": "G.B2.25",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a lega",
+      "ru": "связывать",
+      "note": "Ideile trebuie legate — идеи нужно связать.",
       "scope": "G.B2.25",
       "source": "content/deep/B2.json"
     },
