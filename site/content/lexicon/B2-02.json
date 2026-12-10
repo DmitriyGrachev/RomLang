@@ -1,30 +1,27 @@
 [
   {
     "id": "LX.B2.0108",
-    "lemma": "neorganizare",
-    "stress": "neorganizáre",
-    "ru": "неорганизованность; отсутствие организации",
+    "lemma": "dezorganizare",
+    "stress": "dezorganizáre",
+    "ru": "дезорганизация; нарушение порядка",
     "pos": "noun",
     "level": "B2",
     "theme": "abstract",
+    "example": {
+      "ro": "Schimbările anunțate în ultimul moment au dus la dezorganizarea echipei.",
+      "ru": "Изменения, о которых объявили в последний момент, нарушили работу команды."
+    },
     "noun": {
       "gender": "f",
       "plural": "",
-      "definite": "neorganizarea",
+      "definite": "dezorganizarea",
       "uncountable": true
-    },
-    "example": {
-      "ro": "Neorganizarea echipei a dus la pierderea unor documente.",
-      "ru": "Из-за неорганизованности команды часть документов потерялась."
-    },
-    "chapterIds": [
-      "G.B2.28"
-    ]
+    }
   },
   {
     "id": "LX.B2.0109",
     "lemma": "nesigur",
-    "stress": "nesigúr",
+    "stress": "nesígur",
     "ru": "неуверенный; ненадёжный; неопределённый",
     "pos": "adj",
     "level": "B2",
@@ -120,8 +117,9 @@
     "theme": "abstract",
     "noun": {
       "gender": "f",
-      "plural": "păstrări",
-      "definite": "păstrarea"
+      "plural": "",
+      "definite": "păstrarea",
+      "uncountable": true
     },
     "example": {
       "ro": "Păstrarea documentelor originale este obligatorie.",
@@ -172,8 +170,6 @@
       "ru": "Мы нашли удобный способ упорядочить файлы."
     },
     "chapterIds": [
-      "G.B2.02",
-      "G.B2.19",
       "G.B2.28"
     ]
   },
@@ -566,7 +562,7 @@
     "id": "LX.B2.0133",
     "lemma": "referitor",
     "stress": "referitór",
-    "ru": "относительно; касательно",
+    "ru": "относительно, касательно (referitor la)",
     "pos": "adv",
     "level": "B2",
     "theme": "abstract",
@@ -574,7 +570,7 @@
       "ro": "Referitor la factură, vă rog să verificați suma.",
       "ru": "Что касается счёта, прошу проверить сумму."
     },
-    "note": "Referitor la — оборот для введения темы, часто в деловом письме.",
+    "note": "В начале письма referitor la означает «относительно». В роли прилагательного слово согласуется с существительным: o întrebare referitoare la contract — «вопрос о договоре».",
     "chapterIds": [
       "G.B2.24"
     ]
@@ -787,15 +783,16 @@
     "theme": "abstract",
     "verb": {
       "conjugation": "I",
-      "eu": "rezult",
+      "eu": "",
       "el": "rezultă",
-      "participle": "rezultat"
+      "participle": "rezultat",
+      "impersonal": true
     },
     "example": {
       "ro": "Din cele două texte rezultă aceeași întrebare.",
       "ru": "Из обоих текстов вытекает один и тот же вопрос."
     },
-    "note": "A rezulta din — «следовать из». Чаще употребляется в третьем лице: rezultă.",
+    "note": "A rezulta din — «следовать из».",
     "chapterIds": [
       "G.B2.26"
     ]
@@ -1198,7 +1195,7 @@
     "id": "LX.B2.0162",
     "lemma": "tripla",
     "stress": "triplá",
-    "ru": "утраивать; увеличивать втрое",
+    "ru": "утраивать; увеличиваться втрое, утраиваться",
     "pos": "verb",
     "level": "B2",
     "theme": "abstract",
@@ -1214,7 +1211,8 @@
     },
     "chapterIds": [
       "G.B2.30"
-    ]
+    ],
+    "note": "A se tripla — «утраиваться»."
   },
   {
     "id": "LX.B2.0163",
@@ -1368,7 +1366,7 @@
   {
     "id": "LX.B2.0170",
     "lemma": "celulă",
-    "stress": "célulă",
+    "stress": "celúlă",
     "ru": "клетка; ячейка; камера",
     "pos": "noun",
     "level": "B2",
@@ -1388,39 +1386,39 @@
   },
   {
     "id": "LX.B2.0171",
-    "lemma": "comorbiditate",
-    "stress": "comorbiditáte",
-    "ru": "сопутствующее заболевание; сочетание заболеваний",
+    "lemma": "agravare",
+    "stress": "agraváre",
+    "ru": "ухудшение; обострение",
     "pos": "noun",
     "level": "B2",
     "theme": "body-health",
+    "example": {
+      "ro": "Medicul a observat o agravare a simptomelor.",
+      "ru": "Врач заметил усиление симптомов."
+    },
     "noun": {
       "gender": "f",
-      "plural": "comorbidități",
-      "definite": "comorbiditatea"
-    },
-    "example": {
-      "ro": "Diabetul este o comorbiditate frecventă la acești pacienți.",
-      "ru": "Диабет — частое сопутствующее заболевание у этих пациентов."
+      "plural": "agravări",
+      "definite": "agravarea"
     }
   },
   {
     "id": "LX.B2.0172",
-    "lemma": "contagiozitate",
-    "stress": "contagiozitáte",
-    "ru": "заразность",
+    "lemma": "răspândire",
+    "stress": "răspândíre",
+    "ru": "распространение",
     "pos": "noun",
     "level": "B2",
     "theme": "body-health",
+    "example": {
+      "ro": "Măsurile au încetinit răspândirea bolii.",
+      "ru": "Эти меры замедлили распространение болезни."
+    },
     "noun": {
       "gender": "f",
       "plural": "",
-      "definite": "contagiozitatea",
+      "definite": "răspândirea",
       "uncountable": true
-    },
-    "example": {
-      "ro": "Contagiozitatea bolii este ridicată în primele zile.",
-      "ru": "В первые дни болезнь особенно заразна."
     }
   },
   {
@@ -1464,20 +1462,14 @@
     "id": "LX.B2.0175",
     "lemma": "drept",
     "stress": "drept",
-    "ru": "прямой; правый; справедливый",
-    "pos": "adj",
+    "ru": "в качестве",
+    "pos": "prep",
     "level": "B2",
-    "theme": "body-health",
-    "adj": {
-      "f": "dreaptă",
-      "mpl": "drepți",
-      "fpl": "drepte"
-    },
+    "theme": "grammar-words",
     "example": {
-      "ro": "Ridică brațul drept fără să miști umărul.",
-      "ru": "Подними правую руку, не двигая плечом."
+      "ro": "Această fotografie poate servi drept dovadă.",
+      "ru": "Эта фотография может служить доказательством."
     },
-    "note": "В a servi drept exemplu слово drept означает «в качестве».",
     "chapterIds": [
       "G.B2.10",
       "G.B2.19",
@@ -1488,20 +1480,20 @@
   },
   {
     "id": "LX.B2.0176",
-    "lemma": "endemie",
-    "stress": "endemíe",
-    "ru": "эндемия",
-    "pos": "noun",
+    "lemma": "asimptomatic",
+    "stress": "asimptomátic",
+    "ru": "бессимптомный",
+    "pos": "adj",
     "level": "B2",
     "theme": "body-health",
-    "noun": {
-      "gender": "f",
-      "plural": "endemii",
-      "definite": "endemia"
-    },
     "example": {
-      "ro": "Raportul descrie o endemie de malarie în regiune.",
-      "ru": "В отчёте описано постоянное присутствие малярии в регионе."
+      "ro": "Un pacient asimptomatic nu prezintă semne de boală.",
+      "ru": "У пациента с бессимптомным течением нет признаков болезни."
+    },
+    "adj": {
+      "f": "asimptomatică",
+      "mpl": "asimptomatici",
+      "fpl": "asimptomatice"
     }
   },
   {
@@ -1542,59 +1534,59 @@
   },
   {
     "id": "LX.B2.0179",
-    "lemma": "epidemiologie",
-    "stress": "epidemiologíe",
-    "ru": "эпидемиология",
+    "lemma": "spitalizare",
+    "stress": "spitalizáre",
+    "ru": "госпитализация; пребывание в больнице",
     "pos": "noun",
     "level": "B2",
     "theme": "body-health",
+    "example": {
+      "ro": "După două zile de spitalizare, medicul a reevaluat starea pacientului.",
+      "ru": "Через два дня после госпитализации врач повторно оценил состояние пациента."
+    },
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "epidemiologia",
-      "uncountable": true
-    },
-    "example": {
-      "ro": "Cursul de epidemiologie explică modul de răspândire a bolilor.",
-      "ru": "На курсе эпидемиологии объясняют, как распространяются болезни."
+      "plural": "spitalizări",
+      "definite": "spitalizarea"
     }
   },
   {
     "id": "LX.B2.0180",
-    "lemma": "etiologie",
-    "stress": "etiologíe",
-    "ru": "этиология; происхождение заболевания",
+    "lemma": "diagnosticare",
+    "stress": "diagnosticáre",
+    "ru": "диагностика; постановка диагноза",
     "pos": "noun",
     "level": "B2",
     "theme": "body-health",
+    "example": {
+      "ro": "Diagnosticarea bolii a durat mai mult decât se aștepta medicul.",
+      "ru": "Диагностика заняла больше времени, чем ожидал врач."
+    },
+    "note": "Diagnosticare означает процесс, а diagnostic — диагноз.",
     "noun": {
       "gender": "f",
-      "plural": "etiologii",
-      "definite": "etiologia"
-    },
-    "example": {
-      "ro": "Raportul arată că etiologia bolii rămâne necunoscută.",
-      "ru": "В отчёте указано, что причина заболевания пока неизвестна."
+      "plural": "diagnosticări",
+      "definite": "diagnosticarea"
     }
   },
   {
     "id": "LX.B2.0181",
-    "lemma": "fatalitate",
-    "stress": "fatalitáte",
-    "ru": "роковая неизбежность; фатальность",
+    "lemma": "supraviețuire",
+    "stress": "supraviețuíre",
+    "ru": "выживание",
     "pos": "noun",
     "level": "B2",
     "theme": "body-health",
+    "example": {
+      "ro": "Studiul analizează șansele de supraviețuire după operație.",
+      "ru": "В исследовании анализируются шансы на выживание после операции."
+    },
     "noun": {
       "gender": "f",
-      "plural": "fatalități",
-      "definite": "fatalitatea"
-    },
-    "example": {
-      "ro": "Personajul vede în accident o fatalitate.",
-      "ru": "Персонаж видит в этой аварии проявление рока."
-    },
-    "note": "Для «летальности» в медицинской статистике употребляют letalitate."
+      "plural": "",
+      "definite": "supraviețuirea",
+      "uncountable": true
+    }
   },
   {
     "id": "LX.B2.0182",
@@ -1612,7 +1604,8 @@
     "example": {
       "ro": "În perioada de incubație, pacientul încă nu are simptome.",
       "ru": "В инкубационный период симптомы болезни ещё не проявляются."
-    }
+    },
+    "note": "В сочетании perioadă de incubație слово incubație употребляется в единственном числе."
   },
   {
     "id": "LX.B2.0183",
@@ -1658,21 +1651,20 @@
   },
   {
     "id": "LX.B2.0185",
-    "lemma": "morbiditate",
-    "stress": "morbiditáte",
-    "ru": "заболеваемость",
+    "lemma": "complicație",
+    "stress": "complicáție",
+    "ru": "осложнение; осложняющее обстоятельство",
     "pos": "noun",
     "level": "B2",
     "theme": "body-health",
+    "example": {
+      "ro": "Ce complicații pot apărea?",
+      "ru": "Какие осложнения могут возникнуть?"
+    },
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "morbiditatea",
-      "uncountable": true
-    },
-    "example": {
-      "ro": "Raportul prezintă date despre morbiditate în fiecare regiune.",
-      "ru": "В отчёте приведены данные о заболеваемости в каждом регионе."
+      "plural": "complicații",
+      "definite": "complicația"
     }
   },
   {
@@ -1750,21 +1742,21 @@
   },
   {
     "id": "LX.B2.0190",
-    "lemma": "perfuza",
-    "stress": "perfuzá",
-    "ru": "вводить внутривенно капельно; проводить инфузию",
+    "lemma": "prescrie",
+    "stress": "prescríe",
+    "ru": "назначать; прописывать",
     "pos": "verb",
     "level": "B2",
     "theme": "body-health",
-    "verb": {
-      "conjugation": "I",
-      "eu": "perfuzez",
-      "el": "perfuzează",
-      "participle": "perfuzat"
-    },
     "example": {
-      "ro": "Asistenta a perfuzat pacientul la indicația medicului.",
-      "ru": "Медсестра поставила пациенту капельницу по назначению врача."
+      "ro": "Medicul mi-a prescris un tratament nou.",
+      "ru": "Врач назначил мне новое лечение."
+    },
+    "verb": {
+      "conjugation": "III",
+      "eu": "prescriu",
+      "el": "prescrie",
+      "participle": "prescris"
     }
   },
   {
@@ -1777,8 +1769,9 @@
     "theme": "body-health",
     "noun": {
       "gender": "f",
-      "plural": "prevalențe",
-      "definite": "prevalența"
+      "plural": "",
+      "definite": "prevalența",
+      "uncountable": true
     },
     "example": {
       "ro": "Studiul analizează prevalența diabetului în rândul adulților.",
@@ -1836,28 +1829,27 @@
       "participle": "remis"
     },
     "example": {
-      "ro": "Simptomele se remit după câteva zile.",
-      "ru": "Через несколько дней симптомы стихают."
+      "ro": "Secretariatul i-a remis documentul solicitantului.",
+      "ru": "Секретариат вручил документ заявителю."
     },
     "note": "A se remite употребляется в медицинской речи о симптомах или заболевании."
   },
   {
     "id": "LX.B2.0195",
-    "lemma": "simptomatologie",
-    "stress": "simptomatologíe",
-    "ru": "симптоматика; совокупность симптомов",
+    "lemma": "suprasolicitare",
+    "stress": "suprasolicitáre",
+    "ru": "перенапряжение; чрезмерная нагрузка",
     "pos": "noun",
     "level": "B2",
     "theme": "body-health",
+    "example": {
+      "ro": "Durerea poate fi un semn de suprasolicitare.",
+      "ru": "Боль может быть признаком чрезмерной нагрузки."
+    },
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "simptomatologia",
-      "uncountable": true
-    },
-    "example": {
-      "ro": "Simptomatologia diferă de la un pacient la altul.",
-      "ru": "Симптоматика у разных пациентов различается."
+      "plural": "suprasolicitări",
+      "definite": "suprasolicitarea"
     }
   },
   {
@@ -1918,8 +1910,8 @@
       "participle": "ventilat"
     },
     "example": {
-      "ro": "Aparatul îl ajută pe medic să ventileze pacientul.",
-      "ru": "Аппарат помогает врачу обеспечить вентиляцию лёгких пациента."
+      "ro": "Ventilăm camera după fiecare ședință.",
+      "ru": "Мы проветриваем комнату после каждого совещания."
     }
   },
   {
@@ -1966,7 +1958,7 @@
   {
     "id": "LX.B2.0201",
     "lemma": "avarie",
-    "stress": "avaríe",
+    "stress": "avárie",
     "ru": "поломка; повреждение; авария",
     "pos": "noun",
     "level": "B2",
@@ -1983,20 +1975,20 @@
   },
   {
     "id": "LX.B2.0202",
-    "lemma": "avariere",
-    "stress": "avariére",
-    "ru": "повреждение",
+    "lemma": "reamenajare",
+    "stress": "reamenajáre",
+    "ru": "переустройство; перепланировка",
     "pos": "noun",
     "level": "B2",
     "theme": "city-transport",
+    "example": {
+      "ro": "Reamenajarea pieței va lăsa mai mult loc pentru pietoni.",
+      "ru": "После переустройства площади у пешеходов будет больше места."
+    },
     "noun": {
       "gender": "f",
-      "plural": "avarieri",
-      "definite": "avarierea"
-    },
-    "example": {
-      "ro": "Șoferul a raportat avarierea autobuzului.",
-      "ru": "Водитель сообщил о повреждении автобуса."
+      "plural": "reamenajări",
+      "definite": "reamenajarea"
     }
   },
   {
@@ -2019,20 +2011,21 @@
   },
   {
     "id": "LX.B2.0204",
-    "lemma": "cartografiere",
-    "stress": "cartografiére",
-    "ru": "картографирование; нанесение на карту",
+    "lemma": "supraaglomerare",
+    "stress": "supraaglomeráre",
+    "ru": "переполненность; чрезмерная скученность",
     "pos": "noun",
     "level": "B2",
     "theme": "city-transport",
+    "example": {
+      "ro": "Primăria a suplimentat cursele pentru a reduce supraaglomerarea autobuzelor.",
+      "ru": "Мэрия добавила рейсы, чтобы автобусы были меньше переполнены."
+    },
     "noun": {
       "gender": "f",
-      "plural": "cartografieri",
-      "definite": "cartografierea"
-    },
-    "example": {
-      "ro": "Primăria a început cartografierea pistelor de biciclete.",
-      "ru": "Мэрия начала наносить велосипедные дорожки на карту."
+      "plural": "",
+      "definite": "supraaglomerarea",
+      "uncountable": true
     }
   },
   {
@@ -2076,7 +2069,8 @@
     "chapterIds": [
       "G.B2.01",
       "G.B2.20"
-    ]
+    ],
+    "note": "Для движения и документооборота обычно употребляется единственное число: circulație rutieră, circulația documentelor."
   },
   {
     "id": "LX.B2.0207",
@@ -2158,20 +2152,21 @@
   },
   {
     "id": "LX.B2.0211",
-    "lemma": "ecartament",
-    "stress": "ecartamént",
-    "ru": "ширина колеи",
+    "lemma": "staționare",
+    "stress": "staționáre",
+    "ru": "стоянка; нахождение без движения",
     "pos": "noun",
     "level": "B2",
     "theme": "city-transport",
-    "noun": {
-      "gender": "n",
-      "plural": "ecartamente",
-      "definite": "ecartamentul"
-    },
     "example": {
-      "ro": "Trenul nu poate continua pe o linie cu alt ecartament.",
-      "ru": "Поезд не может продолжить путь по линии с другой шириной колеи."
+      "ro": "Staționarea este interzisă în fața intrării.",
+      "ru": "Стоянка перед входом запрещена."
+    },
+    "note": "В правилах дорожного движения oprire — остановка, staționare — стоянка.",
+    "noun": {
+      "gender": "f",
+      "plural": "staționări",
+      "definite": "staționarea"
     }
   },
   {
@@ -2195,25 +2190,24 @@
   },
   {
     "id": "LX.B2.0213",
-    "lemma": "ghida",
-    "stress": "ghidá",
-    "ru": "вести; направлять; сопровождать",
-    "pos": "verb",
+    "lemma": "ghidă",
+    "stress": "ghídă",
+    "ru": "женщина-гид, экскурсовод",
+    "pos": "noun",
     "level": "B2",
     "theme": "city-transport",
-    "verb": {
-      "conjugation": "I",
-      "eu": "ghidez",
-      "el": "ghidează",
-      "participle": "ghidat"
-    },
     "example": {
-      "ro": "Un voluntar ne ghidează prin clădire.",
-      "ru": "Волонтёр проводит нас по зданию."
+      "ro": "Înainte de excursie, ghida verifică două trasee.",
+      "ru": "Перед экскурсией гид проверяет два маршрута."
     },
     "chapterIds": [
       "G.B2.15"
-    ]
+    ],
+    "noun": {
+      "gender": "f",
+      "plural": "ghide",
+      "definite": "ghida"
+    }
   },
   {
     "id": "LX.B2.0214",
@@ -2238,20 +2232,20 @@
   },
   {
     "id": "LX.B2.0215",
-    "lemma": "intermodal",
-    "stress": "intermodál",
-    "ru": "интермодальный; объединяющий несколько видов транспорта",
-    "pos": "adj",
+    "lemma": "pasarelă",
+    "stress": "pasarélă",
+    "ru": "пешеходный мост; переход над дорогой",
+    "pos": "noun",
     "level": "B2",
     "theme": "city-transport",
-    "adj": {
-      "f": "intermodală",
-      "mpl": "intermodali",
-      "fpl": "intermodale"
-    },
     "example": {
-      "ro": "Orașul va avea un nod intermodal lângă gară.",
-      "ru": "Рядом с вокзалом появится узел пересадки между разными видами транспорта."
+      "ro": "O pasarelă leagă gara de cartierul de peste șosea.",
+      "ru": "Пешеходный мост соединяет вокзал с кварталом по другую сторону шоссе."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "pasarele",
+      "definite": "pasarela"
     }
   }
 ]

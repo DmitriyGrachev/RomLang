@@ -144,15 +144,12 @@
     "example": {
       "ro": "Vă propun un traseu alternativ.",
       "ru": "Предлагаю вам альтернативный маршрут."
-    },
-    "chapterIds": [
-      "G.B2.23"
-    ]
+    }
   },
   {
     "id": "LX.B2.0008",
     "lemma": "ambiguu",
-    "stress": "ambigúu",
+    "stress": "ambíguu",
     "ru": "двусмысленный; неоднозначный",
     "pos": "adj",
     "level": "B2",
@@ -263,17 +260,21 @@
   },
   {
     "id": "LX.B2.0014",
-    "lemma": "aprioric",
-    "stress": "aprióric",
-    "ru": "априори; исходя из заранее принятого положения",
-    "pos": "adv",
+    "lemma": "îndoielnic",
+    "stress": "îndoiélnic",
+    "ru": "сомнительный",
+    "pos": "adj",
     "level": "B2",
     "theme": "abstract",
     "example": {
-      "ro": "Nu putem respinge aprioric această ipoteză.",
-      "ru": "Мы не можем заранее отвергать эту гипотезу."
+      "ro": "Argumentul mi se pare îndoielnic.",
+      "ru": "Мне этот аргумент кажется сомнительным."
     },
-    "note": "В обычной речи для «заранее» чаще употребляют dinainte."
+    "adj": {
+      "f": "îndoielnică",
+      "mpl": "îndoielnici",
+      "fpl": "îndoielnice"
+    }
   },
   {
     "id": "LX.B2.0015",
@@ -510,9 +511,10 @@
     "theme": "abstract",
     "verb": {
       "conjugation": "III",
-      "eu": "coincid",
+      "eu": "",
       "el": "coincide",
-      "participle": "coincis"
+      "participle": "coincis",
+      "impersonal": true
     },
     "example": {
       "ro": "Cele două surse coincid în această privință.",
@@ -593,18 +595,13 @@
     "id": "LX.B2.0029",
     "lemma": "consecvent",
     "stress": "consecvént",
-    "ru": "последовательный; неизменно придерживающийся чего-либо",
-    "pos": "adj",
+    "ru": "последовательно",
+    "pos": "adv",
     "level": "B2",
     "theme": "abstract",
-    "adj": {
-      "f": "consecventă",
-      "mpl": "consecvenți",
-      "fpl": "consecvente"
-    },
     "example": {
-      "ro": "Autorul rămâne consecvent în aplicarea aceluiași criteriu.",
-      "ru": "Автор последовательно придерживается одного и того же критерия."
+      "ro": "În toate mesajele, Irina a descris consecvent motivul întârzierii.",
+      "ru": "Во всех сообщениях Ирина последовательно описывала причину задержки."
     },
     "chapterIds": [
       "G.B2.21"
@@ -614,18 +611,13 @@
     "id": "LX.B2.0030",
     "lemma": "constant",
     "stress": "constánt",
-    "ru": "постоянный; неизменный; устойчивый",
-    "pos": "adj",
+    "ru": "постоянно",
+    "pos": "adv",
     "level": "B2",
     "theme": "abstract",
-    "adj": {
-      "f": "constantă",
-      "mpl": "constanți",
-      "fpl": "constante"
-    },
     "example": {
-      "ro": "Consumul a rămas constant în ultimele luni.",
-      "ru": "Потребление оставалось неизменным в последние месяцы."
+      "ro": "Informațiile au fost actualizate constant.",
+      "ru": "Информация постоянно обновлялась."
     },
     "chapterIds": [
       "G.B2.19"
@@ -815,26 +807,21 @@
   },
   {
     "id": "LX.B2.0039",
-    "lemma": "decidere",
-    "stress": "decídere",
-    "ru": "принятие решения",
+    "lemma": "deliberare",
+    "stress": "deliberáre",
+    "ru": "обсуждение перед принятием решения; совещание",
     "pos": "noun",
     "level": "B2",
     "theme": "abstract",
+    "example": {
+      "ro": "După o scurtă deliberare, comisia a aprobat cererea.",
+      "ru": "После короткого обсуждения комиссия одобрила заявление."
+    },
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "deciderea",
-      "uncountable": true
-    },
-    "example": {
-      "ro": "Procesul de decidere a durat mai mult decât ne așteptam.",
-      "ru": "Процесс принятия решения занял больше времени, чем мы ожидали."
-    },
-    "note": "Готовое решение — decizie. О процессе обычно говорят luarea unei decizii.",
-    "chapterIds": [
-      "G.B2.17"
-    ]
+      "plural": "deliberări",
+      "definite": "deliberarea"
+    }
   },
   {
     "id": "LX.B2.0040",
@@ -1009,18 +996,13 @@
     "id": "LX.B2.0048",
     "lemma": "distinct",
     "stress": "distínct",
-    "ru": "отдельный; отчётливый; различимый",
-    "pos": "adj",
+    "ru": "отдельно, по отдельности",
+    "pos": "adv",
     "level": "B2",
     "theme": "abstract",
-    "adj": {
-      "f": "distinctă",
-      "mpl": "distincți",
-      "fpl": "distincte"
-    },
     "example": {
-      "ro": "Textul tratează două probleme distincte.",
-      "ru": "В тексте рассматриваются две разные проблемы."
+      "ro": "Coordonatoarea a cerut ca cele două documente să fie descrise distinct.",
+      "ru": "Координатор попросила описать оба документа по отдельности."
     },
     "chapterIds": [
       "G.B2.10"
@@ -1061,7 +1043,7 @@
     "id": "LX.B2.0050",
     "lemma": "dubla",
     "stress": "dublá",
-    "ru": "удваивать; дублировать; озвучивать",
+    "ru": "удваивать, удваиваться; дублировать; озвучивать",
     "pos": "verb",
     "level": "B2",
     "theme": "abstract",
@@ -1077,7 +1059,8 @@
     },
     "chapterIds": [
       "G.B2.30"
-    ]
+    ],
+    "note": "A se dubla — «удваиваться»."
   },
   {
     "id": "LX.B2.0051",
@@ -1161,11 +1144,8 @@
     },
     "chapterIds": [
       "G.B2.08",
-      "G.B2.11",
       "G.B2.12",
-      "G.B2.13",
-      "G.B2.15",
-      "G.B2.20"
+      "G.B2.15"
     ]
   },
   {
@@ -1487,8 +1467,9 @@
     "theme": "abstract",
     "noun": {
       "gender": "f",
-      "plural": "garantări",
-      "definite": "garantarea"
+      "plural": "",
+      "definite": "garantarea",
+      "uncountable": true
     },
     "example": {
       "ro": "Contractul prevede garantarea accesului la date.",
@@ -1591,7 +1572,7 @@
     "id": "LX.B2.0074",
     "lemma": "iminent",
     "stress": "iminént",
-    "ru": "неминуемый; надвигающийся",
+    "ru": "надвигающийся; предстоящий в ближайшее время",
     "pos": "adj",
     "level": "B2",
     "theme": "abstract",
@@ -1615,12 +1596,13 @@
     "theme": "abstract",
     "noun": {
       "gender": "f",
-      "plural": "imposibilități",
-      "definite": "imposibilitatea"
+      "plural": "",
+      "definite": "imposibilitatea",
+      "uncountable": true
     },
     "example": {
-      "ro": "Reparația a pornit de la imposibilitatea de a deschide ușa.",
-      "ru": "Ремонт начали из-за того, что дверь невозможно было открыть."
+      "ro": "Din cauza imposibilității de a verifica datele, am amânat decizia.",
+      "ru": "Из-за невозможности проверить данные мы отложили решение."
     },
     "chapterIds": [
       "G.B2.03",
@@ -1694,15 +1676,20 @@
   },
   {
     "id": "LX.B2.0079",
-    "lemma": "indubitabil",
-    "stress": "indubitábil",
-    "ru": "несомненно; бесспорно",
-    "pos": "adv",
+    "lemma": "incontestabil",
+    "stress": "incontestábil",
+    "ru": "бесспорный; неоспоримый",
+    "pos": "adj",
     "level": "B2",
     "theme": "abstract",
     "example": {
-      "ro": "Aceste măsuri au contribuit indubitabil la reducerea costurilor.",
-      "ru": "Эти меры несомненно способствовали снижению расходов."
+      "ro": "Raportul prezintă un avantaj incontestabil al noului sistem.",
+      "ru": "В отчёте указано неоспоримое преимущество новой системы."
+    },
+    "adj": {
+      "f": "incontestabilă",
+      "mpl": "incontestabili",
+      "fpl": "incontestabile"
     }
   },
   {
@@ -1729,7 +1716,7 @@
   {
     "id": "LX.B2.0081",
     "lemma": "inutil",
-    "stress": "inútil",
+    "stress": "inutíl",
     "ru": "бесполезный; ненужный",
     "pos": "adj",
     "level": "B2",
@@ -1753,17 +1740,22 @@
     "id": "LX.B2.0082",
     "lemma": "ironic",
     "stress": "irónic",
-    "ru": "иронически; с иронией",
-    "pos": "adv",
+    "ru": "ироничный; насмешливый",
+    "pos": "adj",
     "level": "B2",
     "theme": "abstract",
     "example": {
-      "ro": "A zâmbit ironic când a auzit promisiunea.",
-      "ru": "Он иронически улыбнулся, услышав обещание."
+      "ro": "Comentariul lui mi s-a părut ironic.",
+      "ru": "Его комментарий показался мне ироничным."
     },
     "chapterIds": [
       "G.B2.22"
-    ]
+    ],
+    "adj": {
+      "f": "ironică",
+      "mpl": "ironici",
+      "fpl": "ironice"
+    }
   },
   {
     "id": "LX.B2.0083",
@@ -1828,7 +1820,7 @@
   {
     "id": "LX.B2.0086",
     "lemma": "încheiere",
-    "stress": "închéiere",
+    "stress": "încheiére",
     "ru": "завершение; заключение; окончание",
     "pos": "noun",
     "level": "B2",
@@ -1895,15 +1887,16 @@
     "id": "LX.B2.0089",
     "lemma": "însemna",
     "stress": "însemná",
-    "ru": "означать; значить; помечать",
+    "ru": "означать; значить",
     "pos": "verb",
     "level": "B2",
     "theme": "abstract",
     "verb": {
       "conjugation": "I",
-      "eu": "însemn",
+      "eu": "",
       "el": "înseamnă",
-      "participle": "însemnat"
+      "participle": "însemnat",
+      "impersonal": true
     },
     "example": {
       "ro": "Rezervarea nu înseamnă plata în avans.",
@@ -1917,12 +1910,13 @@
       "G.B2.27",
       "G.B2.28",
       "G.B2.30"
-    ]
+    ],
+    "note": "В значении «помечать» глагол спрягается иначе: eu însemnez, el însemnează."
   },
   {
     "id": "LX.B2.0090",
     "lemma": "întotdeauna",
-    "stress": "întotdeáuna",
+    "stress": "întotdeaúna",
     "ru": "всегда",
     "pos": "adv",
     "level": "B2",
@@ -2218,12 +2212,7 @@
     "example": {
       "ro": "Videoclipul mut avea nevoie de subtitrări.",
       "ru": "Немому видеоролику нужны были субтитры."
-    },
-    "chapterIds": [
-      "G.B2.06",
-      "G.B2.11",
-      "G.B2.27"
-    ]
+    }
   },
   {
     "id": "LX.B2.0104",
@@ -2294,16 +2283,21 @@
     "id": "LX.B2.0107",
     "lemma": "negativ",
     "stress": "negatív",
-    "ru": "отрицательно; негативно",
-    "pos": "adv",
+    "ru": "отрицательный; негативный",
+    "pos": "adj",
     "level": "B2",
     "theme": "abstract",
     "example": {
-      "ro": "Comisia a răspuns negativ la cererea noastră.",
-      "ru": "Комиссия ответила на нашу просьбу отказом."
+      "ro": "Transformați propoziția într-un ordin negativ.",
+      "ru": "Преобразуйте предложение в отрицательную форму приказа."
     },
     "chapterIds": [
       "G.B2.07"
-    ]
+    ],
+    "adj": {
+      "f": "negativă",
+      "mpl": "negativi",
+      "fpl": "negative"
+    }
   }
 ]
