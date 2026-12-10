@@ -147953,6 +147953,1296 @@
       "source": "content/lexicon/B1-08.json"
     },
     {
+      "word": "Nu abandonăm proiectul din cauza unei întârzieri.",
+      "ru": "Мы не бросаем проект из-за задержки.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Actualmente, lucrăm de acasă.",
+      "ru": "В настоящее время мы работаем из дома.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Oferta include servicii adiționale.",
+      "ru": "Предложение включает дополнительные услуги.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Admit că am ales un exemplu slab.",
+      "ru": "Признаю, что выбрал неудачный пример.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Închiderea străzii afectează traseul autobuzului.",
+      "ru": "Перекрытие улицы сказывается на маршруте автобуса.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Centrul era atât de aglomerat, încât am plecat mai devreme.",
+      "ru": "В центре было так многолюдно, что мы ушли раньше.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Vă propun un traseu alternativ.",
+      "ru": "Предлагаю вам альтернативный маршрут.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Răspunsul său ambiguu a lăsat loc pentru două interpretări.",
+      "ru": "Его неоднозначный ответ допускал два толкования.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Comentariul arată o anumită ambivalență față de schimbare.",
+      "ru": "В комментарии слышится двойственное отношение к переменам.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "În ansamblu, propunerea este bine argumentată.",
+      "ru": "В целом предложение хорошо обосновано.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Ce anume trebuie să schimbăm în raport?",
+      "ru": "Что именно нужно изменить в отчёте?",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Este un proiect de mare anvergură.",
+      "ru": "Это масштабный проект.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Cele două soluții sunt aparent identice.",
+      "ru": "На первый взгляд эти два решения одинаковы.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Argumentul mi se pare îndoielnic.",
+      "ru": "Мне этот аргумент кажется сомнительным.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Am discutat fiecare aspect al propunerii.",
+      "ru": "Мы обсудили каждый аспект предложения.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "A ales un modul mai avansat.",
+      "ru": "Он выбрал более продвинутый модуль.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Pe baza datelor, am refăcut planul.",
+      "ru": "На основе данных мы переделали план.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Ea beneficiază de sprijinul colegilor.",
+      "ru": "Она пользуется поддержкой коллег.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Am verificat calitatea produsului.",
+      "ru": "Мы проверили качество товара.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Secretariatul verifică fiecare caz în parte.",
+      "ru": "Секретариат проверяет каждый случай отдельно.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "În această formulare, accentul cade pe rezultat.",
+      "ru": "В этой формулировке акцент падает на результат.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Am câștigat timp schimbând ordinea etapelor.",
+      "ru": "Мы выиграли время, изменив порядок этапов.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "La sondaj au răspuns circa două sute de persoane.",
+      "ru": "На опрос ответили около двухсот человек.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Raportul prezintă un plan coerent de lucru.",
+      "ru": "В отчёте представлен последовательный план работы.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Cele două surse coincid în această privință.",
+      "ru": "В этом отношении два источника совпадают.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Primăria va colecta cereri până vineri.",
+      "ru": "Мэрия будет собирать заявления до пятницы.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "A vorbit cu multă compasiune despre familiile afectate.",
+      "ru": "Он с большим сочувствием говорил о пострадавших семьях.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Acest format este compatibil cu programul nostru.",
+      "ru": "Этот формат совместим с нашей программой.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "În toate mesajele, Irina a descris consecvent motivul întârzierii.",
+      "ru": "Во всех сообщениях Ирина последовательно описывала причину задержки.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Informațiile au fost actualizate constant.",
+      "ru": "Информация постоянно обновлялась.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Există o contradicție între cele două declarații.",
+      "ru": "Между двумя заявлениями есть противоречие.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Mai multe asociații contribuie la renovarea clădirii.",
+      "ru": "Несколько объединений участвуют в ремонте здания.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Un control suplimentar a scos la iveală o eroare.",
+      "ru": "Дополнительная проверка выявила ошибку.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Echipa controlează documentele înainte de plecare.",
+      "ru": "Команда проверяет документы перед отъездом.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Această formulare poate crea confuzie.",
+      "ru": "Такая формулировка может вызвать путаницу.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Creșterea costurilor ne preocupă.",
+      "ru": "Нас беспокоит рост расходов.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Poți critica ideea fără să ataci persoana.",
+      "ru": "Можно критиковать идею, не переходя на личности.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Eșantionul cuprinde două sute de persoane.",
+      "ru": "Выборка включает двести человек.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "După o scurtă deliberare, comisia a aprobat cererea.",
+      "ru": "После короткого обсуждения комиссия одобрила заявление.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Guvernul a decretat o zi de doliu național.",
+      "ru": "Правительство объявило день национального траура.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Am stabilit un interval dedicat discuțiilor cu părinții.",
+      "ru": "Мы выделили время для обсуждений с родителями.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Mai întâi definim criteriul de selecție.",
+      "ru": "Сначала мы определяем критерий отбора.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Am citit raportul detaliat al studentului.",
+      "ru": "Я прочитал подробный отчёт студента.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Copiii au reușit să dezlege ghicitoarea.",
+      "ru": "Детям удалось разгадать загадку.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Fiecare paragraf dezvoltă o singură idee.",
+      "ru": "В каждом абзаце развивается одна мысль.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Dacă apare o dificultate, anunțați coordonatorul.",
+      "ru": "Если возникнет трудность, сообщите координатору.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Schimbarea regulilor ne pune în fața unei dileme.",
+      "ru": "Изменение правил ставит нас перед дилеммой.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Coordonatoarea a cerut ca cele două documente să fie descrise distinct.",
+      "ru": "Координатор попросила описать оба документа по отдельности.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Un singur exemplu nu dovedește că regula funcționează.",
+      "ru": "Один пример не доказывает, что правило работает.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Numărul cererilor s-a dublat în două luni.",
+      "ru": "Число заявлений удвоилось за два месяца.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Sistemul a duplicat din greșeală factura.",
+      "ru": "Система по ошибке продублировала счёт.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Orașul are nevoie de un plan de dezvoltare durabilă.",
+      "ru": "Городу нужен план устойчивого развития.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Mesajul ei nu lasă loc pentru echivoc.",
+      "ru": "Её сообщение не допускает двусмысленности.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Putem scurta cererea fără a elimina informațiile esențiale.",
+      "ru": "Мы можем сократить заявление, не убирая важную информацию.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Unele firme încearcă să eludeze regulile de siguranță.",
+      "ru": "Некоторые фирмы пытаются обойти правила безопасности.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Prima încercare s-a încheiat cu un eșec.",
+      "ru": "Первая попытка закончилась неудачей.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Dacă testul eșuează, schimbăm metoda.",
+      "ru": "Если испытание завершится неудачей, мы изменим метод.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "În raport, autorul exagerează efectul măsurii.",
+      "ru": "В отчёте автор преувеличивает эффект этой меры.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Nu excludem posibilitatea unor întârzieri.",
+      "ru": "Мы не исключаем возможности задержек.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Planul folosește un traseu deja existent.",
+      "ru": "В плане используется уже существующий маршрут.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Biblioteca poate extinde programul de seară.",
+      "ru": "Библиотека может продлить часы работы по вечерам.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Locuitorii susțin extinderea programului bibliotecii.",
+      "ru": "Жители поддерживают продление часов работы библиотеки.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Am mărit fontul pentru a facilita lectura.",
+      "ru": "Я увеличил шрифт, чтобы облегчить чтение.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Tonul familiar al unui chat nu se potrivește într-o cerere oficială.",
+      "ru": "Непринуждённый тон чата не подходит для официального заявления.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Când povestește despre munca sa, vorbește firesc.",
+      "ru": "Когда она рассказывает о своей работе, она говорит непринуждённо.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Am stabilit un termen fix pentru înscriere.",
+      "ru": "Мы установили фиксированный срок записи.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Coordonatorul a fixat ora întâlnirii.",
+      "ru": "Координатор назначил время встречи.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Înscrierea nu garantează un loc în grupă.",
+      "ru": "Подача заявки не гарантирует места в группе.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Contractul prevede garantarea accesului la date.",
+      "ru": "Договор предусматривает гарантированный доступ к данным.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Două răspunsuri nu justifică o asemenea generalizare.",
+      "ru": "Два ответа не оправдывают такого обобщения.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Numele fișierului a rămas identic.",
+      "ru": "Имя файла осталось прежним.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Firma a ignorat cererea mea de rambursare.",
+      "ru": "Фирма проигнорировала мою просьбу о возврате денег.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Acest exemplu ilustrează diferența dintre cele două forme.",
+      "ru": "Этот пример наглядно показывает разницу между двумя формами.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Pompierii au avertizat că pericolul este iminent.",
+      "ru": "Пожарные предупредили о непосредственной опасности.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Din cauza imposibilității de a verifica datele, am amânat decizia.",
+      "ru": "Из-за невозможности проверить данные мы отложили решение.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Zgomotul este principalul inconvenient al acestei soluții.",
+      "ru": "Главный недостаток этого решения — шум.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Tabelul indică ora de plecare pentru fiecare tren.",
+      "ru": "В таблице указано время отправления каждого поезда.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Personajul principal este descris indirect, prin reacțiile celorlalți.",
+      "ru": "Главный герой описан косвенно, через реакции окружающих.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Raportul prezintă un avantaj incontestabil al noului sistem.",
+      "ru": "В отчёте указано неоспоримое преимущество новой системы.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Bugetul este insuficient pentru a termina lucrările.",
+      "ru": "Бюджета недостаточно, чтобы закончить работы.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Fără date noi, încă un raport ar fi inutil.",
+      "ru": "Без новых данных ещё один отчёт был бы бесполезен.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Comentariul lui mi s-a părut ironic.",
+      "ru": "Его комментарий показался мне ироничным.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Izolarea personajului se vede în felul în care ceilalți îl evită.",
+      "ru": "Изоляция персонажа видна по тому, как его избегают окружающие.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Am primit înapoi aparatul după reparație.",
+      "ru": "После ремонта я получил прибор обратно.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Lucrările au încetinit traficul în centru.",
+      "ru": "Ремонт замедлил движение в центре.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Am ales o formulă de încheiere potrivită pentru scrisoare.",
+      "ru": "Мы подобрали подходящую заключительную формулу для письма.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Schimbarea orei ne încurcă planurile.",
+      "ru": "Перенос времени нарушает наши планы.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "După schimbarea traseului, timpul de așteptare s-a înjumătățit.",
+      "ru": "После изменения маршрута время ожидания сократилось вдвое.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Rezervarea nu înseamnă plata în avans.",
+      "ru": "Бронирование не означает предоплату.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Un răspuns scurt nu este întotdeauna clar.",
+      "ru": "Короткий ответ не всегда понятен.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Au venit în jur de cincizeci de persoane.",
+      "ru": "Пришло около пятидесяти человек.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Piesa mică se află în buzunarul lateral.",
+      "ru": "Мелкая деталь лежит в боковом кармане.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Autoarea leagă fiecare concluzie de un exemplu.",
+      "ru": "Автор связывает каждый вывод с примером.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Procesul este lent, dar rezultatul este stabil.",
+      "ru": "Процесс идёт медленно, но результат стабилен.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Scările limitează accesul la etaj.",
+      "ru": "Лестница ограничивает доступ на верхний этаж.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Autorul oferă un exemplu limpede.",
+      "ru": "Автор приводит понятный пример.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "A explicat regula cu o limpezime rară.",
+      "ru": "Он объяснил правило с редкой ясностью.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Textul este lizibil chiar și pe un ecran mic.",
+      "ru": "Текст легко читается даже на маленьком экране.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Biblioteca locală sprijină proiectul.",
+      "ru": "Местная библиотека поддерживает проект.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Am mărit fontul ca textul să fie mai ușor de citit.",
+      "ru": "Я увеличил шрифт, чтобы текст легче читался.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Procesul-verbal păstrează și punctul de vedere minoritar.",
+      "ru": "В протоколе зафиксирована и точка зрения меньшинства.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Candidata a propus o modificare a programului.",
+      "ru": "Кандидатка предложила изменить расписание.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Videoclipul mut avea nevoie de subtitrări.",
+      "ru": "Немому видеоролику нужны были субтитры.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Echipa a anunțat mutarea atelierului într-o altă clădire.",
+      "ru": "Команда объявила о переносе мастерской в другое здание.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Raportul include și un rezultat nefavorabil.",
+      "ru": "В отчёте приведён и неблагоприятный результат.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Nu neg problema, dar contest concluzia.",
+      "ru": "Я не отрицаю проблему, но оспариваю вывод.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Rescrieți propoziția folosind imperativul negativ.",
+      "ru": "Перепишите предложение, используя отрицательную форму повелительного наклонения.",
+      "note": "",
+      "source": "content/lexicon/B2-01.json"
+    },
+    {
+      "word": "Schimbările anunțate în ultimul moment au dus la dezorganizarea echipei.",
+      "ru": "Изменения, о которых объявили в последний момент, нарушили работу команды.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Rezultatul rămâne nesigur până la finalul verificării.",
+      "ru": "До конца проверки результат остаётся неопределённым.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Schimbarea datei ne obligă să refacem planul.",
+      "ru": "Изменение даты вынуждает нас пересмотреть план.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Rezultatele sondajului vor orienta alegerea noului traseu.",
+      "ru": "При выборе нового маршрута будут опираться на результаты опроса.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Avem un termen orientativ pentru încheierea lucrărilor.",
+      "ru": "У нас есть ориентировочный срок завершения работ.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Păstrarea documentelor originale este obligatorie.",
+      "ru": "Хранение оригиналов документов обязательно.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Aceasta este o explicație plauzibilă pentru întârziere.",
+      "ru": "Это правдоподобное объяснение задержки.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Am găsit un mod practic de a organiza fișierele.",
+      "ru": "Мы нашли удобный способ упорядочить файлы.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Raportul descrie cu precizie problema.",
+      "ru": "В отчёте проблема описана точно.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "El se preface că știe răspunsul.",
+      "ru": "Он делает вид, будто знает ответ.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Raportul oferă un răspuns preliminar la această întrebare.",
+      "ru": "В отчёте дан предварительный ответ на этот вопрос.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Autorul nu pretinde că datele explică toate cazurile.",
+      "ru": "Автор не утверждает, что данные объясняют все случаи.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Contractul prevede plata în două etape.",
+      "ru": "Договор предусматривает оплату в два этапа.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Am inclus două exemple în prezentarea proiectului.",
+      "ru": "Мы включили два примера в презентацию проекта.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "În principiu, sunt de acord cu propunerea.",
+      "ru": "В принципе, я согласен с предложением.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "S-a grăbit să prindă ultima reducere.",
+      "ru": "Она поспешила, чтобы успеть воспользоваться последней скидкой.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Întrebarea privește doar prima etapă a proiectului.",
+      "ru": "Вопрос касается только первого этапа проекта.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "În această privință, sursele coincid.",
+      "ru": "В этом отношении источники совпадают.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Este bine să interpretăm aceste rezultate cu prudență.",
+      "ru": "Эти результаты следует толковать с осторожностью.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Raportul oferă un argument puternic în favoarea schimbării.",
+      "ru": "В отчёте приведён убедительный аргумент в пользу перемен.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Contează atât rapiditatea, cât și precizia răspunsului.",
+      "ru": "Важны и быстрота, и точность ответа.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Reacția mea nu reflectă opinia tuturor spectatorilor.",
+      "ru": "Моя реакция не отражает мнения всех зрителей.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Vă rog să recalculați suma de pe factură.",
+      "ru": "Прошу пересчитать сумму в счёте.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Este recomandabil să păstrați o copie a cererii.",
+      "ru": "Рекомендуется сохранить копию заявления.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Vă rog să reconfirmați data întâlnirii.",
+      "ru": "Прошу ещё раз подтвердить дату встречи.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Am o întrebare referitoare la contract.",
+      "ru": "У меня вопрос по поводу договора.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Creșterea relativă se calculează în raport cu valoarea inițială.",
+      "ru": "Относительный прирост рассчитывают по отношению к исходному значению.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Sala cea mare este în renovare.",
+      "ru": "В большом зале идёт ремонт.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Data primei întâlniri este un reper pentru cititor.",
+      "ru": "Дата первой встречи служит читателю ориентиром.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Cererea de ofertă nu reprezintă acceptarea ei.",
+      "ru": "Запрос предложения не означает его принятия.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Putem reprograma întâlnirea pentru joi?",
+      "ru": "Можно перенести встречу на четверг?",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Firma mi-a restituit suma plătită în plus.",
+      "ru": "Фирма вернула мне переплаченную сумму.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Unii colegi privesc cu reticență această schimbare.",
+      "ru": "Некоторые коллеги относятся к этому изменению настороженно.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Vă rugăm să returnați aparatul până vineri.",
+      "ru": "Просим вернуть прибор до пятницы.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Claritatea exemplelor este o reușită a acestui raport.",
+      "ru": "Одна из удач этого отчёта — ясные примеры.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Din cele două texte rezultă aceeași întrebare.",
+      "ru": "Из обоих текстов вытекает один и тот же вопрос.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Echipa a analizat riscul înainte de a investi.",
+      "ru": "Команда оценила риск перед вложением средств.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Este riscant să luăm decizia fără date suplimentare.",
+      "ru": "Рискованно принимать решение без дополнительных данных.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Am observat o scădere a numărului de cereri.",
+      "ru": "Мы заметили снижение числа заявлений.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Decizia trebuie să țină seama de siguranța copiilor.",
+      "ru": "При принятии решения нужно учесть безопасность детей.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "În raport, separăm observațiile de presupuneri.",
+      "ru": "В отчёте мы отделяем наблюдения от предположений.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Am obținut un rezultat similar în a doua săptămână.",
+      "ru": "На второй неделе мы получили сходный результат.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Putem simplifica formularul prin eliminarea unei rubrici.",
+      "ru": "Мы можем упростить форму, убрав одну графу.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "În acest exemplu, forma verbală descrie o stare statică.",
+      "ru": "В этом примере глагольная форма описывает статическое состояние.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Stimate domnule director, vă mulțumesc pentru răspuns.",
+      "ru": "Уважаемый господин директор, благодарю Вас за ответ.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Înscrierea nu garantează succesul la probă.",
+      "ru": "Запись на испытание не гарантирует успеха.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Cursul se suprapune cu ședința de luni.",
+      "ru": "Занятие совпадает по времени с понедельничным совещанием.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Biroul noului director este sus.",
+      "ru": "Кабинет нового директора находится наверху.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Raportul tehnic descrie cauza problemei.",
+      "ru": "В техническом отчёте описана причина проблемы.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Ultima frază explică legătura temporală dintre cele două acțiuni.",
+      "ru": "В последней фразе объясняется временная связь между двумя действиями.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "În timpul lucrărilor, autobuzul are un traseu temporar.",
+      "ru": "На время ремонта у автобуса временный маршрут.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Tensiunea dintre personaje crește după acea discuție.",
+      "ru": "После этого разговора напряжение между персонажами нарастает.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Acest tip de formular se trimite prin e-mail.",
+      "ru": "Форму такого типа отправляют по электронной почте.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Dialogurile scurte sunt o trăsătură a romanului.",
+      "ru": "Короткие диалоги — особенность романа.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Numărul cererilor s-a triplat față de anul trecut.",
+      "ru": "Число заявлений утроилось по сравнению с прошлым годом.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Raportul păstrează un stil uniform de la început până la sfârșit.",
+      "ru": "Отчёт выдержан в едином стиле от начала до конца.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Am primit un mesaj urgent despre schimbarea termenului.",
+      "ru": "Мы получили срочное сообщение об изменении срока.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Vă rog să-mi trimiteți numărul de urmărire a coletului.",
+      "ru": "Прошу прислать номер для отслеживания посылки.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Fișierul este utilizabil și pe un telefon vechi.",
+      "ru": "Файлом можно пользоваться и на старом телефоне.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Valoarea din ultima coloană lipsește.",
+      "ru": "Значение в последнем столбце отсутствует.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Finalul romanului mi se pare verosimil.",
+      "ru": "Финал романа кажется мне правдоподобным.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Vizitatorii nu au voie să fotografieze în sală.",
+      "ru": "Посетителям запрещено фотографировать в зале.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Am lăsat celula necompletată în tabel.",
+      "ru": "Мы оставили ячейку таблицы пустой.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Medicul a observat o agravare a simptomelor.",
+      "ru": "Врач заметил усиление симптомов.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Măsurile au încetinit răspândirea bolii.",
+      "ru": "Эти меры замедлили распространение болезни.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Medicul a recomandat un tratament curativ.",
+      "ru": "Врач рекомендовал лечение, направленное на выздоровление.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Echipa a decontaminat zona după incident.",
+      "ru": "После происшествия команда провела обеззараживание территории.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Această fotografie poate servi drept dovadă.",
+      "ru": "Эта фотография может служить доказательством.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Deși testul a fost pozitiv, pacientul a rămas asimptomatic.",
+      "ru": "Хотя тест был положительным, у пациента так и не появились симптомы.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Școlile au schimbat programul în timpul epidemiei.",
+      "ru": "Во время эпидемии школы изменили расписание.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Un epidemiolog a explicat cum s-a răspândit boala.",
+      "ru": "Эпидемиолог объяснил, как распространилась болезнь.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "După două zile de spitalizare, medicul a reevaluat starea pacientului.",
+      "ru": "Когда пациент провёл в стационаре два дня, врач повторно оценил его состояние.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Diagnosticarea bolii a durat mai mult decât se aștepta medicul.",
+      "ru": "Диагностика заняла больше времени, чем ожидал врач.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Studiul analizează șansele de supraviețuire după operație.",
+      "ru": "В исследовании анализируются шансы на выживание после операции.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "În perioada de incubație, pacientul încă nu are simptome.",
+      "ru": "В инкубационный период симптомы болезни ещё не проявляются.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Pacienta a făcut analize înainte și după intervenție.",
+      "ru": "Пациентка сдала анализы до и после операции.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Letalitatea bolii a scăzut după introducerea tratamentului.",
+      "ru": "После введения лечения летальность заболевания снизилась.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Ce complicații pot apărea?",
+      "ru": "Какие осложнения могут возникнуть?",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Mortalitatea infantilă a scăzut în ultimii ani.",
+      "ru": "В последние годы младенческая смертность снизилась.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Spitalul oferă îngrijire paliativă la domiciliu.",
+      "ru": "Больница оказывает паллиативную помощь на дому.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "În timpul pandemiei, multe întâlniri s-au mutat online.",
+      "ru": "Во время пандемии многие встречи перенесли в онлайн.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Pacientul are o patologie cardiacă.",
+      "ru": "У пациента заболевание сердца.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Medicul mi-a prescris un tratament nou.",
+      "ru": "Врач назначил мне новое лечение.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Studiul analizează prevalența diabetului în rândul adulților.",
+      "ru": "В исследовании изучают распространённость диабета среди взрослых.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Medicul mi-a recomandat un control preventiv.",
+      "ru": "Врач посоветовал мне пройти профилактический осмотр.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Medicul a recomandat măsuri profilactice împotriva infecției.",
+      "ru": "Врач порекомендовал меры профилактики инфекции.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Secretariatul i-a remis documentul solicitantului.",
+      "ru": "Секретариат вручил документ заявителю.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Durerea poate fi un semn de suprasolicitare.",
+      "ru": "Боль может быть признаком чрезмерной нагрузки.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Cum vă simțiți după tratament?",
+      "ru": "Как Вы себя чувствуете после лечения?",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Medicul a schimbat tratamentul după control.",
+      "ru": "После осмотра врач изменил лечение.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Ventilăm camera după fiecare ședință.",
+      "ru": "Мы проветриваем комнату после каждого совещания.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Citiți documentul cu voce tare.",
+      "ru": "Прочитайте документ вслух.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "La ora de vârf, mașinile aglomerează străzile din centru.",
+      "ru": "В час пик машины заполняют улицы в центре.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Din cauza unei avarii, tramvaiul a rămas în stație.",
+      "ru": "Из-за поломки трамвай остался на остановке.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Reamenajarea pieței va lăsa mai mult loc pentru pietoni.",
+      "ru": "После переустройства площади у пешеходов будет больше места.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Un carambol a blocat circulația pe pod.",
+      "ru": "Столкновение нескольких машин перекрыло движение по мосту.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Primăria a suplimentat cursele pentru a reduce supraaglomerarea autobuzelor.",
+      "ru": "Мэрия добавила рейсы, чтобы в автобусах было свободнее.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Siguranța rămâne criteriul central în alegerea traseului.",
+      "ru": "Безопасность остаётся главным критерием при выборе маршрута.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Am verificat regulile de circulație a documentelor.",
+      "ru": "Мы проверили правила документооборота.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Două mașini au fost implicate într-o coliziune la semafor.",
+      "ru": "Две машины столкнулись у светофора.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Cine conduce echipa care verifică traseul?",
+      "ru": "Кто руководит командой, которая проверяет маршрут?",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Noul coridor de transport va lega orașul de port.",
+      "ru": "Новый транспортный коридор свяжет город с портом.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Noul pod va descongestiona traficul din centru.",
+      "ru": "Новый мост разгрузит движение в центре.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Staționarea este interzisă în fața intrării.",
+      "ru": "Стоянка перед входом запрещена.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Noile semafoare ar putea fluidiza traficul.",
+      "ru": "Новые светофоры могли бы сделать движение более плавным.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Înainte de excursie, ghida verifică două trasee.",
+      "ru": "Перед экскурсией гид проверяет два маршрута.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "La ieșire, Dan și-a verificat geanta.",
+      "ru": "На выходе Дан проверил свою сумку.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "O pasarelă leagă gara de cartierul de peste șosea.",
+      "ru": "Пешеходный мост соединяет вокзал с кварталом по другую сторону шоссе.",
+      "note": "",
+      "source": "content/lexicon/B2-02.json"
+    },
+    {
       "word": "Acolo este o școală.",
       "ru": "Там есть школа.",
       "note": "",

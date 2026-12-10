@@ -306,3 +306,20 @@
 - G.B2.31 `practice.01`: `se petrece`. `practice.06`, `.14`: `drept`. `practice.07`: `să producă`. `control.02`: `dar și`. `control.06`: `ce anume`. `retention.04`: `În general`, `În linii mari`.
 - G.B2.32 `practice.07`: `par să indice`. `control.02`: `În ciuda faptului că`. `retention.01`: `să fi sărit peste`. `retention.04`: `Așadar`, `În consecință`, `Drept urmare`.
 - Ревью astra B2-h: G.B2.31 `practice.01`, `.07` — если проверяется конкретный глагол, дать в условии `a se desfășura` / `a crea`. G.B2.32 `control.11`: `Drept urmare`. G.B2.32 `retention.05`: явно попросить форму с `-ră-` (ключ `deciseserăm`). G.B2.31 `retention.03`: рамка `Nu ___ spectatorii au avut aceeași reacție.` (ответ `toți`) вместо `Reacția mea nu reprezintă toți spectatorii`. Не добавлять `Îl recomand` / `O recomand` в ключи «я бы рекомендовал».
+
+## A0/A1 (Θ3, партия 10) — для GRADING_RULES 4
+
+### G.A0.02–04 (автор A0-a)
+- G.A0.02 `practice.12`: `tara` можно прочесть как `țara` без диакритики, ключ ждёт `țară` — в условии уточнить «словарная форма».
+- G.A0.04 `practice.11`, `.12`: добавить в условие переводы «гостиница», «страна» (`otel` → `oțel` «сталь»; `tară` — отдельное слово).
+- G.A0.04 `practice.10`: отклоняется `joc=жок` без пробелов вокруг `=` — нормализовать пробелы.
+- G.A0.02 `practice.10`, `retention.03`, G.A0.03 `practice.12`: засчитывается строчное `românia` — проверить `caseSensitive` (ср. c21e083).
+
+### G.A0.05/06/08 (автор A0-b)
+- G.A0.05 `retention.01`: принимать `gel, cinci` (разделитель в условии не указан).
+- G.A0.08 `practice.03`: разговорное `Mersi!` для «Спасибо!».
+
+### G.A1.01–03 (автор A1-a)
+- G.A1.01 `practice.15`, `retention.02`: принимать краткое `e` (`Ana nu e studentă.`, `Irina nu e aici?`).
+- G.A1.02 `control.06`, `retention.02`: принимать варианты с местоимением (`Tu ai timp?`, `Eu am nevoie de un ghid.`).
+- G.A1.03 `practice.15`, `.16`: принимать `Nu avem timp.`, `Sunteți vecinul?` (без `noi` / `dumneavoastră`), если условие не требует явного местоимения.
