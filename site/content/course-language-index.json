@@ -25890,7 +25890,7 @@
     },
     {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "частица перед начальной формой глагола: a citi — читать",
       "note": "",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
@@ -25918,8 +25918,8 @@
     },
     {
       "word": "am",
-      "ru": "я имею / у меня есть; в perfect compus — вспомогательная форма для eu или noi",
-      "note": "",
+      "ru": "у меня есть",
+      "note": "Am timp — у меня есть время. В am citit слово am помогает образовать прошедшее для «я» или «мы».",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
     },
@@ -25946,14 +25946,14 @@
     },
     {
       "word": "au",
-      "ru": "они имеют; у них есть; также вспомогательная форма прошедшего времени для ei/ele",
+      "ru": "у них есть",
       "note": "",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
     },
     {
       "word": "avea",
-      "ru": "иметь (инфинитив без частицы a)",
+      "ru": "иметь, в сочетании a avea timp — располагать временем",
       "note": "",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
@@ -26170,7 +26170,7 @@
     },
     {
       "word": "de",
-      "ru": "служебный предлог: связь количества с предметом, принадлежность или часть устойчивой группы; переводите по сочетанию",
+      "ru": "в de obicei входит в сочетание «обычно»; cheia de la recepție — ключ у стойки приёма",
       "note": "",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
@@ -26240,7 +26240,7 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
+      "ru": "они, о мужчинах или смешанной группе",
       "note": "",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
@@ -26254,8 +26254,8 @@
     },
     {
       "word": "ele",
-      "ru": "они (женский род; также средний род во множественном числе)",
-      "note": "",
+      "ru": "они, о женщинах",
+      "note": "Также для группы предметов женского или среднего рода.",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
     },
@@ -26338,8 +26338,8 @@
     },
     {
       "word": "la",
-      "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
-      "note": "",
+      "ru": "в, на, к",
+      "note": "Lucrez la hotel — я работаю в гостинице. La opt — в восемь.",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
     },
@@ -26471,7 +26471,7 @@
     },
     {
       "word": "noi",
-      "ru": "мы; также «новые» (форма прилагательного nou)",
+      "ru": "мы",
       "note": "",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
@@ -26485,7 +26485,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "в o carte или o hartă — артикль перед названием одной книги или карты",
       "note": "",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
@@ -26541,8 +26541,8 @@
     },
     {
       "word": "pentru",
-      "ru": "для; в pentru că — потому что",
-      "note": "",
+      "ru": "для",
+      "note": "Bilete pentru prieteni — билеты для друзей.",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
     },
@@ -26569,8 +26569,8 @@
     },
     {
       "word": "seara",
-      "ru": "вечером; по вечерам; в приветствии — «вечер»",
-      "note": "",
+      "ru": "вечером, по вечерам",
+      "note": "Azi lucrez seara — сегодня работаю вечером.",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
     },
@@ -26597,15 +26597,15 @@
     },
     {
       "word": "un",
-      "ru": "неопределённый артикль мужского/среднего рода «один / какой-то»",
-      "note": "",
+      "ru": "артикль перед названием одного предмета мужского или среднего рода",
+      "note": "Un mesaj — сообщение, un articol — статья.",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
     },
     {
       "word": "unde",
-      "ru": "где; куда (по глаголу)",
-      "note": "",
+      "ru": "где",
+      "note": "Unde locuiți? — Где вы живёте?",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
     },
@@ -26618,7 +26618,7 @@
     },
     {
       "word": "voi",
-      "ru": "вы; также вспомогательная форма будущего времени для eu",
+      "ru": "вы, обращение к нескольким людям",
       "note": "",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
@@ -26667,8 +26667,8 @@
     },
     {
       "word": "ziua",
-      "ru": "день (определённая форма); в Bună ziua! — Добрый день!",
-      "note": "",
+      "ru": "днём в Tu dormi ziua",
+      "note": "Само слово ziua также значит «день» в определённой форме.",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
     },
@@ -26708,8 +26708,176 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "articol",
+      "ru": "статья",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "atelier",
+      "ru": "мастерская, занятие в мастерской",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "bilete",
+      "ru": "билеты",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "copilul",
+      "ru": "ребёнок, о котором говорят",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "desena",
+      "ru": "рисовать, a desena",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "eticheta",
+      "ru": "этикетка, о которой говорят",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "franceză",
+      "ru": "французский язык",
+      "note": "Vorbești franceză? — Ты говоришь по-французски?",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ghidul",
+      "ru": "гид, о котором говорят",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "hartă",
+      "ru": "карта",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "lipi",
+      "ru": "клеить, a lipi",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "motorul",
+      "ru": "двигатель, о котором говорят",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "munți",
+      "ru": "горы",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pachet",
+      "ru": "пакет, посылка",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "porni",
+      "ru": "запускать",
+      "note": "A porni motorul — запускать двигатель.",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "poștă",
+      "ru": "почта",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "prieteni",
+      "ru": "друзья",
+      "note": "Может относиться к мужчинам или к смешанной группе.",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "recepție",
+      "ru": "стойка приёма",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "repetiție",
+      "ru": "репетиция",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "română",
+      "ru": "румынский язык",
+      "note": "Vorbesc română — Я говорю по-румынски.",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "rusă",
+      "ru": "русский язык",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "studenții",
+      "ru": "студенты, о которых говорят",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "traseul",
+      "ru": "маршрут, о котором говорят",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vale",
+      "ru": "долина",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ziare",
+      "ru": "газеты",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "частица перед начальной формой глагола: a lua — брать",
       "note": "",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
@@ -26731,7 +26899,7 @@
     {
       "word": "amândoi",
       "ru": "оба",
-      "note": "Форма для мужского рода. Amândoi citesc — Оба читают.",
+      "note": "В рассказе о Дане и Ирине pentru amândoi значит «для обоих».",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -26751,8 +26919,8 @@
     },
     {
       "word": "autobuzul",
-      "ru": "автобус (определённая форма); cu autobuzul — на автобусе",
-      "note": "",
+      "ru": "автобус, о котором говорят",
+      "note": "Ia autobuzul — едет на автобусе, cu autobuzul — на автобусе.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -26849,7 +27017,7 @@
     },
     {
       "word": "de",
-      "ru": "служебный предлог: связь количества с предметом, принадлежность или часть устойчивой группы; переводите по сочетанию",
+      "ru": "в listă de întrebări связывает список с его содержимым; de la balcon — с балкона",
       "note": "",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
@@ -26863,8 +27031,8 @@
     },
     {
       "word": "două",
-      "ru": "две; два при среднем роде множественного числа",
-      "note": "",
+      "ru": "две, два",
+      "note": "С существительными женского и среднего рода: două pâini — две буханки хлеба, două bilete — два билета.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -26877,22 +27045,22 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
-      "note": "",
+      "ru": "они, о мужчинах или смешанной группе",
+      "note": "В fratele ei слово ei означает «её»: её брат.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
     {
       "word": "el",
-      "ru": "он; также местоимение для существительного мужского или среднего рода единственного числа",
+      "ru": "он",
       "note": "",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
     {
       "word": "ele",
-      "ru": "они (женский род; также средний род во множественном числе)",
-      "note": "",
+      "ru": "они, о женщинах",
+      "note": "Также для группы предметов женского или среднего рода.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -26940,8 +27108,8 @@
     },
     {
       "word": "făcut",
-      "ru": "причастие a face; в perfect compus — делал / сделал",
-      "note": "",
+      "ru": "форма a face для составного прошедшего",
+      "note": "Am făcut o cafea — я приготовил или мы приготовили кофе, по ситуации.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -27003,8 +27171,8 @@
     },
     {
       "word": "la",
-      "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
-      "note": "",
+      "ru": "в, на, к",
+      "note": "La curs — на занятие, la gară — на вокзал или на вокзале.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -27024,8 +27192,8 @@
     },
     {
       "word": "luai",
-      "ru": "ты взял/взяла (perfect simplu); это существующая форма, но не настоящее время",
-      "note": "",
+      "ru": "форма глагола a lua в прошедшем",
+      "note": "В задании о действии сейчас с tu нужна форма iei.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -27087,8 +27255,8 @@
     },
     {
       "word": "mers",
-      "ru": "причастие a merge; в perfect compus — ходил / ездил / пошёл / поехал по контексту",
-      "note": "",
+      "ru": "форма a merge для составного прошедшего",
+      "note": "Am mers la gară — я пошёл или мы пошли на вокзал, по ситуации.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -27108,7 +27276,7 @@
     },
     {
       "word": "noi",
-      "ru": "мы; также «новые» (форма прилагательного nou)",
+      "ru": "мы",
       "note": "",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
@@ -27122,8 +27290,8 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
-      "note": "",
+      "ru": "артикль перед названием одного предмета женского рода",
+      "note": "O cafea — кофе, o pauză — перерыв.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -27150,15 +27318,15 @@
     },
     {
       "word": "pe",
-      "ru": "на; значение уточняется сочетанием",
-      "note": "",
+      "ru": "на",
+      "note": "Pe masă — на стол или на столе, pe ușă — на двери. Pe jos целиком значит «пешком».",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
     {
       "word": "pentru",
-      "ru": "для; в pentru că — потому что",
-      "note": "",
+      "ru": "для",
+      "note": "Un bilet pentru Brașov — билет до Брашова.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -27185,7 +27353,7 @@
     },
     {
       "word": "seara",
-      "ru": "вечером; по вечерам; в приветствии — «вечер»",
+      "ru": "вечером, по вечерам",
       "note": "",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
@@ -27206,8 +27374,8 @@
     },
     {
       "word": "un",
-      "ru": "неопределённый артикль мужского/среднего рода «один / какой-то»",
-      "note": "",
+      "ru": "артикль перед названием одного предмета мужского или среднего рода",
+      "note": "Un bilet — билет, un film — фильм.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -27234,7 +27402,7 @@
     },
     {
       "word": "vedem",
-      "ru": "мы видим; ne vedem — увидимся / встречаемся",
+      "ru": "мы видим",
       "note": "",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
@@ -27283,7 +27451,7 @@
     },
     {
       "word": "vin",
-      "ru": "я прихожу/приезжаю; они приходят/приезжают; отдельно также «вино»",
+      "ru": "я прихожу или приезжаю, они приходят или приезжают",
       "note": "",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
@@ -27297,8 +27465,8 @@
     },
     {
       "word": "voi",
-      "ru": "вы; также вспомогательная форма будущего времени для eu",
-      "note": "",
+      "ru": "вы, обращение к нескольким людям",
+      "note": "В voi merge la curs слово voi помогает сказать «я пойду или поеду».",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -27338,8 +27506,148 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "balcon",
+      "ru": "балкон",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "birou",
+      "ru": "офис",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "bunicii",
+      "ru": "бабушка и дедушка, о которых говорят",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "casă",
+      "ru": "дом",
+      "note": "У слова casă есть и значение «касса». В магазине la casă означает «у кассы».",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ceai",
+      "ru": "чай",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "chioșc",
+      "ru": "киоск",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "filmul",
+      "ru": "фильм, о котором говорят",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "hol",
+      "ru": "холл",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "lista",
+      "ru": "список, о котором говорят",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "mașina",
+      "ru": "машина, о которой говорят",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "mergi",
+      "ru": "ты идёшь или едешь",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "musafiri",
+      "ru": "гости",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "orarul",
+      "ru": "расписание, о котором говорят",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "panoul",
+      "ru": "табло, о котором говорят",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "peron",
+      "ru": "платформа",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "reface",
+      "ru": "переделывать, a reface",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "reveni",
+      "ru": "возвращаться, a reveni",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "revedea",
+      "ru": "увидеть снова, пересмотреть, a revedea",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "sticlă",
+      "ru": "бутылка",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "suc",
+      "ru": "сок",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "слово перед словарной формой глагола, например a se trezi",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27367,7 +27675,7 @@
     },
     {
       "word": "au",
-      "ru": "они имеют; у них есть; также вспомогательная форма прошедшего времени для ei/ele",
+      "ru": "у них есть, как в au un curs — у них занятие",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27451,7 +27759,7 @@
     },
     {
       "word": "de",
-      "ru": "служебный предлог: связь количества с предметом, принадлежность или часть устойчивой группы; переводите по сочетанию",
+      "ru": "часть сочетания de obicei — обычно",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27465,7 +27773,7 @@
     },
     {
       "word": "dimineața",
-      "ru": "утром; по утрам; определённая форма «утро»",
+      "ru": "утром",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27486,21 +27794,21 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
+      "ru": "они, о мужчинах или смешанной группе",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
     },
     {
       "word": "el",
-      "ru": "он; также местоимение для существительного мужского или среднего рода единственного числа",
+      "ru": "он",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
     },
     {
       "word": "ele",
-      "ru": "они (женский род; также средний род во множественном числе)",
+      "ru": "они, о женщинах в примере с подъёмом",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27549,7 +27857,7 @@
     },
     {
       "word": "la",
-      "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
+      "ru": "в при указании часа, на при указании занятия",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27577,8 +27885,8 @@
     },
     {
       "word": "luăm",
-      "ru": "мы берём",
-      "note": "Форма настоящего времени a lua — брать; noi — мы.",
+      "ru": "мы берём. Luăm micul dejun — мы завтракаем",
+      "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
     },
@@ -27591,7 +27899,7 @@
     },
     {
       "word": "mai",
-      "ru": "ещё; более; также «май» в дате",
+      "ru": "в mai târziu — позже",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27626,21 +27934,21 @@
     },
     {
       "word": "mă",
-      "ru": "краткое местоимение «меня»; в возвратной конструкции — форма для eu",
+      "ru": "короткая возвратная форма для eu, как в mă spăl — я моюсь",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
     },
     {
       "word": "ne",
-      "ru": "краткое местоимение «нам / нас»; в возвратной конструкции — форма для noi",
+      "ru": "короткая возвратная форма для noi, как в ne trezim — мы просыпаемся",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
     },
     {
       "word": "noi",
-      "ru": "мы; также «новые» (форма прилагательного nou)",
+      "ru": "мы",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27675,7 +27983,7 @@
     },
     {
       "word": "numi",
-      "ru": "называть (инфинитив без a)",
+      "ru": "называть. A se numi — называться",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27696,7 +28004,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "неопределённый артикль женского рода, как в o cană — чашка",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27724,7 +28032,7 @@
     },
     {
       "word": "oră",
-      "ru": "час (отрезок времени)",
+      "ru": "час. La ce oră? — Во сколько?",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27738,7 +28046,7 @@
     },
     {
       "word": "pentru",
-      "ru": "для; в pentru că — потому что",
+      "ru": "в сочетании pentru că — потому что",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27752,8 +28060,8 @@
     },
     {
       "word": "prima",
-      "ru": "первая",
-      "note": "Женская форма порядкового числительного «первый», с определённым артиклем: prima literă — первая буква.",
+      "ru": "первой. Irina se spală prima — Ирина моется первой",
+      "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
     },
@@ -27773,7 +28081,7 @@
     },
     {
       "word": "seara",
-      "ru": "вечером; по вечерам; в приветствии — «вечер»",
+      "ru": "вечером",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27801,7 +28109,7 @@
     },
     {
       "word": "spăla",
-      "ru": "мыть (инфинитив без a)",
+      "ru": "мыть. A se spăla — мыться",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27822,7 +28130,7 @@
     },
     {
       "word": "te",
-      "ru": "краткое местоимение «тебя»; в возвратной конструкции — форма для tu",
+      "ru": "короткая возвратная форма для tu, как в te trezești — ты просыпаешься",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27885,14 +28193,14 @@
     },
     {
       "word": "voi",
-      "ru": "вы; также вспомогательная форма будущего времени для eu",
+      "ru": "вы (обращение к нескольким людям)",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
     },
     {
       "word": "vă",
-      "ru": "краткое местоимение «вас / вам»; в возвратной конструкции — форма для voi / dumneavoastră",
+      "ru": "короткая возвратная форма для voi, как в vă spălați — вы моетесь",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27906,7 +28214,7 @@
     },
     {
       "word": "întâi",
-      "ru": "сначала; первый",
+      "ru": "сперва, сначала в mai întâi",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -27933,8 +28241,57 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "trezi",
+      "ru": "будить. A se trezi — просыпаться",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "weekend",
+      "ru": "выходные",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "jumătate",
+      "ru": "половина. La șase și jumătate — в половине седьмого",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "imediat",
+      "ru": "сразу",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "caiet",
+      "ru": "тетрадь",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ieșim",
+      "ru": "мы выходим",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "așteaptă",
+      "ru": "он или она ждёт; также они ждут",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "слово перед словарной формой глагола, например a fi — быть",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
@@ -27948,14 +28305,14 @@
     },
     {
       "word": "are",
-      "ru": "он/она имеет; у него/неё есть",
+      "ru": "у него / у неё есть. Are nevoie de carte — ему / ей нужна книга",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
     },
     {
       "word": "birou",
-      "ru": "офис; письменный стол",
+      "ru": "письменный стол в pe birou; также кабинет, офис",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
@@ -27990,8 +28347,8 @@
     },
     {
       "word": "caută",
-      "ru": "ищет; ищи",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Caută! — Ищи!",
+      "ru": "он / она ищет. Irina caută valiza — Ирина ищет чемодан",
+      "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
     },
@@ -28025,14 +28382,14 @@
     },
     {
       "word": "de",
-      "ru": "служебный предлог: связь количества с предметом, принадлежность или часть устойчивой группы; переводите по сочетанию",
+      "ru": "в сочетании are nevoie de carte — ему / ей нужна книга; de pe masă — со стола",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
     },
     {
       "word": "două",
-      "ru": "две; два при среднем роде множественного числа",
+      "ru": "два или две с существительными женского и среднего рода: două cărți — две книги, două scaune — два стула",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
@@ -28046,14 +28403,14 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
+      "ru": "её в Valiza ei — её чемодан",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
     },
     {
       "word": "este",
-      "ru": "есть / является / находится (он/она/оно)",
+      "ru": "находится или есть, когда речь об одном предмете или человеке",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
@@ -28081,7 +28438,7 @@
     },
     {
       "word": "ghid",
-      "ru": "гид; путеводитель (смысл определяется контекстом)",
+      "ru": "путеводитель в un ghid despre oraș — путеводитель по городу",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
@@ -28116,7 +28473,7 @@
     },
     {
       "word": "la",
-      "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
+      "ru": "в каком-то месте или на занятии: la hotel — в гостинице, la curs — на занятии",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
@@ -28207,7 +28564,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "неопределённый артикль женского рода, как в o carte — книга",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
@@ -28221,7 +28578,7 @@
     },
     {
       "word": "pe",
-      "ru": "на; значение уточняется сочетанием",
+      "ru": "на поверхности: pe masă — на столе",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
@@ -28249,8 +28606,8 @@
     },
     {
       "word": "spune",
-      "ru": "говорит; скажи",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Spune! — Скажи!",
+      "ru": "он / она говорит. Spune că este în hol — говорит, что он или она в холле, либо что вещь в холле",
+      "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
     },
@@ -28263,7 +28620,7 @@
     },
     {
       "word": "sunt",
-      "ru": "я есть / они есть; являюсь / являются; нахожусь / находятся",
+      "ru": "находятся или есть, когда речь о нескольких предметах; с eu — нахожусь, как в Sunt la curs",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
@@ -28325,22 +28682,106 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "e",
+      "ru": "краткая форма este; Unde e cheia? — Где ключ?",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cheie",
+      "ru": "ключ",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cheile",
+      "ru": "ключи, о которых уже известно",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "valiză",
+      "ru": "чемодан",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "hol",
+      "ru": "холл",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "lift",
+      "ru": "лифт",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "afiș",
+      "ru": "плакат",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "albastră",
+      "ru": "синяя, форма для слова женского рода",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "lucru",
+      "ru": "работа, дело в выражении în curs de lucru — в работе",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "despre",
+      "ru": "о, об. Un ghid despre oraș — путеводитель по городу",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "valize",
+      "ru": "чемоданы",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "mulțumește",
+      "ru": "он или она благодарит",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "слово перед словарной формой глагола, например a merge — идти или ехать",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "ajuns",
-      "ru": "причастие a ajunge; am ajuns — я прибыл / мы прибыли",
+      "ru": "форма в am ajuns: я прибыл / прибыла или мы прибыли",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "am",
-      "ru": "я имею / у меня есть; в perfect compus — вспомогательная форма для eu или noi",
+      "ru": "в am ajuns помогает образовать прошедшее для eu или noi; значение ясно из ситуации",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28361,14 +28802,14 @@
     },
     {
       "word": "arată",
-      "ru": "показывает; покажи",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Arată! — Покажи!",
+      "ru": "он / она показывает. Arată intrarea — показывает вход",
+      "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "au",
-      "ru": "они имеют; у них есть; также вспомогательная форма прошедшего времени для ei/ele",
+      "ru": "у них есть, как в au bilete — у них есть билеты",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28417,14 +28858,14 @@
     },
     {
       "word": "coboară",
-      "ru": "он/она спускается / они спускаются",
-      "note": "Форма настоящего времени a coborî — спускаться; el/ea — он/она, ei/ele — они.",
+      "ru": "он / она выходит из транспорта; также они выходят. Coboară lângă parc — выходит возле парка",
+      "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "cu",
-      "ru": "с; при обозначении транспорта часто «на»",
+      "ru": "на при указании транспорта, например cu metroul — на метро",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28452,7 +28893,7 @@
     },
     {
       "word": "de",
-      "ru": "служебный предлог: связь количества с предметом, принадлежность или часть устойчивой группы; переводите по сочетанию",
+      "ru": "часть сочетания de la, которое указывает исходную точку: de la curs — с занятия",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28466,21 +28907,21 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
+      "ru": "они, о мужчинах или смешанной группе",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "este",
-      "ru": "есть / является / находится (он/она/оно)",
+      "ru": "находится, как в este la hotel — находится в гостинице",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "final",
-      "ru": "конечный; заключительный",
+      "ru": "конец в сочетании la final — в конце",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28529,14 +28970,14 @@
     },
     {
       "word": "jos",
-      "ru": "вниз; внизу; в pe jos — пешком",
+      "ru": "часть сочетания pe jos — пешком",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "la",
-      "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
+      "ru": "в, на или к: с глаголом движения обозначает цель, с este — место",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28557,14 +28998,14 @@
     },
     {
       "word": "mai",
-      "ru": "ещё; более; также «май» в дате",
+      "ru": "часть выражения mai întâi — сначала",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "meargă",
-      "ru": "форма a merge после să для el/ea/ei/ele: чтобы он/она/они пошли / поехали",
+      "ru": "форма a merge после să в vrea să meargă — хочет пойти или поехать",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28599,7 +29040,7 @@
     },
     {
       "word": "nou",
-      "ru": "новый (мужской или средний род)",
+      "ru": "в din nou — снова, ещё раз",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28613,7 +29054,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "неопределённый артикль женского рода, как в o cafea — кофе, одна порция",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28634,7 +29075,7 @@
     },
     {
       "word": "pe",
-      "ru": "на; значение уточняется сочетанием",
+      "ru": "часть сочетания pe jos — пешком",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28662,7 +29103,7 @@
     },
     {
       "word": "seara",
-      "ru": "вечером; по вечерам; в приветствии — «вечер»",
+      "ru": "вечером",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28676,28 +29117,28 @@
     },
     {
       "word": "spune",
-      "ru": "говорит; скажи",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Spune! — Скажи!",
+      "ru": "он / она говорит или сообщает",
+      "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "stație",
-      "ru": "остановка; станция",
+      "ru": "остановка общественного транспорта",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "sunt",
-      "ru": "я есть / они есть; являюсь / являются; нахожусь / находятся",
+      "ru": "я нахожусь в Sunt în magazin",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să",
-      "ru": "частица перед личной формой зависимого действия; в o să — часть будущего времени",
+      "ru": "слово после vrea перед другим действием: vrea să meargă — хочет пойти или поехать",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28725,7 +29166,7 @@
     },
     {
       "word": "vin",
-      "ru": "я прихожу/приезжаю; они приходят/приезжают; отдельно также «вино»",
+      "ru": "я прихожу / приезжаю, в Vin de la curs — я возвращаюсь с занятия; с ei/ele — они приходят / приезжают",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28753,14 +29194,14 @@
     },
     {
       "word": "întreabă",
-      "ru": "спрашивает; спроси",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Întreabă! — Спроси!",
+      "ru": "он / она спрашивает. Întreabă din nou — спрашивает ещё раз",
+      "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
     },
     {
       "word": "întâi",
-      "ru": "сначала; первый",
+      "ru": "сперва, сначала",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -28780,8 +29221,78 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "poștă",
+      "ru": "почта",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "tren",
+      "ru": "поезд",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "trenul",
+      "ru": "поезд, о котором говорят; cu trenul — на поезде",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "intrare",
+      "ru": "вход",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "intersecție",
+      "ru": "перекрёсток",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ies",
+      "ru": "я выхожу; с ei/ele — они выходят",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pagină",
+      "ru": "страница",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pleacă",
+      "ru": "он или она отправляется; также они отправляются",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vizită",
+      "ru": "посещение, визит",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "recepționerul",
+      "ru": "сотрудник гостиницы за стойкой приёма гостей",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "Показатель словарной формы глагола: a cumpăra — покупать.",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -28795,7 +29306,7 @@
     },
     {
       "word": "acest",
-      "ru": "этот (перед существительным мужского или среднего рода)",
+      "ru": "этот: în acest exercițiu — в этом упражнении",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -28823,7 +29334,7 @@
     },
     {
       "word": "are",
-      "ru": "он/она имеет; у него/неё есть",
+      "ru": "у него или у неё есть; are nevoie de — ему или ей нужно",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -28872,14 +29383,14 @@
     },
     {
       "word": "cu",
-      "ru": "с; при обозначении транспорта часто «на»",
+      "ru": "с: o întâlnire cu prietenii — встреча с друзьями",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
     },
     {
       "word": "câți",
-      "ru": "сколько (с существительным мужского рода во множественном числе)",
+      "ru": "сколько с мужским родом: câți băieți — сколько мальчиков",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -28893,7 +29404,7 @@
     },
     {
       "word": "de",
-      "ru": "служебный предлог: связь количества с предметом, принадлежность или часть устойчивой группы; переводите по сочетанию",
+      "ru": "связывает число с единицей (treizeci de lei) или меру с товаром (un kilogram de mere); в de la — из, от",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -28914,14 +29425,14 @@
     },
     {
       "word": "două",
-      "ru": "две; два при среднем роде множественного числа",
+      "ru": "форма числа 2 для румынских слов женского и среднего рода: două cărți — две книги, două scaune — два стула",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
     },
     {
       "word": "douăsprezece",
-      "ru": "двенадцать (женский или средний род множественного числа)",
+      "ru": "двенадцать с женским и средним родом: douăsprezece cărți, douăsprezece scaune",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -28991,21 +29502,21 @@
     },
     {
       "word": "la",
-      "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
+      "ru": "в, на: la magazin — в магазине, la piață — на рынке; de la — из, от",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
     },
     {
       "word": "lei",
-      "ru": "леи (денежные единицы)",
+      "ru": "леи, множественное число от leu: doi lei — два лея",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
     },
     {
       "word": "leu",
-      "ru": "лей (денежная единица); вне цены также «лев»",
+      "ru": "лей, денежная единица: un leu, doi lei",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29026,7 +29537,7 @@
     },
     {
       "word": "masă",
-      "ru": "стол; приём пищи",
+      "ru": "стол: pe masă — на столе",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29061,14 +29572,14 @@
     },
     {
       "word": "nostru",
-      "ru": "наш (мужской или средний род единственного числа)",
+      "ru": "наш: în scenariul nostru — в нашем сценарии",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
     },
     {
       "word": "nouă",
-      "ru": "новая; также «девять» или «нам» в иной конструкции",
+      "ru": "девять; nouă lei — девять леев",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29089,7 +29600,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "одна перед названием предмета женского рода: o carte; в o întâlnire вводит встречу, о которой сообщают",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29145,7 +29656,7 @@
     },
     {
       "word": "pe",
-      "ru": "на; значение уточняется сочетанием",
+      "ru": "за в цене за единицу: opt lei pe kilogram; на в pe masă — на столе",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29159,7 +29670,7 @@
     },
     {
       "word": "prietenii",
-      "ru": "друзья (определённая форма)",
+      "ru": "друзья, о которых идёт речь; группа может быть смешанной",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29180,7 +29691,7 @@
     },
     {
       "word": "repetă",
-      "ru": "повторяет; повтори",
+      "ru": "он или она повторяет: repetă suma — повторяет сумму",
       "note": "3-е лицо единственного числа настоящего времени; в инструкции Repetă! — Повтори!",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29194,14 +29705,14 @@
     },
     {
       "word": "roșii",
-      "ru": "красные (множественное число); также «помидоры» в другом контексте",
+      "ru": "помидоры: un kilogram de roșii — килограмм помидоров",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
     },
     {
       "word": "scaun",
-      "ru": "стул",
+      "ru": "стул, средний род: un scaun — două scaune",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29215,7 +29726,7 @@
     },
     {
       "word": "sută",
-      "ru": "сто (с существительным o: o sută)",
+      "ru": "сотня: o sută — сто, două sute — двести",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29243,7 +29754,7 @@
     },
     {
       "word": "un",
-      "ru": "неопределённый артикль мужского/среднего рода «один / какой-то»",
+      "ru": "один перед названием предмета мужского или среднего рода: un leu, un kilogram",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29271,14 +29782,14 @@
     },
     {
       "word": "verifică",
-      "ru": "проверяет; проверь",
+      "ru": "он или она проверяет: verifică lista — проверяет список",
       "note": "3-е лицо единственного числа настоящего времени; в инструкции Verifică! — Проверь!",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
     },
     {
       "word": "vă",
-      "ru": "краткое местоимение «вас / вам»; в возвратной конструкции — форма для voi / dumneavoastră",
+      "ru": "вас в вежливой просьбе vă rog — прошу вас",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29299,7 +29810,7 @@
     },
     {
       "word": "în",
-      "ru": "в; внутри",
+      "ru": "в: în acest exercițiu — в этом упражнении",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -29355,35 +29866,84 @@
     },
     {
       "word": "și",
-      "ru": "и; также",
+      "ru": "и, также; в числе связывает десяток и единицу: douăzeci și doi",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "câte",
+      "ru": "сколько с женским и средним родом: câte mere, câte scaune",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "prețul",
+      "ru": "цена, о которой идёт речь",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "minut",
+      "ru": "минута: un minut — două minute",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pahare",
+      "ru": "стаканы: un pahar — două pahare",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "sticle",
+      "ru": "бутылки: o sticlă — două sticle",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "set",
+      "ru": "набор: un set de șase pahare — набор из шести стаканов",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "sumă",
+      "ru": "сумма: suma — сумма, о которой идёт речь",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
     },
     {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "показатель словарной формы глагола: a lucra — работать",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "acasă",
-      "ru": "дома; домой",
+      "ru": "дома; домой; de acasă — из дома",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "aceasta",
-      "ru": "эта; это (самостоятельная форма женского рода)",
+      "ru": "эта в сочетании săptămâna aceasta — на этой неделе",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "am",
-      "ru": "я имею / у меня есть; в perfect compus — вспомогательная форма для eu или noi",
+      "ru": "у меня есть: am o întâlnire — у меня встреча",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29411,7 +29971,7 @@
     },
     {
       "word": "ci",
-      "ru": "а (в противопоставлении после отрицания); также название буквосочетания ci",
+      "ru": "а после отрицания: nu la șase, ci la șapte — в семь вместо шести",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29453,35 +30013,35 @@
     },
     {
       "word": "de",
-      "ru": "служебный предлог: связь количества с предметом, принадлежность или часть устойчивой группы; переводите по сочетанию",
+      "ru": "в de la обозначает начало: de la opt — с восьми",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "dimineața",
-      "ru": "утром; по утрам; определённая форма «утро»",
+      "ru": "утром или по утрам, по смыслу фразы",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "doi",
-      "ru": "два (мужской род)",
+      "ru": "два с мужским родом; pe doi iunie — второго июня",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "două",
-      "ru": "две; два при среднем роде множественного числа",
+      "ru": "две; в ora două — два часа; в дате pe două iunie — второго июня",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "duminica",
-      "ru": "по воскресеньям; в определённое воскресенье по контексту",
+      "ru": "по воскресеньям, в обычном расписании",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29537,7 +30097,7 @@
     },
     {
       "word": "la",
-      "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
+      "ru": "в при указании часов: la ora opt; отмечает конец интервала: de la opt la zece — с восьми до десяти",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29558,7 +30118,7 @@
     },
     {
       "word": "lui",
-      "ru": "его; ему (значение зависит от конструкции)",
+      "ru": "кому адресовано сообщение: îi scrie lui Paul — пишет Паулу",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29572,14 +30132,14 @@
     },
     {
       "word": "luni",
-      "ru": "понедельник; в понедельник; также «месяцы» в другом контексте",
+      "ru": "понедельник; в понедельник",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "mai",
-      "ru": "ещё; более; также «май» в дате",
+      "ru": "май в дате: trei mai — третье мая",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29607,14 +30167,14 @@
     },
     {
       "word": "ne",
-      "ru": "краткое местоимение «нам / нас»; в возвратной конструкции — форма для noi",
+      "ru": "часть ne vedem («увидимся»): показывает, что люди увидят друг друга",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "nouă",
-      "ru": "новая; также «девять» или «нам» в иной конструкции",
+      "ru": "девять в обозначении времени: la nouă — в девять",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29628,7 +30188,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "вводит существительное женского рода: o întâlnire — встреча",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29642,14 +30202,14 @@
     },
     {
       "word": "ora",
-      "ru": "час; время (определённая форма)",
+      "ru": "час на циферблате: este ora două — сейчас два часа",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "oră",
-      "ru": "час (отрезок времени)",
+      "ru": "час; la ce oră? — во сколько?",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29670,7 +30230,7 @@
     },
     {
       "word": "pe",
-      "ru": "на; значение уточняется сочетанием",
+      "ru": "вводит число и месяц: pe trei mai — третьего мая",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29691,7 +30251,7 @@
     },
     {
       "word": "pot",
-      "ru": "я могу / они могут",
+      "ru": "я могу в joi nu pot — в четверг я не могу; с ei или ele — они могут",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29726,7 +30286,7 @@
     },
     {
       "word": "seara",
-      "ru": "вечером; по вечерам; в приветствии — «вечер»",
+      "ru": "вечером или по вечерам, по смыслу фразы",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29747,7 +30307,7 @@
     },
     {
       "word": "să",
-      "ru": "частица перед личной формой зависимого действия; в o să — часть будущего времени",
+      "ru": "перед действием в înainte să încheie — прежде чем закончить",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29775,14 +30335,14 @@
     },
     {
       "word": "un",
-      "ru": "неопределённый артикль мужского/среднего рода «один / какой-то»",
+      "ru": "один: un sfert — четверть; в сочетании un cabinet стоит перед словом cabinet",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "unu",
-      "ru": "один (при назывании самого числа)",
+      "ru": "один; ora unu — час, la ora unu — в час",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29810,7 +30370,7 @@
     },
     {
       "word": "în",
-      "ru": "в; внутри",
+      "ru": "в с названием месяца: în iunie — в июне",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29824,7 +30384,7 @@
     },
     {
       "word": "întâi",
-      "ru": "сначала; первый",
+      "ru": "первое число месяца в дате: pe întâi iunie — первого июня",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -29859,14 +30419,84 @@
     },
     {
       "word": "și",
-      "ru": "и; также",
+      "ru": "и, соединяет час с минутами в șapte și jumătate",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "după-amiaza",
+      "ru": "после полудня, во второй половине дня",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "joia",
+      "ru": "по четвергам",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "miercurea",
+      "ru": "по средам",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vinerea",
+      "ru": "по пятницам",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "sâmbăta",
+      "ru": "по субботам",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "jumătate",
+      "ru": "половина; после часа — ещё 30 минут",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "fiecare",
+      "ru": "каждый: în fiecare săptămână — каждую неделю",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "săptămână",
+      "ru": "неделя: o săptămână — одна неделя",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vin",
+      "ru": "я приду, я прихожу в Vin joi; с ei или ele — они придут, они приходят",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "sta",
+      "ru": "оставаться: pot sta — могу остаться",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
     },
     {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "показатель словарной формы глагола: a locui — жить",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -29880,14 +30510,14 @@
     },
     {
       "word": "aceea",
-      "ru": "та (женский род)",
+      "ru": "в de aceea — поэтому: lucrez, de aceea nu vin — работаю, поэтому не прихожу",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
     },
     {
       "word": "ai",
-      "ru": "ты имеешь; у тебя есть; также вспомогательная форма прошедшего времени для tu",
+      "ru": "у тебя есть: Ai timp? — У тебя есть время?",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -29971,7 +30601,7 @@
     },
     {
       "word": "camera",
-      "ru": "комната (определённая форма)",
+      "ru": "комната, о которой идёт речь; от cameră",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -29985,21 +30615,21 @@
     },
     {
       "word": "casa",
-      "ru": "дом (определённая форма)",
+      "ru": "касса в магазине: Vânzătorul arată casa — Продавец показывает кассу",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
     },
     {
       "word": "caută",
-      "ru": "ищет; ищи",
+      "ru": "он или она ищет: Irina caută o masă — Ирина ищет стол",
       "note": "3-е лицо единственного числа настоящего времени; в инструкции Caută! — Ищи!",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
     },
     {
       "word": "ce",
-      "ru": "что; какой (в вопросе)",
+      "ru": "что; в la ce oră? — во сколько?; в de ce? — почему?",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30055,14 +30685,14 @@
     },
     {
       "word": "de",
-      "ru": "служебный предлог: связь количества с предметом, принадлежность или часть устойчивой группы; переводите по сочетанию",
+      "ru": "часть сочетаний de ce («почему»), de aceea («поэтому»); связывает число с валютой в două sute de lei",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
     },
     {
       "word": "două",
-      "ru": "две; два при среднем роде множественного числа",
+      "ru": "форма числа 2 для румынских слов женского и среднего рода: două sute — двести, două scaune — два стула",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30090,7 +30720,7 @@
     },
     {
       "word": "face",
-      "ru": "он/она делает; также инфинитив a face — делать",
+      "ru": "он или она делает: Cine face cafeaua? — Кто готовит кофе?",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30132,14 +30762,14 @@
     },
     {
       "word": "la",
-      "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
+      "ru": "в, на или к: la curs — на занятии, la ușă — у двери, la bibliotecă — в библиотеку с mergem",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
     },
     {
       "word": "lei",
-      "ru": "леи (денежные единицы)",
+      "ru": "леи, денежные единицы: zece lei — десять леев",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30188,7 +30818,7 @@
     },
     {
       "word": "luni",
-      "ru": "понедельник; в понедельник; также «месяцы» в другом контексте",
+      "ru": "в понедельник; название дня недели",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30230,7 +30860,7 @@
     },
     {
       "word": "nouă",
-      "ru": "новая; также «девять» или «нам» в иной конструкции",
+      "ru": "девять в la nouă — в девять часов",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30244,7 +30874,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "вводит слово женского рода: Irina caută o masă — Ирина ищет стол",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30258,14 +30888,14 @@
     },
     {
       "word": "ora",
-      "ru": "час; время (определённая форма)",
+      "ru": "час или время: Puteți repeta ora? — Можете повторить время?",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
     },
     {
       "word": "oră",
-      "ru": "час (отрезок времени)",
+      "ru": "час; la ce oră? — во сколько?",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30293,7 +30923,7 @@
     },
     {
       "word": "pe",
-      "ru": "на; значение уточняется сочетанием",
+      "ru": "на в pe masă («на столе»); в pe cine («кого») и îl întreabă pe Paul отмечает человека, к которому относится действие",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30328,7 +30958,7 @@
     },
     {
       "word": "răspunde",
-      "ru": "отвечает; ответь",
+      "ru": "он или она отвечает: Ea răspunde că lucrează — Она отвечает, что работает",
       "note": "3-е лицо единственного числа настоящего времени; в инструкции Răspunde! — Ответь!",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30349,14 +30979,14 @@
     },
     {
       "word": "spune",
-      "ru": "говорит; скажи",
+      "ru": "он или она говорит: Paul spune că… — Паул говорит, что…",
       "note": "3-е лицо единственного числа настоящего времени; в инструкции Spune! — Скажи!",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
     },
     {
       "word": "sunt",
-      "ru": "я есть / они есть; являюсь / являются; нахожусь / находятся",
+      "ru": "в Câți vecini sunt aici? означает «находятся»; форма также употребляется с eu («я нахожусь»)",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30384,7 +31014,7 @@
     },
     {
       "word": "un",
-      "ru": "неопределённый артикль мужского/среднего рода «один / какой-то»",
+      "ru": "вводит слово мужского или среднего рода: un curs — занятие, un set — набор",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30405,7 +31035,7 @@
     },
     {
       "word": "vecini",
-      "ru": "соседи",
+      "ru": "соседи: un vecin — doi vecini",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30419,7 +31049,7 @@
     },
     {
       "word": "verifică",
-      "ru": "проверяет; проверь",
+      "ru": "он или она проверяет: verifică dacă… — проверяет, есть ли…",
       "note": "3-е лицо единственного числа настоящего времени; в инструкции Verifică! — Проверь!",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30433,28 +31063,28 @@
     },
     {
       "word": "vin",
-      "ru": "я прихожу/приезжаю; они приходят/приезжают; отдельно также «вино»",
+      "ru": "я прихожу или приеду; в nu vin — я не приду; с ei или ele — они приходят или приезжают",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
     },
     {
       "word": "în",
-      "ru": "в; внутри",
+      "ru": "в перед местом: în București — в Бухаресте",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
     },
     {
       "word": "începe",
-      "ru": "он/она начинает / начинается; также инфинитив a începe — начинать",
+      "ru": "начинается в Cursul începe la nouă — Занятие начинается в девять",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
     },
     {
       "word": "întreabă",
-      "ru": "спрашивает; спроси",
+      "ru": "он или она спрашивает: Ana îl întreabă pe Paul — Ана спрашивает Паула",
       "note": "3-е лицо единственного числа настоящего времени; в инструкции Întreabă! — Спроси!",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -30481,8 +31111,99 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "repetă",
+      "ru": "он или она повторяет; в просьбе повтори",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cameră",
+      "ru": "комната: o cameră — două camere",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "câte",
+      "ru": "сколько с женским и средним родом: câte camere, câte scaune",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cât",
+      "ru": "сколько: Cât costă cafeaua? — Сколько стоит кофе?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cum",
+      "ru": "как: Cum mergem? — Как мы доберёмся?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "e",
+      "ru": "короткая форма este: Unde e Maria? — Где Мария?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "mergem",
+      "ru": "мы идём или едем; направление следует из ответа",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "bibliotecă",
+      "ru": "библиотека: la bibliotecă — в библиотеке или в библиотеку по глаголу",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "autobuzul",
+      "ru": "автобус; cu autobuzul — на автобусе",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "costă",
+      "ru": "стоит или стоят, о цене",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "da",
+      "ru": "да",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "casă",
+      "ru": "дом в acasă и în casă; касса в магазине: plăti la casă — платить на кассе",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "scaun",
+      "ru": "стул, средний род: un scaun — două scaune",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "служебное слово в словарной форме глагола: a veni — приходить",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30496,7 +31217,7 @@
     },
     {
       "word": "am",
-      "ru": "я имею / у меня есть; в perfect compus — вспомогательная форма для eu или noi",
+      "ru": "у меня есть; в am nevoie de — мне нужен / нужна…",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30545,7 +31266,7 @@
     },
     {
       "word": "cumpăr",
-      "ru": "я покупаю / они покупают",
+      "ru": "я покупаю; в trebuie să cumpăr — мне нужно купить",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30587,7 +31308,7 @@
     },
     {
       "word": "de",
-      "ru": "служебный предлог: связь количества с предметом, принадлежность или часть устойчивой группы; переводите по сочетанию",
+      "ru": "в am nevoie de вводит название нужной вещи: am nevoie de apă — мне нужна вода",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30622,7 +31343,7 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
+      "ru": "они, если речь о мужчинах или о смешанной группе",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30650,7 +31371,7 @@
     },
     {
       "word": "fie",
-      "ru": "форма a fi после să для el/ea/ei/ele: чтобы был/была/были",
+      "ru": "форма a fi для el, ea, ei и ele после să: в trebuie să fie — ему, ей или им нужно быть",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30678,14 +31399,14 @@
     },
     {
       "word": "la",
-      "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
+      "ru": "к / в при движении: la muzeu — в музей; в la serviciu — на работе",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
     },
     {
       "word": "lucreze",
-      "ru": "форма a lucra после să для el/ea/ei/ele: чтобы работал/работала/работали",
+      "ru": "форма a lucra после să: trebuie să lucreze — ему, ей или им нужно работать",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30699,7 +31420,7 @@
     },
     {
       "word": "mai",
-      "ru": "ещё; более; также «май» в дате",
+      "ru": "в mai mult — больше",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30713,7 +31434,7 @@
     },
     {
       "word": "meargă",
-      "ru": "форма a merge после să для el/ea/ei/ele: чтобы он/она/они пошли / поехали",
+      "ru": "форма a merge после să: Ana vrea să meargă — Ана хочет пойти",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30762,7 +31483,7 @@
     },
     {
       "word": "noi",
-      "ru": "мы; также «новые» (форма прилагательного nou)",
+      "ru": "мы",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30776,7 +31497,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "неопределённый артикль в o cafea — одна порция кофе, в русском переводе часто просто «кофе»",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30804,7 +31525,7 @@
     },
     {
       "word": "plec",
-      "ru": "я ухожу / они уходят; отправляюсь / отправляются",
+      "ru": "я ухожу / уезжаю; в trebuie să plec — мне нужно уйти / уехать",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30818,7 +31539,7 @@
     },
     {
       "word": "plece",
-      "ru": "форма a pleca после să для el/ea/ei/ele: чтобы он/она/они ушли",
+      "ru": "форма a pleca для el, ea, ei и ele после să: nu vor să plece — они не хотят уходить",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30923,7 +31644,7 @@
     },
     {
       "word": "să",
-      "ru": "частица перед личной формой зависимого действия; в o să — часть будущего времени",
+      "ru": "слово перед формой действия: vreau să vin — я хочу прийти",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30951,7 +31672,7 @@
     },
     {
       "word": "unul",
-      "ru": "один (самостоятельная форма мужского/среднего рода)",
+      "ru": "один такой, здесь заменяет un ghid — путеводитель",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30965,7 +31686,7 @@
     },
     {
       "word": "vin",
-      "ru": "я прихожу/приезжаю; они приходят/приезжают; отдельно также «вино»",
+      "ru": "в eu vin — я прихожу / приезжаю; в ei vin — они приходят / приезжают",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -30986,14 +31707,14 @@
     },
     {
       "word": "voi",
-      "ru": "вы; также вспомогательная форма будущего времени для eu",
+      "ru": "вы, обращение к нескольким людям",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
     },
     {
       "word": "vor",
-      "ru": "вспомогательная форма будущего времени для ei/ele; также «они хотят» (a vrea)",
+      "ru": "они хотят: nu vor să plece — они не хотят уходить",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -31063,14 +31784,42 @@
     },
     {
       "word": "trebuiesc",
-      "ru": "нужны / требуются — форма личного употребления a trebui",
-      "note": "В безличной модели этой главы используется trebuie să…; для «мне нужно уйти» — Trebuie să plec. Форма trebuiesc не согласуется здесь с eu.",
+      "ru": "ошибочная форма в учебной фразе Eu trebuiesc să plec. Для «Мне нужно уйти» говорите Eu trebuie să plec.",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "arăt",
+      "ru": "я показываю; в trebuie să arăt — мне нужно показать",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "biletul",
+      "ru": "билет, о котором идёт речь",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vină",
+      "ru": "форма a veni после să для «он / она / они»: Ana poate să vină — Ана может прийти",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "plecați",
+      "ru": "вы уходите / уезжаете",
+      "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
     },
     {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "служебное слово в словарной форме глагола: a veni — приходить",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31189,7 +31938,7 @@
     },
     {
       "word": "conjunctiv",
-      "ru": "сослагательное наклонение; в этой главе — формы с să",
+      "ru": "форма глагола с să, которая здесь называет желаемое, возможное или необходимое действие",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31238,7 +31987,7 @@
     },
     {
       "word": "două",
-      "ru": "две; два при среднем роде множественного числа",
+      "ru": "две с существительным женского рода, например două întrebări — два вопроса. Также используется со средним родом, например două bilete — два билета",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31252,7 +32001,7 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
+      "ru": "они, если речь о мужчинах или о смешанной группе",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31329,7 +32078,7 @@
     },
     {
       "word": "facă",
-      "ru": "форма a face после să для el/ea/ei/ele: чтобы он/она/они сделали / делали",
+      "ru": "форма a face после să для el/ea/ei/ele: чтобы он сделал, она сделала или они сделали",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31343,7 +32092,7 @@
     },
     {
       "word": "fie",
-      "ru": "форма a fi после să для el/ea/ei/ele: чтобы был/была/были",
+      "ru": "форма a fi для el, ea, ei и ele после să: в trebuie să fie — ему, ей или им нужно быть",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31357,7 +32106,7 @@
     },
     {
       "word": "final",
-      "ru": "конечный; заключительный",
+      "ru": "конец; la final — в конце",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31399,7 +32148,7 @@
     },
     {
       "word": "la",
-      "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
+      "ru": "la șase — в шесть часов; la curs — на занятии; la final — в конце",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31469,14 +32218,14 @@
     },
     {
       "word": "mai",
-      "ru": "ещё; более; также «май» в дате",
+      "ru": "в mai devreme — раньше",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
     },
     {
       "word": "meargă",
-      "ru": "форма a merge после să для el/ea/ei/ele: чтобы он/она/они пошли / поехали",
+      "ru": "форма a merge после să для el/ea/ei/ele: чтобы он пошёл, она пошла или они пошли",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31511,7 +32260,7 @@
     },
     {
       "word": "noi",
-      "ru": "мы; также «новые» (форма прилагательного nou)",
+      "ru": "мы",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31525,7 +32274,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "неопределённый артикль в o cafea — одна порция кофе, в русском переводе часто просто «кофе»",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31553,7 +32302,7 @@
     },
     {
       "word": "plec",
-      "ru": "я ухожу / они уходят; отправляюсь / отправляются",
+      "ru": "я ухожу / уезжаю; в nu vreau să plec — я не хочу уходить / уезжать",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31630,7 +32379,7 @@
     },
     {
       "word": "să",
-      "ru": "частица перед личной формой зависимого действия; в o să — часть будущего времени",
+      "ru": "короткое слово перед глаголом, который показывает исполнителя действия: să vin для «я», să vină для «он / она / они»",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31686,28 +32435,28 @@
     },
     {
       "word": "vin",
-      "ru": "я прихожу/приезжаю; они приходят/приезжают; отдельно также «вино»",
+      "ru": "в eu vin — я прихожу / приезжаю; в ei vin — они приходят / приезжают",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
     },
     {
       "word": "vină",
-      "ru": "форма a veni после să для el/ea/ei/ele: чтобы он/она/они пришли",
+      "ru": "форма a veni после să для el/ea/ei/ele: чтобы он пришёл, она пришла или они пришли",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
     },
     {
       "word": "voi",
-      "ru": "вы; также вспомогательная форма будущего времени для eu",
+      "ru": "вы, обращение к нескольким людям",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
     },
     {
       "word": "vor",
-      "ru": "вспомогательная форма будущего времени для ei/ele; также «они хотят» (a vrea)",
+      "ru": "они хотят: vor să pună două întrebări — они хотят задать два вопроса",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -31762,15 +32511,57 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "fim",
+      "ru": "форма a fi после să для noi: trebuie să fim aici — нам нужно быть здесь",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "fiți",
+      "ru": "форма a fi после să для voi: vreți să fiți aici — вы хотите быть здесь",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vreți",
+      "ru": "вы хотите",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "întrebări",
+      "ru": "вопросы; două întrebări — два вопроса",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vine",
+      "ru": "он / она приходит; после să для el, ea, ei и ele используется vină",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vorbim",
+      "ru": "мы говорим; să vorbim — говорить для «мы»",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "служебное слово в словарной форме глагола: a veni — приходить",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "am",
-      "ru": "я имею / у меня есть; в perfect compus — вспомогательная форма для eu или noi",
+      "ru": "форма для «я» в am să vin — я приду",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -31826,7 +32617,7 @@
     },
     {
       "word": "conjunctiv",
-      "ru": "сослагательное наклонение; в этой главе — формы с să",
+      "ru": "форма глагола после să; в модели с o să показывает, кто выполнит будущее действие",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -31861,7 +32652,7 @@
     },
     {
       "word": "douăsprezece",
-      "ru": "двенадцать (женский или средний род множественного числа)",
+      "ru": "двенадцать; la douăsprezece — в двенадцать часов",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -31882,7 +32673,7 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
+      "ru": "они, если речь о мужчинах или о смешанной группе",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -31931,7 +32722,7 @@
     },
     {
       "word": "facă",
-      "ru": "форма a face после să для el/ea/ei/ele: чтобы он/она/они сделали / делали",
+      "ru": "форма «делать» в o să facă для «он / она / они»",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -31945,21 +32736,21 @@
     },
     {
       "word": "fie",
-      "ru": "форма a fi после să для el/ea/ei/ele: чтобы был/была/были",
+      "ru": "форма «быть» в o să fie для «он / она / они»",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "fii",
-      "ru": "форма a fi после să для tu; в să fii — чтобы ты был/была",
+      "ru": "форма «быть» в o să fii для «ты», с двумя i",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "fiu",
-      "ru": "форма a fi после să для eu; в să fiu — чтобы я был/была",
+      "ru": "форма «быть» в o să fiu для «я»",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -31994,7 +32785,7 @@
     },
     {
       "word": "iau",
-      "ru": "я беру / они берут",
+      "ru": "я беру / они берут; в будущем voi lua — я возьму",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -32008,7 +32799,7 @@
     },
     {
       "word": "la",
-      "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
+      "ru": "в la gară указывает место или направление, в la opt — время",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -32043,14 +32834,14 @@
     },
     {
       "word": "mai",
-      "ru": "ещё; более; также «май» в дате",
+      "ru": "в mai târziu — позже",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "meargă",
-      "ru": "форма a merge после să для el/ea/ei/ele: чтобы он/она/они пошли / поехали",
+      "ru": "форма «идти» в o să meargă для «он / она / они»",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -32106,7 +32897,7 @@
     },
     {
       "word": "noi",
-      "ru": "мы; также «новые» (форма прилагательного nou)",
+      "ru": "мы",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -32120,7 +32911,7 @@
     },
     {
       "word": "nouă",
-      "ru": "новая; также «девять» или «нам» в иной конструкции",
+      "ru": "в la nouă — в девять часов",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -32134,7 +32925,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "в o să — неизменяемая часть будущего; в o listă или o pauză — неопределённый артикль перед названием одной вещи",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -32190,7 +32981,7 @@
     },
     {
       "word": "plece",
-      "ru": "форма a pleca после să для el/ea/ei/ele: чтобы он/она/они ушли",
+      "ru": "форма a pleca после să для el/ea/ei/ele: чтобы он ушёл, она ушла или они ушли",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -32330,7 +33121,7 @@
     },
     {
       "word": "vin",
-      "ru": "я прихожу/приезжаю; они приходят/приезжают; отдельно также «вино»",
+      "ru": "в eu vin — я прихожу / приезжаю; в ei vin — они приходят / приезжают",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -32344,14 +33135,14 @@
     },
     {
       "word": "vină",
-      "ru": "форма a veni после să для el/ea/ei/ele: чтобы он/она/они пришли",
+      "ru": "форма «приходить» в o să vină для «он / она / они»",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "voi",
-      "ru": "вы; также вспомогательная форма будущего времени для eu",
+      "ru": "вы перед личной формой, как в voi mergeți; перед словарной формой без a показывает будущее для «я»: voi merge",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -32365,7 +33156,7 @@
     },
     {
       "word": "vor",
-      "ru": "вспомогательная форма будущего времени для ei/ele; также «они хотят» (a vrea)",
+      "ru": "перед словарной формой без a показывает будущее для «они»; перед să в vor să plece означает «они хотят»",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -32387,6 +33178,41 @@
     {
       "word": "și",
       "ru": "и; также",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Brașov",
+      "ru": "Брашов (город в Румынии)",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "plec",
+      "ru": "я ухожу / уезжаю; в o să plec — я уйду / уеду",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "veți",
+      "ru": "слово будущего времени для voi: veți lucra — вы будете работать",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "trenul",
+      "ru": "поезд, о котором идёт речь",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "biletele",
+      "ru": "билеты, о которых идёт речь",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -104137,6 +104963,27 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Tu cânți.",
+      "ru": "Ты поёшь.",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Copilul doarme acum.",
+      "ru": "Ребёнок сейчас спит.",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Lucrez lunea.",
+      "ru": "Я работаю по понедельникам.",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "de obicei",
       "ru": "обычно",
       "note": "",
@@ -104167,6 +105014,41 @@
     {
       "word": "un mesaj",
       "ru": "сообщение",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "de regulă",
+      "ru": "как правило",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "în fiecare dimineață",
+      "ru": "каждое утро",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "în general",
+      "ru": "в общем, обычно",
+      "note": "",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "la parter",
+      "ru": "на первом этаже или на первый этаж",
+      "note": "В Voi coborâți la parter — «Вы спускаетесь на первый этаж».",
+      "scope": "G.A1.10",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pe scena mică",
+      "ru": "на маленькой сцене",
       "note": "",
       "scope": "G.A1.10",
       "source": "content/deep/A1.json"
@@ -104228,6 +105110,76 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Ea merge la piață.",
+      "ru": "Она идёт на рынок.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Noi luăm două pâini.",
+      "ru": "Мы берём две буханки хлеба.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Tu vii la mine?",
+      "ru": "Ты придёшь ко мне?",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Noi vedem casa.",
+      "ru": "Мы видим дом.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Eu beau apă.",
+      "ru": "Я пью воду.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ana bea apă.",
+      "ru": "Ана пьёт воду.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Radu revine la birou.",
+      "ru": "Раду возвращается в офис.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Voi refaceți lista.",
+      "ru": "Вы переделываете список.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Noi revedem filmul.",
+      "ru": "Мы снова смотрим фильм.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Voi mergeți la curs.",
+      "ru": "Вы идёте на занятие.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "cu autobuzul",
       "ru": "на автобусе",
       "note": "",
@@ -104256,13 +105208,6 @@
       "source": "content/deep/A1.json"
     },
     {
-      "word": "voi merg",
-      "ru": "вы идёте / едете; voi здесь местоимение",
-      "note": "",
-      "scope": "G.A1.11",
-      "source": "content/deep/A1.json"
-    },
-    {
       "word": "voi merge",
       "ru": "я пойду / поеду; voi здесь вспомогательная форма будущего, не местоимение «вы»",
       "note": "",
@@ -104273,6 +105218,55 @@
       "word": "în parc",
       "ru": "в парке; в парк (смысл задаёт глагол)",
       "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "din nou",
+      "ru": "снова",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "din prima sticlă",
+      "ru": "из первой бутылки",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "la lac",
+      "ru": "к озеру, у озера",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "la prânz",
+      "ru": "в обед",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "lângă lac",
+      "ru": "рядом с озером",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pe drum",
+      "ru": "по дороге",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "voi mergeți",
+      "ru": "вы идёте или едете",
+      "note": "Здесь voi — местоимение, а mergeți — личная форма глагола.",
       "scope": "G.A1.11",
       "source": "content/deep/A1.json"
     },
@@ -104328,6 +105322,69 @@
     {
       "word": "Ei nu se trezesc târziu.",
       "ru": "Они не просыпаются поздно.",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Mă numesc Paul.",
+      "ru": "Меня зовут Паул.",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ea se trezește la șapte.",
+      "ru": "Она просыпается в семь.",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ele se trezesc la șapte.",
+      "ru": "Они просыпаются в семь.",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Tu te speli.",
+      "ru": "Ты моешься.",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Tu nu te speli.",
+      "ru": "Ты не моешься.",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "La ce oră te trezești?",
+      "ru": "Во сколько ты просыпаешься?",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Noi ne trezim și ne spălăm.",
+      "ru": "Мы просыпаемся и моемся.",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Eu merg la curs.",
+      "ru": "Я иду на занятие.",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Voi nu vă treziți devreme?",
+      "ru": "Вы не просыпаетесь рано?",
       "note": "",
       "scope": "G.A1.12",
       "source": "content/deep/A1.json"
@@ -104487,6 +105544,41 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "a se opri",
+      "ru": "останавливаться",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "a se simți",
+      "ru": "чувствовать себя",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "micul dejun",
+      "ru": "завтрак",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "mai târziu",
+      "ru": "позже",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "m-am trezit",
+      "ru": "я проснулся / проснулась",
+      "note": "",
+      "scope": "G.A1.12",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "Cartea este pe masă.",
       "ru": "Книга на столе.",
       "note": "",
@@ -104543,6 +105635,69 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Cheia este în geantă.",
+      "ru": "Ключ в сумке.",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cheile sunt în geantă.",
+      "ru": "Ключи в сумке.",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Geanta este sub masă.",
+      "ru": "Сумка под столом.",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Pe birou este o carte.",
+      "ru": "На письменном столе лежит книга.",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Pe birou sunt două cărți.",
+      "ru": "На письменном столе две книги.",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cartea e pe masă.",
+      "ru": "Книга на столе.",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "În cameră este o masă.",
+      "ru": "В комнате стоит стол.",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ana este la curs.",
+      "ru": "Ана на занятии.",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "În camera mea sunt două scaune.",
+      "ru": "В моей комнате два стула.",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "la gară",
       "ru": "на вокзале / на вокзал",
       "note": "",
@@ -104552,6 +105707,27 @@
     {
       "word": "la școală",
       "ru": "в школе / в школу",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "în geantă",
+      "ru": "внутри сумки",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "la curs",
+      "ru": "на занятии",
+      "note": "",
+      "scope": "G.A1.13",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "de pe masă",
+      "ru": "со стола, с его поверхности",
       "note": "",
       "scope": "G.A1.13",
       "source": "content/deep/A1.json"
@@ -104613,6 +105789,76 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Merg la parc.",
+      "ru": "Я иду в парк.",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Sunt în magazin.",
+      "ru": "Я в магазине.",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Vin de la poștă.",
+      "ru": "Я возвращаюсь с почты.",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Merg cu autobuzul la gară.",
+      "ru": "Я еду на автобусе на вокзал.",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Vin din parc și merg la gară.",
+      "ru": "Я иду из парка на вокзал.",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Merg spre centru.",
+      "ru": "Я направляюсь в сторону центра.",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Intru în cameră.",
+      "ru": "Я вхожу в комнату.",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Mai întâi la piață, apoi la hotel.",
+      "ru": "Сначала на рынок, потом в гостиницу.",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Merg cu metroul la gară.",
+      "ru": "Я еду на метро на вокзал.",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Merg pe jos la gară.",
+      "ru": "Я иду пешком на вокзал.",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "cu autobuzul",
       "ru": "на автобусе",
       "note": "",
@@ -104635,7 +105881,7 @@
     },
     {
       "word": "la parc",
-      "ru": "в парке / у парка / к парку, при обозначении места посещения по контексту",
+      "ru": "в парк как цель посещения в Merg la parc",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -104670,7 +105916,7 @@
     },
     {
       "word": "să meargă",
-      "ru": "чтобы он/она/они пошли",
+      "ru": "пойти или поехать после vrea — хочет",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -104678,6 +105924,48 @@
     {
       "word": "în parc",
       "ru": "в парке; в парк (смысл задаёт глагол)",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "de la",
+      "ru": "с, от при указании исходной точки",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "la final",
+      "ru": "в конце",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "din nou",
+      "ru": "снова, ещё раз",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "din dreapta",
+      "ru": "справа, правый. Intrarea din dreapta — вход справа",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "până la",
+      "ru": "до, вплоть до названной точки",
+      "note": "",
+      "scope": "G.A1.14",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "îl întâlnește",
+      "ru": "встречает его",
       "note": "",
       "scope": "G.A1.14",
       "source": "content/deep/A1.json"
@@ -104739,8 +106027,92 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Două mere.",
+      "ru": "Два яблока.",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Niște mere.",
+      "ru": "Несколько яблок.",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Două scaune.",
+      "ru": "Два стула.",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Douăzeci și două de cărți.",
+      "ru": "Двадцать две книги.",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Un kilogram de roșii.",
+      "ru": "Килограмм помидоров.",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Opt lei pe kilogram.",
+      "ru": "Восемь леев за килограмм.",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Treizeci de lei.",
+      "ru": "Тридцать леев.",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Paisprezece lei.",
+      "ru": "Четырнадцать леев.",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Câte scaune?",
+      "ru": "Сколько стульев?",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Câți băieți?",
+      "ru": "Сколько мальчиков?",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "vă rog",
       "ru": "пожалуйста; прошу вас",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cât costă?",
+      "ru": "Сколько стоит?",
+      "note": "",
+      "scope": "G.A1.15",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pe kilogram",
+      "ru": "за килограмм",
       "note": "",
       "scope": "G.A1.15",
       "source": "content/deep/A1.json"
@@ -104802,6 +106174,76 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Luni lucrez.",
+      "ru": "В понедельник я работаю.",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Lunea lucrez.",
+      "ru": "По понедельникам я работаю.",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Marțea lucrez dimineața.",
+      "ru": "По вторникам я работаю утром.",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Marți, pe trei iunie, lucrez seara.",
+      "ru": "Во вторник, третьего июня, я работаю вечером.",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ne vedem la 14:15.",
+      "ru": "Увидимся в 14:15.",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ne vedem la nouă și un sfert.",
+      "ru": "Увидимся в четверть десятого.",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Pot sta până la opt.",
+      "ru": "Могу остаться до восьми.",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Nu la 16:00, ci la 17:30.",
+      "ru": "В 17:30 вместо 16:00.",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Vin joi la ora 14.",
+      "ru": "Я приду в четверг в 14 часов.",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cursul este pe întâi iunie.",
+      "ru": "Занятие первого июня.",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "la opt",
       "ru": "в восемь",
       "note": "",
@@ -104818,6 +106260,20 @@
     {
       "word": "ne vedem",
       "ru": "увидимся; встречаемся",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "de la",
+      "ru": "с, указывает начало интервала времени",
+      "note": "",
+      "scope": "G.A1.16",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un sfert",
+      "ru": "четверть; после часа — ещё 15 минут",
       "note": "",
       "scope": "G.A1.16",
       "source": "content/deep/A1.json"
@@ -104879,8 +106335,113 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Unde locuiești?",
+      "ru": "Где ты живёшь?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Dumneavoastră unde locuiți?",
+      "ru": "А Вы где живёте?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Unde este Maria?",
+      "ru": "Где Мария?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Unde mergem?",
+      "ru": "Куда мы идём?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "La ce oră începe cursul?",
+      "ru": "Во сколько начинается занятие?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "De ce pleci?",
+      "ru": "Почему ты уходишь?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Când pleci?",
+      "ru": "Когда ты уходишь?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Câte camere aveți?",
+      "ru": "Сколько у вас комнат?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cât costă cafeaua?",
+      "ru": "Сколько стоит кофе?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ce faci?",
+      "ru": "Что ты делаешь?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "la opt",
       "ru": "в восемь",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "de ce",
+      "ru": "почему; вопрос о причине",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "de aceea",
+      "ru": "поэтому; вводит следствие",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pentru că",
+      "ru": "потому что; вводит причину",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "se află",
+      "ru": "находится: Unde se află Maria? — Где находится Мария?",
+      "note": "",
+      "scope": "G.A1.17",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "la ce oră",
+      "ru": "во сколько; вопрос о точном часе",
       "note": "",
       "scope": "G.A1.17",
       "source": "content/deep/A1.json"
@@ -104942,6 +106503,62 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Pot repeta.",
+      "ru": "Я могу повторить.",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Putem veni luni.",
+      "ru": "Мы можем прийти в понедельник.",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ana poate veni.",
+      "ru": "Ана может прийти.",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ana poate să vină.",
+      "ru": "Ана может прийти.",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Noi vrem o cafea.",
+      "ru": "Мы хотим кофе.",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Trebuie să cumpăr un bilet.",
+      "ru": "Мне нужно купить билет.",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Nu pot veni joi.",
+      "ru": "Я не могу прийти в четверг.",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Nu vreau să vin joi.",
+      "ru": "Я не хочу приходить в четверг.",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "am nevoie de",
       "ru": "мне нужен / нужна / нужно…",
       "note": "",
@@ -104957,28 +106574,42 @@
     },
     {
       "word": "să fie",
-      "ru": "чтобы он/она/они были",
+      "ru": "быть для «он / она / они» после слова желания или необходимости, например vrea să fie acolo — он / она хочет быть там",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să meargă",
-      "ru": "чтобы он/она/они пошли",
+      "ru": "пойти / поехать для «он / она / они» после слова желания или необходимости",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să merg",
-      "ru": "чтобы я пошёл/пошла; после хочу/нужно — пойти (о себе)",
+      "ru": "пойти / поехать, если действие после să относится ко мне",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să mergi",
-      "ru": "чтобы ты пошёл/пошла",
+      "ru": "пойти / поехать, если действие после să относится к тебе",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "adresa sălii",
+      "ru": "адрес зала или аудитории",
+      "note": "",
+      "scope": "G.A1.18",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "să cumpere",
+      "ru": "купить для «он / она / они» после слова желания или необходимости",
       "note": "",
       "scope": "G.A1.18",
       "source": "content/deep/A1.json"
@@ -105040,6 +106671,62 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Ea vrea să vin.",
+      "ru": "Она хочет, чтобы я пришёл.",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ea vrea să vină.",
+      "ru": "Она хочет прийти.",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ele vor să facă o listă.",
+      "ru": "Они хотят составить список.",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ea vrea să facă o listă.",
+      "ru": "Она хочет составить список.",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Tu vrei să fii aici.",
+      "ru": "Ты хочешь быть здесь.",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Voi vreți să fiți aici.",
+      "ru": "Вы хотите быть здесь.",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Trebuie să venim.",
+      "ru": "Нам нужно прийти.",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ana vrea să meargă și să facă o cafea.",
+      "ru": "Ана хочет пойти и приготовить кофе.",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "pentru că",
       "ru": "потому что",
       "note": "",
@@ -105048,21 +106735,21 @@
     },
     {
       "word": "să fac",
-      "ru": "чтобы я сделал/сделала; чтобы они сделали (по участнику)",
+      "ru": "сделать, если действие после să относится ко мне",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să facă",
-      "ru": "чтобы он/она/они сделали",
+      "ru": "делать / сделать для «он / она / они» после слова желания или необходимости",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să fie",
-      "ru": "чтобы он/она/они были",
+      "ru": "быть для «он / она / они» после слова желания или необходимости, например vrea să fie acolo — он / она хочет быть там",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -105083,28 +106770,63 @@
     },
     {
       "word": "să meargă",
-      "ru": "чтобы он/она/они пошли",
+      "ru": "пойти / поехать для «он / она / они» после слова желания или необходимости",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să merg",
-      "ru": "чтобы я пошёл/пошла; после хочу/нужно — пойти (о себе)",
+      "ru": "пойти / поехать, если действие после să относится ко мне",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să mergi",
-      "ru": "чтобы ты пошёл/пошла",
+      "ru": "пойти / поехать, если действие после să относится к тебе",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să vină",
-      "ru": "чтобы он/она/они пришли",
+      "ru": "чтобы он пришёл, она пришла или они пришли",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "a lua",
+      "ru": "взять / брать; ea ia — она берёт, ea vrea să ia — она хочет взять",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "a spune",
+      "ru": "сказать / говорить; spune — он / она говорит, să spună — сказать для «он / она / они»",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "a pleca",
+      "ru": "уходить / уезжать; ea pleacă — она уходит, să plece — уйти для «он / она / они»",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "sora ei",
+      "ru": "её сестра",
+      "note": "",
+      "scope": "G.A1.19",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "a aduce",
+      "ru": "приносить; vrem să aducem pâine — мы хотим принести хлеб",
       "note": "",
       "scope": "G.A1.19",
       "source": "content/deep/A1.json"
@@ -105166,8 +106888,64 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Tu o să faci tema.",
+      "ru": "Ты сделаешь домашнее задание.",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Tu vei face tema.",
+      "ru": "Ты сделаешь домашнее задание.",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Vor să plece.",
+      "ru": "Они хотят уехать.",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Vor pleca.",
+      "ru": "Они уедут.",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Noi o să venim mâine.",
+      "ru": "Мы придём завтра.",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ea o să vină mâine.",
+      "ru": "Она придёт завтра.",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Nu o să plec azi.",
+      "ru": "Я сегодня не уеду.",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Voi lucra.",
+      "ru": "Я буду работать.",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "am să",
-      "ru": "начало разговорной формы будущего для eu; далее личная форма с să",
+      "ru": "начало будущего в реплике говорящего: Am să vin — я приду",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
@@ -105202,69 +106980,69 @@
     },
     {
       "word": "să fac",
-      "ru": "чтобы я сделал/сделала; чтобы они сделали (по участнику)",
+      "ru": "сделать для «я»; в o să fac — я сделаю",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să facă",
-      "ru": "чтобы он/она/они сделали",
+      "ru": "сделать для «он / она / они»; в o să facă — он сделает, она сделает или они сделают",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să fie",
-      "ru": "чтобы он/она/они были",
+      "ru": "быть для «он / она / они»; в o să fie — он будет, она будет или они будут",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să fii",
-      "ru": "чтобы ты был/была",
+      "ru": "быть для «ты»; в o să fii — ты будешь",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să fiu",
-      "ru": "чтобы я был/была",
+      "ru": "быть для «я»; в o să fiu — я буду",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să meargă",
-      "ru": "чтобы он/она/они пошли",
+      "ru": "пойти / поехать для «он / она / они»; в o să meargă — пойдёт или пойдут",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să merg",
-      "ru": "чтобы я пошёл/пошла; после хочу/нужно — пойти (о себе)",
+      "ru": "пойти / поехать для «я»; в o să merg — я пойду / поеду",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să mergi",
-      "ru": "чтобы ты пошёл/пошла",
+      "ru": "пойти / поехать для «ты»; в o să mergi — ты пойдёшь / поедешь",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
       "word": "să vină",
-      "ru": "чтобы он/она/они пришли",
+      "ru": "прийти / приехать для «он / она / они»; в o să vină — придёт или придут",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"
     },
     {
-      "word": "voi merg",
+      "word": "voi mergeți",
       "ru": "вы идёте / едете; voi здесь местоимение",
       "note": "",
       "scope": "G.A1.20",
@@ -105287,6 +107065,13 @@
     {
       "word": "vor să meargă",
       "ru": "они хотят пойти / поехать",
+      "note": "",
+      "scope": "G.A1.20",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "a pregăti",
+      "ru": "готовить; o să pregătească — он / она приготовит или они приготовят",
       "note": "",
       "scope": "G.A1.20",
       "source": "content/deep/A1.json"

@@ -338,3 +338,23 @@
 - G.A1.12 `practice.04`: `ceașcă` для «чашка». G.A1.13 `practice.05`: `aproape de`; `control.03`: `Pe birou e o carte`. G.A1.14 `practice.02`, `.15`: `către gară`, `înspre gară`.
 - G.A1.16 `control.01`: `la ora 14:15`; `control.05`: `marți la nouă și cincisprezece`; `retention.01`: `la nouă și cincisprezece`; аудирование (дата): `două iunie`, `pe două iunie`. G.A1.17 `control.03`: `Maria unde este?`, `Unde-i Maria?`; `retention.02`: `Unde locuiești tu?`.
 - G.A1.18 `control.05`: `Trebuie să cumpăr bilet` (без `un`). G.A1.19 `practice.14`: `Noi vrem să mergem`; `practice.12`: условие `Noi vrem să fac o pauză` — явно задать общего исполнителя. G.A1.20 `control.05`, `retention.03`: `Eu voi merge mâine`, `Eu voi veni luni`.
+
+### G.A1.10–20 — находки лингвистического ревью (astra)
+
+- **G.A1.10 `practice.somn-tu`**, **G.A1.11 `retention.lectura-aplicata`**: условие называет глагол (a dormi / a merge), и ответ копируется из условия. Переформулировать: «формой того же глагола, что в «Noi dormim noaptea» / «Noi mergem la curs»».
+- **G.A1.10 `control.05`**: принимать `Nu lucrați aici?` или требовать «Сохраните voi в начале». **`retention.03`**: принимать `Dumneavoastră nu locuiți aici?` или «Местоимение опустите».
+- **G.A1.11 `practice.panou-la-gara`**: «Обе группы видят табло» → «Моя сестра видит табло в холле, а мы видим табло на платформе». **`practice.03`**: принимать `prepar` или добавить «Используйте a face».
+- **G.A1.12 `practice.04`**: принимать `ceașcă` или уточнить «кружку».
+- **G.A1.13 `control.03`**: принимать `Pe birou e o carte` или требовать сохранить este. **`practice.16`**: условие допускает `Lângă ușă este geanta.`. Вопросы ко второй записи: «сумка» → «чемодан» (valiză).
+- **G.A1.14 `practice.02`, `practice.15`**: принимать `către`/`înspre` (и полные фразы) или требовать spre в условии. **`control.03.prompt`** → «Вы уже умеете сказать «Sunt în magazin». Теперь скажите, что входите в магазин. Начните с Intru.»
+- **G.A1.16 `listening.questions[1]`**: принимать `două iunie`, `pe două iunie`. **`practice.02/.07/.08/.14`**: принимать `în fiecare luni`, `treizeci`, `până la`, `șapte și treizeci` или сузить условие. **`control.01/.05`, `retention.01`**: `la ora 14:15`, `marți la nouă și cincisprezece`. **`retention.lectura-aplicata`**: согласовать «число часов», подсказку и ключ `14 / 14.00 / 14:00`.
+- **G.A1.17 `control.03`**: принимать `Maria unde e/este/se află?` (после этого добавить в теорию порядок «Maria unde e?» — правка отложена). **`retention.02`**: принимать `Tu unde locuiești?`.
+- **G.A1.19 `practice.12` (приоритет)**: условие помечает ошибкой грамматичную фразу `Noi vrem să fac o pauză` (смена исполнителя). Новое условие: «Вся группа хочет сделать перерыв. Исправьте форму после să и запишите всю фразу: Noi vrem să face o pauză.» Ключ `Noi vrem să facem o pauză.` верен. Разбор уже исправлен.
+- **G.A1.19 `practice.08`**: добавить «Используйте a face» (иначе `pregătești`/`prepari`). **`practice.14`**: принимать `Noi vrem să mergem` или «Как в образце, опустите местоимение». **`control.04`**: «третью форму» → «форму для третьего лица единственного числа».
+- **G.A1.20 `control.05`**: «Вы говорите о себе. Передайте «Merg mâine» формой будущего с voi.»
+
+### G.A1.21–24 (автор A1-g)
+- G.A1.21 `control.05`: `Am citit cartea până la sfârșit`; `retention.01`: `Ieri ei au venit`.
+- G.A1.22 `control.04`: `Anei` (ответ на «кому?»).
+- G.A1.23 `practice.09`: `Îmi este frig.`; `control.05`, `retention.03`: `Am nevoie de programare`; аудирование `transferQuestions.0`: `I-e sete`.
+- G.A1.24 `practice.02`: `însă`; `practice.03`: `fiindcă`, `deoarece`; `practice.04`: `după aceea`, `pe urmă`; `practice.14`: `Pentru că lucrez, nu vin`; `control.03`, `retention.02`: `Am mers ieri la curs`.
