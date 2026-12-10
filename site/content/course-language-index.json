@@ -19814,7 +19814,7 @@
     },
     {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "частица перед словарной формой глагола. В сочетании a citit — часть формы прошедшего времени «он прочитал или она прочитала».",
       "note": "",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
@@ -19849,15 +19849,15 @@
     },
     {
       "word": "aici",
-      "ru": "здесь",
-      "note": "Наречие места, не изменяется. Sunt aici — Я здесь. В сочетании с движением может передавать «сюда».",
+      "ru": "здесь; сюда",
+      "note": "Место в Sunt aici — «Я здесь». При указании направления Vino aici! — «Иди сюда!»",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
     },
     {
       "word": "am",
-      "ru": "я имею / у меня есть; в perfect compus — вспомогательная форма для eu или noi",
-      "note": "",
+      "ru": "у меня есть",
+      "note": "В настоящем времени форма a avea для eu. В прошедшем am citit может значить «я прочитал(а)» или «мы прочитали».",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
     },
@@ -19870,8 +19870,8 @@
     },
     {
       "word": "arată",
-      "ru": "показывает; покажи",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Arată! — Покажи!",
+      "ru": "показывает; показывают; покажи",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В просьбе Arată! означает «Покажи!».",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
     },
@@ -19926,8 +19926,8 @@
     },
     {
       "word": "copiii",
-      "ru": "дети (определённая форма); нормативно [ko-pi-i], три слога",
-      "note": "",
+      "ru": "дети (определённая форма от copii)",
+      "note": "В конце три i. Произносится в три слога: co-pi-i.",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
     },
@@ -19982,8 +19982,8 @@
     },
     {
       "word": "două",
-      "ru": "две; два при среднем роде множественного числа",
-      "note": "",
+      "ru": "два или две. Форму două берут с румынскими существительными женского и среднего рода.",
+      "note": "Два стула — două scaune, две книги — două cărți.",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
     },
@@ -20010,8 +20010,8 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
-      "note": "",
+      "ru": "они (мужской род или смешанная группа людей)",
+      "note": "В сочетании с глаголом au или sunt заменяет тех, о ком говорят. В других выражениях, например cartea ei, та же запись передаёт «её».",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
     },
@@ -20059,7 +20059,7 @@
     },
     {
       "word": "final",
-      "ru": "конечный; заключительный",
+      "ru": "конец, завершение. La final — «в конце». Как прилагательное — «конечный, заключительный».",
       "note": "",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
@@ -20221,7 +20221,7 @@
     {
       "word": "prima",
       "ru": "первая",
-      "note": "Женская форма порядкового числительного «первый», с определённым артиклем: prima literă — первая буква.",
+      "note": "В prima dată — «первый раз».",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
     },
@@ -20297,8 +20297,8 @@
     },
     {
       "word": "sunt",
-      "ru": "я есть / они есть; являюсь / являются; нахожусь / находятся",
-      "note": "",
+      "ru": "я нахожусь; они находятся; также связывает участника с именем, ролью или признаком",
+      "note": "Одна форма настоящего времени a fi для eu и ei/ele. Участника уточняют по фразе или ситуации.",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
     },
@@ -20381,8 +20381,8 @@
     },
     {
       "word": "întreabă",
-      "ru": "спрашивает; спроси",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Întreabă! — Спроси!",
+      "ru": "спрашивает; спрашивают; спроси",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В просьбе Întreabă! означает «Спроси!».",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
     },
@@ -20394,8 +20394,43 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Victor",
+      "ru": "Виктор (имя)",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Brașov",
+      "ru": "Брашов",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "soția",
+      "ru": "жена (определённая форма)",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "sală",
+      "ru": "зал; аудитория",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ucraina",
+      "ru": "Украина",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "частица перед словарной формой глагола. В сочетании a citit — часть формы прошедшего времени «он прочитал или она прочитала».",
       "note": "",
       "scope": "G.A1.02",
       "source": "content/deep/A1.json"
@@ -20430,8 +20465,8 @@
     },
     {
       "word": "am",
-      "ru": "я имею / у меня есть; в perfect compus — вспомогательная форма для eu или noi",
-      "note": "",
+      "ru": "у меня есть",
+      "note": "В настоящем времени форма a avea для eu. В прошедшем am citit может значить «я прочитал(а)» или «мы прочитали».",
       "scope": "G.A1.02",
       "source": "content/deep/A1.json"
     },
@@ -20472,8 +20507,8 @@
     },
     {
       "word": "arată",
-      "ru": "показывает; покажи",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Arată! — Покажи!",
+      "ru": "показывает; показывают; покажи",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В просьбе Arată! означает «Покажи!».",
       "scope": "G.A1.02",
       "source": "content/deep/A1.json"
     },
@@ -20605,8 +20640,8 @@
     },
     {
       "word": "două",
-      "ru": "две; два при среднем роде множественного числа",
-      "note": "",
+      "ru": "два или две. Форму două берут с румынскими существительными женского и среднего рода.",
+      "note": "Два стула — două scaune, две книги — două cărți.",
       "scope": "G.A1.02",
       "source": "content/deep/A1.json"
     },
@@ -20633,8 +20668,8 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
-      "note": "",
+      "ru": "они (мужской род или смешанная группа людей)",
+      "note": "В сочетании с глаголом au или sunt заменяет тех, о ком говорят. В других выражениях, например cartea ei, та же запись передаёт «её».",
       "scope": "G.A1.02",
       "source": "content/deep/A1.json"
     },
@@ -20682,8 +20717,8 @@
     },
     {
       "word": "ghid",
-      "ru": "гид; путеводитель (смысл определяется контекстом)",
-      "note": "",
+      "ru": "гид; путеводитель",
+      "note": "О человеке un ghid — doi ghizi. О книге un ghid — două ghiduri.",
       "scope": "G.A1.02",
       "source": "content/deep/A1.json"
     },
@@ -20787,8 +20822,8 @@
     },
     {
       "word": "numesc",
-      "ru": "я называю / они называют; mă numesc — меня зовут",
-      "note": "",
+      "ru": "я называю; они называют",
+      "note": "Форма настоящего времени для eu и ei/ele. Mă numesc — «меня зовут».",
       "scope": "G.A1.02",
       "source": "content/deep/A1.json"
     },
@@ -20843,8 +20878,8 @@
     },
     {
       "word": "rog",
-      "ru": "прошу; vă rog — пожалуйста / прошу вас",
-      "note": "",
+      "ru": "я прошу",
+      "note": "В te rog и vă rog передаёт «пожалуйста».",
       "scope": "G.A1.02",
       "source": "content/deep/A1.json"
     },
@@ -20871,8 +20906,8 @@
     },
     {
       "word": "sunt",
-      "ru": "я есть / они есть; являюсь / являются; нахожусь / находятся",
-      "note": "",
+      "ru": "я нахожусь; они находятся; также связывает участника с именем, ролью или признаком",
+      "note": "Одна форма настоящего времени a fi для eu и ei/ele. Участника уточняют по фразе или ситуации.",
       "scope": "G.A1.02",
       "source": "content/deep/A1.json"
     },
@@ -20934,8 +20969,8 @@
     },
     {
       "word": "întreabă",
-      "ru": "спрашивает; спроси",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Întreabă! — Спроси!",
+      "ru": "спрашивает; спрашивают; спроси",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В просьбе Întreabă! означает «Спроси!».",
       "scope": "G.A1.02",
       "source": "content/deep/A1.json"
     },
@@ -20954,8 +20989,99 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "soră",
+      "ru": "сестра",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "bucătărie",
+      "ru": "кухня",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "catalog",
+      "ru": "каталог",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "model",
+      "ru": "образец; модель",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "creion",
+      "ru": "карандаш",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "albastru",
+      "ru": "синий (мужская форма или форма для одного предмета среднего рода)",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pixuri",
+      "ru": "шариковые ручки",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "astăzi",
+      "ru": "сегодня",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "întreb",
+      "ru": "я спрашиваю",
+      "note": "Настоящая форма a întreba для eu.",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vânzătorul",
+      "ru": "продавец (определённая форма)",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "despre",
+      "ru": "о; об",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "nouăsprezece",
+      "ru": "девятнадцать",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "biletul",
+      "ru": "билет (определённая форма)",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "a",
-      "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
+      "ru": "частица перед словарной формой глагола. В сочетании a citit — часть формы прошедшего времени «он прочитал или она прочитала».",
       "note": "",
       "scope": "G.A1.03",
       "source": "content/deep/A1.json"
@@ -20983,15 +21109,15 @@
     },
     {
       "word": "aici",
-      "ru": "здесь",
-      "note": "Наречие места, не изменяется. Sunt aici — Я здесь. В сочетании с движением может передавать «сюда».",
+      "ru": "здесь; сюда",
+      "note": "Место в Sunt aici — «Я здесь». При указании направления Vino aici! — «Иди сюда!»",
       "scope": "G.A1.03",
       "source": "content/deep/A1.json"
     },
     {
       "word": "am",
-      "ru": "я имею / у меня есть; в perfect compus — вспомогательная форма для eu или noi",
-      "note": "",
+      "ru": "у меня есть",
+      "note": "В настоящем времени форма a avea для eu. В прошедшем am citit может значить «я прочитал(а)» или «мы прочитали».",
       "scope": "G.A1.03",
       "source": "content/deep/A1.json"
     },
@@ -21109,8 +21235,8 @@
     },
     {
       "word": "două",
-      "ru": "две; два при среднем роде множественного числа",
-      "note": "",
+      "ru": "два или две. Форму două берут с румынскими существительными женского и среднего рода.",
+      "note": "Два стула — două scaune, две книги — două cărți.",
       "scope": "G.A1.03",
       "source": "content/deep/A1.json"
     },
@@ -21130,8 +21256,8 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
-      "note": "",
+      "ru": "они (мужской род или смешанная группа людей)",
+      "note": "В сочетании с глаголом au или sunt заменяет тех, о ком говорят. В других выражениях, например cartea ei, та же запись передаёт «её».",
       "scope": "G.A1.03",
       "source": "content/deep/A1.json"
     },
@@ -21242,7 +21368,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "В o întrebare значит «один вопрос», в o întreabă — «спрашивает её». В первом случае o — артикль, во втором — местоимение. В o să это часть формы будущего времени.",
       "note": "",
       "scope": "G.A1.03",
       "source": "content/deep/A1.json"
@@ -21256,7 +21382,7 @@
     },
     {
       "word": "pe",
-      "ru": "на; значение уточняется сочетанием",
+      "ru": "на. В o întreabă pe Irina слово pe указывает, кого спрашивают, — Ирину.",
       "note": "",
       "scope": "G.A1.03",
       "source": "content/deep/A1.json"
@@ -21305,8 +21431,8 @@
     },
     {
       "word": "sunt",
-      "ru": "я есть / они есть; являюсь / являются; нахожусь / находятся",
-      "note": "",
+      "ru": "я нахожусь; они находятся; также связывает участника с именем, ролью или признаком",
+      "note": "Одна форма настоящего времени a fi для eu и ei/ele. Участника уточняют по фразе или ситуации.",
       "scope": "G.A1.03",
       "source": "content/deep/A1.json"
     },
@@ -21368,8 +21494,8 @@
     },
     {
       "word": "întreabă",
-      "ru": "спрашивает; спроси",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Întreabă! — Спроси!",
+      "ru": "спрашивает; спрашивают; спроси",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В просьбе Întreabă! означает «Спроси!».",
       "scope": "G.A1.03",
       "source": "content/deep/A1.json"
     },
@@ -21384,6 +21510,97 @@
       "word": "și",
       "ru": "и; также",
       "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "e",
+      "ru": "есть; находится",
+      "note": "Короткая форма este.",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "astăzi",
+      "ru": "сегодня",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Iași",
+      "ru": "Яссы (город)",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Brașov",
+      "ru": "Брашов",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vecine",
+      "ru": "соседки",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "soția",
+      "ru": "жена (определённая форма)",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pantoful",
+      "ru": "туфля (определённая форма)",
+      "note": "Румынское слово мужского рода: un pantof — doi pantofi.",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pantofii",
+      "ru": "туфли (определённая форма)",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cartea",
+      "ru": "книга (определённая форма)",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cărțile",
+      "ru": "книги (определённая форма)",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "deschide",
+      "ru": "он или она открывает; открой",
+      "note": "Форма a deschide для el/ea. В просьбе Deschide! — «Открой!».",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "salută",
+      "ru": "здоровается; здороваются; поздоровайся",
+      "note": "Форма a saluta для el/ea и ei/ele. В Ana îl salută pe profesor — «Ана здоровается с преподавателем».",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "nu-i",
+      "ru": "не находится; не является",
+      "note": "В Nu-i acasă — разговорное сокращение от Nu este acasă.",
       "scope": "G.A1.03",
       "source": "content/deep/A1.json"
     },
@@ -101568,6 +101785,69 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Ana este acasă?",
+      "ru": "Ана дома?",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ana e acasă.",
+      "ru": "Ана дома.",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Paul este obosit.",
+      "ru": "Паул устал.",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ana este obosită.",
+      "ru": "Ана устала.",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Sunt profesoară.",
+      "ru": "Я преподавательница.",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Sunt în Cluj.",
+      "ru": "Я в Клуже.",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Sunt aici.",
+      "ru": "Я здесь.",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Unde este Ana?",
+      "ru": "Где Ана?",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ana este studentă.",
+      "ru": "Ана студентка.",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "Bună seara",
       "ru": "Добрый вечер",
       "note": "",
@@ -101577,6 +101857,41 @@
     {
       "word": "Bună ziua",
       "ru": "Добрый день",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "a fi",
+      "ru": "быть; находиться",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "la hotel",
+      "ru": "в гостинице",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "la curs",
+      "ru": "на занятии",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "etajul doi",
+      "ru": "второй этаж",
+      "note": "",
+      "scope": "G.A1.01",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "lângă ușă",
+      "ru": "рядом с дверью",
       "note": "",
       "scope": "G.A1.01",
       "source": "content/deep/A1.json"
@@ -101638,6 +101953,76 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Am apă.",
+      "ru": "У меня есть вода.",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Am nevoie de apă.",
+      "ru": "Мне нужна вода.",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ai doi ani.",
+      "ru": "Тебе два года.",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Maria are treizeci de ani.",
+      "ru": "Марии тридцать лет.",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Am nevoie de un ghid.",
+      "ru": "Мне нужен путеводитель.",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Noi avem o hartă.",
+      "ru": "У нас есть карта.",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ai timp?",
+      "ru": "У тебя есть время?",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Aveți o rezervare?",
+      "ru": "У вас есть бронь?",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Nu aveți o rezervare?",
+      "ru": "У вас нет брони?",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Mi-e frig.",
+      "ru": "Мне холодно.",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "am nevoie de",
       "ru": "мне нужен / нужна / нужно…",
       "note": "",
@@ -101668,6 +102053,41 @@
     {
       "word": "un an",
       "ru": "один год",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "a avea",
+      "ru": "иметь; в сочетаниях обозначает возраст или потребность",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un ghid",
+      "ru": "путеводитель или гид, в зависимости от ситуации",
+      "note": "",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "să plec",
+      "ru": "уйти (о себе)",
+      "note": "В Trebuie să plec — «Мне нужно уйти».",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "la mine",
+      "ru": "у меня; при мне",
+      "note": "В Am biletul la mine — «Билет у меня с собой».",
+      "scope": "G.A1.02",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cameră nouă",
+      "ru": "новая комната",
       "note": "",
       "scope": "G.A1.02",
       "source": "content/deep/A1.json"
@@ -101729,8 +102149,78 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Nu suntem acasă.",
+      "ru": "Мы не дома.",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Noi nu suntem acasă.",
+      "ru": "Мы не дома.",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Voi aveți timp?",
+      "ru": "У вас есть время?",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Dumneavoastră aveți timp?",
+      "ru": "У вас есть время?",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ea are chei.",
+      "ru": "У неё есть ключи.",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ea nu are chei.",
+      "ru": "У неё нет ключей.",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Scaunul este aici.",
+      "ru": "Стул здесь.",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Scaunele sunt aici.",
+      "ru": "Стулья здесь.",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Eu am timp, dar Ana nu are timp.",
+      "ru": "У меня есть время, а у Аны нет.",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "Bună ziua",
       "ru": "Добрый день",
+      "note": "",
+      "scope": "G.A1.03",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vecinul nou",
+      "ru": "новый сосед",
       "note": "",
       "scope": "G.A1.03",
       "source": "content/deep/A1.json"
