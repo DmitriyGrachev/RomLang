@@ -227,3 +227,44 @@
 - G.A2.23 `practice.o2.1`: **неверный ключ** — принимает `până la vineri`; норма `până vineri`. `practice.o3.1`, `control.o3.2`: `Am lucrat trei ore.`; `retention.lectura-aplicata`: `în` (`Începe în cinci minute`). ✅ Применено. ⏭ Полный ответ `Am lucrat trei ore.` относится к control.o3.2. В practice.o3.1 другая рамка, «Am stat acolo ___ două zile», и нужен только пропуск.
 - G.A2.03 `practice.o3.1–3`: `Mi-este`, `Ți-este foame?`, `I-e sete.` ✅ Применено.
 - G.A2.16 `practice.o3.3`: `Deocamdată nu a sosit coletul; îl aștept.` ✅ Применено.
+
+## Седьмая партия Θ3 (A2.06/24/27, B1.14/22, B2.02/03/04/05/06/09)
+
+### G.A2.06 (автор)
+- `practice.o3.1` `Telefonul său`, `practice.o3.2` `Cartea sa`, `control.o3.1` `Cheile sale`, `control.o3.2` `Bicicleta sa` — при однозначном владельце.
+- Аудирование `transferQuestions[1]`: ключ принимает `a colegei`, для пропущенного `caietul` нужно `al colegei` (**возможный неверный ключ**).
+### G.A2.24 (автор)
+- `practice.o3.2`, `retention.o3.1`: `pentru că`. Проверить естественность `Îmi pare rău de întârziere`.
+### G.A2.27 (автор)
+- `control.o2.1`: `Tot mă doare`; `practice.o3.2`: разг. `La cât trebuie să vin?`; `practice.o3.3`: `Care document trebuie să aduc?`.
+### G.B1.14 (автор)
+- `practice.o3.1`, `control.o3.1`, `retention.o3.1`: `fiindcă`, `deoarece`. `practice.o3.2`, `practice.o3.3`, `control.o3.2`: `în vreme ce`, `cât timp`.
+- Аудирование `transferQuestions[3]`: «Что предложила уставшая коллега?» → «О чём попросила…» (в записи `a cerut o pauză`).
+### G.B1.22 (автор)
+- `practice.o2.3`: `Aș vrea să modific data.`; `practice.o3.3`: `Cu respect, Andrei Popescu.`; `retention.o3.1`: `în legătură cu`, `referitor la`.
+### G.B2.02 (автор)
+- `retention.04`: разг. `verificam`; лучше явно запросить condițional perfect.
+### G.B2.03 (автор)
+- `practice.08`, `practice.16`: `că a înțeles`; `control.02`: `să citească`; `control.06`: `a uitat` (`Oare a uitat adresa?`).
+### G.B2.04 (автор)
+- `control.08`: `au văzut`; `retention.04`: `ai citit` — или явно запросить время.
+### G.B2.05/06/09 (автор)
+- G.B2.05 аудирование `questions[1]`: `prețurile materialelor`. G.B2.06 `questions[1]`: `2 anexe`; `questions[2]`: `în al doilea mesaj`. G.B2.09 `transferQuestions[0]`: `2`; `transferQuestions[3]`: `o copie a fotografiei de dinainte de renovare`.
+- G.B2.05 `control.02`: помета `vouă` рядом с `v-o amintiți` (возвратная роль v-) — уточнить.
+
+### Ревью astra B1-k
+- G.B1.14 `practice.o3.2`, `practice.o3.3`, `control.o3.2`: `pe când`. `retention.lectura-aplicata`: инструкция «Сохраните eu» допускает `eu citeam`.
+- G.B1.22 `practice.o2.3`: `Eu aș dori să modific data.`; `retention.o3.1`: `în legătură cu`.
+- G.B1.14 / G.B1.22 аудирование `questions[2]`, `transferQuestions[2]`: спрашивают, что «нужно было иметь с собой», а в записи `am pregătit` — переформулировать.
+### Ревью astra B2-a
+- G.B2.02 `practice.04`, `practice.12`, `control.08`: стяжения `n-aș fi semnat`, `n-ai fi pierdut`.
+- G.B2.02 `practice.05/06/07`, `retention.03`: рус. условие допускает гипотезу в настоящем (`Tu ai alege alt traseu`, `ar pleca`, `ați rămâne`, `ați înțelege`) — добавить явный прошлый ориентир.
+- G.B2.02 `retention.04`: разг. `verificam` (теория главы допускает imperfect в обеих частях).
+### Ревью astra A2-k
+- **G.A2.06 аудирование `transferQuestions[1]`: неверный ключ `a colegei` → `al colegei` (caietul).**
+- G.A2.06 `practice.o3.1`: `său`; `practice.o3.2`: `Radu are o carte. Cartea sa este aici.`; `control.o3.1`: `Mara are două chei. Cheile sale sunt aici.`; `control.o3.2`: `Dan are o bicicletă. Bicicleta sa este roșie.`
+- G.A2.27 `practice.o2.2`: `De cât timp vă doare?`; `retention.o2.1`: `De cât timp`; `practice.o3.2`: `La cât trebuie să vin?`.
+- G.A2.24 `control.o3.1`: инструкция требует исправить только `la` → ответ `Ne este dor de casă.` (ключ принимает `Ne e dor de casă.`).
+### Ревью astra B2-b
+- **G.B2.06 `control.10`: принять `mi-au înmânat-o`** (число подлежащего не задано).
+- G.B2.05 `control.02` prompt: `Voi «vă-o» amintiți: vouă, întâmplarea.` → `Voi «vă-o» amintiți. Глагол — a-și aminti, прямое дополнение — întâmplarea.`
