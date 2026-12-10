@@ -49011,7 +49011,7 @@
     },
     {
       "word": "tem",
-      "ru": "боюсь / боятся только в возвратной конструкции: mă tem / se tem",
+      "ru": "боюсь; обычно в возвратной конструкции: mă tem / se tem: mă tem / se tem",
       "note": "",
       "scope": "G.B2.10",
       "source": "content/deep/B2.json"
@@ -49285,6 +49285,62 @@
     {
       "word": "dificultățile",
       "ru": "трудности (определённая форма)",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "potrivit",
+      "ru": "согласно",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "asupra",
+      "ru": "над; о; на, в зависимости от конструкции",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "finanțare",
+      "ru": "финансирование",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "înscriere",
+      "ru": "регистрация; запись",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "rezervare",
+      "ru": "бронь",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "întrebare",
+      "ru": "вопрос",
+      "note": "Întrebarea → întrebării.",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "resursă",
+      "ru": "ресурс",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "dificultate",
+      "ru": "трудность",
       "note": "",
       "scope": "G.B2.10",
       "source": "content/deep/B2.json"
@@ -51187,6 +51243,20 @@
       "source": "content/deep/B2.json"
     },
     {
+      "word": "secretariat",
+      "ru": "секретариат",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "anexă",
+      "ru": "приложение к документу",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
       "word": "proiectului",
       "ru": "проекта; проекту",
       "note": "",
@@ -51582,6 +51652,209 @@
       "word": "claritate",
       "ru": "ясность",
       "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "analiză",
+      "ru": "анализ",
+      "note": "С артиклем analiza.",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "aprobare",
+      "ru": "утверждение",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "hotărâre",
+      "ru": "решение; постановление",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "informație",
+      "ru": "сведения; информация",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "tratament",
+      "ru": "лечение; обращение",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "cercetător",
+      "ru": "исследователь",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "cercetătoare",
+      "ru": "исследовательница",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "limpezime",
+      "ru": "ясность; прозрачность",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "bogăție",
+      "ru": "богатство",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "bogat",
+      "ru": "богатый",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "reducere",
+      "ru": "сокращение",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "îmbunătățire",
+      "ru": "улучшение",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "organizare",
+      "ru": "организация",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "citire",
+      "ru": "чтение",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "deschidere",
+      "ru": "открытие",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "închidere",
+      "ru": "закрытие; перекрытие",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "trimitere",
+      "ru": "отправка",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "primire",
+      "ru": "получение",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "plată",
+      "ru": "платёж; оплата",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "plătire",
+      "ru": "уплата",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "stabilire",
+      "ru": "установление",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "comparare",
+      "ru": "сравнение",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "păstrare",
+      "ru": "хранение",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "colectare",
+      "ru": "сбор",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "distribuire",
+      "ru": "распределение; раздача",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "scădere",
+      "ru": "снижение",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "număr",
+      "ru": "число; количество",
+      "note": "Numărul → numărului.",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "clarificare",
+      "ru": "уточнение",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "material",
+      "ru": "материал",
+      "note": "Materialele → materialelor.",
       "scope": "G.B2.17",
       "source": "content/deep/B2.json"
     },
@@ -103046,7 +103319,7 @@
     },
     {
       "word": "Mă gândesc la ofertă.",
-      "ru": "Я думаю о предложении",
+      "ru": "Я думаю о предложении / Я думаю о предложении.",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.10",
       "source": "content/deep/B2.json"
@@ -103067,7 +103340,7 @@
     },
     {
       "word": "Conform regulilor, accesul este liber.",
-      "ru": "Согласно правилам вход свободный",
+      "ru": "Согласно правилам вход свободный / Согласно правилам вход свободный.",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.10",
       "source": "content/deep/B2.json"
@@ -103083,6 +103356,265 @@
       "word": "Ne bazăm pe dovezi.",
       "ru": "Мы опираемся на доказательства",
       "note": "Целая фраза из разобранного примера.",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "S-a adresat comisiei.",
+      "ru": "Он обратился к комиссии.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Datorită sprijinului, am reușit.",
+      "ru": "Благодаря поддержке у нас получилось.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "A votat împotriva propunerii.",
+      "ru": "Он проголосовал против предложения.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Insistăm asupra termenului.",
+      "ru": "Мы настаиваем на сроке.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Renunț la rezervare.",
+      "ru": "Я отказываюсь от брони.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Resursa de care depindem este limitată.",
+      "ru": "Ресурс, от которого мы зависим, ограничен.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Ne adresăm noii directoare.",
+      "ru": "Мы обращаемся к новой руководительнице.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "În ciuda tuturor dificultăților, am terminat.",
+      "ru": "Несмотря на все трудности, мы закончили.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Aștept pe cineva.",
+      "ru": "Я кое-кого жду.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Ea are încredere în echipă.",
+      "ru": "Она доверяет команде.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Răspund clientului.",
+      "ru": "Я отвечаю клиенту.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Datorită echipei, am terminat.",
+      "ru": "Благодаря команде мы закончили.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Aștept autobuzul.",
+      "ru": "Я жду автобус.",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a depinde de",
+      "ru": "зависеть от",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se baza pe",
+      "ru": "опираться на",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se gândi la",
+      "ru": "думать о",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se ocupa de",
+      "ru": "заниматься чем-либо",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a fi interesat de",
+      "ru": "интересоваться чем-либо",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a renunța la",
+      "ru": "отказываться от",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a participa la",
+      "ru": "участвовать в",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se teme de",
+      "ru": "бояться",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a avea încredere în",
+      "ru": "доверять",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se referi la",
+      "ru": "относиться к; ссылаться на",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a beneficia de",
+      "ru": "пользоваться; получать",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a contribui la",
+      "ru": "вносить вклад в",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se îndoi de",
+      "ru": "сомневаться в",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a conta pe",
+      "ru": "рассчитывать на",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a insista asupra",
+      "ru": "настаивать на",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se adresa",
+      "ru": "обращаться к кому-либо",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a aștepta",
+      "ru": "ждать",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se căsători cu",
+      "ru": "вступать в брак с",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se îndrăgosti de",
+      "ru": "влюбляться в",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "în ciuda",
+      "ru": "несмотря на",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "din cauza",
+      "ru": "из-за",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "în fața",
+      "ru": "перед",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "în timpul",
+      "ru": "во время",
+      "note": "",
+      "scope": "G.B2.10",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "în urma",
+      "ru": "вследствие; по итогам",
+      "note": "",
       "scope": "G.B2.10",
       "source": "content/deep/B2.json"
     },
@@ -103382,14 +103914,14 @@
     },
     {
       "word": "Comisia a verificat documentele.",
-      "ru": "Комиссия проверила документы",
+      "ru": "Комиссия проверила документы / Комиссия проверила документы.",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.16",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Cererile se depun online.",
-      "ru": "Заявления подаются онлайн",
+      "ru": "Заявления подаются онлайн / Заявки подаются онлайн.",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.16",
       "source": "content/deep/B2.json"
@@ -103417,8 +103949,232 @@
     },
     {
       "word": "Ușa este închisă.",
-      "ru": "Дверь закрыта",
+      "ru": "Дверь закрыта / Дверь закрыта.",
       "note": "Целая фраза из разобранного примера.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Se aprobă bugetul.",
+      "ru": "Бюджет утверждают.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Se construiesc case.",
+      "ru": "Строятся дома.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Se spune că termenul s-a schimbat.",
+      "ru": "Говорят, что срок изменился.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Decizia nu a fost anunțată.",
+      "ru": "О решении не объявили.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Clădirea este administrată de asociație.",
+      "ru": "Зданием управляет товарищество.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Invitații au fost anunțați.",
+      "ru": "Приглашённых уведомили.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Sumele au fost calculate.",
+      "ru": "Суммы подсчитали.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Regula este explicată în anexă.",
+      "ru": "Правило объяснено в приложении.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Propunerile nu au fost acceptate.",
+      "ru": "Предложения не приняли.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Dosarul a fost pierdut.",
+      "ru": "Досье потеряли.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Se construiește o casă.",
+      "ru": "Строится один дом.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Se discută propunerile.",
+      "ru": "Предложения обсуждают.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Scrisoarea a fost trimisă.",
+      "ru": "Письмо отправили.",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a aproba",
+      "ru": "утверждать",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a verifica",
+      "ru": "проверять",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a depune",
+      "ru": "подавать",
+      "note": "Se depune → se depun.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a construi",
+      "ru": "строить",
+      "note": "Construiește → construiesc.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a închide",
+      "ru": "закрывать",
+      "note": "Причастие închis.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a pierde",
+      "ru": "терять",
+      "note": "Причастие pierdut.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a revizui",
+      "ru": "пересматривать",
+      "note": "Revizuit → revizuite.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a anunța",
+      "ru": "уведомлять; объявлять",
+      "note": "Anunțat → anunțată, anunțați.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a comunica",
+      "ru": "сообщать",
+      "note": "Comunicat → comunicate.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a administra",
+      "ru": "управлять",
+      "note": "Administrat → administrată.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a calcula",
+      "ru": "подсчитывать",
+      "note": "Calculat → calculate.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a explica",
+      "ru": "объяснять",
+      "note": "Explicat → explicată.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a accepta",
+      "ru": "принимать",
+      "note": "Acceptat → acceptate.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a procesa",
+      "ru": "обрабатывать",
+      "note": "Procesează совпадает у третьего лица в обоих числах настоящего.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a transmite",
+      "ru": "передавать; направлять",
+      "note": "Причастие transmis, женская форма transmisă.",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "de către",
+      "ru": "показатель исполнителя в пассиве",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a completa",
+      "ru": "заполнять",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a semna",
+      "ru": "подписывать",
+      "note": "",
+      "scope": "G.B2.16",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a înregistra",
+      "ru": "регистрировать",
+      "note": "",
       "scope": "G.B2.16",
       "source": "content/deep/B2.json"
     },
@@ -103445,7 +104201,7 @@
     },
     {
       "word": "Verificarea datelor durează o oră.",
-      "ru": "Проверка данных занимает час",
+      "ru": "Проверка данных занимает час / Проверка данных занимает час.",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.17",
       "source": "content/deep/B2.json"
@@ -103482,6 +104238,146 @@
       "word": "Verificarea datelor de către echipă continuă.",
       "ru": "Проверка данных командой продолжается",
       "note": "Целая фраза из разобранного примера.",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Reducerea consumului este obiectivul.",
+      "ru": "Сокращение потребления — цель.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Îmbunătățirea accesului cere timp.",
+      "ru": "Улучшение доступа требует времени.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Organizarea întâlnirii revine secretariatului.",
+      "ru": "Организация встречи возложена на секретариат.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Citirea raportului este obligatorie.",
+      "ru": "Чтение отчёта обязательно.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Închiderea străzii afectează traseul.",
+      "ru": "Перекрытие улицы влияет на маршрут.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Trimiterea invitațiilor începe mâine.",
+      "ru": "Рассылка приглашений начинается завтра.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Plata se face online.",
+      "ru": "Оплата производится онлайн.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am observat scăderea numărului de cereri.",
+      "ru": "Мы заметили снижение числа заявок.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Claritatea instrucțiunilor este importantă.",
+      "ru": "Ясность инструкций важна.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Costurile au crescut.",
+      "ru": "Расходы выросли.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Propunerea colegilor a fost analizată.",
+      "ru": "Предложение коллег рассмотрели.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Decizia a fost publicată.",
+      "ru": "Решение опубликовали.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Claritatea instrucțiunilor ne ajută.",
+      "ru": "Ясность инструкций нам помогает.",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Verificarea datelor",
+      "ru": "Проверка данных",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a evalua",
+      "ru": "оценивать",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a verifica",
+      "ru": "проверять",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a crește",
+      "ru": "расти",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a analiza",
+      "ru": "анализировать",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "până joi",
+      "ru": "к четвергу; до четверга",
+      "note": "",
+      "scope": "G.B2.17",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "până miercuri",
+      "ru": "к среде; до среды",
+      "note": "",
       "scope": "G.B2.17",
       "source": "content/deep/B2.json"
     },

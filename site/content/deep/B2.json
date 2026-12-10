@@ -11094,7 +11094,7 @@
         "key": "usage",
         "title": "Выберите модель по роли",
         "body": [
-          "Ответить можно человеку или на вопрос. Группа clientului обозначает адресата, la întrebare — стимул для ответа. С вопросом возможна и рамка răspund întrebării. В Îi mulțumesc colegei форма îi заранее указывает на адресата и повторяет дательный colegei.",
+          "Ответить можно человеку или на вопрос. Группа clientului обозначает адресата, la întrebare — стимул для ответа. С вопросом возможна и рамка răspund întrebării (дательный без предлога; книжный, административный стиль). В обычной речи и нейтральном тексте чаще răspund la întrebare. Обе рамки правильны. В Îi mulțumesc colegei форма îi заранее указывает на адресата и повторяет дательный colegei.",
           "Предлог может задавать обстоятельство всей фразы: conform regulilor указывает норму, din cauza ploii — причину, în ciuda ploii — препятствие, вопреки которому что-то произошло. Таблица показывает, как построить и такие группы."
         ]
       },
@@ -11111,7 +11111,7 @@
         "title": "Границы и регистр",
         "body": [
           "У одного глагола могут быть несколько рамок. Răspunde de materiale означает «отвечает за материалы», răspunde cu un zâmbet — «отвечает улыбкой», а răspunde clientului называет адресата. В discutăm programul программа — прямое дополнение; discutăm despre program представляет её как тему разговора.",
-          "Conform regulilor и conform cu regulile допустимы в письменной речи. С cu действует обычный винительный; без cu conform требует дательного. Для благоприятной причины естественно datorită sprijinului, для неблагоприятной в нейтральном тексте обычно выбирают din cauza întârzierii. Значение причины и требуемый падеж проверяются отдельно."
+          "Conform regulilor и conform cu regulile допустимы. С cu действует обычный винительный; без cu conform требует дательного. Для благоприятной причины естественно datorită sprijinului, для неблагоприятной в нейтральном тексте обычно выбирают din cauza întârzierii. Значение причины и требуемый падеж проверяются отдельно."
         ]
       },
       {
@@ -11126,8 +11126,8 @@
         "key": "depth",
         "title": "Как проверить новое слово",
         "body": [
-          "Найдите в словаре нужное значение и проверьте примеры с целым дополнением. Запишите шаблон с cineva («кто-то»), ceva («что-то») или cuiva («кому-то»). Подставьте новое слово: a contribui la ceva → a contribui la renovare. Затем задайте вопрос La ce a contribuit? и попробуйте относительный оборот renovarea la care a contribuit. В обоих случаях la остаётся при связи с глаголом. Для a insista найдите отдельно a insista asupra unui punct и a insista pe un punct.",
-          "В записке о проекте разберите, какие вопросы решает каждое сочетание: Conform regulamentului, asociația răspunde de iluminat. Locatarii se adresează comisiei și participă la vot. Правила дают основание для утверждения, освещение — предмет ответственности, комиссия — адресат обращения, голосование — мероприятие. Если нужно назвать автора решения, добавьте отдельное предложение: Comisia decide. Форма comisiei в первой фразе говорит только о том, к кому обратились.",
+          "Найдите в словаре нужное значение и проверьте примеры с целым дополнением. Запишите шаблон с cineva («кто-то»), ceva («что-то») или cuiva («кому-то»). Подставьте новое слово: a contribui la ceva → a contribui la renovare. Затем задайте вопрос La ce a contribuit? и попробуйте относительный оборот renovarea la care a contribuit. В обоих случаях la остаётся при связи с глаголом. Для a insista сравните a insista asupra unui punct (нейтральная и официальная норма) и a insista pe un punct (разговорный вариант: в деловом тексте выбирайте asupra).",
+          "В записке о проекте разберите, какие вопросы решает каждое сочетание: Conform regulamentului, asociația răspunde de iluminat. Locatarii se adresează comisiei și participă la vot. Правила дают основание для утверждения, освещение — предмет ответственности, комиссия — адресат обращения, голосование — мероприятие. Если нужно назвать автора решения, добавьте отдельное предложение: Comisia decide. Форма comisiei в Locatarii se adresează comisiei говорит только о том, к кому обратились.",
           "Проверьте редактуру с новым существительным. Замените sprijinul на finanțarea в двух рамках: datorită finanțării, ne bazăm pe finanțare. Подсказка для нового женского слова: сопоставьте o finanțare и unei finanțări, затем постройте определённую форму finanțării. В ne bazăm pe această finanțare уточнение această указывает на конкретное финансирование. Наконец, проверьте, передаёт ли фраза уже полученную помощь или ожидаемую опору: первую можно представить как причину результата, а вторую — как условие плана."
         ]
       }
@@ -11616,7 +11616,7 @@
         "answers": [
           "pe"
         ],
-        "explanation": "În Ne bazăm pe dovezi форма ne входит в возвратное a se baza, а pe соединяет глагол с опорой. Здесь эту роль играют доказательства, выраженные словом dovezi.",
+        "explanation": "În Ne bazăm pe dovezi форма ne входит в возвратное a se baza, а pe соединяет глагол с опорой. Опорой здесь служат доказательства: pe dovezi.",
         "hint": "Какой предлог связывает a se baza с тем, на что опираются?"
       },
       {
@@ -11748,7 +11748,7 @@
         "answers": [
           "asupra"
         ],
-        "explanation": "В Insistăm asupra termenului предлог asupra управляет родительным termenului. Существует и рамка a insista pe, но с ней потребовалась бы форма termenul, а здесь её менять не просят.",
+        "explanation": "В Insistăm asupra termenului предлог asupra управляет родительным termenului. Существует и более разговорная рамка a insista pe, но с ней потребовалась бы форма termenul, а здесь её менять не просят.",
         "hint": "Посмотрите на -ului в termenului. Какой предлог совместим с этой формой в рамке «настаивать на»?"
       },
       {
@@ -12183,7 +12183,7 @@
       },
       {
         "ro": "tem",
-        "ru": "боюсь / боятся только в возвратной конструкции: mă tem / se tem"
+        "ru": "боюсь; обычно в возвратной конструкции: mă tem / se tem: mă tem / se tem"
       },
       {
         "ro": "Îi",
@@ -19948,7 +19948,7 @@
         "rows": [
           [
             "-are",
-            "У многих глаголов на -a найдите форму действия и добавьте -a к существительному.",
+            "У многих глаголов на -a у глаголов на -a замените -a на -are (a analiza → analizare), затем добавьте артикль -a: analizarea.",
             "a analiza → analizare → analizarea datelor; a aproba → aprobare → aprobarea bugetului; a organiza → organizarea întâlnirii"
           ],
           [
@@ -19979,7 +19979,7 @@
           [
             "-itate / -ime / -ie",
             "Проверьте словарную форму свойства и изменение основы.",
-            "clar → claritate; limpede → limpezime; măiestru → măiestrie"
+            "clar → claritate; limpede → limpezime; bogat → bogăție"
           ]
         ]
       },
@@ -20225,7 +20225,7 @@
       {
         "wrong": "Echipa va verifica datele de joi.",
         "right": "Echipa va verifica datele până joi.",
-        "why": "Până joi задаёт крайний срок. De joi возможно при отсчёте с четверга или в названии вроде raportul de joi."
+        "why": "Фраза с de joi грамматична, но значит «данные за четверг». Până joi задаёт крайний срок. De joi возможно при отсчёте с четверга или в названии вроде raportul de joi."
       },
       {
         "wrong": "Crescând costurilor ne preocupă.",
@@ -20234,7 +20234,7 @@
       }
     ],
     "selfExplanation": [
-      "Costurile au crescut. Acest lucru ne preocupă. În «Creșterea costurilor ne preocupă», ce grupă ocupă locul subiectului?",
+      "Costurile au crescut. Acest lucru ne preocupă. În «Creșterea costurilor ne preocupă», ce grup nominal ocupă locul subiectului?",
       "Înlocuiește «Numărul cererilor a scăzut. Am observat acest lucru» cu o singură frază care începe cu «Am observat». Ce formă primește numărul?",
       "«S-a decis verificarea dosarelor până luni.» Cine verifică și când se ia decizia? Marchează ce lipsește, apoi redactează o instrucțiune cu responsabil și termen."
     ],
@@ -21317,12 +21317,12 @@
         "ru": "ясность; прозрачность"
       },
       {
-        "ro": "măiestrie",
-        "ru": "мастерство"
+        "ro": "bogăție",
+        "ru": "богатство"
       },
       {
-        "ro": "măiestru",
-        "ru": "искусный"
+        "ro": "bogat",
+        "ru": "богатый"
       },
       {
         "ro": "reducere",
