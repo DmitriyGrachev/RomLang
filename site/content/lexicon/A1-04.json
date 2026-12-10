@@ -432,7 +432,7 @@
   {
     "id": "LX.A1.0336",
     "lemma": "mouse",
-    "stress": "móuse",
+    "stress": "mouse",
     "ru": "компьютерная мышь",
     "pos": "noun",
     "level": "A1",
@@ -868,8 +868,8 @@
   },
   {
     "id": "LX.A1.0355",
-    "lemma": "sandală",
-    "stress": "sandálă",
+    "lemma": "sanda",
+    "stress": "sandá",
     "ru": "сандалия; босоножка",
     "pos": "noun",
     "level": "A1",
@@ -877,7 +877,7 @@
     "noun": {
       "gender": "f",
       "plural": "sandale",
-      "definite": "sandala"
+      "definite": "sandaua"
     },
     "example": {
       "ro": "Vara port sandale.",
@@ -1120,7 +1120,7 @@
     "id": "LX.A1.0368",
     "lemma": "clasă",
     "stress": "clásă",
-    "ru": "класс (группа учеников или помещение); класс (категория)",
+    "ru": "класс (год обучения, группа учеников или помещение)",
     "pos": "noun",
     "level": "A1",
     "theme": "study",
@@ -1386,22 +1386,22 @@
   },
   {
     "id": "LX.A1.0379",
-    "lemma": "rechizită",
-    "stress": "rechizítă",
-    "ru": "школьная принадлежность; канцелярская принадлежность",
+    "lemma": "rechizite",
+    "stress": "rechizíte",
+    "ru": "школьные принадлежности",
     "pos": "noun",
     "level": "A1",
     "theme": "study",
     "noun": {
       "gender": "f",
       "plural": "rechizite",
-      "definite": "rechizita"
+      "definite": "rechizitele"
     },
     "example": {
       "ro": "În ghiozdan am toate rechizitele pentru școală.",
       "ru": "В рюкзаке у меня все школьные принадлежности."
     },
-    "note": "Чаще употребляется во множественном числе: rechizite școlare."
+    "note": "В этом значении употребляется во множественном числе. Rechizite școlare — «школьные принадлежности»."
   },
   {
     "id": "LX.A1.0380",
@@ -1713,8 +1713,8 @@
       "definite": "marțea"
     },
     "example": {
-      "ro": "Marți am un curs de română.",
-      "ru": "Во вторник у меня занятие по румынскому."
+      "ro": "Azi e marți.",
+      "ru": "Сегодня вторник."
     },
     "note": "Marți — «во вторник», marțea — «по вторникам» при регулярном действии.",
     "chapterIds": [
@@ -1758,8 +1758,8 @@
       "definite": "miercurea"
     },
     "example": {
-      "ro": "Miercuri lucrăm până la ora cinci.",
-      "ru": "В среду мы работаем до пяти."
+      "ro": "Azi e miercuri.",
+      "ru": "Сегодня среда."
     },
     "note": "Miercuri — «в среду», miercurea — «по средам» при регулярном действии.",
     "chapterIds": [
@@ -1858,7 +1858,7 @@
   {
     "id": "LX.A1.0400",
     "lemma": "weekend",
-    "stress": "weekénd",
+    "stress": "wéekend",
     "ru": "выходные (суббота и воскресенье); уик-энд",
     "pos": "noun",
     "level": "A1",
@@ -2068,7 +2068,7 @@
   {
     "id": "LX.A1.0410",
     "lemma": "rucsac",
-    "stress": "rucsác",
+    "stress": "rúcsac",
     "ru": "рюкзак",
     "pos": "noun",
     "level": "A1",
@@ -2198,7 +2198,7 @@
   {
     "id": "LX.A1.0416",
     "lemma": "director",
-    "stress": "directór",
+    "stress": "diréctor",
     "ru": "директор; руководитель",
     "pos": "noun",
     "level": "A1",

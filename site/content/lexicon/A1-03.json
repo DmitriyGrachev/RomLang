@@ -503,8 +503,8 @@
     "level": "A1",
     "theme": "grammar-words",
     "example": {
-      "ro": "Unde e telefonul tău?",
-      "ru": "Где твой телефон?"
+      "ro": "Telefonul acesta este al tău?",
+      "ru": "Этот телефон твой?"
     },
     "note": "Форма зависит от рода и числа предмета: telefonul tău, cartea ta, pantofii tăi, cărțile tale.",
     "chapterIds": [
@@ -745,7 +745,7 @@
     "theme": "home",
     "noun": {
       "gender": "n",
-      "plural": "aragazuri",
+      "plural": "aragaze",
       "definite": "aragazul"
     },
     "example": {
@@ -1003,14 +1003,7 @@
       "ro": "Etichetez cutia cu adresa ta.",
       "ru": "Я наклеиваю на коробку этикетку с твоим адресом."
     },
-    "note": "Глагол a eticheta и существительное eticheta («этикетка» с определённым артиклем) пишутся одинаково.",
-    "chapterIds": [
-      "G.A1.10",
-      "G.B2.07",
-      "G.B2.11",
-      "G.B2.13",
-      "G.B2.16"
-    ]
+    "note": "Глагол a eticheta и существительное eticheta («этикетка» с определённым артиклем) пишутся одинаково."
   },
   {
     "id": "LX.A1.0242",
@@ -1122,7 +1115,7 @@
   {
     "id": "LX.A1.0247",
     "lemma": "saltea",
-    "stress": "saltéa",
+    "stress": "salteá",
     "ru": "матрас",
     "pos": "noun",
     "level": "A1",
@@ -1277,7 +1270,7 @@
   {
     "id": "LX.A1.0255",
     "lemma": "handbal",
-    "stress": "handbál",
+    "stress": "hándbal",
     "ru": "гандбол",
     "pos": "noun",
     "level": "A1",
@@ -1391,7 +1384,7 @@
       "ro": "Joc șah cu bunicul meu.",
       "ru": "Я играю в шахматы с дедушкой."
     },
-    "note": "Название игры употребляется в единственном числе. Мн. ч. șahuri относится к угрозам королю."
+    "note": "Șahuri — шахи королю или комплекты шахмат."
   },
   {
     "id": "LX.A1.0261",
@@ -1415,7 +1408,7 @@
   {
     "id": "LX.A1.0262",
     "lemma": "volei",
-    "stress": "voléi",
+    "stress": "vólei",
     "ru": "волейбол",
     "pos": "noun",
     "level": "A1",
@@ -1580,7 +1573,8 @@
     "example": {
       "ro": "A căzut grindină ieri.",
       "ru": "Вчера был град."
-    }
+    },
+    "note": "Редкая форма множественного числа — grindine."
   },
   {
     "id": "LX.A1.0271",
@@ -1742,7 +1736,8 @@
     "example": {
       "ro": "Dimineața e răcoare în parc.",
       "ru": "Утром в парке прохладно."
-    }
+    },
+    "note": "Редкая форма множественного числа — răcori."
   },
   {
     "id": "LX.A1.0279",
@@ -1916,14 +1911,18 @@
     "lemma": "dublu",
     "stress": "dúblu",
     "ru": "двойной; удвоенный",
-    "pos": "num",
+    "pos": "adj",
     "level": "A1",
     "theme": "numbers-measure",
     "example": {
       "ro": "Vreau un espresso dublu.",
       "ru": "Я хочу двойной эспрессо."
     },
-    "note": "Формы согласования: dublu, dublă, dubli, duble."
+    "adj": {
+      "f": "dublă",
+      "mpl": "dubli",
+      "fpl": "duble"
+    }
   },
   {
     "id": "LX.A1.0288",
