@@ -55108,7 +55108,7 @@
     },
     {
       "word": "întrebat",
-      "ru": "спросивший; в am întrebat — я спросил(а)",
+      "ru": "причастие a întreba «спрашивать». Am întrebat — я спросил(а) или мы спросили",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
@@ -55129,21 +55129,21 @@
     },
     {
       "word": "spus",
-      "ru": "сказанный; в mi-a spus — он / она сказал(а) мне",
+      "ru": "причастие a spune «говорить». Mi-a spus — он или она сказал(а) мне",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
     },
     {
       "word": "cerut",
-      "ru": "попросивший / потребовавший; в mi-a cerut — попросил(а) меня",
+      "ru": "причастие a cere «просить, требовать». Mi-a cerut — он или она попросил(а) меня",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
     },
     {
       "word": "veni",
-      "ru": "прийти; после aș — я бы пришёл / пришла",
+      "ru": "краткий инфинитив a veni «приходить». Va veni — он или она придёт",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
@@ -55171,7 +55171,7 @@
     },
     {
       "word": "rugat",
-      "ru": "попросивший; в ne-a rugat — он / она попросил(а) нас",
+      "ru": "причастие a ruga «просить». Ne-a rugat — он или она попросил(а) нас",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
@@ -55185,7 +55185,7 @@
     },
     {
       "word": "explicat",
-      "ru": "объяснённый; в a explicat — объяснил(а)",
+      "ru": "причастие a explica «объяснять». A explicat — он или она объяснил(а)",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
@@ -55199,14 +55199,14 @@
     },
     {
       "word": "primit",
-      "ru": "полученный; в am primit — я получил(а)",
+      "ru": "причастие a primi «получать». A primit — он или она получил(а)",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
     },
     {
       "word": "ca",
-      "ru": "как; в ca … să — вводит цель / зависимую конструкцию",
+      "ru": "как. В ca noi să verificăm вводит часть с явно названным исполнителем noi",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
@@ -55234,7 +55234,7 @@
     },
     {
       "word": "promis",
-      "ru": "обещанный; в a promis — обещал(а)",
+      "ru": "причастие a promite «обещать». A promis — он или она обещал(а)",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
@@ -55248,14 +55248,14 @@
     },
     {
       "word": "recomandat",
-      "ru": "рекомендованный; в a recomandat — рекомендовал(а)",
+      "ru": "причастие a recomanda «рекомендовать». A recomandat — он или она рекомендовал(а)",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
     },
     {
       "word": "comparăm",
-      "ru": "мы сравниваем — prezent",
+      "ru": "мы сравниваем",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
@@ -55283,7 +55283,7 @@
     },
     {
       "word": "rezervat",
-      "ru": "забронированный; в am rezervat — я забронировал(а)",
+      "ru": "причастие a rezerva «бронировать». Ai rezervat — ты забронировал(а)",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
@@ -55297,7 +55297,7 @@
     },
     {
       "word": "Verificați",
-      "ru": "вы проверяете; проверьте; проверенные — по конструкции",
+      "ru": "вы проверяете или проверьте, по контексту",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
@@ -55318,7 +55318,49 @@
     },
     {
       "word": "refuzat",
-      "ru": "отказавший; отклонённый — по конструкции",
+      "ru": "причастие a refuza «отказываться, отклонять». A refuzat — он или она отказался или отказалась",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "dacă",
+      "ru": "ли в косвенном общем вопросе, если в условии",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "acolo",
+      "ru": "там",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "cursul",
+      "ru": "курс занятий, определённая форма",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "echipa",
+      "ru": "команда, определённая форма",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "lucrează",
+      "ru": "он или она работает, они работают",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "confirmarea",
+      "ru": "подтверждение, определённая форма",
       "note": "",
       "scope": "G.B2.14",
       "source": "content/deep/B2.json"
@@ -55339,7 +55381,7 @@
     },
     {
       "word": "fie",
-      "ru": "форма a fi после să: чтобы он / она / они был(и)",
+      "ru": "форма a fi для третьего лица единственного или множественного числа после să. Să fie închis — чтобы было закрыто, а в e posibil să fie închis — возможно, закрыто",
       "note": "",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
@@ -55353,7 +55395,7 @@
     },
     {
       "word": "verificăm",
-      "ru": "мы проверяем; să verificăm — чтобы мы проверили",
+      "ru": "мы проверяем. Să verificăm — зависимая форма. Trebuie să verificăm — нам надо проверить",
       "note": "",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
@@ -55423,14 +55465,14 @@
     },
     {
       "word": "ar",
-      "ru": "вспомогательный элемент условного: он / она / они бы",
+      "ru": "вспомогательный элемент условного наклонения третьего лица обоих чисел",
       "note": "",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Se",
-      "ru": "возвратная частица; также участвует в безличных и пассивных конструкциях",
+      "ru": "безударное местоимение для возвратных и некоторых безличных или пассивных конструкций. Se pare că — похоже, что",
       "note": "",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
@@ -55444,7 +55486,7 @@
     },
     {
       "word": "plecat",
-      "ru": "ушедший / уехавший; в am plecat — я ушёл / уехал",
+      "ru": "причастие a pleca «уходить, уезжать». A plecat — он или она ушёл или ушла",
       "note": "",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
@@ -55472,14 +55514,14 @@
     },
     {
       "word": "Datele",
-      "ru": "данные; даты — по контексту",
+      "ru": "данные. В другом контексте — даты. Определённая форма множественного числа",
       "note": "",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
     },
     {
       "word": "primit",
-      "ru": "полученный; в am primit — я получил(а)",
+      "ru": "причастие a primi «получать». A primit — он или она получил(а)",
       "note": "",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
@@ -55549,7 +55591,7 @@
     },
     {
       "word": "ca",
-      "ru": "как; в ca … să — вводит цель / зависимую конструкцию",
+      "ru": "как. В ca echipa să reușească вводит часть с подлежащим echipa",
       "note": "",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
@@ -55605,7 +55647,49 @@
     },
     {
       "word": "s-a",
-      "ru": "se + a: возвратная частица и вспомогательный элемент прошедшего времени",
+      "ru": "se + вспомогательное a в прошедшем. Termenul s-a schimbat — срок изменился",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "căzut",
+      "ru": "причастие a cădea «падать». A căzut — он, она или предмет упал(а)",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "păstrați",
+      "ru": "вы сохраняете. Este recomandabil să păstrați copia — рекомендуется сохранить копию",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ajunge",
+      "ru": "доходить, прибывать. Să ajungă — зависимая форма третьего лица",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "valabil",
+      "ru": "действительный, сохраняющий силу",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "formularul",
+      "ru": "бланк, форма с определённым артиклем",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "tendință",
+      "ru": "тенденция",
       "note": "",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
@@ -56592,7 +56676,7 @@
     },
     {
       "word": "întâlnit",
-      "ru": "встретившийся / встреченный; am întâlnit — я встретил(а)",
+      "ru": "причастие a întâlni «встречать». Am întâlnit — я встретил(а) или мы встретили",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56606,28 +56690,28 @@
     },
     {
       "word": "sunat",
-      "ru": "позвонивший; в ai sunat — ты позвонил(а)",
+      "ru": "причастие a suna «звонить». Ai sunat — ты позвонил(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "le-am",
-      "ru": "le + am: «им / их» и вспомогательный элемент для eu / noi",
+      "ru": "le + am. Le может обозначать «им» в дательном либо прямое дополнение женского или среднего рода во множественном числе. Am соответствует eu или noi",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "i-am",
-      "ru": "i + am: «ему / ей» и вспомогательный элемент для eu / noi",
+      "ru": "i + am. I может значить «ему или ей» либо заменять винительное дополнение мужского рода во множественном числе",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "întârziat",
-      "ru": "опоздавший; в am întârziat — я опоздал(а)",
+      "ru": "причастие a întârzia «опаздывать». A întârziat — он или она опоздал(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56641,7 +56725,7 @@
     },
     {
       "word": "surprins",
-      "ru": "удивлённый; в m-a surprins — удивил меня",
+      "ru": "причастие a surprinde «удивлять». M-a surprins — он меня удивил, она меня удивила или это меня удивило",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56655,14 +56739,14 @@
     },
     {
       "word": "explicat",
-      "ru": "объяснённый; в a explicat — объяснил(а)",
+      "ru": "причастие a explica «объяснять». A explicat — он или она объяснил(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "ni-l",
-      "ru": "нам его; сочетание дательного и винительного клитиков",
+      "ru": "нам его. Дательное ni и винительное l",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56676,21 +56760,21 @@
     },
     {
       "word": "trimis",
-      "ru": "отправленный; в a trimis — отправил(а)",
+      "ru": "причастие a trimite «отправлять». A trimis — он или она отправил(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "citit-o",
-      "ru": "прочитал(а) её; форма participiu + клитик o",
+      "ru": "прочитал(а) её или прочитали её, в сочетании с am. Причастие citit и клитика o",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "întâlnit-o",
-      "ru": "встретил(а) её; форма participiu + клитик o",
+      "ru": "встретил(а) её или встретили её, в сочетании с am. Причастие întâlnit и клитика o",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56732,7 +56816,7 @@
     },
     {
       "word": "scris",
-      "ru": "написанный; în scris — письменно",
+      "ru": "причастие a scrie «писать». A scris — он или она написал(а). În scris — письменно",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56746,21 +56830,21 @@
     },
     {
       "word": "i-au",
-      "ru": "ему / ей + вспомогательный au; например i-au spus — ему / ей сказали",
+      "ru": "i + au. I может обозначать «ему или ей» либо заменять винительное дополнение мужского рода во множественном числе",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "invitat",
-      "ru": "приглашённый; в am invitat — пригласил(а)",
+      "ru": "причастие a invita «приглашать». A invitat — он или она пригласил(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "analizat",
-      "ru": "проанализированный; в am analizat — проанализировал(а)",
+      "ru": "причастие a analiza «анализировать». A analizat — он или она проанализировал(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56774,7 +56858,7 @@
     },
     {
       "word": "cerut",
-      "ru": "попросивший / потребовавший; в mi-a cerut — попросил(а) меня",
+      "ru": "причастие a cere «просить, требовать». I-am cerut detalii — я попросил(а) или мы попросили у него или у неё подробности",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56795,7 +56879,7 @@
     },
     {
       "word": "văzut",
-      "ru": "увиденный; в am văzut — я увидел(а)",
+      "ru": "причастие a vedea «видеть». A văzut — он или она видел(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56830,7 +56914,7 @@
     },
     {
       "word": "discutat",
-      "ru": "обсуждённый; в am discutat — я обсуждал(а)",
+      "ru": "причастие a discuta «обсуждать». A discutat — он или она обсуждал(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56844,28 +56928,28 @@
     },
     {
       "word": "întrebat",
-      "ru": "спросивший; в am întrebat — я спросил(а)",
+      "ru": "причастие a întreba «спрашивать». A întrebat — он или она спросил(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Lor",
-      "ru": "им; их — по конструкции",
+      "ru": "им в позиции дательного адресата. После существительного также «их», например planul lor",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "promis",
-      "ru": "обещанный; в a promis — обещал(а)",
+      "ru": "причастие a promite «обещать». A promis — он или она обещал(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
     {
       "word": "refuzat",
-      "ru": "отказавший; отклонённый — по конструкции",
+      "ru": "причастие a refuza «отказываться, отклонять». A refuzat — он или она отказался или отказалась",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56914,7 +56998,7 @@
     },
     {
       "word": "comparat",
-      "ru": "сопоставленный; в am comparat — я сравнил(а)",
+      "ru": "причастие a compara «сравнивать». A comparat — он или она сравнил(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -56956,7 +57040,77 @@
     },
     {
       "word": "citit",
-      "ru": "прочитанный; am citit — я прочитал(а)",
+      "ru": "причастие a citi «читать». A citit — он или она прочитал(а)",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "l-au",
+      "ru": "l + au, «его» при прямом дополнении мужского или среднего рода в единственном числе",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "v-am",
+      "ru": "vă + am, например v-am scris — я написал(а) вам или мы вам написали",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ți-am",
+      "ru": "ți + am, например ți-am scris — я написал(а) тебе или мы тебе написали",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "întârzierea",
+      "ru": "опоздание или задержка, определённая форма",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Maria",
+      "ru": "Мария, женское имя",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "detalii",
+      "ru": "подробности",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "confirmat",
+      "ru": "причастие a confirma «подтверждать»",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "lista",
+      "ru": "список, определённая форма",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "repetați",
+      "ru": "вы повторяете или повторите, по контексту",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "răspuns",
+      "ru": "ответ. Также причастие a răspunde «отвечать», например a răspuns — он или она ответил(а)",
       "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
@@ -116030,6 +116184,111 @@
       "source": "content/deep/B2.json"
     },
     {
+      "word": "A confirmat că a primit lista.",
+      "ru": "Он подтвердил, что получил список.",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "M-a întrebat dacă am primit lista.",
+      "ru": "Он спросил меня, получил ли я список.",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "A întrebat când începe cursul.",
+      "ru": "Он спросил, когда начинается курс.",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "A explicat de ce întârzie.",
+      "ru": "Он объяснил, почему опаздывает.",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Ne-a cerut să verificăm adresa.",
+      "ru": "Он попросил нас проверить адрес.",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "A cerut ca noi să verificăm.",
+      "ru": "Он попросил, чтобы проверили мы.",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "A spus că era acolo.",
+      "ru": "Он сказал, что был там.",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Ne-a recomandat să așteptăm confirmarea.",
+      "ru": "Он порекомендовал нам дождаться подтверждения.",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Nu sunt sigur că a refuzat.",
+      "ru": "Я не уверен, что она отказалась.",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Sunt sigur că nu a refuzat.",
+      "ru": "Я уверен, что она не отказалась.",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a doua zi",
+      "ru": "на следующий день, считая от названного события",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a locui",
+      "ru": "жить, проживать",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a răspunde de",
+      "ru": "отвечать за что-либо",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a verifica",
+      "ru": "проверять",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a confirma",
+      "ru": "подтверждать",
+      "note": "",
+      "scope": "G.B2.14",
+      "source": "content/deep/B2.json"
+    },
+    {
       "word": "Este posibil să fie închis.",
       "ru": "Возможно, закрыто",
       "note": "Целая фраза из разобранного примера.",
@@ -116082,6 +116341,139 @@
       "word": "Din câte știu, programul rămâne valabil.",
       "ru": "Насколько мне известно, расписание действует",
       "note": "Целая фраза из разобранного примера.",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Probabil că e închis.",
+      "ru": "Вероятно, закрыто.",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Nu trebuie să pleci.",
+      "ru": "Тебе не нужно уходить.",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Este obligatoriu să completați formularul.",
+      "ru": "Вы должны заполнить форму.",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Datele sugerează o schimbare.",
+      "ru": "Данные позволяют предположить изменение.",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "E posibil să fi căzut.",
+      "ru": "Возможно, он упал.",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "E posibil să nu fi primit mesajul.",
+      "ru": "Возможно, он не получил сообщение.",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Poate veni mâine.",
+      "ru": "Он может прийти завтра.",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Poate că vine mâine.",
+      "ru": "Может быть, он придёт завтра.",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "O fi plecat deja.",
+      "ru": "Наверное, он уже ушёл.",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "O fi lucrând acum.",
+      "ru": "Наверное, он сейчас работает.",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "să apară",
+      "ru": "зависимая форма a apărea «появляться» для el, ea, ei, ele",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Pe baza datelor",
+      "ru": "на основании данных",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "În principiu",
+      "ru": "в принципе, в целом по основному вопросу",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "După câte știu",
+      "ru": "насколько мне известно",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a sugera",
+      "ru": "подсказывать, наводить на мысль",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a garanta",
+      "ru": "гарантировать",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a lucra",
+      "ru": "работать. Lucrând — герундий, форма для описания процесса в O fi lucrând acum",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a reuși",
+      "ru": "удаваться, добиваться успеха",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a completa",
+      "ru": "заполнять",
+      "note": "",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
     },
@@ -116621,6 +117013,104 @@
       "word": "Documentele le-am trimis.",
       "ru": "Документы я отправил",
       "note": "Целая фраза из разобранного примера.",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am citit cartea ieri.",
+      "ru": "Я прочитал книгу вчера.",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Ție ți-am scris, nu lui.",
+      "ru": "Я написал тебе, а не ему.",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Lor le-am trimis documentele.",
+      "ru": "Им я отправил документы.",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Oferta am analizat-o deja.",
+      "ru": "Предложение я уже проанализировал.",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Pe ele le-am văzut.",
+      "ru": "Их я видел.",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Vouă v-am trimis mesajul.",
+      "ru": "Вам я отправил сообщение.",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "S-a schimbat data, ceea ce ne obligă să refacem planul.",
+      "ru": "Дата изменилась, и из-за этого нам придётся переделать план.",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Întârzierea, care ne-a surprins, a schimbat programul.",
+      "ru": "Опоздание, которое нас удивило, изменило расписание.",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Firma Alfa a contactat firma Beta. Firma Beta a refuzat oferta.",
+      "ru": "Фирма «Альфа» связалась с фирмой «Бета». Фирма «Бета» отклонила предложение.",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Rezultatele le-am comparat.",
+      "ru": "Результаты я сравнил.",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ceea ce",
+      "ru": "то, что. После запятой может подхватывать целый факт",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "pe cineva",
+      "ru": "кого-либо при прямом дополнении, например a suna pe cineva — позвонить кому-либо",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a schimba",
+      "ru": "менять",
+      "note": "",
+      "scope": "G.B2.18",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a analiza",
+      "ru": "анализировать",
+      "note": "",
       "scope": "G.B2.18",
       "source": "content/deep/B2.json"
     },
