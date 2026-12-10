@@ -1,1 +1,2132 @@
-[]
+[
+  {
+    "id": "LX.A2.0445",
+    "lemma": "localnic",
+    "stress": "locálnic",
+    "ru": "местный, здешний",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "people",
+    "adj": {
+      "f": "localnică",
+      "mpl": "localnici",
+      "fpl": "localnice"
+    },
+    "example": {
+      "ro": "Am întrebat un pescar localnic.",
+      "ru": "Мы спросили местного рыбака."
+    }
+  },
+  {
+    "id": "LX.A2.0446",
+    "lemma": "necunoscut",
+    "stress": "necunoscút",
+    "ru": "неизвестный; незнакомый",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "people",
+    "adj": {
+      "f": "necunoscută",
+      "mpl": "necunoscuți",
+      "fpl": "necunoscute"
+    },
+    "example": {
+      "ro": "Am primit un mesaj de la un număr necunoscut.",
+      "ru": "Мне пришло сообщение с неизвестного номера."
+    },
+    "chapterIds": [
+      "G.A2.02",
+      "G.A2.10",
+      "G.A2.18",
+      "G.A2.26",
+      "G.B1.02",
+      "G.B1.10",
+      "G.B1.18",
+      "G.B1.26",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A2.0447",
+    "lemma": "occidental",
+    "stress": "occidentál",
+    "ru": "западный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "people",
+    "adj": {
+      "f": "occidentală",
+      "mpl": "occidentali",
+      "fpl": "occidentale"
+    },
+    "example": {
+      "ro": "Am citit o carte despre Europa Occidentală.",
+      "ru": "Я прочитал книгу о Западной Европе."
+    }
+  },
+  {
+    "id": "LX.A2.0448",
+    "lemma": "oponent",
+    "stress": "oponént",
+    "ru": "оппонент; противник",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "oponenți",
+      "definite": "oponentul"
+    },
+    "example": {
+      "ro": "Oponentul meu nu a fost de acord cu propunerea.",
+      "ru": "Мой оппонент не согласился с предложением."
+    }
+  },
+  {
+    "id": "LX.A2.0449",
+    "lemma": "orfan",
+    "stress": "orfán",
+    "ru": "сирота",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "orfani",
+      "definite": "orfanul"
+    },
+    "example": {
+      "ro": "Bunica a avut grijă de doi orfani.",
+      "ru": "Бабушка заботилась о двух сиротах."
+    },
+    "note": "В женском роде — orfană."
+  },
+  {
+    "id": "LX.A2.0450",
+    "lemma": "oriental",
+    "stress": "orientál",
+    "ru": "восточный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "people",
+    "adj": {
+      "f": "orientală",
+      "mpl": "orientali",
+      "fpl": "orientale"
+    },
+    "example": {
+      "ro": "În magazin cântă muzică orientală.",
+      "ru": "В магазине звучит восточная музыка."
+    }
+  },
+  {
+    "id": "LX.A2.0451",
+    "lemma": "parizian",
+    "stress": "parizián",
+    "ru": "парижский",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "people",
+    "adj": {
+      "f": "pariziană",
+      "mpl": "parizieni",
+      "fpl": "pariziene"
+    },
+    "example": {
+      "ro": "Ne-am întâlnit într-o cafenea pariziană.",
+      "ru": "Мы встретились в одном парижском кафе."
+    }
+  },
+  {
+    "id": "LX.A2.0452",
+    "lemma": "pensionar",
+    "stress": "pensionár",
+    "ru": "пенсионер",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "pensionari",
+      "definite": "pensionarul"
+    },
+    "example": {
+      "ro": "Pensionarii au reducere la muzeu.",
+      "ru": "Для пенсионеров в музее действует скидка."
+    }
+  },
+  {
+    "id": "LX.A2.0453",
+    "lemma": "rival",
+    "stress": "rivál",
+    "ru": "соперник",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "rivali",
+      "definite": "rivalul"
+    },
+    "example": {
+      "ro": "Rivalul meu a câștigat cursa.",
+      "ru": "Мой соперник выиграл забег."
+    }
+  },
+  {
+    "id": "LX.A2.0454",
+    "lemma": "românește",
+    "stress": "românéște",
+    "ru": "по-румынски",
+    "pos": "adv",
+    "level": "A2",
+    "theme": "people",
+    "example": {
+      "ro": "La serviciu vorbim românește.",
+      "ru": "На работе мы говорим по-румынски."
+    },
+    "chapterIds": [
+      "G.A2.19",
+      "G.B1.12"
+    ]
+  },
+  {
+    "id": "LX.A2.0455",
+    "lemma": "șofer",
+    "stress": "șofér",
+    "ru": "водитель; шофёр",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "șoferi",
+      "definite": "șoferul"
+    },
+    "example": {
+      "ro": "Șoferul a oprit la semafor.",
+      "ru": "Водитель остановился на светофоре."
+    },
+    "chapterIds": [
+      "G.A2.04",
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.A2.0456",
+    "lemma": "tânără",
+    "stress": "tấnără",
+    "ru": "молодая женщина; девушка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "tinere",
+      "definite": "tânăra"
+    },
+    "example": {
+      "ro": "O tânără ne-a arătat drumul spre gară.",
+      "ru": "Девушка показала нам дорогу к вокзалу."
+    }
+  },
+  {
+    "id": "LX.A2.0457",
+    "lemma": "urmaș",
+    "stress": "urmáș",
+    "ru": "потомок; преемник",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "urmași",
+      "definite": "urmașul"
+    },
+    "example": {
+      "ro": "Urmașii lui locuiesc încă în același sat.",
+      "ru": "Его потомки до сих пор живут в том же селе."
+    }
+  },
+  {
+    "id": "LX.A2.0458",
+    "lemma": "voluntariat",
+    "stress": "voluntariát",
+    "ru": "волонтёрство",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "people",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "voluntariatul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Fac voluntariat la un adăpost pentru animale.",
+      "ru": "Я работаю волонтёром в приюте для животных."
+    }
+  },
+  {
+    "id": "LX.A2.0459",
+    "lemma": "analogic",
+    "stress": "analógic",
+    "ru": "аналоговый; основанный на аналогии",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "science-tech",
+    "adj": {
+      "f": "analogică",
+      "mpl": "analogici",
+      "fpl": "analogice"
+    },
+    "example": {
+      "ro": "Bunicul încă folosește un aparat foto analogic.",
+      "ru": "Дедушка до сих пор пользуется аналоговым фотоаппаратом."
+    }
+  },
+  {
+    "id": "LX.A2.0460",
+    "lemma": "antenă",
+    "stress": "anténă",
+    "ru": "антенна; усик (у насекомых)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "antene",
+      "definite": "antena"
+    },
+    "example": {
+      "ro": "Antena televizorului este pe acoperiș.",
+      "ru": "Телевизионная антенна находится на крыше."
+    }
+  },
+  {
+    "id": "LX.A2.0461",
+    "lemma": "biochimie",
+    "stress": "biochimíe",
+    "ru": "биохимия",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "biochimia",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Sora mea studiază biochimia la facultate.",
+      "ru": "Моя сестра изучает биохимию в университете."
+    }
+  },
+  {
+    "id": "LX.A2.0462",
+    "lemma": "biologie",
+    "stress": "biologíe",
+    "ru": "биология",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "biologii",
+      "definite": "biologia"
+    },
+    "example": {
+      "ro": "La biologie învățăm despre plante.",
+      "ru": "На биологии мы изучаем растения."
+    },
+    "note": "В значении школьного предмета обычно употребляется в единственном числе."
+  },
+  {
+    "id": "LX.A2.0463",
+    "lemma": "calibra",
+    "stress": "calibrá",
+    "ru": "калибровать; настраивать измерительный прибор",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "calibrez",
+      "el": "calibrează",
+      "participle": "calibrat"
+    },
+    "example": {
+      "ro": "Trebuie să calibrez cântarul înainte să-l folosesc.",
+      "ru": "Мне нужно откалибровать весы перед использованием."
+    }
+  },
+  {
+    "id": "LX.A2.0464",
+    "lemma": "capta",
+    "stress": "captá",
+    "ru": "улавливать; привлекать (внимание)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "captez",
+      "el": "captează",
+      "participle": "captat"
+    },
+    "example": {
+      "ro": "Antena captează semnalul radio.",
+      "ru": "Антенна улавливает радиосигнал."
+    }
+  },
+  {
+    "id": "LX.A2.0465",
+    "lemma": "chimie",
+    "stress": "chimíe",
+    "ru": "химия",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "chimii",
+      "definite": "chimia"
+    },
+    "example": {
+      "ro": "La chimie am făcut un experiment simplu.",
+      "ru": "На химии мы провели простой эксперимент."
+    },
+    "note": "В значении школьного предмета обычно употребляется в единственном числе."
+  },
+  {
+    "id": "LX.A2.0466",
+    "lemma": "cifru",
+    "stress": "cífru",
+    "ru": "шифр; код замка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "cifruri",
+      "definite": "cifrul"
+    },
+    "example": {
+      "ro": "Am uitat cifrul de la lacăt.",
+      "ru": "Я забыл код от замка."
+    }
+  },
+  {
+    "id": "LX.A2.0467",
+    "lemma": "cod",
+    "stress": "cod",
+    "ru": "код; свод законов",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "coduri",
+      "definite": "codul"
+    },
+    "example": {
+      "ro": "Introdu codul primit prin SMS.",
+      "ru": "Введи код из СМС."
+    }
+  },
+  {
+    "id": "LX.A2.0468",
+    "lemma": "comunicație",
+    "stress": "comunicáție",
+    "ru": "связь (техническая); коммуникация",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "comunicații",
+      "definite": "comunicația"
+    },
+    "example": {
+      "ro": "Furtuna a întrerupt comunicațiile pe insulă.",
+      "ru": "Буря нарушила связь на острове."
+    },
+    "note": "Для общения между людьми обычно употребляют comunicare."
+  },
+  {
+    "id": "LX.A2.0469",
+    "lemma": "digital",
+    "stress": "digitál",
+    "ru": "цифровой",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "science-tech",
+    "adj": {
+      "f": "digitală",
+      "mpl": "digitali",
+      "fpl": "digitale"
+    },
+    "example": {
+      "ro": "Mi-am cumpărat un ceas digital.",
+      "ru": "Я купил себе цифровые часы."
+    }
+  },
+  {
+    "id": "LX.A2.0470",
+    "lemma": "ecran",
+    "stress": "ecrán",
+    "ru": "экран",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "ecrane",
+      "definite": "ecranul"
+    },
+    "example": {
+      "ro": "Pe ecran apare un mesaj de eroare.",
+      "ru": "На экране появляется сообщение об ошибке."
+    },
+    "chapterIds": [
+      "G.A2.25",
+      "G.B2.03",
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.A2.0471",
+    "lemma": "electric",
+    "stress": "eléctric",
+    "ru": "электрический",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "science-tech",
+    "adj": {
+      "f": "electrică",
+      "mpl": "electrici",
+      "fpl": "electrice"
+    },
+    "example": {
+      "ro": "Merg la serviciu cu o bicicletă electrică.",
+      "ru": "Я езжу на работу на электровелосипеде."
+    }
+  },
+  {
+    "id": "LX.A2.0472",
+    "lemma": "electricitate",
+    "stress": "electricitáte",
+    "ru": "электричество; электроэнергия",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "electricitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "După furtună, satul a rămas fără electricitate.",
+      "ru": "После бури село осталось без электричества."
+    }
+  },
+  {
+    "id": "LX.A2.0473",
+    "lemma": "electronic",
+    "stress": "electrónic",
+    "ru": "электронный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "science-tech",
+    "adj": {
+      "f": "electronică",
+      "mpl": "electronici",
+      "fpl": "electronice"
+    },
+    "example": {
+      "ro": "Am primit biletul în format electronic.",
+      "ru": "Я получил билет в электронном виде."
+    }
+  },
+  {
+    "id": "LX.A2.0474",
+    "lemma": "emite",
+    "stress": "emíte",
+    "ru": "излучать; вещать; выдавать (документ)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "III",
+      "eu": "emit",
+      "el": "emite",
+      "participle": "emis"
+    },
+    "example": {
+      "ro": "Postul de radio emite și noaptea.",
+      "ru": "Радиостанция вещает и ночью."
+    }
+  },
+  {
+    "id": "LX.A2.0475",
+    "lemma": "energie",
+    "stress": "energíe",
+    "ru": "энергия; силы",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "energii",
+      "definite": "energia"
+    },
+    "example": {
+      "ro": "Panourile solare produc energie electrică.",
+      "ru": "Солнечные панели вырабатывают электроэнергию."
+    }
+  },
+  {
+    "id": "LX.A2.0476",
+    "lemma": "fizică",
+    "stress": "fízică",
+    "ru": "физика",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "fizica",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Mâine avem o oră de fizică.",
+      "ru": "Завтра у нас урок физики."
+    }
+  },
+  {
+    "id": "LX.A2.0477",
+    "lemma": "geometrie",
+    "stress": "geometríe",
+    "ru": "геометрия",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "geometrii",
+      "definite": "geometria"
+    },
+    "example": {
+      "ro": "La geometrie desenăm triunghiuri.",
+      "ru": "На геометрии мы чертим треугольники."
+    },
+    "note": "Множественное число употребляется, например, при сравнении разных геометрий."
+  },
+  {
+    "id": "LX.A2.0478",
+    "lemma": "imprimantă",
+    "stress": "imprimántă",
+    "ru": "принтер",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "imprimante",
+      "definite": "imprimanta"
+    },
+    "example": {
+      "ro": "Imprimanta nu mai are hârtie.",
+      "ru": "В принтере закончилась бумага."
+    },
+    "chapterIds": [
+      "G.A2.25",
+      "G.B2.06",
+      "G.B2.22"
+    ]
+  },
+  {
+    "id": "LX.A2.0479",
+    "lemma": "internet",
+    "stress": "internét",
+    "ru": "интернет",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "internetul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Nu avem internet în cameră.",
+      "ru": "У нас в комнате нет интернета."
+    }
+  },
+  {
+    "id": "LX.A2.0480",
+    "lemma": "matematică",
+    "stress": "matemátică",
+    "ru": "математика",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "matematici",
+      "definite": "matematica"
+    },
+    "example": {
+      "ro": "La matematică am rezolvat două probleme.",
+      "ru": "На математике мы решили две задачи."
+    },
+    "note": "В значении школьного предмета употребляется в единственном числе."
+  },
+  {
+    "id": "LX.A2.0481",
+    "lemma": "memorie",
+    "stress": "memórie",
+    "ru": "память",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "memorii",
+      "definite": "memoria"
+    },
+    "example": {
+      "ro": "Am scris numărul din memorie.",
+      "ru": "Я записал номер по памяти."
+    },
+    "note": "Во множественном числе memorii может также значить «мемуары».",
+    "chapterIds": [
+      "G.A2.02",
+      "G.A2.10",
+      "G.A2.18",
+      "G.A2.26",
+      "G.B1.02",
+      "G.B1.10",
+      "G.B1.18",
+      "G.B1.26",
+      "G.B2.15",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.A2.0482",
+    "lemma": "parolă",
+    "stress": "parólă",
+    "ru": "пароль",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "parole",
+      "definite": "parola"
+    },
+    "example": {
+      "ro": "Am uitat parola de la cont.",
+      "ru": "Я забыл пароль от аккаунта."
+    },
+    "chapterIds": [
+      "G.A2.13",
+      "G.B2.01"
+    ]
+  },
+  {
+    "id": "LX.A2.0483",
+    "lemma": "rețea",
+    "stress": "rețeá",
+    "ru": "сеть",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "rețele",
+      "definite": "rețeaua"
+    },
+    "example": {
+      "ro": "Telefonul s-a conectat la rețeaua Wi-Fi.",
+      "ru": "Телефон подключился к сети Wi-Fi."
+    }
+  },
+  {
+    "id": "LX.A2.0484",
+    "lemma": "semnal",
+    "stress": "semnál",
+    "ru": "сигнал",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "semnale",
+      "definite": "semnalul"
+    },
+    "example": {
+      "ro": "În lift nu am semnal la telefon.",
+      "ru": "В лифте у меня телефон не ловит сеть."
+    }
+  },
+  {
+    "id": "LX.A2.0485",
+    "lemma": "seta",
+    "stress": "setá",
+    "ru": "настраивать; устанавливать (параметр)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "setez",
+      "el": "setează",
+      "participle": "setat"
+    },
+    "example": {
+      "ro": "Setez alarma pentru ora șapte.",
+      "ru": "Я ставлю будильник на семь."
+    }
+  },
+  {
+    "id": "LX.A2.0486",
+    "lemma": "amanet",
+    "stress": "amanét",
+    "ru": "залог; ломбард",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "amaneturi",
+      "definite": "amanetul"
+    },
+    "example": {
+      "ro": "A lăsat ceasul la amanet.",
+      "ru": "Он оставил часы в залог в ломбарде."
+    }
+  },
+  {
+    "id": "LX.A2.0487",
+    "lemma": "ambala",
+    "stress": "ambalá",
+    "ru": "упаковывать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "ambalez",
+      "el": "ambalează",
+      "participle": "ambalat"
+    },
+    "example": {
+      "ro": "Puteți să ambalați cadoul, vă rog?",
+      "ru": "Не могли бы вы упаковать подарок?"
+    }
+  },
+  {
+    "id": "LX.A2.0488",
+    "lemma": "avantajos",
+    "stress": "avantajós",
+    "ru": "выгодный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "avantajoasă",
+      "mpl": "avantajoși",
+      "fpl": "avantajoase"
+    },
+    "example": {
+      "ro": "Am găsit un preț avantajos pentru baterii.",
+      "ru": "Я нашёл батарейки по выгодной цене."
+    }
+  },
+  {
+    "id": "LX.A2.0489",
+    "lemma": "bacșiș",
+    "stress": "bacșíș",
+    "ru": "чаевые",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "bacșișuri",
+      "definite": "bacșișul"
+    },
+    "example": {
+      "ro": "Am lăsat un bacșiș la restaurant.",
+      "ru": "Я оставил чаевые в ресторане."
+    }
+  },
+  {
+    "id": "LX.A2.0490",
+    "lemma": "bonificație",
+    "stress": "bonificáție",
+    "ru": "скидка; премия",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "bonificații",
+      "definite": "bonificația"
+    },
+    "example": {
+      "ro": "Primim o bonificație dacă plătim impozitul la timp.",
+      "ru": "Мы получим скидку, если заплатим налог вовремя."
+    }
+  },
+  {
+    "id": "LX.A2.0491",
+    "lemma": "casierie",
+    "stress": "casieríe",
+    "ru": "касса (место оплаты)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "casierii",
+      "definite": "casieria"
+    },
+    "example": {
+      "ro": "Biletele se plătesc la casierie.",
+      "ru": "Билеты оплачивают в кассе."
+    }
+  },
+  {
+    "id": "LX.A2.0492",
+    "lemma": "chiriaș",
+    "stress": "chiriáș",
+    "ru": "арендатор; квартиросъёмщик",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "m",
+      "plural": "chiriași",
+      "definite": "chiriașul"
+    },
+    "example": {
+      "ro": "Chiriașul plătește chiria pe întâi.",
+      "ru": "Квартиросъёмщик платит за жильё первого числа."
+    }
+  },
+  {
+    "id": "LX.A2.0493",
+    "lemma": "comercializa",
+    "stress": "comercializá",
+    "ru": "продавать; сбывать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "comercializez",
+      "el": "comercializează",
+      "participle": "comercializat"
+    },
+    "example": {
+      "ro": "Firma comercializează produse locale.",
+      "ru": "Фирма продаёт местные продукты."
+    }
+  },
+  {
+    "id": "LX.A2.0494",
+    "lemma": "comision",
+    "stress": "comisión",
+    "ru": "комиссия (плата за услугу)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "comisioane",
+      "definite": "comisionul"
+    },
+    "example": {
+      "ro": "Banca cere un comision pentru transfer.",
+      "ru": "Банк берёт комиссию за перевод."
+    },
+    "note": "Комиссия в значении группы людей — comisie."
+  },
+  {
+    "id": "LX.A2.0495",
+    "lemma": "contravaloare",
+    "stress": "contravaloáre",
+    "ru": "денежный эквивалент; стоимость к оплате",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "contravalori",
+      "definite": "contravaloarea"
+    },
+    "example": {
+      "ro": "Firma îmi plătește contravaloarea biletului.",
+      "ru": "Фирма возмещает мне стоимость билета."
+    }
+  },
+  {
+    "id": "LX.A2.0496",
+    "lemma": "convenabil",
+    "stress": "convenábil",
+    "ru": "удобный; подходящий; выгодный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "convenabilă",
+      "mpl": "convenabili",
+      "fpl": "convenabile"
+    },
+    "example": {
+      "ro": "Am găsit o cameră la un preț convenabil.",
+      "ru": "Я нашёл комнату по подходящей цене."
+    }
+  },
+  {
+    "id": "LX.A2.0497",
+    "lemma": "costisitor",
+    "stress": "costisitór",
+    "ru": "дорогостоящий; затратный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "costisitoare",
+      "mpl": "costisitori",
+      "fpl": "costisitoare"
+    },
+    "example": {
+      "ro": "Reparația mașinii a fost costisitoare.",
+      "ru": "Ремонт машины обошёлся дорого."
+    }
+  },
+  {
+    "id": "LX.A2.0498",
+    "lemma": "credit",
+    "stress": "crédit",
+    "ru": "кредит; зачётная единица",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "credite",
+      "definite": "creditul"
+    },
+    "example": {
+      "ro": "Am luat un credit de la bancă.",
+      "ru": "Я взял кредит в банке."
+    }
+  },
+  {
+    "id": "LX.A2.0499",
+    "lemma": "cumpăni",
+    "stress": "cumpăní",
+    "ru": "взвешивать (обдумывать); уравновешивать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "cumpănesc",
+      "el": "cumpănește",
+      "participle": "cumpănit"
+    },
+    "example": {
+      "ro": "Mai cumpănesc puțin înainte să cumpăr mașina.",
+      "ru": "Я ещё немного подумаю, прежде чем покупать машину."
+    },
+    "note": "В повседневной речи часто говорят mă mai gândesc."
+  },
+  {
+    "id": "LX.A2.0500",
+    "lemma": "cumpărător",
+    "stress": "cumpărătór",
+    "ru": "покупатель",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "m",
+      "plural": "cumpărători",
+      "definite": "cumpărătorul"
+    },
+    "example": {
+      "ro": "Cumpărătorul a cerut bonul.",
+      "ru": "Покупатель попросил чек."
+    }
+  },
+  {
+    "id": "LX.A2.0501",
+    "lemma": "datorie",
+    "stress": "datoríe",
+    "ru": "долг (денежный); обязанность",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "datorii",
+      "definite": "datoria"
+    },
+    "example": {
+      "ro": "Am plătit ultima datorie la bancă.",
+      "ru": "Я погасил последний долг перед банком."
+    }
+  },
+  {
+    "id": "LX.A2.0502",
+    "lemma": "debitor",
+    "stress": "debitór",
+    "ru": "должник; дебитор",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "m",
+      "plural": "debitori",
+      "definite": "debitorul"
+    },
+    "example": {
+      "ro": "Debitorul trebuie să dea banii înapoi.",
+      "ru": "Должник должен вернуть деньги."
+    }
+  },
+  {
+    "id": "LX.A2.0503",
+    "lemma": "deconta",
+    "stress": "decontá",
+    "ru": "возмещать расходы; производить расчёт",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "decontez",
+      "el": "decontează",
+      "participle": "decontat"
+    },
+    "example": {
+      "ro": "Firma îmi decontează drumul cu trenul.",
+      "ru": "Фирма возмещает мне расходы на поездку на поезде."
+    }
+  },
+  {
+    "id": "LX.A2.0504",
+    "lemma": "depozit",
+    "stress": "depózit",
+    "ru": "склад; банковский вклад; отложение",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "depozite",
+      "definite": "depozitul"
+    },
+    "example": {
+      "ro": "Firma are un depozit la marginea orașului.",
+      "ru": "У фирмы есть склад на окраине города."
+    },
+    "chapterIds": [
+      "G.A2.11",
+      "G.B2.13"
+    ]
+  },
+  {
+    "id": "LX.A2.0505",
+    "lemma": "economic",
+    "stress": "económic",
+    "ru": "экономический; экономичный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "economică",
+      "mpl": "economici",
+      "fpl": "economice"
+    },
+    "example": {
+      "ro": "Mașina aceasta este economică: consumă puțin.",
+      "ru": "Эта машина экономичная: она расходует мало топлива."
+    }
+  },
+  {
+    "id": "LX.A2.0506",
+    "lemma": "economii",
+    "stress": "economíi",
+    "ru": "сбережения; накопления",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "economii",
+      "definite": "economiile"
+    },
+    "example": {
+      "ro": "Am folosit economiile ca să cumpăr o mașină.",
+      "ru": "Я потратил сбережения на покупку машины."
+    },
+    "note": "В значении накопленных денег употребляется множественное число."
+  },
+  {
+    "id": "LX.A2.0507",
+    "lemma": "haină",
+    "stress": "háină",
+    "ru": "одежда; предмет одежды; верхняя одежда",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "haine",
+      "definite": "haina"
+    },
+    "example": {
+      "ro": "Haina aceasta îmi este prea mică.",
+      "ru": "Эта куртка мне мала."
+    },
+    "chapterIds": [
+      "G.A2.22",
+      "G.B1.26",
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.A2.0508",
+    "lemma": "impozit",
+    "stress": "impózit",
+    "ru": "налог",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "impozite",
+      "definite": "impozitul"
+    },
+    "example": {
+      "ro": "Am plătit impozitul pe casă.",
+      "ru": "Я заплатил налог на дом."
+    }
+  },
+  {
+    "id": "LX.A2.0509",
+    "lemma": "îmblănit",
+    "stress": "îmblănít",
+    "ru": "отделанный мехом; на меху",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "îmblănită",
+      "mpl": "îmblăniți",
+      "fpl": "îmblănite"
+    },
+    "example": {
+      "ro": "Iarna port o geacă îmblănită.",
+      "ru": "Зимой я ношу куртку на меху."
+    }
+  },
+  {
+    "id": "LX.A2.0510",
+    "lemma": "încasa",
+    "stress": "încasá",
+    "ru": "получать (деньги); взимать (плату)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "încasez",
+      "el": "încasează",
+      "participle": "încasat"
+    },
+    "example": {
+      "ro": "Magazinul încasează banii la livrare.",
+      "ru": "Магазин принимает оплату при доставке."
+    }
+  },
+  {
+    "id": "LX.A2.0511",
+    "lemma": "mărunțiș",
+    "stress": "mărunțíș",
+    "ru": "мелочь; мелкая вещь",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "mărunțișuri",
+      "definite": "mărunțișul"
+    },
+    "example": {
+      "ro": "Ai mărunțiș pentru automat?",
+      "ru": "У тебя есть мелочь для автомата?"
+    },
+    "note": "О деньгах обычно говорят в единственном числе. Множественное число часто означает мелкие вещи."
+  },
+  {
+    "id": "LX.A2.0512",
+    "lemma": "ofertă",
+    "stress": "ofértă",
+    "ru": "предложение; спецпредложение",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "oferte",
+      "definite": "oferta"
+    },
+    "example": {
+      "ro": "Oferta pentru pensiune este valabilă până vineri.",
+      "ru": "Предложение по размещению в пансионе действует до пятницы."
+    },
+    "chapterIds": [
+      "G.A2.22",
+      "G.B1.04",
+      "G.B1.10",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.27",
+      "G.B2.02",
+      "G.B2.08",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.21",
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.A2.0513",
+    "lemma": "plată",
+    "stress": "plátă",
+    "ru": "оплата; платёж",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "plăți",
+      "definite": "plata"
+    },
+    "example": {
+      "ro": "Pot face plata cu cardul?",
+      "ru": "Можно оплатить картой?"
+    },
+    "chapterIds": [
+      "G.A2.08",
+      "G.B1.26",
+      "G.B2.12",
+      "G.B2.17",
+      "G.B2.23",
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.A2.0514",
+    "lemma": "restanță",
+    "stress": "restánță",
+    "ru": "задолженность; несданный экзамен",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "restanțe",
+      "definite": "restanța"
+    },
+    "example": {
+      "ro": "Am o restanță la plata chiriei.",
+      "ru": "У меня задолженность по квартплате."
+    }
+  },
+  {
+    "id": "LX.A2.0515",
+    "lemma": "supermarket",
+    "stress": "supermárket",
+    "ru": "супермаркет",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "supermarketuri",
+      "definite": "supermarketul"
+    },
+    "example": {
+      "ro": "Cumpăr lapte de la supermarket.",
+      "ru": "Я покупаю молоко в супермаркете."
+    },
+    "chapterIds": [
+      "G.A2.15"
+    ]
+  },
+  {
+    "id": "LX.A2.0516",
+    "lemma": "tarabă",
+    "stress": "tarábă",
+    "ru": "прилавок; торговый лоток",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "tarabe",
+      "definite": "taraba"
+    },
+    "example": {
+      "ro": "Am luat roșii de la prima tarabă din piață.",
+      "ru": "Я купил помидоры у первого прилавка на рынке."
+    },
+    "chapterIds": [
+      "G.A2.15"
+    ]
+  },
+  {
+    "id": "LX.A2.0517",
+    "lemma": "valută",
+    "stress": "valútă",
+    "ru": "иностранная валюта",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "valute",
+      "definite": "valuta"
+    },
+    "example": {
+      "ro": "Aici poți schimba valută.",
+      "ru": "Здесь можно обменять иностранную валюту."
+    }
+  },
+  {
+    "id": "LX.A2.0518",
+    "lemma": "vânzare",
+    "stress": "vânzáre",
+    "ru": "продажа; сбыт",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "vânzări",
+      "definite": "vânzarea"
+    },
+    "example": {
+      "ro": "Apartamentul este de vânzare.",
+      "ru": "Квартира продаётся."
+    }
+  },
+  {
+    "id": "LX.A2.0519",
+    "lemma": "vinde",
+    "stress": "vínde",
+    "ru": "продавать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "III",
+      "eu": "vând",
+      "el": "vinde",
+      "participle": "vândut"
+    },
+    "example": {
+      "ro": "Aici se vând fructe proaspete.",
+      "ru": "Здесь продаются свежие фрукты."
+    },
+    "note": "Se vinde / se vând передаёт «продаётся / продаются».",
+    "chapterIds": [
+      "G.A2.19",
+      "G.B1.12",
+      "G.B2.08"
+    ]
+  },
+  {
+    "id": "LX.A2.0520",
+    "lemma": "agresor",
+    "stress": "agresór",
+    "ru": "нападающий; агрессор",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "agresori",
+      "definite": "agresorul"
+    },
+    "example": {
+      "ro": "Poliția l-a prins pe agresor.",
+      "ru": "Полиция поймала нападавшего."
+    }
+  },
+  {
+    "id": "LX.A2.0521",
+    "lemma": "amenda",
+    "stress": "amendá",
+    "ru": "штрафовать; вносить поправки",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "amendez",
+      "el": "amendează",
+      "participle": "amendat"
+    },
+    "example": {
+      "ro": "Poliția îi amendează pe șoferii care parchează aici.",
+      "ru": "Полиция штрафует водителей, которые паркуются здесь."
+    }
+  },
+  {
+    "id": "LX.A2.0522",
+    "lemma": "amendă",
+    "stress": "améndă",
+    "ru": "штраф",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "amenzi",
+      "definite": "amenda"
+    },
+    "example": {
+      "ro": "Am primit o amendă pentru parcare.",
+      "ru": "Я получил штраф за парковку."
+    }
+  },
+  {
+    "id": "LX.A2.0523",
+    "lemma": "asigurare",
+    "stress": "asiguráre",
+    "ru": "страхование; страховка; заверение",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "asigurări",
+      "definite": "asigurarea"
+    },
+    "example": {
+      "ro": "Am făcut o asigurare pentru mașină.",
+      "ru": "Я оформил страховку на машину."
+    }
+  },
+  {
+    "id": "LX.A2.0524",
+    "lemma": "aviz",
+    "stress": "avíz",
+    "ru": "заключение; уведомление; согласование",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "avize",
+      "definite": "avizul"
+    },
+    "example": {
+      "ro": "Pentru lucrare avem nevoie de un aviz de la primărie.",
+      "ru": "Для проведения работ нам нужно согласование от мэрии."
+    },
+    "chapterIds": [
+      "G.A2.16",
+      "G.B2.08"
+    ]
+  },
+  {
+    "id": "LX.A2.0525",
+    "lemma": "avocat",
+    "stress": "avocát",
+    "ru": "адвокат",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "avocați",
+      "definite": "avocatul"
+    },
+    "example": {
+      "ro": "Vreau să vorbesc cu un avocat.",
+      "ru": "Я хочу поговорить с адвокатом."
+    }
+  },
+  {
+    "id": "LX.A2.0526",
+    "lemma": "civil",
+    "stress": "civíl",
+    "ru": "гражданский; штатский",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "society-law",
+    "adj": {
+      "f": "civilă",
+      "mpl": "civili",
+      "fpl": "civile"
+    },
+    "example": {
+      "ro": "Au făcut cununia civilă la primărie.",
+      "ru": "Они зарегистрировали брак в мэрии."
+    }
+  },
+  {
+    "id": "LX.A2.0527",
+    "lemma": "fura",
+    "stress": "furá",
+    "ru": "красть; воровать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "fur",
+      "el": "fură",
+      "participle": "furat"
+    },
+    "example": {
+      "ro": "Cineva mi-a furat telefonul.",
+      "ru": "Кто-то украл мой телефон."
+    }
+  },
+  {
+    "id": "LX.A2.0528",
+    "lemma": "furt",
+    "stress": "furt",
+    "ru": "кража",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "furturi",
+      "definite": "furtul"
+    },
+    "example": {
+      "ro": "Am anunțat furtul la poliție.",
+      "ru": "Я сообщил о краже в полицию."
+    }
+  },
+  {
+    "id": "LX.A2.0529",
+    "lemma": "hoț",
+    "stress": "hoț",
+    "ru": "вор",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "hoți",
+      "definite": "hoțul"
+    },
+    "example": {
+      "ro": "Hoțul a luat banii din geantă.",
+      "ru": "Вор взял деньги из сумки."
+    }
+  },
+  {
+    "id": "LX.A2.0530",
+    "lemma": "ilegal",
+    "stress": "ilegál",
+    "ru": "незаконный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "society-law",
+    "adj": {
+      "f": "ilegală",
+      "mpl": "ilegali",
+      "fpl": "ilegale"
+    },
+    "example": {
+      "ro": "Clădirea a fost vândută printr-o tranzacție ilegală.",
+      "ru": "Здание продали по незаконной сделке."
+    }
+  },
+  {
+    "id": "LX.A2.0531",
+    "lemma": "incendiu",
+    "stress": "incéndiu",
+    "ru": "пожар",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "incendii",
+      "definite": "incendiul"
+    },
+    "example": {
+      "ro": "Pompierii au stins incendiul.",
+      "ru": "Пожарные потушили пожар."
+    }
+  },
+  {
+    "id": "LX.A2.0532",
+    "lemma": "inculpat",
+    "stress": "inculpát",
+    "ru": "обвиняемый (по уголовному делу)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "inculpați",
+      "definite": "inculpatul"
+    },
+    "example": {
+      "ro": "Inculpatul a venit la tribunal cu avocatul său.",
+      "ru": "Обвиняемый пришёл в суд со своим адвокатом."
+    }
+  },
+  {
+    "id": "LX.A2.0533",
+    "lemma": "infractor",
+    "stress": "infractór",
+    "ru": "преступник; правонарушитель",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "infractori",
+      "definite": "infractorul"
+    },
+    "example": {
+      "ro": "Poliția l-a prins pe infractor în gară.",
+      "ru": "Полиция поймала преступника на вокзале."
+    }
+  },
+  {
+    "id": "LX.A2.0534",
+    "lemma": "jaf",
+    "stress": "jaf",
+    "ru": "ограбление; грабёж",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "jafuri",
+      "definite": "jaful"
+    },
+    "example": {
+      "ro": "A avut loc un jaf la bancă.",
+      "ru": "В банке произошло ограбление."
+    }
+  },
+  {
+    "id": "LX.A2.0535",
+    "lemma": "jefui",
+    "stress": "jefuí",
+    "ru": "грабить; ограбить",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "jefuiesc",
+      "el": "jefuiește",
+      "participle": "jefuit"
+    },
+    "example": {
+      "ro": "Doi oameni au jefuit magazinul.",
+      "ru": "Двое ограбили магазин."
+    }
+  },
+  {
+    "id": "LX.A2.0536",
+    "lemma": "judeca",
+    "stress": "judecá",
+    "ru": "судить; рассматривать дело; оценивать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "I",
+      "eu": "judec",
+      "el": "judecă",
+      "participle": "judecat"
+    },
+    "example": {
+      "ro": "Tribunalul judecă acest caz luni.",
+      "ru": "Суд рассматривает это дело в понедельник."
+    }
+  },
+  {
+    "id": "LX.A2.0537",
+    "lemma": "judecător",
+    "stress": "judecătór",
+    "ru": "судья",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "judecători",
+      "definite": "judecătorul"
+    },
+    "example": {
+      "ro": "Judecătorul a ascultat ambele părți.",
+      "ru": "Судья выслушал обе стороны."
+    }
+  },
+  {
+    "id": "LX.A2.0538",
+    "lemma": "legal",
+    "stress": "legál",
+    "ru": "законный; правовой",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "society-law",
+    "adj": {
+      "f": "legală",
+      "mpl": "legali",
+      "fpl": "legale"
+    },
+    "example": {
+      "ro": "Ai dreptul legal să ceri o copie a contractului.",
+      "ru": "У тебя есть законное право запросить копию договора."
+    }
+  },
+  {
+    "id": "LX.A2.0539",
+    "lemma": "legitim",
+    "stress": "legitím",
+    "ru": "законный; правомерный; обоснованный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "society-law",
+    "adj": {
+      "f": "legitimă",
+      "mpl": "legitimi",
+      "fpl": "legitime"
+    },
+    "example": {
+      "ro": "Proprietarul legitim și-a primit casa înapoi.",
+      "ru": "Законный владелец получил свой дом обратно."
+    }
+  },
+  {
+    "id": "LX.A2.0540",
+    "lemma": "licență",
+    "stress": "licénță",
+    "ru": "лицензия; степень бакалавра",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "licențe",
+      "definite": "licența"
+    },
+    "example": {
+      "ro": "Firma are licență pentru transportul de persoane.",
+      "ru": "У фирмы есть лицензия на перевозку пассажиров."
+    }
+  },
+  {
+    "id": "LX.A2.0541",
+    "lemma": "pedepsi",
+    "stress": "pedepsí",
+    "ru": "наказывать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "society-law",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "pedepsesc",
+      "el": "pedepsește",
+      "participle": "pedepsit"
+    },
+    "example": {
+      "ro": "Legea pedepsește furtul.",
+      "ru": "Закон предусматривает наказание за кражу."
+    }
+  },
+  {
+    "id": "LX.A2.0542",
+    "lemma": "penal",
+    "stress": "penál",
+    "ru": "уголовный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "society-law",
+    "adj": {
+      "f": "penală",
+      "mpl": "penali",
+      "fpl": "penale"
+    },
+    "example": {
+      "ro": "Avocatul lucrează la un dosar penal.",
+      "ru": "Адвокат работает над уголовным делом."
+    }
+  },
+  {
+    "id": "LX.A2.0543",
+    "lemma": "plângere",
+    "stress": "plấngere",
+    "ru": "жалоба; заявление (в полицию)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "plângeri",
+      "definite": "plângerea"
+    },
+    "example": {
+      "ro": "A depus o plângere la poliție.",
+      "ru": "Она подала заявление в полицию."
+    }
+  },
+  {
+    "id": "LX.A2.0544",
+    "lemma": "salvare",
+    "stress": "salváre",
+    "ru": "спасение; скорая помощь (машина, разг.)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "salvări",
+      "definite": "salvarea"
+    },
+    "example": {
+      "ro": "Am chemat salvarea.",
+      "ru": "Я вызвал скорую помощь."
+    }
+  },
+  {
+    "id": "LX.A2.0545",
+    "lemma": "salvator",
+    "stress": "salvatór",
+    "ru": "спасатель; спаситель",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "m",
+      "plural": "salvatori",
+      "definite": "salvatorul"
+    },
+    "example": {
+      "ro": "Un salvator a scos copilul din apă.",
+      "ru": "Спасатель вытащил ребёнка из воды."
+    }
+  },
+  {
+    "id": "LX.A2.0546",
+    "lemma": "securitate",
+    "stress": "securitáte",
+    "ru": "безопасность; охрана",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "securități",
+      "definite": "securitatea"
+    },
+    "example": {
+      "ro": "La intrare este un control de securitate.",
+      "ru": "На входе проводится досмотр."
+    },
+    "note": "В значении «безопасность» обычно употребляется в единственном числе."
+  },
+  {
+    "id": "LX.A2.0547",
+    "lemma": "sentință",
+    "stress": "sentínță",
+    "ru": "судебное решение; приговор",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "sentințe",
+      "definite": "sentința"
+    },
+    "example": {
+      "ro": "Judecătorul a citit sentința.",
+      "ru": "Судья огласил приговор."
+    }
+  },
+  {
+    "id": "LX.A2.0548",
+    "lemma": "tribunal",
+    "stress": "tribunál",
+    "ru": "суд; здание суда",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "tribunale",
+      "definite": "tribunalul"
+    },
+    "example": {
+      "ro": "Mâine trebuie să merg la tribunal.",
+      "ru": "Завтра мне нужно идти в суд."
+    }
+  },
+  {
+    "id": "LX.A2.0549",
+    "lemma": "victimă",
+    "stress": "víctimă",
+    "ru": "жертва; пострадавший",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "society-law",
+    "noun": {
+      "gender": "f",
+      "plural": "victime",
+      "definite": "victima"
+    },
+    "example": {
+      "ro": "Victima accidentului a ajuns la spital.",
+      "ru": "Пострадавшего в аварии доставили в больницу."
+    }
+  },
+  {
+    "id": "LX.A2.0550",
+    "lemma": "absolvi",
+    "stress": "absolví",
+    "ru": "оканчивать (учебное заведение); освобождать (от ответственности)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "absolv",
+      "el": "absolvă",
+      "participle": "absolvit"
+    },
+    "example": {
+      "ro": "Ana a absolvit liceul anul trecut.",
+      "ru": "Ана окончила лицей в прошлом году."
+    }
+  },
+  {
+    "id": "LX.A2.0551",
+    "lemma": "alfabetizare",
+    "stress": "alfabetizáre",
+    "ru": "обучение грамоте",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "alfabetizări",
+      "definite": "alfabetizarea"
+    },
+    "example": {
+      "ro": "Satul are un curs de alfabetizare pentru adulți.",
+      "ru": "В селе есть курс обучения грамоте для взрослых."
+    }
+  },
+  {
+    "id": "LX.A2.0552",
+    "lemma": "bibliotecar",
+    "stress": "bibliotecár",
+    "ru": "библиотекарь",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "m",
+      "plural": "bibliotecari",
+      "definite": "bibliotecarul"
+    },
+    "example": {
+      "ro": "Bibliotecara mi-a arătat unde sunt cărțile pentru copii.",
+      "ru": "Библиотекарь показала мне, где стоят детские книги."
+    },
+    "note": "Форма женского рода — bibliotecară.",
+    "chapterIds": [
+      "G.A2.01",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.25",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.A2.0553",
+    "lemma": "capsator",
+    "stress": "capsatór",
+    "ru": "степлер",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "capsatoare",
+      "definite": "capsatorul"
+    },
+    "example": {
+      "ro": "Ai un capsator pentru foile acestea?",
+      "ru": "У тебя есть степлер для этих листов?"
+    }
+  },
+  {
+    "id": "LX.A2.0554",
+    "lemma": "coală",
+    "stress": "coálă",
+    "ru": "лист (бумаги)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "coli",
+      "definite": "coala"
+    },
+    "example": {
+      "ro": "Am nevoie de o coală de hârtie.",
+      "ru": "Мне нужен лист бумаги."
+    }
+  },
+  {
+    "id": "LX.A2.0555",
+    "lemma": "definiție",
+    "stress": "definíție",
+    "ru": "определение (понятия)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "definiții",
+      "definite": "definiția"
+    },
+    "example": {
+      "ro": "Citește definiția din dicționar.",
+      "ru": "Прочитай определение в словаре."
+    }
+  }
+]

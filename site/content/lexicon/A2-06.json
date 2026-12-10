@@ -1,1 +1,2152 @@
-[]
+[
+  {
+    "id": "LX.A2.0556",
+    "lemma": "degetar",
+    "stress": "degetár",
+    "ru": "напёрсток",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "degetare",
+      "definite": "degetarul"
+    },
+    "example": {
+      "ro": "Folosesc un degetar când cos de mână.",
+      "ru": "Я пользуюсь напёрстком, когда шью вручную."
+    }
+  },
+  {
+    "id": "LX.A2.0557",
+    "lemma": "diplomă",
+    "stress": "diplómă",
+    "ru": "диплом; грамота",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "diplome",
+      "definite": "diploma"
+    },
+    "example": {
+      "ro": "Am primit diploma după examen.",
+      "ru": "Я получил диплом после экзамена."
+    }
+  },
+  {
+    "id": "LX.A2.0558",
+    "lemma": "disciplină",
+    "stress": "disciplínă",
+    "ru": "дисциплина; учебный предмет",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "discipline",
+      "definite": "disciplina"
+    },
+    "example": {
+      "ro": "La școală învățăm discipline noi anul acesta.",
+      "ru": "В этом году в школе мы изучаем новые предметы."
+    }
+  },
+  {
+    "id": "LX.A2.0559",
+    "lemma": "elev",
+    "stress": "elév",
+    "ru": "школьник; ученик",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "m",
+      "plural": "elevi",
+      "definite": "elevul"
+    },
+    "example": {
+      "ro": "Școala a organizat un concurs pentru elevi.",
+      "ru": "Школа организовала конкурс для учеников."
+    },
+    "note": "О студенте вуза говорят student или studentă.",
+    "chapterIds": [
+      "G.A2.05",
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.A2.0560",
+    "lemma": "fișet",
+    "stress": "fișét",
+    "ru": "шкаф для документов; картотечный шкаф",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "fișete",
+      "definite": "fișetul"
+    },
+    "example": {
+      "ro": "Dosarele sunt în fișet.",
+      "ru": "Папки с документами лежат в шкафу."
+    }
+  },
+  {
+    "id": "LX.A2.0561",
+    "lemma": "foaie",
+    "stress": "foáie",
+    "ru": "лист (бумаги); пласт",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "foi",
+      "definite": "foaia"
+    },
+    "example": {
+      "ro": "Scrie răspunsul pe o foaie.",
+      "ru": "Напиши ответ на листе."
+    },
+    "chapterIds": [
+      "G.A2.03",
+      "G.A2.11",
+      "G.A2.19",
+      "G.A2.27",
+      "G.B1.03",
+      "G.B1.11",
+      "G.B1.19",
+      "G.B1.27"
+    ]
+  },
+  {
+    "id": "LX.A2.0562",
+    "lemma": "hârtie",
+    "stress": "hârtíe",
+    "ru": "бумага; документ (разг.)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "hârtii",
+      "definite": "hârtia"
+    },
+    "example": {
+      "ro": "Am notat adresa pe o bucată de hârtie.",
+      "ru": "Я записал адрес на клочке бумаги."
+    },
+    "chapterIds": [
+      "G.A2.27",
+      "G.B2.11",
+      "G.B2.16",
+      "G.B2.19"
+    ]
+  },
+  {
+    "id": "LX.A2.0563",
+    "lemma": "implicare",
+    "stress": "implicáre",
+    "ru": "участие; вовлечённость",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "implicări",
+      "definite": "implicarea"
+    },
+    "example": {
+      "ro": "Îți mulțumim pentru implicarea în proiect.",
+      "ru": "Спасибо за участие в проекте."
+    },
+    "note": "В значении активного участия обычно стоит в единственном числе."
+  },
+  {
+    "id": "LX.A2.0564",
+    "lemma": "îndrumar",
+    "stress": "îndrumár",
+    "ru": "руководство; методическое пособие",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "îndrumare",
+      "definite": "îndrumarul"
+    },
+    "example": {
+      "ro": "Am găsit în îndrumar pașii pentru exercițiu.",
+      "ru": "Я нашёл в пособии порядок выполнения упражнения."
+    }
+  },
+  {
+    "id": "LX.A2.0565",
+    "lemma": "materie",
+    "stress": "matérie",
+    "ru": "учебный предмет; учебный материал; вещество",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "materii",
+      "definite": "materia"
+    },
+    "example": {
+      "ro": "Geografia este materia mea preferată.",
+      "ru": "География — мой любимый предмет."
+    }
+  },
+  {
+    "id": "LX.A2.0566",
+    "lemma": "mâzgăli",
+    "stress": "mâzgălí",
+    "ru": "мазать; небрежно писать или рисовать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "mâzgălesc",
+      "el": "mâzgălește",
+      "participle": "mâzgălit"
+    },
+    "example": {
+      "ro": "Copilul a mâzgălit peretele cu creionul.",
+      "ru": "Ребёнок исчеркал стену карандашом."
+    }
+  },
+  {
+    "id": "LX.A2.0567",
+    "lemma": "olimpiadă",
+    "stress": "olimpiádă",
+    "ru": "олимпиада",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "olimpiade",
+      "definite": "olimpiada"
+    },
+    "example": {
+      "ro": "Ana participă la olimpiada de matematică.",
+      "ru": "Ана участвует в олимпиаде по математике."
+    }
+  },
+  {
+    "id": "LX.A2.0568",
+    "lemma": "organiza",
+    "stress": "organizá",
+    "ru": "организовывать; устраивать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "I",
+      "eu": "organizez",
+      "el": "organizează",
+      "participle": "organizat"
+    },
+    "example": {
+      "ro": "Elevii organizează o serbare la școală.",
+      "ru": "Ученики устраивают школьный праздник."
+    },
+    "chapterIds": [
+      "G.A2.05",
+      "G.A2.13",
+      "G.A2.21",
+      "G.B1.05",
+      "G.B1.13",
+      "G.B1.21",
+      "G.B1.23",
+      "G.B2.09",
+      "G.B2.17",
+      "G.B2.27",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.A2.0569",
+    "lemma": "parafraza",
+    "stress": "parafrazá",
+    "ru": "перефразировать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "I",
+      "eu": "parafrazez",
+      "el": "parafrazează",
+      "participle": "parafrazat"
+    },
+    "example": {
+      "ro": "Parafrazez propoziția cu cuvinte mai simple.",
+      "ru": "Я перефразирую предложение более простыми словами."
+    }
+  },
+  {
+    "id": "LX.A2.0570",
+    "lemma": "paranteză",
+    "stress": "parantéză",
+    "ru": "скобка; отступление (в речи)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "paranteze",
+      "definite": "paranteza"
+    },
+    "example": {
+      "ro": "Scrie data între paranteze.",
+      "ru": "Напиши дату в скобках."
+    }
+  },
+  {
+    "id": "LX.A2.0571",
+    "lemma": "perforator",
+    "stress": "perforatór",
+    "ru": "дырокол; пробойник",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "perforatoare",
+      "definite": "perforatorul"
+    },
+    "example": {
+      "ro": "Perforatorul este lângă capsator.",
+      "ru": "Дырокол лежит рядом со степлером."
+    }
+  },
+  {
+    "id": "LX.A2.0572",
+    "lemma": "punctaj",
+    "stress": "punctáj",
+    "ru": "баллы; количество набранных баллов",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "punctaje",
+      "definite": "punctajul"
+    },
+    "example": {
+      "ro": "Am obținut punctajul maxim la test.",
+      "ru": "Я получил максимальный балл за тест."
+    }
+  },
+  {
+    "id": "LX.A2.0573",
+    "lemma": "redacta",
+    "stress": "redactá",
+    "ru": "составлять (текст); редактировать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "I",
+      "eu": "redactez",
+      "el": "redactează",
+      "participle": "redactat"
+    },
+    "example": {
+      "ro": "Redactez un e-mail pentru profesor.",
+      "ru": "Я составляю письмо преподавателю."
+    }
+  },
+  {
+    "id": "LX.A2.0574",
+    "lemma": "silabisire",
+    "stress": "silabisíre",
+    "ru": "чтение по слогам; произнесение по слогам",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "silabisiri",
+      "definite": "silabisirea"
+    },
+    "example": {
+      "ro": "La citire, copiii exersează silabisirea cuvintelor lungi.",
+      "ru": "На уроке чтения дети учатся читать длинные слова по слогам."
+    }
+  },
+  {
+    "id": "LX.A2.0575",
+    "lemma": "studiu",
+    "stress": "stúdiu",
+    "ru": "исследование; изучение",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "studii",
+      "definite": "studiul"
+    },
+    "example": {
+      "ro": "Am citit un studiu despre viața la oraș.",
+      "ru": "Я прочитал исследование о жизни в городе."
+    },
+    "note": "Studii во множественном числе также означает «образование»: studii superioare — высшее образование.",
+    "chapterIds": [
+      "G.A2.19",
+      "G.B1.04",
+      "G.B1.14",
+      "G.B2.02",
+      "G.B2.20",
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.A2.0576",
+    "lemma": "subtitlu",
+    "stress": "subtítlu",
+    "ru": "подзаголовок; субтитр",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "subtitluri",
+      "definite": "subtitlul"
+    },
+    "example": {
+      "ro": "Mă uit la filme cu subtitluri în română.",
+      "ru": "Я смотрю фильмы с румынскими субтитрами."
+    }
+  },
+  {
+    "id": "LX.A2.0577",
+    "lemma": "transcrie",
+    "stress": "transcríe",
+    "ru": "переписывать; расшифровывать (запись)",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "study",
+    "verb": {
+      "conjugation": "III",
+      "eu": "transcriu",
+      "el": "transcrie",
+      "participle": "transcris"
+    },
+    "example": {
+      "ro": "Transcriu textul de pe tablă în caiet.",
+      "ru": "Я переписываю текст с доски в тетрадь."
+    }
+  },
+  {
+    "id": "LX.A2.0578",
+    "lemma": "vocabular",
+    "stress": "vocabulár",
+    "ru": "словарный запас; словарь (список слов)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "vocabulare",
+      "definite": "vocabularul"
+    },
+    "example": {
+      "ro": "Cititul mă ajută să-mi îmbogățesc vocabularul.",
+      "ru": "Чтение помогает мне расширять словарный запас."
+    }
+  },
+  {
+    "id": "LX.A2.0579",
+    "lemma": "vocabulă",
+    "stress": "vocábulă",
+    "ru": "слово (книжн.)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "study",
+    "noun": {
+      "gender": "f",
+      "plural": "vocabule",
+      "definite": "vocabula"
+    },
+    "example": {
+      "ro": "Am găsit această vocabulă într-un text vechi.",
+      "ru": "Я встретил это слово в старом тексте."
+    },
+    "note": "В повседневной речи употребляется cuvânt."
+  },
+  {
+    "id": "LX.A2.0580",
+    "lemma": "altădată",
+    "stress": "altădátă",
+    "ru": "некогда; раньше",
+    "pos": "adv",
+    "level": "A2",
+    "theme": "time-calendar",
+    "example": {
+      "ro": "Altădată aici era o grădină.",
+      "ru": "Раньше здесь был сад."
+    },
+    "note": "Altă dată в два слова — «в другой раз»."
+  },
+  {
+    "id": "LX.A2.0581",
+    "lemma": "anual",
+    "stress": "anuál",
+    "ru": "ежегодный; годовой",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "anuală",
+      "mpl": "anuali",
+      "fpl": "anuale"
+    },
+    "example": {
+      "ro": "Școala pregătește serbarea anuală.",
+      "ru": "Школа готовится к ежегодному празднику."
+    }
+  },
+  {
+    "id": "LX.A2.0582",
+    "lemma": "apus",
+    "stress": "apús",
+    "ru": "закат; запад (сторона света)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "apusuri",
+      "definite": "apusul"
+    },
+    "example": {
+      "ro": "Am ajuns la mare înainte de apus.",
+      "ru": "Мы приехали к морю до заката."
+    }
+  },
+  {
+    "id": "LX.A2.0583",
+    "lemma": "câteodată",
+    "stress": "câteodátă",
+    "ru": "иногда; порой",
+    "pos": "adv",
+    "level": "A2",
+    "theme": "time-calendar",
+    "example": {
+      "ro": "Câteodată merg la școală pe jos.",
+      "ru": "Иногда я хожу в школу пешком."
+    }
+  },
+  {
+    "id": "LX.A2.0584",
+    "lemma": "ciclu",
+    "stress": "cíclu",
+    "ru": "цикл",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "cicluri",
+      "definite": "ciclul"
+    },
+    "example": {
+      "ro": "În fiecare primăvară, ciclul se repetă.",
+      "ru": "Каждую весну цикл повторяется."
+    }
+  },
+  {
+    "id": "LX.A2.0585",
+    "lemma": "clipă",
+    "stress": "clípă",
+    "ru": "мгновение; момент",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "clipe",
+      "definite": "clipa"
+    },
+    "example": {
+      "ro": "Așteaptă o clipă, te rog.",
+      "ru": "Подожди минутку, пожалуйста."
+    }
+  },
+  {
+    "id": "LX.A2.0586",
+    "lemma": "crater",
+    "stress": "cratér",
+    "ru": "кратер",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "cratere",
+      "definite": "craterul"
+    },
+    "example": {
+      "ro": "Din avion am văzut craterul vulcanului.",
+      "ru": "С самолёта мы увидели кратер вулкана."
+    }
+  },
+  {
+    "id": "LX.A2.0587",
+    "lemma": "debut",
+    "stress": "debút",
+    "ru": "дебют; начало",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "debuturi",
+      "definite": "debutul"
+    },
+    "example": {
+      "ro": "Debutul ei pe scenă a fost în mai.",
+      "ru": "Её дебют на сцене состоялся в мае."
+    }
+  },
+  {
+    "id": "LX.A2.0588",
+    "lemma": "deceniu",
+    "stress": "decéniu",
+    "ru": "десятилетие",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "decenii",
+      "definite": "deceniul"
+    },
+    "example": {
+      "ro": "Acum un deceniu, aici era un parc.",
+      "ru": "Десять лет назад здесь был парк."
+    }
+  },
+  {
+    "id": "LX.A2.0589",
+    "lemma": "demult",
+    "stress": "demúlt",
+    "ru": "давно; давным-давно",
+    "pos": "adv",
+    "level": "A2",
+    "theme": "time-calendar",
+    "example": {
+      "ro": "Am vizitat orașul acesta demult.",
+      "ru": "Я побывал в этом городе давно."
+    },
+    "note": "De mult в два слова употребляется о длительности: Locuiesc aici de mult — «Я давно здесь живу»."
+  },
+  {
+    "id": "LX.A2.0590",
+    "lemma": "deocamdată",
+    "stress": "deocamdátă",
+    "ru": "пока; пока что",
+    "pos": "adv",
+    "level": "A2",
+    "theme": "time-calendar",
+    "example": {
+      "ro": "Deocamdată nu știm când plecăm.",
+      "ru": "Мы пока не знаем, когда уезжаем."
+    },
+    "chapterIds": [
+      "G.A2.14",
+      "G.B2.15"
+    ]
+  },
+  {
+    "id": "LX.A2.0591",
+    "lemma": "epocă",
+    "stress": "épocă",
+    "ru": "эпоха",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "epoci",
+      "definite": "epoca"
+    },
+    "example": {
+      "ro": "Bunicii mei au crescut într-o altă epocă.",
+      "ru": "Мои бабушка и дедушка выросли в другую эпоху."
+    }
+  },
+  {
+    "id": "LX.A2.0592",
+    "lemma": "eră",
+    "stress": "éră",
+    "ru": "эра",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "ere",
+      "definite": "era"
+    },
+    "example": {
+      "ro": "Internetul a deschis o nouă eră.",
+      "ru": "Интернет открыл новую эру."
+    }
+  },
+  {
+    "id": "LX.A2.0593",
+    "lemma": "iarnă",
+    "stress": "iárnă",
+    "ru": "зима",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "ierni",
+      "definite": "iarna"
+    },
+    "example": {
+      "ro": "Iarna, zilele sunt mai scurte.",
+      "ru": "Зимой дни короче."
+    },
+    "chapterIds": [
+      "G.A2.10",
+      "G.B2.04",
+      "G.B2.13"
+    ]
+  },
+  {
+    "id": "LX.A2.0594",
+    "lemma": "împlinire",
+    "stress": "împliníre",
+    "ru": "исполнение (мечты); достижение (возраста); чувство удовлетворения",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "împliniri",
+      "definite": "împlinirea"
+    },
+    "example": {
+      "ro": "Am sărbătorit împlinirea a zece ani de la nuntă.",
+      "ru": "Мы отметили десятую годовщину свадьбы."
+    },
+    "note": "Împlinirea unei vârste — «достижение определённого возраста»."
+  },
+  {
+    "id": "LX.A2.0595",
+    "lemma": "matinal",
+    "stress": "matinál",
+    "ru": "утренний; рано встающий",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "matinală",
+      "mpl": "matinali",
+      "fpl": "matinale"
+    },
+    "example": {
+      "ro": "Nu sunt matinal: mă trezesc la zece.",
+      "ru": "Я не жаворонок: встаю в десять."
+    }
+  },
+  {
+    "id": "LX.A2.0596",
+    "lemma": "mileniu",
+    "stress": "miléniu",
+    "ru": "тысячелетие",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "milenii",
+      "definite": "mileniul"
+    },
+    "example": {
+      "ro": "Acest sat are aproape un mileniu de istorie.",
+      "ru": "Истории этого села почти тысяча лет."
+    }
+  },
+  {
+    "id": "LX.A2.0597",
+    "lemma": "odată",
+    "stress": "odátă",
+    "ru": "однажды; когда-то; как только (в обороте)",
+    "pos": "adv",
+    "level": "A2",
+    "theme": "time-calendar",
+    "example": {
+      "ro": "Odată, în drum spre casă, am găsit un câine.",
+      "ru": "Однажды по дороге домой я нашёл собаку."
+    },
+    "note": "O dată в два слова — «один раз». Odată ce ajungi — «как только доберёшься»."
+  },
+  {
+    "id": "LX.A2.0598",
+    "lemma": "odinioară",
+    "stress": "odinioáră",
+    "ru": "когда-то; в былые времена",
+    "pos": "adv",
+    "level": "A2",
+    "theme": "time-calendar",
+    "example": {
+      "ro": "Odinioară, oamenii vindeau pește în piața aceasta.",
+      "ru": "Когда-то на этом рынке продавали рыбу."
+    }
+  },
+  {
+    "id": "LX.A2.0599",
+    "lemma": "răgaz",
+    "stress": "răgáz",
+    "ru": "передышка; свободное время; отсрочка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "răgazuri",
+      "definite": "răgazul"
+    },
+    "example": {
+      "ro": "Mai am puțin răgaz înainte de întâlnire.",
+      "ru": "До встречи у меня ещё есть немного свободного времени."
+    }
+  },
+  {
+    "id": "LX.A2.0600",
+    "lemma": "răstimp",
+    "stress": "răstímp",
+    "ru": "промежуток времени",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "răstimpuri",
+      "definite": "răstimpul"
+    },
+    "example": {
+      "ro": "Am citit două cărți în acest răstimp.",
+      "ru": "За это время я прочитал две книги."
+    }
+  },
+  {
+    "id": "LX.A2.0601",
+    "lemma": "ritmicitate",
+    "stress": "ritmicitáte",
+    "ru": "ритмичность; регулярность",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "ritmicitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Medicul a verificat ritmicitatea bătăilor inimii.",
+      "ru": "Врач проверил, регулярно ли бьётся сердце."
+    }
+  },
+  {
+    "id": "LX.A2.0602",
+    "lemma": "săptămânal",
+    "stress": "săptămânál",
+    "ru": "еженедельный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "săptămânală",
+      "mpl": "săptămânali",
+      "fpl": "săptămânale"
+    },
+    "example": {
+      "ro": "Avem o întâlnire săptămânală cu profesorul.",
+      "ru": "У нас еженедельная встреча с преподавателем."
+    }
+  },
+  {
+    "id": "LX.A2.0603",
+    "lemma": "scadență",
+    "stress": "scadénță",
+    "ru": "срок платежа; дата погашения",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "scadențe",
+      "definite": "scadența"
+    },
+    "example": {
+      "ro": "Data scadenței este pe factură.",
+      "ru": "Срок оплаты указан в счёте."
+    }
+  },
+  {
+    "id": "LX.A2.0604",
+    "lemma": "secol",
+    "stress": "sécol",
+    "ru": "век; столетие",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "secole",
+      "definite": "secolul"
+    },
+    "example": {
+      "ro": "Podul are peste un secol.",
+      "ru": "Мосту больше ста лет."
+    }
+  },
+  {
+    "id": "LX.A2.0605",
+    "lemma": "semestrial",
+    "stress": "semestriál",
+    "ru": "семестровый; полугодовой",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "semestrială",
+      "mpl": "semestriali",
+      "fpl": "semestriale"
+    },
+    "example": {
+      "ro": "Plata pentru curs este semestrială.",
+      "ru": "Курс оплачивается раз в полгода."
+    }
+  },
+  {
+    "id": "LX.A2.0606",
+    "lemma": "trimestrial",
+    "stress": "trimestriál",
+    "ru": "квартальный; ежеквартальный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "trimestrială",
+      "mpl": "trimestriali",
+      "fpl": "trimestriale"
+    },
+    "example": {
+      "ro": "Firma pregătește un raport trimestrial.",
+      "ru": "Компания готовит квартальный отчёт."
+    }
+  },
+  {
+    "id": "LX.A2.0607",
+    "lemma": "vară",
+    "stress": "váră",
+    "ru": "лето",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "veri",
+      "definite": "vara"
+    },
+    "example": {
+      "ro": "Vara, mergem des la mare.",
+      "ru": "Летом мы часто ездим на море."
+    },
+    "chapterIds": [
+      "G.A2.10",
+      "G.B1.01",
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.A2.0608",
+    "lemma": "ziuă",
+    "stress": "zíuă",
+    "ru": "день; рассвет (в выражениях)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "zile",
+      "definite": "ziua"
+    },
+    "example": {
+      "ro": "Am ajuns acasă pe ziuă.",
+      "ru": "Мы добрались домой засветло."
+    },
+    "note": "Zi и ziuă имеют общие формы ziua и zile. Ziuă часто встречается в выражениях pe ziuă и se face ziuă."
+  },
+  {
+    "id": "LX.A2.0609",
+    "lemma": "zorire",
+    "stress": "zoríre",
+    "ru": "спешка; понукание",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "zoriri",
+      "definite": "zorirea"
+    },
+    "example": {
+      "ro": "Zorirea copiilor înainte de plecare nu ajută.",
+      "ru": "Подгонять детей перед выходом бесполезно."
+    },
+    "note": "От глагола a zori «спешить; подгонять»."
+  },
+  {
+    "id": "LX.A2.0610",
+    "lemma": "atracție",
+    "stress": "atrácție",
+    "ru": "достопримечательность; притяжение; влечение",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "atracții",
+      "definite": "atracția"
+    },
+    "example": {
+      "ro": "Castelul este principala atracție a orașului.",
+      "ru": "Замок — главная достопримечательность города."
+    }
+  },
+  {
+    "id": "LX.A2.0611",
+    "lemma": "belvedere",
+    "stress": "belvedére",
+    "ru": "смотровая площадка; бельведер",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "belvederi",
+      "definite": "belvederea"
+    },
+    "example": {
+      "ro": "Am urcat la belvedere ca să vedem orașul de sus.",
+      "ru": "Мы поднялись на смотровую площадку, чтобы увидеть город сверху."
+    }
+  },
+  {
+    "id": "LX.A2.0612",
+    "lemma": "cameristă",
+    "stress": "camerístă",
+    "ru": "горничная",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "cameriste",
+      "definite": "camerista"
+    },
+    "example": {
+      "ro": "Camerista a adus prosoape curate.",
+      "ru": "Горничная принесла чистые полотенца."
+    }
+  },
+  {
+    "id": "LX.A2.0613",
+    "lemma": "colinda",
+    "stress": "colindá",
+    "ru": "бродить; объезжать многие места; ходить с колядками",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "travel",
+    "verb": {
+      "conjugation": "I",
+      "eu": "colind",
+      "el": "colindă",
+      "participle": "colindat"
+    },
+    "example": {
+      "ro": "Am colindat orașul toată ziua.",
+      "ru": "Мы весь день ходили по городу."
+    }
+  },
+  {
+    "id": "LX.A2.0614",
+    "lemma": "croazieră",
+    "stress": "croaziéră",
+    "ru": "круиз",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "croaziere",
+      "definite": "croaziera"
+    },
+    "example": {
+      "ro": "Vara aceasta mergem într-o croazieră.",
+      "ru": "Этим летом мы отправляемся в круиз."
+    }
+  },
+  {
+    "id": "LX.A2.0615",
+    "lemma": "escală",
+    "stress": "escálă",
+    "ru": "промежуточная остановка; пересадка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "escale",
+      "definite": "escala"
+    },
+    "example": {
+      "ro": "Zborul spre Roma are o escală la Viena.",
+      "ru": "Рейс в Рим — с промежуточной остановкой в Вене."
+    }
+  },
+  {
+    "id": "LX.A2.0616",
+    "lemma": "explora",
+    "stress": "explorá",
+    "ru": "исследовать; осматривать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "travel",
+    "verb": {
+      "conjugation": "I",
+      "eu": "explorez",
+      "el": "explorează",
+      "participle": "explorat"
+    },
+    "example": {
+      "ro": "Mâine explorăm centrul vechi al orașului.",
+      "ru": "Завтра мы осмотрим старый центр города."
+    }
+  },
+  {
+    "id": "LX.A2.0617",
+    "lemma": "ghidaj",
+    "stress": "ghidáj",
+    "ru": "сопровождение экскурсоводом; наведение",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "ghidaje",
+      "definite": "ghidajul"
+    },
+    "example": {
+      "ro": "Muzeul oferă ghidaj în limba română.",
+      "ru": "В музее проводят экскурсии на румынском языке."
+    }
+  },
+  {
+    "id": "LX.A2.0618",
+    "lemma": "hoinări",
+    "stress": "hoinărí",
+    "ru": "бродить; слоняться",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "travel",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "hoinăresc",
+      "el": "hoinărește",
+      "participle": "hoinărit"
+    },
+    "example": {
+      "ro": "Duminică am hoinărit prin oraș.",
+      "ru": "В воскресенье мы побродили по городу."
+    }
+  },
+  {
+    "id": "LX.A2.0619",
+    "lemma": "internațional",
+    "stress": "internaționál",
+    "ru": "международный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "travel",
+    "adj": {
+      "f": "internațională",
+      "mpl": "internaționali",
+      "fpl": "internaționale"
+    },
+    "example": {
+      "ro": "Luăm un tren internațional spre Viena.",
+      "ru": "Мы поедем в Вену на международном поезде."
+    }
+  },
+  {
+    "id": "LX.A2.0620",
+    "lemma": "mal",
+    "stress": "mal",
+    "ru": "берег",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "maluri",
+      "definite": "malul"
+    },
+    "example": {
+      "ro": "Ne-am plimbat pe malul râului.",
+      "ru": "Мы прогулялись по берегу реки."
+    }
+  },
+  {
+    "id": "LX.A2.0621",
+    "lemma": "maritim",
+    "stress": "maritím",
+    "ru": "морской",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "travel",
+    "adj": {
+      "f": "maritimă",
+      "mpl": "maritimi",
+      "fpl": "maritime"
+    },
+    "example": {
+      "ro": "Constanța este un port maritim.",
+      "ru": "Констанца — морской порт."
+    }
+  },
+  {
+    "id": "LX.A2.0622",
+    "lemma": "montan",
+    "stress": "montán",
+    "ru": "горный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "travel",
+    "adj": {
+      "f": "montană",
+      "mpl": "montani",
+      "fpl": "montane"
+    },
+    "example": {
+      "ro": "Am ales un traseu montan ușor.",
+      "ru": "Мы выбрали лёгкий горный маршрут."
+    }
+  },
+  {
+    "id": "LX.A2.0623",
+    "lemma": "monument",
+    "stress": "monumént",
+    "ru": "памятник; монумент",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "monumente",
+      "definite": "monumentul"
+    },
+    "example": {
+      "ro": "Ne întâlnim lângă monumentul din piață.",
+      "ru": "Встретимся у памятника на площади."
+    }
+  },
+  {
+    "id": "LX.A2.0624",
+    "lemma": "observator",
+    "stress": "observatór",
+    "ru": "наблюдатель",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "m",
+      "plural": "observatori",
+      "definite": "observatorul"
+    },
+    "example": {
+      "ro": "Un observator a numărat păsările de pe lac.",
+      "ru": "Наблюдатель посчитал птиц на озере."
+    },
+    "note": "Observator astronomic — обсерватория, средний род: observatoare."
+  },
+  {
+    "id": "LX.A2.0625",
+    "lemma": "pensiune",
+    "stress": "pensiúne",
+    "ru": "гостевой дом; пансион",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "pensiuni",
+      "definite": "pensiunea"
+    },
+    "example": {
+      "ro": "Am găsit o ofertă bună la o pensiune de la munte.",
+      "ru": "Мы нашли выгодное предложение в гостевом доме в горах."
+    },
+    "chapterIds": [
+      "G.A2.22"
+    ]
+  },
+  {
+    "id": "LX.A2.0626",
+    "lemma": "promenadă",
+    "stress": "promenádă",
+    "ru": "прогулочная аллея; прогулка (книжн.)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "promenade",
+      "definite": "promenada"
+    },
+    "example": {
+      "ro": "Seara ne plimbăm pe promenada de lângă mare.",
+      "ru": "Вечером мы гуляем по набережной у моря."
+    }
+  },
+  {
+    "id": "LX.A2.0627",
+    "lemma": "rătăci",
+    "stress": "rătăcí",
+    "ru": "заблудиться (a se rătăci); бродить; затерять",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "travel",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "rătăcesc",
+      "el": "rătăcește",
+      "participle": "rătăcit"
+    },
+    "example": {
+      "ro": "Ne-am rătăcit în centrul orașului.",
+      "ru": "Мы заблудились в центре города."
+    }
+  },
+  {
+    "id": "LX.A2.0628",
+    "lemma": "tranzit",
+    "stress": "tranzít",
+    "ru": "транзит; проезд через промежуточный пункт",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "tranzituri",
+      "definite": "tranzitul"
+    },
+    "example": {
+      "ro": "Suntem în tranzit și rămânem aici doar o noapte.",
+      "ru": "Мы здесь проездом и останемся только на одну ночь."
+    },
+    "note": "В выражении în tranzit употребляется единственное число."
+  },
+  {
+    "id": "LX.A2.0629",
+    "lemma": "troler",
+    "stress": "tróler",
+    "ru": "чемодан на колёсиках",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "trolere",
+      "definite": "trolerul"
+    },
+    "example": {
+      "ro": "Mi-am pus hainele în troler.",
+      "ru": "Я сложил одежду в чемодан на колёсиках."
+    }
+  },
+  {
+    "id": "LX.A2.0630",
+    "lemma": "turistic",
+    "stress": "turístic",
+    "ru": "туристический",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "travel",
+    "adj": {
+      "f": "turistică",
+      "mpl": "turistici",
+      "fpl": "turistice"
+    },
+    "example": {
+      "ro": "Am luat o hartă de la centrul turistic.",
+      "ru": "Я взял карту в туристическом центре."
+    }
+  },
+  {
+    "id": "LX.A2.0631",
+    "lemma": "țărm",
+    "stress": "țărm",
+    "ru": "берег; побережье",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "țărmuri",
+      "definite": "țărmul"
+    },
+    "example": {
+      "ro": "Am văzut o barcă aproape de țărm.",
+      "ru": "Мы увидели лодку недалеко от берега."
+    }
+  },
+  {
+    "id": "LX.A2.0632",
+    "lemma": "valijoară",
+    "stress": "valijoáră",
+    "ru": "небольшой чемодан; чемоданчик",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "valijoare",
+      "definite": "valijoara"
+    },
+    "example": {
+      "ro": "A venit în vizită cu o valijoară albastră.",
+      "ru": "Она приехала в гости с синим чемоданчиком."
+    }
+  },
+  {
+    "id": "LX.A2.0633",
+    "lemma": "vaporaș",
+    "stress": "vaporáș",
+    "ru": "небольшой теплоход; прогулочное судно",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "vaporașe",
+      "definite": "vaporașul"
+    },
+    "example": {
+      "ro": "Am traversat lacul cu un vaporaș.",
+      "ru": "Мы переправились через озеро на небольшом теплоходе."
+    }
+  },
+  {
+    "id": "LX.A2.0634",
+    "lemma": "vestibul",
+    "stress": "vestibúl",
+    "ru": "вестибюль; передняя",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "vestibuluri",
+      "definite": "vestibulul"
+    },
+    "example": {
+      "ro": "Te aștept în vestibulul hotelului.",
+      "ru": "Я жду тебя в вестибюле гостиницы."
+    }
+  },
+  {
+    "id": "LX.A2.0635",
+    "lemma": "agenție",
+    "stress": "agénție",
+    "ru": "агентство; отделение компании",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "agenții",
+      "definite": "agenția"
+    },
+    "example": {
+      "ro": "Lucrez la o agenție de turism.",
+      "ru": "Я работаю в туристическом агентстве."
+    },
+    "chapterIds": [
+      "G.A2.11",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.10",
+      "G.B1.19"
+    ]
+  },
+  {
+    "id": "LX.A2.0636",
+    "lemma": "ascuți",
+    "stress": "ascuțí",
+    "ru": "точить; заострять",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "work",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "ascut",
+      "el": "ascute",
+      "participle": "ascuțit"
+    },
+    "example": {
+      "ro": "Poți să-mi ascuți creionul?",
+      "ru": "Можешь заточить мне карандаш?"
+    }
+  },
+  {
+    "id": "LX.A2.0637",
+    "lemma": "calificat",
+    "stress": "calificát",
+    "ru": "квалифицированный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "work",
+    "adj": {
+      "f": "calificată",
+      "mpl": "calificați",
+      "fpl": "calificate"
+    },
+    "example": {
+      "ro": "Firma caută un electrician calificat.",
+      "ru": "Компания ищет квалифицированного электрика."
+    }
+  },
+  {
+    "id": "LX.A2.0638",
+    "lemma": "cizmar",
+    "stress": "cizmár",
+    "ru": "сапожник",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "cizmari",
+      "definite": "cizmarul"
+    },
+    "example": {
+      "ro": "Am dus pantofii la cizmar.",
+      "ru": "Я отнёс туфли сапожнику."
+    }
+  },
+  {
+    "id": "LX.A2.0639",
+    "lemma": "contabil",
+    "stress": "contábil",
+    "ru": "бухгалтер",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "contabili",
+      "definite": "contabilul"
+    },
+    "example": {
+      "ro": "Contabilul a verificat facturile.",
+      "ru": "Бухгалтер проверил счета."
+    }
+  },
+  {
+    "id": "LX.A2.0640",
+    "lemma": "coordonator",
+    "stress": "coordonatór",
+    "ru": "координатор; руководитель",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "coordonatori",
+      "definite": "coordonatorul"
+    },
+    "example": {
+      "ro": "Am trimis raportul coordonatorului.",
+      "ru": "Я отправил отчёт координатору."
+    },
+    "note": "Форма женского рода — coordonatoare.",
+    "chapterIds": [
+      "G.A2.28",
+      "G.B1.03",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.08",
+      "G.B1.11",
+      "G.B1.13",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.20",
+      "G.B2.05",
+      "G.B2.15",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.A2.0641",
+    "lemma": "electrician",
+    "stress": "electricián",
+    "ru": "электрик",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "electricieni",
+      "definite": "electricianul"
+    },
+    "example": {
+      "ro": "Electricianul a schimbat priza.",
+      "ru": "Электрик заменил розетку."
+    }
+  },
+  {
+    "id": "LX.A2.0642",
+    "lemma": "fabrica",
+    "stress": "fabricá",
+    "ru": "изготавливать; производить",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "work",
+    "verb": {
+      "conjugation": "I",
+      "eu": "fabric",
+      "el": "fabrică",
+      "participle": "fabricat"
+    },
+    "example": {
+      "ro": "Firma fabrică mobilă din lemn.",
+      "ru": "Компания производит деревянную мебель."
+    }
+  },
+  {
+    "id": "LX.A2.0643",
+    "lemma": "fierar",
+    "stress": "fierár",
+    "ru": "кузнец",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "fierari",
+      "definite": "fierarul"
+    },
+    "example": {
+      "ro": "Fierarul a făcut o poartă de fier.",
+      "ru": "Кузнец сделал железные ворота."
+    }
+  },
+  {
+    "id": "LX.A2.0644",
+    "lemma": "firmă",
+    "stress": "fírmă",
+    "ru": "фирма; компания; вывеска",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "firme",
+      "definite": "firma"
+    },
+    "example": {
+      "ro": "Firma vinde produse în mai multe țări.",
+      "ru": "Фирма продаёт товары в нескольких странах."
+    },
+    "chapterIds": [
+      "G.A2.19",
+      "G.B1.03",
+      "G.B2.02",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.18",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.A2.0645",
+    "lemma": "îmbina",
+    "stress": "îmbiná",
+    "ru": "соединять; сочетать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "work",
+    "verb": {
+      "conjugation": "I",
+      "eu": "îmbin",
+      "el": "îmbină",
+      "participle": "îmbinat"
+    },
+    "example": {
+      "ro": "Tâmplarul îmbină două bucăți de lemn.",
+      "ru": "Столяр соединяет два куска дерева."
+    }
+  },
+  {
+    "id": "LX.A2.0646",
+    "lemma": "lăcătuș",
+    "stress": "lăcătúș",
+    "ru": "слесарь; замочный мастер",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "lăcătuși",
+      "definite": "lăcătușul"
+    },
+    "example": {
+      "ro": "Lăcătușul a reparat încuietoarea.",
+      "ru": "Слесарь починил замок."
+    }
+  },
+  {
+    "id": "LX.A2.0647",
+    "lemma": "lutier",
+    "stress": "lutiér",
+    "ru": "мастер по изготовлению струнных инструментов",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "lutieri",
+      "definite": "lutierul"
+    },
+    "example": {
+      "ro": "Lutierul a reparat vioara.",
+      "ru": "Мастер отремонтировал скрипку."
+    }
+  },
+  {
+    "id": "LX.A2.0648",
+    "lemma": "macaragiu",
+    "stress": "macaragíu",
+    "ru": "крановщик",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "macaragii",
+      "definite": "macaragiul"
+    },
+    "example": {
+      "ro": "Macaragiul a ridicat cutia cu macaraua.",
+      "ru": "Крановщик поднял ящик краном."
+    }
+  },
+  {
+    "id": "LX.A2.0649",
+    "lemma": "maistru",
+    "stress": "máistru",
+    "ru": "мастер (на производстве); мастер-наставник",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "maiștri",
+      "definite": "maistrul"
+    },
+    "example": {
+      "ro": "Maistrul le-a arătat noilor muncitori cum funcționează mașina.",
+      "ru": "Мастер показал новым рабочим, как работает станок."
+    }
+  },
+  {
+    "id": "LX.A2.0650",
+    "lemma": "meșteșugar",
+    "stress": "meșteșugár",
+    "ru": "ремесленник",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "meșteșugari",
+      "definite": "meșteșugarul"
+    },
+    "example": {
+      "ro": "Meșteșugarul vinde obiecte din lemn la târg.",
+      "ru": "Ремесленник продаёт деревянные изделия на ярмарке."
+    }
+  },
+  {
+    "id": "LX.A2.0651",
+    "lemma": "navigator",
+    "stress": "navigatór",
+    "ru": "мореплаватель; штурман",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "navigatori",
+      "definite": "navigatorul"
+    },
+    "example": {
+      "ro": "Navigatorul a notat drumul pe hartă.",
+      "ru": "Штурман отметил маршрут на карте."
+    }
+  },
+  {
+    "id": "LX.A2.0652",
+    "lemma": "necalificat",
+    "stress": "necalificát",
+    "ru": "неквалифицированный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "work",
+    "adj": {
+      "f": "necalificată",
+      "mpl": "necalificați",
+      "fpl": "necalificate"
+    },
+    "example": {
+      "ro": "Firma angajează și muncitori necalificați.",
+      "ru": "Фирма нанимает и неквалифицированных рабочих."
+    }
+  },
+  {
+    "id": "LX.A2.0653",
+    "lemma": "organizare",
+    "stress": "organizáre",
+    "ru": "организация; устройство",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "organizări",
+      "definite": "organizarea"
+    },
+    "example": {
+      "ro": "Ana se ocupă de organizarea întâlnirii.",
+      "ru": "Ана занимается организацией встречи."
+    },
+    "chapterIds": [
+      "G.A2.07",
+      "G.A2.18",
+      "G.B1.08",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B2.12",
+      "G.B2.17",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.27",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.A2.0654",
+    "lemma": "organizator",
+    "stress": "organizatór",
+    "ru": "организатор",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "organizatori",
+      "definite": "organizatorul"
+    },
+    "example": {
+      "ro": "Organizatorul ne-a trimis programul serbării.",
+      "ru": "Организатор прислал нам программу праздника."
+    },
+    "chapterIds": [
+      "G.A2.12",
+      "G.B1.12",
+      "G.B1.18",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.27",
+      "G.B2.02",
+      "G.B2.10",
+      "G.B2.12",
+      "G.B2.20",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.A2.0655",
+    "lemma": "pilot",
+    "stress": "pilót",
+    "ru": "пилот; лётчик",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "piloți",
+      "definite": "pilotul"
+    },
+    "example": {
+      "ro": "Pilotul a aterizat la timp.",
+      "ru": "Пилот совершил посадку вовремя."
+    }
+  },
+  {
+    "id": "LX.A2.0656",
+    "lemma": "prelucra",
+    "stress": "prelucrá",
+    "ru": "обрабатывать; перерабатывать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "work",
+    "verb": {
+      "conjugation": "I",
+      "eu": "prelucrez",
+      "el": "prelucrează",
+      "participle": "prelucrat"
+    },
+    "example": {
+      "ro": "În atelier prelucrăm lemnul.",
+      "ru": "В мастерской мы обрабатываем дерево."
+    }
+  },
+  {
+    "id": "LX.A2.0657",
+    "lemma": "priceput",
+    "stress": "pricepút",
+    "ru": "умелый; сведущий",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "work",
+    "adj": {
+      "f": "pricepută",
+      "mpl": "pricepuți",
+      "fpl": "pricepute"
+    },
+    "example": {
+      "ro": "E un mecanic priceput.",
+      "ru": "Он умелый механик."
+    }
+  },
+  {
+    "id": "LX.A2.0658",
+    "lemma": "profesional",
+    "stress": "profesionál",
+    "ru": "профессиональный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "work",
+    "adj": {
+      "f": "profesională",
+      "mpl": "profesionali",
+      "fpl": "profesionale"
+    },
+    "example": {
+      "ro": "Am urmat un curs de formare profesională.",
+      "ru": "Я прошёл курс профессиональной подготовки."
+    }
+  },
+  {
+    "id": "LX.A2.0659",
+    "lemma": "proprietară",
+    "stress": "proprietáră",
+    "ru": "владелица; собственница",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "proprietare",
+      "definite": "proprietara"
+    },
+    "example": {
+      "ro": "Proprietara apartamentului mi-a dat cheia.",
+      "ru": "Хозяйка квартиры дала мне ключ."
+    },
+    "chapterIds": [
+      "G.A2.09",
+      "G.B1.03",
+      "G.B2.01"
+    ]
+  },
+  {
+    "id": "LX.A2.0660",
+    "lemma": "sculer",
+    "stress": "sculér",
+    "ru": "слесарь-инструментальщик",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "sculeri",
+      "definite": "sculerul"
+    },
+    "example": {
+      "ro": "Sculerul face și repară unelte pentru atelier.",
+      "ru": "Слесарь-инструментальщик делает и ремонтирует инструменты для мастерской."
+    }
+  },
+  {
+    "id": "LX.A2.0661",
+    "lemma": "secretară",
+    "stress": "secretáră",
+    "ru": "секретарь (женщина)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "secretare",
+      "definite": "secretara"
+    },
+    "example": {
+      "ro": "Secretara mi-a spus la ce oră începe ședința.",
+      "ru": "Секретарь сказала мне, во сколько начинается совещание."
+    },
+    "chapterIds": [
+      "G.A2.02",
+      "G.A2.05",
+      "G.A2.14",
+      "G.A2.28",
+      "G.B1.11",
+      "G.B1.16",
+      "G.B2.08",
+      "G.B2.16",
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.A2.0662",
+    "lemma": "secretariat",
+    "stress": "secretariát",
+    "ru": "секретариат; канцелярия",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "n",
+      "plural": "secretariate",
+      "definite": "secretariatul"
+    },
+    "example": {
+      "ro": "Am lăsat cererea la secretariat.",
+      "ru": "Я оставил заявление в канцелярии."
+    },
+    "chapterIds": [
+      "G.A2.02",
+      "G.A2.05",
+      "G.A2.08",
+      "G.A2.14",
+      "G.A2.18",
+      "G.A2.28",
+      "G.B1.11",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.22",
+      "G.B2.14",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.A2.0663",
+    "lemma": "sortator",
+    "stress": "sortatór",
+    "ru": "сортировщик",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "sortatori",
+      "definite": "sortatorul"
+    },
+    "example": {
+      "ro": "Sortatorul pune coletele mari deoparte.",
+      "ru": "Сортировщик откладывает большие посылки в сторону."
+    }
+  },
+  {
+    "id": "LX.A2.0664",
+    "lemma": "sudor",
+    "stress": "sudór",
+    "ru": "сварщик",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "sudori",
+      "definite": "sudorul"
+    },
+    "example": {
+      "ro": "Sudorul poartă o mască de protecție.",
+      "ru": "Сварщик носит защитную маску."
+    }
+  },
+  {
+    "id": "LX.A2.0665",
+    "lemma": "șoferiță",
+    "stress": "șoferíță",
+    "ru": "водительница; женщина-водитель",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "șoferițe",
+      "definite": "șoferița"
+    },
+    "example": {
+      "ro": "Șoferița a oprit autobuzul lângă gară.",
+      "ru": "Водительница остановила автобус у вокзала."
+    }
+  },
+  {
+    "id": "LX.A2.0666",
+    "lemma": "tinichigiu",
+    "stress": "tinichigíu",
+    "ru": "жестянщик; мастер по кузовному ремонту",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "tinichigii",
+      "definite": "tinichigiul"
+    },
+    "example": {
+      "ro": "Tinichigiul a reparat aripa mașinii.",
+      "ru": "Кузовщик отремонтировал крыло машины."
+    }
+  }
+]
