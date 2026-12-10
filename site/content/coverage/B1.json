@@ -111,7 +111,7 @@
   },
   "G.B1.04.o2": {
     "section": "usage",
-    "example": "Dintre camere, aleg cea liniștită.",
+    "example": "Dintre camere, o aleg pe cea liniștită.",
     "genre": "Запрос в магазин",
     "transferPrompt": "Alegi dintre mai multe scaune și vrei scaunele ușoare. Spune ce alegi fără să repeți substantivul.",
     "source": {

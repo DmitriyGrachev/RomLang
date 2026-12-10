@@ -3631,9 +3631,9 @@
         "why": "Ai noștri относится к двум vecini. Noștri обозначает, что речь идёт о наших соседях."
       },
       {
-        "ro": "Dintre camere, aleg cea liniștită.",
+        "ro": "Dintre camere, o aleg pe cea liniștită.",
         "ru": "Из комнат я выбираю тихую.",
-        "why": "Из нескольких camere выбирают одну cameră, поэтому требуется cea. Полная конструкция с прямым дополнением: Dintre camere, o aleg pe cea liniștită. Краткое o и группа pe cea liniștită указывают на одну и ту же комнату."
+        "why": "Из нескольких camere выбирают одну cameră, поэтому требуется cea. Группа cea liniștită заменяет прямое дополнение, поэтому нужны pe и краткое o: обе части указывают на одну и ту же комнату."
       },
       {
         "ro": "Dintre pantofi, îi iau pe cei negri.",
