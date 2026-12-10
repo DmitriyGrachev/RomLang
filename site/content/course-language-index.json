@@ -43032,6 +43032,27 @@
       "source": "content/deep/B1.json"
     },
     {
+      "word": "termenul",
+      "ru": "срок",
+      "note": "Определённая форма от termen.",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "confirmare",
+      "ru": "подтверждение",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "traseu",
+      "ru": "маршрут",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
       "word": "rămânem",
       "ru": "остаёмся",
       "note": "",
@@ -45128,6 +45149,76 @@
       "word": "așa",
       "ru": "так",
       "note": "В așa că: поэтому, так что.",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "fiindcă",
+      "ru": "потому что, поскольку",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "deoarece",
+      "ru": "поскольку",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ploaie",
+      "ru": "дождь",
+      "note": "Два дождя: două ploi. Определённый генитив ед. числа: ploii.",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "furtună",
+      "ru": "буря, гроза",
+      "note": "Множественное furtuni.",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "zgomot",
+      "ru": "шум",
+      "note": "Средний род, множественное zgomote.",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ajutor",
+      "ru": "помощь",
+      "note": "В ajutorul primit речь о полученной помощи.",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "profesoară",
+      "ru": "преподавательница",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "colegă",
+      "ru": "коллега или одногруппница",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "numerar",
+      "ru": "наличные",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "recoltă",
+      "ru": "урожай",
+      "note": "",
       "scope": "G.B1.17",
       "source": "content/deep/B1.json"
     },
@@ -47773,6 +47864,76 @@
     {
       "word": "promisiune",
       "ru": "обещание",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "cheie",
+      "ru": "ключ",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "aparat",
+      "ru": "прибор",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "geantă",
+      "ru": "сумка",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "călătorie",
+      "ru": "поездка",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "măsurare",
+      "ru": "измерение",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "verificare",
+      "ru": "проверка",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "confirmare",
+      "ru": "подтверждение",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "probabil",
+      "ru": "вероятно",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "propunere",
+      "ru": "предложение",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "doar",
+      "ru": "только",
       "note": "",
       "scope": "G.B1.26",
       "source": "content/deep/B1.json"
@@ -106727,6 +106888,111 @@
       "source": "content/deep/B1.json"
     },
     {
+      "word": "Noi am discuta mâine.",
+      "ru": "Мы обсудили бы это завтра.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Voi ați accepta propunerea.",
+      "ru": "Вы приняли бы предложение.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Ei ar veni mai devreme.",
+      "ru": "Они пришли бы раньше.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Ai avea timp mâine?",
+      "ru": "У тебя было бы время завтра?",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Aș face o copie.",
+      "ru": "Я сделал бы копию.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Ați putea explica?",
+      "ru": "Вы могли бы объяснить?",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am putea încerca alt traseu.",
+      "ru": "Мы могли бы попробовать другой маршрут.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Aș vrea să întreb ceva.",
+      "ru": "Я хотел бы кое-что спросить.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Ar fi mai simplu așa.",
+      "ru": "Так было бы проще.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "În locul tău, aș verifica termenul.",
+      "ru": "На твоём месте я проверил бы срок.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Ai citi mesajul?",
+      "ru": "Ты бы прочитал сообщение?",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am putea pleca acum.",
+      "ru": "Мы могли бы уйти сейчас.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "L-aș suna mâine.",
+      "ru": "Я бы позвонил ему завтра.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Aș alege trenul.",
+      "ru": "Я выбрал бы поезд.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Aș verifica termenul.",
+      "ru": "Я бы проверил срок.",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
       "word": "a putea",
       "ru": "мочь",
       "note": "",
@@ -106736,6 +107002,90 @@
     {
       "word": "a dori",
       "ru": "желать",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a alege",
+      "ru": "выбирать",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a prefera",
+      "ru": "предпочитать",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a accepta",
+      "ru": "принимать, соглашаться на что-либо",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a verifica",
+      "ru": "проверять",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "în locul tău",
+      "ru": "на твоём месте",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a fi de acord",
+      "ru": "соглашаться, быть согласным",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a schimba ora",
+      "ru": "изменить время",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a face o copie",
+      "ru": "сделать копию",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "mai rar",
+      "ru": "медленнее",
+      "note": "О речи: с меньшей скоростью.",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a avea timp",
+      "ru": "иметь время",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a vrea",
+      "ru": "хотеть",
+      "note": "",
+      "scope": "G.B1.09",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "fără detalii",
+      "ru": "без подробностей",
       "note": "",
       "scope": "G.B1.09",
       "source": "content/deep/B1.json"
@@ -108051,7 +108401,7 @@
     },
     {
       "word": "Am pierdut trenul din cauza întârzierii.",
-      "ru": "Я пропустил поезд из-за опоздания.",
+      "ru": "Я пропустил поезд из-за опоздания. / Я опоздал на поезд из-за задержки.",
       "note": "",
       "scope": "G.B1.17",
       "source": "content/deep/B1.json"
@@ -108065,7 +108415,7 @@
     },
     {
       "word": "Am intrat pentru că era frig.",
-      "ru": "Я вошёл, потому что было холодно.",
+      "ru": "Я вошёл, потому что было холодно. / Мы вошли, потому что было холодно.",
       "note": "",
       "scope": "G.B1.17",
       "source": "content/deep/B1.json"
@@ -108073,6 +108423,132 @@
     {
       "word": "Nu aveam numerar, așa că am plătit cu cardul.",
       "ru": "Не было наличных, поэтому я заплатил картой.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am ales trenul pentru că este mai rapid.",
+      "ru": "Я выбрал поезд, потому что он быстрее.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Nu am răspuns fiindcă lucram.",
+      "ru": "Я не ответил, потому что работал.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am verificat din nou, deoarece numărul era greșit.",
+      "ru": "Я проверил ещё раз, поскольку номер был неверным.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am învățat datorită profesoarei.",
+      "ru": "Я научился благодаря преподавательнице.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Nu am dormit din cauza zgomotului.",
+      "ru": "Я не спал из-за шума.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am ajuns datorită colegei.",
+      "ru": "Я добрался благодаря коллеге.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am luat un taxi pentru că întârziam.",
+      "ru": "Я взял такси, потому что опаздывал.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Cursul era plin, așa că am ales altă grupă.",
+      "ru": "На курс больше не было мест, поэтому я выбрал другую группу.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am anulat plimbarea pentru că ploua tare.",
+      "ru": "Я отменил прогулку, потому что шёл сильный дождь.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "S-a amânat cursul din cauza furtunii.",
+      "ru": "Занятие перенесли из-за бури.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am luat un taxi fiindcă întârziam.",
+      "ru": "Я взял такси, потому что опаздывал.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am anulat plimbarea din cauza ploii.",
+      "ru": "Я отменил прогулку из-за дождя.",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "pentru că",
+      "ru": "потому что",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "așa că",
+      "ru": "так что, поэтому",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "de aceea",
+      "ru": "поэтому",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "prin urmare",
+      "ru": "следовательно",
+      "note": "",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "din cauza",
+      "ru": "из-за",
+      "note": "Требует генитива.",
+      "scope": "G.B1.17",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a ajunge la timp",
+      "ru": "добраться вовремя",
       "note": "",
       "scope": "G.B1.17",
       "source": "content/deep/B1.json"
@@ -109326,6 +109802,167 @@
     {
       "word": "Ea spune că probabil va întârzia.",
       "ru": "Она говорит, что, вероятно, опоздает.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Este un document pe care îl primești după plată.",
+      "ru": "Это документ, который получаешь после оплаты.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Este un aparat care încălzește apa.",
+      "ru": "Это прибор, который нагревает воду.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Este o geantă în care pui haine pentru călătorie.",
+      "ru": "Это сумка, в которую кладёшь одежду для поездки.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Se folosește pentru a încărca telefonul.",
+      "ru": "Это используют, чтобы заряжать телефон.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Este util pentru a păstra documente.",
+      "ru": "Это полезно для хранения документов.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Servește la verificarea datelor.",
+      "ru": "Это служит для проверки данных.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "El spune că este posibil să schimbe ora.",
+      "ru": "Он говорит, что, возможно, изменит время.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Maria cere o confirmare scrisă.",
+      "ru": "Мария просит письменное подтверждение.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Nu este o promisiune; este doar o propunere.",
+      "ru": "Это не обещание, а всего лишь предложение.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "E obiectul cu care deschid ușa.",
+      "ru": "Это предмет, которым я открываю дверь.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Este un document care confirmă plata.",
+      "ru": "Это документ, который подтверждает оплату.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Se folosește pentru a deschide ușa.",
+      "ru": "Это используют, чтобы открыть дверь.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Dan spune că mai sunt locuri.",
+      "ru": "Дан говорит, что ещё есть места.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Maria propune să trimită confirmarea.",
+      "ru": "Мария предлагает отправить подтверждение.",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "după plată",
+      "ru": "после оплаты",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a păstra",
+      "ru": "хранить",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a verifica",
+      "ru": "проверять",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a cere",
+      "ru": "просить, запрашивать",
+      "note": "Maria cere — Мария просит.",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a confirma",
+      "ru": "подтверждать",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "este posibil",
+      "ru": "возможно",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a promite",
+      "ru": "обещать",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a spune",
+      "ru": "говорить, сообщать",
+      "note": "",
+      "scope": "G.B1.26",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a întreba",
+      "ru": "спрашивать",
       "note": "",
       "scope": "G.B1.26",
       "source": "content/deep/B1.json"
