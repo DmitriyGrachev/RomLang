@@ -16,7 +16,7 @@
       "ro": "Eroina romanului se întoarce în sat.",
       "ru": "Героиня романа возвращается в деревню."
     },
-    "note": "В значении «героин» это омоним с тем же ударением."
+    "note": "Героиня — eroină, героин — heroină, с начальным h."
   },
   {
     "id": "LX.B1.0223",
@@ -93,20 +93,20 @@
   },
   {
     "id": "LX.B1.0227",
-    "lemma": "farseur",
-    "stress": "farséur",
-    "ru": "шутник; любитель розыгрышей",
+    "lemma": "prezentator",
+    "stress": "prezentatór",
+    "ru": "ведущий (передачи, мероприятия)",
     "pos": "noun",
     "level": "B1",
     "theme": "culture-media",
     "noun": {
       "gender": "m",
-      "plural": "farseuri",
-      "definite": "farseurul"
+      "plural": "prezentatori",
+      "definite": "prezentatorul"
     },
     "example": {
-      "ro": "Farseurul din film îi păcălește pe toți.",
-      "ru": "Шутник в фильме дурачит всех."
+      "ro": "Prezentatorul i-a pus invitatei o întrebare.",
+      "ru": "Ведущий задал гостье вопрос."
     }
   },
   {
@@ -238,21 +238,20 @@
   },
   {
     "id": "LX.B1.0235",
-    "lemma": "mecenat",
-    "stress": "mecenát",
-    "ru": "меценатство",
+    "lemma": "difuzare",
+    "stress": "difuzáre",
+    "ru": "трансляция; выход в эфир",
     "pos": "noun",
     "level": "B1",
     "theme": "culture-media",
     "noun": {
-      "gender": "n",
-      "plural": "",
-      "definite": "mecenatul",
-      "uncountable": true
+      "gender": "f",
+      "plural": "difuzări",
+      "definite": "difuzarea"
     },
     "example": {
-      "ro": "Prin mecenat, teatrul a primit bani pentru renovare.",
-      "ru": "Благодаря поддержке меценатов театр получил деньги на ремонт."
+      "ro": "Difuzarea meciului începe la ora opt.",
+      "ru": "Трансляция матча начнётся в восемь."
     }
   },
   {
@@ -293,21 +292,20 @@
   },
   {
     "id": "LX.B1.0238",
-    "lemma": "muzicologie",
-    "stress": "muzicologíe",
-    "ru": "музыковедение",
+    "lemma": "scenarist",
+    "stress": "scenaríst",
+    "ru": "сценарист",
     "pos": "noun",
     "level": "B1",
     "theme": "culture-media",
     "noun": {
-      "gender": "f",
-      "plural": "",
-      "definite": "muzicologia",
-      "uncountable": true
+      "gender": "m",
+      "plural": "scenariști",
+      "definite": "scenaristul"
     },
     "example": {
-      "ro": "Ea studiază muzicologie la conservator.",
-      "ru": "Она изучает музыковедение в консерватории."
+      "ro": "Scenaristul a rescris finalul filmului.",
+      "ru": "Сценарист переписал финал фильма."
     }
   },
   {
@@ -367,38 +365,38 @@
   },
   {
     "id": "LX.B1.0242",
-    "lemma": "pastișă",
-    "stress": "pastíșă",
-    "ru": "пастиш; стилизация под чужую манеру",
+    "lemma": "subtitrare",
+    "stress": "subtitráre",
+    "ru": "подготовка субтитров; субтитры",
     "pos": "noun",
     "level": "B1",
     "theme": "culture-media",
     "noun": {
       "gender": "f",
-      "plural": "pastișe",
-      "definite": "pastișa"
+      "plural": "subtitrări",
+      "definite": "subtitrarea"
     },
     "example": {
-      "ro": "Textul e o pastișă după stilul unui autor celebru.",
-      "ru": "Этот текст стилизован под манеру известного автора."
+      "ro": "Am ales subtitrarea în română.",
+      "ru": "Я выбрал субтитры на румынском."
     }
   },
   {
     "id": "LX.B1.0243",
-    "lemma": "pinacotecă",
-    "stress": "pinacotécă",
-    "ru": "картинная галерея",
+    "lemma": "filmare",
+    "stress": "filmáre",
+    "ru": "съёмка; видеозапись",
     "pos": "noun",
     "level": "B1",
     "theme": "culture-media",
     "noun": {
       "gender": "f",
-      "plural": "pinacoteci",
-      "definite": "pinacoteca"
+      "plural": "filmări",
+      "definite": "filmarea"
     },
     "example": {
-      "ro": "La pinacotecă am văzut tablouri vechi.",
-      "ru": "В картинной галерее мы увидели старинные картины."
+      "ro": "Filmarea scenei a durat două ore.",
+      "ru": "Съёмка сцены длилась два часа."
     }
   },
   {
@@ -541,7 +539,7 @@
   {
     "id": "LX.B1.0251",
     "lemma": "satiră",
-    "stress": "sátiră",
+    "stress": "satíră",
     "ru": "сатира",
     "pos": "noun",
     "level": "B1",
@@ -637,22 +635,21 @@
   },
   {
     "id": "LX.B1.0256",
-    "lemma": "ascendent",
-    "stress": "ascendént",
-    "ru": "предок",
+    "lemma": "rudenie",
+    "stress": "rudeníe",
+    "ru": "родство; родственник (разг.)",
     "pos": "noun",
     "level": "B1",
     "theme": "family",
     "noun": {
-      "gender": "m",
-      "plural": "ascendenți",
-      "definite": "ascendentul"
+      "gender": "f",
+      "plural": "rudenii",
+      "definite": "rudenia"
     },
     "example": {
-      "ro": "Bunicii și străbunicii sunt ascendenți direcți.",
-      "ru": "Бабушки, дедушки и прадеды — прямые предки."
-    },
-    "note": "Официальное слово о родстве. В этом значении обычно употребляется во множественном числе."
+      "ro": "Între ei există o legătură de rudenie.",
+      "ru": "Они состоят в родстве."
+    }
   },
   {
     "id": "LX.B1.0257",
@@ -784,7 +781,7 @@
     "id": "LX.B1.0264",
     "lemma": "împăca",
     "stress": "împăcá",
-    "ru": "мирить; примирять",
+    "ru": "мирить; примирять; мириться (возвр.)",
     "pos": "verb",
     "level": "B1",
     "theme": "family",
@@ -833,7 +830,7 @@
     },
     "example": {
       "ro": "Cei doi au început demersurile pentru înfierea unui copil.",
-      "ru": "Супруги начали оформлять усыновление ребёнка."
+      "ru": "Они вдвоём начали оформлять усыновление ребёнка."
     },
     "note": "В официальных документах обычно употребляют adopție."
   },
@@ -861,7 +858,7 @@
     "id": "LX.B1.0268",
     "lemma": "înrudi",
     "stress": "înrudí",
-    "ru": "связывать родством; состоять в родстве (возвр.)",
+    "ru": "состоять в родстве, породниться",
     "pos": "verb",
     "level": "B1",
     "theme": "family",
@@ -869,11 +866,12 @@
       "conjugation": "IV",
       "eu": "înrudesc",
       "el": "înrudește",
-      "participle": "înrudit"
+      "participle": "înrudit",
+      "reflexive": "se"
     },
     "example": {
-      "ro": "Această căsătorie înrudește cele două familii.",
-      "ru": "Этот брак связывает две семьи родственными узами."
+      "ro": "Cele două familii s-au înrudit prin căsătorie.",
+      "ru": "Две семьи породнились благодаря браку."
     }
   },
   {
@@ -929,7 +927,8 @@
     "example": {
       "ro": "Româna este limba lui maternă.",
       "ru": "Румынский — его родной язык."
-    }
+    },
+    "note": "Limbă maternă — родной язык."
   },
   {
     "id": "LX.B1.0272",
@@ -969,22 +968,21 @@
   },
   {
     "id": "LX.B1.0274",
-    "lemma": "obârșie",
-    "stress": "obârșíe",
-    "ru": "происхождение; исток",
-    "pos": "noun",
+    "lemma": "părintesc",
+    "stress": "părintésc",
+    "ru": "родительский; отчий",
+    "pos": "adj",
     "level": "B1",
     "theme": "family",
-    "noun": {
-      "gender": "f",
-      "plural": "obârșii",
-      "definite": "obârșia"
+    "adj": {
+      "f": "părintească",
+      "mpl": "părintești",
+      "fpl": "părintești"
     },
     "example": {
-      "ro": "Familia lui își are obârșia în acest sat.",
-      "ru": "Его семья родом из этой деревни."
-    },
-    "note": "Книжное слово. В обычной речи чаще origine."
+      "ro": "S-a întors în sat, la casa părintească.",
+      "ru": "Он вернулся в деревню, в родительский дом."
+    }
   },
   {
     "id": "LX.B1.0275",
@@ -1006,21 +1004,20 @@
   },
   {
     "id": "LX.B1.0276",
-    "lemma": "puericultură",
-    "stress": "puericultúră",
-    "ru": "уход за детьми раннего возраста",
+    "lemma": "nou-născut",
+    "stress": "nou-născút",
+    "ru": "новорождённый",
     "pos": "noun",
     "level": "B1",
     "theme": "family",
     "noun": {
-      "gender": "f",
-      "plural": "",
-      "definite": "puericultura",
-      "uncountable": true
+      "gender": "m",
+      "plural": "nou-născuți",
+      "definite": "nou-născutul"
     },
     "example": {
-      "ro": "Tatăl a făcut un curs de puericultură înainte de nașterea copilului.",
-      "ru": "Отец прошёл курс ухода за младенцем до рождения ребёнка."
+      "ro": "Nou-născutul doarme lângă mama lui.",
+      "ru": "Новорождённый спит рядом с мамой."
     }
   },
   {
@@ -1178,7 +1175,7 @@
   {
     "id": "LX.B1.0285",
     "lemma": "agitație",
-    "stress": "agitațíe",
+    "stress": "agitáție",
     "ru": "волнение; суета",
     "pos": "noun",
     "level": "B1",
@@ -1196,7 +1193,7 @@
   {
     "id": "LX.B1.0286",
     "lemma": "ambiție",
-    "stress": "ambițíe",
+    "stress": "ambíție",
     "ru": "честолюбие; амбиция",
     "pos": "noun",
     "level": "B1",
@@ -1231,21 +1228,20 @@
   },
   {
     "id": "LX.B1.0288",
-    "lemma": "ardoare",
-    "stress": "ardoáre",
-    "ru": "пыл; рвение",
+    "lemma": "entuziasm",
+    "stress": "entuziásm",
+    "ru": "энтузиазм; воодушевление",
     "pos": "noun",
     "level": "B1",
     "theme": "feelings-character",
     "noun": {
-      "gender": "f",
-      "plural": "",
-      "definite": "ardoarea",
-      "uncountable": true
+      "gender": "n",
+      "plural": "entuziasme",
+      "definite": "entuziasmul"
     },
     "example": {
-      "ro": "Își apără ideea cu ardoare.",
-      "ru": "Он с жаром отстаивает свою идею."
+      "ro": "Echipa a primit vestea cu entuziasm.",
+      "ru": "Команда встретила новость с воодушевлением."
     }
   },
   {
@@ -1517,8 +1513,9 @@
     "theme": "feelings-character",
     "noun": {
       "gender": "f",
-      "plural": "intimități",
-      "definite": "intimitatea"
+      "plural": "",
+      "definite": "intimitatea",
+      "uncountable": true
     },
     "example": {
       "ro": "Te rog să bați la ușă și să-mi respecți intimitatea.",
@@ -1640,7 +1637,7 @@
   {
     "id": "LX.B1.0310",
     "lemma": "motivație",
-    "stress": "motivațíe",
+    "stress": "motiváție",
     "ru": "мотивация; обоснование",
     "pos": "noun",
     "level": "B1",
@@ -1720,8 +1717,9 @@
     "theme": "feelings-character",
     "noun": {
       "gender": "f",
-      "plural": "ostilități",
-      "definite": "ostilitatea"
+      "plural": "",
+      "definite": "ostilitatea",
+      "uncountable": true
     },
     "example": {
       "ro": "A simțit ostilitate din partea grupului.",
@@ -1749,23 +1747,22 @@
   },
   {
     "id": "LX.B1.0316",
-    "lemma": "pizmui",
-    "stress": "pizmuí",
-    "ru": "завидовать",
+    "lemma": "irita",
+    "stress": "iritá",
+    "ru": "раздражать; вызывать раздражение",
     "pos": "verb",
     "level": "B1",
     "theme": "feelings-character",
     "verb": {
-      "conjugation": "IV",
-      "eu": "pizmuiesc",
-      "el": "pizmuiește",
-      "participle": "pizmuit"
+      "conjugation": "I",
+      "eu": "irit",
+      "el": "irită",
+      "participle": "iritat"
     },
     "example": {
-      "ro": "Îl pizmuiește pe fratele său pentru succesul lui.",
-      "ru": "Он завидует успеху брата."
-    },
-    "note": "Книжное или устаревающее слово. В обычной речи чаще a invidia."
+      "ro": "Mă irită zgomotul de pe stradă.",
+      "ru": "Меня раздражает уличный шум."
+    }
   },
   {
     "id": "LX.B1.0317",
@@ -1787,23 +1784,22 @@
   },
   {
     "id": "LX.B1.0318",
-    "lemma": "râvnă",
-    "stress": "rấvnă",
-    "ru": "усердие; рвение",
+    "lemma": "nerăbdare",
+    "stress": "nerăbdáre",
+    "ru": "нетерпение",
     "pos": "noun",
     "level": "B1",
     "theme": "feelings-character",
     "noun": {
       "gender": "f",
       "plural": "",
-      "definite": "râvna",
+      "definite": "nerăbdarea",
       "uncountable": true
     },
     "example": {
-      "ro": "A lucrat cu râvnă la acest proiect.",
-      "ru": "Он усердно работал над этим проектом."
-    },
-    "note": "Слегка книжное. Часто в обороте cu râvnă."
+      "ro": "Aștept cu nerăbdare să ne revedem.",
+      "ru": "С нетерпением жду нашей встречи."
+    }
   },
   {
     "id": "LX.B1.0319",
@@ -1862,19 +1858,14 @@
   {
     "id": "LX.B1.0322",
     "lemma": "sincer",
-    "stress": "sincér",
-    "ru": "искренний; откровенный",
-    "pos": "adj",
+    "stress": "síncer",
+    "ru": "честно, откровенно",
+    "pos": "adv",
     "level": "B1",
     "theme": "feelings-character",
-    "adj": {
-      "f": "sinceră",
-      "mpl": "sinceri",
-      "fpl": "sincere"
-    },
     "example": {
-      "ro": "Vreau să fiu sincer cu tine în privința acestei propuneri.",
-      "ru": "Я хочу быть с тобой откровенным насчёт этого предложения."
+      "ro": "Am răspuns sincer la întrebare.",
+      "ru": "Я честно ответил на вопрос."
     },
     "chapterIds": [
       "G.B1.28"

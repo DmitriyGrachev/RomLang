@@ -1,20 +1,21 @@
 [
   {
     "id": "LX.B1.0332",
-    "lemma": "coenzimă",
-    "stress": "coenzímă",
-    "ru": "кофермент; коэнзим",
-    "pos": "noun",
+    "lemma": "frământa",
+    "stress": "frământá",
+    "ru": "месить (тесто); волновать, мучить",
+    "pos": "verb",
     "level": "B1",
     "theme": "food",
-    "noun": {
-      "gender": "f",
-      "plural": "coenzime",
-      "definite": "coenzima"
+    "verb": {
+      "conjugation": "I",
+      "eu": "frământ",
+      "el": "frământă",
+      "participle": "frământat"
     },
     "example": {
-      "ro": "Pe etichetă scrie că produsul conține coenzima Q10.",
-      "ru": "На этикетке написано, что продукт содержит коэнзим Q10."
+      "ro": "Frământ aluatul timp de zece minute.",
+      "ru": "Я вымешиваю тесто десять минут."
     }
   },
   {
@@ -91,7 +92,7 @@
       "ro": "Am pus puțină curcuma în orez.",
       "ru": "Я добавил в рис немного куркумы."
     },
-    "note": "В румынском употребляется также форма curcumă."
+    "note": "Словарная форма — curcuma, родительный и дательный падежи с артиклем — curcumei."
   },
   {
     "id": "LX.B1.0337",
@@ -206,15 +207,16 @@
     "id": "LX.B1.0343",
     "lemma": "fermenta",
     "stress": "fermentá",
-    "ru": "бродить; ферментировать",
+    "ru": "бродить, подвергаться брожению",
     "pos": "verb",
     "level": "B1",
     "theme": "food",
     "verb": {
       "conjugation": "I",
-      "eu": "fermentez",
+      "eu": "",
       "el": "fermentează",
-      "participle": "fermentat"
+      "participle": "fermentat",
+      "impersonal": true
     },
     "example": {
       "ro": "Mustul fermentează în butoi.",
@@ -342,7 +344,7 @@
     "level": "B1",
     "theme": "food",
     "noun": {
-      "gender": "m",
+      "gender": "n",
       "plural": "",
       "definite": "ienibaharul",
       "uncountable": true
@@ -428,27 +430,27 @@
   },
   {
     "id": "LX.B1.0355",
-    "lemma": "omogeniza",
-    "stress": "omogenizá",
-    "ru": "гомогенизировать; доводить до однородности",
+    "lemma": "felia",
+    "stress": "feliá",
+    "ru": "нарезать ломтиками",
     "pos": "verb",
     "level": "B1",
     "theme": "food",
     "verb": {
       "conjugation": "I",
-      "eu": "omogenizez",
-      "el": "omogenizează",
-      "participle": "omogenizat"
+      "eu": "feliez",
+      "el": "feliază",
+      "participle": "feliat"
     },
     "example": {
-      "ro": "Omogenizez crema cu un tel.",
-      "ru": "Я взбиваю крем венчиком до однородности."
+      "ro": "Feliez pâinea înainte să o pun pe masă.",
+      "ru": "Я нарезаю хлеб ломтиками, прежде чем подать его на стол."
     }
   },
   {
     "id": "LX.B1.0356",
     "lemma": "oregano",
-    "stress": "orégano",
+    "stress": "oregáno",
     "ru": "орегано; душица",
     "pos": "noun",
     "level": "B1",
@@ -466,40 +468,39 @@
   },
   {
     "id": "LX.B1.0357",
-    "lemma": "plenitudine",
-    "stress": "plenitúdine",
-    "ru": "полнота; насыщенность",
-    "pos": "noun",
+    "lemma": "savuros",
+    "stress": "savurós",
+    "ru": "очень вкусный; сочный, выразительный (перен.)",
+    "pos": "adj",
     "level": "B1",
     "theme": "food",
-    "noun": {
-      "gender": "f",
-      "plural": "",
-      "definite": "plenitudinea",
-      "uncountable": true
+    "adj": {
+      "f": "savuroasă",
+      "mpl": "savuroși",
+      "fpl": "savuroase"
     },
     "example": {
-      "ro": "Poți simți plenitudinea gustului dacă lași vinul să respire.",
-      "ru": "Если дать вину подышать, можно ощутить всю полноту его вкуса."
+      "ro": "Am mâncat un desert savuros.",
+      "ru": "Мы съели очень вкусный десерт."
     }
   },
   {
     "id": "LX.B1.0358",
-    "lemma": "preschimba",
-    "stress": "preschimbá",
-    "ru": "превращать; обменивать",
+    "lemma": "decoji",
+    "stress": "decojí",
+    "ru": "очищать от кожуры; шелушиться (возвр.)",
     "pos": "verb",
     "level": "B1",
     "theme": "food",
     "verb": {
-      "conjugation": "I",
-      "eu": "preschimb",
-      "el": "preschimbă",
-      "participle": "preschimbat"
+      "conjugation": "IV",
+      "eu": "decojesc",
+      "el": "decojește",
+      "participle": "decojit"
     },
     "example": {
-      "ro": "Prin fierbere, preschimbăm sucul de fructe în sirop.",
-      "ru": "Кипячением мы превращаем фруктовый сок в сироп."
+      "ro": "Decojesc merele înainte să le tai.",
+      "ru": "Я очищаю яблоки от кожуры, прежде чем их нарезать."
     }
   },
   {
@@ -561,21 +562,20 @@
   },
   {
     "id": "LX.B1.0362",
-    "lemma": "turmeric",
-    "stress": "turméric",
-    "ru": "куркума",
+    "lemma": "aluat",
+    "stress": "aluát",
+    "ru": "тесто",
     "pos": "noun",
     "level": "B1",
     "theme": "food",
     "noun": {
       "gender": "n",
-      "plural": "",
-      "definite": "turmericul",
-      "uncountable": true
+      "plural": "aluaturi",
+      "definite": "aluatul"
     },
     "example": {
-      "ro": "Turmericul dă orezului o culoare aurie.",
-      "ru": "Куркума придаёт рису золотистый цвет."
+      "ro": "Las aluatul să crească înainte de coacere.",
+      "ru": "Я даю тесту подняться перед выпечкой."
     }
   },
   {
@@ -635,20 +635,15 @@
   },
   {
     "id": "LX.B1.0366",
-    "lemma": "alocuțiune",
-    "stress": "alocuțiúne",
-    "ru": "краткая официальная речь",
-    "pos": "noun",
+    "lemma": "oricum",
+    "stress": "oricúm",
+    "ru": "в любом случае; всё равно",
+    "pos": "adv",
     "level": "B1",
     "theme": "grammar-words",
-    "noun": {
-      "gender": "f",
-      "plural": "alocuțiuni",
-      "definite": "alocuțiunea"
-    },
     "example": {
-      "ro": "Directoarea a rostit o alocuțiune la deschiderea evenimentului.",
-      "ru": "Директор выступила с краткой речью на открытии мероприятия."
+      "ro": "Oricum, trebuie să-i răspundem azi.",
+      "ru": "В любом случае мы должны ответить ему сегодня."
     }
   },
   {
@@ -740,7 +735,7 @@
     "id": "LX.B1.0371",
     "lemma": "ba",
     "stress": "ba",
-    "ru": "да нет; да (в возражении); то (в паре)",
+    "ru": "то… то…",
     "pos": "conj",
     "level": "B1",
     "theme": "grammar-words",
@@ -748,14 +743,14 @@
       "ro": "Ba râde, ba plânge.",
       "ru": "Он то смеётся, то плачет."
     },
-    "note": "Отдельное ba часто выражает возражение. Парное ba… ba… соединяет чередующиеся действия."
+    "note": "Отдельное ba выражает возражение («да нет»)."
   },
   {
     "id": "LX.B1.0372",
     "lemma": "câtuși",
     "stress": "cấtuși",
     "ru": "сколько-нибудь; хоть сколько-то",
-    "pos": "part",
+    "pos": "adv",
     "level": "B1",
     "theme": "grammar-words",
     "example": {
@@ -857,27 +852,21 @@
   },
   {
     "id": "LX.B1.0378",
-    "lemma": "deixis",
-    "stress": "déixis",
-    "ru": "дейксис; указание на контекст речи",
-    "pos": "noun",
+    "lemma": "oricând",
+    "stress": "oricấnd",
+    "ru": "в любое время; когда угодно",
+    "pos": "adv",
     "level": "B1",
     "theme": "grammar-words",
-    "noun": {
-      "gender": "n",
-      "plural": "",
-      "definite": "deixisul",
-      "uncountable": true
-    },
     "example": {
-      "ro": "Cuvintele «aici» și «acum» sunt exemple de deixis.",
-      "ru": "Слова «здесь» и «сейчас» — примеры дейксиса."
+      "ro": "Poți să mă suni oricând.",
+      "ru": "Можешь позвонить мне в любое время."
     }
   },
   {
     "id": "LX.B1.0379",
     "lemma": "deoarece",
-    "stress": "deoaréce",
+    "stress": "deoarecé",
     "ru": "потому что; поскольку",
     "pos": "conj",
     "level": "B1",
@@ -901,15 +890,15 @@
   },
   {
     "id": "LX.B1.0380",
-    "lemma": "dimprejurul",
-    "stress": "dimprejúrul",
-    "ru": "вокруг; в окрестностях",
+    "lemma": "dedesubtul",
+    "stress": "dedesúbtul",
+    "ru": "под; ниже",
     "pos": "prep",
     "level": "B1",
     "theme": "grammar-words",
     "example": {
-      "ro": "Au renovat casele din dimprejurul pieței.",
-      "ru": "Они отремонтировали дома вокруг площади."
+      "ro": "Dedesubtul podului curge un râu.",
+      "ru": "Под мостом течёт река."
     }
   },
   {
@@ -940,20 +929,15 @@
   },
   {
     "id": "LX.B1.0383",
-    "lemma": "disjuncție",
-    "stress": "disjúncție",
-    "ru": "дизъюнкция; разделительная связь",
-    "pos": "noun",
+    "lemma": "încotro",
+    "stress": "încotró",
+    "ru": "куда; в каком направлении",
+    "pos": "adv",
     "level": "B1",
     "theme": "grammar-words",
-    "noun": {
-      "gender": "f",
-      "plural": "disjuncții",
-      "definite": "disjuncția"
-    },
     "example": {
-      "ro": "În expresia «azi sau mâine», «sau» marchează o disjuncție.",
-      "ru": "В выражении «сегодня или завтра» союз «или» выражает разделительную связь."
+      "ro": "Încotro mergem după ce coborâm din tren?",
+      "ru": "Куда мы пойдём, когда выйдем из поезда?"
     }
   },
   {
@@ -1033,8 +1017,9 @@
     "theme": "grammar-words",
     "noun": {
       "gender": "n",
-      "plural": "imperfecte",
-      "definite": "imperfectul"
+      "plural": "",
+      "definite": "imperfectul",
+      "uncountable": true
     },
     "example": {
       "ro": "Verbul «mergeam» este la imperfect.",
@@ -1072,17 +1057,16 @@
   },
   {
     "id": "LX.B1.0390",
-    "lemma": "îndărătul",
-    "stress": "îndărắtul",
-    "ru": "позади; за",
-    "pos": "prep",
+    "lemma": "dimpotrivă",
+    "stress": "dimpotrívă",
+    "ru": "наоборот; напротив",
+    "pos": "adv",
     "level": "B1",
     "theme": "grammar-words",
     "example": {
-      "ro": "Îndărătul casei se află o grădină.",
-      "ru": "За домом находится сад."
-    },
-    "note": "Книжное слово. В повседневной речи чаще în spatele."
+      "ro": "Nu m-am supărat. Dimpotrivă, m-am bucurat să te văd.",
+      "ru": "Я не обиделся. Наоборот, я был рад тебя видеть."
+    }
   },
   {
     "id": "LX.B1.0391",
@@ -1152,7 +1136,7 @@
   {
     "id": "LX.B1.0395",
     "lemma": "negație",
-    "stress": "negațíe",
+    "stress": "negáție",
     "ru": "отрицание",
     "pos": "noun",
     "level": "B1",
@@ -1169,9 +1153,9 @@
   },
   {
     "id": "LX.B1.0396",
-    "lemma": "niscaiva",
-    "stress": "niscaivá",
-    "ru": "некоторое количество; немного; кое-какие",
+    "lemma": "oarecare",
+    "stress": "oarecáre",
+    "ru": "какой-то; произвольный; ничем не примечательный",
     "pos": "adj",
     "level": "B1",
     "theme": "grammar-words",
@@ -1179,10 +1163,9 @@
       "invariable": true
     },
     "example": {
-      "ro": "Mai am niscaiva bani pentru drum.",
-      "ru": "У меня осталось немного денег на дорогу."
-    },
-    "note": "Разговорное неопределённое слово."
+      "ro": "A lipsit dintr-un motiv oarecare.",
+      "ru": "Он отсутствовал по какой-то причине."
+    }
   },
   {
     "id": "LX.B1.0397",
@@ -1230,8 +1213,6 @@
     },
     "note": "Союз ori означает «или». В выражении de două ori («два раза») ori — форма существительного oară.",
     "chapterIds": [
-      "G.B1.19",
-      "G.B2.21",
       "G.B2.31"
     ]
   },
@@ -1239,15 +1220,14 @@
     "id": "LX.B1.0400",
     "lemma": "oricât",
     "stress": "oricất",
-    "ru": "сколько угодно; сколько бы ни",
-    "pos": "pron",
+    "ru": "как бы ни; сколько бы ни",
+    "pos": "adv",
     "level": "B1",
     "theme": "grammar-words",
     "example": {
-      "ro": "Poți lua oricât din ce a rămas.",
-      "ru": "Можешь взять сколько угодно из того, что осталось."
+      "ro": "Oricât de greu ar fi drumul, nu renunțăm.",
+      "ru": "Каким бы трудным ни был путь, мы не сдаёмся."
     },
-    "note": "Oricât de greu («как бы трудно ни было») и oricât ai încerca («сколько бы ты ни пытался») иллюстрируют наречное употребление.",
     "chapterIds": [
       "G.B1.19"
     ]
@@ -1305,7 +1285,7 @@
     "id": "LX.B1.0404",
     "lemma": "armătură",
     "stress": "armătúră",
-    "ru": "арматура; армирование",
+    "ru": "арматура",
     "pos": "noun",
     "level": "B1",
     "theme": "home",
@@ -1611,7 +1591,7 @@
     "id": "LX.B1.0420",
     "lemma": "grajd",
     "stress": "grajd",
-    "ru": "хлев; стойло; конюшня",
+    "ru": "хлев, конюшня",
     "pos": "noun",
     "level": "B1",
     "theme": "home",
@@ -1744,20 +1724,20 @@
   },
   {
     "id": "LX.B1.0427",
-    "lemma": "marchiză",
-    "stress": "marchíză",
-    "ru": "навес (над входом или окном)",
+    "lemma": "mochetă",
+    "stress": "mochétă",
+    "ru": "ковролин; ковровое покрытие",
     "pos": "noun",
     "level": "B1",
     "theme": "home",
     "noun": {
       "gender": "f",
-      "plural": "marchize",
-      "definite": "marchiza"
+      "plural": "mochete",
+      "definite": "mocheta"
     },
     "example": {
-      "ro": "Sub marchiza de la intrare ne-am adăpostit de ploaie.",
-      "ru": "Мы укрылись от дождя под навесом у входа."
+      "ro": "Am schimbat mocheta din dormitor.",
+      "ru": "Мы заменили ковролин в спальне."
     }
   },
   {
@@ -1817,22 +1797,21 @@
   },
   {
     "id": "LX.B1.0431",
-    "lemma": "prispă",
-    "stress": "príspă",
-    "ru": "крыльцо или открытая галерея вдоль дома",
+    "lemma": "parchet",
+    "stress": "parchét",
+    "ru": "паркет",
     "pos": "noun",
     "level": "B1",
     "theme": "home",
     "noun": {
-      "gender": "f",
-      "plural": "prispe",
-      "definite": "prispa"
+      "gender": "n",
+      "plural": "parchete",
+      "definite": "parchetul"
     },
     "example": {
-      "ro": "Bunicul stă pe prispa casei și citește.",
-      "ru": "Дедушка сидит на крыльце и читает."
-    },
-    "note": "Часто о традиционном деревенском доме."
+      "ro": "Am montat parchet în sufragerie.",
+      "ru": "Мы уложили паркет в гостиной."
+    }
   },
   {
     "id": "LX.B1.0432",
@@ -1892,22 +1871,21 @@
   },
   {
     "id": "LX.B1.0435",
-    "lemma": "scoc",
-    "stress": "scoc",
-    "ru": "жёлоб",
+    "lemma": "balustradă",
+    "stress": "balustrádă",
+    "ru": "перила; ограждение",
     "pos": "noun",
     "level": "B1",
     "theme": "home",
     "noun": {
-      "gender": "n",
-      "plural": "scocuri",
-      "definite": "scocul"
+      "gender": "f",
+      "plural": "balustrade",
+      "definite": "balustrada"
     },
     "example": {
-      "ro": "Apa de ploaie curge prin scoc.",
-      "ru": "Дождевая вода течёт по жёлобу."
-    },
-    "note": "Региональное слово в этом значении. Общеупотребительное — jgheab."
+      "ro": "Ține-te de balustradă când cobori scările.",
+      "ru": "Держись за перила, когда спускаешься по лестнице."
+    }
   },
   {
     "id": "LX.B1.0436",
