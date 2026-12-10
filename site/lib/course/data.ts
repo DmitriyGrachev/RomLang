@@ -98,7 +98,7 @@ export const lexiconBatches = {
 const lexiconLevelFiles = {A0: lexA0, A1: lexA1, A2: lexA2, B1: lexB1, B2: lexB2};
 const lexiconInLevelOrder = Object.entries(lexiconLevelFiles).flatMap(([level, file]) => [
   ...file.entries,
-  ...Object.entries(lexiconBatches).filter(([batch]) => batch.startsWith(level + '-')).flatMap(([, entries]) => entries),
+  ...Object.entries(lexiconBatches).filter(([batch]) => batch.startsWith(level + '-')).flatMap<unknown>(([, entries]) => entries),
 ]);
 const lexiconEntries=[...lexiconInLevelOrder,...[cards01,cards02,cards03,cards04,cards05,cards06,cards07,cards08].flat()] as unknown as LexEntry[];
 const foundations=[a1,a2,b1,b2] as unknown as LevelContent[];

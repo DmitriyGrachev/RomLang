@@ -382,8 +382,8 @@
   },
   {
     "id": "LX.A1.0123",
-    "lemma": "Revelion",
-    "stress": "Revelión",
+    "lemma": "revelion",
+    "stress": "revelión",
     "ru": "встреча Нового года; новогодний вечер",
     "pos": "noun",
     "level": "A1",
@@ -394,9 +394,10 @@
       "definite": "revelionul"
     },
     "example": {
-      "ro": "Ce faci de Revelion?",
-      "ru": "Что ты делаешь на Новый год?"
-    }
+      "ro": "Facem revelionul la Ana.",
+      "ru": "Мы встречаем Новый год у Аны."
+    },
+    "note": "De Revelion — в новогоднюю ночь, на Новый год."
   },
   {
     "id": "LX.A1.0124",
@@ -1206,7 +1207,7 @@
       "ro": "Fac paste cu roșii.",
       "ru": "Я готовлю пасту с помидорами."
     },
-    "note": "Для макаронных изделий употребляется множественное число: paste, pastele."
+    "note": "В значении «макаронные изделия» употребляется во мн. ч.: paste, с определённым артиклем pastele."
   },
   {
     "id": "LX.A1.0164",
@@ -1291,22 +1292,22 @@
   },
   {
     "id": "LX.A1.0168",
-    "lemma": "sandwich",
-    "stress": "sándwich",
+    "lemma": "sandviș",
+    "stress": "sándviș",
     "ru": "сэндвич; бутерброд",
     "pos": "noun",
     "level": "A1",
     "theme": "food",
     "noun": {
       "gender": "n",
-      "plural": "sandwichuri",
-      "definite": "sandwichul"
+      "plural": "sandvișuri",
+      "definite": "sandvișul"
     },
     "example": {
-      "ro": "Iau un sandwich la școală.",
+      "ro": "Iau un sandviș la școală.",
       "ru": "Я беру сэндвич в школу."
     },
-    "note": "Встречаются также написания sandvici и sandviș."
+    "note": "Пишут также sandwich."
   },
   {
     "id": "LX.A1.0169",
@@ -2069,7 +2070,7 @@
   {
     "id": "LX.A1.0186",
     "lemma": "căci",
-    "stress": "cắci",
+    "stress": "căci",
     "ru": "ведь; ибо",
     "pos": "conj",
     "level": "A1",

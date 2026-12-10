@@ -196,22 +196,23 @@
   },
   {
     "id": "LX.A1.0011",
-    "lemma": "cuget",
-    "stress": "cúget",
-    "ru": "совесть; мысль",
+    "lemma": "curaj",
+    "stress": "curáj",
+    "ru": "смелость; мужество",
     "pos": "noun",
     "level": "A1",
     "theme": "abstract",
     "noun": {
       "gender": "n",
-      "plural": "cugete",
-      "definite": "cugetul"
+      "plural": "",
+      "definite": "curajul",
+      "uncountable": true
     },
     "example": {
-      "ro": "Are cugetul curat.",
-      "ru": "У него чистая совесть."
+      "ro": "Ai curaj să vorbești în română?",
+      "ru": "У тебя хватит смелости заговорить по-румынски?"
     },
-    "note": "Книжное слово. В повседневной речи «совесть» — conștiință."
+    "note": "A avea curaj să… — осмелиться сделать что-либо."
   },
   {
     "id": "LX.A1.0012",
@@ -1115,14 +1116,20 @@
     "id": "LX.A1.0036",
     "lemma": "perfect",
     "stress": "perféct",
-    "ru": "прекрасно; безупречно",
-    "pos": "adv",
+    "ru": "идеальный; отличный",
+    "pos": "adj",
     "level": "A1",
     "theme": "abstract",
-    "example": {
-      "ro": "Înțeleg perfect această regulă.",
-      "ru": "Я прекрасно понимаю это правило."
+    "adj": {
+      "f": "perfectă",
+      "mpl": "perfecți",
+      "fpl": "perfecte"
     },
+    "example": {
+      "ro": "Este o zi perfectă pentru o plimbare.",
+      "ru": "Идеальный день для прогулки."
+    },
+    "note": "Perfect! — «Отлично!». В названии прошедшего времени perfect compus слово perfect — существительное «перфект».",
     "chapterIds": [
       "G.A1.10",
       "G.A1.21",
@@ -2046,7 +2053,7 @@
   {
     "id": "LX.A1.0063",
     "lemma": "mușchi",
-    "stress": "múșchi",
+    "stress": "mușchi",
     "ru": "мышца; мускул",
     "pos": "noun",
     "level": "A1",
@@ -2343,20 +2350,20 @@
     "id": "LX.A1.0078",
     "lemma": "giratoriu",
     "stress": "giratóriu",
-    "ru": "круговой перекрёсток",
-    "pos": "noun",
+    "ru": "круговой",
+    "pos": "adj",
     "level": "A1",
     "theme": "city-transport",
-    "noun": {
-      "gender": "n",
-      "plural": "giratorii",
-      "definite": "giratoriul"
+    "adj": {
+      "f": "giratorie",
+      "mpl": "giratorii",
+      "fpl": "giratorii"
     },
     "example": {
-      "ro": "La giratoriu, iei a doua ieșire.",
-      "ru": "На круговом перекрёстке выбираешь второй съезд."
+      "ro": "La sensul giratoriu, ia a doua ieșire.",
+      "ru": "На круговом перекрёстке выбери второй съезд."
     },
-    "note": "Полная форма — sens giratoriu. Существительное giratoriu часто встречается в разговорной речи."
+    "note": "Sens giratoriu — круговой перекрёсток. В разговорной речи un giratoriu — кольцевая развязка."
   },
   {
     "id": "LX.A1.0079",

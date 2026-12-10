@@ -314,6 +314,31 @@ test('hyphenated lemmas need one acute per part of two or more syllables', () =>
   assert.equal(problems('proces-verbale', 'procés-verbál'.normalize('NFC')).length, 1, 'stress must equal the lemma');
 });
 
+test('monosyllables with non-syllabic final i allow stress to be unmarked', () => {
+  const problems = (lemma: string, stress: string, pos?: LexEntry['pos']) => {
+    const errors: string[] = [];
+    checkStress({lemma, stress, pos}, (message: string) => errors.push(message));
+    return errors;
+  };
+  for (const lemma of ['mușchi', 'căci', 'cinci', 'zori', 'ochi', 'pomi']) {
+    assert.deepEqual(problems(lemma, lemma), [], lemma);
+  }
+  assert.deepEqual(problems('mușchi', 'múșchi'), []);
+  assert.equal(problems('mușchi', 'múșchí').length, 1);
+  assert.equal(problems('taxi', 'taxi', 'noun').length, 1);
+  assert.equal(problems('ochi', 'ochi', 'verb').length, 1);
+  assert.deepEqual(problems('ochi', 'ochí', 'verb'), []);
+});
+
+test('vin as a noun has its own entry alongside the original form of veni', () => {
+  const wine = wordMap.get('LX.A1.0174')!;
+  const verbForm = wordMap.get('ACA.A1.15.w8')!;
+  assert.equal(wine.word, 'vin');
+  assert.equal(wine.lexLemma, 'vin');
+  assert.equal(verbForm.word, 'vin');
+  assert.equal(verbForm.lexLemma, 'veni');
+});
+
 test('the stress acute must stand on a vowel', () => {
   assert.deepEqual(checkAcutePlacement('încét'), []);
   assert.deepEqual(checkAcutePlacement('scáun'), []);
