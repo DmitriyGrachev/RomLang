@@ -44454,8 +44454,8 @@
     },
     {
       "word": "înțeles",
-      "ru": "понятый; понял(а); смысл",
-      "note": "Am înțeles — я понял(а); существительное înțeles — смысл.",
+      "ru": "понятый; смысл",
+      "note": "Причастие a înțelege: am înțeles — я понял(а) / мы поняли. Существительное înțeles означает «смысл».",
       "scope": "G.B1.14",
       "source": "content/deep/B1.json"
     },
@@ -44587,8 +44587,8 @@
     },
     {
       "word": "s-a",
-      "ru": "часть возвратной формы прошедшего времени (3-е лицо, ед. число)",
-      "note": "se + вспомогательный a: s-a trezit — он проснулся / она проснулась. Se — краткая возвратная форма, a выражает лицо и число.",
+      "ru": "сочетание se + a",
+      "note": "Безударное se соединяется со вспомогательным a: s-a trezit «он проснулся / она проснулась», ușa s-a închis «дверь закрылась».",
       "scope": "G.B1.14",
       "source": "content/deep/B1.json"
     },
@@ -44628,7 +44628,7 @@
       "source": "content/deep/B1.json"
     },
     {
-      "word": "radu",
+      "word": "Radu",
       "ru": "Раду",
       "note": "Мужское имя Radu.",
       "scope": "G.B1.14",
@@ -44678,22 +44678,22 @@
     },
     {
       "word": "s-au",
-      "ru": "часть возвратной формы прошедшего времени (3-е лицо, мн. число)",
-      "note": "se + вспомогательный au: s-au trezit — они проснулись. Se — краткая возвратная форма, au выражает лицо и число.",
+      "ru": "сочетание se + au",
+      "note": "Безударное se соединяется со вспомогательным au: s-au trezit «они проснулись», luminile s-au stins «свет погас».",
       "scope": "G.B1.14",
       "source": "content/deep/B1.json"
     },
     {
       "word": "stins",
-      "ru": "погашенный; выключенный; потушил(а)",
-      "note": "",
+      "ru": "погашенный; потушил(а); погас",
+      "note": "Причастие a stinge. В luminile s-au stins свет погас.",
       "scope": "G.B1.14",
       "source": "content/deep/B1.json"
     },
     {
-      "word": "ioana",
+      "word": "Ioana",
       "ru": "Иоана",
-      "note": "Личное имя Ioana.",
+      "note": "Женское имя Ioana.",
       "scope": "G.B1.14",
       "source": "content/deep/B1.json"
     },
@@ -44706,15 +44706,15 @@
     },
     {
       "word": "calcula",
-      "ru": "вычислять, подсчитывать",
+      "ru": "вычислять, подсчитывать. В Ioana calcula bugetul — «Иоана рассчитывала бюджет»",
       "note": "",
       "scope": "G.B1.14",
       "source": "content/deep/B1.json"
     },
     {
       "word": "fiind",
-      "ru": "будучи; поскольку является",
-      "note": "Gerunziu от a fi; не имеет лица и рода.",
+      "ru": "будучи; так как был(а)",
+      "note": "Gerunziu от a fi. Само fiind не выражает лицо, число или время.",
       "scope": "G.B1.14",
       "source": "content/deep/B1.json"
     },
@@ -44811,7 +44811,7 @@
     },
     {
       "word": "atent",
-      "ru": "внимательный; внимателен",
+      "ru": "внимательный; внимательно",
       "note": "",
       "scope": "G.B1.14",
       "source": "content/deep/B1.json"
@@ -44867,8 +44867,8 @@
     },
     {
       "word": "sunat",
-      "ru": "позвонил(а)",
-      "note": "",
+      "ru": "звонил(а); зазвонил",
+      "note": "Причастие a suna: am sunat-o «я позвонил(а) ей», telefonul a sunat «телефон зазвонил».",
       "scope": "G.B1.14",
       "source": "content/deep/B1.json"
     },
@@ -44938,6 +44938,153 @@
     {
       "word": "venind",
       "ru": "приходя",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "așteptând",
+      "ru": "ожидая",
+      "note": "От a aștepta. В настоящем eu aștept, ei/ele așteaptă.",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "coborând",
+      "ru": "спускаясь",
+      "note": "От a coborî.",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "scările",
+      "ru": "лестница; ступени",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "zgomot",
+      "ru": "шум",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "adresă",
+      "ru": "адрес",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "gară",
+      "ru": "вокзал",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "exersând",
+      "ru": "упражняясь",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "zilnic",
+      "ru": "ежедневно",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "apropiindu-se",
+      "ru": "приближаясь",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "citindu-l",
+      "ru": "читая его",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "contract",
+      "ru": "договор",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "factură",
+      "ru": "счёт к оплате",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ghidul",
+      "ru": "путеводитель",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "hol",
+      "ru": "холл; коридор",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "fișă",
+      "ru": "карточка; бланк",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "deschidea",
+      "ru": "открывал(а)",
+      "note": "Imperfect от a deschide, el/ea.",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "pregăteai",
+      "ru": "ты готовил(а)",
+      "note": "Imperfect от a pregăti.",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "dosarul",
+      "ru": "дело; досье",
+      "note": "Средний род: un dosar, două dosare.",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "eroare",
+      "ru": "ошибка",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ședință",
+      "ru": "совещание; заседание",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "afiș",
+      "ru": "афиша; объявление",
       "note": "",
       "scope": "G.B1.14",
       "source": "content/deep/B1.json"
@@ -47199,7 +47346,7 @@
     {
       "word": "veniți",
       "ru": "приходите; придите",
-      "note": "Форма voi или вежливого dumneavoastră.",
+      "note": "Форма voi или уважительного dumneavoastră. Употребляется в veniți, să veniți и как побуждение Veniți!",
       "scope": "G.B1.22",
       "source": "content/deep/B1.json"
     },
@@ -47233,8 +47380,8 @@
     },
     {
       "word": "dori",
-      "ru": "желать",
-      "note": "После aș / ai и т. д.: хотел(а) бы.",
+      "ru": "желать; хотеть",
+      "note": "Инфинитив a dori. Aș dori означает «я хотел(а) бы».",
       "scope": "G.B1.22",
       "source": "content/deep/B1.json"
     },
@@ -47290,7 +47437,7 @@
     {
       "word": "scriu",
       "ru": "пишу; пишут",
-      "note": "Форма eu и ei/ele совпадает.",
+      "note": "В настоящем эта форма совпадает у eu и ei/ele. В Vă scriu автор письма говорит о себе.",
       "scope": "G.B1.22",
       "source": "content/deep/B1.json"
     },
@@ -47323,14 +47470,14 @@
       "source": "content/deep/B1.json"
     },
     {
-      "word": "andrei",
+      "word": "Andrei",
       "ru": "Андрей",
       "note": "Личное имя Andrei.",
       "scope": "G.B1.22",
       "source": "content/deep/B1.json"
     },
     {
-      "word": "popescu",
+      "word": "Popescu",
       "ru": "Попеску",
       "note": "Румынская фамилия Popescu.",
       "scope": "G.B1.22",
@@ -47359,8 +47506,8 @@
     },
     {
       "word": "aștept",
-      "ru": "жду; ждут",
-      "note": "Настоящее eu / ei / ele.",
+      "ru": "жду",
+      "note": "Настоящее для eu: eu aștept. Для ei/ele используется așteaptă.",
       "scope": "G.B1.22",
       "source": "content/deep/B1.json"
     },
@@ -47387,14 +47534,98 @@
     },
     {
       "word": "ați",
-      "ru": "вспомогательный для «вы»",
-      "note": "Ați + причастие: вы сделали; ați + инфинитив: вы бы сделали.",
+      "ru": "вспомогательное слово для «вы»",
+      "note": "Ați confirmat — «вы подтвердили», ați confirma — «вы подтвердили бы», ați putea confirma — «вы могли бы подтвердить».",
       "scope": "G.B1.22",
       "source": "content/deep/B1.json"
     },
     {
       "word": "aș",
       "ru": "вспомогательный условного наклонения: я бы",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "v-aș",
+      "ru": "вас + «я бы»",
+      "note": "Vă + aș: V-aș ruga «я попросил(а) бы вас».",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "mi-ați",
+      "ru": "мне + вспомогательное для «вы»",
+      "note": "Mi-ați putea confirma ora? «Не могли бы вы подтвердить мне время?»",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "despre",
+      "ru": "о; про",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "curând",
+      "ru": "скоро",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "dumneavoastră",
+      "ru": "Вы; Ваш",
+      "note": "В выражении răspunsul dumneavoastră означает «ваш ответ».",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "programare",
+      "ru": "запись на приём; назначенная встреча",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "procedură",
+      "ru": "процедура; порядок действий",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "răspunsul",
+      "ru": "ответ",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "disponibilă",
+      "ru": "свободна; доступна",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "interval",
+      "ru": "промежуток времени",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "sprijin",
+      "ru": "поддержка",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "cerere",
+      "ru": "заявление; просьба",
       "note": "",
       "scope": "G.B1.22",
       "source": "content/deep/B1.json"
@@ -109660,6 +109891,97 @@
       "source": "content/deep/B1.json"
     },
     {
+      "word": "Așteptând trenul, am citit ziarul.",
+      "ru": "Ожидая поезд, я читал(а) газету.",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Coborând scările, am auzit un zgomot.",
+      "ru": "Спускаясь по лестнице, я услышал(а) шум.",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Scriind adresa, am observat o greșeală.",
+      "ru": "Записывая адрес, я заметил(а) ошибку.",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Neștiind adresa, l-am sunat pe Radu.",
+      "ru": "Не зная адреса, я позвонил(а) Раду.",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Fiind frig, am intrat în gară.",
+      "ru": "Было холодно, поэтому мы вошли в здание вокзала.",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "L-am văzut pe Radu plecând.",
+      "ru": "Я видел(а), как Раду уходил.",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Exersând zilnic, Ana a învățat să pronunțe corect cuvântul.",
+      "ru": "Ежедневно упражняясь, Ана научилась правильно произносить слово.",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Apropiindu-se de gară, Ana a încetinit.",
+      "ru": "Приближаясь к вокзалу, Ана замедлила шаг.",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Citindu-l cu atenție, am găsit o dată greșită în contract.",
+      "ru": "Внимательно читая договор, я заметил(а) неверную дату.",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a încetini",
+      "ru": "замедлять ход",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a semna",
+      "ru": "подписывать",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a lua notițe",
+      "ru": "делать заметки",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a relua",
+      "ru": "возобновлять; возвращаться к чему-либо",
+      "note": "",
+      "scope": "G.B1.14",
+      "source": "content/deep/B1.json"
+    },
+    {
       "word": "Nu știu dacă biroul este deschis.",
       "ru": "Не знаю, открыт ли офис.",
       "note": "",
@@ -111194,7 +111516,7 @@
     },
     {
       "word": "Aș dori să modific data.",
-      "ru": "Я хотел бы изменить дату.",
+      "ru": "Я хотел(а) бы изменить дату.",
       "note": "",
       "scope": "G.B1.22",
       "source": "content/deep/B1.json"
@@ -111216,6 +111538,118 @@
     {
       "word": "Cu stimă, Andrei Popescu.",
       "ru": "С уважением, Андрей Попеску.",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Te rog să-mi trimiți adresa.",
+      "ru": "Пожалуйста, пришли мне адрес.",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Vă rog să-mi trimiteți adresa.",
+      "ru": "Пожалуйста, пришлите мне адрес.",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Îți mulțumesc pentru ajutor.",
+      "ru": "Благодарю тебя за помощь.",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "V-aș ruga să precizați ora întâlnirii.",
+      "ru": "Я попросил(а) бы вас уточнить время встречи.",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Mi-ați putea confirma ora?",
+      "ru": "Не могли бы вы подтвердить мне время?",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Sunteți disponibilă mâine, doamnă?",
+      "ru": "Вы свободны завтра?",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Îți scriu despre planul de sâmbătă.",
+      "ru": "Пишу тебе о плане на субботу.",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Ne vedem curând!",
+      "ru": "Скоро увидимся!",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Aștept răspunsul dumneavoastră.",
+      "ru": "Жду вашего ответа.",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a putea",
+      "ru": "мочь",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a confirma",
+      "ru": "подтверждать",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a trimite",
+      "ru": "отправлять; присылать",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a mulțumi",
+      "ru": "благодарить",
+      "note": "Адресата выражает форма дательного падежа: îți mulțumesc, vă mulțumesc.",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "în legătură cu",
+      "ru": "в связи с; по поводу",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a muta",
+      "ru": "переносить; перемещать",
+      "note": "",
+      "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a schimba",
+      "ru": "менять",
       "note": "",
       "scope": "G.B1.22",
       "source": "content/deep/B1.json"
