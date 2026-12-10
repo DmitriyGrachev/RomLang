@@ -37,8 +37,8 @@
   },
   {
     "id": "LX.A2.0114",
-    "lemma": "deviera",
-    "stress": "devierá",
+    "lemma": "devia",
+    "stress": "deviá",
     "ru": "отклоняться от курса; перенаправлять",
     "pos": "verb",
     "level": "A2",
@@ -52,8 +52,7 @@
     "example": {
       "ro": "Poliția a deviat traficul pe o altă stradă.",
       "ru": "Полиция перенаправила движение на другую улицу."
-    },
-    "note": "Нормативный инфинитив — a devia. Deviere — существительное «отклонение»."
+    }
   },
   {
     "id": "LX.A2.0115",
@@ -270,7 +269,7 @@
   {
     "id": "LX.A2.0126",
     "lemma": "suburbie",
-    "stress": "subúrbie",
+    "stress": "suburbíe",
     "ru": "пригород",
     "pos": "noun",
     "level": "A2",
@@ -441,22 +440,22 @@
   },
   {
     "id": "LX.A2.0134",
-    "lemma": "condoleanță",
-    "stress": "condoleánță",
-    "ru": "соболезнование",
+    "lemma": "condoleanțe",
+    "stress": "condoleánțe",
+    "ru": "соболезнования",
     "pos": "noun",
     "level": "A2",
     "theme": "communication",
     "noun": {
       "gender": "f",
       "plural": "condoleanțe",
-      "definite": "condoleanța"
+      "definite": "condoleanțele"
     },
     "example": {
       "ro": "Sincere condoleanțe!",
       "ru": "Примите мои искренние соболезнования!"
     },
-    "note": "В современной речи слово употребляется преимущественно во множественном числе: Sincere condoleanțe!"
+    "note": "Употребляется во множественном числе: Sincere condoleanțe!"
   },
   {
     "id": "LX.A2.0135",
@@ -627,7 +626,7 @@
     "id": "LX.A2.0140",
     "lemma": "halal",
     "stress": "halál",
-    "ru": "ну и…!; хорош же…! (иронически)",
+    "ru": "браво!, молодец!; хорош же…! (иронически)",
     "pos": "interj",
     "level": "A2",
     "theme": "communication",
@@ -933,22 +932,22 @@
   },
   {
     "id": "LX.A2.0156",
-    "lemma": "șoptire",
-    "stress": "șoptíre",
-    "ru": "говорение шёпотом",
-    "pos": "noun",
+    "lemma": "șopti",
+    "stress": "șoptí",
+    "ru": "шептать; говорить шёпотом",
+    "pos": "verb",
     "level": "A2",
     "theme": "communication",
-    "noun": {
-      "gender": "f",
-      "plural": "șoptiri",
-      "definite": "șoptirea"
+    "verb": {
+      "conjugation": "IV",
+      "eu": "șoptesc",
+      "el": "șoptește",
+      "participle": "șoptit"
     },
     "example": {
-      "ro": "Am auzit șoptirea câtorva cuvinte.",
-      "ru": "Я услышал, как кто-то прошептал несколько слов."
-    },
-    "note": "В обычной речи для звука чаще употребляется șoaptă, а для действия — a șopti."
+      "ro": "Mi-a șoptit ceva la ureche.",
+      "ru": "Она шепнула мне что-то на ухо."
+    }
   },
   {
     "id": "LX.A2.0157",
@@ -1003,7 +1002,7 @@
   {
     "id": "LX.A2.0160",
     "lemma": "ura",
-    "stress": "urá",
+    "stress": "úra",
     "ru": "ура!",
     "pos": "interj",
     "level": "A2",
@@ -1106,8 +1105,8 @@
   },
   {
     "id": "LX.A2.0166",
-    "lemma": "bobotează",
-    "stress": "boboteáză",
+    "lemma": "Bobotează",
+    "stress": "Boboteáză",
     "ru": "Богоявление; Крещение Господне",
     "pos": "noun",
     "level": "A2",
@@ -1115,7 +1114,7 @@
     "noun": {
       "gender": "f",
       "plural": "",
-      "definite": "boboteaza",
+      "definite": "Boboteaza",
       "uncountable": true
     },
     "example": {
@@ -1493,7 +1492,7 @@
   {
     "id": "LX.A2.0186",
     "lemma": "pictor",
-    "stress": "pictór",
+    "stress": "píctor",
     "ru": "художник; живописец",
     "pos": "noun",
     "level": "A2",
@@ -2140,9 +2139,8 @@
     "theme": "feelings-character",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "duioșia",
-      "uncountable": true
+      "plural": "duioșii",
+      "definite": "duioșia"
     },
     "example": {
       "ro": "Bunica ne privea cu duioșie.",

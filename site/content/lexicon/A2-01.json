@@ -78,7 +78,7 @@
   {
     "id": "LX.A2.0005",
     "lemma": "aidoma",
-    "stress": "aidóma",
+    "stress": "aídoma",
     "ru": "точно так же",
     "pos": "adv",
     "level": "A2",
@@ -93,7 +93,7 @@
     "id": "LX.A2.0006",
     "lemma": "aiurea",
     "stress": "aiúrea",
-    "ru": "невпопад; без толку",
+    "ru": "невпопад; без толку; где-то в другом месте",
     "pos": "adv",
     "level": "A2",
     "theme": "abstract",
@@ -818,7 +818,7 @@
       "participle": "împins"
     },
     "example": {
-      "ro": "Împing căruciorul spre casă.",
+      "ro": "Împing căruciorul spre casa de marcat.",
       "ru": "Я толкаю тележку к кассе."
     },
     "chapterIds": [
@@ -1381,7 +1381,7 @@
   {
     "id": "LX.A2.0047",
     "lemma": "rapid",
-    "stress": "rápid",
+    "stress": "rapíd",
     "ru": "быстрый; скорый",
     "pos": "adj",
     "level": "A2",
@@ -1687,7 +1687,7 @@
   {
     "id": "LX.A2.0057",
     "lemma": "solid",
-    "stress": "sólid",
+    "stress": "solíd",
     "ru": "прочный; твёрдый",
     "pos": "adj",
     "level": "A2",
@@ -2150,8 +2150,8 @@
     "level": "A2",
     "theme": "body-health",
     "noun": {
-      "gender": "n",
-      "plural": "dezinfectante",
+      "gender": "m",
+      "plural": "dezinfectanți",
       "definite": "dezinfectantul"
     },
     "example": {
@@ -2279,7 +2279,7 @@
       "ro": "Mi-e frică de câini.",
       "ru": "Я боюсь собак."
     },
-    "note": "Mi-e frică de… — я боюсь…",
+    "note": "Mi-e frică de… — я боюсь… Мн. ч. frici употребляется редко.",
     "chapterIds": [
       "G.A2.03"
     ]
@@ -2288,7 +2288,7 @@
     "id": "LX.A2.0081",
     "lemma": "fuma",
     "stress": "fumá",
-    "ru": "курить; коптить",
+    "ru": "курить",
     "pos": "verb",
     "level": "A2",
     "theme": "body-health",
@@ -2468,9 +2468,8 @@
     "theme": "body-health",
     "noun": {
       "gender": "n",
-      "plural": "",
-      "definite": "puroiul",
-      "uncountable": true
+      "plural": "puroaie",
+      "definite": "puroiul"
     },
     "example": {
       "ro": "Medicul a găsit puroi în rană.",
@@ -2527,14 +2526,15 @@
     "theme": "body-health",
     "noun": {
       "gender": "n",
-      "plural": "somnuri",
-      "definite": "somnul"
+      "plural": "",
+      "definite": "somnul",
+      "uncountable": true
     },
     "example": {
       "ro": "Mi-e somn după prânz.",
       "ru": "После обеда мне хочется спать."
     },
-    "note": "Mi-e somn — мне хочется спать.",
+    "note": "Mi-e somn — мне хочется спать. Мн. ч. somnuri употребляется редко.",
     "chapterIds": [
       "G.A2.03"
     ]
@@ -2549,9 +2549,8 @@
     "theme": "body-health",
     "noun": {
       "gender": "n",
-      "plural": "",
-      "definite": "tifonul",
-      "uncountable": true
+      "plural": "tifoane",
+      "definite": "tifonul"
     },
     "example": {
       "ro": "Am acoperit rana cu tifon.",
@@ -2626,9 +2625,10 @@
     "theme": "body-health",
     "verb": {
       "conjugation": "I",
-      "eu": "ustur",
+      "eu": "",
       "el": "ustură",
-      "participle": "usturat"
+      "participle": "usturat",
+      "impersonal": true
     },
     "example": {
       "ro": "Mă ustură ochii de la fum.",
@@ -2651,7 +2651,7 @@
     },
     "example": {
       "ro": "Gripa este cauzată de un virus.",
-      "ru": "Грипп вызывает вирус."
+      "ru": "Причина гриппа — вирус."
     }
   },
   {
@@ -2773,7 +2773,8 @@
     "example": {
       "ro": "Asfaltul e ud după ploaie.",
       "ru": "Асфальт мокрый после дождя."
-    }
+    },
+    "note": "Мн. ч. asfalturi употребляется, когда речь о разных сортах асфальта."
   },
   {
     "id": "LX.A2.0106",
