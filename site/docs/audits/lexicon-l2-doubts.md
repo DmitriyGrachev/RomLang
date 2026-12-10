@@ -42,3 +42,10 @@
 | 8 | pasaj, referință, trimitere, unitate, secvență, ton, transfer | ru | дополнительные значения сверх карточки добавлены по памяти. |
 
 | 8 | conveni, recunoaște | verb.conjugation | группа условна (как a veni / a cunoaște); для conveni принято IV. |
+
+## L4: уровень слов (ревью партий A0-01…03, A1-01…02)
+
+Рецензент считает редковатыми для своего уровня (не исправлялось, решение владельца/при чистке плана):
+- A0: bordură, rond, ghiocel, dedesubt, dincolo, oricine, popor, copilă, halbă, tonă, milimetru, găleată, mătură, cariocă, croitor, steag, colind, adio; `patru`, `opt`, `nouă` стоят в A1-03, хотя остальные числительные — A0.
+- A1: referi, încheia, reface, vira (на A1 обычно a coti), ecou, diagnostic, dinspre, sărbătorit, gălușcă, autostradă; грамматические термины conjunctiv, compus, feminin, masculin, neutru, mai-mult-ca-perfect.
+- `contra` (LX.A0.0121) записан как `prep`, а пример «Votez contra.» — наречное употребление.
