@@ -18616,6 +18616,62 @@
       "source": "content/deep/A0.json"
     },
     {
+      "word": "ceai",
+      "ru": "чай / чай; порция чая",
+      "note": "Существительное, средний род. Формы: un ceai / două ceaiuri; ceaiul.",
+      "scope": "G.A0.05",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "ciorbă",
+      "ru": "суп, обычно с кислинкой / чорба; суп, обычно с кислинкой",
+      "note": "Существительное женского рода: o ciorbă / două ciorbe.",
+      "scope": "G.A0.05",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "gheață",
+      "ru": "лёд",
+      "note": "Существительное женского рода. В начале слова буквы ghe вместе обозначают согласный перед a.",
+      "scope": "G.A0.05",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "cină",
+      "ru": "ужин",
+      "note": "Существительное женского рода: o cină / două cine.",
+      "scope": "G.A0.05",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "casă",
+      "ru": "дом",
+      "note": "",
+      "scope": "G.A0.05",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "gară",
+      "ru": "вокзал",
+      "note": "",
+      "scope": "G.A0.05",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "hotel",
+      "ru": "отель",
+      "note": "",
+      "scope": "G.A0.05",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "chem",
+      "ru": "я зову",
+      "note": "Настоящее время глагола a chema «звать». С местоимением eu «я» употребляется chem, с ei/ele «они» — cheamă.",
+      "scope": "G.A0.05",
+      "source": "content/deep/A0.json"
+    },
+    {
       "word": "Ana",
       "ru": "Ана (имя)",
       "note": "",
@@ -18645,15 +18701,8 @@
     },
     {
       "word": "ce",
-      "ru": "что; какой (в вопросе)",
-      "note": "",
-      "scope": "G.A0.05",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "ceai",
-      "ru": "чай; порция чая",
-      "note": "Существительное, средний род. Формы: un ceai / două ceaiuri; ceaiul.",
+      "ru": "что / какой в вопросе",
+      "note": "Например, Ce ai? — «Что у тебя есть?» В слове cer эти две буквы являются частью слова.",
       "scope": "G.A0.05",
       "source": "content/deep/A0.json"
     },
@@ -18661,20 +18710,6 @@
       "word": "chitara",
       "ru": "гитара (определённая)",
       "note": "Chitară с определённым артиклем; chi произносится с [к].",
-      "scope": "G.A0.05",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "cină",
-      "ru": "ужин",
-      "note": "Существительное женского рода: o cină / două cine.",
-      "scope": "G.A0.05",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "ciorbă",
-      "ru": "чорба; суп, обычно с кислинкой",
-      "note": "Существительное женского рода: o ciorbă / două ciorbe.",
       "scope": "G.A0.05",
       "source": "content/deep/A0.json"
     },
@@ -18731,13 +18766,6 @@
       "word": "este",
       "ru": "есть / является / находится (он/она/оно)",
       "note": "",
-      "scope": "G.A0.05",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "gheață",
-      "ru": "лёд",
-      "note": "Существительное женского рода. Ghe сохраняет звук [г] перед e.",
       "scope": "G.A0.05",
       "source": "content/deep/A0.json"
     },
@@ -18854,6 +18882,41 @@
       "source": "content/deep/A0.json"
     },
     {
+      "word": "h",
+      "ru": "буква h",
+      "note": "В che, chi, ghe, ghi она сохраняет [к] или [г] и не даёт отдельного звука.",
+      "scope": "G.A0.05",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "chips",
+      "ru": "чипс (картофельный ломтик)",
+      "note": "Заимствованное слово. В нём начальные ch звучат примерно как [ч]. Множественное число — chipsuri.",
+      "scope": "G.A0.05",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "copii",
+      "ru": "дети",
+      "note": "Множественное число от copil. Произношение примерно [ko-pij], два слога.",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "copiii",
+      "ru": "дети, о которых идёт речь",
+      "note": "Copii с определённым артиклем -i. DOOM³ рекомендует чтение [ko-pi-i], три слога.",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "studenții",
+      "ru": "студенты, о которых идёт речь / студенты (определённые)",
+      "note": "Studenți + определённый артикль -i. Пишется два i в конце.",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
       "word": "acasă",
       "ru": "дома; домой",
       "note": "",
@@ -18906,20 +18969,6 @@
       "word": "citește",
       "ru": "он/она читает",
       "note": "Форма настоящего времени a citi — читать; el/ea — он/она.",
-      "scope": "G.A0.06",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "copii",
-      "ru": "дети; форма множественного числа copil, произношение [ko-pij], два слога",
-      "note": "",
-      "scope": "G.A0.06",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "copiii",
-      "ru": "дети (определённая форма); нормативно [ko-pi-i], три слога",
-      "note": "",
       "scope": "G.A0.06",
       "source": "content/deep/A0.json"
     },
@@ -19071,13 +19120,6 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "studenții",
-      "ru": "студенты (определённые)",
-      "note": "Studenți + определённый артикль -i. Пишется два i в конце.",
-      "scope": "G.A0.06",
-      "source": "content/deep/A0.json"
-    },
-    {
       "word": "sunt",
       "ru": "я есть / они есть; являюсь / являются; нахожусь / находятся",
       "note": "",
@@ -19137,6 +19179,55 @@
       "word": "și",
       "ru": "и; также",
       "note": "",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "lup",
+      "ru": "волк",
+      "note": "Единственное число: un lup. Множественное: doi lupi.",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "lupi",
+      "ru": "волки",
+      "note": "Форма от lup. Конечная i не образует отдельного слога.",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "taxiuri",
+      "ru": "такси (несколько машин)",
+      "note": "Множественное число: un taxi / două taxiuri.",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "cărți",
+      "ru": "книги",
+      "note": "Множественное число от carte.",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "casă",
+      "ru": "дом",
+      "note": "",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "case",
+      "ru": "дома",
+      "note": "Множественное число от casă.",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "două",
+      "ru": "две / два",
+      "note": "Например, două case «два дома», două taxiuri «два такси».",
       "scope": "G.A0.06",
       "source": "content/deep/A0.json"
     },
@@ -19512,6 +19603,27 @@
       "source": "content/deep/A0.json"
     },
     {
+      "word": "pâine",
+      "ru": "хлеб / хлеб; буханка хлеба",
+      "note": "",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "măr",
+      "ru": "яблоко",
+      "note": "",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "țară",
+      "ru": "страна",
+      "note": "",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
       "word": "ajutor",
       "ru": "помощь",
       "note": "",
@@ -19527,8 +19639,8 @@
     },
     {
       "word": "am",
-      "ru": "я имею / у меня есть; в perfect compus — вспомогательная форма для eu или noi",
-      "note": "",
+      "ru": "у меня есть",
+      "note": "Форма глагола a avea «иметь» для eu «я»: Am un măr. — «У меня есть яблоко». В Am nevoie de… вся группа означает «мне нужно…».",
       "scope": "G.A0.08",
       "source": "content/deep/A0.json"
     },
@@ -19722,13 +19834,6 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "măr",
-      "ru": "яблоко",
-      "note": "",
-      "scope": "G.A0.08",
-      "source": "content/deep/A0.json"
-    },
-    {
       "word": "nevoie",
       "ru": "нужда; потребность; am nevoie de… — мне нужен / нужна…",
       "note": "",
@@ -19760,13 +19865,6 @@
       "word": "pronunțare",
       "ru": "произношение",
       "note": "Существительное женского рода; название действия от a pronunța — произносить.",
-      "scope": "G.A0.08",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "pâine",
-      "ru": "хлеб; буханка хлеба",
-      "note": "",
       "scope": "G.A0.08",
       "source": "content/deep/A0.json"
     },
@@ -19904,9 +20002,44 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "țară",
-      "ru": "страна",
+      "word": "o",
+      "ru": "неопределённый артикль для одного предмета женского рода",
+      "note": "Короткое слово перед названием предмета: o casă «один дом», o pâine «одна буханка хлеба».",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "data",
+      "ru": "дата (определённая форма)",
+      "note": "Dată с добавленным артиклем. На табличке Data: 8 mai — «Дата: 8 мая».",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "mai",
+      "ru": "май",
+      "note": "В дате 8 mai — «8 мая».",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "nume",
+      "ru": "имя",
+      "note": "Подпись Nume на карточке или бланке.",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Radu",
+      "ru": "Раду (имя)",
       "note": "",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "sala",
+      "ru": "зал / аудитория (определённая форма)",
+      "note": "Sală с добавленным артиклем. На табличке Sala: 16 — номер аудитории.",
       "scope": "G.A0.08",
       "source": "content/deep/A0.json"
     },
@@ -102415,6 +102548,41 @@
       "source": "content/deep/A0.json"
     },
     {
+      "word": "un lup",
+      "ru": "один волк",
+      "note": "",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "doi lupi",
+      "ru": "два волка",
+      "note": "",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "două taxiuri",
+      "ru": "два такси",
+      "note": "",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "o casă",
+      "ru": "один дом",
+      "note": "",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "două case",
+      "ru": "два дома",
+      "note": "",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
       "word": "la școală",
       "ru": "в школе / в школу",
       "note": "",
@@ -102425,6 +102593,20 @@
       "word": "în parc",
       "ru": "в парке; в парк (смысл задаёт глагол)",
       "note": "",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "vocală silabică",
+      "ru": "слоговой гласный",
+      "note": "Гласный, вокруг которого строится слог. Например, i в taxi.",
+      "scope": "G.A0.06",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "i nesilabic",
+      "ru": "неслоговое i",
+      "note": "Конечная i, которая обычно смягчает предыдущую согласную и не даёт отдельного слога, как в pomi.",
       "scope": "G.A0.06",
       "source": "content/deep/A0.json"
     },
@@ -102492,6 +102674,55 @@
       "source": "content/deep/A0.json"
     },
     {
+      "word": "o pâine",
+      "ru": "одна буханка хлеба",
+      "note": "",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "cu ajutor",
+      "ru": "с помощью / с помощью; с подсказкой",
+      "note": "",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "fără ajutor",
+      "ru": "без помощи / без помощи; без подсказки",
+      "note": "",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Am nevoie de pâine.",
+      "ru": "Мне нужен хлеб.",
+      "note": "",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Sala: 16",
+      "ru": "аудитория 16",
+      "note": "",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Data: 8 mai",
+      "ru": "дата: 8 мая",
+      "note": "",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Nume: Radu",
+      "ru": "имя: Раду",
+      "note": "",
+      "scope": "G.A0.08",
+      "source": "content/deep/A0.json"
+    },
+    {
       "word": "am nevoie de",
       "ru": "мне нужен / нужна / нужно…",
       "note": "",
@@ -102500,22 +102731,8 @@
     },
     {
       "word": "Bună ziua",
-      "ru": "Добрый день",
-      "note": "",
-      "scope": "G.A0.08",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "cu ajutor",
-      "ru": "с помощью; с подсказкой",
-      "note": "",
-      "scope": "G.A0.08",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "fără ajutor",
-      "ru": "без помощи; без подсказки",
-      "note": "",
+      "ru": "Здравствуйте / Добрый день",
+      "note": "Готовое приветствие Bună ziua!",
       "scope": "G.A0.08",
       "source": "content/deep/A0.json"
     },
