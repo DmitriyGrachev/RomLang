@@ -23334,6 +23334,181 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "apartamente",
+      "ru": "квартиры",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "liber",
+      "ru": "свободный",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "liberă",
+      "ru": "свободная",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "libere",
+      "ru": "свободные",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "mici",
+      "ru": "маленькие",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "tare",
+      "ru": "твёрдый",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "tari",
+      "ru": "твёрдые",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "verde",
+      "ru": "зелёный",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "verzi",
+      "ru": "зелёные",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "frumos",
+      "ru": "красивый",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "frumoasă",
+      "ru": "красивая",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "frumoși",
+      "ru": "красивые (м. род)",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "frumoase",
+      "ru": "красивые (ж. или ср. род)",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "românesc",
+      "ru": "румынский",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "românească",
+      "ru": "румынская",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "românești",
+      "ru": "румынские",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cărți",
+      "ru": "книги",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "gri",
+      "ru": "серый цвет (форма прилагательного сохраняется)",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "maro",
+      "ru": "коричневый цвет (форма прилагательного сохраняется)",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "bej",
+      "ru": "бежевый цвет (форма прилагательного сохраняется)",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "prieten",
+      "ru": "друг",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "prietenul",
+      "ru": "друг (определённая форма)",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "bunul",
+      "ru": "хороший (с определённым артиклем)",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "bucurie",
+      "ru": "радость",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "om",
+      "ru": "человек",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "a",
       "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
       "note": "",
@@ -23826,6 +24001,223 @@
     {
       "word": "și",
       "ru": "и; также",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "acea",
+      "ru": "та (перед существительным женского рода)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "acei",
+      "ru": "те (перед существительным мужского рода во множественном)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "acela",
+      "ru": "тот (длинная форма мужского или среднего рода ед. числа)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "aceia",
+      "ru": "те (длинная форма мужского множественного)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "acelea",
+      "ru": "те (длинная форма женского или среднего множественного)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "acestea",
+      "ru": "эти (длинная форма женского или среднего множественного)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "aceștia",
+      "ru": "эти (длинная форма мужского множественного)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ăsta",
+      "ru": "этот (разговорное)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "asta",
+      "ru": "эта (разговорное)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ăștia",
+      "ru": "эти (разговорное, м. мн.)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "astea",
+      "ru": "эти (разговорное, ж. или ср. мн.)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ăla",
+      "ru": "тот (разговорное)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "aia",
+      "ru": "та (разговорное)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ăia",
+      "ru": "те (разговорное, м. мн.)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "alea",
+      "ru": "те (разговорное, ж. или ср. мн.)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "om",
+      "ru": "человек",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "omul",
+      "ru": "человек (определённая форма)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "casă",
+      "ru": "дом",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "casa",
+      "ru": "дом (определённая форма)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cameră",
+      "ru": "комната",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "caiet",
+      "ru": "тетрадь",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "caietul",
+      "ru": "тетрадь (определённая форма)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "telefonul",
+      "ru": "телефон (определённая форма)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "băieții",
+      "ru": "мальчики (определённая форма)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "scaunul",
+      "ru": "стул (определённая форма)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "scaunele",
+      "ru": "стулья (определённая форма)",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "mesaj",
+      "ru": "сообщение",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "zi",
+      "ru": "день",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "citesc",
+      "ru": "читаю",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "fată",
+      "ru": "девочка",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "fete",
+      "ru": "девочки, также форма слова «девочка» в сочетании acestei fete",
       "note": "",
       "scope": "G.A1.08",
       "source": "content/deep/A1.json"
@@ -94533,6 +94925,90 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "o cameră mică",
+      "ru": "маленькая комната",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "o masă nouă",
+      "ru": "новый стол",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un apartament mic",
+      "ru": "маленькая квартира",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "două hoteluri bune",
+      "ru": "два хороших отеля",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "două camere libere",
+      "ru": "две свободные комнаты",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "o cameră frumoasă",
+      "ru": "красивая комната",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "doi băieți frumoși",
+      "ru": "два красивых мальчика",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "două cărți românești",
+      "ru": "две румынские книги",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un scaun gri",
+      "ru": "серый стул",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "două scaune gri",
+      "ru": "два серых стула",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un bun prieten",
+      "ru": "хороший друг",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un prieten bun",
+      "ru": "хороший друг",
+      "note": "",
+      "scope": "G.A1.07",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "Această carte este nouă.",
       "ru": "Эта книга новая.",
       "note": "",
@@ -94568,6 +95044,13 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Băieții aceștia sunt aici.",
+      "ru": "Эти мальчики здесь.",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "Aceste scaune sunt libere.",
       "ru": "Эти стулья свободны.",
       "note": "",
@@ -94575,15 +95058,92 @@
       "source": "content/deep/A1.json"
     },
     {
-      "word": "Geanta aceea este mică.",
-      "ru": "Та сумка маленькая.",
+      "word": "Cărțile acestea sunt noi.",
+      "ru": "Эти книги новые.",
       "note": "",
       "scope": "G.A1.08",
       "source": "content/deep/A1.json"
     },
     {
-      "word": "Cărțile acestea sunt noi.",
-      "ru": "Эти книги новые.",
+      "word": "geanta aceasta",
+      "ru": "эта сумка",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "geanta aceea",
+      "ru": "та сумка",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "acei băieți",
+      "ru": "те мальчики",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "băieții aceia",
+      "ru": "те мальчики",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "aceste cărți",
+      "ru": "эти книги",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "acele cărți",
+      "ru": "те книги",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "în acest mesaj",
+      "ru": "в этом сообщении",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "în acel mesaj",
+      "ru": "в том сообщении",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "scaunul ăsta",
+      "ru": "этот стул",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "caietul acesta",
+      "ru": "эта тетрадь",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "aceste bilete",
+      "ru": "эти билеты",
+      "note": "",
+      "scope": "G.A1.08",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "acea masă",
+      "ru": "тот стол",
       "note": "",
       "scope": "G.A1.08",
       "source": "content/deep/A1.json"
