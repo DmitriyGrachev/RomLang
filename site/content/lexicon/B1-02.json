@@ -20,23 +20,22 @@
   },
   {
     "id": "LX.B1.0112",
-    "lemma": "braca",
-    "stress": "bracá",
-    "ru": "поворачивать (управляемые колёса)",
+    "lemma": "accelera",
+    "stress": "accelerá",
+    "ru": "ускорять(ся), прибавлять скорость",
     "pos": "verb",
     "level": "B1",
     "theme": "city-transport",
     "verb": {
       "conjugation": "I",
-      "eu": "brachez",
-      "el": "brachează",
-      "participle": "bracat"
+      "eu": "accelerez",
+      "el": "accelerează",
+      "participle": "accelerat"
     },
     "example": {
-      "ro": "Înainte să dai înapoi, brachează roțile spre stânga.",
-      "ru": "Прежде чем сдавать назад, поверни колёса влево."
-    },
-    "note": "Технический термин."
+      "ro": "Șoferul a accelerat după ce a ieșit din sat.",
+      "ru": "Водитель прибавил скорость, когда выехал из села."
+    }
   },
   {
     "id": "LX.B1.0113",
@@ -313,8 +312,8 @@
       "fpl": "metropolitane"
     },
     "example": {
-      "ro": "Trenul metropolitan va lega orașul de localitățile din jur.",
-      "ru": "Поезд агломерации свяжет город с окрестными населёнными пунктами."
+      "ro": "Noua linie de tren metropolitan va lega orașul de localitățile din jur.",
+      "ru": "Новая железнодорожная линия свяжет город с окрестными населёнными пунктами."
     }
   },
   {
@@ -337,22 +336,21 @@
   },
   {
     "id": "LX.B1.0129",
-    "lemma": "pantograf",
-    "stress": "pantográf",
-    "ru": "пантограф, токоприёмник",
+    "lemma": "navetist",
+    "stress": "navetíst",
+    "ru": "человек, регулярно ездящий на работу или учёбу в другой населённый пункт",
     "pos": "noun",
     "level": "B1",
     "theme": "city-transport",
     "noun": {
-      "gender": "n",
-      "plural": "pantografe",
-      "definite": "pantograful"
+      "gender": "m",
+      "plural": "navetiști",
+      "definite": "navetistul"
     },
     "example": {
-      "ro": "Tramvaiul primește curent de la fir prin pantograf.",
-      "ru": "Трамвай получает ток от провода через токоприёмник."
-    },
-    "note": "В транспорте это устройство на крыше, контактирующее с проводом."
+      "ro": "Trenul de dimineață e plin de navetiști.",
+      "ru": "Утренний поезд полон людей, которые едут на работу или учёбу из других населённых пунктов."
+    }
   },
   {
     "id": "LX.B1.0130",
@@ -397,20 +395,20 @@
   },
   {
     "id": "LX.B1.0132",
-    "lemma": "pietonalizare",
-    "stress": "pietonalizáre",
-    "ru": "превращение в пешеходную зону",
+    "lemma": "traversare",
+    "stress": "traversáre",
+    "ru": "переход, пересечение",
     "pos": "noun",
     "level": "B1",
     "theme": "city-transport",
     "noun": {
       "gender": "f",
-      "plural": "pietonalizări",
-      "definite": "pietonalizarea"
+      "plural": "traversări",
+      "definite": "traversarea"
     },
     "example": {
-      "ro": "Locuitorii susțin pietonalizarea străzii din fața școlii.",
-      "ru": "Жители поддерживают превращение улицы перед школой в пешеходную."
+      "ro": "Nu folosi telefonul în timpul traversării străzii.",
+      "ru": "Не пользуйся телефоном, когда переходишь улицу."
     }
   },
   {
@@ -433,21 +431,21 @@
   },
   {
     "id": "LX.B1.0134",
-    "lemma": "reruta",
-    "stress": "rerutá",
-    "ru": "перенаправлять (по другому маршруту)",
+    "lemma": "ocoli",
+    "stress": "ocolí",
+    "ru": "обходить, объезжать; избегать",
     "pos": "verb",
     "level": "B1",
     "theme": "city-transport",
     "verb": {
-      "conjugation": "I",
-      "eu": "rerutez",
-      "el": "rerutează",
-      "participle": "rerutat"
+      "conjugation": "IV",
+      "eu": "ocolesc",
+      "el": "ocolește",
+      "participle": "ocolit"
     },
     "example": {
-      "ro": "Din cauza lucrărilor, primăria a rerutat autobuzele.",
-      "ru": "Из-за работ мэрия пустила автобусы по другому маршруту."
+      "ro": "Am ocolit centrul ca să evităm aglomerația.",
+      "ru": "Мы объехали центр, чтобы избежать пробок."
     }
   },
   {
@@ -470,20 +468,20 @@
   },
   {
     "id": "LX.B1.0136",
-    "lemma": "semaforizare",
-    "stress": "semaforizáre",
-    "ru": "установка светофоров; светофорное регулирование",
+    "lemma": "depășire",
+    "stress": "depășíre",
+    "ru": "обгон; превышение; преодоление",
     "pos": "noun",
     "level": "B1",
     "theme": "city-transport",
     "noun": {
       "gender": "f",
-      "plural": "semaforizări",
-      "definite": "semaforizarea"
+      "plural": "depășiri",
+      "definite": "depășirea"
     },
     "example": {
-      "ro": "Primăria a aprobat semaforizarea intersecției.",
-      "ru": "Мэрия одобрила установку светофоров на перекрёстке."
+      "ro": "În această curbă, depășirea este interzisă.",
+      "ru": "На этом повороте обгон запрещён."
     }
   },
   {
@@ -508,20 +506,19 @@
     "id": "LX.B1.0138",
     "lemma": "subteran",
     "stress": "subterán",
-    "ru": "подземное пространство, подземелье",
-    "pos": "noun",
+    "ru": "подземный",
+    "pos": "adj",
     "level": "B1",
     "theme": "city-transport",
-    "noun": {
-      "gender": "n",
-      "plural": "subterane",
-      "definite": "subteranul"
-    },
     "example": {
-      "ro": "Ghidul ne-a arătat subteranul cetății.",
-      "ru": "Гид показал нам подземелье крепости."
+      "ro": "Am traversat strada prin pasajul subteran.",
+      "ru": "Мы перешли улицу по подземному переходу."
     },
-    "note": "Как прилагательное subteran означает «подземный»."
+    "adj": {
+      "f": "subterană",
+      "mpl": "subterani",
+      "fpl": "subterane"
+    }
   },
   {
     "id": "LX.B1.0139",
@@ -712,22 +709,21 @@
   },
   {
     "id": "LX.B1.0149",
-    "lemma": "admonestare",
-    "stress": "admonestáre",
-    "ru": "выговор, строгое замечание",
+    "lemma": "reproș",
+    "stress": "repróș",
+    "ru": "упрёк",
     "pos": "noun",
     "level": "B1",
     "theme": "communication",
     "noun": {
-      "gender": "f",
-      "plural": "admonestări",
-      "definite": "admonestarea"
+      "gender": "n",
+      "plural": "reproșuri",
+      "definite": "reproșul"
     },
     "example": {
-      "ro": "După incident, elevul a primit o admonestare din partea directorului.",
-      "ru": "После происшествия директор сделал ученику строгое замечание."
-    },
-    "note": "Книжное слово."
+      "ro": "Am înțeles din tonul ei că era un reproș.",
+      "ru": "По её тону я понял, что это был упрёк."
+    }
   },
   {
     "id": "LX.B1.0150",
@@ -987,23 +983,22 @@
   },
   {
     "id": "LX.B1.0164",
-    "lemma": "deferență",
-    "stress": "deferénță",
-    "ru": "почтение, почтительность",
+    "lemma": "respect",
+    "stress": "respéct",
+    "ru": "уважение, почтение",
     "pos": "noun",
     "level": "B1",
     "theme": "communication",
     "noun": {
-      "gender": "f",
+      "gender": "n",
       "plural": "",
-      "definite": "deferența",
+      "definite": "respectul",
       "uncountable": true
     },
     "example": {
-      "ro": "I s-a adresat cu deferență profesorului său.",
-      "ru": "Он обратился к своему преподавателю с почтением."
-    },
-    "note": "Книжное deferență — «почтение», а diferență — «разница»."
+      "ro": "A vorbit cu respect despre fostul său profesor.",
+      "ru": "Он с уважением говорил о своём бывшем преподавателе."
+    }
   },
   {
     "id": "LX.B1.0165",
@@ -1080,7 +1075,7 @@
   {
     "id": "LX.B1.0169",
     "lemma": "e-mail",
-    "stress": "e-mail",
+    "stress": "é-mail",
     "ru": "электронное письмо; электронная почта",
     "pos": "noun",
     "level": "B1",
@@ -1100,14 +1095,14 @@
   },
   {
     "id": "LX.B1.0170",
-    "lemma": "ehe",
-    "stress": "ehé",
-    "ru": "ого (удивление, восхищение); эх",
+    "lemma": "ehei",
+    "stress": "ehéi",
+    "ru": "ого, вот это да",
     "pos": "interj",
     "level": "B1",
     "theme": "communication",
     "example": {
-      "ro": "Ehe, ce mult a crescut copilul!",
+      "ro": "Ehei, ce mare s-a făcut copilul!",
       "ru": "Ого, как вырос ребёнок!"
     }
   },
@@ -1174,7 +1169,7 @@
   {
     "id": "LX.B1.0174",
     "lemma": "implicit",
-    "stress": "implícit",
+    "stress": "implicít",
     "ru": "подразумеваемый, неявный; используемый по умолчанию",
     "pos": "adj",
     "level": "B1",
@@ -1200,13 +1195,14 @@
     "theme": "communication",
     "noun": {
       "gender": "f",
-      "plural": "impoliteți",
+      "plural": "impolitețuri",
       "definite": "impolitețea"
     },
     "example": {
       "ro": "Să întrerupi pe cineva mereu este o impolitețe.",
       "ru": "Постоянно перебивать собеседника невежливо."
-    }
+    },
+    "note": "Разг.: отдельные проявления невежливости."
   },
   {
     "id": "LX.B1.0176",
@@ -1455,14 +1451,14 @@
     "lemma": "oleacă",
     "stress": "oleácă",
     "ru": "чуточку, малость",
-    "pos": "interj",
+    "pos": "adv",
     "level": "B1",
     "theme": "communication",
     "example": {
       "ro": "Mai stai oleacă, te rog.",
       "ru": "Побудь ещё немного, пожалуйста."
     },
-    "note": "Разговорное, особенно характерно для Молдовы. Обычно употребляется как наречие."
+    "note": "Разговорное, особенно характерно для Молдовы."
   },
   {
     "id": "LX.B1.0189",
@@ -1503,7 +1499,7 @@
   {
     "id": "LX.B1.0191",
     "lemma": "pledoarie",
-    "stress": "pledoárie",
+    "stress": "pledoaríe",
     "ru": "судебная речь; выступление в защиту чего-либо",
     "pos": "noun",
     "level": "B1",
@@ -1613,23 +1609,22 @@
   },
   {
     "id": "LX.B1.0196",
-    "lemma": "răspica",
-    "stress": "răspicá",
-    "ru": "произносить отчётливо, говорить прямо",
+    "lemma": "rosti",
+    "stress": "rostí",
+    "ru": "произносить, выговаривать",
     "pos": "verb",
     "level": "B1",
     "theme": "communication",
     "verb": {
-      "conjugation": "I",
-      "eu": "răspic",
-      "el": "răspică",
-      "participle": "răspicat"
+      "conjugation": "IV",
+      "eu": "rostesc",
+      "el": "rostește",
+      "participle": "rostit"
     },
     "example": {
-      "ro": "Și-a răspicat numele, ca să-l înțelegem toți.",
-      "ru": "Она отчётливо произнесла своё имя, чтобы его все поняли."
-    },
-    "note": "Чаще встречается наречное răspicat — «отчётливо, решительно»."
+      "ro": "A rostit numele rar, ca să-l înțelegem cu toții.",
+      "ru": "Она медленно произнесла имя, чтобы мы все его поняли."
+    }
   },
   {
     "id": "LX.B1.0197",
@@ -1803,7 +1798,7 @@
     "theme": "culture-media",
     "noun": {
       "gender": "n",
-      "plural": "ambiente",
+      "plural": "ambienturi",
       "definite": "ambientul"
     },
     "example": {
@@ -1957,21 +1952,21 @@
   },
   {
     "id": "LX.B1.0213",
-    "lemma": "coregrafia",
-    "stress": "coregrafiá",
-    "ru": "ставить танец",
+    "lemma": "aplauda",
+    "stress": "aplaudá",
+    "ru": "аплодировать, хлопать",
     "pos": "verb",
     "level": "B1",
     "theme": "culture-media",
     "verb": {
       "conjugation": "I",
-      "eu": "coregrafiez",
-      "el": "coregrafiază",
-      "participle": "coregrafiat"
+      "eu": "aplaud",
+      "el": "aplaudă",
+      "participle": "aplaudat"
     },
     "example": {
-      "ro": "Ea a coregrafiat dansul de la finalul spectacolului.",
-      "ru": "Она поставила танец для финала спектакля."
+      "ro": "Publicul a aplaudat la finalul spectacolului.",
+      "ru": "В конце спектакля зрители зааплодировали."
     }
   },
   {

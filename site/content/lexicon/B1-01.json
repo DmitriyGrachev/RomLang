@@ -1,23 +1,23 @@
 [
   {
     "id": "LX.B1.0001",
-    "lemma": "abstrage",
-    "stress": "abstráge",
-    "ru": "выделять, отвлекаясь от частностей",
+    "lemma": "distinge",
+    "stress": "distínge",
+    "ru": "различать, отличать; выделяться (возвр.)",
     "pos": "verb",
     "level": "B1",
     "theme": "abstract",
     "verb": {
       "conjugation": "III",
-      "eu": "abstrag",
-      "el": "abstrage",
-      "participle": "abstras"
+      "eu": "disting",
+      "el": "distinge",
+      "participle": "distins"
     },
     "example": {
-      "ro": "Cercetătorii încearcă să abstragă o regulă generală din aceste exemple.",
-      "ru": "Исследователи пытаются вывести общее правило из этих примеров."
+      "ro": "Învăț să disting faptele de opinii.",
+      "ru": "Я учусь отличать факты от мнений."
     },
-    "note": "В обороте a face abstracție de — «не принимать во внимание»."
+    "note": "A distinge ceva de altceva — «отличать одно от другого»."
   },
   {
     "id": "LX.B1.0002",
@@ -94,23 +94,23 @@
   },
   {
     "id": "LX.B1.0004",
-    "lemma": "aplomb",
-    "stress": "aplómb",
-    "ru": "уверенность, самообладание",
+    "lemma": "stăpânire",
+    "stress": "stăpâníre",
+    "ru": "владение, контроль; самообладание",
     "pos": "noun",
     "level": "B1",
     "theme": "abstract",
     "noun": {
-      "gender": "n",
+      "gender": "f",
       "plural": "",
-      "definite": "aplombul",
+      "definite": "stăpânirea",
       "uncountable": true
     },
     "example": {
-      "ro": "A răspuns cu aplomb la toate întrebările.",
-      "ru": "Он уверенно ответил на все вопросы."
+      "ro": "A răspuns cu stăpânire de sine, chiar dacă era supărat.",
+      "ru": "Он ответил сдержанно, хотя был расстроен."
     },
-    "note": "Книжное. В румынском cu aplomb не обязательно подразумевает самоуверенность или высокомерие."
+    "note": "Stăpânire de sine — самообладание."
   },
   {
     "id": "LX.B1.0005",
@@ -133,7 +133,7 @@
   {
     "id": "LX.B1.0006",
     "lemma": "asemenea",
-    "stress": "aseménea",
+    "stress": "asémenea",
     "ru": "также; так же, подобным образом",
     "pos": "adv",
     "level": "B1",
@@ -202,10 +202,10 @@
       "participle": "asumat"
     },
     "example": {
-      "ro": "Îmi asum răspunderea pentru decizia luată.",
-      "ru": "Я беру на себя ответственность за принятое решение."
+      "ro": "Ea își asumă răspunderea pentru decizia luată.",
+      "ru": "Она берёт на себя ответственность за принятое решение."
     },
-    "note": "A-și asuma răspunderea — «брать на себя ответственность».",
+    "note": "Обычно a-și asuma: îmi asum, își asumă.",
     "chapterIds": [
       "G.B1.24",
       "G.B2.23",
@@ -276,8 +276,8 @@
       "uncountable": true
     },
     "example": {
-      "ro": "Am ieșit la plimbare în ciuda ploii.",
-      "ru": "Мы вышли на прогулку, несмотря на дождь."
+      "ro": "Mi-a fost ciudă că am pierdut trenul.",
+      "ru": "Мне было досадно, что я опоздал на поезд."
     },
     "note": "În ciuda — «несмотря на». После оборота употребляется родительный падеж.",
     "chapterIds": [
@@ -925,15 +925,15 @@
     "id": "LX.B1.0041",
     "lemma": "plus",
     "stress": "plus",
-    "ru": "вдобавок, кроме того",
+    "ru": "плюс (при сложении)",
     "pos": "adv",
     "level": "B1",
     "theme": "abstract",
     "example": {
-      "ro": "Programul este scurt și, în plus, cursul este gratuit.",
-      "ru": "Программа короткая, и к тому же курс бесплатный."
+      "ro": "Doi plus trei fac cinci.",
+      "ru": "Два плюс три — пять."
     },
-    "note": "В речи часто употребляется оборот în plus — «кроме того».",
+    "note": "În plus — кроме того, вдобавок.",
     "chapterIds": [
       "G.B1.20",
       "G.B2.04",
@@ -1161,7 +1161,7 @@
       "ro": "Cu siguranță vom găsi o soluție.",
       "ru": "Мы наверняка найдём решение."
     },
-    "note": "Во множественном числе siguranțe часто означает «предохранители».",
+    "note": "В значениях „безопасность“ и „уверенность“ употребляется в единственном числе. Siguranțe — предохранители и другие предохранительные устройства.",
     "chapterIds": [
       "G.B1.24",
       "G.B2.06",
@@ -1213,23 +1213,22 @@
   },
   {
     "id": "LX.B1.0054",
-    "lemma": "statornicie",
-    "stress": "statornicíe",
-    "ru": "постоянство, стойкость",
+    "lemma": "perseverență",
+    "stress": "perseverénță",
+    "ru": "настойчивость, упорство",
     "pos": "noun",
     "level": "B1",
     "theme": "abstract",
     "noun": {
       "gender": "f",
       "plural": "",
-      "definite": "statornicia",
+      "definite": "perseverența",
       "uncountable": true
     },
     "example": {
-      "ro": "A lucrat la proiect cu statornicie, chiar și când au apărut probleme.",
-      "ru": "Она упорно работала над проектом даже тогда, когда возникли проблемы."
-    },
-    "note": "Книжное слово."
+      "ro": "Cu perseverență, a reușit să termine proiectul.",
+      "ru": "Благодаря упорству она закончила проект."
+    }
   },
   {
     "id": "LX.B1.0055",
@@ -1294,7 +1293,7 @@
   {
     "id": "LX.B1.0058",
     "lemma": "subit",
-    "stress": "súbit",
+    "stress": "subít",
     "ru": "внезапно, резко",
     "pos": "adv",
     "level": "B1",
@@ -1602,7 +1601,7 @@
     },
     "example": {
       "ro": "Medicul i-a recomandat o dietă cu mai puțină sare.",
-      "ru": "Врач посоветовал ему есть меньше соли."
+      "ru": "Врач порекомендовал ему диету с меньшим содержанием соли."
     }
   },
   {
@@ -1643,21 +1642,21 @@
   },
   {
     "id": "LX.B1.0075",
-    "lemma": "durabilitate",
-    "stress": "durabilitáte",
-    "ru": "долговечность, прочность; устойчивость",
+    "lemma": "vitalitate",
+    "stress": "vitalitáte",
+    "ru": "жизненная сила, энергичность",
     "pos": "noun",
     "level": "B1",
     "theme": "body-health",
     "noun": {
       "gender": "f",
       "plural": "",
-      "definite": "durabilitatea",
+      "definite": "vitalitatea",
       "uncountable": true
     },
     "example": {
-      "ro": "Am ales acest material pentru durabilitatea lui.",
-      "ru": "Я выбрал этот материал за его долговечность."
+      "ro": "După câteva zile de odihnă, și-a recăpătat vitalitatea.",
+      "ru": "После нескольких дней отдыха к нему вернулась энергия."
     }
   },
   {
@@ -1698,22 +1697,21 @@
   },
   {
     "id": "LX.B1.0078",
-    "lemma": "excoriație",
-    "stress": "excoriáție",
-    "ru": "ссадина, поверхностное повреждение кожи",
+    "lemma": "julitură",
+    "stress": "julitúră",
+    "ru": "ссадина",
     "pos": "noun",
     "level": "B1",
     "theme": "body-health",
     "noun": {
       "gender": "f",
-      "plural": "excoriații",
-      "definite": "excoriația"
+      "plural": "julituri",
+      "definite": "julitura"
     },
     "example": {
-      "ro": "În fișă, medicul a notat o excoriație la genunchi.",
-      "ru": "В карте врач отметил ссадину на колене."
-    },
-    "note": "Медицинский термин. В быту обычно говорят julitură или zgârietură."
+      "ro": "După căzătură, avea o julitură la genunchi.",
+      "ru": "После падения у него была ссадина на колене."
+    }
   },
   {
     "id": "LX.B1.0079",
@@ -1791,23 +1789,22 @@
   },
   {
     "id": "LX.B1.0083",
-    "lemma": "inciza",
-    "stress": "incizá",
-    "ru": "надрезать, делать разрез",
+    "lemma": "sângera",
+    "stress": "sângerá",
+    "ru": "кровоточить",
     "pos": "verb",
     "level": "B1",
     "theme": "body-health",
     "verb": {
       "conjugation": "I",
-      "eu": "incizez",
-      "el": "incizează",
-      "participle": "incizat"
+      "eu": "sângerez",
+      "el": "sângerează",
+      "participle": "sângerat"
     },
     "example": {
-      "ro": "Chirurgul incizează pielea pentru a începe operația.",
-      "ru": "Чтобы начать операцию, хирург делает разрез на коже."
-    },
-    "note": "Медицинский термин."
+      "ro": "Rana încă sângerează.",
+      "ru": "Рана всё ещё кровоточит."
+    }
   },
   {
     "id": "LX.B1.0084",
@@ -1994,22 +1991,21 @@
   },
   {
     "id": "LX.B1.0094",
-    "lemma": "pronostic",
-    "stress": "pronóstic",
-    "ru": "прогноз, предсказание",
+    "lemma": "prognostic",
+    "stress": "prognóstic",
+    "ru": "прогноз (течения болезни)",
     "pos": "noun",
     "level": "B1",
     "theme": "body-health",
     "noun": {
       "gender": "n",
-      "plural": "pronosticuri",
-      "definite": "pronosticul"
+      "plural": "prognosticuri",
+      "definite": "prognosticul"
     },
     "example": {
-      "ro": "Care este pronosticul tău pentru meciul de mâine?",
-      "ru": "Каков твой прогноз на завтрашний матч?"
-    },
-    "note": "Для прогноза течения болезни обычно употребляют prognostic."
+      "ro": "Medicul spune că prognosticul este bun.",
+      "ru": "Врач говорит, что прогноз хороший."
+    }
   },
   {
     "id": "LX.B1.0095",
@@ -2092,9 +2088,9 @@
     "level": "B1",
     "theme": "body-health",
     "adj": {
-      "f": "respiratorie",
+      "f": "respiratoare",
       "mpl": "respiratori",
-      "fpl": "respiratorii"
+      "fpl": "respiratoare"
     },
     "example": {
       "ro": "Medicul tratează boli ale sistemului respirator.",
@@ -2141,40 +2137,39 @@
   },
   {
     "id": "LX.B1.0102",
-    "lemma": "senzitiv",
-    "stress": "senzitív",
-    "ru": "чувствительный, сенсорный",
-    "pos": "adj",
+    "lemma": "sensibilitate",
+    "stress": "sensibilitáte",
+    "ru": "чувствительность, восприимчивость",
+    "pos": "noun",
     "level": "B1",
     "theme": "body-health",
-    "adj": {
-      "f": "senzitivă",
-      "mpl": "senzitivi",
-      "fpl": "senzitive"
+    "noun": {
+      "gender": "f",
+      "plural": "sensibilități",
+      "definite": "sensibilitatea"
     },
     "example": {
-      "ro": "Medicul a descris rolul nervilor senzitivi.",
-      "ru": "Врач объяснил роль чувствительных нервов."
-    },
-    "note": "В медицине относится к ощущению и передаче чувствительных сигналов. Об эмоциональной чувствительности обычно говорят sensibil."
+      "ro": "Sensibilitatea la frig îi face iarna mai grea.",
+      "ru": "Из-за чувствительности к холоду ему тяжелее переносить зиму."
+    }
   },
   {
     "id": "LX.B1.0103",
-    "lemma": "sutura",
-    "stress": "suturá",
-    "ru": "зашивать (рану), накладывать швы",
+    "lemma": "pansa",
+    "stress": "pansá",
+    "ru": "перевязывать, накладывать повязку",
     "pos": "verb",
     "level": "B1",
     "theme": "body-health",
     "verb": {
       "conjugation": "I",
-      "eu": "suturez",
-      "el": "suturează",
-      "participle": "suturat"
+      "eu": "pansez",
+      "el": "pansează",
+      "participle": "pansat"
     },
     "example": {
-      "ro": "Medicul a suturat rana de la mână.",
-      "ru": "Врач зашил рану на руке."
+      "ro": "Asistenta a pansat rana de la mână.",
+      "ru": "Медсестра перевязала рану на руке."
     }
   },
   {
