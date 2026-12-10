@@ -126,13 +126,22 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
   ]);
   const historicalCatalog = {
     ...catalog,
-    studyChapters: new Map([...catalog.studyChapters!].map(([id, chapter]) => [id, {
-      ...chapter,
-      exercises: chapter.exercises.map(item => {
+    studyChapters: new Map([...catalog.studyChapters!].map(([id, chapter]) => {
+      // The new answer overlap changes the display order in B2.15.
+      // Seeded histories used the original numbered practice order.
+      const historicalPractice = id === 'G.B2.15'
+        ? chapter.exercises.filter(item => item.mode === 'practice').sort((a, b) => a.id.localeCompare(b.id))
+        : [];
+      let practiceIndex = 0;
+      const exercises = chapter.exercises.map(current => {
+        const item = historicalPractice.length && current.mode === 'practice'
+          ? historicalPractice[practiceIndex++]
+          : current;
         const firstKey = historicalKeys.get(item.id);
         return firstKey === undefined ? item : {...item, answers: [firstKey, ...item.answers]};
-      }),
-    }])),
+      });
+      return [id, {...chapter, exercises}];
+    })),
   };
   for (const {size, seed, hash} of cases) {
     const {events, rejections} = generate(size, seed, undefined, historicalCatalog);
@@ -203,6 +212,38 @@ test('a rules-2 answer keeps its original grade and progress after the key chang
   const store = createLearningSync({load: async () => [], save: async events => events}, catalog);
   await store.restore([receipt]);
   const imported = store.getState().snapshot;
-  assert.equal(imported.events[0].payload.rules, 3);
+  assert.equal(imported.events[0].payload.rules, GRADING_RULES);
+  assert.equal(imported.study[0].status, 'incorrect');
+});
+
+test('a rules-3 spelling exercise retains its stored grade after capitalization becomes required', async () => {
+  const chapterId = 'G.A0.02';
+  const exerciseId = 'G.A0.02.practice.10';
+  const answer = 'românia';
+  const chapter = catalog.studyChapters!.get(chapterId)!;
+  const exercise = chapter.exercises.find(item => item.id === exerciseId)!;
+  const previousChapter = {
+    ...chapter,
+    exercises: chapter.exercises.map(item => item.id === exerciseId ? {...item, caseSensitive: false} : item),
+  };
+  const previousCatalog = {...catalog, studyChapters: new Map([[chapterId, previousChapter]])};
+  const submission = event('study', {chapterId, exerciseId, action: 'attempt', answer});
+  const old = validateEvent(submission, previousCatalog, emptySnapshot());
+  const receipt = {...old, payload: {...old.payload, rules: 3}};
+
+  assert.equal(gradeDeepAnswer(answer, exercise).status, 'incorrect');
+  const previous = reduceEvents([receipt], previousCatalog);
+  const replayed = reduceEvents([receipt], catalog);
+  assert.deepEqual(replayed, previous);
+  assert.equal(replayed.events[0].payload.rules, 3);
+  assert.deepEqual(studyAnswerFeedback(answer, exercise, replayed.study[0]), {
+    status: 'correct', canonical: 'România',
+  });
+  assert.deepEqual(objectiveProgress(chapter, replayed.study), objectiveProgress(previousChapter, previous.study));
+
+  const store = createLearningSync({load: async () => [], save: async events => events}, catalog);
+  await store.restore([receipt]);
+  const imported = store.getState().snapshot;
+  assert.equal(imported.events[0].payload.rules, GRADING_RULES);
   assert.equal(imported.study[0].status, 'incorrect');
 });

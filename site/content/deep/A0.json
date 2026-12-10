@@ -1519,7 +1519,8 @@
         "familyId": "G.A0.02.repair-2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: Romînia",
+        "caseSensitive": true,
+        "prompt": "Исправьте написание названия страны и запишите его целиком: Romînia",
         "answers": [
           "România"
         ],
@@ -1532,7 +1533,7 @@
         "familyId": "G.A0.02.repair-2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: si",
+        "prompt": "Исправьте написание союза «и» и запишите его целиком: si.",
         "answers": [
           "și"
         ],
@@ -1545,7 +1546,7 @@
         "familyId": "G.A0.02.repair-2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: tara",
+        "prompt": "Исправьте написание слова «страна» в словарной форме без артикля. Запишите слово целиком: tara.",
         "answers": [
           "țară"
         ],
@@ -1731,7 +1732,8 @@
         "familyId": "G.A0.02.transfer.card-to-route-label",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Карточки: «în — в; și — и». На подписи маршрута требуется «в Румынии», не союз. Дополните всю подпись: «___ România».",
+        "caseSensitive": true,
+        "prompt": "Подпишите маршрут по-румынски: «в Румынии». Выберите подходящее слово из карточек «în — в; și — и» и напишите всю подпись.",
         "answers": [
           "în România"
         ],
@@ -2552,7 +2554,7 @@
         "familyId": "G.A0.03.repair-1",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: mâr",
+        "prompt": "Исправьте написание слова «яблоко» и запишите его целиком: mâr.",
         "answers": [
           "măr"
         ],
@@ -2591,6 +2593,7 @@
         "familyId": "G.A0.03.repair-1",
         "mode": "practice",
         "kind": "edit",
+        "caseSensitive": true,
         "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: Romănia",
         "answers": [
           "România"
@@ -2761,7 +2764,7 @@
         "familyId": "G.A0.03.transfer.menu-vowel-reconstruction",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "В карточке «nor — облако; bun — хороший» вычеркнуты гласные. Нужна подпись к облаку, не оценка качества. Восстановите румынское слово.",
+        "prompt": "В карточке «n_r — облако; b_n — хороший» вычеркнуты гласные. Нужна подпись к облаку, не оценка качества. Восстановите румынское слово.",
         "answers": [
           "nor"
         ],
@@ -2774,7 +2777,7 @@
         "familyId": "G.A0.03.transfer.syllable-role-context",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "В списке «pomi, taxi» только второе слово обозначает транспорт. Выпишите его конечную букву, которая здесь образует полный слог.",
+        "prompt": "В списке «pomi, taxi» только второе слово обозначает транспорт. Выпишите его конечную букву, которая здесь служит гласным второго слога.",
         "answers": [
           "i"
         ],
@@ -2868,7 +2871,9 @@
         {
           "prompt": "Что лежит в сумке?",
           "answers": [
-            "pâinea"
+            "pâinea",
+            "pâine",
+            "o pâine"
           ],
           "explanation": "Pâinea este în geantă."
         },
@@ -3610,7 +3615,10 @@
         "kind": "edit",
         "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: joc = джок",
         "answers": [
-          "joc = жок"
+          "joc = жок",
+          "joc=жок",
+          "joc =жок",
+          "joc= жок"
         ],
         "explanation": "Приблизительная подсказка записывается joc = жок. Румынское j даёт один звук, похожий на «ж», без начального «д». Русская часть помогает начать чтение, а точное звучание проверяется по записи голоса.",
         "hint": "Слева сохраните румынское слово. Справа проверьте, есть ли перед «ж» отдельное «д»."
@@ -3621,7 +3629,7 @@
         "familyId": "G.A0.04.repair-3",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: otel",
+        "prompt": "Исправьте написание слова «гостиница» и запишите его целиком: otel.",
         "answers": [
           "hotel"
         ],
@@ -3634,7 +3642,7 @@
         "familyId": "G.A0.04.repair-1",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: tară",
+        "prompt": "Исправьте написание слова «страна» и запишите его целиком: tară.",
         "answers": [
           "țară"
         ],
@@ -4777,7 +4785,11 @@
         "kind": "transform",
         "prompt": "Слова «gel, ghid, cinci». Выпишите в исходном порядке два слова с начальной аффрикатой /dʒ/ или /tʃ/, исключив /g/.",
         "answers": [
-          "gel cinci"
+          "gel cinci",
+          "gel, cinci",
+          "gel,cinci",
+          "gel , cinci",
+          "gel ,cinci"
         ],
         "explanation": "В gel слышится начальный /dʒ/, а в cinci — /tʃ/. В ghid буква h сохраняет /g/, поэтому это слово убираем. В исходном порядке остаются gel cinci.",
         "hint": "Проверьте начало каждого слова. Пропустите то, где h сохраняет звук [г], и оставьте другие слова в прежнем порядке."
@@ -5650,7 +5662,7 @@
         "familyId": "G.A0.06.repair-2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: un studenți",
+        "prompt": "Исправьте ошибку, сохранив значение «один студент». Запишите всю строку: un studenți.",
         "answers": [
           "un student"
         ],
@@ -5803,8 +5815,7 @@
         "hint": "В обеих данных формах начало совпадает. Сравните количество последних букв, а не количество людей.",
         "choices": [
           "copii",
-          "copiii",
-          "copil"
+          "copiii"
         ]
       },
       {
@@ -5968,7 +5979,7 @@
           "prompt": "Сколько детей?",
           "answers": [
             "un copil",
-            "un",
+            "unul",
             "1"
           ],
           "explanation": "Un copil."
@@ -7836,7 +7847,8 @@
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: ___ Перевод: Спасибо!",
         "answers": [
-          "Mulțumesc!"
+          "Mulțumesc!",
+          "Mersi!"
         ],
         "explanation": "Mulțumesc! — готовая формула благодарности. В ней буква ț пишется с запятой внизу. Здесь пропущена вся реплика. В образце она записана с восклицательным знаком.",
         "hint": "Вспомните готовую благодарность. При записи по памяти проверьте согласную, у которой должен быть знак снизу."
@@ -8141,7 +8153,7 @@
         "familyId": "G.A0.08.transfer.error-channel-triage",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Ana пишет țară правильно, но не узнаёт его в записи. Paul понимает запись, но пишет tara. Кому прежде нужна проверка scriere? Ответ именем.",
+        "prompt": "Ana пишет țară правильно, но не узнаёт слово в печатном тексте. Paul узнаёт слово в печатном тексте, но пишет tara. Кому прежде нужна проверка scriere? Ответ именем.",
         "answers": [
           "Paul"
         ],
@@ -8229,7 +8241,7 @@
     },
     "listening": {
       "title": "Как учить форму и проверять себя: две ситуации",
-      "script": "Ana învață trei cuvinte: casă, măr și pâine. Scrie cuvintele în caiet, apoi închide caietul. Paul spune măr. Ana scrie măr fără ajutor. Apoi verifică litera ă.",
+      "script": "Ana învață trei cuvinte: casă, măr și pâine. Scrie cuvintele în caiet, apoi închide caietul. Paul îi spune Anei: «Scrie măr.» Ana scrie cuvântul fără ajutor. Apoi verifică litera ă.",
       "transferScript": "Paul are două fișe: copil și copii. Citește exemplele un copil și doi copii. Irina închide fișele și întreabă. Paul răspunde, apoi verifică scrierea. Mâine repetă cu alte exemple.",
       "questions": [
         {
@@ -8241,11 +8253,11 @@
           "explanation": "Первая фраза называет три слова."
         },
         {
-          "prompt": "Какое слово говорит Paul?",
+          "prompt": "Какое слово Paul просит Ану написать?",
           "answers": [
             "măr"
           ],
-          "explanation": "Он говорит măr."
+          "explanation": "Паул говорит: Scrie măr."
         },
         {
           "prompt": "Какую букву Ana проверяет?",
