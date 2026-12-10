@@ -47,7 +47,7 @@
 ## G.B2.10 / G.B2.16 / G.B2.17
 
 - **`G.B2.17.practice.07`: `Hotărârea`** (глава сама называет hotărâre синонимом decizie) — самый заметный пропуск. ✅ Применено.
-- `G.B2.16.practice.06`: `de` (Scrisorile au fost trimise de secretară). `practice.04` `sunt depuse`, `control.05` `sunt rezervate` — верный пассив с a fi (подсказка просит se; низкий приоритет). ✅ Применено.
+- `G.B2.16.practice.06`: `de` (Scrisorile au fost trimise de secretară). `practice.04` `sunt depuse`, `control.05` `sunt rezervate` — верный пассив с a fi (подсказка просит se; низкий приоритет). ✅ В practice.06 добавлено `de`. В practice.04 и control.05 условие теперь требует пассив с `se`. Формы с `a fi` подходят в общей речи и выходят за рамки этих заданий.
 - `G.B2.10.practice.14`: `cu regulile` (Conform cu regulile верно) — принять или вписать запрет в `prompt`. Низкий приоритет: `retention.04` `unei întrebări`, `retention.06` `directoarei noi`. ✅ Применено.
 - Формулировки: `G.B2.17.retention.07` «безличного заголовка» → «номинального»; `G.B2.17.control.nominalizare-cereri` — условие по-румынски, остальные по-русски. ✅ Применено.
 
@@ -82,7 +82,7 @@
 ### G.B1.06
 - Аудирование `questions[3]`: говорящий хотел пригласить Ирину, а вопрос «Кому предложили…» подразумевает состоявшееся. `transferQuestions[3]`: также «după eticheta scrisă de mână». ✅ Применено.
 ### G.B1.10
-- `practice.o1.1`, `practice.o1.2`, `control.o1.2`: явное будущее (`voi avea`/`o să am`, `va ploua`/`o să plouă`, `vom primi`/`o să primim`); `control.o1.1`: краткое `e` наряду с `este`. ✅ Применено.
+- `practice.o1.1`, `practice.o1.2`, `control.o1.2`: явное будущее (`voi avea`/`o să am`, `va ploua`/`o să plouă`, `vom primi`/`o să primim`); `control.o1.1`: краткое `e` наряду с `este`. ✅ В practice.o1.1, practice.o1.2 и control.o1.2 условие теперь требует настоящее время в части с `dacă`. В control.o1.1 добавлено краткое `e`.
 ### G.B1.11
 - `practice.o1.1`, `control.o1.1`: «проверен» допускает `controlat` / «Documentele sunt controlate.» ✅ Применено.
 - `control.o1.2`: «Комната убрана» допускает «Camera este aranjată.» — уточнить уборку/чистку. ✅ Применено.
@@ -104,7 +104,7 @@
 - `G.A2.10.control.o2.2` (`Vara ___ în grădină`, ключ `lucrați`): настоящее и imperfect различаются только русским «работали» — проверить формулировку. ✅ Применено.
 - `G.A2.01` аудирование, `transferQuestions` «Для кого рассказчик ищет роман?»: принятый `pentru sora lui` — неверно («для его сестры»); убрать, добавить `pentru sora`. Словарь главы: `"ro": "mariei"` → `Mariei`, перевод «к Марии» странный. ✅ Применено. ⏭ `pentru sora lui` верно при пересказе от третьего лица. Для самостоятельного ответа подходит `pentru sora mea`. `Pentru sora` без продолжения звучит неполно. Условие уточнено.
 - `G.A2.26.control.o3.1`: также «Dacă e posibil, aleg camera liniștită.»; `G.A2.28.control.o2.1`: «Nu știu dacă formularul e complet.»; `G.A2.28.control.o3.2`: «…rezervarea pe marți». ✅ Применено. ⏭ В G.A2.26 правится только союз `Că`; `este` дано вне выделения. В G.A2.28.control.o3.2 речь о получении документа, а не о переносе брони на вторник. Краткое `e` добавлено в G.A2.28.control.o2.1, где условие теперь разрешает такую замену.
-- **`G.A2.28.practice.o3.3`: «Aș dori să clarific o întrebare» — калька «уточнить вопрос»**; естественнее `clarific un detaliu` / `lămuresc o problemă`. Меняется `prompt` и `answers` → только этим пакетом (старый ответ оставить принятым). Вместе с ним заменить строку в таблице форм, примере и контрасте G.A2.28 (5 мест `clarific o întrebare`, 3 места «уточнить один вопрос»). ✅ Применено.
+- **`G.A2.28.practice.o3.3`: «Aș dori să clarific o întrebare» — калька «уточнить вопрос»**; естественнее `clarific un detaliu` / `lămuresc o problemă`. Меняется `prompt` и `answers` → только этим пакетом (старый ответ оставить принятым). Вместе с ним заменить строку в таблице форм, примере и контрасте G.A2.28 (5 мест `clarific o întrebare`, 3 места «уточнить один вопрос»). ✅ После ревью засчитывается только `Aș dori să clarific un detaliu.` Теперь условие называет деталь.
 - `G.B1.10.control.o1.1`: «Dacă e liberă camera, o aleg.» (разбор после этого смягчить); `G.B1.10.practice.o2.3`: «Dacă ar fi mai ieftin, l-aș cumpăra». ✅ Применено. `Dacă ar fi mai ieftin, l-aș cumpăra` уже принималось.
 - `G.B1.28.practice.o2.2` / `control.o2.2`: также `deci`, `prin urmare`; `control.o3.2`: «Din câte știu eu,». ✅ Применено.
 - G.B1.06: примеры/упражнения с `Mă cheamă` в значении «зовёт меня» конфликтуют с основным «меня зовут» — при правке заменить на `Mă strigă pe mine, nu pe tine` (затрагивает `practice.o2.1`). ✅ Применено.
@@ -202,7 +202,7 @@
 ### ПРИОРИТЕТ: неверные ключи (ревью astra)
 - **G.B1.04 `practice.o2.1`, `control.o2.1`, `control.o2.2`** — рамки/ключи закрепляют ненормативное `aleg cea liniștită`, `aleg cel scurt`, `prefer cea de la parter`. Норма: `Dintre camere, o aleg pe cea liniștită.`, `Dintre trasee, îl aleg pe cel scurt.`, `Dintre săli, o prefer pe cea de la parter.` (теория исправлена; рамки и полные ответы — в пакете оценки). ✅ Применено.
 - **G.B1.25 `practice.o3.2`** — запятая `Adică, avem…` задана в prompt и единственном ответе; норма `Adică avem nevoie de încă o copie.` (теория исправлена). ✅ Применено.
-- **G.B1.25 аудирование** — вопросы 1 и 3 спрашивают место встречи/что принесли; после правки сценария спрашивать «как общались» / «что продиктовал». ✅ Применено.
+- **G.B1.25 аудирование** — вопросы 1 и 3 спрашивают место встречи/что принесли; после правки сценария спрашивать «как общались» / «что продиктовал». ✅ После ревью вопросы 1–3 спрашивают о собеседнице, времени разговора и продиктованном номере.
 
 ### Доп. варианты (ревью astra)
 - G.B1.21 `practice.o2.1`: `să verificăm`; `control.o2.1`: `Ați putea să comparați prețurile.`; `control.o3.1`: `Sunt de acord cu scopul, însă nu cu metoda.` ✅ Применено.
@@ -231,40 +231,40 @@
 ## Седьмая партия Θ3 (A2.06/24/27, B1.14/22, B2.02/03/04/05/06/09)
 
 ### G.A2.06 (автор)
-- `practice.o3.1` `Telefonul său`, `practice.o3.2` `Cartea sa`, `control.o3.1` `Cheile sale`, `control.o3.2` `Bicicleta sa` — при однозначном владельце.
-- Аудирование `transferQuestions[1]`: ключ принимает `a colegei`, для пропущенного `caietul` нужно `al colegei` (**возможный неверный ключ**).
+- `practice.o3.1` `Telefonul său`, `practice.o3.2` `Cartea sa`, `control.o3.1` `Cheile sale`, `control.o3.2` `Bicicleta sa` — при однозначном владельце. ✅ Применено.
+- Аудирование `transferQuestions[1]`: ключ принимает `a colegei`, для пропущенного `caietul` нужно `al colegei` (**возможный неверный ключ**). ✅ Применено.
 ### G.A2.24 (автор)
-- `practice.o3.2`, `retention.o3.1`: `pentru că`. Проверить естественность `Îmi pare rău de întârziere`.
+- `practice.o3.2`, `retention.o3.1`: `pentru că`. Проверить естественность `Îmi pare rău de întârziere`. ✅ `pentru că` добавлено. Форма `Îmi pare rău de întârziere` употребляется наряду с вариантом на `pentru` и сохранена. [Примеры употребления](https://context.reverso.net/translation/english-romanian/SORRY%2BFOR%2BTHE%2BDELAY)
 ### G.A2.27 (автор)
-- `control.o2.1`: `Tot mă doare`; `practice.o3.2`: разг. `La cât trebuie să vin?`; `practice.o3.3`: `Care document trebuie să aduc?`.
+- `control.o2.1`: `Tot mă doare`; `practice.o3.2`: разг. `La cât trebuie să vin?`; `practice.o3.3`: `Care document trebuie să aduc?`. ✅ Применено.
 ### G.B1.14 (автор)
-- `practice.o3.1`, `control.o3.1`, `retention.o3.1`: `fiindcă`, `deoarece`. `practice.o3.2`, `practice.o3.3`, `control.o3.2`: `în vreme ce`, `cât timp`.
-- Аудирование `transferQuestions[3]`: «Что предложила уставшая коллега?» → «О чём попросила…» (в записи `a cerut o pauză`).
+- `practice.o3.1`, `control.o3.1`, `retention.o3.1`: `fiindcă`, `deoarece`. `practice.o3.2`, `practice.o3.3`, `control.o3.2`: `în vreme ce`, `cât timp`. ✅ Применено.
+- Аудирование `transferQuestions[3]`: «Что предложила уставшая коллега?» → «О чём попросила…» (в записи `a cerut o pauză`). ✅ Применено.
 ### G.B1.22 (автор)
-- `practice.o2.3`: `Aș vrea să modific data.`; `practice.o3.3`: `Cu respect, Andrei Popescu.`; `retention.o3.1`: `în legătură cu`, `referitor la`.
+- `practice.o2.3`: `Aș vrea să modific data.`; `practice.o3.3`: `Cu respect, Andrei Popescu.`; `retention.o3.1`: `în legătură cu`, `referitor la`. ✅ Применено.
 ### G.B2.02 (автор)
-- `retention.04`: разг. `verificam`; лучше явно запросить condițional perfect.
+- `retention.04`: разг. `verificam`; лучше явно запросить condițional perfect. ✅ Условие явно запрашивает `condițional perfect`. Разговорное `verificam` грамматично в другой модели.
 ### G.B2.03 (автор)
-- `practice.08`, `practice.16`: `că a înțeles`; `control.02`: `să citească`; `control.06`: `a uitat` (`Oare a uitat adresa?`).
+- `practice.08`, `practice.16`: `că a înțeles`; `control.02`: `să citească`; `control.06`: `a uitat` (`Oare a uitat adresa?`). ✅ Во всех четырёх упражнениях условие теперь явно требует `conjunctiv perfect`. Изъявительное наклонение и `conjunctiv prezent` возможны в этих рамках при другой учебной цели.
 ### G.B2.04 (автор)
-- `control.08`: `au văzut`; `retention.04`: `ai citit` — или явно запросить время.
+- `control.08`: `au văzut`; `retention.04`: `ai citit` — или явно запросить время. ✅ Control.08 явно требует `mai-mult-ca-perfect`, retention.04 — `imperfect` для привычки.
 ### G.B2.05/06/09 (автор)
-- G.B2.05 аудирование `questions[1]`: `prețurile materialelor`. G.B2.06 `questions[1]`: `2 anexe`; `questions[2]`: `în al doilea mesaj`. G.B2.09 `transferQuestions[0]`: `2`; `transferQuestions[3]`: `o copie a fotografiei de dinainte de renovare`.
-- G.B2.05 `control.02`: помета `vouă` рядом с `v-o amintiți` (возвратная роль v-) — уточнить.
+- G.B2.05 аудирование `questions[1]`: `prețurile materialelor`. G.B2.06 `questions[1]`: `2 anexe`; `questions[2]`: `în al doilea mesaj`. G.B2.09 `transferQuestions[0]`: `2`; `transferQuestions[3]`: `o copie a fotografiei de dinainte de renovare`. ✅ Применено.
+- G.B2.05 `control.02`: помета `vouă` рядом с `v-o amintiți` (возвратная роль v-) — уточнить. ✅ Применено.
 
 ### Ревью astra B1-k
-- G.B1.14 `practice.o3.2`, `practice.o3.3`, `control.o3.2`: `pe când`. `retention.lectura-aplicata`: инструкция «Сохраните eu» допускает `eu citeam`.
-- G.B1.22 `practice.o2.3`: `Eu aș dori să modific data.`; `retention.o3.1`: `în legătură cu`.
-- G.B1.14 / G.B1.22 аудирование `questions[2]`, `transferQuestions[2]`: спрашивают, что «нужно было иметь с собой», а в записи `am pregătit` — переформулировать.
+- G.B1.14 `practice.o3.2`, `practice.o3.3`, `control.o3.2`: `pe când`. `retention.lectura-aplicata`: инструкция «Сохраните eu» допускает `eu citeam`. ✅ Применено.
+- G.B1.22 `practice.o2.3`: `Eu aș dori să modific data.`; `retention.o3.1`: `în legătură cu`. ✅ Применено.
+- G.B1.14 / G.B1.22 аудирование `questions[2]`, `transferQuestions[2]`: спрашивают, что «нужно было иметь с собой», а в записи `am pregătit` — переформулировать. ✅ Применено.
 ### Ревью astra B2-a
-- G.B2.02 `practice.04`, `practice.12`, `control.08`: стяжения `n-aș fi semnat`, `n-ai fi pierdut`.
-- G.B2.02 `practice.05/06/07`, `retention.03`: рус. условие допускает гипотезу в настоящем (`Tu ai alege alt traseu`, `ar pleca`, `ați rămâne`, `ați înțelege`) — добавить явный прошлый ориентир.
-- G.B2.02 `retention.04`: разг. `verificam` (теория главы допускает imperfect в обеих частях).
+- G.B2.02 `practice.04`, `practice.12`, `control.08`: стяжения `n-aș fi semnat`, `n-ai fi pierdut`. ✅ Применено.
+- G.B2.02 `practice.05/06/07`, `retention.03`: рус. условие допускает гипотезу в настоящем (`Tu ai alege alt traseu`, `ar pleca`, `ați rămâne`, `ați înțelege`) — добавить явный прошлый ориентир. ✅ В контекст добавлены прошлые ориентиры: «тогда», «в тот день» и «в тот раз».
+- G.B2.02 `retention.04`: разг. `verificam` (теория главы допускает imperfect в обеих частях). ✅ Оба imperfect возможны в разговорной модели. Условие этого упражнения теперь явно запрашивает `condițional perfect`.
 ### Ревью astra A2-k
-- **G.A2.06 аудирование `transferQuestions[1]`: неверный ключ `a colegei` → `al colegei` (caietul).**
-- G.A2.06 `practice.o3.1`: `său`; `practice.o3.2`: `Radu are o carte. Cartea sa este aici.`; `control.o3.1`: `Mara are două chei. Cheile sale sunt aici.`; `control.o3.2`: `Dan are o bicicletă. Bicicleta sa este roșie.`
-- G.A2.27 `practice.o2.2`: `De cât timp vă doare?`; `retention.o2.1`: `De cât timp`; `practice.o3.2`: `La cât trebuie să vin?`.
-- G.A2.24 `control.o3.1`: инструкция требует исправить только `la` → ответ `Ne este dor de casă.` (ключ принимает `Ne e dor de casă.`).
+- **G.A2.06 аудирование `transferQuestions[1]`: неверный ключ `a colegei` → `al colegei` (caietul).** ✅ Применено.
+- G.A2.06 `practice.o3.1`: `său`; `practice.o3.2`: `Radu are o carte. Cartea sa este aici.`; `control.o3.1`: `Mara are două chei. Cheile sale sunt aici.`; `control.o3.2`: `Dan are o bicicletă. Bicicleta sa este roșie.` ✅ Применено.
+- G.A2.27 `practice.o2.2`: `De cât timp vă doare?`; `retention.o2.1`: `De cât timp`; `practice.o3.2`: `La cât trebuie să vin?`. ✅ Применено.
+- G.A2.24 `control.o3.1`: инструкция требует исправить только `la` → ответ `Ne este dor de casă.` (ключ принимает `Ne e dor de casă.`). ✅ Для правки выделенного предлога сохранено данное `este`. В разборе краткая форма показана как вариант в свободной речи.
 ### Ревью astra B2-b
-- **G.B2.06 `control.10`: принять `mi-au înmânat-o`** (число подлежащего не задано).
-- G.B2.05 `control.02` prompt: `Voi «vă-o» amintiți: vouă, întâmplarea.` → `Voi «vă-o» amintiți. Глагол — a-și aminti, прямое дополнение — întâmplarea.`
+- **G.B2.06 `control.10`: принять `mi-au înmânat-o`** (число подлежащего не задано). ✅ Применено.
+- G.B2.05 `control.02` prompt: `Voi «vă-o» amintiți: vouă, întâmplarea.` → `Voi «vă-o» amintiți. Глагол — a-și aminti, прямое дополнение — întâmplarea.` ✅ Применено.
