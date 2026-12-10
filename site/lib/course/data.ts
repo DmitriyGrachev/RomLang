@@ -42,6 +42,7 @@ import lexB2Batch04 from '../../content/lexicon/B2-04.json' with {type:'json'};
 import lexB2Batch05 from '../../content/lexicon/B2-05.json' with {type:'json'};
 import lexB2Batch06 from '../../content/lexicon/B2-06.json' with {type:'json'};
 import lexB2Batch07 from '../../content/lexicon/B2-07.json' with {type:'json'};
+import lexB2Batch08 from '../../content/lexicon/B2-08.json' with {type:'json'};
 import cards01 from '../../content/lexicon/cards-01.json' with {type:'json'};
 import cards02 from '../../content/lexicon/cards-02.json' with {type:'json'};
 import cards03 from '../../content/lexicon/cards-03.json' with {type:'json'};
@@ -89,6 +90,7 @@ export const lexiconBatches = {
   'B2-05': lexB2Batch05,
   'B2-06': lexB2Batch06,
   'B2-07': lexB2Batch07,
+  'B2-08': lexB2Batch08,
 };
 
 const lexiconEntries=[...[lexA0,lexA1,lexA2,lexB1,lexB2].flatMap(file=>file.entries),...Object.values(lexiconBatches).flat(),...[cards01,cards02,cards03,cards04,cards05,cards06,cards07,cards08].flat()] as unknown as LexEntry[];

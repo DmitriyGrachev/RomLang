@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {dictionary, lexiconBatches, wordMap, wordRecallMap} from '../lib/course/data.ts';
 import {grade} from '../lib/course/engine.ts';
-import {checkAcircumflex, checkAcutePlacement, checkStress} from '../scripts/validate-lexicon.mjs';
+import {checkAcircumflex, checkAcutePlacement, checkStress, lemmaTotals, validateLexicon} from '../scripts/validate-lexicon.mjs';
 import {cardWord, lexLemmaKey, lexiconForms, lexiconToWordEntry, mergeLexicon, type LexEntry} from '../lib/course/lexicon.ts';
 import {createAccumulator, validateEvent, type Catalog} from '../lib/course/records.ts';
 import type {LearningEvent, WordEntry} from '../lib/course/types.ts';
@@ -122,10 +122,12 @@ const runValidator = (...args: string[]) => spawnSync(process.execPath, ['--expe
 test('every planned lexicon batch is loaded in order and its ids are unique across files', () => {
   const {batches, lemmas} = JSON.parse(readFileSync(path.join(siteRoot, 'docs/audits/lexicon-l3l4-worklist.json'), 'utf8')) as {
     batches: {batch: string; file: string}[];
-    lemmas: {id: string; batch: string}[];
+    lemmas: {id: string; batch: string; lemma: string}[];
   };
   assert.deepEqual(Object.keys(lexiconBatches), batches.map(batch => batch.batch));
-  const planned = new Map(lemmas.map(lemma => [lemma.id, lemma.batch]));
+  const filesOnDisk = readdirSync(path.join(siteRoot, 'content/lexicon')).filter(name => /^(A0|A1|A2|B1|B2)-\d{2}\.json$/.test(name)).sort();
+  assert.deepEqual(filesOnDisk, Object.keys(lexiconBatches).map(batch => batch + '.json').sort());
+  const planned = new Map(lemmas.map(lemma => [lemma.id, lemma]));
   assert.equal(planned.size, lemmas.length);
 
   const fixtureIds = ['A0', 'A1', 'A2', 'B1', 'B2'].flatMap(level => {
@@ -135,17 +137,49 @@ test('every planned lexicon batch is loaded in order and its ids are unique acro
   for (const id of fixtureIds) assert.equal(planned.has(id), false, id);
 
   const loadedIds = [...fixtureIds];
-  const loadedBatches: Record<string, {id: string}[]> = lexiconBatches;
+  const loadedBatches: Record<string, {id: string; lemma: string}[]> = lexiconBatches;
   for (const {batch, file} of batches) {
     const batchEntries = loadedBatches[batch];
     assert.deepEqual(batchEntries, JSON.parse(readFileSync(path.join(siteRoot, file), 'utf8')));
     for (const entry of batchEntries) {
-      assert.equal(planned.get(entry.id), batch, entry.id);
+      assert.equal(planned.get(entry.id)?.batch, batch, entry.id);
+      assert.equal(planned.get(entry.id)?.lemma, entry.lemma, entry.id);
       loadedIds.push(entry.id);
     }
   }
   assert.equal(new Set(loadedIds).size, loadedIds.length);
   assert.deepEqual(dictionary.filter(word => word.id.startsWith('LX.')).map(word => word.id), loadedIds);
+});
+
+test('lexicon totals count canonical lemmas once and keep their earliest level', () => {
+  const enrichment = {...oras, level: 'A2' as const, alsoIds: ['T.2']};
+  const base = [
+    card('T.1', 'orașul', {moduleId: 'A1.01'}),
+    card('T.2', 'orașe', {moduleId: 'A2.01'}),
+    card('T.3', 'oraș', {moduleId: 'B1.01'}),
+  ];
+  assert.deepEqual(lemmaTotals(base, [enrichment, casa]), {
+    single: 2, expressions: 0, byLevel: {A0: 1, A1: 1, A2: 0, B1: 0, B2: 0},
+  });
+});
+
+test('an existing inflected card does not block a different canonical lemma with that spelling', () => {
+  const address: LexEntry = {
+    ...oras, lemma: 'adresă', stress: 'adrésă', ru: 'адрес',
+    noun: {gender: 'f', plural: 'adrese', definite: 'adresa'},
+    example: {ro: 'Scriu adresa.', ru: 'Пишу адрес.'},
+  };
+  const toAddress: LexEntry = {
+    ...verb, lemma: 'adresa', stress: 'adresá', ru: 'адресовать',
+    verb: {conjugation: 'I', eu: 'adresez', el: 'adresează', participle: 'adresat'},
+    example: {ro: 'Adresez o întrebare.', ru: 'Задаю вопрос.'},
+  };
+  const result = validateLexicon({
+    baseDictionary: [card(address.id, 'adresa')],
+    files: [{name: 'A1-01.json', data: [toAddress]}, {name: 'cards-01.json', data: [address]}],
+    chapterIds: new Set<string>(),
+  });
+  assert.deepEqual(result.errors, []);
 });
 
 test('check:lexicon passes on the committed lexicon files', () => {
