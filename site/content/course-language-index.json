@@ -21801,6 +21801,83 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "copac",
+      "ru": "дерево",
+      "note": "un copac — doi copaci.",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "mașină",
+      "ru": "машина",
+      "note": "o mașină — două mașini.",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "tren",
+      "ru": "поезд",
+      "note": "un tren — două trenuri.",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cafea",
+      "ru": "кофе",
+      "note": "o cafea — două cafele, если считаем порции.",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "familie",
+      "ru": "семья",
+      "note": "o familie — două familii.",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "copii",
+      "ru": "дети",
+      "note": "Два i в форме от copil.",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "nume",
+      "ru": "имя",
+      "note": "un nume — două nume.",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "frate",
+      "ru": "брат",
+      "note": "un frate — doi frați.",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ou",
+      "ru": "яйцо",
+      "note": "un ou — două ouă.",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "creion",
+      "ru": "карандаш",
+      "note": "un creion — două creioane.",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vreau",
+      "ru": "я хочу",
+      "note": "",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "a",
       "ru": "служебное слово: перед словарным инфинитивом; в perfect compus — вспомогательная форма для el/ea",
       "note": "",
@@ -39584,6 +39661,251 @@
       "word": "anei",
       "ru": "Ане; Аны",
       "note": "Genitiv/dativ имени Ana.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "colegă",
+      "ru": "коллега (женщина)",
+      "note": "O colegă → unei colege noi → colegei noi.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "coleg",
+      "ru": "коллега (мужчина)",
+      "note": "Мн. colegi, определённый genitiv/dativ colegilor.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "medic",
+      "ru": "врач",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "școală",
+      "ru": "школа",
+      "note": "O școală → unei școli → școlii.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "privat",
+      "ru": "частный",
+      "note": "O școală privată → unei școli private.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "prietenă",
+      "ru": "подруга",
+      "note": "O prietenă → unei prietene.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "apropiat",
+      "ru": "близкий",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "apartament",
+      "ru": "квартира",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "clădire",
+      "ru": "здание",
+      "note": "O clădire → unei clădiri vechi.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "intrare",
+      "ru": "вход",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "profesoară",
+      "ru": "преподавательница",
+      "note": "Unei profesoare → profesoarei.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "profesor",
+      "ru": "преподаватель",
+      "note": "Profesorul → profesorului.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "bibliotecă",
+      "ru": "библиотека",
+      "note": "O bibliotecă → unei biblioteci → bibliotecii.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "vecină",
+      "ru": "соседка",
+      "note": "Мн. vecine, определённый genitiv/dativ vecinelor.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "specialist",
+      "ru": "специалист",
+      "note": "Specialistul → specialistului.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "opinie",
+      "ru": "мнение",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "cerere",
+      "ru": "заявление; запрос",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "maria",
+      "ru": "Мария",
+      "note": "Genitiv/dativ Mariei.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "dana",
+      "ru": "Дана",
+      "note": "Genitiv/dativ Danei.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "mihai",
+      "ru": "Михай",
+      "note": "Genitiv/dativ lui Mihai.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "carmen",
+      "ru": "Кармен",
+      "note": "Genitiv/dativ lui Carmen.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "mircea",
+      "ru": "Мирча",
+      "note": "Genitiv/dativ lui Mircea.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "copertă",
+      "ru": "обложка",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "sfat",
+      "ru": "совет",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "fotografie",
+      "ru": "фотография",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "curte",
+      "ru": "двор",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ajutor",
+      "ru": "помощь",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "regulă",
+      "ru": "правило",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "soră",
+      "ru": "сестра",
+      "note": "Unei surori → surorii в значении родства.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "cafea",
+      "ru": "кофе",
+      "note": "Unei cafele → cafelei.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "tată",
+      "ru": "отец",
+      "note": "Tatăl → tatălui.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "această",
+      "ru": "эта",
+      "note": "Genitiv/dativ перед словом: acestei, после него: acesteia.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "iarbă",
+      "ru": "трава",
+      "note": "Genitiv/dativ ierbii. Мн. ierburi, когда говорим о видах или отдельных растениях.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "fereastră",
+      "ru": "окно",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "albastru",
+      "ru": "синий",
+      "note": "",
       "scope": "G.B1.03",
       "source": "content/deep/B1.json"
     },
@@ -95254,6 +95576,76 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "un copac — doi copaci",
+      "ru": "одно дерево — два дерева",
+      "note": "",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "o mașină — două mașini",
+      "ru": "одна машина — две машины",
+      "note": "",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un tren — două trenuri",
+      "ru": "один поезд — два поезда",
+      "note": "",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "o cafea — două cafele",
+      "ru": "один кофе — два кофе",
+      "note": "",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "o familie — două familii",
+      "ru": "одна семья — две семьи",
+      "note": "",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un copil — doi copii",
+      "ru": "один ребёнок — два ребёнка",
+      "note": "",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un nume — două nume",
+      "ru": "одно имя — два имени",
+      "note": "",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un frate — doi frați",
+      "ru": "один брат — два брата",
+      "note": "",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un ou — două ouă",
+      "ru": "одно яйцо — два яйца",
+      "note": "",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "un creion — două creioane",
+      "ru": "один карандаш — два карандаша",
+      "note": "",
+      "scope": "G.A1.04",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "Am un pix.",
       "ru": "У меня есть ручка.",
       "note": "",
@@ -99771,6 +100163,146 @@
     {
       "word": "Este proiectul Mariei.",
       "ru": "Это проект Марии.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Îi povestesc unei prietene despre proiect.",
+      "ru": "Я рассказываю подруге о проекте.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Ferestrele unei clădiri dau spre curte.",
+      "ru": "Окна одного здания выходят во двор.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am schimbat programul bibliotecii.",
+      "ru": "Я изменил(а) расписание библиотеки.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Le-am mulțumit vecinelor pentru ajutor.",
+      "ru": "Я поблагодарил соседок за помощь.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am urmat sfatul specialistului.",
+      "ru": "Я последовал(а) совету специалиста.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "I-am arătat Danei o fotografie.",
+      "ru": "Я показал Дане фотографию.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Coperta cărții noi este albastră.",
+      "ru": "Обложка новой книги синяя.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am trimis acestei colege o copie.",
+      "ru": "Я отправил этой коллеге копию.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Coperta cărții acesteia este albastră.",
+      "ru": "Обложка этой книги синяя.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am găsit un dosar al Mariei.",
+      "ru": "Я нашёл папку Марии.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "I-am explicat studentului bun regula.",
+      "ru": "Я объяснил правило хорошему студенту.",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a răspunde",
+      "ru": "отвечать",
+      "note": "I-am răspuns Anei — я ответил Ане.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a sosi",
+      "ru": "прибыть; поступить",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a verifica",
+      "ru": "проверять",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a mulțumi",
+      "ru": "благодарить",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a povesti",
+      "ru": "рассказывать",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a urma",
+      "ru": "следовать",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "al / a / ai / ale",
+      "ru": "родительный артикль",
+      "note": "Выбор зависит от рода и числа того, что принадлежит владельцу.",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a schimba",
+      "ru": "менять",
+      "note": "",
+      "scope": "G.B1.03",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a găsi",
+      "ru": "находить",
       "note": "",
       "scope": "G.B1.03",
       "source": "content/deep/B1.json"
