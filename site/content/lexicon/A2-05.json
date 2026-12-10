@@ -115,7 +115,7 @@
       "fpl": "orientale"
     },
     "example": {
-      "ro": "În magazin cântă muzică orientală.",
+      "ro": "În magazin se aude muzică orientală.",
       "ru": "В магазине звучит восточная музыка."
     }
   },
@@ -332,14 +332,14 @@
     "theme": "science-tech",
     "noun": {
       "gender": "f",
-      "plural": "biologii",
-      "definite": "biologia"
+      "plural": "",
+      "definite": "biologia",
+      "uncountable": true
     },
     "example": {
       "ro": "La biologie învățăm despre plante.",
       "ru": "На биологии мы изучаем растения."
-    },
-    "note": "В значении школьного предмета обычно употребляется в единственном числе."
+    }
   },
   {
     "id": "LX.A2.0463",
@@ -389,14 +389,14 @@
     "theme": "science-tech",
     "noun": {
       "gender": "f",
-      "plural": "chimii",
-      "definite": "chimia"
+      "plural": "",
+      "definite": "chimia",
+      "uncountable": true
     },
     "example": {
       "ro": "La chimie am făcut un experiment simplu.",
       "ru": "На химии мы провели простой эксперимент."
-    },
-    "note": "В значении школьного предмета обычно употребляется в единственном числе."
+    }
   },
   {
     "id": "LX.A2.0466",
@@ -702,7 +702,7 @@
       "ro": "Am scris numărul din memorie.",
       "ru": "Я записал номер по памяти."
     },
-    "note": "Во множественном числе memorii может также значить «мемуары».",
+    "note": "Memorii в значении «мемуары» — отдельное существительное среднего рода, употребляется во множественном числе.",
     "chapterIds": [
       "G.A2.02",
       "G.A2.10",
@@ -803,7 +803,7 @@
     "theme": "shopping-money",
     "noun": {
       "gender": "n",
-      "plural": "amaneturi",
+      "plural": "amanete",
       "definite": "amanetul"
     },
     "example": {
@@ -1032,23 +1032,22 @@
   },
   {
     "id": "LX.A2.0499",
-    "lemma": "cumpăni",
-    "stress": "cumpăní",
-    "ru": "взвешивать (обдумывать); уравновешивать",
+    "lemma": "rambursa",
+    "stress": "rambursá",
+    "ru": "возмещать расходы; возвращать деньги",
     "pos": "verb",
     "level": "A2",
     "theme": "shopping-money",
     "verb": {
-      "conjugation": "IV",
-      "eu": "cumpănesc",
-      "el": "cumpănește",
-      "participle": "cumpănit"
+      "conjugation": "I",
+      "eu": "rambursez",
+      "el": "rambursează",
+      "participle": "rambursat"
     },
     "example": {
-      "ro": "Mai cumpănesc puțin înainte să cumpăr mașina.",
-      "ru": "Я ещё немного подумаю, прежде чем покупать машину."
-    },
-    "note": "В повседневной речи часто говорят mă mai gândesc."
+      "ro": "Magazinul îmi rambursează banii pentru produs.",
+      "ru": "Магазин возвращает мне деньги за товар."
+    }
   },
   {
     "id": "LX.A2.0500",
@@ -1165,16 +1164,16 @@
   },
   {
     "id": "LX.A2.0506",
-    "lemma": "economii",
-    "stress": "economíi",
-    "ru": "сбережения; накопления",
+    "lemma": "economie",
+    "stress": "economíe",
+    "ru": "экономика; экономия; сбережения (мн. ч.)",
     "pos": "noun",
     "level": "A2",
     "theme": "shopping-money",
     "noun": {
       "gender": "f",
       "plural": "economii",
-      "definite": "economiile"
+      "definite": "economia"
     },
     "example": {
       "ro": "Am folosit economiile ca să cumpăr o mașină.",
@@ -1815,7 +1814,7 @@
   {
     "id": "LX.A2.0539",
     "lemma": "legitim",
-    "stress": "legitím",
+    "stress": "legítim",
     "ru": "законный; правомерный; обоснованный",
     "pos": "adj",
     "level": "A2",
@@ -2063,8 +2062,8 @@
       "definite": "bibliotecarul"
     },
     "example": {
-      "ro": "Bibliotecara mi-a arătat unde sunt cărțile pentru copii.",
-      "ru": "Библиотекарь показала мне, где стоят детские книги."
+      "ro": "Bibliotecarul mi-a arătat unde sunt cărțile pentru copii.",
+      "ru": "Библиотекарь показал мне, где стоят детские книги."
     },
     "note": "Форма женского рода — bibliotecară.",
     "chapterIds": [

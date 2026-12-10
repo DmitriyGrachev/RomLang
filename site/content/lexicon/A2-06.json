@@ -6,7 +6,7 @@
     "ru": "напёрсток",
     "pos": "noun",
     "level": "A2",
-    "theme": "study",
+    "theme": "home",
     "noun": {
       "gender": "n",
       "plural": "degetare",
@@ -20,7 +20,7 @@
   {
     "id": "LX.A2.0557",
     "lemma": "diplomă",
-    "stress": "diplómă",
+    "stress": "díplomă",
     "ru": "диплом; грамота",
     "pos": "noun",
     "level": "A2",
@@ -464,22 +464,21 @@
   },
   {
     "id": "LX.A2.0579",
-    "lemma": "vocabulă",
-    "stress": "vocábulă",
-    "ru": "слово (книжн.)",
+    "lemma": "ascuțitoare",
+    "stress": "ascuțitoáre",
+    "ru": "точилка",
     "pos": "noun",
     "level": "A2",
     "theme": "study",
     "noun": {
       "gender": "f",
-      "plural": "vocabule",
-      "definite": "vocabula"
+      "plural": "ascuțitori",
+      "definite": "ascuțitoarea"
     },
     "example": {
-      "ro": "Am găsit această vocabulă într-un text vechi.",
-      "ru": "Я встретил это слово в старом тексте."
-    },
-    "note": "В повседневной речи употребляется cuvânt."
+      "ro": "Am o ascuțitoare în penar.",
+      "ru": "У меня в пенале есть точилка."
+    }
   },
   {
     "id": "LX.A2.0580",
@@ -583,11 +582,11 @@
   {
     "id": "LX.A2.0586",
     "lemma": "crater",
-    "stress": "cratér",
+    "stress": "cráter",
     "ru": "кратер",
     "pos": "noun",
     "level": "A2",
-    "theme": "time-calendar",
+    "theme": "nature-weather",
     "noun": {
       "gender": "n",
       "plural": "cratere",
@@ -844,21 +843,15 @@
   },
   {
     "id": "LX.A2.0601",
-    "lemma": "ritmicitate",
-    "stress": "ritmicitáte",
-    "ru": "ритмичность; регулярность",
-    "pos": "noun",
+    "lemma": "frecvent",
+    "stress": "frecvént",
+    "ru": "часто",
+    "pos": "adv",
     "level": "A2",
     "theme": "time-calendar",
-    "noun": {
-      "gender": "f",
-      "plural": "",
-      "definite": "ritmicitatea",
-      "uncountable": true
-    },
     "example": {
-      "ro": "Medicul a verificat ritmicitatea bătăilor inimii.",
-      "ru": "Врач проверил, регулярно ли бьётся сердце."
+      "ro": "Merg frecvent la bibliotecă.",
+      "ru": "Я часто хожу в библиотеку."
     }
   },
   {
@@ -976,41 +969,29 @@
   },
   {
     "id": "LX.A2.0608",
-    "lemma": "ziuă",
-    "stress": "zíuă",
-    "ru": "день; рассвет (в выражениях)",
-    "pos": "noun",
+    "lemma": "a se face ziuă",
+    "stress": "a se fáce zíuă",
+    "ru": "рассветать",
+    "pos": "expr",
     "level": "A2",
     "theme": "time-calendar",
-    "noun": {
-      "gender": "f",
-      "plural": "zile",
-      "definite": "ziua"
-    },
     "example": {
-      "ro": "Am ajuns acasă pe ziuă.",
-      "ru": "Мы добрались домой засветло."
-    },
-    "note": "Zi и ziuă имеют общие формы ziua и zile. Ziuă часто встречается в выражениях pe ziuă и se face ziuă."
+      "ro": "În decembrie se face ziuă târziu.",
+      "ru": "В декабре поздно светает."
+    }
   },
   {
     "id": "LX.A2.0609",
-    "lemma": "zorire",
-    "stress": "zoríre",
-    "ru": "спешка; понукание",
-    "pos": "noun",
+    "lemma": "noaptea",
+    "stress": "noáptea",
+    "ru": "ночью",
+    "pos": "adv",
     "level": "A2",
     "theme": "time-calendar",
-    "noun": {
-      "gender": "f",
-      "plural": "zoriri",
-      "definite": "zorirea"
-    },
     "example": {
-      "ro": "Zorirea copiilor înainte de plecare nu ajută.",
-      "ru": "Подгонять детей перед выходом бесполезно."
-    },
-    "note": "От глагола a zori «спешить; подгонять»."
+      "ro": "Noaptea, autobuzul vine mai rar.",
+      "ru": "Ночью автобус ходит реже."
+    }
   },
   {
     "id": "LX.A2.0610",
@@ -1216,7 +1197,7 @@
   {
     "id": "LX.A2.0621",
     "lemma": "maritim",
-    "stress": "maritím",
+    "stress": "marítim",
     "ru": "морской",
     "pos": "adj",
     "level": "A2",
@@ -1347,7 +1328,7 @@
   {
     "id": "LX.A2.0628",
     "lemma": "tranzit",
-    "stress": "tranzít",
+    "stress": "tránzit",
     "ru": "транзит; проезд через промежуточный пункт",
     "pos": "noun",
     "level": "A2",
@@ -1365,19 +1346,19 @@
   },
   {
     "id": "LX.A2.0629",
-    "lemma": "troler",
-    "stress": "tróler",
+    "lemma": "troller",
+    "stress": "tróller",
     "ru": "чемодан на колёсиках",
     "pos": "noun",
     "level": "A2",
     "theme": "travel",
     "noun": {
       "gender": "n",
-      "plural": "trolere",
-      "definite": "trolerul"
+      "plural": "trollere",
+      "definite": "trollerul"
     },
     "example": {
-      "ro": "Mi-am pus hainele în troler.",
+      "ro": "Mi-am pus hainele în troller.",
       "ru": "Я сложил одежду в чемодан на колёсиках."
     }
   },
@@ -1419,20 +1400,20 @@
   },
   {
     "id": "LX.A2.0632",
-    "lemma": "valijoară",
-    "stress": "valijoáră",
-    "ru": "небольшой чемодан; чемоданчик",
+    "lemma": "geamantan",
+    "stress": "geamantán",
+    "ru": "чемодан",
     "pos": "noun",
     "level": "A2",
     "theme": "travel",
     "noun": {
-      "gender": "f",
-      "plural": "valijoare",
-      "definite": "valijoara"
+      "gender": "n",
+      "plural": "geamantane",
+      "definite": "geamantanul"
     },
     "example": {
-      "ro": "A venit în vizită cu o valijoară albastră.",
-      "ru": "Она приехала в гости с синим чемоданчиком."
+      "ro": "Geamantanul meu este prea greu.",
+      "ru": "Мой чемодан слишком тяжёлый."
     }
   },
   {
@@ -1474,7 +1455,7 @@
   {
     "id": "LX.A2.0635",
     "lemma": "agenție",
-    "stress": "agénție",
+    "stress": "agențíe",
     "ru": "агентство; отделение компании",
     "pos": "noun",
     "level": "A2",
@@ -1730,20 +1711,20 @@
   },
   {
     "id": "LX.A2.0647",
-    "lemma": "lutier",
-    "stress": "lutiér",
-    "ru": "мастер по изготовлению струнных инструментов",
+    "lemma": "ospătar",
+    "stress": "ospătár",
+    "ru": "официант",
     "pos": "noun",
     "level": "A2",
     "theme": "work",
     "noun": {
       "gender": "m",
-      "plural": "lutieri",
-      "definite": "lutierul"
+      "plural": "ospătari",
+      "definite": "ospătarul"
     },
     "example": {
-      "ro": "Lutierul a reparat vioara.",
-      "ru": "Мастер отремонтировал скрипку."
+      "ro": "Ospătarul ne-a adus meniul.",
+      "ru": "Официант принёс нам меню."
     }
   },
   {
@@ -1998,20 +1979,20 @@
   },
   {
     "id": "LX.A2.0660",
-    "lemma": "sculer",
-    "stress": "sculér",
-    "ru": "слесарь-инструментальщик",
+    "lemma": "poștaș",
+    "stress": "poștáș",
+    "ru": "почтальон",
     "pos": "noun",
     "level": "A2",
     "theme": "work",
     "noun": {
       "gender": "m",
-      "plural": "sculeri",
-      "definite": "sculerul"
+      "plural": "poștași",
+      "definite": "poștașul"
     },
     "example": {
-      "ro": "Sculerul face și repară unelte pentru atelier.",
-      "ru": "Слесарь-инструментальщик делает и ремонтирует инструменты для мастерской."
+      "ro": "Poștașul a lăsat scrisoarea în cutia poștală.",
+      "ru": "Почтальон оставил письмо в почтовом ящике."
     }
   },
   {
@@ -2133,20 +2114,20 @@
   },
   {
     "id": "LX.A2.0666",
-    "lemma": "tinichigiu",
-    "stress": "tinichigíu",
-    "ru": "жестянщик; мастер по кузовному ремонту",
+    "lemma": "livrator",
+    "stress": "livratór",
+    "ru": "курьер (службы доставки)",
     "pos": "noun",
     "level": "A2",
     "theme": "work",
     "noun": {
       "gender": "m",
-      "plural": "tinichigii",
-      "definite": "tinichigiul"
+      "plural": "livratori",
+      "definite": "livratorul"
     },
     "example": {
-      "ro": "Tinichigiul a reparat aripa mașinii.",
-      "ru": "Кузовщик отремонтировал крыло машины."
+      "ro": "Livratorul m-a sunat când a ajuns.",
+      "ru": "Курьер позвонил мне, когда приехал."
     }
   }
 ]
