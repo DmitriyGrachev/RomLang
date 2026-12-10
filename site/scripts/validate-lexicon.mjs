@@ -17,7 +17,7 @@ const CONJUGATIONS = ['I', 'II', 'III', 'IV'];
 // Prefixes after which a word-internal "î" is legitimate (1993 spelling keeps î at the morpheme boundary).
 const I_PREFIXES = ['ne', 're', 'pre', 'co', 'dez', 'des', 'sub', 'supra', 'inter', 'contra', 'auto', 'semi', 'vice', 'non', 'ante', 'post', 'anti', 'mini', 'multi', 'ultra', 'pan', 'bine', 'prea'];
 // Roots that begin with î (stems). An internal î is accepted only as prefix + one of these roots.
-const I_ROOTS = ['încred', 'încep', 'început', 'încerc', 'întâmpin', 'închiri', 'închid', 'îngrij', 'înțele', 'întoarc', 'întorc', 'înain', 'înapoi', 'încălz', 'închei', 'înscri', 'înlocui', 'îndrept', 'întrerup', 'întreb', 'înveli', 'învăț', 'înțeg'];
+const I_ROOTS = ['încred', 'încep', 'început', 'încerc', 'întâmpin', 'închiri', 'închid', 'îngrij', 'înțele', 'întoarc', 'întorc', 'înain', 'înapoi', 'încălz', 'închei', 'înscri', 'înlocui', 'îndrept', 'întrerup', 'întreb', 'înveli', 'învăț', 'înțeg', 'împădur'];
 // Whole words that legitimately break the rule. Extend deliberately, one word at a time.
 const AI_EXCEPTIONS = new Set(['neîncredere', 'reîntoarcere', 'reîncepe', 'neîntrerupt', 'preîncălzire', 'bineînțeles', 'coîntreprinzător']);
 
@@ -51,7 +51,9 @@ export function checkAcircumflex(text) {
     else if (lower.endsWith('â')) problems.push(`«${word}»: «â» at the end of a word, use «î»`);
     const inner = lower.slice(1, -1);
     if (inner.includes('î')) {
-      const prefixed = I_PREFIXES.some(prefix => I_ROOTS.some(root => lower.startsWith(prefix + root)));
+      // A prefix only licenses the î that starts the root; any other inner î is still checked.
+      const prefix = I_PREFIXES.find(p => I_ROOTS.some(root => lower.startsWith(p + root)));
+      const prefixed = prefix !== undefined && !lower.slice(prefix.length + 1, -1).includes('î');
       if (!prefixed) problems.push(`«${word}»: «î» inside a word; use «â» or add an exception if it follows a prefix`);
     }
   }

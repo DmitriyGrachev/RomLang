@@ -2121,7 +2121,7 @@
     "id": "ACA.B1.18.w8",
     "lemma": "voluntar",
     "stress": "voluntár",
-    "ru": "волонтёр; добровольный",
+    "ru": "волонтёр, доброволец",
     "pos": "noun",
     "level": "B1",
     "theme": "society-law",
@@ -2134,7 +2134,13 @@
       "ro": "Un voluntar pregătește afișul.",
       "ru": "Один волонтёр готовит афишу."
     },
-    "note": "Женский род: voluntară, мн. ч. voluntare."
+    "note": "Женский род: voluntară, мн. ч. voluntare. Определённая форма ед. ч. женского рода: voluntara.",
+    "chapterIds": [
+      "G.B2.05",
+      "G.B2.07",
+      "G.B2.10",
+      "G.B2.12"
+    ]
   },
   {
     "id": "ACA.B1.05.w7",

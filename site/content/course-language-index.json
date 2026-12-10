@@ -154599,6 +154599,1296 @@
       "source": "content/lexicon/B2-04.json"
     },
     {
+      "word": "Am lăsat o modalitate de contact pentru eventuale întrebări.",
+      "ru": "Мы оставили способ связаться с нами в случае вопросов.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Niciunul dintre documente nu menționează termenul.",
+      "ru": "Ни в одном из документов срок не указан.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Oare să fi uitat Ana adresa?",
+      "ru": "Неужели Ана забыла адрес?",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Poți alege oricare dintre fișierele din listă.",
+      "ru": "Можешь выбрать любой из файлов в списке.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Orice modificare importantă trebuie confirmată în scris.",
+      "ru": "Любое существенное изменение нужно подтвердить письменно.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Noile reguli îi privesc deopotrivă pe angajați și pe colaboratori.",
+      "ru": "Новые правила в равной мере касаются сотрудников и привлечённых специалистов.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Oriunde apar două interpretări, rescriem pasajul.",
+      "ru": "Где возможны два толкования, мы переписываем отрывок.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "În «a scris», forma «scris» este un participiu.",
+      "ru": "В «a scris» форма «scris» — причастие.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Prețul este calculat per persoană.",
+      "ru": "Цена рассчитывается на человека.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "În text apar forme precum «veni» și «spuse».",
+      "ru": "В тексте встречаются такие формы, как «veni» и «spuse».",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Prezumtivul permite exprimarea unei presupuneri.",
+      "ru": "Презумптив позволяет выразить предположение.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Am primit o sesizare privind accesul în clădire.",
+      "ru": "Мы получили обращение по поводу доступа в здание.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "La ultima lectură verificăm punctuația.",
+      "ru": "При последнем прочтении мы проверяем пунктуацию.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "La redactare, verificăm dacă textul respectă regulile de ortografie.",
+      "ru": "При редактировании мы проверяем, соблюдены ли в тексте правила орфографии.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "În acest context, substantivul «organizare» numește un proces.",
+      "ru": "В этом контексте существительное «organizare» обозначает процесс.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "În «am terminat de scris», grupul «de scris» este la supin.",
+      "ru": "В «am terminat de scris» сочетание «de scris» представляет собой супин.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Vasăzică nu mai avem nevoie de aprobarea lor.",
+      "ru": "Значит, их одобрение нам больше не нужно.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Alege un verb care arată clar contribuția ta.",
+      "ru": "Выбери глагол, который ясно показывает твой вклад.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Biblioteca amenajează o zonă de studiu la etaj.",
+      "ru": "Библиотека оборудует зону для занятий наверху.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Suprafața din cadastru diferă de cea din contract.",
+      "ru": "Площадь в кадастре отличается от указанной в договоре.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Meșterul a înlocuit doi căpriori de sub acoperiș.",
+      "ru": "Мастер заменил два стропила под крышей.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "La intrare este suficient loc pentru un cărucior.",
+      "ru": "У входа достаточно места для коляски.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Putem compartimenta spațiul cu pereți ușori.",
+      "ru": "Мы можем разделить пространство на помещения лёгкими перегородками.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "În această construcție, pronumele apare înaintea verbului.",
+      "ru": "В этой конструкции местоимение стоит перед глаголом.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Suportul demontabil încape în cutia originală.",
+      "ru": "Разборная подставка помещается в заводскую коробку.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Umezeala deteriorează suportul tabloului.",
+      "ru": "Влага повреждает основу картины.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Conducta drenează apa din jurul fundației.",
+      "ru": "Труба отводит воду от фундамента.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Drenajul din jurul casei trebuie refăcut.",
+      "ru": "Дренаж вокруг дома нужно переделать.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Ce element lipsește din rezumat?",
+      "ru": "Какой детали не хватает в кратком изложении?",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "În mijlocul cadrului rămâne un scaun gol.",
+      "ru": "В центре кадра остаётся пустой стул.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Sistemul de ventilație din baie trebuie curățat periodic.",
+      "ru": "Систему вентиляции в ванной нужно периодически чистить.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Etanșarea ferestrei a eliminat curentul de aer.",
+      "ru": "После герметизации окна сквозняк исчез.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Hidroizolația terasei nu mai oprește infiltrațiile.",
+      "ru": "Гидроизоляция террасы больше не защищает от протечек.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Sala are perdele din material ignifug.",
+      "ru": "В зале висят шторы из огнестойкого материала.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "După ultima ploaie am observat infiltrații de apă în tavan.",
+      "ru": "После последнего дождя мы заметили следы протечки на потолке.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Am depus cererea de intabulare după semnarea contractului.",
+      "ru": "После подписания договора мы подали заявление о регистрации права собственности.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Un caz izolat nu justifică schimbarea orarului pentru toate magazinele.",
+      "ru": "Один отдельно взятый случай не оправдывает изменения графика всех магазинов.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Împrumuturile continuă în încăperea alăturată.",
+      "ru": "Выдача книг продолжается в соседнем помещении.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Închiderea străzii schimbă traseul autobuzului.",
+      "ru": "Закрытие улицы меняет маршрут автобуса.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Frunzele au blocat jgheabul de sub streașină.",
+      "ru": "Листья забили водосточный жёлоб под карнизом.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Apa pătrunde pe la îmbinarea dintre cele două panouri.",
+      "ru": "Вода проникает через стык двух панелей.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Vântul a smuls o parte din învelitoarea acoperișului.",
+      "ru": "Ветер сорвал часть кровельного покрытия.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Sala are nevoie de mobilier mobil.",
+      "ru": "Для зала нужна передвижная мебель.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Banca a fost așezată lângă perete pentru a elibera trecerea.",
+      "ru": "Скамейку поставили у стены, чтобы освободить проход.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Am ales o masă pliabilă pentru balcon.",
+      "ru": "Мы выбрали складной стол для балкона.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Am marcat pe podea poziția propusă pentru bancă.",
+      "ru": "Мы отметили на полу предложенное место для скамейки.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Preîncălzește cuptorul înainte de a pune tava înăuntru.",
+      "ru": "Разогрей духовку, прежде чем поставить в неё противень.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "După preîncălzire, cuptorul menține temperatura constantă.",
+      "ru": "После предварительного нагрева духовка поддерживает постоянную температуру.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Masa rabatabilă se fixează pe perete.",
+      "ru": "Откидной стол крепится к стене.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Restauratorul a reparat rama tabloului.",
+      "ru": "Реставратор починил раму картины.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Iarna se formează condens pe geamurile din bucătărie.",
+      "ru": "Зимой на кухонных окнах образуется конденсат.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Locuința a fost închiriată în regim hotelier.",
+      "ru": "Жильё сдавалось на короткий срок, как номер в гостинице.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Economisim bani ca să renovăm sala.",
+      "ru": "Мы копим деньги, чтобы отремонтировать зал.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Fotografia a fost restaurată recent.",
+      "ru": "Фотографию недавно отреставрировали.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Proprietarul ne-a trimis o notificare de reziliere a contractului de închiriere.",
+      "ru": "Владелец прислал нам уведомление о расторжении договора аренды.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Cele două propoziții au aceeași structură.",
+      "ru": "У двух предложений одинаковая структура.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Termoizolația acoperișului reduce pierderile de căldură.",
+      "ru": "Теплоизоляция крыши уменьшает потери тепла.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Am umplut recipientul cu apă până la semn.",
+      "ru": "Я наполнил ёмкость водой до отметки.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Chiriașa a întrebat cine are cheia de la uscătorie.",
+      "ru": "Жилица спросила, у кого ключ от сушильни.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Mersul rapid este un exercițiu aerob.",
+      "ru": "Быстрая ходьба — аэробное упражнение.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "La sala de sport se țin cursuri de aerobic.",
+      "ru": "В спортзале проводят занятия по аэробике.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "După un efort susținut, alergătorul și-a redus ritmul.",
+      "ru": "После продолжительной нагрузки бегун сбавил темп.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Un sprint solicită în mare parte metabolismul anaerob.",
+      "ru": "При спринте энергия в значительной степени вырабатывается за счёт анаэробного обмена.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "În biatlon, sportivii alternează schiul de fond cu tirul.",
+      "ru": "В биатлоне спортсмены чередуют лыжную гонку со стрельбой.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Clubul le pune la dispoziție începătorilor echipament de protecție.",
+      "ru": "Клуб предоставляет новичкам защитное снаряжение.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Sportiva a câștigat proba de contratimp individual.",
+      "ru": "Спортсменка выиграла индивидуальную гонку на время.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Obiectivul echipei este o clasare pe podium.",
+      "ru": "Цель команды — занять призовое место.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "La egalitate de puncte, golaverajul departajează echipele.",
+      "ru": "При равном количестве очков места команд определяет разница забитых и пропущенных мячей.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Conducerea a deturnat fonduri destinate clubului sportiv.",
+      "ru": "Руководство использовало не по назначению средства, выделенные спортивному клубу.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Deținătorul recordului național va participa la finală.",
+      "ru": "Обладатель национального рекорда примет участие в финале.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Acuzațiile neverificate pot discredita arbitrajul.",
+      "ru": "Непроверенные обвинения могут подорвать доверие к судейству.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Atacantul fentează un fundaș și șutează la poartă.",
+      "ru": "Нападающий обводит защитника и бьёт по воротам.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "O decizie de arbitraj a stârnit protestele antrenorului.",
+      "ru": "Решение судьи вызвало протесты тренера.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Echipa a câștigat prima manșă cu 2–1.",
+      "ru": "Команда выиграла первый матч со счётом 2:1.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Orașul a renovat bazinul olimpic înaintea competiției.",
+      "ru": "Город отремонтировал олимпийский бассейн перед соревнованием.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Dirijorul a adus partitura la repetiție.",
+      "ru": "Дирижёр принёс партитуру на репетицию.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Echipa a câștigat turneul fără să piardă niciun meci.",
+      "ru": "Команда выиграла турнир, не проиграв ни одного матча.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Echipa își ia revanșa după înfrângerea din tur.",
+      "ru": "Команда берёт реванш за поражение в первом матче.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Raportul va fi redactat după următoarea rundă de verificări.",
+      "ru": "Отчёт составят после очередного раунда проверок.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "La slalom, schiorii trec printre porți.",
+      "ru": "В слаломе лыжники проходят между воротами.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "De pe terenul de sport se aude zgomot până în bibliotecă.",
+      "ru": "Шум со спортивной площадки слышен даже в библиотеке.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Din datele disponibile putem trage doar o concluzie provizorie.",
+      "ru": "Из имеющихся данных мы можем сделать лишь предварительный вывод.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "După viitură, râul a revenit în albia sa.",
+      "ru": "После паводка река вернулась в своё русло.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Dialogul contribuie la atmosfera filmului.",
+      "ru": "Диалоги помогают создать атмосферу фильма.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Ploile abundente au afectat întregul bazin al râului.",
+      "ru": "Сильные дожди затронули весь бассейн реки.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Solul fertil din vale permite cultivarea legumelor.",
+      "ru": "Плодородная почва в долине позволяет выращивать овощи.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Traseul urcă pe un versant abrupt.",
+      "ru": "Маршрут поднимается по крутому склону.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Un climat de încredere încurajează întrebările.",
+      "ru": "Атмосфера доверия побуждает людей задавать вопросы.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Prognoza meteo anunță ploi abundente pentru mâine.",
+      "ru": "По прогнозу погоды завтра ожидаются сильные дожди.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "După ploi, debitul râului s-a dublat.",
+      "ru": "После дождей расход воды в реке удвоился.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Orașul se află la confluența a două râuri.",
+      "ru": "Город расположен у слияния двух рек.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Revărsarea râului a inundat terenurile agricole.",
+      "ru": "Из-за разлива реки затопило сельскохозяйственные угодья.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Drenarea apei reduce riscul de alunecări de teren.",
+      "ru": "Отвод воды снижает риск оползней.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Această plantă este endemică în munții din regiune.",
+      "ru": "Это растение встречается только в горах данного региона.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Copacii de pe versant reduc eroziunea solului.",
+      "ru": "Деревья на склоне замедляют эрозию почвы.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "O fâșie de pădure separă câmpul de șosea.",
+      "ru": "Полоса леса отделяет поле от шоссе.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Mâine va trece un front rece peste regiune.",
+      "ru": "Завтра через регион пройдёт холодный фронт.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Am încetinit ca să evit groapa din asfalt.",
+      "ru": "Я сбавил скорость, чтобы не попасть в яму в асфальте.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Un iepuraș a ieșit dintre tufișuri.",
+      "ru": "Из кустов выбежал зайчик.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Digul reduce riscul de inundare a satului.",
+      "ru": "Дамба снижает риск затопления села.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "În nordul țării se așteaptă precipitații abundente.",
+      "ru": "На севере страны ожидаются обильные осадки.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Autoritățile vor să îndiguiască râul în dreptul satului.",
+      "ru": "Власти хотят построить защитные дамбы вдоль реки у села.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Râul formează un meandru larg înainte de pod.",
+      "ru": "Перед мостом река образует широкую излучину.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Pădurea creează un microclimat mai răcoros în vale.",
+      "ru": "Лес создаёт в долине более прохладный микроклимат.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "A nins toată noaptea, așa că drumul a fost închis.",
+      "ru": "Всю ночь шёл снег, поэтому дорогу закрыли.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Geologii au descoperit un zăcământ de gaze în regiune.",
+      "ru": "Геологи обнаружили в регионе месторождение газа.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Primăria a lansat un proiect de reîmpădurire a versantului.",
+      "ru": "Мэрия запустила проект восстановления леса на склоне.",
+      "note": "",
+      "source": "content/lexicon/B2-05.json"
+    },
+    {
+      "word": "Vecinii au deschis o potecă prin zăpadă.",
+      "ru": "Соседи расчистили тропинку в снегу.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Am cerut o soluție pentru remedierea problemei de acces.",
+      "ru": "Мы запросили решение, которое устранит проблему с доступом.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Vegetația încetinește scurgerea și favorizează infiltrarea apei în sol.",
+      "ru": "Растительность замедляет сток и способствует просачиванию воды в почву.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Salinitatea apei variază în apropierea gurii de vărsare.",
+      "ru": "Солёность воды меняется вблизи устья.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Am consultat o hartă topografică înainte de drumeție.",
+      "ru": "Перед походом мы посмотрели топографическую карту.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Viitura a avariat podul și a inundat câteva gospodării.",
+      "ru": "Паводок повредил мост и затопил несколько хозяйств.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Străzile erau acoperite de zăpadă.",
+      "ru": "Улицы были покрыты снегом.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Senzorul măsoară adâncimea apei în trei puncte.",
+      "ru": "Датчик измеряет глубину воды в трёх точках.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Am gustat o bucățică de brânză înainte să cumpăr.",
+      "ru": "Я попробовал кусочек сыра перед покупкой.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Raportul indică atât marja de eroare a estimării, cât și marja de profit a firmei.",
+      "ru": "В отчёте указаны как предел погрешности оценки, так и маржа прибыли компании.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Raportul separă efectele cuantificabile de impresiile participanților.",
+      "ru": "В отчёте отделяют результаты, поддающиеся количественной оценке, от впечатлений участников.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Graficul arată dispersia valorilor în jurul mediei.",
+      "ru": "График показывает разброс значений вокруг среднего.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Candidata a solicitat recunoașterea echivalenței diplomei.",
+      "ru": "Соискательница подала запрос о признании эквивалентности диплома.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Biblioteca asigură acces egal la informație.",
+      "ru": "Библиотека обеспечивает равный доступ к информации.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Echipele cumulează puncte pe parcursul sezonului.",
+      "ru": "Команды набирают очки на протяжении сезона.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Trecerea trebuie să aibă o lățime de doi metri.",
+      "ru": "Ширина прохода должна составлять два метра.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Echipa a ales un indicator măsurabil înainte de a începe proiectul.",
+      "ru": "Команда выбрала измеримый показатель перед началом проекта.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Am folosit același mod de măsurare înainte și după schimbare.",
+      "ru": "Мы использовали один и тот же способ измерения до и после изменения.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Pentru timpul de completare a formularului, mediana a fost de nouă minute.",
+      "ru": "Медианное время заполнения формы составило девять минут.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Între mese rămâne o alee de un metru.",
+      "ru": "Между столами остаётся проход шириной в метр.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Sondajul a strâns o mie de răspunsuri.",
+      "ru": "Опрос собрал тысячу ответов.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un miliard înseamnă o mie de milioane.",
+      "ru": "Один миллиард — это тысяча миллионов.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Proiectul va costa două milioane de lei.",
+      "ru": "Проект обойдётся в два миллиона леев.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Abaterea de la valoarea de referință este de doi milimetri.",
+      "ru": "Отклонение от контрольного значения составляет два миллиметра.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Normalizăm valorile înainte de a le compara.",
+      "ru": "Перед сравнением мы нормализуем значения.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "În fracția trei pe cinci, trei este numărătorul.",
+      "ru": "В дроби три пятых три — числитель.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Raportul conține un exemplu numeric pentru fiecare regulă.",
+      "ru": "В отчёте для каждого правила приведён числовой пример.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Pentru a aduna fracțiile, le aducem la același numitor.",
+      "ru": "Чтобы сложить дроби, приводим их к общему знаменателю.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Costul este proporțional cu suprafața închiriată.",
+      "ru": "Стоимость пропорциональна площади арендуемого помещения.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Doar un procent dintre respondenți a ales această variantă.",
+      "ru": "Только один процент опрошенных выбрал этот вариант.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Rata a crescut cu cinci puncte procentuale.",
+      "ru": "Показатель вырос на пять процентных пунктов.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Recensământul oferă date despre populația fiecărei comune.",
+      "ru": "Перепись даёт данные о населении каждой коммуны.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Furnizorul regularizează suma după citirea contorului.",
+      "ru": "Поставщик пересчитывает сумму после снятия показаний счётчика.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Primăria a făcut un sondaj în rândul locatarilor.",
+      "ru": "Мэрия провела опрос среди жильцов.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "O statistică recentă arată câți oameni lucrează de acasă.",
+      "ru": "Недавние статистические данные показывают, сколько людей работают из дома.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un șir de adjective nu poate înlocui un exemplu concret.",
+      "ru": "Ряд прилагательных не заменит конкретного примера.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Diferența dintre cele două măsurători este neglijabilă.",
+      "ru": "Разница между двумя измерениями пренебрежимо мала.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un activist local a cerut publicarea contractului.",
+      "ru": "Местный активист потребовал опубликовать договор.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Candidata a răspuns calm la obiecțiile adversarului.",
+      "ru": "Кандидатка спокойно ответила на возражения оппонента.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Se simțea tot mai alienat de comunitatea în care trăia.",
+      "ru": "Он чувствовал себя всё более отчуждённым от сообщества, в котором жил.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "În roman, antagonistul apără o viziune opusă celei a protagonistei.",
+      "ru": "В романе антагонист отстаивает взгляды, противоположные взглядам главной героини.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un apatrid poate solicita un document de călătorie.",
+      "ru": "Лицо без гражданства может запросить проездной документ.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un băiețel a ridicat mâna și a pus prima întrebare.",
+      "ru": "Мальчик поднял руку и задал первый вопрос.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Biblioteca a primit o donație de la un binefăcător anonim.",
+      "ru": "Библиотека получила пожертвование от анонимного благодетеля.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Textul este bogat în exemple, dar concluzia rămâne neclară.",
+      "ru": "Текст богат примерами, но вывод остаётся неясным.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Orașul cosmopolit atrage oameni din multe țări.",
+      "ru": "Космополитичный город привлекает людей из многих стран.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Cei doi critici au interpretat finalul cărții diferit.",
+      "ru": "Два критика по-разному истолковали финал книги.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Noua directoare a revizuit decizia predecesorului ei.",
+      "ru": "Новая руководительница пересмотрела решение своего предшественника.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un cursant a propus o formulare mai scurtă.",
+      "ru": "Один из слушателей курса предложил более краткую формулировку.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Contestatarii reformei au organizat un protest în fața parlamentului.",
+      "ru": "Противники реформы провели акцию протеста перед зданием парламента.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "La întâlnire au venit și câțiva compatrioți stabiliți în străinătate.",
+      "ru": "На встречу также пришли несколько соотечественников, обосновавшихся за рубежом.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Stimată doamnă Ionescu, vă mulțumesc pentru răspuns.",
+      "ru": "Уважаемая госпожа Ионеску, благодарю Вас за ответ.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Stimate domnule Popescu, vă scriu în legătură cu dosarul depus ieri.",
+      "ru": "Уважаемый господин Попеску, пишу Вам по поводу документов, поданных вчера.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un expatriat a povestit cum și-a găsit de lucru în România.",
+      "ru": "Один экспатриант рассказал, как нашёл работу в Румынии.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "O fetiță a desenat harta cartierului.",
+      "ru": "Девочка нарисовала карту района.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un filantrop a finanțat restaurarea clădirii.",
+      "ru": "Филантроп профинансировал реставрацию здания.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Reprezentanții comunităților indigene au participat la consultări.",
+      "ru": "Представители коренных общин приняли участие в консультациях.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Martorul spune că a fost părtaș la fraudă.",
+      "ru": "Свидетель говорит, что был соучастником мошенничества.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Refugiații au fost nevoiți să fugă din țară din cauza războiului.",
+      "ru": "Беженцы были вынуждены покинуть страну из-за войны.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Protagonistul filmului refuză să plece din sat.",
+      "ru": "Главный герой фильма отказывается покидать село.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Noul director era considerat protejatul fostului primar.",
+      "ru": "Нового директора считали протеже прежнего мэра.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Solicitantul a cerut confirmarea înregistrării dosarului.",
+      "ru": "Заявитель запросил подтверждение регистрации документов.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Raportul include mărturia unui supraviețuitor al cutremurului.",
+      "ru": "В отчёт вошёл рассказ человека, пережившего землетрясение.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un veteran al redacției le-a povestit tinerilor cum se verificau știrile.",
+      "ru": "Ветеран редакции рассказал молодым коллегам, как проверяли новости.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un donator de sânge trebuie să completeze mai întâi un formular.",
+      "ru": "Донор крови должен сначала заполнить анкету.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un susținător al proiectului a explicat ce beneficii ar aduce renovarea.",
+      "ru": "Сторонник проекта объяснил, какую пользу принёс бы ремонт.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Secretara arhivează dosarele după încheierea proiectului.",
+      "ru": "Секретарь архивирует документы после завершения проекта.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Muzeul a pregătit un tur audio pentru vizitatori.",
+      "ru": "Музей подготовил аудиоэкскурсию для посетителей.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Compania folosește biotehnologii pentru a produce enzime.",
+      "ru": "Компания применяет биотехнологии для производства ферментов.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Sistemul detectează automat modificările neobișnuite ale semnalului.",
+      "ru": "Система автоматически обнаруживает необычные изменения сигнала.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Am evitat combinațiile de cuvinte care puteau crea confuzie.",
+      "ru": "Мы избегали сочетаний слов, которые могли вызвать путаницу.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Echipa convertește fișierul într-un format acceptat.",
+      "ru": "Команда конвертирует файл в поддерживаемый формат.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Furnizorul descarcă marfa după deschiderea magazinului.",
+      "ru": "Поставщик разгружает товар после открытия магазина.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Această enzimă descompune lactoza din lapte.",
+      "ru": "Этот фермент расщепляет лактозу в молоке.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Cercetătorii au identificat o genă implicată în această boală.",
+      "ru": "Исследователи выявили ген, связанный с этим заболеванием.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Un test genetic poate identifica anumite predispoziții.",
+      "ru": "Генетический тест может выявить некоторые предрасположенности.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Echipa a comparat genomii celor două specii.",
+      "ru": "Команда сравнила геномы двух видов.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Conectivitatea la internet este slabă în această zonă.",
+      "ru": "В этом районе плохо работает интернет-соединение.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Testul verifică compatibilitatea dintre aplicație și noul sistem.",
+      "ru": "Тест проверяет совместимость приложения с новой системой.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Mara a trimis o fotografie a instrumentelor folosite la restaurare.",
+      "ru": "Мара отправила фотографию инструментов, использованных при реставрации.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Colega a introdus datele înainte de verificare.",
+      "ru": "Коллега внесла данные до проверки.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Am terminat inventarul cutiilor înainte de prânz.",
+      "ru": "Мы закончили составлять опись коробок до обеда.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Raportul explică mecanismul de repartizare a fondurilor.",
+      "ru": "Отчёт объясняет механизм распределения средств.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Activitatea fizică influențează metabolismul.",
+      "ru": "Физическая активность влияет на обмен веществ.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Am simplificat interfața aplicației pentru a găsi mai ușor setările.",
+      "ru": "Мы упростили интерфейс приложения, чтобы настройки было легче найти.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Actualizarea adaugă o funcționalitate pentru exportul datelor.",
+      "ru": "Обновление добавляет функцию экспорта данных.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Pentru sala de studiu avem nevoie de mobilier mobil.",
+      "ru": "Для учебного зала нужна передвижная мебель.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "O mutație poate schimba modul în care funcționează o genă.",
+      "ru": "Мутация может изменить работу гена.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Noul ambalaj conține mai puțin plastic.",
+      "ru": "В новой упаковке меньше пластика.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Echipa procesează fiecare solicitare separat.",
+      "ru": "Команда обрабатывает каждый запрос отдельно.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Raportul menționează conținutul proteic al produsului.",
+      "ru": "В отчёте указано содержание белка в продукте.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Cercetătorii au încercat să replice experimentul într-un alt laborator.",
+      "ru": "Исследователи попытались воспроизвести эксперимент в другой лаборатории.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Replicarea studiului a dat rezultate asemănătoare.",
+      "ru": "Повторное проведение исследования дало схожие результаты.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Aplicația stochează fișierele pe dispozitiv.",
+      "ru": "Приложение хранит файлы на устройстве.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Contul folosește autentificarea în doi pași.",
+      "ru": "В учётной записи используется двухэтапная аутентификация.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Firma testează un nou sistem de programări.",
+      "ru": "Компания испытывает новую систему записи на приём.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Restauratorul a reparat doar suportul picturii.",
+      "ru": "Реставратор починил только основу картины.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Restauratorul a explicat ce tehnică a folosit.",
+      "ru": "Реставратор объяснил, какой приём он использовал.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Traductorul transformă presiunea într-un semnal electric.",
+      "ru": "Преобразователь переводит давление в электрический сигнал.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Transcripția fonetică indică felul în care se pronunță cuvântul.",
+      "ru": "Фонетическая транскрипция показывает, как произносится слово.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Echipa a testat utilizabilitatea formularului online.",
+      "ru": "Команда проверила удобство использования онлайн-формы.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Primăria a estimat numărul utilizatorilor de seară.",
+      "ru": "Мэрия оценила число пользователей в вечернее время.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Guvernul a anunțat o amnistie fiscală pentru anumite datorii.",
+      "ru": "Правительство объявило налоговую амнистию по некоторым долгам.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Cei doi critici au ajuns la aprecieri diferite ale filmului.",
+      "ru": "Два критика по-разному оценили фильм.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Dacă anulăm rezervarea, putem recupera avansul?",
+      "ru": "Если мы отменим бронирование, сможем вернуть предоплату?",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Raportul descrie bogăția resurselor naturale din zonă.",
+      "ru": "В отчёте описано богатство природных ресурсов этой местности.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Banca a verificat bonitatea firmei înainte de a aproba creditul.",
+      "ru": "Банк проверил кредитоспособность компании, прежде чем одобрить кредит.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
+      "word": "Am discutat cu un broker de asigurări înainte de a semna polița.",
+      "ru": "Перед подписанием полиса мы поговорили со страховым брокером.",
+      "note": "",
+      "source": "content/lexicon/B2-06.json"
+    },
+    {
       "word": "Acolo este o școală.",
       "ru": "Там есть школа.",
       "note": "",

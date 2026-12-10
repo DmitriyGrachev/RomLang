@@ -1,1 +1,2132 @@
-[]
+[
+  {
+    "id": "LX.B2.0539",
+    "lemma": "potecă",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "nature-weather",
+    "stress": "potécă",
+    "ru": "тропа, тропинка",
+    "noun": {
+      "gender": "f",
+      "plural": "poteci",
+      "definite": "poteca"
+    },
+    "example": {
+      "ro": "Vecinii au deschis o potecă prin zăpadă.",
+      "ru": "Соседи расчистили тропинку в снегу."
+    },
+    "chapterIds": [
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.B2.0540",
+    "lemma": "remediere",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "nature-weather",
+    "stress": "remediére",
+    "ru": "устранение (проблемы, недостатка); исправление",
+    "noun": {
+      "gender": "f",
+      "plural": "remedieri",
+      "definite": "remedierea"
+    },
+    "example": {
+      "ro": "Am cerut o soluție pentru remedierea problemei de acces.",
+      "ru": "Мы запросили решение, которое устранит проблему с доступом."
+    },
+    "chapterIds": [
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.B2.0541",
+    "lemma": "infiltrare",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "nature-weather",
+    "stress": "infiltráre",
+    "ru": "просачивание, проникновение",
+    "example": {
+      "ro": "Vegetația încetinește scurgerea și favorizează infiltrarea apei în sol.",
+      "ru": "Растительность замедляет сток и способствует просачиванию воды в почву."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "infiltrări",
+      "definite": "infiltrarea"
+    }
+  },
+  {
+    "id": "LX.B2.0542",
+    "lemma": "salinitate",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "nature-weather",
+    "stress": "salinitáte",
+    "ru": "солёность",
+    "noun": {
+      "gender": "f",
+      "plural": "salinități",
+      "definite": "salinitatea"
+    },
+    "example": {
+      "ro": "Salinitatea apei variază în apropierea gurii de vărsare.",
+      "ru": "Солёность воды меняется вблизи устья."
+    },
+    "note": "Обычно в ед. ч."
+  },
+  {
+    "id": "LX.B2.0543",
+    "lemma": "topografic",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "nature-weather",
+    "stress": "topográfic",
+    "ru": "топографический",
+    "adj": {
+      "f": "topografică",
+      "mpl": "topografici",
+      "fpl": "topografice"
+    },
+    "example": {
+      "ro": "Am consultat o hartă topografică înainte de drumeție.",
+      "ru": "Перед походом мы посмотрели топографическую карту."
+    }
+  },
+  {
+    "id": "LX.B2.0544",
+    "lemma": "viitură",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "nature-weather",
+    "stress": "viitúră",
+    "ru": "паводок; внезапный подъём воды",
+    "noun": {
+      "gender": "f",
+      "plural": "viituri",
+      "definite": "viitura"
+    },
+    "example": {
+      "ro": "Viitura a avariat podul și a inundat câteva gospodării.",
+      "ru": "Паводок повредил мост и затопил несколько хозяйств."
+    }
+  },
+  {
+    "id": "LX.B2.0545",
+    "lemma": "zăpadă",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "nature-weather",
+    "stress": "zăpádă",
+    "ru": "снег",
+    "noun": {
+      "gender": "f",
+      "plural": "zăpezi",
+      "definite": "zăpada"
+    },
+    "example": {
+      "ro": "Străzile erau acoperite de zăpadă.",
+      "ru": "Улицы были покрыты снегом."
+    },
+    "chapterIds": [
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.B2.0546",
+    "lemma": "adâncime",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "adâncíme",
+    "ru": "глубина",
+    "noun": {
+      "gender": "f",
+      "plural": "adâncimi",
+      "definite": "adâncimea"
+    },
+    "example": {
+      "ro": "Senzorul măsoară adâncimea apei în trei puncte.",
+      "ru": "Датчик измеряет глубину воды в трёх точках."
+    },
+    "note": "Образовано от adânc («глубокий»).",
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0547",
+    "lemma": "bucățică",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "bucățícă",
+    "ru": "кусочек, небольшой кусок",
+    "noun": {
+      "gender": "f",
+      "plural": "bucățele",
+      "definite": "bucățica"
+    },
+    "example": {
+      "ro": "Am gustat o bucățică de brânză înainte să cumpăr.",
+      "ru": "Я попробовал кусочек сыра перед покупкой."
+    },
+    "note": "Уменьшительное от bucată.",
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0548",
+    "lemma": "marjă",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "márjă",
+    "ru": "допуск, предел; маржа",
+    "example": {
+      "ro": "Raportul indică atât marja de eroare a estimării, cât și marja de profit a firmei.",
+      "ru": "В отчёте указаны как предел погрешности оценки, так и маржа прибыли компании."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "marje",
+      "definite": "marja"
+    }
+  },
+  {
+    "id": "LX.B2.0549",
+    "lemma": "cuantificabil",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "cuantificábil",
+    "ru": "поддающийся количественной оценке",
+    "adj": {
+      "f": "cuantificabilă",
+      "mpl": "cuantificabili",
+      "fpl": "cuantificabile"
+    },
+    "example": {
+      "ro": "Raportul separă efectele cuantificabile de impresiile participanților.",
+      "ru": "В отчёте отделяют результаты, поддающиеся количественной оценке, от впечатлений участников."
+    }
+  },
+  {
+    "id": "LX.B2.0550",
+    "lemma": "dispersie",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "dispérsie",
+    "ru": "рассеяние; разброс данных; дисперсия",
+    "noun": {
+      "gender": "f",
+      "plural": "dispersii",
+      "definite": "dispersia"
+    },
+    "example": {
+      "ro": "Graficul arată dispersia valorilor în jurul mediei.",
+      "ru": "График показывает разброс значений вокруг среднего."
+    }
+  },
+  {
+    "id": "LX.B2.0551",
+    "lemma": "echivalență",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "echivalénță",
+    "ru": "эквивалентность; равнозначность",
+    "noun": {
+      "gender": "f",
+      "plural": "echivalențe",
+      "definite": "echivalența"
+    },
+    "example": {
+      "ro": "Candidata a solicitat recunoașterea echivalenței diplomei.",
+      "ru": "Соискательница подала запрос о признании эквивалентности диплома."
+    }
+  },
+  {
+    "id": "LX.B2.0552",
+    "lemma": "egal",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "egál",
+    "ru": "равный, одинаковый; ровный",
+    "adj": {
+      "f": "egală",
+      "mpl": "egali",
+      "fpl": "egale"
+    },
+    "example": {
+      "ro": "Biblioteca asigură acces egal la informație.",
+      "ru": "Библиотека обеспечивает равный доступ к информации."
+    },
+    "chapterIds": [
+      "G.B2.26"
+    ]
+  },
+  {
+    "id": "LX.B2.0553",
+    "lemma": "cumula",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "cumulá",
+    "ru": "накапливать, суммировать; совмещать",
+    "example": {
+      "ro": "Echipele cumulează puncte pe parcursul sezonului.",
+      "ru": "Команды набирают очки на протяжении сезона."
+    },
+    "verb": {
+      "conjugation": "I",
+      "eu": "cumulez",
+      "el": "cumulează",
+      "participle": "cumulat"
+    }
+  },
+  {
+    "id": "LX.B2.0554",
+    "lemma": "lățime",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "lățíme",
+    "ru": "ширина",
+    "noun": {
+      "gender": "f",
+      "plural": "lățimi",
+      "definite": "lățimea"
+    },
+    "example": {
+      "ro": "Trecerea trebuie să aibă o lățime de doi metri.",
+      "ru": "Ширина прохода должна составлять два метра."
+    },
+    "chapterIds": [
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.B2.0555",
+    "lemma": "măsurabil",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "măsurábil",
+    "ru": "измеримый, поддающийся измерению",
+    "adj": {
+      "f": "măsurabilă",
+      "mpl": "măsurabili",
+      "fpl": "măsurabile"
+    },
+    "example": {
+      "ro": "Echipa a ales un indicator măsurabil înainte de a începe proiectul.",
+      "ru": "Команда выбрала измеримый показатель перед началом проекта."
+    },
+    "chapterIds": [
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0556",
+    "lemma": "măsurare",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "măsuráre",
+    "ru": "измерение",
+    "noun": {
+      "gender": "f",
+      "plural": "măsurări",
+      "definite": "măsurarea"
+    },
+    "example": {
+      "ro": "Am folosit același mod de măsurare înainte și după schimbare.",
+      "ru": "Мы использовали один и тот же способ измерения до и после изменения."
+    },
+    "chapterIds": [
+      "G.B2.15"
+    ]
+  },
+  {
+    "id": "LX.B2.0557",
+    "lemma": "mediană",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "mediánă",
+    "ru": "медиана (в статистике и геометрии)",
+    "noun": {
+      "gender": "f",
+      "plural": "mediane",
+      "definite": "mediana"
+    },
+    "example": {
+      "ro": "Pentru timpul de completare a formularului, mediana a fost de nouă minute.",
+      "ru": "Медианное время заполнения формы составило девять минут."
+    },
+    "chapterIds": [
+      "G.B2.15"
+    ]
+  },
+  {
+    "id": "LX.B2.0558",
+    "lemma": "metru",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "métru",
+    "ru": "метр (единица длины)",
+    "noun": {
+      "gender": "m",
+      "plural": "metri",
+      "definite": "metrul"
+    },
+    "example": {
+      "ro": "Între mese rămâne o alee de un metru.",
+      "ru": "Между столами остаётся проход шириной в метр."
+    },
+    "chapterIds": [
+      "G.B2.13"
+    ]
+  },
+  {
+    "id": "LX.B2.0559",
+    "lemma": "mie",
+    "pos": "num",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "míe",
+    "ru": "тысяча",
+    "example": {
+      "ro": "Sondajul a strâns o mie de răspunsuri.",
+      "ru": "Опрос собрал тысячу ответов."
+    },
+    "note": "Женский род: o mie, două mii. Омоним mie в «Mie îmi convine» означает «мне».",
+    "chapterIds": [
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0560",
+    "lemma": "miliard",
+    "pos": "num",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "miliárd",
+    "ru": "миллиард",
+    "example": {
+      "ro": "Un miliard înseamnă o mie de milioane.",
+      "ru": "Один миллиард — это тысяча миллионов."
+    },
+    "chapterIds": [
+      "G.B2.30"
+    ],
+    "note": "Средний род: un miliard, două miliarde."
+  },
+  {
+    "id": "LX.B2.0561",
+    "lemma": "milion",
+    "pos": "num",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "milión",
+    "ru": "миллион",
+    "example": {
+      "ro": "Proiectul va costa două milioane de lei.",
+      "ru": "Проект обойдётся в два миллиона леев."
+    },
+    "chapterIds": [
+      "G.B2.30"
+    ],
+    "note": "Средний род: un milion, două milioane."
+  },
+  {
+    "id": "LX.B2.0562",
+    "lemma": "abatere",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "abátere",
+    "ru": "отклонение; нарушение",
+    "example": {
+      "ro": "Abaterea de la valoarea de referință este de doi milimetri.",
+      "ru": "Отклонение от контрольного значения составляет два миллиметра."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "abateri",
+      "definite": "abaterea"
+    }
+  },
+  {
+    "id": "LX.B2.0563",
+    "lemma": "normaliza",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "normalizá",
+    "ru": "нормализовать; приводить к общей шкале",
+    "verb": {
+      "conjugation": "I",
+      "eu": "normalizez",
+      "el": "normalizează",
+      "participle": "normalizat"
+    },
+    "example": {
+      "ro": "Normalizăm valorile înainte de a le compara.",
+      "ru": "Перед сравнением мы нормализуем значения."
+    }
+  },
+  {
+    "id": "LX.B2.0564",
+    "lemma": "numărător",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "numărătór",
+    "ru": "числитель",
+    "noun": {
+      "gender": "m",
+      "plural": "numărători",
+      "definite": "numărătorul"
+    },
+    "example": {
+      "ro": "În fracția trei pe cinci, trei este numărătorul.",
+      "ru": "В дроби три пятых три — числитель."
+    }
+  },
+  {
+    "id": "LX.B2.0565",
+    "lemma": "numeric",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "numéric",
+    "ru": "числовой, численный; цифровой",
+    "adj": {
+      "f": "numerică",
+      "mpl": "numerici",
+      "fpl": "numerice"
+    },
+    "example": {
+      "ro": "Raportul conține un exemplu numeric pentru fiecare regulă.",
+      "ru": "В отчёте для каждого правила приведён числовой пример."
+    },
+    "chapterIds": [
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0566",
+    "lemma": "numitor",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "numitór",
+    "ru": "знаменатель",
+    "noun": {
+      "gender": "m",
+      "plural": "numitori",
+      "definite": "numitorul"
+    },
+    "example": {
+      "ro": "Pentru a aduna fracțiile, le aducem la același numitor.",
+      "ru": "Чтобы сложить дроби, приводим их к общему знаменателю."
+    },
+    "note": "A găsi un numitor comun — также «найти общий язык, найти общую основу»."
+  },
+  {
+    "id": "LX.B2.0567",
+    "lemma": "proporțional",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "proporționál",
+    "ru": "пропорциональный, соразмерный",
+    "example": {
+      "ro": "Costul este proporțional cu suprafața închiriată.",
+      "ru": "Стоимость пропорциональна площади арендуемого помещения."
+    },
+    "adj": {
+      "f": "proporțională",
+      "mpl": "proporționali",
+      "fpl": "proporționale"
+    },
+    "note": "Управление: proporțional cu ceva."
+  },
+  {
+    "id": "LX.B2.0568",
+    "lemma": "procent",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "procént",
+    "ru": "процент",
+    "noun": {
+      "gender": "n",
+      "plural": "procente",
+      "definite": "procentul"
+    },
+    "example": {
+      "ro": "Doar un procent dintre respondenți a ales această variantă.",
+      "ru": "Только один процент опрошенных выбрал этот вариант."
+    },
+    "chapterIds": [
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0569",
+    "lemma": "procentual",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "procentuál",
+    "ru": "процентный; выраженный в процентах",
+    "adj": {
+      "f": "procentuală",
+      "mpl": "procentuali",
+      "fpl": "procentuale"
+    },
+    "example": {
+      "ro": "Rata a crescut cu cinci puncte procentuale.",
+      "ru": "Показатель вырос на пять процентных пунктов."
+    },
+    "note": "Рост с 20 % до 25 % — пять процентных пунктов, то есть 25 % относительно исходного значения.",
+    "chapterIds": [
+      "G.B2.30",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B2.0570",
+    "lemma": "recensământ",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "recensămấnt",
+    "ru": "перепись",
+    "noun": {
+      "gender": "n",
+      "plural": "recensăminte",
+      "definite": "recensământul"
+    },
+    "example": {
+      "ro": "Recensământul oferă date despre populația fiecărei comune.",
+      "ru": "Перепись даёт данные о населении каждой коммуны."
+    }
+  },
+  {
+    "id": "LX.B2.0571",
+    "lemma": "regulariza",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "regularizá",
+    "ru": "урегулировать; делать перерасчёт; регулировать",
+    "verb": {
+      "conjugation": "I",
+      "eu": "regularizez",
+      "el": "regularizează",
+      "participle": "regularizat"
+    },
+    "example": {
+      "ro": "Furnizorul regularizează suma după citirea contorului.",
+      "ru": "Поставщик пересчитывает сумму после снятия показаний счётчика."
+    }
+  },
+  {
+    "id": "LX.B2.0572",
+    "lemma": "sondaj",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "sondáj",
+    "ru": "опрос; зондирование, разведочное бурение",
+    "noun": {
+      "gender": "n",
+      "plural": "sondaje",
+      "definite": "sondajul"
+    },
+    "example": {
+      "ro": "Primăria a făcut un sondaj în rândul locatarilor.",
+      "ru": "Мэрия провела опрос среди жильцов."
+    },
+    "chapterIds": [
+      "G.B2.13",
+      "G.B2.17",
+      "G.B2.25",
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0573",
+    "lemma": "statistică",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "statístică",
+    "ru": "статистика; статистические данные",
+    "noun": {
+      "gender": "f",
+      "plural": "statistici",
+      "definite": "statistica"
+    },
+    "example": {
+      "ro": "O statistică recentă arată câți oameni lucrează de acasă.",
+      "ru": "Недавние статистические данные показывают, сколько людей работают из дома."
+    }
+  },
+  {
+    "id": "LX.B2.0574",
+    "lemma": "șir",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "șir",
+    "ru": "ряд; последовательность; строка",
+    "noun": {
+      "gender": "n",
+      "plural": "șiruri",
+      "definite": "șirul"
+    },
+    "example": {
+      "ro": "Un șir de adjective nu poate înlocui un exemplu concret.",
+      "ru": "Ряд прилагательных не заменит конкретного примера."
+    },
+    "chapterIds": [
+      "G.B2.29"
+    ]
+  },
+  {
+    "id": "LX.B2.0575",
+    "lemma": "neglijabil",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "numbers-measure",
+    "stress": "neglijábil",
+    "ru": "незначительный, пренебрежимо малый",
+    "example": {
+      "ro": "Diferența dintre cele două măsurători este neglijabilă.",
+      "ru": "Разница между двумя измерениями пренебрежимо мала."
+    },
+    "adj": {
+      "f": "neglijabilă",
+      "mpl": "neglijabili",
+      "fpl": "neglijabile"
+    }
+  },
+  {
+    "id": "LX.B2.0576",
+    "lemma": "activist",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "activíst",
+    "ru": "активист",
+    "noun": {
+      "gender": "m",
+      "plural": "activiști",
+      "definite": "activistul"
+    },
+    "example": {
+      "ro": "Un activist local a cerut publicarea contractului.",
+      "ru": "Местный активист потребовал опубликовать договор."
+    }
+  },
+  {
+    "id": "LX.B2.0577",
+    "lemma": "adversar",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "adversár",
+    "ru": "соперник; противник, оппонент",
+    "noun": {
+      "gender": "m",
+      "plural": "adversari",
+      "definite": "adversarul"
+    },
+    "example": {
+      "ro": "Candidata a răspuns calm la obiecțiile adversarului.",
+      "ru": "Кандидатка спокойно ответила на возражения оппонента."
+    }
+  },
+  {
+    "id": "LX.B2.0578",
+    "lemma": "alienat",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "people",
+    "stress": "alienát",
+    "ru": "отчуждённый; психически больной (устар.)",
+    "adj": {
+      "f": "alienată",
+      "mpl": "alienați",
+      "fpl": "alienate"
+    },
+    "example": {
+      "ro": "Se simțea tot mai alienat de comunitatea în care trăia.",
+      "ru": "Он чувствовал себя всё более отчуждённым от сообщества, в котором жил."
+    }
+  },
+  {
+    "id": "LX.B2.0579",
+    "lemma": "antagonist",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "antagoníst",
+    "ru": "антагонист, противник",
+    "noun": {
+      "gender": "m",
+      "plural": "antagoniști",
+      "definite": "antagonistul"
+    },
+    "example": {
+      "ro": "În roman, antagonistul apără o viziune opusă celei a protagonistei.",
+      "ru": "В романе антагонист отстаивает взгляды, противоположные взглядам главной героини."
+    }
+  },
+  {
+    "id": "LX.B2.0580",
+    "lemma": "apatrid",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "apatríd",
+    "ru": "лицо без гражданства, апатрид",
+    "noun": {
+      "gender": "m",
+      "plural": "apatrizi",
+      "definite": "apatridul"
+    },
+    "example": {
+      "ro": "Un apatrid poate solicita un document de călătorie.",
+      "ru": "Лицо без гражданства может запросить проездной документ."
+    }
+  },
+  {
+    "id": "LX.B2.0581",
+    "lemma": "băiețel",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "băiețél",
+    "ru": "мальчик, мальчишка",
+    "noun": {
+      "gender": "m",
+      "plural": "băieței",
+      "definite": "băiețelul"
+    },
+    "example": {
+      "ro": "Un băiețel a ridicat mâna și a pus prima întrebare.",
+      "ru": "Мальчик поднял руку и задал первый вопрос."
+    },
+    "note": "Уменьшительное от băiat.",
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0582",
+    "lemma": "binefăcător",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "binefăcătór",
+    "ru": "благодетель",
+    "noun": {
+      "gender": "m",
+      "plural": "binefăcători",
+      "definite": "binefăcătorul"
+    },
+    "example": {
+      "ro": "Biblioteca a primit o donație de la un binefăcător anonim.",
+      "ru": "Библиотека получила пожертвование от анонимного благодетеля."
+    }
+  },
+  {
+    "id": "LX.B2.0583",
+    "lemma": "bogat",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "people",
+    "stress": "bogát",
+    "ru": "богатый; изобилующий чем-либо",
+    "adj": {
+      "f": "bogată",
+      "mpl": "bogați",
+      "fpl": "bogate"
+    },
+    "example": {
+      "ro": "Textul este bogat în exemple, dar concluzia rămâne neclară.",
+      "ru": "Текст богат примерами, но вывод остаётся неясным."
+    },
+    "note": "Bogăție («богатство») образовано от bogat.",
+    "chapterIds": [
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0584",
+    "lemma": "cosmopolit",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "people",
+    "stress": "cosmopolít",
+    "ru": "космополитичный, многонациональный",
+    "adj": {
+      "f": "cosmopolită",
+      "mpl": "cosmopoliți",
+      "fpl": "cosmopolite"
+    },
+    "example": {
+      "ro": "Orașul cosmopolit atrage oameni din multe țări.",
+      "ru": "Космополитичный город привлекает людей из многих стран."
+    }
+  },
+  {
+    "id": "LX.B2.0585",
+    "lemma": "critic",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "crític",
+    "ru": "критик (литературы, искусства)",
+    "noun": {
+      "gender": "m",
+      "plural": "critici",
+      "definite": "criticul"
+    },
+    "example": {
+      "ro": "Cei doi critici au interpretat finalul cărții diferit.",
+      "ru": "Два критика по-разному истолковали финал книги."
+    },
+    "note": "Прилагательное critic означает «критический».",
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0586",
+    "lemma": "predecesor",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "predecesór",
+    "ru": "предшественник",
+    "example": {
+      "ro": "Noua directoare a revizuit decizia predecesorului ei.",
+      "ru": "Новая руководительница пересмотрела решение своего предшественника."
+    },
+    "noun": {
+      "gender": "m",
+      "plural": "predecesori",
+      "definite": "predecesorul"
+    }
+  },
+  {
+    "id": "LX.B2.0587",
+    "lemma": "cursant",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "cursánt",
+    "ru": "слушатель курса; учащийся",
+    "noun": {
+      "gender": "m",
+      "plural": "cursanți",
+      "definite": "cursantul"
+    },
+    "example": {
+      "ro": "Un cursant a propus o formulare mai scurtă.",
+      "ru": "Один из слушателей курса предложил более краткую формулировку."
+    },
+    "note": "Женский род: cursantă (cursante).",
+    "chapterIds": [
+      "G.B2.02",
+      "G.B2.04",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0588",
+    "lemma": "contestatar",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "contestatár",
+    "ru": "противник, участник протеста; тот, кто что-либо оспаривает",
+    "example": {
+      "ro": "Contestatarii reformei au organizat un protest în fața parlamentului.",
+      "ru": "Противники реформы провели акцию протеста перед зданием парламента."
+    },
+    "noun": {
+      "gender": "m",
+      "plural": "contestatari",
+      "definite": "contestatarul"
+    }
+  },
+  {
+    "id": "LX.B2.0589",
+    "lemma": "compatriot",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "compatriót",
+    "ru": "соотечественник",
+    "example": {
+      "ro": "La întâlnire au venit și câțiva compatrioți stabiliți în străinătate.",
+      "ru": "На встречу также пришли несколько соотечественников, обосновавшихся за рубежом."
+    },
+    "noun": {
+      "gender": "m",
+      "plural": "compatrioți",
+      "definite": "compatriotul"
+    }
+  },
+  {
+    "id": "LX.B2.0590",
+    "lemma": "doamnă",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "doámnă",
+    "ru": "госпожа; дама, женщина",
+    "noun": {
+      "gender": "f",
+      "plural": "doamne",
+      "definite": "doamna"
+    },
+    "example": {
+      "ro": "Stimată doamnă Ionescu, vă mulțumesc pentru răspuns.",
+      "ru": "Уважаемая госпожа Ионеску, благодарю Вас за ответ."
+    },
+    "chapterIds": [
+      "G.B2.21",
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.B2.0591",
+    "lemma": "domn",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "domn",
+    "ru": "господин; мужчина; господарь",
+    "noun": {
+      "gender": "m",
+      "plural": "domni",
+      "definite": "domnul"
+    },
+    "example": {
+      "ro": "Stimate domnule Popescu, vă scriu în legătură cu dosarul depus ieri.",
+      "ru": "Уважаемый господин Попеску, пишу Вам по поводу документов, поданных вчера."
+    },
+    "note": "В официальном обращении с фамилией употребляется domnule.",
+    "chapterIds": [
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.B2.0592",
+    "lemma": "expatriat",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "expatriát",
+    "ru": "экспатриант, человек, живущий за пределами родной страны",
+    "noun": {
+      "gender": "m",
+      "plural": "expatriați",
+      "definite": "expatriatul"
+    },
+    "example": {
+      "ro": "Un expatriat a povestit cum și-a găsit de lucru în România.",
+      "ru": "Один экспатриант рассказал, как нашёл работу в Румынии."
+    }
+  },
+  {
+    "id": "LX.B2.0593",
+    "lemma": "fetiță",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "fetíță",
+    "ru": "девочка, маленькая девочка",
+    "noun": {
+      "gender": "f",
+      "plural": "fetițe",
+      "definite": "fetița"
+    },
+    "example": {
+      "ro": "O fetiță a desenat harta cartierului.",
+      "ru": "Девочка нарисовала карту района."
+    },
+    "note": "Уменьшительное от fată.",
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0594",
+    "lemma": "filantrop",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "filantróp",
+    "ru": "филантроп, благотворитель",
+    "noun": {
+      "gender": "m",
+      "plural": "filantropi",
+      "definite": "filantropul"
+    },
+    "example": {
+      "ro": "Un filantrop a finanțat restaurarea clădirii.",
+      "ru": "Филантроп профинансировал реставрацию здания."
+    }
+  },
+  {
+    "id": "LX.B2.0595",
+    "lemma": "indigen",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "people",
+    "stress": "indigén",
+    "ru": "коренной, местный",
+    "adj": {
+      "f": "indigenă",
+      "mpl": "indigeni",
+      "fpl": "indigene"
+    },
+    "example": {
+      "ro": "Reprezentanții comunităților indigene au participat la consultări.",
+      "ru": "Представители коренных общин приняли участие в консультациях."
+    }
+  },
+  {
+    "id": "LX.B2.0596",
+    "lemma": "părtaș",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "părtáș",
+    "ru": "участник; соучастник, сообщник",
+    "noun": {
+      "gender": "m",
+      "plural": "părtași",
+      "definite": "părtașul"
+    },
+    "example": {
+      "ro": "Martorul spune că a fost părtaș la fraudă.",
+      "ru": "Свидетель говорит, что был соучастником мошенничества."
+    },
+    "note": "Управление: părtaș la ceva."
+  },
+  {
+    "id": "LX.B2.0597",
+    "lemma": "refugiat",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "refugiát",
+    "ru": "беженец",
+    "example": {
+      "ro": "Refugiații au fost nevoiți să fugă din țară din cauza războiului.",
+      "ru": "Беженцы были вынуждены покинуть страну из-за войны."
+    },
+    "noun": {
+      "gender": "m",
+      "plural": "refugiați",
+      "definite": "refugiatul"
+    }
+  },
+  {
+    "id": "LX.B2.0598",
+    "lemma": "protagonist",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "protagoníst",
+    "ru": "главный герой; главное действующее лицо",
+    "noun": {
+      "gender": "m",
+      "plural": "protagoniști",
+      "definite": "protagonistul"
+    },
+    "example": {
+      "ro": "Protagonistul filmului refuză să plece din sat.",
+      "ru": "Главный герой фильма отказывается покидать село."
+    }
+  },
+  {
+    "id": "LX.B2.0599",
+    "lemma": "protejat",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "proteját",
+    "ru": "протеже, подопечный",
+    "noun": {
+      "gender": "m",
+      "plural": "protejați",
+      "definite": "protejatul"
+    },
+    "example": {
+      "ro": "Noul director era considerat protejatul fostului primar.",
+      "ru": "Нового директора считали протеже прежнего мэра."
+    }
+  },
+  {
+    "id": "LX.B2.0600",
+    "lemma": "solicitant",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "solicitánt",
+    "ru": "заявитель; претендент, соискатель",
+    "noun": {
+      "gender": "m",
+      "plural": "solicitanți",
+      "definite": "solicitantul"
+    },
+    "example": {
+      "ro": "Solicitantul a cerut confirmarea înregistrării dosarului.",
+      "ru": "Заявитель запросил подтверждение регистрации документов."
+    },
+    "note": "Женский род: solicitantă (solicitante).",
+    "chapterIds": [
+      "G.B2.16"
+    ]
+  },
+  {
+    "id": "LX.B2.0601",
+    "lemma": "supraviețuitor",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "supraviețuitór",
+    "ru": "выживший, тот, кто пережил бедствие",
+    "example": {
+      "ro": "Raportul include mărturia unui supraviețuitor al cutremurului.",
+      "ru": "В отчёт вошёл рассказ человека, пережившего землетрясение."
+    },
+    "noun": {
+      "gender": "m",
+      "plural": "supraviețuitori",
+      "definite": "supraviețuitorul"
+    }
+  },
+  {
+    "id": "LX.B2.0602",
+    "lemma": "veteran",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "veterán",
+    "ru": "ветеран",
+    "noun": {
+      "gender": "m",
+      "plural": "veterani",
+      "definite": "veteranul"
+    },
+    "example": {
+      "ro": "Un veteran al redacției le-a povestit tinerilor cum se verificau știrile.",
+      "ru": "Ветеран редакции рассказал молодым коллегам, как проверяли новости."
+    }
+  },
+  {
+    "id": "LX.B2.0603",
+    "lemma": "donator",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "donatór",
+    "ru": "донор; даритель",
+    "example": {
+      "ro": "Un donator de sânge trebuie să completeze mai întâi un formular.",
+      "ru": "Донор крови должен сначала заполнить анкету."
+    },
+    "noun": {
+      "gender": "m",
+      "plural": "donatori",
+      "definite": "donatorul"
+    }
+  },
+  {
+    "id": "LX.B2.0604",
+    "lemma": "susținător",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "people",
+    "stress": "susținătór",
+    "ru": "сторонник; болельщик",
+    "example": {
+      "ro": "Un susținător al proiectului a explicat ce beneficii ar aduce renovarea.",
+      "ru": "Сторонник проекта объяснил, какую пользу принёс бы ремонт."
+    },
+    "noun": {
+      "gender": "m",
+      "plural": "susținători",
+      "definite": "susținătorul"
+    }
+  },
+  {
+    "id": "LX.B2.0605",
+    "lemma": "arhiva",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "arhivá",
+    "ru": "архивировать, сдавать в архив",
+    "verb": {
+      "conjugation": "I",
+      "eu": "arhivez",
+      "el": "arhivează",
+      "participle": "arhivat"
+    },
+    "example": {
+      "ro": "Secretara arhivează dosarele după încheierea proiectului.",
+      "ru": "Секретарь архивирует документы после завершения проекта."
+    },
+    "note": "Arhiva может также быть определённой формой существительного arhivă — «архив»."
+  },
+  {
+    "id": "LX.B2.0606",
+    "lemma": "audio",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "aúdio",
+    "ru": "аудио-, звуковой",
+    "adj": {
+      "invariable": true
+    },
+    "example": {
+      "ro": "Muzeul a pregătit un tur audio pentru vizitatori.",
+      "ru": "Музей подготовил аудиоэкскурсию для посетителей."
+    },
+    "chapterIds": [
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.B2.0607",
+    "lemma": "biotehnologie",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "biotehnologíe",
+    "ru": "биотехнология",
+    "noun": {
+      "gender": "f",
+      "plural": "biotehnologii",
+      "definite": "biotehnologia"
+    },
+    "example": {
+      "ro": "Compania folosește biotehnologii pentru a produce enzime.",
+      "ru": "Компания применяет биотехнологии для производства ферментов."
+    }
+  },
+  {
+    "id": "LX.B2.0608",
+    "lemma": "detecta",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "detectá",
+    "ru": "обнаруживать, выявлять",
+    "example": {
+      "ro": "Sistemul detectează automat modificările neobișnuite ale semnalului.",
+      "ru": "Система автоматически обнаруживает необычные изменения сигнала."
+    },
+    "verb": {
+      "conjugation": "I",
+      "eu": "detectez",
+      "el": "detectează",
+      "participle": "detectat"
+    }
+  },
+  {
+    "id": "LX.B2.0609",
+    "lemma": "combinație",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "combináție",
+    "ru": "комбинация; сочетание",
+    "noun": {
+      "gender": "f",
+      "plural": "combinații",
+      "definite": "combinația"
+    },
+    "example": {
+      "ro": "Am evitat combinațiile de cuvinte care puteau crea confuzie.",
+      "ru": "Мы избегали сочетаний слов, которые могли вызвать путаницу."
+    },
+    "chapterIds": [
+      "G.B2.29",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B2.0610",
+    "lemma": "converti",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "convertí",
+    "ru": "преобразовывать; конвертировать; обращать в другую веру",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "convertesc",
+      "el": "convertește",
+      "participle": "convertit"
+    },
+    "example": {
+      "ro": "Echipa convertește fișierul într-un format acceptat.",
+      "ru": "Команда конвертирует файл в поддерживаемый формат."
+    },
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0611",
+    "lemma": "descărca",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "descărcá",
+    "ru": "разгружать; скачивать; разряжать",
+    "verb": {
+      "conjugation": "I",
+      "eu": "descarc",
+      "el": "descarcă",
+      "participle": "descărcat"
+    },
+    "example": {
+      "ro": "Furnizorul descarcă marfa după deschiderea magazinului.",
+      "ru": "Поставщик разгружает товар после открытия магазина."
+    },
+    "note": "Descarc un fișier — «скачиваю файл»; bateria se descarcă — «батарея разряжается».",
+    "chapterIds": [
+      "G.B2.20",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0612",
+    "lemma": "enzimă",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "enzímă",
+    "ru": "фермент, энзим",
+    "noun": {
+      "gender": "f",
+      "plural": "enzime",
+      "definite": "enzima"
+    },
+    "example": {
+      "ro": "Această enzimă descompune lactoza din lapte.",
+      "ru": "Этот фермент расщепляет лактозу в молоке."
+    }
+  },
+  {
+    "id": "LX.B2.0613",
+    "lemma": "genă",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "génă",
+    "ru": "ген",
+    "noun": {
+      "gender": "f",
+      "plural": "gene",
+      "definite": "gena"
+    },
+    "example": {
+      "ro": "Cercetătorii au identificat o genă implicată în această boală.",
+      "ru": "Исследователи выявили ген, связанный с этим заболеванием."
+    }
+  },
+  {
+    "id": "LX.B2.0614",
+    "lemma": "genetic",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "genétic",
+    "ru": "генетический",
+    "adj": {
+      "f": "genetică",
+      "mpl": "genetici",
+      "fpl": "genetice"
+    },
+    "example": {
+      "ro": "Un test genetic poate identifica anumite predispoziții.",
+      "ru": "Генетический тест может выявить некоторые предрасположенности."
+    }
+  },
+  {
+    "id": "LX.B2.0615",
+    "lemma": "genom",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "genóm",
+    "ru": "геном",
+    "noun": {
+      "gender": "m",
+      "plural": "genomi",
+      "definite": "genomul"
+    },
+    "example": {
+      "ro": "Echipa a comparat genomii celor două specii.",
+      "ru": "Команда сравнила геномы двух видов."
+    }
+  },
+  {
+    "id": "LX.B2.0616",
+    "lemma": "conectivitate",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "conectivitáte",
+    "ru": "связность; возможность подключения",
+    "example": {
+      "ro": "Conectivitatea la internet este slabă în această zonă.",
+      "ru": "В этом районе плохо работает интернет-соединение."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "conectivități",
+      "definite": "conectivitatea"
+    },
+    "note": "О связи и доступе к сети обычно в ед. ч."
+  },
+  {
+    "id": "LX.B2.0617",
+    "lemma": "compatibilitate",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "compatibilitáte",
+    "ru": "совместимость",
+    "example": {
+      "ro": "Testul verifică compatibilitatea dintre aplicație și noul sistem.",
+      "ru": "Тест проверяет совместимость приложения с новой системой."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "compatibilități",
+      "definite": "compatibilitatea"
+    }
+  },
+  {
+    "id": "LX.B2.0618",
+    "lemma": "instrument",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "instrumént",
+    "ru": "инструмент; средство, метод",
+    "noun": {
+      "gender": "n",
+      "plural": "instrumente",
+      "definite": "instrumentul"
+    },
+    "example": {
+      "ro": "Mara a trimis o fotografie a instrumentelor folosite la restaurare.",
+      "ru": "Мара отправила фотографию инструментов, использованных при реставрации."
+    },
+    "chapterIds": [
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.19",
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.B2.0619",
+    "lemma": "introduce",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "introdúce",
+    "ru": "вводить, помещать; вносить; внедрять",
+    "verb": {
+      "conjugation": "III",
+      "eu": "introduc",
+      "el": "introduce",
+      "participle": "introdus"
+    },
+    "example": {
+      "ro": "Colega a introdus datele înainte de verificare.",
+      "ru": "Коллега внесла данные до проверки."
+    },
+    "chapterIds": [
+      "G.B2.01"
+    ]
+  },
+  {
+    "id": "LX.B2.0620",
+    "lemma": "inventar",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "inventár",
+    "ru": "опись; инвентарь; учёт имущества",
+    "noun": {
+      "gender": "n",
+      "plural": "inventare",
+      "definite": "inventarul"
+    },
+    "example": {
+      "ro": "Am terminat inventarul cutiilor înainte de prânz.",
+      "ru": "Мы закончили составлять опись коробок до обеда."
+    },
+    "chapterIds": [
+      "G.B2.01"
+    ]
+  },
+  {
+    "id": "LX.B2.0621",
+    "lemma": "mecanism",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "mecanísm",
+    "ru": "механизм; порядок действия",
+    "noun": {
+      "gender": "n",
+      "plural": "mecanisme",
+      "definite": "mecanismul"
+    },
+    "example": {
+      "ro": "Raportul explică mecanismul de repartizare a fondurilor.",
+      "ru": "Отчёт объясняет механизм распределения средств."
+    },
+    "chapterIds": [
+      "G.B2.19"
+    ]
+  },
+  {
+    "id": "LX.B2.0622",
+    "lemma": "metabolism",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "metabolísm",
+    "ru": "обмен веществ, метаболизм",
+    "noun": {
+      "gender": "n",
+      "plural": "metabolisme",
+      "definite": "metabolismul"
+    },
+    "example": {
+      "ro": "Activitatea fizică influențează metabolismul.",
+      "ru": "Физическая активность влияет на обмен веществ."
+    },
+    "note": "Мн. ч. metabolisme употребляется редко, при сравнении разных типов обмена веществ."
+  },
+  {
+    "id": "LX.B2.0623",
+    "lemma": "interfață",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "interfáță",
+    "ru": "интерфейс",
+    "example": {
+      "ro": "Am simplificat interfața aplicației pentru a găsi mai ușor setările.",
+      "ru": "Мы упростили интерфейс приложения, чтобы настройки было легче найти."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "interfețe",
+      "definite": "interfața"
+    }
+  },
+  {
+    "id": "LX.B2.0624",
+    "lemma": "funcționalitate",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "funcționalitáte",
+    "ru": "работоспособность; набор функций; функция (программы)",
+    "example": {
+      "ro": "Actualizarea adaugă o funcționalitate pentru exportul datelor.",
+      "ru": "Обновление добавляет функцию экспорта данных."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "funcționalități",
+      "definite": "funcționalitatea"
+    }
+  },
+  {
+    "id": "LX.B2.0625",
+    "lemma": "mobil",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "mobíl",
+    "ru": "подвижный, передвижной; мобильный",
+    "adj": {
+      "f": "mobilă",
+      "mpl": "mobili",
+      "fpl": "mobile"
+    },
+    "example": {
+      "ro": "Pentru sala de studiu avem nevoie de mobilier mobil.",
+      "ru": "Для учебного зала нужна передвижная мебель."
+    },
+    "note": "Существительное mobilă означает «мебель».",
+    "chapterIds": [
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.B2.0626",
+    "lemma": "mutație",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "mutáție",
+    "ru": "мутация; изменение, сдвиг",
+    "noun": {
+      "gender": "f",
+      "plural": "mutații",
+      "definite": "mutația"
+    },
+    "example": {
+      "ro": "O mutație poate schimba modul în care funcționează o genă.",
+      "ru": "Мутация может изменить работу гена."
+    }
+  },
+  {
+    "id": "LX.B2.0627",
+    "lemma": "plastic",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "plástic",
+    "ru": "пластик, пластмасса",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "plasticul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Noul ambalaj conține mai puțin plastic.",
+      "ru": "В новой упаковке меньше пластика."
+    },
+    "note": "О разновидностях материала говорят materiale plastice — «пластмассы, пластиковые материалы».",
+    "chapterIds": [
+      "G.B2.13"
+    ]
+  },
+  {
+    "id": "LX.B2.0628",
+    "lemma": "procesa",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "procesá",
+    "ru": "обрабатывать (данные, запросы, сырьё)",
+    "verb": {
+      "conjugation": "I",
+      "eu": "procesez",
+      "el": "procesează",
+      "participle": "procesat"
+    },
+    "example": {
+      "ro": "Echipa procesează fiecare solicitare separat.",
+      "ru": "Команда обрабатывает каждый запрос отдельно."
+    },
+    "chapterIds": [
+      "G.B2.16",
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.B2.0629",
+    "lemma": "proteic",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "protéic",
+    "ru": "белковый",
+    "adj": {
+      "f": "proteică",
+      "mpl": "proteici",
+      "fpl": "proteice"
+    },
+    "example": {
+      "ro": "Raportul menționează conținutul proteic al produsului.",
+      "ru": "В отчёте указано содержание белка в продукте."
+    }
+  },
+  {
+    "id": "LX.B2.0630",
+    "lemma": "replica",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "replicá",
+    "ru": "возражать, отвечать; воспроизводить, реплицировать",
+    "verb": {
+      "conjugation": "I",
+      "eu": "replic",
+      "el": "replică",
+      "participle": "replicat"
+    },
+    "example": {
+      "ro": "Cercetătorii au încercat să replice experimentul într-un alt laborator.",
+      "ru": "Исследователи попытались воспроизвести эксперимент в другой лаборатории."
+    }
+  },
+  {
+    "id": "LX.B2.0631",
+    "lemma": "replicare",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "replicáre",
+    "ru": "воспроизведение; репликация",
+    "noun": {
+      "gender": "f",
+      "plural": "replicări",
+      "definite": "replicarea"
+    },
+    "example": {
+      "ro": "Replicarea studiului a dat rezultate asemănătoare.",
+      "ru": "Повторное проведение исследования дало схожие результаты."
+    }
+  },
+  {
+    "id": "LX.B2.0632",
+    "lemma": "stoca",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "stocá",
+    "ru": "хранить, сохранять; накапливать",
+    "example": {
+      "ro": "Aplicația stochează fișierele pe dispozitiv.",
+      "ru": "Приложение хранит файлы на устройстве."
+    },
+    "verb": {
+      "conjugation": "I",
+      "eu": "stochez",
+      "el": "stochează",
+      "participle": "stocat"
+    }
+  },
+  {
+    "id": "LX.B2.0633",
+    "lemma": "autentificare",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "autentificáre",
+    "ru": "проверка подлинности; аутентификация; удостоверение",
+    "example": {
+      "ro": "Contul folosește autentificarea în doi pași.",
+      "ru": "В учётной записи используется двухэтапная аутентификация."
+    },
+    "noun": {
+      "gender": "f",
+      "plural": "autentificări",
+      "definite": "autentificarea"
+    }
+  },
+  {
+    "id": "LX.B2.0634",
+    "lemma": "sistem",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "sistém",
+    "ru": "система; порядок, устройство",
+    "noun": {
+      "gender": "n",
+      "plural": "sisteme",
+      "definite": "sistemul"
+    },
+    "example": {
+      "ro": "Firma testează un nou sistem de programări.",
+      "ru": "Компания испытывает новую систему записи на приём."
+    },
+    "chapterIds": [
+      "G.B2.12",
+      "G.B2.15",
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0635",
+    "lemma": "suport",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "supórt",
+    "ru": "опора, подставка; основа, носитель; поддержка",
+    "noun": {
+      "gender": "n",
+      "plural": "suporturi",
+      "definite": "suportul"
+    },
+    "example": {
+      "ro": "Restauratorul a reparat doar suportul picturii.",
+      "ru": "Реставратор починил только основу картины."
+    },
+    "note": "Suport tehnic — «техническая поддержка».",
+    "chapterIds": [
+      "G.B2.16"
+    ]
+  },
+  {
+    "id": "LX.B2.0636",
+    "lemma": "tehnică",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "téhnică",
+    "ru": "техника, приём; технические средства",
+    "noun": {
+      "gender": "f",
+      "plural": "tehnici",
+      "definite": "tehnica"
+    },
+    "example": {
+      "ro": "Restauratorul a explicat ce tehnică a folosit.",
+      "ru": "Реставратор объяснил, какой приём он использовал."
+    }
+  },
+  {
+    "id": "LX.B2.0637",
+    "lemma": "traductor",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "traductór",
+    "ru": "измерительный преобразователь",
+    "noun": {
+      "gender": "n",
+      "plural": "traductoare",
+      "definite": "traductorul"
+    },
+    "example": {
+      "ro": "Traductorul transformă presiunea într-un semnal electric.",
+      "ru": "Преобразователь переводит давление в электрический сигнал."
+    },
+    "note": "Переводчик текстов — traducător, с ă перед tor.",
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0638",
+    "lemma": "transcripție",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "transcrípție",
+    "ru": "транскрипция",
+    "noun": {
+      "gender": "f",
+      "plural": "transcripții",
+      "definite": "transcripția"
+    },
+    "example": {
+      "ro": "Transcripția fonetică indică felul în care se pronunță cuvântul.",
+      "ru": "Фонетическая транскрипция показывает, как произносится слово."
+    }
+  },
+  {
+    "id": "LX.B2.0639",
+    "lemma": "utilizabilitate",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "utilizabilitáte",
+    "ru": "удобство использования",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "utilizabilitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Echipa a testat utilizabilitatea formularului online.",
+      "ru": "Команда проверила удобство использования онлайн-формы."
+    },
+    "note": "Utilitate — полезность, а utilizabilitate — насколько легко пользоваться.",
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0640",
+    "lemma": "utilizator",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "science-tech",
+    "stress": "utilizatór",
+    "ru": "пользователь",
+    "noun": {
+      "gender": "m",
+      "plural": "utilizatori",
+      "definite": "utilizatorul"
+    },
+    "example": {
+      "ro": "Primăria a estimat numărul utilizatorilor de seară.",
+      "ru": "Мэрия оценила число пользователей в вечернее время."
+    },
+    "note": "Женский род: utilizatoare (utilizatoare).",
+    "chapterIds": [
+      "G.B2.18",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B2.0641",
+    "lemma": "amnistie",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "stress": "amnistíe",
+    "ru": "амнистия",
+    "noun": {
+      "gender": "f",
+      "plural": "amnistii",
+      "definite": "amnistia"
+    },
+    "example": {
+      "ro": "Guvernul a anunțat o amnistie fiscală pentru anumite datorii.",
+      "ru": "Правительство объявило налоговую амнистию по некоторым долгам."
+    }
+  },
+  {
+    "id": "LX.B2.0642",
+    "lemma": "apreciere",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "stress": "apreciére",
+    "ru": "оценка, суждение; признание, высокая оценка; рост стоимости",
+    "noun": {
+      "gender": "f",
+      "plural": "aprecieri",
+      "definite": "aprecierea"
+    },
+    "example": {
+      "ro": "Cei doi critici au ajuns la aprecieri diferite ale filmului.",
+      "ru": "Два критика по-разному оценили фильм."
+    },
+    "chapterIds": [
+      "G.B2.22",
+      "G.B2.30",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0643",
+    "lemma": "avans",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "stress": "aváns",
+    "ru": "аванс, предоплата; преимущество, отрыв",
+    "noun": {
+      "gender": "n",
+      "plural": "avansuri",
+      "definite": "avansul"
+    },
+    "example": {
+      "ro": "Dacă anulăm rezervarea, putem recupera avansul?",
+      "ru": "Если мы отменим бронирование, сможем вернуть предоплату?"
+    },
+    "chapterIds": [
+      "G.B2.02",
+      "G.B2.06"
+    ]
+  },
+  {
+    "id": "LX.B2.0644",
+    "lemma": "bogăție",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "stress": "bogățíe",
+    "ru": "богатство; изобилие; ресурсы, достояние",
+    "noun": {
+      "gender": "f",
+      "plural": "bogății",
+      "definite": "bogăția"
+    },
+    "example": {
+      "ro": "Raportul descrie bogăția resurselor naturale din zonă.",
+      "ru": "В отчёте описано богатство природных ресурсов этой местности."
+    },
+    "note": "Образовано от bogat («богатый»).",
+    "chapterIds": [
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0645",
+    "lemma": "bonitate",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "stress": "bonitáte",
+    "ru": "кредитоспособность; платёжеспособность",
+    "noun": {
+      "gender": "f",
+      "plural": "bonități",
+      "definite": "bonitatea"
+    },
+    "example": {
+      "ro": "Banca a verificat bonitatea firmei înainte de a aproba creditul.",
+      "ru": "Банк проверил кредитоспособность компании, прежде чем одобрить кредит."
+    }
+  },
+  {
+    "id": "LX.B2.0646",
+    "lemma": "broker",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "shopping-money",
+    "stress": "bróker",
+    "ru": "брокер, профессиональный посредник",
+    "noun": {
+      "gender": "m",
+      "plural": "brokeri",
+      "definite": "brokerul"
+    },
+    "example": {
+      "ro": "Am discutat cu un broker de asigurări înainte de a semna polița.",
+      "ru": "Перед подписанием полиса мы поговорили со страховым брокером."
+    }
+  }
+]

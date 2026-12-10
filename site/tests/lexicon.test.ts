@@ -296,6 +296,7 @@ test('prefix exception for internal î is limited to known î roots', () => {
   assert.deepEqual(checkAcircumflex('Este neîncrederea mea.'), []);
   assert.deepEqual(checkAcircumflex('reîncepe'), []);
   assert.equal(checkAcircumflex('coîntâlnire').length, 1, 'prefix + unknown root is rejected');
+  assert.equal(checkAcircumflex('reîmpădurîre').length, 1, 'a prefix licenses only the î that starts the root');
   assert.equal(checkAcircumflex('romîn').length, 1);
   assert.equal(checkAcircumflex('sînt').length, 1);
   assert.equal(checkAcircumflex('România, înțeleg, a coborî, mâine').length, 0);
