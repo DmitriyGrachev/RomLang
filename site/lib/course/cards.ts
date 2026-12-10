@@ -1,31 +1,56 @@
 import {fold} from './engine.ts';
+import type {LexLevel, LexTheme} from './lexicon.ts';
 import {wordReviewKey} from './word-memory.ts';
 import type {CustomCard,LearningEvent,Level,Snapshot,WordEntry,WordReviewMode} from './types.ts';
 
-export type StudyCard={id:string;ro:string;ru:string;forms:string;example:string;exampleRu:string;level:Level|null;topic:string;custom:boolean};
-export type CardFilters={deck:'all'|'due'|'saved'|'custom';level:Level|'all';topic:string;query:string;mode:WordReviewMode};
+export type StudyCard={id:string;ro:string;ru:string;forms:string;example:string;exampleRu:string;level:LexLevel|null;topic:string;theme?:LexTheme;lexiconId?:string;custom:boolean};
+export type CardFilters={deck:'all'|'due'|'saved'|'custom'|'new';level:LexLevel|'all';topic:string;query:string;mode:WordReviewMode};
+export const newCardsRoute = 'new~recognition';
+export function cardsRoute({ deck, mode }: Pick<CardFilters, 'deck' | 'mode'>): string {
+ if (deck === 'new') return newCardsRoute;
+ if (mode === 'recall') return `${deck}~recall`;
+ return deck === 'all' ? '' : deck;
+}
+
 export function initialCardFilters(id?:string):CardFilters{
  const [deck,mode]=(id??'').split('~');
+ if (id === newCardsRoute) return { deck: 'new', mode: 'recognition', level: 'all', topic: 'all', query: '' };
  return {deck:deck==='due'||deck==='saved'||deck==='custom'?deck:'all',mode:mode==='recall'?'recall':'recognition',level:'all',topic:'all',query:''};
 }
-type DictionaryCard=Pick<WordEntry,'id'|'word'|'ru'|'forms'|'examples'|'moduleId'>;
+type DictionaryCard=Pick<WordEntry,'id'|'word'|'ru'|'forms'|'examples'|'moduleId'|'level'|'theme'|'lexiconId'>;
 export function countSavedDictionaryWords(savedWords: readonly string[], dictionary: Pick<ReadonlyMap<string, unknown>, 'has'>): number {
   return savedWords.filter(id => dictionary.has(id)).length;
 }
 
 export function collectCards(words:DictionaryCard[],customCards:Record<string,CustomCard>,contexts:Snapshot['wordContexts']={}):StudyCard[]{
  return [
-  ...words.map(word=>({id:word.id,ro:word.word,ru:word.ru,forms:word.forms,example:contexts[word.id]?.ro??word.examples[0]?.ro??'',exampleRu:contexts[word.id]?.ru??word.examples[0]?.ru??'',level:word.moduleId.split('.')[0] as Level,topic:word.moduleId,custom:false})),
+  ...words.map(word=>({id:word.id,ro:word.word,ru:word.ru,forms:word.forms,example:contexts[word.id]?.ro??word.examples[0]?.ro??'',exampleRu:contexts[word.id]?.ru??word.examples[0]?.ru??'',level:word.level??word.moduleId.split('.')[0] as Level,topic:word.moduleId,...(word.theme?{theme:word.theme}:{}),...(word.lexiconId?{lexiconId:word.lexiconId}:{}),custom:false})),
   ...Object.values(customCards).filter(card=>!card.deleted).map(card=>({id:card.id,ro:card.ro,ru:card.ru,forms:'',example:contexts[card.id]?.ro??card.example,exampleRu:contexts[card.id]?.ru??'',level:null,topic:'personal',custom:true})),
  ];
 }
 export function filterCards(cards:StudyCard[],snapshot:Snapshot,filters:CardFilters,now:number):StudyCard[]{
  const saved=new Set(snapshot.savedWords);const query=fold(filters.query);
+ const newWords = filters.deck === 'new';
+ const seenGroups = new Set<string>();
+ if (newWords) {
+  for (const card of cards) {
+   if (snapshot.wordAttempts[card.id]?.length ||
+       snapshot.wordReviews[wordReviewKey(card.id, 'recognition')] ||
+       snapshot.wordReviews[wordReviewKey(card.id, 'recall')]) seenGroups.add(card.lexiconId ?? card.id);
+  }
+ }
  const selected=cards.filter(card=>{
   if(filters.deck==='saved'&&!saved.has(card.id)||filters.deck==='custom'&&!card.custom)return false;
-  if(filters.level!=='all'&&card.level!==filters.level||filters.topic!=='all'&&card.topic!==filters.topic)return false;
+  const topic = newWords ? card.theme : card.topic;
+  if(filters.level!=='all'&&card.level!==filters.level||filters.topic!=='all'&&topic!==filters.topic)return false;
   if(filters.deck==='due'){const review=snapshot.wordReviews[wordReviewKey(card.id,filters.mode)];if(!review||Date.parse(review.due)>now)return false;}
-  return !query||fold([card.ro,card.ru,card.forms,card.example,card.exampleRu].join(' ')).includes(query);
+  if (query && !fold([card.ro,card.ru,card.forms,card.example,card.exampleRu].join(' ')).includes(query)) return false;
+  if (newWords) {
+   const group = card.lexiconId ?? card.id;
+   if (!card.theme || seenGroups.has(group)) return false;
+   seenGroups.add(group);
+  }
+  return true;
  });
  return filters.deck==='due'?selected.sort((a,b)=>Date.parse(snapshot.wordReviews[wordReviewKey(a.id,filters.mode)].due)-Date.parse(snapshot.wordReviews[wordReviewKey(b.id,filters.mode)].due)):selected;
 }
@@ -81,15 +106,41 @@ export function cardsCheckpointKey(accountScope:string,route=''){return cardsChe
 export function createCardsCheckpoint(accountScope:string,route:string,filters:CardFilters,cards:StudyCard[],now:number):CardsCheckpoint{
  return {version:1,accountScope,route,startedAt:now,filters:{...filters},cards:cards.map(card=>({id:card.id,content:JSON.stringify([card.ro,card.ru])})),eventIds:[],stopped:false};
 }
-export function restoreCardsCheckpoint(raw:string,accountScope:string,route:string,available:StudyCard[],events:readonly LearningEvent[],now:number){
+function readCardsCheckpoint(raw:string,accountScope:string,route:string,now:number){
  if(raw.length>60_000)return null;
  let saved:CardsCheckpoint;
  try{saved=JSON.parse(raw) as CardsCheckpoint;}catch{return null;}
  if(!saved||saved.version!==1||saved.accountScope!==accountScope||saved.route!==route||!Number.isFinite(saved.startedAt)||saved.startedAt>now+60_000||now-saved.startedAt>7*86400_000||typeof saved.stopped!=='boolean')return null;
  const f=saved.filters;
- if(!f||!['all','due','saved','custom'].includes(f.deck)||!['all','A1','A2','B1','B2'].includes(f.level)||!['recognition','recall'].includes(f.mode)||typeof f.topic!=='string'||typeof f.query!=='string'||f.query.length>2000)return null;
- if(route){const requested=initialCardFilters(route);if(f.deck!==requested.deck||f.mode!==requested.mode)return null;}
+ if(!f||!['all','due','saved','custom','new'].includes(f.deck)||!['all','A0','A1','A2','B1','B2'].includes(f.level)||!['recognition','recall'].includes(f.mode)||typeof f.topic!=='string'||typeof f.query!=='string'||f.query.length>2000)return null;
  if(!Array.isArray(saved.cards)||saved.cards.length<1||saved.cards.length>12||!Array.isArray(saved.eventIds)||saved.eventIds.length>saved.cards.length*2||new Set(saved.eventIds).size!==saved.eventIds.length)return null;
+ return saved;
+}
+
+function checkpointMatchesRoute({filters}: CardsCheckpoint, route: string) {
+ const requested = initialCardFilters(route);
+ return filters.deck === requested.deck && filters.mode === requested.mode;
+}
+
+/** Older versions saved whatever deck was selected under the bare Cards URL. */
+export function migrateDefaultCardsCheckpoint(
+ storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>, accountScope: string, now: number,
+) {
+ const defaultKey = cardsCheckpointKey(accountScope);
+ const raw = storage.getItem(defaultKey);
+ const saved = raw && readCardsCheckpoint(raw, accountScope, '', now);
+ if (!saved || checkpointMatchesRoute(saved, '')) return;
+ const route = cardsRoute(saved.filters);
+ const targetKey = cardsCheckpointKey(accountScope, route);
+ if (!checkpointMatchesRoute(saved, route) || storage.getItem(targetKey) !== null) return;
+ storage.setItem(targetKey, JSON.stringify({ ...saved, route }));
+ storage.removeItem(defaultKey);
+}
+
+export function restoreCardsCheckpoint(raw:string,accountScope:string,route:string,available:StudyCard[],events:readonly LearningEvent[],now:number){
+ const saved = readCardsCheckpoint(raw, accountScope, route, now);
+ if (!saved || !checkpointMatchesRoute(saved, route)) return null;
+ const f = saved.filters;
  const current=new Map(available.map(card=>[card.id,card]));const chosen:StudyCard[]=[];
  for(const item of saved.cards){
   if(!item||typeof item.id!=='string'||typeof item.content!=='string')return null;

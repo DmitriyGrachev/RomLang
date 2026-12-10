@@ -34,7 +34,17 @@
   backdrop-filter: blur(14px);
 }
 
-.rl-dictionary select.rl-ds-input { background: var(--rl-ds-glass); }
+.rl-dictionary select.rl-ds-input {
+  background: var(--rl-ds-surface);
+  max-width: 100%;
+}
+
+.rl-dictionary-options label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
 
 @media (prefers-reduced-transparency: reduce) {
   .rl-dictionary :is(input.rl-ds-input, select.rl-ds-input, textarea.rl-ds-input) {

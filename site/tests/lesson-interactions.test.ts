@@ -5,12 +5,14 @@ import {readFile, mkdtemp, rm} from 'node:fs/promises';
 import {register} from 'node:module';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {setImmediate as nextTurn} from 'node:timers/promises';
 import test, {before, after} from 'node:test';
 import {Children, createElement, isValidElement, type ReactElement, type ReactNode} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import type {Learning} from '../app/components/useLearning';
 import {deepChapters, deepSources} from '../lib/course/deep.ts';
-import {loadIndex} from '../lib/course/content-client.ts';
+import {loadChapter, loadIndex} from '../lib/course/content-client.ts';
+import {loadDictionaryWords} from '../lib/course/word-lookup.ts';
 import {lessonChapterId, pageHref} from '../app/shell/routing.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {emptyLessonDraft, lessonExposureKey, lessonReportBudget, lessonReportText, prepareLessonReport, readLessonExposure,
@@ -32,7 +34,7 @@ register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteraction
 const {DeepChapterView, DeepPracticeView} = await import('../app/components/DeepCourse.tsx');
 const {default: TextbookChapter} = await import('../app/components/TextbookChapter.tsx');
 const {LessonArticle} = await import('../app/screens/lesson-article.tsx');
-const {LessonRun} = await import('../app/screens/LessonFlow.tsx');
+const {default: LessonFlow, LessonRun} = await import('../app/screens/LessonFlow.tsx');
 const {LessonRoute} = await import('../app/screens/lesson-route.tsx');
 const {LessonShell} = await import('../app/ds/LessonShell.tsx');
 const {AppShell} = await import('../app/shell/AppShell.tsx');
@@ -290,6 +292,94 @@ function openPractice(learning: Learning) {
     unmount: renderer.unmount,
   };
 }
+
+test('the main lesson retries failed grammar inside word help and records the answer as assisted', async t => {
+  storage();
+  const {learning, sent, publish} = driver(original);
+  const route = LessonRoute({chapterId: original.id, learning, navigate, onClose: navigate});
+  const load = LessonFlow((Children.only(route.props.children) as ReactElement<Parameters<typeof LessonFlow>[0]>).props);
+  assert.equal(typeof load.type, 'function');
+  if (typeof load.type !== 'function') throw new Error('Expected the lesson loader');
+  const loader = mount();
+  const flow = mount();
+  t.after(() => { flow.unmount(); loader.unmount(); });
+  const fetchContent = globalThis.fetch;
+  const requests: string[] = [];
+  let a1Requests = 0;
+  t.mock.method(globalThis, 'fetch', (path: Parameters<typeof fetch>[0]) => {
+    requests.push(String(path));
+    if (String(path).endsWith('/dict/A1.json') && ++a1Requests === 1) {
+      return Promise.resolve(new Response(null, {status: 503}));
+    }
+    return fetchContent(path);
+  });
+  loader.render(load.type, load.props);
+  loader.commit();
+  await loadChapter(original.id);
+  await Promise.resolve();
+  const loaded = loader.render(load.type, load.props);
+  assert.equal(loaded.type, LessonRun);
+  const render = () => {
+    const tree = flow.render(LessonRun, loaded.props);
+    flow.commit();
+    return tree;
+  };
+  feedback(render()).onAction();
+  render();
+  await loadLessonLanguage();
+  await Promise.resolve();
+  assert.equal(requests.filter(path => path.includes('/dict/')).length, 0);
+  press(render(), 'Слова и перевод задания');
+  render();
+  await Promise.resolve();
+  assert.equal(requests.filter(path => path.includes('/dict/')).length, 4);
+  await nextTurn();
+  const helpCount = sent.filter(event => event.payload.action === 'help').length;
+  assert.equal(helpCount, 1);
+  press(render(), 'Повторить загрузку грамматики');
+  render();
+  await loadDictionaryWords();
+  await Promise.resolve();
+  const tree = render();
+  const panel = find(tree, node => node.type === LessonLanguageHelp);
+  assert.equal(a1Requests, 2);
+  assert.equal(sent.filter(event => event.payload.action === 'help').length, helpCount);
+  assert.match(renderToStaticMarkup(panel), /citește<\/span><\/dt><dd>[^]*cití · IV спр\./);
+  const choice = find(tree, node => node.type === ChoiceOptions);
+  (choice.props.onSelect as (index: number) => void)((choice.props.options as string[]).indexOf('Ana'));
+  feedback(render()).onAction();
+  assert.equal(sent.at(-1)?.payload.assisted, true);
+  publish();
+  assert.equal(chapterLearningState(original, learning.snapshot.study).independentObjectives, 0);
+});
+
+test('the student plural stays hidden in the grammar and word note for the actual gap exercise', async () => {
+  const chapter = deepChapters.find(entry => entry.id === 'G.A1.04')!;
+  const exercise = chapter.exercises.find(item => item.prompt.includes('un student') && item.answers.includes('studenți'))!;
+  const help = lessonLanguageHelp(exercise, chapter.id, await loadLessonLanguage());
+  assert(help);
+  const dictionary = await loadDictionaryWords();
+  const markup = renderToStaticMarkup(LessonLanguageHelp({help, dictionary, exercise}));
+  assert.match(markup, /studént · м\. р\. · мн\. ч\. …/);
+  assert.match(markup, /Формы: un student \/ doi …/);
+  assert.doesNotMatch(markup, /studenți/iu);
+});
+
+test('choice word help masks notes for both Ana and citește', async () => {
+  const exercise = original.exercises.find(item => item.id === 'G.A0.01.practice.intro.03')!;
+  const help = lessonLanguageHelp(exercise, original.id, await loadLessonLanguage());
+  assert(help);
+  const dictionary = await loadDictionaryWords();
+  const markup = renderToStaticMarkup(LessonLanguageHelp({help, dictionary, exercise}));
+  const notes = [...markup.matchAll(/<p class="ro-lookup-note">(.*?)<\/p>/g)].map(match => match[1]);
+  assert.equal(notes.length, 2);
+  assert.match(notes[0], /Женское имя\. В … este aici именно …/u);
+  assert.match(notes[1], /Dan … — Дан читает/u);
+  assert.doesNotMatch(notes.join(' '), /\bAna\b|citește/iu);
+  assert.equal(renderToStaticMarkup(LessonLanguageHelp({
+    help, dictionary, exercise: {...exercise, answers: ['Ana']},
+  })), markup);
+});
 
 test('PracticeRun and LessonRun send matching help, attempt and review payloads across reopen and changed receipts', async () => {
   storage();

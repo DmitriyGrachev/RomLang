@@ -1,6 +1,9 @@
 import {loadSearch} from '../../lib/course/content-client.ts';
 import type {DeepExercise} from '../../lib/course/deep-types.ts';
 import {createGlossaryMatcher} from '../../lib/course/glossary-match.ts';
+import {lessonAnswerMask} from '../../lib/course/lesson-word-help.ts';
+import type {WordEntry} from '../../lib/course/types.ts';
+import {lookupLexiconGrammar} from '../../lib/course/word-lookup.ts';
 import {RomanianText} from '../ds/RomanianText.tsx';
 
 export function LessonPrompt({text}: {text: string}) {
@@ -30,7 +33,12 @@ export function lessonLanguageHelp(exercise: DeepExercise, chapterId: string, ma
   if (support.words.length || support.phrases.length || translation) return {...support, translation};
 }
 
-export function LessonLanguageHelp({help}: {help: Help}) {
+export function LessonLanguageHelp({help, dictionary, exercise}: {
+  help: Help;
+  dictionary?: readonly WordEntry[];
+  exercise?: Pick<DeepExercise, 'kind' | 'choices' | 'answers'>;
+}) {
+  const mask = lessonAnswerMask((exercise?.kind === 'choice' ? exercise.choices : exercise?.answers) ?? []);
   return <div className="rl-lesson-hint">
     {help.translation && <p>{help.translation}</p>}
     {help.phrases.length > 0 && <dl className="rl-lesson-vocabulary" aria-label="Перевод фраз">
@@ -40,12 +48,16 @@ export function LessonLanguageHelp({help}: {help: Help}) {
       </div>)}
     </dl>}
     {help.words.length > 0 && <dl className="rl-lesson-vocabulary" aria-label="Значения слов">
-      {help.words.map(({surface, entry}) => <div key={surface}>
-        <dt><RomanianText>{surface}</RomanianText></dt>
-        <dd>{entry.ru}{entry.meaningKind === 'lemma' && <p>Значение основы «{entry.lemma}»</p>}
-          {entry.note && <p className="ro-lookup-note">{entry.note}</p>}
-        </dd>
-      </div>)}
+      {help.words.map(({surface, entry}) => {
+        const grammar = dictionary && lookupLexiconGrammar(entry, dictionary);
+        return <div key={surface}>
+          <dt><RomanianText>{surface}</RomanianText></dt>
+          <dd>{entry.ru}{entry.meaningKind === 'lemma' && entry.lemma && <p>Значение основы «{mask.text(entry.lemma)}»</p>}
+            {grammar && <p>{mask.grammar(grammar)}</p>}
+            {entry.note && <p className="ro-lookup-note">{mask.text(entry.note)}</p>}
+          </dd>
+        </div>;
+      })}
     </dl>}
   </div>;
 }
