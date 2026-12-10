@@ -1,3 +1,6 @@
+import {loadDictionary} from './content-client.ts';
+import type {RomanianGlossaryEntry} from './glossary-match.ts';
+import {lexiconLookupKey} from './lexicon.ts';
 import type {Level, WordEntry} from './types.ts';
 
 export const dictionaryLevels: readonly Level[] = ['A1', 'A2', 'B1', 'B2'];
@@ -25,4 +28,17 @@ export function createWordLookup(loadDictionary: LoadDictionary) {
       .catch(error => { pending = undefined; throw error; });
     return pending;
   };
+}
+
+export const loadDictionaryWords = createWordLookup(loadDictionary);
+
+export function lookupLexiconGrammar(entry: RomanianGlossaryEntry, words: readonly WordEntry[]): string | undefined {
+  const lemma = lexiconLookupKey(entry.lemma ?? entry.word);
+  const matches = words.filter(word => word.lexGrammar && (
+    lexiconLookupKey(word.lexLemma ?? word.word) === lemma || (!entry.lemma && lexiconLookupKey(word.word) === lemma)
+  ));
+  const exact = new Set(matches.filter(word => word.ru === entry.ru).map(word => word.lexGrammar));
+  if (exact.size === 1) return [...exact][0];
+  const lines = new Set(matches.map(word => word.lexGrammar));
+  if (lines.size === 1) return [...lines][0];
 }

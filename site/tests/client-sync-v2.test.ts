@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {AccountScopeError, assertLearningAccountScope, learningAccountScope, learningStateETag} from '../lib/course/account-scope.ts';
-import {cardsCheckpointKey, collectCards, createCardsCheckpoint, initialCardFilters, restoreCardsCheckpoint} from '../lib/course/cards.ts';
+import {cardsCheckpointKey, collectCards, createCardsCheckpoint, initialCardFilters, migrateDefaultCardsCheckpoint, restoreCardsCheckpoint} from '../lib/course/cards.ts';
 import {createLearningSyncV2} from '../lib/course/client-sync-v2.ts';
 import {dailyStudyActivity} from '../lib/course/daily-study.ts';
 import {catalog, courseVersion} from '../lib/course/data.ts';
@@ -518,8 +518,9 @@ test('offline upgrade saves receipts for active word and ending checkpoints', as
   const {accepted} = await postEventsV2(remote.store, 'learner', catalog, {baseRevision: 0, events}, at);
   const {envelope} = await getStateV2(remote.store, 'learner', catalog);
   const cards = collectCards([], envelope.state.customCards);
+  const wordRoute = 'all~recall';
   const wordCheckpoint = JSON.stringify({
-    ...createCardsCheckpoint(scope, '', {...initialCardFilters(), mode: 'recall'}, cards, started), eventIds: ['word'],
+    ...createCardsCheckpoint(scope, '', initialCardFilters(wordRoute), cards, started), eventIds: ['word'],
   });
   const endingCheckpoint = JSON.stringify({
     group: 'all', scope: 'all', started, ids: endings.map(card => card.id), events: ['ending'],
@@ -535,6 +536,7 @@ test('offline upgrade saves receipts for active word and ending checkpoints', as
     key: (i: number) => [...session.keys()][i] ?? null,
     getItem: (key: string) => session.get(key) ?? null,
     setItem: (key: string, value: string) => {session.set(key, value)},
+    removeItem: (key: string) => {session.delete(key)},
   };
   const legacy = createBrowserRecovery(storage, scope);
   legacy.write({confirmed: accepted.map(({id, type, at, payload}) => ({id, type, at, payload})), pending: []});
@@ -545,7 +547,10 @@ test('offline upgrade saves receipts for active word and ending checkpoints', as
   assert.deepEqual((await remote.cache().readReceipts()).map(event => event.id), ['word', 'ending']);
 
   const reloaded = remote.client();
-  const word = restoreCardsCheckpoint(wordCheckpoint, scope, '', cards, await reloaded.receipts(['word']), Date.parse(at));
+  migrateDefaultCardsCheckpoint(storage, scope, Date.parse(at));
+  const migrated = storage.getItem(cardsCheckpointKey(scope, wordRoute));
+  assert(migrated);
+  const word = restoreCardsCheckpoint(migrated, scope, wordRoute, cards, await reloaded.receipts(['word']), Date.parse(at));
   const ending = restoreEndingCheckpoint(endingCheckpoint, await reloaded.receipts(['ending']), Date.parse(at));
   assert.equal(word?.outcomes[0].correct, true);
   assert.deepEqual(ending?.round.pending, [endings[1].id]);
@@ -645,7 +650,8 @@ test('rounds recover exact receipts with pending overlay after activity on anoth
   await sync.retry();
   const cards = collectCards([], sync.getState().snapshot.customCards);
   const started = Date.parse(remote.now());
-  const saved = createCardsCheckpoint(remote.scope, '', {...initialCardFilters(), mode: 'recall'}, cards, started);
+  const wordRoute = 'all~recall';
+  const saved = createCardsCheckpoint(remote.scope, wordRoute, initialCardFilters(wordRoute), cards, started);
   const endings = [...endingCardMap.values()].slice(0, 2);
   const original = sync.send('endingReview', {cardId: endings[0].id, answer: endings[0].answers[0]});
   await sync.retry();
@@ -664,7 +670,7 @@ test('rounds recover exact receipts with pending overlay after activity on anoth
 
   const receipts = await reloaded.receipts([first.id, pending.id]);
   const round = restoreCardsCheckpoint(JSON.stringify({...saved, eventIds: [first.id, pending.id]}),
-    remote.scope, '', cards, receipts, Date.parse(remote.now()));
+    remote.scope, wordRoute, cards, receipts, Date.parse(remote.now()));
   assert.deepEqual(round?.outcomes.map(result => result.correct), [false, true]);
   const ending = restoreEndingCheckpoint(JSON.stringify({
     group: 'all', scope: 'all', started, ids: endings.map(card => card.id), events: [original.id],

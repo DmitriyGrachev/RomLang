@@ -1,26 +1,25 @@
 import type { ContentIndex, TodayProjection } from '../content-client.ts';
 import { bucharestDay, DAILY_STUDY_TIME_ZONE, shiftCalendarDay } from '../daily-event.ts';
 import { fold } from '../engine.ts';
-import { courseContinuation } from '../next-action.ts';
+import type { LexLevel, LexTheme } from '../lexicon.ts';
 import type { Level, Snapshot, WordEntry } from '../types.ts';
 import { wordReviewKey } from '../word-memory.ts';
 
 export const dictionaryLevels = ['A1', 'A2', 'B1', 'B2'] as const satisfies readonly Level[];
+
+export function dictionaryWordLevel(word: Pick<Partial<WordEntry>, 'level' | 'moduleId'>): LexLevel | undefined {
+  return word.level ?? dictionaryLevels.find(level => word.moduleId?.startsWith(level + '.'));
+}
 
 export function dictionaryTopics(words: readonly WordEntry[], index?: ContentIndex) {
   const titles = new Map(index?.modules.map(({ id, title }) => [id, title]));
   for (const { id, level, title } of index?.academy ?? []) {
     titles.set(`${level}.ACA.${id.split('.').at(-1)}`, title);
   }
-  return [...new Set(words.map(word => word.moduleId))].map(id => ({
+  return [...new Set(words.map(word => word.moduleId))].filter(id => id.split('.')[1] !== 'LX').map(id => ({
     id,
     title: titles.has(id) ? `${id} · ${titles.get(id)}` : id,
   }));
-}
-
-export function dictionaryLevel(projection: TodayProjection, history: Snapshot['study']): Level {
-  const level = courseContinuation({ study: history }, projection)?.chapter.level;
-  return level && level !== 'A0' ? level : 'A1';
 }
 
 export function dictionaryChapter(projection: TodayProjection, lessonId?: string) {
@@ -95,4 +94,20 @@ export function filterDictionaryRows(
     if (filter === 'due' && dictionaryDeadlines(row.id, wordReviews).earliest > now) return false;
     return !folded || fold([row.word, row.ru, row.en, row.productive].join(' ')).includes(folded);
   });
+}
+
+/** Counts for each facet use the other facet and the existing search and deck filters. */
+export function dictionaryFacets(rows: readonly DictionaryRow[], level?: LexLevel, theme?: LexTheme) {
+  const levels = new Map<LexLevel, number>();
+  const themes = new Map<LexTheme, number>();
+  const matches: DictionaryRow[] = [];
+  for (const row of rows) {
+    const rowLevel = dictionaryWordLevel(row);
+    const levelMatches = !level || level === rowLevel;
+    const themeMatches = !theme || theme === row.theme;
+    if (rowLevel && themeMatches) levels.set(rowLevel, (levels.get(rowLevel) ?? 0) + 1);
+    if (row.theme && levelMatches) themes.set(row.theme, (themes.get(row.theme) ?? 0) + 1);
+    if (levelMatches && themeMatches) matches.push(row);
+  }
+  return { matches, levels, themes };
 }
