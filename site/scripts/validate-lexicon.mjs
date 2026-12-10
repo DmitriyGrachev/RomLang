@@ -145,13 +145,14 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
 
   for (const {name, data} of files) {
     const stem = name.replace(/\.json$/, '');
-    const isBatch = /^cards-\d{2}$/.test(stem);
-    // Level files {level, entries} hold new words of one level; cards-NN files are plain arrays of enrichments of any level.
-    const fileLevel = isBatch ? undefined : stem;
-    if (!isBatch && !LEVELS.includes(stem)) { errors.push(`${name}: file name must be one of ${LEVELS.join(', ')} or cards-NN`); continue; }
-    if (!isBatch && data?.level !== fileLevel) errors.push(`${name}: "level" must be ${fileLevel}`);
-    const list = isBatch ? data : data?.entries;
-    if (!Array.isArray(list)) { errors.push(isBatch ? `${name}: must be an array of entries` : `${name}: "entries" must be an array`); continue; }
+    const isEnrichmentBatch = /^cards-\d{2}$/.test(stem);
+    const batchLevel = /^(A0|A1|A2|B1|B2)-\d{2}$/.exec(stem)?.[1];
+    const isArrayFile = isEnrichmentBatch || batchLevel !== undefined;
+    const fileLevel = isEnrichmentBatch ? undefined : batchLevel ?? stem;
+    if (fileLevel && !LEVELS.includes(fileLevel)) { errors.push(`${name}: expected a level, <level>-NN or cards-NN`); continue; }
+    if (!isArrayFile && data?.level !== fileLevel) errors.push(`${name}: "level" must be ${fileLevel}`);
+    const list = isArrayFile ? data : data?.entries;
+    if (!Array.isArray(list)) { errors.push(isArrayFile ? `${name}: must be an array of entries` : `${name}: "entries" must be an array`); continue; }
     list.forEach((entry, index) => {
       const label = `${name}[${index}] ${entry?.id ?? '?'}`;
       const error = message => errors.push(`${label}: ${message}`);
@@ -172,7 +173,7 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
       if (!POS.includes(entry.pos)) error(`pos «${entry.pos}» is not in the closed list`);
       if (!LEVELS.includes(entry.level)) error(`level «${entry.level}» is not in the closed list`);
       if (!THEMES.includes(entry.theme)) error(`theme «${entry.theme}» is not in the closed list`);
-      if (!isBatch && entry.level !== fileLevel) error(`level «${entry.level}» does not match the file ${fileLevel}`);
+      if (fileLevel && entry.level !== fileLevel) error(`level «${entry.level}» does not match the file ${fileLevel}`);
       for (const field of ['id', 'lemma', 'stress', 'ru']) if (!nonEmpty(entry[field])) error(`missing «${field}»`);
       if (!nonEmpty(entry.example?.ro) || !nonEmpty(entry.example?.ru)) error('missing example.ro / example.ru');
       else {
@@ -194,7 +195,8 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
       if (seenIds.has(entry.id)) error('duplicate id');
       seenIds.add(entry.id);
       const isNew = entry.id.startsWith('LX.');
-      if (isBatch && isNew) error('cards-NN files hold enrichments of existing cards, not new LX entries');
+      if (isEnrichmentBatch && isNew) error('cards-NN files hold enrichments of existing cards, not new LX entries');
+      if (batchLevel && !isNew) error('new-lemma batch requires an LX id');
       if (entry.alsoIds !== undefined) {
         if (!Array.isArray(entry.alsoIds) || !entry.alsoIds.every(nonEmpty)) error('alsoIds must be an array of strings');
         else if (isNew) error('alsoIds is allowed only on enrichments of existing cards');

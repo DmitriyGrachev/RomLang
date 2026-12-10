@@ -36,5 +36,8 @@ export function loadDeepChapters(root = siteRoot) {
 }
 
 export function loadLexiconFiles(dir = path.join(siteRoot, 'content', 'lexicon')) {
-  return fs.readdirSync(dir).filter(name => name.endsWith('.json')).sort().map(name => ({name, data: readJson(path.join(dir, name))}));
+  const isLevelFile = name => LEVELS.includes(path.basename(name, '.json'));
+  return fs.readdirSync(dir).filter(name => name.endsWith('.json')).sort((a, b) =>
+    Number(isLevelFile(b)) - Number(isLevelFile(a)) || a.localeCompare(b, 'en', {numeric: true})
+  ).map(name => ({name, data: readJson(path.join(dir, name))}));
 }

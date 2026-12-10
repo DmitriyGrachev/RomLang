@@ -14,6 +14,34 @@ import lexA1 from '../../content/lexicon/A1.json' with {type:'json'};
 import lexA2 from '../../content/lexicon/A2.json' with {type:'json'};
 import lexB1 from '../../content/lexicon/B1.json' with {type:'json'};
 import lexB2 from '../../content/lexicon/B2.json' with {type:'json'};
+import lexA0Batch01 from '../../content/lexicon/A0-01.json' with {type:'json'};
+import lexA0Batch02 from '../../content/lexicon/A0-02.json' with {type:'json'};
+import lexA0Batch03 from '../../content/lexicon/A0-03.json' with {type:'json'};
+import lexA1Batch01 from '../../content/lexicon/A1-01.json' with {type:'json'};
+import lexA1Batch02 from '../../content/lexicon/A1-02.json' with {type:'json'};
+import lexA1Batch03 from '../../content/lexicon/A1-03.json' with {type:'json'};
+import lexA1Batch04 from '../../content/lexicon/A1-04.json' with {type:'json'};
+import lexA2Batch01 from '../../content/lexicon/A2-01.json' with {type:'json'};
+import lexA2Batch02 from '../../content/lexicon/A2-02.json' with {type:'json'};
+import lexA2Batch03 from '../../content/lexicon/A2-03.json' with {type:'json'};
+import lexA2Batch04 from '../../content/lexicon/A2-04.json' with {type:'json'};
+import lexA2Batch05 from '../../content/lexicon/A2-05.json' with {type:'json'};
+import lexA2Batch06 from '../../content/lexicon/A2-06.json' with {type:'json'};
+import lexB1Batch01 from '../../content/lexicon/B1-01.json' with {type:'json'};
+import lexB1Batch02 from '../../content/lexicon/B1-02.json' with {type:'json'};
+import lexB1Batch03 from '../../content/lexicon/B1-03.json' with {type:'json'};
+import lexB1Batch04 from '../../content/lexicon/B1-04.json' with {type:'json'};
+import lexB1Batch05 from '../../content/lexicon/B1-05.json' with {type:'json'};
+import lexB1Batch06 from '../../content/lexicon/B1-06.json' with {type:'json'};
+import lexB1Batch07 from '../../content/lexicon/B1-07.json' with {type:'json'};
+import lexB1Batch08 from '../../content/lexicon/B1-08.json' with {type:'json'};
+import lexB2Batch01 from '../../content/lexicon/B2-01.json' with {type:'json'};
+import lexB2Batch02 from '../../content/lexicon/B2-02.json' with {type:'json'};
+import lexB2Batch03 from '../../content/lexicon/B2-03.json' with {type:'json'};
+import lexB2Batch04 from '../../content/lexicon/B2-04.json' with {type:'json'};
+import lexB2Batch05 from '../../content/lexicon/B2-05.json' with {type:'json'};
+import lexB2Batch06 from '../../content/lexicon/B2-06.json' with {type:'json'};
+import lexB2Batch07 from '../../content/lexicon/B2-07.json' with {type:'json'};
 import cards01 from '../../content/lexicon/cards-01.json' with {type:'json'};
 import cards02 from '../../content/lexicon/cards-02.json' with {type:'json'};
 import cards03 from '../../content/lexicon/cards-03.json' with {type:'json'};
@@ -32,7 +60,38 @@ import {examPaperRegistry,examProfile,examProfileRegistry} from './exams.ts';
 import type {LevelContent,Module,Lesson,ExerciseItem,PracticeTopic,WordRecallItem,LifeContent,TheorySupplement,LessonAudit,ExamB2} from './types.ts';
 import {withGradingData} from './records.ts';
 export {courseVersion} from './version.ts';
-const lexiconEntries=[...[lexA0,lexA1,lexA2,lexB1,lexB2].flatMap(file=>file.entries),...[cards01,cards02,cards03,cards04,cards05,cards06,cards07,cards08].flat()] as unknown as LexEntry[];
+export const lexiconBatches = {
+  'A0-01': lexA0Batch01,
+  'A0-02': lexA0Batch02,
+  'A0-03': lexA0Batch03,
+  'A1-01': lexA1Batch01,
+  'A1-02': lexA1Batch02,
+  'A1-03': lexA1Batch03,
+  'A1-04': lexA1Batch04,
+  'A2-01': lexA2Batch01,
+  'A2-02': lexA2Batch02,
+  'A2-03': lexA2Batch03,
+  'A2-04': lexA2Batch04,
+  'A2-05': lexA2Batch05,
+  'A2-06': lexA2Batch06,
+  'B1-01': lexB1Batch01,
+  'B1-02': lexB1Batch02,
+  'B1-03': lexB1Batch03,
+  'B1-04': lexB1Batch04,
+  'B1-05': lexB1Batch05,
+  'B1-06': lexB1Batch06,
+  'B1-07': lexB1Batch07,
+  'B1-08': lexB1Batch08,
+  'B2-01': lexB2Batch01,
+  'B2-02': lexB2Batch02,
+  'B2-03': lexB2Batch03,
+  'B2-04': lexB2Batch04,
+  'B2-05': lexB2Batch05,
+  'B2-06': lexB2Batch06,
+  'B2-07': lexB2Batch07,
+};
+
+const lexiconEntries=[...[lexA0,lexA1,lexA2,lexB1,lexB2].flatMap(file=>file.entries),...Object.values(lexiconBatches).flat(),...[cards01,cards02,cards03,cards04,cards05,cards06,cards07,cards08].flat()] as unknown as LexEntry[];
 const foundations=[a1,a2,b1,b2] as unknown as LevelContent[];
 export const levels=foundations.map(base=>{
  const added=depthContent.find(content=>content.level===base.level)!;
