@@ -62563,7 +62563,7 @@
     },
     {
       "word": "într-un",
-      "ru": "в один; в какой-либо — мужской / средний род",
+      "ru": "в (перед неопределённым существительным мужского или среднего рода ед. числа), например într-un sat",
       "note": "",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
@@ -62745,7 +62745,7 @@
     },
     {
       "word": "interpretat",
-      "ru": "истолкованный; в am interpretat — истолковал(а)",
+      "ru": "причастие a interpreta «толковать»; в finalul este interpretat — финал истолкован",
       "note": "",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
@@ -62766,7 +62766,7 @@
     },
     {
       "word": "reușește",
-      "ru": "удаётся; он / она успешно делает",
+      "ru": "ему или ей удаётся; форма третьего лица ед. числа a reuși",
       "note": "",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
@@ -62829,14 +62829,14 @@
     },
     {
       "word": "ca",
-      "ru": "как; в ca … să — вводит цель / зависимую конструкцию",
+      "ru": "как, в качестве; interpretat ca — истолкованный как",
       "note": "",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
     },
     {
       "word": "creeze",
-      "ru": "в să creeze — чтобы он / она / они создали",
+      "ru": "форма a crea в третьем лице conjunctiv; в reușește să creeze — ему или ей удаётся создать",
       "note": "",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
@@ -62920,7 +62920,7 @@
     },
     {
       "word": "intenționat",
-      "ru": "намеренно",
+      "ru": "в a intenționat — он или она намеревался(-ась), задумал(а). Как наречие — намеренно",
       "note": "",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
@@ -62976,7 +62976,7 @@
     },
     {
       "word": "așteptam",
-      "ru": "я ждал(а); мы ждали — imperfect",
+      "ru": "в mă așteptam — я ожидал(а); в ne așteptam — мы ожидали; imperfect от a se aștepta",
       "note": "",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
@@ -63101,8 +63101,57 @@
       "source": "content/deep/B2.json"
     },
     {
+      "word": "susține",
+      "ru": "поддерживает; в susține lectura — подкрепляет прочтение",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "cadru",
+      "ru": "кадр; în cadru — в кадре",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "montaj",
+      "ru": "монтаж, соединение кадров",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "avertisment",
+      "ru": "предупреждение",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "suspans",
+      "ru": "напряжённое ожидание",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "compatibile",
+      "ru": "совместимые (женский или средний род мн. числа)",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "toți",
+      "ru": "все (мужской род мн. числа)",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
       "word": "prezentat",
-      "ru": "представленный; в a prezentat — представил(а)",
+      "ru": "причастие a prezenta «представлять»; в am prezentat — я выступил(а) или мы выступили по контексту",
       "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
@@ -63123,7 +63172,7 @@
     },
     {
       "word": "avut",
-      "ru": "в am avut — имел(а); у меня было",
+      "ru": "причастие a avea «иметь»; в am avut timp — у меня или у нас было время",
       "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
@@ -63144,7 +63193,7 @@
     },
     {
       "word": "trimis",
-      "ru": "отправленный; в a trimis — отправил(а)",
+      "ru": "причастие a trimite «отправлять»; в a trimis — он или она отправил(а)",
       "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
@@ -63165,7 +63214,7 @@
     },
     {
       "word": "îl",
-      "ru": "его; клитик прямого дополнения мужского рода единственного числа",
+      "ru": "его; краткое прямое дополнение для мужского или среднего рода ед. числа",
       "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
@@ -63249,7 +63298,7 @@
     },
     {
       "word": "menține",
-      "ru": "сохраняет; поддерживает",
+      "ru": "поддерживает, сохраняет; se menține — сохраняется",
       "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
@@ -63305,7 +63354,7 @@
     },
     {
       "word": "căruia",
-      "ru": "которому; которого — по позиции и роли",
+      "ru": "которому (самостоятельная форма дательного мужского или среднего рода ед. числа); которого в других конструкциях",
       "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
@@ -63319,7 +63368,7 @@
     },
     {
       "word": "analizat",
-      "ru": "проанализированный; в am analizat — проанализировал(а)",
+      "ru": "причастие a analiza «анализировать»; в am analizat — я проанализировал(а) или мы проанализировали",
       "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
@@ -63382,14 +63431,14 @@
     },
     {
       "word": "ajuns",
-      "ru": "прибывший; в am ajuns — я прибыл(а)",
+      "ru": "причастие a ajunge «прибывать, достигать»; в am ajuns la un acord — я достиг(ла) или мы достигли соглашения",
       "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Ambii",
-      "ru": "оба — мужской род",
+      "ru": "оба (мужской род мн. числа); ambele — обе, оба для женского или среднего рода мн. числа",
       "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
@@ -63466,7 +63515,7 @@
     },
     {
       "word": "verificării",
-      "ru": "проверки; проверке",
+      "ru": "проверки (родительный), проверке (дательный)",
       "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
@@ -63551,6 +63600,34 @@
     {
       "word": "proiectul",
       "ru": "проект (определённая форма)",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "deciseserăm",
+      "ru": "мы уже приняли решение к прошлому моменту",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "anexă",
+      "ru": "приложение к документу",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "raportului",
+      "ru": "отчёта или отчёту; conform raportului — согласно отчёту",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "responsabilitatea",
+      "ru": "ответственность в определённой форме; ne asumăm responsabilitatea — берём на себя ответственность",
       "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
@@ -120231,120 +120308,330 @@
     },
     {
       "word": "Povestea se desfășoară într-un sat.",
-      "ru": "История разворачивается в деревне",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "История разворачивается в деревне.",
+      "note": "Se desfășoară сообщает место действия, а într-un sat оставляет деревню без имени.",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Scena sugerează izolarea personajului.",
-      "ru": "Сцена позволяет предположить изоляцию персонажа.",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Сцена наводит на мысль об изоляции персонажа.",
+      "note": "Sugerează предлагает возможное прочтение сцены и оставляет открытым вопрос об авторском замысле.",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Filmul l-aș recomanda celor răbdători.",
-      "ru": "Фильм я бы рекомендовал терпеливым",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Фильм я бы рекомендовал терпеливым зрителям.",
+      "note": "У film средний род, поэтому вынесенное filmul подхватывает l- перед aș. Celor răbdători указывает, кому подходит фильм.",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Cartea aș recomanda-o cititorilor curioși.",
-      "ru": "Книгу я бы рекомендовал любознательным",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Книгу я бы рекомендовал любознательным читателям.",
+      "note": "У carte женский род, поэтому o ставится после recomanda. Дательный cititorilor называет получателей рекомендации.",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Din punctul meu de vedere, ritmul este lent.",
-      "ru": "С моей точки зрения темп медленный",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "С моей точки зрения, темп медленный.",
+      "note": "Din punctul meu de vedere относит суждение о темпе к личному восприятию говорящего.",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Finalul poate fi interpretat ca o întrebare.",
-      "ru": "Финал можно истолковать как вопрос",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Финал можно истолковать как вопрос.",
+      "note": "Poate fi показывает возможность такого прочтения, а ca вводит его содержание.",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Autorul reușește să creeze tensiune.",
-      "ru": "Автору удаётся создать напряжение",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Автору удаётся создать напряжение.",
+      "note": "Reușește оценивает результат, а să creeze называет действие, которое выполняет автор.",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Filmul se adresează celor care preferă observația.",
-      "ru": "Фильм адресован тем, кто предпочитает наблюдение",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Фильм адресован тем, кто предпочитает наблюдение.",
+      "note": "Celor стоит в дательном после se adresează, а care вводит характеристику аудитории.",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Prima recenzie apreciază lumina, iar a doua critică ritmul.",
-      "ru": "Первая рецензия положительно оценивает свет, а вторая критикует ритм.",
+      "ru": "Первая рецензия хвалит освещение, а вторая критикует темп.",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Scena durează trei minute.",
+      "ru": "Сцена длится три минуты.",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Scena poate sugera singurătatea.",
+      "ru": "Сцена может навести на мысль об одиночестве.",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Dialogul contribuie la atmosferă.",
+      "ru": "Диалог помогает создать атмосферу.",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Personajul principal este descris indirect.",
+      "ru": "Главный персонаж описан косвенно.",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Muzica este folosită rar.",
+      "ru": "Музыка используется редко.",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Nu este doar un rezumat, ci și o interpretare.",
+      "ru": "Это не только пересказ, но и интерпретация.",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Acest detaliu susține lectura mea.",
+      "ru": "Эта деталь служит доводом в пользу моего прочтения.",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Ritmul este mai lent decât mă așteptam.",
+      "ru": "Темп медленнее, чем я ожидал.",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Scenariul diferă de roman.",
+      "ru": "Сценарий отличается от романа.",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Reacția mea nu reprezintă toți spectatorii.",
+      "ru": "Моя реакция не отражает мнения всех зрителей.",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a diferi de",
+      "ru": "отличаться от",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "în ansamblu",
+      "ru": "в целом",
+      "note": "",
+      "scope": "G.B2.31",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "per total",
+      "ru": "в целом, если подвести итог",
       "note": "",
       "scope": "G.B2.31",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Când am prezentat, noi verificaserăm datele.",
-      "ru": "Когда мы выступили, данные уже проверили",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Когда мы выступили, мы уже проверили данные.",
+      "note": "Verificaserăm отмечает проверку, завершившуюся раньше выступления, и согласуется с noi.",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Dacă am fi avut timp, am fi testat varianta.",
-      "ru": "Если бы было время, мы бы испытали вариант",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Если бы у нас было время, мы бы испытали вариант.",
+      "note": "Am fi testat называет воображаемый результат при другом прошлом условии.",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Contractul mi l-a trimis ieri.",
-      "ru": "Договор он прислал мне вчера",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Договор он прислал мне вчера.",
+      "note": "Mi обозначает получателя, а l- подхватывает contractul и примыкает к вспомогательному a.",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Harta mi-a trimis-o ieri.",
-      "ru": "Карту он прислал мне вчера",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Карту он прислал мне вчера.",
+      "note": "O относится к карте женского рода и идёт после trimis. Mi соединяется с a дефисом.",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Autoarea al cărei raport îl cităm participă.",
-      "ru": "Автор-женщина, чей отчёт цитируем, участвует",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Автор, чей отчёт мы цитируем, участвует.",
+      "note": "Al согласуется с raport среднего рода единственного числа, а cărei отсылает к autoarea.",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Colegul căruia i-am răspuns revine.",
-      "ru": "Коллега, которому я ответил, возвращается",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Коллега, которому я ответил, возвращается.",
+      "note": "Căruia отвечает на «кому?» и указывает на того же коллегу, что и короткое i-.",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Datele sugerează o îmbunătățire.",
       "ru": "Данные позволяют предположить улучшение.",
-      "note": "Целая фраза из разобранного примера.",
+      "note": "Sugerează ограничивает силу вывода: наблюдения поддерживают предположение об улучшении.",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
     },
     {
       "word": "Nu știm dacă efectul se menține.",
-      "ru": "Мы не знаем, сохраняется ли эффект",
-      "note": "Целая фраза из разобранного примера.",
+      "ru": "Мы не знаем, сохраняется ли эффект.",
+      "note": "Dacă вводит зависимый вопрос о сохранении эффекта и переводится словом «ли».",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Propunerile au fost analizate.",
+      "ru": "Предложения проанализировали.",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Deși costul e mare, testul rămâne necesar.",
+      "ru": "Хотя расходы велики, испытание остаётся необходимым.",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Vă propun să comparăm două variante.",
+      "ru": "Предлагаю вам сравнить вместе два варианта.",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am ajuns la un acord provizoriu.",
+      "ru": "Мы достигли предварительного соглашения.",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Ambele surse indică aceeași dată.",
+      "ru": "Оба источника указывают одну и ту же дату.",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Conform raportului, lipsesc două valori.",
+      "ru": "Согласно отчёту, отсутствуют два значения.",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Vă rog să mi-l trimiteți.",
+      "ru": "Прошу вас прислать его мне.",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Nu mi-l trimiteți fără anexă!",
+      "ru": "Не присылайте мне его без приложения!",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Este posibil să fi dispărut.",
+      "ru": "Возможно, он исчез.",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Ne asumăm responsabilitatea verificării.",
+      "ru": "Мы берём на себя ответственность за проверку.",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Nu respingem scopul, ci metoda.",
+      "ru": "Мы отвергаем не цель, а метод.",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Nu se precizează cât costă proiectul.",
+      "ru": "Не уточняется, сколько стоит проект.",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ne-a înmânat-o",
+      "ru": "он или она передал(а) её нам; o относится к предмету женского рода",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a omite",
+      "ru": "пропускать, опускать; причастие omis",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "acord provizoriu",
+      "ru": "предварительное соглашение",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "cât costă",
+      "ru": "сколько стоит",
+      "note": "",
+      "scope": "G.B2.32",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "prin urmare",
+      "ru": "следовательно, таким образом",
+      "note": "",
       "scope": "G.B2.32",
       "source": "content/deep/B2.json"
     },
