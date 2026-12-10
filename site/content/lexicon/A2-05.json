@@ -1065,7 +1065,8 @@
     "example": {
       "ro": "Cumpărătorul a cerut bonul.",
       "ru": "Покупатель попросил чек."
-    }
+    },
+    "note": "Женская форма — cumpărătoare."
   },
   {
     "id": "LX.A2.0501",

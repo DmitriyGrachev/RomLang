@@ -339,6 +339,12 @@ test('mouse is monosyllabic despite its silent final e', () => {
   assert.equal(errors.length, 1);
 });
 
+test('site is monosyllabic despite its silent final e', () => {
+  const errors: string[] = [];
+  checkStress({lemma: 'site', stress: 'site', pos: 'noun'}, (message: string) => errors.push(message));
+  assert.deepEqual(errors, []);
+});
+
 test('vin as a noun has its own entry alongside the original form of veni', () => {
   const wine = wordMap.get('LX.A1.0174')!;
   const verbForm = wordMap.get('ACA.A1.15.w8')!;

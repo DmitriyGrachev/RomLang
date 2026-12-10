@@ -1,1 +1,2112 @@
-[]
+[
+  {
+    "id": "LX.B1.0553",
+    "lemma": "pentagon",
+    "stress": "pentagón",
+    "ru": "пятиугольник",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "n",
+      "plural": "pentagoane",
+      "definite": "pentagonul"
+    },
+    "example": {
+      "ro": "Un pentagon are cinci laturi.",
+      "ru": "У пятиугольника пять сторон."
+    }
+  },
+  {
+    "id": "LX.B1.0554",
+    "lemma": "segment",
+    "stress": "segmént",
+    "ru": "отрезок; участок, сегмент",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "n",
+      "plural": "segmente",
+      "definite": "segmentul"
+    },
+    "example": {
+      "ro": "Am măsurat segmentul dintre punctele A și B.",
+      "ru": "Я измерил отрезок между точками A и B."
+    }
+  },
+  {
+    "id": "LX.B1.0555",
+    "lemma": "sonda",
+    "stress": "sondá",
+    "ru": "прощупывать, зондировать; измерять глубину; выяснять мнение",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "numbers-measure",
+    "verb": {
+      "conjugation": "I",
+      "eu": "sondez",
+      "el": "sondează",
+      "participle": "sondat"
+    },
+    "example": {
+      "ro": "Cercetătorii au sondat fundul lacului.",
+      "ru": "Исследователи промерили глубину озера."
+    }
+  },
+  {
+    "id": "LX.B1.0556",
+    "lemma": "dreptunghi",
+    "stress": "dreptúnghi",
+    "ru": "прямоугольник",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "n",
+      "plural": "dreptunghiuri",
+      "definite": "dreptunghiul"
+    },
+    "example": {
+      "ro": "Am desenat un dreptunghi de opt centimetri pe patru.",
+      "ru": "Я нарисовал прямоугольник размером восемь на четыре сантиметра."
+    }
+  },
+  {
+    "id": "LX.B1.0557",
+    "lemma": "variabilă",
+    "stress": "variábilă",
+    "ru": "переменная величина, переменная",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "variabile",
+      "definite": "variabila"
+    },
+    "example": {
+      "ro": "În ecuația aceasta, x este singura variabilă.",
+      "ru": "В этом уравнении x — единственная переменная."
+    }
+  },
+  {
+    "id": "LX.B1.0558",
+    "lemma": "viteză",
+    "stress": "vitéză",
+    "ru": "скорость; передача (в автомобиле, на велосипеде)",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "numbers-measure",
+    "noun": {
+      "gender": "f",
+      "plural": "viteze",
+      "definite": "viteza"
+    },
+    "example": {
+      "ro": "Vorbea cu o asemenea viteză, încât abia îi înțelegeam răspunsul.",
+      "ru": "Он говорил так быстро, что я с трудом понимал его ответ."
+    },
+    "chapterIds": [
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.13"
+    ]
+  },
+  {
+    "id": "LX.B1.0559",
+    "lemma": "altruist",
+    "stress": "altruíst",
+    "ru": "альтруистичный, бескорыстный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "people",
+    "adj": {
+      "f": "altruistă",
+      "mpl": "altruiști",
+      "fpl": "altruiste"
+    },
+    "example": {
+      "ro": "A fost un gest altruist care i-a ajutat pe mulți.",
+      "ru": "Это был бескорыстный поступок, который помог многим."
+    }
+  },
+  {
+    "id": "LX.B1.0560",
+    "lemma": "arogant",
+    "stress": "arogánt",
+    "ru": "высокомерный, заносчивый",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "people",
+    "adj": {
+      "f": "arogantă",
+      "mpl": "aroganți",
+      "fpl": "arogante"
+    },
+    "example": {
+      "ro": "Tonul lui arogant i-a supărat pe colegi.",
+      "ru": "Его высокомерный тон обидел коллег."
+    }
+  },
+  {
+    "id": "LX.B1.0561",
+    "lemma": "asociat",
+    "stress": "asociát",
+    "ru": "деловой партнёр; участник компании",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "asociați",
+      "definite": "asociatul"
+    },
+    "example": {
+      "ro": "Un asociat al firmei a venit la întâlnire.",
+      "ru": "На встречу пришёл один из совладельцев фирмы."
+    }
+  },
+  {
+    "id": "LX.B1.0562",
+    "lemma": "camarad",
+    "stress": "camarád",
+    "ru": "товарищ, соратник; сослуживец (военный)",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "camarazi",
+      "definite": "camaradul"
+    },
+    "example": {
+      "ro": "Fostul soldat s-a întâlnit cu un camarad din armată.",
+      "ru": "Бывший солдат встретился с армейским товарищем."
+    }
+  },
+  {
+    "id": "LX.B1.0563",
+    "lemma": "călător",
+    "stress": "călătór",
+    "ru": "путешественник; пассажир",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "călători",
+      "definite": "călătorul"
+    },
+    "example": {
+      "ro": "Un călător a întrebat dacă trenul oprește la Brașov.",
+      "ru": "Один пассажир спросил, останавливается ли поезд в Брашове."
+    },
+    "chapterIds": [
+      "G.B1.16"
+    ]
+  },
+  {
+    "id": "LX.B1.0564",
+    "lemma": "coechipier",
+    "stress": "coechipiér",
+    "ru": "товарищ по команде",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "coechipieri",
+      "definite": "coechipierul"
+    },
+    "example": {
+      "ro": "Un coechipier mi-a pasat mingea.",
+      "ru": "Товарищ по команде передал мне мяч."
+    }
+  },
+  {
+    "id": "LX.B1.0565",
+    "lemma": "colegialitate",
+    "stress": "colegialitáte",
+    "ru": "товарищеское отношение между коллегами; коллегиальность",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "colegialitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "A fost un gest de colegialitate să mă ajuți cu raportul.",
+      "ru": "Ты поступил по-товарищески, когда помог мне с отчётом."
+    }
+  },
+  {
+    "id": "LX.B1.0566",
+    "lemma": "comerciant",
+    "stress": "comerciánt",
+    "ru": "торговец, продавец",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "comercianți",
+      "definite": "comerciantul"
+    },
+    "example": {
+      "ro": "Comerciantul de la colț vinde fructe și legume.",
+      "ru": "Торговец на углу продаёт фрукты и овощи."
+    }
+  },
+  {
+    "id": "LX.B1.0567",
+    "lemma": "complice",
+    "stress": "complíce",
+    "ru": "сообщник, соучастник",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "complici",
+      "definite": "complicele"
+    },
+    "example": {
+      "ro": "Poliția a identificat un complice al hoțului.",
+      "ru": "Полиция установила личность сообщника вора."
+    }
+  },
+  {
+    "id": "LX.B1.0568",
+    "lemma": "comunitar",
+    "stress": "comunitár",
+    "ru": "общественный, относящийся к местному сообществу; относящийся к ЕС",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "people",
+    "adj": {
+      "f": "comunitară",
+      "mpl": "comunitari",
+      "fpl": "comunitare"
+    },
+    "example": {
+      "ro": "Ne întâlnim la centrul comunitar din cartier.",
+      "ru": "Мы встречаемся в центре местного сообщества в нашем районе."
+    }
+  },
+  {
+    "id": "LX.B1.0569",
+    "lemma": "concetățean",
+    "stress": "concetățeán",
+    "ru": "согражданин",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "concetățeni",
+      "definite": "concetățeanul"
+    },
+    "example": {
+      "ro": "Un concetățean mi-a oferit ajutor când eram în străinătate.",
+      "ru": "Один согражданин предложил мне помощь, когда я был за границей."
+    }
+  },
+  {
+    "id": "LX.B1.0570",
+    "lemma": "consumator",
+    "stress": "consumatór",
+    "ru": "потребитель",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "consumatori",
+      "definite": "consumatorul"
+    },
+    "example": {
+      "ro": "Orice consumator are dreptul să cunoască prețul produsului.",
+      "ru": "Каждый потребитель имеет право знать цену товара."
+    }
+  },
+  {
+    "id": "LX.B1.0571",
+    "lemma": "supraveghetor",
+    "stress": "supraveghetór",
+    "ru": "надзиратель, смотритель; наблюдатель (на экзамене)",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "supraveghetori",
+      "definite": "supraveghetorul"
+    },
+    "example": {
+      "ro": "Supraveghetorul ne-a anunțat că mai avem zece minute de examen.",
+      "ru": "Наблюдатель сообщил, что до конца экзамена осталось десять минут."
+    }
+  },
+  {
+    "id": "LX.B1.0572",
+    "lemma": "curator",
+    "stress": "curatór",
+    "ru": "куратор выставки или коллекции; попечитель",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "curatori",
+      "definite": "curatorul"
+    },
+    "example": {
+      "ro": "Curatorul ne-a explicat cum a ales lucrările pentru expoziție.",
+      "ru": "Куратор объяснил нам, как он выбирал работы для выставки."
+    }
+  },
+  {
+    "id": "LX.B1.0573",
+    "lemma": "îngrijitor",
+    "stress": "îngrijitór",
+    "ru": "работник по уходу; смотритель",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "îngrijitori",
+      "definite": "îngrijitorul"
+    },
+    "example": {
+      "ro": "Îngrijitorul le dă mâncare animalelor în fiecare dimineață.",
+      "ru": "Смотритель кормит животных каждое утро."
+    }
+  },
+  {
+    "id": "LX.B1.0574",
+    "lemma": "redactor",
+    "stress": "redactór",
+    "ru": "редактор",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "redactori",
+      "definite": "redactorul"
+    },
+    "example": {
+      "ro": "Redactorul mi-a trimis articolul cu câteva corecturi.",
+      "ru": "Редактор прислал мне статью с несколькими исправлениями."
+    }
+  },
+  {
+    "id": "LX.B1.0575",
+    "lemma": "orășean",
+    "stress": "orășeán",
+    "ru": "горожанин",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "orășeni",
+      "definite": "orășeanul"
+    },
+    "example": {
+      "ro": "Un orășean s-a mutat în satul nostru anul trecut.",
+      "ru": "В прошлом году в наше село переехал горожанин."
+    }
+  },
+  {
+    "id": "LX.B1.0576",
+    "lemma": "corespondent",
+    "stress": "corespondént",
+    "ru": "корреспондент",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "corespondenți",
+      "definite": "corespondentul"
+    },
+    "example": {
+      "ro": "Un corespondent local ne-a povestit ce s-a întâmplat.",
+      "ru": "Местный корреспондент рассказал нам, что произошло."
+    }
+  },
+  {
+    "id": "LX.B1.0577",
+    "lemma": "gazetar",
+    "stress": "gazetár",
+    "ru": "газетный журналист",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "gazetari",
+      "definite": "gazetarul"
+    },
+    "example": {
+      "ro": "Gazetarul a scris despre viața din cartier.",
+      "ru": "Газетный журналист написал о жизни района."
+    }
+  },
+  {
+    "id": "LX.B1.0578",
+    "lemma": "lider",
+    "stress": "líder",
+    "ru": "лидер, руководитель",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "lideri",
+      "definite": "liderul"
+    },
+    "example": {
+      "ro": "Liderul echipei a împărțit sarcinile.",
+      "ru": "Руководитель команды распределил задачи."
+    }
+  },
+  {
+    "id": "LX.B1.0579",
+    "lemma": "membru",
+    "stress": "mémbru",
+    "ru": "член, участник группы",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "membri",
+      "definite": "membrul"
+    },
+    "example": {
+      "ro": "Echipa are trei membri și toți sunt voluntari.",
+      "ru": "В команде три участника, и все они волонтёры."
+    },
+    "note": "Membri — неопределённое множественное, membrii — определённое. Конечность — un membru, două membre, ср. р.",
+    "chapterIds": [
+      "G.B1.28",
+      "G.B2.01"
+    ]
+  },
+  {
+    "id": "LX.B1.0580",
+    "lemma": "muncitoare",
+    "stress": "muncitoáre",
+    "ru": "работница, рабочая",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "muncitoare",
+      "definite": "muncitoarea"
+    },
+    "example": {
+      "ro": "O muncitoare de la fabrică ne-a arătat cum se ambalează produsele.",
+      "ru": "Работница завода показала нам, как упаковывают продукцию."
+    }
+  },
+  {
+    "id": "LX.B1.0581",
+    "lemma": "musafir",
+    "stress": "musafír",
+    "ru": "гость",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "musafiri",
+      "definite": "musafirul"
+    },
+    "example": {
+      "ro": "Musafirul a venit la cină cu un buchet de flori.",
+      "ru": "Гость пришёл на ужин с букетом цветов."
+    }
+  },
+  {
+    "id": "LX.B1.0582",
+    "lemma": "narator",
+    "stress": "naratór",
+    "ru": "рассказчик, повествователь",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "naratori",
+      "definite": "naratorul"
+    },
+    "example": {
+      "ro": "Naratorul spune povestea la persoana întâi.",
+      "ru": "Рассказчик ведёт повествование от первого лица."
+    }
+  },
+  {
+    "id": "LX.B1.0583",
+    "lemma": "participant",
+    "stress": "participánt",
+    "ru": "участник",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "participanți",
+      "definite": "participantul"
+    },
+    "example": {
+      "ro": "Fiecare participant primește materialele la începutul atelierului.",
+      "ru": "Каждый участник получает материалы в начале мастер-класса."
+    },
+    "chapterIds": [
+      "G.B1.12",
+      "G.B1.15",
+      "G.B1.18",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.15",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.23",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B1.0584",
+    "lemma": "partizan",
+    "stress": "partizán",
+    "ru": "сторонник, приверженец; партизан",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "partizani",
+      "definite": "partizanul"
+    },
+    "example": {
+      "ro": "Este un partizan al transportului public gratuit.",
+      "ru": "Он сторонник бесплатного общественного транспорта."
+    }
+  },
+  {
+    "id": "LX.B1.0585",
+    "lemma": "practicant",
+    "stress": "practicánt",
+    "ru": "тот, кто занимается чем-либо; практикант",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "practicanți",
+      "definite": "practicantul"
+    },
+    "example": {
+      "ro": "Un practicant de judo ne-a explicat regulile.",
+      "ru": "Человек, который занимается дзюдо, объяснил нам правила."
+    }
+  },
+  {
+    "id": "LX.B1.0586",
+    "lemma": "predicator",
+    "stress": "predicatór",
+    "ru": "проповедник",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "predicatori",
+      "definite": "predicatorul"
+    },
+    "example": {
+      "ro": "Predicatorul a vorbit despre iertare.",
+      "ru": "Проповедник говорил о прощении."
+    }
+  },
+  {
+    "id": "LX.B1.0587",
+    "lemma": "recrutor",
+    "stress": "recrutór",
+    "ru": "рекрутер, специалист по подбору персонала",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "recrutori",
+      "definite": "recrutorul"
+    },
+    "example": {
+      "ro": "Un recrutor m-a sunat să stabilim data interviului.",
+      "ru": "Специалист по подбору персонала позвонил мне, чтобы назначить дату собеседования."
+    }
+  },
+  {
+    "id": "LX.B1.0588",
+    "lemma": "rezident",
+    "stress": "rezidént",
+    "ru": "проживающий, постоянно находящийся; резидентный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "people",
+    "adj": {
+      "f": "rezidentă",
+      "mpl": "rezidenți",
+      "fpl": "rezidente"
+    },
+    "example": {
+      "ro": "Un cetățean rezident în România poate depune cererea aici.",
+      "ru": "Гражданин, проживающий в Румынии, может подать заявление здесь."
+    }
+  },
+  {
+    "id": "LX.B1.0589",
+    "lemma": "rural",
+    "stress": "rurál",
+    "ru": "сельский",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "people",
+    "adj": {
+      "f": "rurală",
+      "mpl": "rurali",
+      "fpl": "rurale"
+    },
+    "example": {
+      "ro": "Locuiește într-un sat dintr-o zonă rurală de munte.",
+      "ru": "Он живёт в деревне в сельской горной местности."
+    }
+  },
+  {
+    "id": "LX.B1.0590",
+    "lemma": "simpatizant",
+    "stress": "simpatizánt",
+    "ru": "сторонник, сочувствующий",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "simpatizanți",
+      "definite": "simpatizantul"
+    },
+    "example": {
+      "ro": "Un simpatizant al partidului a venit la întâlnire.",
+      "ru": "На встречу пришёл один из сторонников партии."
+    }
+  },
+  {
+    "id": "LX.B1.0591",
+    "lemma": "străvechi",
+    "stress": "străvéchi",
+    "ru": "древний, стародавний",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "people",
+    "adj": {
+      "f": "străveche",
+      "mpl": "străvechi",
+      "fpl": "străvechi"
+    },
+    "example": {
+      "ro": "În sat s-a păstrat un obicei străvechi.",
+      "ru": "В селе сохранился старинный обычай."
+    }
+  },
+  {
+    "id": "LX.B1.0592",
+    "lemma": "tovarăș",
+    "stress": "továrăș",
+    "ru": "товарищ, спутник",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "tovarăși",
+      "definite": "tovarășul"
+    },
+    "example": {
+      "ro": "Mi-am întâlnit tovarășul de drum la gară.",
+      "ru": "Я встретил своего попутчика на вокзале."
+    },
+    "note": "Tovarăș de drum — «попутчик». Как обращение tovarășe связано с коммунистической эпохой."
+  },
+  {
+    "id": "LX.B1.0593",
+    "lemma": "sătean",
+    "stress": "săteán",
+    "ru": "житель села, сельчанин",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "m",
+      "plural": "săteni",
+      "definite": "săteanul"
+    },
+    "example": {
+      "ro": "Un sătean ne-a arătat drumul spre râu.",
+      "ru": "Один из жителей села показал нам дорогу к реке."
+    }
+  },
+  {
+    "id": "LX.B1.0594",
+    "lemma": "urban",
+    "stress": "urbán",
+    "ru": "городской",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "people",
+    "adj": {
+      "f": "urbană",
+      "mpl": "urbani",
+      "fpl": "urbane"
+    },
+    "example": {
+      "ro": "Planul urban include mai multe piste pentru biciclete.",
+      "ru": "Городской план предусматривает больше велосипедных дорожек."
+    }
+  },
+  {
+    "id": "LX.B1.0595",
+    "lemma": "vecinătate",
+    "stress": "vecinătáte",
+    "ru": "близость, соседство; окрестности",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "f",
+      "plural": "vecinătăți",
+      "definite": "vecinătatea"
+    },
+    "example": {
+      "ro": "În vecinătatea școlii se află un parc.",
+      "ru": "Рядом со школой находится парк."
+    },
+    "note": "În vecinătatea + родительный падеж — «рядом с чем-либо»."
+  },
+  {
+    "id": "LX.B1.0596",
+    "lemma": "prelungitor",
+    "stress": "prelungitór",
+    "ru": "удлинитель (электрический)",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "prelungitoare",
+      "definite": "prelungitorul"
+    },
+    "example": {
+      "ro": "Priza e prea departe, așa că am nevoie de un prelungitor.",
+      "ru": "Розетка слишком далеко, поэтому мне нужен удлинитель."
+    }
+  },
+  {
+    "id": "LX.B1.0597",
+    "lemma": "portabil",
+    "stress": "portábil",
+    "ru": "портативный, переносной",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "science-tech",
+    "adj": {
+      "f": "portabilă",
+      "mpl": "portabili",
+      "fpl": "portabile"
+    },
+    "example": {
+      "ro": "Am luat un încărcător portabil în excursie.",
+      "ru": "Я взял в поездку портативное зарядное устройство."
+    }
+  },
+  {
+    "id": "LX.B1.0598",
+    "lemma": "angrenaj",
+    "stress": "angrenáj",
+    "ru": "зубчатая передача; сцепление деталей",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "angrenaje",
+      "definite": "angrenajul"
+    },
+    "example": {
+      "ro": "Mecanicul a schimbat o roată din angrenaj.",
+      "ru": "Механик заменил одну шестерню в зубчатой передаче."
+    }
+  },
+  {
+    "id": "LX.B1.0599",
+    "lemma": "autentifica",
+    "stress": "autentificá",
+    "ru": "подтверждать подлинность; проходить проверку личности, входить в аккаунт (возвр.)",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "autentific",
+      "el": "autentifică",
+      "participle": "autentificat"
+    },
+    "example": {
+      "ro": "Mă autentific în cont cu o parolă.",
+      "ru": "Я вхожу в аккаунт с помощью пароля."
+    },
+    "note": "При входе в аккаунт употребляется возвратная форма a se autentifica."
+  },
+  {
+    "id": "LX.B1.0600",
+    "lemma": "ax",
+    "stress": "ax",
+    "ru": "ось, вал",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "axuri",
+      "definite": "axul"
+    },
+    "example": {
+      "ro": "Roata se învârte în jurul unui ax metalic.",
+      "ru": "Колесо вращается вокруг металлической оси."
+    }
+  },
+  {
+    "id": "LX.B1.0601",
+    "lemma": "chip",
+    "stress": "chip",
+    "ru": "лицо, облик; образ",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "people",
+    "noun": {
+      "gender": "n",
+      "plural": "chipuri",
+      "definite": "chipul"
+    },
+    "example": {
+      "ro": "I-am recunoscut chipul în fotografie.",
+      "ru": "Я узнал его лицо на фотографии."
+    },
+    "note": "В слове chip сочетание ch перед i обозначает звук «к». Электронный чип — cip, с начальным «ч»."
+  },
+  {
+    "id": "LX.B1.0602",
+    "lemma": "cibernetic",
+    "stress": "cibernétic",
+    "ru": "кибернетический; относящийся к цифровой безопасности или цифровым системам",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "science-tech",
+    "adj": {
+      "f": "cibernetică",
+      "mpl": "cibernetici",
+      "fpl": "cibernetice"
+    },
+    "example": {
+      "ro": "Firma a raportat un atac cibernetic.",
+      "ru": "Компания сообщила о кибератаке."
+    }
+  },
+  {
+    "id": "LX.B1.0603",
+    "lemma": "cip",
+    "stress": "cip",
+    "ru": "чип, микросхема",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "cipuri",
+      "definite": "cipul"
+    },
+    "example": {
+      "ro": "Cardul bancar are un cip.",
+      "ru": "В банковской карте есть чип."
+    }
+  },
+  {
+    "id": "LX.B1.0604",
+    "lemma": "procesor",
+    "stress": "procesór",
+    "ru": "процессор",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "procesoare",
+      "definite": "procesorul"
+    },
+    "example": {
+      "ro": "Calculatorul acesta are un procesor mai rapid.",
+      "ru": "У этого компьютера более быстрый процессор."
+    }
+  },
+  {
+    "id": "LX.B1.0605",
+    "lemma": "comutator",
+    "stress": "comutatór",
+    "ru": "переключатель; коммутатор",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "comutatoare",
+      "definite": "comutatorul"
+    },
+    "example": {
+      "ro": "Am mutat comutatorul în poziția a doua.",
+      "ru": "Я перевёл переключатель во второе положение."
+    }
+  },
+  {
+    "id": "LX.B1.0606",
+    "lemma": "condensator",
+    "stress": "condensatór",
+    "ru": "конденсатор",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "condensatoare",
+      "definite": "condensatorul"
+    },
+    "example": {
+      "ro": "Tehnicianul a schimbat un condensator defect.",
+      "ru": "Техник заменил неисправный конденсатор."
+    }
+  },
+  {
+    "id": "LX.B1.0607",
+    "lemma": "cripta",
+    "stress": "criptá",
+    "ru": "шифровать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "criptez",
+      "el": "criptează",
+      "participle": "criptat"
+    },
+    "example": {
+      "ro": "Aplicația criptează mesajele înainte de a le trimite.",
+      "ru": "Приложение шифрует сообщения перед отправкой."
+    }
+  },
+  {
+    "id": "LX.B1.0608",
+    "lemma": "cuplaj",
+    "stress": "cupláj",
+    "ru": "соединительная муфта; соединение, сцепление деталей",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "cuplaje",
+      "definite": "cuplajul"
+    },
+    "example": {
+      "ro": "Mecanicul a înlocuit cuplajul dintre cele două axuri.",
+      "ru": "Механик заменил муфту между двумя осями."
+    }
+  },
+  {
+    "id": "LX.B1.0609",
+    "lemma": "decomprima",
+    "stress": "decomprimá",
+    "ru": "распаковывать (архив); снижать давление",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "decomprim",
+      "el": "decomprimă",
+      "participle": "decomprimat"
+    },
+    "example": {
+      "ro": "Am decomprimat arhiva ca să pot deschide fișierele.",
+      "ru": "Я распаковал архив, чтобы открыть файлы."
+    }
+  },
+  {
+    "id": "LX.B1.0610",
+    "lemma": "decripta",
+    "stress": "decriptá",
+    "ru": "расшифровывать, дешифровать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "decriptez",
+      "el": "decriptează",
+      "participle": "decriptat"
+    },
+    "example": {
+      "ro": "Programul decriptează fișierul cu cheia corectă.",
+      "ru": "Программа расшифровывает файл с помощью нужного ключа."
+    }
+  },
+  {
+    "id": "LX.B1.0611",
+    "lemma": "granulă",
+    "stress": "granúlă",
+    "ru": "гранула, зёрнышко",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "granule",
+      "definite": "granula"
+    },
+    "example": {
+      "ro": "Plasticul ajunge la fabrică sub formă de granule.",
+      "ru": "Пластик поступает на завод в виде гранул."
+    }
+  },
+  {
+    "id": "LX.B1.0612",
+    "lemma": "hidraulic",
+    "stress": "hidraúlic",
+    "ru": "гидравлический",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "science-tech",
+    "adj": {
+      "f": "hidraulică",
+      "mpl": "hidraulici",
+      "fpl": "hidraulice"
+    },
+    "example": {
+      "ro": "Utilajul are un sistem hidraulic care ridică greutăți mari.",
+      "ru": "У машины есть гидравлическая система, которая поднимает тяжёлые грузы."
+    }
+  },
+  {
+    "id": "LX.B1.0613",
+    "lemma": "informatic",
+    "stress": "informátic",
+    "ru": "информационный, компьютерный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "science-tech",
+    "adj": {
+      "f": "informatică",
+      "mpl": "informatici",
+      "fpl": "informatice"
+    },
+    "example": {
+      "ro": "Biblioteca folosește un sistem informatic pentru împrumuturi.",
+      "ru": "Библиотека ведёт учёт выдачи книг в компьютерной системе."
+    }
+  },
+  {
+    "id": "LX.B1.0614",
+    "lemma": "inginerie",
+    "stress": "ingineríe",
+    "ru": "инженерное дело",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "ingineria",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Sora mea studiază inginerie la Cluj.",
+      "ru": "Моя сестра изучает инженерное дело в Клуже."
+    }
+  },
+  {
+    "id": "LX.B1.0615",
+    "lemma": "inovație",
+    "stress": "inováție",
+    "ru": "новшество, инновация",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "inovații",
+      "definite": "inovația"
+    },
+    "example": {
+      "ro": "O inovație simplă a redus consumul de energie.",
+      "ru": "Простое новшество сократило потребление энергии."
+    }
+  },
+  {
+    "id": "LX.B1.0616",
+    "lemma": "metodă",
+    "stress": "metódă",
+    "ru": "метод, способ",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "metode",
+      "definite": "metoda"
+    },
+    "example": {
+      "ro": "Nu sunt de acord cu metoda propusă.",
+      "ru": "Я не согласен с предложенным методом."
+    },
+    "chapterIds": [
+      "G.B1.21",
+      "G.B2.03",
+      "G.B2.15",
+      "G.B2.17",
+      "G.B2.20",
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.B1.0617",
+    "lemma": "piston",
+    "stress": "pistón",
+    "ru": "поршень",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "pistoane",
+      "definite": "pistonul"
+    },
+    "example": {
+      "ro": "Pistonul se mișcă în interiorul cilindrului.",
+      "ru": "Поршень движется внутри цилиндра."
+    }
+  },
+  {
+    "id": "LX.B1.0618",
+    "lemma": "pneumatic",
+    "stress": "pneumátic",
+    "ru": "пневматический",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "science-tech",
+    "adj": {
+      "f": "pneumatică",
+      "mpl": "pneumatici",
+      "fpl": "pneumatice"
+    },
+    "example": {
+      "ro": "Mecanicul a folosit un ciocan pneumatic.",
+      "ru": "Механик воспользовался пневматическим молотком."
+    }
+  },
+  {
+    "id": "LX.B1.0619",
+    "lemma": "actualiza",
+    "stress": "actualizá",
+    "ru": "обновлять, приводить в актуальное состояние",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "actualizez",
+      "el": "actualizează",
+      "participle": "actualizat"
+    },
+    "example": {
+      "ro": "Trebuie să actualizez aplicația ca să o pot folosi.",
+      "ru": "Мне нужно обновить приложение, чтобы им пользоваться."
+    }
+  },
+  {
+    "id": "LX.B1.0620",
+    "lemma": "robotic",
+    "stress": "robótic",
+    "ru": "робототехнический; роботизированный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "science-tech",
+    "adj": {
+      "f": "robotică",
+      "mpl": "robotici",
+      "fpl": "robotice"
+    },
+    "example": {
+      "ro": "Brațul robotic mută piesele de pe o masă pe alta.",
+      "ru": "Роботизированная рука переносит детали с одного стола на другой."
+    }
+  },
+  {
+    "id": "LX.B1.0621",
+    "lemma": "rotor",
+    "stress": "rotór",
+    "ru": "ротор, вращающаяся часть механизма",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "rotoare",
+      "definite": "rotorul"
+    },
+    "example": {
+      "ro": "Când motorul pornește, rotorul începe să se învârtă.",
+      "ru": "Когда двигатель запускается, ротор начинает вращаться."
+    }
+  },
+  {
+    "id": "LX.B1.0622",
+    "lemma": "senzor",
+    "stress": "sénzor",
+    "ru": "датчик, сенсор",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "m",
+      "plural": "senzori",
+      "definite": "senzorul"
+    },
+    "example": {
+      "ro": "Un senzor aprinde lumina când intră cineva pe hol.",
+      "ru": "Датчик включает свет, когда кто-то входит в коридор."
+    }
+  },
+  {
+    "id": "LX.B1.0623",
+    "lemma": "server",
+    "stress": "sérver",
+    "ru": "сервер",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "servere",
+      "definite": "serverul"
+    },
+    "example": {
+      "ro": "Site-ul nu se încarcă pentru că serverul este oprit.",
+      "ru": "Сайт не загружается, потому что сервер выключен."
+    }
+  },
+  {
+    "id": "LX.B1.0624",
+    "lemma": "telecomandă",
+    "stress": "telecomándă",
+    "ru": "пульт дистанционного управления",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "telecomenzi",
+      "definite": "telecomanda"
+    },
+    "example": {
+      "ro": "Am schimbat bateriile din telecomandă.",
+      "ru": "Я поменял батарейки в пульте."
+    }
+  },
+  {
+    "id": "LX.B1.0625",
+    "lemma": "simula",
+    "stress": "simulá",
+    "ru": "моделировать, имитировать; притворяться, симулировать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "science-tech",
+    "verb": {
+      "conjugation": "I",
+      "eu": "simulez",
+      "el": "simulează",
+      "participle": "simulat"
+    },
+    "example": {
+      "ro": "Programul simulează mișcarea mașinii pe gheață.",
+      "ru": "Программа моделирует движение машины по льду."
+    }
+  },
+  {
+    "id": "LX.B1.0626",
+    "lemma": "site",
+    "stress": "site",
+    "ru": "веб-сайт",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "site-uri",
+      "definite": "site-ul"
+    },
+    "example": {
+      "ro": "Programul profesorului este pe site.",
+      "ru": "Расписание преподавателя есть на сайте."
+    },
+    "note": "Произносится примерно как «сайт», в один слог.",
+    "chapterIds": [
+      "G.B1.03",
+      "G.B2.02"
+    ]
+  },
+  {
+    "id": "LX.B1.0627",
+    "lemma": "ventilator",
+    "stress": "ventilatór",
+    "ru": "вентилятор",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "ventilatoare",
+      "definite": "ventilatorul"
+    },
+    "example": {
+      "ro": "Am pornit ventilatorul pentru că era cald în cameră.",
+      "ru": "Я включил вентилятор, потому что в комнате было жарко."
+    }
+  },
+  {
+    "id": "LX.B1.0628",
+    "lemma": "adaptor",
+    "stress": "adaptór",
+    "ru": "адаптер, переходник",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "adaptoare",
+      "definite": "adaptorul"
+    },
+    "example": {
+      "ro": "Am nevoie de un adaptor pentru priza de aici.",
+      "ru": "Мне нужен переходник для здешней розетки."
+    }
+  },
+  {
+    "id": "LX.B1.0629",
+    "lemma": "tranzistor",
+    "stress": "tranzistór",
+    "ru": "транзистор",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "m",
+      "plural": "tranzistori",
+      "definite": "tranzistorul"
+    },
+    "example": {
+      "ro": "Un tranzistor ars a fost cauza defecțiunii.",
+      "ru": "Причиной поломки стал перегоревший транзистор."
+    }
+  },
+  {
+    "id": "LX.B1.0630",
+    "lemma": "filtru",
+    "stress": "fíltru",
+    "ru": "фильтр",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "filtre",
+      "definite": "filtrul"
+    },
+    "example": {
+      "ro": "Am schimbat filtrul de apă din bucătărie.",
+      "ru": "Я поменял фильтр для воды на кухне."
+    }
+  },
+  {
+    "id": "LX.B1.0631",
+    "lemma": "acționar",
+    "stress": "acționár",
+    "ru": "акционер",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "m",
+      "plural": "acționari",
+      "definite": "acționarul"
+    },
+    "example": {
+      "ro": "Un acționar a votat împotriva propunerii.",
+      "ru": "Один акционер проголосовал против предложения."
+    }
+  },
+  {
+    "id": "LX.B1.0632",
+    "lemma": "acumula",
+    "stress": "acumulá",
+    "ru": "накапливать, собирать; накапливаться (возвр.)",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "acumulez",
+      "el": "acumulează",
+      "participle": "acumulat"
+    },
+    "example": {
+      "ro": "Firma a acumulat datorii în ultimii ani.",
+      "ru": "За последние годы у фирмы накопились долги."
+    }
+  },
+  {
+    "id": "LX.B1.0633",
+    "lemma": "arendă",
+    "stress": "aréndă",
+    "ru": "аренда сельскохозяйственной земли; арендная плата за землю",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "arende",
+      "definite": "arenda"
+    },
+    "example": {
+      "ro": "Familia a dat terenul agricol în arendă.",
+      "ru": "Семья сдала сельскохозяйственный участок в аренду."
+    },
+    "note": "О квартире говорят chirie или închiriere. Arendă обычно относится к сельскохозяйственному имуществу."
+  },
+  {
+    "id": "LX.B1.0634",
+    "lemma": "avansa",
+    "stress": "avansá",
+    "ru": "продвигаться; повышать или повышаться в должности; выдавать аванс",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "avansez",
+      "el": "avansează",
+      "participle": "avansat"
+    },
+    "example": {
+      "ro": "Clientul a avansat o parte din sumă pentru materiale.",
+      "ru": "Клиент заранее внёс часть суммы на материалы."
+    }
+  },
+  {
+    "id": "LX.B1.0635",
+    "lemma": "avuție",
+    "stress": "avuțíe",
+    "ru": "богатство, достояние; состояние",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "avuții",
+      "definite": "avuția"
+    },
+    "example": {
+      "ro": "Pământul era întreaga avuție a familiei.",
+      "ru": "Земля составляла всё достояние семьи."
+    }
+  },
+  {
+    "id": "LX.B1.0636",
+    "lemma": "bancar",
+    "stress": "bancár",
+    "ru": "банковский",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "bancară",
+      "mpl": "bancari",
+      "fpl": "bancare"
+    },
+    "example": {
+      "ro": "Am plătit factura prin transfer bancar.",
+      "ru": "Я оплатил счёт банковским переводом."
+    }
+  },
+  {
+    "id": "LX.B1.0637",
+    "lemma": "bilanț",
+    "stress": "bilánț",
+    "ru": "баланс, балансовый отчёт; итоги",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "bilanțuri",
+      "definite": "bilanțul"
+    },
+    "example": {
+      "ro": "Contabila pregătește bilanțul anual al firmei.",
+      "ru": "Бухгалтер готовит годовой баланс компании."
+    }
+  },
+  {
+    "id": "LX.B1.0638",
+    "lemma": "bursier",
+    "stress": "bursiér",
+    "ru": "стипендиат, получатель стипендии",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "study",
+    "noun": {
+      "gender": "m",
+      "plural": "bursieri",
+      "definite": "bursierul"
+    },
+    "example": {
+      "ro": "Fiecare bursier primește banii la începutul lunii.",
+      "ru": "Каждый стипендиат получает деньги в начале месяца."
+    },
+    "note": "Прилагательное bursier в indice bursier означает «биржевой» (биржевой индекс)."
+  },
+  {
+    "id": "LX.B1.0639",
+    "lemma": "competitiv",
+    "stress": "competitív",
+    "ru": "конкурентоспособный; конкурентный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "competitivă",
+      "mpl": "competitivi",
+      "fpl": "competitive"
+    },
+    "example": {
+      "ro": "Magazinul oferă un preț competitiv pentru acest produs.",
+      "ru": "Магазин предлагает конкурентоспособную цену на этот товар."
+    }
+  },
+  {
+    "id": "LX.B1.0640",
+    "lemma": "concurență",
+    "stress": "concurénță",
+    "ru": "конкуренция; конкуренты (собир.)",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "concurența",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Între magazinele din cartier există multă concurență.",
+      "ru": "Между магазинами в районе сильная конкуренция."
+    },
+    "note": "Словарная форма мн. ч. — concurențe. Фирмы-конкуренты — concurenții."
+  },
+  {
+    "id": "LX.B1.0641",
+    "lemma": "contabilitate",
+    "stress": "contabilitáte",
+    "ru": "бухгалтерский учёт; бухгалтерия",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "contabilitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Ana se ocupă de contabilitatea firmei.",
+      "ru": "Ана ведёт бухгалтерский учёт компании."
+    }
+  },
+  {
+    "id": "LX.B1.0642",
+    "lemma": "cost",
+    "stress": "cost",
+    "ru": "стоимость; затраты, издержки",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "costuri",
+      "definite": "costul"
+    },
+    "example": {
+      "ro": "Înainte să aleg apartamentul, verific costul total.",
+      "ru": "Прежде чем выбрать квартиру, я проверю полную стоимость."
+    },
+    "chapterIds": [
+      "G.B1.10",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.24",
+      "G.B1.28",
+      "G.B2.05",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.15",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.22",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B1.0643",
+    "lemma": "credita",
+    "stress": "creditá",
+    "ru": "кредитовать; зачислять деньги на счёт",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "creditez",
+      "el": "creditează",
+      "participle": "creditat"
+    },
+    "example": {
+      "ro": "Banca a creditat contul cu suma transferată.",
+      "ru": "Банк зачислил переведённую сумму на счёт."
+    }
+  },
+  {
+    "id": "LX.B1.0644",
+    "lemma": "creditor",
+    "stress": "creditór",
+    "ru": "кредитор",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "m",
+      "plural": "creditori",
+      "definite": "creditorul"
+    },
+    "example": {
+      "ro": "Firma i-a cerut creditorului încă o lună pentru a plăti datoria.",
+      "ru": "Компания попросила у кредитора ещё месяц на выплату долга."
+    }
+  },
+  {
+    "id": "LX.B1.0645",
+    "lemma": "datora",
+    "stress": "datorá",
+    "ru": "быть должным (деньги); быть обязанным чем-либо; быть вызванным чем-либо (возвр.)",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "datorez",
+      "el": "datorează",
+      "participle": "datorat"
+    },
+    "example": {
+      "ro": "Îi datorez băncii o mie de lei.",
+      "ru": "Я должен банку тысячу леев."
+    },
+    "note": "A datora ceva cuiva — «быть должным кому-либо что-либо». A se datora — «быть вызванным»: Întârzierea se datorează ploii."
+  },
+  {
+    "id": "LX.B1.0646",
+    "lemma": "deficit",
+    "stress": "deficít",
+    "ru": "дефицит, нехватка",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "deficite",
+      "definite": "deficitul"
+    },
+    "example": {
+      "ro": "Primăria încearcă să reducă deficitul bugetar.",
+      "ru": "Мэрия пытается сократить дефицит бюджета."
+    }
+  },
+  {
+    "id": "LX.B1.0647",
+    "lemma": "deflație",
+    "stress": "defláție",
+    "ru": "дефляция, общее снижение цен",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "deflații",
+      "definite": "deflația"
+    },
+    "example": {
+      "ro": "În timpul deflației, prețurile scad în general, o perioadă mai lungă.",
+      "ru": "Во время дефляции общий уровень цен снижается в течение длительного времени."
+    }
+  },
+  {
+    "id": "LX.B1.0648",
+    "lemma": "casier",
+    "stress": "casiér",
+    "ru": "кассир",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "m",
+      "plural": "casieri",
+      "definite": "casierul"
+    },
+    "example": {
+      "ro": "Casierul mi-a dat restul și bonul.",
+      "ru": "Кассир дал мне сдачу и чек."
+    }
+  },
+  {
+    "id": "LX.B1.0649",
+    "lemma": "dobândă",
+    "stress": "dobấndă",
+    "ru": "проценты (по кредиту или вкладу); процентная ставка",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "dobânzi",
+      "definite": "dobânda"
+    },
+    "example": {
+      "ro": "La acest împrumut plătesc o dobândă mai mică.",
+      "ru": "По этому кредиту я плачу меньше процентов."
+    }
+  },
+  {
+    "id": "LX.B1.0650",
+    "lemma": "excedent",
+    "stress": "excedént",
+    "ru": "излишек; профицит",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "excedente",
+      "definite": "excedentul"
+    },
+    "example": {
+      "ro": "Veniturile au depășit cheltuielile, iar bugetul a avut un excedent.",
+      "ru": "Доходы превысили расходы, и бюджет был исполнен с профицитом."
+    }
+  },
+  {
+    "id": "LX.B1.0651",
+    "lemma": "financiar",
+    "stress": "financiár",
+    "ru": "финансовый",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "financiară",
+      "mpl": "financiari",
+      "fpl": "financiare"
+    },
+    "example": {
+      "ro": "Contabila a pregătit un raport financiar.",
+      "ru": "Бухгалтер подготовила финансовый отчёт."
+    }
+  },
+  {
+    "id": "LX.B1.0652",
+    "lemma": "gir",
+    "stress": "gir",
+    "ru": "поручительство; одобрение, поддержка; индоссамент (передаточная надпись)",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "giruri",
+      "definite": "girul"
+    },
+    "example": {
+      "ro": "Planul a primit girul conducerii.",
+      "ru": "План получил одобрение руководства."
+    }
+  },
+  {
+    "id": "LX.B1.0653",
+    "lemma": "inflație",
+    "stress": "infláție",
+    "ru": "инфляция",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "inflații",
+      "definite": "inflația"
+    },
+    "example": {
+      "ro": "Din cauza inflației, cu aceeași sumă cumpărăm mai puțin.",
+      "ru": "Из-за инфляции на ту же сумму мы покупаем меньше."
+    }
+  },
+  {
+    "id": "LX.B1.0654",
+    "lemma": "investiție",
+    "stress": "investíție",
+    "ru": "инвестиция, вложение",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "investiții",
+      "definite": "investiția"
+    },
+    "example": {
+      "ro": "Firma a făcut o investiție în utilaje noi.",
+      "ru": "Компания вложила средства в новое оборудование."
+    }
+  },
+  {
+    "id": "LX.B1.0655",
+    "lemma": "îndatora",
+    "stress": "îndatorá",
+    "ru": "вводить в долги; влезать в долги (возвр.)",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "îndatorez",
+      "el": "îndatorează",
+      "participle": "îndatorat"
+    },
+    "example": {
+      "ro": "Familia s-a îndatorat ca să renoveze casa.",
+      "ru": "Семья влезла в долги, чтобы отремонтировать дом."
+    }
+  },
+  {
+    "id": "LX.B1.0656",
+    "lemma": "lichid",
+    "stress": "lichíd",
+    "ru": "жидкий; ликвидный; наличный (о деньгах)",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "lichidă",
+      "mpl": "lichizi",
+      "fpl": "lichide"
+    },
+    "example": {
+      "ro": "Prefer să păstrez o parte din economii în bani lichizi.",
+      "ru": "Я предпочитаю держать часть сбережений наличными."
+    },
+    "note": "Bani lichizi — наличные деньги. Activ lichid — актив, который легко обратить в деньги."
+  },
+  {
+    "id": "LX.B1.0657",
+    "lemma": "lichidare",
+    "stress": "lichidáre",
+    "ru": "ликвидация; распродажа остатков",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "lichidări",
+      "definite": "lichidarea"
+    },
+    "example": {
+      "ro": "Magazinul a anunțat o lichidare de stoc.",
+      "ru": "Магазин объявил распродажу остатков товара."
+    }
+  },
+  {
+    "id": "LX.B1.0658",
+    "lemma": "monetar",
+    "stress": "monetár",
+    "ru": "денежный, монетарный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "monetară",
+      "mpl": "monetari",
+      "fpl": "monetare"
+    },
+    "example": {
+      "ro": "Banca centrală a schimbat politica monetară.",
+      "ru": "Центральный банк изменил денежно-кредитную политику."
+    }
+  },
+  {
+    "id": "LX.B1.0659",
+    "lemma": "monopol",
+    "stress": "monopól",
+    "ru": "монополия",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "monopoluri",
+      "definite": "monopolul"
+    },
+    "example": {
+      "ro": "O singură firmă are monopol pe această piață.",
+      "ru": "На этом рынке у одной компании монополия."
+    }
+  },
+  {
+    "id": "LX.B1.0660",
+    "lemma": "prețuire",
+    "stress": "prețuíre",
+    "ru": "уважение, признательность; высокая оценка",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "feelings-character",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "prețuirea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Elevii i-au dăruit profesoarei flori în semn de prețuire.",
+      "ru": "Ученики подарили учительнице цветы в знак признательности."
+    }
+  },
+  {
+    "id": "LX.B1.0661",
+    "lemma": "profit",
+    "stress": "profít",
+    "ru": "прибыль; выгода",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "profituri",
+      "definite": "profitul"
+    },
+    "example": {
+      "ro": "Micul magazin a obținut profit anul acesta.",
+      "ru": "В этом году небольшой магазин получил прибыль."
+    }
+  },
+  {
+    "id": "LX.B1.0662",
+    "lemma": "profitabil",
+    "stress": "profitábil",
+    "ru": "прибыльный, рентабельный; выгодный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "profitabilă",
+      "mpl": "profitabili",
+      "fpl": "profitabile"
+    },
+    "example": {
+      "ro": "Magazinul a devenit profitabil după doi ani.",
+      "ru": "Магазин стал прибыльным через два года."
+    }
+  },
+  {
+    "id": "LX.B1.0663",
+    "lemma": "rată",
+    "stress": "rátă",
+    "ru": "взнос, платёж в рассрочку; ставка, показатель, доля",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "rate",
+      "definite": "rata"
+    },
+    "example": {
+      "ro": "Plătesc rata pentru frigider în fiecare lună.",
+      "ru": "Каждый месяц я вношу платёж за холодильник."
+    },
+    "note": "A plăti în rate — «платить в рассрочку». Rata dobânzii — «процентная ставка»."
+  }
+]
