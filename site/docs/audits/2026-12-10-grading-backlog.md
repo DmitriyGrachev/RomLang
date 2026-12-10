@@ -268,3 +268,29 @@
 ### Ревью astra B2-b
 - **G.B2.06 `control.10`: принять `mi-au înmânat-o`** (число подлежащего не задано). ✅ Применено.
 - G.B2.05 `control.02` prompt: `Voi «vă-o» amintiți: vouă, întâmplarea.` → `Voi «vă-o» amintiți. Глагол — a-și aminti, прямое дополнение — întâmplarea.` ✅ Применено.
+
+## Восьмая партия Θ3 (B2.11–15/18–20/22–24/26) — для GRADING_RULES 4
+
+### G.B2.11–13 (автор + ревью astra B2-c)
+- G.B2.11 `practice.14`: `înainte de semnat` допускает именное прочтение — в `prompt` явно потребовать инфинитив (ключ `de a semna`). Варианты `să semnezi`, `să pleci`, `a învăța` — проверить по рамкам.
+- G.B2.12 `practice.09`, `.16`: принять причинные союзы, принятые в `.01`/`.08` (`deoarece`, `fiindcă`, `întrucât`); в `.16` после запятой — также `căci`. `practice.02`, `.10`, `control.02`, `retention.01`: целевое `să`. `practice.04`, `.12`, `control.03`, `retention.03`, `.07`: `în caz că`. `pentru ca să` — книжно, проверить.
+- G.B2.12 `retention.05`: в условии напечатан ответ `a putea citi`. G.B2.13 `retention.06`: в условии напечатан `totuși`.
+- G.B2.13 `practice.09`: `Cu toate că`; `.16`: `Deși`; `.13`: `dar și`; `practice.02`, `.10`, `control.04`: `chiar și dacă`; `control.10`: `în ciuda unor obstacole`.
+
+### G.B2.14/15/18 (автор + ревью astra B2-d)
+- G.B2.14 `practice.06`, `.14`: `în ziua următoare`, `ziua următoare`; `context`: «В понедельник Ана сказала, что придёт на следующий день. Её слова пересказывают в среду.» (сейчас смешаны «он» и Ana).
+- G.B2.14 `retention.05.prompt`: «Вставьте начало косвенного вопроса» → «Впишите весь косвенный вопрос после a întrebat.» (ключ `cine conduce echipa`).
+- G.B2.15 `retention.05.prompt`: «Предполагается прошлое повреждение…» → «Возможно, предмет упал. Дополните E posibil ___. Используйте să fi и глагол a cădea.»
+- G.B2.15 `practice.10`: `e`, `că este`, `că e` (как в `.02`). `practice.08`, `.16`: `După câte știu`. `practice.12`: `să verificăm`; `retention.04`: `să vină` (или явно требовать инфинитив). `retention.01`: `să fie`, `să existe`. `retention.02`: `În baza datelor`. `Conform datelor` — проверить; формулировка `retention.05` — см. выше.
+- G.B2.18 `practice.06`, `.14`, `control.05`, `retention.04`: `fapt care`, `lucru care`.
+
+### G.B2.19/20/22 (автор B2-e; ревью astra — в работе)
+- G.B2.19 `practice.02`, `.10`: `pentru că`, `fiindcă`, `întrucât`. `practice.03`, `.11`, `control.02`: `de pildă`, `spre exemplu`. `practice.12`: `în consecință`, `așadar`. `practice.05`, `.13`, `control.11`: `din propria experiență`. `practice.06`, `.14`: `în ansamblu`. `practice.08`, `.16`: `ținând cont că`, `dat fiind că`.
+- G.B2.20 `practice.04`, `.12`: `Cu toate acestea`, `Chiar și așa`. `control.03`: `Totuși`, `Chiar și așa`. `practice.08`, `.16`: `În cazul acesta`. `retention.02`: `În realitate`.
+- G.B2.22 `practice.07`, `.15`: `cel puțin`. `practice.08`, `.16`: `Numai azi`, `Doar astăzi`, `Numai astăzi`. `control.01`: `numai verificăm`. `control.02`: `să precizați`.
+
+### G.B2.23/24/26 (автор + ревью astra B2-f)
+- G.B2.23 `practice.06`, `.14`: `începând cu vineri`; также `începând de vineri`, `cel târziu vineri` по рамкам. `control.05`: `numărul de pagini` — проверить. `dacă` в условных рамках.
+- G.B2.24 `practice.02`: `Cu privire la`, `În ceea ce privește` перед `solicitarea mea`. `o plângere`, `lămurirea`, `o lămurire`, `cel târziu luni` — по рамкам. `control.09`: из условия убрать «Используйте în legătură cu.» (выдаёт ответ). `retention.07.prompt`: «Дополните обращение к директору-женщине формой слова stimat: «___ doamnă directoare,»» (сейчас точка вместо запятой).
+- G.B2.26 `practice.05`, `.13`: принимать `în timp ce`, `iar`, `pe când` в обоих (после исправления — обновить разбор `.13`). `control.07`: неподвижное `eșantion` → `acest eșantion` (тогда `despre/privind acest eșantion`). `Pornind de la ambele texte`, `cu privire la` — по рамкам.
+- Ревью astra B2-e: G.B2.20 `practice.05/.13`, `.06/.14` `context`: запятые после «С одной стороны», «С другой стороны». Ответ напечатан в `prompt`: G.B2.19 `control.09`, `retention.06`; G.B2.20 `control.10`, `retention.05`, `retention.07`.
