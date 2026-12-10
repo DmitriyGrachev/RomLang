@@ -1,1 +1,2309 @@
-[]
+[
+  {
+    "id": "LX.B2.0001",
+    "lemma": "abandona",
+    "stress": "abandoná",
+    "ru": "бросать; отказываться от чего-либо",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "abandonez",
+      "el": "abandonează",
+      "participle": "abandonat"
+    },
+    "example": {
+      "ro": "Nu abandonăm proiectul din cauza unei întârzieri.",
+      "ru": "Мы не бросаем проект из-за задержки."
+    },
+    "chapterIds": [
+      "G.B2.13"
+    ]
+  },
+  {
+    "id": "LX.B2.0002",
+    "lemma": "actualmente",
+    "stress": "actualménte",
+    "ru": "в настоящее время",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "Actualmente, lucrăm de acasă.",
+      "ru": "В настоящее время мы работаем из дома."
+    },
+    "note": "В повседневной речи чаще acum или în prezent.",
+    "chapterIds": [
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.B2.0003",
+    "lemma": "adițional",
+    "stress": "adiționál",
+    "ru": "дополнительный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "adițională",
+      "mpl": "adiționali",
+      "fpl": "adiționale"
+    },
+    "example": {
+      "ro": "Oferta include servicii adiționale.",
+      "ru": "Предложение включает дополнительные услуги."
+    },
+    "chapterIds": [
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.B2.0004",
+    "lemma": "admite",
+    "stress": "admíte",
+    "ru": "признавать; допускать; принимать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "III",
+      "eu": "admit",
+      "el": "admite",
+      "participle": "admis"
+    },
+    "example": {
+      "ro": "Admit că am ales un exemplu slab.",
+      "ru": "Признаю, что выбрал неудачный пример."
+    },
+    "chapterIds": [
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.B2.0005",
+    "lemma": "afecta",
+    "stress": "afectá",
+    "ru": "сказываться на чём-либо; затрагивать; огорчать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "afectez",
+      "el": "afectează",
+      "participle": "afectat"
+    },
+    "example": {
+      "ro": "Închiderea străzii afectează traseul autobuzului.",
+      "ru": "Перекрытие улицы сказывается на маршруте автобуса."
+    },
+    "chapterIds": [
+      "G.B2.03",
+      "G.B2.08",
+      "G.B2.17",
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.B2.0006",
+    "lemma": "aglomerat",
+    "stress": "aglomerát",
+    "ru": "многолюдный; переполненный; загруженный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "aglomerată",
+      "mpl": "aglomerați",
+      "fpl": "aglomerate"
+    },
+    "example": {
+      "ro": "Centrul era atât de aglomerat, încât am plecat mai devreme.",
+      "ru": "В центре было так многолюдно, что мы ушли раньше."
+    },
+    "chapterIds": [
+      "G.B2.12",
+      "G.B2.15"
+    ]
+  },
+  {
+    "id": "LX.B2.0007",
+    "lemma": "alternativ",
+    "stress": "alternatív",
+    "ru": "альтернативный; попеременный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "alternativă",
+      "mpl": "alternativi",
+      "fpl": "alternative"
+    },
+    "example": {
+      "ro": "Vă propun un traseu alternativ.",
+      "ru": "Предлагаю вам альтернативный маршрут."
+    },
+    "chapterIds": [
+      "G.B2.23"
+    ]
+  },
+  {
+    "id": "LX.B2.0008",
+    "lemma": "ambiguu",
+    "stress": "ambigúu",
+    "ru": "двусмысленный; неоднозначный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "ambiguă",
+      "mpl": "ambigui",
+      "fpl": "ambigue"
+    },
+    "example": {
+      "ro": "Răspunsul său ambiguu a lăsat loc pentru două interpretări.",
+      "ru": "Его неоднозначный ответ допускал два толкования."
+    },
+    "chapterIds": [
+      "G.B2.18"
+    ]
+  },
+  {
+    "id": "LX.B2.0009",
+    "lemma": "ambivalență",
+    "stress": "ambivalénță",
+    "ru": "двойственность; противоречивость",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "ambivalențe",
+      "definite": "ambivalența"
+    },
+    "example": {
+      "ro": "Comentariul arată o anumită ambivalență față de schimbare.",
+      "ru": "В комментарии слышится двойственное отношение к переменам."
+    }
+  },
+  {
+    "id": "LX.B2.0010",
+    "lemma": "ansamblu",
+    "stress": "ansámblu",
+    "ru": "совокупность; ансамбль",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "n",
+      "plural": "ansambluri",
+      "definite": "ansamblul"
+    },
+    "example": {
+      "ro": "În ansamblu, propunerea este bine argumentată.",
+      "ru": "В целом предложение хорошо обосновано."
+    },
+    "note": "În ansamblu — «в целом».",
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0011",
+    "lemma": "anume",
+    "stress": "anúme",
+    "ru": "именно; а именно; специально",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "Ce anume trebuie să schimbăm în raport?",
+      "ru": "Что именно нужно изменить в отчёте?"
+    },
+    "chapterIds": [
+      "G.B2.14",
+      "G.B2.22"
+    ]
+  },
+  {
+    "id": "LX.B2.0012",
+    "lemma": "anvergură",
+    "stress": "anvergúră",
+    "ru": "размах; масштаб; размах крыльев",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "anverguri",
+      "definite": "anvergura"
+    },
+    "example": {
+      "ro": "Este un proiect de mare anvergură.",
+      "ru": "Это масштабный проект."
+    }
+  },
+  {
+    "id": "LX.B2.0013",
+    "lemma": "aparent",
+    "stress": "aparént",
+    "ru": "на первый взгляд; по всей видимости",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "Cele două soluții sunt aparent identice.",
+      "ru": "На первый взгляд эти два решения одинаковы."
+    },
+    "chapterIds": [
+      "G.B2.03"
+    ]
+  },
+  {
+    "id": "LX.B2.0014",
+    "lemma": "aprioric",
+    "stress": "aprióric",
+    "ru": "априори; исходя из заранее принятого положения",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "Nu putem respinge aprioric această ipoteză.",
+      "ru": "Мы не можем заранее отвергать эту гипотезу."
+    },
+    "note": "В обычной речи для «заранее» чаще употребляют dinainte."
+  },
+  {
+    "id": "LX.B2.0015",
+    "lemma": "aspect",
+    "stress": "aspéct",
+    "ru": "аспект; внешний вид",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "n",
+      "plural": "aspecte",
+      "definite": "aspectul"
+    },
+    "example": {
+      "ro": "Am discutat fiecare aspect al propunerii.",
+      "ru": "Мы обсудили каждый аспект предложения."
+    },
+    "chapterIds": [
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.B2.0016",
+    "lemma": "avansat",
+    "stress": "avansát",
+    "ru": "продвинутый; передовой",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "avansată",
+      "mpl": "avansați",
+      "fpl": "avansate"
+    },
+    "example": {
+      "ro": "A ales un modul mai avansat.",
+      "ru": "Он выбрал более продвинутый модуль."
+    },
+    "chapterIds": [
+      "G.B2.02"
+    ]
+  },
+  {
+    "id": "LX.B2.0017",
+    "lemma": "bază",
+    "stress": "báză",
+    "ru": "основа; база; основание",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "baze",
+      "definite": "baza"
+    },
+    "example": {
+      "ro": "Pe baza datelor, am refăcut planul.",
+      "ru": "На основе данных мы переделали план."
+    },
+    "note": "Pe baza + родительный падеж — «на основании».",
+    "chapterIds": [
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.15",
+      "G.B2.21",
+      "G.B2.26",
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0018",
+    "lemma": "beneficia",
+    "stress": "beneficiá",
+    "ru": "пользоваться; получать что-либо полезное",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "beneficiez",
+      "el": "beneficiază",
+      "participle": "beneficiat"
+    },
+    "example": {
+      "ro": "Ea beneficiază de sprijinul colegilor.",
+      "ru": "Она пользуется поддержкой коллег."
+    },
+    "note": "A beneficia de ceva — «пользоваться чем-либо, получать что-либо».",
+    "chapterIds": [
+      "G.B2.10"
+    ]
+  },
+  {
+    "id": "LX.B2.0019",
+    "lemma": "calitate",
+    "stress": "calitáte",
+    "ru": "качество; достоинство; статус",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "calități",
+      "definite": "calitatea"
+    },
+    "example": {
+      "ro": "Am verificat calitatea produsului.",
+      "ru": "Мы проверили качество товара."
+    },
+    "note": "În calitate de — «в качестве» (о роли человека).",
+    "chapterIds": [
+      "G.B2.13",
+      "G.B2.23",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0020",
+    "lemma": "caz",
+    "stress": "caz",
+    "ru": "случай; дело",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "n",
+      "plural": "cazuri",
+      "definite": "cazul"
+    },
+    "example": {
+      "ro": "Secretariatul verifică fiecare caz în parte.",
+      "ru": "Секретариат проверяет каждый случай отдельно."
+    },
+    "chapterIds": [
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.20",
+      "G.B2.25",
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0021",
+    "lemma": "cădea",
+    "stress": "cădeá",
+    "ru": "падать; приходиться",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "II",
+      "eu": "cad",
+      "el": "cade",
+      "participle": "căzut"
+    },
+    "example": {
+      "ro": "În această formulare, accentul cade pe rezultat.",
+      "ru": "В этой формулировке акцент падает на результат."
+    },
+    "chapterIds": [
+      "G.B2.15",
+      "G.B2.18"
+    ]
+  },
+  {
+    "id": "LX.B2.0022",
+    "lemma": "câștiga",
+    "stress": "câștigá",
+    "ru": "выигрывать; зарабатывать; приобретать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "câștig",
+      "el": "câștigă",
+      "participle": "câștigat"
+    },
+    "example": {
+      "ro": "Am câștigat timp schimbând ordinea etapelor.",
+      "ru": "Мы выиграли время, изменив порядок этапов."
+    },
+    "chapterIds": [
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.09"
+    ]
+  },
+  {
+    "id": "LX.B2.0023",
+    "lemma": "circa",
+    "stress": "círca",
+    "ru": "около; приблизительно",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "La sondaj au răspuns circa două sute de persoane.",
+      "ru": "На опрос ответили около двухсот человек."
+    },
+    "chapterIds": [
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0024",
+    "lemma": "coerent",
+    "stress": "coerént",
+    "ru": "связный; последовательный; согласованный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "coerentă",
+      "mpl": "coerenți",
+      "fpl": "coerente"
+    },
+    "example": {
+      "ro": "Raportul prezintă un plan coerent de lucru.",
+      "ru": "В отчёте представлен последовательный план работы."
+    },
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0025",
+    "lemma": "coincide",
+    "stress": "coincíde",
+    "ru": "совпадать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "III",
+      "eu": "coincid",
+      "el": "coincide",
+      "participle": "coincis"
+    },
+    "example": {
+      "ro": "Cele două surse coincid în această privință.",
+      "ru": "В этом отношении два источника совпадают."
+    },
+    "chapterIds": [
+      "G.B2.26"
+    ]
+  },
+  {
+    "id": "LX.B2.0026",
+    "lemma": "colecta",
+    "stress": "colectá",
+    "ru": "собирать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "colectez",
+      "el": "colectează",
+      "participle": "colectat"
+    },
+    "example": {
+      "ro": "Primăria va colecta cereri până vineri.",
+      "ru": "Мэрия будет собирать заявления до пятницы."
+    },
+    "chapterIds": [
+      "G.B2.17",
+      "G.B2.19"
+    ]
+  },
+  {
+    "id": "LX.B2.0027",
+    "lemma": "compasiune",
+    "stress": "compasiúne",
+    "ru": "сострадание; сочувствие",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "compasiunea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "A vorbit cu multă compasiune despre familiile afectate.",
+      "ru": "Он с большим сочувствием говорил о пострадавших семьях."
+    },
+    "chapterIds": [
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.B2.0028",
+    "lemma": "compatibil",
+    "stress": "compatíbil",
+    "ru": "совместимый",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "compatibilă",
+      "mpl": "compatibili",
+      "fpl": "compatibile"
+    },
+    "example": {
+      "ro": "Acest format este compatibil cu programul nostru.",
+      "ru": "Этот формат совместим с нашей программой."
+    },
+    "note": "Compatibil cu — «совместимый с».",
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0029",
+    "lemma": "consecvent",
+    "stress": "consecvént",
+    "ru": "последовательный; неизменно придерживающийся чего-либо",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "consecventă",
+      "mpl": "consecvenți",
+      "fpl": "consecvente"
+    },
+    "example": {
+      "ro": "Autorul rămâne consecvent în aplicarea aceluiași criteriu.",
+      "ru": "Автор последовательно придерживается одного и того же критерия."
+    },
+    "chapterIds": [
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.B2.0030",
+    "lemma": "constant",
+    "stress": "constánt",
+    "ru": "постоянный; неизменный; устойчивый",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "constantă",
+      "mpl": "constanți",
+      "fpl": "constante"
+    },
+    "example": {
+      "ro": "Consumul a rămas constant în ultimele luni.",
+      "ru": "Потребление оставалось неизменным в последние месяцы."
+    },
+    "chapterIds": [
+      "G.B2.19"
+    ]
+  },
+  {
+    "id": "LX.B2.0031",
+    "lemma": "contradicție",
+    "stress": "contradícție",
+    "ru": "противоречие",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "contradicții",
+      "definite": "contradicția"
+    },
+    "example": {
+      "ro": "Există o contradicție între cele două declarații.",
+      "ru": "Между двумя заявлениями есть противоречие."
+    },
+    "chapterIds": [
+      "G.B2.26"
+    ]
+  },
+  {
+    "id": "LX.B2.0032",
+    "lemma": "contribui",
+    "stress": "contribuí",
+    "ru": "способствовать; вносить вклад",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "contribui",
+      "el": "contribuie",
+      "participle": "contribuit"
+    },
+    "example": {
+      "ro": "Mai multe asociații contribuie la renovarea clădirii.",
+      "ru": "Несколько объединений участвуют в ремонте здания."
+    },
+    "note": "A contribui la ceva — «способствовать чему-либо, вносить вклад во что-либо».",
+    "chapterIds": [
+      "G.B2.10",
+      "G.B2.21",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0033",
+    "lemma": "control",
+    "stress": "contról",
+    "ru": "контроль; проверка; осмотр",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "n",
+      "plural": "controale",
+      "definite": "controlul"
+    },
+    "example": {
+      "ro": "Un control suplimentar a scos la iveală o eroare.",
+      "ru": "Дополнительная проверка выявила ошибку."
+    },
+    "chapterIds": [
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.B2.0034",
+    "lemma": "controla",
+    "stress": "controlá",
+    "ru": "проверять; контролировать; сдерживать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "controlez",
+      "el": "controlează",
+      "participle": "controlat"
+    },
+    "example": {
+      "ro": "Echipa controlează documentele înainte de plecare.",
+      "ru": "Команда проверяет документы перед отъездом."
+    },
+    "chapterIds": [
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.B2.0035",
+    "lemma": "crea",
+    "stress": "creá",
+    "ru": "создавать; порождать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "creez",
+      "el": "creează",
+      "participle": "creat"
+    },
+    "example": {
+      "ro": "Această formulare poate crea confuzie.",
+      "ru": "Такая формулировка может вызвать путаницу."
+    },
+    "note": "В creez, creează, să creeze пишутся две e.",
+    "chapterIds": [
+      "G.B2.07",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0036",
+    "lemma": "creștere",
+    "stress": "créștere",
+    "ru": "рост; повышение; воспитание",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "creșteri",
+      "definite": "creșterea"
+    },
+    "example": {
+      "ro": "Creșterea costurilor ne preocupă.",
+      "ru": "Нас беспокоит рост расходов."
+    },
+    "chapterIds": [
+      "G.B2.15",
+      "G.B2.17",
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0037",
+    "lemma": "critica",
+    "stress": "criticá",
+    "ru": "критиковать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "critic",
+      "el": "critică",
+      "participle": "criticat"
+    },
+    "example": {
+      "ro": "Poți critica ideea fără să ataci persoana.",
+      "ru": "Можно критиковать идею, не переходя на личности."
+    },
+    "chapterIds": [
+      "G.B2.22"
+    ]
+  },
+  {
+    "id": "LX.B2.0038",
+    "lemma": "cuprinde",
+    "stress": "cuprínde",
+    "ru": "охватывать; включать; обнимать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "III",
+      "eu": "cuprind",
+      "el": "cuprinde",
+      "participle": "cuprins"
+    },
+    "example": {
+      "ro": "Eșantionul cuprinde două sute de persoane.",
+      "ru": "Выборка включает двести человек."
+    },
+    "chapterIds": [
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0039",
+    "lemma": "decidere",
+    "stress": "decídere",
+    "ru": "принятие решения",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "deciderea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Procesul de decidere a durat mai mult decât ne așteptam.",
+      "ru": "Процесс принятия решения занял больше времени, чем мы ожидали."
+    },
+    "note": "Готовое решение — decizie. О процессе обычно говорят luarea unei decizii.",
+    "chapterIds": [
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0040",
+    "lemma": "decreta",
+    "stress": "decretá",
+    "ru": "издавать указ; объявлять указом",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "decretez",
+      "el": "decretează",
+      "participle": "decretat"
+    },
+    "example": {
+      "ro": "Guvernul a decretat o zi de doliu național.",
+      "ru": "Правительство объявило день национального траура."
+    }
+  },
+  {
+    "id": "LX.B2.0041",
+    "lemma": "dedicat",
+    "stress": "dedicát",
+    "ru": "увлечённый своим делом; посвящённый; отведённый",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "dedicată",
+      "mpl": "dedicați",
+      "fpl": "dedicate"
+    },
+    "example": {
+      "ro": "Am stabilit un interval dedicat discuțiilor cu părinții.",
+      "ru": "Мы выделили время для обсуждений с родителями."
+    },
+    "chapterIds": [
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.B2.0042",
+    "lemma": "defini",
+    "stress": "definí",
+    "ru": "определять; давать определение",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "definesc",
+      "el": "definește",
+      "participle": "definit"
+    },
+    "example": {
+      "ro": "Mai întâi definim criteriul de selecție.",
+      "ru": "Сначала мы определяем критерий отбора."
+    },
+    "chapterIds": [
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.B2.0043",
+    "lemma": "detaliat",
+    "stress": "detaliát",
+    "ru": "подробный; детальный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "detaliată",
+      "mpl": "detaliați",
+      "fpl": "detaliate"
+    },
+    "example": {
+      "ro": "Am citit raportul detaliat al studentului.",
+      "ru": "Я прочитал подробный отчёт студента."
+    },
+    "chapterIds": [
+      "G.B2.08"
+    ]
+  },
+  {
+    "id": "LX.B2.0044",
+    "lemma": "dezlega",
+    "stress": "dezlegá",
+    "ru": "развязывать; разгадывать; разрешать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "dezleg",
+      "el": "dezleagă",
+      "participle": "dezlegat"
+    },
+    "example": {
+      "ro": "Copiii au reușit să dezlege ghicitoarea.",
+      "ru": "Детям удалось разгадать загадку."
+    },
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0045",
+    "lemma": "dezvolta",
+    "stress": "dezvoltá",
+    "ru": "развивать; разрабатывать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "dezvolt",
+      "el": "dezvoltă",
+      "participle": "dezvoltat"
+    },
+    "example": {
+      "ro": "Fiecare paragraf dezvoltă o singură idee.",
+      "ru": "В каждом абзаце развивается одна мысль."
+    },
+    "chapterIds": [
+      "G.B2.25",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0046",
+    "lemma": "dificultate",
+    "stress": "dificultáte",
+    "ru": "трудность; затруднение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "dificultăți",
+      "definite": "dificultatea"
+    },
+    "example": {
+      "ro": "Dacă apare o dificultate, anunțați coordonatorul.",
+      "ru": "Если возникнет трудность, сообщите координатору."
+    },
+    "chapterIds": [
+      "G.B2.10",
+      "G.B2.22",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B2.0047",
+    "lemma": "dilemă",
+    "stress": "dilémă",
+    "ru": "дилемма",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "dileme",
+      "definite": "dilema"
+    },
+    "example": {
+      "ro": "Schimbarea regulilor ne pune în fața unei dileme.",
+      "ru": "Изменение правил ставит нас перед дилеммой."
+    }
+  },
+  {
+    "id": "LX.B2.0048",
+    "lemma": "distinct",
+    "stress": "distínct",
+    "ru": "отдельный; отчётливый; различимый",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "distinctă",
+      "mpl": "distincți",
+      "fpl": "distincte"
+    },
+    "example": {
+      "ro": "Textul tratează două probleme distincte.",
+      "ru": "В тексте рассматриваются две разные проблемы."
+    },
+    "chapterIds": [
+      "G.B2.10"
+    ]
+  },
+  {
+    "id": "LX.B2.0049",
+    "lemma": "dovedi",
+    "stress": "dovedí",
+    "ru": "доказывать; подтверждать; оказываться (возвр.)",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "dovedesc",
+      "el": "dovedește",
+      "participle": "dovedit"
+    },
+    "example": {
+      "ro": "Un singur exemplu nu dovedește că regula funcționează.",
+      "ru": "Один пример не доказывает, что правило работает."
+    },
+    "note": "A se dovedi util — «оказаться полезным».",
+    "chapterIds": [
+      "G.B2.03",
+      "G.B2.13",
+      "G.B2.19",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.30",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0050",
+    "lemma": "dubla",
+    "stress": "dublá",
+    "ru": "удваивать; дублировать; озвучивать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "dublez",
+      "el": "dublează",
+      "participle": "dublat"
+    },
+    "example": {
+      "ro": "Numărul cererilor s-a dublat în două luni.",
+      "ru": "Число заявлений удвоилось за два месяца."
+    },
+    "chapterIds": [
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0051",
+    "lemma": "duplica",
+    "stress": "duplicá",
+    "ru": "дублировать; делать копию",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "duplic",
+      "el": "duplică",
+      "participle": "duplicat"
+    },
+    "example": {
+      "ro": "Sistemul a duplicat din greșeală factura.",
+      "ru": "Система по ошибке продублировала счёт."
+    },
+    "chapterIds": [
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.B2.0052",
+    "lemma": "durabil",
+    "stress": "durábil",
+    "ru": "долговечный; устойчивый",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "durabilă",
+      "mpl": "durabili",
+      "fpl": "durabile"
+    },
+    "example": {
+      "ro": "Orașul are nevoie de un plan de dezvoltare durabilă.",
+      "ru": "Городу нужен план устойчивого развития."
+    },
+    "chapterIds": [
+      "G.B2.13"
+    ]
+  },
+  {
+    "id": "LX.B2.0053",
+    "lemma": "echivoc",
+    "stress": "echivóc",
+    "ru": "двусмысленность; неясность",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "n",
+      "plural": "echivocuri",
+      "definite": "echivocul"
+    },
+    "example": {
+      "ro": "Mesajul ei nu lasă loc pentru echivoc.",
+      "ru": "Её сообщение не допускает двусмысленности."
+    },
+    "note": "Fără echivoc — «однозначно, недвусмысленно»."
+  },
+  {
+    "id": "LX.B2.0054",
+    "lemma": "elimina",
+    "stress": "eliminá",
+    "ru": "устранять; убирать; исключать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "elimin",
+      "el": "elimină",
+      "participle": "eliminat"
+    },
+    "example": {
+      "ro": "Putem scurta cererea fără a elimina informațiile esențiale.",
+      "ru": "Мы можем сократить заявление, не убирая важную информацию."
+    },
+    "chapterIds": [
+      "G.B2.08",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.15",
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.B2.0055",
+    "lemma": "eluda",
+    "stress": "eludá",
+    "ru": "обходить; уклоняться от чего-либо",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "eludez",
+      "el": "eludează",
+      "participle": "eludat"
+    },
+    "example": {
+      "ro": "Unele firme încearcă să eludeze regulile de siguranță.",
+      "ru": "Некоторые фирмы пытаются обойти правила безопасности."
+    }
+  },
+  {
+    "id": "LX.B2.0056",
+    "lemma": "eșec",
+    "stress": "eșéc",
+    "ru": "неудача; провал",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "n",
+      "plural": "eșecuri",
+      "definite": "eșecul"
+    },
+    "example": {
+      "ro": "Prima încercare s-a încheiat cu un eșec.",
+      "ru": "Первая попытка закончилась неудачей."
+    },
+    "chapterIds": [
+      "G.B2.11"
+    ]
+  },
+  {
+    "id": "LX.B2.0057",
+    "lemma": "eșua",
+    "stress": "eșuá",
+    "ru": "терпеть неудачу; садиться на мель",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "eșuez",
+      "el": "eșuează",
+      "participle": "eșuat"
+    },
+    "example": {
+      "ro": "Dacă testul eșuează, schimbăm metoda.",
+      "ru": "Если испытание завершится неудачей, мы изменим метод."
+    },
+    "chapterIds": [
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.B2.0058",
+    "lemma": "exagera",
+    "stress": "exagerá",
+    "ru": "преувеличивать; перебарщивать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "exagerez",
+      "el": "exagerează",
+      "participle": "exagerat"
+    },
+    "example": {
+      "ro": "În raport, autorul exagerează efectul măsurii.",
+      "ru": "В отчёте автор преувеличивает эффект этой меры."
+    },
+    "chapterIds": [
+      "G.B2.11",
+      "G.B2.26"
+    ]
+  },
+  {
+    "id": "LX.B2.0059",
+    "lemma": "exclude",
+    "stress": "exclúde",
+    "ru": "исключать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "III",
+      "eu": "exclud",
+      "el": "exclude",
+      "participle": "exclus"
+    },
+    "example": {
+      "ro": "Nu excludem posibilitatea unor întârzieri.",
+      "ru": "Мы не исключаем возможности задержек."
+    },
+    "chapterIds": [
+      "G.B2.15",
+      "G.B2.19",
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.B2.0060",
+    "lemma": "existent",
+    "stress": "existént",
+    "ru": "существующий; имеющийся",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "existentă",
+      "mpl": "existenți",
+      "fpl": "existente"
+    },
+    "example": {
+      "ro": "Planul folosește un traseu deja existent.",
+      "ru": "В плане используется уже существующий маршрут."
+    },
+    "chapterIds": [
+      "G.B2.10",
+      "G.B2.13",
+      "G.B2.15"
+    ]
+  },
+  {
+    "id": "LX.B2.0061",
+    "lemma": "extinde",
+    "stress": "extínde",
+    "ru": "расширять; продлевать; распространяться (возвр.)",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "III",
+      "eu": "extind",
+      "el": "extinde",
+      "participle": "extins"
+    },
+    "example": {
+      "ro": "Biblioteca poate extinde programul de seară.",
+      "ru": "Библиотека может продлить часы работы по вечерам."
+    },
+    "chapterIds": [
+      "G.B2.19"
+    ]
+  },
+  {
+    "id": "LX.B2.0062",
+    "lemma": "extindere",
+    "stress": "extíndere",
+    "ru": "расширение; продление",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "extinderi",
+      "definite": "extinderea"
+    },
+    "example": {
+      "ro": "Locuitorii susțin extinderea programului bibliotecii.",
+      "ru": "Жители поддерживают продление часов работы библиотеки."
+    },
+    "chapterIds": [
+      "G.B2.19"
+    ]
+  },
+  {
+    "id": "LX.B2.0063",
+    "lemma": "facilita",
+    "stress": "facilitá",
+    "ru": "облегчать; способствовать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "facilitez",
+      "el": "facilitează",
+      "participle": "facilitat"
+    },
+    "example": {
+      "ro": "Am mărit fontul pentru a facilita lectura.",
+      "ru": "Я увеличил шрифт, чтобы облегчить чтение."
+    },
+    "chapterIds": [
+      "G.B2.12"
+    ]
+  },
+  {
+    "id": "LX.B2.0064",
+    "lemma": "familiar",
+    "stress": "familiár",
+    "ru": "знакомый; непринуждённый; фамильярный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "familiară",
+      "mpl": "familiari",
+      "fpl": "familiare"
+    },
+    "example": {
+      "ro": "Tonul familiar al unui chat nu se potrivește într-o cerere oficială.",
+      "ru": "Непринуждённый тон чата не подходит для официального заявления."
+    },
+    "chapterIds": [
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.B2.0065",
+    "lemma": "firesc",
+    "stress": "firésc",
+    "ru": "естественно; непринуждённо",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "Când povestește despre munca sa, vorbește firesc.",
+      "ru": "Когда она рассказывает о своей работе, она говорит непринуждённо."
+    },
+    "chapterIds": [
+      "G.B2.01",
+      "G.B2.18"
+    ]
+  },
+  {
+    "id": "LX.B2.0066",
+    "lemma": "fix",
+    "stress": "fix",
+    "ru": "фиксированный; неподвижный; точный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "fixă",
+      "mpl": "ficși",
+      "fpl": "fixe"
+    },
+    "example": {
+      "ro": "Am stabilit un termen fix pentru înscriere.",
+      "ru": "Мы установили фиксированный срок записи."
+    },
+    "chapterIds": [
+      "G.B2.19",
+      "G.B2.22",
+      "G.B2.23"
+    ]
+  },
+  {
+    "id": "LX.B2.0067",
+    "lemma": "fixa",
+    "stress": "fixá",
+    "ru": "закреплять; устанавливать; назначать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "fixez",
+      "el": "fixează",
+      "participle": "fixat"
+    },
+    "example": {
+      "ro": "Coordonatorul a fixat ora întâlnirii.",
+      "ru": "Координатор назначил время встречи."
+    },
+    "chapterIds": [
+      "G.B2.04"
+    ]
+  },
+  {
+    "id": "LX.B2.0068",
+    "lemma": "garanta",
+    "stress": "garantá",
+    "ru": "гарантировать; ручаться",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "garantez",
+      "el": "garantează",
+      "participle": "garantat"
+    },
+    "example": {
+      "ro": "Înscrierea nu garantează un loc în grupă.",
+      "ru": "Подача заявки не гарантирует места в группе."
+    },
+    "chapterIds": [
+      "G.B2.02",
+      "G.B2.12",
+      "G.B2.15",
+      "G.B2.19",
+      "G.B2.23",
+      "G.B2.28",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B2.0069",
+    "lemma": "garantare",
+    "stress": "garantáre",
+    "ru": "гарантирование; обеспечение гарантии",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "garantări",
+      "definite": "garantarea"
+    },
+    "example": {
+      "ro": "Contractul prevede garantarea accesului la date.",
+      "ru": "Договор предусматривает гарантированный доступ к данным."
+    },
+    "chapterIds": [
+      "G.B2.23"
+    ]
+  },
+  {
+    "id": "LX.B2.0070",
+    "lemma": "generalizare",
+    "stress": "generalizáre",
+    "ru": "обобщение; распространение на все случаи",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "generalizări",
+      "definite": "generalizarea"
+    },
+    "example": {
+      "ro": "Două răspunsuri nu justifică o asemenea generalizare.",
+      "ru": "Два ответа не оправдывают такого обобщения."
+    },
+    "chapterIds": [
+      "G.B2.20",
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.B2.0071",
+    "lemma": "identic",
+    "stress": "idéntic",
+    "ru": "идентичный; совершенно такой же",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "identică",
+      "mpl": "identici",
+      "fpl": "identice"
+    },
+    "example": {
+      "ro": "Numele fișierului a rămas identic.",
+      "ru": "Имя файла осталось прежним."
+    },
+    "chapterIds": [
+      "G.B2.06",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0072",
+    "lemma": "ignora",
+    "stress": "ignorá",
+    "ru": "игнорировать; не знать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "ignor",
+      "el": "ignoră",
+      "participle": "ignorat"
+    },
+    "example": {
+      "ro": "Firma a ignorat cererea mea de rambursare.",
+      "ru": "Фирма проигнорировала мою просьбу о возврате денег."
+    },
+    "chapterIds": [
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.B2.0073",
+    "lemma": "ilustra",
+    "stress": "ilustrá",
+    "ru": "иллюстрировать; наглядно показывать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "ilustrez",
+      "el": "ilustrează",
+      "participle": "ilustrat"
+    },
+    "example": {
+      "ro": "Acest exemplu ilustrează diferența dintre cele două forme.",
+      "ru": "Этот пример наглядно показывает разницу между двумя формами."
+    },
+    "chapterIds": [
+      "G.B2.05",
+      "G.B2.19"
+    ]
+  },
+  {
+    "id": "LX.B2.0074",
+    "lemma": "iminent",
+    "stress": "iminént",
+    "ru": "неминуемый; надвигающийся",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "iminentă",
+      "mpl": "iminenți",
+      "fpl": "iminente"
+    },
+    "example": {
+      "ro": "Pompierii au avertizat că pericolul este iminent.",
+      "ru": "Пожарные предупредили о непосредственной опасности."
+    }
+  },
+  {
+    "id": "LX.B2.0075",
+    "lemma": "imposibilitate",
+    "stress": "imposibilitáte",
+    "ru": "невозможность",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "imposibilități",
+      "definite": "imposibilitatea"
+    },
+    "example": {
+      "ro": "Reparația a pornit de la imposibilitatea de a deschide ușa.",
+      "ru": "Ремонт начали из-за того, что дверь невозможно было открыть."
+    },
+    "chapterIds": [
+      "G.B2.03",
+      "G.B2.11"
+    ]
+  },
+  {
+    "id": "LX.B2.0076",
+    "lemma": "inconvenient",
+    "stress": "inconveniént",
+    "ru": "неудобство; недостаток",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "n",
+      "plural": "inconveniente",
+      "definite": "inconvenientul"
+    },
+    "example": {
+      "ro": "Zgomotul este principalul inconvenient al acestei soluții.",
+      "ru": "Главный недостаток этого решения — шум."
+    },
+    "chapterIds": [
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.B2.0077",
+    "lemma": "indica",
+    "stress": "indicá",
+    "ru": "указывать; обозначать; свидетельствовать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "indic",
+      "el": "indică",
+      "participle": "indicat"
+    },
+    "example": {
+      "ro": "Tabelul indică ora de plecare pentru fiecare tren.",
+      "ru": "В таблице указано время отправления каждого поезда."
+    },
+    "chapterIds": [
+      "G.B2.02",
+      "G.B2.05",
+      "G.B2.16",
+      "G.B2.24",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B2.0078",
+    "lemma": "indirect",
+    "stress": "indiréct",
+    "ru": "косвенно; опосредованно",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "Personajul principal este descris indirect, prin reacțiile celorlalți.",
+      "ru": "Главный герой описан косвенно, через реакции окружающих."
+    },
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0079",
+    "lemma": "indubitabil",
+    "stress": "indubitábil",
+    "ru": "несомненно; бесспорно",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "Aceste măsuri au contribuit indubitabil la reducerea costurilor.",
+      "ru": "Эти меры несомненно способствовали снижению расходов."
+    }
+  },
+  {
+    "id": "LX.B2.0080",
+    "lemma": "insuficient",
+    "stress": "insuficiént",
+    "ru": "недостаточный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "insuficientă",
+      "mpl": "insuficienți",
+      "fpl": "insuficiente"
+    },
+    "example": {
+      "ro": "Bugetul este insuficient pentru a termina lucrările.",
+      "ru": "Бюджета недостаточно, чтобы закончить работы."
+    },
+    "chapterIds": [
+      "G.B2.19"
+    ]
+  },
+  {
+    "id": "LX.B2.0081",
+    "lemma": "inutil",
+    "stress": "inútil",
+    "ru": "бесполезный; ненужный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "inutilă",
+      "mpl": "inutili",
+      "fpl": "inutile"
+    },
+    "example": {
+      "ro": "Fără date noi, încă un raport ar fi inutil.",
+      "ru": "Без новых данных ещё один отчёт был бы бесполезен."
+    },
+    "chapterIds": [
+      "G.B2.02",
+      "G.B2.08",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B2.0082",
+    "lemma": "ironic",
+    "stress": "irónic",
+    "ru": "иронически; с иронией",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "A zâmbit ironic când a auzit promisiunea.",
+      "ru": "Он иронически улыбнулся, услышав обещание."
+    },
+    "chapterIds": [
+      "G.B2.22"
+    ]
+  },
+  {
+    "id": "LX.B2.0083",
+    "lemma": "izolare",
+    "stress": "izoláre",
+    "ru": "изоляция; изолирование; уединение",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "izolări",
+      "definite": "izolarea"
+    },
+    "example": {
+      "ro": "Izolarea personajului se vede în felul în care ceilalți îl evită.",
+      "ru": "Изоляция персонажа видна по тому, как его избегают окружающие."
+    },
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0084",
+    "lemma": "înapoi",
+    "stress": "înapói",
+    "ru": "назад; обратно",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "Am primit înapoi aparatul după reparație.",
+      "ru": "После ремонта я получил прибор обратно."
+    },
+    "chapterIds": [
+      "G.B2.01",
+      "G.B2.06"
+    ]
+  },
+  {
+    "id": "LX.B2.0085",
+    "lemma": "încetini",
+    "stress": "încetiní",
+    "ru": "замедлять; замедляться",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "încetinesc",
+      "el": "încetinește",
+      "participle": "încetinit"
+    },
+    "example": {
+      "ro": "Lucrările au încetinit traficul în centru.",
+      "ru": "Ремонт замедлил движение в центре."
+    },
+    "chapterIds": [
+      "G.B2.12"
+    ]
+  },
+  {
+    "id": "LX.B2.0086",
+    "lemma": "încheiere",
+    "stress": "închéiere",
+    "ru": "завершение; заключение; окончание",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "încheieri",
+      "definite": "încheierea"
+    },
+    "example": {
+      "ro": "Am ales o formulă de încheiere potrivită pentru scrisoare.",
+      "ru": "Мы подобрали подходящую заключительную формулу для письма."
+    },
+    "chapterIds": [
+      "G.B2.21",
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.B2.0087",
+    "lemma": "încurca",
+    "stress": "încurcá",
+    "ru": "запутывать; мешать; путать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "încurc",
+      "el": "încurcă",
+      "participle": "încurcat"
+    },
+    "example": {
+      "ro": "Schimbarea orei ne încurcă planurile.",
+      "ru": "Перенос времени нарушает наши планы."
+    },
+    "chapterIds": [
+      "G.B2.18"
+    ]
+  },
+  {
+    "id": "LX.B2.0088",
+    "lemma": "înjumătăți",
+    "stress": "înjumătățí",
+    "ru": "уменьшать вдвое; делить пополам",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "înjumătățesc",
+      "el": "înjumătățește",
+      "participle": "înjumătățit"
+    },
+    "example": {
+      "ro": "După schimbarea traseului, timpul de așteptare s-a înjumătățit.",
+      "ru": "После изменения маршрута время ожидания сократилось вдвое."
+    },
+    "chapterIds": [
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0089",
+    "lemma": "însemna",
+    "stress": "însemná",
+    "ru": "означать; значить; помечать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "însemn",
+      "el": "înseamnă",
+      "participle": "însemnat"
+    },
+    "example": {
+      "ro": "Rezervarea nu înseamnă plata în avans.",
+      "ru": "Бронирование не означает предоплату."
+    },
+    "chapterIds": [
+      "G.B2.07",
+      "G.B2.12",
+      "G.B2.16",
+      "G.B2.23",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.30"
+    ]
+  },
+  {
+    "id": "LX.B2.0090",
+    "lemma": "întotdeauna",
+    "stress": "întotdeáuna",
+    "ru": "всегда",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "Un răspuns scurt nu este întotdeauna clar.",
+      "ru": "Короткий ответ не всегда понятен."
+    },
+    "chapterIds": [
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.B2.0091",
+    "lemma": "jur",
+    "stress": "jur",
+    "ru": "окрестность; пространство вокруг",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "jurul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Au venit în jur de cincizeci de persoane.",
+      "ru": "Пришло около пятидесяти человек."
+    },
+    "note": "În jur de + число — «около». În jurul clădirii — «вокруг здания».",
+    "chapterIds": [
+      "G.B2.30",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0092",
+    "lemma": "lateral",
+    "stress": "laterál",
+    "ru": "боковой",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "laterală",
+      "mpl": "laterali",
+      "fpl": "laterale"
+    },
+    "example": {
+      "ro": "Piesa mică se află în buzunarul lateral.",
+      "ru": "Мелкая деталь лежит в боковом кармане."
+    },
+    "chapterIds": [
+      "G.B2.06"
+    ]
+  },
+  {
+    "id": "LX.B2.0093",
+    "lemma": "lega",
+    "stress": "legá",
+    "ru": "связывать; завязывать; соединять",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "leg",
+      "el": "leagă",
+      "participle": "legat"
+    },
+    "example": {
+      "ro": "Autoarea leagă fiecare concluzie de un exemplu.",
+      "ru": "Автор связывает каждый вывод с примером."
+    },
+    "chapterIds": [
+      "G.B2.15",
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.B2.0094",
+    "lemma": "lent",
+    "stress": "lent",
+    "ru": "медленный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "lentă",
+      "mpl": "lenți",
+      "fpl": "lente"
+    },
+    "example": {
+      "ro": "Procesul este lent, dar rezultatul este stabil.",
+      "ru": "Процесс идёт медленно, но результат стабилен."
+    },
+    "chapterIds": [
+      "G.B2.20",
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0095",
+    "lemma": "limita",
+    "stress": "limitá",
+    "ru": "ограничивать; сводить к чему-либо",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "limitez",
+      "el": "limitează",
+      "participle": "limitat"
+    },
+    "example": {
+      "ro": "Scările limitează accesul la etaj.",
+      "ru": "Лестница ограничивает доступ на верхний этаж."
+    },
+    "chapterIds": [
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.25",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.B2.0096",
+    "lemma": "limpede",
+    "stress": "límpede",
+    "ru": "прозрачный; ясный; понятный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "limpede",
+      "mpl": "limpezi",
+      "fpl": "limpezi"
+    },
+    "example": {
+      "ro": "Autorul oferă un exemplu limpede.",
+      "ru": "Автор приводит понятный пример."
+    },
+    "chapterIds": [
+      "G.B2.31"
+    ]
+  },
+  {
+    "id": "LX.B2.0097",
+    "lemma": "limpezime",
+    "stress": "limpezíme",
+    "ru": "прозрачность; ясность",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "limpezimea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "A explicat regula cu o limpezime rară.",
+      "ru": "Он объяснил правило с редкой ясностью."
+    },
+    "chapterIds": [
+      "G.B2.17"
+    ]
+  },
+  {
+    "id": "LX.B2.0098",
+    "lemma": "lizibil",
+    "stress": "lizíbil",
+    "ru": "разборчивый; читаемый",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "lizibilă",
+      "mpl": "lizibili",
+      "fpl": "lizibile"
+    },
+    "example": {
+      "ro": "Textul este lizibil chiar și pe un ecran mic.",
+      "ru": "Текст легко читается даже на маленьком экране."
+    },
+    "chapterIds": [
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B2.0099",
+    "lemma": "local",
+    "stress": "locál",
+    "ru": "местный; локальный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "locală",
+      "mpl": "locali",
+      "fpl": "locale"
+    },
+    "example": {
+      "ro": "Biblioteca locală sprijină proiectul.",
+      "ru": "Местная библиотека поддерживает проект."
+    },
+    "chapterIds": [
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.25",
+      "G.B2.26"
+    ]
+  },
+  {
+    "id": "LX.B2.0100",
+    "lemma": "mări",
+    "stress": "mărí",
+    "ru": "увеличивать; расширять; повышать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "măresc",
+      "el": "mărește",
+      "participle": "mărit"
+    },
+    "example": {
+      "ro": "Am mărit fontul ca textul să fie mai ușor de citit.",
+      "ru": "Я увеличил шрифт, чтобы текст легче читался."
+    },
+    "chapterIds": [
+      "G.B2.12"
+    ]
+  },
+  {
+    "id": "LX.B2.0101",
+    "lemma": "minoritar",
+    "stress": "minoritár",
+    "ru": "относящийся к меньшинству; поддерживаемый меньшинством",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "minoritară",
+      "mpl": "minoritari",
+      "fpl": "minoritare"
+    },
+    "example": {
+      "ro": "Procesul-verbal păstrează și punctul de vedere minoritar.",
+      "ru": "В протоколе зафиксирована и точка зрения меньшинства."
+    },
+    "chapterIds": [
+      "G.B2.13"
+    ]
+  },
+  {
+    "id": "LX.B2.0102",
+    "lemma": "modificare",
+    "stress": "modificáre",
+    "ru": "изменение; поправка",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "modificări",
+      "definite": "modificarea"
+    },
+    "example": {
+      "ro": "Candidata a propus o modificare a programului.",
+      "ru": "Кандидатка предложила изменить расписание."
+    },
+    "chapterIds": [
+      "G.B2.19"
+    ]
+  },
+  {
+    "id": "LX.B2.0103",
+    "lemma": "mut",
+    "stress": "mut",
+    "ru": "немой; беззвучный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "mută",
+      "mpl": "muți",
+      "fpl": "mute"
+    },
+    "example": {
+      "ro": "Videoclipul mut avea nevoie de subtitrări.",
+      "ru": "Немому видеоролику нужны были субтитры."
+    },
+    "chapterIds": [
+      "G.B2.06",
+      "G.B2.11",
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.B2.0104",
+    "lemma": "mutare",
+    "stress": "mutáre",
+    "ru": "переезд; перенос; ход",
+    "pos": "noun",
+    "level": "B2",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "mutări",
+      "definite": "mutarea"
+    },
+    "example": {
+      "ro": "Echipa a anunțat mutarea atelierului într-o altă clădire.",
+      "ru": "Команда объявила о переносе мастерской в другое здание."
+    },
+    "chapterIds": [
+      "G.B2.01",
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.B2.0105",
+    "lemma": "nefavorabil",
+    "stress": "nefavorábil",
+    "ru": "неблагоприятный; отрицательный",
+    "pos": "adj",
+    "level": "B2",
+    "theme": "abstract",
+    "adj": {
+      "f": "nefavorabilă",
+      "mpl": "nefavorabili",
+      "fpl": "nefavorabile"
+    },
+    "example": {
+      "ro": "Raportul include și un rezultat nefavorabil.",
+      "ru": "В отчёте приведён и неблагоприятный результат."
+    },
+    "chapterIds": [
+      "G.B2.15"
+    ]
+  },
+  {
+    "id": "LX.B2.0106",
+    "lemma": "nega",
+    "stress": "negá",
+    "ru": "отрицать; отвергать",
+    "pos": "verb",
+    "level": "B2",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "neg",
+      "el": "neagă",
+      "participle": "negat"
+    },
+    "example": {
+      "ro": "Nu neg problema, dar contest concluzia.",
+      "ru": "Я не отрицаю проблему, но оспариваю вывод."
+    },
+    "chapterIds": [
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.B2.0107",
+    "lemma": "negativ",
+    "stress": "negatív",
+    "ru": "отрицательно; негативно",
+    "pos": "adv",
+    "level": "B2",
+    "theme": "abstract",
+    "example": {
+      "ro": "Comisia a răspuns negativ la cererea noastră.",
+      "ru": "Комиссия ответила на нашу просьбу отказом."
+    },
+    "chapterIds": [
+      "G.B2.07"
+    ]
+  }
+]
