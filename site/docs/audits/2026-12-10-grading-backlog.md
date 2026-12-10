@@ -294,3 +294,15 @@
 - G.B2.24 `practice.02`: `Cu privire la`, `În ceea ce privește` перед `solicitarea mea`. `o plângere`, `lămurirea`, `o lămurire`, `cel târziu luni` — по рамкам. `control.09`: из условия убрать «Используйте în legătură cu.» (выдаёт ответ). `retention.07.prompt`: «Дополните обращение к директору-женщине формой слова stimat: «___ doamnă directoare,»» (сейчас точка вместо запятой).
 - G.B2.26 `practice.05`, `.13`: принимать `în timp ce`, `iar`, `pe când` в обоих (после исправления — обновить разбор `.13`). `control.07`: неподвижное `eșantion` → `acest eșantion` (тогда `despre/privind acest eșantion`). `Pornind de la ambele texte`, `cu privire la` — по рамкам.
 - Ревью astra B2-e: G.B2.20 `practice.05/.13`, `.06/.14` `context`: запятые после «С одной стороны», «С другой стороны». Ответ напечатан в `prompt`: G.B2.19 `control.09`, `retention.06`; G.B2.20 `control.10`, `retention.05`, `retention.07`.
+
+## Девятая партия Θ3 (B2.27/30/31/32) — для GRADING_RULES 4
+
+### G.B2.27/30 (автор + ревью astra B2-g)
+- G.B2.27 `practice.03`, `.11`: принимать `plângere` наряду с `reclamație`. `practice.15`: перенести варианты из `.07` (`Până la urmă`, `În sfârșit`). `control.05`: `importantă`, `esențială`. `control.02`: в условии напечатан ответ `eventual`.
+- G.B2.30 `practice.04`, `.12`: `cincizeci la sută`. `practice.05`: `Cam`. `control.02`: `o legătură`. `control.08`: `o sută la sută`. `retention.04`: `s-a redus la jumătate`, `s-a redus cu jumătate` (или явно требовать `a se înjumătăți`). `practice.13`: в условии напечатан `aproximativ`. `control.07`: рамка «în doi ani» → «din doi ani diferiți». `retention.05`: назвать единицу (минуты).
+- G.B2.30 русские условия и контексты: пропущены пробелы (`с15до12минут`, `с40%до50%`, `Около60ответов`) в `practice.03/.11`, `control.09/.10`, `retention.05/.06/.07` — проверить и в других главах.
+
+### G.B2.31/32 (автор + ревью astra B2-h)
+- G.B2.31 `practice.01`: `se petrece`. `practice.06`, `.14`: `drept`. `practice.07`: `să producă`. `control.02`: `dar și`. `control.06`: `ce anume`. `retention.04`: `În general`, `În linii mari`.
+- G.B2.32 `practice.07`: `par să indice`. `control.02`: `În ciuda faptului că`. `retention.01`: `să fi sărit peste`. `retention.04`: `Așadar`, `În consecință`, `Drept urmare`.
+- Ревью astra B2-h: G.B2.31 `practice.01`, `.07` — если проверяется конкретный глагол, дать в условии `a se desfășura` / `a crea`. G.B2.32 `control.11`: `Drept urmare`. G.B2.32 `retention.05`: явно попросить форму с `-ră-` (ключ `deciseserăm`). G.B2.31 `retention.03`: рамка `Nu ___ spectatorii au avut aceeași reacție.` (ответ `toți`) вместо `Reacția mea nu reprezintă toți spectatorii`. Не добавлять `Îl recomand` / `O recomand` в ключи «я бы рекомендовал».
