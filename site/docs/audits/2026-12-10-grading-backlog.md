@@ -171,3 +171,59 @@
 - G.A2.25 `control.o3.2`: «Care document trebuie să aduc?»; `control.o2.2`: «Am încercat o altă priză.»
 - G.B1.05: `în care` — добавить соответственно `în care`, «Ziua în care am ajuns era ploioasă.», «Sala în care ne întâlnim este la etaj.», `în care` (`practice.o3.1`, `o3.2`, `control.o3.2`, `retention.o3.1`); книжное `ce` в субъектной роли (`practice.o1.1`, «Vecinii ce vin sunt prietenoși.» в `control.o1.2`); `control.o2.1`: заменить неестественную пару на «Ajutorul de care am nevoie este greu de găsit.»
 - G.B1.07: при правке рамок убрать избыточные `pentru ea/el/ei` из примеров и ответов («Ana își cumpără o carte.», «Radu își pregătește cina.»; `practice.o2.1`, `o2.3`, `control.o2.2`), порядок «Radu îi pregătește Anei cina» (`control.o2.1`, контрасты, ловушки), «Le aleg copiilor locurile» в таблице форм.
+
+## Шестая партия Θ3 (A2.03/09/14/16/20/23, B1.04/15/20/21/25/27)
+
+### G.B1.04 (автор)
+- Аудирование `questions[3]`: принять краткое `de lângă parc`; `transferQuestions[3]`: `caietul cu copertă verde`.
+
+### G.B1.21 (автор)
+- `practice.o3.1`, `control.o3.1`: принять `însă`.
+- `practice.o3.2`, `control.o3.2`: принять `Cu toate acestea`.
+- `practice.o3.3`, `retention.o3.1`: принять `Cu toate că`.
+- `practice.o2.2`: принять `Ar trebui să pornim mai devreme.`
+- Аудирование: `prețul și accesul ușor` (последний вопрос основного блока), `ora propusă` (последний вопрос переносного блока); вопрос о месте встречи — принять краткое `cafenea`.
+
+### G.B1.27 (автор)
+- `control.o1.2`: принять `orarului`.
+- `practice.o2.1`: `Din punctul meu de vedere`; `practice.o2.3`: `Cel mai probabil`; `retention.o2.1`: книжное `cu putință`; `practice.o3.1`: `se specifică`.
+- Аудирование `transferQuestions[3]`: принять `numai primul episod` (как в записи); место встречи — краткое `cafenea`.
+
+### G.B1.15 (автор; текущая оценка отклоняет)
+- `retention.o1.1`: `încotro`. `practice.o3.2`: `cât timp`. `control.o3.2`: `de la ce dată`, `de la ce oră`. `retention.o3.1`: `până la ce dată`, `până la ce oră`.
+
+### G.B1.20 (автор)
+- `practice.o1.1`: `Mai întâi`. `practice.o1.2`: `De pildă`, `Spre exemplu`. `practice.o1.3`: `Așadar`, `În consecință`. `control.o1.2`: `În schimb`. `retention.o1.1`: `În încheiere`.
+- `practice.o3.1`, `control.o3.1`: `Pe lângă aceasta`. `practice.o3.2`, `control.o3.2`: разг. `Cu toate astea`. `practice.o3.3`, `retention.o3.1`: `În consecință`.
+
+### G.B1.25 (автор)
+- `practice.o2.1`, `retention.lectura-aplicata`: `ori`. `practice.o3.2`: `Adică avem nevoie de încă o copie.` `practice.o3.3`: `În realitate`.
+
+### ПРИОРИТЕТ: неверные ключи (ревью astra)
+- **G.B1.04 `practice.o2.1`, `control.o2.1`, `control.o2.2`** — рамки/ключи закрепляют ненормативное `aleg cea liniștită`, `aleg cel scurt`, `prefer cea de la parter`. Норма: `Dintre camere, o aleg pe cea liniștită.`, `Dintre trasee, îl aleg pe cel scurt.`, `Dintre săli, o prefer pe cea de la parter.` (теория исправлена; рамки и полные ответы — в пакете оценки).
+- **G.B1.25 `practice.o3.2`** — запятая `Adică, avem…` задана в prompt и единственном ответе; норма `Adică avem nevoie de încă o copie.` (теория исправлена).
+- **G.B1.25 аудирование** — вопросы 1 и 3 спрашивают место встречи/что принесли; после правки сценария спрашивать «как общались» / «что продиктовал».
+
+### Доп. варианты (ревью astra)
+- G.B1.21 `practice.o2.1`: `să verificăm`; `control.o2.1`: `Ați putea să comparați prețurile.`; `control.o3.1`: `Sunt de acord cu scopul, însă nu cu metoda.`
+- G.B1.27 `practice.o2.1`: `În opinia mea`; `retention.o3.1`: `părere`; `retention.lectura-aplicata`: условие дословно показывает `încă` в предыдущем предложении.
+- G.B1.15 `practice.o3.2`: `Întreb cât timp durează vizita.`
+- G.B1.20 `control.o3.1`: `Am experiență. Pe lângă aceasta, cunosc programul.`
+- G.B1.25 `retention.lectura-aplicata`: лучше спрашивать число мест (как в coverage).
+
+### G.A2.14 (автор)
+- `practice.o2.1`: `un singur bilet`; `practice.o3.2`: `însă`; `practice.o3.3`: `nu vreau`; `control.o2.2`: `transmiteți`; `control.o3.2`: `te rog` (обращение не задано); нейтр. `Putem schimba ora?`.
+### G.A2.20 (автор)
+- условные рамки `practice.o2.1`, `practice.o2.3`, `control.o2.2`: `în cazul în care`; `practice.o3.1`, `practice.o3.3`: `atunci când`; причина `practice.o3.2`, `control.o3.1`, `retention.o3.1`: `fiindcă`, `deoarece`.
+### G.A2.23 (автор)
+- `practice.o3.1`, `control.o3.2`: `vreme de`; `retention.lectura-aplicata`: `în`. `practice.o1.2`, `retention.o1.1`: уточнить в prompt, что промежуток уже прошёл. `practice.o2.1`: пересмотреть принятое `până la vineri` (норма `până vineri`).
+### G.A2.16 / G.A2.03 (автор)
+- G.A2.16 `practice.o3.3`, `retention.o3.1`: `Deocamdată nu`; `retention.lectura-aplicata`: `Deocamdată`; `control.o2.1`: `Ai găsit vreun lucru?`; аудирование `transferQuestions[3]`: `parter`.
+- G.A2.03 аудирование `questions[3]`: `un ceai`.
+
+### Ревью astra A2-i / A2-j (доп. варианты)
+- G.A2.14 `practice.o1.1`, `retention.lectura-aplicata`: принять `Ați putea` (рамка вежливой просьбы); `practice.o3.2`: `Nu pot luni, însă pot marți.`; `control.o3.2`: `Putem schimba ora, te rog?`
+- G.A2.20 `retention.o3.1`: требование «из двух слов» только в подсказке.
+- G.A2.23 `practice.o2.1`: **неверный ключ** — принимает `până la vineri`; норма `până vineri`. `practice.o3.1`, `control.o3.2`: `Am lucrat trei ore.`; `retention.lectura-aplicata`: `în` (`Începe în cinci minute`).
+- G.A2.03 `practice.o3.1–3`: `Mi-este`, `Ți-este foame?`, `I-e sete.`
+- G.A2.16 `practice.o3.3`: `Deocamdată nu a sosit coletul; îl aștept.`
