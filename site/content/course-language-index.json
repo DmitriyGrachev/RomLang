@@ -61079,7 +61079,7 @@
     },
     {
       "word": "cumpărat",
-      "ru": "купленный; в am cumpărat — купил(а)",
+      "ru": "причастие a cumpăra «покупать»",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61093,21 +61093,21 @@
     },
     {
       "word": "dintr-o",
-      "ru": "из одной; из какой-либо — женский род",
+      "ru": "из, от; форма dintr- от предлога dintru перед неопределённым артиклем o в сочетании с существительным женского рода",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
     },
     {
       "word": "împrumutat",
-      "ru": "взятый / данный взаймы — по направлению действия",
+      "ru": "причастие a împrumuta «брать или давать взаймы»",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
     },
     {
       "word": "depus",
-      "ru": "поданный; в am depus — подал(а)",
+      "ru": "причастие a depune «подавать, вносить»",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61121,7 +61121,7 @@
     },
     {
       "word": "văzut",
-      "ru": "увиденный; в am văzut — я увидел(а)",
+      "ru": "причастие a vedea «видеть»",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61149,7 +61149,7 @@
     },
     {
       "word": "cel",
-      "ru": "тот; определительный элемент мужского рода единственного числа",
+      "ru": "в cel vechi — тот, который старый; мужская форма единственного числа",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61163,7 +61163,7 @@
     },
     {
       "word": "găsit",
-      "ru": "найденный; в am găsit — я нашёл / нашла",
+      "ru": "причастие a găsi «находить»",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61191,7 +61191,7 @@
     },
     {
       "word": "ajutat",
-      "ru": "в am ajutat — помог(ла)",
+      "ru": "причастие a ajuta «помогать»",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61205,7 +61205,7 @@
     },
     {
       "word": "cele",
-      "ru": "те; определительный элемент женского / среднего рода множественного числа",
+      "ru": "женская форма множественного числа от cel, также для среднего рода; в în cele din urmă часть устойчивого оборота",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61219,14 +61219,14 @@
     },
     {
       "word": "asistat",
-      "ru": "в am asistat la — присутствовал(а) на",
+      "ru": "причастие a asista; в am asistat la — присутствовал(а) на",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
     },
     {
       "word": "mute",
-      "ru": "в să mute — чтобы он / она / они переместили",
+      "ru": "в să mute — чтобы он переместил, она переместила или они переместили",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61247,7 +61247,7 @@
     },
     {
       "word": "realizat",
-      "ru": "осуществлённый; в am realizat — осуществил(а) / осознал(а)",
+      "ru": "причастие a realiza; a fost realizat — был выполнен, am realizat că… — я понял(а) / мы поняли, что…",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61296,7 +61296,7 @@
     },
     {
       "word": "se",
-      "ru": "возвратная частица; также участвует в безличных и пассивных конструкциях",
+      "ru": "краткое безударное возвратное местоимение; также показатель в некоторых безличных и пассивных конструкциях",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61338,14 +61338,14 @@
     },
     {
       "word": "intrat",
-      "ru": "вошедший; в am intrat — я вошёл / вошла",
+      "ru": "причастие a intra «входить»",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
     },
     {
       "word": "într-un",
-      "ru": "в один; в какой-либо — мужской / средний род",
+      "ru": "в; сочетание с неопределённым артиклем un перед существительным мужского или среднего рода",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61373,7 +61373,7 @@
     },
     {
       "word": "afectați",
-      "ru": "затронутые; вы влияете / затрагиваете — по конструкции",
+      "ru": "в cei afectați — пострадавшие, те, кого это затронуло; в voi afectați — вы влияете",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61429,7 +61429,7 @@
     },
     {
       "word": "organizat",
-      "ru": "организованный",
+      "ru": "причастие a organiza «организовывать»; в am organizat — я организовал(а) / мы организовали",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
@@ -61450,22 +61450,127 @@
     },
     {
       "word": "perfect",
-      "ru": "совершенный; в названии времени — перфект",
+      "ru": "в perfect compus — часть названия составного прошедшего времени",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
     },
     {
       "word": "compus",
-      "ru": "составной; сложный",
+      "ru": "составной; perfect compus — составное прошедшее время",
       "note": "",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
     },
     {
       "word": "pretinde",
-      "ru": "утверждать; заявлять (здесь); также требовать в другом контексте",
+      "ru": "в el pretinde că… — он утверждает, что…; в el pretinde o explicație — он требует объяснения",
       "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "librărie",
+      "ru": "книжный магазин",
+      "note": "o librărie, două librării",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "bibliotecă",
+      "ru": "библиотека",
+      "note": "de la bibliotecă — из библиотеки",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "reclamație",
+      "ru": "жалоба, претензия",
+      "note": "a depune o reclamație",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "magazin",
+      "ru": "магазин",
+      "note": "un magazin, două magazine",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "actual",
+      "ru": "нынешний, действующий",
+      "note": "programul actual",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "eventual",
+      "ru": "возможно, при необходимости",
+      "note": "как прилагательное: возможный",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "relevantă",
+      "ru": "существенная, имеющая отношение к делу",
+      "note": "o informație relevantă pentru decizie",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "compasiune",
+      "ru": "сочувствие, сострадание",
+      "note": "compasiune pentru cineva",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "suplimentare",
+      "ru": "дополнительные",
+      "note": "servicii suplimentare",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "adiționale",
+      "ru": "дополнительные",
+      "note": "servicii adiționale",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "actualmente",
+      "ru": "в настоящее время",
+      "note": "наречие времени",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "amânare",
+      "ru": "перенос на более поздний срок",
+      "note": "o eventuală amânare",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "privind",
+      "ru": "касательно, по поводу",
+      "note": "privind factura — по поводу счёта",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "factura",
+      "ru": "счёт",
+      "note": "определённая форма от factură",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "decizie",
+      "ru": "решение",
+      "note": "relevant pentru decizie",
       "scope": "G.B2.27",
       "source": "content/deep/B2.json"
     },
@@ -62297,7 +62402,7 @@
     },
     {
       "word": "crescut",
-      "ru": "выросший; увеличившийся",
+      "ru": "причастие a crește «расти»; a crescut — выросло",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
@@ -62353,14 +62458,14 @@
     },
     {
       "word": "s-a",
-      "ru": "se + a: возвратная частица и вспомогательный элемент прошедшего времени",
+      "ru": "сочетание s- (краткой формы возвратного местоимения se) и вспомогательного a в составном прошедшем",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
     },
     {
       "word": "triplat",
-      "ru": "утроенный; в s-a triplat — утроился",
+      "ru": "причастие a tripla «утраивать»; s-a triplat — утроилось",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
@@ -62381,7 +62486,7 @@
     },
     {
       "word": "dublat",
-      "ru": "удвоенный; в s-a dublat — удвоился",
+      "ru": "причастие a dubla «удваивать»; s-a dublat — удвоилось",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
@@ -62402,7 +62507,7 @@
     },
     {
       "word": "mie",
-      "ru": "мне; ударная форма местоимения",
+      "ru": "тысяча в o mie, множественное mii; отдельно mie также означает «мне»",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
@@ -62416,21 +62521,21 @@
     },
     {
       "word": "sugerează",
-      "ru": "предполагает; наводит на мысль; указывает на возможность",
+      "ru": "наводит / наводят на мысль, указывает / указывают на возможность",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
     },
     {
       "word": "demonstrată",
-      "ru": "доказанная",
+      "ru": "доказанная; женская форма причастия a demonstra в cauză demonstrată",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
     },
     {
       "word": "scăzut",
-      "ru": "снизившийся; низкий",
+      "ru": "причастие a scădea «снижаться»; a scăzut — снизилось; как прилагательное — низкий",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
@@ -62451,21 +62556,21 @@
     },
     {
       "word": "mediul",
-      "ru": "среда",
+      "ru": "среда, окружение; определённая форма от mediu",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
     },
     {
       "word": "așteptat",
-      "ru": "ожидавший; в am așteptat — я ждал(а)",
+      "ru": "причастие a aștepta «ждать»; am așteptat — я ждал(а) / мы ждали",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
     },
     {
       "word": "jur",
-      "ru": "вокруг; în jur de — около",
+      "ru": "в обороте în jur de + число — около указанной величины",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
@@ -62486,7 +62591,7 @@
     },
     {
       "word": "Comparam",
-      "ru": "я сравнивал(а); мы сравнивали — imperfect",
+      "ru": "я сравнивал(а) / мы сравнивали; imperfect (прошедшее для фона и процесса), без ă",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
@@ -62514,7 +62619,7 @@
     },
     {
       "word": "Aceste",
-      "ru": "эти; женский / средний род перед существительным",
+      "ru": "эти; форма женского рода множественного числа, также при среднем роде во множественном: aceste date",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
@@ -62535,7 +62640,7 @@
     },
     {
       "word": "douăsprezece",
-      "ru": "двенадцать — женский / средний род",
+      "ru": "двенадцать; форма при существительных женского рода и при существительных среднего рода во множественном: douăsprezece minute, douăsprezece răspunsuri",
       "note": "",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
@@ -62551,6 +62656,90 @@
       "word": "șaizeci",
       "ru": "шестьдесят",
       "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "milion",
+      "ru": "миллион",
+      "note": "un milion, două milioane",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "milioane",
+      "ru": "миллионы",
+      "note": "o mie de milioane — тысяча миллионов",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "miliarde",
+      "ru": "миллиарды",
+      "note": "un miliard, două miliarde",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "aceeași",
+      "ru": "та же, одна и та же",
+      "note": "aceeași perioadă",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "același",
+      "ru": "тот же, один и тот же",
+      "note": "același interval",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "interval",
+      "ru": "промежуток",
+      "note": "un interval, două intervale",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "durata",
+      "ru": "длительность",
+      "note": "определённая форма от durată",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "prezența",
+      "ru": "присутствие, явка",
+      "note": "prezența la alegeri — явка на выборах",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "așteptarea",
+      "ru": "ожидание",
+      "note": "durata medie de așteptare — средняя длительность ожидания",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "circa",
+      "ru": "около, приблизительно",
+      "note": "circa o sută de persoane",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "virgulă",
+      "ru": "запятая",
+      "note": "unu virgulă doi — 1,2",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "sub",
+      "ru": "менее, ниже",
+      "note": "sub o sută — меньше ста",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
     },
@@ -119740,6 +119929,139 @@
       "source": "content/deep/B2.json"
     },
     {
+      "word": "Am intrat într-un magazin de haine.",
+      "ru": "Я вошёл в магазин одежды.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am depus o reclamație privind factura.",
+      "ru": "Я подал жалобу по поводу счёта.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Putem discuta eventual și mâine.",
+      "ru": "Если нужно, можем обсудить и завтра.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Până la urmă, am găsit cartea.",
+      "ru": "В конце концов мы нашли книгу.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am ajutat echipa să mute mesele.",
+      "ru": "Я помог команде перенести столы.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Proiectul a fost realizat de echipă.",
+      "ru": "Проект выполнен командой.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am realizat că lipsește un document.",
+      "ru": "Я понял, что не хватает документа.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "El pretinde că știe răspunsul.",
+      "ru": "Он утверждает, что знает ответ.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Vă rog să precizați ora întâlnirii.",
+      "ru": "Прошу уточнить время встречи.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Oferta include servicii suplimentare.",
+      "ru": "Предложение включает дополнительные услуги.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am compasiune pentru cei afectați.",
+      "ru": "Я сочувствую пострадавшим.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Versiunea actuală poate fi înlocuită de o eventuală versiune revizuită.",
+      "ru": "Нынешнюю версию может заменить новая редакция, если она появится.",
+      "note": "",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a preciza",
+      "ru": "уточнять, конкретизировать",
+      "note": "să precizați — форма после să для voi/dumneavoastră",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a coordona",
+      "ru": "координировать",
+      "note": "a coordona o echipă",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se preface",
+      "ru": "притворяться",
+      "note": "se preface că știe",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "în prezent",
+      "ru": "в настоящее время",
+      "note": "также în momentul de față",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "în cele din urmă",
+      "ru": "в конце концов",
+      "note": "вводит итог",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "până la urmă",
+      "ru": "в конце концов",
+      "note": "вводит результат или окончательное решение",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "în sfârșit",
+      "ru": "наконец",
+      "note": "может передавать облегчение",
+      "scope": "G.B2.27",
+      "source": "content/deep/B2.json"
+    },
+    {
       "word": "Organizatorul coordonează evenimentul.",
       "ru": "Организатор координирует событие",
       "note": "Целая фраза из разобранного примера.",
@@ -120303,6 +120625,139 @@
       "word": "De la zece la douăzeci: numărul s-a dublat.",
       "ru": "С десяти до двадцати: число удвоилось.",
       "note": "Целая фраза из разобранного примера.",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Durata a scăzut de la zece la opt minute.",
+      "ru": "Длительность сократилась с десяти до восьми минут.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Durata a scăzut cu două minute.",
+      "ru": "Длительность сократилась на две минуты.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Un miliard înseamnă o mie de milioane.",
+      "ru": "Миллиард — это тысяча миллионов.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "În medie, așteptarea a durat cinci minute.",
+      "ru": "Ожидание длилось в среднем пять минут.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Au venit în jur de cincizeci de persoane.",
+      "ru": "Пришло около пятидесяти человек.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Eșantionul cuprinde douăzeci de persoane.",
+      "ru": "Выборка включает двадцать человек.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Comparăm datele pentru aceeași perioadă calendaristică din doi ani diferiți.",
+      "ru": "Мы сравниваем данные за один и тот же календарный период двух разных лет.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Numărul a scăzut de la zece la cinci: s-a înjumătățit.",
+      "ru": "Число сократилось с десяти до пяти, то есть вдвое.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Datele sugerează o asociere.",
+      "ru": "Данные указывают на возможную связь.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Aceste date nu demonstrează cauza.",
+      "ru": "Эти данные не доказывают причину.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Diferența este de trei minute.",
+      "ru": "Разница составляет три минуты.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Prezența a crescut cu 1,2 puncte procentuale.",
+      "ru": "Явка выросла на 1,2 процентного пункта.",
+      "note": "",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "în medie",
+      "ru": "в среднем",
+      "note": "întrebarea despre medie — вопрос о среднем значении",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a se înjumătăți",
+      "ru": "сократиться вдвое",
+      "note": "s-a înjumătățit — число стало вдвое меньше",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "douăzeci de",
+      "ru": "двадцать перед названием предметов или людей",
+      "note": "douăzeci de persoane",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a demonstra",
+      "ru": "доказывать",
+      "note": "datele demonstrează — данные доказывают",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "o asociere",
+      "ru": "связь, совместная встречаемость признаков",
+      "note": "datele sugerează o asociere",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "observație preliminară",
+      "ru": "предварительное наблюдение",
+      "note": "его ещё предстоит проверить",
+      "scope": "G.B2.30",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a scădea",
+      "ru": "снижаться, уменьшаться",
+      "note": "a scăzut cu trei minute — сократилось на три минуты",
       "scope": "G.B2.30",
       "source": "content/deep/B2.json"
     },

@@ -1982,22 +1982,20 @@
   },
   "G.B2.27": {
    "exercises": 38,
-   "limitsWords": 51,
-   "interferenceWords": 52,
+   "limitsWords": 112,
+   "interferenceWords": 102,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
-   "distinctExampleWhy": 8,
-   "distinctContrastWhy": 2,
-   "templatedExplanationShare": 0.4211,
-   "templatedExplanationCount": 16,
-   "templatedHintShare": 1,
-   "templatedHintCount": 38,
-   "meanExplanationWords": 9.13,
-   "uncoveredExercises": 1,
+   "distinctExampleWhy": 20,
+   "distinctContrastWhy": 6,
+   "templatedExplanationShare": 0,
+   "templatedExplanationCount": 0,
+   "templatedHintShare": 0,
+   "templatedHintCount": 0,
+   "meanExplanationWords": 26.95,
+   "uncoveredExercises": 0,
    "uncoveredNowhere": 0,
-   "uncoveredIds": [
-    "G.B2.27.retention.03"
-   ]
+   "uncoveredIds": []
   },
   "G.B2.28": {
    "exercises": 38,
@@ -2035,24 +2033,20 @@
   },
   "G.B2.30": {
    "exercises": 39,
-   "limitsWords": 52,
-   "interferenceWords": 55,
+   "limitsWords": 124,
+   "interferenceWords": 143,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
-   "distinctExampleWhy": 8,
-   "distinctContrastWhy": 2,
-   "templatedExplanationShare": 0.4103,
-   "templatedExplanationCount": 16,
-   "templatedHintShare": 0.9744,
-   "templatedHintCount": 38,
-   "meanExplanationWords": 10.97,
-   "uncoveredExercises": 3,
-   "uncoveredNowhere": 3,
-   "uncoveredIds": [
-    "G.B2.30.control.01",
-    "G.B2.30.control.05",
-    "G.B2.30.retention.04"
-   ]
+   "distinctExampleWhy": 20,
+   "distinctContrastWhy": 6,
+   "templatedExplanationShare": 0,
+   "templatedExplanationCount": 0,
+   "templatedHintShare": 0,
+   "templatedHintCount": 0,
+   "meanExplanationWords": 26.18,
+   "uncoveredExercises": 0,
+   "uncoveredNowhere": 0,
+   "uncoveredIds": []
   },
   "G.B2.31": {
    "exercises": 38,
