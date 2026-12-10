@@ -187,7 +187,13 @@ test('every planned lexicon batch is loaded in order and its ids are unique acro
     }
   }
   assert.equal(new Set(loadedIds).size, loadedIds.length);
-  assert.deepEqual(dictionary.filter(word => word.id.startsWith('LX.')).map(word => word.id), loadedIds);
+  // Catalog order: each level file, then that level's batches (A0, A0-01…, A1, A1-01…), matching the dictionary shards.
+  const expectedOrder = ['A0', 'A1', 'A2', 'B1', 'B2'].flatMap(level => {
+    const data = JSON.parse(readFileSync(path.join(siteRoot, 'content/lexicon', level + '.json'), 'utf8')) as {entries: LexEntry[]};
+    const levelBatches = batches.filter(({batch}) => batch.startsWith(level + '-')).flatMap(({batch}) => loadedBatches[batch]);
+    return [...data.entries, ...levelBatches].filter(entry => entry.id.startsWith('LX.')).map(entry => entry.id);
+  });
+  assert.deepEqual(dictionary.filter(word => word.id.startsWith('LX.')).map(word => word.id), expectedOrder);
 });
 
 test('lexicon totals count canonical lemmas once and keep their earliest level', () => {

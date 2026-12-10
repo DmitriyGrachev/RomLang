@@ -93,7 +93,14 @@ export const lexiconBatches = {
   'B2-08': lexB2Batch08,
 };
 
-const lexiconEntries=[...[lexA0,lexA1,lexA2,lexB1,lexB2].flatMap(file=>file.entries),...Object.values(lexiconBatches).flat(),...[cards01,cards02,cards03,cards04,cards05,cards06,cards07,cards08].flat()] as unknown as LexEntry[];
+// Each level file is followed by its batches (A0, A0-01…, A1, A1-01…), so the catalog order equals the
+// concatenation of the per-level dictionary shards (word-lookup.ts rebuilds it that way).
+const lexiconLevelFiles = {A0: lexA0, A1: lexA1, A2: lexA2, B1: lexB1, B2: lexB2};
+const lexiconInLevelOrder = Object.entries(lexiconLevelFiles).flatMap(([level, file]) => [
+  ...file.entries,
+  ...Object.entries(lexiconBatches).filter(([batch]) => batch.startsWith(level + '-')).flatMap(([, entries]) => entries),
+]);
+const lexiconEntries=[...lexiconInLevelOrder,...[cards01,cards02,cards03,cards04,cards05,cards06,cards07,cards08].flat()] as unknown as LexEntry[];
 const foundations=[a1,a2,b1,b2] as unknown as LevelContent[];
 export const levels=foundations.map(base=>{
  const added=depthContent.find(content=>content.level===base.level)!;
