@@ -17643,6 +17643,62 @@
       "source": "content/deep/A0.json"
     },
     {
+      "word": "măr",
+      "ru": "яблоко",
+      "note": "",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "pâine",
+      "ru": "хлеб / хлеб; буханка хлеба",
+      "note": "",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "șapte",
+      "ru": "семь",
+      "note": "",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "nor",
+      "ru": "облако",
+      "note": "",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Țara",
+      "ru": "страна, о которой уже известно (в начале надписи) / страна, о которой уже известно",
+      "note": "Форма țara с заглавной буквы. Сравните țară — страна.",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "reîncepe",
+      "ru": "начинает снова",
+      "note": "",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "bun",
+      "ru": "хороший; добрый (мужской род) / хороший; добрый (об одном предмете мужского или среднего рода)",
+      "note": "",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "sare",
+      "ru": "соль",
+      "note": "",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
       "word": "aici",
       "ru": "здесь",
       "note": "Наречие места, не изменяется. Sunt aici — Я здесь. В сочетании с движением может передавать «сюда».",
@@ -17673,13 +17729,6 @@
     {
       "word": "are",
       "ru": "он/она имеет; у него/неё есть",
-      "note": "",
-      "scope": "G.A0.02",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "bun",
-      "ru": "хороший; добрый (мужской род)",
       "note": "",
       "scope": "G.A0.02",
       "source": "content/deep/A0.json"
@@ -17755,20 +17804,6 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "măr",
-      "ru": "яблоко",
-      "note": "",
-      "scope": "G.A0.02",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "nor",
-      "ru": "облако",
-      "note": "",
-      "scope": "G.A0.02",
-      "source": "content/deep/A0.json"
-    },
-    {
       "word": "nou",
       "ru": "новый (мужской или средний род)",
       "note": "",
@@ -17818,13 +17853,6 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "pâine",
-      "ru": "хлеб; буханка хлеба",
-      "note": "",
-      "scope": "G.A0.02",
-      "source": "content/deep/A0.json"
-    },
-    {
       "word": "scrie",
       "ru": "пишет; пиши",
       "note": "3-е лицо единственного числа настоящего времени; в инструкции Scrie! — Пиши!",
@@ -17847,7 +17875,7 @@
     },
     {
       "word": "sunt",
-      "ru": "я есть / они есть; являюсь / являются; нахожусь / находятся",
+      "ru": "я нахожусь; они находятся. При описании человека или предмета может означать «являюсь» или «являются». Форма для «мы» — suntem.",
       "note": "",
       "scope": "G.A0.02",
       "source": "content/deep/A0.json"
@@ -17881,8 +17909,8 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "șapte",
-      "ru": "семь",
+      "word": "începe",
+      "ru": "начинает",
       "note": "",
       "scope": "G.A0.02",
       "source": "content/deep/A0.json"
@@ -17917,7 +17945,7 @@
     },
     {
       "word": "bun",
-      "ru": "хороший / хороший; добрый (мужской род)",
+      "ru": "хороший / хороший; добрый (об одном предмете мужского или среднего рода)",
       "note": "",
       "scope": "G.A0.03",
       "source": "content/deep/A0.json"
@@ -17938,7 +17966,70 @@
     },
     {
       "word": "vin",
-      "ru": "вино / я прихожу/приезжаю; они приходят/приезжают; отдельно также «вино»",
+      "ru": "вино / вино. Как глагол: я прихожу или приезжаю, они приходят или приезжают.",
+      "note": "",
+      "scope": "G.A0.03",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "an",
+      "ru": "год",
+      "note": "",
+      "scope": "G.A0.03",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "masă",
+      "ru": "стол / стол; приём пищи",
+      "note": "",
+      "scope": "G.A0.03",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "masa",
+      "ru": "стол, о котором уже известно",
+      "note": "",
+      "scope": "G.A0.03",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "România",
+      "ru": "Румыния",
+      "note": "",
+      "scope": "G.A0.03",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "zi",
+      "ru": "день",
+      "note": "",
+      "scope": "G.A0.03",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "pomi",
+      "ru": "деревья / деревья (обычно плодовые); конечное i здесь не образует отдельного слога",
+      "note": "",
+      "scope": "G.A0.03",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "taxi",
+      "ru": "такси / такси; конечное i — отдельный гласный",
+      "note": "",
+      "scope": "G.A0.03",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "reîncepe",
+      "ru": "начинает снова / начинает снова; начни снова",
+      "note": "Форма a reîncepe. Буква î сохраняется после приставки re-: re + începe.",
+      "scope": "G.A0.03",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "coborî",
+      "ru": "спускаться (словарная форма без a)",
       "note": "",
       "scope": "G.A0.03",
       "source": "content/deep/A0.json"
@@ -17947,13 +18038,6 @@
       "word": "amândoi",
       "ru": "оба",
       "note": "Форма для мужского рода. Amândoi citesc — Оба читают.",
-      "scope": "G.A0.03",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "an",
-      "ru": "год",
-      "note": "",
       "scope": "G.A0.03",
       "source": "content/deep/A0.json"
     },
@@ -18043,7 +18127,7 @@
     },
     {
       "word": "final",
-      "ru": "конечный; заключительный",
+      "ru": "конец; la final — в конце; как прилагательное — конечный, заключительный",
       "note": "",
       "scope": "G.A0.03",
       "source": "content/deep/A0.json"
@@ -18084,13 +18168,6 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "masă",
-      "ru": "стол; приём пищи",
-      "note": "",
-      "scope": "G.A0.03",
-      "source": "content/deep/A0.json"
-    },
-    {
       "word": "mărul",
       "ru": "яблоко (определённое)",
       "note": "Măr + определённый артикль -ul. В этих примерах măr — плод; в другом контексте тем же словом называют яблоню.",
@@ -18112,15 +18189,8 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "pomi",
-      "ru": "деревья (обычно плодовые); конечное i здесь не образует отдельного слога",
-      "note": "",
-      "scope": "G.A0.03",
-      "source": "content/deep/A0.json"
-    },
-    {
       "word": "primul",
-      "ru": "первый",
+      "ru": "первый (об одном предмете мужского или среднего рода)",
       "note": "Мужская форма с определённым артиклем: primul cuvânt — первое слово.",
       "scope": "G.A0.03",
       "source": "content/deep/A0.json"
@@ -18129,20 +18199,6 @@
       "word": "pâinea",
       "ru": "хлеб (определённый)",
       "note": "Pâine с определённым артиклем: pâinea.",
-      "scope": "G.A0.03",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "reîncepe",
-      "ru": "начинает снова; начни снова",
-      "note": "Форма a reîncepe. Буква î сохраняется после приставки re-: re + începe.",
-      "scope": "G.A0.03",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "România",
-      "ru": "Румыния",
-      "note": "",
       "scope": "G.A0.03",
       "source": "content/deep/A0.json"
     },
@@ -18161,13 +18217,6 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "taxi",
-      "ru": "такси; конечное i — отдельный гласный",
-      "note": "",
-      "scope": "G.A0.03",
-      "source": "content/deep/A0.json"
-    },
-    {
       "word": "trei",
       "ru": "три",
       "note": "",
@@ -18182,15 +18231,15 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "zi",
-      "ru": "день",
+      "word": "și",
+      "ru": "и; также",
       "note": "",
       "scope": "G.A0.03",
       "source": "content/deep/A0.json"
     },
     {
-      "word": "și",
-      "ru": "и; также",
+      "word": "începe",
+      "ru": "начинает",
       "note": "",
       "scope": "G.A0.03",
       "source": "content/deep/A0.json"
@@ -18252,6 +18301,69 @@
       "source": "content/deep/A0.json"
     },
     {
+      "word": "joi",
+      "ru": "четверг; в четверг",
+      "note": "",
+      "scope": "G.A0.04",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "cheie",
+      "ru": "ключ",
+      "note": "",
+      "scope": "G.A0.04",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "examen",
+      "ru": "экзамен",
+      "note": "",
+      "scope": "G.A0.04",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "tare",
+      "ru": "сильный; твёрдый",
+      "note": "",
+      "scope": "G.A0.04",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "tot",
+      "ru": "всё; весь",
+      "note": "",
+      "scope": "G.A0.04",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "da",
+      "ru": "да",
+      "note": "",
+      "scope": "G.A0.04",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "mulțumesc",
+      "ru": "спасибо; благодарю",
+      "note": "",
+      "scope": "G.A0.04",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "șapte",
+      "ru": "семь",
+      "note": "",
+      "scope": "G.A0.04",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "gheață",
+      "ru": "лёд",
+      "note": "",
+      "scope": "G.A0.04",
+      "source": "content/deep/A0.json"
+    },
+    {
       "word": "Ana",
       "ru": "Ана (имя)",
       "note": "",
@@ -18281,15 +18393,8 @@
     },
     {
       "word": "cei",
-      "ru": "те; форма артикля множественного числа",
-      "note": "Мужская форма множественного числа cel: cei doi — те двое. В звуковом упражнении ce / cei сравнивают произношение.",
-      "scope": "G.A0.04",
-      "source": "content/deep/A0.json"
-    },
-    {
-      "word": "cheie",
-      "ru": "ключ",
-      "note": "",
+      "ru": "те (мужская форма для нескольких человек или предметов)",
+      "note": "В cei doi («те двое») слово cei стоит перед doi и показывает, что речь идёт об уже известных людях.",
       "scope": "G.A0.04",
       "source": "content/deep/A0.json"
     },
@@ -18350,13 +18455,6 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "joi",
-      "ru": "четверг; в четверг",
-      "note": "",
-      "scope": "G.A0.04",
-      "source": "content/deep/A0.json"
-    },
-    {
       "word": "la",
       "ru": "в; к; на; у — значение зависит от места и глагола; la ora… — в … часов",
       "note": "",
@@ -18385,13 +18483,6 @@
       "source": "content/deep/A0.json"
     },
     {
-      "word": "mulțumesc",
-      "ru": "спасибо; благодарю",
-      "note": "",
-      "scope": "G.A0.04",
-      "source": "content/deep/A0.json"
-    },
-    {
       "word": "măr",
       "ru": "яблоко",
       "note": "",
@@ -18400,7 +18491,7 @@
     },
     {
       "word": "nou",
-      "ru": "новый (мужской или средний род)",
+      "ru": "новый (об одном предмете мужского или среднего рода)",
       "note": "",
       "scope": "G.A0.04",
       "source": "content/deep/A0.json"
@@ -18457,6 +18548,13 @@
     {
       "word": "Ștefan",
       "ru": "Штефан (имя)",
+      "note": "",
+      "scope": "G.A0.04",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "geam",
+      "ru": "оконное стекло; окно",
       "note": "",
       "scope": "G.A0.04",
       "source": "content/deep/A0.json"
@@ -22159,8 +22257,8 @@
     },
     {
       "word": "arată",
-      "ru": "показывает; покажи",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Arată! — Покажи!",
+      "ru": "он или она показывает, они показывают; покажи",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В инструкции с восклицательным знаком — просьба или команда одному человеку.",
       "scope": "G.A1.05",
       "source": "content/deep/A1.json"
     },
@@ -22306,7 +22404,7 @@
     },
     {
       "word": "două",
-      "ru": "две; два при среднем роде множественного числа",
+      "ru": "два или две при румынских существительных женского и среднего рода: două mese — два стола, două scaune — два стула",
       "note": "",
       "scope": "G.A1.05",
       "source": "content/deep/A1.json"
@@ -22432,7 +22530,7 @@
     },
     {
       "word": "niște",
-      "ru": "неопределённое количество: несколько / какие-то; с веществом — некоторое количество",
+      "ru": "неопределённый артикль для группы предметов или некоторого количества вещества",
       "note": "",
       "scope": "G.A1.05",
       "source": "content/deep/A1.json"
@@ -22446,7 +22544,7 @@
     },
     {
       "word": "o",
-      "ru": "неопределённый артикль женского рода «одна / какая-то»; в o să — неизменяемая часть будущего времени",
+      "ru": "перед существительным женского рода — неопределённый артикль. В O pune lângă pat означает «её» и заменяет слово geanta (сумка). В o să входит в форму будущего времени.",
       "note": "",
       "scope": "G.A1.05",
       "source": "content/deep/A1.json"
@@ -22502,7 +22600,7 @@
     },
     {
       "word": "pâine",
-      "ru": "хлеб; буханка хлеба",
+      "ru": "хлеб; как счётный предмет — буханка хлеба",
       "note": "",
       "scope": "G.A1.05",
       "source": "content/deep/A1.json"
@@ -22530,7 +22628,7 @@
     },
     {
       "word": "spune",
-      "ru": "говорит; скажи",
+      "ru": "он или она говорит; скажи",
       "note": "3-е лицо единственного числа настоящего времени; в инструкции Spune! — Скажи!",
       "scope": "G.A1.05",
       "source": "content/deep/A1.json"
@@ -22593,8 +22691,8 @@
     },
     {
       "word": "întreabă",
-      "ru": "спрашивает; спроси",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Întreabă! — Спроси!",
+      "ru": "он или она спрашивает, они спрашивают; спроси",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В инструкции с восклицательным знаком — просьба или команда одному человеку.",
       "scope": "G.A1.05",
       "source": "content/deep/A1.json"
     },
@@ -22608,6 +22706,209 @@
     {
       "word": "și",
       "ru": "и; также",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "asistentă",
+      "ru": "медсестра",
+      "note": "o asistentă — două asistente",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ciupercă",
+      "ru": "гриб",
+      "note": "o ciupercă — două ciuperci",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "creion",
+      "ru": "карандаш",
+      "note": "un creion — două creioane",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cumpăr",
+      "ru": "я покупаю",
+      "note": "Форма a cumpăra для eu.",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "doar",
+      "ru": "только",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "formular",
+      "ru": "бланк",
+      "note": "un formular — două formulare",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "intru",
+      "ru": "я вхожу",
+      "note": "Форма a intra для eu.",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "lampă",
+      "ru": "лампа",
+      "note": "o lampă — două lămpi",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "mecanic",
+      "ru": "механик",
+      "note": "un mecanic — doi mecanici",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "oțet",
+      "ru": "уксус",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "plic",
+      "ru": "конверт",
+      "note": "un plic — două plicuri",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "pixuri",
+      "ru": "шариковые ручки",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "timbru",
+      "ru": "почтовая марка",
+      "note": "un timbru — două timbre",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "albastru",
+      "ru": "синий (мужской или средний род, единственное число)",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "deja",
+      "ru": "уже",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "găsesc",
+      "ru": "я нахожу; они находят",
+      "note": "Форма a găsi для eu и ei/ele.",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "înăuntru",
+      "ru": "внутри",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "papetărie",
+      "ru": "магазин канцтоваров",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "sertar",
+      "ru": "выдвижной ящик",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "timbre",
+      "ru": "почтовые марки",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "gust",
+      "ru": "вкус",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ghișeu",
+      "ru": "окошко для обслуживания посетителей",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "lămpi",
+      "ru": "лампы",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "scrisoare",
+      "ru": "письмо",
+      "note": "o scrisoare — două scrisori",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "poștă",
+      "ru": "почта",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cer",
+      "ru": "я прошу; они просят",
+      "note": "Форма a cere для eu и ei/ele.",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "lumină",
+      "ru": "свет",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "sare",
+      "ru": "соль",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "supă",
+      "ru": "суп",
       "note": "",
       "scope": "G.A1.05",
       "source": "content/deep/A1.json"
@@ -22635,7 +22936,7 @@
     },
     {
       "word": "același",
-      "ru": "тот же самый (мужской род)",
+      "ru": "тот же самый (мужской или средний род, единственное число)",
       "note": "",
       "scope": "G.A1.06",
       "source": "content/deep/A1.json"
@@ -22656,7 +22957,7 @@
     },
     {
       "word": "alb",
-      "ru": "белый (мужской род, единственное число)",
+      "ru": "белый (мужской или средний род, единственное число)",
       "note": "",
       "scope": "G.A1.06",
       "source": "content/deep/A1.json"
@@ -22698,8 +22999,8 @@
     },
     {
       "word": "arată",
-      "ru": "показывает; покажи",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Arată! — Покажи!",
+      "ru": "он или она показывает, они показывают; покажи",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В инструкции с восклицательным знаком — просьба или команда одному человеку.",
       "scope": "G.A1.06",
       "source": "content/deep/A1.json"
     },
@@ -22817,14 +23118,14 @@
     },
     {
       "word": "copii",
-      "ru": "дети; форма множественного числа copil, произношение [ko-pij], два слога",
+      "ru": "дети (форма множественного числа от copil, два слога: co-pii)",
       "note": "",
       "scope": "G.A1.06",
       "source": "content/deep/A1.json"
     },
     {
       "word": "copiii",
-      "ru": "дети (определённая форма); нормативно [ko-pi-i], три слога",
+      "ru": "дети (определённая форма, три слога, нормативное произношение [ko-pi-i])",
       "note": "",
       "scope": "G.A1.06",
       "source": "content/deep/A1.json"
@@ -22880,7 +23181,7 @@
     },
     {
       "word": "două",
-      "ru": "две; два при среднем роде множественного числа",
+      "ru": "два или две при румынских существительных женского и среднего рода: două mese — два стола, două scaune — два стула",
       "note": "",
       "scope": "G.A1.06",
       "source": "content/deep/A1.json"
@@ -23048,7 +23349,7 @@
     },
     {
       "word": "pe",
-      "ru": "на; значение уточняется сочетанием",
+      "ru": "на — в pe masă («на столе»). В Îl caută pe profesor («Они ищут преподавателя») pe указывает, кого ищут.",
       "note": "",
       "scope": "G.A1.06",
       "source": "content/deep/A1.json"
@@ -23153,8 +23454,8 @@
     },
     {
       "word": "verifică",
-      "ru": "проверяет; проверь",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Verifică! — Проверь!",
+      "ru": "он или она проверяет, они проверяют; проверь",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В инструкции с восклицательным знаком — просьба или команда одному человеку.",
       "scope": "G.A1.06",
       "source": "content/deep/A1.json"
     },
@@ -23167,8 +23468,8 @@
     },
     {
       "word": "întreabă",
-      "ru": "спрашивает; спроси",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Întreabă! — Спроси!",
+      "ru": "он или она спрашивает, они спрашивают; спроси",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В инструкции с восклицательным знаком — просьба или команда одному человеку.",
       "scope": "G.A1.06",
       "source": "content/deep/A1.json"
     },
@@ -23176,6 +23477,244 @@
       "word": "și",
       "ru": "и; также",
       "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "bancă",
+      "ru": "скамейка; банк",
+      "note": "В задании о месте для ожидания автобуса: o bancă — două bănci.",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "bilet",
+      "ru": "билет",
+      "note": "un bilet — două bilete",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "biletul",
+      "ru": "билет с определённым артиклем",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cafea",
+      "ru": "кофе",
+      "note": "Определённая форма cafeaua.",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ceas",
+      "ru": "часы (один предмет)",
+      "note": "un ceas — două ceasuri",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "copil",
+      "ru": "ребёнок",
+      "note": "un copil — doi copii",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cutie",
+      "ru": "коробка",
+      "note": "o cutie — două cutii",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "fereastră",
+      "ru": "окно",
+      "note": "o fereastră — două ferestre",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "intrarea",
+      "ru": "вход с определённым артиклем",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "joi",
+      "ru": "четверг; в четверг",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "lingură",
+      "ru": "ложка",
+      "note": "o lingură — două linguri",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "mănânc",
+      "ru": "я ем",
+      "note": "Форма a mânca для eu.",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "munte",
+      "ru": "гора",
+      "note": "un munte — doi munți",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "om",
+      "ru": "человек",
+      "note": "un om — doi oameni",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "plantă",
+      "ru": "растение",
+      "note": "o plantă — două plante",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "primit",
+      "ru": "форма a primi «получать» для сложного прошедшего времени",
+      "note": "В am primit: «я получил» или «мы получили», по контексту.",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "rucsac",
+      "ru": "рюкзак",
+      "note": "un rucsac — două rucsacuri",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "sertar",
+      "ru": "выдвижной ящик",
+      "note": "un sertar — două sertare",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "tablou",
+      "ru": "картина",
+      "note": "un tablou — două tablouri",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vecin",
+      "ru": "сосед",
+      "note": "un vecin — doi vecini",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cărți",
+      "ru": "книги",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cutii",
+      "ru": "коробки",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "hol",
+      "ru": "прихожая",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "dormitor",
+      "ru": "спальня",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "noptieră",
+      "ru": "прикроватная тумба",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "udă",
+      "ru": "мокрая",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ud",
+      "ru": "мокрый (мужской или средний род, единственное число)",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cadou",
+      "ru": "подарок",
+      "note": "un cadou — două cadouri",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "goală",
+      "ru": "пустая",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vitrină",
+      "ru": "витрина",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "excursie",
+      "ru": "экскурсия, поездка",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "poartă",
+      "ru": "ворота",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "curte",
+      "ru": "двор",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "deschide",
+      "ru": "открывает; открой",
+      "note": "Форма a deschide для el/ea. В Deschide! это просьба или команда.",
       "scope": "G.A1.06",
       "source": "content/deep/A1.json"
     },
@@ -24567,8 +25106,8 @@
     },
     {
       "word": "arată",
-      "ru": "показывает; покажи",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Arată! — Покажи!",
+      "ru": "он или она показывает, они показывают; покажи",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В инструкции с восклицательным знаком — просьба или команда одному человеку.",
       "scope": "G.A1.09",
       "source": "content/deep/A1.json"
     },
@@ -24630,8 +25169,8 @@
     },
     {
       "word": "caută",
-      "ru": "ищет; ищи",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Caută! — Ищи!",
+      "ru": "он или она ищет, они ищут; ищи",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В инструкции с восклицательным знаком — просьба или команда одному человеку.",
       "scope": "G.A1.09",
       "source": "content/deep/A1.json"
     },
@@ -24700,7 +25239,7 @@
     },
     {
       "word": "dumneavoastră",
-      "ru": "Вы (вежливое обращение к одному или нескольким людям; глагол как для voi)",
+      "ru": "Вы; после названия вещи — Ваш, Ваша, Ваши (вежливое обращение к одному или нескольким людям)",
       "note": "",
       "scope": "G.A1.09",
       "source": "content/deep/A1.json"
@@ -24714,7 +25253,7 @@
     },
     {
       "word": "ei",
-      "ru": "они (мужской род); также «её / ей» в другой синтаксической позиции",
+      "ru": "её в cartea ei; также «ей» или «они» (мужской род, в том числе смешанная группа) в других сочетаниях",
       "note": "",
       "scope": "G.A1.09",
       "source": "content/deep/A1.json"
@@ -24756,7 +25295,7 @@
     },
     {
       "word": "lui",
-      "ru": "его; ему (значение зависит от конструкции)",
+      "ru": "его в cartea lui; также «ему» в других сочетаниях",
       "note": "",
       "scope": "G.A1.09",
       "source": "content/deep/A1.json"
@@ -24987,14 +25526,231 @@
     },
     {
       "word": "întreabă",
-      "ru": "спрашивает; спроси",
-      "note": "3-е лицо единственного числа настоящего времени; в инструкции Întreabă! — Спроси!",
+      "ru": "он или она спрашивает, они спрашивают; спроси",
+      "note": "Форма настоящего времени для el/ea и ei/ele. В инструкции с восклицательным знаком — просьба или команда одному человеку.",
       "scope": "G.A1.09",
       "source": "content/deep/A1.json"
     },
     {
       "word": "și",
       "ru": "и; также",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "acestea",
+      "ru": "эти; это (о предметах женского или среднего рода во множественном числе)",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "bilet",
+      "ru": "билет",
+      "note": "un bilet — două bilete",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "biletele",
+      "ru": "билеты с определённым артиклем",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cameră",
+      "ru": "комната",
+      "note": "o cameră — două camere",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cheie",
+      "ru": "ключ",
+      "note": "o cheie — două chei",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cheile",
+      "ru": "ключи с определённым артиклем",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "familie",
+      "ru": "семья",
+      "note": "familia mea — моя семья",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "lor",
+      "ru": "их; им",
+      "note": "В cărțile lor означает «их» и не меняется по роду и числу предмета.",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "noștri",
+      "ru": "наши (мужской род множественного числа)",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "prieten",
+      "ru": "друг",
+      "note": "un prieten — doi prieteni",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "ta",
+      "ru": "твоя (женский род единственного числа)",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "tale",
+      "ru": "твои (женский или средний род множественного числа)",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "tată",
+      "ru": "отец",
+      "note": "tatăl meu — мой отец; tata — папа",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "tăi",
+      "ru": "твои (мужской род множественного числа)",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "tău",
+      "ru": "твой (мужской или средний род единственного числа)",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "telefoane",
+      "ru": "телефоны",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "voastră",
+      "ru": "ваша (женский род единственного числа, обращение к voi)",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "voastre",
+      "ru": "ваши (женский или средний род множественного числа, обращение к voi)",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vostru",
+      "ru": "ваш (мужской или средний род единственного числа, обращение к voi)",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "voștri",
+      "ru": "ваши (мужской род множественного числа, обращение к voi)",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "frate",
+      "ru": "брат",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Anei",
+      "ru": "Анны (форма имени Ana в сочетаниях вроде cheile Anei)",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "cărți",
+      "ru": "книги",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "chei",
+      "ru": "ключи",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "scaune",
+      "ru": "стулья",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "caiet",
+      "ru": "тетрадь",
+      "note": "un caiet — două caiete",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "coleg",
+      "ru": "одногруппник; коллега",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "plecare",
+      "ru": "отъезд",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "vecină",
+      "ru": "соседка",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "grijă",
+      "ru": "забота",
+      "note": "în grija vecinei — под присмотром соседки",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "fereastră",
+      "ru": "окно",
       "note": "",
       "scope": "G.A1.09",
       "source": "content/deep/A1.json"
@@ -101561,10 +102317,45 @@
       "source": "content/deep/A0.json"
     },
     {
+      "word": "Bună seara!",
+      "ru": "Добрый вечер!",
+      "note": "",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "în România",
+      "ru": "в Румынии",
+      "note": "",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mulțumesc, Ștefan!",
+      "ru": "Спасибо, Штефан!",
+      "note": "",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
       "word": "Bună ziua",
       "ru": "Добрый день",
       "note": "",
       "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "a coborî",
+      "ru": "спускаться",
+      "note": "",
+      "scope": "G.A0.02",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "a coborî",
+      "ru": "спускаться",
+      "note": "",
+      "scope": "G.A0.03",
       "source": "content/deep/A0.json"
     },
     {
@@ -102408,6 +103199,69 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Ai un pix?",
+      "ru": "У тебя есть ручка?",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ai pixul?",
+      "ru": "Ручка у тебя?",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ai niște pixuri?",
+      "ru": "У тебя есть несколько ручек?",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Avem două scaune.",
+      "ru": "У нас два стула.",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Vreau niște pâine.",
+      "ru": "Я хочу немного хлеба.",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cumpăr cărți.",
+      "ru": "Я покупаю книги.",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cumpăr niște cărți.",
+      "ru": "Я покупаю несколько книг.",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Intru într-un magazin.",
+      "ru": "Я захожу в магазин.",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Am doar un pix.",
+      "ru": "У меня только одна ручка.",
+      "note": "",
+      "scope": "G.A1.05",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "Am o carte.",
       "ru": "У меня есть книга.",
       "note": "",
@@ -102464,6 +103318,69 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Ușa este deschisă.",
+      "ru": "Дверь открыта.",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Am primit un bilet.",
+      "ru": "Я получил билет.",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Biletul este pentru joi.",
+      "ru": "Билет на четверг.",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Doi vecini sunt în curte.",
+      "ru": "Во дворе двое соседей.",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Vecinii sunt în curte.",
+      "ru": "Соседи во дворе.",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Scaunul este alb.",
+      "ru": "Стул белый.",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cartea e pe masa albă.",
+      "ru": "Книга на белом столе.",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Lingurile sunt în sertar.",
+      "ru": "Ложки в ящике.",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cutiile albe sunt aici.",
+      "ru": "Белые коробки здесь.",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "pentru că",
       "ru": "потому что",
       "note": "",
@@ -102473,6 +103390,13 @@
     {
       "word": "în parc",
       "ru": "в парке; в парк (смысл задаёт глагол)",
+      "note": "",
+      "scope": "G.A1.06",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "te rog",
+      "ru": "пожалуйста (при обращении на «ты»)",
       "note": "",
       "scope": "G.A1.06",
       "source": "content/deep/A1.json"
@@ -102816,6 +103740,69 @@
     {
       "word": "Acesta este biletul dumneavoastră.",
       "ru": "Это Ваш билет.",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Telefoanele mele sunt aici.",
+      "ru": "Мои телефоны здесь.",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Telefoanele noastre sunt aici.",
+      "ru": "Наши телефоны здесь.",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cartea ta este aici.",
+      "ru": "Твоя книга здесь.",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cărțile tale sunt aici.",
+      "ru": "Твои книги здесь.",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cărțile lui sunt aici.",
+      "ru": "Его книги здесь.",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Cheile ei sunt pe masă.",
+      "ru": "Её ключи на столе.",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Scaunele ei sunt aici.",
+      "ru": "Её стулья здесь.",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Camera noastră este mică.",
+      "ru": "Наша комната маленькая.",
+      "note": "",
+      "scope": "G.A1.09",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Acestea sunt biletele dumneavoastră.",
+      "ru": "Это Ваши билеты.",
       "note": "",
       "scope": "G.A1.09",
       "source": "content/deep/A1.json"
@@ -149731,6 +150718,1302 @@
       "ru": "Пешеходный мост соединяет вокзал с кварталом по другую сторону шоссе.",
       "note": "",
       "source": "content/lexicon/B2-02.json"
+    },
+    {
+      "word": "Dacă am fi luat microbuzul, am fi ajuns la timp.",
+      "ru": "Если бы мы поехали на микроавтобусе, то успели бы вовремя.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Am întârziat din cauza unui ambuteiaj.",
+      "ru": "Я опоздал из-за дорожной пробки.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Transportul public ar trebui să fie prioritar.",
+      "ru": "Общественный транспорт должен быть в приоритете.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Ce acte sunt necesare pentru omologarea vehiculului?",
+      "ru": "Какие документы нужны для сертификации транспортного средства?",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Deși parcarea este o problemă, locatarii vor să păstreze spațiul de joacă.",
+      "ru": "Хотя с парковкой есть проблемы, жильцы хотят сохранить игровую площадку.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Centrul ar câștiga un spațiu pietonal mai larg.",
+      "ru": "В центре стало бы больше места для пешеходов.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Călătorul a ajuns în oraș după ce podul fusese reparat.",
+      "ru": "Путешественник прибыл в город после того, как мост отремонтировали.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Semnalizarea de la intrarea în tunel trebuie îmbunătățită.",
+      "ru": "При въезде в тоннель нужно улучшить обозначения.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Proiectul prevede un pasaj suprateran pentru pietoni.",
+      "ru": "Проект предусматривает надземный пешеходный переход.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Primăria a amenajat o șicană pentru a reduce viteza mașinilor.",
+      "ru": "Муниципалитет сделал на дороге искусственный изгиб, чтобы машины снижали скорость.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Circulația a fost blocată în urma unei tamponări.",
+      "ru": "Движение перекрыли из-за столкновения машин.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Planul urbanistic prevede piste noi pentru biciclete.",
+      "ru": "Градостроительный план предусматривает новые велодорожки.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Mutarea stației este o soluție viabilă.",
+      "ru": "Перенос остановки — осуществимое решение.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Acordul precizează criteriul de acceptare a traducerii.",
+      "ru": "В соглашении указан критерий приёмки перевода.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "În acest context, cuvântul are o conotație negativă.",
+      "ru": "В этом контексте слово имеет отрицательный оттенок.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Vă adresăm o rugăminte în numele echipei.",
+      "ru": "Мы обращаемся к вам с просьбой от имени команды.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Martorul afirmă că microbuzul a plecat mai devreme.",
+      "ru": "Свидетель утверждает, что микроавтобус уехал раньше.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Această afirmație nu este susținută de date.",
+      "ru": "Это утверждение не подкреплено данными.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Discursul începe cu un aforism despre libertate.",
+      "ru": "Выступление начинается с афоризма о свободе.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "A considerat acel gest un afront personal.",
+      "ru": "Он воспринял этот жест как личное оскорбление.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Datele contrazic această afirmație.",
+      "ru": "Данные опровергают это утверждение.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Vă amintiți cine v-a trimis mesajul?",
+      "ru": "Вы помните, кто прислал вам сообщение?",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Organizatorii răspund de anunțarea participanților.",
+      "ru": "Организаторы отвечают за уведомление участников.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Articolul a fost criticat pentru că face apologia violenței.",
+      "ru": "Статью раскритиковали за оправдание насилия.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Să recapitulăm ce am stabilit.",
+      "ru": "Давайте подведём итог тому, о чём договорились.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Articolul îl calomniază pe fostul director.",
+      "ru": "В статье клевещут на бывшего директора.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Decizia va fi comunicată în scris.",
+      "ru": "О решении сообщат письменно.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Am făcut o concesie pentru a ajunge la un acord.",
+      "ru": "Мы пошли на уступку, чтобы прийти к соглашению.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Vă asigur de întreaga mea considerație.",
+      "ru": "Заверяю вас в своём глубоком уважении.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Vă rog să actualizați datele de contact.",
+      "ru": "Пожалуйста, обновите контактные данные.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Vă contactez în legătură cu cererea depusă ieri.",
+      "ru": "Я связываюсь с вами по поводу заявления, поданного вчера.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Critica ritmului filmului se bazează pe două scene.",
+      "ru": "Критика темпа фильма опирается на две сцены.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Purtătorul de cuvânt a făcut o declarație după ședință.",
+      "ru": "После заседания пресс-секретарь выступил с заявлением.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "La dezbatere au participat și locuitorii cartierului.",
+      "ru": "В обсуждении участвовали и жители района.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "El susține că ziarul l-a defăimat.",
+      "ru": "Он утверждает, что газета его опорочила.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Nu distribui documentul înainte de ședință.",
+      "ru": "Не распространяй документ до заседания.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "În răspunsul «Eu, mâine» apare o elipsă a verbului.",
+      "ru": "В ответе «Я — завтра» глагол опущен.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Tonul emfatic al discursului i-a iritat pe ascultători.",
+      "ru": "Высокопарный тон речи раздражал слушателей.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Enunțul exprimă o condiție care nu s-a îndeplinit.",
+      "ru": "В высказывании сформулировано условие, которое не выполнилось.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Expresia «a trecut în neființă» este un eufemism pentru «a murit».",
+      "ru": "Выражение «ушёл из жизни» — эвфемизм для слова «умер».",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Textul explicativ arată cum se completează formularul.",
+      "ru": "Пояснительный текст показывает, как заполнить бланк.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Pentru acest destinatar alegem un ton formal.",
+      "ru": "Для этого адресата мы выбираем официальный тон.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Secretara a verificat cine formulase fiecare întrebare.",
+      "ru": "Секретарь проверила, кто сформулировал каждый вопрос.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Această formulă de politețe apare în scrisori oficiale.",
+      "ru": "Эта формула вежливости встречается в официальных письмах.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "«Te-am așteptat o veșnicie» este o hiperbolă.",
+      "ru": "«Я ждал тебя целую вечность» — гипербола.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Respectarea termenului este o condiție imperativă.",
+      "ru": "Соблюдение срока — обязательное условие.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Regizorul i-a cerut să citească inscripția de pe cutie.",
+      "ru": "Режиссёр попросил его прочитать надпись на коробке.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Insistăm asupra respectării termenului.",
+      "ru": "Мы настаиваем на соблюдении срока.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Lasă interlocutorul să termine înainte de a răspunde.",
+      "ru": "Прежде чем отвечать, дай собеседнику договорить.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "În recenzie, susține fiecare judecată de valoare cu un exemplu.",
+      "ru": "В рецензии подкрепляй каждое оценочное суждение примером.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Contractul include o mențiune privind data livrării.",
+      "ru": "В договоре есть запись о дате поставки.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Autorul folosește o metaforă pentru a descrie orașul.",
+      "ru": "Автор описывает город с помощью метафоры.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Exemplele ajută la nuanțarea concluziei.",
+      "ru": "Примеры помогают уточнить вывод.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "I-a scris un mesaj de mulțumire pentru ajutor.",
+      "ru": "Он написал ей сообщение с благодарностью за помощь.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Oratorul și-a început discursul cu o întrebare.",
+      "ru": "Оратор начал выступление с вопроса.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Cursul de oratorie m-a ajutat să vorbesc în public.",
+      "ru": "Курс ораторского искусства помог мне выступать на публике.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Articolul a stârnit o polemică în presă.",
+      "ru": "Статья вызвала полемику в прессе.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Un stil pompos nu face argumentul mai convingător.",
+      "ru": "Напыщенный стиль не делает довод убедительнее.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Raportarea cheltuielilor se face lunar.",
+      "ru": "Отчётность по расходам представляют ежемесячно.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Prețul din reclamă nu corespunde celui din factură.",
+      "ru": "Цена в рекламе не совпадает с указанной в счёте.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Replica ei a sunat ironic, deși a zâmbit.",
+      "ru": "Её ответ прозвучал иронично, хотя она улыбнулась.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Finalul discursului are un rost retoric: îi face pe ascultători să se gândească la propria alegere.",
+      "ru": "У концовки выступления есть риторическая цель: она заставляет слушателей задуматься о собственном выборе.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "A început mesajul cu o scuză pentru întârziere.",
+      "ru": "Он начал сообщение с извинения за задержку.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Am luat replica ei drept o sugestie.",
+      "ru": "Я воспринял её реплику как предложение.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Secretara a confirmat rezervarea telefonic.",
+      "ru": "Секретарь подтвердила бронирование по телефону.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Putem livra traducerea până vineri dacă primim textul astăzi.",
+      "ru": "Мы можем сдать перевод к пятнице, если получим текст сегодня.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Înainte să plece, mi-a zis că ne vedem a doua zi.",
+      "ru": "Перед уходом он сказал мне, что мы увидимся на следующий день.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Regizorul îi dă actorului o indicație înainte de scenă.",
+      "ru": "Режиссёр даёт актёру указание перед сценой.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Muzeul a prezentat publicului un obiect arheologic rar.",
+      "ru": "Музей представил публике редкий археологический предмет.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "La dezbatere a răspuns și autoarea cărții.",
+      "ru": "На обсуждении ответила и автор книги.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Revista a publicat texte ale avangardei românești.",
+      "ru": "Журнал публиковал тексты румынского авангарда.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Ziarul a publicat un editorial despre accesul la cultură.",
+      "ru": "Газета опубликовала редакционную статью о доступе к культуре.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Ecranizarea păstrează finalul romanului.",
+      "ru": "В экранизации сохранена концовка романа.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Festivalul prezintă filme importante pentru cinematografia românească.",
+      "ru": "На фестивале показывают фильмы, важные для румынского кино.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Cititorul aflase deja cine îi trimisese scrisoarea eroului.",
+      "ru": "Читатель уже знал, кто послал герою письмо.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Am citit o cronică a spectacolului.",
+      "ru": "Я прочитал рецензию на спектакль.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Muzeul dedică o sală întreagă cubismului.",
+      "ru": "Музей посвящает кубизму целый зал.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Creatorul serialului a vorbit despre sursa de inspirație.",
+      "ru": "Создатель сериала рассказал, что его вдохновило.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Documentarea autoarei se vede în detaliile romanului.",
+      "ru": "По деталям романа видно, как тщательно автор изучила материалы.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "La muzeul etnografic sunt expuse costume din mai multe regiuni.",
+      "ru": "В этнографическом музее выставлены костюмы из нескольких регионов.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Fotograful ale cărui imagini le vedem a fost prezent la eveniment.",
+      "ru": "Фотограф, чьи снимки мы видим, присутствовал на мероприятии.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Secretara mi-a expediat documentul ieri.",
+      "ru": "Секретарь отправила мне документ вчера.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Mediatizarea expoziției a atras mai mulți vizitatori.",
+      "ru": "Освещение выставки в СМИ привлекло больше посетителей.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Fotograful ale cărui imagini apar în revistă trăiește la Brașov.",
+      "ru": "Фотограф, чьи снимки публикуются в журнале, живёт в Брашове.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Un regizor consacrat va conduce atelierul de film.",
+      "ru": "Мастер-класс по кино проведёт признанный режиссёр.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Imaginea din revistă surprinde piața înainte de renovare.",
+      "ru": "На снимке в журнале запечатлена площадь до реконструкции.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "În pictură, impresionismul pune accent pe efectele luminii.",
+      "ru": "В живописи импрессионизм уделяет особое внимание эффектам освещения.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Această producție de teatru a câștigat două premii.",
+      "ru": "Эта театральная постановка получила две награды.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Cursul prezintă modernismul în literatura română.",
+      "ru": "На курсе изучают модернизм в румынской литературе.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Fragmentul narativ alternează trei timpuri ale trecutului.",
+      "ru": "В повествовательном отрывке чередуются три формы прошедшего времени.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Filmul va avea premiera în martie.",
+      "ru": "Премьера фильма состоится в марте.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Nuvela a cărei autoare locuiește aici a apărut într-o revistă.",
+      "ru": "Новелла, автор которой живёт здесь, вышла в журнале.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Recenzia explică de ce opera rămâne actuală.",
+      "ru": "В рецензии объясняется, почему произведение остаётся актуальным.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Teatrul pregătește o dramatizare a romanului.",
+      "ru": "Театр готовит инсценировку романа.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Muzeul a restaurat un obiect de interes patrimonial.",
+      "ru": "Музей отреставрировал предмет, представляющий ценность для культурного наследия.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Un pianist a cântat la deschiderea expoziției.",
+      "ru": "На открытии выставки выступил пианист.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Eseul analizează rolul ironiei în postmodernism.",
+      "ru": "В эссе анализируется роль иронии в постмодернизме.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "După proiecție, spectatorii au discutat cu regizorul.",
+      "ru": "После показа зрители поговорили с режиссёром.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Jurnalistul susține că redacția ar fi publicat textul fără acordul lui.",
+      "ru": "Журналист утверждает, что редакция якобы опубликовала текст без его согласия.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Romanul este un exemplu de realism social.",
+      "ru": "Роман служит примером социального реализма.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Actorul a lăsat scrisoarea pe masa cu recuzită.",
+      "ru": "Актёр оставил письмо на столе с реквизитом.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Regizorul i-a cerut actorului să refacă scena.",
+      "ru": "Режиссёр попросил актёра сыграть сцену заново.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Rescrie finalul fără să schimbi ordinea evenimentelor.",
+      "ru": "Перепиши концовку, сохранив порядок событий.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Un restaurator lucra încă la rama ușii.",
+      "ru": "Реставратор всё ещё работал над дверной рамой.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Revista în care a apărut nuvela poate fi citită online.",
+      "ru": "Журнал, в котором вышла новелла, можно почитать онлайн.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "În poezie, romantismul pune accent pe emoție.",
+      "ru": "В поэзии романтизм делает акцент на эмоциях.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Redactorul scrie o rubrică despre cărți noi.",
+      "ru": "Редактор ведёт рубрику о новых книгах.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Muzeul a lansat un proiect de popularizare a istoriei locale.",
+      "ru": "Музей запустил проект по популяризации местной истории.",
+      "note": "",
+      "source": "content/lexicon/B2-03.json"
+    },
+    {
+      "word": "Preotul a sfințit biserica după renovare.",
+      "ru": "Священник освятил церковь после ремонта.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "La curs am discutat despre simbolismul din poezia română.",
+      "ru": "На занятии мы обсуждали символизм в румынской поэзии.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "După proiecție, un spectator i-a pus o întrebare regizorului.",
+      "ru": "После показа один зритель задал режиссёру вопрос.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "În pictură, suprarealismul explorează lumea viselor.",
+      "ru": "В живописи сюрреализм исследует мир сновидений.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Criticul vede în aceste poeme o formă de tradiționalism.",
+      "ru": "Критик видит в этих стихах проявление традиционализма.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Când am ajuns la vernisaj, artista își prezentase deja lucrările.",
+      "ru": "Когда мы пришли на вернисаж, художница уже представила свои работы.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Eseul analizează stilul vizual al fotografului.",
+      "ru": "В эссе анализируется визуальный стиль фотографа.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Ar putea reduce volumul traducerii dacă termenul nu se poate schimba.",
+      "ru": "Они могли бы сократить объём перевода, если срок нельзя изменить.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Actele confirmă descendența lui din acea familie.",
+      "ru": "Документы подтверждают, что он происходит из этой семьи.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Bunicul l-a dezmoștenit prin testament.",
+      "ru": "Дед лишил его наследства, указав это в завещании.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Această dinastie a condus țara timp de două secole.",
+      "ru": "Эта династия правила страной два века.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Am crescut împreună cu fratele meu vitreg.",
+      "ru": "Мы выросли вместе с моим сводным братом.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Instanța a decis ca părinții să aibă custodie comună.",
+      "ru": "Суд постановил, что родители будут осуществлять совместную опеку.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Străbunicul ei este fondatorul firmei de familie.",
+      "ru": "Её прадед — основатель семейной фирмы.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Familia l-a înmormântat în satul natal.",
+      "ru": "Семья похоронила его в родном селе.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Părinții au înzestrat-o cu o casă la căsătorie.",
+      "ru": "Когда она вышла замуж, родители дали ей дом в приданое.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Studiul discută dacă există dovezi ale unui matriarhat în acea societate.",
+      "ru": "В исследовании обсуждается, существуют ли свидетельства матриархата в этом обществе.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "În neamul meu s-a păstrat obiceiul acesta.",
+      "ru": "В нашей семье сохранился этот обычай.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Concediul parental îi permite să petreacă mai mult timp cu copilul.",
+      "ru": "Отпуск по уходу за ребёнком позволяет ему проводить с ребёнком больше времени.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Autoarea analizează felul în care patriarhatul influențează viața de familie.",
+      "ru": "Автор анализирует, как патриархат влияет на семейную жизнь.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Instanța a cerut un test de paternitate.",
+      "ru": "Суд назначил тест на отцовство.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Tatăl ei s-a recăsătorit acum doi ani.",
+      "ru": "Её отец снова женился два года назад.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Am discutat cu tutorul despre planul proiectului.",
+      "ru": "Я обсудил с наставником план проекта.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "A vorbit deschis despre anxietatea pe care o simte înainte de examene.",
+      "ru": "Она открыто рассказала о тревоге, которую испытывает перед экзаменами.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Apatia lui i-a îngrijorat pe cei apropiați.",
+      "ru": "Его апатия обеспокоила близких.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "A răspuns cu o candoare care i-a surprins pe toți.",
+      "ru": "Она ответила с непосредственностью, которая всех удивила.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Am claustrofobie. Putem urca pe scări?",
+      "ru": "У меня клаустрофобия. Мы можем подняться по лестнице?",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Cititorul curios află mai multe despre erou în ultimul capitol.",
+      "ru": "Любознательный читатель узнаёт о герое больше в последней главе.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Schimbarea bruscă a subiectului poate deruta cititorul.",
+      "ru": "Резкая смена темы может сбить читателя с толку.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Gluma ei a destins atmosfera.",
+      "ru": "Её шутка разрядила обстановку.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Întârzierile repetate îi exasperează pe clienți.",
+      "ru": "Постоянные задержки выводят клиентов из себя.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "A vorbit cu exuberanță despre planurile sale.",
+      "ru": "Он с бурным воодушевлением рассказывал о своих планах.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Are o fobie de păianjeni.",
+      "ru": "У неё фобия — она панически боится пауков.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Tonul declarației i-a indignat pe participanți.",
+      "ru": "Тон заявления возмутил участников.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Personajul pare capricios și își schimbă des părerea.",
+      "ru": "Герой кажется капризным и часто меняет мнение.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Este susceptibil și ia orice observație drept critică.",
+      "ru": "Он обидчив и воспринимает любое замечание как критику.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Comentariul lui a fost atât de insolent, încât discuția s-a oprit.",
+      "ru": "Его замечание было настолько дерзким, что разговор прервался.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Sunt interesat de propunerea dumneavoastră.",
+      "ru": "Меня заинтересовало ваше предложение.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Din încăpățânare a refuzat orice compromis.",
+      "ru": "Из упрямства он отверг любой компромисс.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Am încredere în echipa care conduce proiectul.",
+      "ru": "Я доверяю команде, которая руководит проектом.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Mă îndoiesc de corectitudinea calculelor.",
+      "ru": "Я сомневаюсь в правильности расчётов.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Frigul îi înroșește obrajii.",
+      "ru": "От холода у неё краснеют щёки.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Personajul principal este labil emoțional.",
+      "ru": "Главный герой эмоционально неустойчив.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Planurile lui grandioase trădează o anumită megalomanie.",
+      "ru": "Его грандиозные планы выдают некоторую манию величия.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Îl mistuie regretul că nu i-a spus adevărul.",
+      "ru": "Его мучает сожаление о том, что он не сказал ей правду.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Personajul pare nemulțumit de propria alegere.",
+      "ru": "Герой, похоже, недоволен своим выбором.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Verifică fiecare virgulă cu o pedanterie care îi obosește pe colegi.",
+      "ru": "Он проверяет каждую запятую с педантичностью, которая утомляет коллег.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Persistența acestei temeri îi afectează deciziile.",
+      "ru": "Этот страх сохраняется и влияет на его решения.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Ne preocupă scăderea numărului de cititori.",
+      "ru": "Нас беспокоит сокращение числа читателей.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Un cititor răbdător găsește răspunsul spre finalul romanului.",
+      "ru": "Терпеливый читатель найдёт ответ ближе к концу романа.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Romanul descrie singurătatea unei femei într-un oraș mare.",
+      "ru": "Роман рассказывает об одиночестве женщины в большом городе.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "A răspuns cu suficiență la întrebările colegilor.",
+      "ru": "Он самодовольно ответил на вопросы коллег.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "După o scurtă șovăială, a acceptat propunerea.",
+      "ru": "После недолгого колебания он принял предложение.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Mă tem de consecințele acestei decizii.",
+      "ru": "Я боюсь последствий этого решения.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Mi se pare un proiect temerar, dar realizabil.",
+      "ru": "Этот проект кажется мне дерзким, но осуществимым.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Întâlnirea a adus multă veselie în casă.",
+      "ru": "Встреча принесла в дом много радости.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Se simte vulnerabil când vorbește despre eșecurile sale.",
+      "ru": "Он чувствует себя уязвимым, когда говорит о своих неудачах.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Ea zâmbește, dar tonul replicii rămâne ironic.",
+      "ru": "Она улыбается, но тон её реплики остаётся ироничным.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Am aruncat laptele acrit rămas în frigider.",
+      "ru": "Я выбросил прокисшее молоко, оставшееся в холодильнике.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Sosul e bine condimentat, dar nu e iute.",
+      "ru": "Соус хорошо приправлен, но не острый.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Ceaiul are un gust astringent dacă îl lași prea mult la infuzat.",
+      "ru": "Чай приобретает вяжущий вкус, если заваривать его слишком долго.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Temperatura din bucătărie influențează fermentarea aluatului.",
+      "ru": "Температура на кухне влияет на брожение теста.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Vinul are un buchet discret, cu note de fructe.",
+      "ru": "У вина тонкий букет с фруктовыми нотами.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Uscarea este o metodă de conservare a fructelor.",
+      "ru": "Сушка — один из способов сохранить фрукты.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Asezonăm salata cu ulei și zeamă de lămâie.",
+      "ru": "Заправляем салат маслом и лимонным соком.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Crama organizează o degustare de vinuri locale.",
+      "ru": "Винодельня проводит дегустацию местных вин.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Bucătarul porționează aluatul înainte de coacere.",
+      "ru": "Повар делит тесто на порции перед выпечкой.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Ambalajul pare mai ecologic fiindcă folosește mai puțin plastic.",
+      "ru": "Упаковка кажется более экологичной, потому что на неё идёт меньше пластика.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Filtrăm sucul ca să îndepărtăm semințele.",
+      "ru": "Мы процеживаем сок, чтобы удалить семена.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Producătorii locali afumă brânza la foc domol.",
+      "ru": "Местные производители коптят сыр на слабом огне.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Festivalul promovează gastronomia din regiune.",
+      "ru": "Фестиваль знакомит посетителей с кухней региона.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Desertul are un gust rafinat, cu o aromă discretă de vanilie.",
+      "ru": "У десерта изысканный вкус с лёгким ароматом ванили.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Producătorul pasteurizează laptele înainte de îmbuteliere.",
+      "ru": "Производитель пастеризует молоко перед розливом.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Sosul este prea piperat pentru gustul meu.",
+      "ru": "На мой вкус, соус слишком острый от перца.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Producătorul presează măslinele pentru a obține ulei.",
+      "ru": "Производитель отжимает масло из оливок.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Ierburile proaspete dau supei o savoare aparte.",
+      "ru": "Свежие травы придают супу особый вкус.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Somelierul ne-a recomandat un vin potrivit pentru pește.",
+      "ru": "Сомелье порекомендовал нам вино, подходящее к рыбе.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Eticheta indică proveniența laptelui.",
+      "ru": "На этикетке указано, откуда поступило молоко.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Magazinul are mai multe sortimente de brânză locală.",
+      "ru": "В магазине есть несколько сортов местного сыра.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Produsul nu conține conservanți.",
+      "ru": "Продукт не содержит консервантов.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Regulile de etichetare cer ca alergenii să fie indicați clar.",
+      "ru": "Правила маркировки требуют чётко указывать аллергены.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "În «mi l-a dat», «l» este pronume la acuzativ.",
+      "ru": "В «mi l-a dat» («он мне его дал») «l» — местоимение в винительном падеже.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "În «ușile sunt închise», «închise» poate fi interpretat ca adjectiv.",
+      "ru": "Во фразе «ușile sunt închise» («двери закрыты») «închise» можно понимать как прилагательное.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Trebuie să depunem cererea astăzi, altfel pierdem termenul.",
+      "ru": "Нужно подать заявление сегодня, иначе мы пропустим срок.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Repetarea acelorași cuvinte la începutul fiecărui vers se numește anaforă.",
+      "ru": "Повтор одних и тех же слов в начале каждой стихотворной строки называется анафорой.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "În «cartea pe care o citesc», «cartea» este antecedentul lui «care».",
+      "ru": "В обороте «книга, которую я читаю» слово «книга» — антецедент местоимения «которую».",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Insistăm asupra respectării acordului.",
+      "ru": "Мы настаиваем на соблюдении соглашения.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Subordonata explică de ce s-a amânat ședința.",
+      "ru": "Придаточное предложение объясняет, почему отложили заседание.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Putem cita, bunăoară, un caz discutat în capitolul anterior.",
+      "ru": "Можно привести, например, случай из предыдущей главы.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Trebuie să precizăm sursa, altminteri cititorul poate înțelege greșit.",
+      "ru": "Нужно указать источник, иначе читатель может понять сказанное неправильно.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Cică ședința se mută pe vineri.",
+      "ru": "Говорят, заседание переносят на пятницу.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Forma «aș fi venit» este la condiționalul perfect.",
+      "ru": "Форма «aș fi venit» («я бы пришёл») стоит в условном наклонении прошедшего времени.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Dânsul a răspuns în numele echipei.",
+      "ru": "Он ответил от имени команды.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Comisia a cerut o lecție demonstrativă.",
+      "ru": "Комиссия попросила провести показательный урок.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Desigur, putem discuta și alte soluții.",
+      "ru": "Конечно, мы можем обсудить и другие решения.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Ghidul a arătat o fotografie dinaintea renovării.",
+      "ru": "Гид показал фотографию, сделанную до ремонта.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Datele arată o dublare a numărului de vizitatori.",
+      "ru": "Данные показывают, что число посетителей удвоилось.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Dumnealui va prezenta rezultatele.",
+      "ru": "Он представит результаты.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Dumneasa locuiește încă în casa părintească.",
+      "ru": "Она всё ещё живёт в родительском доме.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Dumneata ce crezi despre propunere?",
+      "ru": "А вы что думаете об этом предложении?",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Am împărțit fraza în două ca să fie mai ușor de citit.",
+      "ru": "Я разбил предложение на два, чтобы было легче читать.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Concluzia este provizorie, nicidecum definitivă.",
+      "ru": "Вывод предварительный и вовсе не окончательный.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Intonația interogativă schimbă sensul replicii.",
+      "ru": "Вопросительная интонация меняет смысл реплики.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "După «poate», infinitivul apare fără «a»: «poate veni».",
+      "ru": "После «poate» инфинитив используется без «a», как в «poate veni» («может прийти»).",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Locuitorii au votat împotriva propunerii.",
+      "ru": "Жители проголосовали против предложения.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Îi înapoiez cartea mâine.",
+      "ru": "Я верну ему книгу завтра.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Pregătisem totul din timp, însă întâlnirea a fost anulată.",
+      "ru": "Мы всё подготовили заранее, однако встречу отменили.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
+    },
+    {
+      "word": "Întrucât sala este ocupată, vom muta întâlnirea online.",
+      "ru": "Поскольку зал занят, мы проведём встречу онлайн.",
+      "note": "",
+      "source": "content/lexicon/B2-04.json"
     },
     {
       "word": "Acolo este o școală.",
