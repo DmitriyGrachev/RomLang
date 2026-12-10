@@ -182,6 +182,23 @@ test('an existing inflected card does not block a different canonical lemma with
   assert.deepEqual(result.errors, []);
 });
 
+test('homographs with distinct parts of speech have separate ids and count once as a lemma', () => {
+  const month: LexEntry = {
+    ...casa, lemma: 'mai', stress: 'mai', ru: 'май', theme: 'time-calendar',
+    noun: {gender: 'm', plural: '', definite: 'maiul', uncountable: true},
+    example: {ro: 'Aniversarea este în mai.', ru: 'Годовщина в мае.'},
+  };
+  const adverb: LexEntry = {
+    id: 'LX.A0.0002', lemma: 'mai', stress: 'mai', ru: 'ещё', pos: 'adv', level: 'A0', theme: 'grammar-words',
+    example: {ro: 'Mai avem timp.', ru: 'У нас ещё есть время.'},
+  };
+  const files = [{name: 'A0-01.json', data: [month]}, {name: 'A0-02.json', data: [adverb]}];
+  const result = validateLexicon({files, baseDictionary: [], chapterIds: new Set(['G.A0.02'])});
+  assert.deepEqual(result.errors, []);
+  assert.equal(lemmaTotals([], result.entries).single, 1);
+  assert.equal(mergeLexicon([], [month, adverb]).length, 2);
+});
+
 test('check:lexicon passes on the committed lexicon files', () => {
   const result = runValidator();
   assert.equal(result.status, 0, result.stdout + result.stderr);
