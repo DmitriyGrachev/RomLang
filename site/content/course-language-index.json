@@ -34450,6 +34450,90 @@
       "source": "content/deep/A2.json"
     },
     {
+      "word": "cine",
+      "ru": "кто?",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "o",
+      "ru": "её",
+      "note": "Короткая форма прямого дополнения женского рода единственного числа.",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "le",
+      "ru": "их",
+      "note": "При прямом дополнении женского рода множественного числа. В других конструкциях может значить «им».",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "pe",
+      "ru": "показатель прямого дополнения; на",
+      "note": "Перед именем в прямом дополнении показывает его роль. В pe masă обозначает место.",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "la",
+      "ru": "у; в; к",
+      "note": "La Mihai — у Михая, la intrare — у входа.",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "profesoară",
+      "ru": "преподавательница",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "vecină",
+      "ru": "соседка",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "ghid",
+      "ru": "гид",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "ușa",
+      "ru": "дверь",
+      "note": "Форма с определённым артиклем.",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "masă",
+      "ru": "стол",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "intrare",
+      "ru": "вход",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "azi",
+      "ru": "сегодня",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
       "word": "deschisă",
       "ru": "открытая; открыта",
       "note": "",
@@ -35537,7 +35621,7 @@
     {
       "word": "mult",
       "ru": "много; сильно; долго",
-      "note": "Значение зависит от сочетания: mult timp — долго.",
+      "note": "Здесь mult timp — много времени.",
       "scope": "G.A2.10",
       "source": "content/deep/A2.json"
     },
@@ -35836,6 +35920,27 @@
       "source": "content/deep/A2.json"
     },
     {
+      "word": "afară",
+      "ru": "на улице; снаружи",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "articol",
+      "ru": "статья",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "bunica",
+      "ru": "бабушка",
+      "note": "Форма с определённым артиклем.",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
       "word": "vreau",
       "ru": "хочу",
       "note": "1-е лицо единственного числа глагола a vrea.",
@@ -35914,8 +36019,8 @@
     },
     {
       "word": "fumați",
-      "ru": "курите; курите (обращение к вы)",
-      "note": "",
+      "ru": "курите",
+      "note": "Форма для voi. Может обозначать действие или повеление в зависимости от конструкции.",
       "scope": "G.A2.12",
       "source": "content/deep/A2.json"
     },
@@ -35956,8 +36061,8 @@
     },
     {
       "word": "vină",
-      "ru": "пришёл/пришла/пришли бы; вина",
-      "note": "Să vină — чтобы он/она/они пришёл/пришла/пришли; существительное vină — вина.",
+      "ru": "чтобы он, она или они пришли",
+      "note": "После să — форма третьего лица глагола a veni. Отдельное существительное vină означает «вина».",
       "scope": "G.A2.12",
       "source": "content/deep/A2.json"
     },
@@ -36042,6 +36147,41 @@
       "word": "ia",
       "ru": "чтобы он/она/они взял(а/и); берёт",
       "note": "После să — conjunctiv; без să также форма настоящего или команда.",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "liniște",
+      "ru": "тишина",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "adresa",
+      "ru": "адрес",
+      "note": "Форма с определённым артиклем.",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "numărul",
+      "ru": "номер",
+      "note": "Форма с определённым артиклем.",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "acum",
+      "ru": "сейчас",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "prefer",
+      "ru": "предпочитаю",
+      "note": "",
       "scope": "G.A2.12",
       "source": "content/deep/A2.json"
     },
@@ -98810,6 +98950,132 @@
       "source": "content/deep/A2.json"
     },
     {
+      "word": "Le invit pe fete.",
+      "ru": "Я приглашаю девушек.",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "O caut pe Irina.",
+      "ru": "Я ищу Ирину.",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Caut un ghid.",
+      "ru": "Я ищу гида.",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Îl caut pe ghid.",
+      "ru": "Я ищу гида.",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Îi scriu lui Mihai.",
+      "ru": "Я пишу Михаю.",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Sunt la Mihai.",
+      "ru": "Я у Михая.",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Pun cartea pe masă.",
+      "ru": "Я кладу книгу на стол.",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "O ascult pe profesoara mea.",
+      "ru": "Я слушаю свою преподавательницу.",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Pe Mara a văzut-o Paul.",
+      "ru": "Паул увидел Мару.",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Ana îl caută pe Paul.",
+      "ru": "Ана ищет Паула.",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "pe cine",
+      "ru": "кого?",
+      "note": "Вопрос о прямом дополнении, если речь о человеке.",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a căuta",
+      "ru": "искать",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a aștepta",
+      "ru": "ждать",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a ajuta",
+      "ru": "помогать",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a suna",
+      "ru": "звонить",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a trimite",
+      "ru": "отправлять",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a întreba",
+      "ru": "спрашивать",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a urmări",
+      "ru": "следить за кем-либо",
+      "note": "",
+      "scope": "G.A2.04",
+      "source": "content/deep/A2.json"
+    },
+    {
       "word": "Cheia vecinului este aici.",
       "ru": "Ключ соседа здесь.",
       "note": "",
@@ -99230,6 +99496,69 @@
       "source": "content/deep/A2.json"
     },
     {
+      "word": "Ieri la zece lucram.",
+      "ru": "Вчера в десять я работал(а).",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Ieri am lucrat două ore.",
+      "ru": "Вчера я проработал(а) два часа.",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "În copilărie locuiam la țară.",
+      "ru": "В детстве мы жили в деревне.",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Copiii se jucau afară.",
+      "ru": "Дети играли на улице.",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Dormeam când a început furtuna.",
+      "ru": "Я спал(а), когда началась гроза.",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Străzile erau liniștite.",
+      "ru": "Улицы были тихими.",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Ieri ploua.",
+      "ru": "Вчера шёл дождь.",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Ieri a plouat.",
+      "ru": "Вчера был дождь.",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Săptămâna trecută am mers pe jos în fiecare zi.",
+      "ru": "На прошлой неделе я каждый день ходил(а) пешком.",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
       "word": "a lucra",
       "ru": "работать",
       "note": "",
@@ -99267,6 +99596,97 @@
     {
       "word": "a sta",
       "ru": "стоять; находиться",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "pe jos",
+      "ru": "пешком",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "pe atunci",
+      "ru": "в то время",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "în fiecare seară",
+      "ru": "каждый вечер",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "în copilărie",
+      "ru": "в детстве",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "la țară",
+      "ru": "в деревне; в сельской местности",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a se juca",
+      "ru": "играть",
+      "note": "Copiii se jucau — дети играли.",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a găti",
+      "ru": "готовить еду",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a ploua",
+      "ru": "идти (о дожде)",
+      "note": "Ploua — шёл дождь. A plouat — был дождь.",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a începe",
+      "ru": "начинать",
+      "note": "A început furtuna — началась гроза.",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a ajunge",
+      "ru": "прибывать; добираться",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a avea",
+      "ru": "иметь",
+      "note": "Noi aveam mult timp — у нас было много времени.",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "în timp ce",
+      "ru": "пока; в то время как",
+      "note": "",
+      "scope": "G.A2.10",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "spre casă",
+      "ru": "по направлению домой",
       "note": "",
       "scope": "G.A2.10",
       "source": "content/deep/A2.json"
@@ -99330,6 +99750,181 @@
     {
       "word": "Trebuie să nu uităm adresa.",
       "ru": "Нам нужно не забыть адрес.",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Putem să intrăm.",
+      "ru": "Мы можем войти.",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Vreau să citiți.",
+      "ru": "Я хочу, чтобы вы прочитали.",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Ei vor să rămână.",
+      "ru": "Они хотят остаться.",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Vrem să fim punctuali.",
+      "ru": "Мы хотим быть пунктуальными.",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Trebuie să aveți răbdare.",
+      "ru": "Вам нужно набраться терпения.",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Ei vor să facă o pauză.",
+      "ru": "Они хотят сделать перерыв.",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Vreau ca Irina să vină la zece.",
+      "ru": "Я хочу, чтобы Ирина пришла в десять.",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Nu vreau să întârzii.",
+      "ru": "Я не хочу опоздать.",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Te rog să nu mă suni.",
+      "ru": "Прошу тебя не звонить мне.",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Este important să nu greșească numărul.",
+      "ru": "Важно, чтобы он не ошибся в номере.",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a pleca",
+      "ru": "уходить; уезжать",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a veni",
+      "ru": "приходить; приезжать",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a lucra",
+      "ru": "работать",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a intra",
+      "ru": "входить",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a citi",
+      "ru": "читать",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a rămâne",
+      "ru": "оставаться",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a fi",
+      "ru": "быть",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a avea răbdare",
+      "ru": "иметь терпение; проявлять терпение",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a face o pauză",
+      "ru": "сделать перерыв",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a întârzia",
+      "ru": "опаздывать",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a uita",
+      "ru": "забывать",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a fuma",
+      "ru": "курить",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a răspunde",
+      "ru": "отвечать",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a greși",
+      "ru": "ошибаться",
+      "note": "",
+      "scope": "G.A2.12",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a suna",
+      "ru": "звонить",
       "note": "",
       "scope": "G.A2.12",
       "source": "content/deep/A2.json"
