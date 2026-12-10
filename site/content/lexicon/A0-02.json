@@ -751,8 +751,8 @@
     "level": "A0",
     "theme": "grammar-words",
     "example": {
-      "ro": "Sunt contra acestei idei.",
-      "ru": "Я против этой идеи."
+      "ro": "Votez contra.",
+      "ru": "Я голосую против."
     }
   },
   {
@@ -2118,15 +2118,15 @@
     "id": "LX.A0.0142",
     "lemma": "tot",
     "stress": "tot",
-    "ru": "всё ещё; снова и снова; всё равно",
-    "pos": "adv",
+    "ru": "весь; всё",
+    "pos": "pron",
     "level": "A0",
     "theme": "grammar-words",
     "example": {
-      "ro": "Tot aștept autobuzul.",
-      "ru": "Я всё ещё жду автобус."
+      "ro": "Tot orașul doarme.",
+      "ru": "Весь город спит."
     },
-    "note": "В tot orașul («весь город») и totul («всё») представлены другие грамматические употребления.",
+    "note": "Форма женского рода — toată, формы множественного числа — toți (м. р.) и toate (ж. р.). Как наречие tot означает «всё ещё; всё так же». Tot plouă. — «Всё ещё идёт дождь».",
     "chapterIds": [
       "G.A0.07",
       "G.A1.04",

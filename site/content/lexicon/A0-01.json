@@ -997,7 +997,7 @@
     "id": "LX.A0.0045",
     "lemma": "rond",
     "stress": "rond",
-    "ru": "круговой перекрёсток; круглая клумба",
+    "ru": "круг; клумба; (разг.) круговая развязка",
     "pos": "noun",
     "level": "A0",
     "theme": "city-transport",
@@ -1366,8 +1366,8 @@
     "level": "A0",
     "theme": "communication",
     "example": {
-      "ro": "Noroc la examen!",
-      "ru": "Удачи на экзамене!"
+      "ro": "Mult noroc!",
+      "ru": "Удачи!"
     }
   },
   {
