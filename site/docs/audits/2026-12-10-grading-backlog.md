@@ -32,3 +32,14 @@
 - `G.A1.07.retention.01`: «Описывают стол, не его владелицу Ana…» — странная рамка без контекста.
 - `G.A1.08` аудирование: разборы-заглушки («Просьба дана прямо.», «Ghidul acesta.»), вопрос «О каком городе этот ближайший гид?».
 - `G.B2.25.retention.04`: в `context` нет точки («…раньше пунктуации Речь о…»).
+
+## G.A1.04 / G.B1.03
+
+- `G.A1.04.control.06` («ответ двумя словами»): добавить `două, doi`, `două și doi`.
+- `G.B1.03.practice.o2.1` («Я ответил преподавательнице»): `unei profesoare` тоже верно (в задании не сказано, что преподавательница известна).
+- `G.B1.03` аудирование «Кому отправлены документы?»: `documentele coordonatoarei`, `I-am trimis documentele coordonatoarei`. Перенос «Что попросили у владелицы?»: `o copie`, `copie`, `copia planului`.
+
+## G.B2.21 / G.B2.28 / G.B2.29
+
+- **`G.B2.21.practice.04`, `practice.12`: единственный принятый ответ `Stimate domn` ненормативен — обязательно добавить `Stimate domnule`.** Пример и ловушка с «Stimate domn, vă mulțumesc.» — заменить на «Stimate domnule, …» вместе с этим пакетом.
+- `G.B2.29.practice.01`, `practice.09`: `adoptăm` (глава сама называет a adopta o decizie). `retention.01`: `Asigurăm`. Необязательно: `practice.02` `adresez`; `G.B2.21.practice.06` `Vă rugăm`; `control.09` `Dumneavoastră ați primit invitația?`.
