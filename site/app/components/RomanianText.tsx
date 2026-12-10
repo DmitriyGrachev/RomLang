@@ -4,15 +4,11 @@ import {Fragment, createContext, useCallback, useContext, useEffect, useId, useM
 import {createPortal} from 'react-dom';
 import {normalizeRomanianWord, type RomanianGlossaryEntry} from '../../lib/course/glossary-match';
 import {useGlossary} from './useGlossary';
-import {loadDictionary} from '../../lib/course/content-client';
-import {createWordLookup,lookupLexiconGrammar} from '../../lib/course/word-lookup';
+import {loadDictionaryWords,lookupLexiconGrammar} from '../../lib/course/word-lookup';
 import type {WordEntry} from '../../lib/course/types';
 import {contextCardDraft,CUSTOM_CARD_LIMIT,findMatchingCard,lookupSentence,newCustomCardId,validateCardDraft} from '../../lib/course/context-cards';
 import type {Learning} from './useLearning';
 import '../romanian-text.css';
-
-// Fetch the dictionary on the first word lookup.
-const loadWords = createWordLookup(loadDictionary);
 
 export type RomanianTextProps = {
   text: string;
@@ -269,7 +265,7 @@ export function RomanianText({text, chapterId, className, emphasis, sentence, tr
           const wordStart=emphasis?offset:segmentOffset(index);
           const trigger=event.currentTarget;
           // Wait for the word list (cached after the first click); if it cannot load, the help still opens without saving.
-          void loadWords().then(words=>words,()=>undefined).then(words=>{
+          void loadDictionaryWords().then(words=>words,()=>undefined).then(words=>{
           // The reader may have navigated away while the dictionary was loading.
           if(!trigger.isConnected)return;
           const infinitive=explicitInfinitiveLookup(words,text,wordStart,segment.text,entry);

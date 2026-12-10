@@ -4,7 +4,7 @@ import {dictionary,modules,wordRecallMap} from '../../lib/course/data';
 import {russianCount} from '../../lib/course/curriculum';
 import {academyUnits} from '../../lib/course/academy';
 import {LEX_LEVELS, LEX_THEMES, LEX_THEME_LABELS, type LexLevel} from '../../lib/course/lexicon';
-import {cardOutcomeFromEvent,cardsCheckpointKey,clampCardOffset,collectCards,createCardsCheckpoint,filterCards,initialCardFilters,rateCard,restoreCardsCheckpoint,startCardsRound,stopCardsRound,summarizeCardsRound} from '../../lib/course/cards';
+import {cardOutcomeFromEvent,cardsCheckpointKey,clampCardOffset,collectCards,createCardsCheckpoint,filterCards,initialCardFilters,newCardsRoute,rateCard,restoreCardsCheckpoint,startCardsRound,stopCardsRound,summarizeCardsRound} from '../../lib/course/cards';
 import type {CardFilters,CardRoundOutcome,CardsCheckpoint,CardsRound,StudyCard} from '../../lib/course/cards';
 import {exportCustomCardsCsv,MAX_CARD_IMPORT_BYTES,MAX_CARD_IMPORT_ROWS,previewCardImport} from '../../lib/course/card-import';
 import type {CardDelimiter} from '../../lib/course/card-import';
@@ -91,7 +91,7 @@ function CardsImport({learning,onImported}:{learning:Learning;onImported:(count:
  </details>;
 }
 
-type CardsViewProps={learning:Learning;navigate?:(page:string,id?:string)=>void;id?:string};
+type CardsViewProps={learning:Learning;navigate:(page:string,id?:string)=>void;id?:string};
 export default function CardsView(props:CardsViewProps){
  if(props.learning.status==='loading')return <section className="cards-view"><h1>Карточки</h1><p className="cards-note" role="status">Загружаем ваши карточки и сохранённый подход…</p></section>;
  if(props.learning.accountScope&&props.learning.status==='signin')return <section className="cards-view"><h1>Карточки</h1><p>Войди в свой аккаунт, чтобы продолжить подход.</p></section>;
@@ -175,7 +175,17 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
   });
  };
  const reset=()=>{setRevealed(false);setAnswer('');setFeedback(null);setError('')};
- const configure=(patch:Partial<CardFilters>)=>{setFilters(previous=>({...previous,...patch}));setOffset(0);setManagePage(0);setNotice('');setError('')};
+ const configure = (patch: Partial<CardFilters>) => {
+  if (patch.deck && patch.deck !== filters.deck && (newWords || patch.deck === 'new')) {
+   navigate('cards', patch.deck === 'new' ? newCardsRoute : patch.deck === 'all' ? undefined : patch.deck);
+   return;
+  }
+  setFilters(previous => ({ ...previous, ...patch }));
+  setOffset(0);
+  setManagePage(0);
+  setNotice('');
+  setError('');
+ };
  const start=(chosen=available)=>{
   if(!chosen.length)return;
   const selected=chosen.slice(0,pageSize);setRoundCards(selected);setRound(startCardsRound(selected.map(card=>card.id)));setOutcomes([]);reset();setNotice('');setCursorNotice('');
@@ -220,7 +230,7 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
  const deleteCustom=(cardId:string)=>{try{learning.send('customCard',{action:'delete',cardId});if(editor?.id===cardId)setEditor(null);setNotice('Карточка удалена из тренировок');setManagePage(0);setError('')}catch(problem){setError((problem as Error).message)}};
  const chooseAgain=()=>{persistCheckpoint(null);setRound(null);setRoundCards([]);setOutcomes([]);setOffset(0);setNotice('');reset()};
  const openTheory=()=>{
-  if(!current||!theory?.chapterId||!navigate)return;
+  if(!current||!theory?.chapterId)return;
   try{
    if(mode==='recognition')learning.send('wordExposure',{wordId:current.id,mode:'recognition'});
    navigate('deep',theory.chapterId);
@@ -243,7 +253,7 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
  return <section className="cards-view">
   <header className="cards-heading">
    <div><p className="study-context">Слова · личная колода</p><h1>Карточки</h1><p className="subtitle">По одной карточке за раз. Вспомните значение или проверьте письменный ответ.</p>
-    {!round&&navigate&&<button className="text-button" onClick={()=>navigate('endings')}>Карточки окончаний и артиклей →</button>}
+    {!round&&<button className="text-button" onClick={()=>navigate('endings')}>Карточки окончаний и артиклей →</button>}
    </div>
    {!round&&<button className="button outline" disabled={busy} onClick={()=>{setEditor({id:'',ro:'',ru:'',example:''});setError('')}}>+ Своя карточка</button>}
   </header>
@@ -254,7 +264,6 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
         className={filters.deck === value ? 'selected' : ''} onClick={() => configure({
           deck: value,
           ...(value === 'custom' ? { level: 'all' as const } : {}),
-          ...(value === 'new' ? { mode: 'recognition' as const } : {}),
           ...(value === 'custom' || value === 'new' || newWords ? { topic: 'all' } : {}),
         })}>{label}</button>)}
    </div>
@@ -288,7 +297,7 @@ function CardsWorkspace({learning,navigate,id,checkpoint}:CardsViewProps&{checkp
     <p className="study-context">{mode==='recognition'?'Вспомните перевод':'Напишите по-румынски'}</p>
     <h2 ref={headingRef} tabIndex={-1} aria-live="polite" lang={mode==='recognition'?'ro':'ru'}>{mode==='recognition'?current.ro:curated?.prompt??current.ru}</h2>
     {mode==='recall'&&!feedback&&<form className="cards-answer" onSubmit={event=>{event.preventDefault();checkRecall()}}><label htmlFor="cards-answer">Ответ на румынском</label><input ref={answerRef} id="cards-answer" lang="ro" maxLength={200} autoComplete="off" autoCapitalize="off" spellCheck={false} value={answer} onChange={event=>setAnswer(event.target.value)}/><p>{exactTarget?'Введите форму карточки; синонимы не проверяются':curated?.note}</p><button className="button green" disabled={!answer.trim()}>Проверить ответ</button></form>}
-    {revealed?<div className="cards-back" aria-live="polite">{feedback&&<div className={'cards-feedback '+(feedback.correct?'correct':'incorrect')} role="status"><strong>{feedback.correct?feedback.spelling?'Верно, но проверьте диакритику':'Ответ совпал':'Пока не совпало'}</strong>{answer&&<p>Ваш ответ: <span lang="ro">{answer}</span></p>}<p>Форма ответа: <b lang="ro">{feedback.canonical}</b></p><small>{feedback.assisted?'Попытка с подсказкой':'Письменный ответ без подсказки'}</small></div>}<strong lang="ro">{current.ro}</strong><p>{current.ru}</p>{current.forms&&<small>Формы: <span lang="ro">{current.forms}</span></small>}{current.example&&<blockquote><span lang="ro">{current.example}</span>{current.exampleRu&&<span>{current.exampleRu}</span>}</blockquote>}{mode==='recognition'&&<p className="cards-note">Оцените, вспомнили ли значение до раскрытия.</p>}{theory?.chapterId&&navigate&&<button type="button" className="cards-theory-link" onClick={openTheory}>К полной теории: {theory.chapterTitle??'слово и его форма'} →</button>}</div>:mode==='recognition'?<p className="cards-note">Сначала сформулируйте перевод для себя.</p>:null}
+    {revealed?<div className="cards-back" aria-live="polite">{feedback&&<div className={'cards-feedback '+(feedback.correct?'correct':'incorrect')} role="status"><strong>{feedback.correct?feedback.spelling?'Верно, но проверьте диакритику':'Ответ совпал':'Пока не совпало'}</strong>{answer&&<p>Ваш ответ: <span lang="ro">{answer}</span></p>}<p>Форма ответа: <b lang="ro">{feedback.canonical}</b></p><small>{feedback.assisted?'Попытка с подсказкой':'Письменный ответ без подсказки'}</small></div>}<strong lang="ro">{current.ro}</strong><p>{current.ru}</p>{current.forms&&<small>Формы: <span lang="ro">{current.forms}</span></small>}{current.example&&<blockquote><span lang="ro">{current.example}</span>{current.exampleRu&&<span>{current.exampleRu}</span>}</blockquote>}{mode==='recognition'&&<p className="cards-note">Оцените, вспомнили ли значение до раскрытия.</p>}{theory?.chapterId&&<button type="button" className="cards-theory-link" onClick={openTheory}>К полной теории: {theory.chapterTitle??'слово и его форма'} →</button>}</div>:mode==='recognition'?<p className="cards-note">Сначала сформулируйте перевод для себя.</p>:null}
    </article>
    <div className="cards-actions">{mode==='recognition'?revealed?<><button className="button outline" onClick={()=>rateRecognition(false)}>Ещё раз</button><button className="button green" onClick={()=>rateRecognition(true)}>Вспомнил</button></>:<button className="button green" onClick={openTranslation}>Открыть перевод</button>:feedback?<button className="button green" onClick={()=>advance(feedback.correct)}>{feedback.correct?'Следующая карточка':'Повторить позже'}</button>:<button className="button outline" onClick={()=>checkRecall(true)}>Показать ответ</button>}</div>
    <p className="cards-shortcuts">{mode==='recognition'?'Клавиатура: пробел — раскрыть; после раскрытия ← — ещё раз, → — вспомнил.':'Клавиатура: Enter в поле — проверить; → после проверки — следующая карточка.'}</p>

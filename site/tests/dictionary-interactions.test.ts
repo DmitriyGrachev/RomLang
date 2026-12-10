@@ -86,9 +86,13 @@ test('dictionary filters modules and lexical themes and keeps pagination, search
         legacyLessonIds: [first.lessonId], academyIds: [],
       }],
     }));
-    if (path === '/content/dict/B1.json') return Promise.resolve(Response.json({ words, recall: [] }));
+    if (path === '/content/dict/B1.json') return Promise.resolve(Response.json({
+      words: [...words, { ...first, id: 'B1.w102', word: 'port', level: 'A1' }], recall: [],
+    }));
     if (path === '/content/dict/A1.json') return Promise.resolve(Response.json({
-      words: [{ ...first, id: 'LX.A0.0001', word: 'casă', ru: 'дом', level: 'A0', theme: 'home', moduleId: 'A1.LX.home' }],
+      words: [
+        { ...first, id: 'LX.A0.0001', word: 'casă', ru: 'дом', level: 'A0', theme: 'home', moduleId: 'A1.LX.home' },
+      ],
       recall: [],
     }));
     if (path.startsWith('/content/dict/')) return Promise.resolve(Response.json({ words: [], recall: [] }));
@@ -164,13 +168,36 @@ test('dictionary filters modules and lexical themes and keeps pagination, search
   assert.deepEqual(elements(render(), SayButton).map(node => node.props.label), ['Послушать: casă']);
   elements(render(), 'select')[0].props.onChange!({ target: { value: 'A1' } });
   assert.equal(elements(render(), 'table').length, 0);
+
+  const moduleScreen = mount();
+  const renderModule = () => moduleScreen.render(DictionaryPage, {
+    learning, navigate: () => {}, initialId: first.moduleId,
+  });
+  try {
+    renderModule();
+    moduleScreen.commit();
+    await setImmediate();
+    const [level, , moduleFilter] = elements(renderModule(), 'select');
+    assert.equal(level.props.value, 'all');
+    assert.equal(moduleFilter.props.value, first.moduleId);
+    assert(elements(level.props.children, 'option').some(option =>
+      Children.toArray(option.props.children).join('') === 'A1 (1)'));
+    level.props.onChange!({ target: { value: 'A1' } });
+    assert.equal(elements(renderModule(), 'select')[2].props.value, first.moduleId);
+    assert.deepEqual(elements(renderModule(), SayButton).map(node => node.props.label), ['Послушать: port']);
+  } finally {
+    moduleScreen.unmount();
+  }
 });
 
-test('dictionary B2 word link opens its drawer and chapter retry preserves the active shard', async t => {
+test('a linked B2 word opens while A1 loads and stays open through independent retries', async t => {
   const screen = mountDictionary(t);
   const word = { ...first, id: 'ACA.B2.01.w1', lessonId: 'ACA.B2.01', moduleId: 'B2.ACA.01' };
   const requests: string[] = [];
   let todayRequests = 0;
+  let a1Requests = 0;
+  let finishA1!: (response: Response) => void;
+  const pendingA1 = new Promise<Response>(resolve => { finishA1 = resolve; });
   t.mock.method(globalThis, 'fetch', async (path: string) => {
     requests.push(path);
     if (path === '/content/index.json') return Response.json({
@@ -190,6 +217,7 @@ test('dictionary B2 word link opens its drawer and chapter retry preserves the a
       ] });
     }
     if (path === '/content/test/dict/B2.json') return Response.json({ words: [word], recall: [] });
+    if (path === '/content/test/dict/A1.json' && ++a1Requests === 1) return pendingA1;
     if (path.startsWith('/content/test/dict/')) return Response.json({ words: [], recall: [] });
     assert.fail(`Unexpected request: ${path}`);
   });
@@ -208,6 +236,10 @@ test('dictionary B2 word link opens its drawer and chapter retry preserves the a
   await commit();
   await commit();
   assert.equal(elements(render(), 'table').length, 1);
+  assert.equal(elements(render(), DrawerPanel)[0].props.open, true);
+  finishA1(new Response(null, { status: 503 }));
+  await setImmediate();
+  button(render(), 'Повторить загрузку')();
   button(detail(render()), 'Повторить загрузку данных главы')();
   assert.equal(elements(render(), 'table').length, 1);
   assert.equal(elements(render(), DrawerPanel)[0].props.open, true);
@@ -215,5 +247,7 @@ test('dictionary B2 word link opens its drawer and chapter retry preserves the a
   button(detail(render()), 'Открыть главу')();
   assert.deepEqual(navigation, [['learn', 'B2.chapter1']]);
   assert.equal(todayRequests, 2);
-  assert.equal(requests.filter(path => path.includes('/dict/')).length, 4);
+  assert.equal(a1Requests, 2);
+  assert.equal(requests.filter(path => path.includes('/dict/')).length, 5);
+  assert.equal(requests.filter(path => path.endsWith('B2.json')).length, 1);
 });

@@ -96,6 +96,44 @@ test('the new-word deck selects unanswered words by actual level and lexical the
  assert.equal(s.snapshot.xp, 0);
 });
 
+test('one answer on any card in a lexicon group removes all its aliases from new words', async () => {
+ const { collectCards, filterCards } = await import('../lib/course/cards.ts');
+ const { dictionary } = await import('../lib/course/data.ts');
+ const ids = ['A1.d003', 'A1.d2107', 'ACA.A1.01.w7'];
+ const cards = collectCards(dictionary.filter(word => ids.includes(word.id)), {});
+ assert.equal(cards.length, 3);
+ assert.equal(new Set(cards.map(card => card.lexiconId)).size, 1);
+ const accumulator = createAccumulator({ ...catalog, wordIds: new Set(ids) });
+ const filters: CardFilters = { deck: 'new', level: 'all', topic: 'all', query: '', mode: 'recognition' };
+ const select = () => filterCards(cards, accumulator.snapshot, filters, Date.parse(at)).map(card => card.id);
+ assert.equal(select().length, 1);
+ const alternate = ids.find(id => id !== select()[0])!;
+ accumulator.append(validateEvent(event('alias', 'wordReview', {
+  wordId: alternate, mode: 'recognition', recalled: true,
+ }), { ...catalog, wordIds: new Set(ids) }, accumulator.snapshot));
+ assert.deepEqual(select(), []);
+ assert.deepEqual(Object.keys(accumulator.snapshot.wordAttempts), [alternate]);
+});
+
+test('leaving a new-word round cannot restore it on the due recall route', async () => {
+ const { cardsCheckpointKey, collectCards, createCardsCheckpoint, initialCardFilters,
+  newCardsRoute, restoreCardsCheckpoint } = await import('../lib/course/cards.ts');
+ const cards = collectCards([{ id: fixed, word: 'eu', ru: 'я', forms: '', examples: [], moduleId: 'A1.1' }], {});
+ const now = Date.parse(at);
+ const account = 'account';
+ const dueRoute = 'due~recall';
+ const checkpoint = createCardsCheckpoint(account, newCardsRoute, initialCardFilters(newCardsRoute), cards, now);
+ const storage = new Map([[cardsCheckpointKey(account, newCardsRoute), JSON.stringify(checkpoint)]]);
+ assert.equal(storage.get(cardsCheckpointKey(account, dueRoute)), undefined);
+ assert.deepEqual(initialCardFilters(dueRoute).mode, 'recall');
+ assert.equal(restoreCardsCheckpoint(JSON.stringify({ ...checkpoint, route: dueRoute }), account, dueRoute, cards, [], now), null);
+ assert.equal(restoreCardsCheckpoint(JSON.stringify({ ...checkpoint, route: '' }), account, '', cards, [], now), null);
+ assert.deepEqual(restoreCardsCheckpoint(storage.get(cardsCheckpointKey(account, newCardsRoute))!,
+  account, newCardsRoute, cards, [], now)?.round.pending, [fixed]);
+ assert.equal(restoreCardsCheckpoint(JSON.stringify({ ...checkpoint, filters: { ...checkpoint.filters, mode: 'recall' } }),
+  account, newCardsRoute, cards, [], now), null);
+});
+
 test('only registered or own active word IDs are accepted, including inherited object names',()=>{
  const s=store();
  for(const wordId of ['missing','toString','constructor','__proto__'])for(const type of ['word','wordReview','note'] as const)assert.throws(()=>s.send(type,{wordId,saved:true,mode:'recognition',recalled:true,text:'x'}));

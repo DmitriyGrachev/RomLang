@@ -70,20 +70,18 @@ export const POS_LABEL: Record<LexPos, string> = {
 
 const GENDER_LABEL = {m: 'м. р.', f: 'ж. р.', n: 'ср. р.'} as const;
 
-export function formatLexiconGrammar(entry: LexEntry, stress = entry.stress): string {
-  const parts = [stress];
+export function formatLexiconGrammar(entry: LexEntry): string {
+  const parts = [entry.stress];
   if (entry.noun) {
     const { gender, plural, uncountable } = entry.noun;
     parts.push(GENDER_LABEL[gender], uncountable ? 'нет мн. ч.' : `мн. ч. ${plural}`);
   }
   if (entry.verb) {
-    const { conjugation, eu, el, participle, reflexive, impersonal } = entry.verb;
+    const { conjugation, participle, reflexive, impersonal } = entry.verb;
     parts.push(`${conjugation} спр.`);
     if (reflexive) parts.push(reflexive);
     if (impersonal) parts.push('только 3 л.');
-    const [euClitic, elClitic] = reflexiveClitics(reflexive);
-    const forms = [!impersonal && eu ? `eu ${euClitic}${eu}` : '', `el ${elClitic}${el}`];
-    parts.push(forms.filter(Boolean).join(', '), `прич. ${participle}`);
+    parts.push(verbPersons(entry.verb), `прич. ${participle}`);
   }
   if (entry.adj) {
     const adj = entry.adj;
@@ -94,10 +92,11 @@ export function formatLexiconGrammar(entry: LexEntry, stress = entry.stress): st
   return parts.filter(Boolean).join(' · ');
 }
 
-function reflexiveClitics(reflexive?: 'se' | 'și') {
-  if (reflexive === 'se') return ['mă ', 'se '];
-  if (reflexive === 'și') return ['îmi ', 'își '];
-  return ['', ''];
+function verbPersons({ eu, el, reflexive, impersonal }: NonNullable<LexEntry['verb']>): string {
+  const [euClitic, elClitic] = reflexive === 'se' ? ['mă ', 'se '] : reflexive === 'și' ? ['îmi ', 'își '] : ['', ''];
+  if (impersonal) return elClitic + el;
+  const third = `el ${elClitic}${el}`;
+  return eu ? `eu ${euClitic}${eu}, ${third}` : third;
 }
 
 /** Readable grammar line built from the typed fields (Russian labels, Romanian forms). */
@@ -107,10 +106,8 @@ export function lexiconForms(entry: LexEntry): string {
     return uncountable || !plural ? `${GENDER_LABEL[gender]}; с артиклем ${definite}` : `${GENDER_LABEL[gender]}; мн. ч. ${plural}; с артиклем ${definite}`;
   }
   if (entry.verb) {
-    const {conjugation, eu, el, participle, reflexive, impersonal} = entry.verb;
-    const [euClitic, elClitic] = reflexiveClitics(reflexive);
-    const euPart = impersonal || !eu ? '' : `eu ${euClitic}${eu}, `;
-    return `${conjugation} спр.; ${euPart}el ${elClitic}${el}; причастие ${participle}`;
+    const {conjugation, participle} = entry.verb;
+    return `${conjugation} спр.; ${verbPersons(entry.verb)}; причастие ${participle}`;
   }
   if (entry.adj) {
     if ('invariable' in entry.adj) return 'не изменяется';
@@ -149,6 +146,8 @@ export function lexiconToWordEntry(entry: LexEntry): WordEntry {
     level: entry.level,
     theme: entry.theme,
     lexGrammar: formatLexiconGrammar(entry),
+    lexLemma: entry.lemma,
+    lexiconId: entry.id,
   };
 }
 
@@ -205,15 +204,15 @@ export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): Word
       const card = {...merged[target]};
       merged[target] = card;
       // The entry's stress belongs to the lemma; a card that holds another form of it keeps its own (possibly empty) stress.
-      const cardKey = lexLemmaKey(card.word);
-      const holdsLemma = cardKey === lexLemmaKey(entry.lemma);
+      const holdsLemma = lexLemmaKey(card.word) === lexLemmaKey(entry.lemma);
       if (isEmpty(card.stress) && holdsLemma) card.stress = derived.stress;
       if (isEmpty(card.pos) || card.pos === POS_PLACEHOLDER) card.pos = derived.pos;
       if (isEmpty(card.forms)) card.forms = derived.forms;
       card.level = entry.level;
       card.theme = entry.theme;
-      const grammarStress = holdsLemma || cardKey === lexLemmaKey(derived.word) ? entry.stress : card.stress ?? '';
-      card.lexGrammar = formatLexiconGrammar(entry, grammarStress);
+      card.lexGrammar = derived.lexGrammar;
+      card.lexLemma = derived.lexLemma;
+      card.lexiconId = derived.lexiconId;
     }
   }
   return [...merged, ...added];

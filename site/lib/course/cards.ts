@@ -3,34 +3,48 @@ import type {LexLevel, LexTheme} from './lexicon.ts';
 import {wordReviewKey} from './word-memory.ts';
 import type {CustomCard,LearningEvent,Level,Snapshot,WordEntry,WordReviewMode} from './types.ts';
 
-export type StudyCard={id:string;ro:string;ru:string;forms:string;example:string;exampleRu:string;level:LexLevel|null;topic:string;theme?:LexTheme;custom:boolean};
+export type StudyCard={id:string;ro:string;ru:string;forms:string;example:string;exampleRu:string;level:LexLevel|null;topic:string;theme?:LexTheme;lexiconId?:string;custom:boolean};
 export type CardFilters={deck:'all'|'due'|'saved'|'custom'|'new';level:LexLevel|'all';topic:string;query:string;mode:WordReviewMode};
+export const newCardsRoute = 'new~recognition';
 export function initialCardFilters(id?:string):CardFilters{
  const [deck,mode]=(id??'').split('~');
+ if (id === newCardsRoute) return { deck: 'new', mode: 'recognition', level: 'all', topic: 'all', query: '' };
  return {deck:deck==='due'||deck==='saved'||deck==='custom'?deck:'all',mode:mode==='recall'?'recall':'recognition',level:'all',topic:'all',query:''};
 }
-type DictionaryCard=Pick<WordEntry,'id'|'word'|'ru'|'forms'|'examples'|'moduleId'|'level'|'theme'>;
+type DictionaryCard=Pick<WordEntry,'id'|'word'|'ru'|'forms'|'examples'|'moduleId'|'level'|'theme'|'lexiconId'>;
 export function countSavedDictionaryWords(savedWords: readonly string[], dictionary: Pick<ReadonlyMap<string, unknown>, 'has'>): number {
   return savedWords.filter(id => dictionary.has(id)).length;
 }
 
 export function collectCards(words:DictionaryCard[],customCards:Record<string,CustomCard>,contexts:Snapshot['wordContexts']={}):StudyCard[]{
  return [
-  ...words.map(word=>({id:word.id,ro:word.word,ru:word.ru,forms:word.forms,example:contexts[word.id]?.ro??word.examples[0]?.ro??'',exampleRu:contexts[word.id]?.ru??word.examples[0]?.ru??'',level:word.level??word.moduleId.split('.')[0] as Level,topic:word.moduleId,...(word.theme?{theme:word.theme}:{}),custom:false})),
+  ...words.map(word=>({id:word.id,ro:word.word,ru:word.ru,forms:word.forms,example:contexts[word.id]?.ro??word.examples[0]?.ro??'',exampleRu:contexts[word.id]?.ru??word.examples[0]?.ru??'',level:word.level??word.moduleId.split('.')[0] as Level,topic:word.moduleId,...(word.theme?{theme:word.theme}:{}),...(word.lexiconId?{lexiconId:word.lexiconId}:{}),custom:false})),
   ...Object.values(customCards).filter(card=>!card.deleted).map(card=>({id:card.id,ro:card.ro,ru:card.ru,forms:'',example:contexts[card.id]?.ro??card.example,exampleRu:contexts[card.id]?.ru??'',level:null,topic:'personal',custom:true})),
  ];
 }
 export function filterCards(cards:StudyCard[],snapshot:Snapshot,filters:CardFilters,now:number):StudyCard[]{
  const saved=new Set(snapshot.savedWords);const query=fold(filters.query);
+ const newWords = filters.deck === 'new';
+ const seenGroups = new Set<string>();
+ if (newWords) {
+  for (const card of cards) {
+   if (snapshot.wordAttempts[card.id]?.length ||
+       snapshot.wordReviews[wordReviewKey(card.id, 'recognition')] ||
+       snapshot.wordReviews[wordReviewKey(card.id, 'recall')]) seenGroups.add(card.lexiconId ?? card.id);
+  }
+ }
  const selected=cards.filter(card=>{
   if(filters.deck==='saved'&&!saved.has(card.id)||filters.deck==='custom'&&!card.custom)return false;
-  const topic = filters.deck === 'new' ? card.theme : card.topic;
+  const topic = newWords ? card.theme : card.topic;
   if(filters.level!=='all'&&card.level!==filters.level||filters.topic!=='all'&&topic!==filters.topic)return false;
-  if (filters.deck === 'new' && (!card.theme || snapshot.wordAttempts[card.id]?.length ||
-      snapshot.wordReviews[wordReviewKey(card.id, 'recognition')] ||
-      snapshot.wordReviews[wordReviewKey(card.id, 'recall')])) return false;
   if(filters.deck==='due'){const review=snapshot.wordReviews[wordReviewKey(card.id,filters.mode)];if(!review||Date.parse(review.due)>now)return false;}
-  return !query||fold([card.ro,card.ru,card.forms,card.example,card.exampleRu].join(' ')).includes(query);
+  if (query && !fold([card.ro,card.ru,card.forms,card.example,card.exampleRu].join(' ')).includes(query)) return false;
+  if (newWords) {
+   const group = card.lexiconId ?? card.id;
+   if (!card.theme || seenGroups.has(group)) return false;
+   seenGroups.add(group);
+  }
+  return true;
  });
  return filters.deck==='due'?selected.sort((a,b)=>Date.parse(snapshot.wordReviews[wordReviewKey(a.id,filters.mode)].due)-Date.parse(snapshot.wordReviews[wordReviewKey(b.id,filters.mode)].due)):selected;
 }
@@ -93,7 +107,10 @@ export function restoreCardsCheckpoint(raw:string,accountScope:string,route:stri
  if(!saved||saved.version!==1||saved.accountScope!==accountScope||saved.route!==route||!Number.isFinite(saved.startedAt)||saved.startedAt>now+60_000||now-saved.startedAt>7*86400_000||typeof saved.stopped!=='boolean')return null;
  const f=saved.filters;
  if(!f||!['all','due','saved','custom','new'].includes(f.deck)||!['all','A0','A1','A2','B1','B2'].includes(f.level)||!['recognition','recall'].includes(f.mode)||typeof f.topic!=='string'||typeof f.query!=='string'||f.query.length>2000)return null;
- if(route&&f.deck!=='new'){const requested=initialCardFilters(route);if(f.deck!==requested.deck||f.mode!==requested.mode)return null;}
+ if (route || f.deck === 'new') {
+  const requested = initialCardFilters(route);
+  if (f.deck !== requested.deck || f.mode !== requested.mode) return null;
+ }
  if(!Array.isArray(saved.cards)||saved.cards.length<1||saved.cards.length>12||!Array.isArray(saved.eventIds)||saved.eventIds.length>saved.cards.length*2||new Set(saved.eventIds).size!==saved.eventIds.length)return null;
  const current=new Map(available.map(card=>[card.id,card]));const chosen:StudyCard[]=[];
  for(const item of saved.cards){

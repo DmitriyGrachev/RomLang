@@ -1,3 +1,4 @@
+import {loadDictionary} from './content-client.ts';
 import type {RomanianGlossaryEntry} from './glossary-match.ts';
 import {lexLemmaKey} from './lexicon.ts';
 import type {Level, WordEntry} from './types.ts';
@@ -29,10 +30,14 @@ export function createWordLookup(loadDictionary: LoadDictionary) {
   };
 }
 
+export const loadDictionaryWords = createWordLookup(loadDictionary);
+
 export function lookupLexiconGrammar(entry: RomanianGlossaryEntry, words: readonly WordEntry[]): string | undefined {
   const key = (word: string) => lexLemmaKey(word.replace(/^a\s+și\s+/iu, ''));
   const lemma = key(entry.lemma ?? entry.word);
-  const matches = words.filter(word => word.lexGrammar && key(word.word) === lemma);
+  const matches = words.filter(word => word.lexGrammar && (
+    key(word.lexLemma ?? word.word) === lemma || (!entry.lemma && key(word.word) === lemma)
+  ));
   const exact = new Set(matches.filter(word => word.ru === entry.ru).map(word => word.lexGrammar));
   if (exact.size === 1) return [...exact][0];
   const lines = new Set(matches.map(word => word.lexGrammar));

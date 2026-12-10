@@ -27,6 +27,7 @@ import {SayButton} from '../ds/SayButton.tsx';
 import {TypedAnswer} from '../ds/TypedAnswer.tsx';
 import {WordBank} from '../ds/WordBank.tsx';
 import {lessonStepCounter, speakablePrompt} from '../../lib/course/lesson-chrome.ts';
+import {loadDictionaryWords} from '../../lib/course/word-lookup.ts';
 import {lessonReturnLabel} from '../shell/routing.ts';
 import {ExplainChecklist} from './explain-checklist.tsx';
 import {LessonArticle, LessonExample} from './lesson-article.tsx';
@@ -239,6 +240,16 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     return () => { current = false; };
   }, [hasExercise, language, languageRetry]);
   const help = useMemo(() => exercise && lessonLanguageHelp(exercise, chapter.id, language), [exercise, chapter.id, language]);
+  const [hintDictionary, setHintDictionary] = useState<Awaited<ReturnType<typeof loadDictionaryWords>>>();
+  const showWordHelp = languageHelp && !result && !waiting && !!help?.words.length;
+  useEffect(() => {
+    if (!showWordHelp || hintDictionary) return;
+    let active = true;
+    void loadDictionaryWords().then(words => {
+      if (active) setHintDictionary(words);
+    }, () => {});
+    return () => { active = false; };
+  }, [showWordHelp, hintDictionary]);
 
   useEffect(() => {
     if (!drawerOpen || !chapter.prerequisites.length || chapterTitles) return;
@@ -539,7 +550,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         </section>
         {!result && !waiting && ((exercise.hint && hint) || (help && languageHelp)) && <aside className="rl-lesson-sticker" aria-label="Подсказка к заданию">
           {exercise.hint && hint && <p className="rl-lesson-hint"><LessonPrompt text={exercise.hint} /></p>}
-          {help && languageHelp && <LessonLanguageHelp help={help} />}
+          {help && languageHelp && <LessonLanguageHelp help={help} dictionary={hintDictionary} />}
         </aside>}
         </div>
       )}

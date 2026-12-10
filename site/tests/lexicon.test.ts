@@ -51,6 +51,7 @@ test('enrichment never overwrites fields that already have a value', () => {
   const [merged] = mergeLexicon([existing], [oras]);
   assert.deepEqual(merged, {
     ...existing, level: 'A1', theme: 'city-transport', lexGrammar: 'oráș · ср. р. · мн. ч. orașe',
+    lexLemma: 'oraș', lexiconId: 'T.1',
   });
 });
 
@@ -71,7 +72,7 @@ test('lexiconToWordEntry builds the card shape and the grammar line', () => {
     id: 'LX.A0.0001', word: 'casă', stress: 'cásă', ru: 'дом', en: '', pos: 'существительное',
     forms: 'ж. р.; мн. ч. case; с артиклем casa', examples: [casa.example], productive: 'Casa mea este mică.',
     lessonId: 'G.A0.02', moduleId: 'A1.LX.home', level: 'A0', theme: 'home',
-    lexGrammar: 'cásă · ж. р. · мн. ч. case',
+    lexGrammar: 'cásă · ж. р. · мн. ч. case', lexLemma: 'casă', lexiconId: 'LX.A0.0001',
   });
   assert.equal(lexiconToWordEntry(verb).lessonId, 'LX');
   assert.equal(lexiconForms(verb), 'I спр.; eu desenez, el desenează; причастие desenat');
@@ -93,7 +94,11 @@ test('compact grammar covers stress, number, irregular person availability and a
   }), 'desená · I спр. · și · eu îmi desenez, el își desenează · прич. desenat');
   assert.equal(formatLexiconGrammar({
     ...verb, stress: 'plouá', verb: { conjugation: 'I', eu: '', el: 'plouă', participle: 'plouat', impersonal: true },
-  }), 'plouá · I спр. · только 3 л. · el plouă · прич. plouat');
+  }), 'plouá · I спр. · только 3 л. · plouă · прич. plouat');
+  assert.equal(formatLexiconGrammar({
+    ...verb, stress: 'întâmplá',
+    verb: { conjugation: 'I', eu: '', el: 'întâmplă', participle: 'întâmplat', impersonal: true, reflexive: 'se' },
+  }), 'întâmplá · I спр. · se · только 3 л. · se întâmplă · прич. întâmplat');
   const adj = { ...verb, stress: 'frumós', verb: undefined, pos: 'adj' } as const;
   assert.equal(formatLexiconGrammar({ ...adj, adj: { f: 'frumoasă', mpl: 'frumoși', fpl: 'frumoase' } }),
     'frumós · ж. р. frumoasă, м. мн. frumoși, ж. мн. frumoase');
@@ -107,6 +112,10 @@ test('lesson grammar uses the explicit lemma of an inflected form and avoids amb
   const homograph = { ...word, ru: 'свадьба', lexGrammar: 'другая форма' };
   assert.equal(lookupLexiconGrammar(entry, [word, homograph]), undefined);
   assert.equal(lookupLexiconGrammar({ ...entry, ru: 'дом' }, [word, homograph]), word.lexGrammar);
+  const inflected = wordMap.get('ACA.A1.15.w6')!;
+  assert.equal(inflected.word, 'închid');
+  assert.equal(lookupLexiconGrammar({ word: 'închide', ru: 'закрывать', note: '' }, [inflected]),
+    'închíde · III спр. · eu închid, el închide · прич. închis');
 });
 
 test('the course dictionary contains the lexicon overlay without touching old identities', () => {
@@ -230,7 +239,7 @@ test('the stress acute must stand on a vowel', () => {
 
 test('uncountable nouns and impersonal verbs leave the missing form out of the grammar line', () => {
   assert.equal(lexiconForms({...casa, noun: {gender: 'n', plural: '', definite: 'numerarul', uncountable: true}}), 'ср. р.; с артиклем numerarul');
-  assert.equal(lexiconForms({...verb, verb: {conjugation: 'I', eu: '', el: 'plouă', participle: 'plouat', impersonal: true}}), 'I спр.; el plouă; причастие plouat');
+  assert.equal(lexiconForms({...verb, verb: {conjugation: 'I', eu: '', el: 'plouă', participle: 'plouat', impersonal: true}}), 'I спр.; plouă; причастие plouat');
 });
 
 test('a card word with variants is matched by its first variant', () => {

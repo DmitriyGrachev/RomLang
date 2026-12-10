@@ -38,6 +38,8 @@ test('existing IDs, authored answers, owners and persisted histories survive the
    delete authored.level;
    delete authored.theme;
    delete authored.lexGrammar;
+   delete authored.lexLemma;
+   delete authored.lexiconId;
    assert.deepEqual(authored, word);
   }
   for(const mission of base.missions)assert.deepEqual(missions.find(item=>item.id===mission.id),mission);
