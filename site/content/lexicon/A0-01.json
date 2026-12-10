@@ -1,1 +1,2240 @@
-[]
+[
+  {
+    "id": "LX.A0.0002",
+    "lemma": "arunca",
+    "stress": "aruncá",
+    "ru": "бросать; выбрасывать",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "arunc",
+      "el": "aruncă",
+      "participle": "aruncat"
+    },
+    "example": {
+      "ro": "Nu arunca hârtia pe jos.",
+      "ru": "Не бросай бумагу на пол."
+    }
+  },
+  {
+    "id": "LX.A0.0003",
+    "lemma": "așeza",
+    "stress": "așezá",
+    "ru": "класть; усаживать",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "așez",
+      "el": "așază",
+      "participle": "așezat"
+    },
+    "example": {
+      "ro": "Așez cartea pe masă.",
+      "ru": "Я кладу книгу на стол."
+    },
+    "note": "A se așeza — садиться."
+  },
+  {
+    "id": "LX.A0.0004",
+    "lemma": "bun",
+    "stress": "bun",
+    "ru": "хороший; вкусный; добрый",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "abstract",
+    "adj": {
+      "f": "bună",
+      "mpl": "buni",
+      "fpl": "bune"
+    },
+    "example": {
+      "ro": "Ceaiul este bun.",
+      "ru": "Чай вкусный."
+    },
+    "chapterIds": [
+      "G.A0.01",
+      "G.A0.02",
+      "G.A0.03",
+      "G.A0.06",
+      "G.A0.07",
+      "G.A0.08",
+      "G.A1.01",
+      "G.A1.03",
+      "G.A1.05",
+      "G.A1.07",
+      "G.A1.23",
+      "G.A1.24",
+      "G.A2.22",
+      "G.A2.24",
+      "G.B1.03",
+      "G.B1.10",
+      "G.B2.23",
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.A0.0005",
+    "lemma": "căra",
+    "stress": "cărá",
+    "ru": "нести; таскать",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "car",
+      "el": "cară",
+      "participle": "cărat"
+    },
+    "example": {
+      "ro": "Car o cutie mare.",
+      "ru": "Я несу большую коробку."
+    }
+  },
+  {
+    "id": "LX.A0.0006",
+    "lemma": "cere",
+    "stress": "cére",
+    "ru": "просить; требовать",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "III",
+      "eu": "cer",
+      "el": "cere",
+      "participle": "cerut"
+    },
+    "example": {
+      "ro": "Cer un pahar cu apă.",
+      "ru": "Я прошу стакан воды."
+    },
+    "chapterIds": [
+      "G.A0.05",
+      "G.A0.07",
+      "G.A1.05",
+      "G.A1.08",
+      "G.A1.10",
+      "G.A1.15",
+      "G.A1.23",
+      "G.A2.01",
+      "G.A2.02",
+      "G.A2.03",
+      "G.A2.04",
+      "G.A2.05",
+      "G.A2.06",
+      "G.A2.07",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.10",
+      "G.A2.12",
+      "G.A2.11",
+      "G.A2.13",
+      "G.A2.14",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.17",
+      "G.A2.18",
+      "G.A2.19",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.22",
+      "G.A2.23",
+      "G.A2.24",
+      "G.A2.25",
+      "G.A2.26",
+      "G.A2.27",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.05",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A0.0007",
+    "lemma": "coadă",
+    "stress": "coádă",
+    "ru": "хвост; очередь; ручка",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "cozi",
+      "definite": "coada"
+    },
+    "example": {
+      "ro": "Pisica are o coadă lungă.",
+      "ru": "У кошки длинный хвост."
+    },
+    "note": "A sta la coadă — стоять в очереди."
+  },
+  {
+    "id": "LX.A0.0008",
+    "lemma": "corectare",
+    "stress": "corectáre",
+    "ru": "исправление; проверка и исправление",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "corectări",
+      "definite": "corectarea"
+    },
+    "example": {
+      "ro": "După corectare, scriu din nou cuvântul.",
+      "ru": "После исправления я снова пишу слово."
+    },
+    "chapterIds": [
+      "G.A0.08",
+      "G.B2.09",
+      "G.B2.27"
+    ]
+  },
+  {
+    "id": "LX.A0.0009",
+    "lemma": "gros",
+    "stress": "gros",
+    "ru": "толстый; густой",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "abstract",
+    "adj": {
+      "f": "groasă",
+      "mpl": "groși",
+      "fpl": "groase"
+    },
+    "example": {
+      "ro": "Cartea e groasă.",
+      "ru": "Книга толстая."
+    }
+  },
+  {
+    "id": "LX.A0.0010",
+    "lemma": "lua",
+    "stress": "luá",
+    "ru": "брать; взять",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "I",
+      "eu": "iau",
+      "el": "ia",
+      "participle": "luat"
+    },
+    "example": {
+      "ro": "Iau cheia de pe masă.",
+      "ru": "Я беру ключ со стола."
+    },
+    "note": "Форма ia употребляется и как команда «возьми».",
+    "chapterIds": [
+      "G.A0.03",
+      "G.A0.04",
+      "G.A0.05",
+      "G.A1.05",
+      "G.A1.11",
+      "G.A1.12",
+      "G.A1.13",
+      "G.A1.14",
+      "G.A1.15",
+      "G.A1.20",
+      "G.A1.21",
+      "G.A1.24",
+      "G.A2.02",
+      "G.A2.03",
+      "G.A2.08",
+      "G.A2.09",
+      "G.A2.10",
+      "G.A2.12",
+      "G.A2.13",
+      "G.A2.15",
+      "G.A2.16",
+      "G.A2.18",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.24",
+      "G.A2.26",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.04",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.10",
+      "G.B1.14",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.24",
+      "G.B1.26",
+      "G.B2.01",
+      "G.B2.10",
+      "G.B2.17",
+      "G.B2.20",
+      "G.B2.25",
+      "G.B2.29"
+    ]
+  },
+  {
+    "id": "LX.A0.0011",
+    "lemma": "lucru",
+    "stress": "lúcru",
+    "ru": "вещь; дело; работа",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "abstract",
+    "noun": {
+      "gender": "n",
+      "plural": "lucruri",
+      "definite": "lucrul"
+    },
+    "example": {
+      "ro": "Am un lucru pentru tine.",
+      "ru": "У меня есть одна вещь для тебя."
+    },
+    "chapterIds": [
+      "G.A0.07",
+      "G.A2.13",
+      "G.A2.20",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.22",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B2.03",
+      "G.B2.06",
+      "G.B2.11",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.17",
+      "G.B2.20",
+      "G.B2.22",
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.A0.0012",
+    "lemma": "margine",
+    "stress": "márgine",
+    "ru": "край; поле страницы",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "margini",
+      "definite": "marginea"
+    },
+    "example": {
+      "ro": "Scriu pe marginea paginii.",
+      "ru": "Я пишу на полях страницы."
+    }
+  },
+  {
+    "id": "LX.A0.0013",
+    "lemma": "moale",
+    "stress": "moále",
+    "ru": "мягкий",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "abstract",
+    "adj": {
+      "f": "moale",
+      "mpl": "moi",
+      "fpl": "moi"
+    },
+    "example": {
+      "ro": "Perna e moale.",
+      "ru": "Подушка мягкая."
+    }
+  },
+  {
+    "id": "LX.A0.0014",
+    "lemma": "normal",
+    "stress": "normál",
+    "ru": "нормально; как обычно",
+    "pos": "adv",
+    "level": "A0",
+    "theme": "abstract",
+    "example": {
+      "ro": "Azi respir normal.",
+      "ru": "Сегодня я дышу нормально."
+    },
+    "chapterIds": [
+      "G.A0.07"
+    ]
+  },
+  {
+    "id": "LX.A0.0015",
+    "lemma": "reîncepe",
+    "stress": "reîncépe",
+    "ru": "возобновлять; начинать заново",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "abstract",
+    "verb": {
+      "conjugation": "III",
+      "eu": "reîncep",
+      "el": "reîncepe",
+      "participle": "reînceput"
+    },
+    "example": {
+      "ro": "Lecția reîncepe la ora două.",
+      "ru": "Урок возобновляется в два часа."
+    },
+    "chapterIds": [
+      "G.A0.03"
+    ]
+  },
+  {
+    "id": "LX.A0.0016",
+    "lemma": "reluare",
+    "stress": "reluáre",
+    "ru": "возобновление; повтор",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "reluări",
+      "definite": "reluarea"
+    },
+    "example": {
+      "ro": "Așteptăm reluarea lecției.",
+      "ru": "Мы ждём возобновления урока."
+    },
+    "chapterIds": [
+      "G.A0.08"
+    ]
+  },
+  {
+    "id": "LX.A0.0017",
+    "lemma": "subțire",
+    "stress": "subțíre",
+    "ru": "тонкий; худой",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "abstract",
+    "adj": {
+      "f": "subțire",
+      "mpl": "subțiri",
+      "fpl": "subțiri"
+    },
+    "example": {
+      "ro": "Am un caiet subțire.",
+      "ru": "У меня тонкая тетрадь."
+    }
+  },
+  {
+    "id": "LX.A0.0018",
+    "lemma": "braț",
+    "stress": "braț",
+    "ru": "рука; подлокотник",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "n",
+      "plural": "brațe",
+      "definite": "brațul"
+    },
+    "example": {
+      "ro": "Ridic brațul drept.",
+      "ru": "Я поднимаю правую руку."
+    },
+    "note": "Braț — рука от плеча, mână — кисть или рука в широком смысле."
+  },
+  {
+    "id": "LX.A0.0019",
+    "lemma": "burtă",
+    "stress": "búrtă",
+    "ru": "живот",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "burți",
+      "definite": "burta"
+    },
+    "example": {
+      "ro": "Mă doare burta.",
+      "ru": "У меня болит живот."
+    },
+    "note": "Обычное разговорное слово."
+  },
+  {
+    "id": "LX.A0.0020",
+    "lemma": "cot",
+    "stress": "cot",
+    "ru": "локоть; изгиб",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "n",
+      "plural": "coate",
+      "definite": "cotul"
+    },
+    "example": {
+      "ro": "Mă doare cotul.",
+      "ru": "У меня болит локоть."
+    }
+  },
+  {
+    "id": "LX.A0.0021",
+    "lemma": "creier",
+    "stress": "créier",
+    "ru": "мозг",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "n",
+      "plural": "creiere",
+      "definite": "creierul"
+    },
+    "example": {
+      "ro": "Creierul ne ajută să gândim.",
+      "ru": "Мозг помогает нам думать."
+    }
+  },
+  {
+    "id": "LX.A0.0022",
+    "lemma": "deget",
+    "stress": "déget",
+    "ru": "палец",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "n",
+      "plural": "degete",
+      "definite": "degetul"
+    },
+    "example": {
+      "ro": "Am un inel pe deget.",
+      "ru": "У меня на пальце кольцо."
+    }
+  },
+  {
+    "id": "LX.A0.0023",
+    "lemma": "gel",
+    "stress": "gel",
+    "ru": "гель",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "n",
+      "plural": "geluri",
+      "definite": "gelul"
+    },
+    "example": {
+      "ro": "Folosesc gel de duș.",
+      "ru": "Я пользуюсь гелем для душа."
+    },
+    "chapterIds": [
+      "G.A0.05"
+    ]
+  },
+  {
+    "id": "LX.A0.0024",
+    "lemma": "genunchi",
+    "stress": "genúnchi",
+    "ru": "колено",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "m",
+      "plural": "genunchi",
+      "definite": "genunchiul"
+    },
+    "example": {
+      "ro": "Mă doare genunchiul.",
+      "ru": "У меня болит колено."
+    }
+  },
+  {
+    "id": "LX.A0.0025",
+    "lemma": "gleznă",
+    "stress": "gléznă",
+    "ru": "лодыжка; голеностоп",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "glezne",
+      "definite": "glezna"
+    },
+    "example": {
+      "ro": "Mă doare glezna.",
+      "ru": "У меня болит лодыжка."
+    }
+  },
+  {
+    "id": "LX.A0.0026",
+    "lemma": "gură",
+    "stress": "gúră",
+    "ru": "рот",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "guri",
+      "definite": "gura"
+    },
+    "example": {
+      "ro": "Deschide gura, te rog.",
+      "ru": "Открой рот, пожалуйста."
+    }
+  },
+  {
+    "id": "LX.A0.0027",
+    "lemma": "inimă",
+    "stress": "ínimă",
+    "ru": "сердце",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "inimi",
+      "definite": "inima"
+    },
+    "example": {
+      "ro": "Inima bate repede.",
+      "ru": "Сердце быстро бьётся."
+    }
+  },
+  {
+    "id": "LX.A0.0028",
+    "lemma": "nas",
+    "stress": "nas",
+    "ru": "нос",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "n",
+      "plural": "nasuri",
+      "definite": "nasul"
+    },
+    "example": {
+      "ro": "Am nasul rece.",
+      "ru": "У меня холодный нос."
+    }
+  },
+  {
+    "id": "LX.A0.0029",
+    "lemma": "palmă",
+    "stress": "pálmă",
+    "ru": "ладонь; пощёчина",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "palme",
+      "definite": "palma"
+    },
+    "example": {
+      "ro": "Țin cheia în palmă.",
+      "ru": "Я держу ключ на ладони."
+    }
+  },
+  {
+    "id": "LX.A0.0030",
+    "lemma": "piele",
+    "stress": "piéle",
+    "ru": "кожа",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "piei",
+      "definite": "pielea"
+    },
+    "example": {
+      "ro": "Pielea mea e uscată.",
+      "ru": "У меня сухая кожа."
+    }
+  },
+  {
+    "id": "LX.A0.0031",
+    "lemma": "piept",
+    "stress": "piept",
+    "ru": "грудь; грудная клетка",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "n",
+      "plural": "piepturi",
+      "definite": "pieptul"
+    },
+    "example": {
+      "ro": "Mă doare în piept.",
+      "ru": "У меня болит в груди."
+    }
+  },
+  {
+    "id": "LX.A0.0032",
+    "lemma": "respira",
+    "stress": "respirá",
+    "ru": "дышать",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "body-health",
+    "verb": {
+      "conjugation": "I",
+      "eu": "respir",
+      "el": "respiră",
+      "participle": "respirat"
+    },
+    "example": {
+      "ro": "Respir pe nas.",
+      "ru": "Я дышу носом."
+    }
+  },
+  {
+    "id": "LX.A0.0033",
+    "lemma": "strănuta",
+    "stress": "strănutá",
+    "ru": "чихать",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "body-health",
+    "verb": {
+      "conjugation": "I",
+      "eu": "strănut",
+      "el": "strănută",
+      "participle": "strănutat"
+    },
+    "example": {
+      "ro": "Strănut des când sunt răcit.",
+      "ru": "Я часто чихаю, когда простужен."
+    }
+  },
+  {
+    "id": "LX.A0.0034",
+    "lemma": "tuși",
+    "stress": "tușí",
+    "ru": "кашлять",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "body-health",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "tușesc",
+      "el": "tușește",
+      "participle": "tușit"
+    },
+    "example": {
+      "ro": "Tușesc de două zile.",
+      "ru": "Я кашляю уже два дня."
+    }
+  },
+  {
+    "id": "LX.A0.0035",
+    "lemma": "umăr",
+    "stress": "úmăr",
+    "ru": "плечо",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "m",
+      "plural": "umeri",
+      "definite": "umărul"
+    },
+    "example": {
+      "ro": "Geanta e pe umăr.",
+      "ru": "Сумка на плече."
+    }
+  },
+  {
+    "id": "LX.A0.0036",
+    "lemma": "unghie",
+    "stress": "únghie",
+    "ru": "ноготь",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "unghii",
+      "definite": "unghia"
+    },
+    "example": {
+      "ro": "Am o unghie ruptă.",
+      "ru": "У меня сломан ноготь."
+    }
+  },
+  {
+    "id": "LX.A0.0037",
+    "lemma": "ureche",
+    "stress": "uréche",
+    "ru": "ухо",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "urechi",
+      "definite": "urechea"
+    },
+    "example": {
+      "ro": "Mă doare urechea.",
+      "ru": "У меня болит ухо."
+    }
+  },
+  {
+    "id": "LX.A0.0038",
+    "lemma": "viu",
+    "stress": "viu",
+    "ru": "живой",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "body-health",
+    "adj": {
+      "f": "vie",
+      "mpl": "vii",
+      "fpl": "vii"
+    },
+    "example": {
+      "ro": "Peștele e viu.",
+      "ru": "Рыба живая."
+    }
+  },
+  {
+    "id": "LX.A0.0039",
+    "lemma": "automobil",
+    "stress": "automobíl",
+    "ru": "автомобиль",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "automobile",
+      "definite": "automobilul"
+    },
+    "example": {
+      "ro": "Automobilul e în garaj.",
+      "ru": "Автомобиль в гараже."
+    }
+  },
+  {
+    "id": "LX.A0.0040",
+    "lemma": "benzină",
+    "stress": "benzínă",
+    "ru": "бензин",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "benzine",
+      "definite": "benzina"
+    },
+    "example": {
+      "ro": "Mașina merge cu benzină.",
+      "ru": "Машина ездит на бензине."
+    },
+    "note": "Множественное число benzine употребляют, говоря о сортах бензина."
+  },
+  {
+    "id": "LX.A0.0041",
+    "lemma": "bordură",
+    "stress": "bordúră",
+    "ru": "бордюр",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "borduri",
+      "definite": "bordura"
+    },
+    "example": {
+      "ro": "Mașina e lângă bordură.",
+      "ru": "Машина у бордюра."
+    }
+  },
+  {
+    "id": "LX.A0.0042",
+    "lemma": "bulevard",
+    "stress": "bulevárd",
+    "ru": "бульвар; проспект",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "bulevarde",
+      "definite": "bulevardul"
+    },
+    "example": {
+      "ro": "Locuiesc pe un bulevard mare.",
+      "ru": "Я живу на большом проспекте."
+    }
+  },
+  {
+    "id": "LX.A0.0043",
+    "lemma": "camion",
+    "stress": "camión",
+    "ru": "грузовик",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "camioane",
+      "definite": "camionul"
+    },
+    "example": {
+      "ro": "Pe stradă trece un camion.",
+      "ru": "По улице едет грузовик."
+    }
+  },
+  {
+    "id": "LX.A0.0044",
+    "lemma": "roată",
+    "stress": "roátă",
+    "ru": "колесо",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "roți",
+      "definite": "roata"
+    },
+    "example": {
+      "ro": "Bicicleta are două roți.",
+      "ru": "У велосипеда два колеса."
+    }
+  },
+  {
+    "id": "LX.A0.0045",
+    "lemma": "rond",
+    "stress": "rond",
+    "ru": "круговой перекрёсток; круглая клумба",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "ronduri",
+      "definite": "rondul"
+    },
+    "example": {
+      "ro": "Facem dreapta la rond.",
+      "ru": "На круговом перекрёстке поворачиваем направо."
+    }
+  },
+  {
+    "id": "LX.A0.0046",
+    "lemma": "semn",
+    "stress": "semn",
+    "ru": "знак; отметка; жест",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "semne",
+      "definite": "semnul"
+    },
+    "example": {
+      "ro": "Văd un semn de circulație.",
+      "ru": "Я вижу дорожный знак."
+    }
+  },
+  {
+    "id": "LX.A0.0047",
+    "lemma": "străduță",
+    "stress": "strădúță",
+    "ru": "улочка",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "străduțe",
+      "definite": "străduța"
+    },
+    "example": {
+      "ro": "Casa e pe o străduță liniștită.",
+      "ru": "Дом стоит на тихой улочке."
+    }
+  },
+  {
+    "id": "LX.A0.0048",
+    "lemma": "taxi",
+    "stress": "taxí",
+    "ru": "такси",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "taxiuri",
+      "definite": "taxiul"
+    },
+    "example": {
+      "ro": "Luăm un taxi până la gară.",
+      "ru": "Мы берём такси до вокзала."
+    },
+    "chapterIds": [
+      "G.A0.03",
+      "G.A0.04",
+      "G.A0.06",
+      "G.A2.21",
+      "G.B1.17"
+    ]
+  },
+  {
+    "id": "LX.A0.0049",
+    "lemma": "transport",
+    "stress": "transpórt",
+    "ru": "транспорт; перевозка",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "transporturi",
+      "definite": "transportul"
+    },
+    "example": {
+      "ro": "Folosesc transportul public.",
+      "ru": "Я пользуюсь общественным транспортом."
+    },
+    "chapterIds": [
+      "G.A0.06",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.27",
+      "G.B2.02",
+      "G.B2.13",
+      "G.B2.20"
+    ]
+  },
+  {
+    "id": "LX.A0.0050",
+    "lemma": "troleibuz",
+    "stress": "troleibúz",
+    "ru": "троллейбус",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "troleibuze",
+      "definite": "troleibuzul"
+    },
+    "example": {
+      "ro": "Vin cu troleibuzul.",
+      "ru": "Я приеду на троллейбусе."
+    }
+  },
+  {
+    "id": "LX.A0.0051",
+    "lemma": "trotuar",
+    "stress": "trotuár",
+    "ru": "тротуар",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "trotuare",
+      "definite": "trotuarul"
+    },
+    "example": {
+      "ro": "Mergem pe trotuar.",
+      "ru": "Мы идём по тротуару."
+    }
+  },
+  {
+    "id": "LX.A0.0052",
+    "lemma": "volan",
+    "stress": "volán",
+    "ru": "руль",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "volane",
+      "definite": "volanul"
+    },
+    "example": {
+      "ro": "Ține ambele mâini pe volan.",
+      "ru": "Держи обе руки на руле."
+    }
+  },
+  {
+    "id": "LX.A0.0053",
+    "lemma": "adio",
+    "stress": "adío",
+    "ru": "прощай; прощайте",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Adio, dragul meu prieten!",
+      "ru": "Прощай, мой дорогой друг!"
+    },
+    "note": "Подразумевает долгое или окончательное расставание."
+  },
+  {
+    "id": "LX.A0.0054",
+    "lemma": "alo",
+    "stress": "aló",
+    "ru": "алло",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Alo, mă auzi?",
+      "ru": "Алло, ты меня слышишь?"
+    }
+  },
+  {
+    "id": "LX.A0.0055",
+    "lemma": "au",
+    "stress": "au",
+    "ru": "ой; ай",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Au, mă doare!",
+      "ru": "Ай, больно!"
+    }
+  },
+  {
+    "id": "LX.A0.0056",
+    "lemma": "bravo",
+    "stress": "brávo",
+    "ru": "браво; молодец",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Bravo, ai citit bine!",
+      "ru": "Молодец, ты хорошо прочитал!"
+    }
+  },
+  {
+    "id": "LX.A0.0057",
+    "lemma": "bună",
+    "stress": "búnă",
+    "ru": "привет",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Bună, Ana!",
+      "ru": "Привет, Ана!"
+    },
+    "note": "Неформальное приветствие.",
+    "chapterIds": [
+      "G.A0.01",
+      "G.A0.06"
+    ]
+  },
+  {
+    "id": "LX.A0.0058",
+    "lemma": "hei",
+    "stress": "hei",
+    "ru": "эй",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Hei, sunt aici!",
+      "ru": "Эй, я здесь!"
+    }
+  },
+  {
+    "id": "LX.A0.0059",
+    "lemma": "întreba",
+    "stress": "întrebá",
+    "ru": "спрашивать; задавать вопрос",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "întreb",
+      "el": "întreabă",
+      "participle": "întrebat"
+    },
+    "example": {
+      "ro": "Întreb unde este gara.",
+      "ru": "Я спрашиваю, где вокзал."
+    },
+    "chapterIds": [
+      "G.A0.08",
+      "G.A1.01",
+      "G.A1.02",
+      "G.A1.03",
+      "G.A1.05",
+      "G.A1.06",
+      "G.A1.07",
+      "G.A1.08",
+      "G.A1.09",
+      "G.A1.14",
+      "G.A1.16",
+      "G.A1.17",
+      "G.A1.18",
+      "G.A1.19",
+      "G.A1.23",
+      "G.A2.02",
+      "G.A2.03",
+      "G.A2.04",
+      "G.A2.05",
+      "G.A2.07",
+      "G.A2.10",
+      "G.A2.12",
+      "G.A2.11",
+      "G.A2.13",
+      "G.A2.14",
+      "G.A2.15",
+      "G.A2.18",
+      "G.A2.19",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.23",
+      "G.A2.26",
+      "G.A2.27",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.07",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.23",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.01",
+      "G.B2.02",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.17",
+      "G.B2.18",
+      "G.B2.20",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.30",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A0.0060",
+    "lemma": "mersi",
+    "stress": "mersí",
+    "ru": "спасибо",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Mersi pentru ajutor!",
+      "ru": "Спасибо за помощь!"
+    },
+    "note": "Неформальный вариант. В официальной ситуации уместнее Mulțumesc."
+  },
+  {
+    "id": "LX.A0.0061",
+    "lemma": "noroc",
+    "stress": "noróc",
+    "ru": "удачи; за здоровье",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Noroc la examen!",
+      "ru": "Удачи на экзамене!"
+    }
+  },
+  {
+    "id": "LX.A0.0062",
+    "lemma": "pa",
+    "stress": "pa",
+    "ru": "пока",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Pa, ne vedem mâine!",
+      "ru": "Пока, увидимся завтра!"
+    }
+  },
+  {
+    "id": "LX.A0.0063",
+    "lemma": "poftim",
+    "stress": "poftím",
+    "ru": "вот, пожалуйста; прошу; простите, что?",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Poftim, acesta este biletul tău.",
+      "ru": "Пожалуйста, вот твой билет."
+    },
+    "note": "С вопросительной интонацией Poftim? означает «Простите, что?»."
+  },
+  {
+    "id": "LX.A0.0064",
+    "lemma": "răspunde",
+    "stress": "răspúnde",
+    "ru": "отвечать; нести ответственность",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "III",
+      "eu": "răspund",
+      "el": "răspunde",
+      "participle": "răspuns"
+    },
+    "example": {
+      "ro": "Răspund la întrebare.",
+      "ru": "Я отвечаю на вопрос."
+    },
+    "note": "A răspunde la o întrebare — отвечать на вопрос. A răspunde de ceva — отвечать за что-либо.",
+    "chapterIds": [
+      "G.A0.08",
+      "G.A1.01",
+      "G.A1.03",
+      "G.A1.05",
+      "G.A1.17",
+      "G.A1.19",
+      "G.A2.03",
+      "G.A2.05",
+      "G.A2.12",
+      "G.A2.16",
+      "G.A2.26",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.05",
+      "G.B1.19",
+      "G.B1.24",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.09",
+      "G.B2.10",
+      "G.B2.15",
+      "G.B2.18",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.23",
+      "G.B2.24",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A0.0065",
+    "lemma": "salut",
+    "stress": "salút",
+    "ru": "привет",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Salut, Paul!",
+      "ru": "Привет, Пауль!"
+    }
+  },
+  {
+    "id": "LX.A0.0066",
+    "lemma": "salutare",
+    "stress": "salutáre",
+    "ru": "приветствие",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "communication",
+    "noun": {
+      "gender": "f",
+      "plural": "salutări",
+      "definite": "salutarea"
+    },
+    "example": {
+      "ro": "Îți trimit salutări din România.",
+      "ru": "Передаю тебе привет из Румынии."
+    }
+  },
+  {
+    "id": "LX.A0.0067",
+    "lemma": "sens",
+    "stress": "sens",
+    "ru": "смысл; значение; направление",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "communication",
+    "noun": {
+      "gender": "n",
+      "plural": "sensuri",
+      "definite": "sensul"
+    },
+    "example": {
+      "ro": "Care e sensul cuvântului?",
+      "ru": "Каково значение этого слова?"
+    },
+    "chapterIds": [
+      "G.A0.08",
+      "G.B1.25",
+      "G.B2.04",
+      "G.B2.18",
+      "G.B2.22",
+      "G.B2.25",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.A0.0068",
+    "lemma": "spune",
+    "stress": "spúne",
+    "ru": "говорить; сказать",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "III",
+      "eu": "spun",
+      "el": "spune",
+      "participle": "spus"
+    },
+    "example": {
+      "ro": "Spune-mi cum te cheamă.",
+      "ru": "Скажи мне, как тебя зовут."
+    },
+    "chapterIds": [
+      "G.A0.02",
+      "G.A0.03",
+      "G.A0.04",
+      "G.A0.07",
+      "G.A0.08",
+      "G.A1.01",
+      "G.A1.02",
+      "G.A1.03",
+      "G.A1.05",
+      "G.A1.07",
+      "G.A1.08",
+      "G.A1.09",
+      "G.A1.13",
+      "G.A1.14",
+      "G.A1.16",
+      "G.A1.17",
+      "G.A1.18",
+      "G.A1.19",
+      "G.A1.20",
+      "G.A1.22",
+      "G.A1.23",
+      "G.A2.03",
+      "G.A2.04",
+      "G.A2.05",
+      "G.A2.08",
+      "G.A2.12",
+      "G.A2.11",
+      "G.A2.13",
+      "G.A2.14",
+      "G.A2.16",
+      "G.A2.19",
+      "G.A2.20",
+      "G.A2.21",
+      "G.A2.24",
+      "G.A2.25",
+      "G.A2.26",
+      "G.A2.27",
+      "G.A2.28",
+      "G.B1.01",
+      "G.B1.02",
+      "G.B1.03",
+      "G.B1.04",
+      "G.B1.05",
+      "G.B1.06",
+      "G.B1.08",
+      "G.B1.09",
+      "G.B1.10",
+      "G.B1.11",
+      "G.B1.12",
+      "G.B1.13",
+      "G.B1.14",
+      "G.B1.15",
+      "G.B1.16",
+      "G.B1.17",
+      "G.B1.18",
+      "G.B1.19",
+      "G.B1.20",
+      "G.B1.21",
+      "G.B1.22",
+      "G.B1.24",
+      "G.B1.25",
+      "G.B1.26",
+      "G.B1.27",
+      "G.B1.28",
+      "G.B2.02",
+      "G.B2.03",
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.11",
+      "G.B2.12",
+      "G.B2.13",
+      "G.B2.14",
+      "G.B2.15",
+      "G.B2.16",
+      "G.B2.19",
+      "G.B2.20",
+      "G.B2.21",
+      "G.B2.22",
+      "G.B2.23",
+      "G.B2.26",
+      "G.B2.27",
+      "G.B2.28",
+      "G.B2.29",
+      "G.B2.31",
+      "G.B2.32"
+    ]
+  },
+  {
+    "id": "LX.A0.0069",
+    "lemma": "vai",
+    "stress": "vai",
+    "ru": "ой; ах; увы",
+    "pos": "interj",
+    "level": "A0",
+    "theme": "communication",
+    "example": {
+      "ro": "Vai, am uitat cheia!",
+      "ru": "Ой, я забыл ключ!"
+    }
+  },
+  {
+    "id": "LX.A0.0070",
+    "lemma": "brad",
+    "stress": "brad",
+    "ru": "пихта; новогодняя ёлка",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "m",
+      "plural": "brazi",
+      "definite": "bradul"
+    },
+    "example": {
+      "ro": "Punem un brad în casă de Crăciun.",
+      "ru": "На Рождество мы ставим дома ёлку."
+    }
+  },
+  {
+    "id": "LX.A0.0071",
+    "lemma": "colind",
+    "stress": "colínd",
+    "ru": "рождественская песня; колядка",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "colinde",
+      "definite": "colindul"
+    },
+    "example": {
+      "ro": "Copiii cântă un colind.",
+      "ru": "Дети поют колядку."
+    }
+  },
+  {
+    "id": "LX.A0.0072",
+    "lemma": "desen",
+    "stress": "desén",
+    "ru": "рисунок; рисование",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "n",
+      "plural": "desene",
+      "definite": "desenul"
+    },
+    "example": {
+      "ro": "Fac un desen cu un brad.",
+      "ru": "Я рисую ёлку."
+    },
+    "chapterIds": [
+      "G.A0.06",
+      "G.A2.12",
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.A0.0073",
+    "lemma": "sărbătoare",
+    "stress": "sărbătoáre",
+    "ru": "праздник",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "sărbători",
+      "definite": "sărbătoarea"
+    },
+    "example": {
+      "ro": "Crăciunul este o sărbătoare.",
+      "ru": "Рождество — праздник."
+    }
+  },
+  {
+    "id": "LX.A0.0074",
+    "lemma": "familie",
+    "stress": "famílie",
+    "ru": "семья; семейство",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "f",
+      "plural": "familii",
+      "definite": "familia"
+    },
+    "example": {
+      "ro": "Am o familie mare.",
+      "ru": "У меня большая семья."
+    },
+    "chapterIds": [
+      "G.A0.07",
+      "G.A1.04",
+      "G.A2.03",
+      "G.A2.24",
+      "G.B1.02",
+      "G.B2.05",
+      "G.B2.09",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.A0.0075",
+    "lemma": "iubit",
+    "stress": "iubít",
+    "ru": "любимый; возлюбленный",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "iubiți",
+      "definite": "iubitul"
+    },
+    "example": {
+      "ro": "Iubitul meu locuiește aici.",
+      "ru": "Мой парень живёт здесь."
+    }
+  },
+  {
+    "id": "LX.A0.0076",
+    "lemma": "mătușă",
+    "stress": "mătúșă",
+    "ru": "тётя",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "f",
+      "plural": "mătuși",
+      "definite": "mătușa"
+    },
+    "example": {
+      "ro": "Mătușa mea vine azi.",
+      "ru": "Моя тётя приезжает сегодня."
+    }
+  },
+  {
+    "id": "LX.A0.0077",
+    "lemma": "naș",
+    "stress": "naș",
+    "ru": "крёстный отец; посажёный отец",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "nași",
+      "definite": "nașul"
+    },
+    "example": {
+      "ro": "Ion este nașul meu de botez.",
+      "ru": "Ион — мой крёстный."
+    }
+  },
+  {
+    "id": "LX.A0.0078",
+    "lemma": "nașă",
+    "stress": "náșă",
+    "ru": "крёстная мать; посажёная мать",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "f",
+      "plural": "nașe",
+      "definite": "nașa"
+    },
+    "example": {
+      "ro": "Nașa mea locuiește aproape.",
+      "ru": "Моя крёстная живёт рядом."
+    }
+  },
+  {
+    "id": "LX.A0.0079",
+    "lemma": "nepoată",
+    "stress": "nepoátă",
+    "ru": "внучка; племянница",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "f",
+      "plural": "nepoate",
+      "definite": "nepoata"
+    },
+    "example": {
+      "ro": "Ea este nepoata mea, fiica surorii mele.",
+      "ru": "Она моя племянница, дочь моей сестры."
+    }
+  },
+  {
+    "id": "LX.A0.0080",
+    "lemma": "nepot",
+    "stress": "nepót",
+    "ru": "внук; племянник",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "nepoți",
+      "definite": "nepotul"
+    },
+    "example": {
+      "ro": "Bunicul are un nepot.",
+      "ru": "У дедушки есть внук."
+    }
+  },
+  {
+    "id": "LX.A0.0081",
+    "lemma": "soț",
+    "stress": "soț",
+    "ru": "муж; супруг",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "soți",
+      "definite": "soțul"
+    },
+    "example": {
+      "ro": "El este soțul meu.",
+      "ru": "Он мой муж."
+    },
+    "note": "Soți может означать «супруги»."
+  },
+  {
+    "id": "LX.A0.0082",
+    "lemma": "soție",
+    "stress": "soțíe",
+    "ru": "жена; супруга",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "f",
+      "plural": "soții",
+      "definite": "soția"
+    },
+    "example": {
+      "ro": "Soția mea lucrează aici.",
+      "ru": "Моя жена работает здесь."
+    }
+  },
+  {
+    "id": "LX.A0.0083",
+    "lemma": "unchi",
+    "stress": "únchi",
+    "ru": "дядя",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "unchi",
+      "definite": "unchiul"
+    },
+    "example": {
+      "ro": "Unchiul meu are doi copii.",
+      "ru": "У моего дяди двое детей."
+    }
+  },
+  {
+    "id": "LX.A0.0084",
+    "lemma": "verișoară",
+    "stress": "verișoáră",
+    "ru": "двоюродная сестра",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "f",
+      "plural": "verișoare",
+      "definite": "verișoara"
+    },
+    "example": {
+      "ro": "Verișoara mea e la școală.",
+      "ru": "Моя двоюродная сестра в школе."
+    }
+  },
+  {
+    "id": "LX.A0.0085",
+    "lemma": "verișor",
+    "stress": "verișór",
+    "ru": "двоюродный брат",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "family",
+    "noun": {
+      "gender": "m",
+      "plural": "verișori",
+      "definite": "verișorul"
+    },
+    "example": {
+      "ro": "Verișorul meu are zece ani.",
+      "ru": "Моему двоюродному брату десять лет."
+    }
+  },
+  {
+    "id": "LX.A0.0086",
+    "lemma": "blând",
+    "stress": "blând",
+    "ru": "добрый; кроткий; мягкий",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "blândă",
+      "mpl": "blânzi",
+      "fpl": "blânde"
+    },
+    "example": {
+      "ro": "Câinele e blând.",
+      "ru": "Собака добрая."
+    }
+  },
+  {
+    "id": "LX.A0.0087",
+    "lemma": "fericit",
+    "stress": "fericít",
+    "ru": "счастливый",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "fericită",
+      "mpl": "fericiți",
+      "fpl": "fericite"
+    },
+    "example": {
+      "ro": "Sunt fericită aici.",
+      "ru": "Я здесь счастлива."
+    }
+  },
+  {
+    "id": "LX.A0.0088",
+    "lemma": "furios",
+    "stress": "furiós",
+    "ru": "разъярённый; очень сердитый",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "furioasă",
+      "mpl": "furioși",
+      "fpl": "furioase"
+    },
+    "example": {
+      "ro": "El e furios acum.",
+      "ru": "Он сейчас в ярости."
+    }
+  },
+  {
+    "id": "LX.A0.0089",
+    "lemma": "iubi",
+    "stress": "iubí",
+    "ru": "любить",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "feelings-character",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "iubesc",
+      "el": "iubește",
+      "participle": "iubit"
+    },
+    "example": {
+      "ro": "Îmi iubesc familia.",
+      "ru": "Я люблю свою семью."
+    }
+  },
+  {
+    "id": "LX.A0.0090",
+    "lemma": "nervos",
+    "stress": "nervós",
+    "ru": "нервный; раздражённый",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "nervoasă",
+      "mpl": "nervoși",
+      "fpl": "nervoase"
+    },
+    "example": {
+      "ro": "Sunt nervos înainte de examen.",
+      "ru": "Я нервничаю перед экзаменом."
+    }
+  },
+  {
+    "id": "LX.A0.0091",
+    "lemma": "somnoros",
+    "stress": "somnorós",
+    "ru": "сонный",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "somnoroasă",
+      "mpl": "somnoroși",
+      "fpl": "somnoroase"
+    },
+    "example": {
+      "ro": "Copilul e somnoros.",
+      "ru": "Ребёнок хочет спать."
+    }
+  },
+  {
+    "id": "LX.A0.0092",
+    "lemma": "speriat",
+    "stress": "speriát",
+    "ru": "испуганный",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "speriată",
+      "mpl": "speriați",
+      "fpl": "speriate"
+    },
+    "example": {
+      "ro": "Pisica e speriată.",
+      "ru": "Кошка испугана."
+    }
+  },
+  {
+    "id": "LX.A0.0093",
+    "lemma": "urî",
+    "stress": "urî́",
+    "ru": "ненавидеть",
+    "pos": "verb",
+    "level": "A0",
+    "theme": "feelings-character",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "urăsc",
+      "el": "urăște",
+      "participle": "urât"
+    },
+    "example": {
+      "ro": "Urăsc frigul.",
+      "ru": "Я ненавижу холод."
+    }
+  },
+  {
+    "id": "LX.A0.0094",
+    "lemma": "acru",
+    "stress": "ácru",
+    "ru": "кислый",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "food",
+    "adj": {
+      "f": "acră",
+      "mpl": "acri",
+      "fpl": "acre"
+    },
+    "example": {
+      "ro": "Ciorba e acră.",
+      "ru": "Суп кислый."
+    }
+  },
+  {
+    "id": "LX.A0.0095",
+    "lemma": "amar",
+    "stress": "amár",
+    "ru": "горький",
+    "pos": "adj",
+    "level": "A0",
+    "theme": "food",
+    "adj": {
+      "f": "amară",
+      "mpl": "amari",
+      "fpl": "amare"
+    },
+    "example": {
+      "ro": "Cafeaua e amară.",
+      "ru": "Кофе горький."
+    }
+  },
+  {
+    "id": "LX.A0.0096",
+    "lemma": "ardei",
+    "stress": "ardéi",
+    "ru": "перец",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "ardei",
+      "definite": "ardeiul"
+    },
+    "example": {
+      "ro": "Pun un ardei roșu în salată.",
+      "ru": "Я кладу красный перец в салат."
+    }
+  },
+  {
+    "id": "LX.A0.0097",
+    "lemma": "banană",
+    "stress": "banánă",
+    "ru": "банан",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "banane",
+      "definite": "banana"
+    },
+    "example": {
+      "ro": "Mănânc o banană.",
+      "ru": "Я ем банан."
+    }
+  },
+  {
+    "id": "LX.A0.0098",
+    "lemma": "carne",
+    "stress": "cárne",
+    "ru": "мясо",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "cărnuri",
+      "definite": "carnea"
+    },
+    "example": {
+      "ro": "Nu mănânc carne.",
+      "ru": "Я не ем мясо."
+    },
+    "note": "Форма cărnuri обозначает виды мяса."
+  },
+  {
+    "id": "LX.A0.0099",
+    "lemma": "cașcaval",
+    "stress": "cașcavál",
+    "ru": "твёрдый или полутвёрдый сыр",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "cașcavaluri",
+      "definite": "cașcavalul"
+    },
+    "example": {
+      "ro": "Vreau pâine cu cașcaval.",
+      "ru": "Я хочу хлеб с сыром."
+    }
+  },
+  {
+    "id": "LX.A0.0100",
+    "lemma": "cină",
+    "stress": "cínă",
+    "ru": "ужин",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "cine",
+      "definite": "cina"
+    },
+    "example": {
+      "ro": "Ce avem la cină?",
+      "ru": "Что у нас на ужин?"
+    },
+    "chapterIds": [
+      "G.A0.05",
+      "G.A1.11",
+      "G.A1.19",
+      "G.A2.12",
+      "G.A2.15",
+      "G.A2.24",
+      "G.A2.26",
+      "G.B1.07"
+    ]
+  },
+  {
+    "id": "LX.A0.0101",
+    "lemma": "ciocolată",
+    "stress": "ciocolátă",
+    "ru": "шоколад; шоколадка",
+    "pos": "noun",
+    "level": "A0",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "ciocolate",
+      "definite": "ciocolata"
+    },
+    "example": {
+      "ro": "Vrei o bucată de ciocolată?",
+      "ru": "Хочешь кусочек шоколада?"
+    }
+  }
+]
