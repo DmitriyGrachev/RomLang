@@ -1,1 +1,2067 @@
-[]
+[
+  {
+    "id": "LX.B1.0774",
+    "lemma": "arhaic",
+    "stress": "arháic",
+    "ru": "архаичный, устаревший",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "arhaică",
+      "mpl": "arhaici",
+      "fpl": "arhaice"
+    },
+    "example": {
+      "ro": "În text apare un cuvânt arhaic.",
+      "ru": "В тексте встречается устаревшее слово."
+    }
+  },
+  {
+    "id": "LX.B1.0775",
+    "lemma": "ceasornic",
+    "stress": "ceasórnic",
+    "ru": "часы (прибор)",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "ceasornice",
+      "definite": "ceasornicul"
+    },
+    "example": {
+      "ro": "Pe perete atârnă un ceasornic vechi.",
+      "ru": "На стене висят старые часы."
+    },
+    "note": "В обычной речи чаще говорят ceas."
+  },
+  {
+    "id": "LX.B1.0776",
+    "lemma": "clipită",
+    "stress": "clipítă",
+    "ru": "миг, мгновение",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "clipite",
+      "definite": "clipita"
+    },
+    "example": {
+      "ro": "Totul s-a schimbat într-o clipită.",
+      "ru": "Всё изменилось в одно мгновение."
+    },
+    "note": "Обычно встречается в выражении într-o clipită."
+  },
+  {
+    "id": "LX.B1.0777",
+    "lemma": "concomitent",
+    "stress": "concomitént",
+    "ru": "одновременный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "concomitentă",
+      "mpl": "concomitenți",
+      "fpl": "concomitente"
+    },
+    "example": {
+      "ro": "Cele două evenimente concomitente au atras multă lume.",
+      "ru": "Два события, проходившие одновременно, собрали много людей."
+    }
+  },
+  {
+    "id": "LX.B1.0778",
+    "lemma": "contemporan",
+    "stress": "contemporán",
+    "ru": "современный; живущий в одно время с кем-либо",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "contemporană",
+      "mpl": "contemporani",
+      "fpl": "contemporane"
+    },
+    "example": {
+      "ro": "Citesc un roman al unui scriitor contemporan.",
+      "ru": "Я читаю роман современного писателя."
+    }
+  },
+  {
+    "id": "LX.B1.0779",
+    "lemma": "punctualitate",
+    "stress": "punctualitáte",
+    "ru": "пунктуальность",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "punctualitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Apreciez punctualitatea la întâlniri.",
+      "ru": "Я ценю пунктуальность на встречах."
+    }
+  },
+  {
+    "id": "LX.B1.0780",
+    "lemma": "continuitate",
+    "stress": "continuitáte",
+    "ru": "непрерывность; преемственность",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "continuitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Echipa asigură continuitatea proiectului și în vacanță.",
+      "ru": "Команда обеспечивает непрерывную работу над проектом и в каникулы."
+    }
+  },
+  {
+    "id": "LX.B1.0781",
+    "lemma": "cronometru",
+    "stress": "cronométru",
+    "ru": "секундомер",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "cronometre",
+      "definite": "cronometrul"
+    },
+    "example": {
+      "ro": "Antrenorul a pornit cronometrul la începutul cursei.",
+      "ru": "Тренер запустил секундомер в начале забега."
+    }
+  },
+  {
+    "id": "LX.B1.0782",
+    "lemma": "decalaj",
+    "stress": "decaláj",
+    "ru": "разница, разрыв; сдвиг во времени",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "decalaje",
+      "definite": "decalajul"
+    },
+    "example": {
+      "ro": "Există un decalaj de două ore între cele două orașe.",
+      "ru": "Между двумя городами разница во времени в два часа."
+    }
+  },
+  {
+    "id": "LX.B1.0783",
+    "lemma": "efemer",
+    "stress": "efemér",
+    "ru": "мимолётный, недолговечный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "efemeră",
+      "mpl": "efemeri",
+      "fpl": "efemere"
+    },
+    "example": {
+      "ro": "Succesul efemer al cântecului a durat doar o vară.",
+      "ru": "Мимолётный успех песни продлился всего одно лето."
+    }
+  },
+  {
+    "id": "LX.B1.0784",
+    "lemma": "planificare",
+    "stress": "planificáre",
+    "ru": "планирование",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "planificări",
+      "definite": "planificarea"
+    },
+    "example": {
+      "ro": "Planificarea săptămânii mă ajută să îmi organizez timpul.",
+      "ru": "Планирование недели помогает мне организовать своё время."
+    }
+  },
+  {
+    "id": "LX.B1.0785",
+    "lemma": "evoluție",
+    "stress": "evolúție",
+    "ru": "развитие, изменение со временем; эволюция",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "evoluții",
+      "definite": "evoluția"
+    },
+    "example": {
+      "ro": "Graficul arată evoluția prețurilor în ultimul an.",
+      "ru": "На графике показано изменение цен за последний год."
+    }
+  },
+  {
+    "id": "LX.B1.0786",
+    "lemma": "festiv",
+    "stress": "festív",
+    "ru": "праздничный, торжественный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "festivă",
+      "mpl": "festivi",
+      "fpl": "festive"
+    },
+    "example": {
+      "ro": "Primăria a pregătit un program festiv pentru duminică.",
+      "ru": "Мэрия подготовила праздничную программу на воскресенье."
+    }
+  },
+  {
+    "id": "LX.B1.0787",
+    "lemma": "urgență",
+    "stress": "urgénță",
+    "ru": "срочность; неотложный случай",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "urgențe",
+      "definite": "urgența"
+    },
+    "example": {
+      "ro": "Pacientul a fost operat de urgență.",
+      "ru": "Пациента срочно прооперировали."
+    },
+    "note": "De urgență — «срочно». В больнице la urgențe — «в отделении неотложной помощи»."
+  },
+  {
+    "id": "LX.B1.0788",
+    "lemma": "medieval",
+    "stress": "medievál",
+    "ru": "средневековый",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "medievală",
+      "mpl": "medievali",
+      "fpl": "medievale"
+    },
+    "example": {
+      "ro": "Am vizitat un castel medieval.",
+      "ru": "Мы посетили средневековый замок."
+    }
+  },
+  {
+    "id": "LX.B1.0789",
+    "lemma": "multianual",
+    "stress": "multianuál",
+    "ru": "многолетний, рассчитанный на несколько лет",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "multianuală",
+      "mpl": "multianuali",
+      "fpl": "multianuale"
+    },
+    "example": {
+      "ro": "Primăria a aprobat un plan multianual pentru reparații.",
+      "ru": "Мэрия утвердила многолетний план ремонта."
+    }
+  },
+  {
+    "id": "LX.B1.0790",
+    "lemma": "neîntrerupt",
+    "stress": "neîntrerúpt",
+    "ru": "непрерывный, бесперебойный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "neîntreruptă",
+      "mpl": "neîntrerupți",
+      "fpl": "neîntrerupte"
+    },
+    "example": {
+      "ro": "Zgomotul neîntrerupt de afară mă obosește.",
+      "ru": "Непрерывный шум на улице меня утомляет."
+    }
+  },
+  {
+    "id": "LX.B1.0791",
+    "lemma": "deșteptător",
+    "stress": "deșteptătór",
+    "ru": "будильник",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "deșteptătoare",
+      "definite": "deșteptătorul"
+    },
+    "example": {
+      "ro": "Mi-am pus deșteptătorul să sune la șase.",
+      "ru": "Я поставил будильник на шесть."
+    }
+  },
+  {
+    "id": "LX.B1.0792",
+    "lemma": "periodicitate",
+    "stress": "periodicitáte",
+    "ru": "периодичность",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "periodicitatea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Contractul stabilește periodicitatea plăților.",
+      "ru": "Договор устанавливает периодичность платежей."
+    }
+  },
+  {
+    "id": "LX.B1.0793",
+    "lemma": "trimestru",
+    "stress": "triméstru",
+    "ru": "квартал, триместр",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "trimestre",
+      "definite": "trimestrul"
+    },
+    "example": {
+      "ro": "Plătim factura la sfârșitul fiecărui trimestru.",
+      "ru": "Мы оплачиваем счёт в конце каждого квартала."
+    }
+  },
+  {
+    "id": "LX.B1.0794",
+    "lemma": "precedent",
+    "stress": "precedént",
+    "ru": "предыдущий, предшествующий",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "precedentă",
+      "mpl": "precedenți",
+      "fpl": "precedente"
+    },
+    "example": {
+      "ro": "A spus că a trimis mesajul în ziua precedentă.",
+      "ru": "Он сказал, что отправил сообщение накануне."
+    },
+    "chapterIds": [
+      "G.B1.16",
+      "G.B2.21"
+    ]
+  },
+  {
+    "id": "LX.B1.0795",
+    "lemma": "precedență",
+    "stress": "precedénță",
+    "ru": "первенство, приоритет",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "precedențe",
+      "definite": "precedența"
+    },
+    "example": {
+      "ro": "În această formulă, înmulțirea are precedență față de adunare.",
+      "ru": "В этой формуле умножение имеет приоритет перед сложением."
+    }
+  },
+  {
+    "id": "LX.B1.0796",
+    "lemma": "preistoric",
+    "stress": "preistóric",
+    "ru": "доисторический",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "preistorică",
+      "mpl": "preistorici",
+      "fpl": "preistorice"
+    },
+    "example": {
+      "ro": "La muzeu am văzut un vas preistoric.",
+      "ru": "В музее мы увидели доисторический сосуд."
+    }
+  },
+  {
+    "id": "LX.B1.0797",
+    "lemma": "prelungire",
+    "stress": "prelungíre",
+    "ru": "продление; дополнительное время (в спорте, обычно prelungiri)",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "prelungiri",
+      "definite": "prelungirea"
+    },
+    "example": {
+      "ro": "Am cerut prelungirea termenului cu o săptămână.",
+      "ru": "Я попросил продлить срок на неделю."
+    }
+  },
+  {
+    "id": "LX.B1.0798",
+    "lemma": "resort",
+    "stress": "resórt",
+    "ru": "пружина; побудительная причина; сфера ведения",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "n",
+      "plural": "resorturi",
+      "definite": "resortul"
+    },
+    "example": {
+      "ro": "Ceasornicarul a schimbat resortul ceasului.",
+      "ru": "Часовщик заменил пружину часов."
+    },
+    "note": "В сочетании de resort слово указывает на сферу ведения: ministerul de resort — «профильное министерство». В значении «сфера ведения» мн. ч. resoarte."
+  },
+  {
+    "id": "LX.B1.0799",
+    "lemma": "retrospectivă",
+    "stress": "retrospectívă",
+    "ru": "ретроспектива, обзор прошедших событий или работ",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "retrospective",
+      "definite": "retrospectiva"
+    },
+    "example": {
+      "ro": "Muzeul a organizat o retrospectivă a operei pictorului.",
+      "ru": "Музей организовал ретроспективу работ художника."
+    }
+  },
+  {
+    "id": "LX.B1.0800",
+    "lemma": "sincronizare",
+    "stress": "sincronizáre",
+    "ru": "синхронизация, согласование по времени",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "sincronizări",
+      "definite": "sincronizarea"
+    },
+    "example": {
+      "ro": "Sincronizarea ceasurilor durează câteva secunde.",
+      "ru": "Синхронизация часов занимает несколько секунд."
+    }
+  },
+  {
+    "id": "LX.B1.0801",
+    "lemma": "expirare",
+    "stress": "expiráre",
+    "ru": "истечение срока действия или годности; выдыхание",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "expirări",
+      "definite": "expirarea"
+    },
+    "example": {
+      "ro": "Verifică data de expirare de pe ambalaj.",
+      "ru": "Проверь срок годности на упаковке."
+    }
+  },
+  {
+    "id": "LX.B1.0802",
+    "lemma": "străbun",
+    "stress": "străbún",
+    "ru": "древний, унаследованный от предков",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "străbună",
+      "mpl": "străbuni",
+      "fpl": "străbune"
+    },
+    "example": {
+      "ro": "În sat se păstrează un obicei străbun.",
+      "ru": "В деревне сохраняется древний обычай предков."
+    }
+  },
+  {
+    "id": "LX.B1.0803",
+    "lemma": "succesiv",
+    "stress": "succesív",
+    "ru": "последовательный, следующий один за другим",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "succesivă",
+      "mpl": "succesivi",
+      "fpl": "succesive"
+    },
+    "example": {
+      "ro": "Echipa a câștigat trei meciuri succesive.",
+      "ru": "Команда выиграла три матча подряд."
+    }
+  },
+  {
+    "id": "LX.B1.0804",
+    "lemma": "tranzitoriu",
+    "stress": "tranzitóriu",
+    "ru": "переходный; временный, преходящий",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "tranzitorie",
+      "mpl": "tranzitorii",
+      "fpl": "tranzitorii"
+    },
+    "example": {
+      "ro": "Planul include un program tranzitoriu pentru primele luni.",
+      "ru": "План включает переходную программу на первые месяцы."
+    }
+  },
+  {
+    "id": "LX.B1.0805",
+    "lemma": "ultim",
+    "stress": "últim",
+    "ru": "последний; самый недавний",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "time-calendar",
+    "adj": {
+      "f": "ultimă",
+      "mpl": "ultimi",
+      "fpl": "ultime"
+    },
+    "example": {
+      "ro": "Scuze, mă refeream la ultimul mesaj.",
+      "ru": "Извини, я имел в виду последнее сообщение."
+    },
+    "chapterIds": [
+      "G.B1.25",
+      "G.B2.01",
+      "G.B2.25"
+    ]
+  },
+  {
+    "id": "LX.B1.0806",
+    "lemma": "vechime",
+    "stress": "vechíme",
+    "ru": "стаж; давность, возраст",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "time-calendar",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "vechimea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Are zece ani de vechime la această firmă.",
+      "ru": "У него десять лет стажа в этой компании."
+    }
+  },
+  {
+    "id": "LX.B1.0807",
+    "lemma": "momentan",
+    "stress": "momentán",
+    "ru": "в настоящее время, пока",
+    "pos": "adv",
+    "level": "B1",
+    "theme": "time-calendar",
+    "example": {
+      "ro": "Momentan locuim la părinți.",
+      "ru": "Пока мы живём у родителей."
+    }
+  },
+  {
+    "id": "LX.B1.0808",
+    "lemma": "zilnic",
+    "stress": "zílnic",
+    "ru": "ежедневно",
+    "pos": "adv",
+    "level": "B1",
+    "theme": "time-calendar",
+    "example": {
+      "ro": "În acea vară am mers zilnic la bibliotecă.",
+      "ru": "Тем летом я каждый день ходил в библиотеку."
+    },
+    "note": "Прилагательное согласуется с существительным: program zilnic, activitate zilnică.",
+    "chapterIds": [
+      "G.B1.01"
+    ]
+  },
+  {
+    "id": "LX.B1.0809",
+    "lemma": "aerodrom",
+    "stress": "aerodróm",
+    "ru": "аэродром",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "aerodromuri",
+      "definite": "aerodromul"
+    },
+    "example": {
+      "ro": "Avionul a aterizat pe un aerodrom mic.",
+      "ru": "Самолёт приземлился на небольшом аэродроме."
+    }
+  },
+  {
+    "id": "LX.B1.0810",
+    "lemma": "aeronavă",
+    "stress": "aeronávă",
+    "ru": "воздушное судно",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "aeronave",
+      "definite": "aeronava"
+    },
+    "example": {
+      "ro": "Aeronava a decolat cu o oră întârziere.",
+      "ru": "Воздушное судно взлетело с опозданием на час."
+    }
+  },
+  {
+    "id": "LX.B1.0811",
+    "lemma": "feribot",
+    "stress": "feribót",
+    "ru": "паром",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "feriboturi",
+      "definite": "feribotul"
+    },
+    "example": {
+      "ro": "Am luat feribotul până pe insulă.",
+      "ru": "Мы добрались до острова на пароме."
+    }
+  },
+  {
+    "id": "LX.B1.0812",
+    "lemma": "alpin",
+    "stress": "alpín",
+    "ru": "альпийский; высокогорный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "travel",
+    "adj": {
+      "f": "alpină",
+      "mpl": "alpini",
+      "fpl": "alpine"
+    },
+    "example": {
+      "ro": "Am urmat un traseu alpin care trece pe lângă lac.",
+      "ru": "Мы прошли по высокогорному маршруту мимо озера."
+    }
+  },
+  {
+    "id": "LX.B1.0813",
+    "lemma": "ancorare",
+    "stress": "ancoráre",
+    "ru": "постановка на якорь; закрепление",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "ancorări",
+      "definite": "ancorarea"
+    },
+    "example": {
+      "ro": "Căpitanul a ales un loc de ancorare lângă mal.",
+      "ru": "Капитан выбрал место для постановки на якорь недалеко от берега."
+    }
+  },
+  {
+    "id": "LX.B1.0814",
+    "lemma": "aviație",
+    "stress": "aviáție",
+    "ru": "авиация",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "aviația",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Fratele meu lucrează în aviația civilă.",
+      "ru": "Мой брат работает в гражданской авиации."
+    }
+  },
+  {
+    "id": "LX.B1.0815",
+    "lemma": "balnear",
+    "stress": "balneár",
+    "ru": "бальнеологический, курортный (о лечебных водах)",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "travel",
+    "adj": {
+      "f": "balneară",
+      "mpl": "balneari",
+      "fpl": "balneare"
+    },
+    "example": {
+      "ro": "Bunicii au petrecut o săptămână într-o stațiune balneară.",
+      "ru": "Бабушка с дедушкой провели неделю на курорте с лечебными водами."
+    }
+  },
+  {
+    "id": "LX.B1.0816",
+    "lemma": "caiac",
+    "stress": "caiác",
+    "ru": "каяк, байдарка",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "caiace",
+      "definite": "caiacul"
+    },
+    "example": {
+      "ro": "Am închiriat un caiac pentru două ore.",
+      "ru": "Мы арендовали каяк на два часа."
+    }
+  },
+  {
+    "id": "LX.B1.0817",
+    "lemma": "canotaj",
+    "stress": "canotáj",
+    "ru": "академическая гребля",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "canotajul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Fiica mea face canotaj de doi ani.",
+      "ru": "Моя дочь два года занимается академической греблей."
+    }
+  },
+  {
+    "id": "LX.B1.0818",
+    "lemma": "marinar",
+    "stress": "marinár",
+    "ru": "моряк",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "m",
+      "plural": "marinari",
+      "definite": "marinarul"
+    },
+    "example": {
+      "ro": "Un marinar ne-a arătat unde să ne lăsăm bagajele.",
+      "ru": "Моряк показал нам, где оставить багаж."
+    }
+  },
+  {
+    "id": "LX.B1.0819",
+    "lemma": "cârmă",
+    "stress": "cấrmă",
+    "ru": "руль судна",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "cârme",
+      "definite": "cârma"
+    },
+    "example": {
+      "ro": "Căpitanul a întors cârma spre stânga.",
+      "ru": "Капитан повернул руль влево."
+    }
+  },
+  {
+    "id": "LX.B1.0820",
+    "lemma": "colac",
+    "stress": "colác",
+    "ru": "круг (спасательный и т. п.); калач",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "m",
+      "plural": "colaci",
+      "definite": "colacul"
+    },
+    "example": {
+      "ro": "Pe barcă avem un colac de salvare.",
+      "ru": "На лодке у нас есть спасательный круг."
+    }
+  },
+  {
+    "id": "LX.B1.0821",
+    "lemma": "comandant",
+    "stress": "comandánt",
+    "ru": "командир; капитан, командир экипажа",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "m",
+      "plural": "comandanți",
+      "definite": "comandantul"
+    },
+    "example": {
+      "ro": "Comandantul navei a dat ordinul de plecare.",
+      "ru": "Капитан судна отдал приказ об отходе."
+    }
+  },
+  {
+    "id": "LX.B1.0822",
+    "lemma": "costier",
+    "stress": "costiér",
+    "ru": "прибрежный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "travel",
+    "adj": {
+      "f": "costieră",
+      "mpl": "costieri",
+      "fpl": "costiere"
+    },
+    "example": {
+      "ro": "Satul costier are un port mic.",
+      "ru": "В прибрежной деревне есть маленький порт."
+    }
+  },
+  {
+    "id": "LX.B1.0823",
+    "lemma": "derivă",
+    "stress": "derívă",
+    "ru": "дрейф; отклонение от курса",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "derive",
+      "definite": "deriva"
+    },
+    "example": {
+      "ro": "Barca a rămas în derivă după ce motorul s-a oprit.",
+      "ru": "После остановки двигателя лодка осталась дрейфовать."
+    },
+    "note": "В сочетании în derivă — «в дрейфе, по воле течения»."
+  },
+  {
+    "id": "LX.B1.0824",
+    "lemma": "dirija",
+    "stress": "dirijá",
+    "ru": "направлять, регулировать; дирижировать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "travel",
+    "verb": {
+      "conjugation": "I",
+      "eu": "dirijez",
+      "el": "dirijează",
+      "participle": "dirijat"
+    },
+    "example": {
+      "ro": "Un polițist dirijează traficul la intrarea în port.",
+      "ru": "Полицейский регулирует движение у въезда в порт."
+    }
+  },
+  {
+    "id": "LX.B1.0825",
+    "lemma": "campa",
+    "stress": "campá",
+    "ru": "ставить палатку, стоять лагерем",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "travel",
+    "verb": {
+      "conjugation": "I",
+      "eu": "campez",
+      "el": "campează",
+      "participle": "campat"
+    },
+    "example": {
+      "ro": "Unde putem campa?",
+      "ru": "Где мы можем разбить лагерь?"
+    }
+  },
+  {
+    "id": "LX.B1.0826",
+    "lemma": "exotic",
+    "stress": "exótic",
+    "ru": "экзотический",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "travel",
+    "adj": {
+      "f": "exotică",
+      "mpl": "exotici",
+      "fpl": "exotice"
+    },
+    "example": {
+      "ro": "Visăm la un loc exotic pentru vacanța de iarnă.",
+      "ru": "Мы мечтаем поехать зимой на каникулы в экзотическое место."
+    }
+  },
+  {
+    "id": "LX.B1.0827",
+    "lemma": "expediție",
+    "stress": "expedíție",
+    "ru": "экспедиция; отправка груза",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "expediții",
+      "definite": "expediția"
+    },
+    "example": {
+      "ro": "Echipa a plecat într-o expediție pe munte.",
+      "ru": "Команда отправилась в горную экспедицию."
+    }
+  },
+  {
+    "id": "LX.B1.0828",
+    "lemma": "hidroavion",
+    "stress": "hidroavión",
+    "ru": "гидросамолёт",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "hidroavioane",
+      "definite": "hidroavionul"
+    },
+    "example": {
+      "ro": "Hidroavionul a aterizat pe lac.",
+      "ru": "Гидросамолёт сел на озеро."
+    }
+  },
+  {
+    "id": "LX.B1.0829",
+    "lemma": "insular",
+    "stress": "insulár",
+    "ru": "островной",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "travel",
+    "adj": {
+      "f": "insulară",
+      "mpl": "insulari",
+      "fpl": "insulare"
+    },
+    "example": {
+      "ro": "Transportul insular depinde de feriboturi.",
+      "ru": "Транспортное сообщение на островах зависит от паромов."
+    }
+  },
+  {
+    "id": "LX.B1.0830",
+    "lemma": "înnopta",
+    "stress": "înnoptá",
+    "ru": "ночевать; смеркаться (безлично)",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "travel",
+    "verb": {
+      "conjugation": "I",
+      "eu": "înnoptez",
+      "el": "înnoptează",
+      "participle": "înnoptat"
+    },
+    "example": {
+      "ro": "Dacă plouă, înnoptăm la cabană.",
+      "ru": "Если пойдёт дождь, переночуем в горном домике."
+    },
+    "note": "Смеркается — se înnoptează. Мы ночуем — înnoptăm."
+  },
+  {
+    "id": "LX.B1.0831",
+    "lemma": "lopățică",
+    "stress": "lopățícă",
+    "ru": "лопаточка",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "lopățele",
+      "definite": "lopățica"
+    },
+    "example": {
+      "ro": "Copiii au săpat în nisip cu o lopățică.",
+      "ru": "Дети копали песок лопаточкой."
+    }
+  },
+  {
+    "id": "LX.B1.0832",
+    "lemma": "parașuta",
+    "stress": "parașutá",
+    "ru": "сбрасывать на парашюте; прыгать с парашютом (возвр.)",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "travel",
+    "verb": {
+      "conjugation": "I",
+      "eu": "parașutez",
+      "el": "parașutează",
+      "participle": "parașutat"
+    },
+    "example": {
+      "ro": "Echipa a parașutat provizii într-o zonă izolată.",
+      "ru": "Команда сбросила припасы на парашюте в труднодоступном районе."
+    }
+  },
+  {
+    "id": "LX.B1.0833",
+    "lemma": "parașută",
+    "stress": "parașútă",
+    "ru": "парашют",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "parașute",
+      "definite": "parașuta"
+    },
+    "example": {
+      "ro": "Instructorul a verificat parașuta înainte de salt.",
+      "ru": "Инструктор проверил парашют перед прыжком."
+    }
+  },
+  {
+    "id": "LX.B1.0834",
+    "lemma": "parașutist",
+    "stress": "parașutíst",
+    "ru": "парашютист",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "m",
+      "plural": "parașutiști",
+      "definite": "parașutistul"
+    },
+    "example": {
+      "ro": "Parașutistul a aterizat pe câmp.",
+      "ru": "Парашютист приземлился в поле."
+    }
+  },
+  {
+    "id": "LX.B1.0835",
+    "lemma": "traversa",
+    "stress": "traversá",
+    "ru": "пересекать, переходить; переживать, проходить через",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "travel",
+    "verb": {
+      "conjugation": "I",
+      "eu": "traversez",
+      "el": "traversează",
+      "participle": "traversat"
+    },
+    "example": {
+      "ro": "Am traversat satul pe jos.",
+      "ru": "Мы прошли через деревню пешком."
+    }
+  },
+  {
+    "id": "LX.B1.0836",
+    "lemma": "circuit",
+    "stress": "circuít",
+    "ru": "тур по маршруту; цепь, контур; круговорот",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "circuite",
+      "definite": "circuitul"
+    },
+    "example": {
+      "ro": "Am ales un circuit de trei zile prin Maramureș.",
+      "ru": "Мы выбрали трёхдневный тур по Марамурешу."
+    }
+  },
+  {
+    "id": "LX.B1.0837",
+    "lemma": "îmbarcare",
+    "stress": "îmbarcáre",
+    "ru": "посадка на самолёт или судно",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "îmbarcări",
+      "definite": "îmbarcarea"
+    },
+    "example": {
+      "ro": "Pe ecran scrie că poarta de îmbarcare s-a schimbat.",
+      "ru": "На экране написано, что выход на посадку изменился."
+    }
+  },
+  {
+    "id": "LX.B1.0838",
+    "lemma": "planor",
+    "stress": "planór",
+    "ru": "планёр",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "planoare",
+      "definite": "planorul"
+    },
+    "example": {
+      "ro": "Planorul a zburat deasupra văii fără motor.",
+      "ru": "Планёр пролетел над долиной без двигателя."
+    }
+  },
+  {
+    "id": "LX.B1.0839",
+    "lemma": "polar",
+    "stress": "polár",
+    "ru": "полярный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "travel",
+    "adj": {
+      "f": "polară",
+      "mpl": "polari",
+      "fpl": "polare"
+    },
+    "example": {
+      "ro": "Echipa a montat cortul în frigul polar.",
+      "ru": "Команда поставила палатку на полярном морозе."
+    }
+  },
+  {
+    "id": "LX.B1.0840",
+    "lemma": "poposi",
+    "stress": "poposí",
+    "ru": "останавливаться на отдых или ночлег",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "travel",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "poposesc",
+      "el": "poposește",
+      "participle": "poposit"
+    },
+    "example": {
+      "ro": "Am poposit într-un sat de munte pentru o noapte.",
+      "ru": "Мы остановились на ночь в горной деревне."
+    }
+  },
+  {
+    "id": "LX.B1.0841",
+    "lemma": "bord",
+    "stress": "bord",
+    "ru": "борт судна или самолёта; приборная панель",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "n",
+      "plural": "borduri",
+      "definite": "bordul"
+    },
+    "example": {
+      "ro": "Echipajul ne-a spus: „Bun venit la bord!”",
+      "ru": "Экипаж сказал нам: «Добро пожаловать на борт!»"
+    },
+    "note": "La bord — «на борту». Tablou de bord — «приборная панель»."
+  },
+  {
+    "id": "LX.B1.0842",
+    "lemma": "punte",
+    "stress": "púnte",
+    "ru": "палуба; мостик, переход",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "punți",
+      "definite": "puntea"
+    },
+    "example": {
+      "ro": "Am ieșit pe punte ca să vedem portul.",
+      "ru": "Мы вышли на палубу, чтобы увидеть порт."
+    }
+  },
+  {
+    "id": "LX.B1.0843",
+    "lemma": "vâslă",
+    "stress": "vấslă",
+    "ru": "весло",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "vâsle",
+      "definite": "vâsla"
+    },
+    "example": {
+      "ro": "Una dintre vâsle a căzut în apă.",
+      "ru": "Одно из вёсел упало в воду."
+    }
+  },
+  {
+    "id": "LX.B1.0844",
+    "lemma": "angajator",
+    "stress": "angajatór",
+    "ru": "работодатель",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "angajatori",
+      "definite": "angajatorul"
+    },
+    "example": {
+      "ro": "Angajatorul mi-a trimis contractul pe e-mail.",
+      "ru": "Работодатель прислал мне договор по электронной почте."
+    }
+  },
+  {
+    "id": "LX.B1.0845",
+    "lemma": "instrui",
+    "stress": "instruí",
+    "ru": "обучать, инструктировать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "work",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "instruiesc",
+      "el": "instruiește",
+      "participle": "instruit"
+    },
+    "example": {
+      "ro": "Firma își instruiește noii angajați în prima săptămână.",
+      "ru": "Компания обучает новых сотрудников в первую неделю."
+    }
+  },
+  {
+    "id": "LX.B1.0846",
+    "lemma": "antreprenorial",
+    "stress": "antreprenoriál",
+    "ru": "предпринимательский",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "work",
+    "adj": {
+      "f": "antreprenorială",
+      "mpl": "antreprenoriali",
+      "fpl": "antreprenoriale"
+    },
+    "example": {
+      "ro": "Caut un curs de educație antreprenorială.",
+      "ru": "Я ищу курс по основам предпринимательства."
+    }
+  },
+  {
+    "id": "LX.B1.0847",
+    "lemma": "calificare",
+    "stress": "calificáre",
+    "ru": "квалификация; получение квалификации; выход в следующий этап",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "calificări",
+      "definite": "calificarea"
+    },
+    "example": {
+      "ro": "Pentru acest post ai nevoie de o calificare tehnică.",
+      "ru": "Для этой должности нужна техническая квалификация."
+    }
+  },
+  {
+    "id": "LX.B1.0848",
+    "lemma": "concedia",
+    "stress": "concediá",
+    "ru": "увольнять",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "work",
+    "verb": {
+      "conjugation": "I",
+      "eu": "concediez",
+      "el": "concediază",
+      "participle": "concediat"
+    },
+    "example": {
+      "ro": "Firma a concediat trei angajați luna trecută.",
+      "ru": "В прошлом месяце компания уволила трёх сотрудников."
+    }
+  },
+  {
+    "id": "LX.B1.0849",
+    "lemma": "concediere",
+    "stress": "concediére",
+    "ru": "увольнение (по инициативе работодателя)",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "concedieri",
+      "definite": "concedierea"
+    },
+    "example": {
+      "ro": "Sindicatul a cerut explicații după concedierea angajatului.",
+      "ru": "Профсоюз потребовал объяснений после увольнения сотрудника."
+    }
+  },
+  {
+    "id": "LX.B1.0850",
+    "lemma": "consultant",
+    "stress": "consultánt",
+    "ru": "консультант",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "consultanți",
+      "definite": "consultantul"
+    },
+    "example": {
+      "ro": "Am discutat cu un consultant despre alegerea unui curs.",
+      "ru": "Я обсудил с консультантом выбор курса."
+    },
+    "chapterIds": [
+      "G.B1.04",
+      "G.B1.10",
+      "G.B1.19"
+    ]
+  },
+  {
+    "id": "LX.B1.0851",
+    "lemma": "contractant",
+    "stress": "contractánt",
+    "ru": "сторона договора; подрядчик",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "contractanți",
+      "definite": "contractantul"
+    },
+    "example": {
+      "ro": "Fiecare contractant a primit un exemplar al contractului.",
+      "ru": "Каждая сторона получила по экземпляру договора."
+    }
+  },
+  {
+    "id": "LX.B1.0852",
+    "lemma": "delega",
+    "stress": "delegá",
+    "ru": "делегировать (полномочия, задачи); направлять в качестве представителя",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "work",
+    "verb": {
+      "conjugation": "I",
+      "eu": "deleg",
+      "el": "deleagă",
+      "participle": "delegat"
+    },
+    "example": {
+      "ro": "Șeful deleagă o parte din sarcini unui coleg.",
+      "ru": "Руководитель передаёт часть задач коллеге."
+    }
+  },
+  {
+    "id": "LX.B1.0853",
+    "lemma": "delegație",
+    "stress": "delegáție",
+    "ru": "делегация; командировка",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "delegații",
+      "definite": "delegația"
+    },
+    "example": {
+      "ro": "Mâine plec în delegație la Iași.",
+      "ru": "Завтра я еду в командировку в Яссы."
+    },
+    "note": "В сочетании în delegație обычно речь о служебной поездке."
+  },
+  {
+    "id": "LX.B1.0854",
+    "lemma": "demisie",
+    "stress": "demísie",
+    "ru": "увольнение по собственному желанию; отставка",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "demisii",
+      "definite": "demisia"
+    },
+    "example": {
+      "ro": "Și-a dat demisia la sfârșitul lunii.",
+      "ru": "В конце месяца она уволилась по собственному желанию."
+    },
+    "note": "A-și da demisia — «уволиться по собственному желанию», «уйти в отставку»."
+  },
+  {
+    "id": "LX.B1.0855",
+    "lemma": "directoare",
+    "stress": "directoáre",
+    "ru": "директор (женщина)",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "directoare",
+      "definite": "directoarea"
+    },
+    "example": {
+      "ro": "Pe directoare am întâlnit-o la intrare.",
+      "ru": "Я встретил директора у входа."
+    },
+    "chapterIds": [
+      "G.B1.06",
+      "G.B2.08",
+      "G.B2.10",
+      "G.B2.24"
+    ]
+  },
+  {
+    "id": "LX.B1.0856",
+    "lemma": "pontaj",
+    "stress": "pontáj",
+    "ru": "учёт рабочего времени; табель учёта рабочего времени",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "n",
+      "plural": "pontaje",
+      "definite": "pontajul"
+    },
+    "example": {
+      "ro": "Am trecut orele lucrate în foaia de pontaj.",
+      "ru": "Я внёс отработанные часы в табель."
+    }
+  },
+  {
+    "id": "LX.B1.0857",
+    "lemma": "filială",
+    "stress": "filiálă",
+    "ru": "филиал, местное подразделение",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "filiale",
+      "definite": "filiala"
+    },
+    "example": {
+      "ro": "Firma a deschis o filială la Brașov.",
+      "ru": "Компания открыла филиал в Брашове."
+    }
+  },
+  {
+    "id": "LX.B1.0858",
+    "lemma": "funcție",
+    "stress": "fúncție",
+    "ru": "должность; функция",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "funcții",
+      "definite": "funcția"
+    },
+    "example": {
+      "ro": "Dacă accept funcția, voi conduce o echipă nouă.",
+      "ru": "Если я соглашусь занять должность, то буду руководить новой командой."
+    },
+    "chapterIds": [
+      "G.B1.10",
+      "G.B1.26",
+      "G.B2.08",
+      "G.B2.25"
+    ],
+    "note": "În funcție de — «в зависимости от»: în funcție de buget — «в зависимости от бюджета»."
+  },
+  {
+    "id": "LX.B1.0859",
+    "lemma": "grevă",
+    "stress": "grévă",
+    "ru": "забастовка",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "greve",
+      "definite": "greva"
+    },
+    "example": {
+      "ro": "Angajații au intrat în grevă luni.",
+      "ru": "Сотрудники начали забастовку в понедельник."
+    }
+  },
+  {
+    "id": "LX.B1.0860",
+    "lemma": "industrial",
+    "stress": "industriál",
+    "ru": "промышленный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "work",
+    "adj": {
+      "f": "industrială",
+      "mpl": "industriali",
+      "fpl": "industriale"
+    },
+    "example": {
+      "ro": "Noua fabrică se află într-un parc industrial.",
+      "ru": "Новая фабрика находится в промышленном парке."
+    }
+  },
+  {
+    "id": "LX.B1.0861",
+    "lemma": "întreprindere",
+    "stress": "întrepríndere",
+    "ru": "предприятие",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "întreprinderi",
+      "definite": "întreprinderea"
+    },
+    "example": {
+      "ro": "Mama lucrează la o întreprindere mică de lângă oraș.",
+      "ru": "Мама работает на небольшом предприятии рядом с городом."
+    }
+  },
+  {
+    "id": "LX.B1.0862",
+    "lemma": "leafă",
+    "stress": "leáfă",
+    "ru": "зарплата, жалованье",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "lefuri",
+      "definite": "leafa"
+    },
+    "example": {
+      "ro": "Își primește leafa în ultima zi a lunii.",
+      "ru": "Он получает зарплату в последний день месяца."
+    },
+    "note": "Разговорное слово. Нейтральный вариант — salariu."
+  },
+  {
+    "id": "LX.B1.0863",
+    "lemma": "management",
+    "stress": "manágement",
+    "ru": "управление, менеджмент; руководство",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "managementul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Ea predă managementul proiectelor.",
+      "ru": "Она преподаёт управление проектами."
+    }
+  },
+  {
+    "id": "LX.B1.0864",
+    "lemma": "manager",
+    "stress": "manáger",
+    "ru": "менеджер, руководитель",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "manageri",
+      "definite": "managerul"
+    },
+    "example": {
+      "ro": "Noul manager a vorbit cu fiecare membru al echipei.",
+      "ru": "Новый руководитель поговорил с каждым членом команды."
+    }
+  },
+  {
+    "id": "LX.B1.0865",
+    "lemma": "sezonier",
+    "stress": "sezoniér",
+    "ru": "сезонный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "work",
+    "adj": {
+      "f": "sezonieră",
+      "mpl": "sezonieri",
+      "fpl": "sezoniere"
+    },
+    "example": {
+      "ro": "Caut un loc de muncă sezonier la mare.",
+      "ru": "Я ищу сезонную работу на море."
+    }
+  },
+  {
+    "id": "LX.B1.0866",
+    "lemma": "organizatoare",
+    "stress": "organizatoáre",
+    "ru": "организатор (женщина)",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "organizatoare",
+      "definite": "organizatoarea"
+    },
+    "example": {
+      "ro": "Organizatoarea cursului ne-a trimis programul.",
+      "ru": "Организатор курса прислала нам расписание."
+    },
+    "chapterIds": [
+      "G.B1.23",
+      "G.B2.07",
+      "G.B2.21",
+      "G.B2.23",
+      "G.B2.28"
+    ]
+  },
+  {
+    "id": "LX.B1.0867",
+    "lemma": "patronal",
+    "stress": "patronál",
+    "ru": "относящийся к работодателям",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "work",
+    "adj": {
+      "f": "patronală",
+      "mpl": "patronali",
+      "fpl": "patronale"
+    },
+    "example": {
+      "ro": "Reprezentantul unei asociații patronale a participat la discuții.",
+      "ru": "В обсуждении участвовал представитель объединения работодателей."
+    }
+  },
+  {
+    "id": "LX.B1.0868",
+    "lemma": "paznic",
+    "stress": "páznic",
+    "ru": "сторож, охранник",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "paznici",
+      "definite": "paznicul"
+    },
+    "example": {
+      "ro": "Pe paznic l-am întrebat unde este intrarea.",
+      "ru": "Я спросил у охранника, где вход."
+    },
+    "chapterIds": [
+      "G.B1.06",
+      "G.B1.11",
+      "G.B2.01",
+      "G.B2.16"
+    ]
+  },
+  {
+    "id": "LX.B1.0869",
+    "lemma": "pensionare",
+    "stress": "pensionáre",
+    "ru": "выход на пенсию",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "pensionări",
+      "definite": "pensionarea"
+    },
+    "example": {
+      "ro": "După pensionare, vrea să petreacă mai mult timp cu nepoții.",
+      "ru": "После выхода на пенсию она хочет проводить больше времени с внуками."
+    }
+  },
+  {
+    "id": "LX.B1.0870",
+    "lemma": "productiv",
+    "stress": "productív",
+    "ru": "продуктивный, производительный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "work",
+    "adj": {
+      "f": "productivă",
+      "mpl": "productivi",
+      "fpl": "productive"
+    },
+    "example": {
+      "ro": "A fost un an productiv pentru echipa noastră.",
+      "ru": "Для нашей команды это был продуктивный год."
+    }
+  },
+  {
+    "id": "LX.B1.0871",
+    "lemma": "recruta",
+    "stress": "recrutá",
+    "ru": "набирать сотрудников; вербовать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "work",
+    "verb": {
+      "conjugation": "I",
+      "eu": "recrutez",
+      "el": "recrutează",
+      "participle": "recrutat"
+    },
+    "example": {
+      "ro": "Firma recrutează oameni pentru o echipă nouă.",
+      "ru": "Компания набирает людей в новую команду."
+    }
+  },
+  {
+    "id": "LX.B1.0872",
+    "lemma": "recrutare",
+    "stress": "recrutáre",
+    "ru": "набор сотрудников; вербовка",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "recrutări",
+      "definite": "recrutarea"
+    },
+    "example": {
+      "ro": "Procesul de recrutare durează două săptămâni.",
+      "ru": "Набор сотрудников длится две недели."
+    }
+  },
+  {
+    "id": "LX.B1.0873",
+    "lemma": "remunerație",
+    "stress": "remuneráție",
+    "ru": "вознаграждение, оплата труда",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "remunerații",
+      "definite": "remunerația"
+    },
+    "example": {
+      "ro": "Contractul precizează remunerația pentru fiecare zi de lucru.",
+      "ru": "В договоре указано вознаграждение за каждый рабочий день."
+    }
+  },
+  {
+    "id": "LX.B1.0874",
+    "lemma": "retribui",
+    "stress": "retribuí",
+    "ru": "оплачивать труд, вознаграждать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "work",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "retribui",
+      "el": "retribuie",
+      "participle": "retribuit"
+    },
+    "example": {
+      "ro": "Firma îi retribuie pe colaboratori în funcție de numărul de ore lucrate.",
+      "ru": "Компания платит внештатным сотрудникам по числу отработанных часов."
+    }
+  },
+  {
+    "id": "LX.B1.0875",
+    "lemma": "bonus",
+    "stress": "bónus",
+    "ru": "премия, бонус",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "n",
+      "plural": "bonusuri",
+      "definite": "bonusul"
+    },
+    "example": {
+      "ro": "Am primit un bonus pentru rezultatele de anul trecut.",
+      "ru": "Мне выплатили премию за результаты прошлого года."
+    }
+  },
+  {
+    "id": "LX.B1.0876",
+    "lemma": "salariat",
+    "stress": "salariát",
+    "ru": "наёмный работник",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "salariați",
+      "definite": "salariatul"
+    },
+    "example": {
+      "ro": "Fiecare salariat primește o copie a contractului.",
+      "ru": "Каждый наёмный работник получает копию договора."
+    }
+  },
+  {
+    "id": "LX.B1.0877",
+    "lemma": "salariza",
+    "stress": "salarizá",
+    "ru": "платить зарплату",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "work",
+    "verb": {
+      "conjugation": "I",
+      "eu": "salarizez",
+      "el": "salarizează",
+      "participle": "salarizat"
+    },
+    "example": {
+      "ro": "Instituția își salarizează angajații conform legii.",
+      "ru": "Учреждение выплачивает сотрудникам зарплату в соответствии с законом."
+    }
+  },
+  {
+    "id": "LX.B1.0878",
+    "lemma": "selecție",
+    "stress": "selécție",
+    "ru": "отбор; подборка",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "selecții",
+      "definite": "selecția"
+    },
+    "example": {
+      "ro": "Selecția candidaților începe luni.",
+      "ru": "Отбор кандидатов начинается в понедельник."
+    }
+  },
+  {
+    "id": "LX.B1.0879",
+    "lemma": "sindical",
+    "stress": "sindicál",
+    "ru": "профсоюзный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "work",
+    "adj": {
+      "f": "sindicală",
+      "mpl": "sindicali",
+      "fpl": "sindicale"
+    },
+    "example": {
+      "ro": "Un reprezentant sindical a vorbit cu directorul.",
+      "ru": "Представитель профсоюза поговорил с директором."
+    }
+  },
+  {
+    "id": "LX.B1.0880",
+    "lemma": "sindicalist",
+    "stress": "sindicalíst",
+    "ru": "член профсоюза; профсоюзный активист",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "sindicaliști",
+      "definite": "sindicalistul"
+    },
+    "example": {
+      "ro": "Sindicalistul a cerut condiții mai bune de muncă.",
+      "ru": "Профсоюзный активист потребовал улучшить условия труда."
+    }
+  },
+  {
+    "id": "LX.B1.0881",
+    "lemma": "sindicat",
+    "stress": "sindicát",
+    "ru": "профсоюз",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "n",
+      "plural": "sindicate",
+      "definite": "sindicatul"
+    },
+    "example": {
+      "ro": "Sindicatul negociază salariile cu angajatorul.",
+      "ru": "Профсоюз ведёт переговоры с работодателем о зарплатах."
+    }
+  },
+  {
+    "id": "LX.B1.0882",
+    "lemma": "specialist",
+    "stress": "specialíst",
+    "ru": "специалист",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "specialiști",
+      "definite": "specialistul"
+    },
+    "example": {
+      "ro": "I-am cerut specialistului o explicație mai simplă.",
+      "ru": "Я попросил специалиста объяснить попроще."
+    },
+    "chapterIds": [
+      "G.B1.03",
+      "G.B2.08"
+    ]
+  },
+  {
+    "id": "LX.B1.0883",
+    "lemma": "sucursală",
+    "stress": "sucursálă",
+    "ru": "филиал, отделение",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "sucursale",
+      "definite": "sucursala"
+    },
+    "example": {
+      "ro": "Banca a deschis o sucursală în cartierul nostru.",
+      "ru": "Банк открыл отделение в нашем районе."
+    }
+  },
+  {
+    "id": "LX.B1.0884",
+    "lemma": "zilier",
+    "stress": "ziliér",
+    "ru": "подённый работник",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "zilieri",
+      "definite": "zilierul"
+    },
+    "example": {
+      "ro": "Ferma angajează zilieri la culesul merelor.",
+      "ru": "Ферма нанимает подённых работников на сбор яблок."
+    }
+  }
+]
