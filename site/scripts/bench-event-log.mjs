@@ -20,12 +20,6 @@ const batchSize = 10;
 const days = 365;
 const dayMs = 86_400_000;
 const start = Date.UTC(2024, 10, 29, 15);
-const studyItems = {practice: [], control: [], retention: []};
-for (const chapter of catalog.studyChapters.values()) {
-  for (const item of chapter.exercises) {
-    studyItems[item.mode].push({chapterId: chapter.id, item});
-  }
-}
 // The seeded pool excludes appended lexicon cards (LX.*) so growing the lexicon does not change the pinned histories.
 const words = [...catalog.wordRecall.values()].filter(item => !item.wordId.startsWith('LX.'));
 const draftKeys = [...catalog.exercises.keys()];
@@ -49,12 +43,18 @@ export function seededRandom(seed) {
   };
 }
 
-export function generate(size, seed, observeRaw) {
+export function generate(size, seed, observeRaw, sourceCatalog = catalog) {
+  const studyItems = {practice: [], control: [], retention: []};
+  for (const chapter of sourceCatalog.studyChapters.values()) {
+    for (const item of chapter.exercises) {
+      studyItems[item.mode].push({chapterId: chapter.id, item});
+    }
+  }
   const next = seededRandom(seed);
   const random = () => next() / 2 ** 32;
   const pick = values => values[Math.floor(random() * values.length)];
   const answer = correct => random() < 0.85 ? correct : 'nu știu';
-  const accumulator = createAccumulator(catalog);
+  const accumulator = createAccumulator(sourceCatalog);
   const events = [];
   const batch = [];
   const rejections = {};
@@ -135,7 +135,7 @@ export function generate(size, seed, observeRaw) {
     }
     let event;
     try {
-      event = validateEvent(raw, catalog, accumulator.snapshot);
+      event = validateEvent(raw, sourceCatalog, accumulator.snapshot);
     } catch (error) {
       const reason = `${raw.type}: ${error.message}`;
       rejections[reason] = (rejections[reason] ?? 0) + 1;

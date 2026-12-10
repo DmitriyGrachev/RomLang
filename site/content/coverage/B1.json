@@ -177,7 +177,7 @@
   },
   "G.B1.06.o2": {
     "section": "contrasts",
-    "example": "Mă cheamă pe mine, nu pe tine.",
+    "example": "Mă strigă pe mine, nu pe tine.",
     "genre": "Уточнение в переписке",
     "transferPrompt": "Un coleg crede că Mara îl așteaptă pe el. Corectează informația: Mara te așteaptă pe tine. Scoate în evidență persoana potrivită.",
     "source": {
@@ -518,7 +518,7 @@
   },
   "G.B1.16.o3": {
     "section": "contrasts",
-    "example": "Luni a spus „Vin mâine”. Relatând miercuri: a spus că vine a doua zi.",
+    "example": "Luni a spus „Vin mâine”. Miercuri povestim: a spus că vine a doua zi.",
     "genre": "Хронология разговора",
     "transferPrompt": "Luni, Matei a spus „Mă întorc mâine aici”. E miercuri și ești în alt loc. Relatează vorbele lui, precizând ziua și locul.",
     "source": {
@@ -595,7 +595,7 @@
   },
   "G.B1.19.o1": {
     "section": "meaning",
-    "example": "Chiar dacă va ploua, vom merge; încă nu știm vremea.",
+    "example": "Chiar dacă va ploua, vom merge; încă nu știm cum va fi vremea.",
     "genre": "Комментарий о поездке",
     "transferPrompt": "Prețul mare este confirmat, ploaia de mâine este nesigură. Formulează o concesie despre fiecare, păstrând diferența de certitudine.",
     "source": {

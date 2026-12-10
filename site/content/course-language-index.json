@@ -33792,8 +33792,8 @@
       "source": "content/deep/A2.json"
     },
     {
-      "word": "mariei",
-      "ru": "Марии; к Марии",
+      "word": "Mariei",
+      "ru": "Марии",
       "note": "",
       "scope": "G.A2.01",
       "source": "content/deep/A2.json"
@@ -42992,7 +42992,7 @@
     {
       "word": "cheamă",
       "ru": "зовёт; зовут",
-      "note": "Mă cheamă + имя — «меня зовут …» (Mă cheamă Ana). Но Mă cheamă pe mine, nu pe tine — «зовут именно меня» (a chema = «звать»).",
+      "note": "Mă cheamă + имя — «меня зовут …» (Mă cheamă Ana). В Mă strigă pe mine, nu pe tine глагол a striga означает «окликать».",
       "scope": "G.B1.06",
       "source": "content/deep/B1.json"
     },
@@ -48535,7 +48535,7 @@
     },
     {
       "word": "atelier",
-      "ru": "мастерская, практическое занятие",
+      "ru": "практический семинар, практическое занятие",
       "note": "",
       "scope": "G.B1.24",
       "source": "content/deep/B1.json"
@@ -107707,8 +107707,8 @@
       "source": "content/deep/A2.json"
     },
     {
-      "word": "De la robinet curge apă.",
-      "ru": "Из крана течёт вода.",
+      "word": "De la robinet curge apă chiar și când este închis.",
+      "ru": "Из крана течёт вода, даже когда он закрыт.",
       "note": "",
       "scope": "G.A2.25",
       "source": "content/deep/A2.json"
@@ -107728,7 +107728,7 @@
       "source": "content/deep/A2.json"
     },
     {
-      "word": "Am sunat proprietarul.",
+      "word": "L-am sunat pe proprietar.",
       "ru": "Я позвонил владельцу.",
       "note": "",
       "scope": "G.A2.25",
@@ -107821,13 +107821,6 @@
     {
       "word": "Am verificat cablul, dar aparatul nu pornește.",
       "ru": "Я проверил кабель, но прибор не включается.",
-      "note": "",
-      "scope": "G.A2.25",
-      "source": "content/deep/A2.json"
-    },
-    {
-      "word": "L-am sunat pe proprietar.",
-      "ru": "Я позвонил владельцу.",
       "note": "",
       "scope": "G.A2.25",
       "source": "content/deep/A2.json"
@@ -108365,8 +108358,8 @@
       "source": "content/deep/A2.json"
     },
     {
-      "word": "Aș dori să clarific o întrebare.",
-      "ru": "Я хотел бы уточнить один вопрос.",
+      "word": "Aș dori să clarific un detaliu.",
+      "ru": "Я хотел бы уточнить одну деталь.",
       "note": "",
       "scope": "G.A2.28",
       "source": "content/deep/A2.json"
@@ -109394,7 +109387,7 @@
       "source": "content/deep/B1.json"
     },
     {
-      "word": "Mă cheamă pe mine, nu pe tine.",
+      "word": "Mă strigă pe mine, nu pe tine.",
       "ru": "Он зовёт меня, а не тебя.",
       "note": "",
       "scope": "G.B1.06",
@@ -109562,7 +109555,7 @@
       "source": "content/deep/B1.json"
     },
     {
-      "word": "Ana își cumpără o carte pentru ea.",
+      "word": "Ana își cumpără o carte.",
       "ru": "Ана покупает себе книгу.",
       "note": "",
       "scope": "G.B1.07",
@@ -109576,7 +109569,7 @@
       "source": "content/deep/B1.json"
     },
     {
-      "word": "Radu își pregătește cina pentru el.",
+      "word": "Radu își pregătește cina.",
       "ru": "Раду готовит себе ужин.",
       "note": "",
       "scope": "G.B1.07",
@@ -111354,14 +111347,14 @@
       "source": "content/deep/B1.json"
     },
     {
-      "word": "Luni a spus „Vin mâine”. Relatând miercuri: a spus că vine a doua zi.",
+      "word": "Luni a spus „Vin mâine”. Miercuri povestim: a spus că vine a doua zi.",
       "ru": "В понедельник сказал «Приду завтра»; в среду пересказываем: на следующий день.",
       "note": "",
       "scope": "G.B1.16",
       "source": "content/deep/B1.json"
     },
     {
-      "word": "La birou a spus „Aici este liniște”. Relatând de acasă: a spus că acolo este liniște.",
+      "word": "La birou a spus „Aici este liniște”. Acasă povestim: a spus că acolo este liniște.",
       "ru": "Сказал в офисе «Здесь тихо»; дома пересказываем: там тихо.",
       "note": "",
       "scope": "G.B1.16",
@@ -111914,7 +111907,7 @@
       "source": "content/deep/B1.json"
     },
     {
-      "word": "Chiar dacă va ploua, vom merge; încă nu știm vremea.",
+      "word": "Chiar dacă va ploua, vom merge; încă nu știm cum va fi vremea.",
       "ru": "Даже если пойдёт дождь, мы поедем. Пока неизвестно, какая будет погода.",
       "note": "",
       "scope": "G.B1.19",
@@ -113084,7 +113077,7 @@
     },
     {
       "word": "Eu iau parte la atelier.",
-      "ru": "Я участвую в мастерской.",
+      "ru": "Я участвую в практическом семинаре.",
       "note": "",
       "scope": "G.B1.24",
       "source": "content/deep/B1.json"
@@ -115218,14 +115211,14 @@
       "source": "content/deep/B2.json"
     },
     {
-      "word": "I-am trimis lista lui Andrei.",
+      "word": "I-am trimis lui Andrei lista.",
       "ru": "Я послал список Андрею",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.08",
       "source": "content/deep/B2.json"
     },
     {
-      "word": "I-am trimis lista Mariei.",
+      "word": "I-am trimis Mariei lista.",
       "ru": "Я послал список Марии",
       "note": "Целая фраза из разобранного примера.",
       "scope": "G.B2.08",
@@ -115281,7 +115274,7 @@
       "source": "content/deep/B2.json"
     },
     {
-      "word": "Am transmis mesajul unei vecine.",
+      "word": "Am transmis unei vecine mesajul.",
       "ru": "Я передал сообщение соседке.",
       "note": "",
       "scope": "G.B2.08",
@@ -115295,7 +115288,7 @@
       "source": "content/deep/B2.json"
     },
     {
-      "word": "I-am dat răspunsul acestei persoane.",
+      "word": "I-am dat acestei persoane răspunsul.",
       "ru": "Я дал ответ этому человеку.",
       "note": "",
       "scope": "G.B2.08",

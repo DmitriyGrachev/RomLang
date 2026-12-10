@@ -3802,9 +3802,11 @@
         "familyId": "G.A1.04.read-evidence-3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Вставьте число в среднее «... scaune», затем мужское «... băieți»; ответ двумя словами.",
+        "prompt": "Вставьте числительное 2 в сочетания „___ scaune“ и „___ băieți“. Запишите обе формы по порядку.",
         "answers": [
-          "două doi"
+          "două doi",
+          "două, doi",
+          "două și doi"
         ],
         "explanation": "Два нужных слова идут в порядке două doi. Scaune среднего рода и согласуется как женское во множественном, тогда как băieți сохраняет мужской род слова băiat.",
         "hint": "Ответ начинается числительным для scaune. Затем тем же способом проверьте băieți."
@@ -7361,7 +7363,7 @@
         "familyId": "G.A1.07.transfer.agreement-after-owner-filter",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Описывают стол, не его владелицу Ana. Румынское masă женского рода. Составьте группу «один новый стол» с o и nou.",
+        "prompt": "На витрине стоит новый стол. Румынское masă женского рода. Составьте группу «один новый стол» с o и nou.",
         "answers": [
           "o masă nouă"
         ],
@@ -8675,7 +8677,7 @@
         "familyId": "G.A1.08.retention.lectura-aplicata",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "На столе несколько папок. Перестройте «acest caiet», поставив указательное слово после существительного. Введите два слова.",
+        "prompt": "На столе несколько тетрадей. Перестройте «acest caiet», поставив указательное слово после существительного. Введите два слова.",
         "answers": [
           "caietul acesta"
         ],
@@ -8784,22 +8786,22 @@
       ],
       "transferQuestions": [
         {
-          "prompt": "О каком городе этот ближайший гид?",
+          "prompt": "О каком городе этот путеводитель?",
           "answers": [
             "București",
             "Despre București",
             "Ghidul este despre București"
           ],
-          "explanation": "Ghidul acesta."
+          "explanation": "В реплике «Ghidul acesta este despre București» после despre назван город — București."
         },
         {
-          "prompt": "Какой гид просит преподавательница?",
+          "prompt": "Какой путеводитель просит преподавательница?",
           "answers": [
             "despre București",
             "Ghidul despre București",
             "Pe cel despre București"
           ],
-          "explanation": "Просьба дана прямо."
+          "explanation": "Преподавательница просит путеводитель по Бухаресту: в ответе можно назвать сам путеводитель или только его тему, despre București."
         },
         {
           "prompt": "Что нового Paul показывает после?",

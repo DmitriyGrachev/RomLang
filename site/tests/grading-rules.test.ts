@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
 import {catalog, courseVersion} from '../lib/course/data.ts';
-import {gradeDeepAnswer, listeningReceiptSummary, studyAnswerFeedback, validateStudyPayload} from '../lib/course/deep-engine.ts';
+import {gradeDeepAnswer, listeningReceiptSummary, studyAnswerFeedback, objectiveProgress, validateStudyPayload} from '../lib/course/deep-engine.ts';
+import {GRADING_RULES} from '../lib/course/grading-rules.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
 import {emptySnapshot, reduceEvents, validateEvent} from '../lib/course/records.ts';
 import {
@@ -64,7 +65,7 @@ test('validation stamps current rules on graded events only', () => {
     event('wordReview', {wordId: word.wordId, mode: 'recall', answer: word.answers[0]}),
     event('endingReview', {cardId: card.id, answer: card.answers[0]}),
   ]) {
-    assert.equal(validateEvent(input, catalog, state).payload.rules, 2, `${input.type} ${input.payload.action ?? ''}`);
+    assert.equal(validateEvent(input, catalog, state).payload.rules, GRADING_RULES, `${input.type} ${input.payload.action ?? ''}`);
   }
   for (const input of [
     event('study', {chapterId, action: 'view', rules: 999}),
@@ -105,8 +106,36 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     {size: 5000, seed: 29, hash: 'a2537fc2570c55a10e36b63f087249e8a5886a0a2f31278c3e8336105b22c399'},
     {size: 5000, seed: 1729, hash: 'c5ba07bdbcd3546ffeeec8c5ab0c33c796dacf4638e73f3b765092aeffcbb465'},
   ];
+  // The benchmark submits the first authored answer. Use the original first keys
+  // to generate the same historical input while replaying against today's catalog.
+  const historicalKeys = new Map<string, string>([
+    ['G.A2.25.practice.o1.3', 'De la robinet curge apă.'],
+    ['G.A2.25.practice.o2.3', 'Am sunat proprietarul.'],
+    ['G.A2.28.practice.o3.3', 'Aș dori să clarific o întrebare.'],
+    ['G.B1.04.control.o2.1', 'Dintre trasee, aleg cel scurt.'],
+    ['G.B1.04.control.o2.2', 'Dintre săli, prefer cea de la parter.'],
+    ['G.B1.05.control.o2.1', 'Ajutorul de care am nevoie este simplu.'],
+    ['G.B1.07.practice.o2.3', 'Radu își pregătește cina pentru el.'],
+    ['G.B1.07.control.o2.1', 'Radu îi pregătește cina Anei.'],
+    ['G.B1.07.control.o2.2', 'Ei își aleg locurile pentru ei.'],
+    ['G.B1.16.practice.o3.2', 'La birou a spus „Aici este liniște”. Relatând de acasă: a spus că acolo este liniște.'],
+    ['G.B1.16.control.o3.1', 'Luni a spus „Plec azi”. Relatând joi: a spus că pleacă în ziua aceea.'],
+    ['G.B1.19.practice.o1.2', 'Chiar dacă va ploua, vom merge; încă nu știm vremea.'],
+    ['G.B1.25.practice.o3.2', 'Adică, avem nevoie de încă o copie.'],
+    ['G.B1.26.control.o3.1', 'El spune că este posibil să schimbe ora.'],
+  ]);
+  const historicalCatalog = {
+    ...catalog,
+    studyChapters: new Map([...catalog.studyChapters!].map(([id, chapter]) => [id, {
+      ...chapter,
+      exercises: chapter.exercises.map(item => {
+        const firstKey = historicalKeys.get(item.id);
+        return firstKey === undefined ? item : {...item, answers: [firstKey, ...item.answers]};
+      }),
+    }])),
+  };
   for (const {size, seed, hash} of cases) {
-    const {events, rejections} = generate(size, seed);
+    const {events, rejections} = generate(size, seed, undefined, historicalCatalog);
     assert.deepEqual(rejections, {});
     const unversioned: LearningEvent[] = events.map(event => {
       const payload = {...event.payload};
@@ -141,6 +170,39 @@ test('import revalidates an unversioned answer before saving it', async () => {
   assert.equal(Object.hasOwn(oldReceipt.payload, 'rules'), false);
   await store.restore([oldReceipt]);
   const {snapshot} = store.getState();
-  assert.equal(snapshot.events[0].payload.rules, 2);
+  assert.equal(snapshot.events[0].payload.rules, GRADING_RULES);
   assert.equal(snapshot.study[0].status, 'incorrect');
+});
+
+test('a rules-2 answer keeps its original grade and progress after the key changes', async () => {
+  const chapterId = 'G.B1.04';
+  const exerciseId = 'G.B1.04.control.o2.1';
+  const answer = 'Dintre trasee, aleg cel scurt.';
+  const chapter = catalog.studyChapters!.get(chapterId)!;
+  const exercise = chapter.exercises.find(item => item.id === exerciseId)!;
+  const previousExercise = {...exercise, answers: [answer]};
+  const previousChapter = {
+    ...chapter,
+    exercises: chapter.exercises.map(item => item.id === exerciseId ? previousExercise : item),
+  };
+  const previousCatalog = {...catalog, studyChapters: new Map([[chapterId, previousChapter]])};
+  const submission = event('study', {chapterId, exerciseId, action: 'attempt', answer});
+  const old = validateEvent(submission, previousCatalog, emptySnapshot());
+  const receipt = {...old, payload: {...old.payload, rules: 2}};
+
+  assert.equal(gradeDeepAnswer(answer, exercise).status, 'incorrect');
+  const previous = reduceEvents([receipt], previousCatalog);
+  const replayed = reduceEvents([receipt], catalog);
+  assert.deepEqual(replayed, previous);
+  assert.equal(replayed.events[0].payload.rules, 2);
+  assert.deepEqual(studyAnswerFeedback(answer, exercise, replayed.study[0]), {
+    status: 'correct', canonical: answer,
+  });
+  assert.deepEqual(objectiveProgress(chapter, replayed.study), objectiveProgress(previousChapter, previous.study));
+
+  const store = createLearningSync({load: async () => [], save: async events => events}, catalog);
+  await store.restore([receipt]);
+  const imported = store.getState().snapshot;
+  assert.equal(imported.events[0].payload.rules, 3);
+  assert.equal(imported.study[0].status, 'incorrect');
 });

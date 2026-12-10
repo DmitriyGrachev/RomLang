@@ -399,7 +399,7 @@
         "mode": "practice",
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Când am ajuns, trenul ___.",
-        "context": "Когда я пришёл, поезд уже ушёл. Используйте глагол a pleca.",
+        "context": "Когда я пришёл, поезд уже ушёл. Используйте глагол a pleca. Используйте mai-mult-ca-perfect.",
         "answers": [
           "plecase"
         ],
@@ -595,7 +595,7 @@
         "mode": "practice",
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Când am verificat, ea ___ deja.",
-        "context": "Когда я проверил, она уже заплатила. Используйте глагол a plăti.",
+        "context": "Когда я проверил, она уже заплатила. Используйте глагол a plăti. Используйте mai-mult-ca-perfect.",
         "answers": [
           "plătise"
         ],
@@ -783,7 +783,7 @@
         "mode": "retention",
         "kind": "gap",
         "prompt": "Вернитесь к правилу без подсказок и дополните: Înainte de mutare, ei ___ la Brașov.",
-        "context": "До переезда они жили в Брашове. Используйте глагол a locui.",
+        "context": "До переезда они жили в Брашове. Используйте глагол a locui. Используйте mai-mult-ca-perfect.",
         "answers": [
           "locuiseră"
         ],
@@ -797,7 +797,7 @@
         "mode": "retention",
         "kind": "gap",
         "prompt": "Вернитесь к правилу без подсказок и дополните: Tu ___ o copie înainte să pleci.",
-        "context": "Ты сделал копию, прежде чем уйти. Используйте глагол a face.",
+        "context": "Ты сделал копию, прежде чем уйти. Используйте глагол a face. Используйте mai-mult-ca-perfect.",
         "answers": [
           "făcuseși"
         ],
@@ -811,7 +811,7 @@
         "mode": "retention",
         "kind": "gap",
         "prompt": "Вернитесь к правилу без подсказок и дополните: Noi nu ___ nimic până la întâlnire.",
-        "context": "До встречи мы ничего не знали. Используйте глагол a ști.",
+        "context": "До встречи мы ничего не знали. Используйте глагол a ști. Используйте mai-mult-ca-perfect.",
         "answers": [
           "știuserăm"
         ],
@@ -825,7 +825,7 @@
         "mode": "retention",
         "kind": "gap",
         "prompt": "Вернитесь к правилу без подсказок и дополните: Voi ___ deja ferestrele.",
-        "context": "Вы уже закрыли окна к тому моменту. Используйте глагол a închide.",
+        "context": "Вы уже закрыли окна к тому моменту. Используйте глагол a închide. Используйте mai-mult-ca-perfect.",
         "answers": [
           "închiseserăți"
         ],
@@ -1899,7 +1899,8 @@
         "prompt": "Вставьте только пропущенный фрагмент: Eu ___ atunci.",
         "context": "Я бы тогда не подписал. Используйте глагол a semna.",
         "answers": [
-          "nu aș fi semnat"
+          "nu aș fi semnat",
+          "n-aș fi semnat"
         ],
         "explanation": "Nu aș fi semnat описывает решение не подписывать в той прошлой ситуации. Atunci отсылает к тому моменту, а nu ставится перед первым вспомогательным словом aș.",
         "hint": "Отрицание относится ко всему воображаемому подписанию. Поставьте его перед глагольной цепочкой для eu."
@@ -1913,7 +1914,8 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Eu «aș nu fi semnat» atunci.",
         "context": "Я бы тогда не подписал",
         "answers": [
-          "nu aș fi semnat"
+          "nu aș fi semnat",
+          "n-aș fi semnat"
         ],
         "explanation": "Порядок nu aș fi semnat позволяет отрицанию охватить всё предполагаемое подписание. Внутри утвердительной цепочки aș fi semnat слова сохраняют свой порядок, а atunci датирует ситуацию.",
         "hint": "Проследите, где стоит «не» перед составной формой. Перенесите его к началу выделенного отрезка."
@@ -1925,7 +1927,7 @@
         "mode": "practice",
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Tu ___ alt traseu.",
-        "context": "Ты бы выбрал другой маршрут. Используйте глагол a alege.",
+        "context": "Вчера ты бы выбрал другой маршрут. Используйте глагол a alege.",
         "answers": [
           "ai fi ales"
         ],
@@ -1953,7 +1955,7 @@
         "mode": "practice",
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Ei ___ mai devreme.",
-        "context": "Они бы уехали раньше. Используйте глагол a pleca.",
+        "context": "В тот день они бы уехали раньше. Используйте глагол a pleca.",
         "answers": [
           "ar fi plecat"
         ],
@@ -1981,7 +1983,7 @@
         "mode": "practice",
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Voi ___ acasă.",
-        "context": "Вы бы остались дома. Используйте глагол a rămâne.",
+        "context": "В тот раз вы бы остались дома. Используйте глагол a rămâne.",
         "answers": [
           "ați fi rămas"
         ],
@@ -2185,7 +2187,8 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Tu «ai nu fi pierdut» cheia.",
         "context": "Ты бы не потерял ключ тогда. Используйте глагол a pierde.",
         "answers": [
-          "nu ai fi pierdut"
+          "nu ai fi pierdut",
+          "n-ai fi pierdut"
         ],
         "explanation": "В nu ai fi pierdut отрицание относится к потере ключа в прошлой альтернативе. Ai передаёт лицо tu, а fi pierdut сохраняет время воображаемого результата.",
         "hint": "Оставьте прошедшую цепочку для tu и вынесите отрицание перед её первым словом."
@@ -2225,7 +2228,7 @@
         "mode": "retention",
         "kind": "gap",
         "prompt": "Вернитесь к правилу без подсказок и дополните: Voi ___ explicația.",
-        "context": "Вы бы поняли объяснение. Используйте глагол a înțelege.",
+        "context": "Вчера вы бы поняли объяснение. Используйте глагол a înțelege.",
         "answers": [
           "ați fi înțeles"
         ],
@@ -2238,7 +2241,7 @@
         "familyId": "G.B2.02.retention.mechanism2",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Вернитесь к правилу без подсказок и дополните: Dacă aveam timp, ___ și anexele.",
+        "prompt": "Вернитесь к правилу без подсказок и дополните: Dacă aveam timp, ___ și anexele. Выразите следствие в condițional perfect.",
         "context": "Если бы у меня тогда было время, я бы проверил и приложения. Используйте глагол a verifica.",
         "answers": [
           "aș fi verificat"
@@ -3375,7 +3378,7 @@
         "familyId": "G.B2.03.practice.mechanism1",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: Nu cred ___ totul.",
+        "prompt": "Вставьте только пропущенный фрагмент: Nu cred ___ totul. Используйте conjunctiv perfect.",
         "context": "Не думаю, что он всё понял",
         "answers": [
           "să fi înțeles"
@@ -3389,7 +3392,7 @@
         "familyId": "G.B2.03.practice.mechanism1",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Nu cred «să a înțeles» totul.",
+        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Nu cred «să a înțeles» totul. Используйте conjunctiv perfect.",
         "context": "Не думаю, что он всё понял",
         "answers": [
           "să fi înțeles"
@@ -3465,7 +3468,7 @@
         "familyId": "G.B2.03.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Fără «să citise» contractul, a semnat.",
+        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Fără «să citise» contractul, a semnat. Используйте conjunctiv perfect.",
         "context": "Не прочитав договор, он подписал",
         "answers": [
           "să fi citit"
@@ -3521,7 +3524,7 @@
         "familyId": "G.B2.03.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Oare «să uitase» adresa?",
+        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Oare «să uitase» adresa? Используйте conjunctiv perfect.",
         "context": "Неужели он забыл адрес?",
         "answers": [
           "să fi uitat"
@@ -4967,7 +4970,7 @@
         "familyId": "G.B2.04.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Ei nu «văzuse» mesajul înainte de plecare.",
+        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Ei nu «văzuse» mesajul înainte de plecare. Сохраните mai-mult-ca-perfect.",
         "context": "Они не видели сообщения до отъезда. Используйте глагол a vedea.",
         "answers": [
           "văzuseră"
@@ -5023,7 +5026,7 @@
         "familyId": "G.B2.04.retention.mechanism2",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Вернитесь к правилу без подсказок и дополните: În copilărie, tu ___ mult.",
+        "prompt": "Вернитесь к правилу без подсказок и дополните: În copilărie, tu ___ mult. Используйте imperfect, чтобы передать привычку.",
         "context": "В детстве ты много читал. Используйте глагол a citi.",
         "answers": [
           "citeai"
@@ -6352,7 +6355,7 @@
         "familyId": "G.B2.05.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Voi «vă-o» amintiți: vouă, întâmplarea.",
+        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Voi «vă-o» amintiți. Глагол — a-și aminti, прямое дополнение — întâmplarea.",
         "context": "Вы помните эту историю",
         "answers": [
           "v-o"
@@ -6706,7 +6709,8 @@
         {
           "prompt": "Ce verifică înaintea listei?",
           "answers": [
-            "prețurile"
+            "prețurile",
+            "prețurile materialelor"
           ],
           "explanation": "Основание в тексте: după ce verific prețurile"
         },
@@ -7985,7 +7989,8 @@
         "prompt": "Предмет adeverința, получатель mie. Перепишите только форму в прошлом: mi-o înmânează.",
         "context": "Разместить женское o после причастия",
         "answers": [
-          "mi-a înmânat-o"
+          "mi-a înmânat-o",
+          "mi-au înmânat-o"
         ],
         "explanation": "В настоящем mi-o стоит целиком перед înmânează. В perfect compus o за adeverința переходит после причастия înmânat. Если вручает один человек, в прошедшем получается mi-a înmânat-o. Если вручают несколько человек, получается mi-au înmânat-o.",
         "hint": "Возьмите причастие от a înmâna. Разместите получателя и местоимение справки по разные стороны глагольной формы."
@@ -8168,14 +8173,16 @@
         {
           "prompt": "Ce lipsea la verificarea colegei?",
           "answers": [
-            "două anexe"
+            "două anexe",
+            "2 anexe"
           ],
           "explanation": "Основание в тексте: lipseau două anexe"
         },
         {
           "prompt": "Unde erau anexele?",
           "answers": [
-            "într-un al doilea mesaj"
+            "într-un al doilea mesaj",
+            "în al doilea mesaj"
           ],
           "explanation": "Основание в тексте: Mi le-a trimis într-un al doilea mesaj"
         },
@@ -9298,7 +9305,7 @@
         "mode": "control",
         "kind": "transform",
         "prompt": "Восстановите фрагмент для указанного смысла вместо формы «Spune-o-mi»: ___ direct!",
-        "context": "Скажи это мне прямо Речь о новости vestea; обращение на tu.",
+        "context": "Скажи это мне прямо. Речь о новости vestea; обращение на tu.",
         "answers": [
           "Spune-mi-o"
         ],
@@ -9368,7 +9375,7 @@
         "mode": "control",
         "kind": "edit",
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: «Prezintă-mi-le», te rog!",
-        "context": "Представь их мне, пожалуйста Речь о мужчинах-коллегах: colegii; обращение на tu.",
+        "context": "Представь их мне, пожалуйста. Речь о мужчинах-коллегах: colegii; обращение на tu.",
         "answers": [
           "Prezintă-mi-i"
         ],
@@ -9410,7 +9417,7 @@
         "mode": "retention",
         "kind": "gap",
         "prompt": "Вернитесь к правилу без подсказок и дополните: ___ aici!",
-        "context": "Оставь их мне здесь Речь о билетах biletele; обращение на tu.",
+        "context": "Оставь их мне здесь. Речь о билетах biletele; обращение на tu.",
         "answers": [
           "Lasă-mi-le"
         ],
@@ -9479,7 +9486,7 @@
         "familyId": "G.B2.07.control.new-context-2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Запретите знакомому отдать этот предмет вам: преобразуйте «Dă-mi-l!» в полную отрицательную фразу.",
+        "prompt": "Запретите знакомому отдать этот предмет мне: преобразуйте «Dă-mi-l!» в полную отрицательную фразу.",
         "context": "Построить запрет с группой перед глаголом",
         "answers": [
           "Nu mi-l da!"
@@ -9493,10 +9500,11 @@
         "familyId": "G.B2.07.control.new-context-3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Перепишите на dumneavoastră только просьбу «Poți să mi-o arăți?»",
+        "prompt": "Передайте ту же просьбу вежливо, обращаясь на dumneavoastră: «Poți să mi-o arăți?»",
         "context": "Согласовать вежливую просьбу и размещение после să",
         "answers": [
-          "Puteți să mi-o arătați?"
+          "Puteți să mi-o arătați?",
+          "Ați putea să mi-o arătați?"
         ],
         "explanation": "В Puteți să mi-o arătați? оба глагола принимают формы для dumneavoastră. Группа mi-o относится к arătați, поэтому остаётся после să перед вторым глаголом.",
         "hint": "Измените обе глагольные формы для dumneavoastră. Проверьте позицию группы после să.",
@@ -9509,7 +9517,7 @@
         "mode": "retention",
         "kind": "transform",
         "prompt": "Предмет formularele, получатель nouă. Образуйте приказ от a arăta: ___!",
-        "context": "Поставить двойную группу после утвердительного императива Обращение на tu.",
+        "context": "Поставить двойную группу после утвердительного императива. Обращение на tu.",
         "answers": [
           "Arată-ni-le"
         ],
@@ -9995,7 +10003,7 @@
         "title": "С чем важно различать",
         "body": [
           "В propoziția noii directoare форма noii несёт артикль, а в propoziția directoarei noi он присоединён к directoare. Выбирая порядок, сохраните одну точку присоединения артикля. В дательном le-am răspuns acestor oameni артикля нет: перед существительным стоит падежное acestor.",
-          "Сравните ответ адресату и принадлежность: I-am trimis lista Mariei может означать, что список отправили Марии, или что отправили список Марии. Уточнить можно, назвав обе роли: I-am trimis Anei lista Mariei. Anei соотносится с дательным i, а Mariei относится к lista."
+          "Сравните ответ адресату и принадлежность: I-am trimis Mariei lista может означать, что список отправили Марии, или что отправили список Марии. Уточнить можно, назвав обе роли: I-am trimis Anei lista Mariei. Anei соотносится с дательным i, а Mariei относится к lista."
         ]
       },
       {
@@ -10217,12 +10225,12 @@
         "why": "Автора предложения определяет генитив. В порядке с прилагательным первым артикль входит в noii, а форма directoare выражает женский род."
       },
       {
-        "ro": "I-am trimis lista lui Andrei.",
+        "ro": "I-am trimis lui Andrei lista.",
         "ru": "Я послал список Андрею",
         "why": "Адресат мужского пола назван именем. Падеж маркируется словом lui перед неизменным Andrei."
       },
       {
-        "ro": "I-am trimis lista Mariei.",
+        "ro": "I-am trimis Mariei lista.",
         "ru": "Я послал список Марии",
         "why": "В дательном от женского имени Maria получаем Mariei. По заданному смыслу Мария получает список."
       },
@@ -10262,7 +10270,7 @@
         "why": "Comisia переходит в comisiei, форму женского единственного, которая здесь показывает автора заключения."
       },
       {
-        "ro": "Am transmis mesajul unei vecine.",
+        "ro": "Am transmis unei vecine mesajul.",
         "ru": "Я передал сообщение соседке.",
         "why": "Дательный отвечает на вопрос, кому передали сообщение. Сочетание unei vecine сохраняет неопределённость."
       },
@@ -10272,7 +10280,7 @@
         "why": "Короткое acestui ставилось бы перед существительным. Здесь порядок другой, поэтому требуется существительное с артиклем и полная форма acestuia."
       },
       {
-        "ro": "I-am dat răspunsul acestei persoane.",
+        "ro": "I-am dat acestei persoane răspunsul.",
         "ru": "Я дал ответ этому человеку.",
         "why": "Женский род определяется румынским persoană. Указательное перед существительным и форма persoane вместе обозначают получателя."
       },
@@ -10452,7 +10460,8 @@
         "prompt": "Вставьте только пропущенный фрагмент: Raportul ___ este clar.",
         "context": "Отчёт этого студента ясен",
         "answers": [
-          "acestui student"
+          "acestui student",
+          "studentului acestuia"
         ],
         "explanation": "Отчёт принадлежит указанному студенту, поэтому нужен генитив. При этом порядке определитель acestui оформляет падеж, а student остаётся в форме без присоединённого артикля.",
         "hint": "По вопросу «чей отчёт?» выберите падежную форму acest перед мужским существительным."
@@ -10480,7 +10489,8 @@
         "prompt": "Вставьте только пропущенный фрагмент: Raportul ___ este clar.",
         "context": "Отчёт этой студентки ясен",
         "answers": [
-          "acestei studente"
+          "acestei studente",
+          "studentei acesteia"
         ],
         "explanation": "Принадлежность отчёта выражается генитивом. Женский определитель această переходит в acestei, studentă принимает вид studente. Так получается вся группа acestei studente.",
         "hint": "Отчёт студентки требует женской формы от această studentă. Проверьте оба слова."
@@ -10508,7 +10518,8 @@
         "prompt": "Вставьте только пропущенный фрагмент: Le-am răspuns ___.",
         "context": "Я ответил этим людям",
         "answers": [
-          "acestor oameni"
+          "acestor oameni",
+          "oamenilor acestora"
         ],
         "explanation": "Получатели ответа выражены дательным. В acestor oameni форма acestor подходит для множественного числа, а oameni остаётся таким же, как в исходной группе.",
         "hint": "Определите число по oameni и найдите соответствующую форму указательного слова перед ним."
@@ -10536,10 +10547,11 @@
         "prompt": "Вставьте только пропущенный фрагмент: Am citit propunerea ___.",
         "context": "Я прочёл предложение нового директора-женщины",
         "answers": [
-          "noii directoare"
+          "noii directoare",
+          "directoarei noi"
         ],
-        "explanation": "Родительный отвечает на вопрос «чьё предложение?». В noii directoare артикль находится на стоящем первым прилагательном noii, а форма directoare сохраняется.",
-        "hint": "Сохраните порядок «новой + директор». На каком слове будет определённый артикль?"
+        "explanation": "Родительный отвечает на вопрос «чьё предложение?». В noii directoare артикль находится на стоящем первым прилагательном noii, а форма directoare сохраняется. Если сначала идёт существительное, показатель переносится на него: directoarei noi.",
+        "hint": "Определите, какое слово несёт артикль и падежный показатель при выбранном порядке слов."
       },
       {
         "id": "G.B2.08.practice.14",
@@ -10561,7 +10573,7 @@
         "familyId": "G.B2.08.practice.mechanism1",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: I-am trimis lista ___.",
+        "prompt": "Вставьте только пропущенный фрагмент: I-am trimis ___ lista.",
         "context": "Я послал список Андрею",
         "answers": [
           "lui Andrei"
@@ -10575,7 +10587,7 @@
         "familyId": "G.B2.08.practice.mechanism1",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: I-am trimis lista «Andreiului».",
+        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: I-am trimis «Andreiului» lista.",
         "context": "Я послал список Андрею",
         "answers": [
           "lui Andrei"
@@ -10589,7 +10601,7 @@
         "familyId": "G.B2.08.practice.mechanism2",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: I-am trimis lista ___.",
+        "prompt": "Вставьте только пропущенный фрагмент: I-am trimis ___ lista.",
         "context": "Я послал список Марии",
         "answers": [
           "Mariei"
@@ -10603,7 +10615,7 @@
         "familyId": "G.B2.08.practice.mechanism2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: I-am trimis lista «Maria».",
+        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: I-am trimis «Maria» lista.",
         "context": "Я послал список Марии",
         "answers": [
           "Mariei"
@@ -10653,7 +10665,7 @@
         "familyId": "G.B2.08.practice.mechanism1",
         "mode": "practice",
         "kind": "explain",
-        "prompt": "Объясните выбор форм и различие контекстов: I-am trimis lista lui Andrei. / I-am trimis lista Mariei.",
+        "prompt": "Объясните выбор форм и различие контекстов: I-am trimis lui Andrei lista. / I-am trimis Mariei lista.",
         "context": "Расширенные группы родительного и дательного падежа",
         "answers": [],
         "explanation": "Обе формы по данным переводам имеют значение адресата. У Andrei падеж показывает отдельное lui, имя Maria имеет собственную дательную форму Mariei.",
@@ -10724,7 +10736,8 @@
         "prompt": "Восстановите фрагмент для указанного смысла вместо формы «noul director»: Biroul ___ este sus.",
         "context": "Кабинет нового директора наверху",
         "answers": [
-          "noului director"
+          "noului director",
+          "directorului nou"
         ],
         "explanation": "Кабинет принадлежит директору. В группе noul director артикль находится на прилагательном, так что генитив имеет форму noului director с падежным окончанием первого слова.",
         "hint": "В исходной группе артикль уже находится на прилагательном. Поставьте его в генитив."
@@ -10738,7 +10751,8 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Le-am explicat «aceste colege».",
         "context": "Я объяснил этим коллегам-женщинам",
         "answers": [
-          "acestor colege"
+          "acestor colege",
+          "colegelor acestora"
         ],
         "explanation": "Дательный адресата выражен определителем acestor. Существительное colege уже во множественном и сохраняется без артикля, поэтому всё сочетание имеет вид acestor colege.",
         "hint": "Le-am указывает на адресатов во множественном. Как меняется стоящее впереди aceste?"
@@ -10763,7 +10777,7 @@
         "familyId": "G.B2.08.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Am transmis mesajul «unei vecină».",
+        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена: Am transmis «unei vecină» mesajul.",
         "context": "Я передал сообщение соседке",
         "answers": [
           "unei vecine"
@@ -10791,10 +10805,11 @@
         "familyId": "G.B2.08.retention.mechanism2",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Вернитесь к правилу без подсказок и дополните: I-am dat răspunsul ___.",
-        "context": "Я дал ответ этому человеку Исходная группа: această persoană.",
+        "prompt": "Вернитесь к правилу без подсказок и дополните: I-am dat ___ răspunsul.",
+        "context": "Я дал ответ этому человеку. Исходная группа: această persoană.",
         "answers": [
-          "acestei persoane"
+          "acestei persoane",
+          "persoanei acesteia"
         ],
         "explanation": "В румынском persoană женского рода независимо от пола человека. Для получателя ответа берём acestei и persoane. Вместе они составляют дательную группу acestei persoane.",
         "hint": "Определите род по слову persoană, затем проверьте обе части исходной группы."
@@ -10820,7 +10835,7 @@
         "mode": "retention",
         "kind": "gap",
         "prompt": "Вернитесь к правилу без подсказок и дополните: Am ascultat explicația ___.",
-        "context": "Я выслушал объяснение специалиста Исходная группа: un specialist.",
+        "context": "Я выслушал объяснение специалиста. Исходная группа: un specialist.",
         "answers": [
           "unui specialist"
         ],
@@ -10833,7 +10848,7 @@
         "familyId": "G.B2.08.control.new-context-1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Добавьте неопределённость в дательную группу: i-am scris ___ (un + cercetător).",
+        "prompt": "Добавьте неопределённость в дательную группу: I-am scris ___ (un + cercetător).",
         "context": "Построить мужскую группу генитива-датива",
         "answers": [
           "unui cercetător"
@@ -10875,13 +10890,14 @@
         "familyId": "G.B2.08.retention.new-context-1",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Образуйте генитив группы «noul profesor» после raportul.",
+        "prompt": "Образуйте генитив группы «noul profesor» после raportul. Порядок прилагательного и существительного можно менять.",
         "context": "Построить мужскую группу генитива-датива",
         "answers": [
-          "noului profesor"
+          "noului profesor",
+          "profesorului nou"
         ],
-        "explanation": "В raportul noului profesor автор отчёта выражен генитивом. Артикль был у прилагательного noul, поэтому именно оно становится noului, а profesor сохраняется без артикля.",
-        "hint": "Сохраните порядок noul + profesor. Какое слово несёт артикль и падежный показатель?"
+        "explanation": "В raportul noului profesor автор отчёта выражен генитивом. Артикль был у прилагательного noul, поэтому именно оно становится noului, а profesor сохраняется без артикля. При обратном порядке получается raportul profesorului nou: показатель генитива несёт существительное.",
+        "hint": "Поставьте артикль и показатель генитива на первое слово группы."
       },
       {
         "id": "G.B2.08.retention.06",
@@ -11124,12 +11140,12 @@
         "note": "Целая фраза из разобранного примера."
       },
       {
-        "ro": "I-am trimis lista lui Andrei.",
+        "ro": "I-am trimis lui Andrei lista.",
         "ru": "Я послал список Андрею",
         "note": "Целая фраза из разобранного примера."
       },
       {
-        "ro": "I-am trimis lista Mariei.",
+        "ro": "I-am trimis Mariei lista.",
         "ru": "Я послал список Марии",
         "note": "Целая фраза из разобранного примера."
       },
@@ -12469,7 +12485,10 @@
         {
           "prompt": "Câte clădiri ocupau atelierele?",
           "answers": [
-            "două"
+            "două",
+            "2",
+            "două clădiri",
+            "2 clădiri"
           ],
           "explanation": "Основание в тексте: două clădiri"
         },
@@ -12491,7 +12510,9 @@
           "prompt": "Ce document vizual a primit ghidul de la profesor?",
           "answers": [
             "o fotografie dinaintea renovării",
-            "o copie a unei fotografii"
+            "o copie a unei fotografii",
+            "o copie a fotografiei de dinainte de renovare",
+            "o copie a unei fotografii dinaintea renovării"
           ],
           "explanation": "Основание в новом фрагменте: Profesorul i-a pus ghidului la dispoziție o copie a unei fotografii dinaintea renovării. În imagine se vedeau alte ferestre, dar curtea avea aceeași formă. Ghidul a decis să arate fotografia lângă clădire și să explice exact ce comparație permite. Nu putea afirma că fiecare detaliu vechi dispăruse și nici că totul fusese păstrat. Pentru școală a verificat separat numele directorului care organizase arhiva, deoarece nu era același cu numele constructorului. O vizitatoare l-a întrebat de ce repetă unele nume. El a răspuns că repetarea este utilă atunci când un pronume ar putea transfera realizarea de la o persoană la alta."
         }
@@ -13379,7 +13400,7 @@
         "familyId": "G.B2.10.practice.mechanism2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Conform «regulile», accesul este liber.",
+        "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Conform «regulile», accesul este liber. Поставьте regulile в падеж, которого требует conform в этой конструкции.",
         "context": "Согласно правилам вход свободный",
         "answers": [
           "regulilor"
@@ -13654,10 +13675,11 @@
         "prompt": "Вернитесь к правилу без подсказок и дополните: Răspund ___.",
         "context": "Я отвечаю на вопрос. Используйте дательный без la.",
         "answers": [
-          "întrebării"
+          "întrebării",
+          "unei întrebări"
         ],
-        "explanation": "Răspund întrebării означает «я отвечаю на вопрос» с дательной формой întrebării от întrebarea. Răspund la întrebare передаёт близкий смысл и строится как группа с предлогом.",
-        "hint": "В задаче ожидается одно слово. Поставьте «вопрос» с определённым артиклем в дательный."
+        "explanation": "Răspund întrebării означает «я отвечаю на вопрос» с дательной формой întrebării от întrebarea. Răspund la întrebare передаёт близкий смысл и строится как группа с предлогом. Если речь о каком-то вопросе, подойдёт Răspund unei întrebări: дательный обозначен артиклем unei.",
+        "hint": "Поставьте «вопрос» в дательный. Можно выбрать определённый или неопределённый артикль."
       },
       {
         "id": "G.B2.10.control.09",
@@ -13728,7 +13750,8 @@
         "prompt": "Поставьте «noua directoare» после ne adresăm.",
         "context": "Оформить дательный при глаголе и предлоге",
         "answers": [
-          "noii directoare"
+          "noii directoare",
+          "directoarei noi"
         ],
         "explanation": "Дательный адресата в noii directoare выражается в форме прилагательного noii. Оно стоит перед существительным и несёт определённый артикль. Сама форма directoare при этом сохраняется.",
         "hint": "Решите, какое слово несёт определённый артикль в noua directoare, и измените его."
@@ -20688,7 +20711,7 @@
         "familyId": "G.B2.16.practice.mechanism3",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: Cererile ___ online.",
+        "prompt": "Вставьте только пропущенный фрагмент: Cererile ___ online. Используйте конструкцию с se.",
         "context": "Заявления подаются онлайн",
         "answers": [
           "se depun"
@@ -20747,10 +20770,11 @@
         "prompt": "Вставьте только пропущенный фрагмент: Scrisorile au fost trimise ___ secretară.",
         "context": "Письма отправлены секретарём-женщиной",
         "answers": [
-          "de către"
+          "de către",
+          "de"
         ],
-        "explanation": "В Scrisorile au fost trimise de către secretară группа de către secretară обозначает того, кто отправил письма. Причастие trimise при этом согласуется с письмами, стоящими как подлежащее.",
-        "hint": "Письма отправила секретарь. Вспомните официальный составной предлог для исполнителя."
+        "explanation": "В Scrisorile au fost trimise de către secretară группа de către secretară обозначает того, кто отправил письма. Причастие trimise при этом согласуется с письмами, стоящими как подлежащее. В этом же предложении подходит de secretară.",
+        "hint": "Письма отправила секретарь. Вспомните предлог для исполнителя."
       },
       {
         "id": "G.B2.16.practice.14",
@@ -20932,7 +20956,7 @@
         "familyId": "G.B2.16.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Восстановите фрагмент для указанного смысла вместо формы «se rezervăm»: Locurile ___ telefonic.",
+        "prompt": "Восстановите фрагмент для указанного смысла вместо формы «se rezervăm»: Locurile ___ telefonic. Используйте конструкцию с se.",
         "context": "Места бронируют по телефону",
         "answers": [
           "se rezervă"
@@ -22226,7 +22250,8 @@
         "prompt": "Вставьте только пропущенный фрагмент: ___ va fi comunicată.",
         "context": "Решение будет сообщено",
         "answers": [
-          "Decizia"
+          "Decizia",
+          "Hotărârea"
         ],
         "explanation": "Decizia — определённая форма существительного decizie. Здесь говорится о готовом решении, которое предстоит сообщить. Женское причастие comunicată согласуется с Decizia, а va fi помещает сообщение в будущее.",
         "hint": "Назовите готовое решение существительным с определённым артиклем, которое согласуется с comunicată."
@@ -22574,7 +22599,7 @@
         "familyId": "G.B2.17.retention.new-context-3",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Вместо безличного заголовка назовите обязательство команды: «проверка к среде». Начните Echipa va... используя a verifica datele.",
+        "prompt": "Вместо заголовка с существительным назовите обязательство команды: «проверка к среде». Начните Echipa va... используя a verifica datele.",
         "context": "Сохранить исполнителя и срок в сжатой конструкции",
         "answers": [
           "Echipa va verifica datele până miercuri."
@@ -22588,7 +22613,7 @@
         "familyId": "G.B2.17.control.nominalizare-cereri",
         "mode": "control",
         "kind": "transform",
-        "prompt": "«Numărul cererilor a scăzut.» Completați nota, păstrând numărul și cererile: «Am observat ___». Scrieți numai grupul care începe cu scăderea.",
+        "prompt": "«Numărul cererilor a scăzut.» Дополните фразу «Am observat ___», сохранив слова со значениями «число» и «запросы». Запишите только группу, начинающуюся с scăderea.",
         "answers": [
           "scăderea numărului de cereri",
           "scăderea numărului cererilor"
@@ -27435,9 +27460,10 @@
         "prompt": "Вставьте только пропущенный фрагмент: ___, vă mulțumesc.",
         "context": "Уважаемый господин, благодарю",
         "answers": [
-          "Stimate domn"
+          "Stimate domn",
+          "Stimate domnule"
         ],
-        "explanation": "В этом задании ожидается краткое Stimate domn; нормативная формула — Stimate domnule. В письме с фамилией естественно Stimate domnule Popescu, где domnule прямо обращено к адресату.",
+        "explanation": "К мужчине в письме можно обратиться Stimate domn или Stimate domnule. Если названо имя адресата, подойдёт, например, Stimate domnule Popescu.",
         "hint": "Восстановите изученную краткую формулу к одному мужчине."
       },
       {
@@ -27449,9 +27475,10 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: «Stimată domn», vă mulțumesc.",
         "context": "Уважаемый господин, благодарю",
         "answers": [
-          "Stimate domn"
+          "Stimate domn",
+          "Stimate domnule"
         ],
-        "explanation": "Stimată подходит обращению к женщине. Здесь мужское domn требует stimate. В оставшейся части vă mulțumesc форма mulțumesc относится к автору благодарности.",
+        "explanation": "Stimată относится к женскому роду. Для обращения к мужчине подойдут Stimate domn и Stimate domnule. Форма mulțumesc относится к автору благодарности.",
         "hint": "Сопоставьте род первого слова с тем, кого называют domn."
       },
       {
@@ -27490,12 +27517,13 @@
         "mode": "practice",
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: ___ să confirmați ora.",
-        "context": "Прошу вас подтвердить время",
+        "context": "Попросите адресата подтвердить время от своего имени или от имени группы.",
         "answers": [
-          "Vă rog"
+          "Vă rog",
+          "Vă rugăm"
         ],
-        "explanation": "Confirmați показывает обращение на «вы» или к группе. К нему подходит Vă rog. Форма rog относится к говорящему, а vă указывает на адресата просьбы.",
-        "hint": "Определите форму просьбы по окончанию confirmați."
+        "explanation": "Confirmați показывает обращение на «вы» или к группе. От своего имени можно сказать Vă rog, а от имени группы — Vă rugăm. В обеих фразах vă указывает на адресата просьбы.",
+        "hint": "Выберите форму просьбы для одного или нескольких отправителей."
       },
       {
         "id": "G.B2.21.practice.14",
@@ -27794,10 +27822,11 @@
         "prompt": "Перепишите для dumneavoastră только фразу «Ai primit invitația?»",
         "context": "Согласовать tu/dumneavoastră с личной формой",
         "answers": [
-          "Ați primit invitația?"
+          "Ați primit invitația?",
+          "Dumneavoastră ați primit invitația?"
         ],
         "explanation": "В Ați primit invitația? вежливое обращение отражается вспомогательной формой ați вместо ai. Primit сообщает о получении и сохраняется при переходе с «ты» на «вы».",
-        "hint": "В прошедшем измените только часть, которая показывает лицо адресата.",
+        "hint": "В прошедшем измените форму для вежливого обращения; само dumneavoastră можно опустить.",
         "punctuationSensitive": true
       },
       {
@@ -32483,7 +32512,9 @@
         "prompt": "Вставьте только пропущенный фрагмент: ___, definim criteriul.",
         "context": "Во-первых, определяем критерий",
         "answers": [
-          "În primul rând"
+          "În primul rând",
+          "Mai întâi",
+          "Pentru început"
         ],
         "explanation": "În primul rând ставит выбор критерия первым шагом. Сначала определяем, по какому признаку сравнивать варианты, затем сможем привести данные. Запятая после связки уже стоит в задании.",
         "hint": "Какой переход открывает нумерованный ряд шагов, прежде чем появятся дополнительные требования?"
@@ -32511,7 +32542,11 @@
         "prompt": "Вставьте только пропущенный фрагмент: ___, avem nevoie de date.",
         "context": "Кроме того, нужны данные",
         "answers": [
-          "În plus"
+          "În plus",
+          "De asemenea",
+          "Pe lângă aceasta",
+          "Totodată",
+          "Mai mult"
         ],
         "explanation": "În plus вводит ещё одно требование к решению: помимо установленного критерия нужны данные для сравнения. Фраза avem nevoie de date сообщает это требование целиком после запятой.",
         "hint": "Данные нужны вдобавок к уже названному условию. Выберите короткий нейтральный переход для добавления."
@@ -32525,7 +32560,11 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: «În plus că», avem nevoie de date.",
         "context": "Кроме того, нужны данные",
         "answers": [
-          "În plus"
+          "În plus",
+          "De asemenea",
+          "Pe lângă aceasta",
+          "Totodată",
+          "Mai mult"
         ],
         "explanation": "После În plus сразу идёт полное сообщение avem nevoie de date. В этом употреблении оборот отделяется запятой и самостоятельно добавляет мысль. Союз că здесь не нужен.",
         "hint": "Мысленно отделите avem nevoie de date. Какой частью выделенного оборота можно ограничиться перед самостоятельным сообщением?"
@@ -32539,7 +32578,8 @@
         "prompt": "Вставьте только пропущенный фрагмент: ___, exemplul are o limită.",
         "context": "Однако пример имеет ограничение",
         "answers": [
-          "Totuși"
+          "Totuși",
+          "Cu toate acestea"
         ],
         "explanation": "Totuși предупреждает, что следующее замечание сдержит вывод из предыдущего примера. Пример остаётся полезным, но его ограничение не позволяет автоматически распространить вывод на другие ситуации.",
         "hint": "Представьте, что пример только что назвали убедительным. Какой переход поможет сразу оговорить его предел?"
@@ -32553,7 +32593,8 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: «De exemplu», exemplul are o limită.",
         "context": "Однако пример имеет ограничение",
         "answers": [
-          "Totuși"
+          "Totuși",
+          "Cu toate acestea"
         ],
         "explanation": "Totuși сигнализирует поворот от пользы примера к его ограничению. De exemplu вводило бы отдельную иллюстрацию общего утверждения, а здесь автор оценивает границы уже приведённого случая.",
         "hint": "Автор признаёт ограничение уже названного примера. Какая связка выражает «однако» и подходит для такой оговорки?"
@@ -32567,7 +32608,10 @@
         "prompt": "Вставьте только пропущенный фрагмент: ___, propunem un test.",
         "context": "Следовательно, предлагаем тест",
         "answers": [
-          "Prin urmare"
+          "Prin urmare",
+          "Așadar",
+          "În consecință",
+          "Deci"
         ],
         "explanation": "Prin urmare связывает решение провести проверку с предыдущим основанием. Решение провести проверку выводится из предыдущего рассуждения, поэтому нужна связка следствия.",
         "hint": "Предложение о проверке следует из предыдущих доводов. Вспомните двухсловную связку следствия."
@@ -32595,7 +32639,10 @@
         "prompt": "Вставьте только пропущенный фрагмент: ___, un centru poate pilota metoda.",
         "context": "Например, центр может испытать метод",
         "answers": [
-          "De exemplu"
+          "De exemplu",
+          "De pildă",
+          "Spre exemplu",
+          "Bunăoară"
         ],
         "explanation": "De exemplu переводит общую идею испытания в конкретную ситуацию с одним центром. Слова un centru и poate показывают возможный сценарий, а не утверждение о всех центрах.",
         "hint": "Один центр показывает частный случай пробного внедрения. Вспомните нейтральную формулу, которая вводит такой случай."
@@ -32609,7 +32656,10 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: «În concluzie sigur», un centru poate pilota metoda.",
         "context": "Например, центр может испытать метод",
         "answers": [
-          "De exemplu"
+          "De exemplu",
+          "De pildă",
+          "Spre exemplu",
+          "Bunăoară"
         ],
         "explanation": "De exemplu вводит один возможный способ проверки метода: испытать его в отдельном центре. Фраза un centru poate pilota metoda конкретизирует предложение и поэтому подходит в качестве иллюстрации.",
         "hint": "Определите роль одного центра: здесь он иллюстрирует возможный способ внедрения. Какая формула открывает иллюстрацию?"
@@ -32623,7 +32673,9 @@
         "prompt": "Вставьте только пропущенный фрагмент: ___, alegerea depinde de scop.",
         "context": "В заключение, выбор зависит от цели",
         "answers": [
-          "În concluzie"
+          "În concluzie",
+          "În final",
+          "În încheiere"
         ],
         "explanation": "În concluzie отмечает итог рассуждения. Alegerea depinde de scop сохраняет критерий, от которого зависит решение, поэтому итог отвечает на вопрос.",
         "hint": "Автор завершает сравнение, возвращаясь к цели выбора. Вспомните нейтральную формулу итога эссе."
@@ -32637,7 +32689,9 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: «La concluzie», alegerea depinde de scop.",
         "context": "В заключение, выбор зависит от цели",
         "answers": [
-          "În concluzie"
+          "În concluzie",
+          "În final",
+          "În încheiere"
         ],
         "explanation": "În concluzie — устойчивый переход к итогу рассуждения с предлогом în. После запятой автор завершает ответ, напоминая, что выбор зависит от поставленной цели.",
         "hint": "Проверьте предлог в устойчивом обороте, который открывает последний абзац рассуждения."
@@ -32755,7 +32809,8 @@
         "prompt": "Восстановите фрагмент для указанного смысла вместо формы «Mai»: ___ două exemple susțin afirmația.",
         "context": "Лишь два примера поддерживают утверждение",
         "answers": [
-          "Numai"
+          "Numai",
+          "Doar"
         ],
         "explanation": "Numai două exemple означает «только два примера». Частица ограничивает число подтверждений, поэтому читатель понимает, насколько узка опора утверждения. Чтобы добавить ещё два примера, можно сказать Mai avem două exemple.",
         "hint": "Число уже дано. Нужна частица, передающая «всего», чтобы ограничить силу утверждения."
@@ -32769,7 +32824,8 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции, сохранив остальную фразу. Ответ — только замена:  «Deci»  lipsesc datele, limităm concluzia.",
         "context": "Если данных нет, ограничиваем вывод",
         "answers": [
-          "Dacă"
+          "Dacă",
+          "În cazul în care"
         ],
         "explanation": "Dacă открывает условие lipsesc datele. Запятая после datele отделяет его от действия limităm concluzia. Deci сообщало бы следствие, а в начале этой фразы сначала нужно задать условие.",
         "hint": "Ограничение вывода действует при нехватке данных. Начните фразу союзом со значением «если»."
@@ -32783,7 +32839,8 @@
         "prompt": "Вставьте маркер примера, а не вывода: Putem testa local; ___, într-o singură bibliotecă. Используйте выражение с exemplu.",
         "context": "Мы можем провести локальный тест, например в одной библиотеке.",
         "answers": [
-          "de exemplu"
+          "de exemplu",
+          "spre exemplu"
         ],
         "explanation": "De exemplu конкретизирует local одним местом испытания, într-o singură bibliotecă. Вставляем строчное de после точки с запятой. Запятая, отделяющая вводный оборот, уже дана.",
         "hint": "Одна библиотека уточняет, где можно провести локальную пробу. Проверьте также регистр первой буквы после точки с запятой."
@@ -32811,7 +32868,9 @@
         "prompt": "Восстановите фрагмент для указанного смысла вместо формы «dovedește sigur»: Acest exemplu ___ o regulă generală.",
         "context": "Этот пример не доказывает общего правила",
         "answers": [
-          "nu dovedește"
+          "nu dovedește",
+          "nu demonstrează",
+          "nu confirmă"
         ],
         "explanation": "Nu dovedește показывает предел примера. Acest exemplu отсылает к одному названному случаю. Он может пояснить довод, но не даёт достаточного основания для правила, которое действует всегда.",
         "hint": "Один частный случай не устанавливает правила для всех. Сохраните глагол в настоящем времени и выразите отрицание."
@@ -32907,7 +32966,7 @@
         "mode": "retention",
         "kind": "gap",
         "prompt": "Вернитесь к правилу без подсказок и дополните: Revizuim ___ înaintea punctuației.",
-        "context": "Проверяем связность раньше пунктуации Речь о смысловой согласованности, coerență.",
+        "context": "Проверяем связность раньше пунктуации. Речь о смысловой согласованности, coerență.",
         "answers": [
           "coerența"
         ],
@@ -32959,7 +33018,8 @@
         "prompt": "Проверьте согласование: Fiecare argument ___ de un exemplu. Используйте a fi urmat.",
         "context": "Построить согласованные фразы редакторского контроля",
         "answers": [
-          "este urmat"
+          "este urmat",
+          "e urmat"
         ],
         "explanation": "Este urmat согласуется с fiecare argument: este стоит в третьем лице единственного числа, а urmat принимает форму мужского рода единственного числа. De un exemplu называет то, что следует за аргументом.",
         "hint": "Выберите форму a fi для fiecare argument и согласуйте urmat с argument в единственном числе."
@@ -32970,13 +33030,14 @@
         "familyId": "G.B2.25.retention.new-context-1",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Пример не является выводом. Дополните: Există soluții locale; ___, un program de seară. Используйте de exemplu.",
+        "prompt": "Пример не является выводом. Дополните: Există soluții locale; ___, un program de seară. Используйте выражение с exemplu.",
         "context": "Организовать аргумент и различить функции связок",
         "answers": [
-          "de exemplu"
+          "de exemplu",
+          "spre exemplu"
         ],
         "explanation": "De exemplu вводит un program de seară как один из вариантов местного решения. После точки с запятой de пишется со строчной буквы, а затем вводный оборот отделён запятой.",
-        "hint": "Вечерняя программа представляет один вид местного решения. Используйте выражение из задания и учтите предшествующий знак препинания."
+        "hint": "Вечерняя программа представляет один вид местного решения. Выберите выражение со словом exemplu и учтите предшествующий знак препинания."
       },
       {
         "id": "G.B2.25.retention.06",
@@ -37999,7 +38060,8 @@
         "prompt": "Вставьте только пропущенный фрагмент: Trebuie să ___ o decizie.",
         "context": "Нужно принять решение",
         "answers": [
-          "luăm"
+          "luăm",
+          "adoptăm"
         ],
         "explanation": "В a lua o decizie глагол передаёт принятие решения. После să при noi нужна форма luăm, так что Trebuie să luăm o decizie означает «Нам нужно принять решение».",
         "hint": "Подберите глагол к decizie и поставьте его для noi после să."
@@ -38013,7 +38075,8 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Trebuie să «facem» o decizie.",
         "context": "Нужно принять решение",
         "answers": [
-          "luăm"
+          "luăm",
+          "adoptăm"
         ],
         "explanation": "Румынская модель a lua o decizie требует luăm для noi после să. Facem подходит с propunere или greșeală, то есть когда выдвигают предложение или совершают ошибку.",
         "hint": "Русское «принять решение» нельзя передать глаголом «делать»: проверьте сочетание с decizie."
@@ -38027,7 +38090,8 @@
         "prompt": "Вставьте только пропущенный фрагмент: Vreau să ___ o întrebare.",
         "context": "Хочу задать вопрос",
         "answers": [
-          "pun"
+          "pun",
+          "adresez"
         ],
         "explanation": "A pune o întrebare означает «задать вопрос». Желает и спрашивает говорящий, поэтому после Vreau să нужна форма первого лица единственного числа pun.",
         "hint": "Какой румынский глагол обычно употребляют с întrebare в смысле «задать»? Нужна форма для eu."
@@ -38385,7 +38449,8 @@
         "context": "Мы оказываем команде поддержку",
         "answers": [
           "Oferim",
-          "Acordăm"
+          "Acordăm",
+          "Asigurăm"
         ],
         "explanation": "Oferim и Acordăm подходят перед sprijin. Оба глагола означают оказание помощи, а echipei стоит в дательном падеже и указывает, кому её оказывают.",
         "hint": "Выберите один из двух обычных глаголов оказания поддержки и поставьте для noi."
