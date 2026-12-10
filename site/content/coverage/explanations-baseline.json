@@ -130,7 +130,7 @@
   },
   "G.A0.07": {
    "exercises": 26,
-   "limitsWords": 108,
+   "limitsWords": 113,
    "interferenceWords": 105,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
@@ -140,7 +140,7 @@
    "templatedExplanationCount": 0,
    "templatedHintShare": 0,
    "templatedHintCount": 0,
-   "meanExplanationWords": 28.62,
+   "meanExplanationWords": 28.88,
    "uncoveredExercises": 0,
    "uncoveredNowhere": 0,
    "uncoveredIds": []
