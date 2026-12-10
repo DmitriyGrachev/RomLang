@@ -22,40 +22,38 @@
   },
   {
     "id": "LX.B2.0217",
-    "lemma": "ocolitor",
-    "stress": "ocolitór",
-    "ru": "объездная дорога (сокращённо)",
+    "lemma": "ambuteiaj",
+    "stress": "ambuteiáj",
+    "ru": "дорожная пробка, затор",
     "pos": "noun",
     "level": "B2",
     "theme": "city-transport",
     "noun": {
       "gender": "n",
-      "plural": "ocolitoare",
-      "definite": "ocolitorul"
+      "plural": "ambuteiaje",
+      "definite": "ambuteiajul"
     },
     "example": {
-      "ro": "Am ieșit din oraș pe ocolitor.",
-      "ru": "Мы выехали из города по объездной дороге."
-    },
-    "note": "В нейтральной речи обычно «drum ocolitor» или «șosea de centură»."
+      "ro": "Am întârziat din cauza unui ambuteiaj.",
+      "ru": "Я опоздал из-за дорожной пробки."
+    }
   },
   {
     "id": "LX.B2.0218",
-    "lemma": "omologa",
-    "stress": "omologá",
-    "ru": "официально сертифицировать; утверждать (тип, результат)",
-    "pos": "verb",
+    "lemma": "prioritar",
+    "stress": "prioritár",
+    "ru": "приоритетный; первоочередной",
+    "pos": "adj",
     "level": "B2",
     "theme": "city-transport",
-    "verb": {
-      "conjugation": "I",
-      "eu": "omologhez",
-      "el": "omologhează",
-      "participle": "omologat"
+    "adj": {
+      "f": "prioritară",
+      "mpl": "prioritari",
+      "fpl": "prioritare"
     },
     "example": {
-      "ro": "Autoritatea omologhează acest model de autobuz.",
-      "ru": "Ведомство сертифицирует эту модель автобуса."
+      "ro": "Transportul public ar trebui să fie prioritar.",
+      "ru": "Общественный транспорт должен быть в приоритете."
     }
   },
   {
@@ -72,8 +70,8 @@
       "definite": "omologarea"
     },
     "example": {
-      "ro": "Modelul a trecut testele pentru omologare.",
-      "ru": "Модель прошла испытания для сертификации."
+      "ro": "Ce acte sunt necesare pentru omologarea vehiculului?",
+      "ru": "Какие документы нужны для сертификации транспортного средства?"
     }
   },
   {
@@ -143,7 +141,7 @@
     "id": "LX.B2.0223",
     "lemma": "semnalizare",
     "stress": "semnalizáre",
-    "ru": "сигнализация; обозначение знаками; подача сигнала",
+    "ru": "дорожные знаки и разметка; подача сигналов",
     "pos": "noun",
     "level": "B2",
     "theme": "city-transport",
@@ -154,7 +152,7 @@
     },
     "example": {
       "ro": "Semnalizarea de la intrarea în tunel trebuie îmbunătățită.",
-      "ru": "Указатели при въезде в тоннель нужно сделать понятнее."
+      "ru": "При въезде в тоннель нужно улучшить обозначения."
     }
   },
   {
@@ -270,20 +268,20 @@
   },
   {
     "id": "LX.B2.0230",
-    "lemma": "adagiu",
-    "stress": "adágiu",
-    "ru": "изречение, афоризм",
+    "lemma": "conotație",
+    "stress": "conotáție",
+    "ru": "коннотация, дополнительный оттенок значения",
     "pos": "noun",
     "level": "B2",
     "theme": "communication",
     "noun": {
-      "gender": "n",
-      "plural": "adagii",
-      "definite": "adagiul"
+      "gender": "f",
+      "plural": "conotații",
+      "definite": "conotația"
     },
     "example": {
-      "ro": "Autorul își încheie discursul cu un adagiu despre curaj.",
-      "ru": "В конце выступления автор приводит изречение о смелости."
+      "ro": "În acest context, cuvântul are o conotație negativă.",
+      "ru": "В этом контексте слово имеет отрицательный оттенок."
     }
   },
   {
@@ -405,21 +403,21 @@
   },
   {
     "id": "LX.B2.0236",
-    "lemma": "alitera",
-    "stress": "aliterá",
-    "ru": "использовать аллитерацию (повтор согласных)",
+    "lemma": "contrazice",
+    "stress": "contrazíce",
+    "ru": "возражать, противоречить; опровергать",
     "pos": "verb",
     "level": "B2",
     "theme": "communication",
     "verb": {
-      "conjugation": "I",
-      "eu": "aliterez",
-      "el": "aliterează",
-      "participle": "aliterat"
+      "conjugation": "III",
+      "eu": "contrazic",
+      "el": "contrazice",
+      "participle": "contrazis"
     },
     "example": {
-      "ro": "În acest vers, poetul aliterează consoana «s».",
-      "ru": "В этой строке поэт использует аллитерацию на «с»."
+      "ro": "Datele contrazic această afirmație.",
+      "ru": "Данные опровергают это утверждение."
     }
   },
   {
@@ -487,21 +485,21 @@
   },
   {
     "id": "LX.B2.0240",
-    "lemma": "apostrofa",
-    "stress": "apostrofá",
-    "ru": "резко одёргивать, отчитывать",
+    "lemma": "recapitula",
+    "stress": "recapitulá",
+    "ru": "подводить итог, повторять главное",
     "pos": "verb",
     "level": "B2",
     "theme": "communication",
     "verb": {
       "conjugation": "I",
-      "eu": "apostrofez",
-      "el": "apostrofează",
-      "participle": "apostrofat"
+      "eu": "recapitulez",
+      "el": "recapitulează",
+      "participle": "recapitulat"
     },
     "example": {
-      "ro": "Șeful l-a apostrofat în fața colegilor.",
-      "ru": "Начальник отчитал его перед коллегами."
+      "ro": "Să recapitulăm ce am stabilit.",
+      "ru": "Давайте подведём итог тому, о чём договорились."
     }
   },
   {
@@ -550,7 +548,7 @@
     "id": "LX.B2.0243",
     "lemma": "concesie",
     "stress": "concésie",
-    "ru": "уступка; концессия",
+    "ru": "уступка",
     "pos": "noun",
     "level": "B2",
     "theme": "communication",
@@ -562,13 +560,14 @@
     "example": {
       "ro": "Am făcut o concesie pentru a ajunge la un acord.",
       "ru": "Мы пошли на уступку, чтобы прийти к соглашению."
-    }
+    },
+    "note": "«Концессия» — concesiune."
   },
   {
     "id": "LX.B2.0244",
     "lemma": "considerație",
     "stress": "consideráție",
-    "ru": "уважение, почтение; соображение",
+    "ru": "уважение, почтение",
     "pos": "noun",
     "level": "B2",
     "theme": "communication",
@@ -654,9 +653,7 @@
       "ro": "Critica ritmului filmului se bazează pe două scene.",
       "ru": "Критика темпа фильма опирается на две сцены."
     },
-    "chapterIds": [
-      "G.B2.31"
-    ]
+    "note": "Во множественном числе critici — «критические замечания»."
   },
   {
     "id": "LX.B2.0248",
@@ -706,20 +703,20 @@
   },
   {
     "id": "LX.B2.0250",
-    "lemma": "difama",
-    "stress": "difamá",
+    "lemma": "defăima",
+    "stress": "defăimá",
     "ru": "порочить, клеветать на кого-либо",
     "pos": "verb",
     "level": "B2",
     "theme": "communication",
     "verb": {
       "conjugation": "I",
-      "eu": "difamez",
-      "el": "difamează",
-      "participle": "difamat"
+      "eu": "defăimez",
+      "el": "defăimează",
+      "participle": "defăimat"
     },
     "example": {
-      "ro": "El susține că ziarul l-a difamat.",
+      "ro": "El susține că ziarul l-a defăimat.",
       "ru": "Он утверждает, что газета его опорочила."
     }
   },
@@ -879,21 +876,17 @@
       "participle": "formulat"
     },
     "example": {
-      "ro": "După ce a citit raportul, a formulat o obiecție.",
-      "ru": "Прочитав отчёт, он сформулировал возражение."
+      "ro": "Secretara a verificat cine formulase fiecare întrebare.",
+      "ru": "Секретарь проверила, кто сформулировал каждый вопрос."
     },
     "chapterIds": [
-      "G.B2.04",
-      "G.B2.06",
-      "G.B2.07",
-      "G.B2.08",
-      "G.B2.21"
+      "G.B2.08"
     ]
   },
   {
     "id": "LX.B2.0259",
     "lemma": "formulă",
-    "stress": "fórmulă",
+    "stress": "formúlă",
     "ru": "формула; устойчивое выражение",
     "pos": "noun",
     "level": "B2",
@@ -908,13 +901,18 @@
       "ru": "Эта формула вежливости встречается в официальных письмах."
     },
     "chapterIds": [
-      "G.B2.05"
+      "G.B2.04",
+      "G.B2.05",
+      "G.B2.06",
+      "G.B2.07",
+      "G.B2.08",
+      "G.B2.21"
     ]
   },
   {
     "id": "LX.B2.0260",
     "lemma": "hiperbolă",
-    "stress": "hiperbólă",
+    "stress": "hipérbolă",
     "ru": "гипербола, преувеличение; гипербола (кривая)",
     "pos": "noun",
     "level": "B2",
@@ -943,8 +941,8 @@
       "fpl": "imperative"
     },
     "example": {
-      "ro": "Este imperativ să răspundem înainte de termen.",
-      "ru": "Крайне важно ответить до истечения срока."
+      "ro": "Respectarea termenului este o condiție imperativă.",
+      "ru": "Соблюдение срока — обязательное условие."
     }
   },
   {
@@ -1071,20 +1069,20 @@
   },
   {
     "id": "LX.B2.0268",
-    "lemma": "metonimie",
-    "stress": "metonimíe",
-    "ru": "метонимия",
+    "lemma": "nuanțare",
+    "stress": "nuanțáre",
+    "ru": "уточнение, выявление оттенков смысла",
     "pos": "noun",
     "level": "B2",
     "theme": "communication",
     "noun": {
       "gender": "f",
-      "plural": "metonimii",
-      "definite": "metonimia"
+      "plural": "nuanțări",
+      "definite": "nuanțarea"
     },
     "example": {
-      "ro": "Când spunem «îl citesc pe Eminescu», folosim o metonimie.",
-      "ru": "Когда мы говорим «читаю Эминеску», мы используем метонимию."
+      "ro": "Exemplele ajută la nuanțarea concluziei.",
+      "ru": "Примеры помогают уточнить вывод."
     }
   },
   {
@@ -1308,23 +1306,19 @@
     "id": "LX.B2.0280",
     "lemma": "telefonic",
     "stress": "telefónic",
-    "ru": "телефонный; по телефону (наречное употребление)",
-    "pos": "adj",
+    "ru": "по телефону",
+    "pos": "adv",
     "level": "B2",
     "theme": "communication",
-    "adj": {
-      "f": "telefonică",
-      "mpl": "telefonici",
-      "fpl": "telefonice"
-    },
     "example": {
-      "ro": "Am primit un mesaj cu un număr de contact telefonic.",
-      "ru": "Я получил сообщение с контактным номером телефона."
+      "ro": "Secretara a confirmat rezervarea telefonic.",
+      "ru": "Секретарь подтвердила бронирование по телефону."
     },
     "chapterIds": [
       "G.B2.08",
       "G.B2.16"
-    ]
+    ],
+    "note": "Прилагательное telefonic / telefonică означает «телефонный»."
   },
   {
     "id": "LX.B2.0281",
@@ -1456,59 +1450,57 @@
   },
   {
     "id": "LX.B2.0287",
-    "lemma": "avangardism",
-    "stress": "avangardísm",
-    "ru": "авангардизм",
+    "lemma": "editorial",
+    "stress": "editoriál",
+    "ru": "редакционная статья",
     "pos": "noun",
     "level": "B2",
     "theme": "culture-media",
     "noun": {
       "gender": "n",
-      "plural": "",
-      "definite": "avangardismul",
-      "uncountable": true
+      "plural": "editoriale",
+      "definite": "editorialul"
     },
     "example": {
-      "ro": "Expoziția urmărește influența avangardismului asupra picturii.",
-      "ru": "Выставка показывает влияние авангардизма на живопись."
+      "ro": "Ziarul a publicat un editorial despre accesul la cultură.",
+      "ru": "Газета опубликовала редакционную статью о доступе к культуре."
     }
   },
   {
     "id": "LX.B2.0288",
-    "lemma": "beatifica",
-    "stress": "beatificá",
-    "ru": "причислять к лику блаженных (в католицизме)",
-    "pos": "verb",
+    "lemma": "ecranizare",
+    "stress": "ecranizáre",
+    "ru": "экранизация",
+    "pos": "noun",
     "level": "B2",
     "theme": "culture-media",
-    "verb": {
-      "conjugation": "I",
-      "eu": "beatific",
-      "el": "beatifică",
-      "participle": "beatificat"
+    "noun": {
+      "gender": "f",
+      "plural": "ecranizări",
+      "definite": "ecranizarea"
     },
     "example": {
-      "ro": "Papa a beatificat-o în cadrul unei ceremonii la Roma.",
-      "ru": "Папа причислил её к лику блаженных на церемонии в Риме."
+      "ro": "Ecranizarea păstrează finalul romanului.",
+      "ru": "В экранизации сохранена концовка романа."
     }
   },
   {
     "id": "LX.B2.0289",
-    "lemma": "canoniza",
-    "stress": "canonizá",
-    "ru": "канонизировать, причислять к лику святых",
-    "pos": "verb",
+    "lemma": "cinematografie",
+    "stress": "cinematografíe",
+    "ru": "кинематограф, киноискусство",
+    "pos": "noun",
     "level": "B2",
     "theme": "culture-media",
-    "verb": {
-      "conjugation": "I",
-      "eu": "canonizez",
-      "el": "canonizează",
-      "participle": "canonizat"
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "cinematografia",
+      "uncountable": true
     },
     "example": {
-      "ro": "Biserica l-a canonizat la mult timp după moarte.",
-      "ru": "Церковь причислила его к лику святых спустя много лет после смерти."
+      "ro": "Festivalul prezintă filme importante pentru cinematografia românească.",
+      "ru": "На фестивале показывают фильмы, важные для румынского кино."
     }
   },
   {
@@ -1556,8 +1548,8 @@
       "definite": "cronica"
     },
     "example": {
-      "ro": "Am citit o cronică veche despre cetate.",
-      "ru": "Я прочитал старую летопись о крепости."
+      "ro": "Am citit o cronică a spectacolului.",
+      "ru": "Я прочитал рецензию на спектакль."
     },
     "chapterIds": [
       "G.B2.04",
@@ -1585,21 +1577,20 @@
   },
   {
     "id": "LX.B2.0293",
-    "lemma": "dadaism",
-    "stress": "dadaísm",
-    "ru": "дадаизм",
+    "lemma": "creator",
+    "stress": "creatór",
+    "ru": "создатель, творец",
     "pos": "noun",
     "level": "B2",
     "theme": "culture-media",
     "noun": {
-      "gender": "n",
-      "plural": "",
-      "definite": "dadaismul",
-      "uncountable": true
+      "gender": "m",
+      "plural": "creatori",
+      "definite": "creatorul"
     },
     "example": {
-      "ro": "Textul explică legătura dintre dadaism și arta de protest.",
-      "ru": "В тексте объясняется связь дадаизма с искусством протеста."
+      "ro": "Creatorul serialului a vorbit despre sursa de inspirație.",
+      "ru": "Создатель сериала рассказал, что его вдохновило."
     }
   },
   {
@@ -1691,21 +1682,20 @@
   },
   {
     "id": "LX.B2.0298",
-    "lemma": "expresionism",
-    "stress": "expresionísm",
-    "ru": "экспрессионизм",
+    "lemma": "mediatizare",
+    "stress": "mediatizáre",
+    "ru": "освещение в СМИ",
     "pos": "noun",
     "level": "B2",
     "theme": "culture-media",
     "noun": {
-      "gender": "n",
-      "plural": "",
-      "definite": "expresionismul",
-      "uncountable": true
+      "gender": "f",
+      "plural": "mediatizări",
+      "definite": "mediatizarea"
     },
     "example": {
-      "ro": "Filmul arată cum expresionismul folosește lumina și umbrele.",
-      "ru": "Фильм показывает, как в экспрессионизме используют свет и тени."
+      "ro": "Mediatizarea expoziției a atras mai mulți vizitatori.",
+      "ru": "Освещение выставки в СМИ привлекло больше посетителей."
     }
   },
   {
@@ -1731,20 +1721,20 @@
   },
   {
     "id": "LX.B2.0300",
-    "lemma": "heraldic",
-    "stress": "heráldic",
-    "ru": "геральдический",
+    "lemma": "consacrat",
+    "stress": "consacrát",
+    "ru": "признанный, известный; устоявшийся",
     "pos": "adj",
     "level": "B2",
     "theme": "culture-media",
     "adj": {
-      "f": "heraldică",
-      "mpl": "heraldici",
-      "fpl": "heraldice"
+      "f": "consacrată",
+      "mpl": "consacrați",
+      "fpl": "consacrate"
     },
     "example": {
-      "ro": "Scutul poartă un simbol heraldic al orașului.",
-      "ru": "На щите изображён геральдический символ города."
+      "ro": "Un regizor consacrat va conduce atelierul de film.",
+      "ru": "Мастер-класс по кино проведёт признанный режиссёр."
     }
   },
   {
@@ -1789,21 +1779,20 @@
   },
   {
     "id": "LX.B2.0303",
-    "lemma": "manierism",
-    "stress": "manierísm",
-    "ru": "маньеризм (направление в искусстве); манерность",
+    "lemma": "producție",
+    "stress": "prodúcție",
+    "ru": "производство; продукция, произведение; постановка",
     "pos": "noun",
     "level": "B2",
     "theme": "culture-media",
     "noun": {
-      "gender": "n",
-      "plural": "",
-      "definite": "manierismul",
-      "uncountable": true
+      "gender": "f",
+      "plural": "producții",
+      "definite": "producția"
     },
     "example": {
-      "ro": "În acea sală sunt expuse picturi din perioada manierismului.",
-      "ru": "В том зале выставлены картины эпохи маньеризма."
+      "ro": "Această producție de teatru a câștigat două premii.",
+      "ru": "Эта театральная постановка получила две награды."
     }
   },
   {
@@ -1848,22 +1837,22 @@
   },
   {
     "id": "LX.B2.0306",
-    "lemma": "neorealism",
-    "stress": "neorealísm",
-    "ru": "неореализм",
+    "lemma": "premieră",
+    "stress": "premiéră",
+    "ru": "премьера; событие, происходящее впервые",
     "pos": "noun",
     "level": "B2",
     "theme": "culture-media",
     "noun": {
-      "gender": "n",
-      "plural": "",
-      "definite": "neorealismul",
-      "uncountable": true
+      "gender": "f",
+      "plural": "premiere",
+      "definite": "premiera"
     },
     "example": {
-      "ro": "Retrospectiva prezintă filme din perioada neorealismului italian.",
-      "ru": "В ретроспективе показывают фильмы эпохи итальянского неореализма."
-    }
+      "ro": "Filmul va avea premiera în martie.",
+      "ru": "Премьера фильма состоится в марте."
+    },
+    "note": "«A avea premiera» — обычное выражение для сообщения о премьере."
   },
   {
     "id": "LX.B2.0307",
@@ -1909,20 +1898,20 @@
   },
   {
     "id": "LX.B2.0309",
-    "lemma": "oratoriu",
-    "stress": "oratóriu",
-    "ru": "оратория (музыкальное произведение)",
+    "lemma": "dramatizare",
+    "stress": "dramatizáre",
+    "ru": "драматизация, инсценировка",
     "pos": "noun",
     "level": "B2",
     "theme": "culture-media",
     "noun": {
-      "gender": "n",
-      "plural": "oratorii",
-      "definite": "oratoriul"
+      "gender": "f",
+      "plural": "dramatizări",
+      "definite": "dramatizarea"
     },
     "example": {
-      "ro": "Corul va interpreta un oratoriu de Händel.",
-      "ru": "Хор исполнит ораторию Генделя."
+      "ro": "Teatrul pregătește o dramatizare a romanului.",
+      "ru": "Театр готовит инсценировку романа."
     }
   },
   {
@@ -2074,7 +2063,7 @@
   {
     "id": "LX.B2.0317",
     "lemma": "regizor",
-    "stress": "regizór",
+    "stress": "regízor",
     "ru": "режиссёр",
     "pos": "noun",
     "level": "B2",
@@ -2125,7 +2114,7 @@
     "id": "LX.B2.0319",
     "lemma": "restaurator",
     "stress": "restauratór",
-    "ru": "реставратор; владелец ресторана",
+    "ru": "реставратор; редко — владелец или управляющий рестораном",
     "pos": "noun",
     "level": "B2",
     "theme": "culture-media",
@@ -2169,7 +2158,7 @@
   {
     "id": "LX.B2.0321",
     "lemma": "romantism",
-    "stress": "romantísm",
+    "stress": "romántism",
     "ru": "романтизм (направление); романтичность",
     "pos": "noun",
     "level": "B2",
@@ -2210,21 +2199,20 @@
   },
   {
     "id": "LX.B2.0323",
-    "lemma": "seculariza",
-    "stress": "secularizá",
-    "ru": "проводить секуляризацию; передавать церковное имущество в светское ведение",
-    "pos": "verb",
+    "lemma": "popularizare",
+    "stress": "popularizáre",
+    "ru": "популяризация",
+    "pos": "noun",
     "level": "B2",
     "theme": "culture-media",
-    "verb": {
-      "conjugation": "I",
-      "eu": "secularizez",
-      "el": "secularizează",
-      "participle": "secularizat"
+    "noun": {
+      "gender": "f",
+      "plural": "popularizări",
+      "definite": "popularizarea"
     },
     "example": {
-      "ro": "Statul a secularizat averile mănăstirilor.",
-      "ru": "Государство передало монастырское имущество в светское ведение."
+      "ro": "Muzeul a lansat un proiect de popularizare a istoriei locale.",
+      "ru": "Музей запустил проект по популяризации местной истории."
     }
   }
 ]
