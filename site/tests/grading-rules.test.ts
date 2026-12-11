@@ -109,6 +109,7 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
   // The benchmark submits the first authored answer. Use the original first keys
   // to generate the same historical input while replaying against today's catalog.
   const historicalKeys = new Map<string, string>([
+    ['G.A1.22.control.04', 'Ana'],
     ['G.A2.25.practice.o1.3', 'De la robinet curge apă.'],
     ['G.A2.25.practice.o2.3', 'Am sunat proprietarul.'],
     ['G.A2.28.practice.o3.3', 'Aș dori să clarific o întrebare.'],
@@ -244,6 +245,52 @@ test('a rules-3 spelling exercise retains its stored grade after capitalization 
   const store = createLearningSync({load: async () => [], save: async events => events}, catalog);
   await store.restore([receipt]);
   const imported = store.getState().snapshot;
-  assert.equal(imported.events[0].payload.rules, GRADING_RULES);
+  assert.equal(imported.events[0].payload.rules, 4);
   assert.equal(imported.study[0].status, 'incorrect');
+});
+
+test('rules-3 control evidence keeps its old accuracy and mastery until regraded on import', async () => {
+  const chapterId = 'G.A1.24';
+  const exerciseId = 'G.A1.24.control.03';
+  const answer = 'Am mers la curs ieri';
+  const chapter = catalog.studyChapters!.get(chapterId)!;
+  const exercise = chapter.exercises.find(item => item.id === exerciseId)!;
+  const previousChapter = {
+    ...chapter,
+    exercises: chapter.exercises.map(item => item.id === exerciseId
+      ? {...item, answers: ['Ieri am mers la curs']}
+      : item),
+  };
+  const previousCatalog = {...catalog, studyChapters: new Map([[chapterId, previousChapter]])};
+  const baseline = {
+    ...event('study', {
+      chapterId, exerciseId: 'G.A1.24.control.04', action: 'attempt', answer: 'o să vin',
+    }, 'baseline-control'),
+    at: '2026-11-27T12:00:00.000Z',
+  };
+  const baselineReceipt = validateEvent(baseline, previousCatalog, emptySnapshot());
+  const previousBaseline = {...baselineReceipt, payload: {...baselineReceipt.payload, rules: 3}};
+  const previousState = reduceEvents([previousBaseline], previousCatalog);
+  const submission = event('study', {chapterId, exerciseId, action: 'attempt', answer}, 'changed-control');
+  const old = validateEvent(submission, previousCatalog, previousState);
+  const receipt = {...old, payload: {...old.payload, rules: 3}};
+  const history = [previousBaseline, receipt];
+
+  const replayed = reduceEvents(history, catalog);
+  assert.equal(replayed.events[1].payload.rules, 3);
+  assert.equal(replayed.study.find(item => item.id === receipt.id)?.status, 'incorrect');
+  const oldProgress = objectiveProgress(chapter, replayed.study).find(item => item.id === exercise.objectiveId)!;
+  assert.equal(oldProgress.evidence.length, 2);
+  assert.equal(oldProgress.accuracy, 0.5);
+  assert.equal(oldProgress.independent, false);
+
+  const store = createLearningSync({load: async () => [], save: async events => events}, catalog);
+  await store.restore(history);
+  const imported = store.getState().snapshot;
+  assert.equal(imported.events[1].payload.rules, 4);
+  assert.equal(imported.study.find(item => item.id === receipt.id)?.status, 'correct');
+  const newProgress = objectiveProgress(chapter, imported.study).find(item => item.id === exercise.objectiveId)!;
+  assert.equal(newProgress.evidence.length, 2);
+  assert.equal(newProgress.accuracy, 1);
+  assert.equal(newProgress.independent, true);
 });
