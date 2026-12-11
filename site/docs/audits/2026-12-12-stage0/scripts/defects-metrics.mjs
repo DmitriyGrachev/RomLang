@@ -1,4 +1,3 @@
-/* eslint-disable -- одноразовый скрипт аудита этапа 0, запускается вручную */
 import {writeFileSync} from 'node:fs'
 const imp=f=>import('file:///C:/Users/dimag/RomLang/site/lib/course/'+f+'.ts')
 const {deepChapters:C,studyLevels:levels}=await imp('deep')

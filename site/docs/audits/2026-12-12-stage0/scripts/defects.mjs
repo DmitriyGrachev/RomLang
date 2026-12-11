@@ -1,4 +1,3 @@
-/* eslint-disable -- одноразовый скрипт аудита этапа 0, запускается вручную */
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 const imp = f=>import('file:///C:/Users/dimag/RomLang/site/lib/course/'+f+'.ts')
