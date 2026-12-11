@@ -1,0 +1,192 @@
+bună ziua|приветств|поздоров|salut
+la revedere|прощани|pe curând
+знакомств|mă numesc|представьтес
+felicit|поздрав
+la mulți ani|пожелани|vă doresc|o zi bună
+mulțum|благодар|cu plăcere
+invit|пригла
+accept|согласит|cu drag
+refuz|отказ|nu pot veni
+извин|scuz|iertare
+соболезн|condolean|sincere regrete|compasiune
+просьб|vă rog|te rog
+предложени[ея] о|propun|предлага
+sfat|совет|în locul tău
+de acord|согласи
+не соглас|несогла|nu sunt de acord
+părere|мнени|cred că
+prefer|îmi place|нрави
+жалоб|претензи|reclamaț
+решимост|hotărât să|hotărârea|decis să
+сомнен|îndo|ezit|нерешит|nehotăr
+promi|обещ
+avert|предупреж|ai grijă|atenție
+ободр|încuraj|curaj|nu-ți fie|încredere în
+удив|surpr|mirare|mă mir
+раздраж|irit|enerv|mă deranjează
+сожал|regret|îmi pare rău
+нетерпен|nerăbd|abia aștept
+bucur|эмоци|чувств|радост
+уточн|clarific
+переспр|повторите|repetați|repeta
+недопоним|неправильно понял|самокорр|adică
+по букв|pe litere|litera cu
+aproxim|приблиз|около|circa
+телефон|telefon|apel|alo\b
+programare|записаться
+rezerv|брони
+прошл|ieri
+план|планир|viitor
+гипот|dacă aș
+аргумент|argument
+переговор|negoci|уступк
+медиаци|посреднич|перефраз
+запрос|întreb|вопрос
+проверить|объяснит|explic
+probabil|вероят|уверен
+необходим|trebuie
+ușor de|трудно|greu de
+например|de exemplu
+инструкц|instruc
+запрет|interzis
+разреш|permis|voie
+междомет|\bvai\b|\bof\b|\bhei\b|\bauzi\b
+частиц|\bpăi\b|\bhai\b|\boare\b
+уменьшит|diminut|căsuț|băiețel|fetiț|puțintel
+коротк.{0,7}ответ|desigur|bineînțeles|ba da|ba nu
+\bs-a |\bn-am|nu-i |asta-i|ce-i |mi-i 
+идиом|фразеолог|da seama|bate capul|a ține cont
+регистр|официальн|dumneavoastră
+характер|caracter|личнос
+famil|семь[яиею]
+locuin|casă|жиль
+oraș|город
+transport|транспорт|autobuz
+ед[уыа] |mâncare|pâine|aliment
+покуп|cumpăr
+деньг|lei\b|bani|plăt
+здоров|sănăt
+corp|части тела|mână
+врач|medic|doctor
+работа|muncă|serviciu
+учёб|образован|educa|studi
+досуг|timp liber|hobby
+спорт|sport|fotbal
+путешеств|поездк|călător
+погод|vremea|meteo|ploaie
+природ|natură|pădure
+катаклиз|наводнен|inundați|cutremur|dezastru|furtun|secet
+праздник|sărbăt|crăciun|paște|revelion
+традици|tradiți|obiceiuri|mărțișor
+географ|regiune|Карпат|carpaț|dunăr|transilvan|bucurești
+moldov|молдов|chișinău|кишин
+istorie|istoric|историческ|epocă
+культур|cultur
+искусств|pictur|expoziți|muzeu
+кино|film
+литератур|literar|romanul|poezi
+новост|știre|știri|пресс|mass-media
+технолог|tehnolog|digital
+обществ|societ
+учрежден|instituți|primări
+граждан|cetăț|выборы|vot
+право|juridic|legea|закон
+судеб|tribunal|judecător|instanț|proces penal
+документ|document
+эколог|ecolog|mediul|поллюц|recicl
+наук|științ|cercet
+одежд|haine|îmbrăcă|cămaș
+цвет|culoare|roșu
+банк|банков|bancar|bancă
+почт[аыеу]|poșt
+преступ|infrac|furt\b|hoț
+экономи|economi
+различи.{0,10}культур|культурн.{0,15}различ|стереотип|stereotip
+биограф|biograf
+анекдот|anecdot
+конспект|notițe|lua noti|luarea de notițe
+эссе|eseu
+отчёт|raport
+рецензи|recenzi|cronică
+повеств|narativ|povest
+дискусс|dezbat|discuție
+интервью|interviu
+реклам|reclamă|publicitat
+объявлен|anunț
+описани|descri
+письмо|scrisoare
+синтез|sintez
+онлайн|online
+сравн|compar
+предпочт|alegere
+сообщени|mesaj
+информац|informați
+впечатл|impresi
+конфликт|conflict
+эмпат|empati
+диаграм|grafic|таблиц|tabel
+формуляр|formular
+сокращени|prescurt|abrevi
+прослуш|ascult|слуша
+чтени|citir
+монолог|monolog
+по заголовк|pornind de la titlu
+пересказ|rezumat
+привычк|obicei
+изменение плана|schimbarea plan
+связь преры|legătur|не слыш|nu aud
+собеседник|interlocutor
+фильм|teatru|музык|muzic
+опасен|pericol|срочн|urgenț
+факт|fapt
+переход хода|слово собесед|вступить в разговор|întrerup
+обратн.{0,6}связ|feedback
+устн.{0,8}перевод|interpretare orală|traducere
+выступлен|prezentare
+радость|bucurie
+груст|triste
+страх|frică|teamă
+сердит|furie|supăr
+сочувств|compătim
+заверени|asigur că
+надежд|sper
+время|ora\b
+числ|număr
+професс|profesi
+животн|animal
+растен|plantă|plante
+свободн.{0,7}врем|hobby|увлечен
+размер|mărime
+национальн|naționalitat|происхожден
+паспорт|pașaport|identitate
+билет|bilet
+реакци|reacți
+СМИ|медиа|presă
+аудио|запись|înregistrare
+привет|просьб|обмен|вопрос
+succes|noroc
+вежлив|politicos
+приглаш|встреч|întâlnire
+дебат|dezbat
+рассказ|poveste
+продолж|continu
+ответ|răspuns
+dezgust|scârb|отвращен|oribil
+indiferen|mi-e egal|безразлич|интересуюсь|mă interesează|interesat
+dragost|iubi|ură\b|urî\b|ненавист|любовь
+simpati|antipati|симпати
+încredere|доверя|доверие
+vinovat|de vină|nevinov|виноват
+resemn|n-am de ales|смирени|приходится мириться
+intenți|intențion|намерен|mi-am propus
+dezamăg|разочар
+sper că|sper să|надеюс
+dorinț|vreau să|желани
+неприяз|nu-mi place|nu îmi place|nu ne place
+broșur|брошюр|pliant
+început dat|началу рассказ|дописать концов|final dat
+furios|supăr|гнев
+неуверен|nu sunt sigur|nu știu dacă
+рассказчик|narator|povestitor
+выразить способность|умею|не умею|știu să|pot să
+обращени|stimate|stimată

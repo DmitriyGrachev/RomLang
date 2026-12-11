@@ -1,0 +1,2 @@
+/* eslint-disable -- одноразовый скрипт аудита этапа 0, запускается вручную */
+module.exports=rows=>{for(let {id,topic,h,flags,examples,exercises,prio,chap,re} of rows)if((process.argv[3]=='lex'&&h.lemma.n)||(process.argv[3]=='miss'&&flags[1]=='+'&&examples.length<2)||(process.argv[3]=='theory'&&flags[0]!='-'&&!chap.some(c=>re.test(JSON.stringify([c.sections,c.forms]))))||process.argv[3]=='empty'&&!(h.deep.n+h.lemma.n+h.extra.n+h.lex.n))console.log(id,topic,h.lemma.arr.map(a=>a[1]).join(' ').slice(0,40),examples.length)}

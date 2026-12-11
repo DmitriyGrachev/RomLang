@@ -1,0 +1,66 @@
+în sala de ședințe {"status":"correct","canonical":"în sala de ședințe"} 4
+Registrul era în sala de ședințe. {"status":"incorrect","canonical":"în sala de ședințe"} 3
+Registrul nu era în sala de ședințe. {"status":"incorrect","canonical":"în sala de ședințe"} 3
+[{"score":3,"assisted":false,"novel":true},{"assisted":true,"targetId":"G.B2.01.listen.main"},{"score":4,"assisted":true,"novel":false}] {"submissions":2,"score":7,"total":8,"scored":2}
+later true
+HEAD 18157 G.B1.17.practice.o3.1 Drept urmare incorrect
+HEAD 18192 G.B1.17.practice.o3.3 Nu aveam numerar, drept urmare am plătit cu cardul. incorrect
+HEAD 18237 G.B1.17.control.o3.2 Cursul era plin, drept urmare am ales altă grupă. incorrect
+HEAD 21472 G.B1.20.practice.o1.3 Drept urmare, alegem acest traseu. incorrect
+HEAD 21529 G.B1.20.retention.o1.1 Drept urmare incorrect
+HEAD 21677 G.B1.20.practice.o3.3 Nu aveam timp. Drept urmare, am amânat vizita. incorrect
+HEAD 21739 G.B1.20.retention.o3.1 Drept urmare incorrect
+HEAD 21756 G.B1.20.retention.lectura-aplicata Drept urmare incorrect
+HEAD 30502 G.B1.28.practice.o2.2 Datele erau clare, drept urmare am continuat. incorrect
+HEAD 30561 G.B1.28.control.o2.2 Nu am primit răspuns, drept urmare am trimis o întrebare. incorrect
+HEAD 26047 G.B2.19.practice.04 Drept urmare incorrect
+HEAD 26063 G.B2.19.practice.12 Drept urmare incorrect
+HEAD 26268 G.B2.19.control.03 Drept urmare incorrect
+HEAD 26396 G.B2.19.retention.04 Drept urmare incorrect
+HEAD 26472 G.B2.19.retention.06 Drept urmare incorrect
+HEAD 34755 G.B2.25.practice.04 Drept urmare incorrect
+HEAD 45491 G.B2.32.retention.04 Drept urmare incorrect
+HEAD 45533 G.B2.32.control.11 Drept urmare incorrect
+cc6b68c 18157 G.B1.17.practice.o3.1 Drept urmare incorrect
+cc6b68c 18192 G.B1.17.practice.o3.3 Nu aveam numerar, drept urmare am plătit cu cardul. incorrect
+cc6b68c 18237 G.B1.17.control.o3.2 Cursul era plin, drept urmare am ales altă grupă. incorrect
+cc6b68c 21472 G.B1.20.practice.o1.3 Drept urmare, alegem acest traseu. incorrect
+cc6b68c 21529 G.B1.20.retention.o1.1 Drept urmare incorrect
+cc6b68c 21677 G.B1.20.practice.o3.3 Nu aveam timp. Drept urmare, am amânat vizita. incorrect
+cc6b68c 21739 G.B1.20.retention.o3.1 Drept urmare incorrect
+cc6b68c 21756 G.B1.20.retention.lectura-aplicata Drept urmare incorrect
+cc6b68c 30502 G.B1.28.practice.o2.2 Datele erau clare, drept urmare am continuat. incorrect
+cc6b68c 30561 G.B1.28.control.o2.2 Nu am primit răspuns, drept urmare am trimis o întrebare. incorrect
+cc6b68c 26094 G.B2.19.practice.04 Drept urmare incorrect
+cc6b68c 26110 G.B2.19.practice.12 Drept urmare incorrect
+cc6b68c 26327 G.B2.19.control.03 Drept urmare incorrect
+cc6b68c 26455 G.B2.19.retention.04 Drept urmare incorrect
+cc6b68c 26535 G.B2.19.retention.06 Drept urmare correct
+cc6b68c 34858 G.B2.25.practice.04 Drept urmare incorrect
+cc6b68c 45624 G.B2.32.retention.04 Drept urmare correct
+cc6b68c 45669 G.B2.32.control.11 Drept urmare correct
+cc6b68c G.A0.04.retention.02 Две бирки: «hotel» и «cheie». H в первой слышима, во второй входит в сочетание. Выпишите слово, где h не отдельное придыхание. undefined ["cheie"]
+cc6b68c G.A2.04.retention.lectura-aplicata Знакомая ищет конкретного человека. Дополните одним словом «Ana îl caută ___ Paul». undefined ["pe"]
+cc6b68c G.B2.23.control.01 Восстановите фрагмент для указанного смысла вместо формы «amânăm»: Am putea ___ partea opțională. Мы могли бы отложить необязательную часть. Используйте краткий инфинитив a amâna. ["amâna"]
+cc6b68c G.B2.23.control.11 Нельзя гарантировать результат. Вставьте инфинитив: Nu putem ___ succesul. Используйте a garanta. Сформулировать уступку и предел гарантии ["garanta"]
+cc6b68c G.B2.23.retention.02 Вернитесь к правилу без подсказок и дополните: Nu putem ___ acel termen. Не можем гарантировать такой срок. Используйте краткий инфинитив a garanta. ["garanta"]
+first six control + retention {"n":9,"retained":1,"display":"credited","practice":{"practiceAnswered":0,"practiceTotal":20,"practiceComplete":false},"goals":[[true,true],[true,true],[true,true]],"answers":["documentului","coincid","nu precizează","de","că","limitele","analizei","Pe baza ambelor texte","deschisă"]}
+direct 9 {"n":9,"retained":1,"display":"credited","practice":{"practiceAnswered":0,"practiceTotal":20,"practiceComplete":false},"goals":[[true,true],[true,true],[true,true]],"answers":["documentului","coincid","nu precizează","autorul sugerează","criterii diferite","câte","deschisă","analizei","Ambele"]} ["G.B2.26.control.01","G.B2.26.control.02","G.B2.26.control.03","G.B2.26.control.09","G.B2.26.control.10","G.B2.26.control.11","G.B2.26.retention.04","G.B2.26.retention.05","G.B2.26.retention.06"]
+9 {"n":9,"retained":1,"display":"credited","practice":{"practiceAnswered":0,"practiceTotal":20,"practiceComplete":false},"goals":[[true,true],[true,true],[true,true]],"answers":["documentului","coincid","nu precizează","autorul sugerează","criterii diferite","câte","analizei","Pe baza ambelor texte","deschisă"]} ["G.B2.26.control.01","G.B2.26.control.02","G.B2.26.control.03","G.B2.26.control.09","G.B2.26.control.10","G.B2.26.control.11","G.B2.26.retention.05","G.B2.26.retention.01","G.B2.26.retention.04"]
+6 {"n":6,"retained":1,"display":"credited","practice":{"practiceAnswered":0,"practiceTotal":20,"practiceComplete":false},"goals":[[true,true],[true,true],[true,true]],"answers":["documentului","coincid","nu precizează","analizei","Pe baza ambelor texte","deschisă"]}
+minimal: 720 120
+{"done":false,"completed":1,"minutesDone":2,"minutesRemaining":12,"plan":[{"title":"Повторение","detail":"На сегодня всё повторено","minutes":0,"done":true,"destination":{"page":"review"}},{"title":"Урок «Слово, фраза и предложение»","minutes":12,"done":false,"destination":{"page":"learn","id":"G.A0.01"}}]}
+{"done":false,"completed":119,"minutesDone":179,"minutesRemaining":12,"plan":[{"title":"Повторение","detail":"На сегодня всё повторено","minutes":0,"done":true,"destination":{"page":"review"}},{"title":"Урок «Интеграция B2: самостоятельный проект и проверка переноса»","minutes":12,"done":false,"destination":{"page":"learn","id":"G.B2.32"}}]}
+{"done":true,"completed":120,"minutesDone":180,"minutesRemaining":0,"plan":[{"title":"Повторение","detail":"На сегодня всё повторено","minutes":0,"done":true,"destination":{"page":"review"}}]}
+pools {"2":191,"3":164,"4":4,"6":1}
+early [360,120] [169,120]
+1 G.B2.26.control.02 true - 2026-01-02T10:00:10.001Z [{"mode":"retention","due":"2026-01-02T10:00:10.001Z","reason":"due"}]
+2 G.B2.26.retention.01 true 2026-01-02T10:00:10.001Z 2026-01-09T10:00:10.003Z [{"mode":"retention","due":"2026-01-09T10:00:10.003Z","reason":"due"}]
+3 G.B2.26.retention.06 true 2026-01-02T10:00:10.001Z 2026-01-24T10:00:10.005Z [{"mode":"retention","due":"2026-01-24T10:00:10.005Z","reason":"due"}]
+4 G.B2.26.o2.recovery true 2026-01-02T10:00:10.001Z 2026-01-25T10:00:10.007Z [{"mode":"retention","due":"2026-03-04T22:00:00.000Z","reason":"maintenance"}]
+{"met":true,"eligible":2,"sessions":[["r1",true,60,"teacher-reported",1],["r2",true,60,"teacher-reported",1]]}
+{"met":false,"eligible":1,"sessions":[["r1",true,60,"self",2],["r2",true,60,"teacher-reported",1]]}
+{"met":true,"eligible":2,"sessions":[["r1",true,60,"teacher-reported",3],["r2",true,60,"teacher-reported",1]]}
+{"met":false,"eligible":1,"sessions":[["preview",true,null,null,0],["r1",false,60,"teacher-reported",1],["r2",true,60,"teacher-reported",1],["retry",false,60,"teacher-reported",1]]}
+{"met":false,"eligible":1,"sessions":[["preview",true,null,null,0],["r1",false,60,"teacher-reported",1],["r2",true,60,"teacher-reported",1],["retry",false,60,"teacher-reported",1]]}
+{"met":false,"eligible":0,"sessions":[["learning0",true,null,null,0],["learning1",true,null,null,0],["timed0",false,60,"teacher-reported",1],["timed1",false,60,"teacher-reported",1]]}
