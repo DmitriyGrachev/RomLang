@@ -12,6 +12,7 @@ import type {Navigate} from './CourseApp';
 import {RomanianAudio,NativeListeningResources} from './StudyStudio';
 import AudioRecorder from './AudioRecorder';
 import ExamScenes from './ExamScenes';
+import ExamPairPractice from './ExamPairPractice';
 import '../exam.css';
 const words=(text:string)=>(text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)??[]).length;
 const examDate=(at:string)=>new Date(at).toLocaleString('ru-RU',{timeZone:DAILY_STUDY_TIME_ZONE});
@@ -41,6 +42,7 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
   <p className="deep-lead">Прочитай незнакомые тексты, заполни пропуски и напиши ответ на письмо и аргументированное эссе. В каждом из трёх разделов можно набрать 20 баллов.</p>
   <div className="exam-format">{examProfile.parts.map((p,i)=><div key={p.id}><strong>{p.title}</strong><span>{p.minutes} мин · {['20 вопросов','50 вопросов','2 текста'][i]}</span></div>)}</div>
   <ExamSample/>
+  <ExamPairPractice/>
   <section className="exam-readiness"><ShieldCheck size={27}/><div>
    <h2>Самостоятельный результат</h2>
    <strong>{ready.remaining ? `Осталось новых независимых вариантов — ${ready.remaining}.` : 'Новых вариантов нет.'}</strong>
