@@ -4,6 +4,7 @@ import {ArrowLeft,ArrowRight,Clock,FileText,ShieldCheck} from 'lucide-react';
 import {examPapers,examProfile,examSample,fullExamPapers} from '../../lib/course/exams';
 import {examActivePart,examRemaining,examScores,writtenReserveStatus,examWritingCriteria,examSpeakingCriteria} from '../../lib/course/exam-engine';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event';
+import {CLOCK_RETRY} from '../../lib/course/learning-event';
 import {gradeDeepAnswer} from '../../lib/course/deep-engine';
 import type {ExamBlock,ExamPaper,ExamSession,ExamWritingTask} from '../../lib/course/exam-types';
 import type {Learning} from './useLearning';
@@ -120,8 +121,41 @@ function ExamAttempt({session,learning,navigate,caption}:{session:ExamSession;ca
  const [now,setNow]=useState(()=>Date.now());const [error,setError]=useState('');const [confirm,setConfirm]=useState(false);const submitted=useRef('');const part=examActivePart(session);const remaining=examRemaining(session,now);const definition=session.profile.parts[session.partIndex];
  const [helpPart,setHelpPart] = useState<string>();
  const showHelp = helpPart === part;
- const send=(payload:Record<string,unknown>)=>{try{learning.send('exam',{sessionId:session.id,...payload});setError('');return true}catch(e){setError((e as Error).message);return false}};
- const complete=()=>{if(!part)return;if(send({action:'submit-part',part})){setConfirm(false);window.scrollTo({top:0,behavior:'instant'})}};
+ const [drafts, setDrafts] = useState<Record<string,string>>({});
+ const currentItems = !part ? [] : part==='writing' ? session.paper.writing : part==='speaking' ? session.paper.speaking : session.paper[part].flatMap(b=>b.items);
+ const unsent = currentItems.filter(item => Object.hasOwn(drafts, item.id));
+ const answers = unsent.length ? {...session.answers, ...drafts} : session.answers;
+ const send = (payload: Record<string,unknown>) => {
+  try {
+   learning.send('exam', {sessionId:session.id, ...payload});
+   setError('');
+   return true;
+  } catch (e) {
+   const message = (e as Error).message;
+   if (message === CLOCK_RETRY && payload.action === 'answer') {
+    setDrafts(previous => ({...previous, [String(payload.itemId)]: String(payload.answer)}));
+   } else setError(message);
+   return false;
+  }
+ };
+ const answer = (itemId:string, value:string) => {
+  if (!send({action:'answer', itemId, answer:value})) return false;
+  setDrafts(previous => {
+   if (!Object.hasOwn(previous, itemId)) return previous;
+   const next = {...previous};
+   delete next[itemId];
+   return next;
+  });
+  return true;
+ };
+ const retryAnswers = () => unsent.every(item => answer(item.id, drafts[item.id]));
+ const complete = () => {
+  if (!part || (remaining !== 0 && !retryAnswers())) return;
+  if (send({action:'submit-part',part})) {
+   setConfirm(false);
+   window.scrollTo({top:0,behavior:'instant'});
+  }
+ };
  const endExpiredPart=useEffectEvent(()=>{
   if(part&&!session.submittedAt&&submitted.current!==part){
    submitted.current=part;
@@ -134,7 +168,6 @@ function ExamAttempt({session,learning,navigate,caption}:{session:ExamSession;ca
   return()=>clearInterval(timer);
  },[session.submittedAt,session.mode]);
  useEffect(()=>{if(remaining===0)endExpiredPart()},[remaining,part]);
- const answer=(itemId:string,value:string)=>send({action:'answer',itemId,answer:value});
  const reveal = async (action:'help'|'reveal') => {
   if (!send({action})) return false;
   if (await learning.whenQueued().catch(()=>false)) return true;
@@ -142,15 +175,19 @@ function ExamAttempt({session,learning,navigate,caption}:{session:ExamSession;ca
   return false;
  };
  const show = async () => {if (await reveal('help')) setHelpPart(part)};
- const currentItems=!part?[]:part==='writing'?session.paper.writing:part==='speaking'?session.paper.speaking:session.paper[part].flatMap(b=>b.items);const missing=currentItems.filter(i=>!session.answers[i.id]?.trim()).length;
+ const missing=currentItems.filter(i=>!answers[i.id]?.trim()).length;
  return <section className="deep-page exam-lab"><button className="text-button back" onClick={()=>navigate('exam-lab')}><ArrowLeft size={17}/>Все пробники</button><p className="study-context">{session.mode==='timed'?'Попытка с таймером':'Обучающий режим'} · {caption}</p><h1>{session.paper.title}</h1><div className="exam-part-steps">{session.profile.parts.map((p,i)=><span className={i===session.partIndex?'current':session.results[p.id]?'done':''} key={p.id}>{i+1}. {p.title}</span>)}</div>{session.submittedAt?<ExamResults session={session} learning={learning} reveal={()=>reveal('reveal')}/>:<>
- <div className="exam-attempt-header"><h2>{definition?.title}</h2><div className="exam-timer" aria-label={remaining===null?'Без лимита времени':'Оставшееся время'}><Clock size={18}/>{remaining===null?'Без лимита':`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`}</div></div><p className="fine-print">{session.mode==='timed'?'Время продолжает идти после ухода со страницы. По окончании часть закрывается с сохранёнными ответами; следующая начинается сразу.':'Можно остановиться и продолжить позже. Открытые пояснения учитываются как помощь.'} {learning.status==='saved'?'Ответы синхронизированы.':learning.status==='signin'?'Войди в аккаунт для сохранения между посещениями.':'Проверь индикатор сохранения перед закрытием вкладки.'}</p>
- {(part==='reading'||part==='language'||part==='listening')&&<ObjectivePart key={part} part={part} session={session} remaining={remaining} answer={answer} send={send} show={show} showHelp={showHelp}/>}
+ <div className="exam-attempt-header"><h2>{definition?.title}</h2><div className="exam-timer" aria-label={remaining===null?'Без лимита времени':'Оставшееся время'}><Clock size={18}/>{remaining===null?'Без лимита':`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`}</div></div><p className="fine-print">{session.mode==='timed'?'Время продолжает идти после ухода со страницы. По окончании часть закрывается с сохранёнными ответами; следующая начинается сразу.':'Можно остановиться и продолжить позже. Открытые пояснения учитываются как помощь.'} {unsent.length?'Есть неотправленные правки.':learning.status==='saved'?'Ответы синхронизированы.':learning.status==='signin'?'Войди в аккаунт для сохранения между посещениями.':'Проверь индикатор сохранения перед закрытием вкладки.'}</p>
+ {unsent.length > 0 && <div role="alert" className="deep-notice">
+  <p>{CLOCK_RETRY} Правки не отправлены.{session.mode==='timed' && ' По таймеру будут сданы только сохранённые ответы.'}</p>
+  <button className="button outline" disabled={remaining===0} onClick={retryAnswers}>Повторить отправку ответов</button>
+ </div>}
+ {(part==='reading'||part==='language'||part==='listening')&&<ObjectivePart key={part} part={part} session={{...session, answers}} remaining={remaining} answer={answer} send={send} show={show} showHelp={showHelp}/>}
  {part==='writing'&&<><p>Выполни обе задачи. Авторские примеры откроются после сдачи.</p>
-  {session.paper.writing.map((task,i)=><WritingTask key={task.id} task={task} index={i} value={session.answers[task.id]??''} disabled={remaining===0} onAnswer={value=>answer(task.id,value)}/>)}
+  {session.paper.writing.map((task,i)=><WritingTask key={task.id} task={task} index={i} value={answers[task.id]??''} disabled={remaining===0} onAnswer={value=>answer(task.id,value)}/>)}
   {showHelp?<p className="deep-notice">Răspundeți — ответьте адресату. Precizați — укажите точно. Dezvoltați — разверните доводы. Propuneți — предложите. Помощь отмечена в попытке.</p>:<RevealButton onClick={show} label="Пояснить румынские команды · отметить помощь"/>}
  </>}
- {part==='speaking'&&<><p>Выполни задания с преподавателем или партнёром. Для самостоятельной тренировки записывай голос; взаимодействие с реальным собеседником остаётся отдельной задачей.</p>{session.paper.speaking.map(task=><section key={task.id} className="exam-block"><h3>{task.title}</h3>{task.visual&&<ExamScenes kind={task.visual}/>}<p lang="ro">{task.prompt}</p><details className="deep-related"><summary>Вопросы партнёра</summary><ul lang="ro">{task.followUps.map(q=><li key={q}>{q}</li>)}</ul></details><label>Заметки о выполненном ответе<textarea rows={3} value={session.answers[task.id]??''} disabled={remaining===0} onChange={e=>answer(task.id,e.target.value)} placeholder="С кем говорил, что удалось объяснить, какие вопросы вызвали трудности. Это самоотчёт, не оценка качества."/></label></section>)}<AudioRecorder key={session.id} scopeId={session.paper.id} onSaved={recordingId=>{if(recordingId)send({action:'recording',recordingId})}}/></>}
+ {part==='speaking'&&<><p>Выполни задания с преподавателем или партнёром. Для самостоятельной тренировки записывай голос; взаимодействие с реальным собеседником остаётся отдельной задачей.</p>{session.paper.speaking.map(task=><section key={task.id} className="exam-block"><h3>{task.title}</h3>{task.visual&&<ExamScenes kind={task.visual}/>}<p lang="ro">{task.prompt}</p><details className="deep-related"><summary>Вопросы партнёра</summary><ul lang="ro">{task.followUps.map(q=><li key={q}>{q}</li>)}</ul></details><label>Заметки о выполненном ответе<textarea rows={3} value={answers[task.id]??''} disabled={remaining===0} onChange={e=>answer(task.id,e.target.value)} placeholder="С кем говорил, что удалось объяснить, какие вопросы вызвали трудности. Это самоотчёт, не оценка качества."/></label></section>)}<AudioRecorder key={session.id} scopeId={session.paper.id} onSaved={recordingId=>{if(recordingId)send({action:'recording',recordingId})}}/></>}
  <div className="deep-footer"><button className="button green" onClick={()=>setConfirm(true)}>Завершить {part==='language'?'языковой раздел':definition?.title.toLocaleLowerCase('ru')}<ArrowRight size={17}/></button></div>{confirm&&<div className="deep-notice" role="status"><p>{missing?`Осталось незаполненных заданий: ${missing}. Пустые ответы будут зафиксированы.`:'Все поля заполнены.'} {session.partIndex===session.profile.parts.length-1?'Ответы войдут в итог этой попытки.':'После сдачи начнётся следующая часть.'}</p><div className="button-row"><button className="button green" onClick={complete}>Зафиксировать ответы и продолжить</button><button className="button outline" onClick={()=>setConfirm(false)}>Вернуться к ответам</button></div></div>}{Object.keys(session.results).length>0&&<details className="deep-related"><summary>Результаты завершённых частей</summary><ScoreTable session={session}/></details>}
  </>}{error&&<p role="alert" className="error-text">{error}</p>}</section>
 }
