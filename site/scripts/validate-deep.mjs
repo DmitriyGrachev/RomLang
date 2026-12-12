@@ -59,6 +59,26 @@ for(const c of chapters){
  ensure(c.speaking?.prompt&&c.speaking.followUps?.length>=3&&c.speaking.rubric?.length>=4,`${base}: incomplete speaking task`);
  const minAudio={A0:25,A1:50,A2:80,B1:120,B2:180}[c.level];
  for(const [script,questions] of [['script','questions'],['transferScript','transferQuestions']]){ensure(words(c.listening?.[script]??'')>=minAudio,`${base}: ${script} too short (${words(c.listening?.[script]??'')}/${minAudio})`);ensure(c.listening?.[questions]?.length>=3&&c.listening[questions].every(q=>q.prompt&&q.answers?.length&&q.explanation),`${base}: missing listening questions`);totals[c.level].audioScripts++;}
+ for (const group of ['questions', 'transferQuestions']) {
+  for (const [index, question] of c.listening[group].entries()) {
+   const {format, frames} = question;
+   const location = base + '.listening.' + group + '[' + index + ']';
+   ensure(format === undefined || format === 'short', location + ': invalid format');
+   if (frames === undefined) continue;
+   ensure(format !== 'short', location + ': short answers cannot have frames');
+   ensure(Array.isArray(frames), location + ': expected frames array');
+   if (!Array.isArray(frames)) continue;
+   const seen = new Set();
+   for (const frame of frames) {
+    ensure(typeof frame === 'string' && /^[^{}]*\{\}[^{}]*$/u.test(frame) && frame.replace('{}', '').trim(),
+     location + ': expected nonempty frame with one {}');
+    if (typeof frame !== 'string') continue;
+    const key = normalize(frame);
+    ensure(!seen.has(key), location + ': duplicate frame ' + frame);
+    seen.add(key);
+   }
+  }
+ }
  ensure(c.listening.script!==c.listening.transferScript,`${base}: repeated listening script`);
  ensure(c.sourceIds?.length&&c.sourceIds.every(s=>sourceIds.has(s)),`${base}: unregistered source`);
 }
