@@ -13260,7 +13260,6 @@
           "prompt": "Сколько разных дней недели прямо названы для покупки и отъезда? Ответьте по-румынски.",
           "answers": [
             "două",
-            "doi",
             "2",
             "două zile",
             "2 zile",
@@ -13270,7 +13269,7 @@
             "Sunt menționate două zile, vineri și duminică."
           ],
           "format": "full",
-          "explanation": "Сверьте ответ с фрагментом: «Am vrut să verific două lucruri: locul exact și următorul pas.»"
+          "explanation": "Сверьте ответ с фрагментом: «…iar vineri vom cumpăra biletele. Nu plecăm vineri; plecarea este duminică.» Названы два дня — vineri и duminică. Zi женского рода, поэтому două zile."
         },
         {
           "prompt": "В какой день запланирована поездка?",
