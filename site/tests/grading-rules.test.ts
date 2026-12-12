@@ -494,6 +494,7 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     // Original first answers used by the seeded histories for B2.17–B2.32.
     ['G.B2.17.control.11', 'de către comisie'],
     ['G.B2.17.control.nominalizare-cereri', 'scăderea numărului de cereri'],
+    ['G.B2.17.retention.07', 'Echipa va verifica datele până miercuri.'],
     ['G.B2.18.control.03', 'am analizat-o'],
     ['G.B2.18.retention.06', 'Lor le-am explicat criteriul.'],
     ['G.B2.18.retention.07', 'repetați numele firmei'],

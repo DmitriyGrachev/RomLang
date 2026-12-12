@@ -44,9 +44,9 @@ const results: [id: string, frame: string, markers?: string[]][] = [
   ['B1.28.control.o2.2', 'N-am găsit adresa, ___ am sunat la recepție.', clauseMarkers],
   ['B2.19.practice.04', '___'],
   ['B2.19.practice.12', '___'],
-  ['B2.19.control.03', '___'],
+  ['B2.19.control.03', '___', [...resultMarkers, 'Din această cauză', 'Drept consecință']],
   ['B2.19.retention.04', '___'],
-  ['B2.19.retention.06', '___'],
+  ['B2.19.retention.06', '___', [...resultMarkers, 'În concluzie', 'Drept consecință']],
   ['B2.25.practice.04', '___'],
   ['B2.32.retention.04', '___'],
   ['B2.32.control.11', '___'],
@@ -83,6 +83,7 @@ const recall: [id: string, accepted: string[], rejected: string[]][] = [
     'Totuși', 'Cu toate acestea', 'Chiar și așa', 'Cu toate astea',
     'În ciuda acestui fapt', 'Chiar și în aceste condiții',
     'În pofida acestui fapt', 'Și totuși',
+    'În ciuda acestui lucru', 'În pofida acestui lucru', 'Și cu toate acestea',
   ], ['Prin urmare', 'De exemplu']],
   ['B2.20.retention.05', ['în privința', 'în problema', 'în chestiunea'], ['cu privire la']],
   ['B2.20.retention.07', ['dacă'], ['deoarece', 'deși']],
@@ -92,6 +93,7 @@ const recall: [id: string, accepted: string[], rejected: string[]][] = [
   ['B2.24.control.09', [
     'în legătură cu', 'cu privire la', 'referitor la', 'în ceea ce privește', 'privind', 'despre', 'privitor la',
   ], ['în privința', 'în legătură']],
+  ['B2.30.control.08', ['100%', '100 %', 'o sută la sută', 'sută la sută'], ['50%', '200 %']],
 ];
 
 function words(value: string) {
