@@ -626,6 +626,55 @@
       "note": "Есть примеры ориентиров с în fața и în spatele перед существительным."
     }
   },
+  "G.A2.32.o1": {
+    "section": "usage",
+    "example": "După Ungheni mergem la Bălți, în regiunea Nord.",
+    "genre": "Памятка для двух водителей",
+    "vocabulary": [
+      "regiune de dezvoltare",
+      "traseu din Chișinău"
+    ],
+    "transferPrompt": "Напишите по-румынски две строки для обратных рейсов из Сибиу и Бельц. Назовите все города в обратном порядке. Сравните регионы первой и второй точек каждого обратного рейса. Проверьте себя по картам R и M.",
+    "source": {
+      "title": "Национальное бюро статистики Республики Молдова · перепись 2024 года",
+      "url": "https://statistica.gov.md/ro/rezultatele-finale-ale-recensamantului-populatiei-si-locuintelor-2024-distributi-10121_62380.html",
+      "note": "В разделе о распределении населённых пунктов найдите Унгены и Бельцы и сопоставьте их с регионами развития."
+    }
+  },
+  "G.A2.32.o2": {
+    "section": "limits",
+    "example": "Pe semn văd o veveriță cu o ghindă.",
+    "genre": "Подписи к двум открыткам",
+    "vocabulary": [
+      "prognoza meteo",
+      "potecă",
+      "veveriță",
+      "arici",
+      "stejar",
+      "brad"
+    ],
+    "transferPrompt": "На открытках две тропы. Одна ведёт к реке, другая поднимается на холм. С десяти до часу обещают дождь, прогулки в 11 и в 15 длятся час. Выберите сухое время и подпишите по-румынски оба пути. У реки нарисуйте словами дерево с желудями и зверька с пушистым хвостом. Сверьте их названия с легендой.",
+    "source": {
+      "title": "Словарная статья potecă",
+      "url": "https://dexonline.ro/definitie/potecă",
+      "note": "Проверьте значение слова для узкой тропы и сравните его с общим названием дороги."
+    }
+  },
+  "G.A2.32.o3": {
+    "section": "depth",
+    "example": "Vizita este gratuită doar marți.",
+    "genre": "Ответ на объявление о прогулке",
+    "vocabulary": [
+      "rezervare",
+      "numai cu înscriere"
+    ],
+    "transferPrompt": "Прочитайте «Tur gratuit. Doar pentru grupuri de minimum patru persoane. Răspundeți până luni». Вас было пятеро, один отказался. Напишите организатору по-румынски, какое условие вы ещё выполняете, отмените одно место, подтвердите оставшиеся и укажите срок ответа. Сверьте число мест с минимумом.",
+    "source": {
+      "title": "Словарная статья rezervare",
+      "url": "https://dexonline.ro/definitie/rezervare",
+      "note": "Сопоставьте название предварительного заказа и глагол, которым вы сообщаете о бронировании."
+    }
+  },
   "G.A2.18.o1": {
     "section": "formation",
     "example": "Am nevoie de ajutor.",
