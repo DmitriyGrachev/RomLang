@@ -9,7 +9,7 @@ import {emptySnapshot} from '../lib/course/record-engine.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from '../lib/course/deep-types.ts';
 
 // Compare the historical projection explicitly. The next live attempt always
-// uses policy 2, even before a policy-2 event has reached this journal.
+// uses the current policy, even for an entirely historical journal.
 const current = {
   ...progress, ...navigation, ...queue,
   objectiveReviewSchedules: (chapter: DeepChapter, history: StudyEvidence[]) =>
@@ -167,8 +167,8 @@ test('policy 1 matches 9fd259e for thirteen histories per objective and a full p
     assert.equal(compare(chapter, full, 10).completed, 1);
     total++;
   }
-  assert.equal(pairs, 191);
-  assert.equal(total, 4800);
+  assert.equal(pairs, 187);
+  assert.equal(total, 4960);
 });
 
 test('P3-F: historical candidates do not grant admission on empty and help-only journals', () => {

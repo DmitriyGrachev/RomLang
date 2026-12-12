@@ -94,6 +94,30 @@ for (const [revision, rules] of [['6476988', undefined], ['fb2326e', 4]] as cons
   });
 }
 
+for (const chapterId of ['G.A2.29', 'G.B1.29', 'G.B2.33', 'G.B2.34'])
+test(`${chapterId} was added after both snapshots and has no archived work or valid historical keys`, () => {
+  const chapter = deepChapterMap.get(chapterId)!;
+  const server = serverCatalog().studyChapters.get(chapterId)!;
+  for (const suffix of ['writing.main', 'writing.transfer', 'speaking']) {
+    const id = chapterId + '.' + suffix;
+    assert.equal(editions.productive[id], undefined);
+    assert.equal(chapter.editionIndex?.[id], undefined);
+  }
+  for (const exercise of chapter.exercises) {
+    const exerciseId = exercise.id;
+    assert.deepEqual(editions.exercises[exerciseId], {published: null, base: null}, exerciseId);
+    for (const rules of [undefined, 2, 3, 4]) {
+      assert.equal(importAnswerKey(chapter, exercise, rules), null, exerciseId);
+      assert.equal(importAnswerKey(server, exercise, rules), null, exerciseId);
+      const attempt = event('old-rules', {
+        chapterId, exerciseId, action: 'attempt', answer: exercise.answers[0], rules, status: 'correct',
+      });
+      assert.equal(validateEvent(attempt, serverCatalog(), emptySnapshot(), 'import').payload.status, 'pending', exerciseId);
+    }
+    assert.equal(importAnswerKey(server, exercise, GRADING_RULES), exercise);
+  }
+});
+
 test('A1.22 keeps the published Ana question, base gap and current gap separate without git', () => {
   const chapterId = 'G.A1.22';
   const exerciseId = chapterId + '.control.04';

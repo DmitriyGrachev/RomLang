@@ -494,6 +494,39 @@
       "note": "Опись включает mult и puțin; см. согласование на примерах."
     }
   },
+  "G.A2.29.o1": {
+    "section": "formation",
+    "example": "Acesta este cel de-al doilea film.",
+    "genre": "Порядок выступлений",
+    "transferPrompt": "В программе выступают два хора и три группы. Напиши ведущему, что первый хор идёт сразу после второй группы, а третий номер программы нужно перенести в конец.",
+    "source": {
+      "title": "UBB · A2, §7 · порядковые числительные · с. 39",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=39",
+      "note": "Согласуй порядковое числительное с предметом, место которого называешь."
+    }
+  },
+  "G.A2.29.o2": {
+    "section": "usage",
+    "example": "Am vândut trei sute de bilete.",
+    "genre": "Отчёт о ярмарке",
+    "transferPrompt": "Для отчёта запиши словами, что гости купили 115 открыток и 230 книг, а выручка составила 1 540 леев.",
+    "source": {
+      "title": "UBB · A1, §7 · количественные числительные · с. 19",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=19",
+      "note": "От базовых форм переходим к составным числам. Правило выбора de разбираем в главе курса."
+    }
+  },
+  "G.A2.29.o3": {
+    "section": "contrasts",
+    "example": "Trenul oprește aici de două ori pe zi.",
+    "genre": "Памятка для помощников",
+    "transferPrompt": "Два помощника дежурят дважды в неделю. Попроси обоих раздать каждому по три стакана и оставить четверть сока на вечер.",
+    "source": {
+      "title": "UBB · A2, §7 · кратность действия · с. 39",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=39",
+      "note": "В описании UBB дана кратность. В этой задаче она сочетается с распределением и долями."
+    }
+  },
   "G.A2.16.o1": {
     "section": "formation",
     "example": "Nimeni nu răspunde.",

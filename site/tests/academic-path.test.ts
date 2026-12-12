@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {deepChapters} from '../lib/course/deep.ts';
+import {deepChapters, deepCounts} from '../lib/course/deep.ts';
 import {buildCoverage} from '../lib/course/coverage.ts';
 import {writingAssignment} from '../lib/course/deep-writing.ts';
 import {validateStudyPayload} from '../lib/course/deep-engine.ts';
@@ -9,7 +9,7 @@ import type {StudyEvidence} from '../lib/course/deep-types.ts';
 
 test('each published objective has an addressable route between practice, two controls and delayed transfer', () => {
   const rows=deepChapters.flatMap(chapter=>buildCoverage(chapter,[]));
-  assert.equal(rows.length,360);
+  assert.equal(rows.length,deepCounts.objectives);
   assert.equal(new Set(rows.map(row=>row.objective.id)).size,rows.length);
   assert.ok(rows.every(row=>row.practice.length && row.controls.length >= 2 && row.delayed.length));
   assert.ok(rows.every(row=>!row.independent && !row.retained));

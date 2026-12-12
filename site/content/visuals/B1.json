@@ -1512,6 +1512,131 @@
     }
   },
   {
+    "id": "V.B1.29",
+    "chapterId": "G.B1.29",
+    "kind": "decision",
+    "section": "usage",
+    "title": "Кому открыт выбор и что можно взять?",
+    "intro": "В мастерской есть три стола с материалами. Сравните правила для посетителей и для вещей.",
+    "frames": [
+      {
+        "id": "choice",
+        "label": "Право выбора",
+        "caption": "Вслушайтесь в три разных разрешения.",
+        "nodes": [
+          {
+            "id": "root",
+            "label": "Разрешение",
+            "text": "Что можно выбрать свободно?",
+            "lang": "ru",
+            "note": "Проверьте, о ком или о чём говорит организатор.",
+            "tone": "neutral"
+          },
+          {
+            "id": "person",
+            "label": "Человек",
+            "text": "Oricine poate intra.",
+            "lang": "ro",
+            "note": "Вход открыт всем.",
+            "tone": "actor"
+          },
+          {
+            "id": "thing",
+            "label": "Вещь",
+            "text": "Poți aduce orice.",
+            "lang": "ro",
+            "note": "Ограничений на материалы нет.",
+            "tone": "object"
+          },
+          {
+            "id": "set",
+            "label": "Один из трёх",
+            "text": "Alege oricare dintre mese.",
+            "lang": "ro",
+            "note": "Набор ограничен столами в мастерской.",
+            "tone": "link"
+          }
+        ],
+        "links": [
+          {
+            "from": "root",
+            "to": "person",
+            "label": "Человек"
+          },
+          {
+            "from": "root",
+            "to": "thing",
+            "label": "Вещь"
+          },
+          {
+            "from": "root",
+            "to": "set",
+            "label": "Один из трёх"
+          }
+        ],
+        "explanation": "Для лица и вещи нужны разные слова. После oricare можно уточнить набор через dintre."
+      },
+      {
+        "id": "group",
+        "label": "Условие участия",
+        "caption": "У входа появились новые правила.",
+        "nodes": [
+          {
+            "id": "role",
+            "label": "Участники",
+            "text": "Какую роль играет группа?",
+            "lang": "ru",
+            "note": "Сначала установите действие главной части.",
+            "tone": "neutral"
+          },
+          {
+            "id": "who",
+            "label": "Выполняют действие",
+            "text": "Cei care au bilete intră.",
+            "lang": "ro",
+            "note": "Входят люди с билетами.",
+            "tone": "actor"
+          },
+          {
+            "id": "to",
+            "label": "Получают материал",
+            "text": "Le dau hârtie celor care au bilete.",
+            "lang": "ro",
+            "note": "Этим же людям я выдаю бумагу.",
+            "tone": "receiver"
+          }
+        ],
+        "links": [
+          {
+            "from": "role",
+            "to": "who",
+            "label": "Выполняют действие"
+          },
+          {
+            "from": "role",
+            "to": "to",
+            "label": "Получают материал"
+          }
+        ],
+        "explanation": "Внутри обеих групп участники имеют билеты. Снаружи меняется их роль, поэтому cei сменяется формой celor."
+      }
+    ],
+    "takeaway": "Отделите свободный выбор от условия. Если условие есть, проверьте, действуют люди сами или им что-то дают.",
+    "caution": "В конструкции с dintre название набора стоит во множественном числе, хотя выбирают один вариант.",
+    "sourceIds": [
+      "doom",
+      "ubb-description",
+      "ubb-b1"
+    ],
+    "check": {
+      "prompt": "Подойдёт любой из пяти цветов. Вставьте одно местоимение. Putem folosi ___ dintre cele cinci culori.",
+      "answers": [
+        "oricare"
+      ],
+      "why": "Назван набор из пяти цветов. На выбор одного варианта указывает oricare перед dintre."
+    }
+  },
+  {
     "id": "V.B1.16",
     "chapterId": "G.B1.16",
     "kind": "relations",

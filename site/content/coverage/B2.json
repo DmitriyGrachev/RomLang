@@ -263,6 +263,39 @@
     },
     "transferPrompt": "Trei echipe noi vor primi aceeași invitație. Scrieți cui îi aparține primul răspuns și cui le trimiteți programul, folosind grupuri la genitiv și dativ, inclusiv un demonstrativ la plural."
   },
+  "G.B2.33.o1": {
+    "section": "formation",
+    "example": "Fiecăruia îi oferim o bursă.",
+    "genre": "Распределение работы",
+    "transferPrompt": "Напиши координатору, что каждому выдали схему района, одним поручили проверить адреса, другим отдали списки телефонов. Уточни, что одной из двух групп нужен переводчик.",
+    "source": {
+      "title": "UBB · B2 · неопределённые местоимения в косвенных падежах · с. 81",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=81",
+      "note": "Проверь, как меняется форма, когда речь идёт о каждом человеке и о разных частях группы."
+    }
+  },
+  "G.B2.33.o2": {
+    "section": "contrasts",
+    "example": "Îi explic oricui cere ajutor.",
+    "genre": "Записка сменщику",
+    "transferPrompt": "У архива две хранительницы. Сообщи, что ключ отдали кому-то другому и ни одной из них об этом не сказали. Объясни, почему нельзя передавать ключ кому угодно.",
+    "source": {
+      "title": "UBB · B2 · неопределённый и отрицательный адресат · с. 81",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=81",
+      "note": "Уточни, идёт ли речь о неопределённом лице или об одном из известного набора."
+    }
+  },
+  "G.B2.33.o3": {
+    "section": "interference",
+    "example": "Le povestesc alor mei despre turneu.",
+    "genre": "Семейное сообщение",
+    "transferPrompt": "Расскажи родственнику, что велосипед твоих родителей остался на даче. Напиши, что вечером ты позвонишь своим и предложишь его забрать. В обеих фразах замени название родственников местоимением.",
+    "source": {
+      "title": "UBB · B2 · притяжательные местоимения в родительном и дательном падежах · с. 81",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=81",
+      "note": "Одна форма обозначает и владельца, и получателя. Выбор значения зависит от связи со сказуемым или существительным."
+    }
+  },
   "G.B2.09.o1": {
     "section": "formation",
     "example": "Autorul ale cărui cărți le citesc vine mâine.",
@@ -427,6 +460,39 @@
       "note": "Противопоставление через ci и соотносительные союзы."
     },
     "transferPrompt": "Corectați afirmația că doar profesorii pot veni: participă și studenții. În altă frază rectificați ziua evenimentului, care va fi vineri și nu joi."
+  },
+  "G.B2.34.o1": {
+    "section": "formation",
+    "example": "Se mișcă prin atelier ca și cum ar lucra aici.",
+    "genre": "Отзыв о репетиции",
+    "transferPrompt": "Актёр впервые видит декорации, но движется так, словно прожил здесь много лет. Опиши его поведение и объясни режиссёру, какое впечатление оно производит.",
+    "source": {
+      "title": "UBB · B2 · нереальное сравнение · с. 83",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=83",
+      "note": "Отдели наблюдаемое поведение от воображаемого объяснения."
+    }
+  },
+  "G.B2.34.o2": {
+    "section": "usage",
+    "example": "Închide ușa de parcă ar ascunde ceva.",
+    "genre": "Запись в дневнике",
+    "transferPrompt": "На первой тренировке новичок держится так, будто он капитан. Опиши это впечатление, а затем расскажи, как он поздравлял команду, словно она уже выиграла турнир.",
+    "source": {
+      "title": "UBB · B2 · сравнение с de parcă · с. 83",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=83",
+      "note": "Сравни действие в момент наблюдения с предполагаемым более ранним событием."
+    }
+  },
+  "G.B2.34.o3": {
+    "section": "depth",
+    "example": "Cu cât e mai densă ceața, cu atât înaintăm mai încet.",
+    "genre": "Комментарий к опросу",
+    "transferPrompt": "Участники, которые чаще ездят на велосипеде, реже опаздывают. Вырази зависимость одной фразой с двумя сравнительными частями. Затем назови ещё одно возможное объяснение наблюдения.",
+    "source": {
+      "title": "UBB · B2 · парные конструкции · с. 84",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=84",
+      "note": "Свяжи два изменения по степени. Наблюдаемая связь сама по себе не доказывает причину."
+    }
   },
   "G.B2.14.o1": {
     "section": "formation",

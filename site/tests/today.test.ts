@@ -338,7 +338,7 @@ test('the B2 count and label require delayed confirmation of all objectives', ()
     const data = view({ ...emptySnapshot(), study: [...study] });
     assert.equal(completedChapterCount(projection.chapters, study, now), expected);
     assert.equal(data.completed, expected);
-    assert.match(render(data).replaceAll('<!-- -->', ''), new RegExp(`Формы закреплены в <strong[^>]*>${expected} из 120</strong> глав`));
+    assert.match(render(data).replaceAll('<!-- -->', ''), new RegExp(`Формы закреплены в <strong[^>]*>${expected} из ${deepChapters.length}</strong> глав`));
   }
 });
 
@@ -399,7 +399,7 @@ test('replaying a saved portion preserves historical grades and counts a duplica
 });
 
 test('a completed chapter only closes the day when the portion is complete', () => {
-  for (const count of [1, 119, 120]) {
+  for (const count of [1, deepChapters.length - 1, deepChapters.length]) {
     const ids = new Set(projection.chapters.slice(0, count).map(chapter => chapter.id));
     const study = retainedStudy().filter(event => ids.has(event.chapterId) && !event.id.endsWith('.1'))
       .map(event => ({ ...event, at: event.mode === 'retention' ? '2026-01-02T10:00:00Z' : '2026-01-01T10:00:00Z' }));
@@ -408,12 +408,12 @@ test('a completed chapter only closes the day when the portion is complete', () 
     const data = view(snapshot, new Date('2026-01-02T11:00:00Z'));
     assert.equal(data.completed, count);
     assert.equal(data.done, count > 1);
-    assert.equal(data.allRetained, count === 120);
+    assert.equal(data.allRetained, count === deepChapters.length);
     assert.equal(data.minutesRemaining === 0, count > 1);
     assert.equal(data.plan.every(item => item.done), count > 1);
     if (count === 1) assert.ok(data.plan.some(item => item.title === 'Формы закреплены'));
-    assert.equal(render(data).includes('Формы всех глав закреплены'), count === 120);
-    if (count < 120) {
+    assert.equal(render(data).includes('Формы всех глав закреплены'), count === deepChapters.length);
+    if (count < deepChapters.length) {
       assert.equal(data.next?.optional, count > 1);
       assert.equal(view(snapshot, new Date('2026-01-03T11:00:00Z')).done, false);
     }
@@ -448,7 +448,7 @@ test('a completed plan with an empty Review screen opens the practice hub', asyn
     new Set(practiceExerciseMap.keys())), now);
   assert.deepEqual(sources, { due: [], errors: [], fresh: [] });
   const data = view(snapshot);
-  assert.equal(data.completed, 120);
+  assert.equal(data.completed, deepChapters.length);
   assert.equal(data.done, true);
   const { container, root, close } = todayRoot();
   const destinations: string[] = [];
@@ -739,9 +739,9 @@ test('the goal includes earned work alongside the remaining plan', () => {
   assert.equal(data.minutes, data.plan[1].minutes + 1);
 });
 
-test('opening Today loads zero chapters for a new learner and for a learner with 120 views', async () => {
+test('opening Today loads zero chapters for a new learner and for a learner with views of every chapter', async () => {
   const history = projection.chapters.map(chapter => visit(chapter));
-  assert.equal(history.length, 120);
+  assert.equal(history.length, deepChapters.length);
   for (const study of [[], history]) {
     const { client, chapterLoads } = fixture();
     const content = await loadTodayContent(request(study), client);

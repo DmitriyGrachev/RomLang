@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
+import {deepChapterMap, deepChapters, deepCounts} from '../lib/course/deep.ts';
+import {importAnswerKey} from '../lib/course/editions.ts';
+import {exportPage, importEvents} from '../lib/course/learning-io.ts';
+import {MemoryLearningStore} from '../lib/course/learning-store.ts';
+import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import {DEEP_VERSION, familiarCheckAt, nextStudyReview, objectiveProgress, retentionAccess, retentionReadyAt, retentionSeries, validateStudyPayload} from '../lib/course/deep-engine.ts';
 import {completedChapterCount} from '../lib/course/next-action.ts';
 import type {StudyEvidence} from '../lib/course/deep-types.ts';
@@ -23,6 +27,99 @@ const jan = (day: number) => new Date(Date.UTC(2026, 0, day, 10)).toISOString();
 const state = (events: LearningEvent[]) => reduceEvents(events, catalog);
 const progress = (events: LearningEvent[]) => objectiveProgress(chapter, state(events).study)[1];
 
+test('A2.29 requires a Romanian fraction after recognizing the number of guests', () => {
+  const chapterId = 'G.A2.29';
+  const numbers = deepChapterMap.get(chapterId)!;
+  for (const answer of ['4', 'un sfert', 'o pătrime']) {
+    const history: StudyEvidence[] = [];
+    for (const [suffix, text] of [['control.12', '2'], ['retention.10', answer]]) {
+      const at = jan(history.length + 1);
+      const payload = validateStudyPayload({
+        action: 'attempt', chapterId, exerciseId: chapterId + '.' + suffix, answer: text,
+      }, deepChapterMap, history, at);
+      history.push({...payload, at, id: suffix} as StudyEvidence);
+    }
+    assert.equal(history[0].status, 'correct');
+    assert.equal(history[1].status, answer === '4' ? 'incorrect' : 'correct');
+    assert.equal(objectiveProgress(numbers, history).find(o => o.id === chapterId + '.o3')!.retained, answer !== '4');
+  }
+});
+
+test('new delayed families cannot admit an old control from a stale tab during cooldown', async () => {
+  let affected = 0;
+  for (const current of deepChapters) {
+    const original = current.exercises.filter(item => importAnswerKey(current, item, 4) !== null);
+    if (!original.length) continue;
+    const before = {...current, exercises: original};
+    for (const {id} of current.objectives) {
+      const additions = current.exercises.filter(item => item.mode === 'retention'
+        && item.objectiveId === id && !original.includes(item));
+      if (!additions.length) continue;
+      affected++;
+      assert.ok(additions.every(item => item.sinceSchedulePolicy === 3), id);
+      const pool = original.filter(item => item.objectiveId === id);
+      const first = pool.find(item => item.mode === 'control')!;
+      const second = pool.find(item => item.mode === 'control' && item.familyId !== first.familyId)!;
+      const [delayed, ...others] = pool.filter(item => item.mode === 'retention');
+      const events: LearningEvent[] = [];
+      function record(item: typeof first, day: number, hint = false, wrong = false) {
+        const action = hint ? {action: 'help', targetId: item.id}
+          : {action: 'attempt', exerciseId: item.id, answer: wrong ? 'eroare' : item.answers[0]};
+        const receipt = validateEvent({id: item.id, at: jan(day), type: 'study',
+          payload: {chapterId: current.id, ...action}}, catalog, state(events));
+        if (!hint) receipt.payload.schedulePolicy = 2;
+        events.push(receipt);
+      }
+      record(first, 1);
+      record(delayed, 2);
+      for (const item of others) record(item, 9, true);
+      record(second, 10, false, true);
+      const saved = state(events).study;
+      const prior = objectiveProgress(before, saved).find(o => o.id === id)!;
+      assert.equal(prior.retained, true, id);
+      assert.deepEqual(objectiveProgress(current, saved).find(o => o.id === id), prior, id);
+      const source = new MemoryLearningStore();
+      await source.commit('old', 0, events.map(event => ({event, key: {at: event.at, createdAt: event.at, id: event.id}})));
+      const backup = await exportPage(source, 'old', {limit: 100});
+      const restored = new MemoryLearningStore();
+      const result = await importEvents(restored, 'new', catalog, backup.events, jan(11));
+      assert.equal(result.accepted, events.length, id);
+      const progressAfter = (study: StudyEvidence[]) => {
+        const o = objectiveProgress(current, study).find(o => o.id === id)!;
+        return {independent: o.independent, retained: o.retained, credited: o.evidence.map(e => e.id),
+          policies: study.filter(e => e.action === 'attempt').map(e => e.schedulePolicy),
+          due: nextStudyReview(current.id, study, current, Date.parse(jan(11)))};
+      };
+      const imported = (await getStateV2(restored, 'new', catalog)).envelope.state.study;
+      assert.deepEqual(progressAfter(imported), progressAfter(saved), id);
+      const late = new MemoryLearningStore();
+      await importEvents(late, 'late', catalog, backup.events.filter(e => e.payload.action !== 'help'), jan(11));
+      await importEvents(late, 'late', catalog, backup.events.filter(e => e.payload.action === 'help'), jan(12));
+      const reordered = (await getStateV2(late, 'late', catalog)).envelope.state.study;
+      assert.deepEqual(progressAfter(reordered), progressAfter(saved), id + ' late');
+      const addition = additions[0];
+      const fresh = {...events.at(-1)!, id: addition.id, at: jan(13),
+        payload: {...events.at(-1)!.payload, exerciseId: addition.id, answer: 'eroare', status: 'correct'}};
+      const importedNew = await importEvents(restored, 'new', catalog, [fresh], jan(14));
+      assert.equal(importedNew.accepted, 1, id);
+      const last = (await getStateV2(restored, 'new', catalog)).envelope.state.study.find(e => e.id === addition.id)!;
+      assert.equal(last.schedulePolicy, 3, id);
+      assert.equal(last.status, 'incorrect', id);
+      // The next live attempt has the new pool, even if the client supplies an old stamp.
+      const stale = events.pop()!;
+      const live = validateEvent(stale, catalog, state(events));
+      assert.equal(live.payload.schedulePolicy, 3);
+      const delivery = await postEventsV2(source, 'old', catalog, {
+        baseRevision: backup.revision, events: [{...stale, id: 'submitted-again'}],
+      }, jan(12));
+      assert.equal(delivery.accepted[0].payload.schedulePolicy, 3, id);
+      const next = state([...events, live]).study;
+      assert.equal(objectiveProgress(current, next).find(o => o.id === id)!.retained, false, id);
+    }
+  }
+  assert.equal(affected, 19);
+});
+
 function answer(events: LearningEvent[], suffix: string, at: string, wrong = false) {
   const item = chapter.exercises.find(item => item.id === chapter.id + '.' + suffix)!;
   const payload = {
@@ -30,7 +127,7 @@ function answer(events: LearningEvent[], suffix: string, at: string, wrong = fal
     answer: wrong ? 'eroare' : item.answers[0], schedulePolicy: 1,
   };
   const event = validateEvent({id: item.id + at.slice(0, 10), type: 'study', at, payload}, catalog, state(events));
-  assert.equal(event.payload.schedulePolicy, 2);
+  assert.equal(event.payload.schedulePolicy, 3);
   return event;
 }
 
@@ -174,7 +271,7 @@ test('a late family exposure invalidates a stale reassessment without rewriting 
   assert.equal(state(merged).study.find(event => event.id === repeat.id)?.status, 'correct');
 });
 
-test('none of the 360 objectives offers a fresh second check on the following day', () => {
+test('none of the objectives offers a fresh second check on the following day', () => {
   let count = 0;
   for (const chapter of deepChapters) for (const {id} of chapter.objectives) {
     const history: StudyEvidence[] = [];
@@ -191,7 +288,7 @@ test('none of the 360 objectives offers a fresh second check on the following da
     assert.equal(practiceItems(chapter, 'retention', history, id, Date.parse(jan(9)))[0]?.mode, 'retention', id);
     count++;
   }
-  assert.equal(count, 360);
+  assert.equal(count, deepCounts.objectives);
 });
 
 const reviewCatalog = {wordIds: new Set<string>(), studyChapters: deepChapterMap};
@@ -203,7 +300,7 @@ function hint(events: LearningEvent[], suffix: string, at: string) {
   }, catalog, state(events));
 }
 
-test('P1-2/P2-E: a stale recovery answer starts a cooldown without changing the nominal date in all 191 two-family objectives', () => {
+test('P1-2/P2-E: a stale recovery answer starts a cooldown without changing the nominal date in all two-family objectives', () => {
   let count = 0;
   for (const chapter of deepChapters) for (const {id} of chapter.objectives) {
     const candidates = chapter.exercises.filter(item => item.mode === 'retention' && item.objectiveId === id);
@@ -245,7 +342,7 @@ test('P1-2/P2-E: a stale recovery answer starts a cooldown without changing the 
     assert.deepEqual(evidence(state([...merged, due]).study), evidence(expected.study), id);
     count++;
   }
-  assert.equal(count, 191);
+  assert.equal(count, 187);
 });
 
 test('P1-3: late hints block first credit and spaced successes or failures without rewriting grades', () => {

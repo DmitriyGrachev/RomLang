@@ -10,7 +10,7 @@ import {gapWord} from '../../lib/course/gap-word.ts';
 import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair, theoryScreens} from '../../lib/course/lesson-steps.ts';
-import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonStorageKey,
+import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonCheckpointKey,
   lessonReportBudget, missingLessonAnswer, prepareLessonReport, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
   lessonExposureKey, lessonRepairs, readLessonExposure, saveLessonExposure, shouldKeepLessonCheckpoint,
   type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
@@ -111,7 +111,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
 }) {
   const {chapter, coverage, visuals, sources} = bundle;
   const {accountScope, lookupReceipts, send, sendPrepared, status, hasPending, pendingEventIds, snapshot} = learning;
-  const [storageKey] = useState(() => lessonStorageKey(accountScope, chapter.id, bundle));
+  const [storageKey] = useState(() => lessonCheckpointKey(accountScope, chapter.id, bundle));
   const exposureKey = lessonExposureKey(accountScope, chapter.id);
   // Stable choice positions let an editable choice survive journal updates and reopen.
   const base = useMemo(() => buildLessonSteps(chapter, [], coverage), [chapter, coverage]);

@@ -907,6 +907,86 @@
     ]
   },
   {
+    "id": "V.B2.33",
+    "chapterId": "G.B2.33",
+    "kind": "relations",
+    "section": "formation",
+    "title": "Одни и те же люди в двух ролях",
+    "intro": "Проследите, с каким словом связано alor mei. Родных можно назвать владельцами вещи или получателями сообщения.",
+    "frames": [
+      {
+        "id": "genitive",
+        "label": "Чей сад?",
+        "caption": "Grădina alor mei înflorește.",
+        "nodes": [
+          {
+            "id": "head",
+            "label": "Предмет",
+            "text": "Grădina",
+            "lang": "ro",
+            "note": "У названия сада есть зависимая группа владельцев.",
+            "tone": "object"
+          },
+          {
+            "id": "family",
+            "label": "Владельцы",
+            "text": "alor mei",
+            "lang": "ro",
+            "note": "Сад принадлежит родителям рассказчика.",
+            "tone": "actor"
+          }
+        ],
+        "links": [
+          {
+            "from": "head",
+            "to": "family",
+            "label": "чей сад"
+          }
+        ],
+        "explanation": "Сочетание после названия сада отвечает на вопрос о принадлежности. Здесь нужен родительный падеж."
+      },
+      {
+        "id": "dative",
+        "label": "Кому звонят?",
+        "caption": "Le telefonez alor mei.",
+        "nodes": [
+          {
+            "id": "head",
+            "label": "Действие",
+            "text": "Le telefonez",
+            "lang": "ro",
+            "note": "Краткое le указывает на нескольких получателей звонка.",
+            "tone": "action"
+          },
+          {
+            "id": "family",
+            "label": "Адресат",
+            "text": "alor mei",
+            "lang": "ro",
+            "note": "Родные получают звонок.",
+            "tone": "receiver"
+          }
+        ],
+        "links": [
+          {
+            "from": "head",
+            "to": "family",
+            "label": "кому звоню"
+          }
+        ],
+        "explanation": "Глагол звонка требует дательного падежа. Восстановите полную форму părinților mei."
+      }
+    ],
+    "takeaway": "Сначала найдите главное слово, затем задайте вопрос к группе, обозначающей близких.",
+    "caution": "Вторая часть сочетания согласуется с опущенным названием людей. Род слова grădina на неё не влияет.",
+    "sourceIds": [
+      "ubb-b2",
+      "cefr",
+      "doom",
+      "roexam"
+    ]
+  },
+  {
     "id": "V.B2.09",
     "chapterId": "G.B2.09",
     "kind": "relations",
@@ -1479,6 +1559,118 @@
       "doom",
       "roexam"
     ]
+  },
+  {
+    "id": "V.B2.34",
+    "chapterId": "G.B2.34",
+    "kind": "decision",
+    "section": "usage",
+    "title": "Что мы узнали на пробной экскурсии?",
+    "intro": "Сопоставьте поведение гида и наблюдения за посетителями.",
+    "frames": [
+      {
+        "id": "guide",
+        "label": "Впечатление",
+        "caption": "Гид уверенно ведёт группу в темноте.",
+        "nodes": [
+          {
+            "id": "moment",
+            "label": "Ориентир",
+            "text": "Когда происходит действие?",
+            "lang": "ru",
+            "note": "Смотрите на гида в момент экскурсии.",
+            "tone": "neutral"
+          },
+          {
+            "id": "now",
+            "label": "Сейчас",
+            "text": "Merge ca și cum ar ști drumul.",
+            "lang": "ro",
+            "note": "Словно знает дорогу.",
+            "tone": "actor"
+          },
+          {
+            "id": "before",
+            "label": "До экскурсии",
+            "text": "Merge ca și cum ar fi fost aici.",
+            "lang": "ro",
+            "note": "Будто уже бывал здесь.",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "moment",
+            "to": "now",
+            "label": "Сейчас"
+          },
+          {
+            "from": "moment",
+            "to": "before",
+            "label": "До экскурсии"
+          }
+        ],
+        "explanation": "В первом случае предполагаем знание пути сейчас, во втором воображаем прежний визит. С любой из трёх связок время показывает форма глагола."
+      },
+      {
+        "id": "visits",
+        "label": "Зависимость",
+        "caption": "Сравниваем несколько экскурсий.",
+        "nodes": [
+          {
+            "id": "scale",
+            "label": "Размер группы",
+            "text": "Что меняется вместе с ним?",
+            "lang": "ru",
+            "note": "Сравните длительность и громкость.",
+            "tone": "neutral"
+          },
+          {
+            "id": "duration",
+            "label": "Дольше",
+            "text": "Cu cât grupul e mai mare, cu atât turul durează mai mult.",
+            "lang": "ro",
+            "note": "У больших групп маршрут занимает больше времени.",
+            "tone": "link"
+          },
+          {
+            "id": "volume",
+            "label": "Тише",
+            "text": "Cu cât grupul e mai mic, cu atât ghidul vorbește mai încet.",
+            "lang": "ro",
+            "note": "С маленькой группой гид говорит тише.",
+            "tone": "actor"
+          }
+        ],
+        "links": [
+          {
+            "from": "scale",
+            "to": "duration",
+            "label": "Дольше"
+          },
+          {
+            "from": "scale",
+            "to": "volume",
+            "label": "Тише"
+          }
+        ],
+        "explanation": "В первом наблюдении растут размер группы и длительность тура. Во втором вместе с числом участников уменьшается громкость голоса."
+      }
+    ],
+    "takeaway": "В сравнении найдите момент наблюдения. В зависимости выделите обе шкалы.",
+    "caution": "На длительность экскурсии может влиять и выбранный маршрут.",
+    "sourceIds": [
+      "ubb-b2",
+      "doom",
+      "essential-grammar"
+    ],
+    "check": {
+      "prompt": "Завершите связь двух показателей. Чем длиннее маршрут, тем чаще остановки. Cu cât traseul e mai lung, ___ facem mai des pauze.",
+      "answers": [
+        "cu atât"
+      ],
+      "why": "Вторая часть показывает, как с ростом длины пути меняется частота остановок. Её открывает cu atât."
+    }
   },
   {
     "id": "V.B2.14",

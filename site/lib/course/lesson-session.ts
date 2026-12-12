@@ -17,6 +17,7 @@ import {DEEP_VERSION} from './deep-grading.ts';
 import type {StudyEvidence} from './deep-types.ts';
 import {orderedOptions} from './exercise-order.ts';
 import {newLearningEvent} from './learning-event.ts';
+import {lessonEditions} from './lesson-editions.ts';
 import {lessonRepair, type LessonStep} from './lesson-steps.ts';
 import {needsStudyRepair} from './study-session-core.ts';
 import type {LearningEvent} from './types.ts';
@@ -119,11 +120,26 @@ export function rejectedLessonDraft(step: PracticeStep, receipt: StudyEvidence):
   return {...emptyLessonDraft, answer, selected, retryAssisted: true};
 }
 
+function storageKey(scope: string | null, chapterId: string, hash: string, length: number) {
+  return `romana-lesson-v2:${JSON.stringify([scope, chapterId, hash, length])}`;
+}
+
 export function lessonStorageKey(accountScope: string | null, chapterId: string, bundle: object) {
   const content = JSON.stringify(bundle);
   let hash = 2166136261;
   for (let i = 0; i < content.length; i++) hash = Math.imul(hash ^ content.charCodeAt(i), 16777619);
-  return `romana-lesson-v2:${JSON.stringify([accountScope, chapterId, (hash >>> 0).toString(16), content.length])}`;
+  return storageKey(accountScope, chapterId, (hash >>> 0).toString(16), content.length);
+}
+
+type CheckpointKey = string | {current: string; previous: string; oldSteps: number};
+
+export function lessonCheckpointKey(scope: string | null, chapterId: string, bundle: object): CheckpointKey {
+  const current = lessonStorageKey(scope, chapterId, bundle);
+  const pair = lessonEditions.get(chapterId);
+  if (!pair) return current;
+  const [oldHash, oldLength, hash, length, oldSteps] = pair;
+  if (current !== storageKey(scope, chapterId, hash, length)) return current;
+  return {current, previous: storageKey(scope, chapterId, oldHash, oldLength), oldSteps};
 }
 
 export function lessonExposureKey(accountScope: string | null, chapterId: string) {
@@ -236,9 +252,17 @@ export function lessonRepairs(steps: readonly LessonStep[], ids: readonly string
   return ids.map(id => ({...practice.get(id)!, id: `${id}:repair`, repair: true}));
 }
 
-export function readLessonSession(scope: string | null, key: string, steps: readonly LessonStep[], chapterId: string): LessonSession | undefined {
+export function readLessonSession(scope: string | null, key: CheckpointKey, steps: readonly LessonStep[], chapterId: string): LessonSession | undefined {
   try {
-    const raw = scope ? window.sessionStorage.getItem(key) : guestDrafts.get(key);
+    const current = typeof key === 'string' ? key : key.current;
+    const raw = scope ? window.sessionStorage.getItem(current) : guestDrafts.get(current);
+    if (raw == null && typeof key !== 'string' && key.oldSteps < steps.length) {
+      // Validate against the original queue, including its repair steps. Only
+      // the repairs and summary move when new practice is appended.
+      const saved = readLessonSession(scope, key.previous, steps.slice(0, key.oldSteps), chapterId);
+      if (!saved || saved.index < key.oldSteps) return saved;
+      return {...saved, index: saved.index + steps.length - key.oldSteps};
+    }
     // Per step: the attempt, quote and question plus the prepared payload, with JSON escaping.
     if (!raw || raw.length > 100_000 + steps.length * 2 * 74_000) return;
     const saved = JSON.parse(raw) as LessonSession & {draft?: unknown};
@@ -366,15 +390,22 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
   return {session, steps, attempts, unconfirmedAttempts, rejected, savedReports};
 }
 
-export function saveLessonSession(scope: string | null, key: string, session?: LessonSession) {
+export function saveLessonSession(scope: string | null, key: CheckpointKey, session?: LessonSession) {
   try {
+    const current = typeof key === 'string' ? key : key.current;
     if (!session) {
-      if (scope) window.sessionStorage.removeItem(key);
-      else guestDrafts.delete(key);
+      if (scope) window.sessionStorage.removeItem(current);
+      else guestDrafts.delete(current);
     } else {
       const value = JSON.stringify(session);
-      if (scope) window.sessionStorage.setItem(key, value);
-      else guestDrafts.set(key, value);
+      if (scope) window.sessionStorage.setItem(current, value);
+      else guestDrafts.set(current, value);
+    }
+    // Keep the previous copy on quota errors. A completed or restarted lesson
+    // must not reopen an earlier draft on the next visit.
+    if (typeof key !== 'string') {
+      if (scope) window.sessionStorage.removeItem(key.previous);
+      else guestDrafts.delete(key.previous);
     }
   } catch {
     // As in PracticeRun, storage failure does not interrupt the current run.

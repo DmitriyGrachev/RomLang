@@ -3,7 +3,7 @@ import {checkReadyAt, compareContacts, effectiveAttempts, familiarWait, firstFam
 import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
 
 type ObjectiveChapter = {id: string; objectives: readonly Pick<DeepChapter['objectives'][number], 'id' | 'label'>[]};
-type CheckItem = Pick<DeepExercise, 'id' | 'objectiveId' | 'familyId' | 'mode'>;
+type CheckItem = Pick<DeepExercise, 'id' | 'objectiveId' | 'familyId' | 'mode' | 'sinceSchedulePolicy'>;
 type CheckChapter = {exercises: readonly CheckItem[]};
 type Projection = ReturnType<typeof chapterHistory>;
 type Progress = ReturnType<typeof retentionSchedule>;
@@ -12,11 +12,13 @@ function chapterHistory(history: readonly StudyEvidence[], chapterId: string, ch
   const unique = new Map<string, StudyEvidence>();
   const families = new Map(chapter?.exercises?.map(e => [e.id, e.familyId]));
   const delayed = new Map<string, string[]>();
+  const delayedSince = new Map<string, number>();
   for (const item of chapter?.exercises ?? []) {
     if (item.mode !== 'retention') continue;
     const goal = delayed.get(item.objectiveId) ?? [];
     goal.push(item.familyId);
     delayed.set(item.objectiveId, goal);
+    delayedSince.set(item.familyId, Math.min(delayedSince.get(item.familyId) ?? Infinity, item.sinceSchedulePolicy ?? 1));
   }
   for (const e of history) {
     if (e.chapterId !== chapterId) continue;
@@ -28,7 +30,7 @@ function chapterHistory(history: readonly StudyEvidence[], chapterId: string, ch
   for (const e of contacts) {
     if (e.exerciseId && e.familyId && !families.has(e.exerciseId)) families.set(e.exerciseId, e.familyId);
   }
-  const {attempts, last, delayedAt} = effectiveAttempts(contacts, families, delayed);
+  const {attempts, last, delayedAt} = effectiveAttempts(contacts, families, delayed, delayedSince);
   const byGoal = new Map<string, StudyEvidence[]>();
   for (const e of attempts) {
     if (!e.objectiveId) continue;

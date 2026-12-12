@@ -119,7 +119,14 @@ function practiceBatches(items: DeepExercise[], gaps: number) {
 
 export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEvidence[], coverage: Record<string, CoverageLink> = {}, choiceSeed = history.length): LessonStep[] {
   const authored = chapter.exercises.filter(item => item.mode === 'practice');
-  const batches = practiceBatches(authored, chapter.sections.length - 1);
+  // Saved checkpoints use positions. Keep the existing batches (including
+  // earlier interleaved revisions) and put subsequent additions after them.
+  const firstAddition = authored.findIndex(item => {
+    const entry = chapter.editionIndex?.[item.id];
+    return (item.practiceRevision ?? 1) > 1 && entry && 'base' in entry && entry.base === null;
+  });
+  const boundary = firstAddition > 0 ? firstAddition : authored.length;
+  const batches = practiceBatches(authored.slice(0, boundary), chapter.sections.length - 1);
   const links = chapter.objectives.map(objective => coverage[objective.id]).filter(link => link !== undefined);
   const makePractice = (exercise: DeepExercise): LessonStep => ({
     kind: 'practice', id: exercise.id, exercise, repair: false,
@@ -150,6 +157,7 @@ export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEv
   // Keep the theory card cadence and the authored spacing when regrouping would leak a key.
   let index = 0;
   const ordered = revealsAnswer ? steps.map(step => step.kind === 'theory' ? step : makePractice(authored[index++])) : steps;
+  ordered.push(...authored.slice(boundary).map(makePractice));
   return prepareTheory(chapter, ordered, coverage);
 }
 

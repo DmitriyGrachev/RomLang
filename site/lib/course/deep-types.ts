@@ -12,6 +12,8 @@ export type DeepExercise = {
  recovery?:boolean;
  /** First practice series containing this exercise. Original items belong to series 1. */
  practiceRevision?:number;
+ /** First schedule whose delayed pool contains this new retention family. */
+ sinceSchedulePolicy?:number;
  caseSensitive?:boolean;punctuationSensitive?:boolean;
  explanation:string; hint:string;
 };

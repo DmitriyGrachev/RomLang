@@ -6,7 +6,8 @@ import {
   objectiveIntervalDays,
 } from './review-schedules.ts';
 
-export const SCHEDULE_POLICY = 2;
+// 2 introduced admission by prior contacts. 3 extends the delayed pools.
+export const SCHEDULE_POLICY = 3;
 
 const zoneOffset = new Intl.DateTimeFormat('en-CA', {
   timeZone: DAILY_STUDY_TIME_ZONE,
@@ -36,7 +37,7 @@ export function compareContacts(a: StudyEvidence, b: StudyEvidence) {
 /** Project receipts without mutating the journal or regrading an answer. */
 export function effectiveAttempts(
   contacts: readonly StudyEvidence[], families: ReadonlyMap<string, string>,
-  delayed: ReadonlyMap<string, string[]>,
+  delayed: ReadonlyMap<string, string[]>, delayedSince: ReadonlyMap<string, number>,
 ) {
   const last = new Map<string, number>();
   const delayedAt = new Map<string, number>();
@@ -48,8 +49,12 @@ export function effectiveAttempts(
     if (!family) continue;
     const at = Date.parse(e.at);
     // Admission must use the contacts before this attempt, including hints.
-    if (e.mode === 'control') {
-      delayedAt.set(e.id, firstFamilyReady(delayed.get(e.objectiveId!), last));
+    if (e.mode === 'control' && (e.schedulePolicy ?? 1) >= 2) {
+      // A family added later cannot retroactively admit a control that arrived
+      // while every delayed check in the learner's edition was cooling down.
+      const pool = delayed.get(e.objectiveId!);
+      const available = pool?.filter(id => (delayedSince.get(id) ?? 1) <= e.schedulePolicy!);
+      delayedAt.set(e.id, firstFamilyReady(available, last));
     }
     const previous = last.get(family);
     const spaced = previous !== undefined && at - previous >= familiarWait;
@@ -152,7 +157,7 @@ function applyCheck(state: ScheduleState, e: StudyEvidence, at: number, legacy: 
 }
 
 /** One objective in event time. Every credited legacy transition restores its
- * original state. Contacts in between still affect subsequent policy-2 attempts. */
+ * original state. Contacts in between still affect subsequent attempts. */
 export function retentionSchedule(
   items: readonly StudyEvidence[], now?: number, historical = false, delayedAt?: ReadonlyMap<string, number>,
 ) {

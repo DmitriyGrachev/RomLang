@@ -494,6 +494,39 @@
       "note": "Источник сопоставляет передачу утверждения, просьбы и вопроса. В задании дополнительно заданы роли и время пересказа."
     }
   },
+  "G.B1.29.o1": {
+    "section": "formation",
+    "example": "Jucăm cu aceiași băieți.",
+    "genre": "Уточнение брони",
+    "transferPrompt": "Семья хочет вернуться в ту же гостиницу, но поселиться в другом из двух корпусов. Напиши об этом администратору и попроси те же две комнаты для друзей.",
+    "source": {
+      "title": "UBB · B1 · тождество и согласование · с. 58",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=58",
+      "note": "На этой странице разбирается тождество. Контраст с другим предметом расширяет задачу."
+    }
+  },
+  "G.B1.29.o2": {
+    "section": "usage",
+    "example": "Ia oricare dintre pixuri.",
+    "genre": "Объявление о мастерской",
+    "transferPrompt": "Напиши, что прийти может любой желающий. Из трёх мастерских можно выбрать любую и принести с собой что угодно. Уточни, кто выдаёт материалы тем, кто пришёл впервые.",
+    "source": {
+      "title": "UBB · B1 · неопределённые местоимения · с. 59",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=59",
+      "note": "Различай свободный выбор лица, предмета и одного из набора."
+    }
+  },
+  "G.B1.29.o3": {
+    "section": "interference",
+    "example": "Le răspund celor care întreabă.",
+    "genre": "Благодарность участникам",
+    "transferPrompt": "Поблагодари тех, кто помог с переездом. Расскажи, что вы перевезли всё, что было в мастерской, и вернули ключ тому, кто открыл здание.",
+    "source": {
+      "title": "UBB · B1 · относительные местоимения · с. 59",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=59",
+      "note": "В разделе даны относительные конструкции. В задании связываем их с указанием на людей и с обобщением."
+    }
+  },
   "G.B1.16.o1": {
     "section": "formation",
     "example": "Dan spune: „Lucrez.” Dan spune că lucrează.",

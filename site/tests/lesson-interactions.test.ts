@@ -16,7 +16,9 @@ import {loadDictionaryWords} from '../lib/course/word-lookup.ts';
 import {lessonChapterId, pageHref} from '../app/shell/routing.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {emptyLessonDraft, lessonExposureKey, lessonReportBudget, lessonReportText, prepareLessonReport, readLessonExposure,
-  readLessonSession, lessonStorageKey} from '../lib/course/lesson-session.ts';
+  readLessonSession, lessonStorageKey, lessonCheckpointKey, saveLessonSession, reconcileLessonSession,
+  firstUnansweredLessonStep, lessonResults, shouldKeepLessonCheckpoint, type LessonSession} from '../lib/course/lesson-session.ts';
+import {lessonEditions} from '../lib/course/lesson-editions.ts';
 import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
 import type {LearningCache} from '../lib/course/learning-cache.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
@@ -1444,6 +1446,141 @@ test('the teacher question survives reload before and after sending it exactly o
 const stepKey = (tree: ReactNode) => find(tree, node => typeof node.props.stepKey === 'string').props.stepKey;
 const fieldValue = (tree: ReactNode) => find(tree, node => node.type === TypedAnswer).props.value;
 
+test('the B2.12 lesson resumes the typed draft at step four from the 60bc5af bundle', async () => {
+  const values = storage();
+  const bundle = await loadChapter('G.B2.12');
+  const {learning, sent} = driver(bundle.chapter);
+  const old = 'romana-lesson-v2:' + JSON.stringify([learning.accountScope, 'G.B2.12', '2ba60e7e', 97934]);
+  const id = 'G.B2.12.practice.03';
+  const draft = {...emptyLessonDraft, answer: 'încâ', report: 'Мой вопрос'};
+  values.set(old, JSON.stringify({index: 3, receipts: {}, drafts: {[id]: draft}, repairIds: []}));
+  const renderer = mount();
+  const tree = renderer.render(LessonRun, {bundle, learning, onClose: navigate});
+  assert.equal(stepKey(tree), id);
+  assert.equal(fieldValue(tree), draft.answer);
+  assert.ok(values.has(old), 'a render alone must not remove data');
+  renderer.commit();
+  const stored = JSON.parse(values.get(lessonStorageKey(learning.accountScope, 'G.B2.12', bundle))!);
+  assert.deepEqual(stored.drafts[id], draft);
+  assert.equal(values.has(old), false);
+  assert.ok(!sent.some(e => e.payload.action === 'attempt'));
+  renderer.unmount();
+});
+
+test('only verified bundles in the same account inherit drafts and keep repairs after the extended queue', async () => {
+  assert.equal(lessonEditions.size, 14);
+  for (const [id, [hash, length]] of lessonEditions) {
+    const values = storage();
+    const bundle = await loadChapter(id);
+    const steps = buildLessonSteps(bundle.chapter, [], bundle.coverage);
+    const key = lessonCheckpointKey('a', id, bundle);
+    assert.ok(typeof key !== 'string', id);
+    assert.equal(key.previous, 'romana-lesson-v2:' + JSON.stringify(['a', id, hash, length]));
+    const item = steps.find(step => step.kind === 'practice')!;
+    const repair = item.id + ':repair';
+    const typed = steps.slice(0, key.oldSteps).find(step => step.kind === 'practice' && !step.choices && !step.exercise.tokens)!;
+    const draft = {index: steps.indexOf(typed), drafts: {[typed.id]: {...emptyLessonDraft, answer: 'încă'}},
+      repairIds: [], receipts: {}};
+    values.set(key.previous, JSON.stringify(draft));
+    assert.deepEqual(readLessonSession('a', key, steps, id), draft, id);
+    const old = {index: key.oldSteps, drafts: {[repair]: {...emptyLessonDraft, report: 'На повторе'}},
+      repairIds: [item.id], receipts: {[item.id]: 'answer-1'}};
+    values.set(key.previous, JSON.stringify(old));
+    const read = () => readLessonSession('a', key, steps, id);
+    assert.deepEqual(read(), {...old, index: steps.length}, id);
+    assert.equal(readLessonSession('b', lessonCheckpointKey('b', id, bundle), steps, id), undefined);
+    assert.equal(readLessonSession('a', lessonCheckpointKey('a', id, {...bundle, changed: true}), steps, id), undefined);
+    values.set(key.current, JSON.stringify({...old, index: 2}));
+    assert.equal(read()?.index, 2, id);
+    saveLessonSession('a', key);
+    assert.equal(read(), undefined, id);
+  }
+});
+
+test('expanded lessons keep old answers, finish repairs and revisit every new step before the summary', async () => {
+  for (const id of lessonEditions.keys()) {
+    const bundle = await loadChapter(id);
+    const base = buildLessonSteps(bundle.chapter, [], bundle.coverage);
+    const key = lessonCheckpointKey('a', id, bundle);
+    assert.ok(typeof key !== 'string', id);
+    const old = base.slice(0, key.oldSteps).filter(step => step.kind === 'practice');
+    const added = base.slice(key.oldSteps).filter(step => step.kind === 'practice');
+    assert.ok(added.length && old.length, id);
+    for (const phase of ['answer', 'repair', 'summary']) {
+      const values = storage();
+      const {learning, sent} = driver(bundle.chapter);
+      const receipts: Record<string, string> = {};
+      const sample = (step: typeof old[number]) => step.exercise.answers[0] ?? 'Un răspuns liber.';
+      function answer(step: typeof old[number], wrong = false) {
+        const event = learning.send('study', {action: 'attempt', chapterId: id,
+          exerciseId: step.exercise.id, answer: wrong ? 'eroare' : sample(step)});
+        receipts[step.id] = event.id;
+      }
+      for (const step of old) answer(step, phase === 'repair' && step === old[0]);
+      const last = old.at(-1)!;
+      const question = 'Почему именно эта форма?';
+      const repair = old[0].id + ':repair';
+      const drafts = phase === 'repair' ? {[repair]: {...emptyLessonDraft, answer: 'înc'}}
+        : {[last.id]: {...emptyLessonDraft, answer: sample(last), report: question}};
+      values.set(key.previous, JSON.stringify({index: phase === 'answer' ? base.indexOf(last) : key.oldSteps,
+        receipts, drafts, repairIds: phase === 'repair' ? [old[0].exercise.id] : []}));
+      const restored = readLessonSession('a', key, base, id)!;
+      const reconcile = (session: LessonSession) => reconcileLessonSession(base, session, {
+        chapterId: id, history: new Map(sent.map(e => [e.id, lessonEvidence(e)])), conflicts: new Map(), hasPending: false,
+      });
+      let run = reconcile(restored);
+      assert.deepEqual(run.session.receipts, receipts, id);
+      const answered = () => {
+        const {total, pending} = lessonResults(base, run.attempts, run.unconfirmedAttempts);
+        return total + pending;
+      };
+      assert.equal(answered(), old.length, id);
+      assert.ok(shouldKeepLessonCheckpoint(run.steps, run.session, run), id);
+      if (phase === 'repair') {
+        const repeat = run.steps[run.session.index];
+        assert.ok(repeat.kind === 'practice' && repeat.id === repair, id);
+        assert.equal(run.session.drafts[repair].answer, 'înc');
+        answer(repeat);
+      } else if (phase === 'answer') {
+        assert.equal(run.steps[run.session.index].id, last.id, id);
+        assert.equal(run.attempts.get(last.id)?.answer, sample(last));
+      }
+      if (phase !== 'summary') run = reconcile({...run.session, index: run.session.index + 1, receipts: {...receipts}});
+      while (!run.session.revisitId && run.steps[run.session.index]?.kind === 'theory') {
+        run = reconcile({...run.session, index: run.session.index + 1});
+      }
+      for (const step of added) {
+        assert.equal(run.session.revisitId ?? run.steps[run.session.index]?.id, step.id, id);
+        assert.equal(run.attempts.has(step.id), false);
+        answer(step);
+        const {index, revisitId} = run.session;
+        const advance = revisitId ? {revisitId: firstUnansweredLessonStep(run.steps.slice(0, index), receipts)}
+          : {index: index + 1};
+        run = reconcile({...run.session, ...advance, receipts: {...receipts}});
+      }
+      assert.equal(run.session.revisitId, undefined, id);
+      assert.equal(run.session.index, run.steps.length, id);
+      assert.equal(answered(), old.length + added.length, id);
+      assert.deepEqual(run.session.receipts, receipts, id);
+      if (phase !== 'repair') assert.equal(run.session.drafts[last.id].report, question);
+      assert.equal(shouldKeepLessonCheckpoint(run.steps, run.session, run), phase !== 'repair', id);
+    }
+  }
+});
+
+test('a failed write during a lesson update leaves the original checkpoint readable', async () => {
+  const values = storage();
+  const bundle = await loadChapter('G.A1.11');
+  const key = lessonCheckpointKey('a', bundle.chapter.id, bundle);
+  assert.ok(typeof key !== 'string');
+  const saved = {index: 2, drafts: {}, receipts: {}, repairIds: []};
+  values.set(key.previous, JSON.stringify(saved));
+  window.sessionStorage.setItem = () => { throw new Error('quota exceeded'); };
+  saveLessonSession('a', key, saved);
+  assert.equal(values.get(key.previous), JSON.stringify(saved));
+  assert.equal(values.has(key.current), false);
+});
+
 test('an earlier conflict leaves a later draft and hint open until the learner finishes the queue', () => {
   storage();
   const chapter = {...single, exercises: fixture.exercises.slice(0, 2)};
@@ -2462,13 +2599,13 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
       flow.unmount();
     }
   }
-  assert.equal(legacyOutput.length, 1837);
+  assert.equal(legacyOutput.length, 1942);
   assert.equal(empty, 224);
-  assert.equal(authored, 528); // 473 before Θ2/Θ3 chapter vocabulary gave more exercises authored help
+  assert.equal(authored, 585); // Θ4 adds 105 tasks and increases authored phrase coverage by 57.
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
-  // Re-pinned after content changes (T1 L2 lexicon examples, Θ3/Θ2 chapter vocabulary): matcher unchanged.
+  // Re-pinned after Θ4 chapters and practice extensions. Matcher unchanged.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    'a2ac9e4d6a1aef3a259fb51bac83379d41e76eacb6e6a224f0b2732a8d268b87');
+    'e78c350453fef9f95fa820647c2e3811f4545ba38541cde14d7b49005dcc5eb9');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
@@ -2520,5 +2657,5 @@ async function checkArticleLinks(section: 'related' | 'objectives') {
     }
     links += expected.length;
   }
-  assert.equal(links, section === 'related' ? 736 : 227);
+  assert.equal(links, section === 'related' ? 745 : 233);
 }

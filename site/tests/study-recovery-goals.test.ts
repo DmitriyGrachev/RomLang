@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {deepChapterMap,deepChapters} from '../lib/course/deep.ts';
+import {deepChapterMap,deepChapters, deepCounts} from '../lib/course/deep.ts';
 import {DEEP_VERSION,gradeDeepAnswer,nextStudyReview,objectiveProgress,retentionSeries,studyReviewMode,validateStudyPayload} from '../lib/course/deep-engine.ts';
 import {createLearningSync} from '../lib/course/sync.ts';
 import {createBrowserRecovery} from '../lib/course/recovery.ts';
@@ -19,7 +19,7 @@ function add(chapter:DeepChapter,item:DeepExercise,history:StudyEvidence[],days:
  history.push(event);return event;
 }
 
-test('all 360 objectives recover after a failed delayed check on a distinct authored example, including replay of v13 evidence',()=>{
+test('all objectives recover after a failed delayed check on a distinct authored example, including replay of v13 evidence',()=>{
  let recovered=0;
  for(const chapter of deepChapters)for(const objective of chapter.objectives){
   const history:StudyEvidence[]=[];
@@ -50,7 +50,7 @@ test('all 360 objectives recover after a failed delayed check on a distinct auth
   assert.deepEqual(objectiveProgress(chapter,[...history,restored]),objectiveProgress(chapter,history));
   recovered++;
  }
- assert.equal(recovered,360);
+ assert.equal(recovered,deepCounts.objectives);
 });
 
 test('early and helped reserve answers cannot certify retention, repeated submissions do not create additional mastery or work',()=>{
