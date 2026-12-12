@@ -20072,7 +20072,8 @@
         "title": "Как образуется",
         "body": [
           "Если причину удобно выразить отдельной частью с личным глаголом, который показывает лицо или число, используйте союз pentru că, fiindcă или deoarece: Am intrat pentru că era frig. Союз соединяет две части предложения. Если сначала назвать холод, свяжите его с результатом: Era frig, așa că am intrat.",
-          "Если причину можно назвать существительным, выберите din cauza + генитив (родительный падеж) или datorită + датив (дательный падеж). У существительных эти падежи часто выглядят одинаково. Genitiv и dativ различаются здесь по тому, какое выражение требует падеж: din cauza furtunii, datorită colegei."
+          "Если причину можно назвать существительным, выберите din cauza + генитив (родительный падеж) или datorită + датив (дательный падеж). У существительных эти падежи часто выглядят одинаково. Genitiv и dativ различаются здесь по тому, какое выражение требует падеж: din cauza furtunii, datorită colegei.",
+          "Благоприятную причину можно выразить тремя предлогами с дательным падежом. При замене datorită на grație или mulțumită сохраните того, кому обязаны успехом. Для одной известной соседки vecina станет vecinei, для нескольких vecinele станет vecinelor. Форма самого предлога от числа не зависит."
         ]
       },
       {
@@ -20080,7 +20081,8 @@
         "title": "Когда использовать",
         "body": [
           "Pentru că подходит и в разговоре, и в обычном письменном тексте. Fiindcă также часто звучит в речи. Deoarece удобно в объяснении или письме: Cererea nu este completă, deoarece lipsește semnătura. Эти оттенки относятся к регистру, то есть к степени официальности речи, и не мешают союзам заменять друг друга во многих фразах.",
-          "Если обстоятельство помогло, естественно datorită: Am reușit datorită ajutorului primit. Для помехи выбирайте din cauza: Nu am dormit din cauza zgomotului. Чтобы нейтрально представить ситуацию целиком, можно назвать её с pentru că."
+          "Если обстоятельство помогло, естественно datorită: Am reușit datorită ajutorului primit. Для помехи выбирайте din cauza: Nu am dormit din cauza zgomotului. Чтобы нейтрально представить ситуацию целиком, можно назвать её с pentru că.",
+          "В ответе на вопрос de ce? можно связать два факта одним словом. В паре deoarece и fiindcă первый союз удобно узнать по частице сомнения oare («разве») внутри слова, второй связан с формой fiind от a fi. Оба вводят причину с личным глаголом. В обычной беседе их часто можно менять местами. При пересказе с заданной формой важен и сам союз."
         ]
       },
       {
@@ -20295,6 +20297,16 @@
         "ro": "S-a amânat cursul din cauza furtunii.",
         "ru": "Занятие перенесли из-за бури.",
         "why": "После din cauza форма furtunii называет конкретное погодное событие, из-за которого занятие отложили."
+      },
+      {
+        "ro": "Grație vecinei, am găsit pisica.",
+        "ru": "Благодаря соседке мы нашли кошку.",
+        "why": "Соседка помогла в поисках. При замене на mulțumită vecinei её роль и дательный падеж сохраняются."
+      },
+      {
+        "ro": "Mulțumită voluntarilor, parcul e curat.",
+        "ru": "Благодаря волонтёрам парк чистый.",
+        "why": "Нескольких помощников называет форма voluntarilor. Можно также сказать grație voluntarilor с тем же результатом."
       }
     ],
     "contrasts": [
@@ -20856,6 +20868,206 @@
         ],
         "explanation": "Furtunii — определённый генитив от furtună, который ставится после din cauza. Возьмите множественное furtuni и добавьте i. Форма показывает, из-за какой известной причины перенесли концерт. Для неопределённой бури подошла бы форма unei furtuni. Задание специально просит определённую форму, а перенос концерта уже выражен через S-a amânat concertul.",
         "hint": "От формы «две бури» образуйте определённый генитив одной бури. Слово уже стоит после выражения «из-за»."
+      },
+      {
+        "id": "G.B1.17.practice.a189",
+        "objectiveId": "G.B1.17.o2",
+        "familyId": "G.B1.17.practice.a189",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Замените datorită двумя другими предлогами благоприятной причины из главы. Запишите оба оборота с тем же существительным в любом порядке через косую черту. Datorită profesoarei, am înțeles regula.",
+        "answers": [
+          "grație profesoarei / mulțumită profesoarei",
+          "grație profesoarei/mulțumită profesoarei",
+          "mulțumită profesoarei / grație profesoarei",
+          "mulțumită profesoarei/grație profesoarei",
+          "grație profesoarei/ mulțumită profesoarei",
+          "grație profesoarei /mulțumită profesoarei",
+          "mulțumită profesoarei/ grație profesoarei",
+          "mulțumită profesoarei /grație profesoarei"
+        ],
+        "explanation": "Учительница помогла разобраться в правиле. В исходной фразе profesoarei уже отвечает на вопрос cui? и называет одного человека. Два других предлога благоприятной причины требуют того же падежа, поэтому окончание остаётся на месте. В каждом варианте повторите имя после предлога. Если поставить profesoara, получится форма для подлежащего. Сравните с фразой Profesoara explică regula. Здесь учительница сама выполняет действие, поэтому форма её названия меняется.",
+        "hint": "Сохраните окончание названия учительницы в обеих версиях."
+      },
+      {
+        "id": "G.B1.17.control.a189",
+        "objectiveId": "G.B1.17.o2",
+        "familyId": "G.B1.17.control.a189",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Замените datorită двумя другими предлогами благоприятной причины из главы. Запишите оба оборота с тем же существительным в любом порядке через косую черту. Am câștigat datorită colegilor.",
+        "answers": [
+          "grație colegilor / mulțumită colegilor",
+          "grație colegilor/mulțumită colegilor",
+          "mulțumită colegilor / grație colegilor",
+          "mulțumită colegilor/grație colegilor",
+          "grație colegilor/ mulțumită colegilor",
+          "grație colegilor /mulțumită colegilor",
+          "mulțumită colegilor/ grație colegilor",
+          "mulțumită colegilor /grație colegilor"
+        ],
+        "explanation": "Рассказчик связывает победу с помощью коллег. В форме colegilor уже видны множественное число и дательный падеж. При смене предлога все участники остаются теми же. Слово colegii подошло бы к глаголу во фразе о том, что сделали сами коллеги. Здесь мы называем тех, кому обязаны победой. Можно начать рассказ с помощников и вынести оборот перед am câștigat. Падеж при такой перестановке сохранится.",
+        "hint": "Проверьте, остались ли помощники во множественном числе."
+      },
+      {
+        "id": "G.B1.17.retention.a189",
+        "objectiveId": "G.B1.17.o2",
+        "familyId": "G.B1.17.retention.a189",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Замените datorită двумя другими предлогами благоприятной причины из главы. Запишите оба оборота с тем же существительным в любом порядке через косую черту. Datorită mamei, am ajuns la timp.",
+        "answers": [
+          "grație mamei / mulțumită mamei",
+          "grație mamei/mulțumită mamei",
+          "mulțumită mamei / grație mamei",
+          "mulțumită mamei/grație mamei",
+          "grație mamei/ mulțumită mamei",
+          "grație mamei /mulțumită mamei",
+          "mulțumită mamei/ grație mamei",
+          "mulțumită mamei /grație mamei"
+        ],
+        "explanation": "Успеть помогла мама. Её роль можно проверить вопросом «кому я обязан тем, что успел?». В обеих заменах нужен дательный mamei. Форма mama сделала бы маму возможным подлежащим другой фразы. Само действие am ajuns по-прежнему относится к рассказчику или к группе, в которую он входит. Сравните с сочетанием ajutorul mamei. Внешне форма совпадает, но при существительном она отвечает на вопрос «чья помощь?».",
+        "hint": "Задайте вопрос от результата к человеку, который помог."
+      },
+      {
+        "id": "G.B1.17.control.a189-transfer",
+        "objectiveId": "G.B1.17.o2",
+        "familyId": "G.B1.17.control.a189-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Замените datorită двумя другими предлогами благоприятной причины из главы. Запишите оба оборота с тем же существительным в любом порядке через косую черту. В заметке музея замените оборот в конце. Am salvat tabloul datorită restauratorilor.",
+        "answers": [
+          "grație restauratorilor / mulțumită restauratorilor",
+          "grație restauratorilor/mulțumită restauratorilor",
+          "mulțumită restauratorilor / grație restauratorilor",
+          "mulțumită restauratorilor/grație restauratorilor",
+          "grație restauratorilor/ mulțumită restauratorilor",
+          "grație restauratorilor /mulțumită restauratorilor",
+          "mulțumită restauratorilor/ grație restauratorilor",
+          "mulțumită restauratorilor /grație restauratorilor"
+        ],
+        "explanation": "Музей благодарит реставраторов за спасение картины. В обеих редакциях заметки предлог указывает на полезный вклад группы людей. Окончание в restauratorilor уже передаёт нужные число и падеж. При перестройке с союзом причины пришлось бы добавить глагол и сообщить, что именно сделали специалисты. Для замены предлога это лишнее. Сравните с вариантом restauratorii au salvat tabloul. В нём реставраторы сами становятся действующими лицами и название группы меняет окончание.",
+        "hint": "В обоих оборотах назовите всю группу реставраторов."
+      },
+      {
+        "id": "G.B1.17.practice.a192",
+        "objectiveId": "G.B1.17.o1",
+        "familyId": "G.B1.17.practice.a192",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Из двух однословных союзов причины этой главы выберите тот, в котором можно узнать частицу сомнения «разве». Впишите союз и причину в порядке данных слов, поставив глагол в настоящем времени без личного местоимения. Отвечаю другу. Nu ies ___ (a avea, я · mult de lucru).",
+        "answers": [
+          "deoarece am mult de lucru"
+        ],
+        "explanation": "Сначала говорящий отказывается выйти, затем объясняет отказ большой нагрузкой. В паре союзов форму глагола «быть» можно узнать в fiindcă. Для этой редакции остаётся deoarece. После союза нужна личная форма am. У обоих действий один исполнитель, поэтому его легко понять без отдельного eu. Проверьте порядок событий вопросом «почему я не выхожу?». Большая нагрузка уже есть в момент отказа.",
+        "hint": "Найдите форму «у меня есть» и поставьте её после союза."
+      },
+      {
+        "id": "G.B1.17.control.a192",
+        "objectiveId": "G.B1.17.o1",
+        "familyId": "G.B1.17.control.a192",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Из двух однословных союзов причины этой главы выберите тот, в котором можно узнать частицу сомнения «разве». Впишите союз и причину в порядке данных слов, поставив глагол в настоящем времени без личного местоимения. Aleg bicicleta ___ (a locui, я · aproape).",
+        "answers": [
+          "deoarece locuiesc aproape"
+        ],
+        "explanation": "Близость жилья объясняет выбор велосипеда. Если спросить, почему человек его выбирает, ответ будет locuiesc aproape. Для связи нужен союз причины deoarece. Второй изученный союз тоже передал бы причину, но содержит форму от a fi. В личной форме locuiesc говорящий сохраняет первое лицо исходной реплики. Если переставить сообщения, получится другой ход рассуждения. Сначала говорящий назовёт расстояние, а затем выведет из него решение ехать на велосипеде.",
+        "hint": "Расстояние объясняет выбор транспорта. Сохраните лицо глагола aleg."
+      },
+      {
+        "id": "G.B1.17.retention.a192",
+        "objectiveId": "G.B1.17.o1",
+        "familyId": "G.B1.17.retention.a192",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Из двух однословных союзов причины этой главы выберите тот, в котором можно узнать частицу сомнения «разве». Впишите союз и причину в порядке данных слов, поставив глагол в настоящем времени без личного местоимения. Plecăm devreme ___ (a începe · cursul · la opt).",
+        "answers": [
+          "deoarece începe cursul la opt"
+        ],
+        "explanation": "Восемь часов — время начала занятий. Именно расписание заставляет нас выходить рано. В части после deoarece подлежащее меняется. Теперь это один курс, поэтому выбираем începe, хотя в начале стоит множественное plecăm. Глагол перед существительным звучит естественно, когда собеседнику объясняют причину раннего выхода. Чтобы проверить согласование, мысленно подставьте несколько занятий. Вместо începe cursul получилось бы încep cursurile, а выбор союза сохранился бы.",
+        "hint": "Проверьте, что именно начинается в восемь."
+      },
+      {
+        "id": "G.B1.17.control.a192-transfer",
+        "objectiveId": "G.B1.17.o1",
+        "familyId": "G.B1.17.control.a192-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Из двух однословных союзов причины этой главы выберите тот, в котором можно узнать частицу сомнения «разве». Впишите союз и причину в порядке данных слов, поставив глагол в настоящем времени без личного местоимения. В записке соседям объясните тишину. Vorbim încet ___ (a dormi · copilul).",
+        "answers": [
+          "deoarece doarme copilul"
+        ],
+        "explanation": "В записке говорящие объясняют, почему они стараются говорить тихо. Сон ребёнка уже продолжается. Поэтому после deoarece стоит обычное настоящее время. Форма doarme согласуется со словом copilul. Если бы люди только хотели усыпить ребёнка, пришлось бы выражать цель и выбирать другую форму глагола. Для проверки отделите причину и скажите её отдельно. В ней сохранится тот же глагол, поскольку ребёнок спит в момент написания записки.",
+        "hint": "Отличите уже спящего ребёнка от намерения его усыпить."
+      },
+      {
+        "id": "G.B1.17.practice.a193",
+        "objectiveId": "G.B1.17.o1",
+        "familyId": "G.B1.17.practice.a193",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Используйте однословный союз причины, образованный с участием глагола «быть». Впишите союз и причину в порядке данных слов, поставив глагол в настоящем времени без личного местоимения. Nu beau cafea ___ (a prefera, я · ceaiul).",
+        "answers": [
+          "fiindcă prefer ceaiul"
+        ],
+        "explanation": "Выбор чая объясняет отказ от кофе. В начале fiindcă узнаётся форма fiind от глагола a fi. Весь союз пишется слитно и вводит личную форму prefer. Само предпочтение выражено утвердительно. Отрицание из первой части к нему не переходит, иначе объяснение отказа от кофе потеряло бы смысл. Сравните с отдельным ответом на вопрос о напитке. В нём достаточно сказать Prefer ceaiul, поскольку связывать две части уже не требуется.",
+        "hint": "Скажите утвердительно, какой напиток вы предпочитаете."
+      },
+      {
+        "id": "G.B1.17.control.a193",
+        "objectiveId": "G.B1.17.o1",
+        "familyId": "G.B1.17.control.a193",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Используйте однословный союз причины, образованный с участием глагола «быть». Впишите союз и причину в порядке данных слов, поставив глагол в настоящем времени без личного местоимения. Stau la umbră ___ (a fi · foarte cald).",
+        "answers": [
+          "fiindcă este foarte cald",
+          "fiindcă e foarte cald"
+        ],
+        "explanation": "Жара уже ощущается и объясняет, почему человек остаётся в тени. В fiindcă есть часть, родственная глаголу a fi, но союз сам по себе не заменяет сказуемое. Поэтому после него снова нужен глагол. В безличном сообщении о погоде подходят и este, и короткое e. Сравните с сообщением о себе Mi-e cald. В таком варианте человек описывает собственное ощущение жары, и в предложении появляется местоимение.",
+        "hint": "Даже после составленного из двух частей союза погоде нужно своё сказуемое."
+      },
+      {
+        "id": "G.B1.17.retention.a193",
+        "objectiveId": "G.B1.17.o1",
+        "familyId": "G.B1.17.retention.a193",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Используйте однословный союз причины, образованный с участием глагола «быть». Впишите союз и причину в порядке данных слов, поставив глагол в настоящем времени без личного местоимения. Închidem geamul ___ (a intra · fum).",
+        "answers": [
+          "fiindcă intră fum"
+        ],
+        "explanation": "Дым проникает внутрь, поэтому люди закрывают окно. В данном порядке частей сперва названо действие людей. Дальше требуется его объяснение. Fiindcă вводит это объяснение, а intră обозначает движение дыма. Для цели «чтобы дым не попадал» понадобилась бы другая конструкция с отрицанием и иной формой глагола. Обратите внимание и на существительное fum. Оно обозначает дым без указания количества, поэтому в этой реплике у него нет артикля.",
+        "hint": "Опишите то, что сейчас происходит с дымом."
+      },
+      {
+        "id": "G.B1.17.control.a193-transfer",
+        "objectiveId": "G.B1.17.o1",
+        "familyId": "G.B1.17.control.a193-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Используйте однословный союз причины, образованный с участием глагола «быть». Впишите союз и причину в порядке данных слов, поставив глагол в настоящем времени без личного местоимения. Объясните тренеру пропуск занятия. Lipsesc azi ___ (a avea, я · febră).",
+        "answers": [
+          "fiindcă am febră"
+        ],
+        "explanation": "Тренеру сообщают причину отсутствия. В румынском о повышенной температуре говорят с a avea. Поэтому сразу за fiindcă следует am, а затем название симптома без артикля. В первом лице достаточно самой глагольной формы. Причина относится к тому же человеку, который сообщил о своём отсутствии словом lipsesc. Если о пропуске сообщает вся команда, изменятся обе личные формы. Получится lipsim и avem при том же союзе причины.",
+        "hint": "Вспомните, с каким глаголом говорят о температуре у человека."
       }
     ],
     "writing": {
@@ -20926,7 +21138,7 @@
     },
     "listening": {
       "title": "Исходная ситуация: explicarea unei întârzieri",
-      "script": "Astăzi am discutat cu Ana despre explicarea unei întârzieri. Ne-am întâlnit la birou, la ora nouă. Eu am adus un mesaj, iar Ana a notat informațiile importante. La început nu eram sigur că am înțeles toate detaliile. Am cerut să repetăm ora și locul, apoi am citit încă o dată mesajul. Nu am vrut să aleg o variantă doar pentru că părea mai simplă. După discuție am mers la coordonator. Acolo am primit o explicație clară. La final am trimis un mesaj scurt, cu datele verificate. Am păstrat și o fotografie a foii, ca să pot verifica informația mai târziu. Mai târziu am povestit conversația unei colege. Ea m-a întrebat de ce am ales această variantă și ce s-ar schimba dacă ar apărea o informație nouă. Am separat motivul deciziei de rezultatul pe care îl așteptam. Nu tot ce doream era deja realizat. Pentru partea necunoscută am propus o verificare, nu un răspuns inventat. Colega a repetat ideea principală și a confirmat că următorul pas este clar. Am întârziat din cauza unui autobuz care nu a venit. Nu am spus că vina aparține șoferului, pentru că nu știam cauza absenței. Am explicat numai ce am observat.",
+      "script": "Astăzi am discutat cu Ana despre explicarea unei întârzieri. Ne-am întâlnit la birou, la ora nouă. Eu am adus un mesaj, iar Ana a notat informațiile importante. La început nu eram sigur că am înțeles toate detaliile. Am cerut să repetăm ora și locul, apoi am citit încă o dată mesajul. Nu am vrut să aleg o variantă doar pentru că părea mai simplă. După discuție am mers la coordonator. Acolo am primit o explicație clară. La final am trimis un mesaj scurt, cu datele verificate. Am păstrat și o fotografie a foii, ca să pot verifica informația mai târziu. Mai târziu am povestit conversația unei colege. Ea m-a întrebat de ce am ales această variantă și ce s-ar schimba dacă ar apărea o informație nouă. Am separat motivul deciziei de rezultatul pe care îl așteptam. Nu tot ce doream era deja realizat. Pentru partea necunoscută am propus o verificare, nu un răspuns inventat. Colega a repetat ideea principală și a confirmat că următorul pas este clar. Am întârziat din cauza unui autobuz care nu a venit. Nu am spus că vina aparține șoferului, pentru că nu știam cauza absenței. Am explicat numai ce am observat. Am păstrat fotografia fiindcă se vedea bine ora pe ea.",
       "transferScript": "Vineri am pregătit o conversație nouă despre alegerea unui mod de transport. Am stabilit întâlnirea într-o cafenea, la ora șase și am adus o hartă. Spre deosebire de prima situație, acum eu trebuia să explic planul altcuiva. Am vorbit în propoziții scurte și am lăsat timp pentru întrebări. Partenerul meu nu a înțeles un cuvânt, așa că l-am explicat printr-un exemplu. După aceea el a putut repeta informația corect. În plan urma să mergem la un prieten. Am confirmat acest pas, apoi am verificat dacă mai lipsește ceva. La final am scris un mesaj scurt, fără detalii pe care nu le știam sigur. După această experiență am scris câteva rânduri despre ce s-a întâmplat. Am descris mai întâi situația, apoi acțiunile și rezultatul confirmat. Un prieten a citit textul și mi-a spus că o formulare putea avea două sensuri. Am înlocuit pronumele cu numele persoanei, fără să schimb faptele. La următoarea discuție am folosit versiunea mai clară și am răspuns la o întrebare nouă. Am ales tramvaiul pentru că stația era aproape. Ploaia a început după ce am urcat. Nu ploaia a fost motivul alegerii; decizia era deja luată înainte de ea.",
       "questions": [
         {
@@ -21004,6 +21216,14 @@
           ],
           "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am întârziat din cauza unui autobuz care nu a venit. Nu am spus că vina aparține șoferului, pentru că nu știam cauza absenței. Am explicat numai ce am observat.»."
+        },
+        {
+          "prompt": "Каким союзом рассказчик объясняет в последней фразе, почему сохранил фотографию? Запишите одно услышанное слово.",
+          "answers": [
+            "fiindcă"
+          ],
+          "format": "short",
+          "explanation": "В последней фразе слышно fiindcă se vedea bine ora pe ea. На снимке было хорошо видно время. В эпизоде с водителем тот же смысл причины передан другим союзом."
         }
       ],
       "transferQuestions": [
@@ -21369,7 +21589,8 @@
         "body": [
           "Ответьте на два разных вопроса об одном поступке. В Am plecat ca să prind trenul рассказчик объясняет, зачем вышел. В Era târziu, așa că am plecat сообщается, какое действие вызвала ситуация. Форма am plecat может стоять в любой части, а роль определяется союзом и смыслом.",
           "Așa că связывает причину с последующим событием. Atât de … încât выделяет признак и его силу. Можно сказать Era frig, așa că am închis geamul или Era atât de frig, încât am închis geamul. Закрытое окно — один и тот же результат, но только вторая фраза подчёркивает степень холода.",
-          "В описании проекта цель часто называют существительным. Вместо ca să protejăm pădurea «чтобы защитить лес» можно написать în scopul protejării pădurii «в целях защиты леса». После în scopul нужен родительный падеж. Название действия protejarea принимает форму protejării, а объект защиты выражается формой pădurii. Достигли ли цели, из этой записи неизвестно. Для других целей сравните пары repararea → reparării («ремонт»), informarea → informării («информирование»), amenajarea → amenajării («обустройство»)."
+          "В описании проекта цель часто называют существительным. Вместо ca să protejăm pădurea «чтобы защитить лес» можно написать în scopul protejării pădurii «в целях защиты леса». После în scopul нужен родительный падеж. Название действия protejarea принимает форму protejării, а объект защиты выражается формой pădurii. Достигли ли цели, из этой записи неизвестно. Для других целей сравните пары repararea → reparării («ремонт»), informarea → informării («информирование»), amenajarea → amenajării («обустройство»).",
+          "Если второе действие действительно произошло вслед за первым, в разговоре подойдёт așa că («так что») с личным глаголом. Для намерения служит ca să. Бывает и третий случай. Человек сделал одно и при этом обошёлся без другого действия. Тогда ставьте fără să и conjunctiv. В значении «так и не сделав» отрицание уже выражено словом fără, добавлять nu не нужно. Сравните формы для рассказа о проверке. Am revenit означает «я вернулся» или «мы вернулись», а в сочетании să verifice («чтобы он или они проверили») совпадают формы третьего лица обоих чисел."
         ]
       },
       {
@@ -21589,6 +21810,16 @@
         "ro": "Lucrăm în scopul reducerii zgomotului.",
         "ru": "Мы работаем над тем, чтобы снизить уровень шума.",
         "why": "Официальная формулировка объясняет, ради чего ведётся работа. Форма reducerii зависит от scopul."
+      },
+      {
+        "ro": "Mara a ieșit fără să spună nimic.",
+        "ru": "Мара вышла, ничего не сказав.",
+        "why": "Выход состоялся, а слов никто не услышал. После să у глагола a spune появляется форма spună."
+      },
+      {
+        "ro": "Am trecut strada fără să alergăm.",
+        "ru": "Мы перешли улицу, не переходя на бег.",
+        "why": "Говорящие действительно перешли улицу. Оборот с alergăm исключает бег как способ перехода."
       }
     ],
     "contrasts": [
@@ -22131,6 +22362,120 @@
         ],
         "explanation": "После în scopul название действия принимает форму родительного падежа renovării. Затем отвечаем на вопрос, что именно ремонтируют. Определённое существительное biblioteca в этой роли тоже стоит в родительном падеже и получает форму bibliotecii. Вся группа обозначает цель просьбы о поддержке.",
         "hint": "Проверьте обе связи. Какое действие намечено и какой объект оно затрагивает?"
+      },
+      {
+        "id": "G.B1.18.practice.a210",
+        "objectiveId": "G.B1.18.o3",
+        "familyId": "G.B1.18.practice.a210",
+        "mode": "practice",
+        "practiceRevision": 3,
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Передайте реальный результат разговорной связкой из двух слов со значением «так что». Впишите связку и продолжение по опорам в указанном порядке. Используйте perfect compus без местоимения-подлежащего. Era întuneric, ___ (я · a aprinde · lumina).",
+        "answers": [
+          "așa că am aprins lumina"
+        ],
+        "explanation": "Темнота побудила рассказчика включить свет. После запятой идёт то, что он действительно сделал. Связка așa că ведёт от обстоятельства к результату. Для завершённого действия нужны am и причастие aprins. Если описывать цель включения света, нужно было бы ещё сказать, что человек хотел увидеть. В отдельной фразе о свете сохранится та же форма прошлого времени.",
+        "hint": "Свет уже включили. Вспомните причастие от a aprinde."
+      },
+      {
+        "id": "G.B1.18.control.a210",
+        "objectiveId": "G.B1.18.o3",
+        "familyId": "G.B1.18.control.a210",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Передайте реальный результат разговорной связкой из двух слов со значением «так что». Впишите связку и продолжение по опорам в указанном порядке. Используйте perfect compus без местоимения-подлежащего. Magazinul era închis, ___ (мы · a reveni · luni).",
+        "answers": [
+          "așa că am revenit luni"
+        ],
+        "explanation": "В понедельник мы действительно вернулись. Это следствие того, что магазин был закрыт при первой попытке. Așa că присоединяет новый эпизод рассказа. Сочетание am revenit указывает на завершённое возвращение. Время luni относится ко второму визиту, поэтому оно остаётся после глагола. Если назвать только план вернуться, исчезнет подтверждение второго визита. Именно его и важно сохранить в рассказе.",
+        "hint": "Передайте повторный визит как событие прошлого."
+      },
+      {
+        "id": "G.B1.18.retention.a210",
+        "objectiveId": "G.B1.18.o3",
+        "familyId": "G.B1.18.retention.a210",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Передайте реальный результат разговорной связкой из двух слов со значением «так что». Впишите связку и продолжение по опорам в указанном порядке. Используйте perfect compus без местоимения-подлежащего. S-a stricat liftul, ___ (они · a urca · pe scări).",
+        "answers": [
+          "așa că au urcat pe scări"
+        ],
+        "explanation": "Лифт сломался, и люди поднялись по лестнице. Связка așa că сохраняет направление от поломки к её последствию. У второго действия теперь несколько исполнителей. Поэтому вспомогательный глагол имеет форму au. Обстоятельство pe scări уточняет, каким путём они поднялись. При пересказе от первого лица группы au пришлось бы заменить на am.",
+        "hint": "Смените единственное число на множественное при переходе к людям."
+      },
+      {
+        "id": "G.B1.18.control.a210-transfer",
+        "objectiveId": "G.B1.18.o3",
+        "familyId": "G.B1.18.control.a210-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Передайте реальный результат разговорной связкой из двух слов со значением «так что». Впишите связку и продолжение по опорам в указанном порядке. Используйте perfect compus без местоимения-подлежащего. В спортивном репортаже сообщите итог. A început furtuna, ___ (арбитр · a opri · jocul). Сохраните существительное arbitrul первым после связки.",
+        "answers": [
+          "așa că arbitrul a oprit jocul"
+        ],
+        "explanation": "Репортёр сначала называет начало грозы, затем сообщает об остановке игры. Решение арбитра показано как свершившееся следствие. После așa că появляется новое подлежащее arbitrul. Оно требует формы a oprit в единственном числе. Название игры остаётся прямым дополнением и стоит после сказуемого. Запятая здесь стоит перед всей связкой, а два её слова остаются рядом.",
+        "hint": "Кто остановил игру и что заставило его это сделать?"
+      },
+      {
+        "id": "G.B1.18.practice.a235",
+        "objectiveId": "G.B1.18.o3",
+        "familyId": "G.B1.18.practice.a235",
+        "mode": "practice",
+        "practiceRevision": 3,
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Соедините события оборотом «так и не сделав» с личной формой глагола. Впишите только пропуск по опорам, без личного местоимения. Ana a plecat ___ (a închide · ușa). Дверь осталась открытой.",
+        "answers": [
+          "fără să închidă ușa"
+        ],
+        "explanation": "Ана ушла, а дверь осталась открытой. Для отсутствующего сопутствующего действия служит fără să. В третьем лице у a închide после să появляется форма închidă. Отдельное nu здесь изменило бы смысл. Если бы Ана ушла именно с намерением закрыть дверь, потребовалось бы выражение цели. При смене исполнительницы на нескольких человек форма после să останется такой же.",
+        "hint": "Действие с дверью не состоялось. Проверьте форму третьего лица после частицы."
+      },
+      {
+        "id": "G.B1.18.control.a235",
+        "objectiveId": "G.B1.18.o3",
+        "familyId": "G.B1.18.control.a235",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Соедините события оборотом «так и не сделав» с личной формой глагола. Впишите только пропуск по опорам, без личного местоимения. Mihai a semnat ___ (a citi · contractul). Договор он не прочёл.",
+        "answers": [
+          "fără să citească contractul"
+        ],
+        "explanation": "Подпись появилась, хотя Михаил пропустил чтение договора. Сочетание fără să связывает состоявшееся действие с пропущенным. У глагола a citi в третьем лице conjunctiv будет citească. Форма citește подошла бы в отдельном сообщении о том, что Михаил сейчас читает договор. Русское «не прочитав» уже передано оборотом целиком, поэтому добавлять ещё одно отрицание перед глаголом не нужно.",
+        "hint": "Для чтения нужна форма conjunctiv с тем же исполнителем, что и у подписи."
+      },
+      {
+        "id": "G.B1.18.retention.a235",
+        "objectiveId": "G.B1.18.o3",
+        "familyId": "G.B1.18.retention.a235",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Соедините события оборотом «так и не сделав» с личной формой глагола. Впишите только пропуск по опорам, без личного местоимения. Am rezolvat problema ___ (a cere · ajutor). Мы справились сами.",
+        "answers": [
+          "fără să cerem ajutor"
+        ],
+        "explanation": "Задача решена своими силами. Оборот fără să исключает обращение за помощью из рассказа о решении. Русское «мы» уточняет, кто выполнил работу, ведь am rezolvat допускает два прочтения. После să ставим cerem во множественном числе. Устойчивое сочетание a cere ajutor сохраняет существительное без артикля. Если задачу решил один человек, в пропуске появилось бы cer в первом лице единственного числа.",
+        "hint": "Уточнение «мы» снимает двусмысленность формы am rezolvat."
+      },
+      {
+        "id": "G.B1.18.control.a235-transfer",
+        "objectiveId": "G.B1.18.o3",
+        "familyId": "G.B1.18.control.a235-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Соедините события оборотом «так и не сделав» с личной формой глагола. Впишите только пропуск по опорам, без личного местоимения. В отчёте о доставке отметьте пропущенный шаг. Curierii au predat coletul ___ (a verifica · adresa). Адрес остался непроверенным.",
+        "answers": [
+          "fără să verifice adresa"
+        ],
+        "explanation": "Курьеры передали посылку, пропустив проверку адреса. Это описание фактического порядка действий. Оборот fără să показывает отсутствие одного шага. Форма verifice подходит для третьего лица множественного числа после să. Утвердительная часть au predat уже называет выполненную работу, а adresa относится только к проверке. Если отчёт составлял один курьер о себе, он мог бы написать fără să verific adresa.",
+        "hint": "Отделите совершённую передачу от пропущенной проверки."
       }
     ],
     "writing": {
