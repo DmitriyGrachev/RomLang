@@ -20501,97 +20501,128 @@
       ]
     },
     "listening": {
-      "title": "Слушаем: Причина, цель, следствие и условие",
-      "script": "O asociație propune mutarea unui ghișeu la parter pentru ca persoanele cu mobilitate redusă să poată ajunge mai ușor. În proiect apar trei argumente diferite: scările limitează accesul, mutarea urmărește eliminarea acestei bariere, iar spațiul de la parter trebuie mai întâi adaptat. La discuție, cineva afirmă că mutarea va elimina toate întârzierile. Coordonatoarea corectează concluzia: proiectul privește accesul, nu întregul sistem de programări. Echipa acceptă propunerea cu condiția să primească o estimare a lucrărilor. Va compara apoi timpul de așteptare, fără să atribuie automat orice schimbare numai mutării ghișeului. La vizita spațiului, echipa a observat că ușa de la parter era suficient de largă, dar drumul până la ghișeu trecea pe lângă un dulap. Mutarea dulapului a devenit o sarcină distinctă în proiect. Un participant a propus să anunțe imediat că serviciul este complet accesibil. Coordonatoarea a cerut întâi verificarea traseului de către persoane care îl vor folosi. A precizat și că timpul de așteptare poate rămâne mare dacă numărul cererilor crește. Raportul va descrie separat accesul fizic, organizarea programărilor și durata servirii. Astfel, scopul proiectului rămâne clar, iar rezultatele viitoare vor putea fi comparate după criterii potrivite, nu după o promisiune generală.",
-      "transferScript": "Organizatorii unei seri de film aleg o sală mai mică deoarece cea mare este în renovare. Pentru ca publicul să nu rămână în picioare, limitează rezervările. Un voluntar propune o a doua proiecție dacă numărul cererilor depășește capacitatea. Anunțul explică separat cauza schimbării, scopul rezervării și condiția unei proiecții suplimentare. O primă versiune spunea că sala mică fusese aleasă ca să vină mai puțini oameni. Echipa elimină această formulare, care atribuia organizatorilor o intenție greșită. Publicul primește apoi mesajul corect și poate alege între rezervare și lista de așteptare. Pentru lista de așteptare, organizatorii au cerut doar un nume și o modalitate de contact. Nu voiau să creeze impresia că înscrierea garantează un loc. În anunț au adăugat că o proiecție suplimentară depinde și de disponibilitatea sălii, nu numai de numărul cererilor. Un spectator a întrebat dacă rezervarea înseamnă plata anticipată a unui bilet. Voluntara i-a arătat condițiile, unde cele două acțiuni erau explicate separat. Echipa a testat apoi mesajul cu o persoană care nu participase la pregătiri. Ea a putut spune de ce se schimbă sala, ce oferă rezervarea și când ar putea exista a doua proiecție, fără să inventeze o garanție.",
+      "title": "Зачем мастерской пробный сеанс и как выбрать маршрут экскурсии",
+      "pace": "normal",
+      "script": "Când am propus să deschidem atelierul de gravură și seara, toată lumea s-a uitat la lista de așteptare. Era lungă, ce-i drept, dar la fel de lungă fusese și în iarnă. Pe mine m-au convins mesajele celor care renunțaseră la curs fiindcă ieșeau de la serviciu după închiderea atelierului. Am vrut să le dăm și lor ocazia să lucreze la presă. Am început cu o singură seară, joia trecută. Dintre cei zece invitați au venit opt. Credeam că fiecare își va aduce placa gata pregătită, așa că rezervasem prima jumătate de oră pentru demonstrație. Or, șase participanți încă mai aveau de desenat. Am scurtat demonstrația și, până la închidere, toți opt au reușit să scoată câte un exemplar. Două dintre gravuri sunt deja expuse la intrare. Acum primesc întrebări despre înscrierile pentru luna viitoare. Aș vrea să pot da un răspuns pe loc. Avem hârtie, avem cerneală, iar colega mea poate rămâne joia până târziu. Totuși, vom trece seara de joi în programul permanent numai dacă se înscriu cel puțin șapte persoane pentru întreaga lună. Cine vrea doar să vadă cum funcționează presa poate veni sâmbătă, când ținem o demonstrație deschisă tuturor.",
       "questions": [
         {
-          "prompt": "Unde se propune mutarea?",
+          "focus": "gist",
+          "prompt": "Какое резюме передаёт весь отчёт? Укажите букву или текст варианта.\nA) Atelierul a prelungit definitiv programul ca să reducă lista de așteptare.\nB) Atelierul a testat un orar mai accesibil și încă evaluează dacă îl poate păstra.\nC) Atelierul a înlocuit cursurile de seară cu demonstrații publice.",
           "answers": [
-            "la parter"
+            "B",
+            "Atelierul a testat un orar mai accesibil și încă evaluează dacă îl poate păstra."
           ],
-          "frames": [
-            "Se propune mutarea {}."
-          ],
-          "explanation": "Основание в тексте: la parter"
+          "format": "short",
+          "explanation": "Рассказчица описывает пробное занятие и объясняет, почему ещё рано обещать постоянное расписание.",
+          "evidence": [
+            "o singură seară",
+            "înscrierile pentru luna viitoare"
+          ]
         },
         {
-          "prompt": "Ce urmărește proiectul?",
+          "focus": "reason",
+          "prompt": "Что убедило рассказчицу попробовать новый график? Дополните фразу «Pe mine m-au convins …» до слова celor.",
           "answers": [
-            "accesul",
-            "îmbunătățirea accesului"
+            "mesajele"
           ],
           "frames": [
-            "Proiectul vizează {}."
+            "Pe mine m-au convins {} celor care renunțaseră la curs."
           ],
-          "explanation": "Основание в тексте: proiectul privește accesul"
+          "explanation": "Очередь была такой же длинной и зимой. Решающими стали сообщения тех, кто не успевал после работы.",
+          "evidence": [
+            "mesajele celor care renunțaseră la curs"
+          ]
         },
         {
-          "prompt": "Ce estimare cer?",
+          "focus": "condition",
+          "prompt": "Сколько человек как минимум должны записаться на весь месяц? Ответьте кратко числом.",
           "answers": [
-            "a lucrărilor"
+            "șapte",
+            "7",
+            "șapte persoane",
+            "7 persoane",
+            "cel puțin șapte",
+            "cel puțin șapte persoane"
           ],
-          "frames": [
-            "Cer o estimare {}."
-          ],
-          "explanation": "Основание в тексте: o estimare a lucrărilor"
+          "format": "short",
+          "explanation": "После numai dacă звучит порог для постоянной группы. Число пришедших на пробное занятие к этому условию не относится.",
+          "evidence": [
+            "numai dacă se înscriu cel puțin șapte persoane"
+          ]
         },
         {
-          "prompt": "Ce obiect trebuia mutat de pe traseul spre ghișeu?",
+          "focus": "result",
+          "prompt": "Сколько оттисков успел сделать каждый участник? Приведите короткую фразу из записи с câte.",
           "answers": [
-            "un dulap",
-            "dulapul"
+            "câte un exemplar"
           ],
-          "frames": [
-            "Trebuia mutat {}."
-          ],
-          "explanation": "Основание в новом фрагменте: La vizita spațiului, echipa a observat că ușa de la parter era suficient de largă, dar drumul până la ghișeu trecea pe lângă un dulap. Mutarea dulapului a devenit o sarcină distinctă în proiect. Un participant a propus să anunțe imediat că serviciul este complet accesibil. Coordonatoarea a cerut întâi verificarea traseului de către persoane care îl vor folosi. A precizat și că timpul de așteptare poate rămâne mare dacă numărul cererilor crește. Raportul va descrie separat accesul fizic, organizarea programărilor și durata servirii. Astfel, scopul proiectului rămâne clar, iar rezultatele viitoare vor putea fi comparate după criterii potrivite, nu după o promisiune generală."
+          "format": "short",
+          "explanation": "Câte un распределяет результат поровну. На выставку попала лишь часть работ.",
+          "evidence": [
+            "toți opt au reușit să scoată câte un exemplar"
+          ]
         }
       ],
+      "transferPace": "brisk",
+      "transferScript": "Sorin: Mara, dacă tot ne-au cerut o plimbare prin cartier, eu aș începe cu grădina și aș încheia la moară. De sus se vede tot canalul.\nMara: Sună bine, Sorin, dar ai văzut ce scrie în mesajul profesoarei? Elevii vin să afle cum ajungea apa la roată. În grădină, canalul trece pe sub alee.\nSorin: Tocmai de asta voiam să le dau la început o hartă. Ar putea urmări traseul cu degetul.\nMara: Aș păstra harta. Numai că, în loc să le arătăm din prima unde duce canalul, i-aș lăsa să ghicească. La moară se vede capătul, iar de acolo pot porni în căutarea sursei.\nSorin: Stai puțin. Noi avem două clase, iar pe platforma morii încape o singură clasă.\nMara: Știu. Prima clasă ne așteaptă deja pe platformă. Pleacă de acolo la zece și un sfert. A doua ajunge la poartă la zece și zece.\nSorin: Și de la poartă până pe platformă?\nMara: Durează opt minute pe jos, chiar dacă nu te oprești deloc.\nSorin: Bine, Mara, m-ai convins. Pornim de la moară. Îmi place ideea cu ghicitul, deși aș avea la mine și o hartă de rezervă, în caz că se blochează.\nMara: Ia două, te rog. Una o să rămână la profesoară pentru ora de geografie.",
       "transferQuestions": [
         {
-          "prompt": "De ce nu folosesc sala mare?",
+          "focus": "gist",
+          "prompt": "К чему сводится обсуждение экскурсии? Укажите букву или текст варианта.\nA) Cei doi împart clasele între două trasee cu destinații diferite.\nB) Ghizii renunță la plimbare în favoarea unei lecții cu hărți.\nC) Ghizii regândesc ordinea opririlor și verifică dacă pot primi ambele clase.",
           "answers": [
-            "este în renovare"
+            "C",
+            "Ghizii regândesc ordinea opririlor și verifică dacă pot primi ambele clase."
           ],
-          "frames": [
-            "Nu folosesc sala mare pentru că {}."
-          ],
-          "explanation": "Основание в тексте: cea mare este în renovare"
+          "format": "short",
+          "explanation": "Порядок остановок меняют ради учебной задачи, а затем сверяют интервалы между классами.",
+          "evidence": [
+            "aș începe cu grădina",
+            "Pornim de la moară"
+          ]
         },
         {
-          "prompt": "Ce limitează?",
+          "focus": "speaker",
+          "prompt": "Кто предлагает дать ученикам самим догадаться, откуда идёт вода?",
           "answers": [
-            "rezervările"
+            "Mara"
           ],
           "frames": [
-            "Limitează {}."
+            "{} propune asta."
           ],
-          "explanation": "Основание в тексте: limitează rezervările"
+          "explanation": "Собеседница обращается к Сорину по имени. Ей принадлежит и предложение превратить прогулку в поиск истока.",
+          "evidence": [
+            "Sună bine, Sorin",
+            "i-aș lăsa să ghicească"
+          ]
         },
         {
-          "prompt": "Ce propune voluntarul?",
+          "focus": "inference",
+          "prompt": "Если второй класс пойдёт от ворот без остановок, что следует из расписания? Укажите букву или текст варианта.\nA) A doua clasă ajunge înainte ca prima să elibereze platforma.\nB) Clasele se întâlnesc exact când prima coboară.\nC) Platforma rămâne goală câteva minute între clase.",
           "answers": [
-            "o a doua proiecție"
+            "C",
+            "Platforma rămâne goală câteva minute între clase."
           ],
-          "frames": [
-            "Voluntarul propune {}."
-          ],
-          "explanation": "Основание в тексте: o a doua proiecție"
+          "format": "short",
+          "explanation": "Второй класс дойдёт к 10:18, а первый уйдёт в 10:15. Между группами останутся три минуты.",
+          "evidence": [
+            "Pleacă de acolo la zece și un sfert",
+            "la poartă la zece și zece",
+            "Durează opt minute pe jos"
+          ]
         },
         {
-          "prompt": "De ce mai depinde proiecția suplimentară, în afară de numărul cererilor?",
+          "focus": "stance",
+          "prompt": "Как Сорин относится к поиску истока в конце беседы? Укажите букву или текст варианта.\nA) Îl acceptă numai dacă elevii văd întâi traseul complet.\nB) Îl susține, dar vrea să poată ajuta elevii la nevoie.\nC) Îl consideră prea dificil și lasă alegerea profesoarei.",
           "answers": [
-            "de disponibilitatea sălii",
-            "disponibilitatea sălii",
-            "Proiecția suplimentară depinde de disponibilitatea sălii",
-            "Proiecția suplimentară depinde și de disponibilitatea sălii",
-            "Depinde de disponibilitatea sălii",
-            "Depinde și de disponibilitatea sălii",
-            "O proiecție suplimentară depinde și de disponibilitatea sălii, nu numai de numărul cererilor"
+            "B",
+            "Îl susține, dar vrea să poată ajuta elevii la nevoie."
           ],
-          "format": "full",
-          "explanation": "Основание в новом фрагменте: Pentru lista de așteptare, organizatorii au cerut doar un nume și o modalitate de contact. Nu voiau să creeze impresia că înscrierea garantează un loc. În anunț au adăugat că o proiecție suplimentară depinde și de disponibilitatea sălii, nu numai de numărul cererilor. Un spectator a întrebat dacă rezervarea înseamnă plata anticipată a unui bilet. Voluntara i-a arătat condițiile, unde cele două acțiuni erau explicate separat. Echipa a testat apoi mesajul cu o persoană care nu participase la pregătiri. Ea a putut spune de ce se schimbă sala, ce oferă rezervarea și când ar putea exista a doua proiecție, fără să inventeze o garanție."
+          "format": "short",
+          "explanation": "Сорину нравится замысел, но он хочет иметь запасную карту на случай затруднений.",
+          "evidence": [
+            "Îmi place ideea cu ghicitul",
+            "în caz că se blochează"
+          ]
         }
       ]
     },
@@ -39921,105 +39952,127 @@
       ]
     },
     "listening": {
-      "title": "Слушаем: Намёк, смягчение и ирония без чтения мыслей",
-      "script": "La o ședință, un coleg spune: „Minunat, încă un formular.” O participantă îl interpretează ca pe un refuz de a lucra. Moderatoarea nu preia această interpretare ca fapt. Îl întreabă dacă obiecția privește timpul necesar sau informațiile cerute. Colegul explică faptul că două câmpuri repetă date deja trimise. Discuția se mută astfel de la ton la o problemă concretă. Echipa elimină câmpurile duplicate, dar păstrează confirmarea finală. În rezumat nu apare că un coleg „nu voia să coopereze”; apare observația verificată despre repetarea informațiilor și soluția acceptată. Cele două câmpuri repetau adresa și numărul dosarului, informații pe care sistemul le avea deja. Responsabila de procedură a verificat dacă pot fi preluate automat. Un alt coleg a apărat formularul, spunând că există o cerință de confirmare. Moderatoarea a separat confirmarea de reintroducerea datelor: prima putea rămâne, a doua nu era neapărat necesară. Persoana care folosise ironia a acceptat să testeze noua versiune și să noteze timpul de completare. În felul acesta, obiecția a devenit o sarcină verificabilă. Nimeni nu a fost obligat să demonstreze ce intenție ascunsă avusese replica inițială. Echipa a lucrat cu explicația dată și cu două câmpuri care puteau fi identificate în document.",
-      "transferScript": "O vecină spune că se aude foarte bine muzica de la etaj. Proprietarul nu știe dacă este o apreciere sau o cerere de a reduce volumul. Întreabă direct, fără ironie, dacă muzica o deranjează. Ea confirmă că încearcă să lucreze și propune un volum mai mic până la ora șase. El acceptă și îi cere să îl anunțe dacă sunetul rămâne puternic. Cei doi nu trebuie să stabilească cine a folosit tonul potrivit pentru a rezolva problema. Le este suficient să clarifice efectul, intervalul de timp și schimbarea concretă așteptată. După ce a redus volumul, proprietarul a întrebat dacă schimbarea este suficientă. Vecina a confirmat că poate lucra și a precizat că nu îi cere oprirea muzicii pentru întreaga seară. Această limită a fost importantă: problema privea intervalul de lucru până la șase, nu dreptul celuilalt de a asculta muzică în general. Au convenit ca, dacă apare o nouă dificultate, să se anunțe direct printr-un mesaj scurt. Proprietarul nu a interpretat cererea ca pe o acuzație despre caracterul său. Vecina nu a adăugat presupuneri despre intenția de a deranja. Discuția s-a încheiat după verificarea efectului real, fără o dezbatere suplimentară despre cine avusese dreptate în interpretarea primei replici.",
+      "title": "Как понять замечание на репетиции и отзыв о выставке",
+      "pace": "brisk",
+      "script": "Daria: Vlad, am ascultat proba pentru rubrica de cărți. Mi s-a părut că făceai semn din cabină. Ai vrut să spui ceva după ce am citit prezentarea, dar s-a închis microfonul.\nVlad: Da, mă întrebam dacă mai avem nevoie de invitat. I-ai povestit cartea de la prima pagină până la ultima!\nDaria: Adică să anulăm interviul? Omul e pe drum.\nVlad: Nici vorbă, Daria. Abia aștept să-l întreb de ce și-a ales un asemenea narator. Doar că mi-ar prinde bine să nu aflu chiar de la tine cine a furat scrisorile.\nDaria: Am înțeles. Tai ultimul paragraf și intrăm direct în discuție.\nVlad: Mai ascultă o dată începutul. Ce spui imediat după titlu?\nDaria: Că poștașul își recunoaște vina abia după ce pleacă din sat. A, uite că m-am dat de gol înainte să ajung la rezumat!\nVlad: Exact. În schimb, partea în care descrii satul aș asculta-o și de două ori. Parcă aud pietrișul sub roțile bicicletei.\nDaria: Atunci deschid cu drumul prin sat. Iar după titlu pun întrebarea pe care mi-ai trimis-o ieri, cea despre plicul gol.\nVlad: Pe aceea o păstrasem pentru final, dar merge și aici. Lasă-mi doar câteva secunde să dau muzica mai încet înainte să începi.",
       "questions": [
         {
-          "prompt": "Câte câmpuri repetau datele?",
+          "focus": "gist",
+          "prompt": "Как меняется замысел передачи? Укажите букву или текст варианта.\nA) Echipa reface introducerea ca să păstreze suspansul interviului.\nB) Echipa mută interviul la final ca să facă loc rezumatului.\nC) Echipa îi cere autorului să citească în locul prezentatoarei.",
           "answers": [
-            "două"
+            "A",
+            "Echipa reface introducerea ca să păstreze suspansul interviului."
           ],
-          "frames": [
-            "{} câmpuri repetau datele."
-          ],
-          "explanation": "Основание в тексте: două câmpuri"
+          "format": "short",
+          "explanation": "Ведущие ищут вступление, после которого слушателю ещё захочется узнать развязку.",
+          "evidence": [
+            "I-ai povestit cartea",
+            "deschid cu drumul prin sat"
+          ]
         },
         {
-          "prompt": "Ce păstrează echipa?",
+          "focus": "stance",
+          "prompt": "Как понимать вопрос Влада о том, нужен ли гость? Выберите трактовку с учётом двух последующих реплик. Укажите букву или текст варианта.\nA) Își exprimă îndoiala că autorul poate explica intriga.\nB) Încearcă să amâne întâlnirea fără să o supere pe Daria.\nC) Ironizează excesul de detalii, dar își dorește conversația.",
           "answers": [
-            "confirmarea finală"
+            "C",
+            "Ironizează excesul de detalii, dar își dorește conversația."
           ],
-          "frames": [
-            "Echipa păstrează {}."
-          ],
-          "explanation": "Основание в тексте: confirmarea finală"
+          "format": "short",
+          "explanation": "Влад с нетерпением ждёт беседы и с иронией замечает, что ведущая уже выдала разгадку.",
+          "evidence": [
+            "Abia aștept să-l întreb",
+            "să nu aflu chiar de la tine"
+          ]
         },
         {
-          "prompt": "Ce întreabă moderatoarea?",
+          "focus": "reason",
+          "prompt": "Из-за какой фразы в начале придётся исправить больше, чем последний абзац? Дополните цитату «poștașul …» до abia.",
           "answers": [
-            "dacă obiecția privește timpul sau informațiile",
-            "dacă obiecția privește timpul necesar sau informațiile cerute"
+            "își recunoaște vina"
           ],
           "frames": [
-            "Moderatoarea întreabă {}.",
-            "Întreabă {}.",
-            "Îl întreabă {}.",
-            "Moderatoarea îl întreabă {}."
+            "Poștașul {} abia după ce pleacă din sat."
           ],
-          "explanation": "Основание в тексте: timpul necesar sau informațiile cerute"
+          "explanation": "Уже после названия звучит признание почтальона. Удаление финального абзаца оставило бы эту подсказку.",
+          "evidence": [
+            "poștașul își recunoaște vina"
+          ]
         },
         {
-          "prompt": "Ce informații repetau cele două câmpuri?",
+          "focus": "speaker",
+          "prompt": "Кто изначально хотел оставить вопрос о пустом конверте напоследок?",
           "answers": [
-            "adresa și numărul dosarului"
+            "Vlad"
           ],
           "frames": [
-            "Cele două câmpuri repetau {}."
+            "{} voia să păstreze întrebarea pentru final."
           ],
-          "explanation": "Основание в новом фрагменте: Cele două câmpuri repetau adresa și numărul dosarului, informații pe care sistemul le avea deja. Responsabila de procedură a verificat dacă pot fi preluate automat. Un alt coleg a apărat formularul, spunând că există o cerință de confirmare. Moderatoarea a separat confirmarea de reintroducerea datelor: prima putea rămâne, a doua nu era neapărat necesară. Persoana care folosise ironia a acceptat să testeze noua versiune și să noteze timpul de completare. În felul acesta, obiecția a devenit o sarcină verificabilă. Nimeni nu a fost obligat să demonstreze ce intenție ascunsă avusese replica inițială. Echipa a lucrat cu explicația dată și cu două câmpuri care puteau fi identificate în document."
+          "explanation": "Дарья называет вопрос присланным ей, а Влад отвечает от первого лица, что берег его для финала.",
+          "evidence": [
+            "mi-ai trimis-o ieri",
+            "Pe aceea o păstrasem pentru final"
+          ]
         }
       ],
+      "transferPace": "slow",
+      "transferScript": "Mi s-a cerut o cronică în trei minute despre expoziția de sunete din gară. Trei minute? Atât mi-a luat numai să desfac nodul de la căști. Recunosc, eram gata să fac din pățania asta subiectul întregii cronici. Apoi am apăsat pe primul buton. Se auzea o linguriță lovind marginea unui pahar și, undeva în spate, o voce care anunța plecarea trenului. M-am trezit căutând cu privirea bufetul, deși în fața mea era un perete alb. La intrare primisem un cartonaș cu șase cercuri. Pentru fiecare înregistrare ascultată până la capăt, aparatul perfora câte un cerc. Pe la jumătatea vizitei am observat că lumea se înghesuia la panoul cu fotografii. Acolo scria, cu litere mărunte, cine adunase sunetele și de ce. Poate că n-ar strica să putem auzi și povestea asta în căști, înainte să alegem o înregistrare. La ieșire am vrut să las cartonașul în cutie, dar fata de la garderobă mi-a spus că îl pot păstra. L-am scos din geantă chiar înainte de emisiune. Îl am aici, în buzunar. Dacă îl ridic spre lumină, văd prin cinci găurele pupitrul din studio. Iar acum, cu permisiunea voastră, aș vrea să vă pun câteva secunde din înregistrarea cu lingurița.",
       "transferQuestions": [
         {
-          "prompt": "Ce încearcă vecina să facă?",
+          "focus": "gist",
+          "prompt": "Как бы вы резюмировали радиорецензию? Укажите букву или текст варианта.\nA) Cronicarul explică de ce fotografiile transmit mai mult decât sunetele.\nB) O experiență sonoră îl cucerește pe cronicar, care propune și o îmbunătățire.\nC) O defecțiune îl obligă pe cronicar să judece expoziția după panouri.",
           "answers": [
-            "să lucreze"
+            "B",
+            "O experiență sonoră îl cucerește pe cronicar, care propune și o îmbunătățire."
+          ],
+          "format": "short",
+          "explanation": "История с наушниками уступает место впечатлениям от звуков. Автор также предлагает дополнить аудиоматериал.",
+          "evidence": [
+            "eram gata să fac din pățania asta subiectul",
+            "aș vrea să vă pun câteva secunde"
+          ]
+        },
+        {
+          "focus": "detail",
+          "prompt": "Что ударялось о край стакана в записи, напомнившей автору о буфете? Дополните цитату «Se auzea … lovind marginea unui pahar».",
+          "answers": [
+            "o linguriță"
           ],
           "frames": [
-            "Vecina încearcă {}."
+            "Se auzea {} lovind marginea unui pahar."
           ],
-          "explanation": "Основание в тексте: încearcă să lucreze"
+          "explanation": "Звон ложечки о стакан вызвал образ буфета, хотя перед слушателем была белая стена.",
+          "evidence": [
+            "o linguriță lovind marginea unui pahar",
+            "căutând cu privirea bufetul"
+          ]
         },
         {
-          "prompt": "Până la ce oră cere volum redus?",
+          "focus": "stance",
+          "prompt": "Что делает рецензент словами «Poate că n-ar strica»? Укажите букву или текст варианта.\nA) Sugerează cu tact o schimbare pentru vizitatori.\nB) Își cere scuze că n-a citit explicațiile.\nC) Pune la îndoială originea înregistrărilor.",
           "answers": [
-            "până la șase",
-            "ora șase",
-            "până la ora șase",
-            "Cere un volum redus până la ora șase",
-            "Vecina cere un volum redus până la ora șase",
-            "Vecina propune un volum mai mic până la ora șase",
-            "Propune un volum mai mic până la ora șase",
-            "Cere un volum redus până la șase"
+            "A",
+            "Sugerează cu tact o schimbare pentru vizitatori."
           ],
-          "format": "full",
-          "explanation": "Основание в тексте: până la ora șase"
+          "format": "short",
+          "explanation": "Мелкий шрифт затрудняет чтение. Осторожная формула вводит предложение озвучить пояснение.",
+          "evidence": [
+            "cu litere mărunte",
+            "să putem auzi și povestea asta în căști"
+          ]
         },
         {
-          "prompt": "Ce schimbare acceptă proprietarul?",
+          "focus": "inference",
+          "prompt": "Сколько кружков на карточке осталось целыми к концу визита? Укажите букву или текст варианта.\nA) Au rămas două cercuri întregi.\nB) Nu a rămas niciun cerc întreg.\nC) A rămas un singur cerc întreg.",
           "answers": [
-            "un volum mai mic"
+            "C",
+            "A rămas un singur cerc întreg."
           ],
-          "frames": [
-            "Proprietarul acceptă {}."
-          ],
-          "explanation": "Основание в тексте: un volum mai mic"
-        },
-        {
-          "prompt": "I-a cerut vecina oprirea muzicii pentru întreaga seară?",
-          "answers": [
-            "nu",
-            "nu i-a cerut",
-            "nu îi cere",
-            "Nu, nu i-a cerut",
-            "Nu îi cere oprirea muzicii pentru întreaga seară",
-            "Nu i-a cerut oprirea muzicii pentru întreaga seară",
-            "Vecina nu i-a cerut oprirea muzicii pentru întreaga seară",
-            "Nu, vecina nu i-a cerut oprirea muzicii pentru întreaga seară"
-          ],
-          "format": "full",
-          "explanation": "Основание в новом фрагменте: După ce a redus volumul, proprietarul a întrebat dacă schimbarea este suficientă. Vecina a confirmat că poate lucra și a precizat că nu îi cere oprirea muzicii pentru întreaga seară. Această limită a fost importantă: problema privea intervalul de lucru până la șase, nu dreptul celuilalt de a asculta muzică în general. Au convenit ca, dacă apare o nouă dificultate, să se anunțe direct printr-un mesaj scurt. Proprietarul nu a interpretat cererea ca pe o acuzație despre caracterul său. Vecina nu a adăugat presupuneri despre intenția de a deranja. Discuția s-a încheiat după verificarea efectului real, fără o dezbatere suplimentară despre cine avusese dreptate în interpretarea primei replici."
+          "format": "short",
+          "explanation": "На карточке шесть кружков, а на просвет видно пять отверстий. Один кружок остался целым.",
+          "evidence": [
+            "un cartonaș cu șase cercuri",
+            "prin cinci găurele"
+          ]
         }
       ]
     },
@@ -42362,103 +42415,127 @@
       }
     },
     "listening": {
-      "title": "Слушаем: Переговоры: объём, срок, критерий и уступка",
-      "script": "O traducătoare primește o cerere pentru douăzeci de pagini până vineri. Ea poate verifica atent doar douăsprezece în acel interval. Clientul spune că primele opt sunt urgente, iar restul pot aștepta. Traducătoarea propune livrarea celor opt pagini joi și a celorlalte în săptămâna următoare. Clarifică faptul că prima livrare va fi o versiune verificată, nu un simplu proiect. Clientul acceptă și cere un rezumat scris. Mesajul final include numărul paginilor, datele, formatul și persoana care va transmite observațiile. Cele două părți au negociat volumul și calendarul fără să promită o verificare imposibilă. În rezumat au precizat că ordinea paginilor urgente va fi păstrată și că schimbarea acestei priorități trebuie anunțată înainte de miercuri la prânz. Traducătoarea a explicat de ce poate verifica douăsprezece pagini, dar livrează inițial opt: celelalte patru din capacitatea ei sunt rezervate corecturilor după observațiile clientului. Clientul a acceptat această rezervă, fără să o trateze ca pe o promisiune de patru pagini suplimentare. Pentru restul materialului vor confirma data exactă după evaluarea terminologiei. Versiunile trimise vor avea numere și date în titlu. Astfel, un mesaj de acceptare poate fi legat de un document precis, nu de oricare dintre fișierele schimbate pe parcurs.",
-      "transferScript": "Un participant solicită o compensație după anularea unui atelier. Organizatoarea explică variantele disponibile: participarea la o ediție viitoare sau un voucher pentru alt curs. Participantul spune că nu cunoaște încă programul viitor și întreabă până când poate alege. Organizatoarea confirmă o perioadă de treizeci de zile și trimite condițiile în scris. El nu acceptă pe loc, dar confirmă primirea informațiilor. În rezumat, organizatoarea nu scrie că au încheiat un acord; notează că decizia este în așteptare. Diferența dintre primirea unei oferte și acceptarea ei rămâne astfel explicită. Condițiile scrise precizau că voucherul poate fi folosit de participant sau transferat unei persoane numite de el. Participantul a întrebat dacă transferul modifică termenul de alegere. Organizatoarea a răspuns că cele treizeci de zile rămân aceleași și că numele nou trebuie comunicat în interiorul acelui interval. El a cerut să primească și calendarul estimat al ediției viitoare. Această solicitare nu a fost notată ca alegere a variantei respective. În evidență au rămas două lucruri distincte: informațiile trimise și decizia necomunicată încă. Organizatoarea va trimite o singură reamintire înainte de expirarea perioadei, fără să presupună că lipsa unui răspuns înseamnă acceptarea automată a unui voucher.",
+      "title": "Переговоры о каталоге и отчёт о договорённости с хором",
+      "pace": "brisk",
+      "script": "Irina: Avem optsprezece fotografii pentru catalog. Aș vrea să le trimit pe toate la tipar vineri, cu numele oamenilor în dreptul fiecărei imagini.\nPaul: Irina, eu pot confirma numele pentru zece fotografii până joi. Pentru restul trebuie să stau de vorbă cu foștii membri ai trupei, care se întorc duminică.\nLidia: Dar dacă punem doar anul spectacolului?\nIrina: Anul îl avem pe afiș, Lidia. Cititorii ne-au scris tocmai pentru că vor să știe cine apare pe scenă.\nPaul: Atunci hai să alegem zece pentru ediția de acum.\nLidia: O clipă, Paul, tipografia ne-a trimis între timp o mostră. Uitați, ultima filă e prinsă cu două cleme. O putem adăuga separat, chiar înainte de lansare.\nIrina: Și câte fotografii încap pe filă fără să micșorăm literele?\nLidia: Patru pe fiecare parte. Dacă primesc textele luni la prânz, până marți seara pot aduce filele la redacție.\nPaul: Luni la zece vă dau lista completă. Dar cine compară numele cu fotografiile înainte să plece fila la tipar?\nIrina: Mă ocup eu. Îmi retrag cererea de a trimite totul vineri. Atunci pleacă doar paginile verificate de Paul. Lidia, te rog să-mi lași mostra, vreau să văd cum se deschide catalogul cu fila prinsă în cleme.",
       "questions": [
         {
-          "prompt": "Câte pagini erau cerute inițial?",
+          "focus": "gist",
+          "prompt": "О чём договорились при подготовке каталога? Укажите букву или текст варианта.\nA) Redacția amână tipărirea întregului catalog până la întoarcerea trupei.\nB) Redacția publică o selecție și renunță la imaginile neverificate.\nC) Redacția împarte lucrarea în două etape pentru a păstra toate fotografiile cu nume.",
           "answers": [
-            "douăzeci"
+            "C",
+            "Redacția împarte lucrarea în două etape pentru a păstra toate fotografiile cu nume."
           ],
-          "frames": [
-            "Inițial erau cerute {} de pagini."
-          ],
-          "explanation": "Основание в тексте: douăzeci de pagini"
+          "format": "short",
+          "explanation": "К пятнице готовы основные страницы. Отдельный лист позволяет позже включить остальные снимки с подписями.",
+          "evidence": [
+            "optsprezece fotografii",
+            "Atunci pleacă doar paginile verificate de Paul"
+          ]
         },
         {
-          "prompt": "Câte sunt urgente?",
+          "focus": "speaker",
+          "prompt": "Кто сначала требует отправить всё в пятницу, а затем сам снимает это требование?",
           "answers": [
-            "opt"
+            "Irina"
           ],
           "frames": [
-            "{} pagini sunt urgente.",
-            "Primele {} pagini sunt urgente."
+            "{} își schimbă poziția."
           ],
-          "explanation": "Основание в тексте: primele opt"
+          "explanation": "В начале Паул обращается к Ирине в ответ на её просьбу. В конце именно она берёт на себя сверку и меняет срок для части снимков.",
+          "evidence": [
+            "Aș vrea să le trimit pe toate",
+            "Îmi retrag cererea"
+          ]
         },
         {
-          "prompt": "Când vor fi livrate cele urgente?",
+          "focus": "speaker",
+          "prompt": "Кто предложил ограничить нынешнее издание десятью снимками, прежде чем Лидия показала образец?",
           "answers": [
-            "joi"
+            "Paul"
           ],
           "frames": [
-            "Cele urgente vor fi livrate {}."
+            "{} a propus să aleagă doar zece fotografii."
           ],
-          "explanation": "Основание в тексте: cele opt pagini joi"
+          "explanation": "Лидия прерывает Паула по имени сразу после его предложения сократить подборку.",
+          "evidence": [
+            "hai să alegem zece",
+            "O clipă, Paul"
+          ]
         },
         {
-          "prompt": "Pentru ce sunt rezervate celelalte patru pagini din capacitatea de verificare?",
+          "focus": "condition",
+          "prompt": "К какому сроку Лидия должна получить тексты? Ответьте кратко словами записи, указав день и часть дня.",
           "answers": [
-            "pentru corecturi",
-            "pentru corecturile după observațiile clientului",
-            "corecturilor după observațiile clientului",
-            "Sunt rezervate pentru corecturi",
-            "Celelalte patru pagini sunt rezervate pentru corecturi",
-            "Celelalte patru pagini sunt rezervate pentru corecturile după observațiile clientului",
-            "Celelalte patru din capacitatea ei sunt rezervate corecturilor după observațiile clientului"
+            "luni la prânz",
+            "până luni la prânz",
+            "luni la amiază"
           ],
-          "format": "full",
-          "explanation": "Основание в новом фрагменте: În rezumat au precizat că ordinea paginilor urgente va fi păstrată și că schimbarea acestei priorități trebuie anunțată înainte de miercuri la prânz. Traducătoarea a explicat de ce poate verifica douăsprezece pagini, dar livrează inițial opt: celelalte patru din capacitatea ei sunt rezervate corecturilor după observațiile clientului. Clientul a acceptat această rezervă, fără să o trateze ca pe o promisiune de patru pagini suplimentare. Pentru restul materialului vor confirma data exactă după evaluarea terminologiei. Versiunile trimise vor avea numere și date în titlu. Astfel, un mesaj de acceptare poate fi legat de un document precis, nu de oricare dintre fișierele schimbate pe parcurs."
+          "format": "short",
+          "explanation": "В понедельник в десять Паул обещает список. Лидия ждёт проверенные тексты к полудню.",
+          "evidence": [
+            "Dacă primesc textele luni la prânz"
+          ]
         }
       ],
+      "transferPace": "normal",
+      "transferScript": "Vă las aici, pentru colegii care au lipsit de la repetiție, câteva lămuriri despre concertul comun. La început mi s-a părut cam îndrăzneț să le cerem celor din corul de copii să cânte alături de noi tot programul. Dirijoarea lor mi-a amintit însă că știau deja cântecele din prima parte. Am trecut împreună prin partituri și am descoperit că, în două piese, copiii învățaseră altă versiune a refrenului. Ce facem, îi punem să uite într-o săptămână ce au repetat o iarnă întreagă? Le-am propus să cânte singuri prima strofă, iar noi să intrăm abia la refren, pe melodia lor. Am încercat azi, mai întâi cu un grup restrâns, apoi cu toată lumea. Din spatele sălii, vocile mici se auzeau limpede până intra pianul. La a doua încercare, pianistul a închis capacul și abia atunci am putut desluși toate cuvintele. Pentru partea a doua rămâne cum stabiliserăm în martie. Copiii se retrag după pauză, iar noi cântăm cele patru piese noi. Pe foaia pe care o găsiți în dosar am încercuit cu albastru toate intrările comune. Pe partitura ultimei piese dinaintea pauzei n-o să găsiți nicio urmă de albastru. Vă rog să aduceți și creioane mâine, fiindcă mai avem de notat unde respirăm.",
       "transferQuestions": [
         {
-          "prompt": "Câte variante oferă?",
+          "focus": "gist",
+          "prompt": "Зачем руководитель оставляет сообщение? Укажите букву или текст варианта.\nA) Le explică absenților cum vor cânta cele două coruri după proba de azi.\nB) Le cere colegilor să decidă dacă mai invită corul de copii.\nC) Anunță schimbarea repertoriului de după pauză.",
           "answers": [
-            "două"
+            "A",
+            "Le explică absenților cum vor cânta cele două coruri după proba de azi."
           ],
-          "frames": [
-            "Oferă {} variante."
-          ],
-          "explanation": "Основание в тексте: ediție viitoare sau voucher"
+          "format": "short",
+          "explanation": "Сообщение помогает пропустившим репетицию восстановить договорённость и прочитать пометки в нотах.",
+          "evidence": [
+            "pentru colegii care au lipsit",
+            "am încercuit cu albastru toate intrările comune"
+          ]
         },
         {
-          "prompt": "Cât timp are pentru alegere?",
+          "focus": "inference",
+          "prompt": "Какой вывод можно сделать о последней пьесе перед перерывом? Укажите букву или текст варианта.\nA) Copiii și adulții încep piesa împreună.\nB) Nu e prevăzută nicio intrare comună a celor două coruri.\nC) Cele două coruri intră împreună numai la refren.",
           "answers": [
-            "treizeci de zile"
+            "B",
+            "Nu e prevăzută nicio intrare comună a celor două coruri."
           ],
-          "frames": [
-            "Are {} pentru alegere.",
-            "Are {} la dispoziție pentru a alege."
-          ],
-          "explanation": "Основание в тексте: treizeci de zile"
+          "format": "short",
+          "explanation": "Все совместные вступления обведены синим, а на этой странице синего нет. Кто именно поёт, из этого не следует.",
+          "evidence": [
+            "toate intrările comune",
+            "n-o să găsiți nicio urmă de albastru"
+          ]
         },
         {
-          "prompt": "Ce confirmă participantul?",
+          "focus": "detail",
+          "prompt": "Что сделал пианист при второй попытке? Закончите словами записи «pianistul …» до și.",
           "answers": [
-            "primirea informațiilor"
+            "a închis capacul"
           ],
           "frames": [
-            "Participantul confirmă {}."
+            "Pianistul {}."
           ],
-          "explanation": "Основание в тексте: primirea informațiilor"
+          "explanation": "Пианист закрыл крышку, и в конце зала стали различимы слова.",
+          "evidence": [
+            "pianistul a închis capacul"
+          ]
         },
         {
-          "prompt": "Se modifică termenul de alegere dacă voucherul este transferat?",
+          "focus": "stance",
+          "prompt": "Как руководитель относится к тому, чтобы дети переучили припев? Укажите букву или текст варианта.\nA) Consideră că ar fi un exercițiu util înainte de concert.\nB) Ar accepta schimbarea dacă pianistul ar conduce repetiția.\nC) I se pare nedrept să le ceară asta și preferă să se adapteze adulții.",
           "answers": [
-            "nu",
-            "nu se modifică",
-            "rămâne același",
-            "Cele treizeci de zile rămân aceleași",
-            "Nu, nu se modifică",
-            "Termenul nu se modifică",
-            "Termenul de alegere nu se modifică",
-            "Nu, termenul de alegere nu se modifică",
-            "Termenul de alegere rămâne același"
+            "C",
+            "I se pare nedrept să le ceară asta și preferă să se adapteze adulții."
           ],
-          "format": "full",
-          "explanation": "Основание в новом фрагменте: Condițiile scrise precizau că voucherul poate fi folosit de participant sau transferat unei persoane numite de el. Participantul a întrebat dacă transferul modifică termenul de alegere. Organizatoarea a răspuns că cele treizeci de zile rămân aceleași și că numele nou trebuie comunicat în interiorul acelui interval. El a cerut să primească și calendarul estimat al ediției viitoare. Această solicitare nu a fost notată ca alegere a variantei respective. În evidență au rămas două lucruri distincte: informațiile trimise și decizia necomunicată încă. Organizatoarea va trimite o singură reamintire înainte de expirarea perioadei, fără să presupună că lipsa unui răspuns înseamnă acceptarea automată a unui voucher."
+          "format": "short",
+          "explanation": "Риторический вопрос подчёркивает несоразмерность сроков, а взрослые предлагают сами подстроиться под детскую версию.",
+          "evidence": [
+            "ce au repetat o iarnă întreagă",
+            "pe melodia lor"
+          ]
         }
       ]
     },
@@ -47258,98 +47335,145 @@
       ]
     },
     "listening": {
-      "title": "Слушаем: Письменный синтез двух источников и медиация",
-      "script": "Două articole discută deschiderea unui centru de cartier. Primul analizează costurile de funcționare, iar al doilea descrie nevoile locuitorilor. La început, un cursant spune că autorii se contrazic. După recitire, observă că niciunul nu respinge centrul: primul cere un buget realist, al doilea cere acces seara. În sinteză, cursantul organizează informațiile pe criterii și marchează ce lipsește: numărul estimat al utilizatorilor. Nu inventează acest număr pentru a închide argumentul. Concluzia sa spune că cele două perspective pot fi combinate, dar decizia cere încă o estimare a cererii. Pentru tabelul de sinteză, cursantul a ales trei rubrici: resurse, acces și informații lipsă. A pus în aceeași rubrică observațiile comparabile, chiar dacă veneau din articole diferite. Colega sa a propus să rezume întâi întregul prim articol, apoi întregul al doilea. El a explicat că această ordine ar repeta subiectele și ar ascunde complementaritatea criteriilor. Au păstrat totuși numele sursei lângă fiecare afirmație, pentru ca cititorul să poată verifica proveniența. Când au ajuns la numărul utilizatorilor, au lăsat celula necompletată și au formulat întrebarea necesară unei estimări. Nu au folosit o medie din alt cartier drept dovadă despre acest centru. Acea comparație ar fi putut orienta cercetarea, nu înlocui informația absentă.",
-      "transferScript": "O mediatoare ascultă două persoane care descriu un eveniment dintr-o sală comună. Una spune că muzica a început la șapte, cealaltă că la opt era prea puternică. Mediatoarea observă că afirmațiile nu sunt incompatibile: privesc momente și aspecte diferite. Le cere să distingă ora începerii de momentul în care volumul a devenit deranjant. În rezumat, păstrează ambele observații și nu atribuie niciuneia intenția de a exagera. Pentru următorul eveniment, propune o oră de verificare a volumului și o persoană de contact. Astfel, sinteza informațiilor conduce la o măsură concretă, fără un verdict inventat asupra trecutului. Una dintre persoane avea un mesaj trimis la șapte și jumătate, dar acesta arăta doar că evenimentul începuse, nu nivelul sunetului în toate camerele. Cealaltă nu făcuse o înregistrare, ci relata experiența din locuința ei. Mediatoarea a păstrat ambele limite și nu a cerut unui singur document să răspundă la toate întrebările. Pentru viitor, persoana de contact va verifica volumul după primele treizeci de minute și va putea primi mesaje de la vecini. Organizatorii au acceptat procedura, fără să recunoască prin aceasta fiecare interpretare a serii trecute. Rezumatul a separat acordul asupra noii măsuri de dezacordurile privind trecutul. Participanții l-au citit și au putut cere corectarea atribuirilor.",
+      "title": "Как сопоставить два источника и передать их выводы читателю",
+      "pace": "normal",
+      "script": "Imaginați-vă că redactați pentru revista școlii o notă despre biblioteca de cartier. Aveți pe masă două documente și loc pentru cinci rânduri. Cum alegeți ce păstrați? Începeți prin a scrie pe o foaie întrebarea la care vreți să răspundeți. De pildă, în ce măsură folosesc elevii sala de lectură după ore? Luați întâi registrul de la intrare. Pentru luna mai apar acolo nouăzeci de vizite ale elevilor după ora două. Subliniați cuvântul „vizite”. Un elev care vine în trei zile diferite apare de trei ori. Treceți acum la al doilea document, un chestionar completat în iunie de treizeci de elevi din aceeași școală. Douăzeci spun că preferă să citească acasă. Un coleg a pus între cele două constatări cuvântul „totuși”. Eu l-aș ruga să explice ce anume i se pare surprinzător. De exemplu, pot să prefer fotoliul de acasă și să vin la bibliotecă atunci când lucrez cu un coleg. În ciornă, trasați două coloane. În stânga notați ce s-a observat, în dreapta ce declară elevii. Lângă fiecare cifră treceți luna și sursa. Abia acum recitiți întrebarea de la început. Dacă vă lipsește o informație, lăsați un rând pentru ea. Acolo puteți formula o întrebare pentru bibliotecară.",
       "questions": [
         {
-          "prompt": "Ce analizează primul articol?",
+          "focus": "gist",
+          "prompt": "После первого прослушивания выберите резюме лекции. При повторном отметьте в конспекте две детали, которые его подтверждают. Укажите букву или текст варианта.\nA) Autorul explică de ce un sondaj recent ar trebui să înlocuiască registrul.\nB) Autorul arată cum să comparăm surse diferite pornind de la o întrebare comună.\nC) Autorul propune să estimăm numărul de cititori pe baza preferințelor declarate.",
           "answers": [
-            "costurile de funcționare"
+            "B",
+            "Autorul arată cum să comparăm surse diferite pornind de la o întrebare comună."
           ],
-          "frames": [
-            "Primul articol analizează {}."
-          ],
-          "explanation": "Основание в тексте: costurile de funcționare"
+          "format": "short",
+          "explanation": "Лектор начинает с общего вопроса, затем предлагает разнести наблюдения и ответы школьников по разным колонкам.",
+          "evidence": [
+            "întrebarea la care vreți să răspundeți",
+            "ce s-a observat, în dreapta ce declară elevii"
+          ]
         },
         {
-          "prompt": "Ce acces cere al doilea?",
+          "focus": "detail",
+          "prompt": "Сколько школьников заполнили анкету? Ответьте кратко числом.",
           "answers": [
-            "acces seara"
+            "treizeci",
+            "30",
+            "treizeci de elevi",
+            "30 de elevi"
           ],
-          "frames": [
-            "Al doilea cere {}."
-          ],
-          "explanation": "Основание в тексте: acces seara"
+          "format": "short",
+          "explanation": "Тридцать — все опрошенные. Двадцать из них предпочитают читать дома.",
+          "evidence": [
+            "completat în iunie de treizeci de elevi"
+          ]
         },
         {
-          "prompt": "Ce număr lipsește?",
+          "focus": "inference",
+          "prompt": "Предположим, что пример лектора с повторными визитами относится к одному из учеников в майском журнале. Сколько разных учеников могли посетить зал в мае? Выберите точный максимум. Укажите букву или текст варианта.\nA) Maximum optzeci și opt.\nB) Maximum optzeci și nouă.\nC) Maximum nouăzeci.",
           "answers": [
-            "numărul estimat al utilizatorilor"
+            "A",
+            "Maximum optzeci și opt."
           ],
-          "frames": [
-            "Lipsește {}."
-          ],
-          "explanation": "Основание в тексте: numărul estimat al utilizatorilor"
+          "format": "short",
+          "explanation": "Три записи относятся к одному человеку. Даже если все остальные 87 принадлежат разным людям, получится максимум 88.",
+          "evidence": [
+            "nouăzeci de vizite",
+            "apare de trei ori"
+          ]
         },
         {
-          "prompt": "Cum se numeau cele trei rubrici ale tabelului?",
+          "focus": "reason",
+          "prompt": "Какое слово из черновика побуждает лектора спросить, почему коллега видит противоречие? Ответьте одним словом.",
           "answers": [
-            "resurse, acces și informații lipsă",
-            "resurse acces informații lipsă",
-            "Cele trei rubrici se numeau resurse, acces și informații lipsă",
-            "Se numeau resurse, acces și informații lipsă",
-            "Rubricile erau resurse, acces și informații lipsă",
-            "Pentru tabelul de sinteză, cursantul a ales trei rubrici: resurse, acces și informații lipsă"
+            "totuși"
           ],
-          "format": "full",
-          "explanation": "Основание в новом фрагменте: Pentru tabelul de sinteză, cursantul a ales trei rubrici: resurse, acces și informații lipsă. A pus în aceeași rubrică observațiile comparabile, chiar dacă veneau din articole diferite. Colega sa a propus să rezume întâi întregul prim articol, apoi întregul al doilea. El a explicat că această ordine ar repeta subiectele și ar ascunde complementaritatea criteriilor. Au păstrat totuși numele sursei lângă fiecare afirmație, pentru ca cititorul să poată verifica proveniența. Când au ajuns la numărul utilizatorilor, au lăsat celula necompletată și au formulat întrebarea necesară unei estimări. Nu au folosit o medie din alt cartier drept dovadă despre acest centru. Acea comparație ar fi putut orienta cercetarea, nu înlocui informația absentă."
+          "format": "short",
+          "explanation": "Связка totuși предполагает неожиданное расхождение. Любовь к домашнему чтению вполне совместима с работой в библиотеке.",
+          "evidence": [
+            "cuvântul „totuși”",
+            "ce anume i se pare surprinzător"
+          ]
         }
       ],
+      "transferPace": "brisk",
+      "transferScript": "Oana: Matei, am de trimis părinților un mesaj despre grădina școlii. În jurnalul clasei scrie că am cules mai puține roșii anul acesta, iar echipa de grădinărit spune că recolta a fost mai bogată. Pe cine să cred?\nMatei: Citește-mi, te rog, rândul din jurnal, Oana. Poate găsim acolo un indiciu.\nOana: Anul trecut am umplut douăsprezece lăzi, anul acesta doar nouă. Și uite o fotografie cu toate cele nouă lăzi lângă magazie.\nMatei: Le recunosc, sunt cele adânci pe care le-am adus eu în primăvară. Cele vechi erau cam pe jumătate cât astea. Ce a trecut echipa în tabel?\nOana: Anul trecut, șaizeci de kilograme. Acum, șaptezeci și două. În ambele cazuri au cântărit roșiile fără lăzi.\nMatei: Atunci aș evita titlul tău cu recolta slabă. Înțeleg de ce te-ai luat după jurnal, dar părinții care au fost la cules o să ne întrebe unde au dispărut roșiile.\nOana: Bine că n-am trimis mesajul. Pun greutatea din fiecare an și explic într-o propoziție ce s-a schimbat la ambalaj.\nMatei: Iar fotografia?\nOana: O păstrez. Îi cer învățătoarei și una de anul trecut, ca să se vadă diferența. Dacă nu o găsește, pun lângă o ladă nouă singura ladă veche pe care o mai avem și fac eu poza.",
       "transferQuestions": [
         {
-          "prompt": "La ce oră ar fi început muzica?",
+          "focus": "gist",
+          "prompt": "Что собеседники решают сообщить родителям? Укажите букву или текст варианта.\nA) Vor prezenta numai observația clasei până la o nouă cântărire.\nB) Vor atribui diferența de greutate lemnului din care sunt făcute lăzile.\nC) Vor compara recoltele după greutate și vor explica de ce diferă numărul de lăzi.",
           "answers": [
-            "la șapte"
+            "C",
+            "Vor compara recoltele după greutate și vor explica de ce diferă numărul de lăzi."
           ],
-          "frames": [
-            "Muzica ar fi început {}."
-          ],
-          "explanation": "Основание в тексте: a început la șapte"
+          "format": "short",
+          "explanation": "Оана сопоставляет два способа учёта и решает пояснить читателям, почему число ящиков вводит в заблуждение.",
+          "evidence": [
+            "Pe cine să cred",
+            "Pun greutatea din fiecare an"
+          ]
         },
         {
-          "prompt": "La ce oră era prea puternică?",
+          "focus": "stance",
+          "prompt": "Как Матей реагирует на первую версию заголовка? Укажите букву или текст варианта.\nA) O consideră o exagerare intenționată și îi reproșează Oanei neatenția.\nB) Îi înțelege raționamentul, dar îi recomandă cu tact să schimbe titlul.\nC) O susține și propune să nu mai citeze tabelul.",
           "answers": [
-            "la opt"
+            "B",
+            "Îi înțelege raționamentul, dar îi recomandă cu tact să schimbe titlul."
           ],
-          "frames": [
-            "Muzica era prea puternică {}."
-          ],
-          "explanation": "Основание в тексте: la opt era prea puternică"
+          "format": "short",
+          "explanation": "Условное наклонение смягчает возражение, а вторая фраза признаёт логику Оаны.",
+          "evidence": [
+            "aș evita titlul tău",
+            "Înțeleg de ce te-ai luat după jurnal"
+          ]
         },
         {
-          "prompt": "Ce persoană propune pentru viitor?",
+          "focus": "condition",
+          "prompt": "При каком условии придётся сделать новый снимок? Дополните фразу из записи «Dacă …, pun lângă o ladă nouă…».",
           "answers": [
-            "o persoană de contact"
+            "nu o găsește",
+            "n-o găsește"
           ],
           "frames": [
-            "Mediatoarea propune {}.",
-            "Propune {}."
+            "Dacă {}, Oana face poza."
           ],
-          "explanation": "Основание в тексте: o persoană de contact"
+          "explanation": "Местоимение o отсылает к прошлогодней фотографии, которую Оана попросит у учительницы.",
+          "evidence": [
+            "Dacă nu o găsește"
+          ]
         },
         {
-          "prompt": "După cât timp va fi verificat volumul la evenimentul viitor?",
+          "focus": "speaker",
+          "prompt": "Кто привёз весной глубокие ящики?",
           "answers": [
-            "după treizeci de minute",
-            "după 30 de minute"
+            "Matei"
           ],
           "frames": [
-            "Volumul va fi verificat {}."
+            "{} a adus lăzile adânci."
           ],
-          "explanation": "Основание в новом фрагменте: Una dintre persoane avea un mesaj trimis la șapte și jumătate, dar acesta arăta doar că evenimentul începuse, nu nivelul sunetului în toate camerele. Cealaltă nu făcuse o înregistrare, ci relata experiența din locuința ei. Mediatoarea a păstrat ambele limite și nu a cerut unui singur document să răspundă la toate întrebările. Pentru viitor, persoana de contact va verifica volumul după primele treizeci de minute și va putea primi mesaje de la vecini. Organizatorii au acceptat procedura, fără să recunoască prin aceasta fiecare interpretare a serii trecute. Rezumatul a separat acordul asupra noii măsuri de dezacordurile privind trecutul. Participanții l-au citit și au putut cere corectarea atribuirilor."
+          "explanation": "Матей просит Оану прочитать запись и после её ответа узнаёт ящики, которые сам привёз.",
+          "evidence": [
+            "Citește-mi, te rog, rândul din jurnal, Oana",
+            "le-am adus eu în primăvară"
+          ]
         }
-      ]
+      ],
+      "lecture": {
+        "prompt": "Прослушайте мини-лекцию без расшифровки. Запишите общий вопрос и по каждому источнику отметьте месяц, числа и что именно считали. По своим пометам перескажите лекцию по-румынски в трёх шагах. В конце укажите, что ещё стоит уточнить.",
+        "keywords": [
+          "sala de lectură",
+          "registrul",
+          "vizite",
+          "chestionar",
+          "preferințe",
+          "sursa"
+        ],
+        "outline": [
+          "Formulează întrebarea despre folosirea sălii după ore.",
+          "Compară vizitele din mai cu preferințele declarate în iunie, precizând sursa fiecărei cifre.",
+          "Explică de ce datele pot fi compatibile și întreabă câți elevi diferiți au venit în mai."
+        ]
+      }
     },
     "sourceIds": [
       "ubb-b2",
