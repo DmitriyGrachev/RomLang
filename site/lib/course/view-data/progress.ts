@@ -7,6 +7,7 @@ import type { StudyEvidence, StudyLevel } from '../deep-types.ts';
 import type { LearningEnvelope } from '../learning-state.ts';
 import { completedChapterCount } from '../next-action.ts';
 import { chapterPracticeProgress } from '../practice-progress.ts';
+import { compareContacts } from '../retention-schedule.ts';
 import type { Snapshot } from '../types.ts';
 import { productiveWork } from './productive-work.ts';
 
@@ -22,9 +23,14 @@ function listeningCounts(study: readonly StudyEvidence[]) {
     chapterId: string;
     scenario: 'main' | 'transfer';
   }>();
-  const attempts = study.filter(event => event.action === 'listening')
-    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
-  for (const event of attempts) {
+  const transcripts = new Set<string>();
+  const contacts = study.filter(event => event.action === 'listening' || event.action === 'help')
+    .sort(compareContacts);
+  for (const event of contacts) {
+    if (event.action === 'help') {
+      if (event.targetId) transcripts.add(event.targetId);
+      continue;
+    }
     const { chapterId, scenario = 'main', score, total } = event;
     const key = chapterId + '|' + scenario;
     let row = scenarios.get(key);
@@ -33,7 +39,9 @@ function listeningCounts(study: readonly StudyEvidence[]) {
       scenarios.set(key, row);
     }
     // Novelty includes assisted submissions, so track the first independent one separately.
-    const group = event.assisted ? 'assisted' : row.first.submissions ? 'repeats' : 'first';
+    const assisted = event.explicitHelp === undefined ? event.assisted
+      : event.explicitHelp || transcripts.has(`${chapterId}.listen.${scenario}`);
+    const group = assisted ? 'assisted' : row.first.submissions ? 'repeats' : 'first';
     for (const counts of [row[group], totals[group]]) {
       counts.submissions++;
       if (score !== undefined && total !== undefined && total > 0 && score >= 0 && score <= total) {
@@ -43,7 +51,8 @@ function listeningCounts(study: readonly StudyEvidence[]) {
       }
     }
   }
-  return { submissions: attempts.length, ...totals, scenarios: [...scenarios.values()] };
+  const submissions = totals.first.submissions + totals.repeats.submissions + totals.assisted.submissions;
+  return { submissions, ...totals, scenarios: [...scenarios.values()] };
 }
 
 function skillCounts(study: readonly StudyEvidence[], attempts: Snapshot['attempts'], cutoff: number) {

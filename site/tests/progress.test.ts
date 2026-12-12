@@ -12,6 +12,8 @@ import { catalog } from '../lib/course/data.ts';
 import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
 import { envelopeFromEvents } from '../lib/course/learning-state.ts';
+import { MemoryLearningStore } from '../lib/course/learning-store.ts';
+import { getStateV2, postEventsV2 } from '../lib/course/learning-sync-v2.ts';
 import { createLearningTransport } from '../lib/course/learning-transport.ts';
 import { emptySnapshot, reduceEvents, validateEvent } from '../lib/course/record-engine.ts';
 import { createLearningSync, v1LearningAdapter } from '../lib/course/sync.ts';
@@ -249,6 +251,72 @@ test('G.B2.01 replay keeps the stored 3/4 independent and 4/4 assisted results s
   assert.equal(html.match(/Первые самостоятельные попытки — 1, верно 3 из 4/g)?.length, 2);
   assert.equal(html.match(/С помощью — 1, верно 4 из 4/g)?.length, 2);
   assert.doesNotMatch(html, /3,5 из 4|расшифровк/i);
+});
+
+test('F1e P2-4: G.B2.01 listening follows transcript time in both delivery orders, including ties', async () => {
+  const chapterId = 'G.B2.01';
+  const questions = catalog.studyChapters!.get(chapterId)!.listening.questions;
+  const answers = questions.map((question, i) => i ? question.answers[0] : 'eroare');
+  const help = validateEvent({
+    id: 'H', at: '2026-01-01T11:00:00Z', type: 'study',
+    payload: { chapterId, action: 'help', targetId: chapterId + '.listen.main' },
+  }, catalog, snapshot);
+  for (const hour of [10, 11, 12]) {
+    const attempt = validateEvent({
+      id: 'A', at: `2026-01-01T${hour}:00:00Z`, type: 'study',
+      payload: { chapterId, action: 'listening', scenario: 'main', answers, assisted: false },
+    }, catalog, snapshot);
+    assert.equal(attempt.payload.score, 3);
+    assert.equal(attempt.payload.explicitHelp, false);
+    for (const events of [[attempt, help], [help, attempt]]) {
+      const store = new MemoryLearningStore();
+      for (const [baseRevision, event] of events.entries()) {
+        await postEventsV2(store, 'listener', catalog, { baseRevision, events: [event] }, now.toISOString());
+      }
+      const { envelope } = await getStateV2(store, 'listener', catalog);
+      const stored = envelope.state.study.find(e => e.id === 'A')!;
+      assert.equal(stored.score, 3);
+      assert.equal(stored.explicitHelp, false);
+      const { listening } = progressViewData(today, { ...envelope.state, events: [] }, now).skills;
+      assert.equal(listening.submissions, 1);
+      for (const row of [listening, listening.scenarios[0]]) {
+        assert.deepEqual(hour < 11 ? row.first : row.assisted, { submissions: 1, score: 3, total: 4, scored: 1 });
+        assert.equal((hour < 11 ? row.assisted : row.first).submissions, 0);
+        assert.equal(row.repeats.submissions, 0);
+      }
+    }
+  }
+});
+
+test('F1e P2-4: explicit listening help survives sync, old flags and stored scores survive replay', () => {
+  const chapterId = 'G.B2.01';
+  const payload = { chapterId, action: 'listening', answers: ['a', 'b', 'c', 'd'] };
+  const raw = { id: 'A', at: '2026-01-01T12:00:00Z', type: 'study' as const, payload };
+  for (const explicitHelp of [null, 1, 'false']) {
+    assert.throws(() => validateEvent({ ...raw, payload: { ...payload, explicitHelp } }, catalog, snapshot), /помощи/);
+  }
+  const explicit = validateEvent({ ...raw, payload: { ...payload, assisted: true, explicitHelp: false } }, catalog, snapshot);
+  assert.equal(explicit.payload.explicitHelp, true);
+  const inferred = validateEvent({ ...raw, payload: { ...payload, assisted: true, explicitHelp: false } }, catalog, snapshot, 'receipt');
+  assert.equal(inferred.payload.explicitHelp, false);
+  const old = validateEvent({ ...raw, payload: { ...payload, score: 3, assisted: false } }, catalog, snapshot, true);
+  assert.ok(!('explicitHelp' in old.payload));
+  const help = evidence('H', { chapterId, action: 'help', targetId: chapterId + '.listen.main', at: '2026-01-01T11:00:00Z' });
+  const normalized = validateEvent(raw, catalog, { ...snapshot, study: [help] });
+  assert.equal(normalized.payload.explicitHelp, false);
+  assert.equal(normalized.payload.assisted, true);
+  assert.deepEqual(validateEvent(normalized, catalog, snapshot, true), normalized);
+  const transfer = evidence('B', { chapterId, action: 'listening', scenario: 'transfer', assisted: true,
+    explicitHelp: false, score: 2, total: 4 });
+  const study = [help, transfer, ...reduceEvents([old, { ...explicit, id: 'C' }], catalog).study];
+  const { listening } = progressViewData(today, { ...snapshot, study }, now).skills;
+  assert.deepEqual(listening.first, { submissions: 2, score: 5, total: 8, scored: 2 });
+  assert.equal(listening.assisted.submissions, 1);
+  const replay = validateEvent({ ...explicit, payload: { ...explicit.payload, score: 3 } }, catalog, snapshot, true);
+  assert.equal(replay.payload.score, 3);
+  assert.equal(replay.payload.explicitHelp, true);
+  const noTranscript = progressViewData(today, reduceEvents([replay], catalog), now).skills.listening;
+  assert.deepEqual(noTranscript.assisted, { submissions: 1, score: 3, total: 4, scored: 1 });
 });
 
 test('Listening groups independent attempts chronologically by chapter and scenario after help', () => {

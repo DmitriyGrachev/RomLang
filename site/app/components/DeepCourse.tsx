@@ -18,7 +18,7 @@ import {RomanianText} from './RomanianText';
 import {ExerciseLanguageHelp} from './CourseLanguageHelp';
 import {chapterNeighbors,chapterPracticeComplete} from '../../lib/course/deep-navigation';
 import {selectStudyMistakes} from '../../lib/course/study-session';
-import {archiveAssistedInput,assistedInput,insertPracticeLetter,PRACTICE_ANSWER_LIMIT,changePracticeItem,practiceItems,practiceSelection,preparePracticeAttempt,readPracticeDraft,savePracticeDraft} from '../../lib/course/practice-draft';
+import {archiveAssistedInput,assistedInput,insertPracticeLetter,needsDraftChoice,PRACTICE_ANSWER_LIMIT,changePracticeItem,practiceItems,practiceSelection,preparePracticeAttempt,readPracticeDraft,savePracticeDraft} from '../../lib/course/practice-draft';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event';
 import {studyContinuation} from '../../lib/course/daily-study';
 import {chapterLearningState} from '../../lib/course/study-navigation';
@@ -162,7 +162,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const [previousReceipt,setPreviousReceipt]=useState(saved.previousReceipt);
  const [openReview,setOpenReview]=useState('');
  const [reviewedFamilies,setReviewedFamilies]=useState<string[]>([]);
- const [draftChoice,setDraftChoice]=useState<'offer'|'resume'|'clean'>();
+ const [restoringAssisted,setRestoringAssisted]=useState(()=>needsDraftChoice(saved));
  const [recordingHelp,setRecordingHelp]=useState(false);
  const [retrying,setRetrying]=useState(saved.retrying===true);
  const [error,setError]=useState('');
@@ -183,8 +183,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const assisted=help||wordHelp||retrying||!!reviewed;
  const archived=inputs?.find(input=>input.archived&&input.mode===mode&&input.id===item?.id);
  const savedWithHelp=assistedInput({answer,help,wordHelp,retrying});
- const chooseDraft=draftChoice==='offer'||(item&&mode!=='practice'&&!result&&!draftChoice&&!reviewed&&
-  (savedWithHelp||(!answer&&archived))&&retentionAccess(chapter,item,history,now).available);
+ const chooseDraft=restoringAssisted&&!result;
  // A draft started after reading a key remains assisted even after the contact expires.
  const afterReview=retrying||!!reviewed;
  const markNote=result?.status==='incorrect'&&item?punctuationFeedback(item,answer):'';
@@ -193,11 +192,12 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
   savePracticeDraft(learning.accountScope,route,{version:DEEP_VERSION,mode,ids,index,answer,help,wordHelp,receipt,retrying:afterReview,choiceRun,inputs,previousReceipt});
  },[learning.accountScope,route,mode,ids,index,answer,help,wordHelp,receipt,afterReview,choiceRun,inputs,previousReceipt]);
  const languageTexts=item?[item.prompt,item.context??'',...(item.choices??[])]:[];
- const resetAnswer=()=>{setDraftChoice(undefined);setOpenReview('');setRetrying(false);setAnswer('');setReceipt('');setHelp(false);setWordHelp(false);setError('');setReport('');setReportSaved(false)};
+ const resetAnswer=()=>{setRestoringAssisted(false);setOpenReview('');setRetrying(false);setAnswer('');setReceipt('');setHelp(false);setWordHelp(false);setError('');setReport('');setReportSaved(false)};
  const moveTo=(selection:ReturnType<typeof practiceSelection>,position=0)=>{
   const draft=changePracticeItem({version:DEEP_VERSION,mode,ids,index,answer,help,wordHelp,receipt,retrying:afterReview,inputs,previousReceipt},
     {...selection,index:position});
   resetAnswer();
+  setRestoringAssisted(needsDraftChoice(draft));
   setMode(draft.mode);setIds(draft.ids);setIndex(position);
   setInputs(draft.inputs);setPreviousReceipt(draft.previousReceipt);
   setAnswer(draft.answer);setHelp(draft.help);setWordHelp(draft.wordHelp);setRetrying(!!draft.retrying);
@@ -258,22 +258,20 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const startClean=()=>{
   if(savedWithHelp)setInputs(archiveAssistedInput(inputs,mode,item.id,{answer,help,wordHelp,retrying}));
   resetAnswer();
-  setDraftChoice('clean');
  };
  const resumeAssisted=()=>{
-  setDraftChoice('offer');
   void recordKeyHelp(item,()=>{
    if(!savedWithHelp&&archived){
     setAnswer(archived.answer);setHelp(archived.help);setWordHelp(archived.wordHelp);setRetrying(!!archived.retrying);
     setInputs(inputs?.filter(input=>input!==archived));
    }
-   setDraftChoice('resume');
+   setRestoringAssisted(false);
   });
  };
  const revealHelp=()=>{if(!item)return;try{learning.send('study',{chapterId:chapter.id,action:'help',targetId:item.id});setHelp(true)}catch(e){setError((e as Error).message)}};
  const recordWordHelp=()=>{if(!item||result||wordHelp)return;setWordHelp(true);try{learning.send('study',{chapterId:chapter.id,action:'help',targetId:item.id})}catch(e){setError((e as Error).message)}};
  const helpNavigate:Navigate=(page,target)=>{
-  if(page==='deep'&&item&&!result&&mode!=='practice'){
+  if(page==='deep'&&item&&!result&&!chooseDraft&&mode!=='practice'){
    recordWordHelp();
    savePracticeDraft(learning.accountScope,route,{version:DEEP_VERSION,mode,ids,index,answer,help,wordHelp:true,receipt,retrying,choiceRun,inputs,previousReceipt});
   }
@@ -315,10 +313,11 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
   </p>}
   {error&&<p role="alert" className="error-text">{error}</p>}
   {chooseDraft?<div className="deep-notice">
-   <p>Остался черновик с подсказкой. Если продолжишь, попытка будет с помощью. Для самостоятельной проверки начни с пустого поля.</p>
+   <p>Остался черновик с подсказкой. Если откроешь его, помощь запишется снова. Можно начать с пустого поля или уйти, сохранив черновик.</p>
    <div className="button-row">
     <button className="button green" disabled={recordingHelp} onClick={startClean}>Начать самостоятельно</button>
     <button className="button outline" disabled={recordingHelp} onClick={resumeAssisted}>Продолжить с подсказкой</button>
+    <button className="text-button" disabled={recordingHelp} onClick={()=>navigate('deep',chapter.id)}>Выйти без просмотра</button>
    </div>
   </div>:waitForRetention?<div className="deep-notice">
    <h2>Новый контекст — для проверки спустя время</h2>

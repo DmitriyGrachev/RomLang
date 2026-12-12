@@ -23,6 +23,13 @@ export function insertPracticeLetter(answer: string, letter: string, start: numb
 export type PracticeDraft=Input & {version:string;mode:Mode;ids:string[];index:number;receipt:string;choiceRun?:number;inputs?:SavedInput[];previousReceipt?:string};
 const guestDrafts=new Map<string,string>();
 
+/** Ask only on restoration, never when the learner requests a hint in the open form. */
+export function needsDraftChoice(draft: PracticeDraft) {
+ const id = draft.ids[draft.index];
+ return !!id && (assistedInput(draft) || (!draft.answer && !!draft.inputs?.some(input =>
+   input.archived && input.mode === draft.mode && input.id === id)));
+}
+
 export function preparePracticeAttempt(
  chapter: DeepChapter, item: DeepExercise, history: StudyEvidence[], now: number,
  shown: 'training' | 'evidence', answer: string, assisted: boolean,
