@@ -13,8 +13,36 @@ import './progress.css';
 
 const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 const dateLabel = new Intl.DateTimeFormat('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-const number = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const none = 'ещё не было';
+
+type Listening = ProgressData['skills']['listening'];
+
+function ListeningGroups({ counts }: { counts: Pick<Listening, 'first' | 'repeats' | 'assisted'> }) {
+  const rows = [
+    ['Первые самостоятельные попытки', counts.first],
+    ['Самостоятельные повторы', counts.repeats],
+    ['С помощью', counts.assisted],
+  ] as const;
+  return rows.map(([label, group]) => <span key={label}>
+    {label} — {group.submissions || none}
+    {group.scored > 0 && `, верно ${group.score} из ${group.total}`}
+    {group.scored < group.submissions && `, без оценки — ${group.submissions - group.scored}`}
+  </span>);
+}
+
+function ListeningProgress({ listening }: { listening: Listening }) {
+  return <>
+    <span>Всего попыток — {listening.submissions}</span>
+    <ListeningGroups counts={listening} />
+    <details>
+      <summary>По сценариям</summary>
+      {listening.scenarios.map(row => <div key={row.chapterId + row.scenario}>
+        <strong>{row.chapterId} · {row.scenario === 'main' ? 'Основной сценарий' : 'Перенос'}</strong>
+        <ListeningGroups counts={row} />
+      </div>)}
+    </details>
+  </>;
+}
 
 export function ProgressPageContent({ data, navigate }: { data: ProgressData; navigate: Navigate }) {
   const { activity, goals, skills, levels } = data;
@@ -22,8 +50,7 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
   const skillRows = [
     ['Чтение', reading.answers ? `Ответов на задания: ${reading.answers}` : none,
       reading.first > 0 && `Верно с первого раза без подсказки: ${reading.correctFirst} из ${reading.first}`],
-    ['Аудирование', listening.submissions ? `Выполнено заданий: ${listening.submissions}` : none,
-      listening.scored > 0 && `В среднем верных ответов: ${number.format(listening.score / listening.scored)} из ${number.format(listening.total / listening.scored)}`],
+    ['Аудирование', listening.submissions ? <ListeningProgress key="listening" listening={listening} /> : none],
     ['Письмо', writing.submissions ? `Сдано работ: ${writing.submissions}` : none,
       writing.submissions > 0 && `С отзывом преподавателя: ${writing.teacherFeedback || none}`,
       writing.assisted > 0 && `С подсказкой: ${writing.assisted}`],
@@ -61,7 +88,7 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
         <dl className="rl-progress-skills">
           {skillRows.map(([name, ...lines]) => <div key={name}>
             <dt>{name}</dt>
-            <dd>{lines.filter(Boolean).map(line => <span key={String(line)}>{line}</span>)}</dd>
+            <dd>{lines.filter(Boolean).map(line => typeof line === 'string' ? <span key={line}>{line}</span> : line)}</dd>
           </div>)}
         </dl>
       </Panel>

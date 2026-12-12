@@ -13,7 +13,7 @@ import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
 import { envelopeFromEvents } from '../lib/course/learning-state.ts';
 import { createLearningTransport } from '../lib/course/learning-transport.ts';
-import { emptySnapshot } from '../lib/course/record-engine.ts';
+import { emptySnapshot, reduceEvents, validateEvent } from '../lib/course/record-engine.ts';
 import { createLearningSync, v1LearningAdapter } from '../lib/course/sync.ts';
 import { loadPath, pathProgress } from '../lib/course/view-data/path.ts';
 import { progressViewData } from '../lib/course/view-data/progress.ts';
@@ -102,9 +102,12 @@ test('Progress counts all reading attempts through now and grades only the first
       { exerciseId: 'old', skill: 'reading', at: '2026-12-06T09:00:00Z', tag: '', answer: 'da', correct: true, spelling: false, assisted: false },
     ] },
   }, now).skills;
-  assert.deepEqual(skills, {
+  const { listening, ...otherSkills } = skills;
+  assert.equal(listening.submissions, 2);
+  assert.deepEqual(listening.first, { submissions: 1, score: 2, total: 3, scored: 1 });
+  assert.deepEqual(listening.repeats, { submissions: 1, score: 1, total: 2, scored: 1 });
+  assert.deepEqual(otherSkills, {
     reading: { answers: 4, correctFirst: 1, first: 2 },
-    listening: { submissions: 2, score: 3, total: 5, scored: 2 },
     writing: { submissions: 2, teacherFeedback: 1, assisted: 1 },
     speaking: { submissions: 2, recordings: 1, assisted: 1 },
   });
@@ -123,7 +126,7 @@ test('Progress counts old-version submissions without awarding chapter or goal c
         evaluation: { source: 'teacher-reported', scores: {}, comment: '' } }),
     ],
   }, now);
-  assert.deepEqual(skills.listening, { submissions: 1, score: 2, total: 3, scored: 1 });
+  assert.deepEqual(skills.listening.first, { submissions: 1, score: 2, total: 3, scored: 1 });
   assert.deepEqual(skills.writing, { submissions: 1, teacherFeedback: 1, assisted: 0 });
   assert.deepEqual(skills.speaking, { submissions: 1, recordings: 1, assisted: 0 });
   assert.equal(levels[0].retained, 0);
@@ -171,6 +174,53 @@ register('./fixtures/jsx-loader.mjs', import.meta.url, { data: { progressInterac
 const { ProgressPageContent, default: ProgressPage } = await import('../app/screens/ProgressPage.tsx');
 const { Button } = await import('../app/ds/Button.tsx');
 const navigate = () => {};
+
+test('G.B2.01 replay keeps the stored 3/4 independent and 4/4 assisted results separate', () => {
+  const chapterId = 'G.B2.01';
+  const submission = {
+    chapterId, action: 'listening', scenario: 'main', answers: ['a', 'b', 'c', 'd'], total: 4,
+  };
+  const journal = [
+    { ...submission, score: 3, assisted: false },
+    { chapterId, action: 'help', targetId: chapterId + '.listen.main' },
+    { ...submission, score: 4, assisted: true },
+  ].map((payload, i) => ({
+    id: 'listening-old-' + i, at: `2025-12-04T10:0${i}:00Z`, type: 'study' as const, payload,
+  })).map(event => validateEvent(event, catalog, snapshot, true));
+  const before = progressViewData(today, reduceEvents(journal.slice(0, 1), catalog), now);
+  const data = progressViewData(today, reduceEvents(journal, catalog), now);
+  const { listening } = data.skills;
+  assert.equal(listening.submissions, 2);
+  assert.deepEqual(listening.first, before.skills.listening.first);
+  assert.deepEqual(listening.first, { submissions: 1, score: 3, total: 4, scored: 1 });
+  assert.deepEqual(listening.assisted, { submissions: 1, score: 4, total: 4, scored: 1 });
+  assert.equal(listening.repeats.submissions, 0);
+  const html = renderToStaticMarkup(createElement(ProgressPageContent, { data, navigate }));
+  assert.match(html, /G\.B2\.01 · Основной сценарий/);
+  assert.equal(html.match(/Первые самостоятельные попытки — 1, верно 3 из 4/g)?.length, 2);
+  assert.equal(html.match(/С помощью — 1, верно 4 из 4/g)?.length, 2);
+  assert.doesNotMatch(html, /3,5 из 4|расшифровк/i);
+});
+
+test('Listening groups independent attempts chronologically by chapter and scenario after help', () => {
+  const fields = { action: 'listening', total: 4, score: 2, novel: false } as const;
+  const study = [
+    evidence('repeat', { ...fields, score: 4 }),
+    evidence('helped', { ...fields, assisted: true, at: '2026-12-01T10:00:00Z' }),
+    evidence('first', { ...fields, at: '2026-12-02T10:00:00Z' }),
+    evidence('transfer', { ...fields, scenario: 'transfer' }),
+    evidence('other', { ...fields, chapterId: partial.id }),
+    evidence('future', { ...fields, at: '2026-12-06T10:00:00Z' }),
+  ];
+  const { listening } = progressViewData(today, { ...snapshot, study }, now).skills;
+  assert.equal(listening.submissions, 5);
+  assert.equal(listening.scenarios.length, 3);
+  assert.equal(listening.scenarios[0].first.score, 2);
+  assert.equal(listening.scenarios[0].repeats.score, 4);
+  assert.equal(listening.scenarios[0].assisted.submissions, 1);
+  assert.deepEqual(listening.first, { submissions: 3, score: 6, total: 12, scored: 3 });
+  assert.deepEqual(listening.repeats, { submissions: 1, score: 4, total: 4, scored: 1 });
+});
 
 test('Progress renders new and advanced learners and keeps the legacy history link during loading', () => {
   const render = (state: typeof snapshot) => renderToStaticMarkup(
