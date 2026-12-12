@@ -85,7 +85,7 @@ export function reviewQueueData({projection, index, chapters, snapshot, now, acc
   for (const {goals} of projectedSchedules(projection.chapters, snapshot.study, now)) {
     for (const {id, checks, lastCheck} of goals) {
       if (lastCheck) objectiveDates.set(id, lastCheck);
-      for (const {due} of checks) consider(due);
+      for (const {due, availableAt} of checks) consider(availableAt ?? due);
     }
   }
   return {

@@ -1,5 +1,5 @@
 import {bucharestDay} from './daily-event.ts';
-import {objectiveProgress, objectiveReviewSchedules, retentionAccess} from './deep-progress.ts';
+import {objectiveProgress, objectiveReviewSchedules, retentionAccess, retentionReadyAt, familiarCheckAt, retentionSeries} from './deep-progress.ts';
 import {maintenanceDue} from './retention-schedule.ts';
 import {DAY_MS, MAINTENANCE_STEPS_DAYS} from './review-schedules.ts';
 import {validateStudyPayload} from './study-validation.ts';
@@ -106,36 +106,43 @@ function clampFuture(event: StudyEvidence, now: number) {
 
 function creditablePractice(
   chapter: DeepChapter, id: string, mode: 'control' | 'retention', history: StudyEvidence[],
-  now: number, accountScope: string | null,
+  now: number, accountScope: string | null, historical: boolean,
 ) {
   const route = `${chapter.id}~${mode}~${id}`;
-  const draft = readPracticeDraft(accountScope, route, chapter, mode, history, id, now);
+  const draft = historical && mode === 'retention'
+    ? {mode, index: 0, ids: retentionSeries(chapter, history, now, true).filter(e => e.objectiveId === id).map(e => e.id),
+      receipt: '', answer: '', help: false, wordHelp: false, retrying: false}
+    : readPracticeDraft(accountScope, route, chapter, mode, history, id, now);
   const exerciseId = draft.ids[draft.index];
   const simulated = [...history];
-  const legacy = !history.some(e => e.objectiveId === id && (e.schedulePolicy ?? 1) >= 2);
   const chapters = new Map([[chapter.id, chapter]]);
   const at = new Date(now).toISOString();
   for (let index = draft.index; index < draft.ids.length; index++) {
     const item = chapter.exercises.find(item => item.id === draft.ids[index])!;
     const resumed = index === draft.index;
     if (resumed && history.some(e => e.id === draft.receipt && e.exerciseId === item.id && e.answer === draft.answer)) continue;
-    if (draft.mode === 'retention' && !retentionAccess(chapter, item, simulated, now).available) continue;
+    if (historical && draft.mode === 'retention') {
+      const ready = retentionReadyAt(chapter.id, id, simulated, now, true);
+      if (ready === undefined || now < Math.max(ready, familiarCheckAt(item, simulated, true) ?? 0)) continue;
+    }
+    const assisted = resumed && (draft.help || draft.wordHelp || draft.retrying === true);
+    if (!historical && retentionAccess(chapter, item, simulated, now, assisted).role !== 'evidence') continue;
     const answer = item.answers[0];
     if (!answer?.trim()) continue;
     // A warm-up or a saved assisted attempt can affect credit for the next task.
     // The old validator considered all received contacts, even ahead of its clock.
-    const prior = legacy ? simulated.map(e => clampFuture(e, now)) : simulated;
+    const prior = historical ? simulated.map(e => clampFuture(e, now)) : simulated;
     const payload = validateStudyPayload({
       chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer,
-      assisted: resumed && (draft.help || draft.wordHelp || draft.retrying === true),
+      assisted,
     }, chapters, prior, at, () => undefined);
     const attempt = {...payload, id: `~queue:${index}`, at} as StudyEvidence;
     // Predict the historical route under the same rules as the journal.
     // Only the simulation is affected. Real submissions always use policy 2.
-    if (legacy) delete attempt.schedulePolicy;
+    if (historical) delete attempt.schedulePolicy;
     simulated.push(attempt);
     if (item.mode === mode && attempt.status === 'correct'
-      && objectiveProgress(chapter, simulated).find(goal => goal.id === id)?.evidence.includes(attempt)) {
+      && objectiveProgress(chapter, simulated).find(goal => goal.id === id)?.evidence.some(e => e.id === attempt.id)) {
       return {route, exerciseId};
     }
   }
@@ -145,11 +152,12 @@ type ScheduleChapter = Parameters<typeof objectiveReviewSchedules>[0];
 type ScheduledCheck = {
   mode: 'control' | 'retention';
   due: string;
+  availableAt?: string;
   reason: ReviewItem['reason'];
 };
 
 export function objectiveQueueSchedules<T extends ScheduleChapter>(
-  chapters: ReadonlyMap<string, T>, study: readonly StudyEvidence[], now: number,
+  chapters: ReadonlyMap<string, T>, study: readonly StudyEvidence[], now: number, historical = false,
 ) {
   const historyByChapter = new Map<string, StudyEvidence[]>();
   for (const event of study) {
@@ -163,9 +171,8 @@ export function objectiveQueueSchedules<T extends ScheduleChapter>(
     if (!chapter) return [];
     // Only the old queue clamped all timestamps. Policy 2 needs the real
     // check times for interval eligibility, even with a skewed clock.
-    const legacy = history.every(e => (e.schedulePolicy ?? 1) < 2);
-    const scheduledHistory = history.map(event => legacy || event.mode === 'practice' ? clampFuture(event, now) : event);
-    const goals = objectiveReviewSchedules(chapter, scheduledHistory, now).map((schedule) => {
+    const scheduledHistory = history.map(event => historical || event.mode === 'practice' ? clampFuture(event, now) : event);
+    const goals = objectiveReviewSchedules(chapter, scheduledHistory, now, historical).map((schedule) => {
       const {id, review, retentionFallback, failed, maintenanceAnchor, evidence} = schedule;
       const checks: ScheduledCheck[] = [];
       if (maintenanceAnchor) {
@@ -176,8 +183,14 @@ export function objectiveQueueSchedules<T extends ScheduleChapter>(
       } else {
         const reason = failed ? 'failed-recently' : 'due';
         for (const check of [retentionFallback, review]) {
-          if (check) checks.push({mode: check.mode, due: new Date(check.at).toISOString(), reason});
+          if (!check) continue;
+          const nominal = check === retentionFallback ? schedule.retentionDue : schedule.nominal?.at;
+          checks.push({mode: check.mode, due: new Date(nominal ?? check.at).toISOString(), reason});
         }
+      }
+      if (!historical) for (const check of checks) {
+        const access = check.mode === review.mode ? review : retentionFallback;
+        if (access && access.at > Date.parse(check.due)) check.availableAt = new Date(access.at).toISOString();
       }
       return {id, checks, lastCheck: evidence.at(-1)?.at};
     });
@@ -185,23 +198,26 @@ export function objectiveQueueSchedules<T extends ScheduleChapter>(
   });
 }
 
-export const objectiveSource: ReviewSource = {
-  kind: 'objective',
-  items(snapshot, now, catalog, accountScope = null) {
+function objectiveItems(historical: boolean): ReviewSource['items'] {
+  return (snapshot, now, catalog, accountScope = null) => {
     if (!catalog.studyChapters) return [];
-    return objectiveQueueSchedules(catalog.studyChapters, snapshot.study, now).flatMap(({chapter, history, goals}) =>
+    return objectiveQueueSchedules(catalog.studyChapters, snapshot.study, now, historical).flatMap(({chapter, history, goals}) =>
       goals.flatMap(({id, checks}) => {
-        for (const {mode, due, reason} of checks) {
+        for (const {mode, due, reason, availableAt} of checks) {
+          if (availableAt && Date.parse(availableAt) > now) continue;
           const items = dueItem('objective', id, due, now, 60, reason);
           if (!items.length) continue;
-          const selection = creditablePractice(chapter, id, mode, history, now, accountScope);
+          const selection = creditablePractice(chapter, id, mode, history, now, accountScope, historical);
           if (selection) return items.map(item => ({...item, ...selection}));
         }
         return [];
       }),
     );
-  },
-};
+  };
+}
+
+export const objectiveSource: ReviewSource = {kind: 'objective', items: objectiveItems(false)};
+export const historicalObjectiveSource: ReviewSource = {kind: 'objective', items: objectiveItems(true)};
 
 function comparePriority(a: ReviewItem, b: ReviewItem): number {
   return Number(b.reason === 'failed-recently') - Number(a.reason === 'failed-recently')

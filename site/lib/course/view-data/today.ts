@@ -96,7 +96,7 @@ export function todayViewData({
 
   const history = new Map<string, StudyEvidence[]>();
   for (const event of snapshot.study) {
-    if (event.chapterVersion !== projection.chapterVersion) continue;
+    if (event.chapterVersion !== projection.chapterVersion && event.action !== 'help') continue;
     const events = history.get(event.chapterId);
     if (events) events.push(event);
     else history.set(event.chapterId, [event]);
@@ -117,7 +117,7 @@ export function todayViewData({
     const due = Date.parse(nextStudyReview(chapter.id, events, chapter, now.getTime()) ?? '');
     if (due <= now.getTime()) {
       const destination = chapterCheckTarget(chapter.id, events, now, chapter);
-      if (!availableRoutes.has(destination.id) && events.some(event => (event.schedulePolicy ?? 1) >= 2)) return [];
+      if (review && !availableRoutes.has(destination.id)) return [];
       return [{ chapter, due, destination }];
     }
     if (due < nextReviewDue) nextReviewDue = due;

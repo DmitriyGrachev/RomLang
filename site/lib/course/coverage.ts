@@ -12,7 +12,8 @@ function teachingText(task:DeepExercise) {
 
 export function buildCoverage(chapter:DeepChapter, history:StudyEvidence[]) {
   const currentHistory=history.filter(e=>e.chapterId===chapter.id&&e.chapterVersion===DEEP_VERSION);
-  const progress=new Map(objectiveProgress(chapter,currentHistory).map(goal=>[goal.id,goal]));
+  // Evidence contains the effective chronological novelty, even after late sync.
+  const progress=new Map(objectiveProgress(chapter,history).map(goal=>[goal.id,goal]));
   const attempts=currentHistory.filter(e=>e.action==='attempt');
   const submissions=currentHistory.filter(e=>e.action==='review'&&e.skill==='writing');
   const familiar=new Set(chapter.exercises.filter(t=>t.mode==='practice').map(t=>t.familyId));

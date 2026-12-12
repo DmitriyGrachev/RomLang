@@ -8,7 +8,26 @@ import * as queue from '../lib/course/review-queue.ts';
 import {emptySnapshot} from '../lib/course/record-engine.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from '../lib/course/deep-types.ts';
 
-const current = {...progress, ...navigation, ...queue};
+// Compare the historical projection explicitly. The next live attempt always
+// uses policy 2, even before a policy-2 event has reached this journal.
+const current = {
+  ...progress, ...navigation, ...queue,
+  objectiveReviewSchedules: (chapter: DeepChapter, history: StudyEvidence[]) =>
+    progress.objectiveReviewSchedules(chapter, history, undefined, true),
+  retentionReadyAt: (chapterId: string, id: string, history: StudyEvidence[]) =>
+    progress.retentionReadyAt(chapterId, id, history, undefined, true),
+  retentionSeries: (chapter: DeepChapter, history: StudyEvidence[], now: number) =>
+    progress.retentionSeries(chapter, history, now, true),
+  nextStudyReview: (id: string, history: StudyEvidence[], chapter: DeepChapter) =>
+    progress.nextStudyReview(id, history, chapter, undefined, true),
+  studyReviewMode: (id: string, history: StudyEvidence[], now: number, chapter: DeepChapter) =>
+    progress.studyReviewMode(id, history, now, chapter, true),
+  chapterCheckTarget: (id: string, history: StudyEvidence[], now: number, chapter: DeepChapter) =>
+    navigation.chapterCheckTarget(id, history, now, chapter, true),
+  objectiveQueueSchedules: (chapters: typeof deepChapterMap, history: StudyEvidence[], now: number) =>
+    queue.objectiveQueueSchedules(chapters, history, now, true),
+  objectiveSource: queue.historicalObjectiveSource,
+};
 const jan = (day: number) => Date.UTC(2026, 0, 1, 10) + Math.round((day - 1) * 86_400_000);
 type Entry = [day: number, item: DeepExercise, kind?: 'wrong' | 'help' | 'assisted'];
 
@@ -32,7 +51,7 @@ function compare(chapter: DeepChapter, entries: Entry[], day: number) {
   const now = jan(day);
   const catalog = {wordIds: new Set<string>(), studyChapters: deepChapterMap};
   const snapshot = {...emptySnapshot(), study};
-  function result(engine: Pick<typeof base, keyof typeof base & keyof typeof current>) {
+  function result(engine: typeof current | typeof base) {
     return {
       goals: engine.objectiveProgress(chapter, study),
       schedules: engine.objectiveReviewSchedules(chapter, study),
@@ -119,4 +138,15 @@ test('policy 1 matches 9fd259e for thirteen histories per objective and a full p
   }
   assert.equal(pairs, 191);
   assert.equal(total, 4800);
+});
+
+test('P3-F: historical candidates do not grant admission on empty and help-only journals', () => {
+  const chapter = deepChapterMap.get('G.A0.01')!;
+  const first = chapter.exercises.find(item => item.mode === 'retention')!;
+  for (const entries of [[], [[1, first, 'help']]] as Entry[][]) {
+    const study = journal(chapter, entries);
+    assert.deepEqual(compare(chapter, entries, 2).series, ['01', '02', '03'].map(n => chapter.id + '.retention.' + n));
+    assert.deepEqual(progress.retentionSeries(chapter, study, jan(2)), []);
+    assert.equal(progress.retentionAccess(chapter, first, study, jan(2)).available, false);
+  }
 });
