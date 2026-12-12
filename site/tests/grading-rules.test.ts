@@ -151,6 +151,7 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
       const payload = {...event.payload};
       delete payload.rules;
       delete payload.schedulePolicy;
+      delete payload.exposurePolicy;
       delete payload.explicitHelp;
       if (event.type === 'study') delete payload.canonical;
       return {...event, payload};

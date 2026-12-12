@@ -8,4 +8,9 @@ export type ExamPaper={balancedChoices?:boolean;profileVersion?:string;id:string
 export type ExamProfile={id:string;version:string;checkedAt:string;provider:string;parts:{id:ExamPart;title:string;minutes:number;points:number}[];sources:{title:string;url:string}[];officialPass:null;internalTarget:{total:number;component:number;papers:number};audioNote:string};
 export type ExamPartResult={submittedAt:string;score:number|null;correct:number|null;total:number|null;secondsUsed:number;answers:Record<string,string>};
 export type ExamReview={reviewer?:string;id:string;at:string;part:'writing'|'speaking';source:'self'|'teacher-reported';scores:Record<string,number>;total:number;comment:string};
-export type ExamSession={id:string;paper:ExamPaper;profile:ExamProfile;mode:'learning'|'timed';startedAt:string;partIndex:number;partStartedAt:string;novel:boolean;assisted:boolean;answers:Record<string,string>;listens:Record<string,number>;recordingIds:string[];results:Partial<Record<ExamPart,ExamPartResult>>;submittedAt?:string;reviews:ExamReview[]};
+export type ExamSession={
+ startId?:string;
+ exposurePolicy?:number;
+ firstRevealAt?:string;
+ revealPolicy?:number;
+ id:string;paper:ExamPaper;profile:ExamProfile;mode:'learning'|'timed';startedAt:string;partIndex:number;partStartedAt:string;novel:boolean;assisted:boolean;answers:Record<string,string>;listens:Record<string,number>;recordingIds:string[];results:Partial<Record<ExamPart,ExamPartResult>>;submittedAt?:string;reviews:ExamReview[]};

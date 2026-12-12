@@ -66,7 +66,10 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
  let q:Record<string,unknown>={};
  switch(e.type){
  case 'study':q=validateStudyPayload(p,c.studyChapters??new Map(),s.study,e.at,c.transferPrompt,contentError,context);break;
- case 'exam':if(!c.examProfile)throw contentError('examProfile','Профиль экзамена недоступен');q=validateExamPayload(p,c.examPapers??new Map(),c.examProfile,s.exams,e.at,c.examProfiles,contentError);break;
+ case 'exam':
+  if(!c.examProfile)throw contentError('examProfile','Профиль экзамена недоступен');
+  q=validateExamPayload(p,c.examPapers??new Map(),c.examProfile,s.exams,e.at,c.examProfiles,contentError,context,e.id);
+  break;
  case 'customCard':{
   const cardId=text(p.cardId,100);
   if(!/^custom\.[a-zA-Z0-9_.:-]+$/.test(cardId))throw new Error('Некорректный ID своей карточки');

@@ -33,7 +33,7 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
    navigate('exam-lab',sessionId);
   }catch(e){setError((e as Error).message)}
  };
- if(current)return <ExamAttempt key={current.id} session={current} learning={learning} navigate={navigate}/>;
+ if(current)return <ExamAttempt key={current.id} session={current} first={ready.first.has(current.id)} learning={learning} navigate={navigate}/>;
  return <section className="deep-page exam-lab">
   <p className="study-context">RoExam B2 · письменный профиль</p>
   <h1>Письменный пробник B2</h1>
@@ -77,7 +77,7 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
    const result=examScores(s);
    const description=ready.impossible.includes(s)&&!s.submittedAt?'Открыть · попытка уже не подойдёт для ориентира':s.submittedAt?(result.total===null?'Ожидается оценка открытых ответов':`${result.total.toFixed(1)} / ${result.maximum} · ${Object.values(result.sources).includes('self')?'есть самооценка':'оценено преподавателем со слов ученика'}`):`Продолжить · ${s.profile.parts[s.partIndex]?.title}`;
    return <button key={s.id} onClick={()=>navigate('exam-lab',s.id)}>
-    <span>{examDate(s.startedAt)} · {s.profile.parts.length===3?'Письменный':'Пять компонентов'} · {s.mode==='timed'?'С таймером':'Без таймера'} · {s.novel?'Первое открытие':'Знакомый вариант'}</span>
+    <span>{examDate(s.startedAt)} · {s.profile.parts.length===3?'Письменный':'Пять компонентов'} · {s.mode==='timed'?'С таймером':'Без таймера'} · {ready.first.has(s.id)?'Первое открытие':'Знакомый вариант'}</span>
     <strong>{s.paper.title}</strong><small>{description}</small>
     {(['writing','speaking'] as const).map(part=>{
      const {self,'teacher-reported':teacher}=result.latest[part];
@@ -116,10 +116,12 @@ function ExamSample(){
  </details>
 }
 
-function ExamAttempt({session,learning,navigate}:{session:ExamSession;learning:Learning;navigate:Navigate}){
- const [now,setNow]=useState(()=>Date.now());const [error,setError]=useState('');const [confirm,setConfirm]=useState(false);const [showHelp,setShowHelp]=useState(false);const submitted=useRef('');const part=examActivePart(session);const remaining=examRemaining(session,now);const definition=session.profile.parts[session.partIndex];
+function ExamAttempt({session,learning,navigate,first}:{session:ExamSession;first:boolean;learning:Learning;navigate:Navigate}){
+ const [now,setNow]=useState(()=>Date.now());const [error,setError]=useState('');const [confirm,setConfirm]=useState(false);const submitted=useRef('');const part=examActivePart(session);const remaining=examRemaining(session,now);const definition=session.profile.parts[session.partIndex];
+ const [helpPart,setHelpPart] = useState<string>();
+ const showHelp = helpPart === part;
  const send=(payload:Record<string,unknown>)=>{try{learning.send('exam',{sessionId:session.id,...payload});setError('');return true}catch(e){setError((e as Error).message);return false}};
- const complete=()=>{if(!part)return;if(send({action:'submit-part',part})){setConfirm(false);setShowHelp(false);window.scrollTo({top:0,behavior:'instant'})}};
+ const complete=()=>{if(!part)return;if(send({action:'submit-part',part})){setConfirm(false);window.scrollTo({top:0,behavior:'instant'})}};
  const endExpiredPart=useEffectEvent(()=>{
   if(part&&!session.submittedAt&&submitted.current!==part){
    submitted.current=part;
@@ -133,14 +135,20 @@ function ExamAttempt({session,learning,navigate}:{session:ExamSession;learning:L
  },[session.submittedAt,session.mode]);
  useEffect(()=>{if(remaining===0)endExpiredPart()},[remaining,part]);
  const answer=(itemId:string,value:string)=>send({action:'answer',itemId,answer:value});
- const show=()=>{if(send({action:'help'}))setShowHelp(true)};
+ const reveal = async (action:'help'|'reveal') => {
+  if (!send({action})) return false;
+  if (await learning.whenQueued().catch(()=>false)) return true;
+  setError('Не удалось сохранить показ подсказок. Попробуй ещё раз.');
+  return false;
+ };
+ const show = async () => {if (await reveal('help')) setHelpPart(part)};
  const currentItems=!part?[]:part==='writing'?session.paper.writing:part==='speaking'?session.paper.speaking:session.paper[part].flatMap(b=>b.items);const missing=currentItems.filter(i=>!session.answers[i.id]?.trim()).length;
- return <section className="deep-page exam-lab"><button className="text-button back" onClick={()=>navigate('exam-lab')}><ArrowLeft size={17}/>Все пробники</button><p className="study-context">{session.mode==='timed'?'Попытка с таймером':'Обучающий режим'} · {session.novel?'Первое открытие':'Знакомый вариант'}</p><h1>{session.paper.title}</h1><div className="exam-part-steps">{session.profile.parts.map((p,i)=><span className={i===session.partIndex?'current':session.results[p.id]?'done':''} key={p.id}>{i+1}. {p.title}</span>)}</div>{session.submittedAt?<ExamResults session={session} learning={learning}/>:<>
+ return <section className="deep-page exam-lab"><button className="text-button back" onClick={()=>navigate('exam-lab')}><ArrowLeft size={17}/>Все пробники</button><p className="study-context">{session.mode==='timed'?'Попытка с таймером':'Обучающий режим'} · {first?'Первое открытие':'Знакомый вариант'}</p><h1>{session.paper.title}</h1><div className="exam-part-steps">{session.profile.parts.map((p,i)=><span className={i===session.partIndex?'current':session.results[p.id]?'done':''} key={p.id}>{i+1}. {p.title}</span>)}</div>{session.submittedAt?<ExamResults session={session} learning={learning} reveal={()=>reveal('reveal')}/>:<>
  <div className="exam-attempt-header"><h2>{definition?.title}</h2><div className="exam-timer" aria-label={remaining===null?'Без лимита времени':'Оставшееся время'}><Clock size={18}/>{remaining===null?'Без лимита':`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`}</div></div><p className="fine-print">{session.mode==='timed'?'Время продолжает идти после ухода со страницы. По окончании часть закрывается с сохранёнными ответами; следующая начинается сразу.':'Можно остановиться и продолжить позже. Открытые пояснения учитываются как помощь.'} {learning.status==='saved'?'Ответы синхронизированы.':learning.status==='signin'?'Войди в аккаунт для сохранения между посещениями.':'Проверь индикатор сохранения перед закрытием вкладки.'}</p>
  {(part==='reading'||part==='language'||part==='listening')&&<ObjectivePart key={part} part={part} session={session} remaining={remaining} answer={answer} send={send} show={show} showHelp={showHelp}/>}
  {part==='writing'&&<><p>Выполни обе задачи. Авторские примеры откроются после сдачи.</p>
   {session.paper.writing.map((task,i)=><WritingTask key={task.id} task={task} index={i} value={session.answers[task.id]??''} disabled={remaining===0} onAnswer={value=>answer(task.id,value)}/>)}
-  {showHelp?<p className="deep-notice">Răspundeți — ответьте адресату. Precizați — укажите точно. Dezvoltați — разверните доводы. Propuneți — предложите. Помощь отмечена в попытке.</p>:<button className="text-button" onClick={show}>Пояснить румынские команды · отметить помощь</button>}
+  {showHelp?<p className="deep-notice">Răspundeți — ответьте адресату. Precizați — укажите точно. Dezvoltați — разверните доводы. Propuneți — предложите. Помощь отмечена в попытке.</p>:<RevealButton onClick={show} label="Пояснить румынские команды · отметить помощь"/>}
  </>}
  {part==='speaking'&&<><p>Выполни задания с преподавателем или партнёром. Для самостоятельной тренировки записывай голос; взаимодействие с реальным собеседником остаётся отдельной задачей.</p>{session.paper.speaking.map(task=><section key={task.id} className="exam-block"><h3>{task.title}</h3>{task.visual&&<ExamScenes kind={task.visual}/>}<p lang="ro">{task.prompt}</p><details className="deep-related"><summary>Вопросы партнёра</summary><ul lang="ro">{task.followUps.map(q=><li key={q}>{q}</li>)}</ul></details><label>Заметки о выполненном ответе<textarea rows={3} value={session.answers[task.id]??''} disabled={remaining===0} onChange={e=>answer(task.id,e.target.value)} placeholder="С кем говорил, что удалось объяснить, какие вопросы вызвали трудности. Это самоотчёт, не оценка качества."/></label></section>)}<AudioRecorder key={session.id} scopeId={session.paper.id} onSaved={recordingId=>{if(recordingId)send({action:'recording',recordingId})}}/></>}
  <div className="deep-footer"><button className="button green" onClick={()=>setConfirm(true)}>Завершить {part==='language'?'языковой раздел':definition?.title.toLocaleLowerCase('ru')}<ArrowRight size={17}/></button></div>{confirm&&<div className="deep-notice" role="status"><p>{missing?`Осталось незаполненных заданий: ${missing}. Пустые ответы будут зафиксированы.`:'Все поля заполнены.'} {session.partIndex===session.profile.parts.length-1?'Ответы войдут в итог этой попытки.':'После сдачи начнётся следующая часть.'}</p><div className="button-row"><button className="button green" onClick={complete}>Зафиксировать ответы и продолжить</button><button className="button outline" onClick={()=>setConfirm(false)}>Вернуться к ответам</button></div></div>}{Object.keys(session.results).length>0&&<details className="deep-related"><summary>Результаты завершённых частей</summary><ScoreTable session={session}/></details>}
@@ -181,7 +189,7 @@ function ObjectivePart({part,session,remaining,answer,send,show,showHelp}:{
    </div>
    {index<blocks.length-1&&<button className="button outline" onClick={()=>openBlock(index+1)}>К следующему заданию<ArrowRight size={16}/></button>}
   </section>
-  {session.mode==='learning'&&!showHelp&&<button className="text-button" onClick={show}>Открыть ключи и пояснения · с помощью</button>}
+  {session.mode==='learning'&&!showHelp&&<RevealButton onClick={show} label="Открыть ключи и пояснения · с помощью"/>}
  </>
 }
 function WritingSources({task}:{task:ExamWritingTask}){
@@ -243,7 +251,15 @@ function ScoreTable({session}:{session:ExamSession}){
   })}</tbody>
  </table></div>
 }
-function ExamResults({session,learning}:{session:ExamSession;learning:Learning}){
+function RevealButton({onClick, label}: {onClick:()=>void; label:string}) {
+ return <div className="deep-notice">
+  <p>Если открыть подсказки, все незавершённые попытки этого варианта потеряют самостоятельный зачёт, в том числе на других устройствах. Баллы сохранятся.</p>
+  <button type="button" className="text-button" onClick={onClick}>{label}</button>
+ </div>;
+}
+
+function ExamResults({session,learning,reveal}:{session:ExamSession;learning:Learning;reveal:()=>Promise<boolean>}){
+ const [showKeys, setShowKeys] = useState(false);
  const result=examScores(session);
  const production=session.profile.parts.filter(p=>p.id==='writing'||p.id==='speaking');
  const objective=session.profile.parts.filter(p=>p.id!=='writing'&&p.id!=='speaking');
@@ -253,20 +269,23 @@ function ExamResults({session,learning}:{session:ExamSession;learning:Learning})
    <h2>{full?'Результат пяти компонентов':'Результат пробного чтения, языка и письма'}</h2>
    <p>{result.total===null?`Автоматически проверено · ${result.objectiveTotal.toFixed(1)} / ${result.objectiveMaximum}. Общая сумма появится после разбора открытых ответов.`:`Сумма по внесённым данным · ${result.total.toFixed(1)} / ${result.maximum}.`}</p>
   </div></div>
-  <p className="fine-print">{session.paper.title} · версия {session.paper.version} · {session.assisted?'Отмечена помощь или пропуск аудирования.':'Помощь в приложении не использована.'} Баллы действуют в рамках этой учебной попытки.</p>
+  <p className="fine-print">{session.paper.title} · версия {session.paper.version} · {session.assisted?'Отмечена помощь или пропуск аудирования.':'В самой попытке помощь не отмечена.'} Баллы действуют в рамках этой учебной попытки.</p>
   <ScoreTable session={session}/>
+  {!showKeys && <RevealButton label="Открыть ключи, пояснения и образцы письма" onClick={async ()=>{
+   if (await reveal()) setShowKeys(true);
+  }}/>}
   <h2>Письменные работы</h2>
   {session.paper.writing.map(task=><details className="deep-related" key={task.id}>
-   <summary>{task.title} · моя работа и образец</summary><p lang="ro">{task.prompt}</p>
+   <summary>{task.title} · моя работа{showKeys && ' и образец'}</summary><p lang="ro">{task.prompt}</p>
    <WritingSources task={task}/>
    <div className="exam-answer-comparison"><div><h3>Мой текст</h3><p className="deep-saved-text" lang="ro">{session.results.writing?.answers[task.id]||'Текст не введён.'}</p></div>
-    <div><h3>Авторский образец</h3><p className="deep-saved-text" lang="ro">{task.model}</p></div>
+    {showKeys && <div><h3>Авторский образец</h3><p className="deep-saved-text" lang="ro">{task.model}</p></div>}
    </div>
-   <ul>{task.annotations.map(a=><li key={a}>{a}</li>)}</ul>
+   {showKeys && <ul>{task.annotations.map(a=><li key={a}>{a}</li>)}</ul>}
   </details>)}
   {production.map(p=><section key={p.id}><h2>{p.id==='writing'?'Оценка письма':'Оценка устной речи'}</h2><ExamReviewForm session={session} part={p.id as 'writing'|'speaking'} learning={learning}/></section>)}
-  <h2>Ответы и объяснения</h2>
-  {objective.map(p=>{
+  {showKeys && <h2>Ответы и объяснения</h2>}
+  {showKeys && objective.map(p=>{
    const part=p.id as 'reading'|'language'|'listening';
    return <details key={part} className="deep-related"><summary>{p.title} · открыть разбор</summary>
     {session.paper[part].map(block=><section key={block.id} className="exam-block">
