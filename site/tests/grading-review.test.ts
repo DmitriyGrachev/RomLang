@@ -48,13 +48,17 @@ test('newly authored variants preserve person, meaning, and explicit punctuation
   assert.equal(gradeDeepAnswer('Tu locuiești în Cluj?',cluj).status,'correct');
   assert.equal(gradeDeepAnswer('El locuiește în Cluj?',cluj).status,'incorrect');
   assert.equal(gradeDeepAnswer('Tu locuiești în Cluj.',cluj).status,'incorrect');
-  const copy = deepChapters.filter(c=>['A2','B1'].includes(c.level)).flatMap(c=>c.exercises).filter(e=>e.prompt.includes('Сохраните все данные слова и знаки'));
+  const copy = deepChapters.filter(c=>['A2','B1'].includes(c.level)).flatMap(c=>c.exercises).filter(e=>
+    e.prompt.includes('Сохраните все данные слова и знаки') || (e.kind === 'transform' && e.punctuationSensitive)
+  );
   assert.ok(copy.length >= 334);
   assert.ok(copy.filter(e=>e.answers[0].endsWith('?')).length>=26);
   for (const e of copy) {
-    assert.equal(gradeDeepAnswer(e.answers[0],e).status,'correct',e.id);
-    assert.equal(gradeDeepAnswer(e.answers[0].replace(/[?.!]$/,''),e).status,'incorrect',e.id);
-    assert.equal(gradeDeepAnswer(e.answers[0].slice(0,-1)+(e.answers[0].endsWith('?')?'.':'?'),e).status,'incorrect',e.id);
+    for (const answer of e.answers) {
+      assert.equal(gradeDeepAnswer(answer,e).status,'correct',e.id);
+      assert.equal(gradeDeepAnswer(answer.replace(/[?.!]$/,''),e).status,'incorrect',e.id);
+      assert.equal(gradeDeepAnswer(answer.slice(0,-1)+(answer.endsWith('?')?'.':'?'),e).status,'incorrect',e.id);
+    }
   }
   const a1=deepChapters.filter(c=>c.level==='A1');
   for (const c of a1) for (const q of [...c.listening.questions,...c.listening.transferQuestions]) assert.ok(q.answers.length>1,q.prompt);

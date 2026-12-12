@@ -307,7 +307,7 @@
   "G.B1.02": [
     "Укажи одновременность: в то время как. [În timp ce] scriam, el citea.",
     "Поставь прошлую форму для мы. După ce [am terminat] raportul, am plecat. Глагол: a termina, perfect compus.",
-    "Продвиньте рассказ ко второму шагу одним словом со значением «затем». Întâi am măsurat camera, [apoi] am comandat mobila."
+    "Продвиньте рассказ ко второму шагу одним словом со значением «затем». Întâi am măsurat camera, [apoi|ulterior] am comandat mobila."
   ],
   "G.B1.03": [
     "Укажи неопределённую владелицу. Caietul [unei] colege.",
@@ -376,7 +376,7 @@
   ],
   "G.B1.16": [
     "Передай чужую реплику «Lucrez acasă». Ana spune că [lucrează] acasă.",
-    "Передайте просьбу от имени группы, используя a închide. Ne-a rugat [să închidem] poarta.",
+    "Нас попросили закрыть ворота. Восстановите действие с a închide. Ne-a rugat [să închidem] poarta.",
     "В пересказе вчерашнего «Vin mâine» замени mâine словами «на следующий день». A spus că va veni [a doua zi|în ziua următoare]."
   ],
   "G.B1.17": [
