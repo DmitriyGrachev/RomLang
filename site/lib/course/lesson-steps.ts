@@ -13,6 +13,29 @@ export type LessonStep =
       rows: {form: DeepChapter['forms'][number]; cells: string[]}[]}
   | {kind: 'practice'; id: string; exercise: LessonExercise; sectionKey?: Section['key']; choices?: string[]; repair: boolean};
 
+type TheoryCard = Extract<LessonStep, {kind: 'theory'}>;
+type TheoryScreen = Pick<TheoryCard, 'paragraphs' | 'rows' | 'examples'>;
+
+// Only the enclosing step has a checkpoint. Keep each paragraph, table row
+// with its own headers, and bilingual example intact on a single screen.
+export function theoryScreens(card: TheoryCard): TheoryScreen[] {
+  const screens: TheoryScreen[] = [];
+  let used = 0;
+  function fit(...parts: string[]) {
+    const size = parts.join(' ').match(/\S+/gu)?.length ?? 0;
+    if (!screens.length || used + size > 120) {
+      screens.push({paragraphs: [], rows: [], examples: []});
+      used = 0;
+    }
+    used += size;
+    return screens[screens.length - 1];
+  }
+  for (const paragraph of card.paragraphs) fit(paragraph).paragraphs.push(paragraph);
+  for (const row of card.rows) fit(row.form.title, ...row.form.headers, ...row.cells).rows.push(row);
+  for (const example of card.examples) fit(example.ro, example.ru).examples.push(example);
+  return screens;
+}
+
 function words(text: string) {
   return ' ' + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
 }
@@ -27,6 +50,8 @@ function prepareTheory(chapter: DeepChapter, steps: LessonStep[], coverage: Reco
     if (step.kind === 'theory') {
       card = step;
       sections.add(card.section.key);
+      // A rule brought forward for practice has already been read.
+      card.paragraphs = card.paragraphs.filter(paragraph => !seen.has(paragraph));
       for (const paragraph of card.paragraphs) seen.add(paragraph);
       continue;
     }
