@@ -5,6 +5,9 @@ import {isDeepStrictEqual} from 'node:util';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {dictionary, wordRecallMap, catalog} from '../../../lib/course/data.ts';
 import {serverCatalog} from '../../../lib/course/server-catalog.ts';
+import {deepChapters} from '../../../lib/course/deep.ts';
+import {createGlossaryMatcher} from '../../../lib/course/glossary-match.ts';
+import {romanianGlossary, visibleLanguageSupport, romanianTextSegments, findRomanianPhraseMatches} from '../../../lib/course/romanian-glossary.ts';
 import {publishedCoverage} from '../../../lib/course/coverage-material.ts';
 import {lexiconEntries, findLexiconEntry} from '../../../lib/course/lexicon-data.ts';
 import {formatLexiconGrammar, lexiconSense, cardWord} from '../../../lib/course/lexicon.ts';
@@ -14,7 +17,7 @@ import {lemmaTotals} from '../../../scripts/validate-lexicon.mjs';
 const base = 'e813480';
 const read = file => JSON.parse(readFileSync('content/' + file + '.json', 'utf8'));
 const prior = file => JSON.parse(execFileSync('git', ['show', base + ':site/content/' + file + '.json'],
-  {encoding: 'utf8', maxBuffer: 8 * 1024 * 1024}));
+  {encoding: 'utf8', maxBuffer: 24 * 1024 * 1024}));
 const rows = [];
 const changes = (file, id, a, b) => {
   const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])]
@@ -80,6 +83,29 @@ for (const word of dictionary) {
   assert.equal(word.lexNote, sense.note, id);
 }
 assert.deepEqual(relinked, ['A2.d2077']);
+const before = createGlossaryMatcher(romanianGlossary, prior('course-language-index'));
+let changedGlosses = 0, practices = 0;
+for (const chapter of deepChapters) {
+  for (const {id, mode, prompt, context, choices} of chapter.exercises) {
+    if (mode !== 'practice') continue;
+    practices++;
+    const texts = [prompt, context ?? '', ...choices ?? []];
+    const old = before.visibleLanguageSupport(texts, chapter.id);
+    const current = visibleLanguageSupport(texts, chapter.id);
+    assert.deepEqual(current.words.map(w => w.surface), old.words.map(w => w.surface), id);
+    let changed = !isDeepStrictEqual(old, current);
+    for (const text of texts) {
+      assert.deepEqual(findRomanianPhraseMatches(text, chapter.id), before.findRomanianPhraseMatches(text, chapter.id), id);
+      const options = {chapterId: chapter.id};
+      const segments = romanianTextSegments(text, options);
+      const original = before.romanianTextSegments(text, options);
+      assert.deepEqual(segments.map(s => [s.text, !!s.entry]), original.map(s => [s.text, !!s.entry]), id);
+      if (!isDeepStrictEqual(segments, original)) changed = true;
+    }
+    if (changed) changedGlosses++;
+  }
+}
+assert.deepEqual([practices, changedGlosses], [2297, 80]);
 for (const [id,link] of Object.entries(publishedCoverage)) {
   for (const source of [catalog,server]) assert.equal(source.transferPrompt(id), link.transferPrompt, id);
 }
@@ -95,4 +121,4 @@ else assert.ok(readFileSync(path, 'utf8').replaceAll('\r\n', '\n') === report, '
 console.log({totals, entries: lexiconEntries.length, changed: countEntries, cards: dictionary.length,
   changedCards: rows.length - countEntries, relinked, notes: lexiconEntries.filter(e => e.note).length,
   senses: lexiconEntries.reduce((n, e) => n + Object.keys(e.cardSenses ?? {}).length, 0),
-  goals: Object.keys(publishedCoverage).length});
+  goals: Object.keys(publishedCoverage).length, practices, changedGlosses});
