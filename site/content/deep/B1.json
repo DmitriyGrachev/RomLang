@@ -15351,11 +15351,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Разыграйте новую беседу на тему «împărțirea sarcinilor pentru un proiect». Объясните ситуацию, задайте конкретный вопрос, ответьте на неожиданное уточнение и подтвердите следующий шаг. После первого раунда смените роли и используйте контекст «pregătirea unei camere pentru oaspeți».",
+      "prompt": "Вы координируете школьный концерт. Приглашения готовы, но нужно раздать партии и проверить звук. Обсудите с музыкантом, кто что возьмёт на себя. Употребите supin для оставшихся дел и уточните, когда можно начать. После ответа на новую реплику подтвердите договорённость и поменяйтесь ролями. Теперь вы помощник, вместе с организатором подготовьте комнату для гостей.",
       "followUps": [
-        "Как изменится ваша реплика, если собеседник не понял важную деталь? Дайте румынскую переформулировку.",
-        "Собеседник меняет одно условие. Уточните, что остаётся верным, и предложите следующий шаг.",
-        "Объясните по-румынски свою мысль более простыми словами, сохранив участников и время."
+        "Ce ai terminat deja și ce mai ai de făcut pentru concert?",
+        "Cum îmi dai de știre că pot începe partea mea?",
+        "Eu pregătesc paturile pentru oaspeți. De ce te ocupi tu între timp?"
       ],
       "rubric": [
         {
@@ -15378,157 +15378,137 @@
           "label": "Точность",
           "description": "Изученные формы сохраняют участников, время и смысл; самокоррекция уместна."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Выслушать музыканта",
+        "text": "Am ajuns la sală, dar partiturile au rămas la școală. Am pe telefon doar partea mea.",
+        "prompt": "Ответьте вслух. Пересмотрите порядок дел, уточните, кто достанет остальные партии, и подтвердите, что ещё предстоит сделать каждому."
+      }
     },
     "listening": {
-      "title": "Исходная ситуация: împărțirea sarcinilor pentru un proiect",
-      "script": "Când am început discuția despre împărțirea sarcinilor pentru un proiect, aveam o listă în geantă. Întâlnirea era la birou, la ora nouă. Prietena mea a ajuns înaintea mea și a trimis un mesaj, dar nu am văzut imediat telefonul. Am sunat-o și am confirmat că suntem în același loc. Apoi am comparat informațiile de pe foile noastre. Un detaliu era diferit, de aceea nu am vrut să continuăm fără să întrebăm. Am mers la coordonator și am cerut o explicație. După răspuns, am corectat nota greșită. Restul planului a rămas la fel. Seara am verificat încă o dată mesajul trimis. Mai târziu am povestit conversația unei colege. Ea m-a întrebat de ce am ales această variantă și ce s-ar schimba dacă ar apărea o informație nouă. Am separat motivul deciziei de rezultatul pe care îl așteptam. Nu tot ce doream era deja realizat. Pentru partea necunoscută am propus o verificare, nu un răspuns inventat. Colega a repetat ideea principală și a confirmat că următorul pas este clar. Mai aveam două mesaje de trimis și un tabel de verificat. Mesajele deja trimise erau într-un folder separat. Am explicat colegilor că lista arată lucrul rămas, nu rezultatul final.",
-      "transferScript": "Am organizat o întâlnire despre pregătirea unei camere pentru oaspeți acasă, la ora patru. Am pregătit un mesaj, dar nu am vrut să încep discuția cu toate întrebările deodată. Mai întâi am spus motivul întâlnirii. Apoi am cerut o singură informație și am ascultat răspunsul. Când ceva nu era clar, am reformulat. Persoana cu care vorbeam a dat un exemplu, iar eu am putut explica diferența. După întâlnire am mers la vecină. Am verificat că următorul pas este posibil și am confirmat datele. Am păstrat mesajul primit, nu doar propria notă. La final am știut ce este sigur și ce mai trebuie întrebat. După această experiență am scris câteva rânduri despre ce s-a întâmplat. Am descris mai întâi situația, apoi acțiunile și rezultatul confirmat. Un prieten a citit textul și mi-a spus că o formulare putea avea două sensuri. Am înlocuit pronumele cu numele persoanei, fără să schimb faptele. La următoarea discuție am folosit versiunea mai clară și am răspuns la o întrebare nouă. Camera era de curățat, nu deja curățată. Aveam și o lampă de verificat. Am împărțit sarcinile, apoi am stabilit cine anunță când fiecare lucru este gata.",
+      "title": "На репетиции и за кулисами",
+      "script": "Vlad: Mara, de ce ai pus un semn lângă fiecare cântec? Chiar le mai avem pe toate de repetat?\nMara: Nu, Vlad. Le-am bifat pe cele care sună bine. Mai avem de lucrat doar la ultimul refren.\nVlad: Atunci hai să-l cântăm acum. Eu aș începe direct cu vocile, fără pian.\nMara: Stai puțin. Când intră corul, eu nu mai aud chitara. Dacă mutăm scaunele mai aproape de tine, pot să urmăresc ritmul.\nVlad: Bine, le mut eu. Tu ai terminat de scris invitațiile pentru părinți?\nMara: Da, dar mai am două mesaje de trimis, unul pentru dirijor și unul pentru omul care se ocupă de lumini.\nVlad: Îl sun eu pe dirijor. Oricum vreau să-l întreb dacă vine cu noi la cină.\nMara: Atunci îi scriu doar celui de la lumini. Uite, acum te aud perfect! Mai avem câteva minute până vine restul trupei. Dă-mi prima notă și hai să încercăm refrenul.",
       "questions": [
         {
-          "prompt": "Где была назначена или состоялась встреча?",
+          "prompt": "Что обсуждают музыканты? Укажите букву или текст варианта. A) Aleg cântecele pentru un nou concert. B) Pun la punct ultimele detalii ale repetiției și împart ce mai au de făcut. C) Hotărăsc cine va înlocui dirijorul.",
           "answers": [
-            "la birou",
-            "birou",
-            "Întâlnirea a fost la birou.",
-            "Întâlnirea a avut loc la birou.",
-            "Întâlnirea era la birou.",
-            "Întâlnirea era la birou, la ora nouă."
+            "B",
+            "Pun la punct ultimele detalii ale repetiției și împart ce mai au de făcut"
           ],
-          "format": "full",
-          "explanation": "В записи прямо названо место: «la birou»."
+          "format": "short",
+          "explanation": "Разговор переходит от работы над припевом к тому, кто свяжется с участниками.",
+          "focus": "gist",
+          "evidence": [
+            "Mai avem de lucrat doar la ultimul refren",
+            "Îl sun eu pe dirijor"
+          ]
         },
         {
-          "prompt": "Во сколько была встреча?",
+          "prompt": "Кто предложил начать без фортепиано? Ответьте одним именем.",
           "answers": [
-            "la ora nouă",
-            "nouă",
-            "ora nouă",
-            "la nouă",
-            "la ora 9",
-            "la 9",
-            "9",
-            "9:00",
-            "la 9:00",
-            "Întâlnirea a fost la ora nouă.",
-            "Întâlnirea a fost la nouă.",
-            "Întâlnirea a fost la ora 9.",
-            "Întâlnirea a fost la 9.",
-            "Întâlnirea a fost la 9:00.",
-            "Întâlnirea a avut loc la ora nouă.",
-            "Întâlnirea a avut loc la nouă.",
-            "Întâlnirea a avut loc la ora 9.",
-            "Întâlnirea a avut loc la 9.",
-            "Întâlnirea a avut loc la 9:00.",
-            "Întâlnirea era la ora nouă.",
-            "Întâlnirea era la nouă.",
-            "Întâlnirea era la ora 9.",
-            "Întâlnirea era la 9.",
-            "Întâlnirea era la 9:00.",
-            "Întâlnirea era la birou, la ora nouă."
+            "Vlad"
           ],
-          "format": "full",
-          "explanation": "Время встречи указано явно: «la ora nouă»."
+          "format": "short",
+          "explanation": "Мара обращается к Владу, и в ответ он предлагает начать с голосов.",
+          "focus": "speaker",
+          "evidence": [
+            "Nu, Vlad",
+            "Eu aș începe direct cu vocile, fără pian"
+          ]
         },
         {
-          "prompt": "Какой предмет или материал нужно было иметь с собой?",
+          "prompt": "Почему Мара хочет переставить стулья? Дополните фразу. Când intră corul, Mara nu mai aude …",
           "answers": [
-            "o listă",
-            "listă"
+            "chitara",
+            "chitara lui Vlad"
           ],
           "frames": [
-            "Era nevoie de {}."
+            "Când intră corul, Mara nu mai aude {}."
           ],
-          "explanation": "В сценарии назван именно этот предмет: «o listă»."
+          "explanation": "Из-за голосов хора теряется звук гитары, поэтому Мара хочет сесть ближе.",
+          "focus": "reason",
+          "evidence": [
+            "Când intră corul, eu nu mai aud chitara"
+          ]
         },
         {
-          "prompt": "Сколько сообщений ещё предстояло отправить?",
+          "prompt": "Сколько сообщений оставалось отправить Маре до предложения Влада позвонить?",
           "answers": [
             "două",
             "2",
-            "două mesaje"
+            "două mesaje",
+            "2 mesaje"
           ],
           "frames": [
-            "Mai aveam de trimis {}."
+            "Mara mai avea de trimis {}."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Mai aveam două mesaje de trimis și un tabel de verificat. Mesajele deja trimise erau într-un folder separat. Am explicat colegilor că lista arată lucrul rămas, nu rezultatul final.»."
+          "explanation": "Изначально адресатов двое. Влад берёт на себя звонок дирижёру уже после подсчёта.",
+          "focus": "detail",
+          "evidence": [
+            "mai am două mesaje de trimis"
+          ]
         }
       ],
+      "transferScript": "Am găsit în buzunar o foaie mototolită de la primul festival pe care l-am organizat. Sus scria cu litere mari „Camera artiștilor”. Lângă ușă pusesem deja un buchet de flori, dar camera era încă de curățat. Tocmai atunci a sosit prima trupă. Mi-a fost rușine să le arăt ce era înăuntru. I-am poftit în grădină, unde aveau să cânte mai târziu. Acolo nu erau decât două bănci, fiecare cu câte trei locuri. Cei șapte muzicieni au scos instrumentele din cutii și au început să cânte în picioare. În câteva minute s-au strâns vecinii la gard. Ce noroc am avut cu grădina! De atunci, dintre toate momentele festivalului, cel mai drag îmi e concertul acela fără afiș. Pe spatele foii se vede și azi o listă de lucruri de făcut. Ultimul rând e scris de mâna unuia dintre muzicieni. Ne cerea să lăsăm poarta deschisă pentru vecini.",
       "transferQuestions": [
         {
-          "prompt": "Где была назначена или состоялась встреча?",
+          "prompt": "Какое воспоминание вызвал старый листок? Укажите букву или текст варианта. A) Cum au pregătit vecinii o sală pentru festival. B) Cum s-a ales programul oficial al trupei. C) Cum o primire improvizată a dus la un concert neașteptat.",
           "answers": [
-            "acasă",
-            "acasă"
+            "C",
+            "Cum o primire improvizată a dus la un concert neașteptat"
           ],
-          "frames": [
-            "Întâlnirea a avut loc {}.",
-            "Am organizat întâlnirea {}."
-          ],
-          "explanation": "В записи прямо названо место: «acasă»."
+          "format": "short",
+          "explanation": "Музыкантов пригласили подождать в саду, а вскоре к ограде уже подошли слушатели.",
+          "focus": "gist",
+          "evidence": [
+            "Tocmai atunci a sosit prima trupă",
+            "concertul acela fără afiș"
+          ]
         },
         {
-          "prompt": "Во сколько была встреча?",
+          "prompt": "Что было бы, если бы вся группа решила сесть на садовые скамейки? Укажите букву или текст варианта. A) Un muzician ar fi rămas fără loc. B) Toți ar fi încăput exact. C) Ar mai fi rămas un loc liber.",
           "answers": [
-            "la ora patru",
-            "patru",
-            "ora patru",
-            "la patru",
-            "la ora 4",
-            "la 4",
-            "4",
-            "4:00",
-            "la 4:00",
-            "Întâlnirea a fost la ora patru.",
-            "Întâlnirea a fost la patru.",
-            "Întâlnirea a fost la ora 4.",
-            "Întâlnirea a fost la 4.",
-            "Întâlnirea a fost la 4:00.",
-            "Întâlnirea a avut loc la ora patru.",
-            "Întâlnirea a avut loc la patru.",
-            "Întâlnirea a avut loc la ora 4.",
-            "Întâlnirea a avut loc la 4.",
-            "Întâlnirea a avut loc la 4:00.",
-            "Am organizat o întâlnire la ora patru.",
-            "Am organizat o întâlnire la patru.",
-            "Am organizat o întâlnire la ora 4.",
-            "Am organizat o întâlnire la 4.",
-            "Am organizat o întâlnire la 4:00.",
-            "Am organizat o întâlnire acasă, la ora patru.",
-            "Am organizat o întâlnire despre pregătirea unei camere pentru oaspeți acasă, la ora patru."
+            "A",
+            "Un muzician ar fi rămas fără loc"
           ],
-          "format": "full",
-          "explanation": "Время встречи указано явно: «la ora patru»."
+          "format": "short",
+          "explanation": "На двух скамейках по три места. Для семерых музыкантов одного места не хватает.",
+          "focus": "inference",
+          "evidence": [
+            "două bănci, fiecare cu câte trei locuri",
+            "Cei șapte muzicieni"
+          ]
         },
         {
-          "prompt": "Какой предмет или материал нужно было иметь с собой?",
+          "prompt": "Как рассказчик теперь вспоминает выступление у ограды? Ответьте кратко, выбрав cu drag, cu rușine или cu regret.",
           "answers": [
-            "un mesaj",
-            "mesaj"
+            "cu drag"
           ],
-          "frames": [
-            "Era nevoie de {}."
-          ],
-          "explanation": "В сценарии назван именно этот предмет: «un mesaj»."
+          "format": "short",
+          "explanation": "Рассказчик радуется, что был сад, и называет концерт любимым моментом. Стыд относился к состоянию комнаты.",
+          "focus": "stance",
+          "evidence": [
+            "Ce noroc am avut cu grădina",
+            "cel mai drag îmi e concertul acela"
+          ]
         },
         {
-          "prompt": "Была ли комната уже убрана?",
+          "prompt": "Была ли комната уже убрана к приезду группы? Ответьте кратко, da или nu.",
           "answers": [
             "nu",
-            "nu era curățată",
-            "era de curățat",
             "nu încă",
-            "Nu, era de curățat.",
-            "Camera era de curățat.",
-            "Camera era de curățat, nu deja curățată.",
-            "Camera nu era încă curățată.",
-            "Nu era încă curățată.",
-            "Nu, nu era curățată."
+            "încă nu"
           ],
-          "format": "full",
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Camera era de curățat, nu deja curățată. Aveam și o lampă de verificat. Am împărțit sarcinile, apoi am stabilit cine anunță când fiecare lucru este gata.»."
+          "format": "short",
+          "explanation": "Era încă de curățat обозначает предстоящую уборку. Цветы у двери уже стояли.",
+          "focus": "detail",
+          "evidence": [
+            "camera era încă de curățat"
+          ]
         }
-      ]
+      ],
+      "pace": "brisk",
+      "transferPace": "slow"
     },
     "sourceIds": [
       "cefr",
@@ -16509,11 +16489,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Разыграйте новую беседу на тему «o întâmplare pe drumul spre casă». Объясните ситуацию, задайте конкретный вопрос, ответьте на неожиданное уточнение и подтвердите следующий шаг. После первого раунда смените роли и используйте контекст «învățarea prin ascultare».",
+      "prompt": "По дороге домой вы заметили объявление о занятии у мастера и рассказали о нём другу. Передайте этот эпизод по-румынски с gerunziu, поясните, кто что делал, и спросите, как записаться вместе. После уточнения договоритесь о следующем шаге. Затем смените роли. Теперь вы учите друга осваивать приём на слух. Объясните, что делаете во время прослушивания, и предложите ему попробовать.",
       "followUps": [
-        "Как изменится ваша реплика, если собеседник не понял важную деталь? Дайте румынскую переформулировку.",
-        "Собеседник меняет одно условие. Уточните, что остаётся верным, и предложите следующий шаг.",
-        "Объясните по-румынски свою мысль более простыми словами, сохранив участников и время."
+        "Ce ai observat întorcându-te acasă și ce ai făcut pe loc?",
+        "N-am înțeles cine a citit anunțul. Cum ai spune asta folosind „în timp ce”?",
+        "Când ascult explicația, nu pot să și lucrez. Cum împărțim exercițiul?"
       ],
       "rubric": [
         {
@@ -16536,156 +16516,135 @@
           "label": "Точность",
           "description": "Изученные формы сохраняют участников, время и смысл; самокоррекция уместна."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Узнать ответ друга",
+        "text": "Tocmai am vorbit cu meșterul. Mai are un singur loc la atelier, dar ne poate trimite amândurora înregistrarea.",
+        "prompt": "Ответьте другу вслух. Измените план совместной учёбы, уточните, кому что достанется, и объясните с gerunziu, как будете тренироваться."
+      }
     },
     "listening": {
-      "title": "Исходная ситуация: o întâmplare pe drumul spre casă",
-      "script": "Am avut o întrebare despre o întâmplare pe drumul spre casă, așa că am pregătit un ziar. M-am întâlnit cu Dan într-o stație, la ora șase. El mi-a propus să discutăm toate detaliile înainte de următorul pas. Am început cu ceea ce știam sigur. Apoi am făcut o listă scurtă cu informațiile care lipseau. Nu am presupus că un răspuns pozitiv la prima întrebare era și o confirmare a întregului plan. Am mers împreună la un coleg. Acolo am pus întrebările pe rând și am notat răspunsurile. La sfârșit, fiecare dintre noi știa ce are de făcut. Eu am păstrat lista și am trimis o fotografie colegului. După această experiență am scris câteva rânduri despre ce s-a întâmplat. Am descris mai întâi situația, apoi acțiunile și rezultatul confirmat. Un prieten a citit textul și mi-a spus că o formulare putea avea două sensuri. Am înlocuit pronumele cu numele persoanei, fără să schimb faptele. La următoarea discuție am folosit versiunea mai clară și am răspuns la o întrebare nouă. Mergând spre casă, am observat un afiș nou. Citindu-l, am aflat că biblioteca organizează o întâlnire. Eu am citit afișul; prietenul meu doar a ascultat explicația de la mine.",
-      "transferScript": "Săptămâna aceasta am avut o altă situație: învățarea prin ascultare. Am pregătit un caiet și am stabilit întâlnirea la bibliotecă, la ora două. De data aceasta nu am mers cu Ana, ci cu un coleg nou. El nu cunoștea locul, așa că i-am trimis o explicație simplă. La întâlnire am verificat ce informații avea fiecare. Colegul a propus să mergem direct la masa de studiu, dar eu am vrut să confirmăm mai întâi următorul pas. Am pus o întrebare scurtă și am primit răspunsul. După aceea am continuat împreună. La final i-am cerut colegului să repete planul, ca să știm că am înțeles la fel. Seara am comparat planul inițial cu ceea ce am făcut efectiv. Unele lucruri erau încă de verificat, deși discuția a fost utilă. Am explicat acest lucru colegului meu, ca să nu creadă că totul este rezolvat. El a propus o alternativă. Am recunoscut avantajul ei, dar am cerut să verificăm și condițiile. Am stabilit o nouă întrebare și am păstrat ambele variante pe listă. Ascultând dialogul, am notat numai cuvintele-cheie. Fiind obosită, colega mea a cerut o pauză. După pauză am reluat partea neclară, fără să repetăm întreaga înregistrare de la început.",
+      "title": "Как научиться плести корзины",
+      "script": "Mă întorceam ieri pe jos de la atelier, cu prima mea încercare de a împleti un coș sub braț. Trecând pe lângă bibliotecă, am observat un afiș cu o fotografie mare. Citindu-l, am aflat că un meșter din sat vine sâmbătă să ne arate cum se fac mânerele. Pentru cei care nu mă cunosc, sunt Sorin, cel care a trimis vestea pe grup. Prietenul meu Dan a aflat de întâlnire de la mine, la telefon. Pe afiș scria că fiecare participant trebuie să aducă un coș început. Dan are acasă doar un coș cumpărat din piață, cu tot cu mâner. M-a întrebat dacă poate veni măcar să privească. Am sunat la bibliotecă și am aflat că pentru public sunt locuri în curte. Ce bine că pot veni și eu cu lucrul meu strâmb! Abia aștept să văd de aproape cum îndoaie meșterul nuielele fără să le rupă. Poate de data asta îmi iese și mie.",
       "questions": [
         {
-          "prompt": "Где была назначена или состоялась встреча?",
+          "prompt": "Зачем Сорин обращается к группе? Укажите букву или текст варианта. A) Explică în ce fel poate lua parte fiecare la întâlnirea cu meșterul. B) Prezintă pașii pentru a face un mâner acasă. C) Caută pe cineva care să vândă coșuri la târg.",
           "answers": [
-            "într-o stație",
-            "într-o stație"
+            "A",
+            "Explică în ce fel poate lua parte fiecare la întâlnirea cu meșterul"
           ],
-          "frames": [
-            "Întâlnirea a avut loc {}.",
-            "M-am întâlnit cu Dan {}."
-          ],
-          "explanation": "В записи прямо названо место: «într-o stație»."
+          "format": "short",
+          "explanation": "Сорин пересказывает условие для практики и сообщает, как попасть на встречу зрителем.",
+          "focus": "gist",
+          "evidence": [
+            "un meșter din sat vine sâmbătă",
+            "pentru public sunt locuri în curte"
+          ]
         },
         {
-          "prompt": "Во сколько была встреча?",
+          "prompt": "С каким чувством Сорин ждёт субботы? Ответьте кратко, выбрав cu teamă, cu nerăbdare или cu indiferență.",
           "answers": [
-            "la ora șase",
-            "șase",
-            "ora șase",
-            "la șase",
-            "la ora 6",
-            "la 6",
-            "6",
-            "6:00",
-            "la 6:00",
-            "Întâlnirea a fost la ora șase.",
-            "Întâlnirea a fost la șase.",
-            "Întâlnirea a fost la ora 6.",
-            "Întâlnirea a fost la 6.",
-            "Întâlnirea a fost la 6:00.",
-            "Întâlnirea a avut loc la ora șase.",
-            "Întâlnirea a avut loc la șase.",
-            "Întâlnirea a avut loc la ora 6.",
-            "Întâlnirea a avut loc la 6.",
-            "Întâlnirea a avut loc la 6:00.",
-            "M-am întâlnit cu Dan la ora șase.",
-            "M-am întâlnit cu Dan la șase.",
-            "M-am întâlnit cu Dan la ora 6.",
-            "M-am întâlnit cu Dan la 6.",
-            "M-am întâlnit cu Dan la 6:00.",
-            "M-am întâlnit cu Dan într-o stație, la ora șase."
+            "cu nerăbdare"
           ],
-          "format": "full",
-          "explanation": "Время встречи указано явно: «la ora șase»."
+          "format": "short",
+          "explanation": "Сорин радуется возможности принести свою работу и с нетерпением ждёт показа.",
+          "focus": "stance",
+          "evidence": [
+            "Ce bine că pot veni și eu",
+            "Abia aștept să văd de aproape"
+          ]
         },
         {
-          "prompt": "Что подготовил рассказчик?",
+          "prompt": "Что нужно Дану, чтобы поработать на занятии с тем, что он принесёт сам? Укажите букву или текст варианта. A) Să aducă un mâner gata făcut. B) Să ia coșul de la piață așa cum este. C) Să înceapă un alt coș până sâmbătă.",
           "answers": [
-            "un ziar",
-            "ziar",
-            "Am pregătit un ziar.",
-            "A pregătit un ziar.",
-            "Povestitorul a pregătit un ziar."
+            "C",
+            "Să înceapă un alt coș până sâmbătă"
           ],
-          "format": "full",
-          "explanation": "В записи рассказчик называет подготовленный материал: «am pregătit un ziar»."
+          "format": "short",
+          "explanation": "Для практики нужна незаконченная корзина. У Дана есть только готовая, уже с ручкой.",
+          "focus": "inference",
+          "evidence": [
+            "să aducă un coș început",
+            "doar un coș cumpărat din piață, cu tot cu mâner"
+          ]
         },
         {
-          "prompt": "Кто непосредственно прочитал объявление?",
+          "prompt": "Кто из друзей сам прочёл объявление? Напишите только имя.",
           "answers": [
-            "povestitorul",
-            "eu",
-            "Eu am citit afișul.",
-            "Povestitorul a citit afișul.",
-            "Am citit afișul.",
-            "Eu am citit afișul; prietenul meu doar a ascultat explicația de la mine."
+            "Sorin"
           ],
-          "format": "full",
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Mergând spre casă, am observat un afiș nou. Citindu-l, am aflat că biblioteca organizează o întâlnire. Eu am citit afișul; prietenul meu doar a ascultat explicația de la mine.»."
+          "format": "short",
+          "explanation": "У citindu-l и am aflat один исполнитель. Рассказчик представляется, а Дан узнаёт новость по телефону.",
+          "focus": "detail",
+          "evidence": [
+            "Citindu-l, am aflat",
+            "sunt Sorin"
+          ]
         }
       ],
+      "transferScript": "Alina: Paul, oprește puțin înregistrarea. Tot ascultând explicația asta, am pierdut șirul. Sunt obosită și aș vrea să facem o pauză.\nPaul: Sigur, Alina. Las telefonul aici. Am pus un semn la minutul la care am ajuns. Vrei să deschid fereastra?\nAlina: Da, te rog. Tu cum ai reușit să faci marginea atât de dreaptă?\nPaul: Urmărind cu degetul fiecare rând. La început mă uitam numai la mâinile meșterului din film și nu vedeam unde greșeam eu.\nAlina: Eu am notat fiecare cuvânt, dar nici acum nu știu cu ce încep.\nPaul: După ce ne odihnim, îți propun să ascultăm doar bucata despre margine. Tu îmi spui ce să fac, iar eu lucrez după indicațiile tale.\nAlina: Bine. Dacă mă încurc, poți să-mi arăți rândul cu degetul?\nPaul: Da. Și când terminăm prima parte, schimbăm rolurile.\nAlina: Perfect, așa apuc și eu să încerc. Mai lasă fereastra deschisă câteva minute, te rog.",
       "transferQuestions": [
         {
-          "prompt": "Где была назначена или состоялась встреча?",
+          "prompt": "Какое решение находят ученики? Укажите букву или текст варианта. A) Să copieze împreună toate explicațiile din film. B) Să exerseze pe rând, dându-și indicații. C) Să termine fiecare câte un coș fără ajutor.",
           "answers": [
-            "la bibliotecă",
-            "bibliotecă",
-            "Întâlnirea a fost la bibliotecă.",
-            "Întâlnirea a avut loc la bibliotecă.",
-            "Am stabilit întâlnirea la bibliotecă.",
-            "Au stabilit întâlnirea la bibliotecă.",
-            "Am stabilit întâlnirea la bibliotecă, la ora două.",
-            "Am pregătit un caiet și am stabilit întâlnirea la bibliotecă, la ora două."
+            "B",
+            "Să exerseze pe rând, dându-și indicații"
           ],
-          "format": "full",
-          "explanation": "В записи прямо названо место: «la bibliotecă»."
+          "format": "short",
+          "explanation": "Пол предлагает выполнять указания Алины, а затем поменяться ролями.",
+          "focus": "gist",
+          "evidence": [
+            "nici acum nu știu cu ce încep",
+            "schimbăm rolurile"
+          ]
         },
         {
-          "prompt": "Во сколько была встреча?",
+          "prompt": "Кто предложил переслушать только отрывок про край корзины? Ответьте одним именем.",
           "answers": [
-            "la ora două",
-            "două",
-            "ora două",
-            "la două",
-            "la ora 2",
-            "la 2",
-            "2",
-            "2:00",
-            "la 2:00",
-            "Întâlnirea a fost la ora două.",
-            "Întâlnirea a fost la două.",
-            "Întâlnirea a fost la ora 2.",
-            "Întâlnirea a fost la 2.",
-            "Întâlnirea a fost la 2:00.",
-            "Întâlnirea a avut loc la ora două.",
-            "Întâlnirea a avut loc la două.",
-            "Întâlnirea a avut loc la ora 2.",
-            "Întâlnirea a avut loc la 2.",
-            "Întâlnirea a avut loc la 2:00.",
-            "Am stabilit întâlnirea la ora două.",
-            "Am stabilit întâlnirea la două.",
-            "Am stabilit întâlnirea la ora 2.",
-            "Am stabilit întâlnirea la 2.",
-            "Am stabilit întâlnirea la 2:00.",
-            "Am stabilit întâlnirea la bibliotecă, la ora două.",
-            "Am pregătit un caiet și am stabilit întâlnirea la bibliotecă, la ora două."
+            "Paul"
           ],
-          "format": "full",
-          "explanation": "Время встречи указано явно: «la ora două»."
+          "format": "short",
+          "explanation": "Пол отвечает на затруднение Алины предложением выбрать один фрагмент.",
+          "focus": "speaker",
+          "evidence": [
+            "Sigur, Alina",
+            "îți propun să ascultăm doar bucata despre margine"
+          ]
         },
         {
-          "prompt": "Что подготовил рассказчик?",
+          "prompt": "Почему Пол раньше не замечал собственных ошибок? Дополните фразу словами из записи. Mă uitam numai la …",
           "answers": [
-            "un caiet",
-            "caiet",
-            "Am pregătit un caiet.",
-            "A pregătit un caiet.",
-            "Povestitorul a pregătit un caiet."
-          ],
-          "format": "full",
-          "explanation": "В записи рассказчик называет подготовленный материал: «Am pregătit un caiet»."
-        },
-        {
-          "prompt": "О чём попросила уставшая коллега?",
-          "answers": [
-            "o pauză"
+            "mâinile meșterului",
+            "mâinile meșterului din film"
           ],
           "frames": [
-            "Colega a cerut {}.",
-            "Colega mea a cerut {}."
+            "Mă uitam numai la {}."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Ascultând dialogul, am notat numai cuvintele-cheie. Fiind obosită, colega mea a cerut o pauză. După pauză am reluat partea neclară, fără să repetăm întreaga înregistrare de la început.»."
+          "explanation": "Он следил за руками мастера на экране и упускал свои движения.",
+          "focus": "reason",
+          "evidence": [
+            "mă uitam numai la mâinile meșterului din film"
+          ]
+        },
+        {
+          "prompt": "Что Алина попросила устроить из-за усталости?",
+          "answers": [
+            "o pauză",
+            "o scurtă pauză",
+            "o mică pauză"
+          ],
+          "frames": [
+            "Alina a cerut {}."
+          ],
+          "explanation": "Сначала Алина просит прерваться. Открыть окно предлагает уже Пол.",
+          "focus": "detail",
+          "evidence": [
+            "Sunt obosită și aș vrea să facem o pauză"
+          ]
         }
-      ]
+      ],
+      "pace": "normal",
+      "transferPace": "brisk"
     },
     "sourceIds": [
       "cefr",
@@ -17834,11 +17793,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Разыграйте новую беседу на тему «clarificarea unei înscrieri prin telefon». Объясните ситуацию, задайте конкретный вопрос, ответьте на неожиданное уточнение и подтвердите следующий шаг. После первого раунда смените роли и используйте контекст «înțelegerea unui traseu nou».",
+      "prompt": "Позвоните из отеля организатору фотопрогулки. Вы хотите записать двух гостей на утро. Выясните, есть ли места и кому передать список, используя косвенные вопросы с dacă и cui. После ответа согласуйте запись. Затем смените роли. Теперь вы сотрудник отеля, который помогает гостю разобраться в новом маршруте. Уточните, что ему непонятно, объясните пересадку и проверьте, как он вас понял.",
       "followUps": [
-        "Как изменится ваша реплика, если собеседник не понял важную деталь? Дайте румынскую переформулировку.",
-        "Собеседник меняет одно условие. Уточните, что остаётся верным, и предложите следующий шаг.",
-        "Объясните по-румынски свою мысль более простыми словами, сохранив участников и время."
+        "La ce oră ar vrea oaspeții să pornească și de ce?",
+        "Ce anume vreți să aflați despre lista participanților?",
+        "Mă tem că o să cobor prea devreme. După ce reper recunosc stația unde schimb?"
       ],
       "rubric": [
         {
@@ -17861,151 +17820,146 @@
           "label": "Точность",
           "description": "Изученные формы сохраняют участников, время и смысл; самокоррекция уместна."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Послушать организатора",
+        "text": "Grupa de dimineață s-a completat chiar acum. După prânz avem locuri, dar plimbarea începe la gară, în celălalt capăt al orașului.",
+        "prompt": "Ответьте вслух. Пересмотрите план для двух гостей, косвенным вопросом уточните новую деталь и договоритесь, как подтвердите их участие."
+      }
     },
     "listening": {
-      "title": "Исходная ситуация: clarificarea unei înscrieri prin telefon",
-      "script": "Pentru clarificarea unei înscrieri prin telefon, am stabilit o întâlnire la secretariat, la ora zece. Trebuia să aduc un formular. Cu o zi înainte am verificat mesajul și am observat că lipsea o informație. Am scris o întrebare scurtă, dar răspunsul a venit abia dimineața. De aceea am citit totul înainte să plec. La întâlnire am repetat detaliul nou, ca să fim siguri că vorbim despre aceeași variantă. După discuție am mers la operator. Am arătat nota mea și am primit confirmarea. Nu am avut nevoie să schimb ora. Am anunțat și persoana care mă aștepta mai târziu, apoi am continuat ziua. Seara am comparat planul inițial cu ceea ce am făcut efectiv. Unele lucruri erau încă de verificat, deși discuția a fost utilă. Am explicat acest lucru colegului meu, ca să nu creadă că totul este rezolvat. El a propus o alternativă. Am recunoscut avantajul ei, dar am cerut să verificăm și condițiile. Am stabilit o nouă întrebare și am păstrat ambele variante pe listă. Nu știam cui trebuie să trimit cererea și câte copii sunt necesare. Am întrebat dacă primesc documente prin e-mail. Răspunsul despre copii era clar: aveau nevoie de două.",
-      "transferScript": "Într-o altă zi am discutat despre înțelegerea unui traseu nou. Întâlnirea a avut loc la gară, la ora cinci, iar eu aveam o hartă. Mesajul inițial nu explica totul, dar nu am vrut să ghicesc. Am întrebat ce parte este deja confirmată și ce trebuie verificat. După răspuns am schimbat numai detaliul care nu era corect. Am mers apoi la biroul de informații. Persoana de acolo ne-a cerut să așteptăm puțin. În acest timp am notat întrebările rămase. La sfârșit am primit informația necesară și am trimis o confirmare. Acasă am păstrat mesajul, pentru că voiam să pot verifica datele și mai târziu. Pentru mine, partea importantă a fost clarificarea, nu viteza conversației. Uneori o discuție mai lungă este utilă, dacă previne o neînțelegere. În raportul meu am păstrat sursa fiecărei afirmații și am precizat ce era doar o propunere. Persoana care a citit raportul a putut vedea ce știm sigur și despre ce mai avem nevoie de un răspuns. La următoarea întâlnire vom începe tocmai cu această întrebare. Nu am înțeles unde schimb autobuzul. Am întrebat și cât durează drumul pe jos între stații. Persoana de la informații a spus că trebuie să merg aproximativ cinci minute.",
+      "title": "Гости отеля и городской маршрут",
+      "script": "Irina: Bună ziua, sunt Irina de la recepția hotelului. Aș vrea să știu dacă mai putem înscrie o echipă la concursul de fotografii.\nMihai: Bună ziua, Irina! Mihai la telefon. Da, mai avem loc. Câți sunteți?\nIrina: Patru. Nu mi-e clar cui trebuie să trimit cererea. Anul trecut am lăsat-o la bibliotecă.\nMihai: Anul acesta o primesc eu, la centrul cultural. Pentru fiecare echipă avem nevoie de o singură cerere, în două copii.\nIrina: Pot să vă trimit un exemplar prin e-mail? Colegii mei sunt încă pe teren.\nMihai: Aș prefera să aduceți ambele copii pe hârtie. Pe fiecare trebuie să apară numele tuturor colegilor. Pe una dintre copii punem numărul de înscriere și v-o dăm înapoi.\nIrina: Și dacă ajung după ce se închide centrul?\nMihai: Puteți lăsa plicul la portar, cu condiția să scrieți pe el numele echipei. Mâine veniți după exemplarul dumneavoastră.\nIrina: Am înțeles. Atunci trec eu după ce termin tura de seară.",
       "questions": [
         {
-          "prompt": "Где была назначена или состоялась встреча?",
+          "prompt": "Зачем звонит Ирина? Укажите букву или текст варианта. A) Vrea să schimbe tema concursului de fotografie. B) Verifică dacă hotelul poate găzdui expoziția. C) Află cum poate înscrie echipa hotelului la concurs.",
           "answers": [
-            "la secretariat",
-            "secretariat",
-            "Întâlnirea a fost la secretariat.",
-            "Întâlnirea a avut loc la secretariat.",
-            "Am stabilit o întâlnire la secretariat.",
-            "Au stabilit o întâlnire la secretariat.",
-            "Am stabilit o întâlnire la secretariat, la ora zece.",
-            "Pentru clarificarea unei înscrieri prin telefon, am stabilit o întâlnire la secretariat, la ora zece."
+            "C",
+            "Află cum poate înscrie echipa hotelului la concurs"
           ],
-          "format": "full",
-          "explanation": "В записи прямо названо место: «la secretariat»."
+          "format": "short",
+          "explanation": "Ирина начинает с вопроса о свободных местах для команды и договаривается о передаче заявки.",
+          "focus": "gist",
+          "evidence": [
+            "dacă mai putem înscrie o echipă",
+            "Puteți lăsa plicul la portar"
+          ]
         },
         {
-          "prompt": "Во сколько была встреча?",
+          "prompt": "Что должно быть написано на конверте, чтобы его можно было оставить у вахтёра?",
           "answers": [
-            "la ora zece",
-            "zece",
-            "ora zece",
-            "la zece",
-            "la ora 10",
-            "la 10",
-            "10",
-            "10:00",
-            "la 10:00",
-            "Întâlnirea a fost la ora zece.",
-            "Întâlnirea a fost la zece.",
-            "Întâlnirea a fost la ora 10.",
-            "Întâlnirea a fost la 10.",
-            "Întâlnirea a fost la 10:00.",
-            "Întâlnirea a avut loc la ora zece.",
-            "Întâlnirea a avut loc la zece.",
-            "Întâlnirea a avut loc la ora 10.",
-            "Întâlnirea a avut loc la 10.",
-            "Întâlnirea a avut loc la 10:00.",
-            "Am stabilit o întâlnire la ora zece.",
-            "Am stabilit o întâlnire la zece.",
-            "Am stabilit o întâlnire la ora 10.",
-            "Am stabilit o întâlnire la 10.",
-            "Am stabilit o întâlnire la 10:00.",
-            "Am stabilit o întâlnire la secretariat, la ora zece.",
-            "Pentru clarificarea unei înscrieri prin telefon, am stabilit o întâlnire la secretariat, la ora zece."
-          ],
-          "format": "full",
-          "explanation": "Время встречи указано явно: «la ora zece»."
-        },
-        {
-          "prompt": "Какой предмет или материал нужно было иметь с собой?",
-          "answers": [
-            "un formular",
-            "formular"
+            "numele echipei",
+            "denumirea echipei",
+            "numele echipei hotelului"
           ],
           "frames": [
-            "Era nevoie de {}."
+            "Pe plic trebuie să apară {}."
           ],
-          "explanation": "В сценарии назван именно этот предмет: «un formular»."
+          "explanation": "После cu condiția să Михай называет обязательное условие. Номер присвоят при регистрации.",
+          "focus": "condition",
+          "evidence": [
+            "cu condiția să scrieți pe el numele echipei"
+          ]
         },
         {
-          "prompt": "Сколько копий требовалось?",
+          "prompt": "Кто предпочитает бумажный вариант? Напишите только имя.",
+          "answers": [
+            "Mihai"
+          ],
+          "format": "short",
+          "explanation": "Михай представляется по телефону и объясняет, почему хочет получить документы на бумаге.",
+          "focus": "speaker",
+          "evidence": [
+            "Mihai la telefon",
+            "Aș prefera să aduceți ambele copii pe hârtie"
+          ]
+        },
+        {
+          "prompt": "Сколько экземпляров одной заявки нужно на команду?",
           "answers": [
             "două",
             "2",
-            "două copii"
+            "două copii",
+            "2 copii",
+            "două exemplare",
+            "2 exemplare"
           ],
           "frames": [
-            "Aveau nevoie de {}."
+            "Este nevoie de {}."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Nu știam cui trebuie să trimit cererea și câte copii sunt necesare. Am întrebat dacă primesc documente prin e-mail. Răspunsul despre copii era clar: aveau nevoie de două.»."
+          "explanation": "Одна заявка подаётся в двух экземплярах. Четыре человека составляют одну команду.",
+          "focus": "detail",
+          "evidence": [
+            "o singură cerere, în două copii"
+          ]
         }
       ],
+      "transferScript": "Vă las aici, în mesajul de dimineață al hotelului, câteva impresii despre drumul până la grădina botanică. Ieri am încercat ambele trasee despre care m-ați întrebat la micul dejun. La dus am luat autobuzul direct. Am stat la coadă sub soare și, sincer, nu mi-ar plăcea să repet experiența. La întoarcere am schimbat autobuzul la teatru. Nu știam unde se află a doua stație, așa că am întrebat o florăreasă cât durează drumul pe jos până acolo. Mi-a spus că fac cam cinci minute prin parc. Am coborât la patru fix. Următorul autobuz pleca la patru și un sfert. Am mers în ritmul obișnuit și am avut timp să admir trandafirii. Ce plăcere să mergi puțin la umbră! Duminică, atunci când mă întorc de la grădină cu sora mea, o să aleg din nou varianta cu schimbare. Dacă vreți să vedeți aleea, am lăsat o fotografie la recepție.",
       "transferQuestions": [
         {
-          "prompt": "Где была назначена или состоялась встреча?",
+          "prompt": "Чем делится автор сообщения с гостями? Укажите букву или текст варианта. A) Compară două variante de drum pe care le-a încercat. B) Explică de ce s-a mutat stația de la teatru. C) Anunță o vizită organizată de hotel la grădină.",
           "answers": [
-            "la gară",
-            "gară",
-            "Întâlnirea a fost la gară.",
-            "Întâlnirea a avut loc la gară.",
-            "Întâlnirea a avut loc la gară, la ora cinci.",
-            "Întâlnirea a avut loc la gară, la ora cinci, iar eu aveam o hartă."
+            "A",
+            "Compară două variante de drum pe care le-a încercat"
           ],
-          "format": "full",
-          "explanation": "В записи прямо названо место: «la gară»."
+          "format": "short",
+          "explanation": "Автор испытал оба маршрута, делится впечатлениями и называет свой выбор для следующей поездки.",
+          "focus": "gist",
+          "evidence": [
+            "am încercat ambele trasee",
+            "o să aleg din nou varianta cu schimbare"
+          ]
         },
         {
-          "prompt": "Во сколько была встреча?",
+          "prompt": "Сколько времени осталось бы до отправления при переходе ровно за срок, названный цветочницей? Укажите букву или текст варианта. A) Cam un sfert de oră. B) Cam zece minute. C) Cam douăzeci de minute.",
           "answers": [
-            "la ora cinci",
+            "B",
+            "Cam zece minute"
+          ],
+          "format": "short",
+          "explanation": "Между 16:00 и 16:15 проходит четверть часа. Вычитаем около пяти минут на переход.",
+          "focus": "inference",
+          "evidence": [
+            "cam cinci minute prin parc",
+            "Am coborât la patru fix",
+            "Următorul autobuz pleca la patru și un sfert"
+          ]
+        },
+        {
+          "prompt": "Как автор оценивает прогулку по парку? Выберите одно слово, plăcută, obositoare или plictisitoare.",
+          "answers": [
+            "plăcută"
+          ],
+          "format": "short",
+          "explanation": "Автор успевает полюбоваться розами и с удовольствием вспоминает тень. Очередь на солнце была на другом маршруте.",
+          "focus": "stance",
+          "evidence": [
+            "am avut timp să admir trandafirii",
+            "Ce plăcere să mergi puțin la umbră"
+          ]
+        },
+        {
+          "prompt": "Сколько минут, по словам цветочницы, идти между остановками?",
+          "answers": [
             "cinci",
-            "ora cinci",
-            "la cinci",
-            "la ora 5",
-            "la 5",
             "5",
-            "5:00",
-            "la 5:00",
-            "Întâlnirea a fost la ora cinci.",
-            "Întâlnirea a fost la cinci.",
-            "Întâlnirea a fost la ora 5.",
-            "Întâlnirea a fost la 5.",
-            "Întâlnirea a fost la 5:00.",
-            "Întâlnirea a avut loc la ora cinci.",
-            "Întâlnirea a avut loc la cinci.",
-            "Întâlnirea a avut loc la ora 5.",
-            "Întâlnirea a avut loc la 5.",
-            "Întâlnirea a avut loc la 5:00.",
-            "Întâlnirea a avut loc la gară, la ora cinci.",
-            "Întâlnirea a avut loc la gară, la ora cinci, iar eu aveam o hartă."
-          ],
-          "format": "full",
-          "explanation": "Время встречи указано явно: «la ora cinci»."
-        },
-        {
-          "prompt": "Какой предмет или материал нужно было иметь с собой?",
-          "answers": [
-            "o hartă",
-            "hartă"
-          ],
-          "frames": [
-            "Era nevoie de {}."
-          ],
-          "explanation": "В сценарии назван именно этот предмет: «o hartă»."
-        },
-        {
-          "prompt": "Сколько минут занимает переход между остановками?",
-          "answers": [
+            "cam cinci",
             "aproximativ cinci",
-            "cinci",
-            "5"
+            "cam 5",
+            "aproximativ 5"
           ],
           "frames": [
             "Drumul pe jos durează {} minute."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Nu am înțeles unde schimb autobuzul. Am întrebat și cât durează drumul pe jos între stații. Persoana de la informații a spus că trebuie să merg aproximativ cinci minute.»."
+          "explanation": "Cam перед числом означает приблизительную оценку пути через парк.",
+          "focus": "time",
+          "evidence": [
+            "Mi-a spus că fac cam cinci minute"
+          ]
         }
-      ]
+      ],
+      "pace": "normal",
+      "transferPace": "brisk"
     },
     "sourceIds": [
       "cefr",
@@ -20155,11 +20109,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Разыграйте новую беседу на тему «transmiterea unui mesaj de la secretariat». Объясните ситуацию, задайте конкретный вопрос, ответьте на неожиданное уточнение и подтвердите следующий шаг. После первого раунда смените роли и используйте контекст «povestirea unei conversații de călătorie».",
+      "prompt": "Сегодня четверг. В среду секретарь сказала вам «Mâine trimit programul. Spuneți-le colegilor să verifice poșta vineri». Передайте группе сообщение своими словами, назовите источник, отделите обещание от просьбы с помощью că и să. Уточните у однокурсника, как проверить получение. После его ответа согласуйте следующий шаг. Затем смените роли. Теперь вы пассажир, перескажите попутчику разговор в кассе о пересадке и укажите, чего вы пока не знаете.",
       "followUps": [
-        "Как изменится ваша реплика, если собеседник не понял важную деталь? Дайте румынскую переформулировку.",
-        "Собеседник меняет одно условие. Уточните, что остаётся верным, и предложите следующий шаг.",
-        "Объясните по-румынски свою мысль более простыми словами, сохранив участников и время."
+        "În ce zi a vorbit secretara cu tine și când a spus că trimite programul?",
+        "Ce ne-a rugat secretara să facem și ce propui tu?",
+        "Ce ți-a confirmat persoana de la ghișeu și ce mai trebuie să întrebăm despre legătură?"
       ],
       "rubric": [
         {
@@ -20182,149 +20136,148 @@
           "label": "Точность",
           "description": "Изученные формы сохраняют участников, время и смысл; самокоррекция уместна."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Послушать однокурсника",
+        "text": "Tocmai am primit un telefon de la secretară. Mi-a spus că va trimite programul abia luni și ne-a rugat să o sunăm marți dacă nu ajunge.",
+        "prompt": "Ответьте вслух. Передайте группе уточнение со ссылкой на однокурсника, исправьте прежний срок и договоритесь, кто и при каком условии позвонит."
+      }
     },
     "listening": {
-      "title": "Исходная ситуация: transmiterea unui mesaj de la secretariat",
-      "script": "Discuția noastră despre transmiterea unui mesaj de la secretariat a început la birou, la ora nouă. Eu am adus o confirmare, iar colega mea a pregătit întrebările. Mai întâi am citit fiecare detaliu. Apoi am explicat ce era clar și ce nu înțelegeam. Colega a observat că folosim același cuvânt pentru două lucruri diferite. Am dat un exemplu și am reformulat întrebarea. După această clarificare, am mers la colegi. Răspunsul primit ne-a ajutat să alegem următorul pas. Am scris pe scurt ce am stabilit și am verificat mesajul împreună. La final nu mai aveam o neînțelegere despre loc sau oră. Pentru mine, partea importantă a fost clarificarea, nu viteza conversației. Uneori o discuție mai lungă este utilă, dacă previne o neînțelegere. În raportul meu am păstrat sursa fiecărei afirmații și am precizat ce era doar o propunere. Persoana care a citit raportul a putut vedea ce știm sigur și despre ce mai avem nevoie de un răspuns. La următoarea întâlnire vom începe tocmai cu această întrebare. Secretara a spus că grupa începe luni și ne-a rugat să venim cu un caiet. Eu am transmis mesajul colegilor, păstrând ziua și obiectul cerut, fără să adaug alte condiții.",
-      "transferScript": "Am primit un mesaj despre povestirea unei conversații de călătorie. Ca să mă pregătesc, am luat un bilet. Trebuia să fiu într-o cafenea, la ora șase. Nu cunoșteam persoana cu care urma să vorbesc, așa că am început prin a mă prezenta. Apoi am spus ce știu și ce vreau să aflu. Am ascultat răspunsul până la capăt, dar am cerut să se repete un detaliu. După discuție am mers la un prieten. Nu era nevoie să reiau toată explicația: aveam deja informațiile scrise. Am verificat următorul pas, am mulțumit și am plecat. Seara am povestit unui prieten numai ceea ce a fost confirmat. Mai târziu am povestit conversația unei colege. Ea m-a întrebat de ce am ales această variantă și ce s-ar schimba dacă ar apărea o informație nouă. Am separat motivul deciziei de rezultatul pe care îl așteptam. Nu tot ce doream era deja realizat. Pentru partea necunoscută am propus o verificare, nu un răspuns inventat. Colega a repetat ideea principală și a confirmat că următorul pas este clar. Un călător a întrebat dacă trenul oprește la Brașov. Angajatul a răspuns că oprește, dar nu a precizat durata opririi. Eu am păstrat această informație ca necunoscută în povestire.",
+      "title": "Что именно сообщили группе и пассажирам",
+      "script": "E duminică seara și vă trimit un mesaj înainte de prima noastră oră de desen. Vineri dimineață am vorbit cu secretara școlii. Mi-a spus că grupa noastră începe luni, adică mâine, la ora nouă. Ne-a rugat să venim fiecare cu un caiet. În aceeași zi, colega noastră Oana a scris pe grup că ar fi bine să ajungem cu o jumătate de oră mai devreme ca să bem o cafea împreună. Ideea mi-a plăcut atât de mult, încât am căutat imediat o cafenea lângă școală. Am găsit una chiar peste drum. Din păcate, autobuzul meu ajunge în fața școlii abia la nouă fără un sfert. Până la intrarea în clasă fac două minute pe jos. Păstrați-mi și mie un loc la masă, vă rog! Dacă cineva vrea să vină direct la curs, e suficient să fie în clasă la ora anunțată de secretară.",
       "questions": [
         {
-          "prompt": "Где была назначена или состоялась встреча?",
+          "prompt": "Что автор хочет прояснить перед первым занятием? Укажите букву или текст варианта. A) De ce a mutat școala prima oră la cafenea. B) Ce a transmis școala și ce a propus separat o colegă. C) De ce trebuie să aștepte grupa următorul autobuz.",
           "answers": [
-            "la birou",
-            "birou",
-            "Întâlnirea a fost la birou.",
-            "Întâlnirea a avut loc la birou.",
-            "Discuția a început la birou.",
-            "Discuția a început la birou, la ora nouă.",
-            "Discuția noastră despre transmiterea unui mesaj de la secretariat a început la birou, la ora nouă."
+            "B",
+            "Ce a transmis școala și ce a propus separat o colegă"
           ],
-          "format": "full",
-          "explanation": "В записи прямо названо место: «la birou»."
+          "format": "short",
+          "explanation": "Автор отделяет просьбу секретаря от приглашения однокурсницы. В конце подтверждает, что можно прийти сразу на занятие.",
+          "focus": "gist",
+          "evidence": [
+            "Ne-a rugat să venim fiecare cu un caiet",
+            "Dacă cineva vrea să vină direct la curs"
+          ]
         },
         {
-          "prompt": "Во сколько была встреча?",
+          "prompt": "Как автор отнёсся к идее Оаны? Ответьте кратко, выбрав cu entuziasm, cu îndoială или cu indiferență.",
           "answers": [
-            "la ora nouă",
-            "nouă",
-            "ora nouă",
-            "la nouă",
-            "la ora 9",
-            "la 9",
-            "9",
-            "9:00",
-            "la 9:00",
-            "Întâlnirea a fost la ora nouă.",
-            "Întâlnirea a fost la nouă.",
-            "Întâlnirea a fost la ora 9.",
-            "Întâlnirea a fost la 9.",
-            "Întâlnirea a fost la 9:00.",
-            "Întâlnirea a avut loc la ora nouă.",
-            "Întâlnirea a avut loc la nouă.",
-            "Întâlnirea a avut loc la ora 9.",
-            "Întâlnirea a avut loc la 9.",
-            "Întâlnirea a avut loc la 9:00.",
-            "Discuția a început la ora nouă.",
-            "Discuția a început la nouă.",
-            "Discuția a început la ora 9.",
-            "Discuția a început la 9.",
-            "Discuția a început la 9:00.",
-            "Discuția a început la birou, la ora nouă.",
-            "Discuția noastră despre transmiterea unui mesaj de la secretariat a început la birou, la ora nouă."
+            "cu entuziasm"
           ],
-          "format": "full",
-          "explanation": "Время встречи указано явно: «la ora nouă»."
+          "format": "short",
+          "explanation": "Автор тут же ищет кафе и просит оставить место за столиком. Оба действия показывают заинтересованность.",
+          "focus": "stance",
+          "evidence": [
+            "am căutat imediat o cafenea",
+            "Păstrați-mi și mie un loc la masă"
+          ]
         },
         {
-          "prompt": "Что секретарь попросила принести на занятие? Ответьте по-румынски.",
+          "prompt": "Что следует из расписания, если автобус придёт вовремя? Укажите букву или текст варианта. A) Autobuzul ajunge înainte de ora propusă de Oana. B) Autobuzul ajunge după începerea cursului. C) Autobuzul ajunge după ora propusă de Oana, dar înainte de curs.",
           "answers": [
-            "un caiet",
-            "caiet"
+            "C",
+            "Autobuzul ajunge după ora propusă de Oana, dar înainte de curs"
+          ],
+          "format": "short",
+          "explanation": "Занятие в 9:00, предложение Оаны относится к 8:30. Автобус прибывает в 8:45.",
+          "focus": "inference",
+          "evidence": [
+            "adică mâine, la ora nouă",
+            "cu o jumătate de oră mai devreme",
+            "abia la nouă fără un sfert"
+          ]
+        },
+        {
+          "prompt": "В какой день недели, по словам секретаря, начинается курс?",
+          "answers": [
+            "luni",
+            "lunea următoare",
+            "luni dimineață"
           ],
           "frames": [
-            "Secretara ne-a rugat să venim cu {}."
+            "Cursul începe {}."
           ],
-          "explanation": "Просьба секретаря в записи: «ne-a rugat să venim cu un caiet»."
-        },
-        {
-          "prompt": "В какой день начинается группа по словам секретаря?",
-          "answers": [
-            "luni"
-          ],
-          "frames": [
-            "Grupa începe {}."
-          ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Secretara a spus că grupa începe luni și ne-a rugat să venim cu un caiet. Eu am transmis mesajul colegilor, păstrând ziua și obiectul cerut, fără să adaug alte condiții.»."
+          "explanation": "Разговор был в пятницу. В воскресном сообщении mâine указывает на понедельник.",
+          "focus": "time",
+          "evidence": [
+            "E duminică seara",
+            "grupa noastră începe luni"
+          ]
         }
       ],
+      "transferScript": "Daria: Victor, ce îi spunem bunicului? Vrea să ne aducă un pachet la tren când trecem prin Brașov.\nVictor: Daria, aseară am auzit un călător întrebând dacă trenul nostru oprește acolo. Angajatul de la ghișeu i-a spus că da.\nDaria: Și cele zece minute de care mi-ai povestit?\nVictor: Călătorul a spus că a stat zece minute în gară săptămâna trecută. Vorbea despre alt tren. Angajatul n-a spus cât stăm noi în gară mâine dimineață.\nDaria: Atunci eu aș amâna întâlnirea, Victor. Bunicul vine de departe și n-aș vrea să facă tot drumul degeaba.\nVictor: Înțeleg, dar hai să-l sunăm întâi. Poate că are oricum treabă în oraș.\nDaria: L-am sunat azi la prânz. Mi-a zis că ar veni numai pentru noi și m-a rugat să-i dau un răspuns până diseară.\nVictor: Bine că mi-ai spus! Îi scriu acum să lase pachetul acasă. Îl luăm duminică, atunci când mergem la el.",
       "transferQuestions": [
         {
-          "prompt": "Где была назначена или состоялась встреча?",
+          "prompt": "Что решают Дарья и Виктор? Укажите букву или текст варианта. A) Cum să primească pachetul ținând cont de ce știu despre oprire. B) Cum să schimbe trenul pentru a ajunge mai devreme. C) Cum să-l ajute pe bunic să cumpere un bilet.",
           "answers": [
-            "într-o cafenea",
-            "într-o cafenea"
+            "A",
+            "Cum să primească pachetul ținând cont de ce știu despre oprire"
           ],
-          "frames": [
-            "Trebuia să fiu {}."
-          ],
-          "explanation": "В записи прямо названо место: «într-o cafenea»."
+          "format": "short",
+          "explanation": "Герои обсуждают передачу пакета у поезда и решают забрать его при личном визите.",
+          "focus": "gist",
+          "evidence": [
+            "Vrea să ne aducă un pachet la tren",
+            "Îl luăm duminică"
+          ]
         },
         {
-          "prompt": "Во сколько была встреча?",
+          "prompt": "Кто первым предлагает отложить встречу? Ответьте одним именем.",
           "answers": [
-            "la ora șase",
-            "șase",
-            "ora șase",
-            "la șase",
-            "la ora 6",
-            "la 6",
-            "6",
-            "6:00",
-            "la 6:00",
-            "Întâlnirea a fost la ora șase.",
-            "Întâlnirea a fost la șase.",
-            "Întâlnirea a fost la ora 6.",
-            "Întâlnirea a fost la 6.",
-            "Întâlnirea a fost la 6:00.",
-            "Întâlnirea a avut loc la ora șase.",
-            "Întâlnirea a avut loc la șase.",
-            "Întâlnirea a avut loc la ora 6.",
-            "Întâlnirea a avut loc la 6.",
-            "Întâlnirea a avut loc la 6:00.",
-            "Trebuia să fiu într-o cafenea la ora șase.",
-            "Trebuia să fiu într-o cafenea la șase.",
-            "Trebuia să fiu într-o cafenea la ora 6.",
-            "Trebuia să fiu într-o cafenea la 6.",
-            "Trebuia să fiu într-o cafenea la 6:00.",
-            "Trebuia să fiu într-o cafenea, la ora șase."
+            "Daria"
           ],
-          "format": "full",
-          "explanation": "Время встречи указано явно: «la ora șase»."
+          "format": "short",
+          "explanation": "Виктор отвечает на вопрос Дарьи о десяти минутах. Именно она предлагает отложить встречу, а он ещё хочет позвонить.",
+          "focus": "speaker",
+          "evidence": [
+            "Daria, aseară am auzit",
+            "Atunci eu aș amâna întâlnirea"
+          ]
         },
         {
-          "prompt": "Какой предмет или материал нужно было иметь с собой?",
+          "prompt": "Почему Виктор решил, что дедушке лучше остаться дома? Дополните фразу о цели поездки. Bunicul ar veni numai …",
           "answers": [
-            "un bilet",
-            "bilet"
+            "pentru noi",
+            "pentru ei",
+            "pentru Daria și Victor",
+            "pentru Victor și Daria"
           ],
           "frames": [
-            "Era nevoie de {}."
+            "Bunicul ar veni numai {}."
           ],
-          "explanation": "В сценарии назван именно этот предмет: «un bilet»."
+          "explanation": "Дедушка приехал бы специально ради них. Поэтому Виктор отказывается от идеи передать пакет на станции.",
+          "focus": "reason",
+          "evidence": [
+            "Mi-a zis că ar veni numai pentru noi"
+          ]
         },
         {
-          "prompt": "Какую деталь об остановке не уточнили?",
+          "prompt": "Какую деталь остановки их поезда сотрудник не назвал?",
           "answers": [
-            "durata opririi"
+            "durata opririi",
+            "cât durează oprirea",
+            "cât stă trenul în gară",
+            "cât stau în gară",
+            "cât stăm noi în gară",
+            "cât stăm noi în gară mâine dimineață",
+            "cât stăm în gară",
+            "durata staționării"
           ],
           "frames": [
-            "Angajatul nu a precizat {}.",
-            "Nu s-a precizat {}."
+            "Angajatul nu a precizat {}."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Un călător a întrebat dacă trenul oprește la Brașov. Angajatul a răspuns că oprește, dar nu a precizat durata opririi. Eu am păstrat această informație ca necunoscută în povestire.»."
+          "explanation": "Сотрудник подтвердил саму остановку. Десять минут относились к другому поезду на прошлой неделе.",
+          "focus": "detail",
+          "evidence": [
+            "Vorbea despre alt tren",
+            "Angajatul n-a spus cât stăm noi în gară"
+          ]
         }
-      ]
+      ],
+      "pace": "slow",
+      "transferPace": "normal"
     },
     "sourceIds": [
       "cefr",
