@@ -3626,12 +3626,17 @@
           ]
         },
         {
-          "prompt": "Кому Алина лично отправила документы? Укажите должность в дательном падеже.",
+          "prompt": "Кому Алина лично отправила документы? Укажите должность в дательном падеже или повторите ответ Алины от первого лица.",
           "answers": [
             "coordonatoarei",
-            "coordonatoarei echipei"
+            "coordonatoarei echipei",
+            "I-am trimis documentele coordonatoarei",
+            "I-am trimis documentele coordonatoarei echipei.",
+            "Eu singură i-am trimis documentele coordonatoarei echipei.",
+            "Alina i-a trimis documentele coordonatoarei echipei.",
+            "Alina i-a trimis documentele coordonatoarei."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Данные проверяли вдвоём, а письмо отправила одна Алина. Форма coordonatoarei обозначает получательницу, a clientului указывает, чей эскиз.",
           "focus": "detail",
           "evidence": [
@@ -4864,10 +4869,11 @@
           ]
         },
         {
-          "prompt": "Какое предложение выбрали? Начните краткий ответ с cea.",
+          "prompt": "Какое предложение выбрали? Ответьте кратко, укажите ориентир.",
           "answers": [
             "cea de lângă parc",
-            "pe cea de lângă parc"
+            "pe cea de lângă parc",
+            "de lângă parc"
           ],
           "format": "short",
           "explanation": "Cea заменяет существительное oferta и выделяет вариант у парка.",
@@ -4923,9 +4929,11 @@
           ]
         },
         {
-          "prompt": "Какого цвета обложка личной тетради Влада? Назовите только цвет.",
+          "prompt": "Какая из тетрадей принадлежит Владу? Назовите цвет обложки или тетрадь с указанием цвета.",
           "answers": [
-            "verde"
+            "verde",
+            "caietul cu copertă verde",
+            "cel cu copertă verde"
           ],
           "format": "short",
           "explanation": "Cel выделяет тетрадь по обложке, а al meu указывает на владельца. Тетради без имён принадлежат другим ученикам.",
@@ -7348,17 +7356,20 @@
           "prompt": "По какой примете Дарья узнала нужную сумку? Завершите её фразу «am recunoscut-o după …».",
           "answers": [
             "eticheta scrisă de mână",
-            "o etichetă scrisă de mână"
-          ],
-          "frames": [
-            "Am recunoscut-o după {}.",
-            "Daria a recunoscut-o după {}."
+            "o etichetă scrisă de mână",
+            "Am recunoscut-o după eticheta scrisă de mână.",
+            "Am recunoscut-o după o etichetă scrisă de mână.",
+            "Daria a recunoscut-o după eticheta scrisă de mână.",
+            "Daria a recunoscut-o după o etichetă scrisă de mână.",
+            "după eticheta scrisă de mână",
+            "după o etichetă scrisă de mână"
           ],
           "explanation": "Обе сумки синие. Нужную отличает бирка с надписью от руки.",
           "focus": "detail",
           "evidence": [
             "pe a doua am recunoscut-o după eticheta scrisă de mână"
-          ]
+          ],
+          "format": "full"
         }
       ],
       "pace": "slow",
@@ -9647,21 +9658,14 @@
           ]
         },
         {
-          "prompt": "Сколько раз Оана учитывала читателя, пришедшего трижды?",
+          "prompt": "Почему в таблице оказалось больше записей, чем имён в списке? Ответьте буквой или текстом варианта.\nA) Oana a adăugat numele invitaților din iunie.\nB) Unii cititori au completat formularul de două ori.\nC) Oana a numărat separat fiecare participare.",
           "answers": [
-            "de trei ori",
-            "de 3 ori",
-            "trei ori",
-            "3 ori",
-            "3",
-            "trei",
-            "L-a numărat de trei ori.",
-            "Oana l-a numărat de trei ori.",
-            "L-a numărat de 3 ori."
+            "C",
+            "Oana a numărat separat fiecare participare."
           ],
-          "format": "full",
+          "format": "short",
           "explanation": "Каждое посещение засчитывали отдельно. Поэтому один читатель мог дать три записи в таблице.",
-          "focus": "detail",
+          "focus": "reason",
           "evidence": [
             "dacă un cititor a venit de trei ori, ea l-a numărat de trei ori"
           ]
@@ -18941,9 +18945,9 @@
     "speaking": {
       "prompt": "Вы встречаете людей у двух входов в спортивный центр. Раньше все входили со стороны парка. Утренняя группа пользуется тем же входом, вечерняя идёт через другой, со стороны вокзала. Вход свободный. Ключи от шкафчиков выдают только записавшимся. По-румынски объясните гостю, куда идти, как получить ключ и что можно выбрать любое из трёх занятий.",
       "followUps": [
-        "Другой гость был здесь только вечером. Как вы уточните, какой вход ему нужен утром?",
-        "Гость пришёл с сестрой и хочет записать её на другое занятие. Объясните, есть ли у неё выбор.",
-        "Как сообщить двум гостям, что ключи получат только записавшиеся?"
+        "Am fost aici doar seara. Mâine dimineață pe unde intru?",
+        "Sora mea vrea să facă altceva decât mine. Ce poate alege?",
+        "Suntem doi, dar numai eu m-am înscris. Cine primește cheia?"
       ],
       "reply": {
         "button": "Ответить гостю",
@@ -24394,7 +24398,7 @@
           ],
           "format": "short",
           "explanation": "За ужином зал занят, а после него там можно собраться всей группой.",
-          "focus": "detail",
+          "focus": "place",
           "evidence": [
             "Ne lasă să folosim sala de mese după cină."
           ]
@@ -24483,7 +24487,8 @@
         {
           "prompt": "Принимают ли отсутствие отклика за согласие с планом? Ответьте кратко, da или nu.",
           "answers": [
-            "nu"
+            "nu",
+            "nu o consideră acord"
           ],
           "format": "short",
           "explanation": "Пустой кружок показывает, что у группы пока нет сведений о мнении жильцов.",
@@ -27531,7 +27536,8 @@
           "prompt": "Какие два критерия друзья сравнят вместе?",
           "answers": [
             "prețul și accesul",
-            "accesul și prețul"
+            "accesul și prețul",
+            "prețul și accesul ușor"
           ],
           "frames": [
             "Vor compara {}.",
@@ -28748,9 +28754,9 @@
     "speaking": {
       "prompt": "Обсудите по-румынски запись подкаста. Коллега предлагает записаться вечером в студии. Вам интересна беседа с гостем, день недели безразличен. Согласитесь со временем суток и возразите насчёт дорогой студии. Предложите выход и назовите дело, которое твёрдо намерены взять на себя.",
       "followUps": [
-        "Как признать преимущество студии, сохранив возражение по цене?",
-        "Какие два дня одинаково подходят и что действительно важно для вас?",
-        "Что вы готовы сделать сами уже сегодня?"
+        "În studio sunetul e mai bun. Ce avantaj vezi și tu acolo și ce te face să eziți?",
+        "În ce două zile ai putea veni? Ce contează mai mult pentru tine decât ziua?",
+        "Ce poți face chiar tu astăzi pentru înregistrare?"
       ],
       "reply": {
         "button": "Выслушать коллегу",
@@ -30930,9 +30936,9 @@
     "speaking": {
       "prompt": "Вы диктуете коллеге объявление о ярмарке в Сучаве 12 июня. Двое детей продают книги, трое учеников собирают деньги. Ведущая Лидия говорит по-румынски. Продиктуйте текст на румынском, назовите группы и их роли, приведите пример книги и попросите коллегу уточнить время начала. Проговорите спорные буквы и знаки.",
       "followUps": [
-        "Как продиктовать слово «дети» при первом и повторном упоминании, чтобы коллега записал обе формы правильно?",
-        "Что вы скажете коллеге о первых буквах в названии месяца, города и языка?",
-        "Как передать просьбу уточнить время в виде прямого вопроса?"
+        "Cum scriu cuvântul pentru cei mici când îi pomenim prima dată? Dar a doua oară? Spune-mi câți i scriu de fiecare dată.",
+        "Cu ce literă încep numele lunii, al orașului și al limbii?",
+        "Cum îi întreb direct pe organizatori la ce oră începe târgul?"
       ],
       "reply": {
         "button": "Ответить коллеге",
@@ -32268,9 +32274,9 @@
     "speaking": {
       "prompt": "Запишите на румынском три короткие реплики для семейного видео. Сначала ласково позовите маленькую дочку, которой нравится домашнее обращение. Потом нейтрально опишите другую девочку на общем снимке. Наконец, представьте взрослую монтажёрку Ану, которая просила называть её по имени. Объясните другу, почему она вам симпатична, а затем обратитесь к ней самой и поблагодарите за то, что она дождалась всех. Проверьте себя по критериям.",
       "followUps": [
-        "Как изменилось звучание уменьшительной формы при переходе от обращения к описанию?",
-        "Какой поступок Аны позволил вам сделать вывод о её характере?",
-        "Как вы попросите Ану изменить музыку, если вам не очень нравится её выбор?"
+        "Cum o strigi pe cea mică și cum o descrii pe cealaltă? Ce se schimbă la sfârșitul cuvântului?",
+        "Ce a făcut Ana de ți-a lăsat o impresie atât de bună?",
+        "Sunt Ana. Cum mi-ai cere să schimb muzica dacă nu prea îți place?"
       ],
       "reply": {
         "button": "Ответить брату",
@@ -36734,7 +36740,7 @@
             "A scos {}."
           ],
           "explanation": "Продавец достал из ящика линейку, похожую на рисунок.",
-          "focus": "detail",
+          "focus": "object",
           "evidence": [
             "o riglă din sertar"
           ]
@@ -36764,7 +36770,7 @@
             "Măsoară {}."
           ],
           "explanation": "Выбрали простую модель для измерения температуры.",
-          "focus": "object",
+          "focus": "detail",
           "evidence": [
             "măsoară doar temperatura"
           ]
@@ -37911,9 +37917,9 @@
     "speaking": {
       "prompt": "На румынском объясните помощнику, как подготовить стол для лепки. Сначала расстелите плёнку, потом разложите глину. Вы забыли название скалки. Помощник предлагает бутылку. Опишите нужную вещь через сходство с бутылкой и отличие от неё. Попросите помощника пересказать порядок действий. После его ответа исправьте ошибку и ещё раз запросите пересказ. Оцените себя по критериям.",
       "followUps": [
-        "Какое движение покажет, для чего нужен предмет?",
-        "Как проверить первый шаг без вопроса, допускающего ответ «да»?",
-        "Что вы скажете, если помощник уже открыл глину?"
+        "Cum mi-ai arăta printr-un gest ce faci cu obiectul pe care îl cauți?",
+        "Vrei să verifici dacă am înțeles primul pas? Întreabă-mă în așa fel încât să nu pot răspunde doar cu „da”.",
+        "Am desfăcut deja pachetul cu lut. Ce fac acum?"
       ],
       "reply": {
         "button": "Выслушать помощника",
@@ -40197,9 +40203,9 @@
     "speaking": {
       "prompt": "Подготовьте по-румынски голосовое сообщение организатору киносмотра. На экране написано «Film primit. Imagine neverificată». Коллега предлагает заголовок «Filmul e gata de proiecție». Исправьте его, оцените полезность статуса и запросите недостающую деталь. Прослушайте себя и сверьтесь с критериями.",
       "followUps": [
-        "Какое действие подтверждено?",
-        "Чем отметка полезна организатору?",
-        "У кого вы уточните качество изображения?"
+        "Ce anume confirmă mesajul de pe ecran?",
+        "Cum mă ajută această informație să organizez proiecția?",
+        "Pe cine întrebi dacă imaginea este bună?"
       ],
       "reply": {
         "button": "Ответить организатору",
@@ -42640,9 +42646,9 @@
     "speaking": {
       "prompt": "На встрече с группой вы претендуете на место звукорежиссёра. Ведущая Ина говорит об общем успехе команды. Вежливо вступите в разговор на румынском. Начните объяснять, как вы лично убрали шум из интервью. В середине мысли откройте реплику Ины. После ответа проверьте себя по критериям.",
       "followUps": [
-        "Как вы попросите слова, пока Ина обсуждает общий результат?",
-        "Как после перебивания вы отделите свою работу со звуком от работы монтажёра?",
-        "Как передадите слово Ине и спросите её, что ещё она хотела бы услышать?"
+        "Încă vorbesc despre rezultatul echipei. Cum îmi ceri voie să intervii?",
+        "Scuză-mă că te-am întrerupt. Ce ai făcut tu la sunet și ce a făcut colegul de la montaj?",
+        "Ai terminat explicația. Cum îmi dai cuvântul și mă întrebi ce aș mai vrea să aflu?"
       ],
       "reply": {
         "button": "Ина перебивает",
