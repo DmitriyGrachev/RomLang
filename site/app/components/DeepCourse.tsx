@@ -1,4 +1,6 @@
 'use client';
+import {ArchivedAttempt} from './EditionHistory';
+import {draftEditionNote, previousExercise} from '../../lib/course/editions';
 import {queueStudyHelp, SavedStudyAnswer} from './SavedStudyAnswer';
 import CoverageAtlas from './CoverageAtlas';
 import {answerSentence, punctuationFeedback} from '../../lib/course/exercise-feedback';
@@ -175,7 +177,8 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const previous=history.findLast(e=>e.action==='attempt'&&e.chapterId===chapter.id&&(!objectiveId||e.objectiveId===objectiveId)&&
   (previousReceipt?e.id===previousReceipt:!result&&initialMode!=='practice'&&e.mode===initialMode&&e.chapterVersion===DEEP_VERSION));
  const previousItem=previous&&chapter.exercises.find(e=>e.id===previous.exerciseId);
- const previousResult=previousItem&&previous&&studyAnswerFeedback(previous.answer??'',previousItem,previous);
+ const archivedAttempt=previousItem&&previous&&previousExercise(chapter,previousItem.id,previous.rules);
+ const previousResult=previousItem&&previous&&!archivedAttempt&&studyAnswerFeedback(previous.answer??'',previousItem,previous);
  const reviewKey=previous?.id+':'+item?.id;
  const reviewHelps=previousItem && (previousItem.mode!=='practice' ||
   items.slice(index).some(next=>next.familyId===previousItem.familyId));
@@ -280,19 +283,20 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const next=()=>moveTo({mode,ids},index+1);
  return <section className="deep-page deep-practice">
   <StudyHeader chapter={chapter} navigate={helpNavigate} title={'Практика · '+chapter.title}/>
-  {!chooseDraft&&previousItem&&previousResult&&<details key={reviewKey} className="edition-practice-guide"
+  {saved.droppedDraft&&<p role="status" className="deep-notice">{draftEditionNote}</p>}
+  {!chooseDraft&&previousItem&&previous&&<details key={reviewKey} className="edition-practice-guide"
    onToggle={event=>{
     if(!event.currentTarget.open){setOpenReview('');return;}
     if(reviewHelps)void recordKeyHelp(previousItem,()=>setOpenReview(reviewKey));
    }}>
    <summary>Открыть предыдущий разбор{reviewHelps?' (считается подсказкой)':''}</summary>
-   {(!reviewHelps||openReview===reviewKey)&&<>
+   {(!reviewHelps||openReview===reviewKey)&&(previousResult?<>
    <p>{previousItem.prompt}</p>
    <p>Твой ответ — {previous.answer}</p>
    <p>{previousResult.status==='correct'?'Верно':previousResult.status==='pending'?'Ожидает проверки':previousResult.status==='spelling'?'Проверь диакритику':'Неверно'}</p>
    {previousResult.canonical&&<p lang="ro">{previousResult.canonical}</p>}
    <p>{previousItem.explanation}</p>
-   </>}
+   </>:<ArchivedAttempt item={previousItem} receipt={previous}/>)}
   </details>}
   {inputs?.filter(input=>!input.archived&&!assistedInput(input)).map(input=><details key={input.mode+input.id} className="edition-practice-guide">
    <summary>Сохранённый черновик</summary>
@@ -378,10 +382,11 @@ export function StudyProgress({learning,navigate}:{learning:Learning;navigate:Na
    const chapter=deepChapterMap.get(chapterId)!;
    const exercise=chapter.exercises.find(e=>e.id===exerciseId)!;
    const last=history.filter(e=>e.action==='attempt'&&e.exerciseId===exerciseId).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0];
-   return <article key={exerciseId}><h3>{chapter.title}</h3><p>{exercise.prompt}</p><SavedStudyAnswer learning={learning} chapter={chapter} exerciseId={exerciseId}>
+   return <article key={exerciseId}><h3>{chapter.title}</h3><SavedStudyAnswer learning={learning} chapter={chapter} exerciseId={exerciseId} receipt={last}>
+    <p>{exercise.prompt}</p>
     <p>Твой ответ · <span lang="ro">{last?.answer}</span></p><p>{exercise.explanation}</p>
    </SavedStudyAnswer>
     <button className="text-button" onClick={()=>navigate('deep-practice',chapterId+'~'+(exercise.mode==='practice'?'control':'retention')+'~'+exercise.objectiveId)}>Проверить эту цель на другом примере →</button></article>;
-  })}</div>}{history.filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length).length?<div className="deep-error-journal">{[...history].reverse().filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length&&chapters.some(c=>c.id===e.chapterId)).slice(0,15).map(e=><article key={e.id}><h3>{deepChapterMap.get(e.chapterId)?.title}</h3><p className="fine-print">{e.evaluation?.source==='teacher-reported'?'Разбор преподавателя, внесённый вручную':'Самопроверка'} · {new Date(e.at).toLocaleDateString('ru-RU')}</p>{e.evaluation?.issues?.map((issue,i)=><div className="deep-pitfall" key={i}><strong>{studyIssueCategories[issue.category]}</strong><p lang="ro"><s>{issue.fragment}</s> → {issue.correction}</p><p>{issue.why}</p></div>)}<button className="text-button" onClick={()=>navigate(e.skill==='speaking'?'speaking':'portfolio',e.chapterId)}>Вернуться к работе →</button></article>)}</div>:<p className="muted">В разборе письменной или устной работы добавь фрагмент, исправление и объяснение. Эти записи соберутся здесь.</p>}<h2>Вопросы к проверке</h2>{history.filter(e=>e.action==='review'&&e.targetId).length?<ul className="deep-history">{history.filter(e=>e.action==='review'&&e.targetId).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title}</strong><SavedStudyAnswer learning={learning} chapter={deepChapterMap.get(e.chapterId)} exerciseId={e.targetId}><p className="deep-saved-text">{e.answer}</p></SavedStudyAnswer></li>)}</ul>:<p className="muted">Спорный ответ можно сохранить для содержательного разбора из карточки упражнения.</p>}<h2>Последние действия</h2>{history.length?<ol className="deep-history">{[...history].reverse().slice(0,20).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title??e.chapterId}</strong><span>{new Date(e.at).toLocaleString('ru-RU')} · {({view:'Открыта теория',read:'Теория отмечена прочитанной',help:'Открыта помощь',attempt:'Ответ',draft:'Черновик',writing:'Письменная работа',speaking:'Устная работа',listening:'Аудирование',review:'Разбор',feedback:'Обратная связь'} as const)[e.action]}{e.assisted?' · с помощью':''}{e.status==='correct'?' · верно':e.status==='spelling'?' · ошибка написания':e.status==='incorrect'?' · нужно повторить':''}</span>{e.answer&&e.action==='attempt'&&<SavedStudyAnswer learning={learning} chapter={deepChapterMap.get(e.chapterId)} exerciseId={e.exerciseId}><p lang="ro">{e.answer}</p></SavedStudyAnswer>}</li>)}</ol>:<p className="muted">Результаты появятся после первых действий. История прежнего курса находится ниже.</p>}
+  })}</div>}{history.filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length).length?<div className="deep-error-journal">{[...history].reverse().filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length&&chapters.some(c=>c.id===e.chapterId)).slice(0,15).map(e=><article key={e.id}><h3>{deepChapterMap.get(e.chapterId)?.title}</h3><p className="fine-print">{e.evaluation?.source==='teacher-reported'?'Разбор преподавателя, внесённый вручную':'Самопроверка'} · {new Date(e.at).toLocaleDateString('ru-RU')}</p>{e.evaluation?.issues?.map((issue,i)=><div className="deep-pitfall" key={i}><strong>{studyIssueCategories[issue.category]}</strong><p lang="ro"><s>{issue.fragment}</s> → {issue.correction}</p><p>{issue.why}</p></div>)}<button className="text-button" onClick={()=>navigate(e.skill==='speaking'?'speaking':'portfolio',e.targetId?e.chapterId+'~work~'+e.targetId:e.chapterId)}>Вернуться к работе →</button></article>)}</div>:<p className="muted">В разборе письменной или устной работы добавь фрагмент, исправление и объяснение. Эти записи соберутся здесь.</p>}<h2>Вопросы к проверке</h2>{history.filter(e=>e.action==='review'&&e.targetId).length?<ul className="deep-history">{history.filter(e=>e.action==='review'&&e.targetId).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title}</strong><SavedStudyAnswer learning={learning} chapter={deepChapterMap.get(e.chapterId)} exerciseId={e.targetId}><p className="deep-saved-text">{e.answer}</p></SavedStudyAnswer></li>)}</ul>:<p className="muted">Спорный ответ можно сохранить для содержательного разбора из карточки упражнения.</p>}<h2>Последние действия</h2>{history.length?<ol className="deep-history">{[...history].reverse().slice(0,20).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title??e.chapterId}</strong><span>{new Date(e.at).toLocaleString('ru-RU')} · {({view:'Открыта теория',read:'Теория отмечена прочитанной',help:'Открыта помощь',attempt:'Ответ',draft:'Черновик',writing:'Письменная работа',speaking:'Устная работа',listening:'Аудирование',review:'Разбор',feedback:'Обратная связь'} as const)[e.action]}{e.assisted?' · с помощью':''}{e.status==='correct'?' · верно':e.status==='spelling'?' · ошибка написания':e.status==='incorrect'?' · нужно повторить':''}</span>{e.answer&&e.action==='attempt'&&<SavedStudyAnswer learning={learning} chapter={deepChapterMap.get(e.chapterId)} exerciseId={e.exerciseId} receipt={e}><p lang="ro">{e.answer}</p></SavedStudyAnswer>}</li>)}</ol>:<p className="muted">Результаты появятся после первых действий. История прежнего курса находится ниже.</p>}
  </section>
 }

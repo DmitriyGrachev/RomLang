@@ -1,3 +1,4 @@
+import {previousExercise} from './editions.ts';
 import {spacePracticeAnswers} from './exercise-order.ts';
 import {DEEP_VERSION, normalizeDeep, studyAnswerFeedback} from './deep-grading.ts';
 import {studyContinuation} from './daily-study.ts';
@@ -246,9 +247,11 @@ export function reconcileStudySession(round: StudySessionState, history: readonl
   const earliest = Math.max(Date.parse(next.createdAt), Date.parse(next.attempts.at(-1)?.at ?? next.createdAt));
   // Only the exact current draft can recover a send interrupted before local persistence.
   // Do not consume unrelated answers from another tab or silently skip their explanations.
+  const chapter = chapterIndex(chapters).get(step.item.chapterId);
   const candidate = history.filter(evidence => !excluded.has(evidence.id) && evidence.action === 'attempt'
     && evidence.chapterVersion === DEEP_VERSION && evidence.chapterId === step.item.chapterId
-    && evidence.exerciseId === step.item.exerciseId && evidence.answer === next.draft && Date.parse(evidence.at) >= earliest)
+    && evidence.exerciseId === step.item.exerciseId && chapter && !previousExercise(chapter, step.item.exerciseId, evidence.rules)
+    && evidence.answer === next.draft && Date.parse(evidence.at) >= earliest)
     .sort(orderTime)[0];
   if (candidate) next = recordStudySessionAttempt(next, candidate, chapters);
   return next;
@@ -337,6 +340,8 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
       const id = cached?.eventId;
       const evidence = byId.get(id);
       if (!validId(id) || used.has(id) || !evidence) return null;
+      const owner = index.get(evidence.chapterId);
+      if (owner && evidence.exerciseId && previousExercise(owner, evidence.exerciseId, evidence.rules)) return null;
       used.add(id);
       const pass = i < round.items.length ? 'first' : 'repair';
       if (cached.pass !== pass || cached.exerciseId !== evidence.exerciseId || cached.chapterId !== evidence.chapterId) return null;

@@ -37,7 +37,7 @@ export function useLearning(accountScope:string|null=null){
   }
   const recoverV2Pending=accountScope&&typeof window!=='undefined'?async()=>
    (await createLearningCache(window.indexedDB,accountScope).readQueue()).pending:undefined;
-  const v1=createLearningSync({load:()=>request('GET',accountScope),save:events=>request('POST',accountScope,events)},catalog,legacy,recoverV2Pending);
+  const v1=createLearningSync({importBatch:accountScope?createLearningTransport(accountScope).importBatch:undefined,load:()=>request('GET',accountScope),save:events=>request('POST',accountScope,events)},catalog,legacy,recoverV2Pending);
   return v1LearningAdapter(v1);
  }));
  const state=useSyncExternalStore(sync.subscribe,sync.getState,sync.getState);

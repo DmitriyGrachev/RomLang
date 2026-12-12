@@ -18,6 +18,7 @@ import type {
 type Summary<L = Level> = { id: string; title: string; level: L };
 type DeepSummary = Summary<StudyLevel>;
 type ChapterBundle = {
+  editions?: import('./editions.ts').ChapterEditions;
   chapter: DeepChapter;
   sources: typeof deepSources;
   visuals: TheoryVisual[];

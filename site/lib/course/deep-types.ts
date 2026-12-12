@@ -28,6 +28,7 @@ export type ListeningQuestion = {
 };
 
 export type DeepChapter = {
+ editionIndex?: Record<string, number>;
  id:string;level:StudyLevel;strand:string;title:string;summary:string;
  prerequisites:string[];legacyLessonIds:string[];academyIds:string[];
  vocabulary?:{ro:string;ru:string;note?:string}[];
@@ -59,6 +60,8 @@ export type DeepChapter = {
 export type StudyIssue={category:'spelling'|'form'|'syntax'|'vocabulary'|'cohesion'|'register';fragment:string;correction:string;why:string};
 export type StudyEvaluation = {source:'self'|'teacher-reported';scores:Record<string,number>;comment:string;issues?:StudyIssue[]};
 export type StudyEvidence = {
+ rules?: number;
+ edition?: number;
  id:string;at:string;chapterId:string;chapterVersion:string;
  action:'view'|'read'|'help'|'attempt'|'draft'|'writing'|'speaking'|'listening'|'review'|'feedback';
  viewIntent?:'reference'|'study';studyIntent?:'review';reassessment?:boolean;
