@@ -80,3 +80,8 @@ test('listening replay and display preserve old scores, import applies current r
     assert.equal(snapshot.study[0].score, 4);
   }
 });
+
+test('every short-answer listening question in the course is framed or marked short', async () => {
+  const {deepChapters} = await import('../lib/course/deep.ts');
+  assert.deepEqual(listeningCoverageGaps(deepChapters), []);
+});
