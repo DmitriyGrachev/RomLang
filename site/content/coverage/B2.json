@@ -1164,6 +1164,39 @@
     "sourceTitle": "CEFR Companion Volume · Explaining data in writing, p. 97",
     "transferPrompt": "Din 47 de respondenți voluntari, 29 preferă un curs de seară. Dați o proporție aproximativă și explicați ce nu puteți deduce despre efectul programului asupra prezenței."
   },
+  "G.B2.39.o1": {
+    "section": "meaning",
+    "example": "Au sosit aproximativ 300 de colete.",
+    "genre": "Справка для книжной ярмарки",
+    "vocabulary": [
+      "aproximativ",
+      "rata inflației"
+    ],
+    "sourceTitle": "CEFR Companion Volume · Explaining data in writing, p. 97",
+    "transferPrompt": "La târg, voluntarii au estimat vânzările la 634 de volume, dar mai multe bonuri sunt ilizibile. Bugetul pentru achiziții a crescut cu 4%, iar prețurile cărților cu 7%. Scrieți o notă cu estimarea rotunjită la zeci, motivul rotunjirii și efectul diferenței de ritm asupra puterii de cumpărare. Verificați dacă ați numit baza de comparație."
+  },
+  "G.B2.39.o2": {
+    "section": "usage",
+    "example": "Am măsurat masa deșeurilor din bucătărie.",
+    "genre": "Комментарий для школьной газеты",
+    "vocabulary": [
+      "masa deșeurilor",
+      "sondaj"
+    ],
+    "sourceTitle": "CEFR Companion Volume · Explaining data in writing, p. 97",
+    "transferPrompt": "Într-un chestionar, 60% dintre elevi afirmă că folosesc mai puțină hârtie. Într-un experiment, 60% au folosit mai puține coli la tipărirea pe ambele fețe. Colile noi sunt mai groase. Explicați ce a stabilit fiecare metodă și ce trebuie cântărit pentru a verifica reducerea deșeurilor. Recitiți și controlați dacă ați separat răspunsurile de observații."
+  },
+  "G.B2.39.o3": {
+    "section": "interference",
+    "example": "Autoarea pledează pentru mutarea târgului.",
+    "genre": "Разбор колонки о прокате",
+    "vocabulary": [
+      "teza autorului",
+      "nu rezultă că"
+    ],
+    "sourceTitle": "CEFR Companion Volume · Processing text in writing, pp. 99–100",
+    "transferPrompt": "Editorial. „Unii cer vânzarea bicicletelor mici. Ieri, trei copii n-au ajuns la pedalele celor mari. Eu le-aș păstra pe cele mici.” Nota atelierului. Avem șapte biciclete mici. Nota casieriei. Ieri am înregistrat șapte închirieri de biciclete mici, cu retur după o oră. Formulați teza și citați dovada din editorial. Se poate afirma că fiecare bicicletă mică a fost folosită? Verificați răspunsul printr-un exemplu de distribuire a curselor."
+  },
   "G.B2.31.o1": {
     "section": "formation",
     "example": "Scena sugerează izolarea personajului.",

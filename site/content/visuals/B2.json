@@ -3914,6 +3914,161 @@
     ]
   },
   {
+    "id": "V.B2.39",
+    "chapterId": "G.B2.39",
+    "kind": "decision",
+    "section": "limits",
+    "title": "Что напишем о пункте проката?",
+    "intro": "В учебной редакции сверяют три подписи к одной фотографии. Проследите путь от записи к выводу и вопросу для проверки.",
+    "frames": [
+      {
+        "id": "count",
+        "label": "Счёт",
+        "caption": "Два наблюдателя оценили очередь.",
+        "nodes": [
+          {
+            "id": "data",
+            "label": "Оценки",
+            "text": "Am numărat 47 și, respectiv, 53 de persoane.",
+            "note": "Мы насчитали 47 и 53 человека соответственно.",
+            "lang": "ro",
+            "tone": "neutral"
+          },
+          {
+            "id": "claim",
+            "label": "Для заметки",
+            "text": "Așteptau cam cincizeci de oameni.",
+            "note": "Ждали человек пятьдесят.",
+            "lang": "ro",
+            "tone": "actor"
+          },
+          {
+            "id": "limit",
+            "label": "Для отчёта",
+            "text": "Câți au primit biciclete?",
+            "note": "Сколько человек получили велосипеды?",
+            "lang": "ro",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "data",
+            "to": "claim",
+            "label": "Что следует"
+          },
+          {
+            "from": "data",
+            "to": "limit",
+            "label": "Что проверить"
+          }
+        ],
+        "explanation": "Обе оценки близки к пятидесяти. Выдачу велосипедов придётся сверить по отдельной ведомости."
+      },
+      {
+        "id": "study",
+        "label": "Опрос",
+        "caption": "Клиентов расспросили о дороге домой.",
+        "nodes": [
+          {
+            "id": "data",
+            "label": "Ответы",
+            "text": "Opt din zece spun că au lăsat mașina acasă.",
+            "note": "Восемь из десяти говорят, что оставили машину дома.",
+            "lang": "ro",
+            "tone": "neutral"
+          },
+          {
+            "id": "claim",
+            "label": "Группа",
+            "text": "Majoritatea celor întrebați spun asta.",
+            "note": "Так говорит большинство опрошенных.",
+            "lang": "ro",
+            "tone": "actor"
+          },
+          {
+            "id": "limit",
+            "label": "Эффект",
+            "text": "Cum s-au schimbat emisiile?",
+            "note": "Как изменились выбросы?",
+            "lang": "ro",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "data",
+            "to": "claim",
+            "label": "Что следует"
+          },
+          {
+            "from": "data",
+            "to": "limit",
+            "label": "Что проверить"
+          }
+        ],
+        "explanation": "Мнения группы можно обобщить в её пределах. Чтобы оценить выбросы, нужно выяснить, какие поездки действительно заменил велосипед."
+      },
+      {
+        "id": "article",
+        "label": "Колонка",
+        "caption": "Журналист комментирует очередь.",
+        "nodes": [
+          {
+            "id": "data",
+            "label": "Колонка",
+            "text": "Aș deschide un al doilea ghișeu. Coada ajunge în stradă.",
+            "note": "Я бы открыл второе окно. Очередь выходит на улицу.",
+            "lang": "ro",
+            "tone": "neutral"
+          },
+          {
+            "id": "claim",
+            "label": "Позиция",
+            "text": "Autorul propune încă un ghișeu.",
+            "note": "Автор предлагает ещё одно окно.",
+            "lang": "ro",
+            "tone": "actor"
+          },
+          {
+            "id": "limit",
+            "label": "Результат",
+            "text": "S-ar scurta așteptarea?",
+            "note": "Сократилось бы ожидание?",
+            "lang": "ro",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "data",
+            "to": "claim",
+            "label": "Что следует"
+          },
+          {
+            "from": "data",
+            "to": "limit",
+            "label": "Что проверить"
+          }
+        ],
+        "explanation": "Длина очереди объясняет предложение. Обещать результат рано, ведь задержки могут возникать при выдаче самих велосипедов."
+      }
+    ],
+    "takeaway": "Сохраните в пересказе единицу подсчёта, назовите источник и проверьте, где кончаются наблюдения.",
+    "caution": "Люди в очереди, участники опроса и клиенты, получившие велосипед, могут составлять разные группы.",
+    "sourceIds": [
+      "cefr",
+      "ubb-b2"
+    ],
+    "check": {
+      "prompt": "В ведомости за день 24 выдачи, один человек может брать велосипед повторно. Впишите словарный глагол «следовать» с отрицанием, если оно нужно. Din registru ___ că au fost exact 24 de clienți.",
+      "answers": [
+        "nu rezultă"
+      ],
+      "why": "Даже один повторный прокат позволяет получить 24 выдачи при меньшем числе клиентов."
+    }
+  },
+  {
     "id": "V.B2.31",
     "chapterId": "G.B2.31",
     "kind": "comparison",
