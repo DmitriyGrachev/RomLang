@@ -1,6 +1,7 @@
 import { russianCount } from '../curriculum.ts';
 import { bucharestDay, DAILY_STUDY_TIME_ZONE, dailyStudyActivity, dailyStudyTarget, shiftCalendarDay } from '../daily-study.ts';
 import { nextStudyReview } from '../deep-progress.ts';
+import { checkTitle, checkGoal } from '../exercise-visibility.ts';
 import type { StudyEvidence } from '../deep-types.ts';
 import type { LearningEnvelope } from '../learning-state.ts';
 import { chapterCheckTarget, completedChapterCount } from '../next-action.ts';
@@ -133,10 +134,9 @@ export function todayViewData({
     if (due < nextReviewDue) nextReviewDue = due;
     return [];
   }).sort((a, b) => a.due - b.due);
-  const duePlan = dueChecks.map(({ chapter, destination }) => {
-    const title = index.deep.find(item => item.id === chapter.id)?.title ?? chapter.id;
-    return { title: `Проверка главы «${title}»`, minutes: 2, done: false, destination };
-  });
+  const duePlan = dueChecks.map(({ chapter, destination }) => ({
+    title: checkTitle(chapter), minutes: 2, done: false, destination,
+  }));
   const checkedRoutes = new Set(dueChecks.flatMap(check => check.routes ?? []));
   const dueItems = review?.dueItems.filter(item =>
     item.kind !== 'objective' || !checkedRoutes.has(item.route ?? '')) ?? [];
@@ -213,16 +213,19 @@ export function todayViewData({
       : (resume ? 'Продолжить урок' : 'Начать урок');
     if (!inDuePlan && !portionDone) {
       plan.push({
-        title: `${checking ? 'Проверка главы' : 'Урок'} «${title}»`,
+        title: checking ? checkTitle(chapter) : `Урок «${title}»`,
         detail: `Дневная порция — ${today.total} из ${target} заданий`,
         minutes: Math.ceil((target - today.total) / 2), done: false, destination,
       });
     }
     extra = extraStep(content, chapter, section, relevant, retained, snapshot);
 
+    const goalId = assigned?.destination.id.split('~')[2];
     next = {
-      context: `${chapter.level} · ${sectionLabel} · глава ${chapterIds.indexOf(chapter.id) + 1} из ${chapterIds.length}`,
-      steps, title, goal: chapter.objectives[0]?.label ?? chapter.summary, example, action, destination: assigned?.destination ?? destination,
+      context: checking ? chapter.level : `${chapter.level} · ${sectionLabel} · глава ${chapterIds.indexOf(chapter.id) + 1} из ${chapterIds.length}`,
+      steps, title: checking ? checkTitle(chapter) : title,
+      goal: checking ? checkGoal(chapter, goalId) : chapter.objectives[0]?.label ?? chapter.summary,
+      example: checking ? undefined : example, action, destination: assigned?.destination ?? destination,
       progress: chapterProgressShare(progress), optional: portionDone && !inDuePlan,
     };
     firstLesson = !checking && !resume && history.size === 0 && today.total === 0 && reviewDone;

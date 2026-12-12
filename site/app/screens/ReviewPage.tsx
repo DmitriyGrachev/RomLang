@@ -6,6 +6,7 @@ import {russianCount} from '../../lib/course/curriculum.ts';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
 import {endingCardMap} from '../../lib/course/ending-practice.ts';
+import {checkTitle, objectiveMarker} from '../../lib/course/exercise-visibility.ts';
 import {newLearningEvent} from '../../lib/course/learning-event.ts';
 import {InvalidEventError} from '../../lib/course/learning-errors.ts';
 import {reviewCheckpointKey} from '../../lib/course/round-checkpoint.ts';
@@ -554,8 +555,8 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     const lastCheck = data.objectiveDates.get(target.refId);
     const days = lastCheck ? Math.max(1, Math.ceil((Date.parse(current.due) - Date.parse(lastCheck)) / 86_400_000)) : 1;
     card = <>
-      <h2>{objective.title}</h2>
-      <p>{objective.objectives.find(goal => goal.id === target.refId)?.label}</p>
+      <h2>{checkTitle(objective)}</h2>
+      <p>{objectiveMarker(objective, target.refId)}</p>
       <p>{current.reason === 'maintenance' ? 'Поддерживающая проверка'
         : current.reason === 'failed-recently' ? 'Повторная проверка после ошибки'
         : `Проверка через ${russianCount(days, ['день', 'дня', 'дней'])} после ${lastCheck ? 'предыдущей проверки' : 'изучения'}`}</p>

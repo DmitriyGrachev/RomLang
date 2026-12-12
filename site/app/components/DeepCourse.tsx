@@ -4,6 +4,7 @@ import CoverageAtlas from './CoverageAtlas';
 import {answerSentence, punctuationFeedback} from '../../lib/course/exercise-feedback';
 import {normalizeRomanianDiacritics} from '../../lib/course/engine';
 import {orderedOptions} from '../../lib/course/exercise-order';
+import {objectiveMarker, practiceModes, practiceStatus, practiceTitle, strandLabel} from '../../lib/course/exercise-visibility';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen,Check,Headphones,Mic,PenLine,RotateCcw,Search,Target} from 'lucide-react';
 import {deepChapters,deepChapterMap,deepCounts,studyLevels} from '../../lib/course/deep';
@@ -23,9 +24,6 @@ import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event';
 import {studyContinuation} from '../../lib/course/daily-study';
 import {chapterLearningState} from '../../lib/course/study-navigation';
 import {CLOCK_RETRY, newLearningEvent, studyContactTime} from '../../lib/course/learning-event';
-
-const strandLabels:Record<string,string>={argument:'Аргументация',case:'Падежи',clitics:'Краткие местоимения',discourse:'Связность текста',evidence:'Достоверность и источники',genres:'Жанры текста',grammar:'Грамматика',integration:'Комплексная практика',interaction:'Взаимодействие',lexicon:'Лексика',modality:'Модальность',nonfinite:'Неличные формы глагола',pragmatics:'Смысл в ситуации',register:'Регистр речи',style:'Стиль',syntax:'Построение предложений',synthesis:'Обобщение',time:'Времена',voice:'Залог'};
-const strandLabel=(strand:string)=>strandLabels[strand]??strand;
 
 function useStudyTime(){
  const [now,setNow]=useState(()=>Date.now());
@@ -229,9 +227,9 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
   requestAnimationFrame(()=>{field.focus();field.setSelectionRange(start+letter.length,start+letter.length);});
  };
  const saveReport=()=>{if(!item)return;try{learning.send('study',{chapterId:chapter.id,action:'review',targetId:item.id,answer:`Мой ответ: ${answer}\nВопрос к проверке: ${report}`});setReportSaved(true);setError('')}catch(e){setError((e as Error).message)}};
- const check=()=>{
+ const check=(submittedAt:number)=>{
   if(!item||!access||recordingHelp||chooseDraft)return;
-  const at=studyContactTime(chapter,item.objectiveId,history,Date.now());
+  const at=studyContactTime(chapter,item.objectiveId,history,submittedAt);
   if(at===undefined){setError(CLOCK_RETRY);return;}
   const payload=preparePracticeAttempt(chapter,item,history,at,access.role,answer,assisted);
   if(!payload){
@@ -279,7 +277,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  };
  const next=()=>moveTo({mode,ids},index+1);
  return <section className="deep-page deep-practice">
-  <StudyHeader chapter={chapter} navigate={helpNavigate} title={'Практика · '+chapter.title}/>
+  <StudyHeader chapter={chapter} navigate={helpNavigate} title={practiceTitle(chapter,!item||!!result)}/>
   {!chooseDraft&&previousItem&&previousResult&&<details key={reviewKey} className="edition-practice-guide"
    onToggle={event=>{
     if(!event.currentTarget.open){setOpenReview('');return;}
@@ -300,8 +298,8 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    {input.mode==='practice'&&<p>{input.answer}</p>}
    <p>Ответ восстановится, когда снова откроется это задание в том же режиме.</p>
   </details>)}
-  {index===0&&!result&&(independentlyChecked||practised)&&<div className="deep-series-notice"><strong>{independentlyChecked?'Ты уже проверил эту главу самостоятельно.':'Тренировка этой главы уже пройдена.'}</strong><p>Можно идти дальше или повторить задания ниже.</p>{nextChapter&&<button className="button green" onClick={()=>navigate('deep',nextChapter.id+'~study')}>Следующая глава: {nextChapter.title}<ArrowRight size={17}/></button>}</div>}
-  <div className="deep-tabs" aria-label="Режим практики">{([['practice','Тренировка'],['control','Самостоятельная проверка'],['retention','Перенос спустя время']] as const).map(([m,label])=><button disabled={recordingHelp} aria-pressed={mode===m} className={mode===m?'selected':''} key={m} onClick={()=>switchMode(m)}>{label}</button>)}</div>
+  {index===0&&!result&&(independentlyChecked||practised)&&<div className="deep-series-notice"><strong>{independentlyChecked?'Ты уже проверил эту главу самостоятельно.':'Тренировка этой главы уже пройдена.'}</strong><p>Можно идти дальше или повторить задания ниже.</p>{nextChapter&&<button className="button green" onClick={()=>navigate('deep',nextChapter.id+'~study')}>Следующая глава<ArrowRight size={17}/></button>}</div>}
+  <div className="deep-tabs" aria-label="Режим практики">{practiceModes.map(([m,label])=><button disabled={recordingHelp} aria-pressed={mode===m} className={mode===m?'selected':''} key={m} onClick={()=>switchMode(m)}>{label}</button>)}</div>
   <details className="edition-practice-guide"><summary>О режиме</summary>
   <p className="muted">{mode==='practice'?'Разбирай примеры, пробуй ответить и читай объяснение. Здесь можно пользоваться переводом и подсказкой.':mode==='control'?'Проверь понимание в другом примере. Если понадобится перевод или подсказка, ответ сохранится как работа с помощью.':'Новые задания для проверки спустя сутки после самостоятельной работы. Ожидание относится только к этому режиму; следующую главу можно открыть сейчас.'}</p>
   {chapter.id==='G.A0.01'&&<p className="deep-word-help-note">В этой главе проверяем слова, участника, действие, вопрос и отрицание. Формы глаголов пока даны как готовые образцы с переводом. Спряжение подробно разберём в A1.</p>}
@@ -330,15 +328,13 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    {nextChapter&&<p className="fine-print">Дальше: {nextChapter.level} · {nextChapter.title}</p>}
    <button className="text-button" onClick={()=>switchMode(mode)}>Повторить эту серию<RotateCcw size={16}/></button>
   </div>:<>
-   <div className="deep-exercise-position"><span>{index+1} / {items.length}</span><span>{chapter.objectives.find(o=>o.id===item.objectiveId)?.label}</span></div>
-   {!result&&<p className="fine-print" role="status">{access?.role==='evidence'
-    ? <>Проверка. {access.familiarAt?'Знакомое задание после перерыва. ':''}{access.retained?'Ошибка снимет зачёт по этой цели.':'Самостоятельный ответ повлияет на результат по этой цели.'}</>
-    : 'Тренировка. Ответ не изменит зачёт и назначенный срок проверки.'}</p>}
+   <div className="deep-exercise-position"><span>{index+1} / {items.length}</span><span>{objectiveMarker(chapter,item.objectiveId,!!result)}</span></div>
+   {!result&&access&&<p className="fine-print" role="status">{practiceStatus(access)}</p>}
    {item.context&&<blockquote className="deep-context"><RomanianText key={item.id+':context'} text={item.context} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></blockquote>}
    <h2 className="deep-task-title"><RomanianText key={item.id+':prompt'} text={item.prompt} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></h2>
    <ExerciseLanguageHelp key={item.id+':language'} texts={languageTexts} chapterId={chapter.id} translation={item.translation} onHelp={recordWordHelp} navigate={navigate}/>
    {wordHelp&&<p className="deep-word-help-note" role="status">Перевод открыт. Эта попытка будет сохранена с помощью.</p>}
-   <form onSubmit={e=>{e.preventDefault();if(!result)check()}}>
+   <form onSubmit={e=>{e.preventDefault();if(!result)check(Date.now())}}>
     {item.kind==='choice'&&item.choices?<fieldset className="deep-options"><legend className="sr-only">Выбери ответ</legend><ChoiceOptions name={item.id} choices={orderedOptions(item.choices,item.id+':'+choiceRun)} answer={answer} onChange={setAnswer} lang="ro" gradeChoice={result?choice=>choice===answer?result.status:gradeDeepAnswer(choice,item).status:undefined}/></fieldset>:<>
      <label htmlFor="deep-answer" className="deep-input-label">{item.kind==='explain'?'Твоё объяснение':'Твой ответ'}<small>{item.kind==='explain'?'Можно объяснить по-русски.':'Введи только то, что просит задание: слово, фразу или знак.'}</small></label>
      <textarea ref={textarea} id="deep-answer" lang={item.kind==='explain'?'ru':'ro'} spellCheck={false} rows={item.kind==='explain'?5:3} value={answer} disabled={!!result} maxLength={PRACTICE_ANSWER_LIMIT} onChange={e=>setAnswer(e.target.value.slice(0,PRACTICE_ANSWER_LIMIT))} autoComplete="off"/>

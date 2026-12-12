@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {checkTitle} from '../lib/course/exercise-visibility.ts';
 import {register} from 'node:module';
 import {after, before, test, type TestContext} from 'node:test';
 import {isValidElement, type ReactElement, type ReactNode} from 'react';
@@ -535,7 +536,10 @@ test('Review shows a queue error when the first load with history fails and can 
   find(failed, node => node.props.role === 'alert' && node.props.children === 'Не удалось загрузить очередь.');
   assert.equal(nodes(failed).some(node => node.props.children === 'Повторение появится после первого урока'), false);
   press(failed, 'Загрузить снова');
-  find(await review.settle(), node => node.props.children === loadErrorChapter.title);
+  const ready = await review.settle();
+  find(ready, node => node.props.children === checkTitle(loadErrorChapter));
+  assert.ok(!nodes(ready).some(node => node.props.children === loadErrorChapter.title ||
+    loadErrorChapter.objectives.some(goal => node.props.children === goal.label)));
   assert.equal(requests, 2);
   review.close();
 });
@@ -563,7 +567,7 @@ test('Review keeps the loaded queue and backs off after a failed deadline refres
     assert.equal(requests, index + 1);
     t.mock.timers.tick(1);
   }
-  find(await review.settle(), node => node.props.children === retryChapter.title);
+  find(await review.settle(), node => node.props.children === checkTitle(retryChapter));
   assert.equal(requests, 5);
   review.close();
 });

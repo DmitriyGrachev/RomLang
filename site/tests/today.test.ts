@@ -244,6 +244,9 @@ test('completed practice opens control as an optional extra after the daily targ
   const snapshot = { ...emptySnapshot(), study: practice };
   const control = view(snapshot);
   assert.deepEqual(control.next?.destination, { page: 'deep-practice', id: first.id + '~control' });
+  assert.equal(control.next?.example, undefined);
+  assert.equal(control.next?.goal, 'Проверь себя самостоятельно');
+  assert.match(control.next?.title ?? '', /^Проверка главы A0/);
   assert.equal(control.next?.optional, true);
   assert.equal(control.done, true);
   assert.ok(control.plan.every(item => item.done));
@@ -273,6 +276,8 @@ test('exhausted control selects a due retention task using projected exercise me
   assert.equal(courseContinuation({ study }, projection)?.id, first.id + '~control');
   const delayed = view(snapshot);
   assert.deepEqual(delayed.next?.destination, { page: 'deep-practice', id: first.id + '~retention~' + first.objectives[0].id });
+  assert.equal(delayed.next?.goal, 'Первая цель');
+  assert.equal(delayed.next?.example, undefined);
   assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Повторить тему/);
 });
 
