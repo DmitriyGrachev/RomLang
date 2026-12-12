@@ -841,6 +841,7 @@
             "Este din Ucraina",
             "Ucraina"
           ],
+          "format": "short",
           "explanation": "Она сообщает происхождение."
         },
         {
@@ -851,6 +852,7 @@
             "Paul e acasă",
             "Este acasă"
           ],
+          "format": "short",
           "explanation": "Он дома."
         },
         {
@@ -861,6 +863,7 @@
             "Ana e lângă ușă",
             "Este lângă ușă"
           ],
+          "format": "short",
           "explanation": "Последняя фраза даёт место."
         }
       ],
@@ -872,6 +875,7 @@
             "Îl cheamă Dan Popescu",
             "Se numește Dan Popescu"
           ],
+          "format": "short",
           "explanation": "Он представляется."
         },
         {
@@ -881,6 +885,7 @@
             "Copiii sunt acasă",
             "Sunt acasă"
           ],
+          "format": "short",
           "explanation": "Dan это сообщает."
         },
         {
@@ -2154,6 +2159,7 @@
             "Paul nu are pix",
             "Nu are un pix"
           ],
+          "format": "short",
           "explanation": "Nu are pix."
         },
         {
@@ -2165,6 +2171,7 @@
             "2 pixuri",
             "Ana are două pixuri"
           ],
+          "format": "short",
           "explanation": "Ana are două pixuri."
         },
         {
@@ -3475,6 +3482,7 @@
             "Cu dumneavoastră",
             "Cu pronumele dumneavoastră"
           ],
+          "format": "short",
           "explanation": "Вежливое обращение дано прямо."
         }
       ],
@@ -3506,6 +3514,7 @@
             "La Maria",
             "Se referă la Maria"
           ],
+          "format": "short",
           "explanation": "Противопоставлены Elena и Maria."
         }
       ]
@@ -4670,6 +4679,7 @@
             "2 scaune",
             "Sunt două scaune"
           ],
+          "format": "short",
           "explanation": "Первая фраза."
         },
         {
@@ -4681,6 +4691,7 @@
             "2 băieți",
             "Au doi băieți"
           ],
+          "format": "short",
           "explanation": "Au doi băieți."
         },
         {
@@ -4690,6 +4701,7 @@
             "Ana citește o carte",
             "Citește o carte"
           ],
+          "format": "short",
           "explanation": "Она читает книгу."
         }
       ],
@@ -4703,6 +4715,7 @@
             "2 studente",
             "Sunt două studente"
           ],
+          "format": "short",
           "explanation": "Două studente."
         },
         {
@@ -4714,6 +4727,7 @@
             "2 mese",
             "Sunt două mese"
           ],
+          "format": "short",
           "explanation": "Două mese mari."
         },
         {
@@ -4723,6 +4737,7 @@
             "Profesoara aduce un scaun",
             "Aduce un scaun"
           ],
+          "format": "short",
           "explanation": "Это сказано прямо."
         }
       ]
@@ -5973,6 +5988,7 @@
             "Pune geanta lângă pat",
             "O pune lângă pat"
           ],
+          "format": "short",
           "explanation": "Место указано в конце."
         }
       ]
@@ -7362,6 +7378,7 @@
             "Cartea este pe masă",
             "Cartea e pe masă"
           ],
+          "format": "short",
           "explanation": "Cartea este pe masă."
         },
         {
@@ -7371,6 +7388,7 @@
             "Caietul este în geantă",
             "Caietul e în geantă"
           ],
+          "format": "short",
           "explanation": "Это указано прямо."
         },
         {
@@ -7404,6 +7422,7 @@
             "Scaunele sunt lângă fereastră",
             "Sunt lângă fereastră"
           ],
+          "format": "short",
           "explanation": "Они у окна."
         },
         {
@@ -7413,6 +7432,7 @@
             "O valiză",
             "Lasă valiza lângă pat"
           ],
+          "format": "short",
           "explanation": "Названа valiza."
         }
       ]
@@ -8764,6 +8784,7 @@
             "Pentru sora ei",
             "Pentru sora Anei"
           ],
+          "format": "short",
           "explanation": "Для сестры."
         },
         {
@@ -8784,6 +8805,7 @@
             "Bucătăria este mică",
             "Bucătăria e mică"
           ],
+          "format": "short",
           "explanation": "Bucătăria este mică."
         },
         {
@@ -8804,6 +8826,7 @@
             "2",
             "2 scaune"
           ],
+          "format": "short",
           "explanation": "Două scaune noi."
         }
       ]
@@ -10030,6 +10053,7 @@
             "O geantă mare",
             "Ana vrea geanta mare"
           ],
+          "format": "short",
           "explanation": "Она выбирает большую."
         },
         {
@@ -10060,6 +10084,7 @@
             "Despre București",
             "Ghidul este despre București"
           ],
+          "format": "short",
           "explanation": "В реплике «Ghidul acesta este despre București» после despre назван город — București."
         },
         {
@@ -10069,6 +10094,7 @@
             "Ghidul despre București",
             "Pe cel despre București"
           ],
+          "format": "short",
           "explanation": "Преподавательница просит путеводитель по Бухаресту: в ответе можно назвать сам путеводитель или только его тему, despre București."
         },
         {
@@ -10078,6 +10104,7 @@
             "O hartă nouă",
             "Paul arată o hartă"
           ],
+          "format": "short",
           "explanation": "Он показывает новую карту."
         }
       ]
@@ -11337,6 +11364,7 @@
             "Paul își caută cheile",
             "Paul caută cheile lui"
           ],
+          "format": "short",
           "explanation": "Он ищет ключи."
         }
       ],
@@ -13078,6 +13106,7 @@
             "Lucrează la un hotel",
             "La recepția unui hotel"
           ],
+          "format": "short",
           "explanation": "Это сказано в начале."
         },
         {
@@ -13087,6 +13116,7 @@
             "Colega lucrează seara",
             "Ea lucrează seara"
           ],
+          "format": "short",
           "explanation": "Она работает вечером."
         },
         {
@@ -13096,6 +13126,7 @@
             "Duminică",
             "Nu lucrează duminica"
           ],
+          "format": "short",
           "explanation": "Отрицание прямо указывает день."
         }
       ],
@@ -13117,6 +13148,7 @@
             "Irina lucrează acasă",
             "Acasă lucrează Irina"
           ],
+          "format": "short",
           "explanation": "Названо явно."
         },
         {
@@ -14828,6 +14860,7 @@
             "Merge la piață",
             "Ana merge la piață"
           ],
+          "format": "short",
           "explanation": "Утром Ана идёт на рынок: после кофе в записи звучит merge la piață."
         },
         {
@@ -14838,6 +14871,7 @@
             "Paul merge cu autobuzul",
             "Merge cu autobuzul."
           ],
+          "format": "short",
           "explanation": "Способ указан."
         },
         {
@@ -14847,6 +14881,7 @@
             "Pentru Brașov",
             "Biletul este pentru Brașov"
           ],
+          "format": "short",
           "explanation": "Билет для Brașov."
         }
       ],
@@ -14858,6 +14893,7 @@
             "Merg cu metroul",
             "Iau metroul"
           ],
+          "format": "short",
           "explanation": "Метро указано в начале."
         },
         {
@@ -14876,6 +14912,7 @@
             "Dan face o salată",
             "Pregătește o salată"
           ],
+          "format": "short",
           "explanation": "В конце Дан готовит салат. В записи звучит Dan face o salată. Затем он ставит на стол две тарелки."
         }
       ]
@@ -16199,6 +16236,7 @@
             "Pentru că lucrează seara",
             "Fiindcă lucrează seara"
           ],
+          "format": "short",
           "explanation": "Это объяснение в тексте."
         },
         {
@@ -16230,6 +16268,7 @@
             "Irina se spală prima",
             "Prima se spală Irina"
           ],
+          "format": "short",
           "explanation": "Она первая."
         },
         {
@@ -16239,6 +16278,7 @@
             "Dan pregătește cafeaua",
             "Dan face cafeaua"
           ],
+          "format": "short",
           "explanation": "Действие названо."
         }
       ]
@@ -17527,6 +17567,7 @@
             "Cheia este în geantă",
             "Cheia e în geantă"
           ],
+          "format": "short",
           "explanation": "Место указано явно."
         },
         {
@@ -17537,6 +17578,7 @@
             "2",
             "2 scaune"
           ],
+          "format": "short",
           "explanation": "Два стула."
         },
         {
@@ -17546,6 +17588,7 @@
             "Ana este la curs",
             "Ana e la curs"
           ],
+          "format": "short",
           "explanation": "Она на занятии."
         }
       ],
@@ -17558,6 +17601,7 @@
             "Lângă lift",
             "Valiza este în hol"
           ],
+          "format": "short",
           "explanation": "Ресепшионист называет холл."
         },
         {
@@ -17567,6 +17611,7 @@
             "Valiza ei este albastră",
             "Valiza e albastră"
           ],
+          "format": "short",
           "explanation": "Её чемодан синий."
         },
         {
@@ -18691,6 +18736,7 @@
             "Ia autobuzul",
             "Paul merge cu autobuzul"
           ],
+          "format": "short",
           "explanation": "Он берёт автобус."
         },
         {
@@ -18700,6 +18746,7 @@
             "Lângă intrarea în gară",
             "Se întâlnesc lângă intrare"
           ],
+          "format": "short",
           "explanation": "Ориентир указан."
         }
       ],
@@ -18720,6 +18767,7 @@
             "Merge pe jos",
             "Irina merge pe jos"
           ],
+          "format": "short",
           "explanation": "Она идёт пешком."
         },
         {
@@ -18729,6 +18777,7 @@
             "Se întoarce cu metroul",
             "Ia metroul"
           ],
+          "format": "short",
           "explanation": "После посещения музея Ирина едет на метро."
         }
       ]
@@ -20064,6 +20113,7 @@
             "2",
             "2 kg"
           ],
+          "format": "short",
           "explanation": "Количество явно дано."
         },
         {
@@ -20074,6 +20124,7 @@
             "Opt lei kilogramul",
             "Costă opt lei"
           ],
+          "format": "short",
           "explanation": "Учебная цена 8."
         },
         {
@@ -20097,6 +20148,7 @@
             "6",
             "6 pahare"
           ],
+          "format": "short",
           "explanation": "Список содержит шесть."
         },
         {
@@ -20108,6 +20160,7 @@
             "2",
             "2 sticle"
           ],
+          "format": "short",
           "explanation": "Две бутылки."
         },
         {
@@ -21324,6 +21377,7 @@
             "La 9",
             "9:00"
           ],
+          "format": "short",
           "explanation": "Девять часов."
         },
         {
@@ -21336,6 +21390,7 @@
             "două iunie",
             "pe două iunie"
           ],
+          "format": "short",
           "explanation": "Она названа."
         },
         {
@@ -21346,6 +21401,10 @@
             "Până la 15:00",
             "Până la ora 15"
           ],
+          "frames": [
+              "Paul poate sta {}.",
+              "Poate sta {}."
+            ],
           "explanation": "Граница прямо указана."
         }
       ],
@@ -21357,6 +21416,9 @@
             "Joi și miercuri",
             "Miercuri sau joi"
           ],
+          "frames": [
+              "Recepționera propune {}."
+            ],
           "explanation": "Оба дня перечислены."
         },
         {
@@ -21366,6 +21428,7 @@
             "Alege joi",
             "Irina alege joi"
           ],
+          "format": "short",
           "explanation": "Она выбирает четверг."
         },
         {
@@ -22546,6 +22609,7 @@
             "Cursul este lângă parc",
             "Este lângă parc"
           ],
+          "format": "short",
           "explanation": "Paul называет ориентир."
         },
         {
@@ -22557,6 +22621,7 @@
             "9:00",
             "Cursul începe la nouă"
           ],
+          "format": "short",
           "explanation": "Время дано."
         },
         {
@@ -22566,6 +22631,7 @@
             "Pentru că lucrează",
             "Luni lucrează"
           ],
+          "format": "short",
           "explanation": "Она работает."
         }
       ],
@@ -22578,6 +22644,7 @@
             "Masa albă",
             "Albă"
           ],
+          "format": "short",
           "explanation": "Modelul alb."
         },
         {
@@ -22588,6 +22655,7 @@
             "4",
             "4 scaune"
           ],
+          "format": "short",
           "explanation": "Ответ продавца."
         },
         {
@@ -23901,6 +23969,7 @@
             "Poate veni duminică dimineața",
             "Duminică de dimineață"
           ],
+          "format": "short",
           "explanation": "Воскресенье утром."
         },
         {
@@ -23930,6 +23999,7 @@
             "Poate veni marți",
             "Marți seara"
           ],
+          "format": "short",
           "explanation": "Она может во вторник."
         },
         {
@@ -25196,6 +25266,10 @@
             "La 6",
             "La ora 6"
           ],
+          "frames": [
+              "Ana trebuie să vină {}.",
+              "Trebuie să vină {}."
+            ],
           "explanation": "Шесть часов."
         },
         {
@@ -25225,6 +25299,7 @@
             "Vânzător",
             "Vrea să fie vânzătorul"
           ],
+          "format": "short",
           "explanation": "Он хочет быть продавцом."
         },
         {
@@ -26574,6 +26649,7 @@
             "Merg la Brașov",
             "Mâine merg la Brașov"
           ],
+          "format": "short",
           "explanation": "Цель в начале."
         },
         {
@@ -26584,6 +26660,7 @@
             "Persoana care vorbește",
             "Eu voi lua biletele"
           ],
+          "format": "short",
           "explanation": "Рассказчик говорит Eu voi lua."
         },
         {
@@ -26594,6 +26671,10 @@
             "La 8",
             "La ora 8"
           ],
+          "frames": [
+              "Paul va veni la gară {}.",
+              "Paul va veni {}."
+            ],
           "explanation": "Восемь часов."
         }
       ],
@@ -26615,6 +26696,10 @@
             "La 11",
             "La ora 11"
           ],
+          "frames": [
+              "Irina va veni {}.",
+              "Ea va veni {}."
+            ],
           "explanation": "Её время."
         },
         {
@@ -27934,6 +28019,7 @@
             "La o cafenea",
             "S-au întâlnit la cafenea"
           ],
+          "format": "short",
           "explanation": "Она пришла в кафе."
         },
         {
@@ -27943,6 +28029,7 @@
             "A făcut o salată",
             "A pregătit o salată"
           ],
+          "format": "short",
           "explanation": "Салат указан."
         }
       ],
@@ -27954,6 +28041,7 @@
             "Brașov",
             "Au mers la Brașov"
           ],
+          "format": "short",
           "explanation": "Цель названа."
         },
         {
@@ -29189,6 +29277,7 @@
             "Paul citește un ghid",
             "Citește un ghid"
           ],
+          "format": "short",
           "explanation": "Паул читает путеводитель."
         }
       ],
@@ -30414,6 +30503,7 @@
             "Marți după-amiaza",
             "Are programare marți"
           ],
+          "format": "short",
           "explanation": "Вторник."
         },
         {
@@ -30425,6 +30515,10 @@
             "La ora 16",
             "La patru după-amiaza"
           ],
+          "frames": [
+              "Programarea este {}.",
+              "Ana are programare {}."
+            ],
           "explanation": "Четыре часа."
         }
       ],
@@ -30456,6 +30550,7 @@
             "Irina rămâne în sală",
             "În sală rămâne Irina"
           ],
+          "format": "short",
           "explanation": "Она остаётся в sală."
         }
       ]
@@ -31729,6 +31824,7 @@
             "Programarea era joi",
             "Joi la ora patru"
           ],
+          "format": "short",
           "explanation": "Исходная запись в четверг."
         },
         {
@@ -31748,6 +31844,10 @@
             "Vineri dimineața la nouă",
             "Vineri la 9"
           ],
+          "frames": [
+              "Irina poate veni {}.",
+              "Poate veni {}."
+            ],
           "explanation": "Пятница утром в девять."
         }
       ]

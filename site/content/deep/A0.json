@@ -877,6 +877,9 @@
           "answers": [
             "Ana"
           ],
+          "frames": [
+              "Ea este {}."
+            ],
           "explanation": "Она говорит Eu sunt Ana."
         },
         {
@@ -884,6 +887,9 @@
           "answers": [
             "Ana"
           ],
+          "frames": [
+              "{} spune „Sunt aici”."
+            ],
           "explanation": "Эта фраза стоит в первой реплике Ana."
         },
         {
@@ -891,6 +897,9 @@
           "answers": [
             "Maria"
           ],
+          "frames": [
+              "{} este acolo."
+            ],
           "explanation": "Dan прямо говорит Maria este acolo."
         }
       ],
@@ -900,6 +909,9 @@
           "answers": [
             "Irina"
           ],
+          "frames": [
+              "Ea este {}."
+            ],
           "explanation": "Она исправляет имя."
         },
         {
@@ -907,6 +919,9 @@
           "answers": [
             "Dan"
           ],
+          "frames": [
+              "{} este aici."
+            ],
           "explanation": "Dan este aici."
         },
         {
@@ -914,6 +929,7 @@
           "answers": [
             "Nu"
           ],
+          "format": "short",
           "explanation": "В тексте Nu sunt Ana."
         }
       ]
@@ -1831,6 +1847,9 @@
           "answers": [
             "Dan"
           ],
+          "frames": [
+              "{} scrie România."
+            ],
           "explanation": "Это указано во втором предложении."
         },
         {
@@ -1839,6 +1858,7 @@
             "pe tablă",
             "tablă"
           ],
+          "format": "short",
           "explanation": "Первое предложение называет доску."
         },
         {
@@ -1846,6 +1866,7 @@
           "answers": [
             "țară"
           ],
+          "format": "short",
           "explanation": "Это последнее слово сценария."
         }
       ],
@@ -1855,6 +1876,7 @@
           "answers": [
             "Ștefan"
           ],
+          "format": "short",
           "explanation": "Имя названо прямо."
         },
         {
@@ -1862,6 +1884,9 @@
           "answers": [
             "Paul"
           ],
+          "frames": [
+              "{} caută litera ț pe telefon."
+            ],
           "explanation": "Paul caută litera ț."
         },
         {
@@ -1869,6 +1894,7 @@
           "answers": [
             "mulțumesc"
           ],
+          "format": "short",
           "explanation": "Слово дано перед её репликой."
         }
       ]
@@ -2876,6 +2902,9 @@
             "pâine",
             "o pâine"
           ],
+          "frames": [
+              "În geantă este {}."
+            ],
           "explanation": "Pâinea este în geantă."
         },
         {
@@ -2883,6 +2912,7 @@
           "answers": [
             "da"
           ],
+          "format": "short",
           "explanation": "Он говорит da."
         },
         {
@@ -2890,6 +2920,7 @@
           "answers": [
             "nor"
           ],
+          "format": "short",
           "explanation": "Последнее предложение называет nor."
         }
       ],
@@ -2899,6 +2930,9 @@
           "answers": [
             "Paul"
           ],
+          "frames": [
+              "{} scrie trei cuvinte."
+            ],
           "explanation": "Paul scrie."
         },
         {
@@ -2906,6 +2940,7 @@
           "answers": [
             "măr"
           ],
+          "format": "short",
           "explanation": "Это явно сказано."
         },
         {
@@ -2913,6 +2948,7 @@
           "answers": [
             "bun"
           ],
+          "format": "short",
           "explanation": "Список начинается с bun."
         }
       ]
@@ -3921,6 +3957,9 @@
           "answers": [
             "Joi"
           ],
+          "frames": [
+              "{} Ana este la hotel."
+            ],
           "explanation": "Сценарий начинается с Joi."
         },
         {
@@ -3929,6 +3968,7 @@
             "taxi",
             "cu un taxi"
           ],
+          "format": "short",
           "explanation": "Dan vine cu un taxi."
         },
         {
@@ -3936,6 +3976,7 @@
           "answers": [
             "șase"
           ],
+          "format": "short",
           "explanation": "Число названо прямо."
         }
       ],
@@ -3946,6 +3987,7 @@
             "un joc",
             "joc"
           ],
+          "format": "short",
           "explanation": "Это первая фраза."
         },
         {
@@ -3954,6 +3996,7 @@
             "în sud",
             "sud"
           ],
+          "format": "short",
           "explanation": "Сценарий прямо указывает юг."
         },
         {
@@ -3961,6 +4004,7 @@
           "answers": [
             "șase"
           ],
+          "format": "short",
           "explanation": "В финале șase mere."
         }
       ]
@@ -4911,6 +4955,9 @@
             "cărți",
             "cinci cărți"
           ],
+          "frames": [
+              "Dan are {}."
+            ],
           "explanation": "Dan are cinci cărți."
         },
         {
@@ -4919,6 +4966,7 @@
             "un ghid",
             "ghid"
           ],
+          "format": "short",
           "explanation": "На столе ghid."
         },
         {
@@ -4926,6 +4974,7 @@
           "answers": [
             "cer"
           ],
+          "format": "short",
           "explanation": "Ana citește cuvântul cer."
         }
       ],
@@ -4936,6 +4985,7 @@
             "o girafă",
             "girafă"
           ],
+          "format": "short",
           "explanation": "Рисует жирафа."
         },
         {
@@ -4943,6 +4993,7 @@
           "answers": [
             "gheață"
           ],
+          "format": "short",
           "explanation": "Она пишет gheață."
         },
         {
@@ -4950,6 +5001,7 @@
           "answers": [
             "cinci"
           ],
+          "format": "short",
           "explanation": "Число названо прямо."
         }
       ]
@@ -5948,6 +6000,7 @@
             "doi",
             "2"
           ],
+          "format": "short",
           "explanation": "Первое предложение — doi pomi."
         },
         {
@@ -5956,6 +6009,7 @@
             "un student",
             "student"
           ],
+          "format": "short",
           "explanation": "Un student citește."
         },
         {
@@ -5964,6 +6018,7 @@
             "pe stradă",
             "stradă"
           ],
+          "format": "short",
           "explanation": "Место указано прямо."
         }
       ],
@@ -5974,6 +6029,7 @@
             "doi",
             "2"
           ],
+          "format": "short",
           "explanation": "Doi studenți."
         },
         {
@@ -5983,6 +6039,7 @@
             "unul",
             "1"
           ],
+          "format": "short",
           "explanation": "Un copil."
         },
         {
@@ -5991,6 +6048,9 @@
             "doi pomi",
             "pomi"
           ],
+          "frames": [
+              "Copilul desenează {}."
+            ],
           "explanation": "Copilul desenează doi pomi."
         }
       ]
@@ -7144,6 +7204,9 @@
           "answers": [
             "Paul"
           ],
+          "frames": [
+              "{} citește cuvântul „cafea”."
+            ],
           "explanation": "Он назван отдельно."
         },
         {
@@ -7152,6 +7215,7 @@
             "casă și masă",
             "masă și casă"
           ],
+          "format": "short",
           "explanation": "Оба слова перечислены."
         },
         {
@@ -7159,6 +7223,7 @@
           "answers": [
             "București"
           ],
+          "format": "short",
           "explanation": "Это указано прямо."
         }
       ],
@@ -7168,6 +7233,9 @@
           "answers": [
             "București"
           ],
+          "frames": [
+              "Irina este în {}."
+            ],
           "explanation": "В первом предложении."
         },
         {
@@ -7176,6 +7244,10 @@
             "o cafea",
             "cafea"
           ],
+          "frames": [
+              "Irina cere {}.",
+              "Ea cere {}."
+            ],
           "explanation": "Cere o cafea."
         },
         {
@@ -7183,6 +7255,10 @@
           "answers": [
             "Paul"
           ],
+          "frames": [
+              "Irina repetă cuvintele cu {}.",
+              "Ea repetă cuvintele cu {}."
+            ],
           "explanation": "Repetă cuvintele cu Paul."
         }
       ]
@@ -8251,6 +8327,7 @@
             "trei",
             "3"
           ],
+          "format": "short",
           "explanation": "Первая фраза называет три слова."
         },
         {
@@ -8258,6 +8335,7 @@
           "answers": [
             "măr"
           ],
+          "format": "short",
           "explanation": "Паул говорит: Scrie măr."
         },
         {
@@ -8265,6 +8343,7 @@
           "answers": [
             "ă"
           ],
+          "format": "short",
           "explanation": "Последнее предложение указывает ă."
         }
       ],
@@ -8275,6 +8354,7 @@
             "copil și copii",
             "copii și copil"
           ],
+          "format": "short",
           "explanation": "Они перечислены в начале."
         },
         {
@@ -8282,6 +8362,9 @@
           "answers": [
             "Irina"
           ],
+          "frames": [
+              "{} închide fișele."
+            ],
           "explanation": "Irina închide fișele."
         },
         {
@@ -8289,6 +8372,9 @@
           "answers": [
             "Mâine"
           ],
+          "frames": [
+              "{} Paul repetă."
+            ],
           "explanation": "Последняя фраза указывает завтра."
         }
       ]
