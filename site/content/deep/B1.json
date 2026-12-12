@@ -3206,6 +3206,7 @@
             "coordonatoarei",
             "I-am trimis documentele coordonatoarei",
             "I-au trimis documentele coordonatoarei.",
+            "I-a trimis documentele coordonatoarei.",
             "Documentele au fost trimise coordonatoarei.",
             "I-am trimis documentele coordonatoarei, nu clientului."
           ],
@@ -3282,6 +3283,7 @@
             "Au cerut o copie a planului.",
             "Au cerut o copie.",
             "I-au cerut proprietarei o copie a planului.",
+            "Am cerut o copie.",
             "Am cerut o copie a planului.",
             "I-am cerut proprietarei o copie a planului.",
             "I-am cerut proprietarei o copie a planului, nu un contract."
@@ -4560,6 +4562,7 @@
             "cu copertă verde",
             "verde",
             "caietul cu copertă verde",
+            "copertă verde",
             "cel cu copertă verde",
             "Caietul avea copertă verde.",
             "Avea o copertă verde.",
@@ -6867,8 +6870,9 @@
             "Irina",
             "A vrut să o invite pe Irina.",
             "A vrut să o invite pe Irina să prezinte ideea.",
+            "Am vrut să o invit pe Irina.",
             "Am vrut să o invit pe Irina să prezinte ideea.",
-            "Eu am vrut să o invit pe ea să prezinte ideea, nu pe altcineva."
+            "Eu am vrut să o invit pe Irina să prezinte ideea, nu pe altcineva."
           ],
           "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Pe Irina o cunoaște toată echipa, dar nu toți o ascultă când propune ceva. Eu am vrut să o invit pe ea să prezinte ideea, nu pe altcineva.»."
@@ -9066,6 +9070,7 @@
             "nu",
             "nu încă",
             "Nu l-am trimis încă.",
+            "Nu l-a trimis încă.",
             "Nu a fost trimis.",
             "Nu a fost trimis încă.",
             "Raportul nu a fost trimis încă.",
@@ -10127,6 +10132,7 @@
             "nu încă",
             "Nu am decis încă.",
             "Nu am decis încă varianta finală.",
+            "Nu au decis încă.",
             "Nu au decis încă varianta finală.",
             "Nu au luat o decizie finală.",
             "Nu, nu au luat încă o decizie finală."
@@ -11346,6 +11352,7 @@
             "Dacă plouă, luăm autobuzul.",
             "Dacă plouă, iau autobuzul.",
             "Au ales autobuzul.",
+            "Mergem cu autobuzul.",
             "Merg cu autobuzul."
           ],
           "format": "full",
@@ -14856,7 +14863,8 @@
             "nu",
             "nu era curățată",
             "era de curățat",
-            "nu deja curățată",
+            "nu încă",
+            "Nu, era de curățat.",
             "Camera era de curățat.",
             "Camera era de curățat, nu deja curățată.",
             "Camera nu era încă curățată.",
@@ -22016,6 +22024,7 @@
             "Totuși, nu vrem să prezentăm absența ca acord.",
             "Nu vor să prezinte absența ca acord.",
             "Nu consideră absența vecinilor un acord.",
+            "Nu o consideră un acord.",
             "Nu, nu o consideră un acord."
           ],
           "format": "full",
@@ -24588,7 +24597,6 @@
             "cu ora propusă",
             "cu ora",
             "ora propusă",
-            "nu cu ora propusă",
             "Nu este de acord cu ora propusă.",
             "Vecina nu este de acord cu ora propusă.",
             "Vecina este de acord cu scopul, dar nu cu ora propusă."
@@ -29121,6 +29129,7 @@
             "Am discutat cu Ana.",
             "Astăzi am discutat cu Ana.",
             "A discutat cu Ana.",
+            "Am vorbit cu Ana.",
             "A vorbit cu Ana.",
             "Povestitorul a discutat cu Ana.",
             "Povestitorul a vorbit cu Ana.",
