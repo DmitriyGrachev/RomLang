@@ -38,7 +38,7 @@ function assertDue(events: LearningEvent[], now: string, due: string, admission 
   const snapshot = state(events);
   const study = snapshot.study;
   assert.equal(nextStudyReview(chapter.id, study, chapter), due);
-  assert.equal(retentionReadyAt(chapter.id, goal, study), Date.parse(admission));
+  assert.equal(retentionReadyAt(chapter, goal, study), Date.parse(admission));
   const practice = chapter.exercises.find(item => item.id === 'G.B2.26.practice.01')!;
   const screen = retentionAccess(chapter, practice, study, Date.parse(now));
   assert.equal(screen.readyAt, Date.parse(admission));
@@ -151,7 +151,7 @@ test('short intervals use elapsed time across both DST changes, maintenance star
   ]) {
     const events = [answer([], 'control.02', controlAt)];
     const first = Date.parse(firstAt);
-    assert.equal(retentionReadyAt(chapter.id, goal, state(events).study), first);
+    assert.equal(retentionReadyAt(chapter, goal, state(events).study), first);
     const at = (days: number, ms = 0) => new Date(first + days * DAY_MS + ms).toISOString();
     const early = answer(events, 'retention.01', at(0, -1));
     assert.equal(progress([...events, early]).retained, false);
@@ -228,7 +228,7 @@ test('P1-2/P2-E: a stale recovery answer starts a cooldown without changing the 
     const expected = state([start, check]);
     const evidence = (history: StudyEvidence[]) => objectiveProgress(chapter, history).find(o => o.id === id)!.evidence;
     assert.deepEqual(evidence(study), evidence(expected.study), id);
-    assert.equal(retentionReadyAt(chapter.id, id, study), now, id);
+    assert.equal(retentionReadyAt(chapter, id, study), Date.parse(jan(23)), id);
     assert.equal(nextStudyReview(chapter.id, study, chapter), jan(23), id);
     const duplicated = [...study, ...structuredClone(study)];
     for (const history of [study, duplicated]) {

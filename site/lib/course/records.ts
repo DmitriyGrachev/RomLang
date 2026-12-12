@@ -15,8 +15,8 @@ export function withGradingData<T extends Catalog>(catalog: T): T & Pick<Grading
   };
 }
 
-export function validateEvent(event: LearningEvent, catalog: Catalog, snapshot: Snapshot): LearningEvent {
-  return engine.validateEvent(event, withGradingData(catalog), snapshot);
+export function validateEvent(event: LearningEvent, catalog: Catalog, snapshot: Snapshot, context: false | 'receipt' = false): LearningEvent {
+  return engine.validateEvent(event, withGradingData(catalog), snapshot, context);
 }
 
 export function createAccumulator(

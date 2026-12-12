@@ -15,7 +15,7 @@ const current = {
   objectiveReviewSchedules: (chapter: DeepChapter, history: StudyEvidence[]) =>
     progress.objectiveReviewSchedules(chapter, history, undefined, true),
   retentionReadyAt: (chapterId: string, id: string, history: StudyEvidence[]) =>
-    progress.retentionReadyAt(chapterId, id, history, undefined, true),
+    progress.retentionReadyAt(deepChapterMap.get(chapterId)!, id, history, undefined, true),
   retentionSeries: (chapter: DeepChapter, history: StudyEvidence[], now: number) =>
     progress.retentionSeries(chapter, history, now, true),
   nextStudyReview: (id: string, history: StudyEvidence[], chapter: DeepChapter) =>
@@ -76,6 +76,15 @@ function compare(chapter: DeepChapter, entries: Entry[], day: number) {
   }
   return actual;
 }
+
+test('P3-5: two help-only exposures never qualified for a historical reassessment', () => {
+  const chapter = deepChapterMap.get('G.A0.01')!;
+  const item = (suffix: string) => chapter.exercises.find(e => e.id === chapter.id + '.' + suffix)!;
+  const entries: Entry[] = [[1, item('control.01')], [2, item('retention.01'), 'help'], [2, item('o1.recovery'), 'help']];
+  assert.deepEqual(compare(chapter, entries, 45).items, []);
+  const study = journal(chapter, entries);
+  assert.equal(progress.retentionAccess(chapter, item('retention.01'), study, jan(45)).role, 'evidence');
+});
 
 test('P3-7: historical status follows the old clock, live access admits a spaced family without changing credit', () => {
   const chapter = deepChapterMap.get('G.A0.01')!;

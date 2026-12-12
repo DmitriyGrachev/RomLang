@@ -188,7 +188,7 @@ export function retentionSchedule(
   const last = eligible.at(-1);
   let review: {at: number; mode: 'control' | 'retention'} | undefined;
   if (!last) {
-    const practice = items.find(e => e.mode === 'practice' && e.intent !== 'training' && !e.assisted && e.status !== 'pending');
+    const practice = items.find(e => e.mode === 'practice' && ((e.schedulePolicy ?? 1) < 2 || e.intent !== 'training') && !e.assisted && e.status !== 'pending');
     if (practice) review = {at: Date.parse(practice.at) + (practice.status === 'correct' ? DAY_MS : 0), mode: 'control'};
   } else if (last.status !== 'correct') {
     // A recorded failure can be seconds ahead of the local clock. Make its

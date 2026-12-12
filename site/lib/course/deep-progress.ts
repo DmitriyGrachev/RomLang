@@ -96,7 +96,9 @@ function objectiveAccess<T extends CheckItem>(
       if (at < review.at && (!historical || delayed === -Infinity)) retentionFallback = {at, mode: 'retention'};
     }
   }
-  return {progress, items, checks, availability, review, retentionFallback};
+  const delayedReadyAt = historical || progress.readyAt === undefined
+    ? progress.readyAt : Math.max(progress.readyAt, firstDelayed);
+  return {progress, items, checks, availability, review, retentionFallback, delayedReadyAt};
 }
 
 export function objectiveReviewSchedules(
@@ -139,8 +141,8 @@ export function studyReviewMode(chapterId: string, history: readonly StudyEviden
   return review?.mode === 'retention' && review.at > now ? 'practice' : review?.mode ?? 'control';
 }
 
-export function retentionReadyAt(chapterId: string, objectiveId: string, history: readonly StudyEvidence[], now?: number, historical = false) {
-  return objectiveAccess(objectiveId, chapterHistory(history, chapterId), undefined, now, historical).progress.readyAt;
+export function retentionReadyAt(chapter: CheckChapter & {id: string}, objectiveId: string, history: readonly StudyEvidence[], now?: number, historical = false) {
+  return objectiveAccess(objectiveId, chapterHistory(history, chapter.id, chapter), chapter, now, historical).delayedReadyAt;
 }
 
 export function retentionAccess(chapter: DeepChapter, item: DeepExercise, history: readonly StudyEvidence[], now: number, explicitHelp = false) {

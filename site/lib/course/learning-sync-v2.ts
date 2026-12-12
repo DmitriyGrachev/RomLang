@@ -29,7 +29,7 @@ export async function postEventsV2(
 
     for (const raw of events) {
       if (seen.has(raw?.id)) continue;
-      const event = validateIncomingEvent(raw, catalog, accumulator.snapshot);
+      const event = validateIncomingEvent(raw, catalog, accumulator.snapshot, 'receipt');
       const key = {
         at: event.at,
         createdAt: `${timestamp}:${String(fresh.length).padStart(6, '0')}`,

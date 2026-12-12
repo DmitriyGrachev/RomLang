@@ -21,6 +21,7 @@ import type {Navigate} from './CourseApp';
 import type {Learning} from './useLearning';
 import {ExerciseLanguageHelp} from './CourseLanguageHelp';
 import {RomanianText} from './RomanianText';
+import {SavedStudyAnswer} from './SavedStudyAnswer';
 import StudyStages from './StudyStages';
 import ChoiceOptions from './ChoiceOptions';
 
@@ -308,9 +309,11 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
               <summary><span className="session-report-number">{index + 1}</span><span>{owner.title}<small>{kindLabels[exercise.kind]}</small></span><strong>{label}</strong></summary>
               <div className="session-report-content"><p className="session-report-prompt"><RomanianText text={exercise.prompt} chapterId={owner.id} navigate={navigate}/></p>
                 {exercise.context && <p><RomanianText text={exercise.context} chapterId={owner.id} navigate={navigate}/></p>}
+                <SavedStudyAnswer learning={learning} chapter={owner} exerciseId={last?.exerciseId}>
                 {answers.map((answer, answerIndex) => <p key={answer.eventId}><strong>{answerIndex ? 'Повторный ответ' : 'Первый ответ'}:</strong> <span className="session-saved-answer">{answer.answer}</span>{answer.assisted && <small className="session-help-label">с помощью</small>}</p>)}
                 {last?.canonical && <p><strong>Принятый вариант:</strong> <RomanianText text={answerSentence(exercise, last.canonical)} chapterId={owner.id} navigate={navigate}/></p>}
                 {last && <p><RomanianText text={exercise.explanation} chapterId={owner.id} navigate={navigate}/></p>}
+                </SavedStudyAnswer>
                 {last?.status === 'pending' && <p className="session-fine-print">Сопоставь своё объяснение с ориентиром выше. Автоматическая правильность здесь не выставляется.</p>}
                 <button className="text-button" onClick={() => navigate('deep', owner.id + '~study')}><BookOpen size={16}/>Полный разбор темы<ArrowRight size={16}/></button>
               </div>
@@ -374,6 +377,8 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
         {guestNotice}
         {resumed && <p className="session-notice" role="status">Продолжаем с того же места. Твой ответ сохранён.</p>}
         {storageWarning && <p className="session-storage-note" role="status">Продолжение после обновления сейчас недоступно. Ответы сохраняются отдельно в истории курса.</p>}
+        <SavedStudyAnswer learning={learning} chapter={chapter}
+          exerciseId={resumed ? feedback?.exerciseId : undefined} skip={advance}>
         <article className="session-task" key={item.id + ':' + step.pass} aria-labelledby="session-task-title">
           <h2 id="session-task-title" ref={taskHeadingRef} tabIndex={-1}>{translatedText(presentation.instruction)}</h2>
           {presentation.conditions && <div className="session-conditions">{translatedText(presentation.conditions)}</div>}
@@ -411,6 +416,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
           <ExerciseLanguageHelp key={item.id + ':' + step.pass + ':language'} texts={languageTexts} chapterId={chapter.id} translation={item.translation} onHelp={() => markHelp()} navigate={helpNavigate}/>
           {familiar && !feedback && <p className="session-fine-print">Этот пример уже встречался. Сейчас ты тренируешь знакомый материал.</p>}
         </article>
+        </SavedStudyAnswer>
         <footer className="session-footer"><button className="text-button" onClick={() => navigate('today')}><Pause size={15}/>Продолжить позже</button><span>{guest ? 'Черновик доступен в этой вкладке.' : 'Место и ответ сохраняются.'}</span></footer>
       </div>
       {ruleOpen && <aside id="session-rule" className="session-rule" aria-labelledby="session-rule-title" onKeyDown={event => {if (event.key === 'Escape') {event.preventDefault(); closeRule();}}}>
