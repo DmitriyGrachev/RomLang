@@ -628,6 +628,129 @@ test('F1h P1-1: one batch uses the last known edit through at, ignores forged sc
   assert.equal(replay.exams[first].results.reading!.score, 17);
 });
 
+test('F1i P2-1: a legacy part keeps 9fd259e answers even when the final submit is new', async () => {
+  const submitAt = readingDeadline - 10_000;
+  const item = String(work[14].payload.itemId);
+  for (const initial of ['A', 'B', undefined]) {
+    const last = initial === 'B' ? 'A' : 'B';
+    const {send, events} = device();
+    for (const e of work.slice(0, 14)) send(first, Date.parse(e.at), e.payload);
+    if (initial) send(first, Date.parse(work[14].at), {...work[14].payload, answer:initial});
+    // Generate the stored receipt with the last accepted edit, then restore
+    // that edit's actual device timestamp, six seconds after submission.
+    send(first, submitAt - 1, {...work[14].payload, answer:last});
+    const edit = events.at(-1)!;
+    send(first, submitAt, work[reading].payload);
+    edit.at = iso(submitAt + 6_000);
+    for (const e of work.slice(reading + 1)) {
+      const shift = e.payload.sessionId === first ? submitAt - Date.parse(work[reading].at) : 0;
+      send(String(e.payload.sessionId), Date.parse(e.at) + shift, e.payload);
+    }
+    for (const e of events) delete e.payload.exposurePolicy;
+    const rows = events.filter(e => e.payload.sessionId === first).sort((a,b) => a.at.localeCompare(b.at));
+    // 9fd259e replay writes every accepted answer and copies each stored result.
+    const answers = Object.fromEntries(rows.filter(e => e.payload.action === 'answer')
+      .map(e => [e.payload.itemId, e.payload.answer]));
+    const results = Object.fromEntries(rows.filter(e => e.payload.action === 'submit-part')
+      .map(e => [e.payload.part, e.payload.result]));
+    for (const mixed of [false, true]) {
+      if (mixed) rows.find(e => e.payload.action === 'submit-part' && e.payload.part === 'writing')!.payload.exposurePolicy = 2;
+      const {store, user, client} = contactSync(catalog);
+      await store.commit(user, 0, events.map((event, i) => ({
+        event, key:{at:event.at, id:event.id, createdAt:now + ':' + String(i).padStart(6,'0')},
+      })));
+      const reader = await client(start + 2 * 86400_000);
+      const afterCompletion = reduceEvents([...events.filter(e => e !== edit), edit], catalog);
+      for (const {exams} of [reduceEvents(events, catalog), afterCompletion, reader.getState().snapshot]) {
+        assert.deepEqual(exams[first].answers, answers);
+        assert.deepEqual(exams[first].results, results);
+        assert.equal(exams[first].results.reading!.answers[item], last);
+        assert.equal(exams[first].results.reading!.score, last === 'B' ? 14 : 13);
+        assert.equal(statusOf(exams).met, last === 'B');
+      }
+    }
+  }
+});
+
+const full = fullExamPapers[1];
+const play = (index: number) => ({sessionId:first, action:'listen', blockId:full.listening[index].id});
+const submitListening = {sessionId:first, action:'submit-part', part:'listening'};
+
+function listeningStart() {
+  const {send, events} = device();
+  send(first, start, {action:'start', mode:'timed', paperId:full.id, paperVersion:full.version, profileVersion:full.profileVersion});
+  send(first, start + 60_000, play(0));
+  send(first, start + 120_000, play(1));
+  return events;
+}
+
+test('F1i P2-2: a play after offline submission never removes assistance in either delivery order', async () => {
+  for (const playFirst of [true, false]) {
+    const {post, client, load, store, user} = contactSync(catalog);
+    await post(listeningStart());
+    const offline = await client(cut - 10_000);
+    const player = await client(cut - 4_000);
+    offline.online(false);
+    const submit = offline.send('exam', submitListening);
+    assert.equal(submit.payload.unheard, true);
+    await offline.retry();
+    player.online(playFirst);
+    player.send('exam', play(2));
+    await player.retry();
+    offline.online(true);
+    await offline.retry();
+    player.online(true);
+    await player.retry();
+    await offline.refresh();
+    await player.refresh();
+    assert.equal((await store.readByIds(user, [submit.id]))[0].event.payload.unheard, true);
+    const {exams} = (await load()).envelope.state;
+    assert.deepEqual(offline.getState().snapshot.exams, exams);
+    assert.deepEqual(player.getState().snapshot.exams, exams);
+    assert.equal(exams[first].assisted, true);
+    assert.equal(exams[first].firstListenAt, undefined);
+    assert.equal(exams[first].lastListenAt, undefined);
+    assert.equal(statusOf(exams).captions.get(first), 'Первое открытие · с помощью');
+  }
+});
+
+test('F1i P2-2: the first play through submit counts, including reverse delivery and clock skew', async () => {
+  const third = (ms: number): LearningEvent => ({id:'play-' + ms, type:'exam', at:iso(ms), payload:play(2)});
+  const submit: LearningEvent = {id:'submit', type:'exam', at:iso(cut - 10_000), payload:submitListening};
+  for (const earlier of [cut - 16_000, cut - 10_000]) {
+    const {exams} = await synced(listeningStart(), [third(cut - 4_000), third(earlier), submit]);
+    assert.equal(exams[first].assisted, false);
+    assert.equal(exams[first].listens[play(2).blockId], 2);
+  }
+  const {post, client, store, user, load} = contactSync(catalog);
+  await post([...listeningStart(), third(cut - 4_000), third(cut - 2_000)]);
+  const slower = await client(cut - 10_000);
+  const shifted = slower.send('exam', submitListening);
+  assert.equal(shifted.at, iso(cut - 1_999));
+  assert.equal(shifted.payload.deviceAt, submit.at);
+  assert.equal(shifted.payload.unheard, false);
+  await slower.retry();
+  assert.equal((await store.readByIds(user, [shifted.id]))[0].event.payload.unheard, false);
+  const session = (await load()).envelope.state.exams[first];
+  assert.equal(session.assisted, false);
+  assert.equal(session.partStartedAt, submit.at);
+  assert.equal(session.results.listening!.secondsUsed, 1790);
+});
+
+test('F1i P2-2: legacy listening replay trusts stored unheard regardless of play times', () => {
+  for (const unheard of [true, false]) {
+    const {send, events} = device();
+    for (const e of listeningStart()) send(first, Date.parse(e.at), e.payload);
+    send(first, cut - 16_000, play(2));
+    send(first, cut - 10_000, submitListening);
+    for (const e of events) delete e.payload.exposurePolicy;
+    events.at(-1)!.payload.unheard = unheard;
+    if (!unheard) events.at(-2)!.at = iso(cut - 4_000);
+    events.sort((a,b) => a.at.localeCompare(b.at));
+    assert.equal(reduceEvents(events, catalog).exams[first].assisted, unheard);
+  }
+});
+
 test('F1h P1-2: a handoff keeps exactly 45 minutes open for manual and timer submission', async () => {
   for (const offset of [0, 20_000]) for (const manual of [true, false]) {
     const {post, client, load} = contactSync(catalog);
