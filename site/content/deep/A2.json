@@ -33345,7 +33345,8 @@
         "answers": [
           "Mi-e dor",
           "Îmi este dor",
-          "Îmi e dor"
+          "Îmi e dor",
+          "Mi-este dor"
         ],
         "explanation": "После формулы mi-e dor предлог вводит то, по чему вы скучаете. Фото моря могло бы немного утешить.",
         "hint": "Вспомните, как называют чувство разлуки."
@@ -33363,7 +33364,9 @@
           "Îmi este teamă",
           "Îmi este frică",
           "Îmi e teamă",
-          "Îmi e frică"
+          "Îmi e frică",
+          "Mi-este teamă",
+          "Mi-este frică"
         ],
         "explanation": "Вы только представляете возможную потерю. Оборот mi-e teamă передаёт тревогу, а вопрос о папке предлагает способ сохранить бумаги.",
         "hint": "Папка нужна, чтобы избежать неприятного события."
@@ -33490,7 +33493,9 @@
           "Îmi este frică",
           "Îmi este teamă",
           "Îmi e frică",
-          "Îmi e teamă"
+          "Îmi e teamă",
+          "Mi-este frică",
+          "Mi-este teamă"
         ],
         "explanation": "Высота названа существительным после предлога. Оба оборота страха подходят, а вопрос о лифте помогает уточнить доступный путь.",
         "hint": "Следом назван источник страха."
@@ -33557,7 +33562,8 @@
         "answers": [
           "Mi-e dor de",
           "Îmi este dor de",
-          "Îmi e dor de"
+          "Îmi e dor de",
+          "Mi-este dor de"
         ],
         "explanation": "В просьбе о звонке понятно, кого не хватает девочке. Предлог de соединяет чувство тоски с названием близкого человека.",
         "hint": "Бабушка будет названа сразу после пропуска."
@@ -33838,7 +33844,8 @@
           ],
           "frames": [
             "Mihai a venit {}.",
-            "A venit {}."
+            "A venit {}.",
+            "Azi a venit Mihai {}."
           ],
           "explanation": "Коробку принесла мама Михая. После названия родственницы слышим указание на принадлежность."
         },
@@ -33900,7 +33907,8 @@
           ],
           "frames": [
             "Paul {}.",
-            "El {}."
+            "El {}.",
+            "Paul {} să ceară o altă cheie."
           ],
           "explanation": "Паул пошёл в офис за другим ключом. После имени звучит связка, входящая в сообщение о движении."
         },
@@ -35803,7 +35811,8 @@
         "answers": [
           "pierzi",
           "vei pierde",
-          "o să pierzi"
+          "o să pierzi",
+          "ai să pierzi"
         ],
         "explanation": "Обращение к подруге требует второго лица единственного числа. Условие связано с ожиданием, а последняя фраза предлагает сразу забронировать место.",
         "hint": "На кого повлияет промедление с выбором?"
@@ -35965,7 +35974,8 @@
           ],
           "frames": [
             "{} este inclusă în chirie.",
-            "În chirie este inclusă {}."
+            "În chirie este inclusă {}.",
+            "{} este inclusă în chirie, dar pentru internet plătim separat."
           ],
           "explanation": "Вода входит в сумму аренды. Интернет оплачивается отдельно."
         },
@@ -36038,7 +36048,8 @@
           "frames": [
             "Echipa primește {}.",
             "Pentru o aruncare în coș echipa primește {}.",
-            "Primește {}."
+            "Primește {}.",
+            "Pentru o aruncare în coș primește {}."
           ],
           "explanation": "За корзину дают три очка. Одно очко полагается за мяч между стульями."
         },
@@ -40190,7 +40201,8 @@
             "Coletul vine {}.",
             "Pachetul vine {}.",
             "Elena primește pachetul {}.",
-            "Coletul va fi livrat {}."
+            "Coletul va fi livrat {}.",
+            "A ales să primească pachetul acasă, {}."
           ],
           "explanation": "Елена отказалась от получения у окошка и выбрала доставку на дом через курьера."
         },
@@ -40203,7 +40215,8 @@
             "Curierul vine {}.",
             "Vine {}.",
             "Curierul va veni {}.",
-            "{} vine curierul."
+            "{} vine curierul.",
+            "Curierul vine {}, între zece și douăsprezece."
           ],
           "explanation": "Доставка назначена на субботу. Пятница упомянута позже как последний день для звонка."
         },
@@ -40245,7 +40258,8 @@
             "Repetiția se mută {}.",
             "Se mută {}.",
             "Repetiția este {}.",
-            "Repetiția va fi {}."
+            "Repetiția va fi {}.",
+            "Repetiția de marți se mută {}."
           ],
           "explanation": "Вторник был в старом плане. Новый день Виктор произносит после слов о переносе репетиции."
         },

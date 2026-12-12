@@ -4961,7 +4961,9 @@
             "Ea este Silvia.",
             "O cheamă Silvia.",
             "Prietena lui Petru este Silvia.",
-            "Pe prietena lui Petru o cheamă Silvia."
+            "Pe prietena lui Petru o cheamă Silvia.",
+            "Ea-i Silvia.",
+            "Ea e Silvia."
           ],
           "explanation": "После рассказа о подруге звучит Ea-i. За этой короткой формой следует имя девушки.",
           "format": "full"
@@ -4976,7 +4978,9 @@
             "Silvia vorbește spaniolă cu mama.",
             "Vorbește spaniolă cu mama.",
             "Cu mama vorbește în spaniolă.",
-            "Vorbește în spaniolă cu mama."
+            "Vorbește în spaniolă cu mama.",
+            "Acasă vorbește spaniolă cu mama și română cu tata.",
+            "Acasă vorbește spaniolă cu mama."
           ],
           "explanation": "Сначала Петру называет язык общения с мамой. Второй язык относится к разговору с папой.",
           "format": "full"
@@ -32568,7 +32572,9 @@
             "Mingea e albastră.",
             "Mingea este albastră.",
             "E albastră.",
-            "Este albastră."
+            "Este albastră.",
+            "Mingea albastră e pentru copii.",
+            "Mingea albastră este pentru copii."
           ],
           "explanation": "Сразу после упоминания двух мячей Мария называет синий и говорит, что он предназначен детям.",
           "format": "full"
@@ -32582,7 +32588,9 @@
             "Mingea este neagră.",
             "Mingea e neagră.",
             "Este neagră.",
-            "E neagră."
+            "E neagră.",
+            "Mingea neagră e pentru adulți.",
+            "Mingea neagră este pentru adulți."
           ],
           "explanation": "Во второй части фразы Мария отводит взрослым чёрный мяч. Синий предназначен детям.",
           "format": "full"
