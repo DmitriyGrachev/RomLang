@@ -62,10 +62,16 @@ function prepareTheory(chapter: DeepChapter, steps: LessonStep[], coverage: Reco
     const matches = (text: string) => key.length > 2 && words(text).includes(key);
     const source = linked?.body.some(matches) ? linked : chapter.sections.find(section => section.body.some(matches));
     step.sectionKey = source?.key ?? linked?.key ?? card.section.key;
-    const paragraph = source?.body.find(matches) ?? (linked && !sections.has(linked.key) ? linked.body[0] : undefined);
-    if (paragraph && !seen.has(paragraph)) {
-      card.paragraphs.push(paragraph);
-      seen.add(paragraph);
+    // Bring forward the prerequisites along with the matching rule.
+    const section = source ?? (linked && !sections.has(linked.key) ? linked : undefined);
+    if (section) {
+      for (const paragraph of section.body) {
+        if (!seen.has(paragraph)) {
+          card.paragraphs.push(paragraph);
+          seen.add(paragraph);
+        }
+        if (!source || matches(paragraph)) break;
+      }
     }
     if (linked && !sections.has(linked.key)) {
       const example = chapter.examples.find(item => item.ro === link.example && matches(item.ro));

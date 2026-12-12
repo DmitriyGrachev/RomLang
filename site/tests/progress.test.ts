@@ -14,7 +14,7 @@ import { listeningReceiptSummary } from '../lib/course/deep-engine.ts';
 import { CLOCK_RETRY, MAX_CLOCK_SKEW } from '../lib/course/learning-event.ts';
 import { contactSync } from './fixtures/contact-sync.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
-import { envelopeFromEvents } from '../lib/course/learning-state.ts';
+import { envelopeFromEvents, resumeEnvelope } from '../lib/course/learning-state.ts';
 import { MemoryLearningStore } from '../lib/course/learning-store.ts';
 import { getStateV2, postEventsV2 } from '../lib/course/learning-sync-v2.ts';
 import { createLearningTransport } from '../lib/course/learning-transport.ts';
@@ -186,6 +186,40 @@ test('Progress counts old-version submissions without awarding chapter or goal c
   assert.equal(levels[0].retained, 0);
   assert.equal(goals.independent, 0);
   assert.equal(goals.retained, 0);
+});
+
+test('reading uses hint chronology after sync and restore, preserving legacy verdicts', async () => {
+  const chapterId = 'G.A0.01';
+  const exerciseId = chapterId + '.control.01';
+  const answer = {
+    id: 'reading-answer', type: 'study', at: '2026-01-01T10:00:00.000Z',
+    payload: {chapterId, action: 'attempt', exerciseId, assisted: false, answer: 'Maria este aici'},
+  } as const;
+  for (const hour of ['09', '11']) {
+    const hint = {
+      id: 'reading-hint', type: 'study', at: '2026-01-01T' + hour + ':00:00.000Z',
+      payload: {chapterId, action: 'help', targetId: exerciseId},
+    } as const;
+    for (const order of [[hint, answer], [answer, hint]]) {
+      const {post, load} = contactSync(catalog);
+      for (const event of order) await post([event]);
+      const snapshot = resumeEnvelope(catalog, (await load()).envelope).snapshot();
+      const stored = structuredClone(snapshot.study);
+      assert.deepEqual(progressViewData(today, snapshot, now).skills.reading,
+        {answers: 1, first: 1, correctFirst: Number(hour === '11')});
+      assert.deepEqual(snapshot.study, stored);
+
+      const legacy = stored.map(event => {
+        const copy = {...event};
+        delete copy.schedulePolicy;
+        delete copy.explicitHelp;
+        return copy;
+      });
+      const original = legacy.find(event => event.id === answer.id)!;
+      assert.deepEqual(progressViewData(today, {...snapshot, study: legacy}, now).skills.reading,
+        {answers: 1, first: 1, correctFirst: Number(!original.assisted)});
+    }
+  }
 });
 
 test('Progress preserves snapshot order for reading attempts with equal timestamps', () => {
