@@ -2612,13 +2612,13 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
       flow.unmount();
     }
   }
-  assert.equal(legacyOutput.length, 2053);
-  assert.equal(empty, 224);
-  assert.equal(authored, 643); // Θ4b adds 111 practice tasks, 58 more with authored phrases.
+  assert.equal(legacyOutput.length, 2297);
+  assert.equal(empty, 231);
+  assert.equal(authored, 728);
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
-  // Re-pinned after Θ4 chapters and practice extensions. Matcher unchanged.
+  // Re-pinned for 244 practice tasks in 17 new chapters. Matcher unchanged.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    '43295eb9167676fd17b385757e4d31db8f9ed209dd06a708ecb6c2499c06a619');
+    '63075f69618b960821bea0ede9c61f4861137b2a544744fd2db3ef12284607a1');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
@@ -2670,5 +2670,5 @@ async function checkArticleLinks(section: 'related' | 'objectives') {
     }
     links += expected.length;
   }
-  assert.equal(links, section === 'related' ? 752 : 237);
+  assert.equal(links, section === 'related' ? 827 : 254);
 }

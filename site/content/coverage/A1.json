@@ -107,7 +107,11 @@
       "title": "Dexonline · salut",
       "url": "https://dexonline.ro/definitie/salut",
       "note": "Сравните приветствие при встрече и при расставании."
-    }
+    },
+    "vocabulary": [
+      "Bună ziua!",
+      "Pe mâine!"
+    ]
   },
   "G.A1.25.o2": {
     "section": "contrasts",
@@ -118,7 +122,12 @@
       "title": "Dexonline · fi",
       "url": "https://dexonline.ro/definitie/fi",
       "note": "Найдите форму глагола для рассказа об одном человеке."
-    }
+    },
+    "vocabulary": [
+      "Mă cheamă",
+      "fratele meu",
+      "Ea-i"
+    ]
   },
   "G.A1.25.o3": {
     "section": "depth",
@@ -129,7 +138,12 @@
       "title": "Dexonline · locui",
       "url": "https://dexonline.ro/definitie/locui",
       "note": "Проверьте значение глагола, когда человек называет место жительства."
-    }
+    },
+    "vocabulary": [
+      "pe litere",
+      "nume de familie",
+      "Sunt din"
+    ]
   },
   "G.A1.04.o1": {
     "section": "formation",
@@ -763,7 +777,12 @@
       "title": "Словарная статья mărime · DEX",
       "url": "https://dexonline.ro/definitie/mărime",
       "note": "Сверьте значение слова «размер» и его род."
-    }
+    },
+    "vocabulary": [
+      "în loc de",
+      "mărimea",
+      "verde"
+    ]
   },
   "G.A1.26.o2": {
     "section": "contrasts",
@@ -774,7 +793,11 @@
       "title": "Словарная статья putea · DEX",
       "url": "https://dexonline.ro/definitie/putea",
       "note": "Найдите значение возможности сделать что-то при подходящих условиях."
-    }
+    },
+    "vocabulary": [
+      "jucăm șah",
+      "știu să"
+    ]
   },
   "G.A1.26.o3": {
     "section": "limits",
@@ -785,7 +808,12 @@
       "title": "Словарная статья voie · DEX",
       "url": "https://dexonline.ro/definitie/voie",
       "note": "Найдите значение разрешения и сравните с вопросом о том, что можно сделать."
-    }
+    },
+    "vocabulary": [
+      "ai voie să",
+      "ba da",
+      "cu plăcere"
+    ]
   },
   "G.A1.23.o1": {
     "section": "formation",

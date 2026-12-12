@@ -470,7 +470,12 @@
       "title": "Словарная статья felicitare",
       "url": "https://dexonline.ro/definitie/felicitare",
       "note": "Сопоставьте поздравление с ответом получателя."
-    }
+    },
+    "vocabulary": [
+      "felicitări",
+      "drum bun",
+      "nu-i nimic"
+    ]
   },
   "G.A2.31.o2": {
     "section": "formation",
@@ -481,7 +486,12 @@
       "title": "Словарная статья invita",
       "url": "https://dexonline.ro/definitie/invita",
       "note": "Уточните, кого зовут и куда приглашают."
-    }
+    },
+    "vocabulary": [
+      "a invita",
+      "vin cu drag",
+      "ce zici de…"
+    ]
   },
   "G.A2.31.o3": {
     "section": "depth",
@@ -492,7 +502,11 @@
       "title": "Словарная статья mătușă",
       "url": "https://dexonline.ro/definitie/mătușă",
       "note": "Проследите связь через одного из родителей."
-    }
+    },
+    "vocabulary": [
+      "unchiul",
+      "la aniversare"
+    ]
   },
   "G.A2.15.o1": {
     "section": "formation",
@@ -948,7 +962,13 @@
       "title": "Как назвать свой поступок",
       "url": "https://dexonline.ro/definitie/regreta",
       "note": "Сравните личное сожаление и сочувственный ответ на чужую потерю."
-    }
+    },
+    "vocabulary": [
+      "Serios?",
+      "Îmi pare rău.",
+      "Mă bucur.",
+      "Regret."
+    ]
   },
   "G.A2.33.o2": {
     "section": "contrasts",
@@ -959,7 +979,12 @@
       "title": "Ожидание результата",
       "url": "https://dexonline.ro/definitie/spera",
       "note": "Проверьте, как присоединяется сообщение о желаемом событии."
-    }
+    },
+    "vocabulary": [
+      "Mi-e dor de…",
+      "Mi-e teamă că…",
+      "Sper să…"
+    ]
   },
   "G.A2.33.o3": {
     "section": "interference",
@@ -970,7 +995,12 @@
       "title": "Возвращение",
       "url": "https://dexonline.ro/definitie/întoarce",
       "note": "Найдите возвратное употребление глагола и сравните его с действием над предметом."
-    }
+    },
+    "vocabulary": [
+      "Vai!",
+      "s-a întors",
+      "n-am primit"
+    ]
   },
   "G.A2.25.o1": {
     "section": "formation",
@@ -1014,7 +1044,13 @@
       "title": "UBB · A2, §D · просьба и ответ на неё · с. 33",
       "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=33",
       "note": "Примеры речевых действий при просьбе, принятии или отказе."
-    }
+    },
+    "vocabulary": [
+      "în chirie",
+      "nu pornește",
+      "a schimba produsul",
+      "o reclamație"
+    ]
   },
   "G.A2.34.o2": {
     "section": "limits",
@@ -1025,7 +1061,11 @@
       "title": "Словарная статья mai · употребление с nu",
       "url": "https://dexonline.ro/definitie/mai",
       "note": "Отрицательная конструкция с mai обозначает прекращение прежнего действия."
-    }
+    },
+    "vocabulary": [
+      "a promite",
+      "a avea de gând"
+    ]
   },
   "G.A2.34.o3": {
     "section": "interference",
@@ -1036,7 +1076,12 @@
       "title": "UBB · A1, §9 · подчинительные союзы · с. 19",
       "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=19",
       "note": "Найдите в примере условие с dacă и часть, которая сообщает результат попадания."
-    }
+    },
+    "vocabulary": [
+      "dacă",
+      "un punct",
+      "mai întâi"
+    ]
   },
   "G.A2.26.o1": {
     "section": "formation",

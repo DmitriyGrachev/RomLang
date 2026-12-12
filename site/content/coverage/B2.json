@@ -138,9 +138,13 @@
     "transferPrompt": "В письме архивист пишет, что начал собирать документы через два года после референдума по Конституции Румынии. Опись подтверждает дар в 2001 году. Восстановите на румынском четыре даты от принятия Декларации независимости Республики Молдова до дарения, включив референдум и начало коллекции. Укажите источники. Проверьте, следует ли из дат, что референдум вдохновил собирателя.",
     "source": {
       "title": "Parlamentul Republicii Moldova · Declarația de Independență",
-      "url": "https://presedinte.md/app/webroot/Constitutia_RM/Constitutia_RM_EN.pdf#page=9",
-      "note": "С. 9–14, официальный английский перевод. Место и дата в конце документа."
-    }
+      "url": "https://constcourt.md/public/files/file/Baza%20legala/Declaratia_rom.pdf",
+      "note": "Закон № 691-XII и приложенная декларация на румынском языке. В конце закона указаны место и дата принятия."
+    },
+    "vocabulary": [
+      "a adopta o declarație",
+      "doi ani mai târziu"
+    ]
   },
   "G.B2.36.o2": {
     "section": "usage",
@@ -151,7 +155,11 @@
       "title": "Institutul Național al Patrimoniului · Mărțișorul",
       "url": "https://patrimoniu.ro/ro/articles/4zli9mt-em1tfg",
       "note": "Различия в сроках ношения и дальнейшей судьбе нити."
-    }
+    },
+    "vocabulary": [
+      "a purta un mărțișor",
+      "unii…, alții…"
+    ]
   },
   "G.B2.36.o3": {
     "section": "limits",
@@ -162,7 +170,11 @@
       "title": "Совет Европы · CEFR",
       "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
       "note": "Ориентир для обсуждения разных позиций. Данные заседания вымышлены."
-    }
+    },
+    "vocabulary": [
+      "cei intervievați",
+      "dezbatere publică"
+    ]
   },
   "G.B2.05.o1": {
     "section": "formation",
@@ -900,7 +912,11 @@
       "title": "CEFR Companion Volume · Sociolinguistic appropriateness, p. 136",
       "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=136",
       "note": "Регистровая уместность и выбор форм общения в зависимости от адресата."
-    }
+    },
+    "vocabulary": [
+      "păi / oare",
+      "a da cu bâta în baltă"
+    ]
   },
   "G.B2.38.o2": {
     "section": "meaning",
@@ -911,7 +927,11 @@
       "title": "CEFR Companion Volume · Expressing a personal response to creative texts, p. 106",
       "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=106",
       "note": "Обоснованная личная реакция на произведение."
-    }
+    },
+    "vocabulary": [
+      "o aluzie / o ironie",
+      "poanta unei anecdote"
+    ]
   },
   "G.B2.38.o3": {
     "section": "depth",
@@ -922,7 +942,11 @@
       "title": "CEFR Companion Volume · Analysis and criticism of creative texts, p. 107",
       "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=107",
       "note": "Оценка художественного решения с учётом особенностей произведения."
-    }
+    },
+    "vocabulary": [
+      "motivul personajului",
+      "naratorul / punctul de vedere"
+    ]
   },
   "G.B2.23.o1": {
     "section": "formation",

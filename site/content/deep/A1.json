@@ -4892,55 +4892,51 @@
         {
           "prompt": "Как зовут новую участницу?",
           "answers": [
-            "Diana"
+            "Diana",
+            "O cheamă Diana.",
+            "Pe ea o cheamă Diana.",
+            "Ea este Diana.",
+            "Numele ei este Diana."
           ],
-          "frames": [
-            "O cheamă {}.",
-            "Pe ea o cheamă {}.",
-            "Ea este {}.",
-            "Numele ei este {}."
-          ],
-          "explanation": "В начале сообщения девушка представляется сама. Позже она говорит о брате."
+          "explanation": "В начале сообщения девушка представляется сама. Позже она говорит о брате.",
+          "format": "full"
         },
         {
           "prompt": "Из какой страны участница? Назовите страну или ответьте с предлогом.",
           "answers": [
-            "Franța"
+            "Franța",
+            "Din Franța.",
+            "Este din Franța.",
+            "Diana este din Franța.",
+            "Ea este din Franța.",
+            "Diana vine din Franța."
           ],
-          "frames": [
-            "Din {}.",
-            "Este din {}.",
-            "Diana este din {}.",
-            "Ea este din {}.",
-            "Diana vine din {}."
-          ],
-          "explanation": "Страну Диана называет до того, как рассказывает о переезде."
+          "explanation": "Страну Диана называет до того, как рассказывает о переезде.",
+          "format": "full"
         },
         {
           "prompt": "В каком городе Диана живёт сейчас? Назовите город.",
           "answers": [
-            "Alba Iulia"
+            "Alba Iulia",
+            "În Alba Iulia.",
+            "Diana locuiește în Alba Iulia.",
+            "Locuiește în Alba Iulia.",
+            "Acum locuiește în Alba Iulia."
           ],
-          "frames": [
-            "În {}.",
-            "Diana locuiește în {}.",
-            "Locuiește în {}.",
-            "Acum locuiește în {}."
-          ],
-          "explanation": "После слова acum («сейчас») слышно название города из двух слов."
+          "explanation": "После слова acum («сейчас») слышно название города из двух слов.",
+          "format": "full"
         },
         {
           "prompt": "Какое имя брата оставить в списке после диктовки?",
           "answers": [
-            "Victor"
+            "Victor",
+            "Îl cheamă Victor.",
+            "Pe fratele ei îl cheamă Victor.",
+            "Fratele ei se numește Victor.",
+            "Numele lui este Victor."
           ],
-          "frames": [
-            "Îl cheamă {}.",
-            "Pe fratele ei îl cheamă {}.",
-            "Fratele ei se numește {}.",
-            "Numele lui este {}."
-          ],
-          "explanation": "В списке пропустили C. Диана диктует эту букву после I и перед T, поэтому в имени брата шесть букв."
+          "explanation": "В списке пропустили C. Диана диктует эту букву после I и перед T, поэтому в имени брата шесть букв.",
+          "format": "full"
         }
       ],
       "transferScript": "Salut, Daria! Sunt Petru. Te aștept în parc, lângă lac. Sunt aici cu o prietenă. Ea-i Silvia. Are douăzeci de ani și este din Spania. Acum locuiește în Bacău. Acasă vorbește spaniolă cu mama și română cu tata. Azi avem timp până la cinci. Tu unde ești? Ești deja în parc? Bine, venim la intrare. Pe curând!",
@@ -4948,59 +4944,55 @@
         {
           "prompt": "Кто звонит Дарье?",
           "answers": [
-            "Petru"
+            "Petru",
+            "Sună Petru.",
+            "Petru sună.",
+            "Petru o sună pe Daria.",
+            "Este Petru.",
+            "O sună Petru."
           ],
-          "frames": [
-            "Sună {}.",
-            "{} sună.",
-            "{} o sună pe Daria.",
-            "Este {}.",
-            "O sună {}."
-          ],
-          "explanation": "Дарья слышит своё имя в приветствии. Сразу после него звонящий называет себя."
+          "explanation": "Дарья слышит своё имя в приветствии. Сразу после него звонящий называет себя.",
+          "format": "full"
         },
         {
           "prompt": "Как зовут подругу, которую представляют с короткой связкой?",
           "answers": [
-            "Silvia"
+            "Silvia",
+            "Ea este Silvia.",
+            "O cheamă Silvia.",
+            "Prietena lui Petru este Silvia.",
+            "Pe prietena lui Petru o cheamă Silvia."
           ],
-          "frames": [
-            "Ea este {}.",
-            "O cheamă {}.",
-            "Prietena lui Petru este {}.",
-            "Pe prietena lui Petru o cheamă {}."
-          ],
-          "explanation": "После рассказа о подруге звучит Ea-i. За этой короткой формой следует имя девушки."
+          "explanation": "После рассказа о подруге звучит Ea-i. За этой короткой формой следует имя девушки.",
+          "format": "full"
         },
         {
           "prompt": "На каком языке Сильвия говорит с мамой?",
           "answers": [
-            "spaniolă"
+            "spaniolă",
+            "În spaniolă.",
+            "Vorbește spaniolă.",
+            "Cu mama vorbește spaniolă.",
+            "Silvia vorbește spaniolă cu mama.",
+            "Vorbește spaniolă cu mama.",
+            "Cu mama vorbește în spaniolă.",
+            "Vorbește în spaniolă cu mama."
           ],
-          "frames": [
-            "În {}.",
-            "Vorbește {}.",
-            "Cu mama vorbește {}.",
-            "Silvia vorbește {} cu mama.",
-            "Vorbește {} cu mama.",
-            "Cu mama vorbește în {}.",
-            "Vorbește în {} cu mama."
-          ],
-          "explanation": "Сначала Петру называет язык общения с мамой. Второй язык относится к разговору с папой."
+          "explanation": "Сначала Петру называет язык общения с мамой. Второй язык относится к разговору с папой.",
+          "format": "full"
         },
         {
           "prompt": "Куда друзья идут в конце звонка? Передайте место со словом «к».",
           "answers": [
-            "la intrare"
+            "la intrare",
+            "Merg la intrare.",
+            "Ei merg la intrare.",
+            "Vin la intrare.",
+            "Prietenii merg la intrare.",
+            "Petru și Silvia merg la intrare."
           ],
-          "frames": [
-            "Merg {}.",
-            "Ei merg {}.",
-            "Vin {}.",
-            "Prietenii merg {}.",
-            "Petru și Silvia merg {}."
-          ],
-          "explanation": "Сначала они ждут у озера. В конце разговора Петру предлагает подойти ко входу."
+          "explanation": "Сначала они ждут у озера. В конце разговора Петру предлагает подойти ко входу.",
+          "format": "full"
         }
       ]
     },
@@ -32515,58 +32507,54 @@
         {
           "prompt": "Какого цвета сумка Луки? Назовите цвет.",
           "answers": [
-            "verde"
+            "verde",
+            "Geanta este verde.",
+            "Geanta e verde.",
+            "Geanta lui Luca este verde.",
+            "Geanta lui Luca e verde.",
+            "Este verde.",
+            "E verde."
           ],
-          "frames": [
-            "Geanta este {}.",
-            "Geanta e {}.",
-            "Geanta lui Luca este {}.",
-            "Geanta lui Luca e {}.",
-            "Este {}.",
-            "E {}."
-          ],
-          "explanation": "Лука первым называет свою сумку и говорит verde. Второй цвет относится к сумке Аны."
+          "explanation": "Лука первым называет свою сумку и говорит verde. Второй цвет относится к сумке Аны.",
+          "format": "full"
         },
         {
           "prompt": "Какого цвета сумка с яблоками? Повторите цвет в той форме, в которой он прозвучал.",
           "answers": [
-            "roșie"
+            "roșie",
+            "Geanta cu mere e roșie.",
+            "Geanta cu mere este roșie.",
+            "Geanta este roșie.",
+            "Geanta e roșie.",
+            "Este roșie.",
+            "E roșie."
           ],
-          "frames": [
-            "Geanta cu mere e {}.",
-            "Geanta cu mere este {}.",
-            "Geanta este {}.",
-            "Geanta e {}.",
-            "Este {}.",
-            "E {}."
-          ],
-          "explanation": "Яблоки лежат у Аны. Вернитесь мысленно к началу сообщения, где Лука назвал её сумку красной."
+          "explanation": "Яблоки лежат у Аны. Вернитесь мысленно к началу сообщения, где Лука назвал её сумку красной.",
+          "format": "full"
         },
         {
           "prompt": "Что берёт Лука вместо молока? Назовите напиток без артикля.",
           "answers": [
-            "ceai"
+            "ceai",
+            "Luca ia ceai.",
+            "Luca ia ceai în loc de lapte.",
+            "Ia ceai.",
+            "Ia ceai în loc de lapte."
           ],
-          "frames": [
-            "Luca ia {}.",
-            "Luca ia {} în loc de lapte.",
-            "Ia {}.",
-            "Ia {} în loc de lapte."
-          ],
-          "explanation": "Сначала Лука сообщает, что молоко закончилось, а затем заказывает чай. Воду хочет Ана."
+          "explanation": "Сначала Лука сообщает, что молоко закончилось, а затем заказывает чай. Воду хочет Ана.",
+          "format": "full"
         },
         {
           "prompt": "Что хочет пить Ана? Назовите напиток без артикля.",
           "answers": [
-            "apă"
+            "apă",
+            "Ana vrea apă.",
+            "Vrea apă.",
+            "Ana vrea să bea apă.",
+            "Vrea să bea apă."
           ],
-          "frames": [
-            "Ana vrea {}.",
-            "Vrea {}.",
-            "Ana vrea să bea {}.",
-            "Vrea să bea {}."
-          ],
-          "explanation": "В конце записи звучит заказ Аны. Она хочет воду, хотя Лука выбрал другой напиток."
+          "explanation": "В конце записи звучит заказ Аны. Она хочет воду, хотя Лука выбрал другой напиток.",
+          "format": "full"
         }
       ],
       "transferScript": "Salut, Paul! Sunt Maria. Azi ne vedem în curte, la ora patru. Avem două mingi. Mingea albastră e pentru copii, iar mingea neagră e pentru adulți. Tata aduce apă pentru toți. Eu știu să joc tenis, dar azi nu pot. Mă joc cu cei mici. La ora cinci vine și sora mea. Ea aduce suc de mere.",
@@ -32574,59 +32562,55 @@
         {
           "prompt": "Какого цвета мяч для детей? Повторите цвет в той форме, в которой он прозвучал.",
           "answers": [
-            "albastră"
+            "albastră",
+            "Mingea pentru copii este albastră.",
+            "Mingea pentru copii e albastră.",
+            "Mingea e albastră.",
+            "Mingea este albastră.",
+            "E albastră.",
+            "Este albastră."
           ],
-          "frames": [
-            "Mingea pentru copii este {}.",
-            "Mingea pentru copii e {}.",
-            "Mingea e {}.",
-            "Mingea este {}.",
-            "E {}.",
-            "Este {}."
-          ],
-          "explanation": "Сразу после упоминания двух мячей Мария называет синий и говорит, что он предназначен детям."
+          "explanation": "Сразу после упоминания двух мячей Мария называет синий и говорит, что он предназначен детям.",
+          "format": "full"
         },
         {
           "prompt": "Какого цвета мяч для взрослых? Повторите цвет в той форме, в которой он прозвучал.",
           "answers": [
-            "neagră"
+            "neagră",
+            "Mingea pentru adulți e neagră.",
+            "Mingea pentru adulți este neagră.",
+            "Mingea este neagră.",
+            "Mingea e neagră.",
+            "Este neagră.",
+            "E neagră."
           ],
-          "frames": [
-            "Mingea pentru adulți e {}.",
-            "Mingea pentru adulți este {}.",
-            "Mingea este {}.",
-            "Mingea e {}.",
-            "Este {}.",
-            "E {}."
-          ],
-          "explanation": "Во второй части фразы Мария отводит взрослым чёрный мяч. Синий предназначен детям."
+          "explanation": "Во второй части фразы Мария отводит взрослым чёрный мяч. Синий предназначен детям.",
+          "format": "full"
         },
         {
           "prompt": "Во что Мария умеет играть, хотя сегодня не может? Назовите игру.",
           "answers": [
-            "tenis"
+            "tenis",
+            "Maria știe să joace tenis.",
+            "Știe să joace tenis.",
+            "Ea știe să joace tenis."
           ],
-          "frames": [
-            "Maria știe să joace {}.",
-            "Știe să joace {}.",
-            "Ea știe să joace {}."
-          ],
-          "explanation": "После слов об умении Мария называет теннис. Сегодня она будет играть с малышами."
+          "explanation": "После слов об умении Мария называет теннис. Сегодня она будет играть с малышами.",
+          "format": "full"
         },
         {
           "prompt": "Какой напиток принесёт сестра Марии? Повторите название с указанием фрукта.",
           "answers": [
-            "suc de mere"
+            "suc de mere",
+            "Sora Mariei aduce suc de mere.",
+            "Sora ei aduce suc de mere.",
+            "Ea aduce suc de mere.",
+            "Aduce suc de mere.",
+            "Sora Mariei va aduce suc de mere.",
+            "Va aduce suc de mere."
           ],
-          "frames": [
-            "Sora Mariei aduce {}.",
-            "Sora ei aduce {}.",
-            "Ea aduce {}.",
-            "Aduce {}.",
-            "Sora Mariei va aduce {}.",
-            "Va aduce {}."
-          ],
-          "explanation": "Отец приносит воду для всех. В конце Мария говорит отдельно о сестре и яблочном соке."
+          "explanation": "Отец приносит воду для всех. В конце Мария говорит отдельно о сестре и яблочном соке.",
+          "format": "full"
         }
       ]
     },

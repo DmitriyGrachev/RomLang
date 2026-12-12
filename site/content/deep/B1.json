@@ -28785,12 +28785,12 @@
         "familyId": "G.B1.31.control.f15",
         "mode": "control",
         "kind": "gap",
-        "prompt": "На экскурсию больше не берут группы. Посоветуйте друзьям заполнить отдельные анкеты. Начните с «советую вам» в настоящем времени без ударных местоимений.",
+        "prompt": "На экскурсию больше не берут группы. Посоветуйте друзьям заполнить отдельные заявления. Начните с «советую вам» в настоящем времени без ударных местоимений.",
         "context": "___ să completați câte o cerere separată.",
         "answers": [
           "Vă sfătuiesc"
         ],
-        "explanation": "Групповая заявка недоступна, поэтому совет касается отдельной анкеты каждого друга. Обращение ко всем требует формы множественного числа.",
+        "explanation": "Групповая заявка недоступна, поэтому совет касается отдельного заявления каждого друга. Обращение ко всем требует формы множественного числа.",
         "hint": "Учитывайте число людей, которым теперь придётся менять план."
       },
       {
@@ -28859,15 +28859,19 @@
         "familyId": "G.B1.31.control.f22",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Не бронируйте студию до получения цены. Передайте «откладываю решение, пока не узнаю цену» по модели раздела о границах, без подлежащего.",
+        "prompt": "Вы выбираете между двумя студиями. Передайте «откладываю решение, пока не узнаю цену» по модели раздела о границах, без подлежащего. Перед этой фразой добавьте отдельное предложение из одного слова «Колеблюсь» в настоящем времени. Разделите предложения точкой.",
         "context": "___ pentru două ore de înregistrare. Apoi te sun.",
         "answers": [
-          "Amân decizia până aflu prețul",
-          "Amân decizia până când aflu prețul",
-          "Amân decizia până aflu tariful",
-          "Amân decizia până când aflu tariful"
+          "Ezit. Amân decizia până aflu prețul",
+          "Oscilez. Amân decizia până aflu prețul",
+          "Ezit. Amân decizia până când aflu prețul",
+          "Oscilez. Amân decizia până când aflu prețul",
+          "Ezit. Amân decizia până aflu tariful",
+          "Oscilez. Amân decizia până aflu tariful",
+          "Ezit. Amân decizia până când aflu tariful",
+          "Oscilez. Amân decizia până când aflu tariful"
         ],
-        "explanation": "В первой части решение явно отложено. Во второй названо событие, после которого можно будет обсудить бронирование студии.",
+        "explanation": "Сначала вы прямо выражаете сомнение. В первой части решение явно отложено. Во второй названо событие, после которого можно будет обсудить бронирование студии.",
         "hint": "Собеседнику нужно знать, каких сведений вы ждёте."
       },
       {
@@ -28910,7 +28914,8 @@
         "prompt": "Друг собирался купить билет в кассе, но она закрылась. Вставьте «советую тебе запросить» по модели совета другу из таблицы, без ударных местоимений.",
         "context": "___ un bilet electronic.",
         "answers": [
-          "Te sfătuiesc să ceri"
+          "Te sfătuiesc să ceri",
+          "Te sfătuiesc să soliciți"
         ],
         "explanation": "Закрытая касса меняет способ покупки. Запросить электронный билет предстоит другу, поэтому после совета следует форма для одного собеседника.",
         "hint": "Кто теперь должен обратиться за билетом?"
@@ -28976,7 +28981,7 @@
           "Sunt hotărâtă să mă întorc",
           "Sunt hotărâtă să mă reîntorc"
         ],
-        "explanation": "Дана заявляет о твёрдом намерении сейчас. В обеих версиях возвращение относится к самой говорящей, а прилагательное согласовано с ней.",
+        "explanation": "Дана заявляет о твёрдом намерении сейчас. Во всех вариантах возвращение относится к самой говорящей, а прилагательное согласовано с ней.",
         "hint": "Отразите переход от мечты к решимости женщины."
       },
       {
@@ -28985,15 +28990,23 @@
         "familyId": "G.B1.31.retention.f22",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Вас зовут на фестиваль в два разных дня. Передайте «откладываю выбор, пока не получу ответ» от руководителя по модели отсрочки из таблицы, без подлежащего.",
+        "prompt": "Вас зовут на фестиваль в два разных дня. Передайте «откладываю выбор, пока не получу ответ» от руководителя по модели отсрочки из таблицы, без подлежащего. Перед этой фразой добавьте отдельное предложение из одного слова «Колеблюсь» в настоящем времени. Разделите предложения точкой.",
         "context": "___ de la șeful meu.",
         "answers": [
-          "Amân alegerea până primesc un răspuns",
-          "Amân alegerea până când primesc un răspuns",
-          "Amân alegerea până primesc răspuns",
-          "Amân alegerea până când primesc răspuns"
+          "Ezit. Amân alegerea până primesc un răspuns",
+          "Oscilez. Amân alegerea până primesc un răspuns",
+          "Ezit. Amân alegerea până când primesc un răspuns",
+          "Oscilez. Amân alegerea până când primesc un răspuns",
+          "Ezit. Amân alegerea până primesc răspuns",
+          "Oscilez. Amân alegerea până primesc răspuns",
+          "Ezit. Amân alegerea până când primesc răspuns",
+          "Oscilez. Amân alegerea până când primesc răspuns",
+          "Ezit. Amân alegerea până primesc răspunsul",
+          "Oscilez. Amân alegerea până primesc răspunsul",
+          "Ezit. Amân alegerea până când primesc răspunsul",
+          "Oscilez. Amân alegerea până când primesc răspunsul"
         ],
-        "explanation": "Выбор дня зависит от ответа руководителя. Слушатель понимает и причину паузы, и момент, когда стоит снова обсудить фестиваль.",
+        "explanation": "Сначала вы прямо выражаете сомнение. Выбор дня зависит от ответа руководителя. Слушатель понимает и причину паузы, и момент, когда стоит снова обсудить фестиваль.",
         "hint": "Вы пока не можете подтвердить ни одну дату."
       },
       {
@@ -29112,7 +29125,7 @@
       "reply": {
         "button": "Выслушать коллегу",
         "text": "Acasă la mine e prea mult zgomot. Am găsit o sală gratuită, dar încă nu știu dacă are microfoane.",
-        "prompt": "Посоветуйте коллеге, что уточнить после смены помещения. Отложите окончательный выбор до ответа и укажите, чего ждёте."
+        "prompt": "Посоветуйте коллеге, что уточнить после смены помещения. Скажите, между какими вариантами вы колеблетесь. Отложите окончательный выбор до ответа и укажите, чего ждёте."
       },
       "rubric": [
         {
@@ -29139,7 +29152,7 @@
     },
     "listening": {
       "title": "Как меняются договорённости",
-      "script": "Salut, Dan! Tocmai am ieșit de la ședința corului. Îți las un mesaj, fiindcă știu că vrei să anunți repetiția în seara asta. După părerea Ioanei, ar fi bine să cântăm în curtea școlii. Eu sunt de acord cu ziua pe care a ales-o, dar în curte se aud mașinile de pe stradă. Propun să repetăm în bibliotecă. Am vorbit cu directorul și ne lasă să intrăm după ora cinci. Problema e că acolo nu avem pian. Vlad e hotărât să aducă o chitară de acasă. Eu încă ezit. Înainte să alegem locul, vreau să vorbesc cu dirijoarea. O sun mâine dimineață și te anunț imediat ce îmi răspunde. Până atunci, te sfătuiesc să trimiți doar data repetiției. Ar fi păcat să vină jumătate din cor la școală și cealaltă jumătate la bibliotecă.",
+      "script": "Salut, Dan! Tocmai am ieșit de la ședința corului. Îți las un mesaj, fiindcă știu că vrei să anunți repetiția în seara asta. Colega noastră Ioana propune să cântăm în curtea școlii. Eu sunt de acord cu ziua pe care a ales-o, dar în curte se aud mașinile de pe stradă. Propun să repetăm în bibliotecă. Am vorbit cu directorul și ne lasă să intrăm după ora cinci. Problema e că acolo nu avem pian. Vlad e hotărât să aducă o chitară de acasă. Eu încă ezit. Înainte să alegem locul, vreau să vorbesc cu dirijoarea. O sun mâine dimineață și te anunț imediat ce îmi răspunde. Până atunci, te sfătuiesc să trimiți doar data repetiției. Ar fi păcat să vină jumătate din cor la școală și cealaltă jumătate la bibliotecă.",
       "questions": [
         {
           "prompt": "Кто предложил школьный двор? Назовите имя.",
@@ -29173,9 +29186,7 @@
           ],
           "frames": [
             "Vlad e hotărât să aducă {}.",
-            "Vlad va aduce {}.",
-            "Vlad este hotărât să aducă {}.",
-            "Va aduce {}."
+            "Vlad este hotărât să aducă {}."
           ],
           "explanation": "Влад готов принести из дома гитару. Фортепиано упомянуто как отсутствующий инструмент."
         },
@@ -32014,7 +32025,7 @@
       },
       {
         "ro": "Mi-a spus „fetițo” în ședință, deși conduc echipa.",
-        "ru": "Он обратился ко мне на совещании со словами «девочка моя», хотя я руковожу командой.",
+        "ru": "Он обратился ко мне на совещании со словами «девочка», хотя я руковожу командой.",
         "why": "Руководительница отмечает несоответствие между своей ролью и обращением, которое показалось ей снисходительным."
       }
     ],
@@ -32053,7 +32064,7 @@
         },
         "right": {
           "ro": "Mi-a spus „fetițo” în ședință, deși conduc echipa.",
-          "ru": "Он обратился ко мне на совещании со словами «девочка моя», хотя я руковожу командой.",
+          "ru": "Он обратился ко мне на совещании со словами «девочка», хотя я руковожу командой.",
           "why": "Руководительница отмечает несоответствие между своей ролью и обращением, которое показалось ей снисходительным."
         },
         "why": "Сравните, кто дал говорящему право на близость. На совещании такого согласия у коллеги не было."
@@ -32276,7 +32287,7 @@
         "answers": [
           "sincere condoleanțe"
         ],
-        "explanation": "Семье адресовано уважительное vă. Слова sincere condoleanțe называют соболезнование и позволяют закончить записку, не задавая семье вопросов.",
+        "explanation": "Здесь vă обращено сразу ко всем членам семьи. Слова sincere condoleanțe называют соболезнование и позволяют закончить записку, не задавая семье вопросов.",
         "hint": "Учитывайте, кому адресована записка и почему вы пишете именно сейчас."
       },
       {
@@ -32313,7 +32324,7 @@
         "familyId": "G.B1.32.control.f33",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Знакомая рассказала, что её сад побило градом. Вставьте три слова в начале обычной формулы «мне жаль», с полным местоимением.",
+        "prompt": "Знакомая рассказала, что её сад побило градом. Вставьте три слова в начале обычной формулы «мне жаль», с отдельным местоимением без сокращения.",
         "context": "___ că grindina ți-a distrus grădina.",
         "answers": [
           "Îmi pare rău"
@@ -32341,7 +32352,7 @@
         "familyId": "G.B1.32.control.f71",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Свидетель осуждает обман пожилого клиента. Вставьте один глагол из главы со значением «вызывает отвращение».",
+        "prompt": "Свидетель узнал, как обманули пожилого клиента. Он не хочет даже слышать об этих людях. Выберите глагол из разбора двух реакций в поездке, который выражает нравственную оценку поступка.",
         "context": "Mă ___ felul în care l-au păcălit pe client.",
         "answers": [
           "dezgustă"
@@ -32358,9 +32369,10 @@
         "prompt": "В разговоре с подругой скажите, что новый тренер вам не очень симпатичен. Дополните мягкое отрицание наречием меры и прилагательным из раздела о симпатии.",
         "context": "Antrenorul nou nu îmi este ___, dar îmi explică bine exercițiile.",
         "answers": [
-          "prea simpatic"
+          "prea simpatic",
+          "foarte simpatic"
         ],
-        "explanation": "Слово prea делает отрицание сдержанным, а мужская форма относится к тренеру. Отдельно отмечено, что он хорошо объясняет упражнения.",
+        "explanation": "Наречия prea и foarte перед прилагательным позволяют сдержанно сказать, что тренер не очень нравится. Его умение объяснять вы оцениваете отдельно.",
         "hint": "Сохраните обе стороны впечатления от знакомства с тренером."
       },
       {
@@ -32482,7 +32494,7 @@
         "familyId": "G.B1.32.retention.f71",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "В автобусе после крутых поворотов вас тошнит. Ответьте о физическом состоянии двумя словами, используя краткую форму с дефисом и существительное.",
+        "prompt": "После нескольких поворотов в автобусе вы бледнеете и просите пакет. Передайте реакцию пассажира двумя словами из главы, используя краткую форму с дефисом и существительное.",
         "context": "___ din cauza curbelor. Putem face o pauză?",
         "answers": [
           "Mi-e greață"
@@ -32740,19 +32752,19 @@
           "explanation": "Сильвии становится дурно на серпантине. В этой части сообщения она говорит о самочувствии в дороге."
         },
         {
-          "prompt": "Что прочитали вслух без разрешения Сильвии? Назовите предмет с неопределённым артиклем, можно добавить, откуда его достали.",
+          "prompt": "Ce anume a dezgustat-o pe Silvia? Назовите поступок четырьмя словами, начните с существительного «чтение» и укажите, чего не спросили у Сильвии.",
           "answers": [
-            "o scrisoare",
-            "o scrisoare din rucsacul ei"
+            "citirea scrisorii fără permisiune",
+            "citirea scrisorii fără voie",
+            "citirea scrisorii fără acord",
+            "citirea scrisorii fără aprobare"
           ],
           "frames": [
-            "Cineva a citit {}.",
-            "Cineva a citit cu voce tare {}.",
-            "Au citit {}.",
-            "A fost citită {}.",
-            "A citit cu voce tare {}."
+            "Pe Silvia a dezgustat-o {}.",
+            "A dezgustat-o {}.",
+            "{} a dezgustat-o pe Silvia."
           ],
-          "explanation": "Письмо из рюкзака прочитали вслух. Отвращение Сильвии вызвал именно этот поступок в прошлой поездке."
+          "explanation": "В дороге Сильвию укачивает. Отвращение вызвало другое событие. Кто-то прочёл её письмо вслух, не спросив разрешения владелицы."
         },
         {
           "prompt": "Какой транспорт в итоге выбрала Сильвия? Дайте название с определённым артиклем.",
@@ -38036,10 +38048,11 @@
         "familyId": "G.B1.33.control.f38",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Сегодня вторник. Посылку доставят через двое суток. Адресат ждёт её в пятницу. Впишите правильный день недели.",
-        "context": "Vine vineri? — Nu, coletul ajunge ___.",
+        "prompt": "Сегодня вторник. Посылку доставят через двое суток. Адресат ждёт её в пятницу. Исправьте день оборотом противопоставления из таблицы, назвав сначала ошибочный день, потом верный. Четыре слова без глагола.",
+        "context": "Coletul ajunge vineri? — ___.",
         "answers": [
-          "joi"
+          "Nu vineri, ci joi",
+          "Nu vineri,ci joi"
         ],
         "hint": "Проверьте обещанный срок по календарю.",
         "explanation": "От вторника до четверга проходят двое суток. Пятница добавила бы лишний день к обещанному сроку доставки."
@@ -38050,13 +38063,13 @@
         "familyId": "G.B1.33.control.f41",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Забыли слово «электричка». Друг угадывает автобус. Сравните с поездом из таблицы, сохранив отличие. Введите одно название без артикля.",
-        "context": "Un autobuz? — Nu, seamănă cu un ___, dar are doar două vagoane și circulă pe șine între oraș și satele din jur.",
+        "prompt": "У туристического экипажа несколько вагончиков. Сравните его с транспортом из таблицы, который ходит по рельсам. Напишите четыре слова, начав с глагола сходства из главы, без подлежащего, с неопределённым артиклем.",
+        "context": "Un autobuz? — Nu, ___, dar are roți de cauciuc și merge pe stradă, fără șine.",
         "answers": [
-          "tren"
+          "seamănă cu un tren"
         ],
         "hint": "Выберите близкий образ по тому, где проложен путь.",
-        "explanation": "Вагоны и рельсы помогают выбрать поезд для сравнения. Короткий состав и пригородный маршрут уточняют, что именно нужно пассажиру."
+        "explanation": "У туристического экипажа есть вагончики, как у поезда. Сравнение передаёт это сходство, а упоминание резиновых колёс показывает, чем он отличается от поезда."
       },
       {
         "id": "G.B1.33.control.f52",
@@ -38092,10 +38105,11 @@
         "familyId": "G.B1.33.control.f53",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Тезис учителя «В портфеле есть чем писать». Приведите пример из таблицы, который оставляет след графитом. Одно слово без артикля.",
-        "context": "În ghiozdan am, de exemplu, un ___.",
+        "prompt": "Подкрепите утверждение примером. Выберите из таблицы предмет с графитовым стержнем. Начните со связки «например» из главы и добавьте предмет с неопределённым артиклем. Четыре слова.",
+        "context": "În ghiozdan am ceva de scris, ___.",
         "answers": [
-          "creion"
+          "de exemplu un creion",
+          "de exemplu, un creion"
         ],
         "hint": "Сопоставьте назначение предмета и материал его стержня.",
         "explanation": "Тетрадь даёт поверхность для записи, а ручка пишет чернилами. Условию о графите отвечает карандаш, конкретный пример письменной принадлежности."
@@ -38106,8 +38120,8 @@
         "familyId": "G.B1.33.control.f62",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Вы предложили записать адрес карандашом. Коллега возразил, что грифель сломан. Предложите шариковую ручку одним словом из таблицы с артиклем.",
-        "context": "Mina s-a rupt. — Atunci scrie adresa cu ___.",
+        "prompt": "Для подписи предложили карандаш. Учтите возражение коллеги. Вставьте одно название письменной принадлежности из таблицы с чернилами, с определённым артиклем.",
+        "context": "Mina s-a rupt. — Atunci ia ___ în loc de creion.",
         "answers": [
           "pixul"
         ],
@@ -38153,13 +38167,13 @@
         "familyId": "G.B1.33.control.link",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Восстановите связь предложений одним личным местоимением в роли подлежащего. Оно заменяет имя девочки.",
-        "context": "Irina a adus florile. ___ le-a pus pe masă.",
+        "prompt": "Восстановите предложение между двумя фразами. Возьмите глагол «поставить» в perfect compus от лица Ирины, без местоимения, укажите, сколько нужно ваз. Четыре слова, без указания места.",
+        "context": "Irina a adus flori. ___ În prima a pus trandafirii, iar în cealaltă, lalelele.",
         "answers": [
-          "ea"
+          "A pus două vaze."
         ],
-        "hint": "Отделите исполнителя действия от того, что положили на стол.",
-        "explanation": "На стол поставили цветы, а действие совершила Ирина. Возвращаемся к единственному числу женского рода, сохраняя исполнителя в обеих фразах."
+        "hint": "Найдите в последней фразе два указания на предметы, о которых ещё не говорилось.",
+        "explanation": "Слова prima и cealaltă отсылают к двум разным вазам. Их нужно ввести в рассказ до того, как Ирина распределит цветы."
       },
       {
         "id": "G.B1.33.retention.f38",
@@ -38167,12 +38181,13 @@
         "familyId": "G.B1.33.retention.f38",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Репетиция назначена на день перед средой. Актёр записал четверг. Вставьте верный день недели в поправку.",
-        "context": "Joi repetăm? — Nu, repetăm ___.",
+        "prompt": "Репетиция назначена на день перед средой. Актёр записал четверг. Исправьте его. Введите четыре слова по модели противопоставления, сначала ошибочный день, затем правильный, без глагола.",
+        "context": "Joi repetăm? — ___.",
         "answers": [
-          "marți"
+          "Nu joi, ci marți",
+          "Nu joi,ci marți"
         ],
-        "hint": "Проверьте направление отсчёта от выходного дня.",
+        "hint": "Отсчитайте один день назад от указанного дня недели.",
         "explanation": "Репетиция предшествует среде. Четверг следует за ней, поэтому в ответе нужно перенести встречу на вторник."
       },
       {
@@ -38181,10 +38196,10 @@
         "familyId": "G.B1.33.retention.f41",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Вместо блокнота вам показывают книгу. Сравните нужный предмет с тетрадью из таблицы и уточните размер. Одно существительное без артикля.",
-        "context": "O carte? — Mai degrabă seamănă cu un ___, dar încape în buzunar.",
+        "prompt": "Вместо блокнота вам показывают книгу. Сравните блокнот с бумажной принадлежностью из таблицы, в которой делают записи. Вставьте глагол сходства с предлогом, артиклем и существительным, всего четыре слова.",
+        "context": "O carte? — Mai degrabă ___, dar încape în buzunar.",
         "answers": [
-          "caiet"
+          "seamănă cu un caiet"
         ],
         "hint": "Ищите сходство с предметом, в котором делают записи.",
         "explanation": "Книга предназначена для чтения. Тетрадь передаёт сходство по назначению, а упоминание кармана уточняет небольшой размер блокнота."
@@ -38223,10 +38238,11 @@
         "familyId": "G.B1.33.retention.f53",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Друг утверждает, что можно поехать на общественном транспорте. Приведите пример из таблицы с маршрутом по улицам и остановками у тротуара. Введите одно слово с артиклем.",
-        "context": "Putem lua, de exemplu, ___ până la piață.",
+        "prompt": "Ответьте на предложение ехать общественным транспортом. Вставьте «например» из таблицы и назовите городской транспорт из неё, который останавливается у тротуара. Три слова с определённым артиклем.",
+        "context": "Putem lua ___ până la piață.",
         "answers": [
-          "autobuzul"
+          "de exemplu autobuzul",
+          "de exemplu, autobuzul"
         ],
         "hint": "Убедитесь, что выбранный вид транспорта подходит для описанных остановок.",
         "explanation": "Поезд тоже перевозит пассажиров, но для поездки от тротуара к рынку подходит автобус. В реплике называем его с артиклем."
@@ -38237,7 +38253,7 @@
         "familyId": "G.B1.33.retention.f62",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Для рисунка предложили ручку. Ученик возразил, что хочет стирать линии. Предложите простой карандаш одним словом из таблицы с артиклем.",
+        "prompt": "Ученик возражает против ручки. Выберите из таблицы другой инструмент, который позволит выполнить его просьбу. Введите только существительное с определённым артиклем.",
         "context": "Vreau să pot șterge liniile. — Atunci desenează cu ___.",
         "answers": [
           "creionul"
@@ -38266,7 +38282,7 @@
         "mode": "retention",
         "kind": "choice",
         "prompt": "Верните фрагмент путевой заметки между прибытием и описанием вида.",
-        "context": "Am ajuns la hotel. ___ De acolo vedeam tot orașul de sus.",
+        "context": "Am ajuns la hotel. ___ De pe acea terasă vedeam tot orașul.",
         "answers": [
           "Am urcat pe terasa de pe acoperiș."
         ],
@@ -38341,7 +38357,7 @@
         {
           "key": "organisation",
           "label": "Связность",
-          "description": "Моя вставка вводит участников, на которых указывает следующая фраза. Я объяснил, почему отверг другую."
+          "description": "Моя вставка называет две команды, на которые указывает следующая фраза. Я объяснил, почему отверг другую вставку."
         },
         {
           "key": "range",
@@ -38495,7 +38511,8 @@
             "În locul brutăriei este acum o {}.",
             "În locul brutăriei era o {}.",
             "Acum este o {}.",
-            "În locul brutăriei este o {}."
+            "În locul brutăriei este o {}.",
+            "Acum acolo este o {}."
           ],
           "explanation": "На месте пекарни оказался книжный магазин, перед которым сделали снимок."
         },
@@ -40214,12 +40231,12 @@
         "mode": "practice",
         "kind": "gap",
         "prompt": "Вставьте глагол «подозревает» или «подтверждает» из словаря в настоящем времени.",
-        "context": "Mara spune că poate i-a luat cineva bicicleta, dar încă o caută. Mara ___ un furt.",
+        "context": "Mara crede că cineva i-a furat bicicleta, dar nu are dovezi. Mara ___ un furt.",
         "answers": [
           "suspectează"
         ],
         "hint": "Как сама Мара оценивает свою версию?",
-        "explanation": "Мара ещё ищет велосипед и допускает разные объяснения пропажи. Уверенный глагол превратил бы её предположение в установленную кражу."
+        "explanation": "Мара считает, что велосипед украли, но доказательств у неё нет. Слово suspectează передаёт её подозрение, не превращая версию в установленный факт."
       },
       {
         "id": "G.B1.35.practice.f34",
@@ -40289,7 +40306,7 @@
           "voluntarii"
         ],
         "hint": "Проверьте ограничение доступа накануне общего открытия.",
-        "explanation": "Посетителей пускают с четверга. Днём раньше вход разрешён только волонтёрам, и в тексте эта группа названа с артиклем."
+        "explanation": "Днём раньше вход разрешён только волонтёрам. В тексте стоит voluntari без артикля. В самостоятельном ответе укажите конкретную группу словом voluntarii."
       },
       {
         "id": "G.B1.35.practice.voice",
@@ -40484,7 +40501,7 @@
         "mode": "retention",
         "kind": "gap",
         "prompt": "Передайте версию о краже инструмента с указанием источника. Вставьте название профессии из текста в дательном падеже с артиклем.",
-        "context": "Mecanicul spune că a fost un furt. Vecinul a auzit un zgomot, dar habar n-are ce s-a întâmplat. Potrivit ___, ar fi vorba despre un furt.",
+        "context": "Mecanicul spune că i s-a furat o unealtă. Vecinul a auzit un zgomot, dar habar n-are ce s-a întâmplat. Potrivit ___, ar fi vorba despre un furt.",
         "answers": [
           "mecanicului"
         ],
@@ -40497,13 +40514,14 @@
         "familyId": "G.B1.35.retention.f34",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Оставьте измерение без изменений и введите своё мнение трёхсловной формулой «по моему мнению» из словаря.",
-        "context": "Turul a durat o oră. ___, a fost prea scurt.",
+        "prompt": "Сохраните факт. Добавьте оценку длительности от себя в прошедшем времени. Начните со слов «мне показался» с a părea и выберите «слишком коротким» или «слишком длинным». Всего пять слов, включая слово с дефисом.",
+        "context": "Turul a durat o oră. ___.",
         "answers": [
-          "după părerea mea"
+          "Mi s-a părut prea scurt",
+          "Mi s-a părut prea lung"
         ],
         "hint": "Может ли другой посетитель согласиться с длительностью и возразить по поводу впечатления?",
-        "explanation": "Час обозначает измеренную продолжительность экскурсии. Суждение о том, что этого мало, автор берёт на себя при помощи вводного оборота."
+        "explanation": "Длительность в один час остаётся фактом. Одному посетителю этого мало, другому много. Форма mi s-a părut связывает оценку с вашим впечатлением."
       },
       {
         "id": "G.B1.35.retention.f48",
@@ -40535,7 +40553,7 @@
       }
     ],
     "writing": {
-      "prompt": "Напишите по-румынски заметку для школьной газеты. Исправьте заголовок по бюллетеню, укажите, где уже произошло наводнение и что лишь прогнозируют. Найдите время следующего выпуска и адресатов печатной версии. Добавьте своё мнение о расписании. Проверьте текст по критериям.",
+      "prompt": "Напишите по-румынски заметку для школьной газеты. Исправьте заголовок по бюллетеню, укажите, где уже произошло наводнение и что лишь прогнозируют. Укажите время этого и следующего выпусков и адресатов печатной версии. Добавьте своё мнение о расписании. Проверьте текст по критериям.",
       "transferPrompt": "Составьте по-румынски сводку для участников ярмарки. Укажите, кто сообщил о возможной краже и что видел сам. Сопоставьте показания с журналом. Оцените удобство цифровой службы, назовите подтверждённое действие и объясните, чего нельзя узнать по отметке.",
       "targetWords": [
         120,
@@ -40579,7 +40597,7 @@
         {
           "key": "task",
           "label": "Точность",
-          "description": "В заголовке затоплено только одно село, указаны адресаты и время выпуска."
+          "description": "В заголовке точно переданы место и масштаб подтопления без преувеличения. Названы адресаты печатной версии."
         },
         {
           "key": "organisation",
@@ -40594,7 +40612,7 @@
         {
           "key": "accuracy",
           "label": "Формы",
-          "description": "Согласованы слова о возможных дождях и сохранено время наблюдения."
+          "description": "Согласованы слова о возможных дождях. Сохранены время выпуска и время следующего бюллетеня."
         }
       ],
       "transferRubric": [
@@ -42732,13 +42750,13 @@
         "familyId": "G.B1.34.control.f75",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Сформулируйте условие возвращения доверия организатору. Вставьте «доверие к тебе» тремя словами после выражения возможности.",
-        "context": "Dacă îmi arăți chitanțele azi, pot avea iar ___.",
+        "prompt": "Вы обращаетесь к Раду на «ты». Выберите предложение, позволяющее проверить оплату и вернуть доверие. Впишите два слова из выбранной реплики, изменив глагол на настоящее время для собеседника.",
+        "context": "Radu spune că a plătit tot. Casierul spune că lipsesc bani. Radu îmi propune să schimbe data sau să-mi arate chitanțele. Dacă îmi ___ azi, pot avea iar încredere în tine.",
         "answers": [
-          "încredere în tine"
+          "arăți chitanțele"
         ],
-        "explanation": "Квитанции позволят проверить обещание. После существительного, обозначающего доверие, собеседника вводит предлог, за которым следует ударное местоимение.",
-        "hint": "Укажите человека, отношения с которым могут восстановиться."
+        "explanation": "Изменение даты не объяснит расхождение в сумме. Квитанции позволят проверить платёж, поэтому, обращаясь к Раду, вы просите его показать эти документы.",
+        "hint": "Какое предложение позволит проверить противоречивые сведения об оплате?"
       },
       {
         "id": "G.B1.34.control.f76",
@@ -42776,7 +42794,7 @@
         "mode": "control",
         "kind": "gap",
         "prompt": "Восстановите оставшийся вопрос деловой переписки. Впишите одно вопросительное слово, чтобы узнать недостающую деталь.",
-        "context": "1. Bună ziua! Vă rog să precizați data și persoana responsabilă de montaj. 2. Venim pe 12 mai. 3. Confirmăm ziua și adresa din contract. → ___ vine pentru montaj?",
+        "context": "1. Bună ziua! Vă rog să precizați data și persoana responsabilă de montaj. 2. Venim pe 12 mai. 3. Confirmăm ziua și adresa din contract. → ___ răspunde de montaj?",
         "answers": [
           "cine"
         ],
@@ -42823,11 +42841,11 @@
         "familyId": "G.B1.34.retention.t21",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "После обмена дежурствами укажите день открытия мастерской и имя ответственного. Введите два слова по-румынски через пробел в порядке пропусков.",
-        "context": "Dora: Ion deschide atelierul, Eva primește materialele. Își schimbă sarcinile între ei. Livrarea rămâne miercuri, dar deschidem cu două zile înainte. → ___ deschide ___ atelierul.",
+        "prompt": "После обмена дежурствами укажите имя ответственного и день открытия мастерской. Введите два слова по-румынски через пробел в порядке пропусков.",
+        "context": "Dora: Ion deschide atelierul, Eva primește materialele. Își schimbă sarcinile între ei. Livrarea rămâne miercuri, dar deschidem cu două zile înainte. → ___ deschide atelierul ___.",
         "answers": [
-          "luni Eva",
-          "luni, Eva"
+          "Eva luni",
+          "Eva, luni"
         ],
         "explanation": "Приём материалов остаётся на среду. Открывать теперь Еве, и для этого нужно отсчитать два дня назад от доставки.",
         "hint": "Проверьте направление сдвига относительно даты поставки."
@@ -42957,7 +42975,7 @@
         "mode": "retention",
         "kind": "gap",
         "prompt": "На планёрке вас сбили с мысли. Восстановите «как я говорил» и «передаю тебе слово» по моделям главы. Два слова и три слова подряд через пробел, без явного подлежащего.",
-        "context": "— Mai avem… — Cine aduce vopseaua? — Lasă-mă puțin. ___, mai avem un perete de reparat. Sorin, ___.",
+        "context": "— Mai avem… — Cine aduce vopseaua? — O clipă, încă nu am terminat. ___, mai avem un perete de reparat. Sorin, ___.",
         "answers": [
           "cum spuneam îți dau cuvântul",
           "cum spuneam, îți dau cuvântul",
@@ -43138,7 +43156,7 @@
           ],
           "frames": [
             "Dana a propus să mutăm partea practică {}.",
-            "Partea practică va avea loc {}.",
+            "Dana a propus ca partea practică să aibă loc {}.",
             "Dana a propus să lucreze {}."
           ],
           "explanation": "Дана вернулась к предложению работать во дворе, где можно отмыть столы."

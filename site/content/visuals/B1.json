@@ -3203,7 +3203,7 @@
           {
             "id": "seen",
             "label": "Замер",
-            "text": "Apa a urcat cu doi centimetri.",
+            "text": "Dimineață, apa a urcat cu doi centimetri.",
             "lang": "ro",
             "note": "Измерено изменение уровня.",
             "tone": "actor"
@@ -3219,7 +3219,7 @@
           {
             "id": "gap",
             "label": "Вопрос",
-            "text": "Cu cât va urca?",
+            "text": "Dacă apa va urca, cu cât va crește nivelul?",
             "lang": "ro",
             "note": "Точная величина не названа.",
             "tone": "link"
@@ -3260,7 +3260,7 @@
           {
             "id": "seen",
             "label": "Наблюдение",
-            "text": "Ospătarul a văzut un scaun gol.",
+            "text": "Ospătarul a văzut un scaun gol. Geanta de pe el a dispărut.",
             "lang": "ro",
             "note": "Официант видел пустой стул.",
             "tone": "actor"

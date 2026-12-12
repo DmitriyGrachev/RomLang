@@ -33825,7 +33825,7 @@
           ],
           "frames": [
             "Dan exprimă {}.",
-            "Exclamarea exprimă {}.",
+            "Exclamația exprimă {}.",
             "Exprimă {}.",
             "Este vorba de {}."
           ],
@@ -33876,7 +33876,7 @@
           ],
           "frames": [
             "Ana exprimă {}.",
-            "Exclamarea exprimă {}.",
+            "Exclamația exprimă {}.",
             "Exprimă {}.",
             "Este vorba de {}."
           ],
@@ -35656,7 +35656,7 @@
         "familyId": "G.A2.34.control.f20",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Сколько стаканов не хватает? Попросите выслать недостающее. Вставьте четыре слова, начиная с указательной формы перед числительным и заканчивая неизменяемым словом «недостающие». Am comandat șase pahare, dar am primit patru. Vă rog să trimiteți ___.",
+        "prompt": "Сколько стаканов не хватает? Попросите выслать недостающее. Вставьте четыре слова, начиная с указательной формы перед числительным и заканчивая неизменяемым словом «недостающие». Am comandat șase pahare, dar am primit patru. Îmi puteți trimite ___?",
         "answers": [
           "cele două pahare lipsă"
         ],

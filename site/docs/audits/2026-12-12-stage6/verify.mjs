@@ -87,6 +87,9 @@ for (const [id, {after, topics}] of added) {
     const old = planned.find(r => r[0] === topic);
     assert.deepEqual([code, priority, name, before, now, chapter, range, suffix],
       [topic, old.at(-1), old[2], old[11], 'ПОЛНО', id, (2*i+1) + '–' + (2*i+2), topic.toLowerCase()]);
+    const word = c.vocabulary[i];
+    assert.ok(word?.ro && word.ru, topic);
+    assert.ok(coverageLink(id + '.' + goal).vocabulary.includes(word.ro), topic + ' vocabulary');
     const pair = c.examples.slice(2*i, 2*i+2);
     assert.equal(new Set(pair.map(x => x.ro)).size, 2, topic);
     assert.ok(pair.every(ex => ex.ro && ex.ru && ex.why), topic);

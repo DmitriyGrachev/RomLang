@@ -5860,7 +5860,7 @@
         "title": "Что означает «за» на слушаниях",
         "body": [
           "Русское «за» может указывать и на срок, и на поддержку. За три дня собрали ответы — în trei zile. Выступили за перенос — s-au pronunțat pentru amânare. Если в протоколе указано только число присутствующих, из него нельзя вывести число голосов за предложение. Различайте prezență, то есть присутствие, и vot, то есть голос. Уточните также, кого считают. Десять подписей на одном письме и десять писем от одного автора дают разную картину.",
-          "Ещё одна ловушка связана с русским «совет». Местный орган называется consiliu, а совет другу — sfat. Выступая на учебных слушаниях, начните с того, что предложил совет, затем приведите данные и задайте вопрос. Вежливое Ați putea preciza открывает просьбу об уточнении. После câți назовите людей, после câte можно сосчитать ответы. Так собеседнику проще понять, какие сведения нужны для проверки его вывода."
+          "Ещё одна ловушка связана с русским «совет». Местный орган называется consiliu, а совет другу — sfat. Выступая на учебных слушаниях, начните с того, что предложил совет, затем приведите данные и задайте вопрос. Вежливое Ați putea preciza открывает просьбу об уточнении. Выберите форму вопросительного слова по роду существительного во множественном числе. Сравните câți locuitori, câte persoane и câte răspunsuri. Первые два вопроса касаются людей, но у существительных разный род. Так собеседнику проще понять, какие сведения нужны для проверки его вывода."
         ]
       },
       {
@@ -6127,8 +6127,8 @@
     "ruleReferences": [
       {
         "title": "Parlamentul Republicii Moldova · Declarația de Independență",
-        "url": "https://presedinte.md/app/webroot/Constitutia_RM/Constitutia_RM_EN.pdf#page=9",
-        "note": "С. 9–14, официальный английский перевод. Место и дата в конце документа."
+        "url": "https://constcourt.md/public/files/file/Baza%20legala/Declaratia_rom.pdf",
+        "note": "Закон № 691-XII и приложенная декларация на румынском языке. В конце закона указаны место и дата принятия."
       },
       {
         "title": "Senatul României · Constituția din 1991",
@@ -6461,12 +6461,13 @@
         "familyId": "G.B2.36.control.t32",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Куратор сравнивает решение международного комитета о весенних приметах и слова дедушки о подарке. Укажите организацию, чьё решение подтверждает подпись, аббревиатурой латиницей. Sursa informației despre prima barză este ___.",
+        "prompt": "Куратор хочет подписать изображение аиста как примету для снятия нити. Какая из двух записей это подтверждает? Впишите порядковое числительное словами. Informația provine din ___ sursă.",
         "answers": [
-          "UNESCO"
+          "a doua"
         ],
         "explanation": "Аист фигурирует среди примет в решении межправительственного комитета ЮНЕСКО. Рассказ о подарке не подтверждает, когда снимали нить.",
-        "hint": "Чья публикация перечисляет несколько наблюдений за природой?"
+        "hint": "Разделите два момента обычая. Что произошло при вручении и что определяет момент снятия?",
+        "context": "1. Bunicul meu, însemnare fictivă. Am oferit șnurul la început de martie. 2. UNESCO, rezumat. Oamenii îl pot scoate la vederea unei rândunici sau a unei berze."
       },
       {
         "id": "G.B2.36.control.t53",
@@ -6554,12 +6555,15 @@
         "familyId": "G.B2.36.retention.t32",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "В путеводителе сравнивают сведения румынского института с рассказом продавца «Eu îl port până duminică». Чьё описание подтверждает диапазон сроков для разных местностей? Впишите одно определённое существительное в родительном падеже, обозначающее источник. Durata purtării diferă de la o zonă la alta, conform descrierii ___.",
+        "prompt": "Какой из двух текстов позволяет сопоставить сроки ношения в разных местностях? Назовите его порядковым числительным словами. Comparația se bazează pe ___ text.",
         "answers": [
-          "institutului"
+          "primul",
+          "întâiul",
+          "cel dintâi"
         ],
-        "explanation": "Продавец сообщил только свой срок. Сравнение местностей содержится в статье института. После descrierii источник указываем в родительном падеже.",
-        "hint": "Кто описывает практики нескольких местностей, а не один личный срок?"
+        "explanation": "В первом тексте институт сопоставляет сроки в разных местах. Продавец во втором тексте говорит только о себе, поэтому его слова не доказывают регионального различия.",
+        "hint": "В каком сообщении автор располагает сведениями за пределами личного опыта?",
+        "context": "1. INP, rezumat al articolului despre mărțișor. În unele locuri, oamenii îl purtau câteva zile, în altele, mai multe săptămâni. 2. Vânzător, mărturie fictivă. Eu îl port până duminică."
       },
       {
         "id": "G.B2.36.retention.t53",
@@ -6580,12 +6584,13 @@
         "familyId": "G.B2.36.retention.t43",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "«Comuna are două sate. Toate fișele provin din satul de sus.» Впишите название пропущенной части общины тремя словами «нижняя деревня» по модели названия верхней. Nu știm ce cred oamenii din ___.",
+        "prompt": "Назовите неохваченную часть общины вместе с предлогом «из», всего четыре слова. Nu știm ce cred oamenii ___.",
         "answers": [
-          "satul de jos"
+          "din Satul de Jos"
         ],
         "explanation": "Анкеты из верхней деревни не дают сведений о жителях нижней. В предлоговой группе сохраняем определённое название второго поселения.",
-        "hint": "Посмотрите, откуда поступили анкеты и чьих данных нет."
+        "hint": "Посмотрите, откуда поступили анкеты и чьих данных нет.",
+        "context": "Comuna cuprinde Satul de Sus și Satul de Jos. Toate fișele vin din prima localitate."
       },
       {
         "id": "G.B2.36.retention.t45",
@@ -6622,7 +6627,7 @@
         {
           "title": "Declarația de Independență · 27 august 1991",
           "author": "Parlamentul Republicii Moldova · rezumat didactic",
-          "url": "https://presedinte.md/app/webroot/Constitutia_RM/Constitutia_RM_EN.pdf#page=9",
+          "url": "https://constcourt.md/public/files/file/Baza%20legala/Declaratia_rom.pdf",
           "text": "La Chișinău, Parlamentul a proclamat independența Republicii Moldova. Declarația prezintă republica drept un stat suveran, independent și democratic."
         },
         {
@@ -6669,12 +6674,12 @@
         {
           "title": "Din caietul unei vizitatoare",
           "author": "Autorii cursului · material didactic fictiv",
-          "text": "Mama număra șapte zile. În a opta zi duceam împreună mărțișorul în livadă și îl prindeam de o ramură."
+          "text": "Locuim în orașul unde se ține târgul. Mama număra șapte zile. În a opta zi duceam împreună mărțișorul în livadă și îl prindeam de o ramură."
         },
         {
           "title": "Mesajul unui vecin",
           "author": "Autorii cursului · material didactic fictiv",
-          "text": "În familia mea nu număram zilele. Eu îl scoteam când vedeam primul pom înflorit și îl puneam între paginile unui album."
+          "text": "Și familia mea locuiește în orașul târgului. În familia mea nu număram zilele. Eu îl scoteam când vedeam primul pom înflorit și îl puneam între paginile unui album. Anul trecut l-am purtat doar trei zile."
         }
       ],
       "rubric": [
@@ -6703,7 +6708,7 @@
         {
           "key": "task",
           "label": "Две публикации",
-          "description": "Я связал приметы с ЮНЕСКО и диапазон сроков со статьёй института."
+          "description": "Я указал, какой источник подтверждает каждое из двух сведений об обычае, и не перепутал публикации с частными рассказами."
         },
         {
           "key": "organisation",
@@ -29764,6 +29769,11 @@
             "Согласовать обмен",
             "Vă cedăm locul dacă ne ajutați cu mesele.",
             "Мы уступим вам место, если вы поможете нам со столами."
+          ],
+          [
+            "Назвать обе стороны",
+            "ambele cluburi",
+            "оба клуба"
           ]
         ],
         "note": "Передайте реплику каждой стороны так, чтобы она могла узнать собственную позицию."
@@ -30217,9 +30227,13 @@
         "familyId": "G.B2.37.control.f57",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Совет решает, нужен ли дополнительный рейс к павильону. «La stație așteptau douăzeci de vizitatori. Treisprezece au urcat în autobuz. Dintre cei rămași, doi așteptau altă cursă. Restul voiau să urce, dar nu mai erau locuri». Подкрепите просьбу только данными о нехватке мест. Впишите число словом. Cerem încă o cursă fiindcă ___ persoane nu au găsit loc în autobuz.",
+        "prompt": "Совет решает, нужен ли дополнительный рейс к павильону. «La stație așteptau douăzeci de vizitatori. Treisprezece au urcat în autobuz. Dintre cei rămași, doi așteptau altă cursă. Restul voiau să urce, dar nu mai erau locuri». Подкрепите просьбу только данными о нехватке мест. Назовите причину и число пострадавших от нехватки мест. Впишите союз «потому что» одним словом и числительное прописью. Cerem încă o cursă ___ persoane nu au găsit loc în autobuz.",
         "answers": [
-          "cinci"
+          "fiindcă cinci",
+          "deoarece cinci",
+          "întrucât cinci",
+          "căci cinci",
+          "că cinci"
         ],
         "explanation": "На остановке остались семь человек, но двое ждали другой рейс. Только пятерым не хватило места в этом автобусе. Именно их число подкрепляет просьбу.",
         "hint": "Какая из групп показывает неудовлетворённый спрос?"
@@ -30257,9 +30271,11 @@
         "familyId": "G.B2.37.control.f59",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Библиотекари дают зал с понедельника по пятницу. Фотографы просят четыре полных дня подряд с понедельника, но библиотекарям нужны два последних дня. Предложите самый длинный допустимый период с тем же началом. Впишите только последний день фотографов. Vă cedăm sala de luni până ___ inclusiv.",
+        "prompt": "Библиотекари дают зал с понедельника по пятницу. Фотографы просят четыре полных дня подряд с понедельника, но библиотекарям нужны два последних дня. Предложите самый длинный допустимый период с тем же началом. Укажите последний день для фотографов и условие передачи зала. Впишите по порядку день, союз «если» и день возврата, через запятую. Vă cedăm sala până ___ inclusiv ___ ne-o dați înapoi ___ dimineață.",
         "answers": [
-          "miercuri"
+          "miercuri, dacă, joi",
+          "miercuri,dacă,joi",
+          "miercuri dacă joi"
         ],
         "explanation": "Четверг и пятница остаются библиотекарям. Фотографам можно предложить три дня с понедельника по среду включительно, сократив запрос на один день.",
         "hint": "Зарезервируйте непрерывный блок в конце рабочей недели."
@@ -30270,7 +30286,7 @@
         "familyId": "G.B2.37.control.f60",
         "mode": "control",
         "kind": "transform",
-        "prompt": "В споре о дворе садоводы сказали «Грядки сохнут, а вы думаете только о подсветке!». Художники ответили «Без света мы не видим холста, а вы опять про воду для полива!». Оба клуба готовы осмотреть двор на следующий день после среды. Отбросьте упрёки. Запишите через запятую потребность садоводов, потребность художников и день общего осмотра. Для потребностей возьмите два существительных из словаря без артиклей.",
+        "prompt": "В споре о дворе садоводы сказали «Грядки сохнут, а вы думаете только о подсветке!». Художники ответили «Без света мы не видим холста, а вы опять про воду для полива!». Оба клуба согласовали осмотр двора на следующий день после среды. Отбросьте упрёки. Запишите через запятую потребность садоводов, потребность художников и день общего осмотра. Для потребностей возьмите два существительных из словаря без артиклей.",
         "answers": [
           "apă, lumină, joi"
         ],
@@ -30358,9 +30374,10 @@
         "familyId": "G.B2.37.retention.f57",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "В игровом павильоне проверяют заявку на стулья. «Sunt douăsprezece scaune. Dintre cei douăzeci de invitați, trei au refuzat, iar restul au confirmat. Mai vin doi organizatori care vor sta și ei pe scaune». Подкрепите минимальный заказ данными обо всех, кому нужно место. Впишите числительное словом. Ca să aibă fiecare un loc, mai cerem ___ scaune.",
+        "prompt": "В игровом павильоне проверяют заявку на стулья. «Sunt douăsprezece scaune. Dintre cei douăzeci de invitați, trei au refuzat, iar restul au confirmat. Mai vin doi organizatori care vor sta și ei pe scaune». Подкрепите минимальный заказ данными обо всех, кому нужно место. Впишите через запятую два числительных словами. Укажите и размер заказа, и его обоснование. Mai cerem ___ scaune, fiindcă trebuie să așezăm ___ persoane.",
         "answers": [
-          "șapte"
+          "șapte, nouăsprezece",
+          "șapte,nouăsprezece"
         ],
         "explanation": "Семнадцать гостей и два организатора займут девятнадцать мест. Уже есть двенадцать стульев. Если в обосновании учесть только гостей, в заказе не хватит двух стульев.",
         "hint": "Посчитайте сначала тех, кто придёт, затем вычтите имеющиеся места."
@@ -30370,13 +30387,19 @@
         "objectiveId": "G.B2.37.o2",
         "familyId": "G.B2.37.retention.f58",
         "mode": "retention",
-        "kind": "gap",
-        "prompt": "Вы заявили «Toți cei înscriși vor un curs mai lung». Возражение «Din patruzeci de înscriși, numai douăzeci au cerut prelungirea. Ceilalți nu s-au pronunțat». Передайте точную долю одним словом без цифр. Cei care au cerut prelungirea reprezintă ___ din totalul celor înscriși.",
+        "kind": "choice",
+        "prompt": "Вы заявили «Toți cei înscriși vor un curs mai lung». Возражение «Din patruzeci de înscriși, numai douăzeci au cerut prelungirea. Ceilalți nu s-au pronunțat». Какой ответ точно передаёт возражение и уточняет ваш первоначальный вывод?",
         "answers": [
-          "jumătate"
+          "Doar jumătate au cerut un curs mai lung. Despre opțiunea celorlalți nu avem date."
         ],
         "explanation": "Высказались за продление двадцать из сорока записавшихся, то есть ровно половина. Молчание остальных не означает ни поддержки, ни отказа.",
-        "hint": "Оставьте без оценки людей, которые ничего не сказали."
+        "hint": "Оставьте без оценки людей, которые ничего не сказали.",
+        "choices": [
+          "Doar jumătate au cerut un curs mai lung. Despre opțiunea celorlalți nu avem date.",
+          "Doar jumătate au cerut un curs mai lung. Restul au cerut păstrarea duratei actuale.",
+          "Jumătate au cerut prelungirea. Ceilalți au fost de acord în tăcere.",
+          "Toți au cerut mai multe ore, dar numai jumătate au spus câte."
+        ]
       },
       {
         "id": "G.B2.37.retention.f59",
@@ -30384,9 +30407,11 @@
         "familyId": "G.B2.37.retention.f59",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Два клуба делят павильон с 8 до 13. Первый просит четыре часа с открытия, второй согласен ждать, если ему оставят два полных часа перед закрытием. Переход мгновенный. Укажите самое позднее начало второго блока словом. Al doilea club acceptă dacă intră cel târziu la ora ___.",
+        "prompt": "Два клуба делят павильон с 8 до 13. Первый просит четыре часа с открытия, второй согласен ждать, если ему оставят два полных часа перед закрытием. Переход мгновенный. Предложите первому клубу максимально долгий интервал от открытия, сохранив условие второго. Впишите союз «если» и час передачи словами, через запятую. Acceptăm să începeți la opt ___ ne lăsați pavilionul de la ora ___ până la închidere.",
         "answers": [
-          "unsprezece"
+          "dacă, unsprezece",
+          "dacă,unsprezece",
+          "dacă unsprezece"
         ],
         "explanation": "Начало в полдень дало бы второму клубу лишь час. Передача в одиннадцать сохраняет два часа до закрытия, а первый клуб сокращает запрос до трёх.",
         "hint": "Проверьте длительность оставшегося времени после предложенной передачи."
@@ -30428,7 +30453,7 @@
         "familyId": "G.B2.37.retention.counter",
         "mode": "retention",
         "kind": "choice",
-        "prompt": "Партнёры просили сцену утром, но теперь могут прийти только после обеда. Вам нужна сцена до полудня и помощь с переносом пианино в полдень. Какое встречное предложение учитывает оба изменения и оставляет уступку условной?",
+        "prompt": "Партнёры просили сцену утром, но теперь могут прийти к полудню, а репетировать только после обеда. Вам нужна сцена до полудня и помощь с переносом пианино в полдень. Какое встречное предложение учитывает оба изменения и оставляет уступку условной?",
         "choices": [
           "Vă lăsăm scena dimineața dacă ne ajutați la prânz cu pianul.",
           "Vă lăsăm scena după prânz și renunțăm la ajutorul vostru.",
@@ -30474,7 +30499,7 @@
         {
           "title": "Înțelegerea inițială din joc",
           "author": "Редакция курса · вымышленная игра «Общий зал»",
-          "text": "Sâmbătă avem un singur atelier cu lumină naturală și o cameră pentru depozitare. Între 9 și 11, fotografii vor să facă portrete în atelier. Între 11 și 13, țesătorii au nevoie de două ore neîntrerupte în atelier pentru a compara culorile. Fiecare grup are nevoie de lumină naturală pe toată durata lucrului."
+          "text": "Sâmbătă avem un singur atelier cu lumină naturală și o cameră pentru depozitare. Între 9 și 11, fotografii vor să facă portrete în atelier. Între 11 și 13, țesătorii au nevoie de două ore neîntrerupte în atelier pentru a compara culorile. Fiecare grup are nevoie de lumină naturală pe toată durata lucrului. Țesătorii pot lucra și între 9 și 11, dacă atelierul este liber."
         },
         {
           "title": "Mesaj nou de la fotografi",
@@ -30486,7 +30511,7 @@
         {
           "key": "task",
           "label": "Просьба совету",
-          "description": "Отделены возможность попросить продление и обязанность убрать столы. Есть конкретная просьба об изменении времени."
+          "description": "Отделены возможность попросить продление и обязанность оставить столы чистыми. Есть конкретная просьба об изменении времени."
         },
         {
           "key": "organisation",
@@ -30564,7 +30589,7 @@
     },
     "listening": {
       "title": "Дневник судебной игры и разговор о дворовой сцене",
-      "script": "Bună seara, ascultați jurnalul jocului nostru de rol. Astăzi am transformat sala de lectură într-o sală de judecată. Dacă vedeți în fotografii un ciocănel de lemn, să știți că l-am împrumutat de la colegii de la teatru. Și procesul, și regulamentul sunt inventate.\nTotul a pornit de la o cutie cu fotografii. Clubul de istorie voia să le expună pe coridor, iar redacția revistei le aștepta pentru numărul de vară. Fiecare grup credea că are prioritate. Pe masa din față erau trei cartonașe cu numele personajelor. Victor, în rolul judecătorului, a deschis ședința. Lângă el stătea Andrei, care nota fiecare intervenție. Pe al treilea cartonaș scria Mircea. El a fost singurul martor. A povestit că a văzut două cutii identice în dulap și că pe una dintre ele era desenat un soare.\nAți ghicit ce s-a întâmplat? Am deschis și a doua cutie. Înăuntru erau copii ale tuturor fotografiilor. Am citit apoi regula jocului. Ambele grupuri pot cere copii, însă grupul care ia originalele trebuie să semneze registrul. Victor a anunțat o pauză. Până vineri, secretarul clubului va trimite fiecărui grup o listă cu fotografiile disponibile. Sâmbătă ne întâlnim din nou ca să alegem împreună imaginile pentru coperta revistei.",
+      "script": "Bună seara, ascultați jurnalul jocului nostru de rol. Astăzi am transformat sala de lectură într-o sală de judecată. Dacă vedeți în fotografii un ciocănel de lemn, să știți că l-am împrumutat de la colegii de la teatru. Și procesul, și regulamentul sunt inventate.\nTotul a pornit de la o cutie cu fotografii. Clubul de istorie voia să le expună pe coridor, iar redacția revistei le aștepta pentru numărul de vară. Fiecare grup credea că are prioritate. Pe masa din față erau trei cartonașe cu numele personajelor. Colegul meu Victor, în rolul judecătorului, a deschis ședința. Lângă el stătea Andrei, care nota fiecare intervenție. Pe al treilea cartonaș scria Mircea. El a fost singurul martor. A povestit că a văzut două cutii identice în dulap și că pe una dintre ele era desenat un soare.\nAți ghicit ce s-a întâmplat? Am deschis și a doua cutie. Înăuntru erau copii ale tuturor fotografiilor. Am citit apoi regula jocului. Ambele grupuri pot cere copii, însă grupul care ia originalele trebuie să semneze registrul. Victor a anunțat o pauză. Până vineri, secretarul clubului va trimite fiecărui grup o listă cu fotografiile disponibile. Sâmbătă ne întâlnim din nou ca să alegem împreună imaginile pentru coperta revistei.",
       "questions": [
         {
           "prompt": "Cine a jucat rolul judecătorului?",
@@ -40745,7 +40770,7 @@
         "familyId": "G.B2.38.practice.mix",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "„Du haina la curățat.” Copilul a dus-o lângă pisică. „Dar ea se spală toată ziua!” Abia atunci a aflat ce e o curățătorie. Опишите причиной из строки о шутке. Totul a pornit de la o ___.",
+        "prompt": "„Du haina la curățat.” Copilul a dus-o lângă pisică. „Dar ea se spală toată ziua!” Abia atunci a aflat ce e o curățătorie. Назовите причину поступка словом из строки «Две версии шутки». Totul a pornit de la o ___.",
         "answers": [
           "confuzie"
         ],
@@ -41088,12 +41113,12 @@
         {
           "key": "task",
           "label": "Два голоса",
-          "description": "Я назвал обоих рассказчиков и сопоставил их описания одного действия."
+          "description": "Я указал, от чьего лица ведётся рассказ в каждом фрагменте, и сопоставил описание одного действия."
         },
         {
           "key": "organisation",
           "label": "Мотив",
-          "description": "Я связал цель девочки с содержанием листка и событиями предыдущего дня."
+          "description": "Я подтвердил мотив поступка двумя деталями из разных фрагментов."
         },
         {
           "key": "range",
@@ -41103,7 +41128,7 @@
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Вопрос отца остался его предположением. Я различил страницу книги и приклеенный лист."
+          "description": "Я различил наблюдение, догадку и объяснение поступка."
         }
       ]
     },
@@ -41139,7 +41164,7 @@
     },
     "listening": {
       "title": "Два голоса в студии и загадка синего кресла",
-      "script": "Bună, Sorin! Am ascultat înregistrările pentru emisiunea despre vecini. Mă întrebai de ce am păstrat două scene în care se aud exact aceleași cuvinte. Hai să le ascultăm împreună.\nÎn prima, Ioana deschide ușa atelierului cu un sfert de oră înainte de începerea repetiției. Îl vede pe Victor lângă pian, cu toate scaunele deja așezate în cerc. „Ce punctual ești!” Vocea ei e caldă, urcă puțin la sfârșit. Îi mulțumește că a venit mai devreme și îi aduce o cafea. Aș zice că e o laudă sinceră.\nAcum vine a doua scenă. Într-o seară, la sfârșitul repetiției, Victor apare în prag tocmai când Ioana stinge lumina. „Ce punctual ești!” De data asta, Ioana vorbește rar, apasă pe cuvântul din mijloc și lasă o pauză lungă. Apoi îi întinde cheia și spune că măcar poate să încuie el ușa. Mie îmi sună a ironie. Colega mea crede că Ioana încerca doar să-l facă să râdă după o zi grea.\nPe bandă se mai aude un oftat. Nu știu al cui e. Oare Ioana era supărată? Am sunat-o azi, dar nu mi-a răspuns. Până vorbesc cu ea, aș lăsa ambele scene în emisiune și aș încheia cu o întrebare pentru ascultători.",
+      "script": "Bună, Sorin! Am ascultat înregistrările pentru emisiunea despre vecini. Mă întrebai de ce am păstrat două scene în care se aud exact aceleași cuvinte. Hai să le ascultăm împreună.\nÎn prima, Ioana deschide ușa atelierului cu un sfert de oră înainte de începerea repetiției. Îl vede pe Victor lângă pian, cu toate scaunele deja așezate în cerc. „Ce punctual ești!” Vocea ei e caldă, urcă puțin la sfârșit. Îi mulțumește că a venit mai devreme și îi aduce o cafea.\nAcum vine a doua scenă. Într-o seară, la sfârșitul repetiției, Victor apare în prag tocmai când Ioana stinge lumina. „Ce punctual ești!” De data asta, Ioana vorbește rar, apasă pe cuvântul din mijloc și lasă o pauză lungă. Apoi îi întinde cheia și spune că măcar poate să încuie el ușa. Colega mea crede că Ioana încerca doar să-l facă să râdă după o zi grea.\nPe bandă se mai aude un oftat. Nu știu al cui e. Oare Ioana era supărată? Am sunat-o azi, dar nu mi-a răspuns. Până vorbesc cu ea, aș lăsa ambele scene în emisiune și aș încheia cu o întrebare pentru ascultători.",
       "questions": [
         {
           "prompt": "Ce instrument se afla lângă Victor în prima scenă? Folosiți un articol.",
@@ -41155,17 +41180,18 @@
           "explanation": "В первой записи Виктор уже возле пианино. Именно там Иоана видит его до начала репетиции."
         },
         {
-          "prompt": "Cum numește autoarea mesajului prima apreciere a Ioanei? Folosiți substantivul auzit cu articolul nehotărât.",
+          "prompt": "Ce exprimă prima replică despre punctualitate? Folosiți un substantiv din rândul despre evaluare, cu articol nehotărât.",
           "answers": [
             "o laudă",
             "o laudă sinceră"
           ],
           "frames": [
-            "Autoarea o consideră {}.",
             "Este {}.",
-            "Prima apreciere este {}."
+            "Prima replică este {}.",
+            "Prima apreciere este {}.",
+            "Ioana îi adresează {}."
           ],
-          "explanation": "Тёплый голос, ранний приход и благодарность поддерживают искреннее одобрение. Рассказчица называет его похвалой."
+          "explanation": "Виктор пришёл до начала репетиции и успел расставить стулья. Тёплый голос и благодарность Иоаны подтверждают, что замечание о пунктуальности звучит как похвала."
         },
         {
           "prompt": "Ce îi întinde Ioana lui Victor după pauza lungă?",
@@ -41180,19 +41206,17 @@
           "explanation": "После долгой паузы Иоана протягивает ключ. Репетиция уже кончилась, опоздавшему остаётся запереть дверь."
         },
         {
-          "prompt": "Ce ton aude autoarea în a doua scenă? Numiți-l prin substantivul folosit de ea, fără articol.",
+          "prompt": "Ce procedeu sugerează contrastul dintre cuvintele Ioanei și ora sosirii în scena a doua? Alegeți un substantiv din tabel, fără articol.",
           "answers": [
             "ironie"
           ],
           "frames": [
-            "Autoarea aude {}.",
-            "Autoarea aude {} în a doua scenă.",
-            "Îi sună a {}.",
-            "Autoarei îi sună a {}.",
-            "În a doua scenă, autoarea aude {}.",
-            "Autoarei îi sună a {} în a doua scenă."
+            "Este vorba de {}.",
+            "În a doua scenă se simte {}.",
+            "Se simte {}.",
+            "Aici se simte {}."
           ],
-          "explanation": "Медленная речь и ударение на среднем слове на фоне опоздания наводят рассказчицу на мысль об иронии. Обиду Иоаны она пока не подтверждает."
+          "explanation": "Когда Виктор появляется в конце репетиции, слова о пунктуальности противоречат обстоятельствам. Ударение и пауза поддерживают ироническое прочтение, но по ним нельзя уверенно судить об обиде Иоаны."
         }
       ],
       "transferScript": "Când ne-am mutat în apartamentul de la etajul patru, am cumpărat un fotoliu albastru. Îl alesesem împreună cu sora mea și îl așezasem lângă bibliotecă, sub o lampă înaltă. Visam să citesc acolo în fiecare seară.\nNumai că, de câte ori mă întorceam de la lucru, găseam în fotoliu câte un obiect. Luni am găsit un fular, marți o pernă, iar miercuri un teanc de reviste. Am crezut că sora mea își rezervă locul. Am fost puțin supărat și i-am lăsat un bilet pe frigider. Am întrebat-o dacă trebuie să fac și eu o rezervare ca să pot citi la mine acasă.\nJoi am ajuns mai devreme. Din hol am văzut-o pe sora mea punând pe fotoliu o cutie goală. M-am apropiat fără să scot un sunet. De sub masă au ieșit două urechi, apoi un bot alb. Motanul nostru a sărit pe cutie, a intrat în ea și a adormit pe loc.\nSora mea a luat cutia cu tot cu motan și a pus-o lângă calorifer. Apoi mi-a întins o carte. „Poftim, ți-am eliberat fotoliul. De luni încerc să-l conving să doarmă în altă parte.”\nAm dezlipit biletul de pe frigider. Pe verso am scris mare, cu pixul ei albastru: „Rezervat pentru cea mai bună soră din lume”. Am pus biletul pe fotoliu.",
@@ -53818,7 +53842,7 @@
         "title": "С какой точностью назвать число",
         "body": [
           "Редактор просит короткую подпись к фотографии. Один волонтёр насчитал у сцены 196 человек, второй — 205. Люди всё время перемещались. Если написать ровно 200, читатель решит, что на входе проверяли билеты. Скажите в разговоре cam două sute de persoane («человек двести»), а в сводке — aproximativ 200 de persoane («примерно 200 человек»). Округление до десятков здесь даёт представление о размере публики. Слово aproximativ сохраняет оговорку даже перед круглым числом.",
-          "Если важен разброс, назовите обе оценки в порядке возрастания. В конструкции între 196 și 205 de persoane союз și соединяет границы. Слова cel puțin («как минимум») дали бы обещание, что ниже этой границы результат быть не может. Два подсчёта на глаз такого обещания дать не позволяют. Чтобы пояснить точность, добавьте причину ошибки наблюдателя, например oamenii se mutau («люди переходили с места на место»)."
+          "Если важен разброс, назовите обе оценки в порядке возрастания. В конструкции între 196 și 205 persoane союз și соединяет границы. Слова cel puțin («как минимум») дали бы обещание, что ниже этой границы результат быть не может. Два подсчёта на глаз такого обещания дать не позволяют. Чтобы пояснить точность, добавьте причину ошибки наблюдателя, например oamenii se mutau («люди переходили с места на место»)."
         ]
       },
       {
@@ -54332,7 +54356,7 @@
         "mode": "practice",
         "kind": "gap",
         "context": "Fișa bibliotecii. Luni am împrumutat cititorilor 12 instrumente. / Jurnalul ghișeului. Vineri am avut 12 solicitări legate de aceste împrumuturi, inclusiv cereri de prelungire.",
-        "prompt": "Редактор считает, что все инструменты вернули. Впишите из таблицы глагол «доказывать» в настоящем времени с отрицанием, если оно нужно. Coincidența numerelor ___ că fiecare instrument a fost restituit.",
+        "prompt": "Редактор считает, что все инструменты вернули. Впишите из словаря глагол «доказывать» в настоящем времени с отрицанием, если оно нужно. Coincidența numerelor ___ că fiecare instrument a fost restituit.",
         "answers": [
           "nu dovedește"
         ],
@@ -54418,7 +54442,7 @@
         "mode": "control",
         "kind": "gap",
         "context": "În mai și iunie am avut același număr de spălări. Contorul arată 900 de litri în mai și 760 în iunie. Am aruncat 60 de saci subțiri în mai și 40 de saci mai groși în iunie.",
-        "prompt": "В прачечной считают мешки для белья и литры за месяц. Снижение какого показателя, измеряемого в килограммах, пока нельзя подтвердить? Впишите название показателя из словаря в родительном падеже после reducerea. Raportul nu confirmă încă reducerea ___.",
+        "prompt": "Снижение какого показателя пока нельзя подтвердить данными прачечной? Впишите название показателя из словаря в родительном падеже после reducerea. Raportul nu confirmă încă reducerea ___.",
         "answers": [
           "masei deșeurilor"
         ],
@@ -54464,7 +54488,7 @@
         "answers": [
           "mutarea și umezeala"
         ],
-        "explanation": "Чужая идея закрыть архив связана с расходами. Автор предлагает перевезти его в сухое помещение и объясняет это состоянием бумаги после дождя.",
+        "explanation": "Чужая идея закрыть архив связана с расходами. Автор предлагает перевезти его в сухое помещение и объясняет это сыростью в подвале и слипшимися листами.",
         "hint": "Мысленно уберите слова членов совета. Какая пара «действие и проблема» останется у рассказчика?"
       },
       {
@@ -54530,7 +54554,7 @@
         "mode": "retention",
         "kind": "gap",
         "context": "Pepiniera anunță economii la irigare. În aprilie, instalația veche a folosit 600 de litri. În mai, pompa nouă, mai puternică, a funcționat cu o oră mai puțin pe aceeași suprafață.",
-        "prompt": "Какого измерения недостаёт для оценки того, сколько воды сберегли? Впишите показатель из словаря с артиклем. Pentru a verifica economia anunțată, trebuie să aflăm ___ după modernizare.",
+        "prompt": "Какого измерения недостаёт для проверки заявления питомника? Впишите показатель из словаря с артиклем. Pentru a verifica economia anunțată, trebuie să aflăm ___ după modernizare.",
         "answers": [
           "consumul de apă"
         ],
@@ -54572,9 +54596,11 @@
         "mode": "retention",
         "kind": "gap",
         "context": "Registru. Numai cei nouă membri ai cercului au avut dreptul să participe. Fiecare putea depune unul sau două proiecte individuale, dar participarea era facultativă. / Nota juriului. Am primit zece proiecte distincte, toate de la membrii cercului. Un coleg susține că exact un membru a depus două.",
-        "prompt": "Редактор предполагает, что хотя бы один участник прислал два разных проекта. Передайте, следует ли это из двух заметок. Впишите словарную форму глагола «следовать» с отрицанием, если оно необходимо. Din ambele însemnări ___ că cel puțin o persoană a trimis două proiecte.",
+        "prompt": "Оцените оба вывода по записям. Дважды поставьте в настоящем времени румынский глагол «следовать» в значении логического вывода, с отрицанием, если оно необходимо. Ответы разделите запятой. Din aceste date ___ că cel puțin un membru a trimis două proiecte. Din aceleași date ___ că exact un membru a făcut asta.",
         "answers": [
-          "rezultă"
+          "rezultă, nu rezultă",
+          "rezultă,nu rezultă",
+          "rezultă nu rezultă"
         ],
         "explanation": "Даже если каждый из девяти участников подал по проекту, остаётся десятый проект. Значит, хотя бы один человек подал два проекта. А вот утверждение о ровно одном таком человеке потребовало бы данных обо всех участниках.",
         "hint": "Проверьте, можно ли распределить работы без повторения имён."
@@ -54788,44 +54814,44 @@
         {
           "key": "task",
           "label": "Сводка и точность",
-          "description": "Для самопроверки найдите в тексте округлённые 470 порций и причину неопределённости на террасе."
+          "description": "Оценка округлена с указанной точностью. Объяснено, какие данные мешают назвать точное число."
         },
         {
           "key": "organisation",
           "label": "Деньги и цены",
-          "description": "Сопоставлены рост бюджета на 5% и инфляция 8%. Объяснение поставщика отнесено только к овощам."
+          "description": "Сопоставлены изменения бюджета и цен. Указано, что именно объяснил поставщик."
         },
         {
           "key": "range",
           "label": "Две доли",
-          "description": "Для каждой доли 45% названы группа, способ исследования и смысл результата. Намерение отделено от взвешивания."
+          "description": "Для обоих результатов названы группа, способ исследования и смысл показателя."
         },
         {
           "key": "accuracy",
           "label": "Проверка эффекта",
-          "description": "Вы указали, почему доля клиентов не определяет общую массу остатков, и предложили сравнить суммы за равное число порций."
+          "description": "Указано, какой вывод ещё не доказан и какие сопоставимые измерения позволят его проверить."
         }
       ],
       "transferRubric": [
         {
           "key": "task",
           "label": "Позиция",
-          "description": "При самопроверке подчеркните предложение сохранить отдельный час до конца зимы и признание очереди у опытных спортсменов."
+          "description": "Я передал предложение автора вместе с оговоркой и объяснил их связь."
         },
         {
           "key": "organisation",
           "label": "Ссылка на статью",
-          "description": "Приведён фрагмент о трёх детях и объяснено, почему момент их выхода на лёд важен для предложения."
+          "description": "Приведён фрагмент статьи и показано, как он поддерживает тезис."
         },
         {
           "key": "range",
           "label": "Предел подсчёта",
-          "description": "Четыре дополнительных входа отделены от числа вернувшихся. Их мог совершить один человек или четверо по одному разу, если остальные пришли по разу."
+          "description": "Приведены два распределения входов, которые согласуются с обеими ведомостями и дают разное число вернувшихся."
         },
         {
           "key": "accuracy",
           "label": "Запрос",
-          "description": "Письмо просит разбивку посещений по участникам без имён. По итоговым числам точное число вернувшихся не заявлено."
+          "description": "Я сформулировал запрос о недостающих данных и отделил доказанный вывод от предположения."
         }
       ]
     },
@@ -57189,7 +57215,7 @@
         "familyId": "G.B2.40.control.scale",
         "mode": "control",
         "kind": "gap",
-        "prompt": "„Vedem întâi satul întreg, cu acoperișuri până la orizont. Imediat după aceea doar un ochi umple ecranul.” Каким переходом фильм переключает внимание с деревни на испуг свидетеля? Дайте оба термина «Размер плана» через запятую по ходу фильма. ___",
+        "prompt": "„Vedem întâi satul întreg, cu acoperișuri până la orizont. Imediat după aceea doar un ochi umple ecranul. Ochiul martorului se mărește de spaimă.” Каким переходом фильм переключает внимание с деревни на испуг свидетеля? Дайте оба термина «Размер плана» через запятую по ходу фильма. ___",
         "answers": [
           "plan general, prim-plan",
           "plan general,prim-plan"
@@ -57258,13 +57284,13 @@
         "familyId": "G.B2.40.retention.t38",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "На гастролях сравнили музыкальную сказку в двух залах. „Ieri, o barcă plutea printre nori de hârtie. Azi barca trece pe sub arcade de lemn. Aceeași melodie se cântă de două ori mai repede, la același volum.” Сначала назовите музыкальное изменение, затем сценическое. Две пометы из строки «Постановка» через запятую. ___",
+        "prompt": "На репетиции изменили финал. „Pe scenă a rămas aceeași grădină de hârtie. Orchestra a reluat melodia mai rar, apoi a cântat din ce în ce mai tare, fără să mai schimbe viteza.” Назовите в порядке появления два параметра исполнения, которые изменились. Возьмите термины из строки «Постановка» и разделите их запятой. ___",
         "answers": [
-          "tempoul, decorul",
-          "tempoul,decorul"
+          "tempoul, intensitatea",
+          "tempoul,intensitatea"
         ],
-        "explanation": "Музыканты ускорили прежнюю мелодию при постоянной громкости. Облака из бумаги уступили место деревянным аркам, хотя лодка сохранилась в обеих версиях.",
-        "hint": "Начните с того, что различит слушатель радиотрансляции."
+        "explanation": "Сначала оркестр замедлил мелодию. Затем при неизменной скорости стал играть громче. Декорации остались прежними, поэтому их в ответе нет.",
+        "hint": "Разделите то, что случилось в начале повтора, и то, что нарастало к концу."
       },
       {
         "id": "G.B2.40.retention.t39",
@@ -57300,7 +57326,7 @@
         "familyId": "G.B2.40.retention.c13",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "A „Pe biletul din plic nu scria nimic.” B „Pe peron, Dinu mi-a întins un plic. Am așteptat să plece trenul. Am rupt hârtia cu grijă. Pe biletul din plic nu scria nimic.” Для заметки «Пустая записка меня удивила» выберите минимальную версию, где сохранён сюрприз. По таблице дополните Am citit versiunea ___.",
+        "prompt": "A „Pe biletul din plic nu scria nimic.” B „Pe peron, Dinu mi-a întins un plic. Am așteptat să plece trenul. Am rupt hârtia cu grijă. Pe biletul din plic nu scria nimic.” Выберите самый короткий текст, в котором прямо сказано, что на записке ничего не было написано. По таблице дополните Am citit versiunea ___.",
         "answers": [
           "scurtă"
         ],
@@ -57443,14 +57469,19 @@
           "answers": [
             "Marți",
             "„Marți”",
-            "\"Marți\""
+            "\"Marți\"",
+            "Se numește Marți.",
+            "Se numește „Marți”.",
+            "Se numește \"Marți\".",
+            "Tabloul se numește Marți.",
+            "Tabloul se numește „Marți”.",
+            "Tabloul se numește \"Marți\".",
+            "Tabloul ales pentru copertă se numește Marți.",
+            "Tabloul ales pentru copertă se numește „Marți”.",
+            "Tabloul ales pentru copertă se numește \"Marți\"."
           ],
-          "frames": [
-            "Se numește {}.",
-            "Tabloul se numește {}.",
-            "Tabloul ales pentru copertă se numește {}."
-          ],
-          "explanation": "После рассказа о смене решения звучит название небольшой картины за колонной. Пейзаж с мостами был вчерашним выбором."
+          "explanation": "После рассказа о смене решения звучит название небольшой картины за колонной. Пейзаж с мостами был вчерашним выбором.",
+          "format": "full"
         },
         {
           "prompt": "Câte linguri sunt în borcan?",
@@ -57481,12 +57512,11 @@
           "explanation": "Действие у печи подталкивает посетителя к мысли о гостях. Он видит, как женщина завязывает фартук."
         },
         {
-          "prompt": "Ce a vrut să picteze artista pe fiecare lingură?",
+          "prompt": "Ce imagine a ferestrei a vrut artista să redea pe fiecare lingură? Numiți fenomenul optic și obiectul într-un grup de două cuvinte.",
           "answers": [
             "reflexul ferestrei",
             "reflexia ferestrei",
-            "imaginea ferestrei",
-            "fereastra"
+            "oglindirea ferestrei"
           ],
           "frames": [
             "A vrut să picteze {}.",
