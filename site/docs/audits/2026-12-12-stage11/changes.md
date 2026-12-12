@@ -80,7 +80,7 @@
 | lexicon/cards-01.json | ACA.A2.16.w3 | începător | example |
 | lexicon/cards-01.json | ACA.A2.13.w5 | începe | alsoIds |
 | lexicon/cards-01.json | ACA.A2.04.w12 | închiria | stress, example |
-| lexicon/cards-02.json | ACA.A2.05.w5 | opri | verb |
+| lexicon/cards-02.json | ACA.A2.05.w5 | opri | ru, verb, note |
 | lexicon/cards-02.json | ACA.A2.02.w6 | părinte | note |
 | lexicon/cards-02.json | ACA.A2.12.w7 | pierde | ru, example |
 | lexicon/cards-02.json | ACA.A2.10.w12 | primire | example |
@@ -93,7 +93,7 @@
 | lexicon/cards-02.json | ACA.B1.12.w3 | aprobare | example |
 | lexicon/cards-02.json | ACA.B1.07.w11 | bancă | ru, example |
 | lexicon/cards-02.json | ACA.B1.05.w2 | cheltuială | example |
-| lexicon/cards-02.json | ACA.B1.16.w5 | conecta | verb, example |
+| lexicon/cards-02.json | ACA.B1.16.w5 | conecta | ru, verb, example, note |
 | lexicon/cards-02.json | ACA.B1.19.w10 | conector | note |
 | lexicon/cards-02.json | ACA.B1.02.w8 | dura | verb, note |
 | lexicon/cards-02.json | ACA.B1.10.w9 | fiabilitate | noun |
@@ -101,15 +101,15 @@
 | lexicon/cards-02.json | ACA.B1.02.w1 | navetă | example, note |
 | lexicon/cards-02.json | ACA.B1.16.w8 | permisiune | example |
 | lexicon/cards-02.json | ACA.B1.06.w9 | scurgere | example |
-| lexicon/cards-02.json | ACA.B1.01.w9 | stinge | verb |
+| lexicon/cards-02.json | ACA.B1.01.w9 | stinge | ru, verb, note |
 | lexicon/cards-02.json | ACA.B1.06.w10 | urmări | example |
-| lexicon/cards-02.json | ACA.B1.03.w10 | vedea | verb |
+| lexicon/cards-02.json | ACA.B1.03.w10 | vedea | ru, verb, note |
 | lexicon/cards-02.json | ACA.B2.13.w9 | aprofunda | example |
 | lexicon/cards-03.json | ACA.B2.13.w2 | bursă | example |
 | lexicon/cards-03.json | ACA.B2.15.w7 | crește | example |
 | lexicon/cards-03.json | ACA.B2.02.w5 | dispărea | stress |
 | lexicon/cards-03.json | ACA.B2.18.w9 | generaliza | example |
-| lexicon/cards-03.json | ACA.B2.02.w8 | întrerupe | verb, example, note |
+| lexicon/cards-03.json | ACA.B2.02.w8 | întrerupe | ru, verb, example, note |
 | lexicon/cards-03.json | ACA.B2.14.w1 | potrivit | stress, example |
 | lexicon/cards-03.json | ACA.B2.18.w3 | predictibilitate | note |
 | lexicon/cards-03.json | ACA.B2.15.w6 | scădea | stress |
@@ -120,7 +120,7 @@
 | lexicon/cards-03.json | A1.d073 | cameră | ru |
 | lexicon/cards-03.json | A1.d2100 | cinema | note |
 | lexicon/cards-03.json | A1.d2066 | coborî | example |
-| lexicon/cards-03.json | A1.d2033 | culca | verb |
+| lexicon/cards-03.json | A1.d2033 | culca | ru, verb, note |
 | lexicon/cards-03.json | A1.d2010 | dată | ru, note |
 | lexicon/cards-03.json | A1.d2029 | dimineața | stress |
 | lexicon/cards-03.json | A1.d063 | dimineață | stress |
@@ -146,6 +146,7 @@
 | lexicon/cards-04.json | A1.d100 | sticlă | note |
 | lexicon/cards-04.json | A1.d052 | timp | note |
 | lexicon/cards-04.json | A1.d2045 | total | example, note |
+| lexicon/cards-04.json | A1.d2032 | trezi | ru, note |
 | lexicon/cards-05.json | A1.d2025 | vas | note |
 | lexicon/cards-05.json | A1.d047 | vrea | verb, note |
 | lexicon/cards-05.json | A1.d2071 | vreme | noun, note |
@@ -153,7 +154,7 @@
 | lexicon/cards-05.json | A2.d014 | abonament | example |
 | lexicon/cards-05.json | A2.d2060 | anulat | note |
 | lexicon/cards-05.json | A2.d065 | aparține | note |
-| lexicon/cards-05.json | A2.d2026 | aprinde | verb, note |
+| lexicon/cards-05.json | A2.d2026 | aprinde | ru, verb, note |
 | lexicon/cards-05.json | A2.d048 | aștepta | note, cardSenses |
 | lexicon/cards-05.json | A2.d2028 | bec | example |
 | lexicon/cards-05.json | A2.d079 | cerere | example |
@@ -163,7 +164,7 @@
 | lexicon/cards-05.json | A2.d104 | durea | stress, note |
 | lexicon/cards-05.json | A2.d004 | grăbi | note |
 | lexicon/cards-05.json | A2.d016 | ieftin | stress |
-| lexicon/cards-05.json | A2.d003 | îmbrăca | verb, note |
+| lexicon/cards-05.json | A2.d003 | îmbrăca | ru, verb, note |
 | lexicon/cards-05.json | A2.d050 | început | alsoIds, example |
 | lexicon/cards-05.json | A2.d040 | întârziere | example |
 | lexicon/cards-05.json | A2.d028 | întoarce | ru, verb |

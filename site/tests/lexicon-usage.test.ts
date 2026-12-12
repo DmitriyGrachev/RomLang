@@ -89,6 +89,27 @@ test('reflexive cards keep the pronoun in the gloss and in the actual paradigm',
   }
 });
 
+test('reflexive headings translate only the reflexive sense and explain the other use separately', () => {
+  const cases = [
+    ['A1.d2032', 'trezi', 'просыпаться'], ['A2.d002', 'trezi', 'просыпаться'],
+    ['A1.d2033', 'culca', 'ложиться спать'], ['A2.d003', 'îmbrăca', 'одеваться'],
+    ['A2.d2026', 'aprinde', 'загораться'], ['ACA.A2.05.w5', 'opri', 'останавливаться'],
+    ['ACA.B1.01.w9', 'stinge', 'гаснуть'], ['ACA.B1.03.w10', 'vedea', 'встречаться, видеться'],
+    ['ACA.B1.16.w5', 'conecta', 'подключаться, входить в систему'],
+    ['ACA.B2.02.w8', 'întrerupe', 'прерываться, прерваться'],
+  ];
+  for (const [id, verb, translation] of cases) {
+    const word = wordMap.get(id)!;
+    assert.equal(word.lexLemma, 'a se ' + verb);
+    for (const html of [renderUsage(id), renderUsage(id, 'alt context')]) {
+      const heading = html.match(/<span lang="ro">a se [^<]+<\/span> — ([^<]+)<\/p>/u);
+      assert.equal(heading?.[1] ?? word.ru, translation, id);
+      assert.equal(Boolean(heading), translation !== word.ru, id);
+      assert.ok(html.includes('A ' + verb + ' '), id);
+    }
+  }
+});
+
 test('legacy reading and vocabulary notes agree with the intended sense', () => {
   assert.equal(lookupRomanianWord('Recepționera', 'B2.31')?.ru, 'сотрудница стойки регистрации');
   assert.match(lookupRomanianWord('recepționist', 'B2.31')!.ru, /отправлений/);

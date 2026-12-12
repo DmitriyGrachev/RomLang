@@ -450,7 +450,7 @@
     "id": "A2.d2026",
     "lemma": "aprinde",
     "stress": "aprínde",
-    "ru": "зажигать; загораться (a se aprinde)",
+    "ru": "загораться",
     "pos": "verb",
     "level": "A2",
     "theme": "home",
@@ -465,7 +465,7 @@
       "ro": "Becul din hol nu se aprinde.",
       "ru": "Лампочка в коридоре не загорается."
     },
-    "note": "Aprind lumina — «Я включаю свет». Lumina se aprinde — «Свет загорается»."
+    "note": "A se aprinde — загораться. A aprinde lumina — включать свет. Aprind lumina. — Я включаю свет. Lumina se aprinde. — Свет загорается."
   },
   {
     "id": "A2.d048",
@@ -1433,7 +1433,7 @@
     "id": "A2.d003",
     "lemma": "îmbrăca",
     "stress": "îmbrăcá",
-    "ru": "одеваться; одевать",
+    "ru": "одеваться",
     "pos": "verb",
     "level": "A2",
     "theme": "people",
@@ -1448,7 +1448,7 @@
       "ro": "Mă îmbrac după micul dejun.",
       "ru": "Я одеваюсь после завтрака."
     },
-    "note": "Mă îmbrac — «Я одеваюсь». Îl îmbrac pe copil — «Я одеваю ребёнка»."
+    "note": "A se îmbrăca — одеваться. A îmbrăca pe cineva — одевать кого-либо. Mă îmbrac. — Я одеваюсь. Îl îmbrac pe copil. — Я одеваю ребёнка."
   },
   {
     "id": "A2.d2099",

@@ -488,7 +488,7 @@
     "id": "ACA.B2.02.w8",
     "lemma": "întrerupe",
     "stress": "întrerúpe",
-    "ru": "прерывать; прерываться",
+    "ru": "прерываться, прерваться",
     "pos": "verb",
     "level": "B2",
     "theme": "communication",
@@ -1945,7 +1945,7 @@
     "id": "A1.d2033",
     "lemma": "culca",
     "stress": "culcá",
-    "ru": "укладывать спать; ложиться спать",
+    "ru": "ложиться спать",
     "pos": "verb",
     "level": "A1",
     "theme": "body-health",
@@ -1960,7 +1960,7 @@
       "ro": "Mă culc la zece.",
       "ru": "Я ложусь спать в десять."
     },
-    "note": "a se culca — ложиться спать."
+    "note": "A se culca — ложиться спать. A culca un copil — укладывать ребёнка спать."
   },
   {
     "id": "A1.d2110",

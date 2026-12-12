@@ -199,7 +199,7 @@
     "id": "ACA.A2.05.w5",
     "lemma": "opri",
     "stress": "oprí",
-    "ru": "останавливать; останавливаться",
+    "ru": "останавливаться",
     "pos": "verb",
     "level": "A2",
     "theme": "city-transport",
@@ -214,7 +214,7 @@
       "ro": "Mașina s-a oprit brusc.",
       "ru": "Машина резко остановилась."
     },
-    "note": "С «se»: a se opri — «останавливаться»; без «se»: a opri mașina — «остановить машину»."
+    "note": "A se opri — останавливаться. A opri mașina — остановить машину."
   },
   {
     "id": "ACA.A2.18.w10",
@@ -1056,7 +1056,7 @@
     "id": "ACA.B1.16.w5",
     "lemma": "conecta",
     "stress": "conectá",
-    "ru": "подключать; подключаться",
+    "ru": "подключаться, входить в систему",
     "pos": "verb",
     "level": "B1",
     "theme": "science-tech",
@@ -1071,7 +1071,7 @@
       "ro": "Nu mă pot conecta la rețeaua Wi-Fi.",
       "ru": "Я не могу подключиться к сети Wi-Fi."
     },
-    "note": "С «se»: a se conecta la ... — «подключаться к ...»; без «se»: a conecta — «подключать»."
+    "note": "A se conecta la o rețea — подключаться к сети. A conecta un telefon la rețea — подключать телефон к сети."
   },
   {
     "id": "ACA.B1.19.w10",
@@ -1934,7 +1934,7 @@
     "id": "ACA.B1.01.w9",
     "lemma": "stinge",
     "stress": "stínge",
-    "ru": "выключать; тушить; гаснуть",
+    "ru": "гаснуть",
     "pos": "verb",
     "level": "B1",
     "theme": "home",
@@ -1949,7 +1949,7 @@
       "ro": "Lumina s-a stins brusc.",
       "ru": "Свет внезапно погас."
     },
-    "note": "С «se»: a se stinge — «гаснуть»; без «se»: a stinge lumina — «выключить свет»."
+    "note": "A se stinge — гаснуть. A stinge lumina — выключить свет. A stinge focul — потушить огонь."
   },
   {
     "id": "ACA.B1.04.w8",
@@ -2105,7 +2105,7 @@
     "id": "ACA.B1.03.w10",
     "lemma": "vedea",
     "stress": "vedeá",
-    "ru": "видеть; (a se vedea) встречаться",
+    "ru": "встречаться, видеться",
     "pos": "verb",
     "level": "B1",
     "theme": "communication",
@@ -2120,7 +2120,7 @@
       "ro": "Aș prefera să ne vedem luni.",
       "ru": "Я бы предпочёл, чтобы мы встретились в понедельник."
     },
-    "note": "С «se»: a se vedea — «встречаться, видеться»: Ne vedem mâine! — «До завтра!». Чередование e → ă: văd."
+    "note": "A se vedea — встречаться, видеться. Ne vedem mâine! — До завтра! A vedea pe cineva — видеть кого-либо. Чередование e → ă в форме văd."
   },
   {
     "id": "ACA.B1.05.w5",
