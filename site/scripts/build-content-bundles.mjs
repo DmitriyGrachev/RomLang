@@ -4,6 +4,7 @@ import {mkdirSync, renameSync, rmSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
+import editions from '../content/deep/editions.json' with {type: 'json'};
 import courseLanguageIndex from '../content/course-language-index.json' with {type: 'json'};
 import {
   academyCounts, academyMap, academySources, academyUnits, academyWritingTasks,
@@ -52,6 +53,7 @@ export function gradingCatalog() {
     const {id, exercises, objectives, listening, writing, speaking} = chapter;
     return [id, {
       id,
+      editionIndex: chapter.editionIndex,
       exercises: exercises.map(item => {
         const {answers, kind, caseSensitive, punctuationSensitive} = item;
         return {...exerciseMembership(item), answers, kind, caseSensitive, punctuationSensitive};
@@ -193,8 +195,11 @@ export function buildContentBundles(out) {
   };
 
   for (const chapter of deepChapters) {
+    const keys = Object.keys(chapter.editionIndex ?? {});
+    const subset = group => Object.fromEntries(keys.filter(key => group[key]).map(key => [key, group[key]]));
     add('deep', chapter.id, {
       chapter,
+      editions: keys.length ? {exercises: subset(editions.exercises), productive: subset(editions.productive)} : undefined,
       sources: Object.fromEntries(chapter.sourceIds.map(id => [id, deepSources[id]])),
       visuals: visualsForChapter(chapter.id),
       coverage: Object.fromEntries(chapter.objectives.map(({id}) => [id, coverageLink(id)])),

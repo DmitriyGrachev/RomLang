@@ -55,7 +55,7 @@ function knownWord(v: unknown, c: GradingCatalog, s: Snapshot) {
  }
  return id;
 }
-export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,context:boolean | 'receipt'=false,contentRefreshed=false):LearningEvent{
+export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,context:boolean | 'receipt' | 'import'=false,contentRefreshed=false):LearningEvent{
  const replay = context === true;
  if(replay&&c.pendingOnly)throw new LazyCatalogReplayUnsupported();
  if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-zA-Z0-9_.:-]{1,100}$/.test(e.id))throw new Error('Некорректный ID события');
@@ -69,7 +69,7 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
  case 'study':q=validateStudyPayload(p,c.studyChapters??new Map(),s.study,e.at,c.transferPrompt,contentError,context);break;
  case 'exam':
   if(!c.examProfile)throw contentError('examProfile','Профиль экзамена недоступен');
-  q=validateExamPayload(p,c.examPapers??new Map(),c.examProfile,s.exams,e.at,c.examProfiles,contentError,context,e.id);
+  q=validateExamPayload(p,c.examPapers??new Map(),c.examProfile,s.exams,e.at,c.examProfiles,contentError,context==='import'?'receipt':context,e.id);
   break;
  case 'customCard':{
   const cardId=text(p.cardId,100);
@@ -213,8 +213,10 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
  }
  if(e.type==='attempt'||e.type==='endingReview'||(e.type==='wordReview'&&q.mode==='recall')
   ||(e.type==='study'&&(q.action==='attempt'||q.action==='listening'))){
-  if(!replay)q.rules=GRADING_RULES;
-  else if(p.rules!==undefined)q.rules=p.rules;
+  // Imported old-edition study attempts already carry their original rules (possibly absent).
+  if(replay){if(p.rules!==undefined)q.rules=p.rules}
+  else if(!Object.hasOwn(q,'rules'))q.rules=GRADING_RULES;
+  else if(q.rules===undefined)delete q.rules;
  }
  return {id:e.id,type:e.type,at:new Date(e.at).toISOString(),payload:{...q,courseVersion}};
 }

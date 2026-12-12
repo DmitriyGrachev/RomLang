@@ -77,7 +77,7 @@ export default function CoverageAtlas({learning,navigate}:{learning:Learning;nav
     </details>
     {!!row.evidence.length&&<details><summary>Мои проверенные ответы · {row.evidence.length}</summary><ol>{row.evidence.slice().reverse().map(e=><li key={e.id}>
      {new Date(e.at).toLocaleDateString('ru-RU')} · {e.mode==='retention'?'Повторение':'Контроль'} · {e.reassessment?'после перерыва':'новый пример'} · {e.status==='correct'?'верно':e.status==='spelling'?'ошибка в написании':'ошибка'}
-     <SavedStudyAnswer learning={learning} chapter={chapter} exerciseId={e.exerciseId}><div lang="ro">{e.answer}</div></SavedStudyAnswer><small>{e.exerciseId}</small>
+     <SavedStudyAnswer learning={learning} chapter={chapter} exerciseId={e.exerciseId} receipt={e}><div lang="ro">{e.answer}</div></SavedStudyAnswer><small>{e.exerciseId}</small>
     </li>)}</ol></details>}
     {row.transfer&&<details><summary>Письменное применение</summary><p>{row.transfer}</p>
      {row.ownTransfer?<GoalWriting key={row.objective.id} chapterId={chapter.id} objectiveId={row.objective.id} initial={row.submission?.answer??''} learning={learning}/>:<button className="text-button" onClick={()=>navigate('portfolio',chapter.id+'~transfer')}>Открыть новую ситуацию →</button>}

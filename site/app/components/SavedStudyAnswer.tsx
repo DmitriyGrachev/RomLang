@@ -1,7 +1,9 @@
 'use client';
 
 import {useState, type ReactNode} from 'react';
-import type {DeepChapter, DeepExercise} from '../../lib/course/deep-types';
+import {ArchivedAttempt} from './EditionHistory';
+import {previousExercise} from '../../lib/course/editions';
+import type {DeepChapter, DeepExercise, StudyEvidence} from '../../lib/course/deep-types';
 import {CLOCK_RETRY, newLearningEvent, studyContactTime} from '../../lib/course/learning-event';
 import type {Learning} from './useLearning';
 
@@ -15,10 +17,11 @@ export async function queueStudyHelp(learning: Learning, chapter: DeepChapter, t
 }
 
 /** A correct historical answer can be the key to a future check. */
-export function SavedStudyAnswer({learning, chapter, exerciseId, children, skip}: {
+export function SavedStudyAnswer({learning, chapter, exerciseId, children, skip, receipt}: {
   learning: Learning;
   chapter?: DeepChapter;
   exerciseId?: string;
+  receipt?: StudyEvidence;
   children: ReactNode;
   skip?: () => void;
 }) {
@@ -26,7 +29,11 @@ export function SavedStudyAnswer({learning, chapter, exerciseId, children, skip}
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const item = chapter?.exercises.find(e => e.id === exerciseId);
-  if (!chapter || !item || item.mode === 'practice' || opened === item.id) return children;
+  if (!chapter || !item) return children;
+  if (item.mode === 'practice' || opened === item.id) {
+    return receipt && previousExercise(chapter, item.id, receipt.rules)
+      ? <ArchivedAttempt item={item} receipt={receipt}/> : children;
+  }
 
   const reveal = async () => {
     setSaving(true);

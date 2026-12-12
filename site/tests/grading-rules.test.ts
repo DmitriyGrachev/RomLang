@@ -773,8 +773,8 @@ test('a rules-2 answer keeps its original grade and progress after the key chang
   const store = createLearningSync({load: async () => [], save: async events => events}, catalog);
   await store.restore([receipt]);
   const imported = store.getState().snapshot;
-  assert.equal(imported.events[0].payload.rules, GRADING_RULES);
-  assert.equal(imported.study[0].status, 'incorrect');
+  assert.equal(imported.events[0].payload.rules, 2);
+  assert.equal(imported.study[0].status, 'correct');
 });
 
 test('a rules-3 spelling exercise retains its stored grade after capitalization becomes required', async () => {
@@ -809,7 +809,7 @@ test('a rules-3 spelling exercise retains its stored grade after capitalization 
   assert.equal(imported.study[0].status, 'incorrect');
 });
 
-test('rules-3 control evidence keeps its old accuracy and mastery until regraded on import', async () => {
+test('rules-3 control evidence from a previous task edition keeps its accuracy and mastery on import', async () => {
   const chapterId = 'G.A1.24';
   const exerciseId = 'G.A1.24.control.03';
   const answer = 'Am mers la curs ieri';
@@ -847,10 +847,10 @@ test('rules-3 control evidence keeps its old accuracy and mastery until regraded
   const store = createLearningSync({load: async () => [], save: async events => events}, catalog);
   await store.restore(history);
   const imported = store.getState().snapshot;
-  assert.equal(imported.events[1].payload.rules, GRADING_RULES);
-  assert.equal(imported.study.find(item => item.id === receipt.id)?.status, 'correct');
+  assert.equal(imported.events[1].payload.rules, 3);
+  assert.equal(imported.study.find(item => item.id === receipt.id)?.status, 'incorrect');
   const newProgress = objectiveProgress(chapter, imported.study).find(item => item.id === exercise.objectiveId)!;
   assert.equal(newProgress.evidence.length, 2);
-  assert.equal(newProgress.accuracy, 1);
-  assert.equal(newProgress.independent, true);
+  assert.equal(newProgress.accuracy, oldProgress.accuracy);
+  assert.equal(newProgress.independent, oldProgress.independent);
 });

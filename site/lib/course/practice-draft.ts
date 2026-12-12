@@ -1,4 +1,6 @@
 import type {DeepChapter,DeepExercise,StudyEvidence} from './deep-types.ts';
+import {previousExercise} from './editions.ts';
+import {GRADING_RULES} from './grading-rules.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
 import {controlSeries, retentionAccess, retentionSeries} from './deep-progress.ts';
 
@@ -20,7 +22,7 @@ export function insertPracticeLetter(answer: string, letter: string, start: numb
  const next = answer.slice(0, start) + letter + answer.slice(end);
  return next.length <= PRACTICE_ANSWER_LIMIT ? next : answer;
 }
-export type PracticeDraft=Input & {version:string;mode:Mode;ids:string[];index:number;receipt:string;choiceRun?:number;inputs?:SavedInput[];previousReceipt?:string};
+export type PracticeDraft=Input & {rules?:number;droppedDraft?:boolean;version:string;mode:Mode;ids:string[];index:number;receipt:string;choiceRun?:number;inputs?:SavedInput[];previousReceipt?:string};
 const guestDrafts=new Map<string,string>();
 
 /** Ask only on restoration, never when the learner requests a hint in the open form. */
@@ -66,6 +68,7 @@ export function changePracticeItem(saved: PracticeDraft, next: Pick<PracticeDraf
  const rest = inputs.filter(input => input !== match);
  const previousReceipt = receipt || saved.previousReceipt;
  return {
+   ...(saved.droppedDraft && {droppedDraft: true}),
    version: DEEP_VERSION, mode: next.mode, ids: next.ids, index: next.index, receipt: '', answer: match?.answer ?? '',
    help: !!match?.help, wordHelp: !!match?.wordHelp, ...(match?.retrying && {retrying:true}),
    ...(rest.length && {inputs: rest}), ...(previousReceipt && {previousReceipt}),
@@ -105,6 +108,21 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
       .slice(0, chapter.exercises.length * 4);
   } else delete saved.inputs;
   if(!saved.ids.every(id=>chapter.exercises.some(e=>e.id===id&&(!objectiveId||e.objectiveId===objectiveId)&&(e.mode===saved.mode||(saved.mode==='retention'&&e.mode==='control')))))return fresh;
+  const obsolete = (id: string) => previousExercise(chapter, id, saved.rules);
+  if (saved.inputs?.some(input => obsolete(input.id))) {
+    saved.inputs = saved.inputs.filter(input => !obsolete(input.id));
+    saved.droppedDraft = true;
+  }
+  const stored = saved.receipt && history.find(e => e.id === saved.receipt && e.action === 'attempt');
+  const currentId = saved.ids[saved.index];
+  if (currentId && (obsolete(currentId) || (stored && previousExercise(chapter, currentId, stored.rules)))) {
+    if (saved.receipt) saved.previousReceipt = saved.receipt;
+    else if (saved.answer || assistedInput(saved)) saved.droppedDraft = true;
+    saved.answer = saved.receipt = '';
+    saved.help = saved.wordHelp = false;
+    delete saved.retrying;
+  }
+  delete saved.rules;
   const first = chapter.exercises.find(item => item.id === fresh.ids[0]);
   const active = chapter.exercises.find(item => item.id === saved.ids[saved.index]);
   if (!active || saved.mode !== fresh.mode) return changePracticeItem(saved, fresh);
@@ -132,7 +150,7 @@ export function savePracticeDraft(scope:string|null,route:string,draft:PracticeD
  const key='romana-deep-practice:'+DEEP_VERSION+':'+(scope??'guest')+':'+route;
  try{
   if(draft.index>=draft.ids.length&&!draft.inputs?.length){if(scope)window.sessionStorage.removeItem(key);else guestDrafts.delete(key);return;}
-  const value=JSON.stringify(draft);
+  const value=JSON.stringify({...draft, rules: GRADING_RULES, droppedDraft: undefined});
   if(scope)window.sessionStorage.setItem(key,value);else guestDrafts.set(key,value);
  }catch{/* Allow practice when browser storage is unavailable. */}
 }

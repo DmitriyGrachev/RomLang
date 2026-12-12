@@ -59,7 +59,7 @@ export async function importEvents(
     const fresh: StoredEvent[] = [];
     for (const raw of events) {
       if (seen.has(raw?.id)) continue;
-      const event = validateIncomingEvent(raw, catalog, accumulator.snapshot, 'receipt');
+      const event = validateIncomingEvent(raw, catalog, accumulator.snapshot, 'import');
       const createdAt = `${timestamp}:${String(fresh.length).padStart(6, '0')}`;
       fresh.push({event, key: {at: event.at, createdAt, id: event.id}});
       seen.add(event.id);
