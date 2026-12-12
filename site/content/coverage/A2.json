@@ -988,5 +988,51 @@
       "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=33",
       "note": "Примеры речевых действий при просьбе, принятии или отказе."
     }
+  },
+  "G.A2.35.o1": {
+    "section": "meaning",
+    "example": "Care este comisionul pentru transfer?",
+    "genre": "Два обращения по квитанциям и извещению",
+    "transferPrompt": "Составьте две короткие реплики. В учебном банке сравните квитанции за переводы по 100 леев с итогами 101 и 107. Уточните, вся ли разница приходится на комиссию. На почте по извещению «De la Lia pentru Emil. Ridicare la automat» переспросите, кто адресат и как получить отправление. Проверьте, указаны ли обе суммы и верно ли поняты роли.",
+    "vocabulary": [
+      "comision",
+      "destinatar",
+      "programare"
+    ],
+    "source": {
+      "title": "Словарная статья comision",
+      "url": "https://dexonline.ro/definitie/comision",
+      "note": "Проверьте значение слова, обозначающего плату за услугу."
+    }
+  },
+  "G.A2.35.o2": {
+    "section": "contrasts",
+    "example": "Trimit cererea la biroul pentru locuințe.",
+    "genre": "Письмо о ремонте",
+    "transferPrompt": "В учебной мэрии отдел A ведёт мосты, B — дворы. Для ремонта нужен снимок, для нового объекта — план. Напишите о ремонте моста. Укажите адресата и приложение, затем сверьте оба решения с инструкцией.",
+    "vocabulary": [
+      "birou",
+      "anexă"
+    ],
+    "source": {
+      "title": "Словарная статья anexă",
+      "url": "https://dexonline.ro/definitie/anexă",
+      "note": "Найдите значение приложения к основному документу."
+    }
+  },
+  "G.A2.35.o3": {
+    "section": "limits",
+    "example": "Puteți repeta doar adresa?",
+    "genre": "Разговор со справочной театра",
+    "transferPrompt": "Запишите разговор по ролям. Представьтесь, попросите соединить с кассой. Вы услышали ряд, но пропустили место. Попросите повторить только его, сверьте ответ и попрощайтесь. Проверьте, ясно ли, что требуется повторить.",
+    "vocabulary": [
+      "a repeta",
+      "a face legătura"
+    ],
+    "source": {
+      "title": "Словарная статья repeta",
+      "url": "https://dexonline.ro/definitie/repeta",
+      "note": "Сопоставьте просьбу ещё раз произнести слова со значением глагола."
+    }
   }
 }
