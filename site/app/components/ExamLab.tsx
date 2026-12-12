@@ -18,7 +18,14 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
  const [error,setError]=useState('');
  const sessions=Object.values(learning.snapshot.exams).sort((a,b)=>b.startedAt.localeCompare(a.startedAt));
  const current=id?learning.snapshot.exams[id]:undefined;
- const ready=writtenReserveStatus(sessions,examPapers,examProfile);
+ const [,refresh] = useState(0);
+ const ready = writtenReserveStatus(sessions,examPapers,examProfile);
+ useEffect(() => {
+  if (current || !Number.isFinite(ready.refreshAfter)) return;
+  const timer = setTimeout(() => refresh(value => value + 1), ready.refreshAfter);
+  return () => clearTimeout(timer);
+ }, [current, ready.refreshAfter]);
+
  const start=(paper:ExamPaper,mode:'learning'|'timed')=>{
   try{
    const sessionId='exam-'+crypto.randomUUID();
@@ -49,6 +56,9 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
      {s.submittedAt?'Внести оценку преподавателя':'Открыть незавершённую попытку · таймер не останавливался'} · {s.paper.title} · {examDate(s.startedAt)} →
     </button></div>)}
    </>}
+   {ready.impossible.map(s=><div key={s.id}><button className="text-button" onClick={()=>navigate('exam-lab',s.id)}>
+    Не подходит · {examRemaining(s) === 0 ? 'время раздела истекло, баллов или ответов недостаточно' : 'нужный результат уже недостижим'} · {s.paper.title} · {examDate(s.startedAt)} →
+   </button></div>)}
    <p className="fine-print">Этот результат описывает чтение, грамматику, лексику и письмо. Для сертификации организатор проверяет также аудирование и речь. Самопроверка письма остаётся в истории отдельно.</p>
   </div></section>
   <div className="exam-paper-grid">{examPapers.map(p=>{
@@ -65,7 +75,7 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
   <h2>Мои попытки</h2>
   {sessions.length?<div className="exam-session-list">{sessions.map(s=>{
    const result=examScores(s);
-   const description=s.submittedAt?(result.total===null?'Ожидается оценка открытых ответов':`${result.total.toFixed(1)} / ${result.maximum} · ${Object.values(result.sources).includes('self')?'есть самооценка':'оценено преподавателем со слов ученика'}`):`Продолжить · ${s.profile.parts[s.partIndex]?.title}`;
+   const description=ready.impossible.includes(s)&&!s.submittedAt?'Открыть · попытка уже не подойдёт для ориентира':s.submittedAt?(result.total===null?'Ожидается оценка открытых ответов':`${result.total.toFixed(1)} / ${result.maximum} · ${Object.values(result.sources).includes('self')?'есть самооценка':'оценено преподавателем со слов ученика'}`):`Продолжить · ${s.profile.parts[s.partIndex]?.title}`;
    return <button key={s.id} onClick={()=>navigate('exam-lab',s.id)}>
     <span>{examDate(s.startedAt)} · {s.profile.parts.length===3?'Письменный':'Пять компонентов'} · {s.mode==='timed'?'С таймером':'Без таймера'} · {s.novel?'Первое открытие':'Знакомый вариант'}</span>
     <strong>{s.paper.title}</strong><small>{description}</small>

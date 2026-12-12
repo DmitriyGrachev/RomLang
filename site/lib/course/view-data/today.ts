@@ -164,7 +164,7 @@ export function todayViewData({
   const portionDone = allRetained || today.total >= target || finishedChapter;
   if (portionDone && !allRetained) {
     plan.push({
-      title: finishedChapter ? 'Глава закреплена' : 'Дневная порция выполнена',
+      title: finishedChapter ? 'Формы закреплены' : 'Дневная порция выполнена',
       detail: russianCount(today.total, ['задание', 'задания', 'заданий']),
       minutes: 0, done: true, destination: { page: 'learn' },
     });

@@ -21,7 +21,7 @@ function setup(){
   send(sessionId,{action:'start',paperId:paper.id,paperVersion:paper.version,mode:'timed'},at);
   return sessions[sessionId];
  };
- const status=()=>writtenReserveStatus(Object.values(sessions),examPapers,examProfile);
+ const status=(now=Date.parse(startAt))=>writtenReserveStatus(Object.values(sessions),examPapers,examProfile,now);
  return {sessions,send,start,events,status};
 }
 test('each written paper has its own sources, six fragment placements, and eight derived words',()=>{
@@ -115,6 +115,37 @@ test('written evidence requires scoring both submitted texts and two distinct un
 
 const jan = (day: number) => `2026-01-0${day}T10:00:00Z`;
 const [,r1,r2] = examPapers;
+
+test('expired empty reserves cannot qualify or regain novelty on replay', () => {
+ const {start,status,events,sessions} = setup();
+ start('one',r1,jan(1));
+ start('two',r2,jan(1));
+ const before = structuredClone(sessions);
+ assert.equal(status(Date.parse(jan(1))).pending.length,2);
+ const later = status(Date.parse(jan(3)));
+ assert.deepEqual(later.pending,[]);
+ assert.deepEqual(later.impossible.map(s=>s.id),['one','two']);
+ assert.equal(later.remaining,0);
+ assert.deepEqual(sessions,before);
+ const replay = reduceEvents(events,{
+  exercises:new Map(),lessonIds:new Set(),wordIds:new Set(),missions:new Map(),lessonExercises:new Map(),
+ }).exams;
+ assert.deepEqual(replay,before);
+ assert.deepEqual(writtenReserveStatus(Object.values(replay),examPapers,examProfile,Date.parse(jan(3))),later);
+});
+
+test('locked answers can still qualify until the next unanswered section expires', () => {
+ const {start,send,status} = setup();
+ const session = start('one',r1,jan(1));
+ for (const item of r1.reading.flatMap(block=>block.items)) {
+  send('one',{action:'answer',itemId:item.id,answer:item.answers[0]},jan(1));
+ }
+ const [reading,language] = session.profile.parts;
+ const deadline = Date.parse(jan(1)) + (reading.minutes + language.minutes) * 60000;
+ assert.deepEqual(status(deadline-1).pending,[session]);
+ assert.equal(status(deadline-1).refreshAfter,1);
+ assert.deepEqual(status(deadline).impossible,[session]);
+});
 
 function writtenJournal() {
  const journal = setup();
