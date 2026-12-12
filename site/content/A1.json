@@ -6276,8 +6276,8 @@
           "ru": "У меня один лей."
         },
         {
-          "ro": "Prețul din exercițiu este zece lei.",
-          "ru": "Цена в упражнении — десять леев."
+          "ro": "Un bilet costă zece lei.",
+          "ru": "Один билет стоит десять леев."
         }
       ],
       "productive": "Câți lei?",
@@ -6485,7 +6485,7 @@
     {
       "id": "A1.d080",
       "word": "cartier",
-      "stress": "car-TIER",
+      "stress": "car-ti-ER",
       "ru": "городской район",
       "en": "neighbourhood; district",
       "pos": "существительное, средний род",
@@ -6716,8 +6716,8 @@
           "ru": "Я еду на автобусе."
         },
         {
-          "ro": "Luați autobuzul în acest exercițiu.",
-          "ru": "В этом упражнении сядьте на автобус."
+          "ro": "Luați autobuzul până la gară.",
+          "ru": "Поезжайте на автобусе до вокзала."
         }
       ],
       "productive": "Merg cu autobuzul.",
@@ -6826,8 +6826,8 @@
           "ru": "Какова цена?"
         },
         {
-          "ro": "Prețul din exercițiu este douăzeci de lei.",
-          "ru": "Цена в упражнении — двадцать леев."
+          "ro": "Prețul este de douăzeci de lei.",
+          "ru": "Цена — двадцать леев."
         }
       ],
       "productive": "Cât costă?",
