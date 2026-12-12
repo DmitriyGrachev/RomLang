@@ -85,3 +85,37 @@ test('every short-answer listening question in the course is framed or marked sh
   const {deepChapters} = await import('../lib/course/deep.ts');
   assert.deepEqual(listeningCoverageGaps(deepChapters), []);
 });
+
+test('negation, another participant and contrast are rejected on every framed question', async () => {
+  const {deepChapters} = await import('../lib/course/deep.ts');
+  let checked = 0;
+  for (const chapter of deepChapters) {
+    for (const group of ['questions', 'transferQuestions'] as const) {
+      chapter.listening[group].forEach((question, index) => {
+        if (!question.frames?.length) return;
+        const key = listeningAnswerKey(question);
+        const where = `${chapter.id}.${group}[${index}]`;
+        for (const frame of question.frames) {
+          for (const answer of question.answers) {
+            const sentence = frame.replace('{}', () => answer);
+            const [first, ...rest] = sentence.split(' ');
+            const variants = [
+              // negation inserted after the first word: "Registrul nu era …"
+              /^(nu|n-)/i.test(rest[0] ?? '') ? null : [first, 'nu', ...rest].join(' '),
+              // another participant in place of an authored subject
+              frame.startsWith('{}') ? null : ['Altcineva', ...rest].join(' '),
+              // the key inside a contrast
+              `${frame.replace('{}', () => 'altceva')}, nu ${answer}`,
+            ];
+            for (const variant of variants) {
+              if (!variant || key.answers.includes(variant)) continue;
+              assert.notEqual(gradeDeepAnswer(variant, key).status, 'correct', `${where}: ${variant}`);
+              checked++;
+            }
+          }
+        }
+      });
+    }
+  }
+  assert.ok(checked > 2000, `only ${checked} negative variants checked`);
+});
