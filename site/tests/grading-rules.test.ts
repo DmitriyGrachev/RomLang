@@ -752,24 +752,24 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
   // Keep the original inputs for the two rewritten B1 recovery tasks.
   historicalKeys.set('G.B1.20.o2.recovery', 'ceea ce');
   historicalKeys.set('G.B1.26.o3.recovery', 'raportului');
-  // Practice order before "Chiar dacă" was also accepted for factual concessions.
-  const b213Order = '01 02 03 04 09 05 06 07 08 10 11 12 13 14 15 16 17 18 19 20'.split(' ');
+  // Both chapters used this order before new alternatives changed answer spacing.
+  const originalOrder = '01 02 03 04 09 05 06 07 08 10 11 12 13 14 15 16 17 18 19 20'.split(' ');
   const historicalCatalog = {
     ...catalog,
     studyChapters: new Map([...catalog.studyChapters!].map(([id, chapter]) => {
-        // The seeded generator indexes the entire bank. Later additions must
-        // not shift the original positions or change the practice revision.
-        const original = chapter.exercises.filter(item => importAnswerKey(chapter, item, 4) !== null);
+      // The seeded generator indexes the entire bank. Later additions must
+      // not shift the original positions or change the practice revision.
+      const original = chapter.exercises.filter(item => importAnswerKey(chapter, item, 4) !== null);
       // Reproduce the original practice positions when generating historical inputs.
-      const historicalPractice = id === 'G.B2.15' || id === 'G.B2.13'
-          ? original.filter(item => item.mode === 'practice')
+      const historicalPractice = ['G.B2.12', 'G.B2.13', 'G.B2.15'].includes(id)
+        ? original.filter(item => item.mode === 'practice')
         : [];
       if (id === 'G.B2.15') historicalPractice.sort((a, b) => a.id.localeCompare(b.id));
-      if (id === 'G.B2.13') {
-        historicalPractice.sort((a, b) => b213Order.indexOf(a.id.slice(-2)) - b213Order.indexOf(b.id.slice(-2)));
+      if (id === 'G.B2.12' || id === 'G.B2.13') {
+        historicalPractice.sort((a, b) => originalOrder.indexOf(a.id.slice(-2)) - originalOrder.indexOf(b.id.slice(-2)));
       }
       let practiceIndex = 0;
-        const exercises = original.map(current => {
+      const exercises = original.map(current => {
         const item = historicalPractice.length && current.mode === 'practice'
           ? historicalPractice[practiceIndex++]
           : current;

@@ -57249,6 +57249,41 @@
       "source": "content/deep/B2.json"
     },
     {
+      "word": "depășește",
+      "ru": "превышает",
+      "note": "От a depăși, когда речь об одном документе или показателе.",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "organizării",
+      "ru": "организации, проведения",
+      "note": "Родительный падеж слова organizarea.",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "pierdeți",
+      "ru": "вы теряете",
+      "note": "В условии может относиться к будущей потере.",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "restituiți",
+      "ru": "вы возвращаете",
+      "note": "О возврате книги или вещи владельцу.",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "apar",
+      "ru": "возникают, появляются",
+      "note": "От a apărea. Когда речь о нескольких изменениях, скажем apar modificări.",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
       "word": "mult",
       "ru": "много; сильно",
       "note": "",
@@ -58239,6 +58274,20 @@
       "word": "tendință",
       "ru": "тенденция",
       "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "înotând",
+      "ru": "плавая",
+      "note": "Герундий от a înota.",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "repetând",
+      "ru": "повторяя, репетируя",
+      "note": "Герундий от a repeta. Для музыканта часто речь о репетиции.",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
     },
@@ -121679,6 +121728,20 @@
       "source": "content/deep/B2.json"
     },
     {
+      "word": "Cutiile sunt grele, dar sunt ușor de deschis.",
+      "ru": "Коробки тяжёлые, но их легко открыть.",
+      "note": "",
+      "scope": "G.B2.11",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Regulile par greu de înțeles.",
+      "ru": "Правила кажутся трудными для понимания.",
+      "note": "",
+      "scope": "G.B2.11",
+      "source": "content/deep/B2.json"
+    },
+    {
       "word": "a semna",
       "ru": "подписывать",
       "note": "",
@@ -121882,6 +121945,83 @@
       "source": "content/deep/B2.json"
     },
     {
+      "word": "Am prelungit înscrierile, întrucât mai sunt locuri libere.",
+      "ru": "Мы продлили регистрацию, поскольку ещё есть свободные места.",
+      "note": "",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Dat fiind că distanța e mică, mergem pe jos.",
+      "ru": "Учитывая, что расстояние небольшое, пойдём пешком.",
+      "note": "",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Din moment ce ai cheia, poți intra.",
+      "ru": "Раз у тебя есть ключ, можешь войти.",
+      "note": "",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am cerut oferte în vederea renovării școlii.",
+      "ru": "Мы запросили предложения для ремонта школы.",
+      "note": "",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "În cazul anulării cursului, restituim taxa.",
+      "ru": "В случае отмены курса мы возвращаем взнос.",
+      "note": "",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Întrucât lipsesc două semnături, cererea rămâne aici.",
+      "ru": "Поскольку не хватает двух подписей, заявление остаётся здесь.",
+      "note": "",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Dat fiind că prețurile cresc, vom cumpăra acum.",
+      "ru": "Учитывая, что цены растут, купим сейчас.",
+      "note": "",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Din moment ce ai timp, ajută-mă.",
+      "ru": "Раз уж у тебя есть время, помоги мне.",
+      "note": "",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am semnat un acord în vederea deschiderii unei biblioteci.",
+      "ru": "Мы подписали соглашение с целью открытия библиотеки.",
+      "note": "",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "În cazul în care cursul se anulează, restituim taxa.",
+      "ru": "В случае отмены курса мы вернём взнос.",
+      "note": "",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "În cazul în care se schimbă orarul, vă vom anunța.",
+      "ru": "Если расписание изменится, мы вас уведомим.",
+      "note": "",
+      "scope": "G.B2.12",
+      "source": "content/deep/B2.json"
+    },
+    {
       "word": "așa că",
       "ru": "так что, поэтому",
       "note": "",
@@ -122043,6 +122183,34 @@
       "source": "content/deep/B2.json"
     },
     {
+      "word": "Cu toate că am rezervat locuri, am stat în picioare.",
+      "ru": "Хотя мы забронировали места, нам пришлось стоять.",
+      "note": "",
+      "scope": "G.B2.13",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Intrarea este liberă indiferent de vârsta vizitatorilor.",
+      "ru": "Вход свободный независимо от возраста посетителей.",
+      "note": "",
+      "scope": "G.B2.13",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Indiferent de vreme, plecăm.",
+      "ru": "Мы отправляемся в путь при любой погоде.",
+      "note": "",
+      "scope": "G.B2.13",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Cu toate că va fi frig, mergem pe jos.",
+      "ru": "Хотя будет холодно, мы пойдём пешком.",
+      "note": "",
+      "scope": "G.B2.13",
+      "source": "content/deep/B2.json"
+    },
+    {
       "word": "cu toate că",
       "ru": "хотя, несмотря на то что",
       "note": "",
@@ -122081,6 +122249,13 @@
       "word": "a continua",
       "ru": "продолжать",
       "note": "",
+      "scope": "G.B2.13",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mărimea grupului",
+      "ru": "размер группы",
+      "note": "Форма grupului показывает, к чему относится mărimea.",
       "scope": "G.B2.13",
       "source": "content/deep/B2.json"
     },
@@ -122367,6 +122542,13 @@
     {
       "word": "O fi lucrând acum.",
       "ru": "Наверное, он сейчас работает.",
+      "note": "",
+      "scope": "G.B2.15",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Unde e Ana? O fi citind în grădină. Dar ziarul de ieri? L-o fi citit deja.",
+      "ru": "Где Ана? Наверное, читает в саду. А вчерашняя газета? Наверное, она её уже прочитала.",
       "note": "",
       "scope": "G.B2.15",
       "source": "content/deep/B2.json"
@@ -124586,6 +124768,13 @@
     {
       "word": "Concluziile privesc grupuri diferite.",
       "ru": "Выводы касаются разных групп.",
+      "note": "",
+      "scope": "G.B2.26",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Ambii autori compară prețurile, dar numai unul discută și calitatea.",
+      "ru": "Оба автора сравнивают цены, но только один обсуждает ещё и качество.",
       "note": "",
       "scope": "G.B2.26",
       "source": "content/deep/B2.json"
