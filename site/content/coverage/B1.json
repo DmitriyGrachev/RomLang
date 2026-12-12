@@ -1087,5 +1087,54 @@
       "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
       "note": "Дескриптор относится к уточнению уже сообщённой информации; языковую форму выбирает ученик."
     }
+  },
+  "G.B1.34.o1": {
+    "section": "depth",
+    "example": "Mi-ai spus unde ne întâlnim, dar când vii?",
+    "genre": "Ответ на цепочку писем",
+    "vocabulary": [
+      "a prelua o sarcină",
+      "condiții de admitere",
+      "a rămâne fără răspuns"
+    ],
+    "transferPrompt": "В переписке клуба три письма. «Ce zi, ce sală și cine aduce cărțile?» — «Ne vedem luni în sala mare.» — «Mutăm întâlnirea cu o zi mai târziu. Sala rămâne aceeași.» Ответьте по-румынски. Проверьте, что указали новый день, сохранили место и спросили только о нерешённом вопросе.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · Reading correspondence · с. 55",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=55",
+      "note": "Ориентир для понимания содержания писем. В этом задании нужно ещё связать ответы нескольких участников."
+    }
+  },
+  "G.B1.34.o2": {
+    "section": "limits",
+    "example": "Dacă respecți termenul, pot avea din nou încredere în tine.",
+    "genre": "Сообщение напарнику",
+    "vocabulary": [
+      "mă deranjează",
+      "te rog",
+      "a avea încredere în cineva",
+      "a fi de vină"
+    ],
+    "transferPrompt": "Партнёр второй раз опоздал на смену. Вы забыли предупредить его о ремонте входа, но график менял администратор. Напишите по-румынски, что вас беспокоит, признайте свой промах, оспорьте претензию о графике и предложите условие возвращения доверия. Проверьте, что вместо упрёка есть выполнимая просьба.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · Conversation · с. 74",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=74",
+      "note": "Общий ориентир для выражения чувств в разговоре. Причины недовольства и способ исправить ситуацию заданы в учебной сцене."
+    }
+  },
+  "G.B1.34.o3": {
+    "section": "interference",
+    "example": "O clipă, te rog. Cum spuneam, ne trebuie două săli. Dan, îți dau cuvântul.",
+    "genre": "Диалог на встрече",
+    "vocabulary": [
+      "experiență în domeniu",
+      "a nu avea de ales",
+      "a da cuvântul cuiva"
+    ],
+    "transferPrompt": "Напишите по-румынски диалог на отборе экскурсоводов. Вы берёте слово, чтобы рассказать о своём маршруте. Вас прерывают словами «Nu mai putem schimba traseul!» Попросите дать вам закончить, вернитесь к личному вкладу, признайте отсутствие выбора, передайте слово ведущей и спросите о следующем шаге. Проверьте порядок реплик и наличие ответа на перебивание.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · Turntaking · с. 88",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=88",
+      "note": "Шкала описывает вступление в разговор, поддержание и завершение обмена репликами. Сцену перебивания разыграйте отдельно."
+    }
   }
 }
