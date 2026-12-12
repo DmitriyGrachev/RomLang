@@ -126,8 +126,8 @@ test('A2 clitic practice distinguishes the caller, recipient and dative without 
     assert.equal(item.practiceRevision,2);
   }
   const negative=chapter.exercises.find(e=>e.id==='G.A2.09.control.o3.scris')!;
-  for(const answer of ['Nu mi-ai scris.','Tu nu mi-ai scris.'])assert.equal(gradeDeepAnswer(answer,negative).status,'correct');
-  assert.equal(gradeDeepAnswer('Nu m-ai scris.',negative).status,'incorrect');
+  for(const answer of ['Nu mi-ai trimis adresa.','Tu nu mi-ai trimis adresa.'])assert.equal(gradeDeepAnswer(answer,negative).status,'correct');
+  assert.equal(gradeDeepAnswer('Nu m-ai trimis adresa.',negative).status,'incorrect');
   assert.ok(chapter.exercises.some(e=>e.id==='G.A2.09.retention.lectura-aplicata'));
   assert.equal(chapter.forms.find(form=>form.title==='Возвратное прошедшее: a se trezi')?.rows.length,6);
   assert.ok(chapter.sections.find(section=>section.key==='formation')?.body.some(p=>p.includes('I-am scris')&&p.includes('I-am văzut')));
