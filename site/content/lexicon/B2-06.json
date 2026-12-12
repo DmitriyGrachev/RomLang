@@ -940,7 +940,7 @@
     "level": "B2",
     "theme": "people",
     "stress": "cursánt",
-    "ru": "слушатель курса; учащийся",
+    "ru": "слушатель курса",
     "noun": {
       "gender": "m",
       "plural": "cursanți",
@@ -950,7 +950,7 @@
       "ro": "Un cursant a propus o formulare mai scurtă.",
       "ru": "Один из слушателей курса предложил более краткую формулировку."
     },
-    "note": "Женский род: cursantă (cursante).",
+    "note": "Слушательница курсов — cursantă, во множественном числе cursante.",
     "chapterIds": [
       "G.B2.02",
       "G.B2.04",
