@@ -930,9 +930,13 @@
         {
           "prompt": "Каким словом она отрицает имя Ana?",
           "answers": [
-            "Nu"
+            "Nu",
+            "Ea spune nu",
+            "Ea spune „nu”",
+            "Ea spune \"nu\"",
+            "Nu sunt Ana"
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "В тексте Nu sunt Ana."
         }
       ]
@@ -1859,9 +1863,16 @@
           "prompt": "Куда Ana пишет приветствие?",
           "answers": [
             "pe tablă",
-            "tablă"
+            "tablă",
+            "Ana scrie Bună ziua pe tablă",
+            "Ana scrie „Bună ziua” pe tablă",
+            "Ana scrie \"Bună ziua\" pe tablă",
+            "Ana scrie pe tablă",
+            "Scrie pe tablă",
+            "Ana scrie salutul pe tablă",
+            "La curs, Ana scrie Bună ziua pe tablă"
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Первое предложение называет доску."
         },
         {
@@ -1902,7 +1913,12 @@
           "answers": [
             "mulțumesc"
           ],
-          "format": "short",
+          "frames": [
+            "Irina arată cuvântul {}.",
+            "Irina arată litera ț în cuvântul {}.",
+            "Litera ț este în cuvântul {}.",
+            "Irina arată litera ț în cuvântul „{}”."
+          ],
           "explanation": "Слово дано перед её репликой."
         }
       ]
@@ -3987,9 +4003,15 @@
           "prompt": "На чём приезжает Dan?",
           "answers": [
             "taxi",
-            "cu un taxi"
+            "cu un taxi",
+            "un taxi",
+            "cu taxiul",
+            "Dan vine cu un taxi",
+            "Vine cu un taxi",
+            "Dan vine cu taxiul",
+            "Vine cu taxiul"
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Dan vine cu un taxi."
         },
         {
@@ -4008,18 +4030,25 @@
           "prompt": "Что нового у Ștefan?",
           "answers": [
             "un joc",
-            "joc"
+            "joc",
+            "un joc nou",
+            "Ștefan are un joc nou",
+            "Are un joc nou",
+            "Ștefan are un joc"
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Это первая фраза."
         },
         {
           "prompt": "Где находится гостиница?",
           "answers": [
             "în sud",
-            "sud"
+            "sud",
+            "Hotelul este în sud",
+            "Hotelul e în sud",
+            "Este în sud"
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сценарий прямо указывает юг."
         },
         {
@@ -4990,9 +5019,13 @@
           "prompt": "Что находится на столе?",
           "answers": [
             "un ghid",
-            "ghid"
+            "ghid",
+            "Pe masă este un ghid",
+            "Un ghid este pe masă",
+            "Este un ghid",
+            "Pe masă e un ghid"
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "На столе ghid."
         },
         {
@@ -5012,9 +5045,12 @@
           "prompt": "Что рисует Paul?",
           "answers": [
             "o girafă",
-            "girafă"
+            "girafă",
+            "Paul desenează o girafă",
+            "Desenează o girafă",
+            "La curs, Paul desenează o girafă"
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Рисует жирафа."
         },
         {
@@ -6044,18 +6080,26 @@
           "prompt": "Кто читает книгу?",
           "answers": [
             "un student",
-            "student"
+            "student",
+            "Un student citește o carte",
+            "Un student citește cartea",
+            "Studentul citește o carte",
+            "Studentul"
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Un student citește."
         },
         {
           "prompt": "Где такси?",
           "answers": [
             "pe stradă",
-            "stradă"
+            "stradă",
+            "Un taxi este pe stradă",
+            "Taxiul este pe stradă",
+            "Taxiul e pe stradă",
+            "Este pe stradă"
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Место указано прямо."
         }
       ],
@@ -6077,9 +6121,14 @@
           "answers": [
             "un copil",
             "unul",
-            "1"
+            "1",
+            "1 copil",
+            "Este un copil",
+            "Este un singur copil",
+            "La școală este un copil",
+            "La școală sunt doi studenți și un copil"
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Un copil."
         },
         {
@@ -8382,7 +8431,14 @@
           "answers": [
             "măr"
           ],
-          "format": "short",
+          "frames": [
+            "Paul îi cere Anei să scrie {}.",
+            "Paul îi cere Anei să scrie cuvântul {}.",
+            "Paul îi spune Anei să scrie {}.",
+            "Paul îi spune Anei să scrie cuvântul {}.",
+            "Cuvântul este {}.",
+            "Paul îi spune Anei să scrie „{}”."
+          ],
           "explanation": "Паул говорит: Scrie măr."
         },
         {
