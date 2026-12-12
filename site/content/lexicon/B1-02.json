@@ -833,7 +833,7 @@
     "id": "LX.B1.0156",
     "lemma": "bâigui",
     "stress": "bâiguí",
-    "ru": "невнятно говорить, бормотать",
+    "ru": "говорить сбивчиво, путано",
     "pos": "verb",
     "level": "B1",
     "theme": "communication",
@@ -844,8 +844,8 @@
       "participle": "bâiguit"
     },
     "example": {
-      "ro": "De emoție, a bâiguit câteva cuvinte și a tăcut.",
-      "ru": "От волнения он пробормотал несколько слов и замолчал."
+      "ro": "De emoție, am început să bâigui.",
+      "ru": "От волнения я начал говорить сбивчиво."
     }
   },
   {
@@ -1307,7 +1307,7 @@
     "id": "LX.B1.0181",
     "lemma": "îngăima",
     "stress": "îngăimá",
-    "ru": "невнятно проговаривать, мямлить",
+    "ru": "с трудом выговаривать, мямлить",
     "pos": "verb",
     "level": "B1",
     "theme": "communication",
@@ -1319,7 +1319,7 @@
     },
     "example": {
       "ro": "A îngăimat un răspuns și s-a uitat în jos.",
-      "ru": "Он невнятно ответил и опустил глаза."
+      "ru": "Он с трудом выдавил из себя ответ и опустил глаза."
     }
   },
   {
