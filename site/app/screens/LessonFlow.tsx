@@ -9,7 +9,7 @@ import {explainKeyTerms} from '../../lib/course/explain-check.ts';
 import {gapWord} from '../../lib/course/gap-word.ts';
 import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import type {StudyEvidence} from '../../lib/course/deep-types.ts';
-import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair} from '../../lib/course/lesson-steps.ts';
+import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair, theoryScreens} from '../../lib/course/lesson-steps.ts';
 import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonStorageKey,
   lessonReportBudget, missingLessonAnswer, prepareLessonReport, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
   lessonExposureKey, lessonRepairs, readLessonExposure, saveLessonExposure, shouldKeepLessonCheckpoint,
@@ -178,6 +178,11 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const index = clamped ? lastTheoryIndex : session.revisitId
     ? steps.findIndex(step => step.id === session.revisitId) : session.index;
   const step = steps[index];
+  const [part, setPart] = useState<{id: string; page: number}>();
+  const page = part && part.id === step?.id ? part.page : 0;
+  const screens = step?.kind === 'theory' ? theoryScreens(step) : [];
+  const screen = screens[page];
+  const moreTheory = page + 1 < screens.length;
   const rejection = step && rejected.get(step.id);
   useEffect(() => {
     if (!checkpointState) return;
@@ -305,6 +310,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     try {
       if (lastTheory && !theoryRead) send('study', {chapterId: chapter.id, action: 'read'});
       advanced.current = session;
+      setPart(undefined);
       if (clamped) {
         setRestoreTheory(false);
         checkpoint({});
@@ -469,19 +475,20 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     state: 'idle', actionLabel: 'Ожидает подтверждения', disabled: true, onAction: check,
   } : step ? {
     state: 'idle',
-    actionLabel: !exercise ? (lastTheory ? 'Понятно' : 'Дальше') : exercise.kind === 'explain' ? 'Сохранить ответ' : 'Проверить',
+    actionLabel: !exercise ? (lastTheory && !moreTheory ? 'Понятно' : 'Дальше') : exercise.kind === 'explain' ? 'Сохранить ответ' : 'Проверить',
     disabled: Boolean(exercise && !answer.trim()),
-    onAction: exercise ? check : advance,
+    onAction: exercise ? check : moreTheory ? () => setPart({id: step.id, page: page + 1}) : advance,
   } : {state: 'idle', actionLabel: returnLabel, onAction: closeLesson};
 
   return (
-    <LessonShell title={`${chapter.level} · Глава`} steps={segments} counter={lessonStepCounter(steps.length, step ? index : undefined)} stepKey={step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
+    <LessonShell title={`${chapter.level} · Глава`} steps={segments} counter={lessonStepCounter(steps.length, step ? index : undefined)} stepKey={page ? `${step.id}:${page}` : step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
       {step?.kind === 'theory' && (
         <section className="rl-lesson-scene rl-lesson-theory">
           <p className="rl-lesson-label">Теория · {chapter.title}</p>
           <h2>{step.section.title}</h2>
-          {step.paragraphs.map((paragraph, position) => <p key={position}>{paragraph}</p>)}
-          {step.rows.map(({form, cells}, index) => (
+          {screens.length > 1 && <p role="status">Часть {page + 1} из {screens.length}</p>}
+          {screen.paragraphs.map((paragraph, position) => <p key={position}>{paragraph}</p>)}
+          {screen.rows.map(({form, cells}, index) => (
             <div className="rl-lesson-table" key={index} tabIndex={0} role="region" aria-label={form.title}>
               <table>
                 <caption>{form.title}</caption>
@@ -491,8 +498,9 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
             </div>
           ))}
           <div className="rl-lesson-examples">
-            {step.examples.map((example, position) => <LessonExample key={position} example={example} />)}
+            {screen.examples.map((example, position) => <LessonExample key={position} example={example} />)}
           </div>
+          {page > 0 && <Button onClick={() => setPart({id: step.id, page: page - 1})}>Предыдущая часть</Button>}
           <Button className="rl-lesson-more" onClick={() => setDrawerOpen(true)}>Полное объяснение</Button>
         </section>
       )}

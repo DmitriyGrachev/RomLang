@@ -293,6 +293,15 @@ function openPractice(learning: Learning) {
   };
 }
 
+function finishOpeningCard(render: () => ReactNode) {
+  for (let i = 0; i < 10; i++) {
+    const action = feedback(render());
+    if (action.actionLabel !== 'Дальше' && action.actionLabel !== 'Понятно') return;
+    action.onAction();
+  }
+  assert.fail('Opening card did not lead to practice');
+}
+
 test('the main lesson retries failed grammar inside word help and records the answer as assisted', async t => {
   storage();
   const {learning, sent, publish} = driver(original);
@@ -324,7 +333,7 @@ test('the main lesson retries failed grammar inside word help and records the an
     flow.commit();
     return tree;
   };
-  feedback(render()).onAction();
+  finishOpeningCard(render);
   render();
   await loadLessonLanguage();
   await Promise.resolve();
@@ -387,7 +396,7 @@ test('PracticeRun and LessonRun send matching help, attempt and review payloads 
   const legacy = driver(original);
   let flow = openLesson(original, lesson.learning);
   let practice = openPractice(legacy.learning);
-  feedback(flow.render()).onAction();
+  finishOpeningCard(flow.render);
   press(flow.render(), 'Подсказка');
   press(practice.render(), 'Показать подсказку');
   await loadLessonLanguage();
@@ -456,7 +465,7 @@ const makeExercise = (id: string, answer: string, kind: DeepExercise['kind'] = '
   explanation: 'Объяснение для задания.',
 });
 const fixture = {
-  ...original, sections: original.sections.slice(0, 2), exercises: [
+  ...original, sections: original.sections.slice(0, 2).map(section => ({...section, body: section.body.slice(0, 1)})), exercises: [
     makeExercise('x.fresh', 'aici'), {...makeExercise('x.assisted', 'gară'), translation: 'Авторский перевод'},
     makeExercise('x.familiar', 'azi'), makeExercise('x.pending', '', 'explain'),
     makeExercise('x.corrected', 'acum'), makeExercise('x.repair', 'mâine'),
@@ -468,6 +477,32 @@ function edit(tree: ReactNode, value: string) {
   const change = field.props.onChange as (value: unknown) => void;
   change(field.type === TypedAnswer ? value : {currentTarget: {value}});
 }
+
+test('paging within the final theory step only acknowledges reading after the last screen', () => {
+  storage();
+  const first = 'Правило '.repeat(120).trim();
+  const second = 'Продолжение правила.';
+  const chapter = {...fixture, sections: [{...fixture.sections[0], body: [first, second]}]};
+  const {learning, raw} = driver(chapter);
+  const flow = openLesson(chapter, learning);
+  const show = (text: string) => {
+    const tree = flow.render();
+    find(tree, node => node.type === 'p' && node.props.children === text);
+    return tree;
+  };
+  const start = show(first);
+  assert.equal(feedback(start).actionLabel, 'Дальше');
+  feedback(start).onAction();
+  press(show(second), 'Предыдущая часть');
+  feedback(show(first)).onAction();
+  const end = show(second);
+  assert.equal(feedback(end).actionLabel, 'Понятно');
+  assert.deepEqual(raw.map(event => event.action), ['view']);
+  feedback(end).onAction();
+  assert.deepEqual(raw.map(event => event.action), ['view', 'read']);
+  assert.equal(feedback(flow.render()).actionLabel, 'Проверить');
+  flow.unmount();
+});
 
 test('the lesson journals opening and only the last theory acknowledgement, then reports accepted grades without unrelated XP', () => {
   storage();
@@ -1910,7 +1945,7 @@ test('PracticeRun and LessonFlow give the same answer and grade or draft after r
       const first = original.exercises[0];
       const answer = first.answers[0];
       // This fixture enters first practice after acknowledging the opening card.
-      feedback(flow.render()).onAction();
+      finishOpeningCard(flow.render);
       const choice = find(flow.render(), node => node.type === ChoiceOptions);
       (choice.props.onSelect as (index: number) => void)((choice.props.options as string[]).indexOf(answer));
       (find(practice.render(), node => node.props.name === first.id).props.onChange as (value: string) => void)(answer);
@@ -2028,7 +2063,7 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
       storage();
       const narrowed = {...chapter, sections: chapter.sections.slice(0, 1), exercises: [exercise]};
       const flow = openLesson(narrowed, driver(narrowed).learning);
-      feedback(flow.render()).onAction();
+      finishOpeningCard(flow.render);
       flow.render();
       await loadLessonLanguage();
       await Promise.resolve();

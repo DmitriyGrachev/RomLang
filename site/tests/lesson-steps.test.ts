@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import {publishedCoverage} from '../lib/course/coverage-material.ts';
 import {deepChapters} from '../lib/course/deep.ts';
 import {normalizeDeep} from '../lib/course/deep-grading.ts';
 import type {DeepExercise} from '../lib/course/deep-types.ts';
 import {emptyLessonDraft, emptyLessonSession, lessonReportBudget, lessonReportText, readLessonSession, saveLessonSession, shouldKeepLessonCheckpoint} from '../lib/course/lesson-session.ts';
-import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonRepair, type LessonStep} from '../lib/course/lesson-steps.ts';
+import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonRepair, theoryScreens, type LessonStep} from '../lib/course/lesson-steps.ts';
 import {practiceItems} from '../lib/course/practice-draft.ts';
 import {validateStudyPayload} from '../lib/course/study-validation.ts';
 
@@ -64,8 +65,14 @@ test('all 120 chapters keep every section and practice task, in engine order wit
       assert.deepEqual(practice.filter(step => step.exercise.objectiveId === id).map(step => step.exercise),
         original.filter(exercise => exercise.objectiveId === id), id);
     }
+    const seen = new Set<string>();
     for (const card of cards) {
-      assert.deepEqual(card.paragraphs.slice(0, card.section.body.length), card.section.body, card.id);
+      const remaining = card.section.body.filter(text => !seen.has(text));
+      assert.deepEqual(card.paragraphs.slice(0, remaining.length), remaining, card.id);
+      for (const paragraph of card.paragraphs) {
+        assert.ok(!seen.has(paragraph), card.id);
+        seen.add(paragraph);
+      }
       assert.ok(card.examples.length >= 2, card.id);
       assert.ok(card.examples.every(example => chapter.examples.includes(example) && example.ro), card.id);
     }
@@ -81,7 +88,33 @@ test('all 120 chapters keep every section and practice task, in engine order wit
   }
 });
 
-test('rules and examples precede the five audited exercises', () => {
+test('compact screens preserve every block and all pre-pagination checkpoint positions', () => {
+  const ids: string[] = [];
+  for (const chapter of deepChapters) {
+    for (const step of buildLessonSteps(chapter, [], publishedCoverage)) {
+      ids.push(step.id);
+      if (step.kind !== 'theory') continue;
+      const screens = theoryScreens(step);
+      for (const field of ['paragraphs', 'rows', 'examples'] as const) {
+        assert.deepEqual(screens.map(screen => screen[field]).flat(), step[field], step.id);
+      }
+      for (const screen of screens) {
+        const text = [
+          ...screen.paragraphs,
+          ...screen.rows.flatMap(({form, cells}) => [form.title, ...form.headers, ...cells]),
+          ...screen.examples.flatMap(({ro, ru}) => [ro, ru]),
+        ].join(' ').trim();
+        assert.ok(text && text.split(/\s+/u).length <= 120, step.id);
+      }
+    }
+  }
+  assert.equal(ids.length, 2677);
+  // Ordered IDs from fe06ea0, including the authored-order fallback.
+  assert.equal(createHash('sha256').update(ids.join('\n')).digest('hex'),
+    '83e605fdaf913065ae72343e62a42904ea69cdc5ec8b2abddf9181c892d189ff');
+});
+
+test('rules and examples precede the five audited exercises on the paginated path', () => {
   for (const [chapterId, suffix, rule] of [
     ['G.A2.06', 'o2.1', /\bal\b/u],
     ['G.A2.12', 'o2.1', /\bfiu\b/u],
@@ -93,7 +126,7 @@ test('rules and examples precede the five audited exercises', () => {
     const steps = buildLessonSteps(chapter, [], publishedCoverage);
     const index = steps.findIndex(step => step.id === `${chapterId}.practice.${suffix}`);
     assert.ok(index > 0);
-    const cards = steps.slice(0, index).filter(step => step.kind === 'theory');
+    const cards = steps.slice(0, index).filter(step => step.kind === 'theory').flatMap(theoryScreens);
     assert.match(cards.flatMap(card => card.paragraphs).join(' '), rule, chapterId);
     if (chapterId === 'G.B2.12' && suffix === '03') {
       assert.ok(cards.some(card => card.examples.some(example => example.ro.includes('încât'))));
@@ -125,7 +158,9 @@ test('no canonical practice key remains hidden in a section already passed', () 
     for (const step of buildLessonSteps(chapter, [], publishedCoverage)) {
       if (step.kind === 'theory') {
         passed.push(...step.section.body.map(normalize));
-        visible.push(...step.paragraphs.map(normalize), ...step.examples.map(item => normalize(item.ro)));
+        for (const screen of theoryScreens(step)) {
+          visible.push(...screen.paragraphs.map(normalize), ...screen.examples.map(item => normalize(item.ro)));
+        }
         continue;
       }
       assert.ok(chapter.sections.some(section => section.key === step.sectionKey), step.id);
