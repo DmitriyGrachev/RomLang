@@ -2468,7 +2468,7 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
   // Re-pinned after content changes (T1 L2 lexicon examples, Θ3/Θ2 chapter vocabulary): matcher unchanged.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    '3c0f84e5fa71fb8efabee2b7071b726ce7366fdbf5c6eaaf81c466ee25fe42b7');
+    'a2ac9e4d6a1aef3a259fb51bac83379d41e76eacb6e6a224f0b2732a8d268b87');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
