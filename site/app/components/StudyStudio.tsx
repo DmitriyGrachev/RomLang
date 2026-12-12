@@ -10,7 +10,10 @@ import type {Learning} from './useLearning';
 import {MissingChapter,StudyHeader} from './DeepCourse';
 import AcademicWritingPath from './AcademicWritingPath';
 import AudioRecorder from './AudioRecorder';
+import {draftEditionNote, previousEditionNote, previousWork, productiveHelp, workTask, writingDraft, type ChapterEditions} from '../../lib/course/editions';
+import {EditionHistory} from './EditionHistory';
 import {writingAssignment} from '../../lib/course/deep-writing';
+import {speakingTurn} from '../../lib/course/speaking-turn';
 import {RomanianText} from './RomanianText';
 import '../written-workshop.css';
 
@@ -54,23 +57,25 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
 }
 
 function wordCount(text:string){return (text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)??[]).length}
-export function FeedbackForm({chapter,target,learning}:{chapter:DeepChapter;target:StudyEvidence;learning:Learning}){
- const rubric=target.action==='speaking'?chapter.speaking.rubric:writingAssignment(chapter,target.scenario??'main').rubric;const [source,setSource]=useState<'self'|'teacher-reported'>('self');const [scores,setScores]=useState<Record<string,number>>({});const [comment,setComment]=useState('');const [issues,setIssues]=useState<StudyIssue[]>([]);const [error,setError]=useState('');const [saved,setSaved]=useState(false);
+function FeedbackForm({chapter,target,learning,rubric}:{chapter:DeepChapter;target:StudyEvidence;learning:Learning;rubric:DeepChapter['writing']['rubric']}){
+ const [source,setSource]=useState<'self'|'teacher-reported'>('self');const [scores,setScores]=useState<Record<string,number>>({});const [comment,setComment]=useState('');const [issues,setIssues]=useState<StudyIssue[]>([]);const [error,setError]=useState('');const [saved,setSaved]=useState(false);
  const submit=()=>{try{learning.send('study',{chapterId:chapter.id,action:'feedback',targetId:target.id,evaluation:{source,scores,comment,issues}});setSaved(true);setError('')}catch(e){setError((e as Error).message)}};
  return <div className="deep-feedback-form"><label>Источник разбора<select value={source} onChange={e=>{setSource(e.target.value as typeof source);setSaved(false)}}><option value="self">Моя самопроверка</option><option value="teacher-reported">Оценка преподавателя, внесённая мной</option></select></label><p className="fine-print">0 — не получилось; 1 — частично; 2 — с заметными трудностями; 3 — в основном получилось; 4 — уверенно по этому критерию. Это учебная рубрика.</p>{rubric.map(r=><label className="deep-rubric-score" key={r.key}><span><strong>{r.label}</strong><small>{r.description}</small></span><select value={scores[r.key]??''} onChange={e=>{setScores(s=>({...s,[r.key]:Number(e.target.value)}));setSaved(false)}} aria-label={'Оценка: '+r.label}><option value="" disabled>—</option>{[0,1,2,3,4].map(v=><option key={v}>{v}</option>)}</select></label>)}<h3>Разбор конкретных фрагментов</h3>{issues.map((issue,index)=><div className="deep-issue-form" key={index}><label>Тип ошибки<select value={issue.category} onChange={e=>{setIssues(rows=>rows.map((row,i)=>i===index?{...row,category:e.target.value as StudyIssue['category']}:row));setSaved(false)}}>{Object.entries(studyIssueCategories).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>{([['fragment','Фрагмент работы'],['correction','Исправленный вариант'],['why','Почему так и что проверить в следующей работе']] as const).map(([key,label])=><label key={key}>{label}<textarea rows={2} lang={key==='why'?'ru':'ro'} value={issue[key]} onChange={e=>{setIssues(rows=>rows.map((row,i)=>i===index?{...row,[key]:e.target.value}:row));setSaved(false)}}/></label>)}<button className="text-button" onClick={()=>{setIssues(rows=>rows.filter((_,i)=>i!==index));setSaved(false)}}>Убрать этот фрагмент</button></div>)}<button className="text-button" disabled={issues.length>=12} onClick={()=>{setIssues(rows=>[...rows,{category:'form',fragment:'',correction:'',why:''}]);setSaved(false)}}>+ Добавить фрагмент и объяснение</button><label>Замечания и следующая правка<textarea value={comment} onChange={e=>{setComment(e.target.value);setSaved(false)}} placeholder="Приведи фрагмент, объясни ошибку и запиши, что исправить."/></label><button className="button outline" disabled={saved} onClick={submit}>{saved?'Разбор сохранён':'Сохранить разбор'}</button>{error&&<p role="alert" className="error-text">{error}</p>}</div>
 }
 
 export function WritingPortfolio({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
- const [chapterId,requestedScenario]=(id??'').split('~');
+ const [chapterId,requestedScenario,workId]=(id??'').split('~');
  const chapter=deepChapterMap.get(chapterId);const history=learning.snapshot.study;
- if(!chapter){const works=history.filter(e=>e.action==='writing');return <section className="deep-page"><p className="study-context">Первый вариант → разбор → правка → новая задача</p><h1>Мои письменные работы</h1><p className="deep-lead">Сохраняй самостоятельные версии и отмечай, какие замечания помогли сделать следующую работу лучше.</p><AcademicWritingPath navigate={navigate}/>{works.length?<div className="deep-portfolio-list">{[...works].reverse().slice(0,40).map(w=><button key={w.id} onClick={()=>navigate('portfolio',w.chapterId+'~'+(w.scenario??'main'))}><span>{new Date(w.at).toLocaleDateString('ru-RU')} · {w.scenario==='transfer'?'Новый контекст':'Основная задача'}</span><strong>{deepChapterMap.get(w.chapterId)?.title??w.chapterId}</strong><p>{w.answer?.slice(0,170)}{(w.answer?.length??0)>170?'…':''}</p></button>)}</div>:<p className="deep-notice">Пока нет сохранённых версий. Выбери знакомую тему и напиши первый текст.</p>}<label>Начать работу по теме<select defaultValue="" onChange={e=>navigate('portfolio',e.target.value)}><option value="" disabled>Выбери главу</option>{deepChapters.map(c=><option key={c.id} value={c.id}>{c.level} · {c.title}</option>)}</select></label><button className="text-button" onClick={()=>navigate('writing')}>Портфолио прежнего курса →</button></section>}
+ if(!chapter){const works=history.filter(e=>e.action==='writing');return <section className="deep-page"><p className="study-context">Первый вариант → разбор → правка → новая задача</p><h1>Мои письменные работы</h1><p className="deep-lead">Сохраняй самостоятельные версии и отмечай, какие замечания помогли сделать следующую работу лучше.</p><AcademicWritingPath navigate={navigate}/>{works.length?<div className="deep-portfolio-list">{[...works].reverse().slice(0,40).map(w=><button key={w.id} onClick={()=>navigate('portfolio',w.chapterId+'~work~'+w.id)}><span>{new Date(w.at).toLocaleDateString('ru-RU')} · {w.scenario==='transfer'?'Новый контекст':'Основная задача'}</span><strong>{deepChapterMap.get(w.chapterId)?.title??w.chapterId}</strong><p>{w.answer?.slice(0,170)}{(w.answer?.length??0)>170?'…':''}</p></button>)}</div>:<p className="deep-notice">Пока нет сохранённых версий. Выбери знакомую тему и напиши первый текст.</p>}<label>Начать работу по теме<select defaultValue="" onChange={e=>navigate('portfolio',e.target.value)}><option value="" disabled>Выбери главу</option>{deepChapters.map(c=><option key={c.id} value={c.id}>{c.level} · {c.title}</option>)}</select></label><button className="text-button" onClick={()=>navigate('writing')}>Портфолио прежнего курса →</button></section>}
+ const selected=history.find(e=>e.chapterId===chapter.id&&e.action==='writing'&&e.id===workId);
+ if(selected)return <SelectedWork chapter={chapter} work={selected} learning={learning} navigate={navigate}/>;
  return <ChapterWriting key={id} chapter={chapter} initialScenario={requestedScenario==='transfer'||requestedScenario==='main'?requestedScenario:undefined} learning={learning} navigate={navigate}/>;
 }
-function SourceReader({sources,chapterId,onLookup}:{sources:WritingSource[];chapterId:string;onLookup:()=>void}) {
+function SourceReader({sources,chapterId,onLookup}:{sources:WritingSource[];chapterId:string;onLookup?:()=>void}) {
  return <aside className="workshop-sources" aria-label="Материалы задания">{sources.map((source,index)=><article key={source.title}>
    <p className="source-credit">Sursa {index+1} · {source.author}</p>
    <h3 lang="ro">{source.title}</h3>
-   {source.text?.split('\n').filter(Boolean).map((part,i)=><p key={i} lang="ro"><RomanianText text={part} chapterId={chapterId} onLookup={onLookup}/></p>)}
+   {source.text?.split('\n').filter(Boolean).map((part,i)=><p key={i} lang="ro">{onLookup?<RomanianText text={part} chapterId={chapterId} onLookup={onLookup}/>:part}</p>)}
    {!!source.rows?.length && <div className="workshop-table" tabIndex={0} role="region" aria-label={source.title}>
      <table lang="ro"><caption className="rule-sr-only">{source.title}</caption><thead><tr>{source.headers?.map((h,i)=><th scope="col" key={i}>{h}</th>)}</tr></thead>
        <tbody>{source.rows.map((row,i)=><tr key={i}>{row.map((cell,j)=>j===0?<th scope="row" key={j}>{cell}</th>:<td key={j}>{cell}</td>)}</tr>)}</tbody></table>
@@ -79,20 +84,112 @@ function SourceReader({sources,chapterId,onLookup}:{sources:WritingSource[];chap
  </article>)}</aside>;
 }
 
+export function WorkRecord({chapter, work, learning, editions, review}: {
+  chapter: DeepChapter;
+  work: StudyEvidence;
+  learning: Learning;
+  editions?: ChapterEditions;
+  review?: boolean;
+}) {
+  const task = workTask(chapter, work, editions);
+  if (!task) {
+    if (editions) return <p role="alert">Прежняя редакция задания недоступна.</p>;
+    return <EditionHistory chapterId={chapter.id}>{data =>
+      <WorkRecord chapter={chapter} work={work} learning={learning} editions={data} review={review}/>
+    }</EditionHistory>;
+  }
+  const feedback = learning.snapshot.study.filter(e => e.action === 'feedback' && e.targetId === work.id);
+  return <>
+    {previousWork(chapter, work) && <p className="deep-notice">{previousEditionNote}</p>}
+    <p className="workshop-prompt">{task.prompt}</p>
+    {'reply' in task && task.reply && <>
+      <h3>Ответ собеседника</h3>
+      <blockquote lang="ro">{task.reply.text}</blockquote>
+      <p>{task.reply.prompt}</p>
+    </>}
+    {'sources' in task && task.sources.length > 0 && <SourceReader sources={task.sources} chapterId={chapter.id}/>}
+    {'followUps' in task && <ol>{task.followUps.map((q, i) => <li key={i}>{q}</li>)}</ol>}
+    {'plan' in task && <details className="deep-related"><summary>План работы · {task.targetWords.join('–')} слов</summary>
+      <ol>{task.plan.map((line, i) => <li key={i}>{line}</li>)}</ol>
+    </details>}
+    <p lang="ro" className="deep-saved-text">{work.answer}</p>
+    {feedback.map(f => <div className="deep-notice" key={f.id}>
+      <strong>{f.evaluation?.source === 'teacher-reported' ? 'Оценка преподавателя, внесённая вручную' : 'Самопроверка'}</strong>
+      <p>{f.evaluation?.comment}</p>
+      {f.evaluation?.issues?.map((issue, j) => <div className="deep-pitfall" key={j}>
+        <strong>{studyIssueCategories[issue.category]}</strong>
+        <p lang="ro"><s>{issue.fragment}</s> → {issue.correction}</p><p>{issue.why}</p>
+      </div>)}
+      {task.rubric.map(row => <p key={row.key}>
+        <strong>{row.label} · {f.evaluation?.scores[row.key]}/4</strong> {row.description}
+      </p>)}
+    </div>)}
+    {review && <FeedbackForm chapter={chapter} target={work} learning={learning} rubric={task.rubric}/>}
+  </>;
+}
+
+function SelectedWork({chapter, work, learning, navigate}: {
+  chapter: DeepChapter;
+  work: StudyEvidence;
+  learning: Learning;
+  navigate: Navigate;
+}) {
+  const spoken = work.action === 'speaking';
+  const openCurrent = () => spoken ? navigate('speaking', chapter.id)
+    : navigate('portfolio', chapter.id + '~' + (work.scenario ?? 'main'));
+  return <section className="deep-page writing-workshop">
+    <StudyHeader chapter={chapter} navigate={navigate} title={(spoken ? 'Речь · ' : 'Письмо · ') + chapter.title}/>
+    <WorkRecord key={work.id} chapter={chapter} work={work} learning={learning} review/>
+    <button className="button green" onClick={openCurrent}>Открыть текущее задание</button>
+    {!spoken && <button className="text-button" onClick={() => navigate('portfolio')}>Все мои работы</button>}
+  </section>;
+}
+
+function VersionDetails({chapter, work, learning, number}: {
+  chapter: DeepChapter;
+  work: StudyEvidence;
+  learning: Learning;
+  number: number;
+}) {
+  const [opened, setOpened] = useState(false);
+  return <details className="deep-version" onToggle={event => {
+    if (event.currentTarget.open) setOpened(true);
+  }}>
+    <summary>Версия {number} · {new Date(work.at).toLocaleString('ru-RU')}
+      {work.assisted && ' · с помощью'}{previousWork(chapter, work) && ' · прежняя редакция'}
+    </summary>
+    {opened && <WorkRecord chapter={chapter} work={work} learning={learning} review={previousWork(chapter, work)}/>}
+  </details>;
+}
+
+function WorkHistory({chapter, versions, learning}: {
+  chapter: DeepChapter;
+  versions: StudyEvidence[];
+  learning: Learning;
+}) {
+  if (!versions.length) return null;
+  return <section><h2>История работы</h2>
+    {versions.slice().reverse().map((work, i) =>
+      <VersionDetails key={work.id} chapter={chapter} work={work} learning={learning} number={versions.length-i}/>
+    )}
+  </section>;
+}
+
 function ChapterWriting({chapter,initialScenario,learning,navigate}:{chapter:DeepChapter;initialScenario?:'main'|'transfer';learning:Learning;navigate:Navigate}){
  const history=learning.snapshot.study.filter(e=>e.chapterId===chapter.id);
  const drafts=history.filter(e=>e.skill==='writing'&&(e.action==='draft'||e.action==='writing'));
  const [scenario,setScenario]=useState<'main'|'transfer'>(()=>initialScenario??drafts.at(-1)?.scenario??'main');
- const draft=(sc:'main'|'transfer')=>drafts.findLast(e=>e.scenario===sc);
+ const draft=(sc:'main'|'transfer')=>writingDraft(chapter,drafts,sc);
+ const previousDraft=drafts.findLast(e=>(e.scenario??'main')===scenario);
  const [text,setText]=useState(()=>draft(scenario)?.answer??'');
  const [assisted,setAssisted]=useState(()=>draft(scenario)?.assisted??false);
  const [error,setError]=useState('');const [notice,setNotice]=useState('');
  const [pane,setPane]=useState<'sources'|'answer'>('sources');
  const task=writingAssignment(chapter,scenario);
- const versions=history.filter(e=>e.action==='writing'&&e.scenario===scenario);
- const latest=versions.at(-1);
+ const versions=history.filter(e=>e.action==='writing'&&(e.scenario??'main')===scenario);
+ const latest=versions.findLast(e=>!previousWork(chapter,e));
  const helpTarget=chapter.id+'.writing.'+scenario;
- const recordedHelp=history.some(e=>e.action==='help'&&e.targetId===helpTarget);
+ const recordedHelp=productiveHelp(chapter,history,'writing',scenario);
  const persistDraft=(value:string,help:boolean)=>{
    setText(value);setAssisted(help);setNotice('');
    try{learning.send('study',{chapterId:chapter.id,action:'draft',skill:'writing',scenario,answer:value,assisted:help});setError('')}
@@ -115,6 +212,7 @@ function ChapterWriting({chapter,initialScenario,learning,navigate}:{chapter:Dee
  return <section className="deep-page writing-workshop">
    <StudyHeader chapter={chapter} navigate={navigate} title={'Письмо · '+chapter.title}/>
    <div className="deep-tabs">{(['main','transfer'] as const).map(sc=><button key={sc} aria-pressed={scenario===sc} className={scenario===sc?'selected':''} onClick={()=>switchScenario(sc)}>{sc==='main'?'Основная работа':'Новая ситуация'}</button>)}</div>
+   {previousDraft?.action==='draft'&&previousWork(chapter,previousDraft)&&<p role="status" className="deep-notice">{draftEditionNote}</p>}
    <h2>Задание</h2><p className="workshop-prompt" lang={/[А-Яа-яЁё]/.test(task.prompt)?'ru':'ro'}>{task.prompt}</p>
    <p className="fine-print">Ориентир для этой работы — {task.targetWords.join('–')} слов.</p>
    {task.sources.length>0 && <nav className="workshop-panes" aria-label="Рабочее место">{(['sources','answer'] as const).map(key=><button key={key} type="button" aria-pressed={pane===key} onClick={()=>setPane(key)}>{key==='sources'?'Источники':'Мой ответ'}</button>)}</nav>}
@@ -132,25 +230,82 @@ function ChapterWriting({chapter,initialScenario,learning,navigate}:{chapter:Dee
      </div>
    </div>
    {error&&<p role="alert" className="error-text">{error}</p>}{notice&&<p role="status" className="deep-notice">{notice}</p>}
-   {latest&&<section><h2>Разбор последней версии</h2><FeedbackForm key={latest.id} chapter={chapter} target={latest} learning={learning}/></section>}
-   {!!versions.length&&<h2>История работы</h2>}
-   {[...versions].reverse().slice(0,30).map((v,i)=><details className="deep-version" key={v.id}>
-     <summary>Версия {versions.length-i} · {new Date(v.at).toLocaleString('ru-RU')}{v.assisted?' · с помощью':''}</summary>
-     <p lang="ro" className="deep-saved-text">{v.answer}</p>
-     {history.filter(e=>e.action==='feedback'&&e.targetId===v.id).map(f=><div className="deep-notice" key={f.id}>
-       <strong>{f.evaluation?.source==='teacher-reported'?'Оценка преподавателя, внесённая вручную':'Самопроверка'}</strong>
-       <p>{f.evaluation?.comment}</p>{f.evaluation?.issues?.map((issue,j)=><div className="deep-pitfall" key={j}><strong>{studyIssueCategories[issue.category]}</strong><p lang="ro"><s>{issue.fragment}</s> → {issue.correction}</p><p>{issue.why}</p></div>)}
-       <small>{Object.entries(f.evaluation?.scores??{}).map(([k,n])=>(task.rubric.find(r=>r.key===k)?.label??chapter.writing.rubric.find(r=>r.key===k)?.label??k)+': '+n+'/4').join(' · ')}</small>
-     </div>)}
-   </details>)}
+   {latest&&<section><h2>Разбор последней версии</h2><FeedbackForm rubric={task.rubric} key={latest.id} chapter={chapter} target={latest} learning={learning}/></section>}
+   <WorkHistory chapter={chapter} versions={versions} learning={learning}/>
    <button className="text-button" onClick={()=>navigate('portfolio')}>Все мои работы</button>
  </section>;
 }
 
 export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
- const chapter=deepChapterMap.get(id??'');const [answer,setAnswer]=useState('');const [cloudId,setCloudId]=useState('');const [interaction,setInteraction]=useState(false);const [error,setError]=useState('');const [notice,setNotice]=useState('');
+  const [chapterId,,workId]=(id??'').split('~');
+ const chapter=deepChapterMap.get(chapterId);const [answer,setAnswer]=useState('');const [cloudId,setCloudId]=useState('');const [interaction,setInteraction]=useState(false);const [error,setError]=useState('');const [notice,setNotice]=useState('');
+ const [opening,setOpening] = useState('');
+ const [revealed,setRevealed] = useState(false);
  if(!chapter)return <MissingChapter navigate={navigate}/>;
- const save=()=>{try{learning.send('study',{chapterId:chapter.id,action:'speaking',scenario:interaction?'transfer':'main',answer:answer.trim()||`Выполнено устное задание. ${interaction?'Было взаимодействие с собеседником.':'Самостоятельное высказывание.'} ${cloudId?'Аудио сохранено в аккаунте.':'Самоотчёт о выполнении.'}`,...(cloudId?{recordingId:cloudId}:{})});setNotice('Практика отмечена. Добавь разбор по критериям.');setError('')}catch(e){setError((e as Error).message)}};
- const latest=[...learning.snapshot.study].reverse().find(e=>e.chapterId===chapter.id&&e.action==='speaking');
- return <section className="deep-page"><StudyHeader chapter={chapter} navigate={navigate} title={'Речь · '+chapter.title}/><div className="deep-task-card"><h2>Скажи своими словами</h2><p>{chapter.speaking.prompt}</p></div><details className="deep-related"><summary>Вопросы собеседника</summary><p>Попроси преподавателя или партнёра задать вопрос после твоего ответа. Уточняй и переформулируй, если нужно.</p><ol>{chapter.speaking.followUps.map((q,i)=><li key={i}>{q}</li>)}</ol></details><AudioRecorder key={chapter.id} scopeId={chapter.id} onSaved={setCloudId}/><label>Что получилось и что исправить<textarea value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Приведи свой пример и укажи, что вызвало трудности."/></label><label className="deep-check-label"><input type="checkbox" checked={interaction} onChange={e=>setInteraction(e.target.checked)}/>Был разговор с собеседником и ответ на его вопрос</label><button className="button green" onClick={save}>Отметить выполненную практику</button><p className="fine-print">Отметка сохраняет факт практики по твоему сообщению. Беглость, взаимодействие и произношение требуют отдельной проверки; автоматическая оценка по записи не выставляется.</p>{error&&<p role="alert" className="error-text">{error}</p>}{notice&&<p role="status" className="deep-notice">{notice}</p>}{latest&&<><h2>Разбор последнего ответа</h2><FeedbackForm key={latest.id} chapter={chapter} target={latest} learning={learning}/></>}</section>
+ const turn = speakingTurn(chapter.speaking, opening, revealed);
+ const save = () => {
+   if (turn.phase === 'opening') return;
+   const notes = answer.trim() || `Выполнено устное задание. ${interaction?'Было взаимодействие с собеседником.':'Самостоятельное высказывание.'} ${cloudId?'Аудио сохранено в аккаунте.':'Самоотчёт о выполнении.'}`;
+   try {
+     const scenario = interaction ? 'transfer' : 'main';
+     learning.send('study', {
+       chapterId: chapter.id, action: 'speaking', scenario,
+       ...(productiveHelp(chapter, learning.snapshot.study, 'speaking', scenario) ? {assisted: true} : {}),
+       answer: turn.phase === 'response' ? `${opening.trim()}\n\n${notes}` : notes,
+       ...(cloudId ? {recordingId: cloudId} : {}),
+     });
+     setNotice('Практика отмечена. Добавь разбор по критериям.');
+     setError('');
+   } catch (e) {
+     setError((e as Error).message);
+   }
+ };
+  const versions=learning.snapshot.study.filter(e=>e.chapterId===chapter.id&&e.action==='speaking');
+  const selected=versions.find(e=>e.id===workId);
+  if(selected)return <SelectedWork chapter={chapter} work={selected} learning={learning} navigate={navigate}/>;
+  const latest=versions.findLast(e=>!previousWork(chapter,e));
+ return <section className="deep-page">
+   <StudyHeader chapter={chapter} navigate={navigate} title={'Речь · '+chapter.title}/>
+   <div className="deep-task-card">
+     <h2>{turn.phase === 'single' ? 'Скажи своими словами' : 'Шаг 1 · Твоя позиция'}</h2>
+     <p>{chapter.speaking.prompt}</p>
+     {turn.phase === 'opening' && <>
+       <label>Скажи первую реплику вслух и запиши её здесь
+         <textarea lang="ro" value={opening} onChange={e=>setOpening(e.target.value)}/>
+       </label>
+       <button className="button outline" disabled={!turn.ready} onClick={()=>setRevealed(true)}>{turn.button}</button>
+     </>}
+     {turn.phase === 'response' && <>
+       <p lang="ro" className="deep-saved-text">{opening}</p>
+       <div role="status">
+         <h2>Шаг 2 · Ответ собеседника</h2>
+         <blockquote lang="ro">{turn.reply.text}</blockquote>
+         <p>{turn.reply.prompt}</p>
+       </div>
+     </>}
+   </div>
+   {turn.phase !== 'opening' && <>
+     <details className="deep-related">
+       <summary>Вопросы собеседника</summary>
+       <p>Попроси преподавателя или партнёра задать вопрос после твоего ответа. Уточняй и переформулируй, если нужно.</p>
+       <ol>{chapter.speaking.followUps.map((q,i)=><li key={i}>{q}</li>)}</ol>
+     </details>
+     <AudioRecorder key={chapter.id} scopeId={chapter.id} onSaved={setCloudId}/>
+     <label>{turn.phase === 'response' ? 'Как ты ответил на вторую реплику и что можно улучшить' : 'Что получилось и что исправить'}
+       <textarea value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Приведи свой пример и укажи, что вызвало трудности."/>
+     </label>
+     <label className="deep-check-label">
+       <input type="checkbox" checked={interaction} onChange={e=>setInteraction(e.target.checked)}/>
+       Был разговор с собеседником и ответ на его вопрос
+     </label>
+     <button className="button green" onClick={save}>
+       {turn.phase === 'response' ? 'Я ответил вслух · отметить практику' : 'Отметить выполненную практику'}
+     </button>
+     <p className="fine-print">Отметка сохраняет факт практики по твоему сообщению. Беглость, взаимодействие и произношение требуют отдельной проверки. Автоматическая оценка по записи не выставляется.</p>
+   </>}
+   {error&&<p role="alert" className="error-text">{error}</p>}
+   {notice&&<p role="status" className="deep-notice">{notice}</p>}
+   {latest&&<><h2>Разбор последнего ответа</h2><FeedbackForm rubric={chapter.speaking.rubric} key={latest.id} chapter={chapter} target={latest} learning={learning}/></>}
+    <WorkHistory chapter={chapter} versions={versions} learning={learning}/>
+ </section>;
 }

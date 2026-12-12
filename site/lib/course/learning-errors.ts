@@ -13,7 +13,7 @@ export class InvalidEventError extends Error {
   }
 }
 
-export function validateIncomingEvent(event: LearningEvent, catalog: GradingCatalog, snapshot: Snapshot, context: false | 'receipt' = false) {
+export function validateIncomingEvent(event: LearningEvent, catalog: GradingCatalog, snapshot: Snapshot, context: false | 'receipt' | 'import' = false) {
   try {
     if (!context && event) event = orderNewContact(event, catalog.studyChapters, snapshot, Date.now());
     return validateEvent(event, catalog, snapshot, context);

@@ -28,6 +28,7 @@ export type ListeningQuestion = {
 };
 
 export type DeepChapter = {
+ editionIndex?: import('./editions.ts').EditionIndex;
  id:string;level:StudyLevel;strand:string;title:string;summary:string;
  prerequisites:string[];legacyLessonIds:string[];academyIds:string[];
  vocabulary?:{ro:string;ru:string;note?:string}[];
@@ -38,17 +39,29 @@ export type DeepChapter = {
  contrasts:{left:DeepExample;right:DeepExample;why:string}[];
  pitfalls:{wrong:string;right:string;why:string}[];
  selfExplanation:string[];
+ articleCheck?: {
+   title: string;
+   author: string;
+   paragraphs: string[];
+   questions: string[];
+   model: string;
+   explanation: string;
+ };
  exercises:DeepExercise[];
  writing:{prompt:string;transferPrompt:string;targetWords:[number,number];plan:string[];rubric:StudyRubric[];
+   transferLabel?:string;
    sources?:WritingSource[];transferSources?:WritingSource[];transferPlan?:string[];transferRubric?:StudyRubric[];transferTargetWords?:[number,number]};
  ruleReferences?:{title:string;url:string;note:string}[];
- speaking:{prompt:string;followUps:string[];rubric:StudyRubric[]};
+ speaking:{prompt:string;followUps:string[];rubric:StudyRubric[];
+   reply?:{button:string;text:string;prompt:string}};
  listening:{title:string;script:string;transferScript:string;questions:ListeningQuestion[];transferQuestions:ListeningQuestion[]};
  sourceIds:string[];
 };
 export type StudyIssue={category:'spelling'|'form'|'syntax'|'vocabulary'|'cohesion'|'register';fragment:string;correction:string;why:string};
 export type StudyEvaluation = {source:'self'|'teacher-reported';scores:Record<string,number>;comment:string;issues?:StudyIssue[]};
 export type StudyEvidence = {
+ rules?: number;
+ edition?: number;
  id:string;at:string;chapterId:string;chapterVersion:string;
  action:'view'|'read'|'help'|'attempt'|'draft'|'writing'|'speaking'|'listening'|'review'|'feedback';
  viewIntent?:'reference'|'study';studyIntent?:'review';reassessment?:boolean;

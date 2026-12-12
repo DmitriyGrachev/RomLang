@@ -1,8 +1,8 @@
 {
   "G.A0.01": [
     "Раздели слитую надпись на три слова. Raduesteafară → [Radu este afară].",
-    "В записке «Elena deschide ușa» кто открывает дверь? Выпиши имя. [Elena]",
-    "На карточке «Mara nu dansează.» выпиши одно слово, которое делает сообщение отрицательным. [nu]"
+    "На табличке «Elenadeschideușa» («Елена открывает дверь») пропали пробелы. Отделите имя от действия и впишите только имя. [Elena]",
+    "Мара сегодня не танцует. Вставьте отрицание. Mara [nu] dansează."
   ],
   "G.A0.02": [
     "Какая особая буква стоит на месте пропуска в слове «улица»? strad[ă]",
@@ -20,14 +20,14 @@
     "В румынском названии парка не записана последняя буква. par[c]"
   ],
   "G.A0.05": [
-    "Выбери ce или che для слова «небо». [ce]r",
+    "Напишите две начальные буквы слова «небо» со звуком /tʃ/. [ce]r",
     "В слове «ghid» выпиши букву, которая сохраняет твёрдое чтение g перед i. [h]",
     "Вставь румынское слово «ключ» в единственном числе. Am o [cheie]."
   ],
   "G.A0.06": [
-    "В паре «un pom — doi pomi» выпиши форму с конечным несиллабическим i. [pomi]",
+    "На первой карточке «student» (студент), на второй «studenți» (студенты). Сколько слогов добавилось при переходе ко множественному числу? Ответьте одной цифрой. [0]",
     "На этикетке «un lup», на второй этикетке волков два. Doi [lupi].",
-    "О конкретных детях, уже упомянутых в тексте, пишут copii или copiii? [Copiii] vin."
+    "О тех самых детях из предыдущей фразы скажите «Дети идут». Восстановите форму от copil. [Copiii] vin."
   ],
   "G.A0.07": [
     "В учебной записи «fe-REAS-tră» выпиши выделенный ударный слог строчными буквами. [reas]",
@@ -35,14 +35,14 @@
     "Восстанови границы слов, сохранив порядок букв. Euamunpix → [Eu am un pix]."
   ],
   "G.A0.08": [
-    "На карточке «scaun — scaune» найди форму для двух предметов. Două [scaune].",
-    "Ученик сначала закрыл карточку и записал ответ сам. Выбери «по памяти» или «с подсказкой». [по памяти]",
-    "После ошибки в ș ученик сравнивает две буквы или только перечитывает перевод? Выбери «сравнивает буквы» или «перечитывает перевод». [сравнивает буквы]"
+    "На карточке «scaun — стул — scaune» даны обе формы слова. Составьте подпись для двух стульев с числительным două. [două scaune]",
+    "Ученик закрыл карточку и сам написал ответ. Дайте русскую метку этой попытки из двух слов. [по памяти|без подсказки|без помощи|без подсказок|без образца|без опоры]",
+    "Ученик понимает перевод, но путает s и ș. Что стоит сопоставить в двух записях? Ответьте по-русски одним словом. [буквы|согласные|написание|знаки|диакритику|графемы]"
   ],
   "G.A1.01": [
     "Заверши реплику нужной формой a fi. Eu și Daria [suntem] la bibliotecă.",
     "Добавь отрицание, сохранив вопрос. Este Victor la gară? → [Nu este Victor la gară?|Victor nu este la gară?|Nu e Victor la gară?|Victor nu e la gară?|Victor nu-i la gară?|Nu-i Victor la gară?]",
-    "«Biroul este la etaj.» Что названо — loc или profesie? [loc]"
+    "«Irina este la bancă.» Здесь говорится о месте. Напишите словарную форму существительного со значением «место» из словаря главы. [loc]"
   ],
   "G.A1.02": [
     "Заверши вопрос формой a avea. Voi [aveți] două bilete?",
@@ -52,17 +52,17 @@
   "G.A1.03": [
     "Вместо «Mara și Ioana» напиши личное местоимение. [Ele] vin.",
     "Отрицание от лица говорящего, глагол a fi. Eu nu [sunt] gata.",
-    "Выбери tu или dumneavoastră для вежливого обращения к одной незнакомой женщине. [dumneavoastră]"
+    "Какое полное вежливое местоимение нужно при обращении к незнакомой женщине? [Dumneavoastră] sunteți din Iași?"
   ],
   "G.A1.04": [
-    "Добавь un или o. [Un] caiet, două caiete.",
+    "Подставьте артикль для одного предмета среднего рода. [Un] caiet, două caiete.",
     "Заверши пару единственного и множественного. Un pom, doi [pomi].",
     "Какой род у «un teatru — două teatre»? Ответь по-румынски одним словом. [средний]"
   ],
   "G.A1.05": [
     "Добавь артикль при первом упоминании. Am găsit [o] mănușă.",
     "Поставь во множественное число после niște. Un pahar → niște [pahare].",
-    "Выбери un или -ul при первом упоминании. Pe bancă am găsit [un] ziar."
+    "Впервые назовите одну найденную газету, добавив неопределённый артикль. Pe bancă am găsit [un] ziar."
   ],
   "G.A1.06": [
     "Прибавь определённый артикль к слову tren. [trenul]",
@@ -71,13 +71,13 @@
   ],
   "G.A1.07": [
     "Согласуй alb. Două genți [albe] sunt aici.",
-    "Выбери gri или grie. O jachetă [gri].",
-    "Выпиши слово, которое описывает признак в «geanta roșie». [roșie]"
+    "Запишите по-румынски неизменяемое название серого цвета. O jachetă [gri].",
+    "Сумка красная. Подберите форму прилагательного roșu к существительному женского рода. Geanta este [roșie]."
   ],
   "G.A1.08": [
     "Перед существительным поставь этот в нужной форме. [Această] hartă e nouă.",
     "Добавь «этот» после существительного. Trenul [acesta] ajunge mâine.",
-    "Для дальнего предмета выбери acel или acest. [Acel] turn de acolo e vechi."
+    "Укажите на далёкую башню словом перед существительным turn среднего рода. [Acel] turn de acolo e vechi."
   ],
   "G.A1.09": [
     "Согласуй meu с предметами. Pantofii [mei] sunt aici.",
@@ -92,72 +92,72 @@
   "G.A1.11": [
     "Поставь a merge. Daria și eu [mergem] la piață.",
     "Поставь a lua. Tu [iei] o pâine pentru noi.",
-    "В объявлении «Merg spre gară» выпиши место назначения. [gară]"
+    "Передайте цель «в аптеку» с существительным farmacie. Merg [la farmacie]."
   ],
   "G.A1.12": [
-    "Впиши возвратное местоимение. Noi [ne] trezim devreme.",
+    "Братья рассказывают о себе. Впишите возвратное местоимение. Noi [ne] trezim la prânz.",
     "Поставь местоимение после nu. Eu nu [mă] numesc Sorin.",
-    "В выражении «mă numesc Lia» названо имя или действие мытья? Ответь «имя» или «мытьё». [имя]"
+    "Представьтесь по имени Lia. Дополните фразу возвратным местоимением. [Mă] numesc Lia."
   ],
   "G.A1.13": [
     "Ключ лежит на поверхности стола. Cheia e [pe] masă.",
     "Назови наличие во множественном числе. În sertar [sunt] trei pixuri.",
-    "Вставь lângă или în по смыслу «рядом с окном». Patul e [lângă] fereastră."
+    "Завершите описание спальни со значением «рядом с окном». Patul e [lângă|alături de|aproape de] fereastră."
   ],
   "G.A1.14": [
     "Укажи исходную точку. Ies [din] magazin.",
     "Укажи движение «по направлению к» без утверждения о прибытии. Pornim [spre] pod.",
-    "«Întâi treci podul, apoi intri în parc.» Выпиши последнее место маршрута. [parc]"
+    "По плану сначала идёте в банк, потом в парк. Запишите группу цели второго шага с parc. Întâi la bancă, apoi [la parc|în parc]."
   ],
   "G.A1.15": [
     "Впиши «два» словами. Am [două] bilete la teatru.",
     "Заполни связь между десятком и существительным. Patruzeci [de] mere.",
-    "«Un caiet costă 8 lei. Două caiete costă 16 lei.» Выпиши цену двух с единицей. [16 lei]"
+    "Одна тетрадь стоит 8 lei. Укажите цену двух с валютой, сумму напишите цифрами. [16 lei]"
   ],
   "G.A1.16": [
     "Напиши цифру 8 словом. Întâlnirea e la ora [opt].",
-    "Выбери marți или marțea в явно повторяющемся распорядке. [Marțea] avem curs, în fiecare săptămână.",
-    "«Seminarul are loc joi, la 14.30.» Когда начинается семинар? Перепиши только время. [14.30|14:30]"
+    "Запишите одним словом «по вторникам» от marți. [Marțea] avem curs, în fiecare săptămână.",
+    "«Seminarul are loc joi, la ora douăsprezece.» Укажите время цифрами с минутами. [12.00|12:00]"
   ],
   "G.A1.17": [
     "Ответ указывает место: «La muzeu.» Добавь вопросительное слово. [Unde] mergi?",
     "Спроси друга, когда он приходит, используя a veni. Când [vii]?",
-    "Ответ «Pentru că plouă» объясняет причину. Начни вопрос о причине двумя словами. [De ce] pleci?"
+    "Ответ «Pentru că plouă» объясняет причину. Начните вопрос двумя словами. [De ce] stai acasă?"
   ],
   "G.A1.18": [
-    "«Умею плавать». Впиши pot или vreau. [Pot] să înot.",
+    "«Сегодня у меня есть возможность поплавать». Впишите форму a putea. [Pot] să înot azi.",
     "Впиши a vrea для voi. Voi [vreți] bilete la spectacol.",
     "Укажи предмет потребности. Avem nevoie [de] un pix."
   ],
   "G.A1.19": [
     "Поставь a pleca после să. Noi vrem să [plecăm] la bibliotecă.",
-    "Поставь a fi после să. El vrea să [fie] acolo.",
+    "Маре нужно быть на занятии в восемь. Поставьте a fi после să. Впишите только пропущенную форму. Mara trebuie să [fie] la curs la opt.",
     "Отрицается действие «опоздать». Vreau să [nu] întârzii."
   ],
   "G.A1.20": [
     "Впиши a ajunge. Noi o să [ajungem] joi.",
     "Выбери частицу будущего для tu. Tu [vei] primi mesajul.",
-    "В «Voi pleca mâine» названо trecut или viitor? [viitor]"
+    "В реплике «Voi scrie luni» определите время глагола. Назовите его одним румынским словом. [viitor|viitorul]"
   ],
   "G.A1.21": [
     "Выбери вспомогательный глагол для voi. Voi [ați] citit afișul.",
     "Дай причастие a vedea. Am [văzut] expoziția.",
-    "Отрывок «A lucrat două ore» указывает на trecut или viitor? [trecut]"
+    "«A cântat două ore». Укажите одним румынским словом, к какому периоду относится действие. [trecut|trecutul]"
   ],
   "G.A1.22": [
-    "Впиши place или plac. Îmi [plac] serile liniștite.",
+    "Подберите форму a plăcea к названию нескольких предметов. Îmi [plac] aceste desene.",
     "«Вам нравится чай». [Vă] place ceaiul.",
-    "Выбери Vreau или Îmi place, если говорящий просит один чай. [Vreau] un ceai, vă rog."
+    "Попросите чай от первого лица, начав с формы a vrea. [Vreau|Aș vrea] un ceai, vă rog."
   ],
   "G.A1.23": [
-    "Перед frig вставь «мне». [Mi-e|Îmi este|Îmi e|Mi-este] frig.",
-    "Поставь doare или dor. Mă [dor] umerii.",
+    "Скажите от первого лица «Мне хочется есть» с a fi. [Mi-e|Îmi este|Îmi e|Mi-este] foame.",
+    "От формы для одной части тела перейдите к двум. Впишите глагол боли. Mă [dor] coatele.",
     "Уточни время приёма. La ce [oră] mă puteți primi?"
   ],
   "G.A1.24": [
     "Вставь союз противопоставления. Vreau să vin, [dar|însă] lucrez seara.",
-    "Оба события происходили вчера. Ieri am scris și [am] trimis mesajul.",
-    "«Ne întâlnim vineri, la nouă.» Повтори время словами. Confirm, la ora [nouă]."
+    "Вчера вы прочитали письмо, а ответил Дан. Обратитесь к группе и восстановите вспомогательный глагол. Ieri [ați] citit scrisoarea, iar Dan a răspuns.",
+    "Встречу перенесли с 08:00 на 09:00. Подтвердите новый час словом. Confirm, la ora [nouă]."
   ],
   "G.A2.01": [
     "Согласуй a intra. Două colege [intră] în sală.",
@@ -167,16 +167,16 @@
   "G.A2.02": [
     "Замени biletele местоимением. [Le] cumpăr azi.",
     "Заполни позицию местоимения для carte. Vreau să [o] citesc.",
-    "«Mara caută cheia și o găsește.» К чему относится o? Выпиши слово. [cheia]"
+    "Paul găsește o umbrelă și două mănuși. Замените только перчатки местоимением. [Le] pune în geantă."
   ],
   "G.A2.03": [
     "Назови получателя во множественном числе. Copiilor [le] dau apă.",
-    "Выбери place или plac. Lui Mihai îi [plac] plimbările.",
+    "Дополните отзыв формой a plăcea. Lui Sorin îi [plac] deserturile cu mere.",
     "Укажи ощущение говорящих одним местоимением. [Ne] este sete."
   ],
   "G.A2.04": [
     "Укажи прямое дополнение с именем. Îl aștept [pe] Dinu.",
-    "«Pe Radu îl vede Ioana.» Кто видит? [Ioana]",
+    "Ведущая представляет гостей. Спросите, кого она представляет, без выбора из списка. [Pe cine] prezintă moderatoarea?",
     "Подставь местоимение. Pe Oana [o] cunosc."
   ],
   "G.A2.05": [
@@ -207,7 +207,7 @@
   "G.A2.10": [
     "Поставь a dormi в imperfect. Când ai intrat, eu [dormeam].",
     "Передай прежнюю привычку, a merge в imperfect. În fiecare vară, bunica [mergea] la munte.",
-    "Поставь фоновый глагол в imperfect. Când a sunat telefonul, eu [scriam] o scrisoare. Глагол: a scrie."
+    "Вставьте фоновую форму a scrie. Eu [scriam] un raport când s-a stins lumina."
   ],
   "G.A2.11": [
     "Будущее с o să, глагол a veni. Voi o să [veniți] la ședință.",
@@ -217,26 +217,26 @@
   "G.A2.12": [
     "Сохрани исполнителя. Eu te rog pe tine să [trimiți] mesajul. Глагол: a trimite.",
     "Глагол a fi после să. Sper ca voi să [fiți] acolo.",
-    "Отрицается уход. Îi cer să [nu] plece."
+    "Попросите коллег не открывать коробку. Дополните просьбу отрицательной конструкцией с a deschide. Vă rog [să nu deschideți] cutia."
   ],
   "G.A2.13": [
-    "Прикажи одному другу открыть окно, a deschide. [Deschide] geamul!",
-    "Запрет для tu, a intra. Nu [intra] acum!",
+    "Попросите друга открыть посылку. Превратите Tu deschizi coletul в команду. [Deschide] coletul!",
+    "Запретите другу входить. Превратите Intră в запрет целиком. [Nu intra] în garaj!",
     "Обратись вежливо, a aștepta. [Așteptați] puțin, vă rog!"
   ],
   "G.A2.14": [
-    "Укажи местоимение вежливого обращения. [Vă] rog să confirmați ora.",
+    "Обратитесь к директору на «вы». [Vă] rog să citiți anunțul.",
     "Заверши вежливую просьбу глаголом a ajuta. Ați putea să mă [ajutați] cu formularul?",
     "Предложи альтернативу после отказа. Astăzi nu pot, [dar|însă] pot joi."
   ],
   "G.A2.15": [
     "Поставь вопрос о числе женщин. [Câte] studente vin?",
-    "Свяжи меру и продукт. O sticlă [de] apă.",
+    "Запишите «два литра» словами со связующим предлогом. Pentru clătite cumpăr [doi litri de] lapte.",
     "Согласуй «несколько» с существительным. [Câteva] întrebări au rămas."
   ],
   "G.A2.16": [
     "Добавь отрицание. Nimeni [nu] lipsește.",
-    "Заполни значением «кто-то». [Cineva] bate la ușă.",
+    "Участник неизвестен. Дополните фразу местоимением «кто-то». [Cineva] a lăsat un fular pe bancă.",
     "Значение «больше не». Nu [mai] locuim aici."
   ],
   "G.A2.17": [
@@ -257,15 +257,15 @@
   "G.A2.20": [
     "Укажи союз после знания факта. Știu [că] mâine vii.",
     "Поставь союз косвенного общего вопроса. Nu știu [dacă] trenul oprește.",
-    "Впиши когда. Te sun [când] ajung la hotel."
+    "Вставьте слово «когда» в вопрос о времени. Știi [când] se termină filmul?"
   ],
   "G.A2.21": [
-    "Какое слово в «Mai întâi sună, apoi intră» обозначает второй шаг? [apoi]",
-    "Свяжи действия значением «после того как». [După ce] am plătit, am ieșit.",
+    "Первый шаг уже сделан. Добавьте одно наречие со значением «затем». Mai întâi am citit rețeta, [apoi|ulterior] am pregătit legumele.",
+    "Свяжите события двумя словами со значением «после того как». [După ce] am închis magazinul, am dus cheia acasă.",
     "На фоне одного события происходит другое. În timp ce noi [așteptam], s-a deschis ușa. Глагол: a aștepta."
   ],
   "G.A2.22": [
-    "Закончи сравнение. Trenul este mai rapid [decât|ca] autobuzul.",
+    "Уточните, что билет на автобус дешевле билета на поезд. Добавьте показатель сравнения и форму ieftin. Biletul de autobuz este [mai ieftin] decât cel de tren.",
     "Равенство. Sala mică este la fel [de] luminoasă.",
     "Согласуй показатель превосходной степени. [Cele] mai clare indicații sunt aici."
   ],
@@ -280,13 +280,13 @@
     "Допиши предлог объекта страха. Se teme [de] întuneric."
   ],
   "G.A2.25": [
-    "Сообщи наблюдение без диагноза. Când apăs butonul, ecranul nu se [aprinde]. Глагол: a se aprinde.",
+    "Сообщите, что после замены батарейки экран по-прежнему не включается. Дайте отрицательную форму a se aprinde в настоящем времени. După schimbarea bateriei, ecranul tot [nu se aprinde].",
     "Укажи завершённую проверку. Am [verificat] priza. Глагол: a verifica.",
     "Уточни следующий шаг. Ce [trebuie] să fac acum? Смысл: что нужно сделать?"
   ],
   "G.A2.26": [
-    "«Linia 7 pleacă acum de la peronul 4.» Что изменилось по тексту — линия или платформа? Ответь linia или peronul. [peronul]",
-    "«Trenul pleacă după sosirea autobuzului.» Что прибывает первым? Напиши существительное с артиклем. [autobuzul]",
+    "Вчера поезд отправлялся с первого пути, сегодня со второго. Что изменилось? Впишите существительное с определённым артиклем. S-a schimbat [linia].",
+    "Самолёт приземлился в восемь, а автобус приехал в девять. Какой транспорт прибыл первым? Впишите существительное с определённым артиклем. A sosit mai întâi [avionul].",
     "Уточни альтернативу, вставив «другой». Există [alt|un alt] autobuz spre centru?"
   ],
   "G.A2.27": [
@@ -296,18 +296,18 @@
   ],
   "G.A2.28": [
     "Обозначь адресата. Trimit cererea [către] secretariat. Используй предлог со значением «в адрес».",
-    "«Cererea este în curs de verificare.» Уже одобрена или проверяется? Выпиши A для aprobată или V для verificată în prezent. [V]",
-    "Попроси подтвердить получение. Vă rog să [confirmați] primirea. Глагол: a confirma."
+    "Вы ждёте письмо. Сообщите, что оно пока не пришло. Нужна отрицательная форма a sosi в perfect compus. Scrisoarea [nu a sosit/n-a sosit] încă.",
+    "Попросите сотрудника сообщить срок. Используйте a comunica после să в вежливой форме. Vă rog să [comunicați] termenul exact."
   ],
   "G.B1.01": [
     "Поставь a ninge в imperfect для фона. Când am coborât, [ningea].",
     "Поставь a închide в perfect compus для завершённого события. Ieri, eu [am închis] biroul la cinci.",
-    "Покажи прежнюю привычку, a bea. Pe atunci, Dinu [bea] ceai în fiecare seară."
+    "Раньше Дину по вечерам пил чай. Передайте прежнюю привычку. Впишите только пропущенный фрагмент.\nPe atunci, Dinu [bea] ceai în fiecare seară."
   ],
   "G.B1.02": [
-    "Укажи одновременность: в то время как. [În timp ce] scriam, el citea.",
+    "Пока я писал, он читал. Восстановите временную связку. Впишите только пропущенный фрагмент.\n[În timp ce|Pe când|Când|În vreme ce|Cât timp|Câtă vreme] scriam, el citea.",
     "Поставь прошлую форму для мы. După ce [am terminat] raportul, am plecat. Глагол: a termina, perfect compus.",
-    "Какой маркер в «Întâi am întrebat, apoi am decis» продвигает рассказ ко второму событию? [apoi]"
+    "Передайте «затем» одним словом. Впишите только пропущенный фрагмент.\nÎntâi am măsurat camera, [apoi|ulterior] am comandat mobila."
   ],
   "G.B1.03": [
     "Укажи неопределённую владелицу. Caietul [unei] colege.",
@@ -321,11 +321,11 @@
   ],
   "G.B1.05": [
     "Дополни объектную связку. Filmul [pe care] l-a recomandat e aici.",
-    "Восстанови предлог при a vorbi despre. Tema [despre] care am vorbit e nouă.",
+    "Речь шла о выставке. Подберите предлог со значением «о» при a vorbi. Впишите только пропущенный фрагмент.\nExpoziția [despre|de] care am vorbit se deschide joi.",
     "Укажи получателя. Persoana [căreia] i-am telefonat a răspuns."
   ],
   "G.B1.06": [
-    "Верни pe. O întâlnim [pe] colega ta.",
+    "Встретим именно твою коллегу. Восстановите показатель прямого дополнения. Впишите только пропущенный фрагмент.\nO întâlnim [pe] colega ta.",
     "Добавь ударную форму. Pe [mine] m-au chemat, nu pe tine.",
     "Верни клитику вынесенного объекта. Cheile [le] pun aici."
   ],
@@ -336,18 +336,18 @@
   ],
   "G.B1.08": [
     "Замени отчет местоимением в прошлом. Raportul? [L-am] predat ieri.",
-    "Поставь краткую форму для dosarul. Vreau să [îl] consult.",
+    "Замените dosarul кратким местоимением без стяжения. Впишите только пропущенный фрагмент отдельным словом.\nVreau să [îl] consult.",
     "Императив с существительным cartea, заменённым на местоимение. Ia cartea! → [Ia-o]!"
   ],
   "G.B1.09": [
     "Поставь вспомогательное для noi. Noi [am] prefera joi.",
-    "После aș вставь a merge в нужной форме. Aș [merge] cu voi.",
-    "«Ați putea închide fereastra, vă rog?» Это cerere или ipoteză? [cerere]"
+    "Перестройте «Merg cu voi» в предположение о себе. Впишите только пропущенный фрагмент.\nAș [merge] cu voi dacă aș avea timp.",
+    "Смягчите просьбу с помощью a putea в условном наклонении. Обратитесь к одному человеку на «вы». Впишите только пропущенный фрагмент.\n[Ați putea|Dumneavoastră ați putea|Dvs. ați putea|Dv. ați putea] închide ușa, vă rog?"
   ],
   "G.B1.10": [
     "Открытое условие о завтрашнем дне, a ploua в настоящем. Dacă [plouă], rămân acasă.",
-    "Воображаемое условие, a avea для eu. Dacă [aș avea] timp, aș veni.",
-    "«Mă întreb dacă vine.» Слово dacă вводит condiție или întrebare? [întrebare]"
+    "Представьте, что у вас есть сад. Вы говорите о себе, глагол a avea. Впишите только пропущенный фрагмент.\nDacă [aș avea|eu aș avea] o grădină, aș planta meri.",
+    "Передайте косвенный вопрос «Придёт ли врач?». Впишите только пропущенный фрагмент.\nMă întreb [dacă|de] vine medicul."
   ],
   "G.B1.11": [
     "Согласуй причастие a afișa. Listele sunt [afișate] la intrare.",
@@ -355,49 +355,49 @@
     "Добавь выражение агентности из двух слов. Cererea a fost aprobată [de către] comisie."
   ],
   "G.B1.12": [
-    "Согласуй se с множественным, a vinde. Aici se [vând] bilete.",
+    "В объявлении о продаже квартир поставьте a vinde в настоящем времени. Впишите только пропущенный фрагмент.\nÎn blocul nou se [vând] apartamente.",
     "Поставь безличную форму a lucra. În acest atelier se [lucrează] și sâmbăta.",
-    "«Cei doi se salută unul pe altul.» Выбери reciproc или reflexiv. [reciproc]"
+    "Два капитана приветствуют друг друга перед матчем. Поставьте a saluta в возвратную форму настоящего времени. Впишите только пропущенный фрагмент.\nCei doi căpitani [se salută] înainte de meci."
   ],
   "G.B1.13": [
     "Вырази предстоящую задачу через supin. Mai avem trei pagini [de citit]. Глагол: a citi.",
-    "Что в «ușa este reparată» — результат или предстоящая задача? Ответь rezultat или sarcină. [rezultat]",
+    "Сообщите о результате ремонта, используя a repara. Впишите только пропущенный фрагмент.\nBicicletele sunt deja [reparate].",
     "Покажи назначение. O mașină [de cusut]. Глагол: a coase."
   ],
   "G.B1.14": [
     "Дай gerunziu от a scrie. [Scriind] des, a câștigat încredere.",
-    "«Intrând în sală, Lia a zâmbit.» Кто вошёл? [Lia]",
+    "Разверните «Urcând scările, am auzit muzică» во временную часть от первого лица с a urca в imperfect. Оба действия выполняет один человек или одна и та же группа. Впишите только пропущенный фрагмент.\nÎn timp ce [urcam|eu urcam|noi urcam] scările, am auzit muzică.",
     "Разверни «Citind mesajul, am înțeles.» через «когда я прочёл» в perfect compus. Când [am citit] mesajul, am înțeles."
   ],
   "G.B1.15": [
-    "Вставь где. Nu știu [unde] s-a mutat.",
+    "Я не знаю, куда он переехал. Впишите только вопросительное слово со значением направления.\nNu știu [unde|încotro] s-a mutat.",
     "Вопрос об адресате. Mă întreabă [cui] i-am trimis cererea.",
     "Уточни число билетов. Nu știu [câte] bilete mai sunt."
   ],
   "G.B1.16": [
-    "Передай чужую реплику «Lucrez acasă». Ana spune că [lucrează] acasă.",
-    "Передай просьбу. M-a rugat [să] aștept.",
-    "В пересказе вчерашнего «Vin mâine» замени mâine словами «на следующий день». A spus că va veni [a doua zi|în ziua următoare]."
+    "Передайте реплику Аны «Lucrez acasă» в косвенной речи. Впишите только пропущенный фрагмент.\nAna spune că [lucrează|ea lucrează] acasă.",
+    "Нас попросили закрыть ворота. Восстановите действие с a închide. Впишите только пропущенный фрагмент.\nNe-a rugat [să închidem|ca noi să închidem] poarta.",
+    "В пересказе вчерашнего «Vin mâine» замените mâine словами «на следующий день». Впишите только пропущенный фрагмент.\nA spus că va veni [a doua zi|în ziua următoare|ziua următoare|cu o zi mai târziu|cu o zi după aceea|în următoarea zi]."
   ],
   "G.B1.17": [
-    "Свяжи причину полным союзом «потому что». Am plecat [pentru că|fiindcă|deoarece] se făcuse târziu.",
+    "Мы ушли, потому что было уже поздно. Впишите только пропущенный фрагмент.\nAm plecat, [pentru că|fiindcă|deoarece|întrucât|căci|dat fiind că|din cauză că|din pricină că] se făcuse târziu.",
     "Образуй именную причину с din cauza. Drumul s-a închis din cauza [ninsorii]. Слово: ninsoare.",
-    "«A plouat, așadar am amânat ieșirea.» Какое слово вводит вывод? [așadar]"
+    "Сделайте вывод из отмены рейса. Впишите только одно слово со значением следствия.\nZborul a fost anulat, [așadar|deci|astfel] rămânem aici."
   ],
   "G.B1.18": [
     "Отметь цель. A coborât ca [să] verifice adresa.",
-    "Образуй инфинитив цели. A venit pentru [a discuta] planul. Глагол: a discuta.",
-    "Укажи следствие степени. A vorbit atât de clar, [încât] toți au înțeles."
+    "Передайте цель встречи через инфинитив. Сохраните глагол из «Discutăm planul». Впишите только пропущенный фрагмент.\nNe întâlnim pentru [a discuta] planul.",
+    "Он так смеялся, что у него выступили слёзы. Впишите только слово, вводящее следствие.\nA râs atât, [încât|că|de] i-au dat lacrimile."
   ],
   "G.B1.19": [
-    "Фактическая уступка: хотя. [Deși|Cu toate că] era frig, am ieșit.",
-    "Укажи развернутую гипотетическую уступку «даже если». [Chiar dacă] ar ploua, am pleca.",
+    "Хотя касса уже закрылась, мы купили билеты онлайн. Впишите только пропущенную связку.\n[Deși|Cu toate că|Chiar dacă|În ciuda faptului că|Măcar că|În pofida faptului că|Chiar și dacă] casa de bilete se închisese deja, am cumpărat biletele online.",
+    "Передайте гипотетическую уступку «даже если». Впишите только пропущенный фрагмент.\n[Chiar dacă|Chiar și dacă|Chiar de] ar ninge, am merge la concert.",
     "Дополни именную уступку. În ciuda [oboselii], a continuat. Слово: oboseală."
   ],
   "G.B1.20": [
-    "Дай маркер примера из двух слов. [De exemplu|De pildă], putem lua trenul.",
-    "Укажи предыдущий факт целиком. A lipsit o pagină, [ceea ce] a întârziat lectura.",
-    "Заполни добавление «кроме того» в два слова. [În plus], proiectul costă puțin."
+    "Передайте значение «например» в начале фразы. Впишите только два слова.\n[De exemplu|De pildă|Spre exemplu|Spre pildă], putem lua trenul.",
+    "Замените повтор слова hărți самостоятельным указательным местоимением от acest. Впишите только слово.\nAm primit două hărți. [Acestea] arată trasee diferite.",
+    "Передайте смысл «кроме того» двумя словами. Впишите только пропущенный фрагмент.\n[În plus|De asemenea|Mai mult|Pe deasupra], proiectul costă puțin."
   ],
   "G.B1.21": [
     "Поставь выражение личной позиции. După [părerea|opinia] mea, soluția e posibilă.",
@@ -420,23 +420,23 @@
     "Укажи состав. Echipa este formată [din] cinci persoane."
   ],
   "G.B1.25": [
-    "«Nu am auzit ultima cifră.» Сбой относится к sunet или sens? [sunet]",
+    "Видеозвонок оборвался. Завершите сообщение о сбое, используя a întrerupe. Впишите только пропущенный фрагмент.\nApelul video [s-a întrerupt] brusc.",
     "Восстанови уточнение «точнее». Mai [exact|precis], la ce adresă?",
     "Собеседник исправляет названный день. Впиши «точнее» двумя словами. Ne vedem joi… [mai bine zis|mai exact|mai precis], vineri, pe 12."
   ],
   "G.B1.26": [
     "Вместо названия предмета опиши назначение. Este un aparat [cu care] măsurăm temperatura.",
-    "Заполни инфинитив назначения. Îl folosim pentru [a nota] ora. Глагол: a nota.",
-    "Введи слова отчёта, сохраняя указание на источник. Potrivit [raportului], traseul e accesibil. Слово: raport."
+    "Опишите функцию электронного календаря (calendar) через инфинитив, сохранив глагол из «Notăm ora». Впишите только пропущенный фрагмент.\nÎl folosim pentru [a nota] ora plecării.",
+    "Передайте предположение директора о ремонте с помощью прилагательного от probabilitate. Впишите только слово.\nDirectorul spune că este [probabil] ca lucrările să dureze o lună."
   ],
   "G.B1.27": [
     "Привяжи пересказ к тексту. Conform [anunțului], sala se închide joi. Слово: anunț.",
-    "«Autorul consideră măsura utilă.» Какое слово вводит оценку? [consideră]",
-    "Восстанови косвенный вопрос. Textul nu precizează [dacă] plata e obligatorie."
+    "Автор считает идею полезной. Передайте его оценку в настоящем времени с a considera. Впишите только пропущенный фрагмент.\nAutorul [consideră] ideea utilă.",
+    "В тексте не уточняется, обязательна ли оплата. Впишите только слово, которое вводит косвенный вопрос.\nTextul nu precizează [dacă|de] plata e obligatorie."
   ],
   "G.B1.28": [
     "В отчёте от имени команды поставь perfect compus. Ieri noi [am analizat] răspunsurile. Глагол: a analiza.",
-    "«Propunem un termen nou.» Выпиши слово, обозначающее предложение. [Propunem]",
+    "Внесите предложение от имени команды. Преобразуйте «Eu propun o pauză» для noi. Впишите только пропущенный фрагмент.\nNoi [propunem] o pauză.",
     "Дополни конкретный вопрос о количестве. [Câte] persoane au completat fișa?"
   ],
   "G.B2.01": [
@@ -447,12 +447,12 @@
   "G.B2.02": [
     "Condițional perfect от a modifica для noi. Noi [am fi modificat] proiectul ieri.",
     "Нереализованный вчерашний шаг. Dacă ar fi știut, Mara [ar fi venit]. Глагол: a veni.",
-    "Вырази нынешнее следствие прошлого условия. Dacă ar fi studiat atunci, acum [ar înțelege] regula. Глагол: a înțelege."
+    "Выразите нынешнее следствие прошлого условия с глаголом a înțelege. Впишите только пропущенный фрагмент.\nDacă ar fi studiat atunci, acum [ar înțelege|el ar înțelege|ea ar înțelege|ei ar înțelege|ele ar înțelege|ar înțelege el|ar înțelege ea|ar înțelege ei|ar înțelege ele] regula."
   ],
   "G.B2.03": [
     "Вырази возможное завершение в прошлом. E posibil ca ei [să fi primit] plicul. Глагол: a primi.",
-    "Факт или побуждение? Mi-a cerut [să] păstrez copia.",
-    "«Potrivit martorului, trenul ar fi plecat.» Речь идёт о сообщении martorului или о личном подтверждении autorului? [martorului]"
+    "Меня попросили сохранить копию. Впишите только пропущенный фрагмент.\nMi-a cerut [să|ca eu să] păstrez copia.",
+    "Газета ссылается на организаторов. Передайте неподтверждённое сообщение об отмене концерта, используя a anula. Впишите только пропущенный фрагмент.\nPotrivit organizatorilor, primăria [ar fi anulat] ieri concertul de vineri."
   ],
   "G.B2.04": [
     "Покажи более раннее событие. Când a sosit expertul, noi [închiseserăm|închisesem] deja sala. Глагол: a închide.",
@@ -470,9 +470,9 @@
     "Согласуй вспомогательный с voi. Manualul? Voi mi l-[ați] dat."
   ],
   "G.B2.07": [
-    "Скажи другу «покажи мне его» о папке. [Arată-mi-l] acum!",
-    "Запрет «не давай мне её» о письме. Nu [mi-o da] acum!",
-    "Вежливо «передайте мне их» о ключах. Vă rog să [mi le] dați."
+    "Попросите друга показать вам договор. Замените mie и contractul клитиками в утвердительном приказе для tu от a arăta. Впишите только пропущенный фрагмент.\n[Arată-mi-l] după curs!",
+    "Запретите другу отдавать вам карту до вечера. Замените mie и harta клитиками и поставьте a da в отрицательный императив для tu. Впишите только пропущенный фрагмент.\n[Nu mi-o da] până diseară!",
+    "Вежливо попросите прислать вам фотографии. Замените mie и fotografiile клитиками и поставьте a trimite в conjunctiv. Впишите только пропущенный фрагмент.\nVă rog [să mi le trimiteți] prin e-mail."
   ],
   "G.B2.08": [
     "Согласуй указательное. Avizul [acestui] tânăr expert contează.",
@@ -481,43 +481,43 @@
   ],
   "G.B2.09": [
     "У ссылки два согласования. Instituția [al cărei] director a răspuns publică raportul.",
-    "Укажи адресата женского рода. Autoarea [căreia] i-am scris vine mâine.",
+    "Укажите адресата женского рода формой care в дательном падеже. Впишите только пропущенный фрагмент.\nMedicul a sunat-o pe pacienta [căreia] i-a prescris tratamentul.",
     "Добавь длинную форму этот после существительного в дательном. I-am răspuns colegului [acestuia]."
   ],
   "G.B2.10": [
     "Восстанови управление. Renunțăm [la] propunerea inițială.",
-    "Поставь дательный. Datorită [echipei], planul a reușit. Слово: echipă.",
+    "Поставьте echipă в дательный падеж. Впишите только пропущенный фрагмент.\nDatorită [echipei|unei echipe], planul a reușit.",
     "Поставь генитив. În fața [clădirii] e un panou. Слово: clădire."
   ],
   "G.B2.11": [
-    "Вырази предшествование инфинитивом. Înainte de [a semna], citiți condițiile. Глагол: a semna.",
-    "«Verificând fișele, Ioana a găsit o eroare.» Кто проверял? [Ioana]",
+    "Перед отправкой письма перечитай его. Преобразуй înainte să trimiți в инфинитивную конструкцию. Înainte [de a trimite] scrisoarea, recitește-o.",
+    "Проверяя билеты, контролёр заметил ошибку. Поставь a verifica в gerunziu при общем исполнителе. [Verificând] biletele, controlorul a observat o greșeală.",
     "Построй supin. Am două tabele [de verificat]. Глагол: a verifica."
   ],
   "G.B2.12": [
-    "Введи цель с ca. Am păstrat copiile ca viitorii colegi [să] le consulte.",
-    "Укажи следствие. Erau atât de multe răspunsuri, [încât] am extins analiza.",
-    "Заполни выражение «при условии, что». Acceptăm cu condiția [să] primim datele."
+    "Координатор разослал план, чтобы мы нашли зал. Вставь связку и форму a găsi. Coordonatorul a trimis planul ca noi [să găsim] sala.",
+    "Туман оказался таким густым, что мы остановились. Вырази степень перед прилагательным. Ceața era [atât de|așa de|într-atât de] densă, încât ne-am oprit.",
+    "Мы уедем только при условии, что получим разрешение. Вставь оборот с condiția. Plecăm [cu condiția să|cu condiția ca noi să|doar cu condiția să|doar cu condiția ca noi să|numai cu condiția să|numai cu condiția ca noi să] primim autorizația."
   ],
   "G.B2.13": [
-    "Укажи факт, уступку со значением «хотя». [Deși|Cu toate că] bugetul a crescut, termenul a rămas scurt.",
+    "Укажи факт, уступку со значением «хотя». [Deși|Cu toate că|Chiar dacă|Măcar că|În ciuda faptului că|În pofida faptului că|Chit că] bugetul a crescut, termenul a rămas scurt.",
     "Уступка с существительным. În pofida [întârzierii], proiectul continuă. Слово: întârziere.",
     "Исправь первый вариант вторым. Nu prețul, [ci] durata este problema."
   ],
   "G.B2.14": [
-    "Введи косвенный вопрос с ответом да/нет. Comisia întreabă [dacă] taxa se aplică.",
+    "Введи косвенный вопрос с ответом да/нет. Comisia întreabă [dacă|de] taxa se aplică.",
     "Передай просьбу адресату voi. V-am rugat să [precizați] termenul. Глагол: a preciza.",
     "«Не все ответили». [Nu toți] participanții au răspuns. Сохрани область отрицания."
   ],
   "G.B2.15": [
     "Вырази вероятность с conjunctiv. Este probabil ca rezultatele [să difere]. Глагол: a diferi.",
-    "«Nu este obligatoriu să veniți.» Это interdicție или opțiune? [opțiune]",
+    "Посещение семинара добровольное. Передай «не обязательно» с глаголом a fi и прилагательным obligatoriu. [Nu este obligatoriu|Nu e obligatoriu|Nu-i obligatoriu] să participați la seminar.",
     "Уточни предписанную границу вывода словами «в этой выборке». Creșterea apare [în acest eșantion]."
   ],
   "G.B2.16": [
     "Согласуй причастие. Datele au fost [publicate] ieri. Глагол: a publica.",
     "«Comisia a semnat documentele.» Замени на пассив с тем же временем. Documentele [au fost semnate] de comisie.",
-    "Согласуй пассивную конструкцию с se. Aici se [analizează] trei propuneri. Глагол: a analiza."
+    "Замените актив конструкцией с se, сохранив настоящее время. Funcționarul primește cererile la ghișeu. → Cererile [se primesc] la ghișeu."
   ],
   "G.B2.17": [
     "Образуй название процесса. Echipa a extins rețeaua. → [Extinderea] rețelei a durat o lună.",
@@ -530,14 +530,14 @@
     "Дай ссылку на факт целиком. S-au publicat cifre noi, [ceea ce] schimbă estimarea."
   ],
   "G.B2.19": [
-    "Заполни маркер основания «поскольку» одним словом. Susțin proiectul, [deoarece|fiindcă|întrucât] reduce așteptarea.",
-    "Введи пример двумя словами. [De exemplu|De pildă], în iunie au răspuns două clase.",
+    "Заполни маркер основания «поскольку» одним словом. Susțin proiectul, [deoarece|fiindcă|întrucât|căci] reduce așteptarea.",
+    "Введи пример двумя словами. [De exemplu|De pildă|Spre exemplu|Spre pildă], în iunie au răspuns două clase.",
     "Уточни критерий оценки: с точки зрения времени. Din punctul [de vedere al] timpului, trenul câștigă."
   ],
   "G.B2.20": [
     "Признай обоснованность возражения. Recunosc [că] estimarea este provizorie.",
     "Сопоставь критерии выражением «в то время как». Primul raport măsoară costul, [în timp ce|pe când] al doilea analizează durata.",
-    "Сформулируй условие пересмотра. Aș revizui concluzia [dacă] ar apărea date noi."
+    "Сформулируй условие пересмотра. Aș revizui concluzia [dacă|în cazul în care] ar apărea date noi."
   ],
   "G.B2.21": [
     "Согласуй вежливую форму. Dumneavoastră [doriți] un răspuns scris? Глагол: a dori.",
@@ -550,29 +550,29 @@
     "Впиши «только» перед ограниченной группой. Datele descriu [doar|numai|exclusiv] primul semestru."
   ],
   "G.B2.23": [
-    "«Ne angajăm să livrăm joi.» Это angajament или sugestie? [angajament]",
-    "Укажи предельный срок. Livrăm [cel târziu] vineri. Вставь «самое позднее».",
+    "Преврати предложение в обязательство. От лица команды поставь a se angaja в настоящем времени. [Ne angajăm|Noi ne angajăm] să montăm standul înainte de deschidere.",
+    "Укажи предельный срок. Livrăm [cel târziu|cel mai târziu] vineri. Вставь «самое позднее».",
     "Ограничи гарантию. Putem garanta termenul [numai|doar] dacă avem acces azi. Смысл: только при условии."
   ],
   "G.B2.24": [
-    "Свяжи обращение с его предметом. Vă scriu în legătură [cu] factura din mai.",
-    "Запроси ясный письменный ответ. Vă rog să îmi [comunicați] termenul în scris. Глагол: a comunica.",
-    "Обозначь приложение. Vă trimit documentul în [anexă]. Слово: anexă."
+    "Укажи тему письма, вставив предлог в устойчивый оборот. Solicit detalii în legătură [cu] programul de burse.",
+    "Вежливо попроси сообщить номер заявки. Поставь a comunica в нужную форму. V-aș ruga să îmi [comunicați] numărul cererii.",
+    "Сообщи, что отправляешь смету в приложении. Вставь одно существительное без артикля. Trimit devizul în [anexă|atașament]."
   ],
   "G.B2.25": [
     "Введи итог выражением «в заключение». [În concluzie], propun o evaluare anuală.",
-    "Укажи ограничительное условие. Argumentul rămâne valabil numai [dacă] eșantionul nu se schimbă.",
+    "Укажи ограничительное условие. Argumentul rămâne valabil numai [dacă|în cazul în care] eșantionul nu se schimbă.",
     "Установи согласование. Fiecare dintre concluzii [trebuie] verificată. Глагол: a trebui."
   ],
   "G.B2.26": [
     "Сохрани авторство осторожного вывода. Potrivit [sondajului], unii preferă cursul online. Слово: sondaj.",
     "Сопоставь. Primul text discută prețul, [iar|pe când|în timp ce] al doilea examinează accesul.",
-    "Отметь неизвестность. Sursele nu precizează [dacă] propunerea a fost aprobată."
+    "Передай, что источники не уточняют, одобрено ли предложение. Впиши только союз со значением «ли». Sursele nu precizează [dacă|de] propunerea a fost aprobată."
   ],
   "G.B2.27": [
-    "Выбери librărie или bibliotecă. Cumpăr un atlas de la o [librărie].",
-    "Выбери eventual или în cele din urmă для значения «возможно». Putem, [eventual], amâna întâlnirea.",
-    "Выбери a asista или a ajuta при значении «присутствовать». Vom [asista] la ședință."
+    "Назови специализированный книжный магазин одним словом. Caut o [librărie] care vinde manuale de pian.",
+    "Вставь одно наречие со значением «при необходимости». Приглашение ещё обсуждают. Putem invita [eventual] și un interpret.",
+    "Зрители будут присутствовать на финале. Вставь глагол, который обозначает присутствие при событии и требует данного предлога. Spectatorii vor [asista] la finală."
   ],
   "G.B2.28": [
     "Назови женщину-исследователя от a cerceta. O [cercetătoare] semnează studiul.",
@@ -580,17 +580,17 @@
     "Добавь префикс повторного действия. Comisia va [reevalua] dosarul. Глагол: a evalua din nou."
   ],
   "G.B2.29": [
-    "Заполни сочетание со словом решение. Trebuie să [luăm] o decizie. Используй a lua.",
+    "Совет примет решение о стипендиях. Поставь a lua в настоящем времени. Consiliul [ia] astăzi o decizie privind bursele.",
     "Восстанови предлог. Ținem cont [de] obiecția cititorilor.",
     "Восстанови устойчивое «нести ответственность» через a purta. Noi [purtăm] răspunderea pentru cifre."
   ],
   "G.B2.30": [
     "В таблице расходы были 120 lei, затем стали 150 lei. На сколько леев выросли? Только число. [30]",
-    "Доля выросла с 12% до 18%. Сколько это процентных пунктов? Только число. [6]",
-    "Выбери sugerează или dovedesc для осторожного наблюдения по двум месяцам. Datele [sugerează] o posibilă legătură."
+    "Доля выросла с 12% до 18%. Сколько это процентных пунктов? Только число. [6|6,0|6,00|6.0|6.00]",
+    "Передай осторожный вывод глаголом a sugera в настоящем времени. Rezultatele [sugerează] o legătură între trafic și zgomot."
   ],
   "G.B2.31": [
-    "«Lectura mea este că finalul rămâne deschis.» Это descriere или interpretare? [interpretare]",
+    "В рецензии сказано «Umbra sugerează trecerea timpului». Назови функцию этой фразы существительным от a interpreta без артикля. [interpretare]",
     "Согласуй интересующихся читателей. Recomand eseul cititoarelor [interesate] de memorie. Слово: interesat.",
     "Свяжи два разных критерия. Filmul e lent ca ritm, [dar|însă] precis ca observație."
   ],

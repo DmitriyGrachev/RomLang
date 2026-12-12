@@ -2,6 +2,7 @@
 
 import {answerSentence, otherAnswerVariants, punctuationFeedback} from '../../lib/course/exercise-feedback';
 import {exercisePresentation, exerciseRuleTable} from '../../lib/course/exercise-presentation';
+import {chapterCode, objectiveMarker} from '../../lib/course/exercise-visibility';
 import {orderedOptions} from '../../lib/course/exercise-order';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Pause, RotateCcw, X} from 'lucide-react';
@@ -56,7 +57,7 @@ function SessionHeader({chapter, title, navigate, helpNavigate, task = false}: {
   chapter: DeepChapter; title: string; navigate: Navigate; helpNavigate: Navigate; task?: boolean;
 }) {
   return <header className={'session-page-header' + (task ? ' is-task' : '')}>
-    <nav className="session-breadcrumb" aria-label="Путь к теме"><button type="button" onClick={() => navigate('route')}>Курс</button><span aria-hidden="true">/</span><span>{chapter.level}</span><span aria-hidden="true">/</span><span aria-current="page">{chapter.title}</span></nav>
+    <nav className="session-breadcrumb" aria-label="Путь к теме"><button type="button" onClick={() => navigate('route')}>Курс</button><span aria-hidden="true">/</span><span>{chapter.level}</span><span aria-hidden="true">/</span><span aria-current="page">{task ? chapterCode(chapter) : chapter.title}</span></nav>
     <div className="session-page-heading"><h1>{title}</h1><StudyStages chapterId={chapter.id} active="practice" navigate={navigate} onNavigate={helpNavigate}/></div>
   </header>;
 }
@@ -365,7 +366,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const nextLabel = step.position < step.total ? 'Дальше' : step.pass === 'first' && report.repairRemaining ? 'К повтору ошибок' : 'Посмотреть результат';
   const presentation = exercisePresentation(item);
   const ruleTable = exerciseRuleTable(chapter, item);
-  const ruleObjective = chapter.objectives.find(objective => objective.id === item.objectiveId);
+  const ruleObjective = objectiveMarker(chapter, item.objectiveId, !!feedback);
   const shortField = <input ref={element => {answerRef.current = element;}} id="session-answer" type="text" lang="ro" className={'session-short-input' + (presentation.gap?.fragment ? ' is-fragment' : '')} maxLength={4000} autoComplete="off" autoCapitalize="off" spellCheck={false} value={round.draft} disabled={!!feedback} aria-label={presentation.gap?.fragment ? 'Пропущенный фрагмент' : 'Твой ответ'} onChange={event => editDraft(event.target.value)} onKeyDown={event => {if (event.key === 'Enter' && !event.nativeEvent.isComposing) {event.preventDefault(); check();}}}/>;
   const translatedText = (text: string) => <RomanianText text={text} chapterId={chapter.id} onLookup={() => markHelp()} navigate={helpNavigate}/>;
 
@@ -422,7 +423,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
       {ruleOpen && <aside id="session-rule" className="session-rule" aria-labelledby="session-rule-title" onKeyDown={event => {if (event.key === 'Escape') {event.preventDefault(); closeRule();}}}>
         <div className="session-rule-topline"><p className="session-eyebrow">Правило рядом</p><button className="session-rule-close" type="button" aria-label="Закрыть правило" onClick={closeRule}><X size={20}/></button></div>
         <h2 id="session-rule-title" ref={ruleHeadingRef} tabIndex={-1}>{chapter.title}</h2>
-        {ruleObjective && <p className="session-rule-objective">{ruleObjective.label}</p>}
+        {ruleObjective && <p className="session-rule-objective">{ruleObjective}</p>}
         <p>{translatedText(chapter.summary)}</p>
         {ruleTable && <section className="session-rule-table"><h3>{ruleTable.title}</h3><div className="session-rule-scroll" tabIndex={0} role="region" aria-label={ruleTable.title}><table><thead><tr>{ruleTable.headers.map((heading, index) => <th scope="col" key={index}>{translatedText(heading)}</th>)}</tr></thead><tbody>{ruleTable.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, columnIndex) => <td key={columnIndex}>{translatedText(cell)}</td>)}</tr>)}</tbody></table></div>{ruleTable.note && <p className="session-fine-print">{translatedText(ruleTable.note)}</p>}</section>}
         <button className="text-button" type="button" onClick={() => helpNavigate('deep', chapter.id + '~study')}><BookOpen size={16}/>Открыть полное правило<ArrowRight size={16}/></button>

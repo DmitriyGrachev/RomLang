@@ -157,6 +157,31 @@ export function retentionAccess(chapter: DeepChapter, item: DeepExercise, histor
   return {readyAt, familiarAt, available, role: explicitHelp ? 'training' : role, retained: access.progress.retained};
 }
 
+// The journal records attempts and opened help, not passive page views.
+function lastExampleContacts(contacts: StudyEvidence[]) {
+  const last = new Map<string, number>();
+  contacts.forEach((event, index) => {
+    const id = event.action === 'help' ? event.targetId : event.exerciseId;
+    if (id) last.set(id, index);
+  });
+  return last;
+}
+
+// Keep each family's slots and priority. Only swap the examples in those slots.
+function rotateExamples(items: DeepExercise[], last: ReadonlyMap<string, number>) {
+  const groups = new Map<string, DeepExercise[]>();
+  const key = (item: DeepExercise) => item.mode + ':' + item.familyId;
+  for (const item of items) {
+    const group = groups.get(key(item)) ?? [];
+    group.push(item);
+    groups.set(key(item), group);
+  }
+  for (const group of groups.values()) {
+    group.sort((a, b) => (last.get(a.id) ?? -1) - (last.get(b.id) ?? -1));
+  }
+  return items.map(item => groups.get(key(item))!.shift()!);
+}
+
 export function controlSeries(chapter: DeepChapter, history: readonly StudyEvidence[], now = Date.now()) {
   const projection = chapterHistory(history, chapter.id, chapter);
   const ranks = new Map<string, number>();
@@ -166,14 +191,19 @@ export function controlSeries(chapter: DeepChapter, history: readonly StudyEvide
       ranks.set(item.id, role !== 'evidence' ? 2 : familiarAt === undefined ? 0 : 1);
     }
   }
-  return chapter.exercises.filter(item => item.mode === 'control').sort((a,b) => ranks.get(a.id)! - ranks.get(b.id)!);
+  const controls = chapter.exercises.filter(item => item.mode === 'control').sort((a,b) => ranks.get(a.id)! - ranks.get(b.id)!);
+  return rotateExamples(controls, lastExampleContacts(projection.contacts));
 }
 
 export function retentionSeries(chapter: DeepChapter, history: readonly StudyEvidence[], now = Date.now(), historical = false) {
   const projection = chapterHistory(history, chapter.id, chapter);
+  const last = historical ? undefined : lastExampleContacts(projection.contacts);
+  const candidates = last ? {
+    exercises: rotateExamples(chapter.exercises.filter(item => item.mode !== 'practice'), last),
+  } : chapter;
   const result: DeepExercise[] = [];
   for (const {id} of chapter.objectives) {
-    const {progress, items, checks} = objectiveAccess(id, projection, chapter, now, historical);
+    const {progress, items, checks} = objectiveAccess(id, projection, candidates, now, historical);
     // The historical candidate list included unopened objectives, even in an
     // empty or hint-only journal. It was never permission to submit a check.
     if (!historical && (progress.readyAt === undefined || progress.readyAt > now)) continue;
@@ -186,7 +216,13 @@ export function retentionSeries(chapter: DeepChapter, history: readonly StudyEvi
       continue;
     }
     const spaced = checks.filter(c => c.familiarAt !== undefined).sort((a,b) => a.familiarAt! - b.familiarAt!);
-    const delayed = spaced.find(c => c.item.mode === 'retention');
+    const next = spaced.find(c => c.item.mode === 'retention');
+    // Prefer an unseen example only when it is due no later than the check that would come
+    // next anyway, so the preference never postpones a reassessment. It stays familiar.
+    const unseen = last && next && spaced.find(c =>
+      c.item.mode === 'retention' && c.role === 'evidence' && !last.has(c.item.id)
+      && c.familiarAt! <= Math.max(now, next.familiarAt!));
+    const delayed = unseen || next;
     if (!delayed || (!historical && delayed.role !== 'evidence')) continue;
     const control = spaced.find(c => c.item.mode === 'control');
     if (control && control.familiarAt! <= now && delayed.familiarAt! <= now) result.push(control.item);

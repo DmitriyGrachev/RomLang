@@ -497,6 +497,33 @@ function submitPractice(screen: ReturnType<typeof openPractice>, answer?: string
   (form.props.onSubmit as (event: {preventDefault(): void}) => void)({preventDefault() {}});
 }
 
+test('a practice check displays the full objective only with its result', t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse('2026-03-15T12:00:00Z')});
+  for (const id of ['G.B2.18.control.05', 'G.B2.18.retention.04', 'G.A1.15.control.03',
+    'G.A1.15.retention.lectura-aplicata']) {
+    const chapter = deepChapters.find(c => id.startsWith(c.id + '.'))!;
+    const item = chapter.exercises.find(e => e.id === id)!;
+    const goal = chapter.objectives.find(o => o.id === item.objectiveId)!;
+    const prior = item.mode === 'control' ? [] : chapter.exercises.slice(0, chapter.exercises.indexOf(item))
+      .filter(e => e.objectiveId === goal.id && e.mode !== 'practice');
+    const {learning, publish} = driver(chapter, prior.map((e, i) => ({
+      id: e.id, type: 'study', at: new Date(Date.UTC(2026, 0, 1 + i * 2)).toISOString(),
+      payload: {chapterId: chapter.id, action: 'attempt', exerciseId: e.id, answer: e.answers[0]},
+    })));
+    const screen = openPractice(learning, [chapter.id, item.mode, goal.id].join('~'));
+    const tree = screen.render();
+    find(tree, node => node.props.text === item.prompt);
+    const text = renderToStaticMarkup(tree).replace(/<details\b[^]*?<\/details>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    assert.doesNotMatch(text, /(?<!\p{L})(?:ceea ce|de)(?!\p{L})/iu, id);
+    assert.match(text, /(?:Вторая|Третья) цель/, id);
+    submitPractice(screen, item.answers[0]);
+    publish();
+    assert.ok(renderToStaticMarkup(screen.render()).includes(escaped(goal.label)), id);
+    screen.unmount();
+  }
+});
+
 async function openPreviousReview(tree: ReactNode) {
   const panel = find(tree, node => node.type === 'details' && !!node.props.onToggle);
   assert.match(String(find(panel, node => node.type === 'summary').props.children), /считается подсказкой/);
@@ -569,7 +596,7 @@ test('F1d P1-2: a later key is hidden until help is queued and cannot earn credi
       const next = find(screen.render(), n => n.type === 'button' && String(n.props.children).startsWith('Следующее задание'));
       (next.props.onClick as () => void)();
       t.mock.timers.tick(60000);
-      submitPractice(screen, 'Ana este acasă.');
+      submitPractice(screen, r.answers[0]);
       publish();
       const last = sent.at(-1)!.payload;
       assert.equal(last.exerciseId, r.id);
@@ -2436,12 +2463,12 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
     }
   }
   assert.equal(legacyOutput.length, 1837);
-  assert.equal(empty, 218);
-  assert.equal(authored, 544); // 473 before Θ2/Θ3 chapter vocabulary gave more exercises authored help
+  assert.equal(empty, 224);
+  assert.equal(authored, 528); // 473 before Θ2/Θ3 chapter vocabulary gave more exercises authored help
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
   // Re-pinned after content changes (T1 L2 lexicon examples, Θ3/Θ2 chapter vocabulary): matcher unchanged.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    '2a0516698b06912d280aa1a421562459be2a7a85b005b03ab041849d95382a68');
+    'a2ac9e4d6a1aef3a259fb51bac83379d41e76eacb6e6a224f0b2732a8d268b87');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);

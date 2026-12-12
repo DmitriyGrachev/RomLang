@@ -17,6 +17,7 @@ import { dueStudyChapters } from '../lib/course/daily-study.ts';
 import { exerciseMap, practiceExerciseMap } from '../lib/course/data.ts';
 import { deepChapterMap, deepChapters } from '../lib/course/deep.ts';
 import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
+import { GRADING_RULES } from '../lib/course/grading-rules.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
 import { endingCardMap } from '../lib/course/ending-practice.ts';
 import { completedChapterCount, courseContinuation } from '../lib/course/next-action.ts';
@@ -183,7 +184,7 @@ test('an advanced mistakes round displays the chapter of the current step', asyn
   });
   const round = startStudySession({ source: 'mistakes', id: 'mistakes~5', size: 5 }, history, accountScope, { chapters, now: startedAt })!;
   assert.deepEqual(round.items.map(item => item.chapterId), ['G.A1.03', 'G.B1.01']);
-  const confirmed = { ...history[0], id: 'confirmed-first', at: new Date(startedAt).toISOString(), status: 'correct' as const };
+  const confirmed = { ...history[0], id: 'confirmed-first', at: new Date(startedAt).toISOString(), status: 'correct' as const, rules: GRADING_RULES };
   const advanced = { ...advanceStudySession(recordStudySessionAttempt(round, confirmed), startedAt), draft: 'draft for B1' };
   history.push(confirmed);
   const input = { ...request(history), accountScope };
@@ -244,6 +245,9 @@ test('completed practice opens control as an optional extra after the daily targ
   const snapshot = { ...emptySnapshot(), study: practice };
   const control = view(snapshot);
   assert.deepEqual(control.next?.destination, { page: 'deep-practice', id: first.id + '~control' });
+  assert.equal(control.next?.example, undefined);
+  assert.equal(control.next?.goal, 'Проверь себя самостоятельно');
+  assert.match(control.next?.title ?? '', /^Проверка главы A0/);
   assert.equal(control.next?.optional, true);
   assert.equal(control.done, true);
   assert.ok(control.plan.every(item => item.done));
@@ -273,6 +277,8 @@ test('exhausted control selects a due retention task using projected exercise me
   assert.equal(courseContinuation({ study }, projection)?.id, first.id + '~control');
   const delayed = view(snapshot);
   assert.deepEqual(delayed.next?.destination, { page: 'deep-practice', id: first.id + '~retention~' + first.objectives[0].id });
+  assert.equal(delayed.next?.goal, 'Первая цель');
+  assert.equal(delayed.next?.example, undefined);
   assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Повторить тему/);
 });
 

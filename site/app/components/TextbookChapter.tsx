@@ -12,6 +12,7 @@ import StudyStages from './StudyStages';
 import {chapterReadingPlace,readingStorage,rememberReading} from '../../lib/course/reading-place';
 import {ChapterTheoryVisuals} from './TheoryVisual';
 import FirstQuestion from './FirstQuestion';
+import {ArticleCheck} from './ArticleCheck';
 
 type TextbookChapterProps={
  chapter:DeepChapter;navigate:Navigate;accountScope:string|null;studying:boolean;
@@ -140,8 +141,15 @@ export default function TextbookChapter({chapter,navigate,accountScope,studying,
     {layer!=='full'&&<p className="lesson-layer-note">{layer==='core'?'Краткий обзор. Все примеры, сравнения и разборы ошибок доступны в полном тексте.':'Дополнительные объяснения. Основное правило и таблицы доступны в полном тексте.'}<button type="button" onClick={()=>setLayer('full')}>Открыть полный текст</button></p>}
     {layer==='depth'&&<ChapterTheoryVisuals chapterId={chapter.id}/>}
     {contents.map(part=><Fragment key={part.key}>{blocks[part.key]}</Fragment>)}
+    {chapter.articleCheck && <ArticleCheck article={chapter.articleCheck}/>}
     <section className="textbook-practice-callout lesson-next-step">
      {sectionHeading('practice','Теперь попробуйте сами')}
+     {chapter.writing.transferLabel && <button className="edition-text-link" onClick={()=>navigate('portfolio',chapter.id+'~transfer')}>
+       {chapter.writing.transferLabel} <ArrowRight size={15} aria-hidden="true"/>
+     </button>}
+     {chapter.speaking.reply && <button className="edition-text-link" onClick={()=>navigate('speaking',chapter.id)}>
+       Разыграть диалог в два шага <ArrowRight size={15} aria-hidden="true"/>
+     </button>}
      <p>В коротком занятии будут задания по этой теме и объяснения после ответа. К правилу можно вернуться в любой момент.</p>
      {!guest&&theoryRead&&!markingRead&&!markFailed&&<p className="lesson-read-status" role="status"><Check size={16} aria-hidden="true"/>Теория отмечена прочитанной</p>}
      <button type="button" className="lesson-primary" disabled={!guest&&markingRead} aria-busy={!guest&&markingRead} onClick={()=>void markRead(true)}>{guest?'Перейти к практике':markingRead?'Сохраняем отметку…':markFailed?'Повторить сохранение и перейти к практике':theoryRead?'Перейти к практике':'Отметить прочитанным и перейти к практике'}<ArrowRight size={18} aria-hidden="true"/></button>

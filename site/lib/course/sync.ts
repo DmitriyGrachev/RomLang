@@ -8,7 +8,7 @@ import {examRemaining} from './exam-engine.ts';
 import {validateIncomingEvent} from './learning-errors.ts';
 
 export type SyncState={snapshot:Snapshot;hasSnapshot:boolean;hasServerSnapshot?:boolean;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;pendingEventIds?:ReadonlySet<string>;recoveryWarning:string;conflicts:LearningConflict[]};
-export type Transport={load:()=>Promise<LearningEvent[]>;save:(events:LearningEvent[])=>Promise<LearningEvent[]>};
+export type Transport={importBatch?:(events:LearningEvent[])=>Promise<unknown>;load:()=>Promise<LearningEvent[]>;save:(events:LearningEvent[])=>Promise<LearningEvent[]>};
 export function selectLearningBatch(pending:LearningEvent[],maximum=100,byteLimit=4_800_000){
  const batch:LearningEvent[]=[];const encoder=new TextEncoder();let bytes=14;
  for(const event of pending.slice(0,maximum)){const size=encoder.encode(JSON.stringify(event)).byteLength+1;if(bytes+size>byteLimit){if(!batch.length)throw new Error('Учебная запись слишком большая для сохранения');break}batch.push(event);bytes+=size}return batch;
@@ -124,7 +124,19 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   restore:async(events:unknown[])=>{
    if(events.length>100000)throw new Error('В файле больше 100 000 записей');await run();if(state.status!=='saved')throw new Error(state.error);
    const seen=new Set(confirmed.map(e=>e.id));const fresh:LearningEvent[]=[];const accumulator=createAccumulator(catalog,confirmed);
-   for(const raw of events){const source=raw as LearningEvent;if(seen.has(source?.id))continue;const e=validateEvent(source,catalog,accumulator.snapshot,'receipt');fresh.push(e);seen.add(e.id);accumulator.append(e)}
+   for(const raw of events){const source=raw as LearningEvent;if(seen.has(source?.id))continue;const e=validateEvent(source,catalog,accumulator.snapshot,'import');fresh.push(e);seen.add(e.id);accumulator.append(e)}
+   // A live POST always stamps the current task. Authenticated v1 restores use the import endpoint too.
+   if(transport.importBatch){
+    try {
+     for(let i=0;i<fresh.length;){
+      const batch=selectLearningBatch(fresh.slice(i,i+5000),5000);
+      await transport.importBatch(batch);
+      i+=batch.length;
+     }
+    } finally {refreshWanted=true;await run()}
+    if(state.status!=='saved')throw new Error(state.error);
+    return;
+   }
    pending.push(...fresh);publish('saving','');await run();if(state.status!=='saved')throw new Error(state.error);
   },
  };

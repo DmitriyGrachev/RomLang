@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {brotliCompressSync} from 'node:zlib';
 import {academyUnits} from '../lib/course/academy.ts';
 import {catalog, lifeUnits, modules, wordMap} from '../lib/course/data.ts';
+import editions from '../content/deep/editions.json' with {type: 'json'};
 import {deepSources} from '../lib/course/deep.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
 import {buildContentBundles, gradingCatalog, hashContent} from './build-content-bundles.mjs';
@@ -182,6 +183,28 @@ try {
   const items = verifyHash(files);
   verifyMembership(items, index.fragmentOwners.exerciseBundles);
   verifyPath(items);
+  const bundled = {exercises: {}, productive: {}};
+  for (const {chapter, editions: part} of items.values()) {
+    if (!part || !chapter) continue;
+    const gradingIndex = {};
+    const key = item => {
+      if (!item || item === 'published') return item;
+      const {answers, kind, caseSensitive, punctuationSensitive} = item;
+      return {answers, kind, caseSensitive, punctuationSensitive};
+    };
+    for (const [id, entry] of Object.entries(part.exercises)) {
+      assert(chapter.exercises.some(item => item.id === id), id);
+      gradingIndex[id] = {published: key(entry.published), base: key(entry.base)};
+    }
+    for (const [id, entry] of Object.entries(part.productive)) {
+      assert(id.startsWith(chapter.id + '.'), id);
+      gradingIndex[id] = {edition: entry.edition, changedAt: entry.changedAt, published: entry.published && true};
+    }
+    assert.deepEqual(serialized(gradingIndex), chapter.editionIndex);
+    Object.assign(bundled.exercises, part.exercises);
+    Object.assign(bundled.productive, part.productive);
+  }
+  assert.deepEqual(bundled, editions);
   assert.deepStrictEqual(
     items.get('today.json').chapters.map(({id, examples}) => [id, examples]),
     [...catalog.studyChapters.values()].map(chapter => [
