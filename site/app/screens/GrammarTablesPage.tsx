@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { russianCount } from '../../lib/course/curriculum.ts';
 import { grammarEntry, grammarSections, searchGrammar } from '../../lib/course/grammar-tables/catalog.ts';
 import type { GrammarArticle } from '../../lib/course/grammar-tables/types.ts';
@@ -55,16 +55,20 @@ function initialFilter() {
   };
 }
 
-export default function GrammarTablesPage({ id, navigate: go }: { id?: string; navigate: Navigate }) {
+export default function GrammarTablesPage({ id, navigate }: { id?: string; navigate: Navigate }) {
   const [{ query, section }, setFilter] = useState(initialFilter);
-  // Save just before leaving. Keep typed searches out of shared URLs and the learning journal.
-  const navigate: Navigate = (page, target) => {
-    if (typeof window !== 'undefined') {
-      const { history } = window;
-      history.replaceState({ ...history.state, grammarFilter: { query, section } }, '');
-    }
-    go(page, target);
-  };
+  // The list and the reader share a mounted screen, including on Back and Forward.
+  useEffect(() => {
+    const restore = () => setFilter(initialFilter());
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, []);
+  useEffect(() => {
+    const saved = initialFilter();
+    if (saved.query === query && saved.section === section) return;
+    const { history } = window;
+    history.replaceState({ ...history.state, grammarFilter: { query, section } }, '');
+  }, [query, section]);
   const results = useMemo(() => searchGrammar(query, section), [query, section]);
   const selected = id && grammarEntry(id);
   const filtered = Boolean(section || query.trim());

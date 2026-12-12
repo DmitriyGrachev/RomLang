@@ -3,8 +3,8 @@ import { register } from 'node:module';
 import test from 'node:test';
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { lessonChapterId, navPage, pageHref, readLocation } from '../app/shell/routing.ts';
-import { deepChapterMap } from '../lib/course/deep.ts';
+import { lessonChapterId, navPage, pageHref, readLocation, writeLocation, type Location } from '../app/shell/routing.ts';
+import { deepChapterMap, deepChapters } from '../lib/course/deep.ts';
 import { grammarEntry, grammarSections, searchGrammar } from '../lib/course/grammar-tables/catalog.ts';
 import { mount } from './fixtures/lesson-hook-harness.mjs';
 
@@ -62,6 +62,18 @@ test('grammar search covers forms, chapters and terms with accents or plain text
   }
 });
 
+test('chapter codes only return tables from that chapter, including unlinked chapters', () => {
+  for (const chapter of deepChapters) {
+    const expected = articles.filter(article => article.chapterId === chapter.id);
+    for (const query of [chapter.id, chapter.id.slice(2), ' ' + chapter.id.toLowerCase() + ' ']) {
+      assert.deepEqual(searchGrammar(query).map(entry => entry.article), expected, query);
+    }
+  }
+  assert.deepEqual(searchGrammar('G.A1.20'), []);
+  assert.deepEqual(searchGrammar('A1.01', 'Числительные'), []);
+  assert.deepEqual(searchGrammar('G.B2.99'), []);
+});
+
 type Element = ReactElement<{
   href?: string;
   children?: ReactNode;
@@ -112,33 +124,83 @@ test('reference opens a searchable list, preserves filters on return and handles
   assert.match(renderToStaticMarkup(render('missing')), /Такой статьи нет/);
 });
 
-test('returning from practice restores the query and section after the screen unmounts', t => {
+function visitTables(t: import('node:test').TestContext) {
+  const events = new EventTarget();
+  const entries: { state: unknown; location: Location }[] = [
+    { state: { from: { page: 'reference' } }, location: { page: 'grammar-tables' } },
+  ];
+  let cursor = 0;
   const history = {
-    state: { from: { page: 'reference' } },
-    replaceState(value: { from: { page: string } }) { this.state = value; },
+    get state() { return entries[cursor].state; },
+    replaceState(value: unknown) { entries[cursor].state = value; },
+    pushState(state: unknown, _title: string, href?: string | URL | null) {
+      entries.splice(++cursor, Infinity, { state, location: readLocation(String(href)) });
+    },
   };
-  Object.defineProperty(globalThis, 'window', { configurable: true, value: { history } });
-  t.after(() => { Reflect.deleteProperty(globalThis, 'window'); });
-  const navigate = t.mock.fn();
-  const view = mount();
-  const list = () => view.render(GrammarTablesPage, { navigate });
-  elements(list()).find(el => el.type === 'input')!.props.onChange!({ target: { value: 'sunteti' } });
-  elements(list()).find(el => el.type === 'select')!.props.onChange!({ target: { value: 'Глаголы и спряжения' } });
-  const before = renderToStaticMarkup(list());
-  const click = { button: 0, preventDefault() {} };
-  elements(list()).find(el => el.props.href?.endsWith('id=verbs-fi'))!.props.onClick!(click);
-  history.state = { from: { page: 'grammar-tables' } };
-  const detail = view.render(GrammarTablesPage, { id: 'verbs-fi', navigate });
-  const article = elements(detail).find(el => typeof el.type === 'function')!;
-  const rendered = view.render(article.type, article.props);
-  elements(rendered).find(el => el.props.href?.includes('deep-practice'))!.props.onClick!(click);
-  assert.deepEqual(navigate.mock.calls.at(-1)?.arguments, ['deep-practice', 'G.A1.01']);
-  assert.equal(history.state.from.page, 'grammar-tables');
-  view.unmount();
-  const restored = mount();
-  t.after(() => restored.unmount());
-  assert.match(renderToStaticMarkup(restored.render(GrammarTablesPage, { navigate, id: 'verbs-fi' })), /К результатам/);
-  assert.equal(renderToStaticMarkup(restored.render(GrammarTablesPage, { navigate })), before);
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: Object.assign(events, { history }) });
+  let screen = mount();
+  t.after(() => { screen.unmount(); Reflect.deleteProperty(globalThis, 'window'); });
+  const navigate = (page: string, id?: string) =>
+    writeLocation(history, entries[cursor].location, { page, id }, null);
+  const render = () => {
+    const tree = screen.render(GrammarTablesPage, { navigate, id: entries[cursor].location.id });
+    screen.commit();
+    return tree;
+  };
+  const change = (type: 'input' | 'select', value: string) => {
+    elements(render()).find(el => el.type === type)!.props.onChange!({ target: { value } });
+    render();
+  };
+  const click = (href: string) => {
+    const tree = render();
+    const links = elements(tree);
+    const article = links.find(el => 'article' in el.props);
+    if (article) links.push(...elements(screen.render(article.type, article.props)));
+    links.find(el => el.props.href === href)!.props.onClick!({ button: 0, preventDefault() {} });
+  };
+  const traverse = (step: number) => {
+    cursor += step;
+    events.dispatchEvent(new Event('popstate'));
+    return renderToStaticMarkup(render());
+  };
+  return {
+    render, change, click, traverse, history,
+    current: () => entries[cursor].location,
+    remount: () => { screen.unmount(); screen = mount(); },
+  };
+}
+
+test('returning from practice restores the query and section after the screen unmounts', t => {
+  const visit = visitTables(t);
+  visit.change('input', 'sunteti');
+  visit.change('select', 'Глаголы и спряжения');
+  const before = renderToStaticMarkup(visit.render());
+  visit.click('?page=grammar-tables&id=verbs-fi');
+  visit.click('?page=deep-practice&id=G.A1.01');
+  assert.deepEqual(visit.current(), { page: 'deep-practice', id: 'G.A1.01' });
+  assert.deepEqual(visit.history.state, { from: { page: 'grammar-tables', id: 'verbs-fi' } });
+  visit.remount();
+  assert.match(visit.traverse(-1), /К результатам/);
+  visit.click('?page=grammar-tables');
+  assert.equal(renderToStaticMarkup(visit.render()), before);
+});
+
+test('each history entry owns its filters across repeated Back and Forward without unmounting', t => {
+  const visit = visitTables(t);
+  visit.change('input', 'suntem');
+  visit.change('select', 'Глаголы и спряжения');
+  const first = renderToStaticMarkup(visit.render());
+  visit.click('?page=grammar-tables&id=verbs-fi');
+  visit.click('?page=grammar-tables');
+  visit.change('select', 'Артикли, падежи и согласование');
+  visit.change('input', 'cărți');
+  const second = renderToStaticMarkup(visit.render());
+  assert.notEqual(first, second);
+  assert.match(visit.traverse(-1), /К результатам/);
+  assert.equal(visit.traverse(-1), first);
+  visit.traverse(1);
+  assert.equal(visit.traverse(1), second);
+  assert.equal(visit.traverse(-2), first);
 });
 
 test('every rendered table has headings, a translation, a textbook link and a practice link', t => {

@@ -90,7 +90,9 @@ export function writeLocation(
     const changedLevel = from.page === 'course' && to.page === 'course' && from.id !== to.id;
     history.replaceState(changedLevel ? withPathReturn(history.state) : history.state, '', href);
   } else {
-    history.pushState({ from }, '', href);
+    const grammarFilter = from.page === 'grammar-tables' && to.page === 'grammar-tables'
+      ? history.state?.grammarFilter : undefined;
+    history.pushState(grammarFilter ? { from, grammarFilter } : { from }, '', href);
   }
 }
 

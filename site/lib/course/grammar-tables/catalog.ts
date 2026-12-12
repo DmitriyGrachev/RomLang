@@ -38,6 +38,12 @@ export function grammarEntry(id: string) {
 
 export function searchGrammar(query: string, section = '') {
   const input = query.slice(0, 200);
+  const code = /^(?:G\.)?([AB]\d\.\d+)$/i.exec(input.trim())?.[1];
+  if (code) {
+    const id = 'G.' + code.toUpperCase();
+    return index.filter(entry => entry.article.chapterId === id && (!section || section === entry.section))
+      .map(entry => ({ ...entry, score: 1, match: '' }));
+  }
   const phrase = fold(input);
   const joined = normalizeCourseSearch(input).includes('-');
   const accented = /[ăâîșț]/iu.test(input) ? input.trim().toLocaleLowerCase('ro') : '';
