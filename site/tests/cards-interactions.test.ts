@@ -11,6 +11,8 @@ import {mount} from './fixtures/lesson-hook-harness.mjs';
 register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true, cardsInteractions: true}});
 const {default: CardsView} = await import('../app/components/CardsView.tsx');
 
+const {default: LexiconUsage} = await import('../app/components/LexiconUsage.tsx');
+
 type Element = ReactElement<{
   children?: ReactNode; htmlFor?: string; id?: string;
   className?: string; value?: string; open?: boolean;
@@ -57,6 +59,10 @@ test('switching from new words to saved written recall resumes that round after 
     collectCards([], snapshot.customCards), Date.now());
   storage.set(defaultKey, JSON.stringify(legacy));
   const learning = {
+    send: (type: string, payload: Record<string, unknown>) => ({
+      type, id: 'check-reveal', at: new Date().toISOString(),
+      payload: {...payload, source: 'checked', result: {correct:false, canonical:'nume'}},
+    }),
     accountScope, snapshot, status: 'saved', whenQueued: async () => true, receipts: async () => [],
   } as unknown as Learning;
   let id: string | undefined;
@@ -150,4 +156,7 @@ test('switching from new words to saved written recall resumes that round after 
   assert(elements(resumed).some(node => node.props.id === 'cards-answer'));
   assert(elements(resumed).some(node => typeof node.props.children === 'string' &&
     node.props.children.startsWith('Продолжаем сохранённый подход.')));
+  assert.equal(elements(resumed).some(node => node.type === LexiconUsage), false);
+  click(resumed, 'Показать ответ');
+  assert.equal(elements(screen.render()).some(node => node.type === LexiconUsage), true);
 });

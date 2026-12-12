@@ -6166,7 +6166,7 @@
     {
       "id": "B2.d064",
       "word": "ambiguitate",
-      "stress": "am-bi-gui-TA-te",
+      "stress": "am-bi-gu-i-TA-te",
       "ru": "двусмысленность, возможность разных прочтений",
       "en": "ambiguity",
       "pos": "существительное, женский род",
@@ -6323,7 +6323,7 @@
       "stress": "a-DI-că",
       "ru": "то есть; вводит уточнение или переформулировку",
       "en": "that is, in other words",
-      "pos": "союз / разговорный маркер",
+      "pos": "наречие",
       "forms": "неизменяемое",
       "examples": [
         {
@@ -6331,8 +6331,8 @@
           "ru": "Я приду позже, то есть после встречи."
         },
         {
-          "ro": "Când spui „curând”, adică astăzi sau mâine?",
-          "ru": "Когда ты говоришь «скоро», то есть сегодня или завтра?"
+          "ro": "Ne vedem peste două zile, adică joi.",
+          "ru": "Увидимся через два дня, то есть в четверг."
         }
       ],
       "productive": "adică, mai exact...",
@@ -6345,12 +6345,12 @@
       "stress": "PĂI",
       "ru": "ну, так; разговорное введение ответа по контексту",
       "en": "well, then",
-      "pos": "разговорный маркер",
+      "pos": "междометие (разговорное)",
       "forms": "неизменяемое; значение зависит от контекста",
       "examples": [
         {
           "ro": "Păi, putem verifica înainte de a decide.",
-          "ru": "Ну, можно проверить перед решением."
+          "ru": "Ну, мы можем проверить, прежде чем решать."
         },
         {
           "ro": "Păi tocmai asta încercam să explic.",
@@ -6584,7 +6584,7 @@
     {
       "id": "B2.d083",
       "word": "automatizare",
-      "stress": "au-to-ma-ti-ZA-re",
+      "stress": "a-u-to-ma-ti-ZA-re",
       "ru": "автоматизация процесса или этапа",
       "en": "automation",
       "pos": "существительное, женский род",
@@ -7002,7 +7002,7 @@
     {
       "id": "B2.d102",
       "word": "autocorectare",
-      "stress": "au-to-co-rec-TA-re",
+      "stress": "a-u-to-co-rec-TA-re",
       "ru": "самостоятельное исправление своей ошибки",
       "en": "self-correction",
       "pos": "существительное, женский род",

@@ -2,7 +2,7 @@
 // Usage: node --experimental-strip-types scripts/validate-lexicon.mjs [--dir <lexicon dir>]
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {POS_LABEL, POS_PLACEHOLDER, cardHoldsForm, lexiconForms} from '../lib/course/lexicon.ts';
+import {POS_LABEL, POS_PLACEHOLDER, cardHoldsForm, lexiconForms, lexiconSense} from '../lib/course/lexicon.ts';
 import {LEVELS, isSingleWord, lemmaKey, loadBaseDictionary, loadDeepChapters, loadLexiconFiles, plain} from './lexicon-shared.mjs';
 
 export const POS = ['noun', 'verb', 'adj', 'adv', 'pron', 'num', 'prep', 'conj', 'interj', 'part', 'expr'];
@@ -121,11 +121,40 @@ export function checkStress(entry, error) {
   }
 }
 
+function validateUsage(entry, error) {
+  if (!nonEmpty(entry.example?.ro) || !nonEmpty(entry.example?.ru)) error('missing example.ro / example.ru');
+  else {
+    if (!latin.test(entry.example.ro) || cyrillic.test(entry.example.ro)) error('example.ro must be Romanian (Latin script only)');
+    if (!cyrillic.test(entry.example.ru)) error('example.ru must be a Russian translation');
+  }
+  if (nonEmpty(entry.ru)) {
+    if (!cyrillic.test(entry.ru)) error('ru must be Russian');
+    if (entry.ru.split(';').length > 3) error('ru: at most 3 meanings separated by «; »');
+  }
+  if (entry.note !== undefined && !nonEmpty(entry.note)) error('note must be non-empty when present');
+  // Spelling.
+  for (const text of romanianFields(entry)) {
+    if (/[şţŞŢ]/u.test(text)) error(`cedilla ş/ţ in «${text}»; use comma-below ș/ț`);
+    if (cyrillic.test(text)) error(`Cyrillic inside a Romanian field «${text}»`);
+    for (const problem of checkAcircumflex(stripAcute(text))) error(problem);
+  }
+  if (entry.lemma !== entry.lemma.normalize('NFC').trim()) error('lemma is not NFC-trimmed');
+  if (/^a\s/i.test(entry.lemma) && entry.pos === 'verb') error('verb lemma is written without «a»');
+
+  for (const problem of checkAcutePlacement(entry.stress ?? '')) error(problem);
+  checkStress(entry, error);
+  checkGrammarFields(entry, error);
+  if (entry.example?.ro && !exampleContains(entry)) error(`example «${entry.example.ro}» does not contain the lemma or one of its forms`);
+}
+
 function checkGrammarFields(entry, error) {
   const {pos} = entry;
   const required = (field, ok) => { if (!ok) error(`${pos} needs a valid «${field}» block`); };
   if (pos === 'noun') {
     const n = entry.noun;
+    if (n?.singularOnly !== undefined && (n.singularOnly !== true || n.uncountable !== true || n.plural !== '')) {
+      error('singularOnly needs an uncountable noun without a plural');
+    }
     required('noun', n && GENDERS.includes(n.gender) && (n.uncountable === true || nonEmpty(n.plural)) && nonEmpty(n.definite) && (n.uncountable === undefined || n.uncountable === true));
   } else if (entry.noun) error('«noun» is allowed only for nouns');
   if (pos === 'verb') {
@@ -179,7 +208,7 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
       // A card matches the entry when its word is the lemma or one of the entry's own forms.
       const cardMatches = (card, role) => {
         if (lemmaKey(card.word) === lemmaKey(entry.lemma)) return true;
-        if (cardHoldsForm(card.word, entry)) { infos.push(`${label}: ${role} card ${card.id} holds form «${card.word}» of lemma «${entry.lemma}»`); return true; }
+        if (cardHoldsForm(card.word, lexiconSense(entry, card.id))) { infos.push(`${label}: ${role} card ${card.id} holds form «${card.word}» of lemma «${entry.lemma}»`); return true; }
         return false;
       };
       entries.push({...entry, file: stem});
@@ -191,16 +220,6 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
       if (!THEMES.includes(entry.theme)) error(`theme «${entry.theme}» is not in the closed list`);
       if (fileLevel && entry.level !== fileLevel) error(`level «${entry.level}» does not match the file ${fileLevel}`);
       for (const field of ['id', 'lemma', 'stress', 'ru']) if (!nonEmpty(entry[field])) error(`missing «${field}»`);
-      if (!nonEmpty(entry.example?.ro) || !nonEmpty(entry.example?.ru)) error('missing example.ro / example.ru');
-      else {
-        if (!latin.test(entry.example.ro) || cyrillic.test(entry.example.ro)) error('example.ro must be Romanian (Latin script only)');
-        if (!cyrillic.test(entry.example.ru)) error('example.ru must be a Russian translation');
-      }
-      if (nonEmpty(entry.ru)) {
-        if (!cyrillic.test(entry.ru)) error('ru must be Russian');
-        if (entry.ru.split(';').length > 3) error('ru: at most 3 meanings separated by «; »');
-      }
-      if (entry.note !== undefined && !nonEmpty(entry.note)) error('note must be non-empty when present');
       if (entry.chapterIds !== undefined) {
         if (!Array.isArray(entry.chapterIds) || !entry.chapterIds.every(nonEmpty)) error('chapterIds must be an array of strings');
         else if (chapterIds) for (const id of entry.chapterIds) if (!chapterIds.has(id)) error(`unknown chapter ${id}`);
@@ -264,22 +283,24 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
         plainLemmas.set(`${plain(lemmaKey(entry.lemma))}|${entry.pos}`, {id: entry.id, lemma: entry.lemma});
       }
 
-      // Spelling.
-      for (const text of romanianFields(entry)) {
-        if (/[şţŞŢ]/u.test(text)) error(`cedilla ş/ţ in «${text}»; use comma-below ș/ț`);
-        if (cyrillic.test(text)) error(`Cyrillic inside a Romanian field «${text}»`);
-        for (const problem of checkAcircumflex(stripAcute(text))) error(problem);
+      validateUsage(entry, error);
+      if (entry.cardSenses !== undefined) {
+        if (!entry.cardSenses || typeof entry.cardSenses !== 'object' || Array.isArray(entry.cardSenses)) {
+          return error('cardSenses must be a mapping of linked cards');
+        }
+        for (const [id, sense] of Object.entries(entry.cardSenses)) {
+          if (!Array.isArray(entry.alsoIds) || !entry.alsoIds.includes(id)) error('unlinked sense ' + id);
+          if (!sense || !POS.includes(sense.pos) || !nonEmpty(sense.ru) ||
+            Object.keys(sense).some(key => !['pos','ru','example','note','noun','verb','adj'].includes(key))) {
+            error('invalid sense ' + id);
+            continue;
+          }
+          validateUsage(lexiconSense(entry, id), message => error(id + ': ' + message));
+        }
       }
-      if (entry.lemma !== entry.lemma.normalize('NFC').trim()) error('lemma is not NFC-trimmed');
-      if (/^a\s/i.test(entry.lemma) && entry.pos === 'verb') error('verb lemma is written without «a»');
-
-      for (const problem of checkAcutePlacement(entry.stress ?? '')) error(problem);
-      checkStress(entry, error);
-      checkGrammarFields(entry, error);
-      if (entry.example?.ro && !exampleContains(entry)) error(`example «${entry.example.ro}» does not contain the lemma or one of its forms`);
     });
   }
-  if (enrichedCount) warnings.unshift(`${enrichedCount} enrichment entries: ru/example/level/theme kept only in the lexicon (cards keep their own; only empty stress, pos and forms are filled)`);
+  if (enrichedCount) warnings.unshift(`${enrichedCount} enrichment entries: original cards retain their translations and examples alongside the separate dictionary notes`);
   return {errors, warnings, warningKinds, infos, entries};
 }
 

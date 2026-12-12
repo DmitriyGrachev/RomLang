@@ -51,7 +51,7 @@ test('enrichment never overwrites fields that already have a value', () => {
   const [merged] = mergeLexicon([existing], [oras]);
   assert.deepEqual(merged, {
     ...existing, level: 'A1', theme: 'city-transport', lexGrammar: 'oráș · ср. р. · мн. ч. orașe',
-    lexLemma: 'oraș', lexiconId: 'T.1',
+    lexLemma: 'oraș', lexiconId: 'T.1', lexExample: oras.example, lexTranslation: oras.ru,
   });
 });
 
@@ -88,7 +88,7 @@ test('compact grammar covers stress, number, irregular person availability and a
   assert.equal(formatLexiconGrammar(casa), 'cásă · ж. р. · мн. ч. case');
   assert.equal(formatLexiconGrammar({
     ...casa, noun: { ...casa.noun!, plural: '', uncountable: true },
-  }), 'cásă · ж. р. · нет мн. ч.');
+  }), 'cásă · ж. р. · обычно в ед. ч.');
   assert.equal(formatLexiconGrammar({
     ...verb, verb: { ...verb.verb!, reflexive: 'și' },
   }), 'desená · I спр. · și · eu îmi desenez, el își desenează · прич. desenat');

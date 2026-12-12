@@ -821,8 +821,8 @@
       "definite": "coșul"
     },
     "example": {
-      "ro": "Am un coș cu mâncare pentru picnic.",
-      "ru": "У меня корзина с едой для пикника."
+      "ro": "Unde e coșul de gunoi?",
+      "ru": "Где мусорное ведро?"
     },
     "chapterIds": [
       "G.A1.11"
@@ -1000,8 +1000,8 @@
       "participle": "etichetat"
     },
     "example": {
-      "ro": "Etichetez cutia cu adresa ta.",
-      "ru": "Я наклеиваю на коробку этикетку с твоим адресом."
+      "ro": "Etichetez borcanele cu dulceață.",
+      "ru": "Я наклеиваю этикетки на банки с вареньем."
     },
     "note": "Глагол a eticheta и существительное eticheta («этикетка» с определённым артиклем) пишутся одинаково."
   },
@@ -2436,8 +2436,8 @@
     "level": "A1",
     "theme": "numbers-measure",
     "example": {
-      "ro": "După unu vine doi.",
-      "ru": "После единицы идёт двойка."
+      "ro": "Număr de la zero la zece: zero, unu, doi, trei, patru, cinci, șase, șapte, opt, nouă, zece.",
+      "ru": "Я считаю от нуля до десяти: ноль, один, два, три, четыре, пять, шесть, семь, восемь, девять, десять."
     },
     "note": "Перед существительным: un băiat, o fată. Для часа: ora unu.",
     "chapterIds": [

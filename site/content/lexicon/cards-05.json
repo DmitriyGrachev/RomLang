@@ -37,7 +37,7 @@
       "ro": "Spăl vasele după masă.",
       "ru": "Я мою посуду после еды."
     },
-    "note": "Русское «посуда» — это мн. ч. vase (a spăla vasele); ед. ч. vas — «сосуд, ёмкость»."
+    "note": "Un vas de sticlă — «стеклянный сосуд». В сочетании a spăla vasele («мыть посуду») употребляется множественное число."
   },
   {
     "id": "A1.d056",
@@ -128,7 +128,7 @@
     "level": "A1",
     "theme": "feelings-character",
     "verb": {
-      "conjugation": "III",
+      "conjugation": "II",
       "eu": "vreau",
       "el": "vrea",
       "participle": "vrut"
@@ -137,7 +137,7 @@
       "ro": "Vreau apă.",
       "ru": "Я хочу воды."
     },
-    "note": "Неправильный глагол, группа условна. Vreau + să + личная форма: Vreau să plec — «Я хочу уйти»."
+    "note": "Неправильный глагол. Vreau să plec — «Я хочу уйти». После să глагол ставится в личной форме."
   },
   {
     "id": "A1.d2071",
@@ -149,15 +149,14 @@
     "theme": "nature-weather",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "vremea",
-      "uncountable": true
+      "plural": "vremuri",
+      "definite": "vremea"
     },
     "example": {
       "ro": "Cum este vremea?",
       "ru": "Какая погода?"
     },
-    "note": "Мн. ч. vremuri — «времена, эпоха». Обычное «время» — timp; vreme — «пора»: e vremea să plecăm."
+    "note": "В значении «погода» употребляется в единственном числе. Pe vremuri — «в былые времена», e vremea să plecăm — «нам пора уходить»."
   },
   {
     "id": "A1.d2051",
@@ -180,7 +179,7 @@
       "ro": "Ceai fără zahăr, vă rog.",
       "ru": "Чай без сахара, пожалуйста."
     },
-    "note": "Мн. ч. zaharuri редко: «виды сахара»."
+    "note": "Zahăr — сахар как продукт. На этикетках zaharuri означает «сахара» (группа углеводов)."
   },
   {
     "id": "A1.d071",
@@ -218,8 +217,8 @@
       "definite": "abonamentul"
     },
     "example": {
-      "ro": "Caut un abonament pentru sală.",
-      "ru": "Я ищу абонемент в зал."
+      "ro": "Mi-am făcut un abonament la sală.",
+      "ru": "Я оформил абонемент в спортзал."
     }
   },
   {
@@ -387,7 +386,7 @@
       "ro": "Cursa de seară este anulată.",
       "ru": "Вечерний рейс отменён."
     },
-    "note": "Причастие a anula, ведёт себя как прилагательное; карточка хранит форму ж. р."
+    "note": "Форма женского рода anulată согласуется с существительным cursă («рейс»). Anulat образовано от глагола a anula."
   },
   {
     "id": "A2.d084",
@@ -429,7 +428,7 @@
       "ro": "Cheia aparține vecinei.",
       "ru": "Ключ принадлежит соседке."
     },
-    "note": "Принадлежность выражается дательным падежом: aparține vecinei, aparține mie."
+    "note": "Кому принадлежит вещь, указывает дательный падеж. Cheia îmi aparține — «Ключ принадлежит мне»."
   },
   {
     "id": "A2.d031",
@@ -451,7 +450,7 @@
     "id": "A2.d2026",
     "lemma": "aprinde",
     "stress": "aprínde",
-    "ru": "зажигать; загораться (a se aprinde)",
+    "ru": "загораться",
     "pos": "verb",
     "level": "A2",
     "theme": "home",
@@ -459,13 +458,14 @@
       "conjugation": "III",
       "eu": "aprind",
       "el": "aprinde",
-      "participle": "aprins"
+      "participle": "aprins",
+      "reflexive": "se"
     },
     "example": {
       "ro": "Becul din hol nu se aprinde.",
       "ru": "Лампочка в коридоре не загорается."
     },
-    "note": "A aprinde — «зажигать, включать (свет)»; a se aprinde — «загораться, включаться», как в карточке."
+    "note": "A se aprinde — загораться. A aprinde lumina — включать свет. Aprind lumina. — Я включаю свет. Lumina se aprinde. — Свет загорается."
   },
   {
     "id": "A2.d048",
@@ -490,7 +490,25 @@
       "ro": "O să aștept la intrare.",
       "ru": "Я буду ждать у входа."
     },
-    "note": "Ждать кого/что — без предлога: a aștepta autobuzul."
+    "note": "Aștept autobuzul — «Я жду автобус». O aștept pe Ana — «Я жду Ану». Возвратная форма выражает предположение или ожидание события. Mă aștept la o întârziere — «Я ожидаю задержки».",
+    "cardSenses": {
+      "ACA.B1.02.w5": {
+        "pos": "verb",
+        "ru": "ожидать, предполагать",
+        "verb": {
+          "conjugation": "I",
+          "eu": "aștept",
+          "el": "așteaptă",
+          "participle": "așteptat",
+          "reflexive": "se"
+        },
+        "example": {
+          "ro": "Mă aștept la o întârziere.",
+          "ru": "Я ожидаю задержки."
+        },
+        "note": "A se aștepta la ceva — ожидать чего-либо. Когда речь о том, что кто-то ждёт автобус, говорят a aștepta autobuzul."
+      }
+    }
   },
   {
     "id": "A2.d033",
@@ -538,8 +556,8 @@
       "definite": "becul"
     },
     "example": {
-      "ro": "Becul din hol nu se aprinde.",
-      "ru": "Лампочка в коридоре не загорается."
+      "ro": "Trebuie să schimb becul din bucătărie.",
+      "ru": "Мне нужно заменить лампочку на кухне."
     }
   },
   {
@@ -662,8 +680,8 @@
       "definite": "cererea"
     },
     "example": {
-      "ro": "Am trimis o cerere prin formular.",
-      "ru": "Я отправил заявку через форму."
+      "ro": "Am depus o cerere la primărie.",
+      "ru": "Я подал заявление в мэрию."
     }
   },
   {
@@ -751,8 +769,8 @@
       "definite": "confirmarea"
     },
     "example": {
-      "ro": "Aștept o confirmare prin mesaj.",
-      "ru": "Я жду подтверждение сообщением."
+      "ro": "Aștept confirmarea rezervării prin e-mail.",
+      "ru": "Я жду подтверждения бронирования по электронной почте."
     }
   },
   {
@@ -800,7 +818,7 @@
       "ro": "Vă rog să trimiteți o copie a facturii.",
       "ru": "Пожалуйста, пришлите копию счёта."
     },
-    "note": "Мн. ч. copii совпадает с мн. ч. слова copil («дети»): смысл ясен из контекста."
+    "note": "На письме обе формы выглядят одинаково. Различайте по ударению — cópii («копии») и copíi («дети», от copil)."
   },
   {
     "id": "A2.d034",
@@ -948,7 +966,7 @@
   {
     "id": "A2.d103",
     "lemma": "destinație",
-    "stress": "destinațíe",
+    "stress": "destináție",
     "ru": "пункт назначения",
     "pos": "noun",
     "level": "A2",
@@ -959,8 +977,8 @@
       "definite": "destinația"
     },
     "example": {
-      "ro": "Care este destinația călătoriei?",
-      "ru": "Какой пункт назначения поездки?"
+      "ro": "Te sun când ajung la destinație.",
+      "ru": "Я позвоню тебе, когда доберусь до места назначения."
     }
   },
   {
@@ -994,7 +1012,7 @@
       "A2.d2073"
     ],
     "lemma": "durea",
-    "stress": "duréa",
+    "stress": "dureá",
     "ru": "болеть",
     "pos": "verb",
     "level": "A2",
@@ -1010,7 +1028,7 @@
       "ro": "Mă doare mâna stângă.",
       "ru": "У меня болит левая рука."
     },
-    "note": "Подлежащее — то, что болит; человек стоит в винительном: mă doare capul — «у меня болит голова». 3 л. мн. ч.: mă dor picioarele. Группа условна, глагол неправильный. Личный глагол с подлежащим в 3-м лице: capul mă doare, picioarele mă dor."
+    "note": "Глагол согласуется с тем, что болит. Mă doare capul — «У меня болит голова». Mă dor picioarele — «У меня болят ноги». Местоимение mă стоит в винительном падеже."
   },
   {
     "id": "A2.d2087",
@@ -1299,7 +1317,7 @@
       "ro": "Nu mă grăbesc, am timp.",
       "ru": "Я не тороплюсь, у меня есть время."
     },
-    "note": "Переходное a grăbi («ускорять») встречается редко."
+    "note": "Mă grăbesc — «Я тороплюсь». Без se можно сказать, что кто-то торопит другого человека. Nu mă grăbi! — «Не торопи меня!»"
   },
   {
     "id": "A2.d2054",
@@ -1353,7 +1371,7 @@
       "A2.d2049"
     ],
     "lemma": "ieftin",
-    "stress": "ieftín",
+    "stress": "iéftin",
     "ru": "дешёвый; недорогой",
     "pos": "adj",
     "level": "A2",
@@ -1415,7 +1433,7 @@
     "id": "A2.d003",
     "lemma": "îmbrăca",
     "stress": "îmbrăcá",
-    "ru": "одеваться; одевать",
+    "ru": "одеваться",
     "pos": "verb",
     "level": "A2",
     "theme": "people",
@@ -1423,13 +1441,14 @@
       "conjugation": "I",
       "eu": "îmbrac",
       "el": "îmbracă",
-      "participle": "îmbrăcat"
+      "participle": "îmbrăcat",
+      "reflexive": "se"
     },
     "example": {
       "ro": "Mă îmbrac după micul dejun.",
       "ru": "Я одеваюсь после завтрака."
     },
-    "note": "A se îmbrăca — «одеваться»; a îmbrăca pe cineva — «одевать кого-то». Чередование ă в форме eu/el: îmbrac, îmbracă."
+    "note": "A se îmbrăca — одеваться. A îmbrăca pe cineva — одевать кого-либо. Mă îmbrac. — Я одеваюсь. Îl îmbrac pe copil. — Я одеваю ребёнка."
   },
   {
     "id": "A2.d2099",
@@ -1475,9 +1494,6 @@
   },
   {
     "id": "A2.d050",
-    "alsoIds": [
-      "A2.d2077"
-    ],
     "lemma": "început",
     "stress": "începút",
     "ru": "начало",
@@ -1490,8 +1506,8 @@
       "definite": "începutul"
     },
     "example": {
-      "ro": "La început nu am înțeles ora.",
-      "ru": "Вначале я не понял время."
+      "ro": "La început nu am înțeles întrebarea.",
+      "ru": "Сначала я не понял вопроса."
     },
     "note": "La început — «вначале». Совпадает с причастием глагола a începe."
   },
@@ -1518,8 +1534,8 @@
       "definite": "întârzierea"
     },
     "example": {
-      "ro": "Trimit mesajul cu întârziere.",
-      "ru": "Я отправляю сообщение с опозданием."
+      "ro": "Trenul a sosit cu o întârziere de zece minute.",
+      "ru": "Поезд прибыл с опозданием на десять минут."
     },
     "note": "Cu întârziere — «с опозданием»."
   },
@@ -1530,7 +1546,7 @@
     ],
     "lemma": "întoarce",
     "stress": "întoárce",
-    "ru": "возвращаться; поворачивать",
+    "ru": "возвращаться; поворачиваться",
     "pos": "verb",
     "level": "A2",
     "theme": "travel",
@@ -1538,7 +1554,8 @@
       "conjugation": "III",
       "eu": "întorc",
       "el": "întoarce",
-      "participle": "întors"
+      "participle": "întors",
+      "reflexive": "se"
     },
     "example": {
       "ro": "M-am întors acasă pentru telefon.",
@@ -1641,7 +1658,7 @@
       "ro": "Țin biletul în mâna dreaptă.",
       "ru": "Я держу билет в правой руке."
     },
-    "note": "Mână — и «рука», и «кисть»; нога — picior."
+    "note": "Mână может обозначать всю руку или только кисть. A se spăla pe mâini — «мыть руки»."
   },
   {
     "id": "A2.d047",
@@ -1650,7 +1667,7 @@
     ],
     "lemma": "muta",
     "stress": "mutá",
-    "ru": "переносить; перемещать; переезжать",
+    "ru": "переносить; перемещать",
     "pos": "verb",
     "level": "A2",
     "theme": "time-calendar",
@@ -1664,7 +1681,25 @@
       "ro": "Putem muta întâlnirea pe joi?",
       "ru": "Можно перенести встречу на четверг?"
     },
-    "note": "A muta întâlnirea de marți pe joi — «перенести встречу со вторника на четверг»; a se muta — «переезжать»."
+    "note": "A muta întâlnirea de marți pe joi — «перенести встречу со вторника на четверг»; a se muta — «переезжать».",
+    "cardSenses": {
+      "ACA.A2.01.w1": {
+        "pos": "verb",
+        "ru": "переезжать, переселяться",
+        "verb": {
+          "conjugation": "I",
+          "eu": "mut",
+          "el": "mută",
+          "participle": "mutat",
+          "reflexive": "se"
+        },
+        "example": {
+          "ro": "Ne mutăm la Brașov în iunie.",
+          "ru": "В июне мы переезжаем в Брашов."
+        },
+        "note": "Mă mut — я переезжаю. Mut masa — я передвигаю стол."
+      }
+    }
   },
   {
     "id": "A2.d2004",
@@ -1704,10 +1739,10 @@
       "definite": "obiceiul"
     },
     "example": {
-      "ro": "Am obiceiul să merg pe jos după lucru.",
-      "ru": "У меня привычка гулять пешком после работы."
+      "ro": "De obicei merg pe jos la serviciu.",
+      "ru": "Обычно я хожу на работу пешком."
     },
-    "note": "De obicei — «обычно»."
+    "note": "Am obiceiul să… — «У меня есть привычка…»."
   },
   {
     "id": "A2.d108",
@@ -1722,14 +1757,14 @@
     "theme": "body-health",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "oboseala",
-      "uncountable": true
+      "plural": "oboseli",
+      "definite": "oboseala"
     },
     "example": {
-      "ro": "După călătorie am simțit multă oboseală.",
-      "ru": "После поездки я почувствовал сильную усталость."
-    }
+      "ro": "Am adormit imediat de oboseală.",
+      "ru": "От усталости я сразу уснул."
+    },
+    "note": "Когда говорят о состоянии усталости, обычно употребляют единственное число."
   },
   {
     "id": "A2.d007",
@@ -1769,7 +1804,8 @@
     "example": {
       "ro": "Prefer să mă odihnesc acasă.",
       "ru": "Я предпочитаю отдыхать дома."
-    }
+    },
+    "note": "Mă odihnesc — «Я отдыхаю». С прямым дополнением глагол означает «дать отдых». Îmi odihnesc ochii — «Я даю глазам отдохнуть»."
   },
   {
     "id": "A2.d062",

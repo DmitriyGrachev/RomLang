@@ -1,7 +1,5 @@
 'use client';
 import {useState,useEffect,useSyncExternalStore} from 'react';
-import {createLearningSync,v1LearningAdapter} from '../../lib/course/sync';
-import {createLearningSyncV2} from '../../lib/course/client-sync-v2';
 import {activeCheckpointReceiptIds,createLearningCache} from '../../lib/course/learning-cache';
 import {createLearningTransport} from '../../lib/course/learning-transport';
 import {createBrowserRecovery} from '../../lib/course/recovery';
@@ -29,7 +27,13 @@ export function useLearning(accountScope:string|null=null){
  // The course catalog is several megabytes, so it is downloaded after the first paint.
  // Until it arrives the facade reports the normal loading state and refuses to record answers.
  const [sync]=useState(()=>createDeferredLearningSync(async()=>{
-  const {catalog}=await import('../../lib/course/data');
+  // Sync imports the coverage material used by replay. Load it with the
+  // catalog, after the first render, without adding a network waterfall.
+  const [{catalog}, {createLearningSync, v1LearningAdapter}, {createLearningSyncV2}] = await Promise.all([
+   import('../../lib/course/data'),
+   import('../../lib/course/sync'),
+   import('../../lib/course/client-sync-v2'),
+  ]);
   const legacy=recoveryFor(accountScope);
   if(accountScope&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('sync')!=='v1'){
    return createLearningSyncV2(createLearningTransport(accountScope),catalog,()=>createLearningCache(window.indexedDB,accountScope),legacy,

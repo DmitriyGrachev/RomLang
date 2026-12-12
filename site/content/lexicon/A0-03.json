@@ -273,8 +273,8 @@
       "definite": "halba"
     },
     "example": {
-      "ro": "Vă rog, o halbă de bere.",
-      "ru": "Пожалуйста, кружку пива."
+      "ro": "O halbă de bere, vă rog.",
+      "ru": "Кружку пива, пожалуйста."
     }
   },
   {
@@ -658,7 +658,7 @@
     "id": "LX.A0.0222",
     "lemma": "copilă",
     "stress": "copílă",
-    "ru": "девочка; юная девушка",
+    "ru": "девочка; девушка",
     "pos": "noun",
     "level": "A0",
     "theme": "people",
@@ -668,8 +668,8 @@
       "definite": "copila"
     },
     "example": {
-      "ro": "Eram copilă când am venit aici.",
-      "ru": "Я была девочкой, когда приехала сюда."
+      "ro": "Când eram copilă, locuiam aici.",
+      "ru": "В детстве я здесь жила."
     }
   },
   {
@@ -998,8 +998,8 @@
       "definite": "jacheta"
     },
     "example": {
-      "ro": "Am o jachetă albastră.",
-      "ru": "У меня синяя куртка."
+      "ro": "Pot să probez jacheta?",
+      "ru": "Можно примерить куртку?"
     }
   },
   {
@@ -1070,8 +1070,8 @@
       "definite": "sacoșa"
     },
     "example": {
-      "ro": "Pun merele în sacoșă.",
-      "ru": "Я кладу яблоки в пакет."
+      "ro": "Îmi dați o sacoșă, vă rog?",
+      "ru": "Дайте мне пакет, пожалуйста."
     }
   },
   {
@@ -2180,8 +2180,8 @@
       "definite": "croitorul"
     },
     "example": {
-      "ro": "Croitorul îmi face un costum.",
-      "ru": "Портной шьёт мне костюм."
+      "ro": "Duc pantalonii la croitor.",
+      "ru": "Я несу брюки к портному."
     }
   },
   {
@@ -2257,8 +2257,8 @@
       "participle": "tuns"
     },
     "example": {
-      "ro": "Frizerul tunde un băiat.",
-      "ru": "Парикмахер стрижёт мальчика."
+      "ro": "Mă puteți tunde mai scurt?",
+      "ru": "Можете подстричь меня покороче?"
     },
     "note": "A se tunde — стричься."
   },

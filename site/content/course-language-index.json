@@ -2729,14 +2729,16 @@
       "ru": "левая сторона; налево в la stânga",
       "note": "субстантивированная форма, направление. stânga; la stânga; în stânga",
       "scope": "A1.20",
-      "source": "content/A1.json"
+      "source": "content/A1.json",
+      "lemma": "stângă"
     },
     {
       "word": "dreapta",
       "ru": "правая сторона; направо в la dreapta",
       "note": "субстантивированная форма, направление. dreapta; la dreapta; în dreapta",
       "scope": "A1.20",
-      "source": "content/A1.json"
+      "source": "content/A1.json",
+      "lemma": "dreaptă"
     },
     {
       "word": "autobuz",
@@ -3056,10 +3058,10 @@
     {
       "word": "pantalonii",
       "ru": "брюки",
-      "note": "Это форма словарного слова «pantaloni». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: pantaloni; pantalonii; o pereche de pantaloni.",
+      "note": "Это форма словарного слова «pantalon». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: pantaloni; pantalonii; o pereche de pantaloni.",
       "scope": "A1.22",
       "source": "content/A1.json",
-      "lemma": "pantaloni",
+      "lemma": "pantalon",
       "meaningKind": "lemma"
     },
     {
@@ -4120,23 +4122,14 @@
     {
       "word": "teamă",
       "ru": "страх, опасение",
-      "note": "существительное, женский род. o teamă / temeri; teama; mi-e teamă de…",
+      "note": "существительное, женский род. teamă (только ед. ч.); teama; mi-e teamă de…",
       "scope": "A2.06",
       "source": "content/A2.json"
     },
     {
-      "word": "temeri",
-      "ru": "страх, опасение",
-      "note": "Это форма словарного слова «teamă». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: o teamă / temeri; teama; mi-e teamă de….",
-      "scope": "A2.06",
-      "source": "content/A2.json",
-      "lemma": "teamă",
-      "meaningKind": "lemma"
-    },
-    {
       "word": "teama",
       "ru": "страх, опасение",
-      "note": "Это форма словарного слова «teamă». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: o teamă / temeri; teama; mi-e teamă de….",
+      "note": "Это форма словарного слова «teamă». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: teamă (только ед. ч.); teama; mi-e teamă de….",
       "scope": "A2.06",
       "source": "content/A2.json",
       "lemma": "teamă",
@@ -9364,24 +9357,25 @@
       "ru": "данные, сведения во множественном числе",
       "note": "существительное, ж., мн. в этом значении. date; datele; datelor; в другом контексте data = дата",
       "scope": "B1.19",
-      "source": "content/B1.json"
+      "source": "content/B1.json",
+      "lemma": "dată"
     },
     {
       "word": "datele",
-      "ru": "данные, сведения во множественном числе",
-      "note": "Это форма словарного слова «date». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: date; datele; datelor; в другом контексте data = дата.",
+      "ru": "дата; раз; (мн. ч. date) данные",
+      "note": "Это форма словарного слова «dată». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: date; datele; datelor; в другом контексте data = дата.",
       "scope": "B1.19",
       "source": "content/B1.json",
-      "lemma": "date",
+      "lemma": "dată",
       "meaningKind": "lemma"
     },
     {
       "word": "datelor",
-      "ru": "данные, сведения во множественном числе",
-      "note": "Это форма словарного слова «date». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: date; datele; datelor; в другом контексте data = дата.",
+      "ru": "дата; раз; (мн. ч. date) данные",
+      "note": "Это форма словарного слова «dată». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: date; datele; datelor; в другом контексте data = дата.",
       "scope": "B1.19",
       "source": "content/B1.json",
-      "lemma": "date",
+      "lemma": "dată",
       "meaningKind": "lemma"
     },
     {
@@ -11884,14 +11878,14 @@
     {
       "word": "adică",
       "ru": "то есть; вводит уточнение или переформулировку",
-      "note": "союз / разговорный маркер. неизменяемое",
+      "note": "наречие. неизменяемое",
       "scope": "B2.16",
       "source": "content/B2.json"
     },
     {
       "word": "păi",
       "ru": "ну, так; разговорное введение ответа по контексту",
-      "note": "разговорный маркер. неизменяемое; значение зависит от контекста",
+      "note": "междометие (разговорное). неизменяемое; значение зависит от контекста",
       "scope": "B2.16",
       "source": "content/B2.json"
     },
@@ -68607,7 +68601,8 @@
       "ru": "годы",
       "note": "сущ. м. мн.. un an / doi ani; anii",
       "scope": "A1.26",
-      "source": "content/depth-A1.json"
+      "source": "content/depth-A1.json",
+      "lemma": "an"
     },
     {
       "word": "naștere",
@@ -68656,7 +68651,8 @@
       "ru": "брюки",
       "note": "сущ. м. мн.. o pereche de pantaloni; pantalonii",
       "scope": "A1.27",
-      "source": "content/depth-A1.json"
+      "source": "content/depth-A1.json",
+      "lemma": "pantalon"
     },
     {
       "word": "amabil",
@@ -68733,12 +68729,13 @@
       "ru": "посуда",
       "note": "сущ. ср. мн.. un vas / două vase; vasele",
       "scope": "A1.30",
-      "source": "content/depth-A1.json"
+      "source": "content/depth-A1.json",
+      "lemma": "vas"
     },
     {
       "word": "gunoi",
       "ru": "мусор",
-      "note": "сущ. ср.. gunoiul; fără мн. в этом значении",
+      "note": "сущ. ср.. gunoi; gunoiul; обычно ед. ч. в этом значении",
       "scope": "A1.30",
       "source": "content/depth-A1.json"
     },
@@ -68912,8 +68909,8 @@
     },
     {
       "word": "total",
-      "ru": "итог",
-      "note": "сущ./прил.. total / totală; în total",
+      "ru": "итог, общая сумма; общий, итоговый / итог",
+      "note": "сущ./прил.. un total / două totaluri; în total; прил. total / totală",
       "scope": "A1.34",
       "source": "content/depth-A1.json"
     },
@@ -68950,7 +68947,8 @@
       "ru": "овощи",
       "note": "сущ. ж. мн.. o legumă / două legume; legumele",
       "scope": "A1.35",
-      "source": "content/depth-A1.json"
+      "source": "content/depth-A1.json",
+      "lemma": "legumă"
     },
     {
       "word": "zahăr",
@@ -69231,7 +69229,7 @@
     {
       "word": "soare",
       "ru": "солнце",
-      "note": "сущ. ср.. soarele; fără мн. в значении светила",
+      "note": "сущ. м.. un soare / doi sori; soarele; о погоде обычно в ед. ч.",
       "scope": "A1.40",
       "source": "content/depth-A1.json"
     },
@@ -69418,7 +69416,7 @@
     {
       "word": "cinema",
       "ru": "кинотеатр",
-      "note": "сущ. ср.. la cinema; un cinematograf / două cinematografe (здание)",
+      "note": "сущ. ср.. un cinema / două cinemauri; cinemaul; la cinema",
       "scope": "A1.46",
       "source": "content/depth-A1.json"
     },
@@ -70202,59 +70200,64 @@
       "ru": "мама",
       "note": "сущ. ж.р.. o mamă; mame; mama",
       "scope": "A2.25",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "mamă"
     },
     {
       "word": "fratele",
       "ru": "брат",
       "note": "сущ. м.р.. un frate; frați; fratele",
       "scope": "A2.25",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "frate"
     },
     {
       "word": "sora",
       "ru": "сестра",
       "note": "сущ. ж.р.. o soră; surori; sora",
       "scope": "A2.25",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "soră"
     },
     {
       "word": "nunta",
       "ru": "свадьба",
       "note": "сущ. ж.р.. o nuntă; nunți; nunta",
       "scope": "A2.25",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "nuntă"
     },
     {
       "word": "vărul",
       "ru": "двоюродный брат",
       "note": "сущ. м.р.. un văr; veri; vărul",
       "scope": "A2.25",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "văr"
     },
     {
       "word": "locuiesc",
       "ru": "живу",
       "note": "глагол. a locui; locuiesc; locuiește",
       "scope": "A2.25",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a locui"
     },
     {
       "word": "locui",
-      "ru": "живу",
-      "note": "Это форма словарного слова «locuiesc». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a locui; locuiesc; locuiește.",
+      "ru": "жить; проживать",
+      "note": "a locui. Жить в городе — în + город: locuiesc în Cluj.",
       "scope": "A2.25",
       "source": "content/depth-A2.json",
-      "lemma": "locuiesc",
-      "meaningKind": "lemma"
+      "lemma": "a locui"
     },
     {
       "word": "locuiește",
-      "ru": "живу",
-      "note": "Это форма словарного слова «locuiesc». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a locui; locuiesc; locuiește.",
+      "ru": "жить; проживать",
+      "note": "Это форма словарного слова «a locui». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a locui; locuiesc; locuiește.",
       "scope": "A2.25",
       "source": "content/depth-A2.json",
-      "lemma": "locuiesc",
+      "lemma": "a locui",
       "meaningKind": "lemma"
     },
     {
@@ -70262,16 +70265,16 @@
       "ru": "работал",
       "note": "глагол. a lucra; am lucrat",
       "scope": "A2.26",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a lucra"
     },
     {
       "word": "lucra",
-      "ru": "работал",
-      "note": "Это форма словарного слова «lucrat». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a lucra; am lucrat.",
+      "ru": "работать",
+      "note": "a lucra",
       "scope": "A2.26",
       "source": "content/depth-A2.json",
-      "lemma": "lucrat",
-      "meaningKind": "lemma"
+      "lemma": "a lucra"
     },
     {
       "word": "acum",
@@ -70292,14 +70295,16 @@
       "ru": "румынский язык",
       "note": "сущ. ж.р.. limba română; româna",
       "scope": "A2.26",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "română"
     },
     {
       "word": "bucur",
       "ru": "радуюсь",
       "note": "глагол. a se bucura; mă bucur",
       "scope": "A2.27",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a se bucura"
     },
     {
       "word": "rău",
@@ -70320,39 +70325,40 @@
       "ru": "удивлена",
       "note": "прилагательное ж.р.. surprins; surprinsă",
       "scope": "A2.27",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "surprins"
     },
     {
       "word": "surprins",
-      "ru": "удивлена",
-      "note": "Это форма словарного слова «surprinsă». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: surprins; surprinsă.",
+      "ru": "удивлённый",
+      "note": "surprins. Причастие от a surprinde; surprins de ceva — «удивлён чем-то», также «застигнутый врасплох».",
       "scope": "A2.27",
       "source": "content/depth-A2.json",
-      "lemma": "surprinsă",
-      "meaningKind": "lemma"
+      "lemma": "surprins"
     },
     {
       "word": "obosită",
       "ru": "уставшая",
       "note": "прилагательное ж.р.. obosit; obosită",
       "scope": "A2.27",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "obosit"
     },
     {
       "word": "obosit",
-      "ru": "уставшая",
-      "note": "Это форма словарного слова «obosită». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: obosit; obosită.",
+      "ru": "усталый; уставший",
+      "note": "obosit",
       "scope": "A2.27",
       "source": "content/depth-A2.json",
-      "lemma": "obosită",
-      "meaningKind": "lemma"
+      "lemma": "obosit"
     },
     {
       "word": "invitația",
       "ru": "приглашение",
       "note": "сущ. ж.р.. o invitație; invitații; invitația",
       "scope": "A2.28",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "invitație"
     },
     {
       "word": "plăcere",
@@ -70366,83 +70372,88 @@
       "ru": "Вы желаете",
       "note": "глагол. a dori; doriți",
       "scope": "A2.28",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a dori"
     },
     {
       "word": "dori",
-      "ru": "Вы желаете",
-      "note": "Это форма словарного слова «Doriți». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a dori; doriți.",
+      "ru": "желать; хотеть",
+      "note": "a dori. Doriți…? — вежливое «Вы желаете… / Не хотите ли…».",
       "scope": "A2.28",
       "source": "content/depth-A2.json",
-      "lemma": "Doriți",
-      "meaningKind": "lemma"
+      "lemma": "a dori"
     },
     {
       "word": "apartamentul",
       "ru": "квартира",
       "note": "сущ. ср.р.. un apartament; apartamente; apartamentul",
       "scope": "A2.29",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "apartament"
     },
     {
       "word": "camere",
       "ru": "комнаты",
       "note": "сущ. ж.р.. o cameră; două camere",
       "scope": "A2.29",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "cameră"
     },
     {
       "word": "mobilată",
       "ru": "меблирована",
       "note": "прилагательное ж.р.. mobilat; mobilată",
       "scope": "A2.29",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "mobilat"
     },
     {
       "word": "mobilat",
-      "ru": "меблирована",
-      "note": "Это форма словарного слова «mobilată». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: mobilat; mobilată.",
+      "ru": "с мебелью",
+      "note": "mobilat",
       "scope": "A2.29",
       "source": "content/depth-A2.json",
-      "lemma": "mobilată",
-      "meaningKind": "lemma"
+      "lemma": "mobilat"
     },
     {
       "word": "frigiderul",
       "ru": "холодильник",
       "note": "сущ. ср.р.. un frigider; frigidere; frigiderul",
       "scope": "A2.29",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "frigider"
     },
     {
       "word": "stația",
       "ru": "остановка",
       "note": "сущ. ж.р.. o stație; stații; stația",
       "scope": "A2.29",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "stație"
     },
     {
       "word": "mașina",
       "ru": "машина; устройство",
       "note": "сущ. ж.р.. o mașină; mașini; mașina",
       "scope": "A2.30",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "mașină"
     },
     {
       "word": "pornește",
       "ru": "запускается",
       "note": "глагол. a porni; pornește",
       "scope": "A2.30",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a porni"
     },
     {
       "word": "porni",
-      "ru": "запускается",
-      "note": "Это форма словарного слова «pornește». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a porni; pornește.",
+      "ru": "включать; запускаться; отправляться",
+      "note": "a porni",
       "scope": "A2.30",
       "source": "content/depth-A2.json",
-      "lemma": "pornește",
-      "meaningKind": "lemma"
+      "lemma": "a porni"
     },
     {
       "word": "aprinde",
@@ -70472,70 +70483,80 @@
       "ru": "лампочка",
       "note": "сущ. ср.р.. un bec; becuri; becul",
       "scope": "A2.30",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "bec"
     },
     {
       "word": "gunoiul",
       "ru": "мусор",
       "note": "сущ. ср.р.. gunoi; gunoiul",
       "scope": "A2.31",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "gunoi"
     },
     {
       "word": "masa",
       "ru": "стол",
       "note": "сущ. ж.р.. o masă; mese; masa",
       "scope": "A2.31",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "masă"
     },
     {
       "word": "liniștea",
       "ru": "тишина",
       "note": "сущ. ж.р.. liniște; liniștea",
       "scope": "A2.31",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "liniște"
     },
     {
       "word": "regulile",
       "ru": "правила",
       "note": "сущ. ж.р. мн.. o regulă; reguli; regulile",
       "scope": "A2.31",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "regulă"
     },
     {
       "word": "coletul",
       "ru": "посылка",
       "note": "сущ. ср.р.. un colet; colete; coletul",
       "scope": "A2.32",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "colet"
     },
     {
       "word": "intervalul",
       "ru": "интервал",
       "note": "сущ. ср.р.. un interval; intervale; intervalul",
       "scope": "A2.32",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "interval"
     },
     {
       "word": "livrarea",
       "ru": "доставка",
       "note": "сущ. ж.р.. o livrare; livrări; livrarea",
       "scope": "A2.32",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "livrare"
     },
     {
       "word": "adresa",
       "ru": "адрес",
       "note": "сущ. ж.р.. o adresă; adrese; adresa",
       "scope": "A2.32",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "adresă"
     },
     {
       "word": "roșii",
       "ru": "помидоры",
       "note": "сущ. ж.р. мн.. o roșie; două roșii",
       "scope": "A2.33",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "roșie"
     },
     {
       "word": "lingură",
@@ -70546,7 +70567,7 @@
     },
     {
       "word": "ulei",
-      "ru": "масло",
+      "ru": "масло; в этом рецепте — растительное масло / масло",
       "note": "сущ. ср.р.. ulei; uleiul",
       "scope": "A2.33",
       "source": "content/depth-A2.json"
@@ -70556,16 +70577,16 @@
       "ru": "перемешай",
       "note": "глагол. a amesteca; amestecă",
       "scope": "A2.33",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a amesteca"
     },
     {
       "word": "amesteca",
-      "ru": "перемешай",
-      "note": "Это форма словарного слова «amestecă». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a amesteca; amestecă.",
+      "ru": "смешивать",
+      "note": "a amesteca",
       "scope": "A2.33",
       "source": "content/depth-A2.json",
-      "lemma": "amestecă",
-      "meaningKind": "lemma"
+      "lemma": "a amesteca"
     },
     {
       "word": "final",
@@ -70623,39 +70644,40 @@
       "ru": "сумка",
       "note": "сущ. ж.р.. o geantă; genți; geanta",
       "scope": "A2.35",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "geantă"
     },
     {
       "word": "ușoară",
       "ru": "лёгкая",
       "note": "прилагательное ж.р.. ușor; ușoară",
       "scope": "A2.35",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "ușor"
     },
     {
       "word": "ușor",
-      "ru": "лёгкая",
-      "note": "Это форма словарного слова «ușoară». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: ușor; ușoară.",
+      "ru": "лёгкий; простой",
+      "note": "ușor",
       "scope": "A2.35",
       "source": "content/depth-A2.json",
-      "lemma": "ușoară",
-      "meaningKind": "lemma"
+      "lemma": "ușor"
     },
     {
       "word": "ieftină",
       "ru": "дешёвая",
       "note": "прилагательное ж.р.. ieftin; ieftină",
       "scope": "A2.35",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "ieftin"
     },
     {
       "word": "ieftin",
-      "ru": "дешёвая",
-      "note": "Это форма словарного слова «ieftină». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: ieftin; ieftină.",
+      "ru": "дешёвый; недорогой",
+      "note": "ieftin",
       "scope": "A2.35",
       "source": "content/depth-A2.json",
-      "lemma": "ieftină",
-      "meaningKind": "lemma"
+      "lemma": "ieftin"
     },
     {
       "word": "mărime",
@@ -70704,30 +70726,32 @@
       "ru": "билет",
       "note": "сущ. ср.р.. un bilet; bilete; biletul",
       "scope": "A2.37",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "bilet"
     },
     {
       "word": "trenul",
       "ru": "поезд",
       "note": "сущ. ср.р.. un tren; trenuri; trenul",
       "scope": "A2.37",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "tren"
     },
     {
       "word": "pleacă",
       "ru": "отправляется",
       "note": "глагол. a pleca; pleacă",
       "scope": "A2.37",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a pleca"
     },
     {
       "word": "pleca",
-      "ru": "отправляется",
-      "note": "Это форма словарного слова «pleacă». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a pleca; pleacă.",
+      "ru": "уезжать; уходить",
+      "note": "a pleca. Чередование e → ea: eu plec, но el pleacă.",
       "scope": "A2.37",
       "source": "content/depth-A2.json",
-      "lemma": "pleacă",
-      "meaningKind": "lemma"
+      "lemma": "a pleca"
     },
     {
       "word": "ajunge",
@@ -70741,16 +70765,16 @@
       "ru": "отменена",
       "note": "прилагательное ж.р.. anulat; anulată",
       "scope": "A2.38",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "anulat"
     },
     {
       "word": "anulat",
-      "ru": "отменена",
-      "note": "Это форма словарного слова «anulată». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: anulat; anulată.",
+      "ru": "отменённый",
+      "note": "anulat. Форма женского рода anulată согласуется с существительным cursă («рейс»). Anulat образовано от глагола a anula.",
       "scope": "A2.38",
       "source": "content/depth-A2.json",
-      "lemma": "anulată",
-      "meaningKind": "lemma"
+      "lemma": "anulat"
     },
     {
       "word": "întârziere",
@@ -70764,14 +70788,16 @@
       "ru": "варианты",
       "note": "сущ. ж.р. мн.. o opțiune; opțiuni",
       "scope": "A2.38",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "opțiune"
     },
     {
       "word": "autobuzul",
       "ru": "автобус",
       "note": "сущ. ср.р.. un autobuz; autobuze; autobuzul",
       "scope": "A2.38",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "autobuz"
     },
     {
       "word": "înainte",
@@ -70785,30 +70811,32 @@
       "ru": "номер гостиницы",
       "note": "сущ. ж.р.. o cameră; camere; camera",
       "scope": "A2.39",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "cameră"
     },
     {
       "word": "caldă",
       "ru": "тёплая; горячая",
       "note": "прилагательное ж.р.. cald; caldă",
       "scope": "A2.39",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "cald"
     },
     {
       "word": "cald",
-      "ru": "тёплая; горячая",
-      "note": "Это форма словарного слова «caldă». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: cald; caldă.",
+      "ru": "тёплый; горячий",
+      "note": "cald. «E cald» — тепло (о погоде); очень горячее — «fierbinte».",
       "scope": "A2.39",
       "source": "content/depth-A2.json",
-      "lemma": "caldă",
-      "meaningKind": "lemma"
+      "lemma": "cald"
     },
     {
       "word": "cheia",
       "ru": "ключ",
       "note": "сущ. ж.р.. o cheie; chei; cheia",
       "scope": "A2.39",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "cheie"
     },
     {
       "word": "zgomot",
@@ -70822,7 +70850,8 @@
       "ru": "проверка",
       "note": "сущ. ж.р.. o verificare; verificări",
       "scope": "A2.39",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "verificare"
     },
     {
       "word": "umbrelă",
@@ -70836,71 +70865,72 @@
       "ru": "забыл",
       "note": "глагол. a uita; am uitat",
       "scope": "A2.40",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a uita"
     },
     {
       "word": "uita",
-      "ru": "забыл",
-      "note": "Это форма словарного слова «uitat». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a uita; am uitat.",
+      "ru": "забывать",
+      "note": "a uita. В значении «забывать» без se; a se uita la — «смотреть на»: mă uit la ecran.",
       "scope": "A2.40",
       "source": "content/depth-A2.json",
-      "lemma": "uitat",
-      "meaningKind": "lemma"
+      "lemma": "a uita"
     },
     {
       "word": "pierdut",
       "ru": "потерял",
       "note": "глагол. a pierde; am pierdut",
       "scope": "A2.40",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a pierde"
     },
     {
       "word": "pierde",
-      "ru": "потерял",
-      "note": "Это форма словарного слова «pierdut». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a pierde; am pierdut.",
+      "ru": "терять; проигрывать; опаздывать на транспорт",
+      "note": "a pierde",
       "scope": "A2.40",
       "source": "content/depth-A2.json",
-      "lemma": "pierdut",
-      "meaningKind": "lemma"
+      "lemma": "a pierde"
     },
     {
       "word": "doare",
       "ru": "болит",
       "note": "глагол. a durea; mă doare",
       "scope": "A2.41",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a durea"
     },
     {
       "word": "durea",
-      "ru": "болит",
-      "note": "Это форма словарного слова «doare». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a durea; mă doare.",
+      "ru": "болеть",
+      "note": "a durea. Глагол согласуется с тем, что болит. Mă doare capul — «У меня болит голова». Mă dor picioarele — «У меня болят ноги». Местоимение mă стоит в винительном падеже.",
       "scope": "A2.41",
       "source": "content/depth-A2.json",
-      "lemma": "doare",
-      "meaningKind": "lemma"
+      "lemma": "a durea"
     },
     {
       "word": "gâtul",
       "ru": "горло",
       "note": "сущ. ср.р.. un gât; gâtul",
       "scope": "A2.41",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "gât"
     },
     {
       "word": "obosită",
       "ru": "уставшая",
       "note": "прилагательное ж.р.. obosit; obosită",
       "scope": "A2.41",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "obosit"
     },
     {
       "word": "obosit",
-      "ru": "уставшая",
-      "note": "Это форма словарного слова «obosită». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: obosit; obosită.",
+      "ru": "усталый; уставший",
+      "note": "obosit",
       "scope": "A2.41",
       "source": "content/depth-A2.json",
-      "lemma": "obosită",
-      "meaningKind": "lemma"
+      "lemma": "obosit"
     },
     {
       "word": "ieri",
@@ -70914,16 +70944,16 @@
       "ru": "началось",
       "note": "глагол. a începe; a început",
       "scope": "A2.41",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a începe"
     },
     {
       "word": "începe",
-      "ru": "началось",
-      "note": "Это форма словарного слова «început». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a începe; a început.",
+      "ru": "начинать; начинаться",
+      "note": "a începe. И «начинать» (încep lecția), и «начинаться» (lecția începe).",
       "scope": "A2.41",
       "source": "content/depth-A2.json",
-      "lemma": "început",
-      "meaningKind": "lemma"
+      "lemma": "a începe"
     },
     {
       "word": "programare",
@@ -70937,7 +70967,8 @@
       "ru": "вопрос",
       "note": "сущ. ж.р.. o întrebare; întrebări; întrebarea",
       "scope": "A2.42",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "întrebare"
     },
     {
       "word": "repeta",
@@ -70960,7 +70991,8 @@
       "ru": "кабинет",
       "note": "сущ. ср.р.. un cabinet; cabinete; cabinetul",
       "scope": "A2.42",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "cabinet"
     },
     {
       "word": "rar",
@@ -70981,14 +71013,16 @@
       "ru": "имя",
       "note": "сущ. ср.р.. un prenume; prenume; prenumele",
       "scope": "A2.43",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "prenume"
     },
     {
       "word": "originalul",
       "ru": "оригинал",
       "note": "сущ. ср.р.. un original; originale",
       "scope": "A2.43",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "original"
     },
     {
       "word": "copie",
@@ -71016,7 +71050,8 @@
       "ru": "окно обслуживания",
       "note": "сущ. ср.р.. un ghișeu; ghișee; ghișeul",
       "scope": "A2.44",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "ghișeu"
     },
     {
       "word": "card",
@@ -71037,21 +71072,24 @@
       "ru": "отчёт",
       "note": "сущ. ср.р.. un raport; rapoarte; raportul",
       "scope": "A2.45",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "raport"
     },
     {
       "word": "mesaje",
       "ru": "сообщения",
       "note": "сущ. ср.р. мн.. un mesaj; mesaje",
       "scope": "A2.45",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "mesaj"
     },
     {
       "word": "documente",
       "ru": "документы",
       "note": "сущ. ср.р. мн.. un document; documente",
       "scope": "A2.45",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "document"
     },
     {
       "word": "sarcină",
@@ -71065,23 +71103,24 @@
       "ru": "практикуюсь",
       "note": "глагол. a exersa; exersez",
       "scope": "A2.46",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a exersa"
     },
     {
       "word": "exersa",
-      "ru": "практикуюсь",
-      "note": "Это форма словарного слова «exersez». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a exersa; exersez.",
+      "ru": "практиковать",
+      "note": "a exersa",
       "scope": "A2.46",
       "source": "content/depth-A2.json",
-      "lemma": "exersez",
-      "meaningKind": "lemma"
+      "lemma": "a exersa"
     },
     {
       "word": "cursul",
       "ru": "курс",
       "note": "сущ. ср.р.. un curs; cursuri; cursul",
       "scope": "A2.46",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "curs"
     },
     {
       "word": "exemplu",
@@ -71102,16 +71141,16 @@
       "ru": "преподаёт",
       "note": "глагол. a preda; predă",
       "scope": "A2.46",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a preda"
     },
     {
       "word": "preda",
-      "ru": "преподаёт",
-      "note": "Это форма словарного слова «predă». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a preda; predă.",
+      "ru": "преподавать; передавать; сдавать (документ, работу, дела)",
+      "note": "a preda. A preda limba română — преподавать румынский язык. A preda cheile — сдать ключи. A preda textul — сдать текст.",
       "scope": "A2.46",
       "source": "content/depth-A2.json",
-      "lemma": "predă",
-      "meaningKind": "lemma"
+      "lemma": "a preda"
     },
     {
       "word": "dacă",
@@ -71125,32 +71164,32 @@
       "ru": "идёт дождь",
       "note": "глагол. a ploua; plouă",
       "scope": "A2.47",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a ploua"
     },
     {
       "word": "ploua",
-      "ru": "идёт дождь",
-      "note": "Это форма словарного слова «plouă». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a ploua; plouă.",
+      "ru": "идти (о дожде)",
+      "note": "a ploua. Когда речь о дожде, глагол безличный. Plouă — «идёт дождь», a plouat — «шёл дождь».",
       "scope": "A2.47",
       "source": "content/depth-A2.json",
-      "lemma": "plouă",
-      "meaningKind": "lemma"
+      "lemma": "a ploua"
     },
     {
       "word": "confirmăm",
       "ru": "подтверждаем",
       "note": "глагол. a confirma; confirmăm",
       "scope": "A2.47",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a confirma"
     },
     {
       "word": "confirma",
-      "ru": "подтверждаем",
-      "note": "Это форма словарного слова «confirmăm». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a confirma; confirmăm.",
+      "ru": "подтверждать",
+      "note": "a confirma",
       "scope": "A2.47",
       "source": "content/depth-A2.json",
-      "lemma": "confirmăm",
-      "meaningKind": "lemma"
+      "lemma": "a confirma"
     },
     {
       "word": "prânz",
@@ -71171,16 +71210,16 @@
       "ru": "пропустил; потерял",
       "note": "глагол. a pierde; am pierdut",
       "scope": "A2.48",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "a pierde"
     },
     {
       "word": "pierde",
-      "ru": "пропустил; потерял",
-      "note": "Это форма словарного слова «pierdut». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: a pierde; am pierdut.",
+      "ru": "терять; проигрывать; опаздывать на транспорт",
+      "note": "a pierde",
       "scope": "A2.48",
       "source": "content/depth-A2.json",
-      "lemma": "pierdut",
-      "meaningKind": "lemma"
+      "lemma": "a pierde"
     },
     {
       "word": "aceea",
@@ -71194,7 +71233,8 @@
       "ru": "расписание",
       "note": "сущ. ср.р.. un orar; orare; orarul",
       "scope": "A2.48",
-      "source": "content/depth-A2.json"
+      "source": "content/depth-A2.json",
+      "lemma": "orar"
     },
     {
       "word": "petrecere",
@@ -72676,7 +72716,8 @@
       "ru": "условия",
       "note": "сущ., мн.. plural de condiție, condițiile",
       "scope": "B1.34",
-      "source": "content/depth-B1.json"
+      "source": "content/depth-B1.json",
+      "lemma": "condiție"
     },
     {
       "word": "întârziere",
@@ -72858,7 +72899,7 @@
     {
       "word": "feedback",
       "ru": "обратная связь",
-      "note": "сущ., ср.. feedback, feedbackul",
+      "note": "сущ., ср.. feedback (произношение FID-bek), feedbackul, мн. feedbackuri",
       "scope": "B1.40",
       "source": "content/depth-B1.json"
     },
@@ -73028,7 +73069,7 @@
     },
     {
       "word": "risipă",
-      "ru": "расточительство, отходы",
+      "ru": "расточительство, напрасная трата",
       "note": "сущ., ж.. o risipă, risipa",
       "scope": "B1.46",
       "source": "content/depth-B1.json"
@@ -73992,14 +74033,14 @@
     },
     {
       "word": "recepționist",
-      "ru": "сотрудник приёма",
+      "ru": "сотрудник службы приёма отправлений (редкое слово)",
       "note": "существительное. recepționist / recepționistă; recepționistul / recepționista",
       "scope": "B2.31",
       "source": "content/depth-B2.json"
     },
     {
       "word": "recepționistă",
-      "ru": "сотрудник приёма",
+      "ru": "сотрудник службы приёма отправлений (редкое слово)",
       "note": "Это форма словарного слова «recepționist». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: recepționist / recepționistă; recepționistul / recepționista.",
       "scope": "B2.31",
       "source": "content/depth-B2.json",
@@ -74008,7 +74049,7 @@
     },
     {
       "word": "recepționistul",
-      "ru": "сотрудник приёма",
+      "ru": "сотрудник службы приёма отправлений (редкое слово)",
       "note": "Это форма словарного слова «recepționist». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: recepționist / recepționistă; recepționistul / recepționista.",
       "scope": "B2.31",
       "source": "content/depth-B2.json",
@@ -74017,7 +74058,7 @@
     },
     {
       "word": "recepționista",
-      "ru": "сотрудник приёма",
+      "ru": "сотрудник службы приёма отправлений (редкое слово)",
       "note": "Это форма словарного слова «recepționist». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: recepționist / recepționistă; recepționistul / recepționista.",
       "scope": "B2.31",
       "source": "content/depth-B2.json",
@@ -74200,7 +74241,7 @@
     },
     {
       "word": "conveni",
-      "ru": "согласовывать",
+      "ru": "договариваться, согласовывать",
       "note": "Инфинитив a conveni. глагол. convin / convine / am convenit",
       "scope": "B2.34",
       "source": "content/depth-B2.json",
@@ -74208,7 +74249,7 @@
     },
     {
       "word": "convin",
-      "ru": "согласовывать",
+      "ru": "договариваться, согласовывать",
       "note": "Это форма словарного слова «a conveni». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: convin / convine / am convenit.",
       "scope": "B2.34",
       "source": "content/depth-B2.json",
@@ -74217,7 +74258,7 @@
     },
     {
       "word": "convine",
-      "ru": "согласовывать",
+      "ru": "договариваться, согласовывать",
       "note": "Это форма словарного слова «a conveni». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: convin / convine / am convenit.",
       "scope": "B2.34",
       "source": "content/depth-B2.json",
@@ -74226,7 +74267,7 @@
     },
     {
       "word": "convenit",
-      "ru": "согласовывать",
+      "ru": "договариваться, согласовывать",
       "note": "Это форма словарного слова «a conveni». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: convin / convine / am convenit.",
       "scope": "B2.34",
       "source": "content/depth-B2.json",
@@ -74319,7 +74360,7 @@
     },
     {
       "word": "deduce",
-      "ru": "выводить",
+      "ru": "делать вывод, заключать",
       "note": "Инфинитив a deduce. глагол. deduc / deduce / am dedus",
       "scope": "B2.36",
       "source": "content/depth-B2.json",
@@ -74327,7 +74368,7 @@
     },
     {
       "word": "deduc",
-      "ru": "выводить",
+      "ru": "делать вывод, заключать",
       "note": "Это форма словарного слова «a deduce». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: deduc / deduce / am dedus.",
       "scope": "B2.36",
       "source": "content/depth-B2.json",
@@ -74336,7 +74377,7 @@
     },
     {
       "word": "dedus",
-      "ru": "выводить",
+      "ru": "делать вывод, заключать",
       "note": "Это форма словарного слова «a deduce». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: deduc / deduce / am dedus.",
       "scope": "B2.36",
       "source": "content/depth-B2.json",
@@ -74710,7 +74751,7 @@
     },
     {
       "word": "susține",
-      "ru": "утверждать",
+      "ru": "поддерживать, подтверждать, утверждать",
       "note": "Инфинитив a susține. глагол. susțin / susține / am susținut",
       "scope": "B2.41",
       "source": "content/depth-B2.json",
@@ -74718,7 +74759,7 @@
     },
     {
       "word": "susțin",
-      "ru": "утверждать",
+      "ru": "поддерживать, подтверждать, утверждать",
       "note": "Это форма словарного слова «a susține». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: susțin / susține / am susținut.",
       "scope": "B2.41",
       "source": "content/depth-B2.json",
@@ -74727,7 +74768,7 @@
     },
     {
       "word": "susținut",
-      "ru": "утверждать",
+      "ru": "поддерживать, подтверждать, утверждать",
       "note": "Это форма словарного слова «a susține». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: susțin / susține / am susținut.",
       "scope": "B2.41",
       "source": "content/depth-B2.json",
@@ -74792,9 +74833,18 @@
     {
       "word": "indicator",
       "ru": "показатель",
-      "note": "существительное. indicator / indicatorul (определённая форма)",
+      "note": "существительное, мужской род (показатель). un indicator / doi indicatori (показатели), indicatorul",
       "scope": "B2.42",
       "source": "content/depth-B2.json"
+    },
+    {
+      "word": "indicatorul",
+      "ru": "показатель",
+      "note": "Это форма словарного слова «indicator». Здесь дано значение основы; лицо, число, время или падеж определяются по предложению. В словаре: un indicator / doi indicatori (показатели), indicatorul.",
+      "scope": "B2.42",
+      "source": "content/depth-B2.json",
+      "lemma": "indicator",
+      "meaningKind": "lemma"
     },
     {
       "word": "măsură",
@@ -75032,7 +75082,7 @@
     },
     {
       "word": "perspectivă",
-      "ru": "перспектива",
+      "ru": "точка зрения, перспектива / перспектива",
       "note": "существительное. perspectivă / perspectiva (определённая форма)",
       "scope": "B2.46",
       "source": "content/depth-B2.json"
@@ -75243,6 +75293,13 @@
       "ru": "шкаф",
       "note": "",
       "scope": "B2.29",
+      "source": "content/depth-B2.json"
+    },
+    {
+      "word": "recepționera",
+      "ru": "сотрудница стойки регистрации",
+      "note": "",
+      "scope": "B2.31",
       "source": "content/depth-B2.json"
     },
     {
@@ -80693,8 +80750,8 @@
       "source": "content/A1.json"
     },
     {
-      "word": "Prețul din exercițiu este zece lei.",
-      "ru": "Цена в упражнении — десять леев.",
+      "word": "Un bilet costă zece lei.",
+      "ru": "Один билет стоит десять леев.",
       "note": "",
       "scope": "A1.13",
       "source": "content/A1.json"
@@ -80959,8 +81016,8 @@
       "source": "content/A1.json"
     },
     {
-      "word": "Luați autobuzul în acest exercițiu.",
-      "ru": "В этом упражнении сядьте на автобус.",
+      "word": "Luați autobuzul până la gară.",
+      "ru": "Поезжайте на автобусе до вокзала.",
       "note": "",
       "scope": "A1.19",
       "source": "content/A1.json"
@@ -81015,8 +81072,8 @@
       "source": "content/A1.json"
     },
     {
-      "word": "Prețul din exercițiu este douăzeci de lei.",
-      "ru": "Цена в упражнении — двадцать леев.",
+      "word": "Prețul este de douăzeci de lei.",
+      "ru": "Цена — двадцать леев.",
       "note": "",
       "scope": "A1.22",
       "source": "content/A1.json"
@@ -82993,7 +83050,7 @@
     },
     {
       "word": "Am obiceiul să merg pe jos după lucru.",
-      "ru": "У меня привычка гулять пешком после работы.",
+      "ru": "У меня есть привычка ходить пешком после работы.",
       "note": "",
       "scope": "A2.01",
       "source": "content/A2.json"
@@ -83616,7 +83673,7 @@
     },
     {
       "word": "Aștept o confirmare prin mesaj.",
-      "ru": "Я жду подтверждение сообщением.",
+      "ru": "Я жду подтверждения в сообщении.",
       "note": "",
       "scope": "A2.10",
       "source": "content/A2.json"
@@ -83776,8 +83833,8 @@
       "source": "content/A2.json"
     },
     {
-      "word": "La început nu am înțeles ora.",
-      "ru": "Вначале я не понял время.",
+      "word": "La început nu am înțeles la ce oră plecăm.",
+      "ru": "Сначала я не понял, во сколько мы уезжаем.",
       "note": "",
       "scope": "A2.11",
       "source": "content/A2.json"
@@ -84266,8 +84323,8 @@
       "source": "content/A2.json"
     },
     {
-      "word": "Aștept o confirmare pentru reparație.",
-      "ru": "Я жду подтверждение по ремонту.",
+      "word": "Cât costă reparația mașinii de spălat?",
+      "ru": "Сколько стоит ремонт стиральной машины?",
       "note": "",
       "scope": "A2.20",
       "source": "content/A2.json"
@@ -87972,7 +88029,7 @@
     },
     {
       "word": "Am un interes deosebit pentru istoria cartierului.",
-      "ru": "Я интересуюсь историей района.",
+      "ru": "Я особенно интересуюсь историей района.",
       "note": "",
       "scope": "B1.22",
       "source": "content/B1.json"
@@ -90585,15 +90642,15 @@
       "source": "content/B2.json"
     },
     {
-      "word": "Când spui „curând”, adică astăzi sau mâine?",
-      "ru": "Когда ты говоришь «скоро», то есть сегодня или завтра?",
+      "word": "Ne vedem peste două zile, adică joi.",
+      "ru": "Увидимся через два дня, то есть в четверг.",
       "note": "",
       "scope": "B2.16",
       "source": "content/B2.json"
     },
     {
       "word": "Păi, putem verifica înainte de a decide.",
-      "ru": "Ну, можно проверить перед решением.",
+      "ru": "Ну, мы можем проверить, прежде чем решать.",
       "note": "",
       "scope": "B2.16",
       "source": "content/B2.json"
@@ -101169,8 +101226,8 @@
       "source": "content/academy/B2.json"
     },
     {
-      "word": "Lumina s-a întrerupt.",
-      "ru": "Освещение прервалось.",
+      "word": "Convorbirea s-a întrerupt.",
+      "ru": "Разговор прервался.",
       "note": "",
       "scope": "ACA.B2.02",
       "source": "content/academy/B2.json"
@@ -104417,8 +104474,8 @@
       "source": "content/academy/B2.json"
     },
     {
-      "word": "Participarea a crescut cu zece persoane.",
-      "ru": "Участие выросло на десять человек.",
+      "word": "Numărul participanților a crescut cu zece.",
+      "ru": "Число участников выросло на десять человек.",
       "note": "",
       "scope": "ACA.B2.15",
       "source": "content/academy/B2.json"
@@ -135490,8 +135547,8 @@
       "source": "content/depth-A1.json"
     },
     {
-      "word": "Totalul este șaisprezece lei.",
-      "ru": "Итог шестнадцать леев.",
+      "word": "Totalul este de șaisprezece lei.",
+      "ru": "Итого шестнадцать леев.",
       "note": "",
       "scope": "A1.34",
       "source": "content/depth-A1.json"
@@ -136008,15 +136065,15 @@
       "source": "content/depth-A1.json"
     },
     {
-      "word": "Piciorul este pe desen.",
-      "ru": "Нога на рисунке.",
+      "word": "Mă doare piciorul stâng.",
+      "ru": "У меня болит левая нога.",
       "note": "",
       "scope": "A1.42",
       "source": "content/depth-A1.json"
     },
     {
-      "word": "Ochii sunt pe desen.",
-      "ru": "Глаза на рисунке.",
+      "word": "Ana are ochii verzi.",
+      "ru": "У Аны зелёные глаза.",
       "note": "",
       "scope": "A1.42",
       "source": "content/depth-A1.json"
@@ -138265,7 +138322,7 @@
     },
     {
       "word": "Sunt în camera 14.",
-      "ru": "Я живу в номере 14.",
+      "ru": "Я живу в номере 14. / Я в номере 14.",
       "note": "Используйте как образец, затем измените место, время или участника.",
       "scope": "A2.39",
       "source": "content/depth-A2.json"
@@ -138349,7 +138406,7 @@
     },
     {
       "word": "Aș vrea o programare pentru marți.",
-      "ru": "Я хотел бы запись на вторник.",
+      "ru": "Я хотел бы запись на вторник. / Я хотел бы записаться на вторник.",
       "note": "Используйте как образец, затем измените место, время или участника.",
       "scope": "A2.42",
       "source": "content/depth-A2.json"
@@ -141962,7 +142019,7 @@
     },
     {
       "word": "După verificare vom decide pasul următor.",
-      "ru": "После проверки решим следующий шаг.",
+      "ru": "После проверки решим, что делать дальше.",
       "note": "",
       "scope": "B1.30",
       "source": "content/depth-B1.json"
@@ -142095,7 +142152,7 @@
     },
     {
       "word": "Chitanța arată altă sumă.",
-      "ru": "Квитанция показывает другую сумму.",
+      "ru": "В квитанции указана другая сумма.",
       "note": "",
       "scope": "B1.33",
       "source": "content/depth-B1.json"
@@ -142131,6 +142188,13 @@
     {
       "word": "Suma nu corespunde documentului.",
       "ru": "Сумма не соответствует документу.",
+      "note": "",
+      "scope": "B1.33",
+      "source": "content/depth-B1.json"
+    },
+    {
+      "word": "Suma de pe chitanță nu corespunde celei din confirmare.",
+      "ru": "Сумма в квитанции не совпадает с суммой в подтверждении.",
       "note": "",
       "scope": "B1.33",
       "source": "content/depth-B1.json"
@@ -142437,8 +142501,8 @@
       "source": "content/depth-B1.json"
     },
     {
-      "word": "Atelierul va începe după revizuirea fișei.",
-      "ru": "Занятие начнётся после проверки листа.",
+      "word": "M-am înscris la un atelier de scriere creativă.",
+      "ru": "Я записался на мастер-класс по творческому письму.",
       "note": "",
       "scope": "B1.40",
       "source": "content/depth-B1.json"
@@ -142739,14 +142803,14 @@
     },
     {
       "word": "Planul reduce risipa de alimente.",
-      "ru": "План уменьшает пищевые отходы.",
+      "ru": "Этот план помогает сократить потери продовольствия.",
       "note": "",
       "scope": "B1.46",
       "source": "content/depth-B1.json"
     },
     {
       "word": "Am discutat despre risipă fără să criticăm familiile.",
-      "ru": "Мы обсудили отходы, не критикуя семьи.",
+      "ru": "Мы обсудили проблему расточительства, не критикуя семьи.",
       "note": "",
       "scope": "B1.46",
       "source": "content/depth-B1.json"
@@ -142864,15 +142928,15 @@
       "source": "content/depth-B1.json"
     },
     {
-      "word": "Am ascultat obiecția despre oră.",
-      "ru": "Я выслушал возражение о времени.",
+      "word": "Aveți vreo obiecție la ora propusă?",
+      "ru": "У вас есть возражения по поводу предложенного времени?",
       "note": "",
       "scope": "B1.48",
       "source": "content/depth-B1.json"
     },
     {
-      "word": "Obiecția despre ora serii a schimbat propunerea.",
-      "ru": "Возражение о вечернем времени изменило предложение.",
+      "word": "Am schimbat ora întâlnirii după ce am ascultat obiecțiile colegilor.",
+      "ru": "Выслушав возражения коллег, я изменил время встречи.",
       "note": "",
       "scope": "B1.48",
       "source": "content/depth-B1.json"
@@ -145243,15 +145307,15 @@
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Recepționistul a notat apelurile înregistrate.",
-      "ru": "Сотрудник приёма записал зарегистрированные звонки.",
+      "word": "Recepționistul a verificat numărul coletelor primite.",
+      "ru": "Сотрудник службы приёма проверил количество полученных посылок.",
       "note": "",
       "scope": "B2.31",
       "source": "content/depth-B2.json"
     },
     {
-      "word": "O recepționistă a propus confirmarea automată.",
-      "ru": "Сотрудница приёма предложила автоматическое подтверждение.",
+      "word": "O recepționistă a cântărit coletul.",
+      "ru": "Сотрудница службы приёма отправлений взвесила посылку.",
       "note": "",
       "scope": "B2.31",
       "source": "content/depth-B2.json"
@@ -145454,21 +145518,21 @@
     },
     {
       "word": "a conveni",
-      "ru": "согласовывать",
+      "ru": "договариваться, согласовывать / согласовывать",
       "note": "глагол. convin / convine / am convenit",
       "scope": "B2.34",
       "source": "content/depth-B2.json"
     },
     {
       "word": "Am convenit asupra unui test de o lună.",
-      "ru": "Мы договорились о месячном испытании.",
+      "ru": "Мы договорились провести испытание продолжительностью в месяц.",
       "note": "",
       "scope": "B2.34",
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Nu putem conveni asupra datei fără sala confirmată.",
-      "ru": "Не можем договориться о дате без подтверждения зала.",
+      "word": "Nu putem conveni asupra datei până nu știm când e liberă sala.",
+      "ru": "Мы не можем договориться о дате, пока не знаем, когда зал свободен.",
       "note": "",
       "scope": "B2.34",
       "source": "content/depth-B2.json"
@@ -145488,15 +145552,15 @@
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Legătura dintre trenuri durează șapte minute pe orar.",
-      "ru": "По расписанию на пересадку между поездами семь минут.",
+      "word": "Avem doar șapte minute ca să prindem legătura spre Iași.",
+      "ru": "На пересадку на поезд до Ясс у нас всего семь минут.",
       "note": "",
       "scope": "B2.35",
       "source": "content/depth-B2.json"
     },
     {
-      "word": "O întârziere poate rupe legătura planificată.",
-      "ru": "Задержка может сорвать запланированную пересадку.",
+      "word": "Dacă trenul întârzie, riscăm să pierdem legătura.",
+      "ru": "Если поезд опоздает, мы рискуем не успеть на пересадку.",
       "note": "",
       "scope": "B2.35",
       "source": "content/depth-B2.json"
@@ -145594,21 +145658,21 @@
     },
     {
       "word": "a deduce",
-      "ru": "выводить",
+      "ru": "делать вывод, заключать / выводить",
       "note": "глагол. deduc / deduce / am dedus",
       "scope": "B2.36",
       "source": "content/depth-B2.json"
     },
     {
       "word": "Nu putem deduce ora anunțului din ora intrării.",
-      "ru": "Нельзя вывести время объявления из времени входа.",
+      "ru": "По времени входа нельзя определить, когда прозвучало объявление.",
       "note": "",
       "scope": "B2.36",
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Ea a dedus o intenție fără să întrebe autorul.",
-      "ru": "Она вывела намерение, не спросив автора.",
+      "word": "Din răspunsul ei am dedus că ședința se amână.",
+      "ru": "Из её ответа я сделал вывод, что совещание откладывается.",
       "note": "",
       "scope": "B2.36",
       "source": "content/depth-B2.json"
@@ -145747,15 +145811,15 @@
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Secvența pașilor pune verificarea înainte de invitație.",
-      "ru": "Последовательность шагов ставит проверку до приглашения.",
+      "word": "Am repetat aceeași secvență de pași de trei ori.",
+      "ru": "Я трижды повторил одну и ту же последовательность шагов.",
       "note": "",
       "scope": "B2.38",
       "source": "content/depth-B2.json"
     },
     {
-      "word": "O secvență greșită poate crea un loc eronat în mesaj.",
-      "ru": "Неверная последовательность может привести к ошибочному адресу в сообщении.",
+      "word": "Codul conține o secvență de patru cifre.",
+      "ru": "Код содержит последовательность из четырёх цифр.",
       "note": "",
       "scope": "B2.38",
       "source": "content/depth-B2.json"
@@ -145965,7 +146029,7 @@
     },
     {
       "word": "Raportul aparține organizatorilor inițiativei.",
-      "ru": "Отчёт составлен организаторами инициативы.",
+      "ru": "Отчёт принадлежит организаторам инициативы.",
       "note": "",
       "scope": "B2.41",
       "source": "content/depth-B2.json"
@@ -145979,21 +146043,21 @@
     },
     {
       "word": "a susține",
-      "ru": "утверждать",
+      "ru": "поддерживать, подтверждать, утверждать / утверждать",
       "note": "глагол. susțin / susține / am susținut",
       "scope": "B2.41",
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Raportul nu susține titlul despre toate cartierele.",
-      "ru": "Отчёт не подтверждает заголовок обо всех районах.",
+      "word": "Datele din raport nu susțin afirmația din titlu.",
+      "ru": "Данные отчёта не подтверждают утверждение в заголовке.",
       "note": "",
       "scope": "B2.41",
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Autorul susține un test limitat.",
-      "ru": "Автор поддерживает ограниченное испытание.",
+      "word": "Autorul susține că avem nevoie de o lună de probă.",
+      "ru": "Автор утверждает, что нам нужен пробный месяц.",
       "note": "",
       "scope": "B2.41",
       "source": "content/depth-B2.json"
@@ -146055,15 +146119,15 @@
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Indicatorul din prima lună număra intrările.",
-      "ru": "Показатель первого месяца считал входы.",
+      "word": "În prima lună am folosit ca indicator numărul de vizite.",
+      "ru": "В первый месяц мы использовали число посещений в качестве показателя.",
       "note": "",
       "scope": "B2.42",
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Al doilea indicator folosea înscrierile, nu vizitele.",
-      "ru": "Второй показатель использовал записи, а не посещения.",
+      "word": "Cei doi indicatori au crescut în aprilie.",
+      "ru": "В апреле оба показателя выросли.",
       "note": "",
       "scope": "B2.42",
       "source": "content/depth-B2.json"
@@ -146167,15 +146231,15 @@
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Un deșeu poate proveni și din ambalaj.",
-      "ru": "Отход может происходить и от упаковки.",
+      "word": "Unde se colectează deșeurile din plastic?",
+      "ru": "Где собирают пластиковые отходы?",
       "note": "",
       "scope": "B2.44",
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Voluntarii au numărat deșeurile după întâlnire.",
-      "ru": "Волонтёры подсчитали отходы после встречи.",
+      "word": "Voluntarii au sortat deșeurile după întâlnire.",
+      "ru": "После встречи волонтёры рассортировали отходы.",
       "note": "",
       "scope": "B2.44",
       "source": "content/depth-B2.json"
@@ -146203,7 +146267,7 @@
     },
     {
       "word": "Recipientele curate au nevoie de spațiu de depozitare.",
-      "ru": "Для чистой посуды нужно место хранения.",
+      "ru": "Для хранения чистых ёмкостей нужно место.",
       "note": "",
       "scope": "B2.44",
       "source": "content/depth-B2.json"
@@ -146272,8 +146336,8 @@
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Intriga urmărește trei vecini și sala lor.",
-      "ru": "Сюжет следует за тремя соседями и их залом.",
+      "word": "Intriga romanului se învârte în jurul unui secret de familie.",
+      "ru": "В центре сюжета романа — семейная тайна.",
       "note": "",
       "scope": "B2.45",
       "source": "content/depth-B2.json"
@@ -146300,36 +146364,36 @@
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Perspectiva Elenei pornește de la liniște.",
-      "ru": "Точка зрения Елены исходит из потребности в тишине.",
+      "word": "Din perspectiva Elenei, cel mai important lucru este liniștea.",
+      "ru": "С точки зрения Елены, важнее всего тишина.",
       "note": "",
       "scope": "B2.46",
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Adrian aduce o altă perspectivă asupra intrării.",
-      "ru": "Адриан добавляет другой взгляд на вход в зал.",
+      "word": "Adrian privește problema dintr-o altă perspectivă.",
+      "ru": "Адриан смотрит на проблему с другой точки зрения.",
       "note": "",
       "scope": "B2.46",
       "source": "content/depth-B2.json"
     },
     {
       "word": "a pune accentul",
-      "ru": "подчёркивать",
-      "note": "глагол. pun accentul / pune accentul / am pus accentul",
+      "ru": "делать упор на что-либо, подчёркивать важность чего-либо / подчёркивать",
+      "note": "глагол. a pune accentul pe ceva — pun accentul / pune accentul / am pus accentul",
       "scope": "B2.46",
       "source": "content/depth-B2.json"
     },
     {
       "word": "Elena pune accentul pe liniște.",
-      "ru": "Елена подчёркивает тишину.",
+      "ru": "Елена подчёркивает, как важна тишина.",
       "note": "",
       "scope": "B2.46",
       "source": "content/depth-B2.json"
     },
     {
       "word": "Adrian a pus accentul pe orientarea vizitatorilor.",
-      "ru": "Адриан сделал упор на ориентации посетителей.",
+      "ru": "Адриан сделал упор на том, чтобы посетителям было легко сориентироваться.",
       "note": "",
       "scope": "B2.46",
       "source": "content/depth-B2.json"
@@ -146377,8 +146441,8 @@
       "source": "content/depth-B2.json"
     },
     {
-      "word": "Teza susține un test de o lună.",
-      "ru": "Тезис поддерживает месячное испытание.",
+      "word": "Autorul își susține teza cu date din prima lună de testare.",
+      "ru": "Автор подкрепляет свой тезис данными за первый месяц испытаний.",
       "note": "",
       "scope": "B2.47",
       "source": "content/depth-B2.json"
@@ -147667,8 +147731,8 @@
       "source": "content/lexicon/A0-01.json"
     },
     {
-      "word": "Facem dreapta la rond.",
-      "ru": "На круговом перекрёстке поворачиваем направо.",
+      "word": "Ne întâlnim la rondul de flori.",
+      "ru": "Встретимся у клумбы.",
       "note": "",
       "source": "content/lexicon/A0-01.json"
     },
@@ -147697,8 +147761,8 @@
       "source": "content/lexicon/A0-01.json"
     },
     {
-      "word": "Vin cu troleibuzul.",
-      "ru": "Я приеду на троллейбусе.",
+      "word": "Troleibuzul acesta merge la gară?",
+      "ru": "Этот троллейбус идёт до вокзала?",
       "note": "",
       "source": "content/lexicon/A0-01.json"
     },
@@ -148009,8 +148073,8 @@
       "source": "content/lexicon/A0-01.json"
     },
     {
-      "word": "Mănânc o ciorbă caldă.",
-      "ru": "Я ем горячий суп.",
+      "word": "O porție de ciorbă de legume, vă rog.",
+      "ru": "Порцию овощного супа, пожалуйста.",
       "note": "",
       "source": "content/lexicon/A0-02.json"
     },
@@ -148027,8 +148091,8 @@
       "source": "content/lexicon/A0-02.json"
     },
     {
-      "word": "Mărul este un fruct.",
-      "ru": "Яблоко — фрукт.",
+      "word": "Vrei o salată de fructe?",
+      "ru": "Хочешь фруктовый салат?",
       "note": "",
       "source": "content/lexicon/A0-02.json"
     },
@@ -148123,8 +148187,8 @@
       "source": "content/lexicon/A0-02.json"
     },
     {
-      "word": "Votez contra.",
-      "ru": "Я голосую против.",
+      "word": "Jucăm contra echipei din Brașov.",
+      "ru": "Мы играем против команды из Брашова.",
       "note": "",
       "source": "content/lexicon/A0-02.json"
     },
@@ -148141,8 +148205,8 @@
       "source": "content/lexicon/A0-02.json"
     },
     {
-      "word": "Cheile sunt dedesubt.",
-      "ru": "Ключи внизу.",
+      "word": "Ridică perna. Cheia e dedesubt.",
+      "ru": "Подними подушку. Ключ под ней.",
       "note": "",
       "source": "content/lexicon/A0-02.json"
     },
@@ -148279,8 +148343,8 @@
       "source": "content/lexicon/A0-02.json"
     },
     {
-      "word": "Focul arde.",
-      "ru": "Огонь горит.",
+      "word": "În bucătărie arde lumina.",
+      "ru": "На кухне горит свет.",
       "note": "",
       "source": "content/lexicon/A0-02.json"
     },
@@ -148345,8 +148409,8 @@
       "source": "content/lexicon/A0-02.json"
     },
     {
-      "word": "Perdeaua e albă.",
-      "ru": "Занавеска белая.",
+      "word": "Trage perdeaua, te rog.",
+      "ru": "Задёрни штору, пожалуйста.",
       "note": "",
       "source": "content/lexicon/A0-02.json"
     },
@@ -148357,8 +148421,8 @@
       "source": "content/lexicon/A0-02.json"
     },
     {
-      "word": "Perna e pe pat.",
-      "ru": "Подушка на кровати.",
+      "word": "Mai aveți o pernă?",
+      "ru": "У вас есть ещё одна подушка?",
       "note": "",
       "source": "content/lexicon/A0-02.json"
     },
@@ -148657,8 +148721,8 @@
       "source": "content/lexicon/A0-03.json"
     },
     {
-      "word": "Vă rog, o halbă de bere.",
-      "ru": "Пожалуйста, кружку пива.",
+      "word": "O halbă de bere, vă rog.",
+      "ru": "Кружку пива, пожалуйста.",
       "note": "",
       "source": "content/lexicon/A0-03.json"
     },
@@ -148729,8 +148793,8 @@
       "source": "content/lexicon/A0-03.json"
     },
     {
-      "word": "Eram copilă când am venit aici.",
-      "ru": "Я была девочкой, когда приехала сюда.",
+      "word": "Când eram copilă, locuiam aici.",
+      "ru": "В детстве я здесь жила.",
       "note": "",
       "source": "content/lexicon/A0-03.json"
     },
@@ -148837,8 +148901,8 @@
       "source": "content/lexicon/A0-03.json"
     },
     {
-      "word": "Am o jachetă albastră.",
-      "ru": "У меня синяя куртка.",
+      "word": "Pot să probez jacheta?",
+      "ru": "Можно примерить куртку?",
       "note": "",
       "source": "content/lexicon/A0-03.json"
     },
@@ -148861,8 +148925,8 @@
       "source": "content/lexicon/A0-03.json"
     },
     {
-      "word": "Pun merele în sacoșă.",
-      "ru": "Я кладу яблоки в пакет.",
+      "word": "Îmi dați o sacoșă, vă rog?",
+      "ru": "Дайте мне пакет, пожалуйста.",
       "note": "",
       "source": "content/lexicon/A0-03.json"
     },
@@ -149173,8 +149237,8 @@
       "source": "content/lexicon/A0-03.json"
     },
     {
-      "word": "Croitorul îmi face un costum.",
-      "ru": "Портной шьёт мне костюм.",
+      "word": "Duc pantalonii la croitor.",
+      "ru": "Я несу брюки к портному.",
       "note": "",
       "source": "content/lexicon/A0-03.json"
     },
@@ -149197,8 +149261,8 @@
       "source": "content/lexicon/A0-03.json"
     },
     {
-      "word": "Frizerul tunde un băiat.",
-      "ru": "Парикмахер стрижёт мальчика.",
+      "word": "Mă puteți tunde mai scurt?",
+      "ru": "Можете подстричь меня покороче?",
       "note": "",
       "source": "content/lexicon/A0-03.json"
     },
@@ -149707,8 +149771,8 @@
       "source": "content/lexicon/A1-01.json"
     },
     {
-      "word": "Suntem în primul vagon.",
-      "ru": "Мы в первом вагоне.",
+      "word": "În ce vagon avem locuri?",
+      "ru": "В каком вагоне у нас места?",
       "note": "",
       "source": "content/lexicon/A1-01.json"
     },
@@ -149749,8 +149813,8 @@
       "source": "content/lexicon/A1-01.json"
     },
     {
-      "word": "Aud un ecou în tunel.",
-      "ru": "Я слышу эхо в тоннеле.",
+      "word": "Aud un ecou când vorbesc la telefon.",
+      "ru": "Когда я говорю по телефону, я слышу эхо.",
       "note": "",
       "source": "content/lexicon/A1-01.json"
     },
@@ -150121,14 +150185,14 @@
       "source": "content/lexicon/A1-02.json"
     },
     {
-      "word": "Îmi place supa cu găluște.",
+      "word": "Îmi place supa cu găluști.",
       "ru": "Мне нравится суп с клёцками.",
       "note": "",
       "source": "content/lexicon/A1-02.json"
     },
     {
-      "word": "Supa are gust bun.",
-      "ru": "У супа хороший вкус.",
+      "word": "Ceaiul are gust de mentă.",
+      "ru": "У чая мятный вкус.",
       "note": "",
       "source": "content/lexicon/A1-02.json"
     },
@@ -150373,7 +150437,7 @@
       "source": "content/lexicon/A1-02.json"
     },
     {
-      "word": "Vântul vine dinspre mare.",
+      "word": "Vântul bate dinspre mare.",
       "ru": "Ветер дует со стороны моря.",
       "note": "",
       "source": "content/lexicon/A1-02.json"
@@ -150445,14 +150509,14 @@
       "source": "content/lexicon/A1-02.json"
     },
     {
-      "word": "La masculin spunem „un băiat bun”.",
-      "ru": "В мужском роде мы говорим un băiat bun.",
+      "word": "„Băiat” este la masculin.",
+      "ru": "Слово băiat («мальчик») мужского рода.",
       "note": "",
       "source": "content/lexicon/A1-02.json"
     },
     {
-      "word": "La neutru spunem „un caiet” și „două caiete”.",
-      "ru": "В среднем роде мы говорим un caiet и două caiete.",
+      "word": "„Caiet” este la neutru. Spunem „un caiet” și „două caiete”.",
+      "ru": "Слово caiet («тетрадь») среднего рода. Говорим «un caiet» и «două caiete».",
       "note": "",
       "source": "content/lexicon/A1-02.json"
     },
@@ -150583,8 +150647,8 @@
       "source": "content/lexicon/A1-03.json"
     },
     {
-      "word": "Am un coș cu mâncare pentru picnic.",
-      "ru": "У меня корзина с едой для пикника.",
+      "word": "Unde e coșul de gunoi?",
+      "ru": "Где мусорное ведро?",
       "note": "",
       "source": "content/lexicon/A1-03.json"
     },
@@ -150631,8 +150695,8 @@
       "source": "content/lexicon/A1-03.json"
     },
     {
-      "word": "Etichetez cutia cu adresa ta.",
-      "ru": "Я наклеиваю на коробку этикетку с твоим адресом.",
+      "word": "Etichetez borcanele cu dulceață.",
+      "ru": "Я наклеиваю этикетки на банки с вареньем.",
       "note": "",
       "source": "content/lexicon/A1-03.json"
     },
@@ -151057,8 +151121,8 @@
       "source": "content/lexicon/A1-03.json"
     },
     {
-      "word": "După unu vine doi.",
-      "ru": "После единицы идёт двойка.",
+      "word": "Număr de la zero la zece: zero, unu, doi, trei, patru, cinci, șase, șapte, opt, nouă, zece.",
+      "ru": "Я считаю от нуля до десяти: ноль, один, два, три, четыре, пять, шесть, семь, восемь, девять, десять.",
       "note": "",
       "source": "content/lexicon/A1-03.json"
     },
@@ -151213,8 +151277,8 @@
       "source": "content/lexicon/A1-04.json"
     },
     {
-      "word": "Routerul este lângă calculator.",
-      "ru": "Роутер стоит рядом с компьютером.",
+      "word": "Cum mă conectez la router?",
+      "ru": "Как подключиться к роутеру?",
       "note": "",
       "source": "content/lexicon/A1-04.json"
     },
@@ -151231,8 +151295,8 @@
       "source": "content/lexicon/A1-04.json"
     },
     {
-      "word": "Tipăresc biletul pentru tren.",
-      "ru": "Я распечатываю билет на поезд.",
+      "word": "Unde pot tipări biletul de tren?",
+      "ru": "Где я могу распечатать билет на поезд?",
       "note": "",
       "source": "content/lexicon/A1-04.json"
     },
@@ -151273,8 +151337,8 @@
       "source": "content/lexicon/A1-04.json"
     },
     {
-      "word": "Geaca are un fermoar negru.",
-      "ru": "У куртки чёрная молния.",
+      "word": "Nu se închide fermoarul.",
+      "ru": "Молния не застёгивается.",
       "note": "",
       "source": "content/lexicon/A1-04.json"
     },
@@ -151309,8 +151373,8 @@
       "source": "content/lexicon/A1-04.json"
     },
     {
-      "word": "Plătesc cu cardul.",
-      "ru": "Я плачу картой.",
+      "word": "Pot plăti cu cardul?",
+      "ru": "Можно заплатить картой? / Можно оплатить картой?",
       "note": "",
       "source": "content/lexicon/A1-04.json"
     },
@@ -153775,8 +153839,8 @@
       "source": "content/lexicon/A2-04.json"
     },
     {
-      "word": "Lângă pat este o priză.",
-      "ru": "Рядом с кроватью есть розетка.",
+      "word": "Ai scos fierul de călcat din priză?",
+      "ru": "Ты вынул вилку утюга из розетки?",
       "note": "",
       "source": "content/lexicon/A2-04.json"
     },
@@ -153817,8 +153881,8 @@
       "source": "content/lexicon/A2-04.json"
     },
     {
-      "word": "Tencuiala a căzut de pe perete.",
-      "ru": "Штукатурка осыпалась со стены.",
+      "word": "În baie cade tencuiala de pe tavan.",
+      "ru": "В ванной с потолка сыплется штукатурка.",
       "note": "",
       "source": "content/lexicon/A2-04.json"
     },
@@ -156697,8 +156761,8 @@
       "source": "content/lexicon/B1-02.json"
     },
     {
-      "word": "De emoție, a bâiguit câteva cuvinte și a tăcut.",
-      "ru": "От волнения он пробормотал несколько слов и замолчал.",
+      "word": "De emoție, am început să bâigui.",
+      "ru": "От волнения я начал говорить сбивчиво.",
       "note": "",
       "source": "content/lexicon/B1-02.json"
     },
@@ -156848,7 +156912,7 @@
     },
     {
       "word": "A îngăimat un răspuns și s-a uitat în jos.",
-      "ru": "Он невнятно ответил и опустил глаза.",
+      "ru": "Он с трудом выдавил из себя ответ и опустил глаза.",
       "note": "",
       "source": "content/lexicon/B1-02.json"
     },
@@ -161173,8 +161237,8 @@
       "source": "content/lexicon/B2-01.json"
     },
     {
-      "word": "Ea beneficiază de sprijinul colegilor.",
-      "ru": "Она пользуется поддержкой коллег.",
+      "word": "Pot beneficia de o reducere dacă plătesc în avans?",
+      "ru": "Могу я получить скидку, если заплачу заранее?",
       "note": "",
       "source": "content/lexicon/B2-01.json"
     },
@@ -166303,14 +166367,14 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Comanda este gata.",
-      "ru": "Заказ готов.",
+      "word": "Aș vrea să fac o comandă.",
+      "ru": "Я хотел бы сделать заказ.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Mărul copt este dulce.",
-      "ru": "Спелое яблоко сладкое.",
+      "word": "Banana este coaptă.",
+      "ru": "Банан спелый.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -166363,8 +166427,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Locuiesc la etajul trei.",
-      "ru": "Я живу на третьем этаже (по-русски — на четвёртом).",
+      "word": "Urc un etaj pe scări.",
+      "ru": "Я поднимаюсь по лестнице на один этаж.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -166393,8 +166457,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Mănânc iaurt la micul dejun.",
-      "ru": "На завтрак я ем йогурт.",
+      "word": "La micul dejun mănânc iaurt cu fructe.",
+      "ru": "На завтрак я ем йогурт с фруктами.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -166459,8 +166523,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Orezul este în oală.",
-      "ru": "Рис в кастрюле.",
+      "word": "La cină fac orez cu legume.",
+      "ru": "На ужин я готовлю рис с овощами.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -166477,8 +166541,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Părul ei este lung.",
-      "ru": "Её волосы длинные.",
+      "word": "Mă spăl pe păr în fiecare dimineață.",
+      "ru": "Я мою голову каждое утро.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -166699,8 +166763,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Folosesc o aplicație pentru bilete.",
-      "ru": "Я пользуюсь приложением для билетов.",
+      "word": "Cumpăr bilete de tren prin aplicație.",
+      "ru": "Я покупаю билеты на поезд через приложение.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -166729,8 +166793,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Bateria telefonului este goală.",
-      "ru": "Батарея телефона разряжена.",
+      "word": "Bateria telefonului s-a descărcat.",
+      "ru": "Батарея телефона разрядилась.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -166765,8 +166829,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Cabinetul doctorului este la etajul doi.",
-      "ru": "Кабинет врача на втором этаже.",
+      "word": "Cabinetul medicului este la parter.",
+      "ru": "Кабинет врача на первом этаже.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -166795,8 +166859,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Comand o cafea.",
-      "ru": "Я заказываю кофе.",
+      "word": "Aș vrea să comand o pizza la domiciliu.",
+      "ru": "Я хотел бы заказать пиццу на дом.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -166873,14 +166937,14 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Telefonul are doi ani de garanție.",
-      "ru": "На телефон два года гарантии.",
+      "word": "La închirierea apartamentului am plătit o garanție.",
+      "ru": "При аренде квартиры я внёс залог.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
     {
       "word": "Nu găsesc cheile.",
-      "ru": "Я не нахожу ключи.",
+      "ru": "Не могу найти ключи.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -166939,8 +167003,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Sunt începător la chitară.",
-      "ru": "Я начинающий гитарист.",
+      "word": "Fratele meu este un chitarist începător.",
+      "ru": "Мой брат — начинающий гитарист.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -166951,8 +167015,8 @@
       "source": "content/lexicon/cards-01.json"
     },
     {
-      "word": "Închiriez un apartament în centru.",
-      "ru": "Я снимаю квартиру в центре.",
+      "word": "Închiriez un apartament direct de la proprietar.",
+      "ru": "Я снимаю квартиру напрямую у владельца.",
       "note": "",
       "source": "content/lexicon/cards-01.json"
     },
@@ -167047,8 +167111,8 @@
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Am pierdut o geantă.",
-      "ru": "Я потерял сумку.",
+      "word": "Am pierdut ultimul autobuz.",
+      "ru": "Я опоздал на последний автобус.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167083,8 +167147,8 @@
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Vă rog să confirmați primirea.",
-      "ru": "Пожалуйста, подтвердите получение.",
+      "word": "Vă rog să confirmați primirea mesajului.",
+      "ru": "Пожалуйста, подтвердите получение сообщения.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167095,8 +167159,8 @@
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Ce înseamnă rambursare?",
-      "ru": "Что значит «rambursare»?",
+      "word": "Cât durează rambursarea banilor?",
+      "ru": "Сколько времени занимает возврат денег?",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167113,14 +167177,14 @@
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Cer informații despre returnare.",
-      "ru": "Я запрашиваю информацию о возврате товара.",
+      "word": "Care este termenul de returnare a produsului?",
+      "ru": "В какой срок можно вернуть товар?",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Când pot ridica răspunsul?",
-      "ru": "Когда я могу забрать ответ?",
+      "word": "De unde pot ridica coletul?",
+      "ru": "Где я могу забрать посылку?",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167191,8 +167255,8 @@
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Utilitățile nu sunt incluse.",
-      "ru": "Коммунальные услуги не включены.",
+      "word": "Utilitățile sunt incluse în chirie?",
+      "ru": "Коммунальные услуги входят в арендную плату?",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167211,6 +167275,12 @@
     {
       "word": "M-am adaptat la noul program.",
       "ru": "Я привык к новому графику.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Am adaptat jocul pentru copii.",
+      "ru": "Мы адаптировали игру для детей.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167240,13 +167310,13 @@
     },
     {
       "word": "Așteptăm aprobarea coordonatoarei.",
-      "ru": "Мы ждём одобрения координатора (она).",
+      "ru": "Мы ждём одобрения координатора.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Banca este deschisă până la ora patru.",
-      "ru": "Банк открыт до четырёх часов.",
+      "word": "Ne așezăm pe o bancă în parc.",
+      "ru": "Мы садимся на скамейку в парке.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167257,8 +167327,8 @@
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Chiria este mică, dar cheltuielile sunt variabile.",
-      "ru": "Аренда небольшая, но расходы переменные.",
+      "word": "Cheltuielile cu încălzirea cresc iarna.",
+      "ru": "Зимой расходы на отопление растут.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167281,8 +167351,8 @@
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Mă conectez de pe calculator.",
-      "ru": "Я захожу с компьютера.",
+      "word": "Nu mă pot conecta la rețeaua Wi-Fi.",
+      "ru": "Я не могу подключиться к сети Wi-Fi.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167432,13 +167502,13 @@
     },
     {
       "word": "Coletul a fost livrat cu o piesă lipsă.",
-      "ru": "Посылку доставили с недостающей деталью.",
+      "ru": "Посылку доставили, но в ней не хватало одной детали.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Am schimbat programul pentru că naveta era obositoare.",
-      "ru": "Я изменил график, потому что дорога на работу была утомительной.",
+      "word": "Fac naveta cu trenul între Brașov și Predeal.",
+      "ru": "Я регулярно езжу на поезде из Брашова в Предял и обратно.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167455,8 +167525,8 @@
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Aplicația cere o permisiune nouă.",
-      "ru": "Приложение запрашивает новое разрешение.",
+      "word": "Aplicația cere permisiunea de a accesa camera.",
+      "ru": "Приложение запрашивает разрешение на доступ к камере.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167521,8 +167591,8 @@
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Tehnicianul a spus că scurgerea trebuie urmărită.",
-      "ru": "Техник сказал, что утечку нужно отслеживать.",
+      "word": "Am observat o scurgere de apă sub chiuvetă.",
+      "ru": "Я заметил протечку под раковиной.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167571,6 +167641,12 @@
     {
       "word": "Ulterior, tehnicianul a înlocuit garnitura.",
       "ru": "Позже техник заменил прокладку.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
+      "word": "Pot urmări coletul online?",
+      "ru": "Можно отследить посылку онлайн?",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167635,8 +167711,8 @@
       "source": "content/lexicon/cards-02.json"
     },
     {
-      "word": "Aprofundăm tema prin proiecte.",
-      "ru": "Мы углубляем тему через проекты.",
+      "word": "Vreau să îmi aprofundez cunoștințele de română.",
+      "ru": "Я хочу углубить свои знания румынского языка.",
       "note": "",
       "source": "content/lexicon/cards-02.json"
     },
@@ -167653,8 +167729,8 @@
       "source": "content/lexicon/cards-03.json"
     },
     {
-      "word": "Bursa acoperă taxa.",
-      "ru": "Стипендия покрывает оплату.",
+      "word": "Bursa acoperă taxa de studii.",
+      "ru": "Стипендия покрывает плату за обучение.",
       "note": "",
       "source": "content/lexicon/cards-03.json"
     },
@@ -167713,8 +167789,8 @@
       "source": "content/lexicon/cards-03.json"
     },
     {
-      "word": "Participarea a crescut cu zece persoane.",
-      "ru": "Участие выросло на десять человек.",
+      "word": "Numărul participanților a crescut cu zece.",
+      "ru": "Число участников выросло на десять человек.",
       "note": "",
       "source": "content/lexicon/cards-03.json"
     },
@@ -167755,8 +167831,8 @@
       "source": "content/lexicon/cards-03.json"
     },
     {
-      "word": "Nu generalizăm două experiențe.",
-      "ru": "Мы не обобщаем два опыта.",
+      "word": "Nu putem generaliza pe baza a doar două exemple.",
+      "ru": "Мы не можем делать обобщения всего по двум примерам.",
       "note": "",
       "source": "content/lexicon/cards-03.json"
     },
@@ -167803,8 +167879,8 @@
       "source": "content/lexicon/cards-03.json"
     },
     {
-      "word": "Lumina s-a întrerupt.",
-      "ru": "Свет прервался.",
+      "word": "S-a întrerupt legătura.",
+      "ru": "Связь прервалась.",
       "note": "",
       "source": "content/lexicon/cards-03.json"
     },
@@ -167863,8 +167939,8 @@
       "source": "content/lexicon/cards-03.json"
     },
     {
-      "word": "Potrivit raportului, accesul a crescut.",
-      "ru": "Согласно отчёту, доступ вырос.",
+      "word": "Potrivit raportului, numărul de vizitatori a crescut.",
+      "ru": "Согласно отчёту, число посетителей выросло.",
       "note": "",
       "source": "content/lexicon/cards-03.json"
     },
@@ -168139,12 +168215,6 @@
       "source": "content/lexicon/cards-03.json"
     },
     {
-      "word": "Pot plăti cu cardul?",
-      "ru": "Можно заплатить картой? / Можно оплатить картой?",
-      "note": "",
-      "source": "content/lexicon/cards-03.json"
-    },
-    {
       "word": "Cartea este nouă.",
       "ru": "Книга новая.",
       "note": "",
@@ -168205,8 +168275,8 @@
       "source": "content/lexicon/cards-03.json"
     },
     {
-      "word": "Cobor la centru.",
-      "ru": "Я выхожу в центре.",
+      "word": "Cobor la următoarea stație.",
+      "ru": "Я выхожу на следующей остановке.",
       "note": "",
       "source": "content/lexicon/cards-03.json"
     },
@@ -168307,8 +168377,8 @@
       "source": "content/lexicon/cards-03.json"
     },
     {
-      "word": "Întreb despre drum.",
-      "ru": "Я спрашиваю о дороге.",
+      "word": "Poți să-mi arăți drumul spre gară?",
+      "ru": "Можешь показать мне дорогу к вокзалу?",
       "note": "",
       "source": "content/lexicon/cards-03.json"
     },
@@ -168619,8 +168689,8 @@
       "source": "content/lexicon/cards-04.json"
     },
     {
-      "word": "Stau două nopți.",
-      "ru": "Я останусь на две ночи.",
+      "word": "Aș vrea o cameră pentru două nopți.",
+      "ru": "Я хотел бы номер на две ночи.",
       "note": "",
       "source": "content/lexicon/cards-04.json"
     },
@@ -168793,14 +168863,14 @@
       "source": "content/lexicon/cards-04.json"
     },
     {
-      "word": "Care este programul?",
-      "ru": "Какое расписание?",
+      "word": "Care este programul farmaciei?",
+      "ru": "В какие часы работает аптека?",
       "note": "",
       "source": "content/lexicon/cards-04.json"
     },
     {
-      "word": "Am o programare marți.",
-      "ru": "У меня запись на вторник.",
+      "word": "Aș vrea să fac o programare la medic pentru marți.",
+      "ru": "Я хотел бы записаться к врачу на вторник.",
       "note": "",
       "source": "content/lexicon/cards-04.json"
     },
@@ -168829,8 +168899,8 @@
       "source": "content/lexicon/cards-04.json"
     },
     {
-      "word": "Restul este patru lei.",
-      "ru": "Сдача — четыре лея.",
+      "word": "Am primit patru lei rest.",
+      "ru": "Я получил четыре лея сдачи.",
       "note": "",
       "source": "content/lexicon/cards-04.json"
     },
@@ -168901,8 +168971,8 @@
       "source": "content/lexicon/cards-04.json"
     },
     {
-      "word": "Este o seară frumoasă.",
-      "ru": "Это красивый вечер.",
+      "word": "O seară frumoasă!",
+      "ru": "Хорошего вечера!",
       "note": "",
       "source": "content/lexicon/cards-04.json"
     },
@@ -168997,8 +169067,8 @@
       "source": "content/lexicon/cards-04.json"
     },
     {
-      "word": "Costul total este zece lei.",
-      "ru": "Общая стоимость — десять леев.",
+      "word": "Care este costul total?",
+      "ru": "Какова общая стоимость?",
       "note": "",
       "source": "content/lexicon/cards-04.json"
     },
@@ -169093,8 +169163,8 @@
       "source": "content/lexicon/cards-05.json"
     },
     {
-      "word": "Caut un abonament pentru sală.",
-      "ru": "Я ищу абонемент в зал.",
+      "word": "Mi-am făcut un abonament la sală.",
+      "ru": "Я оформил абонемент в спортзал.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
@@ -169183,6 +169253,12 @@
       "source": "content/lexicon/cards-05.json"
     },
     {
+      "word": "Mă aștept la o întârziere.",
+      "ru": "Я ожидаю задержки.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
       "word": "Atunci locuiam aproape de parc.",
       "ru": "Тогда я жил возле парка.",
       "note": "",
@@ -169191,6 +169267,12 @@
     {
       "word": "Am un singur bagaj.",
       "ru": "У меня только одно место багажа.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Trebuie să schimb becul din bucătărie.",
+      "ru": "Мне нужно заменить лампочку на кухне.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
@@ -169225,8 +169307,8 @@
       "source": "content/lexicon/cards-05.json"
     },
     {
-      "word": "Am trimis o cerere prin formular.",
-      "ru": "Я отправил заявку через форму.",
+      "word": "Am depus o cerere la primărie.",
+      "ru": "Я подал заявление в мэрию.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
@@ -169249,8 +169331,8 @@
       "source": "content/lexicon/cards-05.json"
     },
     {
-      "word": "Aștept o confirmare prin mesaj.",
-      "ru": "Я жду подтверждение сообщением.",
+      "word": "Aștept confirmarea rezervării prin e-mail.",
+      "ru": "Я жду подтверждения бронирования по электронной почте.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
@@ -169309,8 +169391,8 @@
       "source": "content/lexicon/cards-05.json"
     },
     {
-      "word": "Care este destinația călătoriei?",
-      "ru": "Какой пункт назначения поездки?",
+      "word": "Te sun când ajung la destinație.",
+      "ru": "Я позвоню тебе, когда доберусь до места назначения.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
@@ -169459,14 +169541,14 @@
       "source": "content/lexicon/cards-05.json"
     },
     {
-      "word": "La început nu am înțeles ora.",
-      "ru": "Вначале я не понял время.",
+      "word": "La început nu am înțeles întrebarea.",
+      "ru": "Сначала я не понял вопроса.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
     {
-      "word": "Trimit mesajul cu întârziere.",
-      "ru": "Я отправляю сообщение с опозданием.",
+      "word": "Trenul a sosit cu o întârziere de zece minute.",
+      "ru": "Поезд прибыл с опозданием на десять минут.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
@@ -169513,20 +169595,26 @@
       "source": "content/lexicon/cards-05.json"
     },
     {
+      "word": "Ne mutăm la Brașov în iunie.",
+      "ru": "В июне мы переезжаем в Брашов.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
       "word": "Nunta are loc sâmbătă.",
       "ru": "Свадьба состоится в субботу.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
     {
-      "word": "Am obiceiul să merg pe jos după lucru.",
-      "ru": "У меня привычка гулять пешком после работы.",
+      "word": "De obicei merg pe jos la serviciu.",
+      "ru": "Обычно я хожу на работу пешком.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
     {
-      "word": "După călătorie am simțit multă oboseală.",
-      "ru": "После поездки я почувствовал сильную усталость.",
+      "word": "Am adormit imediat de oboseală.",
+      "ru": "От усталости я сразу уснул.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
@@ -169657,8 +169745,8 @@
       "source": "content/lexicon/cards-06.json"
     },
     {
-      "word": "Aștept o confirmare pentru reparație.",
-      "ru": "Я жду подтверждение по ремонту.",
+      "word": "Cât costă reparația frigiderului?",
+      "ru": "Сколько стоит ремонт холодильника?",
       "note": "",
       "source": "content/lexicon/cards-06.json"
     },
@@ -169731,6 +169819,12 @@
     {
       "word": "Am uitat telefonul acasă.",
       "ru": "Я забыл телефон дома.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Adaugă o lingură de ulei de măsline.",
+      "ru": "Добавь столовую ложку оливкового масла.",
       "note": "",
       "source": "content/lexicon/cards-06.json"
     },
@@ -169861,8 +169955,8 @@
       "source": "content/lexicon/cards-06.json"
     },
     {
-      "word": "Verific cererea prin alt canal.",
-      "ru": "Проверяю заявку по другому каналу.",
+      "word": "Ce canal de comunicare preferați?",
+      "ru": "Какой канал связи вы предпочитаете?",
       "note": "",
       "source": "content/lexicon/cards-06.json"
     },
@@ -169879,8 +169973,8 @@
       "source": "content/lexicon/cards-06.json"
     },
     {
-      "word": "Chitanța arată altă sumă.",
-      "ru": "Квитанция показывает другую сумму.",
+      "word": "Pe chitanță apare altă sumă.",
+      "ru": "В квитанции указана другая сумма.",
       "note": "",
       "source": "content/lexicon/cards-06.json"
     },
@@ -169909,8 +170003,8 @@
       "source": "content/lexicon/cards-06.json"
     },
     {
-      "word": "Concluzia propune un prim pas mic.",
-      "ru": "Вывод предлагает небольшой первый шаг.",
+      "word": "Am ajuns la concluzia că trebuie să schimbăm planul.",
+      "ru": "Мы пришли к выводу, что нужно изменить план.",
       "note": "",
       "source": "content/lexicon/cards-06.json"
     },
@@ -169921,8 +170015,8 @@
       "source": "content/lexicon/cards-06.json"
     },
     {
-      "word": "La consultație am explicat cronologia.",
-      "ru": "На консультации я объяснил хронологию.",
+      "word": "Aș vrea să mă programez la o consultație.",
+      "ru": "Я хотел бы записаться на приём к врачу.",
       "note": "",
       "source": "content/lexicon/cards-06.json"
     },
@@ -169945,8 +170039,8 @@
       "source": "content/lexicon/cards-06.json"
     },
     {
-      "word": "Suma nu corespunde documentului.",
-      "ru": "Сумма не соответствует документу.",
+      "word": "Produsul nu corespunde descrierii de pe site.",
+      "ru": "Товар не соответствует описанию на сайте.",
       "note": "",
       "source": "content/lexicon/cards-06.json"
     },
@@ -170059,8 +170153,8 @@
       "source": "content/lexicon/cards-06.json"
     },
     {
-      "word": "Cursul oferă feedback la exerciții.",
-      "ru": "Курс даёт обратную связь по упражнениям.",
+      "word": "Am primit feedback de la profesoară.",
+      "ru": "Я получил обратную связь от преподавательницы.",
       "note": "",
       "source": "content/lexicon/cards-06.json"
     },
@@ -170077,8 +170171,8 @@
       "source": "content/lexicon/cards-06.json"
     },
     {
-      "word": "Meșterul a verificat garnitura.",
-      "ru": "Мастер проверил уплотнитель.",
+      "word": "Meșterul a schimbat garnitura de la robinet.",
+      "ru": "Мастер заменил прокладку в кране.",
       "note": "",
       "source": "content/lexicon/cards-06.json"
     },
@@ -170101,8 +170195,14 @@
       "source": "content/lexicon/cards-06.json"
     },
     {
-      "word": "Indicatorul este greu de citit.",
-      "ru": "Указатель трудно прочитать.",
+      "word": "Nu am văzut indicatorul spre gară.",
+      "ru": "Я не заметил указатель на вокзал.",
+      "note": "",
+      "source": "content/lexicon/cards-06.json"
+    },
+    {
+      "word": "Am comparat doi indicatori economici.",
+      "ru": "Мы сравнили два экономических показателя.",
       "note": "",
       "source": "content/lexicon/cards-06.json"
     },
@@ -170113,7 +170213,7 @@
       "source": "content/lexicon/cards-06.json"
     },
     {
-      "word": "Instalarea era planificată luni.",
+      "word": "Instalarea era programată pentru luni.",
       "ru": "Установка была назначена на понедельник.",
       "note": "",
       "source": "content/lexicon/cards-06.json"
@@ -170126,7 +170226,7 @@
     },
     {
       "word": "Am un interes deosebit pentru istoria cartierului.",
-      "ru": "Я интересуюсь историей района.",
+      "ru": "Я особенно интересуюсь историей района.",
       "note": "",
       "source": "content/lexicon/cards-06.json"
     },
@@ -170173,14 +170273,14 @@
       "source": "content/lexicon/cards-06.json"
     },
     {
-      "word": "Clădirea are nevoie de lucrări de întreținere.",
-      "ru": "Зданию нужны работы по обслуживанию.",
+      "word": "Am plătit întreținerea pe luna trecută.",
+      "ru": "Я оплатил коммунальные услуги за прошлый месяц.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Am cerut o lămurire despre întrebare.",
-      "ru": "Я попросил разъяснения по вопросу.",
+      "word": "Am cerut lămuriri despre factura de gaz.",
+      "ru": "Я попросил разъяснить счёт за газ.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170233,20 +170333,20 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Putem negocia ora, dar nu durata întâlnirii.",
-      "ru": "Время можно согласовать, но не продолжительность встречи.",
+      "word": "Am negociat chiria cu proprietarul.",
+      "ru": "Я обсуждал с хозяином квартиры размер арендной платы.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Am ascultat obiecția despre oră.",
-      "ru": "Я выслушал возражение насчёт времени.",
+      "word": "Aveți vreo obiecție la propunerea mea?",
+      "ru": "У вас есть возражения против моего предложения?",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Am o obișnuință nouă după mutare.",
-      "ru": "После переезда у меня появилась новая привычка.",
+      "word": "Din obișnuință, am coborât la vechea stație.",
+      "ru": "По привычке я вышел на старой остановке.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170269,8 +170369,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Aș avea nevoie de orientare la început.",
-      "ru": "Мне в начале понадобится введение в работу.",
+      "word": "În prima zi am avut o sesiune de orientare pentru noii angajați.",
+      "ru": "В первый день у нас была вводная встреча для новых сотрудников.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170329,8 +170429,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Am ascultat poziția vecinei.",
-      "ru": "Я выслушал позицию соседки.",
+      "word": "Vecina și-a explicat poziția la ședință.",
+      "ru": "Соседка объяснила свою позицию на собрании.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170359,8 +170459,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Clubul a fost un prilej să cunosc vecini.",
-      "ru": "Клуб стал поводом познакомиться с соседями.",
+      "word": "Petrecerea a fost un bun prilej de a-mi cunoaște vecinii.",
+      "ru": "Вечеринка стала хорошей возможностью познакомиться с соседями.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170425,8 +170525,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Recepționera a verificat condițiile.",
-      "ru": "Сотрудница ресепшена проверила условия.",
+      "word": "Recepționera mi-a confirmat rezervarea.",
+      "ru": "Сотрудница на стойке регистрации подтвердила мою бронь.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170467,8 +170567,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Încercăm să remediem problema de legătură.",
-      "ru": "Мы пытаемся устранить проблему со связью.",
+      "word": "Tehnicianul a remediat defecțiunea în câteva minute.",
+      "ru": "Техник устранил неисправность за несколько минут.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170509,14 +170609,14 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Planul reduce risipa de alimente.",
-      "ru": "План сокращает потери продуктов.",
+      "word": "Cum putem reduce risipa de alimente?",
+      "ru": "Как сократить количество еды, которую мы выбрасываем?",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Caut un rol potrivit experienței mele.",
-      "ru": "Я ищу роль, подходящую к моему опыту.",
+      "word": "Ce rol ai în echipă?",
+      "ru": "Какую роль ты играешь в команде?",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170539,8 +170639,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Senzația s-a schimbat ieri.",
-      "ru": "Ощущение изменилось вчера.",
+      "word": "Am senzația că am uitat ceva.",
+      "ru": "У меня такое ощущение, что я что-то забыл.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170551,8 +170651,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Am trimis o sesizare despre indicator.",
-      "ru": "Я отправил обращение по поводу указателя.",
+      "word": "Am depus o sesizare la primărie privind iluminatul stradal.",
+      "ru": "Я подал в мэрию обращение по поводу уличного освещения.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170575,8 +170675,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Ioana apreciază spațiul din locuință.",
-      "ru": "Иоана ценит пространство в жилье.",
+      "word": "Avem nevoie de mai mult spațiu de depozitare.",
+      "ru": "Нам нужно больше места для хранения вещей.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170587,8 +170687,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Stabilim ora după răspunsurile vecinilor.",
-      "ru": "Мы назначаем время по ответам соседей.",
+      "word": "Am stabilit împreună ora întâlnirii.",
+      "ru": "Мы вместе назначили время встречи.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170641,8 +170741,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Compar două trasee spre curs.",
-      "ru": "Я сравниваю два маршрута до курса.",
+      "word": "Care este cel mai scurt traseu până la gară?",
+      "ru": "Какой маршрут до вокзала самый короткий?",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170660,7 +170760,7 @@
     },
     {
       "word": "După verificare vom decide pasul următor.",
-      "ru": "После проверки мы решим следующий шаг.",
+      "ru": "После проверки мы решим, что делать дальше.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170671,8 +170771,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Accesul la înregistrări aparține doar echipei desemnate.",
-      "ru": "Доступ к записям имеет только назначенная команда.",
+      "word": "Doar membrii echipei au acces la înregistrări.",
+      "ru": "Доступ к записям есть только у членов команды.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170737,6 +170837,12 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
+      "word": "Am discutat anterior această problemă.",
+      "ru": "Мы уже обсуждали эту проблему раньше.",
+      "note": "",
+      "source": "content/lexicon/cards-07.json"
+    },
+    {
       "word": "Coordonatoarea aprobă textul după verificare.",
       "ru": "Координаторка утверждает текст после проверки.",
       "note": "",
@@ -170755,14 +170861,14 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Mirela nu a asistat la anunț.",
-      "ru": "Мирела не присутствовала при объявлении.",
+      "word": "Am asistat la ședința consiliului local.",
+      "ru": "Я присутствовал на заседании местного совета.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Asocierea dintre program și înscrieri nu dovedește cauza.",
-      "ru": "Связь между программой и записями не доказывает причину.",
+      "word": "Există o asociere între durata somnului și rezultatele la examene.",
+      "ru": "Есть связь между продолжительностью сна и результатами экзаменов.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170809,8 +170915,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Cauzalitatea nu rezultă doar din ordinea evenimentelor.",
-      "ru": "Причинность не следует только из порядка событий.",
+      "word": "Există o relație de cauzalitate între cele două fenomene?",
+      "ru": "Есть ли причинно-следственная связь между этими двумя явлениями?",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170833,8 +170939,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Coerența textului depinde de legătura dintre idei.",
-      "ru": "Связность текста зависит от связи между идеями.",
+      "word": "Exemplele dau coerență textului.",
+      "ru": "Примеры придают тексту связность.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170845,14 +170951,14 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Avem nevoie de un număr comparabil pentru fiecare perioadă.",
-      "ru": "Нам нужно сопоставимое число за каждый период.",
+      "word": "Chiria este comparabilă cu cea din cartierul vecin.",
+      "ru": "Арендная плата сопоставима с той, что в соседнем районе.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Daria propune o sesiune nouă ca posibilă compensație.",
-      "ru": "Дария предлагает новую сессию как возможную компенсацию.",
+      "word": "Am primit o compensație pentru întârzierea trenului.",
+      "ru": "Я получил компенсацию за задержку поезда.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170863,8 +170969,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Completarea formularului durează cât este necesar pentru verificare.",
-      "ru": "Заполнение формуляра длится столько, сколько нужно для проверки.",
+      "word": "Aveți nevoie de ajutor la completarea formularului?",
+      "ru": "Вам нужна помощь с заполнением бланка?",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170875,8 +170981,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Confidențialitatea cere un acces limitat la listă.",
-      "ru": "Конфиденциальность требует ограниченного доступа к списку.",
+      "word": "Vă rugăm să respectați confidențialitatea datelor personale.",
+      "ru": "Просим вас соблюдать конфиденциальность персональных данных.",
       "note": "",
       "source": "content/lexicon/cards-07.json"
     },
@@ -170887,8 +170993,8 @@
       "source": "content/lexicon/cards-07.json"
     },
     {
-      "word": "Am comparat consumul în aceleași condiții.",
-      "ru": "Мы сравнили потребление в одинаковых условиях.",
+      "word": "Factura arată consumul de energie din ultima lună.",
+      "ru": "В счёте указан расход энергии за последний месяц.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -170911,8 +171017,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Am convenit asupra unui test de o lună.",
-      "ru": "Мы договорились о месячном тесте.",
+      "word": "Am convenit asupra datei întâlnirii.",
+      "ru": "Мы договорились о дате встречи.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -170929,8 +171035,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Nu putem deduce ora anunțului din ora intrării.",
-      "ru": "Мы не можем вывести время объявления из времени входа.",
+      "word": "Din mesaj putem deduce că trenul are întârziere.",
+      "ru": "Из сообщения можно сделать вывод, что поезд опаздывает.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -170953,8 +171059,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Am depus cererea prin canalul indicat în exercițiu.",
-      "ru": "Я подал заявление через указанный в упражнении канал.",
+      "word": "Am depus o cerere de înscriere la curs.",
+      "ru": "Я подал заявление на зачисление на курс.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -170965,8 +171071,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Un deșeu poate proveni și din ambalaj.",
-      "ru": "Отходом может стать и упаковка.",
+      "word": "Unde pot duce deșeurile electronice?",
+      "ru": "Куда можно сдать электронные отходы?",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -170977,8 +171083,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Un recipient deteriorat intră în evaluare.",
-      "ru": "Повреждённая ёмкость идёт на оценку.",
+      "word": "Coletul a ajuns deteriorat.",
+      "ru": "Посылка пришла повреждённой.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171037,8 +171143,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Am numit explicit persoana responsabilă.",
-      "ru": "Я явно назвал ответственное лицо.",
+      "word": "Am cerut un răspuns explicit.",
+      "ru": "Я попросил дать однозначный ответ.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171049,8 +171155,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Fezabilitatea testului depinde de personalul disponibil.",
-      "ru": "Осуществимость теста зависит от доступного персонала.",
+      "word": "Primăria a comandat un studiu de fezabilitate pentru noul pod.",
+      "ru": "Мэрия заказала технико-экономическое обоснование строительства нового моста.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171067,8 +171173,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Impactul trebuie comparat pe aceeași perioadă.",
-      "ru": "Воздействие нужно сравнивать за один и тот же период.",
+      "word": "Ce impact are zgomotul asupra somnului?",
+      "ru": "Как шум влияет на сон?",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171097,8 +171203,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Intriga urmărește trei vecini și sala lor.",
-      "ru": "Сюжет следует за тремя соседями и их залом.",
+      "word": "Intriga romanului se complică în al doilea capitol.",
+      "ru": "Сюжет романа усложняется во второй главе.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171133,8 +171239,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "O întrerupere poate îngreuna studiul.",
-      "ru": "Перерыв может затруднить учёбу.",
+      "word": "Aseară a fost o întrerupere de curent.",
+      "ru": "Вчера вечером отключили электричество.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171145,8 +171251,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Învățarea include încercări și corectarea lor.",
-      "ru": "Обучение включает попытки и их исправление.",
+      "word": "Cititul cu voce tare mă ajută la învățarea limbii române.",
+      "ru": "Чтение вслух помогает мне изучать румынский язык.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171169,8 +171275,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "O măsură clară trebuie folosită în ambele luni.",
-      "ru": "В оба месяца нужно использовать чёткую меру.",
+      "word": "Croitorul mi-a luat măsurile pentru un costum.",
+      "ru": "Портной снял с меня мерки для костюма.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171199,8 +171305,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Neconcordanța privește atelierul promis și ruta reală.",
-      "ru": "Расхождение касается обещанной мастерской и реального маршрута.",
+      "word": "Am observat o neconcordanță între comandă și factură.",
+      "ru": "Я заметил расхождение между заказом и счётом.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171247,8 +171353,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Pasajul scurt are trepte.",
-      "ru": "В коротком переходе есть ступени.",
+      "word": "Trecem strada prin pasajul subteran.",
+      "ru": "Мы переходим улицу по подземному переходу.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171259,8 +171365,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Perspectiva Elenei pornește de la liniște.",
-      "ru": "Точка зрения Елены исходит из тишины.",
+      "word": "Din perspectiva unui părinte, orele încep prea devreme.",
+      "ru": "С точки зрения родителя, занятия начинаются слишком рано.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171295,8 +171401,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Centrul prioritizează confirmarea înscrierilor.",
-      "ru": "Центр отдаёт приоритет подтверждению записей.",
+      "word": "Cum prioritizezi sarcinile când ai puțin timp?",
+      "ru": "Как ты расставляешь приоритеты в задачах, когда времени мало?",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171319,8 +171425,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Prototipul are o pagină scurtă.",
-      "ru": "У прототипа короткая страница.",
+      "word": "Am testat primul prototip al aplicației.",
+      "ru": "Мы протестировали первый прототип приложения.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171331,8 +171437,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "O întârziere poate face grupul să rateze legătura.",
-      "ru": "Опоздание может заставить группу упустить пересадку.",
+      "word": "Am ratat ultimul tren spre Brașov.",
+      "ru": "Я опоздал на последний поезд до Брашова.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171343,14 +171449,14 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Recepționistul a notat apelurile înregistrate.",
-      "ru": "Администратор записал зарегистрированные звонки.",
+      "word": "Recepționistul a semnat pentru primirea coletului.",
+      "ru": "Сотрудник службы приёма расписался в получении посылки.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Un recipient se poate deteriora.",
-      "ru": "Ёмкость может испортиться.",
+      "word": "Păstrați cafeaua într-un recipient închis ermetic.",
+      "ru": "Храните кофе в герметично закрытой ёмкости.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171373,8 +171479,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "O reducere pentru alt atelier este doar o alternativă propusă.",
-      "ru": "Скидка на другую мастерскую — лишь предложенная альтернатива.",
+      "word": "Studenții beneficiază de o reducere de 20%.",
+      "ru": "Студентам предоставляется скидка 20%.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171439,8 +171545,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Textul intră în revizie joi seara.",
-      "ru": "Текст идёт на проверку в четверг вечером.",
+      "word": "Am dus mașina la revizie.",
+      "ru": "Я отвёз машину на техническое обслуживание.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171451,8 +171557,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Revizuirea concluziei a păstrat limita datelor.",
-      "ru": "Пересмотр вывода сохранил ограничение данных.",
+      "word": "După revizuirea contractului, am semnat ambele exemplare.",
+      "ru": "После пересмотра договора я подписал оба экземпляра.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171463,8 +171569,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Ruta de rezervă nu are nicio schimbare de tren.",
-      "ru": "В запасном маршруте нет ни одной пересадки.",
+      "word": "Am păstrat o cheie de rezervă.",
+      "ru": "Я оставил себе запасной ключ.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171481,8 +171587,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Secvența pașilor pune verificarea înainte de invitație.",
-      "ru": "Последовательность шагов ставит проверку перед приглашением.",
+      "word": "Repetă secvența de cifre în aceeași ordine.",
+      "ru": "Повтори последовательность цифр в том же порядке.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171523,8 +171629,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Susțin o probă limitată, nu o schimbare imediată.",
-      "ru": "Я выступаю за ограниченный пробный период, а не за немедленную перемену.",
+      "word": "Susțin propunerea de a prelungi programul bibliotecii.",
+      "ru": "Я поддерживаю предложение продлить часы работы библиотеки.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171541,8 +171647,8 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Teza susține un test de o lună.",
-      "ru": "Тезис выступает за ежемесячный тест.",
+      "word": "Autoarea își susține teza cu exemple concrete.",
+      "ru": "Автор подкрепляет свой тезис конкретными примерами.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
@@ -171571,14 +171677,20 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
-      "word": "Ghidul are o trimitere către documentul complet.",
-      "ru": "В руководстве есть ссылка на полный документ.",
+      "word": "Nota de subsol conține o trimitere la articolul original.",
+      "ru": "В сноске есть ссылка на исходную статью.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },
     {
       "word": "O verificare ulterioară a clarificat problema.",
       "ru": "Последующая проверка прояснила проблему.",
+      "note": "",
+      "source": "content/lexicon/cards-08.json"
+    },
+    {
+      "word": "Am aflat ulterior motivul întârzierii.",
+      "ru": "Позднее мы узнали причину опоздания.",
       "note": "",
       "source": "content/lexicon/cards-08.json"
     },

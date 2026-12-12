@@ -48,7 +48,7 @@ export type LexEntry = {
   pos: LexPos;
   level: LexLevel;
   theme: LexTheme;
-  noun?: {gender: 'm' | 'f' | 'n'; plural: string; definite: string; /** No usable plural: `plural` may be empty and is left out of the grammar line. */ uncountable?: true};
+  noun?: {gender: 'm' | 'f' | 'n'; plural: string; definite: string; /** No usable plural: `plural` may be empty and is left out of the grammar line. */ uncountable?: true; singularOnly?: true};
   verb?: {conjugation: 'I' | 'II' | 'III' | 'IV'; eu: string; el: string; participle: string; reflexive?: 'se' | 'și'; /** Only 3rd-person forms: `eu` may be empty and is left out of the grammar line. */ impersonal?: true};
   adj?: {f: string; mpl: string; fpl: string} | {invariable: true};
   example: Example;
@@ -61,6 +61,8 @@ export type LexEntry = {
    * A card whose word is one of these counts as a form card of the lemma, like the forms in the grammar block.
    */
   cardForms?: string[];
+  /** A linked card may teach a different sense, e.g. a measure vs a road sign. */
+  cardSenses?: Record<string, Pick<LexEntry, 'pos' | 'ru' | 'example' | 'note' | 'noun' | 'verb' | 'adj'>>;
 };
 
 export const POS_LABEL: Record<LexPos, string> = {
@@ -74,7 +76,7 @@ export function formatLexiconGrammar(entry: LexEntry): string {
   const parts = [entry.stress];
   if (entry.noun) {
     const { gender, plural, uncountable } = entry.noun;
-    parts.push(GENDER_LABEL[gender], uncountable ? 'нет мн. ч.' : `мн. ч. ${plural}`);
+    parts.push(GENDER_LABEL[gender], entry.noun.singularOnly ? 'только ед. ч.' : uncountable ? 'обычно в ед. ч.' : `мн. ч. ${plural}`);
   }
   if (entry.verb) {
     const { conjugation, participle, reflexive, impersonal } = entry.verb;
@@ -146,8 +148,9 @@ export function lexiconToWordEntry(entry: LexEntry): WordEntry {
     level: entry.level,
     theme: entry.theme,
     lexGrammar: formatLexiconGrammar(entry),
-    lexLemma: entry.lemma,
+    lexLemma: entry.verb?.reflexive ? cardWord(entry) : entry.lemma,
     lexiconId: entry.id,
+    ...(entry.note ? {lexNote: entry.note} : {}),
   };
 }
 
@@ -168,6 +171,13 @@ export function entryFormKeys(entry: LexEntry): string[] {
 /** True when the card word is not the lemma itself but one of the entry's own forms (e.g. «citesc» for «citi»). */
 export const cardHoldsForm = (cardWord: string, entry: LexEntry) =>
   lexLemmaKey(cardWord) !== lexLemmaKey(entry.lemma) && entryFormKeys(entry).includes(lexLemmaKey(cardWord));
+
+export function lexiconSense(entry: LexEntry, cardId: string): LexEntry {
+  const sense = entry.cardSenses?.[cardId];
+  if (!sense) return entry;
+  const {id, lemma, stress, level, theme} = entry;
+  return {id, lemma, stress, level, theme, ...sense};
+}
 
 const isEmpty = (value: unknown) => typeof value !== 'string' || !value.trim();
 /** Academy cards carry this filler instead of a real part of speech; it counts as missing. */
@@ -198,11 +208,11 @@ export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): Word
       added.push(lexiconToWordEntry(entry));
       continue;
     }
-    const derived = lexiconToWordEntry(entry);
     for (const id of entry.alsoIds ?? []) claim(id);
     for (const id of [entry.id, ...(entry.alsoIds ?? [])]) {
       const target = index.get(id);
       if (target === undefined) throw new Error(`Lexicon enrichment targets unknown card ${id}`);
+      const derived = lexiconToWordEntry(lexiconSense(entry, id));
       const card = {...merged[target]};
       merged[target] = card;
       // The entry's stress belongs to the lemma; a card that holds another form of it keeps its own (possibly empty) stress.
@@ -215,6 +225,13 @@ export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): Word
       card.lexGrammar = derived.lexGrammar;
       card.lexLemma = derived.lexLemma;
       card.lexiconId = derived.lexiconId;
+      // The dictionary only downloads its level. Carry the extra usage details
+      // with that word. Only the first pair is available by default in a round.
+      if (derived.lexNote) card.lexNote = derived.lexNote;
+      if (derived.ru !== card.ru) card.lexTranslation = derived.ru;
+      const example = derived.examples[0];
+      const first = card.examples[0];
+      if (first?.ro !== example.ro || first.ru !== example.ru) card.lexExample = example;
     }
   }
   return [...merged, ...added];

@@ -199,7 +199,7 @@
     "id": "ACA.A2.05.w5",
     "lemma": "opri",
     "stress": "oprí",
-    "ru": "останавливать; останавливаться",
+    "ru": "останавливаться",
     "pos": "verb",
     "level": "A2",
     "theme": "city-transport",
@@ -207,13 +207,14 @@
       "conjugation": "IV",
       "eu": "opresc",
       "el": "oprește",
-      "participle": "oprit"
+      "participle": "oprit",
+      "reflexive": "se"
     },
     "example": {
       "ro": "Mașina s-a oprit brusc.",
       "ru": "Машина резко остановилась."
     },
-    "note": "С «se»: a se opri — «останавливаться»; без «se»: a opri mașina — «остановить машину»."
+    "note": "A se opri — останавливаться. A opri mașina — остановить машину."
   },
   {
     "id": "ACA.A2.18.w10",
@@ -250,7 +251,7 @@
       "ro": "Le telefonăm părinților.",
       "ru": "Мы звоним родителям."
     },
-    "note": "В речи почти всегда мн. ч. părinți — «родители»; об отце и матери по отдельности говорят tata и mama."
+    "note": "Un părinte — один из родителей. Ambii părinți — оба родителя."
   },
   {
     "id": "ACA.A2.12.w5",
@@ -282,7 +283,7 @@
     ],
     "lemma": "pierde",
     "stress": "piérde",
-    "ru": "терять; проигрывать",
+    "ru": "терять; проигрывать; опаздывать на транспорт",
     "pos": "verb",
     "level": "A2",
     "theme": "abstract",
@@ -293,8 +294,8 @@
       "participle": "pierdut"
     },
     "example": {
-      "ro": "Am pierdut o geantă.",
-      "ru": "Я потерял сумку."
+      "ro": "Am pierdut ultimul autobuz.",
+      "ru": "Я опоздал на последний автобус."
     }
   },
   {
@@ -414,8 +415,8 @@
       "definite": "primirea"
     },
     "example": {
-      "ro": "Vă rog să confirmați primirea.",
-      "ru": "Пожалуйста, подтвердите получение."
+      "ro": "Vă rog să confirmați primirea mesajului.",
+      "ru": "Пожалуйста, подтвердите получение сообщения."
     }
   },
   {
@@ -445,8 +446,8 @@
       "definite": "rambursarea"
     },
     "example": {
-      "ro": "Ce înseamnă rambursare?",
-      "ru": "Что значит «rambursare»?"
+      "ro": "Cât durează rambursarea banilor?",
+      "ru": "Сколько времени занимает возврат денег?"
     }
   },
   {
@@ -501,8 +502,8 @@
       "definite": "returnarea"
     },
     "example": {
-      "ro": "Cer informații despre returnare.",
-      "ru": "Я запрашиваю информацию о возврате товара."
+      "ro": "Care este termenul de returnare a produsului?",
+      "ru": "В какой срок можно вернуть товар?"
     }
   },
   {
@@ -520,8 +521,8 @@
       "participle": "ridicat"
     },
     "example": {
-      "ro": "Când pot ridica răspunsul?",
-      "ru": "Когда я могу забрать ответ?"
+      "ro": "De unde pot ridica coletul?",
+      "ru": "Где я могу забрать посылку?"
     }
   },
   {
@@ -690,7 +691,7 @@
       "ro": "Taie roșiile în bucăți.",
       "ru": "Нарежь помидоры кусками."
     },
-    "note": "Неправильные формы: eu tai, el taie (без -ez); повелительное taie!"
+    "note": "Eu tai — я режу, el taie — он режет. Taie! — Нарежь!"
   },
   {
     "id": "ACA.A2.15.w2",
@@ -751,8 +752,8 @@
       "definite": "utilitatea"
     },
     "example": {
-      "ro": "Utilitățile nu sunt incluse.",
-      "ru": "Коммунальные услуги не включены."
+      "ro": "Utilitățile sunt incluse în chirie?",
+      "ru": "Коммунальные услуги входят в арендную плату?"
     },
     "note": "В значении «коммунальные услуги» слово почти всегда во мн. ч.: utilitățile."
   },
@@ -804,7 +805,7 @@
     ],
     "lemma": "adapta",
     "stress": "adaptá",
-    "ru": "адаптировать; (a se adapta) приспосабливаться",
+    "ru": "приспосабливаться, адаптироваться",
     "pos": "verb",
     "level": "B1",
     "theme": "abstract",
@@ -812,13 +813,31 @@
       "conjugation": "I",
       "eu": "adaptez",
       "el": "adaptează",
-      "participle": "adaptat"
+      "participle": "adaptat",
+      "reflexive": "se"
     },
     "example": {
       "ro": "M-am adaptat la noul program.",
       "ru": "Я привык к новому графику."
     },
-    "note": "Чаще с «se»: a se adapta la + сущ. — «адаптироваться к чему-то»."
+    "note": "A se adapta la ceva — приспосабливаться к чему-либо. A adapta ceva — адаптировать что-либо.",
+    "cardSenses": {
+      "ACA.B1.20.w8": {
+        "pos": "verb",
+        "ru": "адаптировать, приспособить что-либо",
+        "verb": {
+          "conjugation": "I",
+          "eu": "adaptez",
+          "el": "adaptează",
+          "participle": "adaptat"
+        },
+        "example": {
+          "ro": "Am adaptat jocul pentru copii.",
+          "ru": "Мы адаптировали игру для детей."
+        },
+        "note": "Укажите, что именно вы меняете. Если вы сами привыкаете к новым условиям, скажите mă adaptez la…"
+      }
+    }
   },
   {
     "id": "ACA.B1.02.w7",
@@ -911,14 +930,14 @@
     },
     "example": {
       "ro": "Așteptăm aprobarea coordonatoarei.",
-      "ru": "Мы ждём одобрения координатора (она)."
+      "ru": "Мы ждём одобрения координатора."
     }
   },
   {
     "id": "ACA.B1.07.w11",
     "lemma": "bancă",
     "stress": "báncă",
-    "ru": "банк; скамья",
+    "ru": "скамья; банк",
     "pos": "noun",
     "level": "B1",
     "theme": "shopping-money",
@@ -928,8 +947,8 @@
       "definite": "banca"
     },
     "example": {
-      "ro": "Banca este deschisă până la ora patru.",
-      "ru": "Банк открыт до четырёх часов."
+      "ro": "Ne așezăm pe o bancă în parc.",
+      "ru": "Мы садимся на скамейку в парке."
     },
     "note": "Bancă — и «банк», и «скамья» (bancă în parc); мн. ч. bănci одно для обоих значений."
   },
@@ -971,8 +990,8 @@
       "definite": "cheltuiala"
     },
     "example": {
-      "ro": "Chiria este mică, dar cheltuielile sunt variabile.",
-      "ru": "Аренда небольшая, но расходы переменные."
+      "ro": "Cheltuielile cu încălzirea cresc iarna.",
+      "ru": "Зимой расходы на отопление растут."
     },
     "note": "Чаще встречается мн. ч. cheltuieli — «расходы»."
   },
@@ -1037,7 +1056,7 @@
     "id": "ACA.B1.16.w5",
     "lemma": "conecta",
     "stress": "conectá",
-    "ru": "подключать; подключаться",
+    "ru": "подключаться, входить в систему",
     "pos": "verb",
     "level": "B1",
     "theme": "science-tech",
@@ -1045,13 +1064,14 @@
       "conjugation": "I",
       "eu": "conectez",
       "el": "conectează",
-      "participle": "conectat"
+      "participle": "conectat",
+      "reflexive": "se"
     },
     "example": {
-      "ro": "Mă conectez de pe calculator.",
-      "ru": "Я захожу с компьютера."
+      "ro": "Nu mă pot conecta la rețeaua Wi-Fi.",
+      "ru": "Я не могу подключиться к сети Wi-Fi."
     },
-    "note": "С «se»: a se conecta la ... — «подключаться к ...»; без «se»: a conecta — «подключать»."
+    "note": "A se conecta la o rețea — подключаться к сети. A conecta un telefon la rețea — подключать телефон к сети."
   },
   {
     "id": "ACA.B1.19.w10",
@@ -1070,7 +1090,7 @@
       "ro": "Aleg conectorul după sens.",
       "ru": "Я выбираю связующее слово по смыслу."
     },
-    "note": "В технике (разъём) — ср. р., мн. conectoare."
+    "note": "Conectori discursivi — слова и выражения, которые связывают части текста. Технический разъём — un conector, два разъёма — două conectoare."
   },
   {
     "id": "ACA.B1.16.w1",
@@ -1298,15 +1318,16 @@
     "theme": "time-calendar",
     "verb": {
       "conjugation": "I",
-      "eu": "durez",
+      "eu": "",
       "el": "durează",
-      "participle": "durat"
+      "participle": "durat",
+      "impersonal": true
     },
     "example": {
       "ro": "Adaptarea a durat trei luni.",
       "ru": "Адаптация длилась три месяца."
     },
-    "note": "Чаще всего используется 3-е лицо: durează / a durat."
+    "note": "О длительности говорят в третьем лице. Cât durează drumul? — Сколько времени занимает дорога?"
   },
   {
     "id": "ACA.B1.08.w9",
@@ -1337,8 +1358,9 @@
     "theme": "science-tech",
     "noun": {
       "gender": "f",
-      "plural": "fiabilități",
-      "definite": "fiabilitatea"
+      "plural": "",
+      "definite": "fiabilitatea",
+      "uncountable": true
     },
     "example": {
       "ro": "Pentru mine contează fiabilitatea, nu doar designul.",
@@ -1547,7 +1569,7 @@
     },
     "example": {
       "ro": "Coletul a fost livrat cu o piesă lipsă.",
-      "ru": "Посылку доставили с недостающей деталью."
+      "ru": "Посылку доставили, но в ней не хватало одной детали."
     }
   },
   {
@@ -1582,10 +1604,10 @@
       "definite": "naveta"
     },
     "example": {
-      "ro": "Am schimbat programul pentru că naveta era obositoare.",
-      "ru": "Я изменил график, потому что дорога на работу была утомительной."
+      "ro": "Fac naveta cu trenul între Brașov și Predeal.",
+      "ru": "Я регулярно езжу на поезде из Брашова в Предял и обратно."
     },
-    "note": "A face naveta — «ездить каждый день на работу в другой город»."
+    "note": "A face naveta — регулярно ездить туда и обратно, например на работу или учёбу."
   },
   {
     "id": "ACA.B1.20.w6",
@@ -1637,8 +1659,8 @@
       "definite": "permisiunea"
     },
     "example": {
-      "ro": "Aplicația cere o permisiune nouă.",
-      "ru": "Приложение запрашивает новое разрешение."
+      "ro": "Aplicația cere permisiunea de a accesa camera.",
+      "ru": "Приложение запрашивает разрешение на доступ к камере."
     }
   },
   {
@@ -1849,8 +1871,8 @@
       "definite": "scurgerea"
     },
     "example": {
-      "ro": "Tehnicianul a spus că scurgerea trebuie urmărită.",
-      "ru": "Техник сказал, что утечку нужно отслеживать."
+      "ro": "Am observat o scurgere de apă sub chiuvetă.",
+      "ru": "Я заметил протечку под раковиной."
     }
   },
   {
@@ -1912,7 +1934,7 @@
     "id": "ACA.B1.01.w9",
     "lemma": "stinge",
     "stress": "stínge",
-    "ru": "выключать; тушить; гаснуть",
+    "ru": "гаснуть",
     "pos": "verb",
     "level": "B1",
     "theme": "home",
@@ -1920,13 +1942,14 @@
       "conjugation": "III",
       "eu": "sting",
       "el": "stinge",
-      "participle": "stins"
+      "participle": "stins",
+      "reflexive": "se"
     },
     "example": {
       "ro": "Lumina s-a stins brusc.",
       "ru": "Свет внезапно погас."
     },
-    "note": "С «se»: a se stinge — «гаснуть»; без «se»: a stinge lumina — «выключить свет»."
+    "note": "A se stinge — гаснуть. A stinge lumina — выключить свет. A stinge focul — потушить огонь."
   },
   {
     "id": "ACA.B1.04.w8",
@@ -2053,8 +2076,8 @@
       "participle": "urmărit"
     },
     "example": {
-      "ro": "Tehnicianul a spus că scurgerea trebuie urmărită.",
-      "ru": "Техник сказал, что утечку нужно отслеживать."
+      "ro": "Pot urmări coletul online?",
+      "ru": "Можно отследить посылку онлайн?"
     }
   },
   {
@@ -2082,7 +2105,7 @@
     "id": "ACA.B1.03.w10",
     "lemma": "vedea",
     "stress": "vedeá",
-    "ru": "видеть; (a se vedea) встречаться",
+    "ru": "встречаться, видеться",
     "pos": "verb",
     "level": "B1",
     "theme": "communication",
@@ -2090,13 +2113,14 @@
       "conjugation": "II",
       "eu": "văd",
       "el": "vede",
-      "participle": "văzut"
+      "participle": "văzut",
+      "reflexive": "se"
     },
     "example": {
       "ro": "Aș prefera să ne vedem luni.",
       "ru": "Я бы предпочёл, чтобы мы встретились в понедельник."
     },
-    "note": "С «se»: a se vedea — «встречаться, видеться»: Ne vedem mâine! — «До завтра!». Чередование e → ă: văd."
+    "note": "A se vedea — встречаться, видеться. Ne vedem mâine! — До завтра! A vedea pe cineva — видеть кого-либо. Чередование e → ă в форме văd."
   },
   {
     "id": "ACA.B1.05.w5",
@@ -2265,8 +2289,8 @@
       "participle": "aprofundat"
     },
     "example": {
-      "ro": "Aprofundăm tema prin proiecte.",
-      "ru": "Мы углубляем тему через проекты."
+      "ro": "Vreau să îmi aprofundez cunoștințele de română.",
+      "ru": "Я хочу углубить свои знания румынского языка."
     }
   },
   {

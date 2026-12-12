@@ -1,0 +1,14 @@
+# Партия 07
+
+Сверены 119 статей и 226 привязок к исходным карточкам. Изменены 35 статей. Ссылки ведут на статьи dexonline, формы и ударения проверены по разделу DOOM³ (2021), значения по DEX.
+
+- B1.d2004 [priléj](https://dexonline.ro/definitie/prilej) — ср. р., prilejuri. B2.d2084 [asociére](https://dexonline.ro/definitie/asociere) — ж. р., asocieri. Ударения верны. В примерах показаны un bun prilej de a и asociere între.
+- Признак uncountable выводил «нет мн. ч.». Внесены словарные формы с пояснением обычного ед. ч. для B1.d082 [întrețínere](https://dexonline.ro/definitie/întreținere) — întrețineri, B1.d2096 [risipă](https://dexonline.ro/definitie/risipă) — risipe, B2.d2083 [cauzalitate](https://dexonline.ro/definitie/cauzalitate) — cauzalități, B2.d099 [coerență](https://dexonline.ro/definitie/coerență) — coerențe. У B2.d2089 [acces](https://dexonline.ro/definitie/acces) «вход» даёт accesuri, «приступ» — accese.
+- Без мн. ч. оставлены B2.d078 [accesibilitate](https://dexonline.ro/definitie/accesibilitate), B2.d2087 [confidențialitate](https://dexonline.ro/definitie/confidențialitate), B1.d006 [trecut](https://dexonline.ro/definitie/trecut) «прошлое». У B1.d025 [original](https://dexonline.ro/definitie/original) «подлинник» подтверждены ср. р. и originale, A2.d2085 originalul уже привязана. Для обоих прилагательные описаны отдельно в примечаниях.
+- Сохранены женские леммы B1.d2043 [recepționeră](https://dexonline.ro/definitie/recepționeră) — recepționere и B2.d2069 [candidată](https://dexonline.ro/definitie/candidată) — candidate.
+- B1.d2034 [sesizare](https://dexonline.ro/definitie/sesizare) — обращение в мэрию, у [sesiza](https://dexonline.ro/definitie/sesiza) различены объект наблюдения и адресат сообщения. B2.d2057 [asista](https://dexonline.ro/definitie/asista) — la ședință и pe cineva. Среди бытовых сочетаний B1.d072 negocia chiria cu, B1.d2043 confirma rezervarea, B2.d029 ajutor la completarea formularului.
+- Помимо B1.d082 исправлены B1.d2085 [opínie](https://dexonline.ro/definitie/opinie), B1.d009 [perioádă](https://dexonline.ro/definitie/perioadă), B1.d060 [propúnere](https://dexonline.ro/definitie/propunere), B2.d071 [adícă](https://dexonline.ro/definitie/adică) (наречие).
+
+Вне партии остаются исходные ударения B1.d2085 o-pi-NI-e и B1.d2013 ver-SI-u-ne (нужно [versiúne](https://dexonline.ro/definitie/versiune)), помета «союз / разговорный маркер» B2.d071. mergeLexicon сохраняет заполненные поля. ACA.B2.02.w1 [anterior](https://dexonline.ro/definitie/anterior) «ранее» получает грамматику прилагательного B2.d006. Наречное употребление пояснено в статье, привязка сохранена.
+
+Node с lexicon-shared.mjs и lexicon.ts подтвердил совпадение порядка, ID, лемм, уровней, привязок и исходных переводов с HEAD до правок. Общие проверки оставлены координатору.

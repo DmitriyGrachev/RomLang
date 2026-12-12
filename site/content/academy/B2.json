@@ -838,8 +838,8 @@
         "ru": "прерваться",
         "forms": "se întrerupe, s-a întrerupt",
         "example": {
-          "ro": "Lumina s-a întrerupt.",
-          "ru": "Освещение прервалось."
+          "ro": "Convorbirea s-a întrerupt.",
+          "ru": "Разговор прервался."
         },
         "answers": [
           "a se întrerupe"
@@ -9504,8 +9504,8 @@
         "ru": "расти",
         "forms": "cresc; crescut",
         "example": {
-          "ro": "Participarea a crescut cu zece persoane.",
-          "ru": "Участие выросло на десять человек."
+          "ro": "Numărul participanților a crescut cu zece.",
+          "ru": "Число участников выросло на десять человек."
         },
         "answers": [
           "a crește"

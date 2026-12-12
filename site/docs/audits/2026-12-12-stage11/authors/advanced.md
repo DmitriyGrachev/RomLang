@@ -1,0 +1,11 @@
+# A2–B2 · Сомнения L4
+
+Формы и ударения сверены по DOOM³ (2021), значения по DEX (2009) на dexonline. Уровни сохранены. Рекомендации об активном словаре относятся к методике курса.
+
+- LX.A2.0325 [chepeng](https://dexonline.ro/definitie/chepeng) обозначает саму крышку люка. LX.A2.0339 [șindrilă](https://dexonline.ro/definitie/șindrilă) — дощечка для кровли, в примере материал. Оба слова достаточно узнавать в описании сельского дома. LX.A2.0343 [tencuială](https://dexonline.ro/definitie/tencuială) пригодится, чтобы сообщить хозяину квартиры о проблеме в ванной. Для LX.A2.0336 [priză](https://dexonline.ro/definitie/priză) добавлен бытовой вопрос с *a scoate din priză*.
+- LX.A2.0282 [afix](https://dexonline.ro/definitie/afix), LX.A2.0396 [istm](https://dexonline.ro/definitie/istm) и LX.A2.0421 [milionime](https://dexonline.ro/definitie/milionime) оставлены для узнавания в объяснениях грамматики, на карте и при чтении единиц измерения. Примеры уже раскрывают смысл через приставку, полуостров и микрометр.
+- Для активной речи B1 достаточно LX.B1.0157 [bolborosi](https://dexonline.ro/definitie/bolborosi) в сочетании *a bolborosi ceva*. Для чтения уточнены LX.B1.0156 [bâigui](https://dexonline.ro/definitie/bâigui) (сбивчивая речь, пример без прямого дополнения по DEX) и LX.B1.0181 [îngăima](https://dexonline.ro/definitie/îngăima) (с трудом произнести ответ). Сохранены [îngaim, îngaimă по DOOM³](https://dexonline.ro/definitie/îngăima/1262338).
+- LX.B2.0587 [cursant](https://dexonline.ro/definitie/cursant) — слушатель конкретного курса. Формы [cursantă, cursante](https://dexonline.ro/definitie/cursantă) уже были в примечании, добавлен перевод. Отдельной леммы в B1 нет.
+- В LX.B1.0680 [apela](https://dexonline.ro/definitie/apela) разведены обращение за помощью с *la* и телефонное значение с прямым дополнением (DEX 2016). LX.B2.0018 [beneficia](https://dexonline.ro/definitie/beneficia) показывает просьбу о скидке с *de*, LX.B2.0231 [adresa](https://dexonline.ro/definitie/adresa) — вопрос с дательным *cui*.
+
+Node сравнил 2 411 статей и карточки до и после через loadLexiconFiles, loadBaseDictionary и mergeLexicon. В десяти статьях менялись только переводы, примеры и примечания. Ограничение для повторения сохраняется. Рекомендация узнавать слово не меняет подбор карточек, а поле note не попадает в результат lexiconToWordEntry.

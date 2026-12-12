@@ -13,8 +13,8 @@
       "definite": "consumul"
     },
     "example": {
-      "ro": "Am comparat consumul în aceleași condiții.",
-      "ru": "Мы сравнили потребление в одинаковых условиях."
+      "ro": "Factura arată consumul de energie din ultima lună.",
+      "ru": "В счёте указан расход энергии за последний месяц."
     }
   },
   {
@@ -60,7 +60,7 @@
   {
     "id": "B2.d043",
     "lemma": "contraargument",
-    "stress": "contraargúment",
+    "stress": "contraargumént",
     "ru": "контраргумент",
     "pos": "noun",
     "level": "B2",
@@ -90,10 +90,10 @@
       "participle": "convenit"
     },
     "example": {
-      "ro": "Am convenit asupra unui test de o lună.",
-      "ru": "Мы договорились о месячном тесте."
+      "ro": "Am convenit asupra datei întâlnirii.",
+      "ru": "Мы договорились о дате встречи."
     },
-    "note": "Спрягается как a veni (convin, convine); группа условна. «Data convine tuturor» — дата всех устраивает.",
+    "note": "a conveni asupra unui lucru — договориться о чём-либо. В значении «устраивать» ставим лицо в дательном падеже. Îmi convine ora. — Меня устраивает время.",
     "alsoIds": [
       "ACA.B2.06.w3"
     ]
@@ -153,8 +153,8 @@
       "participle": "dedus"
     },
     "example": {
-      "ro": "Nu putem deduce ora anunțului din ora intrării.",
-      "ru": "Мы не можем вывести время объявления из времени входа."
+      "ro": "Din mesaj putem deduce că trenul are întârziere.",
+      "ru": "Из сообщения можно сделать вывод, что поезд опаздывает."
     }
   },
   {
@@ -225,8 +225,8 @@
       "participle": "depus"
     },
     "example": {
-      "ro": "Am depus cererea prin canalul indicat în exercițiu.",
-      "ru": "Я подал заявление через указанный в упражнении канал."
+      "ro": "Am depus o cerere de înscriere la curs.",
+      "ru": "Я подал заявление на зачисление на курс."
     },
     "note": "Устойчивые сочетания: a depune o cerere — подать заявление; a depune un efort — приложить усилие; a depune bani — внести деньги."
   },
@@ -262,8 +262,8 @@
       "definite": "deșeul"
     },
     "example": {
-      "ro": "Un deșeu poate proveni și din ambalaj.",
-      "ru": "Отходом может стать и упаковка."
+      "ro": "Unde pot duce deșeurile electronice?",
+      "ru": "Куда можно сдать электронные отходы?"
     },
     "alsoIds": [
       "ACA.B1.18.w2",
@@ -306,8 +306,8 @@
       "fpl": "deteriorate"
     },
     "example": {
-      "ro": "Un recipient deteriorat intră în evaluare.",
-      "ru": "Повреждённая ёмкость идёт на оценку."
+      "ro": "Coletul a ajuns deteriorat.",
+      "ru": "Посылка пришла повреждённой."
     },
     "alsoIds": [
       "ACA.B1.09.w8"
@@ -334,7 +334,7 @@
   {
     "id": "B2.d087",
     "lemma": "divertisment",
-    "stress": "divertísment",
+    "stress": "divertismént",
     "ru": "развлечение; досуг",
     "pos": "noun",
     "level": "B2",
@@ -377,15 +377,14 @@
     "theme": "study",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "educația",
-      "uncountable": true
+      "plural": "educații",
+      "definite": "educația"
     },
     "example": {
       "ro": "Discuția despre educație include și accesul la resurse.",
       "ru": "Разговор об образовании включает и доступ к ресурсам."
     },
-    "note": "Мн. ч. редко: educații."
+    "note": "Об образовании как сфере обычно говорят в единственном числе."
   },
   {
     "id": "B2.d2010",
@@ -488,7 +487,7 @@
   {
     "id": "B2.d036",
     "lemma": "explicit",
-    "stress": "explícit",
+    "stress": "explicít",
     "ru": "явный; чётко сформулированный",
     "pos": "adj",
     "level": "B2",
@@ -499,8 +498,8 @@
       "fpl": "explicite"
     },
     "example": {
-      "ro": "Am numit explicit persoana responsabilă.",
-      "ru": "Я явно назвал ответственное лицо."
+      "ro": "Am cerut un răspuns explicit.",
+      "ru": "Я попросил дать однозначный ответ."
     },
     "note": "Часто употребляется как наречие (explicit) без изменения: «явно, прямо»."
   },
@@ -537,10 +536,10 @@
       "uncountable": true
     },
     "example": {
-      "ro": "Fezabilitatea testului depinde de personalul disponibil.",
-      "ru": "Осуществимость теста зависит от доступного персонала."
+      "ro": "Primăria a comandat un studiu de fezabilitate pentru noul pod.",
+      "ru": "Мэрия заказала технико-экономическое обоснование строительства нового моста."
     },
-    "note": "Мн. ч. редко: fezabilități."
+    "note": "studiu de fezabilitate — технико-экономическое обоснование проекта."
   },
   {
     "id": "B2.d062",
@@ -594,10 +593,10 @@
       "definite": "impactul"
     },
     "example": {
-      "ro": "Impactul trebuie comparat pe aceeași perioadă.",
-      "ru": "Воздействие нужно сравнивать за один и тот же период."
+      "ro": "Ce impact are zgomotul asupra somnului?",
+      "ru": "Как шум влияет на сон?"
     },
-    "note": "Нейтральное слово: impact не обязательно отрицательное. Сочетание: impact asupra (+ ac.) — влияние на. Также impacte.",
+    "note": "Влияние может быть положительным или отрицательным. После asupra нужен родительный падеж.",
     "alsoIds": [
       "ACA.B2.17.w8"
     ]
@@ -624,7 +623,7 @@
   {
     "id": "B2.d074",
     "lemma": "infrastructură",
-    "stress": "infrastrúctură",
+    "stress": "infrastructúră",
     "ru": "инфраструктура",
     "pos": "noun",
     "level": "B2",
@@ -683,7 +682,7 @@
   {
     "id": "B2.d2099",
     "lemma": "intrigă",
-    "stress": "intrígă",
+    "stress": "íntrigă",
     "ru": "сюжет; интрига",
     "pos": "noun",
     "level": "B2",
@@ -694,8 +693,8 @@
       "definite": "intriga"
     },
     "example": {
-      "ro": "Intriga urmărește trei vecini și sala lor.",
-      "ru": "Сюжет следует за тремя соседями и их залом."
+      "ro": "Intriga romanului se complică în al doilea capitol.",
+      "ru": "Сюжет романа усложняется во второй главе."
     },
     "note": "В литературе — «сюжет, фабула»; в обычной речи — также «интрига, козни».",
     "alsoIds": [
@@ -810,8 +809,8 @@
       "definite": "întreruperea"
     },
     "example": {
-      "ro": "O întrerupere poate îngreuna studiul.",
-      "ru": "Перерыв может затруднить учёбу."
+      "ro": "Aseară a fost o întrerupere de curent.",
+      "ru": "Вчера вечером отключили электричество."
     }
   },
   {
@@ -843,15 +842,14 @@
     "theme": "study",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "învățarea",
-      "uncountable": true
+      "plural": "învățări",
+      "definite": "învățarea"
     },
     "example": {
-      "ro": "Învățarea include încercări și corectarea lor.",
-      "ru": "Обучение включает попытки и их исправление."
+      "ro": "Cititul cu voce tare mă ajută la învățarea limbii române.",
+      "ru": "Чтение вслух помогает мне изучать румынский язык."
     },
-    "note": "Мн. ч. редко: învățări."
+    "note": "Когда речь идёт о процессе, обычно употребляют единственное число."
   },
   {
     "id": "B2.d045",
@@ -923,8 +921,8 @@
       "definite": "măsura"
     },
     "example": {
-      "ro": "O măsură clară trebuie folosită în ambele luni.",
-      "ru": "В оба месяца нужно использовать чёткую меру."
+      "ro": "Croitorul mi-a luat măsurile pentru un costum.",
+      "ru": "Портной снял с меня мерки для костюма."
     },
     "note": "a lua măsuri — принимать меры."
   },
@@ -957,15 +955,14 @@
     "theme": "city-transport",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "mobilitatea",
-      "uncountable": true
+      "plural": "mobilități",
+      "definite": "mobilitatea"
     },
     "example": {
       "ro": "Am inclus nevoile persoanelor cu mobilitate redusă.",
       "ru": "Мы учли потребности людей с ограниченной подвижностью."
     },
-    "note": "Мн. ч. редко: mobilități."
+    "note": "В сочетании mobilitate redusă («ограниченная подвижность») употребляется единственное число."
   },
   {
     "id": "B2.d2111",
@@ -1014,8 +1011,8 @@
       "definite": "neconcordanța"
     },
     "example": {
-      "ro": "Neconcordanța privește atelierul promis și ruta reală.",
-      "ru": "Расхождение касается обещанной мастерской и реального маршрута."
+      "ro": "Am observat o neconcordanță între comandă și factură.",
+      "ru": "Я заметил расхождение между заказом и счётом."
     }
   },
   {
@@ -1174,8 +1171,8 @@
       "definite": "pasajul"
     },
     "example": {
-      "ro": "Pasajul scurt are trepte.",
-      "ru": "В коротком переходе есть ступени."
+      "ro": "Trecem strada prin pasajul subteran.",
+      "ru": "Мы переходим улицу по подземному переходу."
     },
     "note": "Pasaj — подземный или пешеходный переход, торговый пассаж и отрывок из текста."
   },
@@ -1184,14 +1181,14 @@
     "lemma": "păi",
     "stress": "păi",
     "ru": "ну; так вот; да ведь",
-    "pos": "part",
+    "pos": "interj",
     "level": "B2",
     "theme": "grammar-words",
     "example": {
       "ro": "Păi, putem verifica înainte de a decide.",
       "ru": "Ну, мы можем проверить, прежде чем решать."
     },
-    "note": "Разговорная частица: вводит ответ или возражение; значение зависит от контекста."
+    "note": "Разговорное междометие. Вводит ответ или возражение."
   },
   {
     "id": "B2.d2101",
@@ -1207,8 +1204,8 @@
       "definite": "perspectiva"
     },
     "example": {
-      "ro": "Perspectiva Elenei pornește de la liniște.",
-      "ru": "Точка зрения Елены исходит из тишины."
+      "ro": "Din perspectiva unui părinte, orele încep prea devreme.",
+      "ru": "С точки зрения родителя, занятия начинаются слишком рано."
     }
   },
   {
@@ -1239,15 +1236,14 @@
     "theme": "communication",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "politețea",
-      "uncountable": true
+      "plural": "politeți",
+      "definite": "politețea"
     },
     "example": {
       "ro": "O formulă de politețe nu înlocuiește o cerere clară.",
       "ru": "Формула вежливости не заменяет чёткой просьбы."
     },
-    "note": "Мн. ч. редко: politeți."
+    "note": "Вежливость как качество — politețe. Знаки внимания, любезности — politeți или разговорное politețuri."
   },
   {
     "id": "B2.d2019",
@@ -1288,7 +1284,7 @@
   {
     "id": "B2.d021",
     "lemma": "prevedere",
-    "stress": "prevédere",
+    "stress": "prevedére",
     "ru": "положение (документа); предусмотрительность",
     "pos": "noun",
     "level": "B2",
@@ -1319,10 +1315,10 @@
       "participle": "prioritizat"
     },
     "example": {
-      "ro": "Centrul prioritizează confirmarea înscrierilor.",
-      "ru": "Центр отдаёт приоритет подтверждению записей."
+      "ro": "Cum prioritizezi sarcinile când ai puțin timp?",
+      "ru": "Как ты расставляешь приоритеты в задачах, когда времени мало?"
     },
-    "note": "Новое слово по образцу английского; в строгом стиле — a acorda prioritate.",
+    "note": "Глагол зафиксирован в DOOM³. Можно также сказать a acorda prioritate unei sarcini — отдать приоритет задаче.",
     "alsoIds": [
       "ACA.B2.08.w6",
       "ACA.B2.12.w3"
@@ -1403,8 +1399,8 @@
       "definite": "prototipul"
     },
     "example": {
-      "ro": "Prototipul are o pagină scurtă.",
-      "ru": "У прототипа короткая страница."
+      "ro": "Am testat primul prototip al aplicației.",
+      "ru": "Мы протестировали первый прототип приложения."
     }
   },
   {
@@ -1424,7 +1420,7 @@
       "ro": "Raportul aparține organizatorilor inițiativei.",
       "ru": "Отчёт принадлежит организаторам инициативы."
     },
-    "note": "Также «отношение, связь»: raport între două lucruri.",
+    "note": "Отчёты — rapoarte. В значении «отношения, связи» множественное число — raporturi.",
     "alsoIds": [
       "ACA.B1.06.w12",
       "A2.d2092"
@@ -1445,8 +1441,8 @@
       "participle": "ratat"
     },
     "example": {
-      "ro": "O întârziere poate face grupul să rateze legătura.",
-      "ru": "Опоздание может заставить группу упустить пересадку."
+      "ro": "Am ratat ultimul tren spre Brașov.",
+      "ru": "Я опоздал на последний поезд до Брашова."
     },
     "note": "a rata trenul — опоздать на поезд."
   },
@@ -1472,7 +1468,7 @@
     "id": "B2.d2033",
     "lemma": "recepționist",
     "stress": "recepționíst",
-    "ru": "сотрудник приёма; администратор",
+    "ru": "сотрудник службы приёма отправлений (редкое слово)",
     "pos": "noun",
     "level": "B2",
     "theme": "work",
@@ -1482,10 +1478,10 @@
       "definite": "recepționistul"
     },
     "example": {
-      "ro": "Recepționistul a notat apelurile înregistrate.",
-      "ru": "Администратор записал зарегистрированные звонки."
+      "ro": "Recepționistul a semnat pentru primirea coletului.",
+      "ru": "Сотрудник службы приёма расписался в получении посылки."
     },
-    "note": "Женский род: recepționistă."
+    "note": "Редкое слово. Для сотрудника на стойке регистрации в гостинице обычно используют recepționer, для сотрудницы — recepționeră."
   },
   {
     "id": "B2.d2094",
@@ -1501,8 +1497,8 @@
       "definite": "recipientul"
     },
     "example": {
-      "ro": "Un recipient se poate deteriora.",
-      "ru": "Ёмкость может испортиться."
+      "ro": "Păstrați cafeaua într-un recipient închis ermetic.",
+      "ru": "Храните кофе в герметично закрытой ёмкости."
     },
     "alsoIds": [
       "ACA.B1.18.w3",
@@ -1527,7 +1523,7 @@
       "ro": "Dan recunoaște că invitația era neclară.",
       "ru": "Дан признаёт, что приглашение было неясным."
     },
-    "note": "Спрягается как a cunoaște (recunosc, recunoaște); группа условна."
+    "note": "a recunoaște pe cineva după voce — узнать кого-то по голосу. A recunoaște că… — признать, что…"
   },
   {
     "id": "B2.d098",
@@ -1584,8 +1580,8 @@
       "definite": "reducerea"
     },
     "example": {
-      "ro": "O reducere pentru alt atelier este doar o alternativă propusă.",
-      "ru": "Скидка на другую мастерскую — лишь предложенная альтернатива."
+      "ro": "Studenții beneficiază de o reducere de 20%.",
+      "ru": "Студентам предоставляется скидка 20%."
     },
     "alsoIds": [
       "ACA.B1.10.w5"
@@ -1614,7 +1610,7 @@
     "id": "B2.d026",
     "lemma": "referință",
     "stress": "referínță",
-    "ru": "ссылка; отсылка; отзыв",
+    "ru": "ссылка; отсылка; рекомендация (о человеке)",
     "pos": "noun",
     "level": "B2",
     "theme": "communication",
@@ -1796,8 +1792,8 @@
   {
     "id": "B2.d2008",
     "lemma": "revizie",
-    "stress": "revizíe",
-    "ru": "проверка; ревизия; техосмотр",
+    "stress": "revízie",
+    "ru": "проверка; ревизия; техническое обслуживание",
     "pos": "noun",
     "level": "B2",
     "theme": "work",
@@ -1807,8 +1803,8 @@
       "definite": "revizia"
     },
     "example": {
-      "ro": "Textul intră în revizie joi seara.",
-      "ru": "Текст идёт на проверку в четверг вечером."
+      "ro": "Am dus mașina la revizie.",
+      "ru": "Я отвёз машину на техническое обслуживание."
     }
   },
   {
@@ -1849,8 +1845,8 @@
       "definite": "revizuirea"
     },
     "example": {
-      "ro": "Revizuirea concluziei a păstrat limita datelor.",
-      "ru": "Пересмотр вывода сохранил ограничение данных."
+      "ro": "După revizuirea contractului, am semnat ambele exemplare.",
+      "ru": "После пересмотра договора я подписал оба экземпляра."
     },
     "alsoIds": [
       "ACA.B2.20.w11"
@@ -1882,7 +1878,7 @@
     "id": "B2.d2052",
     "lemma": "rezervă",
     "stress": "rezérvă",
-    "ru": "запас; резерв",
+    "ru": "запас; резерв; оговорка",
     "pos": "noun",
     "level": "B2",
     "theme": "shopping-money",
@@ -1892,8 +1888,8 @@
       "definite": "rezerva"
     },
     "example": {
-      "ro": "Ruta de rezervă nu are nicio schimbare de tren.",
-      "ru": "В запасном маршруте нет ни одной пересадки."
+      "ro": "Am păstrat o cheie de rezervă.",
+      "ru": "Я оставил себе запасной ключ."
     },
     "alsoIds": [
       "ACA.B2.21.w6"
@@ -1955,8 +1951,8 @@
       "definite": "secvența"
     },
     "example": {
-      "ro": "Secvența pașilor pune verificarea înainte de invitație.",
-      "ru": "Последовательность шагов ставит проверку перед приглашением."
+      "ro": "Repetă secvența de cifre în aceeași ordine.",
+      "ru": "Повтори последовательность цифр в том же порядке."
     }
   },
   {
@@ -2091,8 +2087,8 @@
       "participle": "susținut"
     },
     "example": {
-      "ro": "Susțin o probă limitată, nu o schimbare imediată.",
-      "ru": "Я выступаю за ограниченный пробный период, а не за немедленную перемену."
+      "ro": "Susțin propunerea de a prelungi programul bibliotecii.",
+      "ru": "Я поддерживаю предложение продлить часы работы библиотеки."
     },
     "note": "Спрягается как a ține/a menține (susțin, susține). a susține că… — утверждать, что…; a susține un examen — сдавать экзамен.",
     "alsoIds": [
@@ -2155,8 +2151,8 @@
       "definite": "teza"
     },
     "example": {
-      "ro": "Teza susține un test de o lună.",
-      "ru": "Тезис выступает за ежемесячный тест."
+      "ro": "Autoarea își susține teza cu exemple concrete.",
+      "ru": "Автор подкрепляет свой тезис конкретными примерами."
     },
     "note": "teză de doctorat — докторская диссертация; в школе teză — письменная контрольная."
   },
@@ -2181,7 +2177,7 @@
   {
     "id": "B2.d052",
     "lemma": "totuși",
-    "stress": "totúși",
+    "stress": "tótuși",
     "ru": "всё же; тем не менее",
     "pos": "adv",
     "level": "B2",
@@ -2234,7 +2230,7 @@
     "id": "B2.d2063",
     "lemma": "trimitere",
     "stress": "trimítere",
-    "ru": "ссылка; отсылка; направление",
+    "ru": "ссылка; отсылка; направление к врачу",
     "pos": "noun",
     "level": "B2",
     "theme": "communication",
@@ -2244,8 +2240,8 @@
       "definite": "trimiterea"
     },
     "example": {
-      "ro": "Ghidul are o trimitere către documentul complet.",
-      "ru": "В руководстве есть ссылка на полный документ."
+      "ro": "Nota de subsol conține o trimitere la articolul original.",
+      "ru": "В сноске есть ссылка на исходную статью."
     }
   },
   {
@@ -2269,7 +2265,27 @@
     "alsoIds": [
       "ACA.B1.09.w3",
       "ACA.B1.15.w10"
-    ]
+    ],
+    "cardSenses": {
+      "ACA.B1.09.w3": {
+        "pos": "adv",
+        "ru": "впоследствии",
+        "example": {
+          "ro": "Am aflat ulterior motivul întârzierii.",
+          "ru": "Позднее мы узнали причину опоздания."
+        },
+        "note": "Наречие не меняется. Прилагательное согласуется с существительным, например o verificare ulterioară — последующая проверка."
+      },
+      "ACA.B1.15.w10": {
+        "pos": "adv",
+        "ru": "впоследствии",
+        "example": {
+          "ro": "Am aflat ulterior motivul întârzierii.",
+          "ru": "Позднее мы узнали причину опоздания."
+        },
+        "note": "Наречие не меняется. Прилагательное согласуется с существительным, например o verificare ulterioară — последующая проверка."
+      }
+    }
   },
   {
     "id": "B2.d2082",

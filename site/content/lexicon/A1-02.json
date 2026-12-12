@@ -1040,11 +1040,11 @@
     "theme": "food",
     "noun": {
       "gender": "f",
-      "plural": "găluște",
+      "plural": "găluști",
       "definite": "gălușca"
     },
     "example": {
-      "ro": "Îmi place supa cu găluște.",
+      "ro": "Îmi place supa cu găluști.",
       "ru": "Мне нравится суп с клёцками."
     }
   },
@@ -1062,8 +1062,8 @@
       "definite": "gustul"
     },
     "example": {
-      "ro": "Supa are gust bun.",
-      "ru": "У супа хороший вкус."
+      "ro": "Ceaiul are gust de mentă.",
+      "ru": "У чая мятный вкус."
     },
     "chapterIds": [
       "G.A1.05"
@@ -2591,12 +2591,12 @@
     "id": "LX.A1.0197",
     "lemma": "dinspre",
     "stress": "dínspre",
-    "ru": "со стороны; откуда-либо (о направлении)",
+    "ru": "со стороны",
     "pos": "prep",
     "level": "A1",
     "theme": "grammar-words",
     "example": {
-      "ro": "Vântul vine dinspre mare.",
+      "ro": "Vântul bate dinspre mare.",
       "ru": "Ветер дует со стороны моря."
     }
   },
@@ -3140,8 +3140,9 @@
     "theme": "grammar-words",
     "noun": {
       "gender": "n",
-      "plural": "mai-mult-ca-perfecte",
-      "definite": "mai-mult-ca-perfectul"
+      "plural": "",
+      "definite": "mai-mult-ca-perfectul",
+      "uncountable": true
     },
     "example": {
       "ro": "„Plecasem” este o formă de mai-mult-ca-perfect.",
@@ -3163,13 +3164,12 @@
     "theme": "grammar-words",
     "noun": {
       "gender": "n",
-      "plural": "",
-      "definite": "masculinul",
-      "uncountable": true
+      "plural": "masculine",
+      "definite": "masculinul"
     },
     "example": {
-      "ro": "La masculin spunem „un băiat bun”.",
-      "ru": "В мужском роде мы говорим un băiat bun."
+      "ro": "„Băiat” este la masculin.",
+      "ru": "Слово băiat («мальчик») мужского рода."
     },
     "chapterIds": [
       "G.A1.04"
@@ -3261,20 +3261,19 @@
   {
     "id": "LX.A1.0211",
     "lemma": "neutru",
-    "stress": "néutru",
+    "stress": "neútru",
     "ru": "средний род",
     "pos": "noun",
     "level": "A1",
     "theme": "grammar-words",
     "noun": {
       "gender": "n",
-      "plural": "",
-      "definite": "neutrul",
-      "uncountable": true
+      "plural": "neutre",
+      "definite": "neutrul"
     },
     "example": {
-      "ro": "La neutru spunem „un caiet” și „două caiete”.",
-      "ru": "В среднем роде мы говорим un caiet и două caiete."
+      "ro": "„Caiet” este la neutru. Spunem „un caiet” și „două caiete”.",
+      "ru": "Слово caiet («тетрадь») среднего рода. Говорим «un caiet» и «două caiete»."
     },
     "chapterIds": [
       "G.A1.04",

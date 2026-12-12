@@ -488,8 +488,8 @@
       "definite": "routerul"
     },
     "example": {
-      "ro": "Routerul este lângă calculator.",
-      "ru": "Роутер стоит рядом с компьютером."
+      "ro": "Cum mă conectez la router?",
+      "ru": "Как подключиться к роутеру?"
     }
   },
   {
@@ -543,8 +543,8 @@
       "participle": "tipărit"
     },
     "example": {
-      "ro": "Tipăresc biletul pentru tren.",
-      "ru": "Я распечатываю билет на поезд."
+      "ro": "Unde pot tipări biletul de tren?",
+      "ru": "Где я могу распечатать билет на поезд?"
     },
     "note": "Для набора текста на клавиатуре используется a tasta."
   },
@@ -693,8 +693,8 @@
       "definite": "fermoarul"
     },
     "example": {
-      "ro": "Geaca are un fermoar negru.",
-      "ru": "У куртки чёрная молния."
+      "ro": "Nu se închide fermoarul.",
+      "ru": "Молния не застёгивается."
     }
   },
   {
@@ -845,8 +845,8 @@
       "participle": "plătit"
     },
     "example": {
-      "ro": "Plătesc cu cardul.",
-      "ru": "Я плачу картой."
+      "ro": "Pot plăti cu cardul?",
+      "ru": "Можно заплатить картой?"
     },
     "note": "Plătesc în numerar — «плачу наличными», plătesc cu cardul — «плачу картой».",
     "chapterIds": [

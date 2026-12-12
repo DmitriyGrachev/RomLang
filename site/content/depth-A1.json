@@ -6851,7 +6851,7 @@
     {
       "id": "A1.d2005",
       "word": "prietenă",
-      "stress": "prie-TE-nă",
+      "stress": "pri-E-te-nă",
       "ru": "подруга",
       "en": "female friend",
       "pos": "сущ. ж.",
@@ -6917,7 +6917,7 @@
     {
       "id": "A1.d2008",
       "word": "naștere",
-      "stress": "naș-TE-re",
+      "stress": "NAȘ-te-re",
       "ru": "рождение",
       "en": "birth",
       "pos": "сущ. ж.",
@@ -7071,7 +7071,7 @@
     {
       "id": "A1.d2015",
       "word": "amabil",
-      "stress": "a-ma-BIL",
+      "stress": "a-MA-bil",
       "ru": "любезный",
       "en": "kind, polite",
       "pos": "прил.",
@@ -7093,7 +7093,7 @@
     {
       "id": "A1.d2016",
       "word": "prietenos",
-      "stress": "prie-te-NOS",
+      "stress": "pri-e-te-NOS",
       "ru": "дружелюбный",
       "en": "friendly",
       "pos": "прил.",
@@ -7137,7 +7137,7 @@
     {
       "id": "A1.d2018",
       "word": "vesel",
-      "stress": "ve-SEL",
+      "stress": "VE-sel",
       "ru": "весёлый",
       "en": "cheerful",
       "pos": "прил.",
@@ -7317,7 +7317,7 @@
       "ru": "мусор",
       "en": "rubbish",
       "pos": "сущ. ср.",
-      "forms": "gunoiul; fără мн. в этом значении",
+      "forms": "gunoi; gunoiul; обычно ед. ч. в этом значении",
       "examples": [
         {
           "ro": "Duc gunoiul mâine.",
@@ -7732,18 +7732,18 @@
       "id": "A1.d2045",
       "word": "total",
       "stress": "to-TAL",
-      "ru": "итог",
+      "ru": "итог, общая сумма; общий, итоговый",
       "en": "total",
       "pos": "сущ./прил.",
-      "forms": "total / totală; în total",
+      "forms": "un total / două totaluri; în total; прил. total / totală",
       "examples": [
         {
           "ro": "Cât costă în total?",
           "ru": "Сколько стоит всё вместе?"
         },
         {
-          "ro": "Totalul este șaisprezece lei.",
-          "ru": "Итог шестнадцать леев."
+          "ro": "Totalul este de șaisprezece lei.",
+          "ru": "Итого шестнадцать леев."
         }
       ],
       "productive": "în total",
@@ -7775,7 +7775,7 @@
     {
       "id": "A1.d2047",
       "word": "greutate",
-      "stress": "greu-TA-te",
+      "stress": "gre-u-TA-te",
       "ru": "вес",
       "en": "weight",
       "pos": "сущ. ж.",
@@ -8149,7 +8149,7 @@
     {
       "id": "A1.d2064",
       "word": "autobuz",
-      "stress": "au-to-BUZ",
+      "stress": "a-u-to-BUZ",
       "ru": "автобус",
       "en": "bus",
       "pos": "сущ. ср.",
@@ -8372,8 +8372,8 @@
       "stress": "SOA-re",
       "ru": "солнце",
       "en": "sun",
-      "pos": "сущ. ср.",
-      "forms": "soarele; fără мн. в значении светила",
+      "pos": "сущ. м.",
+      "forms": "un soare / doi sori; soarele; о погоде обычно в ед. ч.",
       "examples": [
         {
           "ro": "Este soare azi.",
@@ -8578,8 +8578,8 @@
           "ru": "У меня болит нога."
         },
         {
-          "ro": "Piciorul este pe desen.",
-          "ru": "Нога на рисунке."
+          "ro": "Mă doare piciorul stâng.",
+          "ru": "У меня болит левая нога."
         }
       ],
       "productive": "mă doare piciorul",
@@ -8600,8 +8600,8 @@
           "ru": "У меня болят глаза."
         },
         {
-          "ro": "Ochii sunt pe desen.",
-          "ru": "Глаза на рисунке."
+          "ro": "Ana are ochii verzi.",
+          "ru": "У Аны зелёные глаза."
         }
       ],
       "productive": "mă dor ochii",
@@ -8743,7 +8743,7 @@
     {
       "id": "A1.d2091",
       "word": "curier",
-      "stress": "cu-RI-er",
+      "stress": "cu-ri-ER",
       "ru": "курьер",
       "en": "courier",
       "pos": "сущ. м.",
@@ -8941,11 +8941,11 @@
     {
       "id": "A1.d2100",
       "word": "cinema",
-      "stress": "CI-ne-ma",
+      "stress": "ci-ne-MA",
       "ru": "кинотеатр",
       "en": "cinema",
       "pos": "сущ. ср.",
-      "forms": "la cinema; un cinematograf / două cinematografe (здание)",
+      "forms": "un cinema / două cinemauri; cinemaul; la cinema",
       "examples": [
         {
           "ro": "Mergem la cinema?",
@@ -9029,7 +9029,7 @@
     {
       "id": "A1.d2104",
       "word": "a întârzia",
-      "stress": "în-târ-ZI-a",
+      "stress": "în-târ-zi-A",
       "ru": "опаздывать",
       "en": "to be late",
       "pos": "глагол",

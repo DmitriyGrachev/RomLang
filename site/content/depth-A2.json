@@ -7366,7 +7366,7 @@
     {
       "id": "A2.d2024",
       "word": "mașina",
-      "stress": "MA-și-na",
+      "stress": "ma-ȘI-na",
       "ru": "машина; устройство",
       "en": "machine",
       "pos": "сущ. ж.р.",
@@ -7520,7 +7520,7 @@
     {
       "id": "A2.d2031",
       "word": "liniștea",
-      "stress": "li-NIȘ-tea",
+      "stress": "LI-niș-tea",
       "ru": "тишина",
       "en": "quiet",
       "pos": "сущ. ж.р.",
@@ -7542,7 +7542,7 @@
     {
       "id": "A2.d2032",
       "word": "regulile",
-      "stress": "re-GU-li-le",
+      "stress": "RE-gu-li-le",
       "ru": "правила",
       "en": "rules",
       "pos": "сущ. ж.р. мн.",
@@ -7652,7 +7652,7 @@
     {
       "id": "A2.d2037",
       "word": "roșii",
-      "stress": "RO-și-i",
+      "stress": "RO-șii",
       "ru": "помидоры",
       "en": "tomatoes",
       "pos": "сущ. ж.р. мн.",
@@ -7674,7 +7674,7 @@
     {
       "id": "A2.d2038",
       "word": "lingură",
-      "stress": "lin-GU-ră",
+      "stress": "LIN-gu-ră",
       "ru": "ложка",
       "en": "spoon",
       "pos": "сущ. ж.р.",
@@ -7697,7 +7697,7 @@
       "id": "A2.d2039",
       "word": "ulei",
       "stress": "u-LEI",
-      "ru": "масло",
+      "ru": "масло; в этом рецепте — растительное масло",
       "en": "oil",
       "pos": "сущ. ср.р.",
       "forms": "ulei; uleiul",
@@ -7916,7 +7916,7 @@
     {
       "id": "A2.d2049",
       "word": "ieftină",
-      "stress": "ief-TI-nă",
+      "stress": "IEF-ti-nă",
       "ru": "дешёвая",
       "en": "cheap (feminine)",
       "pos": "прилагательное ж.р.",
@@ -8180,7 +8180,7 @@
     {
       "id": "A2.d2061",
       "word": "întârziere",
-      "stress": "în-târ-ZI-e-re",
+      "stress": "în-târ-zi-E-re",
       "ru": "задержка",
       "en": "delay",
       "pos": "сущ. ж.р.",
@@ -8202,7 +8202,7 @@
     {
       "id": "A2.d2062",
       "word": "opțiuni",
-      "stress": "op-ȚI-uni",
+      "stress": "op-ți-UNI",
       "ru": "варианты",
       "en": "options",
       "pos": "сущ. ж.р. мн.",
@@ -8224,7 +8224,7 @@
     {
       "id": "A2.d2063",
       "word": "autobuzul",
-      "stress": "au-to-BU-zul",
+      "stress": "a-u-to-BU-zul",
       "ru": "автобус",
       "en": "bus",
       "pos": "сущ. ср.р.",
@@ -8276,7 +8276,7 @@
       "examples": [
         {
           "ro": "Sunt în camera 14.",
-          "ru": "Я живу в номере 14."
+          "ru": "Я в номере 14."
         },
         {
           "ro": "Puteți trimite pe cineva la camera 14?",
@@ -8334,7 +8334,7 @@
     {
       "id": "A2.d2068",
       "word": "zgomot",
-      "stress": "zgo-MOT",
+      "stress": "ZGO-mot",
       "ru": "шум",
       "en": "noise",
       "pos": "сущ. ср.р.",
@@ -8562,7 +8562,7 @@
       "examples": [
         {
           "ro": "Aș vrea o programare pentru marți.",
-          "ru": "Я хотел бы запись на вторник."
+          "ru": "Я хотел бы записаться на вторник."
         },
         {
           "ro": "Am o programare miercuri.",
@@ -8928,7 +8928,7 @@
     {
       "id": "A2.d2095",
       "word": "sarcină",
-      "stress": "sar-CI-nă",
+      "stress": "SAR-ci-nă",
       "ru": "задача",
       "en": "task",
       "pos": "сущ. ж.р.",
@@ -9016,7 +9016,7 @@
     {
       "id": "A2.d2099",
       "word": "îmbunătăți",
-      "stress": "îm-bu-nă-TĂ-ți",
+      "stress": "îm-bu-nă-tă-ȚI",
       "ru": "улучшить",
       "en": "improve",
       "pos": "глагол",
@@ -9038,7 +9038,7 @@
     {
       "id": "A2.d2100",
       "word": "predă",
-      "stress": "PRE-dă",
+      "stress": "pre-DĂ",
       "ru": "преподаёт",
       "en": "teaches",
       "pos": "глагол",

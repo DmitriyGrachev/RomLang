@@ -50,8 +50,8 @@
       "definite": "priza"
     },
     "example": {
-      "ro": "Lângă pat este o priză.",
-      "ru": "Рядом с кроватью есть розетка."
+      "ro": "Ai scos fierul de călcat din priză?",
+      "ru": "Ты вынул вилку утюга из розетки?"
     },
     "chapterIds": [
       "G.A2.25"
@@ -104,7 +104,7 @@
     "id": "LX.A2.0339",
     "lemma": "șindrilă",
     "stress": "șindrílă",
-    "ru": "дранка; деревянная кровельная плитка",
+    "ru": "кровельная дранка, тонкая дощечка для крыши",
     "pos": "noun",
     "level": "A2",
     "theme": "home",
@@ -187,8 +187,8 @@
       "definite": "tencuiala"
     },
     "example": {
-      "ro": "Tencuiala a căzut de pe perete.",
-      "ru": "Штукатурка осыпалась со стены."
+      "ro": "În baie cade tencuiala de pe tavan.",
+      "ru": "В ванной с потолка сыплется штукатурка."
     }
   },
   {
