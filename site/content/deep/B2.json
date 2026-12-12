@@ -15583,10 +15583,9 @@
         "mode": "control",
         "sinceSchedulePolicy": 4,
         "kind": "transform",
-        "prompt": "Впишите только пропущенный фрагмент. Передайте «против» одним предлогом из модели голосования. Измените decizia finală без перестановки. Sindicatul a protestat ___.",
+        "prompt": "Используйте изученный синоним предлога contra. Впишите только пропуск. Передайте «против» одним предлогом из модели голосования. Измените decizia finală без перестановки. Sindicatul a protestat ___.",
         "answers": [
-          "împotriva deciziei finale",
-          "contra deciziei finale"
+          "împotriva deciziei finale"
         ],
         "explanation": "Профсоюз оспаривает решение. И împotriva, и contra требуют родительного deciziei, поэтому согласованное определение принимает форму finale. Сочетание deciziei finală оставило бы определение в исходной форме.",
         "hint": "Падеж решения виден и по прилагательному."
@@ -15598,10 +15597,9 @@
         "mode": "retention",
         "sinceSchedulePolicy": 4,
         "kind": "transform",
-        "prompt": "Впишите только пропущенный фрагмент. Передайте «против» одним предлогом и добавьте группу слов в нужной форме без перестановки — această interdicție. Comercianții au semnat o petiție ___.",
+        "prompt": "Используйте изученный синоним предлога contra. Впишите только пропуск. Передайте «против» одним предлогом и добавьте группу слов в нужной форме без перестановки — această interdicție. Comercianții au semnat o petiție ___.",
         "answers": [
-          "împotriva acestei interdicții",
-          "contra acestei interdicții"
+          "împotriva acestei interdicții"
         ],
         "explanation": "В петиции указано, какой именно запрет оспаривают. После împotriva родительный выражают указательное acestei и форма interdicții без дополнительного артикля. Окончание у interdicții здесь не означает, что запретов несколько.",
         "hint": "Сначала измените указательное слово перед названием запрета."
@@ -20383,11 +20381,9 @@
         "familyId": "G.B2.35.control.a185",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Впишите только пропущенный фрагмент. Вместо «после» передайте «одновременно с» двумя словами по одной из трёх моделей главы. Добавьте sosirea и echipa в нужных формах. Filmările încep ___.",
+        "prompt": "Впишите только пропущенный фрагмент. Вместо «после» передайте «одновременно с» двумя словами без simultan и concomitent. Добавьте sosirea и echipa в нужных формах. Filmările încep ___.",
         "answers": [
-          "odată cu sosirea echipei",
-          "simultan cu sosirea echipei",
-          "concomitent cu sosirea echipei"
+          "odată cu sosirea echipei"
         ],
         "explanation": "Съёмки начинаются при самом прибытии команды. После odată cu пишем sosirea, а принадлежность действия команде выражает родительный echipei. Если написать sosirii, после cu ошибочно появится родительный вместо винительного. Здесь также подходят simultan cu и concomitent cu.",
         "hint": "Укажите момент прибытия и того, кто прибыл."
@@ -20441,10 +20437,9 @@
         "familyId": "G.B2.35.control.a214",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Впишите только пропущенный фрагмент. В уведомлении замените Deoarece s-a anulat zborul на оборот «вследствие» из трёх слов с существительным urmare и группу anularea zborului в нужном падеже. ___, vă restituim banii.",
+        "prompt": "Впишите только пропущенный фрагмент. В уведомлении замените Deoarece s-a anulat zborul на оборот «вследствие» из трёх слов с существительным urmare без слова drept и группу anularea zborului в нужном падеже. ___, vă restituim banii.",
         "answers": [
-          "ca urmare a anulării zborului",
-          "drept urmare a anulării zborului"
+          "ca urmare a anulării zborului"
         ],
         "explanation": "Отмена рейса стала причиной возврата. После ca urmare a меняем главное слово anularea на anulării, а зависимое zborului уже стоит в родительном. Вариант с anularea сохранил бы исходный падеж. Вместо ca urmare a допустимо и drept urmare a.",
         "hint": "Определите, какое из двух слов уже имеет нужную форму."
@@ -20534,11 +20529,9 @@
         "familyId": "G.B2.35.retention.a185",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Впишите только пропущенный фрагмент. Исправьте смысл «после» на «одновременно с» одним из трёх изученных оборотов из двух слов. Затем соедините începerea и cursurile. Biblioteca se redeschide ___.",
+        "prompt": "Впишите только пропущенный фрагмент. Исправьте смысл «после» на «одновременно с» изученным оборотом из двух слов без simultan и concomitent. Затем соедините începerea и cursurile. Biblioteca se redeschide ___.",
         "answers": [
-          "odată cu începerea cursurilor",
-          "simultan cu începerea cursurilor",
-          "concomitent cu începerea cursurilor"
+          "odată cu începerea cursurilor"
         ],
         "explanation": "Библиотека открывается в момент начала занятий. В обороте odată cu începerea сохраняется винительный, а название занятий получает родительный множественного числа cursurilor. Сочетание după începerea cursurilor перенесло бы открытие на более поздний момент. Здесь также подходят simultan cu и concomitent cu.",
         "hint": "Проверьте число слова, которое зависит от названия начала."
@@ -20563,10 +20556,9 @@
         "familyId": "G.B2.35.retention.a214",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Впишите только пропущенный фрагмент. Сверните Deoarece au avut loc inundații в начало сообщения. Передайте «вследствие» тремя словами с существительным urmare и измените inundațiile. ___, școlile au rămas închise.",
+        "prompt": "Впишите только пропущенный фрагмент. Сверните Deoarece au avut loc inundații в начало сообщения. Передайте «вследствие» тремя словами с существительным urmare без слова drept и измените inundațiile. ___, școlile au rămas închise.",
         "answers": [
-          "ca urmare a inundațiilor",
-          "drept urmare a inundațiilor"
+          "ca urmare a inundațiilor"
         ],
         "explanation": "Наводнения объясняют принятое решение. В обороте ca urmare a конечное a сохраняется, а у множественного inundațiile появляется форма родительного inundațiilor. Единственное inundației указывало бы на одно наводнение. Вместо ca urmare a допустимо и drept urmare a.",
         "hint": "Число причины влияет на существительное после оборота."
@@ -20653,7 +20645,8 @@
           ],
           "frames": [
             "Locuitorii au trimis {}.",
-            "Au trimis {}."
+            "Au trimis {}.",
+            "Locuitorii insulei au trimis {}."
           ],
           "explanation": "Ирина подводит итог за май. После în decursul lunii mai она называет число сообщений от жителей острова."
         },
@@ -20727,7 +20720,8 @@
           ],
           "frames": [
             "Organizatorii trebuie să acopere {}.",
-            "Trebuie să acopere {}."
+            "Trebuie să acopere {}.",
+            "Trebuie să acopere {} cu folii de protecție."
           ],
           "explanation": "Директор разрешает занять зал с оговоркой. Защитной плёнкой организаторы должны закрыть пол, а столы Виктор принесёт отдельно."
         },
@@ -20754,7 +20748,8 @@
           ],
           "frames": [
             "Vecinii vor învăța să schimbe {}.",
-            "Vor învăța să schimbe {}."
+            "Vor învăța să schimbe {}.",
+            "Vecinii vor învăța să schimbe singuri {}."
           ],
           "explanation": "Цель урока выражена словами ca vecinii să învețe. Приглашённая преподавательница покажет, как самостоятельно заменить батарейки в старом радиоприёмнике."
         }
@@ -32582,9 +32577,10 @@
         "practiceRevision": 2,
         "sinceSchedulePolicy": 4,
         "kind": "gap",
-        "prompt": "Подведите итог вслух и запишите пропуск. Начните со слитного маркера вывода, составленного из слов «так» и «но». После запятой поставьте данные слова в указанном порядке. Din cinci proiecte, două au fost retrase. ___ trei proiecte. (avem · acum)",
+        "prompt": "Подведите итог подсчёта. Выберите между de exemplu и așadar. Впишите связку, запятую и «у нас сейчас есть» от a avea без местоимения. Din cinci proiecte, două au fost retrase. ___ trei proiecte.",
         "answers": [
-          "Așadar, avem acum"
+          "Așadar, avem acum",
+          "Așadar, acum avem"
         ],
         "explanation": "Ведущий пересчитывает заявки после отзыва двух проектов из пяти. Așadar связывает вывод с изменением списка. Наречие acum относится к новой ситуации, в которой осталось три проекта.",
         "hint": "Начните вторую реплику со значения «итак»."
@@ -32596,9 +32592,10 @@
         "mode": "control",
         "sinceSchedulePolicy": 4,
         "kind": "gap",
-        "prompt": "Подведите итог вслух и запишите пропуск. Начните со слитного маркера вывода, составленного из слов «так» и «но». После запятой поставьте данные слова в указанном порядке. Nu există obiecții. ___ la vot. (putem · trece)",
+        "prompt": "Какая связка подходит председателю собрания, de exemplu или așadar? Допишите её с запятой и передайте «мы можем перейти» от a putea и a trece без местоимения. Nu există obiecții. ___ la vot.",
         "answers": [
-          "Așadar, putem trece"
+          "Așadar, putem trece",
+          "Așadar, putem să trecem"
         ],
         "explanation": "Отсутствие возражений даёт возможность перейти к голосованию. Слитное așadar вводит вывод председателя. Сочетание putem trece показывает, что следующий шаг пока только возможен.",
         "hint": "Свяжите отсутствие возражений с возможностью действовать."
@@ -32610,12 +32607,14 @@
         "mode": "retention",
         "sinceSchedulePolicy": 4,
         "kind": "gap",
-        "prompt": "Подведите итог вслух и запишите пропуск. Начните со слитного маркера вывода, составленного из слов «так» и «но». После запятой поставьте данные слова в указанном порядке. Am eliminat două dintre cele trei variante. ___ una. (rămâne · doar)",
+        "prompt": "В двух заметках распределите așadar и de exemplu по одному разу. Впишите только маркеры через косую черту.\nUnele obiecte pot fi refolosite. ___, un borcan poate deveni o vază.\nToate locurile au fost vândute. ___, nu mai putem cumpăra bilete.",
         "answers": [
-          "Așadar, rămâne doar"
+          "De exemplu / Așadar",
+          "De exemplu/Așadar",
+          "De exemplu, Așadar"
         ],
-        "explanation": "Вычитание двух вариантов из трёх оставляет один. Așadar вводит этот логический итог. Слово doar ставится прямо перед количеством, которое осталось после отбора.",
-        "hint": "Выведите остаток из исходного числа вариантов."
+        "explanation": "В первой заметке банка, ставшая вазой, иллюстрирует общее утверждение о повторном использовании вещей. Конкретный случай вводит de exemplu. Во второй заметке из продажи всех мест следует невозможность купить билеты. Этот вывод отмечаем словом așadar.",
+        "hint": "В какой заметке частный случай поясняет общее правило?"
       },
       {
         "id": "G.B2.19.control.a213-transfer",
@@ -32624,7 +32623,7 @@
         "mode": "control",
         "sinceSchedulePolicy": 4,
         "kind": "gap",
-        "prompt": "Подведите итог вслух и запишите пропуск. Начните со слитного маркера вывода, составленного из слов «так» и «но». После запятой поставьте данные слова в указанном порядке. Завершите прогноз в радиоэфире. Temperatura va coborî sub zero. ___ îngheț. (ne · așteptăm · la)",
+        "prompt": "Ведущий заканчивает прогноз. Выберите между de exemplu и așadar, поставьте запятую и добавьте «мы ожидаем» от a se aștepta с нужным предлогом без подлежащего. Temperatura va coborî sub zero. ___ îngheț.",
         "answers": [
           "Așadar, ne așteptăm la"
         ],
@@ -32639,11 +32638,11 @@
         "practiceRevision": 2,
         "sinceSchedulePolicy": 4,
         "kind": "gap",
-        "prompt": "Замените именное основание самостоятельным выводом. Впишите двухсловную связку «как следствие» с существительным urmare и предлогом со значением «в качестве» вместо ca, затем запятую и опоры по порядку. Вместо ca urmare a avariei. A avut loc o avarie. ___ apa. (am · oprit)",
+        "prompt": "После сообщения об аварии укажите действие диспетчеров. Выберите между de exemplu и drept urmare. Добавьте запятую и «мы отключили» от a opri без подлежащего. A avut loc o avarie. ___ apa.",
         "answers": [
           "Drept urmare, am oprit"
         ],
-        "explanation": "Аварию уже назвали отдельным предложением. Drept urmare вводит последствие и не требует повторять avariei. Сразу после связки сообщается, что воду перекрыли.",
+        "explanation": "Авария послужила причиной отключения воды. Диспетчеры сообщают о результате через drept urmare. Действие уже завершилось, поэтому употребляем am oprit.",
         "hint": "Причина уже названа. Перейдите к действию."
       },
       {
@@ -32653,11 +32652,11 @@
         "mode": "control",
         "sinceSchedulePolicy": 4,
         "kind": "gap",
-        "prompt": "Замените именное основание самостоятельным выводом. Впишите двухсловную связку «как следствие» с существительным urmare и предлогом со значением «в качестве» вместо ca, затем запятую и опоры по порядку. Вместо ca urmare a secetei. A fost secetă. ___ mai puțin grâu. (fermierii · au · recoltat)",
+        "prompt": "В сельскохозяйственной сводке выберите между drept urmare и spre exemplu. Впишите связку, запятую и «фермеры собрали» от fermier и a recolta в perfect compus. A fost secetă. ___ mai puțin grâu.",
         "answers": [
           "Drept urmare, fermierii au recoltat"
         ],
-        "explanation": "Вместо родительного secetei появилось самостоятельное сообщение о засухе. Теперь за связкой следуют подлежащее fermierii и глагол, которые сообщают о снижении урожая.",
+        "explanation": "Сокращение урожая стало следствием засухи. Связка drept urmare вводит этот результат. Несколько фермеров обозначены определённой формой fermierii, поэтому перед причастием recoltat ставим au.",
         "hint": "Следующая группа называет земледельцев, которые собрали урожай."
       },
       {
@@ -32667,12 +32666,14 @@
         "mode": "retention",
         "sinceSchedulePolicy": 4,
         "kind": "gap",
-        "prompt": "Замените именное основание самостоятельным выводом. Впишите двухсловную связку «как следствие» с существительным urmare и предлогом со значением «в качестве» вместо ca, затем запятую и опоры по порядку. Вместо ca urmare a grevei. Angajații au intrat în grevă. ___ zboruri. (compania · a · anulat · trei)",
+        "prompt": "Для двух коротких сообщений распределите de exemplu и drept urmare по одному разу. Впишите только маркеры через косую черту.\nPodul este închis. ___, autobuzul trebuie să ocolească zona.\nOrașul oferă mai multe servicii gratuite. ___, elevii pot împrumuta biciclete.",
         "answers": [
-          "Drept urmare, compania a anulat trei"
+          "Drept urmare / De exemplu",
+          "Drept urmare/De exemplu",
+          "Drept urmare, De exemplu"
         ],
-        "explanation": "Забастовка уже введена как событие. После drept urmare начинается новое предложение о решении компании. Числительное trei определяет количество отменённых рейсов.",
-        "hint": "Откажитесь от зависимого названия забастовки перед сообщением о рейсах."
+        "explanation": "Автобус вынужден ехать в объезд из-за закрытого моста. Этот результат вводит drept urmare. Прокат велосипедов для школьников является частным случаем бесплатной городской услуги. Для пояснения через отдельный пример подходит de exemplu.",
+        "hint": "Где второе сообщение описывает вынужденное действие?"
       },
       {
         "id": "G.B2.19.control.a215-transfer",
@@ -32681,11 +32682,11 @@
         "mode": "control",
         "sinceSchedulePolicy": 4,
         "kind": "gap",
-        "prompt": "Замените именное основание самостоятельным выводом. Впишите двухсловную связку «как следствие» с существительным urmare и предлогом со значением «в качестве» вместо ca, затем запятую и опоры по порядку. Для отчёта замените ca urmare a investiției. Am investit în utilaje. ___ cu 20%. (producția · a · crescut)",
+        "prompt": "В годовом отчёте выберите формулу de exemplu или drept urmare. Допишите запятую и «производство выросло» от producție и a crește в perfect compus. Am investit în utilaje. ___ cu 20%.",
         "answers": [
           "Drept urmare, producția a crescut"
         ],
-        "explanation": "В отчёте сначала указано вложение средств, затем измеримый результат. После drept urmare слово producția становится подлежащим. Родительный падеж был бы нужен для зависимого названия самой инвестиции.",
+        "explanation": "Рост производства в отчёте представлен как следствие вложений в оборудование. Оборот drept urmare вводит результат. У слова producția единственное число, поэтому в сложном прошедшем перед crescut нужна форма a.",
         "hint": "Рост производства должен стать отдельным сообщением."
       }
     ],
@@ -33299,6 +33300,21 @@
       {
         "ro": "timp de așteptare",
         "ru": "время ожидания"
+      },
+      {
+        "ro": "fermierii",
+        "ru": "фермеры",
+        "note": "Определённая форма множественного числа от fermier."
+      },
+      {
+        "ro": "a recoltat",
+        "ru": "собрал урожай",
+        "note": "Форма для одного человека. Для нескольких меняется вспомогательный глагол."
+      },
+      {
+        "ro": "producția",
+        "ru": "производство, объём выпуска",
+        "note": "Определённая форма от producție."
       }
     ]
   },
@@ -51362,7 +51378,8 @@
         "kind": "gap",
         "prompt": "Поделитесь со зрителем советом о месте в зале. Вставьте «я бы его посмотрел» от a vedea с кратким местоимением. Spectacolul ___ din primul rând.",
         "answers": [
-          "l-aș vedea"
+          "l-aș vedea",
+          "eu l-aș vedea"
         ],
         "explanation": "Слово spectacol среднего рода в единственном числе требует той же формы, что существительное мужского рода. Краткое местоимение присоединяется к вспомогательному глаголу слева.",
         "hint": "Какого рода spectacol в единственном числе при согласовании?",
@@ -51377,7 +51394,8 @@
         "kind": "gap",
         "prompt": "Для школьного показа вы выбрали бы эту комедию. Вставьте только «я бы её выбрал» от a alege с кратким местоимением. Comedia ___ pentru elevi.",
         "answers": [
-          "aș alege-o"
+          "aș alege-o",
+          "eu aș alege-o"
         ],
         "explanation": "Вынесенное вперёд comedia обозначает один предмет женского рода. Краткое местоимение ставится после инфинитива и присоединяется дефисом. Удалив её, вы потеряете связь с вынесенной темой.",
         "hint": "Какая часть группы принимает местоимение женского рода?",
@@ -51391,7 +51409,8 @@
         "kind": "gap",
         "prompt": "Совет слушателю о концерте. Вставьте «я бы его послушал» от a asculta с кратким местоимением. Concertul ___ în liniște.",
         "answers": [
-          "l-aș asculta"
+          "l-aș asculta",
+          "eu l-aș asculta"
         ],
         "explanation": "Единственное число concertul требует краткой формы перед вспомогательным глаголом. Начальная гласная инфинитива на позицию местоимения не влияет. Дефис остаётся внутри первой части l-aș.",
         "hint": "Согласуйте замену с concertul.",
@@ -51405,7 +51424,8 @@
         "kind": "gap",
         "prompt": "Вы составляете программу выставки. Вставьте «я бы её выставил» от a expune с кратким местоимением. Fotografia ___ la intrare.",
         "answers": [
-          "aș expune-o"
+          "aș expune-o",
+          "eu aș expune-o"
         ],
         "explanation": "Рекомендация касается одной фотографии. Женская форма следует за expune, хотя фотография уже названа в начале предложения.",
         "hint": "Где расположить краткую форму при инфинитиве?",

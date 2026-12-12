@@ -769,24 +769,24 @@
         "familyId": "G.B1.01.practice.a161",
         "mode": "practice",
         "kind": "gap",
-        "context": "___ mergeam la școală ___. Într-o zi am luat autobuzul.",
-        "prompt": "Восстановите привычный маршрут до перемены. Передайте «обычно» и «пешком» сочетаниями из двух слов каждое. Запишите пропуски по порядку через запятую.",
+        "context": "___ ___ la școală ___. Într-o zi ___ autobuzul.",
+        "prompt": "Сначала передайте «обычно», затем «пешком» сочетаниями из двух слов каждое. Раньше я так ходил в школу, а однажды поехал на автобусе. Поставьте глаголы (a merge, a lua) в первом лице без eu. Используйте imperfect и perfect compus по одному разу. Впишите четыре фрагмента по порядку через запятую.",
         "translation": "___ я ходил в школу ___. Однажды я поехал на автобусе.",
         "answers": [
-          "De obicei, pe jos",
-          "De obicei,pe jos",
-          "De obicei / pe jos",
-          "De obicei/pe jos",
-          "De obicei pe jos",
-          "De obicei; pe jos",
-          "De obicei;pe jos",
-          "De regulă, pe jos",
-          "De regulă,pe jos",
-          "De regulă / pe jos",
-          "De regulă/pe jos",
-          "De regulă pe jos",
-          "De regulă; pe jos",
-          "De regulă;pe jos"
+          "De obicei, mergeam, pe jos, am luat",
+          "De obicei,mergeam,pe jos,am luat",
+          "De obicei / mergeam / pe jos / am luat",
+          "De obicei/mergeam/pe jos/am luat",
+          "De obicei mergeam pe jos am luat",
+          "De obicei; mergeam; pe jos; am luat",
+          "De obicei;mergeam;pe jos;am luat",
+          "De regulă, mergeam, pe jos, am luat",
+          "De regulă,mergeam,pe jos,am luat",
+          "De regulă / mergeam / pe jos / am luat",
+          "De regulă/mergeam/pe jos/am luat",
+          "De regulă mergeam pe jos am luat",
+          "De regulă; mergeam; pe jos; am luat",
+          "De regulă;mergeam;pe jos;am luat"
         ],
         "explanation": "De obicei задаёт обычную частоту, pe jos описывает способ передвижения. Mergeam относится к привычке, а am luat выделяет одну поездку. Вместо de obicei можно сказать de regulă с тем же смыслом. Если убрать pe jos, мы по-прежнему поймём, как часто рассказчик ходил в школу, но потеряем контраст с поездкой на автобусе.",
         "hint": "Сначала укажите, насколько это было типично, затем назовите способ передвижения.",
@@ -799,17 +799,17 @@
         "familyId": "G.B1.01.control.a161",
         "mode": "control",
         "kind": "gap",
-        "context": "Pe atunci citeam ___ copiilor ___. Apoi am început să le spun povești din memorie.",
-        "prompt": "Сначала передайте «вслух» тремя словами с существительным voce, затем «много раз» тремя словами с существительным ori. Запишите пропуски по порядку через запятую.",
+        "context": "Pe atunci ___ ___ copiilor ___. Apoi ___ să le spun povești din memorie.",
+        "prompt": "Раньше я много раз читал детям вслух. Позже начал рассказывать по памяти. Передайте «вслух» тремя словами с voce и «много раз» тремя словами с ori. Поставьте глаголы (a citi, a începe) в первом лице без eu. Используйте imperfect и perfect compus по одному разу. Впишите четыре фрагмента по порядку через запятую.",
         "translation": "Тогда я читал ___ детям ___. Потом я стал рассказывать им сказки по памяти.",
         "answers": [
-          "cu voce tare, de multe ori",
-          "cu voce tare,de multe ori",
-          "cu voce tare / de multe ori",
-          "cu voce tare/de multe ori",
-          "cu voce tare de multe ori",
-          "cu voce tare; de multe ori",
-          "cu voce tare;de multe ori"
+          "citeam, cu voce tare, de multe ori, am început",
+          "citeam,cu voce tare,de multe ori,am început",
+          "citeam / cu voce tare / de multe ori / am început",
+          "citeam/cu voce tare/de multe ori/am început",
+          "citeam cu voce tare de multe ori am început",
+          "citeam; cu voce tare; de multe ori; am început",
+          "citeam;cu voce tare;de multe ori;am început"
         ],
         "explanation": "Cu voce tare относится к способу чтения. De multe ori указывает на многократное повторение. В первой части citeam описывает обычное занятие рассказчика. Во второй части am început отмечает момент, когда он сменил чтение по книге на рассказы по памяти.",
         "hint": "Отделите громкость чтения от регулярности встреч.",
@@ -821,24 +821,24 @@
         "familyId": "G.B1.01.retention.a161",
         "mode": "retention",
         "kind": "gap",
-        "context": "___ luam micul dejun ___. Într-o dimineață am rămas la masă o oră.",
-        "prompt": "Передайте «день за днём» тремя словами с повтором, а «в спешке» двумя словами с существительным grabă. Запишите пропуски по порядку через запятую.",
+        "context": "___ ___ micul dejun ___. Într-o dimineață ___ la masă o oră.",
+        "prompt": "День за днём я завтракал в спешке. Однажды остался за столом на целый час. Для «день за днём» нужны три слова с повтором, для «в спешке» два слова с grabă. Поставьте глаголы (a lua, a rămâne) в первом лице без eu. Используйте imperfect и perfect compus по одному разу. Впишите четыре фрагмента по порядку через запятую.",
         "translation": "___ я завтракал ___. Однажды утром я просидел за столом целый час.",
         "answers": [
-          "Zi de zi, în grabă",
-          "Zi de zi,în grabă",
-          "Zi de zi / în grabă",
-          "Zi de zi/în grabă",
-          "Zi de zi în grabă",
-          "Zi de zi; în grabă",
-          "Zi de zi;în grabă",
-          "Zi după zi, în grabă",
-          "Zi după zi,în grabă",
-          "Zi după zi / în grabă",
-          "Zi după zi/în grabă",
-          "Zi după zi în grabă",
-          "Zi după zi; în grabă",
-          "Zi după zi;în grabă"
+          "Zi de zi, luam, în grabă, am rămas",
+          "Zi de zi,luam,în grabă,am rămas",
+          "Zi de zi / luam / în grabă / am rămas",
+          "Zi de zi/luam/în grabă/am rămas",
+          "Zi de zi luam în grabă am rămas",
+          "Zi de zi; luam; în grabă; am rămas",
+          "Zi de zi;luam;în grabă;am rămas",
+          "Zi după zi, luam, în grabă, am rămas",
+          "Zi după zi,luam,în grabă,am rămas",
+          "Zi după zi / luam / în grabă / am rămas",
+          "Zi după zi/luam/în grabă/am rămas",
+          "Zi după zi luam în grabă am rămas",
+          "Zi după zi; luam; în grabă; am rămas",
+          "Zi după zi;luam;în grabă;am rămas"
         ],
         "explanation": "Zi de zi описывает, как часто случались такие завтраки. În grabă характеризует их темп. Внутри первой группы дважды встречается слово zi, и весь оборот означает, что так проходило каждое утро. Форма luam описывает привычку, а am rămas выделяет одно утро, когда на завтрак ушёл целый час.",
         "hint": "Первая группа относится к повторяемости, вторая отвечает на вопрос «как?».",
@@ -850,17 +850,17 @@
         "familyId": "G.B1.01.control.a161-transfer",
         "mode": "control",
         "kind": "gap",
-        "context": "La început livram coletele ___, ___. Apoi am primit o bicicletă.",
-        "prompt": "Передайте прежний порядок доставки. Вначале назовите способ «пешком», затем частоту «трижды в неделю» в пять слов с числительным прописью и предлогом pe. Запишите пропуски по порядку через запятую.",
+        "context": "La început ___ coletele ___, ___. Apoi ___ o bicicletă.",
+        "prompt": "Я доставлял посылки пешком трижды в неделю. Затем получил велосипед. Для «пешком» нужны два слова, для частоты пять слов с числительным прописью и предлогом pe. Поставьте глаголы (a livra, a primi) в первом лице без eu. Используйте imperfect и perfect compus по одному разу. Впишите четыре фрагмента по порядку через запятую.",
         "translation": "Поначалу я доставлял посылки ___, ___. Потом мне дали велосипед.",
         "answers": [
-          "pe jos, de trei ori pe săptămână",
-          "pe jos,de trei ori pe săptămână",
-          "pe jos / de trei ori pe săptămână",
-          "pe jos/de trei ori pe săptămână",
-          "pe jos de trei ori pe săptămână",
-          "pe jos; de trei ori pe săptămână",
-          "pe jos;de trei ori pe săptămână"
+          "livram, pe jos, de trei ori pe săptămână, am primit",
+          "livram,pe jos,de trei ori pe săptămână,am primit",
+          "livram / pe jos / de trei ori pe săptămână / am primit",
+          "livram/pe jos/de trei ori pe săptămână/am primit",
+          "livram pe jos de trei ori pe săptămână am primit",
+          "livram; pe jos; de trei ori pe săptămână; am primit",
+          "livram;pe jos;de trei ori pe săptămână;am primit"
         ],
         "explanation": "Pe jos описывает способ доставки до появления велосипеда. В группе de trei ori pe săptămână слово ori обозначает число повторений за неделю. Предлог pe связывает количество с отрезком времени. Форма livram описывает прежний распорядок, а am primit указывает на разовое событие, после которого мог измениться способ доставки. Частота при этом могла остаться прежней.",
         "hint": "Сначала ответьте на вопрос о транспорте, затем укажите число доставок за неделю.",
@@ -1307,6 +1307,11 @@
       {
         "ro": "în fiecare seară",
         "ru": "каждый вечер"
+      },
+      {
+        "ro": "livram",
+        "ru": "я доставлял, мы доставляли",
+        "note": "При рассказе о прежней работе форму imperfect уточняет контекст. Сравните с разовой доставкой am livrat."
       }
     ]
   },
@@ -2243,14 +2248,11 @@
         "mode": "control",
         "sinceSchedulePolicy": 4,
         "kind": "gap",
-        "prompt": "Оба действия нужны сразу по прибытии. Дайте короткую связку из двух слов для себя и развёрнутую из трёх для группы. Включите a ajunge в настоящем. Впишите оба пропуска по порядку через косую черту.\nÎți scriu ___ acasă. ___ la hotel, prezentați actele.",
+        "prompt": "Оба действия нужны сразу по прибытии. Дайте короткую связку из двух слов для себя и развёрнутую из трёх для группы. Включите a ajunge в настоящем. Используйте два изученных союза с разными наречиями. Одно и то же наречие повторять нельзя. Впишите оба пропуска по порядку через косую черту.\nÎți scriu ___ acasă. ___ la hotel, prezentați actele.",
         "answers": [
           "imediat ce ajung / de îndată ce ajungeți",
           "imediat ce ajung/de îndată ce ajungeți",
-          "imediat ce ajung, de îndată ce ajungeți",
-          "îndată ce ajung / de îndată ce ajungeți",
-          "îndată ce ajung/de îndată ce ajungeți",
-          "îndată ce ajung, de îndată ce ajungeți"
+          "imediat ce ajung, de îndată ce ajungeți"
         ],
         "explanation": "Сначала говорящий обещает написать в момент возвращения домой. Первое лицо выражает ajung после imediat ce. Во второй фразе получатели инструкции сами прибывают в гостиницу и сразу предъявляют документы. С ними согласуется ajungeți после более длинной связки de îndată ce.",
         "hint": "Кто добирается до дома, а кто до гостиницы?"
@@ -2262,14 +2264,11 @@
         "mode": "retention",
         "sinceSchedulePolicy": 4,
         "kind": "gap",
-        "prompt": "Никакой паузы после открытия. Для объявления нужен союз из трёх слов, для личной записки — из двух. Добавьте a se deschide в настоящем. Впишите оба пропуска по порядку через косую черту.\n___ porțile, intrați în ordine. Te sun ___ magazinul.",
+        "prompt": "Никакой паузы после открытия. Для объявления нужен союз из трёх слов, для личной записки — из двух. Добавьте a se deschide в настоящем. Используйте два изученных союза с разными наречиями. Одно и то же наречие повторять нельзя. Впишите оба пропуска по порядку через косую черту.\n___ porțile, intrați în ordine. Te sun ___ magazinul.",
         "answers": [
           "De îndată ce se deschid / imediat ce se deschide",
           "De îndată ce se deschid/imediat ce se deschide",
-          "De îndată ce se deschid, imediat ce se deschide",
-          "De îndată ce se deschid / îndată ce se deschide",
-          "De îndată ce se deschid/îndată ce se deschide",
-          "De îndată ce se deschid, îndată ce se deschide"
+          "De îndată ce se deschid, imediat ce se deschide"
         ],
         "explanation": "Вход начинается сразу при открытии ворот. Слово porțile требует множественного числа se deschid после de îndată ce. В записке обещан звонок в момент открытия одного магазина. Поэтому у короткой связки imediat ce появляется единственное число se deschide. В обеих частях сохраните se.",
         "hint": "Согласуйте открытие сначала с воротами, затем с магазином."
@@ -6034,15 +6033,15 @@
         "practiceRevision": 2,
         "sinceSchedulePolicy": 4,
         "kind": "edit",
-        "prompt": "Из шести учеников сдали экзамен четверо. Дипломы получают только они. Запишите фразу с точкой, исправив только запятые.",
-        "context": "Elevii, care au trecut examenul, primesc diplome.",
+        "prompt": "Из шести учеников сдали экзамен четверо. Дипломы получают только они. Выберите care или pe care и решите, нужны ли запятые. Запишите текст целиком с конечной точкой.",
+        "context": "Elevii ___ au trecut examenul primesc diplome.",
         "translation": "Ученики, сдавшие экзамен, получают дипломы.",
         "answers": [
           "Elevii care au trecut examenul primesc diplome."
         ],
         "punctuationSensitive": true,
         "explanation": "«Elevii care au trecut examenul primesc diplome.» — «Ученики, сдавшие экзамен, получают дипломы.» Подлежащее при au trecut — care. Оно отсылает к ученикам, а вся зависимая часть выбирает четверых из шести. Парные запятые изменили бы круг получателей. Уберите уточнение и останется утверждение обо всех учениках. Оно не подходит к ситуации, где два человека экзамен не сдали.",
-        "hint": "Кто именно получает дипломы?"
+        "hint": "Кто сдавал экзамен? Все ли ученики это сделали?"
       },
       {
         "id": "G.B1.05.control.a286",
@@ -6051,15 +6050,15 @@
         "mode": "control",
         "sinceSchedulePolicy": 4,
         "kind": "edit",
-        "prompt": "Все упомянутые поезда опаздывают и все прибудут после полуночи. Оформите опоздание как попутное пояснение. Сохраните слова и точку.",
-        "context": "Trenurile care au întârziat ajung după miezul nopții.",
+        "prompt": "Мы ждём все упомянутые поезда. Все они прибудут после полуночи. Оформите сведения об ожидании как попутное пояснение. Выберите care или pe care и решите, нужны ли запятые. Запишите текст целиком с конечной точкой.",
+        "context": "Trenurile ___ le așteptăm ajung după miezul nopții.",
         "translation": "Поезда, которые задержались, прибудут после полуночи.",
         "answers": [
-          "Trenurile, care au întârziat, ajung după miezul nopții."
+          "Trenurile, pe care le așteptăm, ajung după miezul nopții."
         ],
         "punctuationSensitive": true,
-        "explanation": "«Trenurile, care au întârziat, ajung după miezul nopții.» — «Поезда, которые задержались, прибудут после полуночи.» Задержались все поезда, о которых уже шла речь. Если убрать care au întârziat, набор поездов останется прежним. Выделяем пояснение с обеих сторон. Первая запятая открывает пояснение сразу после названия группы, вторая закрывает его перед основным сказуемым ajung. Оставить только одну из них нельзя.",
-        "hint": "Меняется ли список поездов при удалении сообщения о задержке?"
+        "explanation": "«Поезда, которые мы ждём, прибудут после полуночи». Ждём мы, а поезда являются прямым дополнением. Именно их замещает le. Поэтому используем pe care. По условию сведения об ожидании относятся ко всем уже названным поездам, не отбирая отдельную группу. Пояснение выделяем с обеих сторон. Сравните с ситуацией, когда задержались сами поезда. Во фразе Trenurile care au întârziat подлежащее придаточной части выражено словом care, и предлог не нужен.",
+        "hint": "Кто ждёт и кого ждут? Изменится ли список поездов без пояснения?"
       },
       {
         "id": "G.B1.05.retention.a286",
@@ -6068,15 +6067,15 @@
         "mode": "retention",
         "sinceSchedulePolicy": 4,
         "kind": "edit",
-        "prompt": "На склад вернут лишь те коробки, которые промокли. Остальные останутся в магазине. Исправьте только запятые и запишите фразу с точкой.",
-        "context": "Cutiile, care s-au udat, se întorc la depozit.",
+        "prompt": "На склад вернут лишь те коробки, которые промокли. Остальные останутся в магазине. Выберите care или pe care и решите, нужны ли запятые. Запишите текст целиком с конечной точкой.",
+        "context": "Cutiile ___ s-au udat se întorc la depozit.",
         "translation": "Коробки, которые промокли, вернутся на склад.",
         "answers": [
           "Cutiile care s-au udat se întorc la depozit."
         ],
         "punctuationSensitive": true,
         "explanation": "«Cutiile care s-au udat se întorc la depozit.» — «Коробки, которые промокли, вернутся на склад.» Промокли сами коробки, поэтому care служит подлежащим при s-au udat. Без этого условия распоряжение охватило бы и сухие коробки. Обособление изменило бы смысл. Глагол se întorc сообщает, что произойдёт с выбранными коробками. Перед ним нет отдельной запятой между группой подлежащего и сказуемым.",
-        "hint": "Сверьте круг возвращаемых товаров до и после удаления оборота."
+        "hint": "Что промокло и какие коробки вернутся?"
       },
       {
         "id": "G.B1.05.control.a286-transfer",
@@ -6085,15 +6084,15 @@
         "mode": "control",
         "sinceSchedulePolicy": 4,
         "kind": "edit",
-        "prompt": "Напишите две версии одной строки с теми же словами. Сначала доступ есть только у сотрудников с пропуском. Затем пропуск есть у всех сотрудников и доступ открыт всем. Разделите предложения точкой и пробелом, в конце поставьте точку.",
-        "context": "Angajații / care au permis / pot intra.",
+        "prompt": "Запишите две версии. Сначала войти могут только сотрудники, которых мы пригласили. Затем приглашены все сотрудники и войти могут все. Разделите версии точкой и пробелом. Выберите care или pe care и решите, нужны ли запятые. Запишите текст целиком с конечной точкой.",
+        "context": "Angajații ___ i-am invitat pot intra.",
         "translation": "Сотрудники, у которых есть пропуск, могут войти.",
         "answers": [
-          "Angajații care au permis pot intra. Angajații, care au permis, pot intra."
+          "Angajații pe care i-am invitat pot intra. Angajații, pe care i-am invitat, pot intra."
         ],
         "punctuationSensitive": true,
-        "explanation": "«Angajații care au permis pot intra. Angajații, care au permis, pot intra.» — «Войти могут только сотрудники с пропуском. Войти могут все сотрудники, у всех есть пропуск.» Сначала наличие пропуска отбирает часть сотрудников. Во второй версии care au permis добавляет информацию обо всех сотрудниках. Запятые обрамляют только это пояснение, а слова в обеих версиях совпадают. В обоих случаях именно сотрудники имеют пропуск. Грамматическая роль care сохраняется, а круг допущенных людей меняется.",
-        "hint": "В какой версии удаление сведений о пропуске расширит доступ?"
+        "explanation": "«Войти могут приглашённые нами сотрудники». В обеих фразах приглашаем мы, а сотрудники являются прямым дополнением. На них указывает краткая форма i- перед am invitat. Поэтому в обоих случаях нужна объектная связь pe care. В первой версии мы отбираем приглашённых. Во второй поясняем, что пригласили всех, и ставим две запятые. Если приглашали сами сотрудники, связь была бы другой. В сочетании angajații care ne-au invitat именно сотрудники позвали нас. Положение запятых зависит от круга людей, а выбор предлога зависит от их роли.",
+        "hint": "Кто пригласил сотрудников? В какой версии приглашение ограничивает круг людей?"
       }
     ],
     "writing": {
@@ -30363,7 +30362,8 @@
           ],
           "frames": [
             "Ana a fotografiat {}.",
-            "A fotografiat {}."
+            "A fotografiat {}.",
+            "Ana a făcut fotografia cu {}."
           ],
           "explanation": "Корина проверила список. Ане принадлежит снимок моста, её брату — снимок вокзала."
         },
@@ -30407,7 +30407,8 @@
           ],
           "frames": [
             "Trebuie să trimit textul {}.",
-            "Corina așteaptă articolul {}."
+            "Corina așteaptă articolul {}.",
+            "Te rog să îmi trimiți varianta nouă {}."
           ],
           "explanation": "О сроке Корина говорит в самом конце звонка. Исправленный текст нужен до завтрашнего вечера."
         }

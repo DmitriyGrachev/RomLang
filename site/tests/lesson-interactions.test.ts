@@ -2614,11 +2614,11 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
   }
   assert.equal(legacyOutput.length, 2053);
   assert.equal(empty, 224);
-  assert.equal(authored, 642); // Θ4b adds 111 practice tasks, 57 more with authored phrases.
+  assert.equal(authored, 643); // Θ4b adds 111 practice tasks, 58 more with authored phrases.
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
   // Re-pinned after Θ4 chapters and practice extensions. Matcher unchanged.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    '8ffffec2df90102d2c00063b568ddad22274a7b57dece7d949f10831d91d17c2');
+    '43295eb9167676fd17b385757e4d31db8f9ed209dd06a708ecb6c2499c06a619');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);

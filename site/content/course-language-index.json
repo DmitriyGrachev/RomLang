@@ -44124,6 +44124,13 @@
       "source": "content/deep/B1.json"
     },
     {
+      "word": "livram",
+      "ru": "я доставлял, мы доставляли",
+      "note": "При рассказе о прежней работе форму imperfect уточняет контекст. Сравните с разовой доставкой am livrat.",
+      "scope": "G.B1.01",
+      "source": "content/deep/B1.json"
+    },
+    {
       "word": "găteam",
       "ru": "готовил(а) еду; готовили мы",
       "note": "",
@@ -61319,6 +61326,20 @@
       "word": "întrucât",
       "ru": "поскольку",
       "note": "Часто употребляется в письменном обосновании.",
+      "scope": "G.B2.19",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "fermierii",
+      "ru": "фермеры",
+      "note": "Определённая форма множественного числа от fermier.",
+      "scope": "G.B2.19",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "producția",
+      "ru": "производство, объём выпуска",
+      "note": "Определённая форма от producție.",
       "scope": "G.B2.19",
       "source": "content/deep/B2.json"
     },
@@ -126827,6 +126848,13 @@
       "word": "timp de așteptare",
       "ru": "время ожидания",
       "note": "",
+      "scope": "G.B2.19",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "a recoltat",
+      "ru": "собрал урожай",
+      "note": "Форма для одного человека. Для нескольких меняется вспомогательный глагол.",
       "scope": "G.B2.19",
       "source": "content/deep/B2.json"
     },

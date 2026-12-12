@@ -837,7 +837,7 @@
    "templatedExplanationCount": 0,
    "templatedHintShare": 0,
    "templatedHintCount": 0,
-   "meanExplanationWords": 48.53,
+   "meanExplanationWords": 50.09,
    "uncoveredExercises": 0,
    "uncoveredNowhere": 0,
    "uncoveredIds": []
@@ -1126,7 +1126,7 @@
    "templatedExplanationCount": 0,
    "templatedHintShare": 0,
    "templatedHintCount": 0,
-   "meanExplanationWords": 44.35,
+   "meanExplanationWords": 45.04,
    "uncoveredExercises": 0,
    "uncoveredNowhere": 0,
    "uncoveredIds": []
@@ -1840,7 +1840,7 @@
    "templatedExplanationCount": 0,
    "templatedHintShare": 0,
    "templatedHintCount": 0,
-   "meanExplanationWords": 24.45,
+   "meanExplanationWords": 24.72,
    "uncoveredExercises": 0,
    "uncoveredNowhere": 0,
    "uncoveredIds": []
