@@ -1410,6 +1410,118 @@
     ]
   },
   {
+    "id": "V.A2.29",
+    "chapterId": "G.A2.29",
+    "kind": "decision",
+    "section": "usage",
+    "title": "Когда между числом и валютой появляется de?",
+    "intro": "В кассе меняют цены. Прочитайте старую и новую сумму, прикрыв сначала сотни, а затем тысячи.",
+    "frames": [
+      {
+        "id": "prices",
+        "label": "Сотни",
+        "caption": "Сравните цены двух сумок.",
+        "nodes": [
+          {
+            "id": "root",
+            "label": "Цена",
+            "text": "Что осталось после сотен?",
+            "lang": "ru",
+            "note": "Найдите последнюю пару цифр.",
+            "tone": "neutral"
+          },
+          {
+            "id": "small",
+            "label": "19",
+            "text": "două sute nouăsprezece lei",
+            "lang": "ro",
+            "note": "219 леев, валюта сразу после числа.",
+            "tone": "actor"
+          },
+          {
+            "id": "large",
+            "label": "20",
+            "text": "două sute douăzeci de lei",
+            "lang": "ro",
+            "note": "220 леев, добавляем связку.",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "root",
+            "to": "small",
+            "label": "19"
+          },
+          {
+            "from": "root",
+            "to": "large",
+            "label": "20"
+          }
+        ],
+        "explanation": "Прибавили один лей и перешли границу между двумя способами чтения."
+      },
+      {
+        "id": "rent",
+        "label": "Тысячи",
+        "caption": "Теперь сравните два объявления об аренде.",
+        "nodes": [
+          {
+            "id": "root",
+            "label": "Аренда",
+            "text": "Есть ли остаток после тысяч?",
+            "lang": "ru",
+            "note": "В этих ценах нет сотен.",
+            "tone": "neutral"
+          },
+          {
+            "id": "small",
+            "label": "05",
+            "text": "două mii cinci lei",
+            "lang": "ro",
+            "note": "В конце пять, название валюты идёт сразу.",
+            "tone": "actor"
+          },
+          {
+            "id": "large",
+            "label": "00",
+            "text": "două mii de lei",
+            "lang": "ro",
+            "note": "За круглыми тысячами нужна связка.",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "root",
+            "to": "small",
+            "label": "05"
+          },
+          {
+            "from": "root",
+            "to": "large",
+            "label": "00"
+          }
+        ],
+        "explanation": "Сумма с двумя нулями на конце ведёт себя как круглая сотня."
+      }
+    ],
+    "takeaway": "От 01 до 19 называйте валюту сразу. При 00 и от 20 до 99 вставляйте de.",
+    "caution": "Если читаете год, после него здесь нет названия валюты.",
+    "sourceIds": [
+      "doom",
+      "ubb-description",
+      "ubb-a1a2"
+    ],
+    "check": {
+      "prompt": "Дополните цену в 315 леев словами до названия валюты. Ceasul costă ___ lei.",
+      "answers": [
+        "trei sute cincisprezece"
+      ],
+      "why": "Остаток пятнадцать лежит между единицей и девятнадцатью, поэтому перед lei связка не появляется."
+    }
+  },
+  {
     "id": "V.A2.16",
     "chapterId": "G.A2.16",
     "kind": "sentence",
