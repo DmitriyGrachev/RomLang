@@ -195,10 +195,22 @@ export function WorkRecord({chapter, work, learning, editions, review}: {
   return <>
     {previousWork(chapter, work) && <p className="deep-notice">{previousEditionNote}</p>}
     <p className="workshop-prompt">{task.prompt}</p>
+    {'followUps' in task && <>
+      <p>{work.scenario === 'transfer' ? 'Разговор с собеседником · по твоей отметке' : 'Самостоятельная практика'}</p>
+      {task.partnerCard && <details className="deep-related">
+        <summary>Карточка партнёра для разбора</summary>
+        <p className="workshop-prompt">{task.partnerCard}</p>
+      </details>}
+    </>}
     {'reply' in task && task.reply && <>
       <h3>Ответ собеседника</h3>
       <blockquote lang="ro">{task.reply.text}</blockquote>
       <p>{task.reply.prompt}</p>
+    </>}
+    {'followUps' in task && task.secondReply && <>
+      <h3>Второй круг</h3>
+      <blockquote lang="ro">{task.secondReply.text}</blockquote>
+      <p>{task.secondReply.prompt}</p>
     </>}
     {'sources' in task && task.sources.length > 0 && <SourceReader sources={task.sources} chapterId={chapter.id}/>}
     {'followUps' in task && <ol>{task.followUps.map((q, i) => <li key={i}>{q}</li>)}</ol>}
@@ -206,6 +218,10 @@ export function WorkRecord({chapter, work, learning, editions, review}: {
       <ol>{task.plan.map((line, i) => <li key={i}>{line}</li>)}</ol>
     </details>}
     <p lang="ro" className="deep-saved-text">{work.answer}</p>
+    {'followUps' in task && task.model && <details className="deep-related">
+      <summary>Устный образец для сравнения</summary>
+      <p lang="ro">{task.model}</p>
+    </details>}
     {feedback.map(f => <div className="deep-notice" key={f.id}>
       <strong>{f.evaluation?.source === 'teacher-reported' ? 'Оценка преподавателя, внесённая вручную' : 'Самопроверка'}</strong>
       <p>{f.evaluation?.comment}</p>
@@ -331,26 +347,34 @@ function ChapterWriting({chapter,initialScenario,learning,navigate}:{chapter:Dee
 
 export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
   const [chapterId,,workId]=(id??'').split('~');
- const chapter=deepChapterMap.get(chapterId);const [answer,setAnswer]=useState('');const [cloudId,setCloudId]=useState('');const [interaction,setInteraction]=useState(false);const [error,setError]=useState('');const [notice,setNotice]=useState('');
- const [opening,setOpening] = useState('');
- const [revealed,setRevealed] = useState(false);
- if(!chapter)return <MissingChapter navigate={navigate}/>;
- const turn = speakingTurn(chapter.speaking, opening, revealed);
- const save = () => {
-   if (turn.phase === 'opening') return;
+  const initial = {
+    chapterId, opening: '', revealed: false, response: '', secondRevealed: false,
+    answer: '', cloudId: '', interaction: false, handoff: false, partner: false, notice: '', error: '',
+  };
+  const [stored, setDraft] = useState(initial);
+  const draft = stored.chapterId === chapterId ? stored : initial;
+  if (stored.chapterId !== chapterId) setDraft(initial);
+  const update = (patch: Partial<typeof draft>) => setDraft(prev => ({...prev, ...patch}));
+  const chapter = deepChapterMap.get(chapterId);
+  if (!chapter) return <MissingChapter navigate={navigate}/>;
+  const task = chapter.speaking;
+  const {opening, revealed, response, secondRevealed, answer, interaction, cloudId, notice, error} = draft;
+  const turn = speakingTurn(task, opening, revealed, response, secondRevealed, answer);
+  const canSave = turn.phase === 'single' || turn.phase === 'response' || (turn.phase === 'final' && turn.ready);
+  const save = () => {
+    if (!canSave) return;
    const notes = answer.trim() || `Выполнено устное задание. ${interaction?'Было взаимодействие с собеседником.':'Самостоятельное высказывание.'} ${cloudId?'Аудио сохранено в аккаунте.':'Самоотчёт о выполнении.'}`;
    try {
      const scenario = interaction ? 'transfer' : 'main';
      learning.send('study', {
        chapterId: chapter.id, action: 'speaking', scenario,
        ...(productiveHelp(chapter, learning.snapshot.study, 'speaking', scenario) ? {assisted: true} : {}),
-       answer: turn.phase === 'response' ? `${opening.trim()}\n\n${notes}` : notes,
+       answer: [opening.trim(), response.trim(), notes].filter(Boolean).join('\n\n'),
        ...(cloudId ? {recordingId: cloudId} : {}),
      });
-     setNotice('Практика отмечена. Добавь разбор по критериям.');
-     setError('');
+     update({notice: 'Практика отмечена. Добавь разбор по критериям.', error: ''});
    } catch (e) {
-     setError((e as Error).message);
+     update({error: (e as Error).message});
    }
  };
   const versions=learning.snapshot.study.filter(e=>e.chapterId===chapter.id&&e.action==='speaking');
@@ -358,17 +382,34 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
   if(selected)return <SelectedWork chapter={chapter} work={selected} learning={learning} navigate={navigate}/>;
   const latest=versions.findLast(e=>!previousWork(chapter,e));
  return <section className="deep-page">
+   {draft.handoff && <div className="deep-task-card">
+     {draft.partner ? <>
+       <h2>Только для партнёра</h2>
+       <p className="workshop-prompt">{task.partnerCard}</p>
+       <button className="button outline" onClick={()=>update({partner: false})}>Скрыть карточку</button>
+     </> : <>
+       <p>Передайте экран партнёру. После чтения скройте карточку и верните экран ученику.</p>
+       <button className="button outline" onClick={()=>update({partner: true})}>Открыть только партнёру</button>
+       <button className="text-button" onClick={()=>update({handoff: false})}>Вернуться к заданию ученика</button>
+     </>}
+   </div>}
+   {!draft.handoff && <>
    <StudyHeader chapter={chapter} navigate={navigate} title={'Речь · '+chapter.title}/>
    <div className="deep-task-card">
      <h2>{turn.phase === 'single' ? 'Скажи своими словами' : 'Шаг 1 · Твоя позиция'}</h2>
-     <p>{chapter.speaking.prompt}</p>
+     {task.partnerCard && turn.phase === 'opening' && <>
+       <p>В паре сначала скрой свои данные. Если занимаешься один, отвечай на реплику тренажёра.</p>
+       <button className="button outline" onClick={()=>update({handoff: true})}>Скрыть мои данные и передать экран</button>
+       <h3>Твоя карточка</h3>
+     </>}
+     <p className="workshop-prompt">{task.prompt}</p>
      {turn.phase === 'opening' && <>
        <label>Скажи первую реплику вслух и запиши её здесь
-         <textarea lang="ro" value={opening} onChange={e=>setOpening(e.target.value)}/>
+         <textarea lang="ro" value={opening} onChange={e=>update({opening: e.target.value})}/>
        </label>
-       <button className="button outline" disabled={!turn.ready} onClick={()=>setRevealed(true)}>{turn.button}</button>
+       <button className="button outline" disabled={!turn.ready} onClick={()=>update({revealed: true})}>{turn.button}</button>
      </>}
-     {turn.phase === 'response' && <>
+     {turn.phase !== 'single' && turn.phase !== 'opening' && <>
        <p lang="ro" className="deep-saved-text">{opening}</p>
        <div role="status">
          <h2>Шаг 2 · Ответ собеседника</h2>
@@ -377,28 +418,49 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
        </div>
      </>}
    </div>
-   {turn.phase !== 'opening' && <>
+   </>}
+   <div hidden={draft.handoff}>
+     <AudioRecorder key={chapter.id} scopeId={chapter.id} onSaved={id=>update({cloudId: id})}/>
+   </div>
+   {!draft.handoff && <>
+   {turn.phase === 'debate' && <>
+     <label>Ответь вслух на возражение и запиши ответ по-румынски (минимум три разных слова)
+       <textarea lang="ro" value={response} onChange={e=>update({response: e.target.value})}/>
+     </label>
+     <button className="button outline" disabled={!turn.ready} onClick={()=>update({secondRevealed: true})}>{turn.button}</button>
+   </>}
+   {turn.phase === 'final' && <div role="status" className="deep-task-card">
+     <p lang="ro" className="deep-saved-text">{response}</p>
+     <h2>Шаг 3 · Второй круг</h2>
+     <blockquote lang="ro">{turn.secondReply.text}</blockquote>
+     <p>{turn.secondReply.prompt}</p>
+   </div>}
+   {turn.phase !== 'opening' && turn.phase !== 'debate' && <>
      <details className="deep-related">
        <summary>Вопросы собеседника</summary>
        <p>Попроси преподавателя или партнёра задать вопрос после твоего ответа. Уточняй и переформулируй, если нужно.</p>
        <ol>{chapter.speaking.followUps.map((q,i)=><li key={i}>{q}</li>)}</ol>
      </details>
-     <AudioRecorder key={chapter.id} scopeId={chapter.id} onSaved={setCloudId}/>
-     <label>{turn.phase === 'response' ? 'Как ты ответил на вторую реплику и что можно улучшить' : 'Что получилось и что исправить'}
-       <textarea value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Приведи свой пример и укажи, что вызвало трудности."/>
+     <label>{turn.phase === 'final' ? 'Уточни позицию вслух и запиши итог по-румынски (минимум три разных слова)' : turn.phase === 'response' ? 'Как ты ответил на вторую реплику и что можно улучшить' : 'Что получилось и что исправить'}
+       <textarea lang={turn.phase === 'final' ? 'ro' : undefined} value={answer} onChange={e=>update({answer: e.target.value})}/>
      </label>
      <label className="deep-check-label">
-       <input type="checkbox" checked={interaction} onChange={e=>setInteraction(e.target.checked)}/>
-       Был разговор с собеседником и ответ на его вопрос
+       <input type="checkbox" checked={interaction} onChange={e=>update({interaction: e.target.checked})}/>
+       Я говорил с человеком и ответил на его вопрос. При самостоятельной имитации оставь поле пустым.
      </label>
-     <button className="button green" onClick={save}>
-       {turn.phase === 'response' ? 'Я ответил вслух · отметить практику' : 'Отметить выполненную практику'}
+     <button className="button green" disabled={!canSave} onClick={save}>
+       {turn.phase !== 'single' ? 'Я ответил вслух · отметить практику' : 'Отметить выполненную практику'}
      </button>
-     <p className="fine-print">Отметка сохраняет факт практики по твоему сообщению. Беглость, взаимодействие и произношение требуют отдельной проверки. Автоматическая оценка по записи не выставляется.</p>
+     <p className="fine-print">Отметка сохраняет факт практики по твоему сообщению. Беглость, взаимодействие и произношение требуют отдельной проверки. Автоматической оценки и экзаменационного зачёта нет.</p>
    </>}
    {error&&<p role="alert" className="error-text">{error}</p>}
    {notice&&<p role="status" className="deep-notice">{notice}</p>}
+   {notice && task.model && <details className="deep-related">
+     <summary>Сравни с устным образцом на другом материале</summary>
+     <p lang="ro">{task.model}</p>
+   </details>}
    {latest&&<><h2>Разбор последнего ответа</h2><FeedbackForm rubric={chapter.speaking.rubric} key={latest.id} chapter={chapter} target={latest} learning={learning}/></>}
     <WorkHistory chapter={chapter} versions={versions} learning={learning}/>
+   </>}
  </section>;
 }
