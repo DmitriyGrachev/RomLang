@@ -40,7 +40,9 @@ test('a potentially valid future sentence is constrained before asking for a pre
 
 test('the mixed-conditional edit targets the present consequence, not the past condition',()=>{
   const item=exercise('G.B2.02.practice.16');
-  assert.match(item.prompt,/acum «aș fi fost»/);
+  assert.match(item.prompt,/Dacă trenul ar fi plecat la timp, acum «sunt»/);
+  assert.doesNotMatch(item.prompt,/aș fi/);
+  assert.equal(gradeDeepAnswer('sunt',item).status,'incorrect');
   assert.equal(gradeDeepAnswer('aș fi',item).status,'correct');
   assert.equal(gradeDeepAnswer('aș fi fost',item).status,'incorrect');
 });
