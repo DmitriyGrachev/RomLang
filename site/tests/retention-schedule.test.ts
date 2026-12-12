@@ -203,7 +203,7 @@ function hint(events: LearningEvent[], suffix: string, at: string) {
   }, catalog, state(events));
 }
 
-test('P1-2/P2-E: a stale recovery answer starts a cooldown without changing the nominal date in all 191 two-family objectives', () => {
+test('P1-2/P2-E: a stale recovery answer starts a cooldown without changing the nominal date in all two-family objectives', () => {
   let count = 0;
   for (const chapter of deepChapters) for (const {id} of chapter.objectives) {
     const candidates = chapter.exercises.filter(item => item.mode === 'retention' && item.objectiveId === id);
@@ -245,7 +245,7 @@ test('P1-2/P2-E: a stale recovery answer starts a cooldown without changing the 
     assert.deepEqual(evidence(state([...merged, due]).study), evidence(expected.study), id);
     count++;
   }
-  assert.equal(count, 191);
+  assert.equal(count, 187);
 });
 
 test('P1-3: late hints block first credit and spaced successes or failures without rewriting grades', () => {

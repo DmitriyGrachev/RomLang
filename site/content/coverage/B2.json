@@ -263,6 +263,39 @@
     },
     "transferPrompt": "Trei echipe noi vor primi aceeași invitație. Scrieți cui îi aparține primul răspuns și cui le trimiteți programul, folosind grupuri la genitiv și dativ, inclusiv un demonstrativ la plural."
   },
+  "G.B2.33.o1": {
+    "section": "formation",
+    "example": "Fiecăruia îi oferim o bursă.",
+    "genre": "Распределение работы",
+    "transferPrompt": "Напиши координатору, что каждому выдали схему района, одним поручили проверить адреса, другим отдали списки телефонов. Уточни, что одной из двух групп нужен переводчик.",
+    "source": {
+      "title": "UBB · B2 · неопределённые местоимения в косвенных падежах · с. 81",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=81",
+      "note": "Проверь, как меняется форма, когда речь идёт о каждом человеке и о разных частях группы."
+    }
+  },
+  "G.B2.33.o2": {
+    "section": "contrasts",
+    "example": "Îi explic oricui cere ajutor.",
+    "genre": "Записка сменщику",
+    "transferPrompt": "У архива две хранительницы. Сообщи, что ключ отдали кому-то другому и ни одной из них об этом не сказали. Объясни, почему нельзя передавать ключ кому угодно.",
+    "source": {
+      "title": "UBB · B2 · неопределённый и отрицательный адресат · с. 81",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=81",
+      "note": "Уточни, идёт ли речь о неопределённом лице или об одном из известного набора."
+    }
+  },
+  "G.B2.33.o3": {
+    "section": "interference",
+    "example": "Le povestesc alor mei despre turneu.",
+    "genre": "Семейное сообщение",
+    "transferPrompt": "Расскажи родственнику, что велосипед твоих родителей остался на даче. Напиши, что вечером ты позвонишь своим и предложишь его забрать. В обеих фразах замени название родственников местоимением.",
+    "source": {
+      "title": "UBB · B2 · притяжательные местоимения в родительном и дательном падежах · с. 81",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=81",
+      "note": "Одна форма обозначает и владельца, и получателя. Выбор значения зависит от связи со сказуемым или существительным."
+    }
+  },
   "G.B2.09.o1": {
     "section": "formation",
     "example": "Autorul ale cărui cărți le citesc vine mâine.",

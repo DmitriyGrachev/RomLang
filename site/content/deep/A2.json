@@ -18173,6 +18173,21 @@
             "În total a plătit {}."
           ],
           "explanation": "Паул называет общую цену фруктов до просьбы купить воду. После сотни слышно тридцать, поэтому название валюты присоединяется через связку de."
+        },
+        {
+          "prompt": "Кто поможет Паулу нести пакеты? Уточните по-румынски, что речь идёт об обоих братьях.",
+          "answers": [
+            "amândoi frații lui",
+            "ambii frați",
+            "amândoi frații",
+            "ambii frați ai lui Paul",
+            "amândoi frații lui Paul"
+          ],
+          "frames": [
+            "Îl ajută {}.",
+            "{} îl ajută cu pungile."
+          ],
+          "explanation": "Паул говорит о двух братьях, которые приедут на машине. Слово amândoi показывает, что с пакетами помогут оба, а не только один из них."
         }
       ],
       "transferScript": "Bună ziua! Sunt Elena, de la școala de dans. Vă așteptăm luni la primul curs. Intrați pe ușa din curte și urcați la al treilea etaj. La recepție primiți câte o cheie pentru dulap. Ambele săli sunt libere dimineața. Începem în sala mare, unde avem loc pentru toată lumea. În prima lună ne întâlnim de două ori pe săptămână, luni și joi. După curs puteți rămâne la o cafea. Vă rog să lăsați cheia la recepție înainte de plecare. Dacă aveți întrebări, mă găsiți în biroul de lângă lift.",
@@ -18216,6 +18231,18 @@
             "În prima lună ne întâlnim {}."
           ],
           "explanation": "В сообщении названы понедельник и четверг. Эти два дня подтверждают частоту de două ori, которую Елена сообщает перед перечислением дней недели."
+        },
+        {
+          "prompt": "В каком зале группа начнёт занятие? Назовите место вместе с предлогом.",
+          "answers": [
+            "în sala mare",
+            "în sala cea mare"
+          ],
+          "frames": [
+            "Grupul începe cursul {}.",
+            "Începem {}."
+          ],
+          "explanation": "Утром свободны оба зала, но Елена отдельно называет место начала занятия. В большом зале хватает места сразу для всей группы."
         }
       ]
     },

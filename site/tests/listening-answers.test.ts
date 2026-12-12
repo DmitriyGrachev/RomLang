@@ -32,6 +32,25 @@ test('listening accepts only the key or a complete authored sentence', () => {
   assert.equal(gradeDeepAnswer(question.answers[0], legacy).status, 'correct');
 });
 
+test('new B2 listening answers preserve case, agreement and single prepositions', () => {
+  const {questions: pronouns, transferQuestions} = catalog.studyChapters!.get('G.B2.33')!.listening;
+  const {questions: comparisons} = catalog.studyChapters!.get('G.B2.34')!.listening;
+  const cases = [
+    [pronouns[0], 'Și-au luat desenul acasă în septembrie.', 'Și-au luat desenul acasă în în septembrie.'],
+    [pronouns[1], 'Pe prima pagină se vede o moară.', 'Pe prima pagină se vede moară.'],
+    [pronouns[2], 'Dan le-a promis scaunele alor săi.', 'Dan le-a promis scaunele ai săi.'],
+    [transferQuestions[3], 'Ascultătorii pot trimite întrebări până joi seara.', 'Ascultătorii pot trimite întrebări până până joi seara.'],
+    [comparisons[0], 'Străzile duceau la port.', 'Străzile duceau spre la port.'],
+    [comparisons[0], 'Străzile duceau spre port.', 'Străzile duceau spre spre port.'],
+    [comparisons[3], 'Sâmbătă va fi identic numărul de participanți.', 'Sâmbătă va fi identică numărul de participanți.'],
+  ] as const;
+  for (const [item, correct, wrong] of cases) {
+    const key = listeningAnswerKey(item);
+    assert.equal(gradeDeepAnswer(correct, key).status, 'correct', correct);
+    assert.equal(gradeDeepAnswer(wrong, key).status, 'incorrect', wrong);
+  }
+});
+
 test('each frame expands every answer once, including sentence-initial answers', () => {
   const key = listeningAnswerKey({
     answers: ['el', 'Ion', 'el'], frames: ['{} a plecat primul.', 'Primul a plecat {}.'],

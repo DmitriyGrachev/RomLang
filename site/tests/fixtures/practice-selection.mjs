@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {catalog} from '../../lib/course/data.ts';
 import {deepChapterMap} from '../../lib/course/deep.ts';
+import {importAnswerKey} from '../../lib/course/editions.ts';
 import {practiceItems, readPracticeDraft} from '../../lib/course/practice-draft.ts';
 import {reduceEvents} from '../../lib/course/records.ts';
 import {parseStudySessionRoute, startStudySession} from '../../lib/course/study-session.ts';
@@ -9,7 +10,14 @@ import {generate} from '../../scripts/bench-event-log.mjs';
 export const selectionTime = Date.UTC(2026, 0, 30, 12);
 
 export function serializePracticeSelection(size) {
-  const {events, rejections} = generate(size, 1);
+  // Keep the original sampling population. Otherwise the seeded random indices
+  // select different exercises, even in chapters whose content never changed.
+  const studyChapters = new Map();
+  for (const [id, chapter] of catalog.studyChapters) {
+    const exercises = chapter.exercises.filter(item => importAnswerKey(chapter, item, 4) !== null);
+    if (exercises.length) studyChapters.set(id, {...chapter, exercises});
+  }
+  const {events, rejections} = generate(size, 1, undefined, {...catalog, studyChapters});
   assert.deepEqual(rejections, {});
   assert.equal(events.length, size);
   const {study} = reduceEvents(events, catalog);

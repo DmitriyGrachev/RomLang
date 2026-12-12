@@ -2462,13 +2462,13 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
       flow.unmount();
     }
   }
-  assert.equal(legacyOutput.length, 1837);
+  assert.equal(legacyOutput.length, 1942);
   assert.equal(empty, 224);
-  assert.equal(authored, 528); // 473 before Θ2/Θ3 chapter vocabulary gave more exercises authored help
+  assert.equal(authored, 585); // Θ4 adds 105 tasks and increases authored phrase coverage by 57.
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
-  // Re-pinned after content changes (T1 L2 lexicon examples, Θ3/Θ2 chapter vocabulary): matcher unchanged.
+  // Re-pinned after Θ4 chapters and practice extensions. Matcher unchanged.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    'a2ac9e4d6a1aef3a259fb51bac83379d41e76eacb6e6a224f0b2732a8d268b87');
+    '1ffce80d0cef8c6d8b0e609d09713f36e07ab8959cea9efbbf8cdeb9af748413');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
@@ -2520,5 +2520,5 @@ async function checkArticleLinks(section: 'related' | 'objectives') {
     }
     links += expected.length;
   }
-  assert.equal(links, section === 'related' ? 736 : 227);
+  assert.equal(links, section === 'related' ? 745 : 233);
 }

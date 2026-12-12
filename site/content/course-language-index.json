@@ -39861,6 +39861,251 @@
       "source": "content/deep/A2.json"
     },
     {
+      "word": "primul",
+      "ru": "первый",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "prima",
+      "ru": "первая",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "de",
+      "ru": "связка перед названием единицы",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "lei",
+      "ru": "леи",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "cinci",
+      "ru": "пять",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "șaisprezece",
+      "ru": "шестнадцать",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "optsprezece",
+      "ru": "восемнадцать",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "nouăsprezece",
+      "ru": "девятнадцать",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "douăzeci",
+      "ru": "двадцать",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "treizeci",
+      "ru": "тридцать",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "patruzeci",
+      "ru": "сорок",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "odată",
+      "ru": "когда-то",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "amândoi",
+      "ru": "оба",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "amândouă",
+      "ru": "обе",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "ambii",
+      "ru": "оба (краткая форма)",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "ambele",
+      "ru": "обе (краткая форма)",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "tustrei",
+      "ru": "все трое (для узнавания)",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "câte",
+      "ru": "по (при распределении)",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "jumătate",
+      "ru": "половина",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "din",
+      "ru": "из",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "tarabă",
+      "ru": "прилавок",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "cheie",
+      "ru": "ключ",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "dulap",
+      "ru": "шкаф",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "oprire",
+      "ru": "остановка",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "șofer",
+      "ru": "водитель",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "teren",
+      "ru": "участок",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "plic",
+      "ru": "конверт",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "făină",
+      "ru": "мука",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "rând",
+      "ru": "ряд",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "cincisprezece",
+      "ru": "пятнадцать",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "unulea",
+      "ru": "конечная часть мужской формы для 21-го, 31-го и далее",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "doua",
+      "ru": "вторая часть женской формы «вторая»",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "unu",
+      "ru": "один (при чтении номера)",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "trei",
+      "ru": "три",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "patru",
+      "ru": "четыре",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
       "word": "cineva",
       "ru": "кто-то",
       "note": "",
@@ -55527,6 +55772,125 @@
       "source": "content/deep/B2.json"
     },
     {
+      "word": "fiecăruia",
+      "ru": "каждому",
+      "note": "fiecare → fiecăruia. fiecărui elev.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "fiecăreia",
+      "ru": "каждой",
+      "note": "fiecare → fiecăreia. fiecărei eleve.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "unora",
+      "ru": "некоторым",
+      "note": "unii, unele → unora. unor vecini.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "altora",
+      "ru": "другим",
+      "note": "alții, altele → altora. altor vecini.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "altuia",
+      "ru": "другому",
+      "note": "altul → altuia. altui medic.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "alteia",
+      "ru": "другой",
+      "note": "alta → alteia. altei persoane.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "cuiva",
+      "ru": "кому-то",
+      "note": "cineva → cuiva. лицо не названо.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "altcuiva",
+      "ru": "кому-то другому",
+      "note": "altcineva → altcuiva. смена лица.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "oricui",
+      "ru": "кому угодно",
+      "note": "oricine → oricui. свободный выбор.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "oricăruia",
+      "ru": "любому из них",
+      "note": "oricare → oricăruia. oricărui coleg.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "oricăreia",
+      "ru": "любой из них",
+      "note": "oricare → oricăreia. oricărei colege.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "nimănui",
+      "ru": "никому",
+      "note": "nimeni → nimănui. без указания группы.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "niciunuia",
+      "ru": "ни одному",
+      "note": "niciunul → niciunuia. niciunui elev.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "niciuneia",
+      "ru": "ни одной",
+      "note": "niciuna → niciuneia. niciunei eleve.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "niciunora",
+      "ru": "никому из них",
+      "note": "множественное число → niciunora. несколько получателей.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "le",
+      "ru": "им",
+      "note": "Краткая форма дательного падежа множественного числа.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "nu",
+      "ru": "не",
+      "note": "Отрицание перед личной формой глагола.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
       "word": "Autorul",
       "ru": "автор (мужской род, определённая форма)",
       "note": "",
@@ -57680,6 +58044,69 @@
       "ru": "воздействие",
       "note": "",
       "scope": "G.B2.13",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "părea",
+      "ru": "казался",
+      "note": "Имперфект от a părea.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "macheta",
+      "ru": "макет",
+      "note": "Определённая форма от machetă.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "aluatul",
+      "ru": "тесто",
+      "note": "Определённая форма от aluat.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "crește",
+      "ru": "растёт, поднимается",
+      "note": "О тесте при расстойке.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "pâinea",
+      "ru": "хлеб",
+      "note": "Определённая форма от pâine.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "trenul",
+      "ru": "поезд",
+      "note": "Определённая форма от tren.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "pleacă",
+      "ru": "отправляется",
+      "note": "О транспорте.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ajungem",
+      "ru": "мы прибываем",
+      "note": "Первое лицо множественного числа.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "cuiburi",
+      "ru": "гнёзда",
+      "note": "Множественное число от cuib.",
+      "scope": "G.B2.34",
       "source": "content/deep/B2.json"
     },
     {
@@ -111452,6 +111879,405 @@
       "source": "content/deep/A2.json"
     },
     {
+      "word": "Primul autobuz pleacă la șase.",
+      "ru": "Первый автобус отправляется в шесть.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Locuiesc pe a treia stradă la dreapta.",
+      "ru": "Я живу на третьей улице направо.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Acesta este cel de-al doilea film.",
+      "ru": "Это второй фильм.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Ea este cea de-a doua fiică.",
+      "ru": "Она вторая дочь.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Sunt o sută doisprezece elevi.",
+      "ru": "Здесь сто двенадцать учеников.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Am vândut trei sute de bilete.",
+      "ru": "Мы продали триста билетов.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Chiria este de o mie opt sute de lei.",
+      "ru": "Аренда составляет тысячу восемьсот леев.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "În două mii șapte am venit aici.",
+      "ru": "В две тысячи седьмом году я приехал сюда.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Am fost la circ o dată în viață.",
+      "ru": "Я был в цирке один раз в жизни.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Trenul oprește aici de două ori pe zi.",
+      "ru": "Поезд останавливается здесь дважды в день.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Amândoi vecinii au câini.",
+      "ru": "У обоих соседей есть собаки.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Amândouă camerele au balcon.",
+      "ru": "В обеих комнатах есть балкон.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Ambii copii dorm.",
+      "ru": "Оба ребёнка спят.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Ambele magazine sunt deschise.",
+      "ru": "Оба магазина открыты.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Tustrei au trecut râul.",
+      "ru": "Все трое перешли реку.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Bunicul îi cheamă pe tustrei.",
+      "ru": "Дедушка зовёт всех троих.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Le dau copiilor câte o banană.",
+      "ru": "Я даю детям по банану.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Punem câte două scaune la fiecare masă.",
+      "ru": "Мы ставим по два стула у каждого стола.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Am citit o treime din carte.",
+      "ru": "Я прочитал треть книги.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Două treimi din clasă merg în excursie.",
+      "ru": "Две трети класса едут на экскурсию.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Am folosit un sfert din unt.",
+      "ru": "Я использовал четверть масла.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "A rămas jumătate din pâine.",
+      "ru": "Осталась половина хлеба.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Am cântat o dată.",
+      "ru": "Я спел один раз.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Au primit două bilete.",
+      "ru": "Они получили два билета.",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "al doilea",
+      "ru": "второй",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a doua",
+      "ru": "вторая",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "al treilea",
+      "ru": "третий",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a treia",
+      "ru": "третья",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "cel de-al doilea",
+      "ru": "второй (развёрнутая форма)",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "cea de-a doua",
+      "ru": "вторая (развёрнутая форма)",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "al douăzeci și unulea",
+      "ru": "двадцать первый",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "a douăzeci și una",
+      "ru": "двадцать первая",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "o sută",
+      "ru": "сто",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "două sute",
+      "ru": "двести",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "trei sute",
+      "ru": "триста",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "patru sute",
+      "ru": "четыреста",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "cinci sute",
+      "ru": "пятьсот",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "șase sute",
+      "ru": "шестьсот",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "nouă sute",
+      "ru": "девятьсот",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "o mie",
+      "ru": "тысяча",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "două mii",
+      "ru": "две тысячи",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "trei mii",
+      "ru": "три тысячи",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "douăzeci și cinci",
+      "ru": "двадцать пять",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "optzeci și patru",
+      "ru": "восемьдесят четыре",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "o dată",
+      "ru": "один раз",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "de două ori",
+      "ru": "дважды",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "toți trei",
+      "ru": "все трое",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "câte un",
+      "ru": "по одному",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "câte o",
+      "ru": "по одной",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "câte două",
+      "ru": "по две",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "o treime",
+      "ru": "одна треть",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "două treimi",
+      "ru": "две трети",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "un sfert",
+      "ru": "четверть",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "o pătrime",
+      "ru": "одна четвёртая",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "două sute cincisprezece",
+      "ru": "двести пятнадцать",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "patruzeci și cinci",
+      "ru": "сорок пять",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "câte doi",
+      "ru": "по два (мужской род)",
+      "note": "",
+      "scope": "G.A2.29",
+      "source": "content/deep/A2.json"
+    },
+    {
       "word": "Nimeni nu răspunde.",
       "ru": "Никто не отвечает.",
       "note": "",
@@ -121140,6 +121966,202 @@
       "source": "content/deep/B2.json"
     },
     {
+      "word": "alor mei",
+      "ru": "моим близким",
+      "note": "ai mei → alor mei. părinților mei.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "alor noștri",
+      "ru": "нашим",
+      "note": "ai noștri → alor noștri. colegilor noștri.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "alor mele",
+      "ru": "моим",
+      "note": "ale mele → alor mele. surorilor mele.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "alor noastre",
+      "ru": "нашим",
+      "note": "ale noastre → alor noastre. colegelor noastre.",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Unora le lipsesc anexele.",
+      "ru": "У некоторых не хватает приложений к заявлению.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am păstrat observațiile unora dintre cititori.",
+      "ru": "Я сохранил замечания некоторых читателей.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Altora le trebuie o recomandare.",
+      "ru": "Другим нужна рекомендация.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "I-am cedat altuia locul meu.",
+      "ru": "Я уступил своё место другому.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "I-am rezervat alteia camera din față.",
+      "ru": "Я забронировал комнату в передней части дома для другой гостьи.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Fiecăruia îi oferim o bursă.",
+      "ru": "Каждому мы предлагаем стипендию.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am verificat semnătura fiecăreia.",
+      "ru": "Я проверил подпись каждой.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am încredințat cuiva cheia.",
+      "ru": "Я доверил кому-то ключ.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Se aude vocea cuiva.",
+      "ru": "Слышен чей-то голос.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Premiul i-a revenit altcuiva.",
+      "ru": "Премия досталась кому-то другому.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am citat din jurnalul altcuiva.",
+      "ru": "Я процитировал отрывок из дневника другого человека.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Îi explic oricui cere ajutor.",
+      "ru": "Я объясняю любому, кто просит помощи.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Ușa îi este deschisă oricui.",
+      "ru": "Дверь открыта для каждого.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Îi poți lăsa oricăruia dintre paznici un bilet.",
+      "ru": "Любому из охранников можно оставить записку.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Accept verdictul oricăruia dintre arbitri.",
+      "ru": "Я приму решение любого из судей.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Nu datorăm nimănui explicații.",
+      "ru": "Мы никому не обязаны давать объяснения.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Nimănui nu i-a fost ușor.",
+      "ru": "Никому не было легко.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Niciunuia dintre frați nu i-a plăcut filmul.",
+      "ru": "Ни одному из братьев фильм не понравился.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Niciuneia dintre soliste nu i-am schimbat programul.",
+      "ru": "Я не изменил расписание ни одной из солисток.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Niciunora nu le convin noile tarife.",
+      "ru": "Никого из них не устраивают новые тарифы.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Am reparat gardul alor mei.",
+      "ru": "Я починил забор моих родителей.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Le povestesc alor mei despre turneu.",
+      "ru": "Я рассказываю своим близким о гастролях.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Victoria alor noștri a fost neașteptată.",
+      "ru": "Победа наших была неожиданной.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Le-am făcut alor noștri o surpriză.",
+      "ru": "Мы устроили нашим сюрприз.",
+      "note": "",
+      "scope": "G.B2.33",
+      "source": "content/deep/B2.json"
+    },
+    {
       "word": "Autorul ale cărui cărți le citesc vine mâine.",
       "ru": "Автор, чьи книги я читаю, придёт завтра.",
       "note": "Книги cărți во множественном числе женского рода дают ale. Автор autorul в мужском единственном требует cărui.",
@@ -122257,6 +123279,328 @@
       "ru": "размер группы",
       "note": "Форма grupului показывает, к чему относится mărimea.",
       "scope": "G.B2.13",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Se mișcă prin atelier ca și cum ar lucra aici.",
+      "ru": "Он ходит по мастерской так уверенно, словно здесь работает.",
+      "note": "",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Se mișcă prin atelier ca și când ar fi lucrat aici.",
+      "ru": "Он ходит по мастерской так уверенно, словно раньше здесь работал.",
+      "note": "",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Mă tratați ca și când aș fi un copil.",
+      "ru": "Вы обращаетесь со мной, как будто я ребёнок.",
+      "note": "",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "A aplaudat ca și cum am fi câștigat finala.",
+      "ru": "Она зааплодировала, словно мы выиграли финал.",
+      "note": "",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Închide ușa de parcă ar ascunde ceva.",
+      "ru": "Он закрывает дверь, будто что-то скрывает.",
+      "note": "",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Închidea ușa de parcă ar fi auzit pași.",
+      "ru": "Он закрывал дверь, будто услышал шаги.",
+      "note": "",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Zâmbești de parcă ai ști finalul.",
+      "ru": "Ты улыбаешься, будто знаешь развязку.",
+      "note": "",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Cu cât e mai densă ceața, cu atât înaintăm mai încet.",
+      "ru": "Чем гуще туман, тем медленнее мы продвигаемся.",
+      "note": "",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Cu cât primim mai multe cereri, cu atât răspundem mai târziu.",
+      "ru": "Чем больше заявок мы получаем, тем позже отвечаем.",
+      "note": "",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Cu cât sunt mai mari grupele, cu atât avem mai puține întrebări.",
+      "ru": "Чем больше группы, тем меньше у нас вопросов.",
+      "note": "",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "Zâmbești ca și cum ai ști finalul.",
+      "ru": "Ты улыбаешься так, словно знаешь развязку.",
+      "note": "",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ca și cum",
+      "ru": "как будто",
+      "note": "Нейтральное сравнение с воображаемой сценой.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ca și când",
+      "ru": "словно",
+      "note": "Взаимозаменяемо с ca și cum в этих сравнениях.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "de parcă",
+      "ru": "будто",
+      "note": "Часто передаёт живую реакцию или иронию.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "cu cât",
+      "ru": "чем",
+      "note": "Начало первой шкалы сравнения.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "cu atât",
+      "ru": "тем",
+      "note": "Начало второй шкалы сравнения.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "aș ști",
+      "ru": "я бы знал",
+      "note": "Инфинитив ști с одним конечным i.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ați fi văzut",
+      "ru": "вы бы увидели",
+      "note": "Предшествующее действие собеседников.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "am fi",
+      "ru": "мы бы были",
+      "note": "Состояние в момент наблюдения.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ar avea",
+      "ru": "у них было бы",
+      "note": "Та же форма для одного человека.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ai fi trimis",
+      "ru": "ты бы отправил",
+      "note": "Причастие от a trimite.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ar fi",
+      "ru": "он был бы",
+      "note": "Связка перед названием роли.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ar aștepta",
+      "ru": "они бы ждали",
+      "note": "Одновременность.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ar fi așteptat",
+      "ru": "они бы прождали",
+      "note": "Ожидание уже завершено.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ai decide",
+      "ru": "ты бы решал",
+      "note": "Краткий инфинитив после ai.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "aș fi uitat",
+      "ru": "я бы забыл",
+      "note": "Более ранняя забывчивость.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mai puține",
+      "ru": "меньше",
+      "note": "Перед существительным женского рода во множественном числе.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mai mulți",
+      "ru": "больше",
+      "note": "С людьми мужского рода во множественном числе.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mai rar",
+      "ru": "реже",
+      "note": "Частота действия.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mai mult",
+      "ru": "дольше, больше",
+      "note": "Длительность или объём.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ar cunoaște",
+      "ru": "он бы знал",
+      "note": "Знакомство с предметом.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "am fi semnat",
+      "ru": "мы бы подписали",
+      "note": "Причастие от a semna.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ai locui",
+      "ru": "ты бы жил",
+      "note": "Место жительства.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ar fi călătorit",
+      "ru": "он бы путешествовал",
+      "note": "Воображаемая поездка в прошлом.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ar citi",
+      "ru": "она бы читала",
+      "note": "Совпадает с моментом наблюдения.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "am fi comis",
+      "ru": "мы бы совершили",
+      "note": "Обычно о промахе или нарушении.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mai multe",
+      "ru": "больше",
+      "note": "Для нескольких предметов женского или среднего рода.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mai lent",
+      "ru": "медленнее",
+      "note": "О скорости процесса.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ar fi condus",
+      "ru": "он бы руководил",
+      "note": "Причастие от a conduce.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ar poza",
+      "ru": "они бы позировали",
+      "note": "Инфинитив от a poza.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mai experimentate",
+      "ru": "более опытные",
+      "note": "О нескольких женщинах.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ai fi primit",
+      "ru": "ты бы получил",
+      "note": "Получение до момента наблюдения.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "ar dormi",
+      "ru": "он бы спал",
+      "note": "Воображаемое состояние.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mai repede",
+      "ru": "быстрее",
+      "note": "О скорости выполнения задачи.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mai pufoasă",
+      "ru": "пышнее",
+      "note": "О текстуре выпечки.",
+      "scope": "G.B2.34",
+      "source": "content/deep/B2.json"
+    },
+    {
+      "word": "mai târziu",
+      "ru": "позже",
+      "note": "О времени прибытия.",
+      "scope": "G.B2.34",
       "source": "content/deep/B2.json"
     },
     {
