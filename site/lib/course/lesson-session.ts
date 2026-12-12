@@ -18,6 +18,7 @@ import type {StudyEvidence} from './deep-types.ts';
 import {orderedOptions} from './exercise-order.ts';
 import {newLearningEvent} from './learning-event.ts';
 import {equivalentLessons, lessonEditions, stageFourEditions} from './lesson-editions.ts';
+import {theoryDraftKeys} from './theory-draft-keys.ts';
 import {lessonRepair, type LessonStep} from './lesson-steps.ts';
 import {needsStudyRepair} from './study-session-core.ts';
 import type {LearningEvent} from './types.ts';
@@ -129,9 +130,11 @@ export function lessonStorageKey(accountScope: string | null, chapterId: string,
   let hash = 2166136261;
   for (let i = 0; i < content.length; i++) hash = Math.imul(hash ^ content.charCodeAt(i), 16777619);
   const fingerprint = (hash >>> 0).toString(16);
-  const same = equivalentLessons.get(chapterId);
-  if (same && same[0] === fingerprint && same[1] === content.length) {
-    return storageKey(accountScope, chapterId, same[2], same[3]);
+  for (const identities of [theoryDraftKeys, equivalentLessons]) {
+    const same = identities.get(chapterId);
+    if (same && same[0] === fingerprint && same[1] === content.length) {
+      return storageKey(accountScope, chapterId, same[2], same[3]);
+    }
   }
   return storageKey(accountScope, chapterId, fingerprint, content.length);
 }
