@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {deepChapterMap} from '../lib/course/deep.ts';
 import {chapterPracticeComplete} from '../lib/course/deep-navigation.ts';
 import {importAnswerKey} from '../lib/course/editions.ts';
+import {stageFiveEditions, stageFourEditions} from '../lib/course/lesson-editions.ts';
 import {currentPracticeRevision} from '../lib/course/practice-progress.ts';
 import {chapterLearningState} from '../lib/course/study-navigation.ts';
 import {studyContinuation,studyMilestones} from '../lib/course/daily-study.ts';
@@ -25,12 +26,10 @@ const oldCatalog=catalogFor(oldChapter);
 const catalog=catalogFor(currentChapter);
 
 test('completed grammar series survive expansion and the new practice remains accessible', () => {
-  for (const suffix of [
-    'A1.11', 'A2.03', 'A2.11', 'A2.14', 'B1.07', 'B1.10', 'B1.13', 'B1.18', 'B1.19',
-    'B2.11', 'B2.12', 'B2.13', 'B2.15', 'B2.26',
-  ]) {
-    const current = deepChapterMap.get('G.' + suffix)!;
-    const old = {...current, exercises: current.exercises.filter(item => importAnswerKey(current, item, 4) !== null)};
+  for (const versions of [stageFourEditions, stageFiveEditions]) for (const id of versions.keys()) {
+    const current = deepChapterMap.get(id)!;
+    const old = {...current, exercises: current.exercises.filter(item => versions === stageFourEditions
+      ? importAnswerKey(current, item, 4) !== null : (item.sinceSchedulePolicy ?? 1) < 4)};
     const priorRevision = currentPracticeRevision(old);
     const additions = current.exercises.filter(item => item.mode === 'practice' && !old.exercises.includes(item));
     assert.ok(additions.length, current.id);

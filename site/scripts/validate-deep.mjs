@@ -1,6 +1,6 @@
 import {readFileSync,existsSync} from 'node:fs';
 const load=path=>JSON.parse(readFileSync(path,'utf8'));
-const expected={A0:8,A1:24,A2:29,B1:29,B2:34};
+const expected={A0:8,A1:24,A2:30,B1:30,B2:34};
 const errors=[],warnings=[];const chapters=[];const totals={};
 const ensure=(ok,message)=>{if(!ok)errors.push(message)};
 const words=s=>(s.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)??[]).length;

@@ -45,18 +45,19 @@ test('A2.29 requires a Romanian fraction after recognizing the number of guests'
   }
 });
 
-test('new delayed families cannot admit an old control from a stale tab during cooldown', async () => {
+for (const policy of [2, 3] as const) test(`new delayed families cannot admit an old control from policy ${policy} during cooldown`, async () => {
   let affected = 0;
   for (const current of deepChapters) {
-    const original = current.exercises.filter(item => importAnswerKey(current, item, 4) !== null);
+    const original = current.exercises.filter(item => policy === 2
+      ? importAnswerKey(current, item, 4) !== null : (item.sinceSchedulePolicy ?? 1) <= policy);
     if (!original.length) continue;
     const before = {...current, exercises: original};
     for (const {id} of current.objectives) {
       const additions = current.exercises.filter(item => item.mode === 'retention'
-        && item.objectiveId === id && !original.includes(item));
+        && item.objectiveId === id && item.sinceSchedulePolicy === policy + 1);
       if (!additions.length) continue;
       affected++;
-      assert.ok(additions.every(item => item.sinceSchedulePolicy === 3), id);
+      assert.ok(additions.every(item => !original.includes(item)), id);
       const pool = original.filter(item => item.objectiveId === id);
       const first = pool.find(item => item.mode === 'control')!;
       const second = pool.find(item => item.mode === 'control' && item.familyId !== first.familyId)!;
@@ -67,7 +68,7 @@ test('new delayed families cannot admit an old control from a stale tab during c
           : {action: 'attempt', exerciseId: item.id, answer: wrong ? 'eroare' : item.answers[0]};
         const receipt = validateEvent({id: item.id, at: jan(day), type: 'study',
           payload: {chapterId: current.id, ...action}}, catalog, state(events));
-        if (!hint) receipt.payload.schedulePolicy = 2;
+        if (!hint) receipt.payload.schedulePolicy = policy;
         events.push(receipt);
       }
       record(first, 1);
@@ -103,21 +104,22 @@ test('new delayed families cannot admit an old control from a stale tab during c
       const importedNew = await importEvents(restored, 'new', catalog, [fresh], jan(14));
       assert.equal(importedNew.accepted, 1, id);
       const last = (await getStateV2(restored, 'new', catalog)).envelope.state.study.find(e => e.id === addition.id)!;
-      assert.equal(last.schedulePolicy, 3, id);
+      assert.equal(last.schedulePolicy, 4, id);
       assert.equal(last.status, 'incorrect', id);
       // The next live attempt has the new pool, even if the client supplies an old stamp.
       const stale = events.pop()!;
       const live = validateEvent(stale, catalog, state(events));
-      assert.equal(live.payload.schedulePolicy, 3);
+      assert.equal(live.payload.schedulePolicy, 4);
       const delivery = await postEventsV2(source, 'old', catalog, {
         baseRevision: backup.revision, events: [{...stale, id: 'submitted-again'}],
       }, jan(12));
-      assert.equal(delivery.accepted[0].payload.schedulePolicy, 3, id);
+      assert.equal(delivery.accepted[0].payload.schedulePolicy, 4, id);
       const next = state([...events, live]).study;
       assert.equal(objectiveProgress(current, next).find(o => o.id === id)!.retained, false, id);
     }
   }
-  assert.equal(affected, 19);
+  if (policy === 2) assert.equal(affected, 19);
+  else assert.ok(affected > 0);
 });
 
 function answer(events: LearningEvent[], suffix: string, at: string, wrong = false) {
@@ -127,7 +129,7 @@ function answer(events: LearningEvent[], suffix: string, at: string, wrong = fal
     answer: wrong ? 'eroare' : item.answers[0], schedulePolicy: 1,
   };
   const event = validateEvent({id: item.id + at.slice(0, 10), type: 'study', at, payload}, catalog, state(events));
-  assert.equal(event.payload.schedulePolicy, 3);
+  assert.equal(event.payload.schedulePolicy, 4);
   return event;
 }
 

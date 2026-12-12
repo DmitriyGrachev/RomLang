@@ -18,7 +18,7 @@ import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {emptyLessonDraft, lessonExposureKey, lessonReportBudget, lessonReportText, prepareLessonReport, readLessonExposure,
   readLessonSession, lessonStorageKey, lessonCheckpointKey, saveLessonSession, reconcileLessonSession,
   firstUnansweredLessonStep, lessonResults, shouldKeepLessonCheckpoint, type LessonSession} from '../lib/course/lesson-session.ts';
-import {lessonEditions} from '../lib/course/lesson-editions.ts';
+import {lessonEditions, stageFourEditions, stageFiveEditions} from '../lib/course/lesson-editions.ts';
 import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
 import type {LearningCache} from '../lib/course/learning-cache.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
@@ -1468,7 +1468,8 @@ test('the B2.12 lesson resumes the typed draft at step four from the 60bc5af bun
 });
 
 test('only verified bundles in the same account inherit drafts and keep repairs after the extended queue', async () => {
-  assert.equal(lessonEditions.size, 14);
+  assert.equal(stageFourEditions.size, 14);
+  assert.ok(stageFiveEditions.size > 0);
   for (const [id, [hash, length]] of lessonEditions) {
     const values = storage();
     const bundle = await loadChapter(id);
@@ -1488,6 +1489,16 @@ test('only verified bundles in the same account inherit drafts and keep repairs 
     values.set(key.previous, JSON.stringify(old));
     const read = () => readLessonSession('a', key, steps, id);
     assert.deepEqual(read(), {...old, index: steps.length}, id);
+    if (stageFourEditions.has(id) && stageFiveEditions.has(id)) {
+      const first = key.ancestor;
+      assert.ok(first && typeof first !== 'string', id);
+      const earliest = {...old, index: first.oldSteps};
+      values.set(first.previous, JSON.stringify(earliest));
+      values.set(key.previous, JSON.stringify(draft));
+      assert.deepEqual(read(), draft, id);
+      values.delete(key.previous);
+      assert.deepEqual(read(), {...old, index: steps.length}, id);
+    }
     assert.equal(readLessonSession('b', lessonCheckpointKey('b', id, bundle), steps, id), undefined);
     assert.equal(readLessonSession('a', lessonCheckpointKey('a', id, {...bundle, changed: true}), steps, id), undefined);
     values.set(key.current, JSON.stringify({...old, index: 2}));

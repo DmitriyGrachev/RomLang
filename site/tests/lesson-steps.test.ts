@@ -96,6 +96,7 @@ test('all chapters keep every section and practice task, in engine order within 
 test('compact screens preserve every block and all pre-pagination checkpoint positions', () => {
   const ids: string[] = [];
   const prior: string[] = [];
+  const stageFour: string[] = [];
   for (const chapter of deepChapters) {
     const added = (id: string) => {
       const entry = chapter.editionIndex?.[id];
@@ -105,6 +106,8 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
     let extended = false;
     for (const step of buildLessonSteps(chapter, [], publishedCoverage)) {
       ids.push(step.id);
+      if (chapter.id !== 'G.A2.30' && chapter.id !== 'G.B1.30'
+        && (step.kind === 'theory' || (step.exercise.sinceSchedulePolicy ?? 1) < 4)) stageFour.push(step.id);
       if (existing) {
         if (added(step.id)) extended = true;
         else {
@@ -129,7 +132,8 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
   }
   assert.equal(ids.length, deepCounts.practice + deepChapters.reduce((sum, chapter) => sum + chapter.sections.length, 0));
   assert.equal(prior.length, 2677);
-  assert.equal(createHash('sha256').update(ids.join('\n')).digest('hex'),
+  assert.equal(stageFour.length, 2810);
+  assert.equal(createHash('sha256').update(stageFour.join('\n')).digest('hex'),
     '75b63b52f474874061f5fd5d2e04d44afb0d831c68e4656a19a3156dac39fc99');
   assert.equal(createHash('sha256').update(prior.join('\n')).digest('hex'),
     '0622bd800d87fa411ca9c43a32832b4b4113c098f5ca720c89f9aa79d11b12cd');

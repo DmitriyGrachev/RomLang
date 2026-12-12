@@ -12,7 +12,7 @@ export type DeepExercise = {
  recovery?:boolean;
  /** First practice series containing this exercise. Original items belong to series 1. */
  practiceRevision?:number;
- /** First schedule whose delayed pool contains this new retention family. */
+ /** First schedule for this exercise, including delayed-pool membership. */
  sinceSchedulePolicy?:number;
  caseSensitive?:boolean;punctuationSensitive?:boolean;
  explanation:string; hint:string;
@@ -31,6 +31,8 @@ export type ListeningQuestion = {
 
 export type DeepChapter = {
  editionIndex?: import('./editions.ts').EditionIndex;
+ /** Minimum schedule for all tasks in a new chapter, including recovery. */
+ sinceSchedulePolicy?:number;
  id:string;level:StudyLevel;strand:string;title:string;summary:string;
  prerequisites:string[];legacyLessonIds:string[];academyIds:string[];
  vocabulary?:{ro:string;ru:string;note?:string}[];

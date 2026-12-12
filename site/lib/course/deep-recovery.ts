@@ -19,5 +19,10 @@ export function addRecoveryChecks(chapter: DeepChapter, reserveByChapter: Record
    prompt:template.replace(match[0],'___'),answers,hint:recoveryHints[id] ?? objective.label,
    explanation:template.replace(match[0],answers[0]),punctuationSensitive:answers.every(answer=>answer.endsWith('?'))};
  });
- return {...chapter,exercises:[...chapter.exercises,...reserve]};
+ const items = [...chapter.exercises, ...reserve];
+ const firstPolicy = chapter.sinceSchedulePolicy;
+ const exercises = firstPolicy === undefined ? items : items.map(item => ({
+   ...item, sinceSchedulePolicy: Math.max(firstPolicy, item.sinceSchedulePolicy ?? 1),
+ }));
+ return {...chapter,exercises};
 }

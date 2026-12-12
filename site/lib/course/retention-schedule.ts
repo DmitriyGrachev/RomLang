@@ -6,8 +6,8 @@ import {
   objectiveIntervalDays,
 } from './review-schedules.ts';
 
-// 2 introduced admission by prior contacts. 3 extends the delayed pools.
-export const SCHEDULE_POLICY = 3;
+// 2 introduced admission by prior contacts. 3 and 4 extend the delayed pools.
+export const SCHEDULE_POLICY = 4;
 
 const zoneOffset = new Intl.DateTimeFormat('en-CA', {
   timeZone: DAILY_STUDY_TIME_ZONE,

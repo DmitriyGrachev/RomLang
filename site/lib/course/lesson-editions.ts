@@ -1,7 +1,7 @@
 // Only pairs with a verified unchanged prefix of lesson steps can share a draft.
 // Reproduce from 60bc5af with docs/audits/2026-12-12-stage4/verify.mjs.
 type Edition = [oldHash: string, oldLength: number, newHash: string, newLength: number, oldSteps: number];
-export const lessonEditions = new Map<string, Edition>([
+export const stageFourEditions = new Map<string, Edition>([
   ['G.A1.11', ['7c5c343e', 72155, 'a7410daa', 81335, 26]],
   ['G.A2.03', ['14ba0ce6', 72023, 'a395641d', 76341, 19]],
   ['G.A2.11', ['e8d0524a', 71016, '4d335c61', 78898, 19]],
@@ -17,3 +17,10 @@ export const lessonEditions = new Map<string, Edition>([
   ['G.B2.15', ['9707b405', 88606, 'e46883d4', 92368, 27]],
   ['G.B2.26', ['8f3386ae', 98649, '64acab4e', 100950, 27]],
 ]);
+
+// Each entry starts at the immediately preceding bundle. Keep the earlier
+// edge as well so an offline learner can skip a release.
+export const stageFiveEditions = new Map<string, Edition>([
+]);
+
+export const lessonEditions = new Map([...stageFourEditions, ...stageFiveEditions]);
