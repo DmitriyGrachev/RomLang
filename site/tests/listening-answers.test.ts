@@ -224,3 +224,20 @@ test('a capitalised key inside a frame is a proper noun from the recording', asy
   }
   assert.deepEqual(problems, []);
 });
+
+test('B1 audio accepts natural variants and checks both parts of the speaker’s conclusion', () => {
+  const cases: [string, boolean, number, string[], string[]][] = [
+    ['04', false, 4, ['lângă parc', 'oferta de lângă parc'], ['lângă lângă parc', 'de de lângă parc']],
+    ['04', true, 4, ['caietul verde', 'cel verde'], ['caietul caietul verde', 'caietul roșu']],
+    ['20', true, 4, ['trei părți', '3 părți', 'Raportul are trei părți.'], ['3 părți părți', 'Raportul are trei părți părți.']],
+    ['22', true, 4, ['ora trei după-amiază', 'Ajung la ora trei după-amiază.'], ['la la ora trei', 'Ajung la ora ora trei după-amiază.']],
+    ['20', true, 3, ['C', 'Livrările merg mai bine, dar mai sunt probleme de rezolvat.'], ['A', 'B', 'un pas înainte', 'Mai avem de lucru.']],
+    ['23', false, 4, ['Nina'], ['Sorin', 'organizator']],
+  ];
+  for (const [id, transfer, n, valid, invalid] of cases) {
+    const listening = catalog.studyChapters!.get('G.B1.' + id)!.listening;
+    const key = listeningAnswerKey((transfer ? listening.transferQuestions : listening.questions)[n - 1]);
+    for (const answer of valid) assert.equal(gradeDeepAnswer(answer, key).status, 'correct', answer);
+    for (const answer of invalid) assert.equal(gradeDeepAnswer(answer, key).status, 'incorrect', answer);
+  }
+});

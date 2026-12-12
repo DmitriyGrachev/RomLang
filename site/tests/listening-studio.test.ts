@@ -19,7 +19,7 @@ type Element = ReactElement<{
   children?:ReactNode;
   onChange?:(e:{target:{value:string}}) => void;
   onClick?:() => Promise<void>;
-  onPlay?:() => void;
+  onComplete?:() => void;
   onSubmit?:(e:{preventDefault:() => void}) => void;
 }>;
 function elements(tree: ReactNode): Element[] {
@@ -38,7 +38,7 @@ test('ListeningStudio waits for the correct transcript receipt and distinguishes
   const button = (label:string) => render().find(e => e.type === 'button' && e.props.children === label)!.props.onClick!();
   const open = () => button('Открыть расшифровку и отметить помощь');
   const visible = (text:string) => render().some(e => e.props.children === text);
-  render().find(e => e.type === RomanianAudio)!.props.onPlay!();
+  render().find(e => e.type === RomanianAudio)!.props.onComplete!();
   render().filter(e => e.type === 'input').forEach((input, i) => {
     input.props.onChange!({target:{value:chapter.listening.questions[i].answers[0]}});
   });
@@ -52,6 +52,8 @@ test('ListeningStudio waits for the correct transcript receipt and distinguishes
   assert.equal(visible(chapter.listening.script), true);
   assert.equal(visible('Показ расшифровки после ответа не меняет результат этой попытки.'), true);
   await button('Первый контекст');
+  assert.equal(visible(chapter.listening.script), true);
+  await button('Попробовать ещё раз');
   const pending = open();
   await button('Новый контекст');
   await pending;

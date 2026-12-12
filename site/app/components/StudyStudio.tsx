@@ -17,43 +17,141 @@ import {speakingTurn} from '../../lib/course/speaking-turn';
 import {RomanianText} from './RomanianText';
 import '../written-workshop.css';
 
-export function RomanianAudio({text,onPlay,disabled=false}:{text:string;onPlay?:()=>boolean|void;disabled?:boolean}){
+export function RomanianAudio({text,onPlay,onComplete,disabled=false}:{text:string;onPlay?:()=>boolean|void;onComplete?:()=>void;disabled?:boolean}){
  const [voices,setVoices]=useState<SpeechSynthesisVoice[]>([]);const [voiceURI,setVoiceURI]=useState('');const [rate,setRate]=useState(1);const [playing,setPlaying]=useState(false);const [error,setError]=useState('');const sequence=useRef(0);
  // eslint-disable-next-line react-hooks/set-state-in-effect -- Read browser voice availability and report missing support after hydration.
  useEffect(()=>{if(!('speechSynthesis' in window)){setError('В этом браузере нет синтеза речи. Открой аудиоматериалы по ссылкам ниже.');return}const update=()=>setVoices(window.speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('ro')));update();window.speechSynthesis.addEventListener('voiceschanged',update);return()=>{window.speechSynthesis.removeEventListener('voiceschanged',update);sequence.current+=1;window.speechSynthesis.cancel()}},[]);
  const stop=()=>{sequence.current++;window.speechSynthesis?.cancel();setPlaying(false)};
  // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset the controls when the text change cancels browser playback.
  useEffect(()=>{if('speechSynthesis' in window){sequence.current++;window.speechSynthesis.cancel();setPlaying(false)}},[text]);
- const play=()=>{const voice=voices.find(v=>v.voiceURI===voiceURI)??voices[0];if(!voice){setError('Румынский голос ещё не доступен. Установи голос ro-RO в системе или используй записи носителей ниже.');return}stop();setError('');if(onPlay?.()===false)return;setPlaying(true);const token=++sequence.current;const sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)??[text];let n=0;const next=()=>{if(token!==sequence.current)return;if(n>=sentences.length){setPlaying(false);return}const u=new SpeechSynthesisUtterance(sentences[n++]);u.voice=voice;u.lang='ro-RO';u.rate=rate;u.onend=next;u.onerror=e=>{if(token!==sequence.current)return;setPlaying(false);if(e.error!=='interrupted'&&e.error!=='canceled')setError('Не удалось воспроизвести этот голос. Попробуй другой или открой внешний ресурс.')};window.speechSynthesis.speak(u)};next()};
+ const play=()=>{const voice=voices.find(v=>v.voiceURI===voiceURI)??voices[0];if(!voice){setError('Румынский голос ещё не доступен. Установи голос ro-RO в системе или используй записи носителей ниже.');return}stop();setError('');if(onPlay?.()===false)return;setPlaying(true);const token=++sequence.current;const sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)??[text];let n=0;const next=()=>{if(token!==sequence.current)return;if(n>=sentences.length){setPlaying(false);onComplete?.();return}const u=new SpeechSynthesisUtterance(sentences[n++]);u.voice=voice;u.lang='ro-RO';u.rate=rate;u.onend=next;u.onerror=e=>{if(token!==sequence.current)return;setPlaying(false);if(e.error!=='interrupted'&&e.error!=='canceled')setError('Не удалось воспроизвести этот голос. Попробуй другой или открой внешний ресурс.')};window.speechSynthesis.speak(u)};next()};
  return <div className="deep-audio"><div className="deep-audio-controls"><button className="button green" disabled={disabled||!voices.length||playing} onClick={play}><Play size={18}/>Прослушать</button><button className="button outline" disabled={!playing} onClick={stop}><Square size={16}/>Остановить</button><label>Темп<select aria-label="Темп озвучки" value={rate} disabled={playing} onChange={e=>setRate(Number(e.target.value))}><option value="0.8">0,8×</option><option value="1">1×</option><option value="1.1">1,1×</option></select></label></div><label className="deep-voice-select">Румынский голос<select value={voiceURI||voices[0]?.voiceURI||''} disabled={playing||!voices.length} onChange={e=>setVoiceURI(e.target.value)}>{!voices.length?<option value="">Румынский голос не найден</option>:voices.map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}</select></label><p className="fine-print">Синтетическая учебная озвучка средствами браузера. Голоса зависят от устройства; этот режим не заменяет понимание естественной речи.</p>{!voices.length&&!error&&<p className="deep-notice">Румынский голос не найден. Добавь голос ro-RO в настройках речи устройства или открой аудиоматериалы носителей ниже.</p>}{error&&<p role="alert" className="error-text">{error}</p>}</div>
 }
 
 export function NativeListeningResources({level}:{level:string}){const ids=level==='A0'||level==='A1'||level==='A2'?['myro','ubb-a1a2']:level==='B1'?['ubb-b1','roexam']:['ubb-b2','roexam'];return <section className="deep-external"><h2>Записи носителей</h2><p>Добавляй естественную речь к тренировке. Материалы открываются на сайтах авторов; условия доступа и использования указаны там.</p><div className="deep-resource-list">{ids.map(id=><a key={id} href={deepSources[id].url} target="_blank" rel="noopener noreferrer"><strong>{deepSources[id].title} ↗</strong><span>{deepSources[id].use}</span></a>)}</div>{level==='B2'&&<details className="deep-related"><summary>Послушать официальный образец RoExam</summary><p>Запись носителей с сайта RoExam. Вопросы, расшифровка и ключ доступны в официальном образце по ссылке выше. Если плеер недоступен, открой страницу источника.</p><audio controls preload="none" src="https://roexam.com/wp-content/uploads/2022/12/modelB2.mp3" aria-label="Официальный аудиообразец RoExam B2"/><p className="fine-print">Аудиофайл воспроизводится с сервера автора. После разбора этот образец становится знакомым учебным материалом.</p></details>}<p className="fine-print">Порядок работы: первое прослушивание без текста → краткий пересказ → повтор → сверка с расшифровкой или ключом → новое аудио.</p></section>}
 
 export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
- const transcriptRequest = useRef(0);
- const chapter=deepChapterMap.get(id??'');const [scenario,setScenario]=useState<'main'|'transfer'>('main');const [answers,setAnswers]=useState<string[]>([]);const [transcript,setTranscript]=useState(false);const [results,setResults]=useState<ReturnType<typeof gradeDeepAnswer>[]|null>(null);const [error,setError]=useState('');const [played,setPlayed]=useState(false);const [receiptId,setReceiptId]=useState<string|null>(null);
- if(!chapter)return <MissingChapter navigate={navigate}/>;
- const questions=scenario==='main'?chapter.listening.questions:chapter.listening.transferQuestions;const script=scenario==='main'?chapter.listening.script:chapter.listening.transferScript;
+ const chapter = deepChapterMap.get(id ?? '');
+ const freshAttempt = (scenario: 'main' | 'transfer') => ({
+  id, scenario, answers: [] as string[], notes: '', played: false, details: false,
+  transcript: false, request: null as symbol | null, error: '',
+  results: null as ReturnType<typeof gradeDeepAnswer>[] | null,
+  receiptId: null as string | null,
+ });
+ const [attempt, setAttempt] = useState(() => freshAttempt('main'));
+ if (attempt.id !== id) {
+  setAttempt(freshAttempt('main'));
+  return null;
+ }
+ if (!chapter) return <MissingChapter navigate={navigate}/>;
+ const {scenario, answers, notes, played, details, transcript, error, results, receiptId} = attempt;
+ const main = scenario === 'main';
+ const questions = main ? chapter.listening.questions : chapter.listening.transferQuestions;
+ const script = main ? chapter.listening.script : chapter.listening.transferScript;
+ const lecture = main ? chapter.listening.lecture : undefined;
+ const staged = questions[0]?.focus === 'gist';
+ const firstPass = staged && !details;
+ const visible = firstPass ? questions.slice(0, 1) : questions;
+ const spoken = staged ? script.replace(/^\p{Lu}[\p{L}-]+:\s*/gmu, '') : script;
+ const ready = (!firstPass || played || transcript) && visible.every((_, i) => answers[i]?.trim() && answers[i].length <= 1000);
  const summary = receiptId ? listeningReceiptSummary(learning.snapshot.study, receiptId) : null;
- const change=(next:'main'|'transfer')=>{transcriptRequest.current++;setScenario(next);setAnswers([]);setTranscript(false);setResults(null);setReceiptId(null);setPlayed(false);setError('')};
  const openTranscript = async () => {
-  const request = ++transcriptRequest.current;
+  const request = Symbol();
+  setAttempt(a => ({...a, request}));
   try {
    learning.send('study', {chapterId:chapter.id, action:'help', targetId:chapter.id + '.listen.' + scenario});
    if (!await learning.whenQueued()) throw new Error('Не удалось сохранить показ расшифровки. Попробуй ещё раз.');
-   if (request !== transcriptRequest.current) return;
-   setTranscript(true);
-   setError('');
+   setAttempt(a => a.request === request ? {...a, transcript:true, error:''} : a);
   } catch (e) {
-   if (request === transcriptRequest.current) setError((e as Error).message);
+   setAttempt(a => a.request === request ? {...a, error:(e as Error).message} : a);
   }
  };
  const transcriptNote = summary
   ? 'Показ расшифровки после ответа не меняет результат этой попытки.'
   : 'Расшифровка открыта. Эта попытка учитывается с помощью.';
- const check=()=>{try{const event=learning.send('study',{chapterId:chapter.id,action:'listening',scenario,answers:questions.map((_,i)=>answers[i]??''),assisted:transcript||!played});setReceiptId(event.id);setResults(questions.map((q,i)=>gradeDeepAnswer(answers[i]??'',listeningAnswerKey(q))));setError('')}catch(e){setError((e as Error).message)}};
- return <section className="deep-page"><StudyHeader chapter={chapter} navigate={navigate} title={'Аудирование · '+chapter.title}/><div className="deep-tabs"><button aria-pressed={scenario==='main'} className={scenario==='main'?'selected':''} onClick={()=>change('main')}>Первый контекст</button><button aria-pressed={scenario==='transfer'} className={scenario==='transfer'?'selected':''} onClick={()=>change('transfer')}>Новый контекст</button></div><p className="deep-lead">{chapter.listening.title}</p><RomanianAudio text={script} onPlay={()=>setPlayed(true)}/><div className="deep-transcript">{transcript?<><h2>Текст для разбора</h2><p className="deep-script" lang="ro">{script}</p><p className="fine-print">{transcriptNote}</p></>:<button className="text-button" onClick={openTranscript}>Открыть расшифровку и отметить помощь</button>}</div><h2>Что удалось понять</h2><form onSubmit={e=>{e.preventDefault();check()}}><ol className="deep-listening-questions">{questions.map((q,i)=><li key={scenario+i}><label htmlFor={'listen-'+i}>{q.prompt}</label>{listeningFormatHint(q)&&<p className="fine-print">{listeningFormatHint(q)}</p>}<input id={'listen-'+i} lang="ro" value={answers[i]??''} disabled={!!results} onChange={e=>setAnswers(a=>{const next=[...a];next[i]=e.target.value;return next})} autoComplete="off"/>{results&&<div className={'deep-answer-note '+results[i].status}><strong>{results[i].status==='correct'?'Верно':results[i].status==='spelling'?'Нужна диакритика':'Разберём'}</strong><span lang="ro">{results[i].canonical}</span><p>{q.explanation}</p></div>}</li>)}</ol>{!results?<button className="button green" disabled={questions.some((_,i)=>!answers[i]?.trim())}>Проверить понимание</button>:summary&&<div className="deep-notice" role="status">Точных ответов: {summary.score} / {summary.total}. {summary.assisted?'Результат с помощью.':'Учебная проверка синтетической речи.'}</div>}</form>{error&&<p role="alert" className="error-text">{error}</p>}<div className="deep-footer"><button className="button outline" onClick={()=>navigate('speaking',chapter.id)}>Ответить своими словами<Mic size={17}/></button></div><NativeListeningResources level={chapter.level}/></section>
+ const submit = () => {
+  if (!ready || results) return;
+  if (firstPass) {
+   setAttempt(a => ({...a, details:true}));
+   return;
+  }
+  try {
+   const event = learning.send('study', {
+    chapterId:chapter.id, action:'listening', scenario, answers, assisted:transcript || !played,
+   });
+   const grades = questions.map((q,i) => gradeDeepAnswer(answers[i], listeningAnswerKey(q)));
+   setAttempt(a => ({...a, receiptId:event.id, results:grades, error:''}));
+  } catch (e) {
+   setAttempt(a => ({...a, error:(e as Error).message}));
+  }
+ };
+ return <section className="deep-page">
+  <StudyHeader chapter={chapter} navigate={navigate} title={'Аудирование · '+(staged && !results ? chapter.id.slice(2) : chapter.title)}/>
+  <div className="deep-tabs">
+   <button aria-pressed={main} className={main?'selected':''} onClick={()=>!main && setAttempt(freshAttempt('main'))}>Первый контекст</button>
+   <button aria-pressed={!main} className={!main?'selected':''} onClick={()=>main && setAttempt(freshAttempt('transfer'))}>Новый контекст</button>
+  </div>
+  {main && (!staged || results) && <p className="deep-lead">{chapter.listening.title}</p>}
+  {lecture && <>
+   <h2>Конспект мини-лекции</h2>
+   <p>{results ? lecture.prompt : 'Отметь главную мысль и важные детали. При повторном прослушивании дополни заметки и подготовь устный пересказ по-румынски.'}</p>
+   <label>Мои заметки
+    <textarea rows={4} value={notes} onChange={e=>{
+     const value = e.target.value;
+     setAttempt(a => ({...a, notes:value}));
+    }}/>
+   </label>
+   <p className="fine-print">Заметки не отправляются и исчезнут при смене задания.</p>
+  </>}
+  <RomanianAudio key={scenario} text={spoken} onComplete={()=>setAttempt(a =>
+   a.id === id && a.scenario === scenario ? {...a, played:true} : a)}/>
+  {results && <button className="button outline" onClick={()=>setAttempt(freshAttempt(scenario))}>Попробовать ещё раз</button>}
+  <div className="deep-transcript">
+   {transcript ? <>
+    <h2>Текст для разбора</h2>
+    <p className="deep-script" lang="ro">{script}</p>
+    <p className="fine-print">{transcriptNote}</p>
+   </> : <button className="text-button" onClick={openTranscript}>
+    {staged && !results ? 'Работать с помощью по тексту вместо аудио' : 'Открыть расшифровку и отметить помощь'}
+   </button>}
+  </div>
+  <h2>{firstPass ? 'Главная мысль' : 'Что удалось понять'}</h2>
+  {firstPass && <p>Дослушай запись до конца или открой текст с отметкой помощи. Ответь на первый вопрос и переходи к деталям.</p>}
+  <form onSubmit={e=>{e.preventDefault();submit()}}>
+   <ol className="deep-listening-questions">{visible.map((q,i)=><li key={scenario+i}>
+    <label htmlFor={'listen-'+i}>{q.prompt}</label>
+    {listeningFormatHint(q)&&<p className="fine-print">{listeningFormatHint(q)}</p>}
+    <input id={'listen-'+i} maxLength={1000} lang="ro" value={answers[i]??''} disabled={!!results || (staged && details && i===0)}
+     onChange={e=>{
+      const value = e.target.value;
+      setAttempt(a => {
+       const next = [...a.answers];
+       next[i] = value;
+       return {...a, answers:next};
+      });
+     }} autoComplete="off"/>
+    {results && <div className={'deep-answer-note '+results[i].status}>
+     <strong>{results[i].status==='correct'?'Верно':results[i].status==='spelling'?'Нужна диакритика':'Разберём'}</strong>
+     <span lang="ro">{results[i].canonical}</span>
+     <p>{q.explanation}</p>
+     {q.evidence?.map(quote => <blockquote key={quote} lang="ro">{quote}</blockquote>)}
+    </div>}
+   </li>)}</ol>
+   {!results ? <button className="button green" disabled={!ready}>
+    {firstPass ? 'Перейти к деталям' : 'Проверить понимание'}
+   </button> : summary && <div className="deep-notice" role="status">Точных ответов: {summary.score} / {summary.total}. {summary.assisted?'Результат с помощью.':'Учебная проверка синтетической речи.'}</div>}
+  </form>
+  {results && lecture && <>
+   <h2>Сверь конспект</h2>
+   <h3>Ключевые слова</h3>
+   <p lang="ro">{lecture.keywords.join(', ')}</p>
+   <h3>План пересказа</h3>
+   <ol lang="ro">{lecture.outline.map(point => <li key={point}>{point}</li>)}</ol>
+  </>}
+  {error&&<p role="alert" className="error-text">{error}</p>}
+  <div className="deep-footer"><button className="button outline" onClick={()=>navigate('speaking',chapter.id)}>Ответить своими словами<Mic size={17}/></button></div>
+  <NativeListeningResources level={chapter.level}/>
+ </section>
 }
 
 function wordCount(text:string){return (text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)??[]).length}
@@ -102,10 +200,22 @@ export function WorkRecord({chapter, work, learning, editions, review}: {
   return <>
     {previousWork(chapter, work) && <p className="deep-notice">{previousEditionNote}</p>}
     <p className="workshop-prompt">{task.prompt}</p>
+    {'followUps' in task && <>
+      <p>{work.scenario === 'transfer' ? 'Разговор с собеседником · по твоей отметке' : 'Самостоятельная практика'}</p>
+      {task.partnerCard && <details className="deep-related">
+        <summary>Карточка партнёра для разбора</summary>
+        <p className="workshop-prompt">{task.partnerCard}</p>
+      </details>}
+    </>}
     {'reply' in task && task.reply && <>
       <h3>Ответ собеседника</h3>
       <blockquote lang="ro">{task.reply.text}</blockquote>
       <p>{task.reply.prompt}</p>
+    </>}
+    {'followUps' in task && task.secondReply && <>
+      <h3>Второй круг</h3>
+      <blockquote lang="ro">{task.secondReply.text}</blockquote>
+      <p>{task.secondReply.prompt}</p>
     </>}
     {'sources' in task && task.sources.length > 0 && <SourceReader sources={task.sources} chapterId={chapter.id}/>}
     {'followUps' in task && <ol>{task.followUps.map((q, i) => <li key={i}>{q}</li>)}</ol>}
@@ -113,6 +223,10 @@ export function WorkRecord({chapter, work, learning, editions, review}: {
       <ol>{task.plan.map((line, i) => <li key={i}>{line}</li>)}</ol>
     </details>}
     <p lang="ro" className="deep-saved-text">{work.answer}</p>
+    {'followUps' in task && task.model && <details className="deep-related">
+      <summary>Устный образец для сравнения</summary>
+      <p lang="ro">{task.model}</p>
+    </details>}
     {feedback.map(f => <div className="deep-notice" key={f.id}>
       <strong>{f.evaluation?.source === 'teacher-reported' ? 'Оценка преподавателя, внесённая вручную' : 'Самопроверка'}</strong>
       <p>{f.evaluation?.comment}</p>
@@ -238,26 +352,34 @@ function ChapterWriting({chapter,initialScenario,learning,navigate}:{chapter:Dee
 
 export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
   const [chapterId,,workId]=(id??'').split('~');
- const chapter=deepChapterMap.get(chapterId);const [answer,setAnswer]=useState('');const [cloudId,setCloudId]=useState('');const [interaction,setInteraction]=useState(false);const [error,setError]=useState('');const [notice,setNotice]=useState('');
- const [opening,setOpening] = useState('');
- const [revealed,setRevealed] = useState(false);
- if(!chapter)return <MissingChapter navigate={navigate}/>;
- const turn = speakingTurn(chapter.speaking, opening, revealed);
- const save = () => {
-   if (turn.phase === 'opening') return;
+  const initial = {
+    chapterId, opening: '', revealed: false, response: '', secondRevealed: false,
+    answer: '', cloudId: '', micActive: false, interaction: false, handoff: false, partner: false, notice: '', error: '',
+  };
+  const [stored, setDraft] = useState(initial);
+  const draft = stored.chapterId === chapterId ? stored : initial;
+  if (stored.chapterId !== chapterId) setDraft(initial);
+  const update = (patch: Partial<typeof draft>) => setDraft(prev => ({...prev, ...patch}));
+  const chapter = deepChapterMap.get(chapterId);
+  if (!chapter) return <MissingChapter navigate={navigate}/>;
+  const task = chapter.speaking;
+  const {opening, revealed, response, secondRevealed, answer, interaction, cloudId, notice, error} = draft;
+  const turn = speakingTurn(task, opening, revealed, response, secondRevealed, answer);
+  const canSave = turn.phase === 'single' || ((turn.phase === 'response' || turn.phase === 'final') && turn.ready);
+  const save = () => {
+    if (!canSave) return;
    const notes = answer.trim() || `Выполнено устное задание. ${interaction?'Было взаимодействие с собеседником.':'Самостоятельное высказывание.'} ${cloudId?'Аудио сохранено в аккаунте.':'Самоотчёт о выполнении.'}`;
    try {
      const scenario = interaction ? 'transfer' : 'main';
      learning.send('study', {
        chapterId: chapter.id, action: 'speaking', scenario,
        ...(productiveHelp(chapter, learning.snapshot.study, 'speaking', scenario) ? {assisted: true} : {}),
-       answer: turn.phase === 'response' ? `${opening.trim()}\n\n${notes}` : notes,
+       answer: [opening.trim(), response.trim(), notes].filter(Boolean).join('\n\n'),
        ...(cloudId ? {recordingId: cloudId} : {}),
      });
-     setNotice('Практика отмечена. Добавь разбор по критериям.');
-     setError('');
+     update({notice: 'Практика отмечена. Добавь разбор по критериям.', error: ''});
    } catch (e) {
-     setError((e as Error).message);
+     update({error: (e as Error).message});
    }
  };
   const versions=learning.snapshot.study.filter(e=>e.chapterId===chapter.id&&e.action==='speaking');
@@ -265,17 +387,35 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
   if(selected)return <SelectedWork chapter={chapter} work={selected} learning={learning} navigate={navigate}/>;
   const latest=versions.findLast(e=>!previousWork(chapter,e));
  return <section className="deep-page">
+   {draft.handoff && <div className="deep-task-card">
+     {draft.partner ? <>
+       <h2>Только для партнёра</h2>
+       <p className="workshop-prompt">{task.partnerCard}</p>
+       <button className="button outline" onClick={()=>update({partner: false})}>Скрыть карточку</button>
+     </> : <>
+       <p>Передайте экран партнёру. После чтения скройте карточку и верните экран ученику.</p>
+       <button className="button outline" onClick={()=>update({partner: true})}>Открыть только партнёру</button>
+       <button className="text-button" onClick={()=>update({handoff: false})}>Вернуться к заданию ученика</button>
+     </>}
+   </div>}
+   {!draft.handoff && <>
    <StudyHeader chapter={chapter} navigate={navigate} title={'Речь · '+chapter.title}/>
    <div className="deep-task-card">
      <h2>{turn.phase === 'single' ? 'Скажи своими словами' : 'Шаг 1 · Твоя позиция'}</h2>
-     <p>{chapter.speaking.prompt}</p>
+     {task.partnerCard && turn.phase === 'opening' && <>
+       <p>В паре сначала скрой свои данные. Если занимаешься один, отвечай на реплику тренажёра.</p>
+       {draft.micActive && <p>Перед передачей экрана останови запись.</p>}
+       <button className="button outline" disabled={draft.micActive} onClick={()=>!draft.micActive && update({handoff: true})}>Скрыть мои данные и передать экран</button>
+       <h3>Твоя карточка</h3>
+     </>}
+     <p className="workshop-prompt">{task.prompt}</p>
      {turn.phase === 'opening' && <>
        <label>Скажи первую реплику вслух и запиши её здесь
-         <textarea lang="ro" value={opening} onChange={e=>setOpening(e.target.value)}/>
+         <textarea lang="ro" value={opening} onChange={e=>update({opening: e.target.value})}/>
        </label>
-       <button className="button outline" disabled={!turn.ready} onClick={()=>setRevealed(true)}>{turn.button}</button>
+       <button className="button outline" disabled={!turn.ready} onClick={()=>update({revealed: true})}>{turn.button}</button>
      </>}
-     {turn.phase === 'response' && <>
+     {turn.phase !== 'single' && turn.phase !== 'opening' && <>
        <p lang="ro" className="deep-saved-text">{opening}</p>
        <div role="status">
          <h2>Шаг 2 · Ответ собеседника</h2>
@@ -284,28 +424,51 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
        </div>
      </>}
    </div>
-   {turn.phase !== 'opening' && <>
+   </>}
+   <div hidden={draft.handoff}>
+     <AudioRecorder key={chapter.id} scopeId={chapter.id} onActive={micActive=>update({micActive})} onSaved={id=>update({cloudId: id})}/>
+   </div>
+   {!draft.handoff && <>
+   {turn.phase === 'debate' && <>
+     <label>Ответь вслух на возражение и запиши ответ по-румынски (минимум три разных слова)
+       <textarea lang="ro" value={response} onChange={e=>update({response: e.target.value})}/>
+     </label>
+     <button className="button outline" disabled={!turn.ready} onClick={()=>update({secondRevealed: true})}>{turn.button}</button>
+   </>}
+   {turn.phase === 'final' && <div role="status" className="deep-task-card">
+     <p lang="ro" className="deep-saved-text">{response}</p>
+     <h2>Шаг 3 · Второй круг</h2>
+     <blockquote lang="ro">{turn.secondReply.text}</blockquote>
+     <p>{turn.secondReply.prompt}</p>
+   </div>}
+   {turn.phase !== 'opening' && turn.phase !== 'debate' && <>
      <details className="deep-related">
        <summary>Вопросы собеседника</summary>
        <p>Попроси преподавателя или партнёра задать вопрос после твоего ответа. Уточняй и переформулируй, если нужно.</p>
        <ol>{chapter.speaking.followUps.map((q,i)=><li key={i}>{q}</li>)}</ol>
      </details>
-     <AudioRecorder key={chapter.id} scopeId={chapter.id} onSaved={setCloudId}/>
-     <label>{turn.phase === 'response' ? 'Как ты ответил на вторую реплику и что можно улучшить' : 'Что получилось и что исправить'}
-       <textarea value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Приведи свой пример и укажи, что вызвало трудности."/>
+     <label>{turn.phase === 'final' ? 'Уточни позицию вслух и запиши итог по-румынски (минимум три разных слова)' : turn.phase === 'response' ? 'Ответь вслух и запиши свою реплику по-румынски (минимум три разных слова)' : 'Что получилось и что исправить'}
+       <textarea lang={turn.phase !== 'single' ? 'ro' : undefined} value={answer} onChange={e=>update({answer: e.target.value})}/>
      </label>
      <label className="deep-check-label">
-       <input type="checkbox" checked={interaction} onChange={e=>setInteraction(e.target.checked)}/>
-       Был разговор с собеседником и ответ на его вопрос
+       <input type="checkbox" checked={interaction} onChange={e=>update({interaction: e.target.checked})}/>
+       Я говорил с человеком и ответил на его вопрос. При самостоятельной имитации оставь поле пустым.
      </label>
-     <button className="button green" onClick={save}>
-       {turn.phase === 'response' ? 'Я ответил вслух · отметить практику' : 'Отметить выполненную практику'}
+     <button className="button green" disabled={!canSave} onClick={save}>
+       {turn.phase !== 'single' ? 'Я ответил вслух · отметить практику' : 'Отметить выполненную практику'}
      </button>
-     <p className="fine-print">Отметка сохраняет факт практики по твоему сообщению. Беглость, взаимодействие и произношение требуют отдельной проверки. Автоматическая оценка по записи не выставляется.</p>
+     <p className="fine-print">Отметка сохраняет факт практики по твоему сообщению. Беглость, взаимодействие и произношение требуют отдельной проверки. Автоматической оценки и экзаменационного зачёта нет.</p>
    </>}
    {error&&<p role="alert" className="error-text">{error}</p>}
    {notice&&<p role="status" className="deep-notice">{notice}</p>}
+   {notice && task.model && <details className="deep-related">
+     <summary>Сравни с устным образцом на другом материале</summary>
+     <p lang="ro">{task.model}</p>
+   </details>}
+   </>}
+   <div hidden={draft.handoff}>
    {latest&&<><h2>Разбор последнего ответа</h2><FeedbackForm rubric={chapter.speaking.rubric} key={latest.id} chapter={chapter} target={latest} learning={learning}/></>}
     <WorkHistory chapter={chapter} versions={versions} learning={learning}/>
+   </div>
  </section>;
 }

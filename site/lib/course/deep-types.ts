@@ -21,7 +21,11 @@ export type StudyRubric = {key:string;label:string;description:string};
 export type WritingSource = {
  title:string; author:string; text?:string; headers?:string[]; rows?:string[][]; url?:string;
 };
+type SpeakingReply = {button: string; text: string; prompt: string};
+type ScriptPace = 'slow' | 'normal' | 'brisk';
 export type ListeningQuestion = {
+ focus?: 'gist' | 'detail' | 'reason' | 'stance' | 'inference' | 'speaker' | 'condition' | 'result' | 'place' | 'time' | 'object';
+ evidence?: string[];
  prompt: string;
  answers: string[];
  explanation: string;
@@ -57,8 +61,10 @@ export type DeepChapter = {
    sources?:WritingSource[];transferSources?:WritingSource[];transferPlan?:string[];transferRubric?:StudyRubric[];transferTargetWords?:[number,number]};
  ruleReferences?:{title:string;url:string;note:string}[];
  speaking:{prompt:string;followUps:string[];rubric:StudyRubric[];
-   reply?:{button:string;text:string;prompt:string}};
- listening:{title:string;script:string;transferScript:string;questions:ListeningQuestion[];transferQuestions:ListeningQuestion[]};
+   reply?:SpeakingReply; secondReply?:SpeakingReply; model?:string; partnerCard?:string};
+ listening:{title:string;script:string;transferScript:string;questions:ListeningQuestion[];transferQuestions:ListeningQuestion[];
+   pace?:ScriptPace; transferPace?:ScriptPace;
+   lecture?:{prompt: string; keywords: string[]; outline: string[]}};
  sourceIds:string[];
 };
 export type StudyIssue={category:'spelling'|'form'|'syntax'|'vocabulary'|'cohesion'|'register';fragment:string;correction:string;why:string};
@@ -69,6 +75,8 @@ export type StudyEvidence = {
  id:string;at:string;chapterId:string;chapterVersion:string;
  action:'view'|'read'|'help'|'attempt'|'draft'|'writing'|'speaking'|'listening'|'review'|'feedback';
  viewIntent?:'reference'|'study';studyIntent?:'review';reassessment?:boolean;
+ /** Exposure follows the recording even when only its questions change. */
+ scriptEdition?:number;
  /** Practice series in use when this answer was recorded. Older receipts omit it. */
  practiceRevision?:number;
  /** Missing on attempts accepted before due dates were enforced. */

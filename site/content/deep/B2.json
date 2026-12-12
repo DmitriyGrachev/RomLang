@@ -1004,11 +1004,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Составьте отчёт о потерянном документе: позднее выяснилось, что его перенесли ещё до начала проверки. Разделите первоначальные сведения и открытия; используйте минимум четыре предпрошедшие формы.",
+      "prompt": "В девять утра при проверке папки обнаружили пропажу акта. Накануне секретарь принял его, сделал копию и подшил оригинал. Лишь к полудню выяснилось, что в восемь курьер перенёс акт в архив. За две минуты доложите коллегам, что было известно к началу проверки, что выяснилось позже и где искать оригинал. Употребите минимум четыре формы mai-mult-ca-perfect.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Ce făcuse secretarul cu actul înainte să plece acasă?",
+        "De ce nu mi-ați putut spune la nouă unde era originalul?",
+        "Cum le-ați explica celor din arhivă ce se întâmplase deja când am deschis dosarul?"
       ],
       "rubric": [
         {
@@ -1031,7 +1031,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Услышать архивиста",
+        "text": "Am deschis plicul adus de curier. Înăuntru e doar copia, iar pe plic scrie „original”.",
+        "prompt": "Ответьте вслух архивисту. Уточните, какой прежний вывод теперь под вопросом, и предложите, как изменить поиск с учётом содержимого конверта."
+      }
     },
     "listening": {
       "title": "Слушаем: Раньше другого прошлого: mai-mult-ca-perfect",
@@ -2455,11 +2460,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Проанализируйте отменённую поездку: какие сведения были доступны и что изменилось бы при одном ином условии?",
+      "prompt": "Вчера в восемь вы узнали, что поезд не пойдёт, и отменили сегодняшнюю поездку клуба. В девять автобусная компания предложила места на всю группу, но вы уже отказались от экскурсии. За две минуты объясните участникам своё решение. Измените одно условие в прошлом и расскажите, что тогда произошло бы и где группа могла бы быть сейчас.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Ce știați despre autobuz în clipa în care ați anulat excursia?",
+        "Dacă ați fi așteptat încă o oră, ce ați fi putut negocia cu ghidul?",
+        "De ce depinde locul în care ne-am afla acum în scenariul propus?"
       ],
       "rubric": [
         {
@@ -2482,7 +2487,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Выслушать гида",
+        "text": "Tocmai am verificat programul de ieri. Muzeul îmi ceruse încă de la șapte să anulez toate vizitele de azi, dar nu apucasem să vă anunț.",
+        "prompt": "Ответьте гиду вслух. Пересмотрите свой сценарий с учётом решения музея и объясните, чем группа могла бы заниматься сейчас."
+      }
     },
     "listening": {
       "title": "Слушаем: Нереализованное прошлое и смешанное условие",
@@ -3862,11 +3872,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Перескажите две версии новости, явно разделив сообщение источника, предположение и подтверждённый факт.",
+      "prompt": "Для местного радио за две минуты сопоставьте две версии новости. Газета пишет, что фестиваль перенесли из-за дождя. Ведущий концерта считает, что организаторы могли заранее сменить площадку из-за ремонта. На сайте фестиваля подтверждена только смена адреса. Передайте чужие слова с дистанцией, выразите предположение о прошлом через să fi и предложите формулировку для эфира.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Cine pune schimbarea pe seama ploii și pe ce se bazează cealaltă versiune?",
+        "Cum ați spune că e posibil ca decizia să fi fost luată mai devreme, fără să prezentați asta drept certitudine?",
+        "Ce putem anunța despre data festivalului dacă pe site apare doar altă adresă?"
       ],
       "rubric": [
         {
@@ -3889,7 +3899,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Получить сообщение организатора",
+        "text": "Vă citesc din procesul-verbal de luni. Am ales altă sală fiindcă scena era prea mică pentru orchestră. Data a rămas aceeași.",
+        "prompt": "Ответьте организатору вслух и обновите сообщение для эфира. Укажите источник объяснения, уточните дату относительно прежнего плана и пересмотрите обе версии."
+      }
     },
     "listening": {
       "title": "Слушаем: Să fi făcut и дистанция в передаче чужих слов",
@@ -5315,34 +5330,40 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Перепишите литературный эпизод как нейтральный рассказ: фон, два события и один возврат к более раннему прошлому.",
+      "prompt": "Для радиопередачи перескажите за две минуты литературный эпизод нейтральным разговорным языком. «În gară bătea vântul. Mara deschise valiza și găsi o scrisoare. Fratele ei o ascunsese printre haine în ajun.» Передайте фон, два события и возврат к кануну. Поясните ведущему, как вы поняли, кто спрятал письмо и кто его нашёл.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Cu ce detaliu din gară ați începe ca să ne imaginăm scena?",
+        "Cum ați povesti ce a făcut Mara, în ordinea în care s-au petrecut lucrurile?",
+        "Dacă începem cu seara precedentă, cum facem trecerea la descoperirea din gară?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "В пересказе слышны ветер на вокзале, два действия Мары и объяснение, как письмо оказалось среди вещей."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "Ведущему понятно, кто спрятал письмо и кто его нашёл. После уточнения я различаю действия брата и матери."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "Пауза и указание времени отделяют находку от возврата к предыдущему дню."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "Для фона я использую imperfect, для обоих событий вместо perfect simplu звучит perfect compus, для более раннего действия — mai-mult-ca-perfect."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Выслушать редактора",
+        "text": "Am găsit o corectură a autoarei. Fratele pusese scrisoarea în buzunarul hainei lui, iar mama o mutase în valiză în dimineața plecării.",
+        "prompt": "Ответьте редактору вслух и заново расскажите предысторию находки. Разведите действия брата и матери по времени и вернитесь к сцене на вокзале."
+      },
+      "model": "Uite cum s-au petrecut lucrurile. În curte ningea mărunt. Andrei a ridicat capacul cutiei și a scos un ceas. Cum a ajuns ceasul acolo? Îl lăsase bunicul lui cu o zi înainte. Așa că Andrei a fost cel care l-a găsit."
     },
     "listening": {
       "title": "Слушаем: Три прошедших времени и perfect simplu для чтения",
@@ -6763,7 +6784,12 @@
           "label": "Проверка доли",
           "description": "Я отнёс три четверти к 24 опрошенным и объяснил совету, почему вывод о квартале преждевременен."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Услышать сообщение делегата",
+        "text": "Joi dimineață plec din oraș și mă întorc abia sâmbătă. Colegii mei se întâlnesc miercuri seara, dar încă nu au ales pe nimeni care să vorbească în locul meu vineri.",
+        "prompt": "По-румынски вслух измените план сбора мнений до четверга. Уточните, как смена выберет представителя, что он передаст в пятницу и как совет отличит ответы коллег от личного мнения делегата."
+      }
     },
     "listening": {
       "title": "Архивный конверт и разговор после собрания · учебные истории",
@@ -7919,11 +7945,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Опишите передачу пяти документов трём получателям. Для каждого местоимения сначала обеспечьте ясную отсылку.",
+      "prompt": "Вы распределяете пять документов перед открытием выставки. Куратору нужны план и список, фотографу — программа и приглашение, переводчице — каталог. За две минуты объясните помощнику, что и кому вы передаёте сейчас. Сначала назовите каждого получателя и предмет, затем замените их парой местоимений в настоящем времени.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Planul și lista sunt pentru aceeași persoană. Cum îmi confirmați separat cui îi dați fiecare document?",
+        "Ce primește fotograful în afară de program și cum îi înmânați ambele documente?",
+        "Dacă spun doar „i-l dau”, la ce documente m-aș putea referi și cum înlăturăm confuzia?"
       ],
       "rubric": [
         {
@@ -7946,7 +7972,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Уточнить распределение",
+        "text": "Fotograful a venit cu traducătoarea. Amândoi lucrează acum la catalog și cer să le dați singurul exemplar împreună.",
+        "prompt": "Ответьте помощнику вслух. Измените передачу каталога, обозначив двух получателей и один экземпляр парой местоимений. Уточните, что ещё получит фотограф."
+      }
     },
     "listening": {
       "title": "Слушаем: Две клитики: роли, порядок и настоящее время",
@@ -9409,11 +9440,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Расскажите, кто кому передал договор, счёт и приложения; используйте обе модели прошлого и ясные отсылки.",
+      "prompt": "На встрече восстановите вчерашнюю передачу документов. Координатор вручил вам договор и счёт-фактуру (factura), а вы передали приложения редактору. За две минуты расскажите, кто что получил, сначала называя предметы и людей. Повторите ключевые действия с двумя клитиками в perfect compus, показав разницу между формами для договора и счёта.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Cine v-a înmânat contractul și cum ați confirma primirea lui fără să repetați substantivul?",
+        "Factura a ajuns tot la dumneavoastră? Cum ați relata separat predarea ei?",
+        "Eu am înțeles că redactorul v-a adus anexele. Cum ați corecta relatarea mea?"
       ],
       "rubric": [
         {
@@ -9436,7 +9467,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Услышать уточнение редактора",
+        "text": "M-am uitat din nou în mapă. Mi-ați dat doar prima anexă. Pe celelalte două i le-ați lăsat colegei mele la recepție.",
+        "prompt": "Ответьте редактору вслух. Исправьте рассказ о передаче приложений, различив одно и два приложения и обоих получателей. Используйте пары местоимений."
+      }
     },
     "listening": {
       "title": "Слушаем: Две клитики в прошлом: mi l-a dat и mi-a dat-o",
@@ -10939,11 +10975,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Составьте инструкцию передачи материалов: два утвердительных приказа, два запрета и две просьбы на dumneavoastră.",
+      "prompt": "Вы руководите подготовкой семинара. Помощник на «ты» должен передать ведущей микрофон и папку, а черновик и старые слайды оставить у себя, не передавая их ведущей. Гостя на «вы» попросите вернуть вам список и передать ведущей фотографии. За две минуты дайте устные указания с парами местоимений. Сформулируйте два приказа, два запрета и две просьбы на dumneavoastră.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Am microfonul și mapa în mână. Cum îmi spui să i le dau pe rând?",
+        "De ce să păstrez ciorna și ce să nu-i mai trimit prezentatoarei?",
+        "Oaspetele n-a înțeles cui îi trebuie fotografiile. Cum îi repetați politicos ambele rugăminți?"
       ],
       "rubric": [
         {
@@ -10966,7 +11002,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Узнать о замене",
+        "text": "Prezentatoarea nu mai vine. Cei doi invitați din primul rând îi țin locul și au nevoie de mapă și de fotografii.",
+        "prompt": "Вслух измените указание помощнику и просьбу гостю. Уточните, кому теперь передать папку и фотографии, сохранив разницу между «ты» и «вы»."
+      }
     },
     "listening": {
       "title": "Слушаем: Клитики в приказе, запрете и просьбе",
@@ -12337,11 +12378,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Составьте официальный ответ двум заявителям, чётко различив автора, получателя и предмет заявления.",
+      "prompt": "На приёме в культурном центре выступите с двухминутным официальным ответом. Руководитель школьного хора просит у директора центра зал для репетиции. Председатель родительского комитета просит у секретаря центра копию расписания хора. Объясните обоим заявителям, чью просьбу, кому и по какому вопросу вы передадите. Используйте распространённые группы в родительном и дательном падежах.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Eu conduc corul. Cui îi veți prezenta cererea mea și ce anume veți solicita în numele meu?",
+        "De ce ați pomenit comitetul părinților când discutam despre programul corului?",
+        "Cum veți deosebi cererea pentru sală de cea pentru copie când le veți prezenta colegilor?"
       ],
       "rubric": [
         {
@@ -12364,7 +12405,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Выслушать секретаря",
+        "text": "Între timp, directoarea școlii ne-a trimis programul corectat al corului. Numai coordonatoarea activităților școlare mai distribuie copii.",
+        "prompt": "Вслух уточните ответ председателю. Назовите источник новой версии расписания и измените адресата запроса на копию. Подтвердите, что будет с просьбой о зале."
+      }
     },
     "listening": {
       "title": "Слушаем: Расширенные группы родительного и дательного падежа",
@@ -12447,18 +12493,23 @@
           "explanation": "Основание в тексте: numele și funcția"
         },
         {
-          "prompt": "Ce a verificat telefonic secretara?",
+          "prompt": "Ce anume a rugat secretara organizația să confirme la telefon?",
           "answers": [
-            "persoana de contact și funcția actuală",
             "funcția actuală",
-            "persoana de contact"
+            "funcția actuală a persoanei de contact",
+            "A rugat organizația să confirme funcția actuală.",
+            "A rugat organizația să confirme funcția actuală a persoanei de contact.",
+            "Secretara a rugat organizația să confirme funcția actuală.",
+            "Secretara a rugat organizația să confirme funcția actuală a persoanei de contact.",
+            "A cerut să i se confirme funcția actuală.",
+            "A cerut să i se confirme funcția actuală a persoanei de contact.",
+            "confirmarea funcției actuale",
+            "A cerut confirmarea funcției actuale.",
+            "Secretara a cerut confirmarea funcției actuale.",
+            "A telefonat organizației și a cerut confirmarea funcției actuale."
           ],
-          "frames": [
-            "A verificat {}.",
-            "Secretara a verificat telefonic {}.",
-            "A verificat telefonic {}."
-          ],
-          "explanation": "Основание в новом фрагменте: Înaintea expedierii, secretara a observat că una dintre organizații își schimbase recent persoana de contact. Nu a presupus că vechiul nume mai este valabil doar pentru că adresa electronică funcționa. A telefonat organizației și a cerut confirmarea funcției actuale. Între timp, colega a pregătit un tabel cu data trimiterii și cu răspunsurile primite. Pentru invitația directoarei au păstrat formula de politețe și au eliminat o titulatură pe care nu o putuseră verifica. Reprezentanții părinților au primit aceeași agendă, dar răspunsurile lor urmau să fie centralizate separat. La final, instituția reprezentată era vizibilă pe fiecare document, iar destinatarul știa unde să confirme participarea."
+          "explanation": "В разговоре по телефону секретарь запросила подтверждение нынешней должности. О смене контактного лица она узнала раньше.",
+          "format": "full"
         }
       ]
     },
@@ -14099,9 +14150,9 @@
     "speaking": {
       "prompt": "Вы координируете поездку двух любительских хоров. У вашего хора есть автобус на 18 мест, едут 16 певцов. У гостей заболел водитель, и четверым певцам нужен транспорт. По телефону за две минуты предложите руководителю гостей, как распределить места и оплатить такси. Объясните, кому сообщите время выезда, чьё согласие нужно и почему никому пока нельзя обещать бесплатную поездку. Уточните, подходит ли предложенное решение.",
       "followUps": [
-        "У гостей двое певцов с тяжёлыми инструментами. Кому вы уступите места в автобусе и почему?",
-        "Руководитель просит передать деньги любому из двух старост. Как вы подтвердите, кто их получил?",
-        "Ваши певцы согласились оплатить только половину такси. Как вы сообщите об этом гостям и договоритесь об остатке?"
+        "Doi dintre ai noștri au instrumente grele. Cui îi oferiți locurile din autocar și de ce?",
+        "Puteți să-i dați banii oricăruia dintre cei doi reprezentanți ai noștri. Cum îmi confirmați care dintre ei i-a primit?",
+        "Dacă ai dumneavoastră acceptă să plătească doar jumătate din cursa cu taxiul, cum ne înțelegem asupra diferenței?"
       ],
       "rubric": [
         {
@@ -14124,7 +14175,12 @@
           "label": "Точность",
           "description": "Формы принадлежности и дательного падежа различают своих певцов и получателей помощи."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Узнать новости от руководителя хора",
+        "text": "Unul dintre cei patru cântăreți ai noștri tocmai a găsit o mașină. Poate lua cu el încă o persoană, dar în portbagaj nu încape niciunul dintre cele două instrumente mari. Amândoi instrumentiștii așteaptă încă un răspuns.",
+        "prompt": "Вслух по-румынски пересмотрите распределение мест среди четверых гостей. Уточните, нужно ли такси, с кем согласуете расходы и кому сообщите время выезда каждой машины."
+      }
     },
     "listening": {
       "title": "Кому можно передать материалы",
@@ -15236,11 +15292,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Представьте трёх авторов и их работы, применяя минимум четыре сочетания al/a/ai/ale cărui/cărei/căror.",
+      "prompt": "За две минуты представьте публике трёх участников выставки. У Мирчи выставлен портрет, у Ирины — серия фотографий, у обоих есть совместные рисунки, а у Дана — два альбома. Свяжите авторов и работы минимум четырьмя разными сочетаниями al/a/ai/ale с cărui/cărei/căror. Предложите порядок осмотра.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Cu lucrarea cărui artist ați deschide turul și de ce?",
+        "Cum îi prezentați împreună pe autorii desenelor fără să atribuiți amândurora și seria de fotografii?",
+        "Ce ați spune despre Dan dacă ați prezenta întâi un singur album, apoi ambele?"
       ],
       "rubric": [
         {
@@ -15263,7 +15319,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Услышать куратора",
+        "text": "Irina mi-a atras atenția că seria de fotografii e semnată și de Dan. Doar fotografia de la intrare îi aparține în exclusivitate Irinei.",
+        "prompt": "Вслух исправьте представление Ирины и Дана. Различите общую серию и отдельную фотографию с помощью относительных конструкций и уточните маршрут."
+      }
     },
     "listening": {
       "title": "Слушаем: Al cărui и căruia: две независимые оси согласования",
@@ -17107,34 +17168,40 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Напишите описание проекта, точно указав зависимости, участников, адресатов запросов и основания решения.",
+      "prompt": "Вы предлагаете библиотеке клуб чтения. Зал на 20 мест доступен по пятницам, онлайн могут подключиться все 32 желающих. Из них 12 работают по вечерам. Расписание утверждает директор, за связь отвечает техническая группа. За две минуты на совещании предложите формат и время, объясните, от чего зависит запуск, кто участвует и к кому вы обратитесь с каждой просьбой. Обоснуйте выбор данными и запросите решение.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Dacă preferăm să ne întâlnim în sală, cum țineți cont de limita de locuri?",
+        "De cine depinde confirmarea programului și ce le cereți colegilor din echipa tehnică?",
+        "Pe ce vă bazați când estimați câți cititori vor putea participa la ora propusă?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Я называю время и формат встреч, сопоставляю число мест с числом желающих и учитываю вечерние смены."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "Я обращаюсь с разными просьбами к директору и технической группе и спрашиваю, можно ли утвердить предложение."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "Слушателю понятно, что известно о доступности участников и что ещё нужно выяснить перед запуском."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "Я проверяю предлоги при a depinde de, a participa la и a se baza pe, а также дательный падеж адресата при a cere."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Уточнить возможности библиотеки",
+        "text": "Am primit orarul echipei tehnice. Poate asigura legătura online doar marțea seara, iar vinerea biblioteca se închide la prânz.",
+        "prompt": "Ответьте вслух на совещании. Пересмотрите расписание или формат, назовите ограничение для участников и заново сформулируйте просьбу тому, от кого зависит решение."
+      },
+      "model": "Vă propun să organizăm schimbul de semințe în curtea școlii. Mă bazez pe răspunsurile celor opt familii care au cerut mese în aer liber. La pregătiri participă și elevii. Deschiderea curții depinde de acordul directoarei, așa că îi voi cere permisiunea. Putem fixa împreună o dată?"
     },
     "listening": {
       "title": "Слушаем: Управление: глагол, предлог и требуемый падеж",
@@ -18623,34 +18690,40 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Отредактируйте инструкцию: используйте цель с infinitiv, сопутствующее действие с gerunziu и назначение с supin.",
+      "prompt": "Проведите двухминутный устный инструктаж для нового сотрудника фотоархива. Он сверяет номера снимков с описью во время сортировки, затем кладёт снимки в коробки для хранения. Объясните цель работы через infinitiv с pentru, одновременное действие через gerunziu и назначение коробок через supin. Попросите сотрудника уточнить порядок действий, если что-то непонятно.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Ce urmăresc când compar numerele de pe fotografii cu cele din inventar?",
+        "Ce două operații fac în același timp și ce las pentru final?",
+        "Cum deosebesc cutiile de păstrat fotografii de cele în care au venit materialele?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Сотрудник слышит, зачем сверять номера, когда это делать и для чего нужны коробки."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "Я предлагаю сотруднику задать вопрос и после его уточнения распределяю работу между двумя людьми."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "По моим словам можно отличить параллельные действия от следующего шага с коробками."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "Цель выражена через pentru a с инфинитивом, назначение через de с супином. У герундия и главного глагола один исполнитель."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Выслушать сотрудника",
+        "text": "Acum suntem doi la masă. Eu sortez fotografiile, dar numai colega mea are acces la inventar și poate verifica numerele.",
+        "prompt": "Вслух измените инструктаж для двоих. Назовите исполнителя каждого действия. Передайте одновременность действий разных людей личными формами и используйте gerunziu для двух действий одного человека, например сортировки и чтения номеров вслух."
+      },
+      "model": "Pentru a pregăti sala, așezați scaunele în cerc. Trecând de la un scaun la altul, puneți câte un program pe fiecare. Apoi aduceți aparatul de înregistrat și lăsați-l lângă mine. Ce ați vrea să mai lămurim înainte de repetiție?"
     },
     "listening": {
       "title": "Слушаем: Infinitiv, gerunziu и supin без ложного подлежащего",
@@ -20471,11 +20544,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Обоснуйте перенос городской услуги: причина, цель, ограничение и проверяемое следствие должны быть раздельны.",
+      "prompt": "На встрече жителей за две минуты обоснуйте временный перенос выдачи читательских билетов из библиотеки в соседний клуб. В библиотеке ремонт, в клубе можно работать только до 16 часов. Цель — сократить ожидание. В пробный день среднее ожидание снизилось с 25 до 15 минут. Отделите причину, цель, условие работы и измеренный результат. Предложите способ проверки через неделю.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "De ce mutăm ghișeul tocmai acum și ce vrem să obținem prin mutare?",
+        "În ce condiții putem continua să eliberăm permise la club?",
+        "Cu cât s-a redus așteptarea și de ce nu ne ajunge o singură zi pentru a trage o concluzie?"
       ],
       "rubric": [
         {
@@ -20498,100 +20571,136 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Получить данные пробного дня",
+        "text": "Am numărat și vizitatorii. În ziua de probă au venit doar 30 de persoane, față de 60 în ziua cu care am făcut comparația.",
+        "prompt": "Ответьте жителям вслух. Уточните вывод о причине сокращения очереди и измените план проверки, чтобы учесть разницу в числе посетителей."
+      }
     },
     "listening": {
-      "title": "Слушаем: Причина, цель, следствие и условие",
-      "script": "O asociație propune mutarea unui ghișeu la parter pentru ca persoanele cu mobilitate redusă să poată ajunge mai ușor. În proiect apar trei argumente diferite: scările limitează accesul, mutarea urmărește eliminarea acestei bariere, iar spațiul de la parter trebuie mai întâi adaptat. La discuție, cineva afirmă că mutarea va elimina toate întârzierile. Coordonatoarea corectează concluzia: proiectul privește accesul, nu întregul sistem de programări. Echipa acceptă propunerea cu condiția să primească o estimare a lucrărilor. Va compara apoi timpul de așteptare, fără să atribuie automat orice schimbare numai mutării ghișeului. La vizita spațiului, echipa a observat că ușa de la parter era suficient de largă, dar drumul până la ghișeu trecea pe lângă un dulap. Mutarea dulapului a devenit o sarcină distinctă în proiect. Un participant a propus să anunțe imediat că serviciul este complet accesibil. Coordonatoarea a cerut întâi verificarea traseului de către persoane care îl vor folosi. A precizat și că timpul de așteptare poate rămâne mare dacă numărul cererilor crește. Raportul va descrie separat accesul fizic, organizarea programărilor și durata servirii. Astfel, scopul proiectului rămâne clar, iar rezultatele viitoare vor putea fi comparate după criterii potrivite, nu după o promisiune generală.",
-      "transferScript": "Organizatorii unei seri de film aleg o sală mai mică deoarece cea mare este în renovare. Pentru ca publicul să nu rămână în picioare, limitează rezervările. Un voluntar propune o a doua proiecție dacă numărul cererilor depășește capacitatea. Anunțul explică separat cauza schimbării, scopul rezervării și condiția unei proiecții suplimentare. O primă versiune spunea că sala mică fusese aleasă ca să vină mai puțini oameni. Echipa elimină această formulare, care atribuia organizatorilor o intenție greșită. Publicul primește apoi mesajul corect și poate alege între rezervare și lista de așteptare. Pentru lista de așteptare, organizatorii au cerut doar un nume și o modalitate de contact. Nu voiau să creeze impresia că înscrierea garantează un loc. În anunț au adăugat că o proiecție suplimentară depinde și de disponibilitatea sălii, nu numai de numărul cererilor. Un spectator a întrebat dacă rezervarea înseamnă plata anticipată a unui bilet. Voluntara i-a arătat condițiile, unde cele două acțiuni erau explicate separat. Echipa a testat apoi mesajul cu o persoană care nu participase la pregătiri. Ea a putut spune de ce se schimbă sala, ce oferă rezervarea și când ar putea exista a doua proiecție, fără să inventeze o garanție.",
+      "title": "Зачем мастерской пробный сеанс и как выбрать маршрут экскурсии",
+      "pace": "normal",
+      "script": "Când am propus să deschidem atelierul de gravură și seara, toată lumea s-a uitat la lista de așteptare. Era lungă, ce-i drept, dar la fel de lungă fusese și în iarnă. Pe mine m-au convins mesajele celor care renunțaseră la curs fiindcă ieșeau de la serviciu după închiderea atelierului. Am vrut să le dăm și lor ocazia să lucreze la presă. Am început cu o singură seară, joia trecută. Dintre cei zece invitați au venit opt. Credeam că fiecare își va aduce placa gata pregătită, așa că rezervasem prima jumătate de oră pentru demonstrație. Or, șase participanți încă mai aveau de desenat. Am scurtat demonstrația și, până la închidere, toți opt au reușit să scoată câte un exemplar. Două dintre gravuri sunt deja expuse la intrare. Acum primesc întrebări despre înscrierile pentru luna viitoare. Aș vrea să pot da un răspuns pe loc. Avem hârtie, avem cerneală, iar colega mea poate rămâne joia până târziu. Totuși, vom trece seara de joi în programul permanent numai dacă se înscriu cel puțin șapte persoane pentru întreaga lună. Cine vrea doar să vadă cum funcționează presa poate veni sâmbătă, când ținem o demonstrație deschisă tuturor.",
       "questions": [
         {
-          "prompt": "Unde se propune mutarea?",
+          "focus": "gist",
+          "prompt": "Какое резюме передаёт весь отчёт? Укажите букву или текст варианта.\nA) Atelierul a prelungit definitiv programul ca să reducă lista de așteptare.\nB) Atelierul a testat un orar mai accesibil și încă evaluează dacă îl poate păstra.\nC) Atelierul a înlocuit cursurile de seară cu demonstrații publice.",
           "answers": [
-            "la parter"
+            "B",
+            "Atelierul a testat un orar mai accesibil și încă evaluează dacă îl poate păstra."
           ],
-          "frames": [
-            "Se propune mutarea {}."
-          ],
-          "explanation": "Основание в тексте: la parter"
+          "format": "short",
+          "explanation": "Рассказчица описывает пробное занятие и объясняет, почему ещё рано обещать постоянное расписание.",
+          "evidence": [
+            "o singură seară",
+            "înscrierile pentru luna viitoare"
+          ]
         },
         {
-          "prompt": "Ce urmărește proiectul?",
+          "focus": "reason",
+          "prompt": "Что убедило рассказчицу попробовать новый график? Дополните фразу «Pe mine m-au convins …» до слова celor.",
           "answers": [
-            "accesul",
-            "îmbunătățirea accesului"
+            "mesajele"
           ],
           "frames": [
-            "Proiectul vizează {}."
+            "Pe mine m-au convins {} celor care renunțaseră la curs."
           ],
-          "explanation": "Основание в тексте: proiectul privește accesul"
+          "explanation": "Очередь была такой же длинной и зимой. Решающими стали сообщения тех, кто не успевал после работы.",
+          "evidence": [
+            "mesajele celor care renunțaseră la curs"
+          ]
         },
         {
-          "prompt": "Ce estimare cer?",
+          "focus": "condition",
+          "prompt": "Сколько человек как минимум должны записаться на весь месяц? Ответьте кратко числом.",
           "answers": [
-            "a lucrărilor"
+            "șapte",
+            "7",
+            "șapte persoane",
+            "7 persoane",
+            "cel puțin șapte",
+            "cel puțin șapte persoane"
           ],
-          "frames": [
-            "Cer o estimare {}."
-          ],
-          "explanation": "Основание в тексте: o estimare a lucrărilor"
+          "format": "short",
+          "explanation": "После numai dacă звучит порог для постоянной группы. Число пришедших на пробное занятие к этому условию не относится.",
+          "evidence": [
+            "numai dacă se înscriu cel puțin șapte persoane"
+          ]
         },
         {
-          "prompt": "Ce obiect trebuia mutat de pe traseul spre ghișeu?",
+          "focus": "result",
+          "prompt": "Сколько оттисков успел сделать каждый участник? Приведите короткую фразу из записи с câte.",
           "answers": [
-            "un dulap",
-            "dulapul"
+            "câte un exemplar"
           ],
-          "frames": [
-            "Trebuia mutat {}."
-          ],
-          "explanation": "Основание в новом фрагменте: La vizita spațiului, echipa a observat că ușa de la parter era suficient de largă, dar drumul până la ghișeu trecea pe lângă un dulap. Mutarea dulapului a devenit o sarcină distinctă în proiect. Un participant a propus să anunțe imediat că serviciul este complet accesibil. Coordonatoarea a cerut întâi verificarea traseului de către persoane care îl vor folosi. A precizat și că timpul de așteptare poate rămâne mare dacă numărul cererilor crește. Raportul va descrie separat accesul fizic, organizarea programărilor și durata servirii. Astfel, scopul proiectului rămâne clar, iar rezultatele viitoare vor putea fi comparate după criterii potrivite, nu după o promisiune generală."
+          "format": "short",
+          "explanation": "Câte un распределяет результат поровну. На выставку попала лишь часть работ.",
+          "evidence": [
+            "toți opt au reușit să scoată câte un exemplar"
+          ]
         }
       ],
+      "transferPace": "brisk",
+      "transferScript": "Sorin: Mara, dacă tot ne-au cerut o plimbare prin cartier, eu aș începe cu grădina și aș încheia la moară. De sus se vede o parte din canal.\nMara: Sună bine, Sorin, dar ai văzut ce scrie în mesajul profesoarei? Elevii vin să afle cum ajungea apa la roată. În grădină, canalul trece pe sub alee.\nSorin: Tocmai de asta voiam să le dau la început o hartă. Ar putea urmări traseul cu degetul.\nMara: Aș păstra harta. Numai că, în loc să le arătăm din prima de unde vine apa, i-aș lăsa să ghicească. La moară se vede capătul, iar de acolo pot porni în căutarea sursei.\nSorin: Stai puțin. Noi avem două clase, iar pe platforma morii încape o singură clasă.\nMara: Știu. Prima clasă ne așteaptă deja pe platformă. Pleacă de acolo la zece și un sfert. A doua ajunge la poartă la zece și zece.\nSorin: Și de la poartă până pe platformă?\nMara: Durează opt minute pe jos, chiar dacă nu te oprești deloc.\nSorin: Bine, Mara, m-ai convins. Pornim de la moară. Îmi place ideea cu ghicitul, deși aș avea la mine și o hartă de rezervă, în caz că se blochează.\nMara: Ia două, te rog. Una o să rămână la profesoară pentru ora de geografie.",
       "transferQuestions": [
         {
-          "prompt": "De ce nu folosesc sala mare?",
+          "focus": "gist",
+          "prompt": "К чему сводится обсуждение экскурсии? Укажите букву или текст варианта.\nA) Cei doi împart clasele între două trasee cu destinații diferite.\nB) Ghizii renunță la plimbare în favoarea unei lecții cu hărți.\nC) Ghizii regândesc ordinea opririlor și verifică dacă pot primi ambele clase.",
           "answers": [
-            "este în renovare"
+            "C",
+            "Ghizii regândesc ordinea opririlor și verifică dacă pot primi ambele clase."
           ],
-          "frames": [
-            "Nu folosesc sala mare pentru că {}."
-          ],
-          "explanation": "Основание в тексте: cea mare este în renovare"
+          "format": "short",
+          "explanation": "Порядок остановок меняют ради учебной задачи, а затем сверяют интервалы между классами.",
+          "evidence": [
+            "aș începe cu grădina",
+            "Pornim de la moară"
+          ]
         },
         {
-          "prompt": "Ce limitează?",
+          "focus": "speaker",
+          "prompt": "Кто предлагает дать ученикам самим догадаться, откуда идёт вода?",
           "answers": [
-            "rezervările"
+            "Mara"
           ],
           "frames": [
-            "Limitează {}."
+            "{} propune asta."
           ],
-          "explanation": "Основание в тексте: limitează rezervările"
+          "explanation": "Собеседница обращается к Сорину по имени. Ей принадлежит и предложение превратить прогулку в поиск истока.",
+          "evidence": [
+            "Sună bine, Sorin",
+            "i-aș lăsa să ghicească"
+          ]
         },
         {
-          "prompt": "Ce propune voluntarul?",
+          "focus": "inference",
+          "prompt": "Если второй класс пойдёт от ворот без остановок, что следует из расписания? Укажите букву или текст варианта.\nA) A doua clasă ajunge înainte ca prima să elibereze platforma.\nB) Clasele se întâlnesc exact când prima coboară.\nC) Platforma rămâne goală câteva minute între clase.",
           "answers": [
-            "o a doua proiecție"
+            "C",
+            "Platforma rămâne goală câteva minute între clase."
           ],
-          "frames": [
-            "Voluntarul propune {}."
-          ],
-          "explanation": "Основание в тексте: o a doua proiecție"
+          "format": "short",
+          "explanation": "Второй класс дойдёт к 10:18, а первый уйдёт в 10:15. Между группами останутся три минуты.",
+          "evidence": [
+            "Pleacă de acolo la zece și un sfert",
+            "la poartă la zece și zece",
+            "Durează opt minute pe jos"
+          ]
         },
         {
-          "prompt": "De ce mai depinde proiecția suplimentară, în afară de numărul cererilor?",
+          "focus": "stance",
+          "prompt": "Как Сорин относится к поиску истока в конце беседы? Укажите букву или текст варианта.\nA) Îl acceptă numai dacă elevii văd întâi traseul complet.\nB) Îl susține, dar vrea să poată ajuta elevii la nevoie.\nC) Îl consideră prea dificil și lasă alegerea profesoarei.",
           "answers": [
-            "de disponibilitatea sălii",
-            "disponibilitatea sălii",
-            "Proiecția suplimentară depinde de disponibilitatea sălii",
-            "Proiecția suplimentară depinde și de disponibilitatea sălii",
-            "Depinde de disponibilitatea sălii",
-            "Depinde și de disponibilitatea sălii",
-            "O proiecție suplimentară depinde și de disponibilitatea sălii, nu numai de numărul cererilor"
+            "B",
+            "Îl susține, dar vrea să poată ajuta elevii la nevoie."
           ],
-          "format": "full",
-          "explanation": "Основание в новом фрагменте: Pentru lista de așteptare, organizatorii au cerut doar un nume și o modalitate de contact. Nu voiau să creeze impresia că înscrierea garantează un loc. În anunț au adăugat că o proiecție suplimentară depinde și de disponibilitatea sălii, nu numai de numărul cererilor. Un spectator a întrebat dacă rezervarea înseamnă plata anticipată a unui bilet. Voluntara i-a arătat condițiile, unde cele două acțiuni erau explicate separat. Echipa a testat apoi mesajul cu o persoană care nu participase la pregătiri. Ea a putut spune de ce se schimbă sala, ce oferă rezervarea și când ar putea exista a doua proiecție, fără să inventeze o garanție."
+          "format": "short",
+          "explanation": "Сорину нравится замысел, но он хочет иметь запасную карту на случай затруднений.",
+          "evidence": [
+            "Îmi place ideea cu ghicitul",
+            "în caz că se blochează"
+          ]
         }
       ]
     },
@@ -21954,8 +22063,8 @@
     "speaking": {
       "prompt": "Вы координируете прокат лодок. За выходные поступило двенадцать жалоб на очереди. Поэтому завтра одновременно с открытием причала в девять заработает вторая касса. Вы хотите, чтобы семьи быстрее получали лодки. При сильном ветре прокат приостанавливают. Лодку выдают только после того, как каждый надел жилет. За две минуты объясните новому сотруднику изменения, обсудите его возражения и договоритесь, кто проверит жилеты.",
       "followUps": [
-        "Dacă deschidem al doilea ghișeu la zece, mai respectăm programul anunțat?",
-        "Putem promite deja familiilor că vor aștepta mai puțin?",
+        "Ce consecințe ar avea deschiderea celui de-al doilea ghișeu abia la zece?",
+        "Cum le explicăm familiilor ce urmărim fără să le promitem un rezultat?",
         "Eu încasez banii. Cine verifică vestele și ce facem dacă începe să bată vântul puternic?"
       ],
       "rubric": [
@@ -21979,7 +22088,12 @@
           "label": "Смысл решения",
           "description": "Открытие кассы и причала совпадают. Жалобы объясняют решение, сокращение ожидания остаётся целью."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Выслушать сотрудника",
+        "text": "Tocmai am aflat că mâine, între nouă și zece, imprimanta de la al doilea ghișeu nu va funcționa. Putem înregistra cererile acolo, dar biletele se pot tipări numai la primul ghișeu.",
+        "prompt": "Ответьте сотруднику вслух по-румынски. Сохраните время открытия обеих касс и измените порядок работы на первый час. Распределите обязанности, включая проверку жилетов, и объясните семьям цель изменения без обещаний."
+      }
     },
     "vocabulary": [
       {
@@ -23391,11 +23505,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Сопоставьте два решения дворового пространства; честно признайте сильное преимущество отвергаемого варианта.",
+      "prompt": "На собрании жильцов за две минуты сопоставьте два проекта для одного участка двора. Сад даёт тень и требует еженедельного ухода. Площадка для настольных игр позволяет собираться большой компанией, но вечером шумит. Выберите проект, признайте сильное преимущество другого и объясните, при каком условии ваш вывод применим. Используйте уступку и противопоставление.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Eu locuiesc la parter. Cum țineți cont de liniștea de seară când comparați proiectele?",
+        "Ce am pierde dacă am renunța definitiv la varianta pe care ați respins-o?",
+        "Pentru care dintre vecini ar putea fi mai puțin convingător argumentul dumneavoastră și de ce?"
       ],
       "rubric": [
         {
@@ -23418,7 +23532,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Услышать представителя жильцов",
+        "text": "Școala de alături ne oferă curtea ei pentru jocuri în fiecare după-amiază, dar numai până la ora șase și doar în timpul anului școlar.",
+        "prompt": "Ответьте вслух представителю жильцов. Пересмотрите использование двора с учётом предложения школы и поясните, чем летний вариант будет отличаться от учебного года."
+      }
     },
     "listening": {
       "title": "Слушаем: Уступка, противопоставление и ограничение вывода",
@@ -24769,7 +24888,12 @@
           "label": "Точность речи",
           "description": "Сравнение передаёт впечатление, а парная конструкция верно связывает ширину и время."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Уточнить условия испытания",
+        "text": "Mâine nu putem muta tarabele de lângă intrare. Între ele sunt exact trei metri. Putem îngusta trecerea cu panouri, dar nu o putem lărgi.",
+        "prompt": "Ответьте организатору вслух по-румынски. Предложите две выполнимые ширины при одном входе, договоритесь, кто и когда измерит ожидание, и уточните, что можно будет заключить по результатам."
+      }
     },
     "vocabulary": [
       {
@@ -26043,11 +26167,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Составьте нейтральный пересказ недоразумения между обещанием и вопросом о возможности.",
+      "prompt": "В понедельник прозвучал вопрос Аны к Владу «Poți să aduci proiectorul mâine?» и ответ Влада «Nu am spus că îl pot aduce». В протоколе появилось обещание Влада доставить проектор. В среду за две минуты нейтрально перескажите разговор организаторам в косвенной речи. Уточните день доставки, разберите, что именно отрицал Влад, и предложите поправку к протоколу.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Cum redați miercuri întrebarea Anei ca să știm exact la ce zi se referea?",
+        "Eu am înțeles că Vlad nu putea aduce proiectorul. Ce anume a negat el de fapt?",
+        "Ce putem consemna despre promisiunea lui Vlad dacă avem doar acest schimb de replici?"
       ],
       "rubric": [
         {
@@ -26070,7 +26194,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Услышать продолжение разговора",
+        "text": "Am găsit și mesajul trimis de Vlad luni seara. Vă citesc mesajul. „Îți promit că marți aduc ecranul, dar de proiector nu mă ocup”.",
+        "prompt": "Вслух пересмотрите поправку к протоколу. Передайте сообщение косвенно, отделите обещание от отказа и уточните, что остаётся неизвестным о доставке."
+      }
     },
     "listening": {
       "title": "Слушаем: Косвенная речь, вопросы и область отрицания",
@@ -27615,34 +27744,40 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Напишите оценку пилотной технологии: отдельно наблюдение, возможный эффект, ограничение и рекомендация.",
+      "prompt": "На совете библиотеки за две минуты оцените по-румынски опыт с автоматом выдачи книг. В понедельник до установки среднее ожидание составило восемь минут, в следующий понедельник — пять. Других замеров нет. Отделите наблюдение от гипотезы, объясните ограничение и предложите следующий шаг.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Ce putem spune cu certitudine despre cele două zile?",
+        "De ce v-ați feri să atribuiți întreaga diferență aparatului?",
+        "După ce criteriu ați decide dacă păstrăm aparatul?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Названы оба замера, возможный эффект и пределы вывода по двум дням."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "После уточнения предложено сравнение с учётом числа сотрудников."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "На слух различимы результат замера, объяснение и рекомендация."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "Факт передан утвердительно, а возможная причина отмечена словами вероятности."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Узнать подробность о выдаче",
+        "text": "Am verificat pontajul. În a doua zi am avut și doi bibliotecari în plus la ghișeu. Cum aflăm cât a contat aparatul?",
+        "prompt": "Ответьте вслух по-румынски. Объясните, как состав смены влияет на ваш вывод. Уточните рекомендацию и предложите сравнение, которое поможет отделить вклад автомата."
+      },
+      "model": "De când am mutat atelierul seara, vin în medie doisprezece oameni în loc de opt. S-ar putea ca ora să le convină mai mult, dar avem date doar pentru o săptămână. Aș mai aștepta o lună înainte să schimbăm programul definitiv."
     },
     "listening": {
       "title": "Слушаем: Модальность, вероятность и осторожное утверждение",
@@ -29012,34 +29147,39 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Составьте процедурное сообщение: статус документов в пассиве, ответственный и срок в ясной активной форме.",
+      "prompt": "Вы ведёте планёрку фестиваля. Заявки зарегистрированы, приложения ещё не проверены. Мара проверит их к полудню среды, Дан сообщит результаты до 17 часов того же дня. За две минуты по-румынски объясните команде порядок работы. Передайте статус документов в пассиве, а для каждого следующего действия назовите исполнителя и срок в активной форме.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Dacă cererea mea a fost înregistrată, ce mai rămâne de verificat?",
+        "De la cine aflu dacă dosarul e complet și până când?",
+        "Cum le explicați colegilor de ce verificarea trebuie să se încheie înainte de trimiterea rezultatelor?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Различены регистрация, проверка приложений и сообщение результатов."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "Изменённый график позволяет сообщить результаты после проверки."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "Каждый срок на слух связан с конкретным действием."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "Статус выражен согласованным пассивом, в активных фразах названы исполнители."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Получить сообщение Мары",
+        "text": "Miercuri dimineață sunt la repetiții. Pot termina verificarea abia la ora 18, dar Ioana e liberă dimineața și cunoaște procedura.",
+        "prompt": "Ответьте Маре вслух по-румынски. Перераспределите работу или пересмотрите сроки. Сообщите команде новый порядок и уточните, что ещё нужно согласовать."
+      }
     },
     "listening": {
       "title": "Слушаем: Пассив, безличность и названная ответственность",
@@ -31770,34 +31910,40 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Перепишите перегруженный служебный отчёт: сохраните полезные номинализации, восстановите ответственных и сроки.",
+      "prompt": "На утренней планёрке изложите по-румынски за две минуты смысл сводки «Finalizarea verificării inventarului va permite începerea distribuirii materialelor». Вы знаете, что Ирина закончит сверку к 10 часам, а Павел начнёт выдачу в 11. Сохраните одно отглагольное существительное как название этапа, раскройте остальные действия через глаголы и объясните связь этапов.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Ce trebuie să fie gata la zece și cine răspunde de asta?",
+        "Cum i-ați explica unui voluntar nou ce face Pavel la unsprezece?",
+        "Ce înseamnă concret pentru echipa mea că distribuirea depinde de verificare?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Из сводки ясно, кто завершает сверку и кто начинает выдачу."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "После уточнения отдельно оговорена выдача содержимого двух коробок."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "Слушатель понимает, какое действие зависит от завершения другого."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "Этап назван существительным, а исполнители и сроки связаны с личными формами глаголов."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Выслушать Ирину",
+        "text": "Am găsit două cutii fără etichetă. Pe acestea le pot verifica abia la ora 13. Restul materialelor sunt deja verificate.",
+        "prompt": "Ответьте вслух по-румынски. Обновите сводку для команды, отделите две коробки от остальной партии и предложите Павлу новый порядок выдачи с указанием времени."
+      },
+      "model": "În privința montării expoziției, avem două etape. Până joi, Ana alege fotografiile. Vineri, după ce primește selecția de la Ana, Victor le așază pe panouri."
     },
     "listening": {
       "title": "Слушаем: Номинализация и плотность делового текста",
@@ -33396,34 +33542,40 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Отредактируйте абзац о двух проектах, устранив двусмысленные aceasta/acesta и осознанно выделив две темы.",
+      "prompt": "Запишите по-румынски голосовое сообщение для команды музея. В сводке сказано «Am discutat despre catalog și despre turul virtual. Acesta va fi gata vineri». Вы уточнили, что в пятницу будет готов каталог, а виртуальный тур пока тестируют. За две минуты представьте проекты по очереди, голосом выделите новость о каждом и устраните двусмысленность отсылки.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Ce anume putem arăta publicului vineri, din câte știți acum?",
+        "La ce proiect vă referiți când vorbiți despre teste?",
+        "Cum ați rezuma situația dacă mi-ar fi scăpat începutul mesajului?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Слушатель узнаёт срок каталога и текущий этап работы над туром."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "Уточнение куратора отражено в разных сроках для двух версий."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "Смена проекта слышна по паузе и названию новой темы, ключевая новость выделена голосом."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "Для каждой отсылки ясно, о каком проекте или варианте идёт речь."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Уточнить статус у куратора",
+        "text": "Când am spus că va fi gata catalogul, mă refeream la versiunea digitală. Exemplarele tipărite ajung abia luni.",
+        "prompt": "Ответьте куратору вслух по-румынски и заново передайте команде новость. Разведите сроки двух версий каталога и явно обозначьте переход к виртуальному туру."
+      },
+      "model": "Cât despre concert, s-a schimbat doar ora. Concertul începe la șapte. În schimb, pentru spectacolul de dans avem o sală nouă. Dansatorii vă așteaptă în sala mare."
     },
     "listening": {
       "title": "Слушаем: Тема, фокус и ясные местоименные отсылки",
@@ -35125,9 +35277,9 @@
     "speaking": {
       "prompt": "На собрании театральной студии по-румынски обоснуйте, стоит ли записывать репетиции. Объясните свой критерий, приведите пример из работы над сценой и сделайте вывод о том, когда запись полезна.",
       "followUps": [
-        "Чем запись поможет актёру после репетиции?",
-        "Что именно в вашем примере подтверждает тезис?",
-        "Изменится ли решение, если актёры согласятся только на звук?"
+        "Ce detaliu din scenă ar putea să le scape actorilor în timp ce joacă și cum l-ar putea descoperi după repetiție?",
+        "Cum ne dăm seama dacă exemplul tău se aplică și altor scene?",
+        "Ce parte din jocul actorilor ar trebui să evaluăm chiar în sală și de ce?"
       ],
       "rubric": [
         {
@@ -35150,7 +35302,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Узнать решение труппы",
+        "text": "Am vorbit cu actorii. Acceptă să înregistrăm doar sunetul, fără imagine. Mai merită să facem înregistrarea?",
+        "prompt": "Ответьте вслух по-румынски. Примените свой критерий к записи без изображения, уточните на примере сцены, что можно проверить на слух, и пересмотрите рекомендацию для труппы."
+      }
     },
     "listening": {
       "title": "Слушаем: Аргумент: тезис, основание, пример и вывод",
@@ -36820,20 +36977,20 @@
     "speaking": {
       "prompt": "Вы предлагаете перенести ежемесячные собрания жильцов из тесного подъезда во двор и начинать в 20 часов. Убедите соседей по-румынски. Назовите преимущество и подкрепите его примером.",
       "followUps": [
-        "Почему сосед против именно вечерних встреч?",
-        "Как учесть интересы тех, кто поздно приходит с работы?",
-        "При каком результате первой встречи вы смените место?"
+        "Ce am câștiga concret dacă am ieși din bloc pentru ședință?",
+        "Cum ați afla după prima întâlnire dacă locul ales le convine și vecinilor care n-au venit?",
+        "Ce alternativă avem dacă în ziua ședinței plouă?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "У предложения есть основание и пример. Возражение передано без искажения, ответ объясняет, как поправка снизит риск."
+          "description": "Преимущество двора подкреплено примером. Оба возражения переданы точно, объяснён эффект каждой поправки."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Признана обоснованная часть довода соседа, названо условие отказа от предложения."
+          "description": "Признана сильная сторона каждого довода, названы итоговое решение и условие отказа от двора."
         },
         {
           "key": "clarity",
@@ -36850,6 +37007,11 @@
         "button": "Показать возражение",
         "text": "În curte ar încăpea toată lumea, dar la opt îi culcăm pe cei mici. Vara dorm cu ferestrele deschise și se aude fiecare cuvânt, chiar dacă vorbiți încet. De ce să nu rămânem în bloc?",
         "prompt": "Ответьте соседу вслух по-румынски. Перескажите его довод, не упрощая его, и признайте, в чём сосед прав. Предложите поправку и объясните, почему с ней собрание всё же можно провести во дворе. При каком условии вы откажетесь от идеи?"
+      },
+      "secondReply": {
+        "button": "Выслушать второго соседа",
+        "text": "Eu lucrez până la opt, la fel ca alți cinci vecini. Oricât am grăbi pasul, ajungem acasă abia la opt și jumătate. Dacă luați hotărârile mai devreme, cum mai putem influența ce se decide?",
+        "prompt": "Ответьте второму соседу вслух по-румынски. Перескажите его довод и признайте, в чём он прав. Сопоставьте оба возражения. Уточните, как жильцы после смены смогут повлиять на решение с учётом интересов семей с детьми. Завершите окончательным предложением о месте, времени и порядке обсуждения. При каком условии вы откажетесь от двора?"
       }
     },
     "listening": {
@@ -38389,34 +38551,39 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Передайте один перенос встречи другу, коллеге и организации, сохранив факты и изменив только уместные средства регистра.",
+      "prompt": "Открытую репетицию перенесли со вторника на четверг той же недели. Начало по-прежнему в 18 часов в малом зале. За две минуты передайте это по-румынски в трёх коротких звонках. Сначала позвоните другу, затем знакомой коллеге, с которой вы на «вы», и наконец в приёмную культурного центра. В каждом разговоре попросите подтвердить участие.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Stai puțin, ce s-a schimbat față de ce mi-ai spus ieri?",
+        "Am două repetiții în agendă. Îmi puteți preciza pe care s-o mut și unde ne vedem?",
+        "Ce anume doriți să vă confirmăm în numele centrului?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Во всех трёх звонках совпадают день, время и зал, запрошено подтверждение."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "После звонка из центра оба участника получают ту же поправку, что и приёмная."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "В каждом разговоре слышно, что изменилось и что осталось в силе."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "Обращение, формы глаголов и просьба согласованы с выбранным регистром."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Принять звонок из центра",
+        "text": "Vă sun de la centrul cultural. Joi, sala mică e ocupată. V-am rezervat sala mare pentru aceeași oră. Vă convine?",
+        "prompt": "Ответьте вслух по-румынски. Согласуйте с центром место и повторите договорённость. Затем передайте поправку коллеге и другу, сохранив день и час. Для каждого выберите подходящее обращение."
+      }
     },
     "listening": {
       "title": "Слушаем: Регистр: один факт для разных адресатов",
@@ -39891,135 +40058,163 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Напишите диалог уточнения ироничной реплики, не выдавая предполагаемый мотив за факт.",
+      "prompt": "На репетиции вы показали вступление на восемь минут. Ведущая сказала «Ce introducere scurtă!». Вы не уверены, говорит ли она иронично. По-румынски обратитесь к ней, мягко проверьте своё понимание и предложите, как согласовать длину вступления. Оставьте ей возможность вас поправить.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Ce te-a făcut să crezi că aș vrea să schimbi ceva?",
+        "Ce ai vrea să lămurim înainte să reluăm repetiția?",
+        "La ce parte din introducere ții cel mai mult și de ce?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Названа длина вступления, предложен способ согласовать её с ведущей."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "После пояснения учтены замысел ведущей и разница в две минуты."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "После уточняющего вопроса есть пауза для ответа, новый план изложен отдельно."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
-        }
-      ]
-    },
-    "listening": {
-      "title": "Слушаем: Намёк, смягчение и ирония без чтения мыслей",
-      "script": "La o ședință, un coleg spune: „Minunat, încă un formular.” O participantă îl interpretează ca pe un refuz de a lucra. Moderatoarea nu preia această interpretare ca fapt. Îl întreabă dacă obiecția privește timpul necesar sau informațiile cerute. Colegul explică faptul că două câmpuri repetă date deja trimise. Discuția se mută astfel de la ton la o problemă concretă. Echipa elimină câmpurile duplicate, dar păstrează confirmarea finală. În rezumat nu apare că un coleg „nu voia să coopereze”; apare observația verificată despre repetarea informațiilor și soluția acceptată. Cele două câmpuri repetau adresa și numărul dosarului, informații pe care sistemul le avea deja. Responsabila de procedură a verificat dacă pot fi preluate automat. Un alt coleg a apărat formularul, spunând că există o cerință de confirmare. Moderatoarea a separat confirmarea de reintroducerea datelor: prima putea rămâne, a doua nu era neapărat necesară. Persoana care folosise ironia a acceptat să testeze noua versiune și să noteze timpul de completare. În felul acesta, obiecția a devenit o sarcină verificabilă. Nimeni nu a fost obligat să demonstreze ce intenție ascunsă avusese replica inițială. Echipa a lucrat cu explicația dată și cu două câmpuri care puteau fi identificate în document.",
-      "transferScript": "O vecină spune că se aude foarte bine muzica de la etaj. Proprietarul nu știe dacă este o apreciere sau o cerere de a reduce volumul. Întreabă direct, fără ironie, dacă muzica o deranjează. Ea confirmă că încearcă să lucreze și propune un volum mai mic până la ora șase. El acceptă și îi cere să îl anunțe dacă sunetul rămâne puternic. Cei doi nu trebuie să stabilească cine a folosit tonul potrivit pentru a rezolva problema. Le este suficient să clarifice efectul, intervalul de timp și schimbarea concretă așteptată. După ce a redus volumul, proprietarul a întrebat dacă schimbarea este suficientă. Vecina a confirmat că poate lucra și a precizat că nu îi cere oprirea muzicii pentru întreaga seară. Această limită a fost importantă: problema privea intervalul de lucru până la șase, nu dreptul celuilalt de a asculta muzică în general. Au convenit ca, dacă apare o nouă dificultate, să se anunțe direct printr-un mesaj scurt. Proprietarul nu a interpretat cererea ca pe o acuzație despre caracterul său. Vecina nu a adăugat presupuneri despre intenția de a deranja. Discuția s-a încheiat după verificarea efectului real, fără o dezbatere suplimentară despre cine avusese dreptate în interpretarea primei replici.",
-      "questions": [
-        {
-          "prompt": "Câte câmpuri repetau datele?",
-          "answers": [
-            "două"
-          ],
-          "frames": [
-            "{} câmpuri repetau datele."
-          ],
-          "explanation": "Основание в тексте: două câmpuri"
-        },
-        {
-          "prompt": "Ce păstrează echipa?",
-          "answers": [
-            "confirmarea finală"
-          ],
-          "frames": [
-            "Echipa păstrează {}."
-          ],
-          "explanation": "Основание в тексте: confirmarea finală"
-        },
-        {
-          "prompt": "Ce întreabă moderatoarea?",
-          "answers": [
-            "dacă obiecția privește timpul sau informațiile",
-            "dacă obiecția privește timpul necesar sau informațiile cerute"
-          ],
-          "frames": [
-            "Moderatoarea întreabă {}.",
-            "Întreabă {}.",
-            "Îl întreabă {}.",
-            "Moderatoarea îl întreabă {}."
-          ],
-          "explanation": "Основание в тексте: timpul necesar sau informațiile cerute"
-        },
-        {
-          "prompt": "Ce informații repetau cele două câmpuri?",
-          "answers": [
-            "adresa și numărul dosarului"
-          ],
-          "frames": [
-            "Cele două câmpuri repetau {}."
-          ],
-          "explanation": "Основание в новом фрагменте: Cele două câmpuri repetau adresa și numărul dosarului, informații pe care sistemul le avea deja. Responsabila de procedură a verificat dacă pot fi preluate automat. Un alt coleg a apărat formularul, spunând că există o cerință de confirmare. Moderatoarea a separat confirmarea de reintroducerea datelor: prima putea rămâne, a doua nu era neapărat necesară. Persoana care folosise ironia a acceptat să testeze noua versiune și să noteze timpul de completare. În felul acesta, obiecția a devenit o sarcină verificabilă. Nimeni nu a fost obligat să demonstreze ce intenție ascunsă avusese replica inițială. Echipa a lucrat cu explicația dată și cu două câmpuri care puteau fi identificate în document."
+          "description": "Возможная ирония обозначена как предположение, вопрос допускает другое толкование."
         }
       ],
+      "reply": {
+        "button": "Выслушать ведущую",
+        "text": "Chiar mi s-a părut scurtă față de cele cincisprezece minute de ieri. Invitatul întârzie, așa că azi avem de acoperit zece minute înainte să intre el.",
+        "prompt": "Ответьте вслух по-румынски. Покажите, как теперь понимаете реплику, пересмотрите план до выхода гостя и уточните у ведущей, подходит ли ей ваш вариант."
+      },
+      "model": "Am auzit că ai spus «Frumoasă ordine!» când ai văzut rafturile. Nu sunt sigur că am înțeles. Te refereai la felul în care am grupat cărțile sau ai vrea să schimb ceva? Putem încerca și altă ordine."
+    },
+    "listening": {
+      "title": "Как понять замечание на репетиции и отзыв о выставке",
+      "pace": "brisk",
+      "script": "Daria: Vlad, am ascultat proba pentru rubrica de cărți. Mi s-a părut că făceai semn din cabină. Ai vrut să spui ceva după ce am citit prezentarea, dar s-a închis microfonul.\nVlad: Da, mă întrebam dacă mai avem nevoie de invitat. Ne-ai povestit cartea de la prima pagină până la ultima!\nDaria: Adică să anulăm interviul? Omul e pe drum.\nVlad: Nici vorbă, Daria. Abia aștept să-l întreb de ce și-a ales un asemenea narator. Doar că mi-ar prinde bine să nu aflu chiar de la tine cine a furat scrisorile.\nDaria: Am înțeles. Tai ultimul paragraf și intrăm direct în discuție.\nVlad: Mai ascultă o dată începutul. Ce spui imediat după titlu?\nDaria: Că poștașul își recunoaște vina abia după ce pleacă din sat. A, uite că m-am dat de gol înainte să ajung la rezumat!\nVlad: Exact. În schimb, partea în care descrii satul aș asculta-o și de două ori. Parcă aud pietrișul sub roțile bicicletei.\nDaria: Atunci deschid cu drumul prin sat. Iar după titlu pun întrebarea pe care mi-ai trimis-o ieri, cea despre plicul gol.\nVlad: Pe aceea o păstrasem pentru final, dar merge și aici. Lasă-mi doar câteva secunde să dau muzica mai încet înainte să începi.",
+      "questions": [
+        {
+          "focus": "gist",
+          "prompt": "Как меняется замысел передачи? Укажите букву или текст варианта.\nA) Echipa reface introducerea ca să păstreze suspansul interviului.\nB) Echipa mută interviul la final ca să facă loc rezumatului.\nC) Echipa îi cere autorului să citească în locul prezentatoarei.",
+          "answers": [
+            "A",
+            "Echipa reface introducerea ca să păstreze suspansul interviului."
+          ],
+          "format": "short",
+          "explanation": "Ведущие ищут вступление, после которого слушателю ещё захочется узнать развязку.",
+          "evidence": [
+            "Ne-ai povestit cartea",
+            "deschid cu drumul prin sat"
+          ]
+        },
+        {
+          "focus": "stance",
+          "prompt": "Как понимать вопрос Влада о том, нужен ли гость? Выберите трактовку с учётом двух последующих реплик. Укажите букву или текст варианта.\nA) Își exprimă îndoiala că autorul poate explica intriga.\nB) Încearcă să amâne întâlnirea fără să o supere pe Daria.\nC) Ironizează excesul de detalii, dar își dorește conversația.",
+          "answers": [
+            "C",
+            "Ironizează excesul de detalii, dar își dorește conversația."
+          ],
+          "format": "short",
+          "explanation": "Влад с нетерпением ждёт беседы и с иронией замечает, что ведущая уже выдала разгадку.",
+          "evidence": [
+            "Abia aștept să-l întreb",
+            "să nu aflu chiar de la tine"
+          ]
+        },
+        {
+          "focus": "reason",
+          "prompt": "Из-за какой фразы в начале придётся исправить больше, чем последний абзац? Дополните цитату «poștașul …» до abia.",
+          "answers": [
+            "își recunoaște vina"
+          ],
+          "frames": [
+            "Poștașul {} abia după ce pleacă din sat."
+          ],
+          "explanation": "Уже после названия звучит признание почтальона. Удаление финального абзаца оставило бы эту подсказку.",
+          "evidence": [
+            "poștașul își recunoaște vina"
+          ]
+        },
+        {
+          "focus": "speaker",
+          "prompt": "Кто изначально хотел оставить вопрос о пустом конверте напоследок?",
+          "answers": [
+            "Vlad"
+          ],
+          "frames": [
+            "{} voia să păstreze întrebarea pentru final."
+          ],
+          "explanation": "Дарья называет вопрос присланным ей, а Влад отвечает от первого лица, что берег его для финала.",
+          "evidence": [
+            "mi-ai trimis-o ieri",
+            "Pe aceea o păstrasem pentru final"
+          ]
+        }
+      ],
+      "transferPace": "slow",
+      "transferScript": "Mi s-a cerut o cronică în trei minute despre expoziția de sunete din gară. Trei minute? Atât mi-a luat numai să desfac nodul de la căști. Recunosc, eram gata să fac din pățania asta subiectul întregii cronici. Apoi am apăsat pe primul buton. Se auzea o linguriță lovind marginea unui pahar și, undeva în spate, o voce care anunța plecarea trenului. M-am trezit căutând cu privirea bufetul, deși în fața mea era un perete alb. La intrare primisem un cartonaș cu șase cercuri. Pentru fiecare înregistrare ascultată până la capăt, aparatul perfora câte un cerc. Pe la jumătatea vizitei am observat că lumea se înghesuia la panoul cu fotografii. Acolo scria, cu litere mărunte, cine adunase sunetele și de ce. Poate că n-ar strica să putem auzi și povestea asta în căști, înainte să alegem o înregistrare. La ieșire am vrut să las cartonașul în cutie, dar fata de la garderobă mi-a spus că îl pot păstra. L-am scos din geantă chiar înainte de emisiune. Îl am aici, în buzunar. Dacă îl ridic spre lumină, văd prin cinci găurele pupitrul din studio. Iar acum, cu permisiunea voastră, aș vrea să vă pun câteva secunde din înregistrarea cu lingurița.",
       "transferQuestions": [
         {
-          "prompt": "Ce încearcă vecina să facă?",
+          "focus": "gist",
+          "prompt": "Как бы вы резюмировали радиорецензию? Укажите букву или текст варианта.\nA) Cronicarul explică de ce fotografiile transmit mai mult decât sunetele.\nB) O experiență sonoră îl cucerește pe cronicar, care propune și o îmbunătățire.\nC) O defecțiune îl obligă pe cronicar să judece expoziția după panouri.",
           "answers": [
-            "să lucreze"
+            "B",
+            "O experiență sonoră îl cucerește pe cronicar, care propune și o îmbunătățire."
+          ],
+          "format": "short",
+          "explanation": "История с наушниками уступает место впечатлениям от звуков. Автор также предлагает дополнить аудиоматериал.",
+          "evidence": [
+            "eram gata să fac din pățania asta subiectul",
+            "aș vrea să vă pun câteva secunde"
+          ]
+        },
+        {
+          "focus": "detail",
+          "prompt": "Что ударялось о край стакана в записи, напомнившей автору о буфете? Дополните цитату «Se auzea … lovind marginea unui pahar».",
+          "answers": [
+            "o linguriță"
           ],
           "frames": [
-            "Vecina încearcă {}."
+            "Se auzea {} lovind marginea unui pahar."
           ],
-          "explanation": "Основание в тексте: încearcă să lucreze"
+          "explanation": "Звон ложечки о стакан вызвал образ буфета, хотя перед слушателем была белая стена.",
+          "evidence": [
+            "o linguriță lovind marginea unui pahar",
+            "căutând cu privirea bufetul"
+          ]
         },
         {
-          "prompt": "Până la ce oră cere volum redus?",
+          "focus": "stance",
+          "prompt": "Что делает рецензент словами «Poate că n-ar strica»? Укажите букву или текст варианта.\nA) Sugerează cu tact o schimbare pentru vizitatori.\nB) Își cere scuze că n-a citit explicațiile.\nC) Pune la îndoială originea înregistrărilor.",
           "answers": [
-            "până la șase",
-            "ora șase",
-            "până la ora șase",
-            "Cere un volum redus până la ora șase",
-            "Vecina cere un volum redus până la ora șase",
-            "Vecina propune un volum mai mic până la ora șase",
-            "Propune un volum mai mic până la ora șase",
-            "Cere un volum redus până la șase"
+            "A",
+            "Sugerează cu tact o schimbare pentru vizitatori."
           ],
-          "format": "full",
-          "explanation": "Основание в тексте: până la ora șase"
+          "format": "short",
+          "explanation": "Мелкий шрифт затрудняет чтение. Осторожная формула вводит предложение озвучить пояснение.",
+          "evidence": [
+            "cu litere mărunte",
+            "să putem auzi și povestea asta în căști"
+          ]
         },
         {
-          "prompt": "Ce schimbare acceptă proprietarul?",
+          "focus": "inference",
+          "prompt": "Сколько кружков на карточке осталось целыми к концу визита? Укажите букву или текст варианта.\nA) Au rămas două cercuri întregi.\nB) Nu a rămas niciun cerc întreg.\nC) A rămas un singur cerc întreg.",
           "answers": [
-            "un volum mai mic"
+            "C",
+            "A rămas un singur cerc întreg."
           ],
-          "frames": [
-            "Proprietarul acceptă {}."
-          ],
-          "explanation": "Основание в тексте: un volum mai mic"
-        },
-        {
-          "prompt": "I-a cerut vecina oprirea muzicii pentru întreaga seară?",
-          "answers": [
-            "nu",
-            "nu i-a cerut",
-            "nu îi cere",
-            "Nu, nu i-a cerut",
-            "Nu îi cere oprirea muzicii pentru întreaga seară",
-            "Nu i-a cerut oprirea muzicii pentru întreaga seară",
-            "Vecina nu i-a cerut oprirea muzicii pentru întreaga seară",
-            "Nu, vecina nu i-a cerut oprirea muzicii pentru întreaga seară"
-          ],
-          "format": "full",
-          "explanation": "Основание в новом фрагменте: După ce a redus volumul, proprietarul a întrebat dacă schimbarea este suficientă. Vecina a confirmat că poate lucra și a precizat că nu îi cere oprirea muzicii pentru întreaga seară. Această limită a fost importantă: problema privea intervalul de lucru până la șase, nu dreptul celuilalt de a asculta muzică în general. Au convenit ca, dacă apare o nouă dificultate, să se anunțe direct printr-un mesaj scurt. Proprietarul nu a interpretat cererea ca pe o acuzație despre caracterul său. Vecina nu a adăugat presupuneri despre intenția de a deranja. Discuția s-a încheiat după verificarea efectului real, fără o dezbatere suplimentară despre cine avusese dreptate în interpretarea primei replici."
+          "format": "short",
+          "explanation": "На карточке шесть кружков, а на просвет видно пять отверстий. Один кружок остался целым.",
+          "evidence": [
+            "un cartonaș cu șase cercuri",
+            "prin cinci găurele"
+          ]
         }
       ]
     },
@@ -41171,7 +41366,12 @@
           "label": "Интонация",
           "description": "Я произнёс одну фразу с двумя интонациями, подобрал к каждой продолжение и признал, чего нельзя установить по улыбке."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Узнать продолжение рассказа",
+        "text": "Stai puțin, am găsit filmarea. Chiar înainte ca Ana să spună „Ce memorie ai!”, sora mea i-a recitat o poezie întreagă. În cadru se vede doar sora mea, iar vocea Anei se aude din spatele camerei.",
+        "prompt": "Ответьте другу вслух по-румынски. Пересмотрите предположение об адресате и тоне реплики. Объясните, что запись оставляет неясным, и по-новому сформулируйте вопрос Ане без обвинения."
+      }
     },
     "listening": {
       "title": "Два голоса в студии и загадка синего кресла",
@@ -42327,7 +42527,7 @@
       ]
     },
     "speaking": {
-      "prompt": "Клиент просит десять макетов к среде. Ваша конфиденциальная цель — сохранить четверг для другого заказа. К среде вы успеете сделать шесть макетов, остальные — к пятнице. По-румынски предложите график и критерий приёмки, не раскрывая причину ограничения. Узнайте, что клиенту важнее всего.",
+      "prompt": "Ваша карточка исполнителя. Клиент просит десять макетов к среде. К этому сроку вы успеете сделать шесть, остальные — к пятнице. Четверг нужен для другого заказа, причину ограничения не раскрывайте. По-румынски предложите график и критерий приёмки. Спросите, что клиенту важнее всего, и начните объяснять, как будете сдавать работу. В паре дайте клиенту возможность вмешаться. После перебивания откройте второй шаг и прочитайте задание исполнителя. Если занимаетесь самостоятельно, откройте его ответ в этот момент.",
       "followUps": [
         "Ce îmi puteți arăta înainte de prezentare?",
         "Cum verificăm împreună dacă machetele sunt gata de tipar?",
@@ -42337,12 +42537,12 @@
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Встречное предложение учитывает новое условие клиента и ограничение исполнителя. Для обеих партий указаны объём, срок и критерий приёмки."
+          "description": "Для обеих партий предложены объём, срок и критерий приёмки. График сохраняет свободный четверг."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Выяснен приоритет клиента. Уступка связана с ответным действием, компромисс предложен на подтверждение."
+          "description": "Выяснен приоритет клиента. После перебивания исполнитель вежливо удерживает слово, возвращается к предложению, связывает уступку со встречным действием и передаёт слово клиенту для подтверждения."
         },
         {
           "key": "clarity",
@@ -42357,108 +42557,134 @@
       ],
       "reply": {
         "button": "Открыть ответ заказчика",
-        "text": "Tocmai m-au anunțat că prezentarea s-a mutat de miercuri pe marți, la ora 16. Pentru mine contează să pot compara cele două variante de copertă în fața comisiei. Pentru celelalte opt machete pot aștepta până vineri, dar am nevoie de o garanție.",
-        "prompt": "К полудню вторника вы можете подготовить две обложки, если получите логотип до полудня понедельника. Ответьте вслух по-румынски. Учтите новый срок и интересы обеих сторон. Сделайте встречное предложение с условной уступкой, назовите объём, срок и способ проверки каждой партии. Запросите подтверждение компромисса."
-      }
+        "text": "Scuzați-mă că vă întrerup! Tocmai m-au anunțat că prezentarea s-a mutat de miercuri pe marți, la ora 16. Pentru mine contează să pot compara cele două variante de copertă în fața comisiei. Pentru celelalte opt machete pot aștepta până vineri, dar am nevoie de o garanție.",
+        "prompt": "К полудню вторника вы можете подготовить две обложки, если получите логотип до полудня понедельника. Ответьте вслух по-румынски. После перебивания вежливо удержите слово, признайте приоритет клиента и вернитесь к графику. Предложите условную уступку, назовите объём, срок и способ проверки каждой партии. Передайте слово клиенту, чтобы он подтвердил встречное действие и весь компромисс."
+      },
+      "partnerCard": "Вы клиент. Исполнителю неизвестно, что презентацию перенесли со среды на вторник, на 16 часов. Комиссии нужны две обложки для сравнения, остальные восемь макетов могут подождать до пятницы при гарантии сдачи. Логотип вы можете отправить в понедельник к 11 часам. Дождитесь вопроса о приоритете и перебейте исполнителя, когда он начнёт объяснять порядок сдачи. Сообщите о переносе и нуждах комиссии. Срок отправки логотипа назовите только в ответ на условие исполнителя, когда вам передадут слово. Подтвердите договорённость или уточните, какой гарантии не хватает."
     },
     "listening": {
-      "title": "Слушаем: Переговоры: объём, срок, критерий и уступка",
-      "script": "O traducătoare primește o cerere pentru douăzeci de pagini până vineri. Ea poate verifica atent doar douăsprezece în acel interval. Clientul spune că primele opt sunt urgente, iar restul pot aștepta. Traducătoarea propune livrarea celor opt pagini joi și a celorlalte în săptămâna următoare. Clarifică faptul că prima livrare va fi o versiune verificată, nu un simplu proiect. Clientul acceptă și cere un rezumat scris. Mesajul final include numărul paginilor, datele, formatul și persoana care va transmite observațiile. Cele două părți au negociat volumul și calendarul fără să promită o verificare imposibilă. În rezumat au precizat că ordinea paginilor urgente va fi păstrată și că schimbarea acestei priorități trebuie anunțată înainte de miercuri la prânz. Traducătoarea a explicat de ce poate verifica douăsprezece pagini, dar livrează inițial opt: celelalte patru din capacitatea ei sunt rezervate corecturilor după observațiile clientului. Clientul a acceptat această rezervă, fără să o trateze ca pe o promisiune de patru pagini suplimentare. Pentru restul materialului vor confirma data exactă după evaluarea terminologiei. Versiunile trimise vor avea numere și date în titlu. Astfel, un mesaj de acceptare poate fi legat de un document precis, nu de oricare dintre fișierele schimbate pe parcurs.",
-      "transferScript": "Un participant solicită o compensație după anularea unui atelier. Organizatoarea explică variantele disponibile: participarea la o ediție viitoare sau un voucher pentru alt curs. Participantul spune că nu cunoaște încă programul viitor și întreabă până când poate alege. Organizatoarea confirmă o perioadă de treizeci de zile și trimite condițiile în scris. El nu acceptă pe loc, dar confirmă primirea informațiilor. În rezumat, organizatoarea nu scrie că au încheiat un acord; notează că decizia este în așteptare. Diferența dintre primirea unei oferte și acceptarea ei rămâne astfel explicită. Condițiile scrise precizau că voucherul poate fi folosit de participant sau transferat unei persoane numite de el. Participantul a întrebat dacă transferul modifică termenul de alegere. Organizatoarea a răspuns că cele treizeci de zile rămân aceleași și că numele nou trebuie comunicat în interiorul acelui interval. El a cerut să primească și calendarul estimat al ediției viitoare. Această solicitare nu a fost notată ca alegere a variantei respective. În evidență au rămas două lucruri distincte: informațiile trimise și decizia necomunicată încă. Organizatoarea va trimite o singură reamintire înainte de expirarea perioadei, fără să presupună că lipsa unui răspuns înseamnă acceptarea automată a unui voucher.",
+      "title": "Переговоры о каталоге и отчёт о договорённости с хором",
+      "pace": "brisk",
+      "script": "Irina: Avem optsprezece fotografii pentru catalog. Aș vrea să le trimit pe toate la tipar vineri, cu numele oamenilor în dreptul fiecărei imagini.\nPaul: Irina, eu pot confirma numele pentru zece fotografii până joi. Pentru restul trebuie să stau de vorbă cu foștii membri ai trupei, care se întorc duminică.\nLidia: Dar dacă punem doar anul spectacolului?\nIrina: Anul îl avem pe afiș, Lidia. Cititorii ne-au scris tocmai pentru că vor să știe cine apare pe scenă.\nPaul: Atunci hai să alegem zece pentru ediția de acum.\nLidia: O clipă, Paul, tipografia ne-a trimis între timp o mostră. Uitați, ultima filă e prinsă cu două cleme. O putem adăuga separat, chiar înainte de lansare.\nIrina: Și câte fotografii încap pe filă fără să micșorăm literele?\nLidia: Patru pe fiecare parte. Dacă primesc textele luni la prânz, până marți seara pot aduce filele la redacție.\nPaul: Luni la zece vă dau lista completă. Dar cine compară numele cu fotografiile înainte să plece fila la tipar?\nIrina: Mă ocup eu. Îmi retrag cererea de a trimite totul vineri. Atunci pleacă doar paginile verificate de Paul. Lidia, te rog să-mi lași mostra, vreau să văd cum se deschide catalogul cu fila prinsă în cleme.",
       "questions": [
         {
-          "prompt": "Câte pagini erau cerute inițial?",
+          "focus": "gist",
+          "prompt": "О чём договорились при подготовке каталога? Укажите букву или текст варианта.\nA) Redacția amână tipărirea întregului catalog până la întoarcerea trupei.\nB) Redacția publică o selecție și renunță la imaginile neverificate.\nC) Redacția împarte lucrarea în două etape pentru a păstra toate fotografiile cu nume.",
           "answers": [
-            "douăzeci"
+            "C",
+            "Redacția împarte lucrarea în două etape pentru a păstra toate fotografiile cu nume."
           ],
-          "frames": [
-            "Inițial erau cerute {} de pagini."
-          ],
-          "explanation": "Основание в тексте: douăzeci de pagini"
+          "format": "short",
+          "explanation": "К пятнице готовы основные страницы. Отдельный лист позволяет позже включить остальные снимки с подписями.",
+          "evidence": [
+            "optsprezece fotografii",
+            "Atunci pleacă doar paginile verificate de Paul",
+            "O putem adăuga separat, chiar înainte de lansare"
+          ]
         },
         {
-          "prompt": "Câte sunt urgente?",
+          "focus": "speaker",
+          "prompt": "Кто сначала требует отправить всё в пятницу, а затем сам снимает это требование?",
           "answers": [
-            "opt"
+            "Irina"
           ],
           "frames": [
-            "{} pagini sunt urgente.",
-            "Primele {} pagini sunt urgente."
+            "{} își schimbă poziția."
           ],
-          "explanation": "Основание в тексте: primele opt"
+          "explanation": "В начале Паул обращается к Ирине в ответ на её просьбу. В конце именно она берёт на себя сверку и меняет срок для части снимков.",
+          "evidence": [
+            "Aș vrea să le trimit pe toate",
+            "Îmi retrag cererea"
+          ]
         },
         {
-          "prompt": "Când vor fi livrate cele urgente?",
+          "focus": "speaker",
+          "prompt": "Кто предложил ограничить нынешнее издание десятью снимками, прежде чем Лидия показала образец?",
           "answers": [
-            "joi"
+            "Paul"
           ],
           "frames": [
-            "Cele urgente vor fi livrate {}."
+            "{} a propus să aleagă doar zece fotografii."
           ],
-          "explanation": "Основание в тексте: cele opt pagini joi"
+          "explanation": "Лидия прерывает Паула по имени сразу после его предложения сократить подборку.",
+          "evidence": [
+            "hai să alegem zece",
+            "O clipă, Paul"
+          ]
         },
         {
-          "prompt": "Pentru ce sunt rezervate celelalte patru pagini din capacitatea de verificare?",
+          "focus": "condition",
+          "prompt": "К какому сроку Лидия должна получить тексты? Ответьте кратко словами записи, указав день и часть дня.",
           "answers": [
-            "pentru corecturi",
-            "pentru corecturile după observațiile clientului",
-            "corecturilor după observațiile clientului",
-            "Sunt rezervate pentru corecturi",
-            "Celelalte patru pagini sunt rezervate pentru corecturi",
-            "Celelalte patru pagini sunt rezervate pentru corecturile după observațiile clientului",
-            "Celelalte patru din capacitatea ei sunt rezervate corecturilor după observațiile clientului"
+            "luni la prânz",
+            "până luni la prânz",
+            "luni la amiază"
           ],
-          "format": "full",
-          "explanation": "Основание в новом фрагменте: În rezumat au precizat că ordinea paginilor urgente va fi păstrată și că schimbarea acestei priorități trebuie anunțată înainte de miercuri la prânz. Traducătoarea a explicat de ce poate verifica douăsprezece pagini, dar livrează inițial opt: celelalte patru din capacitatea ei sunt rezervate corecturilor după observațiile clientului. Clientul a acceptat această rezervă, fără să o trateze ca pe o promisiune de patru pagini suplimentare. Pentru restul materialului vor confirma data exactă după evaluarea terminologiei. Versiunile trimise vor avea numere și date în titlu. Astfel, un mesaj de acceptare poate fi legat de un document precis, nu de oricare dintre fișierele schimbate pe parcurs."
+          "format": "short",
+          "explanation": "В понедельник в десять Паул обещает список. Лидия ждёт проверенные тексты к полудню.",
+          "evidence": [
+            "Dacă primesc textele luni la prânz"
+          ]
         }
       ],
+      "transferPace": "normal",
+      "transferScript": "Vă las aici, pentru colegii care au lipsit de la repetiție, câteva lămuriri despre concertul comun. La început mi s-a părut cam îndrăzneț să le cerem celor din corul de copii să cânte alături de noi tot programul. Dirijoarea lor mi-a amintit însă că știau deja cântecele din prima parte. Am trecut împreună prin partituri și am descoperit că, în două piese, copiii învățaseră altă versiune a refrenului. Ce facem, îi punem să uite într-o săptămână ce au repetat o iarnă întreagă? Le-am propus să cânte singuri prima strofă, iar noi să intrăm abia la refren, pe melodia lor. Am încercat azi, mai întâi cu un grup restrâns, apoi cu toată lumea. Din spatele sălii, vocile mici se auzeau limpede până intra pianul. La a doua încercare, pianistul a închis capacul și abia atunci am putut desluși toate cuvintele. Pentru partea a doua rămâne cum stabiliserăm în martie. Copiii se retrag după pauză, iar noi cântăm cele patru piese noi. Pe partiturile din dosar am încercuit cu albastru toate intrările comune. Pe partitura ultimei piese dinaintea pauzei n-o să găsiți nicio urmă de albastru. Vă rog să aduceți și creioane mâine, fiindcă mai avem de notat unde respirăm.",
       "transferQuestions": [
         {
-          "prompt": "Câte variante oferă?",
+          "focus": "gist",
+          "prompt": "Зачем руководитель оставляет сообщение? Укажите букву или текст варианта.\nA) Le explică absenților cum vor cânta cele două coruri după proba de azi.\nB) Le cere colegilor să decidă dacă mai invită corul de copii.\nC) Anunță schimbarea repertoriului de după pauză.",
           "answers": [
-            "două"
+            "A",
+            "Le explică absenților cum vor cânta cele două coruri după proba de azi."
           ],
-          "frames": [
-            "Oferă {} variante."
-          ],
-          "explanation": "Основание в тексте: ediție viitoare sau voucher"
+          "format": "short",
+          "explanation": "Сообщение помогает пропустившим репетицию восстановить договорённость и прочитать пометки в нотах.",
+          "evidence": [
+            "pentru colegii care au lipsit",
+            "am încercuit cu albastru toate intrările comune"
+          ]
         },
         {
-          "prompt": "Cât timp are pentru alegere?",
+          "focus": "inference",
+          "prompt": "Какой вывод можно сделать о последней пьесе перед перерывом? Укажите букву или текст варианта.\nA) Copiii și adulții încep piesa împreună.\nB) Nu e prevăzută nicio intrare comună a celor două coruri.\nC) Cele două coruri intră împreună numai la refren.",
           "answers": [
-            "treizeci de zile"
+            "B",
+            "Nu e prevăzută nicio intrare comună a celor două coruri."
           ],
-          "frames": [
-            "Are {} pentru alegere.",
-            "Are {} la dispoziție pentru a alege."
-          ],
-          "explanation": "Основание в тексте: treizeci de zile"
+          "format": "short",
+          "explanation": "Все совместные вступления обведены синим, а на этой странице синего нет. Кто именно поёт, из этого не следует.",
+          "evidence": [
+            "toate intrările comune",
+            "n-o să găsiți nicio urmă de albastru"
+          ]
         },
         {
-          "prompt": "Ce confirmă participantul?",
+          "focus": "detail",
+          "prompt": "Что сделал пианист при второй попытке? Закончите словами записи «pianistul …» до și.",
           "answers": [
-            "primirea informațiilor"
+            "a închis capacul"
           ],
           "frames": [
-            "Participantul confirmă {}."
+            "Pianistul {}."
           ],
-          "explanation": "Основание в тексте: primirea informațiilor"
+          "explanation": "Пианист закрыл крышку, и в конце зала стали различимы слова.",
+          "evidence": [
+            "pianistul a închis capacul"
+          ]
         },
         {
-          "prompt": "Se modifică termenul de alegere dacă voucherul este transferat?",
+          "focus": "stance",
+          "prompt": "Как руководитель относится к тому, чтобы дети переучили припев? Укажите букву или текст варианта.\nA) Consideră că ar fi un exercițiu util înainte de concert.\nB) Ar accepta schimbarea dacă pianistul ar conduce repetiția.\nC) I se pare nedrept să le ceară asta și preferă să se adapteze adulții.",
           "answers": [
-            "nu",
-            "nu se modifică",
-            "rămâne același",
-            "Cele treizeci de zile rămân aceleași",
-            "Nu, nu se modifică",
-            "Termenul nu se modifică",
-            "Termenul de alegere nu se modifică",
-            "Nu, termenul de alegere nu se modifică",
-            "Termenul de alegere rămâne același"
+            "C",
+            "I se pare nedrept să le ceară asta și preferă să se adapteze adulții."
           ],
-          "format": "full",
-          "explanation": "Основание в новом фрагменте: Condițiile scrise precizau că voucherul poate fi folosit de participant sau transferat unei persoane numite de el. Participantul a întrebat dacă transferul modifică termenul de alegere. Organizatoarea a răspuns că cele treizeci de zile rămân aceleași și că numele nou trebuie comunicat în interiorul acelui interval. El a cerut să primească și calendarul estimat al ediției viitoare. Această solicitare nu a fost notată ca alegere a variantei respective. În evidență au rămas două lucruri distincte: informațiile trimise și decizia necomunicată încă. Organizatoarea va trimite o singură reamintire înainte de expirarea perioadei, fără să presupună că lipsa unui răspuns înseamnă acceptarea automată a unui voucher."
+          "format": "short",
+          "explanation": "Риторический вопрос подчёркивает несоразмерность сроков, а взрослые предлагают сами подстроиться под детскую версию.",
+          "evidence": [
+            "ce au repetat o iarnă întreagă",
+            "pe melodia lor"
+          ]
         }
       ]
     },
@@ -43993,34 +44219,40 @@
       ]
     },
     "speaking": {
-      "prompt": "Позвоните в прокат. Вы оплатили два микрофона, а в коробке один. По-румынски сообщите номер заказа, опишите расхождение, назовите доказательство и попросите решить вопрос до начала концерта. Уточните, как получите подтверждение.",
+      "prompt": "Позвоните по-румынски в прокат. В квитанции по оплаченному заказу № 38 указаны два микрофона, а в коробке один. Концерт начнётся в 19 часов, к 18 часам оба микрофона нужны на проверке звука. Назовите заказ, объясните расхождение, сошлитесь на доказательство и попросите решить вопрос в срок. Уточните, как получите подтверждение.",
       "followUps": [
-        "Чем подтвердите, что оплатили два микрофона?",
-        "К какому часу нужен второй?",
-        "Что вас устроит, если курьер не успеет?"
+        "Ca să găsesc comanda, îmi spuneți ce număr apare pe chitanță și câte microfoane sunt trecute acolo?",
+        "De ce nu v-ar ajuta o livrare cu un sfert de oră înainte de concert?",
+        "Ce detalii doriți să includem în confirmarea pe care v-o trimitem?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Сотрудник слышит номер заказа, факт недостачи, подтверждение и просьбу со сроком."
+          "description": "Названы номер заказа, количество по квитанции и фактическое количество микрофонов."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "При задержке курьера вежливо согласован запасной вариант и способ подтверждения."
+          "description": "Согласован запасной способ получения к проверке звука, запрошено подтверждение."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "Слушателю ясно, чем срок для проверки звука отличается от времени концерта."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "Вежливая просьба и уточняющий вопрос сохраняют обращение на «вы»."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Узнать ответ проката",
+        "text": "Curierul poate ajunge cel mai devreme la 18 și 20. Avem însă un microfon identic la punctul de lângă sala de concert, la două minute de mers pe jos. Îl putem rezerva până la 17 și 45.",
+        "prompt": "Ответьте сотруднику вслух по-румынски. Объясните, почему срок доставки не подходит, договоритесь о другом способе получения до проверки звука и запросите подтверждение с нужными деталями."
+      },
+      "model": "Bună ziua! Vă sun în legătură cu rezervarea numărul 52. Am cerut o sală cu proiector, dar în confirmare apare o sală fără proiector. Ați putea verifica cererea inițială și găsi o sală potrivită până mâine la prânz? Cum îmi veți confirma schimbarea?"
     },
     "listening": {
       "title": "Слушаем: Официальное письмо, запрос и претензия",
@@ -45566,34 +45798,40 @@
       ]
     },
     "speaking": {
-      "prompt": "На школьных дебатах обоснуйте по-румынски, стоит ли заменить один урок в месяц экскурсией. Разверните два довода с примерами, ответьте на возражение о пропущенном материале и уточните границы вывода.",
+      "prompt": "На школьных дебатах за две минуты обоснуйте по-румынски, стоит ли заменить один урок в месяц экскурсией. Выберите предмет и место экскурсии, разверните два довода с примерами и обозначьте переход между ними. Ответьте на возражение о пропущенном материале и уточните границы вывода.",
       "followUps": [
-        "Что даёт экскурсия именно по вашему предмету?",
-        "Как наверстать пропущенную тему?",
-        "При каком условии вы измените рекомендацию?"
+        "Ce ar putea înțelege elevii la fața locului mai bine decât în clasă?",
+        "Prin ce se deosebește al doilea argument de primul în exemplele pe care le-ați dat?",
+        "Cum ați verifica dacă elevii au înțeles tema prevăzută pentru ora respectivă?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Два довода подкреплены примерами и ведут к условному выводу."
+          "description": "У каждого из двух доводов есть свой пример по выбранному предмету."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Ответ на возражение учитывает время, нужное для изучения темы."
+          "description": "В ответе на возражение учтены дорога, доступность второго урока и освоение темы."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "Слышны переход от первого довода ко второму и связь вывода с обоими."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "Причина, уступка и условие выражены связками, которые точно передают отношения между мыслями."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Выслушать завуча",
+        "text": "Am cronometrat drumul până la locul propus. Drumul dus-întors durează cât o oră de curs. Profesorul de la ora următoare își poate ceda ora doar o dată pe semestru.",
+        "prompt": "Ответьте завучу вслух по-румынски. Объясните, что меняет время в пути. Пересмотрите частоту, место или формат занятий и свяжите итоговую рекомендацию с обоими доводами и учебной программой."
+      },
+      "model": "Aș păstra clubul de lectură. În primul rând, exersăm argumentarea când apărăm un personaj. În plus, descoperim autori noi, de pildă prin recomandările colegilor. Deși pregătirea ia timp, putem discuta și povestiri scurte. Aș continua, așadar, cu condiția să alegem texte pe care le putem citi cu toții."
     },
     "listening": {
       "title": "Слушаем: Эссе: абзац, связность и редактура в три прохода",
@@ -47230,9 +47468,9 @@
     "speaking": {
       "prompt": "Владельцы собак хотят открыть площадку с семи утра, соседи просят ждать до девяти из-за шума. Обе стороны согласны закрывать её в восемь вечера. Своими словами представьте по-румынски обе позиции управляющей дома. Укажите, чего вы пока не знаете, и предложите проверку.",
       "followUps": [
-        "В чём стороны уже согласны?",
-        "Кому принадлежит аргумент о шуме?",
-        "Каких данных не хватает для выбора времени открытия?"
+        "Cum ați prezenta cererea celor cu câini fără să le atribuiți motive pe care nu le-au invocat?",
+        "Ce punct pot trece deja în procesul-verbal ca fiind acceptat de ambele părți?",
+        "Cum deosebim ce spun vecinii despre zgomot de ceea ce am verificat noi?"
       ],
       "rubric": [
         {
@@ -47255,101 +47493,153 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Получить уточнение управляющей",
+        "text": "Am aflat că între șapte și opt se descarcă marfă chiar lângă teren. Vecinii aud zgomotul din apartamente, dar nu văd curtea. Cum aflăm ce anume îi deranjează?",
+        "prompt": "Ответьте управляющей вслух по-румынски. Отделите новый факт от предположений об источнике шума. Измените способ проверки так, чтобы различить два возможных источника, и уточните, что пока можно согласовать с обеими сторонами."
+      }
     },
     "listening": {
-      "title": "Слушаем: Письменный синтез двух источников и медиация",
-      "script": "Două articole discută deschiderea unui centru de cartier. Primul analizează costurile de funcționare, iar al doilea descrie nevoile locuitorilor. La început, un cursant spune că autorii se contrazic. După recitire, observă că niciunul nu respinge centrul: primul cere un buget realist, al doilea cere acces seara. În sinteză, cursantul organizează informațiile pe criterii și marchează ce lipsește: numărul estimat al utilizatorilor. Nu inventează acest număr pentru a închide argumentul. Concluzia sa spune că cele două perspective pot fi combinate, dar decizia cere încă o estimare a cererii. Pentru tabelul de sinteză, cursantul a ales trei rubrici: resurse, acces și informații lipsă. A pus în aceeași rubrică observațiile comparabile, chiar dacă veneau din articole diferite. Colega sa a propus să rezume întâi întregul prim articol, apoi întregul al doilea. El a explicat că această ordine ar repeta subiectele și ar ascunde complementaritatea criteriilor. Au păstrat totuși numele sursei lângă fiecare afirmație, pentru ca cititorul să poată verifica proveniența. Când au ajuns la numărul utilizatorilor, au lăsat celula necompletată și au formulat întrebarea necesară unei estimări. Nu au folosit o medie din alt cartier drept dovadă despre acest centru. Acea comparație ar fi putut orienta cercetarea, nu înlocui informația absentă.",
-      "transferScript": "O mediatoare ascultă două persoane care descriu un eveniment dintr-o sală comună. Una spune că muzica a început la șapte, cealaltă că la opt era prea puternică. Mediatoarea observă că afirmațiile nu sunt incompatibile: privesc momente și aspecte diferite. Le cere să distingă ora începerii de momentul în care volumul a devenit deranjant. În rezumat, păstrează ambele observații și nu atribuie niciuneia intenția de a exagera. Pentru următorul eveniment, propune o oră de verificare a volumului și o persoană de contact. Astfel, sinteza informațiilor conduce la o măsură concretă, fără un verdict inventat asupra trecutului. Una dintre persoane avea un mesaj trimis la șapte și jumătate, dar acesta arăta doar că evenimentul începuse, nu nivelul sunetului în toate camerele. Cealaltă nu făcuse o înregistrare, ci relata experiența din locuința ei. Mediatoarea a păstrat ambele limite și nu a cerut unui singur document să răspundă la toate întrebările. Pentru viitor, persoana de contact va verifica volumul după primele treizeci de minute și va putea primi mesaje de la vecini. Organizatorii au acceptat procedura, fără să recunoască prin aceasta fiecare interpretare a serii trecute. Rezumatul a separat acordul asupra noii măsuri de dezacordurile privind trecutul. Participanții l-au citit și au putut cere corectarea atribuirilor.",
+      "title": "Как сопоставить два источника и передать их выводы читателю",
+      "pace": "normal",
+      "script": "Imaginați-vă că redactați pentru revista școlii o notă despre biblioteca de cartier. Aveți pe masă două documente și loc pentru cinci rânduri. Cum alegeți ce păstrați? Începeți prin a scrie pe o foaie întrebarea la care vreți să răspundeți. De pildă, în ce măsură folosesc elevii sala de lectură după ore? Luați întâi registrul de la intrare. Pentru luna mai apar acolo nouăzeci de vizite ale elevilor după ora două. Subliniați cuvântul „vizite”. Un elev care vine în trei zile diferite apare de trei ori. Treceți acum la al doilea document, un chestionar completat în iunie de treizeci de elevi din aceeași școală. Douăzeci spun că preferă să citească acasă. Un coleg a pus între cele două constatări cuvântul „totuși”. Eu l-aș ruga să explice ce anume i se pare surprinzător. De exemplu, pot să prefer fotoliul de acasă și să vin la bibliotecă atunci când lucrez cu un coleg. În ciornă, trasați două coloane. În stânga notați ce s-a observat, în dreapta ce declară elevii. Lângă fiecare cifră treceți luna și sursa. Abia acum recitiți întrebarea de la început. Dacă vă lipsește o informație, lăsați un rând pentru ea. Acolo puteți formula o întrebare pentru bibliotecară.",
       "questions": [
         {
-          "prompt": "Ce analizează primul articol?",
+          "focus": "gist",
+          "prompt": "После первого прослушивания выберите резюме лекции. При повторном отметьте в конспекте две детали, которые его подтверждают. Укажите букву или текст варианта.\nA) Autorul explică de ce un sondaj recent ar trebui să înlocuiască registrul.\nB) Autorul arată cum să comparăm surse diferite pornind de la o întrebare comună.\nC) Autorul propune să estimăm numărul de cititori pe baza preferințelor declarate.",
           "answers": [
-            "costurile de funcționare"
+            "B",
+            "Autorul arată cum să comparăm surse diferite pornind de la o întrebare comună."
           ],
-          "frames": [
-            "Primul articol analizează {}."
-          ],
-          "explanation": "Основание в тексте: costurile de funcționare"
+          "format": "short",
+          "explanation": "Лектор начинает с общего вопроса, затем предлагает разнести наблюдения и ответы школьников по разным колонкам.",
+          "evidence": [
+            "întrebarea la care vreți să răspundeți",
+            "ce s-a observat, în dreapta ce declară elevii"
+          ]
         },
         {
-          "prompt": "Ce acces cere al doilea?",
+          "focus": "detail",
+          "prompt": "Сколько школьников заполнили анкету? Ответьте кратко числом.",
           "answers": [
-            "acces seara"
+            "treizeci",
+            "30",
+            "treizeci de elevi",
+            "30 de elevi"
           ],
-          "frames": [
-            "Al doilea cere {}."
-          ],
-          "explanation": "Основание в тексте: acces seara"
+          "format": "short",
+          "explanation": "Тридцать — все опрошенные. Двадцать из них предпочитают читать дома.",
+          "evidence": [
+            "completat în iunie de treizeci de elevi"
+          ]
         },
         {
-          "prompt": "Ce număr lipsește?",
+          "focus": "inference",
+          "prompt": "Предположим, что пример лектора с повторными визитами относится к одному из учеников в майском журнале. Сколько разных учеников могли посетить зал в мае после 14 часов? Выберите точный максимум. Укажите букву или текст варианта.\nA) Maximum optzeci și opt.\nB) Maximum optzeci și nouă.\nC) Maximum nouăzeci.",
           "answers": [
-            "numărul estimat al utilizatorilor"
+            "A",
+            "Maximum optzeci și opt."
           ],
-          "frames": [
-            "Lipsește {}."
-          ],
-          "explanation": "Основание в тексте: numărul estimat al utilizatorilor"
+          "format": "short",
+          "explanation": "Три записи относятся к одному человеку. Даже если все остальные 87 принадлежат разным людям, получится максимум 88.",
+          "evidence": [
+            "nouăzeci de vizite",
+            "apare de trei ori"
+          ]
         },
         {
-          "prompt": "Cum se numeau cele trei rubrici ale tabelului?",
+          "focus": "reason",
+          "prompt": "Какое слово из черновика побуждает лектора спросить, почему коллега видит противоречие? Ответьте одним словом.",
           "answers": [
-            "resurse, acces și informații lipsă",
-            "resurse acces informații lipsă",
-            "Cele trei rubrici se numeau resurse, acces și informații lipsă",
-            "Se numeau resurse, acces și informații lipsă",
-            "Rubricile erau resurse, acces și informații lipsă",
-            "Pentru tabelul de sinteză, cursantul a ales trei rubrici: resurse, acces și informații lipsă"
+            "totuși"
           ],
-          "format": "full",
-          "explanation": "Основание в новом фрагменте: Pentru tabelul de sinteză, cursantul a ales trei rubrici: resurse, acces și informații lipsă. A pus în aceeași rubrică observațiile comparabile, chiar dacă veneau din articole diferite. Colega sa a propus să rezume întâi întregul prim articol, apoi întregul al doilea. El a explicat că această ordine ar repeta subiectele și ar ascunde complementaritatea criteriilor. Au păstrat totuși numele sursei lângă fiecare afirmație, pentru ca cititorul să poată verifica proveniența. Când au ajuns la numărul utilizatorilor, au lăsat celula necompletată și au formulat întrebarea necesară unei estimări. Nu au folosit o medie din alt cartier drept dovadă despre acest centru. Acea comparație ar fi putut orienta cercetarea, nu înlocui informația absentă."
+          "format": "short",
+          "explanation": "Связка totuși предполагает неожиданное расхождение. Любовь к домашнему чтению вполне совместима с работой в библиотеке.",
+          "evidence": [
+            "cuvântul „totuși”",
+            "ce anume i se pare surprinzător"
+          ]
         }
       ],
+      "transferPace": "brisk",
+      "transferScript": "Oana: Matei, am de trimis părinților un mesaj despre grădina școlii. În jurnalul clasei scrie că am cules mai puține roșii anul acesta, iar echipa de grădinărit spune că recolta a fost mai bogată. Pe cine să cred?\nMatei: Citește-mi, te rog, rândul din jurnal, Oana. Poate găsim acolo un indiciu.\nOana: Anul trecut am umplut douăsprezece lăzi, anul acesta doar nouă. Și uite o fotografie cu toate cele nouă lăzi lângă magazie.\nMatei: Le recunosc, sunt cele adânci pe care le-am adus eu în primăvară. Cele vechi erau cam pe jumătate cât astea. Ce a trecut echipa în tabel?\nOana: Anul trecut, șaizeci de kilograme. Acum, șaptezeci și două. În ambele cazuri au cântărit roșiile fără lăzi.\nMatei: Atunci aș evita titlul tău cu recolta slabă. Înțeleg de ce te-ai luat după jurnal, dar părinții care au fost la cules o să ne întrebe unde au dispărut roșiile.\nOana: Bine că n-am trimis mesajul. Pun greutatea din fiecare an și explic într-o propoziție ce s-a schimbat la ambalaj.\nMatei: Iar fotografia?\nOana: O păstrez. Îi cer învățătoarei și una de anul trecut, ca să se vadă diferența. Dacă nu o găsește, pun lângă o ladă nouă singura ladă veche pe care o mai avem și fac eu poza.",
       "transferQuestions": [
         {
-          "prompt": "La ce oră ar fi început muzica?",
+          "focus": "gist",
+          "prompt": "Что собеседники решают сообщить родителям? Укажите букву или текст варианта.\nA) Vor prezenta numai observația clasei până la o nouă cântărire.\nB) Vor atribui diferența de greutate lemnului din care sunt făcute lăzile.\nC) Vor compara recoltele după greutate și vor explica de ce diferă numărul de lăzi.",
           "answers": [
-            "la șapte"
+            "C",
+            "Vor compara recoltele după greutate și vor explica de ce diferă numărul de lăzi."
           ],
-          "frames": [
-            "Muzica ar fi început {}."
-          ],
-          "explanation": "Основание в тексте: a început la șapte"
+          "format": "short",
+          "explanation": "Оана сопоставляет два способа учёта и решает пояснить читателям, почему число ящиков вводит в заблуждение.",
+          "evidence": [
+            "Pe cine să cred",
+            "Pun greutatea din fiecare an"
+          ]
         },
         {
-          "prompt": "La ce oră era prea puternică?",
+          "focus": "stance",
+          "prompt": "Как Матей реагирует на первую версию заголовка? Укажите букву или текст варианта.\nA) O consideră o exagerare intenționată și îi reproșează Oanei neatenția.\nB) Îi înțelege raționamentul, dar îi recomandă cu tact să schimbe titlul.\nC) O susține și propune să nu mai citeze tabelul.",
           "answers": [
-            "la opt"
+            "B",
+            "Îi înțelege raționamentul, dar îi recomandă cu tact să schimbe titlul."
           ],
-          "frames": [
-            "Muzica era prea puternică {}."
-          ],
-          "explanation": "Основание в тексте: la opt era prea puternică"
+          "format": "short",
+          "explanation": "Условное наклонение смягчает возражение, а вторая фраза признаёт логику Оаны.",
+          "evidence": [
+            "aș evita titlul tău",
+            "Înțeleg de ce te-ai luat după jurnal"
+          ]
         },
         {
-          "prompt": "Ce persoană propune pentru viitor?",
+          "focus": "condition",
+          "prompt": "При каком условии придётся сделать новый снимок? Дополните фразу из записи «Dacă …, pun lângă o ladă nouă…».",
           "answers": [
-            "o persoană de contact"
+            "nu o găsește",
+            "n-o găsește"
           ],
           "frames": [
-            "Mediatoarea propune {}.",
-            "Propune {}."
+            "Dacă {}, Oana face poza."
           ],
-          "explanation": "Основание в тексте: o persoană de contact"
+          "explanation": "Местоимение o отсылает к прошлогодней фотографии, которую Оана попросит у учительницы.",
+          "evidence": [
+            "Dacă nu o găsește"
+          ]
         },
         {
-          "prompt": "După cât timp va fi verificat volumul la evenimentul viitor?",
+          "focus": "speaker",
+          "prompt": "Кто привёз весной глубокие ящики?",
           "answers": [
-            "după treizeci de minute",
-            "după 30 de minute"
+            "Matei"
           ],
           "frames": [
-            "Volumul va fi verificat {}."
+            "{} a adus lăzile adânci."
           ],
-          "explanation": "Основание в новом фрагменте: Una dintre persoane avea un mesaj trimis la șapte și jumătate, dar acesta arăta doar că evenimentul începuse, nu nivelul sunetului în toate camerele. Cealaltă nu făcuse o înregistrare, ci relata experiența din locuința ei. Mediatoarea a păstrat ambele limite și nu a cerut unui singur document să răspundă la toate întrebările. Pentru viitor, persoana de contact va verifica volumul după primele treizeci de minute și va putea primi mesaje de la vecini. Organizatorii au acceptat procedura, fără să recunoască prin aceasta fiecare interpretare a serii trecute. Rezumatul a separat acordul asupra noii măsuri de dezacordurile privind trecutul. Participanții l-au citit și au putut cere corectarea atribuirilor."
+          "explanation": "Матей просит Оану прочитать запись и после её ответа узнаёт ящики, которые сам привёз.",
+          "evidence": [
+            "Citește-mi, te rog, rândul din jurnal, Oana",
+            "le-am adus eu în primăvară"
+          ]
         }
-      ]
+      ],
+      "lecture": {
+        "prompt": "Прослушайте мини-лекцию без расшифровки. Запишите общий вопрос и по каждому источнику отметьте месяц, числа и что именно считали. По своим пометам перескажите лекцию по-румынски в трёх шагах. В конце укажите, что ещё стоит уточнить.",
+        "keywords": [
+          "sala de lectură",
+          "registrul",
+          "vizite",
+          "chestionar",
+          "preferințe",
+          "sursa"
+        ],
+        "outline": [
+          "Formulează întrebarea despre folosirea sălii după ore.",
+          "Compară vizitele din mai cu preferințele declarate în iunie, precizând sursa fiecărei cifre.",
+          "Explică de ce datele pot fi compatibile și întreabă câți elevi diferiți au venit în mai după ora 14."
+        ]
+      }
     },
     "sourceIds": [
       "ubb-b2",
@@ -48757,11 +49047,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Опишите профессиональный опыт, различая присутствие, помощь, руководство и завершённый результат.",
+      "prompt": "На собеседовании расскажите по-румынски за две минуты о подготовке каталога. Вы присутствовали на заседании редакции, помогли фотографу отобрать снимки, руководили двумя стажёрами и завершили проверку подписей. Разграничьте свои роли и предложите, за какую часть следующего выпуска готовы отвечать.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "La ședință ați asistat la discuții sau ați și luat decizii? Dați-mi un exemplu.",
+        "În ce a constat ajutorul oferit fotografului și cine a condus echipa de stagiari?",
+        "Ce ați dus la bun sfârșit personal și cum putem verifica rezultatul?"
       ],
       "rubric": [
         {
@@ -48784,7 +49074,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Узнать условия следующего выпуска",
+        "text": "La numărul următor fotograful va lucra singur, iar cei doi stagiari vor coordona fiecare câte o echipă. Ne lipsește cineva care să verifice materialele ambelor echipe înainte de tipar.",
+        "prompt": "Ответьте вслух по-румынски. Уточните свою будущую роль с учётом новых обязанностей стажёров. Предложите способ проверки и поясните, какой завершённый этап прошлого выпуска подтверждает ваш опыт."
+      }
     },
     "listening": {
       "title": "Слушаем: Лексическая точность и ложные друзья",
@@ -50346,11 +50641,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Опишите проект, используя проверенные слова одной семьи для процесса, исполнителя, результата и свойства.",
+      "prompt": "За две минуты представьте коллегам по-румынски проект книжной ярмарки. Координатор распределил стенды по темам и подготовил план зала. Объясните, как шла подготовка, кто за неё отвечал, что получилось и по какому признаку вы оценили порядок в зале. Используйте родственные слова от a organiza в разных ролях. Предложите, как встретить первых гостей.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Cine s-a ocupat de organizarea târgului și ce a făcut concret?",
+        "Spui că sala e bine organizată. Cum îmi dau seama de asta de la intrare?",
+        "Ce le arătăm vizitatorilor ca să găsească repede cărțile pentru copii?"
       ],
       "rubric": [
         {
@@ -50373,7 +50668,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Выслушать координатора",
+        "text": "Ni s-a mai dat o sală, dar se intră în ea doar din curte. Toate editurile pentru copii se mută acolo, iar planul e deja tipărit.",
+        "prompt": "Вслух по-румынски пересмотрите встречу гостей. Распределите обязанности, объясните, как исправить план и по каким признакам вы поймёте, что посетители находят второй зал."
+      }
     },
     "listening": {
       "title": "Слушаем: Словообразование: семья слова без механических догадок",
@@ -51877,34 +52177,40 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Напишите конкретную обратную связь: наблюдение, влияние, признанное достижение и запрос на изменение.",
+      "prompt": "На встрече с коллегой за две минуты дайте ему устную обратную связь по-румынски. В новом расписании он выделил цветом свободные часы, и группа быстрее выбрала время. В двух строках нет номера зала, и участники переспрашивали вас перед занятием. Отметьте удачное решение, свяжите наблюдение с его последствиями и попросите о конкретной правке. Используйте три устойчивых сочетания из главы и пригласите коллегу ответить.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Ce anume a ajutat grupa să ia o decizie mai repede?",
+        "Mi se pare că orarul e destul de clar. Ce întrebări ți-au pus participanții?",
+        "Ce schimbare îmi propui și cum verificăm dacă le e de folos?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Я отметил пользу цветовой разметки, назвал два пропуска и объяснил, к чему они привели."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "Я спросил мнение коллеги и после его ответа согласовал, кто и когда передаст сведения группе."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "На записи слышна пауза между оценкой удачного решения и обсуждением затруднения. Просьба звучит отдельно."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "Я могу выделить в записи три устойчивых сочетания и проверить выбор глагола и предлога в каждом по примерам главы."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Выслушать коллегу",
+        "text": "Pentru cele două cursuri aflăm numărul sălii abia cu o oră înainte. După publicare nu mai pot modifica orarul, dar pot trimite un mesaj întregii grupe.",
+        "prompt": "Ответьте коллеге вслух по-румынски. Скорректируйте просьбу с учётом срока и доступного канала. Договоритесь, кто и когда сообщит номера залов и как вы проверите результат."
+      },
+      "model": "Mi-a plăcut că ai pus fotografiile în ordine. Am putut lua imediat o decizie în privința fotografiei de copertă. La două imagini lipsește însă numele autorului, așa că n-am putut decide cui să atribuim fotografiile. Pot să-ți pun o întrebare? Ai acces la fișierele originale? Te rog să verifici numele până mâine. Crezi că ai timp?"
     },
     "listening": {
       "title": "Слушаем: Сочетаемость: слова работают в устойчивых связях",
@@ -53386,11 +53692,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Опишите результат пилотного сервиса: исходное и конечное значение, точное изменение и предел причинного вывода.",
+      "prompt": "За две минуты доложите по-румынски совету библиотеки о пробной рассылке напоминаний. За месяц до запуска в срок вернули 60 из 100 книг, за первый месяц рассылки — 75 из 100. Назовите обе доли, точное изменение в процентных пунктах и относительный прирост. Передайте итоговую долю ещё и приблизительно. Объясните границы причинного вывода и предложите, как проверить пользу рассылки.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Cum se face că vorbiți despre o creștere de peste douăzeci la sută dacă diferența e de numai cincisprezece cărți?",
+        "Cum ați descrie rezultatul unui cititor care nu reține procentele?",
+        "Ce ar trebui să comparăm înainte să spunem că mesajele au avut efect?"
       ],
       "rubric": [
         {
@@ -53413,7 +53719,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Получить уточнение библиотекаря",
+        "text": "Am verificat registrul. În a doua lună am prelungit și termenul de împrumut de la două la trei săptămâni pentru toate cărțile.",
+        "prompt": "Вслух по-румынски уточните вывод для совета. Объясните, какие цифры сохраняются и что ещё могло повлиять на них. Измените план сравнения так, чтобы отделить эффект рассылки от изменения срока."
+      }
     },
     "listening": {
       "title": "Слушаем: Данные: величина, приблизительность и причинность",
@@ -54894,7 +55205,12 @@
           "label": "Основание сравнения",
           "description": "Предложено сравнить вес выброшенных пакетов за два сопоставимых мероприятия и учтено изменение толщины."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Получить сводку коллеги",
+        "text": "Am găsit fișa de la târgul trecut. Atunci am cântărit laolaltă pungile și cutiile de carton. Nu avem o cifră separată pentru pungi, iar cutiile au fost deja ridicate.",
+        "prompt": "Вслух по-румынски поправьте сообщение для эфира. Объясните, почему прежний вес не годится для сравнения пакетов. Согласуйте с коллегой, на каких двух ярмарках и как соберёте сопоставимые данные, а также что сообщите до этого."
+      }
     },
     "listening": {
       "title": "Два редакторских разговора · учебные записи",
@@ -56051,34 +56367,40 @@
       ]
     },
     "speaking": {
-      "prompt": "В эфире радиоклуба по-румынски отзовитесь о финале спектакля. Актёры снимают маски и молча поворачиваются спиной к залу. Опишите два приёма, предложите прочтение, оцените эффект и посоветуйте спектакль определённой аудитории.",
+      "prompt": "В эфире радиоклуба за две минуты выступите по-румынски с рецензией на финал спектакля. Актёры снимают маски и молча поворачиваются спиной к залу. Опишите два сценических приёма, свяжите их со своей трактовкой, оцените эффект по выбранному критерию и порекомендуйте спектакль конкретной аудитории. Будьте готовы обсудить с ведущим другое прочтение.",
       "followUps": [
-        "Какой жест поддерживает вашу трактовку?",
-        "Как иначе можно понять молчание?",
-        "Кому такой финал может не понравиться?"
+        "Pe ce gest al actorilor te bazezi când propui această interpretare?",
+        "Eu am simțit că tăcerea îi apropie de noi. Cum altfel am putea înțelege aceeași pauză?",
+        "Ce fel de spectator ar putea pleca dezamăgit și de ce?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Наблюдаемые детали поддерживают интерпретацию и оценку для конкретных зрителей."
+          "description": "Я описал снятие масок и поворот, объяснил их эффект и назвал зрителей, которым рекомендую спектакль."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "На вопрос предложена иная трактовка той же детали."
+          "description": "Я обсудил другое прочтение молчания и уточнил рекомендацию для зрителей с двух сторон сцены."
         },
         {
           "key": "clarity",
           "label": "Понятность",
-          "description": "Темп и деление на смысловые группы позволяют следить за мыслью."
+          "description": "Я отделил паузой описание сцены от оценки и объяснил, по какому признаку сужу о финале."
         },
         {
           "key": "accuracy",
           "label": "Точность",
-          "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
+          "description": "На записи различимы слова, которыми я обозначил предположение о смысле жеста и условие рекомендации."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Услышать уточнение ведущего",
+        "text": "În seara asta publicul va sta pe două laturi opuse ale scenei. Când actorii se întorc cu spatele la spectatorii de pe o latură, cei de pe latura opusă le văd pentru prima dată chipurile fără măști.",
+        "prompt": "Ответьте ведущему вслух по-румынски. Сопоставьте впечатления зрителей с двух сторон сцены. Пересмотрите трактовку поворота и уточните рекомендацию с учётом места в зале."
+      },
+      "model": "La finalul filmului, trenul pleacă, dar camera rămâne pe peron. Se mai aude doar un ceas. Eu aș vedea aici începutul unei așteptări. Judecând după liniștea din sală, scena a reușit să ne țină în tensiune. Dacă vă plac finalurile deschise, cred că filmul merită văzut."
     },
     "listening": {
       "title": "Слушаем: Рецензия, интерпретация и культурная перспектива",
@@ -57471,7 +57793,12 @@
           "label": "Точность",
           "description": "Различены темп и громкость, переходы между двумя постановками обозначены явно."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Узнать решение постановщиков",
+        "text": "Am fost la repetiția de azi. În montarea B, toboșarul face acum o pauză în timpul ultimului vers. În montarea A, roata a început să scârțâie atât de tare încât nu mai înțeleg ultimele cuvinte.",
+        "prompt": "Ответьте вслух по-румынски. Сопоставьте новое звучание с прежним в каждой постановке, уточните выбор для любителей текста и предложите, что проверить на следующей репетиции."
+      }
     },
     "listening": {
       "title": "Вечерняя почта галереи и дневник звукооператора",
@@ -58609,9 +58936,9 @@
     "speaking": {
       "prompt": "Защитите по-румынски проект бесплатного ремонта одежды. В журнале 40 обращений, один человек мог обратиться несколько раз. Шесть мастеров готовы помочь по субботам, директор даёт зал на месяц при наличии координатора. Сопоставьте сведения, укажите пробел и предложите пробный запуск с ответственным, сроком и критерием продолжения.",
       "followUps": [
-        "Почему 40 обращений не означают 40 клиентов?",
-        "Кто подтвердит участие мастеров, если координатор заболеет?",
-        "По какому результату через месяц продлите проект?"
+        "De ce să nu anunțăm că avem deja patruzeci de clienți?",
+        "Dacă se îmbolnăvește coordonatorul, cine ia legătura cu cei șase meșteri și cui îi confirmă că vin?",
+        "După ce criteriu hotărâm la sfârșitul lunii dacă merită să continuăm atelierul?"
       ],
       "rubric": [
         {
@@ -58634,7 +58961,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Выслушать директора",
+        "text": "În două dintre cele patru sâmbete, sala mare e rezervată pentru repetiții. În zilele acelea vă pot oferi o cameră cu loc pentru numai doi meșteri.",
+        "prompt": "Вслух по-румынски скорректируйте пробный запуск. Предложите график для мастеров, уточните, кто подтвердит запись посетителей, и объясните, как учтёте разную вместимость при оценке месяца."
+      }
     },
     "listening": {
       "title": "Слушаем: Интеграция B2: самостоятельный проект и проверка переноса",
