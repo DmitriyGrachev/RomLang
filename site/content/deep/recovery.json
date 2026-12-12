@@ -269,6 +269,11 @@
     "Укажи исходную точку из помещения. Ies [din] bucătărie.",
     "Свяжи пространственный ориентир. Biblioteca este aproape [de] teatru."
   ],
+  "G.A2.32": [
+    "Водитель уехал с места перерыва на карте M обратно к старту. Впишите по-румынски предлог направления к городу и название города. Șoferul se întoarce [la Chișinău].",
+    "По рисунку нужно найти дерево с зелёными иголками рядом с белкой. Укажите его название из легенды без артикля. Sub un [brad] stă o veveriță.",
+    "В записке «Vizita de miercuri se mută în ziua următoare, la aceeași oră». Подтвердите новый день недели одним словом по-румынски. Confirm vizita pentru [joi]."
+  ],
   "G.A2.18": [
     "Восстанови управление a depinde. Data depinde [de] program.",
     "Добавь предлог партнёра разговора. Discut [cu] directoarea despre curs.",
