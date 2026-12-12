@@ -201,7 +201,11 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
   const deadline=partDeadline(session);
   const nextPartStartedAt=session.mode==='timed'?new Date(Math.min(deviceTime,deadline)).toISOString():at;
   if (p.timerClamp && (session.mode !== 'timed' || deviceTime < deadline)) throw new Error('Некорректный признак автосдачи');
-  return {action,sessionId,part,nextPartStartedAt,exposurePolicy,...timing,...(p.timerClamp?{timerClamp:true}:{}),result:{submittedAt:at,score,correct,total:items.length||null,secondsUsed:Math.max(0,Math.floor((Date.parse(nextPartStartedAt)-Date.parse(session.partStartedAt))/1000)),answers},unheard:part==='listening'&&session.paper.listening.some(b=>!(session.listens[b.id]>0))};
+  const unheard = part === 'listening' && session.paper.listening.some(block => {
+   const first = session.firstListenAt?.[block.id];
+   return !first || Date.parse(first) > cutoff;
+  });
+  return {action,sessionId,part,nextPartStartedAt,exposurePolicy,...timing,...(p.timerClamp?{timerClamp:true}:{}),result:{submittedAt:at,score,correct,total:items.length||null,secondsUsed:Math.max(0,Math.floor((Date.parse(nextPartStartedAt)-Date.parse(session.partStartedAt))/1000)),answers},unheard};
  }
  throw new Error('Неизвестное действие пробника');
 }
@@ -228,7 +232,13 @@ export function applyExamEvent(sessions:Record<string,ExamSession>,event:{id:str
  const s=sessions[key];if(!s)return;
  if(p.action==='answer'){
   const item = String(p.itemId);
-  if (Object.values(s.results).some(result => Object.hasOwn(result.answers, item))) return;
+  // A legacy receipt can include an accepted edit ordered after submission.
+  // Only the policy of this particular part determines whether to ignore it.
+  const closed = s.profile.parts.find(({id}) => s.results[id] && Object.hasOwn(s.results[id].answers, item));
+  if (closed) {
+   if (!s.frozenParts?.includes(closed.id)) s.answers[item] = String(p.answer);
+   return;
+  }
   const edits = s.answerAt ??= {};
   const latest = !edits[item] || Date.parse(event.at) >= Date.parse(edits[item]);
   if (edits[item]) {
@@ -242,7 +252,14 @@ export function applyExamEvent(sessions:Record<string,ExamSession>,event:{id:str
    s.answers[item] = String(p.answer);
   }
  }
- else if(p.action==='listen')s.listens[String(p.blockId)]=(s.listens[String(p.blockId)]??0)+1;
+ else if(p.action==='listen'){
+  const block = String(p.blockId);
+  s.listens[block] = (s.listens[block] ?? 0) + 1;
+  if (s.results.listening) return;
+  const first = s.firstListenAt ??= {};
+  if (!first[block] || Date.parse(event.at) < Date.parse(first[block])) first[block] = event.at;
+  if (!s.lastListenAt || Date.parse(event.at) > Date.parse(s.lastListenAt)) s.lastListenAt = event.at;
+ }
  else if(p.action==='recording'){const recording=String(p.recordingId);if(!s.recordingIds.includes(recording))s.recordingIds.push(recording)}
  else if(p.action==='help' || p.action==='reveal'){
   // Preserve a separate reason only when both kinds of help occur. A later
@@ -259,12 +276,21 @@ export function applyExamEvent(sessions:Record<string,ExamSession>,event:{id:str
  }
  else if(p.action==='submit-part'){
   const part=p.part as ExamPart;if(s.results[part])return;
-  if (typeof p.exposurePolicy === 'number') s.exposurePolicy = p.exposurePolicy;
+  const policy = p.exposurePolicy;
+  const freeze = typeof policy === 'number';
+  if (freeze) {
+   s.exposurePolicy = policy;
+   (s.frozenParts ??= []).push(part);
+  }
+  if (part === 'listening') {
+   delete s.firstListenAt;
+   delete s.lastListenAt;
+  }
   s.results[part]=structuredClone(p.result) as NonNullable<ExamSession['results'][ExamPart]>;
   // An old timer receipt can sort after the first edit of the next section.
   if (s.answerAt) {
    for (const [item, answer] of Object.entries(s.results[part].answers)) {
-    if (Date.parse(s.answerAt[item]) > Date.parse(event.at)) {
+    if (freeze && Date.parse(s.answerAt[item]) > Date.parse(event.at)) {
      if (answer || answerAtSubmission(s, item, Date.parse(event.at)) !== undefined) s.answers[item] = answer;
      else delete s.answers[item];
     }

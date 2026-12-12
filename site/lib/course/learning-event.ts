@@ -48,6 +48,7 @@ function latestPaperContact(exams: Snapshot['exams'], paperId: string, submittin
     if (s.paper.id !== paperId) continue;
     if (s.id === submitting) {
       for (const edit of Object.values(s.answerAt ?? {})) latest = Math.max(latest, Date.parse(edit));
+      if (s.lastListenAt) latest = Math.max(latest, Date.parse(s.lastListenAt));
     }
     latest = Math.max(latest, Date.parse(s.submittedAt ?? s.startedAt));
     const reveal = s.lastRevealAt ?? s.firstRevealAt;
