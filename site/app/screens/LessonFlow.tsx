@@ -17,6 +17,7 @@ import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSe
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
 import {Button} from '../ds/Button.tsx';
+import {AnswerDetail} from '../components/AnswerDetail.tsx';
 import {ChoiceOptions} from '../ds/ChoiceOptions.tsx';
 import {DrawerPanel} from '../ds/DrawerPanel.tsx';
 import type {FeedbackBarProps} from '../ds/FeedbackBar.tsx';
@@ -465,6 +466,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         ? <span>{result.canonical}</span>
         : <GapAnswer prompt={practice.exercise.prompt} canonical={result.canonical} />)}
       {practice.exercise.kind === 'explain' && result.status === 'pending' && <ExplainChecklist answer={answer} terms={explainKeyTerms(practice.exercise)} />}
+      <AnswerDetail chapter={chapter} item={practice.exercise} receipt={receipt}/>
       {practice.exercise.explanation && <p>{practice.exercise.explanation}</p>}
       {result.status === 'pending' && <p>Свободное объяснение требует проверки по смыслу.</p>}
       {lessonRepair(practice, result.status) && <p>Задание вернётся в конце урока.</p>}

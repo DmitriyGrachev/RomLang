@@ -499,6 +499,27 @@ function submitPractice(screen: ReturnType<typeof openPractice>, answer?: string
   (form.props.onSubmit as (event: {preventDefault(): void}) => void)({preventDefault() {}});
 }
 
+test('specific feedback appears only after confirmation, without adding any data to the attempt', () => {
+  storage();
+  const chapter = deepChapters.find(c => c.id === 'G.A1.01')!;
+  const sample = {...chapter, exercises: chapter.exercises.filter(e => e.id === 'G.A1.01.practice.01')};
+  const run = driver(sample);
+  const flow = openLesson(sample, run.learning);
+  finishOpeningCard(flow.render);
+  edit(flow.render(), 'Eu este');
+  const check = feedback(flow.render());
+  assert.doesNotMatch(renderToStaticMarkup(check.body), /В твоём ответе/u);
+  check.onAction();
+  assert.doesNotMatch(renderToStaticMarkup(feedback(flow.render()).body), /В твоём ответе/u);
+  run.publish();
+  const result = feedback(flow.render());
+  assert.match(renderToStaticMarkup(result.body), /Eu уже стоит перед пропуском/u);
+  const saved = run.sent.find(event => event.payload.action === 'attempt')!;
+  assert.equal(saved.payload.status, 'incorrect');
+  assert.doesNotMatch(JSON.stringify(saved), /стоит перед пропуском|answerNote/u);
+  flow.unmount();
+});
+
 test('a practice check displays the full objective only with its result', t => {
   storage();
   t.mock.timers.enable({apis: ['Date'], now: Date.parse('2026-03-15T12:00:00Z')});

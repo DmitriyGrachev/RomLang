@@ -1,6 +1,7 @@
 'use client';
 
-import {answerSentence, otherAnswerVariants, punctuationFeedback} from '../../lib/course/exercise-feedback';
+import {AnswerDetail} from './AnswerDetail.tsx';
+import {answerSentence, otherAnswerVariants} from '../../lib/course/exercise-feedback';
 import {exercisePresentation, exerciseRuleTable} from '../../lib/course/exercise-presentation';
 import {chapterCode, objectiveMarker} from '../../lib/course/exercise-visibility';
 import {orderedOptions} from '../../lib/course/exercise-order';
@@ -145,7 +146,8 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const feedback = step?.feedback;
   const feedbackText = feedback && item ? answerSentence(item,feedback.canonical) : '';
   const alternatives=feedback && item ? otherAnswerVariants(item,feedback.canonical) : [];
-  const markNote = feedback?.status==='incorrect'&&item ? punctuationFeedback(item,feedback.answer) : '';
+  const receiptFor = (attempt: StudySessionAttempt) => history.find(entry => entry.id === attempt.eventId
+    && entry.status === attempt.status && entry.answer === attempt.answer);
   const languageTexts = item ? [item.prompt, item.context ?? '', ...(item.choices ?? [])] : [];
   const report = round ? studySessionReport(round) : null;
   const focusKey = round ? `${round.id}:${round.acknowledged}:${feedback?.eventId ?? round.phase}` : '';
@@ -313,6 +315,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
                 <SavedStudyAnswer learning={learning} chapter={owner} exerciseId={last?.exerciseId}>
                 {answers.map((answer, answerIndex) => <p key={answer.eventId}><strong>{answerIndex ? 'Повторный ответ' : 'Первый ответ'}:</strong> <span className="session-saved-answer">{answer.answer}</span>{answer.assisted && <small className="session-help-label">с помощью</small>}</p>)}
                 {last?.canonical && <p><strong>Принятый вариант:</strong> <RomanianText text={answerSentence(exercise, last.canonical)} chapterId={owner.id} navigate={navigate}/></p>}
+                {last && <AnswerDetail chapter={owner} item={exercise} receipt={receiptFor(last)}/>}
                 {last && <p><RomanianText text={exercise.explanation} chapterId={owner.id} navigate={navigate}/></p>}
                 </SavedStudyAnswer>
                 {last?.status === 'pending' && <p className="session-fine-print">Сопоставь своё объяснение с ориентиром выше. Автоматическая правильность здесь не выставляется.</p>}
@@ -408,7 +411,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
           {feedback && <section className={'session-feedback ' + feedback.status} aria-labelledby="session-feedback-title">
             <div className="session-feedback-title"><span aria-hidden="true">{feedback.status === 'correct' ? <CheckCircle2 size={24}/> : feedback.status === 'pending' ? <BookOpen size={24}/> : <RotateCcw size={24}/>}</span><h3 id="session-feedback-title" ref={feedbackHeadingRef} tabIndex={-1}>{feedbackTitle(feedback)}</h3></div>
             {feedback.canonical && <div className="session-canonical"><span>{feedbackText === feedback.canonical ? 'Возможный ответ' : 'Фраза целиком'}</span><strong><RomanianText text={feedbackText} chapterId={chapter.id} navigate={helpNavigate}/></strong></div>}
-            {markNote && <p>{markNote}</p>}
+            <AnswerDetail chapter={chapter} item={item} receipt={receiptFor(feedback)}/>
             <div className="session-explanation"><strong>{feedback.status === 'pending' ? 'Ориентир для самопроверки' : 'Почему так'}</strong><p><RomanianText text={item.explanation} chapterId={chapter.id} navigate={helpNavigate}/></p></div>
             {alternatives.length > 0 && <details className="session-accepted"><summary>Другие допустимые варианты</summary><ul>{alternatives.map(answer => <li key={answer}><RomanianText text={answer} chapterId={chapter.id} navigate={helpNavigate}/></li>)}</ul></details>}
             <p className="session-feedback-note" role="status">{feedback.status === 'pending' ? 'Свободное объяснение требует проверки по смыслу и не получает автоматическую оценку.' : feedback.status !== 'correct' ? step.pass === 'first' ? 'Этот пример вернётся ещё один раз в конце подхода.' : 'Пример остаётся в отчёте. К нему можно вернуться после чтения правила.' : step.pass === 'repair' ? 'Исправление отмечено отдельно от первого ответа.' : feedback.assisted ? 'Верный ответ отмечен как практика с помощью.' : 'Верно с первого ответа в этом подходе.'}</p>
