@@ -890,6 +890,39 @@
       "note": "Примеры речевых действий при просьбе, принятии или отказе."
     }
   },
+  "G.A2.34.o1": {
+    "section": "usage",
+    "example": "Am plătit două porții, dar am primit una. Vă rog să trimiteți și a doua porție.",
+    "genre": "Претензия в пекарню",
+    "transferPrompt": "Сравните чек на пять булочек с пакетом из трёх. Напишите жалобу, укажите, чего не хватает, и попросите дослать разницу.",
+    "source": {
+      "title": "UBB · A2, §D · просьба и ответ на неё · с. 33",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=33",
+      "note": "Примеры речевых действий при просьбе, принятии или отказе."
+    }
+  },
+  "G.A2.34.o2": {
+    "section": "limits",
+    "example": "Nu mai am de gând să joc duminică.",
+    "genre": "Сообщение напарнику",
+    "transferPrompt": "Вы собирались везти форму на велосипеде, но передумали. Сообщите об отказе от плана, пообещайте доставку на машине к шести и пересогласуйте срок после задержки.",
+    "source": {
+      "title": "Словарная статья mai · употребление с nu",
+      "url": "https://dexonline.ro/definitie/mai",
+      "note": "Отрицательная конструкция с mai обозначает прекращение прежнего действия."
+    }
+  },
+  "G.A2.34.o3": {
+    "section": "interference",
+    "example": "Dacă mingea intră în cerc, echipa primește două puncte.",
+    "genre": "Объявление перед игрой",
+    "transferPrompt": "В новом матче попадание в дальний круг даёт четыре очка. За выход из круга игрок теряет ход. Объясните правило, предупредите о последствии и предложите, где встать.",
+    "source": {
+      "title": "UBB · A1, §9 · подчинительные союзы · с. 19",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=19",
+      "note": "Найдите в примере условие с dacă и часть, которая сообщает результат попадания."
+    }
+  },
   "G.A2.26.o1": {
     "section": "formation",
     "example": "Aș dori să schimb data.",
