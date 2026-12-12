@@ -3,8 +3,23 @@ import {DEEP_VERSION} from './deep-grading.ts';
 import {controlSeries, retentionAccess, retentionSeries} from './deep-progress.ts';
 
 type Mode=DeepExercise['mode'];
+export const PRACTICE_ANSWER_LIMIT = 4000;
 type Input = {answer:string;help:boolean;wordHelp:boolean;retrying?:boolean};
-type SavedInput = Input & {mode:Mode;id:string};
+type SavedInput = Input & {mode:Mode;id:string;archived?:boolean};
+
+export function assistedInput(input: Input) {
+ return input.help || input.wordHelp || !!input.retrying;
+}
+
+export function archiveAssistedInput(inputs: SavedInput[] = [], mode: Mode, id: string, input: Input) {
+ return [...inputs.filter(entry => !entry.archived || entry.mode !== mode || entry.id !== id),
+   {...input, mode, id, archived: true}];
+}
+
+export function insertPracticeLetter(answer: string, letter: string, start: number, end: number) {
+ const next = answer.slice(0, start) + letter + answer.slice(end);
+ return next.length <= PRACTICE_ANSWER_LIMIT ? next : answer;
+}
 export type PracticeDraft=Input & {version:string;mode:Mode;ids:string[];index:number;receipt:string;choiceRun?:number;inputs?:SavedInput[];previousReceipt?:string};
 const guestDrafts=new Map<string,string>();
 
@@ -38,9 +53,9 @@ export function practiceSelection(chapter:DeepChapter,mode:Mode,history:StudyEvi
 export function changePracticeItem(saved: PracticeDraft, next: Pick<PracticeDraft,'mode'|'ids'|'index'>): PracticeDraft {
  const {mode, ids, index, answer, help, wordHelp, retrying, receipt} = saved;
  const id = ids[index];
- const inputs = (saved.inputs ?? []).filter(input => input.mode !== mode || input.id !== id);
- if (id && !receipt && answer) inputs.push({mode, id, answer, help, wordHelp, retrying});
- const match = inputs.find(input => input.mode === next.mode && input.id === next.ids[next.index]);
+ const inputs = (saved.inputs ?? []).filter(input => input.archived || input.mode !== mode || input.id !== id);
+ if (id && !receipt && (answer || assistedInput(saved))) inputs.push({mode, id, answer, help, wordHelp, retrying});
+ const match = inputs.find(input => !input.archived && input.mode === next.mode && input.id === next.ids[next.index]);
  const rest = inputs.filter(input => input !== match);
  const previousReceipt = receipt || saved.previousReceipt;
  return {
@@ -51,7 +66,7 @@ export function changePracticeItem(saved: PracticeDraft, next: Pick<PracticeDraf
 }
 
 function validInput(input: Input) {
- return typeof input.answer === 'string' && input.answer.length <= 4000 &&
+ return !!input && typeof input.answer === 'string' && input.answer.length <= PRACTICE_ANSWER_LIMIT &&
    typeof input.help === 'boolean' && typeof input.wordHelp === 'boolean' &&
    (input.retrying === undefined || typeof input.retrying === 'boolean');
 }
@@ -63,14 +78,25 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
   const raw=scope?window.sessionStorage.getItem(key):guestDrafts.get(key);
   // A control can have a separate input in the delayed series. JSON may
   // escape a character as six bytes, even though the input limit is 4000.
-  if(!raw||raw.length>(1+2*chapter.exercises.length)*26000)return fresh;
+  if(!raw||raw.length>(1+4*chapter.exercises.length)*26000)return fresh;
   const saved=JSON.parse(raw) as PracticeDraft;
   if(saved.version!==DEEP_VERSION||!['practice','control','retention'].includes(saved.mode)||!Array.isArray(saved.ids)||
    !saved.ids.length||saved.ids.length>chapter.exercises.length||new Set(saved.ids).size!==saved.ids.length||
-   !Number.isInteger(saved.index)||saved.index<0||saved.index>saved.ids.length||!validInput(saved)||typeof saved.receipt!=='string')return fresh;
-  if(saved.inputs && (!Array.isArray(saved.inputs) || saved.inputs.length > chapter.exercises.length * 2 ||
-    !saved.inputs.every(input => validInput(input) && chapter.exercises.some(item => item.id === input.id &&
-      (!objectiveId || item.objectiveId === objectiveId) && (item.mode === input.mode || (input.mode === 'retention' && item.mode === 'control')))))) return fresh;
+   !Number.isInteger(saved.index)||saved.index<0||saved.index>saved.ids.length||typeof saved.receipt!=='string')return fresh;
+  if (!validInput(saved)) {
+    saved.answer = '';
+    saved.help = saved.help === true;
+    saved.wordHelp = saved.wordHelp === true;
+    saved.retrying = saved.retrying === true;
+    saved.receipt = '';
+  }
+  if (Array.isArray(saved.inputs)) {
+    saved.inputs = saved.inputs.filter(input => validInput(input) &&
+      (input.archived === undefined || (input.archived === true && assistedInput(input))) &&
+      chapter.exercises.some(item => item.id === input.id && (!objectiveId || item.objectiveId === objectiveId) &&
+        (item.mode === input.mode || (input.mode === 'retention' && item.mode === 'control'))))
+      .slice(0, chapter.exercises.length * 4);
+  } else delete saved.inputs;
   if(!saved.ids.every(id=>chapter.exercises.some(e=>e.id===id&&(!objectiveId||e.objectiveId===objectiveId)&&(e.mode===saved.mode||(saved.mode==='retention'&&e.mode==='control')))))return fresh;
   const first = chapter.exercises.find(item => item.id === fresh.ids[0]);
   const active = chapter.exercises.find(item => item.id === saved.ids[saved.index]);

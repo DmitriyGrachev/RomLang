@@ -153,7 +153,7 @@ export class LazyCatalog implements Catalog {
 
   // Use the async entry points when the caller can retry against refreshed content.
   async validatePending(event: LearningEvent, state: Snapshot): Promise<LearningEvent> {
-    return this.withContentRetry([event], refreshed => validateEvent(event, this, state, false, refreshed));
+    return this.withContentRetry([event], refreshed => validateEvent(event, this, state, 'receipt', refreshed));
   }
 
   private async withContentRetry<T>(

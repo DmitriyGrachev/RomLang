@@ -1,4 +1,5 @@
 'use client';
+import {queueStudyHelp, SavedStudyAnswer} from './SavedStudyAnswer';
 import CoverageAtlas from './CoverageAtlas';
 import {answerSentence, punctuationFeedback} from '../../lib/course/exercise-feedback';
 import {normalizeRomanianDiacritics} from '../../lib/course/engine';
@@ -17,11 +18,11 @@ import {RomanianText} from './RomanianText';
 import {ExerciseLanguageHelp} from './CourseLanguageHelp';
 import {chapterNeighbors,chapterPracticeComplete} from '../../lib/course/deep-navigation';
 import {selectStudyMistakes} from '../../lib/course/study-session';
-import {changePracticeItem,practiceItems,practiceSelection,preparePracticeAttempt,readPracticeDraft,savePracticeDraft} from '../../lib/course/practice-draft';
+import {archiveAssistedInput,assistedInput,insertPracticeLetter,PRACTICE_ANSWER_LIMIT,changePracticeItem,practiceItems,practiceSelection,preparePracticeAttempt,readPracticeDraft,savePracticeDraft} from '../../lib/course/practice-draft';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event';
 import {studyContinuation} from '../../lib/course/daily-study';
 import {chapterLearningState} from '../../lib/course/study-navigation';
-import {newLearningEvent} from '../../lib/course/learning-event';
+import {CLOCK_RETRY, newLearningEvent, studyContactTime} from '../../lib/course/learning-event';
 
 const strandLabels:Record<string,string>={argument:'Аргументация',case:'Падежи',clitics:'Краткие местоимения',discourse:'Связность текста',evidence:'Достоверность и источники',genres:'Жанры текста',grammar:'Грамматика',integration:'Комплексная практика',interaction:'Взаимодействие',lexicon:'Лексика',modality:'Модальность',nonfinite:'Неличные формы глагола',pragmatics:'Смысл в ситуации',register:'Регистр речи',style:'Стиль',syntax:'Построение предложений',synthesis:'Обобщение',time:'Времена',voice:'Залог'};
 const strandLabel=(strand:string)=>strandLabels[strand]??strand;
@@ -159,6 +160,10 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const [receipt,setReceipt]=useState(saved.receipt);
  const [inputs,setInputs]=useState(saved.inputs);
  const [previousReceipt,setPreviousReceipt]=useState(saved.previousReceipt);
+ const [openReview,setOpenReview]=useState('');
+ const [reviewedFamilies,setReviewedFamilies]=useState<string[]>([]);
+ const [draftChoice,setDraftChoice]=useState<'offer'|'resume'|'clean'>();
+ const [recordingHelp,setRecordingHelp]=useState(false);
  const [retrying,setRetrying]=useState(saved.retrying===true);
  const [error,setError]=useState('');
  const [report,setReport]=useState('');
@@ -171,16 +176,26 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
   (previousReceipt?e.id===previousReceipt:!result&&initialMode!=='practice'&&e.mode===initialMode&&e.chapterVersion===DEEP_VERSION));
  const previousItem=previous&&chapter.exercises.find(e=>e.id===previous.exerciseId);
  const previousResult=previousItem&&previous&&studyAnswerFeedback(previous.answer??'',previousItem,previous);
- const reviewHelps=!!item&&!result&&item.familyId===previousItem?.familyId;
+ const reviewKey=previous?.id+':'+item?.id;
+ const reviewHelps=previousItem && (previousItem.mode!=='practice' ||
+  items.slice(index).some(next=>next.familyId===previousItem.familyId));
+ const reviewed=item&&reviewedFamilies.includes(item.familyId);
+ const assisted=help||wordHelp||retrying||!!reviewed;
+ const archived=inputs?.find(input=>input.archived&&input.mode===mode&&input.id===item?.id);
+ const savedWithHelp=assistedInput({answer,help,wordHelp,retrying});
+ const chooseDraft=draftChoice==='offer'||(item&&mode!=='practice'&&!result&&!draftChoice&&!reviewed&&
+  (savedWithHelp||(!answer&&archived))&&retentionAccess(chapter,item,history,now).available);
+ // A draft started after reading a key remains assisted even after the contact expires.
+ const afterReview=retrying||!!reviewed;
  const markNote=result?.status==='incorrect'&&item?punctuationFeedback(item,answer):'';
  const textarea=useRef<HTMLTextAreaElement>(null);
  useEffect(()=>{
-  savePracticeDraft(learning.accountScope,route,{version:DEEP_VERSION,mode,ids,index,answer,help,wordHelp,receipt,retrying,choiceRun,inputs,previousReceipt});
- },[learning.accountScope,route,mode,ids,index,answer,help,wordHelp,receipt,retrying,choiceRun,inputs,previousReceipt]);
+  savePracticeDraft(learning.accountScope,route,{version:DEEP_VERSION,mode,ids,index,answer,help,wordHelp,receipt,retrying:afterReview,choiceRun,inputs,previousReceipt});
+ },[learning.accountScope,route,mode,ids,index,answer,help,wordHelp,receipt,afterReview,choiceRun,inputs,previousReceipt]);
  const languageTexts=item?[item.prompt,item.context??'',...(item.choices??[])]:[];
- const resetAnswer=()=>{setRetrying(false);setAnswer('');setReceipt('');setHelp(false);setWordHelp(false);setError('');setReport('');setReportSaved(false)};
+ const resetAnswer=()=>{setDraftChoice(undefined);setOpenReview('');setRetrying(false);setAnswer('');setReceipt('');setHelp(false);setWordHelp(false);setError('');setReport('');setReportSaved(false)};
  const moveTo=(selection:ReturnType<typeof practiceSelection>,position=0)=>{
-  const draft=changePracticeItem({version:DEEP_VERSION,mode,ids,index,answer,help,wordHelp,receipt,retrying,inputs,previousReceipt},
+  const draft=changePracticeItem({version:DEEP_VERSION,mode,ids,index,answer,help,wordHelp,receipt,retrying:afterReview,inputs,previousReceipt},
     {...selection,index:position});
   resetAnswer();
   setMode(draft.mode);setIds(draft.ids);setIndex(position);
@@ -197,9 +212,10 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const independentlyChecked=goals.length>0&&goals.every(g=>g.independent);
  const practised=chapterPracticeComplete(chapter,history);
  const deferredSeries=mode==='retention'&&items.some(exercise=>!history.some(event=>event.action==='attempt'&&event.exerciseId===exercise.id));
- const access=item?retentionAccess(chapter,item,history,now,help||wordHelp||retrying):undefined;
+ const access=item?retentionAccess(chapter,item,history,now,assisted):undefined;
  const readyAt=access?.readyAt;
- const waitForRetention=mode==='retention'&&item&&!result&&!access?.available&&!help&&!wordHelp&&!retrying;
+ const waitForRetention=mode==='retention'&&item&&!result&&!access?.available&&!assisted&&
+  !items.slice(index).some(next=>next.objectiveId===item.objectiveId&&reviewedFamilies.includes(next.familyId));
  const opensAt=readyAt!==undefined?new Date(readyAt).toLocaleString('ru-RU',{timeZone:DAILY_STUDY_TIME_ZONE}):undefined;
  const nextParallel=item&&result&&result.status!=='correct'&&result.status!=='pending'&&mode!=='practice'
   ?practiceItems(chapter,'retention',history,item.objectiveId,now).find(e=>e.mode==='retention'&&e.id!==item.id&&!history.some(h=>h.action==='attempt'&&h.familyId===e.familyId)):undefined;
@@ -207,14 +223,17 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const insertLetter=(letter:string)=>{
   const field=textarea.current;if(!field)return;
   const start=field.selectionStart,end=field.selectionEnd;
-  setAnswer(answer.slice(0,start)+letter+answer.slice(end));
+  const next=insertPracticeLetter(answer,letter,start,end);
+  if(next===answer&&start===end)return;
+  setAnswer(next);
   requestAnimationFrame(()=>{field.focus();field.setSelectionRange(start+letter.length,start+letter.length);});
  };
  const saveReport=()=>{if(!item)return;try{learning.send('study',{chapterId:chapter.id,action:'review',targetId:item.id,answer:`Мой ответ: ${answer}\nВопрос к проверке: ${report}`});setReportSaved(true);setError('')}catch(e){setError((e as Error).message)}};
  const check=()=>{
-  if(!item||!access)return;
-  const at=Date.now();
-  const payload=preparePracticeAttempt(chapter,item,history,at,access.role,answer,help||wordHelp||retrying);
+  if(!item||!access||recordingHelp||chooseDraft)return;
+  const at=studyContactTime(chapter,item.objectiveId,history,Date.now());
+  if(at===undefined){setError(CLOCK_RETRY);return;}
+  const payload=preparePracticeAttempt(chapter,item,history,at,access.role,answer,assisted);
   if(!payload){
    setNow(at);
    setError('Наступил срок проверки. Ответ повлияет на зачёт. Чтобы отправить его, нажми «Проверить ответ» ещё раз.');
@@ -224,6 +243,32 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    const event=learning.sendPrepared(newLearningEvent('study',payload,new Date(at).toISOString()));
    setReceipt(event.id);setError('');
   }catch(e){setError((e as Error).message)}
+ };
+ const recordKeyHelp=async(target:DeepExercise,show:()=>void)=>{
+  if(recordingHelp)return;
+  setRecordingHelp(true);
+  try{
+   await queueStudyHelp(learning,chapter,target);
+   setReviewedFamilies(families=>[...families,target.familyId]);
+   setError('');
+   show();
+  }catch(e){setError((e as Error).message)}
+  finally{setRecordingHelp(false)}
+ };
+ const startClean=()=>{
+  if(savedWithHelp)setInputs(archiveAssistedInput(inputs,mode,item.id,{answer,help,wordHelp,retrying}));
+  resetAnswer();
+  setDraftChoice('clean');
+ };
+ const resumeAssisted=()=>{
+  setDraftChoice('offer');
+  void recordKeyHelp(item,()=>{
+   if(!savedWithHelp&&archived){
+    setAnswer(archived.answer);setHelp(archived.help);setWordHelp(archived.wordHelp);setRetrying(!!archived.retrying);
+    setInputs(inputs?.filter(input=>input!==archived));
+   }
+   setDraftChoice('resume');
+  });
  };
  const revealHelp=()=>{if(!item)return;try{learning.send('study',{chapterId:chapter.id,action:'help',targetId:item.id});setHelp(true)}catch(e){setError((e as Error).message)}};
  const recordWordHelp=()=>{if(!item||result||wordHelp)return;setWordHelp(true);try{learning.send('study',{chapterId:chapter.id,action:'help',targetId:item.id})}catch(e){setError((e as Error).message)}};
@@ -237,23 +282,28 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const next=()=>moveTo({mode,ids},index+1);
  return <section className="deep-page deep-practice">
   <StudyHeader chapter={chapter} navigate={helpNavigate} title={'Практика · '+chapter.title}/>
-  {previousItem&&previousResult&&<details key={previous.id+':'+item?.id} className="edition-practice-guide"
-   onToggle={event=>{if(event.currentTarget.open&&reviewHelps&&!help)revealHelp();}}>
+  {!chooseDraft&&previousItem&&previousResult&&<details key={reviewKey} className="edition-practice-guide"
+   onToggle={event=>{
+    if(!event.currentTarget.open){setOpenReview('');return;}
+    if(reviewHelps)void recordKeyHelp(previousItem,()=>setOpenReview(reviewKey));
+   }}>
    <summary>Открыть предыдущий разбор{reviewHelps?' (считается подсказкой)':''}</summary>
+   {(!reviewHelps||openReview===reviewKey)&&<>
    <p>{previousItem.prompt}</p>
    <p>Твой ответ — {previous.answer}</p>
    <p>{previousResult.status==='correct'?'Верно':previousResult.status==='pending'?'Ожидает проверки':previousResult.status==='spelling'?'Проверь диакритику':'Неверно'}</p>
    {previousResult.canonical&&<p lang="ro">{previousResult.canonical}</p>}
    <p>{previousItem.explanation}</p>
+   </>}
   </details>}
-  {inputs?.map(input=><details key={input.mode+input.id} className="edition-practice-guide">
+  {inputs?.filter(input=>!input.archived&&!assistedInput(input)).map(input=><details key={input.mode+input.id} className="edition-practice-guide">
    <summary>Сохранённый черновик</summary>
    <p>{chapter.exercises.find(e=>e.id===input.id)?.prompt}</p>
-   <p>{input.answer}</p>
+   {input.mode==='practice'&&<p>{input.answer}</p>}
    <p>Ответ восстановится, когда снова откроется это задание в том же режиме.</p>
   </details>)}
   {index===0&&!result&&(independentlyChecked||practised)&&<div className="deep-series-notice"><strong>{independentlyChecked?'Ты уже проверил эту главу самостоятельно.':'Тренировка этой главы уже пройдена.'}</strong><p>Можно идти дальше или повторить задания ниже.</p>{nextChapter&&<button className="button green" onClick={()=>navigate('deep',nextChapter.id+'~study')}>Следующая глава: {nextChapter.title}<ArrowRight size={17}/></button>}</div>}
-  <div className="deep-tabs" aria-label="Режим практики">{([['practice','Тренировка'],['control','Самостоятельная проверка'],['retention','Перенос спустя время']] as const).map(([m,label])=><button aria-pressed={mode===m} className={mode===m?'selected':''} key={m} onClick={()=>switchMode(m)}>{label}</button>)}</div>
+  <div className="deep-tabs" aria-label="Режим практики">{([['practice','Тренировка'],['control','Самостоятельная проверка'],['retention','Перенос спустя время']] as const).map(([m,label])=><button disabled={recordingHelp} aria-pressed={mode===m} className={mode===m?'selected':''} key={m} onClick={()=>switchMode(m)}>{label}</button>)}</div>
   <details className="edition-practice-guide"><summary>О режиме</summary>
   <p className="muted">{mode==='practice'?'Разбирай примеры, пробуй ответить и читай объяснение. Здесь можно пользоваться переводом и подсказкой.':mode==='control'?'Проверь понимание в другом примере. Если понадобится перевод или подсказка, ответ сохранится как работа с помощью.':'Новые задания для проверки спустя сутки после самостоятельной работы. Ожидание относится только к этому режиму; следующую главу можно открыть сейчас.'}</p>
   {chapter.id==='G.A0.01'&&<p className="deep-word-help-note">В этой главе проверяем слова, участника, действие, вопрос и отрицание. Формы глаголов пока даны как готовые образцы с переводом. Спряжение подробно разберём в A1.</p>}
@@ -263,7 +313,14 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
     ? access?.available?'Для проверки нужен доступный пример.':`Следующая проверка этой цели откроется ${opensAt} по Бухаресту.`
     :'Для проверки спустя время сначала ответь самостоятельно.'}
   </p>}
-  {waitForRetention?<div className="deep-notice">
+  {error&&<p role="alert" className="error-text">{error}</p>}
+  {chooseDraft?<div className="deep-notice">
+   <p>Остался черновик с подсказкой. Если продолжишь, попытка будет с помощью. Для самостоятельной проверки начни с пустого поля.</p>
+   <div className="button-row">
+    <button className="button green" disabled={recordingHelp} onClick={startClean}>Начать самостоятельно</button>
+    <button className="button outline" disabled={recordingHelp} onClick={resumeAssisted}>Продолжить с подсказкой</button>
+   </div>
+  </div>:waitForRetention?<div className="deep-notice">
    <h2>Новый контекст — для проверки спустя время</h2>
    <p>{opensAt?`Проверка откроется ${opensAt} по Бухаресту.`:'Сначала выполни самостоятельную проверку этой цели. После неё новый контекст откроется через сутки.'}</p>
    <div className="button-row"><button className="button green" onClick={()=>switchMode(readyAt?'practice':'control')}>{readyAt?'Повторить знакомый материал':'К самостоятельной проверке'}</button><button className="button outline" onClick={next}>Проверить следующую цель</button></div>
@@ -285,13 +342,12 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    <form onSubmit={e=>{e.preventDefault();if(!result)check()}}>
     {item.kind==='choice'&&item.choices?<fieldset className="deep-options"><legend className="sr-only">Выбери ответ</legend><ChoiceOptions name={item.id} choices={orderedOptions(item.choices,item.id+':'+choiceRun)} answer={answer} onChange={setAnswer} lang="ro" gradeChoice={result?choice=>choice===answer?result.status:gradeDeepAnswer(choice,item).status:undefined}/></fieldset>:<>
      <label htmlFor="deep-answer" className="deep-input-label">{item.kind==='explain'?'Твоё объяснение':'Твой ответ'}<small>{item.kind==='explain'?'Можно объяснить по-русски.':'Введи только то, что просит задание: слово, фразу или знак.'}</small></label>
-     <textarea ref={textarea} id="deep-answer" lang={item.kind==='explain'?'ru':'ro'} spellCheck={false} rows={item.kind==='explain'?5:3} value={answer} disabled={!!result} onChange={e=>setAnswer(e.target.value)} autoComplete="off"/>
+     <textarea ref={textarea} id="deep-answer" lang={item.kind==='explain'?'ru':'ro'} spellCheck={false} rows={item.kind==='explain'?5:3} value={answer} disabled={!!result} maxLength={PRACTICE_ANSWER_LIMIT} onChange={e=>setAnswer(e.target.value.slice(0,PRACTICE_ANSWER_LIMIT))} autoComplete="off"/>
      <div className="deep-diacritics" aria-label="Румынские буквы">{['ă','â','î','ș','ț'].map(c=><button key={c} type="button" disabled={!!result} onMouseDown={e=>e.preventDefault()} onClick={()=>insertLetter(c)}>{c}</button>)}</div>
     </>}
-    {!result&&<div className="deep-footer"><button className="button green" type="submit" disabled={!answer.trim()}>Проверить ответ</button><button className="text-button" type="button" onClick={revealHelp}>Показать подсказку</button></div>}
+    {!result&&<div className="deep-footer"><button className="button green" type="submit" disabled={recordingHelp||!answer.trim()}>Проверить ответ</button><button className="text-button" type="button" onClick={revealHelp}>Показать подсказку</button></div>}
    </form>
    {help&&<p className="deep-notice"><RomanianText text={item.hint} chapterId={chapter.id} navigate={navigate}/></p>}
-   {error&&<p role="alert" className="error-text">{error}</p>}
    {result&&<div className={'deep-feedback '+result.status} role="status">
     <h3>{result.status==='correct'?'Верно':result.status==='spelling'?'Проверь диакритику':result.status==='pending'?'Объяснение сохранено':'Разберём ответ'}</h3>
     {result.canonical&&<p className="romanian"><RomanianText text={normalizeRomanianDiacritics(answerSentence(item,result.canonical))} chapterId={chapter.id} navigate={navigate}/></p>}
@@ -323,8 +379,10 @@ export function StudyProgress({learning,navigate}:{learning:Learning;navigate:Na
    const chapter=deepChapterMap.get(chapterId)!;
    const exercise=chapter.exercises.find(e=>e.id===exerciseId)!;
    const last=history.filter(e=>e.action==='attempt'&&e.exerciseId===exerciseId).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0];
-   return <article key={exerciseId}><h3>{chapter.title}</h3><p>{exercise.prompt}</p><p>Твой ответ · <span lang="ro">{last?.answer}</span></p><p>{exercise.explanation}</p>
+   return <article key={exerciseId}><h3>{chapter.title}</h3><p>{exercise.prompt}</p><SavedStudyAnswer learning={learning} chapter={chapter} exerciseId={exerciseId}>
+    <p>Твой ответ · <span lang="ro">{last?.answer}</span></p><p>{exercise.explanation}</p>
+   </SavedStudyAnswer>
     <button className="text-button" onClick={()=>navigate('deep-practice',chapterId+'~'+(exercise.mode==='practice'?'control':'retention')+'~'+exercise.objectiveId)}>Проверить эту цель на другом примере →</button></article>;
-  })}</div>}{history.filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length).length?<div className="deep-error-journal">{[...history].reverse().filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length&&chapters.some(c=>c.id===e.chapterId)).slice(0,15).map(e=><article key={e.id}><h3>{deepChapterMap.get(e.chapterId)?.title}</h3><p className="fine-print">{e.evaluation?.source==='teacher-reported'?'Разбор преподавателя, внесённый вручную':'Самопроверка'} · {new Date(e.at).toLocaleDateString('ru-RU')}</p>{e.evaluation?.issues?.map((issue,i)=><div className="deep-pitfall" key={i}><strong>{studyIssueCategories[issue.category]}</strong><p lang="ro"><s>{issue.fragment}</s> → {issue.correction}</p><p>{issue.why}</p></div>)}<button className="text-button" onClick={()=>navigate(e.skill==='speaking'?'speaking':'portfolio',e.chapterId)}>Вернуться к работе →</button></article>)}</div>:<p className="muted">В разборе письменной или устной работы добавь фрагмент, исправление и объяснение. Эти записи соберутся здесь.</p>}<h2>Вопросы к проверке</h2>{history.filter(e=>e.action==='review'&&e.targetId).length?<ul className="deep-history">{history.filter(e=>e.action==='review'&&e.targetId).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title}</strong><p className="deep-saved-text">{e.answer}</p></li>)}</ul>:<p className="muted">Спорный ответ можно сохранить для содержательного разбора из карточки упражнения.</p>}<h2>Последние действия</h2>{history.length?<ol className="deep-history">{[...history].reverse().slice(0,20).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title??e.chapterId}</strong><span>{new Date(e.at).toLocaleString('ru-RU')} · {({view:'Открыта теория',read:'Теория отмечена прочитанной',help:'Открыта помощь',attempt:'Ответ',draft:'Черновик',writing:'Письменная работа',speaking:'Устная работа',listening:'Аудирование',review:'Разбор',feedback:'Обратная связь'} as const)[e.action]}{e.assisted?' · с помощью':''}{e.status==='correct'?' · верно':e.status==='spelling'?' · ошибка написания':e.status==='incorrect'?' · нужно повторить':''}</span>{e.answer&&e.action==='attempt'&&<p lang="ro">{e.answer}</p>}</li>)}</ol>:<p className="muted">Результаты появятся после первых действий. История прежнего курса находится ниже.</p>}
+  })}</div>}{history.filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length).length?<div className="deep-error-journal">{[...history].reverse().filter(e=>e.action==='feedback'&&e.evaluation?.issues?.length&&chapters.some(c=>c.id===e.chapterId)).slice(0,15).map(e=><article key={e.id}><h3>{deepChapterMap.get(e.chapterId)?.title}</h3><p className="fine-print">{e.evaluation?.source==='teacher-reported'?'Разбор преподавателя, внесённый вручную':'Самопроверка'} · {new Date(e.at).toLocaleDateString('ru-RU')}</p>{e.evaluation?.issues?.map((issue,i)=><div className="deep-pitfall" key={i}><strong>{studyIssueCategories[issue.category]}</strong><p lang="ro"><s>{issue.fragment}</s> → {issue.correction}</p><p>{issue.why}</p></div>)}<button className="text-button" onClick={()=>navigate(e.skill==='speaking'?'speaking':'portfolio',e.chapterId)}>Вернуться к работе →</button></article>)}</div>:<p className="muted">В разборе письменной или устной работы добавь фрагмент, исправление и объяснение. Эти записи соберутся здесь.</p>}<h2>Вопросы к проверке</h2>{history.filter(e=>e.action==='review'&&e.targetId).length?<ul className="deep-history">{history.filter(e=>e.action==='review'&&e.targetId).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title}</strong><SavedStudyAnswer learning={learning} chapter={deepChapterMap.get(e.chapterId)} exerciseId={e.targetId}><p className="deep-saved-text">{e.answer}</p></SavedStudyAnswer></li>)}</ul>:<p className="muted">Спорный ответ можно сохранить для содержательного разбора из карточки упражнения.</p>}<h2>Последние действия</h2>{history.length?<ol className="deep-history">{[...history].reverse().slice(0,20).map(e=><li key={e.id}><strong>{deepChapterMap.get(e.chapterId)?.title??e.chapterId}</strong><span>{new Date(e.at).toLocaleString('ru-RU')} · {({view:'Открыта теория',read:'Теория отмечена прочитанной',help:'Открыта помощь',attempt:'Ответ',draft:'Черновик',writing:'Письменная работа',speaking:'Устная работа',listening:'Аудирование',review:'Разбор',feedback:'Обратная связь'} as const)[e.action]}{e.assisted?' · с помощью':''}{e.status==='correct'?' · верно':e.status==='spelling'?' · ошибка написания':e.status==='incorrect'?' · нужно повторить':''}</span>{e.answer&&e.action==='attempt'&&<SavedStudyAnswer learning={learning} chapter={deepChapterMap.get(e.chapterId)} exerciseId={e.exerciseId}><p lang="ro">{e.answer}</p></SavedStudyAnswer>}</li>)}</ol>:<p className="muted">Результаты появятся после первых действий. История прежнего курса находится ниже.</p>}
  </section>
 }

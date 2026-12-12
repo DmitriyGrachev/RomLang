@@ -143,7 +143,7 @@ function fold(c: GradingCatalog, snapshot: Snapshot, env: Omit<LearningEnvelope,
     appendForValidation: accumulator.append,
     envelope,
     snapshot: () => toWire(accumulator.snapshot),
-    validate: (event: LearningEvent) => validateEvent(event, c, accumulator.snapshot),
+    validate: (event: LearningEvent) => validateEvent(event, c, accumulator.snapshot, 'receipt'),
   };
 }
 

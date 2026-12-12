@@ -1,6 +1,6 @@
 import {bucharestDay} from './daily-event.ts';
 import {objectiveProgress, objectiveReviewSchedules, retentionAccess, retentionReadyAt, familiarCheckAt, retentionSeries} from './deep-progress.ts';
-import {maintenanceDue} from './retention-schedule.ts';
+import {familiarWait, maintenanceDue} from './retention-schedule.ts';
 import {DAY_MS, MAINTENANCE_STEPS_DAYS} from './review-schedules.ts';
 import {validateStudyPayload} from './study-validation.ts';
 import type {DeepChapter, StudyEvidence} from './deep-types.ts';
@@ -112,7 +112,7 @@ function creditablePractice(
   const draft = historical
     ? {mode, index: 0, ids: (mode === 'retention' ? retentionSeries(chapter, history, now, true)
       : chapter.exercises.filter(item => item.mode === 'control')).filter(e => e.objectiveId === id).map(e => e.id),
-      receipt: '', answer: '', help: false, wordHelp: false, retrying: false}
+      receipt: '', answer: ''}
     : readPracticeDraft(accountScope, route, chapter, mode, history, id, now);
   const exerciseId = draft.ids[draft.index];
   const simulated = [...history];
@@ -123,24 +123,38 @@ function creditablePractice(
     const resumed = index === draft.index;
     if (resumed && history.some(e => e.id === draft.receipt && e.exerciseId === item.id && e.answer === draft.answer)) continue;
     if (historical && draft.mode === 'retention') {
-      const ready = retentionReadyAt(chapter.id, id, simulated, now, true);
+      const ready = retentionReadyAt(chapter, id, simulated, now, true);
       if (ready === undefined || now < Math.max(ready, familiarCheckAt(item, simulated, true) ?? 0)) continue;
     }
-    const assisted = resumed && (draft.help || draft.wordHelp || draft.retrying === true);
-    if (!historical && retentionAccess(chapter, item, simulated, now, assisted).role !== 'evidence') continue;
+    // A saved assisted answer has its own resume action. The queued route
+    // also offers a blank independent attempt without revealing that answer.
+    if (!historical && retentionAccess(chapter, item, simulated, now).role !== 'evidence') continue;
     const answer = item.answers[0];
     if (!answer?.trim()) continue;
-    // A warm-up or a saved assisted attempt can affect credit for the next task.
+    // A warm-up can affect credit for the next task.
     // The old validator considered all received contacts, even ahead of its clock.
     const prior = historical ? simulated.map(e => clampFuture(e, now)) : simulated;
     const payload = validateStudyPayload({
       chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer,
-      assisted,
+      assisted: false,
     }, chapters, prior, at, () => undefined);
     const attempt = {...payload, id: `~queue:${index}`, at} as StudyEvidence;
     // Predict the historical route under the same rules as the journal.
     // Only the simulation is affected. Real submissions always use policy 2.
-    if (historical) delete attempt.schedulePolicy;
+    if (historical) {
+      // 9fd259e required a prior answer, not just a hint, for reassessment.
+      const checks = prior.filter(e => e.chapterVersion === attempt.chapterVersion &&
+        e.action === 'attempt' && e.familyId === item.familyId);
+      const hints = prior.filter(e => e.action === 'help' && e.targetId === item.id);
+      const exposures = [...checks, ...hints.filter(e => e.chapterVersion === attempt.chapterVersion)];
+      const spaced = checks.length > 0 && exposures.every(e => now - Date.parse(e.at) >= familiarWait);
+      delete attempt.schedulePolicy;
+      delete attempt.explicitHelp;
+      attempt.novel = !checks.length;
+      attempt.assisted = !spaced && hints.length > 0;
+      if (spaced) attempt.reassessment = true;
+      else delete attempt.reassessment;
+    }
     simulated.push(attempt);
     if (item.mode === mode && attempt.status === 'correct'
       && objectiveProgress(chapter, simulated).find(goal => goal.id === id)?.evidence.some(e => e.id === attempt.id)) {

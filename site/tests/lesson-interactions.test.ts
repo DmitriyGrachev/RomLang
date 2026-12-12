@@ -26,7 +26,7 @@ import {buildLessonSteps, lessonEvidence} from '../lib/course/lesson-steps.ts';
 import {createAccumulator, validateEvent, withGradingData, type Catalog} from '../lib/course/records.ts';
 import {chapterLearningState} from '../lib/course/study-navigation.ts';
 import {readPracticeDraft, savePracticeDraft} from '../lib/course/practice-draft.ts';
-import {objectiveProgress, retentionAccess} from '../lib/course/deep-progress.ts';
+import {objectiveProgress, objectiveReviewSchedules, retentionAccess} from '../lib/course/deep-progress.ts';
 import {validateEvent as replayEvent} from '../lib/course/record-engine.ts';
 import {visibleLanguageSupport, romanianTextSegments, findRomanianPhraseMatches} from '../lib/course/romanian-glossary.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
@@ -34,6 +34,7 @@ import {buildContentBundles} from '../scripts/build-content-bundles.mjs';
 import {mount} from './fixtures/lesson-hook-harness.mjs';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true}});
+const {SavedStudyAnswer} = await import('../app/components/SavedStudyAnswer.tsx');
 const {DeepChapterView, DeepPracticeView} = await import('../app/components/DeepCourse.tsx');
 const {default: TextbookChapter} = await import('../app/components/TextbookChapter.tsx');
 const {LessonArticle} = await import('../app/screens/lesson-article.tsx');
@@ -431,7 +432,7 @@ test('P1-1: submission across the deadline needs confirmation and a synced futur
       submit(warning);
     }
     assert.equal(sent.length, 1);
-    assert.equal(Date.parse(sent[0].at), due);
+    assert.equal(Date.parse(sent[0].at), future ? due + 30001 : due);
     assert.equal(sent[0].payload.status, 'incorrect');
     assert.equal(sent[0].payload.intent, future ? 'training' : undefined);
     assert.deepEqual(replayEvent(sent[0], withGradingData(lessonCatalog(original)), learning.snapshot, true), sent[0]);
@@ -443,7 +444,7 @@ test('P1-1: submission across the deadline needs confirmation and a synced futur
   }
 });
 
-test('P1-2: a submitted receipt opens alongside the next check on the chapter and objective routes', t => {
+test('P1-2: a submitted receipt opens alongside the next check on the chapter and objective routes', async t => {
   storage();
   t.mock.timers.enable({apis: ['Date'], now: Date.parse('2026-01-09T10:00:00Z')});
   const r = original.exercises.find(item => item.id === 'G.A0.01.retention.01')!;
@@ -462,8 +463,184 @@ test('P1-2: a submitted receipt opens alongside the next check on the chapter an
     const tree = screen.render();
     assert.ok(find(tree, node => node.props.text === z.prompt));
     assert.ok(find(tree, node => node.type === 'summary' && Children.toArray(node.props.children as ReactNode).includes('Открыть предыдущий разбор')));
-    assert.ok(find(tree, node => node.type === 'p' && node.props.children === r.explanation));
-    assert.ok(find(tree, node => node.type === 'p' && node.props.children === (wrong ? 'Неверно' : 'Верно')));
+    assert.ok(!descendants(tree).some(node => node.props.children === r.explanation));
+    await openPreviousReview(tree);
+    const opened = screen.render();
+    assert.ok(find(opened, node => node.type === 'p' && node.props.children === r.explanation));
+    assert.ok(find(opened, node => node.type === 'p' && node.props.children === (wrong ? 'Неверно' : 'Верно')));
+    screen.unmount();
+  }
+});
+
+const practiceDay = (day: number) => Date.UTC(2026, 0, day, 10);
+const exercise = (suffix: string) => original.exercises.find(item => item.id === original.id + '.' + suffix)!;
+function contact(suffix: string, time: number, kind?: 'wrong' | 'help'): LearningEvent {
+  const item = exercise(suffix);
+  const fields = kind === 'help' ? {action: 'help', targetId: item.id}
+    : {action: 'attempt', exerciseId: item.id, answer: kind === 'wrong' ? 'Ana este acolo.' : item.answers[0]};
+  return {id: suffix + '.' + time, type: 'study', at: new Date(time).toISOString(), payload: {chapterId: original.id, ...fields}};
+}
+
+function credit(learning: Learning) {
+  const {study} = learning.snapshot;
+  const {evidence, retained, independent} = objectiveProgress(original, study)[0];
+  const {nominal} = objectiveReviewSchedules(original, study)[0];
+  return {evidence, retained, independent, nominal};
+}
+
+function submitPractice(screen: ReturnType<typeof openPractice>, answer?: string) {
+  if (answer) {
+    const field = find(screen.render(), node => node.type === 'textarea' || !!node.props.name);
+    (field.props.onChange as (arg: unknown) => void)(field.type === 'textarea' ? {target: {value: answer}} : answer);
+  }
+  const form = find(screen.render(), node => node.type === 'form');
+  (form.props.onSubmit as (event: {preventDefault(): void}) => void)({preventDefault() {}});
+}
+
+async function openPreviousReview(tree: ReactNode) {
+  const panel = find(tree, node => node.type === 'details' && !!node.props.onToggle);
+  assert.match(String(find(panel, node => node.type === 'summary').props.children), /считается подсказкой/);
+  (panel.props.onToggle as (e: unknown) => void)({currentTarget: {open: true}});
+  await nextTurn();
+}
+
+test('F1d P1-1: skewed and equal-time local training leaves every known check and the nominal date intact', t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: practiceDay(1)});
+  const c2 = exercise('control.02');
+  const route = original.id + '~control~' + c2.objectiveId;
+  for (const short of [true, false]) for (const skew of [0, 30000, 60000]) for (const wrong of [false, true]) {
+    const now = short ? practiceDay(1) + 144 * 60000 : practiceDay(9);
+    t.mock.timers.setTime(now);
+    const journal = [contact('control.01', practiceDay(1))];
+    if (!short) journal.push(contact('retention.01', practiceDay(2)));
+    journal.push(contact('control.02', now + skew, wrong ? 'wrong' : undefined));
+    const {learning, sent, publish} = driver(original, journal);
+    const before = credit(learning);
+    assert.equal(before.independent, !wrong);
+    assert.equal(before.retained, !short && !wrong);
+    const draft = readPracticeDraft(learning.accountScope, route, original, 'control', learning.snapshot.study, c2.objectiveId);
+    const answer = 'Ana este acolo.';
+    savePracticeDraft(learning.accountScope, route, {...draft, index: draft.ids.indexOf(c2.id), answer});
+    const screen = openPractice(learning, route);
+    submitPractice(screen);
+    if (skew === 60000) {
+      assert.equal(sent.length, 0);
+      assert.match(String(find(screen.render(), n => n.props.role === 'alert').props.children), /через минуту/);
+      assert.equal(find(screen.render(), n => n.props.name === c2.id).props.answer, answer);
+      t.mock.timers.tick(1);
+      submitPractice(screen);
+    }
+    assert.equal(sent.length, 1);
+    assert.equal(Date.parse(sent[0].at), now + skew + 1);
+    assert.equal(sent[0].payload.intent, 'training');
+    assert.equal(sent[0].payload.status, 'incorrect');
+    publish();
+    assert.deepEqual(credit(learning), before);
+    screen.unmount();
+  }
+});
+
+test('F1d P1-2: a later key is hidden until help is queued and cannot earn credit', async t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: practiceDay(23)});
+  const r = exercise('retention.01');
+  for (const failure of ['send', 'queue', null]) {
+    const {learning, sent, publish} = driver(original, [contact('control.01', practiceDay(1)),
+      contact('retention.01', practiceDay(2)), contact('o1.recovery', practiceDay(9), 'help')]);
+    if (failure === 'send') learning.sendPrepared = () => { throw new Error('Ошибка записи'); };
+    if (failure === 'queue') learning.whenQueued = async () => false;
+    const before = credit(learning);
+    const screen = openPractice(learning, original.id + '~retention~' + r.objectiveId);
+    const keyVisible = () => descendants(screen.render()).some(n => n.props.lang === 'ro' && n.props.children === r.answers[0]);
+    assert.equal(keyVisible(), false);
+    await openPreviousReview(screen.render());
+    publish();
+    assert.equal(keyVisible(), !failure);
+    if (failure) {
+      assert.ok(find(screen.render(), n => n.props.role === 'alert'));
+    } else {
+      assert.equal(sent[0].payload.action, 'help');
+      assert.equal(sent[0].payload.targetId, r.id);
+      assert.equal(retentionAccess(original, r, learning.snapshot.study, Date.now()).role, 'training');
+      t.mock.timers.tick(60000);
+      submitPractice(screen, 'Maria este aici');
+      publish();
+      const next = find(screen.render(), n => n.type === 'button' && String(n.props.children).startsWith('Следующее задание'));
+      (next.props.onClick as () => void)();
+      t.mock.timers.tick(60000);
+      submitPractice(screen, 'Ana este acasă.');
+      publish();
+      const last = sent.at(-1)!.payload;
+      assert.equal(last.exerciseId, r.id);
+      assert.equal(last.status, 'correct');
+      assert.equal(last.assisted, true);
+      assert.equal(last.explicitHelp, true);
+      assert.deepEqual(credit(learning), before);
+    }
+    screen.unmount();
+  }
+});
+
+test('F1d P1-2: historical answers in the atlas, journal and saved session require durable help', async t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: practiceDay(23)});
+  const {learning, sent, publish} = driver(original, [contact('control.01', practiceDay(1)),
+    contact('retention.01', practiceDay(2))]);
+  const r = exercise('retention.01');
+  const renderer = mount();
+  const render = () => renderer.render(SavedStudyAnswer, {
+    chapter: original, exerciseId: r.id, learning, children: r.answers[0],
+  });
+  const button = 'Открыть ответ (считается подсказкой)';
+  learning.whenQueued = async () => false;
+  press(render(), button);
+  await nextTurn();
+  assert.ok(find(render(), n => n.props.role === 'alert'));
+  learning.whenQueued = async () => true;
+  press(render(), button);
+  assert.notEqual(render(), r.answers[0]);
+  await nextTurn();
+  publish();
+  assert.equal(render(), r.answers[0]);
+  assert.equal(sent.at(-1)?.payload.targetId, r.id);
+  assert.equal(retentionAccess(original, r, learning.snapshot.study, Date.now()).available, false);
+  renderer.unmount();
+});
+
+test('F1d P2-3: both routes offer an independent blank start or the intact assisted answer', async t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: practiceDay(23)});
+  const r = exercise('retention.01');
+  for (const goal of [undefined, r.objectiveId]) for (const resume of [true, false]) {
+    const {learning, sent, publish} = driver(original, [contact('control.01', practiceDay(1)),
+      contact('retention.01', practiceDay(2), 'help'), contact('o1.recovery', practiceDay(3), 'help'),
+      contact('control.01', practiceDay(4), 'help'), contact('control.02', practiceDay(4), 'help')]);
+    const route = [original.id, 'retention', goal].filter(Boolean).join('~');
+    const read = () => readPracticeDraft(learning.accountScope, route, original, 'retention', learning.snapshot.study, goal);
+    savePracticeDraft(learning.accountScope, route, {...read(), ids: [r.id], answer: 'Ana', help: true});
+    const screen = openPractice(learning, route);
+    const hidden = () => !descendants(screen.render()).some(n => n.props.children === 'Ana' || n.props.text === r.hint);
+    assert.ok(hidden());
+    press(screen.render(), resume ? 'Продолжить с подсказкой' : 'Начать самостоятельно');
+    await nextTurn();
+    publish();
+    const field = find(screen.render(), n => n.props.id === 'deep-answer');
+    assert.equal(field.props.value, resume ? 'Ana' : '');
+    assert.equal(field.props.maxLength, 4000);
+    if (!resume) {
+      assert.ok(hidden());
+      assert.equal(sent.length, 0);
+      const old = read().inputs?.find(input => input.id === r.id);
+      assert.equal(old?.answer, 'Ana');
+      assert.equal(old.help, true);
+      (field.props.onChange as (e: unknown) => void)({target: {value: 'a'.repeat(4001)}});
+      assert.equal(find(screen.render(), n => n.props.id === 'deep-answer').props.value, 'a'.repeat(4000));
+    }
+    submitPractice(screen, r.answers[0]);
+    publish();
+    assert.equal(sent.at(-1)!.payload.assisted, resume);
+    assert.equal(credit(learning).retained, !resume);
     screen.unmount();
   }
 });

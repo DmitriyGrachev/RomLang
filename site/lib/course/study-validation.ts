@@ -25,7 +25,8 @@ export function hasStudyHelpTarget(chapter: Pick<StudyValidationChapter, 'id' | 
 }
 
 function readText(value:unknown,max:number,required=false){if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw new Error('Проверьте текст ответа');return value}
-export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,StudyValidationChapter>,history:StudyEvidence[],at:string,transferPrompt:(id:string)=>string|undefined,contentError=contentReferenceError,replay=false):Record<string,unknown>{
+export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,StudyValidationChapter>,history:StudyEvidence[],at:string,transferPrompt:(id:string)=>string|undefined,contentError=contentReferenceError,context:boolean | 'receipt'=false):Record<string,unknown>{
+ const replay = context === true;
  const chapterId=readText(p.chapterId,100,true);const chapter=chapters.get(chapterId);if(!chapter)throw contentError(chapterId,'Неизвестная глава');
  const chapterVersion=p.chapterVersion===undefined?DEEP_VERSION:readText(p.chapterVersion,24,true);
  if(!/^\d+\.\d+\.\d+$/.test(chapterVersion))throw new Error('Некорректная версия главы');
@@ -52,6 +53,11 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
    if(typeof p.exerciseId!=='string'||!p.exerciseId.trim()||p.exerciseId.length>150)throw new Error('Неизвестное задание этой главы');
    throw contentError(p.exerciseId,'Неизвестное задание этой главы');
   }
+  if (p.intent !== undefined && p.intent !== 'training') throw new Error('Неизвестный режим попытки');
+  if (p.explicitHelp !== undefined && typeof p.explicitHelp !== 'boolean') throw new Error('Некорректная отметка помощи');
+  if (p.schedulePolicy !== undefined && p.schedulePolicy !== 1 && p.schedulePolicy !== SCHEDULE_POLICY) {
+    throw new Error('Неизвестная версия расписания');
+  }
   const answer=readText(p.answer,4000,true);
   const result=replay?{status:p.status,canonical:p.canonical}:gradeDeepAnswer(answer,exercise);
   const status=chapterVersion===DEEP_VERSION?result.status:'pending';
@@ -72,8 +78,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   const schedulePolicy = replay ? p.schedulePolicy : SCHEDULE_POLICY;
   // A pending receipt can be validated more than once, including after offline sync.
   // Its assisted flag may already include a hint inferred from incomplete history.
-  const stamped = p.schedulePolicy === SCHEDULE_POLICY && typeof p.status === 'string';
-  const explicitHelp = (stamped || replay) && typeof p.explicitHelp === 'boolean'
+  const explicitHelp = (context === 'receipt' || replay) && typeof p.explicitHelp === 'boolean'
     ? p.explicitHelp : replay ? undefined : p.assisted === true || p.explicitHelp === true;
   let practiceRevision:number|undefined;
   if(exercise.mode==='practice'){
