@@ -130,7 +130,7 @@ export function dueStudyChapters(chapters:readonly DeepChapter[],history:readonl
  const evidence=[...history];
  const due:DueStudyChapter[]=[];
  for(const chapter of chapters){
-  const at=nextStudyReview(chapter.id,evidence,chapter);
+  const at=nextStudyReview(chapter.id,evidence,chapter,now.getTime());
   if(at&&Date.parse(at)<=now.getTime())due.push({chapter,due:at,mode:studyReviewMode(chapter.id,evidence,now.getTime(),chapter)});
  }
  return due.sort((a,b)=>Date.parse(a.due)-Date.parse(b.due));

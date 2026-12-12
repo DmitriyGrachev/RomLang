@@ -54,6 +54,8 @@ export type StudyEvidence = {
  viewIntent?:'reference'|'study';studyIntent?:'review';reassessment?:boolean;
  /** Practice series in use when this answer was recorded. Older receipts omit it. */
  practiceRevision?:number;
+ /** Missing on attempts accepted before due dates were enforced. */
+ schedulePolicy?:number;
  exerciseId?:string;objectiveId?:string;familyId?:string;mode?:string;
  answer?:string;prompt?:string;assisted:boolean;status?:'correct'|'spelling'|'incorrect'|'pending'|'submitted';
  skill:StudySkill;score?:number;total?:number;scenario?:'main'|'transfer';canonical?:string;

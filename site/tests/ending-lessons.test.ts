@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {deepChapterMap, deepExerciseMap} from '../lib/course/deep.ts';
-import {gradeDeepAnswer, retentionSeries} from '../lib/course/deep-engine.ts';
+import {DEEP_VERSION, gradeDeepAnswer, retentionSeries} from '../lib/course/deep-engine.ts';
+import type {StudyEvidence} from '../lib/course/deep-types.ts';
 import {selectStudySessionItems} from '../lib/course/study-session.ts';
 
 test('article and present-tense transfer reaches a five-item practice round, control and the first review', () => {
@@ -11,7 +12,13 @@ test('article and present-tense transfer reaches a five-item practice round, con
     assert.ok(round.some(row => deepExerciseMap.get(row.exerciseId)?.context), source);
     const firstControl = chapter.exercises.find(item => item.mode === 'control')!;
     assert.ok(firstControl.context && firstControl.translation, firstControl.id);
-    const freshReview = retentionSeries(chapter, []);
+    const controls = chapter.exercises.filter(item => item.mode === 'control').map((item): StudyEvidence => ({
+      id: item.id, chapterId: source, chapterVersion: DEEP_VERSION, action: 'attempt', skill: 'grammar',
+      objectiveId: item.objectiveId, familyId: item.familyId, mode: item.mode, exerciseId: item.id,
+      at: '2026-01-01T10:00:00Z', assisted: false, status: 'correct', novel: true,
+    }));
+    assert.deepEqual(retentionSeries(chapter, []), []);
+    const freshReview = retentionSeries(chapter, controls, Date.parse('2026-01-02T10:00:00Z'));
     assert.deepEqual(freshReview.map(item => item.objectiveId), chapter.objectives.map(goal => goal.id));
     for (const item of freshReview) {
       assert.ok(item.context && item.translation, item.id);

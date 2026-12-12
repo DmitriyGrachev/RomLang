@@ -6,7 +6,7 @@ import {orderedOptions} from '../../lib/course/exercise-order';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen,Check,Headphones,Mic,PenLine,RotateCcw,Search,Target} from 'lucide-react';
 import {deepChapters,deepChapterMap,deepCounts,studyLevels} from '../../lib/course/deep';
-import {DEEP_VERSION,gradeDeepAnswer,objectiveProgress,nextStudyReview,studyReviewMode,retentionReadyAt,familiarCheckAt,studyIssueCategories,studyAnswerFeedback} from '../../lib/course/deep-engine';
+import {DEEP_VERSION,gradeDeepAnswer,objectiveProgress,nextStudyReview,studyReviewMode,retentionAccess,studyIssueCategories,studyAnswerFeedback} from '../../lib/course/deep-engine';
 import type {DeepChapter,DeepExercise,StudyLevel} from '../../lib/course/deep-types';
 import type {Navigate} from './CourseApp';
 import type {Learning} from './useLearning';
@@ -17,7 +17,8 @@ import {RomanianText} from './RomanianText';
 import {ExerciseLanguageHelp} from './CourseLanguageHelp';
 import {chapterNeighbors,chapterPracticeComplete} from '../../lib/course/deep-navigation';
 import {selectStudyMistakes} from '../../lib/course/study-session';
-import {practiceItems,readPracticeDraft,savePracticeDraft} from '../../lib/course/practice-draft';
+import {practiceItems,practiceSelection,readPracticeDraft,savePracticeDraft} from '../../lib/course/practice-draft';
+import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event';
 import {studyContinuation} from '../../lib/course/daily-study';
 import {chapterLearningState} from '../../lib/course/study-navigation';
 
@@ -60,7 +61,7 @@ export function DeepRoute({learning,navigate,levelId}:{learning:Learning;navigat
  const chooseLevel=(value:StudyLevel)=>{setLevel(value);setQuery('')};
  const list=deepChapters.filter(c=>c.level===level&&(!query.trim()||[c.title,c.summary,c.strand,strandLabel(c.strand),...c.examples.map(e=>e.ro)].join(' ').toLocaleLowerCase('ro').includes(query.toLocaleLowerCase('ro'))));
  const hasHistory=history.some(e=>deepChapterMap.has(e.chapterId));
- const due=deepChapters.filter(c=>{const date=nextStudyReview(c.id,history,c);return date&&Date.parse(date)<=now});
+ const due=deepChapters.filter(c=>{const date=nextStudyReview(c.id,history,c,now);return date&&Date.parse(date)<=now});
  return <section className="deep-page deep-route">
   <div className="deep-hero"><div>
    <p className="study-context">Румынский для жизни в Бухаресте · A0 → B2</p>
@@ -145,7 +146,8 @@ export function DeepPracticeView({id,learning,navigate}:{id?:string;learning:Lea
 function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{chapter:DeepChapter;route:string;initialMode:DeepExercise['mode'];objectiveId?:string;learning:Learning;navigate:Navigate}){
  const history=learning.snapshot.study;
  const now=useStudyTime();
- const [saved]=useState(()=>readPracticeDraft(learning.accountScope,route,chapter,initialMode,history,objectiveId));
+ const [saved]=useState(()=>readPracticeDraft(learning.accountScope,route,chapter,initialMode,history,objectiveId,now));
+ const [early,setEarly]=useState(initialMode==='retention'&&saved.mode==='practice');
  const [mode,setMode]=useState(saved.mode);
  const [index,setIndex]=useState(saved.index);
  const [ids,setIds]=useState(saved.ids);
@@ -169,19 +171,24 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  },[learning.accountScope,route,mode,ids,index,answer,help,wordHelp,receipt,retrying,choiceRun]);
  const languageTexts=item?[item.prompt,item.context??'',...(item.choices??[])]:[];
  const resetAnswer=()=>{setRetrying(false);setAnswer('');setReceipt('');setHelp(false);setWordHelp(false);setError('');setReport('');setReportSaved(false)};
- const switchMode=(m:typeof mode)=>{setMode(m);setIds(practiceItems(chapter,m,history,objectiveId).map(e=>e.id));setChoiceRun(run=>run+1);setIndex(0);resetAnswer()};
+ const switchMode=(m:typeof mode)=>{
+  const selection=practiceSelection(chapter,m,history,objectiveId,now);
+  setEarly(m==='retention'&&selection.mode==='practice');
+  setMode(selection.mode);setIds(selection.ids);setChoiceRun(run=>run+1);setIndex(0);resetAnswer();
+ };
  const {next:nextChapter}=chapterNeighbors(chapter.id);
  const goals=objectiveProgress(chapter,history);
  const independentlyChecked=goals.length>0&&goals.every(g=>g.independent);
  const practised=chapterPracticeComplete(chapter,history);
  const deferredSeries=mode==='retention'&&items.some(exercise=>!history.some(event=>event.action==='attempt'&&event.exerciseId===exercise.id));
  const familiar=item&&history.some(e=>e.action==='attempt'&&e.familyId===item.familyId);
- const firstReady=item?retentionReadyAt(chapter.id,item.objectiveId,history):undefined;
- const nextRecall=item?familiarCheckAt(item,history):undefined;
- const readyAt=firstReady&&Math.max(firstReady,nextRecall??0);
- const waitForRetention=mode==='retention'&&item&&!result&&(!readyAt||now<readyAt);
+ const access=item?retentionAccess(chapter,item,history,now):undefined;
+ const nextRecall=access?.familiarAt;
+ const readyAt=access?.readyAt;
+ const waitForRetention=mode==='retention'&&item&&!result&&!access?.available;
+ const opensAt=readyAt!==undefined?new Date(readyAt).toLocaleString('ru-RU',{timeZone:DAILY_STUDY_TIME_ZONE}):undefined;
  const nextParallel=item&&result&&result.status!=='correct'&&result.status!=='pending'&&mode!=='practice'
-  ?practiceItems(chapter,'retention',history,item.objectiveId).find(e=>e.id!==item.id&&!history.some(h=>h.action==='attempt'&&h.familyId===e.familyId)):undefined;
+  ?practiceItems(chapter,'retention',history,item.objectiveId,now).find(e=>e.mode==='retention'&&e.id!==item.id&&!history.some(h=>h.action==='attempt'&&h.familyId===e.familyId)):undefined;
  const openParallel=()=>{if(!nextParallel)return;setIds([nextParallel.id]);setMode('retention');setIndex(0);resetAnswer();};
  const insertLetter=(letter:string)=>{
   const field=textarea.current;if(!field)return;
@@ -209,9 +216,14 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
   <p className="muted">{mode==='practice'?'Разбирай примеры, пробуй ответить и читай объяснение. Здесь можно пользоваться переводом и подсказкой.':mode==='control'?'Проверь понимание в другом примере. Если понадобится перевод или подсказка, ответ сохранится как работа с помощью.':'Новые задания для проверки спустя сутки после самостоятельной работы. Ожидание относится только к этому режиму; следующую главу можно открыть сейчас.'}</p>
   {chapter.id==='G.A0.01'&&<p className="deep-word-help-note">В этой главе проверяем слова, участника, действие, вопрос и отрицание. Формы глаголов пока даны как готовые образцы с переводом. Спряжение подробно разберём в A1.</p>}
   </details>
+  {early&&mode==='practice'&&item&&<p className="deep-notice" role="status">
+   Сейчас доступна тренировка. {opensAt
+    ? access?.available?'Для проверки нужен доступный пример.':`Следующая проверка этой цели откроется ${opensAt} по Бухаресту.`
+    :'Для проверки спустя время сначала ответь самостоятельно.'}
+  </p>}
   {waitForRetention?<div className="deep-notice">
    <h2>Новый контекст — для проверки спустя время</h2>
-   <p>{readyAt&&familiar?`Вы уже работали с этим примером. Самостоятельная повторная проверка откроется ${new Date(readyAt).toLocaleString('ru-RU')}.`:readyAt?`Это задание откроется ${new Date(readyAt).toLocaleString('ru-RU')}, минимум через сутки после первой самостоятельной проверки этой цели.`:'Сначала выполни самостоятельную проверку этой цели. После неё новый контекст откроется через сутки.'}</p>
+   <p>{opensAt?`Проверка откроется ${opensAt} по Бухаресту.`:'Сначала выполни самостоятельную проверку этой цели. После неё новый контекст откроется через сутки.'}</p>
    <div className="button-row"><button className="button green" onClick={()=>switchMode(readyAt?'practice':'control')}>{readyAt?'Повторить знакомый материал':'К самостоятельной проверке'}</button><button className="button outline" onClick={next}>Проверить следующую цель</button></div>
   </div>:!item?<div className="deep-complete">
    <Check size={36}/><h2>{deferredSeries?'Часть заданий ждёт повторения':'Эта серия завершена'}</h2>

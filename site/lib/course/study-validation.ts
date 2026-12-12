@@ -3,6 +3,8 @@ import {DEEP_VERSION,gradeDeepAnswer,studyIssueCategories} from './deep-grading.
 import {contentReferenceError} from './content-reference.ts';
 import {writingRubric} from './deep-writing.ts';
 import {currentPracticeRevision} from './practice-progress.ts';
+import {SCHEDULE_POLICY} from './retention-schedule.ts';
+import {DAY_MS, FAMILIAR_CHECK_DAYS} from './review-schedules.ts';
 import type {DeepChapter,DeepExercise,StudyEvidence,StudyEvaluation} from './deep-types.ts';
 
 type ExerciseKey = Pick<DeepExercise,'id'|'objectiveId'|'familyId'|'mode'|'practiceRevision'|'answers'|'kind'|'caseSensitive'|'punctuationSensitive'>;
@@ -16,7 +18,6 @@ export type StudyValidationChapter = {
   speaking: {rubric: RubricKey[]};
 };
 
-const DAY=86_400_000;
 export function hasStudyHelpTarget(chapter: Pick<StudyValidationChapter, 'id' | 'exercises'>, targetId: string): boolean {
   return chapter.exercises.some(exercise => exercise.id === targetId) ||
     ['listen.main', 'listen.transfer', 'writing.main', 'writing.transfer', 'speaking.main', 'speaking.transfer']
@@ -58,7 +59,9 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   const checks=prior.filter(e=>e.chapterVersion===chapterVersion&&e.familyId===exercise.familyId&&e.action==='attempt');
   const lastExposure=prior.filter(e=>e.chapterVersion===chapterVersion&&((e.action==='attempt'&&e.familyId===exercise.familyId)||(e.action==='help'&&e.targetId===exercise.id)));
   // A familiar task can support a spaced recheck only after three weeks without seeing it.
-  const reassessment=exercise.mode!=='practice'&&checks.length>0&&lastExposure.every(e=>Date.parse(at)-Date.parse(e.at)>=21*DAY);
+  const reassessment = replay ? p.reassessment === true : exercise.mode !== 'practice' && checks.length > 0
+    && lastExposure.every(e => Date.parse(at) - Date.parse(e.at) >= FAMILIAR_CHECK_DAYS * DAY_MS);
+  const schedulePolicy = replay ? p.schedulePolicy : SCHEDULE_POLICY;
   let practiceRevision:number|undefined;
   if(exercise.mode==='practice'){
    const current=currentPracticeRevision(chapter);
@@ -72,9 +75,10 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   }
   return {...base,answer,exerciseId:exercise.id,objectiveId:objective.id,familyId:exercise.familyId,mode:exercise.mode,skill:objective.skill,
    ...(practiceRevision===undefined?{}:{practiceRevision}),
+   ...(schedulePolicy===undefined?{}:{schedulePolicy}),
    ...((status==='correct'||status==='spelling')&&typeof result.canonical==='string'?{canonical:result.canonical}:{}),
    ...(p.studyIntent==='review'?{studyIntent:'review'}:{}),...(reassessment?{reassessment:true}:{}),
-   assisted:reassessment?p.assisted===true:helped(exercise.id),novel:checks.length===0,status};
+   assisted:reassessment?p.assisted===true:helped(exercise.id),novel:replay?p.novel:checks.length===0,status};
  }
  if(p.action==='writing'||p.action==='speaking'){
   const answer=readText(p.answer,20000,true);const recordingId=p.recordingId===undefined?undefined:readText(p.recordingId,80,true);
