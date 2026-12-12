@@ -36,7 +36,7 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
     <Panel className="rl-progress-panel">
       <h2>Главы по уровням</h2>
       <ul className="rl-progress-levels">
-        {levels.map(({ id, total, retained, studying }) => <li key={id}>
+        {levels.map(({ id, total, retained, studying, productive }) => <li key={id}>
           <a className="rl-progress-level" href={`?page=course&id=${id}`} onClick={event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
@@ -44,13 +44,16 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
           }}>
             <strong>{id}</strong>
             <span className="rl-progress-level-main">
-              <span>закреплено {retained} из {total}</span>
+              <span>Формы закреплены в {retained} из {total} глав</span>
               <span className="rl-progress-track" aria-hidden="true">
                 <span style={{ width: total ? `${100 * retained / total}%` : 0 }} />
               </span>
             </span>
             <span>изучается {studying}</span>
           </a>
+          <small>Продуктивная работа · {productive.done ? `выполнена в ${productive.done} из ${total} глав` : 'нет данных'}
+            {productive.done > 0 && <><br />Самопроверка · {productive.self || 'нет данных'} · Оценка преподавателя со слов ученика · {productive.teacher || 'нет данных'}</>}
+          </small>
         </li>)}
       </ul>
       <p className="rl-progress-goals">Цели: засчитано без подсказок {goals.independent}, закреплено {goals.retained} из {goals.total}.</p>
@@ -131,7 +134,7 @@ export default function ProgressPage({ accountScope, learning, navigate }: {
         <Button onClick={() => { setResult(undefined); setRequest(current => current + 1); }}>Повторить загрузку</Button>
       </Panel> : <p role="status">Загружаем прогресс…</p>}
     <BackupPanel accountScope={accountScope} learning={learning} />
-    <p className="rl-progress-note">Глава засчитывается после ответов без подсказки и проверки через сутки. Уровень CEFR курс не присваивает.</p>
+    <p className="rl-progress-note">Формы закреплены после самостоятельных ответов и отложенной проверки всех целей главы. Письмо, говорение и перенос учитываются отдельно. Сдача работы не означает положительной оценки. Уровень CEFR курс не присваивает.</p>
     <a className="rl-progress-details" href="?page=legacy-progress" onClick={event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
