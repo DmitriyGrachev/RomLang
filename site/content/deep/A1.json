@@ -1963,16 +1963,16 @@
         "familyId": "G.A1.02.read-evidence-2",
         "mode": "control",
         "kind": "choice",
-        "prompt": "Maria: «Am treizeci de ani». Выпишите число возраста словами.",
+        "prompt": "На встрече Ирина говорит «Am douăzeci și patru de ani». Выберите её возраст.",
         "answers": [
-          "treizeci"
+          "douăzeci și patru"
         ],
-        "explanation": "Treizeci означает «тридцать». В Am treizeci de ani оно отвечает на вопрос о числе лет. De ani уточняет, что число обозначает годы, но по условию в ответе нужно только число.",
-        "hint": "Найдите после глагола слово, которое отвечает на вопрос «сколько?».",
+        "explanation": "В группе douăzeci și patru десятки и единицы соединены словом și. Ирина говорит, что ей двадцать четыре года. При указании такого возраста перед ani ставится de.",
+        "hint": "Найдите число перед de ani.",
         "choices": [
-          "treizeci",
-          "douăzeci",
-          "patruzeci"
+          "douăzeci și patru",
+          "patruzeci și doi",
+          "douăzeci"
         ]
       },
       {
@@ -10030,15 +10030,15 @@
         "familyId": "G.A1.08.read-evidence-3",
         "mode": "control",
         "kind": "choice",
-        "prompt": "«aceste cărți / acele cărți»: выпишите ближнюю группу.",
+        "prompt": "На столе рядом с вами лежат две ручки, а у окна ещё две. Как указать на те, что под рукой?",
         "answers": [
-          "aceste cărți"
+          "aceste pixuri"
         ],
-        "explanation": "В обеих группах речь о нескольких книгах. Aceste — ближняя форма для женского множественного перед существительным, а acele — дальняя. Для значения «эти книги» выбираем aceste cărți.",
-        "hint": "Сравните две короткие формы женского множественного в таблице по значению «эти» и «те».",
+        "explanation": "Pixuri — множественное число существительного среднего рода. Перед ним ближнее указание имеет форму aceste. Сочетание acele pixuri выбрали бы для ручек у окна.",
+        "hint": "Сравните расстояние от говорящего до каждой пары.",
         "choices": [
-          "aceste cărți",
-          "acele cărți"
+          "aceste pixuri",
+          "acele pixuri"
         ]
       },
       {
@@ -12815,9 +12815,8 @@
         "familyId": "G.A1.10.control.grup-la-parter",
         "mode": "control",
         "kind": "gap",
-        "context": "Sunteți la etaj. Voi ___ la parter. Acolo noi ___ cheia de la recepție.",
-        "prompt": "Вы спускаетесь, а мы просим ключ. Дополните рассказ формами a coborî («спускаться») и a cere («просить»). Запишите ответы по порядку через запятую.",
-        "translation": "Вы наверху. Вы ___ на первый этаж. Там мы ___ ключ на стойке регистрации.",
+        "prompt": "Вы спускаетесь, а мы просим меню. Запишите только формы a coborî и a cere по порядку через запятую.",
+        "translation": "Вы наверху. Вы ___ на первый этаж. В ресторане мы ___ меню.",
         "answers": [
           "coborâți, cerem",
           "coborâți,cerem",
@@ -12827,8 +12826,9 @@
           "coborâți; cerem",
           "coborâți;cerem"
         ],
-        "explanation": "С voi берём coborâți, потому что спускаются собеседники. В просьбе о ключе действует группа говорящего, поэтому noi cerem. У a cere для noi к cer- добавляется -em.",
-        "hint": "Для спуска ориентируйтесь на voi, для просьбы на noi. У каждого глагола свой набор форм."
+        "explanation": "С voi глагол a coborî принимает форму coborâți. За столиком меню просит группа говорящего, поэтому у a cere нужно окончание -em и получается cerem.",
+        "hint": "У каждого действия свой исполнитель. Сначала voi, затем noi.",
+        "context": "Sunteți la etaj. Voi ___ la parter. La restaurant noi ___ meniul."
       },
       {
         "id": "G.A1.10.control.vorba-cu-sora",
@@ -18846,12 +18846,12 @@
         "familyId": "G.A1.14.transfer.route-after-skipped-stop",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Маршрут «Întâi la teatru, apoi la bancă, la final la hotel». Театр отменили. Запишите только слова, называющие оставшиеся пункты, без предлогов, в порядке поездки через пробел.",
+        "prompt": "Маршрут «Întâi la gară, apoi la muzeu, la final la parc». Поездку на вокзал отменили. Запишите только слова, называющие оставшиеся пункты, без предлогов, по порядку через пробел.",
         "answers": [
-          "bancă hotel"
+          "muzeu parc"
         ],
-        "explanation": "После отмены театра бывшая вторая остановка становится первой. На неё указывает слово apoi. Помета la final сохраняет гостиницу в конце маршрута.",
-        "hint": "Уберите первый шаг, сохранив взаимный порядок остальных."
+        "explanation": "После отмены поездки на вокзал первой остановкой станет музей. Слово apoi вводило этот пункт после вокзала. Помета la final оставляет парк последней остановкой.",
+        "hint": "Уберите первый шаг и проследите за словами порядка."
       },
       {
         "id": "G.A1.14.retention.lectura-aplicata",
@@ -20195,12 +20195,12 @@
         "familyId": "G.A1.15.restructure-3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "В чеке указано «3 pâini × 4 lei = 12 lei». Сколько буханок? Ответ словами.",
+        "prompt": "В чеке «5 mere × 2 lei = 10 lei». Сколько яблок купили? Запишите только слово, обозначающее количество.",
         "answers": [
-          "trei"
+          "cinci"
         ],
-        "explanation": "Trei означает три. Количество видно в группе 3 pâini. Одна буханка стоит четыре лея. Общая стоимость покупки — двенадцать леев.",
-        "hint": "В чеке найдите число перед названием товара. Цена за одну буханку и итог здесь не нужны."
+        "explanation": "Количество указано в группе 5 mere. Пять по-румынски — cinci. Два лея стоит одно яблоко, а десять леев заплатили за всю покупку.",
+        "hint": "Найдите число рядом с названием товара."
       },
       {
         "id": "G.A1.15.control.06",
@@ -21450,17 +21450,17 @@
         "familyId": "G.A1.16.control.generated.calendar-digital-to-spoken-confirmation",
         "mode": "control",
         "kind": "transform",
-        "prompt": "В письме «joi, 07:15». Подтвердите встречу словами в порядке день, предлог la, час и минуты через și. Используйте разговорную модель без ora.",
+        "prompt": "В афише «marți, 10:15». Запишите только фрагмент с днём и временем словами в порядке день, предлог la, час и минуты через și. Используйте разговорную модель без ora.",
         "answers": [
-          "joi la șapte și un sfert",
-          "joi la șapte și cincisprezece",
-          "joi, la șapte și un sfert",
-          "joi, la șapte și cincisprezece",
-          "joi la șapte și cincisprezece minute",
-          "joi, la șapte și cincisprezece minute"
+          "marți la zece și un sfert",
+          "marți la zece și cincisprezece",
+          "marți, la zece și un sfert",
+          "marți, la zece și cincisprezece",
+          "marți la zece și cincisprezece minute",
+          "marți, la zece și cincisprezece minute"
         ],
-        "explanation": "Четверг передаём словом joi. В 07:15 прошло пятнадцать минут после семи. Можно сказать șapte și un sfert или șapte și cincisprezece. После cincisprezece допустимо добавить minute.",
-        "hint": "Четверть часа и пятнадцать минут обозначают один и тот же интервал."
+        "explanation": "Marți означает «во вторник». Начало в четверть одиннадцатого, поэтому после la называем уже прошедшие десять часов. К zece прибавляем și un sfert или și cincisprezece minute. Слово minute можно опустить.",
+        "hint": "Пятнадцать минут составляют четверть часа."
       },
       {
         "id": "G.A1.16.control.06",
@@ -26850,12 +26850,12 @@
         "familyId": "G.A1.20.transfer.future-after-person-and-number-change",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Соседка сообщила «Eu o să vin la picnic». Теперь говорят все её соседи вместе с ней. Начните с noi, сохранив конструкцию будущего.",
+        "prompt": "Виктор обещает «Eu o să aduc sucul». Теперь он и брат обещают это вместе. Начните с noi и сохраните остальные слова, изменив форму глагола.",
         "answers": [
-          "Noi o să venim la picnic"
+          "Noi o să aducem sucul"
         ],
-        "explanation": "В обороте o să первые два слова сохраняются при смене лица. Приходить собирается группа, поэтому после них вместо vin требуется форма venim для noi.",
-        "hint": "Измените личную форму после показателя будущего."
+        "explanation": "Оборот o să сохраняется при смене лица. Виктор и брат говорят о себе вместе. Для noi у глагола a aduce нужна форма aducem, поэтому обещание звучит как Noi o să aducem sucul.",
+        "hint": "Уточните, сколько человек принесут сок."
       },
       {
         "id": "G.A1.20.retention.02",
@@ -26890,12 +26890,12 @@
         "familyId": "G.A1.20.retention.lectura-aplicata",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "В ответ на приглашение двое коллег обещают приехать вечером. «Noi o să ___ seara.» Вставьте форму a veni.",
+        "prompt": "Две подруги обещают приготовить ужин. Вставьте только форму a face.\nNoi o să ___ cina.",
         "answers": [
-          "venim"
+          "facem"
         ],
-        "explanation": "Коллеги говорят о себе вместе. После o să требуется форма глагола, согласованная с noi, поэтому вписываем venim. Слово seara уточняет время приезда.",
-        "hint": "Выберите личную форму для группы говорящих."
+        "explanation": "Подруги включают себя в число тех, кто приготовит ужин. После o să глагол a face получает форму первого лица множественного числа facem. Форма fac подошла бы к eu или ele.",
+        "hint": "Кто говорит о приготовлении ужина?"
       }
     ],
     "writing": {
@@ -32003,16 +32003,16 @@
         "familyId": "G.A1.24.read-evidence-2",
         "mode": "control",
         "kind": "choice",
-        "prompt": "«Ieri am fost acasă. Mâine o să vin». Выпишите будущую группу.",
+        "prompt": "«Ieri am lucrat de acasă. Duminică o să vin la birou». Выберите глагольную группу, которая передаёт будущий план.",
         "answers": [
           "o să vin"
         ],
-        "explanation": "Группа o să vin означает «я приду». Mâine указывает день, но в глагольную группу не входит. В первой фразе am fost относится ко вчерашнему событию.",
-        "hint": "Найдите реплику о завтрашнем дне. Из неё выпишите только глагол вместе с началом будущей формы.",
+        "explanation": "Am lucrat сообщает о вчерашней работе. Воскресенье названо словом duminică, а сам план прийти в офис выражает группа o să vin. Будущее здесь узнаём по o să перед личной формой.",
+        "hint": "Ищите действие, которое автор ещё планирует.",
         "choices": [
-          "o să vin",
-          "Ieri",
-          "am fost"
+          "am lucrat",
+          "Duminică",
+          "o să vin"
         ]
       },
       {

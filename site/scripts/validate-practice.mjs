@@ -2,22 +2,24 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { deepChapters } from '../lib/course/deep.ts';
-import { detectKeys } from './audit-practice.mjs';
+import { audit, detectKeys } from './audit-practice.mjs';
 
 export function violations(chapters, allowlist) {
   for (const [id, reason] of Object.entries(allowlist)) {
     if (typeof reason !== 'string' || !reason.trim()) throw new Error('Нет причины исключения для ' + id);
   }
   const issues = [];
-  for (const chapter of chapters) {
-    for (const e of chapter.exercises) {
-      // Translation is audit-only for literal matches. Explicit instructions always fail.
-      const { instruction } = detectKeys(e);
-      if (instruction) issues.push(e.id + ':instruction');
-      if (!Object.hasOwn(allowlist, e.id) && detectKeys({ ...e, translation: '' }).keyOpen) {
-        issues.push(e.id + ':keyOpen');
-      }
+  // Translation is audit-only for literal matches. Explicit instructions always fail.
+  const exercises = new Map(chapters.flatMap(c => c.exercises.map(e => [e.id, e])));
+  for (const { id, mode, matches } of audit(chapters, allowlist)) {
+    if (matches.instruction) issues.push(id + ':instruction');
+    if (matches.keyOpen && !Object.hasOwn(allowlist, id) &&
+        detectKeys({ ...exercises.get(id), translation: '' }).keyOpen) {
+      issues.push(id + ':keyOpen');
     }
+    if (mode === 'practice') continue;
+    if (matches.theoryCopy) issues.push(id + ':theoryCopy');
+    if (matches.exampleCopy || matches.restored) issues.push(id + ':examples');
   }
   return issues.sort();
 }
@@ -41,7 +43,7 @@ if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
   const baseline = JSON.parse(readFileSync(path, 'utf8'));
   const current = violations(deepChapters, allowlist);
   const { added, fixed, retained } = compareIssues(current, baseline);
-  for (const issue of added) console.error('ERROR раскрытый ключ ' + issue);
+  for (const issue of added) console.error('ERROR ' + issue);
   if (added.length) process.exitCode = 1;
   if (fixed.length && values.tighten) {
     writeFileSync(path, JSON.stringify(retained, null, 2) + '\n');
@@ -49,5 +51,7 @@ if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
   } else if (fixed.length) {
     console.log('Исправлено ' + fixed.length + '. Запустите npm run check:practice -- --tighten');
   }
-  console.log('practice: violations=' + current.length + ' new=' + added.length);
+  const count = key => current.filter(issue => issue.endsWith(':' + key)).length;
+  console.log('practice: violations=' + current.length + ' new=' + added.length +
+    ' theoryCopy=' + count('theoryCopy') + ' examples=' + count('examples'));
 }
