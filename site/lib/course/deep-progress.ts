@@ -36,17 +36,22 @@ function chapterHistory(history: readonly StudyEvidence[], chapterId: string, ch
     goal.push(e);
     byGoal.set(e.objectiveId, goal);
   }
-  return {contacts, byGoal, last, delayed, delayedAt};
+  return {contacts, attempts, byGoal, last, delayed, delayedAt};
 }
 
 export function objectiveProgress(chapter: ObjectiveChapter & Partial<CheckChapter>, history: readonly StudyEvidence[]) {
-  const {byGoal, delayedAt} = chapterHistory(history, chapter.id, chapter);
-  return chapter.objectives.map(o => {
+  return chapterProgress(chapter, history).objectives;
+}
+
+export function chapterProgress(chapter: ObjectiveChapter & Partial<CheckChapter>, history: readonly StudyEvidence[]) {
+  const {attempts, byGoal, delayedAt} = chapterHistory(history, chapter.id, chapter);
+  const objectives = chapter.objectives.map(o => {
     const all = byGoal.get(o.id) ?? [];
     const {independent, retained, accuracy, eligible} = retentionSchedule(all, undefined, false, delayedAt);
     const assisted = all.some(e => e.assisted && e.status === 'correct');
     return {id: o.id, label: o.label, attempts: all.length, assisted, independent, retained, accuracy, evidence: eligible};
   });
+  return {attempts, objectives};
 }
 
 type Family = Pick<DeepExercise, 'id' | 'familyId'>;

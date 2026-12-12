@@ -2,7 +2,7 @@ import type { TodayProjection } from '../content-client.ts';
 import { dailyEventKey, dailyRetentionStart, studyActivityKey, wordActivityKey } from '../daily-event.ts';
 import { bucharestDay, dailyStudyActivity, shiftCalendarDay } from '../daily-study.ts';
 import { DEEP_VERSION } from '../deep-grading.ts';
-import { objectiveProgress } from '../deep-progress.ts';
+import { chapterProgress } from '../deep-progress.ts';
 import type { StudyEvidence, StudyLevel } from '../deep-types.ts';
 import type { LearningEnvelope } from '../learning-state.ts';
 import { completedChapterCount } from '../next-action.ts';
@@ -46,7 +46,7 @@ function listeningCounts(study: readonly StudyEvidence[]) {
   return { submissions, ...totals, scenarios: [...scenarios.values()] };
 }
 
-function skillCounts(study: readonly StudyEvidence[], attempts: Snapshot['attempts'], cutoff: number) {
+function skillCounts(study: readonly StudyEvidence[], attempts: Snapshot['attempts'], cutoff: number, assistance: ReadonlyMap<string, boolean>) {
   const reading = { answers: 0, correctFirst: 0, first: 0 };
   const listening = listeningCounts(study);
   const writing = { submissions: 0, teacherFeedback: 0, assisted: 0 };
@@ -78,7 +78,7 @@ function skillCounts(study: readonly StudyEvidence[], attempts: Snapshot['attemp
   for (const first of firstReading.values()) {
     if (first.status !== 'correct' && first.status !== 'incorrect' && first.status !== 'spelling') continue;
     reading.first++;
-    reading.correctFirst += Number(first.status === 'correct' && !first.assisted);
+    reading.correctFirst += Number(first.status === 'correct' && !(assistance.get(first.id) ?? first.assisted));
   }
   for (const exerciseAttempts of Object.values(attempts)) {
     let first: (typeof exerciseAttempts)[number] | undefined;
@@ -153,6 +153,7 @@ export function progressViewData(
     else byChapter.set(event.chapterId, [event]);
   }
 
+  const assistance = new Map<string, boolean>();
   const goals = { independent: 0, retained: 0, total: 0 };
   const rows = levels.map(id => {
     const chapters = projection.chapters.filter(chapter => chapter.level === id);
@@ -164,7 +165,10 @@ export function progressViewData(
       productive.done += Number(work.done);
       productive.self += Number(work.self);
       productive.teacher += Number(work.teacher);
-      const objectives = objectiveProgress(chapter, events);
+      const {objectives, attempts} = chapterProgress(chapter, events);
+      for (const attempt of attempts) {
+        if (attempt.skill === 'reading') assistance.set(attempt.id, attempt.assisted);
+      }
       goals.total += objectives.length;
       goals.independent += objectives.filter(goal => goal.independent).length;
       goals.retained += objectives.filter(goal => goal.retained).length;
@@ -173,7 +177,7 @@ export function progressViewData(
     }
     return { id, total: chapters.length, retained: completedChapterCount(chapters, history, now), studying, productive };
   });
-  const skills = skillCounts(history, snapshot.attempts, now.getTime());
+  const skills = skillCounts(history, snapshot.attempts, now.getTime(), assistance);
   return { levels: rows, goals, skills, activity: activityData(snapshot, now, daily) };
 }
 

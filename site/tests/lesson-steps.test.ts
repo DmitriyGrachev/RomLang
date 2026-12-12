@@ -77,6 +77,11 @@ test('all 120 chapters keep every section and practice task, in engine order wit
       assert.ok(card.examples.every(example => chapter.examples.includes(example) && example.ro), card.id);
     }
 
+    for (const section of chapter.sections) {
+      const shown = [...seen].filter(text => section.body.includes(text));
+      assert.deepEqual(shown, section.body, chapter.id + '.' + section.key);
+    }
+
     const authoredOrder = practice.every((step, index) => step.exercise === original[index]);
     for (let index = 0; index < cards.length - 1; index++) {
       const gap = steps.slice(steps.indexOf(cards[index]) + 1, steps.indexOf(cards[index + 1]));
@@ -132,6 +137,14 @@ test('rules and examples precede the five audited exercises on the paginated pat
       assert.ok(cards.some(card => card.examples.some(example => example.ro.includes('încât'))));
     }
   }
+});
+
+test('G.A0.07 presents the four stress rules in order across theory screens', () => {
+  const chapter = deepChapters.find(item => item.id === 'G.A0.07')!;
+  const rules = buildLessonSteps(chapter, [], publishedCoverage)
+    .filter(step => step.kind === 'theory').flatMap(theoryScreens)
+    .flatMap(screen => screen.paragraphs).filter(text => text.startsWith('Тенденция '));
+  assert.deepEqual(rules.map(text => text.split('.')[0]), ['Тенденция 1', 'Тенденция 2', 'Тенденция 3', 'Тенденция 4']);
 });
 
 test('a key found only in a later rule or table appears before practice, even without coverage', () => {
