@@ -131,6 +131,39 @@
     },
     "transferPrompt": "În povestire apare: „Portarul deschise fereastra și privi spre gară.” Rescrieți acțiunile într-un reportaj neutru despre ce s-a întâmplat."
   },
+  "G.B2.36.o1": {
+    "section": "meaning",
+    "example": "Declarația de la Chișinău a precedat votul din noiembrie din România.",
+    "genre": "Подпись к дару архивиста",
+    "transferPrompt": "В письме архивист пишет, что начал собирать документы через два года после референдума по Конституции Румынии. Опись подтверждает дар в 2001 году. Восстановите на румынском четыре даты от принятия Декларации независимости Республики Молдова до дарения, включив референдум и начало коллекции. Укажите источники. Проверьте, следует ли из дат, что референдум вдохновил собирателя.",
+    "source": {
+      "title": "Parlamentul Republicii Moldova · Declarația de Independență",
+      "url": "https://presedinte.md/app/webroot/Constitutia_RM/Constitutia_RM_EN.pdf#page=9",
+      "note": "С. 9–14, официальный английский перевод. Место и дата в конце документа."
+    }
+  },
+  "G.B2.36.o2": {
+    "section": "usage",
+    "example": "Unii legau șnurul de o ramură, iar alții îl păstrau.",
+    "genre": "Реплика ведущего мастерской",
+    "transferPrompt": "Ведущий уверяет, что все семьи хранят нить в альбоме. Один гость говорит «O păstrăm în album», другой — «O legăm de o ramură». По-румынски исправьте слова ведущего, передайте оба рассказа и сошлитесь на описание института, чтобы показать, какой из вариантов там упомянут. Не приписывайте обычай целой стране.",
+    "source": {
+      "title": "Institutul Național al Patrimoniului · Mărțișorul",
+      "url": "https://patrimoniu.ro/ro/articles/4zli9mt-em1tfg",
+      "note": "Различия в сроках ношения и дальнейшей судьбе нити."
+    }
+  },
+  "G.B2.36.o3": {
+    "section": "limits",
+    "example": "Dintre cei întrebați, doar șase locuiesc în cartier.",
+    "genre": "Вопрос на заседании",
+    "transferPrompt": "Совет считает уличную выставку выбором всего двора. Из 16 опрошенных владельцев квартир её поддержали 12. Арендаторов не приглашали. Скажите по-румынски, кого представляют три четверти, спросите у совета, как учтут арендаторов, и предложите им выступить. Проверьте, назвали ли вы обе группы.",
+    "source": {
+      "title": "Совет Европы · CEFR",
+      "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+      "note": "Ориентир для обсуждения разных позиций. Данные заседания вымышлены."
+    }
+  },
   "G.B2.05.o1": {
     "section": "formation",
     "example": "Planul? Mara vi-l trimite azi.",
