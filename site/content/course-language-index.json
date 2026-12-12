@@ -114875,6 +114875,48 @@
       "source": "content/deep/B1.json"
     },
     {
+      "word": "Ana vorbește despre sine.",
+      "ru": "Ана говорит о себе.",
+      "note": "",
+      "scope": "G.B1.07",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Ana vorbește despre el.",
+      "ru": "Ана говорит о нём.",
+      "note": "",
+      "scope": "G.B1.07",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Dan își pune sieși o întrebare.",
+      "ru": "Дан задаёт вопрос самому себе.",
+      "note": "",
+      "scope": "G.B1.07",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Dan îi pune lui o întrebare.",
+      "ru": "Дан задаёт вопрос именно ему.",
+      "note": "",
+      "scope": "G.B1.07",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Mara păstrează vestea pentru sine.",
+      "ru": "Мара держит новость при себе.",
+      "note": "",
+      "scope": "G.B1.07",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "El își promite sieși că va reveni.",
+      "ru": "Он обещает самому себе, что вернётся.",
+      "note": "",
+      "scope": "G.B1.07",
+      "source": "content/deep/B1.json"
+    },
+    {
       "word": "Raportul? Îl citesc acum.",
       "ru": "Отчёт? Я читаю его сейчас.",
       "note": "",
@@ -115395,6 +115437,13 @@
     {
       "word": "Dacă am avea acces la sală, am exersa aici.",
       "ru": "Если бы у нас был доступ в зал, мы бы занимались здесь.",
+      "note": "",
+      "scope": "G.B1.10",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "În caz că pierdem trenul, luăm autobuzul.",
+      "ru": "Если вдруг мы опоздаем на поезд, поедем автобусом.",
       "note": "",
       "scope": "G.B1.10",
       "source": "content/deep/B1.json"
@@ -116109,6 +116158,34 @@
     {
       "word": "Mai am un plan de făcut.",
       "ru": "Мне осталось составить план.",
+      "note": "",
+      "scope": "G.B1.13",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am găsit cheia pierdută.",
+      "ru": "Я нашёл потерянный ключ.",
+      "note": "",
+      "scope": "G.B1.13",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am primit piesele comandate.",
+      "ru": "Мы получили заказанные детали.",
+      "note": "",
+      "scope": "G.B1.13",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Două biciclete reparate așteaptă în curte.",
+      "ru": "Во дворе стоят два отремонтированных велосипеда.",
+      "note": "",
+      "scope": "G.B1.13",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Trecem peste o pasarelă construită recent.",
+      "ru": "Мы идём по недавно построенному пешеходному мосту.",
       "note": "",
       "scope": "G.B1.13",
       "source": "content/deep/B1.json"
@@ -117045,6 +117122,20 @@
       "source": "content/deep/B1.json"
     },
     {
+      "word": "Am strâns bani în scopul renovării școlii.",
+      "ru": "Мы собрали деньги на ремонт школы.",
+      "note": "",
+      "scope": "G.B1.18",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Lucrăm în scopul reducerii zgomotului.",
+      "ru": "Мы работаем над тем, чтобы снизить уровень шума.",
+      "note": "",
+      "scope": "G.B1.18",
+      "source": "content/deep/B1.json"
+    },
+    {
       "word": "a se rătăci",
       "ru": "заблудиться",
       "note": "",
@@ -117236,6 +117327,20 @@
     {
       "word": "Deși sala e mică, avem loc cu toții.",
       "ru": "Хотя зал маленький, мы все помещаемся.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Oricât de devreme aș pleca, tot găsesc autobuzul plin.",
+      "ru": "Как бы рано я ни выходил, автобус всё равно полон.",
+      "note": "",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "În ciuda faptului că trenul a întârziat, am prins avionul.",
+      "ru": "Несмотря на то что поезд опоздал, мы успели на самолёт.",
       "note": "",
       "scope": "G.B1.19",
       "source": "content/deep/B1.json"
