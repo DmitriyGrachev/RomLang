@@ -22,6 +22,7 @@ import {
   pathTargetId, resolvePathTarget, resolvePathVisit, searchPath, validatePathPosition, withPathReturn, type PathChapter, type PathReturn,
 } from '../lib/course/view-data/path.ts';
 import { buildContentBundles } from '../scripts/build-content-bundles.mjs';
+import { communicationChapters } from './fixtures/communication-chapters.ts';
 import { todayRoot } from './fixtures/today-dom.ts';
 
 const directory = mkdtempSync(join(tmpdir(), 'romlang-path-'));
@@ -116,6 +117,27 @@ test('inserted grammar chapters stay beside their anchors without diverting retu
     assert.equal(added.status, 'unseen');
     assert.equal(added.credited, false);
     assert.equal(deepChapters[deepChapters.findIndex(c => c.id === anchor) + 1].id, inserted);
+  }
+});
+
+test('communication chapters follow their anchors and preserve a later lesson in progress', () => {
+  const prior = deepChapters.filter(chapter => !communicationChapters.has(chapter.id));
+  for (const [id, {after}] of communicationChapters) {
+    const anchor = deepChapterMap.get(after)!;
+    const later = prior[prior.indexOf(anchor) + 1];
+    const history = [attempt(later.id, later.exercises.find(item => item.mode === 'practice')!)];
+    assert.equal(studyContinuation(prior, history)?.chapter.id, later.id, id);
+    assert.equal(studyContinuation(deepChapters, history)?.chapter.id, later.id, id);
+    assert.equal(pathProgress(index, route, today, history, now + day).next?.id, later.id, id);
+
+    const section = sectionsFor(anchor.level, history).find(s => s.entries.some(e => e.chapter.id === after))!;
+    const position = section.entries.findIndex(entry => entry.chapter.id === after);
+    const added = section.entries[position + 1]?.chapter;
+    assert.equal(added?.id, id, after);
+    assert.equal(added.status, 'unseen');
+    assert.equal(added.credited, false);
+    assert.equal(deepChapters[deepChapters.indexOf(anchor) + 1].id, id);
+    assert.ok(deepChapterMap.get(id)!.prerequisites.includes(after), id);
   }
 });
 

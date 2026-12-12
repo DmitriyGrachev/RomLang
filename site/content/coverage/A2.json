@@ -461,6 +461,53 @@
       "note": "Примеры речевых действий при просьбе, принятии или отказе."
     }
   },
+  "G.A2.31.o1": {
+    "section": "meaning",
+    "example": "La mulți ani, Ina!",
+    "genre": "Голосовое сообщение сестре",
+    "transferPrompt": "Сестра получила диплом и завтра уезжает. Поздравьте её, пожелайте хорошей дороги и ответьте от её лица. Вы опоздали на вручение. Извинитесь, предложите встретиться позже и примите извинение за сестру.",
+    "source": {
+      "title": "Словарная статья felicitare",
+      "url": "https://dexonline.ro/definitie/felicitare",
+      "note": "Сопоставьте поздравление с ответом получателя."
+    },
+    "vocabulary": [
+      "felicitări",
+      "drum bun",
+      "nu-i nimic"
+    ]
+  },
+  "G.A2.31.o2": {
+    "section": "formation",
+    "example": "Te invit la picnic pe doi mai.",
+    "genre": "Переписка перед спектаклем",
+    "transferPrompt": "Позовите на премьеру друга и отдельно его отца на «вы». Дайте дату и запасной вариант. Пусть друг согласится, повторит время, место и свою роль. Отец отказывается и после повторного приглашения предлагает свой день. Напишите все реплики.",
+    "source": {
+      "title": "Словарная статья invita",
+      "url": "https://dexonline.ro/definitie/invita",
+      "note": "Уточните, кого зовут и куда приглашают."
+    },
+    "vocabulary": [
+      "a invita",
+      "vin cu drag",
+      "ce zici de…"
+    ]
+  },
+  "G.A2.31.o3": {
+    "section": "depth",
+    "example": "Mara este sora mamei mele. Este mătușa mea.",
+    "genre": "Подпись к двум семейным фото",
+    "transferPrompt": "У Лины есть брат Эмиль, у Эмиля дочь Катя. От лица Кати назовите родство с Линой. Сравните два праздника Лины. На помолвке в саду было шесть гостей, на свадьбе в кафе их было пятнадцать. Сопоставьте место и число гостей.",
+    "source": {
+      "title": "Словарная статья mătușă",
+      "url": "https://dexonline.ro/definitie/mătușă",
+      "note": "Проследите связь через одного из родителей."
+    },
+    "vocabulary": [
+      "unchiul",
+      "la aniversare"
+    ]
+  },
   "G.A2.15.o1": {
     "section": "formation",
     "example": "Câți oameni vin?",
@@ -624,6 +671,55 @@
       "title": "UBB · A2, §8 · пространственные предлоги и сочетания · с. 39",
       "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=39",
       "note": "Есть примеры ориентиров с în fața и în spatele перед существительным."
+    }
+  },
+  "G.A2.32.o1": {
+    "section": "usage",
+    "example": "După Ungheni mergem la Bălți, în regiunea Nord.",
+    "genre": "Памятка для двух водителей",
+    "vocabulary": [
+      "regiune de dezvoltare",
+      "traseu din Chișinău"
+    ],
+    "transferPrompt": "Напишите по-румынски две строки для обратных рейсов из Сибиу и Бельц. Назовите все города в обратном порядке. Сравните регионы первой и второй точек каждого обратного рейса. Проверьте себя по картам R и M.",
+    "source": {
+      "title": "Национальное бюро статистики Республики Молдова · перепись 2024 года",
+      "url": "https://statistica.gov.md/ro/rezultatele-finale-ale-recensamantului-populatiei-si-locuintelor-2024-distributi-10121_62380.html",
+      "note": "Найдите Унгены и Бельцы в абзаце «La nivelul regiunilor de dezvoltare, în afară de mun. Chișinău…» перед заголовком о распределении населённых пунктов по регионам и районам."
+    }
+  },
+  "G.A2.32.o2": {
+    "section": "limits",
+    "example": "Pe semn văd o veveriță cu o ghindă.",
+    "genre": "Подписи к двум открыткам",
+    "vocabulary": [
+      "prognoza meteo",
+      "potecă",
+      "veveriță",
+      "arici",
+      "stejar",
+      "brad"
+    ],
+    "transferPrompt": "На открытках две тропы. Одна ведёт к реке, другая поднимается на холм. С десяти до часу обещают дождь, прогулки в 11 и в 15 длятся час. Выберите сухое время и подпишите по-румынски оба пути. У реки нарисуйте словами дерево с желудями и зверька с пушистым хвостом. Сверьте их названия с легендой.",
+    "source": {
+      "title": "Словарная статья potecă",
+      "url": "https://dexonline.ro/definitie/potecă",
+      "note": "Проверьте значение слова для узкой тропы и сравните его с общим названием дороги."
+    }
+  },
+  "G.A2.32.o3": {
+    "section": "depth",
+    "example": "Vizita este gratuită doar marți.",
+    "genre": "Ответ на объявление о прогулке",
+    "vocabulary": [
+      "rezervare",
+      "numai cu înscriere"
+    ],
+    "transferPrompt": "Прочитайте «Tur gratuit. Doar pentru grupuri de minimum patru persoane. Răspundeți până luni». Вас было пятеро, один отказался. Напишите организатору по-румынски, какое условие вы ещё выполняете, отмените одно место, подтвердите оставшиеся и укажите срок ответа. Сверьте число мест с минимумом.",
+    "source": {
+      "title": "Словарная статья rezervare",
+      "url": "https://dexonline.ro/definitie/rezervare",
+      "note": "Сопоставьте название предварительного заказа и глагол, которым вы сообщаете о бронировании."
     }
   },
   "G.A2.18.o1": {
@@ -857,6 +953,55 @@
       "note": "Примеры с de показывают, как назвать человека или предмет, по которому скучают."
     }
   },
+  "G.A2.33.o1": {
+    "section": "formation",
+    "example": "Îmi pare rău că ai pierdut trenul.",
+    "genre": "Сообщение напарнику",
+    "transferPrompt": "Напишите партнёру по танцам о неожиданной смене зала. Переспросите, почему репетиция уже сегодня. Поблагодарите за весть, объясните радость по поводу нового места, посочувствуйте из-за потерянных туфель и выразите сожаление, что забыли предупредить тренера.",
+    "source": {
+      "title": "Как назвать свой поступок",
+      "url": "https://dexonline.ro/definitie/regreta",
+      "note": "Сравните личное сожаление и сочувственный ответ на чужую потерю."
+    },
+    "vocabulary": [
+      "Serios?",
+      "Îmi pare rău.",
+      "Mă bucur.",
+      "Regret."
+    ]
+  },
+  "G.A2.33.o2": {
+    "section": "contrasts",
+    "example": "Sper să găsim două locuri.",
+    "genre": "Звонок из гостиницы",
+    "transferPrompt": "Объясните другу, почему вам грустно одному в гостинице и по кому вы скучаете. Попросите поддержки. Скажите, чего опасаетесь перед первым выступлением, переспросите о времени и выразите надежду на приезд друга.",
+    "source": {
+      "title": "Ожидание результата",
+      "url": "https://dexonline.ro/definitie/spera",
+      "note": "Проверьте, как присоединяется сообщение о желаемом событии."
+    },
+    "vocabulary": [
+      "Mi-e dor de…",
+      "Mi-e teamă că…",
+      "Sper să…"
+    ]
+  },
+  "G.A2.33.o3": {
+    "section": "interference",
+    "example": "Mama s-a întors singură.",
+    "genre": "Пересказ звонка",
+    "transferPrompt": "Сыграйте звонок из парка. Сестра приятеля вернулась за мячом. Передайте и родство, и возвращение. Вздохните, скажите, что не нашли мяч, повторите отрицание полностью и спросите, где искать дальше.",
+    "source": {
+      "title": "Возвращение",
+      "url": "https://dexonline.ro/definitie/întoarce",
+      "note": "Найдите возвратное употребление глагола и сравните его с действием над предметом."
+    },
+    "vocabulary": [
+      "Vai!",
+      "s-a întors",
+      "n-am primit"
+    ]
+  },
   "G.A2.25.o1": {
     "section": "formation",
     "example": "Mașina de spălat se oprește.",
@@ -889,6 +1034,54 @@
       "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=33",
       "note": "Примеры речевых действий при просьбе, принятии или отказе."
     }
+  },
+  "G.A2.34.o1": {
+    "section": "usage",
+    "example": "Am plătit două porții, dar am primit una. Vă rog să trimiteți și a doua porție.",
+    "genre": "Претензия в пекарню",
+    "transferPrompt": "Сравните чек на пять булочек с пакетом из трёх. Напишите жалобу, укажите, чего не хватает, и попросите дослать разницу.",
+    "source": {
+      "title": "UBB · A2, §D · просьба и ответ на неё · с. 33",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=33",
+      "note": "Примеры речевых действий при просьбе, принятии или отказе."
+    },
+    "vocabulary": [
+      "în chirie",
+      "nu pornește",
+      "a schimba produsul",
+      "o reclamație"
+    ]
+  },
+  "G.A2.34.o2": {
+    "section": "limits",
+    "example": "Nu mai am de gând să joc duminică.",
+    "genre": "Сообщение напарнику",
+    "transferPrompt": "Вы собирались везти форму на велосипеде, но передумали. Сообщите об отказе от плана, пообещайте доставку на машине к шести и пересогласуйте срок после задержки.",
+    "source": {
+      "title": "Словарная статья mai · употребление с nu",
+      "url": "https://dexonline.ro/definitie/mai",
+      "note": "Отрицательная конструкция с mai обозначает прекращение прежнего действия."
+    },
+    "vocabulary": [
+      "a promite",
+      "a avea de gând"
+    ]
+  },
+  "G.A2.34.o3": {
+    "section": "interference",
+    "example": "Dacă mingea intră în cerc, echipa primește două puncte.",
+    "genre": "Объявление перед игрой",
+    "transferPrompt": "В новом матче попадание в дальний круг даёт четыре очка. За выход из круга игрок теряет ход. Объясните правило, предупредите о последствии и предложите, где встать.",
+    "source": {
+      "title": "UBB · A1, §9 · подчинительные союзы · с. 19",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=19",
+      "note": "Найдите в примере условие с dacă и часть, которая сообщает результат попадания."
+    },
+    "vocabulary": [
+      "dacă",
+      "un punct",
+      "mai întâi"
+    ]
   },
   "G.A2.26.o1": {
     "section": "formation",
@@ -987,6 +1180,52 @@
       "title": "UBB · A2, §D · просьба и ответ на неё · с. 33",
       "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=33",
       "note": "Примеры речевых действий при просьбе, принятии или отказе."
+    }
+  },
+  "G.A2.35.o1": {
+    "section": "meaning",
+    "example": "Care este comisionul pentru transfer?",
+    "genre": "Два обращения по квитанциям и извещению",
+    "transferPrompt": "Составьте две короткие реплики. В учебном банке сравните квитанции за переводы по 100 леев с итогами 101 и 107. Уточните, вся ли разница приходится на комиссию. На почте по извещению «De la Lia pentru Emil. Ridicare la automat» переспросите, кто адресат и как получить отправление. Проверьте, указаны ли обе суммы и верно ли поняты роли.",
+    "vocabulary": [
+      "comision",
+      "destinatar",
+      "programare"
+    ],
+    "source": {
+      "title": "Словарная статья comision",
+      "url": "https://dexonline.ro/definitie/comision",
+      "note": "Проверьте значение слова, обозначающего плату за услугу."
+    }
+  },
+  "G.A2.35.o2": {
+    "section": "contrasts",
+    "example": "Trimit cererea la biroul pentru locuințe.",
+    "genre": "Письмо о ремонте",
+    "transferPrompt": "В учебной мэрии отдел A ведёт мосты, B — дворы. Для ремонта нужен снимок, для нового объекта — план. Напишите о ремонте моста. Укажите адресата и приложение, затем сверьте оба решения с инструкцией.",
+    "vocabulary": [
+      "birou",
+      "anexă"
+    ],
+    "source": {
+      "title": "Словарная статья anexă",
+      "url": "https://dexonline.ro/definitie/anexă",
+      "note": "Найдите значение приложения к основному документу."
+    }
+  },
+  "G.A2.35.o3": {
+    "section": "limits",
+    "example": "Puteți repeta doar adresa?",
+    "genre": "Разговор со справочной театра",
+    "transferPrompt": "Запишите разговор по ролям. Представьтесь, попросите соединить с кассой. Вы услышали ряд, но пропустили место. Попросите повторить только его, сверьте ответ и попрощайтесь. Проверьте, ясно ли, что требуется повторить.",
+    "vocabulary": [
+      "a repeta",
+      "a face legătura"
+    ],
+    "source": {
+      "title": "Словарная статья repeta",
+      "url": "https://dexonline.ro/definitie/repeta",
+      "note": "Сопоставьте просьбу ещё раз произнести слова со значением глагола."
     }
   }
 }

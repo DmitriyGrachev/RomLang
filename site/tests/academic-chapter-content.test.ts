@@ -30,7 +30,10 @@ test('B2 reflections, case files and writing criteria remain tied to the chapter
   const chapters=deepChapters.filter(c=>c.level==='B2');
   const questions=chapters.flatMap(c=>c.selfExplanation);
   assert.ok(chapters.length > 0);
-  assert.equal(questions.length,chapters.length * 3);
+  const extraReflections = new Map([['G.B2.36', 4], ['G.B2.37', 4], ['G.B2.39', 6], ['G.B2.40', 4]]);
+  for (const chapter of chapters) {
+    assert.equal(chapter.selfExplanation.length, extraReflections.get(chapter.id) ?? 3, chapter.id);
+  }
   assert.equal(new Set(questions).size,questions.length);
   for(const chapter of chapters){
     const task=chapter.writing;

@@ -725,6 +725,53 @@
       "note": "В перечне коммуникативных действий есть выражение мнения, приоритетов и аргументация. Уместная формула зависит от собеседника."
     }
   },
+  "G.B1.31.o1": {
+    "section": "formation",
+    "example": "Propun să mutăm masa la umbră.",
+    "genre": "Записка соседям",
+    "transferPrompt": "Соседка считает, что для праздника хватит одного стола. Отделите её мнение от своего, предложите общий план и посоветуйте соседу, что делать после отмены доставки.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Funcții",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В перечне коммуникативных действий есть выражение мнения, приоритетов и аргументация. Уместная формула зависит от собеседника."
+    },
+    "vocabulary": [
+      "propun să",
+      "te sfătuiesc să",
+      "după părerea mea"
+    ]
+  },
+  "G.B1.31.o2": {
+    "section": "usage",
+    "example": "Ai dreptate în privința prețului, dar drumul e lung.",
+    "genre": "Ответ тренеру",
+    "transferPrompt": "Тренер предлагает заниматься на улице в семь. Примите один пункт, признайте преимущество другого и возразите, сохранив цель тренировки. Назовите интересующее упражнение и два равноценных дня.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Funcții",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В перечне коммуникативных действий есть выражение мнения, приоритетов и аргументация. Уместная формула зависит от собеседника."
+    },
+    "vocabulary": [
+      "sunt de acord cu",
+      "ai dreptate…, dar…",
+      "mi-e indiferent"
+    ]
+  },
+  "G.B1.31.o3": {
+    "section": "limits",
+    "example": "Amân decizia până aflu ora plecării.",
+    "genre": "Сообщение редактору",
+    "transferPrompt": "Редактор предлагает интервью или очерк. Выразите твёрдое намерение подготовить фотографии и отложите выбор жанра до ответа героя. Назовите недостающее условие.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Funcții",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В перечне коммуникативных действий есть выражение мнения, приоритетов и аргументация. Уместная формула зависит от собеседника."
+    },
+    "vocabulary": [
+      "sunt hotărât să / sunt hotărâtă să",
+      "amân decizia până…"
+    ]
+  },
   "G.B1.22.o1": {
     "section": "formation",
     "example": "Vă rog să veniți la cinci.",
@@ -790,6 +837,56 @@
       "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=25",
       "note": "Сопоставьте повествовательную и вопросительную фразы. В письме к этому различию добавляется переход от общего описания к примеру."
     }
+  },
+  "G.B1.32.o1": {
+    "section": "formation",
+    "example": "Am aflat de moartea tatălui tău. Sincere condoleanțe.",
+    "genre": "Обмен личными сообщениями",
+    "transferPrompt": "Директор кружка сообщил, что умерла его мать. Напишите ему по-румынски короткое соболезнование от группы. Поменяйтесь ролями и поблагодарите группу от лица директора. Проверьте, что обе реплики уважительны, нет расспросов и число адресатов в ответе верно.",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1, раздел C, с. 53",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=53",
+      "note": "В разделе C сопоставьте сочувствие и доверие. Обмен сообщениями об утрате составлен для этой главы."
+    },
+    "vocabulary": [
+      "sincere condoleanțe",
+      "îți țin pumnii",
+      "îmi pare rău",
+      "îți mulțumesc"
+    ]
+  },
+  "G.B1.32.o2": {
+    "section": "usage",
+    "example": "Stăm aici de două ore. Nu mai am răbdare.",
+    "genre": "Две реплики в очереди",
+    "transferPrompt": "По-румынски скажите другу, как вам не терпится попасть на премьеру. Через час у закрытой кассы сообщите ему, что терпение кончается. Сверьте обе реплики. Понятно ли, когда вы радуетесь, а когда недовольны задержкой?",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1, раздел C, с. 53",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=53",
+      "note": "В строке о нетерпении сравните два отношения к ожиданию и подберите своё продолжение для каждого."
+    },
+    "vocabulary": [
+      "abia aștept",
+      "sunt dezamăgit",
+      "mă dezgustă",
+      "iubesc / urăsc"
+    ]
+  },
+  "G.B1.32.o3": {
+    "section": "limits",
+    "example": "Paul nu mi-e prea simpatic, dar lucrăm bine împreună.",
+    "genre": "Личный разговор после пробы",
+    "transferPrompt": "Новая напарница перебила вас на пробе. Скажите другу по-румынски, что она вам не очень симпатична. Потом обратитесь к ней самой и попросите дать договорить. Убедитесь, что личная оценка осталась в разговоре с другом, а напарница услышала конкретную просьбу.",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1, раздел C, с. 52",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=52",
+      "note": "В разделе C есть высказывания о симпатии и антипатии. Сопоставьте их силу с задачей разговора после пробы."
+    },
+    "vocabulary": [
+      "mi-e simpatică",
+      "atent la ceilalți",
+      "fetiță"
+    ]
   },
   "G.B1.23.o1": {
     "section": "formation",
@@ -923,6 +1020,53 @@
       "note": "Ориентир — передать главное в простом информационном тексте. Задание указывает, авторство или степень уверенности какой фразы требуется сохранить."
     }
   },
+  "G.B1.33.o1": {
+    "section": "usage",
+    "example": "Pui capacul. Spune-mi cum închizi cutia.",
+    "genre": "Диалог у сцены",
+    "transferPrompt": "Помощник собирается включить свет до выхода певицы, а нужно после. Исправьте его по-румынски и попросите пересказать порядок.",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf",
+      "note": "Проверьте, помогает ли вопрос уточнить действие собеседника."
+    },
+    "vocabulary": [
+      "nu …, ci …",
+      "seamănă cu",
+      "spune-mi cum"
+    ]
+  },
+  "G.B1.33.o2": {
+    "section": "contrasts",
+    "example": "Putem lucra afară. De exemplu, putem picta în parc.",
+    "genre": "Отзыв о меню",
+    "transferPrompt": "Оцените по-румынски меню без цен, предложите колонку и ответьте на возражение, что места хватит только для короткой строки под каждым блюдом.",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf",
+      "note": "Сопоставьте предложение с возражением и назовите доступный вариант."
+    },
+    "vocabulary": [
+      "ușor de înțeles / greu de înțeles",
+      "de exemplu",
+      "în loc de"
+    ]
+  },
+  "G.B1.33.o3": {
+    "section": "depth",
+    "example": "Am primit două hărți. Ambele sunt vechi.",
+    "genre": "Записка о находке",
+    "transferPrompt": "На следующий день вспомните по-румынски два предмета из разных тем. Напишите объявление о находке, опустите строку с названиями и проверьте, как её восстановить по продолжению.",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf",
+      "note": "Проследите, к каким словам читатель отнесёт местоимение во второй фразе."
+    },
+    "vocabulary": [
+      "bilet, măr, caiet",
+      "ambele"
+    ]
+  },
   "G.B1.27.o1": {
     "section": "formation",
     "example": "Conform mesajului, ora s-a schimbat.",
@@ -956,6 +1100,53 @@
       "note": "Дескриптор относится к уточнению уже сообщённой информации; языковую форму выбирает ученик."
     }
   },
+  "G.B1.35.o1": {
+    "section": "meaning",
+    "example": "Râul a ieșit din matcă la prânz.",
+    "genre": "Сводка с горного озера",
+    "transferPrompt": "Dimineață a căzut grindină la cabană. Seara ar putea ninge pe vârf. Doar ghizii primesc raportul la ora cinci. Передайте по-румынски наблюдение и прогноз раздельно, укажите получателей и время.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Processing text in writing",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Сохраните время наблюдения, круг получателей и вероятность события."
+    },
+    "vocabulary": [
+      "inundație",
+      "cu excepția",
+      "prognoză"
+    ]
+  },
+  "G.B1.35.o2": {
+    "section": "contrasts",
+    "example": "Vânzătorul a semnalat dispariția unei genți.",
+    "genre": "Поправка для газеты",
+    "transferPrompt": "Titlu — Furt la teatru. Mesajul actriței — Nu găsesc pălăria. Poate a luat-o cineva. Исправьте заголовок по-румынски и дайте короткую сводку с автором версии, сохранив неопределённость.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Processing text in writing",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Передайте слова актрисы, сохранив её сомнение в причине пропажи."
+    },
+    "vocabulary": [
+      "titlu",
+      "a semnala un furt"
+    ]
+  },
+  "G.B1.35.o3": {
+    "section": "limits",
+    "example": "După părerea mea, raportul e prea lung.",
+    "genre": "Отзыв о приложении",
+    "transferPrompt": "Aplicația de bilete arată locurile libere, dar nu afișează prețurile. По-румынски опишите экран, дайте свою оценку удобства и поясните, о чём нельзя судить без цены.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Processing text in writing",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Отделите видимые сведения от личного суждения о сервисе."
+    },
+    "vocabulary": [
+      "fișier trimis",
+      "după părerea mea",
+      "nu știm dacă"
+    ]
+  },
   "G.B1.28.o1": {
     "section": "formation",
     "example": "Lucram la raport când a venit răspunsul.",
@@ -987,6 +1178,55 @@
       "title": "CEFR Companion Volume (2020) · B1 · Asking for clarification",
       "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
       "note": "Дескриптор относится к уточнению уже сообщённой информации; языковую форму выбирает ученик."
+    }
+  },
+  "G.B1.34.o1": {
+    "section": "depth",
+    "example": "Mi-ai spus unde ne întâlnim, dar când vii?",
+    "genre": "Ответ на цепочку писем",
+    "vocabulary": [
+      "a prelua o sarcină",
+      "condiții de admitere",
+      "a rămâne fără răspuns"
+    ],
+    "transferPrompt": "В переписке клуба три письма. «Ce zi, ce sală și cine aduce cărțile?» — «Ne vedem luni în sala mare.» — «Mutăm întâlnirea cu o zi mai târziu. Sala rămâne aceeași.» Ответьте по-румынски. Проверьте, что указали новый день, сохранили место и спросили только о нерешённом вопросе.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · Reading correspondence · с. 55",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=55",
+      "note": "Ориентир для понимания содержания писем. В этом задании нужно ещё связать ответы нескольких участников."
+    }
+  },
+  "G.B1.34.o2": {
+    "section": "limits",
+    "example": "Dacă respecți termenul, pot avea din nou încredere în tine.",
+    "genre": "Сообщение напарнику",
+    "vocabulary": [
+      "mă deranjează",
+      "te rog",
+      "a avea încredere în cineva",
+      "a fi de vină"
+    ],
+    "transferPrompt": "Партнёр второй раз опоздал на смену. Вы забыли предупредить его о ремонте входа, но график менял администратор. Напишите по-румынски, что вас беспокоит, признайте свой промах, оспорьте претензию о графике и предложите условие возвращения доверия. Проверьте, что вместо упрёка есть выполнимая просьба.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · Conversation · с. 74",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=74",
+      "note": "Общий ориентир для выражения чувств в разговоре. Причины недовольства и способ исправить ситуацию заданы в учебной сцене."
+    }
+  },
+  "G.B1.34.o3": {
+    "section": "interference",
+    "example": "O clipă, te rog. Cum spuneam, ne trebuie două săli. Dan, îți dau cuvântul.",
+    "genre": "Диалог на встрече",
+    "vocabulary": [
+      "experiență în domeniu",
+      "a nu avea de ales",
+      "a da cuvântul cuiva"
+    ],
+    "transferPrompt": "Напишите по-румынски диалог на отборе экскурсоводов. Вы берёте слово, чтобы рассказать о своём маршруте. Вас прерывают словами «Nu mai putem schimba traseul!» Попросите дать вам закончить, вернитесь к личному вкладу, признайте отсутствие выбора, передайте слово ведущей и спросите о следующем шаге. Проверьте порядок реплик и наличие ответа на перебивание.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · Turntaking · с. 88",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=88",
+      "note": "Шкала описывает вступление в разговор, поддержание и завершение обмена репликами. Сцену перебивания разыграйте отдельно."
     }
   }
 }

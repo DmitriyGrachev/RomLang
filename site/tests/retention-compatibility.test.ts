@@ -177,7 +177,7 @@ test('policy 1 matches 9fd259e for thirteen histories per objective and a full p
     total++;
   }
   assert.equal(pairs, 166);
-  assert.equal(total, 5080);
+  assert.equal(total, 5760);
 });
 
 test('P3-F: historical candidates do not grant admission on empty and help-only journals', () => {

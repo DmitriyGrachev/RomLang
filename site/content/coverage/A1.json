@@ -98,6 +98,53 @@
     },
     "transfer": true
   },
+  "G.A1.25.o1": {
+    "section": "meaning",
+    "example": "Salut, Dan! — Bună, Ina!",
+    "genre": "Встреча перед кино",
+    "transferPrompt": "Днём поздоровайтесь с незнакомым кассиром и отдельно с другом. Произнесите ответ друга. Договоритесь встретиться вечером и попрощайтесь до вечера. Проверьте, различаются ли приветствия и названо ли время новой встречи.",
+    "source": {
+      "title": "Dexonline · salut",
+      "url": "https://dexonline.ro/definitie/salut",
+      "note": "Сравните приветствие при встрече и при расставании."
+    },
+    "vocabulary": [
+      "Bună ziua!",
+      "Pe mâine!"
+    ]
+  },
+  "G.A1.25.o2": {
+    "section": "contrasts",
+    "example": "Acesta-i Paul. Acesta este Paul.",
+    "genre": "Запись для ведущего",
+    "transferPrompt": "Назовите себя и представьте сестру Нину. Ведущий получил «Ea-i Nina». Запишите эти слова полностью и добавьте, кем вам приходится Нина. Проверьте имя и полную форму глагола.",
+    "source": {
+      "title": "Dexonline · fi",
+      "url": "https://dexonline.ro/definitie/fi",
+      "note": "Найдите форму глагола для рассказа об одном человеке."
+    },
+    "vocabulary": [
+      "Mă cheamă",
+      "fratele meu",
+      "Ea-i"
+    ]
+  },
+  "G.A1.25.o3": {
+    "section": "depth",
+    "example": "Sunt din Spania și locuiesc în Cluj.",
+    "genre": "Уточнение для языкового обмена",
+    "transferPrompt": "В анкете написали Mela. Попросите произнести имя по буквам и исправьте по диктовке M, I, L, A. На вопрос о стране и языках вы услышали «Sunt din Franța, locuiesc în Deva. Vorbesc franceză și italiană». Задайте оба вопроса по-румынски, представьте участницу и сверьте имя, страну, город и два языка.",
+    "source": {
+      "title": "Dexonline · locui",
+      "url": "https://dexonline.ro/definitie/locui",
+      "note": "Проверьте значение глагола, когда человек называет место жительства."
+    },
+    "vocabulary": [
+      "pe litere",
+      "nume de familie",
+      "Sunt din"
+    ]
+  },
   "G.A1.04.o1": {
     "section": "formation",
     "example": "un scaun — două scaune",
@@ -720,6 +767,53 @@
       "note": "Раздел различает просьбу, желание, потребность в вещи и субъективное предпочтение."
     },
     "transferPrompt": "Напишите, что вам нравится читать, но сегодня вы хотите погулять. Обозначьте привычное удовольствие и сегодняшнее желание отдельно."
+  },
+  "G.A1.26.o1": {
+    "section": "formation",
+    "example": "Aveți mărimea 38?",
+    "genre": "Записка продавцу",
+    "transferPrompt": "Вам отложили белые кеды размера 37. Попросите зелёные на размер больше. Продавец написал 39. Сравните с нужным номером и уточните его в ответе. Проверьте цвет и число.",
+    "source": {
+      "title": "Словарная статья mărime · DEX",
+      "url": "https://dexonline.ro/definitie/mărime",
+      "note": "Сверьте значение слова «размер» и его род."
+    },
+    "vocabulary": [
+      "în loc de",
+      "mărimea",
+      "verde"
+    ]
+  },
+  "G.A1.26.o2": {
+    "section": "contrasts",
+    "example": "Acum pot desena.",
+    "genre": "План выходного дня",
+    "transferPrompt": "Вы умеете танцевать и свободны в два и в три. Друг свободен в три и в четыре. Танцы в два, шахматы в три, плавание в четыре. Напишите об умении и возможности прийти, предложите занятие. Проверьте, что час подходит обоим.",
+    "source": {
+      "title": "Словарная статья putea · DEX",
+      "url": "https://dexonline.ro/definitie/putea",
+      "note": "Найдите значение возможности сделать что-то при подходящих условиях."
+    },
+    "vocabulary": [
+      "jucăm șah",
+      "știu să"
+    ]
+  },
+  "G.A1.26.o3": {
+    "section": "limits",
+    "example": "Am voie să fac o poză?",
+    "genre": "Разговор у пианино",
+    "transferPrompt": "Спросите друга, можно ли сыграть. От его лица разрешите до шести. На вопрос Nu cânți? ответьте, что всё-таки сыграете. Поблагодарите друга и ответьте за него. Проверьте, слышны ли согласие, срок и возражение.",
+    "source": {
+      "title": "Словарная статья voie · DEX",
+      "url": "https://dexonline.ro/definitie/voie",
+      "note": "Найдите значение разрешения и сравните с вопросом о том, что можно сделать."
+    },
+    "vocabulary": [
+      "ai voie să",
+      "ba da",
+      "cu plăcere"
+    ]
   },
   "G.A1.23.o1": {
     "section": "formation",

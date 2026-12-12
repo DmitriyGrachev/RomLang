@@ -30,7 +30,8 @@ test('chapter links lead from the first A0 chapter to the second and never inven
 test('chapter links follow curriculum order across level boundaries and stop at the final chapter',()=>{
  assert.equal(chapterNeighbors('G.A0.08').previous?.id,'G.A0.07');
  assert.equal(chapterNeighbors('G.A0.08').next?.id,'G.A1.01');
- assert.equal(chapterNeighbors('G.B2.32').previous?.id,'G.B2.31');
+ assert.equal(chapterNeighbors('G.B2.40').previous?.id,'G.B2.31');
+ assert.equal(chapterNeighbors('G.B2.32').previous?.id,'G.B2.40');
  assert.equal(chapterNeighbors('G.B2.32').next,undefined);
 });
 

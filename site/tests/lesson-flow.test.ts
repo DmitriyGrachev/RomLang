@@ -85,7 +85,7 @@ test('the explanation renders every bundled visual, self-check, timeline interva
       assert.ok(html.includes(`href="${escaped(source.url)}"`) && html.includes(escaped(source.title)), chapter.id);
     }
   }
-  assert.equal(checks, 47);
+  assert.equal(checks, 64);
   assert.equal(timelines, 8);
 });
 

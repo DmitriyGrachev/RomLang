@@ -131,6 +131,51 @@
     },
     "transferPrompt": "În povestire apare: „Portarul deschise fereastra și privi spre gară.” Rescrieți acțiunile într-un reportaj neutru despre ce s-a întâmplat."
   },
+  "G.B2.36.o1": {
+    "section": "meaning",
+    "example": "Declarația de la Chișinău a precedat votul din noiembrie din România.",
+    "genre": "Подпись к дару архивиста",
+    "transferPrompt": "В письме архивист пишет, что начал собирать документы через два года после референдума по Конституции Румынии. Опись подтверждает дар в 2001 году. Восстановите на румынском четыре даты от принятия Декларации независимости Республики Молдова до дарения, включив референдум и начало коллекции. Укажите источники. Проверьте, следует ли из дат, что референдум вдохновил собирателя.",
+    "source": {
+      "title": "Parlamentul Republicii Moldova · Declarația de Independență",
+      "url": "https://constcourt.md/public/files/file/Baza%20legala/Declaratia_rom.pdf",
+      "note": "Закон № 691-XII и приложенная декларация на румынском языке. В конце закона указаны место и дата принятия."
+    },
+    "vocabulary": [
+      "a adopta o declarație",
+      "doi ani mai târziu"
+    ]
+  },
+  "G.B2.36.o2": {
+    "section": "usage",
+    "example": "Unii legau șnurul de o ramură, iar alții îl păstrau.",
+    "genre": "Реплика ведущего мастерской",
+    "transferPrompt": "Ведущий уверяет, что все семьи хранят нить в альбоме. Один гость говорит «O păstrăm în album», другой — «O legăm de o ramură». По-румынски исправьте слова ведущего, передайте оба рассказа и сошлитесь на описание института, чтобы показать, какой из вариантов там упомянут. Не приписывайте обычай целой стране.",
+    "source": {
+      "title": "Institutul Național al Patrimoniului · Mărțișorul",
+      "url": "https://patrimoniu.ro/ro/articles/4zli9mt-em1tfg",
+      "note": "Различия в сроках ношения и дальнейшей судьбе нити."
+    },
+    "vocabulary": [
+      "a purta un mărțișor",
+      "unii…, alții…"
+    ]
+  },
+  "G.B2.36.o3": {
+    "section": "limits",
+    "example": "Dintre cei întrebați, doar șase locuiesc în cartier.",
+    "genre": "Вопрос на заседании",
+    "transferPrompt": "Совет считает уличную выставку выбором всего двора. Из 16 опрошенных владельцев квартир её поддержали 12. Арендаторов не приглашали. Скажите по-румынски, кого представляют три четверти, спросите у совета, как учтут арендаторов, и предложите им выступить. Проверьте, назвали ли вы обе группы.",
+    "source": {
+      "title": "Совет Европы · CEFR",
+      "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+      "note": "Ориентир для обсуждения разных позиций. Данные заседания вымышлены."
+    },
+    "vocabulary": [
+      "cei intervievați",
+      "dezbatere publică"
+    ]
+  },
   "G.B2.05.o1": {
     "section": "formation",
     "example": "Planul? Mara vi-l trimite azi.",
@@ -626,6 +671,52 @@
     },
     "transferPrompt": "Anunțați cum se predau bagajele la muzeu, apoi precizați cine a verificat depozitul. Folosiți o construcție cu se și una cu agent exprimat."
   },
+  "G.B2.37.o1": {
+    "section": "meaning",
+    "example": "Echipa are dreptul să ceară o pauză.",
+    "genre": "Записка ведущему игры",
+    "vocabulary": [
+      "are dreptul să",
+      "judecătorul",
+      "termen"
+    ],
+    "transferPrompt": "Учебная записка о вымышленном суде. «Cluburile pot cere o hartă. Gazda trebuie să pregătească sala. În joc, Gelu a citit hotărârea, iar Teo a notat replicile. Până luni, afișul va fi publicat de organizator.» По-румынски разграничьте право и обязанность, восстановите обе роли, составьте поручение об афише со сроком и исполнителем. Сверьте каждый пункт с запиской.",
+    "source": {
+      "title": "CEFR Companion Volume · Propositional precision, p. 141",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=141",
+      "note": "Шкала точности высказывания и степени уверенности. Конкретные формы иллюстрирует учебник."
+    }
+  },
+  "G.B2.37.o2": {
+    "section": "limits",
+    "example": "Înțeleg că puneți la îndoială rezultatul din cauza ploii.",
+    "genre": "Ответ на замечание совета",
+    "vocabulary": [
+      "majoritatea",
+      "obiecție"
+    ],
+    "transferPrompt": "В игре девять из пятнадцати гостей попросили субтитры. Вы предложили их для всех показов. Совет возразил, что опросили только зрителей одного утреннего сеанса. Напишите по-румынски ответ. Проверьте, что точно передали возражение, обосновали данными более узкий тезис и назвали способ его проверить на другой публике.",
+    "source": {
+      "title": "CEFR Companion Volume · Reports and essays, p. 68",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=68",
+      "note": "Шкала письменной аргументации, пояснения причин и рассмотрения альтернатив."
+    }
+  },
+  "G.B2.37.o3": {
+    "section": "depth",
+    "example": "Corul cere liniște, iar dansatorii au nevoie de spațiu.",
+    "genre": "Письмо посредника",
+    "vocabulary": [
+      "contrapropunere",
+      "de comun acord"
+    ],
+    "transferPrompt": "В вымышленном клубе гончарам нужны два часа у окна, а рисовальщикам нужен тот же стол с 12 до 13. Комната свободна с 10 до 13. Гончары согласны закончить к полудню, если им помогут перенести изделия. Напишите обеим сторонам по-румынски. Проверьте, что нейтрально передали интересы, предложили распределение времени с ответной услугой, назначили совместную проверку стола и запросили два подтверждения.",
+    "source": {
+      "title": "CEFR Companion Volume · Goal-oriented co-operation, p. 76",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=76",
+      "note": "Согласование совместных действий, предложений и дальнейших шагов."
+    }
+  },
   "G.B2.17.o1": {
     "section": "formation",
     "example": "Creșterea costurilor ne preocupă.",
@@ -811,6 +902,51 @@
       "note": "Шкала точности высказывания и степени уверенности. Конкретные формы иллюстрирует учебник."
     },
     "transferPrompt": "Un afiș spune „Acces doar mâine”; un vecin crede că restricția este permanentă. Precizați limita temporală și ce rămâne de confirmat."
+  },
+  "G.B2.38.o1": {
+    "section": "formation",
+    "example": "De ce ai două umbrele? Păi, una e pentru tine.",
+    "genre": "Голосовое сообщение соседу",
+    "transferPrompt": "Сосед пишет „Am dat cu bâta în baltă. Am uitat să invit gazda.” Объясните смысл оборота, задайте вопрос с оттенком раздумья и повторите его нейтрально. Затем начните с păi ответ на вопрос соседа о причине заминки. Проверьте, остался ли предмет вопроса тем же.",
+    "source": {
+      "title": "CEFR Companion Volume · Sociolinguistic appropriateness, p. 136",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=136",
+      "note": "Регистровая уместность и выбор форм общения в зависимости от адресата."
+    },
+    "vocabulary": [
+      "păi / oare",
+      "a da cu bâta în baltă"
+    ]
+  },
+  "G.B2.38.o2": {
+    "section": "meaning",
+    "example": "I-am cerut fiicei mele să pună masa. A pus-o la vânzare.",
+    "genre": "Обсуждение семейной шутки",
+    "transferPrompt": "„Pune telefonul pe silențios.” Fetița îl așază pe motanul adormit și șoptește „El e cel mai tăcut din casă.” Мать отвечает „Ce idee bună!” Предложите два объяснения поступка девочки. Для каждого найдите отдельную деталь и произнесите ответ матери с подходящей интонацией. Проверьте, не приняли ли вы возможную иронию за установленный факт.",
+    "source": {
+      "title": "CEFR Companion Volume · Expressing a personal response to creative texts, p. 106",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=106",
+      "note": "Обоснованная личная реакция на произведение."
+    },
+    "vocabulary": [
+      "o aluzie / o ironie",
+      "poanta unei anecdote"
+    ]
+  },
+  "G.B2.38.o3": {
+    "section": "depth",
+    "example": "Pentru sora mea era un palat. Eu vedeam doar o casă rece.",
+    "genre": "Записка читателю",
+    "transferPrompt": "„L-am văzut pe tata aruncând scrisoarea. Credeam că e supărat. Abia seara am aflat că plicul era gol și că păstrase foaia în album.” Назовите рассказчика по отношению к герою, объясните возможный мотив отца и перескажите действие его глазами. Проверьте, какие мысли вы добавили сами.",
+    "source": {
+      "title": "CEFR Companion Volume · Analysis and criticism of creative texts, p. 107",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=107",
+      "note": "Оценка художественного решения с учётом особенностей произведения."
+    },
+    "vocabulary": [
+      "motivul personajului",
+      "naratorul / punctul de vedere"
+    ]
   },
   "G.B2.23.o1": {
     "section": "formation",
@@ -1052,6 +1188,39 @@
     "sourceTitle": "CEFR Companion Volume · Explaining data in writing, p. 97",
     "transferPrompt": "Din 47 de respondenți voluntari, 29 preferă un curs de seară. Dați o proporție aproximativă și explicați ce nu puteți deduce despre efectul programului asupra prezenței."
   },
+  "G.B2.39.o1": {
+    "section": "meaning",
+    "example": "Au sosit aproximativ 300 de colete.",
+    "genre": "Справка для книжной ярмарки",
+    "vocabulary": [
+      "aproximativ",
+      "rata inflației"
+    ],
+    "sourceTitle": "CEFR Companion Volume · Explaining data in writing, p. 97",
+    "transferPrompt": "La târg, voluntarii au estimat vânzările la 634 de volume, dar mai multe bonuri sunt ilizibile. Bugetul pentru achiziții a crescut cu 4%, iar prețurile cărților cu 7%. Scrieți o notă cu estimarea rotunjită la zeci, motivul rotunjirii și efectul diferenței de ritm asupra puterii de cumpărare. Verificați dacă ați numit baza de comparație."
+  },
+  "G.B2.39.o2": {
+    "section": "usage",
+    "example": "Am măsurat masa deșeurilor din bucătărie.",
+    "genre": "Комментарий для школьной газеты",
+    "vocabulary": [
+      "masa deșeurilor",
+      "sondaj"
+    ],
+    "sourceTitle": "CEFR Companion Volume · Explaining data in writing, p. 97",
+    "transferPrompt": "Într-un chestionar, 60% dintre elevi afirmă că folosesc mai puțină hârtie. Într-un experiment, 60% au folosit mai puține coli la tipărirea pe ambele fețe. Colile noi sunt mai groase. Explicați ce a stabilit fiecare metodă și ce trebuie cântărit pentru a verifica reducerea deșeurilor. Recitiți și controlați dacă ați separat răspunsurile de observații."
+  },
+  "G.B2.39.o3": {
+    "section": "interference",
+    "example": "Autoarea pledează pentru mutarea târgului.",
+    "genre": "Разбор колонки о прокате",
+    "vocabulary": [
+      "teza autorului",
+      "nu rezultă că"
+    ],
+    "sourceTitle": "CEFR Companion Volume · Processing text in writing, pp. 99–100",
+    "transferPrompt": "Editorial. „Unii cer vânzarea bicicletelor mici. Ieri, trei copii n-au ajuns la pedalele celor mari. Eu le-aș păstra pe cele mici.” Nota atelierului. Avem șapte biciclete mici. Nota casieriei. Ieri am înregistrat șapte închirieri de biciclete mici, cu retur după o oră. Formulați teza și citați dovada din editorial. Se poate afirma că fiecare bicicletă mică a fost folosită? Verificați răspunsul printr-un exemplu de distribuire a curselor."
+  },
   "G.B2.31.o1": {
     "section": "formation",
     "example": "Scena sugerează izolarea personajului.",
@@ -1084,6 +1253,51 @@
       "note": "Оценка художественного решения с учётом особенностей произведения."
     },
     "transferPrompt": "Două cronici despre același spectacol spun: „Decorul auster concentrează atenția”; „Pauzele prea lungi rup tensiunea”. Comparați criteriile și spuneți dacă observațiile se exclud."
+  },
+  "G.B2.40.o1": {
+    "section": "formation",
+    "vocabulary": [
+      "intenția autoarei",
+      "compoziția tabloului"
+    ],
+    "example": "În prim-plan se văd două farfurii ciobite.",
+    "genre": "Подпись к картине",
+    "transferPrompt": "На холсте «Umbra» тень дерева занимает всё пространство перед зрителем, вдали виден человек без тени. Автор пояснил „Am vrut să arăt arșița”. Опишите композицию по-румынски, передайте заявленную цель и защитите своё прочтение двумя видимыми деталями. Проверьте, где кончаются слова автора.",
+    "source": {
+      "title": "CEFR Companion Volume · Analysis and criticism of creative texts, p. 107",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=107",
+      "note": "Оценка художественного решения с учётом особенностей произведения."
+    }
+  },
+  "G.B2.40.o2": {
+    "section": "usage",
+    "vocabulary": [
+      "tempoul interpretării",
+      "un plan general"
+    ],
+    "example": "În plan general, băiatul pare minuscul între macarale.",
+    "genre": "Комментарий к кинопоказу",
+    "transferPrompt": "В эпизоде «Gheața» виден весь каток и единственная пара коньков у бортика. Вместо музыки слышен скрип качелей. Оцените по-румынски, убедительно ли показано отсутствие детей. Свяжите оценку с изображением и звуком, затем предложите иной смысл скрипа. Проверьте обе опоры.",
+    "source": {
+      "title": "CEFR Companion Volume · Expressing a personal response to creative texts, p. 106",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=106",
+      "note": "Обоснованная личная реакция на произведение."
+    }
+  },
+  "G.B2.40.o3": {
+    "section": "contrasts",
+    "vocabulary": [
+      "criteriul de evaluare",
+      "versiunea extinsă"
+    ],
+    "example": "A doua cronică laudă ritmul, dar critică durata spectacolului.",
+    "genre": "Заметка для театрального клуба",
+    "transferPrompt": "О премьере «Stupul» написали „Fiecare cuvânt ajunge până la noi” и „Prea multe scene într-un singur minut”. Сопоставьте по-румынски критерии и порекомендуйте постановку или отговорите от неё зрителя, который боится потерять нить сюжета. Проверьте, что рекомендация учитывает оба мнения.",
+    "source": {
+      "title": "CEFR Companion Volume · Analysis and criticism of creative texts, p. 107",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=107",
+      "note": "Оценка художественного решения с учётом особенностей произведения."
+    }
   },
   "G.B2.32.o1": {
     "section": "formation",
