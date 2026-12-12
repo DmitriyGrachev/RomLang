@@ -3909,12 +3909,13 @@
         "familyId": "G.A2.04.o3.control.transform.2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Я приглашаю Марию. Запишите всю фразу, заполнив пропуск. Сохраните знаки препинания.\n___ invit pe Maria.",
+        "prompt": "Я помогаю Марии. Заполните пропуск и запишите всю фразу с точкой.\n___ ajut pe Maria.",
         "answers": [
-          "O invit pe Maria."
+          "O ajut pe Maria.",
+          "Eu o ajut pe Maria."
         ],
-        "explanation": "Приглашают Марию, поэтому перед invit ставим короткое местоимение o для одной женщины. Имя в группе pe Maria уточняет, кого именно приглашают. Обе части указывают на одного человека.",
-        "hint": "Определите род и число приглашённого человека.",
+        "explanation": "В румынском языке a ajuta требует прямого дополнения. Перед ajut ставим o, потому что помогаем Марии и нам нужно местоимение женского рода единственного числа. Краткое местоимение o и группа pe Maria обозначают одного человека. Подлежащее eu можно назвать перед o.",
+        "hint": "Кому помогают? Определите род и число этого человека.",
         "punctuationSensitive": true
       },
       {
@@ -6078,12 +6079,12 @@
         "familyId": "G.A2.06.o2.control.transform.2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Рюкзак твой. Запишите всю фразу, заполнив пропуск. Сохраните знаки препинания.\nRucsacul este ___ tău.",
+        "prompt": "Билеты принадлежат ему. Вставьте одно слово и запишите всю фразу с точкой.\nBiletele sunt ___ lui.",
         "answers": [
-          "Rucsacul este al tău."
+          "Biletele sunt ale lui."
         ],
-        "explanation": "Rucsac — существительное среднего рода в единственном числе. В этом числе оно согласуется как существительное мужского рода, поэтому после este получается al tău. Для нескольких рюкзаков было бы ale tale.",
-        "hint": "Согласуйте артикль с предметом, который принадлежит собеседнику.",
+        "explanation": "Bilet — существительное среднего рода. Во множественном числе biletele согласуется по женскому роду, поэтому выбираем ale. Слово lui сообщает, кому принадлежат билеты. Пол владельца на выбор артикля не влияет.",
+        "hint": "Определите род и число предметов, которые ему принадлежат.",
         "punctuationSensitive": true
       },
       {
@@ -19322,12 +19323,12 @@
         "familyId": "G.A2.18.o2.control.transform.2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Я разговариваю с директором. Запишите всю фразу, заполнив пропуск. Сохраните знаки препинания.\nVorbesc ___ directorul.",
+        "prompt": "Завтра мы встречаемся с Паулом на вокзале. Вставьте один предлог и запишите всю фразу с точкой.\nMâine ne întâlnim ___ Paul la gară.",
         "answers": [
-          "Vorbesc cu directorul."
+          "Mâine ne întâlnim cu Paul la gară."
         ],
-        "explanation": "Директор выступает собеседником, поэтому перед directorul ставим cu. Сочетание despre director означало бы, что директор стал темой разговора. Выбор предлога здесь меняет роль человека.",
-        "hint": "Директор участвует в разговоре.",
+        "explanation": "Паул участвует во встрече. Предлог cu перед его именем отвечает на вопрос «с кем мы встречаемся?». Место встречи уже названо в конце предложения словами la gară.",
+        "hint": "Какую роль играет Паул в этой встрече?",
         "punctuationSensitive": true
       },
       {
@@ -20459,9 +20460,10 @@
         "kind": "transform",
         "prompt": "Сумка, которую я покупаю, дорогая. Запишите всю фразу, заполнив пропуск. Сохраните знаки препинания.\nGeanta pe care ___ cumpăr este scumpă.",
         "answers": [
-          "Geanta pe care o cumpăr este scumpă."
+          "Geanta pe care o cumpăr este scumpă.",
+          "Geanta pe care eu o cumpăr este scumpă."
         ],
-        "explanation": "В сочетании cumpăr geanta сумка выступает прямым дополнением. В определительной части после pe care на неё снова указывает o. Выбираем эту форму, потому что geantă — женский род, единственное число.",
+        "explanation": "В сочетании cumpăr geanta сумка выступает прямым дополнением. После pe care на неё снова указывает o, потому что geantă — женского рода и стоит в единственном числе. Если нужно подчеркнуть, кто покупает сумку, перед o можно поставить eu.",
         "hint": "Восстановите сочетание «я покупаю сумку».",
         "punctuationSensitive": true
       },
@@ -21694,10 +21696,16 @@
         "prompt": "Если найдёшь ключ, позвони мне. Запишите всю фразу, заполнив пропуск. Сохраните знаки препинания.\n___ găsești cheia, sună-mă.",
         "answers": [
           "Dacă găsești cheia, sună-mă.",
-          "În cazul în care găsești cheia, sună-mă."
+          "Dacă tu găsești cheia, sună-mă.",
+          "De găsești cheia, sună-mă.",
+          "De tu găsești cheia, sună-mă.",
+          "În cazul în care găsești cheia, sună-mă.",
+          "În cazul în care tu găsești cheia, sună-mă.",
+          "În caz că găsești cheia, sună-mă.",
+          "În caz că tu găsești cheia, sună-mă."
         ],
-        "explanation": "Просьба позвонить действует при условии, что собеседник найдёт ключ. В начале фразы подойдёт Dacă или более развёрнутое În cazul în care. Запятая отделяет условие от самой просьбы.",
-        "hint": "Назовите условие, при котором нужно позвонить.",
+        "explanation": "Собеседника просят позвонить при условии, что он найдёт ключ. Нейтральный союз условия — dacă. Подходят также de и обороты în cazul în care и în caz că. По форме găsești уже понятно, к кому обращаются, поэтому подлежащее tu можно опустить.",
+        "hint": "Какое событие должно произойти, чтобы собеседник позвонил?",
         "punctuationSensitive": true
       },
       {
@@ -21779,15 +21787,16 @@
         "familyId": "G.A2.20.o3.control.edit.1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Я остаюсь дома, потому что у меня температура. Выберите союз причины. Исправьте только выделенное и запишите всю фразу.\nRămân acasă «ca să» am febră.",
+        "prompt": "Я закрываю окно, потому что мне холодно. Замените выделенное связкой со значением причины. Запишите всю фразу без запятой.\nÎnchid fereastra «ca să» mi-e frig.",
         "answers": [
-          "Rămân acasă pentru că am febră.",
-          "Rămân acasă fiindcă am febră.",
-          "Rămân acasă deoarece am febră.",
-          "Rămân acasă întrucât am febră."
+          "Închid fereastra pentru că mi-e frig.",
+          "Închid fereastra fiindcă mi-e frig.",
+          "Închid fereastra deoarece mi-e frig.",
+          "Închid fereastra întrucât mi-e frig.",
+          "Închid fereastra din cauză că mi-e frig."
         ],
-        "explanation": "Температура уже есть и объясняет решение говорящего. Причину вводят pentru că, fiindcă, deoarece или întrucât. Связка ca să обозначала бы цель и сделала бы температуру желаемым результатом. Если спросить De ce rămâi acasă?, часть am febră уже даёт готовое объяснение. В ответе можно повторить всю причинную группу Pentru că am febră.",
-        "hint": "Температура объясняет решение остаться дома."
+        "explanation": "Слова mi-e frig отвечают на вопрос «почему я закрываю окно?». Причину можно ввести с помощью pentru că, fiindcă, deoarece или întrucât. Здесь уместно и din cauză că, так как холод доставляет неудобство. Связка ca să указывала бы на цель действия.",
+        "hint": "Говорящему уже холодно. Как это объясняет его действие?"
       },
       {
         "id": "G.A2.20.control.o3.2",
@@ -22706,19 +22715,35 @@
         "familyId": "G.A2.21.o1.control.transform.2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Перед тем как заказать, я прочитал меню. Начните с временного оборота, используя a comanda или comandă в значении «заказ». Запишите всю фразу, заполнив пропуск. Сохраните знаки препинания.\n___ am citit meniul.",
+        "prompt": "Перед тем как заплатить, я проверил цену. Начните с оборота времени. Используйте a plăti, a face plata или существительное plată без глагола. Запишите всю фразу с точкой. После начального оборота можно поставить запятую.\n___ am verificat prețul.",
         "answers": [
-          "Înainte de a comanda am citit meniul.",
-          "Înainte de a comanda, am citit meniul.",
-          "Înainte să comand am citit meniul.",
-          "Înainte să comand, am citit meniul.",
-          "Înaintea comenzii am citit meniul.",
-          "Înaintea comenzii, am citit meniul.",
-          "Înainte de comandă am citit meniul.",
-          "Înainte de comandă, am citit meniul."
+          "Înainte de a plăti am verificat prețul.",
+          "Înainte de a plăti, am verificat prețul.",
+          "Înainte să plătesc am verificat prețul.",
+          "Înainte să plătesc, am verificat prețul.",
+          "Înainte ca eu să plătesc am verificat prețul.",
+          "Înainte ca eu să plătesc, am verificat prețul.",
+          "Înainte să plătesc eu am verificat prețul.",
+          "Înainte să plătesc eu, am verificat prețul.",
+          "Înainte de a plăti eu am verificat prețul.",
+          "Înainte de a plăti eu, am verificat prețul.",
+          "Înainte de plată am verificat prețul.",
+          "Înainte de plată, am verificat prețul.",
+          "Înaintea plății am verificat prețul.",
+          "Înaintea plății, am verificat prețul.",
+          "Înainte de a face plata am verificat prețul.",
+          "Înainte de a face plata, am verificat prețul.",
+          "Înainte să fac plata am verificat prețul.",
+          "Înainte să fac plata, am verificat prețul.",
+          "Înainte ca eu să fac plata am verificat prețul.",
+          "Înainte ca eu să fac plata, am verificat prețul.",
+          "Înainte să fac eu plata am verificat prețul.",
+          "Înainte să fac eu plata, am verificat prețul.",
+          "Înainte de a face eu plata am verificat prețul.",
+          "Înainte de a face eu plata, am verificat prețul."
         ],
-        "explanation": "Меню прочитали до заказа. Перед инфинитивом a comanda ставим înainte de. С личной формой получится înainte să comand. Если назвать сам заказ, подойдут înainte de comandă и înaintea comenzii. Начальный оборот можно отделить запятой, если при чтении нужна пауза. При любом способе выражения времени последовательность событий остаётся той же.",
-        "hint": "Какое действие завершилось до заказа?",
+        "explanation": "Сначала я проверил цену и лишь потом заплатил. Перед инфинитивом ставим înainte de, а перед личной формой подходит înainte să. Подлежащее можно указать явно в обороте înainte ca eu să plătesc. Оплату можно назвать и существительным в сочетаниях înainte de plată и înaintea plății. Запятая после начального оборота передаёт паузу.",
+        "hint": "Какое из двух действий произошло раньше?",
         "punctuationSensitive": true
       },
       {
@@ -23898,13 +23923,13 @@
         "familyId": "G.A2.22.o2.control.edit.1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Суп очень вкусный. Передайте «очень» одним словом. Исправьте только выделенное и запишите всю фразу.\nSupa este «la foarte» gustoasă.",
+        "prompt": "Сумка очень красивая. Передайте «очень» одним словом. Исправьте только выделенное и запишите всю фразу.\nGeanta este «prea» frumoasă.",
         "answers": [
-          "Supa este foarte gustoasă.",
-          "Supa este tare gustoasă."
+          "Geanta este foarte frumoasă.",
+          "Geanta este tare frumoasă."
         ],
-        "explanation": "Говорящий хвалит вкус супа. Усилитель foarte стоит непосредственно перед прилагательным gustoasă. В разговорной речи здесь подходит и tare. Слово prea означало бы, что желательный предел превышен. Например, в Supa este prea sărată говорящий уже жалуется на количество соли. В нашей реплике такой жалобы нет.",
-        "hint": "Покажите высокую степень признака без сравнения."
+        "explanation": "Говорящему очень нравится сумка. Чтобы подчеркнуть, насколько она красивая, перед frumoasă ставим foarte. В разговорной речи здесь подходит и tare. Слово prea передало бы смысл «слишком красивая», как будто красота сумки в этой ситуации стала недостатком.",
+        "hint": "Говорящий любуется сумкой. Есть ли здесь жалоба на избыток?"
       },
       {
         "id": "G.A2.22.control.o2.2",
@@ -23912,12 +23937,12 @@
         "familyId": "G.A2.22.o2.control.transform.2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Кофе слишком горячий, я не могу его пить. Вставьте одно слово. Запишите всю фразу, заполнив пропуск. Сохраните знаки препинания.\nCafeaua este ___ fierbinte, nu pot să o beau.",
+        "prompt": "Гостиница слишком дорогая для нас. Вставьте одно слово и запишите всю фразу с точкой.\nHotelul este ___ scump pentru noi.",
         "answers": [
-          "Cafeaua este prea fierbinte, nu pot să o beau."
+          "Hotelul este prea scump pentru noi."
         ],
-        "explanation": "Кофе настолько горячий, что его невозможно пить. Слово prea указывает на превышение подходящей температуры. Слово foarte подчеркнуло бы высокую температуру без прямого указания на избыток. Если кофе остынет до подходящей температуры, можно будет сказать Cafeaua nu mai este prea fierbinte. Отрицание снимает оценку избытка.",
-        "hint": "Вторая часть показывает, что температура выше допустимой.",
+        "explanation": "Цена выше того, что мы можем себе позволить. Поэтому перед scump ставим prea. Слова pentru noi уточняют, для кого превышен предел. Если заменить prea на foarte, мы просто назовём гостиницу очень дорогой. Из такой оценки ещё не ясно, хватит ли нам денег на номер.",
+        "hint": "Цена номера превышает сумму, которую мы можем заплатить.",
         "punctuationSensitive": true
       },
       {
@@ -28264,11 +28289,14 @@
         "familyId": "G.A2.26.o1.control.edit.1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Я хотел бы сам отменить заказ. Сохраните глагол a anula. Исправьте только выделенное и запишите всю фразу.\nAș dori să «anulați» comanda.",
+        "prompt": "Я хотел бы сам отменить заказ. Исправьте только выделенное, сохранив глагол a anula. Запишите всю фразу.\nAș dori să «anulați» comanda.",
         "answers": [
-          "Aș dori să anulez comanda."
+          "Aș dori să anulez comanda.",
+          "Aș dori să anulez eu comanda.",
+          "Aș dori să anulez singur comanda.",
+          "Aș dori să anulez eu singur comanda."
         ],
-        "explanation": "Желание и действие относятся к говорящему. После aș dori să требуется форма первого лица anulez. Вариант anulați означал бы, что заказ должен отменить собеседник. Оба варианта возможны при разговоре с сотрудником магазина. Чтобы различить их, уточните, за кем останется последнее действие и кто нажмёт кнопку отмены в личном кабинете на сайте магазина.",
+        "explanation": "Заказ хочет отменить сам говорящий. После aș dori să выбираем первое лицо anulez. Уже по этой форме понятно, кто выполнит действие. Слово eu выделяет говорящего, а singur подчёркивает, что он обойдётся без помощи. С формой anulați отменой занялся бы собеседник. Чтобы выбрать между двумя формами, представьте, кто нажмёт кнопку отмены в личном кабинете. Покупатель сделает это сам или попросит сотрудника магазина?",
         "hint": "Кто займётся отменой заказа?"
       },
       {
@@ -28476,12 +28504,14 @@
         "familyId": "G.A2.26.o3.control.transform.2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Прошу вас проверить другой рейс. Используйте a verifica в форме вежливого обращения. Запишите всю фразу, заполнив пропуск. Сохраните знаки препинания.\nVă rog ___ celălalt zbor.",
+        "prompt": "Прошу вас проверить, остались ли места в другом поезде. Используйте a verifica в форме вежливого обращения. Заполните пропуск и запишите всю фразу с точкой.\nVă rog ___ dacă mai sunt locuri în celălalt tren.",
         "answers": [
-          "Vă rog să verificați celălalt zbor."
+          "Vă rog să verificați dacă mai sunt locuri în celălalt tren.",
+          "Vă rog să verificați dumneavoastră dacă mai sunt locuri în celălalt tren.",
+          "Vă rog ca dumneavoastră să verificați dacă mai sunt locuri în celălalt tren."
         ],
-        "explanation": "Просьба обращена к сотруднику на «вы», поэтому после să нужна форма verificați. Группа celălalt zbor уточняет, какой из двух рейсов следует проверить. Форма verific относится к самому говорящему. Сравните Vă rog să verificați celălalt zbor и Pot să verific celălalt zbor? В первой реплике пассажир обращается с просьбой к сотруднику. Во второй он сам хочет проверить рейс и спрашивает, можно ли это сделать.",
-        "hint": "Определите, кому поручают проверку.",
+        "explanation": "Пассажир обращается к сотруднику кассы на «вы». Проверить места должен сотрудник, поэтому после să нужна форма verificați. Если важно, чтобы места проверил именно этот сотрудник, можно добавить вежливое местоимение dumneavoastră. Без него обращение уже понятно по vă и форме глагола. В конце фразы dacă вводит косвенный вопрос о наличии мест в другом поезде. Здесь его переводим как «ли». От ответа зависит, сможет ли пассажир изменить план поездки.",
+        "hint": "Пассажир обращается с просьбой к сотруднику кассы. Кто выполнит проверку?",
         "punctuationSensitive": true
       },
       {
@@ -30724,12 +30754,14 @@
         "familyId": "G.A2.28.o3.retention.gap.1",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Прошу вас проверить номер заказа. Используйте a verifica в форме вежливого обращения. Вставьте только пропущенный фрагмент.\nVă rog ___ numărul comenzii.",
+        "prompt": "Прошу вас написать адрес на бланке. Используйте a scrie в форме вежливого обращения. Впишите только пропущенный фрагмент.\nVă rog ___ adresa pe formular.",
         "answers": [
-          "să verificați"
+          "să scrieți",
+          "să scrieți dumneavoastră",
+          "ca dumneavoastră să scrieți"
         ],
-        "explanation": "Группа vă rog вводит просьбу. Дальше ставим să и форму verificați для обращения на «вы». Слова numărul comenzii уточняют, какие именно сведения нужно проверить. Сравните со словами Vreau să verific numărul comenzii. Во второй фразе проверку выполнит сам автор сообщения, поэтому и форма глагола после частицы să будет другой.",
-        "hint": "Номер проверит адресат сообщения."
+        "explanation": "После vă rog назовите действие, которое должен выполнить адресат. Для вежливого обращения к одному человеку ставим после să ту же форму scrieți, что и при обращении к нескольким людям. Если нужно особо выделить исполнителя, можно добавить dumneavoastră. С формой scriu адрес писал бы сам говорящий. Слова pe formular уточняют, где адресату нужно записать адрес.",
+        "hint": "Адрес указывает тот, к кому обращена просьба."
       },
       {
         "id": "G.A2.28.retention.lectura-aplicata",
