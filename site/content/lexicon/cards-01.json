@@ -91,14 +91,14 @@
     "theme": "food",
     "noun": {
       "gender": "f",
-      "plural": "brânzeturi",
+      "plural": "brânze",
       "definite": "brânza"
     },
     "example": {
       "ro": "Mănânc pâine cu brânză.",
       "ru": "Я ем хлеб с сыром."
     },
-    "note": "Творог — brânză de vaci. Мн. ч. brânzeturi — «сорта сыра»; в обычной речи brânza — неисчисляемое."
+    "note": "Brânză de vaci — «творог». Для разных сортов сыра есть отдельное слово brânzeturi, например un platou cu brânzeturi — «сырная тарелка»."
   },
   {
     "id": "ACA.A1.07.w9",
@@ -121,7 +121,7 @@
   {
     "id": "ACA.A1.05.w8",
     "lemma": "canapea",
-    "stress": "canapéa",
+    "stress": "canapeá",
     "ru": "диван",
     "pos": "noun",
     "level": "A1",
@@ -189,7 +189,7 @@
       "ro": "Ceasul meu arată ora zece.",
       "ru": "Мои часы показывают десять часов."
     },
-    "note": "Ceas — это прибор «часы»; «час» как единица времени и время суток — oră: Ce oră este?"
+    "note": "Ceas de mână — «наручные часы». Ceas может означать и час времени. Чтобы узнать время, спросите «Cât e ceasul?» — «Который час?»"
   },
   {
     "id": "ACA.A1.09.w4",
@@ -226,8 +226,8 @@
       "definite": "comanda"
     },
     "example": {
-      "ro": "Comanda este gata.",
-      "ru": "Заказ готов."
+      "ro": "Aș vrea să fac o comandă.",
+      "ru": "Я хотел бы сделать заказ."
     }
   },
   {
@@ -244,8 +244,8 @@
       "fpl": "coapte"
     },
     "example": {
-      "ro": "Mărul copt este dulce.",
-      "ru": "Спелое яблоко сладкое."
+      "ro": "Banana este coaptă.",
+      "ru": "Банан спелый."
     },
     "note": "Copt — причастие от a coace («печь»): «спелый» и «запечённый»."
   },
@@ -305,7 +305,7 @@
       "ro": "Copiii se joacă în curte.",
       "ru": "Дети играют во дворе."
     },
-    "note": "Curte — и «двор», и «суд» (curtea de apel); смысл ясен из контекста."
+    "note": "În curte — «во дворе». В названии суда curte de apel означает «апелляционный суд»."
   },
   {
     "id": "ACA.A1.16.w10",
@@ -350,7 +350,7 @@
       "ro": "Am douăzeci de ani.",
       "ru": "Мне двадцать лет."
     },
-    "note": "После числительных от 20 перед существительным ставится de: douăzeci de lei."
+    "note": "Сравните douăzeci de lei — «двадцать леев» и nouăsprezece lei — «девятнадцать леев»."
   },
   {
     "id": "ACA.A1.05.w9",
@@ -406,10 +406,10 @@
       "definite": "etajul"
     },
     "example": {
-      "ro": "Locuiesc la etajul trei.",
-      "ru": "Я живу на третьем этаже (по-русски — на четвёртом)."
+      "ro": "Urc un etaj pe scări.",
+      "ru": "Я поднимаюсь по лестнице на один этаж."
     },
-    "note": "Нумерация: parter — первый этаж, etajul 1 — второй этаж."
+    "note": "Этаж на уровне земли называют parter. Над ним идут etajul unu, etajul doi, etajul trei."
   },
   {
     "id": "ACA.A1.13.w7",
@@ -421,14 +421,15 @@
     "theme": "body-health",
     "noun": {
       "gender": "f",
-      "plural": "febre",
+      "plural": "",
+      "uncountable": true,
       "definite": "febra"
     },
     "example": {
       "ro": "Copilul are febră.",
       "ru": "У ребёнка температура."
     },
-    "note": "В значении «повышенная температура» обычно без артикля и во мн. числе не используется."
+    "note": "В сочетании a avea febră («иметь повышенную температуру») артикля нет. Сравните Febra a scăzut — «Температура снизилась»."
   },
   {
     "id": "ACA.A1.02.w5",
@@ -487,7 +488,7 @@
   {
     "id": "ACA.A1.07.w3",
     "lemma": "iaurt",
-    "stress": "iáurt",
+    "stress": "iaúrt",
     "ru": "йогурт",
     "pos": "noun",
     "level": "A1",
@@ -498,9 +499,10 @@
       "definite": "iaurtul"
     },
     "example": {
-      "ro": "Mănânc iaurt la micul dejun.",
-      "ru": "На завтрак я ем йогурт."
-    }
+      "ro": "La micul dejun mănânc iaurt cu fructe.",
+      "ru": "На завтрак я ем йогурт с фруктами."
+    },
+    "note": "Можно считать порции или виды йогурта. Două iaurturi — «два йогурта»."
   },
   {
     "id": "ACA.A1.15.w11",
@@ -653,14 +655,15 @@
     "theme": "culture-media",
     "noun": {
       "gender": "f",
-      "plural": "muzici",
+      "plural": "",
+      "uncountable": true,
       "definite": "muzica"
     },
     "example": {
       "ro": "Ascult muzică seara.",
       "ru": "По вечерам я слушаю музыку."
     },
-    "note": "Обычно неисчисляемое: Ascult muzică (без артикля)."
+    "note": "Ascult muzică — «я слушаю музыку». Сравните Îmi place muzica din film — «Мне нравится музыка из фильма»."
   },
   {
     "id": "ACA.A1.06.w12",
@@ -693,10 +696,10 @@
       "definite": "orezul"
     },
     "example": {
-      "ro": "Orezul este în oală.",
-      "ru": "Рис в кастрюле."
+      "ro": "La cină fac orez cu legume.",
+      "ru": "На ужин я готовлю рис с овощами."
     },
-    "note": "Обычно неисчисляемое: orez fiert — «варёный рис»."
+    "note": "О продукте обычно говорят в единственном числе. Orezuri — сорта риса."
   },
   {
     "id": "ACA.A1.08.w2",
@@ -721,13 +724,13 @@
     "id": "ACA.A1.05.w11",
     "lemma": "parter",
     "stress": "partér",
-    "ru": "первый этаж",
+    "ru": "первый этаж (на уровне земли)",
     "pos": "noun",
     "level": "A1",
     "theme": "home",
     "noun": {
       "gender": "n",
-      "plural": "parteruri",
+      "plural": "partere",
       "definite": "parterul"
     },
     "example": {
@@ -749,10 +752,10 @@
       "definite": "părul"
     },
     "example": {
-      "ro": "Părul ei este lung.",
-      "ru": "Её волосы длинные."
+      "ro": "Mă spăl pe păr în fiecare dimineață.",
+      "ru": "Я мою голову каждое утро."
     },
-    "note": "Păr — «волосы» (собирательно, ед. ч.): părul meu. Мн. ч. peri также значит «груши (деревья)»."
+    "note": "О волосах в целом говорят в единственном числе, например părul meu — «мои волосы». Peri — отдельные волоски или грушевые деревья. Плоды груши — pere."
   },
   {
     "id": "ACA.A1.12.w8",
@@ -1057,7 +1060,7 @@
       "ro": "Pun unt pe pâine.",
       "ru": "Я мажу хлеб маслом."
     },
-    "note": "Обычно неисчисляемое: puțin unt."
+    "note": "В рецептах обычно употребляют единственное число, например puțin unt — «немного масла». Unturi обозначает разные виды масла."
   },
   {
     "id": "ACA.A1.03.w10",
@@ -1104,7 +1107,7 @@
       "ro": "Temperatura este zero grade.",
       "ru": "Температура — ноль градусов."
     },
-    "note": "Zero — неизменяемое слово."
+    "note": "При указании количества zero не меняется, например zero lei — «ноль леев»."
   },
   {
     "id": "ACA.A1.08.w10",
@@ -1123,7 +1126,7 @@
       "ro": "Vreau două sute de grame de brânză.",
       "ru": "Я хочу двести граммов сыра."
     },
-    "note": "После числительных: două sute de grame (de обязателен от 20: douăzeci de grame)."
+    "note": "Сравните un gram de sare — «грамм соли», zece grame de sare — «десять граммов соли» и douăzeci de grame de sare — «двадцать граммов соли»."
   },
   {
     "id": "ACA.A1.15.w6",
@@ -1187,7 +1190,7 @@
   {
     "id": "ACA.A2.04.w8",
     "lemma": "liber",
-    "stress": "libér",
+    "stress": "líber",
     "ru": "свободный",
     "pos": "adj",
     "level": "A2",
@@ -1217,14 +1220,15 @@
     "theme": "abstract",
     "noun": {
       "gender": "f",
-      "plural": "liniști",
+      "plural": "",
+      "uncountable": true,
       "definite": "liniștea"
     },
     "example": {
       "ro": "În bibliotecă este liniște.",
       "ru": "В библиотеке тихо."
     },
-    "note": "Liniște! — «Тише!»; обычно в ед. ч. без артикля."
+    "note": "Liniște, vă rog! — «Тише, пожалуйста!» В сочетании în liniște — «в тишине, спокойно»."
   },
   {
     "id": "ACA.A2.10.w6",
@@ -1246,7 +1250,8 @@
     "example": {
       "ro": "Ion lipsește de la curs.",
       "ru": "Ион отсутствует на занятии."
-    }
+    },
+    "note": "A lipsi de la curs — «отсутствовать на занятии». Если чего-то не хватает, укажите, кому именно. Îmi lipsesc doi lei — «Мне не хватает двух леев»."
   },
   {
     "id": "ACA.A2.15.w7",
@@ -1440,8 +1445,8 @@
       "definite": "aplicația"
     },
     "example": {
-      "ro": "Folosesc o aplicație pentru bilete.",
-      "ru": "Я пользуюсь приложением для билетов."
+      "ro": "Cumpăr bilete de tren prin aplicație.",
+      "ru": "Я покупаю билеты на поезд через приложение."
     }
   },
   {
@@ -1535,8 +1540,8 @@
       "definite": "bateria"
     },
     "example": {
-      "ro": "Bateria telefonului este goală.",
-      "ru": "Батарея телефона разряжена."
+      "ro": "Bateria telefonului s-a descărcat.",
+      "ru": "Батарея телефона разрядилась."
     }
   },
   {
@@ -1561,7 +1566,7 @@
       "ro": "Mă bucur să te văd.",
       "ru": "Я рад тебя видеть."
     },
-    "note": "Возвратный: a se bucura; «Mă bucur» также значит «Приятно познакомиться»."
+    "note": "A se bucura de ceva — «радоваться чему-то». Mă bucur de veste — «Я рад новости». Без se глагол значит «радовать». Vestea mă bucură — «Новость меня радует»."
   },
   {
     "id": "ACA.A2.11.w10",
@@ -1594,14 +1599,14 @@
     "theme": "family",
     "noun": {
       "gender": "f",
-      "plural": "bunice",
+      "plural": "bunici",
       "definite": "bunica"
     },
     "example": {
       "ro": "Bunica mea locuiește la sat.",
       "ru": "Моя бабушка живёт в деревне."
     },
-    "note": "Bunici — мн. ч. от bunic («дедушка»), а также «бабушка и дедушка»."
+    "note": "Două bunici — «две бабушки». Bunici также может означать «дедушки» или «бабушка и дедушка»."
   },
   {
     "id": "ACA.A2.17.w8",
@@ -1656,8 +1661,8 @@
       "definite": "cabinetul"
     },
     "example": {
-      "ro": "Cabinetul doctorului este la etajul doi.",
-      "ru": "Кабинет врача на втором этаже."
+      "ro": "Cabinetul medicului este la parter.",
+      "ru": "Кабинет врача на первом этаже."
     }
   },
   {
@@ -1718,7 +1723,7 @@
     "id": "ACA.A2.15.w6",
     "lemma": "coloană",
     "stress": "coloánă",
-    "ru": "колонка; колонна",
+    "ru": "колонка текста; столбец; колонна",
     "pos": "noun",
     "level": "A2",
     "theme": "culture-media",
@@ -1731,7 +1736,7 @@
       "ro": "Citesc prima coloană din ziar.",
       "ru": "Я читаю первую колонку в газете."
     },
-    "note": "Также «колонна» (архитектура) и «колонка (портативная акустика)» — boxă, а не coloană."
+    "note": "O coloană din tabel — «столбец таблицы», o coloană de mașini — «колонна машин»."
   },
   {
     "id": "ACA.A2.08.w5",
@@ -1748,8 +1753,8 @@
       "participle": "comandat"
     },
     "example": {
-      "ro": "Comand o cafea.",
-      "ru": "Я заказываю кофе."
+      "ro": "Aș vrea să comand o pizza la domiciliu.",
+      "ru": "Я хотел бы заказать пиццу на дом."
     }
   },
   {
@@ -1769,7 +1774,7 @@
       "ro": "Lista este completă.",
       "ru": "Список полный."
     },
-    "note": "Complet — и «полный», и «заполненный/занятый» (locuri complete)."
+    "note": "Un dosar complet — «полный комплект документов»."
   },
   {
     "id": "ACA.A2.16.w4",
@@ -1788,7 +1793,7 @@
       "ro": "Am cunoștințe bune de engleză.",
       "ru": "У меня хорошие знания английского."
     },
-    "note": "Только мн. ч. в значении «знания»; в ед. ч. cunoștință — «знакомство»."
+    "note": "В значении «знания» обычно употребляют множественное число. O cunoștință может означать «знакомый человек»."
   },
   {
     "id": "ACA.A2.05.w6",
@@ -1800,14 +1805,16 @@
     "theme": "nature-weather",
     "verb": {
       "conjugation": "III",
-      "eu": "curg",
+      "eu": "",
+      "impersonal": true,
       "el": "curge",
       "participle": "curs"
     },
     "example": {
       "ro": "Apa curge din robinet.",
       "ru": "Вода течёт из крана."
-    }
+    },
+    "note": "В единственном числе — curge, во множественном — curg. Râurile curg spre mare — «Реки текут к морю»."
   },
   {
     "id": "ACA.A2.12.w3",
@@ -1999,8 +2006,8 @@
   {
     "id": "ACA.A2.04.w2",
     "lemma": "garanție",
-    "stress": "garánție",
-    "ru": "гарантия; залог",
+    "stress": "garanțíe",
+    "ru": "залог; гарантия",
     "pos": "noun",
     "level": "A2",
     "theme": "shopping-money",
@@ -2010,10 +2017,10 @@
       "definite": "garanția"
     },
     "example": {
-      "ro": "Telefonul are doi ani de garanție.",
-      "ru": "На телефон два года гарантии."
+      "ro": "La închirierea apartamentului am plătit o garanție.",
+      "ru": "При аренде квартиры я внёс залог."
     },
-    "note": "Garanție — и «гарантия (на товар)», и «залог»."
+    "note": "У товара garanție — «гарантия». Telefonul este încă în garanție — «Телефон ещё на гарантии»."
   },
   {
     "id": "ACA.A2.12.w8",
@@ -2031,7 +2038,7 @@
     },
     "example": {
       "ro": "Nu găsesc cheile.",
-      "ru": "Я не нахожу ключи."
+      "ru": "Не могу найти ключи."
     }
   },
   {
@@ -2212,8 +2219,8 @@
       "fpl": "începătoare"
     },
     "example": {
-      "ro": "Sunt începător la chitară.",
-      "ru": "Я начинающий гитарист."
+      "ro": "Fratele meu este un chitarist începător.",
+      "ru": "Мой брат — начинающий гитарист."
     },
     "note": "Часто как существительное: un începător, o începătoare."
   },
@@ -2240,7 +2247,7 @@
   {
     "id": "ACA.A2.04.w12",
     "lemma": "închiria",
-    "stress": "închiría",
+    "stress": "închiriá",
     "ru": "снимать; сдавать в аренду",
     "pos": "verb",
     "level": "A2",
@@ -2252,8 +2259,8 @@
       "participle": "închiriat"
     },
     "example": {
-      "ro": "Închiriez un apartament în centru.",
-      "ru": "Я снимаю квартиру в центре."
+      "ro": "Închiriez un apartament direct de la proprietar.",
+      "ru": "Я снимаю квартиру напрямую у владельца."
     },
     "note": "Одно слово для «снять» и «сдать»: смысл по контексту (închiriez de la proprietar / închiriez studenților)."
   }
