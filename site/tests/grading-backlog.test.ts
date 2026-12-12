@@ -279,7 +279,7 @@ const cases: readonly [
   ["B2.10", "retention.06", ["noii vecine"], ["vecinei noi"]],
   ["B2.16", "practice.06", ["de"]],
   ["B2.17", "practice.07", ["Hotărârea"]],
-  ["B2.21", "control.09", ["Dumneavoastră ați primit invitația?"]],
+  ["B2.21", "control.09", ["Dumneavoastră ați găsit adresa?", "Ați găsit adresa?"], ["Ai găsit adresa?"]],
   ["B2.21", "practice.04", ["Stimate domnule"]],
   ["B2.21", "practice.06", ["Vă rugăm"]],
   ["B2.21", "practice.12", ["Stimate domnule"]],
