@@ -3505,6 +3505,118 @@
     }
   },
   {
+    "id": "V.B2.40",
+    "chapterId": "G.B2.40",
+    "kind": "flow",
+    "section": "usage",
+    "title": "Одна песня в зале и на экране",
+    "intro": "Проверьте, как меняется основание оценки при переходе от живого выступления к фильму о концерте.",
+    "frames": [
+      {
+        "id": "hall",
+        "label": "Из зала",
+        "caption": "Последняя строчка звучит без сопровождения.",
+        "nodes": [
+          {
+            "id": "detail",
+            "label": "Наблюдение",
+            "text": "Orchestra tace.",
+            "lang": "ro",
+            "note": "Оркестр умолкает.",
+            "tone": "neutral"
+          },
+          {
+            "id": "effect",
+            "label": "Эффект",
+            "text": "Deslușesc fiecare silabă.",
+            "lang": "ro",
+            "note": "Я различаю каждый слог.",
+            "tone": "actor"
+          },
+          {
+            "id": "opinion",
+            "label": "Оценка",
+            "text": "Apreciez claritatea versului final.",
+            "lang": "ro",
+            "note": "Я ценю разборчивость последней строки.",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "detail",
+            "to": "effect",
+            "label": "Что меняется"
+          },
+          {
+            "from": "effect",
+            "to": "opinion",
+            "label": "Как это оценить"
+          }
+        ],
+        "explanation": "Слушатель объясняет, чем ему помогла пауза оркестра. С другого места слова могли быть слышны хуже."
+      },
+      {
+        "id": "screen",
+        "label": "С экрана",
+        "caption": "Та же строчка в фильме о концерте.",
+        "nodes": [
+          {
+            "id": "detail",
+            "label": "Наблюдение",
+            "text": "Văd doar mâna solistei.",
+            "lang": "ro",
+            "note": "Я вижу только руку солистки.",
+            "tone": "neutral"
+          },
+          {
+            "id": "effect",
+            "label": "Эффект",
+            "text": "Observ cum strânge biletul.",
+            "lang": "ro",
+            "note": "Я замечаю, как она сжимает записку.",
+            "tone": "actor"
+          },
+          {
+            "id": "opinion",
+            "label": "Оценка",
+            "text": "Pentru mine, finalul e tulburător.",
+            "lang": "ro",
+            "note": "Меня глубоко трогает финал.",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "detail",
+            "to": "effect",
+            "label": "Что меняется"
+          },
+          {
+            "from": "effect",
+            "to": "opinion",
+            "label": "Как это оценить"
+          }
+        ],
+        "explanation": "Крупный план выделяет движение руки. Зритель может объяснить свою реакцию, даже если содержание записки остаётся тайной."
+      }
+    ],
+    "takeaway": "Одна и та же строчка песни допускает оценку звучания и оценку работы камеры. Назовите, на что вы опираетесь.",
+    "caution": "Волнение зрителя ещё ничего не говорит о том, что на самом деле испытывала солистка.",
+    "sourceIds": [
+      "ubb-b2",
+      "cefr",
+      "doom"
+    ],
+    "check": {
+      "prompt": "Зритель пишет о концерте „Am înțeles toate cuvintele din balcon.” Назовите его критерий по строке «Критерий рецензии».",
+      "answers": [
+        "claritatea"
+      ],
+      "why": "Зритель смог разобрать слова с балкона. О скорости исполнения и числе минут в этой записи ничего не сказано."
+    }
+  },
+  {
     "id": "V.B2.32",
     "chapterId": "G.B2.32",
     "kind": "flow",
