@@ -164,7 +164,10 @@ const cases: readonly [
   ["B1.16", "practice.o3.2", ["La birou a spus „Aici este liniște”. Acasă povestim: a spus că acolo este liniște."], ["La birou a spus „Aici este liniște”. Relatând de acasă: a spus că acolo este liniște."]],
   ["B1.16", "questions:2", ["un caiet","caiet"], ["o confirmare","confirmare"]],
   ["B1.16", "retention.o3.1", ["cu o zi mai devreme"]],
-  ["B1.17", "control.o1.1", ["Am ales metroul întrucât este mai rapid."]],
+  ["B1.17", "control.o1.1", [
+    "Am ales metroul întrucât este mai rapid la ora de vârf.",
+    "Am ales metroul, căci este mai rapid la ora de vârf.",
+  ], ["Am ales metroul ca să este mai rapid la ora de vârf."]],
   ["B1.17", "control.o1.2", ["Nu am răspuns întrucât găteam.","N-am răspuns întrucât găteam."]],
   ["B1.17", "control.o3.1", ["Am chemat un taxi întrucât întârziam."]],
   ["B1.17", "control.o3.2", ["Magazinul era închis, astfel că am mers la piață."]],

@@ -11081,7 +11081,8 @@
         "kind": "edit",
         "prompt": "Я спрашиваю, могу ли изменить время. Восстановите связь с косвенным вопросом. Исправьте выделенное и запишите фразу целиком.\nÎntreb «că» pot modifica ora.",
         "answers": [
-          "Întreb dacă pot modifica ora."
+          "Întreb dacă pot modifica ora.",
+          "Întreb de pot modifica ora."
         ],
         "explanation": "Întreb dacă pot modifica ora содержит вопрос о разрешении или возможности. Dacă соответствует русскому «ли». Pot сохраняет первое лицо, потому что человек спрашивает, может ли изменить время сам. Отдельно этот вопрос звучит Pot modifica ora? После întreb он становится частью сообщения, поэтому отдельный вопросительный знак в рамке не нужен.",
         "hint": "После «спрашиваю» восстановите вопрос «могу изменить время?». Сохраните форму глагола и меняйте только связку."
@@ -11109,7 +11110,8 @@
         "kind": "gap",
         "prompt": "Неясно, открыт ли бассейн. Передайте неизвестный факт. Вставьте только пропущенную часть.\nNu este clar ___ bazinul este deschis.",
         "answers": [
-          "dacă"
+          "dacă",
+          "de"
         ],
         "explanation": "Dacă означает «ли» после Nu este clar. Часть bazinul este deschis передаёт содержание вопроса. Здесь нет действия, которое зависело бы от того, открыт бассейн или закрыт. Прямой вопрос звучал бы Bazinul este deschis? В рамке говорящий встраивает его после слов «неясно», сохраняя настоящее время.",
         "hint": "Неясно, какой ответ на вопрос «бассейн открыт?». Выберите союз для неизвестного факта."
@@ -12194,7 +12196,8 @@
         "prompt": "Новый адресат и предмет: восстановите самостоятельное сообщение. Восстановите полную румынскую фразу по рамке и точному русскому значению. Сохраните все данные слова и знаки: «Бланк заполняется Аной.».\nFormularul ___ completat de Ana.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
-          "Formularul este completat de Ana."
+          "Formularul este completat de Ana.",
+          "Formularul e completat de Ana."
         ],
         "explanation": "Formularul называет один бланк. В настоящем при таком подлежащем нужно este. Completat относится к бланку среднего рода, а de Ana называет человека, который его заполняет. Если заменить один бланк двумя, получится Formularele sunt completate de Ana. Имя исполнителя не изменится, поскольку исполнитель не управляет формами sunt и completate.",
         "hint": "Сохраните настоящее время. Форму a fi выбирайте по бланку, который заполняют.",
@@ -15676,7 +15679,9 @@
         "answers": [
           "Fiind frig, am intrat: am intrat pentru că era frig.",
           "Fiind frig, am intrat: am intrat fiindcă era frig.",
-          "Fiind frig, am intrat: am intrat deoarece era frig."
+          "Fiind frig, am intrat: am intrat deoarece era frig.",
+          "Fiind frig, am intrat: am intrat întrucât era frig.",
+          "Fiind frig, am intrat: am intrat dat fiind că era frig."
         ],
         "explanation": "Pentru că era frig указывает на причину входа. Era frig описывает погоду без человеческого исполнителя. Холод побудил говорящего войти. Для цели можно было бы сказать am intrat ca să mă încălzesc «я вошёл, чтобы согреться». В задании холод — причина входа.",
         "hint": "Холод объясняет вход в помещение. Подберите союз причины, который сочетается с формой era."
@@ -16806,7 +16811,8 @@
         "prompt": "Новый адресат и предмет: восстановите самостоятельное сообщение. Восстановите полную румынскую фразу по рамке и точному русскому значению. Сохраните все данные слова и знаки: «Хочу узнать, остались ли места.».\nVreau să aflu ___ mai sunt locuri.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
-          "Vreau să aflu dacă mai sunt locuri."
+          "Vreau să aflu dacă mai sunt locuri.",
+          "Vreau să aflu de mai sunt locuri."
         ],
         "explanation": "Vreau să aflu dacă mai sunt locuri выражает желание узнать, остались ли места. Число мест неизвестно тоже, но здесь не спрашивают числительное, достаточно подтверждения или отрицания. Если нужно число оставшихся мест, содержание вопроса меняется: Vreau să aflu câte locuri mai sunt. Теперь ответом будет число.",
         "hint": "Проверяется само наличие свободных мест. Запишите всю фразу от первого лица.",
@@ -17006,7 +17012,11 @@
           "Nu am înțeles de la ce oră este valabil abonamentul.",
           "N-am înțeles de la ce oră este valabil abonamentul.",
           "Nu am înțeles de la ce moment este valabil abonamentul.",
-          "N-am înțeles de la ce moment este valabil abonamentul."
+          "N-am înțeles de la ce moment este valabil abonamentul.",
+          "Nu am înțeles din ce zi este valabil abonamentul.",
+          "Nu am înțeles de la ce zi este valabil abonamentul.",
+          "N-am înțeles din ce zi este valabil abonamentul.",
+          "N-am înțeles de la ce zi este valabil abonamentul."
         ],
         "explanation": "De când задаёт начальную границу действия абонемента. В Nu am înțeles de când este valabil abonamentul смысл вопроса сохраняется и при сокращении Nu am до N-am. Сравните ответ De luni с Până vineri. Первый указывает, с какого дня начинается срок, второй — когда он заканчивается. Чтобы спросить именно о моменте начала, подойдёт и de la ce moment.",
         "hint": "Граница нужна слева на временной линии: в какой момент документ начал действовать?",
@@ -17928,7 +17938,8 @@
         "kind": "transform",
         "prompt": "Мы сообщаем о покупке билетов. В пересказе выразите результат через a avea. Теперь билеты у нас есть. Сохраните цитату. Запишите фразу целиком. Сохраните все данные слова и знаки.\nNoi spunem: „Am cumpărat bilete.” Noi spunem că ___ bilete.",
         "answers": [
-          "Noi spunem: „Am cumpărat bilete.” Noi spunem că avem bilete."
+          "Noi spunem: „Am cumpărat bilete.” Noi spunem că avem bilete.",
+          "Noi spunem: „Am cumpărat bilete.” Noi spunem că noi avem bilete."
         ],
         "explanation": "В Noi spunem că avem bilete говорящие входят в ту же группу, у которой есть билеты. Поэтому после că остаётся первое лицо множественного числа. Покупка уже состоялась, а её результат в настоящем передаём формой avem. Третье лицо было бы у внешнего рассказчика: Ei spun că au bilete. Здесь местоимение noi явно сохраняет точку зрения.",
         "hint": "Сравните круг участников перед spunem и в самой цитате. Меняется ли состав группы, у которой есть билеты?",
@@ -18010,7 +18021,8 @@
         "kind": "edit",
         "prompt": "Нас попросили отправить фотографии. Сохраните обращённую к нам просьбу. Исправьте выделенное и запишите фразу целиком.\nNe-a rugat «că» trimitem fotografiile.",
         "answers": [
-          "Ne-a rugat să trimitem fotografiile."
+          "Ne-a rugat să trimitem fotografiile.",
+          "Ne-a rugat ca noi să trimitem fotografiile."
         ],
         "explanation": "В Ne-a rugat să trimitem fotografiile речь о просьбе к нам. Союз să присоединяет запрошенное действие, а trimitem показывает, что фотографии должны отправить мы. Если бы попросили только меня, я бы сказал: M-a rugat să trimit fotografiile. В рамке адресатов несколько.",
         "hint": "Ne-a указывает, кому адресована просьба. Сохраните форму глагола отправки для этой группы и замените только связующее слово."
@@ -18154,7 +18166,8 @@
         "kind": "gap",
         "prompt": "Во вторник пересказывают вопрос, заданный в понедельник: «Vii la concert?» Дополните «M-a întrebat ___ vin la concert».",
         "answers": [
-          "dacă"
+          "dacă",
+          "de"
         ],
         "explanation": "Dacă вводит косвенный вопрос о приходе с ответом «да» или «нет». Vin относится ко мне, потому что вопрос Vii был обращён ко мне. Речь идёт о концерте. В пересказе сохраняется название события из прямого вопроса, хотя между разговором и пересказом уже прошла ночь.",
         "hint": "Вопрос о приходе допускает короткое подтверждение или отказ. Событие уже названо, менять нужно только связь с вопросом."
@@ -19012,12 +19025,19 @@
         "familyId": "G.B1.17.o1.control.edit.1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Я выбрал метро, потому что оно быстрее. Укажите мотив выбора. Исправьте выделенное и запишите фразу целиком.\nAm ales metroul «ca să» este mai rapid.",
+        "prompt": "Я выбрал метро, потому что в час пик оно быстрее. Исправьте выделенную связку, чтобы передать причину выбора. Запишите фразу целиком.\nAm ales metroul «ca să» este mai rapid la ora de vârf.",
         "answers": [
-          "Am ales metroul pentru că este mai rapid.",
-          "Am ales metroul fiindcă este mai rapid.",
-          "Am ales metroul deoarece este mai rapid.",
-          "Am ales metroul întrucât este mai rapid."
+          "Am ales metroul pentru că este mai rapid la ora de vârf.",
+          "Am ales metroul fiindcă este mai rapid la ora de vârf.",
+          "Am ales metroul deoarece este mai rapid la ora de vârf.",
+          "Am ales metroul întrucât este mai rapid la ora de vârf.",
+          "Am ales metroul, deoarece este mai rapid la ora de vârf.",
+          "Am ales metroul, pentru că este mai rapid la ora de vârf.",
+          "Am ales metroul, fiindcă este mai rapid la ora de vârf.",
+          "Am ales metroul, întrucât este mai rapid la ora de vârf.",
+          "Am ales metroul, căci este mai rapid la ora de vârf.",
+          "Am ales metroul dat fiind că este mai rapid la ora de vârf.",
+          "Am ales metroul, dat fiind că este mai rapid la ora de vârf."
         ],
         "explanation": "В Am ales metroul pentru că este mai rapid быстрота уже служит мотивом выбора метро. Fiindcă и deoarece передают ту же связь. С ca să ожидалось бы желаемое действие. Форма este передаёт характеристику выбранного метро. Для сравнения, ca să ajung mai repede означало бы «чтобы добраться быстрее»: там после связки шло бы намерение пассажира, а не свойство транспорта.",
         "hint": "Речь о свойстве метро, которое повлияло на выбор. Вставьте союз причины перед сообщением с este."
@@ -19028,7 +19048,7 @@
         "familyId": "G.B1.17.o1.control.transform.2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Я не ответил, потому что готовил ужин. Укажите причину. Запишите фразу целиком. Сохраните все данные слова и знаки.\nNu am răspuns ___ găteam.",
+        "prompt": "Я не ответил, потому что готовил ужин. Вставьте причинную связку. Сохраните все слова, отрицание можно сократить. Поставьте запятую, если она нужна. Запишите фразу целиком.\nNu am răspuns ___ găteam.",
         "answers": [
           "Nu am răspuns fiindcă găteam.",
           "N-am răspuns fiindcă găteam.",
@@ -19037,7 +19057,21 @@
           "N-am răspuns pentru că găteam.",
           "N-am răspuns deoarece găteam.",
           "Nu am răspuns întrucât găteam.",
-          "N-am răspuns întrucât găteam."
+          "N-am răspuns întrucât găteam.",
+          "Nu am răspuns, deoarece găteam.",
+          "Nu am răspuns, pentru că găteam.",
+          "Nu am răspuns, fiindcă găteam.",
+          "Nu am răspuns, întrucât găteam.",
+          "Nu am răspuns, căci găteam.",
+          "Nu am răspuns dat fiind că găteam.",
+          "Nu am răspuns, dat fiind că găteam.",
+          "N-am răspuns, deoarece găteam.",
+          "N-am răspuns, pentru că găteam.",
+          "N-am răspuns, fiindcă găteam.",
+          "N-am răspuns, întrucât găteam.",
+          "N-am răspuns, căci găteam.",
+          "N-am răspuns dat fiind că găteam.",
+          "N-am răspuns, dat fiind că găteam."
         ],
         "explanation": "В Nu am răspuns fiindcă găteam отрицание остаётся у глагола «ответить». Приготовление ужина объясняет молчание. Подходят и pentru că, и deoarece, а Nu am можно сократить до N-am. Форма găteam показывает занятие в момент, когда ожидался ответ. Если переместить nu к găteam, получится Am răspuns fiindcă nu găteam — «Я ответил, потому что не готовил».",
         "hint": "Определите, отвечает ли человек, готовивший ужин, или готовка объясняет его молчание. Поставьте связку перед этим объяснением.",
@@ -19271,7 +19305,14 @@
           "Am chemat un taxi pentru că întârziam.",
           "Am chemat un taxi fiindcă întârziam.",
           "Am chemat un taxi deoarece întârziam.",
-          "Am chemat un taxi întrucât întârziam."
+          "Am chemat un taxi întrucât întârziam.",
+          "Am chemat un taxi, deoarece întârziam.",
+          "Am chemat un taxi, pentru că întârziam.",
+          "Am chemat un taxi, fiindcă întârziam.",
+          "Am chemat un taxi, întrucât întârziam.",
+          "Am chemat un taxi, căci întârziam.",
+          "Am chemat un taxi dat fiind că întârziam.",
+          "Am chemat un taxi, dat fiind că întârziam."
         ],
         "explanation": "Опоздание объясняет выбор такси, поэтому подходят pentru că, fiindcă и deoarece. Întârziam описывает начавшуюся ситуацию, а намерение приехать быстрее пришлось бы выражать другой конструкцией. Например, ca să ajung la timp передало бы цель «чтобы добраться вовремя». Форма întârziam описывает обстоятельства в момент решения, а am chemat un taxi называет сам выбор. При замене союза обе формы остаются на месте.",
         "hint": "Опоздание уже побудило человека вызвать такси. Сохраните глагол întârziam и подберите связку к этому смыслу."
@@ -19321,12 +19362,14 @@
         "familyId": "G.B1.17.o3.retention.gap.1",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Я отменил тренировку из-за сильного дождя. Введите причину после решения. Вставьте только пропущенную часть.\nAm anulat antrenamentul ___ ploua tare.",
+        "prompt": "Я отменил тренировку из-за сильного дождя. Введите причину после решения. Впишите только пропущенный фрагмент.\nAm anulat antrenamentul, ___ ploua tare.",
         "answers": [
           "pentru că",
           "fiindcă",
           "deoarece",
-          "întrucât"
+          "întrucât",
+          "căci",
+          "dat fiind că"
         ],
         "explanation": "Pentru că, fiindcă и deoarece передают одну причинную связь: дождь уже шёл, и говорящий отменил тренировку. Ploua tare целиком входит в часть, объясняющую решение. Глагол ploua описывает дождь в момент отмены, а tare уточняет его силу. Если начать с Ploua tare, то для сообщения об отмене годилась бы связка следствия. Текущая рамка просит объяснить уже названную отмену, поэтому нужен причинный союз.",
         "hint": "Дождь объясняет отмену тренировки. Соедините две части союзом, который вводит объяснение события."
@@ -20477,7 +20520,8 @@
         "prompt": "Новая ситуация: исправьте запись сообщения без подсказки из разобранного примера. Редактор изменил выделенную группу, и она больше не передаёт заданный смысл: «Текст был настолько понятен, что я сразу его понял.». Исправьте только эту группу; остальные слова сохраните. Запишите всё предложение.\nTextul era atât de clar, «ca să» l-am înțeles imediat.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
-          "Textul era atât de clar, încât l-am înțeles imediat."
+          "Textul era atât de clar, încât l-am înțeles imediat.",
+          "Textul era atât de clar, că l-am înțeles imediat."
         ],
         "explanation": "Atât de clar обозначает степень ясности текста. После încât идёт её следствие — l-am înțeles imediat. Местоимение l- отсылает к слову textul. Объект понимания уже назван в первой части. При чтении второй части можно восстановить «его» из формы l- без повтора существительного.",
         "hint": "Восстановите вторую половину рамки «настолько понятен, что…». После пропуска уже стоит сообщение о том, что случилось."
@@ -23124,7 +23168,8 @@
           "Astfel",
           "De aceea",
           "Ca atare",
-          "Din acest motiv"
+          "Din acest motiv",
+          "Din această cauză"
         ],
         "explanation": "Все места заняты, поэтому организаторы открывают лист ожидания. Prin urmare и Drept urmare вводят такое решение как следствие. Можно также начать второе предложение с Așadar. Запятая после связки уже стоит в тексте. Маркер примера изменил бы смысл перехода.",
         "hint": "Второе предложение сообщает, что решили сделать из-за нехватки мест. Подберите переход от причины к решению."

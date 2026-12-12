@@ -305,7 +305,7 @@
     "Опишите прежнюю привычку Дину. Раньше по вечерам он пил чай. Pe atunci, Dinu [bea] ceai în fiecare seară."
   ],
   "G.B1.02": [
-    "Укажи одновременность: в то время как. [În timp ce] scriam, el citea.",
+    "Пока я писал, он читал. Вставьте временную связку.\n[În timp ce|Pe când|Când|În vreme ce] scriam, el citea.",
     "Поставь прошлую форму для мы. După ce [am terminat] raportul, am plecat. Глагол: a termina, perfect compus.",
     "Продвиньте рассказ ко второму шагу одним словом со значением «затем». Întâi am măsurat camera, [apoi|ulterior] am comandat mobila."
   ],
@@ -336,18 +336,18 @@
   ],
   "G.B1.08": [
     "Замени отчет местоимением в прошлом. Raportul? [L-am] predat ieri.",
-    "Поставь краткую форму для dosarul. Vreau să [îl] consult.",
+    "Вставьте краткое местоимение для dosarul. Напишите его отдельным словом, без стяжения.\nVreau să [îl] consult.",
     "Императив с существительным cartea, заменённым на местоимение. Ia cartea! → [Ia-o]!"
   ],
   "G.B1.09": [
     "Поставь вспомогательное для noi. Noi [am] prefera joi.",
     "Перестройте «Merg cu voi» в предположение о себе. Aș [merge] cu voi dacă aș avea timp.",
-    "Смягчите просьбу через a putea, обращаясь на «вы». [Ați putea] închide ușa, vă rog?"
+    "Смягчите просьбу с помощью a putea в условном наклонении. Обратитесь к одному человеку на «вы».\n[Ați putea|Dumneavoastră ați putea|Dvs. ați putea|Dv. ați putea] închide ușa, vă rog?"
   ],
   "G.B1.10": [
     "Открытое условие о завтрашнем дне, a ploua в настоящем. Dacă [plouă], rămân acasă.",
     "Представьте, что у вас есть сад. Вы говорите о себе, глагол a avea. Dacă [aș avea] o grădină, aș planta meri.",
-    "Передайте вопрос о неизвестном факте. «Придёт ли врач?» Mă întreb [dacă] vine medicul."
+    "Передайте вопрос о неизвестном факте. «Придёт ли врач?» Mă întreb [dacă|de] vine medicul."
   ],
   "G.B1.11": [
     "Согласуй причастие a afișa. Listele sunt [afișate] la intrare.",
@@ -370,34 +370,34 @@
     "Разверни «Citind mesajul, am înțeles.» через «когда я прочёл» в perfect compus. Când [am citit] mesajul, am înțeles."
   ],
   "G.B1.15": [
-    "Вставь где. Nu știu [unde] s-a mutat.",
+    "Я не знаю, куда он переехал. Вставьте вопросительное слово со значением направления.\nNu știu [unde|încotro] s-a mutat.",
     "Вопрос об адресате. Mă întreabă [cui] i-am trimis cererea.",
     "Уточни число билетов. Nu știu [câte] bilete mai sunt."
   ],
   "G.B1.16": [
-    "Передай чужую реплику «Lucrez acasă». Ana spune că [lucrează] acasă.",
-    "Нас попросили закрыть ворота. Восстановите действие с a închide. Ne-a rugat [să închidem] poarta.",
-    "В пересказе вчерашнего «Vin mâine» замени mâine словами «на следующий день». A spus că va veni [a doua zi|în ziua următoare]."
+    "Передай чужую реплику «Lucrez acasă». Ana spune că [lucrează|ea lucrează] acasă.",
+    "Нас попросили закрыть ворота. Восстановите действие с a închide. Ne-a rugat [să închidem|ca noi să închidem] poarta.",
+    "В пересказе вчерашнего «Vin mâine» замени mâine словами «на следующий день». A spus că va veni [a doua zi|în ziua următoare|ziua următoare|cu o zi mai târziu|cu o zi după aceea]."
   ],
   "G.B1.17": [
-    "Свяжи причину полным союзом «потому что». Am plecat [pentru că|fiindcă|deoarece] se făcuse târziu.",
+    "Мы ушли, потому что было уже поздно. Вставьте причинный союз после запятой.\nAm plecat, [pentru că|fiindcă|deoarece|întrucât|căci|dat fiind că] se făcuse târziu.",
     "Образуй именную причину с din cauza. Drumul s-a închis din cauza [ninsorii]. Слово: ninsoare.",
     "Сделайте вывод из отмены рейса. Выразите следствие одним словом. Zborul a fost anulat, [așadar|deci|astfel] rămânem aici."
   ],
   "G.B1.18": [
     "Отметь цель. A coborât ca [să] verifice adresa.",
     "Передайте цель встречи через инфинитив. Сохраните глагол из «Discutăm planul». Ne întâlnim pentru [a discuta] planul.",
-    "Укажи следствие степени. A vorbit atât de clar, [încât] toți au înțeles."
+    "Укажи следствие степени. A vorbit atât de clar, [încât|că] toți au înțeles."
   ],
   "G.B1.19": [
-    "Фактическая уступка: хотя. [Deși|Cu toate că] era frig, am ieșit.",
-    "Укажи развернутую гипотетическую уступку «даже если». [Chiar dacă] ar ploua, am pleca.",
+    "Фактическая уступка: хотя. [Deși|Cu toate că|Chiar dacă|În ciuda faptului că|Măcar că] era frig, am ieșit.",
+    "Укажи развернутую гипотетическую уступку «даже если». [Chiar dacă|Chiar și dacă] ar ploua, am pleca.",
     "Дополни именную уступку. În ciuda [oboselii], a continuat. Слово: oboseală."
   ],
   "G.B1.20": [
     "Дай маркер примера из двух слов. [De exemplu|De pildă], putem lua trenul.",
     "Укажи предыдущий факт целиком. A lipsit o pagină, [ceea ce] a întârziat lectura.",
-    "Заполни добавление «кроме того» в два слова. [În plus], proiectul costă puțin."
+    "Заполни добавление «кроме того» в два слова. [În plus|De asemenea], proiectul costă puțin."
   ],
   "G.B1.21": [
     "Поставь выражение личной позиции. După [părerea|opinia] mea, soluția e posibilă.",
@@ -432,7 +432,7 @@
   "G.B1.27": [
     "Привяжи пересказ к тексту. Conform [anunțului], sala se închide joi. Слово: anunț.",
     "Автор считает идею полезной. Передайте его оценку в настоящем времени с a considera. Autorul [consideră] ideea utilă.",
-    "Восстанови косвенный вопрос. Textul nu precizează [dacă] plata e obligatorie."
+    "Восстанови косвенный вопрос. Textul nu precizează [dacă|de] plata e obligatorie."
   ],
   "G.B1.28": [
     "В отчёте от имени команды поставь perfect compus. Ieri noi [am analizat] răspunsurile. Глагол: a analiza.",
@@ -447,11 +447,11 @@
   "G.B2.02": [
     "Condițional perfect от a modifica для noi. Noi [am fi modificat] proiectul ieri.",
     "Нереализованный вчерашний шаг. Dacă ar fi știut, Mara [ar fi venit]. Глагол: a veni.",
-    "Вырази нынешнее следствие прошлого условия. Dacă ar fi studiat atunci, acum [ar înțelege] regula. Глагол: a înțelege."
+    "Вырази нынешнее следствие прошлого условия. Dacă ar fi studiat atunci, acum [ar înțelege|el ar înțelege|ea ar înțelege|ei ar înțelege|ele ar înțelege] regula. Глагол: a înțelege."
   ],
   "G.B2.03": [
     "Вырази возможное завершение в прошлом. E posibil ca ei [să fi primit] plicul. Глагол: a primi.",
-    "Факт или побуждение? Mi-a cerut [să] păstrez copia.",
+    "Факт или побуждение? Mi-a cerut [să|ca eu să] păstrez copia.",
     "Газета ссылается на организаторов. Передай неподтверждённое сообщение о вчерашнем решении, используя a anula. Potrivit organizatorilor, primăria [ar fi anulat] concertul de ieri."
   ],
   "G.B2.04": [
@@ -486,7 +486,7 @@
   ],
   "G.B2.10": [
     "Восстанови управление. Renunțăm [la] propunerea inițială.",
-    "Поставь дательный. Datorită [echipei], planul a reușit. Слово: echipă.",
+    "Поставь дательный. Datorită [echipei|unei echipe], planul a reușit. Слово: echipă.",
     "Поставь генитив. În fața [clădirii] e un panou. Слово: clădire."
   ],
   "G.B2.11": [
@@ -500,12 +500,12 @@
     "Мы уедем только при условии, что получим разрешение. Вставь оборот с condiția. Plecăm [cu condiția să|cu condiția ca noi să|doar cu condiția să|doar cu condiția ca noi să|numai cu condiția să|numai cu condiția ca noi să] primim autorizația."
   ],
   "G.B2.13": [
-    "Укажи факт, уступку со значением «хотя». [Deși|Cu toate că] bugetul a crescut, termenul a rămas scurt.",
+    "Укажи факт, уступку со значением «хотя». [Deși|Cu toate că|Chiar dacă|Măcar că|În ciuda faptului că|În pofida faptului că] bugetul a crescut, termenul a rămas scurt.",
     "Уступка с существительным. În pofida [întârzierii], proiectul continuă. Слово: întârziere.",
     "Исправь первый вариант вторым. Nu prețul, [ci] durata este problema."
   ],
   "G.B2.14": [
-    "Введи косвенный вопрос с ответом да/нет. Comisia întreabă [dacă] taxa se aplică.",
+    "Введи косвенный вопрос с ответом да/нет. Comisia întreabă [dacă|de] taxa se aplică.",
     "Передай просьбу адресату voi. V-am rugat să [precizați] termenul. Глагол: a preciza.",
     "«Не все ответили». [Nu toți] participanții au răspuns. Сохрани область отрицания."
   ],
@@ -530,14 +530,14 @@
     "Дай ссылку на факт целиком. S-au publicat cifre noi, [ceea ce] schimbă estimarea."
   ],
   "G.B2.19": [
-    "Заполни маркер основания «поскольку» одним словом. Susțin proiectul, [deoarece|fiindcă|întrucât] reduce așteptarea.",
-    "Введи пример двумя словами. [De exemplu|De pildă], în iunie au răspuns două clase.",
+    "Заполни маркер основания «поскольку» одним словом. Susțin proiectul, [deoarece|fiindcă|întrucât|căci] reduce așteptarea.",
+    "Введи пример двумя словами. [De exemplu|De pildă|Spre exemplu|Spre pildă], în iunie au răspuns două clase.",
     "Уточни критерий оценки: с точки зрения времени. Din punctul [de vedere al] timpului, trenul câștigă."
   ],
   "G.B2.20": [
     "Признай обоснованность возражения. Recunosc [că] estimarea este provizorie.",
     "Сопоставь критерии выражением «в то время как». Primul raport măsoară costul, [în timp ce|pe când] al doilea analizează durata.",
-    "Сформулируй условие пересмотра. Aș revizui concluzia [dacă] ar apărea date noi."
+    "Сформулируй условие пересмотра. Aș revizui concluzia [dacă|în cazul în care] ar apărea date noi."
   ],
   "G.B2.21": [
     "Согласуй вежливую форму. Dumneavoastră [doriți] un răspuns scris? Глагол: a dori.",
@@ -561,13 +561,13 @@
   ],
   "G.B2.25": [
     "Введи итог выражением «в заключение». [În concluzie], propun o evaluare anuală.",
-    "Укажи ограничительное условие. Argumentul rămâne valabil numai [dacă] eșantionul nu se schimbă.",
+    "Укажи ограничительное условие. Argumentul rămâne valabil numai [dacă|în cazul în care] eșantionul nu se schimbă.",
     "Установи согласование. Fiecare dintre concluzii [trebuie] verificată. Глагол: a trebui."
   ],
   "G.B2.26": [
     "Сохрани авторство осторожного вывода. Potrivit [sondajului], unii preferă cursul online. Слово: sondaj.",
     "Сопоставь. Primul text discută prețul, [iar|pe când|în timp ce] al doilea examinează accesul.",
-    "Отметь неизвестность. Sursele nu precizează [dacă] propunerea a fost aprobată."
+    "Отметь неизвестность. Sursele nu precizează [dacă|de] propunerea a fost aprobată."
   ],
   "G.B2.27": [
     "Назови специализированный книжный магазин одним словом. Caut o [librărie] care vinde manuale de pian.",
@@ -586,7 +586,7 @@
   ],
   "G.B2.30": [
     "В таблице расходы были 120 lei, затем стали 150 lei. На сколько леев выросли? Только число. [30]",
-    "Доля выросла с 12% до 18%. Сколько это процентных пунктов? Только число. [6]",
+    "Доля выросла с 12% до 18%. Сколько это процентных пунктов? Только число. [6|6,0|6,00|6.0|6.00]",
     "Передай осторожный вывод глаголом a sugera в настоящем времени. Rezultatele [sugerează] o legătură între trafic și zgomot."
   ],
   "G.B2.31": [
