@@ -1,23 +1,28 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {examPapers,fullExamPapers,examPaperRegistry,examProfile,examProfileRegistry} from '../lib/course/exams.ts';
-import {applyExamEvent,validateExamPayload,examScores,examReadiness,examWritingCriteria} from '../lib/course/exam-engine.ts';
+import {examPapers,examSample,fullExamPapers,examPaperRegistry,examProfile,examProfileRegistry} from '../lib/course/exams.ts';
+import {applyExamEvent,validateExamPayload,examScores,examReadiness,examWritingCriteria,writtenReserveStatus} from '../lib/course/exam-engine.ts';
+import {reduceEvents} from '../lib/course/records.ts';
+import type {LearningEvent} from '../lib/course/types.ts';
 import {gradeDeepAnswer} from '../lib/course/deep-engine.ts';
 import type {ExamPaper,ExamSession} from '../lib/course/exam-types.ts';
 
 const startAt='2026-11-23T10:00:00.000Z';
 function setup(){
  const sessions:Record<string,ExamSession>={};
- let serial=0;
+ const events:LearningEvent[]=[];
  const send=(sessionId:string,p:Record<string,unknown>,at=startAt)=>{
   const payload=validateExamPayload({...p,sessionId},examPaperRegistry,examProfile,sessions,at,examProfileRegistry);
-  applyExamEvent(sessions,{at,id:'event-'+serial++,payload});
+  const event:LearningEvent={type:'exam',at,id:'event-'+events.length,payload};
+  events.push(event);
+  applyExamEvent(sessions,event);
  };
  const start=(sessionId:string,paper:ExamPaper,at=startAt)=>{
   send(sessionId,{action:'start',paperId:paper.id,paperVersion:paper.version,mode:'timed'},at);
   return sessions[sessionId];
  };
- return {sessions,send,start};
+ const status=()=>writtenReserveStatus(Object.values(sessions),examPapers,examProfile);
+ return {sessions,send,start,events,status};
 }
 test('each written paper has its own sources, six fragment placements, and eight derived words',()=>{
  const documents=new Set<string>();
@@ -107,3 +112,116 @@ test('written evidence requires scoring both submitted texts and two distinct un
  assert.equal(examReadiness([first,{...second,startedAt:startAt}],examProfile).met,false);
  assert.equal(examReadiness([first,{...second,assisted:true}],examProfile).met,false);
 });
+
+const jan = (day: number) => `2026-01-0${day}T10:00:00Z`;
+const [,r1,r2] = examPapers;
+
+function writtenJournal() {
+ const journal = setup();
+ const {start,send,sessions} = journal;
+ function submit(id: string, paper: ExamPaper, day: number) {
+  const at = jan(day);
+  const session = start(id,paper,at);
+  for (const part of ['reading','language','writing'] as const) {
+   const items = part === 'writing' ? paper.writing : paper[part].flatMap(b => b.items);
+   for (const item of items) {
+    send(id,{action:'answer',itemId:item.id,answer:'model' in item ? item.model : item.answers[0]},at);
+   }
+   send(id,{action:'submit-part',part},at);
+  }
+  return session;
+ }
+ function review(id: string, day: number, source: 'self'|'teacher-reported', points = 2.5) {
+  const scores = Object.fromEntries(sessions[id].paper.writing.flatMap(t =>
+   examWritingCriteria.map(c => [t.id+'.'+c.key,points])));
+  send(id,{action:'review',part:'writing',source,scores,reviewer:'I. M.'},jan(day));
+ }
+ return {...journal,submit,review};
+}
+
+test('R1 and R2 keep the latest teacher grade even after self-review, including a downgrade',()=>{
+ const {submit,review,status,events,sessions} = writtenJournal();
+ const first = submit('one',r1,1);
+ review('one',1,'teacher-reported');
+ submit('two',r2,2);
+ review('two',2,'self');
+ assert.deepEqual(status().pending.map(s=>s.id),['two']);
+ assert.equal(status().met,false);
+ review('two',2,'teacher-reported');
+ const row = () => {
+  const {total,sources} = examScores(first);
+  const {eligible,met} = status();
+  return [total,sources.writing,eligible.length,met];
+ };
+ assert.deepEqual(row(),[60,'teacher-reported',2,true]);
+ review('one',3,'self');
+ assert.deepEqual(row(),[60,'teacher-reported',2,true]);
+ assert.equal(examScores(first).latest.writing['teacher-reported']?.reviewer,'I. M.');
+ review('one',4,'teacher-reported');
+ assert.deepEqual(row(),[60,'teacher-reported',2,true]);
+ review('one',5,'teacher-reported',1.5);
+ review('one',6,'self',2);
+ assert.deepEqual(row(),[52,'teacher-reported',1,false]);
+ assert.equal(examScores(first).latest.writing.self?.total,16);
+ assert.deepEqual(status().pending,[]);
+
+ // No policy fields or score migration. Even a historical stored score differing
+ // from today's key must survive replay alongside both sources and snapshots.
+ const saved: LearningEvent[] = JSON.parse(JSON.stringify(events));
+ const reading = saved.find(e=>e.payload.action==='submit-part' && e.payload.part==='reading')!;
+ (reading.payload.result as {score:number}).score=18;
+ const replay = reduceEvents(saved,{
+  exercises:new Map(),lessonIds:new Set(),wordIds:new Set(),missions:new Map(),lessonExercises:new Map(),
+ }).exams;
+ assert.deepEqual(replay.one.reviews,sessions.one.reviews);
+ assert.deepEqual(replay.one.paper,first.paper);
+ assert.deepEqual(replay.one.profile,first.profile);
+ assert.equal(replay.one.novel,true);
+ assert.equal(examScores(replay.one).total,50);
+ assert.deepEqual(examReadiness(Object.values(replay),examProfile).eligible.map(s=>s.id),['two']);
+});
+
+test('the sample uses only guided material and first starts alone consume the two reserves',()=>{
+ const {start,status,events,send} = setup();
+ assert.ok(examPapers.find(p=>p.kind==='guided')!.language.includes(examSample));
+ assert.equal(status().remaining,2);
+ assert.equal(events.length,0);
+ start('one',r1);
+ assert.equal(status().remaining,1);
+ start('full',fullExamPapers[1]);
+ assert.equal(status().remaining,1);
+ start('two',r2);
+ assert.equal(status().remaining,0);
+ assert.deepEqual(status().pending.map(s=>s.id),['one','two']);
+ send('one',{action:'help'});
+ send('two',{action:'submit-part',part:'reading'});
+ assert.deepEqual(status().pending,[]);
+ send('two',{action:'submit-part',part:'language'});
+ send('two',{action:'submit-part',part:'writing'});
+ assert.deepEqual(status().pending,[]);
+ assert.equal(status().remaining,0);
+});
+
+for (const scenario of ['untimed','full','legacy','both untimed'] as const) {
+ test(`opening ${scenario} before any answers prevents a fresh written pair even with two 60/60 scores`,()=>{
+  const {send,start,submit,review,status} = writtenJournal();
+  const untimed = (paper: ExamPaper) => send('old-'+paper.id,{
+   action:'start',paperId:paper.id,paperVersion:paper.version,mode:'learning',
+  },jan(1));
+  if (scenario==='full') start('full',fullExamPapers[1],jan(1));
+  else if (scenario==='legacy') start('old',examPaperRegistry.get(r1.id+'@1.0.0')!,jan(1));
+  else untimed(r1);
+  if (scenario==='both untimed') untimed(r2);
+  assert.equal(status().remaining,scenario==='both untimed'?0:1);
+  const first = submit('one',r1,2);
+  review('one',2,'teacher-reported');
+  const second = submit('two',r2,3);
+  review('two',3,'teacher-reported');
+  assert.deepEqual([examScores(first).total,examScores(second).total],[60,60]);
+  assert.equal(first.novel,false);
+  assert.equal(status().remaining,0);
+  assert.equal(status().met,false);
+  assert.deepEqual(status().eligible.map(s=>s.id),scenario==='both untimed'?[]:['two']);
+  assert.deepEqual(status().pending,[]);
+ });
+}
