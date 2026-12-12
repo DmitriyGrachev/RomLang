@@ -15,9 +15,7 @@ const {default: LexiconUsage} = await import('../app/components/LexiconUsage.tsx
 function renderUsage(id: string, context?: string) {
   const word = wordMap.get(id)!;
   return renderToStaticMarkup(createElement(LexiconUsage, {
-    cardId: id, lexiconId: word.lexiconId!, translation: word.ru,
-    examples: context ? [context] : word.examples.map(e => e.ro),
-    showGrammar: !!context,
+    word, context,
   }));
 }
 
@@ -34,7 +32,7 @@ test('usage adds the reviewed meaning, note and example without replacing a save
   assert.equal(renderUsage(word.id, entry.example.ro).includes(entry.example.ro), false);
   assert.match(renderUsage('ACA.B2.15.w7'), /увеличиваться/);
   assert.equal(renderToStaticMarkup(createElement(LexiconUsage, {
-    cardId: 'custom.other', lexiconId: entry.id, translation: '', examples: [],
+    word: undefined,
   })), '');
 });
 
@@ -76,7 +74,7 @@ test('the validator checks extra senses and disallows orphaned links', () => {
     'B2.d2085': {pos: 'noun', ru: 'показатель', example: {ro: 'Un indicator', ru: 'Один показатель'}},
     'unknown': {pos: 'adv', ru: 'поздно', example: {ro: 'Târziu', ru: 'Поздно'}},
   }}]}];
-  const {errors} = validateLexicon({files, baseDictionary: [entry.id, ...entry.alsoIds!].map(id => wordMap.get(id)!)});
+  const {errors} = validateLexicon({files, chapterIds: undefined, baseDictionary: [entry.id, ...entry.alsoIds!].map(id => wordMap.get(id)!)});
   assert.match(errors.join('\n'), /B2.d2085: noun needs/);
   assert.match(errors.join('\n'), /unlinked sense unknown/);
 });

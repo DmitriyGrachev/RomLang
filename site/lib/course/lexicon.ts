@@ -150,6 +150,7 @@ export function lexiconToWordEntry(entry: LexEntry): WordEntry {
     lexGrammar: formatLexiconGrammar(entry),
     lexLemma: entry.lemma,
     lexiconId: entry.id,
+    ...(entry.note ? {lexNote: entry.note} : {}),
   };
 }
 
@@ -224,6 +225,12 @@ export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): Word
       card.lexGrammar = derived.lexGrammar;
       card.lexLemma = derived.lexLemma;
       card.lexiconId = derived.lexiconId;
+      // The dictionary only downloads its level. Carry the extra usage details
+      // with that word and avoid duplicating examples already on the card.
+      if (derived.lexNote) card.lexNote = derived.lexNote;
+      if (derived.ru !== card.ru) card.lexTranslation = derived.ru;
+      const example = derived.examples[0];
+      if (!card.examples.some(item => item.ro === example.ro)) card.lexExample = example;
     }
   }
   return [...merged, ...added];

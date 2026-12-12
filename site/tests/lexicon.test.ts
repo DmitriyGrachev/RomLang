@@ -51,7 +51,7 @@ test('enrichment never overwrites fields that already have a value', () => {
   const [merged] = mergeLexicon([existing], [oras]);
   assert.deepEqual(merged, {
     ...existing, level: 'A1', theme: 'city-transport', lexGrammar: 'oráș · ср. р. · мн. ч. orașe',
-    lexLemma: 'oraș', lexiconId: 'T.1',
+    lexLemma: 'oraș', lexiconId: 'T.1', lexExample: oras.example, lexTranslation: oras.ru,
   });
 });
 

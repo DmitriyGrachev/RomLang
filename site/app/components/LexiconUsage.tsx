@@ -1,27 +1,23 @@
-import {findLexiconEntry} from '../../lib/course/lexicon-data.ts';
-import {formatLexiconGrammar, lexiconSense} from '../../lib/course/lexicon.ts';
+import type {WordEntry} from '../../lib/course/types.ts';
 
 type Props = {
-  cardId: string;
-  lexiconId: string;
-  translation: string;
-  examples: string[];
-  showGrammar?: boolean;
+  word?: Partial<WordEntry>;
+  /** Only the card back shows one sentence and the grammar here. */
+  context?: string;
 };
 
-/** Supplement the original card or saved sentence only after it has been revealed. */
-export default function LexiconUsage({cardId, lexiconId, translation, examples, showGrammar}: Props) {
-  const entry = findLexiconEntry(lexiconId);
-  if (!entry || (entry.id !== cardId && !entry.alsoIds?.includes(cardId))) return null;
-  const sense = lexiconSense(entry, cardId);
-  const example = examples.includes(sense.example.ro) ? undefined : sense.example;
-  const meaning = sense.ru !== translation ? sense.ru : undefined;
-  if (!showGrammar && !meaning && !example && !sense.note) return null;
+export default function LexiconUsage({word, context}: Props) {
+  if (!word?.lexiconId) return null;
+  const {lexNote, lexTranslation, lexGrammar, lexLemma} = word;
+  const grammar = context !== undefined && lexGrammar;
+  const extra = word.lexExample ?? (context !== undefined ? word.examples?.[0] : undefined);
+  const example = extra?.ro !== context ? extra : undefined;
+  if (!grammar && !lexTranslation && !example && !lexNote) return null;
   return <section>
     <h3>Словарная статья</h3>
-    {showGrammar && <p>{formatLexiconGrammar(sense)}</p>}
-    {meaning && <p><span lang="ro">{sense.lemma}</span> — {meaning}</p>}
-    {sense.note && <p>{sense.note}</p>}
+    {grammar && <p>{grammar}</p>}
+    {lexTranslation && <p><span lang="ro">{lexLemma}</span> — {lexTranslation}</p>}
+    {lexNote && <p>{lexNote}</p>}
     {example && <blockquote><span lang="ro">{example.ro}</span> <span>{example.ru}</span></blockquote>}
   </section>;
 }

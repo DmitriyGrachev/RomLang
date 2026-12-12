@@ -2736,9 +2736,9 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
   assert.equal(empty, 231);
   assert.equal(authored, 728);
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
-  // Stage 9 edited five instructions or contexts and the glossary. Matcher unchanged.
+  // Stage 11 updated notes and lemma meanings on 80 practices. Same words and phrase matches.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    'f151fa02879d9b8eb6b2ac337aca32260369d33425b13dc01dae440d9ffa4910');
+    'ab94faa926fc520aa6a9d1d5735763c49b067ac6f25bac80d23f02cc36f53779');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
