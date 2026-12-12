@@ -2,7 +2,7 @@
 import {useEffect,useEffectEvent,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Clock,FileText,ShieldCheck} from 'lucide-react';
 import {examPapers,examProfile,examSample,fullExamPapers} from '../../lib/course/exams';
-import {examActivePart,examRemaining,examScores,writtenReserveStatus,examWritingCriteria,examSpeakingCriteria} from '../../lib/course/exam-engine';
+import {examActivePart,examRemaining,examWaitSeconds,examScores,writtenReserveStatus,examWritingCriteria,examSpeakingCriteria} from '../../lib/course/exam-engine';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event';
 import {CLOCK_RETRY} from '../../lib/course/learning-event';
 import {gradeDeepAnswer} from '../../lib/course/deep-engine';
@@ -152,6 +152,7 @@ function ExamAttempt({session,learning,navigate,caption}:{session:ExamSession;ca
  const complete = () => {
   if (!part || (remaining !== 0 && !retryAnswers())) return;
   if (send({action:'submit-part',part})) {
+   setNow(Date.now());
    setConfirm(false);
    window.scrollTo({top:0,behavior:'instant'});
   }
@@ -175,6 +176,12 @@ function ExamAttempt({session,learning,navigate,caption}:{session:ExamSession;ca
   return false;
  };
  const show = async () => {if (await reveal('help')) setHelpPart(part)};
+ const wait = examWaitSeconds(session, now);
+ if (wait) return <section className="deep-page exam-lab">
+  <button className="text-button back" onClick={()=>navigate('exam-lab')}><ArrowLeft size={17}/>Все пробники</button>
+  <h1>{session.paper.title}</h1>
+  <p role="status">Часы устройств расходятся. Раздел откроется через {wait} с.</p>
+ </section>;
  const missing=currentItems.filter(i=>!answers[i.id]?.trim()).length;
  return <section className="deep-page exam-lab"><button className="text-button back" onClick={()=>navigate('exam-lab')}><ArrowLeft size={17}/>Все пробники</button><p className="study-context">{session.mode==='timed'?'Попытка с таймером':'Обучающий режим'} · {caption}</p><h1>{session.paper.title}</h1><div className="exam-part-steps">{session.profile.parts.map((p,i)=><span className={i===session.partIndex?'current':session.results[p.id]?'done':''} key={p.id}>{i+1}. {p.title}</span>)}</div>{session.submittedAt?<ExamResults session={session} learning={learning} reveal={()=>reveal('reveal')}/>:<>
  <div className="exam-attempt-header"><h2>{definition?.title}</h2><div className="exam-timer" aria-label={remaining===null?'Без лимита времени':'Оставшееся время'}><Clock size={18}/>{remaining===null?'Без лимита':`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`}</div></div><p className="fine-print">{session.mode==='timed'?'Время продолжает идти после ухода со страницы. По окончании часть закрывается с сохранёнными ответами; следующая начинается сразу.':'Можно остановиться и продолжить позже. Открытые пояснения учитываются как помощь.'} {unsent.length?'Есть неотправленные правки.':learning.status==='saved'?'Ответы синхронизированы.':learning.status==='signin'?'Войди в аккаунт для сохранения между посещениями.':'Проверь индикатор сохранения перед закрытием вкладки.'}</p>

@@ -398,7 +398,7 @@ export function createLearningSyncV2(
       void run(false, true);
       return queued;
     }
-    const key = coalesceLearningEvent(event);
+    const key = coalesceLearningEvent(event, state.snapshot);
     const dropped = key ? pending.filter(old => !sending.has(old.id) && !ambiguous.has(old.id)
       && coalesceLearningEvent(old) === key).map(old => old.id) : [];
     pending = [...pending.filter(old => !dropped.includes(old.id)), event];

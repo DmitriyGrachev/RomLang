@@ -15,6 +15,46 @@ export function examRemaining(session:ExamSession,now=Date.now()){
  return Math.max(0, Math.ceil((minutes * 60_000 - elapsed) / 1000));
 }
 export function examActivePart(session:ExamSession){return session.profile.parts[session.partIndex]?.id}
+function secondsUntilStart(session: ExamSession, now: number) {
+ return Math.max(0, Math.ceil((Date.parse(session.partStartedAt) - now) / 1000));
+}
+
+export function examWaitSeconds(session: ExamSession, now: number) {
+ if (session.submittedAt || session.mode !== 'timed') return 0;
+ return secondsUntilStart(session, now);
+}
+
+function partDeadline(session: ExamSession) {
+ return Date.parse(session.partStartedAt) + session.profile.parts[session.partIndex].minutes * 60_000;
+}
+
+export function examPartOpenedAt(session: ExamSession) {
+ const previous = session.profile.parts[session.partIndex - 1]?.id;
+ return Date.parse(previous ? session.results[previous]?.submittedAt ?? session.partStartedAt : session.startedAt);
+}
+
+// An offline submission can precede one or more already accepted edits.
+// The journal's ordering clock, including any clamp, determines the cutoff.
+function answerAtSubmission(session: ExamSession, item: string, cutoff: number) {
+ const latest = session.answerAt?.[item];
+ if (!latest || Date.parse(latest) <= cutoff) return session.answers[item];
+ let best = -Infinity;
+ let answer: string | undefined;
+ for (const edit of session.priorAnswers?.[item] ?? []) {
+  const at = Date.parse(edit.at);
+  if (at <= cutoff && at >= best) {
+   best = at;
+   answer = edit.answer;
+  }
+ }
+ return answer;
+}
+
+function followsKnownEdit(session: ExamSession, item: string, at: number) {
+ const previous = session.answerAt?.[item];
+ return at === examPartOpenedAt(session) || (previous && Date.parse(previous) + 1 === at)
+  || session.priorAnswers?.[item]?.some(edit => Date.parse(edit.at) + 1 === at);
+}
 function itemsFor(paper:ExamPaper,part:ExamPart){return part==='writing'?paper.writing:part==='speaking'?paper.speaking:paper[part].flatMap(b=>b.items)}
 // A session is rebuilt on the server and after offline replay. The same session
 // seed must reproduce the displayed options while each new attempt gets its own order.
@@ -127,12 +167,20 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
  }
  if(!active)throw new Error('Попытка завершена. Ответы сохранены без изменений.');
  const deviceTime = Date.parse(timing.deviceAt ?? at);
- if (deviceTime < Date.parse(session.partStartedAt) || Date.parse(at) < Date.parse(session.startedAt)) {
+ if (secondsUntilStart(session, deviceTime) > 0 || Date.parse(at) < Date.parse(session.startedAt)) {
   throw new Error('Время ответа раньше начала компонента');
  }
  if(action==='answer'){
   if(session.mode==='timed'&&examRemaining(session,deviceTime)===0)throw new Error('Время компонента закончилось. Заверши его, чтобы продолжить.');
   const itemId=id(p.itemId);if(!itemsFor(session.paper,part).some(i=>i.id===itemId))throw new Error('Это задание другого компонента');
+  if (timing.deviceAt) {
+   const ordered = Date.parse(at);
+   // A reordered correction of the last in-time millisecond can arrive
+   // first, exactly at the boundary. Beyond it require a recorded anchor.
+   if (ordered > partDeadline(session) && !followsKnownEdit(session, itemId, ordered)) {
+    throw new Error('Сдвиг времени ответа после срока не подтверждён');
+   }
+  }
   return {action,sessionId,itemId,answer:text(p.answer,part==='writing'||part==='speaking'?20000:2000),...timing};
  }
  if(action==='listen'){
@@ -146,10 +194,11 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
  }
  if(action==='submit-part'){
   if(p.part!==part)throw new Error('Компонент уже завершён или ещё не начат');
-  const answers=Object.fromEntries(itemsFor(session.paper,part).map(i=>[i.id,session.answers[i.id]??'']));
+  const cutoff = Date.parse(at);
+  const answers = Object.fromEntries(itemsFor(session.paper, part).map(i => [i.id, answerAtSubmission(session, i.id, cutoff) ?? '']));
   const items=part==='writing'||part==='speaking'?[]:session.paper[part].flatMap(b=>b.items);
   const {correct,score}=objectiveResult(items,answers);
-  const deadline=Date.parse(session.partStartedAt)+session.profile.parts[session.partIndex].minutes*60000;
+  const deadline=partDeadline(session);
   const nextPartStartedAt=session.mode==='timed'?new Date(Math.min(deviceTime,deadline)).toISOString():at;
   if (p.timerClamp && (session.mode !== 'timed' || deviceTime < deadline)) throw new Error('Некорректный признак автосдачи');
   return {action,sessionId,part,nextPartStartedAt,exposurePolicy,...timing,...(p.timerClamp?{timerClamp:true}:{}),result:{submittedAt:at,score,correct,total:items.length||null,secondsUsed:Math.max(0,Math.floor((Date.parse(nextPartStartedAt)-Date.parse(session.partStartedAt))/1000)),answers},unheard:part==='listening'&&session.paper.listening.some(b=>!(session.listens[b.id]>0))};
@@ -179,8 +228,16 @@ export function applyExamEvent(sessions:Record<string,ExamSession>,event:{id:str
  const s=sessions[key];if(!s)return;
  if(p.action==='answer'){
   const item = String(p.itemId);
+  if (Object.values(s.results).some(result => Object.hasOwn(result.answers, item))) return;
   const edits = s.answerAt ??= {};
-  if (!edits[item] || Date.parse(event.at) >= Date.parse(edits[item])) {
+  const latest = !edits[item] || Date.parse(event.at) >= Date.parse(edits[item]);
+  if (edits[item]) {
+   const history = s.priorAnswers ??= {};
+   (history[item] ??= []).push(latest
+    ? {at:edits[item], answer:s.answers[item]}
+    : {at:event.at, answer:String(p.answer)});
+  }
+  if (latest) {
    edits[item] = event.at;
    s.answers[item] = String(p.answer);
   }
@@ -192,7 +249,10 @@ export function applyExamEvent(sessions:Record<string,ExamSession>,event:{id:str
   // submission receipt can move this disclosure outside the attempt.
   if (!s.firstRevealAt && s.assisted) s.unheard = true;
   if (p.action === 'help' && p.exposurePolicy === undefined) s.legacyHelp = true;
-  if (typeof p.exposurePolicy === 'number') s.revealPolicy = p.exposurePolicy;
+  if (typeof p.exposurePolicy === 'number') {
+   s.revealPolicy = p.exposurePolicy;
+   if (!s.firstPolicyRevealAt || Date.parse(event.at) < Date.parse(s.firstPolicyRevealAt)) s.firstPolicyRevealAt = event.at;
+  }
   if (!s.lastRevealAt || Date.parse(event.at) > Date.parse(s.lastRevealAt)) s.lastRevealAt = event.at;
   if (!s.firstRevealAt || Date.parse(event.at) < Date.parse(s.firstRevealAt)) s.firstRevealAt = event.at;
   updateAssistance(s);
@@ -203,8 +263,16 @@ export function applyExamEvent(sessions:Record<string,ExamSession>,event:{id:str
   s.results[part]=structuredClone(p.result) as NonNullable<ExamSession['results'][ExamPart]>;
   // An old timer receipt can sort after the first edit of the next section.
   if (s.answerAt) {
-   for (const item of Object.keys(s.results[part].answers)) delete s.answerAt[item];
+   for (const [item, answer] of Object.entries(s.results[part].answers)) {
+    if (Date.parse(s.answerAt[item]) > Date.parse(event.at)) {
+     if (answer || answerAtSubmission(s, item, Date.parse(event.at)) !== undefined) s.answers[item] = answer;
+     else delete s.answers[item];
+    }
+    delete s.answerAt[item];
+    delete s.priorAnswers?.[item];
+   }
    if (!Object.keys(s.answerAt).length) delete s.answerAt;
+   if (s.priorAnswers && !Object.keys(s.priorAnswers).length) delete s.priorAnswers;
   }
   if (p.unheard) {
    s.assisted = true;
@@ -247,31 +315,44 @@ export function examScores(session:ExamSession){
 // precedes the submission. Neither comparison depends on server arrival order.
 function firstOpenings(sessions: ExamSession[], profile?: ExamProfile) {
  const earliest = new Map<string, ExamSession>();
+ const policyOpening = new Map<string, ExamSession>();
  const reveal = new Map<string, number>();
+ const policyReveal = new Map<string, number>();
  const current = new Set<string>();
  for (const s of sessions) {
   const paper = s.paper.id;
   if ((s.exposurePolicy ?? 1) >= exposurePolicy || (s.revealPolicy ?? 1) >= exposurePolicy) current.add(paper);
   const prior = earliest.get(paper);
   if (!prior || opensBefore(s, prior.startedAt, prior.startId ?? prior.id)) earliest.set(paper, s);
+  // Only stamped starts have a startId. A new submit on an old start
+  // changes the completion policy, never the version of that opening.
+  const priorPolicy = policyOpening.get(paper);
+  if (s.startId && (!priorPolicy || opensBefore(s, priorPolicy.startedAt, priorPolicy.startId!))) policyOpening.set(paper, s);
   if (s.firstRevealAt) reveal.set(paper, Math.min(reveal.get(paper) ?? Infinity, Date.parse(s.firstRevealAt)));
+  if (s.firstPolicyRevealAt) policyReveal.set(paper, Math.min(policyReveal.get(paper) ?? Infinity, Date.parse(s.firstPolicyRevealAt)));
  }
  const first = new Set([...earliest.values()].map(s => s.id));
  const independent = new Set<string>();
  const captions = new Map<string, string>();
  for (const s of sessions) {
-  const legacy = s.submittedAt ? (s.exposurePolicy ?? 1) < exposurePolicy : !current.has(s.paper.id);
+  const legacy = !!s.submittedAt && (s.exposurePolicy ?? 1) < exposurePolicy;
   const candidate = s.novel && s.mode === 'timed' && !s.assisted && s.paper.kind === 'reserve';
-  if (!first.has(s.id)) {
-   const historical = legacy && candidate && s.submittedAt && meetsTarget(s);
-   captions.set(s.id, historical ? 'Исторический зачёт · вне текущего ориентира' : 'Знакомый вариант');
-   continue;
+  const opening = policyOpening.get(s.paper.id);
+  const displaced = legacy ? !!opening && opensBefore(opening, s.startedAt, s.startId ?? s.id) : !first.has(s.id);
+  const at = (legacy ? policyReveal : reveal).get(s.paper.id);
+  const assisted = s.assisted || (current.has(s.paper.id) && at !== undefined && (!s.submittedAt || at <= Date.parse(s.submittedAt)));
+  const historical = legacy && candidate && (displaced || assisted) && meetsTarget(s);
+  let label = 'Знакомый вариант';
+  if (first.has(s.id)) {
+   label = s.novel ? 'Первое открытие' : 'Первое открытие в журнале · знакомый вариант';
+   if (assisted) label += ' · с помощью';
+  } else if (legacy && s.novel) {
+   label = 'Новый вариант по прежним правилам';
+   if (assisted) label += ' · с помощью';
   }
-  const at = reveal.get(s.paper.id);
-  const assisted = s.assisted || (!legacy && at !== undefined && (!s.submittedAt || at <= Date.parse(s.submittedAt)));
-  const label = s.novel ? 'Первое открытие' : 'Первое открытие в журнале · знакомый вариант';
-  captions.set(s.id, assisted ? label + ' · с помощью' : label);
-  if (candidate && !assisted && (!profile || s.profile.version === profile.version)) {
+  if (historical) label = (first.has(s.id) ? label + ' · ' : '') + 'Исторический зачёт · вне текущего ориентира';
+  captions.set(s.id, label);
+  if (candidate && !displaced && !assisted && (!profile || s.profile.version === profile.version)) {
    independent.add(s.id);
   }
  }

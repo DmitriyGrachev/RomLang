@@ -569,3 +569,199 @@ test('F1g P3-4: reject invalid timer flags and device timestamps on client and r
   await device.retry();
   assert.deepEqual(device.getState().conflicts, []);
 });
+
+test('F1h P1-1: an offline submission freezes A or B before the other device edits it', async () => {
+  const item = String(work[14].payload.itemId);
+  const submitTime = readingDeadline - 10_000;
+  for (const original of ['A', 'B']) {
+    const seed = [...work.slice(0, 14), {...work[14], payload:{...work[14].payload, answer:original}}];
+    for (const editFirst of [true, false]) {
+      const {post, client, load, store, user} = contactSync(catalog);
+      await post(seed);
+      const offline = await client(submitTime);
+      const otherDevice = await client(readingDeadline - 4_000);
+      offline.online(false);
+      offline.send('exam', work[reading].payload);
+      await offline.retry();
+      otherDevice.online(editFirst);
+      otherDevice.send('exam', {...work[14].payload, answer:original === 'A' ? 'B' : 'A'});
+      await otherDevice.retry();
+      offline.online(true);
+      await offline.retry();
+      otherDevice.online(true);
+      await otherDevice.retry();
+      await post(work.slice(reading+1, finalIndex+2).map(e =>
+        atTime(e, Date.parse(e.at) + submitTime - Date.parse(work[reading].at))));
+      await post(work.slice(finalIndex+2));
+      const {exams} = (await load()).envelope.state;
+      const session = exams[first];
+      assert.equal(session.results.reading!.submittedAt, iso(submitTime));
+      assert.equal(session.results.reading!.answers[item], original);
+      assert.equal(session.answers[item], original);
+      assert.equal(session.results.reading!.score, original === 'A' ? 13 : 14);
+      assert.equal(examScores(session).total, original === 'A' ? 49 : 50);
+      assert.equal(statusOf(exams).met, original === 'B');
+      assert.equal(session.priorAnswers, undefined);
+      assert.equal(session.answerAt, undefined);
+      const {events} = await exportPage(store, user, {limit: 500});
+      const target = contactSync(catalog);
+      await importEvents(target.store, target.user, catalog, events, now);
+      assert.deepEqual((await target.load()).envelope.state.exams[first].results, session.results);
+    }
+  }
+});
+
+test('F1h P1-1: one batch uses the last known edit through at, ignores forged scores and keeps old receipts', async () => {
+  const edit = (id: string, offset: number, answer: string) => ({
+    ...atTime(work[14], cut + offset), id, payload:{...work[14].payload, answer},
+  });
+  const saved = atTime(work[reading], cut);
+  const submit = {...saved, payload:{...saved.payload, deviceAt:iso(cut-100), result:{score:20, answers:{}}}};
+  const batch = [...work.slice(0, 14), edit('later', 20, 'A'), edit('earlier', -20, 'A'),
+    edit('chosen', -1, 'B'), edit('last', 30, 'C'), atTime(work[15], cut+1), submit];
+  const {exams} = await synced(batch);
+  assert.equal(exams[first].results.reading!.score, 14);
+  assert.equal(exams[first].results.reading!.answers[String(work[15].payload.itemId)], '');
+  const frozen = structuredClone(saved);
+  (frozen.payload.result as {score:number}).score = 17;
+  const replay = reduceEvents([...batch.slice(0, -1), frozen], catalog);
+  assert.equal(replay.exams[first].results.reading!.score, 17);
+});
+
+test('F1h P1-2: a handoff keeps exactly 45 minutes open for manual and timer submission', async () => {
+  for (const offset of [0, 20_000]) for (const manual of [true, false]) {
+    const {post, client, load} = contactSync(catalog);
+    const begin = cut + offset;
+    const deadline = begin + 45 * 60_000;
+    await post([...work.slice(0, reading), atTime(work[reading], begin)]);
+    const early = await client(cut+1000);
+    const initial = work[reading+1];
+    if (offset) {
+      assert.throws(() => early.send('exam', initial.payload), {message:CLOCK_RETRY});
+      assert.equal(early.getState().hasPending, false);
+      await assert.rejects(post([atTime(initial, begin-1)]), /раньше начала/);
+      await assert.rejects(post([{...atTime(initial, begin), payload:{...initial.payload, deviceAt:iso(begin-1)}}]), /раньше начала/);
+    } else {
+      early.send('exam', initial.payload);
+      await early.retry();
+    }
+    await post(work.slice(reading+2, reading+35).map((e, i) => atTime(e, cut+(i+2)*60_000)));
+    const last = await client(cut + 45*60_000 + 10_000);
+    const answer = work[reading+35].payload;
+    if (offset) {
+      // 11:15:10 is ten seconds before the delayed deadline. The first input was blocked instead.
+      last.send('exam', answer);
+      await last.retry();
+    } else assert.throws(() => last.send('exam', answer), /закончилось/);
+    const expired = await client(deadline);
+    assert.throws(() => expired.send('exam', answer), /закончилось/);
+    await post([atTime(work[language], manual && offset ? deadline-5000 : deadline)]);
+    await post(work.slice(language+1, finalIndex+2).map((e, i) =>
+      atTime(e, cut + 45*60_000 + [900_000, 1800_000, 1810_000, 1820_000][i])));
+    await post(work.slice(finalIndex+2));
+    const {exams} = (await load()).envelope.state;
+    assert.equal(exams[first].results.language!.secondsUsed, manual && offset ? 2695 : 2700);
+    assert.equal(exams[first].results.language!.score, 13.6);
+    assert.equal(examScores(exams[first]).total, 49.6);
+    assert.equal(statusOf(exams).met, false);
+  }
+});
+
+test('F1h P1-2: a clamped local submit opens input at device time before ordering time', async () => {
+  const {post, client, load} = contactSync(catalog);
+  await post([work[0], atTime(opening, cut+20_000)]);
+  const device = await client(cut);
+  const submit = device.send('exam', work[reading].payload);
+  const edit = device.send('exam', work[reading+1].payload);
+  assert.equal(edit.at, submit.at);
+  assert.equal(edit.payload.deviceAt, iso(cut));
+  await device.retry();
+  assert.deepEqual(device.getState().conflicts, []);
+  assert.equal((await load()).envelope.state.exams[first].answers[String(edit.payload.itemId)], edit.payload.answer);
+});
+
+test('F1h P1-3: historical novelty survives clock and ID inversions and a later result view', async () => {
+  for (const [offset, id] of [[-20_000,'learn'], [0,'learn'], [0,'zz'], [20_000,'learn']] as const) {
+    const repeat: LearningEvent = {...opening, id, at:iso(start+offset), payload:{...opening.payload, sessionId:id, novel:false}};
+    const legacy = structuredClone([work[0], repeat, ...work.slice(1)]);
+    for (const e of legacy) delete e.payload.exposurePolicy;
+    const {store, user, client, post} = contactSync(catalog);
+    await store.commit(user, 0, legacy.map((event, i) => ({
+      event, key:{at:event.at, id:event.id, createdAt:now + ':' + String(i).padStart(6,'0')},
+    })));
+    const reader = await client(start + 2*86400_000);
+    const earlier = offset < 0 || (offset === 0 && id < first);
+    for (const view of [false, true]) {
+      if (view) {
+        await post([{...opening, id:'result', at:now, payload:{action:'reveal', sessionId:first}}]);
+        await reader.refresh();
+      }
+      const {exams} = reader.getState().snapshot;
+      const status = statusOf(exams);
+      assert.equal(exams[first].novel, true);
+      assert.equal(exams[id].novel, false);
+      assert.equal(status.met, true);
+      assert.deepEqual(status.eligible.map(s => s.id), [first, second]);
+      assert.equal(status.first.size, 2);
+      assert.ok(status.first.has(earlier ? id : first));
+      assert.equal(status.captions.get(first), earlier ? 'Новый вариант по прежним правилам' : 'Первое открытие');
+      const help = view ? ' · с помощью' : '';
+      assert.equal(status.captions.get(id), earlier ? 'Первое открытие в журнале · знакомый вариант' + help : 'Знакомый вариант');
+    }
+  }
+});
+
+test('F1h P1-3: only the new disclosure before completion displaces legacy credit', async () => {
+  const legacy = structuredClone([...work, ...other(start+1000, 'help')]);
+  for (const e of legacy) delete e.payload.exposurePolicy;
+  for (const delta of [-1, 0, 1]) {
+    const newer = {...legacy.at(-1)!, id:'new-help', at:iso(finish+delta),
+      payload:{sessionId:'learn', action:'help', exposurePolicy:2}};
+    const status = statusOf(reduceEvents([...legacy, newer], catalog).exams);
+    assert.equal(status.met, delta > 0);
+    if (delta <= 0) assert.match(status.captions.get(first)!, /Первое открытие.*Исторический зачёт/);
+  }
+});
+
+test('F1h P3-4: a direct POST cannot justify a late answer with an arbitrary deviceAt', async () => {
+  const {post, load} = contactSync(catalog);
+  await post(work.slice(0, 14));
+  const late = atTime(work[14], readingDeadline+59_000);
+  await assert.rejects(post([late]), /закончилось/);
+  await assert.rejects(post([{...late, payload:{...late.payload, deviceAt:iso(readingDeadline-1000)}}]), /не подтверждён/);
+  await assert.rejects(post([{...atTime(late, readingDeadline+1), payload:{...late.payload, deviceAt:iso(readingDeadline-1)}}]), /не подтверждён/);
+  await post([atTime(work[reading], readingDeadline+59_010)]);
+  const session = (await load()).envelope.state.exams[first];
+  assert.equal(session.results.reading!.score, 13);
+  assert.equal(session.partStartedAt, iso(readingDeadline));
+});
+
+test('F1h P3-4: a correction ordered at the exact deadline survives reversed delivery', async () => {
+  const {post, client} = contactSync(catalog);
+  const seed = work.slice(0, 14);
+  const wrong = {...atTime(work[14], readingDeadline-1), payload:{...work[14].payload, answer:'A'}};
+  await post([...seed, wrong]);
+  const device = await client(readingDeadline-20_000);
+  const corrected = device.send('exam', work[14].payload);
+  await device.retry();
+  assert.equal(corrected.at, iso(readingDeadline));
+  const {exams} = await synced(seed, [corrected], [wrong], [atTime(work[reading], readingDeadline+1)]);
+  assert.equal(exams[first].results.reading!.score, 14);
+});
+
+test('F1h P3-4: shifted corrections retain the preceding edit in the queue at the deadline', async () => {
+  const {post, client, load} = contactSync(catalog);
+  await post([...work.slice(0, 14), atTime(work[14], readingDeadline-1)]);
+  const slow = await client(readingDeadline-20_000);
+  slow.online(false);
+  const wrong = slow.send('exam', {...work[14].payload, answer:'A'});
+  const corrected = slow.send('exam', work[14].payload);
+  assert.equal(wrong.at, iso(readingDeadline));
+  assert.equal(corrected.at, iso(readingDeadline+1));
+  await slow.retry();
+  slow.online(true);
+  await slow.retry();
+  assert.deepEqual(slow.getState().conflicts, []);
+  await post([atTime(work[reading], readingDeadline+2)]);
+  assert.equal((await load()).envelope.state.exams[first].results.reading!.score, 14);
+});
