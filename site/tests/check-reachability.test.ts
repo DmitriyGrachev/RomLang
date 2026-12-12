@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {deepChapterMap, deepChapters, studyLevels} from '../lib/course/deep.ts';
+import {bucharestDay} from '../lib/course/daily-event.ts';
+import {DAY_MS} from '../lib/course/review-schedules.ts';
 import {chapterProgress, controlSeries, nextStudyReview, retentionAccess, retentionSeries} from '../lib/course/deep-progress.ts';
 import {familiarWait} from '../lib/course/retention-schedule.ts';
 import type {DeepChapter, StudyEvidence} from '../lib/course/deep-types.ts';
@@ -16,7 +18,9 @@ function followQueue(chapter: DeepChapter, goal: string, failFirst: boolean) {
   const catalog = {studyChapters, wordIds: new Set<string>()};
   const items = chapter.exercises.filter(e => e.objectiveId === goal && e.mode !== 'practice');
   const remaining = new Set(items.map(e => e.id));
+  const firstDays = new Map<string, number>();
   let now = Date.parse('2026-01-10T12:00:00Z');
+  const start = Date.parse(bucharestDay(now)!);
   let cycles = 0;
   let failed = false;
   while (remaining.size && cycles < 20) {
@@ -56,31 +60,77 @@ function followQueue(chapter: DeepChapter, goal: string, failFirst: boolean) {
       if (failed && cycles === 2) assert.ok(item.recovery, id);
       failed ||= wrong;
       history.push({...payload, at, id: 'check-' + history.length} as StudyEvidence);
-      remaining.delete(id);
+      if (remaining.delete(id)) firstDays.set(id, (Date.parse(bucharestDay(at)!) - start) / DAY_MS);
     }
   }
   assert.equal(failed, failFirst);
   assert.deepEqual(chapterProgress(chapter, history).attempts, history, goal);
-  return {cycles, history, missing: [...remaining], total: items.length};
+  return {cycles, history, missing: [...remaining], firstDays};
+}
+
+type Run = {firstDays: Map<string, number>; clean: number; retry: number};
+
+function calendarStats(runs: Run[]) {
+  const checks = runs.flatMap(run => [...run.firstDays.values()]);
+  const objectives = runs.map(run => Math.max(...run.firstDays.values()));
+  const stats = (days: number[]) => {
+    days.sort((a, b) => a - b);
+    const middle = Math.floor(days.length / 2);
+    const median = (days[middle] + days[Math.floor((days.length - 1) / 2)]) / 2;
+    const after = (limit: number) => days.filter(day => day > limit).length;
+    return {count: days.length, max: days.at(-1), median, after90: after(90), after180: after(180), after365: after(365)};
+  };
+  return {checks: stats(checks), objectives: stats(objectives),
+    clean: Math.max(...runs.map(run => run.clean)), retry: Math.max(...runs.map(run => run.retry))};
 }
 
 test('every check is presented through the scheduled route, also after one failed retention', t => {
   const missing: string[] = [];
-  let objectives = 0;
+  const all: Run[] = [];
   for (const level of studyLevels) {
     const runs = deepChapters.filter(c => c.level === level).flatMap(chapter =>
       chapter.objectives.map(({id}) => {
         const clean = followQueue(chapter, id, false);
         const retry = followQueue(chapter, id, true);
         missing.push(...clean.missing, ...retry.missing);
-        return {total: clean.total, clean: clean.cycles, retry: retry.cycles};
+        return {firstDays: clean.firstDays, clean: clean.cycles, retry: retry.cycles};
       }));
-    objectives += runs.length;
-    t.diagnostic(JSON.stringify({level, objectives: runs.length, items: runs.reduce((n, run) => n + run.total, 0),
-      clean: Math.max(...runs.map(run => run.clean)), retry: Math.max(...runs.map(run => run.retry))}));
+    all.push(...runs);
+    t.diagnostic(JSON.stringify({level, ...calendarStats(runs)}));
   }
-  assert.equal(objectives, 360);
+  const total = calendarStats(all);
+  t.diagnostic(JSON.stringify(total));
+  const lateChecks = all.flatMap(run => [...run.firstDays].filter(([, day]) => day > 90));
+  t.diagnostic(JSON.stringify({lateChecks}));
+  assert.equal(all.length, 360);
   assert.deepEqual(missing, []);
+  assert.equal(total.checks.after365, 0);
+  assert.equal(total.checks.max, 269);
+});
+
+test('B2.21 prefers unseen examples only once their family is due, including after help', () => {
+  const chapter = deepChapterMap.get('G.B2.21')!;
+  const goal = 'G.B2.21.o1';
+  const {history, firstDays} = followQueue(chapter, goal, false);
+  const third = 'G.B2.21.retention.03';
+  const fourth = 'G.B2.21.retention.04';
+  assert.equal(firstDays.get(third), 149);
+  assert.equal(firstDays.get(fourth), 269);
+  const index = history.findIndex(e => e.exerciseId === third);
+  const event = history[index];
+  assert.ok(event.reassessment && !event.novel);
+
+  // Open help just inside the cooldown window before the scheduled visit.
+  const now = Date.parse(event.at);
+  const before = history.slice(0, index).filter(e => Date.parse(e.at) < now - familiarWait);
+  const at = new Date(now - familiarWait + 1).toISOString();
+  const help = validateStudyPayload({chapterId: chapter.id, action: 'help', targetId: third},
+    deepChapterMap, before, at, () => undefined);
+  before.push({...help, id: 'help', at} as StudyEvidence);
+  const selected = (time: number) => retentionSeries(chapter, before, time)
+    .find(e => e.mode === 'retention' && e.objectiveId === goal)?.id;
+  assert.equal(selected(now), 'G.B2.21.retention.05');
+  assert.equal(selected(now + 1), fourth);
 });
 
 test('A059 rotates the B2.08 genitive into the familiar family without changing historical selection', () => {
