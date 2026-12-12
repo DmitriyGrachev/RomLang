@@ -471,7 +471,7 @@
   ],
   "G.B2.07": [
     "Попроси друга показать тебе договор. Замени mie и contractul клитиками в утвердительном приказе для tu от a arăta. [Arată-mi-l] după curs!",
-    "Запрети другу отдавать тебе карту до вечера. Замени mie и harta клитиками в запрете для tu от a da. [Nu mi-o da] până diseară!",
+    "Запрети другу отдавать тебе карту до вечера. Замени mie и harta клитиками и поставь a da в отрицательный императив для tu. [Nu mi-o da] până diseară!",
     "Попроси вежливо передать тебе ключи. Замени mie и cheile клитиками, поставь a da в conjunctiv. Vă rog [să mi le dați] la recepție."
   ],
   "G.B2.08": [
@@ -490,14 +490,14 @@
     "Поставь генитив. În fața [clădirii] e un panou. Слово: clădire."
   ],
   "G.B2.11": [
-    "Перед отправкой письма перечитай его. Заполни пропуск инфинитивной группой с предлогом от a trimite. Înainte [de a trimite] scrisoarea, recitește-o.",
+    "Перед отправкой письма перечитай его. Преобразуй înainte să trimiți в инфинитивную конструкцию. Înainte [de a trimite] scrisoarea, recitește-o.",
     "Проверяя билеты, контролёр заметил ошибку. Поставь a verifica в gerunziu при общем исполнителе. [Verificând] biletele, controlorul a observat o greșeală.",
     "Построй supin. Am două tabele [de verificat]. Глагол: a verifica."
   ],
   "G.B2.12": [
     "Координатор разослал план, чтобы мы нашли зал. Вставь связку и форму a găsi. Coordonatorul a trimis planul ca noi [să găsim] sala.",
     "Туман оказался таким густым, что мы остановились. Вырази степень перед прилагательным. Ceața era [atât de|așa de] densă, încât ne-am oprit.",
-    "Мы уедем только при условии, что получим разрешение. Вставь оборот с condiția. Plecăm [cu condiția să] primim autorizația."
+    "Мы уедем только при условии, что получим разрешение. Вставь оборот с condiția. Plecăm [cu condiția să|cu condiția ca noi să|doar cu condiția să|doar cu condiția ca noi să|numai cu condiția să|numai cu condiția ca noi să] primim autorizația."
   ],
   "G.B2.13": [
     "Укажи факт, уступку со значением «хотя». [Deși|Cu toate că] bugetul a crescut, termenul a rămas scurt.",
@@ -511,7 +511,7 @@
   ],
   "G.B2.15": [
     "Вырази вероятность с conjunctiv. Este probabil ca rezultatele [să difere]. Глагол: a diferi.",
-    "Посещение семинара добровольное. Передай «не обязательно» с глаголом a fi и прилагательным obligatoriu. [Nu este obligatoriu|Nu e obligatoriu] să participați la seminar.",
+    "Посещение семинара добровольное. Передай «не обязательно» с глаголом a fi и прилагательным obligatoriu. [Nu este obligatoriu|Nu e obligatoriu|Nu-i obligatoriu] să participați la seminar.",
     "Уточни предписанную границу вывода словами «в этой выборке». Creșterea apare [în acest eșantion]."
   ],
   "G.B2.16": [
