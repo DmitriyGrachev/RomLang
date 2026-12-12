@@ -1,0 +1,45 @@
+G.B2.01.control.02 edit 1
+G.B2.01.control.04 edit 1
+G.B2.01.control.06 edit 1
+G.B2.01.control.08 edit 1
+G.B2.01.practice.11 edit 1 P
+G.B2.01.retention.02 gap 1
+G.B2.02.control.07 transform 3
+G.B2.02.retention.07 transform 3
+G.B2.03.control.02 edit 3
+G.B2.03.control.06 edit 3
+G.B2.03.control.08 edit 3
+G.B2.03.retention.06 transform 3
+G.B2.04.control.02 edit 2
+G.B2.05.retention.07 transform 3
+G.B2.07.control.02 edit 3
+G.B2.07.control.04 edit 1
+G.B2.07.control.06 edit 1
+G.B2.07.control.08 edit 3
+G.B2.08.control.02 edit 1
+G.B2.08.control.04 edit 2
+G.B2.08.control.06 edit 2
+G.B2.08.control.08 edit 2
+G.B2.09.control.06 edit 1
+G.B2.10.control.02 edit 1
+G.B2.10.control.04 edit 1
+G.B2.11.control.06 edit 2
+G.B2.12.control.02 edit 2
+G.B2.12.control.05 transform 3
+G.B2.12.retention.06 transform 2
+G.B2.13.control.02 edit 1
+G.B2.13.control.03 transform 1
+G.B2.13.control.10 transform 3
+G.B2.14.control.04 edit 2
+G.B2.14.control.06 edit 2
+G.B2.14.control.08 edit 1
+G.B2.14.practice.12 edit 1 P
+G.B2.14.practice.15 edit 1 P
+G.B2.15.control.02 edit 1
+G.B2.15.control.04 edit 1
+G.B2.16.control.02 edit 1
+G.B2.16.control.06 edit 1
+G.B2.16.control.07 transform 3
+G.B2.16.control.08 edit 1
+G.B2.16.control.11 transform 2
+G.B2.21.control.03 transform 2
