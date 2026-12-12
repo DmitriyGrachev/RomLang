@@ -13,8 +13,8 @@
       "definite": "ciorba"
     },
     "example": {
-      "ro": "Mănânc o ciorbă caldă.",
-      "ru": "Я ем горячий суп."
+      "ro": "O porție de ciorbă de legume, vă rog.",
+      "ru": "Порцию овощного супа, пожалуйста."
     },
     "chapterIds": [
       "G.A0.05"
@@ -72,8 +72,8 @@
       "definite": "fructul"
     },
     "example": {
-      "ro": "Mărul este un fruct.",
-      "ru": "Яблоко — фрукт."
+      "ro": "Vrei o salată de fructe?",
+      "ru": "Хочешь фруктовый салат?"
     }
   },
   {
@@ -751,8 +751,8 @@
     "level": "A0",
     "theme": "grammar-words",
     "example": {
-      "ro": "Votez contra.",
-      "ru": "Я голосую против."
+      "ro": "Jucăm contra echipei din Brașov.",
+      "ru": "Мы играем против команды из Брашова."
     }
   },
   {
@@ -999,13 +999,13 @@
     "id": "LX.A0.0124",
     "lemma": "dedesubt",
     "stress": "dedesúbt",
-    "ru": "внизу; снизу",
+    "ru": "внизу; снизу; под чем-либо",
     "pos": "adv",
     "level": "A0",
     "theme": "grammar-words",
     "example": {
-      "ro": "Cheile sunt dedesubt.",
-      "ru": "Ключи внизу."
+      "ro": "Ridică perna. Cheia e dedesubt.",
+      "ru": "Подними подушку. Ключ под ней."
     }
   },
   {
@@ -2456,8 +2456,8 @@
       "participle": "ars"
     },
     "example": {
-      "ro": "Focul arde.",
-      "ru": "Огонь горит."
+      "ro": "În bucătărie arde lumina.",
+      "ru": "На кухне горит свет."
     }
   },
   {
@@ -2655,8 +2655,8 @@
       "definite": "perdeaua"
     },
     "example": {
-      "ro": "Perdeaua e albă.",
-      "ru": "Занавеска белая."
+      "ro": "Trage perdeaua, te rog.",
+      "ru": "Задёрни штору, пожалуйста."
     }
   },
   {
@@ -2691,8 +2691,8 @@
       "definite": "perna"
     },
     "example": {
-      "ro": "Perna e pe pat.",
-      "ru": "Подушка на кровати."
+      "ro": "Mai aveți o pernă?",
+      "ru": "У вас есть ещё одна подушка?"
     }
   },
   {

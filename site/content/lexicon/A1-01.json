@@ -2556,8 +2556,8 @@
       "definite": "vagonul"
     },
     "example": {
-      "ro": "Suntem în primul vagon.",
-      "ru": "Мы в первом вагоне."
+      "ro": "În ce vagon avem locuri?",
+      "ru": "В каком вагоне у нас места?"
     }
   },
   {
@@ -2805,8 +2805,8 @@
       "definite": "ecoul"
     },
     "example": {
-      "ro": "Aud un ecou în tunel.",
-      "ru": "Я слышу эхо в тоннеле."
+      "ro": "Aud un ecou când vorbesc la telefon.",
+      "ru": "Когда я говорю по телефону, я слышу эхо."
     }
   },
   {
