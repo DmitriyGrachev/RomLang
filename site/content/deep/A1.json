@@ -4358,7 +4358,7 @@
         "why": "Союз соединяет два языка одного человека."
       },
       {
-        "ro": "El-i Paul. El este Paul.",
+        "ro": "Acesta-i Paul. Acesta este Paul.",
         "ru": "Это Паул. Это Паул.",
         "why": "Вторая фраза передаёт то же представление полностью."
       },
@@ -4464,10 +4464,11 @@
         "kind": "transform",
         "prompt": "Вы играете Луку. Скажите «Меня зовут Лука» тремя словами. На карточке написано Luca.",
         "answers": [
-          "Mă cheamă Luca"
+          "Mă cheamă Luca",
+          "Mă numesc Luca"
         ],
         "hint": "Как вы говорите о своём имени от первого лица?",
-        "explanation": "Слова Mă cheamă открывают ответ о себе. Лука ставит своё имя в конец и даёт собеседнику возможность ответить."
+        "explanation": "В ответе о себе можно начать с Mă cheamă или Mă numesc. Затем назовите имя с карточки персонажа, которого вы играете."
       },
       {
         "id": "G.A1.25.practice.f04",
@@ -4527,7 +4528,7 @@
         "familyId": "G.A1.25.practice.r07",
         "mode": "practice",
         "kind": "transform",
-        "prompt": "В чате «Ea-i Ina». Перепишите представление полностью, сохранив местоимение.",
+        "prompt": "В чате «Ea-i Ina». Перепишите представление полностью, сохранив местоимение. Используйте длинную форму глагола.",
         "answers": [
           "Ea este Ina"
         ],
@@ -4620,10 +4621,11 @@
         "kind": "transform",
         "prompt": "В подъезде сосед спрашивает «Cum te cheamă?» На вашей игровой карточке Radu. Ответьте тремя словами «Меня зовут Раду».",
         "answers": [
-          "Mă cheamă Radu"
+          "Mă cheamă Radu",
+          "Mă numesc Radu"
         ],
         "hint": "Вопрос был о вас. С чьей точки зрения строится ответ?",
-        "explanation": "Сосед обратился к вам на «ты». Отвечая за Раду, начните с Mă cheamă и завершите фразу именем с карточки."
+        "explanation": "В ответе о себе можно начать с Mă cheamă или Mă numesc. Затем назовите имя с карточки персонажа, которого вы играете."
       },
       {
         "id": "G.A1.25.control.f04",
@@ -4685,12 +4687,12 @@
         "familyId": "G.A1.25.control.r07",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Из голосового сообщения «El-i Matei, colegul meu». Перепишите первые три слова полного представления до запятой, раскрыв сокращение.",
+        "prompt": "Из голосового сообщения «Acesta-i Matei, colegul meu». Передайте представление до запятой тремя словами, сохранив указательное местоимение и выбрав длинную форму глагола.",
         "answers": [
-          "El este Matei"
+          "Acesta este Matei"
         ],
         "hint": "Что в начале записи указывает на человека, а что связывает его с именем?",
-        "explanation": "Ученик представляет однокурсника Матея. Оставьте El в начале, затем напишите полное este и закончите нужную часть именем."
+        "explanation": "Указательное местоимение Acesta представляет однокурсника Матея. Замените примкнувший к нему звук отдельным словом este перед именем."
       },
       {
         "id": "G.A1.25.retention.f01",
@@ -4791,7 +4793,7 @@
         "familyId": "G.A1.25.retention.r07",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "В семейном видео слышно «Ea-i Irina, sora mea». Запишите представление до запятой в полной форме с тем же местоимением.",
+        "prompt": "В семейном видео слышно «Ea-i Irina, sora mea». Запишите представление до запятой в полной форме с тем же местоимением. Используйте длинную форму глагола.",
         "answers": [
           "Ea este Irina"
         ],
@@ -4813,7 +4815,7 @@
         {
           "title": "Список на прогулку",
           "author": "Учебная ситуация RomLang",
-          "text": "Список — Nume de familie Rus, Prenume Toma, Vârstă 22. Записка — El-i Toma Rusu. Are 21 de ani. Este din Spania. Locuiește în Arad. Vorbește spaniolă și română."
+          "text": "Список — Nume de familie Rus, Prenume Toma, Vârstă 22. Записка — Acesta-i Toma Rusu. Are 21 de ani. Este din Spania. Locuiește în Arad. Vorbește spaniolă și română."
         }
       ],
       "targetWords": [
@@ -4885,7 +4887,7 @@
     },
     "listening": {
       "title": "Сообщение для группы и звонок из парка",
-      "script": "Bună ziua! Mă cheamă Diana. Sunt nouă în grup. Sunt din Franța, dar acum locuiesc în Alba Iulia. Vorbesc franceză și română. Am un frate. Îl cheamă Victor. Și el este în grup. Pe lista de la curs scrie Victoria. Numele lui este Victor. Spun pe litere. V, I, C, T, O, R. Ne vedem mâine la curs. La revedere!",
+      "script": "Bună ziua! Mă cheamă Diana. Sunt nouă în grup. Sunt din Franța, dar acum locuiesc în Alba Iulia. Vorbesc franceză și română. Am un frate. Și el este în grup. Pe lista de la curs scrie Vitor. Lipsește o literă din numele lui. Vi-l spun pe litere. V, I, C, T, O, R. Ne vedem mâine la curs. La revedere!",
       "questions": [
         {
           "prompt": "Как зовут новую участницу?",
@@ -4938,7 +4940,7 @@
             "Fratele ei se numește {}.",
             "Numele lui este {}."
           ],
-          "explanation": "В списке по ошибке добавили две буквы. При диктовке имя заканчивается сразу после R."
+          "explanation": "В списке пропустили C. Диана диктует эту букву после I и перед T, поэтому в имени брата шесть букв."
         }
       ],
       "transferScript": "Salut, Daria! Sunt Petru. Te aștept în parc, lângă lac. Sunt aici cu o prietenă. Ea-i Silvia. Are douăzeci de ani și este din Spania. Acum locuiește în Bacău. Acasă vorbește spaniolă cu mama și română cu tata. Azi avem timp până la cinci. Tu unde ești? Ești deja în parc? Bine, venim la intrare. Pe curând!",
@@ -32253,7 +32255,7 @@
         "familyId": "G.A1.26.control.t24",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Лия свободна в среду и четверг, вы в четверг и пятницу. В среду плавание, в четверг шахматы, в пятницу танцы. Предложите игру двумя словами со значением «мы играем в …». ___ joi?",
+        "prompt": "Лия свободна в среду и четверг, вы в четверг и пятницу. В среду плавание, в четверг шахматы, в пятницу танцы. Предложите общее занятие в форме «мы» по словарю главы, без местоимения и дня недели. ___?",
         "answers": [
           "jucăm șah"
         ],
@@ -32400,13 +32402,13 @@
         "familyId": "G.A1.26.retention.r04",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Nu vii la film? Вы точно остаётесь дома. Дайте короткий ответ «Нет, не приду» с запятой, без местоимения. ___.",
+        "prompt": "Nu pleci? Вы решили остаться в гостях. Ответьте «Нет, не ухожу» с запятой, без местоимения, тем же глаголом. ___.",
         "answers": [
-          "nu, nu vin",
-          "nu,nu vin"
+          "Nu, nu plec",
+          "Nu,nu plec"
         ],
         "hint": "Подтверждаете ли вы догадку друга о ваших планах?",
-        "explanation": "Вы действительно пропускаете фильм. Первое nu отвечает другу, а в сочетании nu vin отрицание относится к вашему действию."
+        "explanation": "Вы остаётесь и подтверждаете догадку друга. Первое nu отвечает на вопрос, а в сочетании nu plec отрицание относится к вашему действию."
       },
       {
         "id": "G.A1.26.retention.f07",
@@ -32480,7 +32482,7 @@
       "prompt": "Разыграйте обе роли в магазине одежды по-румынски. Вам нужна синяя рубашка размера 36 (cămașă — рубашка). Получили красную размера 34. Попросите нужный цвет и размер побольше. Сотрудник предлагает синюю размера 38. Сверьте номер вслух и уточните просьбу. Проверьте свой диалог сами.",
       "followUps": [
         "Спросите, можно ли примерить рубашку. От лица сотрудника разрешите примерку только здесь.",
-        "Сотрудник спрашивает Nu luați cămașa? Вы всё же берёте рубашку. Коротко возразите и подтвердите покупку.",
+        "Сотрудник нашёл синюю рубашку размера 36 и спрашивает «Nu luați cămașa?» Вы всё же берёте рубашку. Коротко возразите и подтвердите покупку.",
         "Поблагодарите сотрудника на «вы» и ответьте от его лица."
       ],
       "rubric": [
@@ -32526,7 +32528,7 @@
           "explanation": "Лука первым называет свою сумку и говорит verde. Второй цвет относится к сумке Аны."
         },
         {
-          "prompt": "Какого цвета сумка с яблоками? Назовите цвет.",
+          "prompt": "Какого цвета сумка с яблоками? Повторите цвет в той форме, в которой он прозвучал.",
           "answers": [
             "roșie"
           ],
@@ -32570,7 +32572,7 @@
       "transferScript": "Salut, Paul! Sunt Maria. Azi ne vedem în curte, la ora patru. Avem două mingi. Mingea albastră e pentru copii, iar mingea neagră e pentru adulți. Tata aduce apă pentru toți. Eu știu să joc tenis, dar azi nu pot. Mă joc cu cei mici. La ora cinci vine și sora mea. Ea aduce suc de mere.",
       "transferQuestions": [
         {
-          "prompt": "Какого цвета мяч для детей? Назовите цвет.",
+          "prompt": "Какого цвета мяч для детей? Повторите цвет в той форме, в которой он прозвучал.",
           "answers": [
             "albastră"
           ],
@@ -32585,7 +32587,7 @@
           "explanation": "Сразу после упоминания двух мячей Мария называет синий и говорит, что он предназначен детям."
         },
         {
-          "prompt": "Какого цвета мяч для взрослых? Назовите цвет.",
+          "prompt": "Какого цвета мяч для взрослых? Повторите цвет в той форме, в которой он прозвучал.",
           "answers": [
             "neagră"
           ],

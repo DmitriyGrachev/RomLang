@@ -474,7 +474,7 @@
           {
             "id": "fast",
             "label": "Коротко",
-            "text": "El-i Vlad.",
+            "text": "Acesta-i Vlad.",
             "lang": "ro",
             "note": "Глагол примыкает к местоимению.",
             "tone": "actor"
@@ -482,7 +482,7 @@
           {
             "id": "full",
             "label": "Полностью",
-            "text": "El este Vlad.",
+            "text": "Acesta este Vlad.",
             "lang": "ro",
             "note": "Глагол занимает отдельное место.",
             "tone": "object"
