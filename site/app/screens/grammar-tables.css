@@ -1,0 +1,159 @@
+.rl-grammar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 1040px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+
+.rl-grammar :is(h1, h2, p, ul) { margin: 0; }
+.rl-grammar h1 { font: 650 clamp(22px, 3.3vw, 34px)/1.25 var(--rl-ds-display); }
+.rl-grammar h2 { font-size: 1.125rem; }
+.rl-grammar ul { list-style: none; padding: 0; }
+.rl-grammar a { color: inherit; text-underline-offset: .2em; }
+.rl-grammar a:not(.rl-ds-button):hover { color: var(--rl-ds-blue); }
+
+.rl-grammar-back,
+.rl-grammar-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+}
+
+.rl-grammar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.rl-grammar-actions :is(span, p),
+.rl-grammar small,
+.rl-grammar-note,
+.rl-grammar-label {
+  color: var(--rl-ds-ink-2);
+  font-size: .9rem;
+}
+
+.rl-grammar-fields,
+.rl-grammar-contents,
+.rl-grammar-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.rl-grammar-fields { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.rl-grammar-fields label { display: grid; gap: 6px; font-weight: 600; }
+.rl-grammar-fields .rl-ds-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 1rem;
+}
+
+.rl-grammar-contents section,
+.rl-grammar-results li,
+.rl-grammar-article {
+  border-radius: var(--rl-ds-radius-m);
+  background: var(--rl-ds-surface);
+  border: 1px solid var(--rl-ds-line);
+}
+
+.rl-grammar-contents section { padding: 16px 20px 8px; }
+.rl-grammar-contents h2 { margin-bottom: 12px; }
+.rl-grammar-contents li { border-top: 1px solid var(--rl-ds-line); }
+.rl-grammar-contents a,
+.rl-grammar-results a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding-block: 10px;
+  text-decoration: none;
+}
+
+.rl-grammar-contents small { flex: none; font-family: var(--rl-ds-mono); }
+.rl-grammar-results a { display: grid; justify-content: normal; gap: 4px; padding: 16px; }
+.rl-grammar-results a > span { font-size: .95rem; }
+.rl-grammar-article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: clamp(14px, 3vw, 32px);
+}
+
+.rl-grammar-article table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rl-grammar-article caption {
+  padding-bottom: 10px;
+  text-align: left;
+  font-weight: 650;
+  font-size: 1.125rem;
+}
+
+.rl-grammar-article :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rl-ds-line);
+}
+
+.rl-grammar-article thead { background: var(--rl-ds-sunken); }
+.rl-grammar-article tbody th { font-weight: 600; }
+.rl-grammar-label { display: none; }
+.rl-grammar-note { padding-top: 10px; }
+.rl-grammar-example {
+  background: var(--rl-ds-blue-soft);
+  border-radius: var(--rl-ds-radius-s);
+  padding: 14px 18px;
+}
+
+.rl-grammar-example .rl-ds-ro { font-size: 1.18rem; }
+.rl-grammar-article .rl-grammar-actions { justify-content: flex-start; }
+.rl-grammar-article a { text-decoration: none; }
+
+@media (max-width: 720px) {
+  .rl-grammar-fields,
+  .rl-grammar-contents,
+  .rl-grammar-results { grid-template-columns: minmax(0, 1fr); }
+
+  /* Keep the native headings for assistive technology and repeat each label next to its value. */
+  .rl-grammar-article thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  .rl-grammar-article :is(table, caption, tbody, tr, th) { display: block; }
+  .rl-grammar-article tbody th {
+    padding: 8px;
+    background: var(--rl-ds-sunken);
+    border-radius: 6px;
+    border: 0;
+  }
+
+  .rl-grammar-article :is(tr, td) { margin-bottom: 6px; }
+  .rl-grammar-article td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 10px;
+    padding: 6px 8px;
+  }
+
+  .rl-grammar-label { display: block; }
+}

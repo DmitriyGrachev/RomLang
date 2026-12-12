@@ -18,7 +18,7 @@
   }
 }
 
-body:has(.rl-app-shell, .rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-progress, .rl-reference) {
+body:has(.rl-app-shell, .rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-progress, .rl-reference, .rl-grammar) {
   background: var(--rl-ds-bg);
 }
 
@@ -45,7 +45,7 @@ body:has(.rl-app-shell, .rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-pro
 }
 
 /* Redesigned screens paint on the sky; their own roots must not hide it. */
-.rl-app-shell :is(.rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-progress, .rl-reference).rl-ds {
+.rl-app-shell :is(.rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-progress, .rl-reference, .rl-grammar).rl-ds {
   background: transparent;
 }
 
@@ -61,7 +61,7 @@ body:has(.rl-app-shell, .rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-pro
   color-scheme: light;
 }
 
-.rl-legacy-surface:has(> :is(.rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-progress, .rl-reference)) {
+.rl-legacy-surface:has(> :is(.rl-today, .rl-path, .rl-review, .rl-dictionary, .rl-progress, .rl-reference, .rl-grammar)) {
   padding: 0;
   border: 0;
   border-radius: 0;

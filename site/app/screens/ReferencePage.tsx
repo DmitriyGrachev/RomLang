@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { loadIndex, loadRoute, loadSearch } from '../../lib/course/content-client.ts';
 import { suggestedCourseSituations } from '../../lib/course/course-search.ts';
 import { russianCount } from '../../lib/course/curriculum.ts';
@@ -11,8 +11,7 @@ import {
 import type { Navigate } from '../components/CourseApp';
 import { Button } from '../ds/Button.tsx';
 import { Panel } from '../ds/Panel.tsx';
-import { RomanianText } from '../ds/RomanianText.tsx';
-import { pageHref } from '../shell/routing.ts';
+import { MixedText, referenceLink } from './reference-text.tsx';
 import './reference.css';
 
 const loadMaterials = async () => {
@@ -26,13 +25,6 @@ const loadSearchIndex = async () => {
 const searchLevels = ['A0', 'A1', 'A2', 'B1', 'B2'] as const;
 const materialLevels = searchLevels.slice(1);
 const materialKinds = { lesson: 'Урок', academy: 'Текст', life: 'Ситуация' };
-const romanianRun = /(?<![\p{L}\p{N}])([\p{Script=Latin}\p{M}]+(?:[ ,:/’'‐‑-]+[\p{Script=Latin}\p{M}]+)*)(?![\p{L}\p{N}])/u;
-
-function MixedText({ text }: { text: string }) {
-  return text.split(romanianRun).map((part, index) => index % 2
-    ? <RomanianText key={index}>{part}</RomanianText>
-    : part);
-}
 
 function useReferenceContent<T>(load: (() => Promise<T>) | undefined) {
   const [attempt, setAttempt] = useState(0);
@@ -74,17 +66,13 @@ export default function ReferencePage({ navigate }: { navigate: Navigate }) {
   const resultCount = results.length + suggestions.length;
   const rows = materials.value?.rows.filter(row => row.level === materialLevel);
 
-  function openResult(page: string, id: string) {
-    return (event: MouseEvent<HTMLAnchorElement>) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
-          event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      navigate(page, id);
-    };
-  }
-
   return <section className="rl-ds rl-reference" aria-labelledby="rl-reference-heading">
-    <h1 id="rl-reference-heading">Справочник</h1>
+    <div className="rl-reference-heading">
+      <h1 id="rl-reference-heading">Справочник</h1>
+      <a className="rl-ds-button" data-variant="primary" {...referenceLink(navigate, 'grammar-tables')}>
+        Таблицы грамматики
+      </a>
+    </div>
     <div role="search" className="rl-reference-search">
       <div className="rl-reference-fields">
         <label>
@@ -116,7 +104,7 @@ export default function ReferencePage({ navigate }: { navigate: Navigate }) {
       {search.failed && <LoadError message="Не удалось загрузить поиск по учебнику." retry={search.retry} />}
       {resultCount > 0 && <ul className="rl-reference-results" aria-label="Результаты поиска">
         {suggestions.map(({ page, id, level, title, description }) => <li key={id}>
-          <a className="rl-ds-button" href={pageHref(page, id)} onClick={openResult(page, id)}>
+          <a className="rl-ds-button" {...referenceLink(navigate, page, id)}>
             <span className="rl-reference-meta">{level} · Жизненная ситуация</span>
             <strong><MixedText text={title} /></strong>
             <span><MixedText text={description} /></span>
@@ -125,7 +113,7 @@ export default function ReferencePage({ navigate }: { navigate: Navigate }) {
         {results.map(result => {
           const id = referenceResultId(result);
           return <li key={result.chapter.id}>
-            <a className="rl-ds-button" href={pageHref('learn', id)} onClick={openResult('learn', id)}>
+            <a className="rl-ds-button" {...referenceLink(navigate, 'learn', id)}>
               <span className="rl-reference-meta">{result.chapter.level}</span>
               <strong><MixedText text={result.chapter.title} /></strong>
               {result.matchedIn && <span className="rl-reference-meta"><MixedText text={result.matchedIn} /></span>}
@@ -136,8 +124,8 @@ export default function ReferencePage({ navigate }: { navigate: Navigate }) {
       </ul>}
     </div>
 
-    <p className="rl-reference-note">Учиться по справочнику не нужно. Прежние уроки, тексты для чтения и жизненные ситуации
-      уже встроены в главы пути — каждая глава показывает свои. Здесь полный список, чтобы найти материал и перейти к его главе.</p>
+    <p className="rl-reference-note">В таблицах можно найти форму слова и сравнить примеры. Поиск по учебнику
+      ведёт к объяснениям в главах. Ниже собраны уроки, тексты и ситуации из курса.</p>
 
     <Panel className="rl-reference-heading">
       <div>

@@ -35,6 +35,7 @@ export function navPage(page: string): NavPage {
       return page;
     case 'legacy-reference':
     case 'grammar-guide':
+    case 'grammar-tables':
       return 'reference';
     case 'legacy-progress':
       return 'progress';
@@ -89,7 +90,9 @@ export function writeLocation(
     const changedLevel = from.page === 'course' && to.page === 'course' && from.id !== to.id;
     history.replaceState(changedLevel ? withPathReturn(history.state) : history.state, '', href);
   } else {
-    history.pushState({ from }, '', href);
+    const grammarFilter = from.page === 'grammar-tables' && to.page === 'grammar-tables'
+      ? history.state?.grammarFilter : undefined;
+    history.pushState(grammarFilter ? { from, grammarFilter } : { from }, '', href);
   }
 }
 
