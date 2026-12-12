@@ -114,9 +114,9 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
     }
   }
   assert.equal(ids.length, 2677);
-  // Ordered IDs from fe06ea0, including the authored-order fallback.
+  // Since fe06ea0 only B2.13 changed order to space out shared "Chiar dacă" answers.
   assert.equal(createHash('sha256').update(ids.join('\n')).digest('hex'),
-    '83e605fdaf913065ae72343e62a42904ea69cdc5ec8b2abddf9181c892d189ff');
+    '0622bd800d87fa411ca9c43a32832b4b4113c098f5ca720c89f9aa79d11b12cd');
 });
 
 test('rules and examples precede the five audited exercises on the paginated path', () => {

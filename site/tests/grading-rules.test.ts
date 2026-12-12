@@ -736,15 +736,22 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     ["G.B2.22.control.07","să presupun"],
     ["G.B2.22.control.09","Vreți să spuneți că schimbăm ora?"],
     ["G.B2.26.retention.01","Pe baza ambelor texte"],
+    ['G.B2.15.control.03', 'să completați'],
+    ['G.B2.17.control.03', 'Organizarea'],
   ]);
+  // Practice order before "Chiar dacă" was also accepted for factual concessions.
+  const b213Order = '01 02 03 04 09 05 06 07 08 10 11 12 13 14 15 16 17 18 19 20'.split(' ');
   const historicalCatalog = {
     ...catalog,
     studyChapters: new Map([...catalog.studyChapters!].map(([id, chapter]) => {
-      // The new answer overlap changes the display order in B2.15.
-      // Seeded histories used the original numbered practice order.
-      const historicalPractice = id === 'G.B2.15'
-        ? chapter.exercises.filter(item => item.mode === 'practice').sort((a, b) => a.id.localeCompare(b.id))
+      // Reproduce the original practice positions when generating historical inputs.
+      const historicalPractice = id === 'G.B2.15' || id === 'G.B2.13'
+        ? chapter.exercises.filter(item => item.mode === 'practice')
         : [];
+      if (id === 'G.B2.15') historicalPractice.sort((a, b) => a.id.localeCompare(b.id));
+      if (id === 'G.B2.13') {
+        historicalPractice.sort((a, b) => b213Order.indexOf(a.id.slice(-2)) - b213Order.indexOf(b.id.slice(-2)));
+      }
       let practiceIndex = 0;
       const exercises = chapter.exercises.map(current => {
         const item = historicalPractice.length && current.mode === 'practice'
