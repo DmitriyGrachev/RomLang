@@ -332,7 +332,7 @@ test('the B2 count and label require delayed confirmation of all objectives', ()
     const data = view({ ...emptySnapshot(), study: [...study] });
     assert.equal(completedChapterCount(projection.chapters, study, now), expected);
     assert.equal(data.completed, expected);
-    assert.match(render(data).replaceAll('<!-- -->', ''), new RegExp(`Закреплено: <strong[^>]*>${expected} из 120</strong> глав`));
+    assert.match(render(data).replaceAll('<!-- -->', ''), new RegExp(`Формы закреплены в <strong[^>]*>${expected} из 120</strong> глав`));
   }
 });
 
@@ -405,6 +405,7 @@ test('old evidence closes the day after one or 119 chapters, independently of th
     assert.equal(data.allRetained, count === 120);
     assert.equal(data.minutesRemaining, 0);
     assert.ok(data.plan.every(item => item.done));
+    if (count === 1) assert.ok(data.plan.some(item => item.title === 'Формы закреплены'));
     assert.equal(render(data).includes('Формы всех глав закреплены'), count === 120);
     if (count < 120) {
       assert.equal(data.next?.optional, true);
@@ -936,7 +937,7 @@ test('the Air layout: greeting, hero ring, plan strip, constellation, altitude',
   assert.equal((html.match(/<span data-state="(done|current|pending)" style="flex-grow:/g) ?? []).length, data.plan.length);
   assert.match(html, /aria-label="Дни с практикой на этой неделе"/);
   assert.equal((html.match(/class="rl-today-star"/g) ?? []).length, 7);
-  assert.match(html.replaceAll('<!-- -->', ''), /Закреплено: <strong[^>]*>\d+ из \d+<\/strong> глав/);
+  assert.match(html.replaceAll('<!-- -->', ''), /Формы закреплены в <strong[^>]*>\d+ из \d+<\/strong> глав/);
   assert.match(html, /class="rl-today-meter" aria-hidden="true"/);
   assert.doesNotMatch(html, /Слова дня/, 'without vocabulary no chips are drawn');
 });

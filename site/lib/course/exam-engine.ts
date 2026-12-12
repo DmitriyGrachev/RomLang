@@ -1,7 +1,7 @@
 import {gradeDeepAnswer} from './deep-grading.ts';
 import {contentReferenceError} from './content-reference.ts';
 import {bucharestDay} from './daily-event.ts';
-import type {ExamPaper,ExamPart,ExamProfile,ExamReview,ExamSession} from './exam-types.ts';
+import type {ExamItem,ExamPaper,ExamPart,ExamProfile,ExamReview,ExamSession} from './exam-types.ts';
 const fields=['communication','complexity','organization','accuracy'] as const;
 export const examWritingCriteria=[{key:'communication',label:'Эффективность общения и выполнение задачи'},{key:'complexity',label:'Языковой диапазон'},{key:'organization',label:'Организация и связность'},{key:'accuracy',label:'Точность'}];
 export const examSpeakingCriteria=[['interaction','Взаимодействие'],['production','Развёрнутый ответ']].flatMap(([section,title])=>[{key:section+'.communication',label:title+' · выполнение задачи'},{key:section+'.complexity',label:title+' · языковой диапазон'},{key:section+'.fluency',label:title+' · беглость и связность'},{key:section+'.accuracy',label:title+' · точность и понятность'}]);
@@ -55,6 +55,12 @@ export function requestedExamProfileVersion(payload: Record<string, unknown>): s
   if (profile && typeof profile === 'object' && 'version' in profile) return String(profile.version);
 }
 
+function objectiveResult(items: ExamItem[], answers: Record<string, string>) {
+ if (!items.length) return {correct: null, score: null};
+ const correct = items.filter(item => gradeDeepAnswer(answers[item.id] ?? '', item).status === 'correct').length;
+ return {correct, score: Math.round(correct / items.length * 20 * 10) / 10};
+}
+
 export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,ExamPaper>,profile:ExamProfile,sessions:Record<string,ExamSession>,at:string,profiles?:Map<string,ExamProfile>,contentError=contentReferenceError):Record<string,unknown>{
  const action=text(p.action,30);const sessionId=id(p.sessionId);
  if(action==='start'){
@@ -106,8 +112,7 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
   if(p.part!==part)throw new Error('Компонент уже завершён или ещё не начат');
   const answers=Object.fromEntries(itemsFor(session.paper,part).map(i=>[i.id,session.answers[i.id]??'']));
   const items=part==='writing'||part==='speaking'?[]:session.paper[part].flatMap(b=>b.items);
-  const correct=items.length?items.filter(i=>gradeDeepAnswer(answers[i.id],i).status==='correct').length:null;
-  const score=correct===null?null:Math.round(correct/items.length*20*10)/10;
+  const {correct,score}=objectiveResult(items,answers);
   const deadline=Date.parse(session.partStartedAt)+session.profile.parts[session.partIndex].minutes*60000;
   const nextPartStartedAt=session.mode==='timed'?new Date(Math.min(Date.parse(at),deadline)).toISOString():at;
   return {action,sessionId,part,nextPartStartedAt,result:{submittedAt:at,score,correct,total:items.length||null,secondsUsed:Math.max(0,Math.floor((Date.parse(nextPartStartedAt)-Date.parse(session.partStartedAt))/1000)),answers},unheard:part==='listening'&&session.paper.listening.some(b=>!(session.listens[b.id]>0))};
@@ -178,18 +183,48 @@ export function examReadiness(sessions:ExamSession[],profile?:ExamProfile){
  return {eligible,distinctDays:days.size,met};
 }
 
-export function writtenReserveStatus(sessions: ExamSession[], papers: ExamPaper[], profile: ExamProfile) {
+// Late submission advances the next timer from the previous deadline.
+// Only unsent, locked answers need a projection. Stored scores stay authoritative.
+function writtenTargetWindow(session: ExamSession, now: number) {
+ const {parts, internalTarget} = session.profile;
+ let deadline = Date.parse(session.partStartedAt);
+ let maximum = 0;
+ let nextDeadline = Infinity;
+ for (const [index, part] of parts.entries()) {
+  const result = session.results[part.id];
+  if (index >= session.partIndex) deadline += part.minutes * 60000;
+  if (!result && deadline > now) nextDeadline = Math.min(nextDeadline, deadline);
+  let points = part.points;
+  if (result || now >= deadline) {
+   if (part.id === 'writing') {
+    const answers = result?.answers ?? session.answers;
+    if (session.paper.writing.some(task => !answers[task.id]?.trim())) return null;
+   } else if (part.id !== 'speaking') {
+    const items = session.paper[part.id].flatMap(block => block.items);
+    points = (result ?? objectiveResult(items, session.answers)).score ?? 0;
+   }
+  }
+  if (points < internalTarget.component) return null;
+  maximum += points;
+ }
+ return maximum >= internalTarget.total ? {nextDeadline} : null;
+}
+
+export function writtenReserveStatus(sessions: ExamSession[], papers: ExamPaper[], profile: ExamProfile, now = Date.now()) {
  const opened = openedPaperIds(sessions);
  const reserves = new Set(papers.filter(p => p.kind === 'reserve').map(p => p.id));
  const remaining = [...reserves].filter(id => !opened.has(id)).length;
- const pending = sessions.filter(s => {
-  if (!independentStart(s, profile)) return false;
-  // A submitted objective part below the minimum cannot be repaired by a writing review.
-  if (s.profile.parts.some(({id}) => id !== 'writing' && s.results[id] &&
-   (s.results[id].score ?? 0) < s.profile.internalTarget.component)) return false;
-  if (!s.submittedAt) return true;
-  return !examScores(s).latest.writing['teacher-reported'] &&
-   s.paper.writing.every(task => s.results.writing?.answers[task.id]?.trim());
- });
- return {opened, remaining, pending, ...examReadiness(sessions, profile)};
+ const pending: ExamSession[] = [];
+ const impossible: ExamSession[] = [];
+ let nextDeadline = Infinity;
+ for (const session of sessions) {
+  if (!independentStart(session, profile)) continue;
+  const window = writtenTargetWindow(session, now);
+  if (!window) impossible.push(session);
+  else if (!session.submittedAt) {
+   pending.push(session);
+   nextDeadline = Math.min(nextDeadline, window.nextDeadline);
+  } else if (!examScores(session).latest.writing['teacher-reported']) pending.push(session);
+ }
+ return {opened, remaining, pending, impossible, refreshAfter: nextDeadline - now, ...examReadiness(sessions, profile)};
 }

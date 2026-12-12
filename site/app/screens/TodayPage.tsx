@@ -168,7 +168,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
                   <span style={{ height: `${(altitudeShare(data.completed, data.chapterTotal) * 100).toFixed(1)}%` }} />
                 </div>
                 <div>
-                  <p>Закреплено: <strong className="rl-ds-number">{data.completed} из {data.chapterTotal}</strong> глав</p>
+                  <p>Формы закреплены в <strong className="rl-ds-number">{data.completed} из {data.chapterTotal}</strong> глав</p>
                   {!firstLesson && <Button onClick={() => navigate('course')}>Весь путь <ArrowRight size={15} aria-hidden="true" /></Button>}
                 </div>
               </div>
