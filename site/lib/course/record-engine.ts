@@ -4,7 +4,7 @@ import {grade,scheduleReview} from './engine.ts';
 import {hasRecentWordExposure} from './word-ui.ts';
 import {transferWritingRubric,type WritingCriteriaSchema} from './writing.ts';
 import {courseVersion} from './version.ts';
-import {MAX_CLOCK_SKEW} from './learning-event.ts';
+import {followsExpiredTimer, MAX_CLOCK_SKEW} from './learning-event.ts';
 import {GRADING_RULES} from './grading-rules.ts';
 import {scheduleWordPractice,wordReviewKey} from './word-memory.ts';
 import {validateStudyPayload,type StudyValidationChapter} from './study-validation.ts';
@@ -59,7 +59,8 @@ export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,contex
  const replay = context === true;
  if(replay&&c.pendingOnly)throw new LazyCatalogReplayUnsupported();
  if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-zA-Z0-9_.:-]{1,100}$/.test(e.id))throw new Error('Некорректный ID события');
- if(!Number.isFinite(Date.parse(e.at))||Date.parse(e.at)>Date.now()+MAX_CLOCK_SKEW)throw new Error('Некорректная дата');
+ const limit = Date.now() + MAX_CLOCK_SKEW;
+ if(!Number.isFinite(Date.parse(e.at))||(Date.parse(e.at)>limit&&!followsExpiredTimer(e,s.exams,limit)))throw new Error('Некорректная дата');
  const p=e.payload;if(!p||typeof p!=='object'||Array.isArray(p))throw new Error('Некорректное событие');
  c.assertPreloaded?.([e]);
  const contentError=c.contentError??contentReferenceError;

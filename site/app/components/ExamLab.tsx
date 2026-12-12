@@ -33,7 +33,7 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
    navigate('exam-lab',sessionId);
   }catch(e){setError((e as Error).message)}
  };
- if(current)return <ExamAttempt key={current.id} session={current} first={ready.first.has(current.id)} learning={learning} navigate={navigate}/>;
+ if(current)return <ExamAttempt key={current.id} session={current} caption={ready.captions.get(current.id)!} learning={learning} navigate={navigate}/>;
  return <section className="deep-page exam-lab">
   <p className="study-context">RoExam B2 · письменный профиль</p>
   <h1>Письменный пробник B2</h1>
@@ -77,7 +77,7 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
    const result=examScores(s);
    const description=ready.impossible.includes(s)&&!s.submittedAt?'Открыть · попытка уже не подойдёт для ориентира':s.submittedAt?(result.total===null?'Ожидается оценка открытых ответов':`${result.total.toFixed(1)} / ${result.maximum} · ${Object.values(result.sources).includes('self')?'есть самооценка':'оценено преподавателем со слов ученика'}`):`Продолжить · ${s.profile.parts[s.partIndex]?.title}`;
    return <button key={s.id} onClick={()=>navigate('exam-lab',s.id)}>
-    <span>{examDate(s.startedAt)} · {s.profile.parts.length===3?'Письменный':'Пять компонентов'} · {s.mode==='timed'?'С таймером':'Без таймера'} · {ready.first.has(s.id)?'Первое открытие':'Знакомый вариант'}</span>
+    <span>{examDate(s.startedAt)} · {s.profile.parts.length===3?'Письменный':'Пять компонентов'} · {s.mode==='timed'?'С таймером':'Без таймера'} · {ready.captions.get(s.id)}</span>
     <strong>{s.paper.title}</strong><small>{description}</small>
     {(['writing','speaking'] as const).map(part=>{
      const {self,'teacher-reported':teacher}=result.latest[part];
@@ -116,7 +116,7 @@ function ExamSample(){
  </details>
 }
 
-function ExamAttempt({session,learning,navigate,first}:{session:ExamSession;first:boolean;learning:Learning;navigate:Navigate}){
+function ExamAttempt({session,learning,navigate,caption}:{session:ExamSession;caption:string;learning:Learning;navigate:Navigate}){
  const [now,setNow]=useState(()=>Date.now());const [error,setError]=useState('');const [confirm,setConfirm]=useState(false);const submitted=useRef('');const part=examActivePart(session);const remaining=examRemaining(session,now);const definition=session.profile.parts[session.partIndex];
  const [helpPart,setHelpPart] = useState<string>();
  const showHelp = helpPart === part;
@@ -143,7 +143,7 @@ function ExamAttempt({session,learning,navigate,first}:{session:ExamSession;firs
  };
  const show = async () => {if (await reveal('help')) setHelpPart(part)};
  const currentItems=!part?[]:part==='writing'?session.paper.writing:part==='speaking'?session.paper.speaking:session.paper[part].flatMap(b=>b.items);const missing=currentItems.filter(i=>!session.answers[i.id]?.trim()).length;
- return <section className="deep-page exam-lab"><button className="text-button back" onClick={()=>navigate('exam-lab')}><ArrowLeft size={17}/>Все пробники</button><p className="study-context">{session.mode==='timed'?'Попытка с таймером':'Обучающий режим'} · {first?'Первое открытие':'Знакомый вариант'}</p><h1>{session.paper.title}</h1><div className="exam-part-steps">{session.profile.parts.map((p,i)=><span className={i===session.partIndex?'current':session.results[p.id]?'done':''} key={p.id}>{i+1}. {p.title}</span>)}</div>{session.submittedAt?<ExamResults session={session} learning={learning} reveal={()=>reveal('reveal')}/>:<>
+ return <section className="deep-page exam-lab"><button className="text-button back" onClick={()=>navigate('exam-lab')}><ArrowLeft size={17}/>Все пробники</button><p className="study-context">{session.mode==='timed'?'Попытка с таймером':'Обучающий режим'} · {caption}</p><h1>{session.paper.title}</h1><div className="exam-part-steps">{session.profile.parts.map((p,i)=><span className={i===session.partIndex?'current':session.results[p.id]?'done':''} key={p.id}>{i+1}. {p.title}</span>)}</div>{session.submittedAt?<ExamResults session={session} learning={learning} reveal={()=>reveal('reveal')}/>:<>
  <div className="exam-attempt-header"><h2>{definition?.title}</h2><div className="exam-timer" aria-label={remaining===null?'Без лимита времени':'Оставшееся время'}><Clock size={18}/>{remaining===null?'Без лимита':`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`}</div></div><p className="fine-print">{session.mode==='timed'?'Время продолжает идти после ухода со страницы. По окончании часть закрывается с сохранёнными ответами; следующая начинается сразу.':'Можно остановиться и продолжить позже. Открытые пояснения учитываются как помощь.'} {learning.status==='saved'?'Ответы синхронизированы.':learning.status==='signin'?'Войди в аккаунт для сохранения между посещениями.':'Проверь индикатор сохранения перед закрытием вкладки.'}</p>
  {(part==='reading'||part==='language'||part==='listening')&&<ObjectivePart key={part} part={part} session={session} remaining={remaining} answer={answer} send={send} show={show} showHelp={showHelp}/>}
  {part==='writing'&&<><p>Выполни обе задачи. Авторские примеры откроются после сдачи.</p>
