@@ -907,6 +907,86 @@
     ]
   },
   {
+    "id": "V.B2.33",
+    "chapterId": "G.B2.33",
+    "kind": "relations",
+    "section": "formation",
+    "title": "Одни и те же люди в двух ролях",
+    "intro": "Проследите, с каким словом связано alor mei. Родных можно назвать владельцами вещи или получателями сообщения.",
+    "frames": [
+      {
+        "id": "genitive",
+        "label": "Чей сад?",
+        "caption": "Grădina alor mei înflorește.",
+        "nodes": [
+          {
+            "id": "head",
+            "label": "Предмет",
+            "text": "Grădina",
+            "lang": "ro",
+            "note": "У названия сада есть зависимая группа владельцев.",
+            "tone": "object"
+          },
+          {
+            "id": "family",
+            "label": "Владельцы",
+            "text": "alor mei",
+            "lang": "ro",
+            "note": "Сад принадлежит родителям рассказчика.",
+            "tone": "actor"
+          }
+        ],
+        "links": [
+          {
+            "from": "head",
+            "to": "family",
+            "label": "чей сад"
+          }
+        ],
+        "explanation": "Сочетание после названия сада отвечает на вопрос о принадлежности. Здесь нужен родительный падеж."
+      },
+      {
+        "id": "dative",
+        "label": "Кому звонят?",
+        "caption": "Le telefonez alor mei.",
+        "nodes": [
+          {
+            "id": "head",
+            "label": "Действие",
+            "text": "Le telefonez",
+            "lang": "ro",
+            "note": "Краткое le указывает на нескольких получателей звонка.",
+            "tone": "action"
+          },
+          {
+            "id": "family",
+            "label": "Адресат",
+            "text": "alor mei",
+            "lang": "ro",
+            "note": "Родные получают звонок.",
+            "tone": "receiver"
+          }
+        ],
+        "links": [
+          {
+            "from": "head",
+            "to": "family",
+            "label": "кому звоню"
+          }
+        ],
+        "explanation": "Глагол звонка требует дательного падежа. Восстановите полную форму părinților mei."
+      }
+    ],
+    "takeaway": "Сначала найдите главное слово, затем задайте вопрос к группе, обозначающей близких.",
+    "caution": "Вторая часть сочетания согласуется с опущенным названием людей. Род слова grădina на неё не влияет.",
+    "sourceIds": [
+      "ubb-b2",
+      "cefr",
+      "doom",
+      "roexam"
+    ]
+  },
+  {
     "id": "V.B2.09",
     "chapterId": "G.B2.09",
     "kind": "relations",
