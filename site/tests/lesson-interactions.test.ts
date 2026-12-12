@@ -2056,12 +2056,12 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
     }
   }
   assert.equal(legacyOutput.length, 1837);
-  assert.equal(empty, 217);
-  assert.equal(authored, 541); // 473 before Θ2/Θ3 chapter vocabulary gave more exercises authored help
+  assert.equal(empty, 218);
+  assert.equal(authored, 544); // 473 before Θ2/Θ3 chapter vocabulary gave more exercises authored help
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
   // Re-pinned after content changes (T1 L2 lexicon examples, Θ3/Θ2 chapter vocabulary): matcher unchanged.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    'e1e8fce942ef70083684f3b3fb05580450ffd66c4039302e15fa1735cebe99ae');
+    '2a0516698b06912d280aa1a421562459be2a7a85b005b03ab041849d95382a68');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);

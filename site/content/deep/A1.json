@@ -601,9 +601,10 @@
         "kind": "transform",
         "prompt": "Сделайте отрицание: «Ana este studentă.»",
         "answers": [
-          "Ana nu este studentă."
+          "Ana nu este studentă.",
+          "Ana nu e studentă."
         ],
-        "explanation": "Ana nu este studentă означает «Ана не студентка». Слово nu ставим перед este, а имя и занятие оставляем на своих местах. Для этой правки ключ сохраняет полную форму este из условия.",
+        "explanation": "Ana nu este studentă означает «Ана не студентка». Слово nu ставим перед este, а имя и занятие оставляем на своих местах. Здесь подходят este и e.",
         "hint": "Найдите глагол в исходной строке и укажите, где должно появиться слово со значением «не»."
       },
       {
@@ -728,9 +729,10 @@
         "kind": "transform",
         "prompt": "На встрече нет Irina, но Dan не уверен и переспрашивает. Из «Irina este aici» сделайте отрицательный вопрос.",
         "answers": [
-          "Irina nu este aici?"
+          "Irina nu este aici?",
+          "Irina nu e aici?"
         ],
-        "explanation": "Irina nu este aici? означает «Ирина не здесь?». Дан переспрашивает, поэтому в конце нужен вопросительный знак. Nu добавляет смысл отсутствия и ставится перед este. Ключ сохраняет исходную полную форму este.",
+        "explanation": "Irina nu este aici? означает «Ирина не здесь?». Дан переспрашивает, поэтому в конце нужен вопросительный знак. Nu добавляет смысл отсутствия и ставится перед este. Здесь подходят este и e.",
         "hint": "Не меняйте человека и место. Как одним словом и знаком в конце превратить сообщение в переспрос об отсутствии?",
         "punctuationSensitive": true
       },
@@ -837,8 +839,12 @@
             "din Ucraina",
             "Olena este din Ucraina",
             "Este din Ucraina",
-            "Ucraina"
+            "Ucraina",
+            "Sunt din Ucraina",
+            "Olena e din Ucraina",
+            "Sunt Olena și sunt din Ucraina"
           ],
+          "format": "full",
           "explanation": "Она сообщает происхождение."
         },
         {
@@ -847,8 +853,10 @@
             "acasă",
             "Paul este acasă",
             "Paul e acasă",
-            "Este acasă"
+            "Este acasă",
+            "El este acasă"
           ],
+          "format": "full",
           "explanation": "Он дома."
         },
         {
@@ -859,6 +867,7 @@
             "Ana e lângă ușă",
             "Este lângă ușă"
           ],
+          "format": "full",
           "explanation": "Последняя фраза даёт место."
         }
       ],
@@ -868,8 +877,11 @@
           "answers": [
             "Dan Popescu",
             "Îl cheamă Dan Popescu",
-            "Se numește Dan Popescu"
+            "Se numește Dan Popescu",
+            "Sunt Dan Popescu",
+            "Pe oaspete îl cheamă Dan Popescu"
           ],
+          "format": "full",
           "explanation": "Он представляется."
         },
         {
@@ -879,6 +891,7 @@
             "Copiii sunt acasă",
             "Sunt acasă"
           ],
+          "format": "full",
           "explanation": "Dan это сообщает."
         },
         {
@@ -891,8 +904,13 @@
             "La al doilea etaj",
             "Camera este la etajul doi",
             "Etajul doi",
-            "2"
+            "2",
+            "Camera este la etajul 2",
+            "Camera este la etajul al doilea",
+            "Camera este la al doilea etaj",
+            "Este la etajul doi"
           ],
+          "format": "full",
           "explanation": "La etajul doi."
         }
       ]
@@ -1841,7 +1859,7 @@
         "familyId": "G.A1.02.repair-2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: Sunt douăzeci de ani.",
+        "prompt": "Скажите, что вам двадцать лет. Исправьте фразу и запишите её целиком: Sunt douăzeci de ani.",
         "answers": [
           "Am douăzeci de ani."
         ],
@@ -1978,9 +1996,10 @@
         "kind": "transform",
         "prompt": "Ответ «Nu, nu am timp». Напишите утвердительный вопрос к tu, сохранив timp.",
         "answers": [
-          "Ai timp?"
+          "Ai timp?",
+          "Tu ai timp?"
         ],
-        "explanation": "Ai timp? означает «У тебя есть время?». Ai подходит при обращении на «ты». Отрицание из ответа Nu, nu am timp в вопрос не переносим. Ключ ждёт короткий вопрос без местоимения.",
+        "explanation": "Ai timp? означает «У тебя есть время?». Ai подходит при обращении на «ты». Отрицание из ответа Nu, nu am timp в вопрос не переносим. Лицо передаёт глагол ai, поэтому подходят и Ai timp?, и Tu ai timp?.",
         "hint": "В ответе человек говорит о себе. В вопросе обращайтесь к нему на «ты» и спрашивайте о наличии времени.",
         "punctuationSensitive": true
       },
@@ -2005,9 +2024,10 @@
         "kind": "transform",
         "prompt": "Два поля: «возраст — 30» и «нужная вещь — un ghid (путеводитель)». Заполните только второе предложением от первого лица по модели nevoie de, сохранив группу un ghid.",
         "answers": [
-          "Am nevoie de un ghid."
+          "Am nevoie de un ghid.",
+          "Eu am nevoie de un ghid."
         ],
-        "explanation": "Am nevoie de un ghid означает «Мне нужен путеводитель». Am ставим, потому что человек говорит от первого лица. После nevoie de сохраняем un ghid целиком. Ключ ждёт короткое предложение без eu. Число из поля возраста здесь не требуется.",
+        "explanation": "Am nevoie de un ghid означает «Мне нужен путеводитель». Am ставим, потому что человек говорит от первого лица. После nevoie de сохраняем un ghid целиком. Лицо передаёт глагол am, поэтому явное eu допустимо: Am nevoie de un ghid и Eu am nevoie de un ghid. Число из поля возраста здесь не требуется.",
         "hint": "Отложите поле о возрасте. Сначала соберите оборот потребности от своего имени, а затем подставьте данное сочетание целиком."
       },
       {
@@ -2115,8 +2135,13 @@
             "Treizeci de ani",
             "30 de ani",
             "30",
-            "Irina are treizeci de ani"
+            "Irina are treizeci de ani",
+            "Am treizeci de ani",
+            "Are treizeci de ani",
+            "Irina are 30 de ani",
+            "Are 30 de ani"
           ],
+          "format": "full",
           "explanation": "Она говорит am treizeci de ani."
         },
         {
@@ -2126,8 +2151,13 @@
             "Două scaune",
             "2",
             "2 scaune",
-            "Au nevoie de două scaune"
+            "Au nevoie de două scaune",
+            "Avem nevoie de două scaune",
+            "Sunt necesare două scaune",
+            "Au nevoie de 2 scaune",
+            "Astăzi avem nevoie de două scaune pentru bucătărie"
           ],
+          "format": "full",
           "explanation": "Avem nevoie de două scaune."
         },
         {
@@ -2136,8 +2166,12 @@
             "sora",
             "Sora Irinei",
             "Sora ei",
-            "Sora ei nu are timp"
+            "Sora ei nu are timp",
+            "Sora Irinei nu are timp",
+            "Sora mea nu are timp",
+            "Sora nu are timp"
           ],
+          "format": "full",
           "explanation": "Ea относится к сестре."
         }
       ],
@@ -2148,8 +2182,11 @@
             "pix",
             "Un pix",
             "Paul nu are pix",
-            "Nu are un pix"
+            "Nu are un pix",
+            "Nu are pix",
+            "Paul nu are un pix"
           ],
+          "format": "full",
           "explanation": "Nu are pix."
         },
         {
@@ -2159,8 +2196,12 @@
             "Două pixuri",
             "2",
             "2 pixuri",
-            "Ana are două pixuri"
+            "Ana are două pixuri",
+            "Ana are 2 pixuri",
+            "Are două pixuri",
+            "Ana are două pixuri și un creion"
           ],
+          "format": "full",
           "explanation": "Ana are două pixuri."
         },
         {
@@ -2170,6 +2211,7 @@
             "Paul are o întrebare",
             "Paul are o întrebare despre un cuvânt"
           ],
+          "format": "full",
           "explanation": "Он назван прямо."
         }
       ]
@@ -3216,10 +3258,11 @@
         "kind": "transform",
         "prompt": "Сделайте отрицание: «Noi avem timp.»",
         "answers": [
-          "Noi nu avem timp."
+          "Noi nu avem timp.",
+          "Nu avem timp."
         ],
-        "explanation": "Noi nu avem timp — «У нас нет времени». После noi и перед avem ставим nu. Говорящий всё так же включает себя в группу, поэтому форма avem сохраняется.",
-        "hint": "Вставьте слово со значением «не» перед глаголом. Слова о группе и времени оставьте."
+        "explanation": "Noi nu avem timp — «У нас нет времени». После noi и перед avem ставим nu. Говорящий всё так же включает себя в группу, поэтому форма avem сохраняется. Лицо передаёт глагол, поэтому явное noi можно как оставить, так и опустить.",
+        "hint": "Вставьте слово со значением «не» перед глаголом. Слово «время» оставьте; явное noi допустимо, но не обязательно."
       },
       {
         "id": "G.A1.03.practice.16",
@@ -3227,9 +3270,10 @@
         "familyId": "G.A1.03.apply-3",
         "mode": "practice",
         "kind": "transform",
-        "prompt": "Обратитесь вежливо к одному: «Tu ești vecinul?»",
+        "prompt": "Вы ищете конкретного соседа. Задайте одному человеку вопрос вежливо, с явным местоимением: «Tu ești vecinul?»",
         "answers": [
-          "Dumneavoastră sunteți vecinul?"
+          "Dumneavoastră sunteți vecinul?",
+          "Sunteți dumneavoastră vecinul?"
         ],
         "explanation": "Dumneavoastră sunteți vecinul? означает «Вы сосед?». Вежливое dumneavoastră заменяет tu, а ești меняется на sunteți. Слово vecinul означает, что речь о конкретном соседе, которого собеседник хочет узнать. Ключ ждёт полную форму вопроса с явно названным обращением.",
         "hint": "Вопрос остаётся к одному соседу. Измените обращение на вежливое и подберите к нему форму глагола.",
@@ -3449,8 +3493,10 @@
             "Ana și Irina",
             "Irina și Ana",
             "Ana și Irina sunt la curs",
-            "La curs sunt Ana și Irina"
+            "La curs sunt Ana și Irina",
+            "Irina și Ana sunt la curs"
           ],
+          "format": "full",
           "explanation": "Они названы в начале."
         },
         {
@@ -3458,8 +3504,11 @@
           "answers": [
             "Dan și Paul",
             "Paul și Dan",
-            "Dan și Paul nu au curs astăzi"
+            "Dan și Paul nu au curs astăzi",
+            "Paul și Dan nu au curs astăzi",
+            "Dan și Paul nu au curs azi"
           ],
+          "format": "full",
           "explanation": "Ei относится к этим мужчинам."
         },
         {
@@ -3467,8 +3516,15 @@
           "answers": [
             "Dumneavoastră",
             "Cu dumneavoastră",
-            "Cu pronumele dumneavoastră"
+            "Cu pronumele dumneavoastră",
+            "Ana folosește pronumele dumneavoastră",
+            "Ana spune dumneavoastră",
+            "Ana i se adresează profesorului cu dumneavoastră",
+            "Ana folosește „dumneavoastră”",
+            "Ana folosește \"dumneavoastră\"",
+            "Dumneavoastră aveți timp pentru o întrebare"
           ],
+          "format": "full",
           "explanation": "Вежливое обращение дано прямо."
         }
       ],
@@ -3479,8 +3535,11 @@
             "Paul",
             "Îl cheamă Paul",
             "Se numește Paul",
-            "Noul vecin se numește Paul"
+            "Noul vecin se numește Paul",
+            "Sunt Paul",
+            "Da, sunt Paul"
           ],
+          "format": "full",
           "explanation": "Он представляется."
         },
         {
@@ -3489,8 +3548,10 @@
             "din Iași",
             "Iași",
             "Paul și Ana sunt din Iași",
-            "Sunt din Iași"
+            "Sunt din Iași",
+            "Noi suntem din Iași"
           ],
+          "format": "full",
           "explanation": "Noi suntem din Iași."
         },
         {
@@ -3498,8 +3559,11 @@
           "answers": [
             "Maria",
             "La Maria",
-            "Se referă la Maria"
+            "Se referă la Maria",
+            "Ea se referă la Maria",
+            "Pronumele ea se referă la Maria"
           ],
+          "format": "full",
           "explanation": "Противопоставлены Elena и Maria."
         }
       ]
@@ -4662,8 +4726,13 @@
             "Două scaune",
             "2",
             "2 scaune",
-            "Sunt două scaune"
+            "Sunt două scaune",
+            "În cameră sunt două scaune",
+            "În camera nouă sunt două scaune",
+            "În camera nouă sunt două scaune și o masă",
+            "Sunt 2 scaune"
           ],
+          "format": "full",
           "explanation": "Первая фраза."
         },
         {
@@ -4673,8 +4742,12 @@
             "Doi băieți",
             "2",
             "2 băieți",
-            "Au doi băieți"
+            "Au doi băieți",
+            "Ana și Paul au doi băieți",
+            "Ana și Paul au 2 băieți",
+            "Au 2 băieți"
           ],
+          "format": "full",
           "explanation": "Au doi băieți."
         },
         {
@@ -4684,6 +4757,7 @@
             "Ana citește o carte",
             "Citește o carte"
           ],
+          "format": "full",
           "explanation": "Она читает книгу."
         }
       ],
@@ -4695,8 +4769,12 @@
             "Două studente",
             "2",
             "2 studente",
-            "Sunt două studente"
+            "Sunt două studente",
+            "La curs sunt două studente",
+            "La curs sunt doi studenți și două studente",
+            "Sunt 2 studente"
           ],
+          "format": "full",
           "explanation": "Două studente."
         },
         {
@@ -4706,8 +4784,14 @@
             "Două mese",
             "2",
             "2 mese",
-            "Sunt două mese"
+            "Sunt două mese",
+            "două mese mari",
+            "În sală sunt două mese mari",
+            "În sală sunt două mese",
+            "Sunt două mese mari",
+            "Sunt 2 mese"
           ],
+          "format": "full",
           "explanation": "Două mese mari."
         },
         {
@@ -4717,6 +4801,7 @@
             "Profesoara aduce un scaun",
             "Aduce un scaun"
           ],
+          "format": "full",
           "explanation": "Это сказано прямо."
         }
       ]
@@ -5435,7 +5520,7 @@
         "familyId": "G.A1.05.model-2",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: Vreau ___ apă. Перевод: Я хочу немного воды.",
+        "prompt": "Вставьте только неопределённый артикль: Vreau ___ apă. Перевод: Я хочу немного воды.",
         "answers": [
           "niște"
         ],
@@ -5464,7 +5549,7 @@
         "familyId": "G.A1.05.model-2",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: Avem ___ scaune. Перевод: У нас есть несколько стульев.",
+        "prompt": "Вставьте только неопределённый артикль: Avem ___ scaune. Перевод: У нас есть несколько стульев.",
         "answers": [
           "niște"
         ],
@@ -5551,7 +5636,7 @@
         "familyId": "G.A1.05.repair-2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: niște copil",
+        "prompt": "Исправьте ошибку, сохранив значение «несколько детей». Запишите всю строку: niște copil.",
         "answers": [
           "niște copii"
         ],
@@ -5601,7 +5686,7 @@
         "familyId": "G.A1.05.apply-2",
         "mode": "practice",
         "kind": "transform",
-        "prompt": "Замените o carte неопределённой группой.",
+        "prompt": "Передайте «несколько книг» с помощью неопределённого артикля.",
         "answers": [
           "niște cărți"
         ],
@@ -5916,8 +6001,12 @@
             "un pix",
             "De un pix",
             "Ana are nevoie de un pix",
-            "Un pix îi trebuie"
+            "Un pix îi trebuie",
+            "Are nevoie de un pix",
+            "Ana are nevoie de un caiet și de un pix",
+            "Are nevoie de un caiet și de un pix"
           ],
+          "format": "full",
           "explanation": "Названа ручка."
         },
         {
@@ -5926,8 +6015,10 @@
             "niște cărți",
             "Cărți",
             "Pe masă sunt niște cărți",
-            "Sunt niște cărți"
+            "Sunt niște cărți",
+            "Pe masă sunt cărți"
           ],
+          "format": "full",
           "explanation": "Книги."
         },
         {
@@ -5935,8 +6026,13 @@
           "answers": [
             "nu",
             "Nu cumpără cărți",
-            "Nu, nu cumpără cărți astăzi"
+            "Nu, nu cumpără cărți astăzi",
+            "Nu cumpără cărți astăzi",
+            "Ana nu cumpără cărți astăzi",
+            "Nu, nu cumpără cărți",
+            "Nu, Ana nu cumpără cărți astăzi"
           ],
+          "format": "full",
           "explanation": "Nu cumpără cărți."
         }
       ],
@@ -5946,8 +6042,11 @@
           "answers": [
             "un prieten",
             "Pentru un prieten",
-            "Paul pregătește camera pentru un prieten"
+            "Paul pregătește camera pentru un prieten",
+            "Paul pregătește o cameră pentru un prieten",
+            "Pregătește camera pentru un prieten"
           ],
+          "format": "full",
           "explanation": "Это дано в начале."
         },
         {
@@ -5956,8 +6055,11 @@
             "niște scaune",
             "Scaune",
             "De niște scaune",
-            "Mai are nevoie de niște scaune"
+            "Mai are nevoie de niște scaune",
+            "Paul mai are nevoie de niște scaune",
+            "Are nevoie de niște scaune"
           ],
+          "format": "full",
           "explanation": "Нужны стулья."
         },
         {
@@ -5965,8 +6067,12 @@
           "answers": [
             "lângă pat",
             "Pune geanta lângă pat",
-            "O pune lângă pat"
+            "O pune lângă pat",
+            "Prietenul pune geanta lângă pat",
+            "Oaspetele pune geanta lângă pat",
+            "Pune geanta lângă pat în apartamentul mic"
           ],
+          "format": "full",
           "explanation": "Место указано в конце."
         }
       ]
@@ -6803,7 +6909,7 @@
         "familyId": "G.A1.06.model-2",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: ___ este pe masă. Перевод: Книга на столе.",
+        "prompt": "Вы уже говорили о книге. Скажите, что она на столе. Впишите пропущенное существительное с определённым артиклем: ___ este pe masă.",
         "answers": [
           "Cartea"
         ],
@@ -6851,7 +6957,7 @@
         "familyId": "G.A1.06.model-2",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: ___ este aici. Перевод: Мальчик здесь.",
+        "prompt": "Вы ищете знакомого мальчика. Скажите, что он здесь. Впишите пропущенное существительное с определённым артиклем: ___ este aici.",
         "answers": [
           "Băiatul"
         ],
@@ -6864,7 +6970,7 @@
         "familyId": "G.A1.06.model-1",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: ___ este mică. Перевод: Дом маленький.",
+        "prompt": "Вы обсуждаете дом на фотографии. Скажите, что он маленький. Впишите пропущенное существительное с определённым артиклем: ___ este mică.",
         "answers": [
           "Casa"
         ],
@@ -6893,7 +6999,7 @@
         "familyId": "G.A1.06.model-1",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: ___ sunt albe. Перевод: Стулья белые.",
+        "prompt": "Вы обсуждаете стулья на фотографии. Скажите, что они белые. Впишите пропущенное существительное с определённым артиклем: ___ sunt albe.",
         "answers": [
           "Scaunele"
         ],
@@ -6906,7 +7012,7 @@
         "familyId": "G.A1.06.model-1",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: ___ sunt acasă. Перевод: Дети дома.",
+        "prompt": "Вы знаете, о чьих детях идёт речь. Скажите, что они дома. Впишите пропущенное существительное с определённым артиклем: ___ sunt acasă.",
         "answers": [
           "Copiii"
         ],
@@ -6919,7 +7025,7 @@
         "familyId": "G.A1.06.model-2",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: Unde este ___? Перевод: Где телефон?",
+        "prompt": "Вы спрашиваете про телефон, который только что лежал на столе. Впишите пропущенное существительное с определённым артиклем: Unde este ___?",
         "answers": [
           "telefonul"
         ],
@@ -6948,7 +7054,7 @@
         "familyId": "G.A1.06.repair-1",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: o cartea",
+        "prompt": "Исправьте группу, сохранив значение «какая-то книга»: o cartea.",
         "answers": [
           "o carte"
         ],
@@ -7354,8 +7460,10 @@
           "answers": [
             "pe masă",
             "Cartea este pe masă",
-            "Cartea e pe masă"
+            "Cartea e pe masă",
+            "Este pe masă"
           ],
+          "format": "full",
           "explanation": "Cartea este pe masă."
         },
         {
@@ -7363,8 +7471,10 @@
           "answers": [
             "în geantă",
             "Caietul este în geantă",
-            "Caietul e în geantă"
+            "Caietul e în geantă",
+            "Este în geantă"
           ],
+          "format": "full",
           "explanation": "Это указано прямо."
         },
         {
@@ -7372,8 +7482,12 @@
           "answers": [
             "profesorul de română",
             "Pe profesorul de română",
-            "Îl caută pe profesorul de română"
+            "Îl caută pe profesorul de română",
+            "Copiii îl caută pe profesorul de română",
+            "Copiii caută profesorul de română",
+            "Copiii întreabă unde este profesorul de română"
           ],
+          "format": "full",
           "explanation": "Они спрашивают, где преподаватель."
         }
       ],
@@ -7387,8 +7501,12 @@
             "La al treilea etaj",
             "La etajul 3",
             "3",
-            "Camera este la etajul trei"
+            "Camera este la etajul trei",
+            "Camera este la etajul 3",
+            "Camera este la al treilea etaj",
+            "Este la etajul trei"
           ],
+          "format": "full",
           "explanation": "Etajul trei."
         },
         {
@@ -7398,6 +7516,7 @@
             "Scaunele sunt lângă fereastră",
             "Sunt lângă fereastră"
           ],
+          "format": "full",
           "explanation": "Они у окна."
         },
         {
@@ -7405,8 +7524,12 @@
           "answers": [
             "valiza",
             "O valiză",
-            "Lasă valiza lângă pat"
+            "Lasă valiza lângă pat",
+            "Bărbatul lasă valiza lângă pat",
+            "Oaspetele lasă valiza lângă pat",
+            "Lasă valiza"
           ],
+          "format": "full",
           "explanation": "Названа valiza."
         }
       ]
@@ -8747,8 +8870,11 @@
           "answers": [
             "albă",
             "O cămașă albă",
-            "Ana caută o cămașă albă"
+            "Ana caută o cămașă albă",
+            "Ana are nevoie de o cămașă albă",
+            "Cămașa este albă"
           ],
+          "format": "full",
           "explanation": "Она ищет белую."
         },
         {
@@ -8756,8 +8882,12 @@
           "answers": [
             "sora ei",
             "Pentru sora ei",
-            "Pentru sora Anei"
+            "Pentru sora Anei",
+            "Cămașa mică este pentru sora ei",
+            "Cămașa mică este pentru sora Anei",
+            "Este pentru sora ei"
           ],
+          "format": "full",
           "explanation": "Для сестры."
         },
         {
@@ -8765,8 +8895,10 @@
           "answers": [
             "mare",
             "O cămașă mare",
-            "Are nevoie de o cămașă mare"
+            "Are nevoie de o cămașă mare",
+            "Ana are nevoie de o cămașă mare"
           ],
+          "format": "full",
           "explanation": "Ей нужна большая."
         }
       ],
@@ -8776,8 +8908,11 @@
           "answers": [
             "mică",
             "Bucătăria este mică",
-            "Bucătăria e mică"
+            "Bucătăria e mică",
+            "Bucătăria este mică, dar luminoasă",
+            "Este mică"
           ],
+          "format": "full",
           "explanation": "Bucătăria este mică."
         },
         {
@@ -8786,18 +8921,24 @@
             "două căni",
             "Două căni albe",
             "Cănile",
-            "Pe masă sunt două căni albe"
+            "Pe masă sunt două căni albe",
+            "Cănile sunt albe",
+            "Două căni sunt albe"
           ],
+          "format": "full",
           "explanation": "Две чашки."
         },
         {
           "prompt": "Сколько новых стульев?",
           "answers": [
             "două",
-            "Două scaune noi",
+            "două scaune noi",
             "2",
             "2 scaune"
           ],
+          "frames": [
+              "Paul are {}."
+            ],
           "explanation": "Două scaune noi."
         }
       ]
@@ -10022,8 +10163,14 @@
           "answers": [
             "mare",
             "O geantă mare",
-            "Ana vrea geanta mare"
+            "Ana vrea geanta mare",
+            "geanta mare",
+            "Vreau geanta mare",
+            "Vreau geanta mare pentru călătorie",
+            "Ana vrea o geantă mare",
+            "Vrea geanta mare"
           ],
+          "format": "full",
           "explanation": "Она выбирает большую."
         },
         {
@@ -10031,8 +10178,11 @@
           "answers": [
             "albastre",
             "Sunt albastre",
-            "Cele două modele sunt albastre"
+            "Cele două modele sunt albastre",
+            "Aceste genți sunt albastre",
+            "Gențile sunt albastre"
           ],
+          "format": "full",
           "explanation": "Продавец это говорит."
         },
         {
@@ -10041,8 +10191,11 @@
             "neagră",
             "Geanta neagră",
             "Este neagră",
-            "Cea mai scumpă este neagră"
+            "Cea mai scumpă este neagră",
+            "Acea geantă neagră este mai scumpă",
+            "Geanta mai scumpă este neagră"
           ],
+          "format": "full",
           "explanation": "Acea geantă neagră."
         }
       ],
@@ -10052,8 +10205,11 @@
           "answers": [
             "București",
             "Despre București",
-            "Ghidul este despre București"
+            "Ghidul este despre București",
+            "Ghidul acesta este despre București",
+            "Este despre București"
           ],
+          "format": "full",
           "explanation": "В реплике «Ghidul acesta este despre București» после despre назван город — București."
         },
         {
@@ -10061,8 +10217,11 @@
           "answers": [
             "despre București",
             "Ghidul despre București",
-            "Pe cel despre București"
+            "Pe cel despre București",
+            "Profesoara cere ghidul despre București",
+            "Cere ghidul despre București"
           ],
+          "format": "full",
           "explanation": "Преподавательница просит путеводитель по Бухаресту: в ответе можно назвать сам путеводитель или только его тему, despre București."
         },
         {
@@ -10070,8 +10229,12 @@
           "answers": [
             "o hartă",
             "O hartă nouă",
-            "Paul arată o hartă"
+            "Paul arată o hartă",
+            "Paul arată o hartă nouă",
+            "Arată o hartă",
+            "Această hartă este nouă"
           ],
+          "format": "full",
           "explanation": "Он показывает новую карту."
         }
       ]
@@ -11074,7 +11237,7 @@
         "familyId": "G.A1.09.apply-2",
         "mode": "practice",
         "kind": "transform",
-        "prompt": "Вставьте «её»: «scaunele ...».",
+        "prompt": "Вставьте неизменяемую форму со значением «её»: «scaunele ...».",
         "answers": [
           "ei"
         ],
@@ -11170,7 +11333,7 @@
         "familyId": "G.A1.09.read-evidence-3",
         "mode": "control",
         "kind": "choice",
-        "prompt": "В «cărțile dumneavoastră» какое слово обозначает вежливого владельца?",
+        "prompt": "Вы говорите владельцу книг «Ваши книги». Чем дополнить «cărțile ___» при вежливом обращении?",
         "answers": [
           "dumneavoastră"
         ],
@@ -11201,7 +11364,7 @@
         "familyId": "G.A1.09.transfer.third-person-reference-under-contrast",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "В записке только два владельца: Ana и Dan. Книга принадлежит Ana, не Dan. Завершите «Cartea ... este aici» короткой формой третьего лица.",
+        "prompt": "В записке только два владельца: Ana и Dan. Книга принадлежит Ане, а не Дану. Завершите «Cartea ... este aici» коротким неизменяемым словом со значением «её».",
         "answers": [
           "ei"
         ],
@@ -11310,8 +11473,11 @@
           "answers": [
             "în geantă",
             "Biletul este în geantă",
-            "Biletul Anei este în geantă"
+            "Biletul Anei este în geantă",
+            "Biletul meu este în geantă",
+            "Este în geantă"
           ],
+          "format": "full",
           "explanation": "Она говорит biletul meu este în geantă."
         },
         {
@@ -11319,8 +11485,12 @@
           "answers": [
             "pe masă",
             "Telefonul este pe masă",
-            "Telefonul ei este pe masă"
+            "Telefonul ei este pe masă",
+            "Telefonul meu este pe masă",
+            "Telefonul Anei este pe masă",
+            "Este pe masă"
           ],
+          "format": "full",
           "explanation": "Место указано."
         },
         {
@@ -11329,8 +11499,10 @@
             "cheile lui",
             "Cheile",
             "Paul își caută cheile",
-            "Paul caută cheile lui"
+            "Paul caută cheile lui",
+            "Paul caută cheile"
           ],
+          "format": "full",
           "explanation": "Он ищет ключи."
         }
       ],
@@ -11341,8 +11513,11 @@
             "Paul",
             "Al lui Paul",
             "Caietul lui Paul",
-            "Caietul lui Paul este acasă"
+            "Caietul lui Paul este acasă",
+            "Paul spune că are caietul acasă",
+            "Este al lui Paul"
           ],
+          "format": "full",
           "explanation": "Paul говорит caietul meu."
         },
         {
@@ -11352,6 +11527,7 @@
             "Pun cărțile pe masă",
             "Colegii pun cărțile pe masă"
           ],
+          "format": "full",
           "explanation": "Это ответ на вопрос."
         },
         {
@@ -11359,8 +11535,11 @@
           "answers": [
             "Paul",
             "Al lui Paul",
-            "Pixul este al lui Paul"
+            "Pixul este al lui Paul",
+            "Pixul lui Paul",
+            "Este al lui Paul"
           ],
+          "format": "full",
           "explanation": "Он подтверждает."
         }
       ]
@@ -12307,7 +12486,7 @@
         "familyId": "G.A1.10.practice.somn-tu",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Однокурсник спит днём. Вставьте форму a dormi: «Tu ___ ziua».",
+        "prompt": "Однокурсник спит днём. Дополните «Tu ___ ziua» формой того же глагола, что в «Noi dormim noaptea».",
         "answers": [
           "dormi"
         ],
@@ -12754,10 +12933,11 @@
         "kind": "transform",
         "prompt": "Перепишите отрицательным вопросом «Voi lucrați aici».",
         "answers": [
-          "Voi nu lucrați aici?"
+          "Voi nu lucrați aici?",
+          "Nu lucrați aici?"
         ],
-        "explanation": "В Voi nu lucrați aici? частица nu стоит сразу перед lucrați. Обращение Voi и форма lucrați сохраняются. В письменной речи вопрос показывает знак в конце.",
-        "hint": "Сохраните обращение voi и форму a lucra. Где должна стоять частица отрицания в вопросе?",
+        "explanation": "В Voi nu lucrați aici? частица nu стоит сразу перед lucrați. Форма lucrați сохраняется и сама передаёт лицо, поэтому явное Voi допустимо, но не обязательно. В письменной речи вопрос показывает знак в конце.",
+        "hint": "Сохраните форму a lucra: лицо передаёт глагол, явное voi можно оставить или опустить. Где должна стоять частица отрицания в вопросе?",
         "punctuationSensitive": true
       },
       {
@@ -12944,7 +13124,8 @@
         "kind": "transform",
         "prompt": "Вы проверяете, не живёт ли незнакомая соседка здесь. Из «Locuiți aici» составьте отрицательный вопрос, сохранив вежливую форму.",
         "answers": [
-          "Nu locuiți aici?"
+          "Nu locuiți aici?",
+          "Dumneavoastră nu locuiți aici?"
         ],
         "explanation": "Nu locuiți aici? означает «Вы здесь не живёте?». Locuiți остаётся вежливой формой обращения к соседке. Nu ставим перед ней, а вопрос на письме отмечаем знаком в конце.",
         "hint": "Форма вежливого обращения уже дана. Добавьте частицу отрицания и оформите фразу как вопрос.",
@@ -13068,8 +13249,13 @@
             "la un hotel",
             "La hotel",
             "Lucrează la un hotel",
-            "La recepția unui hotel"
+            "La recepția unui hotel",
+            "Lucrez la un hotel",
+            "Povestitorul lucrează la un hotel",
+            "la recepție",
+            "Dimineața lucrez la recepție"
           ],
+          "format": "full",
           "explanation": "Это сказано в начале."
         },
         {
@@ -13077,8 +13263,11 @@
           "answers": [
             "seara",
             "Colega lucrează seara",
-            "Ea lucrează seara"
+            "Ea lucrează seara",
+            "Colega mea lucrează seara",
+            "Lucrează seara"
           ],
+          "format": "full",
           "explanation": "Она работает вечером."
         },
         {
@@ -13086,8 +13275,12 @@
           "answers": [
             "duminica",
             "Duminică",
-            "Nu lucrează duminica"
+            "Nu lucrează duminica",
+            "Nu lucrăm duminica",
+            "Noi nu lucrăm duminica",
+            "Ei nu lucrează duminica"
           ],
+          "format": "full",
           "explanation": "Отрицание прямо указывает день."
         }
       ],
@@ -13100,6 +13293,7 @@
             "Locuiesc în Brașov",
             "Paul și Irina locuiesc în Brașov"
           ],
+          "format": "full",
           "explanation": "Locuiesc în Brașov."
         },
         {
@@ -13109,6 +13303,7 @@
             "Irina lucrează acasă",
             "Acasă lucrează Irina"
           ],
+          "format": "full",
           "explanation": "Названо явно."
         },
         {
@@ -13118,8 +13313,11 @@
             "La trei",
             "La ora 3",
             "La 3",
-            "Irina are o pauză la ora trei"
+            "Irina are o pauză la ora trei",
+            "Are o pauză la ora trei",
+            "Irina are o pauză la ora 3"
           ],
+          "format": "full",
           "explanation": "Время дано прямо."
         }
       ]
@@ -14253,7 +14451,7 @@
         "familyId": "G.A1.11.model-1",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: Eu ___ o cafea. Перевод: Я готовлю кофе.",
+        "prompt": "Вставьте форму a face для eu: Eu ___ o cafea. Перевод: Я готовлю кофе.",
         "answers": [
           "fac"
         ],
@@ -14315,7 +14513,7 @@
         "mode": "practice",
         "kind": "gap",
         "context": "La gară, sora mea ___ panoul din hol. Noi ___ panoul de pe peron.",
-        "prompt": "Обе группы видят табло. Впишите a vedea («видеть») в каждую фразу. Запишите ответы по порядку через запятую.",
+        "prompt": "Моя сестра видит табло в холле, а мы видим табло на платформе. Впишите a vedea («видеть») в каждую фразу. Запишите ответы по порядку через запятую.",
         "translation": "На вокзале моя сестра ___ табло в зале. Мы ___ табло на платформе.",
         "answers": [
           "vede, vedem",
@@ -14735,7 +14933,7 @@
         "familyId": "G.A1.11.retention.lectura-aplicata",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Radu идёт на занятие. Дополните «Radu ___ la curs» формой a merge.",
+        "prompt": "Radu идёт на занятие. Дополните «Radu ___ la curs» формой того же глагола, что в «Noi mergem la curs».",
         "answers": [
           "merge"
         ],
@@ -14818,8 +15016,12 @@
           "answers": [
             "la piață",
             "Merge la piață",
-            "Ana merge la piață"
+            "Ana merge la piață",
+            "Merge la piață pe jos",
+            "Ana merge la piață pe jos",
+            "Apoi merge la piață pe jos"
           ],
+          "format": "full",
           "explanation": "Утром Ана идёт на рынок: после кофе в записи звучит merge la piață."
         },
         {
@@ -14827,8 +15029,12 @@
           "answers": [
             "cu autobuzul",
             "Ia autobuzul",
-            "Paul merge cu autobuzul"
+            "Paul merge cu autobuzul",
+            "Merge cu autobuzul.",
+            "Paul merge la gară cu autobuzul",
+            "Merge la gară cu autobuzul"
           ],
+          "format": "full",
           "explanation": "Способ указан."
         },
         {
@@ -14836,8 +15042,11 @@
           "answers": [
             "Brașov",
             "Pentru Brașov",
-            "Biletul este pentru Brașov"
+            "Biletul este pentru Brașov",
+            "El ia un bilet pentru Brașov",
+            "Este pentru Brașov"
           ],
+          "format": "full",
           "explanation": "Билет для Brașov."
         }
       ],
@@ -14847,8 +15056,11 @@
           "answers": [
             "cu metroul",
             "Merg cu metroul",
-            "Iau metroul"
+            "Iau metroul",
+            "Irina și Dan merg la curs cu metroul",
+            "Merg la curs cu metroul"
           ],
+          "format": "full",
           "explanation": "Метро указано в начале."
         },
         {
@@ -14856,8 +15068,10 @@
           "answers": [
             "o listă de întrebări",
             "Lista de întrebări",
-            "Face o listă de întrebări"
+            "Face o listă de întrebări",
+            "Irina face o listă de întrebări"
           ],
+          "format": "full",
           "explanation": "Это её действие."
         },
         {
@@ -14865,8 +15079,11 @@
           "answers": [
             "o salată",
             "Dan face o salată",
-            "Pregătește o salată"
+            "Pregătește o salată",
+            "Face o salată",
+            "Dan face o salată și pune două farfurii pe masă pentru amândoi"
           ],
+          "format": "full",
           "explanation": "В конце Дан готовит салат. В записи звучит Dan face o salată. Затем он ставит на стол две тарелки."
         }
       ]
@@ -15795,9 +16012,10 @@
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Eu spăl o ___. Перевод: Я мою чашку.",
         "answers": [
-          "cană"
+          "cană",
+          "ceașcă"
         ],
-        "explanation": "O cană называет чашку, то есть предмет, который моет говорящий. Для этого смысла достаточно spăl и названия вещи. В пропуск после o входит только cană.",
+        "explanation": "O cană называет чашку, то есть предмет, который моет говорящий. Для этого смысла достаточно spăl и названия вещи. В пропуск после o входит cană или ceașcă.",
         "hint": "В пропуске нужен предмет после o. Вспомните слово для сосуда, из которого пьют."
       },
       {
@@ -16178,8 +16396,13 @@
             "La ora șapte",
             "La 7",
             "La ora 7",
-            "Paul se trezește la șapte"
+            "Paul se trezește la șapte",
+            "Mă trezesc la șapte",
+            "De obicei mă trezesc la șapte",
+            "Se trezește la șapte",
+            "Paul se trezește de obicei la șapte"
           ],
+          "format": "full",
           "explanation": "Он сообщает семь."
         },
         {
@@ -16187,8 +16410,12 @@
           "answers": [
             "lucrează seara",
             "Pentru că lucrează seara",
-            "Fiindcă lucrează seara"
+            "Fiindcă lucrează seara",
+            "Ana lucrează seara",
+            "Ana se trezește la opt, pentru că lucrează seara",
+            "Ana se trezește la opt pentru că lucrează seara"
           ],
+          "format": "full",
           "explanation": "Это объяснение в тексте."
         },
         {
@@ -16196,8 +16423,11 @@
           "answers": [
             "în weekend",
             "În weekend se trezesc mai târziu",
-            "La sfârșit de săptămână"
+            "La sfârșit de săptămână",
+            "În weekend ne trezim mai târziu",
+            "Se trezesc mai târziu în weekend"
           ],
+          "format": "full",
           "explanation": "Указано прямо."
         }
       ],
@@ -16209,8 +16439,13 @@
             "La 6:30",
             "6:30",
             "06:30",
-            "La ora șase și jumătate"
+            "La ora șase și jumătate",
+            "Ei se trezesc la șase și jumătate",
+            "Se trezesc la șase și jumătate",
+            "Se trezesc la 6:30",
+            "Ei se trezesc la 6:30"
           ],
+          "format": "full",
           "explanation": "Шесть тридцать."
         },
         {
@@ -16220,6 +16455,7 @@
             "Irina se spală prima",
             "Prima se spală Irina"
           ],
+          "format": "full",
           "explanation": "Она первая."
         },
         {
@@ -16229,6 +16465,7 @@
             "Dan pregătește cafeaua",
             "Dan face cafeaua"
           ],
+          "format": "full",
           "explanation": "Действие названо."
         }
       ]
@@ -17144,7 +17381,8 @@
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Geanta este ___ ușă. Перевод: Сумка рядом с дверью.",
         "answers": [
-          "lângă"
+          "lângă",
+          "aproape de"
         ],
         "explanation": "Lângă ușă означает «рядом с дверью». Предлог lângă перед ușă указывает место сумки по соседству с дверью. Geanta уже стоит в начале как известный предмет.",
         "hint": "Дверь нужна как ориентир. Выберите предлог для положения рядом с предметом."
@@ -17288,10 +17526,11 @@
         "kind": "transform",
         "prompt": "Составьте фразу из «geanta / lângă ușă / este».",
         "answers": [
-          "Geanta este lângă ușă."
+          "Geanta este lângă ușă.",
+          "Lângă ușă este geanta."
         ],
-        "explanation": "Geanta называет известную сумку, поэтому в этой фразе ставим это слово первым. За ним следует este, а группа lângă ușă сообщает, где сумка находится.",
-        "hint": "Начните с уже названной сумки, затем поставьте глагол и закончите ориентиром у двери."
+        "explanation": "Geanta называет известную сумку, поэтому естественно начать с неё: Geanta este lângă ușă. Можно начать и с места: Lângă ușă este geanta. Глагол este стоит между частями.",
+        "hint": "Начните с уже названной сумки или с места у двери. Глагол поставьте так, чтобы он связал сумку и ориентир."
       },
       {
         "id": "G.A1.13.control.01",
@@ -17331,9 +17570,10 @@
         "kind": "transform",
         "prompt": "Перестройте, вводя новый предмет с места: «O carte este pe birou».",
         "answers": [
-          "Pe birou este o carte"
+          "Pe birou este o carte",
+          "Pe birou e o carte"
         ],
-        "explanation": "Pe birou este o carte начинается с места. После este появляется o carte, то есть одна книга, о которой сообщают впервые. При перестановке сохраните форму este из исходной фразы.",
+        "explanation": "Pe birou este o carte начинается с места. После este появляется o carte, то есть одна книга, о которой сообщают впервые. Здесь подходят este и e.",
         "hint": "Поставьте место первым. После глагола сообщите, что там находится одна книга."
       },
       {
@@ -17512,18 +17752,23 @@
           "answers": [
             "în geantă",
             "Cheia este în geantă",
-            "Cheia e în geantă"
+            "Cheia e în geantă",
+            "Este în geantă"
           ],
+          "format": "full",
           "explanation": "Место указано явно."
         },
         {
           "prompt": "Сколько стульев у двери?",
           "answers": [
             "două",
-            "Două scaune",
+            "două scaune",
             "2",
             "2 scaune"
           ],
+          "frames": [
+              "Lângă ușă sunt {}."
+            ],
           "explanation": "Два стула."
         },
         {
@@ -17531,29 +17776,39 @@
           "answers": [
             "la curs",
             "Ana este la curs",
-            "Ana e la curs"
+            "Ana e la curs",
+            "Este la curs"
           ],
+          "format": "full",
           "explanation": "Она на занятии."
         }
       ],
       "transferQuestions": [
         {
-          "prompt": "Где сумка в начале поиска?",
+          "prompt": "Где чемодан в начале поиска?",
           "answers": [
             "în hol",
             "În hol, lângă lift",
             "Lângă lift",
-            "Valiza este în hol"
+            "Valiza este în hol",
+            "Valiza este în hol, lângă lift",
+            "Este în hol, lângă lift",
+            "Este în hol"
           ],
+          "format": "full",
           "explanation": "Ресепшионист называет холл."
         },
         {
-          "prompt": "Какого цвета сумка Irina?",
+          "prompt": "Какого цвета чемодан Ирины?",
           "answers": [
             "albastră",
             "Valiza ei este albastră",
-            "Valiza e albastră"
+            "Valiza e albastră",
+            "Valiza este albastră",
+            "Valiza Irinei este albastră",
+            "Este albastră"
           ],
+          "format": "full",
           "explanation": "Её чемодан синий."
         },
         {
@@ -17561,8 +17816,11 @@
           "answers": [
             "un ghid",
             "Un ghid despre oraș",
-            "Pe scaun este un ghid"
+            "Pe scaun este un ghid",
+            "Pe scaun este un ghid despre oraș",
+            "Este un ghid despre oraș"
           ],
+          "format": "full",
           "explanation": "На стуле лежит путеводитель по городу."
         }
       ]
@@ -18258,9 +18516,11 @@
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Merg ___ gară. Перевод: Я направляюсь в сторону вокзала.",
         "answers": [
-          "spre"
+          "spre",
+          "către",
+          "înspre"
         ],
-        "explanation": "В Merg spre gară вокзал служит ориентиром для направления движения. В этом упражнении впишите предлог spre.",
+        "explanation": "В Merg spre gară вокзал служит ориентиром для направления движения. В этом упражнении впишите spre, către или înspre.",
         "hint": "Подумайте, какой предлог задаёт сторону движения без указания, где человек остановится."
       },
       {
@@ -18426,7 +18686,9 @@
         "kind": "transform",
         "prompt": "Замените цель на общее направление: «Merg la gară».",
         "answers": [
-          "Merg spre gară"
+          "Merg spre gară",
+          "Merg către gară",
+          "Merg înspre gară"
         ],
         "explanation": "Ответ по образцу главы — Merg spre gară. Вокзал задаёт направление движения. Где человек остановится, из фразы неизвестно.",
         "hint": "Оставьте глагол и вокзал. Замените предлог цели предлогом, обозначающим сторону движения."
@@ -18480,7 +18742,7 @@
         "familyId": "G.A1.14.restructure-2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Преобразуйте «Sunt în magazin» в вход внутрь с Intru.",
+        "prompt": "Вы уже умеете сказать «Sunt în magazin». Теперь скажите, что входите в магазин. Начните с Intru.",
         "answers": [
           "Intru în magazin"
         ],
@@ -18663,8 +18925,11 @@
           "answers": [
             "de la curs",
             "Paul pleacă de la curs",
-            "Pleacă de la curs"
+            "Pleacă de la curs",
+            "Paul merge de la curs la gară",
+            "Paul pornește de la curs"
           ],
+          "format": "full",
           "explanation": "Это начало сценария."
         },
         {
@@ -18672,8 +18937,14 @@
           "answers": [
             "cu autobuzul",
             "Ia autobuzul",
-            "Paul merge cu autobuzul"
+            "Paul merge cu autobuzul",
+            "autobuzul",
+            "Ia autobuzul spre centru",
+            "Paul ia autobuzul spre centru",
+            "Apoi ia autobuzul spre centru",
+            "Paul merge spre centru cu autobuzul"
           ],
+          "format": "full",
           "explanation": "Он берёт автобус."
         },
         {
@@ -18681,8 +18952,12 @@
           "answers": [
             "lângă intrare",
             "Lângă intrarea în gară",
-            "Se întâlnesc lângă intrare"
+            "Se întâlnesc lângă intrare",
+            "Ana îl întâlnește lângă intrare",
+            "Paul se întâlnește cu Ana lângă intrare",
+            "Ana vine din parc și îl întâlnește lângă intrare"
           ],
+          "format": "full",
           "explanation": "Ориентир указан."
         }
       ],
@@ -18694,6 +18969,7 @@
             "Vrea să meargă la muzeu",
             "Irina vrea să meargă la muzeu"
           ],
+          "format": "full",
           "explanation": "Её цель названа."
         },
         {
@@ -18701,8 +18977,11 @@
           "answers": [
             "pe jos",
             "Merge pe jos",
-            "Irina merge pe jos"
+            "Irina merge pe jos",
+            "Irina merge pe jos spre parc",
+            "Merge pe jos spre parc"
           ],
+          "format": "full",
           "explanation": "Она идёт пешком."
         },
         {
@@ -18710,8 +18989,12 @@
           "answers": [
             "cu metroul",
             "Se întoarce cu metroul",
-            "Ia metroul"
+            "Ia metroul",
+            "Irina se întoarce cu metroul",
+            "Irina vine de la muzeu cu metroul",
+            "Vine cu metroul"
           ],
+          "format": "full",
           "explanation": "После посещения музея Ирина едет на метро."
         }
       ]
@@ -20042,11 +20325,14 @@
           "prompt": "Сколько килограммов яблок?",
           "answers": [
             "două",
-            "Două kilograme",
-            "Două kilograme de mere",
+            "două kilograme",
+            "două kilograme de mere",
             "2",
             "2 kg"
           ],
+          "frames": [
+              "Ana cere {}."
+            ],
           "explanation": "Количество явно дано."
         },
         {
@@ -20055,8 +20341,14 @@
             "opt lei",
             "8 lei",
             "Opt lei kilogramul",
-            "Costă opt lei"
+            "Costă opt lei",
+            "Un kilogram de roșii costă opt lei",
+            "Kilogramul de roșii costă opt lei",
+            "Roșiile costă opt lei kilogramul",
+            "Roșiile opt lei kilogramul",
+            "Costă 8 lei"
           ],
+          "format": "full",
           "explanation": "Учебная цена 8."
         },
         {
@@ -20066,8 +20358,11 @@
             "28 de lei",
             "28 lei",
             "28",
-            "Ana plătește douăzeci și opt de lei"
+            "Ana plătește douăzeci și opt de lei",
+            "Ana plătește 28 de lei",
+            "Plătește douăzeci și opt de lei"
           ],
+          "format": "full",
           "explanation": "Сумма названа."
         }
       ],
@@ -20076,21 +20371,27 @@
           "prompt": "Сколько стаканов нужно?",
           "answers": [
             "șase",
-            "Șase pahare",
+            "șase pahare",
             "6",
             "6 pahare"
           ],
+          "frames": [
+              "Paul are nevoie de {}."
+            ],
           "explanation": "Список содержит шесть."
         },
         {
           "prompt": "Сколько бутылок воды берёт?",
           "answers": [
             "două",
-            "Două sticle",
-            "Două sticle de apă",
+            "două sticle",
+            "două sticle de apă",
             "2",
             "2 sticle"
           ],
+          "frames": [
+              "Paul ia {}."
+            ],
           "explanation": "Две бутылки."
         },
         {
@@ -20100,8 +20401,11 @@
             "30 de lei",
             "30 lei",
             "30",
-            "Setul costă treizeci de lei"
+            "Setul costă treizeci de lei",
+            "Setul costă 30 de lei",
+            "Costă treizeci de lei"
           ],
+          "format": "full",
           "explanation": "Учебная цена дана прямо."
         }
       ]
@@ -20924,7 +21228,7 @@
         "familyId": "G.A1.16.model-2",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: Lucrez ___. Перевод: Я работаю по понедельникам.",
+        "prompt": "Запишите день недели одним словом с определённым артиклем: Lucrez ___. Перевод: Я работаю по понедельникам.",
         "answers": [
           "lunea"
         ],
@@ -20965,7 +21269,8 @@
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Este șapte și ___. Перевод: Семь тридцать.",
         "answers": [
-          "jumătate"
+          "jumătate",
+          "treizeci"
         ],
         "explanation": "Este șapte și jumătate означает 07:30 или 19:30 по контексту. Jumătate задаёт полчаса после семи. Часть суток в этом предложении не указана.",
         "hint": "После названного часа прошло 30 минут. Выберите слово для половины часа."
@@ -20978,7 +21283,8 @@
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Lucrez de la opt ___ zece. Перевод: Я работаю с восьми до десяти.",
         "answers": [
-          "la"
+          "la",
+          "până la"
         ],
         "explanation": "Lucrez de la opt la zece — «Я работаю с восьми до десяти». De la opt отмечает начало, а la zece показывает конец того же интервала.",
         "hint": "Начало интервала уже введено. Подставьте слово, которым модель часов работы отмечает конец."
@@ -21028,7 +21334,8 @@
         "kind": "transform",
         "prompt": "Запишите 07:30 словами, начиная с șapte.",
         "answers": [
-          "șapte și jumătate"
+          "șapte și jumătate",
+          "șapte și treizeci"
         ],
         "explanation": "Șapte și jumătate передаёт семь часов и ещё тридцать минут, то есть 07:30. Сначала ставим начавшийся час, после și называем половину часа.",
         "hint": "Отсчитайте, сколько минут после семи показывает запись. Сложите час и долю часа через союз."
@@ -21067,7 +21374,8 @@
         "kind": "transform",
         "prompt": "Составьте время встречи 14:15 по цифровой модели с la.",
         "answers": [
-          "la 14:15"
+          "la 14:15",
+          "la ora 14:15"
         ],
         "explanation": "La 14:15 означает «в 14:15». В сообщениях la можно поставить сразу перед цифровым временем. Условие просит сохранить часы и минуты цифрами.",
         "hint": "Сохраните цифры и двоеточие. Перед записью поставьте слово для момента встречи."
@@ -21127,7 +21435,8 @@
         "kind": "transform",
         "prompt": "Объявление: «marți, 09:15». Для устного подтверждения сохраните день и перепишите время словами, начиная с la nouă. Ответ одной группой день + время.",
         "answers": [
-          "marți la nouă și un sfert"
+          "marți la nouă și un sfert",
+          "marți la nouă și cincisprezece"
         ],
         "explanation": "Marți la nouă și un sfert подтверждает вторник и 09:15. Слово la вводит время встречи, а после nouă указана четверть часа.",
         "hint": "Сохраните название вторника, затем к девяти добавьте долю часа, равную пятнадцати минутам."
@@ -21157,7 +21466,8 @@
         "kind": "transform",
         "prompt": "Встреча была в 09:00, её перенесли на четверть часа позже. Запишите новое время словами, начиная с la nouă.",
         "answers": [
-          "la nouă și un sfert"
+          "la nouă și un sfert",
+          "la nouă și cincisprezece"
         ],
         "explanation": "Новое время — 09:15. По-румынски la nouă și un sfert: сначала называем девять часов, затем через și прибавляем четверть, то есть пятнадцать минут.",
         "hint": "Прибавьте к девяти часам пятнадцать минут. Для записи словами используйте знакомую модель с четвертью часа."
@@ -21194,14 +21504,14 @@
         "familyId": "G.A1.16.retention.lectura-aplicata",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Семинар указан как «joi, ora 14.00». Впишите число часов в подтверждение «Vin joi la ora ___», используя цифры.",
+        "prompt": "Семинар указан как «joi, la ora paisprezece». Дополните «Vin joi la ora ___»: запишите время цифрами, с минутами или без.",
         "answers": [
           "14",
           "14.00",
           "14:00"
         ],
         "explanation": "Семинар назначен на 14 часов в четверг. Ожидается 14. Ключ принимает также 14.00 и 14:00: обе цифровые записи обозначают тот же час.",
-        "hint": "Найдите часы слева от точки. Минуты в объявлении нулевые, а день недели уже указан в подтверждении."
+        "hint": "Найдите в объявлении названный час и запишите его цифрами."
       }
     ],
     "writing": {
@@ -21299,8 +21609,15 @@
             "La nouă",
             "Luni la ora nouă",
             "La 9",
-            "9:00"
+            "9:00",
+            "luni, la ora nouă",
+            "Ana are curs luni, la ora nouă",
+            "Ana are curs luni la ora nouă",
+            "Ana are curs la ora nouă",
+            "Cursul începe la ora nouă",
+            "Cursul este la ora nouă"
           ],
+          "format": "full",
           "explanation": "Девять часов."
         },
         {
@@ -21309,18 +21626,31 @@
             "doi iunie",
             "Pe doi iunie",
             "2 iunie",
-            "Pe 2 iunie"
+            "Pe 2 iunie",
+            "două iunie",
+            "pe două iunie",
+            "Întâlnirea este pe doi iunie",
+            "Întâlnirea este pe 2 iunie",
+            "Întâlnirea este pe două iunie",
+            "Ana are o întâlnire pe doi iunie",
+            "Are o întâlnire pe doi iunie",
+            "Este pe doi iunie"
           ],
+          "format": "full",
           "explanation": "Она названа."
         },
         {
           "prompt": "До какого часа может остаться Paul?",
           "answers": [
             "până la trei",
-            "Până la ora trei",
-            "Până la 15:00",
-            "Până la ora 15"
+            "până la ora trei",
+            "până la 15:00",
+            "până la ora 15"
           ],
+          "frames": [
+              "Paul poate sta {}.",
+              "Poate sta {}."
+            ],
           "explanation": "Граница прямо указана."
         }
       ],
@@ -21329,9 +21659,12 @@
           "prompt": "Какие дни предложены?",
           "answers": [
             "miercuri și joi",
-            "Joi și miercuri",
-            "Miercuri sau joi"
+            "joi și miercuri",
+            "miercuri sau joi"
           ],
+          "frames": [
+              "Recepționera propune {}."
+            ],
           "explanation": "Оба дня перечислены."
         },
         {
@@ -21341,6 +21674,7 @@
             "Alege joi",
             "Irina alege joi"
           ],
+          "format": "full",
           "explanation": "Она выбирает четверг."
         },
         {
@@ -21349,8 +21683,15 @@
             "16:30",
             "La 16:30",
             "La șaisprezece și treizeci",
-            "La patru și jumătate după-amiaza"
+            "La patru și jumătate după-amiaza",
+            "șaisprezece și treizeci",
+            "Joi, la șaisprezece și treizeci",
+            "Irina alege ora 16:30",
+            "Alege ora 16:30",
+            "Irina alege ora șaisprezece și treizeci",
+            "Programarea este la 16:30"
           ],
+          "format": "full",
           "explanation": "Вторая предложенная возможность."
         }
       ]
@@ -22331,7 +22672,11 @@
         "answers": [
           "Unde este Maria?",
           "Unde e Maria?",
-          "Unde se află Maria?"
+          "Unde se află Maria?",
+          "Maria unde este?",
+          "Unde-i Maria?",
+          "Maria unde e?",
+          "Maria unde se află?"
         ],
         "explanation": "Unde este Maria?, Unde e Maria? и Unde se află Maria? спрашивают о месте, где находится Мария. E — короткая форма este, а se află передаёт «находится». Все три входят в ключ.",
         "hint": "Замените известное место вопросительным словом и сохраните Марию в вопросе. Для «где находится» подходят разные глагольные варианты из главы.",
@@ -22404,7 +22749,9 @@
         "kind": "transform",
         "prompt": "Записано «Maria locuiește în Cluj». Вы обращаетесь к Maria на tu и спрашиваете место, не повторяя Cluj. Составьте вопрос с unde.",
         "answers": [
-          "Unde locuiești?"
+          "Unde locuiești?",
+          "Unde locuiești tu?",
+          "Tu unde locuiești?"
         ],
         "explanation": "Unde locuiești? — прямой вопрос к Марии на «ты». Из locuiește для «она» переходим к locuiești для «ты», а Unde запрашивает место вместо Cluj.",
         "hint": "Вы разговариваете с Марией, поэтому замените форму «она живёт» на форму «ты живёшь». Город повторять не нужно.",
@@ -22515,6 +22862,7 @@
             "Cursul este lângă parc",
             "Este lângă parc"
           ],
+          "format": "full",
           "explanation": "Paul называет ориентир."
         },
         {
@@ -22524,8 +22872,13 @@
             "La ora nouă",
             "La 9",
             "9:00",
-            "Cursul începe la nouă"
+            "Cursul începe la nouă",
+            "Începe la nouă",
+            "Începe la ora nouă",
+            "Cursul începe la ora nouă",
+            "Cursul începe la 9"
           ],
+          "format": "full",
           "explanation": "Время дано."
         },
         {
@@ -22533,8 +22886,13 @@
           "answers": [
             "lucrează",
             "Pentru că lucrează",
-            "Luni lucrează"
+            "Luni lucrează",
+            "Ana lucrează luni",
+            "Ana nu poate veni luni pentru că lucrează",
+            "Pentru că Ana lucrează",
+            "Pentru că lucrează luni"
           ],
+          "format": "full",
           "explanation": "Она работает."
         }
       ],
@@ -22545,18 +22903,26 @@
             "alb",
             "Modelul alb",
             "Masa albă",
-            "Albă"
+            "Albă",
+            "Modelul este alb",
+            "Masa este albă",
+            "Este alb",
+            "Modelul ales este alb"
           ],
+          "format": "full",
           "explanation": "Modelul alb."
         },
         {
           "prompt": "Сколько стульев в наборе?",
           "answers": [
             "patru",
-            "Patru scaune",
+            "patru scaune",
             "4",
             "4 scaune"
           ],
+          "frames": [
+              "În set sunt {}."
+            ],
           "explanation": "Ответ продавца."
         },
         {
@@ -22564,8 +22930,11 @@
           "answers": [
             "la casă",
             "Poate plăti la casă",
-            "Irina poate plăti la casă"
+            "Irina poate plăti la casă",
+            "casa",
+            "Vânzătorul arată casa"
           ],
+          "format": "full",
           "explanation": "Продавец показывает кассу."
         }
       ]
@@ -23708,9 +24077,10 @@
         "kind": "transform",
         "prompt": "Из «Am nevoie de un bilet» сделайте сообщение о необходимости купить билет. Используйте trebuie, a cumpăra и первое лицо единственного числа.",
         "answers": [
-          "Trebuie să cumpăr un bilet"
+          "Trebuie să cumpăr un bilet",
+          "Trebuie să cumpăr bilet"
         ],
-        "explanation": "Trebuie să cumpăr un bilet сообщает, что говорящий должен купить билет. За trebuie следует действие să cumpăr. Слова un bilet переходят из исходной фразы в ответ.",
+        "explanation": "Trebuie să cumpăr un bilet сообщает, что говорящий должен купить билет. За trebuie следует действие să cumpăr. Слова un bilet переходят из исходной фразы в ответ; принимается и Trebuie să cumpăr bilet без артикля.",
         "hint": "Выразите «нужно» и присоедините действие через să. Для «купить» найдите строку «я» и сохраните название билета."
       },
       {
@@ -23858,8 +24228,12 @@
           "answers": [
             "trebuie să lucreze",
             "Pentru că trebuie să lucreze",
-            "Lucrează sâmbătă"
+            "Lucrează sâmbătă",
+            "Paul trebuie să lucreze",
+            "Paul nu poate veni sâmbătă, pentru că trebuie să lucreze",
+            "Paul nu poate veni sâmbătă pentru că trebuie să lucreze"
           ],
+          "format": "full",
           "explanation": "Необходимость работы."
         },
         {
@@ -23867,8 +24241,11 @@
           "answers": [
             "duminică dimineața",
             "Poate veni duminică dimineața",
-            "Duminică de dimineață"
+            "Duminică de dimineață",
+            "El poate veni duminică dimineața",
+            "Paul poate veni duminică dimineața"
           ],
+          "format": "full",
           "explanation": "Воскресенье утром."
         },
         {
@@ -23876,8 +24253,12 @@
           "answers": [
             "un ghid în română",
             "De un ghid în română",
-            "Un ghid în limba română"
+            "Un ghid în limba română",
+            "Ana are nevoie de un ghid în română",
+            "Are nevoie de un ghid în română",
+            "Ana are nevoie de un ghid în limba română"
           ],
+          "format": "full",
           "explanation": "Нужный предмет указан."
         }
       ],
@@ -23889,6 +24270,7 @@
             "Vrea să vorbească mai mult în română",
             "Irina vrea să vorbească mai mult în română"
           ],
+          "format": "full",
           "explanation": "Её цель названа."
         },
         {
@@ -23896,8 +24278,12 @@
           "answers": [
             "marți",
             "Poate veni marți",
-            "Marți seara"
+            "Marți seara",
+            "Irina poate veni marți",
+            "Vine marți seara",
+            "Irina vine marți seara"
           ],
+          "format": "full",
           "explanation": "Она может во вторник."
         },
         {
@@ -23905,8 +24291,11 @@
           "answers": [
             "adresa sălii",
             "Are nevoie de adresa sălii",
-            "Trebuie să afle adresa sălii"
+            "Trebuie să afle adresa sălii",
+            "Irina are nevoie de adresa sălii",
+            "Irina trebuie să afle adresa sălii"
           ],
+          "format": "full",
           "explanation": "Ей нужен адрес."
         }
       ]
@@ -24827,7 +25216,7 @@
         "familyId": "G.A1.19.model-1",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Вставьте только пропущенный фрагмент: Tu vrei să ___ o cafea? Перевод: Ты хочешь приготовить кофе?",
+        "prompt": "Вставьте только пропущенный фрагмент: Tu vrei să ___ o cafea? Перевод: Ты хочешь приготовить кофе? Используйте a face.",
         "answers": [
           "faci"
         ],
@@ -24879,7 +25268,7 @@
         "familyId": "G.A1.19.repair-1",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: Noi vrem să fac o pauză.",
+        "prompt": "Вся группа хочет сделать перерыв. Исправьте форму после să и запишите всю фразу: Noi vrem să face o pauză.",
         "answers": [
           "Noi vrem să facem o pauză."
         ],
@@ -24905,10 +25294,11 @@
         "kind": "transform",
         "prompt": "Измените eu на noi: «Vreau să merg».",
         "answers": [
-          "Vrem să mergem"
+          "Vrem să mergem",
+          "Noi vrem să mergem"
         ],
-        "explanation": "В Vrem să mergem обе формы обозначают группу с говорящим. Vrem выражает желание, а mergem указывает, кто пойдёт. В ключе реплика дана без явного noi, как в исходной строке.",
-        "hint": "Здесь «мы» и хотим, и идём. Поменяйте оба глагола, сохранив пропуск местоимения, как в исходной фразе."
+        "explanation": "В Vrem să mergem обе формы обозначают группу с говорящим. Vrem выражает желание, а mergem указывает, кто пойдёт. Лицо передают сами глаголы vrem и mergem, поэтому явное noi допустимо, но не обязательно.",
+        "hint": "Здесь «мы» и хотим, и идём. Поменяйте оба глагола, явное noi можно добавить или опустить, потому что лицо передают глаголы."
       },
       {
         "id": "G.A1.19.practice.15",
@@ -24986,7 +25376,7 @@
         "familyId": "G.A1.19.read-evidence-2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Впишите третью форму veni после să: «Ana vrea să ...».",
+        "prompt": "Впишите форму глагола a veni для третьего лица единственного числа после să: «Ana vrea să ...».",
         "answers": [
           "vină"
         ],
@@ -25151,18 +25541,27 @@
           "answers": [
             "o cină",
             "O cină pentru prieteni",
-            "Paul vrea să facă o cină"
+            "Paul vrea să facă o cină",
+            "Paul vrea să facă o cină pentru prieteni",
+            "Vrea să facă o cină pentru prieteni",
+            "Vrea să facă o cină",
+            "Paul vrea să pregătească o cină pentru prieteni"
           ],
+          "format": "full",
           "explanation": "Ужин для друзей."
         },
         {
           "prompt": "Во сколько Ana должна прийти?",
           "answers": [
             "la șase",
-            "La ora șase",
-            "La 6",
-            "La ora 6"
+            "la ora șase",
+            "la 6",
+            "la ora 6"
           ],
+          "frames": [
+              "Ana trebuie să vină {}.",
+              "Trebuie să vină {}."
+            ],
           "explanation": "Шесть часов."
         },
         {
@@ -25170,8 +25569,12 @@
           "answers": [
             "dacă poate să vină",
             "Dacă poate să vină și sora ei",
-            "Dacă sora ei poate veni"
+            "Dacă sora ei poate veni",
+            "Ana întreabă dacă poate să vină și sora ei",
+            "Întreabă dacă poate să vină și sora ei",
+            "Ana întreabă dacă sora ei poate veni"
           ],
+          "format": "full",
           "explanation": "Может ли она прийти."
         }
       ],
@@ -25181,8 +25584,10 @@
           "answers": [
             "un dialog",
             "Să facă un dialog",
-            "Trebuie să facă un dialog"
+            "Trebuie să facă un dialog",
+            "Studenții trebuie să facă un dialog"
           ],
+          "format": "full",
           "explanation": "Нужно сделать диалог."
         },
         {
@@ -25190,8 +25595,11 @@
           "answers": [
             "vânzătorul",
             "Vânzător",
-            "Vrea să fie vânzătorul"
+            "Vrea să fie vânzătorul",
+            "Dan vrea să fie vânzătorul",
+            "Dan vrea să fie vânzător"
           ],
+          "format": "full",
           "explanation": "Он хочет быть продавцом."
         },
         {
@@ -25199,8 +25607,11 @@
           "answers": [
             "o geantă",
             "Despre o geantă",
-            "Dialogul este despre o geantă"
+            "Dialogul este despre o geantă",
+            "Ei trebuie să vorbească despre o geantă",
+            "Trebuie să vorbească despre o geantă"
           ],
+          "format": "full",
           "explanation": "О сумке."
         }
       ]
@@ -26384,9 +26795,10 @@
         "familyId": "G.A1.20.restructure-3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Из «Merg mâine» сделайте явное будущее с voi.",
+        "prompt": "Вы говорите о себе. Передайте «Merg mâine» формой будущего с voi.",
         "answers": [
-          "Voi merge mâine"
+          "Voi merge mâine",
+          "Eu voi merge mâine"
         ],
         "explanation": "В Voi merge mâine слово voi берёт на себя указание будущего и участника. Именно поэтому вместо merg, формы для eu, пишем merge без начального a.",
         "hint": "Кто говорит в исходной строке? Выберите для него слово будущего и замените личную форму «иду» словарной без a."
@@ -26442,7 +26854,8 @@
         "kind": "transform",
         "prompt": "Сначала было лишь желание «Vreau să vin luni». Теперь приезд подтверждён. Сформулируйте явный план через voi, сохранив veni и luni.",
         "answers": [
-          "Voi veni luni"
+          "Voi veni luni",
+          "Eu voi veni luni"
         ],
         "explanation": "В Voi veni luni слово voi относится к говорящему и выражает будущее. Veni стоит без a, а luni сохраняет согласованный день. Фраза сообщает о плане приезда.",
         "hint": "Уберите слово желания. Как показать «я приду» с помощью отдельного слова будущего и готового veni?"
@@ -26537,8 +26950,14 @@
             "la Brașov",
             "Brașov",
             "Merg la Brașov",
-            "Mâine merg la Brașov"
+            "Mâine merg la Brașov",
+            "Mâine o să mergem la Brașov",
+            "O să mergem la Brașov",
+            "Mergem la Brașov",
+            "Mâine vor merge la Brașov",
+            "Vor merge la Brașov"
           ],
+          "format": "full",
           "explanation": "Цель в начале."
         },
         {
@@ -26547,18 +26966,27 @@
             "eu",
             "Povestitorul",
             "Persoana care vorbește",
-            "Eu voi lua biletele"
+            "Eu voi lua biletele",
+            "Eu voi lua biletele online",
+            "Povestitorul va lua biletele",
+            "Povestitorul ia biletele",
+            "Persoana care vorbește va lua biletele"
           ],
+          "format": "full",
           "explanation": "Рассказчик говорит Eu voi lua."
         },
         {
           "prompt": "Во сколько Paul придёт на вокзал?",
           "answers": [
             "la opt",
-            "La ora opt",
-            "La 8",
-            "La ora 8"
+            "la ora opt",
+            "la 8",
+            "la ora 8"
           ],
+          "frames": [
+              "Paul va veni la gară {}.",
+              "Paul va veni {}."
+            ],
           "explanation": "Восемь часов."
         }
       ],
@@ -26568,18 +26996,30 @@
           "answers": [
             "nu",
             "Nu lucrează sâmbătă",
-            "Nu, nu va lucra sâmbătă"
+            "Nu, nu va lucra sâmbătă",
+            "Sâmbătă nu voi lucra",
+            "Nu voi lucra",
+            "Irina nu lucrează sâmbătă",
+            "Irina nu va lucra sâmbătă",
+            "Nu va lucra sâmbătă",
+            "Nu, nu lucrează sâmbătă"
           ],
+          "format": "full",
           "explanation": "Nu voi lucra."
         },
         {
           "prompt": "Во сколько она придёт?",
           "answers": [
             "la ora unsprezece",
-            "La unsprezece",
-            "La 11",
-            "La ora 11"
+            "la unsprezece",
+            "la 11",
+            "la ora 11"
           ],
+          "frames": [
+              "Irina va veni {}.",
+              "Ea va veni {}.",
+              "Irina o să vină {}."
+            ],
           "explanation": "Её время."
         },
         {
@@ -26587,8 +27027,10 @@
           "answers": [
             "Dan",
             "Dan va veni mai târziu",
-            "Dan vine mai târziu"
+            "Dan vine mai târziu",
+            "Dan va veni mai târziu, la douăsprezece"
           ],
+          "format": "full",
           "explanation": "Он придёт в двенадцать."
         }
       ]
@@ -27735,7 +28177,8 @@
         "kind": "transform",
         "prompt": "Фраза «Am citit cartea» не уточняет предел достаточно явно. Добавьте в конец румынское выражение «до конца», начинающееся с până. Запишите всю фразу.",
         "answers": [
-          "Am citit cartea până la capăt"
+          "Am citit cartea până la capăt",
+          "Am citit cartea până la sfârșit"
         ],
         "explanation": "В Am citit cartea până la capăt добавление până la capăt прямо называет предел чтения. Теперь собеседнику ясно, что говорящий дочитал книгу до конца.",
         "hint": "Добавьте после названия книги указание предела. Вспомните сочетание со словом «конец»."
@@ -27765,7 +28208,9 @@
         "kind": "transform",
         "prompt": "Журнал «Ana vine azi» нужно переписать как вчерашний приезд Ana и Paul. Используйте ei, ieri и perfect compus.",
         "answers": [
-          "Ei au venit ieri"
+          "Ei au venit ieri",
+          "Ieri ei au venit",
+          "Ei ieri au venit"
         ],
         "explanation": "В Ei au venit ieri слово ei заменяет имена Аны и Паула, au соответствует группе, а venit обозначает приезд. Ieri переносит событие на вчера.",
         "hint": "После замены имени на «они» подберите оба слова прошедшего и переставьте день на вчера."
@@ -27885,8 +28330,12 @@
           "answers": [
             "la curs",
             "A mers la curs",
-            "Dimineața a mers la curs"
+            "Dimineața a mers la curs",
+            "Am mers la curs",
+            "Dimineața am mers la curs",
+            "Povestitorul a mers la curs"
           ],
+          "format": "full",
           "explanation": "Первое действие после вводной фразы."
         },
         {
@@ -27894,8 +28343,12 @@
           "answers": [
             "la cafenea",
             "La o cafenea",
-            "S-au întâlnit la cafenea"
+            "S-au întâlnit la cafenea",
+            "Ana a venit la cafenea",
+            "A întâlnit-o pe Ana la cafenea",
+            "S-a întâlnit cu Ana la cafenea"
           ],
+          "format": "full",
           "explanation": "Она пришла в кафе."
         },
         {
@@ -27903,8 +28356,13 @@
           "answers": [
             "o salată",
             "A făcut o salată",
-            "A pregătit o salată"
+            "A pregătit o salată",
+            "Am făcut o salată",
+            "Seara am făcut o salată acasă",
+            "Seara a făcut o salată",
+            "A făcut o salată acasă"
           ],
+          "format": "full",
           "explanation": "Салат указан."
         }
       ],
@@ -27914,17 +28372,21 @@
           "answers": [
             "la Brașov",
             "Brașov",
-            "Au mers la Brașov"
+            "Au mers la Brașov",
+            "Irina și Dan au mers la Brașov",
+            "Sâmbătă, Irina și Dan au mers la Brașov"
           ],
+          "format": "full",
           "explanation": "Цель названа."
         },
         {
-          "prompt": "Кто купил гид?",
+          "prompt": "Кто купил путеводитель?",
           "answers": [
             "Dan",
             "Dan a cumpărat ghidul",
             "Dan a cumpărat un ghid"
           ],
+          "format": "full",
           "explanation": "Dan a cumpărat."
         },
         {
@@ -27932,8 +28394,11 @@
           "answers": [
             "nu",
             "Nu au avut timp",
-            "Nu, nu au avut timp pentru cumpărături"
+            "Nu, nu au avut timp pentru cumpărături",
+            "Nu au avut timp pentru cumpărături",
+            "Nu, nu au avut timp"
           ],
+          "format": "full",
           "explanation": "Nu au avut timp."
         }
       ]
@@ -28960,16 +29425,16 @@
         "familyId": "G.A1.22.read-evidence-2",
         "mode": "control",
         "kind": "choice",
-        "prompt": "«Ana: Îmi plac merele». Кому нравятся яблоки?",
+        "prompt": "Ана говорит о себе: «___ plac merele». Выберите форму для пропуска.",
         "answers": [
-          "Ana"
+          "Îmi"
         ],
-        "explanation": "Яблоки нравятся Ане. После имени Ana идёт её собственная реплика, и îmi означает «мне» с её точки зрения. Merele называет то, что ей нравится. В кратком ответе вне цитаты можно сказать Anei «Ане», но ключ ждёт имя Ana как в реплике.",
-        "hint": "Кого означает «мне», если эти слова стоят в прямой речи после имени?",
+        "explanation": "Ана говорит о себе, поэтому нужна форма «мне»: Îmi plac merele. Îți относилось бы к собеседнику, а Îi — к третьему лицу.",
+        "hint": "Определите, о ком говорит Ана: о себе, о собеседнике или о ком-то третьем.",
         "choices": [
-          "Irina",
-          "Ana",
-          "Paul"
+          "Îmi",
+          "Îți",
+          "Îi"
         ]
       },
       {
@@ -29131,8 +29596,12 @@
           "answers": [
             "zgomotul",
             "Zgomotul de pe strada ei",
-            "Nu îi place zgomotul"
+            "Nu îi place zgomotul",
+            "Anei nu îi place zgomotul",
+            "Nu îi place zgomotul de pe strada ei",
+            "Anei nu îi place zgomotul de pe strada ei"
           ],
+          "format": "full",
           "explanation": "Шум её улицы."
         },
         {
@@ -29142,6 +29611,7 @@
             "Îi place să meargă pe jos",
             "Lui Paul îi place să meargă pe jos"
           ],
+          "format": "full",
           "explanation": "Ходить пешком."
         },
         {
@@ -29151,6 +29621,7 @@
             "Paul citește un ghid",
             "Citește un ghid"
           ],
+          "format": "full",
           "explanation": "Паул читает путеводитель."
         }
       ],
@@ -29162,6 +29633,7 @@
             "Nu îi plac mesele mici",
             "Irinei nu îi plac mesele mici"
           ],
+          "format": "full",
           "explanation": "Маленькие столы."
         },
         {
@@ -29169,8 +29641,10 @@
           "answers": [
             "muzica",
             "Îi place muzica",
-            "Lui Dan îi place muzica"
+            "Lui Dan îi place muzica",
+            "Lui Dan îi plac prăjiturile și muzica"
           ],
+          "format": "full",
           "explanation": "Музыка."
         },
         {
@@ -29178,8 +29652,10 @@
           "answers": [
             "lângă fereastră",
             "Aleg o masă lângă fereastră",
-            "La fereastră"
+            "La fereastră",
+            "Irina și Dan aleg o masă lângă fereastră"
           ],
+          "format": "full",
           "explanation": "У окна."
         }
       ]
@@ -30061,7 +30537,9 @@
         "kind": "edit",
         "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: Sunt frig.",
         "answers": [
-          "Mi-e frig."
+          "Mi-e frig.",
+          "Îmi este frig.",
+          "Îmi e frig."
         ],
         "explanation": "Mi-e frig — обычный способ сказать «мне холодно». Вместо sunt нужна группа от îmi este. Здесь frig называет ощущение, а короткая форма показывает, кто его испытывает.",
         "hint": "Речь об ощущении холода. Найдите модель с коротким словом «мне» и сохраните слово ощущения."
@@ -30161,7 +30639,7 @@
         "familyId": "G.A1.23.read-evidence-1",
         "mode": "control",
         "kind": "choice",
-        "prompt": "«Mi-e sete»: какое ощущение названо, frig/sete?",
+        "prompt": "Какое слово завершает фразу «Mi-e ___» со значением «Мне хочется пить»?",
         "answers": [
           "sete"
         ],
@@ -30210,9 +30688,10 @@
         "kind": "transform",
         "prompt": "Человек уже сказал «Mă doare gâtul». Напишите только новое предложение «Мне нужна запись на приём» по модели am nevoie de с существительным programare.",
         "answers": [
-          "Am nevoie de o programare"
+          "Am nevoie de o programare",
+          "Am nevoie de programare"
         ],
-        "explanation": "Ключ принимает Am nevoie de o programare. Группа o programare называет одну запись, которую ещё нужно получить. Данное ранее сообщение о горле повторять не требуется.",
+        "explanation": "Ключ принимает Am nevoie de o programare и более общее Am nevoie de programare. Группа o programare называет одну запись, которую ещё нужно получить. Данное ранее сообщение о горле повторять не требуется.",
         "hint": "Начните с модели потребности. После предлога поставьте группу для одной ещё не назначенной записи."
       },
       {
@@ -30221,16 +30700,16 @@
         "familyId": "G.A1.23.read-evidence-3",
         "mode": "control",
         "kind": "choice",
-        "prompt": "Запись: «Marți, la 16:00». Выпишите время цифрами для подтверждения.",
+        "prompt": "Запись: «Marți, la ora șaisprezece». Выберите время в цифровом формате с часами и минутами.",
         "answers": [
           "16:00"
         ],
-        "explanation": "Нужно выписать 16:00. Marți обозначает день, вторник, а la вводит час встречи. Для подтверждения сохраняем запись часов и минут, как в исходном сообщении.",
-        "hint": "После la указано время. Перепишите часы и минуты в том же виде.",
+        "explanation": "Marți обозначает день, вторник, а la вводит час встречи. Ora șaisprezece — это 16:00.",
+        "hint": "Найдите в записи числительное после la ora и переведите время в цифры.",
         "choices": [
-          "luni",
-          "Marți",
-          "16:00"
+          "14:00",
+          "16:00",
+          "18:00"
         ]
       },
       {
@@ -30239,12 +30718,12 @@
         "familyId": "G.A1.23.transfer.sensation-after-recipient-switch",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Ana сказала «Mi-e sete». Теперь Ana и Paul оба хотят пить и говорят вместе. Перепишите ощущение с ne e, не меняя sete.",
+        "prompt": "Ana сказала «Mi-e sete». Теперь Ana и Paul оба хотят пить и говорят вместе. Перепишите фразу от их имени, используя ne и краткую форму a fi.",
         "answers": [
           "Ne e sete"
         ],
         "explanation": "Ne e sete означает «нам хочется пить». Ne теперь указывает на Ану и Паула вместе. Слово sete по-прежнему обозначает жажду, а e сохраняет форму.",
-        "hint": "Ана и Паул говорят вместе. Используйте данную раздельную модель, сохранив слово ощущения."
+        "hint": "Начните с местоимения для «нам» и сохраните слово, обозначающее жажду."
       },
       {
         "id": "G.A1.23.retention.02",
@@ -30267,9 +30746,10 @@
         "kind": "transform",
         "prompt": "Есть только факт боли и желание попасть на приём, диагноза нет. Напишите отдельный запрос «Мне нужна запись» по модели am nevoie de с programare.",
         "answers": [
-          "Am nevoie de o programare"
+          "Am nevoie de o programare",
+          "Am nevoie de programare"
         ],
-        "explanation": "Ключ принимает Am nevoie de o programare — просьбу о записи на приём. O ставится перед programare, когда речь об одной ещё не назначенной записи. В речи встречается и более общая формулировка am nevoie de programare. О диагнозе такая фраза ничего не сообщает.",
+        "explanation": "Ключ принимает Am nevoie de o programare — просьбу о записи на приём — и более общее Am nevoie de programare. O ставится перед programare, когда речь об одной ещё не назначенной записи. В речи встречается и более общая формулировка am nevoie de programare. О диагнозе такая фраза ничего не сообщает.",
         "hint": "Назовите потребность в записи отдельной фразой. Используйте неопределённую форму для одной записи."
       },
       {
@@ -30361,8 +30841,10 @@
           "answers": [
             "gâtul",
             "O doare gâtul",
-            "Pe Ana o doare gâtul"
+            "Pe Ana o doare gâtul",
+            "Mă doare gâtul"
           ],
+          "format": "full",
           "explanation": "Она называет горло."
         },
         {
@@ -30370,19 +30852,28 @@
           "answers": [
             "marți",
             "Marți după-amiaza",
-            "Are programare marți"
+            "Are programare marți",
+            "Ana poate veni marți după-amiaza",
+            "Programarea este marți",
+            "Ana are programare marți",
+            "Are programare marți după-amiaza"
           ],
+          "format": "full",
           "explanation": "Вторник."
         },
         {
           "prompt": "Во сколько приём?",
           "answers": [
             "la ora patru",
-            "La patru",
-            "La 16:00",
-            "La ora 16",
-            "La patru după-amiaza"
+            "la patru",
+            "la 16:00",
+            "la ora 16",
+            "la patru după-amiaza"
           ],
+          "frames": [
+              "Programarea este {}.",
+              "Ana are programare {}."
+            ],
           "explanation": "Четыре часа."
         }
       ],
@@ -30393,8 +30884,10 @@
             "sete",
             "Îi este sete",
             "Îi e sete",
-            "Lui Paul îi este sete"
+            "Lui Paul îi este sete",
+            "I-e sete"
           ],
+          "format": "full",
           "explanation": "Ему хочется пить."
         },
         {
@@ -30402,8 +30895,10 @@
           "answers": [
             "ochii",
             "Îl dor ochii",
-            "Pe Paul îl dor ochii"
+            "Pe Paul îl dor ochii",
+            "Îl dor ochii după multe ore la calculator"
           ],
+          "format": "full",
           "explanation": "Глаза."
         },
         {
@@ -30413,6 +30908,7 @@
             "Irina rămâne în sală",
             "În sală rămâne Irina"
           ],
+          "format": "full",
           "explanation": "Она остаётся в sală."
         }
       ]
@@ -31239,7 +31735,8 @@
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Am timp luni, ___ nu am timp marți. Перевод: В понедельник есть время, но во вторник нет.",
         "answers": [
-          "dar"
+          "dar",
+          "însă"
         ],
         "explanation": "В Am timp luni, dar nu am timp marți союз dar показывает разницу между днями. В понедельник время есть, а во вторник его нет. Перед dar здесь ставится запятая.",
         "hint": "Сравните, что сказано о понедельнике и о вторнике. Нужна связка для противоположных сведений."
@@ -31252,7 +31749,9 @@
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Nu vin ___ lucrez. Перевод: Я не приду, потому что работаю.",
         "answers": [
-          "pentru că"
+          "pentru că",
+          "fiindcă",
+          "deoarece"
         ],
         "explanation": "В Nu vin pentru că lucrez связка pentru că вводит причину, а lucrez называет её. Говорящий не придёт из-за работы. Обе глагольные формы относятся к нему.",
         "hint": "Задайте вопрос «почему я не приду?». Вторая часть даёт на него ответ."
@@ -31265,7 +31764,9 @@
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: Iau pâine, ___ merg acasă. Перевод: Я беру хлеб, затем иду домой.",
         "answers": [
-          "apoi"
+          "apoi",
+          "după aceea",
+          "pe urmă"
         ],
         "explanation": "В Iau pâine, apoi merg acasă слово apoi показывает, что домой идут после покупки хлеба. Фраза сообщает порядок двух действий и сама по себе не объясняет, почему человек идёт домой.",
         "hint": "Спросите, какое действие идёт вторым. Выберите слово для очередности событий."
@@ -31369,7 +31870,9 @@
         "kind": "edit",
         "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: Nu vin apoi lucrez. (причина)",
         "answers": [
-          "Nu vin pentru că lucrez."
+          "Nu vin pentru că lucrez.",
+          "Nu vin fiindcă lucrez.",
+          "Nu vin deoarece lucrez."
         ],
         "explanation": "В Nu vin pentru că lucrez слова pentru că связывают отказ с причиной, работой. Apoi означало бы «потом» и не выразило бы причину, указанную в условии.",
         "hint": "Работа объясняет отказ прийти. Уберите связку очередности и выразите именно причину."
@@ -31393,10 +31896,11 @@
         "kind": "transform",
         "prompt": "Свяжите причиной «Nu vin. Lucrez» через pentru că.",
         "answers": [
-          "Nu vin pentru că lucrez"
+          "Nu vin pentru că lucrez",
+          "Pentru că lucrez, nu vin"
         ],
-        "explanation": "Nu vin pentru că lucrez объединяет два сообщения. Главное здесь «я не приду», а lucrez отвечает на вопрос «почему?». В этом примере причина тесно связана с отказом прийти, поэтому перед pentru că запятую можно опустить.",
-        "hint": "Оставьте отказ в начале и присоедините после данной связки объяснение про работу."
+        "explanation": "Nu vin pentru că lucrez объединяет два сообщения. Главное здесь «я не приду», а lucrez отвечает на вопрос «почему?». В этом примере причина тесно связана с отказом прийти, поэтому перед pentru că запятую можно опустить. Если начать с причины, после неё нужна запятая: Pentru că lucrez, nu vin.",
+        "hint": "Можно начать с отказа или с причины. Если причина стоит впереди, после неё нужна запятая."
       },
       {
         "id": "G.A1.24.practice.15",
@@ -31460,9 +31964,11 @@
         "familyId": "G.A1.24.restructure-2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Измените сегодняшний факт на вчерашний: «Azi merg la curs».",
+        "prompt": "Вы говорите о себе. Перенесите сегодняшний факт на вчера: «Azi merg la curs».",
         "answers": [
-          "Ieri am mers la curs"
+          "Ieri am mers la curs",
+          "Am mers ieri la curs",
+          "Am mers la curs ieri"
         ],
         "explanation": "В Ieri am mers la curs изменились и день, и форма глагола. Ieri значит «вчера», а сочетание am с причастием mers сообщает о состоявшемся походе на занятие.",
         "hint": "Замените слово дня и переведите форму «иду» в изученное прошедшее. Место оставьте прежним."
@@ -31534,9 +32040,11 @@
         "familyId": "G.A1.24.transfer.three-time-zone-consistency",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Сообщение «Ieri merg la curs. Azi sunt acasă. Mâine o să vin» содержит одну временную ошибку. Исправьте только первую фразу.",
+        "prompt": "Вы пишете о себе. Сообщение «Ieri merg la curs. Azi sunt acasă. Mâine o să vin» содержит одну временную ошибку. Исправьте только первую фразу.",
         "answers": [
-          "Ieri am mers la curs"
+          "Ieri am mers la curs",
+          "Am mers ieri la curs",
+          "Am mers la curs ieri"
         ],
         "explanation": "Ieri am mers la curs сочетает «вчера» и прошедшее от a merge. В исходной первой фразе merg было формой настоящего времени. Две следующие фразы исправлять не нужно.",
         "hint": "Сверьте день первой фразы со временем её глагола. Сейчас они указывают на разные моменты."
@@ -31635,7 +32143,7 @@
     },
     "listening": {
       "title": "Связное короткое сообщение: и, но, потому что: две ситуации",
-      "script": "Bună, Ana! Ieri am fost la curs și apoi am mers la bibliotecă. Azi lucrez până la șase, dar mâine sunt liber. Vreau să ne vedem la cafeneaua de lângă parc. Pot veni la ora zece. Te rog să confirmi ora, pentru că după prânz trebuie să merg la gară. Mulțumesc, Paul.",
+      "script": "Bună, Ana! Ieri am fost la curs și apoi am mers la bibliotecă. Azi lucrez până la șase, dar mâine sunt liber. Vreau să ne vedem la cafeneaua de lângă parc. Pot veni la ora zece. Te rog să confirmi ora, pentru că după prânz trebuie să merg la gară. Mulțumesc! Cu drag, Paul.",
       "transferScript": "Bună ziua! Sunt Irina Pop și am o programare joi, la ora patru. Mâine o să lucrez mai târziu, așa că nu pot veni la patru. Pot veni vineri dimineața, la nouă. Vă rog să confirmați dacă acest interval este liber. Numărul meu de telefon este în mesajul anterior. Mulțumesc pentru ajutor.",
       "questions": [
         {
@@ -31645,6 +32153,7 @@
             "Paul scrie mesajul",
             "Mesajul este de la Paul"
           ],
+          "format": "full",
           "explanation": "Подпись Paul."
         },
         {
@@ -31652,8 +32161,12 @@
           "answers": [
             "după prânz trebuie să meargă la gară",
             "Pentru că după prânz trebuie să meargă la gară",
-            "După prânz merge la gară"
+            "După prânz merge la gară",
+            "După prânz trebuie să merg la gară",
+            "Pentru că după prânz trebuie să merg la gară",
+            "Paul trebuie să meargă la gară după prânz"
           ],
+          "format": "full",
           "explanation": "Дальше у него вокзал."
         },
         {
@@ -31661,8 +32174,11 @@
           "answers": [
             "la cafeneaua de lângă parc",
             "La cafeneaua de lângă parc se întâlnesc",
-            "Întâlnirea este la cafeneaua de lângă parc"
+            "Întâlnirea este la cafeneaua de lângă parc",
+            "Vreau să ne vedem la cafeneaua de lângă parc",
+            "Paul propune să se întâlnească la cafeneaua de lângă parc"
           ],
+          "format": "full",
           "explanation": "Место дано."
         }
       ],
@@ -31672,8 +32188,14 @@
           "answers": [
             "joi",
             "Programarea era joi",
-            "Joi la ora patru"
+            "Joi la ora patru",
+            "joi, la ora patru",
+            "Am o programare joi, la ora patru",
+            "Irina are o programare joi",
+            "Programarea este joi",
+            "Programarea era joi, la ora patru"
           ],
+          "format": "full",
           "explanation": "Исходная запись в четверг."
         },
         {
@@ -31681,18 +32203,27 @@
           "answers": [
             "o să lucreze mai târziu",
             "Pentru că o să lucreze mai târziu",
-            "Va lucra mai târziu"
+            "Va lucra mai târziu",
+            "O să lucrez mai târziu",
+            "Mâine o să lucrez mai târziu",
+            "Irina o să lucreze mai târziu",
+            "Irina va lucra mai târziu"
           ],
+          "format": "full",
           "explanation": "Рабочее ограничение."
         },
         {
           "prompt": "Какое новое время она предлагает?",
           "answers": [
             "vineri la nouă",
-            "Vineri la ora nouă",
-            "Vineri dimineața la nouă",
-            "Vineri la 9"
+            "vineri la ora nouă",
+            "vineri dimineața la nouă",
+            "vineri la 9"
           ],
+          "frames": [
+              "Irina poate veni {}.",
+              "Poate veni {}."
+            ],
           "explanation": "Пятница утром в девять."
         }
       ]

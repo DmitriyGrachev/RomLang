@@ -47,7 +47,7 @@ function exerciseMembership({id, objectiveId, familyId, mode, practiceRevision})
 
 export function gradingCatalog() {
   const rubricKeys = rubric => rubric.map(({key}) => ({key}));
-  const listeningKeys = questions => questions.map(({answers}) => ({answers}));
+  const listeningKeys = questions => questions.map(({answers, frames}) => ({answers, frames}));
   const studyChapters = deepChapters.map(chapter => {
     const {id, exercises, objectives, listening, writing, speaking} = chapter;
     return [id, {

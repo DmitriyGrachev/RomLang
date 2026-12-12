@@ -832,6 +832,10 @@
             "într-un cartier vechi",
             "într-un cartier vechi"
           ],
+          "frames": [
+            "Întâlnirea a avut loc {}.",
+            "Ne-am întâlnit {}."
+          ],
           "explanation": "В записи прямо названо место: «într-un cartier vechi»."
         },
         {
@@ -844,8 +848,31 @@
             "la ora 7",
             "la 7",
             "7",
-            "7:00"
+            "7:00",
+            "la 7:00",
+            "Întâlnirea a fost la ora șapte.",
+            "Întâlnirea a fost la șapte.",
+            "Întâlnirea a fost la ora 7.",
+            "Întâlnirea a fost la 7.",
+            "Întâlnirea a fost la 7:00.",
+            "Întâlnirea a avut loc la ora șapte.",
+            "Întâlnirea a avut loc la șapte.",
+            "Întâlnirea a avut loc la ora 7.",
+            "Întâlnirea a avut loc la 7.",
+            "Întâlnirea a avut loc la 7:00.",
+            "Ne-am întâlnit la ora șapte.",
+            "Ne-am întâlnit la șapte.",
+            "Ne-am întâlnit la ora 7.",
+            "Ne-am întâlnit la 7.",
+            "Ne-am întâlnit la 7:00.",
+            "S-au întâlnit la ora șapte.",
+            "S-au întâlnit la șapte.",
+            "S-au întâlnit la ora 7.",
+            "S-au întâlnit la 7.",
+            "S-au întâlnit la 7:00.",
+            "Ne-am întâlnit într-un cartier vechi, la ora șapte."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -854,6 +881,9 @@
             "o hartă",
             "hartă"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
         {
@@ -861,6 +891,11 @@
           "answers": [
             "varianta cu bicicleta",
             "bicicleta"
+          ],
+          "frames": [
+            "Povestitorul a decis să compare și {}.",
+            "A decis să ia în calcul și {}.",
+            "Povestitorul a decis să ia în calcul și {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Înainte mergeam zilnic pe jos la serviciu. Într-o dimineață am pierdut mult timp din cauza unui drum închis. Atunci am decis să compar și varianta cu bicicleta.»."
         }
@@ -871,6 +906,10 @@
           "answers": [
             "într-o bibliotecă",
             "într-o bibliotecă"
+          ],
+          "frames": [
+            "Am stabilit întâlnirea {}.",
+            "Întâlnirea era {}."
           ],
           "explanation": "В записи прямо названо место: «într-o bibliotecă»."
         },
@@ -884,8 +923,27 @@
             "la ora 4",
             "la 4",
             "4",
-            "4:00"
+            "4:00",
+            "la 4:00",
+            "Întâlnirea a fost la ora patru.",
+            "Întâlnirea a fost la patru.",
+            "Întâlnirea a fost la ora 4.",
+            "Întâlnirea a fost la 4.",
+            "Întâlnirea a fost la 4:00.",
+            "Întâlnirea a avut loc la ora patru.",
+            "Întâlnirea a avut loc la patru.",
+            "Întâlnirea a avut loc la ora 4.",
+            "Întâlnirea a avut loc la 4.",
+            "Întâlnirea a avut loc la 4:00.",
+            "Am stabilit întâlnirea la ora patru.",
+            "Am stabilit întâlnirea la patru.",
+            "Am stabilit întâlnirea la ora 4.",
+            "Am stabilit întâlnirea la 4.",
+            "Am stabilit întâlnirea la 4:00.",
+            "Am stabilit întâlnirea într-o bibliotecă, la ora patru.",
+            "Am stabilit întâlnirea într-o bibliotecă, la ora patru și am adus o fotografie."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -894,14 +952,22 @@
             "o fotografie",
             "fotografie"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o fotografie»."
         },
         {
           "prompt": "Где работал рассказчик в момент знакомства с коллегой?",
           "answers": [
             "într-o librărie",
-            "librărie"
+            "librărie",
+            "Lucra într-o librărie.",
+            "Povestitorul lucra într-o librărie.",
+            "Lucram într-o librărie.",
+            "Când l-am cunoscut pe viitorul meu coleg, lucram într-o librărie."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am locuit trei ani în acel oraș. Când l-am cunoscut pe viitorul meu coleg, lucram într-o librărie. Librăria era mică, dar aveam acolo multe conversații interesante.»."
         }
       ]
@@ -1911,6 +1977,9 @@
             "în sala de așteptare",
             "sala de așteptare"
           ],
+          "frames": [
+            "Locul întâlnirii era {}."
+          ],
           "explanation": "В записи прямо названо место: «în sala de așteptare»."
         },
         {
@@ -1923,8 +1992,32 @@
             "la ora 9",
             "la 9",
             "9",
-            "9:00"
+            "9:00",
+            "la 9:00",
+            "Întâlnirea a fost la ora nouă.",
+            "Întâlnirea a fost la nouă.",
+            "Întâlnirea a fost la ora 9.",
+            "Întâlnirea a fost la 9.",
+            "Întâlnirea a fost la 9:00.",
+            "Întâlnirea a avut loc la ora nouă.",
+            "Întâlnirea a avut loc la nouă.",
+            "Întâlnirea a avut loc la ora 9.",
+            "Întâlnirea a avut loc la 9.",
+            "Întâlnirea a avut loc la 9:00.",
+            "Ne-am întâlnit la ora nouă.",
+            "Ne-am întâlnit la nouă.",
+            "Ne-am întâlnit la ora 9.",
+            "Ne-am întâlnit la 9.",
+            "Ne-am întâlnit la 9:00.",
+            "S-au întâlnit la ora nouă.",
+            "S-au întâlnit la nouă.",
+            "S-au întâlnit la ora 9.",
+            "S-au întâlnit la 9.",
+            "S-au întâlnit la 9:00.",
+            "Ne-am întâlnit în sala de așteptare, la ora nouă.",
+            "Ieri am vorbit cu un coleg, iar astăzi ne-am întâlnit în sala de așteptare, la ora nouă."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -1933,14 +2026,21 @@
             "un bilet",
             "bilet"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un bilet»."
         },
         {
           "prompt": "Поменяли ли участники билеты после сообщения?",
           "answers": [
             "nu",
-            "nu au schimbat biletele"
+            "nu au schimbat biletele",
+            "Nu am schimbat biletele.",
+            "Nu, nu au schimbat biletele.",
+            "Nu, nu am schimbat biletele."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În timp ce eu verificam peronul, colega cumpăra apă. După ce ne-am întors în sala de așteptare, am aflat că trenul pleacă mai târziu. Nu am schimbat biletele.»."
         }
       ],
@@ -1949,8 +2049,14 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "în bucătărie",
-            "bucătărie"
+            "bucătărie",
+            "Întâlnirea a fost în bucătărie.",
+            "Întâlnirea a avut loc în bucătărie.",
+            "Ne-am întâlnit în bucătărie.",
+            "S-au întâlnit în bucătărie.",
+            "Ne-am întâlnit în bucătărie, la ora șase."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «în bucătărie»."
         },
         {
@@ -1963,8 +2069,31 @@
             "la ora 6",
             "la 6",
             "6",
-            "6:00"
+            "6:00",
+            "la 6:00",
+            "Întâlnirea a fost la ora șase.",
+            "Întâlnirea a fost la șase.",
+            "Întâlnirea a fost la ora 6.",
+            "Întâlnirea a fost la 6.",
+            "Întâlnirea a fost la 6:00.",
+            "Întâlnirea a avut loc la ora șase.",
+            "Întâlnirea a avut loc la șase.",
+            "Întâlnirea a avut loc la ora 6.",
+            "Întâlnirea a avut loc la 6.",
+            "Întâlnirea a avut loc la 6:00.",
+            "Ne-am întâlnit la ora șase.",
+            "Ne-am întâlnit la șase.",
+            "Ne-am întâlnit la ora 6.",
+            "Ne-am întâlnit la 6.",
+            "Ne-am întâlnit la 6:00.",
+            "S-au întâlnit la ora șase.",
+            "S-au întâlnit la șase.",
+            "S-au întâlnit la ora 6.",
+            "S-au întâlnit la 6.",
+            "S-au întâlnit la 6:00.",
+            "Ne-am întâlnit în bucătărie, la ora șase."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -1972,6 +2101,9 @@
           "answers": [
             "o listă",
             "listă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o listă»."
         },
@@ -1981,6 +2113,10 @@
             "două",
             "2",
             "două scaune"
+          ],
+          "frames": [
+            "A trebuit să aducă {}.",
+            "Am adus {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Înainte să vină musafirii, am pregătit masa. Între timp, sora mea suna rudele. După ce au ajuns toți, am constatat că lipseau două scaune și le-am adus.»."
         }
@@ -3016,8 +3152,13 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la birou",
-            "birou"
+            "birou",
+            "Întâlnirea a fost la birou.",
+            "Întâlnirea a avut loc la birou.",
+            "Întâlnirea a avut loc la birou, la ora zece.",
+            "Întâlnirea a fost la birou, la ora zece."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -3030,8 +3171,22 @@
             "la ora 10",
             "la 10",
             "10",
-            "10:00"
+            "10:00",
+            "la 10:00",
+            "Întâlnirea a fost la ora zece.",
+            "Întâlnirea a fost la zece.",
+            "Întâlnirea a fost la ora 10.",
+            "Întâlnirea a fost la 10.",
+            "Întâlnirea a fost la 10:00.",
+            "Întâlnirea a avut loc la ora zece.",
+            "Întâlnirea a avut loc la zece.",
+            "Întâlnirea a avut loc la ora 10.",
+            "Întâlnirea a avut loc la 10.",
+            "Întâlnirea a avut loc la 10:00.",
+            "Întâlnirea a avut loc la birou, la ora zece.",
+            "Întâlnirea a fost la birou, la ora zece."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -3040,14 +3195,22 @@
             "un dosar",
             "dosar"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un dosar»."
         },
         {
           "prompt": "Кому отправлены документы?",
           "answers": [
             "coordonatoarei",
-            "I-am trimis documentele coordonatoarei"
+            "I-am trimis documentele coordonatoarei",
+            "I-au trimis documentele coordonatoarei.",
+            "I-a trimis documentele coordonatoarei.",
+            "Documentele au fost trimise coordonatoarei.",
+            "I-am trimis documentele coordonatoarei, nu clientului."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am verificat numele colegei și adresa firmei. I-am trimis documentele coordonatoarei, nu clientului. Era important să nu confundăm proprietarul datelor cu persoana care urma să le primească.»."
         }
       ],
@@ -3056,8 +3219,14 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la agenție",
-            "agenție"
+            "agenție",
+            "Întâlnirea a fost la agenție.",
+            "Întâlnirea a avut loc la agenție.",
+            "M-am întâlnit cu un vecin la agenție.",
+            "M-am întâlnit cu un vecin la agenție, la ora trei.",
+            "Pentru o discuție despre închirierea unei camere, m-am întâlnit cu un vecin la agenție, la ora trei."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la agenție»."
         },
         {
@@ -3070,8 +3239,27 @@
             "la ora 3",
             "la 3",
             "3",
-            "3:00"
+            "3:00",
+            "la 3:00",
+            "Întâlnirea a fost la ora trei.",
+            "Întâlnirea a fost la trei.",
+            "Întâlnirea a fost la ora 3.",
+            "Întâlnirea a fost la 3.",
+            "Întâlnirea a fost la 3:00.",
+            "Întâlnirea a avut loc la ora trei.",
+            "Întâlnirea a avut loc la trei.",
+            "Întâlnirea a avut loc la ora 3.",
+            "Întâlnirea a avut loc la 3.",
+            "Întâlnirea a avut loc la 3:00.",
+            "M-am întâlnit cu un vecin la ora trei.",
+            "M-am întâlnit cu un vecin la trei.",
+            "M-am întâlnit cu un vecin la ora 3.",
+            "M-am întâlnit cu un vecin la 3.",
+            "M-am întâlnit cu un vecin la 3:00.",
+            "M-am întâlnit cu un vecin la agenție, la ora trei.",
+            "Pentru o discuție despre închirierea unei camere, m-am întâlnit cu un vecin la agenție, la ora trei."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora trei»."
         },
         {
@@ -3079,6 +3267,9 @@
           "answers": [
             "o copie",
             "copie"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o copie»."
         },
@@ -3088,8 +3279,16 @@
             "o copie a planului",
             "o copie",
             "copie",
-            "copia planului"
+            "copia planului",
+            "Au cerut o copie a planului.",
+            "Au cerut o copie.",
+            "I-au cerut proprietarei o copie a planului.",
+            "Am cerut o copie.",
+            "Am cerut o copie a planului.",
+            "I-am cerut proprietarei o copie a planului.",
+            "I-am cerut proprietarei o copie a planului, nu un contract."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Proprietara ne-a arătat planul unei camere mici. Ușa camerei se deschidea spre hol, iar fereastra spre curte. I-am cerut proprietarei o copie a planului, nu un contract.»."
         }
       ]
@@ -4221,8 +4420,15 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la agenție",
-            "agenție"
+            "agenție",
+            "Întâlnirea a fost la agenție.",
+            "Întâlnirea a avut loc la agenție.",
+            "Ne-am întâlnit la agenție.",
+            "S-au întâlnit la agenție.",
+            "Ne-am întâlnit la agenție, la ora patru.",
+            "Pentru exercițiu ne-am întâlnit la agenție, la ora patru."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la agenție»."
         },
         {
@@ -4235,8 +4441,32 @@
             "la ora 4",
             "la 4",
             "4",
-            "4:00"
+            "4:00",
+            "la 4:00",
+            "Întâlnirea a fost la ora patru.",
+            "Întâlnirea a fost la patru.",
+            "Întâlnirea a fost la ora 4.",
+            "Întâlnirea a fost la 4.",
+            "Întâlnirea a fost la 4:00.",
+            "Întâlnirea a avut loc la ora patru.",
+            "Întâlnirea a avut loc la patru.",
+            "Întâlnirea a avut loc la ora 4.",
+            "Întâlnirea a avut loc la 4.",
+            "Întâlnirea a avut loc la 4:00.",
+            "Ne-am întâlnit la ora patru.",
+            "Ne-am întâlnit la patru.",
+            "Ne-am întâlnit la ora 4.",
+            "Ne-am întâlnit la 4.",
+            "Ne-am întâlnit la 4:00.",
+            "S-au întâlnit la ora patru.",
+            "S-au întâlnit la patru.",
+            "S-au întâlnit la ora 4.",
+            "S-au întâlnit la 4.",
+            "S-au întâlnit la 4:00.",
+            "Ne-am întâlnit la agenție, la ora patru.",
+            "Pentru exercițiu ne-am întâlnit la agenție, la ora patru."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -4245,6 +4475,9 @@
             "un anunț",
             "anunț"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un anunț»."
         },
         {
@@ -4252,8 +4485,15 @@
           "answers": [
             "cea de lângă parc",
             "oferta de lângă parc",
-            "de lângă parc"
+            "de lângă parc",
+            "pe cea de lângă parc",
+            "Au ales oferta de lângă parc.",
+            "Au ales-o pe cea de lângă parc.",
+            "Am ales oferta de lângă parc.",
+            "Am ales-o pe cea de lângă parc.",
+            "Dintre două oferte, am ales-o pe cea de lângă parc."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Dintre două oferte, am ales-o pe cea de lângă parc. Era mai mică decât cealaltă, dar avea o masă de lucru. Fotografiile erau ale proprietarei și erau recente.»."
         }
       ],
@@ -4262,8 +4502,14 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "în bibliotecă",
-            "bibliotecă"
+            "bibliotecă",
+            "Întâlnirea a fost în bibliotecă.",
+            "Întâlnirea a avut loc în bibliotecă.",
+            "Întâlnirea era în bibliotecă.",
+            "Întâlnirea era în bibliotecă, la ora două.",
+            "Întâlnirea era în bibliotecă, la ora două, iar obiectul necesar era un caiet."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «în bibliotecă»."
         },
         {
@@ -4276,8 +4522,27 @@
             "la ora 2",
             "la 2",
             "2",
-            "2:00"
+            "2:00",
+            "la 2:00",
+            "Întâlnirea a fost la ora două.",
+            "Întâlnirea a fost la două.",
+            "Întâlnirea a fost la ora 2.",
+            "Întâlnirea a fost la 2.",
+            "Întâlnirea a fost la 2:00.",
+            "Întâlnirea a avut loc la ora două.",
+            "Întâlnirea a avut loc la două.",
+            "Întâlnirea a avut loc la ora 2.",
+            "Întâlnirea a avut loc la 2.",
+            "Întâlnirea a avut loc la 2:00.",
+            "Întâlnirea era la ora două.",
+            "Întâlnirea era la două.",
+            "Întâlnirea era la ora 2.",
+            "Întâlnirea era la 2.",
+            "Întâlnirea era la 2:00.",
+            "Întâlnirea era în bibliotecă, la ora două.",
+            "Întâlnirea era în bibliotecă, la ora două, iar obiectul necesar era un caiet."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora două»."
         },
         {
@@ -4286,6 +4551,9 @@
             "un caiet",
             "caiet"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un caiet»."
         },
         {
@@ -4293,8 +4561,18 @@
           "answers": [
             "cu copertă verde",
             "verde",
-            "caietul cu copertă verde"
+            "caietul cu copertă verde",
+            "copertă verde",
+            "cel cu copertă verde",
+            "Caietul avea copertă verde.",
+            "Avea o copertă verde.",
+            "Avea copertă verde.",
+            "Caietul avea o copertă verde.",
+            "Caietul meu avea copertă verde.",
+            "Cel cu copertă verde era al meu.",
+            "Dintre caiete, cel cu copertă verde era al meu."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Dintre caiete, cel cu copertă verde era al meu. Cele fără nume erau ale colegilor. Am luat numai caietul meu și am lăsat restul materialelor pe masă.»."
         }
       ]
@@ -5336,8 +5614,13 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la agenție",
-            "agenție"
+            "agenție",
+            "Întâlnirea a fost la agenție.",
+            "Întâlnirea a avut loc la agenție.",
+            "Întâlnirea era la agenție.",
+            "Întâlnirea era la agenție, la ora șase."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la agenție»."
         },
         {
@@ -5350,8 +5633,26 @@
             "la ora 6",
             "la 6",
             "6",
-            "6:00"
+            "6:00",
+            "la 6:00",
+            "Întâlnirea a fost la ora șase.",
+            "Întâlnirea a fost la șase.",
+            "Întâlnirea a fost la ora 6.",
+            "Întâlnirea a fost la 6.",
+            "Întâlnirea a fost la 6:00.",
+            "Întâlnirea a avut loc la ora șase.",
+            "Întâlnirea a avut loc la șase.",
+            "Întâlnirea a avut loc la ora 6.",
+            "Întâlnirea a avut loc la 6.",
+            "Întâlnirea a avut loc la 6:00.",
+            "Întâlnirea era la ora șase.",
+            "Întâlnirea era la șase.",
+            "Întâlnirea era la ora 6.",
+            "Întâlnirea era la 6.",
+            "Întâlnirea era la 6:00.",
+            "Întâlnirea era la agenție, la ora șase."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -5359,6 +5660,9 @@
           "answers": [
             "o fotografie",
             "fotografie"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o fotografie»."
         },
@@ -5369,6 +5673,9 @@
             "1",
             "o variantă"
           ],
+          "frames": [
+            "Numai {} avea balcon."
+          ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Apartamentul pe care îl căutam trebuia să fie aproape de un parc unde pot alerga. Agenții cu care am vorbit au propus două variante, dar numai una avea balcon.»."
         }
       ],
@@ -5378,6 +5685,9 @@
           "answers": [
             "în centrul cultural",
             "centrul cultural"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în centrul cultural»."
         },
@@ -5391,8 +5701,27 @@
             "la ora 3",
             "la 3",
             "3",
-            "3:00"
+            "3:00",
+            "la 3:00",
+            "Întâlnirea a fost la ora trei.",
+            "Întâlnirea a fost la trei.",
+            "Întâlnirea a fost la ora 3.",
+            "Întâlnirea a fost la 3.",
+            "Întâlnirea a fost la 3:00.",
+            "Întâlnirea a avut loc la ora trei.",
+            "Întâlnirea a avut loc la trei.",
+            "Întâlnirea a avut loc la ora 3.",
+            "Întâlnirea a avut loc la 3.",
+            "Întâlnirea a avut loc la 3:00.",
+            "Am organizat o întâlnire la ora trei.",
+            "Am organizat o întâlnire la trei.",
+            "Am organizat o întâlnire la ora 3.",
+            "Am organizat o întâlnire la 3.",
+            "Am organizat o întâlnire la 3:00.",
+            "Am organizat o întâlnire în centrul cultural, la ora trei.",
+            "Am organizat o întâlnire despre recomandarea unui curs în centrul cultural, la ora trei."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora trei»."
         },
         {
@@ -5400,6 +5729,9 @@
           "answers": [
             "un program",
             "program"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un program»."
         },
@@ -5409,6 +5741,9 @@
             "o activitate de vorbire",
             "să vorbim spontan",
             "vorbire spontană"
+          ],
+          "frames": [
+            "Am cerut și {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Cursul la care particip are o profesoară care explică prin exemple. Colegul cu care studiez preferă exercițiile scrise. Eu am cerut și o activitate în care să vorbim spontan.»."
         }
@@ -6480,6 +6815,9 @@
             "în sala de ședințe",
             "sala de ședințe"
           ],
+          "frames": [
+            "Locul întâlnirii era {}."
+          ],
           "explanation": "В записи прямо названо место: «în sala de ședințe»."
         },
         {
@@ -6492,8 +6830,26 @@
             "la ora 10",
             "la 10",
             "10",
-            "10:00"
+            "10:00",
+            "la 10:00",
+            "Întâlnirea a fost la ora zece.",
+            "Întâlnirea a fost la zece.",
+            "Întâlnirea a fost la ora 10.",
+            "Întâlnirea a fost la 10.",
+            "Întâlnirea a fost la 10:00.",
+            "Întâlnirea a avut loc la ora zece.",
+            "Întâlnirea a avut loc la zece.",
+            "Întâlnirea a avut loc la ora 10.",
+            "Întâlnirea a avut loc la 10.",
+            "Întâlnirea a avut loc la 10:00.",
+            "M-am întâlnit cu Dan la ora zece.",
+            "M-am întâlnit cu Dan la zece.",
+            "M-am întâlnit cu Dan la ora 10.",
+            "M-am întâlnit cu Dan la 10.",
+            "M-am întâlnit cu Dan la 10:00.",
+            "M-am întâlnit cu Dan în sala de ședințe, la ora zece."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -6502,14 +6858,23 @@
             "o propunere",
             "propunere"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o propunere»."
         },
         {
           "prompt": "Кого говорящий хотел пригласить представить идею?",
           "answers": [
             "pe Irina",
-            "Irina"
+            "Irina",
+            "A vrut să o invite pe Irina.",
+            "A vrut să o invite pe Irina să prezinte ideea.",
+            "Am vrut să o invit pe Irina.",
+            "Am vrut să o invit pe Irina să prezinte ideea.",
+            "Eu am vrut să o invit pe Irina să prezinte ideea, nu pe altcineva."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Pe Irina o cunoaște toată echipa, dar nu toți o ascultă când propune ceva. Eu am vrut să o invit pe ea să prezinte ideea, nu pe altcineva.»."
         }
       ],
@@ -6518,8 +6883,15 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la recepție",
-            "recepție"
+            "recepție",
+            "Întâlnirea a fost la recepție.",
+            "Întâlnirea a avut loc la recepție.",
+            "Am stabilit întâlnirea la recepție.",
+            "Au stabilit întâlnirea la recepție.",
+            "Am stabilit întâlnirea la recepție, la ora șase.",
+            "Am pregătit un document și am stabilit întâlnirea la recepție, la ora șase."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la recepție»."
         },
         {
@@ -6532,8 +6904,27 @@
             "la ora 6",
             "la 6",
             "6",
-            "6:00"
+            "6:00",
+            "la 6:00",
+            "Întâlnirea a fost la ora șase.",
+            "Întâlnirea a fost la șase.",
+            "Întâlnirea a fost la ora 6.",
+            "Întâlnirea a fost la 6.",
+            "Întâlnirea a fost la 6:00.",
+            "Întâlnirea a avut loc la ora șase.",
+            "Întâlnirea a avut loc la șase.",
+            "Întâlnirea a avut loc la ora 6.",
+            "Întâlnirea a avut loc la 6.",
+            "Întâlnirea a avut loc la 6:00.",
+            "Am stabilit întâlnirea la ora șase.",
+            "Am stabilit întâlnirea la șase.",
+            "Am stabilit întâlnirea la ora 6.",
+            "Am stabilit întâlnirea la 6.",
+            "Am stabilit întâlnirea la 6:00.",
+            "Am stabilit întâlnirea la recepție, la ora șase.",
+            "Am pregătit un document și am stabilit întâlnirea la recepție, la ora șase."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -6541,6 +6932,9 @@
           "answers": [
             "un document",
             "document"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un document»."
         },
@@ -6551,7 +6945,12 @@
             "după etichetă",
             "după eticheta scrisă de mână"
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Geanta o căutam de ieri, dar telefonul îl aveam la mine. Angajata mi-a arătat două genți. Am recunoscut-o pe cea albastră după o etichetă scrisă de mână.»."
+          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Geanta o căutam de ieri, dar telefonul îl aveam la mine. Angajata mi-a arătat două genți. Am recunoscut-o pe cea albastră după o etichetă scrisă de mână.».",
+          "frames": [
+            "Am recunoscut-o {}.",
+            "A recunoscut geanta {}.",
+            "Am recunoscut-o pe cea albastră {}."
+          ]
         }
       ]
     },
@@ -7499,8 +7898,15 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la birou",
-            "birou"
+            "birou",
+            "Întâlnirea a fost la birou.",
+            "Întâlnirea a avut loc la birou.",
+            "Am stabilit o întâlnire la birou.",
+            "Au stabilit o întâlnire la birou.",
+            "Am stabilit o întâlnire la birou, la ora opt.",
+            "Pentru pregătirea materialelor unei echipe, am stabilit o întâlnire la birou, la ora opt."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -7513,8 +7919,27 @@
             "la ora 8",
             "la 8",
             "8",
-            "8:00"
+            "8:00",
+            "la 8:00",
+            "Întâlnirea a fost la ora opt.",
+            "Întâlnirea a fost la opt.",
+            "Întâlnirea a fost la ora 8.",
+            "Întâlnirea a fost la 8.",
+            "Întâlnirea a fost la 8:00.",
+            "Întâlnirea a avut loc la ora opt.",
+            "Întâlnirea a avut loc la opt.",
+            "Întâlnirea a avut loc la ora 8.",
+            "Întâlnirea a avut loc la 8.",
+            "Întâlnirea a avut loc la 8:00.",
+            "Am stabilit o întâlnire la ora opt.",
+            "Am stabilit o întâlnire la opt.",
+            "Am stabilit o întâlnire la ora 8.",
+            "Am stabilit o întâlnire la 8.",
+            "Am stabilit o întâlnire la 8:00.",
+            "Am stabilit o întâlnire la birou, la ora opt.",
+            "Pentru pregătirea materialelor unei echipe, am stabilit o întâlnire la birou, la ora opt."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora opt»."
         },
         {
@@ -7523,12 +7948,19 @@
             "un fișier",
             "fișier"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un fișier»."
         },
         {
           "prompt": "Кто проверял адрес Дана?",
           "answers": [
             "Ana"
+          ],
+          "frames": [
+            "{} îi verifica lui Dan adresa.",
+            "{} verifica adresa lui Dan."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Fiecare coleg își pregătea propriile documente. Ana îi verifica lui Dan adresa, iar el îi trimitea Anei fotografia lipsă. Nimeni nu trebuia să schimbe datele fără să întrebe.»."
         }
@@ -7539,6 +7971,10 @@
           "answers": [
             "acasă",
             "acasă"
+          ],
+          "frames": [
+            "Întâlnirea a avut loc {}.",
+            "Întâlnirea a fost {}."
           ],
           "explanation": "В записи прямо названо место: «acasă»."
         },
@@ -7552,8 +7988,22 @@
             "la ora 7",
             "la 7",
             "7",
-            "7:00"
+            "7:00",
+            "la 7:00",
+            "Întâlnirea a fost la ora șapte.",
+            "Întâlnirea a fost la șapte.",
+            "Întâlnirea a fost la ora 7.",
+            "Întâlnirea a fost la 7.",
+            "Întâlnirea a fost la 7:00.",
+            "Întâlnirea a avut loc la ora șapte.",
+            "Întâlnirea a avut loc la șapte.",
+            "Întâlnirea a avut loc la ora 7.",
+            "Întâlnirea a avut loc la 7.",
+            "Întâlnirea a avut loc la 7:00.",
+            "Întâlnirea a avut loc acasă, la ora șapte.",
+            "Întâlnirea a avut loc acasă, la ora șapte, iar eu aveam o listă."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -7562,6 +8012,9 @@
             "o listă",
             "listă"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o listă»."
         },
         {
@@ -7569,6 +8022,10 @@
           "answers": [
             "șapca",
             "o șapcă"
+          ],
+          "frames": [
+            "Unul dintre copii a uitat {}.",
+            "Unul dintre copii și-a uitat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Copiii își făceau singuri ghiozdanele, dar eu le pregăteam apa. Unul dintre ei și-a uitat șapca. Nu am luat-o pe a surorii lui; am căutat șapca potrivită.»."
         }
@@ -8553,8 +9010,14 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la birou",
-            "birou"
+            "birou",
+            "Întâlnirea a fost la birou.",
+            "Întâlnirea a avut loc la birou.",
+            "Discuția a început la birou.",
+            "Discuția a început la birou, la ora nouă.",
+            "Discuția noastră despre instrucțiuni pentru un raport a început la birou, la ora nouă."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -8567,8 +9030,27 @@
             "la ora 9",
             "la 9",
             "9",
-            "9:00"
+            "9:00",
+            "la 9:00",
+            "Întâlnirea a fost la ora nouă.",
+            "Întâlnirea a fost la nouă.",
+            "Întâlnirea a fost la ora 9.",
+            "Întâlnirea a fost la 9.",
+            "Întâlnirea a fost la 9:00.",
+            "Întâlnirea a avut loc la ora nouă.",
+            "Întâlnirea a avut loc la nouă.",
+            "Întâlnirea a avut loc la ora 9.",
+            "Întâlnirea a avut loc la 9.",
+            "Întâlnirea a avut loc la 9:00.",
+            "Discuția a început la ora nouă.",
+            "Discuția a început la nouă.",
+            "Discuția a început la ora 9.",
+            "Discuția a început la 9.",
+            "Discuția a început la 9:00.",
+            "Discuția a început la birou, la ora nouă.",
+            "Discuția noastră despre instrucțiuni pentru un raport a început la birou, la ora nouă."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -8577,14 +9059,25 @@
             "un fișier",
             "fișier"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un fișier»."
         },
         {
           "prompt": "Был ли отчёт уже отправлен?",
           "answers": [
             "nu",
-            "nu încă"
+            "nu încă",
+            "Nu l-am trimis încă.",
+            "Nu l-a trimis încă.",
+            "Nu a fost trimis.",
+            "Nu a fost trimis încă.",
+            "Raportul nu a fost trimis încă.",
+            "Nu, nu a fost trimis încă.",
+            "Raportul l-am citit, dar nu l-am trimis încă."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Raportul l-am citit, dar nu l-am trimis încă. Colega m-a rugat să-l verific din nou. Mi-a spus să nu-l modific înainte să discutăm cifrele împreună.»."
         }
       ],
@@ -8594,6 +9087,9 @@
           "answers": [
             "acasă",
             "acasă"
+          ],
+          "frames": [
+            "Trebuia să fiu {}."
           ],
           "explanation": "В записи прямо названо место: «acasă»."
         },
@@ -8607,8 +9103,26 @@
             "la ora 8",
             "la 8",
             "8",
-            "8:00"
+            "8:00",
+            "la 8:00",
+            "Întâlnirea a fost la ora opt.",
+            "Întâlnirea a fost la opt.",
+            "Întâlnirea a fost la ora 8.",
+            "Întâlnirea a fost la 8.",
+            "Întâlnirea a fost la 8:00.",
+            "Întâlnirea a avut loc la ora opt.",
+            "Întâlnirea a avut loc la opt.",
+            "Întâlnirea a avut loc la ora 8.",
+            "Întâlnirea a avut loc la 8.",
+            "Întâlnirea a avut loc la 8:00.",
+            "Trebuia să fiu acasă la ora opt.",
+            "Trebuia să fiu acasă la opt.",
+            "Trebuia să fiu acasă la ora 8.",
+            "Trebuia să fiu acasă la 8.",
+            "Trebuia să fiu acasă la 8:00.",
+            "Trebuia să fiu acasă, la ora opt."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora opt»."
         },
         {
@@ -8617,12 +9131,19 @@
             "un dosar",
             "dosar"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un dosar»."
         },
         {
           "prompt": "Где нельзя было оставлять документы?",
           "answers": [
             "în mașină"
+          ],
+          "frames": [
+            "Nu trebuia să lase documentele {}.",
+            "Documentele nu trebuiau lăsate {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Documentele le-am pus într-un dosar. Prietenului i-am spus să le verifice, apoi să mi le aducă. Nu trebuia să le lase în mașină, pentru că aveam nevoie de ele.»."
         }
@@ -9551,6 +10072,9 @@
             "în sala comună",
             "sala comună"
           ],
+          "frames": [
+            "Locul întâlnirii era {}."
+          ],
           "explanation": "В записи прямо названо место: «în sala comună»."
         },
         {
@@ -9563,8 +10087,31 @@
             "la ora 7",
             "la 7",
             "7",
-            "7:00"
+            "7:00",
+            "la 7:00",
+            "Întâlnirea a fost la ora șapte.",
+            "Întâlnirea a fost la șapte.",
+            "Întâlnirea a fost la ora 7.",
+            "Întâlnirea a fost la 7.",
+            "Întâlnirea a fost la 7:00.",
+            "Întâlnirea a avut loc la ora șapte.",
+            "Întâlnirea a avut loc la șapte.",
+            "Întâlnirea a avut loc la ora 7.",
+            "Întâlnirea a avut loc la 7.",
+            "Întâlnirea a avut loc la 7:00.",
+            "Ne-am întâlnit la ora șapte.",
+            "Ne-am întâlnit la șapte.",
+            "Ne-am întâlnit la ora 7.",
+            "Ne-am întâlnit la 7.",
+            "Ne-am întâlnit la 7:00.",
+            "S-au întâlnit la ora șapte.",
+            "S-au întâlnit la șapte.",
+            "S-au întâlnit la ora 7.",
+            "S-au întâlnit la 7.",
+            "S-au întâlnit la 7:00.",
+            "Ne-am întâlnit în sala comună, la ora șapte."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -9573,14 +10120,24 @@
             "o propunere",
             "propunere"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o propunere»."
         },
         {
           "prompt": "Приняли ли окончательное решение?",
           "answers": [
             "nu",
-            "nu încă"
+            "nu încă",
+            "Nu am decis încă.",
+            "Nu am decis încă varianta finală.",
+            "Nu au decis încă.",
+            "Nu au decis încă varianta finală.",
+            "Nu au luat o decizie finală.",
+            "Nu, nu au luat încă o decizie finală."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am putea muta întâlnirea într-o sală mai mare. Eu aș prefera să păstrăm aceeași zi, iar vecina ar vrea o altă oră. Nu am decis încă varianta finală.»."
         }
       ],
@@ -9589,8 +10146,13 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la telefon",
-            "telefon"
+            "telefon",
+            "Am stabilit întâlnirea la telefon.",
+            "Au stabilit întâlnirea la telefon.",
+            "Am stabilit întâlnirea la telefon, la ora unsprezece.",
+            "Am stabilit întâlnirea la telefon, la ora unsprezece și am adus o confirmare."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la telefon»."
         },
         {
@@ -9603,8 +10165,27 @@
             "la ora 11",
             "la 11",
             "11",
-            "11:00"
+            "11:00",
+            "la 11:00",
+            "Întâlnirea a fost la ora unsprezece.",
+            "Întâlnirea a fost la unsprezece.",
+            "Întâlnirea a fost la ora 11.",
+            "Întâlnirea a fost la 11.",
+            "Întâlnirea a fost la 11:00.",
+            "Întâlnirea a avut loc la ora unsprezece.",
+            "Întâlnirea a avut loc la unsprezece.",
+            "Întâlnirea a avut loc la ora 11.",
+            "Întâlnirea a avut loc la 11.",
+            "Întâlnirea a avut loc la 11:00.",
+            "Am stabilit întâlnirea la ora unsprezece.",
+            "Am stabilit întâlnirea la unsprezece.",
+            "Am stabilit întâlnirea la ora 11.",
+            "Am stabilit întâlnirea la 11.",
+            "Am stabilit întâlnirea la 11:00.",
+            "Am stabilit întâlnirea la telefon, la ora unsprezece.",
+            "Am stabilit întâlnirea la telefon, la ora unsprezece și am adus o confirmare."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora unsprezece»."
         },
         {
@@ -9612,6 +10193,9 @@
           "answers": [
             "o confirmare",
             "confirmare"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o confirmare»."
         },
@@ -9621,6 +10205,9 @@
             "o explicație",
             "condițiile",
             "precizarea condițiilor"
+          ],
+          "frames": [
+            "Povestitorul a cerut {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Aș dori o explicație, nu o anulare automată. Operatorul a spus că am putea schimba data. I-am cerut să precizeze condițiile înainte să aleg această posibilitate.»."
         }
@@ -10621,8 +11208,15 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la agenție",
-            "agenție"
+            "agenție",
+            "Întâlnirea a fost la agenție.",
+            "Întâlnirea a avut loc la agenție.",
+            "Ne-am întâlnit la agenție.",
+            "S-au întâlnit la agenție.",
+            "Ne-am întâlnit la agenție, la ora patru.",
+            "Ieri am vorbit cu un coleg, iar astăzi ne-am întâlnit la agenție, la ora patru."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la agenție»."
         },
         {
@@ -10635,8 +11229,32 @@
             "la ora 4",
             "la 4",
             "4",
-            "4:00"
+            "4:00",
+            "la 4:00",
+            "Întâlnirea a fost la ora patru.",
+            "Întâlnirea a fost la patru.",
+            "Întâlnirea a fost la ora 4.",
+            "Întâlnirea a fost la 4.",
+            "Întâlnirea a fost la 4:00.",
+            "Întâlnirea a avut loc la ora patru.",
+            "Întâlnirea a avut loc la patru.",
+            "Întâlnirea a avut loc la ora 4.",
+            "Întâlnirea a avut loc la 4.",
+            "Întâlnirea a avut loc la 4:00.",
+            "Ne-am întâlnit la ora patru.",
+            "Ne-am întâlnit la patru.",
+            "Ne-am întâlnit la ora 4.",
+            "Ne-am întâlnit la 4.",
+            "Ne-am întâlnit la 4:00.",
+            "S-au întâlnit la ora patru.",
+            "S-au întâlnit la patru.",
+            "S-au întâlnit la ora 4.",
+            "S-au întâlnit la 4.",
+            "S-au întâlnit la 4:00.",
+            "Ne-am întâlnit la agenție, la ora patru.",
+            "Ieri am vorbit cu un coleg, iar astăzi ne-am întâlnit la agenție, la ora patru."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -10645,12 +11263,19 @@
             "o ofertă",
             "ofertă"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o ofertă»."
         },
         {
           "prompt": "Что нужно проверить при сравнении предложений?",
           "answers": [
             "costul total"
+          ],
+          "frames": [
+            "Trebuie să verific {}.",
+            "Trebuie verificat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Dacă oferta include cheltuielile, o putem compara direct cu cealaltă. Dacă aș avea un buget mai mare, aș alege camera luminoasă. Acum trebuie să verific costul total.»."
         }
@@ -10660,8 +11285,14 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la un prieten",
-            "un prieten"
+            "un prieten",
+            "Întâlnirea a fost la un prieten.",
+            "Întâlnirea a avut loc la un prieten.",
+            "Ne-am întâlnit la un prieten.",
+            "S-au întâlnit la un prieten.",
+            "Ne-am întâlnit la un prieten, la ora șase."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la un prieten»."
         },
         {
@@ -10674,8 +11305,31 @@
             "la ora 6",
             "la 6",
             "6",
-            "6:00"
+            "6:00",
+            "la 6:00",
+            "Întâlnirea a fost la ora șase.",
+            "Întâlnirea a fost la șase.",
+            "Întâlnirea a fost la ora 6.",
+            "Întâlnirea a fost la 6.",
+            "Întâlnirea a fost la 6:00.",
+            "Întâlnirea a avut loc la ora șase.",
+            "Întâlnirea a avut loc la șase.",
+            "Întâlnirea a avut loc la ora 6.",
+            "Întâlnirea a avut loc la 6.",
+            "Întâlnirea a avut loc la 6:00.",
+            "Ne-am întâlnit la ora șase.",
+            "Ne-am întâlnit la șase.",
+            "Ne-am întâlnit la ora 6.",
+            "Ne-am întâlnit la 6.",
+            "Ne-am întâlnit la 6:00.",
+            "S-au întâlnit la ora șase.",
+            "S-au întâlnit la șase.",
+            "S-au întâlnit la ora 6.",
+            "S-au întâlnit la 6.",
+            "S-au întâlnit la 6:00.",
+            "Ne-am întâlnit la un prieten, la ora șase."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -10684,14 +11338,24 @@
             "o hartă",
             "hartă"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
         {
           "prompt": "Какой транспорт выбран на случай дождя?",
           "answers": [
             "autobuzul",
-            "cu autobuzul"
+            "cu autobuzul",
+            "Luăm autobuzul.",
+            "Dacă plouă, luăm autobuzul.",
+            "Dacă plouă, iau autobuzul.",
+            "Au ales autobuzul.",
+            "Mergem cu autobuzul.",
+            "Merg cu autobuzul."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Dacă vremea este bună, mergem pe jos. Dacă plouă, luăm autobuzul. Colegul a propus o a treia variantă, dar eu nu știu dacă este posibil să folosim acel traseu.»."
         }
       ]
@@ -11747,8 +12411,13 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la secretariat",
-            "secretariat"
+            "secretariat",
+            "Întâlnirea a fost la secretariat.",
+            "Întâlnirea a avut loc la secretariat.",
+            "Întâlnirea a avut loc la secretariat, la ora zece.",
+            "Întâlnirea a fost la secretariat, la ora zece."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la secretariat»."
         },
         {
@@ -11761,8 +12430,22 @@
             "la ora 10",
             "la 10",
             "10",
-            "10:00"
+            "10:00",
+            "la 10:00",
+            "Întâlnirea a fost la ora zece.",
+            "Întâlnirea a fost la zece.",
+            "Întâlnirea a fost la ora 10.",
+            "Întâlnirea a fost la 10.",
+            "Întâlnirea a fost la 10:00.",
+            "Întâlnirea a avut loc la ora zece.",
+            "Întâlnirea a avut loc la zece.",
+            "Întâlnirea a avut loc la ora 10.",
+            "Întâlnirea a avut loc la 10.",
+            "Întâlnirea a avut loc la 10:00.",
+            "Întâlnirea a avut loc la secretariat, la ora zece.",
+            "Întâlnirea a fost la secretariat, la ora zece."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -11771,14 +12454,21 @@
             "o cerere",
             "cerere"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o cerere»."
         },
         {
           "prompt": "Кто проверяет заявку?",
           "answers": [
             "secretara",
-            "de secretară"
+            "de secretară",
+            "Secretara verifică cererea.",
+            "Cererea este verificată de secretară.",
+            "Cererea este verificată de secretară, apoi copia este trimisă coordonatorului."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Cererea este verificată de secretară, apoi copia este trimisă coordonatorului. Nu toate documentele sunt păstrate în același loc. Am cerut să fie clar cine primește fiecare exemplar.»."
         }
       ],
@@ -11787,8 +12477,14 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la birou",
-            "birou"
+            "birou",
+            "Întâlnirea a fost la birou.",
+            "Întâlnirea a avut loc la birou.",
+            "M-am întâlnit cu un vecin la birou.",
+            "M-am întâlnit cu un vecin la birou, la ora trei.",
+            "Pentru o discuție despre prezentarea etapelor unui raport, m-am întâlnit cu un vecin la birou, la ora trei."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -11801,8 +12497,27 @@
             "la ora 3",
             "la 3",
             "3",
-            "3:00"
+            "3:00",
+            "la 3:00",
+            "Întâlnirea a fost la ora trei.",
+            "Întâlnirea a fost la trei.",
+            "Întâlnirea a fost la ora 3.",
+            "Întâlnirea a fost la 3.",
+            "Întâlnirea a fost la 3:00.",
+            "Întâlnirea a avut loc la ora trei.",
+            "Întâlnirea a avut loc la trei.",
+            "Întâlnirea a avut loc la ora 3.",
+            "Întâlnirea a avut loc la 3.",
+            "Întâlnirea a avut loc la 3:00.",
+            "M-am întâlnit cu un vecin la ora trei.",
+            "M-am întâlnit cu un vecin la trei.",
+            "M-am întâlnit cu un vecin la ora 3.",
+            "M-am întâlnit cu un vecin la 3.",
+            "M-am întâlnit cu un vecin la 3:00.",
+            "M-am întâlnit cu un vecin la birou, la ora trei.",
+            "Pentru o discuție despre prezentarea etapelor unui raport, m-am întâlnit cu un vecin la birou, la ora trei."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora trei»."
         },
         {
@@ -11810,6 +12525,9 @@
           "answers": [
             "un fișier",
             "fișier"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un fișier»."
         },
@@ -11819,6 +12537,10 @@
             "două",
             "2",
             "două persoane"
+          ],
+          "frames": [
+            "În total, {} vor citi raportul.",
+            "{} vor citi raportul."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Raportul va fi citit de două persoane. Observațiile sunt adunate într-un singur fișier. Eu trebuie să explic diferența dintre varianta propusă și cea care a fost deja aprobată.»."
         }
@@ -12885,8 +13607,15 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "în hol",
-            "hol"
+            "hol",
+            "Întâlnirea a fost în hol.",
+            "Întâlnirea a avut loc în hol.",
+            "Ne-am întâlnit în hol.",
+            "S-au întâlnit în hol.",
+            "Ne-am întâlnit în hol, la ora opt.",
+            "Pentru exercițiu ne-am întâlnit în hol, la ora opt."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «în hol»."
         },
         {
@@ -12899,8 +13628,32 @@
             "la ora 8",
             "la 8",
             "8",
-            "8:00"
+            "8:00",
+            "la 8:00",
+            "Întâlnirea a fost la ora opt.",
+            "Întâlnirea a fost la opt.",
+            "Întâlnirea a fost la ora 8.",
+            "Întâlnirea a fost la 8.",
+            "Întâlnirea a fost la 8:00.",
+            "Întâlnirea a avut loc la ora opt.",
+            "Întâlnirea a avut loc la opt.",
+            "Întâlnirea a avut loc la ora 8.",
+            "Întâlnirea a avut loc la 8.",
+            "Întâlnirea a avut loc la 8:00.",
+            "Ne-am întâlnit la ora opt.",
+            "Ne-am întâlnit la opt.",
+            "Ne-am întâlnit la ora 8.",
+            "Ne-am întâlnit la 8.",
+            "Ne-am întâlnit la 8:00.",
+            "S-au întâlnit la ora opt.",
+            "S-au întâlnit la opt.",
+            "S-au întâlnit la ora 8.",
+            "S-au întâlnit la 8.",
+            "S-au întâlnit la 8:00.",
+            "Ne-am întâlnit în hol, la ora opt.",
+            "Pentru exercițiu ne-am întâlnit în hol, la ora opt."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora opt»."
         },
         {
@@ -12909,14 +13662,22 @@
             "un anunț",
             "anunț"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un anunț»."
         },
         {
           "prompt": "До какого дня принимались заявки?",
           "answers": [
             "până vineri",
-            "vineri"
+            "vineri",
+            "Se primesc cereri până vineri.",
+            "Se primeau cereri până vineri.",
+            "Cererile se primeau până vineri.",
+            "În anunț scria că se primesc cereri până vineri."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În anunț scria că se primesc cereri până vineri. Nu se lucra sâmbăta. Un vecin a confundat termenul pentru cereri cu programul general și a cerut o clarificare.»."
         }
       ],
@@ -12926,6 +13687,9 @@
           "answers": [
             "în sala de lucru",
             "sala de lucru"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în sala de lucru»."
         },
@@ -12939,8 +13703,27 @@
             "la ora 2",
             "la 2",
             "2",
-            "2:00"
+            "2:00",
+            "la 2:00",
+            "Întâlnirea a fost la ora două.",
+            "Întâlnirea a fost la două.",
+            "Întâlnirea a fost la ora 2.",
+            "Întâlnirea a fost la 2.",
+            "Întâlnirea a fost la 2:00.",
+            "Întâlnirea a avut loc la ora două.",
+            "Întâlnirea a avut loc la două.",
+            "Întâlnirea a avut loc la ora 2.",
+            "Întâlnirea a avut loc la 2.",
+            "Întâlnirea a avut loc la 2:00.",
+            "Întâlnirea era la ora două.",
+            "Întâlnirea era la două.",
+            "Întâlnirea era la ora 2.",
+            "Întâlnirea era la 2.",
+            "Întâlnirea era la 2:00.",
+            "Întâlnirea era în sala de lucru, la ora două.",
+            "Întâlnirea era în sala de lucru, la ora două, iar obiectul necesar era un program."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora două»."
         },
         {
@@ -12949,12 +13732,19 @@
             "un program",
             "program"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un program»."
         },
         {
           "prompt": "Как организована работа: индивидуально или в парах?",
           "answers": [
             "în perechi"
+          ],
+          "frames": [
+            "La atelier se lucrează {}.",
+            "Se lucrează {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «La atelier se lucrează în perechi. Participanții se ajută, iar materialele se împart la început. Nu se folosesc telefoanele în timpul explicației, dar la pauză se pot consulta notițele digitale.»."
         }
@@ -13945,8 +14735,13 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la birou",
-            "birou"
+            "birou",
+            "Întâlnirea a fost la birou.",
+            "Întâlnirea a avut loc la birou.",
+            "Întâlnirea era la birou.",
+            "Întâlnirea era la birou, la ora nouă."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -13959,8 +14754,26 @@
             "la ora 9",
             "la 9",
             "9",
-            "9:00"
+            "9:00",
+            "la 9:00",
+            "Întâlnirea a fost la ora nouă.",
+            "Întâlnirea a fost la nouă.",
+            "Întâlnirea a fost la ora 9.",
+            "Întâlnirea a fost la 9.",
+            "Întâlnirea a fost la 9:00.",
+            "Întâlnirea a avut loc la ora nouă.",
+            "Întâlnirea a avut loc la nouă.",
+            "Întâlnirea a avut loc la ora 9.",
+            "Întâlnirea a avut loc la 9.",
+            "Întâlnirea a avut loc la 9:00.",
+            "Întâlnirea era la ora nouă.",
+            "Întâlnirea era la nouă.",
+            "Întâlnirea era la ora 9.",
+            "Întâlnirea era la 9.",
+            "Întâlnirea era la 9:00.",
+            "Întâlnirea era la birou, la ora nouă."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -13968,6 +14781,9 @@
           "answers": [
             "o listă",
             "listă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o listă»."
         },
@@ -13978,6 +14794,9 @@
             "2",
             "două mesaje"
           ],
+          "frames": [
+            "Mai aveam de trimis {}."
+          ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Mai aveam două mesaje de trimis și un tabel de verificat. Mesajele deja trimise erau într-un folder separat. Am explicat colegilor că lista arată lucrul rămas, nu rezultatul final.»."
         }
       ],
@@ -13987,6 +14806,10 @@
           "answers": [
             "acasă",
             "acasă"
+          ],
+          "frames": [
+            "Întâlnirea a avut loc {}.",
+            "Am organizat întâlnirea {}."
           ],
           "explanation": "В записи прямо названо место: «acasă»."
         },
@@ -14000,8 +14823,27 @@
             "la ora 4",
             "la 4",
             "4",
-            "4:00"
+            "4:00",
+            "la 4:00",
+            "Întâlnirea a fost la ora patru.",
+            "Întâlnirea a fost la patru.",
+            "Întâlnirea a fost la ora 4.",
+            "Întâlnirea a fost la 4.",
+            "Întâlnirea a fost la 4:00.",
+            "Întâlnirea a avut loc la ora patru.",
+            "Întâlnirea a avut loc la patru.",
+            "Întâlnirea a avut loc la ora 4.",
+            "Întâlnirea a avut loc la 4.",
+            "Întâlnirea a avut loc la 4:00.",
+            "Am organizat o întâlnire la ora patru.",
+            "Am organizat o întâlnire la patru.",
+            "Am organizat o întâlnire la ora 4.",
+            "Am organizat o întâlnire la 4.",
+            "Am organizat o întâlnire la 4:00.",
+            "Am organizat o întâlnire acasă, la ora patru.",
+            "Am organizat o întâlnire despre pregătirea unei camere pentru oaspeți acasă, la ora patru."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -14010,14 +14852,26 @@
             "un mesaj",
             "mesaj"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un mesaj»."
         },
         {
           "prompt": "Была ли комната уже убрана?",
           "answers": [
             "nu",
-            "nu era curățată"
+            "nu era curățată",
+            "era de curățat",
+            "nu încă",
+            "Nu, era de curățat.",
+            "Camera era de curățat.",
+            "Camera era de curățat, nu deja curățată.",
+            "Camera nu era încă curățată.",
+            "Nu era încă curățată.",
+            "Nu, nu era curățată."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Camera era de curățat, nu deja curățată. Aveam și o lampă de verificat. Am împărțit sarcinile, apoi am stabilit cine anunță când fiecare lucru este gata.»."
         }
       ]
@@ -14977,6 +15831,10 @@
             "într-o stație",
             "într-o stație"
           ],
+          "frames": [
+            "Întâlnirea a avut loc {}.",
+            "M-am întâlnit cu Dan {}."
+          ],
           "explanation": "В записи прямо названо место: «într-o stație»."
         },
         {
@@ -14989,24 +15847,51 @@
             "la ora 6",
             "la 6",
             "6",
-            "6:00"
+            "6:00",
+            "la 6:00",
+            "Întâlnirea a fost la ora șase.",
+            "Întâlnirea a fost la șase.",
+            "Întâlnirea a fost la ora 6.",
+            "Întâlnirea a fost la 6.",
+            "Întâlnirea a fost la 6:00.",
+            "Întâlnirea a avut loc la ora șase.",
+            "Întâlnirea a avut loc la șase.",
+            "Întâlnirea a avut loc la ora 6.",
+            "Întâlnirea a avut loc la 6.",
+            "Întâlnirea a avut loc la 6:00.",
+            "M-am întâlnit cu Dan la ora șase.",
+            "M-am întâlnit cu Dan la șase.",
+            "M-am întâlnit cu Dan la ora 6.",
+            "M-am întâlnit cu Dan la 6.",
+            "M-am întâlnit cu Dan la 6:00.",
+            "M-am întâlnit cu Dan într-o stație, la ora șase."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
           "prompt": "Что подготовил рассказчик?",
           "answers": [
             "un ziar",
-            "ziar"
+            "ziar",
+            "Am pregătit un ziar.",
+            "A pregătit un ziar.",
+            "Povestitorul a pregătit un ziar."
           ],
+          "format": "full",
           "explanation": "В записи рассказчик называет подготовленный материал: «am pregătit un ziar»."
         },
         {
           "prompt": "Кто непосредственно прочитал объявление?",
           "answers": [
             "povestitorul",
-            "eu"
+            "eu",
+            "Eu am citit afișul.",
+            "Povestitorul a citit afișul.",
+            "Am citit afișul.",
+            "Eu am citit afișul; prietenul meu doar a ascultat explicația de la mine."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Mergând spre casă, am observat un afiș nou. Citindu-l, am aflat că biblioteca organizează o întâlnire. Eu am citit afișul; prietenul meu doar a ascultat explicația de la mine.»."
         }
       ],
@@ -15015,8 +15900,15 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la bibliotecă",
-            "bibliotecă"
+            "bibliotecă",
+            "Întâlnirea a fost la bibliotecă.",
+            "Întâlnirea a avut loc la bibliotecă.",
+            "Am stabilit întâlnirea la bibliotecă.",
+            "Au stabilit întâlnirea la bibliotecă.",
+            "Am stabilit întâlnirea la bibliotecă, la ora două.",
+            "Am pregătit un caiet și am stabilit întâlnirea la bibliotecă, la ora două."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la bibliotecă»."
         },
         {
@@ -15029,22 +15921,49 @@
             "la ora 2",
             "la 2",
             "2",
-            "2:00"
+            "2:00",
+            "la 2:00",
+            "Întâlnirea a fost la ora două.",
+            "Întâlnirea a fost la două.",
+            "Întâlnirea a fost la ora 2.",
+            "Întâlnirea a fost la 2.",
+            "Întâlnirea a fost la 2:00.",
+            "Întâlnirea a avut loc la ora două.",
+            "Întâlnirea a avut loc la două.",
+            "Întâlnirea a avut loc la ora 2.",
+            "Întâlnirea a avut loc la 2.",
+            "Întâlnirea a avut loc la 2:00.",
+            "Am stabilit întâlnirea la ora două.",
+            "Am stabilit întâlnirea la două.",
+            "Am stabilit întâlnirea la ora 2.",
+            "Am stabilit întâlnirea la 2.",
+            "Am stabilit întâlnirea la 2:00.",
+            "Am stabilit întâlnirea la bibliotecă, la ora două.",
+            "Am pregătit un caiet și am stabilit întâlnirea la bibliotecă, la ora două."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora două»."
         },
         {
           "prompt": "Что подготовил рассказчик?",
           "answers": [
             "un caiet",
-            "caiet"
+            "caiet",
+            "Am pregătit un caiet.",
+            "A pregătit un caiet.",
+            "Povestitorul a pregătit un caiet."
           ],
+          "format": "full",
           "explanation": "В записи рассказчик называет подготовленный материал: «Am pregătit un caiet»."
         },
         {
           "prompt": "О чём попросила уставшая коллега?",
           "answers": [
             "o pauză"
+          ],
+          "frames": [
+            "Colega a cerut {}.",
+            "Colega mea a cerut {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Ascultând dialogul, am notat numai cuvintele-cheie. Fiind obosită, colega mea a cerut o pauză. După pauză am reluat partea neclară, fără să repetăm întreaga înregistrare de la început.»."
         }
@@ -16224,8 +17143,15 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la secretariat",
-            "secretariat"
+            "secretariat",
+            "Întâlnirea a fost la secretariat.",
+            "Întâlnirea a avut loc la secretariat.",
+            "Am stabilit o întâlnire la secretariat.",
+            "Au stabilit o întâlnire la secretariat.",
+            "Am stabilit o întâlnire la secretariat, la ora zece.",
+            "Pentru clarificarea unei înscrieri prin telefon, am stabilit o întâlnire la secretariat, la ora zece."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la secretariat»."
         },
         {
@@ -16238,8 +17164,27 @@
             "la ora 10",
             "la 10",
             "10",
-            "10:00"
+            "10:00",
+            "la 10:00",
+            "Întâlnirea a fost la ora zece.",
+            "Întâlnirea a fost la zece.",
+            "Întâlnirea a fost la ora 10.",
+            "Întâlnirea a fost la 10.",
+            "Întâlnirea a fost la 10:00.",
+            "Întâlnirea a avut loc la ora zece.",
+            "Întâlnirea a avut loc la zece.",
+            "Întâlnirea a avut loc la ora 10.",
+            "Întâlnirea a avut loc la 10.",
+            "Întâlnirea a avut loc la 10:00.",
+            "Am stabilit o întâlnire la ora zece.",
+            "Am stabilit o întâlnire la zece.",
+            "Am stabilit o întâlnire la ora 10.",
+            "Am stabilit o întâlnire la 10.",
+            "Am stabilit o întâlnire la 10:00.",
+            "Am stabilit o întâlnire la secretariat, la ora zece.",
+            "Pentru clarificarea unei înscrieri prin telefon, am stabilit o întâlnire la secretariat, la ora zece."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -16247,6 +17192,9 @@
           "answers": [
             "un formular",
             "formular"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un formular»."
         },
@@ -16257,6 +17205,9 @@
             "2",
             "două copii"
           ],
+          "frames": [
+            "Aveau nevoie de {}."
+          ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Nu știam cui trebuie să trimit cererea și câte copii sunt necesare. Am întrebat dacă primesc documente prin e-mail. Răspunsul despre copii era clar: aveau nevoie de două.»."
         }
       ],
@@ -16265,8 +17216,13 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la gară",
-            "gară"
+            "gară",
+            "Întâlnirea a fost la gară.",
+            "Întâlnirea a avut loc la gară.",
+            "Întâlnirea a avut loc la gară, la ora cinci.",
+            "Întâlnirea a avut loc la gară, la ora cinci, iar eu aveam o hartă."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la gară»."
         },
         {
@@ -16279,8 +17235,22 @@
             "la ora 5",
             "la 5",
             "5",
-            "5:00"
+            "5:00",
+            "la 5:00",
+            "Întâlnirea a fost la ora cinci.",
+            "Întâlnirea a fost la cinci.",
+            "Întâlnirea a fost la ora 5.",
+            "Întâlnirea a fost la 5.",
+            "Întâlnirea a fost la 5:00.",
+            "Întâlnirea a avut loc la ora cinci.",
+            "Întâlnirea a avut loc la cinci.",
+            "Întâlnirea a avut loc la ora 5.",
+            "Întâlnirea a avut loc la 5.",
+            "Întâlnirea a avut loc la 5:00.",
+            "Întâlnirea a avut loc la gară, la ora cinci.",
+            "Întâlnirea a avut loc la gară, la ora cinci, iar eu aveam o hartă."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora cinci»."
         },
         {
@@ -16288,6 +17258,9 @@
           "answers": [
             "o hartă",
             "hartă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
@@ -16297,6 +17270,9 @@
             "aproximativ cinci",
             "cinci",
             "5"
+          ],
+          "frames": [
+            "Drumul pe jos durează {} minute."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Nu am înțeles unde schimb autobuzul. Am întrebat și cât durează drumul pe jos între stații. Persoana de la informații a spus că trebuie să merg aproximativ cinci minute.»."
         }
@@ -17286,8 +18262,14 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la birou",
-            "birou"
+            "birou",
+            "Întâlnirea a fost la birou.",
+            "Întâlnirea a avut loc la birou.",
+            "Discuția a început la birou.",
+            "Discuția a început la birou, la ora nouă.",
+            "Discuția noastră despre transmiterea unui mesaj de la secretariat a început la birou, la ora nouă."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -17300,8 +18282,27 @@
             "la ora 9",
             "la 9",
             "9",
-            "9:00"
+            "9:00",
+            "la 9:00",
+            "Întâlnirea a fost la ora nouă.",
+            "Întâlnirea a fost la nouă.",
+            "Întâlnirea a fost la ora 9.",
+            "Întâlnirea a fost la 9.",
+            "Întâlnirea a fost la 9:00.",
+            "Întâlnirea a avut loc la ora nouă.",
+            "Întâlnirea a avut loc la nouă.",
+            "Întâlnirea a avut loc la ora 9.",
+            "Întâlnirea a avut loc la 9.",
+            "Întâlnirea a avut loc la 9:00.",
+            "Discuția a început la ora nouă.",
+            "Discuția a început la nouă.",
+            "Discuția a început la ora 9.",
+            "Discuția a început la 9.",
+            "Discuția a început la 9:00.",
+            "Discuția a început la birou, la ora nouă.",
+            "Discuția noastră despre transmiterea unui mesaj de la secretariat a început la birou, la ora nouă."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -17310,12 +18311,18 @@
             "un caiet",
             "caiet"
           ],
+          "frames": [
+            "Secretara ne-a rugat să venim cu {}."
+          ],
           "explanation": "Просьба секретаря в записи: «ne-a rugat să venim cu un caiet»."
         },
         {
           "prompt": "В какой день начинается группа по словам секретаря?",
           "answers": [
             "luni"
+          ],
+          "frames": [
+            "Grupa începe {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Secretara a spus că grupa începe luni și ne-a rugat să venim cu un caiet. Eu am transmis mesajul colegilor, păstrând ziua și obiectul cerut, fără să adaug alte condiții.»."
         }
@@ -17326,6 +18333,9 @@
           "answers": [
             "într-o cafenea",
             "într-o cafenea"
+          ],
+          "frames": [
+            "Trebuia să fiu {}."
           ],
           "explanation": "В записи прямо названо место: «într-o cafenea»."
         },
@@ -17339,8 +18349,26 @@
             "la ora 6",
             "la 6",
             "6",
-            "6:00"
+            "6:00",
+            "la 6:00",
+            "Întâlnirea a fost la ora șase.",
+            "Întâlnirea a fost la șase.",
+            "Întâlnirea a fost la ora 6.",
+            "Întâlnirea a fost la 6.",
+            "Întâlnirea a fost la 6:00.",
+            "Întâlnirea a avut loc la ora șase.",
+            "Întâlnirea a avut loc la șase.",
+            "Întâlnirea a avut loc la ora 6.",
+            "Întâlnirea a avut loc la 6.",
+            "Întâlnirea a avut loc la 6:00.",
+            "Trebuia să fiu într-o cafenea la ora șase.",
+            "Trebuia să fiu într-o cafenea la șase.",
+            "Trebuia să fiu într-o cafenea la ora 6.",
+            "Trebuia să fiu într-o cafenea la 6.",
+            "Trebuia să fiu într-o cafenea la 6:00.",
+            "Trebuia să fiu într-o cafenea, la ora șase."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -17349,12 +18377,19 @@
             "un bilet",
             "bilet"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un bilet»."
         },
         {
           "prompt": "Какую деталь об остановке не уточнили?",
           "answers": [
             "durata opririi"
+          ],
+          "frames": [
+            "Angajatul nu a precizat {}.",
+            "Nu s-a precizat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Un călător a întrebat dacă trenul oprește la Brașov. Angajatul a răspuns că oprește, dar nu a precizat durata opririi. Eu am păstrat această informație ca necunoscută în povestire.»."
         }
@@ -18159,13 +19194,33 @@
         "familyId": "G.B1.17.o3.practice.gap.1",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Первый шаг: распознайте нужную форму. Вставьте только пропущенную группу. Значение: «Было холодно, поэтому я вошёл.».\nEra frig, ___ am intrat.",
+        "prompt": "Передайте смысл «Было холодно, поэтому я вошёл». Вставьте только связку.\nEra frig, ___ am intrat.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "așa că",
           "de aceea",
           "prin urmare",
-          "astfel că"
+          "astfel că",
+          "drept urmare",
+          "așadar",
+          "în consecință",
+          "deci",
+          "ca urmare",
+          "astfel",
+          "ca atare",
+          "din acest motiv",
+          "așa încât",
+          "astfel încât",
+          "motiv pentru care",
+          "prin urmare,",
+          "drept urmare,",
+          "așadar,",
+          "în consecință,",
+          "ca urmare,",
+          "astfel,",
+          "de aceea,",
+          "ca atare,",
+          "din acest motiv,"
         ],
         "explanation": "Așa că, de aceea и prin urmare вводят результат. Era frig сообщает причину, а am intrat называет действие, которым ответили на холод. Если поменять части местами, получится Am intrat pentru că era frig. В таком порядке союз вводит причину. Здесь холод уже стоит в начале, поэтому после пропуска уточняется реакция на него. Из контекста задания ясно, что am intrat относится к одному говорящему.",
         "hint": "О холоде уже сказано. Пропущена связка, после которой сообщают, что сделали в ответ на него."
@@ -18194,13 +19249,33 @@
         "familyId": "G.B1.17.o3.practice.edit.3",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Проверьте соответствие формы и смысла. Редактор изменил выделенную группу, и она больше не передаёт заданный смысл: «Не было наличных, поэтому я заплатил картой.». Исправьте только эту группу; остальные слова сохраните. Запишите всё предложение.\nNu aveam numerar, «ca să» am plătit cu cardul.",
+        "prompt": "Передайте смысл «У меня не было наличных, поэтому я заплатил картой». Замените выделенную связку и запишите всё предложение.\nNu aveam numerar, «ca să» am plătit cu cardul.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "Nu aveam numerar, așa că am plătit cu cardul.",
           "Nu aveam numerar, de aceea am plătit cu cardul.",
           "Nu aveam numerar, prin urmare am plătit cu cardul.",
-          "Nu aveam numerar, astfel că am plătit cu cardul."
+          "Nu aveam numerar, astfel că am plătit cu cardul.",
+          "Nu aveam numerar, drept urmare am plătit cu cardul.",
+          "Nu aveam numerar, așadar am plătit cu cardul.",
+          "Nu aveam numerar, în consecință am plătit cu cardul.",
+          "Nu aveam numerar, deci am plătit cu cardul.",
+          "Nu aveam numerar, ca urmare am plătit cu cardul.",
+          "Nu aveam numerar, astfel am plătit cu cardul.",
+          "Nu aveam numerar, ca atare am plătit cu cardul.",
+          "Nu aveam numerar, din acest motiv am plătit cu cardul.",
+          "Nu aveam numerar, așa încât am plătit cu cardul.",
+          "Nu aveam numerar, astfel încât am plătit cu cardul.",
+          "Nu aveam numerar, motiv pentru care am plătit cu cardul.",
+          "Nu aveam numerar, prin urmare, am plătit cu cardul.",
+          "Nu aveam numerar, drept urmare, am plătit cu cardul.",
+          "Nu aveam numerar, așadar, am plătit cu cardul.",
+          "Nu aveam numerar, în consecință, am plătit cu cardul.",
+          "Nu aveam numerar, ca urmare, am plătit cu cardul.",
+          "Nu aveam numerar, astfel, am plătit cu cardul.",
+          "Nu aveam numerar, de aceea, am plătit cu cardul.",
+          "Nu aveam numerar, ca atare, am plătit cu cardul.",
+          "Nu aveam numerar, din acest motiv, am plătit cu cardul."
         ],
         "explanation": "Așa că, de aceea и prin urmare указывают, что оплата картой стала результатом отсутствия наличных. Ca să ввело бы цель и потребовало бы другую форму глагола. Слова am plătit сообщают, что человек уже расплатился картой. В заданной рамке сохраняется am plătit. Для цели пришлось бы назвать, зачем было выполнено другое действие, например чтобы потом суметь расплатиться картой.",
         "hint": "Наличных уже не было, а оплата картой состоялась. Поставьте связку, которая ведёт от первой ситуации ко второй."
@@ -18239,13 +19314,33 @@
         "familyId": "G.B1.17.o3.control.transform.2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Новый адресат и предмет: восстановите самостоятельное сообщение. Восстановите полную румынскую фразу по рамке и точному русскому значению. Сохраните все данные слова и знаки: «Группа была полной, поэтому я выбрал другую.».\nCursul era plin, ___ am ales altă grupă.",
+        "prompt": "Передайте смысл «На курсе не осталось мест, поэтому я выбрал другую группу». Запишите предложение целиком. Сохраните все данные слова и знаки препинания.\nCursul era plin, ___ am ales altă grupă.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "Cursul era plin, așa că am ales altă grupă.",
           "Cursul era plin, de aceea am ales altă grupă.",
           "Cursul era plin, prin urmare am ales altă grupă.",
-          "Cursul era plin, astfel că am ales altă grupă."
+          "Cursul era plin, astfel că am ales altă grupă.",
+          "Cursul era plin, drept urmare am ales altă grupă.",
+          "Cursul era plin, așadar am ales altă grupă.",
+          "Cursul era plin, în consecință am ales altă grupă.",
+          "Cursul era plin, deci am ales altă grupă.",
+          "Cursul era plin, ca urmare am ales altă grupă.",
+          "Cursul era plin, astfel am ales altă grupă.",
+          "Cursul era plin, ca atare am ales altă grupă.",
+          "Cursul era plin, din acest motiv am ales altă grupă.",
+          "Cursul era plin, așa încât am ales altă grupă.",
+          "Cursul era plin, astfel încât am ales altă grupă.",
+          "Cursul era plin, motiv pentru care am ales altă grupă.",
+          "Cursul era plin, prin urmare, am ales altă grupă.",
+          "Cursul era plin, drept urmare, am ales altă grupă.",
+          "Cursul era plin, așadar, am ales altă grupă.",
+          "Cursul era plin, în consecință, am ales altă grupă.",
+          "Cursul era plin, ca urmare, am ales altă grupă.",
+          "Cursul era plin, astfel, am ales altă grupă.",
+          "Cursul era plin, de aceea, am ales altă grupă.",
+          "Cursul era plin, ca atare, am ales altă grupă.",
+          "Cursul era plin, din acest motiv, am ales altă grupă."
         ],
         "explanation": "В Cursul era plin, așa că am ales altă grupă выбор другой группы представлен как результат. De aceea и prin urmare тоже связывают это решение с заполненностью курса. Сначала названо отсутствие мест. Выбор другой группы следует за связкой. В первой части речь о заполненности курса, а altă относится к существительному grupă. Само действие am ales сохраняется: говорящий уже сделал выбор.",
         "hint": "Об отсутствии мест уже известно из первой части. Вторая часть даёт решение, принятое под влиянием этого факта.",
@@ -18357,8 +19452,14 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la birou",
-            "birou"
+            "birou",
+            "Întâlnirea a fost la birou.",
+            "Întâlnirea a avut loc la birou.",
+            "Ne-am întâlnit la birou.",
+            "S-au întâlnit la birou.",
+            "Ne-am întâlnit la birou, la ora nouă."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -18371,8 +19472,31 @@
             "la ora 9",
             "la 9",
             "9",
-            "9:00"
+            "9:00",
+            "la 9:00",
+            "Întâlnirea a fost la ora nouă.",
+            "Întâlnirea a fost la nouă.",
+            "Întâlnirea a fost la ora 9.",
+            "Întâlnirea a fost la 9.",
+            "Întâlnirea a fost la 9:00.",
+            "Întâlnirea a avut loc la ora nouă.",
+            "Întâlnirea a avut loc la nouă.",
+            "Întâlnirea a avut loc la ora 9.",
+            "Întâlnirea a avut loc la 9.",
+            "Întâlnirea a avut loc la 9:00.",
+            "Ne-am întâlnit la ora nouă.",
+            "Ne-am întâlnit la nouă.",
+            "Ne-am întâlnit la ora 9.",
+            "Ne-am întâlnit la 9.",
+            "Ne-am întâlnit la 9:00.",
+            "S-au întâlnit la ora nouă.",
+            "S-au întâlnit la nouă.",
+            "S-au întâlnit la ora 9.",
+            "S-au întâlnit la 9.",
+            "S-au întâlnit la 9:00.",
+            "Ne-am întâlnit la birou, la ora nouă."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -18381,14 +19505,23 @@
             "un mesaj",
             "mesaj"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un mesaj»."
         },
         {
           "prompt": "Приписал ли рассказчик вину водителю?",
           "answers": [
             "nu",
-            "nu știa cauza"
+            "nu știa cauza",
+            "Nu am spus că vina aparține șoferului.",
+            "Nu am spus că vina aparține șoferului, pentru că nu știam cauza absenței.",
+            "Nu a spus că vina aparține șoferului.",
+            "Nu a dat vina pe șofer.",
+            "Nu, nu a dat vina pe șofer."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am întârziat din cauza unui autobuz care nu a venit. Nu am spus că vina aparține șoferului, pentru că nu știam cauza absenței. Am explicat numai ce am observat.»."
         }
       ],
@@ -18398,6 +19531,10 @@
           "answers": [
             "într-o cafenea",
             "într-o cafenea"
+          ],
+          "frames": [
+            "Am stabilit întâlnirea {}.",
+            "Întâlnirea era {}."
           ],
           "explanation": "В записи прямо названо место: «într-o cafenea»."
         },
@@ -18411,8 +19548,27 @@
             "la ora 6",
             "la 6",
             "6",
-            "6:00"
+            "6:00",
+            "la 6:00",
+            "Întâlnirea a fost la ora șase.",
+            "Întâlnirea a fost la șase.",
+            "Întâlnirea a fost la ora 6.",
+            "Întâlnirea a fost la 6.",
+            "Întâlnirea a fost la 6:00.",
+            "Întâlnirea a avut loc la ora șase.",
+            "Întâlnirea a avut loc la șase.",
+            "Întâlnirea a avut loc la ora 6.",
+            "Întâlnirea a avut loc la 6.",
+            "Întâlnirea a avut loc la 6:00.",
+            "Am stabilit întâlnirea la ora șase.",
+            "Am stabilit întâlnirea la șase.",
+            "Am stabilit întâlnirea la ora 6.",
+            "Am stabilit întâlnirea la 6.",
+            "Am stabilit întâlnirea la 6:00.",
+            "Am stabilit întâlnirea într-o cafenea, la ora șase.",
+            "Am stabilit întâlnirea într-o cafenea, la ora șase și am adus o hartă."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -18421,15 +19577,21 @@
             "o hartă",
             "hartă"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
         {
           "prompt": "Почему выбрали трамвай?",
           "answers": [
             "pentru că stația era aproape",
-            "stația era aproape"
+            "stația era aproape",
+            "Am ales tramvaiul pentru că stația era aproape.",
+            "Au ales tramvaiul pentru că stația era aproape."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am ales tramvaiul pentru că stația era aproape. Ploaia a început după ce am urcat. Nu ploaia a fost motivul alegerii; decizia era deja luată înainte de ea.»."
+          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am ales tramvaiul pentru că stația era aproape. Ploaia a început după ce am urcat. Nu ploaia a fost motivul alegerii; decizia era deja luată înainte de ea.».",
+          "format": "full"
         }
       ]
     },
@@ -19248,11 +20410,33 @@
         "familyId": "G.B1.18.o3.practice.gap.1",
         "mode": "practice",
         "kind": "gap",
-        "prompt": "Первый шаг: распознайте нужную форму. Вставьте только пропущенную группу. Значение: «Было поздно, поэтому я ушёл.».\nEra târziu, ___ am plecat.",
+        "prompt": "Передайте смысл «Было поздно, поэтому я ушёл». Вставьте только связку.\nEra târziu, ___ am plecat.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "așa că",
-          "astfel că"
+          "astfel că",
+          "prin urmare",
+          "drept urmare",
+          "așadar",
+          "în consecință",
+          "deci",
+          "ca urmare",
+          "astfel",
+          "de aceea",
+          "ca atare",
+          "din acest motiv",
+          "așa încât",
+          "astfel încât",
+          "motiv pentru care",
+          "prin urmare,",
+          "drept urmare,",
+          "așadar,",
+          "în consecință,",
+          "ca urmare,",
+          "astfel,",
+          "de aceea,",
+          "ca atare,",
+          "din acest motiv,"
         ],
         "explanation": "Așa că соединяет поздний час с его последствием — уходом. Am plecat в perfect compus сообщает, что рассказчик действительно ушёл в этой ситуации. Первый глагол era обозначает обстоятельство. Положите рядом вопрос «что произошло из-за того, что было поздно?» и получите вторую часть.",
         "hint": "Уход уже состоялся из-за позднего часа. Вставьте связку со значением «поэтому»."
@@ -19278,11 +20462,33 @@
         "familyId": "G.B1.18.o3.practice.edit.3",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Проверьте соответствие формы и смысла. Редактор изменил выделенную группу, и она больше не передаёт заданный смысл: «Я проверил, поэтому теперь знаю.». Исправьте только эту группу; остальные слова сохраните. Запишите всё предложение.\nAm verificat, «ca să» acum știu.",
+        "prompt": "Передайте смысл «Я проверил, поэтому теперь знаю». Замените выделенную связку и запишите всё предложение.\nAm verificat, «ca să» acum știu.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "Am verificat, așa că acum știu.",
-          "Am verificat, astfel că acum știu."
+          "Am verificat, astfel că acum știu.",
+          "Am verificat, prin urmare acum știu.",
+          "Am verificat, drept urmare acum știu.",
+          "Am verificat, așadar acum știu.",
+          "Am verificat, în consecință acum știu.",
+          "Am verificat, deci acum știu.",
+          "Am verificat, ca urmare acum știu.",
+          "Am verificat, astfel acum știu.",
+          "Am verificat, de aceea acum știu.",
+          "Am verificat, ca atare acum știu.",
+          "Am verificat, din acest motiv acum știu.",
+          "Am verificat, așa încât acum știu.",
+          "Am verificat, astfel încât acum știu.",
+          "Am verificat, motiv pentru care acum știu.",
+          "Am verificat, prin urmare, acum știu.",
+          "Am verificat, drept urmare, acum știu.",
+          "Am verificat, așadar, acum știu.",
+          "Am verificat, în consecință, acum știu.",
+          "Am verificat, ca urmare, acum știu.",
+          "Am verificat, astfel, acum știu.",
+          "Am verificat, de aceea, acum știu.",
+          "Am verificat, ca atare, acum știu.",
+          "Am verificat, din acest motiv, acum știu."
         ],
         "explanation": "Așa că вводит следствие проверки, а acum știu сообщает о нынешнем знании как о результате. Связка причины со следствием подходит к уже данной форме știu. Если бы имелась в виду цель, после союза пришлось бы перестроить форму сказуемого и убрать утверждение о нынешнем положении дел.",
         "hint": "Знание появилось после проверки. Выберите связку, которая вводит полученный результат, и сохраните слова после неё."
@@ -19318,11 +20524,33 @@
         "familyId": "G.B1.18.o3.control.transform.2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Новый адресат и предмет: восстановите самостоятельное сообщение. Восстановите полную румынскую фразу по рамке и точному русскому значению. Сохраните все данные слова и знаки: «Мест больше не было, поэтому я выбрал другой поезд.».\nNu mai erau locuri, ___ am ales alt tren.",
+        "prompt": "Передайте смысл «Мест больше не было, поэтому я выбрал другой поезд». Запишите предложение целиком. Сохраните все данные слова и знаки препинания.\nNu mai erau locuri, ___ am ales alt tren.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "Nu mai erau locuri, așa că am ales alt tren.",
-          "Nu mai erau locuri, astfel că am ales alt tren."
+          "Nu mai erau locuri, astfel că am ales alt tren.",
+          "Nu mai erau locuri, prin urmare am ales alt tren.",
+          "Nu mai erau locuri, drept urmare am ales alt tren.",
+          "Nu mai erau locuri, așadar am ales alt tren.",
+          "Nu mai erau locuri, în consecință am ales alt tren.",
+          "Nu mai erau locuri, deci am ales alt tren.",
+          "Nu mai erau locuri, ca urmare am ales alt tren.",
+          "Nu mai erau locuri, astfel am ales alt tren.",
+          "Nu mai erau locuri, de aceea am ales alt tren.",
+          "Nu mai erau locuri, ca atare am ales alt tren.",
+          "Nu mai erau locuri, din acest motiv am ales alt tren.",
+          "Nu mai erau locuri, așa încât am ales alt tren.",
+          "Nu mai erau locuri, astfel încât am ales alt tren.",
+          "Nu mai erau locuri, motiv pentru care am ales alt tren.",
+          "Nu mai erau locuri, prin urmare, am ales alt tren.",
+          "Nu mai erau locuri, drept urmare, am ales alt tren.",
+          "Nu mai erau locuri, așadar, am ales alt tren.",
+          "Nu mai erau locuri, în consecință, am ales alt tren.",
+          "Nu mai erau locuri, ca urmare, am ales alt tren.",
+          "Nu mai erau locuri, astfel, am ales alt tren.",
+          "Nu mai erau locuri, de aceea, am ales alt tren.",
+          "Nu mai erau locuri, ca atare, am ales alt tren.",
+          "Nu mai erau locuri, din acest motiv, am ales alt tren."
         ],
         "explanation": "Așa că связывает отсутствие мест с решением ехать другим поездом. В am ales назван совершённый выбор. Общее следствие здесь можно выразить без указания степени признака. В первой части erau относится к местам во множественном числе. Вторая меняет исполнителя: поезд выбрал сам рассказчик.",
         "hint": "Мест не оказалось, и это вызвало смену поезда. Подберите связку перед уже совершённым действием.",
@@ -19433,6 +20661,9 @@
             "la centrul de limbi",
             "centrul de limbi"
           ],
+          "frames": [
+            "Locul întâlnirii era {}."
+          ],
           "explanation": "В записи прямо названо место: «la centrul de limbi»."
         },
         {
@@ -19445,8 +20676,32 @@
             "la ora 5",
             "la 5",
             "5",
-            "5:00"
+            "5:00",
+            "la 5:00",
+            "Întâlnirea a fost la ora cinci.",
+            "Întâlnirea a fost la cinci.",
+            "Întâlnirea a fost la ora 5.",
+            "Întâlnirea a fost la 5.",
+            "Întâlnirea a fost la 5:00.",
+            "Întâlnirea a avut loc la ora cinci.",
+            "Întâlnirea a avut loc la cinci.",
+            "Întâlnirea a avut loc la ora 5.",
+            "Întâlnirea a avut loc la 5.",
+            "Întâlnirea a avut loc la 5:00.",
+            "Ne-am întâlnit la ora cinci.",
+            "Ne-am întâlnit la cinci.",
+            "Ne-am întâlnit la ora 5.",
+            "Ne-am întâlnit la 5.",
+            "Ne-am întâlnit la 5:00.",
+            "S-au întâlnit la ora cinci.",
+            "S-au întâlnit la cinci.",
+            "S-au întâlnit la ora 5.",
+            "S-au întâlnit la 5.",
+            "S-au întâlnit la 5:00.",
+            "Ne-am întâlnit la centrul de limbi, la ora cinci.",
+            "Ieri am vorbit cu un coleg, iar astăzi ne-am întâlnit la centrul de limbi, la ora cinci."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora cinci»."
         },
         {
@@ -19455,15 +20710,25 @@
             "un plan",
             "plan"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un plan»."
         },
         {
           "prompt": "Какова цель записи на курс?",
           "answers": [
             "să vorbească mai ușor cu vecinii",
-            "comunicarea cu vecinii"
+            "comunicarea cu vecinii",
+            "ca să pot vorbi mai ușor cu vecinii",
+            "să pot vorbi mai ușor cu vecinii",
+            "ca să poată vorbi mai ușor cu vecinii",
+            "M-am înscris ca să pot vorbi mai ușor cu vecinii.",
+            "S-a înscris ca să poată vorbi mai ușor cu vecinii.",
+            "Scopul este să vorbească mai ușor cu vecinii."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «M-am înscris ca să pot vorbi mai ușor cu vecinii. Acesta este scopul meu, nu un rezultat deja obținut. După prima lecție am putut totuși să formulez o întrebare nouă.»."
+          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «M-am înscris ca să pot vorbi mai ușor cu vecinii. Acesta este scopul meu, nu un rezultat deja obținut. După prima lecție am putut totuși să formulez o întrebare nouă.».",
+          "format": "full"
         }
       ],
       "transferQuestions": [
@@ -19471,9 +20736,13 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la o întâlnire de cartier",
-            "o întâlnire de cartier"
+            "o întâlnire de cartier",
+            "Ne-am întâlnit la o întâlnire de cartier.",
+            "S-au întâlnit la o întâlnire de cartier.",
+            "Ne-am întâlnit la o întâlnire de cartier, la ora șapte."
           ],
-          "explanation": "В записи прямо названо место: «la o întâlnire de cartier»."
+          "explanation": "В записи прямо названо место: «la o întâlnire de cartier».",
+          "format": "full"
         },
         {
           "prompt": "Во сколько была встреча?",
@@ -19485,8 +20754,31 @@
             "la ora 7",
             "la 7",
             "7",
-            "7:00"
+            "7:00",
+            "la 7:00",
+            "Întâlnirea a fost la ora șapte.",
+            "Întâlnirea a fost la șapte.",
+            "Întâlnirea a fost la ora 7.",
+            "Întâlnirea a fost la 7.",
+            "Întâlnirea a fost la 7:00.",
+            "Întâlnirea a avut loc la ora șapte.",
+            "Întâlnirea a avut loc la șapte.",
+            "Întâlnirea a avut loc la ora 7.",
+            "Întâlnirea a avut loc la 7.",
+            "Întâlnirea a avut loc la 7:00.",
+            "Ne-am întâlnit la ora șapte.",
+            "Ne-am întâlnit la șapte.",
+            "Ne-am întâlnit la ora 7.",
+            "Ne-am întâlnit la 7.",
+            "Ne-am întâlnit la 7:00.",
+            "S-au întâlnit la ora șapte.",
+            "S-au întâlnit la șapte.",
+            "S-au întâlnit la ora 7.",
+            "S-au întâlnit la 7.",
+            "S-au întâlnit la 7:00.",
+            "Ne-am întâlnit la o întâlnire de cartier, la ora șapte."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -19494,6 +20786,9 @@
           "answers": [
             "o hartă",
             "hartă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
@@ -19503,6 +20798,10 @@
             "doi",
             "2",
             "doi participanți"
+          ],
+          "frames": [
+            "În total, {} au găsit intrarea fără ajutor.",
+            "{} au găsit intrarea fără ajutor."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am propus o hartă mai clară pentru a reduce confuzia. După test, doi participanți au găsit intrarea fără ajutor. Am raportat acest rezultat, nu o promisiune despre toți vizitatorii.»."
         }
@@ -20600,8 +21899,13 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la agenție",
-            "agenție"
+            "agenție",
+            "Întâlnirea a fost la agenție.",
+            "Întâlnirea a avut loc la agenție.",
+            "Întâlnirea a avut loc la agenție, la ora trei.",
+            "Întâlnirea a fost la agenție, la ora trei."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la agenție»."
         },
         {
@@ -20614,8 +21918,22 @@
             "la ora 3",
             "la 3",
             "3",
-            "3:00"
+            "3:00",
+            "la 3:00",
+            "Întâlnirea a fost la ora trei.",
+            "Întâlnirea a fost la trei.",
+            "Întâlnirea a fost la ora 3.",
+            "Întâlnirea a fost la 3.",
+            "Întâlnirea a fost la 3:00.",
+            "Întâlnirea a avut loc la ora trei.",
+            "Întâlnirea a avut loc la trei.",
+            "Întâlnirea a avut loc la ora 3.",
+            "Întâlnirea a avut loc la 3.",
+            "Întâlnirea a avut loc la 3:00.",
+            "Întâlnirea a avut loc la agenție, la ora trei.",
+            "Întâlnirea a fost la agenție, la ora trei."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora trei»."
         },
         {
@@ -20624,6 +21942,9 @@
             "o ofertă",
             "ofertă"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o ofertă»."
         },
         {
@@ -20631,6 +21952,9 @@
           "answers": [
             "timpul",
             "drumul mai scurt"
+          ],
+          "frames": [
+            "Pentru mine conta mai mult {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Deși prima ofertă era mai ieftină, am preferat-o pe a doua. Avea un drum mai scurt până la serviciu. Diferența de preț era reală, dar timpul conta mai mult pentru mine.»."
         }
@@ -20641,6 +21965,9 @@
           "answers": [
             "în sala comună",
             "sala comună"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în sala comună»."
         },
@@ -20654,8 +21981,27 @@
             "la ora 7",
             "la 7",
             "7",
-            "7:00"
+            "7:00",
+            "la 7:00",
+            "Întâlnirea a fost la ora șapte.",
+            "Întâlnirea a fost la șapte.",
+            "Întâlnirea a fost la ora 7.",
+            "Întâlnirea a fost la 7.",
+            "Întâlnirea a fost la 7:00.",
+            "Întâlnirea a avut loc la ora șapte.",
+            "Întâlnirea a avut loc la șapte.",
+            "Întâlnirea a avut loc la ora 7.",
+            "Întâlnirea a avut loc la 7.",
+            "Întâlnirea a avut loc la 7:00.",
+            "M-am întâlnit cu un vecin la ora șapte.",
+            "M-am întâlnit cu un vecin la șapte.",
+            "M-am întâlnit cu un vecin la ora 7.",
+            "M-am întâlnit cu un vecin la 7.",
+            "M-am întâlnit cu un vecin la 7:00.",
+            "M-am întâlnit cu un vecin în sala comună, la ora șapte.",
+            "Pentru o discuție despre discutarea unui plan de cartier, m-am întâlnit cu un vecin în sala comună, la ora șapte."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -20664,14 +22010,24 @@
             "o propunere",
             "propunere"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o propunere»."
         },
         {
           "prompt": "Считают ли отсутствие соседей согласием?",
           "answers": [
             "nu",
-            "nu o consideră acord"
+            "nu o consideră acord",
+            "Nu vrem să prezentăm absența ca acord.",
+            "Totuși, nu vrem să prezentăm absența ca acord.",
+            "Nu vor să prezinte absența ca acord.",
+            "Nu consideră absența vecinilor un acord.",
+            "Nu o consideră un acord.",
+            "Nu, nu o consideră un acord."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Chiar dacă nu toți vecinii vin, putem aduna întrebările lor în scris. Totuși, nu vrem să prezentăm absența ca acord. La final fiecare trebuie să poată vedea ce s-a discutat.»."
         }
       ]
@@ -21474,15 +22830,33 @@
         "familyId": "G.B1.20.o1.practice.edit.3",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Проверьте соответствие формы и смысла. Редактор изменил выделенную группу, и она больше не передаёт заданный смысл: «Следовательно, мы выбираем этот маршрут.». Исправьте только эту группу; остальные слова сохраните. Запишите всё предложение.\n«Prin urmărește», alegem acest traseu.",
+        "prompt": "Передайте смысл «Следовательно, мы выбираем этот маршрут». Замените выделенную связку и запишите всё предложение. Поставьте запятую, если она нужна после новой связки.\n«De exemplu», alegem acest traseu.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "Prin urmare, alegem acest traseu.",
           "Așadar, alegem acest traseu.",
-          "În consecință, alegem acest traseu."
+          "În consecință, alegem acest traseu.",
+          "Drept urmare, alegem acest traseu.",
+          "Deci, alegem acest traseu.",
+          "Ca urmare, alegem acest traseu.",
+          "Astfel, alegem acest traseu.",
+          "De aceea, alegem acest traseu.",
+          "Ca atare, alegem acest traseu.",
+          "Din acest motiv, alegem acest traseu.",
+          "Prin urmare alegem acest traseu.",
+          "Așadar alegem acest traseu.",
+          "În consecință alegem acest traseu.",
+          "Drept urmare alegem acest traseu.",
+          "Deci alegem acest traseu.",
+          "Ca urmare alegem acest traseu.",
+          "Astfel alegem acest traseu.",
+          "De aceea alegem acest traseu.",
+          "Ca atare alegem acest traseu.",
+          "Din acest motiv alegem acest traseu.",
+          "În concluzie, alegem acest traseu."
         ],
-        "explanation": "В обороте Prin urmare существительное urmare означает следствие. Urmărește — личная форма глагола «следит», поэтому она не образует с prin нужного перехода к решению выбрать маршрут. Проверьте ход мысли: сначала читатель получает причины сравнить маршруты, а затем узнаёт, какой маршрут выбран на этих основаниях.",
-        "hint": "Выбор маршрута — результат рассуждения. Найдите устойчивое сочетание с данным предлогом."
+        "explanation": "Выбор маршрута следует из предыдущих доводов. Оборот Prin urmare показывает, что говорящий переходит к выводу. С De exemplu выбор маршрута был бы лишь примером того, о чём шла речь. Если произнести фразу без паузы после Deci, можно написать Deci alegem acest traseu.",
+        "hint": "Выбор маршрута следует из предыдущих доводов. Замените всю выделенную группу переходом к этому решению."
       },
       {
         "id": "G.B1.20.practice.o1.4",
@@ -21531,16 +22905,15 @@
         "familyId": "G.B1.20.o1.retention.gap.1",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Отложенное извлечение: восстановите форму без таблицы. Вставьте только пропущенную группу. Значение: «В заключение, нам нужно изменение.».\n___, avem nevoie de o schimbare.",
+        "prompt": "Вы завершаете выступление и подводите общий итог. Вставьте оборот со значением «в заключение», который прямо указывает на конец речи.\n___, avem nevoie de o schimbare.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "În concluzie",
-          "Așadar",
-          "Prin urmare",
-          "În încheiere"
+          "În încheiere",
+          "În final"
         ],
-        "explanation": "În concluzie подводит общий итог, а Așadar и Prin urmare могут вывести решение из сказанного. Во всех трёх случаях необходимость перемен должна быть понятна из предыдущих доводов. Если перемены просто следующий пункт плана, фраза не подводит итог. В таком контексте нужна формулировка для перечисления.",
-        "hint": "Фраза о переменах должна завершить предшествующее рассуждение. Вставьте только переход."
+        "explanation": "În concluzie вводит общий итог выступления. Обороты În încheiere и În final тоже указывают, что говорящий переходит к последним словам. В этой фразе он ещё раз формулирует главную мысль о необходимости перемен. Связка следствия показала бы связь с доводами, но сама по себе не обозначала бы конец речи.",
+        "hint": "Как объявить слушателям, что вы переходите к заключительной части выступления?"
       },
       {
         "id": "G.B1.20.practice.o2.1",
@@ -21679,13 +23052,30 @@
         "familyId": "G.B1.20.o3.practice.edit.3",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Проверьте соответствие формы и смысла. Редактор изменил выделенную группу, и она больше не передаёт заданный смысл: «У меня не было времени. Поэтому я перенёс визит.». Исправьте только эту группу; остальные слова сохраните. Запишите всё предложение.\nNu aveam timp. «Pentru că», am amânat vizita.",
+        "prompt": "Передайте смысл «У меня не было времени. Поэтому я перенёс визит». Замените выделенную связку и запишите оба предложения. Поставьте запятую, если она нужна после новой связки.\nNu aveam timp. «Pentru că», am amânat vizita.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "Nu aveam timp. De aceea, am amânat vizita.",
           "Nu aveam timp. Prin urmare, am amânat vizita.",
           "Nu aveam timp. Așadar, am amânat vizita.",
-          "Nu aveam timp. În consecință, am amânat vizita."
+          "Nu aveam timp. În consecință, am amânat vizita.",
+          "Nu aveam timp. Drept urmare, am amânat vizita.",
+          "Nu aveam timp. Deci, am amânat vizita.",
+          "Nu aveam timp. Ca urmare, am amânat vizita.",
+          "Nu aveam timp. Astfel, am amânat vizita.",
+          "Nu aveam timp. Ca atare, am amânat vizita.",
+          "Nu aveam timp. Din acest motiv, am amânat vizita.",
+          "Nu aveam timp. De aceea am amânat vizita.",
+          "Nu aveam timp. Prin urmare am amânat vizita.",
+          "Nu aveam timp. Așadar am amânat vizita.",
+          "Nu aveam timp. În consecință am amânat vizita.",
+          "Nu aveam timp. Drept urmare am amânat vizita.",
+          "Nu aveam timp. Deci am amânat vizita.",
+          "Nu aveam timp. Ca urmare am amânat vizita.",
+          "Nu aveam timp. Astfel am amânat vizita.",
+          "Nu aveam timp. Ca atare am amânat vizita.",
+          "Nu aveam timp. Din acest motiv am amânat vizita.",
+          "Nu aveam timp. Așa că am amânat vizita."
         ],
         "explanation": "Вторая фраза сообщает результат нехватки времени. De aceea, Prin urmare и Așadar годятся для этого перехода. Pentru că потребовало бы поставить после себя саму причину, а в рамке дальше идёт перенос визита. В одном предложении порядок можно изменить: Am amânat vizita pentru că nu aveam timp. Так связка сразу присоединяет причину.",
         "hint": "Причина уже сформулирована до точки. Начните второе предложение с перехода к её последствию."
@@ -21747,7 +23137,13 @@
           "De aceea",
           "Prin urmare",
           "Așadar",
-          "În consecință"
+          "În consecință",
+          "Drept urmare",
+          "Deci",
+          "Ca urmare",
+          "Astfel",
+          "Ca atare",
+          "Din acest motiv"
         ],
         "explanation": "Отсутствие подписи объясняет, почему заявку считают неполной. De aceea отсылает к названной причине, а Prin urmare и Așadar оформляют тот же переход как вывод. Документ могут вернуть на доработку. Такой следующий шаг станет уже вторым следствием, а причину неполноты мы указали первым предложением.",
         "hint": "Поставьте между фактами мысленную стрелку от отсутствия подписи к статусу заявки."
@@ -21758,12 +23154,21 @@
         "familyId": "G.B1.20.retention.lectura-aplicata",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Заполните два слова для вывода: «Toate locurile s-au ocupat. ___, deschidem o listă de așteptare». Используйте выражение с urmare.",
+        "prompt": "Покажите, что из первой ситуации следует решение. Вставьте только связку в пропуск. «Toate locurile s-au ocupat. ___, deschidem o listă de așteptare.»",
         "answers": [
-          "Prin urmare"
+          "Prin urmare",
+          "Drept urmare",
+          "Așadar",
+          "În consecință",
+          "Deci",
+          "Ca urmare",
+          "Astfel",
+          "De aceea",
+          "Ca atare",
+          "Din acest motiv"
         ],
-        "explanation": "Prin urmare связывает заполнение всех мест и открытие листа ожидания. Сначала названо обстоятельство, из которого следует решение. Пропущен только двухсловный переход, запятая дана в рамке. Здесь постройте ровно одну связь: все места заняты, поэтому появился дополнительный способ собрать заявки от тех, кто хочет прийти.",
-        "hint": "Второе предложение сообщает принятое вследствие нехватки мест решение. Вспомните, с каким предлогом строится указанный оборот."
+        "explanation": "Все места заняты, поэтому организаторы открывают лист ожидания. Prin urmare и Drept urmare вводят такое решение как следствие. Можно также начать второе предложение с Așadar. Запятая после связки уже стоит в тексте. Маркер примера изменил бы смысл перехода.",
+        "hint": "Второе предложение сообщает, что решили сделать из-за нехватки мест. Подберите переход от причины к решению."
       }
     ],
     "writing": {
@@ -21841,8 +23246,15 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la bibliotecă",
-            "bibliotecă"
+            "bibliotecă",
+            "Întâlnirea a fost la bibliotecă.",
+            "Întâlnirea a avut loc la bibliotecă.",
+            "Ne-am întâlnit la bibliotecă.",
+            "S-au întâlnit la bibliotecă.",
+            "Ne-am întâlnit la bibliotecă, la ora patru.",
+            "Pentru exercițiu ne-am întâlnit la bibliotecă, la ora patru."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la bibliotecă»."
         },
         {
@@ -21855,8 +23267,32 @@
             "la ora 4",
             "la 4",
             "4",
-            "4:00"
+            "4:00",
+            "la 4:00",
+            "Întâlnirea a fost la ora patru.",
+            "Întâlnirea a fost la patru.",
+            "Întâlnirea a fost la ora 4.",
+            "Întâlnirea a fost la 4.",
+            "Întâlnirea a fost la 4:00.",
+            "Întâlnirea a avut loc la ora patru.",
+            "Întâlnirea a avut loc la patru.",
+            "Întâlnirea a avut loc la ora 4.",
+            "Întâlnirea a avut loc la 4.",
+            "Întâlnirea a avut loc la 4:00.",
+            "Ne-am întâlnit la ora patru.",
+            "Ne-am întâlnit la patru.",
+            "Ne-am întâlnit la ora 4.",
+            "Ne-am întâlnit la 4.",
+            "Ne-am întâlnit la 4:00.",
+            "S-au întâlnit la ora patru.",
+            "S-au întâlnit la patru.",
+            "S-au întâlnit la ora 4.",
+            "S-au întâlnit la 4.",
+            "S-au întâlnit la 4:00.",
+            "Ne-am întâlnit la bibliotecă, la ora patru.",
+            "Pentru exercițiu ne-am întâlnit la bibliotecă, la ora patru."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -21865,15 +23301,23 @@
             "un plan",
             "plan"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un plan»."
         },
         {
           "prompt": "Что хотел узнать автор письма?",
           "answers": [
             "dacă mai sunt locuri în grupa de seară",
-            "locuri în grupa de seară"
+            "locuri în grupa de seară",
+            "Voiam să aflu dacă mai sunt locuri în grupa de seară.",
+            "Voia să afle dacă mai sunt locuri în grupa de seară.",
+            "Autorul voia să afle dacă mai sunt locuri în grupa de seară.",
+            "Autorul scrisorii voia să afle dacă mai sunt locuri în grupa de seară."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În primul paragraf am spus de ce caut cursul. În al doilea am descris experiența mea. Cererea concretă era la final: voiam să aflu dacă mai sunt locuri în grupa de seară.»."
+          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În primul paragraf am spus de ce caut cursul. În al doilea am descris experiența mea. Cererea concretă era la final: voiam să aflu dacă mai sunt locuri în grupa de seară.».",
+          "format": "full"
         }
       ],
       "transferQuestions": [
@@ -21881,8 +23325,14 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la birou",
-            "birou"
+            "birou",
+            "Întâlnirea a fost la birou.",
+            "Întâlnirea a avut loc la birou.",
+            "Întâlnirea era la birou.",
+            "Întâlnirea era la birou, la ora zece.",
+            "Întâlnirea era la birou, la ora zece, iar obiectul necesar era un document."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -21895,8 +23345,27 @@
             "la ora 10",
             "la 10",
             "10",
-            "10:00"
+            "10:00",
+            "la 10:00",
+            "Întâlnirea a fost la ora zece.",
+            "Întâlnirea a fost la zece.",
+            "Întâlnirea a fost la ora 10.",
+            "Întâlnirea a fost la 10.",
+            "Întâlnirea a fost la 10:00.",
+            "Întâlnirea a avut loc la ora zece.",
+            "Întâlnirea a avut loc la zece.",
+            "Întâlnirea a avut loc la ora 10.",
+            "Întâlnirea a avut loc la 10.",
+            "Întâlnirea a avut loc la 10:00.",
+            "Întâlnirea era la ora zece.",
+            "Întâlnirea era la zece.",
+            "Întâlnirea era la ora 10.",
+            "Întâlnirea era la 10.",
+            "Întâlnirea era la 10:00.",
+            "Întâlnirea era la birou, la ora zece.",
+            "Întâlnirea era la birou, la ora zece, iar obiectul necesar era un document."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -21905,6 +23374,9 @@
             "un document",
             "document"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un document»."
         },
         {
@@ -21912,6 +23384,9 @@
           "answers": [
             "trei",
             "3"
+          ],
+          "frames": [
+            "Raportul avea {} părți."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Raportul avea trei părți: situația inițială, acțiunile și rezultatul. Am eliminat un exemplu care nu susținea ideea principală. Nu am schimbat datele doar pentru ca textul să pară mai convingător.»."
         }
@@ -22995,8 +24470,13 @@
           "answers": [
             "într-o cafenea",
             "într-o cafenea",
-            "cafenea"
+            "cafenea",
+            "Întâlnirea a fost într-o cafenea.",
+            "Întâlnirea a avut loc într-o cafenea.",
+            "Întâlnirea era într-o cafenea.",
+            "Întâlnirea era într-o cafenea, la ora șase."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «într-o cafenea»."
         },
         {
@@ -23009,8 +24489,26 @@
             "la ora 6",
             "la 6",
             "6",
-            "6:00"
+            "6:00",
+            "la 6:00",
+            "Întâlnirea a fost la ora șase.",
+            "Întâlnirea a fost la șase.",
+            "Întâlnirea a fost la ora 6.",
+            "Întâlnirea a fost la 6.",
+            "Întâlnirea a fost la 6:00.",
+            "Întâlnirea a avut loc la ora șase.",
+            "Întâlnirea a avut loc la șase.",
+            "Întâlnirea a avut loc la ora 6.",
+            "Întâlnirea a avut loc la 6.",
+            "Întâlnirea a avut loc la 6:00.",
+            "Întâlnirea era la ora șase.",
+            "Întâlnirea era la șase.",
+            "Întâlnirea era la ora 6.",
+            "Întâlnirea era la 6.",
+            "Întâlnirea era la 6:00.",
+            "Întâlnirea era într-o cafenea, la ora șase."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -23018,6 +24516,9 @@
           "answers": [
             "o hartă",
             "hartă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
@@ -23028,6 +24529,9 @@
             "accesul și prețul",
             "prețul și accesul ușor"
           ],
+          "frames": [
+            "Cele două criterii erau {}."
+          ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Înțeleg că prețul este important, dar pentru mine accesul ușor contează mai mult. Nu am spus că prietenul greșește. Am propus să comparăm variantele după ambele criterii, nu după unul singur.»."
         }
       ],
@@ -23037,6 +24541,9 @@
           "answers": [
             "în sala comună",
             "sala comună"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în sala comună»."
         },
@@ -23050,8 +24557,27 @@
             "la ora 7",
             "la 7",
             "7",
-            "7:00"
+            "7:00",
+            "la 7:00",
+            "Întâlnirea a fost la ora șapte.",
+            "Întâlnirea a fost la șapte.",
+            "Întâlnirea a fost la ora 7.",
+            "Întâlnirea a fost la 7.",
+            "Întâlnirea a fost la 7:00.",
+            "Întâlnirea a avut loc la ora șapte.",
+            "Întâlnirea a avut loc la șapte.",
+            "Întâlnirea a avut loc la ora 7.",
+            "Întâlnirea a avut loc la 7.",
+            "Întâlnirea a avut loc la 7:00.",
+            "Am organizat o întâlnire la ora șapte.",
+            "Am organizat o întâlnire la șapte.",
+            "Am organizat o întâlnire la ora 7.",
+            "Am organizat o întâlnire la 7.",
+            "Am organizat o întâlnire la 7:00.",
+            "Am organizat o întâlnire în sala comună, la ora șapte.",
+            "Am organizat o întâlnire despre negocierea unei reguli pentru vecini în sala comună, la ora șapte."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -23060,6 +24586,9 @@
             "o propunere",
             "propunere"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o propunere»."
         },
         {
@@ -23067,8 +24596,12 @@
           "answers": [
             "cu ora propusă",
             "cu ora",
-            "ora propusă"
+            "ora propusă",
+            "Nu este de acord cu ora propusă.",
+            "Vecina nu este de acord cu ora propusă.",
+            "Vecina este de acord cu scopul, dar nu cu ora propusă."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Aș recomanda o perioadă de probă pentru noua regulă. Vecina este de acord cu scopul, dar nu cu ora propusă. Am decis să verificăm cine este afectat de acel program.»."
         }
       ]
@@ -24115,8 +25648,13 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la birou",
-            "birou"
+            "birou",
+            "Întâlnirea a fost la birou.",
+            "Întâlnirea a avut loc la birou.",
+            "M-am întâlnit cu Dan la birou.",
+            "M-am întâlnit cu Dan la birou, la ora zece."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -24129,24 +25667,53 @@
             "la ora 10",
             "la 10",
             "10",
-            "10:00"
+            "10:00",
+            "la 10:00",
+            "Întâlnirea a fost la ora zece.",
+            "Întâlnirea a fost la zece.",
+            "Întâlnirea a fost la ora 10.",
+            "Întâlnirea a fost la 10.",
+            "Întâlnirea a fost la 10:00.",
+            "Întâlnirea a avut loc la ora zece.",
+            "Întâlnirea a avut loc la zece.",
+            "Întâlnirea a avut loc la ora 10.",
+            "Întâlnirea a avut loc la 10.",
+            "Întâlnirea a avut loc la 10:00.",
+            "M-am întâlnit cu Dan la ora zece.",
+            "M-am întâlnit cu Dan la zece.",
+            "M-am întâlnit cu Dan la ora 10.",
+            "M-am întâlnit cu Dan la 10.",
+            "M-am întâlnit cu Dan la 10:00.",
+            "M-am întâlnit cu Dan la birou, la ora zece."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
           "prompt": "Что подготовил рассказчик?",
           "answers": [
             "o cerere",
-            "cerere"
+            "cerere",
+            "Am pregătit o cerere.",
+            "A pregătit o cerere.",
+            "Povestitorul a pregătit o cerere."
           ],
+          "format": "full",
           "explanation": "В записи рассказчик называет подготовленный материал: «am pregătit o cerere»."
         },
         {
           "prompt": "Изменились ли факты при смене адресата?",
           "answers": [
             "nu",
-            "au rămas aceleași"
+            "au rămas aceleași",
+            "Faptele au rămas aceleași.",
+            "Nu s-au schimbat.",
+            "Faptele nu s-au schimbat.",
+            "Nu, au rămas aceleași.",
+            "Nu, faptele au rămas aceleași.",
+            "Faptele au rămas aceleași; am schimbat adresarea, nu motivul cererii."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În mesajul către organizație am folosit vă rog și am precizat data. În cel către prieten am folosit poți. Faptele au rămas aceleași; am schimbat adresarea, nu motivul cererii.»."
         }
       ],
@@ -24156,6 +25723,10 @@
           "answers": [
             "acasă",
             "acasă"
+          ],
+          "frames": [
+            "Am stabilit întâlnirea {}.",
+            "Întâlnirea era {}."
           ],
           "explanation": "В записи прямо названо место: «acasă»."
         },
@@ -24169,22 +25740,49 @@
             "la ora 6",
             "la 6",
             "6",
-            "6:00"
+            "6:00",
+            "la 6:00",
+            "Întâlnirea a fost la ora șase.",
+            "Întâlnirea a fost la șase.",
+            "Întâlnirea a fost la ora 6.",
+            "Întâlnirea a fost la 6.",
+            "Întâlnirea a fost la 6:00.",
+            "Întâlnirea a avut loc la ora șase.",
+            "Întâlnirea a avut loc la șase.",
+            "Întâlnirea a avut loc la ora 6.",
+            "Întâlnirea a avut loc la 6.",
+            "Întâlnirea a avut loc la 6:00.",
+            "Am stabilit întâlnirea la ora șase.",
+            "Am stabilit întâlnirea la șase.",
+            "Am stabilit întâlnirea la ora 6.",
+            "Am stabilit întâlnirea la 6.",
+            "Am stabilit întâlnirea la 6:00.",
+            "Am stabilit întâlnirea acasă, la ora șase.",
+            "Am pregătit un mesaj și am stabilit întâlnirea acasă, la ora șase."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
           "prompt": "Что подготовил рассказчик?",
           "answers": [
             "un mesaj",
-            "mesaj"
+            "mesaj",
+            "Am pregătit un mesaj.",
+            "A pregătit un mesaj.",
+            "Povestitorul a pregătit un mesaj."
           ],
+          "format": "full",
           "explanation": "В записи рассказчик называет подготовленный материал: «Am pregătit un mesaj»."
         },
         {
           "prompt": "Что дополнительно уточнили для малознакомых коллег?",
           "answers": [
             "noua oră"
+          ],
+          "frames": [
+            "Am precizat și {}.",
+            "Am explicat și {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Prietenului i-am scris direct că întârzii. Pentru colegii pe care nu îi cunosc bine, am explicat pe scurt și noua oră. Nu am folosit formule diferite de adresare în același mesaj.»."
         }
@@ -25258,8 +26856,15 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la birou",
-            "birou"
+            "birou",
+            "Întâlnirea a fost la birou.",
+            "Întâlnirea a avut loc la birou.",
+            "Am stabilit o întâlnire la birou.",
+            "Au stabilit o întâlnire la birou.",
+            "Am stabilit o întâlnire la birou, la ora nouă.",
+            "Pentru explicarea unui proces la serviciu, am stabilit o întâlnire la birou, la ora nouă."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -25272,8 +26877,27 @@
             "la ora 9",
             "la 9",
             "9",
-            "9:00"
+            "9:00",
+            "la 9:00",
+            "Întâlnirea a fost la ora nouă.",
+            "Întâlnirea a fost la nouă.",
+            "Întâlnirea a fost la ora 9.",
+            "Întâlnirea a fost la 9.",
+            "Întâlnirea a fost la 9:00.",
+            "Întâlnirea a avut loc la ora nouă.",
+            "Întâlnirea a avut loc la nouă.",
+            "Întâlnirea a avut loc la ora 9.",
+            "Întâlnirea a avut loc la 9.",
+            "Întâlnirea a avut loc la 9:00.",
+            "Am stabilit o întâlnire la ora nouă.",
+            "Am stabilit o întâlnire la nouă.",
+            "Am stabilit o întâlnire la ora 9.",
+            "Am stabilit o întâlnire la 9.",
+            "Am stabilit o întâlnire la 9:00.",
+            "Am stabilit o întâlnire la birou, la ora nouă.",
+            "Pentru explicarea unui proces la serviciu, am stabilit o întâlnire la birou, la ora nouă."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -25282,14 +26906,22 @@
             "un raport",
             "raport"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un raport»."
         },
         {
           "prompt": "Какую разницу показывает organizator / organizare?",
           "answers": [
             "persoană și activitate",
-            "între persoană și activitate"
+            "între persoană și activitate",
+            "dintre persoană și activitate",
+            "diferența dintre persoană și activitate",
+            "Am arătat diferența dintre persoană și activitate.",
+            "Arată diferența dintre persoană și activitate."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În explicația mea, verificarea era numele procesului, iar verific exprimă acțiunea mea. Colegul a cerut un exemplu cu organizator și organizare. Am arătat diferența dintre persoană și activitate.»."
         }
       ],
@@ -25298,8 +26930,13 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "în bibliotecă",
-            "bibliotecă"
+            "bibliotecă",
+            "Întâlnirea a fost în bibliotecă.",
+            "Întâlnirea a avut loc în bibliotecă.",
+            "Întâlnirea a avut loc în bibliotecă, la ora patru.",
+            "Întâlnirea a avut loc în bibliotecă, la ora patru, iar eu aveam un caiet."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «în bibliotecă»."
         },
         {
@@ -25312,8 +26949,22 @@
             "la ora 4",
             "la 4",
             "4",
-            "4:00"
+            "4:00",
+            "la 4:00",
+            "Întâlnirea a fost la ora patru.",
+            "Întâlnirea a fost la patru.",
+            "Întâlnirea a fost la ora 4.",
+            "Întâlnirea a fost la 4.",
+            "Întâlnirea a fost la 4:00.",
+            "Întâlnirea a avut loc la ora patru.",
+            "Întâlnirea a avut loc la patru.",
+            "Întâlnirea a avut loc la ora 4.",
+            "Întâlnirea a avut loc la 4.",
+            "Întâlnirea a avut loc la 4:00.",
+            "Întâlnirea a avut loc în bibliotecă, la ora patru.",
+            "Întâlnirea a avut loc în bibliotecă, la ora patru, iar eu aveam un caiet."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -25322,6 +26973,9 @@
             "un caiet",
             "caiet"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un caiet»."
         },
         {
@@ -25329,6 +26983,9 @@
           "answers": [
             "o propoziție completă",
             "un exemplu"
+          ],
+          "frames": [
+            "Am notat și {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În caiet am notat familii de cuvinte, nu numai traduceri separate. Lângă informație am scris un exemplu cu a informa. Pentru fiecare cuvânt am păstrat și o propoziție completă.»."
         }
@@ -26372,9 +28029,14 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la un interviu de antrenament",
-            "un interviu de antrenament"
+            "un interviu de antrenament",
+            "Discuția a avut loc la un interviu de antrenament.",
+            "Discuția a început la un interviu de antrenament.",
+            "Discuția a început la un interviu de antrenament, la ora zece.",
+            "Discuția noastră despre o discuție despre experiența de lucru a început la un interviu de antrenament, la ora zece."
           ],
-          "explanation": "В записи прямо названо место: «la un interviu de antrenament»."
+          "explanation": "В записи прямо названо место: «la un interviu de antrenament».",
+          "format": "full"
         },
         {
           "prompt": "Во сколько была встреча?",
@@ -26386,8 +28048,27 @@
             "la ora 10",
             "la 10",
             "10",
-            "10:00"
+            "10:00",
+            "la 10:00",
+            "Întâlnirea a fost la ora zece.",
+            "Întâlnirea a fost la zece.",
+            "Întâlnirea a fost la ora 10.",
+            "Întâlnirea a fost la 10.",
+            "Întâlnirea a fost la 10:00.",
+            "Întâlnirea a avut loc la ora zece.",
+            "Întâlnirea a avut loc la zece.",
+            "Întâlnirea a avut loc la ora 10.",
+            "Întâlnirea a avut loc la 10.",
+            "Întâlnirea a avut loc la 10:00.",
+            "Discuția a început la ora zece.",
+            "Discuția a început la zece.",
+            "Discuția a început la ora 10.",
+            "Discuția a început la 10.",
+            "Discuția a început la 10:00.",
+            "Discuția a început la un interviu de antrenament, la ora zece.",
+            "Discuția noastră despre o discuție despre experiența de lucru a început la un interviu de antrenament, la ora zece."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -26396,12 +28077,18 @@
             "un exemplu",
             "exemplu"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un exemplu»."
         },
         {
           "prompt": "Что попросил преподаватель после заявления об опыте?",
           "answers": [
             "un exemplu concret"
+          ],
+          "frames": [
+            "Profesorul a cerut {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «La interviul de antrenament am spus că am experiență în organizarea întâlnirilor. Profesorul m-a rugat să dau un exemplu concret, nu doar să repet expresia. Am descris o sarcină reală.»."
         }
@@ -26412,6 +28099,9 @@
           "answers": [
             "în sala comună",
             "sala comună"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în sala comună»."
         },
@@ -26425,8 +28115,26 @@
             "la ora 7",
             "la 7",
             "7",
-            "7:00"
+            "7:00",
+            "la 7:00",
+            "Întâlnirea a fost la ora șapte.",
+            "Întâlnirea a fost la șapte.",
+            "Întâlnirea a fost la ora 7.",
+            "Întâlnirea a fost la 7.",
+            "Întâlnirea a fost la 7:00.",
+            "Întâlnirea a avut loc la ora șapte.",
+            "Întâlnirea a avut loc la șapte.",
+            "Întâlnirea a avut loc la ora 7.",
+            "Întâlnirea a avut loc la 7.",
+            "Întâlnirea a avut loc la 7:00.",
+            "Trebuia să fiu în sala comună la ora șapte.",
+            "Trebuia să fiu în sala comună la șapte.",
+            "Trebuia să fiu în sala comună la ora 7.",
+            "Trebuia să fiu în sala comună la 7.",
+            "Trebuia să fiu în sala comună la 7:00.",
+            "Trebuia să fiu în sala comună, la ora șapte."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -26435,15 +28143,24 @@
             "un program",
             "program"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un program»."
         },
         {
           "prompt": "Входит ли рассказчик в организаторскую команду?",
           "answers": [
             "nu",
-            "nu face parte din echipă"
+            "nu face parte din echipă",
+            "Nu fac parte din echipă.",
+            "Nu fac parte din echipa care îl organizează.",
+            "Nu face parte din echipa care îl organizează.",
+            "Nu, nu face parte din echipă.",
+            "Eu iau parte la atelier, dar nu fac parte din echipa care îl organizează."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Eu iau parte la atelier, dar nu fac parte din echipa care îl organizează. Am explicat această diferență când cineva m-a întrebat cine răspunde de program și de materiale.»."
+          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Eu iau parte la atelier, dar nu fac parte din echipa care îl organizează. Am explicat această diferență când cineva m-a întrebat cine răspunde de program și de materiale.».",
+          "format": "full"
         }
       ]
     },
@@ -27408,8 +29125,17 @@
           "prompt": "С кем разговаривал рассказчик в начале записи?",
           "answers": [
             "cu Ana",
-            "Ana"
+            "Ana",
+            "Am discutat cu Ana.",
+            "Astăzi am discutat cu Ana.",
+            "A discutat cu Ana.",
+            "Am vorbit cu Ana.",
+            "A vorbit cu Ana.",
+            "Povestitorul a discutat cu Ana.",
+            "Povestitorul a vorbit cu Ana.",
+            "Astăzi am discutat cu Ana despre un apel cu legătură slabă."
           ],
+          "format": "full",
           "explanation": "В начале записи сказано «Astăzi am discutat cu Ana». Рассказчик разговаривал с Аной."
         },
         {
@@ -27422,8 +29148,35 @@
             "la ora 10",
             "la 10",
             "10",
-            "10:00"
+            "10:00",
+            "la 10:00",
+            "Convorbirea a avut loc la ora zece.",
+            "Convorbirea a avut loc la zece.",
+            "Convorbirea a avut loc la ora 10.",
+            "Convorbirea a avut loc la 10.",
+            "Convorbirea a avut loc la 10:00.",
+            "Conversația a avut loc la ora zece.",
+            "Conversația a avut loc la zece.",
+            "Conversația a avut loc la ora 10.",
+            "Conversația a avut loc la 10.",
+            "Conversația a avut loc la 10:00.",
+            "Discuția a avut loc la ora zece.",
+            "Discuția a avut loc la zece.",
+            "Discuția a avut loc la ora 10.",
+            "Discuția a avut loc la 10.",
+            "Discuția a avut loc la 10:00.",
+            "Am vorbit la ora zece.",
+            "Am vorbit la zece.",
+            "Am vorbit la ora 10.",
+            "Am vorbit la 10.",
+            "Am vorbit la 10:00.",
+            "Am vorbit la telefon la ora zece.",
+            "Am vorbit la telefon la zece.",
+            "Am vorbit la telefon la ora 10.",
+            "Am vorbit la telefon la 10.",
+            "Am vorbit la telefon la 10:00."
           ],
+          "format": "full",
           "explanation": "В записи сказано «Am vorbit la telefon la ora zece»: разговор был в десять."
         },
         {
@@ -27431,8 +29184,15 @@
           "answers": [
             "un număr",
             "număr",
-            "numărul"
+            "numărul",
+            "Eu i-am dictat numărul.",
+            "I-am dictat numărul.",
+            "I-a dictat numărul.",
+            "I-a dictat un număr.",
+            "A dictat numărul.",
+            "A dictat un număr."
           ],
+          "format": "full",
           "explanation": "В записи сказано «Eu i-am dictat numărul»: говорящий продиктовал номер."
         },
         {
@@ -27440,6 +29200,10 @@
           "answers": [
             "treizeci",
             "30"
+          ],
+          "frames": [
+            "Operatorul a spus {}.",
+            "Operatorul a repetat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am înțeles mesajul, dar nu am auzit clar numărul. Am cerut să mi se repete doar numărul. Operatorul a spus treizeci, iar eu am confirmat că am înțeles, fără să ghicesc.»."
         }
@@ -27449,8 +29213,15 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la birou",
-            "birou"
+            "birou",
+            "Întâlnirea a fost la birou.",
+            "Întâlnirea a avut loc la birou.",
+            "Am stabilit întâlnirea la birou.",
+            "Au stabilit întâlnirea la birou.",
+            "Am stabilit întâlnirea la birou, la ora patru.",
+            "Am stabilit întâlnirea la birou, la ora patru și am adus un mesaj."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -27463,8 +29234,27 @@
             "la ora 4",
             "la 4",
             "4",
-            "4:00"
+            "4:00",
+            "la 4:00",
+            "Întâlnirea a fost la ora patru.",
+            "Întâlnirea a fost la patru.",
+            "Întâlnirea a fost la ora 4.",
+            "Întâlnirea a fost la 4.",
+            "Întâlnirea a fost la 4:00.",
+            "Întâlnirea a avut loc la ora patru.",
+            "Întâlnirea a avut loc la patru.",
+            "Întâlnirea a avut loc la ora 4.",
+            "Întâlnirea a avut loc la 4.",
+            "Întâlnirea a avut loc la 4:00.",
+            "Am stabilit întâlnirea la ora patru.",
+            "Am stabilit întâlnirea la patru.",
+            "Am stabilit întâlnirea la ora 4.",
+            "Am stabilit întâlnirea la 4.",
+            "Am stabilit întâlnirea la 4:00.",
+            "Am stabilit întâlnirea la birou, la ora patru.",
+            "Am stabilit întâlnirea la birou, la ora patru și am adus un mesaj."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -27473,12 +29263,19 @@
             "un mesaj",
             "mesaj"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un mesaj»."
         },
         {
           "prompt": "Какой день является исправленным вариантом?",
           "answers": [
             "joi"
+          ],
+          "frames": [
+            "Voiam să spun {}.",
+            "Ziua corectă este {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am spus din greșeală marți, apoi am corectat: voiam să spun joi. Am repetat ziua completă și ora, ca să nu rămână în mintea colegilor prima variantă greșită.»."
         }
@@ -28475,6 +30272,10 @@
             "într-un magazin",
             "într-un magazin"
           ],
+          "frames": [
+            "Întâlnirea a avut loc {}.",
+            "Ne-am întâlnit {}."
+          ],
           "explanation": "В записи прямо названо место: «într-un magazin»."
         },
         {
@@ -28487,8 +30288,32 @@
             "la ora 11",
             "la 11",
             "11",
-            "11:00"
+            "11:00",
+            "la 11:00",
+            "Întâlnirea a fost la ora unsprezece.",
+            "Întâlnirea a fost la unsprezece.",
+            "Întâlnirea a fost la ora 11.",
+            "Întâlnirea a fost la 11.",
+            "Întâlnirea a fost la 11:00.",
+            "Întâlnirea a avut loc la ora unsprezece.",
+            "Întâlnirea a avut loc la unsprezece.",
+            "Întâlnirea a avut loc la ora 11.",
+            "Întâlnirea a avut loc la 11.",
+            "Întâlnirea a avut loc la 11:00.",
+            "Ne-am întâlnit la ora unsprezece.",
+            "Ne-am întâlnit la unsprezece.",
+            "Ne-am întâlnit la ora 11.",
+            "Ne-am întâlnit la 11.",
+            "Ne-am întâlnit la 11:00.",
+            "S-au întâlnit la ora unsprezece.",
+            "S-au întâlnit la unsprezece.",
+            "S-au întâlnit la ora 11.",
+            "S-au întâlnit la 11.",
+            "S-au întâlnit la 11:00.",
+            "Ne-am întâlnit într-un magazin, la ora unsprezece.",
+            "Ieri am vorbit cu un coleg, iar astăzi ne-am întâlnit într-un magazin, la ora unsprezece."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora unsprezece»."
         },
         {
@@ -28497,12 +30322,18 @@
             "o fotografie",
             "fotografie"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o fotografie»."
         },
         {
           "prompt": "Что измеряет описанный предмет?",
           "answers": [
             "temperatura"
+          ],
+          "frames": [
+            "Obiectul măsoară {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Nu știam numele obiectului, așa că l-am descris: un lucru cu care măsori temperatura. Vânzătorul a propus cuvântul potrivit. Am confirmat funcția, nu doar forma sau culoarea obiectului.»."
         }
@@ -28512,8 +30343,14 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "la recepție",
-            "recepție"
+            "recepție",
+            "Întâlnirea a fost la recepție.",
+            "Întâlnirea a avut loc la recepție.",
+            "Ne-am întâlnit la recepție.",
+            "S-au întâlnit la recepție.",
+            "Ne-am întâlnit la recepție, la ora cinci."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «la recepție»."
         },
         {
@@ -28526,8 +30363,31 @@
             "la ora 5",
             "la 5",
             "5",
-            "5:00"
+            "5:00",
+            "la 5:00",
+            "Întâlnirea a fost la ora cinci.",
+            "Întâlnirea a fost la cinci.",
+            "Întâlnirea a fost la ora 5.",
+            "Întâlnirea a fost la 5.",
+            "Întâlnirea a fost la 5:00.",
+            "Întâlnirea a avut loc la ora cinci.",
+            "Întâlnirea a avut loc la cinci.",
+            "Întâlnirea a avut loc la ora 5.",
+            "Întâlnirea a avut loc la 5.",
+            "Întâlnirea a avut loc la 5:00.",
+            "Ne-am întâlnit la ora cinci.",
+            "Ne-am întâlnit la cinci.",
+            "Ne-am întâlnit la ora 5.",
+            "Ne-am întâlnit la 5.",
+            "Ne-am întâlnit la 5:00.",
+            "S-au întâlnit la ora cinci.",
+            "S-au întâlnit la cinci.",
+            "S-au întâlnit la ora 5.",
+            "S-au întâlnit la 5.",
+            "S-au întâlnit la 5:00.",
+            "Ne-am întâlnit la recepție, la ora cinci."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora cinci»."
         },
         {
@@ -28536,12 +30396,18 @@
             "un mesaj",
             "mesaj"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un mesaj»."
         },
         {
           "prompt": "Какое подтверждение попросила подруга?",
           "answers": [
             "o confirmare scrisă"
+          ],
+          "frames": [
+            "Prietena a cerut {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Prietena a cerut o confirmare scrisă, nu o promisiune verbală. Eu am transmis cererea exact așa, fără să spun că ea este supărată. Nu îmi spusese nimic despre această emoție.»."
         }
@@ -29628,8 +31494,13 @@
           "prompt": "Где была назначена или состоялась встреча?",
           "answers": [
             "în bibliotecă",
-            "bibliotecă"
+            "bibliotecă",
+            "Întâlnirea a fost în bibliotecă.",
+            "Întâlnirea a avut loc în bibliotecă.",
+            "Întâlnirea a avut loc în bibliotecă, la ora două.",
+            "Întâlnirea a fost în bibliotecă, la ora două."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «în bibliotecă»."
         },
         {
@@ -29642,8 +31513,22 @@
             "la ora 2",
             "la 2",
             "2",
-            "2:00"
+            "2:00",
+            "la 2:00",
+            "Întâlnirea a fost la ora două.",
+            "Întâlnirea a fost la două.",
+            "Întâlnirea a fost la ora 2.",
+            "Întâlnirea a fost la 2.",
+            "Întâlnirea a fost la 2:00.",
+            "Întâlnirea a avut loc la ora două.",
+            "Întâlnirea a avut loc la două.",
+            "Întâlnirea a avut loc la ora 2.",
+            "Întâlnirea a avut loc la 2.",
+            "Întâlnirea a avut loc la 2:00.",
+            "Întâlnirea a avut loc în bibliotecă, la ora două.",
+            "Întâlnirea a fost în bibliotecă, la ora două."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora două»."
         },
         {
@@ -29652,14 +31537,24 @@
             "un anunț",
             "anunț"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un anunț»."
         },
         {
           "prompt": "Можно ли из объявления заключить, что материалы бесплатны?",
           "answers": [
             "nu",
-            "nu se menționează prețul"
+            "nu se menționează prețul",
+            "nu menționa prețul materialelor",
+            "Nu am concluzionat că sunt gratuite.",
+            "Nu se poate concluziona că sunt gratuite.",
+            "Nu se poate concluziona că materialele sunt gratuite.",
+            "Anunțul nu menționa prețul materialelor.",
+            "Anunțul preciza data începerii, dar nu menționa prețul materialelor."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Anunțul preciza data începerii, dar nu menționa prețul materialelor. Nu am concluzionat că sunt gratuite. Am păstrat această întrebare pentru organizator și am separat-o de informațiile deja scrise.»."
         }
       ],
@@ -29669,8 +31564,14 @@
           "answers": [
             "într-o cafenea",
             "într-o cafenea",
-            "cafenea"
+            "cafenea",
+            "Întâlnirea a fost într-o cafenea.",
+            "Întâlnirea a avut loc într-o cafenea.",
+            "M-am întâlnit cu un vecin într-o cafenea.",
+            "M-am întâlnit cu un vecin într-o cafenea, la ora șase.",
+            "Pentru o discuție despre discutarea unei recenzii de film, m-am întâlnit cu un vecin într-o cafenea, la ora șase."
           ],
+          "format": "full",
           "explanation": "В записи прямо названо место: «într-o cafenea»."
         },
         {
@@ -29683,8 +31584,27 @@
             "la ora 6",
             "la 6",
             "6",
-            "6:00"
+            "6:00",
+            "la 6:00",
+            "Întâlnirea a fost la ora șase.",
+            "Întâlnirea a fost la șase.",
+            "Întâlnirea a fost la ora 6.",
+            "Întâlnirea a fost la 6.",
+            "Întâlnirea a fost la 6:00.",
+            "Întâlnirea a avut loc la ora șase.",
+            "Întâlnirea a avut loc la șase.",
+            "Întâlnirea a avut loc la ora 6.",
+            "Întâlnirea a avut loc la 6.",
+            "Întâlnirea a avut loc la 6:00.",
+            "M-am întâlnit cu un vecin la ora șase.",
+            "M-am întâlnit cu un vecin la șase.",
+            "M-am întâlnit cu un vecin la ora 6.",
+            "M-am întâlnit cu un vecin la 6.",
+            "M-am întâlnit cu un vecin la 6:00.",
+            "M-am întâlnit cu un vecin într-o cafenea, la ora șase.",
+            "Pentru o discuție despre discutarea unei recenzii de film, m-am întâlnit cu un vecin într-o cafenea, la ora șase."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -29692,6 +31612,9 @@
           "answers": [
             "un articol",
             "articol"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un articol»."
         },
@@ -29701,6 +31624,10 @@
             "primul episod",
             "doar primul episod",
             "numai primul episod"
+          ],
+          "frames": [
+            "Autorul recenziei a văzut {}.",
+            "Autorul a văzut {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Autorul recenziei a văzut numai primul episod. Opinia lui poate fi utilă, dar nu descrie neapărat întregul serial. În discuție am păstrat această limită, în loc să o omit.»."
         }
@@ -30504,14 +32431,33 @@
         "familyId": "G.B1.28.o2.practice.transform.2",
         "mode": "practice",
         "kind": "transform",
-        "prompt": "Постройте полное сообщение. Восстановите полную румынскую фразу по рамке и точному русскому значению. Сохраните все данные слова и знаки: «Данные были ясны, поэтому мы продолжили.».\nDatele erau clare, ___ am continuat.",
+        "prompt": "Передайте смысл «Данные были ясны, поэтому мы продолжили». Запишите предложение целиком. Сохраните все данные слова и знаки препинания.\nDatele erau clare, ___ am continuat.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "Datele erau clare, așa că am continuat.",
           "Datele erau clare, astfel că am continuat.",
           "Datele erau clare, de aceea am continuat.",
           "Datele erau clare, deci am continuat.",
-          "Datele erau clare, prin urmare am continuat."
+          "Datele erau clare, prin urmare am continuat.",
+          "Datele erau clare, drept urmare am continuat.",
+          "Datele erau clare, așadar am continuat.",
+          "Datele erau clare, în consecință am continuat.",
+          "Datele erau clare, ca urmare am continuat.",
+          "Datele erau clare, astfel am continuat.",
+          "Datele erau clare, ca atare am continuat.",
+          "Datele erau clare, din acest motiv am continuat.",
+          "Datele erau clare, așa încât am continuat.",
+          "Datele erau clare, astfel încât am continuat.",
+          "Datele erau clare, motiv pentru care am continuat.",
+          "Datele erau clare, prin urmare, am continuat.",
+          "Datele erau clare, drept urmare, am continuat.",
+          "Datele erau clare, așadar, am continuat.",
+          "Datele erau clare, în consecință, am continuat.",
+          "Datele erau clare, ca urmare, am continuat.",
+          "Datele erau clare, astfel, am continuat.",
+          "Datele erau clare, de aceea, am continuat.",
+          "Datele erau clare, ca atare, am continuat.",
+          "Datele erau clare, din acest motiv, am continuat."
         ],
         "explanation": "Вначале описано состояние данных, erau clare. Продолжение работы am continuat представлено как следствие этого состояния, поэтому используем așa că. Запятая в рамке отделяет две связанные части. Связка ca să вместо неё потребовала бы иной формы и изменила бы смысл на цель. Здесь ясность уже позволила продолжить работу.",
         "hint": "Продолжение уже произошло. Выберите связку, которая вводит последствие ясности данных.",
@@ -30563,7 +32509,7 @@
         "familyId": "G.B1.28.o2.control.transform.2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Новый адресат и предмет: восстановите самостоятельное сообщение. Восстановите полную румынскую фразу по рамке и точному русскому значению. Сохраните все данные слова и знаки: «Я не получил ответ, поэтому отправил вопрос.».\nNu am primit răspuns, ___ am trimis o întrebare.",
+        "prompt": "Передайте смысл «Я не получил ответа, поэтому отправил вопрос». Запишите предложение целиком. Сохраните все данные слова и знаки препинания. Первые два слова можно сократить.\nNu am primit răspuns, ___ am trimis o întrebare.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "Nu am primit răspuns, așa că am trimis o întrebare.",
@@ -30575,7 +32521,45 @@
           "Nu am primit răspuns, deci am trimis o întrebare.",
           "N-am primit răspuns, deci am trimis o întrebare.",
           "Nu am primit răspuns, prin urmare am trimis o întrebare.",
-          "N-am primit răspuns, prin urmare am trimis o întrebare."
+          "N-am primit răspuns, prin urmare am trimis o întrebare.",
+          "Nu am primit răspuns, drept urmare am trimis o întrebare.",
+          "Nu am primit răspuns, așadar am trimis o întrebare.",
+          "Nu am primit răspuns, în consecință am trimis o întrebare.",
+          "Nu am primit răspuns, ca urmare am trimis o întrebare.",
+          "Nu am primit răspuns, astfel am trimis o întrebare.",
+          "Nu am primit răspuns, ca atare am trimis o întrebare.",
+          "Nu am primit răspuns, din acest motiv am trimis o întrebare.",
+          "N-am primit răspuns, drept urmare am trimis o întrebare.",
+          "N-am primit răspuns, așadar am trimis o întrebare.",
+          "N-am primit răspuns, în consecință am trimis o întrebare.",
+          "N-am primit răspuns, ca urmare am trimis o întrebare.",
+          "N-am primit răspuns, astfel am trimis o întrebare.",
+          "N-am primit răspuns, ca atare am trimis o întrebare.",
+          "N-am primit răspuns, din acest motiv am trimis o întrebare.",
+          "Nu am primit răspuns, așa încât am trimis o întrebare.",
+          "Nu am primit răspuns, astfel încât am trimis o întrebare.",
+          "Nu am primit răspuns, motiv pentru care am trimis o întrebare.",
+          "Nu am primit răspuns, prin urmare, am trimis o întrebare.",
+          "Nu am primit răspuns, drept urmare, am trimis o întrebare.",
+          "Nu am primit răspuns, așadar, am trimis o întrebare.",
+          "Nu am primit răspuns, în consecință, am trimis o întrebare.",
+          "Nu am primit răspuns, ca urmare, am trimis o întrebare.",
+          "Nu am primit răspuns, astfel, am trimis o întrebare.",
+          "Nu am primit răspuns, de aceea, am trimis o întrebare.",
+          "Nu am primit răspuns, ca atare, am trimis o întrebare.",
+          "Nu am primit răspuns, din acest motiv, am trimis o întrebare.",
+          "N-am primit răspuns, așa încât am trimis o întrebare.",
+          "N-am primit răspuns, astfel încât am trimis o întrebare.",
+          "N-am primit răspuns, motiv pentru care am trimis o întrebare.",
+          "N-am primit răspuns, prin urmare, am trimis o întrebare.",
+          "N-am primit răspuns, drept urmare, am trimis o întrebare.",
+          "N-am primit răspuns, așadar, am trimis o întrebare.",
+          "N-am primit răspuns, în consecință, am trimis o întrebare.",
+          "N-am primit răspuns, ca urmare, am trimis o întrebare.",
+          "N-am primit răspuns, astfel, am trimis o întrebare.",
+          "N-am primit răspuns, de aceea, am trimis o întrebare.",
+          "N-am primit răspuns, ca atare, am trimis o întrebare.",
+          "N-am primit răspuns, din acest motiv, am trimis o întrebare."
         ],
         "explanation": "Говорящий уже отправил вопрос вследствие отсутствия ответа, поэтому подходит așa că. Отрицание первого действия можно написать раздельно Nu am primit или в принятой сокращённой форме N-am primit. Здесь первая часть объясняет причину. Если бы отправку только планировали, вместо am trimis понадобилось бы обозначить намерение, и отчёт сообщил бы другой статус.",
         "hint": "Свяжите отсутствие ответа с фактической отправкой вопроса. Обе части уже содержат прошедшее время.",
@@ -30789,6 +32773,9 @@
             "la centrul de limbi",
             "centrul de limbi"
           ],
+          "frames": [
+            "Locul întâlnirii era {}."
+          ],
           "explanation": "В записи прямо названо место: «la centrul de limbi»."
         },
         {
@@ -30801,8 +32788,32 @@
             "la ora 5",
             "la 5",
             "5",
-            "5:00"
+            "5:00",
+            "la 5:00",
+            "Întâlnirea a fost la ora cinci.",
+            "Întâlnirea a fost la cinci.",
+            "Întâlnirea a fost la ora 5.",
+            "Întâlnirea a fost la 5.",
+            "Întâlnirea a fost la 5:00.",
+            "Întâlnirea a avut loc la ora cinci.",
+            "Întâlnirea a avut loc la cinci.",
+            "Întâlnirea a avut loc la ora 5.",
+            "Întâlnirea a avut loc la 5.",
+            "Întâlnirea a avut loc la 5:00.",
+            "Ne-am întâlnit la ora cinci.",
+            "Ne-am întâlnit la cinci.",
+            "Ne-am întâlnit la ora 5.",
+            "Ne-am întâlnit la 5.",
+            "Ne-am întâlnit la 5:00.",
+            "S-au întâlnit la ora cinci.",
+            "S-au întâlnit la cinci.",
+            "S-au întâlnit la ora 5.",
+            "S-au întâlnit la 5.",
+            "S-au întâlnit la 5:00.",
+            "Ne-am întâlnit la centrul de limbi, la ora cinci.",
+            "Pentru exercițiu ne-am întâlnit la centrul de limbi, la ora cinci."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora cinci»."
         },
         {
@@ -30810,6 +32821,9 @@
           "answers": [
             "un raport",
             "raport"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un raport»."
         },
@@ -30820,6 +32834,10 @@
             "2",
             "două conversații"
           ],
+          "frames": [
+            "Am descris {}.",
+            "Autorul a descris {}."
+          ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În proiectul meu am descris o lună de învățare și două conversații noi. Nu am spus că vorbesc fără greșeli. Am arătat ce pot face și ce întrebări încă mă blochează.»."
         }
       ],
@@ -30829,6 +32847,9 @@
           "answers": [
             "în sala comună",
             "sala comună"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în sala comună»."
         },
@@ -30842,8 +32863,27 @@
             "la ora 7",
             "la 7",
             "7",
-            "7:00"
+            "7:00",
+            "la 7:00",
+            "Întâlnirea a fost la ora șapte.",
+            "Întâlnirea a fost la șapte.",
+            "Întâlnirea a fost la ora 7.",
+            "Întâlnirea a fost la 7.",
+            "Întâlnirea a fost la 7:00.",
+            "Întâlnirea a avut loc la ora șapte.",
+            "Întâlnirea a avut loc la șapte.",
+            "Întâlnirea a avut loc la ora 7.",
+            "Întâlnirea a avut loc la 7.",
+            "Întâlnirea a avut loc la 7:00.",
+            "Întâlnirea era la ora șapte.",
+            "Întâlnirea era la șapte.",
+            "Întâlnirea era la ora 7.",
+            "Întâlnirea era la 7.",
+            "Întâlnirea era la 7:00.",
+            "Întâlnirea era în sala comună, la ora șapte.",
+            "Întâlnirea era în sala comună, la ora șapte, iar obiectul necesar era o propunere."
           ],
+          "format": "full",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -30852,14 +32892,24 @@
             "o propunere",
             "propunere"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o propunere»."
         },
         {
           "prompt": "Был ли уже достигнут договор по инициативе?",
           "answers": [
             "nu",
-            "era doar o propunere"
+            "era doar o propunere",
+            "era încă o propunere",
+            "nu un acord",
+            "Inițiativa era încă o propunere.",
+            "Inițiativa pentru cartier era încă o propunere, nu un acord.",
+            "Nu s-a ajuns la un acord.",
+            "Nu, era doar o propunere."
           ],
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Inițiativa pentru cartier era încă o propunere, nu un acord. Am prezentat scopul și primul pas posibil. La întrebarea despre cost am spus sincer că avem nevoie de o verificare.»."
         }
       ]

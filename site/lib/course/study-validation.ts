@@ -1,3 +1,4 @@
+import {listeningAnswerKey, type ListeningKey} from './listening-answers.ts';
 import {DEEP_VERSION,gradeDeepAnswer,studyIssueCategories} from './deep-grading.ts';
 import {contentReferenceError} from './content-reference.ts';
 import {writingRubric} from './deep-writing.ts';
@@ -10,7 +11,7 @@ export type StudyValidationChapter = {
   id: string;
   exercises: ExerciseKey[];
   objectives: Pick<DeepChapter['objectives'][number],'id'|'skill'>[];
-  listening: {questions: {answers: string[]}[]; transferQuestions: {answers: string[]}[]};
+  listening: {questions: ListeningKey[]; transferQuestions: ListeningKey[]};
   writing: {rubric: RubricKey[]; transferRubric?: RubricKey[]};
   speaking: {rubric: RubricKey[]};
 };
@@ -85,7 +86,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   if(!Array.isArray(p.answers))throw new Error('Ответьте на все вопросы аудирования');
   if(p.answers.length!==questions.length)throw contentError(chapterId,'Ответьте на все вопросы аудирования','constraint');
   const answers=p.answers.map(a=>readText(a,1000,true));
-  const score=replay?p.score:answers.reduce((n,a,i)=>n+(gradeDeepAnswer(a,{kind:'gap',answers:questions[i].answers}).status==='correct'?1:0),0);
+  const score=replay?p.score:answers.reduce((n,a,i)=>n+(gradeDeepAnswer(a,listeningAnswerKey(questions[i])).status==='correct'?1:0),0);
   return {...base,answers,answer:JSON.stringify(answers),scenario,skill:'listening',score,total:questions.length,status:'submitted',assisted:helped(`${chapterId}.listen.${scenario}`),mode:'synthetic',novel:!prior.some(e=>e.action==='listening'&&e.scenario===scenario)};
  }
  if(p.action==='feedback'){

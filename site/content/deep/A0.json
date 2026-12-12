@@ -877,6 +877,10 @@
           "answers": [
             "Ana"
           ],
+          "frames": [
+              "Ea este {}.",
+              "O cheamă {}."
+            ],
           "explanation": "Она говорит Eu sunt Ana."
         },
         {
@@ -884,6 +888,10 @@
           "answers": [
             "Ana"
           ],
+          "frames": [
+              "{} spune „Sunt aici”.",
+              "{} spune Sunt aici."
+            ],
           "explanation": "Эта фраза стоит в первой реплике Ana."
         },
         {
@@ -891,6 +899,9 @@
           "answers": [
             "Maria"
           ],
+          "frames": [
+              "{} este acolo."
+            ],
           "explanation": "Dan прямо говорит Maria este acolo."
         }
       ],
@@ -900,6 +911,10 @@
           "answers": [
             "Irina"
           ],
+          "frames": [
+              "Ea este {}.",
+              "O cheamă {}."
+            ],
           "explanation": "Она исправляет имя."
         },
         {
@@ -907,13 +922,21 @@
           "answers": [
             "Dan"
           ],
+          "frames": [
+              "{} este aici."
+            ],
           "explanation": "Dan este aici."
         },
         {
           "prompt": "Каким словом она отрицает имя Ana?",
           "answers": [
-            "Nu"
+            "Nu",
+            "Ea spune nu",
+            "Ea spune „nu”",
+            "Ea spune \"nu\"",
+            "Nu sunt Ana"
           ],
+          "format": "full",
           "explanation": "В тексте Nu sunt Ana."
         }
       ]
@@ -1519,7 +1542,8 @@
         "familyId": "G.A0.02.repair-2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: Romînia",
+        "caseSensitive": true,
+        "prompt": "Исправьте написание названия страны и запишите его целиком: Romînia",
         "answers": [
           "România"
         ],
@@ -1532,7 +1556,7 @@
         "familyId": "G.A0.02.repair-2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: si",
+        "prompt": "Исправьте написание союза «и» и запишите его целиком: si.",
         "answers": [
           "și"
         ],
@@ -1545,7 +1569,7 @@
         "familyId": "G.A0.02.repair-2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: tara",
+        "prompt": "Исправьте написание слова «страна» в словарной форме без артикля. Запишите слово целиком: tara.",
         "answers": [
           "țară"
         ],
@@ -1731,12 +1755,14 @@
         "familyId": "G.A0.02.transfer.card-to-route-label",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Карточки: «în — в; și — и». На подписи маршрута требуется «в Румынии», не союз. Дополните всю подпись: «___ România».",
+        "caseSensitive": true,
+        "prompt": "Подпишите маршрут по-румынски: «в Румынии». Выберите подходящее слово из карточек «în — в; și — и» и напишите всю подпись.",
         "answers": [
-          "în România"
+          "în România",
+          "În România"
         ],
         "explanation": "В принятой записи în România предлог «в» начинается со строчной î. В названии страны сохраняются заглавная R и внутренняя â. Между словами нужен пробел.",
-        "hint": "Проверьте смысл «внутри страны» и скопируйте название страны со всеми знаками."
+        "hint": "Проверьте смысл «внутри страны» и запишите название страны с заглавной буквы со всеми знаками."
       },
       {
         "id": "G.A0.02.retention.lectura-aplicata",
@@ -1828,14 +1854,25 @@
           "answers": [
             "Dan"
           ],
+          "frames": [
+              "{} scrie România."
+            ],
           "explanation": "Это указано во втором предложении."
         },
         {
           "prompt": "Куда Ana пишет приветствие?",
           "answers": [
             "pe tablă",
-            "tablă"
+            "tablă",
+            "Ana scrie Bună ziua pe tablă",
+            "Ana scrie „Bună ziua” pe tablă",
+            "Ana scrie \"Bună ziua\" pe tablă",
+            "Ana scrie pe tablă",
+            "Scrie pe tablă",
+            "Ana scrie salutul pe tablă",
+            "La curs, Ana scrie Bună ziua pe tablă"
           ],
+          "format": "full",
           "explanation": "Первое предложение называет доску."
         },
         {
@@ -1843,6 +1880,10 @@
           "answers": [
             "țară"
           ],
+          "frames": [
+              "Dan citește cuvântul {}.",
+              "Dan citește cuvântul „{}”."
+            ],
           "explanation": "Это последнее слово сценария."
         }
       ],
@@ -1852,6 +1893,9 @@
           "answers": [
             "Ștefan"
           ],
+          "frames": [
+              "Numele este {}."
+            ],
           "explanation": "Имя названо прямо."
         },
         {
@@ -1859,12 +1903,23 @@
           "answers": [
             "Paul"
           ],
+          "frames": [
+              "{} caută litera ț pe telefon."
+            ],
           "explanation": "Paul caută litera ț."
         },
         {
           "prompt": "В каком слове Irina показывает ț?",
           "answers": [
             "mulțumesc"
+          ],
+          "frames": [
+            "În cuvântul {}.",
+            "În cuvântul „{}”.",
+            "Irina arată cuvântul {}.",
+            "Irina arată litera ț în cuvântul {}.",
+            "Litera ț este în cuvântul {}.",
+            "Irina arată litera ț în cuvântul „{}”."
           ],
           "explanation": "Слово дано перед её репликой."
         }
@@ -2552,7 +2607,7 @@
         "familyId": "G.A0.03.repair-1",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: mâr",
+        "prompt": "Исправьте написание слова «яблоко» и запишите его целиком: mâr.",
         "answers": [
           "măr"
         ],
@@ -2591,6 +2646,7 @@
         "familyId": "G.A0.03.repair-1",
         "mode": "practice",
         "kind": "edit",
+        "caseSensitive": true,
         "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: Romănia",
         "answers": [
           "România"
@@ -2761,7 +2817,7 @@
         "familyId": "G.A0.03.transfer.menu-vowel-reconstruction",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "В карточке «nor — облако; bun — хороший» вычеркнуты гласные. Нужна подпись к облаку, не оценка качества. Восстановите румынское слово.",
+        "prompt": "В карточке «n_r — облако; b_n — хороший» вычеркнуты гласные. Нужна подпись к облаку, не оценка качества. Восстановите румынское слово.",
         "answers": [
           "nor"
         ],
@@ -2774,7 +2830,7 @@
         "familyId": "G.A0.03.transfer.syllable-role-context",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "В списке «pomi, taxi» только второе слово обозначает транспорт. Выпишите его конечную букву, которая здесь образует полный слог.",
+        "prompt": "В списке «pomi, taxi» только второе слово обозначает транспорт. Выпишите его конечную букву, которая здесь служит гласным второго слога.",
         "answers": [
           "i"
         ],
@@ -2868,8 +2924,13 @@
         {
           "prompt": "Что лежит в сумке?",
           "answers": [
-            "pâinea"
+            "pâinea",
+            "pâine",
+            "o pâine"
           ],
+          "frames": [
+              "În geantă este {}."
+            ],
           "explanation": "Pâinea este în geantă."
         },
         {
@@ -2877,6 +2938,10 @@
           "answers": [
             "da"
           ],
+          "frames": [
+              "Dan spune {}.",
+              "Dan spune „{}”."
+            ],
           "explanation": "Он говорит da."
         },
         {
@@ -2884,6 +2949,10 @@
           "answers": [
             "nor"
           ],
+          "frames": [
+              "Dan citește cuvântul {}.",
+              "Dan citește cuvântul „{}”."
+            ],
           "explanation": "Последнее предложение называет nor."
         }
       ],
@@ -2893,6 +2962,9 @@
           "answers": [
             "Paul"
           ],
+          "frames": [
+              "{} scrie trei cuvinte."
+            ],
           "explanation": "Paul scrie."
         },
         {
@@ -2900,6 +2972,10 @@
           "answers": [
             "măr"
           ],
+          "frames": [
+              "Irina spune „{}”.",
+              "Irina spune {}."
+            ],
           "explanation": "Это явно сказано."
         },
         {
@@ -2907,6 +2983,10 @@
           "answers": [
             "bun"
           ],
+          "frames": [
+              "Primul cuvânt este „{}”.",
+              "Primul cuvânt este {}."
+            ],
           "explanation": "Список начинается с bun."
         }
       ]
@@ -3610,7 +3690,10 @@
         "kind": "edit",
         "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: joc = джок",
         "answers": [
-          "joc = жок"
+          "joc = жок",
+          "joc=жок",
+          "joc =жок",
+          "joc= жок"
         ],
         "explanation": "Приблизительная подсказка записывается joc = жок. Румынское j даёт один звук, похожий на «ж», без начального «д». Русская часть помогает начать чтение, а точное звучание проверяется по записи голоса.",
         "hint": "Слева сохраните румынское слово. Справа проверьте, есть ли перед «ж» отдельное «д»."
@@ -3621,7 +3704,7 @@
         "familyId": "G.A0.04.repair-3",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: otel",
+        "prompt": "Исправьте написание слова «гостиница» и запишите его целиком: otel.",
         "answers": [
           "hotel"
         ],
@@ -3634,7 +3717,7 @@
         "familyId": "G.A0.04.repair-1",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: tară",
+        "prompt": "Исправьте написание слова «страна» и запишите его целиком: tară.",
         "answers": [
           "țară"
         ],
@@ -3803,12 +3886,12 @@
         "familyId": "G.A0.04.transfer.protective-versus-sounded-h",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Две бирки: «hotel» и «cheie». H в первой слышима, во второй входит в сочетание. Выпишите слово, где h не отдельное придыхание.",
+        "prompt": "На двух карточках слова разложены по буквам. «g · h · e · a · ț · ă» (лёд) и «h · a · r · t · ă» (карта). Запишите слитно то слово, в котором h не обозначает отдельного звука.",
         "answers": [
-          "cheie"
+          "gheață"
         ],
-        "explanation": "В cheie буквы ch перед e вместе обозначают звук, близкий к «к». Самостоятельного h там нет. В hotel начальная h слышна отдельно, поэтому это слово не подходит.",
-        "hint": "Найдите слово, где перед h уже стоит другая буква для согласного. Запишите всё слово."
+        "explanation": "В слове gheață сочетание gh перед e передаёт звук, близкий к «г». Отдельного звука у h здесь нет. В слове hartă начальная h слышна самостоятельно. Переписывая слово «лёд», сохраните также буквы ț и ă.",
+        "hint": "Прочитайте оба слова. Сравните роль h в начале слова и рядом с другой согласной."
       },
       {
         "id": "G.A0.04.retention.03",
@@ -3816,7 +3899,7 @@
         "familyId": "G.A0.04.transfer.final-consonant-direction",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "На карте север не указан, юг подписан «sud». Переписчик дал «sut». Восстановите подпись юга, сохранив конечную звонкую букву.",
+        "prompt": "На карте в подписи «юг» перепутали последнюю согласную и написали «sut». Исправьте ошибку и запишите слово целиком.",
         "answers": [
           "sud"
         ],
@@ -3910,16 +3993,27 @@
         {
           "prompt": "В какой день Ana в гостинице?",
           "answers": [
-            "Joi"
+            "joi"
           ],
+          "frames": [
+              "{} Ana este la hotel.",
+              "Ana este la hotel {}."
+            ],
           "explanation": "Сценарий начинается с Joi."
         },
         {
           "prompt": "На чём приезжает Dan?",
           "answers": [
             "taxi",
-            "cu un taxi"
+            "cu un taxi",
+            "un taxi",
+            "cu taxiul",
+            "Dan vine cu un taxi",
+            "Vine cu un taxi",
+            "Dan vine cu taxiul",
+            "Vine cu taxiul"
           ],
+          "format": "full",
           "explanation": "Dan vine cu un taxi."
         },
         {
@@ -3927,6 +4021,9 @@
           "answers": [
             "șase"
           ],
+          "frames": [
+              "Dan citește numărul {}."
+            ],
           "explanation": "Число названо прямо."
         }
       ],
@@ -3935,16 +4032,25 @@
           "prompt": "Что нового у Ștefan?",
           "answers": [
             "un joc",
-            "joc"
+            "joc",
+            "un joc nou",
+            "Ștefan are un joc nou",
+            "Are un joc nou",
+            "Ștefan are un joc"
           ],
+          "format": "full",
           "explanation": "Это первая фраза."
         },
         {
           "prompt": "Где находится гостиница?",
           "answers": [
             "în sud",
-            "sud"
+            "sud",
+            "Hotelul este în sud",
+            "Hotelul e în sud",
+            "Este în sud"
           ],
+          "format": "full",
           "explanation": "Сценарий прямо указывает юг."
         },
         {
@@ -3952,6 +4058,10 @@
           "answers": [
             "șase"
           ],
+          "frames": [
+              "Cei doi au {} mere.",
+              "Au {} mere."
+            ],
           "explanation": "В финале șase mere."
         }
       ]
@@ -4777,7 +4887,11 @@
         "kind": "transform",
         "prompt": "Слова «gel, ghid, cinci». Выпишите в исходном порядке два слова с начальной аффрикатой /dʒ/ или /tʃ/, исключив /g/.",
         "answers": [
-          "gel cinci"
+          "gel cinci",
+          "gel, cinci",
+          "gel,cinci",
+          "gel , cinci",
+          "gel ,cinci"
         ],
         "explanation": "В gel слышится начальный /dʒ/, а в cinci — /tʃ/. В ghid буква h сохраняет /g/, поэтому это слово убираем. В исходном порядке остаются gel cinci.",
         "hint": "Проверьте начало каждого слова. Пропустите то, где h сохраняет звук [г], и оставьте другие слова в прежнем порядке."
@@ -4898,14 +5012,22 @@
             "cărți",
             "cinci cărți"
           ],
+          "frames": [
+              "Dan are {}."
+            ],
           "explanation": "Dan are cinci cărți."
         },
         {
           "prompt": "Что находится на столе?",
           "answers": [
             "un ghid",
-            "ghid"
+            "ghid",
+            "Pe masă este un ghid",
+            "Un ghid este pe masă",
+            "Este un ghid",
+            "Pe masă e un ghid"
           ],
+          "format": "full",
           "explanation": "На столе ghid."
         },
         {
@@ -4913,6 +5035,10 @@
           "answers": [
             "cer"
           ],
+          "frames": [
+              "Ana citește cuvântul {}.",
+              "Ana citește cuvântul „{}”."
+            ],
           "explanation": "Ana citește cuvântul cer."
         }
       ],
@@ -4921,8 +5047,12 @@
           "prompt": "Что рисует Paul?",
           "answers": [
             "o girafă",
-            "girafă"
+            "girafă",
+            "Paul desenează o girafă",
+            "Desenează o girafă",
+            "La curs, Paul desenează o girafă"
           ],
+          "format": "full",
           "explanation": "Рисует жирафа."
         },
         {
@@ -4930,6 +5060,10 @@
           "answers": [
             "gheață"
           ],
+          "frames": [
+              "Irina scrie cuvântul {}.",
+              "Irina scrie cuvântul „{}”."
+            ],
           "explanation": "Она пишет gheață."
         },
         {
@@ -4937,6 +5071,9 @@
           "answers": [
             "cinci"
           ],
+          "frames": [
+              "Paul numără {} creioane."
+            ],
           "explanation": "Число названо прямо."
         }
       ]
@@ -5650,7 +5787,7 @@
         "familyId": "G.A0.06.repair-2",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте указанную ошибку; запишите всю правильную строку: un studenți",
+        "prompt": "Исправьте ошибку, сохранив значение «один студент». Запишите всю строку: un studenți.",
         "answers": [
           "un student"
         ],
@@ -5803,8 +5940,7 @@
         "hint": "В обеих данных формах начало совпадает. Сравните количество последних букв, а не количество людей.",
         "choices": [
           "copii",
-          "copiii",
-          "copil"
+          "copiii"
         ]
       },
       {
@@ -5936,22 +6072,36 @@
             "doi",
             "2"
           ],
+          "frames": [
+              "În parc sunt {} pomi.",
+              "Sunt {} pomi."
+            ],
           "explanation": "Первое предложение — doi pomi."
         },
         {
           "prompt": "Кто читает книгу?",
           "answers": [
             "un student",
-            "student"
+            "student",
+            "Un student citește o carte",
+            "Un student citește cartea",
+            "Studentul citește o carte",
+            "Studentul"
           ],
+          "format": "full",
           "explanation": "Un student citește."
         },
         {
           "prompt": "Где такси?",
           "answers": [
             "pe stradă",
-            "stradă"
+            "stradă",
+            "Un taxi este pe stradă",
+            "Taxiul este pe stradă",
+            "Taxiul e pe stradă",
+            "Este pe stradă"
           ],
+          "format": "full",
           "explanation": "Место указано прямо."
         }
       ],
@@ -5962,15 +6112,25 @@
             "doi",
             "2"
           ],
+          "frames": [
+              "Sunt {} studenți.",
+              "La școală sunt {} studenți."
+            ],
           "explanation": "Doi studenți."
         },
         {
           "prompt": "Сколько детей?",
           "answers": [
             "un copil",
-            "un",
-            "1"
+            "unul",
+            "1",
+            "1 copil",
+            "Este un copil",
+            "Este un singur copil",
+            "La școală este un copil",
+            "La școală sunt doi studenți și un copil"
           ],
+          "format": "full",
           "explanation": "Un copil."
         },
         {
@@ -5979,6 +6139,9 @@
             "doi pomi",
             "pomi"
           ],
+          "frames": [
+              "Copilul desenează {}."
+            ],
           "explanation": "Copilul desenează doi pomi."
         }
       ]
@@ -7132,6 +7295,10 @@
           "answers": [
             "Paul"
           ],
+          "frames": [
+              "{} citește cuvântul „cafea”.",
+              "{} citește cuvântul cafea."
+            ],
           "explanation": "Он назван отдельно."
         },
         {
@@ -7140,6 +7307,9 @@
             "casă și masă",
             "masă și casă"
           ],
+          "frames": [
+              "Ana citește cuvintele {}."
+            ],
           "explanation": "Оба слова перечислены."
         },
         {
@@ -7147,6 +7317,9 @@
           "answers": [
             "București"
           ],
+          "frames": [
+              "Pe tablă este numele {}."
+            ],
           "explanation": "Это указано прямо."
         }
       ],
@@ -7156,6 +7329,9 @@
           "answers": [
             "București"
           ],
+          "frames": [
+              "Irina este în {}."
+            ],
           "explanation": "В первом предложении."
         },
         {
@@ -7164,6 +7340,10 @@
             "o cafea",
             "cafea"
           ],
+          "frames": [
+              "Irina cere {}.",
+              "Ea cere {}."
+            ],
           "explanation": "Cere o cafea."
         },
         {
@@ -7171,6 +7351,10 @@
           "answers": [
             "Paul"
           ],
+          "frames": [
+              "Irina repetă cuvintele cu {}.",
+              "Ea repetă cuvintele cu {}."
+            ],
           "explanation": "Repetă cuvintele cu Paul."
         }
       ]
@@ -7836,10 +8020,11 @@
         "kind": "gap",
         "prompt": "Вставьте только пропущенный фрагмент: ___ Перевод: Спасибо!",
         "answers": [
-          "Mulțumesc!"
+          "Mulțumesc!",
+          "Mersi!"
         ],
         "explanation": "Mulțumesc! — готовая формула благодарности. В ней буква ț пишется с запятой внизу. Здесь пропущена вся реплика. В образце она записана с восклицательным знаком.",
-        "hint": "Вспомните готовую благодарность. При записи по памяти проверьте согласную, у которой должен быть знак снизу."
+        "hint": "Вспомните готовую благодарность. Если пишете Mulțumesc, проверьте согласную, у которой должен быть знак снизу; в варианте Mersi такой буквы нет."
       },
       {
         "id": "G.A0.08.practice.04",
@@ -8141,7 +8326,7 @@
         "familyId": "G.A0.08.transfer.error-channel-triage",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Ana пишет țară правильно, но не узнаёт его в записи. Paul понимает запись, но пишет tara. Кому прежде нужна проверка scriere? Ответ именем.",
+        "prompt": "Ана пишет țară правильно, но не узнаёт слово в печатном тексте. Паул узнаёт слово в печатном тексте, но пишет tara. Кому прежде нужна проверка scriere? Ответьте именем латиницей.",
         "answers": [
           "Paul"
         ],
@@ -8229,7 +8414,7 @@
     },
     "listening": {
       "title": "Как учить форму и проверять себя: две ситуации",
-      "script": "Ana învață trei cuvinte: casă, măr și pâine. Scrie cuvintele în caiet, apoi închide caietul. Paul spune măr. Ana scrie măr fără ajutor. Apoi verifică litera ă.",
+      "script": "Ana învață trei cuvinte: casă, măr și pâine. Scrie cuvintele în caiet, apoi închide caietul. Paul îi spune Anei: «Scrie măr.» Ana scrie cuvântul fără ajutor. Apoi verifică litera ă.",
       "transferScript": "Paul are două fișe: copil și copii. Citește exemplele un copil și doi copii. Irina închide fișele și întreabă. Paul răspunde, apoi verifică scrierea. Mâine repetă cu alte exemple.",
       "questions": [
         {
@@ -8238,20 +8423,34 @@
             "trei",
             "3"
           ],
+          "frames": [
+              "Ana învață {} cuvinte."
+            ],
           "explanation": "Первая фраза называет три слова."
         },
         {
-          "prompt": "Какое слово говорит Paul?",
+          "prompt": "Какое слово Paul просит Ану написать?",
           "answers": [
             "măr"
           ],
-          "explanation": "Он говорит măr."
+          "frames": [
+            "Paul îi cere Anei să scrie {}.",
+            "Paul îi cere Anei să scrie cuvântul {}.",
+            "Paul îi spune Anei să scrie {}.",
+            "Paul îi spune Anei să scrie cuvântul {}.",
+            "Cuvântul este {}.",
+            "Paul îi spune Anei să scrie „{}”."
+          ],
+          "explanation": "Паул говорит: Scrie măr."
         },
         {
           "prompt": "Какую букву Ana проверяет?",
           "answers": [
             "ă"
           ],
+          "frames": [
+              "Ana verifică litera {}."
+            ],
           "explanation": "Последнее предложение указывает ă."
         }
       ],
@@ -8262,6 +8461,9 @@
             "copil și copii",
             "copii și copil"
           ],
+          "frames": [
+              "Pe fișe sunt cuvintele {}."
+            ],
           "explanation": "Они перечислены в начале."
         },
         {
@@ -8269,13 +8471,20 @@
           "answers": [
             "Irina"
           ],
+          "frames": [
+              "{} închide fișele."
+            ],
           "explanation": "Irina închide fișele."
         },
         {
           "prompt": "Когда Paul повторит?",
           "answers": [
-            "Mâine"
+            "mâine"
           ],
+          "frames": [
+              "{} Paul repetă.",
+              "Paul repetă {}."
+            ],
           "explanation": "Последняя фраза указывает завтра."
         }
       ]
