@@ -812,6 +812,39 @@
     },
     "transferPrompt": "Un afiș spune „Acces doar mâine”; un vecin crede că restricția este permanentă. Precizați limita temporală și ce rămâne de confirmat."
   },
+  "G.B2.38.o1": {
+    "section": "formation",
+    "example": "De ce ai două umbrele? Păi, una e pentru tine.",
+    "genre": "Голосовое сообщение соседу",
+    "transferPrompt": "Сосед пишет „Am dat cu bâta în baltă. Am uitat să invit gazda.” Объясните смысл оборота, задайте вопрос с оттенком раздумья и повторите его нейтрально. Затем начните с păi ответ на вопрос соседа о причине заминки. Проверьте, остался ли предмет вопроса тем же.",
+    "source": {
+      "title": "CEFR Companion Volume · Sociolinguistic appropriateness, p. 136",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=136",
+      "note": "Регистровая уместность и выбор форм общения в зависимости от адресата."
+    }
+  },
+  "G.B2.38.o2": {
+    "section": "meaning",
+    "example": "I-am cerut fiicei mele să pună masa. A pus-o la vânzare.",
+    "genre": "Обсуждение семейной шутки",
+    "transferPrompt": "„Pune telefonul pe silențios.” Fetița îl așază pe motanul adormit și șoptește „El e cel mai tăcut din casă.” Мать отвечает „Ce idee bună!” Предложите два объяснения поступка девочки. Для каждого найдите отдельную деталь и произнесите ответ матери с подходящей интонацией. Проверьте, не приняли ли вы возможную иронию за установленный факт.",
+    "source": {
+      "title": "CEFR Companion Volume · Expressing a personal response to creative texts, p. 106",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=106",
+      "note": "Обоснованная личная реакция на произведение."
+    }
+  },
+  "G.B2.38.o3": {
+    "section": "depth",
+    "example": "Pentru sora mea era un palat. Eu vedeam doar o casă rece.",
+    "genre": "Записка читателю",
+    "transferPrompt": "„L-am văzut pe tata aruncând scrisoarea. Credeam că e supărat. Abia seara am aflat că plicul era gol și că păstrase foaia în album.” Назовите рассказчика по отношению к герою, объясните возможный мотив отца и перескажите действие его глазами. Проверьте, какие мысли вы добавили сами.",
+    "source": {
+      "title": "CEFR Companion Volume · Analysis and criticism of creative texts, p. 107",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=107",
+      "note": "Оценка художественного решения с учётом особенностей произведения."
+    }
+  },
   "G.B2.23.o1": {
     "section": "formation",
     "example": "Ne angajăm să trimitem versiunea finală.",
