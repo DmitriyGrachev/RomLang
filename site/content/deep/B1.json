@@ -832,6 +832,10 @@
             "într-un cartier vechi",
             "într-un cartier vechi"
           ],
+          "frames": [
+            "Întâlnirea a avut loc {}.",
+            "Ne-am întâlnit {}."
+          ],
           "explanation": "В записи прямо названо место: «într-un cartier vechi»."
         },
         {
@@ -846,6 +850,7 @@
             "7",
             "7:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -854,6 +859,9 @@
             "o hartă",
             "hartă"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
         {
@@ -861,6 +869,9 @@
           "answers": [
             "varianta cu bicicleta",
             "bicicleta"
+          ],
+          "frames": [
+            "Povestitorul a decis să compare și {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Înainte mergeam zilnic pe jos la serviciu. Într-o dimineață am pierdut mult timp din cauza unui drum închis. Atunci am decis să compar și varianta cu bicicleta.»."
         }
@@ -871,6 +882,10 @@
           "answers": [
             "într-o bibliotecă",
             "într-o bibliotecă"
+          ],
+          "frames": [
+            "Am stabilit întâlnirea {}.",
+            "Întâlnirea era {}."
           ],
           "explanation": "В записи прямо названо место: «într-o bibliotecă»."
         },
@@ -886,6 +901,7 @@
             "4",
             "4:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -893,6 +909,9 @@
           "answers": [
             "o fotografie",
             "fotografie"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o fotografie»."
         },
@@ -902,6 +921,7 @@
             "într-o librărie",
             "librărie"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am locuit trei ani în acel oraș. Când l-am cunoscut pe viitorul meu coleg, lucram într-o librărie. Librăria era mică, dar aveam acolo multe conversații interesante.»."
         }
       ]
@@ -1911,6 +1931,9 @@
             "în sala de așteptare",
             "sala de așteptare"
           ],
+          "frames": [
+            "Locul întâlnirii era {}."
+          ],
           "explanation": "В записи прямо названо место: «în sala de așteptare»."
         },
         {
@@ -1925,6 +1948,7 @@
             "9",
             "9:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -1932,6 +1956,9 @@
           "answers": [
             "un bilet",
             "bilet"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un bilet»."
         },
@@ -1941,6 +1968,7 @@
             "nu",
             "nu au schimbat biletele"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În timp ce eu verificam peronul, colega cumpăra apă. După ce ne-am întors în sala de așteptare, am aflat că trenul pleacă mai târziu. Nu am schimbat biletele.»."
         }
       ],
@@ -1951,6 +1979,7 @@
             "în bucătărie",
             "bucătărie"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «în bucătărie»."
         },
         {
@@ -1965,6 +1994,7 @@
             "6",
             "6:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -1972,6 +2002,9 @@
           "answers": [
             "o listă",
             "listă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o listă»."
         },
@@ -1981,6 +2014,9 @@
             "două",
             "2",
             "două scaune"
+          ],
+          "frames": [
+            "A trebuit să aducă {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Înainte să vină musafirii, am pregătit masa. Între timp, sora mea suna rudele. După ce au ajuns toți, am constatat că lipseau două scaune și le-am adus.»."
         }
@@ -3018,6 +3054,7 @@
             "la birou",
             "birou"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -3032,6 +3069,7 @@
             "10",
             "10:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -3039,6 +3077,9 @@
           "answers": [
             "un dosar",
             "dosar"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un dosar»."
         },
@@ -3048,6 +3089,7 @@
             "coordonatoarei",
             "I-am trimis documentele coordonatoarei"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am verificat numele colegei și adresa firmei. I-am trimis documentele coordonatoarei, nu clientului. Era important să nu confundăm proprietarul datelor cu persoana care urma să le primească.»."
         }
       ],
@@ -3058,6 +3100,7 @@
             "la agenție",
             "agenție"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la agenție»."
         },
         {
@@ -3072,6 +3115,7 @@
             "3",
             "3:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora trei»."
         },
         {
@@ -3079,6 +3123,9 @@
           "answers": [
             "o copie",
             "copie"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o copie»."
         },
@@ -3090,6 +3137,7 @@
             "copie",
             "copia planului"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Proprietara ne-a arătat planul unei camere mici. Ușa camerei se deschidea spre hol, iar fereastra spre curte. I-am cerut proprietarei o copie a planului, nu un contract.»."
         }
       ]
@@ -4223,6 +4271,7 @@
             "la agenție",
             "agenție"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la agenție»."
         },
         {
@@ -4237,6 +4286,7 @@
             "4",
             "4:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -4244,6 +4294,9 @@
           "answers": [
             "un anunț",
             "anunț"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un anunț»."
         },
@@ -4254,6 +4307,7 @@
             "oferta de lângă parc",
             "de lângă parc"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Dintre două oferte, am ales-o pe cea de lângă parc. Era mai mică decât cealaltă, dar avea o masă de lucru. Fotografiile erau ale proprietarei și erau recente.»."
         }
       ],
@@ -4264,6 +4318,7 @@
             "în bibliotecă",
             "bibliotecă"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «în bibliotecă»."
         },
         {
@@ -4278,6 +4333,7 @@
             "2",
             "2:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora două»."
         },
         {
@@ -4285,6 +4341,9 @@
           "answers": [
             "un caiet",
             "caiet"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un caiet»."
         },
@@ -4295,6 +4354,7 @@
             "verde",
             "caietul cu copertă verde"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Dintre caiete, cel cu copertă verde era al meu. Cele fără nume erau ale colegilor. Am luat numai caietul meu și am lăsat restul materialelor pe masă.»."
         }
       ]
@@ -5338,6 +5398,7 @@
             "la agenție",
             "agenție"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la agenție»."
         },
         {
@@ -5352,6 +5413,7 @@
             "6",
             "6:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -5359,6 +5421,9 @@
           "answers": [
             "o fotografie",
             "fotografie"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o fotografie»."
         },
@@ -5369,6 +5434,9 @@
             "1",
             "o variantă"
           ],
+          "frames": [
+            "Numai {} avea balcon."
+          ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Apartamentul pe care îl căutam trebuia să fie aproape de un parc unde pot alerga. Agenții cu care am vorbit au propus două variante, dar numai una avea balcon.»."
         }
       ],
@@ -5378,6 +5446,9 @@
           "answers": [
             "în centrul cultural",
             "centrul cultural"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în centrul cultural»."
         },
@@ -5393,6 +5464,7 @@
             "3",
             "3:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora trei»."
         },
         {
@@ -5400,6 +5472,9 @@
           "answers": [
             "un program",
             "program"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un program»."
         },
@@ -5409,6 +5484,9 @@
             "o activitate de vorbire",
             "să vorbim spontan",
             "vorbire spontană"
+          ],
+          "frames": [
+            "Am cerut și {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Cursul la care particip are o profesoară care explică prin exemple. Colegul cu care studiez preferă exercițiile scrise. Eu am cerut și o activitate în care să vorbim spontan.»."
         }
@@ -6480,6 +6558,9 @@
             "în sala de ședințe",
             "sala de ședințe"
           ],
+          "frames": [
+            "Locul întâlnirii era {}."
+          ],
           "explanation": "В записи прямо названо место: «în sala de ședințe»."
         },
         {
@@ -6494,6 +6575,7 @@
             "10",
             "10:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -6501,6 +6583,9 @@
           "answers": [
             "o propunere",
             "propunere"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o propunere»."
         },
@@ -6510,6 +6595,7 @@
             "pe Irina",
             "Irina"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Pe Irina o cunoaște toată echipa, dar nu toți o ascultă când propune ceva. Eu am vrut să o invit pe ea să prezinte ideea, nu pe altcineva.»."
         }
       ],
@@ -6520,6 +6606,7 @@
             "la recepție",
             "recepție"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la recepție»."
         },
         {
@@ -6534,6 +6621,7 @@
             "6",
             "6:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -6541,6 +6629,9 @@
           "answers": [
             "un document",
             "document"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un document»."
         },
@@ -7501,6 +7592,7 @@
             "la birou",
             "birou"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -7515,6 +7607,7 @@
             "8",
             "8:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora opt»."
         },
         {
@@ -7523,12 +7616,19 @@
             "un fișier",
             "fișier"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un fișier»."
         },
         {
           "prompt": "Кто проверял адрес Дана?",
           "answers": [
             "Ana"
+          ],
+          "frames": [
+            "{} îi verifica lui Dan adresa.",
+            "{} verifica adresa lui Dan."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Fiecare coleg își pregătea propriile documente. Ana îi verifica lui Dan adresa, iar el îi trimitea Anei fotografia lipsă. Nimeni nu trebuia să schimbe datele fără să întrebe.»."
         }
@@ -7539,6 +7639,10 @@
           "answers": [
             "acasă",
             "acasă"
+          ],
+          "frames": [
+            "Întâlnirea a avut loc {}.",
+            "Întâlnirea a fost {}."
           ],
           "explanation": "В записи прямо названо место: «acasă»."
         },
@@ -7554,6 +7658,7 @@
             "7",
             "7:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -7562,6 +7667,9 @@
             "o listă",
             "listă"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o listă»."
         },
         {
@@ -7569,6 +7677,9 @@
           "answers": [
             "șapca",
             "o șapcă"
+          ],
+          "frames": [
+            "Unul dintre copii a uitat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Copiii își făceau singuri ghiozdanele, dar eu le pregăteam apa. Unul dintre ei și-a uitat șapca. Nu am luat-o pe a surorii lui; am căutat șapca potrivită.»."
         }
@@ -8555,6 +8666,7 @@
             "la birou",
             "birou"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -8569,6 +8681,7 @@
             "9",
             "9:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -8576,6 +8689,9 @@
           "answers": [
             "un fișier",
             "fișier"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un fișier»."
         },
@@ -8585,6 +8701,7 @@
             "nu",
             "nu încă"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Raportul l-am citit, dar nu l-am trimis încă. Colega m-a rugat să-l verific din nou. Mi-a spus să nu-l modific înainte să discutăm cifrele împreună.»."
         }
       ],
@@ -8594,6 +8711,9 @@
           "answers": [
             "acasă",
             "acasă"
+          ],
+          "frames": [
+            "Trebuia să fiu {}."
           ],
           "explanation": "В записи прямо названо место: «acasă»."
         },
@@ -8609,6 +8729,7 @@
             "8",
             "8:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora opt»."
         },
         {
@@ -8617,12 +8738,18 @@
             "un dosar",
             "dosar"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un dosar»."
         },
         {
           "prompt": "Где нельзя было оставлять документы?",
           "answers": [
             "în mașină"
+          ],
+          "frames": [
+            "Nu trebuia să lase documentele {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Documentele le-am pus într-un dosar. Prietenului i-am spus să le verifice, apoi să mi le aducă. Nu trebuia să le lase în mașină, pentru că aveam nevoie de ele.»."
         }
@@ -9551,6 +9678,9 @@
             "în sala comună",
             "sala comună"
           ],
+          "frames": [
+            "Locul întâlnirii era {}."
+          ],
           "explanation": "В записи прямо названо место: «în sala comună»."
         },
         {
@@ -9565,6 +9695,7 @@
             "7",
             "7:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -9572,6 +9703,9 @@
           "answers": [
             "o propunere",
             "propunere"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o propunere»."
         },
@@ -9581,6 +9715,7 @@
             "nu",
             "nu încă"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am putea muta întâlnirea într-o sală mai mare. Eu aș prefera să păstrăm aceeași zi, iar vecina ar vrea o altă oră. Nu am decis încă varianta finală.»."
         }
       ],
@@ -9591,6 +9726,7 @@
             "la telefon",
             "telefon"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la telefon»."
         },
         {
@@ -9605,6 +9741,7 @@
             "11",
             "11:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora unsprezece»."
         },
         {
@@ -9612,6 +9749,9 @@
           "answers": [
             "o confirmare",
             "confirmare"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o confirmare»."
         },
@@ -9621,6 +9761,9 @@
             "o explicație",
             "condițiile",
             "precizarea condițiilor"
+          ],
+          "frames": [
+            "Povestitorul a cerut {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Aș dori o explicație, nu o anulare automată. Operatorul a spus că am putea schimba data. I-am cerut să precizeze condițiile înainte să aleg această posibilitate.»."
         }
@@ -10623,6 +10766,7 @@
             "la agenție",
             "agenție"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la agenție»."
         },
         {
@@ -10637,6 +10781,7 @@
             "4",
             "4:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -10645,12 +10790,19 @@
             "o ofertă",
             "ofertă"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o ofertă»."
         },
         {
           "prompt": "Что нужно проверить при сравнении предложений?",
           "answers": [
             "costul total"
+          ],
+          "frames": [
+            "Trebuie să verific {}.",
+            "Trebuie verificat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Dacă oferta include cheltuielile, o putem compara direct cu cealaltă. Dacă aș avea un buget mai mare, aș alege camera luminoasă. Acum trebuie să verific costul total.»."
         }
@@ -10662,6 +10814,7 @@
             "la un prieten",
             "un prieten"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la un prieten»."
         },
         {
@@ -10676,6 +10829,7 @@
             "6",
             "6:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -10683,6 +10837,9 @@
           "answers": [
             "o hartă",
             "hartă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
@@ -10692,6 +10849,7 @@
             "autobuzul",
             "cu autobuzul"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Dacă vremea este bună, mergem pe jos. Dacă plouă, luăm autobuzul. Colegul a propus o a treia variantă, dar eu nu știu dacă este posibil să folosim acel traseu.»."
         }
       ]
@@ -11749,6 +11907,7 @@
             "la secretariat",
             "secretariat"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la secretariat»."
         },
         {
@@ -11763,6 +11922,7 @@
             "10",
             "10:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -11770,6 +11930,9 @@
           "answers": [
             "o cerere",
             "cerere"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o cerere»."
         },
@@ -11779,6 +11942,7 @@
             "secretara",
             "de secretară"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Cererea este verificată de secretară, apoi copia este trimisă coordonatorului. Nu toate documentele sunt păstrate în același loc. Am cerut să fie clar cine primește fiecare exemplar.»."
         }
       ],
@@ -11789,6 +11953,7 @@
             "la birou",
             "birou"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -11803,6 +11968,7 @@
             "3",
             "3:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora trei»."
         },
         {
@@ -11810,6 +11976,9 @@
           "answers": [
             "un fișier",
             "fișier"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un fișier»."
         },
@@ -11819,6 +11988,9 @@
             "două",
             "2",
             "două persoane"
+          ],
+          "frames": [
+            "În total, {} vor citi raportul."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Raportul va fi citit de două persoane. Observațiile sunt adunate într-un singur fișier. Eu trebuie să explic diferența dintre varianta propusă și cea care a fost deja aprobată.»."
         }
@@ -12887,6 +13059,7 @@
             "în hol",
             "hol"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «în hol»."
         },
         {
@@ -12901,6 +13074,7 @@
             "8",
             "8:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora opt»."
         },
         {
@@ -12908,6 +13082,9 @@
           "answers": [
             "un anunț",
             "anunț"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un anunț»."
         },
@@ -12917,6 +13094,7 @@
             "până vineri",
             "vineri"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În anunț scria că se primesc cereri până vineri. Nu se lucra sâmbăta. Un vecin a confundat termenul pentru cereri cu programul general și a cerut o clarificare.»."
         }
       ],
@@ -12926,6 +13104,9 @@
           "answers": [
             "în sala de lucru",
             "sala de lucru"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în sala de lucru»."
         },
@@ -12941,6 +13122,7 @@
             "2",
             "2:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora două»."
         },
         {
@@ -12949,12 +13131,19 @@
             "un program",
             "program"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un program»."
         },
         {
           "prompt": "Как организована работа: индивидуально или в парах?",
           "answers": [
             "în perechi"
+          ],
+          "frames": [
+            "La atelier se lucrează {}.",
+            "Se lucrează {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «La atelier se lucrează în perechi. Participanții se ajută, iar materialele se împart la început. Nu se folosesc telefoanele în timpul explicației, dar la pauză se pot consulta notițele digitale.»."
         }
@@ -13947,6 +14136,7 @@
             "la birou",
             "birou"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -13961,6 +14151,7 @@
             "9",
             "9:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -13968,6 +14159,9 @@
           "answers": [
             "o listă",
             "listă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o listă»."
         },
@@ -13978,6 +14172,9 @@
             "2",
             "două mesaje"
           ],
+          "frames": [
+            "Mai aveam de trimis {}."
+          ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Mai aveam două mesaje de trimis și un tabel de verificat. Mesajele deja trimise erau într-un folder separat. Am explicat colegilor că lista arată lucrul rămas, nu rezultatul final.»."
         }
       ],
@@ -13987,6 +14184,10 @@
           "answers": [
             "acasă",
             "acasă"
+          ],
+          "frames": [
+            "Întâlnirea a avut loc {}.",
+            "Am organizat întâlnirea {}."
           ],
           "explanation": "В записи прямо названо место: «acasă»."
         },
@@ -14002,6 +14203,7 @@
             "4",
             "4:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -14009,6 +14211,9 @@
           "answers": [
             "un mesaj",
             "mesaj"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un mesaj»."
         },
@@ -14018,6 +14223,7 @@
             "nu",
             "nu era curățată"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Camera era de curățat, nu deja curățată. Aveam și o lampă de verificat. Am împărțit sarcinile, apoi am stabilit cine anunță când fiecare lucru este gata.»."
         }
       ]
@@ -14977,6 +15183,10 @@
             "într-o stație",
             "într-o stație"
           ],
+          "frames": [
+            "Întâlnirea a avut loc {}.",
+            "M-am întâlnit cu Dan {}."
+          ],
           "explanation": "В записи прямо названо место: «într-o stație»."
         },
         {
@@ -14991,6 +15201,7 @@
             "6",
             "6:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -14999,6 +15210,7 @@
             "un ziar",
             "ziar"
           ],
+          "format": "short",
           "explanation": "В записи рассказчик называет подготовленный материал: «am pregătit un ziar»."
         },
         {
@@ -15007,6 +15219,7 @@
             "povestitorul",
             "eu"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Mergând spre casă, am observat un afiș nou. Citindu-l, am aflat că biblioteca organizează o întâlnire. Eu am citit afișul; prietenul meu doar a ascultat explicația de la mine.»."
         }
       ],
@@ -15017,6 +15230,7 @@
             "la bibliotecă",
             "bibliotecă"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la bibliotecă»."
         },
         {
@@ -15031,6 +15245,7 @@
             "2",
             "2:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora două»."
         },
         {
@@ -15039,12 +15254,17 @@
             "un caiet",
             "caiet"
           ],
+          "format": "short",
           "explanation": "В записи рассказчик называет подготовленный материал: «Am pregătit un caiet»."
         },
         {
           "prompt": "О чём попросила уставшая коллега?",
           "answers": [
             "o pauză"
+          ],
+          "frames": [
+            "Colega a cerut {}.",
+            "Colega mea a cerut {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Ascultând dialogul, am notat numai cuvintele-cheie. Fiind obosită, colega mea a cerut o pauză. După pauză am reluat partea neclară, fără să repetăm întreaga înregistrare de la început.»."
         }
@@ -16226,6 +16446,7 @@
             "la secretariat",
             "secretariat"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la secretariat»."
         },
         {
@@ -16240,6 +16461,7 @@
             "10",
             "10:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -16247,6 +16469,9 @@
           "answers": [
             "un formular",
             "formular"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un formular»."
         },
@@ -16256,6 +16481,9 @@
             "două",
             "2",
             "două copii"
+          ],
+          "frames": [
+            "Aveau nevoie de {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Nu știam cui trebuie să trimit cererea și câte copii sunt necesare. Am întrebat dacă primesc documente prin e-mail. Răspunsul despre copii era clar: aveau nevoie de două.»."
         }
@@ -16267,6 +16495,7 @@
             "la gară",
             "gară"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la gară»."
         },
         {
@@ -16281,6 +16510,7 @@
             "5",
             "5:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora cinci»."
         },
         {
@@ -16288,6 +16518,9 @@
           "answers": [
             "o hartă",
             "hartă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
@@ -16297,6 +16530,9 @@
             "aproximativ cinci",
             "cinci",
             "5"
+          ],
+          "frames": [
+            "Drumul pe jos durează {} minute."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Nu am înțeles unde schimb autobuzul. Am întrebat și cât durează drumul pe jos între stații. Persoana de la informații a spus că trebuie să merg aproximativ cinci minute.»."
         }
@@ -17288,6 +17524,7 @@
             "la birou",
             "birou"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -17302,6 +17539,7 @@
             "9",
             "9:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -17310,12 +17548,18 @@
             "un caiet",
             "caiet"
           ],
+          "frames": [
+            "Secretara ne-a rugat să venim cu {}."
+          ],
           "explanation": "Просьба секретаря в записи: «ne-a rugat să venim cu un caiet»."
         },
         {
           "prompt": "В какой день начинается группа по словам секретаря?",
           "answers": [
             "luni"
+          ],
+          "frames": [
+            "Grupa începe {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Secretara a spus că grupa începe luni și ne-a rugat să venim cu un caiet. Eu am transmis mesajul colegilor, păstrând ziua și obiectul cerut, fără să adaug alte condiții.»."
         }
@@ -17326,6 +17570,9 @@
           "answers": [
             "într-o cafenea",
             "într-o cafenea"
+          ],
+          "frames": [
+            "Trebuia să fiu {}."
           ],
           "explanation": "В записи прямо названо место: «într-o cafenea»."
         },
@@ -17341,6 +17588,7 @@
             "6",
             "6:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -17349,12 +17597,19 @@
             "un bilet",
             "bilet"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un bilet»."
         },
         {
           "prompt": "Какую деталь об остановке не уточнили?",
           "answers": [
             "durata opririi"
+          ],
+          "frames": [
+            "Angajatul nu a precizat {}.",
+            "Nu s-a precizat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Un călător a întrebat dacă trenul oprește la Brașov. Angajatul a răspuns că oprește, dar nu a precizat durata opririi. Eu am păstrat această informație ca necunoscută în povestire.»."
         }
@@ -18359,6 +18614,7 @@
             "la birou",
             "birou"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -18373,6 +18629,7 @@
             "9",
             "9:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -18380,6 +18637,9 @@
           "answers": [
             "un mesaj",
             "mesaj"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un mesaj»."
         },
@@ -18389,6 +18649,7 @@
             "nu",
             "nu știa cauza"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am întârziat din cauza unui autobuz care nu a venit. Nu am spus că vina aparține șoferului, pentru că nu știam cauza absenței. Am explicat numai ce am observat.»."
         }
       ],
@@ -18398,6 +18659,10 @@
           "answers": [
             "într-o cafenea",
             "într-o cafenea"
+          ],
+          "frames": [
+            "Am stabilit întâlnirea {}.",
+            "Întâlnirea era {}."
           ],
           "explanation": "В записи прямо названо место: «într-o cafenea»."
         },
@@ -18413,6 +18678,7 @@
             "6",
             "6:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -18420,6 +18686,9 @@
           "answers": [
             "o hartă",
             "hartă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
@@ -19433,6 +19702,9 @@
             "la centrul de limbi",
             "centrul de limbi"
           ],
+          "frames": [
+            "Locul întâlnirii era {}."
+          ],
           "explanation": "В записи прямо названо место: «la centrul de limbi»."
         },
         {
@@ -19447,6 +19719,7 @@
             "5",
             "5:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora cinci»."
         },
         {
@@ -19454,6 +19727,9 @@
           "answers": [
             "un plan",
             "plan"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un plan»."
         },
@@ -19487,6 +19763,7 @@
             "7",
             "7:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -19494,6 +19771,9 @@
           "answers": [
             "o hartă",
             "hartă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
@@ -19503,6 +19783,9 @@
             "doi",
             "2",
             "doi participanți"
+          ],
+          "frames": [
+            "În total, {} au găsit intrarea fără ajutor."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am propus o hartă mai clară pentru a reduce confuzia. După test, doi participanți au găsit intrarea fără ajutor. Am raportat acest rezultat, nu o promisiune despre toți vizitatorii.»."
         }
@@ -20602,6 +20885,7 @@
             "la agenție",
             "agenție"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la agenție»."
         },
         {
@@ -20616,6 +20900,7 @@
             "3",
             "3:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora trei»."
         },
         {
@@ -20624,6 +20909,9 @@
             "o ofertă",
             "ofertă"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o ofertă»."
         },
         {
@@ -20631,6 +20919,9 @@
           "answers": [
             "timpul",
             "drumul mai scurt"
+          ],
+          "frames": [
+            "Pentru mine conta mai mult {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Deși prima ofertă era mai ieftină, am preferat-o pe a doua. Avea un drum mai scurt până la serviciu. Diferența de preț era reală, dar timpul conta mai mult pentru mine.»."
         }
@@ -20641,6 +20932,9 @@
           "answers": [
             "în sala comună",
             "sala comună"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în sala comună»."
         },
@@ -20656,6 +20950,7 @@
             "7",
             "7:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -20663,6 +20958,9 @@
           "answers": [
             "o propunere",
             "propunere"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o propunere»."
         },
@@ -20672,6 +20970,7 @@
             "nu",
             "nu o consideră acord"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Chiar dacă nu toți vecinii vin, putem aduna întrebările lor în scris. Totuși, nu vrem să prezentăm absența ca acord. La final fiecare trebuie să poată vedea ce s-a discutat.»."
         }
       ]
@@ -21843,6 +22142,7 @@
             "la bibliotecă",
             "bibliotecă"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la bibliotecă»."
         },
         {
@@ -21857,6 +22157,7 @@
             "4",
             "4:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -21864,6 +22165,9 @@
           "answers": [
             "un plan",
             "plan"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un plan»."
         },
@@ -21883,6 +22187,7 @@
             "la birou",
             "birou"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -21897,6 +22202,7 @@
             "10",
             "10:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -21905,6 +22211,9 @@
             "un document",
             "document"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un document»."
         },
         {
@@ -21912,6 +22221,9 @@
           "answers": [
             "trei",
             "3"
+          ],
+          "frames": [
+            "Raportul avea {} părți."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Raportul avea trei părți: situația inițială, acțiunile și rezultatul. Am eliminat un exemplu care nu susținea ideea principală. Nu am schimbat datele doar pentru ca textul să pară mai convingător.»."
         }
@@ -22997,6 +23309,7 @@
             "într-o cafenea",
             "cafenea"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «într-o cafenea»."
         },
         {
@@ -23011,6 +23324,7 @@
             "6",
             "6:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -23018,6 +23332,9 @@
           "answers": [
             "o hartă",
             "hartă"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o hartă»."
         },
@@ -23028,6 +23345,9 @@
             "accesul și prețul",
             "prețul și accesul ușor"
           ],
+          "frames": [
+            "Cele două criterii erau {}."
+          ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Înțeleg că prețul este important, dar pentru mine accesul ușor contează mai mult. Nu am spus că prietenul greșește. Am propus să comparăm variantele după ambele criterii, nu după unul singur.»."
         }
       ],
@@ -23037,6 +23357,9 @@
           "answers": [
             "în sala comună",
             "sala comună"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în sala comună»."
         },
@@ -23052,6 +23375,7 @@
             "7",
             "7:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -23059,6 +23383,9 @@
           "answers": [
             "o propunere",
             "propunere"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o propunere»."
         },
@@ -23069,6 +23396,7 @@
             "cu ora",
             "ora propusă"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Aș recomanda o perioadă de probă pentru noua regulă. Vecina este de acord cu scopul, dar nu cu ora propusă. Am decis să verificăm cine este afectat de acel program.»."
         }
       ]
@@ -24117,6 +24445,7 @@
             "la birou",
             "birou"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -24131,6 +24460,7 @@
             "10",
             "10:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -24139,6 +24469,7 @@
             "o cerere",
             "cerere"
           ],
+          "format": "short",
           "explanation": "В записи рассказчик называет подготовленный материал: «am pregătit o cerere»."
         },
         {
@@ -24147,6 +24478,7 @@
             "nu",
             "au rămas aceleași"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În mesajul către organizație am folosit vă rog și am precizat data. În cel către prieten am folosit poți. Faptele au rămas aceleași; am schimbat adresarea, nu motivul cererii.»."
         }
       ],
@@ -24156,6 +24488,10 @@
           "answers": [
             "acasă",
             "acasă"
+          ],
+          "frames": [
+            "Am stabilit întâlnirea {}.",
+            "Întâlnirea era {}."
           ],
           "explanation": "В записи прямо названо место: «acasă»."
         },
@@ -24171,6 +24507,7 @@
             "6",
             "6:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -24179,12 +24516,17 @@
             "un mesaj",
             "mesaj"
           ],
+          "format": "short",
           "explanation": "В записи рассказчик называет подготовленный материал: «Am pregătit un mesaj»."
         },
         {
           "prompt": "Что дополнительно уточнили для малознакомых коллег?",
           "answers": [
             "noua oră"
+          ],
+          "frames": [
+            "Am precizat și {}.",
+            "Am explicat și {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Prietenului i-am scris direct că întârzii. Pentru colegii pe care nu îi cunosc bine, am explicat pe scurt și noua oră. Nu am folosit formule diferite de adresare în același mesaj.»."
         }
@@ -25260,6 +25602,7 @@
             "la birou",
             "birou"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -25274,6 +25617,7 @@
             "9",
             "9:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora nouă»."
         },
         {
@@ -25281,6 +25625,9 @@
           "answers": [
             "un raport",
             "raport"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un raport»."
         },
@@ -25290,6 +25637,7 @@
             "persoană și activitate",
             "între persoană și activitate"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În explicația mea, verificarea era numele procesului, iar verific exprimă acțiunea mea. Colegul a cerut un exemplu cu organizator și organizare. Am arătat diferența dintre persoană și activitate.»."
         }
       ],
@@ -25300,6 +25648,7 @@
             "în bibliotecă",
             "bibliotecă"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «în bibliotecă»."
         },
         {
@@ -25314,6 +25663,7 @@
             "4",
             "4:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -25322,6 +25672,9 @@
             "un caiet",
             "caiet"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un caiet»."
         },
         {
@@ -25329,6 +25682,9 @@
           "answers": [
             "o propoziție completă",
             "un exemplu"
+          ],
+          "frames": [
+            "Am notat și {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În caiet am notat familii de cuvinte, nu numai traduceri separate. Lângă informație am scris un exemplu cu a informa. Pentru fiecare cuvânt am păstrat și o propoziție completă.»."
         }
@@ -26388,6 +26744,7 @@
             "10",
             "10:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora zece»."
         },
         {
@@ -26396,12 +26753,18 @@
             "un exemplu",
             "exemplu"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un exemplu»."
         },
         {
           "prompt": "Что попросил преподаватель после заявления об опыте?",
           "answers": [
             "un exemplu concret"
+          ],
+          "frames": [
+            "Profesorul a cerut {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «La interviul de antrenament am spus că am experiență în organizarea întâlnirilor. Profesorul m-a rugat să dau un exemplu concret, nu doar să repet expresia. Am descris o sarcină reală.»."
         }
@@ -26412,6 +26775,9 @@
           "answers": [
             "în sala comună",
             "sala comună"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în sala comună»."
         },
@@ -26427,6 +26793,7 @@
             "7",
             "7:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -26434,6 +26801,9 @@
           "answers": [
             "un program",
             "program"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un program»."
         },
@@ -27410,6 +27780,7 @@
             "cu Ana",
             "Ana"
           ],
+          "format": "short",
           "explanation": "В начале записи сказано «Astăzi am discutat cu Ana». Рассказчик разговаривал с Аной."
         },
         {
@@ -27424,6 +27795,7 @@
             "10",
             "10:00"
           ],
+          "format": "short",
           "explanation": "В записи сказано «Am vorbit la telefon la ora zece»: разговор был в десять."
         },
         {
@@ -27433,6 +27805,7 @@
             "număr",
             "numărul"
           ],
+          "format": "short",
           "explanation": "В записи сказано «Eu i-am dictat numărul»: говорящий продиктовал номер."
         },
         {
@@ -27440,6 +27813,9 @@
           "answers": [
             "treizeci",
             "30"
+          ],
+          "frames": [
+            "Operatorul a spus {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am înțeles mesajul, dar nu am auzit clar numărul. Am cerut să mi se repete doar numărul. Operatorul a spus treizeci, iar eu am confirmat că am înțeles, fără să ghicesc.»."
         }
@@ -27451,6 +27827,7 @@
             "la birou",
             "birou"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la birou»."
         },
         {
@@ -27465,6 +27842,7 @@
             "4",
             "4:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora patru»."
         },
         {
@@ -27473,12 +27851,19 @@
             "un mesaj",
             "mesaj"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un mesaj»."
         },
         {
           "prompt": "Какой день является исправленным вариантом?",
           "answers": [
             "joi"
+          ],
+          "frames": [
+            "Voiam să spun {}.",
+            "Ziua corectă este {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am spus din greșeală marți, apoi am corectat: voiam să spun joi. Am repetat ziua completă și ora, ca să nu rămână în mintea colegilor prima variantă greșită.»."
         }
@@ -28475,6 +28860,10 @@
             "într-un magazin",
             "într-un magazin"
           ],
+          "frames": [
+            "Întâlnirea a avut loc {}.",
+            "Ne-am întâlnit {}."
+          ],
           "explanation": "В записи прямо названо место: «într-un magazin»."
         },
         {
@@ -28489,6 +28878,7 @@
             "11",
             "11:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora unsprezece»."
         },
         {
@@ -28497,12 +28887,18 @@
             "o fotografie",
             "fotografie"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «o fotografie»."
         },
         {
           "prompt": "Что измеряет описанный предмет?",
           "answers": [
             "temperatura"
+          ],
+          "frames": [
+            "Obiectul măsoară {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Nu știam numele obiectului, așa că l-am descris: un lucru cu care măsori temperatura. Vânzătorul a propus cuvântul potrivit. Am confirmat funcția, nu doar forma sau culoarea obiectului.»."
         }
@@ -28514,6 +28910,7 @@
             "la recepție",
             "recepție"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «la recepție»."
         },
         {
@@ -28528,6 +28925,7 @@
             "5",
             "5:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora cinci»."
         },
         {
@@ -28536,12 +28934,18 @@
             "un mesaj",
             "mesaj"
           ],
+          "frames": [
+            "Era nevoie de {}."
+          ],
           "explanation": "В сценарии назван именно этот предмет: «un mesaj»."
         },
         {
           "prompt": "Какое подтверждение попросила подруга?",
           "answers": [
             "o confirmare scrisă"
+          ],
+          "frames": [
+            "Prietena a cerut {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Prietena a cerut o confirmare scrisă, nu o promisiune verbală. Eu am transmis cererea exact așa, fără să spun că ea este supărată. Nu îmi spusese nimic despre această emoție.»."
         }
@@ -29630,6 +30034,7 @@
             "în bibliotecă",
             "bibliotecă"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «în bibliotecă»."
         },
         {
@@ -29644,6 +30049,7 @@
             "2",
             "2:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora două»."
         },
         {
@@ -29651,6 +30057,9 @@
           "answers": [
             "un anunț",
             "anunț"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un anunț»."
         },
@@ -29660,6 +30069,7 @@
             "nu",
             "nu se menționează prețul"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Anunțul preciza data începerii, dar nu menționa prețul materialelor. Nu am concluzionat că sunt gratuite. Am păstrat această întrebare pentru organizator și am separat-o de informațiile deja scrise.»."
         }
       ],
@@ -29671,6 +30081,7 @@
             "într-o cafenea",
             "cafenea"
           ],
+          "format": "short",
           "explanation": "В записи прямо названо место: «într-o cafenea»."
         },
         {
@@ -29685,6 +30096,7 @@
             "6",
             "6:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șase»."
         },
         {
@@ -29692,6 +30104,9 @@
           "answers": [
             "un articol",
             "articol"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un articol»."
         },
@@ -29701,6 +30116,10 @@
             "primul episod",
             "doar primul episod",
             "numai primul episod"
+          ],
+          "frames": [
+            "Autorul recenziei a văzut {}.",
+            "Autorul a văzut {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Autorul recenziei a văzut numai primul episod. Opinia lui poate fi utilă, dar nu descrie neapărat întregul serial. În discuție am păstrat această limită, în loc să o omit.»."
         }
@@ -30789,6 +31208,9 @@
             "la centrul de limbi",
             "centrul de limbi"
           ],
+          "frames": [
+            "Locul întâlnirii era {}."
+          ],
           "explanation": "В записи прямо названо место: «la centrul de limbi»."
         },
         {
@@ -30803,6 +31225,7 @@
             "5",
             "5:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora cinci»."
         },
         {
@@ -30810,6 +31233,9 @@
           "answers": [
             "un raport",
             "raport"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «un raport»."
         },
@@ -30820,6 +31246,9 @@
             "2",
             "două conversații"
           ],
+          "frames": [
+            "Am descris {}."
+          ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În proiectul meu am descris o lună de învățare și două conversații noi. Nu am spus că vorbesc fără greșeli. Am arătat ce pot face și ce întrebări încă mă blochează.»."
         }
       ],
@@ -30829,6 +31258,9 @@
           "answers": [
             "în sala comună",
             "sala comună"
+          ],
+          "frames": [
+            "Locul întâlnirii era {}."
           ],
           "explanation": "В записи прямо названо место: «în sala comună»."
         },
@@ -30844,6 +31276,7 @@
             "7",
             "7:00"
           ],
+          "format": "short",
           "explanation": "Время встречи указано явно: «la ora șapte»."
         },
         {
@@ -30851,6 +31284,9 @@
           "answers": [
             "o propunere",
             "propunere"
+          ],
+          "frames": [
+            "Era nevoie de {}."
           ],
           "explanation": "В сценарии назван именно этот предмет: «o propunere»."
         },
@@ -30860,6 +31296,7 @@
             "nu",
             "era doar o propunere"
           ],
+          "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Inițiativa pentru cartier era încă o propunere, nu un acord. Am prezentat scopul și primul pas posibil. La întrebarea despre cost am spus sincer că avem nevoie de o verificare.»."
         }
       ]
