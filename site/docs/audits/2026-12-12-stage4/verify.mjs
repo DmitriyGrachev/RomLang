@@ -2,7 +2,14 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
-import {deepChapters, studyLevels} from '../../../lib/course/deep.ts';
+import {deepChapters, deepSources, studyLevels} from '../../../lib/course/deep.ts';
+import {spacePracticeAnswers} from '../../../lib/course/exercise-order.ts';
+import {lessonEditions} from '../../../lib/course/lesson-editions.ts';
+import {lessonStorageKey} from '../../../lib/course/lesson-session.ts';
+import {buildLessonSteps} from '../../../lib/course/lesson-steps.ts';
+import {visualsForChapter} from '../../../lib/course/theory-visuals.ts';
+import {coverageLink} from '../../../lib/course/coverage-material.ts';
+import editions from '../../../content/deep/editions.json' with {type: 'json'};
 import {addRecoveryChecks} from '../../../lib/course/deep-recovery.ts';
 import {gradeDeepAnswer} from '../../../lib/course/deep-grading.ts';
 import {currentPracticeRevision} from '../../../lib/course/practice-progress.ts';
@@ -10,11 +17,12 @@ import {importAnswerKey} from '../../../lib/course/editions.ts';
 import {buildCoverage} from '../../../lib/course/coverage.ts';
 import {pathProjection} from '../../../scripts/build-content-bundles.mjs';
 
-function original(file) {
-  return JSON.parse(execFileSync('git', ['show', '60bc5af:site/content/deep/' + file + '.json'],
+function snapshot(path) {
+  return JSON.parse(execFileSync('git', ['show', '60bc5af:site/' + path + '.json'],
     {encoding: 'utf8', maxBuffer: 32 << 20}));
 }
 
+const original = file => snapshot('content/deep/' + file);
 const recovery = original('recovery');
 const old = new Map(studyLevels.flatMap(original).map(c => [c.id, addRecoveryChecks(c, recovery)]));
 assert.deepEqual(deepChapters.filter(c => old.has(c.id)).map(c => c.id), [...old.keys()]);
@@ -116,3 +124,41 @@ for (const [id, , , , status, chapterId, examples, practice, control, retention,
   }
 }
 console.log('Matrix:', matrix.length, 'rows including', p1.length, 'P1');
+
+// Reproduce both keys with the field order of buildContentBundles. Existing
+// sources, visuals and coverage links for these chapters did not change.
+const oldIndex = snapshot('lib/course/edition-index');
+const oldEditions = original('editions');
+function lessonBundle(chapter, archive) {
+  const keys = Object.keys(chapter.editionIndex ?? {});
+  const subset = group => Object.fromEntries(keys.filter(key => group[key]).map(key => [key, group[key]]));
+  return {
+    chapter,
+    editions: keys.length ? {exercises: subset(archive.exercises), productive: subset(archive.productive)} : undefined,
+    sources: Object.fromEntries(chapter.sourceIds.map(id => [id, deepSources[id]])),
+    visuals: visualsForChapter(chapter.id),
+    coverage: Object.fromEntries(chapter.objectives.map(({id}) => [id, coverageLink(id)])),
+  };
+}
+const fingerprint = bundle => JSON.parse(lessonStorageKey(null, bundle.chapter.id, bundle)
+  .slice('romana-lesson-v2:'.length)).slice(2);
+const sequence = steps => steps.map(s => s.kind === 'practice' ? [s.id, s.exercise, s.choices] : s.id);
+const pairs = new Map();
+for (const {id} of report) {
+  const prior = old.get(id);
+  if (!prior) continue;
+  if (prior.level === 'B2') {
+    const practice = spacePracticeAnswers(prior.exercises.filter(e => e.mode === 'practice'), e => e.answers);
+    let index = 0;
+    prior.exercises = prior.exercises.map(e => e.mode === 'practice' ? practice[index++] : e);
+  }
+  if (oldIndex[id]) prior.editionIndex = oldIndex[id];
+  const before = lessonBundle(prior, oldEditions);
+  const after = lessonBundle(deepChapters.find(c => c.id === id), editions);
+  const previous = buildLessonSteps(prior, [], before.coverage);
+  const expanded = buildLessonSteps(after.chapter, [], after.coverage);
+  assert.deepEqual(sequence(previous), sequence(expanded.slice(0, previous.length)), id);
+  pairs.set(id, [...fingerprint(before), ...fingerprint(after), previous.length]);
+}
+assert.deepEqual(pairs, lessonEditions);
+console.log('Verified checkpoint pairs:', pairs.size);

@@ -16,7 +16,8 @@ import {loadDictionaryWords} from '../lib/course/word-lookup.ts';
 import {lessonChapterId, pageHref} from '../app/shell/routing.ts';
 import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {emptyLessonDraft, lessonExposureKey, lessonReportBudget, lessonReportText, prepareLessonReport, readLessonExposure,
-  readLessonSession, lessonStorageKey} from '../lib/course/lesson-session.ts';
+  readLessonSession, lessonStorageKey, lessonCheckpointKey, saveLessonSession} from '../lib/course/lesson-session.ts';
+import {lessonEditions} from '../lib/course/lesson-editions.ts';
 import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
 import type {LearningCache} from '../lib/course/learning-cache.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
@@ -1443,6 +1444,65 @@ test('the teacher question survives reload before and after sending it exactly o
 });
 const stepKey = (tree: ReactNode) => find(tree, node => typeof node.props.stepKey === 'string').props.stepKey;
 const fieldValue = (tree: ReactNode) => find(tree, node => node.type === TypedAnswer).props.value;
+
+test('the B2.12 lesson resumes the typed draft at step four from the 60bc5af bundle', async () => {
+  const values = storage();
+  const bundle = await loadChapter('G.B2.12');
+  const {learning, sent} = driver(bundle.chapter);
+  const old = 'romana-lesson-v2:' + JSON.stringify([learning.accountScope, 'G.B2.12', '2ba60e7e', 97934]);
+  const id = 'G.B2.12.practice.03';
+  const draft = {...emptyLessonDraft, answer: 'încâ', report: 'Мой вопрос'};
+  values.set(old, JSON.stringify({index: 3, receipts: {}, drafts: {[id]: draft}, repairIds: []}));
+  const renderer = mount();
+  const tree = renderer.render(LessonRun, {bundle, learning, onClose: navigate});
+  assert.equal(stepKey(tree), id);
+  assert.equal(fieldValue(tree), draft.answer);
+  assert.ok(values.has(old), 'a render alone must not remove data');
+  renderer.commit();
+  const stored = JSON.parse(values.get(lessonStorageKey(learning.accountScope, 'G.B2.12', bundle))!);
+  assert.deepEqual(stored.drafts[id], draft);
+  assert.equal(values.has(old), false);
+  assert.ok(!sent.some(e => e.payload.action === 'attempt'));
+  renderer.unmount();
+});
+
+test('only verified bundles in the same account inherit drafts and keep repairs after the extended queue', async () => {
+  assert.equal(lessonEditions.size, 14);
+  for (const [id, [hash, length]] of lessonEditions) {
+    const values = storage();
+    const bundle = await loadChapter(id);
+    const steps = buildLessonSteps(bundle.chapter, [], bundle.coverage);
+    const key = lessonCheckpointKey('a', id, bundle);
+    assert.ok(typeof key !== 'string', id);
+    assert.equal(key.previous, 'romana-lesson-v2:' + JSON.stringify(['a', id, hash, length]));
+    const item = steps.find(step => step.kind === 'practice')!;
+    const repair = item.id + ':repair';
+    const old = {index: key.oldSteps, drafts: {[repair]: {...emptyLessonDraft, report: 'На повторе'}},
+      repairIds: [item.id], receipts: {[item.id]: 'answer-1'}};
+    values.set(key.previous, JSON.stringify(old));
+    const read = () => readLessonSession('a', key, steps, id);
+    assert.deepEqual(read(), {...old, index: steps.length}, id);
+    assert.equal(readLessonSession('b', lessonCheckpointKey('b', id, bundle), steps, id), undefined);
+    assert.equal(readLessonSession('a', lessonCheckpointKey('a', id, {...bundle, changed: true}), steps, id), undefined);
+    values.set(key.current, JSON.stringify({...old, index: 2}));
+    assert.equal(read()?.index, 2, id);
+    saveLessonSession('a', key);
+    assert.equal(read(), undefined, id);
+  }
+});
+
+test('a failed write during a lesson update leaves the original checkpoint readable', async () => {
+  const values = storage();
+  const bundle = await loadChapter('G.A1.11');
+  const key = lessonCheckpointKey('a', bundle.chapter.id, bundle);
+  assert.ok(typeof key !== 'string');
+  const saved = {index: 2, drafts: {}, receipts: {}, repairIds: []};
+  values.set(key.previous, JSON.stringify(saved));
+  window.sessionStorage.setItem = () => { throw new Error('quota exceeded'); };
+  saveLessonSession('a', key, saved);
+  assert.equal(values.get(key.previous), JSON.stringify(saved));
+  assert.equal(values.has(key.current), false);
+});
 
 test('an earlier conflict leaves a later draft and hint open until the learner finishes the queue', () => {
   storage();
