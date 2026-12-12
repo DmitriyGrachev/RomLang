@@ -1,19 +1,23 @@
-// From site/: node --experimental-strip-types scripts/build-editions.mjs --base fb2326e
+// From site/: node --experimental-strip-types scripts/build-editions.mjs --published 6476988 --base fb2326e
 import {execFileSync} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
-import {isDeepStrictEqual, parseArgs} from 'node:util';
+import {isDeepStrictEqual as equal, parseArgs} from 'node:util';
 import {addRecoveryChecks} from '../lib/course/deep-recovery.ts';
 import {writingAssignment} from '../lib/course/deep-writing.ts';
 
-const {values: {base}} = parseArgs({options: {base: {type: 'string'}}});
-if (!base || base.startsWith('-')) throw new Error('Specify --base <git revision>');
+const {values: {published, base}} = parseArgs({options: {published: {type: 'string'}, base: {type: 'string'}}});
+if ([published, base].some(ref => !ref || ref.startsWith('-'))) {
+  throw new Error('Specify --published <git revision> --base <git revision>');
+}
 const root = new URL('../', import.meta.url);
+
+function git(...args) {
+  return execFileSync('git', args, {cwd: root, encoding: 'utf8', maxBuffer: 32 << 20});
+}
 
 function read(name, revision) {
   const path = `content/deep/${name}.json`;
-  return JSON.parse(revision
-    ? execFileSync('git', ['show', revision + ':site/' + path], {cwd: root, encoding: 'utf8', maxBuffer: 32 << 20})
-    : readFileSync(new URL(path, root), 'utf8'));
+  return JSON.parse(revision ? git('show', revision + ':site/' + path) : readFileSync(new URL(path, root), 'utf8'));
 }
 
 function chapters(revision) {
@@ -22,44 +26,78 @@ function chapters(revision) {
     .map(chapter => addRecoveryChecks(chapter, recovery));
 }
 
-function visible({prompt, context, translation, choices, answers}) {
-  return {prompt, context, translation, choices, answers};
+function firstChange(chapter, task, original) {
+  const log = git('log', '--reverse', '--format=%H %cI', published + '..' + base, '--', `content/deep/${chapter.level}.json`);
+  for (const line of log.trim().split('\n')) {
+    const [revision, at] = line.split(' ');
+    const snapshot = read(chapter.level, revision).find(c => c.id === chapter.id);
+    if (snapshot && !equal(task(snapshot), original)) return at;
+  }
+  throw new Error('Missing change date for ' + chapter.id);
 }
 
-const originals = new Map(chapters(base).map(chapter => [chapter.id, chapter]));
+function exerciseText(item) {
+  if (!item) return null;
+  const {kind, caseSensitive, punctuationSensitive, answers, prompt, context, translation, choices, explanation, hint} = item;
+  return {kind, caseSensitive, punctuationSensitive, answers, prompt, context, translation, choices, explanation, hint};
+}
+
+// Omitted means identical to current. null means the exercise did not yet exist.
+function history(original, local, current) {
+  const entry = {};
+  if (!equal(original, current)) entry.published = original;
+  if (!equal(local, current)) entry.base = local && equal(local, original) ? 'published' : local;
+  return entry;
+}
+
+function gradingKey(item) {
+  if (!item || item === 'published') return item;
+  const {kind, answers, caseSensitive, punctuationSensitive} = item;
+  return {kind, answers, caseSensitive, punctuationSensitive};
+}
+
+const originals = new Map(chapters(published).map(chapter => [chapter.id, chapter]));
+const locals = new Map(chapters(base).map(chapter => [chapter.id, chapter]));
 const exercises = {};
 const productive = {};
-// Only numbers go into the grading catalogs. All text stays in chapter bundles.
 const index = {};
 for (const chapter of chapters()) {
-  const before = originals.get(chapter.id);
-  if (!before) continue;
+  const original = originals.get(chapter.id);
+  const local = locals.get(chapter.id);
   const ids = {};
-  const oldItems = new Map(before.exercises.map(item => [item.id, item]));
+  const items = snapshot => new Map(snapshot?.exercises.map(item => [item.id, exerciseText(item)]));
+  const first = items(original);
+  const second = items(local);
   for (const item of chapter.exercises) {
-    const old = oldItems.get(item.id);
-    if (!old || isDeepStrictEqual(visible(item), visible(old))) continue;
-    const previous = {...visible(old), explanation: old.explanation};
-    exercises[item.id] = {since: 5, previous};
-    ids[item.id] = exercises[item.id].since;
+    const entry = history(first.get(item.id) ?? null, second.get(item.id) ?? null, exerciseText(item));
+    if (!Object.keys(entry).length) continue;
+    exercises[item.id] = entry;
+    ids[item.id] = {published: gradingKey(entry.published), base: gradingKey(entry.base)};
   }
 
   for (const scenario of ['main', 'transfer', 'speaking']) {
     const task = value => scenario === 'speaking' ? value.speaking : writingAssignment(value, scenario);
-    const previous = task(before);
+    const previous = task(original);
+    const before = task(local);
     const current = task(chapter);
-    if (isDeepStrictEqual(previous, current)) continue;
+    const entry = history(previous, before, current);
+    if (!Object.keys(entry).length) continue;
     const id = chapter.id + (scenario === 'speaking' ? '.speaking' : '.writing.' + scenario);
     const keys = rubric => rubric.map(row => row.key).sort();
-    if (!isDeepStrictEqual(keys(previous.rubric), keys(current.rubric))) {
+    if ([previous, before].some(old => !equal(keys(old.rubric), keys(current.rubric)))) {
       throw new Error('Changed rubric keys require separate validation for ' + id);
     }
-    productive[id] = {edition: 2, previous};
-    ids[id] = productive[id].edition;
+    const edition = entry.base ? 2 : 1;
+    const changedAt = equal(previous, before) ? undefined : firstChange(chapter, task, previous);
+    productive[id] = {edition, changedAt, ...entry};
+    ids[id] = {edition, changedAt, published: entry.published && true};
   }
   if (Object.keys(ids).length) index[chapter.id] = ids;
 }
 
 writeFileSync(new URL('content/deep/editions.json', root), JSON.stringify({exercises, productive}) + '\n');
 writeFileSync(new URL('lib/course/edition-index.json', root), JSON.stringify(index) + '\n');
-console.log(`${Object.keys(exercises).length} exercises, ${Object.keys(productive).length} productive tasks`);
+for (const [label, entries] of Object.entries({exercises, productive})) {
+  const count = key => Object.values(entries).filter(entry => entry[key] && entry[key] !== 'published').length;
+  console.log(`${label}: ${count('published')} published, ${count('base')} base`);
+}

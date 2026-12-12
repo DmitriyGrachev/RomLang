@@ -8,6 +8,7 @@ import {endingCards} from '../lib/course/ending-cards.ts';
 import {emptySnapshot, reduceEvents, validateEvent} from '../lib/course/records.ts';
 import {
   advanceStudySession,
+  recordStudySessionAttempt,
   reconcileStudySession,
   startStudySession,
   studySessionReport,
@@ -46,7 +47,9 @@ test('an accepted unversioned study answer keeps its grade in feedback and the r
   const started = startStudySession({id: 'mistakes~5', source: 'mistakes', size: 5}, [study[0]], null,
     {now: Date.parse(at) - 1000, id: 'grading-round', chapters: [chapter]});
   assert.ok(started);
-  const round = reconcileStudySession({...started, draft: answer}, study, [chapter]);
+  // A known receipt retains its grade. An interrupted send cannot claim a different edition.
+  assert.equal(reconcileStudySession({...started, draft: answer}, study, [chapter]).attempts.length, 0);
+  const round = recordStudySessionAttempt(started, study[1], [chapter]);
   assert.equal(studySessionStep(round)?.feedback?.status, 'correct');
   assert.equal(reconcileStudySession(round, study, [chapter]), round);
   assert.equal(studySessionReport(round).repairRemaining, 0);
@@ -814,8 +817,10 @@ test('import revalidates an unversioned answer before saving it', async () => {
   assert.equal(Object.hasOwn(oldReceipt.payload, 'rules'), false);
   await store.restore([oldReceipt]);
   const {snapshot} = store.getState();
-  assert.equal(snapshot.events[0].payload.rules, GRADING_RULES);
-  assert.equal(snapshot.study[0].status, 'incorrect');
+  assert.equal(Object.hasOwn(snapshot.events[0].payload, 'rules'), false);
+  // The published key did not require a capital letter.
+  assert.equal(snapshot.study[0].status, 'correct');
+  assert.equal(snapshot.study[0].canonical, 'Bună, Ștefan!');
 });
 
 test('a rules-2 answer keeps its original grade and progress after the key changes', async () => {
@@ -848,7 +853,8 @@ test('a rules-2 answer keeps its original grade and progress after the key chang
   await store.restore([receipt]);
   const imported = store.getState().snapshot;
   assert.equal(imported.events[0].payload.rules, 2);
-  assert.equal(imported.study[0].status, 'correct');
+  // Local rules 2–4 share the pre-stage-3 key, which requires «îl».
+  assert.equal(imported.study[0].status, 'incorrect');
 });
 
 test('a rules-3 spelling exercise retains its stored grade after capitalization becomes required', async () => {
@@ -879,11 +885,11 @@ test('a rules-3 spelling exercise retains its stored grade after capitalization 
   const store = createLearningSync({load: async () => [], save: async events => events}, catalog);
   await store.restore([receipt]);
   const imported = store.getState().snapshot;
-  assert.equal(imported.events[0].payload.rules, GRADING_RULES);
+  assert.equal(imported.events[0].payload.rules, 3);
   assert.equal(imported.study[0].status, 'incorrect');
 });
 
-test('rules-3 control evidence from a previous task edition keeps its accuracy and mastery on import', async () => {
+test('rules-3 control keeps its stored accuracy on replay and uses the base keys on import', async () => {
   const chapterId = 'G.A1.24';
   const exerciseId = 'G.A1.24.control.03';
   const answer = 'Am mers la curs ieri';
@@ -922,9 +928,9 @@ test('rules-3 control evidence from a previous task edition keeps its accuracy a
   await store.restore(history);
   const imported = store.getState().snapshot;
   assert.equal(imported.events[1].payload.rules, 3);
-  assert.equal(imported.study.find(item => item.id === receipt.id)?.status, 'incorrect');
+  assert.equal(imported.study.find(item => item.id === receipt.id)?.status, 'correct');
   const newProgress = objectiveProgress(chapter, imported.study).find(item => item.id === exercise.objectiveId)!;
   assert.equal(newProgress.evidence.length, 2);
-  assert.equal(newProgress.accuracy, oldProgress.accuracy);
-  assert.equal(newProgress.independent, oldProgress.independent);
+  assert.equal(newProgress.accuracy, 1);
+  assert.equal(newProgress.independent, true);
 });

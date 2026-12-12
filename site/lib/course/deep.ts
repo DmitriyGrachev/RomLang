@@ -9,7 +9,7 @@ import b2 from '../../content/deep/B2.json' with {type:'json'};
 import reserveMaterial from '../../content/deep/recovery.json' with {type:'json'};
 import type {DeepChapter,StudyLevel} from './deep-types.ts';
 export const studyLevels:StudyLevel[]=['A0','A1','A2','B1','B2'];
-const editions: Record<string, Record<string, number>> = index;
+const editions = index as unknown as Record<string, NonNullable<DeepChapter['editionIndex']>>;
 export const deepChapters=([...a0,...a1,...a2,...b1,...b2] as unknown as DeepChapter[]).map(chapter => {
  if(chapter.level!=='B2')return chapter;
  const practice=spacePracticeAnswers(chapter.exercises.filter(e=>e.mode==='practice'), e=>e.answers);

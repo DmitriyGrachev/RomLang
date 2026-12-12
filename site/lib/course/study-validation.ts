@@ -1,7 +1,7 @@
 import {listeningAnswerKey, type ListeningKey} from './listening-answers.ts';
 import {DEEP_VERSION,gradeDeepAnswer,studyIssueCategories} from './deep-grading.ts';
 import {contentReferenceError} from './content-reference.ts';
-import {previousExercise, productiveEdition} from './editions.ts';
+import {importAnswerKey, productiveEdition, productiveHelp} from './editions.ts';
 import {writingRubric} from './deep-writing.ts';
 import {currentPracticeRevision} from './practice-progress.ts';
 import {SCHEDULE_POLICY} from './retention-schedule.ts';
@@ -11,7 +11,7 @@ import type {DeepChapter,DeepExercise,StudyEvidence,StudyEvaluation} from './dee
 type ExerciseKey = Pick<DeepExercise,'id'|'objectiveId'|'familyId'|'mode'|'practiceRevision'|'answers'|'kind'|'caseSensitive'|'punctuationSensitive'>;
 type RubricKey = {key: string};
 export type StudyValidationChapter = {
-  editionIndex?: Record<string, number>;
+  editionIndex?: DeepChapter['editionIndex'];
   id: string;
   exercises: ExerciseKey[];
   objectives: Pick<DeepChapter['objectives'][number],'id'|'skill'>[];
@@ -22,7 +22,7 @@ export type StudyValidationChapter = {
 
 export function hasStudyHelpTarget(chapter: Pick<StudyValidationChapter, 'id' | 'exercises'>, targetId: string): boolean {
   return chapter.exercises.some(exercise => exercise.id === targetId) ||
-    ['listen.main', 'listen.transfer', 'writing.main', 'writing.transfer', 'speaking.main', 'speaking.transfer']
+    ['listen.main', 'listen.transfer', 'writing.main', 'writing.transfer', 'speaking', 'speaking.main', 'speaking.transfer']
       .some(suffix => targetId === `${chapter.id}.${suffix}`);
 }
 
@@ -44,8 +44,8 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
  const scenario=p.scenario===undefined?'main':p.scenario;
  if(scenario!=='main'&&scenario!=='transfer')throw new Error('Неизвестная ситуация');
  const base={chapterId,chapterVersion,action:p.action,assisted:p.assisted===true,skill:'grammar'};
- const editionFor = (skill: 'writing' | 'speaking') => {
-   const current = productiveEdition(chapter, skill, scenario);
+ const editionFor = (skill: 'writing' | 'speaking', taskScenario: 'main' | 'transfer' = scenario) => {
+   const current = productiveEdition(chapter, skill, taskScenario);
    if (!replay && context !== 'import') return {edition: current};
    if (p.edition === undefined) return {};
    if (typeof p.edition !== 'number' || !Number.isInteger(p.edition) || p.edition < 1 || p.edition > current) {
@@ -53,18 +53,25 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
    }
    return {edition: p.edition};
  };
- const helped=(targetId:string)=>p.assisted===true||prior.some(e=>e.action==='help'&&e.targetId===targetId);
+ const workFields = (skill: 'writing' | 'speaking') => {
+   const stamp = editionFor(skill);
+   const assisted = base.assisted || productiveHelp(chapter, prior, skill, scenario, {at, ...stamp});
+   return {...stamp, assisted};
+ };
  if(p.action==='view')return {...base,...(p.viewIntent==='reference'||p.viewIntent==='study'?{viewIntent:p.viewIntent}:{})};
  // Reading is an explicit learner acknowledgement. It is never an assessment.
  if(p.action==='read')return {...base,assisted:false,viewIntent:'study'};
  if(p.action==='draft'){
   if(p.skill!=='writing'&&p.skill!=='speaking')throw new Error('Неизвестный тип черновика');
-  return {...base,answer:readText(p.answer,20000),scenario,skill:p.skill,...editionFor(p.skill)};
+  return {...base,answer:readText(p.answer,20000),scenario,skill:p.skill,...workFields(p.skill)};
  }
  if(p.action==='help'){
   const targetId=readText(p.targetId,150,true);
   if(!hasStudyHelpTarget(chapter,targetId))throw contentError(targetId,'Неизвестная подсказка');
-  return {...base,targetId,assisted:true};
+  const [skill, taskScenario] = targetId.slice(chapterId.length + 1).split('.');
+  const stamp = skill === 'writing' || skill === 'speaking'
+    ? editionFor(skill, taskScenario === 'transfer' ? 'transfer' : 'main') : {};
+  return {...base,targetId,assisted:true,...stamp};
  }
  if(p.action==='attempt'){
   const exercise=chapter.exercises.find(e=>e.id===p.exerciseId);if(!exercise){
@@ -77,16 +84,9 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
     throw new Error('Неизвестная версия расписания');
   }
   const answer=readText(p.answer,4000,true);
-  const historical = context === 'import' && previousExercise(chapter, exercise.id, p.rules);
-  if (historical) {
-    if (p.status !== undefined && p.status !== 'correct' && p.status !== 'incorrect' && p.status !== 'spelling' && p.status !== 'pending') {
-      throw new Error('Некорректная оценка прежней редакции задания');
-    }
-    if (p.canonical !== undefined) readText(p.canonical, 4000);
-  }
-  // Some raw backups have no grade. A different key cannot supply one.
-  const result = historical ? {status: p.status ?? 'pending', canonical: p.canonical}
-    : replay ? {status:p.status,canonical:p.canonical} : gradeDeepAnswer(answer,exercise);
+  const key = context === 'import' ? importAnswerKey(chapter, exercise, p.rules) : exercise;
+  const result = replay ? {status:p.status,canonical:p.canonical}
+    : key ? gradeDeepAnswer(answer, key) : {status:'pending',canonical:''};
   const status=chapterVersion===DEEP_VERSION?result.status:'pending';
   const objective=chapter.objectives.find(o=>o.id===exercise.objectiveId);if(!objective)throw contentError(exercise.objectiveId,'Нет учебной цели задания');
   // An offline answer can reach the server after a later attempt or hint.
@@ -115,7 +115,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
    if(current>1)practiceRevision=revision;
   }
   return {...base,answer,exerciseId:exercise.id,objectiveId:objective.id,familyId:exercise.familyId,mode:exercise.mode,skill:objective.skill,
-   ...(historical ? {rules: p.rules} : {}),
+   ...(context === 'import' ? {rules: p.rules} : {}),
    ...(practiceRevision===undefined?{}:{practiceRevision}),
    ...(schedulePolicy===undefined?{}:{schedulePolicy}),
    ...(explicitHelp===undefined?{}:{explicitHelp}),
@@ -128,7 +128,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
  if(p.action==='writing'||p.action==='speaking'){
   const answer=readText(p.answer,20000,true);const recordingId=p.recordingId===undefined?undefined:readText(p.recordingId,80,true);
   if(recordingId&&!/^[a-zA-Z0-9_-]+$/.test(recordingId))throw new Error('Некорректная запись');
-  return {...base,answer,scenario,skill:p.action,...editionFor(p.action),status:'submitted',assisted:helped(`${chapterId}.${p.action}.${scenario}`),...(recordingId?{recordingId}:{})};
+  return {...base,answer,scenario,skill:p.action,...workFields(p.action),status:'submitted',...(recordingId?{recordingId}:{})};
  }
  if(p.action==='listening'){
   const explicitHelp = submissionHelp(p, context);

@@ -1,32 +1,52 @@
 import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
-import {studyAnswerFeedback} from './deep-grading.ts';
+import {studyAnswerFeedback, type DeepAnswerKey} from './deep-grading.ts';
 import {writingAssignment} from './deep-writing.ts';
 
 type Chapter = Pick<DeepChapter, 'id' | 'editionIndex'>;
 type ProductiveSkill = 'writing' | 'speaking';
 type Scenario = 'main' | 'transfer';
-type ExerciseText = Pick<DeepExercise, 'prompt' | 'context' | 'choices' | 'translation' | 'answers' | 'explanation'>;
+type ExerciseText = DeepAnswerKey & Pick<DeepExercise, 'prompt' | 'context' | 'choices' | 'translation' | 'explanation' | 'hint'>;
 type ProductiveTask = ReturnType<typeof writingAssignment> | DeepChapter['speaking'];
 
+// undefined reuses today's task, null marks an exercise absent at that point.
+type History<T> = {published?: T | null; base?: T | 'published' | null};
+type WorkIndex = {edition: number; changedAt?: string; published?: boolean};
+export type EditionIndex = Record<string, History<DeepAnswerKey> | WorkIndex>;
 export type ChapterEditions = {
-  exercises: Record<string, {since: number; previous: ExerciseText}>;
-  productive: Record<string, {edition: number; previous: ProductiveTask}>;
+  exercises: Record<string, History<ExerciseText>>;
+  productive: Record<string, History<ProductiveTask> & Pick<WorkIndex, 'edition' | 'changedAt'>>;
 };
 
 export const previousEditionNote = 'Ответ дан на прежнюю редакцию задания';
 export const draftEditionNote = 'Задание изменилось. Черновик прежней редакции не перенесён.';
 
+function historical<T>(entry: History<T> | undefined, rules: unknown): T | null | undefined {
+  if (rules === undefined) return entry?.published;
+  if (typeof rules !== 'number' || !Number.isSafeInteger(rules) || rules < 2) return null;
+  if (rules >= 5) return undefined;
+  return entry?.base === 'published' ? entry.published : entry?.base;
+}
+
+function archivedKey(chapter: Chapter, id: string, rules: unknown) {
+  const entry = chapter.editionIndex?.[id];
+  return historical(entry && !('edition' in entry) ? entry : undefined, rules);
+}
+
+export function importAnswerKey(chapter: Chapter, item: DeepAnswerKey & {id: string}, rules: unknown) {
+  const key = archivedKey(chapter, item.id, rules);
+  return key === undefined ? item : key;
+}
+
 export function previousExercise(chapter: Chapter, id: string, rules: unknown) {
-  const since = chapter.editionIndex?.[id];
-  return since !== undefined && (rules === undefined || (typeof rules === 'number' && Number.isInteger(rules) && rules >= 1 && rules < since));
+  return !!archivedKey(chapter, id, rules);
 }
 
 export function attemptReview(item: DeepExercise, receipt: StudyEvidence, editions?: ChapterEditions) {
-  const entry = editions?.exercises[item.id];
-  const old = entry && (receipt.rules ?? 0) < entry.since;
+  const old = historical(editions?.exercises[item.id], receipt.rules);
   // Optional fields absent in the original must not leak in from the revised task.
   const exercise = old
-    ? {...item, context: undefined, translation: undefined, choices: undefined, ...entry.previous}
+    ? {...item, context: undefined, translation: undefined, choices: undefined,
+        caseSensitive: undefined, punctuationSensitive: undefined, ...old}
     : item;
   return {
     exercise,
@@ -39,19 +59,52 @@ function taskKey(chapter: Chapter, skill: ProductiveSkill, scenario: Scenario) {
   return chapter.id + (skill === 'speaking' ? '.speaking' : '.writing.' + scenario);
 }
 
+function workIndex(chapter: Chapter, skill: ProductiveSkill, scenario: Scenario) {
+  const entry = chapter.editionIndex?.[taskKey(chapter, skill, scenario)];
+  return entry && 'edition' in entry ? entry : undefined;
+}
+
 export function productiveEdition(chapter: Chapter, skill: ProductiveSkill, scenario: Scenario) {
-  return chapter.editionIndex?.[taskKey(chapter, skill, scenario)] ?? 1;
+  return workIndex(chapter, skill, scenario)?.edition ?? 1;
+}
+
+// The existing stamps name the base (1) and the stage 3 revision (2).
+// Only unstamped events can predate a distinct local base.
+function workSource(chapter: Chapter, skill: ProductiveSkill, scenario: Scenario, event: {at: string; edition?: number}) {
+  const index = workIndex(chapter, skill, scenario);
+  if (!index || event.edition === index.edition) return 'current';
+  if (event.edition === undefined && index.changedAt && Date.parse(event.at) < Date.parse(index.changedAt)) {
+    return index.published ? 'published' : 'current';
+  }
+  return index.edition === 1 ? 'current' : 'base';
+}
+
+export function productiveHelp(
+  chapter: Chapter, history: StudyEvidence[], skill: ProductiveSkill, scenario: Scenario,
+  work?: {at: string; edition?: number},
+) {
+  const targetId = `${chapter.id}.${skill}.${scenario}`;
+  const source = work ? workSource(chapter, skill, scenario, work) : 'current';
+  return history.some(e => e.action === 'help'
+    && (e.targetId === targetId || (skill === 'speaking' && e.targetId === chapter.id + '.speaking'))
+    && workSource(chapter, skill, scenario, e) === source);
+}
+
+function sourceForWork(chapter: Chapter, work: StudyEvidence) {
+  return workSource(chapter, work.skill === 'speaking' ? 'speaking' : 'writing', work.scenario ?? 'main', work);
 }
 
 export function previousWork(chapter: Chapter, work: StudyEvidence) {
-  return (work.edition ?? 1) < productiveEdition(chapter, work.skill === 'speaking' ? 'speaking' : 'writing', work.scenario ?? 'main');
+  return sourceForWork(chapter, work) !== 'current';
 }
 
 export function workTask(chapter: DeepChapter, work: StudyEvidence, editions?: ChapterEditions) {
   const scenario = work.scenario ?? 'main';
   const speaking = work.skill === 'speaking';
-  if (!previousWork(chapter, work)) return speaking ? chapter.speaking : writingAssignment(chapter, scenario);
-  return editions?.productive[taskKey(chapter, speaking ? 'speaking' : 'writing', scenario)]?.previous;
+  const source = sourceForWork(chapter, work);
+  if (source === 'current') return speaking ? chapter.speaking : writingAssignment(chapter, scenario);
+  const entry = editions?.productive[taskKey(chapter, speaking ? 'speaking' : 'writing', scenario)];
+  return entry?.[source] === 'published' ? entry.published : entry?.[source];
 }
 
 export function writingDraft(chapter: DeepChapter, history: StudyEvidence[], scenario: Scenario) {
