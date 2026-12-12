@@ -460,6 +460,7 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     ['G.B2.03.retention.06', 'că'],
     ['G.B2.04.retention.03', 'am decis'],
     ['G.B2.05.retention.07', 'Nu mi le descrie.'],
+    ['G.B2.06.retention.06', 'le-a restituit-o'],
     ['G.B2.07.control.02', 'Nu mi-o spune'],
     ['G.B2.07.control.03', 'Dați-ni-l'],
     ['G.B2.07.control.08', 'Nu i-l înapoia'],

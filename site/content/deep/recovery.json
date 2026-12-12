@@ -447,12 +447,12 @@
   "G.B2.02": [
     "Condițional perfect от a modifica для noi. Noi [am fi modificat] proiectul ieri.",
     "Нереализованный вчерашний шаг. Dacă ar fi știut, Mara [ar fi venit]. Глагол: a veni.",
-    "Вырази нынешнее следствие прошлого условия. Dacă ar fi studiat atunci, acum [ar înțelege|el ar înțelege|ea ar înțelege|ei ar înțelege|ele ar înțelege] regula. Глагол: a înțelege."
+    "Выразите нынешнее следствие прошлого условия с глаголом a înțelege. Впишите только пропущенный фрагмент.\nDacă ar fi studiat atunci, acum [ar înțelege|el ar înțelege|ea ar înțelege|ei ar înțelege|ele ar înțelege|ar înțelege el|ar înțelege ea|ar înțelege ei|ar înțelege ele] regula."
   ],
   "G.B2.03": [
     "Вырази возможное завершение в прошлом. E posibil ca ei [să fi primit] plicul. Глагол: a primi.",
-    "Факт или побуждение? Mi-a cerut [să|ca eu să] păstrez copia.",
-    "Газета ссылается на организаторов. Передай неподтверждённое сообщение о вчерашнем решении, используя a anula. Potrivit organizatorilor, primăria [ar fi anulat] concertul de ieri."
+    "Меня попросили сохранить копию. Впишите только пропущенный фрагмент.\nMi-a cerut [să|ca eu să] păstrez copia.",
+    "Газета ссылается на организаторов. Передайте неподтверждённое сообщение об отмене концерта, используя a anula. Впишите только пропущенный фрагмент.\nPotrivit organizatorilor, primăria [ar fi anulat] ieri concertul de vineri."
   ],
   "G.B2.04": [
     "Покажи более раннее событие. Când a sosit expertul, noi [închiseserăm|închisesem] deja sala. Глагол: a închide.",
@@ -470,9 +470,9 @@
     "Согласуй вспомогательный с voi. Manualul? Voi mi l-[ați] dat."
   ],
   "G.B2.07": [
-    "Попроси друга показать тебе договор. Замени mie и contractul клитиками в утвердительном приказе для tu от a arăta. [Arată-mi-l] după curs!",
-    "Запрети другу отдавать тебе карту до вечера. Замени mie и harta клитиками и поставь a da в отрицательный императив для tu. [Nu mi-o da] până diseară!",
-    "Попроси вежливо прислать тебе фотографии. Замени mie и fotografiile клитиками и поставь a trimite в conjunctiv. Vă rog [să mi le trimiteți] prin e-mail."
+    "Попросите друга показать вам договор. Замените mie и contractul клитиками в утвердительном приказе для tu от a arăta. Впишите только пропущенный фрагмент.\n[Arată-mi-l] după curs!",
+    "Запретите другу отдавать вам карту до вечера. Замените mie и harta клитиками и поставьте a da в отрицательный императив для tu. Впишите только пропущенный фрагмент.\n[Nu mi-o da] până diseară!",
+    "Вежливо попросите прислать вам фотографии. Замените mie и fotografiile клитиками и поставьте a trimite в conjunctiv. Впишите только пропущенный фрагмент.\nVă rog [să mi le trimiteți] prin e-mail."
   ],
   "G.B2.08": [
     "Согласуй указательное. Avizul [acestui] tânăr expert contează.",
@@ -481,12 +481,12 @@
   ],
   "G.B2.09": [
     "У ссылки два согласования. Instituția [al cărei] director a răspuns publică raportul.",
-    "Укажи адресата женского рода формой care в дательном падеже. Medicul a sunat-o pe pacienta [căreia] i-a prescris tratamentul.",
+    "Укажите адресата женского рода формой care в дательном падеже. Впишите только пропущенный фрагмент.\nMedicul a sunat-o pe pacienta [căreia] i-a prescris tratamentul.",
     "Добавь длинную форму этот после существительного в дательном. I-am răspuns colegului [acestuia]."
   ],
   "G.B2.10": [
     "Восстанови управление. Renunțăm [la] propunerea inițială.",
-    "Поставь дательный. Datorită [echipei|unei echipe], planul a reușit. Слово: echipă.",
+    "Поставьте echipă в дательный падеж. Впишите только пропущенный фрагмент.\nDatorită [echipei|unei echipe], planul a reușit.",
     "Поставь генитив. În fața [clădirii] e un panou. Слово: clădire."
   ],
   "G.B2.11": [
