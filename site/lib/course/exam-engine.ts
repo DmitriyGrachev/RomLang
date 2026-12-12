@@ -1,6 +1,7 @@
 import {gradeDeepAnswer} from './deep-grading.ts';
 import {contentReferenceError} from './content-reference.ts';
 import {bucharestDay} from './daily-event.ts';
+import {originalEventTime} from './event-clock.ts';
 import type {ExamItem,ExamPaper,ExamPart,ExamProfile,ExamReview,ExamSession} from './exam-types.ts';
 const fields=['communication','complexity','organization','accuracy'] as const;
 export const examWritingCriteria=[{key:'communication',label:'Эффективность общения и выполнение задачи'},{key:'complexity',label:'Языковой диапазон'},{key:'organization',label:'Организация и связность'},{key:'accuracy',label:'Точность'}];
@@ -10,7 +11,8 @@ function id(value:unknown){const s=text(value,100);if(!/^[a-zA-Z0-9_.:-]+$/.test
 export function examRemaining(session:ExamSession,now=Date.now()){
  if(session.submittedAt||session.mode==='learning')return null;
  const minutes=session.profile.parts[session.partIndex]?.minutes??0;
- return Math.max(0,Math.ceil((Date.parse(session.partStartedAt)+minutes*60000-now)/1000));
+ const elapsed = Math.max(0, now - Date.parse(session.partStartedAt));
+ return Math.max(0, Math.ceil((minutes * 60_000 - elapsed) / 1000));
 }
 export function examActivePart(session:ExamSession){return session.profile.parts[session.partIndex]?.id}
 function itemsFor(paper:ExamPaper,part:ExamPart){return part==='writing'?paper.writing:part==='speaking'?paper.speaking:paper[part].flatMap(b=>b.items)}
@@ -71,11 +73,21 @@ function opensBefore(s: ExamSession, at: string, startId: string) {
 export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,ExamPaper>,profile:ExamProfile,sessions:Record<string,ExamSession>,at:string,profiles?:Map<string,ExamProfile>,contentError=contentReferenceError,context:boolean|'receipt'=false,eventId?:string):Record<string,unknown>{
  const action=text(p.action,30);const sessionId=id(p.sessionId);
  // Only trusted replay can carry forward an old policy, snapshot or grade.
- if (context === true && (action === 'start' || action === 'submit-part' || action === 'review' || action === 'help' || action === 'reveal')) {
+ if (context === true && (action === 'start' || action === 'submit-part' || action === 'review' || action === 'help' || action === 'reveal' || action === 'answer')) {
   return structuredClone(p);
  }
  if (Object.hasOwn(p, 'exposurePolicy') && p.exposurePolicy !== exposurePolicy) {
   throw new Error('Неизвестная версия правил пробника');
+ }
+ if (Object.hasOwn(p, 'timerClamp') && (action !== 'submit-part' || p.timerClamp !== true)) {
+  throw new Error('Некорректный признак автосдачи');
+ }
+ const timing = Object.hasOwn(p, 'deviceAt') ? {deviceAt: originalEventTime(at, p.deviceAt)} : {};
+ if (timing.deviceAt) {
+  const mode = action === 'start' ? p.mode : sessions[sessionId]?.mode;
+  if (mode !== 'timed' || !['start', 'answer', 'submit-part'].includes(action) || p.timerClamp) {
+   throw new Error('Некорректное время устройства');
+  }
  }
  if(action==='start'){
   if(sessions[sessionId])throw new Error('Такая попытка уже существует');
@@ -92,7 +104,7 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
    s.paper.id === paperId && (context !== 'receipt' || opensBefore(s, at, eventId ?? sessionId)));
   const snapshot=structuredClone(paper);
   if(paper.balancedChoices)arrangeChoices(snapshot,sessionId);
-  return {action,sessionId,paperId,paperVersion,profileVersion:selectedProfile.version,paper:snapshot,profile:structuredClone(selectedProfile),mode:p.mode,novel,exposurePolicy};
+  return {action,sessionId,paperId,paperVersion,profileVersion:selectedProfile.version,paper:snapshot,profile:structuredClone(selectedProfile),mode:p.mode,novel,exposurePolicy,...timing};
  }
  const session=sessions[sessionId];if(!session)throw new Error('Сначала начни пробник');
  const part=examActivePart(session);const active=!session.submittedAt&&part;
@@ -114,11 +126,14 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
   return {action, sessionId, exposurePolicy};
  }
  if(!active)throw new Error('Попытка завершена. Ответы сохранены без изменений.');
- if(Date.parse(at)<Date.parse(session.partStartedAt))throw new Error('Время ответа раньше начала компонента');
+ const deviceTime = Date.parse(timing.deviceAt ?? at);
+ if (deviceTime < Date.parse(session.partStartedAt) || Date.parse(at) < Date.parse(session.startedAt)) {
+  throw new Error('Время ответа раньше начала компонента');
+ }
  if(action==='answer'){
-  if(session.mode==='timed'&&examRemaining(session,Date.parse(at))===0)throw new Error('Время компонента закончилось. Заверши его, чтобы продолжить.');
+  if(session.mode==='timed'&&examRemaining(session,deviceTime)===0)throw new Error('Время компонента закончилось. Заверши его, чтобы продолжить.');
   const itemId=id(p.itemId);if(!itemsFor(session.paper,part).some(i=>i.id===itemId))throw new Error('Это задание другого компонента');
-  return {action,sessionId,itemId,answer:text(p.answer,part==='writing'||part==='speaking'?20000:2000)};
+  return {action,sessionId,itemId,answer:text(p.answer,part==='writing'||part==='speaking'?20000:2000),...timing};
  }
  if(action==='listen'){
   const blockId=id(p.blockId);if(part!=='listening'||!session.paper.listening.some(b=>b.id===blockId))throw new Error('Неизвестный аудиофрагмент');
@@ -135,12 +150,20 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
   const items=part==='writing'||part==='speaking'?[]:session.paper[part].flatMap(b=>b.items);
   const {correct,score}=objectiveResult(items,answers);
   const deadline=Date.parse(session.partStartedAt)+session.profile.parts[session.partIndex].minutes*60000;
-  const nextPartStartedAt=session.mode==='timed'?new Date(Math.min(Date.parse(at),deadline)).toISOString():at;
-  const timerClamp = p.timerClamp === true && session.mode === 'timed' && Date.parse(at) >= deadline;
-  return {action,sessionId,part,nextPartStartedAt,exposurePolicy,...(timerClamp?{timerClamp}:{}),result:{submittedAt:at,score,correct,total:items.length||null,secondsUsed:Math.max(0,Math.floor((Date.parse(nextPartStartedAt)-Date.parse(session.partStartedAt))/1000)),answers},unheard:part==='listening'&&session.paper.listening.some(b=>!(session.listens[b.id]>0))};
+  const nextPartStartedAt=session.mode==='timed'?new Date(Math.min(deviceTime,deadline)).toISOString():at;
+  if (p.timerClamp && (session.mode !== 'timed' || deviceTime < deadline)) throw new Error('Некорректный признак автосдачи');
+  return {action,sessionId,part,nextPartStartedAt,exposurePolicy,...timing,...(p.timerClamp?{timerClamp:true}:{}),result:{submittedAt:at,score,correct,total:items.length||null,secondsUsed:Math.max(0,Math.floor((Date.parse(nextPartStartedAt)-Date.parse(session.partStartedAt))/1000)),answers},unheard:part==='listening'&&session.paper.listening.some(b=>!(session.listens[b.id]>0))};
  }
  throw new Error('Неизвестное действие пробника');
 }
+function updateAssistance(session: ExamSession) {
+ if (!session.firstRevealAt) return;
+ // Old validators accepted help only while the attempt was open. A new
+ // disclosure or completion instead uses the chronological cutoff.
+ session.assisted = !!session.unheard || (!!session.legacyHelp && session.exposurePolicy === undefined)
+  || !session.submittedAt || Date.parse(session.firstRevealAt) <= Date.parse(session.submittedAt);
+}
+
 export function applyExamEvent(sessions:Record<string,ExamSession>,event:{id:string;at:string;payload:Record<string,unknown>}){
  const p=event.payload;const key=String(p.sessionId);
  if(p.action==='start'){
@@ -150,32 +173,47 @@ export function applyExamEvent(sessions:Record<string,ExamSession>,event:{id:str
    sessions[key].exposurePolicy = p.exposurePolicy;
    sessions[key].startId = event.id;
   }
+  if (typeof p.deviceAt === 'string') sessions[key].partStartedAt = p.deviceAt;
   return;
  }
  const s=sessions[key];if(!s)return;
- if(p.action==='answer')s.answers[String(p.itemId)]=String(p.answer);
+ if(p.action==='answer'){
+  const item = String(p.itemId);
+  const edits = s.answerAt ??= {};
+  if (!edits[item] || Date.parse(event.at) >= Date.parse(edits[item])) {
+   edits[item] = event.at;
+   s.answers[item] = String(p.answer);
+  }
+ }
  else if(p.action==='listen')s.listens[String(p.blockId)]=(s.listens[String(p.blockId)]??0)+1;
  else if(p.action==='recording'){const recording=String(p.recordingId);if(!s.recordingIds.includes(recording))s.recordingIds.push(recording)}
  else if(p.action==='help' || p.action==='reveal'){
   // Preserve a separate reason only when both kinds of help occur. A later
   // submission receipt can move this disclosure outside the attempt.
   if (!s.firstRevealAt && s.assisted) s.unheard = true;
-  if (!s.submittedAt || Date.parse(event.at) <= Date.parse(s.submittedAt)) s.assisted = true;
+  if (p.action === 'help' && p.exposurePolicy === undefined) s.legacyHelp = true;
   if (typeof p.exposurePolicy === 'number') s.revealPolicy = p.exposurePolicy;
   if (!s.lastRevealAt || Date.parse(event.at) > Date.parse(s.lastRevealAt)) s.lastRevealAt = event.at;
   if (!s.firstRevealAt || Date.parse(event.at) < Date.parse(s.firstRevealAt)) s.firstRevealAt = event.at;
+  updateAssistance(s);
  }
  else if(p.action==='submit-part'){
   const part=p.part as ExamPart;if(s.results[part])return;
   if (typeof p.exposurePolicy === 'number') s.exposurePolicy = p.exposurePolicy;
   s.results[part]=structuredClone(p.result) as NonNullable<ExamSession['results'][ExamPart]>;
+  // An old timer receipt can sort after the first edit of the next section.
+  if (s.answerAt) {
+   for (const item of Object.keys(s.results[part].answers)) delete s.answerAt[item];
+   if (!Object.keys(s.answerAt).length) delete s.answerAt;
+  }
   if (p.unheard) {
    s.assisted = true;
    if (s.firstRevealAt) s.unheard = true;
   }
   s.partIndex++;s.partStartedAt=typeof p.nextPartStartedAt==='string'?p.nextPartStartedAt:event.at;if(s.partIndex>=s.profile.parts.length)s.submittedAt=event.at;
-  if (s.submittedAt && s.firstRevealAt && Date.parse(s.firstRevealAt) > Date.parse(s.submittedAt)) {
-   s.assisted = !!s.unheard;
+  if (s.submittedAt) {
+   if (p.exposurePolicy === undefined) delete s.exposurePolicy;
+   updateAssistance(s);
   }
  }else if(p.action==='review')s.reviews.push({id:event.id,at:event.at,part:p.part as ExamReview['part'],source:p.source as ExamReview['source'],...(p.reviewer?{reviewer:String(p.reviewer)}:{}),scores:p.scores as Record<string,number>,total:Number(p.total),comment:String(p.comment)});
 }

@@ -4,7 +4,8 @@ import test from 'node:test';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import type {Learning} from '../app/components/useLearning';
-import {examScores, examWritingCriteria, writtenReserveStatus} from '../lib/course/exam-engine.ts';
+import {examRemaining, examScores, examWritingCriteria, writtenReserveStatus} from '../lib/course/exam-engine.ts';
+import {exportPage, importEvents} from '../lib/course/learning-io.ts';
 import {examPapers, examPaperRegistry, examProfile, examProfileRegistry, fullExamPapers} from '../lib/course/exams.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
@@ -372,4 +373,199 @@ test('F1f A: a timer at the skew boundary submits once with the original deadlin
   assert.equal(session.partStartedAt, iso(deadline));
   assert.equal(session.results.reading!.score, 20);
   assert.equal(session.results.reading!.secondsUsed, examProfile.parts[0].minutes * 60);
+});
+
+test('F1g P1-1: only a legacy help and legacy completion together override device time', async () => {
+  const baseline = createAccumulator(catalog);
+  for (const e of work) baseline.append(validateEvent(e, catalog, baseline.snapshot));
+  assert.equal(iso(finish), '2026-01-01T10:42:30.000Z');
+  for (const legacySubmit of [true, false]) {
+    const journal = structuredClone(baseline.snapshot.events);
+    for (const e of journal) delete e.payload.exposurePolicy;
+    if (!legacySubmit) journal[finalIndex].payload.exposurePolicy = 2;
+    for (const action of ['old-help', 'help', 'reveal']) {
+      const help: LearningEvent = {type:'exam', id:'late-help', at:iso(finish + 20_000),
+        payload: action === 'old-help' ? {sessionId:first, action:'help'} : {sessionId:first, action, exposurePolicy:2}};
+      const assisted = legacySubmit && action === 'old-help';
+      for (const before of [true, false]) {
+        const events = [...journal];
+        events.splice(before ? finalIndex : finalIndex + 2, 0, help);
+        const replay = createAccumulator(catalog);
+        for (const event of events) replay.append(validateEvent(event, catalog, replay.snapshot, true));
+        const {store, user, client} = contactSync(catalog);
+        await store.commit(user, 0, events.map((event, i) => ({
+          event, key:{at:event.at, id:event.id, createdAt:now + ':' + String(i).padStart(6, '0')},
+        })));
+        const reader = await client(finish + 2 * 86400_000);
+        for (const {exams} of [replay.snapshot, reduceEvents(events, catalog), reader.getState().snapshot]) {
+          assert.equal(exams[first].assisted, assisted);
+          assert.equal(statusOf(exams).met, !assisted);
+          assert.deepEqual(statusOf(exams).eligible.map(s => s.id), assisted ? [second] : [first, second]);
+          assert.deepEqual(exams[first].results, baseline.snapshot.exams[first].results);
+          assert.deepEqual(exams[first].reviews, baseline.snapshot.exams[first].reviews);
+        }
+      }
+    }
+  }
+});
+
+const reading = work.findIndex(e => e.payload.part === 'reading');
+const language = work.findIndex(e => e.payload.part === 'language');
+const cut = start + 30 * 60_000;
+const readingDeadline = start + 55 * 60_000;
+const atTime = (event: LearningEvent, ms: number) => ({...event, at:iso(ms)});
+
+test('F1g P1-2: a parallel opening changes order only, never the next 45 minutes or the indicator', async () => {
+  const seed = work.slice(0, reading);
+  const parallel = atTime(opening, cut + 20_000);
+  const source = contactSync(catalog);
+  await source.post([...seed, parallel]);
+  const device = await source.client(cut);
+  const receipt = device.send('exam', work[reading].payload);
+  assert.equal(receipt.at, iso(cut + 20_001));
+  assert.equal(receipt.payload.deviceAt, iso(cut));
+  await device.retry();
+  assert.deepEqual(device.getState().conflicts, []);
+
+  const control = atTime(work[reading], cut);
+  for (const delivery of [[control], [parallel, receipt], [receipt, parallel]]) {
+    const {post, load, client} = contactSync(catalog);
+    await post([...seed, ...delivery]);
+    const section = (await load()).envelope.state.exams[first];
+    assert.equal(section.results.reading?.secondsUsed, 1800);
+    assert.equal(section.partStartedAt, iso(cut));
+    const deadline = cut + 45 * 60_000;
+    assert.equal(examRemaining(section, cut-500), 2700);
+    assert.equal(examRemaining(section, cut), 2700);
+    assert.equal(examRemaining(section, deadline), 0);
+    await post(work.slice(reading+1, reading+35).map((e, i) => atTime(e, cut + (i+1)*60_000)));
+    const slow = await client(deadline + 10_000);
+    assert.throws(() => slow.send('exam', work[reading+35].payload), /Время компонента закончилось/);
+    const timer = await client(deadline + (delivery.length === 1 ? 0 : 15_000));
+    timer.send('exam', work[language].payload);
+    await timer.retry();
+    assert.deepEqual(timer.getState().conflicts, []);
+    await post(work.slice(language+1, finalIndex+2).map((e, i) =>
+      atTime(e, deadline + [900_000, 1800_000, 1810_000, 1820_000][i])));
+    await post(work.slice(finalIndex+2));
+    const {exams} = (await load()).envelope.state;
+    assert.equal(exams[first].results.language?.secondsUsed, 2700);
+    assert.equal(exams[first].results.language?.score, 13.6);
+    assert.equal(examScores(exams[first]).total, 49.6);
+    assert.equal(statusOf(exams).met, false);
+  }
+});
+
+test('F1g P1-2: timed start and auto-submit use original time in either delivery order', async () => {
+  const source = contactSync(catalog);
+  const parallel = atTime(opening, start + 20_000);
+  await source.post([parallel]);
+  const slow = await source.client(start);
+  const timedStart = slow.send('exam', work[0].payload);
+  assert.equal(timedStart.at, iso(start + 20_001));
+  await slow.retry();
+  const session = slow.getState().snapshot.exams[first];
+  assert.equal(examRemaining(session, start), 3300);
+  await assert.rejects(source.post([atTime(work[1], start+10_000)]), /раньше начала/);
+  const help = {...opening, id:'later-help', at:iso(readingDeadline + 20_000), payload:{action:'help', sessionId:'learn'}};
+  await source.post([help]);
+  const timer = await source.client(readingDeadline);
+  const receipt = timer.send('exam', work[reading].payload);
+  assert.equal(receipt.at, iso(readingDeadline + 20_001));
+  await timer.retry();
+  for (const pair of [[receipt, help], [help, receipt]]) {
+    const {exams} = await synced([parallel, timedStart, ...pair]);
+    assert.equal(exams[first].partStartedAt, iso(readingDeadline));
+    assert.equal(exams[first].results.reading?.secondsUsed, 3300);
+    assert.equal(examRemaining(exams[first], readingDeadline), 2700);
+  }
+});
+
+test('F1g P2-3: known edit A then B saves B and 14/20 with or without an intervening flush', async () => {
+  for (const flush of [false, true]) {
+    const {post, client, load, store, user} = contactSync(catalog);
+    const edit = work[14].payload;
+    const item = String(edit.itemId);
+    assert.equal(item, 'EX.B2.R1.reading.B.08');
+    await post([...work.slice(0, 14), {...atTime(work[14], cut+20_000), payload:{...edit, answer:'A'}}]);
+    const device = await client(cut);
+    const current = () => device.getState().snapshot.exams[first].answers[item];
+    assert.equal(current(), 'A');
+    const corrected = device.send('exam', edit);
+    assert.equal(corrected.at, iso(cut+20_001));
+    if (flush) await device.retry();
+    assert.equal(current(), 'B');
+    const submit = device.send('exam', work[reading].payload);
+    assert.equal(submit.at, iso(cut+20_002));
+    await device.retry();
+    assert.deepEqual(device.getState().conflicts, []);
+    const session = (await load()).envelope.state.exams[first];
+    assert.equal(session.answers[item], 'B');
+    assert.equal(session.results.reading?.answers[item], 'B');
+    assert.equal(session.results.reading?.score, 14);
+    assert.equal(session.results.reading?.secondsUsed, 1800);
+    assert.equal(session.partStartedAt, iso(cut));
+    const dest = contactSync(catalog);
+    const {events} = await exportPage(store, user, {limit: 100});
+    await importEvents(dest.store, dest.user, catalog, events, now);
+    assert.deepEqual((await dest.load()).envelope.state.exams[first], session);
+  }
+});
+
+test('F1g P2-3: only the same item constrains an edit, actual time decides at the deadline', async () => {
+  const {post, client, load} = contactSync(catalog);
+  await post([work[0], atTime(work[1], readingDeadline-1)]);
+  const blocked = await client(readingDeadline - MAX_CLOCK_SKEW - 1);
+  assert.throws(() => blocked.send('exam', work[1].payload), {message:CLOCK_RETRY});
+  assert.equal(blocked.getState().hasPending, false);
+  assert.equal(blocked.send('exam', work[2].payload).at, iso(readingDeadline - MAX_CLOCK_SKEW - 1));
+  await blocked.retry();
+  const before = await client(readingDeadline - MAX_CLOCK_SKEW);
+  const last = before.send('exam', work[1].payload);
+  assert.equal(last.at, iso(readingDeadline));
+  assert.equal(last.payload.deviceAt, iso(readingDeadline - MAX_CLOCK_SKEW));
+  await before.retry();
+  const timer = await client(readingDeadline);
+  assert.throws(() => timer.send('exam', work[1].payload), /Время компонента закончилось/);
+  assert.equal(timer.send('exam', work[reading].payload).at, iso(readingDeadline + 1));
+  await timer.retry();
+  const session = (await load()).envelope.state.exams[first];
+  assert.equal(session.results.reading?.correct, 2);
+  assert.equal(session.results.reading?.secondsUsed, 3300);
+  assert.equal(session.partStartedAt, iso(readingDeadline));
+});
+
+test('F1g P2-3: a late old timer receipt cannot erase the next section’s edit time', async () => {
+  const {client, post} = contactSync(catalog);
+  const firstAnswer = work[reading+1];
+  await post([work[0], atTime(work[reading], readingDeadline+20_000), atTime(firstAnswer, readingDeadline+10_000)]);
+  const device = await client(readingDeadline+5_000);
+  assert.equal(device.getState().snapshot.exams[first].answerAt?.[String(firstAnswer.payload.itemId)], iso(readingDeadline+10_000));
+  const corrected = device.send('exam', firstAnswer.payload);
+  assert.equal(corrected.at, iso(readingDeadline+20_000));
+  assert.equal(corrected.payload.deviceAt, iso(readingDeadline+5_000));
+  await device.retry();
+  assert.deepEqual(device.getState().conflicts, []);
+});
+
+test('F1g P3-4: reject invalid timer flags and device timestamps on client and receipt ingress', async () => {
+  const {client, post} = contactSync(catalog);
+  await post([work[0]]);
+  const device = await client(readingDeadline);
+  const raw = atTime(work[reading], readingDeadline);
+  for (const timerClamp of ['yes', 0, 1, null, false, undefined]) {
+    const payload = {...raw.payload, timerClamp};
+    assert.throws(() => device.send('exam', payload), /признак автосдачи/);
+    await assert.rejects(post([{...raw, payload}]), /признак автосдачи/);
+  }
+  for (const deviceAt of [null, 1, false, '2026-01-01', 'bad', raw.at, iso(readingDeadline+1), iso(readingDeadline-60_001)]) {
+    const payload = {...raw.payload, deviceAt};
+    assert.throws(() => device.send('exam', payload), /время устройства/);
+    await assert.rejects(post([{...raw, payload}]), /время устройства/);
+  }
+  await assert.rejects(post([{...raw, payload:{...raw.payload, timerClamp:true, deviceAt:iso(readingDeadline-1)}}]), /время устройства/);
+  assert.equal(device.getState().hasPending, false);
+  assert.equal(device.send('exam', {...raw.payload, timerClamp:true}).payload.timerClamp, true);
+  await device.retry();
+  assert.deepEqual(device.getState().conflicts, []);
 });

@@ -79,3 +79,9 @@ export function useEffect(callback, deps) {
 }
 
 export {useEffect as useLayoutEffect};
+
+export function useEffectEvent(callback) {
+  const latest = active.slot(() => callback);
+  latest.value = callback;
+  return (...args) => latest.value(...args);
+}

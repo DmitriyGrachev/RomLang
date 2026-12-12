@@ -28,10 +28,12 @@ const css = new Set([
 ].map(path => new URL(path, app).href));
 
 let lessonInteractions = false;
+let examInteractions = false;
 let progressInteractions = false;
 let cardsInteractions = false;
 export function initialize(data) {
   lessonInteractions = data?.lessonInteractions === true;
+  examInteractions = data?.examInteractions === true;
   progressInteractions = data?.progressInteractions === true;
   cardsInteractions = data?.cardsInteractions === true;
 }
@@ -39,6 +41,9 @@ export function initialize(data) {
 // Register from an individual test file before dynamically importing its screen.
 export function resolve(specifier, context, nextResolve) {
   const parent = context.parentURL;
+  if (examInteractions && parent === new URL('components/ExamLab.tsx', app).href && specifier === 'react') {
+    return nextResolve(new URL('lesson-hook-harness.mjs', import.meta.url).href, context);
+  }
   if (cardsInteractions && parent === new URL('components/CardsView.tsx', app).href) {
     if (specifier === 'react') return nextResolve(new URL('lesson-hook-harness.mjs', import.meta.url).href, context);
     if (specifier === './useGlossary') return nextResolve('data:text/javascript,export const useGlossary = () => null;', context);
