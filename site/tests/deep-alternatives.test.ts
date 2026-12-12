@@ -13,6 +13,19 @@ function exercise(id: string) {
   return item;
 }
 
+test('B2 recovery hints guide the choice without naming the missing forms', () => {
+  for (const [id, forms] of [
+    ['B2.03.o2.recovery', /(?:că|să)(?!\p{L})/u],
+    ['B2.03.o3.recovery', /ar fi/u],
+    ['B2.09.o2.recovery', /căruia|căreia|cărora/u],
+  ] as const) {
+    const item = exercise(id);
+    assert.ok(item.hint);
+    assert.doesNotMatch(item.hint, forms);
+    assert.equal(exercisePresentation(item).input, 'short');
+  }
+});
+
 test('a valid alternative in B2.25 recovery preserves a retained objective', () => {
   const chapter = deepChapterMap.get('G.B2.25')!;
   const recovery = exercise('B2.25.o2.recovery');
