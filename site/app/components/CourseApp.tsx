@@ -48,6 +48,9 @@ const ClinicView=lazy(()=>import('./ClinicView'));
 const DictionaryPage=lazy(()=>import('../screens/DictionaryPage'));
 const ProgressPage=lazy(()=>import('../screens/ProgressPage'));
 const ReferencePage=lazy(()=>import('../screens/ReferencePage'));
+const GrammarTablesPage=lazy(()=>import('../screens/GrammarTablesPage').catch(()=>({
+ default:()=> <div role="alert">Не удалось загрузить таблицы. <button onClick={()=>window.location.reload()}>Повторить загрузку</button></div>,
+})));
 const screenFallback=<p role="status">Открываем раздел…</p>;
 
 // Preserve in-flight rounds on navigation, but only build a trainer after its first visit.
@@ -162,6 +165,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'contexts':return <ContextLibrary navigate={navigate}/>;
    case 'learn':
    case 'deep':return <DeepChapterView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   case 'grammar-tables':return <GrammarTablesPage id={loc.id} navigate={navigate}/>;
    case 'grammar-guide':return <GrammarSystemGuide navigate={navigate}/>;
    case 'deep-practice':return <DeepPracticeView key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'listening':return <ListeningStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;

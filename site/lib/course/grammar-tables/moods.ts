@@ -94,7 +94,7 @@ export const moods: GrammarArticle[] = [
     title: 'Настоящее с să после желания, просьбы или требования',
     chapterId: 'G.A2.12',
     summary: 'В conjunctiv prezent выбирайте форму по тому, кто выполняет действие после să. Сравните Vreau să vin «хочу прийти» и Vreau să vii «хочу, чтобы ты пришёл».',
-    keywords: ['conjunctiv prezent', 'сослагательное наклонение', 'конъюнктив', 'vreau să', 'trebuie să', 'să nu'],
+    keywords: ['conjunctiv prezent', 'să', 'сослагательное наклонение', 'конъюнктив', 'vreau să', 'trebuie să', 'să nu'],
     tables: [
       {
         caption: 'Кто должен читать, идти или быть на месте',

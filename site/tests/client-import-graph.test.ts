@@ -118,7 +118,7 @@ test('Progress screen and view data have catalog-free runtime imports', () => {
 });
 
 test('Reference and its view data have catalog-free runtime imports', () => {
-  assertCatalogFree(['app/screens/ReferencePage.tsx', 'lib/course/view-data/reference.ts']);
+  assertCatalogFree(['app/screens/ReferencePage.tsx', 'app/screens/GrammarTablesPage.tsx', 'lib/course/view-data/reference.ts']);
 });
 
 test('Review imports no course JSON, data.ts or server catalog at runtime', () => {

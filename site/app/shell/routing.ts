@@ -35,6 +35,7 @@ export function navPage(page: string): NavPage {
       return page;
     case 'legacy-reference':
     case 'grammar-guide':
+    case 'grammar-tables':
       return 'reference';
     case 'legacy-progress':
       return 'progress';
