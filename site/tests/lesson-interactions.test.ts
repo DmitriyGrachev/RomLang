@@ -497,6 +497,33 @@ function submitPractice(screen: ReturnType<typeof openPractice>, answer?: string
   (form.props.onSubmit as (event: {preventDefault(): void}) => void)({preventDefault() {}});
 }
 
+test('a practice check displays the full objective only with its result', t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse('2026-03-15T12:00:00Z')});
+  for (const id of ['G.B2.18.control.05', 'G.B2.18.retention.04', 'G.A1.15.control.03',
+    'G.A1.15.retention.lectura-aplicata']) {
+    const chapter = deepChapters.find(c => id.startsWith(c.id + '.'))!;
+    const item = chapter.exercises.find(e => e.id === id)!;
+    const goal = chapter.objectives.find(o => o.id === item.objectiveId)!;
+    const prior = item.mode === 'control' ? [] : chapter.exercises.slice(0, chapter.exercises.indexOf(item))
+      .filter(e => e.objectiveId === goal.id && e.mode !== 'practice');
+    const {learning, publish} = driver(chapter, prior.map((e, i) => ({
+      id: e.id, type: 'study', at: new Date(Date.UTC(2026, 0, 1 + i * 2)).toISOString(),
+      payload: {chapterId: chapter.id, action: 'attempt', exerciseId: e.id, answer: e.answers[0]},
+    })));
+    const screen = openPractice(learning, [chapter.id, item.mode, goal.id].join('~'));
+    const tree = screen.render();
+    find(tree, node => node.props.text === item.prompt);
+    const text = renderToStaticMarkup(tree).replace(/<details\b[^]*?<\/details>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    assert.doesNotMatch(text, /(?<!\p{L})(?:ceea ce|de)(?!\p{L})/iu, id);
+    assert.match(text, /(?:Вторая|Третья) цель/, id);
+    submitPractice(screen, item.answers[0]);
+    publish();
+    assert.ok(renderToStaticMarkup(screen.render()).includes(escaped(goal.label)), id);
+    screen.unmount();
+  }
+});
+
 async function openPreviousReview(tree: ReactNode) {
   const panel = find(tree, node => node.type === 'details' && !!node.props.onToggle);
   assert.match(String(find(panel, node => node.type === 'summary').props.children), /считается подсказкой/);
