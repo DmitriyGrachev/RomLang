@@ -1,6 +1,12 @@
 // Из site/ — node --experimental-strip-types docs/audits/2026-12-12-stage12/fresh.mjs
 import assert from 'node:assert/strict';
 import {deepChapterMap, deepChapters} from '../../../lib/course/deep.ts';
+import {catalog} from '../../../lib/course/data.ts';
+import {serverCatalog} from '../../../lib/course/server-catalog.ts';
+import {
+  advanceStudySession, parseStudySessionRoute, recordStudySessionAttempt, restoreStudySession,
+  startStudySession, studySessionReport, studySessionStep,
+} from '../../../lib/course/study-session.ts';
 import {objectiveProgress, retentionAccess, retentionSeries} from '../../../lib/course/deep-progress.ts';
 import {courseContinuation} from '../../../lib/course/next-action.ts';
 import {practiceItems} from '../../../lib/course/practice-draft.ts';
@@ -8,10 +14,7 @@ import {reduceEvents, validateEvent} from '../../../lib/course/records.ts';
 import {chapterLearningState, chapterNextAction} from '../../../lib/course/study-navigation.ts';
 import {productiveWork} from '../../../lib/course/view-data/productive-work.ts';
 
-const catalog = {
-  studyChapters: deepChapterMap, exercises: new Map(), lessonIds: new Set(),
-  wordIds: new Set(), missions: new Map(), lessonExercises: new Map(),
-};
+const server = serverCatalog();
 let state = reduceEvents([], catalog);
 let now = Date.parse('2026-10-12T09:00:00Z');
 
@@ -21,6 +24,7 @@ function record(chapter, action, fields = {}) {
     payload: {chapterId: chapter.id, action, ...fields},
   };
   const event = validateEvent(raw, catalog, state);
+  assert.deepEqual(validateEvent(structuredClone(raw), server, state), event);
   state = reduceEvents([...state.events, event], catalog);
   assert.equal(state.study.at(-1).id, raw.id);
   now += 60_000;
@@ -37,6 +41,7 @@ function restore() {
   const journal = JSON.parse(JSON.stringify(state.events));
   const restored = reduceEvents(journal, catalog);
   assert.deepEqual(restored, state);
+  assert.deepEqual(reduceEvents(journal, server), state);
   assert.deepEqual(reduceEvents([...journal, ...structuredClone(journal)], catalog), restored);
   state = restored;
 }
@@ -53,16 +58,51 @@ record(first, 'view', {viewIntent: 'study'});
 record(first, 'read');
 assert.equal(progress(first).independentObjectives, 0);
 
-const [question, next, ...remaining] = practiceItems(first, 'practice', state.study);
+const scope = 'a'.repeat(64);
+const route = parseStudySessionRoute(first.id + '~5', state.study);
+let round = startStudySession(route, state.study, scope, {now, id: 'short-1'});
+const tasks = round.items.map(({exerciseId}) => first.exercises.find(item => item.id === exerciseId));
+const [question, next] = tasks;
+function reopen() {
+  const saved = JSON.stringify(round);
+  restore();
+  assert.equal(restoreStudySession(saved, 'b'.repeat(64), state.study, {now}), null);
+  round = restoreStudySession(saved, scope, state.study, {now});
+  assert.ok(round);
+  return studySessionStep(round);
+}
+assert.equal(tasks.length, 5);
 assert.equal(question.id, 'G.A0.01.practice.cine-citeste');
-assert.equal(answer(first, question, 'citește', 'incorrect').assisted, false);
+const miss = answer(first, question, 'citește', 'incorrect');
+assert.equal(miss.assisted, false);
+round = recordStudySessionAttempt(round, miss);
+const feedback = reopen().feedback;
+assert.equal(feedback.eventId, miss.id);
+assert.equal(feedback.status, 'incorrect');
+assert.equal(feedback.canonical, 'Ana');
+round = advanceStudySession(round, now);
+assert.equal(reopen().item.exerciseId, next.id);
+assert.equal(studySessionReport(round).repairRemaining, 1);
+for (const item of tasks.slice(1)) {
+  assert.equal(studySessionStep(round).item.exerciseId, item.id);
+  const accepted = answer(first, item);
+  assert.equal(accepted.assisted, false);
+  round = advanceStudySession(recordStudySessionAttempt(round, accepted), now);
+}
+const repair = reopen();
+assert.equal(repair.pass, 'repair');
+assert.equal(repair.item.exerciseId, question.id);
 record(first, 'help', {targetId: question.id});
-assert.equal(answer(first, question, 'Ana').assisted, true);
-assert.equal(answer(first, next, 'o carte').assisted, false);
-restore();
+const corrected = answer(first, question, 'Ana');
+assert.equal(corrected.assisted, true);
+round = advanceStudySession(recordStudySessionAttempt(round, corrected), now);
+assert.equal(reopen(), null);
+assert.equal(round.phase, 'complete');
+assert.equal(studySessionReport(round).repaired, 1);
+assert.equal(studySessionReport(round).independent, 4);
 assert.equal(resume().chapter.id, first.id);
 assert.equal(resume().page, 'session');
-assert.equal(progress(first).practiceAnswered, 2);
+assert.equal(progress(first).practiceAnswered, 5);
 assert.equal(progress(first).independentObjectives, 0);
 
 const work = record(first, 'writing', {
@@ -133,6 +173,7 @@ function finishChapter(chapter, practice) {
   assert.equal(progress(chapter).retained, true);
 }
 
+const remaining = practiceItems(first, 'practice', state.study).filter(item => !tasks.includes(item));
 finishChapter(first, remaining);
 // Прямой вход в добавленную главу без прохождения промежуточных глав.
 const added = deepChapterMap.get('G.A1.25');

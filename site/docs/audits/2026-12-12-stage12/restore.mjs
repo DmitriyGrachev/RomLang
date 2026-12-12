@@ -10,6 +10,7 @@ import {MemoryLearningStore} from '../../../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../../../lib/course/learning-sync-v2.ts';
 import {readProgressFile} from '../../../lib/course/progress-file.ts';
 import {reduceEvents} from '../../../lib/course/records.ts';
+import {serverCatalog} from '../../../lib/course/server-catalog.ts';
 import {wordReviewKey} from '../../../lib/course/word-memory.ts';
 
 function published(path) {
@@ -82,6 +83,20 @@ assert.equal(replay.xp, 35);
 const store = new MemoryLearningStore();
 const user = 'synthetic';
 const now = '2026-12-01T10:00:00.000Z';
+const server = serverCatalog();
+const existing = new MemoryLearningStore();
+const rows = structuredClone(history).map(event => ({
+  event, key: {at: event.at, createdAt: event.at, id: event.id},
+}));
+assert.deepEqual(await existing.commit(user, 0, rows), {inserted: history.map(e => e.id)});
+const confirmed = await getStateV2(existing, user, server);
+assert.equal(confirmed.revision, history.length);
+assert.deepEqual(confirmed.envelope.state.wordReviews[key], replay.wordReviews[key]);
+assert.deepEqual(confirmed.envelope.state.wordAttempts[wordId], replay.wordAttempts[wordId]);
+assert.equal(confirmed.envelope.state.xp, replay.xp);
+assert.deepEqual(await importEvents(existing, user, server, await readProgressFile(backup), now),
+  {accepted: 0, skipped: history.length});
+assert.deepEqual(await getStateV2(existing, user, server), confirmed);
 const load = () => getStateV2(store, user, catalog);
 const goal = state => objectiveProgress(chapter, state.study).find(o => o.id === objective.id);
 const readJournal = async () => {
@@ -174,4 +189,18 @@ assert.deepEqual(reread.slice(0, history.length), journal);
 const {events: log, ...snapshot} = reduceEvents(reread, catalog);
 assert.equal(log.length, continued.revision);
 assert.deepEqual(JSON.parse(JSON.stringify(snapshot)), after);
-console.log(`v17 · принято ${history.length}, два повторных импорта по 0, новых событий ${work.length}, XP 35 → 60, контроль 2 из 3.`);
+// Повторное восстановление уже смешанной копии по собранным серверным ключам.
+const mixed = new MemoryLearningStore();
+assert.deepEqual(await importEvents(mixed, user, server, reread, now), {accepted: log.length, skipped: 0});
+const imported = await getStateV2(mixed, user, server);
+assert.equal(imported.revision, continued.revision);
+const reloaded = imported.envelope.state;
+assert.deepEqual(reloaded.study.slice(0, 2).map(e => [e.exerciseId, e.rules, e.canonical, e.status]), [
+  [current.id, undefined, 'Ana', 'correct'], [current.id, GRADING_RULES, 'Îmi', 'correct'],
+]);
+assert.deepEqual(goal(reloaded), goal(after));
+assert.equal(reloaded.xp, after.xp);
+assert.deepEqual(reloaded, after);
+assert.deepEqual(await importEvents(mixed, user, server, reread, now), {accepted: 0, skipped: log.length});
+assert.deepEqual(await getStateV2(mixed, user, server), imported);
+console.log(`v17 · принято ${history.length}, новых событий ${work.length}, XP 35 → 60. Восстановлены обе редакции. Четыре повторных импорта по 0.`);
