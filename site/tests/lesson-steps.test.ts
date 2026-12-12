@@ -4,8 +4,8 @@ import {publishedCoverage} from '../lib/course/coverage-material.ts';
 import {deepChapters} from '../lib/course/deep.ts';
 import {normalizeDeep} from '../lib/course/deep-grading.ts';
 import type {DeepExercise} from '../lib/course/deep-types.ts';
-import {emptyLessonDraft, emptyLessonSession, lessonReportBudget, lessonReportText, shouldKeepLessonCheckpoint} from '../lib/course/lesson-session.ts';
-import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonRepair, theoryWordLimit, type LessonStep} from '../lib/course/lesson-steps.ts';
+import {emptyLessonDraft, emptyLessonSession, lessonReportBudget, lessonReportText, readLessonSession, saveLessonSession, shouldKeepLessonCheckpoint} from '../lib/course/lesson-session.ts';
+import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonRepair, type LessonStep} from '../lib/course/lesson-steps.ts';
 import {practiceItems} from '../lib/course/practice-draft.ts';
 import {validateStudyPayload} from '../lib/course/study-validation.ts';
 
@@ -51,7 +51,6 @@ test('finished checkpoints keep unconfirmed attempts and undiscarded questions',
 
 test('all 120 chapters keep every section and practice task, in engine order within each objective', () => {
   assert.equal(deepChapters.length, 120);
-  let overflow = 0;
   for (const chapter of deepChapters) {
     const steps = buildLessonSteps(chapter, [], publishedCoverage);
     assert.deepEqual(steps, buildLessonSteps(chapter, [], publishedCoverage), chapter.id);
@@ -66,10 +65,9 @@ test('all 120 chapters keep every section and practice task, in engine order wit
         original.filter(exercise => exercise.objectiveId === id), id);
     }
     for (const card of cards) {
-      assert.ok(card.paragraphs.join(' ').trim().split(/\s+/u).length <= theoryWordLimit, card.id);
-      assert.equal(card.examples.length, 2, card.id);
+      assert.deepEqual(card.paragraphs.slice(0, card.section.body.length), card.section.body, card.id);
+      assert.ok(card.examples.length >= 2, card.id);
       assert.ok(card.examples.every(example => chapter.examples.includes(example) && example.ro), card.id);
-      if (card.paragraphs.join(' ') !== card.section.body.join(' ')) overflow++;
     }
 
     const authoredOrder = practice.every((step, index) => step.exercise === original[index]);
@@ -81,7 +79,78 @@ test('all 120 chapters keep every section and practice task, in engine order wit
       if (!authoredOrder) assert.ok(exercises.every(exercise => exercise.objectiveId === exercises[0].objectiveId), cards[index].id);
     }
   }
-  assert.ok(overflow > 0);
+});
+
+test('rules and examples precede the five audited exercises', () => {
+  for (const [chapterId, suffix, rule] of [
+    ['G.A2.06', 'o2.1', /\bal\b/u],
+    ['G.A2.12', 'o2.1', /\bfiu\b/u],
+    ['G.B2.01', '03', /termina- \+ -sem/u],
+    ['G.B2.12', '05', /cu condiția să/u],
+    ['G.B2.12', '03', /încât/u],
+  ] as const) {
+    const chapter = deepChapters.find(item => item.id === chapterId)!;
+    const steps = buildLessonSteps(chapter, [], publishedCoverage);
+    const index = steps.findIndex(step => step.id === `${chapterId}.practice.${suffix}`);
+    assert.ok(index > 0);
+    const cards = steps.slice(0, index).filter(step => step.kind === 'theory');
+    assert.match(cards.flatMap(card => card.paragraphs).join(' '), rule, chapterId);
+    if (chapterId === 'G.B2.12' && suffix === '03') {
+      assert.ok(cards.some(card => card.examples.some(example => example.ro.includes('încât'))));
+    }
+  }
+});
+
+test('a key found only in a later rule or table appears before practice, even without coverage', () => {
+  const chapter = deepChapters[0];
+  const exercise = chapter.exercises.find(item => item.mode === 'practice')!;
+  const form = {title: 'Формы', headers: ['Лицо', 'Форма'], rows: [['eu', 'fiu'], ['tu', 'fii']], note: ''};
+  const fixture = {...chapter, forms: [form], sections: [
+    {...chapter.sections[0], body: ['Вводная часть']},
+    {...chapter.sections[1], body: ['Условие вводится через dacă.']},
+  ], exercises: [{...exercise, answers: ['fiu']}, {...exercise, id: 'later', answers: ['dacă']}]};
+  const [card, first, second] = buildLessonSteps(fixture, []);
+  assert.ok(card.kind === 'theory' && first.kind === 'practice' && second.kind === 'practice');
+  assert.deepEqual(card.rows, [{form, cells: form.rows[0]}]);
+  assert.ok(card.paragraphs.includes(fixture.sections[1].body[0]));
+  assert.equal(second.sectionKey, fixture.sections[1].key);
+});
+
+test('no canonical practice key remains hidden in a section already passed', () => {
+  const normalize = (text: string) => ' ' + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+  const missing: string[] = [];
+  for (const chapter of deepChapters) {
+    const passed: string[] = [];
+    const visible: string[] = [];
+    for (const step of buildLessonSteps(chapter, [], publishedCoverage)) {
+      if (step.kind === 'theory') {
+        passed.push(...step.section.body.map(normalize));
+        visible.push(...step.paragraphs.map(normalize), ...step.examples.map(item => normalize(item.ro)));
+        continue;
+      }
+      assert.ok(chapter.sections.some(section => section.key === step.sectionKey), step.id);
+      const key = step.exercise.answers[0];
+      if (!key) continue;
+      const matches = (text: string) => text.includes(normalize(key));
+      if (passed.some(matches) && !visible.some(matches)) missing.push(step.id);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('a pre-change checkpoint at B2.12 step four restores the same exercise and stored grade', () => {
+  const chapter = deepChapters.find(item => item.id === 'G.B2.12')!;
+  const steps = buildLessonSteps(chapter, [], publishedCoverage);
+  const id = 'G.B2.12.practice.03';
+  const saved = {...emptyLessonSession, index: 3, receipts: {[id]: 'old-attempt'}};
+  saveLessonSession(null, 'legacy-b2', saved);
+  const restored = readLessonSession(null, 'legacy-b2', steps, chapter.id)!;
+  assert.equal(steps[restored.index].id, id);
+  const receipt = lessonEvidence({type: 'study', at: '2026-01-01T10:00:00Z', id: 'old-attempt',
+    payload: {action: 'attempt', chapterId: chapter.id, exerciseId: id, answer: 'încât', status: 'wrong'}});
+  assert.equal(restored.receipts[id], receipt.id);
+  assert.equal(lessonFeedback(receipt, chapter.exercises.find(item => item.id === id)!).status, 'wrong');
+  saveLessonSession(null, 'legacy-b2');
 });
 
 test('lesson scheduling introduces no adjacent shared answers in any chapter', () => {

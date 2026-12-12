@@ -481,6 +481,15 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
           <p className="rl-lesson-label">Теория · {chapter.title}</p>
           <h2>{step.section.title}</h2>
           {step.paragraphs.map((paragraph, position) => <p key={position}>{paragraph}</p>)}
+          {step.rows.map(({form, cells}, index) => (
+            <div className="rl-lesson-table" key={index} tabIndex={0} role="region" aria-label={form.title}>
+              <table>
+                <caption>{form.title}</caption>
+                <thead><tr>{form.headers.map((header, column) => <th key={column} scope="col">{header}</th>)}</tr></thead>
+                <tbody><tr>{cells.map((cell, column) => <td key={column}>{cell}</td>)}</tr></tbody>
+              </table>
+            </div>
+          ))}
           <div className="rl-lesson-examples">
             {step.examples.map((example, position) => <LessonExample key={position} example={example} />)}
           </div>
