@@ -39132,7 +39132,10 @@
           "answers": [
             "actualul",
             "de acum",
-            "din prezent"
+            "din prezent",
+            "în vigoare",
+            "cel în vigoare",
+            "curent"
           ],
           "format": "short",
           "explanation": "Основание в тексте: comparația cu versiunea veche"

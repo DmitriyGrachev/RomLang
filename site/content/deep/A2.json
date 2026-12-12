@@ -17364,7 +17364,9 @@
           "prompt": "Продолжал ли рассказчик ждать посылку?",
           "answers": [
             "da",
-            "da, o aștepta"
+            "da, îl aștepta",
+            "da, încă îl aștepta",
+            "da, îl așteptam"
           ],
           "format": "short",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Încă nu am primit coletul și îl așteptam. Nu era adevărat că nu îl mai voiam. Am explicat că nu am primit niciun aviz și că nimeni nu m-a sunat.»."
