@@ -3064,7 +3064,8 @@
             "câte un sandviș"
           ],
           "frames": [
-            "Am luat {}."
+            "Am luat {}.",
+            "Au luat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «La pauză ne era foame, dar nu aveam mult timp. Am luat câte un sandviș și ne-am întors la sală. Profesorului i-am spus că suntem gata să continuăm.»."
         }
@@ -5140,7 +5141,7 @@
         {
           "prompt": "Чей адрес уже был в бланке? Ответьте по-румынски.",
           "answers": [
-            "al școlii",
+            "a școlii",
             "adresa școlii",
             "școlii",
             "Pe formular era adresa școlii.",
@@ -13261,6 +13262,8 @@
             "două",
             "doi",
             "2",
+            "două zile",
+            "2 zile",
             "vineri și duminică",
             "Sunt două zile.",
             "Sunt menționate două zile.",
@@ -19626,8 +19629,7 @@
         {
           "prompt": "Что делает рассказчик, когда нужна помощь? Дайте глагол из записи. Ответьте по-румынски.",
           "answers": [
-            "întreb",
-            "întreabă"
+            "întreb"
           ],
           "format": "short",
           "explanation": "Сверьте ответ с фрагментом: «Dacă am nevoie de ajutor, întreb direct, nu schimb lista fără să anunț.»"
@@ -20714,7 +20716,7 @@
             "recepționer",
             "recepționerul hotelului",
             "Recepționerul a arătat camerele.",
-            "Recepționerul le-a arătat camerele."
+            "Recepționerul i-a arătat camerele."
           ],
           "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Camera pe care a arătat-o prima dată recepționerul era mai mare, dar nu avea balcon.»"
@@ -21944,8 +21946,8 @@
             "ploaie",
             "ploaia",
             "să plouă",
-            "va ploua",
-            "dacă va ploua",
+            "că va ploua",
+            "de ploaie",
             "Nu știam dacă va ploua.",
             "Se temeau că va ploua."
           ],
@@ -30866,7 +30868,7 @@
             "copia",
             "copie",
             "să trimit o copie",
-            "pot trimite o copie",
+            "dacă pot trimite o copie",
             "Vrea să trimită o copie.",
             "Vreau să trimit o copie.",
             "Am întrebat dacă pot trimite o copie."
