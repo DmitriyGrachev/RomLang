@@ -550,14 +550,14 @@
     "Впиши «только» перед ограниченной группой. Datele descriu [doar|numai|exclusiv] primul semestru."
   ],
   "G.B2.23": [
-    "«Ne angajăm să livrăm joi.» Это angajament или sugestie? [angajament]",
+    "Преврати предложение в обязательство. От лица команды поставь a se angaja в настоящем времени. [Ne angajăm] să montăm standul înainte de deschidere.",
     "Укажи предельный срок. Livrăm [cel târziu] vineri. Вставь «самое позднее».",
     "Ограничи гарантию. Putem garanta termenul [numai|doar] dacă avem acces azi. Смысл: только при условии."
   ],
   "G.B2.24": [
-    "Свяжи обращение с его предметом. Vă scriu în legătură [cu] factura din mai.",
+    "Укажи тему письма, вставив предлог в устойчивый оборот. Solicit detalii în legătură [cu] programul de burse.",
     "Запроси ясный письменный ответ. Vă rog să îmi [comunicați] termenul în scris. Глагол: a comunica.",
-    "Обозначь приложение. Vă trimit documentul în [anexă]. Слово: anexă."
+    "Сообщи, что отправляешь смету в приложении. Вставь одно существительное без артикля. Trimit devizul în [anexă]."
   ],
   "G.B2.25": [
     "Введи итог выражением «в заключение». [În concluzie], propun o evaluare anuală.",
@@ -570,9 +570,9 @@
     "Отметь неизвестность. Sursele nu precizează [dacă] propunerea a fost aprobată."
   ],
   "G.B2.27": [
-    "Выбери librărie или bibliotecă. Cumpăr un atlas de la o [librărie].",
-    "Выбери eventual или în cele din urmă для значения «возможно». Putem, [eventual], amâna întâlnirea.",
-    "Выбери a asista или a ajuta при значении «присутствовать». Vom [asista] la ședință."
+    "Назови специализированный книжный магазин одним словом. Caut o [librărie] care vinde manuale de pian.",
+    "Вставь одно наречие со значением «при необходимости». Приглашение ещё обсуждают. Putem invita [eventual] și un interpret.",
+    "Зрители будут присутствовать на финале. Вставь глагол, который обозначает присутствие при событии и требует данного предлога. Spectatorii vor [asista] la finală."
   ],
   "G.B2.28": [
     "Назови женщину-исследователя от a cerceta. O [cercetătoare] semnează studiul.",
@@ -580,17 +580,17 @@
     "Добавь префикс повторного действия. Comisia va [reevalua] dosarul. Глагол: a evalua din nou."
   ],
   "G.B2.29": [
-    "Заполни сочетание со словом решение. Trebuie să [luăm] o decizie. Используй a lua.",
+    "Совет примет решение о стипендиях. Поставь a lua в настоящем времени. Consiliul [ia] astăzi o decizie privind bursele.",
     "Восстанови предлог. Ținem cont [de] obiecția cititorilor.",
     "Восстанови устойчивое «нести ответственность» через a purta. Noi [purtăm] răspunderea pentru cifre."
   ],
   "G.B2.30": [
     "В таблице расходы были 120 lei, затем стали 150 lei. На сколько леев выросли? Только число. [30]",
     "Доля выросла с 12% до 18%. Сколько это процентных пунктов? Только число. [6]",
-    "Выбери sugerează или dovedesc для осторожного наблюдения по двум месяцам. Datele [sugerează] o posibilă legătură."
+    "Передай осторожный вывод глаголом a sugera в настоящем времени. Rezultatele [sugerează] o legătură între trafic și zgomot."
   ],
   "G.B2.31": [
-    "«Lectura mea este că finalul rămâne deschis.» Это descriere или interpretare? [interpretare]",
+    "В рецензии сказано «Umbra sugerează trecerea timpului». Назови функцию этой фразы существительным от a interpreta без артикля. [interpretare]",
     "Согласуй интересующихся читателей. Recomand eseul cititoarelor [interesate] de memorie. Слово: interesat.",
     "Свяжи два разных критерия. Filmul e lent ca ritm, [dar|însă] precis ca observație."
   ],
