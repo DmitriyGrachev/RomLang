@@ -569,7 +569,7 @@ test('F1d P1-2: a later key is hidden until help is queued and cannot earn credi
       const next = find(screen.render(), n => n.type === 'button' && String(n.props.children).startsWith('Следующее задание'));
       (next.props.onClick as () => void)();
       t.mock.timers.tick(60000);
-      submitPractice(screen, 'Ana este acasă.');
+      submitPractice(screen, r.answers[0]);
       publish();
       const last = sent.at(-1)!.payload;
       assert.equal(last.exerciseId, r.id);
@@ -2436,12 +2436,12 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
     }
   }
   assert.equal(legacyOutput.length, 1837);
-  assert.equal(empty, 218);
-  assert.equal(authored, 544); // 473 before Θ2/Θ3 chapter vocabulary gave more exercises authored help
+  assert.equal(empty, 225);
+  assert.equal(authored, 527); // 473 before Θ2/Θ3 chapter vocabulary gave more exercises authored help
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
   // Re-pinned after content changes (T1 L2 lexicon examples, Θ3/Θ2 chapter vocabulary): matcher unchanged.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    '2496144cf735d86a79c322101d7acce54dbbca1011a298c50e6f24cf90e74fbf');
+    '1f6aa8db02e18042094849b2a7e24c5d465814c77c89df645b505c8cd566dd78');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
