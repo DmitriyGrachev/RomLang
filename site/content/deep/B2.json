@@ -1046,6 +1046,7 @@
         },
         {
           "prompt": "Unde era registrul?",
+          "frames": ["Registrul era {}."],
           "answers": [
             "în sala de ședințe"
           ],

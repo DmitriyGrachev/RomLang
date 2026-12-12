@@ -19,6 +19,14 @@ export type StudyRubric = {key:string;label:string;description:string};
 export type WritingSource = {
  title:string; author:string; text?:string; headers?:string[]; rows?:string[][]; url?:string;
 };
+export type ListeningQuestion = {
+ prompt: string;
+ answers: string[];
+ explanation: string;
+ frames?: string[];
+ format?: 'short';
+};
+
 export type DeepChapter = {
  id:string;level:StudyLevel;strand:string;title:string;summary:string;
  prerequisites:string[];legacyLessonIds:string[];academyIds:string[];
@@ -35,7 +43,7 @@ export type DeepChapter = {
    sources?:WritingSource[];transferSources?:WritingSource[];transferPlan?:string[];transferRubric?:StudyRubric[];transferTargetWords?:[number,number]};
  ruleReferences?:{title:string;url:string;note:string}[];
  speaking:{prompt:string;followUps:string[];rubric:StudyRubric[]};
- listening:{title:string;script:string;transferScript:string;questions:{prompt:string;answers:string[];explanation:string}[];transferQuestions:{prompt:string;answers:string[];explanation:string}[]};
+ listening:{title:string;script:string;transferScript:string;questions:ListeningQuestion[];transferQuestions:ListeningQuestion[]};
  sourceIds:string[];
 };
 export type StudyIssue={category:'spelling'|'form'|'syntax'|'vocabulary'|'cohesion'|'register';fragment:string;correction:string;why:string};
