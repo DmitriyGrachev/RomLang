@@ -37293,9 +37293,10 @@
         "prompt": "Вставьте только пропущенный фрагмент: Nu se precizează ___ datele sunt complete.",
         "context": "Не уточняется, полны ли данные",
         "answers": [
-          "dacă"
+          "dacă",
+          "de"
         ],
-        "explanation": "Dacă вводит косвенный вопрос о том, полны ли данные: datele sunt complete? Говорящий сообщает, что этот вопрос оставлен без уточнения, поэтому сама полнота остаётся неизвестной.",
+        "explanation": "Dacă вводит косвенный вопрос о том, полны ли данные: datele sunt complete? Говорящий сообщает, что этот вопрос оставлен без уточнения, поэтому сама полнота остаётся неизвестной. В разговорной речи тот же косвенный вопрос можно ввести союзом de.",
         "hint": "Выясните, какой вопрос скрыт в конце. На него можно ответить «да» или «нет»."
       },
       {
@@ -37422,7 +37423,7 @@
         "familyId": "G.B2.26.control.mechanism1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Передайте предварительную оценку источника. Поставьте document в определённой форме после предлога. Conform ___, lucrările ar putea dura o lună.",
+        "prompt": "Передайте предварительную оценку источника. Поставьте document в определённой форме после предлога. Впишите только пропущенный фрагмент. Conform ___, lucrările ar putea dura o lună.",
         "answers": [
           "documentului"
         ],
@@ -37435,7 +37436,7 @@
         "familyId": "G.B2.26.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Авторы сходятся в оценке цены. Согласуйте сказуемое. Estimările celor doi experți «coincide» doar în privința prețului.",
+        "prompt": "Авторы сходятся в оценке цены. Согласуйте сказуемое. Впишите только замену выделенного фрагмента. Estimările celor doi experți «coincide» doar în privința prețului.",
         "answers": [
           "coincid"
         ],
@@ -37624,7 +37625,7 @@
         "familyId": "G.B2.26.control.new-context-3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Источник называет победителей, но число заявок неизвестно. Вставьте вопросительное слово. Organizatorii nu spun ___ cereri au primit.",
+        "prompt": "Источник называет победителей, но число заявок неизвестно. Вставьте вопросительное слово. Впишите только пропущенный фрагмент. Organizatorii nu spun ___ cereri au primit.",
         "answers": [
           "câte"
         ],
@@ -37668,7 +37669,7 @@
         "familyId": "G.B2.26.retention.new-context-3",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Обе сводки умалчивают о месте аварии. Вставьте a indica с нужным отрицанием в prezent. Niciunul dintre buletine ___ locul accidentului.",
+        "prompt": "Обе сводки умалчивают о месте аварии. Вставьте a indica с нужным отрицанием в prezent. Впишите только пропущенный фрагмент. Niciunul dintre buletine ___ locul accidentului.",
         "answers": [
           "nu indică"
         ],
@@ -37677,7 +37678,7 @@
       }
     ],
     "writing": {
-      "prompt": "Redactați cu propriile cuvinte o sinteză pentru coordonatorul bibliotecii din cartier. Puneți în legătură rezultatele anchetei și misiunea bibliotecii, precizând sursa fiecărei idei. Propuneți o acțiune locală și explicați ce nu se poate deduce despre publicul ei.",
+      "prompt": "Redactați cu propriile cuvinte o sinteză pentru coordonatorul bibliotecii din cartier. Puneți în legătură rezultatele anchetei și misiunea bibliotecii, precizând sursa fiecărei idei. Propuneți o acțiune locală și explicați ce nu se poate deduce din anchetă despre frecventarea bibliotecii din cartier.",
       "transferPrompt": "Pregătiți pentru Ana Pop, coordonatoarea grădinii comunitare, o sinteză în cuvinte proprii, fără a copia fraze. Ajutați-o să decidă cum să împartă parcelele. Prezentați poziția fiecărui grup, arătați ce au în comun și unde se despart. Explicați ce nu se poate deduce din mesaje și propuneți o verificare înainte de decizie.",
       "targetWords": [
         180,
@@ -38960,7 +38961,7 @@
         "familyId": "G.B2.27.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Вы помогли соседке донести покупки. Вставьте причастие от a ajuta в perfect compus. Am ___-o pe vecină să ducă sacoșele până la lift.",
+        "prompt": "Вы помогли соседке донести покупки. Вставьте причастие от a ajuta в perfect compus. Впишите только пропущенный фрагмент. Am ___-o pe vecină să ducă sacoșele până la lift.",
         "answers": [
           "ajutat"
         ],
@@ -38986,7 +38987,7 @@
         "familyId": "G.B2.27.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Назовите результат работы студии с помощью причастия от a realiza. Documentarul a fost ___ de o echipă din Iași.",
+        "prompt": "Назовите результат работы студии с помощью причастия от a realiza. Впишите только пропущенный фрагмент. Documentarul a fost ___ de o echipă din Iași.",
         "answers": [
           "realizat"
         ],
@@ -39041,7 +39042,7 @@
         "familyId": "G.B2.27.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Запросите точное время прибытия вместо требования гарантировать его. Поставьте a preciza с союзом для адресата на «вы». Vă rog ___ ora sosirii.",
+        "prompt": "Запросите точное время прибытия вместо требования гарантировать его. Поставьте a preciza с союзом для адресата на «вы». Впишите только пропущенный фрагмент. Vă rog ___ ora sosirii.",
         "answers": [
           "să precizați"
         ],
@@ -40496,7 +40497,7 @@
         "familyId": "G.B2.28.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Смены в пекарне распределяют заново. Образуйте от organizare одно слово со значением повторного действия. Brutăria pregătește o ___ a turelor.",
+        "prompt": "Смены в пекарне распределяют заново. Образуйте от organizare одно слово со значением повторного действия. Впишите только пропущенный фрагмент. Brutăria pregătește o ___ a turelor.",
         "answers": [
           "reorganizare"
         ],
@@ -40725,7 +40726,7 @@
         "familyId": "G.B2.28.retention.new-context-2",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Клиент просит уточнить один термин. Образуйте от a clarifica название действия с определённым артиклем. Clientul cere ___ termenului tehnic.",
+        "prompt": "Клиент просит уточнить один термин. Образуйте от a clarifica название действия с определённым артиклем. Впишите только пропущенный фрагмент. Clientul cere ___ termenului tehnic.",
         "answers": [
           "clarificarea"
         ],
@@ -40738,7 +40739,7 @@
         "familyId": "G.B2.28.retention.new-context-3",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "В анкете пропущен адрес. Образуйте от complet слово с приставкой отрицания. Formularul este ___.",
+        "prompt": "В анкете пропущен адрес. Образуйте от complet слово с приставкой отрицания. Впишите только пропущенный фрагмент. Formularul este ___.",
         "answers": [
           "incomplet",
           "necomplet"
@@ -41785,9 +41786,10 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Vreau să «iau» o întrebare.",
         "context": "Хочу задать вопрос",
         "answers": [
-          "pun"
+          "pun",
+          "adresez"
         ],
-        "explanation": "В Vreau să pun o întrebare нужен a pune, который передаёт постановку вопроса. Iau стоит в том же лице, но сочетается, например, с decizie, когда решение принимают.",
+        "explanation": "Задать вопрос можно двумя способами. В сочетаниях a pune o întrebare и a adresa o întrebare после vreau să нужны формы первого лица pun и adresez соответственно. Iau подходит для другого действия, например iau o decizie.",
         "hint": "Найдите пару существительного «вопрос» с глаголом, который означает «задаю» в этом сочетании."
       },
       {
@@ -41814,9 +41816,10 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Am «luat» o greșeală.",
         "context": "Я совершил ошибку",
         "answers": [
-          "făcut"
+          "făcut",
+          "comis"
         ],
-        "explanation": "Am făcut o greșeală обозначает совершённую ошибку, а făcut — причастие a face. Luat подходит, например, когда скажут Am luat măsuri о предпринятых мерах.",
+        "explanation": "По-румынски «я совершил ошибку» можно передать как Am făcut o greșeală или Am comis o greșeală. После am ставим причастие глагола a face или a comite. Luat подходит для другого сочетания, например Am luat măsuri.",
         "hint": "Восстановите нейтральное сочетание для совершённой ошибки и поставьте его в прошедшем."
       },
       {
@@ -41912,9 +41915,10 @@
         "prompt": "Вставьте только пропущенный фрагмент: Am ___ măsuri.",
         "context": "Мы приняли меры",
         "answers": [
-          "luat"
+          "luat",
+          "adoptat"
         ],
-        "explanation": "В Am luat măsuri причастие luat обозначает, что меры предприняты самим действующим лицом. Сочетание a lua măsuri целиком соответствует русскому «принять меры».",
+        "explanation": "В Am luat măsuri причастие luat обозначает, что меры предприняты самим действующим лицом. Сочетание a lua măsuri целиком соответствует русскому «принять меры». В официальном сообщении о принятых мерах также можно сказать Am adoptat măsuri.",
         "hint": "Вспомните сочетание для предпринятых мер и форму смыслового глагола после am."
       },
       {
@@ -41926,9 +41930,10 @@
         "prompt": "Приведите выделенный фрагмент к указанному смыслу и конструкции. Ответ — только замена: Am «primit» măsuri.",
         "context": "Мы приняли меры",
         "answers": [
-          "luat"
+          "luat",
+          "adoptat"
         ],
-        "explanation": "Am luat măsuri означает, что мы предприняли меры. Primit подходит для получения извне, например Am primit un răspuns. Для действия с măsuri в задании требуется luat.",
+        "explanation": "Am luat măsuri означает, что мы предприняли меры. Primit подходит для получения извне, например Am primit un răspuns. В официальном сообщении о принятых мерах также можно сказать Am adoptat măsuri.",
         "hint": "Здесь меры принимают как собственные действия. Подберите форму для составного прошедшего."
       },
       {
@@ -42040,7 +42045,7 @@
         "familyId": "G.B2.29.control.mechanism2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Уделите внимание деталям договора. Поставьте detalii в определённой форме нужного падежа. Avocatul acordă o atenție deosebită ___ contractului.",
+        "prompt": "Уделите внимание деталям договора. Поставьте detalii в определённой форме нужного падежа. Впишите только пропущенный фрагмент. Avocatul acordă o atenție deosebită ___ contractului.",
         "answers": [
           "detaliilor"
         ],
@@ -42092,7 +42097,7 @@
         "familyId": "G.B2.29.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Назовите ответственного за хранение ключей через a purta в prezent. Administratorul ___ răspunderea pentru chei.",
+        "prompt": "Назовите ответственного за хранение ключей через a purta в prezent. Впишите только пропущенный фрагмент. Administratorul ___ răspunderea pentru chei.",
         "answers": [
           "poartă"
         ],
@@ -42125,9 +42130,11 @@
           "Asigurăm",
           "Noi oferim",
           "Noi acordăm",
-          "Noi asigurăm"
+          "Noi asigurăm",
+          "Dăm",
+          "Noi dăm"
         ],
-        "explanation": "Сообщение исходит от представителей фонда, поэтому используется первое лицо множественного числа oferim. Сочетание a oferi sprijin присоединяет получателей помощи в дательном падеже familiilor.",
+        "explanation": "От лица фонда говорим в первом лице множественного числа. В сочетаниях oferim sprijin, acordăm sprijin, asigurăm sprijin и dăm sprijin получателя помощи ставим в дательном падеже (familiilor). Подлежащее noi можно опустить.",
         "hint": "Говорите от лица noi, сохраняя значение «оказывать поддержку»."
       },
       {
@@ -42139,9 +42146,10 @@
         "prompt": "Вернитесь к правилу без подсказок и дополните: ___ o prioritate.",
         "context": "Мы устанавливаем приоритет. Используйте a stabili, noi, prezent.",
         "answers": [
-          "Stabilim"
+          "Stabilim",
+          "Noi stabilim"
         ],
-        "explanation": "Stabilim o prioritate означает, что мы определяем, чему придать первостепенное значение. При noi a stabili в настоящем принимает форму stabilim, с которой и строится сочетание.",
+        "explanation": "Stabilim o prioritate означает, что мы определяем, чему придать первостепенное значение. При noi a stabili в настоящем принимает форму stabilim, с которой и строится сочетание. Подлежащее noi можно назвать или опустить.",
         "hint": "Используйте указанный в условии глагол в настоящем времени первого лица множественного числа."
       },
       {
@@ -43263,6 +43271,7 @@
         "context": "С 20 до 30",
         "answers": [
           "50%",
+          "50 %",
           "cincizeci la sută"
         ],
         "explanation": "Сначала получаем прибавку 30 − 20 = 10. От исходных 20 это половина, то есть 50%. После o creștere de ставим именно долю прибавки от исходной величины.",
@@ -43278,6 +43287,7 @@
         "context": "С 20 до 30",
         "answers": [
           "50%",
+          "50 %",
           "cincizeci la sută"
         ],
         "explanation": "10% в исходной фразе смешивает абсолютную прибавку с относительной. Прибавилось 10 единиц из расчёта на исходные 20. Поэтому относительный рост равен 10 ÷ 20 × 100% = 50%.",
@@ -43455,7 +43465,7 @@
         "familyId": "G.B2.30.control.mechanism2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Бюджет вырос с одного до трёх миллиардов леев. Заполните единицу так, чтобы сохранить величину прироста. Bugetul a crescut cu două mii de ___ de lei.",
+        "prompt": "Бюджет вырос с одного до трёх миллиардов леев. Заполните единицу так, чтобы сохранить величину прироста. Впишите только пропущенный фрагмент. Bugetul a crescut cu două mii de ___ de lei.",
         "answers": [
           "milioane"
         ],
@@ -43550,7 +43560,7 @@
         "familyId": "G.B2.30.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "За год число заявок выросло с 150 до 300. Исправьте оценку роста «50%». Впишите только замену по-румынски словами через la sută или цифрами со знаком процента.\nO creștere de ___.",
+        "prompt": "За год число заявок выросло с 150 до 300. Исправьте оценку роста «50%». Впишите только замену. Напишите процент словами через la sută или целым числом без десятичной части со знаком процента.\nO creștere de ___.",
         "answers": [
           "100%",
           "o sută la sută",
@@ -43608,7 +43618,7 @@
         "familyId": "G.B2.30.retention.mechanism2",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "В первой группе доля пропусков была 16%, во второй 8%. Вставьте выражение «уменьшилась вдвое» в perfect compus. De la prima grupă la a doua, ponderea absențelor ___.",
+        "prompt": "В первой группе доля пропусков была 16%, во второй 8%. Вставьте выражение «уменьшилась вдвое» в perfect compus. Используйте a se înjumătăți или оборот с jumătate и одним из глаголов a scădea, a se reduce, a se diminua, a se micșora. De la prima grupă la a doua, ponderea absențelor ___.",
         "answers": [
           "s-a înjumătățit",
           "s-a redus la jumătate",
@@ -43616,9 +43626,11 @@
           "a scăzut la jumătate",
           "a scăzut cu jumătate",
           "s-a diminuat la jumătate",
-          "s-a diminuat cu jumătate"
+          "s-a diminuat cu jumătate",
+          "s-a micșorat la jumătate",
+          "s-a micșorat cu jumătate"
         ],
-        "explanation": "Восемь составляет половину шестнадцати. Поэтому можно сказать s-a înjumătățit. С глаголами a scădea, a se reduce и a se diminua оборот la jumătate указывает итоговую долю от исходной величины, а cu jumătate показывает, на сколько она уменьшилась.",
+        "explanation": "Восемь составляет половину шестнадцати. Поэтому можно сказать s-a înjumătățit. С глаголами a scădea, a se reduce, a se diminua и a se micșora оборот la jumătate указывает итоговую долю от исходной величины, а cu jumătate показывает, на сколько она уменьшилась.",
         "hint": "Сопоставьте доли как отношение, а не только как разность."
       },
       {
@@ -43698,7 +43710,7 @@
         "familyId": "G.B2.30.retention.new-context-3",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "В пути около 30 минут, строго больше 20 и строго меньше 40. Укажите три оценки в минутах словами в этом порядке, через запятую с пробелом. Перед каждым числом нужно одно слово. Единицы не пишите. Durata în minute — ___.",
+        "prompt": "В пути около 30 минут, строго больше 20 и строго меньше 40. Укажите три оценки в минутах словами в этом порядке, через запятую с пробелом. Перед каждым числом нужно одно слово. Единицы не пишите. Впишите только пропущенный фрагмент. Durata în minute — ___.",
         "answers": [
           "aproximativ treizeci, peste douăzeci, sub patruzeci",
           "circa treizeci, peste douăzeci, sub patruzeci",
@@ -44928,7 +44940,7 @@
         "familyId": "G.B2.31.control.mechanism1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Укажите, что свет помогает создать тревожное настроение. Вставьте предлог. Lumina rece contribuie ___ crearea unei atmosfere de neliniște.",
+        "prompt": "Укажите, что свет помогает создать тревожное настроение. Вставьте предлог. Впишите только пропущенный фрагмент. Lumina rece contribuie ___ crearea unei atmosfere de neliniște.",
         "answers": [
           "la"
         ],
@@ -44954,7 +44966,7 @@
         "familyId": "G.B2.31.control.mechanism1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Передайте наблюдение о цвете, поставив причастие от a folosi. Culoarea roșie este ___ numai în scenele de vis.",
+        "prompt": "Передайте наблюдение о цвете, поставив причастие от a folosi. Впишите только пропущенный фрагмент. Culoarea roșie este ___ numai în scenele de vis.",
         "answers": [
           "folosită"
         ],
@@ -44981,7 +44993,7 @@
         "familyId": "G.B2.31.control.mechanism1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Повторяющийся образ даёт опору толкованию. Поставьте глагол из семьи существительного susținere в prezent. Imaginea podului ___ interpretarea finalului ca o împăcare.",
+        "prompt": "Повторяющийся образ подкрепляет толкование. Измените выделенный глагол с perfect compus на prezent. Впишите только замену. Imaginea podului «a susținut» interpretarea finalului ca o împăcare.",
         "answers": [
           "susține"
         ],
@@ -45083,7 +45095,7 @@
         "familyId": "G.B2.31.control.new-context-2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Для беседы со школьниками вы предложили бы позвонить актрисе. Дополните фразу «Я бы ей позвонил» с a suna в condițional prezent, eu, повторив вынесенный объект клитикой. Pe actriță ___ pentru un interviu.",
+        "prompt": "Вы бы позвонили актрисе, чтобы взять интервью. Используйте a suna в condițional prezent для eu. Впишите только пропущенную группу с клитикой, без подлежащего. Pe actriță ___ pentru un interviu.",
         "answers": [
           "aș suna-o"
         ],
@@ -45131,7 +45143,7 @@
         "familyId": "G.B2.31.retention.new-context-2",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Вы предложили бы этот роман читателям, интересующимся историей. Вставьте a propune в condițional prezent для eu с клитикой вынесенного объекта. Romanul acesta ___ cititorilor interesați de istorie.",
+        "prompt": "Вы предложили бы этот роман читателям, интересующимся историей. Используйте a propune в condițional prezent для eu. Впишите только пропущенную группу с клитикой, без подлежащего. Romanul acesta ___ cititorilor interesați de istorie.",
         "answers": [
           "l-aș propune"
         ],
@@ -45144,7 +45156,7 @@
         "familyId": "G.B2.31.retention.new-context-3",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Один критик хвалит музыку, второй недоволен монтажом. Оба суждения могут быть верны. Согласуйте compatibil с подлежащим. Cele două aprecieri sunt ___ fiindcă vizează aspecte diferite.",
+        "prompt": "Один критик хвалит музыку, второй недоволен монтажом. Оба суждения могут быть верны. Согласуйте compatibil с подлежащим. Впишите только пропущенный фрагмент. Cele două aprecieri sunt ___ fiindcă vizează aspecte diferite.",
         "answers": [
           "compatibile"
         ],
@@ -46329,9 +46341,10 @@
         "prompt": "Вставьте только пропущенный фрагмент: Nu știm ___ efectul se menține.",
         "context": "Мы не знаем, сохраняется ли эффект",
         "answers": [
-          "dacă"
+          "dacă",
+          "de"
         ],
-        "explanation": "Dacă здесь переводится русским «ли»: мы не знаем, сохраняется ли эффект. Выбор союза определяется открытым вопросом о длительности эффекта.",
+        "explanation": "Dacă здесь переводится русским «ли»: мы не знаем, сохраняется ли эффект. Выбор союза определяется открытым вопросом о длительности эффекта. В разговорной речи тот же косвенный вопрос можно ввести союзом de.",
         "hint": "После «мы не знаем» поставьте связку для скрытого вопроса, допускающего ответы «да» и «нет»."
       },
       {
@@ -46402,7 +46415,7 @@
         "familyId": "G.B2.32.control.mechanism1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Сообщите в пассиве, что анкеты проанализировали до встречи. Вставьте причастие от a analiza. Fișele au fost ___ înainte de ședință.",
+        "prompt": "Сообщите в пассиве, что анкеты проанализировали до встречи. Вставьте причастие от a analiza. Впишите только пропущенный фрагмент. Fișele au fost ___ înainte de ședință.",
         "answers": [
           "analizate"
         ],
@@ -46421,9 +46434,10 @@
           "Cu toate că",
           "În ciuda faptului că",
           "În pofida faptului că",
-          "Chiar dacă"
+          "Chiar dacă",
+          "Măcar că"
         ],
-        "explanation": "Дождь мог помешать подсчёту, однако волонтёры его продолжили. Уступку передают deși, cu toate că, chiar dacă и обороты în ciuda faptului că и în pofida faptului că. Форма ploua сохраняется, поскольку речь идёт о реальном препятствии.",
+        "explanation": "Дождь мог помешать подсчёту, однако волонтёры его продолжили. Уступку передают deși, cu toate că, chiar dacă, măcar că и обороты în ciuda faptului că и în pofida faptului că. Форма ploua сохраняется, поскольку речь идёт о реальном препятствии.",
         "hint": "Что происходило вопреки погоде?"
       },
       {
@@ -46432,7 +46446,7 @@
         "familyId": "G.B2.32.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Предложите совместное сравнение карт. Поставьте a compara для noi с союзом. Înainte de vizită, vă propun ___ hărțile cartierului.",
+        "prompt": "Предложите совместное сравнение карт. Поставьте a compara для noi с союзом. Впишите только пропущенный фрагмент. Înainte de vizită, vă propun ___ hărțile cartierului.",
         "answers": [
           "să comparăm"
         ],
@@ -46458,7 +46472,7 @@
         "familyId": "G.B2.32.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "В материалах две фотографии. Вставьте «обе» в нужной форме. ___ fotografii arată podul înainte de renovare.",
+        "prompt": "В материалах две фотографии. Вставьте «обе» в нужной форме. Впишите только пропущенный фрагмент. ___ fotografii arată podul înainte de renovare.",
         "answers": [
           "Ambele"
         ],
@@ -46484,11 +46498,11 @@
         "familyId": "G.B2.32.control.mechanism2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Попросите коллегу на «вы» прислать вам план зала. Замените план и получателя клитиками при a trimite. Впишите продолжение Aș dori ___ azi. Получатель — я, план — planul.",
+        "prompt": "Попросите коллегу на «вы» показать нам план (planul). Замените оба дополнения клитиками при a arăta. Впишите только пропущенный фрагмент. Am dori ___ azi.",
         "answers": [
-          "să mi-l trimiteți"
+          "să ni-l arătați"
         ],
-        "explanation": "Получателя первого лица обозначает mi-, а план повторяет -l. После să группа mi-l ставится перед формой trimiteți. Обращение на «вы» сохраняется, хотя план нужен одному человеку.",
+        "explanation": "В группе ni-l форма ni обозначает получателей («нам»), а -l заменяет planul. После să обе клитики стоят перед глаголом. При обращении на «вы» получается să ni-l arătați.",
         "hint": "Поставьте адресата перед прямым объектом и выберите позицию группы после союза."
       },
       {
@@ -46497,11 +46511,11 @@
         "familyId": "G.B2.32.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Вежливо запретите посылать вам договор без подписи. Исправьте порядок слов в «Nu trimiteți-mi-l» fără semnătură! Договор обозначен словом contractul. Впишите только замену выделенного фрагмента.",
+        "prompt": "Попросите собеседника на «вы» не отправлять нам заявку (cererea) без подписи. Исправьте порядок слов, сохранив форму expediați. Впишите только замену выделенного фрагмента. «Nu expediați-ne-o» fără semnătură!",
         "answers": [
-          "Nu mi-l trimiteți"
+          "Nu ne-o expediați"
         ],
-        "explanation": "При отрицательном приказе группа mi-l переходит перед личной формой глагола и следует сразу за nu. Внутри группы сохраняется порядок получателя и прямого объекта contractul.",
+        "explanation": "При запрете обе клитики стоят после nu перед глаголом expediați. Сначала идёт ne («нам»), затем -o вместо cererea. Получается Nu ne-o expediați fără semnătură!",
         "hint": "Чем отличается позиция местоимений при запрете от утвердительного приказа?"
       },
       {
@@ -46573,7 +46587,7 @@
         "familyId": "G.B2.32.control.new-context-1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Архив мог исчезнуть во время переезда. Дополните фразу формой a dispărea в conjunctiv perfect вместе с союзом. E posibil ca arhiva ___ în timpul mutării.",
+        "prompt": "Архив мог исчезнуть во время переезда. Используйте a dispărea в conjunctiv perfect. Впишите только пропущенный фрагмент вместе с союзом. E posibil ca arhiva ___ în timpul mutării.",
         "answers": [
           "să fi dispărut"
         ],
@@ -46622,7 +46636,7 @@
         "familyId": "G.B2.32.retention.new-context-1",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Объедините события. Сначала мы приняли решение, позже началась дискуссия. Передайте первое событие через a decide в mai-mult-ca-perfect, noi, по письменной норме главы. Când a început dezbaterea, noi ___ deja.",
+        "prompt": "Объедините события. Сначала мы приняли решение, позже началась дискуссия. Передайте первое событие через a decide в mai-mult-ca-perfect, noi, по письменной норме главы. Впишите только пропущенный фрагмент. Când a început dezbaterea, noi ___ deja.",
         "answers": [
           "deciseserăm"
         ],
@@ -46635,7 +46649,7 @@
         "familyId": "G.B2.32.retention.new-context-2",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Директор вручила нам грамоту. Замените оба дополнения краткими местоимениями и запишите только сказуемое в perfect compus. Directoarea ___ ieri. Глагол a înmâna, грамота — diploma.",
+        "prompt": "Директор вручила нам грамоту. Глагол a înmâna, грамота — diploma. Замените оба дополнения краткими местоимениями. Впишите только пропущенный фрагмент в perfect compus. Directoarea ___ ieri.",
         "answers": [
           "ne-a înmânat-o"
         ],
@@ -46648,7 +46662,7 @@
         "familyId": "G.B2.32.retention.new-context-3",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "В отчёте указана только дата начала. Запросите недостающую длительность, вставив одно вопросительное слово «сколько». Raportul nu arată ___ durează reparația. Vom cere un calendar detaliat.",
+        "prompt": "В отчёте указана только дата начала. Запросите недостающую длительность, вставив одно вопросительное слово «сколько». Впишите только пропущенный фрагмент. Raportul nu arată ___ durează reparația. Vom cere un calendar detaliat.",
         "answers": [
           "cât"
         ],
@@ -46738,7 +46752,7 @@
         {
           "title": "Consultație la centrul de limbi · transcriere",
           "author": "Redacția cursului · document de lucru fictiv",
-          "text": "Client: „Înțeleg cifrele dintr-un tabel, dar când le scriu confund procentul cu punctul procentual. În ședințe nu știu dacă ideea a venit de la colegi sau dacă era deja în raport.” Tutor: „Avem două întâlniri și putem verifica separat o notă scrisă și un rezumat oral. Data următoare veți primi un tabel și o discuție noi.”"
+          "text": "Client: „Înțeleg cifrele dintr-un tabel, dar când le scriu confund procentul cu punctul procentual. În ședințe nu știu dacă ideea a venit de la colegi sau dacă era deja în raport.” Tutor: „Avem două întâlniri și putem verifica separat o notă scrisă și un rezumat oral. Data viitoare veți lucra cu un tabel nou și veți asculta o altă discuție.”"
         }
       ]
     },
