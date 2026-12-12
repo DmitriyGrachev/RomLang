@@ -47785,6 +47785,202 @@
       "source": "content/deep/B1.json"
     },
     {
+      "word": "același",
+      "ru": "тот же самый",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "aceeași",
+      "ru": "та же самая",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "aceiași",
+      "ru": "те же самые, мужской род",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "aceleași",
+      "ru": "те же самые, женский и средний род",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "celălalt",
+      "ru": "другой из двух",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "cealaltă",
+      "ru": "другая из двух",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ceilalți",
+      "ru": "остальные, мужской род",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "celelalte",
+      "ru": "остальные, женский и средний род",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "oricine",
+      "ru": "кто угодно",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "orice",
+      "ru": "что угодно, любой",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "cine",
+      "ru": "кто, тот, кто",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ieșire",
+      "ru": "выход",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "raft",
+      "ru": "полка",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "ședință",
+      "ru": "собрание",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "traseu",
+      "ru": "маршрут",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "dulap",
+      "ru": "шкаф",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "redacție",
+      "ru": "редакция",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "creioane",
+      "ru": "карандаши",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "pod",
+      "ru": "мост",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "dinspre",
+      "ru": "со стороны",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "poartă",
+      "ru": "ворота",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "zid",
+      "ru": "стена",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "mănuși",
+      "ru": "перчатки",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "cursă",
+      "ru": "забег",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "fotbaliști",
+      "ru": "футболисты",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "participare",
+      "ru": "участие",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "învățător",
+      "ru": "учитель начальных классов",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "fermă",
+      "ru": "ферма",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
       "word": "că",
       "ru": "что",
       "note": "Вводит сообщение о факте или мысли.",
@@ -116594,6 +116790,237 @@
       "ru": "длиться",
       "note": "",
       "scope": "G.B1.15",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Avem același profesor.",
+      "ru": "У нас один и тот же преподаватель.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Jucăm cu aceiași băieți.",
+      "ru": "Мы играем с теми же мальчиками.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Una dintre ferestre e deschisă. Cealaltă e închisă.",
+      "ru": "Одно из окон открыто. Другое закрыто.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Un bilet e pentru tata. Celelalte sunt pentru noi.",
+      "ru": "Один билет для папы. Остальные для нас.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Oricine poate pune o întrebare.",
+      "ru": "Любой может задать вопрос.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Ia oricare dintre pixuri.",
+      "ru": "Возьми любую из ручек.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Aici putem discuta despre orice.",
+      "ru": "Здесь можно говорить о чём угодно.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Cine gătește alege meniul.",
+      "ru": "Кто готовит, тот выбирает меню.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am notat tot ce ai spus.",
+      "ru": "Я записал всё, что ты сказал.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Cel care are cheia deschide ușa.",
+      "ru": "Тот, у кого ключ, открывает дверь.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Cele care cântă stau în față.",
+      "ru": "Те, кто поёт, стоят впереди.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Le răspund celor care întreabă.",
+      "ru": "Я отвечаю тем, кто спрашивает.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Cei care au timp ne ajută.",
+      "ru": "Те, у кого есть время, нам помогают.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Lucrăm în aceeași sală, la aceleași mese.",
+      "ru": "Мы работаем в том же зале, за теми же столами.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Oricare dintre aceste două camere este liberă.",
+      "ru": "Свободна любая из этих двух комнат.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "A venit cineva.",
+      "ru": "Кто-то пришёл.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Alege ceva.",
+      "ru": "Выбери что-нибудь.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Întreb cine rămâne.",
+      "ru": "Я спрашиваю, кто остаётся.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "Am citit tot ce mi-ai trimis.",
+      "ru": "Я прочитал всё, что ты мне прислал.",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "oricare dintre",
+      "ru": "любой из",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "tot ce",
+      "ru": "всё, что",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "celor care",
+      "ru": "тем, кто",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a confirma",
+      "ru": "подтверждать",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a stinge",
+      "ru": "выключать, гасить",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a uda",
+      "ru": "поливать",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "la umbră",
+      "ru": "в тени",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a spăla vasele",
+      "ru": "мыть посуду",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a aduna",
+      "ru": "собирать",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a cădea",
+      "ru": "падать",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a se trezi",
+      "ru": "просыпаться",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a surprinde",
+      "ru": "удивлять",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a planta",
+      "ru": "сажать растения",
+      "note": "",
+      "scope": "G.B1.29",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "a desena",
+      "ru": "рисовать",
+      "note": "",
+      "scope": "G.B1.29",
       "source": "content/deep/B1.json"
     },
     {

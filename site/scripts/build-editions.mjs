@@ -75,6 +75,11 @@ for (const chapter of chapters()) {
     ids[item.id] = {published: gradingKey(entry.published), base: gradingKey(entry.base)};
   }
 
+  // A new chapter needs null exercise keys above, but has no earlier work to archive.
+  if (!original && !local) {
+    index[chapter.id] = ids;
+    continue;
+  }
   for (const scenario of ['main', 'transfer', 'speaking']) {
     const task = value => scenario === 'speaking' ? value.speaking : writingAssignment(value, scenario);
     const previous = task(original);

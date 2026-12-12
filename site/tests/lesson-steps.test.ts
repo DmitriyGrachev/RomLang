@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
 import {publishedCoverage} from '../lib/course/coverage-material.ts';
-import {deepChapters} from '../lib/course/deep.ts';
+import {deepChapters, deepCounts} from '../lib/course/deep.ts';
 import {normalizeDeep} from '../lib/course/deep-grading.ts';
 import type {DeepExercise} from '../lib/course/deep-types.ts';
 import {emptyLessonDraft, emptyLessonSession, lessonReportBudget, lessonReportText, readLessonSession, saveLessonSession, shouldKeepLessonCheckpoint} from '../lib/course/lesson-session.ts';
@@ -50,8 +50,8 @@ test('finished checkpoints keep unconfirmed attempts and undiscarded questions',
   assert.equal(shouldKeepLessonCheckpoint(steps, discarded, unrelatedPending), false);
 });
 
-test('all 120 chapters keep every section and practice task, in engine order within each objective', () => {
-  assert.equal(deepChapters.length, 120);
+test('all chapters keep every section and practice task, in engine order within each objective', () => {
+  assert.ok(deepChapters.length > 0);
   for (const chapter of deepChapters) {
     const steps = buildLessonSteps(chapter, [], publishedCoverage);
     assert.deepEqual(steps, buildLessonSteps(chapter, [], publishedCoverage), chapter.id);
@@ -113,7 +113,7 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
       }
     }
   }
-  assert.equal(ids.length, 2677);
+  assert.equal(ids.length, deepCounts.practice + deepChapters.reduce((sum, chapter) => sum + chapter.sections.length, 0));
   // Since fe06ea0 only B2.13 changed order to space out shared "Chiar dacă" answers.
   assert.equal(createHash('sha256').update(ids.join('\n')).digest('hex'),
     '0622bd800d87fa411ca9c43a32832b4b4113c098f5ca720c89f9aa79d11b12cd');

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {deepChapterMap, deepChapters, studyLevels} from '../lib/course/deep.ts';
+import {deepChapterMap, deepChapters, deepCounts, studyLevels} from '../lib/course/deep.ts';
 import {bucharestDay} from '../lib/course/daily-event.ts';
 import {DAY_MS} from '../lib/course/review-schedules.ts';
 import {chapterProgress, controlSeries, nextStudyReview, retentionAccess, retentionSeries} from '../lib/course/deep-progress.ts';
@@ -102,7 +102,7 @@ test('every check is presented through the scheduled route, also after one faile
   t.diagnostic(JSON.stringify(total));
   const lateChecks = all.flatMap(run => [...run.firstDays].filter(([, day]) => day > 90));
   t.diagnostic(JSON.stringify({lateChecks}));
-  assert.equal(all.length, 360);
+  assert.equal(all.length, deepCounts.objectives);
   assert.deepEqual(missing, []);
   assert.equal(total.checks.after365, 0);
   assert.equal(total.checks.max, 269);

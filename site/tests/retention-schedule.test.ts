@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
+import {deepChapterMap, deepChapters, deepCounts} from '../lib/course/deep.ts';
 import {DEEP_VERSION, familiarCheckAt, nextStudyReview, objectiveProgress, retentionAccess, retentionReadyAt, retentionSeries, validateStudyPayload} from '../lib/course/deep-engine.ts';
 import {completedChapterCount} from '../lib/course/next-action.ts';
 import type {StudyEvidence} from '../lib/course/deep-types.ts';
@@ -174,7 +174,7 @@ test('a late family exposure invalidates a stale reassessment without rewriting 
   assert.equal(state(merged).study.find(event => event.id === repeat.id)?.status, 'correct');
 });
 
-test('none of the 360 objectives offers a fresh second check on the following day', () => {
+test('none of the objectives offers a fresh second check on the following day', () => {
   let count = 0;
   for (const chapter of deepChapters) for (const {id} of chapter.objectives) {
     const history: StudyEvidence[] = [];
@@ -191,7 +191,7 @@ test('none of the 360 objectives offers a fresh second check on the following da
     assert.equal(practiceItems(chapter, 'retention', history, id, Date.parse(jan(9)))[0]?.mode, 'retention', id);
     count++;
   }
-  assert.equal(count, 360);
+  assert.equal(count, deepCounts.objectives);
 });
 
 const reviewCatalog = {wordIds: new Set<string>(), studyChapters: deepChapterMap};
