@@ -105390,6 +105390,48 @@
       "source": "content/deep/A1.json"
     },
     {
+      "word": "Eu dau un măr.",
+      "ru": "Я даю яблоко.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ana dă o carte.",
+      "ru": "Ана даёт книгу.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Tu stai pe scaun.",
+      "ru": "Ты сидишь на стуле.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Ei stau acasă.",
+      "ru": "Они остаются дома.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Eu mănânc pâine.",
+      "ru": "Я ем хлеб.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
+      "word": "Noi mâncăm mere.",
+      "ru": "Мы едим яблоки.",
+      "note": "",
+      "scope": "G.A1.11",
+      "source": "content/deep/A1.json"
+    },
+    {
       "word": "cu autobuzul",
       "ru": "на автобусе",
       "note": "",
@@ -108652,6 +108694,34 @@
       "source": "content/deep/A2.json"
     },
     {
+      "word": "Mi-a plăcut filmul.",
+      "ru": "Мне понравился фильм.",
+      "note": "",
+      "scope": "G.A2.03",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Mi-au plăcut filmele.",
+      "ru": "Мне понравились фильмы.",
+      "note": "",
+      "scope": "G.A2.03",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "O să-mi placă filmele.",
+      "ru": "Мне понравятся фильмы.",
+      "note": "",
+      "scope": "G.A2.03",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "O să-ți scriu mâine.",
+      "ru": "Я напишу тебе завтра.",
+      "note": "",
+      "scope": "G.A2.03",
+      "source": "content/deep/A2.json"
+    },
+    {
       "word": "a răspunde cuiva",
       "ru": "отвечать кому-либо",
       "note": "",
@@ -110353,6 +110423,27 @@
       "source": "content/deep/A2.json"
     },
     {
+      "word": "Am citit-o ieri.",
+      "ru": "Я прочитал её вчера.",
+      "note": "",
+      "scope": "G.A2.11",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "O voi citi mâine.",
+      "ru": "Я прочитаю её завтра.",
+      "note": "",
+      "scope": "G.A2.11",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "O să o citesc în tren.",
+      "ru": "Я прочитаю её в поезде.",
+      "note": "",
+      "scope": "G.A2.11",
+      "source": "content/deep/A2.json"
+    },
+    {
       "word": "o să",
       "ru": "разговорная модель будущего",
       "note": "Далее следует форма conjunctiv нужного лица.",
@@ -110810,6 +110901,34 @@
     {
       "word": "Ați spus la trei?",
       "ru": "Вы сказали в три?",
+      "note": "",
+      "scope": "G.A2.14",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Ioane, unde ești?",
+      "ru": "Ион, ты где?",
+      "note": "",
+      "scope": "G.A2.14",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Mario, vino aici!",
+      "ru": "Мария, иди сюда!",
+      "note": "",
+      "scope": "G.A2.14",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Mulțumesc, doamnă!",
+      "ru": "Спасибо, госпожа!",
+      "note": "",
+      "scope": "G.A2.14",
+      "source": "content/deep/A2.json"
+    },
+    {
+      "word": "Dragă Ana, cum te simți?",
+      "ru": "Дорогая Ана, как ты себя чувствуешь?",
       "note": "",
       "scope": "G.A2.14",
       "source": "content/deep/A2.json"
