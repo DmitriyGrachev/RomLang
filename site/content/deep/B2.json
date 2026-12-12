@@ -37994,6 +37994,979 @@
     ]
   },
   {
+    "id": "G.B2.38",
+    "level": "B2",
+    "strand": "pragmatics",
+    "sinceSchedulePolicy": 4,
+    "title": "Разговорный подтекст и неожиданный финал",
+    "summary": "Как услышать намёк, объяснить две версии развязки анекдота и различить голоса рассказчика и героя. Оригинальные вымышленные истории редакции RomLang.",
+    "prerequisites": [
+      "G.B2.22"
+    ],
+    "legacyLessonIds": [
+      "B2.15",
+      "B2.16",
+      "B2.27",
+      "B2.28"
+    ],
+    "academyIds": [],
+    "objectives": [
+      {
+        "id": "G.B2.38.o1",
+        "label": "Различить роль частицы и смысл устойчивого оборота по соседним репликам",
+        "skill": "reading"
+      },
+      {
+        "id": "G.B2.38.o2",
+        "label": "Определить возможный намёк или иронию и найти второе прочтение развязки по детали",
+        "skill": "reading"
+      },
+      {
+        "id": "G.B2.38.o3",
+        "label": "Установить, кто рассказывает, чей взгляд передан и какой мотив подтверждает поступок",
+        "skill": "reading"
+      }
+    ],
+    "sections": [
+      {
+        "key": "meaning",
+        "title": "Для кого оставили место?",
+        "body": [
+          "Все диалоги, анекдоты и рассказы в этой главе вымышлены. Автор учебных текстов — редакция RomLang. Прочитайте анекдот «Ultimul loc» («Последнее место»). После первой реплики остановитесь и представьте себе стол.",
+          "«Mai lasă un loc pentru bunica», îi spun băiatului meu, care a întins toate piesele de puzzle pe masă. El numără scaunele, se uită la mine și mută o singură piesă. «Gata, tată. Acum încape și bunica între castel și moară.»",
+          "«Оставь ещё одно место для бабушки», — говорю я сыну, который разложил на столе все детали пазла. Он пересчитывает стулья, смотрит на меня и передвигает одну-единственную деталь. «Готово, папа. Теперь и бабушка поместится между замком и мельницей».",
+          "Счёт стульев подсказывает, что бабушке собираются предложить место за столом. Дальше что-то не сходится. Как сдвинутый кусочек поможет усадить гостью? Концовка заставляет вернуться к слову loc. Сын мог понять просьбу как поручение вписать бабушку в картинку, ведь он называет два ориентира внутри неё. Но зачем тогда считать стулья? Возможно, он всё понял сразу и придумал удобный предлог оставить пазл на столе. У каждой версии есть опора, а о настоящем замысле сына отец молчит."
+        ]
+      },
+      {
+        "key": "formation",
+        "title": "Как начать ответ или задать вопрос",
+        "body": [
+          "Сравните три начала разговора у окна. Vine și Lia? («Лия тоже придёт?») подходит, если вы сверяете список гостей. Oare vine și Lia? («Интересно, Лия тоже придёт?») звучит как размышление вслух. Можно произнести вопрос и в пустой комнате. Частица оставляет исход открытым. Даже если вы надеетесь на встречу, собеседник ещё не знает, какого ответа вы ждёте.",
+          "Теперь сосед спрашивает, зачем вы достали лишнюю чашку. Păi, vine și Lia. («Ну, Лия ведь тоже придёт».) Вы подхватываете его вопрос и объясняете своё действие. Без частицы та же новость годится для короткой сводки. Попробуйте убрать начало у каждой реплики. Если пропал переход от чужого недоумения к вашему объяснению, верните păi. Если стало труднее услышать собственное сомнение говорящего, попробуйте oare."
+        ]
+      },
+      {
+        "key": "usage",
+        "title": "Палка, лужа и неловкий вопрос",
+        "body": [
+          "Фраза Am dat cu bâta în baltă допускает два прочтения. Поищите продолжение. На прогулке ребёнок показывает брызги на сапогах. Здесь есть и палка, и лужа, так что допустимо буквальное чтение. За столом хозяин вдруг спрашивает гостя, понравилась ли ему вечеринка, на которую его забыли позвать. Он замолкает и произносит те же слова. По смыслу это «я сел в лужу», «я допустил оплошность».",
+          "Проверьте догадку простой заменой. Am greșit («я ошибся») объясняет смущение хозяина, но теряет образ и самоиронию. В истории с сапогами такая замена добавляет вину, которую ребёнок мог вовсе не чувствовать. В задании на смысл оборота ищите последствие для участников разговора."
+        ]
+      },
+      {
+        "key": "contrasts",
+        "title": "Когда похвала звучит двусмысленно",
+        "body": [
+          "Услышав Ce repede! («Как быстро!»), выясните, сколько времени обещали ждать. Посылка пришла за час вместо двух дней. Удивлённый возглас и улыбка поддержат искреннюю похвалу. Если человек целый вечер простоял у двери, растянул гласную и показал на часы, вероятна ирония. В первом аудиосюжете рассказчица описывает две манеры произнести одинаковые слова. Ориентируйтесь и на описание голоса, и на события. При чтении синтезатором оттенок может потеряться.",
+          "Есть и третий ход. За столом кто-то говорит E cam departe pâinea («Хлеб далековато») и тянется через ваши тарелки. Передайте хлеб или уточните Vrei pâine? («Хочешь хлеба?»). Намёк позволяет попросить о действии косвенно. Для иронии же важно заметить расхождение между явной оценкой и положением дел."
+        ]
+      },
+      {
+        "key": "limits",
+        "title": "Кто мог это знать",
+        "body": [
+          "Прочитайте начало миниатюры «Cheia» («Ключ»). Am văzut-o pe Ina ascunzând cheia sub o piatră. Mi s-a părut că nu voia să intre. («Я увидел, как Ина прячет ключ под камнем. Мне показалось, что она не хотела входить».) В первой фразе наблюдатель описывает движение. Во второй он сам обозначает, где начинается его догадка. Возможна ещё одна версия. Может быть, ключ понадобится следующему гостю.",
+          "Добавим записку Ины. Am lăsat cheia pentru fratele meu. («Я оставила ключ для брата».) Теперь у нас есть её объяснение поступка. Оно ещё ничего не говорит о желании войти. Выпишите отдельно действие, названную героиней цель и предположение свидетеля. Если два человека приписывают одному жесту разные мотивы, установите, кто из них видел записку и в какой момент. Даже очень уверенный голос очевидца не даёт ему доступа к чужим мыслям."
+        ]
+      },
+      {
+        "key": "interference",
+        "title": "Три опасные замены при переводе",
+        "body": [
+          "Русское «ну» подходит и для перехода к ответу, и для нетерпеливого призыва. Если вы торопите приятеля у выхода, попробуйте Hai, plecăm! («Ну, пойдём!»). Если объясняете ему, почему задержались, пригодится начало Păi, am uitat ceva. («Ну, я кое-что забыл».) Вопрос с oare осторожнее переводите через «интересно». Русское «неужели» иногда приписывает человеку сильное изумление, которого в сцене нет.",
+          "Слово poantă в разговоре об анекдоте удобно передать как «соль шутки». У рассказа бывает последняя фраза без всякой шутки. Для неё достаточно слова final. Наконец, различайте «мне показалось» и «оказалось». Первое сохраняет за свидетелем право ошибиться, второе обещает читателю подтверждение. При пересказе проверьте, дождался ли свидетель ответа героя или только вообразил его."
+        ]
+      },
+      {
+        "key": "depth",
+        "title": "Чьими глазами мы видим комнату",
+        "body": [
+          "В миниатюре «Fereastra» («Окно») попробуйте найти два разных взгляда. Pentru mine, odaia era goală. Pentru tata, în fiecare colț mai stătea câte un prieten. Eu am deschis fereastra. El le-a făcut semn să se apropie. («По мне, комната была пуста. Для папы в каждом углу всё ещё сидело по другу. Я открыл окно. Он поманил их поближе».)",
+          "Кто говорит «я»? Взрослый или ребёнок, мы пока не знаем. Зато ясно, что рассказ ведёт кто-то из детей отца. Выражение pentru tata на мгновение переносит нас в мир отца. Проверьте, что изменится, если начать с Pentru mine и отдать первую реплику отцу. Чтобы сохранить обе точки зрения, придётся заново назвать того, кто видит пустую комнату. Так можно менять перспективу внутри рассказа, сохраняя события."
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "title": "Слова для разбора сцены",
+        "headers": [
+          "Что различаем",
+          "По-румынски",
+          "По-русски"
+        ],
+        "rows": [
+          [
+            "Начало",
+            "explicație / întrebare / ezitare / neutru",
+            "объяснение / вопрос / колебание / нейтральный"
+          ],
+          [
+            "Смысл",
+            "literal / figurat",
+            "буквальный / переносный"
+          ],
+          [
+            "Оценка",
+            "laudă / ironie / aluzie",
+            "похвала / ирония / намёк"
+          ],
+          [
+            "Уверенность",
+            "fapt / presupunere",
+            "факт / предположение"
+          ],
+          [
+            "Две версии шутки",
+            "confuzie / pretext",
+            "недоразумение / предлог"
+          ],
+          [
+            "Кто рассказывает",
+            "martor / protagonist",
+            "свидетель / главный герой"
+          ],
+          [
+            "Мотив",
+            "grijă / teamă / rușine / curiozitate",
+            "забота / страх / стыд / любопытство"
+          ],
+          [
+            "Рассказчик в сцене",
+            "eu / el / ea",
+            "я / он / она"
+          ]
+        ],
+        "note": "Если просят термин из таблицы, пишите его без артикля. Для пары версий сохраняйте порядок, указанный в задании."
+      }
+    ],
+    "examples": [
+      {
+        "ro": "De ce ai două umbrele? Păi, una e pentru tine.",
+        "ru": "Зачем тебе два зонта? Ну, один ведь для тебя.",
+        "why": "Ответ снимает недоумение собеседника и объясняет, зачем понадобился второй зонт."
+      },
+      {
+        "ro": "Oare mai avem timp de o cafea?",
+        "ru": "Интересно, у нас ещё есть время на кофе?",
+        "why": "Человек размышляет о запасе времени и допускает оба исхода."
+      },
+      {
+        "ro": "Ai stropit gardul? Da, am dat cu bâta în baltă.",
+        "ru": "Ты забрызгал забор? Да, я ударил палкой по луже.",
+        "why": "Брызги на заборе дают физическое объяснение каждому слову оборота."
+      },
+      {
+        "ro": "Ai dat cu bâta în baltă când ai dezvăluit surpriza.",
+        "ru": "Ты сел в лужу, когда проговорился о сюрпризе.",
+        "why": "Неосторожные слова испортили замысел друзей. Оборот выражает оценку поступка."
+      },
+      {
+        "ro": "Ce liniște! strigă ea peste zgomotul bormașinii.",
+        "ru": "«Какая тишина!» — кричит она, перекрывая шум дрели.",
+        "why": "Громкость самой реплики противоречит её буквальному содержанию и поддерживает иронию."
+      },
+      {
+        "ro": "Mi-e cam frig, spune Dan, uitându-se la geamul deschis.",
+        "ru": "«Мне прохладно», — говорит Дан, глядя на открытое окно.",
+        "why": "Взгляд указывает на возможное действие адресата. Дан может намекать, что пора закрыть окно."
+      },
+      {
+        "ro": "Am cerut o cameră cu vedere. Mi-au dat o cameră cu ochelarii bunicului pe noptieră.",
+        "ru": "Я попросил номер с видом. Мне дали номер с дедушкиными очками на тумбочке.",
+        "why": "Слово vedere вызывает ожидание красивого вида. Очки неожиданно возвращают нас к значению «зрение»."
+      },
+      {
+        "ro": "I-am cerut fiicei mele să pună masa. A pus-o la vânzare.",
+        "ru": "Я попросил дочь накрыть на стол. Она выставила его на продажу.",
+        "why": "В конце стол стал предметом сделки. Можно заподозрить игру слов дочери, но о её намерении рассказчик не сообщает."
+      },
+      {
+        "ro": "Dinu a lăsat lumina aprinsă ca sora lui să găsească ușa.",
+        "ru": "Дину оставил свет включённым, чтобы сестра нашла дверь.",
+        "why": "Цель названа прямо. Для предположения о боязни темноты здесь мало оснований."
+      },
+      {
+        "ro": "Credeam că fuge de mine. De fapt, alerga după autobuz.",
+        "ru": "Я думал, он убегает от меня. На самом деле он бежал за автобусом.",
+        "why": "Рассказчик исправляет своё первоначальное объяснение чужого поступка."
+      },
+      {
+        "ro": "Pentru sora mea era un palat. Eu vedeam doar o casă rece.",
+        "ru": "Для моей сестры это был дворец. Я видел лишь холодный дом.",
+        "why": "Две оценки принадлежат разным людям, хотя обе переданы одним голосом."
+      },
+      {
+        "ro": "Din balcon am văzut cum Mara a câștigat cursa.",
+        "ru": "С балкона я увидел, как Мара выиграла забег.",
+        "why": "Рассказчик указывает место наблюдения. В центре события находится бегунья."
+      }
+    ],
+    "contrasts": [
+      {
+        "left": {
+          "ro": "Mai plouă?",
+          "ru": "Дождь ещё идёт?",
+          "why": "У двери нужен простой ответ о погоде."
+        },
+        "right": {
+          "ro": "Oare mai plouă?",
+          "ru": "Интересно, дождь ещё идёт?",
+          "why": "Говорящий даёт услышать собственное раздумье."
+        },
+        "why": "В обоих случаях можно посмотреть в окно. Частица меняет то, как собеседник слышит вопрос."
+      },
+      {
+        "left": {
+          "ro": "Am auzit-o plângând.",
+          "ru": "Я слышал, как она плакала.",
+          "why": "Голос доступен слуху наблюдателя."
+        },
+        "right": {
+          "ro": "Poate că îi era dor de casă.",
+          "ru": "Может быть, она скучала по дому.",
+          "why": "Причину слёз свидетель только предполагает."
+        },
+        "why": "Плач можно засвидетельствовать. Объяснение тоской потребует новых сведений от самой героини."
+      }
+    ],
+    "pitfalls": [
+      {
+        "wrong": "Oare a venit? = Sunt sigur că a venit.",
+        "right": "Oare a venit? = Mă întreb dacă a venit.",
+        "why": "Вопрос о приходе оставляет место сомнению. Уверенность в ответе здесь ничем не выражена."
+      },
+      {
+        "wrong": "A dat cu bâta în baltă la interviu. A udat covorul.",
+        "right": "A dat cu bâta în baltă la interviu. A făcut o gafă.",
+        "why": "Если кандидат назвал чужое имя, последствием будет неловкость. О мокром ковре сведений нет."
+      },
+      {
+        "wrong": "A zâmbit. Sigur râde de noi.",
+        "right": "A zâmbit. Poate că glumește.",
+        "why": "Улыбка совместима с доброжелательной шуткой. Для вывода о насмешке нужен контекст."
+      },
+      {
+        "wrong": "Eu am privit-o pe Lia. Lia povestește.",
+        "right": "Eu am privit-o pe Lia. Povestește cel care o privește.",
+        "why": "Местоимение первого лица указывает на наблюдателя. Лия выступает объектом его внимания."
+      }
+    ],
+    "selfExplanation": [
+      "Как изменится вопрос у кассы, если мысленно убрать частицу сомнения?",
+      "Какая деталь в анекдоте о пазле поддерживает каждое из двух объяснений поведения сына?",
+      "Как проверить, принадлежит ли оценка рассказчику или герою, которого он цитирует?"
+    ],
+    "sourceIds": [
+      "cefr",
+      "doom"
+    ],
+    "exercises": [
+      {
+        "id": "G.B2.38.practice.r02",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.practice.r02",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Вы один на вокзале и размышляете вслух. Начните с вопросительной частицы из главы. ___ mai circulă trenurile?",
+        "answers": [
+          "Oare"
+        ],
+        "hint": "Учитывайте, есть ли рядом адресат, у которого можно запросить расписание.",
+        "explanation": "На пустой платформе человек выражает собственное сомнение. Oare делает слышимым это раздумье о движении поездов."
+      },
+      {
+        "id": "G.B2.38.practice.r08",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.practice.r08",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Cum a mers cina?” „Am dat cu bâta în baltă. Am întrebat-o pe gazdă dacă lucrează aici.” Обозначьте смысл оборота термином из строки «Смысл». Sens ___.",
+        "answers": [
+          "figurat"
+        ],
+        "hint": "Определите, чем гость мог задеть хозяина ужина.",
+        "explanation": "Гость принял хозяина за сотрудника. В такой ситуации устойчивый оборот называет неловкую ошибку в общении."
+      },
+      {
+        "id": "G.B2.38.practice.reply",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.practice.reply",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„De ce șoptești?” „___, doarme cel mic.” Подхватите вопрос разговорной частицей ответа из главы.",
+        "answers": [
+          "Păi"
+        ],
+        "hint": "Подумайте, зачем понадобилось упоминать спящего ребёнка.",
+        "explanation": "Спящий ребёнок объясняет шёпот. Păi помогает перейти от чужого удивления к причине своего поведения."
+      },
+      {
+        "id": "G.B2.38.practice.mud",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.practice.mud",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„De unde ai noroi pe mânecă?” „Am dat cu bâta în baltă să văd cât e de adâncă.” Напишите термин из строки «Смысл». Sens ___.",
+        "answers": [
+          "literal"
+        ],
+        "hint": "Проследите, откуда взялась грязь на рукаве.",
+        "explanation": "Палкой измеряли глубину лужи. Грязный рукав согласуется с физическим действием, каждое слово сохраняет прямой смысл."
+      },
+      {
+        "id": "G.B2.38.practice.plain",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.practice.plain",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Oare mai aveți bilete?” заменили на „Mai aveți bilete?” Как изменился тон после удаления частицы? Заполните пропуск прилагательным из строки «Начало». Tonul a devenit mai ___.",
+        "answers": [
+          "neutru"
+        ],
+        "hint": "Сравните звучание раздумья вслух и делового запроса в кассе.",
+        "explanation": "Без частицы вопрос звучит как обычный запрос о наличии билетов. Оттенок личного сомнения отступает, тон становится нейтральнее."
+      },
+      {
+        "id": "G.B2.38.practice.gafa",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.practice.gafa",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Ai spus că o cheamă Ana? E sora ei! Ai dat cu bâta în baltă.” Назовите оплошность одним существительным из ловушки об интервью. Ai făcut o ___.",
+        "answers": [
+          "gafă"
+        ],
+        "hint": "Подумайте, какую реакцию вызовет обращение к человеку по имени сестры.",
+        "explanation": "Перепутанные имена создают неловкость. Слово gafă передаёт оценку ошибки без образа палки и лужи."
+      },
+      {
+        "id": "G.B2.38.practice.pause",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.practice.pause",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Păi… stai să mă gândesc… poate joi?” Что передаёт начало ответа о дне встречи? Нужен термин из строки «Начало» для эффекта паузы. Se simte o ___.",
+        "answers": [
+          "ezitare"
+        ],
+        "hint": "Проследите, как быстро собеседник называет день.",
+        "explanation": "Говорящий просит время на размышление и лишь потом предлагает четверг. Здесь пауза после частицы выдаёт колебание."
+      },
+      {
+        "id": "G.B2.38.practice.r10",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.practice.r10",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Ce ordine!” spune sora mea apăsând pe ultimul cuvânt, după ce calcă pe al treilea pantof din hol. Выберите термин из строки «Оценка» для вероятного тона. Pare o ___.",
+        "answers": [
+          "ironie"
+        ],
+        "hint": "Сопоставьте восклицание с тем, что оказалось под ногами.",
+        "explanation": "Третья туфля на пути плохо согласуется с восхищением порядком. Выделение последнего слова усиливает впечатление иронии."
+      },
+      {
+        "id": "G.B2.38.practice.c07",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.practice.c07",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Ți-ai făcut patul?” „Da, din două cutii”, spune băiatul. Подберите к двум продолжениям термины из строки о шутке. Сначала „Știe bine ce i-am cerut, dar vrea să mai stea la joacă”, затем „Abia acum află că trebuia să întindă cearșaful”. Два слова без артиклей через запятую. ___",
+        "answers": [
+          "pretext, confuzie",
+          "pretext,confuzie"
+        ],
+        "hint": "Сравните, что мальчик знал о поручении в каждом продолжении.",
+        "explanation": "Вопрос о заправленной постели мальчик превратил в рассказ об изготовлении кровати. В первой версии он выигрывает время для игры. Во второй он только сейчас понял просьбу."
+      },
+      {
+        "id": "G.B2.38.practice.bread",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.practice.bread",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Nu prea ajung la sare”, spune musafirul întinzând mâna spre mine. Назовите скрытую просьбу термином из строки «Оценка». Pare o ___.",
+        "answers": [
+          "aluzie"
+        ],
+        "hint": "Что хозяин может сделать, даже если его прямо ни о чём не просили?",
+        "explanation": "Рука гостя направляет внимание к солонке. Вероятно, он рассчитывает, что сосед передаст её, хотя просьба прямо не прозвучала."
+      },
+      {
+        "id": "G.B2.38.practice.excuse",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.practice.excuse",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Ai scos câinele?” „Da, din fotografia de familie.” El se prefăcea că nu vede lesa. Как назвать уловку, позволяющую остаться за компьютером? Термин из строки о шутке. Editarea e un ___.",
+        "answers": [
+          "pretext"
+        ],
+        "hint": "Учтите, зачем упомянуто притворство героя.",
+        "explanation": "Герой намеренно игнорирует поводок. Рассказ о правке снимка удобно позволяет уклониться от прогулки с собакой."
+      },
+      {
+        "id": "G.B2.38.practice.thanks",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.practice.thanks",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Ce bine cânți!” Bunica bate din palme și cere încă un cântec, cu lacrimi de bucurie în ochi. Как звучит реплика? Термин из строки «Оценка». Este o ___.",
+        "answers": [
+          "laudă"
+        ],
+        "hint": "Вспомните, что бабушка хочет услышать дальше.",
+        "explanation": "Аплодисменты и просьба спеть ещё раз согласуются с восторгом. Положительную оценку здесь можно принять буквально."
+      },
+      {
+        "id": "G.B2.38.practice.mix",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.practice.mix",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Du haina la curățat.” Copilul a dus-o lângă pisică. „Dar ea se spală toată ziua!” Abia atunci a aflat ce e o curățătorie. Опишите причиной из строки о шутке. Totul a pornit de la o ___.",
+        "answers": [
+          "confuzie"
+        ],
+        "hint": "Установите, когда ребёнок узнал о существовании химчистки.",
+        "explanation": "Ребёнок ещё не знал, что вещи можно отнести в химчистку. Его выбор кошки объясняется искренним недоразумением."
+      },
+      {
+        "id": "G.B2.38.practice.maybe",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.practice.maybe",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Minunat”, a scris Radu după schimbarea planului. Не слыша голоса и ничего не зная о планах Раду, оцените статус вывода из строки «Уверенность». Ideea că ne critică este o ___.",
+        "answers": [
+          "presupunere"
+        ],
+        "hint": "Проверьте, можно ли прочитать сообщение доброжелательно.",
+        "explanation": "Без интонации и предыстории слово допускает искреннее одобрение. Критика остаётся лишь одним возможным прочтением."
+      },
+      {
+        "id": "G.B2.38.practice.c05",
+        "objectiveId": "G.B2.38.o3",
+        "familyId": "G.B2.38.practice.c05",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Îi coseam mănușile pe ascuns, ca să nu-i mai înghețe degetele în drum spre școală.” Назовите мотив из таблицы. O făceam din ___ pentru el.",
+        "answers": [
+          "grijă"
+        ],
+        "hint": "Обратите внимание, кому станет теплее по дороге в школу.",
+        "explanation": "Героиня хочет защитить пальцы школьника от холода. Тайная работа над варежками объясняется заботой о нём."
+      },
+      {
+        "id": "G.B2.38.practice.t40",
+        "objectiveId": "G.B2.38.o3",
+        "familyId": "G.B2.38.practice.t40",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Eu țineam cronometrul. Toată povestea e despre primul salt al lui Paul, pe care l-am urmărit de pe margine.” Какова роль рассказчика в истории прыжка? Термин из таблицы. Naratorul e ___.",
+        "answers": [
+          "martor"
+        ],
+        "hint": "Определите, кто прыгал и кто оставался в стороне.",
+        "explanation": "О результате рассказывает человек с секундомером. В центре эпизода прыжок Паула, увиденный со стороны."
+      },
+      {
+        "id": "G.B2.38.practice.fear",
+        "objectiveId": "G.B2.38.o3",
+        "familyId": "G.B2.38.practice.fear",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Fiecare trosnet îmi părea un pas. M-am ascuns sub plapumă, tremurând.” Назовите мотив из таблицы. M-am ascuns de ___.",
+        "answers": [
+          "teamă"
+        ],
+        "hint": "Как герой истолковывает шум в тишине?",
+        "explanation": "Воображаемые шаги вызывают дрожь и желание спрятаться. Обе реакции поддерживают версию о страхе рассказчика."
+      },
+      {
+        "id": "G.B2.38.practice.own",
+        "objectiveId": "G.B2.38.o3",
+        "familyId": "G.B2.38.practice.own",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„În jurnalul meu descriu cum am câștigat singur primul concurs de pian. Mama m-a privit din ultimul rând.” Какую роль в событии играет автор записи? Термин из таблицы. În această scenă sunt ___.",
+        "answers": [
+          "protagonist"
+        ],
+        "hint": "Проследите, чьё достижение составляет содержание записи.",
+        "explanation": "Победитель сам ведёт дневник и рассказывает о собственном выступлении. Роль наблюдателя в зале досталась матери."
+      },
+      {
+        "id": "G.B2.38.practice.secret",
+        "objectiveId": "G.B2.38.o3",
+        "familyId": "G.B2.38.practice.secret",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„N-aveam nevoie de nimic din pod. Voiam doar să aflu ce ascundea cutia albastră.” Мотив по таблице. Am urcat din ___.",
+        "answers": [
+          "curiozitate"
+        ],
+        "hint": "Спросите, что именно привлекло героя на чердаке.",
+        "explanation": "Герою не нужна конкретная вещь. Его побуждает подняться желание раскрыть тайну синей коробки."
+      },
+      {
+        "id": "G.B2.38.practice.voice",
+        "objectiveId": "G.B2.38.o3",
+        "familyId": "G.B2.38.practice.voice",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "„Mie mi se părea o zi senină. Doar pentru Luca cerul avea culoarea cenușii.” Чей взгляд передаёт образ пепла? Замените имя личным местоимением в именительном падеже из таблицы. Numai ___ vede cerul cenușiu.",
+        "answers": [
+          "el"
+        ],
+        "hint": "Разделите два описания одного и того же неба.",
+        "explanation": "Рассказчик видит ясный день. Сравнение с пеплом он относит к восприятию Луки, сохраняя собственную оценку."
+      },
+      {
+        "id": "G.B2.38.control.r02",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.control.r02",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "„De ce s-a oprit muzica?” „___, vecinii au culcat deja copiii.” Вставьте разговорную частицу из главы, которая вводит ответ на недоумённый вопрос.",
+        "answers": [
+          "Păi"
+        ],
+        "hint": "Проверьте, как соотносятся тишина и действия соседей.",
+        "explanation": "Собеседник знает причину тишины и объясняет её соседским распорядком. Начальное păi связывает ответ с удивлением гостя."
+      },
+      {
+        "id": "G.B2.38.control.r08",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.control.r08",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "„Iar ai dat cu bâta în baltă?” „Da, am felicitat echipa care a pierdut.” Какой смысл имеет оборот в вопросе? Используйте термин из таблицы. Sens ___.",
+        "answers": [
+          "figurat"
+        ],
+        "hint": "Определите, что именно произошло после матча.",
+        "explanation": "Поздравить проигравших по ошибке неловко. Смысл оборота раскрывается через упомянутую в ответе социальную оплошность."
+      },
+      {
+        "id": "G.B2.38.control.delay",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.control.delay",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "„Păi… cum să spun… mai lasă-mă un minut.” Что выражает частица вместе с паузой? Впишите термин из строки «Начало». În voce se simte o ___.",
+        "answers": [
+          "ezitare"
+        ],
+        "hint": "Проследите, получил ли собеседник содержательный ответ.",
+        "explanation": "Вместо ответа звучит просьба о дополнительной минуте. Заминки вокруг частицы показывают, что говорящий пока колеблется."
+      },
+      {
+        "id": "G.B2.38.control.r10",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.control.r10",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "„Ce bine se aude!” spune Vera, lungind ultimul cuvânt. „Poți repeta pentru a patra oară?” Оцените вероятный тон первой фразы термином из строки «Оценка». Bănuiesc o ___.",
+        "answers": [
+          "ironie"
+        ],
+        "hint": "Учитывайте, сколько раз Вере понадобилось переспросить.",
+        "explanation": "Просьба о четвёртом повторе плохо согласуется с хорошей слышимостью. Протяжное произношение поддерживает ироническое прочтение, хотя уверенности нет."
+      },
+      {
+        "id": "G.B2.38.control.c07",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.control.c07",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "„Ai strâns hainele?” „Da, le-am legat cu o sfoară. Mai strâns de atât nu pot.” Băiatul îmi face cu ochiul și fuge la joacă, lăsând rufele pe jos. Какую из двух версий из таблицы о шутке поддерживает подмигивание? Назовите её одним словом без артикля. Versiunea mea — ___.",
+        "answers": [
+          "pretext"
+        ],
+        "hint": "Оцените жест мальчика и проверьте, что стало с бельём.",
+        "explanation": "Ждали, что мальчик уберёт одежду. Он обыграл значение «стянуть потуже». Подмигивание и побег усиливают версию, что он сознательно искал повод не убирать."
+      },
+      {
+        "id": "G.B2.38.control.request",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.control.request",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "La bufet, Ina se uită la mine, îmi arată cana goală și spune încet „Ce bine miroase cafeaua voastră!” Для версии, что Ина ждёт приглашения, назовите приём из строки «Оценка». Aș vedea aici o ___.",
+        "answers": [
+          "aluzie"
+        ],
+        "hint": "Решите, зачем собеседница показывает пустую чашку.",
+        "explanation": "Слова о запахе могут быть искренними. Показанная чашка допускает ещё и косвенную просьбу предложить кофе."
+      },
+      {
+        "id": "G.B2.38.control.c05",
+        "objectiveId": "G.B2.38.o3",
+        "familyId": "G.B2.38.control.c05",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "„Când au început să citească scrisoarea mea plină de greșeli, mi-au ars obrajii. Am ascuns caietul sub bancă. Ce penibil!” Определите мотив по таблице. Am ascuns caietul de ___.",
+        "answers": [
+          "rușine"
+        ],
+        "hint": "Обратите внимание на реакцию рассказчика при оглашении его ошибок.",
+        "explanation": "Горящие щёки и попытка спрятать тетрадь возникают при публичном чтении ошибок. Самооценка героя делает стыд наиболее убедительным мотивом."
+      },
+      {
+        "id": "G.B2.38.control.t40",
+        "objectiveId": "G.B2.38.o3",
+        "familyId": "G.B2.38.control.t40",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "„Eu vindeam flori în gară. De aici am văzut cum cei doi frați s-au regăsit după douăzeci de ani. Despre întâlnirea lor vreau să scriu.” Укажите роль рассказчика в истории воссоединения термином из таблицы. Povestesc ca ___.",
+        "answers": [
+          "martor"
+        ],
+        "hint": "Отделите место работы рассказчика от события, которому он посвящает текст.",
+        "explanation": "Цветочник наблюдал встречу братьев с рабочего места. Первое лицо здесь принадлежит очевидцу чужой истории."
+      },
+      {
+        "id": "G.B2.38.retention.r02",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.retention.r02",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "В пустой мастерской вы глядите на незнакомый инструмент и задаётесь вопросом о его назначении. Передайте оттенок раздумья вопросительной частицей главы. ___ la ce folosește?",
+        "answers": [
+          "Oare"
+        ],
+        "hint": "Установите, запрашиваете ли вы сведения у другого человека.",
+        "explanation": "Человек наедине с находкой размышляет о её назначении. Частица oare естественно вводит обращённый к себе вопрос."
+      },
+      {
+        "id": "G.B2.38.retention.r08",
+        "objectiveId": "G.B2.38.o1",
+        "familyId": "G.B2.38.retention.r08",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "„De ce s-au speriat rațele?” „Sorin a dat cu bâta în baltă chiar lângă ele. Uite ce stropi mari!” Назовите смысл оборота термином из таблицы. Sens ___.",
+        "answers": [
+          "literal"
+        ],
+        "hint": "Восстановите цепочку событий до испуга уток.",
+        "explanation": "Брызги долетели до птиц после удара по воде. Действие с палкой объясняет испуг без обращения к значению идиомы."
+      },
+      {
+        "id": "G.B2.38.retention.r10",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.retention.r10",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "„Bravo, ce desen frumos!” Bunicul vorbește cu căldură și pune desenul în ramă, la loc de cinste. Какой тон подтверждает поступок? Термин из строки «Оценка». Cuvintele par o ___.",
+        "answers": [
+          "laudă"
+        ],
+        "hint": "Посмотрите, где в итоге оказался рисунок.",
+        "explanation": "Тёплый голос и почётное место в рамке согласуются с восхищением. Для предположения о насмешке в сцене мало оснований."
+      },
+      {
+        "id": "G.B2.38.retention.c07",
+        "objectiveId": "G.B2.38.o2",
+        "familyId": "G.B2.38.retention.c07",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "„Pune ceasul să sune la șapte.” La șapte, copilul ridică ceasul și strigă „Țâr!”. „Eu credeam că trebuie să-i dau glas”, îmi spune nedumerit când îi arăt butonul pentru alarmă. Какая версия из строки о шутке лучше объясняет финал? Назовите её одним словом без артикля. Versiunea mea — ___.",
+        "answers": [
+          "confuzie"
+        ],
+        "hint": "Обратите внимание на реакцию ребёнка при виде кнопки.",
+        "explanation": "Ожидали настройки будильника, а ребёнок озвучил его сам. Искреннее недоумение при виде кнопки скорее указывает на неверно понятое поручение, хотя игру исключить нельзя."
+      },
+      {
+        "id": "G.B2.38.retention.c05",
+        "objectiveId": "G.B2.38.o3",
+        "familyId": "G.B2.38.retention.c05",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "„Ziceau că am plecat după bani. Le-am arătat biletul de întoarcere. Voiam doar să văd ce se afla dincolo de deal, întrebarea asta mă urmărea de mic.” Впишите мотив рассказчика из таблицы. Am plecat din ___.",
+        "answers": [
+          "curiozitate"
+        ],
+        "hint": "Сопоставьте слух о поездке с давним вопросом героя.",
+        "explanation": "Сам путешественник объясняет отъезд желанием узнать, что за холмом. Версию о заработке он передаёт как чужую."
+      },
+      {
+        "id": "G.B2.38.retention.t40",
+        "objectiveId": "G.B2.38.o3",
+        "familyId": "G.B2.38.retention.t40",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "„În caiet povestesc cum am traversat lacul singur, pentru prima dată. De pe mal, antrenorul îmi făcea semne.” Назовите роль рассказчика в истории переправы термином из таблицы. În această aventură sunt ___.",
+        "answers": [
+          "protagonist"
+        ],
+        "hint": "Проследите, кто совершил переправу и кто давал знаки.",
+        "explanation": "Голос принадлежит человеку, который сам впервые пересёк озеро. Наблюдателем остался тренер на берегу."
+      }
+    ],
+    "writing": {
+      "prompt": "Scrieți pentru clubul de lectură un comentariu despre anecdotă. Explicați ce aștepta mama și de ce ultima replică schimbă sensul cererii. Susțineți două interpretări diferite ale gestului copilului, fiecare cu câte un indiciu din text. Ce versiune preferați și ce nu puteți afla din relatarea mamei?",
+      "transferPrompt": "Trimiteți redacției o cronică a celor două fragmente. Identificați naratorul fiecărui fragment și comparați ce vede fiecare în același gest. Explicați motivul fetei folosind două detalii. Arătați cum s-ar schimba impresia cititorului dacă ar citi numai primul fragment. Propuneți un titlu și justificați-l.",
+      "targetWords": [
+        180,
+        230
+      ],
+      "plan": [
+        "Prezentați situația și sensul obișnuit al cererii.",
+        "Explicați poanta și legați fiecare ipoteză de o altă observație a mamei.",
+        "Comparați explicațiile și formulați o întrebare pentru copil."
+      ],
+      "transferPlan": [
+        "Precizați cine spune „eu” de fiecare dată.",
+        "Comparați gestul observat cu scopul declarat și indiciile care îl susțin.",
+        "Judecați efectul ordinii fragmentelor și explicați titlul ales."
+      ],
+      "sources": [
+        {
+          "title": "La rece · anecdotă",
+          "author": "Redacția RomLang · text didactic original, fictiv",
+          "text": "Înainte să vină musafirii, i-am dat fiului meu o sticlă de limonadă. „Pune-o la rece, te rog.” Tocmai îi explicasem că, atunci când îi e cald, se poate așeza pe scaunul din dreptul ventilatorului. L-am văzut pipăind sticla cu amândouă mâinile. Când m-am întors, sticla era pe un scaun, în fața ventilatorului. Băiatul își ascundea zâmbetul după un ziar. „Mami, vrei să-i aduc și o înghețată?”"
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Ultima pagină · I",
+          "author": "Redacția RomLang · text didactic original, fictiv",
+          "text": "De la tejghea o văd pe fiica mea cum intră în librărie. Își lasă ghiozdanul la ușă, deschide cartea mea și rupe ultima pagină. Nici nu se uită la mine. Atât de rău i-a părut că am scris despre ea? Îmi scot ochelarii. Aud hârtia foșnind și ușa se închide."
+        },
+        {
+          "title": "Ultima pagină · II",
+          "author": "Redacția RomLang · text didactic original, fictiv",
+          "text": "Tata uită mereu unde își lasă lucrurile. În exemplarul lui, la sfârșit, lipise cu o bucățică de bandă o foaie din caietul meu. Desenasem pe ea drumul de la librărie până la casa noastră nouă. Am desprins-o în grabă. Voiam să-i pun harta în buzunarul hainei înainte să plece. Ieri îl căutasem două ore pe străzile vechiului cartier."
+        }
+      ],
+      "rubric": [
+        {
+          "key": "task",
+          "label": "Развязка",
+          "description": "Я объяснил обычный смысл просьбы и показал, почему предложение мороженого меняет взгляд на бутылку."
+        },
+        {
+          "key": "organisation",
+          "label": "Две версии",
+          "description": "Для каждого толкования поведения сына я привёл отдельную деталь и объяснил связь с выводом."
+        },
+        {
+          "key": "range",
+          "label": "Выбор версии",
+          "description": "Я сравнил силу доводов и сформулировал собственное предпочтение по-румынски."
+        },
+        {
+          "key": "accuracy",
+          "label": "Предел знания",
+          "description": "Я отделил увиденное матерью от догадок о сыне и задал ему уточняющий вопрос."
+        }
+      ],
+      "transferRubric": [
+        {
+          "key": "task",
+          "label": "Два голоса",
+          "description": "Я назвал обоих рассказчиков и сопоставил их описания одного действия."
+        },
+        {
+          "key": "organisation",
+          "label": "Мотив",
+          "description": "Я связал цель девочки с содержанием листка и событиями предыдущего дня."
+        },
+        {
+          "key": "range",
+          "label": "Читатель",
+          "description": "Я объяснил, какое впечатление оставил бы первый отрывок без второго, и обосновал название."
+        },
+        {
+          "key": "accuracy",
+          "label": "Точность",
+          "description": "Вопрос отца остался его предположением. Я различил страницу книги и приклеенный лист."
+        }
+      ]
+    },
+    "speaking": {
+      "prompt": "Вы записываете двухминутное сообщение для друга на румынском. После пикника он пишет „Am dat cu bâta în baltă. Am uitat de ziua Anei.” Позднее Ана говорит „Ce memorie ai!” Сравните переносный смысл признания с буквальным эпизодом у воды, придумав его сами. Ответьте на вопрос друга о том, как вы узнали о празднике с păi. Спросите себя с oare, обиделась ли Ана, затем повторите этот вопрос нейтрально. Произнесите её реплику тепло и насмешливо. Для каждого варианта придумайте подходящее продолжение, обозначьте предел уверенности и уточните намерение Аны.",
+      "followUps": [
+        "Dar eu chiar aveam un băț în mână. Cum îți dai seama la ce mă refeream?",
+        "Dacă Ana zâmbea, mai putea fi o ironie?",
+        "Ce ai întreba-o pe Ana fără să o acuzi?"
+      ],
+      "rubric": [
+        {
+          "key": "task",
+          "label": "Частицы",
+          "description": "Я ввёл объяснение через păi, сравнил вопрос с oare и нейтральный вариант."
+        },
+        {
+          "key": "interaction",
+          "label": "Диалог",
+          "description": "Я ответил на возражения друга и задал Ане вопрос без обвинения."
+        },
+        {
+          "key": "clarity",
+          "label": "Два смысла",
+          "description": "Я показал, как забытый день рождения и реальный всплеск воды меняют прочтение оборота."
+        },
+        {
+          "key": "accuracy",
+          "label": "Интонация",
+          "description": "Я произнёс одну фразу с двумя интонациями, подобрал к каждой продолжение и признал, чего нельзя установить по улыбке."
+        }
+      ]
+    },
+    "listening": {
+      "title": "Два голоса в студии и загадка синего кресла",
+      "script": "Bună, Sorin! Am ascultat înregistrările pentru emisiunea despre vecini. Mă întrebai de ce am păstrat două scene în care se aud exact aceleași cuvinte. Hai să le ascultăm împreună.\nÎn prima, Ioana deschide ușa atelierului cu un sfert de oră înainte de începerea repetiției. Îl vede pe Victor lângă pian, cu toate scaunele deja așezate în cerc. „Ce punctual ești!” Vocea ei e caldă, urcă puțin la sfârșit. Îi mulțumește că a venit mai devreme și îi aduce o cafea. Aș zice că e o laudă sinceră.\nAcum vine a doua scenă. Într-o seară, la sfârșitul repetiției, Victor apare în prag tocmai când Ioana stinge lumina. „Ce punctual ești!” De data asta, Ioana vorbește rar, apasă pe cuvântul din mijloc și lasă o pauză lungă. Apoi îi întinde cheia și spune că măcar poate să încuie el ușa. Mie îmi sună a ironie. Colega mea crede că Ioana încerca doar să-l facă să râdă după o zi grea.\nPe bandă se mai aude un oftat. Nu știu al cui e. Oare Ioana era supărată? Am sunat-o azi, dar nu mi-a răspuns. Până vorbesc cu ea, aș lăsa ambele scene în emisiune și aș încheia cu o întrebare pentru ascultători.",
+      "questions": [
+        {
+          "prompt": "Ce instrument se afla lângă Victor în prima scenă? Folosiți un articol.",
+          "answers": [
+            "pianul",
+            "un pian"
+          ],
+          "frames": [
+            "Lângă Victor se afla {}.",
+            "În prima scenă, lângă Victor se afla {}.",
+            "{} se afla lângă Victor."
+          ],
+          "explanation": "В первой записи Виктор уже возле пианино. Именно там Иоана видит его до начала репетиции."
+        },
+        {
+          "prompt": "Cum numește autoarea mesajului prima apreciere a Ioanei? Folosiți substantivul auzit cu articolul nehotărât.",
+          "answers": [
+            "o laudă",
+            "o laudă sinceră"
+          ],
+          "frames": [
+            "Autoarea o consideră {}.",
+            "Este {}.",
+            "Prima apreciere este {}."
+          ],
+          "explanation": "Тёплый голос, ранний приход и благодарность поддерживают искреннее одобрение. Рассказчица называет его похвалой."
+        },
+        {
+          "prompt": "Ce îi întinde Ioana lui Victor după pauza lungă?",
+          "answers": [
+            "cheia"
+          ],
+          "frames": [
+            "Îi întinde {}.",
+            "Ioana îi întinde {}.",
+            "Ioana îi întinde lui Victor {}."
+          ],
+          "explanation": "После долгой паузы Иоана протягивает ключ. Репетиция уже кончилась, опоздавшему остаётся запереть дверь."
+        },
+        {
+          "prompt": "Ce ton aude autoarea în a doua scenă? Numiți-l prin substantivul folosit de ea, fără articol.",
+          "answers": [
+            "ironie"
+          ],
+          "frames": [
+            "Autoarea aude {}.",
+            "Autoarea aude {} în a doua scenă.",
+            "Îi sună a {}.",
+            "Autoarei îi sună a {}.",
+            "În a doua scenă, autoarea aude {}.",
+            "Autoarei îi sună a {} în a doua scenă."
+          ],
+          "explanation": "Медленная речь и ударение на среднем слове на фоне опоздания наводят рассказчицу на мысль об иронии. Обиду Иоаны она пока не подтверждает."
+        }
+      ],
+      "transferScript": "Când ne-am mutat în apartamentul de la etajul patru, am cumpărat un fotoliu albastru. Îl alesesem împreună cu sora mea și îl așezasem lângă bibliotecă, sub o lampă înaltă. Visam să citesc acolo în fiecare seară.\nNumai că, de câte ori mă întorceam de la lucru, găseam în fotoliu câte un obiect. Luni am găsit un fular, marți o pernă, iar miercuri un teanc de reviste. Am crezut că sora mea își rezervă locul. Am fost puțin supărat și i-am lăsat un bilet pe frigider. Am întrebat-o dacă trebuie să fac și eu o rezervare ca să pot citi la mine acasă.\nJoi am ajuns mai devreme. Din hol am văzut-o pe sora mea punând pe fotoliu o cutie goală. M-am apropiat fără să scot un sunet. De sub masă au ieșit două urechi, apoi un bot alb. Motanul nostru a sărit pe cutie, a intrat în ea și a adormit pe loc.\nSora mea a luat cutia cu tot cu motan și a pus-o lângă calorifer. Apoi mi-a întins o carte. „Poftim, ți-am eliberat fotoliul. De luni încerc să-l conving să doarmă în altă parte.”\nAm dezlipit biletul de pe frigider. Pe verso am scris mare, cu pixul ei albastru: „Rezervat pentru cea mai bună soră din lume”. Am pus biletul pe fotoliu.",
+      "transferQuestions": [
+        {
+          "prompt": "Pentru cine credea povestitorul că sora lui rezerva fotoliul? Răspundeți cu o prepoziție și un pronume.",
+          "answers": [
+            "pentru ea",
+            "pentru sine"
+          ],
+          "frames": [
+            "Credea că sora lui rezerva fotoliul {}.",
+            "Povestitorul credea că sora lui rezerva fotoliul {}.",
+            "Credea că îl rezerva {}."
+          ],
+          "explanation": "Рассказчик думал, что сестра занимает кресло для себя. Он даже написал обиженную записку. Намерение сестры стало понятно позже."
+        },
+        {
+          "prompt": "În ce zi a văzut naratorul cum a ajuns cutia pe fotoliu?",
+          "answers": [
+            "joi"
+          ],
+          "frames": [
+            "A văzut asta {}.",
+            "Naratorul a văzut asta {}.",
+            "{} a văzut cum a ajuns cutia pe fotoliu.",
+            "Naratorul a văzut {} cum a ajuns cutia pe fotoliu."
+          ],
+          "explanation": "В среду появились журналы. Только в четверг рассказчик пришёл пораньше и увидел сестру с коробкой."
+        },
+        {
+          "prompt": "Cine a adormit în cutie?",
+          "answers": [
+            "motanul",
+            "motanul lor",
+            "pisica"
+          ],
+          "frames": [
+            "{} a adormit în cutie.",
+            "În cutie a adormit {}.",
+            "A adormit {}."
+          ],
+          "explanation": "Сначала из-под стола показываются уши и белая мордочка. Следом рассказчик прямо называет кота, который уснул в коробке."
+        },
+        {
+          "prompt": "Unde a pus sora cutia cu motanul? Indicați locul față de obiectul din cameră.",
+          "answers": [
+            "lângă calorifer"
+          ],
+          "frames": [
+            "A pus-o {}.",
+            "Sora a pus-o {}.",
+            "A pus cutia {}.",
+            "Sora a pus cutia cu motanul {}.",
+            "Sora a pus cutia {}."
+          ],
+          "explanation": "Сестра перенесла коробку вместе с котом к батарее. Освободившееся кресло и предложенная книга раскрывают цель её действий."
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "ro": "păi / oare",
+        "ru": "ну, ведь / интересно, … ли",
+        "note": "Сравните ответ на чужой вопрос и вопрос самому себе."
+      },
+      {
+        "ro": "a da cu bâta în baltă",
+        "ru": "ударить палкой по луже, перен. сесть в лужу",
+        "note": "Об оплошности в неловком разговоре."
+      },
+      {
+        "ro": "o aluzie / o ironie",
+        "ru": "намёк / ироническое замечание",
+        "note": "Сопоставьте слова с тоном и обстоятельствами."
+      },
+      {
+        "ro": "poanta unei anecdote",
+        "ru": "соль анекдота",
+        "note": "Деталь развязки меняет смысл начала."
+      },
+      {
+        "ro": "motivul personajului",
+        "ru": "мотив персонажа",
+        "note": "Уточните, чья это догадка."
+      },
+      {
+        "ro": "naratorul / punctul de vedere",
+        "ru": "рассказчик / точка зрения",
+        "note": "Голос рассказчика может передавать чужой взгляд."
+      }
+    ]
+  },
+  {
     "id": "G.B2.23",
     "level": "B2",
     "strand": "interaction",
