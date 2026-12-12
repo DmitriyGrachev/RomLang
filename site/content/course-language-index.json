@@ -45552,6 +45552,13 @@
       "source": "content/deep/B1.json"
     },
     {
+      "word": "vinde-le",
+      "ru": "продай их или продай им",
+      "note": "Если le заменяет товар, оно отвечает на вопрос «что?». В просьбе Vinde-le bilete! товар назван отдельно, поэтому le отвечает на вопрос «кому?».",
+      "scope": "G.B1.08",
+      "source": "content/deep/B1.json"
+    },
+    {
       "word": "scrisoarea",
       "ru": "письмо (определённое)",
       "note": "",
@@ -48646,6 +48653,13 @@
       "source": "content/deep/B1.json"
     },
     {
+      "word": "vântului",
+      "ru": "ветра",
+      "note": "В сочетании viteza vântului («скорость ветра») зависимое слово стоит в родительном падеже.",
+      "scope": "G.B1.19",
+      "source": "content/deep/B1.json"
+    },
+    {
       "word": "îl",
       "ru": "его",
       "note": "Прямое дополнение мужского или среднего рода единственного числа.",
@@ -50085,6 +50099,13 @@
       "ru": "заявление; просьба",
       "note": "",
       "scope": "G.B1.22",
+      "source": "content/deep/B1.json"
+    },
+    {
+      "word": "bicicletelor",
+      "ru": "велосипедов",
+      "note": "В сочетании culorile bicicletelor («цвета велосипедов») форма родительного падежа указывает, о каких предметах идёт речь.",
+      "scope": "G.B1.23",
       "source": "content/deep/B1.json"
     },
     {
