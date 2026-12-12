@@ -791,9 +791,11 @@
           "prompt": "Кто приносит посылку? Ответьте по-румынски.",
           "answers": [
             "curierul",
-            "curier"
+            "curier",
+            "Curierul aduce coletul.",
+            "Coletul îl aduce curierul."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Curierul aduce coletul, Ana verifică adresa, iar eu primesc pachetul.»"
         },
         {
@@ -806,9 +808,15 @@
             "la ora 10",
             "la 10",
             "10",
-            "10:00"
+            "10:00",
+            "Ne-am întâlnit la ora zece.",
+            "Ne-am întâlnit la zece.",
+            "Ne-am întâlnit la ora 10.",
+            "Ne-am întâlnit la intrarea blocului, la ora zece.",
+            "Întâlnirea a fost la ora zece.",
+            "S-au întâlnit la ora zece."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Рассказчик говорит о встрече с Аной у входа: la ora zece."
         },
         {
@@ -835,9 +843,12 @@
           "prompt": "Кто принимает заявление? Ответьте по-румынски.",
           "answers": [
             "bibliotecara",
-            "bibliotecară"
+            "bibliotecară",
+            "Bibliotecara primește cererea.",
+            "Bibliotecara primește cererea mea.",
+            "Bibliotecara primește cererea mea și îmi arată rafturile."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Bibliotecara primește cererea mea și îmi arată rafturile.»"
         },
         {
@@ -868,9 +879,13 @@
           "answers": [
             "pentru sora lui",
             "pentru sora mea",
-            "pentru soră"
+            "pentru soră",
+            "Caut un roman pentru sora mea.",
+            "Eu caut un roman pentru sora mea.",
+            "Caută un roman pentru sora lui.",
+            "Povestitorul caută un roman pentru sora lui."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Bibliotecara primește cererea mea și îmi arată rafturile. Eu caut un roman pentru sora mea. Sora nu vine cu mine; îi duc cartea acasă după vizită.»."
         }
       ]
@@ -1839,9 +1854,12 @@
           "answers": [
             "un buzunar mare",
             "buzunarul mare",
-            "buzunar mare"
+            "buzunar mare",
+            "Are un buzunar mare.",
+            "Rucsacul are un buzunar mare.",
+            "Îl prefer pe cel albastru, pentru că are un buzunar mare."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Îl prefer pe cel albastru, pentru că are un buzunar mare.»"
         },
         {
@@ -1852,9 +1870,13 @@
             "pentru frate",
             "fratele său",
             "fratele",
-            "frate"
+            "frate",
+            "Îl cumpăr pentru fratele meu.",
+            "Îl cumpără pentru fratele lui.",
+            "Cumpără rucsacul pentru fratele său.",
+            "Nu îl cumpăr pentru mine, ci pentru fratele meu."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Nu îl cumpăr pentru mine, ci pentru fratele meu.»"
         },
         {
@@ -1875,9 +1897,12 @@
           "answers": [
             "într-un dosar",
             "în dosar",
-            "dosar"
+            "dosar",
+            "Secretara avea documentele într-un dosar.",
+            "Secretara ținea documentele într-un dosar.",
+            "Le ținea într-un dosar."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Secretara avea documentele într-un dosar.»"
         },
         {
@@ -1885,18 +1910,25 @@
           "answers": [
             "o copie",
             "copia",
-            "copie"
+            "copie",
+            "Lipsea o copie.",
+            "O copie lipsea din dosar.",
+            "Din dosar lipsea o copie."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «O copie lipsea din dosar, dar o aveam pe telefon și am putut să o arăt.»"
         },
         {
           "prompt": "На чём смогли показать отсутствующий экземпляр? Ответьте по-румынски.",
           "answers": [
             "pe telefon",
-            "telefon"
+            "telefon",
+            "O aveam pe telefon.",
+            "Am arătat-o pe telefon.",
+            "A arătat copia pe telefon.",
+            "O aveam pe telefon și am putut să o arăt."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «O copie lipsea din dosar, dar o aveam pe telefon și am putut să o arăt.»"
         },
         {
@@ -2966,9 +2998,13 @@
           "answers": [
             "le era sete",
             "pentru că le era sete",
-            "sete"
+            "sete",
+            "Au ales apă pentru că le era sete.",
+            "Au ales apă, pentru că le era sete.",
+            "Doi prieteni au ales apă, pentru că le era sete."
           ],
-          "explanation": "Сверьте ответ с фрагментом: «Doi prieteni au ales apă, pentru că le era sete.»"
+          "explanation": "Сверьте ответ с фрагментом: «Doi prieteni au ales apă, pentru că le era sete.»",
+          "format": "full"
         },
         {
           "prompt": "Какой напиток предложили рассказчику?",
@@ -2989,9 +3025,12 @@
           "answers": [
             "le era foame",
             "ne era foame",
-            "foame"
+            "foame",
+            "La pauză ne era foame.",
+            "La pauză le era foame.",
+            "La pauză ne era foame, dar nu aveam mult timp."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «La pauză ne era foame, dar nu aveam mult timp.»"
         },
         {
@@ -3021,7 +3060,8 @@
           "prompt": "Что участники взяли поесть на перерыве?",
           "answers": [
             "un sandviș",
-            "sandvișuri"
+            "sandvișuri",
+            "câte un sandviș"
           ],
           "frames": [
             "Am luat {}."
@@ -4019,9 +4059,12 @@
           "prompt": "Кого искали: гида или водителя?",
           "answers": [
             "ghidul",
-            "pe ghid"
+            "pe ghid",
+            "Îl căutam pe ghid.",
+            "Îl căutau pe ghid.",
+            "Îl căutam pe ghid, nu pe șofer."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Îl căutam pe ghid, nu pe șofer. Pe ghid îl chema Mihai și purta o geacă verde. Când l-am văzut, l-am întrebat unde începe vizita.»."
         }
       ],
@@ -4030,9 +4073,12 @@
           "prompt": "Кого ждали у ворот? Ответьте по-румынски.",
           "answers": [
             "pe Irina",
-            "Irina"
+            "Irina",
+            "O așteptam pe Irina.",
+            "La poartă o așteptam pe Irina.",
+            "O așteptau pe Irina."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «La poartă o așteptam pe Irina.»"
         },
         {
@@ -4060,9 +4106,15 @@
           "prompt": "Какого цвета сумка Ирины?",
           "answers": [
             "galbenă",
-            "galben"
+            "galben",
+            "o geantă galbenă",
+            "Geanta este galbenă.",
+            "Geanta Irinei este galbenă.",
+            "Geanta era galbenă.",
+            "Irina are o geantă galbenă.",
+            "Are o geantă galbenă."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «La poartă o așteptam pe Irina. Nu o cunoșteam bine, dar știam că are o geantă galbenă. Pe colega ei o chema Dana; Dana era deja înăuntru.»."
         }
       ]
@@ -5090,9 +5142,12 @@
           "answers": [
             "al școlii",
             "adresa școlii",
-            "școlii"
+            "școlii",
+            "Pe formular era adresa școlii.",
+            "Era adresa școlii.",
+            "Adresa era a școlii."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Pe formular era adresa școlii, dar lipsea numele profesoarei.»"
         },
         {
@@ -5100,9 +5155,13 @@
           "answers": [
             "pe secretară",
             "secretara",
-            "secretarei"
+            "secretarei",
+            "I-am cerut secretarei să îl scrie.",
+            "I-am cerut secretarei să-l scrie.",
+            "A rugat-o pe secretară.",
+            "A rugat-o pe secretară să scrie numele."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «I-am cerut secretarei să îl scrie.»"
         },
         {
@@ -5110,18 +5169,26 @@
           "answers": [
             "adresa de acasă a profesoarei",
             "adresa de acasă",
-            "adresa profesoarei de acasă"
+            "adresa profesoarei de acasă",
+            "de adresa de acasă a profesoarei",
+            "Nu aveam nevoie de adresa de acasă a profesoarei.",
+            "Nu avea nevoie de adresa de acasă a profesoarei.",
+            "Nu aveam nevoie de adresa de acasă a profesoarei, ci de numele ei."
           ],
-          "explanation": "Сверьте ответ с фрагментом: «Nu aveam nevoie de adresa de acasă a profesoarei, ci de numele ei.»"
+          "explanation": "Сверьте ответ с фрагментом: «Nu aveam nevoie de adresa de acasă a profesoarei, ci de numele ei.»",
+          "format": "full"
         },
         {
           "prompt": "Чьё имя отсутствовало в бланке?",
           "answers": [
             "al profesoarei",
             "numele profesoarei",
-            "profesoarei"
+            "profesoarei",
+            "Lipsea numele profesoarei.",
+            "Pe formular lipsea numele profesoarei.",
+            "Pe formular era adresa școlii, dar lipsea numele profesoarei."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Pe formular era adresa școlii, dar lipsea numele profesoarei. I-am cerut secretarei să îl scrie. Nu aveam nevoie de adresa de acasă a profesoarei, ci de numele ei.»."
         }
       ],
@@ -5132,9 +5199,14 @@
             "vecinei",
             "a vecinei",
             "vecinei de la parter",
-            "a vecinei de la parter"
+            "a vecinei de la parter",
+            "Cheia era a vecinei de la parter.",
+            "Cheia era a vecinei.",
+            "Cheia îi aparținea vecinei.",
+            "Cheia îi aparținea vecinei de la parter."
           ],
-          "explanation": "Сверьте ответ с фрагментом: «Cheia era a vecinei de la parter.»"
+          "explanation": "Сверьте ответ с фрагментом: «Cheia era a vecinei de la parter.»",
+          "format": "full"
         },
         {
           "prompt": "Во что положили ключ при передаче? Ответьте по-румынски.",
@@ -5142,9 +5214,13 @@
             "într-un plic",
             "în plic",
             "un plic",
-            "plic"
+            "plic",
+            "I-am dat-o într-un plic.",
+            "I-am dat-o într-un plic, ca să nu o piardă.",
+            "Am pus cheia într-un plic.",
+            "Cheia era într-un plic."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «I-am dat-o într-un plic, ca să nu o piardă.»"
         },
         {
@@ -6233,27 +6309,38 @@
           "prompt": "Какого цвета сумка Аны? Ответьте по-румынски.",
           "answers": [
             "roșie",
-            "roșu"
+            "roșu",
+            "A Anei era roșie.",
+            "Geanta Anei era roșie.",
+            "Geanta Anei este roșie."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «A mea era neagră, a Anei roșie, iar a lui Dan verde.»"
         },
         {
           "prompt": "Кому принадлежит зелёная сумка у стула? Ответьте по-румынски.",
           "answers": [
             "lui Dan",
-            "Dan"
+            "Dan",
+            "a lui Dan",
+            "Geanta verde era a lui Dan.",
+            "Geanta verde este a lui Dan.",
+            "Geanta verde îi aparține lui Dan."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «A mea era neagră, a Anei roșie, iar a lui Dan verde.»"
         },
         {
           "prompt": "Какого цвета сумка рассказчика?",
           "answers": [
             "neagră",
-            "negru"
+            "negru",
+            "A mea era neagră.",
+            "Geanta mea era neagră.",
+            "Geanta povestitorului era neagră.",
+            "Geanta povestitorului este neagră."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «După petrecere au rămas trei genți. A mea era neagră, a Anei roșie, iar a lui Dan verde. Geanta verde nu era a mea, deși era lângă scaunul meu.»."
         }
       ],
@@ -6300,9 +6387,17 @@
           "answers": [
             "la povestitor",
             "la mine",
-            "povestitorul"
+            "povestitorul",
+            "eu",
+            "caietul meu",
+            "pe caietul meu",
+            "caietul povestitorului",
+            "Caietul meu avea o etichetă.",
+            "Caietul meu avea o etichetă cu numele meu.",
+            "Caietul povestitorului avea o etichetă cu numele lui.",
+            "Povestitorul avea o etichetă pe caiet."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Caietul meu avea o etichetă cu numele meu. Colega avea un caiet la fel, dar al ei nu avea etichetă. De aceea am verificat prima pagină înainte să plecăm.»."
         }
       ]
@@ -7364,9 +7459,12 @@
           "prompt": "Что брат не услышал? Ответьте по-румынски.",
           "answers": [
             "telefonul",
-            "telefon"
+            "telefon",
+            "Nu auzea telefonul.",
+            "El nu auzea telefonul.",
+            "Fratele nu a auzit telefonul."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Astăzi l-am trezit eu, pentru că trebuia să plecăm împreună și el nu auzea telefonul.»"
         },
         {
@@ -7386,9 +7484,13 @@
           "answers": [
             "povestitorul",
             "eu",
-            "naratorul"
+            "naratorul",
+            "L-am trezit eu.",
+            "Astăzi l-am trezit eu.",
+            "Eu l-am trezit.",
+            "Povestitorul l-a trezit pe fratele lui."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Eu mă trezesc de obicei la șapte, dar fratele meu se trezește mai târziu. Astăzi l-am trezit eu, pentru că trebuia să plecăm împreună și el nu auzea telefonul.»."
         }
       ],
@@ -7397,9 +7499,12 @@
           "prompt": "У какого входа обычно встречаются участники? Ответьте по-румынски.",
           "answers": [
             "la intrarea principală",
-            "intrarea principală"
+            "intrarea principală",
+            "Ne întâlnim de obicei la intrarea principală.",
+            "Se întâlnesc de obicei la intrarea principală.",
+            "Se întâlnesc la intrarea principală."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Ne întâlnim de obicei la intrarea principală.»"
         },
         {
@@ -7417,9 +7522,12 @@
           "prompt": "Куда она вернулась после прогулки? Ответьте по-румынски.",
           "answers": [
             "la serviciu",
-            "serviciu"
+            "serviciu",
+            "S-a întors la serviciu.",
+            "Ea s-a întors la serviciu.",
+            "Apoi ea s-a întors la serviciu."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Apoi ea s-a întors la serviciu.»"
         },
         {
@@ -7427,9 +7535,14 @@
           "answers": [
             "douăzeci",
             "20",
-            "douăzeci de minute"
+            "douăzeci de minute",
+            "numai douăzeci de minute",
+            "20 de minute",
+            "Plimbarea a durat douăzeci de minute.",
+            "Plimbarea a durat 20 de minute.",
+            "Ne-am plimbat numai douăzeci de minute."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Ne întâlnim de obicei la intrarea principală. De data aceasta o prietenă se grăbea, așa că ne-am plimbat numai douăzeci de minute. Apoi ea s-a întors la serviciu.»."
         }
       ]
@@ -8429,9 +8542,12 @@
           "answers": [
             "bonul",
             "un bon",
-            "bon"
+            "bon",
+            "Am luat și bonul.",
+            "Am păstrat bonul.",
+            "A păstrat bonul."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Eu am adus un bon, iar colega mea a pregătit întrebările.»"
         },
         {
@@ -8464,9 +8580,12 @@
           "answers": [
             "formularul",
             "un formular",
-            "formular"
+            "formular",
+            "Am completat formularul.",
+            "La înscriere am completat formularul.",
+            "A completat formularul."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Ca să mă pregătesc, am luat un formular.»"
         },
         {
@@ -8487,18 +8606,23 @@
             "pentru ziua următoare",
             "în ziua următoare",
             "ziua următoare",
-            "a doua zi"
+            "a doua zi",
+            "Plata era programată pentru ziua următoare.",
+            "Plata a fost programată pentru ziua următoare."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Nu am plătit atunci; plata era programată pentru ziua următoare.»"
         },
         {
           "prompt": "Заплатил ли рассказчик в момент записи?",
           "answers": [
             "nu",
-            "nu a plătit atunci"
+            "nu a plătit atunci",
+            "Nu am plătit atunci.",
+            "Nu, nu a plătit atunci.",
+            "Nu, nu am plătit atunci."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «La înscriere am completat formularul și am trimis o copie a actului. Nu am plătit atunci; plata era programată pentru ziua următoare. Am păstrat dovada trimiterii documentelor.»."
         }
       ]
@@ -9624,9 +9748,14 @@
           "answers": [
             "un buzunar",
             "buzunarul",
-            "buzunar"
+            "buzunar",
+            "un buzunar rupt",
+            "Avea un buzunar rupt.",
+            "Un buzunar era rupt.",
+            "Buzunarul era rupt.",
+            "Geanta avea un buzunar rupt."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Mai întâi am descris-o: era mică, gri și avea un buzunar rupt.»"
         },
         {
@@ -9667,9 +9796,12 @@
           "prompt": "Кто передал семье новый ключ? Ответьте по-румынски.",
           "answers": [
             "proprietara",
-            "de la proprietară"
+            "de la proprietară",
+            "Cheia nouă am primit-o de la proprietară.",
+            "Am primit cheia de la proprietară.",
+            "Proprietara le-a dat cheia."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Cheia nouă am primit-o de la proprietară.»"
         },
         {
@@ -10768,27 +10900,37 @@
           "prompt": "Почему читали именно на кухне? Ответьте по-румынски.",
           "answers": [
             "era mai cald",
-            "pentru că era mai cald"
+            "pentru că era mai cald",
+            "Citeam în bucătărie pentru că era mai cald.",
+            "Citea în bucătărie pentru că era mai cald.",
+            "De obicei citeam în bucătărie, unde era mai cald."
           ],
-          "explanation": "Сверьте ответ с фрагментом: «De obicei citeam în bucătărie, unde era mai cald.»"
+          "explanation": "Сверьте ответ с фрагментом: «De obicei citeam în bucătărie, unde era mai cald.»",
+          "format": "full"
         },
         {
           "prompt": "Кто пришёл однажды вечером обсудить отопление? Ответьте по-румынски.",
           "answers": [
             "un vecin",
             "vecinul",
-            "vecin"
+            "vecin",
+            "A venit un vecin.",
+            "Într-o seară a venit un vecin."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Într-o seară a venit un vecin și am discutat despre o problemă cu încălzirea.»"
         },
         {
           "prompt": "В какой комнате рассказчик обычно читал?",
           "answers": [
             "în bucătărie",
-            "bucătărie"
+            "bucătărie",
+            "Citeam în bucătărie.",
+            "De obicei citeam în bucătărie.",
+            "Citea în bucătărie.",
+            "De obicei citea în bucătărie."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În vechiul apartament era frig iarna. De obicei citeam în bucătărie, unde era mai cald. Într-o seară a venit un vecin și am discutat despre o problemă cu încălzirea.»."
         }
       ],
@@ -10798,9 +10940,12 @@
           "answers": [
             "la bunici",
             "bunicii",
-            "bunici"
+            "bunici",
+            "Mergeam la bunici.",
+            "Mergea la bunici.",
+            "Când eram copil, mergeam des la bunici."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Când eram copil, mergeam des la bunici.»"
         },
         {
@@ -10808,18 +10953,23 @@
           "answers": [
             "vara",
             "într-o vară",
-            "vară"
+            "vară",
+            "Am găsit scrisoarea într-o vară.",
+            "A găsit scrisoarea vara.",
+            "Într-o vară am găsit o scrisoare veche într-o cutie."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Într-o vară am găsit o scrisoare veche într-o cutie.»"
         },
         {
           "prompt": "Кто объяснил историю письма? Ответьте по-румынски.",
           "answers": [
             "bunicul",
-            "bunic"
+            "bunic",
+            "Bunicul mi-a explicat cine a scris-o și de ce o păstra.",
+            "Bunicul i-a explicat povestea scrisorii."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Bunicul mi-a explicat cine a scris-o și de ce o păstra.»"
         },
         {
@@ -12000,9 +12150,11 @@
           "answers": [
             "să facă fotografii",
             "fotografie",
-            "fotografii"
+            "fotografii",
+            "Ana vrea să facă fotografii.",
+            "Ana a ales să facă fotografii."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «La atelier vreau să învăț să desenez, iar Ana vrea să facă fotografii.»"
         },
         {
@@ -13108,9 +13260,13 @@
           "answers": [
             "două",
             "doi",
-            "2"
+            "2",
+            "vineri și duminică",
+            "Sunt două zile.",
+            "Sunt menționate două zile.",
+            "Sunt menționate două zile, vineri și duminică."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am vrut să verific două lucruri: locul exact și următorul pas.»"
         },
         {
@@ -13153,9 +13309,14 @@
           "answers": [
             "al persoanei care primește coletul",
             "al destinatarului",
-            "numărul destinatarului"
+            "numărul destinatarului",
+            "numărul de telefon al persoanei care primește coletul",
+            "Voi trimite numărul destinatarului.",
+            "Va trimite numărul de telefon al persoanei care primește coletul.",
+            "Eu voi trimite dimineața un mesaj cu numărul de telefon al persoanei care primește coletul."
           ],
-          "explanation": "Сверьте ответ с фрагментом: «Eu voi trimite dimineața un mesaj cu numărul de telefon al persoanei care primește coletul.»"
+          "explanation": "Сверьте ответ с фрагментом: «Eu voi trimite dimineața un mesaj cu numărul de telefon al persoanei care primește coletul.»",
+          "format": "full"
         },
         {
           "prompt": "В какой день приедет курьер?",
@@ -14167,9 +14328,13 @@
             "le taie",
             "le tăiem",
             "să le tăiem",
-            "le tăiem apoi"
+            "le tăiem apoi",
+            "Apoi să le tăiem.",
+            "Apoi le tăiem.",
+            "Apoi le taie.",
+            "În rețetă scrie să spălăm roșiile, apoi să le tăiem."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «În rețetă scrie să spălăm roșiile, apoi să le tăiem.»"
         },
         {
@@ -14179,9 +14344,13 @@
             "gustăm mâncarea",
             "să guste mâncarea",
             "să gustăm",
-            "gustăm"
+            "gustăm",
+            "după ce gustăm mâncarea",
+            "Trebuie să gustăm mâncarea.",
+            "Mai întâi gustăm mâncarea.",
+            "O punem la final, după ce gustăm mâncarea."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «O punem la final, după ce gustăm mâncarea.»"
         },
         {
@@ -14217,9 +14386,12 @@
             "să aștepte",
             "să așteptăm",
             "așteptăm",
-            "așteptați"
+            "așteptați",
+            "Apoi așteptați.",
+            "Trebuie să așteptăm.",
+            "Mai întâi îl opriți, apoi așteptați."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Mai întâi îl opriți, apoi așteptați.»"
         },
         {
@@ -14237,9 +14409,13 @@
           "prompt": "Можно ли открывать крышку во время работы прибора?",
           "answers": [
             "nu",
-            "nu se poate"
+            "nu se poate",
+            "nu deschideți capacul",
+            "Nu deschideți capacul când aparatul funcționează.",
+            "Nu, nu se poate.",
+            "Nu se poate deschide capacul când aparatul funcționează."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Instrucțiunea începe cu un avertisment: nu deschideți capacul când aparatul funcționează. Mai întâi îl opriți, apoi așteptați. Am cerut să mi se arate butonul corect, ca să nu ghicesc.»."
         }
       ]
@@ -15297,9 +15473,13 @@
             "trei",
             "15",
             "15:00",
-            "la 15"
+            "la 15",
+            "Am ales ora trei.",
+            "A ales ora trei.",
+            "Am ales ora 15.",
+            "M-a trecut pe listă pentru joi la trei."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «La zece am seminar, așa că am ales ora trei.»"
         },
         {
@@ -15308,9 +15488,12 @@
             "prin mesaj",
             "printr-un mesaj",
             "un mesaj",
-            "mesaj"
+            "mesaj",
+            "Îmi va trimite confirmarea prin mesaj.",
+            "Îi va trimite confirmarea prin mesaj.",
+            "Secretara va trimite confirmarea prin mesaj."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Mi-a spus că m-a trecut pe listă pentru joi la trei și că îmi va trimite confirmarea prin mesaj.»"
         },
         {
@@ -16321,17 +16504,24 @@
             "mai este un pachet acasă",
             "mai au un pachet",
             "este un pachet acasă",
-            "au deja un pachet"
+            "au deja un pachet",
+            "pentru că mai este un pachet acasă",
+            "Nu cumpărăm orez, pentru că mai este un pachet acasă.",
+            "Nu cumpără orez pentru că mai au un pachet acasă."
           ],
-          "explanation": "Сверьте ответ с фрагментом: «Nu cumpărăm orez, pentru că mai este un pachet acasă.»"
+          "explanation": "Сверьте ответ с фрагментом: «Nu cumpărăm orez, pentru că mai este un pachet acasă.»",
+          "format": "full"
         },
         {
           "prompt": "Чего нужно два килограмма?",
           "answers": [
             "cartofi",
-            "de cartofi"
+            "de cartofi",
+            "două kilograme de cartofi",
+            "Avem nevoie de două kilograme de cartofi.",
+            "Au nevoie de două kilograme de cartofi."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Pentru cină avem nevoie de două kilograme de cartofi și de un kilogram de roșii. Sare avem suficientă. Nu cumpărăm orez, pentru că mai este un pachet acasă.»."
         }
       ],
@@ -17366,9 +17556,15 @@
             "da",
             "da, îl aștepta",
             "da, încă îl aștepta",
-            "da, îl așteptam"
+            "da, îl așteptam",
+            "îl așteptam",
+            "îl aștepta",
+            "încă îl aștepta",
+            "încă îl așteptam",
+            "Încă nu am primit coletul și îl așteptam.",
+            "Povestitorul încă aștepta coletul."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Încă nu am primit coletul și îl așteptam. Nu era adevărat că nu îl mai voiam. Am explicat că nu am primit niciun aviz și că nimeni nu m-a sunat.»."
         }
       ],
@@ -17378,9 +17574,11 @@
           "answers": [
             "la primul etaj",
             "primul etaj",
-            "la etajul întâi"
+            "la etajul întâi",
+            "Au căutat la primul etaj.",
+            "Nu era nicio sală liberă la primul etaj."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Nu era nicio sală liberă la primul etaj.»"
         },
         {
@@ -17388,9 +17586,13 @@
           "answers": [
             "o masă",
             "masa",
-            "masă"
+            "masă",
+            "Am găsit o masă.",
+            "Acolo am găsit o masă.",
+            "Au găsit o masă.",
+            "La parter au găsit o masă."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Acolo am găsit o masă, dar nu am găsit niciun scaun disponibil.»"
         },
         {
@@ -17409,9 +17611,12 @@
           "prompt": "На каком этаже нашли стол?",
           "answers": [
             "la parter",
-            "parter"
+            "parter",
+            "Am găsit o masă la parter.",
+            "Au găsit masa la parter.",
+            "Masa era la parter."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Nu era nicio sală liberă la primul etaj. Cineva ne-a spus să verificăm și la parter. Acolo am găsit o masă, dar nu am găsit niciun scaun disponibil.»."
         }
       ]
@@ -18351,9 +18556,12 @@
           "answers": [
             "din curte",
             "curtea",
-            "curte"
+            "curte",
+            "Am ieșit din curte.",
+            "A ieșit din curte.",
+            "Am ieșit din curte și am mers spre colț."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am ieșit din curte și am mers spre colț.»"
         },
         {
@@ -18362,9 +18570,13 @@
             "spre colț",
             "la colț",
             "colț",
-            "către colț"
+            "către colț",
+            "Am mers spre colț.",
+            "A mers spre colț.",
+            "S-a îndreptat spre colț.",
+            "Am ieșit din curte și am mers spre colț."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am ieșit din curte și am mers spre colț.»"
         },
         {
@@ -18372,9 +18584,12 @@
           "answers": [
             "lângă poartă",
             "poarta",
-            "poartă"
+            "poartă",
+            "Lângă poartă am văzut semnul cu adresa corectă.",
+            "A văzut semnul lângă poartă.",
+            "Semnul era lângă poartă."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Lângă poartă am văzut semnul cu adresa corectă.»"
         },
         {
@@ -18394,18 +18609,23 @@
           "answers": [
             "lângă o stație",
             "o stație",
-            "stație"
+            "stație",
+            "Apartamentul era lângă o stație.",
+            "Apartamentul era lângă o stație, nu deasupra unui magazin."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Apartamentul era lângă o stație, nu deasupra unui magazin.»"
         },
         {
           "prompt": "Откуда приехал рассказчик? Ответьте по-румынски.",
           "answers": [
             "de la serviciu",
-            "serviciu"
+            "serviciu",
+            "Am venit de la serviciu.",
+            "A venit de la serviciu.",
+            "Am venit de la serviciu cu autobuzul."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am venit de la serviciu cu autobuzul și am coborât cu o stație prea devreme.»"
         },
         {
@@ -18423,9 +18643,14 @@
           "prompt": "Рассказчик вышел на нужной остановке?",
           "answers": [
             "nu",
-            "nu, cu o stație prea devreme"
+            "nu, cu o stație prea devreme",
+            "cu o stație prea devreme",
+            "Am coborât cu o stație prea devreme.",
+            "A coborât cu o stație prea devreme.",
+            "Nu, a coborât cu o stație prea devreme."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Apartamentul era lângă o stație, nu deasupra unui magazin. Am venit de la serviciu cu autobuzul și am coborât cu o stație prea devreme. Am continuat pe jos.»."
+          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Apartamentul era lângă o stație, nu deasupra unui magazin. Am venit de la serviciu cu autobuzul și am coborât cu o stație prea devreme. Am continuat pe jos.».",
+          "format": "full"
         }
       ]
     },
@@ -19330,18 +19555,24 @@
           "answers": [
             "seara",
             "de seară",
-            "un curs de seară"
+            "un curs de seară",
+            "Am nevoie de un curs de seară.",
+            "Are nevoie de un curs de seară.",
+            "Am nevoie de un curs de seară, pentru că lucrez dimineața."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am nevoie de un curs de seară, pentru că lucrez dimineața.»"
         },
         {
           "prompt": "С кем обсуждали расписание? Ответьте по-румынски.",
           "answers": [
             "cu profesoara",
-            "profesoara"
+            "profesoara",
+            "Am vorbit cu profesoara despre program.",
+            "A vorbit cu profesoara despre program.",
+            "A discutat cu profesoara."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am vorbit cu profesoara despre program și m-am gândit la varianta de marți.»"
         },
         {
@@ -19372,9 +19603,12 @@
           "answers": [
             "de plante",
             "plante",
-            "plantele"
+            "plantele",
+            "Colega mea se ocupă de plante.",
+            "Colega se ocupă de plante.",
+            "Eu mă ocup de cumpărături, iar colega mea de plante."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Eu mă ocup de cumpărături, iar colega mea de plante.»"
         },
         {
@@ -19402,9 +19636,11 @@
           "prompt": "Кто занимается покупками?",
           "answers": [
             "povestitorul",
-            "eu"
+            "eu",
+            "Eu mă ocup de cumpărături.",
+            "Povestitorul se ocupă de cumpărături."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Eu mă ocup de cumpărături, iar colega mea de plante. Seara vorbim despre ce mai trebuie făcut. Dacă am nevoie de ajutor, întreb direct, nu schimb lista fără să anunț.»."
         }
       ]
@@ -20461,9 +20697,13 @@
             "camera arătată prima",
             "camera arătată prima dată",
             "prima",
-            "prima cameră"
+            "prima cameră",
+            "camera pe care a arătat-o prima dată recepționerul",
+            "Prima cameră era mai mare.",
+            "Camera pe care a arătat-o prima dată recepționerul era mai mare.",
+            "Prima era mai mare."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am ales camera care are balcon. Camera pe care a arătat-o prima dată recepționerul era mai mare, dar nu avea balcon. Pentru mine, balconul conta mai mult decât mărimea.»"
         },
         {
@@ -20472,9 +20712,11 @@
             "recepționerul",
             "un recepționer",
             "recepționer",
-            "recepționerul hotelului"
+            "recepționerul hotelului",
+            "Recepționerul a arătat camerele.",
+            "Recepționerul le-a arătat camerele."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Camera pe care a arătat-o prima dată recepționerul era mai mare, dar nu avea balcon.»"
         },
         {
@@ -20493,9 +20735,12 @@
             "balconul",
             "un balcon",
             "balcon",
-            "balconul camerei"
+            "balconul camerei",
+            "Balconul conta mai mult decât mărimea.",
+            "Pentru mine, balconul conta mai mult decât mărimea.",
+            "Balconul era mai important."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am ales camera care are balcon. Camera pe care a arătat-o prima dată recepționerul era mai mare, dar nu avea balcon. Pentru mine, balconul conta mai mult decât mărimea.»."
         }
       ],
@@ -20536,9 +20781,12 @@
           "answers": [
             "un loc liniștit",
             "liniștit",
-            "loc liniștit"
+            "loc liniștit",
+            "Prietenul căuta un loc liniștit.",
+            "Prietenul căuta tocmai un loc liniștit.",
+            "Căuta un loc liniștit."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am recomandat biblioteca unde învăț de obicei. Nu era cea mai apropiată, dar avea o sală care rămânea liniștită după prânz. Prietenul căuta tocmai un loc liniștit.»."
         }
       ]
@@ -21695,9 +21943,13 @@
           "answers": [
             "ploaie",
             "ploaia",
-            "să plouă"
+            "să plouă",
+            "va ploua",
+            "dacă va ploua",
+            "Nu știam dacă va ploua.",
+            "Se temeau că va ploua."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am stabilit să intrăm în cafenea când începe ploaia.»"
         },
         {
@@ -21706,8 +21958,10 @@
             "când începe ploaia",
             "la începutul ploii"
           ],
-          "format": "short",
-          "explanation": "Сверьте ответ с фрагментом: «Am stabilit să intrăm în cafenea când începe ploaia.»"
+          "explanation": "Сверьте ответ с фрагментом: «Am stabilit să intrăm în cafenea când începe ploaia.»",
+          "frames": [
+            "Am stabilit să intrăm în cafenea {}."
+          ]
         },
         {
           "prompt": "Куда решили зайти, если начнётся дождь?",
@@ -22789,9 +23043,13 @@
           "prompt": "Что проверили прежде, чем купить воду? Ответьте по-румынски.",
           "answers": [
             "peronul",
-            "peron"
+            "peron",
+            "Am verificat peronul.",
+            "Mai întâi am verificat peronul.",
+            "A verificat peronul.",
+            "Mai întâi am verificat peronul, apoi am cumpărat apă."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Mai întâi am verificat peronul, apoi am cumpărat apă.»"
         },
         {
@@ -22812,9 +23070,13 @@
           "answers": [
             "locul de lângă geam",
             "lângă geam",
-            "un loc lângă geam"
+            "un loc lângă geam",
+            "Am găsit locul de lângă geam.",
+            "A găsit locul de lângă geam.",
+            "A găsit un loc lângă geam.",
+            "Am urcat fără grabă și am găsit locul de lângă geam."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am urcat fără grabă și am găsit locul de lângă geam.»"
         },
         {
@@ -22836,9 +23098,13 @@
           "answers": [
             "bonul",
             "un bon",
-            "bon"
+            "bon",
+            "Am arătat bonul.",
+            "Mai întâi am arătat bonul.",
+            "A arătat bonul.",
+            "Mai întâi am arătat bonul, apoi am explicat diferența de mărime."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am pregătit un bon, dar nu am vrut să încep discuția cu toate întrebările deodată.»"
         },
         {
@@ -23880,9 +24146,14 @@
             "patruzeci",
             "40",
             "patruzeci de lei",
-            "40 de lei"
+            "40 de lei",
+            "cu patruzeci de lei",
+            "cu 40 de lei",
+            "Camera mică era cu patruzeci de lei mai ieftină.",
+            "Camera mică era cu 40 de lei mai ieftină.",
+            "Camera mică este cu patruzeci de lei mai ieftină."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Camera mică era cu patruzeci de lei mai ieftină, dar nu avea masă.»"
         },
         {
@@ -23890,9 +24161,12 @@
           "answers": [
             "masă",
             "o masă",
-            "masa"
+            "masa",
+            "Camera mică nu avea masă.",
+            "Nu avea masă.",
+            "În camera mică nu era masă."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Pentru că aveam de scris, am ales-o pe cea cu masă.»"
         },
         {
@@ -23910,9 +24184,15 @@
           "prompt": "Почему выбрали комнату со столом?",
           "answers": [
             "pentru că avea de scris",
-            "pentru a scrie"
+            "pentru a scrie",
+            "pentru că aveam de scris",
+            "aveam de scris",
+            "avea de scris",
+            "Pentru că aveam de scris, am ales-o pe cea cu masă.",
+            "A ales camera cu masă pentru că avea de scris."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Camera mică era cu patruzeci de lei mai ieftină, dar nu avea masă. Camera mare era mai luminoasă. Pentru că aveam de scris, am ales-o pe cea cu masă.»."
+          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Camera mică era cu patruzeci de lei mai ieftină, dar nu avea masă. Camera mare era mai luminoasă. Pentru că aveam de scris, am ales-o pe cea cu masă.».",
+          "format": "full"
         }
       ],
       "transferQuestions": [
@@ -23921,9 +24201,11 @@
           "answers": [
             "mărimea",
             "erau prea mici",
-            "prea mici"
+            "prea mici",
+            "Pantofii negri erau prea mici.",
+            "Pantofii negri erau mai ieftini, dar prea mici."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Pantofii negri erau mai ieftini, dar prea mici.»"
         },
         {
@@ -23942,9 +24224,11 @@
             "erau mai ieftini",
             "prețul",
             "prețul mai mic",
-            "mai ieftini"
+            "mai ieftini",
+            "Pantofii negri erau mai ieftini.",
+            "Pantofii negri erau mai ieftini, dar prea mici."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Pantofii negri erau mai ieftini, dar prea mici.»"
         },
         {
@@ -23953,9 +24237,13 @@
             "albastru",
             "albaștri",
             "albastră",
-            "culoarea albastră"
+            "culoarea albastră",
+            "Am ales culoarea albastră.",
+            "A ales culoarea albastră.",
+            "A ales pantofii albaștri.",
+            "Am ales culoarea albastră, pentru că îmi plăcea mai mult."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Pantofii negri erau mai ieftini, dar prea mici. Cei albaștri erau la fel de comozi ca cei maro. Am ales culoarea albastră, pentru că îmi plăcea mai mult.»."
         }
       ]
@@ -25000,18 +25288,25 @@
           "answers": [
             "doi ani",
             "de doi ani",
-            "2 ani"
+            "2 ani",
+            "de 2 ani",
+            "Locuiesc aici de doi ani.",
+            "Locuiește aici de doi ani.",
+            "Povestitorul locuiește aici de doi ani."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Locuiesc aici de doi ani, dar problema despre care întreb a început doar luni.»"
         },
         {
           "prompt": "До какого дня он готов ждать визита? Ответьте по-румынски.",
           "answers": [
             "până vineri",
-            "vineri"
+            "vineri",
+            "Pot aștepta până vineri.",
+            "Poate aștepta până vineri.",
+            "Pentru vizită pot aștepta până vineri, nu mai mult."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Pentru vizită pot aștepta până vineri, nu mai mult.»"
         },
         {
@@ -25055,27 +25350,39 @@
             "douăzeci",
             "20",
             "douăzeci de minute",
-            "20 de minute"
+            "20 de minute",
+            "în douăzeci de minute",
+            "în 20 de minute",
+            "Un coleg a terminat în douăzeci de minute.",
+            "A terminat în douăzeci de minute.",
+            "Colegul a terminat în 20 de minute."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Un coleg a terminat în douăzeci de minute, dar eu încă aveam o întrebare.»"
         },
         {
           "prompt": "Что у рассказчика ещё оставалось, когда коллега уже закончил? Ответьте по-румынски.",
           "answers": [
             "o întrebare",
-            "întrebare"
+            "întrebare",
+            "încă aveam o întrebare",
+            "Eu încă aveam o întrebare.",
+            "Încă avea o întrebare.",
+            "Povestitorul mai avea o întrebare."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Un coleg a terminat în douăzeci de minute, dar eu încă aveam o întrebare.»"
         },
         {
           "prompt": "До какого дня дан срок?",
           "answers": [
             "până joi",
-            "joi"
+            "joi",
+            "Profesorul ne-a dat termen până joi.",
+            "Termenul este până joi.",
+            "Au termen până joi."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am lucrat la exercițiu timp de o oră. Profesorul ne-a dat termen până joi. Un coleg a terminat în douăzeci de minute, dar eu încă aveam o întrebare.»."
         }
       ]
@@ -26080,17 +26387,26 @@
           "prompt": "Почему рассказчик рад за сестру? Ответьте по-румынски.",
           "answers": [
             "a terminat cursul",
-            "pentru că a terminat cursul"
+            "pentru că a terminat cursul",
+            "sora mea a terminat cursul",
+            "Sora lui a terminat cursul.",
+            "Mă bucur că sora mea a terminat cursul.",
+            "Se bucură pentru că sora lui a terminat cursul."
           ],
-          "explanation": "Сверьте ответ с фрагментом: «Mă bucur că sora mea a terminat cursul.»"
+          "explanation": "Сверьте ответ с фрагментом: «Mă bucur că sora mea a terminat cursul.»",
+          "format": "full"
         },
         {
           "prompt": "Как сестра чувствует себя помимо радости? Ответьте по-румынски.",
           "answers": [
             "obosită",
-            "e obosită"
+            "e obosită",
+            "este obosită",
+            "Ea este obosită.",
+            "Sora este obosită.",
+            "Ea este obosită, dar foarte bucuroasă."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Ea este obosită, dar foarte bucuroasă.»"
         },
         {
@@ -26123,9 +26439,13 @@
           "answers": [
             "are o altă programare",
             "am o altă programare",
-            "o altă programare"
+            "o altă programare",
+            "am doar o altă programare",
+            "are doar o altă programare",
+            "pentru că are o altă programare",
+            "Nu poate veni pentru că are o altă programare."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Nu sunt supărat pe nimeni; am doar o altă programare.»"
         },
         {
@@ -26155,9 +26475,14 @@
           "prompt": "Рассказчик сердится на кого-то?",
           "answers": [
             "nu",
-            "nu este supărat pe nimeni"
+            "nu este supărat pe nimeni",
+            "nu sunt supărat pe nimeni",
+            "Nu, nu este supărat pe nimeni.",
+            "Nu, nu sunt supărat pe nimeni.",
+            "Nu sunt supărat pe nimeni, am doar o altă programare."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Îmi pare rău că nu pot veni la întâlnire. Nu sunt supărat pe nimeni; am doar o altă programare. Prietena a spus că înțelege și am ales altă zi.»."
+          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Îmi pare rău că nu pot veni la întâlnire. Nu sunt supărat pe nimeni; am doar o altă programare. Prietena a spus că înțelege și am ales altă zi.».",
+          "format": "full"
         }
       ]
     },
@@ -27206,9 +27531,14 @@
           "prompt": "Известна ли рассказчику причина неисправности?",
           "answers": [
             "nu",
-            "nu cunoaște cauza"
+            "nu cunoaște cauza",
+            "nu știu",
+            "nu știe",
+            "Nu știu dacă problema vine de la buton sau din altă parte.",
+            "Nu știe care este cauza.",
+            "Nu, nu cunoaște cauza."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Рассказчик описывает наблюдение и прямо говорит, что причина ему неизвестна."
         }
       ],
@@ -27220,18 +27550,25 @@
             "dacă o împingem tare",
             "când o împingem tare",
             "o împingem tare",
-            "numai dacă o împingem tare"
+            "numai dacă o împingem tare",
+            "Numai dacă o împingem tare se închide.",
+            "Ușa se închide numai dacă o împingem tare.",
+            "Se închide dacă o împingem tare."
           ],
-          "explanation": "Сверьте ответ с фрагментом: «Vecina de la parter mi-a spus că numai dacă o împingem tare se închide.»"
+          "explanation": "Сверьте ответ с фрагментом: «Vecina de la parter mi-a spus că numai dacă o împingem tare se închide.»",
+          "format": "full"
         },
         {
           "prompt": "Что именно попросили у администратора? Ответьте по-румынски.",
           "answers": [
             "o verificare",
             "verificarea",
-            "verificare"
+            "verificare",
+            "Am cerut o verificare.",
+            "Au cerut o verificare.",
+            "Am anunțat administratorul și am cerut o verificare."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am anunțat administratorul și am cerut o verificare.»"
         },
         {
@@ -28315,9 +28652,13 @@
           "prompt": "Меняется ли число людей в брони?",
           "answers": [
             "nu",
-            "nu se schimbă"
+            "nu se schimbă",
+            "nu numărul de persoane",
+            "Vreau să schimb ziua, nu numărul de persoane.",
+            "Nu, nu se schimbă.",
+            "Numărul de persoane nu se schimbă."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Rezervarea mea era pentru o singură persoană. Vreau să schimb ziua, nu numărul de persoane. Am cerut să primesc în scris noua dată înainte să cumpăr alt bilet.»."
         }
       ],
@@ -28327,9 +28668,12 @@
           "answers": [
             "zgomotul",
             "era zgomotoasă",
-            "zgomot"
+            "zgomot",
+            "zgomotoasă",
+            "Camera primită era zgomotoasă.",
+            "Camera era zgomotoasă."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Camera primită era zgomotoasă.»"
         },
         {
@@ -28348,9 +28692,12 @@
           "prompt": "До какого приёма пищи она обещала ответить? Ответьте по-румынски.",
           "answers": [
             "înainte de cină",
-            "cină"
+            "cină",
+            "Îmi răspunde înainte de cină.",
+            "Va răspunde înainte de cină.",
+            "Angajata a spus că verifică disponibilitatea și că îmi răspunde înainte de cină."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Angajata a spus că verifică disponibilitatea și că îmi răspunde înainte de cină.»"
         },
         {
@@ -28358,9 +28705,13 @@
           "answers": [
             "mai liniștită",
             "o cameră mai liniștită",
-            "una mai liniștită"
+            "una mai liniștită",
+            "Am cerut o cameră mai liniștită.",
+            "A cerut o cameră mai liniștită.",
+            "Am cerut una mai liniștită.",
+            "Nu am cerut una mai mare, ci una mai liniștită."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Camera primită era zgomotoasă. Nu am cerut una mai mare, ci una mai liniștită. Angajata a spus că verifică disponibilitatea și că îmi răspunde înainte de cină.»."
         }
       ]
@@ -29378,9 +29729,12 @@
           "prompt": "Какая часть тела болит? Ответьте по-румынски.",
           "answers": [
             "gâtul",
-            "gât"
+            "gât",
+            "Mă doare gâtul.",
+            "Îl doare gâtul.",
+            "Mă doare gâtul de luni."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am spus că mă doare gâtul de luni.»"
         },
         {
@@ -29409,9 +29763,12 @@
           "prompt": "С какого дня болит горло?",
           "answers": [
             "de luni",
-            "luni"
+            "luni",
+            "Mă doare gâtul de luni.",
+            "Îl doare gâtul de luni.",
+            "Am spus că mă doare gâtul de luni."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am spus că mă doare gâtul de luni. Nu am încercat să explic de ce. Pentru mine era important să precizez că senzația continuă și să aflu ora vizitei.»."
         }
       ],
@@ -29443,18 +29800,26 @@
           "answers": [
             "pe o foaie",
             "o foaie",
-            "pe hârtie"
+            "pe hârtie",
+            "Mi-a scris ora pe o foaie.",
+            "A scris ora pe o foaie.",
+            "Angajata a scris ora pe o foaie."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Angajata a repetat numele documentului și mi-a scris ora pe o foaie.»"
         },
         {
           "prompt": "Почему пришлось повторно уточнить документ?",
           "answers": [
             "nu auzise bine",
-            "nu a auzit bine răspunsul"
+            "nu a auzit bine răspunsul",
+            "nu am auzit bine",
+            "Nu am auzit bine răspunsul la telefon.",
+            "Nu a auzit bine răspunsul la telefon.",
+            "Pentru că nu a auzit bine răspunsul."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «La recepție am întrebat ce document trebuie să aduc. Nu am auzit bine răspunsul la telefon. Angajata a repetat numele documentului și mi-a scris ora pe o foaie.»."
+          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «La recepție am întrebat ce document trebuie să aduc. Nu am auzit bine răspunsul la telefon. Angajata a repetat numele documentului și mi-a scris ora pe o foaie.».",
+          "format": "full"
         }
       ]
     },
@@ -30488,16 +30853,25 @@
             "o fotografie de pe telefon",
             "o fotografie făcută cu telefonul"
           ],
-          "explanation": "Сверьте ответ с фрагментом: «Nu am presupus că o fotografie făcută cu telefonul era automat suficientă.»"
+          "explanation": "Сверьте ответ с фрагментом: «Nu am presupus că o fotografie făcută cu telefonul era automat suficientă.»",
+          "frames": [
+            "Trebuie să afle dacă {} este suficientă.",
+            "Nu am presupus că {} era automat suficientă."
+          ]
         },
         {
           "prompt": "Что рассказчик хочет отправить? Ответьте по-румынски.",
           "answers": [
             "o copie",
             "copia",
-            "copie"
+            "copie",
+            "să trimit o copie",
+            "pot trimite o copie",
+            "Vrea să trimită o copie.",
+            "Vreau să trimit o copie.",
+            "Am întrebat dacă pot trimite o copie."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am întrebat unde trebuie să semnez și dacă pot trimite o copie.»"
         },
         {
@@ -30506,18 +30880,24 @@
             "unde trebuie să semneze",
             "unde trebuie să semnez",
             "locul semnăturii",
-            "unde să semneze"
+            "unde să semneze",
+            "Am întrebat unde trebuie să semnez.",
+            "A întrebat unde trebuie să semneze.",
+            "Am întrebat unde trebuie să semnez și dacă pot trimite o copie."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am întrebat unde trebuie să semnez și dacă pot trimite o copie.»"
         },
         {
           "prompt": "Чего не было в заявке?",
           "answers": [
             "semnătura",
-            "nu era semnată"
+            "nu era semnată",
+            "Lipsea semnătura.",
+            "Cererea nu era semnată.",
+            "Cererea era completă, dar nu era semnată."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Cererea era completă, dar nu era semnată. Am întrebat unde trebuie să semnez și dacă pot trimite o copie. Nu am presupus că o fotografie făcută cu telefonul era automat suficientă.»."
         }
       ],
@@ -30539,9 +30919,11 @@
           "prompt": "О каком дне спрашивают применительно к материалам? Ответьте по-румынски.",
           "answers": [
             "prima zi",
-            "din prima zi"
+            "din prima zi",
+            "Este vorba despre prima zi.",
+            "Întrebarea se referă la prima zi."
           ],
-          "format": "short",
+          "format": "full",
           "explanation": "Сверьте ответ с фрагментом: «Am primit lista pentru curs, dar nu știam dacă trebuie să aduc toate materialele din prima zi.»"
         },
         {
@@ -30559,9 +30941,14 @@
           "answers": [
             "dacă trebuie aduse toate din prima zi",
             "toate materialele din prima zi",
-            "dacă trebuie să aduc toate materialele din prima zi"
+            "dacă trebuie să aduc toate materialele din prima zi",
+            "Nu știam dacă trebuie să aduc toate materialele din prima zi.",
+            "Nu știa dacă trebuie să aducă toate materialele din prima zi.",
+            "Nu era clar dacă trebuie aduse toate materialele din prima zi.",
+            "Am primit lista pentru curs, dar nu știam dacă trebuie să aduc toate materialele din prima zi."
           ],
-          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am primit lista pentru curs, dar nu știam dacă trebuie să aduc toate materialele din prima zi. Am cerut această clarificare și am confirmat doar ce am înțeles sigur.»."
+          "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am primit lista pentru curs, dar nu știam dacă trebuie să aduc toate materialele din prima zi. Am cerut această clarificare și am confirmat doar ce am înțeles sigur.».",
+          "format": "full"
         }
       ]
     },
