@@ -61,3 +61,9 @@ export const stageFiveEditions = new Map<string, Edition>([
 ]);
 
 export const lessonEditions = new Map([...stageFourEditions, ...stageFiveEditions]);
+
+// A change outside the lesson can leave every step identical. Keep its exact
+// prior draft identity, including the path back through earlier expansions.
+export const equivalentLessons = new Map<string, [hash: string, length: number, draftHash: string, draftLength: number]>([
+  ['G.B2.12', ['93e79ae6', 117546, '7d1b6c9c', 117549]], // retention.a207, instruction only
+]);

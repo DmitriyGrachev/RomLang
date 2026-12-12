@@ -33,9 +33,13 @@ import {validateEvent as replayEvent} from '../lib/course/record-engine.ts';
 import {visibleLanguageSupport, romanianTextSegments, findRomanianPhraseMatches} from '../lib/course/romanian-glossary.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 import {buildContentBundles} from '../scripts/build-content-bundles.mjs';
+import {ActiveStudySession} from '../lib/course/active-study-session.ts';
+import {startStudySession, recordStudySessionAttempt} from '../lib/course/study-session.ts';
 import {mount} from './fixtures/lesson-hook-harness.mjs';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true}});
+const {AnswerDetail} = await import('../app/components/AnswerDetail.tsx');
+const {default: LearningSession} = await import('../app/components/LearningSession.tsx');
 const {SavedStudyAnswer} = await import('../app/components/SavedStudyAnswer.tsx');
 const {DeepChapterView, DeepPracticeView} = await import('../app/components/DeepCourse.tsx');
 const {default: TextbookChapter} = await import('../app/components/TextbookChapter.tsx');
@@ -498,6 +502,89 @@ function submitPractice(screen: ReturnType<typeof openPractice>, answer?: string
   const form = find(screen.render(), node => node.type === 'form');
   (form.props.onSubmit as (event: {preventDefault(): void}) => void)({preventDefault() {}});
 }
+
+test('specific feedback appears only after confirmation, without adding any data to the attempt', () => {
+  storage();
+  const chapter = deepChapters.find(c => c.id === 'G.A1.01')!;
+  const sample = {...chapter, exercises: chapter.exercises.filter(e => e.id === 'G.A1.01.practice.01')};
+  const run = driver(sample);
+  const flow = openLesson(sample, run.learning);
+  finishOpeningCard(flow.render);
+  edit(flow.render(), 'Eu este');
+  const check = feedback(flow.render());
+  assert.doesNotMatch(renderToStaticMarkup(check.body), /В твоём ответе/u);
+  check.onAction();
+  assert.doesNotMatch(renderToStaticMarkup(feedback(flow.render()).body), /В твоём ответе/u);
+  const saved = run.sent.find(event => event.payload.action === 'attempt')!;
+  run.publish({pending: true});
+  assert.doesNotMatch(renderToStaticMarkup(feedback(flow.render()).body), /В твоём ответе/u);
+  run.learning.pendingEventIds = new Set([saved.id]);
+  assert.doesNotMatch(renderToStaticMarkup(feedback(flow.render()).body), /В твоём ответе/u);
+  run.learning.pendingEventIds = new Set();
+  run.publish();
+  const result = feedback(flow.render());
+  assert.match(renderToStaticMarkup(result.body), /Eu уже стоит перед пропуском/u);
+  assert.equal(saved.payload.status, 'incorrect');
+  assert.doesNotMatch(JSON.stringify(saved), /стоит перед пропуском|answerNote/u);
+  flow.unmount();
+});
+
+test('a rejected queued answer never reveals a specific lesson diagnosis', () => {
+  storage();
+  const chapter = deepChapters.find(c => c.id === 'G.A1.01')!;
+  const run = driver(chapter);
+  const flow = openLesson(chapter, run.learning);
+  finishOpeningCard(flow.render);
+  edit(flow.render(), 'Eu este');
+  feedback(flow.render()).onAction();
+  const event = run.sent.at(-1)!;
+  run.publish({pending: true});
+  run.learning.pendingEventIds = new Set([event.id]);
+  assert.doesNotMatch(renderToStaticMarkup(feedback(flow.render()).body), /В твоём ответе/u);
+  run.publish({omit: [event.id]});
+  run.learning.pendingEventIds = new Set();
+  run.learning.conflicts = [{event, reason: 'Отклонено'}];
+  const retry = flow.render();
+  assert.equal(fieldValue(retry), 'Eu este');
+  assert.doesNotMatch(renderToStaticMarkup(feedback(retry).body), /В твоём ответе/u);
+  flow.unmount();
+});
+
+test('practice and short sessions guard individual feedback by attempt ID, including stale optimistic snapshots', () => {
+  const chapter = deepChapters.find(c => c.id === 'G.A1.01')!;
+  for (const short of [false, true]) {
+    storage();
+    const {learning, sent, publish} = driver(chapter);
+    const renderer = mount();
+    const memory = new ActiveStudySession();
+    const practice = short ? undefined : openPractice(learning, chapter.id);
+    if (practice) submitPractice(practice, 'Eu este');
+    else {
+      const round = startStudySession({id: chapter.id + '~5', source: chapter.id, size: 5}, [], learning.accountScope)!;
+      const event = learning.send('study', {...round.items[0], action: 'attempt', answer: 'Eu este'});
+      memory.remember(recordStudySessionAttempt(round, lessonEvidence(event)));
+    }
+    const session = LearningSession({learning, navigate, sessionMemory: memory});
+    const details = () => {
+      const tree = practice ? practice.render() : renderer.render(session.type, session.props);
+      const detail = find(tree, node => node.type === AnswerDetail);
+      return renderToStaticMarkup(detail);
+    };
+    const event = sent.find(e => e.payload.action === 'attempt')!;
+    publish({pending: true});
+    learning.pendingEventIds = new Set([event.id]);
+    assert.equal(details(), '');
+    learning.pendingEventIds = new Set(['other']);
+    assert.match(details(), /Eu уже стоит перед пропуском/u);
+    publish();
+    learning.pendingEventIds = new Set();
+    assert.match(details(), /Eu уже стоит перед пропуском/u);
+    learning.conflicts = [{event, reason: 'Отклонено'}];
+    assert.equal(details(), '');
+    practice?.unmount();
+    renderer.unmount();
+  }
+});
 
 test('a practice check displays the full objective only with its result', t => {
   storage();
@@ -1445,6 +1532,21 @@ test('the teacher question survives reload before and after sending it exactly o
 });
 const stepKey = (tree: ReactNode) => find(tree, node => typeof node.props.stepKey === 'string').props.stepKey;
 const fieldValue = (tree: ReactNode) => find(tree, node => node.type === TypedAnswer).props.value;
+
+test('the B2.12 retention wording change preserves the complete lesson and its exact draft key', async () => {
+  const bundle = await loadChapter('G.B2.12');
+  const before = structuredClone(bundle);
+  const task = before.chapter.exercises.find(item => item.id === 'G.B2.12.retention.a207')!;
+  assert.match(task.prompt, /пятью словами/u);
+  assert.equal(task.answers[0].split(' ').length, 5);
+  task.prompt = task.prompt.replace('пятью словами', 'четырьмя словами');
+  assert.deepEqual(buildLessonSteps(before.chapter, [], before.coverage), buildLessonSteps(bundle.chapter, [], bundle.coverage));
+  const key = (data: object) => lessonStorageKey('a', 'G.B2.12', data);
+  assert.equal(key(before), 'romana-lesson-v2:' + JSON.stringify(['a', 'G.B2.12', '7d1b6c9c', 117549]));
+  assert.equal(key(bundle), key(before));
+  task.prompt = task.prompt.replace('четырьмя', 'двадцать');
+  assert.notEqual(key(before), key(bundle));
+});
 
 test('the B2.12 lesson resumes the typed draft at step four from the 60bc5af bundle', async () => {
   const values = storage();

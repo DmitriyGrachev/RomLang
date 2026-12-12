@@ -6,7 +6,7 @@ export const studyIssueCategories={spelling:'Написание',form:'Форм�
 export function normalizeDeep(value:string){return value.normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş','ș').replaceAll('ţ','ț').replace(/[’‘]/g,"'").replace(/[‐‑]/g,'-').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim()}
 export type DeepAnswerKey = Pick<DeepExercise, 'answers' | 'kind' | 'caseSensitive' | 'punctuationSensitive'>;
 
-function normalizeForAnswerKey(s: string, item: DeepAnswerKey) {
+export function normalizeForAnswerKey(s: string, item: DeepAnswerKey) {
  let normalized = s.normalize('NFC').replaceAll('ş', 'ș').replaceAll('ţ', 'ț').replaceAll('Ş', 'Ș').replaceAll('Ţ', 'Ț')
   .replace(/[’‘]/g, "'").replace(/[‐‑]/g, '-').replace(/\s+/g, ' ').trim();
  if (!item.caseSensitive && item.kind !== 'choice') normalized = normalized.toLocaleLowerCase('ro');

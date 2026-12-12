@@ -20372,7 +20372,7 @@
         "mode": "retention",
         "sinceSchedulePolicy": 3,
         "kind": "transform",
-        "prompt": "Впишите только пропущенный фрагмент. Передайте «в случае если возникнут» четырьмя словами с cazul и формой a apărea в настоящем времени. ___ probleme tehnice, contactați echipa de sprijin.",
+        "prompt": "Впишите только пропущенный фрагмент. Передайте «в случае если возникнут» пятью словами с cazul и формой a apărea в настоящем времени. ___ probleme tehnice, contactați echipa de sprijin.",
         "answers": [
           "în cazul în care apar"
         ],
