@@ -13,7 +13,7 @@ import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
 import { envelopeFromEvents } from '../lib/course/learning-state.ts';
 import { createLearningTransport } from '../lib/course/learning-transport.ts';
-import { emptySnapshot } from '../lib/course/record-engine.ts';
+import { emptySnapshot, reduceEvents, validateEvent } from '../lib/course/record-engine.ts';
 import { createLearningSync, v1LearningAdapter } from '../lib/course/sync.ts';
 import { loadPath, pathProgress } from '../lib/course/view-data/path.ts';
 import { progressViewData } from '../lib/course/view-data/progress.ts';
@@ -63,6 +63,55 @@ const advanced = {
     evidence('theory', { chapterId: theory.id, action: 'read' }),
   ],
 };
+
+test('G.B2.26 replays six saved grades as retained forms without productive work', () => {
+  const chapterId = 'G.B2.26';
+  const journal = ['control.01', 'control.02', 'control.03', 'retention.05', 'retention.01', 'retention.04']
+    .map((key, i) => ({
+      id: 'legacy-study-' + i, type: 'study' as const,
+      at: i < 3 ? '2026-12-03T09:00:00Z' : '2026-12-04T09:00:00Z',
+      payload: {
+        chapterId, chapterVersion: DEEP_VERSION, action: 'attempt', exerciseId: chapterId + '.' + key,
+        answer: 'stored answer', status: 'correct', novel: true, assisted: false, rules: 1,
+      },
+    }));
+  const state = reduceEvents(journal.map(event => validateEvent(event, catalog, snapshot, true)), catalog);
+  assert.deepEqual(state.study.map(event => event.status), journal.map(event => event.payload.status));
+  assert.deepEqual(state.events.map(event => event.payload.rules), journal.map(event => event.payload.rules));
+  const path = pathProgress(index, route, today, state.study, now);
+  const level = path.levels.find(row => row.id === 'B2')!;
+  const result = level.chapters.find(row => row.id === chapterId)!;
+  assert.equal(level.completed, 1);
+  assert.equal(result.credited, true);
+  assert.equal(result.statusLabel, 'Формы закреплены');
+  assert.equal(result.productive.work, 'Продуктивная работа · нет данных');
+  assert.equal(result.productive.assessment, 'Оценка работы · нет данных');
+  const progress = progressViewData(today, state, now).levels.at(-1)!;
+  assert.equal(progress.retained, 1);
+  assert.deepEqual(progress.productive, { done: 0, self: 0, teacher: 0 });
+});
+
+test('productive activity and both feedback sources are independent of form credit and navigation', () => {
+  const work = evidence('essay', { action: 'writing', skill: 'writing', assisted: true });
+  const feedback = (source: 'self' | 'teacher-reported', targetId = work.id) =>
+    evidence(source, { action: 'feedback', targetId, evaluation: { source, scores: {}, comment: '' } });
+  const ignored = [evidence('draft', { action: 'draft' }), evidence('listen', { action: 'listening', scenario: 'transfer' }),
+    evidence('notes', { action: 'review' }), feedback('teacher-reported', 'missing')];
+  const path = (study: StudyEvidence[]) => pathProgress(index, route, today, study, now);
+  const labels = (study: StudyEvidence[]) => path(study).levels[0].chapters[0].productive;
+  assert.match(labels(ignored).work, /нет данных/);
+  assert.match(labels([...ignored, work]).assessment, /нет данных/);
+  assert.match(labels([work, feedback('self')]).assessment, /самопроверка$/);
+  assert.match(labels([evidence('transfer', { action: 'review', scenario: 'transfer', objectiveId: chapter.objectives[0].id })]).work, /перенос/);
+  const study = [work, feedback('teacher-reported'), feedback('self'),
+    evidence('speech', { action: 'speaking', scenario: 'transfer' })];
+  assert.match(labels(study).work, /письмо, говорение, перенос/);
+  assert.match(labels(study).assessment, /самопроверка, оценка преподавателя/);
+  assert.equal(path(study).next?.id, path([]).next?.id);
+  const row = progressViewData(today, { ...snapshot, study }, now).levels[0];
+  assert.deepEqual(row.productive, { done: 1, self: 1, teacher: 1 });
+  assert.equal(row.retained, 0);
+});
 
 test('Progress matches Path by level and only an entirely retained chapter counts', () => {
   assert(partial.objectives.length > 1);
@@ -177,12 +226,14 @@ test('Progress renders new and advanced learners and keeps the legacy history li
     createElement(ProgressPageContent, { data: progressViewData(today, state, now), navigate }),
   );
   const fresh = render(snapshot);
-  assert.match(fresh, /закреплено 0 из 8/);
+  assert.match(fresh, /Формы закреплены в 0 из 8/);
+  assert.match(fresh, /Продуктивная работа · нет данных/);
   assert.equal([...fresh.matchAll(/ещё не было/g)].length, 4);
   assert.match(fresh, /href="\?page=course&amp;id=B2"/);
 
   const experienced = render({ ...advanced, study: [...advanced.study, evidence('essay', { action: 'writing' })] });
-  assert.match(experienced, /закреплено 1 из 8/);
+  assert.match(experienced, /Формы закреплены в 1 из 8/);
+  assert.match(experienced, /Продуктивная работа · выполнена в 1 из 8/);
   assert.match(experienced, /изучается 1/);
   assert.match(experienced, /Сдано работ: 1/);
   assert.match(experienced, /data-active="true"/);
@@ -226,18 +277,18 @@ test('Progress offers a history retry when the catalog is ready but the first hi
   const tree = render();
   const html = renderToStaticMarkup(tree);
   assert.match(html, /Не удалось загрузить историю занятий/);
-  assert.doesNotMatch(html, /закреплено 0|Всего дней с занятиями|ещё не было/);
+  assert.doesNotMatch(html, /Формы закреплены в 0|Всего дней с занятиями|ещё не было/);
   const button = tree.props.children[1].props.children[1];
   assert.equal(button.type, Button);
   assert.equal(button.props.children, 'Повторить');
   historyAvailable = true;
   await button.props.onClick();
   assert.equal(request.mock.callCount(), 2);
-  assert.match(renderToStaticMarkup(render()), /закреплено 0 из 8/);
+  assert.match(renderToStaticMarkup(render()), /Формы закреплены в 0 из 8/);
   historyAvailable = false;
   await sync.refresh();
   assert.equal(sync.getState().status, 'error');
-  assert.match(renderToStaticMarkup(render()), /закреплено 0 из 8/);
+  assert.match(renderToStaticMarkup(render()), /Формы закреплены в 0 из 8/);
 });
 
 test('Progress shows a guest chapter answer from v1 session history and reports a signed-in failure', async t => {

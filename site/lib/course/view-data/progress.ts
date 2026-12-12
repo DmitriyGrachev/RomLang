@@ -8,6 +8,7 @@ import type { LearningEnvelope } from '../learning-state.ts';
 import { completedChapterCount } from '../next-action.ts';
 import { chapterPracticeProgress } from '../practice-progress.ts';
 import type { Snapshot } from '../types.ts';
+import { productiveWork } from './productive-work.ts';
 
 type ProgressSnapshot = Pick<Snapshot, 'study' | 'attempts' | 'wordAttempts' | 'events'>;
 type ActivityProjection = Pick<LearningEnvelope, 'derived' | 'watermark'>;
@@ -132,8 +133,13 @@ export function progressViewData(
   const rows = levels.map(id => {
     const chapters = projection.chapters.filter(chapter => chapter.level === id);
     let studying = 0;
+    const productive = { done: 0, self: 0, teacher: 0 };
     for (const chapter of chapters) {
       const events = byChapter.get(chapter.id) ?? [];
+      const work = productiveWork(events);
+      productive.done += Number(work.done);
+      productive.self += Number(work.self);
+      productive.teacher += Number(work.teacher);
       const objectives = objectiveProgress(chapter, events);
       goals.total += objectives.length;
       goals.independent += objectives.filter(goal => goal.independent).length;
@@ -141,7 +147,7 @@ export function progressViewData(
       const retained = objectives.length > 0 && objectives.every(goal => goal.retained);
       if (!retained && chapterPracticeProgress(chapter, events, DEEP_VERSION).practiceAnswered > 0) studying++;
     }
-    return { id, total: chapters.length, retained: completedChapterCount(chapters, history, now), studying };
+    return { id, total: chapters.length, retained: completedChapterCount(chapters, history, now), studying, productive };
   });
   const skills = skillCounts(history, snapshot.attempts, now.getTime());
   return { levels: rows, goals, skills, activity: activityData(snapshot, now, daily) };
