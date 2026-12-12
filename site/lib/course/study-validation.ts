@@ -65,6 +65,11 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   const reassessment = replay ? p.reassessment === true : exercise.mode !== 'practice' && checks.length > 0
     && lastExposure.every(e => submittedAt - Date.parse(e.at) >= FAMILIAR_CHECK_DAYS * DAY_MS);
   const schedulePolicy = replay ? p.schedulePolicy : SCHEDULE_POLICY;
+  // A pending receipt can be validated more than once, including after offline sync.
+  // Its assisted flag may already include a hint inferred from incomplete history.
+  const stamped = p.schedulePolicy === SCHEDULE_POLICY && typeof p.status === 'string';
+  const explicitHelp = (stamped || replay) && typeof p.explicitHelp === 'boolean'
+    ? p.explicitHelp : replay ? undefined : p.assisted === true || p.explicitHelp === true;
   let practiceRevision:number|undefined;
   if(exercise.mode==='practice'){
    const current=currentPracticeRevision(chapter);
@@ -79,9 +84,10 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   return {...base,answer,exerciseId:exercise.id,objectiveId:objective.id,familyId:exercise.familyId,mode:exercise.mode,skill:objective.skill,
    ...(practiceRevision===undefined?{}:{practiceRevision}),
    ...(schedulePolicy===undefined?{}:{schedulePolicy}),
+   ...(explicitHelp===undefined?{}:{explicitHelp}),
    ...((status==='correct'||status==='spelling')&&typeof result.canonical==='string'?{canonical:result.canonical}:{}),
    ...(p.studyIntent==='review'?{studyIntent:'review'}:{}),...(reassessment?{reassessment:true}:{}),
-   assisted:p.assisted===true||(!reassessment&&contacts.some(e=>e.action==='help'&&e.targetId===exercise.id)),
+   assisted:p.assisted===true||(!replay&&explicitHelp===true)||(!reassessment&&contacts.some(e=>e.action==='help'&&e.targetId===exercise.id)),
    novel:replay&&typeof p.novel==='boolean'?p.novel:checks.length===0,status};
  }
  if(p.action==='writing'||p.action==='speaking'){

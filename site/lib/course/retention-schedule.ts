@@ -23,92 +23,146 @@ export function maintenanceDue(anchor: StudyEvidence, check: StudyEvidence): num
   return Date.parse(`${day}T00:00:00${zone.slice(3)}`);
 }
 
-/** One objective, deduplicated and ordered by answer time (including late deliveries).
- * Check each answer against the deadline *before* that answer. Never trust a client
- * decision about whether its tab was current when the answer was submitted.
- */
-export function retentionSchedule(items: readonly StudyEvidence[], now?: number, history = items) {
-  const legacyOnly = items.every(e => (e.schedulePolicy ?? 1) < 2);
-  const hints = legacyOnly ? [] : history.filter(e => e.action === 'help');
-  const helped = new Set<StudyEvidence>();
-  const early = new Set<string>();
-  const shown = new Map<string, number>();
-  const used = new Set<string>();
-  const eligible: StudyEvidence[] = [];
-  const days = new Set<string>();
-  // Only for replay: preserve the old short interval even across a UTC midnight.
-  const legacyDays = new Set<string>();
-  let baselineDue: number | undefined;
-  let readyAt: number | undefined;
-  let maintenanceAnchor: StudyEvidence | undefined;
-  let lastFailed: StudyEvidence | undefined;
-  let lastCorrectFamily: string | undefined;
-  let independent = false, retained = false, achieved = false;
+export const familiarWait = FAMILIAR_CHECK_DAYS * DAY_MS;
 
+export function compareContacts(a: StudyEvidence, b: StudyEvidence) {
+  // A hint and a submission may come from the same clock tick.
+  return Date.parse(a.at) - Date.parse(b.at)
+    || Number(b.action === 'help') - Number(a.action === 'help')
+    || a.id.localeCompare(b.id);
+}
+
+/** Project receipts without mutating the journal or regrading an answer. */
+export function effectiveAttempts(contacts: readonly StudyEvidence[], families: ReadonlyMap<string, string>) {
+  const last = new Map<string, number>();
+  const hints = new Map<string, Set<string>>();
+  const attempts: StudyEvidence[] = [];
+  for (const e of contacts) {
+    const family = e.action === 'help' ? families.get(e.targetId!) : e.familyId;
+    if (!family) continue;
+    const at = Date.parse(e.at);
+    const previous = last.get(family);
+    const spaced = previous !== undefined && at - previous >= familiarWait;
+    if (spaced) hints.delete(family);
+    last.set(family, at);
+    if (e.action === 'help') {
+      const targets = hints.get(family) ?? new Set<string>();
+      targets.add(e.targetId!);
+      hints.set(family, targets);
+      continue;
+    }
+    if ((e.schedulePolicy ?? 1) < 2) {
+      attempts.push(e);
+      continue;
+    }
+    const novel = previous === undefined;
+    const assisted = (e.explicitHelp ?? e.assisted) || !!hints.get(family)?.has(e.exerciseId!);
+    const reassessment = spaced && e.mode !== 'practice';
+    if (novel === e.novel && assisted === e.assisted && reassessment === !!e.reassessment) {
+      attempts.push(e);
+    } else {
+      const projected = {...e, novel, assisted};
+      if (reassessment) projected.reassessment = true;
+      else delete projected.reassessment;
+      attempts.push(projected);
+    }
+  }
+  return {attempts, last};
+}
+
+/** The first independent control series can establish a baseline immediately.
+ * Once established, neither another control nor a retention task can bypass
+ * the deadline. A failed check opens recovery immediately. */
+export function checkRole(
+  mode: string | undefined, at: number, readyAt: number | undefined, independent: boolean,
+  eligible: boolean,
+) {
+  const due = mode === 'retention' ? readyAt !== undefined && at >= readyAt
+    : mode === 'control' && (!independent || readyAt === undefined || at >= readyAt);
+  return due && eligible ? 'evidence' : 'training';
+}
+
+type ScheduleState = {
+  independent: boolean;
+  retained: boolean;
+  achieved: boolean;
+  baselineDue?: number;
+  readyAt?: number;
+  maintenanceAnchor?: StudyEvidence;
+  lastFailed?: StudyEvidence;
+  lastCorrectFamily?: string;
+  days: Set<string>;
+  legacyDays: Set<string>;
+};
+
+function applyCheck(state: ScheduleState, e: StudyEvidence, at: number, legacy: boolean) {
+  if (e.status !== 'correct') {
+    state.independent = state.retained = false;
+    state.lastFailed = e;
+    state.lastCorrectFamily = undefined;
+    state.days.clear();
+    state.legacyDays.clear();
+    state.maintenanceAnchor = undefined;
+    state.readyAt = legacy && e.mode === 'control' ? state.baselineDue
+      : state.baselineDue === undefined ? undefined : Math.max(state.baselineDue, at);
+    return;
+  }
+
+  // Previous independent demonstrations allow recovery on a fresh parallel task.
+  const parallel = state.lastFailed && e.novel && e.familyId !== state.lastFailed.familyId;
+  if ((state.lastCorrectFamily && state.lastCorrectFamily !== e.familyId) || (state.achieved && parallel)) {
+    state.independent = state.achieved = true;
+  }
+  state.lastCorrectFamily = e.familyId;
+  if (e.mode === 'control') {
+    state.baselineDue ??= at + OBJECTIVE_RETENTION_READY_DAYS * DAY_MS;
+    // A spaced control warm-up must leave the following retention check open.
+    if (!legacy && e.reassessment && state.readyAt !== undefined && at >= state.readyAt) return;
+  } else if (state.independent) {
+    state.retained = true;
+    state.days.add(bucharestDay(at)!);
+    // Preserve the short interval already earned across a UTC midnight.
+    if (legacy) state.legacyDays.add(e.at.slice(0, 10));
+    if (state.days.size === 3) state.maintenanceAnchor ??= e;
+  }
+  if (state.maintenanceAnchor) {
+    if (e.mode === 'retention') state.readyAt = maintenanceDue(state.maintenanceAnchor, e);
+  } else {
+    const count = legacy ? state.legacyDays.size : state.days.size;
+    state.readyAt = at + (state.independent ? objectiveIntervalDays(count) : OBJECTIVE_RETRY_DAYS) * DAY_MS;
+  }
+}
+
+/** One objective in event time. Every credited legacy transition restores its
+ * original state. Contacts in between still affect subsequent policy-2 attempts. */
+export function retentionSchedule(items: readonly StudyEvidence[], now?: number, historical = false) {
+  const legacySeen = new Set<string>();
+  const frozen: ScheduleState = {
+    independent: false, retained: false, achieved: false, days: new Set(), legacyDays: new Set(),
+  };
+  let state = frozen;
+  const eligible: StudyEvidence[] = [];
   for (const e of items) {
     if (!e.familyId || (e.mode !== 'control' && e.mode !== 'retention')) continue;
     const at = Date.parse(e.at);
-    const previous = shown.get(e.familyId);
-    shown.set(e.familyId, at);
     const legacy = (e.schedulePolicy ?? 1) < 2;
-    const due = legacy ? baselineDue : readyAt;
-    if (!legacy && e.mode === 'retention' && (due === undefined || at < due)) {
-      // Training does not use up an untouched family. A repeat of an already
-      // familiar check still resets the three-week wait for reassessment.
-      if (!used.has(e.familyId)) early.add(e.id);
-      continue;
-    }
-    const reserved = !used.has(e.familyId);
-    used.add(e.familyId);
-    const spaced = previous !== undefined && at - previous >= FAMILIAR_CHECK_DAYS * DAY_MS;
-    if (!legacy && hints.some(h => h.targetId === e.exerciseId && h.chapterId === e.chapterId
-      && Date.parse(h.at) <= at && (!spaced || (h.chapterVersion === e.chapterVersion
-        && at - Date.parse(h.at) < FAMILIAR_CHECK_DAYS * DAY_MS)))) helped.add(e);
-    if (e.assisted || helped.has(e) || !['correct', 'incorrect', 'spelling'].includes(e.status ?? '')) continue;
-    // Reconstruct contacts in event time. Stored flags reflect delivery order.
-    // A stale tab can have shown a reserved item. It can maintain existing
-    // credit on its due date, but cannot confer new mastery as a fresh item.
-    const novel = legacy ? e.novel : previous === undefined;
-    const reassessment = legacy ? e.reassessment : spaced;
-    const freshCheck = legacy ? previous === undefined && novel : reserved && (novel || retained);
-    if (!freshCheck && !reassessment) continue;
-    if (e.mode === 'retention' && (due === undefined || at < due)) continue;
-    eligible.push(e);
-    if (e.status !== 'correct') {
-      independent = retained = false;
-      lastFailed = e;
-      lastCorrectFamily = undefined;
-      days.clear();
-      legacyDays.clear();
-      maintenanceAnchor = undefined;
-      readyAt = baselineDue === undefined ? undefined : Math.max(baselineDue, at);
-      continue;
-    }
-
-    // Previous independent demonstrations allow recovery on a fresh parallel task.
-    const parallel = lastFailed && novel && e.familyId !== lastFailed.familyId;
-    if ((lastCorrectFamily && lastCorrectFamily !== e.familyId) || (achieved && parallel)) independent = true;
-    if (independent) achieved = true;
-    lastCorrectFamily = e.familyId;
-    if (e.mode === 'control') {
-      baselineDue ??= at + OBJECTIVE_RETENTION_READY_DAYS * DAY_MS;
-      // When all families have been seen, the series can start with a control
-      // warm-up. It must not move an already due check out of that same series.
-      if (!legacy && reassessment && readyAt !== undefined && at >= readyAt) continue;
-    } else if (independent) {
-      retained = true;
-      days.add(bucharestDay(at)!);
-      if (legacy) legacyDays.add(e.at.slice(0, 10));
-      if (days.size === 3) maintenanceAnchor ??= e;
-    }
-    if (maintenanceAnchor) {
-      if (e.mode === 'retention') readyAt = maintenanceDue(maintenanceAnchor, e);
+    const first = !legacySeen.has(e.familyId);
+    if (legacy) legacySeen.add(e.familyId);
+    if (e.assisted || !['correct', 'incorrect', 'spelling'].includes(e.status ?? '')) continue;
+    if (legacy) {
+      if (!(first && e.novel) && !e.reassessment) continue;
+      if (e.mode === 'retention' && (frozen.baselineDue === undefined || at < frozen.baselineDue)) continue;
+      state = frozen;
     } else {
-      const interval = independent ? objectiveIntervalDays(legacy ? legacyDays.size : days.size) : OBJECTIVE_RETRY_DAYS;
-      readyAt = at + interval * DAY_MS;
+      if (checkRole(e.mode, at, state.readyAt, state.independent, !!(e.novel || e.reassessment)) !== 'evidence') continue;
+      if (state === frozen) state = {...frozen, days: new Set(frozen.days), legacyDays: new Set(frozen.legacyDays)};
     }
+    eligible.push(e);
+    applyCheck(state, e, at, legacy);
   }
 
+  const {independent, retained, baselineDue, maintenanceAnchor, lastFailed, legacyDays} = state;
+  let {readyAt} = state;
   const last = eligible.at(-1);
   let review: {at: number; mode: 'control' | 'retention'} | undefined;
   if (!last) {
@@ -117,11 +171,11 @@ export function retentionSchedule(items: readonly StudyEvidence[], now?: number,
   } else if (last.status !== 'correct') {
     // A recorded failure can be seconds ahead of the local clock. Make its
     // retry immediate without changing any answer timestamps during replay.
-    const at = Math.min(Date.parse(last.at), legacyOnly ? Infinity : now ?? Infinity);
+    const at = Math.min(Date.parse(last.at), historical ? Infinity : now ?? Infinity);
     const mode = last.mode === 'retention' ? 'retention' : 'control';
     review = {at, mode};
     if (mode === 'retention') readyAt = at;
-  } else if (legacyOnly) {
+  } else if (historical) {
     // Policy 1 had three separate clocks: initial admission, the chapter's
     // short review interval and the queue's calendar maintenance schedule.
     const interval = independent ? objectiveIntervalDays(legacyDays.size) : OBJECTIVE_RETRY_DAYS;
@@ -132,7 +186,7 @@ export function retentionSchedule(items: readonly StudyEvidence[], now?: number,
   const recent = eligible.slice(-2);
   const accuracy = recent.length ? recent.filter(e => e.status === 'correct').length / recent.length : 0;
   return {
-    independent, retained, readyAt: legacyOnly ? baselineDue : readyAt, eligible, maintenanceAnchor,
-    lastFailed, accuracy, review, legacyOnly, early, helped,
+    independent, retained, readyAt: historical ? baselineDue : readyAt, eligible, maintenanceAnchor,
+    lastFailed, accuracy, review,
   };
 }

@@ -85,7 +85,7 @@ test('a legacy short interval straddling UTC midnight is kept until the next due
   old.push(answer(old, 'retention.01', '2026-01-02T23:30:00Z'));
   old.push(answer(old, 'retention.06', '2026-01-03T00:30:00Z'));
   for (const event of old) delete event.payload.schedulePolicy;
-  assertDue(old, jan(3), '2026-01-24T00:30:00.000Z', jan(2));
+  assertDue(old, jan(3), '2026-01-24T00:30:00.000Z');
   // Both historic successes were on 3 January locally. The third answer
   // therefore completes only the second Bucharest date, not maintenance.
   const next = answer(old, 'o2.recovery', jan(24));
@@ -103,9 +103,9 @@ test('stored grades and accelerated legacy intervals survive replay, including t
     old.push(stored);
   }
   const firstThree = old.slice(0, 3);
-  assertDue(firstThree, jan(3), jan(24), jan(2));
+  assertDue(firstThree, jan(3), jan(24));
   assert.equal(progress(firstThree).evidence.length, 3);
-  assertDue(old, jan(4), jan(25), jan(2), '2026-03-04T22:00:00.000Z');
+  assertDue(old, jan(4), '2026-03-04T22:00:00.000Z');
   assert.equal(progress(old).evidence.length, 4);
   const live = answer(firstThree, 'o2.recovery', jan(4));
   assert.deepEqual(validateEvent(live, catalog, state(firstThree), true), live);
@@ -203,7 +203,7 @@ function hint(events: LearningEvent[], suffix: string, at: string) {
   }, catalog, state(events));
 }
 
-test('P1-2: a stale recovery answer leaves the scheduled family available in all 191 two-family objectives', () => {
+test('P1-2/P2-E: a stale recovery answer starts a cooldown without changing the nominal date in all 191 two-family objectives', () => {
   let count = 0;
   for (const chapter of deepChapters) for (const {id} of chapter.objectives) {
     const candidates = chapter.exercises.filter(item => item.mode === 'retention' && item.objectiveId === id);
@@ -228,19 +228,21 @@ test('P1-2: a stale recovery answer leaves the scheduled family available in all
     const expected = state([start, check]);
     const evidence = (history: StudyEvidence[]) => objectiveProgress(chapter, history).find(o => o.id === id)!.evidence;
     assert.deepEqual(evidence(study), evidence(expected.study), id);
-    assert.equal(nextStudyReview(chapter.id, study, chapter), jan(9), id);
-    assert.equal(familiarCheckAt(recovery, study), undefined, id);
+    assert.equal(retentionReadyAt(chapter.id, id, study), now, id);
+    assert.equal(nextStudyReview(chapter.id, study, chapter), jan(23), id);
     const duplicated = [...study, ...structuredClone(study)];
-    assert.equal(familiarCheckAt(recovery, duplicated), undefined, id);
-    assert.equal(retentionAccess(chapter, recovery, duplicated, now).available, true, id);
-    assert.deepEqual(retentionSeries(chapter, study, now), [recovery], id);
-    assert.equal(retentionAccess(chapter, recovery, study, now).available, true, id);
-    const queue = objectiveSource.items(snapshot, now, reviewCatalog);
-    assert.equal(queue[0]?.exerciseId, recovery.id, id);
-    assert.deepEqual(queue, objectiveSource.items(expected, now, reviewCatalog), id);
+    for (const history of [study, duplicated]) {
+      assert.equal(familiarCheckAt(recovery, history), Date.parse(jan(24)), id);
+      assert.equal(retentionAccess(chapter, recovery, history, now).role, 'training', id);
+      assert.deepEqual(retentionSeries(chapter, history, now), [], id);
+    }
+    assert.deepEqual(objectiveSource.items(snapshot, now, reviewCatalog), [], id);
+    const [review] = objectiveSource.items(snapshot, Date.parse(jan(23)), reviewCatalog);
+    assert.equal(review.due, jan(9), id);
+    assert.equal(review.overdueDays, 14, id);
     const due = submit(merged, recovery, 9);
     assert.equal(due.payload.novel, false);
-    assert.equal(evidence(state([...merged, due]).study).at(-1)?.id, due.id);
+    assert.deepEqual(evidence(state([...merged, due]).study), evidence(expected.study), id);
     count++;
   }
   assert.equal(count, 191);

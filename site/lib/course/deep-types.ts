@@ -56,6 +56,8 @@ export type StudyEvidence = {
  practiceRevision?:number;
  /** Missing on attempts accepted before due dates were enforced. */
  schedulePolicy?:number;
+ /** Assistance explicitly requested for this submission, before merging hint history. */
+ explicitHelp?:boolean;
  exerciseId?:string;objectiveId?:string;familyId?:string;mode?:string;
  answer?:string;prompt?:string;assisted:boolean;status?:'correct'|'spelling'|'incorrect'|'pending'|'submitted';
  skill:StudySkill;score?:number;total?:number;scenario?:'main'|'transfer';canonical?:string;

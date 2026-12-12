@@ -35,6 +35,8 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
    typeof saved.help!=='boolean'||typeof saved.wordHelp!=='boolean'||typeof saved.receipt!=='string')return fresh;
   if(!saved.ids.every(id=>chapter.exercises.some(e=>e.id===id&&(!objectiveId||e.objectiveId===objectiveId)&&(e.mode===saved.mode||(saved.mode==='retention'&&e.mode==='control')))))return fresh;
   if (mode === 'retention' && saved.mode !== fresh.mode && (saved.mode === 'practice' || !saved.receipt)) return fresh;
+  if (mode === 'retention' && saved.mode === 'retention' && !saved.receipt && !saved.answer &&
+    !fresh.ids.includes(saved.ids[saved.index])) return fresh;
   if(saved.mode==='practice'){
    const inDraft=new Set(saved.ids);
    const additions=practiceItems(chapter,'practice',history,objectiveId).filter(item=>(item.practiceRevision??1)>1&&!inDraft.has(item.id));

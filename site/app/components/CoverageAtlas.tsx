@@ -12,7 +12,7 @@ const materialLabels:Record<string,string>={
 };
 const evidenceLabels:Record<string,string>={
  'needs-review':'Есть ошибка на самостоятельной проверке',unconfirmed:'Самостоятельность ещё предстоит проверить',practiced:'Была тренировка',assisted:'Выполнено с помощью',
- independent:'Выполнено самостоятельно на контроле',spaced:'Подтверждено позже на знакомом задании',fresh:'Подтверждено позже на новом примере',
+ independent:'Выполнено самостоятельно на контроле',spaced:'Подтверждено после перерыва на знакомом задании',fresh:'Подтверждено позже на новом примере',
 };
 
 export default function CoverageAtlas({learning,navigate}:{learning:Learning;navigate:Navigate}) {

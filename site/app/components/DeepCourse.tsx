@@ -181,11 +181,9 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const independentlyChecked=goals.length>0&&goals.every(g=>g.independent);
  const practised=chapterPracticeComplete(chapter,history);
  const deferredSeries=mode==='retention'&&items.some(exercise=>!history.some(event=>event.action==='attempt'&&event.exerciseId===exercise.id));
- const familiar=item&&history.some(e=>e.action==='attempt'&&e.familyId===item.familyId);
- const access=item?retentionAccess(chapter,item,history,now):undefined;
- const nextRecall=access?.familiarAt;
+ const access=item?retentionAccess(chapter,item,history,now,help||wordHelp||retrying):undefined;
  const readyAt=access?.readyAt;
- const waitForRetention=mode==='retention'&&item&&!result&&!access?.available;
+ const waitForRetention=mode==='retention'&&item&&!result&&!access?.available&&!help&&!wordHelp&&!retrying;
  const opensAt=readyAt!==undefined?new Date(readyAt).toLocaleString('ru-RU',{timeZone:DAILY_STUDY_TIME_ZONE}):undefined;
  const nextParallel=item&&result&&result.status!=='correct'&&result.status!=='pending'&&mode!=='practice'
   ?practiceItems(chapter,'retention',history,item.objectiveId,now).find(e=>e.mode==='retention'&&e.id!==item.id&&!history.some(h=>h.action==='attempt'&&h.familyId===e.familyId)):undefined;
@@ -233,7 +231,9 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    <button className="text-button" onClick={()=>switchMode(mode)}>Повторить эту серию<RotateCcw size={16}/></button>
   </div>:<>
    <div className="deep-exercise-position"><span>{index+1} / {items.length}</span><span>{chapter.objectives.find(o=>o.id===item.objectiveId)?.label}</span></div>
-   {familiar&&!result&&<p className="fine-print">{nextRecall&&now>=nextRecall&&mode!=='practice'?'Знакомая задача спустя три недели. Самостоятельный ответ войдёт в отдельную проверку по памяти.':'Это задание уже встречалось. Повторение сохраняется как практика знакомого материала.'}</p>}
+   {!result&&<p className="fine-print" role="status">{access?.role==='evidence'
+    ? <>Проверка. {access.familiarAt?'Знакомое задание после перерыва. ':''}{access.retained?'Ошибка снимет зачёт по этой цели.':'Самостоятельный ответ повлияет на результат по этой цели.'}</>
+    : 'Тренировка. Ответ не изменит зачёт и назначенный срок проверки.'}</p>}
    {item.context&&<blockquote className="deep-context"><RomanianText key={item.id+':context'} text={item.context} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></blockquote>}
    <h2 className="deep-task-title"><RomanianText key={item.id+':prompt'} text={item.prompt} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></h2>
    <ExerciseLanguageHelp key={item.id+':language'} texts={languageTexts} chapterId={chapter.id} translation={item.translation} onHelp={recordWordHelp} navigate={navigate}/>
