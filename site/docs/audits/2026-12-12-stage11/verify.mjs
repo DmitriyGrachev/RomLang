@@ -58,7 +58,8 @@ for (const level of LEVELS.slice(1)) {
       }
       const words = old.lessonTeaching.find(item => item.lessonId === 'B2.31').words;
       assert.equal(words[3].ro, 'recepționist');
-      words[3] = {ro: 'recepționera', ru: 'сотрудница стойки регистрации'};
+      words[3].ru = 'сотрудник службы приёма отправлений (редкое слово)';
+      words.splice(3, 0, {ro: 'recepționera', ru: 'сотрудница стойки регистрации'});
     }
     if (file === 'depth-B1') {
       const words = old.lessonTeaching.find(item => item.lessonId === 'B1.46').words;
