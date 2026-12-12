@@ -36,8 +36,8 @@ function ListeningProgress({ listening }: { listening: Listening }) {
     <ListeningGroups counts={listening} />
     <details>
       <summary>По сценариям</summary>
-      {listening.scenarios.map(row => <div key={row.chapterId + row.scenario}>
-        <strong>{row.chapterId} · {row.scenario === 'main' ? 'Основной сценарий' : 'Перенос'}</strong>
+      {listening.scenarios.map(row => <div key={row.chapterId + row.scenario + (row.edition ?? 1)}>
+        <strong>{row.chapterId} · {row.scenario === 'main' ? 'Основной сценарий' : 'Перенос'}{row.edition && ' · редакция ' + row.edition}</strong>
         <ListeningGroups counts={row} />
       </div>)}
     </details>

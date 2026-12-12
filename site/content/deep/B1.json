@@ -3614,10 +3614,9 @@
           ]
         },
         {
-          "prompt": "Чего ждёт Алина перед пересылкой? Дополните словами из записи — până când coordonatoarea …",
+          "prompt": "Что нужно подтвердить перед отправкой? Дополните фразу из записи «ne confirmă …».",
           "answers": [
-            "ne confirmă numărul",
-            "confirmă numărul"
+            "numărul"
           ],
           "format": "short",
           "explanation": "У клиента два заказа. Алина хочет получить подтверждение номера, чтобы их не перепутать.",
@@ -6047,7 +6046,7 @@
     "listening": {
       "title": "Соседская помощь и разговорная практика",
       "script": "Mara: Am promis că o ajut pe doamna Pavel să găsească o locuință. Tu ai văzut ambele apartamente, Vlad. În care crezi că s-ar simți mai bine?\nVlad: În cel de lângă parc, fără îndoială. Are o bucătărie mare, unde ar putea să ne adune duminica.\nMara: Și plantele? Azi am ajutat-o să le ude. Numai în sufragerie am numărat douăzeci de ghivece.\nVlad: Dintre cele două apartamente, doar unul are balcon, cel de pe strada Morii. Dar de acolo până la parc faci o jumătate de oră pe jos.\nMara: Vecina cu care se plimbă locuiește chiar pe strada Morii. Ar putea merge împreună.\nVlad: Nici nu m-am gândit la asta! Totuși, înainte să alegem noi pentru ea, hai să-i arătăm pozele.\nMara: Pe care le ai?\nVlad: Pe cele pe care le-am făcut ieri în ambele locuințe. I-am cerut proprietarei și o fotografie cu vedere spre curte.\nMara: Atunci vin cu tableta. Pe telefon abia se văd detaliile.",
-      "transferScript": "La prima întâlnire a grupului de conversație am venit cu un caiet plin de expresii. Când colega cu care lucram m-a întrebat ce am făcut în weekend, am deschis caietul și am început să caut. Până am găsit pagina, ea trecuse deja la alt subiect. Mi-a fost puțin rușine. Profesoara ne dădea de obicei câte un dialog pe care îl citeam în perechi. Am rugat-o să ne lase câteva minute și pentru conversație spontană. A scos din geantă niște fotografii și a pus câte una pe fiecare masă, cu fața în jos. Numai cel care povestea avea voie să vadă fotografia. Partenerul asculta și desena ce auzea. Eu am descris o piață unde se vindeau flori. Pe foaia colegei au apărut trei tarabe și un câine enorm. Am râs amândoi. Săptămâna viitoare aduc eu fotografiile. Caietul? De data asta o să-l las acasă.",
+      "transferScript": "La prima întâlnire a grupului de conversație am venit cu un caiet plin de expresii. Când colega cu care lucram m-a întrebat ce am făcut în weekend, am deschis caietul și am început să caut. Până am găsit pagina, ea trecuse deja la alt subiect. Mi-a fost puțin rușine. Profesoara ne dădea de obicei câte un dialog pe care îl citeam în perechi. Am rugat-o să ne lase câteva minute și pentru conversație spontană. A scos din geantă niște fotografii și a pus câte una pe fiecare masă, cu fața în jos. Numai cel care povestea avea voie să vadă fotografia. Partenerul primea o foaie și un creion. Eu am descris o piață unde se vindeau flori. Pe foaia colegei au apărut trei tarabe și un câine enorm. Am râs amândoi. Săptămâna viitoare aduc eu fotografiile. Caietul? De data asta o să-l las acasă.",
       "questions": [
         {
           "prompt": "Что пытаются сделать собеседники? Ответьте кратко, укажите букву или текст варианта.\nA) Să organizeze mutarea unei vecine.\nB) Să compare două locuințe pentru o vecină.\nC) Să aleagă plante pentru o curte.",
@@ -6094,13 +6093,16 @@
           ]
         },
         {
-          "prompt": "У скольких из осмотренных квартир есть балкон?",
+          "prompt": "У скольких из осмотренных квартир есть балкон? Используйте слово apartament или замените его числительным.",
           "answers": [
             "unul",
             "1",
             "un apartament",
             "doar unul",
-            "numai unul"
+            "numai unul",
+            "un singur apartament",
+            "unul singur",
+            "doar un apartament"
           ],
           "frames": [
             "{} are balcon."
@@ -7233,7 +7235,7 @@
     "listening": {
       "title": "Коллекционеры на выставке",
       "script": "Pe Irina o știe tot clubul nostru de colecționari. Dacă îi arăți un timbru, îți spune imediat din ce serie face parte. Dar la ședințe abia apucă să termine o frază. Luna trecută a venit cu ideea să expunem și plicurile pe care au sosit timbrele. Pe mine m-a convins când mi-a arătat un plic trimis de bunicul ei. Pe spate era desenată casa în care locuise el. La ședință, însă, colegii au început să discute despre dimensiunile vitrinelor înainte ca Irina să scoată plicul din album. Când a venit vremea să alegem cine va prezenta ideea la muzeu, toți s-au uitat la mine. Eu am propus-o pe Irina. Directorul ne putea primi numai miercuri dimineața. Irina lucrează miercurea până la prânz, așa că i-am cerut directorului o altă dată. Încă așteptăm răspunsul. Între timp, am rugat-o pe Irina să-mi arate și restul scrisorilor.",
-      "transferScript": "Sorin: Daria, ai găsit geanta cu insigne? La ieșire mi-au spus că au rămas două la garderobă.\nDaria: Da, Sorin, dar amândouă sunt albastre. Pe a ta cum o recunosc?\nSorin: Am legat de mâner o etichetă pe care am scris de mână numele clubului.\nDaria: Aici e una cu litere roșii. Pe cealaltă o văd mai greu, e sub o haină.\nSorin: Stai, literele roșii sunt tipărite? Pe aceea am văzut-o la standul vecin.\nDaria: Ai dreptate. Uite, pe a doua am recunoscut-o după eticheta scrisă de mână. O iau eu?\nSorin: Te rog. Pe mine mă așteaptă deja copiii la atelier. Le-am promis că le arăt cum se prinde o insignă pe o șapcă. Tu mai treci pe la standul nostru?\nDaria: Sigur. Las geanta în dulapul de acolo și vin direct la tine.\nSorin: Numai tu ai cheia de la dulap. Adu-mi-o când vii, te rog.\nDaria: Bine că mi-ai amintit! O pun în buzunar, lângă telefon.",
+      "transferScript": "Sorin: Daria, ai găsit geanta cu insigne? La ieșire mi-au spus că au rămas două la garderobă.\nDaria: Da, Sorin, dar amândouă sunt albastre. Pe a ta cum o recunosc?\nSorin: Am legat de mâner o etichetă pe care am scris de mână numele clubului.\nDaria: Aici e una cu litere roșii. Pe cealaltă o văd mai greu, e sub o haină.\nSorin: Stai, literele roșii sunt tipărite? Pe aceea am văzut-o la standul vecin.\nDaria: Ai dreptate. Uite, pe a doua am recunoscut-o după eticheta scrisă de mână. O iau eu?\nSorin: Te rog. Pe mine mă așteaptă deja copiii la atelier. Le-am promis că le arăt cum se prinde o insignă pe o șapcă. Tu mai treci pe la standul nostru?\nDaria: Sigur. Las geanta în dulapul de acolo, îl încui și vin direct la tine.\nSorin: Numai tu ai cheia de la dulap. Adu-mi-o când vii, te rog.\nDaria: Bine că mi-ai amintit! O pun în buzunar, lângă telefon.",
       "questions": [
         {
           "prompt": "Какое решение предстоит принять клубу? Ответьте кратко, укажите букву или текст варианта.\nA) Cine va prezenta propunerea clubului la muzeu.\nB) Ce timbre merită cumpărate pentru club.\nC) Cine va conduce următoarea ședință.",
@@ -7337,7 +7339,7 @@
           "explanation": "Сумка окажется в шкафу, а единственный ключ Дарья принесёт позже.",
           "focus": "inference",
           "evidence": [
-            "Las geanta în dulapul de acolo",
+            "Las geanta în dulapul de acolo, îl încui",
             "Numai tu ai cheia de la dulap",
             "Adu-mi-o când vii"
           ]
@@ -7346,9 +7348,7 @@
           "prompt": "По какой примете Дарья узнала нужную сумку? Завершите её фразу «am recunoscut-o după …».",
           "answers": [
             "eticheta scrisă de mână",
-            "o etichetă scrisă de mână",
-            "eticheta",
-            "etichetă"
+            "o etichetă scrisă de mână"
           ],
           "frames": [
             "Am recunoscut-o după {}.",
@@ -8627,17 +8627,20 @@
             "șapca",
             "o șapcă",
             "șapca lui",
-            "șapca sa"
-          ],
-          "frames": [
-            "Luca a uitat {}.",
-            "Luca și-a uitat {}."
+            "șapca sa",
+            "șapcă",
+            "Luca și-a uitat șapca.",
+            "Luca a uitat șapca lui.",
+            "Luca a uitat șapca sa.",
+            "Luca a uitat șapca.",
+            "Și-a uitat șapca."
           ],
           "explanation": "Își uitase указывает на собственную кепку Луки. За ней он вернулся в сад.",
           "focus": "object",
           "evidence": [
             "Luca și-a dat seama că își uitase șapca"
-          ]
+          ],
+          "format": "full"
         }
       ],
       "pace": "brisk",
@@ -9644,7 +9647,7 @@
           ]
         },
         {
-          "prompt": "Почему число в таблице больше? Сколько раз Оана учитывала человека, пришедшего трижды?",
+          "prompt": "Сколько раз Оана учитывала читателя, пришедшего трижды?",
           "answers": [
             "de trei ori",
             "de 3 ori",
@@ -9658,7 +9661,7 @@
           ],
           "format": "full",
           "explanation": "Каждое посещение засчитывали отдельно. Поэтому один читатель мог дать три записи в таблице.",
-          "focus": "reason",
+          "focus": "detail",
           "evidence": [
             "dacă un cititor a venit de trei ori, ea l-a numărat de trei ori"
           ]
@@ -9677,7 +9680,10 @@
             "Raportul nu a fost trimis încă.",
             "Nu, nu l-a trimis.",
             "Nu l-a trimis.",
-            "Nu l-am trimis."
+            "Nu l-am trimis.",
+            "Nu, nu a fost trimis încă.",
+            "Nu, nu l-a trimis încă.",
+            "Nu, nu l-a trimis nimănui."
           ],
           "format": "full",
           "explanation": "Вечером автор прочитал отчёт. К десяти утра пятницы отправки ещё не было, а встреча с Оаной только предстоит.",
@@ -10740,7 +10746,10 @@
             "Încă nu s-au hotărât.",
             "Nu au decis încă.",
             "Nu, încă nu s-au hotărât.",
-            "Nu s-a decis încă."
+            "Nu s-a decis încă.",
+            "Încă nu ne-am hotărât.",
+            "Nu s-au hotărât.",
+            "Nu, încă nu."
           ],
           "format": "full",
           "explanation": "Предстоит узнать мнение соседей. Пока Мара оставляет фотографии в коробке.",
@@ -11838,7 +11847,7 @@
       ]
     },
     "speaking": {
-      "prompt": "Вы с другом выбираете квартиру на выходные рядом с музеем. На двоих есть 400 леев, квартира у музея стоит 380 без уборки, а у вокзала 350 со всеми расходами. Спросите о доплате, объясните реальное условие выбора и скажите, что выбрали бы при большем бюджете. После уточнения согласуйте выбор и смените роли. Теперь друг планирует экскурсию из выбранной квартиры, а вы предлагаете запасной маршрут и договариваетесь, когда его использовать.",
+      "prompt": "Вы с другом выбираете квартиру на выходные рядом с музеем. На двоих есть 400 леев, квартира у музея стоит 380 без уборки, а у вокзала 350 со всеми расходами. Спросите о доплате, объясните реальное условие выбора и скажите, что выбрали бы при большем бюджете. После уточнения согласуйте выбор и смените роли. Теперь друг планирует экскурсию от вокзала, а вы предлагаете запасной маршрут и договариваетесь, когда его использовать.",
       "followUps": [
         "Cât ne mai rămâne pentru curățenie dacă stăm lângă muzeu?",
         "Dacă am avea încă o sută de lei, ce ai alege și de ce?",
@@ -11985,7 +11994,10 @@
             "Vor lua autobuzul.",
             "Dacă plouă, iau autobuzul.",
             "Merg cu autobuzul.",
-            "Dacă plouă, luăm autobuzul."
+            "Dacă plouă, luăm autobuzul.",
+            "Mergem cu autobuzul.",
+            "Vor merge cu autobuzul.",
+            "Iau autobuzul."
           ],
           "format": "full",
           "explanation": "Вызвать машины лишь предложили. Выбрали автобус от вокзала до ворот музея.",
@@ -13053,7 +13065,7 @@
           "explanation": "Собеседники придумали, как познакомить детей с работой кандидата, но до приглашения ещё есть несколько этапов.",
           "focus": "gist",
           "evidence": [
-            "o cerere de înscriere",
+            "eu aș vrea să începem cu sunetul",
             "juriul decide cine intră în concurs"
           ]
         },
@@ -17949,7 +17961,8 @@
             "aproximativ 5"
           ],
           "frames": [
-            "Drumul pe jos durează {} minute."
+            "Drumul pe jos durează {} minute.",
+            "{} minute"
           ],
           "explanation": "Cam перед числом означает приблизительную оценку пути через парк.",
           "focus": "time",
@@ -20207,7 +20220,7 @@
           ]
         }
       ],
-      "transferScript": "Daria: Victor, ce îi spunem bunicului? Vrea să ne aducă un pachet la tren când trecem prin Brașov.\nVictor: Daria, aseară am auzit un călător întrebând dacă trenul nostru oprește acolo. Angajatul de la ghișeu i-a spus că da.\nDaria: Și cele zece minute de care mi-ai povestit?\nVictor: Călătorul a spus că a stat zece minute în gară săptămâna trecută. Vorbea despre alt tren. Angajatul n-a spus cât stăm noi în gară mâine dimineață.\nDaria: Atunci eu aș amâna întâlnirea, Victor. Bunicul vine de departe și n-aș vrea să facă tot drumul degeaba.\nVictor: Înțeleg, dar hai să-l sunăm întâi. Poate că are oricum treabă în oraș.\nDaria: L-am sunat azi la prânz. Mi-a zis că ar veni numai pentru noi și m-a rugat să-i dau un răspuns până diseară.\nVictor: Bine că mi-ai spus! Îi scriu acum să lase pachetul acasă. Îl luăm duminică, atunci când mergem la el.",
+      "transferScript": "Daria: Victor, ce îi spunem bunicului? Vrea să ne aducă un pachet la tren când trecem prin Brașov.\nVictor: Daria, aseară am auzit un călător întrebând dacă trenul nostru oprește acolo. Angajatul de la ghișeu i-a spus că da.\nDaria: Și cele zece minute de care mi-ai povestit?\nVictor: Călătorul a spus că trenul cu care călătorise săptămâna trecută a oprit zece minute în gară. Vorbea despre alt tren. Angajatul n-a spus cât stăm noi în gară mâine dimineață.\nDaria: Atunci eu aș amâna întâlnirea, Victor. Bunicul vine de departe și n-aș vrea să facă tot drumul degeaba.\nVictor: Înțeleg, dar hai să-l sunăm întâi. Poate că are oricum treabă în oraș.\nDaria: L-am sunat azi la prânz. Mi-a zis că ar veni numai pentru noi și m-a rugat să-i dau un răspuns până diseară.\nVictor: Bine că mi-ai spus! Îi scriu acum să lase pachetul acasă. Îl luăm duminică, atunci când mergem la el.",
       "transferQuestions": [
         {
           "prompt": "Что решают Дарья и Виктор? Укажите букву или текст варианта. A) Cum să primească pachetul ținând cont de ce știu despre oprire. B) Cum să schimbe trenul pentru a ajunge mai devreme. C) Cum să-l ajute pe bunic să cumpere un bilet.",
@@ -20263,7 +20276,10 @@
             "cât stăm noi în gară",
             "cât stăm noi în gară mâine dimineață",
             "cât stăm în gară",
-            "durata staționării"
+            "durata staționării",
+            "cât stă trenul",
+            "cât timp stă trenul în gară",
+            "cât durează oprirea trenului"
           ],
           "frames": [
             "Angajatul nu a precizat {}."
@@ -21710,7 +21726,7 @@
           "evidence": [
             "se putea trece doar cu biletul propriu",
             "Copiii care veniseră pe jos erau deja în fața stadionului.",
-            "un coleg a pornit imediat cu plicul uitat"
+            "plicul celeilalte grupe rămăsese la club"
           ]
         },
         {
@@ -22987,7 +23003,7 @@
       ],
       "reply": {
         "button": "Узнать ответ новичка",
-        "text": "Tocmai am văzut anunțul din stație. Azi autobuzul se oprește la muzeu, la jumătatea drumului spre parc.",
+        "text": "Tocmai am văzut anunțul din stație. Azi autobuzul circulă doar până la muzeu, la jumătatea drumului spre parc.",
         "prompt": "Ответьте вслух по-румынски. Предложите, как продолжить путь, уточните точку встречи и подтвердите план. Поменяйтесь ролями. Теперь как новичок объясните остальным цель изменения маршрута и скажите, какой результат ещё предстоит проверить."
       }
     },
@@ -29772,7 +29788,7 @@
       "title": "Два сообщения о фотографии для газеты",
       "pace": "slow",
       "transferPace": "brisk",
-      "script": "Când am văzut fotografia din ziarul de cartier, am recunoscut imediat bicicleta bunicului. Pe portbagaj se vedea cutia de lemn în care își ținea uneltele. Sub fotografie scria că bicicleta aparținea unui actor. Am vrut să verific povestea înainte să cer o corectură. I-am trimis întâi un mesaj lui Paul, un prieten care lucrează la ziar. „Salut, Paul! Poți să verifici cine a adus fotografia cu bicicleta din numărul de duminică? Cred că e a bunicului meu.” Paul era în concediu. Mi-a sugerat să mă adresez direct redacției. Am înregistrat alt mesaj. „Bună ziua! Vă rog să verificați cine a adus fotografia cu bicicleta din numărul de duminică. Cred că bicicleta e a bunicului meu. Vă mulțumesc!” Nu am pomenit de cutia cu unelte în niciunul dintre mesaje. O păstram pentru discuția cu persoana care adusese poza. Încă aveam cutia acasă și puteam să i-o arăt.",
+      "script": "Când am văzut fotografia din ziarul de cartier, am recunoscut imediat bicicleta bunicului. Pe portbagaj se vedea cutia de lemn în care își ținea uneltele. Sub fotografie scria că bicicleta aparținea unui actor. Am vrut să verific povestea înainte să cer o corectură. I-am trimis întâi un mesaj lui Paul, un prieten care lucrează la ziar. „Salut, Paul! Poți să verifici cine a adus fotografia cu bicicleta din numărul de duminică? Cred că bicicleta e a bunicului meu.” Paul era în concediu. Mi-a sugerat să mă adresez direct redacției. Am înregistrat alt mesaj. „Bună ziua! Vă rog să verificați cine a adus fotografia cu bicicleta din numărul de duminică. Cred că bicicleta e a bunicului meu. Vă mulțumesc!” Nu am pomenit de cutia cu unelte în niciunul dintre mesaje. O păstram pentru discuția cu persoana care adusese poza. Încă aveam cutia acasă și puteam să i-o arăt.",
       "transferScript": "Victor: Irina, am primit mesajul tău. Te aștept la tipografie, dar ce le spun colegilor de la ziar? Au venit deja cu paginile pentru numărul de mâine.\nIrina: Stai, Victor, le trimit eu un mesaj. Ție ți-am zis doar că întârzii. Pe ei abia i-am cunoscut ieri.\nVictor: Le scrii pe grup? Acolo sunt și fotografii.\nIrina: Da. Ascultă cum sună. „Bună ziua! Îmi cer scuze pentru întârziere. Ajung la ora trei după-amiază. Poți să începi fără mine?”\nVictor: Parcă ultima întrebare e pentru mine. Cui îi ceri să înceapă?\nIrina: Tuturor. Bine că ai observat! Pun „Puteți să începeți fără mine?” și las restul așa.\nVictor: Perfect. Avem de ales între două fotografii pentru prima pagină. Pe care o preferi?\nIrina: Aș vrea să le văd pe hârtie. Pe telefon par la fel de luminoase și data trecută am avut o surpriză la tipar. Lăsați alegerea asta pentru când ajung.",
       "questions": [
         {
@@ -29826,8 +29842,8 @@
           "focus": "inference",
           "evidence": [
             "Salut, Paul! Poți să verifici",
-            "Cred că e a bunicului meu.",
-            "Cred că bicicleta e a bunicului meu."
+            "Bună ziua! Vă rog să verificați",
+            "Cred că bicicleta e a bunicului meu. Vă mulțumesc!"
           ]
         }
       ],
@@ -29880,16 +29896,29 @@
             "la 15",
             "la 15:00",
             "la trei",
-            "la ora trei"
-          ],
-          "frames": [
-            "Irina ajunge {}."
+            "la ora trei",
+            "la ora 15:00",
+            "Irina ajunge la ora trei după-amiază.",
+            "Irina ajunge la trei după-amiază.",
+            "Irina ajunge la ora 15.",
+            "Irina ajunge la 15.",
+            "Irina ajunge la 15:00.",
+            "Irina ajunge la trei.",
+            "Irina ajunge la ora trei.",
+            "Irina ajunge la ora 15:00.",
+            "15:00",
+            "15",
+            "ora trei",
+            "trei",
+            "ora 15",
+            "ora 15:00"
           ],
           "explanation": "Друг знал лишь об опоздании. Коллегам Ирина сообщает время прибытия после полудня.",
           "focus": "time",
           "evidence": [
             "Ajung la ora trei după-amiază."
-          ]
+          ],
+          "format": "full"
         }
       ]
     },
@@ -34436,7 +34465,7 @@
           "answers": [
             "un exemplu concret",
             "un exemplu",
-            "un exemplu din experiența sa"
+            "un exemplu din experiența candidatului"
           ],
           "frames": [
             "Profesorul a cerut {}."
@@ -41266,7 +41295,7 @@
     "listening": {
       "title": "Отчёт за месяц и предложение для района",
       "pace": "brisk",
-      "script": "Elena: Ce ai ales pentru raportul de la sfârșitul lunii, Matei?\nMatei: Două conversații noi, ambele la telefon. Mi-am propus să rezolv singur câte o problemă, fără să citesc un dialog pregătit.\nElena: Și cum a mers prima dată?\nMatei: Am sunat la teatru să schimb data unei rezervări. Am obținut locuri pentru duminică, dar când m-au întrebat pe ce rând vreau să stau, i-am dat telefonul surorii mele.\nElena: Iar a doua oară?\nMatei: Am comandat un tort. Cofetarul m-a întrebat ce mesaj să scrie pe el. Nu mă așteptam la asta. Am cerut câteva secunde și până la urmă i-am dictat singur textul.\nElena: Ce ai vrea să încerci la următoarea întâlnire?\nMatei: Pune-mi o întrebare pe care n-am auzit-o la curs. Sunt curios dacă mă descurc și fără pauza aceea.\nElena: Bine. Îți las un minut să alegi o situație, iar întrebarea o să fie o surpriză.",
+      "script": "Elena: Ce ai ales pentru raportul de la sfârșitul lunii, Matei?\nMatei: Două conversații noi, ambele la telefon. Mi-am propus să rezolv singur câte o problemă, fără să citesc un dialog pregătit.\nElena: Și cum a mers prima dată?\nMatei: Am sunat la teatru să schimb data unei rezervări. Am obținut locuri pentru duminică, dar când m-au întrebat pe ce rând vreau să stau, i-am dat telefonul surorii mele.\nElena: Iar a doua oară?\nMatei: Am comandat un tort. Cofetarul m-a întrebat ce mesaj să scrie pe el. Nu mă așteptam la asta. Am cerut câteva secunde și până la urmă i-am dictat singur textul.\nElena: Ce ai vrea să încerci la următoarea întâlnire?\nMatei: Elena, pune-mi o întrebare pe care n-am auzit-o la curs. Sunt curios dacă mă descurc și fără pauza aceea.\nElena: Bine. Îți las un minut să alegi o situație, iar întrebarea o să fie o surpriză.",
       "questions": [
         {
           "prompt": "Что показывает Матей в отчёте? Ответьте кратко буквой или текстом варианта. A) Cum a învățat pe de rost dialogurile. B) Cum a ajutat-o pe sora lui să facă rezervări. C) Ce a învățat din situații reale și ce mai vrea să exerseze.",
@@ -41279,7 +41308,7 @@
           "focus": "gist",
           "evidence": [
             "să rezolv singur câte o problemă",
-            "Pune-mi o întrebare"
+            "pune-mi o întrebare pe care n-am auzit-o la curs"
           ]
         },
         {
@@ -41307,6 +41336,7 @@
           "explanation": "Елена оставляет Матею время на выбор ситуации, сохраняя вопрос в тайне.",
           "focus": "speaker",
           "evidence": [
+            "Elena, pune-mi o întrebare",
             "Îți las un minut"
           ]
         },

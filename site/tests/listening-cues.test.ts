@@ -15,6 +15,10 @@ test("ID зависит от сценария, говорящего, текст�
   assert.equal(updated[2].speaker, "Ana-Maria");
   assert.equal(updated[2].text, "Da.");
   assert.notEqual(buildCues("G.B1.01.transfer", script)[0].id, ids[0]);
+  const edited = buildCues(key, script.replace("Da.", "Nu."));
+  assert.ok(!ids.includes(edited[2].id));
+  for (const broken of ["Ana Maria: Da.\nDan: Nu.", "Da.\nDan: Nu.", "Dan: Da.\nDan: Nu.",
+    "Ana: Da.\nDan: Nu.\nIoana: Da.\nPaul: Nu."]) assert.throws(() => buildCues(key, broken));
 });
 
 test("Цитаты, время и абзацы монолога сохраняются", () => {

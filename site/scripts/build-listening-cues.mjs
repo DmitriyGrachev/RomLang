@@ -22,7 +22,9 @@ function turns(key, script) {
   }
 
   const labelled = lines.map(line => /^(\p{Lu}[\p{L}-]*):\s*(.*)$/u.exec(line));
-  if (lines.length > 1 && labelled[0]) {
+  if (lines.length > 1 && labelled.some(Boolean)) {
+    const names = new Set(labelled.map(match => match?.[1]));
+    if (names.size < 2 || names.size > 3) throw new Error(`Проверьте участников ${key}`);
     return labelled.map((match, index) => {
       if (!match?.[2]) throw new Error(`Проверьте реплику ${key} №${index + 1}`);
       return { speaker: match[1], text: match[2] };
@@ -39,12 +41,17 @@ function turns(key, script) {
 
 export function buildCues(key, script, pace = "normal") {
   if (!["slow", "normal", "brisk"].includes(pace)) throw new Error(`Неверный темп ${key}`);
+  const phrases = turns(key, script);
+  const copies = Map.groupBy(phrases, line => JSON.stringify(line));
   const counts = new Map();
-  return turns(key, script).map(({ speaker, text }) => {
+  return phrases.map(line => {
+    const {speaker, text} = line;
     const hash = createHash("sha256").update(JSON.stringify([speaker, text])).digest("hex").slice(0, 20);
     const occurrence = (counts.get(hash) ?? 0) + 1;
     counts.set(hash, occurrence);
-    return { id: `${key}.${hash}.${occurrence}`, speaker, pace, text };
+    // Never assign a removed duplicate's audio to the remaining occurrence.
+    const count = copies.get(JSON.stringify(line)).length;
+    return { id: `${key}.${hash}.${count}.${occurrence}`, speaker, pace, text };
   });
 }
 
@@ -60,6 +67,7 @@ export function buildCatalog() {
         const script = main ? listening.script : listening.transferScript;
         const pace = main ? listening.pace : listening.transferPace;
         const cues = buildCues(key, script, pace);
+        if (pace && script.includes("\n") && cues.length < 2) throw new Error(`Пропущены подписи ${key}`);
         catalog[key] = { speakers: [...new Set(cues.map(cue => cue.speaker))], cues };
       }
     }

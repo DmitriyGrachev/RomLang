@@ -58,6 +58,12 @@ function gradingKey(item) {
 
 const originals = new Map(chapters(published).map(chapter => [chapter.id, chapter]));
 const locals = new Map(chapters(base).map(chapter => [chapter.id, chapter]));
+// The last release before the listening and speaking replacements. Keep the
+// previous rubric and key even when neither early snapshot had this chapter.
+const priorRef = '813fdc4';
+const prior = new Map(chapters(priorRef).map(chapter => [chapter.id, chapter]));
+const priorWork = read('editions', priorRef).productive;
+const listening = {};
 const exercises = {};
 const productive = {};
 const index = {};
@@ -75,12 +81,37 @@ for (const chapter of chapters()) {
     ids[item.id] = {published: gradingKey(entry.published), base: gradingKey(entry.base)};
   }
 
-  // A new chapter needs null exercise keys above, but has no earlier work to archive.
+  const old = prior.get(chapter.id);
+  if (old) {
+    for (const scenario of ['main', 'transfer']) {
+      const field = scenario === 'main' ? 'questions' : 'transferQuestions';
+      const text = scenario === 'main' ? 'script' : 'transferScript';
+      const questions = old.listening[field];
+      const script = old.listening[text];
+      if (equal(questions, chapter.listening[field]) && script === chapter.listening[text]) continue;
+      const id = chapter.id + '.listen.' + scenario;
+      listening[id] = {title: old.listening.title, script, questions};
+      ids[id] = {edition: 2, previousQuestions: questions.map(({answers, frames}) => ({answers, frames}))};
+    }
+    if (!equal(old.speaking, chapter.speaking)) {
+      const id = chapter.id + '.speaking';
+      const earlier = priorWork[id];
+      if (earlier && (earlier.edition !== 2 || earlier.changedAt || !earlier.published)) {
+        throw new Error('Review historical speaking editions for ' + id);
+      }
+      const keys = task => task.rubric.map(row => row.key);
+      if (!equal(keys(old.speaking), keys(chapter.speaking))) throw new Error('Changed rubric keys for ' + id);
+      productive[id] = earlier ? {...earlier, edition: 3, previous: old.speaking} : {edition: 2, base: old.speaking};
+      ids[id] = earlier ? {edition: 3, published: true} : {edition: 2};
+    }
+  }
+  // No writing or speaking assignments predate the introduction of a new chapter.
   if (!original && !local) {
     index[chapter.id] = ids;
     continue;
   }
   for (const scenario of ['main', 'transfer', 'speaking']) {
+    if (scenario === 'speaking' && productive[chapter.id + '.speaking']) continue;
     const task = value => scenario === 'speaking' ? value.speaking : writingAssignment(value, scenario);
     const previous = task(original);
     const before = task(local);
@@ -100,7 +131,7 @@ for (const chapter of chapters()) {
   if (Object.keys(ids).length) index[chapter.id] = ids;
 }
 
-writeFileSync(new URL('content/deep/editions.json', root), JSON.stringify({exercises, productive}) + '\n');
+writeFileSync(new URL('content/deep/editions.json', root), JSON.stringify({exercises, productive, listening}) + '\n');
 writeFileSync(new URL('lib/course/edition-index.json', root), JSON.stringify(index) + '\n');
 for (const [label, entries] of Object.entries({exercises, productive})) {
   const count = key => Object.values(entries).filter(entry => entry[key] && entry[key] !== 'published').length;

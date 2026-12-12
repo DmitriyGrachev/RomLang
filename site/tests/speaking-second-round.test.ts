@@ -24,6 +24,7 @@ type Element = ReactElement<{
   disabled?: boolean;
   onClick?: () => void;
   onSaved?: (id: string) => void;
+  onActive?: (active: boolean) => void;
   onChange?: (e: {target: {value?: string; checked?: boolean}}) => void;
 }>;
 function elements(tree: ReactNode): Element[] {
@@ -54,6 +55,12 @@ for (const scenario of ['main', 'transfer']) {
     for (const secret of [task.partnerCard, task.reply.text, task.secondReply.text, task.model]) {
       assert.ok(!html().includes(secret));
     }
+    const mic = elements(render()).find(e => e.props.onActive)!.props.onActive!;
+    mic(true);
+    assert.ok(button('Скрыть мои данные и передать экран').disabled);
+    button('Скрыть мои данные и передать экран').onClick!();
+    assert.ok(html().includes(task.prompt));
+    mic(false);
     button('Скрыть мои данные и передать экран').onClick!();
     assert.ok(!html().includes(task.prompt));
     button('Открыть только партнёру').onClick!();

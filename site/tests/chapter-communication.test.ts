@@ -40,7 +40,7 @@ test('only a staged speaking task with an opening can reveal the other side', ()
   assert.equal(speakingTurn(task, '  … ', true).phase, 'opening');
   assert.equal(speakingTurn(task, 'Pot livra joi.', false).phase, 'opening');
   assert.equal(speakingTurn(task, 'Pot livra joi.', true).phase, 'response');
-  assert.equal(speakingTurn(deepChapterMap.get('G.B2.19')!.speaking, '', false).phase, 'single');
+  assert.equal(speakingTurn(deepChapterMap.get('G.A1.19')!.speaking, '', false).phase, 'single');
 });
 
 for (const [id, opening, response] of [
@@ -73,11 +73,24 @@ for (const [id, opening, response] of [
     assert.equal(button(reply.button).props.disabled, false);
     button(reply.button).props.onClick!();
     const html = renderToStaticMarkup(render());
-    for (const text of [opening, reply.text, reply.prompt, task.followUps[0]]) assert.ok(html.includes(text), text);
+    for (const text of [opening, reply.text, reply.prompt]) assert.ok(html.includes(text), text);
     assert.deepEqual(events, []);
-    write(response);
-    button('Я ответил вслух · отметить практику').props.onClick!();
-    assert.deepEqual(events, [{chapterId: id, action: 'speaking', scenario: 'main', answer: opening+'\n\n'+response}]);
+    const save = 'Я ответил вслух · отметить практику';
+    const parts = [opening, response];
+    if (task.secondReply) {
+      assert.ok(!html.includes(task.secondReply.text));
+      write(response);
+      button(task.secondReply.button).props.onClick!();
+      assert.ok(renderToStaticMarkup(render()).includes(task.secondReply.text));
+      parts.push('Putem vota și prin mesaje.');
+    }
+    assert.ok(renderToStaticMarkup(render()).includes(task.followUps[0]));
+    assert.equal(button(save).props.disabled, true);
+    button(save).props.onClick!();
+    assert.deepEqual(events, []);
+    write(parts.at(-1)!);
+    button(save).props.onClick!();
+    assert.deepEqual(events, [{chapterId: id, action: 'speaking', scenario: 'main', answer: parts.join('\n\n')}]);
     renderer.unmount();
   });
 }

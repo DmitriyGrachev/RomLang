@@ -17,14 +17,14 @@ import {speakingTurn} from '../../lib/course/speaking-turn';
 import {RomanianText} from './RomanianText';
 import '../written-workshop.css';
 
-export function RomanianAudio({text,onPlay,disabled=false}:{text:string;onPlay?:()=>boolean|void;disabled?:boolean}){
+export function RomanianAudio({text,onPlay,onComplete,disabled=false}:{text:string;onPlay?:()=>boolean|void;onComplete?:()=>void;disabled?:boolean}){
  const [voices,setVoices]=useState<SpeechSynthesisVoice[]>([]);const [voiceURI,setVoiceURI]=useState('');const [rate,setRate]=useState(1);const [playing,setPlaying]=useState(false);const [error,setError]=useState('');const sequence=useRef(0);
  // eslint-disable-next-line react-hooks/set-state-in-effect -- Read browser voice availability and report missing support after hydration.
  useEffect(()=>{if(!('speechSynthesis' in window)){setError('В этом браузере нет синтеза речи. Открой аудиоматериалы по ссылкам ниже.');return}const update=()=>setVoices(window.speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('ro')));update();window.speechSynthesis.addEventListener('voiceschanged',update);return()=>{window.speechSynthesis.removeEventListener('voiceschanged',update);sequence.current+=1;window.speechSynthesis.cancel()}},[]);
  const stop=()=>{sequence.current++;window.speechSynthesis?.cancel();setPlaying(false)};
  // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset the controls when the text change cancels browser playback.
  useEffect(()=>{if('speechSynthesis' in window){sequence.current++;window.speechSynthesis.cancel();setPlaying(false)}},[text]);
- const play=()=>{const voice=voices.find(v=>v.voiceURI===voiceURI)??voices[0];if(!voice){setError('Румынский голос ещё не доступен. Установи голос ro-RO в системе или используй записи носителей ниже.');return}stop();setError('');if(onPlay?.()===false)return;setPlaying(true);const token=++sequence.current;const sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)??[text];let n=0;const next=()=>{if(token!==sequence.current)return;if(n>=sentences.length){setPlaying(false);return}const u=new SpeechSynthesisUtterance(sentences[n++]);u.voice=voice;u.lang='ro-RO';u.rate=rate;u.onend=next;u.onerror=e=>{if(token!==sequence.current)return;setPlaying(false);if(e.error!=='interrupted'&&e.error!=='canceled')setError('Не удалось воспроизвести этот голос. Попробуй другой или открой внешний ресурс.')};window.speechSynthesis.speak(u)};next()};
+ const play=()=>{const voice=voices.find(v=>v.voiceURI===voiceURI)??voices[0];if(!voice){setError('Румынский голос ещё не доступен. Установи голос ro-RO в системе или используй записи носителей ниже.');return}stop();setError('');if(onPlay?.()===false)return;setPlaying(true);const token=++sequence.current;const sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)??[text];let n=0;const next=()=>{if(token!==sequence.current)return;if(n>=sentences.length){setPlaying(false);onComplete?.();return}const u=new SpeechSynthesisUtterance(sentences[n++]);u.voice=voice;u.lang='ro-RO';u.rate=rate;u.onend=next;u.onerror=e=>{if(token!==sequence.current)return;setPlaying(false);if(e.error!=='interrupted'&&e.error!=='canceled')setError('Не удалось воспроизвести этот голос. Попробуй другой или открой внешний ресурс.')};window.speechSynthesis.speak(u)};next()};
  return <div className="deep-audio"><div className="deep-audio-controls"><button className="button green" disabled={disabled||!voices.length||playing} onClick={play}><Play size={18}/>Прослушать</button><button className="button outline" disabled={!playing} onClick={stop}><Square size={16}/>Остановить</button><label>Темп<select aria-label="Темп озвучки" value={rate} disabled={playing} onChange={e=>setRate(Number(e.target.value))}><option value="0.8">0,8×</option><option value="1">1×</option><option value="1.1">1,1×</option></select></label></div><label className="deep-voice-select">Румынский голос<select value={voiceURI||voices[0]?.voiceURI||''} disabled={playing||!voices.length} onChange={e=>setVoiceURI(e.target.value)}>{!voices.length?<option value="">Румынский голос не найден</option>:voices.map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}</select></label><p className="fine-print">Синтетическая учебная озвучка средствами браузера. Голоса зависят от устройства; этот режим не заменяет понимание естественной речи.</p>{!voices.length&&!error&&<p className="deep-notice">Румынский голос не найден. Добавь голос ro-RO в настройках речи устройства или открой аудиоматериалы носителей ниже.</p>}{error&&<p role="alert" className="error-text">{error}</p>}</div>
 }
 
@@ -52,7 +52,8 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
  const staged = questions[0]?.focus === 'gist';
  const firstPass = staged && !details;
  const visible = firstPass ? questions.slice(0, 1) : questions;
- const ready = (!firstPass || played) && visible.every((_, i) => answers[i]?.trim());
+ const spoken = staged ? script.replace(/^\p{Lu}[\p{L}-]+:\s*/gmu, '') : script;
+ const ready = (!firstPass || played || transcript) && visible.every((_, i) => answers[i]?.trim() && answers[i].length <= 1000);
  const summary = receiptId ? listeningReceiptSummary(learning.snapshot.study, receiptId) : null;
  const openTranscript = async () => {
   const request = Symbol();
@@ -87,8 +88,8 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
  return <section className="deep-page">
   <StudyHeader chapter={chapter} navigate={navigate} title={'Аудирование · '+chapter.title}/>
   <div className="deep-tabs">
-   <button aria-pressed={main} className={main?'selected':''} onClick={()=>setAttempt(freshAttempt('main'))}>Первый контекст</button>
-   <button aria-pressed={!main} className={!main?'selected':''} onClick={()=>setAttempt(freshAttempt('transfer'))}>Новый контекст</button>
+   <button aria-pressed={main} className={main?'selected':''} onClick={()=>!main && setAttempt(freshAttempt('main'))}>Первый контекст</button>
+   <button aria-pressed={!main} className={!main?'selected':''} onClick={()=>main && setAttempt(freshAttempt('transfer'))}>Новый контекст</button>
   </div>
   <p className="deep-lead">{chapter.listening.title}</p>
   {lecture && <>
@@ -102,21 +103,25 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
    </label>
    <p className="fine-print">Заметки не отправляются и исчезнут при смене задания.</p>
   </>}
-  <RomanianAudio text={script} onPlay={()=>setAttempt(a => ({...a, played:true}))}/>
-  {!firstPass && (!lecture || results) && <div className="deep-transcript">
+  <RomanianAudio key={scenario} text={spoken} onComplete={()=>setAttempt(a =>
+   a.id === id && a.scenario === scenario ? {...a, played:true} : a)}/>
+  {results && <button className="button outline" onClick={()=>setAttempt(freshAttempt(scenario))}>Попробовать ещё раз</button>}
+  <div className="deep-transcript">
    {transcript ? <>
     <h2>Текст для разбора</h2>
     <p className="deep-script" lang="ro">{script}</p>
     <p className="fine-print">{transcriptNote}</p>
-   </> : <button className="text-button" onClick={openTranscript}>Открыть расшифровку и отметить помощь</button>}
-  </div>}
+   </> : <button className="text-button" onClick={openTranscript}>
+    {staged && !results ? 'Работать с помощью по тексту вместо аудио' : 'Открыть расшифровку и отметить помощь'}
+   </button>}
+  </div>
   <h2>{firstPass ? 'Главная мысль' : 'Что удалось понять'}</h2>
-  {firstPass && <p>Прослушай запись и ответь на первый вопрос. Затем переходи к деталям.</p>}
+  {firstPass && <p>Дослушай запись до конца или открой текст с отметкой помощи. Ответь на первый вопрос и переходи к деталям.</p>}
   <form onSubmit={e=>{e.preventDefault();submit()}}>
    <ol className="deep-listening-questions">{visible.map((q,i)=><li key={scenario+i}>
     <label htmlFor={'listen-'+i}>{q.prompt}</label>
     {listeningFormatHint(q)&&<p className="fine-print">{listeningFormatHint(q)}</p>}
-    <input id={'listen-'+i} lang="ro" value={answers[i]??''} disabled={!!results || (staged && details && i===0)}
+    <input id={'listen-'+i} maxLength={1000} lang="ro" value={answers[i]??''} disabled={!!results || (staged && details && i===0)}
      onChange={e=>{
       const value = e.target.value;
       setAttempt(a => {
@@ -349,7 +354,7 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
   const [chapterId,,workId]=(id??'').split('~');
   const initial = {
     chapterId, opening: '', revealed: false, response: '', secondRevealed: false,
-    answer: '', cloudId: '', interaction: false, handoff: false, partner: false, notice: '', error: '',
+    answer: '', cloudId: '', micActive: false, interaction: false, handoff: false, partner: false, notice: '', error: '',
   };
   const [stored, setDraft] = useState(initial);
   const draft = stored.chapterId === chapterId ? stored : initial;
@@ -360,7 +365,7 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
   const task = chapter.speaking;
   const {opening, revealed, response, secondRevealed, answer, interaction, cloudId, notice, error} = draft;
   const turn = speakingTurn(task, opening, revealed, response, secondRevealed, answer);
-  const canSave = turn.phase === 'single' || turn.phase === 'response' || (turn.phase === 'final' && turn.ready);
+  const canSave = turn.phase === 'single' || ((turn.phase === 'response' || turn.phase === 'final') && turn.ready);
   const save = () => {
     if (!canSave) return;
    const notes = answer.trim() || `Выполнено устное задание. ${interaction?'Было взаимодействие с собеседником.':'Самостоятельное высказывание.'} ${cloudId?'Аудио сохранено в аккаунте.':'Самоотчёт о выполнении.'}`;
@@ -399,7 +404,8 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
      <h2>{turn.phase === 'single' ? 'Скажи своими словами' : 'Шаг 1 · Твоя позиция'}</h2>
      {task.partnerCard && turn.phase === 'opening' && <>
        <p>В паре сначала скрой свои данные. Если занимаешься один, отвечай на реплику тренажёра.</p>
-       <button className="button outline" onClick={()=>update({handoff: true})}>Скрыть мои данные и передать экран</button>
+       {draft.micActive && <p>Перед передачей экрана останови запись.</p>}
+       <button className="button outline" disabled={draft.micActive} onClick={()=>!draft.micActive && update({handoff: true})}>Скрыть мои данные и передать экран</button>
        <h3>Твоя карточка</h3>
      </>}
      <p className="workshop-prompt">{task.prompt}</p>
@@ -420,7 +426,7 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
    </div>
    </>}
    <div hidden={draft.handoff}>
-     <AudioRecorder key={chapter.id} scopeId={chapter.id} onSaved={id=>update({cloudId: id})}/>
+     <AudioRecorder key={chapter.id} scopeId={chapter.id} onActive={micActive=>update({micActive})} onSaved={id=>update({cloudId: id})}/>
    </div>
    {!draft.handoff && <>
    {turn.phase === 'debate' && <>
@@ -441,8 +447,8 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
        <p>Попроси преподавателя или партнёра задать вопрос после твоего ответа. Уточняй и переформулируй, если нужно.</p>
        <ol>{chapter.speaking.followUps.map((q,i)=><li key={i}>{q}</li>)}</ol>
      </details>
-     <label>{turn.phase === 'final' ? 'Уточни позицию вслух и запиши итог по-румынски (минимум три разных слова)' : turn.phase === 'response' ? 'Как ты ответил на вторую реплику и что можно улучшить' : 'Что получилось и что исправить'}
-       <textarea lang={turn.phase === 'final' ? 'ro' : undefined} value={answer} onChange={e=>update({answer: e.target.value})}/>
+     <label>{turn.phase === 'final' ? 'Уточни позицию вслух и запиши итог по-румынски (минимум три разных слова)' : turn.phase === 'response' ? 'Ответь вслух и запиши свою реплику по-румынски (минимум три разных слова)' : 'Что получилось и что исправить'}
+       <textarea lang={turn.phase !== 'single' ? 'ro' : undefined} value={answer} onChange={e=>update({answer: e.target.value})}/>
      </label>
      <label className="deep-check-label">
        <input type="checkbox" checked={interaction} onChange={e=>update({interaction: e.target.checked})}/>
@@ -459,8 +465,10 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
      <summary>Сравни с устным образцом на другом материале</summary>
      <p lang="ro">{task.model}</p>
    </details>}
+   </>}
+   <div hidden={draft.handoff}>
    {latest&&<><h2>Разбор последнего ответа</h2><FeedbackForm rubric={chapter.speaking.rubric} key={latest.id} chapter={chapter} target={latest} learning={learning}/></>}
     <WorkHistory chapter={chapter} versions={versions} learning={learning}/>
-   </>}
+   </div>
  </section>;
 }

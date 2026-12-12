@@ -22,13 +22,14 @@ function listeningCounts(study: readonly StudyEvidence[]) {
   const scenarios = new Map<string, ReturnType<typeof groups> & {
     chapterId: string;
     scenario: 'main' | 'transfer';
+    edition?: number;
   }>();
   for (const {event, assisted} of listeningHistory(study)) {
     const { chapterId, scenario = 'main', score, total } = event;
-    const key = chapterId + '|' + scenario;
+    const key = chapterId + '|' + scenario + '|' + (event.edition ?? 1);
     let row = scenarios.get(key);
     if (!row) {
-      row = { chapterId, scenario, ...groups() };
+      row = { chapterId, scenario, ...((event.edition ?? 1) > 1 ? {edition: event.edition} : {}), ...groups() };
       scenarios.set(key, row);
     }
     // Novelty includes assisted submissions, so track the first independent one separately.

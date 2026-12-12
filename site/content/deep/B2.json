@@ -12493,18 +12493,17 @@
           "explanation": "Основание в тексте: numele și funcția"
         },
         {
-          "prompt": "Ce a verificat telefonic secretara?",
+          "prompt": "Ce anume a rugat secretara organizația să confirme la telefon?",
           "answers": [
-            "persoana de contact și funcția actuală",
             "funcția actuală",
-            "persoana de contact"
+            "funcția actuală a persoanei de contact"
           ],
           "frames": [
-            "A verificat {}.",
-            "Secretara a verificat telefonic {}.",
-            "A verificat telefonic {}."
+            "A rugat organizația să confirme {}.",
+            "Secretara a rugat organizația să confirme {}.",
+            "A cerut să i se confirme {}."
           ],
-          "explanation": "Основание в новом фрагменте: Înaintea expedierii, secretara a observat că una dintre organizații își schimbase recent persoana de contact. Nu a presupus că vechiul nume mai este valabil doar pentru că adresa electronică funcționa. A telefonat organizației și a cerut confirmarea funcției actuale. Între timp, colega a pregătit un tabel cu data trimiterii și cu răspunsurile primite. Pentru invitația directoarei au păstrat formula de politețe și au eliminat o titulatură pe care nu o putuseră verifica. Reprezentanții părinților au primit aceeași agendă, dar răspunsurile lor urmau să fie centralizate separat. La final, instituția reprezentată era vizibilă pe fiecare document, iar destinatarul știa unde să confirme participarea."
+          "explanation": "В разговоре по телефону секретарь запросила подтверждение нынешней должности. О смене контактного лица она узнала раньше."
         }
       ]
     },
@@ -17166,7 +17165,7 @@
       "prompt": "Вы предлагаете библиотеке клуб чтения. Зал на 20 мест доступен по пятницам, онлайн могут подключиться все 32 желающих. Из них 12 работают по вечерам. Расписание утверждает директор, за связь отвечает техническая группа. За две минуты на совещании предложите формат и время, объясните, от чего зависит запуск, кто участвует и к кому вы обратитесь с каждой просьбой. Обоснуйте выбор данными и запросите решение.",
       "followUps": [
         "Dacă preferăm să ne întâlnim în sală, cum țineți cont de limita de locuri?",
-        "De cine depinde confirmarea programului și ce le cereți colegilor de din echipa tehnică?",
+        "De cine depinde confirmarea programului și ce le cereți colegilor din echipa tehnică?",
         "Pe ce vă bazați când estimați câți cititori vor putea participa la ora propusă?"
       ],
       "rubric": [
@@ -20637,7 +20636,7 @@
         }
       ],
       "transferPace": "brisk",
-      "transferScript": "Sorin: Mara, dacă tot ne-au cerut o plimbare prin cartier, eu aș începe cu grădina și aș încheia la moară. De sus se vede tot canalul.\nMara: Sună bine, Sorin, dar ai văzut ce scrie în mesajul profesoarei? Elevii vin să afle cum ajungea apa la roată. În grădină, canalul trece pe sub alee.\nSorin: Tocmai de asta voiam să le dau la început o hartă. Ar putea urmări traseul cu degetul.\nMara: Aș păstra harta. Numai că, în loc să le arătăm din prima unde duce canalul, i-aș lăsa să ghicească. La moară se vede capătul, iar de acolo pot porni în căutarea sursei.\nSorin: Stai puțin. Noi avem două clase, iar pe platforma morii încape o singură clasă.\nMara: Știu. Prima clasă ne așteaptă deja pe platformă. Pleacă de acolo la zece și un sfert. A doua ajunge la poartă la zece și zece.\nSorin: Și de la poartă până pe platformă?\nMara: Durează opt minute pe jos, chiar dacă nu te oprești deloc.\nSorin: Bine, Mara, m-ai convins. Pornim de la moară. Îmi place ideea cu ghicitul, deși aș avea la mine și o hartă de rezervă, în caz că se blochează.\nMara: Ia două, te rog. Una o să rămână la profesoară pentru ora de geografie.",
+      "transferScript": "Sorin: Mara, dacă tot ne-au cerut o plimbare prin cartier, eu aș începe cu grădina și aș încheia la moară. De sus se vede o parte din canal.\nMara: Sună bine, Sorin, dar ai văzut ce scrie în mesajul profesoarei? Elevii vin să afle cum ajungea apa la roată. În grădină, canalul trece pe sub alee.\nSorin: Tocmai de asta voiam să le dau la început o hartă. Ar putea urmări traseul cu degetul.\nMara: Aș păstra harta. Numai că, în loc să le arătăm din prima de unde vine apa, i-aș lăsa să ghicească. La moară se vede capătul, iar de acolo pot porni în căutarea sursei.\nSorin: Stai puțin. Noi avem două clase, iar pe platforma morii încape o singură clasă.\nMara: Știu. Prima clasă ne așteaptă deja pe platformă. Pleacă de acolo la zece și un sfert. A doua ajunge la poartă la zece și zece.\nSorin: Și de la poartă până pe platformă?\nMara: Durează opt minute pe jos, chiar dacă nu te oprești deloc.\nSorin: Bine, Mara, m-ai convins. Pornim de la moară. Îmi place ideea cu ghicitul, deși aș avea la mine și o hartă de rezervă, în caz că se blochează.\nMara: Ia două, te rog. Una o să rămână la profesoară pentru ora de geografie.",
       "transferQuestions": [
         {
           "focus": "gist",
@@ -22058,8 +22057,8 @@
     "speaking": {
       "prompt": "Вы координируете прокат лодок. За выходные поступило двенадцать жалоб на очереди. Поэтому завтра одновременно с открытием причала в девять заработает вторая касса. Вы хотите, чтобы семьи быстрее получали лодки. При сильном ветре прокат приостанавливают. Лодку выдают только после того, как каждый надел жилет. За две минуты объясните новому сотруднику изменения, обсудите его возражения и договоритесь, кто проверит жилеты.",
       "followUps": [
-        "Dacă deschidem al doilea ghișeu la zece, mai respectăm programul anunțat?",
-        "Putem promite deja familiilor că vor aștepta mai puțin?",
+        "Ce consecințe ar avea deschiderea celui de-al doilea ghișeu abia la zece?",
+        "Cum le explicăm familiilor ce urmărim fără să le promitem un rezultat?",
         "Eu încasez banii. Cine verifică vestele și ce facem dacă începe să bată vântul puternic?"
       ],
       "rubric": [
@@ -40091,7 +40090,7 @@
     "listening": {
       "title": "Как понять замечание на репетиции и отзыв о выставке",
       "pace": "brisk",
-      "script": "Daria: Vlad, am ascultat proba pentru rubrica de cărți. Mi s-a părut că făceai semn din cabină. Ai vrut să spui ceva după ce am citit prezentarea, dar s-a închis microfonul.\nVlad: Da, mă întrebam dacă mai avem nevoie de invitat. I-ai povestit cartea de la prima pagină până la ultima!\nDaria: Adică să anulăm interviul? Omul e pe drum.\nVlad: Nici vorbă, Daria. Abia aștept să-l întreb de ce și-a ales un asemenea narator. Doar că mi-ar prinde bine să nu aflu chiar de la tine cine a furat scrisorile.\nDaria: Am înțeles. Tai ultimul paragraf și intrăm direct în discuție.\nVlad: Mai ascultă o dată începutul. Ce spui imediat după titlu?\nDaria: Că poștașul își recunoaște vina abia după ce pleacă din sat. A, uite că m-am dat de gol înainte să ajung la rezumat!\nVlad: Exact. În schimb, partea în care descrii satul aș asculta-o și de două ori. Parcă aud pietrișul sub roțile bicicletei.\nDaria: Atunci deschid cu drumul prin sat. Iar după titlu pun întrebarea pe care mi-ai trimis-o ieri, cea despre plicul gol.\nVlad: Pe aceea o păstrasem pentru final, dar merge și aici. Lasă-mi doar câteva secunde să dau muzica mai încet înainte să începi.",
+      "script": "Daria: Vlad, am ascultat proba pentru rubrica de cărți. Mi s-a părut că făceai semn din cabină. Ai vrut să spui ceva după ce am citit prezentarea, dar s-a închis microfonul.\nVlad: Da, mă întrebam dacă mai avem nevoie de invitat. Ne-ai povestit cartea de la prima pagină până la ultima!\nDaria: Adică să anulăm interviul? Omul e pe drum.\nVlad: Nici vorbă, Daria. Abia aștept să-l întreb de ce și-a ales un asemenea narator. Doar că mi-ar prinde bine să nu aflu chiar de la tine cine a furat scrisorile.\nDaria: Am înțeles. Tai ultimul paragraf și intrăm direct în discuție.\nVlad: Mai ascultă o dată începutul. Ce spui imediat după titlu?\nDaria: Că poștașul își recunoaște vina abia după ce pleacă din sat. A, uite că m-am dat de gol înainte să ajung la rezumat!\nVlad: Exact. În schimb, partea în care descrii satul aș asculta-o și de două ori. Parcă aud pietrișul sub roțile bicicletei.\nDaria: Atunci deschid cu drumul prin sat. Iar după titlu pun întrebarea pe care mi-ai trimis-o ieri, cea despre plicul gol.\nVlad: Pe aceea o păstrasem pentru final, dar merge și aici. Lasă-mi doar câteva secunde să dau muzica mai încet înainte să începi.",
       "questions": [
         {
           "focus": "gist",
@@ -40103,7 +40102,7 @@
           "format": "short",
           "explanation": "Ведущие ищут вступление, после которого слушателю ещё захочется узнать развязку.",
           "evidence": [
-            "I-ai povestit cartea",
+            "Ne-ai povestit cartea",
             "deschid cu drumul prin sat"
           ]
         },
@@ -42522,7 +42521,7 @@
       ]
     },
     "speaking": {
-      "prompt": "Ваша карточка исполнителя. Клиент просит десять макетов к среде. К этому сроку вы успеете сделать шесть, остальные — к пятнице. Четверг нужен для другого заказа, причину ограничения не раскрывайте. По-румынски предложите график и критерий приёмки. Спросите, что клиенту важнее всего, и начните объяснять, как будете сдавать работу. В паре дайте клиенту возможность вмешаться. Если занимаетесь самостоятельно, откройте его ответ в этот момент.",
+      "prompt": "Ваша карточка исполнителя. Клиент просит десять макетов к среде. К этому сроку вы успеете сделать шесть, остальные — к пятнице. Четверг нужен для другого заказа, причину ограничения не раскрывайте. По-румынски предложите график и критерий приёмки. Спросите, что клиенту важнее всего, и начните объяснять, как будете сдавать работу. В паре дайте клиенту возможность вмешаться. После перебивания откройте второй шаг и прочитайте задание исполнителя. Если занимаетесь самостоятельно, откройте его ответ в этот момент.",
       "followUps": [
         "Ce îmi puteți arăta înainte de prezentare?",
         "Cum verificăm împreună dacă machetele sunt gata de tipar?",
@@ -42573,7 +42572,8 @@
           "explanation": "К пятнице готовы основные страницы. Отдельный лист позволяет позже включить остальные снимки с подписями.",
           "evidence": [
             "optsprezece fotografii",
-            "Atunci pleacă doar paginile verificate de Paul"
+            "Atunci pleacă doar paginile verificate de Paul",
+            "O putem adăuga separat, chiar înainte de lansare"
           ]
         },
         {
@@ -42622,7 +42622,7 @@
         }
       ],
       "transferPace": "normal",
-      "transferScript": "Vă las aici, pentru colegii care au lipsit de la repetiție, câteva lămuriri despre concertul comun. La început mi s-a părut cam îndrăzneț să le cerem celor din corul de copii să cânte alături de noi tot programul. Dirijoarea lor mi-a amintit însă că știau deja cântecele din prima parte. Am trecut împreună prin partituri și am descoperit că, în două piese, copiii învățaseră altă versiune a refrenului. Ce facem, îi punem să uite într-o săptămână ce au repetat o iarnă întreagă? Le-am propus să cânte singuri prima strofă, iar noi să intrăm abia la refren, pe melodia lor. Am încercat azi, mai întâi cu un grup restrâns, apoi cu toată lumea. Din spatele sălii, vocile mici se auzeau limpede până intra pianul. La a doua încercare, pianistul a închis capacul și abia atunci am putut desluși toate cuvintele. Pentru partea a doua rămâne cum stabiliserăm în martie. Copiii se retrag după pauză, iar noi cântăm cele patru piese noi. Pe foaia pe care o găsiți în dosar am încercuit cu albastru toate intrările comune. Pe partitura ultimei piese dinaintea pauzei n-o să găsiți nicio urmă de albastru. Vă rog să aduceți și creioane mâine, fiindcă mai avem de notat unde respirăm.",
+      "transferScript": "Vă las aici, pentru colegii care au lipsit de la repetiție, câteva lămuriri despre concertul comun. La început mi s-a părut cam îndrăzneț să le cerem celor din corul de copii să cânte alături de noi tot programul. Dirijoarea lor mi-a amintit însă că știau deja cântecele din prima parte. Am trecut împreună prin partituri și am descoperit că, în două piese, copiii învățaseră altă versiune a refrenului. Ce facem, îi punem să uite într-o săptămână ce au repetat o iarnă întreagă? Le-am propus să cânte singuri prima strofă, iar noi să intrăm abia la refren, pe melodia lor. Am încercat azi, mai întâi cu un grup restrâns, apoi cu toată lumea. Din spatele sălii, vocile mici se auzeau limpede până intra pianul. La a doua încercare, pianistul a închis capacul și abia atunci am putut desluși toate cuvintele. Pentru partea a doua rămâne cum stabiliserăm în martie. Copiii se retrag după pauză, iar noi cântăm cele patru piese noi. Pe partiturile din dosar am încercuit cu albastru toate intrările comune. Pe partitura ultimei piese dinaintea pauzei n-o să găsiți nicio urmă de albastru. Vă rog să aduceți și creioane mâine, fiindcă mai avem de notat unde respirăm.",
       "transferQuestions": [
         {
           "focus": "gist",
@@ -47530,7 +47530,7 @@
         },
         {
           "focus": "inference",
-          "prompt": "Предположим, что пример лектора с повторными визитами относится к одному из учеников в майском журнале. Сколько разных учеников могли посетить зал в мае? Выберите точный максимум. Укажите букву или текст варианта.\nA) Maximum optzeci și opt.\nB) Maximum optzeci și nouă.\nC) Maximum nouăzeci.",
+          "prompt": "Предположим, что пример лектора с повторными визитами относится к одному из учеников в майском журнале. Сколько разных учеников могли посетить зал в мае после 14 часов? Выберите точный максимум. Укажите букву или текст варианта.\nA) Maximum optzeci și opt.\nB) Maximum optzeci și nouă.\nC) Maximum nouăzeci.",
           "answers": [
             "A",
             "Maximum optzeci și opt."
@@ -47631,7 +47631,7 @@
         "outline": [
           "Formulează întrebarea despre folosirea sălii după ore.",
           "Compară vizitele din mai cu preferințele declarate în iunie, precizând sursa fiecărei cifre.",
-          "Explică de ce datele pot fi compatibile și întreabă câți elevi diferiți au venit în mai."
+          "Explică de ce datele pot fi compatibile și întreabă câți elevi diferiți au venit în mai după ora 14."
         ]
       }
     },
@@ -52204,7 +52204,7 @@
         "text": "Pentru cele două cursuri aflăm numărul sălii abia cu o oră înainte. După publicare nu mai pot modifica orarul, dar pot trimite un mesaj întregii grupe.",
         "prompt": "Ответьте коллеге вслух по-румынски. Скорректируйте просьбу с учётом срока и доступного канала. Договоритесь, кто и когда сообщит номера залов и как вы проверите результат."
       },
-      "model": "Mi-a plăcut că ai pus fotografiile în ordine. Am găsit imediat portretul pentru copertă. La două imagini lipsește însă numele autorului, așa că n-am putut decide cui să atribuim fotografiile. Pot să-ți pun o întrebare? Ai acces la fișierele originale? Te rog să verifici numele până mâine. Crezi că ai timp?"
+      "model": "Mi-a plăcut că ai pus fotografiile în ordine. Am putut lua imediat o decizie în privința fotografiei de copertă. La două imagini lipsește însă numele autorului, așa că n-am putut decide cui să atribuim fotografiile. Pot să-ți pun o întrebare? Ai acces la fișierele originale? Te rog să verifici numele până mâine. Crezi că ai timp?"
     },
     "listening": {
       "title": "Слушаем: Сочетаемость: слова работают в устойчивых связях",

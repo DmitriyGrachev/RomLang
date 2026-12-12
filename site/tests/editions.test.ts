@@ -96,11 +96,17 @@ for (const [revision, rules] of [['6476988', undefined], ['fb2326e', 4]] as cons
 }
 
 for (const chapterId of ['G.A2.29', 'G.B1.29', 'G.B2.33', 'G.B2.34', 'G.A2.30', 'G.B1.30', 'G.B2.35', ...communicationChapters.keys()])
-test(`${chapterId} was added after both snapshots and has no archived work or valid historical keys`, () => {
+test(`${chapterId} was added after both snapshots and has no published work or valid historical keys`, () => {
   const chapter = deepChapterMap.get(chapterId)!;
   const server = serverCatalog().studyChapters.get(chapterId)!;
   for (const suffix of ['writing.main', 'writing.transfer', 'speaking']) {
     const id = chapterId + '.' + suffix;
+    if (suffix === 'speaking' && editions.productive[id]) {
+      assert.equal(editions.productive[id].published, undefined);
+      assert.equal(editions.productive[id].edition, 2);
+      assert.ok(editions.productive[id].base);
+      continue;
+    }
     assert.equal(editions.productive[id], undefined);
     assert.equal(chapter.editionIndex?.[id], undefined);
   }
@@ -228,7 +234,7 @@ test('import checks old and unversioned answers, while live sync ignores spoofed
   const payloads = live.accepted.map(row => row.payload);
   assert.equal(payloads[0].status, 'incorrect');
   assert.equal(payloads[0].rules, GRADING_RULES);
-  assert.deepEqual(payloads.slice(1).map(p => p.edition), [2, 2, 2]);
+  assert.deepEqual(payloads.slice(1).map(p => p.edition), [2, 3, 2]);
   const all = (await getStateV2(store, 'user', server)).envelope.state.study;
   assert.equal(writingDraft(assignment, all, 'transfer')?.id, 'edit');
 });
@@ -262,7 +268,8 @@ test('replay keeps the old work and teacher rubric byte-identical and current wo
 
   const speech = {...snapshot.study[0], action: 'speaking' as const, skill: 'speaking' as const};
   assert.notEqual(workTask(assignment, speech, editions)?.prompt, assignment.speaking.prompt);
-  assert.equal(workTask(assignment, {...speech, edition: 2}, editions), assignment.speaking);
+  assert.equal(workTask(assignment, {...speech, edition: 2}, editions), editions.productive[assignment.id + '.speaking'].previous);
+  assert.equal(workTask(assignment, {...speech, edition: 3}, editions), assignment.speaking);
 });
 
 test('B2.25 dates separate unstamped works, drafts and help, and explicit stamps win', () => {
@@ -338,7 +345,7 @@ test('speaking help uses the task edition for both the shared and scenario-speci
     const submit = event('speak', {chapterId, action: 'speaking', answer: 'Bine.'});
     assert.equal(validateEvent(submit, catalog, reduceEvents([help], catalog)).payload.assisted, false);
     const fresh = validateEvent(help, catalog, emptySnapshot());
-    assert.equal(fresh.payload.edition, 2);
+    assert.equal(fresh.payload.edition, 3);
     assert.equal(validateEvent(submit, catalog, reduceEvents([fresh], catalog)).payload.assisted, true);
   }
 });

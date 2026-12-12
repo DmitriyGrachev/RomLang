@@ -14,7 +14,8 @@ type Element = ReactElement<{
   disabled?:boolean;
   onChange?:(e:{target:{value:string}}) => void;
   onClick?:() => Promise<void>;
-  onPlay?:() => void;
+  onComplete?:() => void;
+  text?:string;
   onSubmit?:(e:{preventDefault:() => void}) => void;
 }>;
 function elements(tree: ReactNode): Element[] {
@@ -48,7 +49,7 @@ test('gist precedes details and lecture feedback belongs only to the current att
   const inputs = () => render().filter(e => e.type === 'input');
   const notes = () => render().find(e => e.type === 'textarea');
   const visible = (text:string) => render().some(e => e.props.children === text);
-  const play = () => render().find(e => e.type === RomanianAudio)!.props.onPlay!();
+  const play = () => render().find(e => e.type === RomanianAudio)!.props.onComplete!();
   const submit = () => render().find(e => e.type === 'form')!.props.onSubmit!({preventDefault() {}});
   const click = (label:string) => render().find(e => e.type === 'button' && e.props.children === label)!.props.onClick!();
   const hidden = () => {
@@ -62,7 +63,13 @@ test('gist precedes details and lecture feedback belongs only to the current att
   submit();
   assert.equal(inputs().length, 1);
   inputs()[0].props.onChange!({target:{value:'  '}});
+  await click('Первый контекст');
+  assert.equal(notes()!.props.value, 'private');
   play();
+  inputs()[0].props.onChange!({target:{value:'A'.repeat(1001)}});
+  submit();
+  assert.equal(inputs().length, 1);
+  inputs()[0].props.onChange!({target:{value:'  '}});
   submit();
   assert.equal(inputs().length, 1);
   inputs()[0].props.onChange!({target:{value:'A'}});
@@ -98,6 +105,15 @@ test('gist precedes details and lecture feedback belongs only to the current att
   assert.equal(notes(), undefined);
   assert.equal(inputs().length, 1);
   hidden();
+  assert.doesNotMatch(render().find(e => e.type === RomanianAudio)!.props.text!, /^\p{Lu}[\p{L}-]+:/mu);
+  await click('Работать с помощью по тексту вместо аудио');
+  assert.ok(visible(listening.transferScript));
+  inputs()[0].props.onChange!({target:{value:'A'}});
+  submit();
+  assert.equal(inputs().length, questions.length);
+  inputs().slice(1).forEach(input => input.props.onChange!({target:{value:'B'}}));
+  submit();
+  assert.equal((events.at(-1) as {payload:{assisted:boolean}}).payload.assisted, true);
   await click('Первый контекст');
   assert.equal(notes()!.props.value, '');
 });

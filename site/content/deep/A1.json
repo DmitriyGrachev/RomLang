@@ -3460,9 +3460,9 @@
     "speaking": {
       "prompt": "Представьте двух людей, затем сообщите об их группе через ei или ele; добавьте одно отрицание. Произнесите текст без чтения готовых предложений; можно пользоваться списком слов.",
       "followUps": [
-        "Cum se numesc cele două persoane din fotografie?",
-        "Eu sunt în grupa A. Dar persoanele din fotografie? În ce grupă sunt?",
-        "Cine nu e în grupa ta?"
+        "Cum se numesc cele două persoane?",
+        "Eu sunt în grupa A. Ele în ce grupă sunt?",
+        "Sunt în grupa A sau nu?"
       ],
       "rubric": [
         {
@@ -4856,11 +4856,11 @@
       ]
     },
     "speaking": {
-      "prompt": "Разыграйте обе роли у лифта. Вы Нико (Nico). Вежливо поздоровайтесь днём с новым соседом, ответьте на «Cum vă cheamă?» и спросите его имя в ответ. Он говорит «Mă cheamă Miron». Попросите его назвать имя по буквам. Он диктует M, I, R, O, N. Ваша запись — Miran. Назовите неверную букву и продиктуйте исправленное имя. Оцените запись сами.",
+      "prompt": "Разыграйте обе роли у лифта. Вы Нико (Nico). Вежливо поздоровайтесь днём с новым соседом, ответьте на «Cum vă cheamă?» и спросите его имя в ответ. Он говорит «Mă cheamă Miron». Попросите его назвать имя по буквам. Он диктует M, I, R, O, N. Ваша запись — Miran. Назовите неверную букву и продиктуйте исправленное имя. Оцените запись сами. В конце подтвердите встречу и попрощайтесь.",
       "followUps": [
         "Cum se scrie Nico? Pe litere, vă rog!",
-        "Uite, sunt eu, Alex! Salută-mă, spune și ce răspund eu, apoi spune-i vecinului că sunt prietenul tău.",
-        "Eu cobor aici. Ne vedem mâine? Confirmați ziua și luați-vă rămas-bun."
+        "Salut, Nico! Sunt Alex, prietenul tău. Ce îmi răspunzi? Spune-i vecinului cine sunt.",
+        "Sunt Miron. Eu cobor aici. Ne vedem mâine?"
       ],
       "rubric": [
         {
@@ -32477,8 +32477,8 @@
     "speaking": {
       "prompt": "Разыграйте обе роли в магазине одежды по-румынски. Вам нужна синяя рубашка размера 36 (cămașă — рубашка). Получили красную размера 34. Попросите нужный цвет и размер побольше. Сотрудник предлагает синюю размера 38. Сверьте номер вслух и уточните просьбу. Проверьте свой диалог сами.",
       "followUps": [
-        "Doriți să probați cămașa? Cereți-mi voie, apoi răspundeți în locul meu. Proba e posibilă numai aici.",
-        "Am găsit cămașa albastră, mărimea 36. Nu luați cămașa? Spuneți-mi că o luați.",
+        "Am găsit cămașa albastră, mărimea 36. Cereți voie să o probați. Răspundeți și în locul meu. Proba e posibilă numai aici.",
+        "Vă vine bine. Nu luați cămașa? Răspundeți scurt. Vreți să o cumpărați.",
         "Poftiți cămașa! Cum îmi mulțumiți și ce vă răspund eu?"
       ],
       "rubric": [
@@ -33530,9 +33530,9 @@
     "speaking": {
       "prompt": "Составьте нейтральное сообщение о двух ощущениях и запросе на запись; добавьте доступное время. Произнесите текст без чтения готовых предложений; можно пользоваться списком слов.",
       "followUps": [
-        "Назовите ещё один подходящий пример по теме.",
-        "Измените одну существенную деталь и повторите фразу.",
-        "Переспросите или попросите пояснение, если вопрос непонятен."
+        "Ce vă doare?",
+        "La ce oră puteți veni azi?",
+        "Azi nu mai avem locuri. Când puteți veni mâine?"
       ],
       "rubric": [
         {
@@ -34919,9 +34919,9 @@
     "speaking": {
       "prompt": "Произнесите для знакомого связное сообщение: вчерашний эпизод, сегодняшнее ограничение и точное предложение на завтра. Произнесите текст без чтения готовых предложений; можно пользоваться списком слов.",
       "followUps": [
-        "Назовите ещё один подходящий пример по теме.",
-        "Измените одну существенную деталь и повторите фразу.",
-        "Переспросите или попросите пояснение, если вопрос непонятен."
+        "Ce ai făcut ieri după curs?",
+        "De ce nu poți veni azi?",
+        "Mâine la trei sunt la curs. La ce oră ne vedem?"
       ],
       "rubric": [
         {
