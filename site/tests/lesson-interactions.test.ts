@@ -1467,6 +1467,21 @@ test('the teacher question survives reload before and after sending it exactly o
 const stepKey = (tree: ReactNode) => find(tree, node => typeof node.props.stepKey === 'string').props.stepKey;
 const fieldValue = (tree: ReactNode) => find(tree, node => node.type === TypedAnswer).props.value;
 
+test('the B2.12 retention wording change preserves the complete lesson and its exact draft key', async () => {
+  const bundle = await loadChapter('G.B2.12');
+  const before = structuredClone(bundle);
+  const task = before.chapter.exercises.find(item => item.id === 'G.B2.12.retention.a207')!;
+  assert.match(task.prompt, /пятью словами/u);
+  assert.equal(task.answers[0].split(' ').length, 5);
+  task.prompt = task.prompt.replace('пятью словами', 'четырьмя словами');
+  assert.deepEqual(buildLessonSteps(before.chapter, [], before.coverage), buildLessonSteps(bundle.chapter, [], bundle.coverage));
+  const key = (data: object) => lessonStorageKey('a', 'G.B2.12', data);
+  assert.equal(key(before), 'romana-lesson-v2:' + JSON.stringify(['a', 'G.B2.12', '7d1b6c9c', 117549]));
+  assert.equal(key(bundle), key(before));
+  task.prompt = task.prompt.replace('четырьмя', 'двадцать');
+  assert.notEqual(key(before), key(bundle));
+});
+
 test('the B2.12 lesson resumes the typed draft at step four from the 60bc5af bundle', async () => {
   const values = storage();
   const bundle = await loadChapter('G.B2.12');

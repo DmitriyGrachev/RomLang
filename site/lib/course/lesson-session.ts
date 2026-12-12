@@ -17,7 +17,7 @@ import {DEEP_VERSION} from './deep-grading.ts';
 import type {StudyEvidence} from './deep-types.ts';
 import {orderedOptions} from './exercise-order.ts';
 import {newLearningEvent} from './learning-event.ts';
-import {lessonEditions, stageFourEditions} from './lesson-editions.ts';
+import {equivalentLessons, lessonEditions, stageFourEditions} from './lesson-editions.ts';
 import {lessonRepair, type LessonStep} from './lesson-steps.ts';
 import {needsStudyRepair} from './study-session-core.ts';
 import type {LearningEvent} from './types.ts';
@@ -128,7 +128,12 @@ export function lessonStorageKey(accountScope: string | null, chapterId: string,
   const content = JSON.stringify(bundle);
   let hash = 2166136261;
   for (let i = 0; i < content.length; i++) hash = Math.imul(hash ^ content.charCodeAt(i), 16777619);
-  return storageKey(accountScope, chapterId, (hash >>> 0).toString(16), content.length);
+  const fingerprint = (hash >>> 0).toString(16);
+  const same = equivalentLessons.get(chapterId);
+  if (same && same[0] === fingerprint && same[1] === content.length) {
+    return storageKey(accountScope, chapterId, same[2], same[3]);
+  }
+  return storageKey(accountScope, chapterId, fingerprint, content.length);
 }
 
 type CheckpointKey = string | {current: string; previous: string; oldSteps: number; ancestor?: CheckpointKey};
