@@ -370,34 +370,34 @@
     "Разверни «Citind mesajul, am înțeles.» через «когда я прочёл» в perfect compus. Când [am citit] mesajul, am înțeles."
   ],
   "G.B1.15": [
-    "Я не знаю, куда он переехал. Вставьте вопросительное слово со значением направления.\nNu știu [unde|încotro] s-a mutat.",
+    "Я не знаю, куда он переехал. Впишите только вопросительное слово со значением направления.\nNu știu [unde|încotro] s-a mutat.",
     "Вопрос об адресате. Mă întreabă [cui] i-am trimis cererea.",
     "Уточни число билетов. Nu știu [câte] bilete mai sunt."
   ],
   "G.B1.16": [
-    "Передай чужую реплику «Lucrez acasă». Ana spune că [lucrează|ea lucrează] acasă.",
-    "Нас попросили закрыть ворота. Восстановите действие с a închide. Ne-a rugat [să închidem|ca noi să închidem] poarta.",
-    "В пересказе вчерашнего «Vin mâine» замени mâine словами «на следующий день». A spus că va veni [a doua zi|în ziua următoare|ziua următoare|cu o zi mai târziu|cu o zi după aceea]."
+    "Передайте реплику Аны «Lucrez acasă» в косвенной речи. Впишите только пропущенный фрагмент.\nAna spune că [lucrează|ea lucrează] acasă.",
+    "Нас попросили закрыть ворота. Восстановите действие с a închide. Впишите только пропущенный фрагмент.\nNe-a rugat [să închidem|ca noi să închidem] poarta.",
+    "В пересказе вчерашнего «Vin mâine» замените mâine словами «на следующий день». Впишите только пропущенный фрагмент.\nA spus că va veni [a doua zi|în ziua următoare|ziua următoare|cu o zi mai târziu|cu o zi după aceea|în următoarea zi]."
   ],
   "G.B1.17": [
-    "Мы ушли, потому что было уже поздно. Вставьте причинный союз после запятой.\nAm plecat, [pentru că|fiindcă|deoarece|întrucât|căci|dat fiind că] se făcuse târziu.",
+    "Мы ушли, потому что было уже поздно. Впишите только пропущенный фрагмент.\nAm plecat, [pentru că|fiindcă|deoarece|întrucât|căci|dat fiind că|din cauză că|din pricină că] se făcuse târziu.",
     "Образуй именную причину с din cauza. Drumul s-a închis din cauza [ninsorii]. Слово: ninsoare.",
-    "Сделайте вывод из отмены рейса. Выразите следствие одним словом. Zborul a fost anulat, [așadar|deci|astfel] rămânem aici."
+    "Сделайте вывод из отмены рейса. Впишите только одно слово со значением следствия.\nZborul a fost anulat, [așadar|deci|astfel] rămânem aici."
   ],
   "G.B1.18": [
     "Отметь цель. A coborât ca [să] verifice adresa.",
-    "Передайте цель встречи через инфинитив. Сохраните глагол из «Discutăm planul». Ne întâlnim pentru [a discuta] planul.",
-    "Укажи следствие степени. A vorbit atât de clar, [încât|că] toți au înțeles."
+    "Передайте цель встречи через инфинитив. Сохраните глагол из «Discutăm planul». Впишите только пропущенный фрагмент.\nNe întâlnim pentru [a discuta] planul.",
+    "Он так смеялся, что у него выступили слёзы. Впишите только слово, вводящее следствие.\nA râs atât, [încât|că|de] i-au dat lacrimile."
   ],
   "G.B1.19": [
-    "Фактическая уступка: хотя. [Deși|Cu toate că|Chiar dacă|În ciuda faptului că|Măcar că] era frig, am ieșit.",
-    "Укажи гипотетическую уступку «даже если». [Chiar dacă|Chiar și dacă] ar ninge, am merge la concert.",
+    "Хотя касса уже закрылась, мы купили билеты онлайн. Впишите только пропущенную связку.\n[Deși|Cu toate că|Chiar dacă|În ciuda faptului că|Măcar că|În pofida faptului că|Chiar și dacă] casa de bilete se închisese deja, am cumpărat biletele online.",
+    "Передайте гипотетическую уступку «даже если». Впишите только пропущенный фрагмент.\n[Chiar dacă|Chiar și dacă|Chiar de] ar ninge, am merge la concert.",
     "Дополни именную уступку. În ciuda [oboselii], a continuat. Слово: oboseală."
   ],
   "G.B1.20": [
-    "Дай маркер примера из двух слов. [De exemplu|De pildă], putem lua trenul.",
-    "Укажи предыдущий факт целиком. A lipsit o pagină, [ceea ce] a întârziat lectura.",
-    "Заполни добавление «кроме того» в два слова. [În plus|De asemenea], proiectul costă puțin."
+    "Передайте значение «например» в начале фразы. Впишите только два слова.\n[De exemplu|De pildă|Spre exemplu|Spre pildă], putem lua trenul.",
+    "Замените повтор слова hărți самостоятельным указательным местоимением от acest. Впишите только слово.\nAm primit două hărți. [Acestea] arată trasee diferite.",
+    "Передайте смысл «кроме того» двумя словами. Впишите только пропущенный фрагмент.\n[În plus|De asemenea|Mai mult|Pe deasupra], proiectul costă puțin."
   ],
   "G.B1.21": [
     "Поставь выражение личной позиции. După [părerea|opinia] mea, soluția e posibilă.",
@@ -420,23 +420,23 @@
     "Укажи состав. Echipa este formată [din] cinci persoane."
   ],
   "G.B1.25": [
-    "Видеозвонок оборвался. Завершите сообщение о сбое, используя a întrerupe. Apelul video [s-a întrerupt] brusc.",
+    "Видеозвонок оборвался. Завершите сообщение о сбое, используя a întrerupe. Впишите только пропущенный фрагмент.\nApelul video [s-a întrerupt] brusc.",
     "Восстанови уточнение «точнее». Mai [exact|precis], la ce adresă?",
     "Собеседник исправляет названный день. Впиши «точнее» двумя словами. Ne vedem joi… [mai bine zis|mai exact|mai precis], vineri, pe 12."
   ],
   "G.B1.26": [
     "Вместо названия предмета опиши назначение. Este un aparat [cu care] măsurăm temperatura.",
-    "Опишите функцию электронного календаря (calendar) через инфинитив, сохранив глагол из «Notăm ora». Îl folosim pentru [a nota] ora plecării.",
-    "Введи слова отчёта, сохраняя указание на источник. Potrivit [raportului], traseul e accesibil. Слово: raport."
+    "Опишите функцию электронного календаря (calendar) через инфинитив, сохранив глагол из «Notăm ora». Впишите только пропущенный фрагмент.\nÎl folosim pentru [a nota] ora plecării.",
+    "Передайте предположение директора о ремонте с помощью прилагательного от probabilitate. Впишите только слово.\nDirectorul spune că este [probabil] ca lucrările să dureze o lună."
   ],
   "G.B1.27": [
     "Привяжи пересказ к тексту. Conform [anunțului], sala se închide joi. Слово: anunț.",
-    "Автор считает идею полезной. Передайте его оценку в настоящем времени с a considera. Autorul [consideră] ideea utilă.",
-    "Восстанови косвенный вопрос. Textul nu precizează [dacă|de] plata e obligatorie."
+    "Автор считает идею полезной. Передайте его оценку в настоящем времени с a considera. Впишите только пропущенный фрагмент.\nAutorul [consideră] ideea utilă.",
+    "В тексте не уточняется, обязательна ли оплата. Впишите только слово, которое вводит косвенный вопрос.\nTextul nu precizează [dacă|de] plata e obligatorie."
   ],
   "G.B1.28": [
     "В отчёте от имени команды поставь perfect compus. Ieri noi [am analizat] răspunsurile. Глагол: a analiza.",
-    "Внесите предложение от имени команды. Преобразуйте «Eu propun o pauză» для noi. Noi [propunem] o pauză.",
+    "Внесите предложение от имени команды. Преобразуйте «Eu propun o pauză» для noi. Впишите только пропущенный фрагмент.\nNoi [propunem] o pauză.",
     "Дополни конкретный вопрос о количестве. [Câte] persoane au completat fișa?"
   ],
   "G.B2.01": [

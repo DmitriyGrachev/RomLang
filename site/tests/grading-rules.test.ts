@@ -732,6 +732,9 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     ["G.B2.22.control.09","Vreți să spuneți că schimbăm ora?"],
     ["G.B2.26.retention.01","Pe baza ambelor texte"],
   ]);
+  // Keep the original inputs for the two rewritten B1 recovery tasks.
+  historicalKeys.set('G.B1.20.o2.recovery', 'ceea ce');
+  historicalKeys.set('G.B1.26.o3.recovery', 'raportului');
   const historicalCatalog = {
     ...catalog,
     studyChapters: new Map([...catalog.studyChapters!].map(([id, chapter]) => {
