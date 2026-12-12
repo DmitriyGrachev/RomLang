@@ -428,6 +428,39 @@
     },
     "transferPrompt": "Corectați afirmația că doar profesorii pot veni: participă și studenții. În altă frază rectificați ziua evenimentului, care va fi vineri și nu joi."
   },
+  "G.B2.34.o1": {
+    "section": "formation",
+    "example": "Se mișcă prin atelier ca și cum ar lucra aici.",
+    "genre": "Отзыв о репетиции",
+    "transferPrompt": "Актёр впервые видит декорации, но движется так, словно прожил здесь много лет. Опиши его поведение и объясни режиссёру, какое впечатление оно производит.",
+    "source": {
+      "title": "UBB · B2 · нереальное сравнение · с. 83",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=83",
+      "note": "Отдели наблюдаемое поведение от воображаемого объяснения."
+    }
+  },
+  "G.B2.34.o2": {
+    "section": "usage",
+    "example": "Închide ușa de parcă ar ascunde ceva.",
+    "genre": "Запись в дневнике",
+    "transferPrompt": "На первой тренировке новичок держится так, будто он капитан. Опиши это впечатление, а затем расскажи, как он поздравлял команду, словно она уже выиграла турнир.",
+    "source": {
+      "title": "UBB · B2 · сравнение с de parcă · с. 83",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=83",
+      "note": "Сравни действие в момент наблюдения с предполагаемым более ранним событием."
+    }
+  },
+  "G.B2.34.o3": {
+    "section": "depth",
+    "example": "Cu cât e mai densă ceața, cu atât înaintăm mai încet.",
+    "genre": "Комментарий к опросу",
+    "transferPrompt": "Участники, которые чаще ездят на велосипеде, реже опаздывают. Вырази зависимость одной фразой с двумя сравнительными частями. Затем назови ещё одно возможное объяснение наблюдения.",
+    "source": {
+      "title": "UBB · B2 · парные конструкции · с. 84",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=84",
+      "note": "Свяжи два изменения по степени. Наблюдаемая связь сама по себе не доказывает причину."
+    }
+  },
   "G.B2.14.o1": {
     "section": "formation",
     "example": "M-a întrebat dacă vin.",
