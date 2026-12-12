@@ -25,12 +25,16 @@ import {createLearningSync, v1LearningAdapter} from '../lib/course/sync.ts';
 import {buildLessonSteps, lessonEvidence} from '../lib/course/lesson-steps.ts';
 import {createAccumulator, validateEvent, withGradingData, type Catalog} from '../lib/course/records.ts';
 import {chapterLearningState} from '../lib/course/study-navigation.ts';
+import {readPracticeDraft, savePracticeDraft} from '../lib/course/practice-draft.ts';
+import {objectiveProgress, objectiveReviewSchedules, retentionAccess} from '../lib/course/deep-progress.ts';
+import {validateEvent as replayEvent} from '../lib/course/record-engine.ts';
 import {visibleLanguageSupport, romanianTextSegments, findRomanianPhraseMatches} from '../lib/course/romanian-glossary.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 import {buildContentBundles} from '../scripts/build-content-bundles.mjs';
 import {mount} from './fixtures/lesson-hook-harness.mjs';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true}});
+const {SavedStudyAnswer} = await import('../app/components/SavedStudyAnswer.tsx');
 const {DeepChapterView, DeepPracticeView} = await import('../app/components/DeepCourse.tsx');
 const {default: TextbookChapter} = await import('../app/components/TextbookChapter.tsx');
 const {LessonArticle} = await import('../app/screens/lesson-article.tsx');
@@ -103,6 +107,7 @@ function driver(chapter: DeepChapter, baseline: LearningEvent[] = []) {
       return event;
     },
     sendPrepared(prepared) {
+      raw.push(prepared.payload);
       const event = validateEvent(prepared, catalog, fold.snapshot);
       fold.append(event);
       sent.push(event);
@@ -279,9 +284,9 @@ test('the lazy lesson fallback closes by Escape or × and the loaded dialog hand
   appShell.unmount();
 });
 
-function openPractice(learning: Learning) {
+function openPractice(learning: Learning, id = original.id) {
   const renderer = mount();
-  const route = DeepPracticeView({id: original.id, learning, navigate});
+  const route = DeepPracticeView({id, learning, navigate});
   assert.equal(typeof route.type, 'function');
   return {
     render(): ReactNode {
@@ -291,6 +296,15 @@ function openPractice(learning: Learning) {
     },
     unmount: renderer.unmount,
   };
+}
+
+function finishOpeningCard(render: () => ReactNode) {
+  for (let i = 0; i < 10; i++) {
+    const action = feedback(render());
+    if (action.actionLabel !== 'Дальше' && action.actionLabel !== 'Понятно') return;
+    action.onAction();
+  }
+  assert.fail('Opening card did not lead to practice');
 }
 
 test('the main lesson retries failed grammar inside word help and records the answer as assisted', async t => {
@@ -324,7 +338,7 @@ test('the main lesson retries failed grammar inside word help and records the an
     flow.commit();
     return tree;
   };
-  feedback(render()).onAction();
+  finishOpeningCard(render);
   render();
   await loadLessonLanguage();
   await Promise.resolve();
@@ -381,13 +395,339 @@ test('choice word help masks notes for both Ana and citește', async () => {
   })), markup);
 });
 
-test('PracticeRun and LessonRun send matching help, attempt and review payloads across reopen and changed receipts', async () => {
+test('P1-1: submission across the deadline needs confirmation and a synced future answer cannot promote training', t => {
+  storage();
+  const due = Date.parse('2026-01-09T10:00:00Z');
+  t.mock.timers.enable({apis: ['Date'], now: due - 1000});
+  const item = (suffix: string) => original.exercises.find(item => item.id === original.id + '.' + suffix)!;
+  const c2 = item('control.02');
+  const wrong = 'Ana este acolo.';
+  assert.ok(c2.choices?.includes(wrong));
+  const baseline = (suffix: string, time: number): LearningEvent => ({
+    id: suffix, type: 'study', at: new Date(time).toISOString(),
+    payload: {chapterId: original.id, action: 'attempt', exerciseId: item(suffix).id, answer: item(suffix).answers[0]},
+  });
+  const route = original.id + '~control~' + c2.objectiveId;
+  for (const future of [false, true]) {
+    const journal = [baseline('control.01', due - 8 * 86400000), baseline('retention.01', due - 7 * 86400000)];
+    if (future) journal.push(baseline('control.02', due + 30000));
+    const {learning, sent, publish} = driver(original, journal);
+    const study = learning.snapshot.study;
+    const draft = readPracticeDraft(learning.accountScope, route, original, 'control', study, c2.objectiveId);
+    savePracticeDraft(learning.accountScope, route, {...draft, index: draft.ids.indexOf(c2.id), answer: wrong});
+    const screen = openPractice(learning, route);
+    const submit = (tree: ReactNode) => {
+      const form = find(tree, node => node.type === 'form');
+      (form.props.onSubmit as (event: {preventDefault(): void}) => void)({preventDefault() {}});
+    };
+    const tree = screen.render();
+    assert.equal(retentionAccess(original, c2, study, Date.now()).role, 'training');
+    assert.ok(find(tree, node => String(node.props.children).startsWith('Тренировка. Ответ')));
+    if (!future) t.mock.timers.tick(1000);
+    submit(tree);
+    if (!future) {
+      assert.equal(sent.length, 0);
+      const warning = screen.render();
+      assert.match(String(find(warning, node => node.props.role === 'alert').props.children), /ещё раз/);
+      submit(warning);
+    }
+    assert.equal(sent.length, 1);
+    assert.equal(Date.parse(sent[0].at), future ? due + 30001 : due);
+    assert.equal(sent[0].payload.status, 'incorrect');
+    assert.equal(sent[0].payload.intent, future ? 'training' : undefined);
+    assert.deepEqual(replayEvent(sent[0], withGradingData(lessonCatalog(original)), learning.snapshot, true), sent[0]);
+    publish();
+    const goal = objectiveProgress(original, learning.snapshot.study)[0];
+    assert.equal(goal.retained, future);
+    assert.equal(goal.evidence.some(e => e.id === sent[0].id), !future);
+    screen.unmount();
+  }
+});
+
+test('P1-2: a submitted receipt opens alongside the next check on the chapter and objective routes', async t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse('2026-01-09T10:00:00Z')});
+  const r = original.exercises.find(item => item.id === 'G.A0.01.retention.01')!;
+  const z = original.exercises.find(item => item.id === 'G.A0.01.o1.recovery')!;
+  for (const goal of [undefined, r.objectiveId]) for (const wrong of [false, true]) {
+    const journal = [original.exercises.find(item => item.id === 'G.A0.01.control.01')!, r].map((item, i): LearningEvent => ({
+      id: item.id, type: 'study', at: `2026-01-0${i + 1}T10:00:00Z`,
+      payload: {chapterId: original.id, action: 'attempt', exerciseId: item.id, answer: wrong && i ? 'eroare' : item.answers[0]},
+    }));
+    const {learning} = driver(original, journal);
+    const route = [original.id, 'retention', goal].filter(Boolean).join('~');
+    const study = learning.snapshot.study;
+    const saved = readPracticeDraft(learning.accountScope, route, original, 'retention', study.slice(0,1), goal);
+    savePracticeDraft(learning.accountScope, route, {...saved, receipt: r.id, answer: study[1].answer!});
+    const screen = openPractice(learning, route);
+    const tree = screen.render();
+    assert.ok(find(tree, node => node.props.text === z.prompt));
+    assert.ok(find(tree, node => node.type === 'summary' && Children.toArray(node.props.children as ReactNode).includes('Открыть предыдущий разбор')));
+    assert.ok(!descendants(tree).some(node => node.props.children === r.explanation));
+    await openPreviousReview(tree);
+    const opened = screen.render();
+    assert.ok(find(opened, node => node.type === 'p' && node.props.children === r.explanation));
+    assert.ok(find(opened, node => node.type === 'p' && node.props.children === (wrong ? 'Неверно' : 'Верно')));
+    screen.unmount();
+  }
+});
+
+const practiceDay = (day: number) => Date.UTC(2026, 0, day, 10);
+const exercise = (suffix: string) => original.exercises.find(item => item.id === original.id + '.' + suffix)!;
+function contact(suffix: string, time: number, kind?: 'wrong' | 'help'): LearningEvent {
+  const item = exercise(suffix);
+  const fields = kind === 'help' ? {action: 'help', targetId: item.id}
+    : {action: 'attempt', exerciseId: item.id, answer: kind === 'wrong' ? 'Ana este acolo.' : item.answers[0]};
+  return {id: suffix + '.' + time, type: 'study', at: new Date(time).toISOString(), payload: {chapterId: original.id, ...fields}};
+}
+
+function credit(learning: Learning) {
+  const {study} = learning.snapshot;
+  const {evidence, retained, independent} = objectiveProgress(original, study)[0];
+  const {nominal} = objectiveReviewSchedules(original, study)[0];
+  return {evidence, retained, independent, nominal};
+}
+
+function submitPractice(screen: ReturnType<typeof openPractice>, answer?: string) {
+  if (answer) {
+    const field = find(screen.render(), node => node.type === 'textarea' || !!node.props.name);
+    (field.props.onChange as (arg: unknown) => void)(field.type === 'textarea' ? {target: {value: answer}} : answer);
+  }
+  const form = find(screen.render(), node => node.type === 'form');
+  (form.props.onSubmit as (event: {preventDefault(): void}) => void)({preventDefault() {}});
+}
+
+async function openPreviousReview(tree: ReactNode) {
+  const panel = find(tree, node => node.type === 'details' && !!node.props.onToggle);
+  assert.match(String(find(panel, node => node.type === 'summary').props.children), /считается подсказкой/);
+  (panel.props.onToggle as (e: unknown) => void)({currentTarget: {open: true}});
+  await nextTurn();
+}
+
+test('F1d P1-1: skewed and equal-time local training leaves every known check and the nominal date intact', t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: practiceDay(1)});
+  const c2 = exercise('control.02');
+  const route = original.id + '~control~' + c2.objectiveId;
+  for (const short of [true, false]) for (const skew of [0, 30000, 60000]) for (const wrong of [false, true]) {
+    const now = short ? practiceDay(1) + 144 * 60000 : practiceDay(9);
+    t.mock.timers.setTime(now);
+    const journal = [contact('control.01', practiceDay(1))];
+    if (!short) journal.push(contact('retention.01', practiceDay(2)));
+    journal.push(contact('control.02', now + skew, wrong ? 'wrong' : undefined));
+    const {learning, sent, publish} = driver(original, journal);
+    const before = credit(learning);
+    assert.equal(before.independent, !wrong);
+    assert.equal(before.retained, !short && !wrong);
+    const draft = readPracticeDraft(learning.accountScope, route, original, 'control', learning.snapshot.study, c2.objectiveId);
+    const answer = 'Ana este acolo.';
+    savePracticeDraft(learning.accountScope, route, {...draft, index: draft.ids.indexOf(c2.id), answer});
+    const screen = openPractice(learning, route);
+    submitPractice(screen);
+    if (skew === 60000) {
+      assert.equal(sent.length, 0);
+      assert.match(String(find(screen.render(), n => n.props.role === 'alert').props.children), /через минуту/);
+      assert.equal(find(screen.render(), n => n.props.name === c2.id).props.answer, answer);
+      t.mock.timers.tick(1);
+      submitPractice(screen);
+    }
+    assert.equal(sent.length, 1);
+    assert.equal(Date.parse(sent[0].at), now + skew + 1);
+    assert.equal(sent[0].payload.intent, 'training');
+    assert.equal(sent[0].payload.status, 'incorrect');
+    publish();
+    assert.deepEqual(credit(learning), before);
+    screen.unmount();
+  }
+});
+
+test('F1d P1-2: a later key is hidden until help is queued and cannot earn credit', async t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: practiceDay(23)});
+  const r = exercise('retention.01');
+  for (const failure of ['send', 'queue', null]) {
+    const {learning, sent, publish} = driver(original, [contact('control.01', practiceDay(1)),
+      contact('retention.01', practiceDay(2)), contact('o1.recovery', practiceDay(9), 'help')]);
+    if (failure === 'send') learning.sendPrepared = () => { throw new Error('Ошибка записи'); };
+    if (failure === 'queue') learning.whenQueued = async () => false;
+    const before = credit(learning);
+    const screen = openPractice(learning, original.id + '~retention~' + r.objectiveId);
+    const keyVisible = () => descendants(screen.render()).some(n => n.props.lang === 'ro' && n.props.children === r.answers[0]);
+    assert.equal(keyVisible(), false);
+    await openPreviousReview(screen.render());
+    publish();
+    assert.equal(keyVisible(), !failure);
+    if (failure) {
+      assert.ok(find(screen.render(), n => n.props.role === 'alert'));
+    } else {
+      assert.equal(sent[0].payload.action, 'help');
+      assert.equal(sent[0].payload.targetId, r.id);
+      assert.equal(retentionAccess(original, r, learning.snapshot.study, Date.now()).role, 'training');
+      t.mock.timers.tick(60000);
+      submitPractice(screen, 'Maria este aici');
+      publish();
+      const next = find(screen.render(), n => n.type === 'button' && String(n.props.children).startsWith('Следующее задание'));
+      (next.props.onClick as () => void)();
+      t.mock.timers.tick(60000);
+      submitPractice(screen, 'Ana este acasă.');
+      publish();
+      const last = sent.at(-1)!.payload;
+      assert.equal(last.exerciseId, r.id);
+      assert.equal(last.status, 'correct');
+      assert.equal(last.assisted, true);
+      assert.equal(last.explicitHelp, true);
+      assert.deepEqual(credit(learning), before);
+    }
+    screen.unmount();
+  }
+});
+
+test('F1d P1-2: historical answers in the atlas, journal and saved session require durable help', async t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: practiceDay(23)});
+  const {learning, sent, publish} = driver(original, [contact('control.01', practiceDay(1)),
+    contact('retention.01', practiceDay(2))]);
+  const r = exercise('retention.01');
+  const renderer = mount();
+  const render = () => renderer.render(SavedStudyAnswer, {
+    chapter: original, exerciseId: r.id, learning, children: r.answers[0],
+  });
+  const button = 'Открыть ответ (считается подсказкой)';
+  learning.whenQueued = async () => false;
+  press(render(), button);
+  await nextTurn();
+  assert.ok(find(render(), n => n.props.role === 'alert'));
+  learning.whenQueued = async () => true;
+  press(render(), button);
+  assert.notEqual(render(), r.answers[0]);
+  await nextTurn();
+  publish();
+  assert.equal(render(), r.answers[0]);
+  assert.equal(sent.at(-1)?.payload.targetId, r.id);
+  assert.equal(retentionAccess(original, r, learning.snapshot.study, Date.now()).available, false);
+  renderer.unmount();
+});
+
+test('F1d P2-3: both routes offer an independent blank start or the intact assisted answer', async t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: practiceDay(23)});
+  const r = exercise('retention.01');
+  for (const goal of [undefined, r.objectiveId]) for (const resume of [true, false]) {
+    const {learning, sent, publish} = driver(original, [contact('control.01', practiceDay(1)),
+      contact('retention.01', practiceDay(2), 'help'), contact('o1.recovery', practiceDay(3), 'help'),
+      contact('control.01', practiceDay(4), 'help'), contact('control.02', practiceDay(4), 'help')]);
+    const route = [original.id, 'retention', goal].filter(Boolean).join('~');
+    const read = () => readPracticeDraft(learning.accountScope, route, original, 'retention', learning.snapshot.study, goal);
+    savePracticeDraft(learning.accountScope, route, {...read(), ids: [r.id], answer: 'Ana', help: true});
+    const screen = openPractice(learning, route);
+    const hidden = () => !descendants(screen.render()).some(n => n.props.children === 'Ana' || n.props.text === r.hint);
+    assert.ok(hidden());
+    press(screen.render(), resume ? 'Продолжить с подсказкой' : 'Начать самостоятельно');
+    await nextTurn();
+    publish();
+    const field = find(screen.render(), n => n.props.id === 'deep-answer');
+    assert.equal(field.props.value, resume ? 'Ana' : '');
+    assert.equal(field.props.maxLength, 4000);
+    if (!resume) {
+      assert.ok(hidden());
+      assert.equal(sent.length, 0);
+      const old = read().inputs?.find(input => input.id === r.id);
+      assert.equal(old?.answer, 'Ana');
+      assert.equal(old.help, true);
+      (field.props.onChange as (e: unknown) => void)({target: {value: 'a'.repeat(4001)}});
+      assert.equal(find(screen.render(), n => n.props.id === 'deep-answer').props.value, 'a'.repeat(4000));
+    }
+    submitPractice(screen, r.answers[0]);
+    publish();
+    assert.equal(sent.at(-1)!.payload.assisted, resume);
+    assert.equal(credit(learning).retained, !resume);
+    screen.unmount();
+  }
+});
+
+test('F1e P1-1: only revealing the assisted control draft at 09:55 restarts the 21-day wait', async t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: practiceDay(1)});
+  const c1 = exercise('control.01');
+  const route = original.id + '~control~' + c1.objectiveId;
+  const answer = 'Maria este aici';
+  const hidden = (tree: ReactNode) => {
+    assert.ok(!descendants(tree).some(n => n.type === 'textarea' || n.props.text === c1.hint ||
+      n.props.value === answer || n.props.children === answer));
+  };
+  for (const action of ['resume', 'leave', 'send error', 'queue error']) {
+    t.mock.timers.setTime(practiceDay(1));
+    const {learning, sent, publish} = driver(original, [contact('practice.06', practiceDay(0))]);
+    const first = openPractice(learning, route);
+    press(first.render(), 'Показать подсказку');
+    publish();
+    const field = find(first.render(), n => n.type === 'textarea');
+    (field.props.onChange as (e: unknown) => void)({target: {value: answer}});
+    first.render();
+    first.unmount();
+    assert.equal(sent[0].payload.targetId, c1.id);
+
+    t.mock.timers.setTime(practiceDay(2));
+    const other = openPractice(learning, original.id + '~control');
+    submitPractice(other, 'Paul este aici.');
+    publish();
+    other.unmount();
+    assert.equal(sent[1].payload.exerciseId, exercise('control.02').id);
+
+    t.mock.timers.setTime(practiceDay(22) - 5 * 60000);
+    const before = openPractice(learning, route);
+    hidden(before.render());
+    assert.equal(sent.length, 2);
+    if (action === 'leave') {
+      press(before.render(), 'Выйти без просмотра');
+      hidden(before.render());
+      assert.equal(sent.length, 2);
+    } else {
+      if (action === 'send error') learning.sendPrepared = () => { throw new Error('Ошибка записи'); };
+      if (action === 'queue error') learning.whenQueued = async () => false;
+      press(before.render(), 'Продолжить с подсказкой');
+      hidden(before.render());
+      await nextTurn();
+      publish();
+      if (action !== 'resume') {
+        hidden(before.render());
+        assert.ok(find(before.render(), n => n.props.role === 'alert'));
+        before.unmount();
+        continue;
+      }
+      assert.equal(sent[2].payload.action, 'help');
+      assert.equal(sent[2].payload.targetId, c1.id);
+      assert.equal(Date.parse(sent[2].at), Date.now());
+      assert.equal(find(before.render(), n => n.type === 'textarea').props.value, answer);
+      assert.ok(find(before.render(), n => n.props.text === c1.hint));
+    }
+    before.unmount();
+
+    t.mock.timers.setTime(practiceDay(22) + 60000);
+    const after = openPractice(learning, route);
+    hidden(after.render());
+    press(after.render(), 'Начать самостоятельно');
+    assert.equal(find(after.render(), n => n.type === 'textarea').props.value, '');
+    submitPractice(after, answer);
+    publish();
+    const last = sent.at(-1)!.payload;
+    assert.equal(last.exerciseId, c1.id);
+    assert.equal(last.status, 'correct');
+    assert.equal(last.explicitHelp, false);
+    assert.equal(last.assisted, action === 'resume');
+    assert.equal(credit(learning).independent, action === 'leave');
+    assert.equal(credit(learning).evidence.some(e => e.exerciseId === c1.id), action === 'leave');
+    after.unmount();
+  }
+});
+
+test('PracticeRun records an extra help on restore and otherwise matches LessonRun across changed receipts', async () => {
   storage();
   const lesson = driver(original);
   const legacy = driver(original);
   let flow = openLesson(original, lesson.learning);
   let practice = openPractice(legacy.learning);
-  feedback(flow.render()).onAction();
+  finishOpeningCard(flow.render);
   press(flow.render(), 'Подсказка');
   press(practice.render(), 'Показать подсказку');
   await loadLessonLanguage();
@@ -406,6 +746,12 @@ test('PracticeRun and LessonRun send matching help, attempt and review payloads 
   practice = openPractice(legacy.learning);
   assert.equal(feedback(flow.render()).actionLabel, 'Проверить');
   feedback(flow.render()).onAction();
+  const restoreIndex = legacy.sent.length;
+  press(practice.render(), 'Продолжить с подсказкой');
+  await nextTurn();
+  assert.equal(legacy.sent.length, restoreIndex + 1);
+  assert.equal(legacy.sent[restoreIndex].payload.action, 'help');
+  assert.equal(legacy.sent[restoreIndex].payload.targetId, original.exercises[0].id);
   const form = find(practice.render(), node => node.type === 'form');
   (form.props.onSubmit as (event: {preventDefault: () => void}) => void)({preventDefault() {}});
   const sentAttempt = lesson.sent.at(-1)!;
@@ -443,9 +789,17 @@ test('PracticeRun and LessonRun send matching help, attempt and review payloads 
     });
     press(render(), label);
   }
-  assert.deepEqual(lesson.raw.filter(payload => payload.action !== 'view'), legacy.raw.filter(payload => payload.action !== 'review'));
+  // PracticeRun prepares the attempt with the exact instant used to show its role.
+  assert.equal(legacyAttempt.payload.intent, 'training');
+  const withoutIntent = (payload: LearningEvent['payload']) => {
+    const copy = {...payload};
+    delete copy.intent;
+    return copy;
+  };
+  assert.deepEqual(lesson.raw.filter(payload => payload.action !== 'view' && payload.action !== 'review'),
+    legacy.raw.filter((payload, i) => i !== restoreIndex && payload.action !== 'review').map(withoutIntent));
   assert.deepEqual(lesson.sent.filter(event => event.payload.action !== 'view').map(event => event.payload),
-    legacy.sent.map(event => event.payload));
+    legacy.sent.filter((_, i) => i !== restoreIndex).map(event => withoutIntent(event.payload)));
   flow.unmount();
   practice.unmount();
 });
@@ -456,7 +810,7 @@ const makeExercise = (id: string, answer: string, kind: DeepExercise['kind'] = '
   explanation: 'Объяснение для задания.',
 });
 const fixture = {
-  ...original, sections: original.sections.slice(0, 2), exercises: [
+  ...original, sections: original.sections.slice(0, 2).map(section => ({...section, body: section.body.slice(0, 1)})), exercises: [
     makeExercise('x.fresh', 'aici'), {...makeExercise('x.assisted', 'gară'), translation: 'Авторский перевод'},
     makeExercise('x.familiar', 'azi'), makeExercise('x.pending', '', 'explain'),
     makeExercise('x.corrected', 'acum'), makeExercise('x.repair', 'mâine'),
@@ -468,6 +822,32 @@ function edit(tree: ReactNode, value: string) {
   const change = field.props.onChange as (value: unknown) => void;
   change(field.type === TypedAnswer ? value : {currentTarget: {value}});
 }
+
+test('paging within the final theory step only acknowledges reading after the last screen', () => {
+  storage();
+  const first = 'Правило '.repeat(120).trim();
+  const second = 'Продолжение правила.';
+  const chapter = {...fixture, sections: [{...fixture.sections[0], body: [first, second]}]};
+  const {learning, raw} = driver(chapter);
+  const flow = openLesson(chapter, learning);
+  const show = (text: string) => {
+    const tree = flow.render();
+    find(tree, node => node.type === 'p' && node.props.children === text);
+    return tree;
+  };
+  const start = show(first);
+  assert.equal(feedback(start).actionLabel, 'Дальше');
+  feedback(start).onAction();
+  press(show(second), 'Предыдущая часть');
+  feedback(show(first)).onAction();
+  const end = show(second);
+  assert.equal(feedback(end).actionLabel, 'Понятно');
+  assert.deepEqual(raw.map(event => event.action), ['view']);
+  feedback(end).onAction();
+  assert.deepEqual(raw.map(event => event.action), ['view', 'read']);
+  assert.equal(feedback(flow.render()).actionLabel, 'Проверить');
+  flow.unmount();
+});
 
 test('the lesson journals opening and only the last theory acknowledgement, then reports accepted grades without unrelated XP', () => {
   storage();
@@ -1910,7 +2290,7 @@ test('PracticeRun and LessonFlow give the same answer and grade or draft after r
       const first = original.exercises[0];
       const answer = first.answers[0];
       // This fixture enters first practice after acknowledging the opening card.
-      feedback(flow.render()).onAction();
+      finishOpeningCard(flow.render);
       const choice = find(flow.render(), node => node.type === ChoiceOptions);
       (choice.props.onSelect as (index: number) => void)((choice.props.options as string[]).indexOf(answer));
       (find(practice.render(), node => node.props.name === first.id).props.onChange as (value: string) => void)(answer);
@@ -2028,7 +2408,7 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
       storage();
       const narrowed = {...chapter, sections: chapter.sections.slice(0, 1), exercises: [exercise]};
       const flow = openLesson(narrowed, driver(narrowed).learning);
-      feedback(flow.render()).onAction();
+      finishOpeningCard(flow.render);
       flow.render();
       await loadLessonLanguage();
       await Promise.resolve();

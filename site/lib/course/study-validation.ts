@@ -3,6 +3,8 @@ import {DEEP_VERSION,gradeDeepAnswer,studyIssueCategories} from './deep-grading.
 import {contentReferenceError} from './content-reference.ts';
 import {writingRubric} from './deep-writing.ts';
 import {currentPracticeRevision} from './practice-progress.ts';
+import {SCHEDULE_POLICY} from './retention-schedule.ts';
+import {DAY_MS, FAMILIAR_CHECK_DAYS} from './review-schedules.ts';
 import type {DeepChapter,DeepExercise,StudyEvidence,StudyEvaluation} from './deep-types.ts';
 
 type ExerciseKey = Pick<DeepExercise,'id'|'objectiveId'|'familyId'|'mode'|'practiceRevision'|'answers'|'kind'|'caseSensitive'|'punctuationSensitive'>;
@@ -16,7 +18,6 @@ export type StudyValidationChapter = {
   speaking: {rubric: RubricKey[]};
 };
 
-const DAY=86_400_000;
 export function hasStudyHelpTarget(chapter: Pick<StudyValidationChapter, 'id' | 'exercises'>, targetId: string): boolean {
   return chapter.exercises.some(exercise => exercise.id === targetId) ||
     ['listen.main', 'listen.transfer', 'writing.main', 'writing.transfer', 'speaking.main', 'speaking.transfer']
@@ -24,7 +25,15 @@ export function hasStudyHelpTarget(chapter: Pick<StudyValidationChapter, 'id' | 
 }
 
 function readText(value:unknown,max:number,required=false){if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw new Error('Проверьте текст ответа');return value}
-export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,StudyValidationChapter>,history:StudyEvidence[],at:string,transferPrompt:(id:string)=>string|undefined,contentError=contentReferenceError,replay=false):Record<string,unknown>{
+function submissionHelp(p: Record<string, unknown>, context: boolean | 'receipt') {
+ if (p.explicitHelp !== undefined && typeof p.explicitHelp !== 'boolean') throw new Error('Некорректная отметка помощи');
+ // On a normalized receipt assisted may already include help inferred from incomplete history.
+ if (context === true || (context === 'receipt' && p.explicitHelp !== undefined)) return p.explicitHelp;
+ return p.assisted === true || p.explicitHelp === true;
+}
+
+export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<string,StudyValidationChapter>,history:StudyEvidence[],at:string,transferPrompt:(id:string)=>string|undefined,contentError=contentReferenceError,context:boolean | 'receipt'=false):Record<string,unknown>{
+ const replay = context === true;
  const chapterId=readText(p.chapterId,100,true);const chapter=chapters.get(chapterId);if(!chapter)throw contentError(chapterId,'Неизвестная глава');
  const chapterVersion=p.chapterVersion===undefined?DEEP_VERSION:readText(p.chapterVersion,24,true);
  if(!/^\d+\.\d+\.\d+$/.test(chapterVersion))throw new Error('Некорректная версия главы');
@@ -51,14 +60,29 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
    if(typeof p.exerciseId!=='string'||!p.exerciseId.trim()||p.exerciseId.length>150)throw new Error('Неизвестное задание этой главы');
    throw contentError(p.exerciseId,'Неизвестное задание этой главы');
   }
+  if (p.intent !== undefined && p.intent !== 'training') throw new Error('Неизвестный режим попытки');
+  const explicitHelp = submissionHelp(p, context);
+  if (p.schedulePolicy !== undefined && p.schedulePolicy !== 1 && p.schedulePolicy !== SCHEDULE_POLICY) {
+    throw new Error('Неизвестная версия расписания');
+  }
   const answer=readText(p.answer,4000,true);
   const result=replay?{status:p.status,canonical:p.canonical}:gradeDeepAnswer(answer,exercise);
   const status=chapterVersion===DEEP_VERSION?result.status:'pending';
   const objective=chapter.objectives.find(o=>o.id===exercise.objectiveId);if(!objective)throw contentError(exercise.objectiveId,'Нет учебной цели задания');
-  const checks=prior.filter(e=>e.chapterVersion===chapterVersion&&e.familyId===exercise.familyId&&e.action==='attempt');
-  const lastExposure=prior.filter(e=>e.chapterVersion===chapterVersion&&((e.action==='attempt'&&e.familyId===exercise.familyId)||(e.action==='help'&&e.targetId===exercise.id)));
+  // An offline answer can reach the server after a later attempt or hint.
+  const submittedAt = Date.parse(at);
+  const contacts = exercise.mode === 'practice' ? prior : prior.filter(e => Date.parse(e.at) <= submittedAt);
+  const targets = new Set(chapter.exercises.filter(item => item.familyId === exercise.familyId).map(item => item.id));
+  for (const e of contacts) {
+    if (e.familyId === exercise.familyId && e.exerciseId) targets.add(e.exerciseId);
+  }
+  const lastExposure = contacts.filter(e => e.action === 'attempt'
+    ? e.familyId === exercise.familyId || targets.has(e.exerciseId!)
+    : e.action === 'help' && targets.has(e.targetId!));
   // A familiar task can support a spaced recheck only after three weeks without seeing it.
-  const reassessment=exercise.mode!=='practice'&&checks.length>0&&lastExposure.every(e=>Date.parse(at)-Date.parse(e.at)>=21*DAY);
+  const reassessment = replay ? p.reassessment === true : exercise.mode !== 'practice' && lastExposure.length > 0
+    && lastExposure.every(e => submittedAt - Date.parse(e.at) >= FAMILIAR_CHECK_DAYS * DAY_MS);
+  const schedulePolicy = replay ? p.schedulePolicy : SCHEDULE_POLICY;
   let practiceRevision:number|undefined;
   if(exercise.mode==='practice'){
    const current=currentPracticeRevision(chapter);
@@ -72,9 +96,13 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   }
   return {...base,answer,exerciseId:exercise.id,objectiveId:objective.id,familyId:exercise.familyId,mode:exercise.mode,skill:objective.skill,
    ...(practiceRevision===undefined?{}:{practiceRevision}),
+   ...(schedulePolicy===undefined?{}:{schedulePolicy}),
+   ...(explicitHelp===undefined?{}:{explicitHelp}),
+   ...(p.intent==='training'?{intent:'training'}:{}),
    ...((status==='correct'||status==='spelling')&&typeof result.canonical==='string'?{canonical:result.canonical}:{}),
    ...(p.studyIntent==='review'?{studyIntent:'review'}:{}),...(reassessment?{reassessment:true}:{}),
-   assisted:reassessment?p.assisted===true:helped(exercise.id),novel:checks.length===0,status};
+   assisted:p.assisted===true||(!replay&&explicitHelp===true)||(!reassessment&&contacts.some(e=>e.action==='help'&&e.targetId===exercise.id)),
+   novel:replay&&typeof p.novel==='boolean'?p.novel:lastExposure.length===0,status};
  }
  if(p.action==='writing'||p.action==='speaking'){
   const answer=readText(p.answer,20000,true);const recordingId=p.recordingId===undefined?undefined:readText(p.recordingId,80,true);
@@ -82,12 +110,19 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   return {...base,answer,scenario,skill:p.action,status:'submitted',assisted:helped(`${chapterId}.${p.action}.${scenario}`),...(recordingId?{recordingId}:{})};
  }
  if(p.action==='listening'){
+  const explicitHelp = submissionHelp(p, context);
   const questions=scenario==='main'?chapter.listening.questions:chapter.listening.transferQuestions;
   if(!Array.isArray(p.answers))throw new Error('Ответьте на все вопросы аудирования');
   if(p.answers.length!==questions.length)throw contentError(chapterId,'Ответьте на все вопросы аудирования','constraint');
   const answers=p.answers.map(a=>readText(a,1000,true));
   const score=replay?p.score:answers.reduce((n,a,i)=>n+(gradeDeepAnswer(a,listeningAnswerKey(questions[i])).status==='correct'?1:0),0);
-  return {...base,answers,answer:JSON.stringify(answers),scenario,skill:'listening',score,total:questions.length,status:'submitted',assisted:helped(`${chapterId}.listen.${scenario}`),mode:'synthetic',novel:!prior.some(e=>e.action==='listening'&&e.scenario===scenario)};
+  const targetId = `${chapterId}.listen.${scenario}`;
+  const assisted = replay ? base.assisted : explicitHelp || prior.some(e =>
+    e.action === 'help' && e.targetId === targetId && Date.parse(e.at) <= Date.parse(at));
+  const total = replay && typeof p.total === 'number' ? p.total : questions.length;
+  const novel = replay && typeof p.novel === 'boolean' ? p.novel : !prior.some(e=>e.action==='listening'&&e.scenario===scenario);
+  return {...base,answers,answer:JSON.stringify(answers),scenario,skill:'listening',score,total,status:'submitted',
+   ...(explicitHelp===undefined?{}:{explicitHelp}),assisted,mode:'synthetic',novel};
  }
  if(p.action==='feedback'){
   const targetId=readText(p.targetId,100,true);const target=prior.find(e=>e.id===targetId&&(e.action==='writing'||e.action==='speaking'));

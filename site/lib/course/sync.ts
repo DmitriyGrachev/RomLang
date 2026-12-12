@@ -4,6 +4,7 @@ import type {LearningEvent,Snapshot} from './types.ts';
 import type {RecoveryStore,LearningConflict} from './recovery.ts';
 import type {LearningEnvelope,OrderKey} from './learning-state.ts';
 import {newLearningEvent} from './learning-event.ts';
+import {examRemaining} from './exam-engine.ts';
 import {validateIncomingEvent} from './learning-errors.ts';
 
 export type SyncState={snapshot:Snapshot;hasSnapshot:boolean;hasServerSnapshot?:boolean;derived?:LearningEnvelope['derived'];watermark?:OrderKey|null;provisional?:boolean;status:'loading'|'saved'|'saving'|'error'|'signin';error:string;hasPending:boolean;pendingEventIds?:ReadonlySet<string>;recoveryWarning:string;conflicts:LearningConflict[]};
@@ -35,14 +36,14 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   try{
    const cached=recovery.read();if(!cached)return;
    const accumulator=createAccumulator(catalog,cached.confirmed);const seen=new Set(cached.confirmed.map(e=>e.id));const restored:LearningEvent[]=[];
-   for(const raw of cached.pending){if(seen.has(raw.id))continue;const event=validateEvent(raw,catalog,accumulator.snapshot);restored.push(event);seen.add(event.id);accumulator.append(event)}
+   for(const raw of cached.pending){if(seen.has(raw.id))continue;const event=validateEvent(raw,catalog,accumulator.snapshot,'receipt');restored.push(event);seen.add(event.id);accumulator.append(event)}
    confirmed=cached.confirmed;pending=restored;conflicts=cached.conflicts??[];
    hasSnapshot = confirmed.length > 0;
   }catch{recoveryBlocked=true;recoveryWarning='Не удалось прочитать локальную копию восстановления. Она оставлена без изменений; история загружается с сервера. Новые несохранённые ответы остаются в этой вкладке до подтверждения.'}
  };
  const reconcilePending=()=>{
   const accumulator=createAccumulator(catalog,confirmed);const seen=new Set(confirmed.map(e=>e.id));const accepted:LearningEvent[]=[];
-  for(const raw of pending){if(seen.has(raw.id))continue;try{const event=validateEvent(raw,catalog,accumulator.snapshot);accepted.push(event);seen.add(event.id);accumulator.append(event)}catch(e){if(!conflicts.some(c=>c.event.id===raw.id))conflicts=[...conflicts,{event:raw,reason:e instanceof Error?e.message:'Запись конфликтует с сохранённой историей'}]}}
+  for(const raw of pending){if(seen.has(raw.id))continue;try{const event=validateEvent(raw,catalog,accumulator.snapshot,'receipt');accepted.push(event);seen.add(event.id);accumulator.append(event)}catch(e){if(!conflicts.some(c=>c.event.id===raw.id))conflicts=[...conflicts,{event:raw,reason:e instanceof Error?e.message:'Запись конфликтует с сохранённой историей'}]}}
   pending=accepted;
  };
  const run=():Promise<void>=>{
@@ -113,7 +114,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   if(queued){void run();return queued}
   const saved=confirmed.find(event=>event.id===e.id);
   if(saved)return saved;
-  const key=coalesceLearningEvent(e);if(key)pending=pending.filter(old=>recoveredIds.has(old.id)||sending.has(old.id)||coalesceLearningEvent(old)!==key);pending.push(e);
+  const key=coalesceLearningEvent(e,state.snapshot);if(key)pending=pending.filter(old=>recoveredIds.has(old.id)||sending.has(old.id)||coalesceLearningEvent(old)!==key);pending.push(e);
   publish(state.status==='signin'?'signin':'saving',state.status==='signin'?state.error:'');
   if(key){if(timer)clearTimeout(timer);timer=setTimeout(()=>void run(),450)}else void run();return e;
  };
@@ -123,15 +124,20 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   restore:async(events:unknown[])=>{
    if(events.length>100000)throw new Error('В файле больше 100 000 записей');await run();if(state.status!=='saved')throw new Error(state.error);
    const seen=new Set(confirmed.map(e=>e.id));const fresh:LearningEvent[]=[];const accumulator=createAccumulator(catalog,confirmed);
-   for(const raw of events){const source=raw as LearningEvent;if(seen.has(source?.id))continue;const e=validateEvent(source,catalog,accumulator.snapshot);fresh.push(e);seen.add(e.id);accumulator.append(e)}
+   for(const raw of events){const source=raw as LearningEvent;if(seen.has(source?.id))continue;const e=validateEvent(source,catalog,accumulator.snapshot,'receipt');fresh.push(e);seen.add(e.id);accumulator.append(e)}
    pending.push(...fresh);publish('saving','');await run();if(state.status!=='saved')throw new Error(state.error);
   },
  };
 }
 
-export function coalesceLearningEvent(e:LearningEvent) {
+export function coalesceLearningEvent(e:LearningEvent, snapshot?: Snapshot) {
  const p=e.payload;
- if(e.type==='exam'&&p.action==='answer')return 'exam-answer:'+p.sessionId+':'+p.itemId;
+ if (e.type === 'exam' && p.action === 'answer') {
+  // At the deadline the server may need the preceding edit to verify this shift.
+  const session = snapshot?.exams[String(p.sessionId)];
+  if (p.deviceAt && session && examRemaining(session, Date.parse(e.at)) === 0) return null;
+  return 'exam-answer:'+p.sessionId+':'+p.itemId;
+ }
  if(e.type==='study'&&p.action==='draft')return 'study-draft:'+p.chapterId+':'+p.skill+':'+p.scenario;
  if(e.type==='writing'&&p.action==='draft')return 'writing:'+p.taskId+':'+(p.scenario??'main');
  if(e.type==='draft')return 'draft:'+p.key;

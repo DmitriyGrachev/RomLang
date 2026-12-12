@@ -1,5 +1,6 @@
-import {bucharestDay, DAILY_STUDY_TIME_ZONE, shiftCalendarDay} from './daily-event.ts';
-import {familiarCheckAt, objectiveProgress, objectiveReviewSchedules, retentionReadyAt} from './deep-progress.ts';
+import {bucharestDay} from './daily-event.ts';
+import {objectiveProgress, objectiveReviewSchedules, retentionAccess, retentionReadyAt, familiarCheckAt, retentionSeries} from './deep-progress.ts';
+import {familiarWait, maintenanceDue} from './retention-schedule.ts';
 import {DAY_MS, MAINTENANCE_STEPS_DAYS} from './review-schedules.ts';
 import {validateStudyPayload} from './study-validation.ts';
 import type {DeepChapter, StudyEvidence} from './deep-types.ts';
@@ -44,18 +45,9 @@ export interface ReviewSource {
 
 export const maintenanceSteps = MAINTENANCE_STEPS_DAYS;
 const dayMs = DAY_MS;
-const zoneOffset = new Intl.DateTimeFormat('en-CA', {
-  timeZone: DAILY_STUDY_TIME_ZONE,
-  timeZoneName: 'longOffset',
-});
 
 function calendarDays(from: string, to: string): number {
   return (Date.parse(to) - Date.parse(from)) / dayMs;
-}
-
-function bucharestMidnight(day: string): string {
-  const offset = zoneOffset.formatToParts(new Date(day)).find(part => part.type === 'timeZoneName')!.value;
-  return new Date(`${day}T00:00:00${offset.slice(3)}`).toISOString();
 }
 
 function dueItem(
@@ -108,26 +100,20 @@ export const legacySource: ReviewSource = {
   },
 };
 
-function nextMaintenance(anchor: StudyEvidence, evidence: StudyEvidence[]): string | undefined {
-  const anchorDay = bucharestDay(anchor.at)!;
-  const repeat = maintenanceSteps[2];
-  let offset: number = maintenanceSteps[0];
-  for (const check of evidence) {
-    if (check.mode !== 'retention' || check.status !== 'correct') continue;
-    const days = calendarDays(anchorDay, bucharestDay(check.at)!);
-    if (days < offset) continue;
-    offset = maintenanceSteps.find(step => step > days) ?? (Math.floor(days / repeat) + 1) * repeat;
-  }
-  const day = shiftCalendarDay(anchorDay, offset);
-  if (day) return bucharestMidnight(day);
+function clampFuture(event: StudyEvidence, now: number) {
+  return Date.parse(event.at) > now ? {...event, at: new Date(now).toISOString()} : event;
 }
 
 function creditablePractice(
   chapter: DeepChapter, id: string, mode: 'control' | 'retention', history: StudyEvidence[],
-  now: number, accountScope: string | null,
+  now: number, accountScope: string | null, historical: boolean,
 ) {
   const route = `${chapter.id}~${mode}~${id}`;
-  const draft = readPracticeDraft(accountScope, route, chapter, mode, history, id, now);
+  const draft = historical
+    ? {mode, index: 0, ids: (mode === 'retention' ? retentionSeries(chapter, history, now, true)
+      : chapter.exercises.filter(item => item.mode === 'control')).filter(e => e.objectiveId === id).map(e => e.id),
+      receipt: '', answer: ''}
+    : readPracticeDraft(accountScope, route, chapter, mode, history, id, now);
   const exerciseId = draft.ids[draft.index];
   const simulated = [...history];
   const chapters = new Map([[chapter.id, chapter]]);
@@ -136,22 +122,42 @@ function creditablePractice(
     const item = chapter.exercises.find(item => item.id === draft.ids[index])!;
     const resumed = index === draft.index;
     if (resumed && history.some(e => e.id === draft.receipt && e.exerciseId === item.id && e.answer === draft.answer)) continue;
-    if (draft.mode === 'retention') {
-      const ready = retentionReadyAt(chapter.id, id, simulated);
-      if (ready === undefined || now < Math.max(ready, familiarCheckAt(item, simulated) ?? 0)) continue;
+    if (historical && draft.mode === 'retention') {
+      const ready = retentionReadyAt(chapter, id, simulated, now, true);
+      if (ready === undefined || now < Math.max(ready, familiarCheckAt(item, simulated, true) ?? 0)) continue;
     }
+    // A saved assisted answer has its own resume action. The queued route
+    // also offers a blank independent attempt without revealing that answer.
+    if (!historical && retentionAccess(chapter, item, simulated, now).role !== 'evidence') continue;
     const answer = item.answers[0];
     if (!answer?.trim()) continue;
-    // A warm-up or a saved assisted attempt can affect credit for the next task.
-    // The validator only needs the transfer prompt lookup for feedback.
+    // A warm-up can affect credit for the next task.
+    // The old validator considered all received contacts, even ahead of its clock.
+    const prior = historical ? simulated.map(e => clampFuture(e, now)) : simulated;
     const payload = validateStudyPayload({
       chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer,
-      assisted: resumed && (draft.help || draft.wordHelp || draft.retrying === true),
-    }, chapters, simulated, at, () => undefined);
+      assisted: false,
+    }, chapters, prior, at, () => undefined);
     const attempt = {...payload, id: `~queue:${index}`, at} as StudyEvidence;
+    // Predict the historical route under the same rules as the journal.
+    // Only the simulation is affected. Real submissions always use policy 2.
+    if (historical) {
+      // 9fd259e required a prior answer, not just a hint, for reassessment.
+      const checks = prior.filter(e => e.chapterVersion === attempt.chapterVersion &&
+        e.action === 'attempt' && e.familyId === item.familyId);
+      const hints = prior.filter(e => e.action === 'help' && e.targetId === item.id);
+      const exposures = [...checks, ...hints.filter(e => e.chapterVersion === attempt.chapterVersion)];
+      const spaced = checks.length > 0 && exposures.every(e => now - Date.parse(e.at) >= familiarWait);
+      delete attempt.schedulePolicy;
+      delete attempt.explicitHelp;
+      attempt.novel = !checks.length;
+      attempt.assisted = !spaced && hints.length > 0;
+      if (spaced) attempt.reassessment = true;
+      else delete attempt.reassessment;
+    }
     simulated.push(attempt);
     if (item.mode === mode && attempt.status === 'correct'
-      && objectiveProgress(chapter, simulated).find(goal => goal.id === id)?.evidence.includes(attempt)) {
+      && objectiveProgress(chapter, simulated).find(goal => goal.id === id)?.evidence.some(e => e.id === attempt.id)) {
       return {route, exerciseId};
     }
   }
@@ -161,11 +167,12 @@ type ScheduleChapter = Parameters<typeof objectiveReviewSchedules>[0];
 type ScheduledCheck = {
   mode: 'control' | 'retention';
   due: string;
+  availableAt?: string;
   reason: ReviewItem['reason'];
 };
 
 export function objectiveQueueSchedules<T extends ScheduleChapter>(
-  chapters: ReadonlyMap<string, T>, study: readonly StudyEvidence[], now: number,
+  chapters: ReadonlyMap<string, T>, study: readonly StudyEvidence[], now: number, historical = false,
 ) {
   const historyByChapter = new Map<string, StudyEvidence[]>();
   for (const event of study) {
@@ -177,45 +184,58 @@ export function objectiveQueueSchedules<T extends ScheduleChapter>(
   return [...historyByChapter].flatMap(([chapterId, history]) => {
     const chapter = chapters.get(chapterId);
     if (!chapter) return [];
-    // Keep clock-skewed events for scheduling without delaying an accepted failure.
-    const scheduledHistory = history.map(event => Date.parse(event.at) > now
-      ? {...event, at: new Date(now).toISOString()}
-      : event);
-    const goals = objectiveReviewSchedules(chapter, scheduledHistory).map((schedule) => {
+    // Only the old queue clamped all timestamps. Policy 2 needs the real
+    // check times for interval eligibility, even with a skewed clock.
+    const scheduledHistory = history.map(event => historical || event.mode === 'practice' ? clampFuture(event, now) : event);
+    const goals = objectiveReviewSchedules(chapter, scheduledHistory, now, historical).map((schedule) => {
       const {id, review, retentionFallback, failed, maintenanceAnchor, evidence} = schedule;
       const checks: ScheduledCheck[] = [];
       if (maintenanceAnchor) {
-        const due = nextMaintenance(maintenanceAnchor, evidence);
-        if (due) checks.push({mode: 'retention', due, reason: 'maintenance'});
+        // Family cooldowns affect availability, never the number of overdue days.
+        const last = evidence.findLast(e => e.mode === 'retention')!;
+        const due = maintenanceDue(maintenanceAnchor, last);
+        if (due !== undefined) checks.push({mode: 'retention', due: new Date(due).toISOString(), reason: 'maintenance'});
       } else {
         const reason = failed ? 'failed-recently' : 'due';
         for (const check of [retentionFallback, review]) {
-          if (check) checks.push({mode: check.mode, due: new Date(check.at).toISOString(), reason});
+          if (!check) continue;
+          const nominal = check === retentionFallback ? schedule.retentionDue : schedule.nominal?.at;
+          checks.push({mode: check.mode, due: new Date(nominal ?? check.at).toISOString(), reason});
         }
       }
+      if (!historical) for (const check of checks) {
+        const access = check.mode === review.mode ? review : retentionFallback;
+        if (access && access.at > Date.parse(check.due)) check.availableAt = new Date(access.at).toISOString();
+      }
+      // One mandatory item per objective. A control accompanying an open
+      // delayed check is an alternative on the same clock, never a second debt.
+      if (schedule.controlAlternative && checks.length) checks.push({...checks[0], mode: 'control'});
       return {id, checks, lastCheck: evidence.at(-1)?.at};
     });
     return [{chapter, history, goals}];
   });
 }
 
-export const objectiveSource: ReviewSource = {
-  kind: 'objective',
-  items(snapshot, now, catalog, accountScope = null) {
+function objectiveItems(historical: boolean): ReviewSource['items'] {
+  return (snapshot, now, catalog, accountScope = null) => {
     if (!catalog.studyChapters) return [];
-    return objectiveQueueSchedules(catalog.studyChapters, snapshot.study, now).flatMap(({chapter, history, goals}) =>
+    return objectiveQueueSchedules(catalog.studyChapters, snapshot.study, now, historical).flatMap(({chapter, history, goals}) =>
       goals.flatMap(({id, checks}) => {
-        for (const {mode, due, reason} of checks) {
+        for (const {mode, due, reason, availableAt} of checks) {
+          if (availableAt && Date.parse(availableAt) > now) continue;
           const items = dueItem('objective', id, due, now, 60, reason);
           if (!items.length) continue;
-          const selection = creditablePractice(chapter, id, mode, history, now, accountScope);
+          const selection = creditablePractice(chapter, id, mode, history, now, accountScope, historical);
           if (selection) return items.map(item => ({...item, ...selection}));
         }
         return [];
       }),
     );
-  },
-};
+  };
+}
+
+export const objectiveSource: ReviewSource = {kind: 'objective', items: objectiveItems(false)};
+export const historicalObjectiveSource: ReviewSource = {kind: 'objective', items: objectiveItems(true)};
 
 function comparePriority(a: ReviewItem, b: ReviewItem): number {
   return Number(b.reason === 'failed-recently') - Number(a.reason === 'failed-recently')

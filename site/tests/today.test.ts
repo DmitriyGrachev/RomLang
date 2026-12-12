@@ -21,7 +21,7 @@ import type { StudyEvidence } from '../lib/course/deep-types.ts';
 import { endingCardMap } from '../lib/course/ending-practice.ts';
 import { completedChapterCount, courseContinuation } from '../lib/course/next-action.ts';
 import { chapterLearningState, resumeSessionDestination } from '../lib/course/study-navigation.ts';
-import { emptySnapshot } from '../lib/course/records.ts';
+import { emptySnapshot, reduceEvents } from '../lib/course/records.ts';
 import { dueReviewSummary, reviewSources } from '../lib/course/round.ts';
 import {
   advanceStudySession, parseStudySessionRoute, readStoredStudySession, recordStudySessionAttempt,
@@ -239,13 +239,14 @@ test('guest memory and current-account memory take precedence, and invalid stora
   assert.equal(sessionMemory.read(), guest);
 });
 
-test('completed practice opens control', () => {
+test('completed practice opens control as an optional extra after the daily target', () => {
   const practice = first.exercises.filter(item => item.mode === 'practice').map(item => studyAttempt(first, item));
   const snapshot = { ...emptySnapshot(), study: practice };
   const control = view(snapshot);
   assert.deepEqual(control.next?.destination, { page: 'deep-practice', id: first.id + '~control' });
-  assert.equal(control.plan[1].destination, control.next?.destination);
-  assert.equal(control.done, false);
+  assert.equal(control.next?.optional, true);
+  assert.equal(control.done, true);
+  assert.ok(control.plan.every(item => item.done));
   assert.equal((render(control).match(/data-variant="go"/g) ?? []).length, 1);
   assert.match(render(control), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Проверить себя/);
 });
@@ -271,7 +272,7 @@ test('exhausted control selects a due retention task using projected exercise me
   const snapshot = { ...emptySnapshot(), study };
   assert.equal(courseContinuation({ study }, projection)?.id, first.id + '~control');
   const delayed = view(snapshot);
-  assert.deepEqual(delayed.next?.destination, { page: 'deep-practice', id: first.id + '~retention' });
+  assert.deepEqual(delayed.next?.destination, { page: 'deep-practice', id: first.id + '~retention~' + first.objectives[0].id });
   assert.match(render(delayed), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Повторить тему/);
 });
 
@@ -314,7 +315,7 @@ test('Today keeps rules for the other mode of a due chapter check', () => {
   ]));
 
   const { plan } = view(snapshot);
-  assert.deepEqual(plan.filter(item => item.destination.page === 'deep-practice').map(item => item.destination.id), ['G.A0.01~control']);
+  assert.deepEqual(plan.filter(item => item.destination.page === 'deep-practice').map(item => item.destination.id), ['G.A0.01~control~G.A0.01.o1']);
   assert.equal(plan.find(item => item.destination.page === 'review')?.detail, '1 правило');
 });
 
@@ -331,7 +332,7 @@ test('the B2 count and label require delayed confirmation of all objectives', ()
     const data = view({ ...emptySnapshot(), study: [...study] });
     assert.equal(completedChapterCount(projection.chapters, study, now), expected);
     assert.equal(data.completed, expected);
-    assert.match(render(data).replaceAll('<!-- -->', ''), new RegExp(`Закреплено: <strong[^>]*>${expected} из 120</strong> глав`));
+    assert.match(render(data).replaceAll('<!-- -->', ''), new RegExp(`Формы закреплены в <strong[^>]*>${expected} из 120</strong> глав`));
   }
 });
 
@@ -345,8 +346,98 @@ function retainedStudy(): StudyEvidence[] {
   ));
 }
 
+test('a finite portion uses distinct activities, the selected target and Bucharest midnight', () => {
+  const snapshot = emptySnapshot();
+  snapshot.preferences.dailyTarget = 5;
+  const ids = Object.values(index.lessonExercises).flat().slice(0, 5);
+  for (const id of ids.slice(0, 4)) snapshot.attempts[id] = [legacyAttempt(id), legacyAttempt(id)];
+  snapshot.study = [visit(first)];
+  assert.equal(view(snapshot).done, false);
+  snapshot.attempts[ids[4]] = [legacyAttempt(ids[4])];
+  const data = view(snapshot);
+  assert.equal(data.done, true);
+  assert.equal(data.minutesRemaining, 0);
+  assert.equal(data.next?.optional, true);
+  assert.match(render(data), /Дополнительно/);
+  assert.equal(view(snapshot, new Date('2026-12-01T21:59:59Z')).done, true);
+  assert.equal(view(snapshot, new Date('2026-12-01T22:00:00Z')).done, false);
+  snapshot.preferences.dailyTarget = 15;
+  assert.equal(view(snapshot).done, false);
+  snapshot.preferences.dailyTarget = 5;
+  snapshot.reviews[ids[0]] = { due: today, streak: 1 };
+  assert.equal(view(snapshot).done, false);
+  const unavailable = todayViewData({
+    content: { index, projection, continuation: courseContinuation(snapshot, projection),
+      savedSession: false, bookmarked: false, example: undefined, review: null },
+    snapshot, now,
+  });
+  assert.equal(unavailable.done, false);
+  assert.doesNotMatch(render(unavailable), /План на сегодня выполнен/);
+});
+
+test('replaying a saved portion preserves historical grades and counts a duplicate once', () => {
+  const catalog = {
+    exercises: new Map(), lessonIds: new Set<string>(), wordIds: new Set<string>(),
+    missions: new Map(), lessonExercises: new Map(), studyChapters: deepChapterMap,
+  };
+  const preference = { id: 'target', type: 'preference' as const, at: beforeToday, payload: { dailyTarget: 5 } };
+  const attempts = first.exercises.filter(item => item.mode === 'practice').slice(0, 5).map(item => ({
+    id: item.id, type: 'study' as const, at: today,
+    payload: { ...studyAttempt(first, item), answer: 'old answer', status: 'correct' },
+  }));
+  const before = reduceEvents([preference, ...attempts.slice(0, 4), attempts[0]], catalog);
+  assert.equal(view(before).done, false);
+  const after = reduceEvents([preference, ...attempts, attempts[0]], catalog);
+  assert.deepEqual(after.study.map(event => event.status), Array(5).fill('correct'));
+  assert.equal(view(after).done, true);
+});
+
+test('a completed chapter only closes the day when the portion is complete', () => {
+  for (const count of [1, 119, 120]) {
+    const ids = new Set(projection.chapters.slice(0, count).map(chapter => chapter.id));
+    const study = retainedStudy().filter(event => ids.has(event.chapterId) && !event.id.endsWith('.1'))
+      .map(event => ({ ...event, at: event.mode === 'retention' ? '2026-01-02T10:00:00Z' : '2026-01-01T10:00:00Z' }));
+    const original = structuredClone(study);
+    const snapshot = { ...emptySnapshot(), study };
+    const data = view(snapshot, new Date('2026-01-02T11:00:00Z'));
+    assert.equal(data.completed, count);
+    assert.equal(data.done, count > 1);
+    assert.equal(data.allRetained, count === 120);
+    assert.equal(data.minutesRemaining === 0, count > 1);
+    assert.equal(data.plan.every(item => item.done), count > 1);
+    if (count === 1) assert.ok(data.plan.some(item => item.title === 'Формы закреплены'));
+    assert.equal(render(data).includes('Формы всех глав закреплены'), count === 120);
+    if (count < 120) {
+      assert.equal(data.next?.optional, count > 1);
+      assert.equal(view(snapshot, new Date('2026-01-03T11:00:00Z')).done, false);
+    }
+    assert.deepEqual(study, original);
+  }
+});
+
+test('P2-6: the last delayed check of a chapter counts as one of fifteen activities', () => {
+  const snapshot = emptySnapshot();
+  snapshot.preferences.dailyTarget = 15;
+  for (const [i, goal] of first.objectives.entries()) {
+    const items = first.exercises.filter(item => item.objectiveId === goal.id);
+    snapshot.study.push(
+      studyAttempt(first, items.find(item => item.mode === 'control')!, '2026-01-01T10:00:00Z'),
+      studyAttempt(first, items.find(item => item.mode === 'retention')!, `2026-01-0${i === 2 ? 3 : 2}T10:00:00Z`),
+    );
+  }
+  const data = view(snapshot, new Date('2026-01-03T11:00:00Z'));
+  assert.equal(data.completed, 1);
+  assert.equal(data.done, false);
+  assert.equal(data.next?.optional, false);
+  assert.ok(data.plan.some(item => item.done && item.title === 'Формы закреплены'));
+  assert.match(render(data), /1 из 15 заданий/);
+});
+
 test('a completed plan with an empty Review screen opens the practice hub', async () => {
   const snapshot = { ...emptySnapshot(), study: retainedStudy() };
+  assert.equal(view(snapshot).done, false);
+  snapshot.preferences.dailyTarget = 5;
+  for (const id of Object.values(index.lessonExercises).flat().slice(0, 5)) snapshot.attempts[id] = [legacyAttempt(id)];
   const sources = reviewSources(snapshot, reviewableExercises(snapshot, [...exerciseMap.values()],
     new Set(practiceExerciseMap.keys())), now);
   assert.deepEqual(sources, { due: [], errors: [], fresh: [] });
@@ -615,23 +706,23 @@ test('mounted Today makes a review startable at the deadline without a focus or 
   }
 });
 
-test('finishing the last review keeps the earned minute in the goal without a zero denominator', () => {
+test('finishing the last review keeps the earned minute and the remaining portion after the course', () => {
   const exerciseId = Object.values(index.lessonExercises).flat()[0];
   const snapshot = { ...emptySnapshot(), study: retainedStudy() };
   snapshot.attempts[exerciseId] = [{ ...legacyAttempt(exerciseId), at: beforeToday }];
   snapshot.reviews[exerciseId] = { due: today, streak: 1 };
   const before = view(snapshot);
-  assert.equal(before.minutes, 1);
+  assert.equal(before.minutes, 6);
   assert.equal(before.minutesDone, 0);
   snapshot.attempts[exerciseId].push(legacyAttempt(exerciseId));
   snapshot.reviews[exerciseId] = { due: '2026-12-03T22:00:00Z', streak: 2 };
   const after = view(snapshot);
   assert.equal(after.plan[0].done, true);
   assert.equal(after.minutesDone, 1);
-  assert.equal(after.minutes, 1);
+  assert.equal(after.minutes, 6);
   const html = render(after);
-  assert.match(html, /Сегодня: <strong[^>]*>1<\/strong> мин/);
-  assert.doesNotMatch(html, /1\/0|<progress/);
+  assert.match(html.replaceAll('<!-- -->', ''), /1\/6<\/strong> мин/);
+  assert.doesNotMatch(html, /1\/0|План на сегодня выполнен/);
 });
 
 test('the goal includes earned work alongside the remaining plan', () => {
@@ -681,9 +772,9 @@ test('an old extra stays completed without crediting five minutes today', () => 
   const snapshot = { ...emptySnapshot(), study };
   snapshot.completed[chapter.legacyLessonIds[0]] = earlier;
   const data = view(snapshot);
-  assert.equal(data.plan.at(-1)?.title, 'Ещё практика по теме');
-  assert.equal(data.plan.at(-1)?.minutes, 5);
-  assert.equal(data.plan.at(-1)?.done, true);
+  assert.equal(data.extra?.title, 'Ещё практика по теме');
+  assert.equal(data.extra?.minutes, 5);
+  assert.equal(data.extra?.done, true);
   assert.equal(data.minutesDone, 0);
 });
 
@@ -701,7 +792,7 @@ test('the Academy extra matches unitEvidence for the projected required writing 
     text: 'Un text', revisions: [], criteria: [], drafts: {}, scenario: 'main', modelViewed: false,
   };
   function assertCompletion(expected: boolean) {
-    const extra = view(snapshot).plan.at(-1);
+    const extra = view(snapshot).extra;
     assert.equal(extra?.title, 'Чтение и письмо');
     assert.deepEqual(extra?.destination, { page: 'academy', id: academy.id });
     assert.equal(extra?.done, unitEvidence(academy, snapshot).completed);
@@ -867,7 +958,7 @@ test('the Air layout: greeting, hero ring, plan strip, constellation, altitude',
   assert.equal((html.match(/<span data-state="(done|current|pending)" style="flex-grow:/g) ?? []).length, data.plan.length);
   assert.match(html, /aria-label="Дни с практикой на этой неделе"/);
   assert.equal((html.match(/class="rl-today-star"/g) ?? []).length, 7);
-  assert.match(html.replaceAll('<!-- -->', ''), /Закреплено: <strong[^>]*>\d+ из \d+<\/strong> глав/);
+  assert.match(html.replaceAll('<!-- -->', ''), /Формы закреплены в <strong[^>]*>\d+ из \d+<\/strong> глав/);
   assert.match(html, /class="rl-today-meter" aria-hidden="true"/);
   assert.doesNotMatch(html, /Слова дня/, 'without vocabulary no chips are drawn');
 });

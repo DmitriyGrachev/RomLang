@@ -10,10 +10,15 @@ import { createLearningSyncV2 } from '../lib/course/client-sync-v2.ts';
 import { createContentClient, loadToday } from '../lib/course/content-client.ts';
 import { catalog } from '../lib/course/data.ts';
 import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
+import { listeningReceiptSummary } from '../lib/course/deep-engine.ts';
+import { CLOCK_RETRY, MAX_CLOCK_SKEW } from '../lib/course/learning-event.ts';
+import { contactSync } from './fixtures/contact-sync.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
-import { envelopeFromEvents } from '../lib/course/learning-state.ts';
+import { envelopeFromEvents, resumeEnvelope } from '../lib/course/learning-state.ts';
+import { MemoryLearningStore } from '../lib/course/learning-store.ts';
+import { getStateV2, postEventsV2 } from '../lib/course/learning-sync-v2.ts';
 import { createLearningTransport } from '../lib/course/learning-transport.ts';
-import { emptySnapshot } from '../lib/course/record-engine.ts';
+import { createAccumulator, emptySnapshot, reduceEvents, validateEvent } from '../lib/course/record-engine.ts';
 import { createLearningSync, v1LearningAdapter } from '../lib/course/sync.ts';
 import { loadPath, pathProgress } from '../lib/course/view-data/path.ts';
 import { progressViewData } from '../lib/course/view-data/progress.ts';
@@ -64,6 +69,55 @@ const advanced = {
   ],
 };
 
+test('G.B2.26 replays six saved grades as retained forms without productive work', () => {
+  const chapterId = 'G.B2.26';
+  const journal = ['control.01', 'control.02', 'control.03', 'retention.05', 'retention.01', 'retention.04']
+    .map((key, i) => ({
+      id: 'legacy-study-' + i, type: 'study' as const,
+      at: i < 3 ? '2026-12-03T09:00:00Z' : '2026-12-04T09:00:00Z',
+      payload: {
+        chapterId, chapterVersion: DEEP_VERSION, action: 'attempt', exerciseId: chapterId + '.' + key,
+        answer: 'stored answer', status: 'correct', novel: true, assisted: false, rules: 1,
+      },
+    }));
+  const state = reduceEvents(journal.map(event => validateEvent(event, catalog, snapshot, true)), catalog);
+  assert.deepEqual(state.study.map(event => event.status), journal.map(event => event.payload.status));
+  assert.deepEqual(state.events.map(event => event.payload.rules), journal.map(event => event.payload.rules));
+  const path = pathProgress(index, route, today, state.study, now);
+  const level = path.levels.find(row => row.id === 'B2')!;
+  const result = level.chapters.find(row => row.id === chapterId)!;
+  assert.equal(level.completed, 1);
+  assert.equal(result.credited, true);
+  assert.equal(result.statusLabel, 'Формы закреплены');
+  assert.equal(result.productive.work, 'Продуктивная работа · нет данных');
+  assert.equal(result.productive.assessment, 'Оценка работы · нет данных');
+  const progress = progressViewData(today, state, now).levels.at(-1)!;
+  assert.equal(progress.retained, 1);
+  assert.deepEqual(progress.productive, { done: 0, self: 0, teacher: 0 });
+});
+
+test('productive activity and both feedback sources are independent of form credit and navigation', () => {
+  const work = evidence('essay', { action: 'writing', skill: 'writing', assisted: true });
+  const feedback = (source: 'self' | 'teacher-reported', targetId = work.id) =>
+    evidence(source, { action: 'feedback', targetId, evaluation: { source, scores: {}, comment: '' } });
+  const ignored = [evidence('draft', { action: 'draft' }), evidence('listen', { action: 'listening', scenario: 'transfer' }),
+    evidence('notes', { action: 'review' }), feedback('teacher-reported', 'missing')];
+  const path = (study: StudyEvidence[]) => pathProgress(index, route, today, study, now);
+  const labels = (study: StudyEvidence[]) => path(study).levels[0].chapters[0].productive;
+  assert.match(labels(ignored).work, /нет данных/);
+  assert.match(labels([...ignored, work]).assessment, /нет данных/);
+  assert.match(labels([work, feedback('self')]).assessment, /самопроверка$/);
+  assert.match(labels([evidence('transfer', { action: 'review', scenario: 'transfer', objectiveId: chapter.objectives[0].id })]).work, /перенос/);
+  const study = [work, feedback('teacher-reported'), feedback('self'),
+    evidence('speech', { action: 'speaking', scenario: 'transfer' })];
+  assert.match(labels(study).work, /письмо, говорение, перенос/);
+  assert.match(labels(study).assessment, /самопроверка, оценка преподавателя/);
+  assert.equal(path(study).next?.id, path([]).next?.id);
+  const row = progressViewData(today, { ...snapshot, study }, now).levels[0];
+  assert.deepEqual(row.productive, { done: 1, self: 1, teacher: 1 });
+  assert.equal(row.retained, 0);
+});
+
 test('Progress matches Path by level and only an entirely retained chapter counts', () => {
   assert(partial.objectives.length > 1);
   const { levels, goals } = progressViewData(today, advanced, now);
@@ -102,9 +156,12 @@ test('Progress counts all reading attempts through now and grades only the first
       { exerciseId: 'old', skill: 'reading', at: '2026-12-06T09:00:00Z', tag: '', answer: 'da', correct: true, spelling: false, assisted: false },
     ] },
   }, now).skills;
-  assert.deepEqual(skills, {
+  const { listening, ...otherSkills } = skills;
+  assert.equal(listening.submissions, 2);
+  assert.deepEqual(listening.first, { submissions: 1, score: 2, total: 3, scored: 1 });
+  assert.deepEqual(listening.repeats, { submissions: 1, score: 1, total: 2, scored: 1 });
+  assert.deepEqual(otherSkills, {
     reading: { answers: 4, correctFirst: 1, first: 2 },
-    listening: { submissions: 2, score: 3, total: 5, scored: 2 },
     writing: { submissions: 2, teacherFeedback: 1, assisted: 1 },
     speaking: { submissions: 2, recordings: 1, assisted: 1 },
   });
@@ -123,12 +180,46 @@ test('Progress counts old-version submissions without awarding chapter or goal c
         evaluation: { source: 'teacher-reported', scores: {}, comment: '' } }),
     ],
   }, now);
-  assert.deepEqual(skills.listening, { submissions: 1, score: 2, total: 3, scored: 1 });
+  assert.deepEqual(skills.listening.first, { submissions: 1, score: 2, total: 3, scored: 1 });
   assert.deepEqual(skills.writing, { submissions: 1, teacherFeedback: 1, assisted: 0 });
   assert.deepEqual(skills.speaking, { submissions: 1, recordings: 1, assisted: 0 });
   assert.equal(levels[0].retained, 0);
   assert.equal(goals.independent, 0);
   assert.equal(goals.retained, 0);
+});
+
+test('reading uses hint chronology after sync and restore, preserving legacy verdicts', async () => {
+  const chapterId = 'G.A0.01';
+  const exerciseId = chapterId + '.control.01';
+  const answer = {
+    id: 'reading-answer', type: 'study', at: '2026-01-01T10:00:00.000Z',
+    payload: {chapterId, action: 'attempt', exerciseId, assisted: false, answer: 'Maria este aici'},
+  } as const;
+  for (const hour of ['09', '11']) {
+    const hint = {
+      id: 'reading-hint', type: 'study', at: '2026-01-01T' + hour + ':00:00.000Z',
+      payload: {chapterId, action: 'help', targetId: exerciseId},
+    } as const;
+    for (const order of [[hint, answer], [answer, hint]]) {
+      const {post, load} = contactSync(catalog);
+      for (const event of order) await post([event]);
+      const snapshot = resumeEnvelope(catalog, (await load()).envelope).snapshot();
+      const stored = structuredClone(snapshot.study);
+      assert.deepEqual(progressViewData(today, snapshot, now).skills.reading,
+        {answers: 1, first: 1, correctFirst: Number(hour === '11')});
+      assert.deepEqual(snapshot.study, stored);
+
+      const legacy = stored.map(event => {
+        const copy = {...event};
+        delete copy.schedulePolicy;
+        delete copy.explicitHelp;
+        return copy;
+      });
+      const original = legacy.find(event => event.id === answer.id)!;
+      assert.deepEqual(progressViewData(today, {...snapshot, study: legacy}, now).skills.reading,
+        {answers: 1, first: 1, correctFirst: Number(!original.assisted)});
+    }
+  }
 });
 
 test('Progress preserves snapshot order for reading attempts with equal timestamps', () => {
@@ -172,17 +263,227 @@ const { ProgressPageContent, default: ProgressPage } = await import('../app/scre
 const { Button } = await import('../app/ds/Button.tsx');
 const navigate = () => {};
 
+test('G.B2.01 replay keeps the stored 3/4 independent and 4/4 assisted results separate', () => {
+  const chapterId = 'G.B2.01';
+  const submission = {
+    chapterId, action: 'listening', scenario: 'main', answers: ['a', 'b', 'c', 'd'], total: 4,
+  };
+  const journal = [
+    { ...submission, score: 3, assisted: false },
+    { chapterId, action: 'help', targetId: chapterId + '.listen.main' },
+    { ...submission, score: 4, assisted: true },
+  ].map((payload, i) => ({
+    id: 'listening-old-' + i, at: `2025-12-04T10:0${i}:00Z`, type: 'study' as const, payload,
+  })).map(event => validateEvent(event, catalog, snapshot, true));
+  const before = progressViewData(today, reduceEvents(journal.slice(0, 1), catalog), now);
+  const data = progressViewData(today, reduceEvents(journal, catalog), now);
+  const { listening } = data.skills;
+  assert.equal(listening.submissions, 2);
+  assert.deepEqual(listening.first, before.skills.listening.first);
+  assert.deepEqual(listening.first, { submissions: 1, score: 3, total: 4, scored: 1 });
+  assert.deepEqual(listening.assisted, { submissions: 1, score: 4, total: 4, scored: 1 });
+  assert.equal(listening.repeats.submissions, 0);
+  const html = renderToStaticMarkup(createElement(ProgressPageContent, { data, navigate }));
+  assert.match(html, /G\.B2\.01 · Основной сценарий/);
+  assert.equal(html.match(/Первые самостоятельные попытки — 1, верно 3 из 4/g)?.length, 2);
+  assert.equal(html.match(/С помощью — 1, верно 4 из 4/g)?.length, 2);
+  assert.doesNotMatch(html, /3,5 из 4|расшифровк/i);
+});
+
+test('F1e P2-4: G.B2.01 listening follows transcript time in both delivery orders, including ties', async () => {
+  const chapterId = 'G.B2.01';
+  const questions = catalog.studyChapters!.get(chapterId)!.listening.questions;
+  const answers = questions.map((question, i) => i ? question.answers[0] : 'eroare');
+  const help = validateEvent({
+    id: 'H', at: '2026-01-01T11:00:00Z', type: 'study',
+    payload: { chapterId, action: 'help', targetId: chapterId + '.listen.main' },
+  }, catalog, snapshot);
+  for (const hour of [10, 11, 12]) {
+    const attempt = validateEvent({
+      id: 'A', at: `2026-01-01T${hour}:00:00Z`, type: 'study',
+      payload: { chapterId, action: 'listening', scenario: 'main', answers, assisted: false },
+    }, catalog, snapshot);
+    assert.equal(attempt.payload.score, 3);
+    assert.equal(attempt.payload.explicitHelp, false);
+    for (const events of [[attempt, help], [help, attempt]]) {
+      const store = new MemoryLearningStore();
+      for (const [baseRevision, event] of events.entries()) {
+        await postEventsV2(store, 'listener', catalog, { baseRevision, events: [event] }, now.toISOString());
+      }
+      const { envelope } = await getStateV2(store, 'listener', catalog);
+      const stored = envelope.state.study.find(e => e.id === 'A')!;
+      assert.equal(stored.score, 3);
+      assert.equal(stored.explicitHelp, false);
+      assert.deepEqual(listeningReceiptSummary(envelope.state.study, 'A'), {score: 3, total: 4, assisted: hour >= 11});
+      const { listening } = progressViewData(today, { ...envelope.state, events: [] }, now).skills;
+      assert.equal(listening.submissions, 1);
+      for (const row of [listening, listening.scenarios[0]]) {
+        assert.deepEqual(hour < 11 ? row.first : row.assisted, { submissions: 1, score: 3, total: 4, scored: 1 });
+        assert.equal((hour < 11 ? row.assisted : row.first).submissions, 0);
+        assert.equal(row.repeats.submissions, 0);
+      }
+    }
+  }
+});
+
+test('F1e P2-4: explicit listening help survives sync, old flags and stored scores survive replay', () => {
+  const chapterId = 'G.B2.01';
+  const payload = { chapterId, action: 'listening', answers: ['a', 'b', 'c', 'd'] };
+  const raw = { id: 'A', at: '2026-01-01T12:00:00Z', type: 'study' as const, payload };
+  for (const explicitHelp of [null, 1, 'false']) {
+    assert.throws(() => validateEvent({ ...raw, payload: { ...payload, explicitHelp } }, catalog, snapshot), /помощи/);
+  }
+  const explicit = validateEvent({ ...raw, payload: { ...payload, assisted: true, explicitHelp: false } }, catalog, snapshot);
+  assert.equal(explicit.payload.explicitHelp, true);
+  const inferred = validateEvent({ ...raw, payload: { ...payload, assisted: true, explicitHelp: false } }, catalog, snapshot, 'receipt');
+  assert.equal(inferred.payload.explicitHelp, false);
+  const old = validateEvent({ ...raw, payload: { ...payload, score: 3, assisted: false } }, catalog, snapshot, true);
+  assert.ok(!('explicitHelp' in old.payload));
+  const help = evidence('H', { chapterId, action: 'help', targetId: chapterId + '.listen.main', at: '2026-01-01T11:00:00Z' });
+  const normalized = validateEvent(raw, catalog, { ...snapshot, study: [help] });
+  assert.equal(normalized.payload.explicitHelp, false);
+  assert.equal(normalized.payload.assisted, true);
+  assert.deepEqual(validateEvent(normalized, catalog, snapshot, true), normalized);
+  const transfer = evidence('B', { chapterId, action: 'listening', scenario: 'transfer', assisted: true,
+    explicitHelp: false, score: 2, total: 4 });
+  const study = [help, transfer, ...reduceEvents([old, { ...explicit, id: 'C' }], catalog).study];
+  assert.deepEqual(listeningReceiptSummary(study, 'A'), {score: 3, total: 4, assisted: false});
+  assert.deepEqual(listeningReceiptSummary(study, 'B'), {score: 2, total: 4, assisted: false});
+  const { listening } = progressViewData(today, { ...snapshot, study }, now).skills;
+  assert.deepEqual(listening.first, { submissions: 2, score: 5, total: 8, scored: 2 });
+  assert.equal(listening.assisted.submissions, 1);
+  const replay = validateEvent({ ...explicit, payload: { ...explicit.payload, score: 3 } }, catalog, snapshot, true);
+  assert.equal(replay.payload.score, 3);
+  assert.equal(replay.payload.explicitHelp, true);
+  const noTranscript = progressViewData(today, reduceEvents([replay], catalog), now).skills.listening;
+  assert.deepEqual(noTranscript.assisted, { submissions: 1, score: 3, total: 4, scored: 1 });
+});
+
+const chapterId = 'G.B2.01';
+const transcript = {chapterId, action:'help', targetId:chapterId + '.listen.main'};
+const listening = {
+  chapterId, action:'listening', scenario:'main', assisted:false,
+  answers:catalog.studyChapters.get(chapterId)!.listening.questions.map((q, i) => i ? q.answers[0] : 'eroare'),
+};
+const opened = Date.UTC(2026, 0, 1, 11);
+
+test('F1f P2-4/5: only new listening answers follow known transcripts, receipt and progress agree after refresh', async () => {
+  for (const delta of [-3_600_000, -10_000, 3_600_000]) {
+    for (const late of [false, true]) {
+      const {client} = contactSync(catalog);
+      const reader = await client(opened);
+      const listener = await client(opened + delta);
+      const known = delta === -10_000;
+      reader.online(!late);
+      reader.send('study', transcript);
+      await reader.retry();
+      if (known && !late) await listener.refresh();
+      const receipt = listener.send('study', listening);
+      const shifted = known && !late;
+      assert.equal(Date.parse(receipt.at), shifted ? opened + 1 : opened + delta);
+      await listener.retry();
+      reader.online(true);
+      await reader.retry();
+      await listener.refresh();
+      const {snapshot, conflicts} = listener.getState();
+      assert.deepEqual(conflicts, []);
+      assert.equal(snapshot.study.find(e => e.id === receipt.id)!.at, receipt.at);
+      const assisted = shifted || delta > 0;
+      assert.deepEqual(listeningReceiptSummary(snapshot.study, receipt.id), {score:3, total:4, assisted});
+      const stats = progressViewData(today, snapshot, now).skills.listening;
+      assert.deepEqual(assisted ? stats.assisted : stats.first, {submissions:1, scored:1, score:3, total:4});
+    }
+  }
+});
+
+test('F1f A: study and listening contacts respect the same objective or script, including the skew boundary', async () => {
+  const [item, sibling] = chapter.exercises.filter(e => e.objectiveId === chapter.objectives[0].id);
+  const attempt = {chapterId:chapter.id, action:'attempt', exerciseId:item.id, answer:'Ana'};
+  const hint = {chapterId:chapter.id, action:'help', targetId:sibling.id};
+  for (const [prior, payload] of [[attempt, hint], [hint, attempt], [transcript, listening], [listening, transcript]]) {
+    const {client} = contactSync(catalog);
+    const other = await client(opened);
+    other.send('study', prior);
+    await other.retry();
+    const blocked = await client(opened - MAX_CLOCK_SKEW);
+    assert.throws(() => blocked.send('study', payload), {message:CLOCK_RETRY});
+    assert.equal(blocked.getState().hasPending, false);
+    const ready = await client(opened - MAX_CLOCK_SKEW + 1);
+    assert.equal(Date.parse(ready.send('study', payload).at), opened + 1);
+    await ready.retry();
+    assert.deepEqual(ready.getState().conflicts, []);
+    const different = await client(opened - MAX_CLOCK_SKEW);
+    const sent = different.send('study', {...transcript, targetId:chapterId + '.listen.transfer'});
+    assert.equal(Date.parse(sent.at), opened - MAX_CLOCK_SKEW);
+    await different.retry();
+  }
+});
+
+test('F1f P3-7: explicit replay preserves stored novelty and receipt scores in both policy generations', async () => {
+  const item = chapter.exercises[0];
+  const attempt = {chapterId:chapter.id, action:'attempt', exerciseId:item.id, answer:'Ana'};
+  for (const payload of [listening, attempt]) {
+    const {client} = contactSync(catalog);
+    const first = await client(opened - 3_600_000);
+    const a = first.send('study', payload);
+    await first.retry();
+    const second = await client(opened + 3_600_000);
+    const b = second.send('study', payload);
+    await second.retry();
+    assert.deepEqual([a.payload.novel, b.payload.novel], [true, false]);
+    for (const legacy of [false, true]) {
+      const events = structuredClone([a, b]);
+      if (legacy) {
+        for (const e of events) {
+          delete e.payload.explicitHelp;
+          delete e.payload.schedulePolicy;
+        }
+      }
+      if (payload === listening) Object.assign(events[1].payload, {score:1, total:5, assisted:true});
+      const replay = createAccumulator(catalog);
+      for (const e of events) replay.append(validateEvent(e, catalog, replay.snapshot, true));
+      assert.deepEqual(replay.snapshot.study, reduceEvents(events, catalog).study);
+      assert.deepEqual(replay.snapshot.study.map(e => e.novel), [true, false]);
+      if (payload === listening) {
+        assert.deepEqual(listeningReceiptSummary(replay.snapshot.study, b.id), {score:1, total:5, assisted:legacy});
+      }
+    }
+  }
+});
+
+test('Listening groups independent attempts chronologically by chapter and scenario after help', () => {
+  const fields = { action: 'listening', total: 4, score: 2, novel: false } as const;
+  const study = [
+    evidence('repeat', { ...fields, score: 4 }),
+    evidence('helped', { ...fields, assisted: true, at: '2026-12-01T10:00:00Z' }),
+    evidence('first', { ...fields, at: '2026-12-02T10:00:00Z' }),
+    evidence('transfer', { ...fields, scenario: 'transfer' }),
+    evidence('other', { ...fields, chapterId: partial.id }),
+    evidence('future', { ...fields, at: '2026-12-06T10:00:00Z' }),
+  ];
+  const { listening } = progressViewData(today, { ...snapshot, study }, now).skills;
+  assert.equal(listening.submissions, 5);
+  assert.equal(listening.scenarios.length, 3);
+  assert.equal(listening.scenarios[0].first.score, 2);
+  assert.equal(listening.scenarios[0].repeats.score, 4);
+  assert.equal(listening.scenarios[0].assisted.submissions, 1);
+  assert.deepEqual(listening.first, { submissions: 3, score: 6, total: 12, scored: 3 });
+  assert.deepEqual(listening.repeats, { submissions: 1, score: 4, total: 4, scored: 1 });
+});
+
 test('Progress renders new and advanced learners and keeps the legacy history link during loading', () => {
   const render = (state: typeof snapshot) => renderToStaticMarkup(
     createElement(ProgressPageContent, { data: progressViewData(today, state, now), navigate }),
   );
   const fresh = render(snapshot);
-  assert.match(fresh, /закреплено 0 из 8/);
+  assert.match(fresh, /Формы закреплены в 0 из 8/);
+  assert.match(fresh, /Продуктивная работа · нет данных/);
   assert.equal([...fresh.matchAll(/ещё не было/g)].length, 4);
   assert.match(fresh, /href="\?page=course&amp;id=B2"/);
 
   const experienced = render({ ...advanced, study: [...advanced.study, evidence('essay', { action: 'writing' })] });
-  assert.match(experienced, /закреплено 1 из 8/);
+  assert.match(experienced, /Формы закреплены в 1 из 8/);
+  assert.match(experienced, /Продуктивная работа · выполнена в 1 из 8/);
   assert.match(experienced, /изучается 1/);
   assert.match(experienced, /Сдано работ: 1/);
   assert.match(experienced, /data-active="true"/);
@@ -226,18 +527,18 @@ test('Progress offers a history retry when the catalog is ready but the first hi
   const tree = render();
   const html = renderToStaticMarkup(tree);
   assert.match(html, /Не удалось загрузить историю занятий/);
-  assert.doesNotMatch(html, /закреплено 0|Всего дней с занятиями|ещё не было/);
+  assert.doesNotMatch(html, /Формы закреплены в 0|Всего дней с занятиями|ещё не было/);
   const button = tree.props.children[1].props.children[1];
   assert.equal(button.type, Button);
   assert.equal(button.props.children, 'Повторить');
   historyAvailable = true;
   await button.props.onClick();
   assert.equal(request.mock.callCount(), 2);
-  assert.match(renderToStaticMarkup(render()), /закреплено 0 из 8/);
+  assert.match(renderToStaticMarkup(render()), /Формы закреплены в 0 из 8/);
   historyAvailable = false;
   await sync.refresh();
   assert.equal(sync.getState().status, 'error');
-  assert.match(renderToStaticMarkup(render()), /закреплено 0 из 8/);
+  assert.match(renderToStaticMarkup(render()), /Формы закреплены в 0 из 8/);
 });
 
 test('Progress shows a guest chapter answer from v1 session history and reports a signed-in failure', async t => {

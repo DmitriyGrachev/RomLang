@@ -1,0 +1,23 @@
+# Stage 2 fix F1d — re-review #4 findings (RomLang)
+
+Read `AGENTS.md` first and follow it; then the common constraints of
+`C:\Users\dimag\AppData\Local\Temp\claude\62725b02b0b2ad25\71f4c833-57b7-4b74-961a-be435574531e\scratchpad\stage2-brief.md`
+and the binding design decisions of the previous fixes:
+`C:\Users\dimag\AppData\Local\Temp\claude\62725b02b0b2ad25\71f4c833-57b7-4b74-961a-be435574531e\scratchpad\stage2-f1b.md`,
+`C:\Users\dimag\AppData\Local\Temp\claude\62725b02b0b2ad25\71f4c833-57b7-4b74-961a-be435574531e\scratchpad\stage2-f1c.md`.
+Repo `C:\Users\dimag\RomLang`; your worktree starts at `0f2c5b6` (branch `stage2/progress-integrity`). Windows: `npm.cmd`/`npx.cmd` from `site/`. Report in Russian.
+
+Findings with exact journals and repro scripts (incl. a component test `ui.test.ts`): `C:\Users\dimag\AppData\Local\Temp\review-0f2c5b6-492813\review.md` and the files next to it. Fix P1-1, P1-2, P2-3, P2-4, P3-5, P3-6, P3-7 with these coordinator decisions:
+
+1. **P1-1 — a new attempt is never timestamped before a known contact.** Chronological exposure stays (a genuine earlier training on another device legitimately makes a later answer familiar). But on the submitting device the attempt time = max(now, latest known attempt/help timestamp of that objective + 1 ms) (stay within the validator's allowed clock skew; if the clamp would exceed it, keep the input, do not submit, and show a short message to retry shortly). Then re-check the role at that time (F1c rule). Regression tests must compare the full `evidence` list, `independent`, `retained` and the nominal due date before and after the training (both table rows of the review, and the 12:24 probe), plus equal timestamps.
+2. **P1-2 — revealing a key is help.** Opening «Открыть предыдущий разбор» (or any view that shows the key of an exercise that is still in or ahead in the current series, or whose family is still evidence-capable) records `help` for that exercise before showing it, with a short warning beforehand; access is recomputed after. If writing the help event fails, do not show the key. Test the review journal (R answered after seeing its key → assisted, no credit, due not moved).
+3. **P2-3 — an old draft with help never hides an available check.** Keep the old work (and its help flag) separately; offer two explicit choices: resume with help (stays assisted) or a clean start (old text and key hidden). The queue and «Сегодня» use the evidence-capable route as long as a clean start is possible. Test both route keys and the review journal (23.01, 21 days after help).
+4. **P2-4 — strict validation of new fields.** On live submit reject `intent` other than `'training'` and `explicitHelp`/`schedulePolicy` of wrong type/unknown value. Distinguish a fresh client request from replay/import/sync of a normalized receipt by the *call context* (parameter/caller), not by fields inside the payload. For policy-1 events ignore `intent` entirely when computing dates. Tests: each malformed value rejected on live submit; replay of real old events unchanged; the contradictory `assisted:true, explicitHelp:false` case yields no independent credit on live submit.
+5. **P3-5 — historical queue simulation uses historical flags.** In `historicalObjectiveSource` simulate the next attempt with the 9fd259e flag computation (reassessment required a previous attempt). Add the review's journal (C1 01.01, help R and Z 02.01, cut 14.02 → empty) to the compatibility comparison. Live policy-2 access unchanged.
+6. **P3-6 — drafts are robust.** Enforce the 4 000-character limit in the input (typing, paste and the letter buttons) and restore valid entries independently of an invalid neighbour. Test the review journal («Mar» survives).
+7. **P3-7 — `retentionReadyAt` uses the same projection.** Pass chapter metadata and use the single projection, or restrict the function explicitly to historical mode; test the review's equal-millisecond journal (ready = 23.01 everywhere).
+
+Also make the LessonRun/PracticeRun schedule difference noted in the review's «Изменения тестов» explicit in a test (it is an accepted F1c decision, not to be changed).
+Keep all existing guarantees green: policy-1 harness vs 9fd259e, F1b permutation and 360-objective sweeps, F1c tests. Do not touch exams, lesson steps, content. No GRADING_RULES/DEEP_VERSION change.
+Run `npm.cmd test`, `npx.cmd --no-install tsc --noEmit`, `npm.cmd run lint`, `npm.cmd run build`, `npm.cmd run test:local`, `check:deep`, `check:bundles`. Commit with trailer `Co-Authored-By: Codex <noreply@openai.com>`. No push/PR/merge.
+Report (Russian): each finding → cause, fix, test; changed old test expectations with justification; check results; remaining limits; commit SHA.

@@ -78,8 +78,9 @@ test('maintenance checks the retention exercise that objective practice will act
   for (const days of [0, 21, 42]) attempt(delayed, days);
   help(recovery, 102);
 
-  assert.equal(practiceItems(chapter, 'retention', snapshot.study, goal)[0].id, recovery.id);
-  assert.deepEqual(due(103), []);
+  const selected = practiceItems(chapter, 'retention', snapshot.study, goal);
+  assert.deepEqual(selected.map(item => item.id), [controls[0].id, delayed.id]);
+  assert.equal(due(103)[0].exerciseId, selected[0].id);
 
   const before = objectiveProgress(chapter, snapshot.study)[0].evidence;
   attempt(recovery, 103);
@@ -101,8 +102,8 @@ test('a hint from an older chapter version still blocks credit for a fresh exerc
   controls.forEach(item => attempt(item, -1));
   help(delayed, 0, '2.0.0');
 
-  assert.equal(practiceItems(chapter, 'retention', snapshot.study, goal)[0].id, delayed.id);
-  assert.deepEqual(due(0), []);
+  assert.equal(practiceItems(chapter, 'retention', snapshot.study, goal)[0].id, recovery.id);
+  assert.equal(due(0)[0].exerciseId, recovery.id);
   attempt(delayed, 0);
   assert.equal(snapshot.study.at(-1)?.assisted, true);
   assert.equal(objectiveProgress(chapter, snapshot.study)[0].retained, false);
@@ -122,9 +123,10 @@ test('a failed control retry keeps its deadline when the retention alternative c
   const [review] = due(30);
   assert.equal(review?.exerciseId, correct.id);
   assert.equal(review.reason, 'failed-recently');
-  assert.equal(review.due, atDay(21));
+  assert.equal(review.due, atDay(0));
+  assert.equal(review.overdueDays, 30);
   assert.deepEqual(due(20), []);
-  assert.equal(nextStudyReview(chapter.id, snapshot.study, chapter), atDay(1));
+  assert.equal(nextStudyReview(chapter.id, snapshot.study, chapter), atDay(21));
 
   const served = practiceItems(chapter, 'control', snapshot.study, goal);
   assert.deepEqual(served.map(item => item.id), [correct.id, failed.id]);
@@ -158,15 +160,15 @@ test('retention review keeps the control warm-up needed to restore independence 
   assert.deepEqual(progress().evidence.slice(-2).map(e => e.exerciseId), served.ids);
 });
 
-test('the control route keeps its original order when only the second exercise can earn credit', () => {
+test('P2-4: the control route starts with the fresh second exercise that can earn credit', () => {
   const {chapter, goal, controls, snapshot, attempt, due} = seedA0();
   attempt(controls[0], 0, 'greșit');
   const [review] = due(1);
   const served = readPracticeDraft(null, review.route!, chapter, 'control', snapshot.study, goal);
-  assert.deepEqual(served.ids, controls.map(item => item.id));
-  assert.equal(review.exerciseId, controls[0].id);
-  controls.forEach(item => attempt(item, 1));
-  assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence.map(e => e.exerciseId), served.ids);
+  assert.deepEqual(served.ids, [controls[1].id, controls[0].id]);
+  assert.equal(review.exerciseId, controls[1].id);
+  attempt(controls[1], 1);
+  assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence.map(e => e.exerciseId), controls.map(item => item.id));
 });
 
 test('an accepted retention failure 30 seconds ahead still selects recovery in both entry points', t => {
@@ -197,7 +199,7 @@ test('an accepted retention success 30 seconds ahead retires the deadline immedi
   assert.deepEqual(due(3 + 31_000 / dayMs).filter(item => item.refId === goal || item.key.includes(goal)), []);
 });
 
-test('a saved retention draft blocks queue credit until the actual route can serve a creditable exercise', t => {
+test('a saved retention draft preserves the original answer while the queue opens the assigned exercise', t => {
   t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(103))});
   const storage = new Map<string, string>();
   const priorWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
@@ -221,12 +223,21 @@ test('a saved retention draft blocks queue credit until the actual route can ser
   for (const days of [0, 21, 42, 101]) attempt(delayed, days);
 
   assert.equal(due(103)[0].exerciseId, recovery.id);
-  assert.deepEqual(read(), saved);
-  assert.deepEqual(buildDailyQueue([objectiveSource], snapshot, activeCatalog, Date.now(), 1, accountScope).items, []);
+  // An empty stale draft yields to a creditable candidate. An actual unsent
+  // answer must remain resumable and cannot be simulated as a different task.
+  assert.deepEqual(read().ids, [recovery.id]);
+  saved.answer = 'răspuns';
+  savePracticeDraft(accountScope, route, saved);
+  const assigned = read();
+  assert.deepEqual(assigned.ids, [recovery.id]);
+  assert.equal(assigned.answer, '');
+  assert.equal(assigned.inputs?.[0].id, delayed.id);
+  assert.equal(assigned.inputs?.[0].answer, saved.answer);
+  assert.equal(buildDailyQueue([objectiveSource], snapshot, activeCatalog, Date.now(), 1, accountScope).items[0].exerciseId, recovery.id);
   const before = objectiveProgress(chapter, snapshot.study)[0].evidence;
   attempt(delayed, 103);
   assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence, before);
-  assert.deepEqual(due(103, accountScope), []);
+  assert.equal(due(103, accountScope)[0].exerciseId, recovery.id);
 
   storage.clear();
   const [review] = due(103, accountScope);
@@ -372,6 +383,12 @@ test('maintenance waits for familiar tasks after hints and keeps the original de
   }
   const due = '2026-03-30T21:00:00.000Z';
   const eligibleAt = Date.parse('2026-04-20T10:00:00.000Z');
+  const projection = {wordIds: [], chapters: [project(smallChapter)]} as unknown as TodayProjection;
+  const index = {lessonExercises: {}, fragmentOwners: {exerciseBundles: {}}} as unknown as ContentIndex;
+  const queue = reviewQueueData({
+    projection, index, chapters: smallCatalog.studyChapters, snapshot, now: Date.parse(due) - 1,
+  });
+  assert.equal(queue.nextDue, eligibleAt);
   assert.deepEqual(objectiveSource.items(snapshot, Date.parse(due), smallCatalog), []);
   assert.deepEqual(objectiveSource.items(snapshot, eligibleAt - 1, smallCatalog), []);
   const [item] = objectiveSource.items(snapshot, eligibleAt, smallCatalog);
@@ -379,13 +396,18 @@ test('maintenance waits for familiar tasks after hints and keeps the original de
   assert.equal(item.overdueDays, 20);
 });
 
-test('maintenance starts after three credited Bucharest days crossing UTC midnight', () => {
+test('legacy maintenance starts after three credited Bucharest days crossing UTC midnight', () => {
   const {snapshot, record, attempt} = seed();
   attempt('c1', -29);
   attempt('c2', -29);
-  const check = (family: string, at: string) => record('study', at, {
-    chapterId: chapter.id, action: 'attempt', exerciseId: `${chapter.id}.${family}`, answer: exercises[0].answers[0],
-  });
+  for (const event of snapshot.study) delete event.schedulePolicy;
+  const check = (family: string, at: string) => {
+    record('study', at, {
+      chapterId: chapter.id, action: 'attempt', exerciseId: `${chapter.id}.${family}`, answer: exercises[0].answers[0],
+    });
+    // The historical checks were less than seven days apart, which only v1 credited.
+    delete snapshot.study.at(-1)!.schedulePolicy;
+  };
   check('r1', '2026-01-03T12:00:00Z');
   check('r2', '2026-01-04T23:30:00Z');
   check('r3', '2026-01-05T00:30:00Z');

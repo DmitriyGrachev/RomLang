@@ -1,3 +1,4 @@
+import {orderNewContact} from './learning-event.ts';
 import {validateEvent, type GradingCatalog} from './record-engine.ts';
 import type {LearningEvent, Snapshot} from './types.ts';
 
@@ -12,9 +13,10 @@ export class InvalidEventError extends Error {
   }
 }
 
-export function validateIncomingEvent(event: LearningEvent, catalog: GradingCatalog, snapshot: Snapshot) {
+export function validateIncomingEvent(event: LearningEvent, catalog: GradingCatalog, snapshot: Snapshot, context: false | 'receipt' = false) {
   try {
-    return validateEvent(event, catalog, snapshot);
+    if (!context && event) event = orderNewContact(event, catalog.studyChapters, snapshot, Date.now());
+    return validateEvent(event, catalog, snapshot, context);
   } catch (error) {
     throw new InvalidEventError(
       error instanceof Error ? error.message : 'Некорректное событие',

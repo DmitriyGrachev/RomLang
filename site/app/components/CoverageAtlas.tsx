@@ -2,6 +2,7 @@
 
 import {useMemo,useState} from 'react';
 import {deepChapterMap,deepChapters,deepSources,studyLevels} from '../../lib/course/deep';
+import {SavedStudyAnswer} from './SavedStudyAnswer';
 import {buildCoverage} from '../../lib/course/coverage';
 import type {StudyLevel} from '../../lib/course/deep-types';
 import type {Learning} from './useLearning';
@@ -12,7 +13,7 @@ const materialLabels:Record<string,string>={
 };
 const evidenceLabels:Record<string,string>={
  'needs-review':'Есть ошибка на самостоятельной проверке',unconfirmed:'Самостоятельность ещё предстоит проверить',practiced:'Была тренировка',assisted:'Выполнено с помощью',
- independent:'Выполнено самостоятельно на контроле',spaced:'Подтверждено позже на знакомом задании',fresh:'Подтверждено позже на новом примере',
+ independent:'Выполнено самостоятельно на контроле',spaced:'Подтверждено после перерыва на знакомом задании',fresh:'Подтверждено позже на новом примере',
 };
 
 export default function CoverageAtlas({learning,navigate}:{learning:Learning;navigate:Navigate}) {
@@ -76,7 +77,7 @@ export default function CoverageAtlas({learning,navigate}:{learning:Learning;nav
     </details>
     {!!row.evidence.length&&<details><summary>Мои проверенные ответы · {row.evidence.length}</summary><ol>{row.evidence.slice().reverse().map(e=><li key={e.id}>
      {new Date(e.at).toLocaleDateString('ru-RU')} · {e.mode==='retention'?'Повторение':'Контроль'} · {e.reassessment?'после перерыва':'новый пример'} · {e.status==='correct'?'верно':e.status==='spelling'?'ошибка в написании':'ошибка'}
-     <div lang="ro">{e.answer}</div><small>{e.exerciseId}</small>
+     <SavedStudyAnswer learning={learning} chapter={chapter} exerciseId={e.exerciseId}><div lang="ro">{e.answer}</div></SavedStudyAnswer><small>{e.exerciseId}</small>
     </li>)}</ol></details>}
     {row.transfer&&<details><summary>Письменное применение</summary><p>{row.transfer}</p>
      {row.ownTransfer?<GoalWriting key={row.objective.id} chapterId={chapter.id} objectiveId={row.objective.id} initial={row.submission?.answer??''} learning={learning}/>:<button className="text-button" onClick={()=>navigate('portfolio',chapter.id+'~transfer')}>Открыть новую ситуацию →</button>}

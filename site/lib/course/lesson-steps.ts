@@ -5,32 +5,87 @@ import type {CoverageLink} from './coverage-material.ts';
 import type {DeepChapter, DeepExample, DeepExercise, StudyEvidence} from './deep-types.ts';
 import type {LearningEvent} from './types.ts';
 
-export const theoryWordLimit = 120;
 type Section = DeepChapter['sections'][number];
 type LessonExercise = DeepExercise & {tokens?: readonly string[]; audio?: string; choicesInRomanian?: boolean};
 
 export type LessonStep =
-  | {kind: 'theory'; id: string; section: Section; paragraphs: string[]; examples: DeepExample[]}
-  | {kind: 'practice'; id: string; exercise: LessonExercise; choices?: string[]; repair: boolean};
+  | {kind: 'theory'; id: string; section: Section; paragraphs: string[]; examples: DeepExample[];
+      rows: {form: DeepChapter['forms'][number]; cells: string[]}[]}
+  | {kind: 'practice'; id: string; exercise: LessonExercise; sectionKey?: Section['key']; choices?: string[]; repair: boolean};
 
-function theoryExcerpt(section: Section) {
-  const paragraphs: string[] = [];
-  let remaining = theoryWordLimit;
-  for (const paragraph of section.body) {
-    const words = paragraph.trim().split(/\s+/u);
-    if (words.length <= remaining) {
-      paragraphs.push(paragraph);
-      remaining -= words.length;
+type TheoryCard = Extract<LessonStep, {kind: 'theory'}>;
+type TheoryScreen = Pick<TheoryCard, 'paragraphs' | 'rows' | 'examples'>;
+
+// Only the enclosing step has a checkpoint. Keep each paragraph, table row
+// with its own headers, and bilingual example intact on a single screen.
+export function theoryScreens(card: TheoryCard): TheoryScreen[] {
+  const screens: TheoryScreen[] = [];
+  let used = 0;
+  function fit(...parts: string[]) {
+    const size = parts.join(' ').match(/\S+/gu)?.length ?? 0;
+    if (!screens.length || used + size > 120) {
+      screens.push({paragraphs: [], rows: [], examples: []});
+      used = 0;
+    }
+    used += size;
+    return screens[screens.length - 1];
+  }
+  for (const paragraph of card.paragraphs) fit(paragraph).paragraphs.push(paragraph);
+  for (const row of card.rows) fit(row.form.title, ...row.form.headers, ...row.cells).rows.push(row);
+  for (const example of card.examples) fit(example.ro, example.ru).examples.push(example);
+  return screens;
+}
+
+function words(text: string) {
+  return ' ' + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+}
+
+// Checkpoints store numeric positions. Enrich existing cards only, after the final
+// practice order is known, including chapters that revert to authored spacing.
+function prepareTheory(chapter: DeepChapter, steps: LessonStep[], coverage: Record<string, CoverageLink>) {
+  let card: Extract<LessonStep, {kind: 'theory'}> | undefined;
+  const seen = new Set<string>();
+  const sections = new Set<Section['key']>();
+  for (const step of steps) {
+    if (step.kind === 'theory') {
+      card = step;
+      sections.add(card.section.key);
+      // A rule brought forward for practice has already been read.
+      card.paragraphs = card.paragraphs.filter(paragraph => !seen.has(paragraph));
+      for (const paragraph of card.paragraphs) seen.add(paragraph);
       continue;
     }
-    if (!paragraphs.length) {
-      const prefix = words.slice(0, remaining).join(' ');
-      const sentences = prefix.match(/^.*[.!?](?=\s|$)/u)?.[0];
-      paragraphs.push(sentences || prefix + '…');
+    if (!card) continue;
+    const link = coverage[step.exercise.objectiveId];
+    const linked = chapter.sections.find(section => section.key === link?.section);
+    const key = words(step.exercise.answers[0] ?? '');
+    const matches = (text: string) => key.length > 2 && words(text).includes(key);
+    const source = linked?.body.some(matches) ? linked : chapter.sections.find(section => section.body.some(matches));
+    step.sectionKey = source?.key ?? linked?.key ?? card.section.key;
+    // Bring forward the prerequisites along with the matching rule.
+    const section = source ?? (linked && !sections.has(linked.key) ? linked : undefined);
+    if (section) {
+      for (const paragraph of section.body) {
+        if (!seen.has(paragraph)) {
+          card.paragraphs.push(paragraph);
+          seen.add(paragraph);
+        }
+        if (!source || matches(paragraph)) break;
+      }
     }
-    break;
+    if (linked && !sections.has(linked.key)) {
+      const example = chapter.examples.find(item => item.ro === link.example && matches(item.ro));
+      if (example && !card.examples.includes(example)) card.examples.push(example);
+    }
+    if (source || key.length <= 2) continue;
+    for (const form of chapter.forms) {
+      const cells = form.rows.find(row => row.some(matches));
+      if (!cells) continue;
+      if (!card.rows.some(row => row.cells === cells)) card.rows.push({form, cells});
+      break;
+    }
   }
-  return paragraphs;
+  return steps;
 }
 
 function practiceBatches(items: DeepExercise[], gaps: number) {
@@ -79,7 +134,7 @@ export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEv
     const rotated = chapter.examples.map((_, offset) => chapter.examples[(index * 2 + offset) % chapter.examples.length]);
     const examples = rotated.sort((a, b) => Number(linked.has(b.ro)) - Number(linked.has(a.ro))).slice(0, 2);
     return [
-      {kind: 'theory', id: `${chapter.id}:section:${index}`, section, paragraphs: theoryExcerpt(section), examples},
+      {kind: 'theory', id: `${chapter.id}:section:${index}`, section, paragraphs: [...section.body], examples, rows: []},
       ...(batch ?? []).map(makePractice),
     ];
   });
@@ -92,11 +147,10 @@ export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEv
     const next = scheduled[index + 1];
     return next && originalNeighbors.get(item.id) !== next.id && sharesAnswer(item, next);
   });
-  if (!revealsAnswer) return steps;
-
   // Keep the theory card cadence and the authored spacing when regrouping would leak a key.
   let index = 0;
-  return steps.map(step => step.kind === 'theory' ? step : makePractice(authored[index++]));
+  const ordered = revealsAnswer ? steps.map(step => step.kind === 'theory' ? step : makePractice(authored[index++])) : steps;
+  return prepareTheory(chapter, ordered, coverage);
 }
 
 export function lessonPracticePayload(chapterId: string, step: Extract<LessonStep, {kind: 'practice'}>, answer: string, helped: boolean) {

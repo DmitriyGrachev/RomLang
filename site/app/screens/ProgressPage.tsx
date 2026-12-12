@@ -13,8 +13,36 @@ import './progress.css';
 
 const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 const dateLabel = new Intl.DateTimeFormat('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-const number = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const none = 'ещё не было';
+
+type Listening = ProgressData['skills']['listening'];
+
+function ListeningGroups({ counts }: { counts: Pick<Listening, 'first' | 'repeats' | 'assisted'> }) {
+  const rows = [
+    ['Первые самостоятельные попытки', counts.first],
+    ['Самостоятельные повторы', counts.repeats],
+    ['С помощью', counts.assisted],
+  ] as const;
+  return rows.map(([label, group]) => <span key={label}>
+    {label} — {group.submissions || none}
+    {group.scored > 0 && `, верно ${group.score} из ${group.total}`}
+    {group.scored < group.submissions && `, без оценки — ${group.submissions - group.scored}`}
+  </span>);
+}
+
+function ListeningProgress({ listening }: { listening: Listening }) {
+  return <>
+    <span>Всего попыток — {listening.submissions}</span>
+    <ListeningGroups counts={listening} />
+    <details>
+      <summary>По сценариям</summary>
+      {listening.scenarios.map(row => <div key={row.chapterId + row.scenario}>
+        <strong>{row.chapterId} · {row.scenario === 'main' ? 'Основной сценарий' : 'Перенос'}</strong>
+        <ListeningGroups counts={row} />
+      </div>)}
+    </details>
+  </>;
+}
 
 export function ProgressPageContent({ data, navigate }: { data: ProgressData; navigate: Navigate }) {
   const { activity, goals, skills, levels } = data;
@@ -22,8 +50,7 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
   const skillRows = [
     ['Чтение', reading.answers ? `Ответов на задания: ${reading.answers}` : none,
       reading.first > 0 && `Верно с первого раза без подсказки: ${reading.correctFirst} из ${reading.first}`],
-    ['Аудирование', listening.submissions ? `Выполнено заданий: ${listening.submissions}` : none,
-      listening.scored > 0 && `В среднем верных ответов: ${number.format(listening.score / listening.scored)} из ${number.format(listening.total / listening.scored)}`],
+    ['Аудирование', listening.submissions ? <ListeningProgress key="listening" listening={listening} /> : none],
     ['Письмо', writing.submissions ? `Сдано работ: ${writing.submissions}` : none,
       writing.submissions > 0 && `С отзывом преподавателя: ${writing.teacherFeedback || none}`,
       writing.assisted > 0 && `С подсказкой: ${writing.assisted}`],
@@ -36,7 +63,7 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
     <Panel className="rl-progress-panel">
       <h2>Главы по уровням</h2>
       <ul className="rl-progress-levels">
-        {levels.map(({ id, total, retained, studying }) => <li key={id}>
+        {levels.map(({ id, total, retained, studying, productive }) => <li key={id}>
           <a className="rl-progress-level" href={`?page=course&id=${id}`} onClick={event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
@@ -44,13 +71,16 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
           }}>
             <strong>{id}</strong>
             <span className="rl-progress-level-main">
-              <span>закреплено {retained} из {total}</span>
+              <span>Формы закреплены в {retained} из {total} глав</span>
               <span className="rl-progress-track" aria-hidden="true">
                 <span style={{ width: total ? `${100 * retained / total}%` : 0 }} />
               </span>
             </span>
             <span>изучается {studying}</span>
           </a>
+          <small>Продуктивная работа · {productive.done ? `выполнена в ${productive.done} из ${total} глав` : 'нет данных'}
+            {productive.done > 0 && <><br />Самопроверка · {productive.self || 'нет данных'} · Оценка преподавателя со слов ученика · {productive.teacher || 'нет данных'}</>}
+          </small>
         </li>)}
       </ul>
       <p className="rl-progress-goals">Цели: засчитано без подсказок {goals.independent}, закреплено {goals.retained} из {goals.total}.</p>
@@ -61,7 +91,7 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
         <dl className="rl-progress-skills">
           {skillRows.map(([name, ...lines]) => <div key={name}>
             <dt>{name}</dt>
-            <dd>{lines.filter(Boolean).map(line => <span key={String(line)}>{line}</span>)}</dd>
+            <dd>{lines.filter(Boolean).map(line => typeof line === 'string' ? <span key={line}>{line}</span> : line)}</dd>
           </div>)}
         </dl>
       </Panel>
@@ -131,7 +161,7 @@ export default function ProgressPage({ accountScope, learning, navigate }: {
         <Button onClick={() => { setResult(undefined); setRequest(current => current + 1); }}>Повторить загрузку</Button>
       </Panel> : <p role="status">Загружаем прогресс…</p>}
     <BackupPanel accountScope={accountScope} learning={learning} />
-    <p className="rl-progress-note">Глава засчитывается после ответов без подсказки и проверки через сутки. Уровень CEFR курс не присваивает.</p>
+    <p className="rl-progress-note">Формы закреплены после самостоятельных ответов и отложенной проверки всех целей главы. Письмо, говорение и перенос учитываются отдельно. Сдача работы не означает положительной оценки. Уровень CEFR курс не присваивает.</p>
     <a className="rl-progress-details" href="?page=legacy-progress" onClick={event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

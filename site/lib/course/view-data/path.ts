@@ -4,6 +4,7 @@ import { chapterLearningState } from '../study-navigation.ts';
 import type { StudyEvidence, StudyLevel } from '../deep-types.ts';
 import { normalizeTextbookSearch } from '../textbook.ts';
 import type { Snapshot } from '../types.ts';
+import { productiveLabels, productiveWork } from './productive-work.ts';
 
 type ChapterSummary = ContentIndex['deep'][number];
 type SearchIndex = Awaited<ReturnType<typeof loadSearch<'textbook'>>>;
@@ -11,6 +12,8 @@ type SearchCatalog = Pick<ContentIndex, 'modules' | 'lessons' | 'academy' | 'lif
 type ChapterProjection = RouteProjection['chapters'][number] & Pick<TodayProjection['chapters'][number], 'objectives' | 'exercises'>;
 export type PathChapter = ChapterSummary & ChapterProjection & {
   status: ChapterDisplayStatus;
+  statusLabel: string;
+  productive: ReturnType<typeof productiveLabels>;
   credited: boolean;
   position: number;
   missing: ChapterSummary[];
@@ -22,7 +25,7 @@ export const pathStatusLabels: Record<ChapterDisplayStatus, string> = {
   unseen: 'Не начата',
   viewed: 'Теория открыта',
   studying: 'В процессе',
-  credited: 'Зачтена',
+  credited: 'Цели зачтены',
   'pending-delayed-check': 'Ожидает отложенной проверки',
 };
 
@@ -50,6 +53,7 @@ export function pathProgress(
   }).sort((a, b) => a.order - b.order);
   const confirmed = new Set(ordered.filter(chapter => chapterLearningState(chapter, history).independent)
     .map(chapter => chapter.id));
+  const current = history.filter(event => Date.parse(event.at) <= Number(now));
 
   const levels = index.studyLevels.map(id => {
     const chapters: PathChapter[] = ordered.filter(chapter => chapter.level === id).map((chapter, i) => {
@@ -57,9 +61,13 @@ export function pathProgress(
         const required = byId.get(prerequisite);
         return required && !confirmed.has(prerequisite) ? [required] : [];
       });
+      const status = chapterDisplayStatus(chapter, history);
+      const events = current.filter(event => event.chapterId === chapter.id);
       return {
         ...chapter, position: i + 1, missing,
-        status: chapterDisplayStatus(chapter, history), credited: confirmed.has(chapter.id),
+        status, credited: confirmed.has(chapter.id),
+        statusLabel: chapterLearningState(chapter, events).retained ? 'Формы закреплены' : pathStatusLabels[status],
+        productive: productiveLabels(productiveWork(events)),
         skillsDone: skillsDone(chapter.id, history),
       };
     });

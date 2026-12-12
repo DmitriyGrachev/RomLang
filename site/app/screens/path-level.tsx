@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FocusEvent, type ReactNode } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import {
-  levelRows, pathNodeState, pathReturnTargets, pathScrollDelta, pathStatusLabels, pathTargetId,
+  levelRows, pathNodeState, pathReturnTargets, pathScrollDelta, pathTargetId,
   resolvePathVisit, validatePathPosition,
   type PathAction, type PathPosition, type PathReturn, type PathRow, type PathSearchResult, type PathSection,
 } from '../../lib/course/view-data/path.ts';
@@ -123,7 +123,7 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
     aria-label={'Глава ' + openEntry.chapter.position}>
     <Panel>
       <header>
-        <small>Глава {openEntry.chapter.position} · {pathStatusLabels[openEntry.chapter.status]}</small>
+        <small>Глава {openEntry.chapter.position} · {openEntry.chapter.statusLabel}</small>
         <h3><ChapterTitle title={openEntry.chapter.title} /></h3>
       </header>
       <ChapterBody rows={openEntry.rows} chapter={openEntry.chapter} onJump={onJump} onAction={openAction} />
@@ -165,7 +165,7 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
                     }}>
                     <span className="rl-ds-number rl-path-chapter-number">{String(chapter.position).padStart(2, '0')}</span>
                     <span><strong><ChapterTitle title={chapter.title} /></strong>
-                      <small>{pathStatusLabels[chapter.status]}{current && ' · Следующая глава'}</small></span>
+                      <small>{chapter.statusLabel}{current && ' · Следующая глава'}</small></span>
                     <ChevronDown size={16} aria-hidden="true" />
                   </button>
                   {!desktop && <div id={contentId} hidden={!chapterOpen} className="rl-path-chapter-content" data-chapter={chapter.id}>
@@ -196,6 +196,7 @@ function ChapterBody({ chapter, rows, onJump, onAction }: {
   onAction: (action: PathAction, target: string, top: number) => void;
 }) {
   return <>
+    <p>{chapter.productive.work}<br />{chapter.productive.assessment}</p>
     {chapter.missing.length > 0 && <div className="rl-path-prerequisites">
       <p>Рекомендуем сначала:</p>
       <ul>{chapter.missing.map(required => <li key={required.id}>

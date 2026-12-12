@@ -1,5 +1,5 @@
 import { russianCount } from '../curriculum.ts';
-import { DAILY_STUDY_TIME_ZONE, dailyStudyActivity, shiftCalendarDay } from '../daily-study.ts';
+import { bucharestDay, DAILY_STUDY_TIME_ZONE, dailyStudyActivity, dailyStudyTarget, shiftCalendarDay } from '../daily-study.ts';
 import { nextStudyReview } from '../deep-progress.ts';
 import type { StudyEvidence } from '../deep-types.ts';
 import type { LearningEnvelope } from '../learning-state.ts';
@@ -12,7 +12,7 @@ import { reviewPortion } from './review.ts';
 import { chapterProgressShare, greetingFor } from './today-visuals.ts';
 import type { TodayContent } from './today-content.ts';
 
-type Destination = { page: 'learn' | 'session' | 'deep-practice' | 'review' | 'lesson' | 'life' | 'academy'; id?: string };
+type Destination = { page: 'learn' | 'session' | 'deep-practice' | 'review' | 'lesson' | 'life' | 'academy' | 'training'; id?: string };
 type PlanItem = {
   title: string;
   detail?: string;
@@ -96,7 +96,7 @@ export function todayViewData({
 
   const history = new Map<string, StudyEvidence[]>();
   for (const event of snapshot.study) {
-    if (event.chapterVersion !== projection.chapterVersion) continue;
+    if (event.chapterVersion !== projection.chapterVersion && event.action !== 'help' && event.action !== 'attempt') continue;
     const events = history.get(event.chapterId);
     if (events) events.push(event);
     else history.set(event.chapterId, [event]);
@@ -108,21 +108,38 @@ export function todayViewData({
   const allRetained = projection.chapters.length > 0 && retained.size === projection.chapters.length;
 
   let nextReviewDue = review?.nextDue ?? Infinity;
+  // The queue simulates actual submissions, including hints and saved drafts.
+  const availableRoutes = new Map<string, string[]>();
+  for (const {kind, route} of review?.dueItems ?? []) {
+    if (kind !== 'objective' || !route) continue;
+    const key = route.split('~', 2).join('~');
+    const routes = availableRoutes.get(key) ?? [];
+    routes.push(route);
+    availableRoutes.set(key, routes);
+  }
   const dueChecks = projection.chapters.flatMap(chapter => {
-    if (!history.has(chapter.id)) return [];
-    const due = Date.parse(nextStudyReview(chapter.id, snapshot.study, chapter) ?? '');
-    if (due <= now.getTime()) return [{ chapter, due }];
+    const events = history.get(chapter.id);
+    if (!events) return [];
+    const due = Date.parse(nextStudyReview(chapter.id, events, chapter, now.getTime()) ?? '');
+    if (due <= now.getTime()) {
+      const destination = chapterCheckTarget(chapter.id, events, now, chapter);
+      const routes = availableRoutes.get(destination.id);
+      if (review && !routes) return [];
+      // A single assigned check opens exactly the draft simulated in the queue.
+      // Group only when the chapter series actually covers multiple objectives.
+      if (routes?.length === 1) destination.id = routes[0];
+      return [{ chapter, due, destination, routes }];
+    }
     if (due < nextReviewDue) nextReviewDue = due;
     return [];
   }).sort((a, b) => a.due - b.due);
-  const duePlan = dueChecks.map(({ chapter }) => {
-    const destination = chapterCheckTarget(chapter.id, snapshot.study, now, chapter);
+  const duePlan = dueChecks.map(({ chapter, destination }) => {
     const title = index.deep.find(item => item.id === chapter.id)?.title ?? chapter.id;
     return { title: `Проверка главы «${title}»`, minutes: 2, done: false, destination };
   });
-  const checkedRoutes = new Set(duePlan.map(item => item.destination.id));
+  const checkedRoutes = new Set(dueChecks.flatMap(check => check.routes ?? []));
   const dueItems = review?.dueItems.filter(item =>
-    item.kind !== 'objective' || !checkedRoutes.has(item.route?.split('~', 2).join('~') ?? '')) ?? [];
+    item.kind !== 'objective' || !checkedRoutes.has(item.route ?? '')) ?? [];
   const reviewCount = dueItems.length;
   const reviewDone = !!review && reviewCount === 0 && dueChecks.length === 0;
   const plan: PlanItem[] = [];
@@ -152,8 +169,25 @@ export function todayViewData({
   }
   plan.push(...duePlan);
 
+  const target = dailyStudyTarget(snapshot.preferences);
+  const finishedChapter = !allRetained && today.deep > 0 && projection.chapters.some(chapter => {
+    if (!retained.has(chapter.id)) return false;
+    const events = history.get(chapter.id)!;
+    const before = events.filter(event => bucharestDay(event.at) !== today.date);
+    return before.length < events.length && completedChapterCount([chapter], before, now) === 0;
+  });
+  const portionDone = today.total >= target;
+  if ((portionDone || finishedChapter) && !allRetained) {
+    plan.push({
+      title: finishedChapter ? 'Формы закреплены' : 'Дневная порция выполнена',
+      detail: russianCount(today.total, ['задание', 'задания', 'заданий']),
+      minutes: 0, done: true, destination: { page: 'learn' },
+    });
+  }
+
   let firstLesson = false;
   let next;
+  let extra: PlanItem | undefined;
   if (continuation && (!allRetained || savedSession)) {
     const { chapter, id, page } = continuation;
     const title = index.deep.find(item => item.id === chapter.id)?.title ?? chapter.id;
@@ -171,26 +205,33 @@ export function todayViewData({
     const destination = checking
       ? (id.endsWith('~retention') ? { page, id } as const : chapterCheckTarget(chapter.id, snapshot.study, now, chapter))
       : savedSession && page === 'session' ? { page, id } as const : { page: 'learn', id: chapter.id } as const;
-    const inDuePlan = duePlan.some(item => item.destination.page === destination.page && item.destination.id === destination.id);
+    const assigned = duePlan.find(item => item.destination.page === destination.page &&
+      item.destination.id.split('~', 2).join('~') === destination.id);
+    const inDuePlan = !!assigned;
     const action = destination.page === 'deep-practice'
       ? (destination.id.endsWith('~retention') ? 'Повторить тему' : 'Проверить себя')
       : (resume ? 'Продолжить урок' : 'Начать урок');
-    const minutes = checking ? 2 : 2 + Math.ceil(chapter.exercises.filter(item => item.mode === 'practice').length / 2);
-    if (!inDuePlan) {
+    if (!inDuePlan && !portionDone) {
       plan.push({
         title: `${checking ? 'Проверка главы' : 'Урок'} «${title}»`,
-        minutes, done: false, destination,
+        detail: `Дневная порция — ${today.total} из ${target} заданий`,
+        minutes: Math.ceil((target - today.total) / 2), done: false, destination,
       });
     }
-    const extra = extraStep(content, chapter, section, relevant, retained, snapshot);
-    if (extra) plan.push(extra);
+    extra = extraStep(content, chapter, section, relevant, retained, snapshot);
 
     next = {
       context: `${chapter.level} · ${sectionLabel} · глава ${chapterIds.indexOf(chapter.id) + 1} из ${chapterIds.length}`,
-      steps, title, goal: chapter.objectives[0]?.label ?? chapter.summary, example, action, destination,
-      progress: chapterProgressShare(progress),
+      steps, title, goal: chapter.objectives[0]?.label ?? chapter.summary, example, action, destination: assigned?.destination ?? destination,
+      progress: chapterProgressShare(progress), optional: portionDone && !inDuePlan,
     };
     firstLesson = !checking && !resume && history.size === 0 && today.total === 0 && reviewDone;
+  }
+  if (!next && !portionDone) {
+    plan.push({
+      title: 'Продолжить тренировку', detail: `Дневная порция — ${today.total} из ${target} заданий`,
+      minutes: Math.ceil((target - today.total) / 2), done: false, destination: {page:'training'},
+    });
   }
 
   // Estimate from distinct activities on the Bucharest study date, including deep reviews.
@@ -199,7 +240,7 @@ export function todayViewData({
   return {
     date: today.date, dateLabel: dateFormat.format(now), greeting: greetingFor(now), weekdays, streak,
     completed: retained.size, chapterTotal: projection.chapters.length,
-    next, plan, firstLesson, done: allRetained && !savedSession && reviewDone,
+    next, extra, plan, firstLesson, done: portionDone && reviewDone, allRetained,
     minutes: minutesDone + minutesRemaining,
     minutesDone, minutesRemaining, nextReviewDue,
   };

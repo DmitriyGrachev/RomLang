@@ -1,197 +1,196 @@
-import {bucharestDay} from './daily-event.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
-import {DAY_MS,FAMILIAR_CHECK_DAYS,OBJECTIVE_RETENTION_READY_DAYS,OBJECTIVE_RETRY_DAYS,objectiveIntervalDays} from './review-schedules.ts';
-import type {DeepChapter,DeepExercise,StudyEvidence} from './deep-types.ts';
+import {checkReadyAt, compareContacts, effectiveAttempts, familiarWait, firstFamilyReady, retentionSchedule} from './retention-schedule.ts';
+import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
 
 type ObjectiveChapter = {id: string; objectives: readonly Pick<DeepChapter['objectives'][number], 'id' | 'label'>[]};
-type CheckChapter = {exercises: readonly Pick<DeepExercise, 'id' | 'objectiveId' | 'familyId' | 'mode'>[]};
+type CheckItem = Pick<DeepExercise, 'id' | 'objectiveId' | 'familyId' | 'mode'>;
+type CheckChapter = {exercises: readonly CheckItem[]};
+type Projection = ReturnType<typeof chapterHistory>;
+type Progress = ReturnType<typeof retentionSchedule>;
 
-const DAY=DAY_MS;
-function orderedAttempts(history:readonly StudyEvidence[],chapterId:string){
- const unique=new Map(history.filter(e=>e.chapterId===chapterId&&e.chapterVersion===DEEP_VERSION&&e.action==='attempt').map(e=>[e.id,e]));
- return [...unique.values()].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)||a.id.localeCompare(b.id));
-}
-
-function checkedEvidence(items:StudyEvidence[]){
- const seen=new Set<string>();
- return items.filter(e=>{
-  if(!e.familyId||!['control','retention'].includes(e.mode??''))return false;
-  const first=!seen.has(e.familyId);
-  seen.add(e.familyId);
-  return !e.assisted&&(e.status==='correct'||e.status==='incorrect'||e.status==='spelling')&&((first&&e.novel)||e.reassessment);
- });
-}
-
-function goalEvidence(items:StudyEvidence[]){
- const checked=checkedEvidence(items);
- const baseline=checked.find(e=>e.mode==='control'&&e.status==='correct');
- const readyAt=baseline?Date.parse(baseline.at)+OBJECTIVE_RETENTION_READY_DAYS*DAY:undefined;
- const eligible=checked.filter(e=>e.mode==='control'||(readyAt!==undefined&&Date.parse(e.at)>=readyAt));
- let independent=false,retained=false,achieved=false,lastFailed:StudyEvidence|undefined;
- let lastCorrectFamily:string|undefined;
- const retentionDays=new Set<string>();
- const maintenanceDays = new Set<string>();
- let maintenanceAnchor: StudyEvidence | undefined;
- for(const e of eligible){
-  if(e.status!=='correct'){
-   independent=false;retained=false;lastFailed=e;lastCorrectFamily=undefined;retentionDays.clear();
-   maintenanceDays.clear();
-   maintenanceAnchor = undefined;
-   continue;
+function chapterHistory(history: readonly StudyEvidence[], chapterId: string, chapter?: Partial<CheckChapter>) {
+  const unique = new Map<string, StudyEvidence>();
+  const families = new Map(chapter?.exercises?.map(e => [e.id, e.familyId]));
+  const delayed = new Map<string, string[]>();
+  for (const item of chapter?.exercises ?? []) {
+    if (item.mode !== 'retention') continue;
+    const goal = delayed.get(item.objectiveId) ?? [];
+    goal.push(item.familyId);
+    delayed.set(item.objectiveId, goal);
   }
-  // Previous independent demonstrations remain evidence. A failure requires a
-  // different, unseen parallel task or two distinct spaced checks to recover.
-  const parallel=lastFailed&&e.novel&&e.familyId!==lastFailed.familyId;
-  if((lastCorrectFamily&&lastCorrectFamily!==e.familyId)||(achieved&&parallel))independent=true;
-  if(independent)achieved=true;
-  lastCorrectFamily=e.familyId;
-  if(independent&&e.mode==='retention'){
-   retained=true;
-   retentionDays.add(e.at.slice(0,10));
-   const maintenanceDay = bucharestDay(e.at);
-   if (maintenanceDay && !maintenanceAnchor) {
-    maintenanceDays.add(maintenanceDay);
-    if (maintenanceDays.size === 3) maintenanceAnchor = e;
-   }
+  for (const e of history) {
+    if (e.chapterId !== chapterId) continue;
+    if (e.action !== 'help' && e.action !== 'attempt') continue;
+    unique.set(e.id, e);
   }
- }
- const recent=eligible.slice(-2);
- return {independent,retained,readyAt,eligible,retentionDays,maintenanceAnchor,lastFailed,accuracy:recent.length?recent.filter(e=>e.status==='correct').length/recent.length:0};
+  const contacts = [...unique.values()].sort(compareContacts);
+  // Recover the family of an old hint even if its target has since been retired.
+  for (const e of contacts) {
+    if (e.exerciseId && e.familyId && !families.has(e.exerciseId)) families.set(e.exerciseId, e.familyId);
+  }
+  const {attempts, last, delayedAt} = effectiveAttempts(contacts, families, delayed);
+  const byGoal = new Map<string, StudyEvidence[]>();
+  for (const e of attempts) {
+    if (!e.objectiveId) continue;
+    const goal = byGoal.get(e.objectiveId) ?? [];
+    goal.push(e);
+    byGoal.set(e.objectiveId, goal);
+  }
+  return {contacts, attempts, byGoal, last, delayed, delayedAt};
 }
 
-export function objectiveProgress(chapter:ObjectiveChapter,history:readonly StudyEvidence[]){
- const relevant=orderedAttempts(history,chapter.id);
- return chapter.objectives.map(o=>{
-  const all=relevant.filter(e=>e.objectiveId===o.id);
-  const {independent,retained,accuracy,eligible}=goalEvidence(all);
-  const assisted=all.some(e=>e.assisted&&e.status==='correct');
-  return {id:o.id,label:o.label,attempts:all.length,assisted,independent,retained,accuracy,evidence:eligible};
- });
+export function objectiveProgress(chapter: ObjectiveChapter & Partial<CheckChapter>, history: readonly StudyEvidence[]) {
+  return chapterProgress(chapter, history).objectives;
 }
 
-function objectiveReview(items:StudyEvidence[],{eligible,retentionDays,readyAt,independent}:ReturnType<typeof goalEvidence>){
- const last=eligible.at(-1);
- if(!last){
-  const first=items.find(e=>e.mode==='practice'&&!e.assisted&&e.status!=='pending');
-  return first?{at:Date.parse(first.at)+(first.status==='correct'?DAY:0),mode:'control' as const}:undefined;
- }
- if(last.status!=='correct'){
-  const mode=last.mode==='retention'?'retention' as const:'control' as const;
-  return {at:Date.parse(last.at),mode};
- }
- const interval=objectiveIntervalDays(retentionDays.size);
- const mode=readyAt!==undefined?'retention' as const:'control' as const;
- return {at:Date.parse(last.at)+(independent?interval:OBJECTIVE_RETRY_DAYS)*DAY,mode};
+export function chapterProgress(chapter: ObjectiveChapter & Partial<CheckChapter>, history: readonly StudyEvidence[]) {
+  const {attempts, byGoal, delayedAt} = chapterHistory(history, chapter.id, chapter);
+  const objectives = chapter.objectives.map(o => {
+    const all = byGoal.get(o.id) ?? [];
+    const {independent, retained, accuracy, eligible} = retentionSchedule(all, undefined, false, delayedAt);
+    const assisted = all.some(e => e.assisted && e.status === 'correct');
+    return {id: o.id, label: o.label, attempts: all.length, assisted, independent, retained, accuracy, evidence: eligible};
+  });
+  return {attempts, objectives};
 }
 
-export function familiarCheckAt(item:Pick<DeepExercise,'id'|'familyId'>,history:readonly StudyEvidence[]):number|undefined{
- const attempted=history.some(e=>e.chapterVersion===DEEP_VERSION&&e.action==='attempt'&&e.familyId===item.familyId);
- if(!attempted)return;
- const exposures=history.filter(e=>e.chapterVersion===DEEP_VERSION&&
-  (e.action==='attempt'&&e.familyId===item.familyId||e.action==='help'&&e.targetId===item.id));
- return Math.max(...exposures.map(e=>Date.parse(e.at)))+FAMILIAR_CHECK_DAYS*DAY;
+type Family = Pick<DeepExercise, 'id' | 'familyId'>;
+export function familiarCheckAt(item: Family, history: readonly StudyEvidence[], historical = false) {
+  const attempts = history.filter(e => e.action === 'attempt' && (historical
+    ? e.chapterVersion === DEEP_VERSION && e.familyId === item.familyId
+    : e.familyId === item.familyId || e.exerciseId === item.id));
+  if (historical && !attempts.length) return;
+  const targets = new Set([item.id]);
+  if (!historical) for (const e of attempts) if (e.exerciseId) targets.add(e.exerciseId);
+  const hints = history.filter(e => e.action === 'help' && targets.has(e.targetId!) && (!historical || e.chapterVersion === DEEP_VERSION));
+  const contacts = [...attempts, ...hints];
+  if (contacts.length) return Math.max(...contacts.map(e => Date.parse(e.at))) + familiarWait;
 }
 
-function attemptsByGoal(attempts: StudyEvidence[]) {
- const byGoal=new Map<string,StudyEvidence[]>();
- for(const e of attempts){
-  if(!e.objectiveId)continue;
-  const goal=byGoal.get(e.objectiveId)??[];goal.push(e);byGoal.set(e.objectiveId,goal);
- }
- return byGoal;
-}
-
-function scheduledObjectiveReview(
- id: string,
- items: StudyEvidence[],
- history: readonly StudyEvidence[],
- chapter?: CheckChapter,
- progress = goalEvidence(items),
+/** All live routes use the policy of the *next* submission, including the first
+ * visit after an upgrade. Historical projection is only for replay comparisons. */
+function objectiveAccess<T extends CheckItem>(
+  id: string, projection: Projection, chapter?: {exercises: readonly T[]}, now?: number, historical = false,
 ) {
- const review = objectiveReview(items, progress);
- if (!review || !chapter) return {review};
-
- const checks = chapter.exercises.filter(e => e.objectiveId === id && e.mode === review.mode);
- if (!checks.length) return {review: undefined};
- const times = checks.map(e => familiarCheckAt(e, history));
- if (times.every(t => t !== undefined)) {
-  review.at = Math.max(review.at, Math.min(...times));
-  if (review.mode === 'control' && progress.readyAt !== undefined && progress.readyAt < review.at) {
-   const freshDelayed = chapter.exercises.some(e => e.objectiveId === id && e.mode === 'retention' && familiarCheckAt(e, history) === undefined);
-   if (freshDelayed) {
-    return {review, retentionFallback: {at: progress.readyAt, mode: 'retention' as const}};
-   }
+  const items = projection.byGoal.get(id) ?? [];
+  const progress = retentionSchedule(items, now, historical, projection.delayedAt);
+  const firstDelayed = firstFamilyReady(projection.delayed.get(id), projection.last);
+  const exercises = chapter?.exercises.filter(e => e.objectiveId === id) ?? [];
+  const availability = (item: T) => {
+    const last = projection.last.get(item.familyId);
+    const familiarAt = historical ? familiarCheckAt(item, projection.contacts, true)
+      : last === undefined ? undefined : last + familiarWait;
+    const readyAt = checkReadyAt(item.mode, progress.eligible.at(-1), progress.independent,
+      progress.readyAt, firstDelayed, item.mode === 'practice' ? undefined : familiarAt);
+    const role = item.mode !== 'practice' && readyAt !== undefined && readyAt <= (now ?? Infinity)
+      ? 'evidence' as const : 'training' as const;
+    return {item, familiarAt, readyAt, role};
+  };
+  const checks = exercises.filter(e => e.mode !== 'practice').map(availability);
+  const byMode = (mode: string) => checks.filter(c => c.item.mode === mode);
+  const firstTime = (mode: string) => Math.min(...byMode(mode).map(c => c.familiarAt ?? -Infinity));
+  const nominal = progress.review;
+  let review = nominal;
+  let retentionFallback: Progress['review'];
+  if (nominal && chapter) {
+    const first = !historical && nominal.mode === 'retention' ? firstDelayed : firstTime(nominal.mode);
+    review = first === Infinity ? undefined : {...nominal, at: Math.max(nominal.at, first)};
+    if (review?.mode === 'control' && first !== -Infinity && progress.readyAt !== undefined) {
+      const delayed = firstTime('retention');
+      const at = Math.max(progress.readyAt, delayed);
+      if (at < review.at && (!historical || delayed === -Infinity)) retentionFallback = {at, mode: 'retention'};
+    }
   }
- }
- return {review};
+  const delayedReadyAt = historical || progress.readyAt === undefined
+    ? progress.readyAt : Math.max(progress.readyAt, firstDelayed);
+  return {progress, items, checks, availability, review, retentionFallback, delayedReadyAt};
 }
 
-export function objectiveReviewSchedules(chapter: ObjectiveChapter & CheckChapter, history: readonly StudyEvidence[]) {
- const attempts = orderedAttempts(history, chapter.id);
- const byGoal = attemptsByGoal(attempts);
- return chapter.objectives.flatMap(({id}) => {
-  const items = byGoal.get(id);
-  if (!items) return [];
-  const progress = goalEvidence(items);
-  const {maintenanceAnchor} = progress;
-  const {review, retentionFallback} = scheduledObjectiveReview(id, items, history, chapter, progress);
-  if (!review) return [];
-  return [{
-   id,
-   review,
-   retentionFallback,
-   failed: progress.eligible.at(-1) === progress.lastFailed && progress.lastFailed !== undefined,
-   maintenanceAnchor,
-   evidence: progress.eligible,
-  }];
- });
+export function objectiveReviewSchedules(
+  chapter: ObjectiveChapter & CheckChapter, history: readonly StudyEvidence[], now?: number, historical = false,
+) {
+  const projection = chapterHistory(history, chapter.id, chapter);
+  return chapter.objectives.flatMap(({id}) => {
+    if (!projection.byGoal.has(id)) return [];
+    const {progress, review, retentionFallback, checks} = objectiveAccess(id, projection, chapter, now, historical);
+    if (!review) return [];
+    const controlAlternative = review.mode === 'retention' && checks.some(check =>
+      check.item.mode === 'control' && check.role === 'evidence');
+    return [{
+      id, review, retentionFallback,
+      failed: progress.eligible.at(-1) === progress.lastFailed && progress.lastFailed !== undefined,
+      maintenanceAnchor: progress.maintenanceAnchor,
+      evidence: progress.eligible,
+      ...(!historical && {nominal: progress.review, retentionDue: progress.readyAt, controlAlternative}),
+    }];
+  });
 }
 
-function firstReview(chapterId:string,history:readonly StudyEvidence[],chapter?:CheckChapter){
- const scheduled=[...attemptsByGoal(orderedAttempts(history,chapterId))].flatMap(([id,items])=>{
-  const {review,retentionFallback}=scheduledObjectiveReview(id,items,history,chapter);
-  if(retentionFallback)return [retentionFallback];
-  return review?[review]:[];
- });
- return scheduled.sort((a,b)=>a.at-b.at)[0];
+function firstReview(chapterId: string, history: readonly StudyEvidence[], chapter?: CheckChapter, now?: number, historical = false) {
+  const projection = chapterHistory(history, chapterId, chapter);
+  const scheduled = [...projection.byGoal.keys()].flatMap(id => {
+    const {review, retentionFallback} = objectiveAccess(id, projection, chapter, now, historical);
+    if (retentionFallback) return [retentionFallback];
+    return review ? [review] : [];
+  });
+  return scheduled.sort((a,b) => a.at - b.at)[0];
 }
 
-export function nextStudyReview(chapterId:string,history:readonly StudyEvidence[],chapter?:CheckChapter):string|undefined{
- const first=firstReview(chapterId,history,chapter);
- return first?new Date(first.at).toISOString():undefined;
+export function nextStudyReview(chapterId: string, history: readonly StudyEvidence[], chapter?: CheckChapter, now?: number, historical = false) {
+  const first = firstReview(chapterId, history, chapter, now, historical);
+  return first ? new Date(first.at).toISOString() : undefined;
 }
 
-export function studyReviewMode(chapterId:string,history:readonly StudyEvidence[],now=Date.now(),chapter?:CheckChapter):'practice'|'control'|'retention'{
- const review=firstReview(chapterId,history,chapter);
- return review?.mode==='retention'&&review.at>now?'practice':review?.mode??'control';
-}
-export function retentionReadyAt(chapterId:string,objectiveId:string,history:readonly StudyEvidence[]):number|undefined{
- return goalEvidence(orderedAttempts(history,chapterId).filter(e=>e.objectiveId===objectiveId)).readyAt;
+export function studyReviewMode(chapterId: string, history: readonly StudyEvidence[], now = Date.now(), chapter?: CheckChapter, historical = false) {
+  const review = firstReview(chapterId, history, chapter, now, historical);
+  return review?.mode === 'retention' && review.at > now ? 'practice' : review?.mode ?? 'control';
 }
 
-export function retentionSeries(chapter:DeepChapter,history:readonly StudyEvidence[],now=Date.now()){
- const relevant=orderedAttempts(history,chapter.id);
- const seen=new Set(relevant.map(e=>e.familyId));
- const result:DeepExercise[]=[];
- for(const objective of chapter.objectives){
-  const candidates=chapter.exercises.filter(e=>e.objectiveId===objective.id&&e.mode==='retention');
-  const ordinary=candidates.filter(e=>!e.recovery);
-  const latest=relevant.filter(e=>e.objectiveId===objective.id&&e.mode==='retention'&&(e.novel||e.reassessment)).at(-1);
-  const needsParallel=latest&&(latest.status!=='correct'||latest.assisted);
-  const fresh=candidates.filter(e=>!seen.has(e.familyId));
-  if(fresh.length)result.push((needsParallel&&fresh.find(e=>e.recovery))||fresh[0]);
-  else {
-   // Once this objective's whole pool has been seen, rotate across distinct
-   // families. Reading feedback or reopening the task restarts its cooldown.
-   const rest=chapter.exercises.filter(e=>e.objectiveId===objective.id&&['retention','control'].includes(e.mode));
-   const ordered=rest.filter(e=>seen.has(e.familyId)).map(e=>({item:e,available:familiarCheckAt(e,history)!}))
-    .sort((a,b)=>a.available-b.available);
-   const delayed=ordered.find(e=>e.item.mode==='retention');
-   const control=ordered.find(e=>e.item.mode==='control');
-   if(control&&delayed&&control.available<=now&&delayed.available<=now)result.push(control.item);
-   if(delayed)result.push(delayed.item);
-   else if(ordinary.length)result.push(ordinary[0]);
+export function retentionReadyAt(chapter: CheckChapter & {id: string}, objectiveId: string, history: readonly StudyEvidence[], now?: number, historical = false) {
+  return objectiveAccess(objectiveId, chapterHistory(history, chapter.id, chapter), chapter, now, historical).delayedReadyAt;
+}
+
+export function retentionAccess(chapter: DeepChapter, item: DeepExercise, history: readonly StudyEvidence[], now: number, explicitHelp = false) {
+  const access = objectiveAccess(item.objectiveId, chapterHistory(history, chapter.id, chapter), chapter, now);
+  const {familiarAt, readyAt, role} = access.availability(item);
+  const available = item.mode === 'practice' ? readyAt !== undefined && readyAt <= now : !explicitHelp && role === 'evidence';
+  return {readyAt, familiarAt, available, role: explicitHelp ? 'training' : role, retained: access.progress.retained};
+}
+
+export function controlSeries(chapter: DeepChapter, history: readonly StudyEvidence[], now = Date.now()) {
+  const projection = chapterHistory(history, chapter.id, chapter);
+  const ranks = new Map<string, number>();
+  for (const {id} of chapter.objectives) {
+    const {checks} = objectiveAccess(id, projection, chapter, now);
+    for (const {item, role, familiarAt} of checks) {
+      ranks.set(item.id, role !== 'evidence' ? 2 : familiarAt === undefined ? 0 : 1);
+    }
   }
- }
- return result;
+  return chapter.exercises.filter(item => item.mode === 'control').sort((a,b) => ranks.get(a.id)! - ranks.get(b.id)!);
+}
+
+export function retentionSeries(chapter: DeepChapter, history: readonly StudyEvidence[], now = Date.now(), historical = false) {
+  const projection = chapterHistory(history, chapter.id, chapter);
+  const result: DeepExercise[] = [];
+  for (const {id} of chapter.objectives) {
+    const {progress, items, checks} = objectiveAccess(id, projection, chapter, now, historical);
+    // The historical candidate list included unopened objectives, even in an
+    // empty or hint-only journal. It was never permission to submit a check.
+    if (!historical && (progress.readyAt === undefined || progress.readyAt > now)) continue;
+    const latest = items.findLast(e => e.mode === 'retention' && (e.novel || e.reassessment));
+    const needsParallel = latest && (latest.status !== 'correct' || latest.assisted);
+    const fresh = checks.filter(c => c.item.mode === 'retention' && c.familiarAt === undefined && (historical || c.role === 'evidence'))
+      .map(c => c.item);
+    if (fresh.length) {
+      result.push((needsParallel && fresh.find(e => e.recovery)) || fresh[0]);
+      continue;
+    }
+    const spaced = checks.filter(c => c.familiarAt !== undefined).sort((a,b) => a.familiarAt! - b.familiarAt!);
+    const delayed = spaced.find(c => c.item.mode === 'retention');
+    if (!delayed || (!historical && delayed.role !== 'evidence')) continue;
+    const control = spaced.find(c => c.item.mode === 'control');
+    if (control && control.familiarAt! <= now && delayed.familiarAt! <= now) result.push(control.item);
+    result.push(delayed.item);
+  }
+  return result;
 }

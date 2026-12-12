@@ -1,4 +1,5 @@
 import {coverageLink} from './coverage-material.ts';
+import {listeningHistory} from './listening-history.ts';
 import {validateStudyPayload as validateStudy} from './study-validation.ts';
 import type {DeepChapter,StudyEvidence} from './deep-types.ts';
 
@@ -14,9 +15,12 @@ export function validateStudyPayload(
 }
 
 export function listeningReceiptSummary(history: readonly StudyEvidence[], id: string) {
-  const receipt = history.find(entry => entry.id === id && entry.action === 'listening');
-  if (receipt?.score === undefined || receipt.total === undefined) return null;
-  return {score: receipt.score, total: receipt.total, assisted: receipt.assisted};
+  for (const {event, assisted} of listeningHistory(history)) {
+    if (event.id === id && event.score !== undefined && event.total !== undefined) {
+      return {score: event.score, total: event.total, assisted};
+    }
+  }
+  return null;
 }
 
-export {familiarCheckAt,nextStudyReview,objectiveProgress,objectiveReviewSchedules,retentionReadyAt,retentionSeries,studyReviewMode} from './deep-progress.ts';
+export {familiarCheckAt,nextStudyReview,objectiveProgress,objectiveReviewSchedules,retentionAccess,retentionReadyAt,retentionSeries,studyReviewMode} from './deep-progress.ts';

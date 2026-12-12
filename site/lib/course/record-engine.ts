@@ -4,6 +4,7 @@ import {grade,scheduleReview} from './engine.ts';
 import {hasRecentWordExposure} from './word-ui.ts';
 import {transferWritingRubric,type WritingCriteriaSchema} from './writing.ts';
 import {courseVersion} from './version.ts';
+import {followsExpiredTimer, MAX_CLOCK_SKEW} from './learning-event.ts';
 import {GRADING_RULES} from './grading-rules.ts';
 import {scheduleWordPractice,wordReviewKey} from './word-memory.ts';
 import {validateStudyPayload,type StudyValidationChapter} from './study-validation.ts';
@@ -54,17 +55,22 @@ function knownWord(v: unknown, c: GradingCatalog, s: Snapshot) {
  }
  return id;
 }
-export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,replay=false,contentRefreshed=false):LearningEvent{
+export function validateEvent(e:LearningEvent,c:GradingCatalog,s:Snapshot,context:boolean | 'receipt'=false,contentRefreshed=false):LearningEvent{
+ const replay = context === true;
  if(replay&&c.pendingOnly)throw new LazyCatalogReplayUnsupported();
  if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-zA-Z0-9_.:-]{1,100}$/.test(e.id))throw new Error('Некорректный ID события');
- if(!Number.isFinite(Date.parse(e.at))||Date.parse(e.at)>Date.now()+60000)throw new Error('Некорректная дата');
+ const limit = Date.now() + MAX_CLOCK_SKEW;
+ if(!Number.isFinite(Date.parse(e.at))||(Date.parse(e.at)>limit&&!followsExpiredTimer(e,s.exams,limit)))throw new Error('Некорректная дата');
  const p=e.payload;if(!p||typeof p!=='object'||Array.isArray(p))throw new Error('Некорректное событие');
  c.assertPreloaded?.([e]);
  const contentError=c.contentError??contentReferenceError;
  let q:Record<string,unknown>={};
  switch(e.type){
- case 'study':q=validateStudyPayload(p,c.studyChapters??new Map(),s.study,e.at,c.transferPrompt,contentError,replay);break;
- case 'exam':if(!c.examProfile)throw contentError('examProfile','Профиль экзамена недоступен');q=validateExamPayload(p,c.examPapers??new Map(),c.examProfile,s.exams,e.at,c.examProfiles,contentError);break;
+ case 'study':q=validateStudyPayload(p,c.studyChapters??new Map(),s.study,e.at,c.transferPrompt,contentError,context);break;
+ case 'exam':
+  if(!c.examProfile)throw contentError('examProfile','Профиль экзамена недоступен');
+  q=validateExamPayload(p,c.examPapers??new Map(),c.examProfile,s.exams,e.at,c.examProfiles,contentError,context,e.id);
+  break;
  case 'customCard':{
   const cardId=text(p.cardId,100);
   if(!/^custom\.[a-zA-Z0-9_.:-]+$/.test(cardId))throw new Error('Некорректный ID своей карточки');

@@ -44,7 +44,10 @@ test('LessonFlow renders its loading shell and the loaded run renders the first 
   assert.ok(lesson.includes(chapter.sections[0].title));
   assert.ok(lesson.includes('Полное объяснение'));
   assert.ok(lesson.includes('Дальше'));
-  assert.equal(lesson.match(/aria-label="Послушать"/g)?.length, 2);
+  assert.match(lesson, /Часть .*1.* из /);
+  const short = {...chapter, sections: [{...chapter.sections[0], body: ['Краткое правило.']}], exercises: []};
+  const compact = renderToString(createElement(LessonRun, {bundle: {...bundle, chapter: short}, learning, onClose: () => {}}));
+  assert.equal(compact.match(/aria-label="Послушать"/g)?.length, 2);
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
