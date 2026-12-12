@@ -871,7 +871,9 @@
             "bicicleta"
           ],
           "frames": [
-            "Povestitorul a decis să compare și {}."
+            "Povestitorul a decis să compare și {}.",
+            "A decis să ia în calcul și {}.",
+            "Povestitorul a decis să ia în calcul și {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Înainte mergeam zilnic pe jos la serviciu. Într-o dimineață am pierdut mult timp din cauza unui drum închis. Atunci am decis să compar și varianta cu bicicleta.»."
         }
@@ -2016,7 +2018,8 @@
             "două scaune"
           ],
           "frames": [
-            "A trebuit să aducă {}."
+            "A trebuit să aducă {}.",
+            "Am adus {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Înainte să vină musafirii, am pregătit masa. Între timp, sora mea suna rudele. După ce au ajuns toți, am constatat că lipseau două scaune și le-am adus.»."
         }
@@ -7679,7 +7682,8 @@
             "o șapcă"
           ],
           "frames": [
-            "Unul dintre copii a uitat {}."
+            "Unul dintre copii a uitat {}.",
+            "Unul dintre copii și-a uitat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Copiii își făceau singuri ghiozdanele, dar eu le pregăteam apa. Unul dintre ei și-a uitat șapca. Nu am luat-o pe a surorii lui; am căutat șapca potrivită.»."
         }
@@ -8749,7 +8753,8 @@
             "în mașină"
           ],
           "frames": [
-            "Nu trebuia să lase documentele {}."
+            "Nu trebuia să lase documentele {}.",
+            "Documentele nu trebuiau lăsate {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Documentele le-am pus într-un dosar. Prietenului i-am spus să le verifice, apoi să mi le aducă. Nu trebuia să le lase în mașină, pentru că aveam nevoie de ele.»."
         }
@@ -11990,7 +11995,8 @@
             "două persoane"
           ],
           "frames": [
-            "În total, {} vor citi raportul."
+            "În total, {} vor citi raportul.",
+            "{} vor citi raportul."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Raportul va fi citit de două persoane. Observațiile sunt adunate într-un singur fișier. Eu trebuie să explic diferența dintre varianta propusă și cea care a fost deja aprobată.»."
         }
@@ -19785,7 +19791,8 @@
             "doi participanți"
           ],
           "frames": [
-            "În total, {} au găsit intrarea fără ajutor."
+            "În total, {} au găsit intrarea fără ajutor.",
+            "{} au găsit intrarea fără ajutor."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am propus o hartă mai clară pentru a reduce confuzia. După test, doi participanți au găsit intrarea fără ajutor. Am raportat acest rezultat, nu o promisiune despre toți vizitatorii.»."
         }
@@ -27815,7 +27822,8 @@
             "30"
           ],
           "frames": [
-            "Operatorul a spus {}."
+            "Operatorul a spus {}.",
+            "Operatorul a repetat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Am înțeles mesajul, dar nu am auzit clar numărul. Am cerut să mi se repete doar numărul. Operatorul a spus treizeci, iar eu am confirmat că am înțeles, fără să ghicesc.»."
         }
@@ -31247,7 +31255,8 @@
             "două conversații"
           ],
           "frames": [
-            "Am descris {}."
+            "Am descris {}.",
+            "Autorul a descris {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «În proiectul meu am descris o lună de învățare și două conversații noi. Nu am spus că vorbesc fără greșeli. Am arătat ce pot face și ce întrebări încă mă blochează.»."
         }

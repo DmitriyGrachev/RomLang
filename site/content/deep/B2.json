@@ -1049,7 +1049,7 @@
         },
         {
           "prompt": "Unde era registrul?",
-          "frames": ["Registrul era {}."],
+          "frames": ["Registrul era {}.", "Registrul se afla {}."],
           "answers": [
             "în sala de ședințe"
           ],
@@ -1082,7 +1082,8 @@
             "doi ani"
           ],
           "frames": [
-            "Mara lucrase {} în atelier."
+            "Mara lucrase {} în atelier.",
+            "Mara lucrase în atelier {}."
           ],
           "explanation": "Основание в тексте: lucrase doi ani"
         },
@@ -1102,7 +1103,8 @@
             "fotografii"
           ],
           "frames": [
-            "Mara adusese {} la interviu."
+            "Mara adusese {} la interviu.",
+            "Adusese {} la interviu."
           ],
           "explanation": "Основание в тексте: adusese fotografii făcute înainte, în timpul și după intervenție"
         },
@@ -2485,7 +2487,8 @@
             "avansul"
           ],
           "frames": [
-            "Puteau pierde {}."
+            "Puteau pierde {}.",
+            "Puteau pierde posibilitatea de a recupera {}."
           ],
           "explanation": "Основание в тексте: posibilitatea de a recupera avansul"
         },
@@ -2506,7 +2509,8 @@
             "joi, la prânz"
           ],
           "frames": [
-            "Confirmarea se cere până {}."
+            "Confirmarea se cere până {}.",
+            "Confirmarea transportului se cere până {}."
           ],
           "explanation": "Основание в новом фрагменте: Am adăugat în procedură și un termen pentru confirmarea transportului: joi, la prânz. Dacă răspunsul nu vine până atunci, organizatorul trebuie să prezinte alternativa. Astfel, grupul poate decide înainte să expire posibilitatea recuperării avansului."
         }
@@ -3867,7 +3871,8 @@
             "sala mare"
           ],
           "frames": [
-            "Urma să fie renovată {}."
+            "Urma să fie renovată {}.",
+            "{} urma să fie renovată."
           ],
           "explanation": "Основание в тексте: sala mare urma să fie renovată"
         },
@@ -5358,7 +5363,8 @@
             "podul"
           ],
           "frames": [
-            "Fusese reparat {}."
+            "Fusese reparat {}.",
+            "{} fusese reparat."
           ],
           "explanation": "Основание в тексте: podul fusese reparat"
         },
@@ -6784,7 +6790,8 @@
             "planul"
           ],
           "frames": [
-            "Irina trimite astăzi {}."
+            "Irina trimite astăzi {}.",
+            "Irina trimite {} astăzi."
           ],
           "explanation": "Основание в тексте: Planul vi-l trimit astăzi"
         },
@@ -6795,7 +6802,8 @@
             "prețurile materialelor"
           ],
           "frames": [
-            "Irina verifică {}."
+            "Irina verifică {}.",
+            "Verifică {}."
           ],
           "explanation": "Основание в тексте: după ce verific prețurile"
         },
@@ -8304,7 +8312,8 @@
             "în arhivă"
           ],
           "frames": [
-            "Versiunea veche urma să fie mutată {}."
+            "Versiunea veche urma să fie mutată {}.",
+            "Colega a propus să mute versiunea veche {}."
           ],
           "explanation": "Основание в новом фрагменте: Contabila a întrebat dacă cele două anexe erau versiunile finale. Sorin a deschis fișierele și a comparat data înscrisă în antet cu data din registru. Una dintre anexe avea un tabel corectat, deși numele fișierului rămăsese identic. Colega a propus să păstreze numai documentul mai nou în dosarul pentru ședință, iar pe cel vechi să îl mute în arhivă. Sorin a notat modificarea, ca să nu pară că un fișier dispăruse. În mesajul de confirmare a folosit din nou numele complet al anexei. Formula scurtă ar fi fost corectă gramatical, dar nu ar fi arătat care dintre cele două versiuni fusese verificată efectiv."
         }
@@ -9871,7 +9880,7 @@
             "masa de lângă fereastră"
           ],
           "frames": [
-            "Reperul este {}."
+            "Regizorul a indicat {}."
           ],
           "explanation": "Основание в новом фрагменте: Colaboratoarea a întrebat dacă masa din dreapta înseamnă dreapta publicului sau dreapta actorilor. Regizorul și-a dat seama că instrucțiunea rămăsese ambiguă, deși formula de politețe era corectă. A arătat masa aflată lângă fereastră și a adăugat acest reper pe fișa de recuzită. Echipa a lipit apoi o etichetă pe cutia fotografiilor, indicând scena în care sunt folosite. Un actor a propus să aducă toate obiectele de la început, ca să economisească timp. Propunerea a fost respinsă pentru că spațiul era mic și obiectele altor scene puteau fi încurcate. Fotografiile au rămas în cutie până după pauză, conform cererii inițiale."
         }
@@ -14078,7 +14087,8 @@
             "două"
           ],
           "frames": [
-            "Sprijinul depinde de {} organizații."
+            "Proiectul depinde de sprijinul a {} organizații.",
+            "Proiectul depinde de {} organizații."
           ],
           "explanation": "Основание в тексте: a două organizații"
         },
@@ -14098,7 +14108,7 @@
             "responsabilitățile"
           ],
           "frames": [
-            "Trebuie confirmate {}."
+            "Partenerii trebuie să confirme că {} sunt descrise corect."
           ],
           "explanation": "Основание в тексте: responsabilitățile sunt descrise corect"
         },
@@ -15524,7 +15534,8 @@
             "telefonul"
           ],
           "frames": [
-            "A sunat {}."
+            "A sunat {}.",
+            "{} a sunat."
           ],
           "explanation": "Основание в тексте: telefonul a sunat"
         },
@@ -15568,7 +15579,8 @@
             "să fie testate"
           ],
           "frames": [
-            "Aparatele trebuie mai întâi {}."
+            "Aparatele trebuie mai întâi {}.",
+            "Mai întâi trebuie {} aparatele."
           ],
           "explanation": "Основание в тексте: mai întâi testate"
         },
@@ -18438,7 +18450,8 @@
             "impactul transportului"
           ],
           "frames": [
-            "Nu este calculat {}."
+            "Nu este calculat {}.",
+            "{} nu este calculat."
           ],
           "explanation": "Основание в тексте: impactul transportului rămâne necalculat"
         },
@@ -19776,7 +19789,8 @@
             "luni"
           ],
           "frames": [
-            "Discutau despre ziua de {}."
+            "Discutau despre ziua de {}.",
+            "Discutau despre {}."
           ],
           "explanation": "Основание в тексте: începe luni"
         },
@@ -19819,7 +19833,8 @@
             "o respingere totală"
           ],
           "frames": [
-            "În rezumat apăruse {}."
+            "În rezumat apăruse {}.",
+            "În rezumat apăruse din greșeală {}."
           ],
           "explanation": "Основание в тексте: o respingere totală"
         },
@@ -21242,7 +21257,8 @@
             "nu"
           ],
           "frames": [
-            "Acum {} este necesar alt bilet."
+            "Acum {} este necesar alt bilet.",
+            "{} este necesar alt bilet acum."
           ],
           "explanation": "Основание в тексте: nu este necesar deocamdată"
         },
@@ -21252,9 +21268,7 @@
             "joi seara",
             "până joi seara"
           ],
-          "frames": [
-            "Confirmarea era așteptată {}."
-          ],
+          "format": "short",
           "explanation": "Основание в новом фрагменте: Confirmarea pentru zona cu acces posibil restricționat urma să vină până joi seara. Ghida a indicat acest termen în mesaj, ca participanții să nu o contacteze repetat în fiecare dimineață. A explicat și că ruta mai lungă are o pauză suplimentară lângă o cafenea, lucru util pentru cei care merg mai încet. Un participant prefera totuși traseul scurt, deoarece trebuia să plece devreme. Ghida a păstrat această preferință în listă, fără să o transforme în decizia grupului. După primirea răspunsului va trimite un singur plan, în care apar durata, punctele de întâlnire și varianta de rezervă. Până atunci, biletele existente rămân neschimbate."
         }
       ]
@@ -25616,7 +25630,9 @@
             "pronumele acesta",
             "acesta"
           ],
-          "format": "short",
+          "frames": [
+            "{} era ambiguu."
+          ],
           "explanation": "Основание в тексте: acesta va fi amânat"
         },
         {
@@ -25657,7 +25673,8 @@
             "accesibilitatea"
           ],
           "frames": [
-            "{} nu fusese evaluată."
+            "{} nu fusese evaluată.",
+            "Nu fusese evaluată {}."
           ],
           "explanation": "Основание в тексте: Accesibilitatea încă nu am evaluat-o"
         },
@@ -27112,7 +27129,8 @@
             "două săptămâni"
           ],
           "frames": [
-            "Vor colecta cereri timp de {}."
+            "Cititoarea propune colectarea cererilor timp de {}.",
+            "S-a propus colectarea cererilor timp de {}."
           ],
           "explanation": "Основание в тексте: două săptămâni"
         },
@@ -30061,7 +30079,8 @@
             "zece minute"
           ],
           "frames": [
-            "Irina întârzie cu {}."
+            "Irina întârzie cu {}.",
+            "Irina întârzie {}."
           ],
           "explanation": "Основание в тексте: zece minute"
         },
@@ -32886,7 +32905,8 @@
             "opt"
           ],
           "frames": [
-            "{} pagini sunt urgente."
+            "{} pagini sunt urgente.",
+            "Primele {} pagini sunt urgente."
           ],
           "explanation": "Основание в тексте: primele opt"
         },
@@ -32926,7 +32946,8 @@
             "treizeci de zile"
           ],
           "frames": [
-            "Are {} pentru alegere."
+            "Are {} pentru alegere.",
+            "Are {} la dispoziție pentru a alege."
           ],
           "explanation": "Основание в тексте: treizeci de zile"
         },
@@ -34401,7 +34422,8 @@
             "până luni"
           ],
           "frames": [
-            "Cere răspuns {}."
+            "Cere răspuns {}.",
+            "Cere un răspuns {}."
           ],
           "explanation": "Основание в тексте: până luni"
         },
@@ -35951,7 +35973,8 @@
             "siguranța"
           ],
           "frames": [
-            "Criteriul central devine {}."
+            "Criteriul central devine {}.",
+            "{} devine criteriul central."
           ],
           "explanation": "Основание в тексте: siguranța drept criteriu central"
         },
@@ -37567,7 +37590,8 @@
             "o persoană de contact"
           ],
           "frames": [
-            "Mediatoarea propune {}."
+            "Mediatoarea propune {}.",
+            "Propune {}."
           ],
           "explanation": "Основание в тексте: o persoană de contact"
         },
@@ -40582,7 +40606,8 @@
             "a organiza"
           ],
           "frames": [
-            "Pornesc de la verbul „{}”."
+            "Pornesc de la verbul „{}”.",
+            "Pornesc de la „{}”."
           ],
           "explanation": "Основание в тексте: Din a organiza"
         },
@@ -40624,7 +40649,7 @@
             "fișierul"
           ],
           "frames": [
-            "{} nu poate fi deschis."
+            "{} nu poate fi deschis cu programele obișnuite."
           ],
           "explanation": "Основание в тексте: fișierul nu poate fi deschis"
         },
@@ -42109,7 +42134,8 @@
             "termenul"
           ],
           "frames": [
-            "Fusese respectat {}."
+            "Fusese respectat {}.",
+            "{} fusese respectat."
           ],
           "explanation": "Основание в тексте: termenul a fost respectat"
         },
@@ -46507,7 +46533,8 @@
             "numărul de utilizatori seara"
           ],
           "frames": [
-            "Nu a fost estimat {}."
+            "Nu a fost estimat {}.",
+            "Lipsește o estimare privind {}."
           ],
           "explanation": "Основание в тексте: numărului de utilizatori seara"
         },
@@ -46527,7 +46554,7 @@
             "dimineața și seara"
           ],
           "frames": [
-            "Vizitele vor fi numărate separat {}."
+            "Grupul a propus ca vizitele să fie numărate separat {}."
           ],
           "explanation": "Основание в новом фрагменте: Pentru testul de o lună, grupul a propus să fie numărate separat vizitele de dimineață și cele de seară. Nu toate intrările vor reprezenta utilizatori diferiți, așa că raportul va păstra această limită. Colegul preocupat de buget a întrebat ce se întâmplă dacă participarea este mică în primele zile. Cursanții au explicat că nu ar încheia testul după o singură seară și că ar verifica și modul în care a fost anunțat. Nu au promis că cererea va crește sigur. În autoevaluare, fiecare a legat o dificultate de un moment precis: o referință neclară, un argument fără exemplu sau o întrebare la care nu a răspuns direct. Următoarea sarcină va verifica aceleași mecanisme într-o situație diferită."
         }

@@ -8826,7 +8826,9 @@
             "2",
             "2 scaune"
           ],
-          "format": "short",
+          "frames": [
+              "Paul are {}."
+            ],
           "explanation": "Două scaune noi."
         }
       ]
@@ -17578,7 +17580,9 @@
             "2",
             "2 scaune"
           ],
-          "format": "short",
+          "frames": [
+              "Lângă ușă sunt {}."
+            ],
           "explanation": "Два стула."
         },
         {
@@ -20113,7 +20117,9 @@
             "2",
             "2 kg"
           ],
-          "format": "short",
+          "frames": [
+              "Ana cere {}."
+            ],
           "explanation": "Количество явно дано."
         },
         {
@@ -20148,7 +20154,9 @@
             "6",
             "6 pahare"
           ],
-          "format": "short",
+          "frames": [
+              "Paul are nevoie de {}."
+            ],
           "explanation": "Список содержит шесть."
         },
         {
@@ -20160,7 +20168,9 @@
             "2",
             "2 sticle"
           ],
-          "format": "short",
+          "frames": [
+              "Paul ia {}."
+            ],
           "explanation": "Две бутылки."
         },
         {
@@ -22655,7 +22665,9 @@
             "4",
             "4 scaune"
           ],
-          "format": "short",
+          "frames": [
+              "În set sunt {}."
+            ],
           "explanation": "Ответ продавца."
         },
         {
@@ -26698,7 +26710,8 @@
           ],
           "frames": [
               "Irina va veni {}.",
-              "Ea va veni {}."
+              "Ea va veni {}.",
+              "Irina o să vină {}."
             ],
           "explanation": "Её время."
         },

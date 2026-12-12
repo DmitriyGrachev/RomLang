@@ -2945,7 +2945,8 @@
             "cafeaua"
           ],
           "frames": [
-            "Nu îmi place să beau {} târziu."
+            "Nu îmi place să beau {} târziu.",
+            "Nu îi place să bea {} târziu."
           ],
           "explanation": "Сверьте ответ с фрагментом: «Îmi place ceaiul seara și nu îmi place să beau cafea târziu.»"
         },
@@ -2976,7 +2977,8 @@
             "un ceai"
           ],
           "frames": [
-            "Prietenii mi-au oferit {}."
+            "Prietenii mi-au oferit {}.",
+            "Prietenii i-au oferit {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Prietenii mi-au oferit ceai, nu cafea. Îmi place ceaiul seara și nu îmi place să beau cafea târziu. Doi prieteni au ales apă, pentru că le era sete.»."
         }
@@ -3988,7 +3990,8 @@
           ],
           "frames": [
             "Pe ghid îl chema {}.",
-            "Ghidul se numea {}."
+            "Ghidul se numea {}.",
+            "Pe ghid îl cheamă {}."
           ],
           "explanation": "Сверьте ответ с фрагментом: «Pe ghid îl chema Mihai și purta o geacă verde.»"
         },
@@ -12020,7 +12023,8 @@
             "nu"
           ],
           "frames": [
-            "{} trebuie să aleagă aceeași activitate."
+            "{} trebuie să aleagă aceeași activitate.",
+            "{} trebuie să aleagă neapărat aceeași activitate."
           ],
           "explanation": "Сверьте ответ с фрагментом: «La atelier vreau să învăț să desenez, iar Ana vrea să facă fotografii. Organizatorul ne-a spus să alegem fiecare o activitate. Nu trebuie să alegem neapărat aceeași variantă.»"
         },
@@ -12055,7 +12059,9 @@
             "să confirme vizita",
             "confirmarea vizitei"
           ],
-          "format": "short",
+          "frames": [
+            "Sarcina lui Dan era {}."
+          ],
           "explanation": "Сверьте ответ с фрагментом: «Eu trebuie să aleg jocul, iar Dan să confirme vizita.»"
         },
         {
@@ -15313,7 +15319,10 @@
             "să schimbe data",
             "schimbarea datei"
           ],
-          "format": "short",
+          "frames": [
+            "Povestitorul voia {}.",
+            "Voia {}."
+          ],
           "explanation": "Рассказчик просит перенести визит, а не отменить его."
         }
       ],
@@ -16355,7 +16364,9 @@
           "answers": [
             "câteva"
           ],
-          "format": "short",
+          "frames": [
+            "Cuvântul a fost „{}”."
+          ],
           "explanation": "Сверьте ответ с фрагментом: «Pentru excursie am ales trei sticle de apă și câteva mere.»"
         },
         {
@@ -16366,7 +16377,8 @@
             "șase mere"
           ],
           "frames": [
-            "Erau {}."
+            "Erau {}.",
+            "Am luat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Pentru excursie am ales trei sticle de apă și câteva mere. Un coleg a întrebat câte mere sunt. Le-am numărat: erau șase, suficiente pentru grupul nostru mic.»."
         }
@@ -19369,7 +19381,8 @@
           ],
           "frames": [
             "Vorbim {} despre ce mai trebuie făcut.",
-            "{} vorbim despre ce mai trebuie făcut."
+            "{} vorbim despre ce mai trebuie făcut.",
+            "Ei vorbesc {} despre ce mai trebuie făcut."
           ],
           "explanation": "Сверьте ответ с фрагментом: «Seara vorbim despre ce mai trebuie făcut.»"
         },
@@ -20447,9 +20460,7 @@
             "prima",
             "prima cameră"
           ],
-          "frames": [
-            "{} era mai mare."
-          ],
+          "format": "short",
           "explanation": "Сверьте ответ с фрагментом: «Am ales camera care are balcon. Camera pe care a arătat-o prima dată recepționerul era mai mare, dar nu avea balcon. Pentru mine, balconul conta mai mult decât mărimea.»"
         },
         {
@@ -21737,7 +21748,9 @@
             "un mesaj",
             "1"
           ],
-          "format": "short",
+          "frames": [
+            "Am trimis {}."
+          ],
           "explanation": "Сверьте ответ с фрагментом: «Am arătat ce informație trebuia confirmată și am scris un mesaj cu datele importante.»"
         },
         {
@@ -22808,7 +22821,8 @@
           ],
           "frames": [
             "Am cumpărat {}.",
-            "Povestitorul a cumpărat {}."
+            "Povestitorul a cumpărat {}.",
+            "A cumpărat {}."
           ],
           "explanation": "Эта деталь прямо сообщается в индивидуальном фрагменте записи: «Mai întâi am verificat peronul, apoi am cumpărat apă. Când m-am întors, trenul era deja acolo. Am urcat fără grabă și am găsit locul de lângă geam.»."
         }
@@ -25027,7 +25041,8 @@
             "1 oră"
           ],
           "frames": [
-            "Am lucrat la exercițiu {}."
+            "Am lucrat la exercițiu {}.",
+            "A lucrat la exercițiu {}."
           ],
           "explanation": "Сверьте ответ с фрагментом: «Am lucrat la exercițiu timp de o oră.»"
         },
@@ -27167,7 +27182,8 @@
             "o poză"
           ],
           "frames": [
-            "I-am trimis proprietarului {}."
+            "I-am trimis proprietarului {}.",
+            "I-a trimis proprietarului {}."
           ],
           "explanation": "Сверьте ответ с фрагментом: «Am trimis o fotografie proprietarului și i-am scris ce am observat.»"
         },
@@ -27178,7 +27194,8 @@
             "ora vizitei"
           ],
           "frames": [
-            "Proprietarul va stabili {} cu tehnicianul."
+            "Proprietarul va stabili {} cu tehnicianul.",
+            "Proprietarul a spus că va stabili {} cu tehnicianul."
           ],
           "explanation": "Сверьте ответ с фрагментом: «Mi-a răspuns că va vorbi cu tehnicianul ca să stabilească ora vizitei.»"
         },
@@ -27230,7 +27247,8 @@
             "administratorului"
           ],
           "frames": [
-            "I-am spus {} că ușa nu se închide ușor."
+            "I-am spus {} că ușa nu se închide ușor.",
+            "I-au spus {} că ușa nu se închide ușor."
           ],
           "explanation": "Жильцы сообщили о двери администратору, который записал детали."
         }
@@ -28261,7 +28279,9 @@
             "1",
             "o singură persoană"
           ],
-          "format": "short",
+          "frames": [
+            "Rezervarea era pentru {}."
+          ],
           "explanation": "Сверьте ответ с фрагментом: «Rezervarea mea era pentru o singură persoană. Vreau să schimb ziua, nu numărul de persoane. Am cerut să primesc în scris noua dată înainte să cumpăr alt bilet.»"
         },
         {
@@ -30507,7 +30527,8 @@
             "lista"
           ],
           "frames": [
-            "Am primit {}."
+            "Am primit {}.",
+            "A primit {}."
           ],
           "explanation": "Сверьте ответ с фрагментом: «Am primit lista pentru curs, dar nu știam dacă trebuie să aduc toate materialele din prima zi.»"
         },
