@@ -48,8 +48,10 @@ function coverage(files) {
   return found.size;
 }
 const before = coverage(initial);
-console.log({initial: size(initial), later: size(later), total: size(total), dynamic, before, markers: markers.size});
+const delayed = coverage(later);
+console.log({initial: size(initial), later: size(later), total: size(total), dynamic, before, delayed, markers: markers.size});
 if (!process.argv.includes('--baseline')) {
+  assert.equal(delayed, markers.size, 'sync needs all transfer prompts');
   assert.equal(before, 0, 'coverage should not block first render');
   assert.ok(size(initial).gzip < 306478, 'entry must stay below the e813480 baseline');
 }
