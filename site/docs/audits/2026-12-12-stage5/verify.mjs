@@ -65,8 +65,8 @@ for (const chapter of deepChapters) {
   report.push({id: chapter.id, revision: currentPracticeRevision(chapter), ...counts});
 }
 assert.equal(unchanged, 3946);
-assert.equal(report.length, stageFiveEditions.size + 2);
-assert.equal(deepChapters.length, 126);
+assert.equal(report.length, stageFiveEditions.size + 3);
+assert.equal(deepChapters.length, 127);
 console.table(report);
 const totals = Object.fromEntries(['practice', 'control', 'retention', 'reserve']
   .map(k => [k, report.reduce((n, row) => n + row[k], 0)]));

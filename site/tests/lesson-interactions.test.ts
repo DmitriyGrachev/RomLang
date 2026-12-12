@@ -1469,7 +1469,7 @@ test('the B2.12 lesson resumes the typed draft at step four from the 60bc5af bun
 
 test('only verified bundles in the same account inherit drafts and keep repairs after the extended queue', async () => {
   assert.equal(stageFourEditions.size, 14);
-  assert.ok(stageFiveEditions.size > 0);
+  assert.equal(stageFiveEditions.size, 37);
   for (const [id, [hash, length]] of lessonEditions) {
     const values = storage();
     const bundle = await loadChapter(id);

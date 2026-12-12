@@ -119,7 +119,7 @@ for (const policy of [2, 3] as const) test(`new delayed families cannot admit an
     }
   }
   if (policy === 2) assert.equal(affected, 19);
-  else assert.ok(affected > 0);
+  else assert.equal(affected, 52);
 });
 
 function answer(events: LearningEvent[], suffix: string, at: string, wrong = false) {

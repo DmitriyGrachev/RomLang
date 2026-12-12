@@ -106,7 +106,7 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
     let extended = false;
     for (const step of buildLessonSteps(chapter, [], publishedCoverage)) {
       ids.push(step.id);
-      if (chapter.id !== 'G.A2.30' && chapter.id !== 'G.B1.30'
+      if (chapter.sinceSchedulePolicy !== 4
         && (step.kind === 'theory' || (step.exercise.sinceSchedulePolicy ?? 1) < 4)) stageFour.push(step.id);
       if (existing) {
         if (added(step.id)) extended = true;

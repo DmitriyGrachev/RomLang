@@ -94,7 +94,7 @@ for (const [revision, rules] of [['6476988', undefined], ['fb2326e', 4]] as cons
   });
 }
 
-for (const chapterId of ['G.A2.29', 'G.B1.29', 'G.B2.33', 'G.B2.34', 'G.A2.30', 'G.B1.30'])
+for (const chapterId of ['G.A2.29', 'G.B1.29', 'G.B2.33', 'G.B2.34', 'G.A2.30', 'G.B1.30', 'G.B2.35'])
 test(`${chapterId} was added after both snapshots and has no archived work or valid historical keys`, () => {
   const chapter = deepChapterMap.get(chapterId)!;
   const server = serverCatalog().studyChapters.get(chapterId)!;
