@@ -167,16 +167,16 @@
   "G.A2.02": [
     "Замени biletele местоимением. [Le] cumpăr azi.",
     "Заполни позицию местоимения для carte. Vreau să [o] citesc.",
-    "«Mara caută cheia și o găsește.» К чему относится o? Выпиши слово. [cheia]"
+    "Paul găsește o umbrelă și două mănuși. Замените только перчатки местоимением. [Le] pune în geantă."
   ],
   "G.A2.03": [
     "Назови получателя во множественном числе. Copiilor [le] dau apă.",
-    "Выбери place или plac. Lui Mihai îi [plac] plimbările.",
+    "Дополните отзыв формой a plăcea. Lui Sorin îi [plac] deserturile cu mere.",
     "Укажи ощущение говорящих одним местоимением. [Ne] este sete."
   ],
   "G.A2.04": [
     "Укажи прямое дополнение с именем. Îl aștept [pe] Dinu.",
-    "«Pe Radu îl vede Ioana.» Кто видит? [Ioana]",
+    "Ведущая представляет гостей. Спросите, кого она представляет, без выбора из списка. [Pe cine] prezintă moderatoarea?",
     "Подставь местоимение. Pe Oana [o] cunosc."
   ],
   "G.A2.05": [
@@ -207,7 +207,7 @@
   "G.A2.10": [
     "Поставь a dormi в imperfect. Când ai intrat, eu [dormeam].",
     "Передай прежнюю привычку, a merge в imperfect. În fiecare vară, bunica [mergea] la munte.",
-    "Поставь фоновый глагол в imperfect. Când a sunat telefonul, eu [scriam] o scrisoare. Глагол: a scrie."
+    "Вставьте фоновую форму a scrie. Eu [scriam] un raport când s-a stins lumina."
   ],
   "G.A2.11": [
     "Будущее с o să, глагол a veni. Voi o să [veniți] la ședință.",
@@ -217,26 +217,26 @@
   "G.A2.12": [
     "Сохрани исполнителя. Eu te rog pe tine să [trimiți] mesajul. Глагол: a trimite.",
     "Глагол a fi после să. Sper ca voi să [fiți] acolo.",
-    "Отрицается уход. Îi cer să [nu] plece."
+    "Попросите коллег не открывать коробку. Дополните просьбу отрицательной конструкцией с a deschide. Vă rog [să nu deschideți] cutia."
   ],
   "G.A2.13": [
-    "Прикажи одному другу открыть окно, a deschide. [Deschide] geamul!",
-    "Запрет для tu, a intra. Nu [intra] acum!",
+    "Попросите друга открыть посылку. Превратите Tu deschizi coletul в команду. [Deschide] coletul!",
+    "Запретите другу входить. Превратите Intră в запрет целиком. [Nu intra] în garaj!",
     "Обратись вежливо, a aștepta. [Așteptați] puțin, vă rog!"
   ],
   "G.A2.14": [
-    "Укажи местоимение вежливого обращения. [Vă] rog să confirmați ora.",
+    "Обратитесь к директору на «вы». [Vă] rog să citiți anunțul.",
     "Заверши вежливую просьбу глаголом a ajuta. Ați putea să mă [ajutați] cu formularul?",
     "Предложи альтернативу после отказа. Astăzi nu pot, [dar|însă] pot joi."
   ],
   "G.A2.15": [
     "Поставь вопрос о числе женщин. [Câte] studente vin?",
-    "Свяжи меру и продукт. O sticlă [de] apă.",
+    "Запишите «два литра» словами со связующим предлогом. Pentru clătite cumpăr [doi litri de] lapte.",
     "Согласуй «несколько» с существительным. [Câteva] întrebări au rămas."
   ],
   "G.A2.16": [
     "Добавь отрицание. Nimeni [nu] lipsește.",
-    "Заполни значением «кто-то». [Cineva] bate la ușă.",
+    "Участник неизвестен. Дополните фразу местоимением «кто-то». [Cineva] a lăsat un fular pe bancă.",
     "Значение «больше не». Nu [mai] locuim aici."
   ],
   "G.A2.17": [
@@ -257,15 +257,15 @@
   "G.A2.20": [
     "Укажи союз после знания факта. Știu [că] mâine vii.",
     "Поставь союз косвенного общего вопроса. Nu știu [dacă] trenul oprește.",
-    "Впиши когда. Te sun [când] ajung la hotel."
+    "Вставьте слово «когда» в вопрос о времени. Știi [când] se termină filmul?"
   ],
   "G.A2.21": [
-    "Какое слово в «Mai întâi sună, apoi intră» обозначает второй шаг? [apoi]",
-    "Свяжи действия значением «после того как». [După ce] am plătit, am ieșit.",
+    "Первый шаг уже сделан. Добавьте одно наречие со значением «затем». Mai întâi am citit rețeta, [apoi] am pregătit legumele.",
+    "Свяжите события двумя словами со значением «после того как». [După ce] am închis magazinul, am dus cheia acasă.",
     "На фоне одного события происходит другое. În timp ce noi [așteptam], s-a deschis ușa. Глагол: a aștepta."
   ],
   "G.A2.22": [
-    "Закончи сравнение. Trenul este mai rapid [decât|ca] autobuzul.",
+    "Уточните, что билет на автобус дешевле билета на поезд. Добавьте показатель сравнения и форму ieftin. Biletul de autobuz este [mai ieftin] decât cel de tren.",
     "Равенство. Sala mică este la fel [de] luminoasă.",
     "Согласуй показатель превосходной степени. [Cele] mai clare indicații sunt aici."
   ],
@@ -280,13 +280,13 @@
     "Допиши предлог объекта страха. Se teme [de] întuneric."
   ],
   "G.A2.25": [
-    "Сообщи наблюдение без диагноза. Când apăs butonul, ecranul nu se [aprinde]. Глагол: a se aprinde.",
+    "Сообщите, что после замены батарейки экран по-прежнему не включается. Дайте отрицательную форму a se aprinde в настоящем времени. După schimbarea bateriei, ecranul tot [nu se aprinde].",
     "Укажи завершённую проверку. Am [verificat] priza. Глагол: a verifica.",
     "Уточни следующий шаг. Ce [trebuie] să fac acum? Смысл: что нужно сделать?"
   ],
   "G.A2.26": [
-    "«Linia 7 pleacă acum de la peronul 4.» Что изменилось по тексту — линия или платформа? Ответь linia или peronul. [peronul]",
-    "«Trenul pleacă după sosirea autobuzului.» Что прибывает первым? Напиши существительное с артиклем. [autobuzul]",
+    "Раньше поезд отправлялся с первого пути, теперь со второго. Назовите изменившийся параметр словом linie с артиклем. S-a schimbat [linia].",
+    "Самолёт уже приземлился, автобус ещё в пути. Назовите первый прибывший транспорт словом avion с артиклем. A sosit mai întâi [avionul].",
     "Уточни альтернативу, вставив «другой». Există [alt|un alt] autobuz spre centru?"
   ],
   "G.A2.27": [
@@ -296,8 +296,8 @@
   ],
   "G.A2.28": [
     "Обозначь адресата. Trimit cererea [către] secretariat. Используй предлог со значением «в адрес».",
-    "«Cererea este în curs de verificare.» Уже одобрена или проверяется? Выпиши A для aprobată или V для verificată în prezent. [V]",
-    "Попроси подтвердить получение. Vă rog să [confirmați] primirea. Глагол: a confirma."
+    "Вы ждёте письмо. Сообщите, что оно пока не пришло. Нужна отрицательная форма a sosi в perfect compus. Scrisoarea [nu a sosit/n-a sosit] încă.",
+    "Попросите сотрудника сообщить срок. Используйте a comunica после să в вежливой форме. Vă rog să [comunicați] termenul exact."
   ],
   "G.B1.01": [
     "Поставь a ninge в imperfect для фона. Când am coborât, [ningea].",

@@ -72,7 +72,7 @@ const recall: [id: string, accepted: string[], rejected: string[]][] = [
   ['A0.04.retention.03', ['sud'], ['sut', 'nord']],
   ['A2.04.control.o1.1', ['O întâlnesc pe Mara.'], ['O întâlnesc la Mara.', 'O caut pe Irina.']],
   ['A2.04.control.o3.1', ['Le salut pe vecine.'], ['O salut pe vecine.', 'Le invit pe fete.']],
-  ['A2.04.retention.lectura-aplicata', ['pe'], ['la', 'cu']],
+  ['A2.04.retention.lectura-aplicata', ['pe Irina'], ['Irina', 'pe', 'la Irina', 'cu Irina']],
   ['B2.12.retention.05', ['pentru a putea repeta'], ['pentru a putea a repeta', 'pentru putea repeta']],
   ['B2.13.retention.06', ['Totuși'], ['Prin urmare', 'De exemplu']],
   ['B2.19.control.09', ['deoarece', 'pentru că', 'fiindcă', 'întrucât'], ['prin urmare', 'de exemplu']],
