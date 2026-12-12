@@ -98,6 +98,39 @@
     },
     "transfer": true
   },
+  "G.A1.25.o1": {
+    "section": "meaning",
+    "example": "Salut, Dan! — Bună, Ina!",
+    "genre": "Встреча перед кино",
+    "transferPrompt": "Днём поздоровайтесь с незнакомым кассиром и отдельно с другом. Произнесите ответ друга. Договоритесь встретиться вечером и попрощайтесь до вечера. Проверьте, различаются ли приветствия и названо ли время новой встречи.",
+    "source": {
+      "title": "Dexonline · salut",
+      "url": "https://dexonline.ro/definitie/salut",
+      "note": "Сравните приветствие при встрече и при расставании."
+    }
+  },
+  "G.A1.25.o2": {
+    "section": "contrasts",
+    "example": "El-i Paul. El este Paul.",
+    "genre": "Запись для ведущего",
+    "transferPrompt": "Назовите себя и представьте сестру Нину. Ведущий получил «Ea-i Nina». Запишите эти слова полностью и добавьте, кем вам приходится Нина. Проверьте имя и полную форму глагола.",
+    "source": {
+      "title": "Dexonline · fi",
+      "url": "https://dexonline.ro/definitie/fi",
+      "note": "Найдите форму глагола для рассказа об одном человеке."
+    }
+  },
+  "G.A1.25.o3": {
+    "section": "depth",
+    "example": "Sunt din Spania și locuiesc în Cluj.",
+    "genre": "Уточнение для языкового обмена",
+    "transferPrompt": "В анкете написали Mela. Попросите произнести имя по буквам и исправьте по диктовке M, I, L, A. На вопрос о стране и языках вы услышали «Sunt din Franța, locuiesc în Deva. Vorbesc franceză și italiană». Задайте оба вопроса по-румынски, представьте участницу и сверьте имя, страну, город и два языка.",
+    "source": {
+      "title": "Dexonline · locui",
+      "url": "https://dexonline.ro/definitie/locui",
+      "note": "Проверьте значение глагола, когда человек называет место жительства."
+    }
+  },
   "G.A1.04.o1": {
     "section": "formation",
     "example": "un scaun — două scaune",
