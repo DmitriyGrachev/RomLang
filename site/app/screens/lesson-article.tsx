@@ -97,7 +97,7 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
         <h4>Самостоятельная работа</h4>
         <ul>
           {chapter.writing.transferLabel && chapterLink('portfolio', chapter.id+'~transfer', chapter.writing.transferLabel)}
-          {chapter.speaking.reply && chapterLink('speaking', chapter.id, 'Разыграть диалог в два шага')}
+          {chapter.speaking.reply && chapterLink('speaking', chapter.id, 'Разыграть диалог')}
         </ul>
       </section>}
       {Boolean(chapter.vocabulary?.length) && <section>

@@ -148,7 +148,7 @@ export default function TextbookChapter({chapter,navigate,accountScope,studying,
        {chapter.writing.transferLabel} <ArrowRight size={15} aria-hidden="true"/>
      </button>}
      {chapter.speaking.reply && <button className="edition-text-link" onClick={()=>navigate('speaking',chapter.id)}>
-       Разыграть диалог в два шага <ArrowRight size={15} aria-hidden="true"/>
+       Разыграть диалог <ArrowRight size={15} aria-hidden="true"/>
      </button>}
      <p>В коротком занятии будут задания по этой теме и объяснения после ответа. К правилу можно вернуться в любой момент.</p>
      {!guest&&theoryRead&&!markingRead&&!markFailed&&<p className="lesson-read-status" role="status"><Check size={16} aria-hidden="true"/>Теория отмечена прочитанной</p>}

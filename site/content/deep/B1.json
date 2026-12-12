@@ -4873,7 +4873,11 @@
           "answers": [
             "cea de lângă parc",
             "pe cea de lângă parc",
-            "de lângă parc"
+            "de lângă parc",
+            "lângă parc",
+            "oferta de lângă parc",
+            "parcul",
+            "parc"
           ],
           "format": "short",
           "explanation": "Cea заменяет существительное oferta и выделяет вариант у парка.",
@@ -4933,7 +4937,13 @@
           "answers": [
             "verde",
             "caietul cu copertă verde",
-            "cel cu copertă verde"
+            "cel cu copertă verde",
+            "caietul verde",
+            "cel verde",
+            "caietul cu coperta verde",
+            "cel cu coperta verde",
+            "cu copertă verde",
+            "cu coperta verde"
           ],
           "format": "short",
           "explanation": "Cel выделяет тетрадь по обложке, а al meu указывает на владельца. Тетради без имён принадлежат другим ученикам.",
@@ -26260,12 +26270,10 @@
           ]
         },
         {
-          "prompt": "Как Лия оценивает перемену? Закончите словами Лии «Am făcut …».",
+          "prompt": "Какой вывод Лии соответствует и её оценке перемены, и дальнейшим планам? Укажите букву или текст варианта. A) Nu s-a schimbat nimic și trebuie să începem de la zero. B) Livrările merg mai bine și putem încheia proiectul. C) Livrările merg mai bine, dar mai sunt probleme de rezolvat.",
           "answers": [
-            "un pas înainte"
-          ],
-          "frames": [
-            "Am făcut {}."
+            "C",
+            "Livrările merg mai bine, dar mai sunt probleme de rezolvat."
           ],
           "explanation": "При одинаковом числе заказов опозданий стало меньше, но они остались. Лия признаёт успех и видит необходимость продолжать работу.",
           "focus": "stance",
@@ -26273,7 +26281,8 @@
             "două din douăzeci în a doua",
             "am făcut un pas înainte",
             "Mai avem de lucru."
-          ]
+          ],
+          "format": "short"
         },
         {
           "prompt": "Сколько частей в итоговом отчёте?",
@@ -26282,7 +26291,8 @@
             "3"
           ],
           "frames": [
-            "Raportul are {} părți."
+            "Raportul are {} părți.",
+            "{} părți"
           ],
           "explanation": "Отдельно представлены исходное положение, принятое решение и результат.",
           "focus": "detail",
@@ -29917,7 +29927,17 @@
             "ora trei",
             "trei",
             "ora 15",
-            "ora 15:00"
+            "ora 15:00",
+            "ora trei după-amiază",
+            "trei după-amiază",
+            "Ajung la ora trei după-amiază.",
+            "Ajung la trei după-amiază.",
+            "Ajung la ora 15.",
+            "Ajung la 15.",
+            "Ajung la 15:00.",
+            "Ajung la trei.",
+            "Ajung la ora trei.",
+            "Ajung la ora 15:00."
           ],
           "explanation": "Друг знал лишь об опоздании. Коллегам Ирина сообщает время прибытия после полудня.",
           "focus": "time",
@@ -33301,16 +33321,16 @@
           ]
         },
         {
-          "prompt": "Какое слово из пары organizare / organizator обозначает человека? Напишите одно слово.",
+          "prompt": "У кого посетителям нужно узнать, куда отнести коробки? Напишите только имя.",
           "answers": [
-            "organizator"
+            "Nina"
           ],
           "format": "short",
-          "explanation": "Organizator стоит при имени Сорина. Organizare относится к подготовке ярмарки.",
+          "explanation": "Сорин назван организатором (organizator), но он отвечает за столы. По поводу коробок он направляет к Нине, у которой ключ от кладовой.",
           "focus": "detail",
           "evidence": [
-            "Sorin, organizator",
-            "cum pregătim târgul"
+            "Pentru cutii trebuie să vorbească cu Nina.",
+            "Ea are cheia de la magazie."
           ]
         }
       ],

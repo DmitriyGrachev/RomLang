@@ -86,15 +86,15 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
   }
  };
  return <section className="deep-page">
-  <StudyHeader chapter={chapter} navigate={navigate} title={'Аудирование · '+chapter.title}/>
+  <StudyHeader chapter={chapter} navigate={navigate} title={'Аудирование · '+(staged && !results ? chapter.id.slice(2) : chapter.title)}/>
   <div className="deep-tabs">
    <button aria-pressed={main} className={main?'selected':''} onClick={()=>!main && setAttempt(freshAttempt('main'))}>Первый контекст</button>
    <button aria-pressed={!main} className={!main?'selected':''} onClick={()=>main && setAttempt(freshAttempt('transfer'))}>Новый контекст</button>
   </div>
-  <p className="deep-lead">{chapter.listening.title}</p>
+  {main && (!staged || results) && <p className="deep-lead">{chapter.listening.title}</p>}
   {lecture && <>
    <h2>Конспект мини-лекции</h2>
-   <p>{lecture.prompt}</p>
+   <p>{results ? lecture.prompt : 'Отметь главную мысль и важные детали. При повторном прослушивании дополни заметки и подготовь устный пересказ по-румынски.'}</p>
    <label>Мои заметки
     <textarea rows={4} value={notes} onChange={e=>{
      const value = e.target.value;

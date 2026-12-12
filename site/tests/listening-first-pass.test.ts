@@ -16,6 +16,7 @@ type Element = ReactElement<{
   onClick?:() => Promise<void>;
   onComplete?:() => void;
   text?:string;
+  title?:string;
   onSubmit?:(e:{preventDefault:() => void}) => void;
 }>;
 function elements(tree: ReactNode): Element[] {
@@ -57,7 +58,12 @@ test('gist precedes details and lecture feedback belongs only to the current att
       assert.equal(visible(text), false, text);
     }
   };
-  assert.ok(visible(lecture.prompt));
+  const neutral = () => {
+    assert.equal(visible(lecture.prompt), false);
+    assert.equal(visible(listening.title), false);
+    assert.ok(render().some(e => e.props.title === 'Аудирование · B1.27'));
+  };
+  neutral();
   notes()!.props.onChange!({target:{value:'private'}});
   inputs()[0].props.onChange!({target:{value:'A'}});
   submit();
@@ -79,6 +85,7 @@ test('gist precedes details and lecture feedback belongs only to the current att
   assert.equal(inputs().length, questions.length);
   assert.equal(inputs()[0].props.value, 'A');
   assert.ok(inputs()[0].props.disabled);
+  neutral();
   assert.equal(events.length, 0);
   hidden();
   inputs().slice(1).forEach(input => input.props.onChange!({target:{value:'B'}}));
@@ -89,6 +96,8 @@ test('gist precedes details and lecture feedback belongs only to the current att
   }}]);
   assert.equal(notes()!.props.value, 'private');
   for (const text of ['cheie0', 'citat0', 'Объяснение 0', 'cuvânt', 'Prima idee']) assert.ok(visible(text), text);
+  assert.ok(visible(lecture.prompt));
+  assert.ok(visible(listening.title));
   assert.equal(visible(listening.script), false);
   const pending = click('Открыть расшифровку и отметить помощь');
   id = 'G.B1.28';
@@ -103,6 +112,7 @@ test('gist precedes details and lecture feedback belongs only to the current att
   notes()!.props.onChange!({target:{value:'new notes'}});
   await click('Новый контекст');
   assert.equal(notes(), undefined);
+  neutral();
   assert.equal(inputs().length, 1);
   hidden();
   assert.doesNotMatch(render().find(e => e.type === RomanianAudio)!.props.text!, /^\p{Lu}[\p{L}-]+:/mu);

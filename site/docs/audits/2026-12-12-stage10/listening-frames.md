@@ -11,9 +11,9 @@
 | A0 | 48 | 38 | 10 | 0 |
 | A1 | 160 | 13 | 147 | 0 |
 | A2 | 280 | 171 | 106 | 3 |
-| B1 | 280 | 104 | 9 | 167 |
+| B1 | 280 | 103 | 9 | 168 |
 | B2 | 320 | 269 | 27 | 24 |
-| **Всего** | 1088 | 595 | 299 | 194 |
+| **Всего** | 1088 | 594 | 299 | 195 |
 
 | Глава | Вопрос | Условие | Формат | Ключи | Шаблоны |
 |---|---|---|---|---|---|
@@ -532,11 +532,11 @@
 | G.B1.04 | О1 | Зачем преподаватель обращается к группе? Ответьте кратко, укажите букву или текст варианта. A) Ca să ceară fotografii pentru expoziție. B) Ca să propună o nouă vizită în centru. C) Ca să explice alegerea sălii pentru curs. | short | C / Ca să explice alegerea sălii pentru curs. |  |
 | G.B1.04 | О2 | Почему в центре исчезло оборудование? Восстановите два слова после unei profesoare care. | short | se mutase |  |
 | G.B1.04 | О3 | Как говорящий воспринимает возможность сушить работы на месте? Одним словом — indiferență или ușurare. | short | ușurare |  |
-| G.B1.04 | О4 | Какое предложение выбрали? Ответьте кратко, укажите ориентир. | short | cea de lângă parc / pe cea de lângă parc / de lângă parc |  |
+| G.B1.04 | О4 | Какое предложение выбрали? Ответьте кратко, укажите ориентир. | short | cea de lângă parc / pe cea de lângă parc / de lângă parc / lângă parc / oferta de lângă parc / parcul / parc |  |
 | G.B1.04 | П1 | Какую задачу решают собеседники? Ответьте кратко, укажите букву или текст варианта. A) Să împartă caietele între colegii de seară. B) Să pregătească materialele pentru prima oră a începătorilor. C) Să aleagă un nou program pentru grupa de seară. | short | B / Să pregătească materialele pentru prima oră a începătorilor. |  |
 | G.B1.04 | П2 | Кто сначала хотел начать с листков вчерашней подготовки? Укажите имя. | short | Daria |  |
 | G.B1.04 | П3 | Сколько дополнительных листков с примером нужно как минимум? Ответьте кратко, укажите букву или текст варианта. A) Sunt necesare două copii. B) Ajunge o singură copie. C) Mai trebuie opt copii. | short | A / Sunt necesare două copii. |  |
-| G.B1.04 | П4 | Какая из тетрадей принадлежит Владу? Назовите цвет обложки или тетрадь с указанием цвета. | short | verde / caietul cu copertă verde / cel cu copertă verde |  |
+| G.B1.04 | П4 | Какая из тетрадей принадлежит Владу? Назовите цвет обложки или тетрадь с указанием цвета. | short | verde / caietul cu copertă verde / cel cu copertă verde / caietul verde / cel verde / caietul cu coperta verde / cel cu coperta verde / cu copertă verde / cu coperta verde |  |
 | G.B1.05 | О1 | Что пытаются сделать собеседники? Ответьте кратко, укажите букву или текст варианта.<br>A) Să organizeze mutarea unei vecine.<br>B) Să compare două locuințe pentru o vecină.<br>C) Să aleagă plante pentru o curte. | short | B / Să compare două locuințe pentru o vecină. |  |
 | G.B1.05 | О2 | Кто предлагает показать снимки до принятия решения? | frames | Vlad | {} propune să-i arate pozele. / {} face propunerea. |
 | G.B1.05 | О3 | Почему Мара принесёт планшет? Дополните фразу из записи «Pe telefon abia se văd …». | frames | detaliile | Pe telefon abia se văd {}. |
@@ -671,8 +671,8 @@
 | G.B1.20 | О4 | Какой конкретный вопрос оказался в конце письма? Закончите «La final am întrebat …» словами автора. | frames | dacă mai sunt locuri în grupa de seară / dacă mai sunt locuri la grupa de seară | La final am întrebat {}. |
 | G.B1.20 | П1 | Что обсуждают коллеги? Ответьте кратко, буквой или текстом варианта. A) Cum să prezinte corect în raport o schimbare la livrare. B) Cum să aleagă fructele pentru un concurs. C) Cum să atragă mai multe comenzi de pere. | short | A / Cum să prezinte corect în raport o schimbare la livrare. |  |
 | G.B1.20 | П2 | Кто предложил объявить проблему решённой? Ответьте кратко, именем. | short | Emil |  |
-| G.B1.20 | П3 | Как Лия оценивает перемену? Закончите словами Лии «Am făcut …». | frames | un pas înainte | Am făcut {}. |
-| G.B1.20 | П4 | Сколько частей в итоговом отчёте? | frames | trei / 3 | Raportul are {} părți. |
+| G.B1.20 | П3 | Какой вывод Лии соответствует и её оценке перемены, и дальнейшим планам? Укажите букву или текст варианта. A) Nu s-a schimbat nimic și trebuie să începem de la zero. B) Livrările merg mai bine și putem încheia proiectul. C) Livrările merg mai bine, dar mai sunt probleme de rezolvat. | short | C / Livrările merg mai bine, dar mai sunt probleme de rezolvat. |  |
+| G.B1.20 | П4 | Сколько частей в итоговом отчёте? | frames | trei / 3 | Raportul are {} părți. / {} părți |
 | G.B1.21 | О1 | Что обсуждают друзья? Ответьте одной буквой или текстом варианта. A. Cum să împartă între ei costul cărților. B. Cum să aleagă un local pentru întâlnirile clubului. C. Cum să mute o stație mai aproape de gară. | short | B / Cum să aleagă un local pentru întâlnirile clubului |  |
 | G.B1.21 | О2 | Кто напоминает о расходах постоянных участников? Напишите только имя. | short | Mara |  |
 | G.B1.21 | О3 | Из-за чего перекрыта улица? Выпишите одно слово после pentru. | short | lucrări |  |
@@ -696,7 +696,7 @@
 | G.B1.22 | П1 | Какую задачу решают в первой части разговора? Ответьте одной буквой или текстом варианта. A. Să aleagă cine va merge la tipografie. B. Să mute discuția de pe grup într-un mesaj privat. C. Să pregătească un mesaj potrivit pentru colegi. | short | C / Să pregătească un mesaj potrivit pentru colegi |  |
 | G.B1.22 | П2 | Кому кажется, что последняя фраза обращена лично к нему? Укажите только имя. | short | Victor |  |
 | G.B1.22 | П3 | Как Ирина относится к выбору снимка по экрану телефона? Ответьте одним словом из пары încredere / neîncredere. | short | neîncredere |  |
-| G.B1.22 | П4 | Какое время своего прибытия Ирина уточнила для новых коллег? | full | la ora trei după-amiază / la trei după-amiază / la ora 15 / la 15 / la 15:00 / la trei / la ora trei / la ora 15:00 / Irina ajunge la ora trei după-amiază. / Irina ajunge la trei după-amiază. / Irina ajunge la ora 15. / Irina ajunge la 15. / Irina ajunge la 15:00. / Irina ajunge la trei. / Irina ajunge la ora trei. / Irina ajunge la ora 15:00. / 15:00 / 15 / ora trei / trei / ora 15 / ora 15:00 |  |
+| G.B1.22 | П4 | Какое время своего прибытия Ирина уточнила для новых коллег? | full | la ora trei după-amiază / la trei după-amiază / la ora 15 / la 15 / la 15:00 / la trei / la ora trei / la ora 15:00 / Irina ajunge la ora trei după-amiază. / Irina ajunge la trei după-amiază. / Irina ajunge la ora 15. / Irina ajunge la 15. / Irina ajunge la 15:00. / Irina ajunge la trei. / Irina ajunge la ora trei. / Irina ajunge la ora 15:00. / 15:00 / 15 / ora trei / trei / ora 15 / ora 15:00 / ora trei după-amiază / trei după-amiază / Ajung la ora trei după-amiază. / Ajung la trei după-amiază. / Ajung la ora 15. / Ajung la 15. / Ajung la 15:00. / Ajung la trei. / Ajung la ora trei. / Ajung la ora 15:00. |  |
 | G.B1.30 | О1 | В каком городе пройдёт спектакль? Дайте название города. | frames | Turda | La {}. / Spectacolul are loc la {}. / Spectacolul va avea loc la {}. |
 | G.B1.30 | О2 | Когда придут зрители? Запишите дату словами с предлогом. | frames | pe nouă august / pe data de nouă august | Publicul vine {}. / Spectacolul are loc {}. |
 | G.B1.30 | О3 | Сколько детей выйдет на сцену? Передайте количество словами. | frames | șase / șase copii | Sunt {}. / Pe scenă urcă {}. / Urcă {}. |
@@ -716,7 +716,7 @@
 | G.B1.23 | О1 | Что хотят улучшить в объявлении? Ответьте одной буквой или текстом варианта. A. Să explice cum se aleg cărțile pentru târg. B. Să prezinte programul fiecărei mese. C. Să arate cui i se poate adresa fiecare vizitator. | short | C / Să arate cui i se poate adresa fiecare vizitator |  |
 | G.B1.23 | О2 | Как меняется оценка Оаны? Ответьте одним словом из пары aprobare / dezamăgire по её последней реплике. | short | aprobare |  |
 | G.B1.23 | О3 | Кто предлагает выделить отдельную колонку для имён? Напишите только имя. | short | Sorin |  |
-| G.B1.23 | О4 | Какое слово из пары organizare / organizator обозначает человека? Напишите одно слово. | short | organizator |  |
+| G.B1.23 | О4 | У кого посетителям нужно узнать, куда отнести коробки? Напишите только имя. | short | Nina |  |
 | G.B1.23 | П1 | О чём рассказывает сотрудник центра? Ответьте одной буквой или текстом варианта. A. Cum și-a schimbat felul de a învăța cuvinte. B. Cum a stabilit noul program al bibliotecii. C. Cum a ales anunțurile pentru publicare. | short | A / Cum și-a schimbat felul de a învăța cuvinte |  |
 | G.B1.23 | П2 | Почему рассказчик снова стал искать пример в объявлениях? Дополните nu reușeam să … двумя словами из записи. | short | încep mesajul |  |
 | G.B1.23 | П3 | Какой из двух последних примеров попадёт на страницу по правилу рассказчика? Ответьте одной буквой или текстом варианта. A. Prima variantă. B. A doua variantă. C. Ambele variante. | short | B / A doua variantă |  |
