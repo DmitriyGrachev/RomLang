@@ -541,6 +541,8 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     ['G.B2.30.retention.07', 'de'],
     ['G.B2.31.control.02', 'ci'],
     ['G.B2.31.retention.06', 'l-aș recomanda'],
+    ['G.B2.32.control.07', 'să mi-l trimiteți'],
+    ['G.B2.32.control.08', 'Nu mi-l trimiteți'],
     // Original first answers used by the seeded histories for B1.
     ['G.B1.01.control.o1.2', 'Maria citea când am intrat.'],
     ['G.B1.01.control.o2.1', 'Între 2020 și 2022 am locuit la Brașov.'],
