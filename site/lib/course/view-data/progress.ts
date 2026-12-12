@@ -14,9 +14,41 @@ type ProgressSnapshot = Pick<Snapshot, 'study' | 'attempts' | 'wordAttempts' | '
 type ActivityProjection = Pick<LearningEnvelope, 'derived' | 'watermark'>;
 const levels: readonly StudyLevel[] = ['A0', 'A1', 'A2', 'B1', 'B2'];
 
+function listeningCounts(study: readonly StudyEvidence[]) {
+  const bucket = () => ({ submissions: 0, score: 0, total: 0, scored: 0 });
+  const groups = () => ({ first: bucket(), repeats: bucket(), assisted: bucket() });
+  const totals = groups();
+  const scenarios = new Map<string, ReturnType<typeof groups> & {
+    chapterId: string;
+    scenario: 'main' | 'transfer';
+  }>();
+  const attempts = study.filter(event => event.action === 'listening')
+    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  for (const event of attempts) {
+    const { chapterId, scenario = 'main', score, total } = event;
+    const key = chapterId + '|' + scenario;
+    let row = scenarios.get(key);
+    if (!row) {
+      row = { chapterId, scenario, ...groups() };
+      scenarios.set(key, row);
+    }
+    // Novelty includes assisted submissions, so track the first independent one separately.
+    const group = event.assisted ? 'assisted' : row.first.submissions ? 'repeats' : 'first';
+    for (const counts of [row[group], totals[group]]) {
+      counts.submissions++;
+      if (score !== undefined && total !== undefined && total > 0 && score >= 0 && score <= total) {
+        counts.scored++;
+        counts.score += score;
+        counts.total += total;
+      }
+    }
+  }
+  return { submissions: attempts.length, ...totals, scenarios: [...scenarios.values()] };
+}
+
 function skillCounts(study: readonly StudyEvidence[], attempts: Snapshot['attempts'], cutoff: number) {
   const reading = { answers: 0, correctFirst: 0, first: 0 };
-  const listening = { submissions: 0, score: 0, total: 0, scored: 0 };
+  const listening = listeningCounts(study);
   const writing = { submissions: 0, teacherFeedback: 0, assisted: 0 };
   const speaking = { submissions: 0, recordings: 0, assisted: 0 };
   const firstReading = new Map<string, StudyEvidence>();
@@ -30,14 +62,6 @@ function skillCounts(study: readonly StudyEvidence[], attempts: Snapshot['attemp
       const first = firstReading.get(key);
       if (!first || Date.parse(event.at) < Date.parse(first.at)) {
         firstReading.set(key, event);
-      }
-    } else if (event.action === 'listening') {
-      listening.submissions++;
-      const { score, total } = event;
-      if (score !== undefined && total !== undefined && total > 0 && score >= 0 && score <= total) {
-        listening.scored++;
-        listening.score += score;
-        listening.total += total;
       }
     } else if (event.action === 'writing') {
       writing.submissions++;
