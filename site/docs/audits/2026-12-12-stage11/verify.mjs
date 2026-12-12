@@ -40,6 +40,10 @@ for (const level of LEVELS.slice(1)) {
       const now = current.dictionary[i];
       changes(file, card.id, card, now);
       for (const field of ['stress','forms','pos','ru','examples','productive']) card[field] = now[field];
+      if (card.id === 'B2.d2033') {
+        assert.equal(now.en, 'postal receiving clerk');
+        card.en = now.en;
+      }
       words.push([card.id, card.word]);
     });
     assert.ok(isDeepStrictEqual(current, old), file);

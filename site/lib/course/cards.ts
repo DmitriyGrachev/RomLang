@@ -1,9 +1,9 @@
 import {fold} from './engine.ts';
-import type {LexLevel, LexTheme} from './lexicon.ts';
+import {lexiconLookupKey, type LexLevel, type LexTheme} from './lexicon.ts';
 import {wordReviewKey} from './word-memory.ts';
 import type {CustomCard,LearningEvent,Level,Snapshot,WordEntry,WordReviewMode} from './types.ts';
 
-export type StudyCard={id:string;ro:string;ru:string;forms:string;example:string;exampleRu:string;level:LexLevel|null;topic:string;theme?:LexTheme;lexiconId?:string;custom:boolean};
+export type StudyCard={id:string;ro:string;ru:string;forms:string;example:string;exampleRu:string;level:LexLevel|null;topic:string;theme?:LexTheme;lexiconId?:string;formStress?:string;custom:boolean};
 export type CardFilters={deck:'all'|'due'|'saved'|'custom'|'new';level:LexLevel|'all';topic:string;query:string;mode:WordReviewMode};
 export const newCardsRoute = 'new~recognition';
 export function cardsRoute({ deck, mode }: Pick<CardFilters, 'deck' | 'mode'>): string {
@@ -17,14 +17,15 @@ export function initialCardFilters(id?:string):CardFilters{
  if (id === newCardsRoute) return { deck: 'new', mode: 'recognition', level: 'all', topic: 'all', query: '' };
  return {deck:deck==='due'||deck==='saved'||deck==='custom'?deck:'all',mode:mode==='recall'?'recall':'recognition',level:'all',topic:'all',query:''};
 }
-type DictionaryCard=Pick<WordEntry,'id'|'word'|'ru'|'forms'|'examples'|'moduleId'|'level'|'theme'|'lexiconId'>;
+type DictionaryCard=Pick<WordEntry,'id'|'word'|'ru'|'forms'|'examples'|'moduleId'|'level'|'theme'|'lexiconId'> & Partial<Pick<WordEntry,'stress'|'lexLemma'>>;
 export function countSavedDictionaryWords(savedWords: readonly string[], dictionary: Pick<ReadonlyMap<string, unknown>, 'has'>): number {
   return savedWords.filter(id => dictionary.has(id)).length;
 }
 
 export function collectCards(words:DictionaryCard[],customCards:Record<string,CustomCard>,contexts:Snapshot['wordContexts']={}):StudyCard[]{
  return [
-  ...words.map(word=>({id:word.id,ro:word.word,ru:word.ru,forms:word.forms,example:contexts[word.id]?.ro??word.examples[0]?.ro??'',exampleRu:contexts[word.id]?.ru??word.examples[0]?.ru??'',level:word.level??word.moduleId.split('.')[0] as Level,topic:word.moduleId,...(word.theme?{theme:word.theme}:{}),...(word.lexiconId?{lexiconId:word.lexiconId}:{}),custom:false})),
+  ...words.map(word=>({id:word.id,ro:word.word,ru:word.ru,forms:word.forms,example:contexts[word.id]?.ro??word.examples[0]?.ro??'',exampleRu:contexts[word.id]?.ru??word.examples[0]?.ru??'',level:word.level??word.moduleId.split('.')[0] as Level,topic:word.moduleId,...(word.theme?{theme:word.theme}:{}),...(word.lexiconId?{lexiconId:word.lexiconId}:{}),
+   ...(word.stress && word.lexLemma && lexiconLookupKey(word.word)!==lexiconLookupKey(word.lexLemma) ? {formStress:word.stress} : {}),custom:false})),
   ...Object.values(customCards).filter(card=>!card.deleted).map(card=>({id:card.id,ro:card.ro,ru:card.ru,forms:'',example:contexts[card.id]?.ro??card.example,exampleRu:contexts[card.id]?.ru??'',level:null,topic:'personal',custom:true})),
  ];
 }

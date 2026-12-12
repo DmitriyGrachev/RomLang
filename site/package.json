@@ -26,7 +26,7 @@
     "verify:practice": "node scripts/verify-practice.mjs",
     "check:practice": "node --experimental-strip-types scripts/validate-practice.mjs",
     "check:explanations": "node scripts/validate-explanations.mjs",
-    "check:language": "node scripts/build-language-index.mjs --check && node scripts/validate-language-support.mjs",
+    "check:language": "node --experimental-strip-types scripts/build-language-index.mjs --check && node scripts/validate-language-support.mjs",
     "check:depth": "node scripts/validate-depth.mjs",
     "check:deep": "node scripts/validate-deep.mjs",
     "check:visuals": "node --experimental-strip-types scripts/validate-theory-visuals.mjs",

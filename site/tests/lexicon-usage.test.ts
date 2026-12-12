@@ -4,6 +4,8 @@ import {register} from 'node:module';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {wordMap, wordRecallMap} from '../lib/course/data.ts';
+import {collectCards} from '../lib/course/cards.ts';
+import {lookupRomanianWord} from '../lib/course/romanian-glossary.ts';
 import {findLexiconEntry} from '../lib/course/lexicon-data.ts';
 import {validateLexicon} from '../scripts/validate-lexicon.mjs';
 
@@ -53,6 +55,19 @@ test('each sense uses the grammar of the actual card, with unchanged recall keys
     assert.doesNotMatch(word.lexGrammar!, /ж\. р\./);
     assert.match(renderUsage(id), /Наречие не меняется/);
   }
+});
+
+test('a card surface keeps its own stress and does not redefine the lemma in the glossary', () => {
+  const [form, base] = collectCards([wordMap.get('A2.d2100')!, wordMap.get('A2.d016')!], {});
+  assert.equal(form.formStress, 'pre-DĂ');
+  assert.equal(base.formStress, undefined);
+  assert.match(renderUsage(form.id, 'alt context'), /predá/);
+  const verb = lookupRomanianWord('preda', 'G.B2.23')!;
+  assert.equal(verb.lemma, 'a preda');
+  assert.match(verb.note, /сдать текст/);
+  assert.equal(lookupRomanianWord('predă')?.ru, 'преподаёт');
+  assert.equal(lookupRomanianWord('începe', 'A2.41')?.ru, 'начинать; начинаться');
+  assert.equal(lookupRomanianWord('ieftin', 'A2.35')?.ru, 'дешёвый; недорогой');
 });
 
 test('the validator checks extra senses and disallows orphaned links', () => {

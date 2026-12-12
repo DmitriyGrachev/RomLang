@@ -7456,8 +7456,8 @@
       "id": "B2.d2033",
       "word": "recepționist",
       "stress": "recepțioNIST",
-      "ru": "сотрудник службы приёма (редкое слово)",
-      "en": "receptionist",
+      "ru": "сотрудник службы приёма отправлений (редкое слово)",
+      "en": "postal receiving clerk",
       "pos": "существительное",
       "forms": "recepționist / recepționistă; recepționistul / recepționista",
       "examples": [
@@ -7470,7 +7470,7 @@
           "ru": "Сотрудница службы приёма предложила автоматическое подтверждение."
         }
       ],
-      "productive": "Recepționistul a notat apelurile înregistrate.",
+      "productive": "Recepționistul a verificat numărul coletelor primite.",
       "lessonId": "B2.31",
       "moduleId": "B2.8"
     },
@@ -7771,7 +7771,7 @@
       "examples": [
         {
           "ro": "Am convenit asupra unui test de o lună.",
-          "ru": "Мы договорились провести испытание в течение месяца."
+          "ru": "Мы договорились провести испытание продолжительностью в месяц."
         },
         {
           "ro": "Nu putem conveni asupra datei până nu știm când e liberă sala.",
@@ -7822,7 +7822,7 @@
           "ru": "Если поезд опоздает, мы рискуем не успеть на пересадку."
         }
       ],
-      "productive": "Legătura dintre trenuri durează șapte minute pe orar.",
+      "productive": "Avem doar șapte minute ca să prindem legătura spre Iași.",
       "lessonId": "B2.35",
       "moduleId": "B2.9"
     },
@@ -8174,7 +8174,7 @@
           "ru": "Код содержит последовательность из четырёх цифр."
         }
       ],
-      "productive": "Secvența pașilor pune verificarea înainte de invitație.",
+      "productive": "Am repetat aceeași secvență de pași de trei ori.",
       "lessonId": "B2.38",
       "moduleId": "B2.10"
     },
@@ -8504,7 +8504,7 @@
           "ru": "Автор утверждает, что нам нужен пробный месяц."
         }
       ],
-      "productive": "Raportul nu susține titlul despre toate cartierele.",
+      "productive": "Datele din raport nu susțin afirmația din titlu.",
       "lessonId": "B2.41",
       "moduleId": "B2.11"
     },
@@ -8614,7 +8614,7 @@
           "ru": "В апреле оба показателя выросли."
         }
       ],
-      "productive": "Indicatorul din prima lună număra intrările.",
+      "productive": "În prima lună am folosit ca indicator numărul de vizite.",
       "lessonId": "B2.42",
       "moduleId": "B2.11"
     },
@@ -8768,7 +8768,7 @@
           "ru": "После встречи волонтёры рассортировали отходы."
         }
       ],
-      "productive": "Un deșeu poate proveni și din ambalaj.",
+      "productive": "Unde se colectează deșeurile din plastic?",
       "lessonId": "B2.44",
       "moduleId": "B2.11"
     },
@@ -8922,7 +8922,7 @@
           "ru": "Рецензентка не раскрывает развязку сюжета."
         }
       ],
-      "productive": "Intriga urmărește trei vecini și sala lor.",
+      "productive": "Intriga romanului se învârte în jurul unui secret de familie.",
       "lessonId": "B2.45",
       "moduleId": "B2.12"
     },
@@ -8966,7 +8966,7 @@
           "ru": "Адриан смотрит на проблему с другой точки зрения."
         }
       ],
-      "productive": "Perspectiva Elenei pornește de la liniște.",
+      "productive": "Din perspectiva Elenei, cel mai important lucru este liniștea.",
       "lessonId": "B2.46",
       "moduleId": "B2.12"
     },
@@ -9076,7 +9076,7 @@
           "ru": "Вывод должен оставаться в пределах тезиса."
         }
       ],
-      "productive": "Teza susține un test de o lună.",
+      "productive": "Autorul își susține teza cu date din prima lună de testare.",
       "lessonId": "B2.47",
       "moduleId": "B2.12"
     },
