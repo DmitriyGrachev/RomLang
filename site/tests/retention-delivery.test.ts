@@ -173,7 +173,7 @@ test('F1d P2-4: only receipt processing preserves inferred assistance separately
   const state = snapshot(first);
   const raw = startA0[1];
   for (const [field, values] of Object.entries({
-    intent: [true, 'Training', null, 2], explicitHelp: ['true', null, 1], schedulePolicy: ['oops', 0, 4, 1.5, null, false],
+    intent: [true, 'Training', null, 2], explicitHelp: ['true', null, 1], schedulePolicy: ['oops', 0, 5, 1.5, null, false],
   })) for (const value of values) {
     const invalid = {...raw, payload: {...raw.payload, [field]: value}};
     assert.throws(() => validateEvent(invalid, catalog, state));
@@ -455,7 +455,7 @@ test('legacy policy-2 receipts keep stored assistance when the explicit field is
 });
 
 test('maintenance is unavailable after hints even before the nominal deadline passes', () => {
-  const hints = ['retention.01', 'retention.02', 'retention.03', 'retention.06', 'o2.recovery']
+  const hints = ['retention.01', 'retention.02', 'retention.03', 'retention.06', 'retention.a296', 'o2.recovery']
     .map(suffix => event(suffix, task(b2, suffix), day(89), 'help'));
   const earliest = day(110);
   let count = 0;
@@ -469,7 +469,7 @@ test('maintenance is unavailable after hints even before the nominal deadline pa
     assert.equal(review.overdueDays, 20);
     count++;
   }
-  assert.equal(count, 120);
+  assert.equal(count, 720);
 });
 
 test('P1-B: all deliveries respect a 21-day gap, a one-millisecond difference and explicit help', () => {

@@ -85,7 +85,7 @@ test('the explanation renders every bundled visual, self-check, timeline interva
       assert.ok(html.includes(`href="${escaped(source.url)}"`) && html.includes(escaped(source.title)), chapter.id);
     }
   }
-  assert.equal(checks, 44);
+  assert.equal(checks, 47);
   assert.equal(timelines, 8);
 });
 
@@ -101,7 +101,7 @@ test('authored practice translations and visible words preserve their language a
       translations++;
     }
   }
-  assert.equal(translations, 21);
+  assert.equal(translations, 33);
   for (const number of ['01', '03', '05', '09', '11']) {
     const item = chapter.exercises.find(exercise => exercise.id === 'G.A0.01.practice.' + number)!;
     assert.match(item.translation!, /[а-яё]/iu, item.id);

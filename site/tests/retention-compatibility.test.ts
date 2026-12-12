@@ -51,7 +51,8 @@ function journal(chapter: DeepChapter, entries: Entry[]) {
 function compare(chapter: DeepChapter, entries: Entry[], day: number) {
   const study = journal(chapter, entries);
   const now = jan(day);
-  const catalog = {wordIds: new Set<string>(), studyChapters: deepChapterMap};
+  const studyChapters = chapter === deepChapterMap.get(chapter.id) ? deepChapterMap : new Map([[chapter.id, chapter]]);
+  const catalog = {wordIds: new Set<string>(), studyChapters};
   const snapshot = {...emptySnapshot(), study};
   function result(engine: typeof current | typeof base) {
     return {
@@ -64,7 +65,7 @@ function compare(chapter: DeepChapter, entries: Entry[], day: number) {
       status: engine.chapterDisplayStatus(chapter, study),
       completed: engine.completedChapterCount([chapter], study, now),
       route: engine.chapterCheckTarget(chapter.id, study, now, chapter),
-      checks: engine.objectiveQueueSchedules(deepChapterMap, study, now).flatMap(entry => entry.goals),
+      checks: engine.objectiveQueueSchedules(studyChapters, study, now).flatMap(entry => entry.goals),
       items: engine.objectiveSource.items(snapshot, now, catalog),
     };
   }
@@ -112,7 +113,15 @@ test('P1-1: policy 1 retains the original admission after a later control failur
   const control = item('control.02');
   const delayed = item('retention.01');
   const recovery = item('o2.recovery');
-  const result = compare(chapter, [[1, control], [23, item('control.10'), 'wrong']], 24);
+  // In the old bank both controls had been seen. The expanded bank has
+  // a fresh control, so the next route changes, but the earned credit cannot.
+  const prior = {...chapter, exercises: chapter.exercises.filter(e => (e.sinceSchedulePolicy ?? 1) < 4)};
+  const failures: Entry[] = [[1, control], [23, item('control.10'), 'wrong']];
+  const result = compare(prior, failures, 24);
+  const expanded = compare(chapter, failures, 24);
+  assert.deepEqual(expanded.goals, result.goals);
+  assert.equal(expanded.due, new Date(jan(23)).toISOString());
+  assert.equal(expanded.mode, 'control');
   assert.equal(result.due, new Date(jan(2)).toISOString());
   assert.equal(result.mode, 'retention');
   assert.equal(result.status, 'pending-delayed-check');
@@ -167,8 +176,8 @@ test('policy 1 matches 9fd259e for thirteen histories per objective and a full p
     assert.equal(compare(chapter, full, 10).completed, 1);
     total++;
   }
-  assert.equal(pairs, 187);
-  assert.equal(total, 4960);
+  assert.equal(pairs, 166);
+  assert.equal(total, 5080);
 });
 
 test('P3-F: historical candidates do not grant admission on empty and help-only journals', () => {

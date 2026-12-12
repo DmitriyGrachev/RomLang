@@ -131,6 +131,9 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
     }
   }
   assert.equal(ids.length, deepCounts.practice + deepChapters.reduce((sum, chapter) => sum + chapter.sections.length, 0));
+  assert.equal(ids.length, 2942);
+  assert.equal(createHash('sha256').update(ids.join('\n')).digest('hex'),
+    '6e1f9ee69df85fd6d0ff268a1651e6b97ce6f78313a84f1a7db6c91c68760a5e');
   assert.equal(prior.length, 2677);
   assert.equal(stageFour.length, 2810);
   assert.equal(createHash('sha256').update(stageFour.join('\n')).digest('hex'),

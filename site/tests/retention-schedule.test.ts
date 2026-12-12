@@ -151,7 +151,7 @@ function assertDue(events: LearningEvent[], now: string, due: string, admission 
   assert.equal(todayViewData({content, snapshot, now: new Date(now)}).nextReviewDue, Date.parse(due));
 }
 
-test('G.B2.26.o2: early visits train on familiar practice, leaving both new families for their dates', () => {
+test('G.B2.26.o2: early visits train on familiar practice, leaving all new families for their dates', () => {
   const events = [answer([], 'practice.01', jan(1))];
   events.push(answer(events, 'control.02', jan(1)));
   assertDue(events, jan(1), jan(2));
@@ -174,8 +174,9 @@ test('G.B2.26.o2: early visits train on familiar practice, leaving both new fami
   assert.equal(retentionAccess(chapter, next, state(events).study, Date.parse(jan(9))).available, true);
   events.push(answer(events, 'retention.06', jan(9)));
   assertDue(events, jan(9), jan(30));
-  assert.deepEqual(draft(30).ids, ['G.B2.26.o2.recovery']);
-  events.push(answer(events, 'o2.recovery', jan(30)));
+  assert.deepEqual(draft(30).ids, ['G.B2.26.retention.a296']);
+  events.push(answer(events, 'retention.a296', jan(30)));
+  assert.deepEqual(draft(90).ids, ['G.B2.26.o2.recovery']);
   assertDue(events, jan(30), '2026-03-30T21:00:00.000Z');
 });
 
@@ -344,7 +345,7 @@ test('P1-2/P2-E: a stale recovery answer starts a cooldown without changing the 
     assert.deepEqual(evidence(state([...merged, due]).study), evidence(expected.study), id);
     count++;
   }
-  assert.equal(count, 187);
+  assert.equal(count, 166);
 });
 
 test('P1-3: late hints block first credit and spaced successes or failures without rewriting grades', () => {
@@ -397,7 +398,7 @@ test('P2-5: Today waits for an available maintenance task while overdue days use
   }
   const now = Date.parse('2026-03-31T10:00:00Z');
   assert.equal(objectiveSource.items(state(events), now, reviewCatalog)[0].reason, 'maintenance');
-  for (const suffix of ['retention.01', 'retention.02', 'retention.03', 'retention.06', 'o2.recovery']) {
+  for (const suffix of ['retention.01', 'retention.02', 'retention.03', 'retention.06', 'retention.a296', 'o2.recovery']) {
     events.push(hint(events, suffix, '2026-03-30T10:00:00.000Z'));
   }
   for (const item of deepChapters[0].exercises.filter(item => item.mode === 'practice').slice(0, 5)) {

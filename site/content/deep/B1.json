@@ -29844,17 +29844,18 @@
       },
       {
         "id": "G.B1.30.practice.02",
-        "objectiveId": "G.B1.30.o1",
+        "objectiveId": "G.B1.30.o2",
         "familyId": "G.B1.30.practice.02",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Восстановите буквы в записке гида о тумане. Перепишите обе фразы с диакритикой, сохранив слова и знаки.\nGidul asteapta in piata. Cand se ridica ceata, ia o ceie si o harta.",
+        "prompt": "Восстановите написание слов в записке гида из Брашова. Перепишите обе фразы с диакритикой, сохранив порядок слов и знаки. Проверьте регистр названия города.\nGidul din brasov asteapta in piata. Cand se ridica ceata, ia o ceie si o harta.",
         "answers": [
-          "Ghidul așteaptă în piață. Când se ridică ceața, ia o cheie și o hartă."
+          "Ghidul din Brașov așteaptă în piață. Când se ridică ceața, ia o cheie și o hartă."
         ],
-        "explanation": "В словах «гид» и «ключ» согласные перед гласной остаются твёрдыми благодаря h. В предлоге în нужна начальная î, внутри când пишем â. Восстановите и буквы с запятой.",
+        "explanation": "Название города Brașov пишется с прописной и с буквой ș. В словах «гид» и «ключ» согласные перед гласной остаются твёрдыми благодаря h. В предлоге în нужна начальная î, внутри când пишем â.",
         "hint": "Прочитайте слова для гида и ключа вслух. Найдите предлог места и два предмета.",
-        "punctuationSensitive": true
+        "punctuationSensitive": true,
+        "caseSensitive": true
       },
       {
         "id": "G.B1.30.practice.03",

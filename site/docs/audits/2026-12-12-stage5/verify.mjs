@@ -54,7 +54,7 @@ for (const chapter of deepChapters) {
     if (item.mode === 'practice' && prior) {
       assert.equal(item.practiceRevision, currentPracticeRevision(prior) + 1, item.id);
     }
-    for (const rules of [undefined, 4]) assert.equal(importAnswerKey(chapter, item, rules), null, item.id);
+    for (const rules of [undefined, 2, 3, 4]) assert.equal(importAnswerKey(chapter, item, rules), null, item.id);
     if (item.kind === 'explain') continue;
     for (const key of item.answers) {
       assert.equal(gradeDeepAnswer(key, item).status, 'correct', item.id);
@@ -78,6 +78,34 @@ for (const [index, chapter] of route.entries()) {
   console.log(route[index - 1].id, chapter.id, route[index + 1].id, chapter.sectionId);
 }
 
+let missingMarks = 0;
+let wrongPunctuation = 0;
+let wrongCase = 0;
+for (const c of deepChapters) for (const item of c.exercises) {
+  if (item.sinceSchedulePolicy !== 4 || item.kind === 'explain' || item.kind === 'choice') continue;
+  const accepted = new Set(item.answers);
+  for (const answer of accepted) {
+    const plain = answer.normalize('NFD').replace(/\p{M}/gu, '');
+    if (plain !== answer && !accepted.has(plain)) {
+      assert.equal(gradeDeepAnswer(plain, item).status, 'spelling', item.id + ' ' + plain);
+      missingMarks++;
+    }
+    if (item.punctuationSensitive) {
+      for (const m of answer.matchAll(/[.?!,\-]/g)) {
+        const bad = answer.slice(0, m.index) + answer.slice(m.index + 1);
+        if (accepted.has(bad)) continue;
+        assert.equal(gradeDeepAnswer(bad, item).status, 'incorrect', item.id + ' ' + bad);
+        wrongPunctuation++;
+      }
+    }
+    if (item.caseSensitive && answer !== answer.toLowerCase() && !accepted.has(answer.toLowerCase())) {
+      assert.equal(gradeDeepAnswer(answer.toLowerCase(), item).status, 'incorrect', item.id);
+      wrongCase++;
+    }
+  }
+}
+console.log({missingMarks, wrongPunctuation, wrongCase});
+
 // Check the evidence references, including grouped IDs, against the actual bank.
 function rows(path) {
   return readFileSync(new URL(path, import.meta.url), 'utf8').split(/\r?\n/)
@@ -96,6 +124,11 @@ const p1 = rows('../2026-12-12-stage0/p1-map.md').filter(row => row[4] === '5').
 assert.equal(p1.length, 25);
 assert.deepEqual(matrix.filter(row => row[1] === 'P1').map(row => row[0]).sort(), p1.sort());
 assert.equal(new Set(matrix.map(row => row[0])).size, matrix.length);
+assert.equal(matrix.length, 92);
+const p2 = rows('../2026-12-12-stage0/grammar-matrix.md')
+  .filter(row => row[15] === 'P2' && Number(row[0].slice(1)) >= 156);
+assert.equal(p2.length, 52);
+for (const [id] of p2) assert.ok(matrix.some(row => row[0] === id && row[1] === 'P2'), id);
 for (const [id, , , , status, chapterId, examples, practice, control, retention, transfer] of matrix) {
   const c = deepChapters.find(ch => ch.id === chapterId);
   assert.equal(status, 'ПОЛНО', id);
