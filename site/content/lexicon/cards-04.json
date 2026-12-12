@@ -421,7 +421,7 @@
       "ro": "Un kilogram de mere, vă rog.",
       "ru": "Килограмм яблок, пожалуйста."
     },
-    "note": "После числительных от 20 — de: douăzeci de kilograme."
+    "note": "Сравните două kilograme («два килограмма») и douăzeci de kilograme («двадцать килограммов»)."
   },
   {
     "id": "A1.d097",
@@ -485,7 +485,7 @@
       "ro": "Am un leu.",
       "ru": "У меня есть один лей."
     },
-    "note": "Мн. ч. lei: doi lei; после 20 — de lei."
+    "note": "Doi lei — «два лея», douăzeci de lei — «двадцать леев»."
   },
   {
     "id": "A1.d004",
@@ -714,7 +714,7 @@
     ],
     "lemma": "măr",
     "stress": "măr",
-    "ru": "яблоко; яблоня",
+    "ru": "яблоко",
     "pos": "noun",
     "level": "A1",
     "theme": "food",
@@ -727,7 +727,7 @@
       "ro": "Mănânc un măr.",
       "ru": "Я ем яблоко."
     },
-    "note": "Мн. ч. mere («яблоки»); mărul — и «яблоко», и «яблоня»."
+    "note": "Плод — un măr, două mere («два яблока»). Дерево — мужского рода, un măr, doi meri («две яблони»)."
   },
   {
     "id": "A1.d094",
@@ -1023,8 +1023,8 @@
       "definite": "noaptea"
     },
     "example": {
-      "ro": "Stau două nopți.",
-      "ru": "Я останусь на две ночи."
+      "ro": "Aș vrea o cameră pentru două nopți.",
+      "ru": "Я хотел бы номер на две ночи."
     },
     "note": "Спокойной ночи — Noapte bună. Noapte bună! — пожелание перед сном или при прощании поздно вечером."
   },
@@ -1032,7 +1032,7 @@
     "id": "A1.d103",
     "lemma": "notă",
     "stress": "nótă",
-    "ru": "оценка; заметка; счёт",
+    "ru": "счёт (в кафе); оценка; заметка",
     "pos": "noun",
     "level": "A1",
     "theme": "shopping-money",
@@ -1341,7 +1341,7 @@
       "ACA.A1.13.w5"
     ],
     "lemma": "picior",
-    "stress": "picíor",
+    "stress": "piciór",
     "ru": "нога; ступня",
     "pos": "noun",
     "level": "A1",
@@ -1355,7 +1355,7 @@
       "ro": "Mă doare piciorul.",
       "ru": "У меня болит нога."
     },
-    "note": "Picior — «нога» и «ступня» одновременно."
+    "note": "Picior может обозначать всю ногу. Если нужно уточнить, что болит именно ступня, скажите Mă doare laba piciorului."
   },
   {
     "id": "A1.d2102",
@@ -1423,7 +1423,7 @@
       "ro": "Plouă azi.",
       "ru": "Сегодня идёт дождь."
     },
-    "note": "Безличный глагол: только форма 3-го лица (plouă); eu в таблице условное."
+    "note": "Когда речь о дожде, глагол безличный. Plouă — «идёт дождь», a plouat — «шёл дождь»."
   },
   {
     "id": "A1.d2030",
@@ -1613,7 +1613,7 @@
     ],
     "lemma": "program",
     "stress": "prográm",
-    "ru": "программа; расписание; режим работы",
+    "ru": "расписание; часы работы; программа",
     "pos": "noun",
     "level": "A1",
     "theme": "time-calendar",
@@ -1623,8 +1623,8 @@
       "definite": "programul"
     },
     "example": {
-      "ro": "Care este programul?",
-      "ru": "Какое расписание?"
+      "ro": "Care este programul farmaciei?",
+      "ru": "В какие часы работает аптека?"
     }
   },
   {
@@ -1647,10 +1647,10 @@
       "definite": "programarea"
     },
     "example": {
-      "ro": "Am o programare marți.",
-      "ru": "У меня запись на вторник."
+      "ro": "Aș vrea să fac o programare la medic pentru marți.",
+      "ru": "Я хотел бы записаться к врачу на вторник."
     },
-    "note": "Programare la medic — «запись к врачу»; ещё «программирование»."
+    "note": "Programul medicului — «часы приёма врача», o programare la medic — «запись к врачу»."
   },
   {
     "id": "A1.d005",
@@ -1769,7 +1769,7 @@
     ],
     "lemma": "rest",
     "stress": "rest",
-    "ru": "остаток; сдача",
+    "ru": "сдача; остаток",
     "pos": "noun",
     "level": "A1",
     "theme": "shopping-money",
@@ -1779,10 +1779,10 @@
       "definite": "restul"
     },
     "example": {
-      "ro": "Restul este patru lei.",
-      "ru": "Сдача — четыре лея."
+      "ro": "Am primit patru lei rest.",
+      "ru": "Я получил четыре лея сдачи."
     },
-    "note": "Restul — «сдача»; Păstrați restul — «Сдачу оставьте себе»."
+    "note": "Păstrați restul! — «Оставьте сдачу себе!» Restul banilor — «остальные деньги»."
   },
   {
     "id": "A1.d2067",
@@ -1963,7 +1963,7 @@
     ],
     "lemma": "schimba",
     "stress": "schimbá",
-    "ru": "менять; обменивать",
+    "ru": "менять; обменивать; пересаживаться",
     "pos": "verb",
     "level": "A1",
     "theme": "shopping-money",
@@ -1976,7 +1976,8 @@
     "example": {
       "ro": "Vreau să schimb tricoul.",
       "ru": "Я хочу поменять футболку."
-    }
+    },
+    "note": "Говоря о пересадке, называют транспорт. Unde schimb trenul? — «Где мне пересесть на другой поезд?»"
   },
   {
     "id": "A1.d115",
@@ -2003,7 +2004,7 @@
       "ACA.A1.06.w8"
     ],
     "lemma": "seara",
-    "stress": "séara",
+    "stress": "seára",
     "ru": "вечером",
     "pos": "adv",
     "level": "A1",
@@ -2017,7 +2018,7 @@
   {
     "id": "A1.d064",
     "lemma": "seară",
-    "stress": "séară",
+    "stress": "seáră",
     "ru": "вечер",
     "pos": "noun",
     "level": "A1",
@@ -2028,8 +2029,8 @@
       "definite": "seara"
     },
     "example": {
-      "ro": "Este o seară frumoasă.",
-      "ru": "Это красивый вечер."
+      "ro": "O seară frumoasă!",
+      "ru": "Хорошего вечера!"
     }
   },
   {
@@ -2067,7 +2068,7 @@
       "ro": "Aș dori un sendviș.",
       "ru": "Я бы хотел сэндвич."
     },
-    "note": "Вариант написания — sandviș."
+    "note": "Другой вариант написания — sandvici."
   },
   {
     "id": "A1.d054",
@@ -2220,7 +2221,7 @@
       "ro": "Luați-o la stânga.",
       "ru": "Поверните налево."
     },
-    "note": "La stânga — «налево», în stânga — «слева»; прилагательное — stâng / stângă."
+    "note": "В выражениях la stânga («налево») и în stânga («слева») stânga употребляется как существительное. В mâna stângă («левая рука») stângă — прилагательное."
   },
   {
     "id": "A1.d100",
@@ -2242,7 +2243,8 @@
     "example": {
       "ro": "Am o sticlă de apă.",
       "ru": "У меня есть бутылка воды."
-    }
+    },
+    "note": "O sticlă de apă — «бутылка воды», un pahar de sticlă — «стакан из стекла»."
   },
   {
     "id": "A1.d075",
@@ -2367,7 +2369,7 @@
       "ro": "Am timp acum.",
       "ru": "Сейчас у меня есть время."
     },
-    "note": "Timp — «время» вообще; «погода» — vreme."
+    "note": "La timp — «вовремя». И timp frumos, и vreme frumoasă означают «хорошая погода»."
   },
   {
     "id": "A1.d2045",
@@ -2378,10 +2380,10 @@
     "level": "A1",
     "theme": "shopping-money",
     "example": {
-      "ro": "Costul total este zece lei.",
-      "ru": "Общая стоимость — десять леев."
+      "ro": "Care este costul total?",
+      "ru": "Какова общая стоимость?"
     },
-    "note": "În total — «всего, в итоге».",
+    "note": "Как существительное total означает «итог, сумма». Cât costă în total? — «Сколько всё стоит вместе?»",
     "adj": {
       "f": "totală",
       "mpl": "totali",

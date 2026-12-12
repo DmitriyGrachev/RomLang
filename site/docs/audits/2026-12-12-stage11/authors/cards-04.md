@@ -1,0 +1,11 @@
+# cards-04 · авторская сверка
+
+Сверены 120 статей и переводы 265 связанных карточек. Изменены 18 статей. Источники значений — DEX на dexonline, орфографии — DOOM³.
+
+- A1.d085 [stângă](https://dexonline.ro/definitie/stâng/1259823) сохраняет женский род и мн. ч. stângi. Для направления в [DEX](https://dexonline.ro/definitie/stângă) указана субстантивированная форма ед. ч. с артиклем stânga. Показал отличие от mâna stângă.
+- A1.d2083 [piciór](https://dexonline.ro/definitie/picior) — поправил ударение, для ступни уточнил [laba piciorului](https://dexonline.ro/definitie/labă). A1.d030 [om](https://dexonline.ro/definitie/om) → oameni и A1.d2084 [ochi](https://dexonline.ro/definitie/ochi) → doi ochi верны для «человек» и «глаз».
+- A1.d2037 [program](https://dexonline.ro/definitie/program) и A1.d2081 [programare](https://dexonline.ro/definitie/programare) разграничены на примере часов работы и записи на приём. A1.d103 [notă](https://dexonline.ro/definitie/notă) и A1.d2044 [rest](https://dexonline.ro/definitie/rest) начинают со счёта в кафе и сдачи по смыслу карточек. A1.d100 [sticlă](https://dexonline.ro/definitie/sticlă) — бутылка и материал в разных сочетаниях.
+- A1.d2085 [formular](https://dexonline.ro/definitie/formular) → formulare верно. У омографа [formulare](https://dexonline.ro/intrare/formulare/66850) мн. ч. formulări. A1.d098 [măr](https://dexonline.ro/definitie/măr) — развёл mere и meri. A1.d101 [sendviș](https://dexonline.ro/intrare/sendviș/49996) — нормативный вариант sandvici. A1.d064 и A1.d2031 — ударение [seáră, seára](https://dexonline.ro/definitie/seară).
+- A1.d052 [timp](https://dexonline.ro/definitie/timp), A1.d2045 [total](https://dexonline.ro/definitie/total), A1.d2055 [schimba](https://dexonline.ro/definitie/schimba) — погода, итог и пересадка. A1.d2038, A1.d070 — примеры с de без обобщения на все числа от 20. A1.d2070 — номер на две ночи. A1.d2073 — убрана отсылка к отсутствующей форме eu.
+
+Node сравнил структуру и результат mergeLexicon с исходным. Привязки прежние. В карточках меняется только разметка ударений, включая заполнение пустых stress у ACA.A1.06.w8 и ACA.A1.13.w5. Ограничение показа — существующие переводы и примеры карточек сохраняются, уточнения видны в словаре.
