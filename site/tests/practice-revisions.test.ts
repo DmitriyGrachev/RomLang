@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {deepChapterMap} from '../lib/course/deep.ts';
 import {chapterPracticeComplete} from '../lib/course/deep-navigation.ts';
+import {importAnswerKey} from '../lib/course/editions.ts';
+import {currentPracticeRevision} from '../lib/course/practice-progress.ts';
+import {chapterLearningState} from '../lib/course/study-navigation.ts';
 import {studyContinuation,studyMilestones} from '../lib/course/daily-study.ts';
 import {readPracticeDraft,savePracticeDraft} from '../lib/course/practice-draft.ts';
 import {createAccumulator,emptySnapshot,reduceEvents,validateEvent,type Catalog} from '../lib/course/records.ts';
@@ -20,6 +23,36 @@ function catalogFor(version:DeepChapter):Catalog{
 }
 const oldCatalog=catalogFor(oldChapter);
 const catalog=catalogFor(currentChapter);
+
+test('completed grammar series survive expansion and the new practice remains accessible', () => {
+  for (const suffix of [
+    'A1.11', 'A2.03', 'A2.11', 'A2.14', 'B1.07', 'B1.10', 'B1.13', 'B1.18', 'B1.19',
+    'B2.11', 'B2.12', 'B2.13', 'B2.15', 'B2.26',
+  ]) {
+    const current = deepChapterMap.get('G.' + suffix)!;
+    const old = {...current, exercises: current.exercises.filter(item => importAnswerKey(current, item, 4) !== null)};
+    const priorRevision = currentPracticeRevision(old);
+    const additions = current.exercises.filter(item => item.mode === 'practice' && !old.exercises.includes(item));
+    assert.ok(additions.length, current.id);
+    assert.ok(additions.every(item => (item.practiceRevision ?? 1) > priorRevision), current.id);
+    const priorCatalog = {...catalog, studyChapters: new Map([[old.id, old]])};
+    const currentCatalog = {...catalog, studyChapters: new Map([[current.id, current]])};
+    const prior = old.exercises.filter(item => item.mode === 'practice');
+    const receipts = prior.map(item => validateEvent({
+      id: item.id, type: 'study', at: '2026-11-29T12:00:00.000Z',
+      payload: {chapterId: old.id, exerciseId: item.id, action: 'attempt', answer: item.answers[0] ?? 'Explicație'},
+    }, priorCatalog, emptySnapshot()));
+    const history = reduceEvents(receipts, currentCatalog).study;
+    const before = chapterLearningState(old, reduceEvents(receipts, priorCatalog).study);
+    assert.ok(before.practiceComplete);
+    assert.equal(before.practiceTotal, prior.length);
+    assert.deepEqual(chapterLearningState(current, history), before, current.id);
+    const draft = readPracticeDraft(null, current.id + '~practice', current, 'practice', history);
+    for (const item of additions) assert.ok(draft.ids.includes(item.id), item.id);
+    assert.equal(chapterLearningState(current, []).practiceTotal, prior.length + additions.length);
+  }
+});
+
 function localReceipt(item:DeepExercise,version:Catalog):LearningEvent{
  return validateEvent({
   id:item.id,type:'study',at:'2026-01-05T12:00:00.000Z',

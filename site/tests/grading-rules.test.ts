@@ -4,6 +4,7 @@ import test from 'node:test';
 import {catalog, courseVersion} from '../lib/course/data.ts';
 import {gradeDeepAnswer, listeningReceiptSummary, studyAnswerFeedback, objectiveProgress, validateStudyPayload} from '../lib/course/deep-engine.ts';
 import {GRADING_RULES} from '../lib/course/grading-rules.ts';
+import {importAnswerKey} from '../lib/course/editions.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
 import {emptySnapshot, reduceEvents, validateEvent} from '../lib/course/records.ts';
 import {
@@ -756,16 +757,19 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
   const historicalCatalog = {
     ...catalog,
     studyChapters: new Map([...catalog.studyChapters!].map(([id, chapter]) => {
+        // The seeded generator indexes the entire bank. Later additions must
+        // not shift the original positions or change the practice revision.
+        const original = chapter.exercises.filter(item => importAnswerKey(chapter, item, 4) !== null);
       // Reproduce the original practice positions when generating historical inputs.
       const historicalPractice = id === 'G.B2.15' || id === 'G.B2.13'
-        ? chapter.exercises.filter(item => item.mode === 'practice')
+          ? original.filter(item => item.mode === 'practice')
         : [];
       if (id === 'G.B2.15') historicalPractice.sort((a, b) => a.id.localeCompare(b.id));
       if (id === 'G.B2.13') {
         historicalPractice.sort((a, b) => b213Order.indexOf(a.id.slice(-2)) - b213Order.indexOf(b.id.slice(-2)));
       }
       let practiceIndex = 0;
-      const exercises = chapter.exercises.map(current => {
+        const exercises = original.map(current => {
         const item = historicalPractice.length && current.mode === 'practice'
           ? historicalPractice[practiceIndex++]
           : current;

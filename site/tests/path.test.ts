@@ -86,6 +86,36 @@ test('all chapters are available to a new learner, with a prerequisite hint and 
   assert.doesNotMatch(output, /\bdisabled\b/);
 });
 
+test('inserted grammar chapters stay beside their anchors without diverting returning learners', () => {
+  for (const [anchor, inserted, completed, next] of [
+    ['G.A2.15', 'G.A2.29', 'G.A2.20', 'G.A2.21'],
+    ['G.B1.15', 'G.B1.29', 'G.B1.20', 'G.B1.21'],
+    ['G.B2.08', 'G.B2.33', 'G.B2.20', 'G.B2.21'],
+    ['G.B2.13', 'G.B2.34', 'G.B2.20', 'G.B2.21'],
+  ]) {
+    const chapter = deepChapterMap.get(completed)!;
+    const history = [
+      attempt(completed, chapter.exercises.find(item => item.mode === 'practice')!),
+      ...chapter.exercises.filter(item => item.mode === 'control').map((item, i) => attempt(completed, item, i + 1)),
+      ...chapter.objectives.map(goal => attempt(completed, chapter.exercises.find(item =>
+        item.mode === 'retention' && item.objectiveId === goal.id && !item.recovery)!, 4 * day)),
+    ];
+    assert.ok(chapterLearningState(chapter, history).retained, completed);
+    const before = deepChapters.filter(item => item.id !== inserted);
+    assert.equal(studyContinuation(before, history)?.chapter.id, next);
+    assert.equal(studyContinuation(deepChapters, history)?.chapter.id, next);
+    assert.equal(pathProgress(index, route, today, history, now + 5 * day).next?.id, next);
+
+    const section = sectionsFor(chapter.level, history).find(s => s.entries.some(e => e.chapter.id === anchor))!;
+    const position = section.entries.findIndex(entry => entry.chapter.id === anchor);
+    const added = section.entries[position + 1]?.chapter;
+    assert.equal(added?.id, inserted, anchor);
+    assert.equal(added.status, 'unseen');
+    assert.equal(added.credited, false);
+    assert.equal(deepChapters[deepChapters.findIndex(c => c.id === anchor) + 1].id, inserted);
+  }
+});
+
 test('Path opens a chapter in the lesson after a practice answer', () => {
   const study = [attempt(first.id, first.exercises.find(exercise => exercise.mode === 'practice')!)];
   const sections = sectionsFor(first.level, study);
