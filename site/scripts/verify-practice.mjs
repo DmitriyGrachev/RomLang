@@ -6,7 +6,8 @@ const run = promisify(execFile);
 const checks = [
   ['Разборы и лексика', 'scripts/validate-explanations.mjs'],
   ['Повторы и ключи', 'scripts/validate-practice.mjs'],
-  ['Видимые ответы и расписание', '--test', 'tests/exercise-visibility.test.ts', 'tests/check-reachability.test.ts'],
+  ['Видимые ответы, аудирование и расписание', '--test', 'tests/exercise-visibility.test.ts',
+    'tests/listening-frames.test.ts', 'tests/check-reachability.test.ts'],
 ];
 
 await Promise.all(checks.map(async ([name, ...args]) => {
