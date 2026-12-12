@@ -1,5 +1,6 @@
 import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
 import {studyAnswerFeedback, type DeepAnswerKey} from './deep-grading.ts';
+import type {ListeningKey} from './listening-answers.ts';
 import {writingAssignment} from './deep-writing.ts';
 
 type Chapter = Pick<DeepChapter, 'id' | 'editionIndex'>;
@@ -10,11 +11,17 @@ type ProductiveTask = ReturnType<typeof writingAssignment> | DeepChapter['speaki
 
 // undefined reuses today's task, null marks an exercise absent at that point.
 type History<T> = {published?: T | null; base?: T | 'published' | null};
-type WorkIndex = {edition: number; changedAt?: string; published?: boolean};
+type WorkIndex = {
+  edition: number;
+  changedAt?: string;
+  published?: boolean;
+  // Only for revised listening scenarios. The live key stays in the catalog.
+  previousQuestions?: ListeningKey[];
+};
 export type EditionIndex = Record<string, History<DeepAnswerKey> | WorkIndex>;
 export type ChapterEditions = {
   exercises: Record<string, History<ExerciseText>>;
-  productive: Record<string, History<ProductiveTask> & Pick<WorkIndex, 'edition' | 'changedAt'>>;
+  productive: Record<string, History<ProductiveTask> & {previous?: ProductiveTask} & Pick<WorkIndex, 'edition' | 'changedAt'>>;
 };
 
 export const previousEditionNote = 'Ответ дан на прежнюю редакцию задания';
@@ -68,11 +75,17 @@ export function productiveEdition(chapter: Chapter, skill: ProductiveSkill, scen
   return workIndex(chapter, skill, scenario)?.edition ?? 1;
 }
 
-// The existing stamps name the base (1) and the stage 3 revision (2).
+export function listeningEdition(chapter: Chapter, scenario: Scenario) {
+  const index = chapter.editionIndex?.[chapter.id + '.listen.' + scenario];
+  return index && 'edition' in index ? index : undefined;
+}
+
+// A changed speaking task after Stage 3 may have three distinct versions.
 // Only unstamped events can predate a distinct local base.
 function workSource(chapter: Chapter, skill: ProductiveSkill, scenario: Scenario, event: {at: string; edition?: number}) {
   const index = workIndex(chapter, skill, scenario);
   if (!index || event.edition === index.edition) return 'current';
+  if (skill === 'speaking' && index.edition === 3 && event.edition === 2) return 'previous';
   if (event.edition === undefined && index.changedAt && Date.parse(event.at) < Date.parse(index.changedAt)) {
     return index.published ? 'published' : 'current';
   }
