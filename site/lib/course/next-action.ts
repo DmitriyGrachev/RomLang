@@ -57,7 +57,7 @@ export function completedChapterCount(
   const cutoff = Number(now);
   const byChapter = new Map<string, StudyEvidence[]>();
   for (const event of history) {
-    if (event.action !== 'help' && (event.action !== 'attempt' || event.chapterVersion !== DEEP_VERSION)) continue;
+    if (event.action !== 'help' && event.action !== 'attempt') continue;
     if (!(Date.parse(event.at) <= cutoff)) continue;
     const events = byChapter.get(event.chapterId);
     if (events) events.push(event);
@@ -82,10 +82,11 @@ export type ChapterDisplayStatus = 'unseen' | 'viewed' | 'studying' | 'credited'
 
 export function chapterDisplayStatus(
   chapter: StudyProgressChapter & Parameters<typeof objectiveReviewSchedules>[0], history: readonly StudyEvidence[],
+  historical = false,
 ): ChapterDisplayStatus {
   const state = chapterLearningState(chapter, history);
   if (state.retained) return 'credited';
-  if (objectiveReviewSchedules(chapter, history).some(schedule =>
+  if (objectiveReviewSchedules(chapter, history, undefined, historical).some(schedule =>
     schedule.review.mode === 'retention' || schedule.retentionFallback)) return 'pending-delayed-check';
   if (state.independent) return 'credited';
   if (state.theoryRead || state.practiceAnswered || history.some(event =>

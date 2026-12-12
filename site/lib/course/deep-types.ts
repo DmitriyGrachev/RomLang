@@ -58,6 +58,8 @@ export type StudyEvidence = {
  schedulePolicy?:number;
  /** Assistance explicitly requested for this submission, before merging hint history. */
  explicitHelp?:boolean;
+ /** The exercise was presented as training. Sync may never promote it. */
+ intent?:'training';
  exerciseId?:string;objectiveId?:string;familyId?:string;mode?:string;
  answer?:string;prompt?:string;assisted:boolean;status?:'correct'|'spelling'|'incorrect'|'pending'|'submitted';
  skill:StudySkill;score?:number;total?:number;scenario?:'main'|'transfer';canonical?:string;

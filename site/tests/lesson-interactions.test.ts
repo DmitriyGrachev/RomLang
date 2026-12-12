@@ -25,6 +25,9 @@ import {createLearningSync, v1LearningAdapter} from '../lib/course/sync.ts';
 import {buildLessonSteps, lessonEvidence} from '../lib/course/lesson-steps.ts';
 import {createAccumulator, validateEvent, withGradingData, type Catalog} from '../lib/course/records.ts';
 import {chapterLearningState} from '../lib/course/study-navigation.ts';
+import {readPracticeDraft, savePracticeDraft} from '../lib/course/practice-draft.ts';
+import {objectiveProgress, retentionAccess} from '../lib/course/deep-progress.ts';
+import {validateEvent as replayEvent} from '../lib/course/record-engine.ts';
 import {visibleLanguageSupport, romanianTextSegments, findRomanianPhraseMatches} from '../lib/course/romanian-glossary.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 import {buildContentBundles} from '../scripts/build-content-bundles.mjs';
@@ -103,6 +106,7 @@ function driver(chapter: DeepChapter, baseline: LearningEvent[] = []) {
       return event;
     },
     sendPrepared(prepared) {
+      raw.push(prepared.payload);
       const event = validateEvent(prepared, catalog, fold.snapshot);
       fold.append(event);
       sent.push(event);
@@ -279,9 +283,9 @@ test('the lazy lesson fallback closes by Escape or × and the loaded dialog hand
   appShell.unmount();
 });
 
-function openPractice(learning: Learning) {
+function openPractice(learning: Learning, id = original.id) {
   const renderer = mount();
-  const route = DeepPracticeView({id: original.id, learning, navigate});
+  const route = DeepPracticeView({id, learning, navigate});
   assert.equal(typeof route.type, 'function');
   return {
     render(): ReactNode {
@@ -390,6 +394,80 @@ test('choice word help masks notes for both Ana and citește', async () => {
   })), markup);
 });
 
+test('P1-1: submission across the deadline needs confirmation and a synced future answer cannot promote training', t => {
+  storage();
+  const due = Date.parse('2026-01-09T10:00:00Z');
+  t.mock.timers.enable({apis: ['Date'], now: due - 1000});
+  const item = (suffix: string) => original.exercises.find(item => item.id === original.id + '.' + suffix)!;
+  const c2 = item('control.02');
+  const wrong = 'Ana este acolo.';
+  assert.ok(c2.choices?.includes(wrong));
+  const baseline = (suffix: string, time: number): LearningEvent => ({
+    id: suffix, type: 'study', at: new Date(time).toISOString(),
+    payload: {chapterId: original.id, action: 'attempt', exerciseId: item(suffix).id, answer: item(suffix).answers[0]},
+  });
+  const route = original.id + '~control~' + c2.objectiveId;
+  for (const future of [false, true]) {
+    const journal = [baseline('control.01', due - 8 * 86400000), baseline('retention.01', due - 7 * 86400000)];
+    if (future) journal.push(baseline('control.02', due + 30000));
+    const {learning, sent, publish} = driver(original, journal);
+    const study = learning.snapshot.study;
+    const draft = readPracticeDraft(learning.accountScope, route, original, 'control', study, c2.objectiveId);
+    savePracticeDraft(learning.accountScope, route, {...draft, index: draft.ids.indexOf(c2.id), answer: wrong});
+    const screen = openPractice(learning, route);
+    const submit = (tree: ReactNode) => {
+      const form = find(tree, node => node.type === 'form');
+      (form.props.onSubmit as (event: {preventDefault(): void}) => void)({preventDefault() {}});
+    };
+    const tree = screen.render();
+    assert.equal(retentionAccess(original, c2, study, Date.now()).role, 'training');
+    assert.ok(find(tree, node => String(node.props.children).startsWith('Тренировка. Ответ')));
+    if (!future) t.mock.timers.tick(1000);
+    submit(tree);
+    if (!future) {
+      assert.equal(sent.length, 0);
+      const warning = screen.render();
+      assert.match(String(find(warning, node => node.props.role === 'alert').props.children), /ещё раз/);
+      submit(warning);
+    }
+    assert.equal(sent.length, 1);
+    assert.equal(Date.parse(sent[0].at), due);
+    assert.equal(sent[0].payload.status, 'incorrect');
+    assert.equal(sent[0].payload.intent, future ? 'training' : undefined);
+    assert.deepEqual(replayEvent(sent[0], withGradingData(lessonCatalog(original)), learning.snapshot, true), sent[0]);
+    publish();
+    const goal = objectiveProgress(original, learning.snapshot.study)[0];
+    assert.equal(goal.retained, future);
+    assert.equal(goal.evidence.some(e => e.id === sent[0].id), !future);
+    screen.unmount();
+  }
+});
+
+test('P1-2: a submitted receipt opens alongside the next check on the chapter and objective routes', t => {
+  storage();
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse('2026-01-09T10:00:00Z')});
+  const r = original.exercises.find(item => item.id === 'G.A0.01.retention.01')!;
+  const z = original.exercises.find(item => item.id === 'G.A0.01.o1.recovery')!;
+  for (const goal of [undefined, r.objectiveId]) for (const wrong of [false, true]) {
+    const journal = [original.exercises.find(item => item.id === 'G.A0.01.control.01')!, r].map((item, i): LearningEvent => ({
+      id: item.id, type: 'study', at: `2026-01-0${i + 1}T10:00:00Z`,
+      payload: {chapterId: original.id, action: 'attempt', exerciseId: item.id, answer: wrong && i ? 'eroare' : item.answers[0]},
+    }));
+    const {learning} = driver(original, journal);
+    const route = [original.id, 'retention', goal].filter(Boolean).join('~');
+    const study = learning.snapshot.study;
+    const saved = readPracticeDraft(learning.accountScope, route, original, 'retention', study.slice(0,1), goal);
+    savePracticeDraft(learning.accountScope, route, {...saved, receipt: r.id, answer: study[1].answer!});
+    const screen = openPractice(learning, route);
+    const tree = screen.render();
+    assert.ok(find(tree, node => node.props.text === z.prompt));
+    assert.ok(find(tree, node => node.type === 'summary' && Children.toArray(node.props.children as ReactNode).includes('Открыть предыдущий разбор')));
+    assert.ok(find(tree, node => node.type === 'p' && node.props.children === r.explanation));
+    assert.ok(find(tree, node => node.type === 'p' && node.props.children === (wrong ? 'Неверно' : 'Верно')));
+    screen.unmount();
+  }
+});
+
 test('PracticeRun and LessonRun send matching help, attempt and review payloads across reopen and changed receipts', async () => {
   storage();
   const lesson = driver(original);
@@ -452,9 +530,17 @@ test('PracticeRun and LessonRun send matching help, attempt and review payloads 
     });
     press(render(), label);
   }
-  assert.deepEqual(lesson.raw.filter(payload => payload.action !== 'view'), legacy.raw.filter(payload => payload.action !== 'review'));
+  // PracticeRun prepares the attempt with the exact instant used to show its role.
+  assert.equal(legacyAttempt.payload.intent, 'training');
+  const withoutIntent = (payload: LearningEvent['payload']) => {
+    const copy = {...payload};
+    delete copy.intent;
+    return copy;
+  };
+  assert.deepEqual(lesson.raw.filter(payload => payload.action !== 'view' && payload.action !== 'review'),
+    legacy.raw.filter(payload => payload.action !== 'review').map(withoutIntent));
   assert.deepEqual(lesson.sent.filter(event => event.payload.action !== 'view').map(event => event.payload),
-    legacy.sent.map(event => event.payload));
+    legacy.sent.map(event => withoutIntent(event.payload)));
   flow.unmount();
   practice.unmount();
 });

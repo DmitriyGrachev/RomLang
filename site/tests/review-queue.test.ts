@@ -160,15 +160,15 @@ test('retention review keeps the control warm-up needed to restore independence 
   assert.deepEqual(progress().evidence.slice(-2).map(e => e.exerciseId), served.ids);
 });
 
-test('the control route keeps its original order when only the second exercise can earn credit', () => {
+test('P2-4: the control route starts with the fresh second exercise that can earn credit', () => {
   const {chapter, goal, controls, snapshot, attempt, due} = seedA0();
   attempt(controls[0], 0, 'greșit');
   const [review] = due(1);
   const served = readPracticeDraft(null, review.route!, chapter, 'control', snapshot.study, goal);
-  assert.deepEqual(served.ids, controls.map(item => item.id));
-  assert.equal(review.exerciseId, controls[0].id);
-  controls.forEach(item => attempt(item, 1));
-  assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence.map(e => e.exerciseId), served.ids);
+  assert.deepEqual(served.ids, [controls[1].id, controls[0].id]);
+  assert.equal(review.exerciseId, controls[1].id);
+  attempt(controls[1], 1);
+  assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence.map(e => e.exerciseId), controls.map(item => item.id));
 });
 
 test('an accepted retention failure 30 seconds ahead still selects recovery in both entry points', t => {
@@ -199,7 +199,7 @@ test('an accepted retention success 30 seconds ahead retires the deadline immedi
   assert.deepEqual(due(3 + 31_000 / dayMs).filter(item => item.refId === goal || item.key.includes(goal)), []);
 });
 
-test('a saved retention draft blocks queue credit until the actual route can serve a creditable exercise', t => {
+test('a saved retention draft preserves the original answer while the queue opens the assigned exercise', t => {
   t.mock.timers.enable({apis: ['Date'], now: Date.parse(atDay(103))});
   const storage = new Map<string, string>();
   const priorWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
@@ -228,12 +228,16 @@ test('a saved retention draft blocks queue credit until the actual route can ser
   assert.deepEqual(read().ids, [recovery.id]);
   saved.answer = 'răspuns';
   savePracticeDraft(accountScope, route, saved);
-  assert.deepEqual(read(), saved);
-  assert.deepEqual(buildDailyQueue([objectiveSource], snapshot, activeCatalog, Date.now(), 1, accountScope).items, []);
+  const assigned = read();
+  assert.deepEqual(assigned.ids, [recovery.id]);
+  assert.equal(assigned.answer, '');
+  assert.equal(assigned.inputs?.[0].id, delayed.id);
+  assert.equal(assigned.inputs?.[0].answer, saved.answer);
+  assert.equal(buildDailyQueue([objectiveSource], snapshot, activeCatalog, Date.now(), 1, accountScope).items[0].exerciseId, recovery.id);
   const before = objectiveProgress(chapter, snapshot.study)[0].evidence;
   attempt(delayed, 103);
   assert.deepEqual(objectiveProgress(chapter, snapshot.study)[0].evidence, before);
-  assert.deepEqual(due(103, accountScope), []);
+  assert.equal(due(103, accountScope)[0].exerciseId, recovery.id);
 
   storage.clear();
   const [review] = due(103, accountScope);

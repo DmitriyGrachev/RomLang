@@ -12,7 +12,7 @@ import { reviewPortion } from './review.ts';
 import { chapterProgressShare, greetingFor } from './today-visuals.ts';
 import type { TodayContent } from './today-content.ts';
 
-type Destination = { page: 'learn' | 'session' | 'deep-practice' | 'review' | 'lesson' | 'life' | 'academy'; id?: string };
+type Destination = { page: 'learn' | 'session' | 'deep-practice' | 'review' | 'lesson' | 'life' | 'academy' | 'training'; id?: string };
 type PlanItem = {
   title: string;
   detail?: string;
@@ -96,7 +96,7 @@ export function todayViewData({
 
   const history = new Map<string, StudyEvidence[]>();
   for (const event of snapshot.study) {
-    if (event.chapterVersion !== projection.chapterVersion && event.action !== 'help') continue;
+    if (event.chapterVersion !== projection.chapterVersion && event.action !== 'help' && event.action !== 'attempt') continue;
     const events = history.get(event.chapterId);
     if (events) events.push(event);
     else history.set(event.chapterId, [event]);
@@ -109,16 +109,26 @@ export function todayViewData({
 
   let nextReviewDue = review?.nextDue ?? Infinity;
   // The queue simulates actual submissions, including hints and saved drafts.
-  const availableRoutes = new Set(review?.dueItems.filter(item => item.kind === 'objective')
-    .map(item => item.route?.split('~', 2).join('~')));
+  const availableRoutes = new Map<string, string[]>();
+  for (const {kind, route} of review?.dueItems ?? []) {
+    if (kind !== 'objective' || !route) continue;
+    const key = route.split('~', 2).join('~');
+    const routes = availableRoutes.get(key) ?? [];
+    routes.push(route);
+    availableRoutes.set(key, routes);
+  }
   const dueChecks = projection.chapters.flatMap(chapter => {
     const events = history.get(chapter.id);
     if (!events) return [];
     const due = Date.parse(nextStudyReview(chapter.id, events, chapter, now.getTime()) ?? '');
     if (due <= now.getTime()) {
       const destination = chapterCheckTarget(chapter.id, events, now, chapter);
-      if (review && !availableRoutes.has(destination.id)) return [];
-      return [{ chapter, due, destination }];
+      const routes = availableRoutes.get(destination.id);
+      if (review && !routes) return [];
+      // A single assigned check opens exactly the draft simulated in the queue.
+      // Group only when the chapter series actually covers multiple objectives.
+      if (routes?.length === 1) destination.id = routes[0];
+      return [{ chapter, due, destination, routes }];
     }
     if (due < nextReviewDue) nextReviewDue = due;
     return [];
@@ -127,9 +137,9 @@ export function todayViewData({
     const title = index.deep.find(item => item.id === chapter.id)?.title ?? chapter.id;
     return { title: `Проверка главы «${title}»`, minutes: 2, done: false, destination };
   });
-  const checkedRoutes = new Set(duePlan.map(item => item.destination.id));
+  const checkedRoutes = new Set(dueChecks.flatMap(check => check.routes ?? []));
   const dueItems = review?.dueItems.filter(item =>
-    item.kind !== 'objective' || !checkedRoutes.has(item.route?.split('~', 2).join('~') ?? '')) ?? [];
+    item.kind !== 'objective' || !checkedRoutes.has(item.route ?? '')) ?? [];
   const reviewCount = dueItems.length;
   const reviewDone = !!review && reviewCount === 0 && dueChecks.length === 0;
   const plan: PlanItem[] = [];
@@ -160,16 +170,14 @@ export function todayViewData({
   plan.push(...duePlan);
 
   const target = dailyStudyTarget(snapshot.preferences);
-  // Finishing a chapter also ends a short day's portion, even when only
-  // the last few delayed checks were left. Yesterday's credit cannot do so.
-  const finishedChapter = !allRetained && today.deep > 0 && today.total < target && projection.chapters.some(chapter => {
+  const finishedChapter = !allRetained && today.deep > 0 && projection.chapters.some(chapter => {
     if (!retained.has(chapter.id)) return false;
     const events = history.get(chapter.id)!;
     const before = events.filter(event => bucharestDay(event.at) !== today.date);
     return before.length < events.length && completedChapterCount([chapter], before, now) === 0;
   });
-  const portionDone = allRetained || today.total >= target || finishedChapter;
-  if (portionDone && !allRetained) {
+  const portionDone = today.total >= target;
+  if ((portionDone || finishedChapter) && !allRetained) {
     plan.push({
       title: finishedChapter ? 'Формы закреплены' : 'Дневная порция выполнена',
       detail: russianCount(today.total, ['задание', 'задания', 'заданий']),
@@ -197,7 +205,9 @@ export function todayViewData({
     const destination = checking
       ? (id.endsWith('~retention') ? { page, id } as const : chapterCheckTarget(chapter.id, snapshot.study, now, chapter))
       : savedSession && page === 'session' ? { page, id } as const : { page: 'learn', id: chapter.id } as const;
-    const inDuePlan = duePlan.some(item => item.destination.page === destination.page && item.destination.id === destination.id);
+    const assigned = duePlan.find(item => item.destination.page === destination.page &&
+      item.destination.id.split('~', 2).join('~') === destination.id);
+    const inDuePlan = !!assigned;
     const action = destination.page === 'deep-practice'
       ? (destination.id.endsWith('~retention') ? 'Повторить тему' : 'Проверить себя')
       : (resume ? 'Продолжить урок' : 'Начать урок');
@@ -212,10 +222,16 @@ export function todayViewData({
 
     next = {
       context: `${chapter.level} · ${sectionLabel} · глава ${chapterIds.indexOf(chapter.id) + 1} из ${chapterIds.length}`,
-      steps, title, goal: chapter.objectives[0]?.label ?? chapter.summary, example, action, destination,
+      steps, title, goal: chapter.objectives[0]?.label ?? chapter.summary, example, action, destination: assigned?.destination ?? destination,
       progress: chapterProgressShare(progress), optional: portionDone && !inDuePlan,
     };
     firstLesson = !checking && !resume && history.size === 0 && today.total === 0 && reviewDone;
+  }
+  if (!next && !portionDone) {
+    plan.push({
+      title: 'Продолжить тренировку', detail: `Дневная порция — ${today.total} из ${target} заданий`,
+      minutes: Math.ceil((target - today.total) / 2), done: false, destination: {page:'training'},
+    });
   }
 
   // Estimate from distinct activities on the Bucharest study date, including deep reviews.
