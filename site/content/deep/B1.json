@@ -2281,17 +2281,17 @@
         "mode": "control",
         "sinceSchedulePolicy": 4,
         "kind": "gap",
-        "prompt": "Редактируете субтитры к репортажу. В обеих сценах реакция мгновенная. Сначала союз из двух слов, затем из трёх. Добавьте a vedea в сложном прошедшем. Впишите оба пропуска по порядку через косую черту.\nAm ridicat mâna ___ taxiul. ___ steagul, piloții au încetinit.",
+        "prompt": "Редактируете субтитры к репортажу. В обеих сценах реакция мгновенная. Сначала союз из двух слов, затем из трёх. Добавьте a vedea в сложном прошедшем с тем же подлежащим, что и в главной части. Впишите оба пропуска по порядку через косую черту.\nAi ridicat mâna ___ taxiul. ___ steagul, piloții au încetinit.",
         "answers": [
-          "imediat ce am văzut / de îndată ce au văzut",
-          "imediat ce am văzut/de îndată ce au văzut",
-          "imediat ce am văzut, de îndată ce au văzut",
-          "îndată ce am văzut / de îndată ce au văzut",
-          "îndată ce am văzut/de îndată ce au văzut",
-          "îndată ce am văzut, de îndată ce au văzut"
+          "imediat ce ai văzut / de îndată ce au văzut",
+          "imediat ce ai văzut/de îndată ce au văzut",
+          "imediat ce ai văzut, de îndată ce au văzut",
+          "îndată ce ai văzut / de îndată ce au văzut",
+          "îndată ce ai văzut/de îndată ce au văzut",
+          "îndată ce ai văzut, de îndată ce au văzut"
         ],
-        "explanation": "В первой сцене рассказчик поднял руку, едва заметив такси. После imediat ce ему нужна форма am văzut. Во второй сцене флаг увидели несколько пилотов, поэтому после de îndată ce стоит au văzut. Обе связки исключают задержку даже в рассказе о прошлом.",
-        "hint": "В первой сцене видит рассказчик, во второй — несколько пилотов."
+        "explanation": "В первой сцене собеседник поднял руку, едва заметив такси. После imediat ce ему нужна форма ai văzut. Во второй сцене флаг увидели несколько пилотов, поэтому после de îndată ce стоит au văzut. Обе связки исключают задержку даже в рассказе о прошлом.",
+        "hint": "В первой сцене видит собеседник, во второй — несколько пилотов."
       },
       {
         "id": "G.B1.02.practice.a234",
@@ -17349,6 +17349,11 @@
       {
         "ro": "a relua",
         "ru": "возобновлять; возвращаться к чему-либо"
+      },
+      {
+        "ro": "Privindu-l cu atenție, am recunoscut tabloul.",
+        "ru": "Внимательно посмотрев на него, я узнал картину.",
+        "note": "Местоимение относится к существительному tablou среднего рода в единственном числе."
       }
     ]
   },
@@ -20755,6 +20760,11 @@
       {
         "ro": "a explica",
         "ru": "объяснять"
+      },
+      {
+        "ro": "funcționau",
+        "ru": "работали, функционировали",
+        "note": "Imperfect для нескольких устройств или организаций. В единственном числе будет funcționa."
       }
     ]
   },
@@ -23679,6 +23689,21 @@
       {
         "ro": "a repeta",
         "ru": "повторять"
+      },
+      {
+        "ro": "s-a răcit",
+        "ru": "остыл, остыла, похолодало",
+        "note": "Так говорят и о еде, и о погоде."
+      },
+      {
+        "ro": "a acceptat",
+        "ru": "принял, согласился",
+        "note": "Perfect compus от a accepta для одного человека."
+      },
+      {
+        "ro": "au economisit",
+        "ru": "сэкономили",
+        "note": "Так можно сказать и о деньгах, и о времени."
       }
     ]
   },
