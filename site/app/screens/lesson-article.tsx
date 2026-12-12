@@ -4,6 +4,7 @@ import type {TheoryVisual} from '../../lib/course/theory-visual-types.ts';
 import type {loadChapter} from '../../lib/course/content-client.ts';
 import type {Navigate} from '../components/CourseApp';
 import {TheoryVisualFigure} from '../components/TheoryVisualFigure.tsx';
+import {ArticleCheck} from '../components/ArticleCheck.tsx';
 import {RomanianText} from '../ds/RomanianText.tsx';
 import {SayButton} from '../ds/SayButton.tsx';
 import {pageHref} from '../shell/routing.ts';
@@ -28,7 +29,7 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
   chapterTitles?: ReadonlyMap<string, string>;
   navigate?: Navigate;
 }) {
-  function chapterLink(page: 'theory' | 'academy' | 'deep', id: string, label: string) {
+  function chapterLink(page: 'theory' | 'academy' | 'deep' | 'portfolio' | 'speaking', id: string, label: string) {
     function follow(event: MouseEvent<HTMLAnchorElement>) {
       if (!navigate || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -91,6 +92,14 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
         <h4>Объясните своими словами</h4>
         <ol>{chapter.selfExplanation.map((question, index) => <li key={index}>{question}</li>)}</ol>
       </section>
+      {chapter.articleCheck && <ArticleCheck article={chapter.articleCheck} />}
+      {(chapter.writing.transferLabel || chapter.speaking.reply) && <section>
+        <h4>Самостоятельная работа</h4>
+        <ul>
+          {chapter.writing.transferLabel && chapterLink('portfolio', chapter.id+'~transfer', chapter.writing.transferLabel)}
+          {chapter.speaking.reply && chapterLink('speaking', chapter.id, 'Разыграть диалог в два шага')}
+        </ul>
+      </section>}
       {Boolean(chapter.vocabulary?.length) && <section>
         <h4>Слова этой главы</h4>
         <dl className="rl-lesson-vocabulary">
