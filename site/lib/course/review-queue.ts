@@ -1,5 +1,6 @@
 import {bucharestDay} from './daily-event.ts';
 import {objectiveProgress, objectiveReviewSchedules, retentionAccess} from './deep-progress.ts';
+import {maintenanceDue} from './retention-schedule.ts';
 import {DAY_MS, MAINTENANCE_STEPS_DAYS} from './review-schedules.ts';
 import {validateStudyPayload} from './study-validation.ts';
 import type {DeepChapter, StudyEvidence} from './deep-types.ts';
@@ -99,6 +100,10 @@ export const legacySource: ReviewSource = {
   },
 };
 
+function clampFuture(event: StudyEvidence, now: number) {
+  return Date.parse(event.at) > now ? {...event, at: new Date(now).toISOString()} : event;
+}
+
 function creditablePractice(
   chapter: DeepChapter, id: string, mode: 'control' | 'retention', history: StudyEvidence[],
   now: number, accountScope: string | null,
@@ -107,6 +112,7 @@ function creditablePractice(
   const draft = readPracticeDraft(accountScope, route, chapter, mode, history, id, now);
   const exerciseId = draft.ids[draft.index];
   const simulated = [...history];
+  const legacy = !history.some(e => e.objectiveId === id && (e.schedulePolicy ?? 1) >= 2);
   const chapters = new Map([[chapter.id, chapter]]);
   const at = new Date(now).toISOString();
   for (let index = draft.index; index < draft.ids.length; index++) {
@@ -117,12 +123,16 @@ function creditablePractice(
     const answer = item.answers[0];
     if (!answer?.trim()) continue;
     // A warm-up or a saved assisted attempt can affect credit for the next task.
-    // The validator only needs the transfer prompt lookup for feedback.
+    // The old validator considered all received contacts, even ahead of its clock.
+    const prior = legacy ? simulated.map(e => clampFuture(e, now)) : simulated;
     const payload = validateStudyPayload({
       chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer,
       assisted: resumed && (draft.help || draft.wordHelp || draft.retrying === true),
-    }, chapters, simulated, at, () => undefined);
+    }, chapters, prior, at, () => undefined);
     const attempt = {...payload, id: `~queue:${index}`, at} as StudyEvidence;
+    // Predict the historical route under the same rules as the journal.
+    // Only the simulation is affected. Real submissions always use policy 2.
+    if (legacy) delete attempt.schedulePolicy;
     simulated.push(attempt);
     if (item.mode === mode && attempt.status === 'correct'
       && objectiveProgress(chapter, simulated).find(goal => goal.id === id)?.evidence.includes(attempt)) {
@@ -151,17 +161,23 @@ export function objectiveQueueSchedules<T extends ScheduleChapter>(
   return [...historyByChapter].flatMap(([chapterId, history]) => {
     const chapter = chapters.get(chapterId);
     if (!chapter) return [];
-    // Keep the queue's immediate retry for a clock-skewed training mistake.
-    // Graded checks must retain their actual timestamps for interval eligibility.
-    const scheduledHistory = history.map(event => event.mode === 'practice' && Date.parse(event.at) > now
-      ? {...event, at: new Date(now).toISOString()}
-      : event);
+    // Only the old queue clamped all timestamps. Policy 2 needs the real
+    // check times for interval eligibility, even with a skewed clock.
+    const legacy = history.every(e => (e.schedulePolicy ?? 1) < 2);
+    const scheduledHistory = history.map(event => legacy || event.mode === 'practice' ? clampFuture(event, now) : event);
     const goals = objectiveReviewSchedules(chapter, scheduledHistory, now).map((schedule) => {
       const {id, review, retentionFallback, failed, maintenanceAnchor, evidence} = schedule;
       const checks: ScheduledCheck[] = [];
-      const reason = maintenanceAnchor ? 'maintenance' : failed ? 'failed-recently' : 'due';
-      for (const check of [retentionFallback, review]) {
-        if (check) checks.push({mode: check.mode, due: new Date(check.at).toISOString(), reason});
+      if (maintenanceAnchor) {
+        // Family cooldowns affect availability, never the number of overdue days.
+        const last = evidence.findLast(e => e.mode === 'retention')!;
+        const due = maintenanceDue(maintenanceAnchor, last);
+        if (due !== undefined) checks.push({mode: 'retention', due: new Date(due).toISOString(), reason: 'maintenance'});
+      } else {
+        const reason = failed ? 'failed-recently' : 'due';
+        for (const check of [retentionFallback, review]) {
+          if (check) checks.push({mode: check.mode, due: new Date(check.at).toISOString(), reason});
+        }
       }
       return {id, checks, lastCheck: evidence.at(-1)?.at};
     });

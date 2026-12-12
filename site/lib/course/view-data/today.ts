@@ -108,15 +108,22 @@ export function todayViewData({
   const allRetained = projection.chapters.length > 0 && retained.size === projection.chapters.length;
 
   let nextReviewDue = review?.nextDue ?? Infinity;
+  // The queue simulates actual submissions, including hints and saved drafts.
+  const availableRoutes = new Set(review?.dueItems.filter(item => item.kind === 'objective')
+    .map(item => item.route?.split('~', 2).join('~')));
   const dueChecks = projection.chapters.flatMap(chapter => {
-    if (!history.has(chapter.id)) return [];
-    const due = Date.parse(nextStudyReview(chapter.id, history.get(chapter.id)!, chapter, now.getTime()) ?? '');
-    if (due <= now.getTime()) return [{ chapter, due }];
+    const events = history.get(chapter.id);
+    if (!events) return [];
+    const due = Date.parse(nextStudyReview(chapter.id, events, chapter, now.getTime()) ?? '');
+    if (due <= now.getTime()) {
+      const destination = chapterCheckTarget(chapter.id, events, now, chapter);
+      if (!availableRoutes.has(destination.id) && events.some(event => (event.schedulePolicy ?? 1) >= 2)) return [];
+      return [{ chapter, due, destination }];
+    }
     if (due < nextReviewDue) nextReviewDue = due;
     return [];
   }).sort((a, b) => a.due - b.due);
-  const duePlan = dueChecks.map(({ chapter }) => {
-    const destination = chapterCheckTarget(chapter.id, snapshot.study, now, chapter);
+  const duePlan = dueChecks.map(({ chapter, destination }) => {
     const title = index.deep.find(item => item.id === chapter.id)?.title ?? chapter.id;
     return { title: `Проверка главы «${title}»`, minutes: 2, done: false, destination };
   });

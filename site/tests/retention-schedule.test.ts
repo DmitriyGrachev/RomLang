@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
-import {DEEP_VERSION, nextStudyReview, objectiveProgress, retentionAccess, retentionReadyAt, validateStudyPayload} from '../lib/course/deep-engine.ts';
+import {DEEP_VERSION, familiarCheckAt, nextStudyReview, objectiveProgress, retentionAccess, retentionReadyAt, retentionSeries, validateStudyPayload} from '../lib/course/deep-engine.ts';
+import {completedChapterCount} from '../lib/course/next-action.ts';
 import type {StudyEvidence} from '../lib/course/deep-types.ts';
 import {practiceItems, readPracticeDraft, savePracticeDraft} from '../lib/course/practice-draft.ts';
 import {validateEvent} from '../lib/course/record-engine.ts';
 import {reduceEvents, withGradingData} from '../lib/course/records.ts';
-import {objectiveQueueSchedules} from '../lib/course/review-queue.ts';
+import {objectiveQueueSchedules, objectiveSource} from '../lib/course/review-queue.ts';
 import {DAY_MS} from '../lib/course/review-schedules.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 import {todayViewData} from '../lib/course/view-data/today.ts';
@@ -33,17 +34,17 @@ function answer(events: LearningEvent[], suffix: string, at: string, wrong = fal
   return event;
 }
 
-function assertDue(events: LearningEvent[], now: string, due: string) {
+function assertDue(events: LearningEvent[], now: string, due: string, admission = due, queueDue = due) {
   const snapshot = state(events);
   const study = snapshot.study;
   assert.equal(nextStudyReview(chapter.id, study, chapter), due);
-  assert.equal(retentionReadyAt(chapter.id, goal, study), Date.parse(due));
+  assert.equal(retentionReadyAt(chapter.id, goal, study), Date.parse(admission));
   const practice = chapter.exercises.find(item => item.id === 'G.B2.26.practice.01')!;
   const screen = retentionAccess(chapter, practice, study, Date.parse(now));
-  assert.equal(screen.readyAt, Date.parse(due));
-  assert.equal(screen.available, false);
+  assert.equal(screen.readyAt, Date.parse(admission));
+  assert.equal(screen.available, Date.parse(now) >= Date.parse(admission));
   const [schedule] = objectiveQueueSchedules(deepChapterMap, study, Date.parse(now));
-  assert.equal(schedule.goals[0].checks[0].due, due);
+  assert.equal(schedule.goals[0].checks[0].due, queueDue);
   const content = {
     index: {deep: [chapter]},
     projection: {chapterVersion: DEEP_VERSION, chapters: [chapter], sections: []},
@@ -84,7 +85,7 @@ test('a legacy short interval straddling UTC midnight is kept until the next due
   old.push(answer(old, 'retention.01', '2026-01-02T23:30:00Z'));
   old.push(answer(old, 'retention.06', '2026-01-03T00:30:00Z'));
   for (const event of old) delete event.payload.schedulePolicy;
-  assertDue(old, jan(3), '2026-01-24T00:30:00.000Z');
+  assertDue(old, jan(3), '2026-01-24T00:30:00.000Z', jan(2));
   // Both historic successes were on 3 January locally. The third answer
   // therefore completes only the second Bucharest date, not maintenance.
   const next = answer(old, 'o2.recovery', jan(24));
@@ -102,9 +103,9 @@ test('stored grades and accelerated legacy intervals survive replay, including t
     old.push(stored);
   }
   const firstThree = old.slice(0, 3);
-  assertDue(firstThree, jan(3), jan(24));
+  assertDue(firstThree, jan(3), jan(24), jan(2));
   assert.equal(progress(firstThree).evidence.length, 3);
-  assertDue(old, jan(4), '2026-03-04T22:00:00.000Z');
+  assertDue(old, jan(4), jan(25), jan(2), '2026-03-04T22:00:00.000Z');
   assert.equal(progress(old).evidence.length, 4);
   const live = answer(firstThree, 'o2.recovery', jan(4));
   assert.deepEqual(validateEvent(live, catalog, state(firstThree), true), live);
@@ -191,4 +192,151 @@ test('none of the 360 objectives offers a fresh second check on the following da
     count++;
   }
   assert.equal(count, 360);
+});
+
+const reviewCatalog = {wordIds: new Set<string>(), studyChapters: deepChapterMap};
+
+function hint(events: LearningEvent[], suffix: string, at: string) {
+  const targetId = chapter.id + '.' + suffix;
+  return validateEvent({
+    id: 'help.' + targetId, type: 'study', at, payload: {action: 'help', chapterId: chapter.id, targetId},
+  }, catalog, state(events));
+}
+
+test('P1-2: a stale recovery answer leaves the scheduled family available in all 191 two-family objectives', () => {
+  let count = 0;
+  for (const chapter of deepChapters) for (const {id} of chapter.objectives) {
+    const candidates = chapter.exercises.filter(item => item.mode === 'retention' && item.objectiveId === id);
+    if (new Set(candidates.map(item => item.familyId)).size !== 2) continue;
+    const control = chapter.exercises.find(item => item.objectiveId === id && item.mode === 'control')!;
+    const first = candidates[0];
+    const recovery = candidates.find(item => item.familyId !== first.familyId)!;
+    function submit(events: LearningEvent[], item: typeof control, day: number) {
+      return validateEvent({
+        id: item.id + '.' + day, type: 'study', at: jan(day),
+        payload: {action: 'attempt', chapterId: chapter.id, exerciseId: item.id, answer: item.answers[0]},
+      }, catalog, state(events));
+    }
+    const start = submit([], control, 1);
+    const check = submit([start], first, 2);
+    const early = submit([start], recovery, 3);
+    const merged = [start, early, check, early, check];
+    const snapshot = state(merged);
+    const {study} = snapshot;
+    assert.equal(study.length, 3);
+    const now = Date.parse(jan(9));
+    const expected = state([start, check]);
+    const evidence = (history: StudyEvidence[]) => objectiveProgress(chapter, history).find(o => o.id === id)!.evidence;
+    assert.deepEqual(evidence(study), evidence(expected.study), id);
+    assert.equal(nextStudyReview(chapter.id, study, chapter), jan(9), id);
+    assert.equal(familiarCheckAt(recovery, study), undefined, id);
+    const duplicated = [...study, ...structuredClone(study)];
+    assert.equal(familiarCheckAt(recovery, duplicated), undefined, id);
+    assert.equal(retentionAccess(chapter, recovery, duplicated, now).available, true, id);
+    assert.deepEqual(retentionSeries(chapter, study, now), [recovery], id);
+    assert.equal(retentionAccess(chapter, recovery, study, now).available, true, id);
+    const queue = objectiveSource.items(snapshot, now, reviewCatalog);
+    assert.equal(queue[0]?.exerciseId, recovery.id, id);
+    assert.deepEqual(queue, objectiveSource.items(expected, now, reviewCatalog), id);
+    const due = submit(merged, recovery, 9);
+    assert.equal(due.payload.novel, false);
+    assert.equal(evidence(state([...merged, due]).study).at(-1)?.id, due.id);
+    count++;
+  }
+  assert.equal(count, 191);
+});
+
+test('P1-3: late hints block first credit and spaced successes or failures without rewriting grades', () => {
+  const start = [answer([], 'control.02', jan(1))];
+  const first = answer(start, 'retention.01', jan(2));
+  const help = hint(start, 'retention.01', '2026-01-02T09:59:50.000Z');
+  const onTime = [...start, help, answer([...start, help], 'retention.01', jan(2))];
+  const late = [...start, first, help];
+  assert.equal(progress([...start, first]).retained, true);
+  assert.deepEqual(progress(late), progress(onTime));
+  assert.equal(progress(late).independent, false);
+  assert.equal(progress(late).retained, false);
+  assert.equal(state(late).study.find(e => e.id === first.id)?.assisted, false);
+  const singleGoal = {...chapter, objectives: [chapter.objectives[1]]};
+  assert.equal(completedChapterCount([singleGoal], state(late).study, Date.parse(jan(3))), 0);
+  const contact = hint(start, 'retention.01', jan(6));
+  const after = answer([...start, contact], 'retention.01', jan(2));
+  assert.equal(after.payload.assisted, false);
+  assert.equal(progress([...start, contact, after]).retained, true);
+  const history = [...start, first];
+  for (const wrong of [false, true]) {
+    const repeat = answer(history, 'retention.01', jan(23), wrong);
+    assert.equal(repeat.payload.reassessment, true);
+    const merged = [...history, repeat, contact];
+    assert.deepEqual(progress(merged).evidence, progress(history).evidence);
+    assert.equal(progress(merged).retained, true);
+    assert.equal(state(merged).study.find(e => e.id === repeat.id)?.status, wrong ? 'incorrect' : 'correct');
+  }
+});
+
+test('P2-4: server validation of two family contacts in reverse order credits the earlier one', () => {
+  const start = [answer([], 'control.02', jan(1))];
+  const first = answer(start, 'retention.01', jan(2));
+  const second = answer(start, 'retention.01', jan(3));
+  const normal = [...start, first, validateEvent(second, catalog, state([...start, first]))];
+  const reversed = [...start, second, validateEvent(first, catalog, state([...start, second]))];
+  assert.equal(reversed[2].payload.novel, true);
+  assert.equal(progress(normal).retained, true);
+  assert.deepEqual(progress(reversed), progress(normal));
+  // Previously stored server flags can already reflect the wrong delivery order.
+  reversed[2].payload.novel = false;
+  assert.deepEqual(progress(reversed).evidence.map(e => e.id), [start[0].id, first.id]);
+  assert.equal(nextStudyReview(chapter.id, state(reversed).study, chapter), jan(9));
+});
+
+test('P2-5: Today waits for an available maintenance task while overdue days use the nominal deadline', () => {
+  const events: LearningEvent[] = [];
+  for (const [i, suffix] of ['control.02', 'retention.01', 'retention.06', 'o2.recovery'].entries()) {
+    events.push(answer(events, suffix, jan([1, 2, 9, 30][i])));
+  }
+  const now = Date.parse('2026-03-31T10:00:00Z');
+  assert.equal(objectiveSource.items(state(events), now, reviewCatalog)[0].reason, 'maintenance');
+  for (const suffix of ['retention.01', 'retention.02', 'retention.03', 'retention.06', 'o2.recovery']) {
+    events.push(hint(events, suffix, '2026-03-30T10:00:00.000Z'));
+  }
+  for (const item of deepChapters[0].exercises.filter(item => item.mode === 'practice').slice(0, 5)) {
+    events.push(validateEvent({
+      id: item.id, type: 'study', at: new Date(now).toISOString(),
+      payload: {action: 'attempt', chapterId: deepChapters[0].id, exerciseId: item.id, answer: item.answers[0]},
+    }, catalog, state(events)));
+  }
+  const snapshot = state(events);
+  snapshot.preferences.dailyTarget = 5;
+  assert.deepEqual(retentionSeries(chapter, snapshot.study, now), []);
+  const dueItems = objectiveSource.items(snapshot, now, reviewCatalog);
+  assert.deepEqual(dueItems, []);
+  const content = {
+    index: {deep: [chapter]}, review: {dueItems, minutes: 0},
+    projection: {chapterVersion: DEEP_VERSION, chapters: [chapter], sections: []},
+  } as unknown as TodayContent;
+  const today = todayViewData({content, snapshot, now: new Date(now)});
+  assert.equal(today.done, true);
+  assert.ok(today.plan.every(item => item.done));
+  const available = Date.parse('2026-04-20T10:00:00Z');
+  assert.equal(today.nextReviewDue, available);
+  const [late] = objectiveSource.items(snapshot, available, reviewCatalog);
+  assert.equal(late.due, '2026-03-30T21:00:00.000Z');
+  assert.equal(late.overdueDays, 20);
+});
+
+test('P3: absent novel stays absent on direct reduction and uses the old default on explicit replay', () => {
+  const events = [answer([], 'control.02', jan(1))];
+  events.push(answer(events, 'retention.01', jan(2)));
+  for (const event of events) {
+    delete event.payload.schedulePolicy;
+    delete event.payload.novel;
+    Object.assign(event.payload, {answer: 'old key', rules: 1});
+  }
+  assert.ok(state(events).study.every(e => e.novel === undefined));
+  assert.equal(progress(events).retained, false);
+  const replay = events.map(event => validateEvent(event, catalog, state(events), true));
+  assert.ok(replay.every(e => e.payload.novel === true && e.payload.rules === 1 && e.payload.status === 'correct'));
+  assert.equal(progress(replay).retained, true);
+  events[1].payload.novel = false;
+  assert.equal(validateEvent(events[1], catalog, state(events), true).payload.novel, false);
 });

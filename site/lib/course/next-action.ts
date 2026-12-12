@@ -57,7 +57,7 @@ export function completedChapterCount(
   const cutoff = Number(now);
   const byChapter = new Map<string, StudyEvidence[]>();
   for (const event of history) {
-    if (event.chapterVersion !== DEEP_VERSION || event.action !== 'attempt' || !(Date.parse(event.at) <= cutoff)) continue;
+    if (event.chapterVersion !== DEEP_VERSION || (event.action !== 'attempt' && event.action !== 'help') || !(Date.parse(event.at) <= cutoff)) continue;
     const events = byChapter.get(event.chapterId);
     if (events) events.push(event);
     else byChapter.set(event.chapterId, [event]);
