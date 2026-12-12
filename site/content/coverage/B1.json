@@ -1022,6 +1022,39 @@
       "note": "Дескриптор относится к уточнению уже сообщённой информации; языковую форму выбирает ученик."
     }
   },
+  "G.B1.35.o1": {
+    "section": "meaning",
+    "example": "Râul a ieșit din matcă la prânz.",
+    "genre": "Сводка с горного озера",
+    "transferPrompt": "Dimineață a căzut grindină la cabană. Seara ar putea ninge pe vârf. Doar ghizii primesc raportul la ora cinci. Передайте по-румынски наблюдение и прогноз раздельно, укажите получателей и время.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Processing text in writing",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Сохраните время наблюдения, круг получателей и вероятность события."
+    }
+  },
+  "G.B1.35.o2": {
+    "section": "contrasts",
+    "example": "Vânzătorul a semnalat dispariția unei genți.",
+    "genre": "Поправка для газеты",
+    "transferPrompt": "Titlu — Furt la teatru. Mesajul actriței — Nu găsesc pălăria. Poate a luat-o cineva. Исправьте заголовок по-румынски и дайте короткую сводку с автором версии, сохранив неопределённость.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Processing text in writing",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Передайте слова актрисы, сохранив её сомнение в причине пропажи."
+    }
+  },
+  "G.B1.35.o3": {
+    "section": "limits",
+    "example": "După părerea mea, raportul e prea lung.",
+    "genre": "Отзыв о приложении",
+    "transferPrompt": "Aplicația de bilete arată locurile libere, dar nu afișează prețurile. По-румынски опишите экран, дайте свою оценку удобства и поясните, о чём нельзя судить без цены.",
+    "source": {
+      "title": "CEFR Companion Volume (2020) · B1 · Processing text in writing",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "note": "Отделите видимые сведения от личного суждения о сервисе."
+    }
+  },
   "G.B1.28.o1": {
     "section": "formation",
     "example": "Lucram la raport când a venit răspunsul.",
