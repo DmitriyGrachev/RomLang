@@ -519,7 +519,8 @@
       "gender": "f",
       "plural": "",
       "definite": "teama",
-      "uncountable": true
+      "uncountable": true,
+      "singularOnly": true
     },
     "example": {
       "ro": "Mi-a fost teamă când am auzit zgomotul.",

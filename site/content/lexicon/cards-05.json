@@ -490,7 +490,25 @@
       "ro": "O să aștept la intrare.",
       "ru": "Я буду ждать у входа."
     },
-    "note": "Aștept autobuzul — «Я жду автобус». O aștept pe Ana — «Я жду Ану». Возвратная форма выражает предположение или ожидание события. Mă aștept la o întârziere — «Я ожидаю задержки»."
+    "note": "Aștept autobuzul — «Я жду автобус». O aștept pe Ana — «Я жду Ану». Возвратная форма выражает предположение или ожидание события. Mă aștept la o întârziere — «Я ожидаю задержки».",
+    "cardSenses": {
+      "ACA.B1.02.w5": {
+        "pos": "verb",
+        "ru": "ожидать, предполагать",
+        "verb": {
+          "conjugation": "I",
+          "eu": "aștept",
+          "el": "așteaptă",
+          "participle": "așteptat",
+          "reflexive": "se"
+        },
+        "example": {
+          "ro": "Mă aștept la o întârziere.",
+          "ru": "Я ожидаю задержки."
+        },
+        "note": "A se aștepta la ceva — ожидать чего-либо. Когда речь о том, что кто-то ждёт автобус, говорят a aștepta autobuzul."
+      }
+    }
   },
   {
     "id": "A2.d033",
@@ -1649,7 +1667,7 @@
     ],
     "lemma": "muta",
     "stress": "mutá",
-    "ru": "переносить; перемещать; переезжать",
+    "ru": "переносить; перемещать",
     "pos": "verb",
     "level": "A2",
     "theme": "time-calendar",
@@ -1663,7 +1681,25 @@
       "ro": "Putem muta întâlnirea pe joi?",
       "ru": "Можно перенести встречу на четверг?"
     },
-    "note": "A muta întâlnirea de marți pe joi — «перенести встречу со вторника на четверг»; a se muta — «переезжать»."
+    "note": "A muta întâlnirea de marți pe joi — «перенести встречу со вторника на четверг»; a se muta — «переезжать».",
+    "cardSenses": {
+      "ACA.A2.01.w1": {
+        "pos": "verb",
+        "ru": "переезжать, переселяться",
+        "verb": {
+          "conjugation": "I",
+          "eu": "mut",
+          "el": "mută",
+          "participle": "mutat",
+          "reflexive": "se"
+        },
+        "example": {
+          "ro": "Ne mutăm la Brașov în iunie.",
+          "ru": "В июне мы переезжаем в Брашов."
+        },
+        "note": "Mă mut — я переезжаю. Mut masa — я передвигаю стол."
+      }
+    }
   },
   {
     "id": "A2.d2004",

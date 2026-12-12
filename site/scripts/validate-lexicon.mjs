@@ -152,6 +152,9 @@ function checkGrammarFields(entry, error) {
   const required = (field, ok) => { if (!ok) error(`${pos} needs a valid «${field}» block`); };
   if (pos === 'noun') {
     const n = entry.noun;
+    if (n?.singularOnly !== undefined && (n.singularOnly !== true || n.uncountable !== true || n.plural !== '')) {
+      error('singularOnly needs an uncountable noun without a plural');
+    }
     required('noun', n && GENDERS.includes(n.gender) && (n.uncountable === true || nonEmpty(n.plural)) && nonEmpty(n.definite) && (n.uncountable === undefined || n.uncountable === true));
   } else if (entry.noun) error('«noun» is allowed only for nouns');
   if (pos === 'verb') {

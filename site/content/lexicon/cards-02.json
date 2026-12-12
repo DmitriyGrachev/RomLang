@@ -805,7 +805,7 @@
     ],
     "lemma": "adapta",
     "stress": "adaptá",
-    "ru": "адаптировать; (a se adapta) приспосабливаться",
+    "ru": "приспосабливаться, адаптироваться",
     "pos": "verb",
     "level": "B1",
     "theme": "abstract",
@@ -813,13 +813,31 @@
       "conjugation": "I",
       "eu": "adaptez",
       "el": "adaptează",
-      "participle": "adaptat"
+      "participle": "adaptat",
+      "reflexive": "se"
     },
     "example": {
       "ro": "M-am adaptat la noul program.",
       "ru": "Я привык к новому графику."
     },
-    "note": "Чаще с «se»: a se adapta la + сущ. — «адаптироваться к чему-то»."
+    "note": "A se adapta la ceva — приспосабливаться к чему-либо. A adapta ceva — адаптировать что-либо.",
+    "cardSenses": {
+      "ACA.B1.20.w8": {
+        "pos": "verb",
+        "ru": "адаптировать, приспособить что-либо",
+        "verb": {
+          "conjugation": "I",
+          "eu": "adaptez",
+          "el": "adaptează",
+          "participle": "adaptat"
+        },
+        "example": {
+          "ro": "Am adaptat jocul pentru copii.",
+          "ru": "Мы адаптировали игру для детей."
+        },
+        "note": "Укажите, что именно вы меняете. Если вы сами привыкаете к новым условиям, скажите mă adaptez la…"
+      }
+    }
   },
   {
     "id": "ACA.B1.02.w7",

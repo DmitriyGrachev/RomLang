@@ -89,6 +89,7 @@
 | lexicon/cards-02.json | ACA.A2.14.w11 | ridica | example |
 | lexicon/cards-02.json | ACA.A2.07.w5 | tăia | note |
 | lexicon/cards-02.json | ACA.A2.04.w3 | utilitate | example |
+| lexicon/cards-02.json | ACA.B1.11.w11 | adapta | ru, verb, note, cardSenses |
 | lexicon/cards-02.json | ACA.B1.12.w3 | aprobare | example |
 | lexicon/cards-02.json | ACA.B1.07.w11 | bancă | ru, example |
 | lexicon/cards-02.json | ACA.B1.05.w2 | cheltuială | example |
@@ -153,7 +154,7 @@
 | lexicon/cards-05.json | A2.d2060 | anulat | note |
 | lexicon/cards-05.json | A2.d065 | aparține | note |
 | lexicon/cards-05.json | A2.d2026 | aprinde | verb, note |
-| lexicon/cards-05.json | A2.d048 | aștepta | note |
+| lexicon/cards-05.json | A2.d048 | aștepta | note, cardSenses |
 | lexicon/cards-05.json | A2.d2028 | bec | example |
 | lexicon/cards-05.json | A2.d079 | cerere | example |
 | lexicon/cards-05.json | A2.d041 | confirmare | example |
@@ -167,6 +168,7 @@
 | lexicon/cards-05.json | A2.d040 | întârziere | example |
 | lexicon/cards-05.json | A2.d028 | întoarce | ru, verb |
 | lexicon/cards-05.json | A2.d107 | mână | note |
+| lexicon/cards-05.json | A2.d047 | muta | ru, cardSenses |
 | lexicon/cards-05.json | A2.d001 | obicei | example, note |
 | lexicon/cards-05.json | A2.d108 | oboseală | noun, example, note |
 | lexicon/cards-05.json | A2.d010 | odihni | note |

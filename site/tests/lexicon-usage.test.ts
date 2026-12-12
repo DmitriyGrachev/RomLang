@@ -77,6 +77,28 @@ test('a card surface keeps its own stress and does not redefine the lemma in the
   assert.equal(lookupRomanianWord('ieftin', 'A2.35')?.ru, 'дешёвый; недорогой');
 });
 
+test('reflexive cards keep the pronoun in the gloss and in the actual paradigm', () => {
+  for (const id of ['A2.d2011', 'A2.d004', 'B1.d015', 'ACA.A2.01.w1', 'ACA.B1.02.w5', 'ACA.B1.11.w11']) {
+    const word = wordMap.get(id)!;
+    assert.match(word.lexLemma!, /^a se /, id);
+    assert.match(word.lexGrammar!, /eu mă .+, el se /, id);
+    assert.ok(renderUsage(id).includes(word.lexLemma!), id);
+  }
+  for (const id of ['A2.d047', 'A2.d048', 'ACA.B1.20.w8']) {
+    assert.doesNotMatch(wordMap.get(id)!.lexGrammar!, /eu mă |el se /, id);
+  }
+});
+
+test('legacy reading and vocabulary notes agree with the intended sense', () => {
+  assert.equal(lookupRomanianWord('Recepționera', 'B2.31')?.ru, 'сотрудница стойки регистрации');
+  assert.match(lookupRomanianWord('recepționist', 'B2.31')!.ru, /отправлений/);
+  for (const scope of ['B1.46', undefined]) {
+    assert.doesNotMatch(lookupRomanianWord('risipă', scope)!.ru, /отходы/);
+  }
+  const fear = wordMap.get('A2.d025')!;
+  for (const text of [fear.forms, fear.lexGrammar!]) assert.match(text, /только ед\. ч\./);
+});
+
 test('the validator checks extra senses and disallows orphaned links', () => {
   const entry = findLexiconEntry('B1.d2033')!;
   const files = [{name: 'cards-06.json', data: [{...entry, cardSenses: {

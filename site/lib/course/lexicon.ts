@@ -48,7 +48,7 @@ export type LexEntry = {
   pos: LexPos;
   level: LexLevel;
   theme: LexTheme;
-  noun?: {gender: 'm' | 'f' | 'n'; plural: string; definite: string; /** No usable plural: `plural` may be empty and is left out of the grammar line. */ uncountable?: true};
+  noun?: {gender: 'm' | 'f' | 'n'; plural: string; definite: string; /** No usable plural: `plural` may be empty and is left out of the grammar line. */ uncountable?: true; singularOnly?: true};
   verb?: {conjugation: 'I' | 'II' | 'III' | 'IV'; eu: string; el: string; participle: string; reflexive?: 'se' | 'și'; /** Only 3rd-person forms: `eu` may be empty and is left out of the grammar line. */ impersonal?: true};
   adj?: {f: string; mpl: string; fpl: string} | {invariable: true};
   example: Example;
@@ -76,7 +76,7 @@ export function formatLexiconGrammar(entry: LexEntry): string {
   const parts = [entry.stress];
   if (entry.noun) {
     const { gender, plural, uncountable } = entry.noun;
-    parts.push(GENDER_LABEL[gender], uncountable ? 'обычно в ед. ч.' : `мн. ч. ${plural}`);
+    parts.push(GENDER_LABEL[gender], entry.noun.singularOnly ? 'только ед. ч.' : uncountable ? 'обычно в ед. ч.' : `мн. ч. ${plural}`);
   }
   if (entry.verb) {
     const { conjugation, participle, reflexive, impersonal } = entry.verb;
@@ -148,7 +148,7 @@ export function lexiconToWordEntry(entry: LexEntry): WordEntry {
     level: entry.level,
     theme: entry.theme,
     lexGrammar: formatLexiconGrammar(entry),
-    lexLemma: entry.lemma,
+    lexLemma: entry.verb?.reflexive ? cardWord(entry) : entry.lemma,
     lexiconId: entry.id,
     ...(entry.note ? {lexNote: entry.note} : {}),
   };

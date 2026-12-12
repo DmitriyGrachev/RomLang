@@ -49,6 +49,22 @@ for (const level of LEVELS.slice(1)) {
       }
       words.push([card.id, card.word]);
     });
+    if (file === 'depth-B2') {
+      const lesson = old.lessons.find(item => item.id === 'B2.31');
+      for (const id of ['B2.31.e10', 'B2.31.e11', 'B2.31.e12']) {
+        const exercise = lesson.exercises.find(item => item.id === id);
+        assert.match(exercise.text, /Recepționista a arătat/);
+        exercise.text = exercise.text.replace('Recepționista a arătat', 'Recepționera a arătat');
+      }
+      const words = old.lessonTeaching.find(item => item.lessonId === 'B2.31').words;
+      assert.equal(words[3].ro, 'recepționist');
+      words[3] = {ro: 'recepționera', ru: 'сотрудница стойки регистрации'};
+    }
+    if (file === 'depth-B1') {
+      const words = old.lessonTeaching.find(item => item.lessonId === 'B1.46').words;
+      assert.equal(words[0].ro, 'risipă');
+      words[0].ru = 'расточительство, напрасная трата';
+    }
     assert.ok(isDeepStrictEqual(current, old), file);
   }
   const file = 'academy/' + level, old = prior(file), current = read(file);

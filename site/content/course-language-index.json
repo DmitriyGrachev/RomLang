@@ -73069,7 +73069,7 @@
     },
     {
       "word": "risipă",
-      "ru": "расточительство, напрасная трата / расточительство, отходы",
+      "ru": "расточительство, напрасная трата",
       "note": "сущ., ж.. o risipă, risipa",
       "scope": "B1.46",
       "source": "content/depth-B1.json"
@@ -74033,7 +74033,7 @@
     },
     {
       "word": "recepționist",
-      "ru": "сотрудник службы приёма отправлений (редкое слово) / сотрудник приёма",
+      "ru": "сотрудник службы приёма отправлений (редкое слово)",
       "note": "существительное. recepționist / recepționistă; recepționistul / recepționista",
       "scope": "B2.31",
       "source": "content/depth-B2.json"
@@ -75293,6 +75293,13 @@
       "ru": "шкаф",
       "note": "",
       "scope": "B2.29",
+      "source": "content/depth-B2.json"
+    },
+    {
+      "word": "recepționera",
+      "ru": "сотрудница стойки регистрации",
+      "note": "",
+      "scope": "B2.31",
       "source": "content/depth-B2.json"
     },
     {
@@ -145307,8 +145314,8 @@
       "source": "content/depth-B2.json"
     },
     {
-      "word": "O recepționistă a propus confirmarea automată.",
-      "ru": "Сотрудница службы приёма предложила автоматическое подтверждение.",
+      "word": "O recepționistă a cântărit coletul.",
+      "ru": "Сотрудница службы приёма отправлений взвесила посылку.",
       "note": "",
       "scope": "B2.31",
       "source": "content/depth-B2.json"
@@ -167272,6 +167279,12 @@
       "source": "content/lexicon/cards-02.json"
     },
     {
+      "word": "Am adaptat jocul pentru copii.",
+      "ru": "Мы адаптировали игру для детей.",
+      "note": "",
+      "source": "content/lexicon/cards-02.json"
+    },
+    {
       "word": "Adaptarea a durat trei luni.",
       "ru": "Адаптация заняла три месяца. / Адаптация длилась три месяца.",
       "note": "",
@@ -169240,6 +169253,12 @@
       "source": "content/lexicon/cards-05.json"
     },
     {
+      "word": "Mă aștept la o întârziere.",
+      "ru": "Я ожидаю задержки.",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
       "word": "Atunci locuiam aproape de parc.",
       "ru": "Тогда я жил возле парка.",
       "note": "",
@@ -169572,6 +169591,12 @@
     {
       "word": "Putem muta întâlnirea pe joi?",
       "ru": "Можно перенести встречу на четверг?",
+      "note": "",
+      "source": "content/lexicon/cards-05.json"
+    },
+    {
+      "word": "Ne mutăm la Brașov în iunie.",
+      "ru": "В июне мы переезжаем в Брашов.",
       "note": "",
       "source": "content/lexicon/cards-05.json"
     },
