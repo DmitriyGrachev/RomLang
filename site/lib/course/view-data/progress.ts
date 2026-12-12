@@ -26,10 +26,10 @@ function listeningCounts(study: readonly StudyEvidence[]) {
   }>();
   for (const {event, assisted} of listeningHistory(study)) {
     const { chapterId, scenario = 'main', score, total } = event;
-    const key = chapterId + '|' + scenario + '|' + (event.edition ?? 1);
+    const key = chapterId + '|' + scenario + '|' + (event.scriptEdition ?? 1);
     let row = scenarios.get(key);
     if (!row) {
-      row = { chapterId, scenario, ...((event.edition ?? 1) > 1 ? {edition: event.edition} : {}), ...groups() };
+      row = { chapterId, scenario, ...((event.scriptEdition ?? 1) > 1 ? {edition: event.scriptEdition} : {}), ...groups() };
       scenarios.set(key, row);
     }
     // Novelty includes assisted submissions, so track the first independent one separately.

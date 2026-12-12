@@ -183,7 +183,7 @@ try {
   const items = verifyHash(files);
   verifyMembership(items, index.fragmentOwners.exerciseBundles);
   verifyPath(items);
-  const bundled = {exercises: {}, productive: {}};
+  const bundled = {exercises: {}, productive: {}, listening: {}};
   for (const {chapter, editions: part} of items.values()) {
     if (!part || !chapter) continue;
     const gradingIndex = {};
@@ -199,6 +199,19 @@ try {
     for (const [id, entry] of Object.entries(part.productive)) {
       assert(id.startsWith(chapter.id + '.'), id);
       gradingIndex[id] = {edition: entry.edition, changedAt: entry.changedAt, published: entry.published && true};
+    }
+    // The full old transcripts stay out of student bundles. Only the prior
+    // answer keys and whether the recording changed belong in grading data.
+    for (const scenario of ['main','transfer']) {
+      const id = chapter.id + '.listen.' + scenario;
+      const archive = editions.listening[id];
+      if (!archive) continue;
+      const script = scenario === 'main' ? chapter.listening.script : chapter.listening.transferScript;
+      gradingIndex[id] = {
+        edition: 2, sameScript: archive.script === script || undefined,
+        previousQuestions: archive.questions.map(({answers, frames}) => ({answers, frames})),
+      };
+      bundled.listening[id] = archive;
     }
     assert.deepEqual(serialized(gradingIndex), chapter.editionIndex);
     Object.assign(bundled.exercises, part.exercises);

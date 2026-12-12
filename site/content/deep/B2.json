@@ -12496,14 +12496,20 @@
           "prompt": "Ce anume a rugat secretara organizația să confirme la telefon?",
           "answers": [
             "funcția actuală",
-            "funcția actuală a persoanei de contact"
+            "funcția actuală a persoanei de contact",
+            "A rugat organizația să confirme funcția actuală.",
+            "A rugat organizația să confirme funcția actuală a persoanei de contact.",
+            "Secretara a rugat organizația să confirme funcția actuală.",
+            "Secretara a rugat organizația să confirme funcția actuală a persoanei de contact.",
+            "A cerut să i se confirme funcția actuală.",
+            "A cerut să i se confirme funcția actuală a persoanei de contact.",
+            "confirmarea funcției actuale",
+            "A cerut confirmarea funcției actuale.",
+            "Secretara a cerut confirmarea funcției actuale.",
+            "A telefonat organizației și a cerut confirmarea funcției actuale."
           ],
-          "frames": [
-            "A rugat organizația să confirme {}.",
-            "Secretara a rugat organizația să confirme {}.",
-            "A cerut să i se confirme {}."
-          ],
-          "explanation": "В разговоре по телефону секретарь запросила подтверждение нынешней должности. О смене контактного лица она узнала раньше."
+          "explanation": "В разговоре по телефону секретарь запросила подтверждение нынешней должности. О смене контактного лица она узнала раньше.",
+          "format": "full"
         }
       ]
     },

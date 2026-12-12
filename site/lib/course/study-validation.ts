@@ -44,9 +44,11 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
  const scenario=p.scenario===undefined?'main':p.scenario;
  if(scenario!=='main'&&scenario!=='transfer')throw new Error('Неизвестная ситуация');
  const base={chapterId,chapterVersion,action:p.action,assisted:p.assisted===true,skill:'grammar'};
+ // Queued events already normalized on the submitting device carry the course stamp.
+ const queued = context === 'receipt' && p.courseVersion !== undefined && p.chapterVersion !== undefined;
  const editionFor = (skill: 'writing' | 'speaking', taskScenario: 'main' | 'transfer' = scenario) => {
    const current = productiveEdition(chapter, skill, taskScenario);
-   if (!replay && context !== 'import') return {edition: current};
+   if (!replay && context !== 'import' && !(queued && skill === 'speaking')) return {edition: current};
    if (p.edition === undefined) return {};
    if (typeof p.edition !== 'number' || !Number.isInteger(p.edition) || p.edition < 1 || p.edition > current) {
      throw new Error('Неизвестная редакция задания');
@@ -55,14 +57,16 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
  };
  // The original scenarios had no edition stamp. Imports recheck their answers
  // with the archived questions. New submissions always use the live scenario.
- const listeningFields = (variant: 'main' | 'transfer'): {edition?: number} => {
+ const listeningFields = (variant: 'main' | 'transfer'): {edition?: number; scriptEdition?: number} => {
    const index = listeningEdition(chapter, variant);
    if (!index) return {};
-   if (!replay && context !== 'import') return {edition: index.edition};
-   if (context === 'import' && typeof p.rules === 'number' && p.rules >= 6) return {edition: index.edition};
+   const current = index.sameScript ? {edition: index.edition} : {edition: index.edition, scriptEdition: 2};
+   if (!replay && !queued && context !== 'import') return current;
+   if (!replay && typeof p.rules === 'number' && p.rules >= 6) return current;
    if (p.edition === undefined) return {};
-   if (p.edition !== 1 && p.edition !== index.edition) throw new Error('Неизвестная редакция аудирования');
-   return {edition: p.edition};
+   if (p.edition === 1) return {edition: 1};
+   if (p.edition !== index.edition) throw new Error('Неизвестная редакция аудирования');
+   return current;
  };
  const workFields = (skill: 'writing' | 'speaking') => {
    const stamp = editionFor(skill);
@@ -157,7 +161,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   const stamp = listeningFields(scenario);
   const old = (stamp.edition ?? 1) === 1 && listeningEdition(chapter, scenario)?.previousQuestions;
   const questions = old || (scenario === 'main' ? chapter.listening.questions : chapter.listening.transferQuestions);
-  const sameEdition = (e: StudyEvidence) => (e.edition ?? 1) === (stamp.edition ?? 1);
+  const sameEdition = (e: StudyEvidence) => (e.scriptEdition ?? 1) === (stamp.scriptEdition ?? 1);
   if(!Array.isArray(p.answers))throw new Error('Ответьте на все вопросы аудирования');
   if(p.answers.length!==questions.length)throw contentError(chapterId,'Ответьте на все вопросы аудирования','constraint');
   const answers=p.answers.map(a=>readText(a,1000,true));
@@ -167,7 +171,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
     e.action === 'help' && e.targetId === targetId && sameEdition(e) && Date.parse(e.at) <= Date.parse(at));
   const total = replay && typeof p.total === 'number' ? p.total : questions.length;
   const novel = replay && typeof p.novel === 'boolean' ? p.novel : !prior.some(e=>e.action==='listening'&&(e.scenario??'main')===scenario&&sameEdition(e));
-  return {...base,...stamp,...(context === 'import' && old ? {rules: p.rules} : {}),answers,answer:JSON.stringify(answers),scenario,skill:'listening',score,total,status:'submitted',
+  return {...base,...stamp,...((queued || context === 'import') && old ? {rules: p.rules} : {}),answers,answer:JSON.stringify(answers),scenario,skill:'listening',score,total,status:'submitted',
    ...(explicitHelp===undefined?{}:{explicitHelp}),assisted,mode:'synthetic',novel};
  }
  if(p.action==='feedback'){

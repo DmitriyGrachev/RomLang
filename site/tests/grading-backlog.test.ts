@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {catalog} from '../lib/course/data.ts';
+import {listeningEdition} from '../lib/course/editions.ts';
 import {gradeDeepAnswer} from '../lib/course/deep-engine.ts';
 
 const cases: readonly [
@@ -473,8 +474,11 @@ test('the grading backlog accepts the corrected keys and rejects the removed key
     const chapter = catalog.studyChapters?.get(chapterId);
     assert.ok(chapter, chapterId);
     const [block, index] = key.split(':');
+    // Positional regressions refer to the audio and question shown in that
+    // edition. Some of these slots now ask for the gist of a different text.
     const question = block === 'questions' || block === 'transferQuestions'
-      ? chapter.listening[block][Number(index)]
+      ? (listeningEdition(chapter, block === 'questions' ? 'main' : 'transfer')?.previousQuestions
+        ?? chapter.listening[block])[Number(index)]
       : undefined;
     const item = index === undefined
       ? chapter.exercises.find(exercise => exercise.id === chapterId + '.' + key)

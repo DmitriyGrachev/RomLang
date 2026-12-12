@@ -91,7 +91,10 @@ for (const chapter of chapters()) {
       if (equal(questions, chapter.listening[field]) && script === chapter.listening[text]) continue;
       const id = chapter.id + '.listen.' + scenario;
       listening[id] = {title: old.listening.title, script, questions};
-      ids[id] = {edition: 2, previousQuestions: questions.map(({answers, frames}) => ({answers, frames}))};
+      ids[id] = {
+        edition: 2, sameScript: script === chapter.listening[text] || undefined,
+        previousQuestions: questions.map(({answers, frames}) => ({answers, frames})),
+      };
     }
     if (!equal(old.speaking, chapter.speaking)) {
       const id = chapter.id + '.speaking';

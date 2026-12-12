@@ -27,7 +27,7 @@ test('gist precedes details and lecture feedback belongs only to the current att
   const chapter = deepChapterMap.get('G.B1.27')!;
   const lecture = {prompt:'Составь конспект', keywords:['cuvânt'], outline:['Prima idee']};
   const questions = chapter.listening.questions.map((q,i) => ({
-    ...q, focus:i ? 'detail' : 'gist', prompt:'Вопрос '+i, answers:['cheie'+i],
+    ...q, focus:i ? 'detail' as const : 'gist' as const, prompt:'Вопрос '+i, answers:['cheie'+i],
     evidence:['citat'+i], explanation:'Объяснение '+i,
   }));
   const listening = {...chapter.listening, lecture, questions, transferQuestions:questions};

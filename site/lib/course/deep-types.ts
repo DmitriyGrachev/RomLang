@@ -75,6 +75,8 @@ export type StudyEvidence = {
  id:string;at:string;chapterId:string;chapterVersion:string;
  action:'view'|'read'|'help'|'attempt'|'draft'|'writing'|'speaking'|'listening'|'review'|'feedback';
  viewIntent?:'reference'|'study';studyIntent?:'review';reassessment?:boolean;
+ /** Exposure follows the recording even when only its questions change. */
+ scriptEdition?:number;
  /** Practice series in use when this answer was recorded. Older receipts omit it. */
  practiceRevision?:number;
  /** Missing on attempts accepted before due dates were enforced. */

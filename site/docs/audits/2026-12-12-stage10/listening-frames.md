@@ -11,9 +11,9 @@
 | A0 | 48 | 38 | 10 | 0 |
 | A1 | 160 | 13 | 147 | 0 |
 | A2 | 280 | 171 | 106 | 3 |
-| B1 | 280 | 105 | 8 | 167 |
-| B2 | 320 | 270 | 26 | 24 |
-| **Всего** | 1088 | 597 | 297 | 194 |
+| B1 | 280 | 104 | 9 | 167 |
+| B2 | 320 | 269 | 27 | 24 |
+| **Всего** | 1088 | 595 | 299 | 194 |
 
 | Глава | Вопрос | Условие | Формат | Ключи | Шаблоны |
 |---|---|---|---|---|---|
@@ -401,7 +401,7 @@
 | G.A2.18 | П2 | В какое время суток они обсуждают оставшиеся дела? Ответьте по-румынски. | frames | seara | Vorbim {} despre ce mai trebuie făcut. / {} vorbim despre ce mai trebuie făcut. / Ei vorbesc {} despre ce mai trebuie făcut. |
 | G.A2.18 | П3 | Что делает рассказчик, когда нужна помощь? Дайте глагол из записи. Ответьте по-румынски. | short | întreb |  |
 | G.A2.18 | П4 | Кто занимается покупками? | full | povestitorul / eu / Eu mă ocup de cumpărături. / Povestitorul se ocupă de cumpărături. |  |
-| G.A2.19 | О1 | Care dintre cele două camere era mai mare? | full | prima prezentată / cea fără balcon / camera fără balcon / Camera fără balcon era mai mare. / camera arătată prima / camera arătată prima dată / prima / prima cameră / camera pe care a arătat-o prima dată recepționerul / Prima cameră era mai mare. / Camera pe care a arătat-o prima dată recepționerul era mai mare. / Prima era mai mare. |  |
+| G.A2.19 | О1 | Care dintre cele două camere era mai mare? | full | prima prezentată / cea fără balcon / camera fără balcon / Camera fără balcon era mai mare. / camera arătată prima / camera arătată prima dată / prima / prima cameră / camera pe care a arătat-o prima dată recepționerul / Prima cameră era mai mare. / Camera pe care a arătat-o prima dată recepționerul era mai mare. / Prima era mai mare. / Cea fără balcon era mai mare. |  |
 | G.A2.19 | О2 | Кто показывал номера? Ответьте по-румынски. | full | recepționerul / un recepționer / recepționer / recepționerul hotelului / Recepționerul a arătat camerele. / Recepționerul i-a arătat camerele. |  |
 | G.A2.19 | О3 | Был ли балкон у первого номера? Ответьте da или nu. | frames | nu | Prima cameră {} avea balcon. |
 | G.A2.19 | О4 | Какой признак был важнее размера комнаты? | full | balconul / un balcon / balcon / balconul camerei / Balconul conta mai mult decât mărimea. / Pentru mine, balconul conta mai mult decât mărimea. / Balconul era mai important. |  |
@@ -524,7 +524,7 @@
 | G.B1.03 | О1 | Что выясняют коллеги? Ответьте кратко, укажите букву или текст варианта. A) De ce a refuzat clientul a doua comandă. B) Cum să răspundă clientului până se lămurește situația dosarului. C) Cum să împartă munca la depozit. | short | B / Cum să răspundă clientului până se lămurește situația dosarului. |  |
 | G.B1.03 | О2 | Кто готов сразу переслать хотя бы эскиз? Укажите только имя. | short | Sorin |  |
 | G.B1.03 | О3 | Что нужно подтвердить перед отправкой? Дополните фразу из записи «ne confirmă …». | short | numărul |  |
-| G.B1.03 | О4 | Кому Алина лично отправила документы? Укажите должность в дательном падеже. | short | coordonatoarei / coordonatoarei echipei |  |
+| G.B1.03 | О4 | Кому Алина лично отправила документы? Укажите должность в дательном падеже или повторите ответ Алины от первого лица. | full | coordonatoarei / coordonatoarei echipei / I-am trimis documentele coordonatoarei / I-am trimis documentele coordonatoarei echipei. / Eu singură i-am trimis documentele coordonatoarei echipei. / Alina i-a trimis documentele coordonatoarei echipei. / Alina i-a trimis documentele coordonatoarei. |  |
 | G.B1.03 | П1 | Для чего оставлен этот рассказ? Ответьте кратко, укажите букву или текст варианта. A) Pentru a explica de ce alegerea atelierului rămâne deschisă. B) Pentru a anunța că mutarea s-a încheiat. C) Pentru a descrie cum se croiește o rochie. | short | A / Pentru a explica de ce alegerea atelierului rămâne deschisă. |  |
 | G.B1.03 | П2 | Какое впечатление произвело освещение? Ответьте одним словом — încântare или dezamăgire. | short | încântare |  |
 | G.B1.03 | П3 | Какой вывод следует из замеров для установки стола вдоль стены? Ответьте кратко, укажите букву или текст варианта. A) Rămâne liber încă un metru. B) Masa încape exact de-a lungul peretelui. C) Lipsește cel puțin o jumătate de metru. | short | C / Lipsește cel puțin o jumătate de metru. |  |
@@ -532,11 +532,11 @@
 | G.B1.04 | О1 | Зачем преподаватель обращается к группе? Ответьте кратко, укажите букву или текст варианта. A) Ca să ceară fotografii pentru expoziție. B) Ca să propună o nouă vizită în centru. C) Ca să explice alegerea sălii pentru curs. | short | C / Ca să explice alegerea sălii pentru curs. |  |
 | G.B1.04 | О2 | Почему в центре исчезло оборудование? Восстановите два слова после unei profesoare care. | short | se mutase |  |
 | G.B1.04 | О3 | Как говорящий воспринимает возможность сушить работы на месте? Одним словом — indiferență или ușurare. | short | ușurare |  |
-| G.B1.04 | О4 | Какое предложение выбрали? Начните краткий ответ с cea. | short | cea de lângă parc / pe cea de lângă parc |  |
+| G.B1.04 | О4 | Какое предложение выбрали? Ответьте кратко, укажите ориентир. | short | cea de lângă parc / pe cea de lângă parc / de lângă parc |  |
 | G.B1.04 | П1 | Какую задачу решают собеседники? Ответьте кратко, укажите букву или текст варианта. A) Să împartă caietele între colegii de seară. B) Să pregătească materialele pentru prima oră a începătorilor. C) Să aleagă un nou program pentru grupa de seară. | short | B / Să pregătească materialele pentru prima oră a începătorilor. |  |
 | G.B1.04 | П2 | Кто сначала хотел начать с листков вчерашней подготовки? Укажите имя. | short | Daria |  |
 | G.B1.04 | П3 | Сколько дополнительных листков с примером нужно как минимум? Ответьте кратко, укажите букву или текст варианта. A) Sunt necesare două copii. B) Ajunge o singură copie. C) Mai trebuie opt copii. | short | A / Sunt necesare două copii. |  |
-| G.B1.04 | П4 | Какого цвета обложка личной тетради Влада? Назовите только цвет. | short | verde |  |
+| G.B1.04 | П4 | Какая из тетрадей принадлежит Владу? Назовите цвет обложки или тетрадь с указанием цвета. | short | verde / caietul cu copertă verde / cel cu copertă verde |  |
 | G.B1.05 | О1 | Что пытаются сделать собеседники? Ответьте кратко, укажите букву или текст варианта.<br>A) Să organizeze mutarea unei vecine.<br>B) Să compare două locuințe pentru o vecină.<br>C) Să aleagă plante pentru o curte. | short | B / Să compare două locuințe pentru o vecină. |  |
 | G.B1.05 | О2 | Кто предлагает показать снимки до принятия решения? | frames | Vlad | {} propune să-i arate pozele. / {} face propunerea. |
 | G.B1.05 | О3 | Почему Мара принесёт планшет? Дополните фразу из записи «Pe telefon abia se văd …». | frames | detaliile | Pe telefon abia se văd {}. |
@@ -552,7 +552,7 @@
 | G.B1.06 | П1 | Что нужно сделать Дарье? Ответьте кратко, укажите букву или текст варианта.<br>A) Să pregătească insigne pentru copii.<br>B) Să identifice geanta lui Sorin și să o pună la loc sigur.<br>C) Să ducă ambele genți la standul vecin. | short | B / Să identifice geanta lui Sorin și să o pună la loc sigur. |  |
 | G.B1.06 | П2 | Кто первым предположил, что красные буквы напечатаны? | frames | Sorin | {} a întrebat dacă literele sunt tipărite. |
 | G.B1.06 | П3 | Сможет ли Сорин сам достать сумку сразу после того, как Дарья уберёт её, но до их встречи? Ответьте кратко, укажите букву или текст варианта.<br>A) Da, pentru că are o cheie de rezervă.<br>B) Da, pentru că geanta rămâne la garderobă.<br>C) Nu, pentru că încă nu va avea cheia. | short | C / Nu, pentru că încă nu va avea cheia. |  |
-| G.B1.06 | П4 | По какой примете Дарья узнала нужную сумку? Завершите её фразу «am recunoscut-o după …». | frames | eticheta scrisă de mână / o etichetă scrisă de mână | Am recunoscut-o după {}. / Daria a recunoscut-o după {}. |
+| G.B1.06 | П4 | По какой примете Дарья узнала нужную сумку? Завершите её фразу «am recunoscut-o după …». | full | eticheta scrisă de mână / o etichetă scrisă de mână / Am recunoscut-o după eticheta scrisă de mână. / Am recunoscut-o după o etichetă scrisă de mână. / Daria a recunoscut-o după eticheta scrisă de mână. / Daria a recunoscut-o după o etichetă scrisă de mână. / după eticheta scrisă de mână / după o etichetă scrisă de mână |  |
 | G.B1.07 | О1 | Какую общую задачу решают участники разговора? Ответьте кратко, укажите букву или текст варианта.<br>A) Cum să vândă vasele rămase după târg.<br>B) Cum să aleagă fotografia pentru un concurs.<br>C) Cum să organizeze activitățile pentru vizitatorii târgului. | short | C / Cum să organizeze activitățile pentru vizitatorii târgului. |  |
 | G.B1.07 | О2 | Кто предложил раздать номерки? | frames | Dan | {} a propus să împartă bilete cu numere. |
 | G.B1.07 | О3 | Чьими кистями смогут пользоваться дети сразу после открытия? Ответьте кратко, укажите букву или текст варианта.<br>A) Cu pensulele lui Dan.<br>B) Cu pensulele surorii Anei.<br>C) Cu pensulele aduse de copii. | short | A / Cu pensulele lui Dan. |  |
@@ -563,7 +563,7 @@
 | G.B1.07 | П4 | Что Лука забыл взять при сборах? | full | șapca / o șapcă / șapca lui / șapca sa / șapcă / Luca și-a uitat șapca. / Luca a uitat șapca lui. / Luca a uitat șapca sa. / Luca a uitat șapca. / Și-a uitat șapca. |  |
 | G.B1.08 | О1 | Зачем участникам клуба оставили сообщение? Ответьте кратко, укажите букву или текст варианта.<br>A) Ca să înțeleagă ce trebuie verificat în raport.<br>B) Ca să aleagă lecturile pentru luna mai.<br>C) Ca să se înscrie la următoarea întâlnire. | short | A / Ca să înțeleagă ce trebuie verificat în raport. |  |
 | G.B1.08 | О2 | Как автор относится к данным из таблицы? Ответьте кратко, укажите букву или текст варианта.<br>A) Le consideră greșite și vrea să le șteargă.<br>B) Vede în ele o informație utilă care trebuie explicată.<br>C) Crede că pot înlocui lista de înscrieri. | short | B / Vede în ele o informație utilă care trebuie explicată. |  |
-| G.B1.08 | О3 | Сколько раз Оана учитывала читателя, пришедшего трижды? | full | de trei ori / de 3 ori / trei ori / 3 ori / 3 / trei / L-a numărat de trei ori. / Oana l-a numărat de trei ori. / L-a numărat de 3 ori. |  |
+| G.B1.08 | О3 | Почему в таблице оказалось больше записей, чем имён в списке? Ответьте буквой или текстом варианта.<br>A) Oana a adăugat numele invitaților din iunie.<br>B) Unii cititori au completat formularul de două ori.<br>C) Oana a numărat separat fiecare participare. | short | C / Oana a numărat separat fiecare participare. |  |
 | G.B1.08 | О4 | К моменту записи сообщения в пятницу в десять утра автор уже отправил отчёт кому-нибудь? | full | nu / nu încă / Nu l-am trimis nimănui. / Nu l-a trimis nimănui. / Nu l-a trimis încă. / Nu l-am trimis încă. / Nu a fost trimis. / Nu a fost trimis încă. / Raportul nu a fost trimis încă. / Nu, nu l-a trimis. / Nu l-a trimis. / Nu l-am trimis. / Nu, nu a fost trimis încă. / Nu, nu l-a trimis încă. / Nu, nu l-a trimis nimănui. |  |
 | G.B1.08 | П1 | О чём договариваются Ина и Паул? Ответьте кратко, укажите букву или текст варианта.<br>A) Cum să schimbe biletele de tren.<br>B) Cum să ajungă de la gară la expoziție.<br>C) Cum să aleagă și să predea documentele pentru excursie. | short | C / Cum să aleagă și să predea documentele pentru excursie. |  |
 | G.B1.08 | П2 | Какой лист Паул должен взять с собой? Ответьте кратко, укажите букву или текст варианта.<br>A) Prima foaie.<br>B) A doua foaie.<br>C) Ambele foi. | short | B / A doua foaie. |  |
@@ -664,7 +664,7 @@
 | G.B1.19 | П1 | Что объясняет организатор исследования? Ответьте кратко, буквой или текстом варианта. A) Cum a măsurat zgomotul din gară. B) De ce a renunțat la întâlnirile cu vecinii. C) Cum adună propuneri și după întâlnire. | short | C / Cum adună propuneri și după întâlnire. |  |
 | G.B1.19 | П2 | Почему второй автор письма пропустил встречу? Дополните «Celălalt …». | frames | a stat cu copiii / a avut grijă de copii | Celălalt {}. |
 | G.B1.19 | П3 | Что должно остаться на карте у вокзала после учёта писем, если других ответов не поступит? Ответьте кратко, буквой или текстом варианта. A) Un singur cerc gol. B) Două cercuri goale. C) Trei cercuri goale. | short | B / Două cercuri goale. |  |
-| G.B1.19 | П4 | Принимают ли отсутствие отклика за согласие с планом? Ответьте кратко, da или nu. | short | nu |  |
+| G.B1.19 | П4 | Принимают ли отсутствие отклика за согласие с планом? Ответьте кратко, da или nu. | short | nu / nu o consideră acord |  |
 | G.B1.20 | О1 | В чём суть рассказа продавца? Ответьте кратко, буквой или текстом варианта. A) Cum a cerut un post la o școală. B) Cum a refăcut o scrisoare pentru a clarifica o cerere. C) Cum a găsit prețul potrivit pentru un set. | short | B / Cum a refăcut o scrisoare pentru a clarifica o cerere. |  |
 | G.B1.20 | О2 | Что произойдёт при неизменном расписании, если последнюю из названных групп отменят? Ответьте кратко, буквой или текстом варианта. A) Autorul va putea merge la curs după serviciu. B) Școala va trebui să angajeze un vânzător. C) Singura grupă rămasă se va suprapune cu programul de lucru. | short | C / Singura grupă rămasă se va suprapune cu programul de lucru. |  |
 | G.B1.20 | О3 | Почему продавцу нужен курс, хотя он уже добавил ценники? Впишите вопрос покупателей из «Clienții mă întreabă în continuare …». | frames | cât costă un set | Clienții mă întreabă în continuare {}. |
@@ -676,7 +676,7 @@
 | G.B1.21 | О1 | Что обсуждают друзья? Ответьте одной буквой или текстом варианта. A. Cum să împartă între ei costul cărților. B. Cum să aleagă un local pentru întâlnirile clubului. C. Cum să mute o stație mai aproape de gară. | short | B / Cum să aleagă un local pentru întâlnirile clubului |  |
 | G.B1.21 | О2 | Кто напоминает о расходах постоянных участников? Напишите только имя. | short | Mara |  |
 | G.B1.21 | О3 | Из-за чего перекрыта улица? Выпишите одно слово после pentru. | short | lucrări |  |
-| G.B1.21 | О4 | Какие два критерия друзья сравнят вместе? | frames | prețul și accesul / accesul și prețul | Vor compara {}. / Mara și Dan vor compara {}. |
+| G.B1.21 | О4 | Какие два критерия друзья сравнят вместе? | frames | prețul și accesul / accesul și prețul / prețul și accesul ușor | Vor compara {}. / Mara și Dan vor compara {}. |
 | G.B1.21 | П1 | Зачем жительница записала сообщение? Ответьте одной буквой или текстом варианта. A. Ca să anunțe rezultatul votului. B. Ca să ceară o altă curte pentru întâlniri. C. Ca să propună o schimbare înainte de vot. | short | C / Ca să propună o schimbare înainte de vot |  |
 | G.B1.21 | П2 | Как сама говорящая относится к идее общих встреч? Ответьте одним словом из пары favorabil / negativ. | short | favorabil |  |
 | G.B1.21 | П3 | Что произойдёт при первоначальном расписании, если дети будут спать как обычно? Ответьте одной буквой или текстом варианта. A. Întâlnirea va începe în timpul somnului lor. B. Copiii se vor trezi chiar la începutul întâlnirii. C. Copiii vor fi treji de o oră când începe întâlnirea. | short | A / Întâlnirea va începe în timpul somnului lor |  |
@@ -856,7 +856,7 @@
 | G.B2.08 | П1 | Cui trebuia adresat un mesaj? | frames | noii directoare | Mesajul trebuia adresat {}. |
 | G.B2.08 | П2 | Ce adresă folosesc pentru părinți? | frames | o adresă comună | Folosesc {}. |
 | G.B2.08 | П3 | Ce verifică înainte de expediere? | frames | numele și funcția | Secretara verifică {}. |
-| G.B2.08 | П4 | Ce anume a rugat secretara organizația să confirme la telefon? | frames | funcția actuală / funcția actuală a persoanei de contact | A rugat organizația să confirme {}. / Secretara a rugat organizația să confirme {}. / A cerut să i se confirme {}. |
+| G.B2.08 | П4 | Ce anume a rugat secretara organizația să confirme la telefon? | full | funcția actuală / funcția actuală a persoanei de contact / A rugat organizația să confirme funcția actuală. / A rugat organizația să confirme funcția actuală a persoanei de contact. / Secretara a rugat organizația să confirme funcția actuală. / Secretara a rugat organizația să confirme funcția actuală a persoanei de contact. / A cerut să i se confirme funcția actuală. / A cerut să i se confirme funcția actuală a persoanei de contact. / confirmarea funcției actuale / A cerut confirmarea funcției actuale. / Secretara a cerut confirmarea funcției actuale. / A telefonat organizației și a cerut confirmarea funcției actuale. |  |
 | G.B2.33 | О1 | În ce lună și-au luat unii desenul acasă? | full | septembrie / în septembrie / Și-au luat desenul acasă în septembrie. / În septembrie și-au luat desenul acasă. |  |
 | G.B2.33 | О2 | Ce se vede pe prima pagină a caietului? | full | o moară / moară / o moară desenată în creion / Pe prima pagină se vede o moară. / Pe prima pagină se vede o moară desenată în creion. / Se vede o moară. |  |
 | G.B2.33 | О3 | Cui i-a promis Dan scaunele? | frames | părinților lui / părinților săi / părinților / părinților lui Dan / alor săi / alor lui | Dan le-a promis scaunele {}. |

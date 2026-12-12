@@ -17,6 +17,7 @@ type WorkIndex = {
   published?: boolean;
   // Only for revised listening scenarios. The live key stays in the catalog.
   previousQuestions?: ListeningKey[];
+  sameScript?: boolean;
 };
 export type EditionIndex = Record<string, History<DeepAnswerKey> | WorkIndex>;
 export type ChapterEditions = {
