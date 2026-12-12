@@ -1,5 +1,5 @@
 import { russianCount } from '../curriculum.ts';
-import { DAILY_STUDY_TIME_ZONE, dailyStudyActivity, shiftCalendarDay } from '../daily-study.ts';
+import { bucharestDay, DAILY_STUDY_TIME_ZONE, dailyStudyActivity, dailyStudyTarget, shiftCalendarDay } from '../daily-study.ts';
 import { nextStudyReview } from '../deep-progress.ts';
 import type { StudyEvidence } from '../deep-types.ts';
 import type { LearningEnvelope } from '../learning-state.ts';
@@ -152,8 +152,27 @@ export function todayViewData({
   }
   plan.push(...duePlan);
 
+  const target = dailyStudyTarget(snapshot.preferences);
+  // Finishing a chapter also ends a short day's portion, even when only
+  // the last few delayed checks were left. Yesterday's credit cannot do so.
+  const finishedChapter = !allRetained && today.deep > 0 && today.total < target && projection.chapters.some(chapter => {
+    if (!retained.has(chapter.id)) return false;
+    const events = history.get(chapter.id)!;
+    const before = events.filter(event => bucharestDay(event.at) !== today.date);
+    return before.length < events.length && completedChapterCount([chapter], before, now) === 0;
+  });
+  const portionDone = allRetained || today.total >= target || finishedChapter;
+  if (portionDone && !allRetained) {
+    plan.push({
+      title: finishedChapter ? 'Глава закреплена' : 'Дневная порция выполнена',
+      detail: russianCount(today.total, ['задание', 'задания', 'заданий']),
+      minutes: 0, done: true, destination: { page: 'learn' },
+    });
+  }
+
   let firstLesson = false;
   let next;
+  let extra: PlanItem | undefined;
   if (continuation && (!allRetained || savedSession)) {
     const { chapter, id, page } = continuation;
     const title = index.deep.find(item => item.id === chapter.id)?.title ?? chapter.id;
@@ -175,20 +194,19 @@ export function todayViewData({
     const action = destination.page === 'deep-practice'
       ? (destination.id.endsWith('~retention') ? 'Повторить тему' : 'Проверить себя')
       : (resume ? 'Продолжить урок' : 'Начать урок');
-    const minutes = checking ? 2 : 2 + Math.ceil(chapter.exercises.filter(item => item.mode === 'practice').length / 2);
-    if (!inDuePlan) {
+    if (!inDuePlan && !portionDone) {
       plan.push({
         title: `${checking ? 'Проверка главы' : 'Урок'} «${title}»`,
-        minutes, done: false, destination,
+        detail: `Дневная порция — ${today.total} из ${target} заданий`,
+        minutes: Math.ceil((target - today.total) / 2), done: false, destination,
       });
     }
-    const extra = extraStep(content, chapter, section, relevant, retained, snapshot);
-    if (extra) plan.push(extra);
+    extra = extraStep(content, chapter, section, relevant, retained, snapshot);
 
     next = {
       context: `${chapter.level} · ${sectionLabel} · глава ${chapterIds.indexOf(chapter.id) + 1} из ${chapterIds.length}`,
       steps, title, goal: chapter.objectives[0]?.label ?? chapter.summary, example, action, destination,
-      progress: chapterProgressShare(progress),
+      progress: chapterProgressShare(progress), optional: portionDone && !inDuePlan,
     };
     firstLesson = !checking && !resume && history.size === 0 && today.total === 0 && reviewDone;
   }
@@ -199,7 +217,7 @@ export function todayViewData({
   return {
     date: today.date, dateLabel: dateFormat.format(now), greeting: greetingFor(now), weekdays, streak,
     completed: retained.size, chapterTotal: projection.chapters.length,
-    next, plan, firstLesson, done: allRetained && !savedSession && reviewDone,
+    next, extra, plan, firstLesson, done: portionDone && reviewDone, allRetained,
     minutes: minutesDone + minutesRemaining,
     minutesDone, minutesRemaining, nextReviewDue,
   };

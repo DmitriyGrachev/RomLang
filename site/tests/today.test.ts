@@ -21,7 +21,7 @@ import type { StudyEvidence } from '../lib/course/deep-types.ts';
 import { endingCardMap } from '../lib/course/ending-practice.ts';
 import { completedChapterCount, courseContinuation } from '../lib/course/next-action.ts';
 import { chapterLearningState, resumeSessionDestination } from '../lib/course/study-navigation.ts';
-import { emptySnapshot } from '../lib/course/records.ts';
+import { emptySnapshot, reduceEvents } from '../lib/course/records.ts';
 import { dueReviewSummary, reviewSources } from '../lib/course/round.ts';
 import {
   advanceStudySession, parseStudySessionRoute, readStoredStudySession, recordStudySessionAttempt,
@@ -239,13 +239,14 @@ test('guest memory and current-account memory take precedence, and invalid stora
   assert.equal(sessionMemory.read(), guest);
 });
 
-test('completed practice opens control', () => {
+test('completed practice opens control as an optional extra after the daily target', () => {
   const practice = first.exercises.filter(item => item.mode === 'practice').map(item => studyAttempt(first, item));
   const snapshot = { ...emptySnapshot(), study: practice };
   const control = view(snapshot);
   assert.deepEqual(control.next?.destination, { page: 'deep-practice', id: first.id + '~control' });
-  assert.equal(control.plan[1].destination, control.next?.destination);
-  assert.equal(control.done, false);
+  assert.equal(control.next?.optional, true);
+  assert.equal(control.done, true);
+  assert.ok(control.plan.every(item => item.done));
   assert.equal((render(control).match(/data-variant="go"/g) ?? []).length, 1);
   assert.match(render(control), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Проверить себя/);
 });
@@ -344,6 +345,74 @@ function retainedStudy(): StudyEvidence[] {
     })),
   ));
 }
+
+test('a finite portion uses distinct activities, the selected target and Bucharest midnight', () => {
+  const snapshot = emptySnapshot();
+  snapshot.preferences.dailyTarget = 5;
+  const ids = Object.values(index.lessonExercises).flat().slice(0, 5);
+  for (const id of ids.slice(0, 4)) snapshot.attempts[id] = [legacyAttempt(id), legacyAttempt(id)];
+  snapshot.study = [visit(first)];
+  assert.equal(view(snapshot).done, false);
+  snapshot.attempts[ids[4]] = [legacyAttempt(ids[4])];
+  const data = view(snapshot);
+  assert.equal(data.done, true);
+  assert.equal(data.minutesRemaining, 0);
+  assert.equal(data.next?.optional, true);
+  assert.match(render(data), /Дополнительно/);
+  assert.equal(view(snapshot, new Date('2026-12-01T21:59:59Z')).done, true);
+  assert.equal(view(snapshot, new Date('2026-12-01T22:00:00Z')).done, false);
+  snapshot.preferences.dailyTarget = 15;
+  assert.equal(view(snapshot).done, false);
+  snapshot.preferences.dailyTarget = 5;
+  snapshot.reviews[ids[0]] = { due: today, streak: 1 };
+  assert.equal(view(snapshot).done, false);
+  const unavailable = todayViewData({
+    content: { index, projection, continuation: courseContinuation(snapshot, projection),
+      savedSession: false, bookmarked: false, example: undefined, review: null },
+    snapshot, now,
+  });
+  assert.equal(unavailable.done, false);
+  assert.doesNotMatch(render(unavailable), /План на сегодня выполнен/);
+});
+
+test('replaying a saved portion preserves historical grades and counts a duplicate once', () => {
+  const catalog = {
+    exercises: new Map(), lessonIds: new Set<string>(), wordIds: new Set<string>(),
+    missions: new Map(), lessonExercises: new Map(), studyChapters: deepChapterMap,
+  };
+  const preference = { id: 'target', type: 'preference' as const, at: beforeToday, payload: { dailyTarget: 5 } };
+  const attempts = first.exercises.filter(item => item.mode === 'practice').slice(0, 5).map(item => ({
+    id: item.id, type: 'study' as const, at: today,
+    payload: { ...studyAttempt(first, item), answer: 'old answer', status: 'correct' },
+  }));
+  const before = reduceEvents([preference, ...attempts.slice(0, 4), attempts[0]], catalog);
+  assert.equal(view(before).done, false);
+  const after = reduceEvents([preference, ...attempts, attempts[0]], catalog);
+  assert.deepEqual(after.study.map(event => event.status), Array(5).fill('correct'));
+  assert.equal(view(after).done, true);
+});
+
+test('old evidence closes the day after one or 119 chapters, independently of the course total', () => {
+  for (const count of [1, 119, 120]) {
+    const ids = new Set(projection.chapters.slice(0, count).map(chapter => chapter.id));
+    const study = retainedStudy().filter(event => ids.has(event.chapterId) && !event.id.endsWith('.1'))
+      .map(event => ({ ...event, at: event.mode === 'retention' ? '2026-01-02T10:00:00Z' : '2026-01-01T10:00:00Z' }));
+    const original = structuredClone(study);
+    const snapshot = { ...emptySnapshot(), study };
+    const data = view(snapshot, new Date('2026-01-02T11:00:00Z'));
+    assert.equal(data.completed, count);
+    assert.equal(data.done, true);
+    assert.equal(data.allRetained, count === 120);
+    assert.equal(data.minutesRemaining, 0);
+    assert.ok(data.plan.every(item => item.done));
+    assert.equal(render(data).includes('Формы всех глав закреплены'), count === 120);
+    if (count < 120) {
+      assert.equal(data.next?.optional, true);
+      assert.equal(view(snapshot, new Date('2026-01-03T11:00:00Z')).done, false);
+    }
+    assert.deepEqual(study, original);
+  }
+});
 
 test('a completed plan with an empty Review screen opens the practice hub', async () => {
   const snapshot = { ...emptySnapshot(), study: retainedStudy() };
@@ -681,9 +750,9 @@ test('an old extra stays completed without crediting five minutes today', () => 
   const snapshot = { ...emptySnapshot(), study };
   snapshot.completed[chapter.legacyLessonIds[0]] = earlier;
   const data = view(snapshot);
-  assert.equal(data.plan.at(-1)?.title, 'Ещё практика по теме');
-  assert.equal(data.plan.at(-1)?.minutes, 5);
-  assert.equal(data.plan.at(-1)?.done, true);
+  assert.equal(data.extra?.title, 'Ещё практика по теме');
+  assert.equal(data.extra?.minutes, 5);
+  assert.equal(data.extra?.done, true);
   assert.equal(data.minutesDone, 0);
 });
 
@@ -701,7 +770,7 @@ test('the Academy extra matches unitEvidence for the projected required writing 
     text: 'Un text', revisions: [], criteria: [], drafts: {}, scenario: 'main', modelViewed: false,
   };
   function assertCompletion(expected: boolean) {
-    const extra = view(snapshot).plan.at(-1);
+    const extra = view(snapshot).extra;
     assert.equal(extra?.title, 'Чтение и письмо');
     assert.deepEqual(extra?.destination, { page: 'academy', id: academy.id });
     assert.equal(extra?.done, unitEvidence(academy, snapshot).completed);
