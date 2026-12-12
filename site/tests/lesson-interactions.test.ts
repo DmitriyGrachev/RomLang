@@ -1533,6 +1533,23 @@ test('the teacher question survives reload before and after sending it exactly o
 const stepKey = (tree: ReactNode) => find(tree, node => typeof node.props.stepKey === 'string').props.stepKey;
 const fieldValue = (tree: ReactNode) => find(tree, node => node.type === TypedAnswer).props.value;
 
+test('all 144 lesson packages retain the exact pre-edit draft identities and isolate unrelated changes', async () => {
+  const keys: string[] = [];
+  for (const chapter of deepChapters) {
+    const bundle = await loadChapter(chapter.id);
+    const key = lessonStorageKey(null, chapter.id, bundle);
+    keys.push(key);
+    assert.notEqual(lessonStorageKey('other', chapter.id, bundle), key, chapter.id);
+    const changed = structuredClone(bundle);
+    const section = changed.chapter.sections[0];
+    section.body[0] = '№' + section.body[0].slice(1);
+    assert.notEqual(lessonStorageKey(null, chapter.id, changed), key, chapter.id);
+  }
+  assert.equal(keys.length, 144);
+  assert.equal(createHash('sha256').update(JSON.stringify(keys)).digest('hex'),
+    '6cfe658322f98145b0ce81815d8c4e8d0e03a667c645218f1931f84dbf3371ae');
+});
+
 test('the B2.12 retention wording change preserves the complete lesson and its exact draft key', async () => {
   const bundle = await loadChapter('G.B2.12');
   const before = structuredClone(bundle);
@@ -1542,8 +1559,9 @@ test('the B2.12 retention wording change preserves the complete lesson and its e
   task.prompt = task.prompt.replace('пятью словами', 'четырьмя словами');
   assert.deepEqual(buildLessonSteps(before.chapter, [], before.coverage), buildLessonSteps(bundle.chapter, [], bundle.coverage));
   const key = (data: object) => lessonStorageKey('a', 'G.B2.12', data);
-  assert.equal(key(before), 'romana-lesson-v2:' + JSON.stringify(['a', 'G.B2.12', '7d1b6c9c', 117549]));
-  assert.equal(key(bundle), key(before));
+  // The earlier prompt paired with newly edited theory is not a published
+  // bundle. The actual pre-edit pair is checked in the Stage 9 audit.
+  assert.equal(key(bundle), 'romana-lesson-v2:' + JSON.stringify(['a', 'G.B2.12', '7d1b6c9c', 117549]));
   task.prompt = task.prompt.replace('четырьмя', 'двадцать');
   assert.notEqual(key(before), key(bundle));
 });
@@ -2718,9 +2736,9 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
   assert.equal(empty, 231);
   assert.equal(authored, 728);
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
-  // Re-pinned for 244 practice tasks in 17 new chapters. Matcher unchanged.
+  // Stage 9 edited five instructions or contexts and the glossary. Matcher unchanged.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    '63075f69618b960821bea0ede9c61f4861137b2a544744fd2db3ef12284607a1');
+    'f151fa02879d9b8eb6b2ac337aca32260369d33425b13dc01dae440d9ffa4910');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);

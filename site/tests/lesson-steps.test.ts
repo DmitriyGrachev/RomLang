@@ -148,13 +148,26 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
     '0622bd800d87fa411ca9c43a32832b4b4113c098f5ca720c89f9aa79d11b12cd');
 });
 
-test('rules and examples precede the five audited exercises on the paginated path', () => {
+test('rules and examples precede the audited exercises on the paginated path', () => {
   for (const [chapterId, suffix, rule] of [
     ['G.A2.06', 'o2.1', /\bal\b/u],
     ['G.A2.12', 'o2.1', /\bfiu\b/u],
-    ['G.B2.01', '03', /termina- \+ -sem/u],
+    ['G.B2.01', '03', /a lucra → am lucrat → lucra-.*Для eu это -sem.*к lucra- добавили -sem/u],
     ['G.B2.12', '05', /cu condiția să/u],
     ['G.B2.12', '03', /încât/u],
+    ['G.A1.25', 't01', /Prenume и Prenumele, Nume и Numele/u],
+    ['G.A2.32', 'c01', /individual .*în grup .*cu ghid/u],
+    ['G.A2.33', 'extra1', /Mă bucur pentru Ana.*pentru tine/u],
+    ['G.A2.33', 'extra2', /Mi-e teamă că.*a se teme.*Mă tem de/u],
+    ['G.B1.18', 'a210', /a aprinde.*Am aprins o lumânare/u],
+    ['G.B2.11', '17', /После a termina форма supin/u],
+    ['G.B2.35', '02', /unei.*o noapte → două nopți/u],
+    ['G.B2.36', 'sign', /rândunică.*barză/u],
+    ['G.B2.38', 'gafa', /оплошность.*o gafă/u],
+    ['G.B2.39', 'basket', /puterea de cumpărare scade/u],
+    ['G.B2.39', 'weight', /взвешиванием \(cântărire\)/u],
+    ['G.B2.39', 'air', /выбросы \(emisiile\)/u],
+    ['G.B2.39', 'instrument', /замеров называют măsurători/u],
   ] as const) {
     const chapter = deepChapters.find(item => item.id === chapterId)!;
     const steps = buildLessonSteps(chapter, [], publishedCoverage);

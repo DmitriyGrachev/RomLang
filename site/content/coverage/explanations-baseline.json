@@ -63,7 +63,7 @@
   "G.A0.03": {
    "exercises": 26,
    "limitsWords": 112,
-   "interferenceWords": 103,
+   "interferenceWords": 105,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
    "distinctExampleWhy": 17,
@@ -96,7 +96,7 @@
   },
   "G.A0.05": {
    "exercises": 26,
-   "limitsWords": 88,
+   "limitsWords": 93,
    "interferenceWords": 81,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
@@ -113,7 +113,7 @@
   },
   "G.A0.06": {
    "exercises": 26,
-   "limitsWords": 85,
+   "limitsWords": 98,
    "interferenceWords": 82,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
@@ -130,7 +130,7 @@
   },
   "G.A0.07": {
    "exercises": 26,
-   "limitsWords": 113,
+   "limitsWords": 116,
    "interferenceWords": 105,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
@@ -317,7 +317,7 @@
   },
   "G.A1.10": {
    "exercises": 46,
-   "limitsWords": 145,
+   "limitsWords": 191,
    "interferenceWords": 92,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
@@ -437,7 +437,7 @@
   "G.A1.17": {
    "exercises": 26,
    "limitsWords": 96,
-   "interferenceWords": 90,
+   "interferenceWords": 97,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
    "distinctExampleWhy": 18,
@@ -692,7 +692,7 @@
   "G.A2.08": {
    "exercises": 22,
    "limitsWords": 145,
-   "interferenceWords": 112,
+   "interferenceWords": 126,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
    "distinctExampleWhy": 20,
@@ -811,7 +811,7 @@
   "G.A2.15": {
    "exercises": 22,
    "limitsWords": 97,
-   "interferenceWords": 93,
+   "interferenceWords": 97,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
    "distinctExampleWhy": 18,
@@ -895,7 +895,7 @@
   },
   "G.A2.20": {
    "exercises": 22,
-   "limitsWords": 100,
+   "limitsWords": 103,
    "interferenceWords": 88,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
@@ -912,7 +912,7 @@
   },
   "G.A2.21": {
    "exercises": 22,
-   "limitsWords": 89,
+   "limitsWords": 93,
    "interferenceWords": 68,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
@@ -980,7 +980,7 @@
   },
   "G.A2.25": {
    "exercises": 22,
-   "limitsWords": 98,
+   "limitsWords": 105,
    "interferenceWords": 113,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
@@ -1031,7 +1031,7 @@
   },
   "G.A2.28": {
    "exercises": 22,
-   "limitsWords": 92,
+   "limitsWords": 116,
    "interferenceWords": 91,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
@@ -1048,8 +1048,8 @@
   },
   "G.B1.01": {
    "exercises": 22,
-   "limitsWords": 94,
-   "interferenceWords": 89,
+   "limitsWords": 99,
+   "interferenceWords": 94,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
    "distinctExampleWhy": 20,
@@ -1253,7 +1253,7 @@
   "G.B1.13": {
    "exercises": 22,
    "limitsWords": 90,
-   "interferenceWords": 100,
+   "interferenceWords": 114,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
    "distinctExampleWhy": 24,
@@ -1286,8 +1286,8 @@
   },
   "G.B1.15": {
    "exercises": 22,
-   "limitsWords": 106,
-   "interferenceWords": 83,
+   "limitsWords": 117,
+   "interferenceWords": 97,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
    "distinctExampleWhy": 18,
@@ -1780,7 +1780,7 @@
   "G.B2.16": {
    "exercises": 38,
    "limitsWords": 100,
-   "interferenceWords": 99,
+   "interferenceWords": 110,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
    "distinctExampleWhy": 18,
@@ -1983,7 +1983,7 @@
   },
   "G.B2.28": {
    "exercises": 38,
-   "limitsWords": 115,
+   "limitsWords": 126,
    "interferenceWords": 62,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
@@ -2052,7 +2052,7 @@
   "G.B2.32": {
    "exercises": 38,
    "limitsWords": 112,
-   "interferenceWords": 90,
+   "interferenceWords": 103,
    "repeatedWhyShare": 0,
    "whyCopiesNote": 0,
    "distinctExampleWhy": 20,
