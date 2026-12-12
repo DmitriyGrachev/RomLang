@@ -7902,6 +7902,7 @@
         "objectiveId": "G.B1.07.o2",
         "familyId": "G.B1.07.retention.a052",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "gap",
         "prompt": "Оба участника уверены в себе. Дополните фразу одним возвратным местоимением. Amândoi au încredere în ___.",
         "answers": [
@@ -7956,6 +7957,7 @@
         "objectiveId": "G.B1.07.o2",
         "familyId": "G.B1.07.retention.a053",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "gap",
         "prompt": "Врач разрешает самому себе отдохнуть. Вставьте одно ударное возвратное местоимение в дательном падеже. Medicul își acordă ___ o pauză.",
         "answers": [
@@ -11337,6 +11339,7 @@
         "objectiveId": "G.B1.10.o1",
         "familyId": "G.B1.10.retention.a206",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "gap",
         "prompt": "На прогулке может похолодать. Вставьте трёхсловную связку «на случай, если». Ia o haină ___ se face frig.",
         "answers": [
@@ -14917,6 +14920,7 @@
         "objectiveId": "G.B1.13.o2",
         "familyId": "G.B1.13.retention.a146",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "Замените определительное придаточное причастием от a invita. Запишите группу целиком. doi elevi care au primit o invitație",
         "answers": [
@@ -22095,6 +22099,7 @@
         "objectiveId": "G.B1.18.o1",
         "familyId": "G.B1.18.retention.a202",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "gap",
         "prompt": "Выразите цель «чтобы информировать родителей» с предлогом în, существительным scop и сочетанием informarea părinților. Заполните пропуск. Școala a organizat o întâlnire ___.",
         "answers": [
@@ -23411,6 +23416,7 @@
         "objectiveId": "G.B1.19.o2",
         "familyId": "G.B1.19.retention.a219",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "«Как бы тихо мы ни шли, собака всё равно нас слышит». Заполните оба пропуска. Значение «всё равно» передайте наречием из трёх букв. Вставьте всего три слова и запишите предложение целиком. ___ încet am merge, ___ ne aude câinele.",
         "answers": [
@@ -23466,6 +23472,7 @@
         "objectiveId": "G.B1.19.o3",
         "familyId": "G.B1.19.retention.a221",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "gap",
         "prompt": "Команда проиграла, но зрители аплодировали. Добавьте два слова, чтобы присоединить сообщение о поражении. În ciuda ___ echipa a pierdut, publicul a aplaudat.",
         "answers": [

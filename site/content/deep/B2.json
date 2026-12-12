@@ -16825,6 +16825,7 @@
         "objectiveId": "G.B2.11.o3",
         "familyId": "G.B2.11.retention.a148",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "Впишите только пропущенный фрагмент. Сверните se pot verifica ușor в оценку с ușor и supin того же глагола. Datele din tabel sunt ___.",
         "answers": [
@@ -18452,6 +18453,7 @@
         "objectiveId": "G.B2.12.o2",
         "familyId": "G.B2.12.retention.a194",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "В объявлении дана причина, а в репортаже важна сила дождя и её следствие. Вставьте в первую фразу книжный союз на într-, во вторую — связку степени с atât. Запишите только две вставки через запятую. Meciul se amână, ___ plouă. Plouă ___ tare, încât nu vedem poarta.",
         "answers": [
@@ -18506,6 +18508,7 @@
         "objectiveId": "G.B2.12.o3",
         "familyId": "G.B2.12.retention.a195",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "На совещании осталось мало времени. Голосование возможно, если все согласны. Введите посылку тремя словами с dat и открытое условие одним союзом на d. Запишите две вставки через запятую. ___ a rămas puțin timp, trecem la vot ___ toți sunt de acord.",
         "answers": [
@@ -18560,6 +18563,7 @@
         "objectiveId": "G.B2.12.o3",
         "familyId": "G.B2.12.retention.a196",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "Раз уж ты принял предложение, можешь начать работу при условии, что подпишешь договор. Вставьте связку с moment и ограничительное условие с condiția. Запишите две вставки через запятую. ___ ai acceptat oferta, poți începe lucrul ___ semnezi contractul.",
         "answers": [
@@ -18615,6 +18619,7 @@
         "objectiveId": "G.B2.12.o1",
         "familyId": "G.B2.12.retention.a201",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "Впишите только пропущенный фрагмент. Передайте цель pentru a organiza через vederea и существительное organizare. Căutăm voluntari ___ festivalului.",
         "answers": [
@@ -18668,6 +18673,7 @@
         "objectiveId": "G.B2.12.o3",
         "familyId": "G.B2.12.retention.a207",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "Впишите только пропущенный фрагмент. Передайте «в случае если возникнут» четырьмя словами с cazul и формой a apărea в настоящем времени. ___ probleme tehnice, contactați echipa de sprijin.",
         "answers": [
@@ -20241,6 +20247,7 @@
         "objectiveId": "G.B2.13.o1",
         "familyId": "G.B2.13.retention.a218",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "Впишите только пропущенный фрагмент. Напишите «хотя у нас есть» тремя словами с toate и формой a avea в настоящем для noi без местоимения. ___ bilete, nu putem intra în sală.",
         "answers": [
@@ -20294,6 +20301,7 @@
         "objectiveId": "G.B2.13.o2",
         "familyId": "G.B2.13.retention.a220",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "Впишите только пропущенный фрагмент. Передайте «независимо от результата» через indiferent и определённую форму rezultat. Participanții primesc o diplomă ___ probei.",
         "answers": [
@@ -24359,6 +24367,7 @@
         "objectiveId": "G.B2.15.o1",
         "familyId": "G.B2.15.retention.a135",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "Впишите только пропущенный фрагмент. Предположите, чем Ирина занята прямо сейчас. — De ce nu răspunde Irina? — ___ în piscină. Дайте prezumtiv на o от a înota.",
         "answers": [

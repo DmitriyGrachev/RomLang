@@ -2948,6 +2948,7 @@
         "objectiveId": "G.A2.03.o2",
         "familyId": "G.A2.03.retention.a155-placut",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "gap",
         "prompt": "Вы ещё не слышали новые песни. Дополните начатую форму будущего от a plăcea до значения «мне понравятся». Впишите только пропуск. Cred că o ___ cântecele noi.",
         "answers": [
@@ -13274,6 +13275,7 @@
         "objectiveId": "G.A2.11.o1",
         "familyId": "G.A2.11.retention.a045-sa",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "gap",
         "prompt": "О книге говорят два ученика. Замените в Am citit-o прошедшее время будущим с o să для noi. Дополните фразу «мы её прочитаем дома», впишите только пропуск. O ___ acasă.",
         "answers": [
@@ -13333,6 +13335,7 @@
         "objectiveId": "G.A2.11.o2",
         "familyId": "G.A2.11.retention.a045-voi",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "gap",
         "prompt": "Вы планируете визит к подруге. Замените Am vizitat-o будущим по модели voi для eu. Впишите «я её навещу». ___ duminică.",
         "answers": [
@@ -15598,6 +15601,7 @@
         "objectiveId": "G.A2.14.o1",
         "familyId": "G.A2.14.retention.a014-vocativ",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "gap",
         "prompt": "Позовите близкую подругу Maria. Впишите разговорную звательную форму на -o. ___, unde sunt cheile?",
         "answers": [
@@ -15651,6 +15655,7 @@
         "objectiveId": "G.A2.14.o1",
         "familyId": "G.A2.14.retention.a287-virgula",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "Вставьте обращение Maria между словами Tu и pleci в вопросе «Tu pleci acum?». Запишите вопрос целиком со всеми запятыми.",
         "answers": [

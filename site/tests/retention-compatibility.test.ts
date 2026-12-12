@@ -9,7 +9,7 @@ import {emptySnapshot} from '../lib/course/record-engine.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from '../lib/course/deep-types.ts';
 
 // Compare the historical projection explicitly. The next live attempt always
-// uses policy 2, even before a policy-2 event has reached this journal.
+// uses the current policy, even for an entirely historical journal.
 const current = {
   ...progress, ...navigation, ...queue,
   objectiveReviewSchedules: (chapter: DeepChapter, history: StudyEvidence[]) =>

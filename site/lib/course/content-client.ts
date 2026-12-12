@@ -91,7 +91,7 @@ export type TodayProjection = Omit<PathProjection, 'chapters'> & {
   chapters: (PathChapterProjection & Pick<DeepChapter, 'summary'> & {
     examples: Pick<DeepChapter['examples'][number], 'ro' | 'ru'>[];
     objectives: Pick<DeepChapter['objectives'][number], 'id' | 'label'>[];
-    exercises: Pick<DeepChapter['exercises'][number], 'id' | 'objectiveId' | 'familyId' | 'mode' | 'practiceRevision'>[];
+    exercises: Pick<DeepChapter['exercises'][number], 'id' | 'objectiveId' | 'familyId' | 'mode' | 'practiceRevision' | 'sinceSchedulePolicy'>[];
     lifeId?: string;
     academyId?: string;
   })[];

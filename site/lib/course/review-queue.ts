@@ -140,7 +140,7 @@ function creditablePractice(
     }, chapters, prior, at, () => undefined);
     const attempt = {...payload, id: `~queue:${index}`, at} as StudyEvidence;
     // Predict the historical route under the same rules as the journal.
-    // Only the simulation is affected. Real submissions always use policy 2.
+    // Only the simulation is affected. Real submissions use the current policy.
     if (historical) {
       // 9fd259e required a prior answer, not just a hint, for reassessment.
       const checks = prior.filter(e => e.chapterVersion === attempt.chapterVersion &&

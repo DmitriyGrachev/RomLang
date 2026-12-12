@@ -15061,6 +15061,7 @@
         "objectiveId": "G.A1.11.o1",
         "familyId": "G.A1.11.retention.a119-da",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "gap",
         "prompt": "Впишите a da в настоящем времени. Дети дают кошке молоко. Copiii ___ lapte pisicii.",
         "answers": [
@@ -15114,6 +15115,7 @@
         "objectiveId": "G.A1.11.o3",
         "familyId": "G.A1.11.retention.a120-sta",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "transform",
         "prompt": "Вы ещё идёте к столу или уже сидите за ним? Ответьте за всю группу «мы уже сидим за столом». Используйте a sta, deja и la masă в этом порядке. Начните с Noi.",
         "answers": [
@@ -15167,6 +15169,7 @@
         "objectiveId": "G.A1.11.o1",
         "familyId": "G.A1.11.retention.a121-manca",
         "mode": "retention",
+        "sinceSchedulePolicy": 3,
         "kind": "gap",
         "prompt": "Впишите форму a mânca в настоящем времени. Они едят сыр. Ei ___ brânză.",
         "answers": [

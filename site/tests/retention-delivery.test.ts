@@ -173,7 +173,7 @@ test('F1d P2-4: only receipt processing preserves inferred assistance separately
   const state = snapshot(first);
   const raw = startA0[1];
   for (const [field, values] of Object.entries({
-    intent: [true, 'Training', null, 2], explicitHelp: ['true', null, 1], schedulePolicy: ['oops', 0, 3, 1.5, null, false],
+    intent: [true, 'Training', null, 2], explicitHelp: ['true', null, 1], schedulePolicy: ['oops', 0, 4, 1.5, null, false],
   })) for (const value of values) {
     const invalid = {...raw, payload: {...raw.payload, [field]: value}};
     assert.throws(() => validateEvent(invalid, catalog, state));

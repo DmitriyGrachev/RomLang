@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {deepChapterMap, deepChapters, deepCounts} from '../lib/course/deep.ts';
+import {importAnswerKey} from '../lib/course/editions.ts';
 import {DEEP_VERSION, familiarCheckAt, nextStudyReview, objectiveProgress, retentionAccess, retentionReadyAt, retentionSeries, validateStudyPayload} from '../lib/course/deep-engine.ts';
 import {completedChapterCount} from '../lib/course/next-action.ts';
 import type {StudyEvidence} from '../lib/course/deep-types.ts';
@@ -23,6 +24,50 @@ const jan = (day: number) => new Date(Date.UTC(2026, 0, day, 10)).toISOString();
 const state = (events: LearningEvent[]) => reduceEvents(events, catalog);
 const progress = (events: LearningEvent[]) => objectiveProgress(chapter, state(events).study)[1];
 
+test('new delayed families cannot admit an old control from a stale tab during cooldown', () => {
+  let affected = 0;
+  for (const current of deepChapters) {
+    const original = current.exercises.filter(item => importAnswerKey(current, item, 4) !== null);
+    if (!original.length) continue;
+    const before = {...current, exercises: original};
+    for (const {id} of current.objectives) {
+      const additions = current.exercises.filter(item => item.mode === 'retention'
+        && item.objectiveId === id && !original.includes(item));
+      if (!additions.length) continue;
+      affected++;
+      assert.ok(additions.every(item => item.sinceSchedulePolicy === 3), id);
+      const pool = original.filter(item => item.objectiveId === id);
+      const first = pool.find(item => item.mode === 'control')!;
+      const second = pool.find(item => item.mode === 'control' && item.familyId !== first.familyId)!;
+      const [delayed, ...others] = pool.filter(item => item.mode === 'retention');
+      const events: LearningEvent[] = [];
+      function record(item: typeof first, day: number, hint = false, wrong = false) {
+        const action = hint ? {action: 'help', targetId: item.id}
+          : {action: 'attempt', exerciseId: item.id, answer: wrong ? 'eroare' : item.answers[0]};
+        const receipt = validateEvent({id: item.id, at: jan(day), type: 'study',
+          payload: {chapterId: current.id, ...action}}, catalog, state(events));
+        if (!hint) receipt.payload.schedulePolicy = 2;
+        events.push(receipt);
+      }
+      record(first, 1);
+      record(delayed, 2);
+      for (const item of others) record(item, 9, true);
+      record(second, 10, false, true);
+      const saved = state(events).study;
+      const prior = objectiveProgress(before, saved).find(o => o.id === id)!;
+      assert.equal(prior.retained, true, id);
+      assert.deepEqual(objectiveProgress(current, saved).find(o => o.id === id), prior, id);
+      // The next live attempt has the new pool, even if the client supplies an old stamp.
+      const stale = events.pop()!;
+      const live = validateEvent(stale, catalog, state(events));
+      assert.equal(live.payload.schedulePolicy, 3);
+      const next = state([...events, live]).study;
+      assert.equal(objectiveProgress(current, next).find(o => o.id === id)!.retained, false, id);
+    }
+  }
+  assert.equal(affected, 19);
+});
+
 function answer(events: LearningEvent[], suffix: string, at: string, wrong = false) {
   const item = chapter.exercises.find(item => item.id === chapter.id + '.' + suffix)!;
   const payload = {
@@ -30,7 +75,7 @@ function answer(events: LearningEvent[], suffix: string, at: string, wrong = fal
     answer: wrong ? 'eroare' : item.answers[0], schedulePolicy: 1,
   };
   const event = validateEvent({id: item.id + at.slice(0, 10), type: 'study', at, payload}, catalog, state(events));
-  assert.equal(event.payload.schedulePolicy, 2);
+  assert.equal(event.payload.schedulePolicy, 3);
   return event;
 }
 

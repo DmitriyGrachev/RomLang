@@ -80,7 +80,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   }
   if (p.intent !== undefined && p.intent !== 'training') throw new Error('Неизвестный режим попытки');
   const explicitHelp = submissionHelp(p, context);
-  if (p.schedulePolicy !== undefined && p.schedulePolicy !== 1 && p.schedulePolicy !== SCHEDULE_POLICY) {
+  if (p.schedulePolicy !== undefined && p.schedulePolicy !== 1 && p.schedulePolicy !== 2 && p.schedulePolicy !== SCHEDULE_POLICY) {
     throw new Error('Неизвестная версия расписания');
   }
   const answer=readText(p.answer,4000,true);

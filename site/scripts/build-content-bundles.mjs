@@ -42,8 +42,8 @@ export function hashContent(files) {
   return hash.digest('hex');
 }
 
-function exerciseMembership({id, objectiveId, familyId, mode, practiceRevision}) {
-  return {id, objectiveId, familyId, mode, practiceRevision};
+function exerciseMembership({id, objectiveId, familyId, mode, practiceRevision, sinceSchedulePolicy}) {
+  return {id, objectiveId, familyId, mode, practiceRevision, sinceSchedulePolicy};
 }
 
 export function gradingCatalog() {
