@@ -626,6 +626,52 @@
     },
     "transferPrompt": "Anunțați cum se predau bagajele la muzeu, apoi precizați cine a verificat depozitul. Folosiți o construcție cu se și una cu agent exprimat."
   },
+  "G.B2.37.o1": {
+    "section": "meaning",
+    "example": "Echipa are dreptul să ceară o pauză.",
+    "genre": "Записка ведущему игры",
+    "vocabulary": [
+      "are dreptul să",
+      "judecătorul",
+      "termen"
+    ],
+    "transferPrompt": "Учебная записка о вымышленном суде. «Cluburile pot cere o hartă. Gazda trebuie să pregătească sala. În joc, Gelu a citit hotărârea, iar Teo a notat replicile. Până luni, afișul va fi publicat de organizator.» По-румынски разграничьте право и обязанность, восстановите обе роли, составьте поручение об афише со сроком и исполнителем. Сверьте каждый пункт с запиской.",
+    "source": {
+      "title": "CEFR Companion Volume · Propositional precision, p. 141",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=141",
+      "note": "Шкала точности высказывания и степени уверенности. Конкретные формы иллюстрирует учебник."
+    }
+  },
+  "G.B2.37.o2": {
+    "section": "limits",
+    "example": "Înțeleg că puneți la îndoială rezultatul din cauza ploii.",
+    "genre": "Ответ на замечание совета",
+    "vocabulary": [
+      "majoritatea",
+      "obiecție"
+    ],
+    "transferPrompt": "В игре девять из пятнадцати гостей попросили субтитры. Вы предложили их для всех показов. Совет возразил, что опросили только зрителей одного утреннего сеанса. Напишите по-румынски ответ. Проверьте, что точно передали возражение, обосновали данными более узкий тезис и назвали способ его проверить на другой публике.",
+    "source": {
+      "title": "CEFR Companion Volume · Reports and essays, p. 68",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=68",
+      "note": "Шкала письменной аргументации, пояснения причин и рассмотрения альтернатив."
+    }
+  },
+  "G.B2.37.o3": {
+    "section": "depth",
+    "example": "Corul cere liniște, iar dansatorii au nevoie de spațiu.",
+    "genre": "Письмо посредника",
+    "vocabulary": [
+      "contrapropunere",
+      "de comun acord"
+    ],
+    "transferPrompt": "В вымышленном клубе гончарам нужны два часа у окна, а рисовальщикам нужен тот же стол с 12 до 13. Комната свободна с 10 до 13. Гончары согласны закончить к полудню, если им помогут перенести изделия. Напишите обеим сторонам по-румынски. Проверьте, что нейтрально передали интересы, предложили распределение времени с ответной услугой, назначили совместную проверку стола и запросили два подтверждения.",
+    "source": {
+      "title": "CEFR Companion Volume · Goal-oriented co-operation, p. 76",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=76",
+      "note": "Согласование совместных действий, предложений и дальнейших шагов."
+    }
+  },
   "G.B2.17.o1": {
     "section": "formation",
     "example": "Creșterea costurilor ne preocupă.",
