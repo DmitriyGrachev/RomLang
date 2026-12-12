@@ -61,6 +61,8 @@ export type LexEntry = {
    * A card whose word is one of these counts as a form card of the lemma, like the forms in the grammar block.
    */
   cardForms?: string[];
+  /** A linked card may teach a different sense, e.g. a measure vs a road sign. */
+  cardSenses?: Record<string, Pick<LexEntry, 'pos' | 'ru' | 'example' | 'note' | 'noun' | 'verb' | 'adj'>>;
 };
 
 export const POS_LABEL: Record<LexPos, string> = {
@@ -74,7 +76,7 @@ export function formatLexiconGrammar(entry: LexEntry): string {
   const parts = [entry.stress];
   if (entry.noun) {
     const { gender, plural, uncountable } = entry.noun;
-    parts.push(GENDER_LABEL[gender], uncountable ? 'нет мн. ч.' : `мн. ч. ${plural}`);
+    parts.push(GENDER_LABEL[gender], uncountable ? 'обычно в ед. ч.' : `мн. ч. ${plural}`);
   }
   if (entry.verb) {
     const { conjugation, participle, reflexive, impersonal } = entry.verb;
@@ -169,6 +171,13 @@ export function entryFormKeys(entry: LexEntry): string[] {
 export const cardHoldsForm = (cardWord: string, entry: LexEntry) =>
   lexLemmaKey(cardWord) !== lexLemmaKey(entry.lemma) && entryFormKeys(entry).includes(lexLemmaKey(cardWord));
 
+export function lexiconSense(entry: LexEntry, cardId: string): LexEntry {
+  const sense = entry.cardSenses?.[cardId];
+  if (!sense) return entry;
+  const {id, lemma, stress, level, theme} = entry;
+  return {id, lemma, stress, level, theme, ...sense};
+}
+
 const isEmpty = (value: unknown) => typeof value !== 'string' || !value.trim();
 /** Academy cards carry this filler instead of a real part of speech; it counts as missing. */
 export const POS_PLACEHOLDER = 'слово / выражение';
@@ -198,11 +207,11 @@ export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): Word
       added.push(lexiconToWordEntry(entry));
       continue;
     }
-    const derived = lexiconToWordEntry(entry);
     for (const id of entry.alsoIds ?? []) claim(id);
     for (const id of [entry.id, ...(entry.alsoIds ?? [])]) {
       const target = index.get(id);
       if (target === undefined) throw new Error(`Lexicon enrichment targets unknown card ${id}`);
+      const derived = lexiconToWordEntry(lexiconSense(entry, id));
       const card = {...merged[target]};
       merged[target] = card;
       // The entry's stress belongs to the lemma; a card that holds another form of it keeps its own (possibly empty) stress.

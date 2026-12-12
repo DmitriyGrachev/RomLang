@@ -18,6 +18,7 @@ import { Button } from '../ds/Button.tsx';
 import { DrawerPanel } from '../ds/DrawerPanel.tsx';
 import { Panel } from '../ds/Panel.tsx';
 import { RomanianText } from '../ds/RomanianText.tsx';
+import LexiconUsage from '../components/LexiconUsage.tsx';
 import { SayButton } from '../ds/SayButton.tsx';
 import './dictionary.css';
 
@@ -245,6 +246,8 @@ function WordDetail({ word, learning, navigate, chapterId, retryChapter }: Omit<
         {ru && <p>{ru}</p>}
       </div>)}
     </section>}
+    {word.lexiconId && <LexiconUsage cardId={word.id} lexiconId={word.lexiconId}
+      translation={word.ru} examples={word.examples.map(example => example.ro)} />}
     {word.productive && <section>
       <h3>Попробуй употребить самостоятельно</h3>
       <p><RomanianText>{word.productive}</RomanianText></p>

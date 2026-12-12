@@ -88,7 +88,7 @@ test('compact grammar covers stress, number, irregular person availability and a
   assert.equal(formatLexiconGrammar(casa), 'cásă · ж. р. · мн. ч. case');
   assert.equal(formatLexiconGrammar({
     ...casa, noun: { ...casa.noun!, plural: '', uncountable: true },
-  }), 'cásă · ж. р. · нет мн. ч.');
+  }), 'cásă · ж. р. · обычно в ед. ч.');
   assert.equal(formatLexiconGrammar({
     ...verb, verb: { ...verb.verb!, reflexive: 'și' },
   }), 'desená · I спр. · și · eu îmi desenez, el își desenează · прич. desenat');
