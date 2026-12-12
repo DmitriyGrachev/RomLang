@@ -468,7 +468,7 @@
         "familyId": "G.B2.01.practice.mechanism3",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте время в выделенной группе. Nu «am terminat» raportul când ai sunat.",
+        "prompt": "Исправьте время в выделенной группе. Запишите только замену. Nu «am terminat» raportul când ai sunat.",
         "context": "Нужна одна форма mai-mult-ca-perfect для eu.",
         "answers": [
           "terminasem"
@@ -684,7 +684,7 @@
         "familyId": "G.B2.01.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Исправьте согласование в предпрошедшем. Când a venit factura, tu «citiserăm» deja contractul.",
+        "prompt": "Запишите только форму выделенного глагола в предпрошедшем, согласовав её с подлежащим. Când a venit factura, tu «citiserăm» deja contractul.",
         "context": "Образовать личные окончания mai-mult-ca-perfect",
         "answers": [
           "citiseși"
@@ -712,7 +712,7 @@
         "familyId": "G.B2.01.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Согласуйте выделенное слово с voi, сохранив время. Voi «ajunseseși» deja la graniță când a început furtuna.",
+        "prompt": "Согласуйте выделенное слово с voi, сохранив время. Запишите только замену. Voi «ajunseseși» deja la graniță când a început furtuna.",
         "context": "Образовать личные окончания mai-mult-ca-perfect",
         "answers": [
           "ajunseserăți"
@@ -740,7 +740,7 @@
         "familyId": "G.B2.01.control.mechanism3",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Исправьте основу предпрошедшего. Mara nu «vedese» marea înainte de excursia la Constanța.",
+        "prompt": "Исправьте основу предпрошедшего. Запишите только форму глагола. Mara nu «vedese» marea înainte de excursia la Constanța.",
         "context": "Использовать нерегулярные основы и отрицание предпрошедшего",
         "answers": [
           "văzuse"
@@ -768,7 +768,7 @@
         "familyId": "G.B2.01.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Подчеркните, что вор закрыл окно ещё до прихода полиции. Замените выделенную форму предпрошедшим. Când a sosit poliția, hoțul «a închis» deja fereastra.",
+        "prompt": "Подчеркните, что вор закрыл окно ещё до прихода полиции. Запишите только форму предпрошедшего вместо выделенной группы. Când a sosit poliția, hoțul «a închis» deja fereastra.",
         "context": "Различить прошлый ориентир, фон и предшествующее событие",
         "answers": [
           "închisese"
@@ -796,7 +796,7 @@
         "familyId": "G.B2.01.retention.mechanism3",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "К отъезду ты уже сделал прививку. Дополните фразу формой a face в предпрошедшем. Până la plecare, tu ___ deja vaccinul.",
+        "prompt": "К отъезду ты уже сделал прививку. Впишите только форму a face в предпрошедшем. Până la plecare, tu ___ deja vaccinul.",
         "context": "Использовать нерегулярные основы и отрицание предпрошедшего",
         "answers": [
           "făcuseși"
@@ -2201,7 +2201,7 @@
         "familyId": "G.B2.02.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Мы тогда отказались от предложения и сейчас ищем жильё. Выразите обратное следствие с a avea. Dacă am fi acceptat oferta, acum ___ unde să stăm.",
+        "prompt": "Мы тогда отказались от предложения и сейчас ищем жильё. Выразите обратное следствие с a avea. Впишите только пропущенный фрагмент. Dacă am fi acceptat oferta, acum ___ unde să stăm.",
         "context": "Соотнести прошлое условие с нынешним следствием",
         "answers": [
           "am avea",
@@ -2365,7 +2365,7 @@
         "familyId": "G.B2.02.retention.new-context-3",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Я тогда отказался от работы в Брашове. Выразите нынешнее следствие обратного решения через a locui. Dacă aș fi acceptat postul, acum ___ la Brașov.",
+        "prompt": "Я тогда отказался от работы в Брашове. Выразите нынешнее следствие обратного решения через a locui. Впишите только пропущенный фрагмент. Dacă aș fi acceptat postul, acum ___ la Brașov.",
         "context": "Соотнести прошлое условие с нынешним следствием",
         "answers": [
           "aș locui",
@@ -3529,7 +3529,7 @@
         "familyId": "G.B2.03.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Водитель тронулся, так и не прочитав предупреждение. Исправьте выделенную группу в conjunctiv perfect. Șoferul a pornit fără «să citise» avertismentul.",
+        "prompt": "Водитель тронулся, так и не прочитав предупреждение. Запишите только замену выделенной группы в conjunctiv perfect. Șoferul a pornit fără «să citise» avertismentul.",
         "context": "Выразить возможное предшествующее действие через să fi",
         "answers": [
           "să fi citit"
@@ -3585,7 +3585,7 @@
         "familyId": "G.B2.03.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Неужели я забыл ключ в замке? Замените выделенную часть на conjunctiv perfect. Oare «am uitat» cheia în ușă?",
+        "prompt": "Неужели я забыл ключ в замке? Запишите только замену выделенной части в conjunctiv perfect. Oare «am uitat» cheia în ușă?",
         "context": "Выразить возможное предшествующее действие через să fi",
         "answers": [
           "să fi uitat"
@@ -3613,7 +3613,7 @@
         "familyId": "G.B2.03.control.mechanism3",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Редактор ссылается на свидетелей без личного подтверждения. Исправьте выделенную группу. Potrivit martorilor, șoferul «ar plecat» înainte de sosirea poliției.",
+        "prompt": "Редактор ссылается на свидетелей без личного подтверждения. Запишите только замену выделенной группы. Potrivit martorilor, șoferul «ar plecat» înainte de sosirea poliției.",
         "context": "Распознать дистанцию репортативного ar fi",
         "answers": [
           "ar fi plecat"
@@ -3747,7 +3747,7 @@
         "familyId": "G.B2.03.retention.new-context-2",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Ана сообщила о своём решении остаться, никого ни о чём не прося. Передайте «я остаюсь» в косвенной речи с a rămâne в настоящем. Ana a spus ___.",
+        "prompt": "Ана сообщила о своём решении остаться, никого ни о чём не прося. Передайте «я остаюсь» в косвенной речи с a rămâne в настоящем. Впишите только пропущенный фрагмент. Ana a spus ___.",
         "context": "Различить сообщение с că и побуждение с să",
         "answers": [
           "că rămâne",
@@ -4975,7 +4975,7 @@
         "familyId": "G.B2.04.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Вчера я закончил смену и пошёл домой. Замените выделенную форму на perfect compus. Ieri «terminam» tura și am plecat acasă.",
+        "prompt": "Вчера я закончил смену и пошёл домой. Запишите только форму выделенного глагола в perfect compus. Ieri «terminam» tura și am plecat acasă.",
         "context": "Выстроить основную линию и возврат к раннему прошлому",
         "answers": [
           "am terminat"
@@ -6698,7 +6698,7 @@
         "familyId": "G.B2.05.retention.new-context-3",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Я прошу Ану пока не показывать нам смету. Замените nouă и devizul двумя клитиками. Вставьте всю группу после să с отрицанием и a arăta. O rog pe Ana să ___ încă.",
+        "prompt": "Я прошу Ану пока не показывать нам смету. Замените nouă и devizul двумя клитиками. Впишите только группу после să с отрицанием и a arăta. O rog pe Ana să ___ încă.",
         "context": "Разместить двойную группу при să и отрицании",
         "answers": [
           "nu ni-l arate"
@@ -9488,7 +9488,7 @@
         "familyId": "G.B2.07.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Друг собирается оставить мне карту, но я прошу его подождать. Исправьте запрет, заменив выделенную часть целиком. «Nu lasă-mi-o» până mâine!",
+        "prompt": "Друг собирается оставить мне карту, но я прошу его подождать. Исправьте запрет. Запишите только замену всей выделенной группы. «Nu lasă-mi-o» până mâine!",
         "context": "Построить запрет с группой перед глаголом",
         "answers": [
           "Nu mi-o lăsa"
@@ -9516,7 +9516,7 @@
         "familyId": "G.B2.07.control.mechanism3",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Вы вежливо просите гида показать вашей группе границу. Исправьте местоимения в команде со словом granița. «Arătați-ni-l» pe hartă, vă rugăm!",
+        "prompt": "Вы вежливо просите гида показать вашей группе границу. Исправьте местоимения с учётом слова granița. Запишите только замену всей выделенной группы. «Arătați-ni-l» pe hartă, vă rugăm!",
         "context": "Согласовать вежливую просьбу и размещение после să",
         "answers": [
           "Arătați-ne-o"
@@ -9544,7 +9544,7 @@
         "familyId": "G.B2.07.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Друг должен представить мне новых стажёров. Исправьте выделенную команду с учётом слова stagiarii. «Prezintă-mi-le» după interviu!",
+        "prompt": "Друг должен представить мне новых стажёров. Исправьте команду с учётом слова stagiarii. Запишите только замену всей выделенной группы. «Prezintă-mi-le» după interviu!",
         "context": "Поставить двойную группу после утвердительного императива",
         "answers": [
           "Prezintă-mi-i"
@@ -9572,7 +9572,7 @@
         "familyId": "G.B2.07.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Вы просите друга пока не отдавать соседке ключ. Исправьте запрет для tu, заменив выделенную группу целиком. «Nu dă-i-o» până luni!",
+        "prompt": "Вы просите друга пока не отдавать соседке ключ. Исправьте запрет для tu. Запишите только замену всей выделенной группы. «Nu dă-i-o» până luni!",
         "context": "Речь о vecinei и cheia.",
         "answers": [
           "Nu i-o da"
@@ -10888,7 +10888,7 @@
         "familyId": "G.B2.08.control.mechanism3",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Ведущий вручает дипломы волонтёрам. Исправьте выделенную группу. Prezentatorul le-a înmânat diplomele «voluntarii».",
+        "prompt": "Ведущий вручает дипломы волонтёрам. Исправьте падеж. Запишите только замену выделенного слова. Prezentatorul le-a înmânat diplomele «voluntarii».",
         "context": "Оформить множественное число и расширенный определитель",
         "answers": [
           "voluntarilor"
@@ -10916,7 +10916,7 @@
         "familyId": "G.B2.08.control.mechanism3",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Мы ответили нескольким туристам. Поставьте неопределённый артикль в дательный падеж и запишите всю выделенную группу. Le-am răspuns «niște turiști» în engleză.",
+        "prompt": "Мы ответили нескольким туристам. Поставьте неопределённый артикль в дательный падеж. Запишите только группу из артикля и существительного. Le-am răspuns «niște turiști» în engleză.",
         "context": "Оформить множественное число и расширенный определитель",
         "answers": [
           "unor turiști"
@@ -10944,7 +10944,7 @@
         "familyId": "G.B2.08.control.mechanism3",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Мастер передал инструменты этим волонтёрам. Исправьте дательный падеж, не меняя порядка слов. Meșterul le-a dat sculele «acești voluntari».",
+        "prompt": "Мастер передал инструменты этим волонтёрам. Запишите только замену выделенной группы в дательном падеже, сохранив порядок слов. Meșterul le-a dat sculele «acești voluntari».",
         "context": "Оформить множественное число и расширенный определитель",
         "answers": [
           "acestor voluntari"
@@ -10972,7 +10972,7 @@
         "familyId": "G.B2.08.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Одной учительнице вернули тетрадь. Исправьте выделенную часть. I-am înapoiat caietul «unei profesoară».",
+        "prompt": "Одной учительнице вернули тетрадь. Запишите только замену всей выделенной группы. I-am înapoiat caietul «unei profesoară».",
         "context": "Построить женскую группу генитива-датива",
         "answers": [
           "unei profesoare"
@@ -12380,7 +12380,7 @@
         "familyId": "G.B2.09.control.mechanism3",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Исправьте вопрос о том, какому пациенту вы назначили лечение. «Căruia» pacient i-ați prescris tratamentul?",
+        "prompt": "Какому пациенту вы назначили лечение? Запишите только замену выделенного слова. «Căruia» pacient i-ați prescris tratamentul?",
         "context": "Различить короткую форму перед существительным и полную после него",
         "answers": [
           "Cărui"
@@ -13781,7 +13781,7 @@
         "familyId": "G.B2.10.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Водитель обратился к директору. Исправьте выделенную группу. După incident, șoferul s-a adresat «directorul».",
+        "prompt": "Водитель обратился к директору. Запишите только форму выделенного слова в нужном падеже. După incident, șoferul s-a adresat «directorul».",
         "context": "Оформить дательный при глаголе и предлоге",
         "answers": [
           "directorului"
@@ -13809,7 +13809,7 @@
         "familyId": "G.B2.10.control.mechanism3",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Жильцы выступили против решения мэрии. Исправьте падеж. Locatarii au protestat împotriva «decizia» primăriei.",
+        "prompt": "Жильцы выступили против решения мэрии. Исправьте падеж. Запишите только замену выделенного слова. Locatarii au protestat împotriva «decizia» primăriei.",
         "context": "Оформить генитив после составного предлога",
         "answers": [
           "deciziei"
@@ -15285,7 +15285,7 @@
         "familyId": "G.B2.11.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Цель ремонта — экономия энергии. Исправьте выделенную часть, выбрав инфинитив. Am izolat podul pentru «de economisit» energie.",
+        "prompt": "Цель ремонта — экономия энергии. Запишите только замену выделенной части с инфинитивом. Am izolat podul pentru «de economisit» energie.",
         "context": "Выразить цель и предшествование через infinitiv",
         "answers": [
           "a economisi"
@@ -16632,7 +16632,7 @@
         "familyId": "G.B2.12.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Мы нанимаем гида, чтобы лучше узнать город. Замените причинную связку целевой из одного или двух слов. Angajăm un ghid «pentru că» cunoaștem mai bine orașul.",
+        "prompt": "Мы нанимаем гида, чтобы лучше узнать город. Замените причинную связку целевой. Запишите только замену из одного или двух слов. Angajăm un ghid «pentru că» cunoaștem mai bine orașul.",
         "context": "Отделить причину от цели действия",
         "answers": [
           "ca să",
@@ -16685,7 +16685,7 @@
         "familyId": "G.B2.12.control.mechanism1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Чтобы избежать очереди, мы купили билеты заранее. Выразите цель инфинитивной группой от a evita вместе с предлогом. Am cumpărat biletele din timp ___ coada.",
+        "prompt": "Чтобы избежать очереди, мы купили билеты заранее. Выразите цель. Впишите только группу с предлогом и инфинитивом от a evita. Am cumpărat biletele din timp ___ coada.",
         "context": "Отделить причину от цели действия",
         "answers": [
           "pentru a evita",
@@ -16882,7 +16882,7 @@
         "familyId": "G.B2.12.retention.new-context-2",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Соедините сообщения через конструкцию степени и следствия. Подчеркните, что билеты раскупили из-за низкой цены. Biletele erau ieftine. S-au vândut imediat. → Biletele erau ___ ieftine, încât s-au vândut imediat.",
+        "prompt": "Соедините сообщения через конструкцию степени и следствия. Подчеркните, что билеты раскупили из-за низкой цены. Впишите только пропущенный фрагмент. Biletele erau ieftine. S-au vândut imediat. → Biletele erau ___ ieftine, încât s-au vândut imediat.",
         "context": "Выразить следствие степени",
         "answers": [
           "atât de",
@@ -18119,7 +18119,7 @@
         "familyId": "G.B2.13.control.mechanism3",
         "mode": "control",
         "kind": "edit",
-        "prompt": "В афише перепутали день спектакля. Исправьте выделенную связку, чтобы отвергнуть вторник и назвать среду. Spectacolul are loc nu marți, «și» miercuri.",
+        "prompt": "В афише перепутали день спектакля. Уточните, что спектакль состоится в среду, а не во вторник. Запишите только замену выделенной связки. Spectacolul are loc nu marți, «și» miercuri.",
         "context": "Исправление даты в афише.",
         "answers": [
           "ci"
@@ -18133,7 +18133,7 @@
         "familyId": "G.B2.13.control.mechanism1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Зал уже полон, но люди всё ещё заходят. Начните фразу однословным союзом фактической уступки со значением «хотя». ___ sala e plină, lumea continuă să intre.",
+        "prompt": "Зал уже полон, но люди всё ещё заходят. Впишите только слово со значением «хотя» — союз фактической уступки. ___ sala e plină, lumea continuă să intre.",
         "context": "Различить фактическую и гипотетическую уступку",
         "answers": [
           "Deși"
@@ -18294,7 +18294,7 @@
         "familyId": "G.B2.13.control.new-context-2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Сверните уступку в именную группу с предлогом în ciuda и определённым существительным riscurile. Deși există riscuri, medicii continuă studiul. → ___, medicii continuă studiul.",
+        "prompt": "Сверните уступку в именную группу с предлогом în ciuda и определённым существительным riscurile. Впишите только пропущенную группу. Deși există riscuri, medicii continuă studiul. → ___, medicii continuă studiul.",
         "context": "Построить именную уступку и дискурсивный контраст",
         "answers": [
           "În ciuda riscurilor"
@@ -19324,7 +19324,7 @@
         "familyId": "G.B2.14.practice.mechanism1",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте вопросительное слово, чтобы узнать место жительства. M-a întrebat «când» locuiesc.",
+        "prompt": "Чтобы узнать место жительства, исправьте вопросительное слово. Запишите только замену. M-a întrebat «când» locuiesc.",
         "context": "Он спросил, где я живу.",
         "answers": [
           "unde"
@@ -19412,7 +19412,7 @@
         "familyId": "G.B2.14.practice.mechanism3",
         "mode": "practice",
         "kind": "edit",
-        "prompt": "Исправьте связку, сохранив отрицание в главной части и будущее время. Nu cred «să» va veni.",
+        "prompt": "Сохраните отрицание в главной части и будущее время. Запишите только замену выделенной связки. Nu cred «să» va veni.",
         "context": "Я не думаю, что он придёт.",
         "answers": [
           "că"
@@ -19544,7 +19544,7 @@
         "familyId": "G.B2.14.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Секретарь подтвердил получение оплаты. Замените выделенную связку, чтобы передать утверждение. Secretarul a confirmat «dacă» plata a fost înregistrată.",
+        "prompt": "Секретарь подтвердил получение оплаты. Передайте утверждение. Запишите только замену выделенной связки. Secretarul a confirmat «dacă» plata a fost înregistrată.",
         "context": "Подтверждение оплаты.",
         "answers": [
           "că",
@@ -19574,7 +19574,7 @@
         "familyId": "G.B2.14.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Руководитель настоял, чтобы расчёты проверили именно мы. Согласуйте выделенную группу с исполнителем. Șeful a insistat ca noi «să verificați» calculele.",
+        "prompt": "Руководитель настоял, чтобы расчёты проверили именно мы. Согласуйте выделенную группу с исполнителем. Запишите только замену всей группы. Șeful a insistat ca noi «să verificați» calculele.",
         "context": "Передать просьбу и согласовать исполнителя",
         "answers": [
           "să verificăm"
@@ -19602,7 +19602,7 @@
         "familyId": "G.B2.14.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Редактор хочет выяснить, кто подписал статью. Исправьте вопросительное слово. Redactorul a întrebat «unde» a semnat articolul.",
+        "prompt": "Редактор хочет выяснить, кто подписал статью. Запишите только замену выделенного вопросительного слова. Redactorul a întrebat «unde» a semnat articolul.",
         "context": "Автор подписи неизвестен.",
         "answers": [
           "cine"
@@ -20929,7 +20929,7 @@
         "familyId": "G.B2.15.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Возможно, концерт отменили. Исправьте выделенную связку, сохранив глагол в изъявительном наклонении. Se pare «să» au anulat concertul.",
+        "prompt": "Возможно, концерт отменили. Сохраните глагол в изъявительном наклонении. Запишите только замену выделенной связки. Se pare «să» au anulat concertul.",
         "context": "Выбрать рамку вероятности и требуемую форму",
         "answers": [
           "că"
@@ -20958,7 +20958,7 @@
         "familyId": "G.B2.15.control.mechanism2",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Мы не можем обещать доставку к полудню. Исправьте выделенный глагол, выбрав краткий инфинитив. Nu putem «garantăm» livrarea până la prânz.",
+        "prompt": "Мы не можем обещать доставку к полудню. Запишите только форму краткого инфинитива вместо выделенного глагола. Nu putem «garantăm» livrarea până la prânz.",
         "context": "Различить обязанность, запрет и отсутствие необходимости",
         "answers": [
           "garanta"
@@ -22323,7 +22323,7 @@
         "familyId": "G.B2.16.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Исправьте согласование в объявлении о результатах конкурса. Câștigătoarea nu a fost încă «anunțat».",
+        "prompt": "Исправьте согласование в объявлении о результатах конкурса. Запишите только форму причастия. Câștigătoarea nu a fost încă «anunțat».",
         "context": "Согласовать причастие аналитического пассива",
         "answers": [
           "anunțată"
@@ -22379,7 +22379,7 @@
         "familyId": "G.B2.16.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Исправьте причастие в описании общежития. Cantina este «administrat» de universitate.",
+        "prompt": "Согласуйте причастие с подлежащим. Запишите только замену выделенного слова. Cantina este «administrat» de universitate.",
         "context": "Согласовать причастие аналитического пассива",
         "answers": [
           "administrată"
@@ -22393,7 +22393,7 @@
         "familyId": "G.B2.16.control.mechanism1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Замените актив пассивом, сохранив прошедшее время. Organizatorii au anunțat participanții. → Participanții ___ de organizatori.",
+        "prompt": "Замените актив пассивом, сохранив прошедшее время. Впишите только пропущенную группу. Organizatorii au anunțat participanții. → Participanții ___ de organizatori.",
         "context": "Согласовать причастие аналитического пассива",
         "answers": [
           "au fost anunțați"
@@ -22407,7 +22407,7 @@
         "familyId": "G.B2.16.control.mechanism1",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Редактор заменил в смете единственное число множественным. Исправьте оставшуюся ошибку. Costurile au fost «calculat» în lei.",
+        "prompt": "Редактор заменил в смете единственное число множественным. Исправьте согласование. Запишите только форму причастия. Costurile au fost «calculat» în lei.",
         "context": "Согласовать причастие аналитического пассива",
         "answers": [
           "calculate"
@@ -22511,7 +22511,7 @@
         "familyId": "G.B2.16.control.new-context-3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Составьте объявление без названия строителей. Замените актив конструкцией с se в настоящем времени. Muncitorii construiesc două poduri. → În acest cartier ___ două poduri.",
+        "prompt": "Составьте объявление без названия строителей. Замените актив конструкцией с se в настоящем времени. Впишите только пропущенную группу. Muncitorii construiesc două poduri. → În acest cartier ___ două poduri.",
         "context": "Построить se-конструкцию и обозначить агента",
         "answers": [
           "se construiesc"
@@ -29899,7 +29899,7 @@
         "familyId": "G.B2.21.control.mechanism1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Спросите друга на «ты», может ли он принести мяч. Поставьте a putea в prezent. ___ să aduci mingea la antrenament?",
+        "prompt": "Спросите друга на «ты», может ли он принести мяч. Впишите только пропущенный фрагмент с a putea в prezent. ___ să aduci mingea la antrenament?",
         "answers": [
           "Poți",
           "Tu poți"
