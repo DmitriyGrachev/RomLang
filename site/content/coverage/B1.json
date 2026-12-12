@@ -956,6 +956,39 @@
       "note": "Ориентир — передать главное в простом информационном тексте. Задание указывает, авторство или степень уверенности какой фразы требуется сохранить."
     }
   },
+  "G.B1.33.o1": {
+    "section": "usage",
+    "example": "Pui capacul. Spune-mi cum închizi cutia.",
+    "genre": "Диалог у сцены",
+    "transferPrompt": "Помощник собирается включить свет до выхода певицы, а нужно после. Исправьте его по-румынски и попросите пересказать порядок.",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf",
+      "note": "Проверьте, помогает ли вопрос уточнить действие собеседника."
+    }
+  },
+  "G.B1.33.o2": {
+    "section": "contrasts",
+    "example": "Putem lucra afară. De exemplu, putem picta în parc.",
+    "genre": "Отзыв о меню",
+    "transferPrompt": "Оцените по-румынски меню без цен, предложите колонку и ответьте на возражение, что места хватит только для короткой строки под каждым блюдом.",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf",
+      "note": "Сопоставьте предложение с возражением и назовите доступный вариант."
+    }
+  },
+  "G.B1.33.o3": {
+    "section": "depth",
+    "example": "Am primit două hărți. Ambele sunt vechi.",
+    "genre": "Записка о находке",
+    "transferPrompt": "На следующий день вспомните по-румынски два предмета из разных тем. Напишите объявление о находке, опустите строку с названиями и проверьте, как её восстановить по продолжению.",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf",
+      "note": "Проследите, к каким словам читатель отнесёт местоимение во второй фразе."
+    }
+  },
   "G.B1.27.o1": {
     "section": "formation",
     "example": "Conform mesajului, ora s-a schimbat.",
