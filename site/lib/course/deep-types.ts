@@ -38,11 +38,21 @@ export type DeepChapter = {
  contrasts:{left:DeepExample;right:DeepExample;why:string}[];
  pitfalls:{wrong:string;right:string;why:string}[];
  selfExplanation:string[];
+ articleCheck?: {
+   title: string;
+   author: string;
+   paragraphs: string[];
+   questions: string[];
+   model: string;
+   explanation: string;
+ };
  exercises:DeepExercise[];
  writing:{prompt:string;transferPrompt:string;targetWords:[number,number];plan:string[];rubric:StudyRubric[];
+   transferLabel?:string;
    sources?:WritingSource[];transferSources?:WritingSource[];transferPlan?:string[];transferRubric?:StudyRubric[];transferTargetWords?:[number,number]};
  ruleReferences?:{title:string;url:string;note:string}[];
- speaking:{prompt:string;followUps:string[];rubric:StudyRubric[]};
+ speaking:{prompt:string;followUps:string[];rubric:StudyRubric[];
+   reply?:{button:string;text:string;prompt:string}};
  listening:{title:string;script:string;transferScript:string;questions:ListeningQuestion[];transferQuestions:ListeningQuestion[]};
  sourceIds:string[];
 };

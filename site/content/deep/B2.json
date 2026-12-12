@@ -5224,7 +5224,8 @@
     ],
     "writing": {
       "prompt": "Rescrieți episodul ca relatare neutră pentru o cronică. Păstrați cadrul, două acțiuni succesive și întoarcerea la un fapt anterior.",
-      "transferPrompt": "Pregătiți o notă pentru vizitatorii muzeului. Distingeți starea văzută la sosire de lucrările încheiate înainte.",
+      "transferLabel": "Написать рассказ по заголовку",
+      "transferPrompt": "Pornind doar de la titlu, scrieți o povestire originală cu final deschis. Inventați personajele și întâmplările. Lăsați cititorului cel puțin două explicații posibile.",
       "targetWords": [
         180,
         230
@@ -5257,30 +5258,31 @@
         }
       ],
       "transferPlan": [
-        "Pregătiți o notă pentru vizitatorii muzeului. Distingeți starea văzută la sosire de lucrările încheiate înainte.",
-        "Nota distinge ce a văzut autorul la sosire de ce află retrospectiv.",
-        "Evenimentele de dinainte au un reper trecut identificabil."
+        "Начните с обстановки в музее и выберите, чьими глазами читатель увидит события.",
+        "Покажите, как бой часов вызвал цепочку из двух действий.",
+        "Вернитесь к более раннему событию, которое меняет смысл услышанного.",
+        "Оставьте в финале деталь, допускающую два толкования. Не объясняйте загадку за читателя."
       ],
       "transferRubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Nota distinge ce a văzut autorul la sosire de ce află retrospectiv."
+          "label": "Замысел",
+          "description": "Событие из заголовка запускает самостоятельный сюжет. Открытый финал допускает две обоснованные версии."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Композиция",
+          "description": "Фон отделён от двух последовательных действий. После возврата в прошлое читатель понимает, где прервалась основная линия."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Evenimentele de dinainte au un reper trecut identificabil."
+          "label": "Времена",
+          "description": "Imperfect задаёт фон, perfect compus продвигает действие, mai-mult-ca-perfect указывает на более раннее событие."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Точность",
+          "description": "У более раннего события есть ясный ориентир в прошлом. Формы глаголов и местоимения позволяют различить участников."
         }
       ],
       "sources": [
@@ -5292,10 +5294,14 @@
       ],
       "transferSources": [
         {
-          "title": "Carnet de vizită",
-          "author": "Redacția cursului · document didactic fictiv",
-          "text": "La prânz, am văzut ușa proaspăt vopsită. Un restaurator lucra încă la ramă. În jurnal scria că echipa scosese mânerul dimineață și îl pusese la loc înainte de deschidere."
+          "title": "Titlu de ziar",
+          "author": "Redacția cursului",
+          "text": "După treizeci de ani de tăcere, ceasul din muzeu a bătut de treisprezece ori"
         }
+      ],
+      "transferTargetWords": [
+        180,
+        230
       ]
     },
     "speaking": {
@@ -26509,6 +26515,24 @@
       "Dacă o colegă folosește sala după 18.00, poți afirma că toți preferă seara? Formulează o concluzie mai restrânsă.",
       "Prezintă un proiect de echipă în două fraze. Ce verb arată contribuția ta și ce verb rezultatul comun?"
     ],
+    "articleCheck": {
+      "title": "Ce se alege de ideile din sala de ședințe?",
+      "author": "Redacția cursului",
+      "paragraphs": [
+        "La ultima dezbatere despre amenajarea pieței din cartier, organizatorii au adus de două ori scaune din sala alăturată. A doua zi, fotografia cu sala plină a apărut în ziarul local. „Niciodată n-am avut atâția participanți”, a declarat, pe bună dreptate, unul dintre organizatori.",
+        "Printre cei care au luat cuvântul s-a numărat și o vânzătoare de flori. Pe planul afișat la intrare, locul unde opreau dimineața mașinile furnizorilor urma să devină o alee pietonală. Femeia a propus ca accesul să fie permis până la ora șapte. Un vecin a cerut ca aleea să rămână închisă circulației la orice oră.",
+        "O lună mai târziu, pe site a apărut o schiță nouă. Aleea era în continuare acolo. Din schiță nu se putea însă afla dacă accesul fusese discutat cu furnizorii sau dacă cineva verificase cât de devreme puteau ajunge aceștia.",
+        "La o ședință despre o altă piață, în sală fuseseră doar doisprezece oameni. De data aceea, lângă planul revizuit, proiectanții au publicat un tabel. În dreptul fiecărei propuneri apăreau decizia și motivul ei. Așa au aflat comercianții de ce fusese respinsă mutarea unei stații de autobuz. Distanța până la trecerea de pietoni s-ar fi dublat. Au putut astfel să indice un alt amplasament, mai aproape de trecere.",
+        "Ar fi păcat să renunțăm la întâlnirile de seară, la care pot veni și cei care lucrează. Dar, înainte să numărăm scaunele ocupate, ar merita să vedem dacă un participant poate urmări ce s-a întâmplat cu ideea lui. O explicație publică, fie și a unui refuz, îi dă șansa de a reveni cu o soluție mai bună."
+      ],
+      "questions": [
+        "Сформулируйте по-румынски главный тезис автора. Чем он отличается от позиции организатора в первом абзаце?",
+        "Выпишите фрагмент, где виден практический результат одного из решений. Объясните, как он подтверждает тезис.",
+        "Можно ли считать рекордную посещаемость доказательством того же тезиса? Обоснуйте ответ."
+      ],
+      "model": "Valoarea unei dezbateri ține de posibilitatea de a urmări cum și de ce s-a luat o decizie. „Au putut astfel să indice un alt amplasament, mai aproape de trecere.”",
+      "explanation": "Узнав причину отказа, торговцы предложили другое место для остановки. Так автор показывает пользу публичного объяснения. Реплика «Niciodată n-am avut atâția participanți» говорит об интересе жителей, но ничего не сообщает о судьбе предложений. Из второго случая также не следует, что малые собрания всегда эффективнее."
+    },
     "exercises": [
       {
         "id": "G.B2.19.practice.01",
@@ -28697,7 +28721,7 @@
       ]
     },
     "speaking": {
-      "prompt": "Вы предлагаете проводить собрания жильцов во дворе. Сосед возражает, что вечером шум разбудит детей. По-румынски передайте его довод, признайте риск, предложите соразмерную поправку и назовите условие отказа от идеи.",
+      "prompt": "Вы предлагаете перенести ежемесячные собрания жильцов из тесного подъезда во двор и начинать в 20 часов. Убедите соседей по-румынски. Назовите преимущество и подкрепите его примером.",
       "followUps": [
         "Почему сосед против именно вечерних встреч?",
         "Как учесть интересы тех, кто поздно приходит с работы?",
@@ -28707,12 +28731,12 @@
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Возражение соседа передано точно, предлагаемая мера касается времени или шума."
+          "description": "У предложения есть основание и пример. Возражение передано без искажения, ответ объясняет, как поправка снизит риск."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Ответ учитывает второй интерес и называет условие смены места."
+          "description": "Признана обоснованная часть довода соседа, названо условие отказа от предложения."
         },
         {
           "key": "clarity",
@@ -28724,7 +28748,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Показать возражение",
+        "text": "În curte ar încăpea toată lumea, dar la opt îi culcăm pe cei mici. Vara dorm cu ferestrele deschise și se aude fiecare cuvânt, chiar dacă vorbiți încet. De ce să nu rămânem în bloc?",
+        "prompt": "Ответьте соседу вслух по-румынски. Перескажите его довод, не упрощая его, и признайте, в чём сосед прав. Предложите поправку и объясните, почему с ней собрание всё же можно провести во дворе. При каком условии вы откажетесь от идеи?"
+      }
     },
     "listening": {
       "title": "Слушаем: Сильный контраргумент и соразмерный ответ",
@@ -33018,22 +33047,22 @@
       ]
     },
     "speaking": {
-      "prompt": "Заказчик хочет десять макетов к среде, вы успеваете сделать шесть. Проведите переговоры по-румынски. Предложите этапы сдачи, срок, критерий приёмки и уступку в обмен на условие. Подведите итог для подтверждения.",
+      "prompt": "Клиент просит десять макетов к среде. Ваша конфиденциальная цель — сохранить четверг для другого заказа. К среде вы успеете сделать шесть макетов, остальные — к пятнице. По-румынски предложите график и критерий приёмки, не раскрывая причину ограничения. Узнайте, что клиенту важнее всего.",
       "followUps": [
-        "Какие макеты я получу первыми?",
-        "Как проверить готовность каждого?",
-        "На что вы согласитесь, если я пришлю образец сегодня?"
+        "Ce îmi puteți arăta înainte de prezentare?",
+        "Cum verificăm împreună dacă machetele sunt gata de tipar?",
+        "Ce soluție avem dacă vă trimit sigla luni după prânz?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Названы объём каждой партии, сроки и проверяемый признак готовности."
+          "description": "Встречное предложение учитывает новое условие клиента и ограничение исполнителя. Для обеих партий указаны объём, срок и критерий приёмки."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уступка связана с условием заказчика, итог предложен на подтверждение."
+          "description": "Выяснен приоритет клиента. Уступка связана с ответным действием, компромисс предложен на подтверждение."
         },
         {
           "key": "clarity",
@@ -33045,7 +33074,12 @@
           "label": "Точность",
           "description": "Изучаемые формы различимы; ошибки исправляются без потери смысла."
         }
-      ]
+      ],
+      "reply": {
+        "button": "Открыть ответ заказчика",
+        "text": "Tocmai m-au anunțat că prezentarea s-a mutat de miercuri pe marți, la ora 16. Pentru mine contează să pot compara cele două variante de copertă în fața comisiei. Pentru celelalte opt machete pot aștepta până vineri, dar am nevoie de o garanție.",
+        "prompt": "К полудню вторника вы можете подготовить две обложки, если получите логотип до полудня понедельника. Ответьте вслух по-румынски. Учтите новый срок и интересы обеих сторон. Сделайте встречное предложение с условной уступкой, назовите объём, срок и способ проверки каждой партии. Запросите подтверждение компромисса."
+      }
     },
     "listening": {
       "title": "Слушаем: Переговоры: объём, срок, критерий и уступка",

@@ -11,6 +11,7 @@ import {MissingChapter,StudyHeader} from './DeepCourse';
 import AcademicWritingPath from './AcademicWritingPath';
 import AudioRecorder from './AudioRecorder';
 import {writingAssignment} from '../../lib/course/deep-writing';
+import {speakingTurn} from '../../lib/course/speaking-turn';
 import {RomanianText} from './RomanianText';
 import '../written-workshop.css';
 
@@ -149,8 +150,67 @@ function ChapterWriting({chapter,initialScenario,learning,navigate}:{chapter:Dee
 
 export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
  const chapter=deepChapterMap.get(id??'');const [answer,setAnswer]=useState('');const [cloudId,setCloudId]=useState('');const [interaction,setInteraction]=useState(false);const [error,setError]=useState('');const [notice,setNotice]=useState('');
+ const [opening,setOpening] = useState('');
+ const [revealed,setRevealed] = useState(false);
  if(!chapter)return <MissingChapter navigate={navigate}/>;
- const save=()=>{try{learning.send('study',{chapterId:chapter.id,action:'speaking',scenario:interaction?'transfer':'main',answer:answer.trim()||`Выполнено устное задание. ${interaction?'Было взаимодействие с собеседником.':'Самостоятельное высказывание.'} ${cloudId?'Аудио сохранено в аккаунте.':'Самоотчёт о выполнении.'}`,...(cloudId?{recordingId:cloudId}:{})});setNotice('Практика отмечена. Добавь разбор по критериям.');setError('')}catch(e){setError((e as Error).message)}};
+ const turn = speakingTurn(chapter.speaking, opening, revealed);
+ const save = () => {
+   if (turn.phase === 'opening') return;
+   const notes = answer.trim() || `Выполнено устное задание. ${interaction?'Было взаимодействие с собеседником.':'Самостоятельное высказывание.'} ${cloudId?'Аудио сохранено в аккаунте.':'Самоотчёт о выполнении.'}`;
+   try {
+     learning.send('study', {
+       chapterId: chapter.id, action: 'speaking', scenario: interaction ? 'transfer' : 'main',
+       answer: turn.phase === 'response' ? `${opening.trim()}\n\n${notes}` : notes,
+       ...(cloudId ? {recordingId: cloudId} : {}),
+     });
+     setNotice('Практика отмечена. Добавь разбор по критериям.');
+     setError('');
+   } catch (e) {
+     setError((e as Error).message);
+   }
+ };
  const latest=[...learning.snapshot.study].reverse().find(e=>e.chapterId===chapter.id&&e.action==='speaking');
- return <section className="deep-page"><StudyHeader chapter={chapter} navigate={navigate} title={'Речь · '+chapter.title}/><div className="deep-task-card"><h2>Скажи своими словами</h2><p>{chapter.speaking.prompt}</p></div><details className="deep-related"><summary>Вопросы собеседника</summary><p>Попроси преподавателя или партнёра задать вопрос после твоего ответа. Уточняй и переформулируй, если нужно.</p><ol>{chapter.speaking.followUps.map((q,i)=><li key={i}>{q}</li>)}</ol></details><AudioRecorder key={chapter.id} scopeId={chapter.id} onSaved={setCloudId}/><label>Что получилось и что исправить<textarea value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Приведи свой пример и укажи, что вызвало трудности."/></label><label className="deep-check-label"><input type="checkbox" checked={interaction} onChange={e=>setInteraction(e.target.checked)}/>Был разговор с собеседником и ответ на его вопрос</label><button className="button green" onClick={save}>Отметить выполненную практику</button><p className="fine-print">Отметка сохраняет факт практики по твоему сообщению. Беглость, взаимодействие и произношение требуют отдельной проверки; автоматическая оценка по записи не выставляется.</p>{error&&<p role="alert" className="error-text">{error}</p>}{notice&&<p role="status" className="deep-notice">{notice}</p>}{latest&&<><h2>Разбор последнего ответа</h2><FeedbackForm key={latest.id} chapter={chapter} target={latest} learning={learning}/></>}</section>
+ return <section className="deep-page">
+   <StudyHeader chapter={chapter} navigate={navigate} title={'Речь · '+chapter.title}/>
+   <div className="deep-task-card">
+     <h2>{turn.phase === 'single' ? 'Скажи своими словами' : 'Шаг 1 · Твоя позиция'}</h2>
+     <p>{chapter.speaking.prompt}</p>
+     {turn.phase === 'opening' && <>
+       <label>Скажи первую реплику вслух и запиши её здесь
+         <textarea lang="ro" value={opening} onChange={e=>setOpening(e.target.value)}/>
+       </label>
+       <button className="button outline" disabled={!turn.ready} onClick={()=>setRevealed(true)}>{turn.button}</button>
+     </>}
+     {turn.phase === 'response' && <>
+       <p lang="ro" className="deep-saved-text">{opening}</p>
+       <div role="status">
+         <h2>Шаг 2 · Ответ собеседника</h2>
+         <blockquote lang="ro">{turn.reply.text}</blockquote>
+         <p>{turn.reply.prompt}</p>
+       </div>
+     </>}
+   </div>
+   {turn.phase !== 'opening' && <>
+     <details className="deep-related">
+       <summary>Вопросы собеседника</summary>
+       <p>Попроси преподавателя или партнёра задать вопрос после твоего ответа. Уточняй и переформулируй, если нужно.</p>
+       <ol>{chapter.speaking.followUps.map((q,i)=><li key={i}>{q}</li>)}</ol>
+     </details>
+     <AudioRecorder key={chapter.id} scopeId={chapter.id} onSaved={setCloudId}/>
+     <label>{turn.phase === 'response' ? 'Как ты ответил на вторую реплику и что можно улучшить' : 'Что получилось и что исправить'}
+       <textarea value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Приведи свой пример и укажи, что вызвало трудности."/>
+     </label>
+     <label className="deep-check-label">
+       <input type="checkbox" checked={interaction} onChange={e=>setInteraction(e.target.checked)}/>
+       Был разговор с собеседником и ответ на его вопрос
+     </label>
+     <button className="button green" onClick={save}>
+       {turn.phase === 'response' ? 'Я ответил вслух · отметить практику' : 'Отметить выполненную практику'}
+     </button>
+     <p className="fine-print">Отметка сохраняет факт практики по твоему сообщению. Беглость, взаимодействие и произношение требуют отдельной проверки. Автоматическая оценка по записи не выставляется.</p>
+   </>}
+   {error&&<p role="alert" className="error-text">{error}</p>}
+   {notice&&<p role="status" className="deep-notice">{notice}</p>}
+   {latest&&<><h2>Разбор последнего ответа</h2><FeedbackForm key={latest.id} chapter={chapter} target={latest} learning={learning}/></>}
+ </section>;
 }
