@@ -458,7 +458,8 @@
       "conjugation": "III",
       "eu": "aprind",
       "el": "aprinde",
-      "participle": "aprins"
+      "participle": "aprins",
+      "reflexive": "se"
     },
     "example": {
       "ro": "Becul din hol nu se aprinde.",
@@ -1475,9 +1476,6 @@
   },
   {
     "id": "A2.d050",
-    "alsoIds": [
-      "A2.d2077"
-    ],
     "lemma": "început",
     "stress": "începút",
     "ru": "начало",

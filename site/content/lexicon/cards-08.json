@@ -682,7 +682,7 @@
   {
     "id": "B2.d2099",
     "lemma": "intrigă",
-    "stress": "intrígă",
+    "stress": "íntrigă",
     "ru": "сюжет; интрига",
     "pos": "noun",
     "level": "B2",
@@ -2265,7 +2265,27 @@
     "alsoIds": [
       "ACA.B1.09.w3",
       "ACA.B1.15.w10"
-    ]
+    ],
+    "cardSenses": {
+      "ACA.B1.09.w3": {
+        "pos": "adv",
+        "ru": "впоследствии",
+        "example": {
+          "ro": "Am aflat ulterior motivul întârzierii.",
+          "ru": "Позднее мы узнали причину опоздания."
+        },
+        "note": "Наречие не меняется. Прилагательное согласуется с существительным, например o verificare ulterioară — последующая проверка."
+      },
+      "ACA.B1.15.w10": {
+        "pos": "adv",
+        "ru": "впоследствии",
+        "example": {
+          "ro": "Am aflat ulterior motivul întârzierii.",
+          "ru": "Позднее мы узнали причину опоздания."
+        },
+        "note": "Наречие не меняется. Прилагательное согласуется с существительным, например o verificare ulterioară — последующая проверка."
+      }
+    }
   },
   {
     "id": "B2.d2082",

@@ -743,7 +743,7 @@
       "B1.d2054"
     ],
     "lemma": "vizită",
-    "stress": "vizítă",
+    "stress": "vízită",
     "ru": "визит; посещение",
     "pos": "noun",
     "level": "A2",
@@ -1918,7 +1918,7 @@
     ],
     "lemma": "indicator",
     "stress": "indicatór",
-    "ru": "указатель; показатель",
+    "ru": "указатель",
     "pos": "noun",
     "level": "B1",
     "theme": "city-transport",
@@ -1931,7 +1931,23 @@
       "ro": "Nu am văzut indicatorul spre gară.",
       "ru": "Я не заметил указатель на вокзал."
     },
-    "note": "Дорожные указатели — indicatoare rutiere (ср. р.), экономические показатели — indicatori economici (м. р.)."
+    "note": "Дорожные указатели — indicatoare rutiere (ср. р.), экономические показатели — indicatori economici (м. р.).",
+    "cardSenses": {
+      "B2.d2085": {
+        "pos": "noun",
+        "ru": "показатель",
+        "noun": {
+          "gender": "m",
+          "plural": "indicatori",
+          "definite": "indicatorul"
+        },
+        "example": {
+          "ro": "Am comparat doi indicatori economici.",
+          "ru": "Мы сравнили два экономических показателя."
+        },
+        "note": "У дорожного указателя другое множественное число — indicatoare."
+      }
+    }
   },
   {
     "id": "B1.d028",

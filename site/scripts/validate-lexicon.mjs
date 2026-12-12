@@ -205,7 +205,7 @@ export function validateLexicon({files, baseDictionary, chapterIds}) {
       // A card matches the entry when its word is the lemma or one of the entry's own forms.
       const cardMatches = (card, role) => {
         if (lemmaKey(card.word) === lemmaKey(entry.lemma)) return true;
-        if (cardHoldsForm(card.word, entry)) { infos.push(`${label}: ${role} card ${card.id} holds form «${card.word}» of lemma «${entry.lemma}»`); return true; }
+        if (cardHoldsForm(card.word, lexiconSense(entry, card.id))) { infos.push(`${label}: ${role} card ${card.id} holds form «${card.word}» of lemma «${entry.lemma}»`); return true; }
         return false;
       };
       entries.push({...entry, file: stem});

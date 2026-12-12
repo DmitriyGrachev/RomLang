@@ -1942,7 +1942,18 @@
       "ro": "Am consultat versiunea anterioară.",
       "ru": "Я посмотрел предыдущую версию."
     },
-    "note": "Как наречие anterior означает «ранее». Am discutat anterior această problemă. — Мы уже обсуждали эту проблему."
+    "note": "Как наречие anterior означает «ранее». Am discutat anterior această problemă. — Мы уже обсуждали эту проблему.",
+    "cardSenses": {
+      "ACA.B2.02.w1": {
+        "pos": "adv",
+        "ru": "ранее",
+        "example": {
+          "ro": "Am discutat anterior această problemă.",
+          "ru": "Мы уже обсуждали эту проблему раньше."
+        },
+        "note": "Наречие не меняется. Прилагательное согласуется с существительным, например versiunea anterioară — предыдущая версия."
+      }
+    }
   },
   {
     "id": "B2.d2009",

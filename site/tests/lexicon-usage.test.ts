@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {register} from 'node:module';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {wordMap, wordRecallMap} from '../lib/course/data.ts';
+import {findLexiconEntry} from '../lib/course/lexicon-data.ts';
+import {validateLexicon} from '../scripts/validate-lexicon.mjs';
+
+register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true}});
+const {default: LexiconUsage} = await import('../app/components/LexiconUsage.tsx');
+
+function renderUsage(id: string, context?: string) {
+  const word = wordMap.get(id)!;
+  return renderToStaticMarkup(createElement(LexiconUsage, {
+    cardId: id, lexiconId: word.lexiconId!, translation: word.ru,
+    examples: context ? [context] : word.examples.map(e => e.ro),
+    showGrammar: !!context,
+  }));
+}
+
+test('usage adds the reviewed meaning, note and example without replacing a saved context', () => {
+  const word = wordMap.get('ACA.A2.02.w5')!;
+  const entry = findLexiconEntry(word.lexiconId!)!;
+  assert.match(word.examples[0].ro, /bunicii/);
+  assert.match(word.lexGrammar!, /мн. ч. bunici$/);
+  for (const html of [renderUsage(word.id), renderUsage(word.id, 'Merg la bunica mea.')]) {
+    assert.ok(html.includes(entry.example.ro));
+    assert.ok(html.includes(entry.example.ru));
+    assert.ok(html.includes(entry.note!));
+  }
+  assert.equal(renderUsage(word.id, entry.example.ro).includes(entry.example.ro), false);
+  assert.match(renderUsage('ACA.B2.15.w7'), /увеличиваться/);
+  assert.equal(renderToStaticMarkup(createElement(LexiconUsage, {
+    cardId: 'custom.other', lexiconId: entry.id, translation: '', examples: [],
+  })), '');
+});
+
+test('each sense uses the grammar of the actual card, with unchanged recall keys', () => {
+  for (const [id, pattern] of [
+    ['A2.d050', /începuturi/], ['A2.d2077', /прич\. început/],
+    ['B1.d2033', /ср\. р\. · мн\. ч\. indicatoare/], ['B2.d2085', /м\. р\. · мн\. ч\. indicatori/],
+    ['A2.d2026', /el se aprinde/], ['B2.d2099', /íntrigă/],
+  ] as const) {
+    const word = wordMap.get(id)!;
+    assert.match(word.lexGrammar!, pattern, id);
+    assert.match(renderUsage(id, 'alt context'), pattern, id);
+    assert.ok(wordRecallMap.get(id)!.answers.includes(word.word), id);
+  }
+  for (const id of ['ACA.B2.02.w1', 'ACA.B1.09.w3', 'ACA.B1.15.w10']) {
+    const word = wordMap.get(id)!;
+    assert.equal(word.pos, 'наречие');
+    assert.doesNotMatch(word.lexGrammar!, /ж\. р\./);
+    assert.match(renderUsage(id), /Наречие не меняется/);
+  }
+});
+
+test('the validator checks extra senses and disallows orphaned links', () => {
+  const entry = findLexiconEntry('B1.d2033')!;
+  const files = [{name: 'cards-06.json', data: [{...entry, cardSenses: {
+    'B2.d2085': {pos: 'noun', ru: 'показатель', example: {ro: 'Un indicator', ru: 'Один показатель'}},
+    'unknown': {pos: 'adv', ru: 'поздно', example: {ro: 'Târziu', ru: 'Поздно'}},
+  }}]}];
+  const {errors} = validateLexicon({files, baseDictionary: [entry.id, ...entry.alsoIds!].map(id => wordMap.get(id)!)});
+  assert.match(errors.join('\n'), /B2.d2085: noun needs/);
+  assert.match(errors.join('\n'), /unlinked sense unknown/);
+});

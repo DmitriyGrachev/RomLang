@@ -2242,7 +2242,10 @@
       "ro": "Filmul începe la opt.",
       "ru": "Фильм начинается в восемь."
     },
-    "note": "И «начинать» (încep lecția), и «начинаться» (lecția începe)."
+    "note": "И «начинать» (încep lecția), и «начинаться» (lecția începe).",
+    "alsoIds": [
+      "A2.d2077"
+    ]
   },
   {
     "id": "ACA.A2.04.w12",
