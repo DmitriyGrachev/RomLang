@@ -96,7 +96,7 @@
       "ro": "Îmi place cadoul tău.",
       "ru": "Мне нравится твой подарок."
     },
-    "note": "Нравящийся предмет — подлежащее, человек — в дательном падеже: îmi place cartea, îmi plac cărțile. Группа спряжения условная (нерегулярный глагол)."
+    "note": "Тот, кому что-то нравится, стоит в дательном падеже. Глагол согласуется с тем, кто или что нравится. Îmi place cartea — «мне нравится книга», îmi plac cărțile — «мне нравятся книги», eu îi plac — «я ему или ей нравлюсь»."
   },
   {
     "id": "A2.d2017",
@@ -199,7 +199,7 @@
       "ro": "Profesoara predă româna.",
       "ru": "Преподавательница преподаёт румынский."
     },
-    "note": "I спр., правильный: predau, predai, predă."
+    "note": "A preda limba română — «преподавать румынский язык», a preda cheile — «сдать ключи»."
   },
   {
     "id": "A2.d011",
@@ -339,8 +339,8 @@
       "definite": "reparația"
     },
     "example": {
-      "ro": "Aștept o confirmare pentru reparație.",
-      "ru": "Я жду подтверждение по ремонту."
+      "ro": "Cât costă reparația frigiderului?",
+      "ru": "Сколько стоит ремонт холодильника?"
     }
   },
   {
@@ -368,7 +368,7 @@
       "ro": "Care sarcină este mai urgentă?",
       "ru": "Какая задача более срочная?"
     },
-    "note": "Sarcină — ещё и «беременность»: a fi însărcinată — «быть беременной»."
+    "note": "В рабочем контексте a primi o sarcină означает «получить задание». В медицине sarcină — «беременность»."
   },
   {
     "id": "A2.d088",
@@ -517,14 +517,15 @@
     "theme": "feelings-character",
     "noun": {
       "gender": "f",
-      "plural": "temeri",
-      "definite": "teama"
+      "plural": "",
+      "definite": "teama",
+      "uncountable": true
     },
     "example": {
       "ro": "Mi-a fost teamă când am auzit zgomotul.",
       "ru": "Мне стало страшно, когда я услышал шум."
     },
-    "note": "Mi-e teamă de… — «я боюсь…»; мн. ч. temeri."
+    "note": "Mi-e teamă de câini — «я боюсь собак». Temeri («опасения») — множественное число другого слова, temere."
   },
   {
     "id": "A2.d038",
@@ -547,7 +548,7 @@
       "ro": "Care este termenul pentru răspuns?",
       "ru": "Какой срок для ответа?"
     },
-    "note": "Termen-limită — «крайний срок»; la termen — «в срок».; в значении «термин» — м. р., мн. ч. termeni"
+    "note": "Termen-limită — «крайний срок», la termen — «в срок». Сравните două termene («два срока», ср. р.) и doi termeni («два термина», м. р.)."
   },
   {
     "id": "A2.d021",
@@ -618,7 +619,7 @@
     "id": "A2.d2039",
     "lemma": "ulei",
     "stress": "uléi",
-    "ru": "масло (растительное)",
+    "ru": "масло (растительное, техническое)",
     "pos": "noun",
     "level": "A2",
     "theme": "food",
@@ -628,10 +629,10 @@
       "definite": "uleiul"
     },
     "example": {
-      "ro": "Adaugă o lingură de ulei.",
-      "ru": "Добавь столовую ложку масла."
+      "ro": "Adaugă o lingură de ulei de măsline.",
+      "ru": "Добавь столовую ложку оливкового масла."
     },
-    "note": "Сливочное масло — unt, а не ulei."
+    "note": "Ulei de floarea-soarelui — «подсолнечное масло», ulei de motor — «моторное масло». Uleiuri обозначает сорта масел. Сливочное масло — unt."
   },
   {
     "id": "A2.d2070",
@@ -961,7 +962,8 @@
     "example": {
       "ro": "Am pierdut un apel în timpul întâlnirii.",
       "ru": "Я пропустил звонок во время встречи."
-    }
+    },
+    "note": "Un apel pierdut — «пропущенный звонок». A face apel la cineva — «обратиться к кому-то за помощью». В суде apel — «апелляция»."
   },
   {
     "id": "B1.d2104",
@@ -1092,7 +1094,7 @@
     "id": "B1.d2089",
     "lemma": "canal",
     "stress": "canál",
-    "ru": "канал",
+    "ru": "канал (в том числе канал связи)",
     "pos": "noun",
     "level": "B1",
     "theme": "communication",
@@ -1102,8 +1104,8 @@
       "definite": "canalul"
     },
     "example": {
-      "ro": "Verific cererea prin alt canal.",
-      "ru": "Проверяю заявку по другому каналу."
+      "ro": "Ce canal de comunicare preferați?",
+      "ru": "Какой канал связи вы предпочитаете?"
     }
   },
   {
@@ -1154,7 +1156,7 @@
     "id": "B1.d2038",
     "lemma": "chitanță",
     "stress": "chitánță",
-    "ru": "квитанция; чек",
+    "ru": "квитанция",
     "pos": "noun",
     "level": "B1",
     "theme": "shopping-money",
@@ -1164,8 +1166,8 @@
       "definite": "chitanța"
     },
     "example": {
-      "ro": "Chitanța arată altă sumă.",
-      "ru": "Квитанция показывает другую сумму."
+      "ro": "Pe chitanță apare altă sumă.",
+      "ru": "В квитанции указана другая сумма."
     }
   },
   {
@@ -1271,8 +1273,8 @@
       "definite": "concluzia"
     },
     "example": {
-      "ro": "Concluzia propune un prim pas mic.",
-      "ru": "Вывод предлагает небольшой первый шаг."
+      "ro": "Am ajuns la concluzia că trebuie să schimbăm planul.",
+      "ru": "Мы пришли к выводу, что нужно изменить план."
     }
   },
   {
@@ -1315,8 +1317,8 @@
       "definite": "consultația"
     },
     "example": {
-      "ro": "La consultație am explicat cronologia.",
-      "ru": "На консультации я объяснил хронологию."
+      "ro": "Aș vrea să mă programez la o consultație.",
+      "ru": "Я хотел бы записаться на приём к врачу."
     }
   },
   {
@@ -1392,10 +1394,10 @@
       "participle": "corespuns"
     },
     "example": {
-      "ro": "Suma nu corespunde documentului.",
-      "ru": "Сумма не соответствует документу."
+      "ro": "Produsul nu corespunde descrierii de pe site.",
+      "ru": "Товар не соответствует описанию на сайте."
     },
-    "note": "Управление: a corespunde cu ceva или a corespunde cuiva / la ceva (corespunde documentului)."
+    "note": "Сравните a corespunde cerințelor («соответствовать требованиям») и a corespunde cu descrierea («совпадать с описанием»)."
   },
   {
     "id": "B1.d099",
@@ -1743,7 +1745,7 @@
   {
     "id": "B1.d047",
     "lemma": "expresie",
-    "stress": "expresíe",
+    "stress": "exprésie",
     "ru": "выражение; оборот речи",
     "pos": "noun",
     "level": "B1",
@@ -1774,15 +1776,14 @@
     "theme": "study",
     "noun": {
       "gender": "n",
-      "plural": "",
-      "definite": "feedbackul",
-      "uncountable": true
+      "plural": "feedbackuri",
+      "definite": "feedbackul"
     },
     "example": {
-      "ro": "Cursul oferă feedback la exerciții.",
-      "ru": "Курс даёт обратную связь по упражнениям."
+      "ro": "Am primit feedback de la profesoară.",
+      "ru": "Я получил обратную связь от преподавательницы."
     },
-    "note": "Заимствование: мн. ч. редко (feedback-uri)."
+    "note": "Произносится fídbek. Артикль и окончание множественного числа пишутся слитно с основой."
   },
   {
     "id": "B1.d2068",
@@ -1845,9 +1846,10 @@
       "definite": "garnitura"
     },
     "example": {
-      "ro": "Meșterul a verificat garnitura.",
-      "ru": "Мастер проверил уплотнитель."
-    }
+      "ro": "Meșterul a schimbat garnitura de la robinet.",
+      "ru": "Мастер заменил прокладку в кране."
+    },
+    "note": "Garnitura de la robinet — «прокладка в кране». В меню garnitură — «гарнир», например garnitură de orez — «гарнир из риса»."
   },
   {
     "id": "B1.d2052",
@@ -1866,7 +1868,7 @@
       "ro": "Ghidul a răspuns la întrebări.",
       "ru": "Гид ответил на вопросы."
     },
-    "note": "Ghid (ср. р.) — ещё «путеводитель, руководство»."
+    "note": "Doi ghizi — «два гида» (м. р.). Путеводитель или руководство — тоже ghid, но среднего рода. Două ghiduri turistice — «два путеводителя»."
   },
   {
     "id": "B1.d2018",
@@ -1915,7 +1917,7 @@
       "ACA.B1.07.w9"
     ],
     "lemma": "indicator",
-    "stress": "indicátor",
+    "stress": "indicatór",
     "ru": "указатель; показатель",
     "pos": "noun",
     "level": "B1",
@@ -1926,9 +1928,10 @@
       "definite": "indicatorul"
     },
     "example": {
-      "ro": "Indicatorul este greu de citit.",
-      "ru": "Указатель трудно прочитать."
-    }
+      "ro": "Nu am văzut indicatorul spre gară.",
+      "ru": "Я не заметил указатель на вокзал."
+    },
+    "note": "Дорожные указатели — indicatoare rutiere (ср. р.), экономические показатели — indicatori economici (м. р.)."
   },
   {
     "id": "B1.d028",
@@ -1966,7 +1969,7 @@
       "definite": "instalarea"
     },
     "example": {
-      "ro": "Instalarea era planificată luni.",
+      "ro": "Instalarea era programată pentru luni.",
       "ru": "Установка была назначена на понедельник."
     }
   },
@@ -2007,7 +2010,7 @@
     },
     "example": {
       "ro": "Am un interes deosebit pentru istoria cartierului.",
-      "ru": "Я интересуюсь историей района."
+      "ru": "Я особенно интересуюсь историей района."
     }
   },
   {
@@ -2135,7 +2138,7 @@
       "ro": "Ce s-a întâmplat după ce ai plecat?",
       "ru": "Что случилось после твоего ухода?"
     },
-    "note": "Употребляется в 3-м лице: se întâmplă, s-a întâmplat."
+    "note": "Глагол употребляется в 3-м лице. В настоящем времени обе формы звучат одинаково (se întâmplă). В прошедшем сравните s-a întâmplat ceva («что-то случилось») и s-au întâmplat multe («многое произошло»)."
   },
   {
     "id": "B1.d002",
