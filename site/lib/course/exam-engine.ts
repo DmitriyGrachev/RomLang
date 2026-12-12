@@ -74,6 +74,9 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
  if (context === true && (action === 'start' || action === 'submit-part' || action === 'review' || action === 'help' || action === 'reveal')) {
   return structuredClone(p);
  }
+ if (Object.hasOwn(p, 'exposurePolicy') && p.exposurePolicy !== exposurePolicy) {
+  throw new Error('Неизвестная версия правил пробника');
+ }
  if(action==='start'){
   if(sessions[sessionId])throw new Error('Такая попытка уже существует');
   const paperId=id(p.paperId);const paperVersion=text(p.paperVersion,30);const paper=papers.get(paperId+'@'+paperVersion);if(!paper)throw contentError(paperId+'@'+paperVersion,'Версия пробника недоступна');
@@ -104,8 +107,10 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
   const reviewer=p.source==='teacher-reported'?text(p.reviewer??'',100).trim():'';
   return {action,sessionId,part:target,source:p.source,...(reviewer?{reviewer}:{}),scores,total:Object.values(scores).reduce((a,b)=>a+b,0),comment:text(p.comment??'',8000)};
  }
- if (action === 'reveal') {
-  if (!session.submittedAt || Date.parse(at) < Date.parse(session.submittedAt)) throw new Error('Сначала заверши пробник');
+ // Disclosure is a fact about the entire attempt. Other devices can submit
+ // any number of sections while its receipt is still in the offline queue.
+ if (action === 'help' || action === 'reveal') {
+  if (Date.parse(at) < Date.parse(session.startedAt)) throw new Error('Показ раньше начала пробника');
   return {action, sessionId, exposurePolicy};
  }
  if(!active)throw new Error('Попытка завершена. Ответы сохранены без изменений.');
@@ -124,7 +129,6 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
  if(action==='recording'){
   if(part!=='speaking')throw new Error('Запись относится к устному компоненту');return {action,sessionId,recordingId:id(p.recordingId)};
  }
- if(action==='help')return {action,sessionId,exposurePolicy};
  if(action==='submit-part'){
   if(p.part!==part)throw new Error('Компонент уже завершён или ещё не начат');
   const answers=Object.fromEntries(itemsFor(session.paper,part).map(i=>[i.id,session.answers[i.id]??'']));
@@ -132,7 +136,8 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
   const {correct,score}=objectiveResult(items,answers);
   const deadline=Date.parse(session.partStartedAt)+session.profile.parts[session.partIndex].minutes*60000;
   const nextPartStartedAt=session.mode==='timed'?new Date(Math.min(Date.parse(at),deadline)).toISOString():at;
-  return {action,sessionId,part,nextPartStartedAt,exposurePolicy,result:{submittedAt:at,score,correct,total:items.length||null,secondsUsed:Math.max(0,Math.floor((Date.parse(nextPartStartedAt)-Date.parse(session.partStartedAt))/1000)),answers},unheard:part==='listening'&&session.paper.listening.some(b=>!(session.listens[b.id]>0))};
+  const timerClamp = p.timerClamp === true && session.mode === 'timed' && Date.parse(at) >= deadline;
+  return {action,sessionId,part,nextPartStartedAt,exposurePolicy,...(timerClamp?{timerClamp}:{}),result:{submittedAt:at,score,correct,total:items.length||null,secondsUsed:Math.max(0,Math.floor((Date.parse(nextPartStartedAt)-Date.parse(session.partStartedAt))/1000)),answers},unheard:part==='listening'&&session.paper.listening.some(b=>!(session.listens[b.id]>0))};
  }
  throw new Error('Неизвестное действие пробника');
 }
@@ -152,16 +157,26 @@ export function applyExamEvent(sessions:Record<string,ExamSession>,event:{id:str
  else if(p.action==='listen')s.listens[String(p.blockId)]=(s.listens[String(p.blockId)]??0)+1;
  else if(p.action==='recording'){const recording=String(p.recordingId);if(!s.recordingIds.includes(recording))s.recordingIds.push(recording)}
  else if(p.action==='help' || p.action==='reveal'){
-  if (p.action === 'help') s.assisted = true;
+  // Preserve a separate reason only when both kinds of help occur. A later
+  // submission receipt can move this disclosure outside the attempt.
+  if (!s.firstRevealAt && s.assisted) s.unheard = true;
+  if (!s.submittedAt || Date.parse(event.at) <= Date.parse(s.submittedAt)) s.assisted = true;
   if (typeof p.exposurePolicy === 'number') s.revealPolicy = p.exposurePolicy;
+  if (!s.lastRevealAt || Date.parse(event.at) > Date.parse(s.lastRevealAt)) s.lastRevealAt = event.at;
   if (!s.firstRevealAt || Date.parse(event.at) < Date.parse(s.firstRevealAt)) s.firstRevealAt = event.at;
  }
  else if(p.action==='submit-part'){
   const part=p.part as ExamPart;if(s.results[part])return;
   if (typeof p.exposurePolicy === 'number') s.exposurePolicy = p.exposurePolicy;
   s.results[part]=structuredClone(p.result) as NonNullable<ExamSession['results'][ExamPart]>;
-  if(p.unheard)s.assisted=true;
+  if (p.unheard) {
+   s.assisted = true;
+   if (s.firstRevealAt) s.unheard = true;
+  }
   s.partIndex++;s.partStartedAt=typeof p.nextPartStartedAt==='string'?p.nextPartStartedAt:event.at;if(s.partIndex>=s.profile.parts.length)s.submittedAt=event.at;
+  if (s.submittedAt && s.firstRevealAt && Date.parse(s.firstRevealAt) > Date.parse(s.submittedAt)) {
+   s.assisted = !!s.unheard;
+  }
  }else if(p.action==='review')s.reviews.push({id:event.id,at:event.at,part:p.part as ExamReview['part'],source:p.source as ExamReview['source'],...(p.reviewer?{reviewer:String(p.reviewer)}:{}),scores:p.scores as Record<string,number>,total:Number(p.total),comment:String(p.comment)});
 }
 // Exposure follows the material across modes, profiles and editions.
@@ -192,53 +207,54 @@ export function examScores(session:ExamSession){
 }
 // Openings compete by start time and event ID. A reveal at submission time
 // precedes the submission. Neither comparison depends on server arrival order.
-function firstOpenings(sessions: ExamSession[]) {
- const first = new Map<string, ExamSession>();
+function firstOpenings(sessions: ExamSession[], profile?: ExamProfile) {
+ const earliest = new Map<string, ExamSession>();
  const reveal = new Map<string, number>();
  const current = new Set<string>();
  for (const s of sessions) {
   const paper = s.paper.id;
   if ((s.exposurePolicy ?? 1) >= exposurePolicy || (s.revealPolicy ?? 1) >= exposurePolicy) current.add(paper);
-  const prior = first.get(paper);
-  if (!prior || opensBefore(s, prior.startedAt, prior.startId ?? prior.id)) first.set(paper, s);
+  const prior = earliest.get(paper);
+  if (!prior || opensBefore(s, prior.startedAt, prior.startId ?? prior.id)) earliest.set(paper, s);
   if (s.firstRevealAt) reveal.set(paper, Math.min(reveal.get(paper) ?? Infinity, Date.parse(s.firstRevealAt)));
  }
- const ids = new Set<string>();
+ const first = new Set([...earliest.values()].map(s => s.id));
+ const independent = new Set<string>();
+ const captions = new Map<string, string>();
  for (const s of sessions) {
-  if (!s.novel) continue;
-  // A legacy journal is unchanged until new activity on that paper. A new
-  // reveal on an old results page must not migrate the completed attempt.
-  if (s.submittedAt ? (s.exposurePolicy ?? 1) < exposurePolicy : !current.has(s.paper.id)) {
-   ids.add(s.id);
+  const legacy = s.submittedAt ? (s.exposurePolicy ?? 1) < exposurePolicy : !current.has(s.paper.id);
+  const candidate = s.novel && s.mode === 'timed' && !s.assisted && s.paper.kind === 'reserve';
+  if (!first.has(s.id)) {
+   const historical = legacy && candidate && s.submittedAt && meetsTarget(s);
+   captions.set(s.id, historical ? 'Исторический зачёт · вне текущего ориентира' : 'Знакомый вариант');
    continue;
   }
   const at = reveal.get(s.paper.id);
-  if (first.get(s.paper.id) === s && (at === undefined || (s.submittedAt && Date.parse(s.submittedAt) < at))) {
-   ids.add(s.id);
+  const assisted = s.assisted || (!legacy && at !== undefined && (!s.submittedAt || at <= Date.parse(s.submittedAt)));
+  const label = s.novel ? 'Первое открытие' : 'Первое открытие в журнале · знакомый вариант';
+  captions.set(s.id, assisted ? label + ' · с помощью' : label);
+  if (candidate && !assisted && (!profile || s.profile.version === profile.version)) {
+   independent.add(s.id);
   }
  }
- return ids;
+ return {first, independent, captions};
 }
 
-function independentStart(s:ExamSession,first: Set<string>,profile?:ExamProfile){
- return (!profile || s.profile.version === profile.version) &&
-  s.mode === 'timed' && first.has(s.id) && !s.assisted && s.paper.kind === 'reserve';
-}
-export function examReadiness(sessions:ExamSession[],profile?:ExamProfile){
- const first = firstOpenings(sessions);
- const eligible=sessions.filter(s=>{
-  if(!s.submittedAt||!independentStart(s,first,profile))return false;
+function meetsTarget(s: ExamSession) {
   const result=examScores(s);
   return result.total!==null&&result.total>=s.profile.internalTarget.total&&s.profile.parts.every(p=>{
    const score=result.scores[p.id];
    return score!==null&&score>=s.profile.internalTarget.component&&
     (p.id!=='writing'&&p.id!=='speaking'||result.sources[p.id]==='teacher-reported');
   });
- });
+}
+export function examReadiness(sessions:ExamSession[],profile?:ExamProfile){
+ const openings = firstOpenings(sessions, profile);
+ const eligible = sessions.filter(s => s.submittedAt && openings.independent.has(s.id) && meetsTarget(s));
  const dayOf=(s:ExamSession)=>bucharestDay(s.startedAt);
  const days=new Set(eligible.map(dayOf));
  const met=eligible.some((a,i)=>eligible.slice(i+1).some(b=>a.profile.version===b.profile.version&&a.paper.id!==b.paper.id&&dayOf(a)!==dayOf(b)));
- return {eligible,distinctDays:days.size,met,first};
+ return {eligible,distinctDays:days.size,met,...openings};
 }
 
 // Late submission advances the next timer from the previous deadline.
@@ -277,7 +293,7 @@ export function writtenReserveStatus(sessions: ExamSession[], papers: ExamPaper[
  const impossible: ExamSession[] = [];
  let nextDeadline = Infinity;
  for (const session of sessions) {
-  if (!independentStart(session, readiness.first, profile)) continue;
+  if (!readiness.independent.has(session.id)) continue;
   const window = writtenTargetWindow(session, now);
   if (!window) impossible.push(session);
   else if (!session.submittedAt) {

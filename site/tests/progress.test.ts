@@ -10,12 +10,15 @@ import { createLearningSyncV2 } from '../lib/course/client-sync-v2.ts';
 import { createContentClient, loadToday } from '../lib/course/content-client.ts';
 import { catalog } from '../lib/course/data.ts';
 import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
+import { listeningReceiptSummary } from '../lib/course/deep-engine.ts';
+import { CLOCK_RETRY, MAX_CLOCK_SKEW } from '../lib/course/learning-event.ts';
+import { contactSync } from './fixtures/contact-sync.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
 import { envelopeFromEvents } from '../lib/course/learning-state.ts';
 import { MemoryLearningStore } from '../lib/course/learning-store.ts';
 import { getStateV2, postEventsV2 } from '../lib/course/learning-sync-v2.ts';
 import { createLearningTransport } from '../lib/course/learning-transport.ts';
-import { emptySnapshot, reduceEvents, validateEvent } from '../lib/course/record-engine.ts';
+import { createAccumulator, emptySnapshot, reduceEvents, validateEvent } from '../lib/course/record-engine.ts';
 import { createLearningSync, v1LearningAdapter } from '../lib/course/sync.ts';
 import { loadPath, pathProgress } from '../lib/course/view-data/path.ts';
 import { progressViewData } from '../lib/course/view-data/progress.ts';
@@ -277,6 +280,7 @@ test('F1e P2-4: G.B2.01 listening follows transcript time in both delivery order
       const stored = envelope.state.study.find(e => e.id === 'A')!;
       assert.equal(stored.score, 3);
       assert.equal(stored.explicitHelp, false);
+      assert.deepEqual(listeningReceiptSummary(envelope.state.study, 'A'), {score: 3, total: 4, assisted: hour >= 11});
       const { listening } = progressViewData(today, { ...envelope.state, events: [] }, now).skills;
       assert.equal(listening.submissions, 1);
       for (const row of [listening, listening.scenarios[0]]) {
@@ -309,6 +313,8 @@ test('F1e P2-4: explicit listening help survives sync, old flags and stored scor
   const transfer = evidence('B', { chapterId, action: 'listening', scenario: 'transfer', assisted: true,
     explicitHelp: false, score: 2, total: 4 });
   const study = [help, transfer, ...reduceEvents([old, { ...explicit, id: 'C' }], catalog).study];
+  assert.deepEqual(listeningReceiptSummary(study, 'A'), {score: 3, total: 4, assisted: false});
+  assert.deepEqual(listeningReceiptSummary(study, 'B'), {score: 2, total: 4, assisted: false});
   const { listening } = progressViewData(today, { ...snapshot, study }, now).skills;
   assert.deepEqual(listening.first, { submissions: 2, score: 5, total: 8, scored: 2 });
   assert.equal(listening.assisted.submissions, 1);
@@ -317,6 +323,98 @@ test('F1e P2-4: explicit listening help survives sync, old flags and stored scor
   assert.equal(replay.payload.explicitHelp, true);
   const noTranscript = progressViewData(today, reduceEvents([replay], catalog), now).skills.listening;
   assert.deepEqual(noTranscript.assisted, { submissions: 1, score: 3, total: 4, scored: 1 });
+});
+
+const chapterId = 'G.B2.01';
+const transcript = {chapterId, action:'help', targetId:chapterId + '.listen.main'};
+const listening = {
+  chapterId, action:'listening', scenario:'main', assisted:false,
+  answers:catalog.studyChapters.get(chapterId)!.listening.questions.map((q, i) => i ? q.answers[0] : 'eroare'),
+};
+const opened = Date.UTC(2026, 0, 1, 11);
+
+test('F1f P2-4/5: only new listening answers follow known transcripts, receipt and progress agree after refresh', async () => {
+  for (const delta of [-3_600_000, -10_000, 3_600_000]) {
+    for (const late of [false, true]) {
+      const {client} = contactSync(catalog);
+      const reader = await client(opened);
+      const listener = await client(opened + delta);
+      const known = delta === -10_000;
+      reader.online(!late);
+      reader.send('study', transcript);
+      await reader.retry();
+      if (known && !late) await listener.refresh();
+      const receipt = listener.send('study', listening);
+      const shifted = known && !late;
+      assert.equal(Date.parse(receipt.at), shifted ? opened + 1 : opened + delta);
+      await listener.retry();
+      reader.online(true);
+      await reader.retry();
+      await listener.refresh();
+      const {snapshot, conflicts} = listener.getState();
+      assert.deepEqual(conflicts, []);
+      assert.equal(snapshot.study.find(e => e.id === receipt.id)!.at, receipt.at);
+      const assisted = shifted || delta > 0;
+      assert.deepEqual(listeningReceiptSummary(snapshot.study, receipt.id), {score:3, total:4, assisted});
+      const stats = progressViewData(today, snapshot, now).skills.listening;
+      assert.deepEqual(assisted ? stats.assisted : stats.first, {submissions:1, scored:1, score:3, total:4});
+    }
+  }
+});
+
+test('F1f A: study and listening contacts respect the same objective or script, including the skew boundary', async () => {
+  const [item, sibling] = chapter.exercises.filter(e => e.objectiveId === chapter.objectives[0].id);
+  const attempt = {chapterId:chapter.id, action:'attempt', exerciseId:item.id, answer:'Ana'};
+  const hint = {chapterId:chapter.id, action:'help', targetId:sibling.id};
+  for (const [prior, payload] of [[attempt, hint], [hint, attempt], [transcript, listening], [listening, transcript]]) {
+    const {client} = contactSync(catalog);
+    const other = await client(opened);
+    other.send('study', prior);
+    await other.retry();
+    const blocked = await client(opened - MAX_CLOCK_SKEW);
+    assert.throws(() => blocked.send('study', payload), {message:CLOCK_RETRY});
+    assert.equal(blocked.getState().hasPending, false);
+    const ready = await client(opened - MAX_CLOCK_SKEW + 1);
+    assert.equal(Date.parse(ready.send('study', payload).at), opened + 1);
+    await ready.retry();
+    assert.deepEqual(ready.getState().conflicts, []);
+    const different = await client(opened - MAX_CLOCK_SKEW);
+    const sent = different.send('study', {...transcript, targetId:chapterId + '.listen.transfer'});
+    assert.equal(Date.parse(sent.at), opened - MAX_CLOCK_SKEW);
+    await different.retry();
+  }
+});
+
+test('F1f P3-7: explicit replay preserves stored novelty and receipt scores in both policy generations', async () => {
+  const item = chapter.exercises[0];
+  const attempt = {chapterId:chapter.id, action:'attempt', exerciseId:item.id, answer:'Ana'};
+  for (const payload of [listening, attempt]) {
+    const {client} = contactSync(catalog);
+    const first = await client(opened - 3_600_000);
+    const a = first.send('study', payload);
+    await first.retry();
+    const second = await client(opened + 3_600_000);
+    const b = second.send('study', payload);
+    await second.retry();
+    assert.deepEqual([a.payload.novel, b.payload.novel], [true, false]);
+    for (const legacy of [false, true]) {
+      const events = structuredClone([a, b]);
+      if (legacy) {
+        for (const e of events) {
+          delete e.payload.explicitHelp;
+          delete e.payload.schedulePolicy;
+        }
+      }
+      if (payload === listening) Object.assign(events[1].payload, {score:1, total:5, assisted:true});
+      const replay = createAccumulator(catalog);
+      for (const e of events) replay.append(validateEvent(e, catalog, replay.snapshot, true));
+      assert.deepEqual(replay.snapshot.study, reduceEvents(events, catalog).study);
+      assert.deepEqual(replay.snapshot.study.map(e => e.novel), [true, false]);
+      if (payload === listening) {
+        assert.deepEqual(listeningReceiptSummary(replay.snapshot.study, b.id), {score:1, total:5, assisted:legacy});
+      }
+    }
+  }
 });
 
 test('Listening groups independent attempts chronologically by chapter and scenario after help', () => {

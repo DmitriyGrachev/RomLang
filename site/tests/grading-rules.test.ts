@@ -175,7 +175,10 @@ test('the listening total follows the server receipt for the submitted attempt',
   const summary = () => listeningReceiptSummary(sync.getState().snapshot.study, receipt.id);
   assert.deepEqual(summary(), {score: answers.length, total: answers.length, assisted: false});
   await sync.retry();
-  assert.deepEqual(summary(), {score: 0, total: answers.length + 1, assisted: true});
+  // The server changed the score and inferred assistance. There was no
+  // transcript in this journal and this submission has explicitHelp: false.
+  assert.equal(sync.getState().snapshot.study.find(e => e.id === receipt.id)!.assisted, true);
+  assert.deepEqual(summary(), {score: 0, total: answers.length + 1, assisted: false});
 });
 
 test('import revalidates an unversioned answer before saving it', async () => {

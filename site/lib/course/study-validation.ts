@@ -119,8 +119,10 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   const targetId = `${chapterId}.listen.${scenario}`;
   const assisted = replay ? base.assisted : explicitHelp || prior.some(e =>
     e.action === 'help' && e.targetId === targetId && Date.parse(e.at) <= Date.parse(at));
-  return {...base,answers,answer:JSON.stringify(answers),scenario,skill:'listening',score,total:questions.length,status:'submitted',
-   ...(explicitHelp===undefined?{}:{explicitHelp}),assisted,mode:'synthetic',novel:!prior.some(e=>e.action==='listening'&&e.scenario===scenario)};
+  const total = replay && typeof p.total === 'number' ? p.total : questions.length;
+  const novel = replay && typeof p.novel === 'boolean' ? p.novel : !prior.some(e=>e.action==='listening'&&e.scenario===scenario);
+  return {...base,answers,answer:JSON.stringify(answers),scenario,skill:'listening',score,total,status:'submitted',
+   ...(explicitHelp===undefined?{}:{explicitHelp}),assisted,mode:'synthetic',novel};
  }
  if(p.action==='feedback'){
   const targetId=readText(p.targetId,100,true);const target=prior.find(e=>e.id===targetId&&(e.action==='writing'||e.action==='speaking'));
