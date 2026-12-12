@@ -1042,6 +1042,9 @@
           "answers": [
             "inventarul cutiilor"
           ],
+          "frames": [
+            "Colega terminase {}."
+          ],
           "explanation": "Основание в тексте: terminase deja inventarul cutiilor"
         },
         {
@@ -1068,6 +1071,7 @@
             "Erau galbene",
             "Aveau culoarea galbenă"
           ],
+          "format": "short",
           "explanation": "Основание в новом фрагменте: Pentru dosarele fără etichete am ales cartonașe galbene, diferite de cele albe deja folosite. Culoarea marca doar verificarea în curs, nu importanța documentelor. Administratorul urma să confirme numerele înainte să schimbăm etichetele definitive."
         }
       ],
@@ -1077,6 +1081,9 @@
           "answers": [
             "doi ani"
           ],
+          "frames": [
+            "Mara lucrase {} în atelier."
+          ],
           "explanation": "Основание в тексте: lucrase doi ani"
         },
         {
@@ -1084,12 +1091,18 @@
           "answers": [
             "rame"
           ],
+          "frames": [
+            "Reparase mai ales {}."
+          ],
           "explanation": "Основание в тексте: reparase mai ales rame"
         },
         {
           "prompt": "Ce adusese la interviu?",
           "answers": [
             "fotografii"
+          ],
+          "frames": [
+            "Mara adusese {} la interviu."
           ],
           "explanation": "Основание в тексте: adusese fotografii făcute înainte, în timpul și după intervenție"
         },
@@ -1099,6 +1112,7 @@
             "o fotografie a instrumentelor",
             "instrumentele folosite"
           ],
+          "format": "short",
           "explanation": "Основание в новом фрагменте: Un membru al comisiei a propus să fie inclusă în prezentare și o fotografie a instrumentelor folosite. Mara a acceptat, dar a precizat că imaginile obiectului înainte de intervenție rămân dovezile principale ale stării inițiale."
         }
       ]
@@ -2460,6 +2474,9 @@
             "transportul",
             "microbuzul"
           ],
+          "frames": [
+            "Firma nu confirmase {}."
+          ],
           "explanation": "Основание в тексте: microbuzul nu fusese confirmat"
         },
         {
@@ -2467,12 +2484,18 @@
           "answers": [
             "avansul"
           ],
+          "frames": [
+            "Puteau pierde {}."
+          ],
           "explanation": "Основание в тексте: posibilitatea de a recupera avansul"
         },
         {
           "prompt": "Câte variante vor cere?",
           "answers": [
             "două"
+          ],
+          "frames": [
+            "Vor cere {} variante."
           ],
           "explanation": "Основание в тексте: două variante de transport"
         },
@@ -2482,6 +2505,9 @@
             "joi la prânz",
             "joi, la prânz"
           ],
+          "frames": [
+            "Confirmarea se cere până {}."
+          ],
           "explanation": "Основание в новом фрагменте: Am adăugat în procedură și un termen pentru confirmarea transportului: joi, la prânz. Dacă răspunsul nu vine până atunci, organizatorul trebuie să prezinte alternativa. Astfel, grupul poate decide înainte să expire posibilitatea recuperării avansului."
         }
       ],
@@ -2490,6 +2516,9 @@
           "prompt": "Ce modul ar fi ales?",
           "answers": [
             "un modul mai avansat"
+          ],
+          "frames": [
+            "Ioana ar fi ales {}."
           ],
           "explanation": "Основание в тексте: ar fi ales un modul mai avansat"
         },
@@ -2506,6 +2535,9 @@
           "answers": [
             "o sarcină demonstrativă"
           ],
+          "frames": [
+            "Recomandă să ceară {}."
+          ],
           "explanation": "Основание в тексте: să ceară o sarcină demonstrativă"
         },
         {
@@ -2513,6 +2545,9 @@
           "answers": [
             "două",
             "două sarcini"
+          ],
+          "frames": [
+            "Ioana va compara {}."
           ],
           "explanation": "Основание в новом фрагменте: Ioana a adăugat că, la următoarea alegere, va compara două sarcini concrete din programe. Nu îi mai este suficientă lista instrumentelor predate; vrea să știe ce va putea realiza singură la final."
         }
@@ -3831,12 +3866,18 @@
           "answers": [
             "sala mare"
           ],
+          "frames": [
+            "Urma să fie renovată {}."
+          ],
           "explanation": "Основание в тексте: sala mare urma să fie renovată"
         },
         {
           "prompt": "În ce zi apăruse relatarea alarmantă?",
           "answers": [
             "miercuri"
+          ],
+          "frames": [
+            "Relatarea alarmantă apăruse {}."
           ],
           "explanation": "Основание в тексте: apăruse miercuri"
         },
@@ -3846,6 +3887,9 @@
             "programul exact",
             "programul încăperii temporare"
           ],
+          "frames": [
+            "Trebuia verificat separat {}."
+          ],
           "explanation": "Основание в тексте: programul exact al încăperii temporare trebuia verificat"
         },
         {
@@ -3853,6 +3897,9 @@
           "answers": [
             "accesul persoanelor cu cărucioare",
             "accesul cu cărucioare"
+          ],
+          "frames": [
+            "Au cerut informații despre {}."
           ],
           "explanation": "Основание в новом фрагменте: Ca verificare suplimentară, grupul a trimis bibliotecii o întrebare despre accesul persoanelor cu cărucioare în încăperea temporară. Această informație nu apărea în niciunul dintre texte și nu putea fi dedusă din faptul că împrumuturile continuau."
         }
@@ -3863,12 +3910,18 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "Coordonatorul găsise {} fișiere."
+          ],
           "explanation": "Основание в тексте: numai două fișiere"
         },
         {
           "prompt": "După cât timp expirase linkul?",
           "answers": [
             "după o zi"
+          ],
+          "frames": [
+            "Linkul expirase {}."
           ],
           "explanation": "Основание в тексте: linkul expirase după o zi"
         },
@@ -3878,6 +3931,7 @@
             "până la ora patru",
             "ora patru"
           ],
+          "format": "short",
           "explanation": "Основание в тексте: până la ora patru"
         },
         {
@@ -3885,6 +3939,9 @@
           "answers": [
             "șase",
             "6"
+          ],
+          "frames": [
+            "Noul dosar conținea {} fișiere."
           ],
           "explanation": "Основание в новом фрагменте: Pentru noul transfer au ales un dosar cu nume numerotate, de la unu la șase. Coordonatorul a verificat numărul fișierelor, nu doar apariția unui mesaj de succes pe ecran."
         }
@@ -5248,12 +5305,18 @@
           "answers": [
             "veni și spuse"
           ],
+          "frames": [
+            "În povestire apăreau formele {}."
+          ],
           "explanation": "Основание в тексте: forme precum veni și spuse"
         },
         {
           "prompt": "Ce au deschis vecinii?",
           "answers": [
             "o potecă"
+          ],
+          "frames": [
+            "Vecinii au deschis {}."
           ],
           "explanation": "Основание в тексте: au deschis împreună o potecă"
         },
@@ -5262,12 +5325,18 @@
           "answers": [
             "registru neutru"
           ],
+          "frames": [
+            "Trebuia folosit un {}."
+          ],
           "explanation": "Основание в тексте: să rescriem ... în registru neutru"
         },
         {
           "prompt": "Ce au desenat pentru a verifica ordinea evenimentelor?",
           "answers": [
             "o linie a timpului"
+          ],
+          "frames": [
+            "Au desenat {}."
           ],
           "explanation": "Основание в новом фрагменте: Un cursant a propus să înlocuiască toate timpurile cu perfectul compus, pentru ca textul să fie uniform. Profesoara a respins această soluție: uniformitatea ar fi șters diferența dintre zăpada care acoperea deja strada și acțiunea prin care vecinii au făcut-o practicabilă. Grupul a desenat o linie a timpului, marcând cererea de ajutor înaintea intervenției. Apoi fiecare a citit o propoziție și a explicat unde o plasează. Un alt cursant a întrebat dacă formele literare trebuie folosite în conversație. Răspunsul a fost că obiectivul activității era înțelegerea lor la lectură, nu imitarea obligatorie în vorbirea zilnică. Pe fișa finală au păstrat ambele versiuni, cu aceeași ordine a faptelor."
         }
@@ -5278,6 +5347,9 @@
           "answers": [
             "un tur audio"
           ],
+          "frames": [
+            "Radu pregătea {}."
+          ],
           "explanation": "Основание в тексте: un tur audio al muzeului"
         },
         {
@@ -5285,12 +5357,18 @@
           "answers": [
             "podul"
           ],
+          "frames": [
+            "Fusese reparat {}."
+          ],
           "explanation": "Основание в тексте: podul fusese reparat"
         },
         {
           "prompt": "Câte fragmente a ales?",
           "answers": [
             "două"
+          ],
+          "frames": [
+            "A ales {} fragmente."
           ],
           "explanation": "Основание в тексте: A ales două fragmente"
         },
@@ -6705,6 +6783,9 @@
           "answers": [
             "planul"
           ],
+          "frames": [
+            "Irina trimite astăzi {}."
+          ],
           "explanation": "Основание в тексте: Planul vi-l trimit astăzi"
         },
         {
@@ -6712,6 +6793,9 @@
           "answers": [
             "prețurile",
             "prețurile materialelor"
+          ],
+          "frames": [
+            "Irina verifică {}."
           ],
           "explanation": "Основание в тексте: după ce verific prețurile"
         },
@@ -6721,6 +6805,9 @@
             "pentru claritate",
             "ca să fie clar"
           ],
+          "frames": [
+            "Înlocuiește pronumele {}."
+          ],
           "explanation": "Основание в тексте: clientul ceruse atât fotografiile, cât și facturile"
         },
         {
@@ -6728,6 +6815,9 @@
           "answers": [
             "pentru a compara costurile",
             "pentru compararea costurilor"
+          ],
+          "frames": [
+            "Clientul are nevoie de listă {}."
           ],
           "explanation": "Основание в новом фрагменте: Clientul a explicat că lista îi este necesară pentru a compara costurile, nu pentru a comanda imediat materialele. Irina a notat această limită în mesaj: prețurile vor fi verificate, dar disponibilitatea produselor trebuie confirmată înaintea cumpărării. Colegul a sugerat să trimită fotografiile într-un mesaj separat. Ea a acceptat, însă a cerut ca titlul fiecărui mesaj să numească materialele incluse. În felul acesta, aceeași formulă de politețe nu va ascunde două pachete de informații diferite. La sfârșit, Irina citește mesajul ca și cum nu ar cunoaște discuția anterioară. Oriunde un pronume ar putea indica două lucruri, ea repetă numele obiectului, chiar dacă propoziția devine mai lungă."
         }
@@ -6739,12 +6829,18 @@
             "colegul coordonatorului",
             "colegul"
           ],
+          "frames": [
+            "{} aduce pachetele mari."
+          ],
           "explanation": "Основание в тексте: colegul meu"
         },
         {
           "prompt": "Ce solicită o familie?",
           "answers": [
             "harta cartierului"
+          ],
+          "frames": [
+            "O familie solicită {}."
           ],
           "explanation": "Основание в тексте: și harta cartierului"
         },
@@ -6753,12 +6849,18 @@
           "answers": [
             "în plic"
           ],
+          "frames": [
+            "Pune harta {}."
+          ],
           "explanation": "Основание в тексте: Le-o pun în plic"
         },
         {
           "prompt": "Ce conținea pachetul familiei cu doi copii mici?",
           "answers": [
             "cărți ilustrate"
+          ],
+          "frames": [
+            "Pachetul conținea {}."
           ],
           "explanation": "Основание в новом фрагменте: Înaintea plecării, voluntarii au verificat fiecare etichetă împreună cu lista familiilor. O familie avea doi copii mici, iar pachetul ei conținea cărți ilustrate. Cea de a doua ceruse mai ales romane, iar pentru a treia fuseseră pregătite și două dicționare. Coordonatorul nu a lăsat toate aceste diferențe într-un mesaj alcătuit numai din pronume. A scris numele familiei, apoi conținutul și persoana care transportă pachetul. O voluntară a observat că lista repetă informații deja spuse oral. El a explicat că șoferul nu participase la conversație. Pentru el, repetiția nu era inutilă, ci informația de care avea nevoie ca să livreze corect."
         }
@@ -8169,6 +8271,9 @@
           "answers": [
             "luni"
           ],
+          "frames": [
+            "Sorin primise contractul {}."
+          ],
           "explanation": "Основание в тексте: Contractul i-l trimisese luni"
         },
         {
@@ -8176,6 +8281,9 @@
           "answers": [
             "două anexe",
             "2 anexe"
+          ],
+          "frames": [
+            "Lipseau {}."
           ],
           "explanation": "Основание в тексте: lipseau două anexe"
         },
@@ -8185,12 +8293,18 @@
             "într-un al doilea mesaj",
             "în al doilea mesaj"
           ],
+          "frames": [
+            "Anexele erau {}."
+          ],
           "explanation": "Основание в тексте: Mi le-a trimis într-un al doilea mesaj"
         },
         {
           "prompt": "Unde au mutat versiunea veche a anexei?",
           "answers": [
             "în arhivă"
+          ],
+          "frames": [
+            "Versiunea veche urma să fie mutată {}."
           ],
           "explanation": "Основание в новом фрагменте: Contabila a întrebat dacă cele două anexe erau versiunile finale. Sorin a deschis fișierele și a comparat data înscrisă în antet cu data din registru. Una dintre anexe avea un tabel corectat, deși numele fișierului rămăsese identic. Colega a propus să păstreze numai documentul mai nou în dosarul pentru ședință, iar pe cel vechi să îl mute în arhivă. Sorin a notat modificarea, ca să nu pară că un fișier dispăruse. În mesajul de confirmare a folosit din nou numele complet al anexei. Formula scurtă ar fi fost corectă gramatical, dar nu ar fi arătat care dintre cele două versiuni fusese verificată efectiv."
         }
@@ -8201,12 +8315,18 @@
           "answers": [
             "la recepție"
           ],
+          "frames": [
+            "Geanta era {}."
+          ],
           "explanation": "Основание в тексте: Geanta ți-am lăsat-o la recepție"
         },
         {
           "prompt": "Unde pusese instructorul aparatul?",
           "answers": [
             "într-un dulap"
+          ],
+          "frames": [
+            "Instructorul pusese aparatul {}."
           ],
           "explanation": "Основание в тексте: îl pusese într-un dulap"
         },
@@ -8215,12 +8335,18 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "Erau {} baterii."
+          ],
           "explanation": "Основание в тексте: Două baterii de rezervă"
         },
         {
           "prompt": "Unde fusese pusă piesa mică a genții?",
           "answers": [
             "în buzunarul lateral"
+          ],
+          "frames": [
+            "Piesa mică fusese pusă {}."
           ],
           "explanation": "Основание в новом фрагменте: La ieșire, Dan a observat că o curea a genții fusese desfăcută pentru demonstrație. A întrebat cine o desprinsese și dacă toate accesoriile fuseseră puse la loc. Instructorul i-a arătat buzunarul lateral, unde păstrase piesa mică. Irina a verificat aparatul înainte să îl primească înapoi, apoi a semnat în dreptul obiectului său. Lista nu urmărea să arate cine era vinovat pentru o întârziere, ci să permită refacerea traseului fiecărui lucru. Organizatorii au adăugat o coloană pentru locul predării. Astfel, o formulare precum la recepție putea fi asociată cu un obiect și cu o persoană, nu lăsată singură într-un schimb lung de mesaje."
         }
@@ -9671,12 +9797,18 @@
           "answers": [
             "organizatoarea"
           ],
+          "frames": [
+            "{} primește ecusoanele invitaților."
+          ],
           "explanation": "Основание в тексте: dați-mi-le mie"
         },
         {
           "prompt": "Ce culoare are cutia?",
           "answers": [
             "albastră"
+          ],
+          "frames": [
+            "Cutia este {}."
           ],
           "explanation": "Основание в тексте: cutia albastră"
         },
@@ -9685,12 +9817,18 @@
           "answers": [
             "o intrare"
           ],
+          "frames": [
+            "Pe hartă trebuie corectată {}."
+          ],
           "explanation": "Основание в тексте: o intrare care nu mai este folosită"
         },
         {
           "prompt": "Cine verifică intrările?",
           "answers": [
             "Alina"
+          ],
+          "frames": [
+            "{} verifică intrările."
           ],
           "explanation": "Основание в новом фрагменте: Unul dintre voluntari a întrebat dacă poate distribui ecusoanele înainte de corectarea hărții. Organizatoarea a separat cele două sarcini: ecusoanele erau gata, harta nu. A desemnat-o pe Alina să verifice intrările și pe Victor să compare lista invitaților. Fiecare trebuia să confirme numai materialul care îi fusese repartizat. Pentru mesajul către participanți au ales apoi o formulare fără dativul care crease confuzie. Nu era suficient să corecteze doar semnul de legătură dintre cuvinte; trebuia clarificat cine primește harta și cine verifică versiunea. Înainte de expediere, o voluntară care nu ascultase instrucțiunile a citit mesajul. Ea a putut spune imediat ce este gata și ce mai trebuie aprobat."
         }
@@ -9701,12 +9839,18 @@
           "answers": [
             "inscripția"
           ],
+          "frames": [
+            "Regizorul verifică {}."
+          ],
           "explanation": "Основание в тексте: verifică inscripția"
         },
         {
           "prompt": "Când sunt necesare fotografiile?",
           "answers": [
             "după pauză"
+          ],
+          "frames": [
+            "Fotografiile sunt necesare {}."
           ],
           "explanation": "Основание в тексте: avem nevoie de ele după pauză"
         },
@@ -9715,6 +9859,9 @@
           "answers": [
             "pe masa din dreapta"
           ],
+          "frames": [
+            "Trebuie puse {}."
+          ],
           "explanation": "Основание в тексте: pe masa din dreapta"
         },
         {
@@ -9722,6 +9869,9 @@
           "answers": [
             "fereastra",
             "masa de lângă fereastră"
+          ],
+          "frames": [
+            "Reperul este {}."
           ],
           "explanation": "Основание в новом фрагменте: Colaboratoarea a întrebat dacă masa din dreapta înseamnă dreapta publicului sau dreapta actorilor. Regizorul și-a dat seama că instrucțiunea rămăsese ambiguă, deși formula de politețe era corectă. A arătat masa aflată lângă fereastră și a adăugat acest reper pe fișa de recuzită. Echipa a lipit apoi o etichetă pe cutia fotografiilor, indicând scena în care sunt folosite. Un actor a propus să aducă toate obiectele de la început, ca să economisească timp. Propunerea a fost respinsă pentru că spațiul era mic și obiectele altor scene puteau fi încurcate. Fotografiile au rămas în cutie până după pauză, conform cererii inițiale."
         }
@@ -11045,6 +11195,9 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "Primise {} cereri."
+          ],
           "explanation": "Основание в тексте: două cereri asemănătoare"
         },
         {
@@ -11052,12 +11205,18 @@
           "answers": [
             "reparația ferestrei comune"
           ],
+          "frames": [
+            "I-a răspuns proprietarului despre {}."
+          ],
           "explanation": "Основание в тексте: despre reparația ferestrei comune"
         },
         {
           "prompt": "Ce solicita chiriașa?",
           "answers": [
             "accesul la uscătorie"
+          ],
+          "frames": [
+            "Chiriașa solicita {}."
           ],
           "explanation": "Основание в тексте: despre accesul la uscătorie"
         },
@@ -11076,6 +11235,9 @@
           "answers": [
             "noii directoare"
           ],
+          "frames": [
+            "Mesajul trebuia adresat {}."
+          ],
           "explanation": "Основание в тексте: noii directoare"
         },
         {
@@ -11083,12 +11245,18 @@
           "answers": [
             "o adresă comună"
           ],
+          "frames": [
+            "Folosesc {}."
+          ],
           "explanation": "Основание в тексте: o adresă comună"
         },
         {
           "prompt": "Ce verifică înainte de expediere?",
           "answers": [
             "numele și funcția"
+          ],
+          "frames": [
+            "Secretara verifică {}."
           ],
           "explanation": "Основание в тексте: numele și funcția"
         },
@@ -12457,12 +12625,18 @@
           "answers": [
             "romanul autoarei"
           ],
+          "frames": [
+            "{} a primit premiul."
+          ],
           "explanation": "Основание в тексте: Romanul autoarei a primit un premiu"
         },
         {
           "prompt": "Ce sprijină asociația?",
           "answers": [
             "biblioteca locală"
+          ],
+          "frames": [
+            "Asociația sprijină {}."
           ],
           "explanation": "Основание в тексте: sprijină biblioteca locală"
         },
@@ -12471,6 +12645,9 @@
           "answers": [
             "un nume greșit"
           ],
+          "frames": [
+            "Colega mai observă {}."
+          ],
           "explanation": "Основание в тексте: și un nume greșit"
         },
         {
@@ -12478,6 +12655,9 @@
           "answers": [
             "trei",
             "3"
+          ],
+          "frames": [
+            "Lista avea {} coloane."
           ],
           "explanation": "Основание в новом фрагменте: Pentru a verifica versiunea finală, moderatoarea a făcut o listă cu trei coloane: persoană, lucrare și realizare. În dreptul autoarei a notat romanul premiat, în dreptul fotografului imaginile din revistă, iar pentru reprezentantă activitatea asociației. A citit apoi fiecare legătură relativă ca pe o afirmație separată. Dacă afirmația nu corespundea listei, modifica propoziția, nu lista. Colega a propus să renunțe complet la frazele complexe. Moderatoarea a păstrat totuși două dintre ele, pentru că aveau referințe clare și ajutau cursivitatea prezentării. Numele corectate au fost trimise invitaților înainte de eveniment. Niciun merit nu trebuia atribuit pe baza vecinătății întâmplătoare dintre două substantive."
         }
@@ -12491,6 +12671,9 @@
             "două clădiri",
             "2 clădiri"
           ],
+          "frames": [
+            "Atelierele ocupau {}."
+          ],
           "explanation": "Основание в тексте: două clădiri"
         },
         {
@@ -12498,12 +12681,18 @@
           "answers": [
             "curtea"
           ],
+          "frames": [
+            "Ghidul vrea să fotografieze {}."
+          ],
           "explanation": "Основание в тексте: să fotografieze curtea"
         },
         {
           "prompt": "Cine a organizat arhiva?",
           "answers": [
             "directorul școlii"
+          ],
+          "frames": [
+            "{} a organizat arhiva."
           ],
           "explanation": "Основание в тексте: al cărei director a organizat arhiva"
         },
@@ -13888,12 +14077,18 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "Sprijinul depinde de {} organizații."
+          ],
           "explanation": "Основание в тексте: a două organizații"
         },
         {
           "prompt": "Ce verifică colega?",
           "answers": [
             "formulările despre obligații"
+          ],
+          "frames": [
+            "Colega verifică {}."
           ],
           "explanation": "Основание в тексте: verifică separat formulările despre obligații"
         },
@@ -13902,12 +14097,18 @@
           "answers": [
             "responsabilitățile"
           ],
+          "frames": [
+            "Trebuie confirmate {}."
+          ],
           "explanation": "Основание в тексте: responsabilitățile sunt descrise corect"
         },
         {
           "prompt": "Ce trimisese prima organizație?",
           "answers": [
             "o scrisoare de intenție"
+          ],
+          "frames": [
+            "Prima organizație trimisese {}."
           ],
           "explanation": "Основание в новом фрагменте: Una dintre organizații trimisese o scrisoare de intenție, iar cealaltă confirmase numai participarea unui voluntar. Aceste două documente nu exprimau același nivel de angajament. Coordonatoarea a cerut să fie descrise distinct și a eliminat formularea potrivit căreia partenerii ar acoperi automat orice cheltuială suplimentară. Pentru buget, echipa a numit o persoană care urma să centralizeze estimările. Pentru activități, responsabilitatea rămânea împărțită între organizatori. Un coleg a susținut că toate aceste precizări slăbesc cererea. Ceilalți au răspuns că o promisiune vagă poate suna convingător, dar nu ajută evaluarea. Au preferat să arate ce este documentat și ce depinde încă de răspunsul partenerilor."
         }
@@ -13918,6 +14119,9 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "Administratoarea cere {} estimări."
+          ],
           "explanation": "Основание в тексте: două estimări scrise"
         },
         {
@@ -13925,12 +14129,18 @@
           "answers": [
             "după compararea ofertelor"
           ],
+          "frames": [
+            "Decizia va fi luată {}."
+          ],
           "explanation": "Основание в тексте: după compararea ofertelor"
         },
         {
           "prompt": "Cui vor fi adresate întrebările?",
           "answers": [
             "firmelor"
+          ],
+          "frames": [
+            "Întrebările vor fi adresate {}."
           ],
           "explanation": "Основание в тексте: să le adreseze firmelor"
         },
@@ -15313,12 +15523,18 @@
           "answers": [
             "telefonul"
           ],
+          "frames": [
+            "A sunat {}."
+          ],
           "explanation": "Основание в тексте: telefonul a sunat"
         },
         {
           "prompt": "Cine citea?",
           "answers": [
             "autoarea"
+          ],
+          "frames": [
+            "{} citea."
           ],
           "explanation": "Основание в тексте: ea citea"
         },
@@ -15327,6 +15543,9 @@
           "answers": [
             "expresiile de scop"
           ],
+          "frames": [
+            "La final verifică {}."
+          ],
           "explanation": "Основание в тексте: expresiile de scop"
         },
         {
@@ -15334,6 +15553,9 @@
           "answers": [
             "două",
             "2"
+          ],
+          "frames": [
+            "Existau {} roluri distincte."
           ],
           "explanation": "Основание в новом фрагменте: O participantă a adus apoi instrucțiunea scrisă pentru colegii ei. Textul începea cu un scop lung, dar nu numea persoana care trebuia să facă verificarea. Când l-a citit cu voce tare, ceilalți au înțeles că aceeași persoană primește și aprobă documentul, deși în procedură erau două roluri. Autoarea a introdus subiecte explicite și a împărțit propoziția în două. În pasajul următor a păstrat o construcție scurtă, pentru că toate acțiunile aparțineau echipei. Formatorul a subliniat că forma mai lungă nu este un eșec stilistic. Alegerea trebuie să ajute cititorul să reconstruiască responsabilitățile, nu să arate câte propoziții poate autorul comprima într-un singur enunț."
         }
@@ -15345,12 +15567,18 @@
             "testate",
             "să fie testate"
           ],
+          "frames": [
+            "Aparatele trebuie mai întâi {}."
+          ],
           "explanation": "Основание в тексте: mai întâi testate"
         },
         {
           "prompt": "Ce dată se adaugă?",
           "answers": [
             "data primirii"
+          ],
+          "frames": [
+            "Se adaugă {}."
           ],
           "explanation": "Основание в тексте: data primirii"
         },
@@ -15359,12 +15587,18 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "{} persoane verifică fișa."
+          ],
           "explanation": "Основание в тексте: două persoane"
         },
         {
           "prompt": "Ce piesă s-a dovedit problematică după test?",
           "answers": [
             "cablul"
+          ],
+          "frames": [
+            "{} s-a dovedit problematic."
           ],
           "explanation": "Основание в новом фрагменте: Pe o fișă scria doar că aparatul nu pornește. Proprietarul sugerase că bateria este defectă, dar această explicație nu fusese confirmată. Coordonatoarea a păstrat-o în rubrica pentru declarația clientului și a lăsat separat rezultatul testului. Un voluntar a propus să mute imediat aparatul pe raftul de reparat. Ea a refuzat până la verificare, deoarece simpla imposibilitate de pornire putea avea mai multe cauze. După test, s-a constatat că problema era cablul. Echipa a înlocuit numai piesa necesară și a notat intervenția exactă. La predare, proprietarul a primit explicația și piesa veche. Etichetele au continuat să descrie etapa lucrării, nu presupuneri neverificate."
         }
@@ -16698,6 +16932,9 @@
           "answers": [
             "la parter"
           ],
+          "frames": [
+            "Se propune mutarea {}."
+          ],
           "explanation": "Основание в тексте: la parter"
         },
         {
@@ -16706,12 +16943,18 @@
             "accesul",
             "îmbunătățirea accesului"
           ],
+          "frames": [
+            "Proiectul vizează {}."
+          ],
           "explanation": "Основание в тексте: proiectul privește accesul"
         },
         {
           "prompt": "Ce estimare cer?",
           "answers": [
             "a lucrărilor"
+          ],
+          "frames": [
+            "Cer o estimare {}."
           ],
           "explanation": "Основание в тексте: o estimare a lucrărilor"
         },
@@ -16720,6 +16963,9 @@
           "answers": [
             "un dulap",
             "dulapul"
+          ],
+          "frames": [
+            "Trebuia mutat {}."
           ],
           "explanation": "Основание в новом фрагменте: La vizita spațiului, echipa a observat că ușa de la parter era suficient de largă, dar drumul până la ghișeu trecea pe lângă un dulap. Mutarea dulapului a devenit o sarcină distinctă în proiect. Un participant a propus să anunțe imediat că serviciul este complet accesibil. Coordonatoarea a cerut întâi verificarea traseului de către persoane care îl vor folosi. A precizat și că timpul de așteptare poate rămâne mare dacă numărul cererilor crește. Raportul va descrie separat accesul fizic, organizarea programărilor și durata servirii. Astfel, scopul proiectului rămâne clar, iar rezultatele viitoare vor putea fi comparate după criterii potrivite, nu după o promisiune generală."
         }
@@ -16730,6 +16976,9 @@
           "answers": [
             "este în renovare"
           ],
+          "frames": [
+            "Nu folosesc sala mare pentru că {}."
+          ],
           "explanation": "Основание в тексте: cea mare este în renovare"
         },
         {
@@ -16737,12 +16986,18 @@
           "answers": [
             "rezervările"
           ],
+          "frames": [
+            "Limitează {}."
+          ],
           "explanation": "Основание в тексте: limitează rezervările"
         },
         {
           "prompt": "Ce propune voluntarul?",
           "answers": [
             "o a doua proiecție"
+          ],
+          "frames": [
+            "Voluntarul propune {}."
           ],
           "explanation": "Основание в тексте: o a doua proiecție"
         },
@@ -16752,6 +17007,7 @@
             "de disponibilitatea sălii",
             "disponibilitatea sălii"
           ],
+          "format": "short",
           "explanation": "Основание в новом фрагменте: Pentru lista de așteptare, organizatorii au cerut doar un nume și o modalitate de contact. Nu voiau să creeze impresia că înscrierea garantează un loc. În anunț au adăugat că o proiecție suplimentară depinde și de disponibilitatea sălii, nu numai de numărul cererilor. Un spectator a întrebat dacă rezervarea înseamnă plata anticipată a unui bilet. Voluntara i-a arătat condițiile, unde cele două acțiuni erau explicate separat. Echipa a testat apoi mesajul cu o persoană care nu participase la pregătiri. Ea a putut spune de ce se schimbă sala, ce oferă rezervarea și când ar putea exista a doua proiecție, fără să inventeze o garanție."
         }
       ]
@@ -18127,6 +18383,9 @@
           "answers": [
             "un spațiu de joacă"
           ],
+          "frames": [
+            "A doua propunere ar păstra {}."
+          ],
           "explanation": "Основание в тексте: un spațiu de joacă"
         },
         {
@@ -18134,12 +18393,18 @@
           "answers": [
             "ocuparea locurilor existente"
           ],
+          "frames": [
+            "Vor măsura {}."
+          ],
           "explanation": "Основание в тексте: ocuparea locurilor existente"
         },
         {
           "prompt": "Ce argument păstrează procesul-verbal?",
           "answers": [
             "argumentul minoritar"
+          ],
+          "frames": [
+            "Procesul-verbal păstrează {}."
           ],
           "explanation": "Основание в тексте: argumentul minoritar"
         },
@@ -18150,6 +18415,9 @@
             "14 zile",
             "două săptămâni"
           ],
+          "frames": [
+            "Observarea urma să dureze {}."
+          ],
           "explanation": "Основание в новом фрагменте: Perioada de observare urma să dureze paisprezece zile și să includă atât dimineți, cât și seri. Două familii s-au oferit să noteze ocuparea parcării, iar alți voluntari să observe folosirea spațiului de joacă. Nimeni nu avea voie să fotografieze persoane pentru a demonstra o preferință; erau necesare numai numărători ale locurilor și ale utilizărilor. O participantă a atras atenția că o săptămână de vacanță poate modifica rezultatele. Grupul a notat limita în procesul-verbal și a decis să nu transforme observația într-un sondaj al tuturor locatarilor. Următoarea discuție va porni de la aceste date, fără a presupune că ele decid automat valoarea fiecărei nevoi."
         }
       ],
@@ -18159,12 +18427,18 @@
           "answers": [
             "plastic"
           ],
+          "frames": [
+            "Ambalajul nou folosește mai puțin {}."
+          ],
           "explanation": "Основание в тексте: mai puțin plastic"
         },
         {
           "prompt": "Ce impact nu este calculat?",
           "answers": [
             "impactul transportului"
+          ],
+          "frames": [
+            "Nu este calculat {}."
           ],
           "explanation": "Основание в тексте: impactul transportului rămâne necalculat"
         },
@@ -18173,12 +18447,18 @@
           "answers": [
             "un test limitat"
           ],
+          "frames": [
+            "Recomandă {}."
+          ],
           "explanation": "Основание в тексте: un test limitat"
         },
         {
           "prompt": "Ce piese lipseau din cântărirea unui eșantion?",
           "answers": [
             "capacul și eticheta"
+          ],
+          "frames": [
+            "Lipseau {}."
           ],
           "explanation": "Основание в новом фрагменте: Înaintea testului, autoarea a cerut furnizorului să precizeze dacă greutatea anunțată include capacul și eticheta. Un eșantion părea mai ușor doar fiindcă fusese cântărit fără aceste piese. A solicitat și traseul obișnuit al transportului, nu distanța în linie dreaptă dintre fabrică și depozit. Colegul interesat de lansare a acceptat o amânare scurtă, cu o dată de reevaluare. Echipa va testa ambele ambalaje pe același produs și în aceleași condiții de depozitare. În raport vor apărea rezultatele separate, nu un singur calificativ pozitiv. Dacă unele date nu sosesc, concluzia va preciza această lipsă, în loc să o acopere cu expresia mai ecologic."
         }
@@ -19495,12 +19775,18 @@
           "answers": [
             "luni"
           ],
+          "frames": [
+            "Discutau despre ziua de {}."
+          ],
           "explanation": "Основание в тексте: începe luni"
         },
         {
           "prompt": "Ce cere mediatoarea?",
           "answers": [
             "mesajul original"
+          ],
+          "frames": [
+            "Mediatoarea cere {}."
           ],
           "explanation": "Основание в тексте: cere mesajul original"
         },
@@ -19509,6 +19795,9 @@
           "answers": [
             "după inspecție"
           ],
+          "frames": [
+            "Confirmarea urma {}."
+          ],
           "explanation": "Основание в тексте: după inspecție"
         },
         {
@@ -19516,6 +19805,9 @@
           "answers": [
             "data vizitei tehnice",
             "data inspecției"
+          ],
+          "frames": [
+            "Trebuia cerută {}."
           ],
           "explanation": "Основание в новом фрагменте: Pentru a evita o nouă dispută, mediatoarea a propus un tabel cu trei coloane: formularea exactă, interpretarea fiecăruia și informația încă așteptată. Vecinii au acceptat să treacă promisiunea presupusă în coloana interpretărilor. Inspecția nu avusese încă loc, iar firma nu trimisese un calendar. Administratorul urma să ceară data vizitei tehnice până miercuri. Aceasta era o sarcină nouă, nu confirmarea începerii lucrărilor. Un vecin a întrebat dacă procesul-verbal poate păstra dezacordul. Mediatoarea a răspuns că da, atât timp cât fiecare poziție este redată corect și nu înlocuiește mesajul original. La final, amândoi au citit rezumatul înainte să îl aprobe pentru distribuire."
         }
@@ -19526,6 +19818,9 @@
           "answers": [
             "o respingere totală"
           ],
+          "frames": [
+            "În rezumat apăruse {}."
+          ],
           "explanation": "Основание в тексте: o respingere totală"
         },
         {
@@ -19533,12 +19828,18 @@
           "answers": [
             "data evenimentului"
           ],
+          "frames": [
+            "Înlocuiește „mâine” cu {}."
+          ],
           "explanation": "Основание в тексте: data evenimentului"
         },
         {
           "prompt": "Când apare revista?",
           "answers": [
             "săptămâna următoare"
+          ],
+          "frames": [
+            "Revista apare {}."
           ],
           "explanation": "Основание в тексте: săptămâna următoare"
         },
@@ -20880,6 +21181,9 @@
           "answers": [
             "douăzeci"
           ],
+          "frames": [
+            "Participaseră {} de persoane."
+          ],
           "explanation": "Основание в тексте: douăzeci de persoane"
         },
         {
@@ -20887,12 +21191,18 @@
           "answers": [
             "orele aglomerate"
           ],
+          "frames": [
+            "Trebuie urmărite {}."
+          ],
           "explanation": "Основание в тексте: și orele aglomerate"
         },
         {
           "prompt": "Ce va compara evaluarea?",
           "answers": [
             "zile similare"
+          ],
+          "frames": [
+            "Evaluarea va compara {}."
           ],
           "explanation": "Основание в тексте: zile similare"
         },
@@ -20911,12 +21221,18 @@
           "answers": [
             "primul"
           ],
+          "frames": [
+            "{} este mai scurt."
+          ],
           "explanation": "Основание в тексте: Primul este mai scurt"
         },
         {
           "prompt": "Ce nu poate garanta ghida?",
           "answers": [
             "accesul"
+          ],
+          "frames": [
+            "Ghida nu poate garanta {}."
           ],
           "explanation": "Основание в тексте: nu poate garanta accesul"
         },
@@ -20925,6 +21241,9 @@
           "answers": [
             "nu"
           ],
+          "frames": [
+            "Acum {} este necesar alt bilet."
+          ],
           "explanation": "Основание в тексте: nu este necesar deocamdată"
         },
         {
@@ -20932,6 +21251,9 @@
           "answers": [
             "joi seara",
             "până joi seara"
+          ],
+          "frames": [
+            "Confirmarea era așteptată {}."
           ],
           "explanation": "Основание в новом фрагменте: Confirmarea pentru zona cu acces posibil restricționat urma să vină până joi seara. Ghida a indicat acest termen în mesaj, ca participanții să nu o contacteze repetat în fiecare dimineață. A explicat și că ruta mai lungă are o pauză suplimentară lângă o cafenea, lucru util pentru cei care merg mai încet. Un participant prefera totuși traseul scurt, deoarece trebuia să plece devreme. Ghida a păstrat această preferință în listă, fără să o transforme în decizia grupului. După primirea răspunsului va trimite un singur plan, în care apar durata, punctele de întâlnire și varianta de rezervă. Până atunci, biletele existente rămân neschimbate."
         }
@@ -22236,12 +22558,18 @@
           "answers": [
             "până vineri"
           ],
+          "frames": [
+            "Secretariatul va trimite mesajele {}."
+          ],
           "explanation": "Основание в тексте: până vineri"
         },
         {
           "prompt": "Cine trimite răspunsurile?",
           "answers": [
             "secretariatul"
+          ],
+          "frames": [
+            "{} trimite răspunsurile."
           ],
           "explanation": "Основание в тексте: secretariatul va expedia"
         },
@@ -22250,12 +22578,18 @@
           "answers": [
             "responsabilul și termenul"
           ],
+          "frames": [
+            "Vor verifica {}."
+          ],
           "explanation": "Основание в тексте: un responsabil și un termen"
         },
         {
           "prompt": "Ce trebuie să trimită persoanele care nu primesc răspuns?",
           "answers": [
             "numărul cererii"
+          ],
+          "frames": [
+            "Trebuie să trimită {}."
           ],
           "explanation": "Основание в новом фрагменте: Pentru persoanele fără răspuns, noul anunț oferea o adresă de contact și cerea numărul cererii. Nu solicita retrimiterea tuturor documentelor, deoarece acestea fuseseră deja înregistrate. Un solicitant a întrebat dacă absența mesajului de confirmare înseamnă respingerea dosarului. Responsabila a precizat că nu se poate deduce rezultatul din lipsa unei notificări. Secretariatul trebuie să verifice fiecare caz în registru. În versiunea publicată, această explicație apare lângă termen, nu într-o notă greu de găsit. Echipa a testat anunțul cu două persoane din afara organizației. Amândouă au putut identifica responsabilul, data-limită și acțiunea necesară dacă mesajul nu sosește. Pasivul a rămas doar acolo unde statutul documentului era informația centrală."
         }
@@ -22273,12 +22607,18 @@
           "answers": [
             "nu"
           ],
+          "frames": [
+            "{} au fost adăugate elemente noi."
+          ],
           "explanation": "Основание в тексте: nu a fost completată cu elemente noi"
         },
         {
           "prompt": "Când a fost realizată copia digitală?",
           "answers": [
             "înainte de restaurare"
+          ],
+          "frames": [
+            "Copia digitală a fost realizată {}."
           ],
           "explanation": "Основание в тексте: înainte de restaurare"
         },
@@ -23745,6 +24085,9 @@
           "answers": [
             "secretariatul"
           ],
+          "frames": [
+            "{} verifică lista."
+          ],
           "explanation": "Основание в тексте: secretariatul verifică lista"
         },
         {
@@ -23752,12 +24095,18 @@
           "answers": [
             "în fiecare dimineață"
           ],
+          "frames": [
+            "O verifică {}."
+          ],
           "explanation": "Основание в тексте: în fiecare dimineață"
         },
         {
           "prompt": "Când repartizează secretariatul solicitarea din exemplu?",
           "answers": [
             "în dimineața următoare"
+          ],
+          "frames": [
+            "Secretariatul repartizează solicitarea {}."
           ],
           "explanation": "Основание в новом фрагменте: Pentru noul sistem, echipa a pregătit un exemplu de solicitare: o persoană cere schimbarea unei ore de acces. În vechea procedură, mesajul putea rămâne într-o cutie comună fără un responsabil numit. În noua procedură, secretariatul îl repartizează în dimineața următoare și notează când trebuie trimis răspunsul. Autoarea a păstrat în tabel expresia timp mediu de răspuns, fiindcă acolo termenul rezuma un indicator măsurabil. În explicația pentru colegi a preferat însă verbele. Un participant a întrebat dacă schimbarea titlului rezolvă singură problema. Ea a răspuns că titlul clarifică planul, dar rezultatul va depinde de folosirea efectivă a registrului și de verificarea termenelor, nu de alegerea unor cuvinte mai simple."
         }
@@ -23768,6 +24117,9 @@
           "answers": [
             "o cerere de bursă"
           ],
+          "frames": [
+            "Studenta redactează {}."
+          ],
           "explanation": "Основание в тексте: o cerere de bursă"
         },
         {
@@ -23775,12 +24127,18 @@
           "answers": [
             "douăzeci"
           ],
+          "frames": [
+            "Atelierul avea {} de participanți."
+          ],
           "explanation": "Основание в тексте: douăzeci de participanți"
         },
         {
           "prompt": "În ce secțiune păstrează organizare?",
           "answers": [
             "despre competențe"
+          ],
+          "frames": [
+            "Păstrează cuvântul „organizare” în secțiunea {}."
           ],
           "explanation": "Основание в тексте: secțiunea despre competențe"
         },
@@ -25258,12 +25616,16 @@
             "pronumele acesta",
             "acesta"
           ],
+          "format": "short",
           "explanation": "Основание в тексте: acesta va fi amânat"
         },
         {
           "prompt": "Cu ce înlocuiește pronumele?",
           "answers": [
             "numele proiectului"
+          ],
+          "frames": [
+            "Înlocuiește pronumele cu {}."
           ],
           "explanation": "Основание в тексте: numele proiectului"
         },
@@ -25272,12 +25634,18 @@
           "answers": [
             "anexele"
           ],
+          "frames": [
+            "{} rămâneau neverificate."
+          ],
           "explanation": "Основание в тексте: anexele încă neverificate"
         },
         {
           "prompt": "Cum se numea proiectul care urma să fie amânat?",
           "answers": [
             "Grădina deschisă"
+          ],
+          "frames": [
+            "Proiectul se numea {}."
           ],
           "explanation": "Основание в новом фрагменте: Proiectul amânat se numea Grădina deschisă, iar celălalt Atelierul de seară. Coordonatoarea a introdus aceste nume și în tabelul cu termene, astfel încât cititorii să nu fie obligați să urmărească o succesiune de acesta și celălalt între două pagini. Pentru raport, obiectul era deja cunoscut și contrastul cu anexele avea sens. Acolo dublarea temei nu a fost eliminată ca repetiție inutilă. Un coleg a citit versiunea nouă fără acces la discuția orală. A putut numi imediat proiectul amânat, motivul bugetar și documentele încă neverificate. Acest test a arătat că mesajul funcționează și pentru cineva care nu împărtășește contextul autorului, nu doar pentru cei prezenți la ședință."
         }
@@ -25288,6 +25656,9 @@
           "answers": [
             "accesibilitatea"
           ],
+          "frames": [
+            "{} nu fusese evaluată."
+          ],
           "explanation": "Основание в тексте: Accesibilitatea încă nu am evaluat-o"
         },
         {
@@ -25295,12 +25666,18 @@
           "answers": [
             "o evaluare suplimentară"
           ],
+          "frames": [
+            "Participanta cere {}."
+          ],
           "explanation": "Основание в тексте: o evaluare suplimentară"
         },
         {
           "prompt": "Ce numește lista finală?",
           "answers": [
             "obiectul și persoana responsabilă"
+          ],
+          "frames": [
+            "Lista finală numește {}."
           ],
           "explanation": "Основание в тексте: fiecare obiect ... și persoana responsabilă"
         },
@@ -26685,6 +27062,9 @@
           "answers": [
             "trei"
           ],
+          "frames": [
+            "{} persoane pregăteau materialele."
+          ],
           "explanation": "Основание в тексте: trei persoane"
         },
         {
@@ -26692,12 +27072,18 @@
           "answers": [
             "un tabel comun"
           ],
+          "frames": [
+            "A introdus {}."
+          ],
           "explanation": "Основание в тексте: un tabel comun"
         },
         {
           "prompt": "Câte întârzieri au observat?",
           "answers": [
             "două"
+          ],
+          "frames": [
+            "Au observat {} întârzieri."
           ],
           "explanation": "Основание в тексте: Două întârzieri"
         },
@@ -26717,12 +27103,16 @@
             "până la cinci",
             "ora cinci"
           ],
+          "format": "short",
           "explanation": "Основание в тексте: până la ora cinci"
         },
         {
           "prompt": "Cât vor colecta cereri?",
           "answers": [
             "două săptămâni"
+          ],
+          "frames": [
+            "Vor colecta cereri timp de {}."
           ],
           "explanation": "Основание в тексте: două săptămâni"
         },
@@ -26731,12 +27121,18 @@
           "answers": [
             "o lună"
           ],
+          "frames": [
+            "Testul ar dura {}."
+          ],
           "explanation": "Основание в тексте: un test de o lună"
         },
         {
           "prompt": "Ce variantă de completare a formularelor a propus bibliotecara?",
           "answers": [
             "pe hârtie"
+          ],
+          "frames": [
+            "Bibliotecara a propus completarea formularelor {}."
           ],
           "explanation": "Основание в новом фрагменте: Bibliotecara a propus ca formularele să poată fi completate și pe hârtie, nu numai online. Altfel, rezultatul ar fi putut exclude tocmai cititorii care nu folosesc frecvent internetul. În formular se va cere intervalul preferat și frecvența estimată a vizitelor, fără a presupune că orice preferință devine automat o vizită. Consiliul va compara și numărul persoanelor care folosesc deja biblioteca dimineața. Cititoarea a acceptat această extindere a verificării, deși ea însăși susține seara. A precizat că experiența personală justifică întrebarea, nu răspunsul pentru toată comunitatea. După test, programul va putea fi revizuit dacă folosirea reală sau costurile diferă de estimările inițiale."
         }
@@ -28158,12 +28554,18 @@
           "answers": [
             "orele de lucru"
           ],
+          "frames": [
+            "Programul se suprapune cu {}."
+          ],
           "explanation": "Основание в тексте: orele de lucru"
         },
         {
           "prompt": "Ce nu înlocuiesc înregistrările?",
           "answers": [
             "feedbackul direct"
+          ],
+          "frames": [
+            "Înregistrările nu înlocuiesc {}."
           ],
           "explanation": "Основание в тексте: feedbackul direct"
         },
@@ -28172,12 +28574,18 @@
           "answers": [
             "organizatori"
           ],
+          "frames": [
+            "Pregătesc întrebări pentru {}."
+          ],
           "explanation": "Основание в тексте: pentru organizatori"
         },
         {
           "prompt": "Ce au cerut înainte de a lua decizia finală?",
           "answers": [
             "o întâlnire demonstrativă"
+          ],
+          "frames": [
+            "Au cerut {}."
           ],
           "explanation": "Основание в новом фрагменте: În răspunsul organizatorilor a apărut un grup de weekend, dar activitățile practice erau aceleași și necesitau prezență. Colega a spus că poate participa sâmbăta, nu însă în fiecare duminică. Cei doi au verificat calendarul complet, nu doar data primei întâlniri. Au aflat că proiectul final se desfășoară în perechi și că schimbarea partenerului în mijlocul modulului nu este recomandată. Acest detaliu a devenit mai important decât reputația profesorilor. Primul coleg și-a păstrat aprecierea asupra conținutului, dar a încetat să recomande înscrierea imediată. Au cerut o întâlnire demonstrativă și au amânat decizia până după ea. Obiecția reală a fost astfel tratată prin informații despre participare, nu prin laude generale."
         }
@@ -28188,12 +28596,18 @@
           "answers": [
             "accesul furnizorilor"
           ],
+          "frames": [
+            "Trebuie păstrat {}."
+          ],
           "explanation": "Основание в тексте: accesul furnizorilor"
         },
         {
           "prompt": "Ce soluție propune participantul?",
           "answers": [
             "intervale orare dedicate"
+          ],
+          "frames": [
+            "Participantul propune {}."
           ],
           "explanation": "Основание в тексте: intervale orare dedicate"
         },
@@ -28202,12 +28616,18 @@
           "answers": [
             "livrările și circulația pietonală"
           ],
+          "frames": [
+            "Vor observa {}."
+          ],
           "explanation": "Основание в тексте: livrărilor și a circulației pietonale"
         },
         {
           "prompt": "Cui trebuie comunicat intervalul de livrare, pe lângă locuitori?",
           "answers": [
             "firmelor de transport"
+          ],
+          "frames": [
+            "Intervalul trebuie comunicat și {}."
           ],
           "explanation": "Основание в новом фрагменте: Pentru perioada de test, comercianții au cerut ca intervalul dedicat să fie comunicat și firmelor de transport, nu doar locuitorilor străzii. Un șofer a explicat că unele livrări depind de trasee mai lungi, deci ora nu poate fi schimbată izolat pentru un singur magazin. Participantul care propusese limitarea accesului a acceptat să includă această problemă în evaluare. În schimb, a cerut ca observația să noteze și momentele în care mașinile blochează trecerea pietonilor. Comercianții au fost de acord. La sfârșitul testului vor compara ambele tipuri de observații. Scopul nu este să găsească o singură cifră care declară un câștigător, ci să vadă ce organizare reduce blocajele fără a face aprovizionarea imposibilă."
         }
@@ -29640,12 +30060,18 @@
           "answers": [
             "zece minute"
           ],
+          "frames": [
+            "Irina întârzie cu {}."
+          ],
           "explanation": "Основание в тексте: zece minute"
         },
         {
           "prompt": "Câte mesaje adaptează?",
           "answers": [
             "trei"
+          ],
+          "frames": [
+            "Adaptează {} mesaje."
           ],
           "explanation": "Основание в тексте: unui prieten, unui coleg și organizatoarei"
         },
@@ -29662,6 +30088,9 @@
             "fișierul necesar",
             "un fișier"
           ],
+          "frames": [
+            "Irina i-a trimis colegului {}."
+          ],
           "explanation": "Основание в новом фрагменте: Înainte să trimită mesajele, Irina a verificat dacă întârzierea schimbă într-adevăr rolul colegului. El putea deschide prezentarea, dar nu avea documentele pentru demonstrație. Ea i-a trimis fișierul necesar și a precizat ce parte poate începe singur. Organizatoarei nu i-a povestit toate aceste detalii de serviciu, pentru că nu influențau participarea la curs. I-a cerut doar să îi confirme dacă intrarea rămâne posibilă după începerea activității. Prietenul a primit un mesaj mai scurt, cu noua oră de întâlnire. Când a recitit cele trei versiuni, Irina a urmărit separat exactitatea faptelor și potrivirea tonului. Nu a folosit o scuză diferită pentru fiecare destinatar, fiindcă aceeași întârziere trebuia descrisă consecvent."
         }
       ],
@@ -29671,12 +30100,18 @@
           "answers": [
             "trei"
           ],
+          "frames": [
+            "Rescrie mesajul în {} paragrafe."
+          ],
           "explanation": "Основание в тексте: trei paragrafe scurte"
         },
         {
           "prompt": "Ce disponibilitate confirmă?",
           "answers": [
             "pentru etapa următoare"
+          ],
+          "frames": [
+            "Își confirmă disponibilitatea {}."
           ],
           "explanation": "Основание в тексте: pentru etapa următoare"
         },
@@ -29685,12 +30120,18 @@
           "answers": [
             "numele destinatarei"
           ],
+          "frames": [
+            "Verifică {}."
+          ],
           "explanation": "Основание в тексте: numele destinatarei"
         },
         {
           "prompt": "Cu ce fel de date se oferă candidatul să pregătească demonstrația?",
           "answers": [
             "date inventate"
+          ],
+          "frames": [
+            "Se oferă să pregătească demonstrația cu {}."
           ],
           "explanation": "Основание в новом фрагменте: Unul dintre paragrafe amintea discuția despre pregătirea materialelor pentru clienți. Candidatul a scris că ar putea contribui la această sarcină și a făcut trimitere la exemplul prezentat în interviu. Nu a atașat documente confidențiale din proiectul precedent, deși acestea ar fi făcut mesajul mai spectaculos. În locul lor, a oferit să pregătească o demonstrație cu date inventate, dacă echipa consideră util. Mentorul a verificat dacă propoziția sună ca o ofertă, nu ca o sarcină deja cerută. Încheierea confirmă că așteaptă informații despre etapa următoare. Interesul este exprimat clar, dar mesajul nu pretinde că angajatorul a promis o nouă întâlnire sau o decizie favorabilă."
         }
@@ -30985,12 +31426,18 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "{} câmpuri repetau datele."
+          ],
           "explanation": "Основание в тексте: două câmpuri"
         },
         {
           "prompt": "Ce păstrează echipa?",
           "answers": [
             "confirmarea finală"
+          ],
+          "frames": [
+            "Echipa păstrează {}."
           ],
           "explanation": "Основание в тексте: confirmarea finală"
         },
@@ -31006,6 +31453,9 @@
           "answers": [
             "adresa și numărul dosarului"
           ],
+          "frames": [
+            "Cele două câmpuri repetau {}."
+          ],
           "explanation": "Основание в новом фрагменте: Cele două câmpuri repetau adresa și numărul dosarului, informații pe care sistemul le avea deja. Responsabila de procedură a verificat dacă pot fi preluate automat. Un alt coleg a apărat formularul, spunând că există o cerință de confirmare. Moderatoarea a separat confirmarea de reintroducerea datelor: prima putea rămâne, a doua nu era neapărat necesară. Persoana care folosise ironia a acceptat să testeze noua versiune și să noteze timpul de completare. În felul acesta, obiecția a devenit o sarcină verificabilă. Nimeni nu a fost obligat să demonstreze ce intenție ascunsă avusese replica inițială. Echipa a lucrat cu explicația dată și cu două câmpuri care puteau fi identificate în document."
         }
       ],
@@ -31015,6 +31465,9 @@
           "answers": [
             "să lucreze"
           ],
+          "frames": [
+            "Vecina încearcă {}."
+          ],
           "explanation": "Основание в тексте: încearcă să lucreze"
         },
         {
@@ -31023,12 +31476,16 @@
             "până la șase",
             "ora șase"
           ],
+          "format": "short",
           "explanation": "Основание в тексте: până la ora șase"
         },
         {
           "prompt": "Ce schimbare acceptă proprietarul?",
           "answers": [
             "un volum mai mic"
+          ],
+          "frames": [
+            "Proprietarul acceptă {}."
           ],
           "explanation": "Основание в тексте: un volum mai mic"
         },
@@ -31038,6 +31495,7 @@
             "nu",
             "nu i-a cerut"
           ],
+          "format": "short",
           "explanation": "Основание в новом фрагменте: După ce a redus volumul, proprietarul a întrebat dacă schimbarea este suficientă. Vecina a confirmat că poate lucra și a precizat că nu îi cere oprirea muzicii pentru întreaga seară. Această limită a fost importantă: problema privea intervalul de lucru până la șase, nu dreptul celuilalt de a asculta muzică în general. Au convenit ca, dacă apare o nouă dificultate, să se anunțe direct printr-un mesaj scurt. Proprietarul nu a interpretat cererea ca pe o acuzație despre caracterul său. Vecina nu a adăugat presupuneri despre intenția de a deranja. Discuția s-a încheiat după verificarea efectului real, fără o dezbatere suplimentară despre cine avusese dreptate în interpretarea primei replici."
         }
       ]
@@ -32417,6 +32875,9 @@
           "answers": [
             "douăzeci"
           ],
+          "frames": [
+            "Inițial erau cerute {} de pagini."
+          ],
           "explanation": "Основание в тексте: douăzeci de pagini"
         },
         {
@@ -32424,12 +32885,18 @@
           "answers": [
             "opt"
           ],
+          "frames": [
+            "{} pagini sunt urgente."
+          ],
           "explanation": "Основание в тексте: primele opt"
         },
         {
           "prompt": "Când vor fi livrate cele urgente?",
           "answers": [
             "joi"
+          ],
+          "frames": [
+            "Cele urgente vor fi livrate {}."
           ],
           "explanation": "Основание в тексте: cele opt pagini joi"
         },
@@ -32448,6 +32915,9 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "Oferă {} variante."
+          ],
           "explanation": "Основание в тексте: ediție viitoare sau voucher"
         },
         {
@@ -32455,12 +32925,18 @@
           "answers": [
             "treizeci de zile"
           ],
+          "frames": [
+            "Are {} pentru alegere."
+          ],
           "explanation": "Основание в тексте: treizeci de zile"
         },
         {
           "prompt": "Ce confirmă participantul?",
           "answers": [
             "primirea informațiilor"
+          ],
+          "frames": [
+            "Participantul confirmă {}."
           ],
           "explanation": "Основание в тексте: primirea informațiilor"
         },
@@ -32470,6 +32946,7 @@
             "nu",
             "nu se modifică"
           ],
+          "format": "short",
           "explanation": "Основание в новом фрагменте: Condițiile scrise precizau că voucherul poate fi folosit de participant sau transferat unei persoane numite de el. Participantul a întrebat dacă transferul modifică termenul de alegere. Organizatoarea a răspuns că cele treizeci de zile rămân aceleași și că numele nou trebuie comunicat în interiorul acelui interval. El a cerut să primească și calendarul estimat al ediției viitoare. Această solicitare nu a fost notată ca alegere a variantei respective. În evidență au rămas două lucruri distincte: informațiile trimise și decizia necomunicată încă. Organizatoarea va trimite o singură reamintire înainte de expirarea perioadei, fără să presupună că lipsa unui răspuns înseamnă acceptarea automată a unui voucher."
         }
       ]
@@ -33903,12 +34380,18 @@
           "answers": [
             "două zile"
           ],
+          "frames": [
+            "Coletul a întârziat cu {}."
+          ],
           "explanation": "Основание в тексте: două zile mai târziu"
         },
         {
           "prompt": "Când a venit anunțul?",
           "answers": [
             "după sosire"
+          ],
+          "frames": [
+            "Anunțul a venit {}."
           ],
           "explanation": "Основание в тексте: după sosire"
         },
@@ -33917,12 +34400,18 @@
           "answers": [
             "până luni"
           ],
+          "frames": [
+            "Cere răspuns {}."
+          ],
           "explanation": "Основание в тексте: până luni"
         },
         {
           "prompt": "Ce atașament fără legătură cu întârzierea a exclus clienta?",
           "answers": [
             "o fotografie a produsului"
+          ],
+          "frames": [
+            "Clienta a exclus {}."
           ],
           "explanation": "Основание в новом фрагменте: În atașamente a numit fișierele după conținut și dată, pentru ca persoana care răspunde să poată găsi ușor confirmarea inițială. A exclus o fotografie a produsului care nu avea legătură cu întârzierea. O prietenă i-a sugerat să afirme că va primi sigur o compensație. Clienta nu a inclus această afirmație, deoarece nu cunoștea opțiunile aplicabile și tocmai despre ele întreba. A păstrat cererea fermă, dar limitată la explicație și la variantele disponibile. Numărul comenzii apare atât în subiect, cât și în primul paragraf. Dacă răspunsul firmei va necesita o alegere, ea va putea compara propunerile cu datele deja menționate, fără să reia întreaga poveste sau să adauge presupuneri despre intenții."
         }
@@ -33933,12 +34422,18 @@
           "answers": [
             "o bancă lângă intrare"
           ],
+          "frames": [
+            "Locatarii propun {}."
+          ],
           "explanation": "Основание в тексте: instalarea unei bănci"
         },
         {
           "prompt": "Câte fotografii anexează?",
           "answers": [
             "două"
+          ],
+          "frames": [
+            "Anexează {} fotografii."
           ],
           "explanation": "Основание в тексте: două fotografii"
         },
@@ -33947,6 +34442,9 @@
           "answers": [
             "la următoarea ședință"
           ],
+          "frames": [
+            "Propun discuția {}."
+          ],
           "explanation": "Основание в тексте: la următoarea ședință"
         },
         {
@@ -33954,6 +34452,9 @@
           "answers": [
             "o estimare a întreținerii",
             "costul întreținerii"
+          ],
+          "frames": [
+            "Administratorul cere {}."
           ],
           "explanation": "Основание в новом фрагменте: În schiță, banca era amplasată lângă perete, nu în mijlocul traseului către ușă. Un locatar a observat că desenul nu arată cât spațiu rămâne când cineva așteaptă cu un cărucior. Grupul a acceptat să măsoare zona și să marcheze temporar poziția propusă pe podea. Nu a susținut că orice obiecție dovedește lipsă de interes față de persoanele în vârstă. Administratorul a cerut și o estimare a întreținerii. Persoana de contact va aduna aceste informații înaintea ședinței, iar fotografiile vor fi folosite pentru orientare, nu ca înlocuitor al măsurătorilor. Propunerea rămâne deschisă unei alte poziții a băncii, dacă accesul ar fi îngustat."
         }
@@ -35449,6 +35950,9 @@
           "answers": [
             "siguranța"
           ],
+          "frames": [
+            "Criteriul central devine {}."
+          ],
           "explanation": "Основание в тексте: siguranța drept criteriu central"
         },
         {
@@ -35456,12 +35960,18 @@
           "answers": [
             "în secțiunea despre limite"
           ],
+          "frames": [
+            "Mută costul {}."
+          ],
           "explanation": "Основание в тексте: în secțiunea despre limite"
         },
         {
           "prompt": "Ce verifică la final?",
           "answers": [
             "acordurile și punctuația"
+          ],
+          "frames": [
+            "La final verifică {}."
           ],
           "explanation": "Основание в тексте: acordurile și semnele de punctuație"
         },
@@ -35471,6 +35981,7 @@
             "la costul suplimentar",
             "costul suplimentar"
           ],
+          "format": "short",
           "explanation": "Основание в новом фрагменте: Pentru paragraful despre beneficiari, cursantul a păstrat exemplul persoanelor care traversează piața seara. În cel despre întreținere, a explicat cine ar verifica iluminatul și cum ar putea fi raportată o defecțiune. Contraargumentul privea costul suplimentar, nu respingerea siguranței ca obiectiv. Profesoara l-a rugat să răspundă tocmai acestei obiecții, arătând ce date financiare lipsesc. El a renunțat la fraza potrivit căreia proiectul nu are niciun dezavantaj. În concluzie a formulat o recomandare condiționată de evaluarea costurilor. La citirea finală, colegul său a verificat dacă întrebarea din introducere primește într-adevăr un răspuns. Numai după această verificare au discutat alegerea unor cuvinte repetate și corectitudinea formelor gramaticale."
         }
       ],
@@ -35480,12 +35991,18 @@
           "answers": [
             "două sute"
           ],
+          "frames": [
+            "Trebuie redus la {} de cuvinte."
+          ],
           "explanation": "Основание в тексте: la două sute"
         },
         {
           "prompt": "Ce eliminase inițial?",
           "answers": [
             "toate exemplele"
+          ],
+          "frames": [
+            "Inițial eliminase {}."
           ],
           "explanation": "Основание в тексте: toate exemplele"
         },
@@ -35502,6 +36019,7 @@
             "la una",
             "o singură bibliotecă"
           ],
+          "format": "short",
           "explanation": "Основание в новом фрагменте: Exemplul păstrat descria o singură bibliotecă, nu toate instituțiile din oraș. Studenta a observat că, după o tăiere grăbită, dispăruse numele locului și rămăsese doar o afirmație generală. A reintrodus limita și a scurtat două expresii introductive care nu adăugau informație. Pentru a verifica sensul, colega a citit numai versiunea redusă și a explicat ce ar concluziona din ea. Când concluzia a devenit mai largă decât dovada, au modificat din nou propoziția. Numărul de cuvinte a fost verificat la final, nu după fiecare schimbare. Astfel, textul a rămas în limita cerută fără să piardă legătura dintre exemplu, argument și rezerva importantă despre generalizare."
         }
       ]
@@ -36988,6 +37506,9 @@
           "answers": [
             "costurile de funcționare"
           ],
+          "frames": [
+            "Primul articol analizează {}."
+          ],
           "explanation": "Основание в тексте: costurile de funcționare"
         },
         {
@@ -36995,12 +37516,18 @@
           "answers": [
             "acces seara"
           ],
+          "frames": [
+            "Al doilea cere {}."
+          ],
           "explanation": "Основание в тексте: acces seara"
         },
         {
           "prompt": "Ce număr lipsește?",
           "answers": [
             "numărul estimat al utilizatorilor"
+          ],
+          "frames": [
+            "Lipsește {}."
           ],
           "explanation": "Основание в тексте: numărul estimat al utilizatorilor"
         },
@@ -37019,12 +37546,18 @@
           "answers": [
             "la șapte"
           ],
+          "frames": [
+            "Muzica ar fi început {}."
+          ],
           "explanation": "Основание в тексте: a început la șapte"
         },
         {
           "prompt": "La ce oră era prea puternică?",
           "answers": [
             "la opt"
+          ],
+          "frames": [
+            "Muzica era prea puternică {}."
           ],
           "explanation": "Основание в тексте: la opt era prea puternică"
         },
@@ -37033,6 +37566,9 @@
           "answers": [
             "o persoană de contact"
           ],
+          "frames": [
+            "Mediatoarea propune {}."
+          ],
           "explanation": "Основание в тексте: o persoană de contact"
         },
         {
@@ -37040,6 +37576,9 @@
           "answers": [
             "după treizeci de minute",
             "după 30 de minute"
+          ],
+          "frames": [
+            "Volumul va fi verificat {}."
           ],
           "explanation": "Основание в новом фрагменте: Una dintre persoane avea un mesaj trimis la șapte și jumătate, dar acesta arăta doar că evenimentul începuse, nu nivelul sunetului în toate camerele. Cealaltă nu făcuse o înregistrare, ci relata experiența din locuința ei. Mediatoarea a păstrat ambele limite și nu a cerut unui singur document să răspundă la toate întrebările. Pentru viitor, persoana de contact va verifica volumul după primele treizeci de minute și va putea primi mesaje de la vecini. Organizatorii au acceptat procedura, fără să recunoască prin aceasta fiecare interpretare a serii trecute. Rezumatul a separat acordul asupra noii măsuri de dezacordurile privind trecutul. Participanții l-au citit și au putut cere corectarea atribuirilor."
         }
@@ -38506,6 +39045,9 @@
           "answers": [
             "trei"
           ],
+          "frames": [
+            "Autorul asistase la {} prezentări."
+          ],
           "explanation": "Основание в тексте: trei prezentări"
         },
         {
@@ -38515,12 +39057,16 @@
             "de acum",
             "din prezent"
           ],
+          "format": "short",
           "explanation": "Основание в тексте: comparația cu versiunea veche"
         },
         {
           "prompt": "Câte capcane notează fiecare?",
           "answers": [
             "două"
+          ],
+          "frames": [
+            "Fiecare notează {} capcane."
           ],
           "explanation": "Основание в тексте: două capcane"
         },
@@ -38529,6 +39075,9 @@
           "answers": [
             "organizarea prezentărilor",
             "organizarea"
+          ],
+          "frames": [
+            "Nu era dovedită {}."
           ],
           "explanation": "Основание в новом фрагменте: Pentru primul exemplu, formatoarea a cerut să fie reconstruite acțiunile: autorul venise la prezentări, ascultase și pusese întrebări. Nu existau informații că ar fi rezervat sala sau pregătit materialele. Traducerea care îi atribuia organizarea îi mărea artificial experiența. În cazul programului, contextul compara o versiune în vigoare cu una anterioară, fără să evalueze importanța lor. Participanții au adăugat lângă fiecare capcană o propoziție din care sensul poate fi dedus. Un coleg a întrebat dacă un dicționar bilingv ar fi suficient. Formatoarea a recomandat și verificarea sensului în explicația românească, mai ales când asemănarea cu o altă limbă face o interpretare să pară evidentă."
         }
@@ -38539,12 +39088,18 @@
           "answers": [
             "să cumpere o carte"
           ],
+          "frames": [
+            "Turista vrea {}."
+          ],
           "explanation": "Основание в тексте: să cumpere o carte"
         },
         {
           "prompt": "Ce loc indicase inițial recepționerul?",
           "answers": [
             "biblioteca"
+          ],
+          "frames": [
+            "Recepționerul indicase inițial {}."
           ],
           "explanation": "Основание в тексте: biblioteca din apropiere"
         },
@@ -38553,12 +39108,18 @@
           "answers": [
             "să mulțumească pentru clarificare"
           ],
+          "frames": [
+            "Scrie mesajul ca {}."
+          ],
           "explanation": "Основание в тексте: să mulțumească pentru clarificare"
         },
         {
           "prompt": "Ce a oferit recepționerul când nu cunoștea programul librăriei?",
           "answers": [
             "numărul de telefon"
+          ],
+          "frames": [
+            "Recepționerul a oferit {}."
           ],
           "explanation": "Основание в новом фрагменте: Recepționerul a desenat pe hartă cele două locuri, pentru ca turista să nu confunde din nou drumul. Biblioteca era lângă parc, iar librăria se afla după intersecție. Turista a repetat că vrea să cumpere cartea și a întrebat până la ce oră este deschis magazinul. Recepționerul nu știa programul actual, așa că i-a arătat numărul de telefon în loc să inventeze un răspuns. În mesajul de mulțumire, ea a descris clarificarea și ajutorul primit. Nu a cerut bani, schimbarea unei reguli sau sancționarea cuiva. Alegerea formulei de încheiere a urmat scopul real al mesajului. Un titlu despre reclamație ar fi anunțat o acțiune pe care textul nu o solicita."
         }
@@ -40020,12 +40581,18 @@
           "answers": [
             "a organiza"
           ],
+          "frames": [
+            "Pornesc de la verbul „{}”."
+          ],
           "explanation": "Основание в тексте: Din a organiza"
         },
         {
           "prompt": "Ce trimisese în fraza neclară un mesaj?",
           "answers": [
             "organizarea"
+          ],
+          "frames": [
+            "În fraza neclară, „{}” trimisese un mesaj."
           ],
           "explanation": "Основание в тексте: organizarea a trimis un mesaj"
         },
@@ -40034,12 +40601,18 @@
           "answers": [
             "persoana responsabilă"
           ],
+          "frames": [
+            "În rescriere numește {}."
+          ],
           "explanation": "Основание в тексте: persoana responsabilă"
         },
         {
           "prompt": "Unde trebuie verificat un derivat nou, pe lângă exemplul de folosire?",
           "answers": [
             "într-un dicționar"
+          ],
+          "frames": [
+            "Derivatul trebuie verificat {}."
           ],
           "explanation": "Основание в новом фрагменте: Profesoara a desenat apoi trei întrebări: ce se face, cine face și cum este rezultatul. Participanții au plasat cuvintele familiei în dreptul întrebării potrivite. Pentru organizare au formulat un proces, pentru organizator au numit o persoană, iar pentru organizat au descris un plan. Un cursant a întrebat dacă orice verb primește automat aceleași sufixe. Profesoara a cerut verificarea cuvântului real într-un dicționar și într-un exemplu de folosire. Recunoașterea unei familii ajută înțelegerea, dar nu garantează că un derivat inventat există sau înseamnă ceea ce presupunem. Fiecare și-a refăcut apoi propoziția, păstrând sensul dorit și alegând o structură în care partea de vorbire are locul potrivit."
         }
@@ -40050,12 +40623,18 @@
           "answers": [
             "fișierul"
           ],
+          "frames": [
+            "{} nu poate fi deschis."
+          ],
           "explanation": "Основание в тексте: fișierul nu poate fi deschis"
         },
         {
           "prompt": "Ce distincție cere testerul?",
           "answers": [
             "utilitate și utilizabilitate"
+          ],
+          "frames": [
+            "Testerul cere să se facă distincția între {}."
           ],
           "explanation": "Основание в тексте: utilitatea informației ... posibilitatea folosirii"
         },
@@ -40064,6 +40643,9 @@
           "answers": [
             "îl convertește"
           ],
+          "frames": [
+            "Echipa {}."
+          ],
           "explanation": "Основание в тексте: convertește fișierul"
         },
         {
@@ -40071,6 +40653,9 @@
           "answers": [
             "două",
             "2"
+          ],
+          "frames": [
+            "Testerul încercase să deschidă fișierul în {} programe."
           ],
           "explanation": "Основание в новом фрагменте: Testerul a încercat mai întâi două programe folosite în mod obișnuit de clienți. Fișierul se deschidea numai în aplicația internă a echipei, deci problema nu putea fi rezumată ca lipsă de pricepere a utilizatorului. După conversie, alt coleg a verificat dacă toate coloanele și semnele românești sunt păstrate. Un format ușor de deschis nu este suficient dacă pierde informații. Echipa a publicat două variante și a explicat pentru ce tip de folosire este potrivită fiecare. În nota despre modificări a numit atât eroarea inițială, cât și verificarea efectuată. Termenii despre utilitate au rămas legați de conținut, iar cei despre utilizare au fost raportați la format și acces."
         }
@@ -41513,12 +42098,18 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "{} cifre rămăseseră din versiunea veche."
+          ],
           "explanation": "Основание в тексте: două cifre"
         },
         {
           "prompt": "Ce fusese respectat?",
           "answers": [
             "termenul"
+          ],
+          "frames": [
+            "Fusese respectat {}."
           ],
           "explanation": "Основание в тексте: termenul a fost respectat"
         },
@@ -41534,6 +42125,9 @@
           "answers": [
             "cu sursa"
           ],
+          "frames": [
+            "Cifrele vor fi comparate {}."
+          ],
           "explanation": "Основание в новом фрагменте: Pentru verificarea suplimentară, colegul a propus ca o a doua persoană să compare cifrele cu sursa, nu doar cu tabelul din raport. Managerul a acceptat și a precizat că sarcina va fi planificată înaintea termenului, nu adăugată în ultimele minute. Au discutat și contribuția autorului: el observase singur o altă eroare și o corectase la timp. Această informație a rămas în feedback alături de problema concretă. Nu era necesar să transforme un episod într-o descriere permanentă a atenției unei persoane. La următoarea livrare vor verifica dacă noul pas a fost folosit și dacă a detectat neconcordanțe. Astfel, expresia a ține cont de observații se leagă de o acțiune observabilă, nu de o promisiune generală."
         }
       ],
@@ -41543,12 +42137,18 @@
           "answers": [
             "doi"
           ],
+          "frames": [
+            "Negociase cu {} parteneri."
+          ],
           "explanation": "Основание в тексте: doi parteneri"
         },
         {
           "prompt": "Ce negociase?",
           "answers": [
             "un calendar"
+          ],
+          "frames": [
+            "Negociase {}."
           ],
           "explanation": "Основание в тексте: un calendar"
         },
@@ -41563,6 +42163,9 @@
           "prompt": "Cum confirmaseră partenerii calendarul?",
           "answers": [
             "în scris"
+          ],
+          "frames": [
+            "Partenerii confirmaseră calendarul {}."
           ],
           "explanation": "Основание в новом фрагменте: Mentorul a continuat cu o întrebare despre acordul obținut. Candidata a explicat că unul dintre parteneri putea livra mai devreme, iar celălalt avea nevoie de încă două zile. Ea propusese o ordine a etapelor care permitea începerea unei părți a lucrării fără a ascunde întârzierea celeilalte. Partenerii confirmaseră calendarul în scris. Când a numit responsabilitatea proprie, candidata a separat propunerea făcută de ea de verificările realizate de colegi. Mentorul a recomandat păstrarea acestei distincții în răspunsul oral. O formulare simplă despre negocierea termenelor arăta mai mult decât un șir de adjective precum flexibilă sau excepțională, pentru că interlocutorul putea cere detalii și compara explicația cu faptele descrise."
         }
@@ -42997,6 +43600,9 @@
           "answers": [
             "două minute"
           ],
+          "frames": [
+            "Media a scăzut cu {}."
+          ],
           "explanation": "Основание в тексте: două minute"
         },
         {
@@ -43004,12 +43610,18 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "Vor mai compara {} săptămâni."
+          ],
           "explanation": "Основание в тексте: încă două săptămâni"
         },
         {
           "prompt": "Ce număr au adăugat în tabel pentru fiecare zi?",
           "answers": [
             "numărul de vizitatori"
+          ],
+          "frames": [
+            "Au adăugat {}."
           ],
           "explanation": "Основание в новом фрагменте: În tabelul revizuit au adăugat și numărul de vizitatori din fiecare zi, nu doar media timpului. Au observat că într-o zi existase o întrerupere tehnică, iar într-o alta lucrase un angajat în plus. Niciunul dintre aceste cazuri nu a fost șters pentru a obține o concluzie mai frumoasă. Raportul le prezintă separat și explică de ce comparația este încă limitată. Colega a verificat și unitatea de măsură: toate valorile erau în minute, nu unele în secunde și altele în minute. Pentru comunicatul public au păstrat schimbarea de două minute și au eliminat formularea despre dispariția cozilor. Ea ar fi descris un rezultat mai puternic decât cel observat."
         }
@@ -43020,6 +43632,9 @@
           "answers": [
             "zece"
           ],
+          "frames": [
+            "Sunt {} persoane în plus."
+          ],
           "explanation": "Основание в тексте: zece persoane în plus"
         },
         {
@@ -43028,12 +43643,18 @@
             "cincizeci la sută",
             "50%"
           ],
+          "frames": [
+            "Creșterea relativă este de {}."
+          ],
           "explanation": "Основание в тексте: cincizeci la sută"
         },
         {
           "prompt": "Pe cine vor întreba?",
           "answers": [
             "participanții"
+          ],
+          "frames": [
+            "{} vor fi întrebați."
           ],
           "explanation": "Основание в тексте: să întrebe participanții"
         },
@@ -43043,6 +43664,7 @@
             "participarea s-a dublat",
             "s-a dublat"
           ],
+          "format": "short",
           "explanation": "Основание в новом фрагменте: În chestionar, participanții puteau alege mai multe motive și aveau un spațiu pentru alt răspuns. Trezoriera a insistat să nu întrebe doar dacă noul program le place, fiindcă o apreciere pozitivă nu dovedește că programul i-a făcut să vină. Vor compara răspunsurile cu datele întâlnirilor și cu temele anunțate. O persoană a propus să publice imediat titlul participarea s-a dublat. Grupul a verificat calculul și l-a respins: trecerea de la douăzeci la treizeci nu este o dublare. În anunț vor apărea atât numerele absolute, cât și procentul, împreună cu perioada. Explicațiile oferite de participanți vor fi prezentate ca răspunsuri la chestionar, nu ca demonstrație definitivă a unei singure cauze."
         }
       ]
@@ -44365,12 +44987,18 @@
           "answers": [
             "aproape fără dialog"
           ],
+          "frames": [
+            "Povestea este spusă {}."
+          ],
           "explanation": "Основание в тексте: aproape fără dialog"
         },
         {
           "prompt": "Unde se petrece secvența discutată?",
           "answers": [
             "în gară"
+          ],
+          "frames": [
+            "Secvența se petrece {}."
           ],
           "explanation": "Основание в тексте: din gară"
         },
@@ -44379,12 +45007,18 @@
           "answers": [
             "rapidă"
           ],
+          "frames": [
+            "Unii spectatori caută o acțiune {}."
+          ],
           "explanation": "Основание в тексте: o acțiune rapidă"
         },
         {
           "prompt": "Ce obiect strângea personajul în scena reluată?",
           "answers": [
             "o scrisoare"
+          ],
+          "frames": [
+            "Personajul strângea {}."
           ],
           "explanation": "Основание в новом фрагменте: Moderatoarea a redat încă o dată scena din gară, fără să ofere înainte o interpretare. Spectatorul nemulțumit a arătat durata așteptării, iar celălalt a atras atenția asupra mâinii personajului, care strângea treptat o scrisoare. Această observație nu obliga primul spectator să își schimbe preferința, dar îi oferea un detaliu pe care nu îl remarcase. În recomandare au separat descrierea formei de apreciere: puține dialoguri este o trăsătură observabilă, prea lent rămâne o judecată legată de așteptări. Nu au folosit numărul celor care au apreciat filmul drept dovadă că interpretarea minoritară este greșită. La final, fiecare a formulat o recomandare pentru un anumit tip de public și a numit o limită a propriei lecturi."
         }
@@ -44395,12 +45029,18 @@
           "answers": [
             "perspectiva unui personaj"
           ],
+          "frames": [
+            "Prima recenzie descrie {}."
+          ],
           "explanation": "Основание в тексте: perspectiva unui personaj"
         },
         {
           "prompt": "Ce apreciază a doua?",
           "answers": [
             "cercetarea autorului"
+          ],
+          "frames": [
+            "A doua apreciază {}."
           ],
           "explanation": "Основание в тексте: cercetarea autorului"
         },
@@ -44409,6 +45049,9 @@
           "answers": [
             "un exemplu"
           ],
+          "frames": [
+            "Cititoarea adaugă {} pentru fiecare criteriu."
+          ],
           "explanation": "Основание в тексте: un exemplu pentru fiecare criteriu"
         },
         {
@@ -44416,6 +45059,9 @@
           "answers": [
             "amintirea",
             "propria amintire"
+          ],
+          "frames": [
+            "Naratoarea își schimbă {}."
           ],
           "explanation": "Основание в новом фрагменте: Bibliotecara a cerut să fie citat un pasaj în care naratoarea își schimbă amintirea. Cititoarea a găsit un asemenea fragment, dar a observat că detaliile istorice din jur rămân constante. A putut astfel explica de ce nesiguranța personajului nu dovedește neglijența cercetării. Pentru al doilea criteriu a ales un exemplu despre o dată verificabilă din contextul romanului. Nu a pretins că verificase toate datele cărții. În comparația finală a numit întrebarea la care răspunde fiecare recenzie. Cele două texte puteau fi puse în dialog fără a fi transformate într-o dispută pe care autorii lor nu o formulaseră. Recomandarea a păstrat această distincție între perspectivă narativă și documentare."
         }
@@ -45850,12 +46496,18 @@
           "answers": [
             "o lună"
           ],
+          "frames": [
+            "Testul recomandat durează {}."
+          ],
           "explanation": "Основание в тексте: un test de o lună"
         },
         {
           "prompt": "Ce estimare lipsește?",
           "answers": [
             "numărul de utilizatori seara"
+          ],
+          "frames": [
+            "Nu a fost estimat {}."
           ],
           "explanation": "Основание в тексте: numărului de utilizatori seara"
         },
@@ -45864,12 +46516,18 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "Fiecare alege {} dificultăți."
+          ],
           "explanation": "Основание в тексте: două dificultăți concrete"
         },
         {
           "prompt": "Ce două perioade ale zilei vor fi numărate separat?",
           "answers": [
             "dimineața și seara"
+          ],
+          "frames": [
+            "Vizitele vor fi numărate separat {}."
           ],
           "explanation": "Основание в новом фрагменте: Pentru testul de o lună, grupul a propus să fie numărate separat vizitele de dimineață și cele de seară. Nu toate intrările vor reprezenta utilizatori diferiți, așa că raportul va păstra această limită. Colegul preocupat de buget a întrebat ce se întâmplă dacă participarea este mică în primele zile. Cursanții au explicat că nu ar încheia testul după o singură seară și că ar verifica și modul în care a fost anunțat. Nu au promis că cererea va crește sigur. În autoevaluare, fiecare a legat o dificultate de un moment precis: o referință neclară, un argument fără exemplu sau o întrebare la care nu a răspuns direct. Următoarea sarcină va verifica aceleași mecanisme într-o situație diferită."
         }
@@ -45888,12 +46546,18 @@
           "answers": [
             "două"
           ],
+          "frames": [
+            "În situația nouă sunt {} documente."
+          ],
           "explanation": "Основание в тексте: două documente"
         },
         {
           "prompt": "Ce fel de notă nu îi este suficientă?",
           "answers": [
             "o notă generală"
+          ],
+          "frames": [
+            "Nu îi este suficientă {}."
           ],
           "explanation": "Основание в тексте: nu doar o notă generală"
         },
