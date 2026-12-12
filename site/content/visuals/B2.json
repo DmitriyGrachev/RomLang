@@ -1493,6 +1493,162 @@
     }
   },
   {
+    "id": "V.B2.35",
+    "chapterId": "G.B2.35",
+    "kind": "decision",
+    "section": "depth",
+    "title": "Как рассказать о показе фильма?",
+    "intro": "Выберите вопрос редактора и сравните две возможные подписи к фотографии.",
+    "frames": [
+      {
+        "id": "time",
+        "label": "Время",
+        "caption": "Вечерний показ собирает зрителей.",
+        "nodes": [
+          {
+            "id": "question",
+            "label": "Вопрос",
+            "text": "Что известно о времени?",
+            "lang": "ru",
+            "note": "Посмотрите, что отсчитывает автор.",
+            "tone": "neutral"
+          },
+          {
+            "id": "first",
+            "label": "Период",
+            "text": "În decursul serii au venit o sută de oameni.",
+            "lang": "ro",
+            "note": "За вечер пришло сто человек.",
+            "tone": "actor"
+          },
+          {
+            "id": "second",
+            "label": "Совпадение",
+            "text": "Odată cu apusul a început filmul.",
+            "lang": "ro",
+            "note": "Фильм начался на закате.",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "question",
+            "to": "first",
+            "label": "Период"
+          },
+          {
+            "from": "question",
+            "to": "second",
+            "label": "Совпадение"
+          }
+        ],
+        "explanation": "Форма serii очерчивает интервал подсчёта, а apusul задаёт момент начала сеанса."
+      },
+      {
+        "id": "reason",
+        "label": "Решение",
+        "caption": "Организаторы включили субтитры.",
+        "nodes": [
+          {
+            "id": "question",
+            "label": "Вопрос",
+            "text": "Что объясняет редактор?",
+            "lang": "ru",
+            "note": "Вспомните, о чём просили зрители.",
+            "tone": "neutral"
+          },
+          {
+            "id": "first",
+            "label": "Причина",
+            "text": "Am pus subtitrări ca urmare a solicitărilor.",
+            "lang": "ro",
+            "note": "Субтитры добавили по просьбам зрителей.",
+            "tone": "actor"
+          },
+          {
+            "id": "second",
+            "label": "Цель",
+            "text": "Am pus subtitrări ca toți să înțeleagă filmul.",
+            "lang": "ro",
+            "note": "Хотели, чтобы все поняли фильм.",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "question",
+            "to": "first",
+            "label": "Причина"
+          },
+          {
+            "from": "question",
+            "to": "second",
+            "label": "Цель"
+          }
+        ],
+        "explanation": "Просьбы уже повлияли на решение. Чтобы узнать, все ли поняли фильм, придётся спросить зрителей."
+      },
+      {
+        "id": "rule",
+        "label": "Правила",
+        "caption": "Открывается запасной зал.",
+        "nodes": [
+          {
+            "id": "question",
+            "label": "Вопрос",
+            "text": "От чего зависит вход?",
+            "lang": "ru",
+            "note": "Сравните погоду и действие гостя.",
+            "tone": "neutral"
+          },
+          {
+            "id": "first",
+            "label": "Ситуация",
+            "text": "În caz de ploaie, intrăm în sală.",
+            "lang": "ro",
+            "note": "При дожде мы переходим в зал.",
+            "tone": "actor"
+          },
+          {
+            "id": "second",
+            "label": "Требование",
+            "text": "Intrăm cu condiția să arătăm biletele.",
+            "lang": "ro",
+            "note": "Для входа мы обязаны показать билеты.",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "question",
+            "to": "first",
+            "label": "Ситуация"
+          },
+          {
+            "from": "question",
+            "to": "second",
+            "label": "Требование"
+          }
+        ],
+        "explanation": "После de названо возможное событие. После să глагол arătăm указывает, что именно наша группа должна сделать у входа."
+      }
+    ],
+    "takeaway": "Сначала выберите смысл сообщения, затем проверьте падеж названия события или лицо глагола.",
+    "caution": "Совпадение начала фильма с закатом само по себе не объясняет решения организаторов.",
+    "sourceIds": [
+      "ubb-b2",
+      "doom",
+      "essential-grammar"
+    ],
+    "check": {
+      "prompt": "Зрители могут войти, только если сохранят билеты. Поставьте a păstra в нужную форму. Spectatorii pot intra cu condiția să ___ biletele.",
+      "answers": [
+        "păstreze"
+      ],
+      "why": "Условие касается зрителей. После să нужна форма третьего лица множественного числа păstreze."
+    }
+  },
+  {
     "id": "V.B2.13",
     "chapterId": "G.B2.13",
     "kind": "comparison",

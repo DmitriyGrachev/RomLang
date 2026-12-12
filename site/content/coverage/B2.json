@@ -428,6 +428,39 @@
     },
     "transferPrompt": "Propuneți o excursie dependentă de vreme și acceptați rezervarea numai dacă prețul include transportul. Marcați cele două condiții."
   },
+  "G.B2.35.o1": {
+    "section": "formation",
+    "example": "În decursul unei săptămâni, am primit trei oferte.",
+    "genre": "Сводка спортивного клуба",
+    "transferPrompt": "За апрель клуб получил сорок заявок. Приём начался одновременно с открытием нового бассейна. Передайте оба факта одной заметкой, сохранив различие между периодом и моментом.",
+    "source": {
+      "title": "D. Cojocaru · Romanian Grammar, § 6.2.2",
+      "url": "https://www.lafrikitiva.com/wp-content/uploads/2024/09/stand_alone_romanian.pdf#search=6.2.2",
+      "note": "Предлоги, требующие родительного падежа."
+    }
+  },
+  "G.B2.35.o2": {
+    "section": "usage",
+    "example": "Ca urmare a furtunii, parcul a fost închis.",
+    "genre": "Уведомление пассажирам",
+    "transferPrompt": "Повреждение моста привело к изменению маршрута. Перевозчик поставил указатели, чтобы пассажиры нашли новую остановку. Назовите причину именной группой и явно укажите исполнителя в части цели.",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 90 · Cauză și consecință; Scop",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=90",
+      "note": "Языковые средства причины, следствия и цели."
+    }
+  },
+  "G.B2.35.o3": {
+    "section": "contrasts",
+    "example": "În caz de ploaie, concertul se mută în sală.",
+    "genre": "Правила выдачи инструментов",
+    "transferPrompt": "При поломке инструмента посетитель звонит мастеру. Мастер выдаёт замену только при условии, что посетитель вернёт повреждённый инструмент. Превратите эти сведения в краткое правило и обращение к посетителю.",
+    "source": {
+      "title": "UBB · Descrierea minimală, p. 90 · Ipoteza",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=90",
+      "note": "Выражение условия и гипотезы."
+    }
+  },
   "G.B2.13.o1": {
     "section": "contrasts",
     "example": "Chiar dacă va ploua, plecăm.",
