@@ -107,7 +107,12 @@ const expected = JSON.parse('{"wordReview":{"due":"2026-05-30T12:00:00.000Z","st
 test('a fixed history replays into the same snapshot and due dates', () => {
   const actual = replayView(fixedHistory());
   if (process.env.PRINT_GOLDEN) console.log(JSON.stringify(actual));
-  assert.deepEqual(actual, expected);
+  // The due control is an alternative for the same objective. All captured
+  // dates, including the nominal date of the delayed check, stay unchanged.
+  const withAlternative = structuredClone(expected);
+  const checks = withAlternative.objective[0][0].checks;
+  checks.push({...checks[0], mode: 'control'});
+  assert.deepEqual(actual, withAlternative);
 });
 
 test('the word ladder from scheduleWordPractice is unchanged', () => {

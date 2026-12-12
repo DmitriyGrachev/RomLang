@@ -1,5 +1,5 @@
 import {DEEP_VERSION} from './deep-grading.ts';
-import {checkRole, compareContacts, effectiveAttempts, familiarWait, retentionSchedule} from './retention-schedule.ts';
+import {checkReadyAt, compareContacts, effectiveAttempts, familiarWait, firstFamilyReady, retentionSchedule} from './retention-schedule.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
 
 type ObjectiveChapter = {id: string; objectives: readonly Pick<DeepChapter['objectives'][number], 'id' | 'label'>[]};
@@ -11,15 +11,24 @@ type Progress = ReturnType<typeof retentionSchedule>;
 function chapterHistory(history: readonly StudyEvidence[], chapterId: string, chapter?: Partial<CheckChapter>) {
   const unique = new Map<string, StudyEvidence>();
   const families = new Map(chapter?.exercises?.map(e => [e.id, e.familyId]));
+  const delayed = new Map<string, string[]>();
+  for (const item of chapter?.exercises ?? []) {
+    if (item.mode !== 'retention') continue;
+    const goal = delayed.get(item.objectiveId) ?? [];
+    goal.push(item.familyId);
+    delayed.set(item.objectiveId, goal);
+  }
   for (const e of history) {
     if (e.chapterId !== chapterId) continue;
-    if (e.action === 'attempt' && e.chapterVersion === DEEP_VERSION) {
-      if (e.exerciseId && e.familyId) families.set(e.exerciseId, e.familyId);
-    } else if (e.action !== 'help') continue;
+    if (e.action !== 'help' && e.action !== 'attempt') continue;
     unique.set(e.id, e);
   }
   const contacts = [...unique.values()].sort(compareContacts);
-  const {attempts, last} = effectiveAttempts(contacts, families);
+  // Recover the family of an old hint even if its target has since been retired.
+  for (const e of contacts) {
+    if (e.exerciseId && e.familyId && !families.has(e.exerciseId)) families.set(e.exerciseId, e.familyId);
+  }
+  const {attempts, last, delayedAt} = effectiveAttempts(contacts, families, delayed);
   const byGoal = new Map<string, StudyEvidence[]>();
   for (const e of attempts) {
     if (!e.objectiveId) continue;
@@ -27,14 +36,14 @@ function chapterHistory(history: readonly StudyEvidence[], chapterId: string, ch
     goal.push(e);
     byGoal.set(e.objectiveId, goal);
   }
-  return {contacts, byGoal, last};
+  return {contacts, byGoal, last, delayed, delayedAt};
 }
 
 export function objectiveProgress(chapter: ObjectiveChapter & Partial<CheckChapter>, history: readonly StudyEvidence[]) {
-  const {byGoal} = chapterHistory(history, chapter.id, chapter);
+  const {byGoal, delayedAt} = chapterHistory(history, chapter.id, chapter);
   return chapter.objectives.map(o => {
     const all = byGoal.get(o.id) ?? [];
-    const {independent, retained, accuracy, eligible} = retentionSchedule(all);
+    const {independent, retained, accuracy, eligible} = retentionSchedule(all, undefined, false, delayedAt);
     const assisted = all.some(e => e.assisted && e.status === 'correct');
     return {id: o.id, label: o.label, attempts: all.length, assisted, independent, retained, accuracy, evidence: eligible};
   });
@@ -42,7 +51,9 @@ export function objectiveProgress(chapter: ObjectiveChapter & Partial<CheckChapt
 
 type Family = Pick<DeepExercise, 'id' | 'familyId'>;
 export function familiarCheckAt(item: Family, history: readonly StudyEvidence[], historical = false) {
-  const attempts = history.filter(e => e.chapterVersion === DEEP_VERSION && e.action === 'attempt' && e.familyId === item.familyId);
+  const attempts = history.filter(e => e.action === 'attempt' && (historical
+    ? e.chapterVersion === DEEP_VERSION && e.familyId === item.familyId
+    : e.familyId === item.familyId || e.exerciseId === item.id));
   if (historical && !attempts.length) return;
   const targets = new Set([item.id]);
   if (!historical) for (const e of attempts) if (e.exerciseId) targets.add(e.exerciseId);
@@ -57,15 +68,18 @@ function objectiveAccess<T extends CheckItem>(
   id: string, projection: Projection, chapter?: {exercises: readonly T[]}, now?: number, historical = false,
 ) {
   const items = projection.byGoal.get(id) ?? [];
-  const progress = retentionSchedule(items, now, historical);
+  const progress = retentionSchedule(items, now, historical, projection.delayedAt);
+  const firstDelayed = firstFamilyReady(projection.delayed.get(id), projection.last);
   const exercises = chapter?.exercises.filter(e => e.objectiveId === id) ?? [];
   const availability = (item: T) => {
     const last = projection.last.get(item.familyId);
     const familiarAt = historical ? familiarCheckAt(item, projection.contacts, true)
       : last === undefined ? undefined : last + familiarWait;
-    const role = checkRole(item.mode, now ?? Infinity, progress.readyAt, progress.independent,
-      familiarAt === undefined || familiarAt <= (now ?? Infinity));
-    return {item, familiarAt, role};
+    const readyAt = checkReadyAt(item.mode, progress.eligible.at(-1), progress.independent,
+      progress.readyAt, firstDelayed, item.mode === 'practice' ? undefined : familiarAt);
+    const role = item.mode !== 'practice' && readyAt !== undefined && readyAt <= (now ?? Infinity)
+      ? 'evidence' as const : 'training' as const;
+    return {item, familiarAt, readyAt, role};
   };
   const checks = exercises.filter(e => e.mode !== 'practice').map(availability);
   const byMode = (mode: string) => checks.filter(c => c.item.mode === mode);
@@ -74,7 +88,7 @@ function objectiveAccess<T extends CheckItem>(
   let review = nominal;
   let retentionFallback: Progress['review'];
   if (nominal && chapter) {
-    const first = firstTime(nominal.mode);
+    const first = !historical && nominal.mode === 'retention' ? firstDelayed : firstTime(nominal.mode);
     review = first === Infinity ? undefined : {...nominal, at: Math.max(nominal.at, first)};
     if (review?.mode === 'control' && first !== -Infinity && progress.readyAt !== undefined) {
       const delayed = firstTime('retention');
@@ -91,14 +105,16 @@ export function objectiveReviewSchedules(
   const projection = chapterHistory(history, chapter.id, chapter);
   return chapter.objectives.flatMap(({id}) => {
     if (!projection.byGoal.has(id)) return [];
-    const {progress, review, retentionFallback} = objectiveAccess(id, projection, chapter, now, historical);
+    const {progress, review, retentionFallback, checks} = objectiveAccess(id, projection, chapter, now, historical);
     if (!review) return [];
+    const controlAlternative = review.mode === 'retention' && checks.some(check =>
+      check.item.mode === 'control' && check.role === 'evidence');
     return [{
       id, review, retentionFallback,
       failed: progress.eligible.at(-1) === progress.lastFailed && progress.lastFailed !== undefined,
       maintenanceAnchor: progress.maintenanceAnchor,
       evidence: progress.eligible,
-      ...(!historical && {nominal: progress.review, retentionDue: progress.readyAt}),
+      ...(!historical && {nominal: progress.review, retentionDue: progress.readyAt, controlAlternative}),
     }];
   });
 }
@@ -129,11 +145,21 @@ export function retentionReadyAt(chapterId: string, objectiveId: string, history
 
 export function retentionAccess(chapter: DeepChapter, item: DeepExercise, history: readonly StudyEvidence[], now: number, explicitHelp = false) {
   const access = objectiveAccess(item.objectiveId, chapterHistory(history, chapter.id, chapter), chapter, now);
-  const {familiarAt, role} = access.availability(item);
-  const due = access.review?.mode === 'retention' ? access.review.at : access.progress.readyAt;
-  const readyAt = due === undefined || item.mode === 'practice' ? due : Math.max(due, familiarAt ?? due);
+  const {familiarAt, readyAt, role} = access.availability(item);
   const available = item.mode === 'practice' ? readyAt !== undefined && readyAt <= now : !explicitHelp && role === 'evidence';
   return {readyAt, familiarAt, available, role: explicitHelp ? 'training' : role, retained: access.progress.retained};
+}
+
+export function controlSeries(chapter: DeepChapter, history: readonly StudyEvidence[], now = Date.now()) {
+  const projection = chapterHistory(history, chapter.id, chapter);
+  const ranks = new Map<string, number>();
+  for (const {id} of chapter.objectives) {
+    const {checks} = objectiveAccess(id, projection, chapter, now);
+    for (const {item, role, familiarAt} of checks) {
+      ranks.set(item.id, role !== 'evidence' ? 2 : familiarAt === undefined ? 0 : 1);
+    }
+  }
+  return chapter.exercises.filter(item => item.mode === 'control').sort((a,b) => ranks.get(a.id)! - ranks.get(b.id)!);
 }
 
 export function retentionSeries(chapter: DeepChapter, history: readonly StudyEvidence[], now = Date.now(), historical = false) {

@@ -24,20 +24,22 @@ const current = {
     progress.studyReviewMode(id, history, now, chapter, true),
   chapterCheckTarget: (id: string, history: StudyEvidence[], now: number, chapter: DeepChapter) =>
     navigation.chapterCheckTarget(id, history, now, chapter, true),
+  chapterDisplayStatus: (chapter: DeepChapter, history: StudyEvidence[]) =>
+    navigation.chapterDisplayStatus(chapter, history, true),
   objectiveQueueSchedules: (chapters: typeof deepChapterMap, history: StudyEvidence[], now: number) =>
     queue.objectiveQueueSchedules(chapters, history, now, true),
   objectiveSource: queue.historicalObjectiveSource,
 };
 const jan = (day: number) => Date.UTC(2026, 0, 1, 10) + Math.round((day - 1) * 86_400_000);
-type Entry = [day: number, item: DeepExercise, kind?: 'wrong' | 'help' | 'assisted'];
+type Entry = [day: number, item: DeepExercise, kind?: 'wrong' | 'help' | 'assisted', answer?: string];
 
 function journal(chapter: DeepChapter, entries: Entry[]) {
   const study: StudyEvidence[] = [];
-  for (const [day, item, kind] of entries) {
+  for (const [day, item, kind, answer] of entries) {
     const at = new Date(jan(day)).toISOString();
     const action = kind === 'help' ? {action: 'help', targetId: item.id} : {
       action: 'attempt', exerciseId: item.id, assisted: kind === 'assisted',
-      answer: kind === 'wrong' ? 'eroare' : item.answers[0],
+      answer: answer ?? (kind === 'wrong' ? 'eroare' : item.answers[0]),
     };
     const payload = base.validateStudyPayload({chapterId: chapter.id, ...action}, deepChapterMap, study, at, () => undefined);
     assert.ok(!('schedulePolicy' in payload));
@@ -74,6 +76,26 @@ function compare(chapter: DeepChapter, entries: Entry[], day: number) {
   }
   return actual;
 }
+
+test('P3-7: historical status follows the old clock, live access admits a spaced family without changing credit', () => {
+  const chapter = deepChapterMap.get('G.A0.01')!;
+  const item = (suffix: string) => chapter.exercises.find(exercise => exercise.id === chapter.id + '.' + suffix)!;
+  const entries: Entry[] = [
+    [1, item('control.01')], [2, item('retention.01')], [9, item('o1.recovery')],
+    [22, item('control.01')], [23, item('control.02'), 'wrong', 'Ana este acolo.'],
+  ];
+  const historical = compare(chapter, entries, 25);
+  assert.equal(historical.status, 'studying');
+  assert.equal(historical.due, new Date(jan(43)).toISOString());
+  assert.equal(historical.route.id, chapter.id + '~control');
+  assert.deepEqual(historical.items, []);
+  const study = journal(chapter, entries);
+  assert.deepEqual(progress.objectiveProgress(chapter, study), historical.goals);
+  assert.equal(navigation.chapterDisplayStatus(chapter, study), 'pending-delayed-check');
+  assert.equal(navigation.chapterCheckTarget(chapter.id, study, jan(25), chapter).id, chapter.id + '~retention');
+  assert.equal(progress.nextStudyReview(chapter.id, study, chapter, jan(25)), new Date(jan(23)).toISOString());
+  assert.equal(progress.retentionSeries(chapter, study, jan(25))[0].id, item('retention.01').id);
+});
 
 test('P1-1: policy 1 retains the original admission after a later control failure', () => {
   const chapter = deepChapterMap.get('G.B2.26')!;

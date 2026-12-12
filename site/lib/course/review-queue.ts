@@ -109,8 +109,9 @@ function creditablePractice(
   now: number, accountScope: string | null, historical: boolean,
 ) {
   const route = `${chapter.id}~${mode}~${id}`;
-  const draft = historical && mode === 'retention'
-    ? {mode, index: 0, ids: retentionSeries(chapter, history, now, true).filter(e => e.objectiveId === id).map(e => e.id),
+  const draft = historical
+    ? {mode, index: 0, ids: (mode === 'retention' ? retentionSeries(chapter, history, now, true)
+      : chapter.exercises.filter(item => item.mode === 'control')).filter(e => e.objectiveId === id).map(e => e.id),
       receipt: '', answer: '', help: false, wordHelp: false, retrying: false}
     : readPracticeDraft(accountScope, route, chapter, mode, history, id, now);
   const exerciseId = draft.ids[draft.index];
@@ -192,6 +193,9 @@ export function objectiveQueueSchedules<T extends ScheduleChapter>(
         const access = check.mode === review.mode ? review : retentionFallback;
         if (access && access.at > Date.parse(check.due)) check.availableAt = new Date(access.at).toISOString();
       }
+      // One mandatory item per objective. A control accompanying an open
+      // delayed check is an alternative on the same clock, never a second debt.
+      if (schedule.controlAlternative && checks.length) checks.push({...checks[0], mode: 'control'});
       return {id, checks, lastCheck: evidence.at(-1)?.at};
     });
     return [{chapter, history, goals}];

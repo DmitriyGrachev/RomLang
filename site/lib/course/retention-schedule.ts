@@ -1,5 +1,6 @@
 import {bucharestDay, DAILY_STUDY_TIME_ZONE, shiftCalendarDay} from './daily-event.ts';
 import type {StudyEvidence} from './deep-types.ts';
+import {DEEP_VERSION} from './deep-grading.ts';
 import {
   DAY_MS, FAMILIAR_CHECK_DAYS, MAINTENANCE_STEPS_DAYS, OBJECTIVE_RETENTION_READY_DAYS, OBJECTIVE_RETRY_DAYS,
   objectiveIntervalDays,
@@ -33,24 +34,35 @@ export function compareContacts(a: StudyEvidence, b: StudyEvidence) {
 }
 
 /** Project receipts without mutating the journal or regrading an answer. */
-export function effectiveAttempts(contacts: readonly StudyEvidence[], families: ReadonlyMap<string, string>) {
+export function effectiveAttempts(
+  contacts: readonly StudyEvidence[], families: ReadonlyMap<string, string>,
+  delayed: ReadonlyMap<string, string[]>,
+) {
   const last = new Map<string, number>();
+  const delayedAt = new Map<string, number>();
   const hints = new Map<string, Set<string>>();
   const attempts: StudyEvidence[] = [];
   for (const e of contacts) {
-    const family = e.action === 'help' ? families.get(e.targetId!) : e.familyId;
+    const target = e.action === 'help' ? e.targetId : e.exerciseId;
+    const family = families.get(target!) ?? e.familyId;
     if (!family) continue;
     const at = Date.parse(e.at);
+    // Admission must use the contacts before this attempt, including hints.
+    if (e.mode === 'control') {
+      delayedAt.set(e.id, firstFamilyReady(delayed.get(e.objectiveId!), last));
+    }
     const previous = last.get(family);
     const spaced = previous !== undefined && at - previous >= familiarWait;
     if (spaced) hints.delete(family);
     last.set(family, at);
+    if (e.familyId && e.familyId !== family) last.set(e.familyId, at);
     if (e.action === 'help') {
       const targets = hints.get(family) ?? new Set<string>();
       targets.add(e.targetId!);
       hints.set(family, targets);
       continue;
     }
+    if (e.chapterVersion !== DEEP_VERSION) continue;
     if ((e.schedulePolicy ?? 1) < 2) {
       attempts.push(e);
       continue;
@@ -67,19 +79,25 @@ export function effectiveAttempts(contacts: readonly StudyEvidence[], families: 
       attempts.push(projected);
     }
   }
-  return {attempts, last};
+  return {attempts, last, delayedAt};
 }
 
-/** The first independent control series can establish a baseline immediately.
- * Once established, neither another control nor a retention task can bypass
- * the deadline. A failed check opens recovery immediately. */
-export function checkRole(
-  mode: string | undefined, at: number, readyAt: number | undefined, independent: boolean,
-  eligible: boolean,
+export function firstFamilyReady(families: readonly string[] | undefined, last: ReadonlyMap<string, number>) {
+  if (!families) return -Infinity;
+  return Math.min(...families.map(family => (last.get(family) ?? -Infinity) + familiarWait));
+}
+
+/** Initial controls and control retries form an open series. In the delayed
+ * phase a control can only accompany an available delayed check. */
+export function checkReadyAt(
+  mode: string, last: StudyEvidence | undefined, independent: boolean,
+  readyAt: number | undefined, firstDelayed: number, familiarAt = -Infinity,
 ) {
-  const due = mode === 'retention' ? readyAt !== undefined && at >= readyAt
-    : mode === 'control' && (!independent || readyAt === undefined || at >= readyAt);
-  return due && eligible ? 'evidence' : 'training';
+  if (mode === 'control' && !independent && (!last || last.mode === 'control')) {
+    return Math.max(last ? Date.parse(last.at) : -Infinity, familiarAt);
+  }
+  if (readyAt === undefined) return;
+  return Math.max(readyAt, firstDelayed, familiarAt);
 }
 
 type ScheduleState = {
@@ -135,7 +153,9 @@ function applyCheck(state: ScheduleState, e: StudyEvidence, at: number, legacy: 
 
 /** One objective in event time. Every credited legacy transition restores its
  * original state. Contacts in between still affect subsequent policy-2 attempts. */
-export function retentionSchedule(items: readonly StudyEvidence[], now?: number, historical = false) {
+export function retentionSchedule(
+  items: readonly StudyEvidence[], now?: number, historical = false, delayedAt?: ReadonlyMap<string, number>,
+) {
   const legacySeen = new Set<string>();
   const frozen: ScheduleState = {
     independent: false, retained: false, achieved: false, days: new Set(), legacyDays: new Set(),
@@ -154,7 +174,9 @@ export function retentionSchedule(items: readonly StudyEvidence[], now?: number,
       if (e.mode === 'retention' && (frozen.baselineDue === undefined || at < frozen.baselineDue)) continue;
       state = frozen;
     } else {
-      if (checkRole(e.mode, at, state.readyAt, state.independent, !!(e.novel || e.reassessment)) !== 'evidence') continue;
+      if (e.intent === 'training' || !(e.novel || e.reassessment)) continue;
+      const due = checkReadyAt(e.mode, eligible.at(-1), state.independent, state.readyAt, delayedAt?.get(e.id) ?? -Infinity);
+      if (due === undefined || at < due) continue;
       if (state === frozen) state = {...frozen, days: new Set(frozen.days), legacyDays: new Set(frozen.legacyDays)};
     }
     eligible.push(e);
@@ -166,7 +188,7 @@ export function retentionSchedule(items: readonly StudyEvidence[], now?: number,
   const last = eligible.at(-1);
   let review: {at: number; mode: 'control' | 'retention'} | undefined;
   if (!last) {
-    const practice = items.find(e => e.mode === 'practice' && !e.assisted && e.status !== 'pending');
+    const practice = items.find(e => e.mode === 'practice' && e.intent !== 'training' && !e.assisted && e.status !== 'pending');
     if (practice) review = {at: Date.parse(practice.at) + (practice.status === 'correct' ? DAY_MS : 0), mode: 'control'};
   } else if (last.status !== 'correct') {
     // A recorded failure can be seconds ahead of the local clock. Make its

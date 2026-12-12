@@ -59,10 +59,15 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   // An offline answer can reach the server after a later attempt or hint.
   const submittedAt = Date.parse(at);
   const contacts = exercise.mode === 'practice' ? prior : prior.filter(e => Date.parse(e.at) <= submittedAt);
-  const checks=contacts.filter(e=>e.chapterVersion===chapterVersion&&e.familyId===exercise.familyId&&e.action==='attempt');
-  const lastExposure=contacts.filter(e=>e.chapterVersion===chapterVersion&&((e.action==='attempt'&&e.familyId===exercise.familyId)||(e.action==='help'&&e.targetId===exercise.id)));
+  const targets = new Set(chapter.exercises.filter(item => item.familyId === exercise.familyId).map(item => item.id));
+  for (const e of contacts) {
+    if (e.familyId === exercise.familyId && e.exerciseId) targets.add(e.exerciseId);
+  }
+  const lastExposure = contacts.filter(e => e.action === 'attempt'
+    ? e.familyId === exercise.familyId || targets.has(e.exerciseId!)
+    : e.action === 'help' && targets.has(e.targetId!));
   // A familiar task can support a spaced recheck only after three weeks without seeing it.
-  const reassessment = replay ? p.reassessment === true : exercise.mode !== 'practice' && checks.length > 0
+  const reassessment = replay ? p.reassessment === true : exercise.mode !== 'practice' && lastExposure.length > 0
     && lastExposure.every(e => submittedAt - Date.parse(e.at) >= FAMILIAR_CHECK_DAYS * DAY_MS);
   const schedulePolicy = replay ? p.schedulePolicy : SCHEDULE_POLICY;
   // A pending receipt can be validated more than once, including after offline sync.
@@ -85,10 +90,11 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
    ...(practiceRevision===undefined?{}:{practiceRevision}),
    ...(schedulePolicy===undefined?{}:{schedulePolicy}),
    ...(explicitHelp===undefined?{}:{explicitHelp}),
+   ...(p.intent==='training'?{intent:'training'}:{}),
    ...((status==='correct'||status==='spelling')&&typeof result.canonical==='string'?{canonical:result.canonical}:{}),
    ...(p.studyIntent==='review'?{studyIntent:'review'}:{}),...(reassessment?{reassessment:true}:{}),
    assisted:p.assisted===true||(!replay&&explicitHelp===true)||(!reassessment&&contacts.some(e=>e.action==='help'&&e.targetId===exercise.id)),
-   novel:replay&&typeof p.novel==='boolean'?p.novel:checks.length===0,status};
+   novel:replay&&typeof p.novel==='boolean'?p.novel:lastExposure.length===0,status};
  }
  if(p.action==='writing'||p.action==='speaking'){
   const answer=readText(p.answer,20000,true);const recordingId=p.recordingId===undefined?undefined:readText(p.recordingId,80,true);
