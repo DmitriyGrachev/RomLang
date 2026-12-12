@@ -17,6 +17,7 @@ import { dueStudyChapters } from '../lib/course/daily-study.ts';
 import { exerciseMap, practiceExerciseMap } from '../lib/course/data.ts';
 import { deepChapterMap, deepChapters } from '../lib/course/deep.ts';
 import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
+import { GRADING_RULES } from '../lib/course/grading-rules.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
 import { endingCardMap } from '../lib/course/ending-practice.ts';
 import { completedChapterCount, courseContinuation } from '../lib/course/next-action.ts';
@@ -183,7 +184,7 @@ test('an advanced mistakes round displays the chapter of the current step', asyn
   });
   const round = startStudySession({ source: 'mistakes', id: 'mistakes~5', size: 5 }, history, accountScope, { chapters, now: startedAt })!;
   assert.deepEqual(round.items.map(item => item.chapterId), ['G.A1.03', 'G.B1.01']);
-  const confirmed = { ...history[0], id: 'confirmed-first', at: new Date(startedAt).toISOString(), status: 'correct' as const };
+  const confirmed = { ...history[0], id: 'confirmed-first', at: new Date(startedAt).toISOString(), status: 'correct' as const, rules: GRADING_RULES };
   const advanced = { ...advanceStudySession(recordStudySessionAttempt(round, confirmed), startedAt), draft: 'draft for B1' };
   history.push(confirmed);
   const input = { ...request(history), accountScope };

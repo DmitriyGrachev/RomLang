@@ -10,7 +10,7 @@ import type {Learning} from './useLearning';
 import {MissingChapter,StudyHeader} from './DeepCourse';
 import AcademicWritingPath from './AcademicWritingPath';
 import AudioRecorder from './AudioRecorder';
-import {draftEditionNote, previousEditionNote, previousWork, workTask, writingDraft, type ChapterEditions} from '../../lib/course/editions';
+import {draftEditionNote, previousEditionNote, previousWork, productiveHelp, workTask, writingDraft, type ChapterEditions} from '../../lib/course/editions';
 import {EditionHistory} from './EditionHistory';
 import {writingAssignment} from '../../lib/course/deep-writing';
 import {speakingTurn} from '../../lib/course/speaking-turn';
@@ -102,6 +102,11 @@ export function WorkRecord({chapter, work, learning, editions, review}: {
   return <>
     {previousWork(chapter, work) && <p className="deep-notice">{previousEditionNote}</p>}
     <p className="workshop-prompt">{task.prompt}</p>
+    {'reply' in task && task.reply && <>
+      <h3>Ответ собеседника</h3>
+      <blockquote lang="ro">{task.reply.text}</blockquote>
+      <p>{task.reply.prompt}</p>
+    </>}
     {'sources' in task && task.sources.length > 0 && <SourceReader sources={task.sources} chapterId={chapter.id}/>}
     {'followUps' in task && <ol>{task.followUps.map((q, i) => <li key={i}>{q}</li>)}</ol>}
     {'plan' in task && <details className="deep-related"><summary>План работы · {task.targetWords.join('–')} слов</summary>
@@ -184,7 +189,7 @@ function ChapterWriting({chapter,initialScenario,learning,navigate}:{chapter:Dee
  const versions=history.filter(e=>e.action==='writing'&&(e.scenario??'main')===scenario);
  const latest=versions.findLast(e=>!previousWork(chapter,e));
  const helpTarget=chapter.id+'.writing.'+scenario;
- const recordedHelp=history.some(e=>e.action==='help'&&e.targetId===helpTarget);
+ const recordedHelp=productiveHelp(chapter,history,'writing',scenario);
  const persistDraft=(value:string,help:boolean)=>{
    setText(value);setAssisted(help);setNotice('');
    try{learning.send('study',{chapterId:chapter.id,action:'draft',skill:'writing',scenario,answer:value,assisted:help});setError('')}
@@ -242,8 +247,10 @@ export function SpeakingStudio({id,learning,navigate}:{id?:string;learning:Learn
    if (turn.phase === 'opening') return;
    const notes = answer.trim() || `Выполнено устное задание. ${interaction?'Было взаимодействие с собеседником.':'Самостоятельное высказывание.'} ${cloudId?'Аудио сохранено в аккаунте.':'Самоотчёт о выполнении.'}`;
    try {
+     const scenario = interaction ? 'transfer' : 'main';
      learning.send('study', {
-       chapterId: chapter.id, action: 'speaking', scenario: interaction ? 'transfer' : 'main',
+       chapterId: chapter.id, action: 'speaking', scenario,
+       ...(productiveHelp(chapter, learning.snapshot.study, 'speaking', scenario) ? {assisted: true} : {}),
        answer: turn.phase === 'response' ? `${opening.trim()}\n\n${notes}` : notes,
        ...(cloudId ? {recordingId: cloudId} : {}),
      });

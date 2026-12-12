@@ -186,16 +186,21 @@ try {
   const bundled = {exercises: {}, productive: {}};
   for (const {chapter, editions: part} of items.values()) {
     if (!part || !chapter) continue;
-    const numbers = {};
+    const gradingIndex = {};
+    const key = item => {
+      if (!item || item === 'published') return item;
+      const {answers, kind, caseSensitive, punctuationSensitive} = item;
+      return {answers, kind, caseSensitive, punctuationSensitive};
+    };
     for (const [id, entry] of Object.entries(part.exercises)) {
       assert(chapter.exercises.some(item => item.id === id), id);
-      numbers[id] = entry.since;
+      gradingIndex[id] = {published: key(entry.published), base: key(entry.base)};
     }
     for (const [id, entry] of Object.entries(part.productive)) {
       assert(id.startsWith(chapter.id + '.'), id);
-      numbers[id] = entry.edition;
+      gradingIndex[id] = {edition: entry.edition, changedAt: entry.changedAt, published: entry.published && true};
     }
-    assert.deepEqual(numbers, chapter.editionIndex);
+    assert.deepEqual(serialized(gradingIndex), chapter.editionIndex);
     Object.assign(bundled.exercises, part.exercises);
     Object.assign(bundled.productive, part.productive);
   }

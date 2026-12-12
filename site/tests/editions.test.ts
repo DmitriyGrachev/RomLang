@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {register} from 'node:module';
 import test from 'node:test';
 import {renderToStaticMarkup} from 'react-dom/server';
 import type {Learning} from '../app/components/useLearning';
 import {catalog} from '../lib/course/data.ts';
+import {gradeDeepAnswer} from '../lib/course/deep-grading.ts';
+import {objectiveProgress} from '../lib/course/deep-progress.ts';
+import {addRecoveryChecks} from '../lib/course/deep-recovery.ts';
+import type {DeepChapter, StudyEvidence} from '../lib/course/deep-types.ts';
 import {deepChapterMap} from '../lib/course/deep.ts';
-import {attemptReview, previousEditionNote, workTask, writingDraft, type ChapterEditions} from '../lib/course/editions.ts';
+import {attemptReview, importAnswerKey, previousEditionNote, workTask, writingDraft, type ChapterEditions} from '../lib/course/editions.ts';
 import {GRADING_RULES} from '../lib/course/grading-rules.ts';
 import {importEvents} from '../lib/course/learning-io.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
@@ -18,9 +23,11 @@ import {reconcileStudySession, startStudySession} from '../lib/course/study-sess
 import {serverCatalog} from '../lib/course/server-catalog.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
+import {mount} from './fixtures/lesson-hook-harness.mjs';
+
 register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true}});
 const {ArchivedAttempt} = await import('../app/components/EditionHistory.tsx');
-const {WorkRecord} = await import('../app/components/StudyStudio.tsx');
+const {WorkRecord, WritingPortfolio} = await import('../app/components/StudyStudio.tsx');
 const editions: ChapterEditions = JSON.parse(readFileSync(new URL('../content/deep/editions.json', import.meta.url), 'utf8'));
 const at = '2026-11-28T12:00:00.000Z';
 const chapter = deepChapterMap.get('G.B2.01')!;
@@ -43,6 +50,111 @@ const feedback = event('teacher', {
   evaluation: {source: 'teacher-reported', scores: {task: 2, organisation: 3, range: 1, accuracy: 4}, comment: 'Bine.'},
 });
 
+for (const [revision, rules] of [['6476988', undefined], ['fb2326e', 4]] as const) {
+  test(`history and server keys match every exercise at ${revision}, including recovery`, t => {
+    const cwd = new URL('../', import.meta.url);
+    try {
+      execFileSync('git', ['cat-file', '-e', revision + '^{commit}'], {cwd, stdio: 'ignore'});
+    } catch {
+      return t.skip(`Git history unavailable for ${revision}`);
+    }
+    const read = (file: string) => JSON.parse(execFileSync('git', ['show', revision + ':site/content/deep/' + file + '.json'],
+      {cwd, encoding: 'utf8', maxBuffer: 32 << 20}));
+    const recovery = read('recovery');
+    let checked = 0;
+    for (const level of ['A0', 'A1', 'A2', 'B1', 'B2']) {
+      for (const raw of read(level) as DeepChapter[]) {
+        const original = addRecoveryChecks(raw, recovery);
+        const current = deepChapterMap.get(raw.id)!;
+        const server = serverCatalog().studyChapters.get(raw.id)!;
+        for (const previous of original.exercises) {
+          const id = previous.id;
+          const item = current.exercises.find(e => e.id === id)!;
+          const receipt = {chapterId: raw.id, exerciseId: id, rules, answer: previous.answers[0]} as StudyEvidence;
+          const {exercise} = attemptReview(item, receipt, editions);
+          for (const field of ['prompt', 'context', 'choices', 'translation', 'answers', 'kind', 'caseSensitive',
+            'punctuationSensitive', 'explanation', 'hint'] as const) {
+            assert.deepEqual(exercise[field], previous[field], id + ' ' + field);
+          }
+          const serverKey = importAnswerKey(server, server.exercises.find(e => e.id === id)!, rules);
+          assert.ok(serverKey, id);
+          for (const field of ['answers', 'kind', 'caseSensitive', 'punctuationSensitive'] as const) {
+            assert.deepEqual(serverKey[field], previous[field], id + ' ' + field);
+          }
+          if (previous.kind === 'explain') {
+            assert.equal(gradeDeepAnswer('explanation', exercise).status, 'pending', id);
+          } else {
+            assert.ok(previous.answers.some(answer => gradeDeepAnswer(answer, exercise).status === 'correct'), id);
+          }
+          checked++;
+        }
+      }
+    }
+    assert.equal(checked, 3686);
+  });
+}
+
+test('A1.22 keeps the published Ana question, base gap and current gap separate without git', () => {
+  const chapterId = 'G.A1.22';
+  const exerciseId = chapterId + '.control.04';
+  const exercise = deepChapterMap.get(chapterId)!.exercises.find(e => e.id === exerciseId)!;
+  function check(answer: string, rules?: number) {
+    const raw = event('apples', {chapterId, exerciseId, action: 'attempt', answer, rules, status: 'incorrect', canonical: 'wrong'});
+    const saved = validateEvent(raw, serverCatalog(), emptySnapshot(), 'import');
+    const receipt = reduceEvents([saved], catalog).study[0];
+    assert.equal(receipt.rules, rules);
+    return attemptReview(exercise, receipt, editions);
+  }
+  const published = check('Ana');
+  assert.equal(published.exercise.prompt, '«Ana: Îmi plac merele». Кому нравятся яблоки?');
+  assert.deepEqual(published.exercise.choices, ['Irina', 'Ana', 'Paul']);
+  assert.deepEqual(published.result, {status: 'correct', canonical: 'Ana'});
+  assert.equal(check('ana').result.status, 'incorrect');
+  for (const rules of [2, 3, 4]) {
+    const base = check('Îmi', rules);
+    assert.match(base.exercise.prompt, /___ plac merele/);
+    assert.deepEqual(base.result, {status: 'correct', canonical: 'Îmi'});
+    assert.equal(check('Ana', rules).result.status, 'incorrect');
+  }
+  for (const rules of [5, 6]) assert.equal(check('Îmi', rules).exercise, exercise);
+});
+
+test('import cannot earn control or retention credit for carte under any edition', async () => {
+  for (const rules of [undefined, 4, 5]) {
+    const store = new MemoryLearningStore();
+    const events = ['control.02', 'retention.04'].map((suffix, index) => ({
+      ...event(suffix, {...old.payload, exerciseId: chapter.id + '.' + suffix, rules, answer: 'carte', canonical: 'carte'}),
+      at: index ? '2026-12-05T12:00:00.000Z' : at,
+    }));
+    await importEvents(store, 'user', serverCatalog(), events, events[1].at);
+    const study = (await getStateV2(store, 'user', serverCatalog())).envelope.state.study;
+    assert.equal(study.length, 2);
+    for (const receipt of study) {
+      assert.equal(receipt.rules, rules);
+      assert.equal(receipt.status, 'incorrect');
+      assert.equal(receipt.canonical, undefined);
+    }
+    const progress = objectiveProgress(chapter, study).find(goal => goal.id === item.objectiveId)!;
+    assert.equal(progress.independent, false);
+    assert.equal(progress.retained, false);
+  }
+});
+
+test('an unidentified edition stays pending even if the answer matches the current key', () => {
+  const server = serverCatalog();
+  const current = server.studyChapters.get(chapter.id)!;
+  const absent = {...current, editionIndex: {[item.id]: {published: null}}};
+  for (const rules of [null, 0, 1, '4', 2.5, undefined]) {
+    const raw = event('unknown', {...old.payload, rules, answer: item.answers[0], canonical: 'forged'});
+    const source = rules === undefined ? {...server, studyChapters: new Map([[chapter.id, absent]])} : server;
+    const saved = validateEvent(raw, source, emptySnapshot(), 'import');
+    assert.equal(saved.payload.status, 'pending');
+    assert.equal(saved.payload.rules, rules);
+    assert.equal(saved.payload.canonical, undefined);
+    assert.equal(reduceEvents([saved], catalog).study[0].status, 'pending');
+  }
+});
+
 test('the previous review pairs the saved grade with the original prompt, context, answer and explanation', () => {
   const receipt = reduceEvents([old], catalog).study[0];
   const review = attemptReview(item, receipt, editions);
@@ -63,7 +175,7 @@ test('the previous review pairs the saved grade with the original prompt, contex
   assert.equal(current.result.status, 'correct');
 });
 
-test('import preserves old and unversioned grades, while live sync ignores spoofed rules, grades and editions', async () => {
+test('import checks old and unversioned answers, while live sync ignores spoofed rules, grades and editions', async () => {
   const store = new MemoryLearningStore();
   const server = serverCatalog();
   const noRules = event('early', {...old.payload, rules: undefined});
@@ -121,6 +233,107 @@ test('replay keeps the old work and teacher rubric byte-identical and current wo
   assert.notEqual(workTask(assignment, speech, editions)?.prompt, assignment.speaking.prompt);
   assert.equal(workTask(assignment, {...speech, edition: 2}, editions), assignment.speaking);
 });
+
+test('B2.25 dates separate unstamped works, drafts and help, and explicit stamps win', () => {
+  const chapterId = 'G.B2.25';
+  const chapter = deepChapterMap.get(chapterId)!;
+  const targetId = chapterId + '.writing.main';
+  const changedAt = editions.productive[targetId].changedAt!;
+  assert.equal(changedAt, '2026-12-10T09:50:59+02:00');
+  const before = new Date(Date.parse(changedAt) - 1).toISOString();
+  const help = {...event('help', {chapterId, action: 'help', targetId}), at: before};
+  const previous = reduceEvents([help], catalog);
+  for (const action of ['draft', 'writing']) {
+    function imported(at: string, edition?: number) {
+      const raw = {...event('essay', {chapterId, action, skill: 'writing', answer: 'Eseu', edition}), at};
+      const saved = validateEvent(raw, serverCatalog(), previous, 'import');
+      return reduceEvents([saved], catalog).study[0];
+    }
+    const published = imported(before);
+    const base = imported(changedAt);
+    const plan = (work: StudyEvidence) => {
+      const task = workTask(chapter, work, editions)!;
+      assert.ok('plan' in task);
+      return task.plan[0];
+    };
+    assert.equal(published.assisted, true);
+    assert.equal(base.assisted, false);
+    assert.equal(plan(published), 'Alegeți criteriul pentru spațiul public.');
+    assert.equal(plan(base), 'Scrieți o introducere cu o teză care răspunde la întrebare.');
+    assert.equal(plan(imported(before, 1)), plan(base));
+    assert.equal(plan(imported(before, 2)), chapter.writing.plan[0]);
+  }
+});
+
+test('B2.26 help stays with its work, including live drafts and the writing checkbox', async () => {
+  const server = serverCatalog();
+  const chapterId = assignment.id;
+  const targetId = chapterId + '.writing.transfer';
+  const help = event('help', {chapterId, action: 'help', targetId});
+  const store = new MemoryLearningStore();
+  await importEvents(store, 'user', server, [help, work], at);
+  const prior = (await getStateV2(store, 'user', server)).envelope.state.study;
+  assert.equal(prior[0].edition, undefined);
+  assert.equal(prior[1].assisted, true);
+  const draft = {...work.payload, action: 'draft', skill: 'writing'};
+  const live = await postEventsV2(store, 'user', server, {baseRevision: 2, events: [
+    event('draft', draft), event('new', work.payload), event('dictionary', {...help.payload, edition: 1}),
+    event('edit', draft), event('after', work.payload),
+  ]}, at);
+  assert.deepEqual(live.accepted.map(e => [e.payload.edition, e.payload.assisted]),
+    [[2, false], [2, false], [2, true], [2, true], [2, true]]);
+  const study = (await getStateV2(store, 'user', server)).envelope.state.study;
+  function editor(helps: StudyEvidence[]) {
+    const renderer = mount();
+    const learning = {snapshot: {...emptySnapshot(), study: helps}} as Learning;
+    const page = WritingPortfolio({id: chapterId + '~transfer', learning, navigate: () => {}});
+    const html = renderToStaticMarkup(renderer.render(page.type, page.props));
+    renderer.unmount();
+    return html;
+  }
+  const clean = editor([prior[0]]);
+  assert.doesNotMatch(clean, /Открыт словарь|type="checkbox"[^>]*(disabled|checked)/);
+  assert.match(clean, /Использовал образец/);
+  const assisted = editor(study.filter(e => e.action === 'help'));
+  assert.match(assisted, /Открыт словарь/);
+  assert.match(assisted, /type="checkbox"[^>]*disabled/);
+  assert.match(assisted, /type="checkbox"[^>]*checked/);
+});
+
+test('speaking help uses the task edition for both the shared and scenario-specific targets', () => {
+  const chapterId = assignment.id;
+  for (const suffix of ['speaking', 'speaking.main']) {
+    const help = event('help', {chapterId, action: 'help', targetId: chapterId + '.' + suffix});
+    const submit = event('speak', {chapterId, action: 'speaking', answer: 'Bine.'});
+    assert.equal(validateEvent(submit, catalog, reduceEvents([help], catalog)).payload.assisted, false);
+    const fresh = validateEvent(help, catalog, emptySnapshot());
+    assert.equal(fresh.payload.edition, 2);
+    assert.equal(validateEvent(submit, catalog, reduceEvents([fresh], catalog)).payload.assisted, true);
+  }
+});
+
+for (const chapterId of ['G.B2.20', 'G.B2.23']) {
+  test(chapterId + ' saved speaking work shows only the reply of its own edition', () => {
+    const chapter = deepChapterMap.get(chapterId)!;
+    const reply = chapter.speaking.reply!;
+    const speech = event('speech', {chapterId, action: 'speaking', answer: 'Încep.\n\nRăspund.'});
+    function render(event: LearningEvent) {
+      const snapshot = reduceEvents([event], catalog);
+      return renderToStaticMarkup(WorkRecord({chapter, work: snapshot.study[0], learning: {snapshot} as Learning, editions}));
+    }
+    const previous = render(speech);
+    const current = render(validateEvent(speech, catalog, emptySnapshot()));
+    for (const line of [reply.text, reply.prompt]) {
+      assert.ok(!previous.includes(line));
+      assert.ok(current.includes(line));
+    }
+    assert.ok(current.includes('Încep.\n\nRăspund.'));
+    if (chapterId === 'G.B2.23') {
+      assert.match(current, /de miercuri pe marți, la ora 16/);
+      assert.match(current, /логотип до полудня понедельника/);
+    }
+  });
+}
 
 test('v1 restores through the import endpoint and refreshes the saved grade', async () => {
   let confirmed: LearningEvent[] = [];

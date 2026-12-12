@@ -28,7 +28,7 @@ export type ListeningQuestion = {
 };
 
 export type DeepChapter = {
- editionIndex?: Record<string, number>;
+ editionIndex?: import('./editions.ts').EditionIndex;
  id:string;level:StudyLevel;strand:string;title:string;summary:string;
  prerequisites:string[];legacyLessonIds:string[];academyIds:string[];
  vocabulary?:{ro:string;ru:string;note?:string}[];
