@@ -13,9 +13,10 @@ import {a2forms} from './a2forms.ts';
 import {a2usage} from './a2usage.ts';
 import {b1} from './b1.ts';
 import {b2} from './b2.ts';
+import {edits} from './edits.ts';
 
 export const authoredNotes: readonly AnswerNote[] = [
-  ...choiceA0, ...choiceA1, ...choiceB, ...basics, ...a1, ...a2forms, ...a2usage, ...b1, ...b2,
+  ...choiceA0, ...choiceA1, ...choiceB, ...basics, ...a1, ...a2forms, ...a2usage, ...b1, ...b2, ...edits,
 ];
 const notesById = new Map<string, AnswerNote[]>();
 for (const note of authoredNotes) {
@@ -41,14 +42,13 @@ function missingMarks(entered: string, expected: string): Detail | undefined {
     return [word + ' (' + letters.join(', ') + ')'];
   });
   return {source: 'diacritics', kind: 'orthography',
-    message: 'Восстанови диакритику в ' + changes.slice(0, 3).join(', ') + (changes.length > 3 ? ' и далее по образцу.' : '.')};
+    message: 'В показанном варианте восстанови диакритику в ' + changes.slice(0, 3).join(', ') + (changes.length > 3 ? ' и далее по образцу.' : '.')};
 }
 
 const subjects = ['eu', 'tu', 'el', 'ea', 'noi', 'voi', 'dumneavoastră', 'ei', 'ele'];
-const forms = [
-  ['sunt', 'ești', 'este', 'este', 'suntem', 'sunteți', 'sunteți', 'sunt', 'sunt'],
-  ['am', 'ai', 'are', 'are', 'avem', 'aveți', 'aveți', 'au', 'au'],
-];
+const presentBeing = ['sunt', 'ești', 'este', 'este', 'suntem', 'sunteți', 'sunteți', 'sunt', 'sunt'];
+const presentHaving = ['am', 'ai', 'are', 'are', 'avem', 'aveți', 'aveți', 'au', 'au'];
+const perfectAuxiliary = ['am', 'ai', 'a', 'a', 'am', 'ați', 'ați', 'au', 'au'];
 
 // Only an explicit initial subject followed immediately by a single verb slot.
 function personMismatch(item: DeepExercise, entered: string): Detail | undefined {
@@ -57,14 +57,18 @@ function personMismatch(item: DeepExercise, entered: string): Detail | undefined
   const subject = frame.match(/^(\p{L}+) (?:nu )?___(?=\s|[.!?,]|$)/u)?.[1];
   if (!subject || frame.split('___').length !== 2) return;
   const expected = normalizeForAnswerKey(item.answers[0], item);
-  // The perfect auxiliary has a different paradigm (noi am). Restrict lexical
-  // a avea to the two lessons on possession with an explicit noun phrase.
-  const allowed = /^(?:G\.A1\.02|G\.B1\.24)\./u.test(item.id) ? forms : [forms[0]];
-  const paradigm = allowed.find(row => row[subjects.indexOf(subject)] === expected && row.includes(entered));
-  if (!paradigm) return;
-  const other = subjects.filter((_, i) => paradigm[i] === entered).join(', ');
+  // Lexical a avea and the perfect auxiliary differ (noi avem vs noi am).
+  // Only identify them in verified frames, never from am or ai alone.
+  const paradigm = /^(?:G\.A1\.02|G\.B1\.24)\./u.test(item.id) ? presentHaving
+    : /___ (?:lucrat|cumpărat) /u.test(frame) ? perfectAuxiliary : presentBeing;
+  if (paradigm[subjects.indexOf(subject)] !== expected) return;
+  const form = paradigm.find(word => entered === word || (frame.startsWith(subject + ' ___') && entered === subject + ' ' + word)
+    || entered === normalizeForAnswerKey(frame.replace('___', word), item));
+  if (!form || form === expected) return;
+  const other = subjects.filter((_, i) => paradigm[i] === form).join(', ');
+  const role = paradigm === perfectAuxiliary ? 'В прошедшем времени вспомогательная форма ' : 'Форма ';
   return {source: 'person', kind: 'person',
-    message: 'Форма ' + entered + ' подходит для ' + other + '. Здесь подлежащее ' + subject + ', поэтому нужна форма ' + expected + '.'};
+    message: role + form + ' подходит для ' + other + '. Здесь подлежащее ' + subject + ', поэтому в пропуске нужно ' + expected + '.'};
 }
 
 // The original error must still be present verbatim. Never infer a grammatical

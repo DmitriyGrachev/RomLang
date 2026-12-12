@@ -61,7 +61,11 @@ test('observed forms identify a specific contrast, including full input in a sin
     ['G.A1.26.retention.t15', 'negru', 'agreement'],
   ]) assert.equal(explain(id, input)?.kind, kind, id);
   assert.equal(explain(first, 'suntem')?.source, 'person');
+  assert.equal(explain(first, 'Eu suntem Olena.')?.source, 'person');
+  assert.equal(explain(first, 'Eu suntem Dana.'), undefined);
   assert.equal(explain('G.A1.21.practice.01', 'avem'), undefined);
+  assert.match(explain('G.A1.21.practice.01', 'ai')!.message, /вспомогательная форма ai подходит для tu/u);
+  assert.match(explain('G.A1.02.practice.02', 'am')!.message, /подходит для eu\./u);
   assert.equal(explain('G.A1.01.practice.09', 'Eu este aici.')?.source, 'pitfall');
   assert.equal(explain('G.A1.01.practice.09', 'Eu este la gară.'), undefined);
   const edit = 'G.A2.01.practice.o1.3';

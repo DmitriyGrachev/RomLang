@@ -49,6 +49,18 @@ for (const chapter of deepChapters) {
       sources[note?.source ?? 'fallback'] = (sources[note?.source ?? 'fallback'] ?? 0) + 1;
       if (note) covered.add(input);
     }
+    // Change the person in the twelve single-subject gaps of this snapshot.
+    // These are a separate set of probes, not a way of enlarging the item count.
+    const short = item.id.slice(2);
+    const paradigm =
+      /^A1\.01\.practice\.0[12567]$/u.test(short) ? ['sunt','ești','este','suntem','sunteți'] :
+      /^A1\.02\.practice\.0[1278]$|^B1\.24\.retention\.o1\.1$/u.test(short) ? ['am','ai','are','avem','aveți','au'] :
+      /^A1\.21\.practice\.01$|^A2\.08\.practice\.o1\.1$/u.test(short) ? ['am','ai','a','ați','au'] : [];
+    for (const form of paradigm) {
+      if (item.answers.includes(form)) continue;
+      assert.equal(gradeDeepAnswer(form, item).status, 'incorrect', item.id);
+      tally('personSwap', check(form)?.kind === 'person');
+    }
     // Count items with a contrast even without relying on keyboard slips.
     if (covered.size) chapters.add(chapter.id);
     tally('itemsWithAuthorOrUnedited', covered.size);
@@ -77,6 +89,9 @@ for (const chapter of deepChapters) {
 
 for (const stat of Object.values(coverage)) stat.percent = +(stat.recognized / stat.tested * 100).toFixed(2);
 assert.equal(coverage.unedited.tested, edits.size);
+assert.equal(coverage.unedited.recognized, edits.size);
+assert.equal(coverage.personSwap.tested, 53);
+assert.equal(coverage.personSwap.recognized, coverage.personSwap.tested);
 assert.equal(coverage.distractors.recognized, coverage.distractors.tested);
 assert.equal(coverage.omittedRomanianMarks.recognized, coverage.omittedRomanianMarks.tested);
 console.log({chapters: chapters.size, authorPairs: authoredNotes.length, categories, sources, coverage});
