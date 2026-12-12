@@ -95,9 +95,23 @@ test('all chapters keep every section and practice task, in engine order within 
 
 test('compact screens preserve every block and all pre-pagination checkpoint positions', () => {
   const ids: string[] = [];
+  const prior: string[] = [];
   for (const chapter of deepChapters) {
+    const added = (id: string) => {
+      const entry = chapter.editionIndex?.[id];
+      return entry && 'base' in entry && entry.base === null;
+    };
+    const existing = chapter.exercises.some(item => !added(item.id));
+    let extended = false;
     for (const step of buildLessonSteps(chapter, [], publishedCoverage)) {
       ids.push(step.id);
+      if (existing) {
+        if (added(step.id)) extended = true;
+        else {
+          assert.equal(extended, false, step.id + ' moved behind a new item');
+          prior.push(step.id);
+        }
+      }
       if (step.kind !== 'theory') continue;
       const screens = theoryScreens(step);
       for (const field of ['paragraphs', 'rows', 'examples'] as const) {
@@ -114,8 +128,8 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
     }
   }
   assert.equal(ids.length, deepCounts.practice + deepChapters.reduce((sum, chapter) => sum + chapter.sections.length, 0));
-  // Since fe06ea0 only B2.13 changed order to space out shared "Chiar dacă" answers.
-  assert.equal(createHash('sha256').update(ids.join('\n')).digest('hex'),
+  assert.equal(prior.length, 2677);
+  assert.equal(createHash('sha256').update(prior.join('\n')).digest('hex'),
     '0622bd800d87fa411ca9c43a32832b4b4113c098f5ca720c89f9aa79d11b12cd');
 });
 

@@ -12,7 +12,16 @@ export const studyLevels:StudyLevel[]=['A0','A1','A2','B1','B2'];
 const editions = index as unknown as Record<string, NonNullable<DeepChapter['editionIndex']>>;
 export const deepChapters=([...a0,...a1,...a2,...b1,...b2] as unknown as DeepChapter[]).map(chapter => {
  if(chapter.level!=='B2')return chapter;
- const practice=spacePracticeAnswers(chapter.exercises.filter(e=>e.mode==='practice'), e=>e.answers);
+ // New keys must not change the spacing of an earlier series in saved lessons.
+ const revisions = new Map<number, DeepChapter['exercises']>();
+ for (const item of chapter.exercises) {
+   if (item.mode !== 'practice') continue;
+   const revision = item.practiceRevision ?? 1;
+   const series = revisions.get(revision) ?? [];
+   series.push(item);
+   revisions.set(revision, series);
+ }
+ const practice = [...revisions.values()].flatMap(series => spacePracticeAnswers(series, item => item.answers));
  let index=0;
  return {...chapter,exercises:chapter.exercises.map(e=>e.mode==='practice'?practice[index++]:e)};
 }).map(chapter => {
