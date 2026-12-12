@@ -400,6 +400,162 @@
     }
   },
   {
+    "id": "V.B2.36",
+    "chapterId": "G.B2.36",
+    "kind": "decision",
+    "section": "depth",
+    "title": "Кому принадлежит вывод?",
+    "intro": "Отредактируйте три подписи к вымышленной выставке. Выберите, что именно вы хотите передать.",
+    "frames": [
+      {
+        "id": "date",
+        "label": "Архив",
+        "caption": "На обороте афиши стоит год.",
+        "nodes": [
+          {
+            "id": "question",
+            "label": "Вопрос",
+            "text": "О чём говорит дата?",
+            "lang": "ru",
+            "note": "Различайте запись и догадку.",
+            "tone": "neutral"
+          },
+          {
+            "id": "first",
+            "label": "Наблюдение",
+            "text": "Pe afiș apare anul 1991.",
+            "lang": "ro",
+            "note": "На афише указан 1991 год.",
+            "tone": "actor"
+          },
+          {
+            "id": "second",
+            "label": "Гипотеза",
+            "text": "Poate că atunci s-a deschis sala.",
+            "lang": "ro",
+            "note": "Возможно, тогда открылся зал.",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "question",
+            "to": "first",
+            "label": "Наблюдение"
+          },
+          {
+            "from": "question",
+            "to": "second",
+            "label": "Гипотеза"
+          }
+        ],
+        "explanation": "Дата на бумаге видна каждому. Чтобы установить год открытия, найдите программу первого показа."
+      },
+      {
+        "id": "memory",
+        "label": "Рассказ",
+        "caption": "Два брата вспомнили разные подарки.",
+        "nodes": [
+          {
+            "id": "question",
+            "label": "Вопрос",
+            "text": "Кто говорит?",
+            "lang": "ru",
+            "note": "Сохраните обе версии.",
+            "tone": "neutral"
+          },
+          {
+            "id": "first",
+            "label": "Один брат",
+            "text": "Eu primeam un șnur.",
+            "lang": "ro",
+            "note": "Мне дарили шнурок.",
+            "tone": "actor"
+          },
+          {
+            "id": "second",
+            "label": "Другой брат",
+            "text": "Mie îmi dădeau o floare.",
+            "lang": "ro",
+            "note": "А мне давали цветок.",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "question",
+            "to": "first",
+            "label": "Один брат"
+          },
+          {
+            "from": "question",
+            "to": "second",
+            "label": "Другой брат"
+          }
+        ],
+        "explanation": "Усиленное mie подчёркивает разницу между братьями. Единого семейного правила из этих фраз не вывести."
+      },
+      {
+        "id": "meeting",
+        "label": "Собрание",
+        "caption": "Посетители выбрали день встречи.",
+        "nodes": [
+          {
+            "id": "question",
+            "label": "Вопрос",
+            "text": "Каков охват?",
+            "lang": "ru",
+            "note": "Сверьте подпись со списком.",
+            "tone": "neutral"
+          },
+          {
+            "id": "first",
+            "label": "Результат",
+            "text": "Nouă vizitatori au ales ziua de marți.",
+            "lang": "ro",
+            "note": "Девять посетителей выбрали вторник.",
+            "tone": "actor"
+          },
+          {
+            "id": "second",
+            "label": "Уточнение",
+            "text": "Câți vecini au fost întrebați?",
+            "lang": "ro",
+            "note": "Сколько соседей опросили?",
+            "tone": "object"
+          }
+        ],
+        "links": [
+          {
+            "from": "question",
+            "to": "first",
+            "label": "Результат"
+          },
+          {
+            "from": "question",
+            "to": "second",
+            "label": "Уточнение"
+          }
+        ],
+        "explanation": "Для вывода о соседях нужно выяснить, кто попал в число посетителей и как собирали ответы."
+      }
+    ],
+    "takeaway": "Укажите, кто сделал запись и каких людей касается вывод.",
+    "caution": "Если группа не отвечала, её молчание нельзя засчитать как согласие.",
+    "sourceIds": [
+      "ubb-b2",
+      "doom",
+      "cefr"
+    ],
+    "check": {
+      "prompt": "Получено 28 записок, но авторы могли писать несколько раз. Спросите о числе разных авторов. Вставьте одно вопросительное слово. ___ oameni au lăsat mesaje?",
+      "answers": [
+        "Câți"
+      ],
+      "why": "Нас интересуют люди. Перед существительным oameni вопросительное слово имеет форму мужского рода множественного числа."
+    }
+  },
+  {
     "id": "V.B2.05",
     "chapterId": "G.B2.05",
     "kind": "sentence",
