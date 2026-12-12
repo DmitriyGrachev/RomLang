@@ -11736,7 +11736,7 @@
         "title": "Отрицание и границы группы",
         "body": [
           "Nimeni nu a sunat сообщает, что никто не позвонил. В Nu am telefonat nimănui говорящий сам никому не звонил. В обоих полных предложениях сохраняйте nu. Если перед вами список, выделите каждого возможного получателя по отдельности. От niciunul получится niciunuia, от niciuna получится niciuneia. С вынесенным адресатом слышно и короткое местоимение, Niciuneia nu i-am promis nimic.",
-          "У формы niciunora множественное число, поэтому в паре с ней появляется le. Такой вариант встречается реже и особенно уместен при сопоставлении нескольких групп. В обычном разговоре о людях часто достаточно nimănui. Если важно подчеркнуть, что вы проверили все фамилии по списку, удобнее единственное число с уточнением dintre и названием группы."
+          "Форма niciunora обозначает несколько адресатов. Сравните «Niciunora nu le-am oferit bilete» (Мы никому из них не предложили билеты) и «Niciunora nu li s-au oferit bilete» (Никому из них не предложили билеты). Перед возвратным s- краткая форма дательного множественного числа le меняется на li. Такой вариант встречается реже и особенно уместен при сопоставлении нескольких групп. В обычном разговоре о людях часто достаточно nimănui. Если важно подчеркнуть, что вы проверили все фамилии по списку, удобнее единственное число с уточнением dintre и названием группы."
         ]
       },
       {
@@ -12561,7 +12561,7 @@
           "oricui oricăruia",
           "oricui, oricăruia"
         ],
-        "explanation": "Первое предложение допускает неограниченный круг обратившихся, отсюда oricui. Во второй части выбор ограничен парой представителей, поэтому перед dintre ставим мужскую форму oricăruia.",
+        "explanation": "Любой человек может обратиться за консультацией, отсюда oricui. В oricui le solicită слово le заменяет consultații и служит прямым дополнением. Оригинал получит один из двух представителей, поэтому ставим oricăruia.",
         "hint": "Где появляется ограниченный набор?"
       },
       {
@@ -12637,12 +12637,13 @@
         "familyId": "G.B2.33.retention.02",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Переводчик и переводчица отказались от заказа. Текст передали другому переводчику, запись — другой переводчице. Передайте замену двумя самостоятельными формами от alt. Запишите пропуски по порядку через пробел.\nTextul i l-am trimis ___, iar înregistrarea i-am trimis-o ___.",
+        "prompt": "Переводчик и переводчица отказались от заказа. Текст передали другой переводчице, запись — другому переводчику. Передайте замену двумя самостоятельными местоимениями. Запишите пропуски по порядку через пробел.\nTextul i l-am trimis ___, iar înregistrarea i-am trimis-o ___.",
         "answers": [
-          "altuia alteia",
-          "altuia, alteia"
+          "alteia altuia",
+          "alteia, altuia",
+          "alteia,altuia"
         ],
-        "explanation": "У текста и записи разные получатели. Сначала назван мужчина через altuia, затем женщина через alteia, а короткие обозначения самих материалов на этот выбор не влияют.",
+        "explanation": "Текст получила другая переводчица, поэтому нужна форма alteia. Запись получил другой переводчик, отсюда altuia. Род передаваемого предмета отражён отдельно в кратком местоимении.",
         "hint": "Разделите предмет передачи и получателя."
       },
       {
@@ -12721,12 +12722,14 @@
         "familyId": "G.B2.33.retention.08",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Вы с коллегами обсуждаете выступление своих музыкантов на гастролях. Передайте «наших» притяжательным местоимением без существительного.\nPublicul a cerut repetarea concertului ___.",
+        "prompt": "Результаты нашей команды я сообщил своим родителям. Передайте обе группы людей притяжательными местоимениями без существительных. Запишите пропуски по порядку через запятую.\nLe-am comunicat ___ rezultatele ___.",
         "answers": [
-          "alor noștri"
+          "alor mei, alor noștri",
+          "alor mei,alor noștri",
+          "alor mei alor noștri"
         ],
-        "explanation": "Концерт дали свои музыканты. В цепочке зависимых существительных сочетание alor noștri обозначает исполнителей концерта и сохраняет точку зрения всей группы коллег.",
-        "hint": "К кому относится притяжательное слово в конце?"
+        "explanation": "Сразу после глагола стоят адресаты сообщения, мои родители. Им соответствует alor mei. После rezultatele обозначена принадлежность результатов нашей команде, поэтому там нужно alor noștri.",
+        "hint": "Сначала найдите получателя сообщения, затем определите, кому принадлежат результаты."
       },
       {
         "id": "G.B2.33.retention.09",
@@ -12734,12 +12737,14 @@
         "familyId": "G.B2.33.retention.09",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Вы переехали и сообщаете своим родным новый адрес. Замените родных притяжательным местоимением от первого лица единственного числа.\nLe comunic ___ noua adresă.",
+        "prompt": "Нашим игрокам тренер передал поздравления своих родителей. Замените обе группы людей притяжательными местоимениями без существительных. Запишите пропуски по порядку через запятую.\nAntrenorul le-a transmis ___ felicitările ___.",
         "answers": [
-          "alor mei"
+          "alor noștri, alor săi",
+          "alor noștri,alor săi",
+          "alor noștri alor săi"
         ],
-        "explanation": "Говорит один человек, но сообщение получат несколько его близких. Поэтому выбираем alor mei в роли адресата и сохраняем множественное le в начале фразы.",
-        "hint": "Различите число говорящих и число слушателей."
+        "explanation": "Поздравления адресованы нашим игрокам, поэтому при глаголе стоит alor noștri. После felicitările названы родители самого тренера. Для них выбираем форму третьего лица alor săi.",
+        "hint": "К кому относится слово «своих»? Разделите тех, кто поздравляет, и тех, кто принимает поздравления."
       }
     ],
     "writing": {
@@ -12906,12 +12911,17 @@
           "prompt": "Câte scaune pliante vor lua părinții?",
           "answers": [
             "două",
-            "2"
+            "2",
+            "Părinții vor lua două scaune pliante.",
+            "Părinții vor lua 2 scaune pliante.",
+            "două scaune pliante",
+            "două scaune",
+            "2 scaune",
+            "2 scaune pliante",
+            "Părinții vor lua două scaune."
           ],
-          "frames": [
-            "Părinții vor lua {} scaune pliante."
-          ],
-          "explanation": "Родителям понадобятся два складных стула для школьного праздника. В конце записи Дан объясняет, где найти именно эти предметы возле окна."
+          "explanation": "Родителям понадобятся два складных стула для школьного праздника. В конце записи Дан объясняет, где найти именно эти предметы возле окна.",
+          "format": "full"
         }
       ],
       "transferQuestions": [
@@ -12921,12 +12931,16 @@
             "o oră",
             "1 oră",
             "șaizeci de minute",
-            "60 de minute"
+            "60 de minute",
+            "Fiecare autoare va avea o oră pentru montaj.",
+            "Fiecare autoare va avea 1 oră pentru montaj.",
+            "Fiecare autoare va avea șaizeci de minute pentru montaj.",
+            "Fiecare autoare va avea 60 de minute pentru montaj.",
+            "câte o oră",
+            "Fiecare autoare va avea câte o oră pentru montaj."
           ],
-          "frames": [
-            "Fiecare autoare va avea {} pentru montaj."
-          ],
-          "explanation": "Редакция выделила по часу каждой участнице. Распределительное значение показывает длительность одного сеанса монтажа, хотя студией в итоге воспользуются две победительницы."
+          "explanation": "Редакция выделила по часу каждой участнице. Распределительное значение показывает длительность одного сеанса монтажа, хотя студией в итоге воспользуются две победительницы.",
+          "format": "full"
         },
         {
           "prompt": "Cine acoperă taxa de închiriere?",
@@ -12934,12 +12948,17 @@
             "postul",
             "postul de radio",
             "radioul",
-            "Radio Valea"
+            "Radio Valea",
+            "Taxa o acoperă postul.",
+            "Taxa o acoperă postul de radio.",
+            "Taxa o acoperă radioul.",
+            "Taxa o acoperă Radio Valea.",
+            "Taxa de închiriere va fi acoperită de post.",
+            "Taxa de închiriere va fi acoperită de postul de radio.",
+            "Postul acoperă taxa de închiriere."
           ],
-          "frames": [
-            "Taxa o acoperă {}."
-          ],
-          "explanation": "В объявлении прямо сказано, что аренду оплатит радиостанция. Авторам предоставляют время на исправление записей и разрешают при этом сохранить свои призы."
+          "explanation": "В объявлении прямо сказано, что аренду оплатит радиостанция. Авторам предоставляют время на исправление записей и разрешают при этом сохранить свои призы.",
+          "format": "full"
         },
         {
           "prompt": "În ce zi se vor auzi reportajele după modificarea programului?",
@@ -12947,7 +12966,9 @@
             "luni"
           ],
           "frames": [
-            "Reportajele se vor auzi {}."
+            "Reportajele se vor auzi {}.",
+            "{}, imediat după emisiunea despre călătorii.",
+            "Reportajele se vor auzi {}, imediat după emisiunea despre călătorii."
           ],
           "explanation": "Пятница фигурирует в первоначальном объявлении, но после двух обращений эфир перенесли на понедельник. В пятницу слушатели услышат только беседу с жюри."
         },
@@ -16800,7 +16821,7 @@
         "mode": "practice",
         "practiceRevision": 2,
         "kind": "transform",
-        "prompt": "Впишите только пропущенный фрагмент. Оцените инструкцию словами «легко понять». Начните с ușor, используйте supin от a înțelege. Instrucțiunile sunt ___.",
+        "prompt": "Впишите только пропущенный фрагмент. Оцените инструкции словами «легко понять». Начните с ușor, используйте supin от a înțelege. Instrucțiunile sunt ___.",
         "answers": [
           "ușor de înțeles"
         ],
@@ -16840,11 +16861,11 @@
         "familyId": "G.B2.11.control.a148-transfer",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Впишите только пропущенный фрагмент. Для отзыва о спектакле передайте «трудно понять» через greu и supin от a înțelege. Din ultimul rând, replicile sunt ___.",
+        "prompt": "Зритель пишет о спектакле «Este greu să auzi replicile din ultimul rând». Замените личную форму глагола конструкцией с supin. Сохраните оценку и впишите только пропуск. Din ultimul rând, replicile sunt ___.",
         "answers": [
-          "greu de înțeles"
+          "greu de auzit"
         ],
-        "explanation": "Зритель с трудом разбирает реплики. После greu de глагол a înțelege даёт форму înțeles. Вариант înțelese согласовался бы с replicile и обозначал бы уже понятые реплики.",
+        "explanation": "В исходной фразе зритель говорит о том, как трудно расслышать реплики. При переходе к подлежащему replicile оценка greu сохраняется, а să auzi заменяется сочетанием de auzit.",
         "hint": "Подумайте, что трудно сделать зрителю на дальнем ряду."
       }
     ],
@@ -17637,7 +17658,7 @@
       {
         "ro": "În cazul în care cursul se anulează, restituim taxa.",
         "ru": "В случае отмены курса мы вернём взнос.",
-        "why": "Сравните с предыдущим примером. Вместо названия события anulării появилась целая фраза с глаголом se anulează."
+        "why": "Сравните с În cazul anulării cursului. В новом варианте вместо названия события стоит целое предложение с глаголом se anulează."
       },
       {
         "ro": "În cazul în care se schimbă orarul, vă vom anunța.",
@@ -18455,7 +18476,7 @@
         "mode": "retention",
         "sinceSchedulePolicy": 3,
         "kind": "transform",
-        "prompt": "В объявлении дана причина, а в репортаже важна сила дождя и её следствие. Вставьте в первую фразу книжный союз на într-, во вторую — связку степени с atât. Запишите только две вставки через запятую. Meciul se amână, ___ plouă. Plouă ___ tare, încât nu vedem poarta.",
+        "prompt": "Восстановите объявление и комментарий спортивного репортёра. Выберите из atât de, întrucât, cu toate că две подходящие связки и запишите их по порядку через запятую. Meciul se amână, ___ plouă. Plouă ___ tare, încât nu vedem poarta.",
         "answers": [
           "întrucât, atât de",
           "întrucât,atât de"
@@ -18469,7 +18490,7 @@
         "familyId": "G.B2.12.control.a194-transfer",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Впишите только пропущенный фрагмент. Составьте ответ редакции. Замените pentru că на книжный союз из восьми букв с двумя разными гласными î и â и добавьте a depăși в настоящем времени для articolul без подлежащего. Vă rugăm să scurtați articolul, ___ limita de pagini.",
+        "prompt": "Редакция уже проверила объём статьи и объясняет просьбу сократить её. Выберите подходящий союз из încât, deși, întrucât и добавьте форму a depăși в настоящем времени без подлежащего. Впишите только пропуск. Vă rugăm să scurtați articolul, ___ limita de pagini.",
         "answers": [
           "întrucât depășește"
         ],
@@ -18510,7 +18531,7 @@
         "mode": "retention",
         "sinceSchedulePolicy": 3,
         "kind": "transform",
-        "prompt": "На совещании осталось мало времени. Голосование возможно, если все согласны. Введите посылку тремя словами с dat и открытое условие одним союзом на d. Запишите две вставки через запятую. ___ a rămas puțin timp, trecem la vot ___ toți sunt de acord.",
+        "prompt": "До конца заседания осталось пять минут. Председатель предлагает проголосовать, если все согласны. Выберите из dacă, cu condiția să, dat fiind că две подходящие связки. Запишите их по порядку через запятую. ___ a rămas puțin timp, trecem la vot ___ toți sunt de acord.",
         "answers": [
           "dat fiind că, dacă",
           "dat fiind că,dacă"
@@ -18565,13 +18586,13 @@
         "mode": "retention",
         "sinceSchedulePolicy": 3,
         "kind": "transform",
-        "prompt": "Раз уж ты принял предложение, можешь начать работу при условии, что подпишешь договор. Вставьте связку с moment и ограничительное условие с condiția. Запишите две вставки через запятую. ___ ai acceptat oferta, poți începe lucrul ___ semnezi contractul.",
+        "prompt": "Ты уже принял предложение о работе. До подписания договора начать нельзя. Выберите из cu condiția să, dacă, din moment ce две связки, точно передающие смысл. Запишите их по порядку через запятую. ___ ai acceptat oferta, poți începe lucrul ___ semnezi contractul.",
         "answers": [
           "din moment ce, cu condiția să",
           "din moment ce,cu condiția să"
         ],
         "explanation": "Оборот din moment ce вводит принятое решение. Подпись пока только требуется. Поэтому перед semnezi нужен ограничительный оборот cu condiția să, который присоединяет действие в сослагательной форме.",
-        "hint": "Сначала назовите основание вывода, затем обязательное действие, без которого начать работу нельзя."
+        "hint": "Отличите принятое решение от требования, которое нужно выполнить до выхода на работу."
       },
       {
         "id": "G.B2.12.control.a196-transfer",
@@ -20249,12 +20270,13 @@
         "mode": "retention",
         "sinceSchedulePolicy": 3,
         "kind": "transform",
-        "prompt": "Впишите только пропущенный фрагмент. Напишите «хотя у нас есть» тремя словами с toate и формой a avea в настоящем для noi без местоимения. ___ bilete, nu putem intra în sală.",
+        "prompt": "В первом случае билеты уже куплены, но нас не пускают. Во втором покупку только планируют и вход под вопросом. Распределите chiar dacă и cu toate că, употребив каждую связку один раз. Добавьте к каждой форму a cumpăra для noi без местоимения, сначала в perfect compus, затем в настоящем времени. Запишите обе вставки через запятую.\n___ biletele, nu putem intra. ___ biletele mâine, s-ar putea să nu ne lase să intrăm.",
         "answers": [
-          "cu toate că avem"
+          "cu toate că am cumpărat, chiar dacă cumpărăm",
+          "cu toate că am cumpărat,chiar dacă cumpărăm"
         ],
-        "explanation": "Билеты обычно позволяют войти, но здесь этого не произошло. После cu toate că нужна форма avem для группы говорящего. Au означало бы, что билеты у других.",
-        "hint": "Билеты уже на руках. Сохраните лицо владельцев."
+        "explanation": "В первом сообщении покупка состоялась, поэтому подходит cu toate că am cumpărat. Во втором ещё неизвестно, купим ли мы билеты. Возможное событие вводит chiar dacă, а mâine относит действие к завтрашнему дню.",
+        "hint": "В каком случае вы уже знаете, что произошло?"
       },
       {
         "id": "G.B2.13.control.a218-transfer",
@@ -20930,13 +20952,13 @@
         "rows": [
           [
             "Одновременно",
-            "ca și cum / ca și când + условное настоящее",
-            "ca și când am lucra împreună"
+            "ca și cum / ca și când / de parcă + условное настоящее",
+            "Vorbea ca și cum ar locui aici."
           ],
           [
             "Раньше",
-            "de parcă + условное прошедшее",
-            "de parcă am fi lucrat împreună"
+            "ca și cum / ca și când / de parcă + условное прошедшее",
+            "Vorbea ca și cum ar fi locuit aici."
           ],
           [
             "Рост обеих величин",
@@ -21499,13 +21521,13 @@
         "familyId": "G.B2.34.retention.01",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Дебютант дирижирует так, словно прежде руководил оркестром. Вставьте трёхсловный союз и прошедшее условное a conduce без местоимения.\nDebutantul dirijează ___ orchestra și înainte.",
+        "prompt": "Дебютант дирижирует так, словно прежде руководил оркестром. Вставьте трёхсловный союз и подходящую форму a conduce без местоимения.\nDebutantul dirijează ___ orchestra și înainte.",
         "answers": [
           "ca și când ar fi condus",
           "ca și cum ar fi condus"
         ],
         "explanation": "Мы наблюдаем дебют и мысленно приписываем музыканту прежний опыт. Оборот со значением «словно» вводит прошедшее условное ar fi condus с причастием condus.",
-        "hint": "Опыт предшествует сегодняшнему выступлению."
+        "hint": "Сопоставьте момент выступления и время предполагаемого действия."
       },
       {
         "id": "G.B2.34.retention.02",
@@ -21552,12 +21574,12 @@
         "familyId": "G.B2.34.retention.05",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Составьте одну фразу из журнала пекарни по модели «чем… тем…». Перед каждой частью добавьте по два слова. Сохраните порядок остальных слов.\nAluatul crește mai mult. Pâinea e mai pufoasă.",
+        "prompt": "В трёх партиях тесто поднялось на 20, 35 и 50 процентов. Пышность хлеба оценили в 3, 4 и 5 баллов. Менялась и мука. Выберите подтверждённое наблюдение и свяжите его части по модели «чем… тем…». Сохраните порядок данных слов.\nAluatul crește mai mult. Pâinea e mai pufoasă.\nFăina este mai scumpă. Pâinea e mai pufoasă.",
         "answers": [
           "Cu cât aluatul crește mai mult, cu atât pâinea e mai pufoasă."
         ],
-        "explanation": "В пекарне сопоставили подъём теста и пышность хлеба. Связки cu cât и cu atât показывают совместное изменение свойств, оставляя открытым вопрос о влиянии рецептуры.",
-        "hint": "Сначала обозначьте степень подъёма, затем степень пышности."
+        "explanation": "Подъём теста и пышность хлеба росли вместе. Цену муки не фиксировали. Связки cu cât и cu atât передают наблюдаемую зависимость, но установить её причину по этим данным нельзя.",
+        "hint": "Для какой пары признаков есть измерения во всех трёх партиях?"
       }
     ],
     "listening": {
@@ -21586,7 +21608,9 @@
             "un jurnal"
           ],
           "frames": [
-            "De la bunică a primit {}."
+            "De la bunică a primit {}.",
+            "De la bunica lui a primit {}.",
+            "Băiatul a primit {}."
           ],
           "explanation": "Учительница объясняет убедительность рассказа работой с путевым дневником. Сравнение с очевидцем передаёт впечатление ведущего от выступления мальчика перед старой картой."
         },
@@ -21598,7 +21622,8 @@
             "mai puține întrebări"
           ],
           "frames": [
-            "Vizitatorii puneau {}."
+            "Vizitatorii puneau {}.",
+            "Publicul punea {}."
           ],
           "explanation": "Учительница сопоставляет объём чтения с числом вопросов. Чем дольше ученик читал вслух, тем реже посетители обращались к нему с вопросами."
         },
@@ -21638,12 +21663,13 @@
           "prompt": "Ce afacere și-a deschis invitata?",
           "answers": [
             "o brutărie",
-            "brutărie"
+            "brutărie",
+            "Invitata și-a deschis o brutărie.",
+            "Invitata și-a deschis brutărie.",
+            "Și-a deschis o brutărie."
           ],
-          "frames": [
-            "Invitata și-a deschis {}."
-          ],
-          "explanation": "Андрей проверил полную запись интервью. Только в самом конце гостья рассказала об открытии пекарни, а опубликованный отрывок обрывается перед этим уточнением."
+          "explanation": "Андрей проверил полную запись интервью. Только в самом конце гостья рассказала об открытии пекарни, а опубликованный отрывок обрывается перед этим уточнением.",
+          "format": "full"
         },
         {
           "prompt": "Câte interviuri au fost analizate pentru luna iunie?",
@@ -21664,7 +21690,8 @@
             "duminică"
           ],
           "frames": [
-            "Versiunea aleasă se va difuza {}."
+            "Versiunea aleasă se va difuza {}.",
+            "Se va difuza {}."
           ],
           "explanation": "В четверг команда собирается записать две версии и провести обсуждение со студентами. Выбранный вариант слушатели радиостанции услышат только в воскресенье."
         }

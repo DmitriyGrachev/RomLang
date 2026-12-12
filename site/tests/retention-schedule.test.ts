@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {deepChapterMap, deepChapters, deepCounts} from '../lib/course/deep.ts';
 import {importAnswerKey} from '../lib/course/editions.ts';
+import {exportPage, importEvents} from '../lib/course/learning-io.ts';
+import {MemoryLearningStore} from '../lib/course/learning-store.ts';
+import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import {DEEP_VERSION, familiarCheckAt, nextStudyReview, objectiveProgress, retentionAccess, retentionReadyAt, retentionSeries, validateStudyPayload} from '../lib/course/deep-engine.ts';
 import {completedChapterCount} from '../lib/course/next-action.ts';
 import type {StudyEvidence} from '../lib/course/deep-types.ts';
@@ -24,7 +27,25 @@ const jan = (day: number) => new Date(Date.UTC(2026, 0, day, 10)).toISOString();
 const state = (events: LearningEvent[]) => reduceEvents(events, catalog);
 const progress = (events: LearningEvent[]) => objectiveProgress(chapter, state(events).study)[1];
 
-test('new delayed families cannot admit an old control from a stale tab during cooldown', () => {
+test('A2.29 requires a Romanian fraction after recognizing the number of guests', () => {
+  const chapterId = 'G.A2.29';
+  const numbers = deepChapterMap.get(chapterId)!;
+  for (const answer of ['4', 'un sfert', 'o pătrime']) {
+    const history: StudyEvidence[] = [];
+    for (const [suffix, text] of [['control.12', '2'], ['retention.10', answer]]) {
+      const at = jan(history.length + 1);
+      const payload = validateStudyPayload({
+        action: 'attempt', chapterId, exerciseId: chapterId + '.' + suffix, answer: text,
+      }, deepChapterMap, history, at);
+      history.push({...payload, at, id: suffix} as StudyEvidence);
+    }
+    assert.equal(history[0].status, 'correct');
+    assert.equal(history[1].status, answer === '4' ? 'incorrect' : 'correct');
+    assert.equal(objectiveProgress(numbers, history).find(o => o.id === chapterId + '.o3')!.retained, answer !== '4');
+  }
+});
+
+test('new delayed families cannot admit an old control from a stale tab during cooldown', async () => {
   let affected = 0;
   for (const current of deepChapters) {
     const original = current.exercises.filter(item => importAnswerKey(current, item, 4) !== null);
@@ -57,10 +78,41 @@ test('new delayed families cannot admit an old control from a stale tab during c
       const prior = objectiveProgress(before, saved).find(o => o.id === id)!;
       assert.equal(prior.retained, true, id);
       assert.deepEqual(objectiveProgress(current, saved).find(o => o.id === id), prior, id);
+      const source = new MemoryLearningStore();
+      await source.commit('old', 0, events.map(event => ({event, key: {at: event.at, createdAt: event.at, id: event.id}})));
+      const backup = await exportPage(source, 'old', {limit: 100});
+      const restored = new MemoryLearningStore();
+      const result = await importEvents(restored, 'new', catalog, backup.events, jan(11));
+      assert.equal(result.accepted, events.length, id);
+      const progressAfter = (study: StudyEvidence[]) => {
+        const o = objectiveProgress(current, study).find(o => o.id === id)!;
+        return {independent: o.independent, retained: o.retained, credited: o.evidence.map(e => e.id),
+          policies: study.filter(e => e.action === 'attempt').map(e => e.schedulePolicy),
+          due: nextStudyReview(current.id, study, current, Date.parse(jan(11)))};
+      };
+      const imported = (await getStateV2(restored, 'new', catalog)).envelope.state.study;
+      assert.deepEqual(progressAfter(imported), progressAfter(saved), id);
+      const late = new MemoryLearningStore();
+      await importEvents(late, 'late', catalog, backup.events.filter(e => e.payload.action !== 'help'), jan(11));
+      await importEvents(late, 'late', catalog, backup.events.filter(e => e.payload.action === 'help'), jan(12));
+      const reordered = (await getStateV2(late, 'late', catalog)).envelope.state.study;
+      assert.deepEqual(progressAfter(reordered), progressAfter(saved), id + ' late');
+      const addition = additions[0];
+      const fresh = {...events.at(-1)!, id: addition.id, at: jan(13),
+        payload: {...events.at(-1)!.payload, exerciseId: addition.id, answer: 'eroare', status: 'correct'}};
+      const importedNew = await importEvents(restored, 'new', catalog, [fresh], jan(14));
+      assert.equal(importedNew.accepted, 1, id);
+      const last = (await getStateV2(restored, 'new', catalog)).envelope.state.study.find(e => e.id === addition.id)!;
+      assert.equal(last.schedulePolicy, 3, id);
+      assert.equal(last.status, 'incorrect', id);
       // The next live attempt has the new pool, even if the client supplies an old stamp.
       const stale = events.pop()!;
       const live = validateEvent(stale, catalog, state(events));
       assert.equal(live.payload.schedulePolicy, 3);
+      const delivery = await postEventsV2(source, 'old', catalog, {
+        baseRevision: backup.revision, events: [{...stale, id: 'submitted-again'}],
+      }, jan(12));
+      assert.equal(delivery.accepted[0].payload.schedulePolicy, 3, id);
       const next = state([...events, live]).study;
       assert.equal(objectiveProgress(current, next).find(o => o.id === id)!.retained, false, id);
     }

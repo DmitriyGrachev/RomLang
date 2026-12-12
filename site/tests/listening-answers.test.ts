@@ -32,6 +32,36 @@ test('listening accepts only the key or a complete authored sentence', () => {
   assert.equal(gradeDeepAnswer(question.answers[0], legacy).status, 'correct');
 });
 
+test('stage 4 accepts natural replies from the recordings without duplicated nouns or prepositions', () => {
+  const replies: [string, number, string][] = [
+    ['A2.29', 1, 'Am cumpărat mere și pere de la a doua tarabă de lângă intrare.'],
+    ['A2.29', 2, 'Pentru fiecare copil am luat câte două mere.'],
+    ['B1.29', 2, 'De data aceasta desenăm lângă lac, nu lângă pod.'],
+    ['B1.29', 4, 'Seara le trimit o fotografie celor care îmi lasă adresa de e-mail.'],
+    ['B1.29', 7, 'Celălalt udă florile.'],
+    ['B1.29', 8, 'Le dau mănuși celor care plantează roșii.'],
+    ['B2.33', 4, 'Două scaune pliante.'],
+    ['B2.33', 4, 'Două scaune.'],
+    ['B2.33', 5, 'Câte o oră.'],
+    ['B2.33', 6, 'Taxa de închiriere va fi acoperită de post.'],
+    ['B2.33', 7, 'Luni, imediat după emisiunea despre călătorii.'],
+    ['B2.34', 2, 'De la bunica lui a primit un jurnal de călătorie.'],
+    ['B2.34', 2, 'Băiatul a primit un jurnal de călătorie.'],
+    ['B2.34', 3, 'Publicul punea mai puține întrebări.'],
+    ['B2.34', 6, 'Și-a deschis o brutărie.'],
+    ['B2.34', 8, 'Se va difuza duminică.'],
+  ];
+  const key = (chapter: string, number: number) => {
+    const audio = catalog.studyChapters!.get('G.' + chapter)!.listening;
+    return listeningAnswerKey([...audio.questions, ...audio.transferQuestions][number - 1]);
+  };
+  for (const [chapter, number, reply] of replies) {
+    assert.equal(gradeDeepAnswer(reply, key(chapter, number)).status, 'correct', reply);
+  }
+  assert.equal(gradeDeepAnswer('Părinții vor lua două scaune pliante scaune pliante.', key('B2.33', 4)).status, 'incorrect');
+  assert.equal(gradeDeepAnswer('Am cumpărat mere și pere de la de la a doua tarabă.', key('A2.29', 1)).status, 'incorrect');
+});
+
 test('new B2 listening answers preserve case, agreement and single prepositions', () => {
   const {questions: pronouns, transferQuestions} = catalog.studyChapters!.get('G.B2.33')!.listening;
   const {questions: comparisons} = catalog.studyChapters!.get('G.B2.34')!.listening;

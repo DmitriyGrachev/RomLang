@@ -102,7 +102,12 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   // A familiar task can support a spaced recheck only after three weeks without seeing it.
   const reassessment = replay ? p.reassessment === true : exercise.mode !== 'practice' && lastExposure.length > 0
     && lastExposure.every(e => submittedAt - Date.parse(e.at) >= FAMILIAR_CHECK_DAYS * DAY_MS);
-  const schedulePolicy = replay ? p.schedulePolicy : SCHEDULE_POLICY;
+  // A backup may contain controls taken before the delayed pool grew. Only
+  // exercises present in that catalog can carry its policy on import. Live
+  // submissions and receipts always use the current pool, even from old tabs.
+  const previousPool = context === 'import' && p.schedulePolicy === 2
+    && importAnswerKey(chapter, exercise, 4) !== null;
+  const schedulePolicy = replay ? p.schedulePolicy : previousPool ? 2 : SCHEDULE_POLICY;
   let practiceRevision:number|undefined;
   if(exercise.mode==='practice'){
    const current=currentPracticeRevision(chapter);
