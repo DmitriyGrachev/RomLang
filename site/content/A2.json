@@ -4917,7 +4917,7 @@
       "examples": [
         {
           "ro": "Am obiceiul să merg pe jos după lucru.",
-          "ru": "У меня привычка гулять пешком после работы."
+          "ru": "У меня есть привычка ходить пешком после работы."
         },
         {
           "ro": "De obicei mă trezesc la șapte.",
@@ -5441,7 +5441,7 @@
       "ru": "страх, опасение",
       "en": "fear",
       "pos": "существительное, женский род",
-      "forms": "o teamă / temeri; teama; mi-e teamă de…",
+      "forms": "teamă (только ед. ч.); teama; mi-e teamă de…",
       "examples": [
         {
           "ro": "Mi-a fost teamă când am auzit zgomotul.",
@@ -5797,7 +5797,7 @@
       "examples": [
         {
           "ro": "Aștept o confirmare prin mesaj.",
-          "ru": "Я жду подтверждение сообщением."
+          "ru": "Я жду подтверждения в сообщении."
         },
         {
           "ro": "Confirmarea a ajuns ieri seară.",
@@ -5994,8 +5994,8 @@
       "forms": "un început / două începuturi; începutul; la început",
       "examples": [
         {
-          "ro": "La început nu am înțeles ora.",
-          "ru": "Вначале я не понял время."
+          "ro": "La început nu am înțeles la ce oră plecăm.",
+          "ru": "Сначала я не понял, во сколько мы уезжаем."
         },
         {
           "ro": "Începutul întâlnirii este la nouă.",
@@ -6698,8 +6698,8 @@
       "forms": "o reparație / două reparații; reparația",
       "examples": [
         {
-          "ro": "Aștept o confirmare pentru reparație.",
-          "ru": "Я жду подтверждение по ремонту."
+          "ro": "Cât costă reparația mașinii de spălat?",
+          "ru": "Сколько стоит ремонт стиральной машины?"
         },
         {
           "ro": "Reparația a durat două ore.",
