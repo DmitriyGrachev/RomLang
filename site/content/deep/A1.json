@@ -1963,16 +1963,16 @@
         "familyId": "G.A1.02.read-evidence-2",
         "mode": "control",
         "kind": "choice",
-        "prompt": "На встрече Ирина говорит «Am douăzeci și patru de ani». Выберите её возраст.",
+        "prompt": "Ирина говорит «Am douăzeci și doi de ani». Сколько ей лет?",
         "answers": [
-          "douăzeci și patru"
+          "22"
         ],
-        "explanation": "В группе douăzeci și patru десятки и единицы соединены словом și. Ирина говорит, что ей двадцать четыре года. При указании такого возраста перед ani ставится de.",
-        "hint": "Найдите число перед de ani.",
+        "explanation": "Douăzeci означает «двадцать», а doi добавляет ещё два года. Слово și связывает десятки и единицы. Получается, что Ирине двадцать два года. Перед ani после такого числа ставим de.",
+        "hint": "Учтите и десятки, и единицы.",
         "choices": [
-          "douăzeci și patru",
-          "patruzeci și doi",
-          "douăzeci"
+          "20",
+          "22",
+          "32"
         ]
       },
       {
@@ -12815,8 +12815,8 @@
         "familyId": "G.A1.10.control.grup-la-parter",
         "mode": "control",
         "kind": "gap",
-        "prompt": "Вы спускаетесь, а мы просим меню. Запишите только формы a coborî и a cere по порядку через запятую.",
-        "translation": "Вы наверху. Вы ___ на первый этаж. В ресторане мы ___ меню.",
+        "prompt": "Вы сейчас спускаетесь, а мы просим воды. Запишите только формы a coborî и a cere по порядку через запятую.",
+        "translation": "Вы сейчас ___. Мы ___ воды.",
         "answers": [
           "coborâți, cerem",
           "coborâți,cerem",
@@ -12826,9 +12826,9 @@
           "coborâți; cerem",
           "coborâți;cerem"
         ],
-        "explanation": "С voi глагол a coborî принимает форму coborâți. За столиком меню просит группа говорящего, поэтому у a cere нужно окончание -em и получается cerem.",
+        "explanation": "Спускаются те, к кому обращаются на voi, поэтому у a coborî выбираем форму coborâți. Воды просит группа, в которую входит говорящий. С noi у глагола a cere нужна форма cerem.",
         "hint": "У каждого действия свой исполнитель. Сначала voi, затем noi.",
-        "context": "Sunteți la etaj. Voi ___ la parter. La restaurant noi ___ meniul."
+        "context": "Voi ___ acum. Noi ___ apă."
       },
       {
         "id": "G.A1.10.control.vorba-cu-sora",
@@ -21457,9 +21457,11 @@
           "marți, la zece și un sfert",
           "marți, la zece și cincisprezece",
           "marți la zece și cincisprezece minute",
-          "marți, la zece și cincisprezece minute"
+          "marți, la zece și cincisprezece minute",
+          "marți la zece și-un sfert",
+          "marți, la zece și-un sfert"
         ],
-        "explanation": "Marți означает «во вторник». Начало в четверть одиннадцатого, поэтому после la называем уже прошедшие десять часов. К zece прибавляем și un sfert или și cincisprezece minute. Слово minute можно опустить.",
+        "explanation": "Marți означает «во вторник». К десяти часам прибавляем четверть часа. Её можно выразить словами și un sfert или și cincisprezece minute. При слитном произношении пишут și-un sfert через дефис. После числительного cincisprezece слово minute можно опустить.",
         "hint": "Пятнадцать минут составляют четверть часа."
       },
       {
