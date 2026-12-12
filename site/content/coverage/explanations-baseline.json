@@ -38,7 +38,7 @@
    "templatedExplanationCount": 0,
    "templatedHintShare": 0,
    "templatedHintCount": 0,
-   "meanExplanationWords": 17.1,
+   "meanExplanationWords": 17.87,
    "uncoveredExercises": 0,
    "uncoveredNowhere": 0,
    "uncoveredIds": []
@@ -446,7 +446,7 @@
    "templatedExplanationCount": 0,
    "templatedHintShare": 0,
    "templatedHintCount": 0,
-   "meanExplanationWords": 23.58,
+   "meanExplanationWords": 24,
    "uncoveredExercises": 0,
    "uncoveredNowhere": 0,
    "uncoveredIds": []

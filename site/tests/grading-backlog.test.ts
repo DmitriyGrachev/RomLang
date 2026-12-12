@@ -430,7 +430,7 @@ const cases: readonly [
   ["A1.16","control.05",["joi la șapte și cincisprezece"]],
   ["A1.16","retention.01",["la zece și cincisprezece"]],
   ["A1.16","questions:1",["două iunie","pe două iunie"]],
-  ["A1.17","control.03",["Maria unde-i?","Unde-i Maria?","Maria unde e?","Unde e Maria?"]],
+  ["A1.17","control.03",["Radu unde-i?","Unde-i Radu?","Radu unde e?","Unde e Radu?"]],
   ["A1.17","retention.02",["Unde lucrezi tu?","Tu unde lucrezi?"]],
   ["A1.18","control.05",["Trebuie să cumpăr abonament"]],
   ["A1.19","practice.14",["Noi vrem să mergem"]],
