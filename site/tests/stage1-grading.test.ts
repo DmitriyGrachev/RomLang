@@ -7,7 +7,11 @@ const resultMarkers = [
   'prin urmare', 'drept urmare', 'așadar', 'în consecință', 'deci',
   'ca urmare', 'astfel', 'de aceea', 'ca atare', 'din acest motiv',
 ];
-const clauseMarkers = [...resultMarkers, 'așa că', 'astfel că'];
+const consecutive = ['așa că', 'astfel că', 'așa încât', 'astfel încât', 'motiv pentru care'];
+const clauseMarkers = [
+  ...resultMarkers, ...consecutive,
+  ...resultMarkers.filter(marker => marker !== 'deci').map(marker => marker + ','),
+];
 const otherRelations = ['totuși', 'însă', 'de exemplu'];
 
 function check(id: string, accepted: string[], rejected: string[]) {
@@ -30,7 +34,9 @@ const results: [id: string, frame: string, markers?: string[]][] = [
   ['B1.18.practice.o3.3', 'Am verificat, ___ acum știu.', clauseMarkers],
   ['B1.18.control.o3.2', 'Nu mai erau locuri, ___ am ales alt tren.', clauseMarkers],
   ['B1.20.practice.o1.3', '___, alegem acest traseu.'],
+  ['B1.20.practice.o1.3', '___ alegem acest traseu.'],
   ['B1.20.practice.o3.3', 'Nu aveam timp. ___, am amânat vizita.'],
+  ['B1.20.practice.o3.3', 'Nu aveam timp. ___ am amânat vizita.'],
   ['B1.20.retention.o3.1', '___'],
   ['B1.20.retention.lectura-aplicata', '___'],
   ['B1.28.practice.o2.2', 'Datele erau clare, ___ am continuat.', clauseMarkers],
@@ -51,9 +57,13 @@ test('consequences preserve the requested sentence, register and logical relatio
     const fill = (marker: string) => frame.replace('___', marker);
     const wrong = [...otherRelations, 'pentru că', 'ca să', 'în încheiere'];
     if (id === 'B2.32.retention.04') wrong.push('deci');
+    if (markers === clauseMarkers) wrong.push(...consecutive.map(marker => marker + ','));
     check(id, markers.map(fill), wrong.map(fill));
   }
-  check('B1.20.retention.o1.1', ['În concluzie', 'În încheiere'], [...resultMarkers, ...otherRelations]);
+  check('B1.20.practice.o1.3', ['În concluzie, alegem acest traseu.'], ['Așa că, alegem acest traseu.']);
+  check('B1.20.practice.o3.3', ['Nu aveam timp. Așa că am amânat vizita.'], ['Nu aveam timp. Așa că, am amânat vizita.']);
+  check('B1.20.retention.o1.1', ['În concluzie', 'În încheiere', 'În final'], [...resultMarkers, ...otherRelations]);
+  check('B2.19.retention.04', ['În concluzie'], ['În încheiere']);
   check('B1.25.practice.o2.3', ['Deci vin la zece, corect?'], ['Așadar vin la zece, corect?']);
   check('B1.17.o3.recovery', ['așadar'], ['drept urmare']);
 });
@@ -71,6 +81,7 @@ const recall: [id: string, accepted: string[], rejected: string[]][] = [
   ['B2.20.control.10', [
     'Totuși', 'Cu toate acestea', 'Chiar și așa', 'Cu toate astea',
     'În ciuda acestui fapt', 'Chiar și în aceste condiții',
+    'În pofida acestui fapt', 'Și totuși',
   ], ['Prin urmare', 'De exemplu']],
   ['B2.20.retention.05', ['în privința', 'în problema', 'în chestiunea'], ['cu privire la']],
   ['B2.20.retention.07', ['dacă'], ['deoarece', 'deși']],
@@ -78,7 +89,7 @@ const recall: [id: string, accepted: string[], rejected: string[]][] = [
   ['B2.23.retention.02', ['garanta', 'asigura'], ['a garanta', 'garantăm']],
   ['B2.23.control.11', ['garanta', 'asigura'], ['a garanta', 'garantăm']],
   ['B2.24.control.09', [
-    'în legătură cu', 'cu privire la', 'referitor la', 'în ceea ce privește', 'privind', 'despre',
+    'în legătură cu', 'cu privire la', 'referitor la', 'în ceea ce privește', 'privind', 'despre', 'privitor la',
   ], ['în privința', 'în legătură']],
 ];
 
