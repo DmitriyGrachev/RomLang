@@ -37,6 +37,13 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
  };
  if(current)return <ExamAttempt key={current.id} session={current} caption={ready.captions.get(current.id)!} learning={learning} navigate={navigate}/>;
  const fullReady = examReadiness(sessions,fullExamProfile);
+ const eligibleLink = (session: ExamSession) => (
+  <div key={session.id}>
+   <button className="text-button" onClick={()=>navigate('exam-lab',session.id)}>
+    Подходит · {session.paper.title} · {examDate(session.startedAt)} →
+   </button>
+  </div>
+ );
  return <section className="deep-page exam-lab">
   <p className="study-context">RoExam B2 · письменный профиль</p>
   <h1>Письменный пробник B2</h1>
@@ -55,9 +62,7 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
     {ready.met?'Ориентир письменного профиля выполнен.':`Подходящих попыток — ${ready.eligible.length} из 2. Разных дней — ${ready.distinctDays} из 2.`}
    </p>
    {ready.remaining === 0 && <>
-    {ready.eligible.map(s=><div key={s.id}><button className="text-button" onClick={()=>navigate('exam-lab',s.id)}>
-     Подходит · {s.paper.title} · {examDate(s.startedAt)} →
-    </button></div>)}
+    {ready.eligible.map(eligibleLink)}
     {ready.pending.map(s=><div key={s.id}><button className="text-button" onClick={()=>navigate('exam-lab',s.id)}>
      {s.submittedAt?'Внести оценку преподавателя':'Открыть незавершённую попытку · таймер не останавливался'} · {s.paper.title} · {examDate(s.startedAt)} →
     </button></div>)}
@@ -68,6 +73,7 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
    <p><strong>Пять компонентов · нужно не менее 80/100</strong><br/>
     {fullReady.met?'Ориентир пяти компонентов выполнен.':`Подходящих попыток — ${fullReady.eligible.length} из 2. Разных дней — ${fullReady.distinctDays} из 2.`}
    </p>
+   {ready.remaining === 0 && fullReady.eligible.map(eligibleLink)}
    <p className="fine-print">Это учебные ориентиры курса. Условия сертификации уточни в экзаменационном центре. Самооценки хранятся отдельно и в зачёт не идут.</p>
   </div></section>
   <h2>Письменные варианты</h2>

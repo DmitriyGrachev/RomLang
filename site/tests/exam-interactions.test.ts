@@ -4,6 +4,7 @@ import test from 'node:test';
 import {isValidElement, type ReactElement, type ReactNode} from 'react';
 import type {Learning} from '../app/components/useLearning';
 import type {ExamSession} from '../lib/course/exam-types.ts';
+import {examScores} from '../lib/course/exam-engine.ts';
 import {examPapers, examProfile, fullExamPapers, fullExamProfile} from '../lib/course/exams.ts';
 import {CLOCK_RETRY} from '../lib/course/learning-event.ts';
 import {mount} from './fixtures/lesson-hook-harness.mjs';
@@ -107,10 +108,12 @@ function submitted(format: 'written' | 'full', variant: number, at: string): Exa
 function overview(...attempts: ExamSession[]) {
   const exams = Object.fromEntries(attempts.map(s => [s.id, s]));
   const learning = {snapshot:{exams}} as unknown as Learning;
-  const view = mount().render(ExamLab, {learning, navigate:()=>{}});
+  const visits: unknown[][] = [];
+  const view = mount().render(ExamLab, {learning, navigate:(...args: unknown[])=>visits.push(args)});
   const [written, full] = elements(view).filter(e =>
     e.type === 'p' && /^(Письменный профиль|Пять компонентов) · нужно/.test(screenText(e)));
-  return {written:screenText(written), full:screenText(full), text:screenText(view)};
+  const links = elements(view).filter(e => e.type === 'button' && screenText(e).startsWith('Подходит ·'));
+  return {written:screenText(written), full:screenText(full), text:screenText(view), links, visits};
 }
 
 test('ExamLab shows separate targets before opening either format and counts a shared reserve only once', () => {
@@ -128,10 +131,35 @@ test('ExamLab shows separate targets before opening either format and counts a s
   assert.match(mixed.text, /Новых вариантов нет/);
   assert.match(mixed.written, /попыток — 1 из 2/);
   assert.match(mixed.full, /попыток — 1 из 2/);
+  for (const link of mixed.links) (link.props.onClick as () => void)();
+  assert.deepEqual(mixed.visits, [['exam-lab', first.id], ['exam-lab', second.id]]);
   assert.doesNotMatch(mixed.text, /профиля выполнен|компонентов выполнен/);
   const written = overview(first, submitted('written', 1, second.startedAt));
   assert.match(written.written, /профиля выполнен/);
   assert.match(written.full, /попыток — 0 из 2/);
+});
+
+test('After both full starts, only the qualified 88/100 attempt is linked to the full target', () => {
+  const first = submitted('full', 0, '2026-01-01T10:00:00Z');
+  const second = submitted('full', 1, '2026-01-02T10:00:00Z');
+  for (const session of [first, second]) {
+    for (const part of ['listening', 'reading', 'language'] as const) {
+      session.results[part] = {...session.results[part]!, correct:20, score:20};
+    }
+    for (const review of session.reviews) {
+      review.total = session === first ? 14 : review.part === 'speaking' ? 12 : 16;
+    }
+    assert.equal(examScores(session).total, 88);
+  }
+  assert.equal(overview(first).links.length, 0);
+  const result = overview(first, second);
+  assert.match(result.full, /попыток — 1 из 2/);
+  assert.equal(result.links.length, 1);
+  const [link] = result.links;
+  assert.ok(screenText(link).includes(first.paper.title));
+  assert.ok(result.text.indexOf(screenText(link)) > result.text.indexOf(result.full));
+  (link.props.onClick as () => void)();
+  assert.deepEqual(result.visits, [['exam-lab', first.id]]);
 });
 
 test('Five components require separate Bucharest days, independent work and both teacher reviews', () => {
