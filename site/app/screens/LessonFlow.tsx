@@ -466,7 +466,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         ? <span>{result.canonical}</span>
         : <GapAnswer prompt={practice.exercise.prompt} canonical={result.canonical} />)}
       {practice.exercise.kind === 'explain' && result.status === 'pending' && <ExplainChecklist answer={answer} terms={explainKeyTerms(practice.exercise)} />}
-      <AnswerDetail chapter={chapter} item={practice.exercise} receipt={receipt}/>
+      {!unconfirmedAttempts.has(practice.id) && <AnswerDetail learning={learning} chapter={chapter} item={practice.exercise} receipt={receipt}/>}
       {practice.exercise.explanation && <p>{practice.exercise.explanation}</p>}
       {result.status === 'pending' && <p>Свободное объяснение требует проверки по смыслу.</p>}
       {lessonRepair(practice, result.status) && <p>Задание вернётся в конце урока.</p>}

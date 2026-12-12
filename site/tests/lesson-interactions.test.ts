@@ -33,9 +33,13 @@ import {validateEvent as replayEvent} from '../lib/course/record-engine.ts';
 import {visibleLanguageSupport, romanianTextSegments, findRomanianPhraseMatches} from '../lib/course/romanian-glossary.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 import {buildContentBundles} from '../scripts/build-content-bundles.mjs';
+import {ActiveStudySession} from '../lib/course/active-study-session.ts';
+import {startStudySession, recordStudySessionAttempt} from '../lib/course/study-session.ts';
 import {mount} from './fixtures/lesson-hook-harness.mjs';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true}});
+const {AnswerDetail} = await import('../app/components/AnswerDetail.tsx');
+const {default: LearningSession} = await import('../app/components/LearningSession.tsx');
 const {SavedStudyAnswer} = await import('../app/components/SavedStudyAnswer.tsx');
 const {DeepChapterView, DeepPracticeView} = await import('../app/components/DeepCourse.tsx');
 const {default: TextbookChapter} = await import('../app/components/TextbookChapter.tsx');
@@ -511,13 +515,75 @@ test('specific feedback appears only after confirmation, without adding any data
   assert.doesNotMatch(renderToStaticMarkup(check.body), /В твоём ответе/u);
   check.onAction();
   assert.doesNotMatch(renderToStaticMarkup(feedback(flow.render()).body), /В твоём ответе/u);
+  const saved = run.sent.find(event => event.payload.action === 'attempt')!;
+  run.publish({pending: true});
+  assert.doesNotMatch(renderToStaticMarkup(feedback(flow.render()).body), /В твоём ответе/u);
+  run.learning.pendingEventIds = new Set([saved.id]);
+  assert.doesNotMatch(renderToStaticMarkup(feedback(flow.render()).body), /В твоём ответе/u);
+  run.learning.pendingEventIds = new Set();
   run.publish();
   const result = feedback(flow.render());
   assert.match(renderToStaticMarkup(result.body), /Eu уже стоит перед пропуском/u);
-  const saved = run.sent.find(event => event.payload.action === 'attempt')!;
   assert.equal(saved.payload.status, 'incorrect');
   assert.doesNotMatch(JSON.stringify(saved), /стоит перед пропуском|answerNote/u);
   flow.unmount();
+});
+
+test('a rejected queued answer never reveals a specific lesson diagnosis', () => {
+  storage();
+  const chapter = deepChapters.find(c => c.id === 'G.A1.01')!;
+  const run = driver(chapter);
+  const flow = openLesson(chapter, run.learning);
+  finishOpeningCard(flow.render);
+  edit(flow.render(), 'Eu este');
+  feedback(flow.render()).onAction();
+  const event = run.sent.at(-1)!;
+  run.publish({pending: true});
+  run.learning.pendingEventIds = new Set([event.id]);
+  assert.doesNotMatch(renderToStaticMarkup(feedback(flow.render()).body), /В твоём ответе/u);
+  run.publish({omit: [event.id]});
+  run.learning.pendingEventIds = new Set();
+  run.learning.conflicts = [{event, reason: 'Отклонено'}];
+  const retry = flow.render();
+  assert.equal(fieldValue(retry), 'Eu este');
+  assert.doesNotMatch(renderToStaticMarkup(feedback(retry).body), /В твоём ответе/u);
+  flow.unmount();
+});
+
+test('practice and short sessions guard individual feedback by attempt ID, including stale optimistic snapshots', () => {
+  const chapter = deepChapters.find(c => c.id === 'G.A1.01')!;
+  for (const short of [false, true]) {
+    storage();
+    const {learning, sent, publish} = driver(chapter);
+    const renderer = mount();
+    const memory = new ActiveStudySession();
+    const practice = short ? undefined : openPractice(learning, chapter.id);
+    if (practice) submitPractice(practice, 'Eu este');
+    else {
+      const round = startStudySession({id: chapter.id + '~5', source: chapter.id, size: 5}, [], learning.accountScope)!;
+      const event = learning.send('study', {...round.items[0], action: 'attempt', answer: 'Eu este'});
+      memory.remember(recordStudySessionAttempt(round, lessonEvidence(event)));
+    }
+    const session = LearningSession({learning, navigate, sessionMemory: memory});
+    const details = () => {
+      const tree = practice ? practice.render() : renderer.render(session.type, session.props);
+      const detail = find(tree, node => node.type === AnswerDetail);
+      return renderToStaticMarkup(detail);
+    };
+    const event = sent.find(e => e.payload.action === 'attempt')!;
+    publish({pending: true});
+    learning.pendingEventIds = new Set([event.id]);
+    assert.equal(details(), '');
+    learning.pendingEventIds = new Set(['other']);
+    assert.match(details(), /Eu уже стоит перед пропуском/u);
+    publish();
+    learning.pendingEventIds = new Set();
+    assert.match(details(), /Eu уже стоит перед пропуском/u);
+    learning.conflicts = [{event, reason: 'Отклонено'}];
+    assert.equal(details(), '');
+    practice?.unmount();
+    renderer.unmount();
+  }
 });
 
 test('a practice check displays the full objective only with its result', t => {

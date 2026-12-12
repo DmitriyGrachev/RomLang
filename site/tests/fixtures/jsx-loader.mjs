@@ -54,7 +54,7 @@ export function resolve(specifier, context, nextResolve) {
     return nextResolve(new URL('lesson-hook-harness.mjs', import.meta.url).href, context);
   }
   if (lessonInteractions && parent?.startsWith(site.href)) {
-    if (specifier === 'react' && ['screens/ReferencePage.tsx', 'screens/GrammarTablesPage.tsx', 'screens/LessonFlow.tsx', 'shell/AppShell.tsx', 'components/DeepCourse.tsx', 'components/TextbookChapter.tsx', 'components/SavedStudyAnswer.tsx',
+    if (specifier === 'react' && ['screens/ReferencePage.tsx', 'screens/GrammarTablesPage.tsx', 'screens/LessonFlow.tsx', 'shell/AppShell.tsx', 'components/DeepCourse.tsx', 'components/LearningSession.tsx', 'components/TextbookChapter.tsx', 'components/SavedStudyAnswer.tsx',
       'screens/DictionaryPage.tsx', 'screens/ReviewPage.tsx', 'components/StudyStudio.tsx',
       'components/useRoundReceipts.ts', 'ds/LessonShell.tsx', 'ds/useModal.ts']
       .some(path => parent === new URL(path, app).href)) {
