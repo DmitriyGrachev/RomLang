@@ -31,8 +31,8 @@
       "definite": "bursa"
     },
     "example": {
-      "ro": "Bursa acoperă taxa.",
-      "ru": "Стипендия покрывает оплату."
+      "ro": "Bursa acoperă taxa de studii.",
+      "ru": "Стипендия покрывает плату за обучение."
     }
   },
   {
@@ -218,8 +218,8 @@
       "participle": "crescut"
     },
     "example": {
-      "ro": "Participarea a crescut cu zece persoane.",
-      "ru": "Участие выросло на десять человек."
+      "ro": "Numărul participanților a crescut cu zece.",
+      "ru": "Число участников выросло на десять человек."
     },
     "note": "Переходный: «a crește copii» — растить детей; непереходный: «prețul crește» — цена растёт."
   },
@@ -245,7 +245,7 @@
   {
     "id": "ACA.B2.02.w5",
     "lemma": "dispărea",
-    "stress": "dispăréa",
+    "stress": "dispăreá",
     "ru": "исчезать",
     "pos": "verb",
     "level": "B2",
@@ -349,8 +349,8 @@
       "participle": "generalizat"
     },
     "example": {
-      "ro": "Nu generalizăm două experiențe.",
-      "ru": "Мы не обобщаем два опыта."
+      "ro": "Nu putem generaliza pe baza a doar două exemple.",
+      "ru": "Мы не можем делать обобщения всего по двум примерам."
     }
   },
   {
@@ -496,13 +496,14 @@
       "conjugation": "III",
       "eu": "întrerup",
       "el": "întrerupe",
-      "participle": "întrerupt"
+      "participle": "întrerupt",
+      "reflexive": "se"
     },
     "example": {
-      "ro": "Lumina s-a întrerupt.",
-      "ru": "Свет прервался."
+      "ro": "S-a întrerupt legătura.",
+      "ru": "Связь прервалась."
     },
-    "note": "a se întrerupe — прерываться: «Lumina s-a întrerupt» — «Свет прервался»."
+    "note": "A se întrerupe — прерываться. A întrerupe o conversație — прервать разговор."
   },
   {
     "id": "ACA.B2.19.w7",
@@ -671,14 +672,14 @@
   {
     "id": "ACA.B2.14.w1",
     "lemma": "potrivit",
-    "stress": "potrívit",
+    "stress": "potrivít",
     "ru": "согласно; по словам",
     "pos": "prep",
     "level": "B2",
     "theme": "grammar-words",
     "example": {
-      "ro": "Potrivit raportului, accesul a crescut.",
-      "ru": "Согласно отчёту, доступ вырос."
+      "ro": "Potrivit raportului, numărul de vizitatori a crescut.",
+      "ru": "Согласно отчёту, число посетителей выросло."
     },
     "note": "После potrivit — дательный падеж: «potrivit raportului», «potrivit lui Dan». Как прилагательное — «подходящий»."
   },
@@ -700,7 +701,7 @@
       "ro": "Orarul oferă predictibilitate.",
       "ru": "Расписание даёт предсказуемость."
     },
-    "note": "чаще previzibilitate"
+    "note": "Predictibilitatea programului — предсказуемость графика."
   },
   {
     "id": "ACA.B2.16.w3",
@@ -946,7 +947,7 @@
   {
     "id": "ACA.B2.15.w6",
     "lemma": "scădea",
-    "stress": "scădéa",
+    "stress": "scădeá",
     "ru": "снижаться; уменьшаться; вычитать",
     "pos": "verb",
     "level": "B2",
@@ -1147,7 +1148,7 @@
       "ro": "Am 30 de ani.",
       "ru": "Мне 30 лет."
     },
-    "note": "Возраст: «Am 30 de ani» — буквально «Я имею 30 лет»; «Am 28 de ani» — форма мн. ч. ani после числа берёт «de»."
+    "note": "О возрасте говорят с глаголом a avea. Am 18 ani — мне 18 лет. Am 28 de ani — мне 28 лет."
   },
   {
     "id": "A1.d036",
@@ -1560,7 +1561,7 @@
     ],
     "lemma": "cameră",
     "stress": "cámeră",
-    "ru": "комната; камера",
+    "ru": "комната; номер в гостинице; камера",
     "pos": "noun",
     "level": "A1",
     "theme": "home",
@@ -1797,7 +1798,7 @@
       "ro": "Mergem la cinema?",
       "ru": "Пойдём в кино?"
     },
-    "note": "«La cinema» — в кино; здание часто называют cinematograf."
+    "note": "La cinema — в кино. С определённым артиклем — cinemaul. Два кинотеатра — două cinemauri или două cinematografe (от cinematograf)."
   },
   {
     "id": "A1.d044",
@@ -1839,8 +1840,8 @@
       "participle": "coborât"
     },
     "example": {
-      "ro": "Cobor la centru.",
-      "ru": "Я выхожу в центре."
+      "ro": "Cobor la următoarea stație.",
+      "ru": "Я выхожу на следующей остановке."
     },
     "note": "Выйти из автобуса — «a coborî din autobuz»."
   },
@@ -1952,7 +1953,8 @@
       "conjugation": "I",
       "eu": "culc",
       "el": "culcă",
-      "participle": "culcat"
+      "participle": "culcat",
+      "reflexive": "se"
     },
     "example": {
       "ro": "Mă culc la zece.",
@@ -2045,7 +2047,7 @@
     ],
     "lemma": "dată",
     "stress": "dátă",
-    "ru": "дата; раз; (мн. date) данные",
+    "ru": "дата; раз; (мн. ч. date) данные",
     "pos": "noun",
     "level": "A1",
     "theme": "time-calendar",
@@ -2058,7 +2060,7 @@
       "ro": "Care este data?",
       "ru": "Какое сегодня число?"
     },
-    "note": "«O dată» — один раз; мн. ч. date — ещё и «данные»."
+    "note": "Două date — две даты. В значении «раз» у слова dată множественное число dăți, но при счёте говорят o dată — один раз, de două ori — два раза. Date personale — личные данные."
   },
   {
     "id": "A1.d089",
@@ -2184,8 +2186,8 @@
       "definite": "drumul"
     },
     "example": {
-      "ro": "Întreb despre drum.",
-      "ru": "Я спрашиваю о дороге."
+      "ro": "Poți să-mi arăți drumul spre gară?",
+      "ru": "Можешь показать мне дорогу к вокзалу?"
     }
   },
   {
@@ -2206,7 +2208,7 @@
       "ro": "Vorbesc engleză.",
       "ru": "Я говорю по-английски."
     },
-    "note": "Названия языков — без артикля: «vorbesc engleză»."
+    "note": "Vorbesc engleză — я говорю по-английски. Сравните с Engleza e utilă — английский язык полезен."
   },
   {
     "id": "A1.d046",

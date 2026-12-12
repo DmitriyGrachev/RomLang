@@ -1,0 +1,11 @@
+# Карточки 02 и 03
+
+Проверены 121 и 120 статей, включая переводы и связи с 328 исходными карточками. Строк P1 нет.
+
+- **ACA.B1.19.w10**. Сохранил мужской род для связок. Употребление *conectori discursivi* подтверждает [Институт лингвистики, SIL 2013](https://lingv.ro/wp-content/uploads/2015/05/SIL-2013.pdf#page=236). В [DOOM³](https://dexonline.ro/definitie/conector) мужской род указан для логического оператора, средний *conectoare* для деталей. В примечании развёл эти формы по контексту.
+- **A1.d2100**. [DOOM³](https://dexonline.ro/definitie/cinema) подтверждает *cinemá, cinemaul, cinemauri* для кинозалов. Уточнил, что *cinematografe* относится к [cinematograf](https://dexonline.ro/definitie/cinematograf).
+- **ACA.B1.02.w8**. В значении длительности [dura](https://dexonline.ro/definitie/dura) дан в DOOM³ в третьем лице. Убрал *durez*. У **ACA.B1.10.w9** снял множественное число [fiabilitate](https://dexonline.ro/definitie/fiabilitate). Исправил ударения **ACA.B2.02.w5** [dispăreá](https://dexonline.ro/definitie/dispărea), **ACA.B2.15.w6** [scădeá](https://dexonline.ro/definitie/scădea), **ACA.B2.14.w1** [potrivít](https://dexonline.ro/definitie/potrivit). Для *potrivit raportului* сохранён разбор по функции предлога с дательным, в DOOM³ используется наречная трактовка.
+- У **A1.d2010** разграничил [date и dăți](https://dexonline.ro/definitie/dată). Ссылки из других партий на **ACA.B1.17.w11** *surprinde* и **ACA.B2.03.w4** *regreta* проверены. Формы *surprinsă* и существительное *regret* остаются в отдельных статьях.
+- Восстановил *se* по исходным карточкам **ACA.A2.05.w5**, **ACA.B1.16.w5**, **ACA.B1.01.w9**, **ACA.B1.03.w10**, **ACA.B2.02.w8**, **A1.d2033**. Уточнил примеры возврата денег и товара (**ACA.A2.10.w9**, **w8**), аренды (**ACA.A2.04.w3**), получения и отслеживания посылки (**ACA.A2.14.w11**, **ACA.B1.06.w10**). У **ACA.B1.07.w11** пример теперь про скамейку.
+
+**Координатору.** При объединении сохраняются исходные ударения **A1.d2100** CI-ne-ma, **A1.d2015** a-ma-BIL, **A1.d2091** cu-RI-er. В лексиконе верно *cinemá*, [amábil](https://dexonline.ro/definitie/amabil), [curiér](https://dexonline.ro/definitie/curier). Также сохраняются исходные примеры, включая «Освещение прервалось» (**ACA.B2.02.w8**). Исправление исходных карточек выходит за границы партии.
