@@ -52,3 +52,33 @@ test('новая утечка не компенсируется исправле
     added: ['a:instruction'], fixed: ['b:keyOpen'], retained: ['a:keyOpen'],
   });
 });
+
+test('таблица форм проверяется по ячейкам, в том числе после подстановки в контекст', () => {
+  const q = { ...item, prompt: 'Вставьте предлог.', context: 'Ia un litru ___ lapte.', answers: ['de'] };
+  const source = { ...chapter, forms: [{ rows: [['Объём', 'un litru de lapte']] }], exercises: [q] };
+  const [{ matches }] = audit([source]);
+  assert.equal(matches.theoryCopy, 'un litru de lapte');
+  assert.equal(matches.restored, 'un litru de lapte');
+  assert.deepEqual(violations([source], {}), ['one:examples', 'one:theoryCopy']);
+  assert.deepEqual(violations([{ ...source, forms: [{ rows: [['un litru', 'de lapte']] }] }], {}), []);
+});
+
+test('разбор ошибки и сопоставление проверяются во всех режимах контроля', () => {
+  const q = { ...item, prompt: 'Întreb «că» mai sunt bilete.', answers: ['dacă'] };
+  const source = { ...chapter, pitfalls: [{ right: 'Întreb dacă mai sunt bilete.' }],
+    exercises: [q, { ...q, id: 'later', mode: 'retention' },
+      { ...q, id: 'reserve', recovery: true, mode: 'retention' }, { ...q, id: 'practice', mode: 'practice' }] };
+  assert.deepEqual(violations([source], {}), ['later:examples', 'later:theoryCopy',
+    'one:examples', 'one:theoryCopy', 'reserve:examples', 'reserve:theoryCopy']);
+  const comparison = { ...chapter, contrasts: [{ left: { ro: 'Întreb dacă mai sunt bilete.' } }], exercises: [q] };
+  assert.equal(audit([comparison])[0].matches.restored, 'întreb dacă mai sunt bilete');
+  assert.deepEqual(violations([chapter], {}), ['one:examples']);
+});
+
+test('исключение для одной формулы не скрывает следующую копию в том же задании', () => {
+  const source = { ...chapter, sections: [{ key: 'depth', body: ['Mi se pare că', 'Ana e cu el.'] }],
+    exercises: [{ ...item, prompt: 'Mi se pare că Ana e cu el.' }] };
+  const allowed = { 'one:theoryCopy:mi se pare că': 'Формула оценки' };
+  assert.deepEqual(violations([source], allowed), ['one:theoryCopy']);
+  assert.deepEqual(violations([{ ...source, exercises: [{ ...item, prompt: 'Mi se pare că plouă.' }] }], allowed), []);
+});

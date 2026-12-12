@@ -131,7 +131,7 @@
   ],
   "G.A1.19": [
     "Поставь a pleca после să. Noi vrem să [plecăm] la bibliotecă.",
-    "Поставь a fi после să. El vrea să [fie] acolo.",
+    "Поставь a fi после să. Mara speră să [fie] medic.",
     "Отрицается действие «опоздать». Vreau să [nu] întârzii."
   ],
   "G.A1.20": [
@@ -366,7 +366,7 @@
   ],
   "G.B1.14": [
     "Дай gerunziu от a scrie. [Scriind] des, a câștigat încredere.",
-    "Разверните «Ieșind din lift, am văzut-o pe Ana» во временную часть от первого лица с a ieși в imperfect. În timp ce [ieșeam|eu ieșeam] din lift, am văzut-o pe Ana.",
+    "Разверните «Urcând scările, am auzit muzică» во временную часть от первого лица с a urca в imperfect. În timp ce [urcam|eu urcam] scările, am auzit muzică.",
     "Разверни «Citind mesajul, am înțeles.» через «когда я прочёл» в perfect compus. Când [am citit] mesajul, am înțeles."
   ],
   "G.B1.15": [
@@ -391,7 +391,7 @@
   ],
   "G.B1.19": [
     "Фактическая уступка: хотя. [Deși|Cu toate că|Chiar dacă|În ciuda faptului că|Măcar că] era frig, am ieșit.",
-    "Укажи развернутую гипотетическую уступку «даже если». [Chiar dacă|Chiar și dacă] ar ploua, am pleca.",
+    "Укажи гипотетическую уступку «даже если». [Chiar dacă|Chiar și dacă] ar ninge, am merge la concert.",
     "Дополни именную уступку. În ciuda [oboselii], a continuat. Слово: oboseală."
   ],
   "G.B1.20": [
@@ -472,7 +472,7 @@
   "G.B2.07": [
     "Попроси друга показать тебе договор. Замени mie и contractul клитиками в утвердительном приказе для tu от a arăta. [Arată-mi-l] după curs!",
     "Запрети другу отдавать тебе карту до вечера. Замени mie и harta клитиками и поставь a da в отрицательный императив для tu. [Nu mi-o da] până diseară!",
-    "Попроси вежливо передать тебе ключи. Замени mie и cheile клитиками, поставь a da в conjunctiv. Vă rog [să mi le dați] la recepție."
+    "Попроси вежливо прислать тебе фотографии. Замени mie и fotografiile клитиками и поставь a trimite в conjunctiv. Vă rog [să mi le trimiteți] prin e-mail."
   ],
   "G.B2.08": [
     "Согласуй указательное. Avizul [acestui] tânăr expert contează.",
@@ -481,7 +481,7 @@
   ],
   "G.B2.09": [
     "У ссылки два согласования. Instituția [al cărei] director a răspuns publică raportul.",
-    "Укажи адресата женского рода. Autoarea [căreia] i-am scris vine mâine.",
+    "Укажи адресата женского рода формой care в дательном падеже. Medicul a sunat-o pe pacienta [căreia] i-a prescris tratamentul.",
     "Добавь длинную форму этот после существительного в дательном. I-am răspuns colegului [acestuia]."
   ],
   "G.B2.10": [
@@ -556,7 +556,7 @@
   ],
   "G.B2.24": [
     "Укажи тему письма, вставив предлог в устойчивый оборот. Solicit detalii în legătură [cu] programul de burse.",
-    "Запроси ясный письменный ответ. Vă rog să îmi [comunicați] termenul în scris. Глагол: a comunica.",
+    "Вежливо попроси сообщить номер заявки. Поставь a comunica в нужную форму. V-aș ruga să îmi [comunicați] numărul cererii.",
     "Сообщи, что отправляешь смету в приложении. Вставь одно существительное без артикля. Trimit devizul în [anexă]."
   ],
   "G.B2.25": [

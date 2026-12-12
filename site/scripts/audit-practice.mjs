@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { deepChapters, studyLevels } from '../lib/course/deep.ts';
 import { normalizeDeep } from '../lib/course/deep-grading.ts';
+import { visualsForChapter } from '../lib/course/theory-visuals.ts';
 
 const modes = ['practice', 'control', 'retention', 'recovery'];
 const norm = s => s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}'-]+/gu, ' ').trim();
@@ -12,6 +13,7 @@ const discourse = /аргумент|посреднич|медиаци|синте
 const instruction = /(?<!\p{L})(?:использу(?:йте|й)|use)\s*[:—-]?\s*[«"“‘']?\s*(?:a )?$/u;
 
 export function detectKeys(exercise) {
+  /** @type {Record<string, string>} */
   const matches = {};
   for (const field of ['prompt', 'context', 'translation']) {
     const source = normalizeDeep(exercise[field] ?? '');
@@ -33,37 +35,71 @@ export function detectKeys(exercise) {
   return matches;
 }
 
-export function audit(chapters) {
+// Keep cells, paragraphs and individual examples separate. The same sentence
+// may contain punctuation in one version and none in the other.
+function latinRuns(text) {
+  return text.normalize('NFC').split(/[^\p{Script=Latin}\p{N}'\s-]+/u)
+    .map(norm).filter(s => length(s) >= 4);
+}
+
+function theoryMatcher(chapter, allowlist) {
+  const fields = [];
+  function collect(value) {
+    if (typeof value === 'string') fields.push(value);
+    else if (value && typeof value === 'object') {
+      for (const [key, child] of Object.entries(value)) {
+        if (!['id', 'chapterId', 'key', 'sourceIds', 'url', 'from', 'to'].includes(key)) collect(child);
+      }
+    }
+  }
+  collect([chapter.title, chapter.summary, chapter.objectives, chapter.sections, chapter.forms,
+    chapter.examples, chapter.contrasts, chapter.pitfalls, chapter.selfExplanation,
+    chapter.vocabulary, chapter.ruleReferences, visualsForChapter(chapter.id)]);
+  const sources = ' ' + fields.map(norm).filter(s => length(s) >= 4).join(' | ') + ' ';
+  const fragments = [...new Set(fields.flatMap(text => [
+    ...latinRuns(text), ...latinRuns(norm(text)),
+  ]))].sort((a, b) => b.length - a.length);
+  return (id, texts) => {
+    // Skip only the exact formula. Keep looking for other copies in this item.
+    const allowed = run => Object.hasOwn(allowlist, id + ':theoryCopy:' + run);
+    for (const text of texts) {
+      const source = ' ' + text.split(/_{2,}/).map(norm).join(' | ') + ' ';
+      const embedded = fragments.find(run => source.includes(' ' + run + ' ') && !allowed(run));
+      if (embedded) return embedded;
+      const part = latinRuns(text).find(run => sources.includes(' ' + run + ' ') && !allowed(run));
+      if (part) return part;
+    }
+  };
+}
+
+export function audit(chapters, allowlist = {}) {
   const rows = [];
   const groups = new Map();
   for (const chapter of chapters) {
-    const examples = chapter.examples.map(e => norm(e.ro)).filter(s => length(s) >= 3);
-    const theory = norm(chapter.sections.flatMap(s => s.body).join(' '));
+    const examples = (chapter.examples ?? []).map(e => norm(e.ro)).filter(s => length(s) >= 3);
+    const theoryMatch = theoryMatcher(chapter, allowlist);
     for (const e of chapter.exercises) {
       const matches = detectKeys(e);
       const raw = [e.prompt, e.context ?? ''];
       const normalized = raw.map(norm);
-      const restore = s => e.answers.flatMap(a => [s.replace(/_{2,}/g, a), s.replace(/«[^»]+»/g, a)]);
-      const solved = [...e.answers, ...raw.flatMap(restore)].map(norm);
+      const restore = s => e.answers.flatMap(a => [s.replace(/_{2,}/g, a), s.replace(/«[^»]+»/g, a)])
+        .filter(result => result !== s);
+      const solutions = [...e.answers, ...raw.flatMap(restore)];
+      const solved = solutions.map(norm);
       for (const example of examples) {
         if (normalized.some(s => has(s, example))) matches.exampleCopy ??= example;
         else if (solved.some(s => has(s, example))) matches.restored ??= example;
       }
-      // Stage 0 uses entire Latin runs and restores only the prompt for this metric.
-      for (const text of [...raw, ...e.answers, ...restore(e.prompt)]) {
-        const fragment = text.split(/[^\p{Script=Latin}\p{N}'\s-]+/u).map(norm)
-          .find(s => length(s) >= 4 && has(theory, s));
-        if (fragment) {
-          matches.theoryCopy = fragment;
-          break;
-        }
-      }
+      const visible = theoryMatch(e.id, raw);
+      const restored = theoryMatch(e.id, solutions);
+      if (visible || restored) matches.theoryCopy = visible || restored;
+      if (restored && restored !== visible) matches.restored ??= restored;
       const longest = e.answers.reduce((a, b) => a && length(a) >= length(b) ? a : b, '');
       if (e.kind === 'choice') matches.choice = e.kind;
       if (longest && length(longest) <= 2) {
         matches.shortAnswer = longest;
         if (length(longest) === 1 && !matches.choice) matches.oneOpen = longest;
-        const label = chapter.objectives.find(o => o.id === e.objectiveId)?.label;
+        const label = chapter.objectives?.find(o => o.id === e.objectiveId)?.label;
         if (label && discourse.test(label)) matches.objectiveFit = label;
       }
       const row = {
@@ -153,7 +189,7 @@ function report(rows, chapters, directory) {
     '# Этап 3. Практика до правок',
     'Из site/ запустите npm run audit:practice для пересоздания снимка. Для сравнения без записи используйте npm run audit:practice -- --compare docs/audits/2026-12-12-stage3/metrics/items.json. Дельта равна текущему значению минус исходное. В items.json попадают только задания с метками, поэтому сравниваются абсолютные счётчики и баллы.',
     'Резерв выделен из retention. Каждая метка считается один раз на задание. В matches хранится первое совпадение. choiceShare — доля choice от 0 до 1. Ключ ищется целыми словами после normalizeDeep в prompt, context и translation, без choices и подсказок. instruction отмечает «Используйте» или Use перед ключом, в том числе с a перед инфинитивом.',
-    'По §2.3 этапа 0 exampleCopy ищет целый пример от трёх слов в условии или контексте. restored ищет другие примеры в полном ответе и после подстановки в пропуск или «кавычки». examples объединяет обе метки. theoryCopy ищет цельный латинский фрагмент от четырёх слов в sections.body, union объединяет его с examples.',
+    'exampleCopy ищет целый пример от трёх слов в условии или контексте. theoryCopy ищет цельный латинский фрагмент от четырёх слов во всей теории главы, включая таблицы, разборы и схемы. restored отмечает совпадения с примерами и теорией в ответе или после подстановки в пропуск или «кавычки». examples объединяет exampleCopy и restored, union добавляет theoryCopy.',
     'По §9.1 template требует минимум три русских слова после удаления «кавычек» и части от «Перевод:», совпадение минимум в двух главах по всему курсу. shortAnswer требует до двух слов во всех вариантах, oneOpen — до одного вне choice. objectiveFit отмечает короткие ответы при упоминании дискурсивных навыков в названии цели (аргумент, письмо, пересказ и др.). Требуется ручная проверка, особенно для выбора и извлечения из текста.',
     'Приоритет = 10 × keyOpen + 5 × instruction + 8 × examples вне practice + 3 × examples в practice + 2 × objectiveFit + theoryCopy + template. Метки складываются. При равенстве выше меньший ID.',
     '## Сверка с этапом 0',
