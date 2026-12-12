@@ -739,6 +739,9 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     ['G.B2.15.control.03', 'să completați'],
     ['G.B2.17.control.03', 'Organizarea'],
   ]);
+  // Keep the original inputs for the two rewritten B1 recovery tasks.
+  historicalKeys.set('G.B1.20.o2.recovery', 'ceea ce');
+  historicalKeys.set('G.B1.26.o3.recovery', 'raportului');
   // Practice order before "Chiar dacă" was also accepted for factual concessions.
   const b213Order = '01 02 03 04 09 05 06 07 08 10 11 12 13 14 15 16 17 18 19 20'.split(' ');
   const historicalCatalog = {
