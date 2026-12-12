@@ -1,8 +1,8 @@
 'use client';
 import {useEffect,useEffectEvent,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Clock,FileText,ShieldCheck} from 'lucide-react';
-import {examPapers,examProfile,examSample,fullExamPapers} from '../../lib/course/exams';
-import {examActivePart,examRemaining,examWaitSeconds,examScores,writtenReserveStatus,examWritingCriteria,examSpeakingCriteria} from '../../lib/course/exam-engine';
+import {examPapers,examProfile,examSample,fullExamPapers,fullExamProfile} from '../../lib/course/exams';
+import {examActivePart,examRemaining,examWaitSeconds,examScores,examReadiness,writtenReserveStatus,examWritingCriteria,examSpeakingCriteria} from '../../lib/course/exam-engine';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event';
 import {CLOCK_RETRY} from '../../lib/course/learning-event';
 import {gradeDeepAnswer} from '../../lib/course/deep-engine';
@@ -36,6 +36,14 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
   }catch(e){setError((e as Error).message)}
  };
  if(current)return <ExamAttempt key={current.id} session={current} caption={ready.captions.get(current.id)!} learning={learning} navigate={navigate}/>;
+ const fullReady = examReadiness(sessions,fullExamProfile);
+ const eligibleLink = (session: ExamSession) => (
+  <div key={session.id}>
+   <button className="text-button" onClick={()=>navigate('exam-lab',session.id)}>
+    Подходит · {session.paper.title} · {examDate(session.startedAt)} →
+   </button>
+  </div>
+ );
  return <section className="deep-page exam-lab">
   <p className="study-context">RoExam B2 · письменный профиль</p>
   <h1>Письменный пробник B2</h1>
@@ -44,17 +52,17 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
   <ExamSample/>
   <ExamPairPractice/>
   <section className="exam-readiness"><ShieldCheck size={27}/><div>
-   <h2>Самостоятельный результат</h2>
+   <h2>Два ориентира и общий резерв</h2>
    <strong>{ready.remaining ? `Осталось новых независимых вариантов — ${ready.remaining}.` : 'Новых вариантов нет.'}</strong>
-   <p>Для ориентира начни два разных резервных варианта в разные дни по Бухаресту. Учитывается только первая письменная попытка с таймером без подсказок. Нужно набрать 48/60 и минимум 14/20 за каждую часть. Для письма учитывается последняя оценка преподавателя, которую ты вносишь сам.</p>
    {ready.remaining > 0
-    ? <p>Старт сразу расходует новый вариант, даже без ответа. Если начать без таймера или выбрать пять компонентов, этот вариант уже не подойдёт для письменного ориентира.</p>
+    ? <p>Старт расходует вариант сразу, даже без ответа или без таймера. Если открыть по одному резервному варианту в каждом формате, двух зачётных попыток не будет ни в одном.</p>
     : <p>Повторы подходят для тренировки. Для новой пары нужны другие варианты. Смена формата или версии не возвращает новизну.</p>}
-   <strong>{ready.met?'Ориентир письменного профиля выполнен.':`Подходящих попыток — ${ready.eligible.length} из 2. Разных дней — ${ready.distinctDays} из 2.`}</strong>
+   <p>В одном формате начни два разных новых варианта в разные дни по Бухаресту. Учитываются первые попытки с таймером без подсказок. За каждую часть нужно минимум 14/20. Для письма и речи учитывается последняя оценка преподавателя, которую ты вносишь сам.</p>
+   <p><strong>Письменный профиль · нужно не менее 48/60</strong><br/>
+    {ready.met?'Ориентир письменного профиля выполнен.':`Подходящих попыток — ${ready.eligible.length} из 2. Разных дней — ${ready.distinctDays} из 2.`}
+   </p>
    {ready.remaining === 0 && <>
-    {ready.eligible.map(s=><div key={s.id}><button className="text-button" onClick={()=>navigate('exam-lab',s.id)}>
-     Подходит · {s.paper.title} · {examDate(s.startedAt)} →
-    </button></div>)}
+    {ready.eligible.map(eligibleLink)}
     {ready.pending.map(s=><div key={s.id}><button className="text-button" onClick={()=>navigate('exam-lab',s.id)}>
      {s.submittedAt?'Внести оценку преподавателя':'Открыть незавершённую попытку · таймер не останавливался'} · {s.paper.title} · {examDate(s.startedAt)} →
     </button></div>)}
@@ -62,8 +70,13 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
    {ready.impossible.map(s=><div key={s.id}><button className="text-button" onClick={()=>navigate('exam-lab',s.id)}>
     Не подходит · {examRemaining(s) === 0 ? 'время раздела истекло, баллов или ответов недостаточно' : 'нужный результат уже недостижим'} · {s.paper.title} · {examDate(s.startedAt)} →
    </button></div>)}
-   <p className="fine-print">Этот результат описывает чтение, грамматику, лексику и письмо. Для сертификации организатор проверяет также аудирование и речь. Самопроверка письма остаётся в истории отдельно.</p>
+   <p><strong>Пять компонентов · нужно не менее 80/100</strong><br/>
+    {fullReady.met?'Ориентир пяти компонентов выполнен.':`Подходящих попыток — ${fullReady.eligible.length} из 2. Разных дней — ${fullReady.distinctDays} из 2.`}
+   </p>
+   {ready.remaining === 0 && fullReady.eligible.map(eligibleLink)}
+   <p className="fine-print">Это учебные ориентиры курса. Условия сертификации уточни в экзаменационном центре. Самооценки хранятся отдельно и в зачёт не идут.</p>
   </div></section>
+  <h2>Письменные варианты</h2>
   <div className="exam-paper-grid">{examPapers.map(p=>{
    const used=ready.opened.has(p.id);
    return <article key={p.id}>
@@ -74,6 +87,11 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
     {p.kind==='reserve'&&<button className="text-button" onClick={()=>start(p,'learning')}>Пройти без таймера</button>}</div>
    </article>
   })}</div>
+  <details className="deep-related"><summary>Выбрать пять компонентов с аудированием и речью</summary>
+   <p>Ещё 30 минут на аудирование с синтетическим голосом и 20 минут на речь. Чтение и письмо совпадают с одноимённым письменным вариантом. Первое открытие учитывается в обоих форматах.</p>
+   <p>Новых независимых вариантов осталось — {ready.remaining}. Старт полного формата расходует новый вариант без зачёта для письменного ориентира.</p>
+   {fullExamPapers.map(p=><button key={p.id} className="text-button" onClick={()=>start(p,p.kind==='guided'?'learning':'timed')}>{p.title} · {p.kind==='guided'?'без таймера':'с таймером'}{ready.opened.has(p.id)?' · знакомый вариант':''} →</button>)}
+  </details>
   {error&&<p role="alert" className="error-text">{error}</p>}
   <h2>Мои попытки</h2>
   {sessions.length?<div className="exam-session-list">{sessions.map(s=>{
@@ -90,13 +108,10 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
     })}
    </button>
   })}</div>:<p>Попытки появятся здесь после начала работы.</p>}
-  <details className="deep-related"><summary>Полный формат и внешние материалы</summary>
+  <details className="deep-related"><summary>Формат и материалы RoExam</summary>
    <p>RoExam рекомендует 55 минут на чтение, 45 минут на язык и 60 минут на письмо. В варианте с таймером эти интервалы служат лимитом. Письменные задания требуют 120–140 и 160–180 слов.</p>
    <p>Во всех авторских вариантах ситуации и данные вымышлены. Проверено по описанию RoExam 23 ноября 2026 года.</p>
    <div className="deep-resource-list">{examProfile.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer"><strong>{s.title} ↗</strong></a>)}</div>
-   <h3>Попытка из пяти компонентов</h3><p>Ещё 30 минут на аудирование и 20 на речь. Синтетическое озвучивание и заметки об устном ответе дополняют тренировку. Чтение и письмо совпадают с одноимённым письменным вариантом. Его первое открытие учитывается в обоих режимах.</p>
-   <p>Новых независимых вариантов осталось — {ready.remaining}. Старт полного формата расходует новый вариант без зачёта для письменного ориентира.</p>
-   {fullExamPapers.map(p=><button key={p.id} className="text-button" onClick={()=>start(p,p.kind==='guided'?'learning':'timed')}>{p.title} · {p.kind==='guided'?'без таймера':'с таймером'}{ready.opened.has(p.id)?' · знакомый вариант':''} →</button>)}
   </details>
   <button className="text-button" onClick={()=>navigate('examB2')}>Дополнительные письменные задачи →</button>
  </section>
