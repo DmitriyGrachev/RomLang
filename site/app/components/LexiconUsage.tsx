@@ -11,7 +11,10 @@ export default function LexiconUsage({word, context}: Props) {
   const {lexNote, lexTranslation, lexGrammar, lexLemma} = word;
   const grammar = context !== undefined && lexGrammar;
   const extra = word.lexExample ?? (context !== undefined ? word.examples?.[0] : undefined);
-  const example = extra?.ro !== context ? extra : undefined;
+  const visible = context === undefined
+    ? word.examples?.some(item => item.ro === extra?.ro)
+    : context === extra?.ro;
+  const example = visible ? undefined : extra;
   if (!grammar && !lexTranslation && !example && !lexNote) return null;
   return <section>
     <h3>Словарная статья</h3>

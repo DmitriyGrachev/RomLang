@@ -31,6 +31,15 @@ test('usage adds the reviewed meaning, note and example without replacing a save
   }
   assert.equal(renderUsage(word.id, entry.example.ro).includes(entry.example.ro), false);
   assert.match(renderUsage('ACA.B2.15.w7'), /увеличиваться/);
+  for (const id of ['A1.d050', 'A1.d2019']) {
+    const card = wordMap.get(id)!;
+    const pair = findLexiconEntry(card.lexiconId!)!.example;
+    assert.equal(card.examples[1].ro, pair.ro);
+    assert.ok(!renderUsage(id).includes(pair.ro));
+    assert.ok(!renderUsage(id, pair.ro).includes(pair.ro));
+    assert.ok(renderUsage(id, card.examples[0].ro).includes(pair.ro));
+    assert.ok(renderUsage(id, 'alt context').includes(pair.ru));
+  }
   assert.equal(renderToStaticMarkup(createElement(LexiconUsage, {
     word: undefined,
   })), '');

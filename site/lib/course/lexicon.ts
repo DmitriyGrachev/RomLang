@@ -226,11 +226,12 @@ export function mergeLexicon(dictionary: WordEntry[], lexicon: LexEntry[]): Word
       card.lexLemma = derived.lexLemma;
       card.lexiconId = derived.lexiconId;
       // The dictionary only downloads its level. Carry the extra usage details
-      // with that word and avoid duplicating examples already on the card.
+      // with that word. Only the first pair is available by default in a round.
       if (derived.lexNote) card.lexNote = derived.lexNote;
       if (derived.ru !== card.ru) card.lexTranslation = derived.ru;
       const example = derived.examples[0];
-      if (!card.examples.some(item => item.ro === example.ro)) card.lexExample = example;
+      const first = card.examples[0];
+      if (first?.ro !== example.ro || first.ru !== example.ru) card.lexExample = example;
     }
   }
   return [...merged, ...added];

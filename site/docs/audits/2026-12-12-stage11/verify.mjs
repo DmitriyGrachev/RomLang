@@ -73,7 +73,11 @@ for (const word of dictionary) {
   if (!lexiconId) continue;
   const entry = findLexiconEntry(lexiconId);
   assert.ok(entry && (entry.id === id || entry.alsoIds?.includes(id)), id);
-  assert.equal(word.lexGrammar, formatLexiconGrammar(lexiconSense(entry, id)), id);
+  const sense = lexiconSense(entry, id);
+  assert.equal(word.lexGrammar, formatLexiconGrammar(sense), id);
+  assert.deepEqual(word.lexExample ?? word.examples[0], sense.example, id);
+  assert.equal(word.lexTranslation ?? word.ru, sense.ru, id);
+  assert.equal(word.lexNote, sense.note, id);
 }
 assert.deepEqual(relinked, ['A2.d2077']);
 for (const [id,link] of Object.entries(publishedCoverage)) {
