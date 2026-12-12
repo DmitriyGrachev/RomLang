@@ -824,6 +824,56 @@
       "note": "Сопоставьте повествовательную и вопросительную фразы. В письме к этому различию добавляется переход от общего описания к примеру."
     }
   },
+  "G.B1.32.o1": {
+    "section": "formation",
+    "example": "Am aflat de moartea tatălui tău. Sincere condoleanțe.",
+    "genre": "Обмен личными сообщениями",
+    "transferPrompt": "Директор кружка сообщил, что умерла его мать. Напишите ему по-румынски короткое соболезнование от группы. Поменяйтесь ролями и поблагодарите группу от лица директора. Проверьте, что обе реплики уважительны, нет расспросов и число адресатов в ответе верно.",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1, раздел C, с. 53",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=53",
+      "note": "В разделе C сопоставьте сочувствие и доверие. Обмен сообщениями об утрате составлен для этой главы."
+    },
+    "vocabulary": [
+      "sincere condoleanțe",
+      "îți țin pumnii",
+      "îmi pare rău",
+      "îți mulțumesc"
+    ]
+  },
+  "G.B1.32.o2": {
+    "section": "usage",
+    "example": "Stăm aici de două ore. Nu mai am răbdare.",
+    "genre": "Две реплики в очереди",
+    "transferPrompt": "По-румынски скажите другу, как вам не терпится попасть на премьеру. Через час у закрытой кассы сообщите ему, что терпение кончается. Сверьте обе реплики. Понятно ли, когда вы радуетесь, а когда недовольны задержкой?",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1, раздел C, с. 53",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=53",
+      "note": "В строке о нетерпении сравните два отношения к ожиданию и подберите своё продолжение для каждого."
+    },
+    "vocabulary": [
+      "abia aștept",
+      "sunt dezamăgit",
+      "mă dezgustă",
+      "iubesc / urăsc"
+    ]
+  },
+  "G.B1.32.o3": {
+    "section": "limits",
+    "example": "Paul nu mi-e prea simpatic, dar lucrăm bine împreună.",
+    "genre": "Личный разговор после пробы",
+    "transferPrompt": "Новая напарница перебила вас на пробе. Скажите другу по-румынски, что она вам не очень симпатична. Потом обратитесь к ней самой и попросите дать договорить. Убедитесь, что личная оценка осталась в разговоре с другом, а напарница услышала конкретную просьбу.",
+    "source": {
+      "title": "UBB · Descrierea minimală · B1, раздел C, с. 52",
+      "url": "https://video.elearning.ubbcluj.ro/wp-content/uploads/2016/09/Descrierea-minimala-a-limbii-romane-12-IULIE-2016.pdf#page=52",
+      "note": "В разделе C есть высказывания о симпатии и антипатии. Сопоставьте их силу с задачей разговора после пробы."
+    },
+    "vocabulary": [
+      "mi-e simpatică",
+      "atent la ceilalți",
+      "fetiță"
+    ]
+  },
   "G.B1.23.o1": {
     "section": "formation",
     "example": "Verificarea documentelor durează zece minute.",
