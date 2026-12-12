@@ -26604,7 +26604,9 @@
         "answers": [
           "de exemplu",
           "de pildă",
-          "spre exemplu"
+          "spre exemplu",
+          "spre pildă",
+          "bunăoară"
         ],
         "explanation": "De exemplu выделено двумя запятыми внутри предложения. Оно даёт понять, что вечерний доступ — одно из возможных преимуществ, а список можно продолжить другими пунктами.",
         "hint": "Вечерний доступ занимает одно место в перечне достоинств. Вспомните вводное выражение для частного случая."
@@ -26620,7 +26622,9 @@
         "answers": [
           "de exemplu",
           "de pildă",
-          "spre exemplu"
+          "spre exemplu",
+          "spre pildă",
+          "bunăoară"
         ],
         "explanation": "Вечерний доступ конкретизирует общее слово avantaj, поэтому здесь работает de exemplu. Prin urmare подошло бы при переходе от уже установленной причины к вытекающей из неё оценке.",
         "hint": "Прочитайте слова «одно из преимуществ». Назовите функцию фразы, стоящей между ними и названием преимущества."
@@ -26643,7 +26647,10 @@
           "astfel",
           "de aceea",
           "ca atare",
-          "din acest motiv"
+          "din acest motiv",
+          "drept consecință",
+          "din această cauză",
+          "în concluzie"
         ],
         "explanation": "Prin urmare, în consecință и așadar одинаково связывают пересмотр плана с превышением бюджета. Эти связки стоят в начале второй части перед запятой.",
         "hint": "План пересматривают из-за превышения бюджета. Вставьте вводную связку, которая направляет читателя от основания к решению."
@@ -26666,7 +26673,10 @@
           "astfel",
           "de aceea",
           "ca atare",
-          "din acest motiv"
+          "din acest motiv",
+          "drept consecință",
+          "din această cauză",
+          "în concluzie"
         ],
         "explanation": "Prin urmare показывает, что пересмотр плана следует из превышения бюджета. De exemplu потребовало бы назвать частный случай общей мысли, а здесь вторая часть передаёт действие в ответ на проблему.",
         "hint": "Проверьте, можно ли назвать пересмотр плана частным случаем превышения бюджета. Выберите функцию второй части."
@@ -26852,10 +26862,12 @@
           "deoarece",
           "fiindcă",
           "întrucât",
-          "căci"
+          "căci",
+          "dat fiind că",
+          "având în vedere că"
         ],
-        "explanation": "Pentru că, deoarece, fiindcă и întrucât представляют сокращение числа шагов как причину полезности предложения. В официальном обосновании естественно întrucât, а pentru că подходит и для разговора.",
-        "hint": "Спросите, по какой причине предложение полезно. Подойдёт нейтральный или более книжный союз со значением причины."
+        "explanation": "Pentru că, deoarece, fiindcă, întrucât и căci вводят причину, по которой предложение считают полезным. Обороты dat fiind că и având în vedere că представляют сокращение числа шагов как известный факт, на котором основана оценка.",
+        "hint": "Спросите, по какой причине предложение полезно. Выберите союз или оборот, вводящий основание оценки."
       },
       {
         "id": "G.B2.19.control.02",
@@ -26944,7 +26956,7 @@
         "familyId": "G.B2.19.control.mechanism2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Один эпизод лишь иллюстрирует риск. Поставьте a ilustra в настоящем времени. Incidentul din port ___ pericolul unei manevre grăbite.",
+        "prompt": "Один эпизод лишь иллюстрирует риск. Поставьте a ilustra в настоящем времени. Впишите только пропущенный фрагмент.\nIncidentul din port ___ pericolul unei manevre grăbite.",
         "answers": [
           "ilustrează"
         ],
@@ -27036,7 +27048,7 @@
         "familyId": "G.B2.19.control.new-context-1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Вставьте нейтральный причинный союз. Păstrăm sala de lectură deschisă seara ___ studenții au cursuri până târziu.",
+        "prompt": "Вставьте нейтральный причинный союз. Впишите только пропущенный фрагмент.\nPăstrăm sala de lectură deschisă seara ___ studenții au cursuri până târziu.",
         "answers": [
           "deoarece",
           "pentru că",
@@ -27208,7 +27220,7 @@
         {
           "title": "Mesajul cititorului",
           "author": "Redacția cursului · document didactic fictiv",
-          "text": "„Marțea ies de la curs la ora 18 și găsesc biblioteca închisă.” Biblioteca nu are încă date despre cereri după ora 18. Administratorul poate testa două seri timp de o lună."
+          "text": "„Marțea ies de la curs la ora 18 și găsesc biblioteca închisă.” Biblioteca nu are încă date despre cereri după ora 18. Timp de o lună, administratorul poate testa un program prelungit în două seri pe săptămână."
         }
       ]
     },
@@ -28199,10 +28211,19 @@
         "answers": [
           "Totuși",
           "Cu toate acestea",
-          "Chiar și așa"
+          "Chiar și așa",
+          "Cu toate astea",
+          "În ciuda acestui fapt",
+          "Chiar și în aceste condiții",
+          "În pofida acestui fapt",
+          "Și totuși",
+          "În ciuda acestui lucru",
+          "În pofida acestui lucru",
+          "Și cu toate acestea",
+          "Și cu toate astea"
         ],
         "explanation": "Totuși ведёт от прежней трудности к оставшейся возможности. Здесь испытание сохраняется в меньшем объёме, поскольку говорящие предлагают его ограничить.",
-        "hint": "Нужно показать, что возможность испытания сохраняется вопреки ранее названной трудности. Выберите короткое вводное слово."
+        "hint": "Подберите вводную связку, которая покажет, что испытание всё ещё возможно вопреки названной трудности."
       },
       {
         "id": "G.B2.20.practice.12",
@@ -28215,7 +28236,16 @@
         "answers": [
           "Totuși",
           "Cu toate acestea",
-          "Chiar și așa"
+          "Chiar și așa",
+          "Cu toate astea",
+          "În ciuda acestui fapt",
+          "Chiar și în aceste condiții",
+          "În pofida acestui fapt",
+          "Și totuși",
+          "În ciuda acestui lucru",
+          "În pofida acestui lucru",
+          "Și cu toate acestea",
+          "Și cu toate astea"
         ],
         "explanation": "Totuși показывает, что трудность признана, а сокращённый тест всё ещё возможен. De exemplu могло бы привести частный пример ранее предложенных способов тестирования.",
         "hint": "Ограничение теста отвечает на прежнее препятствие. Проверьте, ожидается ли иллюстрация или указание на возможность вопреки ему."
@@ -28414,8 +28444,8 @@
         "familyId": "G.B2.20.control.mechanism2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Несмотря на всё это, преимущество сохраняется. Введите уступку перед уже поставленной запятой. Впишите только пропущенный фрагмент.\n___, avantajul rămâne.",
-        "context": "Несмотря на всё это, преимущество сохраняется",
+        "prompt": "Несмотря на задержку, книги поступили в магазины вовремя. Выразите уступку. Впишите только пропущенный фрагмент.\nTipografia a primit hârtia cu două zile întârziere. ___, cărțile au ajuns la timp în librării.",
+        "context": "Типография получила бумагу на два дня позже срока. Тем не менее книги вовремя поступили в книжные магазины.",
         "answers": [
           "Cu toate acestea",
           "Totuși",
@@ -28427,10 +28457,11 @@
           "Și totuși",
           "În ciuda acestui lucru",
           "În pofida acestui lucru",
-          "Și cu toate acestea"
+          "Și cu toate acestea",
+          "Și cu toate astea"
         ],
-        "explanation": "Cu toate acestea ссылается на ранее названные препятствия и вводит уступку. Продолжение avantajul rămâne указывает, что выигрыш сохраняется при этих обстоятельствах.",
-        "hint": "Подберите вводный маркер уступки: преимущество сохраняется при всех перечисленных трудностях."
+        "explanation": "Связка cu toate acestea отсылает к задержке с поставкой бумаги. Читатель мог ожидать, что и книги опоздают, но они поступили в магазины вовремя. Ту же уступку передают totuși и разговорное și cu toate astea.",
+        "hint": "Покажите, что задержка с поставкой бумаги не помешала доставить книги в срок."
       },
       {
         "id": "G.B2.20.control.04",
@@ -28582,7 +28613,7 @@
         "familyId": "G.B2.20.control.new-context-2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Сохраните возражение о цене и укажите встречный довод. Нужен маркер «тем не менее». Abonamentul e scump. ___, pentru navetiști rămâne rentabil.",
+        "prompt": "Сохраните возражение о цене и укажите встречный довод. Нужен маркер «тем не менее». Впишите только пропущенный фрагмент.\nAbonamentul e scump. ___, pentru navetiști rămâne rentabil.",
         "answers": [
           "Totuși",
           "Cu toate acestea",
@@ -28594,7 +28625,8 @@
           "Și totuși",
           "În ciuda acestui lucru",
           "În pofida acestui lucru",
-          "Și cu toate acestea"
+          "Și cu toate acestea",
+          "Și cu toate astea"
         ],
         "explanation": "Дорогой абонемент всё же выгоден тем, кто ездит ежедневно. Связки totuși и cu toate acestea вводят встречный довод. В оборотах în ciuda acestui lucru и în pofida acestui lucru указательные слова отсылают к высокой цене.",
         "hint": "Покажите, почему довод о цене не закрывает обсуждение."
@@ -28608,9 +28640,13 @@
         "prompt": "Объедините Resping taxa и Nu resping proiectul, противопоставив плату проекту. Впишите только пропущенный фрагмент, начиная с союза.\nNu resping proiectul, ___.",
         "answers": [
           "ci taxa",
-          "ci resping taxa"
+          "ci resping taxa",
+          "dar resping taxa",
+          "însă resping taxa",
+          "ci doar taxa",
+          "ci numai taxa"
         ],
-        "explanation": "Отрицание относится к проекту в целом. После ci названа именно плата, против которой выступает говорящий. Повторять общий для обеих частей глагол здесь не требуется.",
+        "explanation": "После отрицания ci вводит поправку. Говорящий уточняет, что возражает именно против платы. Глагол resping можно повторить или опустить, а doar и numai подчёркивают ограничение. С dar или însă вторую часть оформляют как отдельное утверждение с глаголом resping.",
         "hint": "После противопоставительного союза назовите спорный платёж."
       },
       {
@@ -28656,7 +28692,7 @@
       }
     ],
     "writing": {
-      "prompt": "Susțineți în fața organizatorilor o variantă de curs cu activități online. Redați cât mai convingător obiecția reprezentantei, recunoașteți ce vă limitează propunerea și răspundeți punctual. În ce condiții ați renunța la recomandare?",
+      "prompt": "Susțineți în fața organizatorilor o variantă de curs cu activități online. Redați cât mai convingător obiecția reprezentantei, recunoașteți ce vă limitează propunerea și răspundeți punctual. În ce condiții ați renunța la recomandare? Evaluați și varianta de sâmbătă. Ce informație despre laborator le mai lipsește organizatorilor?",
       "transferPrompt": "Răspundeți comerciantului în numele grupului de lucru. Reformulați obiecția lui și arătați unde sunteți de acord. Propuneți o excepție limitată care să țină seama și de siguranța pietonilor. Explicați ce rezultat al probei v-ar face să schimbați soluția.",
       "targetWords": [
         180,
@@ -28665,7 +28701,8 @@
       "plan": [
         "Опишите трудность иногородних.",
         "Согласитесь с обоснованной частью возражения.",
-        "Предложите решение для двух модулей и условие пересмотра."
+        "Предложите решение для двух модулей и условие пересмотра.",
+        "Уточните, что ещё нужно выяснить о субботнем варианте."
       ],
       "rubric": [
         {
@@ -29966,7 +30003,7 @@
         "familyId": "G.B2.21.control.mechanism2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Напишите обращение к нескольким коллегам-женщинам из слов stimat и colegă. ___, felicitări pentru expoziție!",
+        "prompt": "Напишите обращение к нескольким коллегам-женщинам из слов stimat и colegă. Впишите только пропущенный фрагмент.\n___, felicitări pentru expoziție!",
         "answers": [
           "Stimate colege"
         ],
@@ -29993,7 +30030,7 @@
         "familyId": "G.B2.21.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Вы хотели бы узнать расписание парома. Продолжите просьбу придаточной частью с a afla от лица eu. Aș dori ___ orarul feribotului.",
+        "prompt": "Вы хотели бы узнать расписание парома. Продолжите просьбу придаточной частью с a afla от лица eu. Впишите только пропущенный фрагмент.\nAș dori ___ orarul feribotului.",
         "answers": [
           "să aflu"
         ],
@@ -30107,7 +30144,7 @@
         "familyId": "G.B2.21.control.new-context-3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Попросите адресата на «вы» ещё раз подтвердить бронирование. Вставьте форму a reconfirma после просьбы. Vă rugăm ___ rezervarea camerei.",
+        "prompt": "Попросите адресата на «вы» ещё раз подтвердить бронирование. Вставьте форму a reconfirma после просьбы. Впишите только пропущенный фрагмент.\nVă rugăm ___ rezervarea camerei.",
         "answers": [
           "să reconfirmați"
         ],
@@ -30120,13 +30157,13 @@
         "familyId": "G.B2.21.retention.new-context-1",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Перепишите для tu только «Doriți să participați?»",
+        "prompt": "Перепишите вопрос для друга на «ты». Согласуйте оба глагола с адресатом, сохраните остальные слова и знак вопроса. В начале можно добавить местоимение.\nVreți să faceți o plimbare cu bicicleta?",
         "context": "Согласовать tu/dumneavoastră с личной формой",
         "answers": [
-          "Dorești să participi?",
-          "Tu dorești să participi?"
+          "Vrei să faci o plimbare cu bicicleta?",
+          "Tu vrei să faci o plimbare cu bicicleta?"
         ],
-        "explanation": "Dorești să participi? обращено к одному человеку на «ты». Dorești показывает его желание, participi — его участие, поэтому оба глагола стоят во втором лице единственного числа.",
+        "explanation": "При обращении к одному другу vreți меняется на vrei, а после să вместо faceți нужна форма faci. Обе формы указывают на одного собеседника, поэтому tu можно опустить.",
         "hint": "В вопросе два действия с одним адресатом. Поменяйте лицо обоих глаголов.",
         "punctuationSensitive": true
       },
@@ -30136,7 +30173,7 @@
         "familyId": "G.B2.21.retention.new-context-2",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "В конце письма в мэрию восстановите официальную формулу «с уважением» из двух слов с существительным от a stima. ___, Irina Popescu",
+        "prompt": "В конце письма в мэрию восстановите официальную формулу «с уважением» из двух слов с существительным от a stima. Впишите только пропущенный фрагмент.\n___, Irina Popescu",
         "answers": [
           "Cu stimă"
         ],
@@ -31275,9 +31312,12 @@
         "answers": [
           "doar verificăm",
           "numai verificăm",
-          "exclusiv verificăm"
+          "exclusiv verificăm",
+          "noi doar verificăm",
+          "noi numai verificăm",
+          "noi exclusiv verificăm"
         ],
-        "explanation": "В Azi doar verificăm, nu reparăm слово doar выделяет действие verificăm. Говорящий перечисляет допустимую работу на сегодня и явно исключает из неё ремонт.",
+        "explanation": "В Azi doar verificăm, nu reparăm слово doar выделяет действие verificăm. Говорящий перечисляет допустимую работу на сегодня и явно исключает из неё ремонт. Если добавить noi, частицу по-прежнему ставят перед глаголом, чтобы ограничить действие.",
         "hint": "Сегодня — заданный день. Вставьте действие «проверяем» вместе с ограничением и сопоставьте его с ремонтом."
       },
       {
@@ -31300,7 +31340,7 @@
         "familyId": "G.B2.22.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Не утверждайте, что поняли шутку. Вставьте союз со значением «что». Nu sunt sigur ___ am prins gluma.",
+        "prompt": "Не утверждайте, что поняли шутку. Вставьте союз со значением «что». Впишите только пропущенный фрагмент.\nNu sunt sigur ___ am prins gluma.",
         "answers": [
           "că"
         ],
@@ -31494,9 +31534,12 @@
         "kind": "transform",
         "prompt": "Превратите Precizați numărul trenului! в вежливый вопрос с a putea в condițional и кратким инфинитивом. Сохраните порядок слов и поставьте вопросительный знак.",
         "answers": [
-          "Ați putea preciza numărul trenului?"
+          "Ați putea preciza numărul trenului?",
+          "Dumneavoastră ați putea preciza numărul trenului?",
+          "Dvs. ați putea preciza numărul trenului?",
+          "Dv. ați putea preciza numărul trenului?"
         ],
-        "explanation": "Вежливый вопрос открывается формой ați putea. После неё основное действие выражено инфинитивом preciza без частицы a. Сведения о номере поезда остаются предметом просьбы.",
+        "explanation": "Форма ați putea передаёт вежливую просьбу. Перед ней можно поставить dumneavoastră или его сокращение dvs. либо dv. После putea следует краткий инфинитив preciza без частицы a.",
         "hint": "Выразите вежливое обращение на модальном глаголе.",
         "punctuationSensitive": true
       },
@@ -32569,7 +32612,10 @@
         "context": "Мы отправим не позднее пятницы, 16:00. Назовите последний допустимый день отправки.",
         "answers": [
           "până vineri",
-          "cel târziu vineri"
+          "cel târziu vineri",
+          "cel mai târziu vineri",
+          "până cel târziu vineri",
+          "până cel mai târziu vineri"
         ],
         "explanation": "Până vineri задаёт крайний срок, а la ora 16 уточняет его до часа. Фраза допускает отправку раньше пятницы и в пятницу до обозначенного времени.",
         "hint": "Назовите последний допустимый день отправки: пятница должна стать крайней датой."
@@ -32584,7 +32630,10 @@
         "context": "Отправим до пятницы в 16:00",
         "answers": [
           "până vineri",
-          "cel târziu vineri"
+          "cel târziu vineri",
+          "cel mai târziu vineri",
+          "până cel târziu vineri",
+          "până cel mai târziu vineri"
         ],
         "explanation": "De vineri означало бы «начиная с пятницы». Для однократной отправки со сроком до указанного часа нужна граница până vineri, которую затем уточняет la ora 16.",
         "hint": "Замените начало периода верхней границей срока. День и час сохраните."
@@ -32731,7 +32780,7 @@
         "familyId": "G.B2.23.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "В типографии готовы сдать текст в среду, если отложить печать карт. Предложите уступку, вставив один глагол со значением «отложить». Pentru a preda textul miercuri, am putea ___ tipărirea hărților.",
+        "prompt": "В типографии готовы сдать текст в среду, если отложить печать карт. Предложите уступку, вставив один глагол со значением «отложить». Впишите только пропущенный фрагмент.\nPentru a preda textul miercuri, am putea ___ tipărirea hărților.",
         "answers": [
           "amâna",
           "decala"
@@ -32758,7 +32807,7 @@
         "familyId": "G.B2.23.control.mechanism2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Тираж согласован, дату ещё предстоит установить. Дополните фразу конструкцией с супином от a stabili. Tirajul e clar. Rămâne ___ data lansării.",
+        "prompt": "Тираж согласован, дату ещё предстоит установить. Используйте конструкцию с супином от a stabili. Впишите только пропущенный фрагмент.\nTirajul e clar. Rămâne ___ data lansării.",
         "answers": [
           "de stabilit"
         ],
@@ -32910,7 +32959,7 @@
         "familyId": "G.B2.23.control.new-context-2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Заказчик ждёт макет не позднее 16 часов. Вставьте один предлог крайнего срока. Trimitem macheta ___ la ora 16.",
+        "prompt": "Заказчик ждёт макет не позднее 16 часов. Вставьте один предлог крайнего срока. Впишите только пропущенный фрагмент.\nTrimitem macheta ___ la ora 16.",
         "answers": [
           "până"
         ],
@@ -32923,7 +32972,7 @@
         "familyId": "G.B2.23.control.new-context-3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Для всей партии не хватает ткани. Обозначьте предел гарантии, вставив один инфинитив «гарантировать» или «обеспечить». Putem livra zece costume, dar nu putem ___ livrarea întregului lot.",
+        "prompt": "Для всей партии не хватает ткани. Обозначьте предел гарантии, вставив один инфинитив «гарантировать» или «обеспечить». Впишите только пропущенный фрагмент.\nPutem livra zece costume, dar nu putem ___ livrarea întregului lot.",
         "answers": [
           "garanta",
           "asigura"
@@ -32951,7 +33000,7 @@
         "familyId": "G.B2.23.retention.new-context-2",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Заказ примут лишь после проверки образца. Восстановите союз в условии приёмки. Acceptăm lotul cu condiția ca mostra ___ fie verificată în laborator.",
+        "prompt": "Заказ примут лишь после проверки образца. Восстановите союз в условии приёмки. Впишите только пропущенный фрагмент.\nAcceptăm lotul cu condiția ca mostra ___ fie verificată în laborator.",
         "answers": [
           "să"
         ],
@@ -34250,9 +34299,10 @@
         "answers": [
           "clarificarea",
           "lămurirea",
-          "explicația"
+          "explicația",
+          "explicarea"
         ],
-        "explanation": "Clarificarea — определённая форма существительного clarificare «разъяснение». Solicit clarificarea costului называет то, о чём просят. Clarificând означало бы сопутствующее действие «уточняя» и не занимало бы место объекта запроса.",
+        "explanation": "Clarificarea — определённая форма существительного clarificare «разъяснение». В просьбе Solicit clarificarea costului вместо clarificarea можно поставить и explicarea от глагола a explica. Деепричастие clarificând означало бы сопутствующее действие «уточняя» и не могло бы назвать предмет просьбы.",
         "hint": "Назовите действие существительным. Перед уточнением «стоимости» нужна его определённая форма."
       },
       {
@@ -34275,7 +34325,7 @@
         "familyId": "G.B2.24.control.mechanism3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Назовите письмо, к которому приложена квитанция. Поставьте scrisoare в определённой форме нужного падежа. Chitanța este atașată ___.",
+        "prompt": "Назовите письмо, к которому приложена квитанция. Поставьте scrisoare в определённой форме нужного падежа. Впишите только пропущенный фрагмент.\nChitanța este atașată ___.",
         "answers": [
           "scrisorii"
         ],
@@ -34301,7 +34351,7 @@
         "familyId": "G.B2.24.control.mechanism1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Вернитесь к теме предыдущего обращения. Вставьте предлог после глагола, сохранив падеж. Revin ___ solicitării din 3 mai privind bursa.",
+        "prompt": "Вернитесь к теме предыдущего обращения. Вставьте предлог после глагола, сохранив падеж. Впишите только пропущенный фрагмент.\nRevin ___ solicitării din 3 mai privind bursa.",
         "answers": [
           "asupra"
         ],
@@ -34341,12 +34391,12 @@
         "familyId": "G.B2.24.control.mechanism3",
         "mode": "control",
         "kind": "edit",
-        "prompt": "Редактор завершает письмо формулой «с уважением». Исправьте оборот с предлогом cu и существительным stimă. Запишите только замену.\nRedactorul încheie scrisoarea «cu stima ta».",
+        "prompt": "Исправьте формулу «с уважением» в конце письма. Сохраните предлог и корень существительного. Впишите только замену выделенного фрагмента.\n«Cu stima ta», Andrei Popescu",
         "answers": [
-          "cu stimă"
+          "Cu stimă"
         ],
-        "explanation": "В формуле прощания cu stimă после предлога стоит существительное без определённого артикля. Отдельное обращение к читателю здесь не требуется. Так редактор сохраняет официальный тон письма.",
-        "hint": "Уберите лишнее указание на адресата."
+        "explanation": "Перед подписью ставят формулу Cu stimă. Существительное stimă употребляют без артикля. Сочетание stima ta означает «твоё уважение» и приписывает это чувство адресату.",
+        "hint": "Подумайте, нужно ли здесь указывать, кому принадлежит выражаемое чувство."
       },
       {
         "id": "G.B2.24.retention.01",
@@ -34360,9 +34410,12 @@
           "cel târziu luni",
           "până cel târziu luni",
           "cel mai târziu luni",
-          "până cel mai târziu luni"
+          "până cel mai târziu luni",
+          "luni cel târziu",
+          "luni cel mai târziu",
+          "până în ziua de luni"
         ],
-        "explanation": "Формулы cel târziu luni и cel mai târziu luni указывают последний допустимый день ответа. Перед ними можно поставить până. Короткая формула până luni тоже задаёт крайний срок, при этом ответить можно и раньше.",
+        "explanation": "В сочетаниях cel târziu luni и cel mai târziu luni понедельник назван последним допустимым днём. Перед этими оборотами можно поставить până. Слова cel târziu или cel mai târziu могут стоять и после luni. Варианты până luni и până în ziua de luni тоже задают крайний срок.",
         "hint": "Укажите день, к которому нужно подтвердить запись."
       },
       {
@@ -34414,7 +34467,7 @@
         "familyId": "G.B2.24.control.new-context-1",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Вставьте деловую связку «по поводу» перед темой обращения, сохраняя форму существительного. Vă contactez ___ taxa percepută de două ori în aprilie.",
+        "prompt": "Вставьте деловую связку «по поводу» перед темой обращения, сохраняя форму существительного. Впишите только пропущенный фрагмент.\nVă contactez ___ taxa percepută de două ori în aprilie.",
         "answers": [
           "în legătură cu",
           "cu privire la",
@@ -34433,7 +34486,7 @@
         "familyId": "G.B2.24.control.new-context-2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Попросите пересчитать проценты за июнь. Вставьте форму a recalcula для вежливого адресата вместе с союзом. Vă rog ___ dobânda pentru iunie.",
+        "prompt": "Попросите пересчитать проценты за июнь. Вставьте форму a recalcula для вежливого адресата вместе с союзом. Впишите только пропущенный фрагмент.\nVă rog ___ dobânda pentru iunie.",
         "answers": [
           "să recalculați"
         ],
@@ -34446,7 +34499,7 @@
         "familyId": "G.B2.24.control.new-context-3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Приложены два письменных заявления. Согласуйте scris с названием документов. Anexez două declarații ___ de martori.",
+        "prompt": "Приложены два письменных заявления. Согласуйте scris с названием документов. Впишите только пропущенный фрагмент.\nAnexez două declarații ___ de martori.",
         "answers": [
           "scrise"
         ],
@@ -34476,7 +34529,7 @@
         "familyId": "G.B2.24.retention.new-context-2",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "В письме в банк замените требование Explicați refuzul! просьбой после Solicit ___. Сохраните глагол, объект и вежливое обращение.",
+        "prompt": "В письме в банк замените требование Explicați refuzul! вежливой просьбой. Сохраните глагол, объект и обращение на «вы». Впишите только пропущенный фрагмент.\nSolicit ___.",
         "answers": [
           "să explicați refuzul"
         ],
@@ -35538,10 +35591,14 @@
           "De asemenea",
           "Pe lângă aceasta",
           "Totodată",
-          "Mai mult"
+          "Mai mult",
+          "Mai mult decât atât",
+          "Pe lângă asta",
+          "Pe deasupra",
+          "În plus față de aceasta"
         ],
         "explanation": "În plus вводит ещё одно требование к решению: помимо установленного критерия нужны данные для сравнения. Фраза avem nevoie de date сообщает это требование целиком после запятой.",
-        "hint": "Данные нужны вдобавок к уже названному условию. Выберите короткий нейтральный переход для добавления."
+        "hint": "Данные нужны вдобавок к уже названному условию. Подберите связку, которая продолжает перечисление."
       },
       {
         "id": "G.B2.25.practice.10",
@@ -35557,7 +35614,9 @@
           "Totodată",
           "Mai mult",
           "Mai mult decât atât",
-          "Pe lângă asta"
+          "Pe lângă asta",
+          "Pe deasupra",
+          "În plus față de aceasta"
         ],
         "explanation": "Автор продолжает перечень аргументов. Связки în plus, mai mult decât atât и pe lângă asta присоединяют ещё один довод о необходимости данных. Формула în concluzie преждевременно завершила бы рассуждение.",
         "hint": "Подберите связку, которая продолжает перечисление доводов."
@@ -35862,14 +35921,15 @@
         "familyId": "G.B2.25.control.mechanism2",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Единичное интервью не доказывает общую тенденцию. Вставьте глагол «доказывать» или «подтверждать» в prezent с отрицанием. Un singur interviu ___ existența unei tendințe naționale.",
+        "prompt": "Единичное интервью не доказывает общую тенденцию. Вставьте глагол «доказывать» или «подтверждать» в prezent с отрицанием. Впишите только пропущенный фрагмент.\nUn singur interviu ___ existența unei tendințe naționale.",
         "answers": [
           "nu dovedește",
           "nu demonstrează",
           "nu confirmă",
-          "nu probează"
+          "nu probează",
+          "nu atestă"
         ],
-        "explanation": "Вывод ограничен объёмом материала. При подлежащем un singur interviu сказуемое стоит в единственном числе. Отрицание nu перед dovedește, demonstrează, confirmă или probează снимает утверждение о доказанности тенденции.",
+        "explanation": "Вывод ограничен объёмом материала. При подлежащем un singur interviu сказуемое стоит в единственном числе. Отрицание nu перед dovedește, demonstrează, confirmă, probează или atestă снимает утверждение о доказанности тенденции.",
         "hint": "Отрицание относится к силе доказательства."
       },
       {
@@ -35920,9 +35980,10 @@
         "kind": "gap",
         "prompt": "Кратко подведите итог рассуждения, используя выражение со словом scurt. Впишите только пропущенный фрагмент.\n___, investiția merită făcută doar iarna.",
         "answers": [
-          "Pe scurt"
+          "Pe scurt",
+          "Mai pe scurt"
         ],
-        "explanation": "Формула pe scurt предупреждает читателя о сжатом итоге. Она не добавляет нового довода, а ограничение doar iarna сохраняет важное условие исходного рассуждения.",
+        "explanation": "Формулы pe scurt и mai pe scurt вводят краткий итог рассуждения. В выводе сохраняется ограничение doar iarna, ведь инвестиция оправданна только зимой.",
         "hint": "Восстановите короткую вводную формулу «вкратце»."
       },
       {
@@ -35933,9 +35994,10 @@
         "kind": "gap",
         "prompt": "Вставьте предлог перед завершающим элементом. Analiza se încheie ___ trei întrebări pentru cititor.",
         "answers": [
-          "cu"
+          "cu",
+          "prin"
         ],
-        "explanation": "В сочетании a se încheia cu предлог cu вводит последний элемент текста. Здесь это три вопроса читателю, которые автор оставляет в конце анализа.",
+        "explanation": "В сочетании se încheie cu предлог cu указывает, чем заканчивается анализ. Вариант se încheie prin подчёркивает способ завершения текста. В конце автор задаёт читателю три вопроса.",
         "hint": "Чем заканчивается анализ?"
       },
       {
@@ -36005,7 +36067,7 @@
         "familyId": "G.B2.25.control.new-context-3",
         "mode": "control",
         "kind": "transform",
-        "prompt": "Передайте правило оформления цитат через a fi urmat в prezent. Fiecare citat din notițe ___ de o trimitere la sursă.",
+        "prompt": "Передайте правило оформления цитат через a fi urmat в prezent. Впишите только пропущенный фрагмент.\nFiecare citat din notițe ___ de o trimitere la sursă.",
         "answers": [
           "este urmat",
           "e urmat"
@@ -36019,7 +36081,7 @@
         "familyId": "G.B2.25.retention.new-context-1",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Подкрепите общее положение частным случаем, используя связку со словом exemplu. Unele orașe limitează traficul. La Sibiu, ___, o stradă a devenit pietonală.",
+        "prompt": "Подкрепите общее положение частным случаем, используя связку со словом exemplu. Впишите только пропущенный фрагмент.\nUnele orașe limitează traficul. La Sibiu, ___, o stradă a devenit pietonală.",
         "answers": [
           "de exemplu",
           "spre exemplu"
@@ -36050,7 +36112,7 @@
         "familyId": "G.B2.25.retention.new-context-3",
         "mode": "retention",
         "kind": "transform",
-        "prompt": "Редактор просит связать два примера с тезисом. Согласуйте причастие от a lega. Cele două exemple trebuie ___ de teză.",
+        "prompt": "Редактор просит связать два примера с тезисом. Согласуйте причастие от a lega. Впишите только пропущенный фрагмент.\nCele două exemple trebuie ___ de teză.",
         "answers": [
           "legate"
         ],
@@ -36123,7 +36185,7 @@
         {
           "title": "Punct de vedere pentru buletinul facultății",
           "author": "Redacția cursului · document de lucru fictiv",
-          "text": "Consiliul facultății ar putea deschide sala de lectură până la ora douăzeci în zilele de curs. Pentru mulți colegi, ultima oră de seminar se termină la șase. Dacă sala se închide chiar atunci, ei trebuie să plece fără să consulte lucrările pe care biblioteca le oferă numai la sediu. Marțea trecută, de exemplu, doi colegi din grupa mea au ajuns la ghișeu chiar când bibliotecara strângea fișele pentru închidere. Amândoi voiau să verifice o singură trimitere pentru proiectul de joi. Totuși, două situații din aceeași grupă nu ne arată câți studenți ar folosi sala în fiecare seară. În plus, o prelungire permanentă ar modifica programul personalului. Propun deci o probă de patru săptămâni, numai marțea și joia. La intrare s-ar nota câte persoane folosesc sala după ora optsprezece. După probă, consiliul ar putea compara utilizarea cu orele suplimentare și decide dacă merită să continue."
+          "text": "Consiliul facultății ar putea ține sala de lectură deschisă până la ora douăzeci în zilele de curs. Pentru mulți colegi, ultima oră de seminar se termină la șase. Dacă sala se închide chiar atunci, ei trebuie să plece fără să consulte lucrările pe care biblioteca le oferă numai la sediu. Marțea trecută, de exemplu, doi colegi din grupa mea au ajuns la ghișeu chiar când bibliotecara strângea fișele pentru închidere. Amândoi voiau să verifice o singură trimitere pentru proiectul de joi. Totuși, două situații din aceeași grupă nu ne arată câți studenți ar folosi sala în fiecare seară. În plus, o prelungire permanentă ar modifica programul personalului. Propun deci o probă de patru săptămâni, numai marțea și joia. La intrare s-ar nota câte persoane folosesc sala după ora optsprezece. După probă, consiliul ar putea compara utilizarea cu orele suplimentare și decide dacă merită să continue."
         }
       ],
       "transferTargetWords": [
