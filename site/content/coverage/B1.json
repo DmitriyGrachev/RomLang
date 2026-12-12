@@ -725,6 +725,39 @@
       "note": "В перечне коммуникативных действий есть выражение мнения, приоритетов и аргументация. Уместная формула зависит от собеседника."
     }
   },
+  "G.B1.31.o1": {
+    "section": "formation",
+    "example": "Propun să mutăm masa la umbră.",
+    "genre": "Записка соседям",
+    "transferPrompt": "Соседка считает, что для праздника хватит одного стола. Отделите её мнение от своего, предложите общий план и посоветуйте соседу, что делать после отмены доставки.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Funcții",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В перечне коммуникативных действий есть выражение мнения, приоритетов и аргументация. Уместная формула зависит от собеседника."
+    }
+  },
+  "G.B1.31.o2": {
+    "section": "usage",
+    "example": "Ai dreptate în privința prețului, dar drumul e lung.",
+    "genre": "Ответ тренеру",
+    "transferPrompt": "Тренер предлагает заниматься на улице в семь. Примите один пункт, признайте преимущество другого и возразите, сохранив цель тренировки. Назовите интересующее упражнение и два равноценных дня.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Funcții",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В перечне коммуникативных действий есть выражение мнения, приоритетов и аргументация. Уместная формула зависит от собеседника."
+    }
+  },
+  "G.B1.31.o3": {
+    "section": "limits",
+    "example": "Amân decizia până aflu ora plecării.",
+    "genre": "Сообщение редактору",
+    "transferPrompt": "Редактор предлагает интервью или очерк. Выразите твёрдое намерение подготовить фотографии и отложите выбор жанра до ответа героя. Назовите недостающее условие.",
+    "source": {
+      "title": "UBB · Româna ca limbă străină B1 · Unitatea 3 · La serviciu · Funcții",
+      "url": "https://libraria.ubbcluj.ro/wp-content/uploads/2021/04/Rezumat-Limba-romana-pentru-straini-nivel-B1.pdf",
+      "note": "В перечне коммуникативных действий есть выражение мнения, приоритетов и аргументация. Уместная формула зависит от собеседника."
+    }
+  },
   "G.B1.22.o1": {
     "section": "formation",
     "example": "Vă rog să veniți la cinci.",
