@@ -1,8 +1,9 @@
 'use client';
 import {useEffect,useEffectEvent,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Clock,FileText,ShieldCheck} from 'lucide-react';
-import {examPapers,examProfile,fullExamPapers} from '../../lib/course/exams';
-import {examActivePart,examRemaining,examScores,examReadiness,examWritingCriteria,examSpeakingCriteria} from '../../lib/course/exam-engine';
+import {examPapers,examProfile,examSample,fullExamPapers} from '../../lib/course/exams';
+import {examActivePart,examRemaining,examScores,writtenReserveStatus,examWritingCriteria,examSpeakingCriteria} from '../../lib/course/exam-engine';
+import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event';
 import {gradeDeepAnswer} from '../../lib/course/deep-engine';
 import type {ExamBlock,ExamPaper,ExamSession,ExamWritingTask} from '../../lib/course/exam-types';
 import type {Learning} from './useLearning';
@@ -12,11 +13,12 @@ import AudioRecorder from './AudioRecorder';
 import ExamScenes from './ExamScenes';
 import '../exam.css';
 const words=(text:string)=>(text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)??[]).length;
+const examDate=(at:string)=>new Date(at).toLocaleString('ru-RU',{timeZone:DAILY_STUDY_TIME_ZONE});
 export default function ExamLab({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
  const [error,setError]=useState('');
  const sessions=Object.values(learning.snapshot.exams).sort((a,b)=>b.startedAt.localeCompare(a.startedAt));
  const current=id?learning.snapshot.exams[id]:undefined;
- const ready=examReadiness(sessions,examProfile);
+ const ready=writtenReserveStatus(sessions,examPapers,examProfile);
  const start=(paper:ExamPaper,mode:'learning'|'timed')=>{
   try{
    const sessionId='exam-'+crypto.randomUUID();
@@ -30,30 +32,49 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
   <h1>Письменный пробник B2</h1>
   <p className="deep-lead">Прочитай незнакомые тексты, заполни пропуски и напиши ответ на письмо и аргументированное эссе. В каждом из трёх разделов можно набрать 20 баллов.</p>
   <div className="exam-format">{examProfile.parts.map((p,i)=><div key={p.id}><strong>{p.title}</strong><span>{p.minutes} мин · {['20 вопросов','50 вопросов','2 текста'][i]}</span></div>)}</div>
+  <ExamSample/>
+  <section className="exam-readiness"><ShieldCheck size={27}/><div>
+   <h2>Самостоятельный результат</h2>
+   <strong>{ready.remaining ? `Осталось новых независимых вариантов — ${ready.remaining}.` : 'Новых вариантов нет.'}</strong>
+   <p>Для ориентира начни два разных резервных варианта в разные дни по Бухаресту. Учитывается только первая письменная попытка с таймером без подсказок. Нужно набрать 48/60 и минимум 14/20 за каждую часть. Для письма учитывается последняя оценка преподавателя, которую ты вносишь сам.</p>
+   {ready.remaining > 0
+    ? <p>Старт сразу расходует новый вариант, даже без ответа. Если начать без таймера или выбрать пять компонентов, этот вариант уже не подойдёт для письменного ориентира.</p>
+    : <p>Повторы подходят для тренировки. Для новой пары нужны другие варианты. Смена формата или версии не возвращает новизну.</p>}
+   <strong>{ready.met?'Ориентир письменного профиля выполнен.':`Подходящих попыток — ${ready.eligible.length} из 2. Разных дней — ${ready.distinctDays} из 2.`}</strong>
+   {ready.remaining === 0 && <>
+    {ready.eligible.map(s=><div key={s.id}><button className="text-button" onClick={()=>navigate('exam-lab',s.id)}>
+     Подходит · {s.paper.title} · {examDate(s.startedAt)} →
+    </button></div>)}
+    {ready.pending.map(s=><div key={s.id}><button className="text-button" onClick={()=>navigate('exam-lab',s.id)}>
+     {s.submittedAt?'Внести оценку преподавателя':'Открыть незавершённую попытку · таймер не останавливался'} · {s.paper.title} · {examDate(s.startedAt)} →
+    </button></div>)}
+   </>}
+   <p className="fine-print">Этот результат описывает чтение, грамматику, лексику и письмо. Для сертификации организатор проверяет также аудирование и речь. Самопроверка письма остаётся в истории отдельно.</p>
+  </div></section>
   <div className="exam-paper-grid">{examPapers.map(p=>{
-   const used=sessions.some(s=>s.paper.id===p.id);
+   const used=ready.opened.has(p.id);
    return <article key={p.id}>
-    <span className="exam-paper-label">{p.kind==='guided'?'Основной вариант':'Независимый вариант'} · {used?'Уже открывался':'Первое открытие впереди'}</span>
+    <span className="exam-paper-label">{p.kind==='guided'?'Основной вариант':'Резерв'} · {used?'Знакомый вариант':'Первое открытие впереди'}</span>
     <h2>{p.title.split(' · ')[1]}</h2>
-    <p>{p.kind==='guided'?'Без таймера. После ответа можно разобрать ключи и сравнить свои тексты с авторскими примерами.':'Три части с таймером, 160 минут суммарно. Открытие этого материала в любом режиме отмечается в истории.'}</p>
+    <p>{p.kind==='guided'?'Без таймера. После ответа можно разобрать ключи и сравнить свои тексты с авторскими примерами.':used?'Повтор в любом режиме — тренировка без зачёта для ориентира.':'Три части, 160 минут. Таймер идёт и после ухода со страницы. Старт без таймера расходует вариант без зачёта.'}</p>
     <div className="button-row"><button className="button green" onClick={()=>start(p,p.kind==='guided'?'learning':'timed')}>{p.kind==='guided'?'Открыть основной вариант':'Начать с таймером'}<ArrowRight size={17}/></button>
     {p.kind==='reserve'&&<button className="text-button" onClick={()=>start(p,'learning')}>Пройти без таймера</button>}</div>
    </article>
   })}</div>
   {error&&<p role="alert" className="error-text">{error}</p>}
-  <section className="exam-readiness"><ShieldCheck size={27}/><div>
-   <h2>Самостоятельный результат</h2>
-   <p>Внутренний ориентир курса — два разных резервных варианта в разные дни, без подсказок, при первом открытии и с таймером. В каждом нужно набрать 48/60 и минимум 14/20 за каждую часть. Письмо оценивает преподаватель, его баллы вносишь ты.</p>
-   <strong>{ready.met?'Ориентир письменного профиля выполнен.':`Подходящих попыток — ${ready.eligible.length} из 2. Разных дней — ${ready.distinctDays} из 2.`}</strong>
-   <p className="fine-print">Этот результат описывает чтение, грамматику, лексику и письмо. Для сертификации организатор проверяет также аудирование и речь. Самопроверка письма остаётся в истории отдельно.</p>
-  </div></section>
   <h2>Мои попытки</h2>
   {sessions.length?<div className="exam-session-list">{sessions.map(s=>{
    const result=examScores(s);
    const description=s.submittedAt?(result.total===null?'Ожидается оценка открытых ответов':`${result.total.toFixed(1)} / ${result.maximum} · ${Object.values(result.sources).includes('self')?'есть самооценка':'оценено преподавателем со слов ученика'}`):`Продолжить · ${s.profile.parts[s.partIndex]?.title}`;
    return <button key={s.id} onClick={()=>navigate('exam-lab',s.id)}>
-    <span>{new Date(s.startedAt).toLocaleString('ru-RU')} · {s.profile.parts.length===3?'Письменный':'Пять компонентов'} · {s.mode==='timed'?'С таймером':'Без таймера'} · {s.novel?'Первое открытие':'Знакомый вариант'}</span>
+    <span>{examDate(s.startedAt)} · {s.profile.parts.length===3?'Письменный':'Пять компонентов'} · {s.mode==='timed'?'С таймером':'Без таймера'} · {s.novel?'Первое открытие':'Знакомый вариант'}</span>
     <strong>{s.paper.title}</strong><small>{description}</small>
+    {(['writing','speaking'] as const).map(part=>{
+     const {self,'teacher-reported':teacher}=result.latest[part];
+     return teacher && self && <small key={part}>
+      {part==='writing'?'Письмо':'Речь'} · преподаватель {teacher.total}/20 · самооценка {self.total}/20
+     </small>;
+    })}
    </button>
   })}</div>:<p>Попытки появятся здесь после начала работы.</p>}
   <details className="deep-related"><summary>Полный формат и внешние материалы</summary>
@@ -61,10 +82,28 @@ export default function ExamLab({id,learning,navigate}:{id?:string;learning:Lear
    <p>Во всех авторских вариантах ситуации и данные вымышлены. Проверено по описанию RoExam 23 ноября 2026 года.</p>
    <div className="deep-resource-list">{examProfile.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer"><strong>{s.title} ↗</strong></a>)}</div>
    <h3>Попытка из пяти компонентов</h3><p>Ещё 30 минут на аудирование и 20 на речь. Синтетическое озвучивание и заметки об устном ответе дополняют тренировку. Чтение и письмо совпадают с одноимённым письменным вариантом. Его первое открытие учитывается в обоих режимах.</p>
-   {fullExamPapers.map(p=><button key={p.id} className="text-button" onClick={()=>start(p,p.kind==='guided'?'learning':'timed')}>{p.title} · {p.kind==='guided'?'без таймера':'с таймером'} →</button>)}
+   <p>Новых независимых вариантов осталось — {ready.remaining}. Старт полного формата расходует новый вариант без зачёта для письменного ориентира.</p>
+   {fullExamPapers.map(p=><button key={p.id} className="text-button" onClick={()=>start(p,p.kind==='guided'?'learning':'timed')}>{p.title} · {p.kind==='guided'?'без таймера':'с таймером'}{ready.opened.has(p.id)?' · знакомый вариант':''} →</button>)}
   </details>
   <button className="text-button" onClick={()=>navigate('examB2')}>Дополнительные письменные задачи →</button>
  </section>
+}
+
+function ExamSample(){
+ const [answers,setAnswers]=useState<Record<string,string>>({});
+ const [showKey,setShowKey]=useState(false);
+ return <details className="deep-related">
+  <summary>Ознакомительный образец · без расхода резерва</summary>
+  <p>Фрагмент основного варианта. Попытка не начинается, ответы не сохраняются.</p>
+  <section className="exam-block">
+   <h3 lang="ro">{examSample.title}</h3>
+   <p lang="ro">{examSample.instructions}</p>
+   <p className="exam-reading-text" lang="ro">{examSample.text}</p>
+   <ExamQuestions block={examSample} answers={answers} disabled={false} showHelp={showKey}
+    onAnswer={(id,value)=>setAnswers(previous=>({...previous,[id]:value}))}/>
+   <button className="text-button" onClick={()=>setShowKey(!showKey)}>{showKey?'Скрыть ключи':'Показать ключи и пояснения'}</button>
+  </section>
+ </details>
 }
 
 function ExamAttempt({session,learning,navigate}:{session:ExamSession;learning:Learning;navigate:Navigate}){
@@ -176,7 +215,23 @@ function ExamQuestions({block,answers,onAnswer,disabled,showHelp}:{block:ExamBlo
  return <ol className="exam-questions">{block.items.map(item=><li key={item.id}><p lang="ro">{item.prompt}</p>{item.kind==='choice'?<fieldset className="deep-options"><legend className="sr-only">{item.prompt}</legend>{item.choices?.map(choice=><label key={choice} className={answers[item.id]===choice?'selected':''}><input type="radio" name={item.id} value={choice} disabled={disabled} checked={answers[item.id]===choice} onChange={()=>onAnswer(item.id,choice)}/><span lang="ro">{choice}</span></label>)}</fieldset>:<input aria-label={item.prompt} lang="ro" spellCheck={false} autoComplete="off" value={answers[item.id]??''} disabled={disabled} onChange={e=>onAnswer(item.id,e.target.value)}/>} {showHelp&&<div className="deep-notice"><strong lang="ro">{item.answers.join(' / ')}</strong><p>{item.explanation}</p></div>}</li>)}</ol>
 }
 function ScoreTable({session}:{session:ExamSession}){
- const result=examScores(session);return <div className="deep-table-wrap"><table><thead><tr><th>Компонент</th><th>Баллы</th><th>Источник</th></tr></thead><tbody>{session.profile.parts.map(p=><tr key={p.id}><td>{p.title}</td><td>{result.scores[p.id]===null?'Ожидается':`${result.scores[p.id]?.toFixed(1)} / 20`}</td><td>{p.id==='writing'||p.id==='speaking'?(result.sources[p.id]==='self'?'Самооценка':result.sources[p.id]==='teacher-reported'?((session.reviews.filter(r=>r.part===p.id).at(-1)?.reviewer||'Преподаватель')+' · внесено вручную'):'Без оценки'):session.results[p.id]?'Автоматически по ключам':'Часть ещё не завершена'}</td></tr>)}</tbody></table></div>
+ const result=examScores(session);
+ return <div className="deep-table-wrap"><table>
+  <thead><tr><th>Компонент</th><th>Баллы</th><th>Источник</th></tr></thead>
+  <tbody>{session.profile.parts.map(({id,title})=>{
+   const reviews=id==='writing'||id==='speaking'?result.latest[id]:undefined;
+   const teacher=reviews?.['teacher-reported'];
+   return <tr key={id}>
+    <td>{title}</td>
+    <td>{result.scores[id]===null?'Ожидается':`${result.scores[id].toFixed(1)} / 20`}</td>
+    <td>{reviews
+     ? teacher ? <>{teacher.reviewer||'Преподаватель'} · внесено вручную
+       {reviews.self&&<div>Самооценка · {reviews.self.total}/20 (в сумму не входит)</div>}</>
+       : reviews.self?'Самооценка':'Без оценки'
+     : session.results[id]?'Автоматически по ключам':'Часть ещё не завершена'}</td>
+   </tr>;
+  })}</tbody>
+ </table></div>
 }
 function ExamResults({session,learning}:{session:ExamSession;learning:Learning}){
  const result=examScores(session);
@@ -224,5 +279,5 @@ function ExamResults({session,learning}:{session:ExamSession;learning:Learning})
 function ExamReviewForm({session,part,learning}:{session:ExamSession;part:'writing'|'speaking';learning:Learning}){
  const [source,setSource]=useState<'self'|'teacher-reported'>('self');const [scores,setScores]=useState<Record<string,number>>({});const [comment,setComment]=useState('');const [reviewer,setReviewer]=useState('');const [error,setError]=useState('');const [saved,setSaved]=useState(false);const maximum=2.5;const criteria=part==='writing'?session.paper.writing.flatMap((t,i)=>examWritingCriteria.map(c=>({key:t.id+'.'+c.key,label:`Текст ${i+1} · ${c.label}`}))):examSpeakingCriteria;
  const submit=()=>{try{learning.send('exam',{action:'review',sessionId:session.id,part,source,reviewer,scores,comment});setSaved(true);setError('')}catch(e){setError((e as Error).message)}};
- return <div className="deep-feedback-form"><label>Источник оценки<select value={source} onChange={e=>{setSource(e.target.value as typeof source);setSaved(false)}}><option value="self">Самопроверка</option><option value="teacher-reported">Разбор преподавателя, внесённый мной</option></select></label>{source==='teacher-reported'&&<label>Имя или инициалы преподавателя (по желанию)<input value={reviewer} maxLength={100} onChange={e=>{setReviewer(e.target.value);setSaved(false)}}/></label>}<p className="fine-print">{part==='writing'?'Каждый текст: четыре критерия по 2,5 балла, вместе до 20.':'Взаимодействие и развёрнутый ответ: по четыре критерия до 2,5 балла, вместе до 20.'} Значения вносятся вручную с шагом 0,5. Подкрепи оценку фрагментом работы.</p>{part==='writing'&&session.paper.writing.some(t=>t.taskCriteria)&&<div className="exam-criteria-guide">{session.paper.writing.map(t=><div key={t.id}><h4>{t.title}</h4><ul>{t.taskCriteria?.map(c=><li key={c}>{c}</li>)}</ul></div>)}<p>Языковой диапазон — разнообразие конструкций и лексики. Организация — последовательность абзацев и логические связи. Точность — формы слов и ошибки, влияющие на смысл.</p></div>}{criteria.map(c=><label className="deep-rubric-score" key={c.key}><span>{c.label}</span><select value={scores[c.key]??''} aria-label={c.label} onChange={e=>{setScores(s=>({...s,[c.key]:Number(e.target.value)}));setSaved(false)}}><option value="" disabled>—</option>{Array.from({length:maximum*2+1},(_,i)=>i/2).map(n=><option key={n} value={n}>{n}</option>)}</select></label>)}<label>Что исправить и почему<textarea rows={4} value={comment} onChange={e=>{setComment(e.target.value);setSaved(false)}}/></label><button className="button outline" disabled={saved} onClick={submit}>{saved?'Оценка сохранена':'Сохранить разбор'}</button>{error&&<p className="error-text" role="alert">{error}</p>}{session.reviews.filter(r=>r.part===part).map(r=><details className="deep-version" key={r.id}><summary>{new Date(r.at).toLocaleString('ru-RU')} · {r.total}/20 · {r.source==='self'?'Самопроверка':(r.reviewer||'Преподаватель')+' · внесено вручную'}</summary><p>{r.comment||'Без комментария'}</p><p className="fine-print">{Object.entries(r.scores).map(([k,n])=>`${criteria.find(c=>c.key===k)?.label??k}: ${n}`).join(' · ')}</p></details>)}</div>
+ return <div className="deep-feedback-form"><label>Источник оценки<select value={source} onChange={e=>{setSource(e.target.value as typeof source);setSaved(false)}}><option value="self">Самопроверка</option><option value="teacher-reported">Разбор преподавателя, внесённый мной</option></select></label>{source==='teacher-reported'&&<label>Имя или инициалы преподавателя (по желанию)<input value={reviewer} maxLength={100} onChange={e=>{setReviewer(e.target.value);setSaved(false)}}/></label>}<p className="fine-print">{part==='writing'?'Каждый текст: четыре критерия по 2,5 балла, вместе до 20.':'Взаимодействие и развёрнутый ответ: по четыре критерия до 2,5 балла, вместе до 20.'} Значения вносятся вручную с шагом 0,5. Подкрепи оценку фрагментом работы.</p>{part==='writing'&&session.paper.writing.some(t=>t.taskCriteria)&&<div className="exam-criteria-guide">{session.paper.writing.map(t=><div key={t.id}><h4>{t.title}</h4><ul>{t.taskCriteria?.map(c=><li key={c}>{c}</li>)}</ul></div>)}<p>Языковой диапазон — разнообразие конструкций и лексики. Организация — последовательность абзацев и логические связи. Точность — формы слов и ошибки, влияющие на смысл.</p></div>}{criteria.map(c=><label className="deep-rubric-score" key={c.key}><span>{c.label}</span><select value={scores[c.key]??''} aria-label={c.label} onChange={e=>{setScores(s=>({...s,[c.key]:Number(e.target.value)}));setSaved(false)}}><option value="" disabled>—</option>{Array.from({length:maximum*2+1},(_,i)=>i/2).map(n=><option key={n} value={n}>{n}</option>)}</select></label>)}<label>Что исправить и почему<textarea rows={4} value={comment} onChange={e=>{setComment(e.target.value);setSaved(false)}}/></label><button className="button outline" disabled={saved} onClick={submit}>{saved?'Оценка сохранена':'Сохранить разбор'}</button>{error&&<p className="error-text" role="alert">{error}</p>}{session.reviews.filter(r=>r.part===part).map(r=><details className="deep-version" key={r.id}><summary>{examDate(r.at)} · {r.total}/20 · {r.source==='self'?'Самопроверка':(r.reviewer||'Преподаватель')+' · внесено вручную'}</summary><p>{r.comment||'Без комментария'}</p><p className="fine-print">{Object.entries(r.scores).map(([k,n])=>`${criteria.find(c=>c.key===k)?.label??k}: ${n}`).join(' · ')}</p></details>)}</div>
 }

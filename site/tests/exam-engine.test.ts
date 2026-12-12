@@ -35,6 +35,12 @@ test('readiness needs two unfamiliar papers on different days and both reported 
  assert.equal(examScores(sessions['session-one']).total,100);assert.equal(examReadiness(Object.values(sessions)).eligible.length,0);
  send({action:'review',sessionId:'session-one',part:'writing',source:'teacher-reported',scores:writing,comment:'Reported review'});send({action:'review',sessionId:'session-one',part:'speaking',source:'teacher-reported',scores:speaking,comment:'Reported review'});
  const first=sessions['session-one'];assert.equal(examReadiness([first]).met,false);
+ send({action:'review',sessionId:first.id,part:'speaking',source:'self',scores:{...speaking,'interaction.fluency':0}});
+ const result=examScores(first);
+ assert.equal(result.latest.speaking.self?.total,17.5);
+ assert.equal(result.latest.writing.self?.total,20);
+ assert.equal(result.sources.speaking,'teacher-reported');
+ assert.equal(result.total,100);
  const second=structuredClone(first);second.id='two';second.paper.id='EX.B2.R2';assert.equal(examReadiness([first,second]).met,false);
  second.startedAt='2026-10-22T09:00:00.000Z';assert.equal(examReadiness([first,second]).met,true);second.novel=false;assert.equal(examReadiness([first,second]).met,false);
 });

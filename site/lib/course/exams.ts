@@ -48,6 +48,8 @@ function writtenEdition(original:ExamPaper):ExamPaper{
  return paper;
 }
 export const examPapers=legacyPapers.map(writtenEdition);
+// A standalone vocabulary block from the guided paper, never from a reserve.
+export const examSample = examPapers.find(paper => paper.kind === 'guided')!.language[3];
 export const fullExamProfile:ExamProfile={...fullProfile,version:'2026-11-23-full',checkedAt:'2026-11-23'};
 export const fullExamPapers=examPapers.map((paper,i)=>({...paper,
  version:'2.0.0-full',profileVersion:fullExamProfile.version,

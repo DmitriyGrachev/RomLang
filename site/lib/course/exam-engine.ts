@@ -1,5 +1,6 @@
 import {gradeDeepAnswer} from './deep-grading.ts';
 import {contentReferenceError} from './content-reference.ts';
+import {bucharestDay} from './daily-event.ts';
 import type {ExamPaper,ExamPart,ExamProfile,ExamReview,ExamSession} from './exam-types.ts';
 const fields=['communication','complexity','organization','accuracy'] as const;
 export const examWritingCriteria=[{key:'communication',label:'Эффективность общения и выполнение задачи'},{key:'complexity',label:'Языковой диапазон'},{key:'organization',label:'Организация и связность'},{key:'accuracy',label:'Точность'}];
@@ -66,7 +67,7 @@ export function validateExamPayload(p:Record<string,unknown>,papers:Map<string,E
    throw contentError(version, 'Вариант относится к другой версии профиля', selectedProfile ? 'constraint' : undefined);
   }
   if(!selectedProfile)throw contentError(version,'Версия профиля этого пробника недоступна для восстановления');
-  const novel=!Object.values(sessions).some(s=>s.paper.id===paperId);
+  const novel=!openedPaperIds(Object.values(sessions)).has(paperId);
   const snapshot=structuredClone(paper);
   if(paper.balancedChoices)arrangeChoices(snapshot,sessionId);
   return {action,sessionId,paperId,paperVersion,profileVersion:selectedProfile.version,paper:snapshot,profile:structuredClone(selectedProfile),mode:p.mode,novel};
@@ -131,20 +132,39 @@ export function applyExamEvent(sessions:Record<string,ExamSession>,event:{id:str
   s.partIndex++;s.partStartedAt=typeof p.nextPartStartedAt==='string'?p.nextPartStartedAt:event.at;if(s.partIndex>=s.profile.parts.length)s.submittedAt=event.at;
  }else if(p.action==='review')s.reviews.push({id:event.id,at:event.at,part:p.part as ExamReview['part'],source:p.source as ExamReview['source'],...(p.reviewer?{reviewer:String(p.reviewer)}:{}),scores:p.scores as Record<string,number>,total:Number(p.total),comment:String(p.comment)});
 }
+// Exposure follows the material across modes, profiles and editions.
+function openedPaperIds(sessions:ExamSession[]){
+ return new Set(sessions.map(session=>session.paper.id));
+}
+
 export function examScores(session:ExamSession){
  const scores:Record<ExamPart,number|null>={listening:session.results.listening?.score??null,reading:session.results.reading?.score??null,language:session.results.language?.score??null,writing:null,speaking:null};
  const sources:Partial<Record<ExamPart,string>>={};
- for(const part of ['writing','speaking'] as const){const last=session.reviews.filter(r=>r.part===part).at(-1);if(last){scores[part]=last.total;sources[part]=last.source}}
+ const latest: Record<ExamReview['part'], Partial<Record<ExamReview['source'], ExamReview>>> = {
+  writing: {}, speaking: {},
+ };
+ // Keep journal order within each source. A self-review can supply a provisional total only.
+ for (const review of session.reviews) latest[review.part][review.source] = review;
+ for (const part of ['writing','speaking'] as const) {
+  const review = latest[part]['teacher-reported'] ?? latest[part].self;
+  if (review) {
+   scores[part] = review.total;
+   sources[part] = review.source;
+  }
+ }
  const parts=session.profile.parts;
  const maximum=parts.reduce((n,p)=>n+p.points,0);
  const objective=parts.filter(p=>p.id!=='writing'&&p.id!=='speaking');
  const total=parts.every(p=>scores[p.id]!==null)?parts.reduce((n,p)=>n+(scores[p.id]??0),0):null;
- return {scores,sources,total,maximum,objectiveTotal:objective.reduce((n,p)=>n+(scores[p.id]??0),0),objectiveMaximum:objective.reduce((n,p)=>n+p.points,0)};
+ return {scores,sources,latest,total,maximum,objectiveTotal:objective.reduce((n,p)=>n+(scores[p.id]??0),0),objectiveMaximum:objective.reduce((n,p)=>n+p.points,0)};
+}
+function independentStart(s:ExamSession,profile?:ExamProfile){
+ return (!profile || s.profile.version === profile.version) &&
+  s.mode === 'timed' && s.novel && !s.assisted && s.paper.kind === 'reserve';
 }
 export function examReadiness(sessions:ExamSession[],profile?:ExamProfile){
  const eligible=sessions.filter(s=>{
-  if(profile&&s.profile.version!==profile.version)return false;
-  if(!s.submittedAt||s.mode!=='timed'||!s.novel||s.assisted||s.paper.kind!=='reserve')return false;
+  if(!s.submittedAt||!independentStart(s,profile))return false;
   const result=examScores(s);
   return result.total!==null&&result.total>=s.profile.internalTarget.total&&s.profile.parts.every(p=>{
    const score=result.scores[p.id];
@@ -152,8 +172,24 @@ export function examReadiness(sessions:ExamSession[],profile?:ExamProfile){
     (p.id!=='writing'&&p.id!=='speaking'||result.sources[p.id]==='teacher-reported');
   });
  });
- const dayOf=(s:ExamSession)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(s.startedAt));
+ const dayOf=(s:ExamSession)=>bucharestDay(s.startedAt);
  const days=new Set(eligible.map(dayOf));
  const met=eligible.some((a,i)=>eligible.slice(i+1).some(b=>a.profile.version===b.profile.version&&a.paper.id!==b.paper.id&&dayOf(a)!==dayOf(b)));
  return {eligible,distinctDays:days.size,met};
+}
+
+export function writtenReserveStatus(sessions: ExamSession[], papers: ExamPaper[], profile: ExamProfile) {
+ const opened = openedPaperIds(sessions);
+ const reserves = new Set(papers.filter(p => p.kind === 'reserve').map(p => p.id));
+ const remaining = [...reserves].filter(id => !opened.has(id)).length;
+ const pending = sessions.filter(s => {
+  if (!independentStart(s, profile)) return false;
+  // A submitted objective part below the minimum cannot be repaired by a writing review.
+  if (s.profile.parts.some(({id}) => id !== 'writing' && s.results[id] &&
+   (s.results[id].score ?? 0) < s.profile.internalTarget.component)) return false;
+  if (!s.submittedAt) return true;
+  return !examScores(s).latest.writing['teacher-reported'] &&
+   s.paper.writing.every(task => s.results.writing?.answers[task.id]?.trim());
+ });
+ return {opened, remaining, pending, ...examReadiness(sessions, profile)};
 }
