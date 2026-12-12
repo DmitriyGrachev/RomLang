@@ -6903,7 +6903,7 @@
     {
       "id": "B1.d2013",
       "word": "versiune",
-      "stress": "ver-SI-u-ne",
+      "stress": "ver-si-U-ne",
       "ru": "версия",
       "en": "version",
       "pos": "сущ., ж.",
@@ -7079,7 +7079,7 @@
     {
       "id": "B1.d2021",
       "word": "spațios",
-      "stress": "spa-ȚIOS",
+      "stress": "spa-ți-OS",
       "ru": "просторный",
       "en": "spacious",
       "pos": "прил.",
@@ -7219,7 +7219,7 @@
       "examples": [
         {
           "ro": "După verificare vom decide pasul următor.",
-          "ru": "После проверки решим следующий шаг."
+          "ru": "После проверки решим, что делать дальше."
         },
         {
           "ro": "După verificare stabilim ce trebuie înlocuit.",
@@ -7461,7 +7461,7 @@
       "examples": [
         {
           "ro": "Chitanța arată altă sumă.",
-          "ru": "Квитанция показывает другую сумму."
+          "ru": "В квитанции указана другая сумма."
         },
         {
           "ro": "Păstrez chitanța până primesc explicația.",
@@ -7530,8 +7530,8 @@
           "ru": "Сумма не соответствует документу."
         },
         {
-          "ro": "Chitanța nu corespunde sumei din confirmare.",
-          "ru": "Квитанция не соответствует сумме из подтверждения."
+          "ro": "Suma de pe chitanță nu corespunde celei din confirmare.",
+          "ru": "Сумма в квитанции не совпадает с суммой в подтверждении."
         }
       ],
       "productive": "a corespunde sumei",
@@ -7651,7 +7651,7 @@
     {
       "id": "B1.d2047",
       "word": "întârziere",
-      "stress": "în-târ-ZI-e-re",
+      "stress": "în-târ-zi-E-re",
       "ru": "задержка",
       "en": "delay",
       "pos": "сущ., ж.",
@@ -8113,7 +8113,7 @@
     {
       "id": "B1.d2068",
       "word": "fișier",
-      "stress": "fi-ȘIER",
+      "stress": "fi-și-ER",
       "ru": "файл",
       "en": "file",
       "pos": "сущ., ср.",
@@ -8157,7 +8157,7 @@
     {
       "id": "B1.d2070",
       "word": "atelier",
-      "stress": "a-te-LIER",
+      "stress": "a-te-li-ER",
       "ru": "практическое занятие",
       "en": "workshop",
       "pos": "сущ., ср.",
@@ -8168,8 +8168,8 @@
           "ru": "Занятие начнётся после проверки листа."
         },
         {
-          "ro": "Atelierul va începe după revizuirea fișei.",
-          "ru": "Занятие начнётся после проверки листа."
+          "ro": "M-am înscris la un atelier de scriere creativă.",
+          "ru": "Я записался на мастер-класс по творческому письму."
         }
       ],
       "productive": "un atelier de învățare",
@@ -8201,11 +8201,11 @@
     {
       "id": "B1.d2072",
       "word": "feedback",
-      "stress": "FID-bec",
+      "stress": "FEED-back",
       "ru": "обратная связь",
       "en": "feedback",
       "pos": "сущ., ср.",
-      "forms": "feedback, feedbackul",
+      "forms": "feedback (произношение FID-bek), feedbackul, мн. feedbackuri",
       "examples": [
         {
           "ro": "Cursul oferă feedback la exerciții.",
@@ -8267,7 +8267,7 @@
     {
       "id": "B1.d2075",
       "word": "cauză",
-      "stress": "CAU-ză",
+      "stress": "CA-u-ză",
       "ru": "причина",
       "en": "cause",
       "pos": "сущ., ж.",
@@ -8333,7 +8333,7 @@
     {
       "id": "B1.d2078",
       "word": "instrucțiune",
-      "stress": "in-struc-ȚIU-ne",
+      "stress": "in-struc-ți-U-ne",
       "ru": "инструкция",
       "en": "instruction",
       "pos": "сущ., ж.",
@@ -8465,7 +8465,7 @@
     {
       "id": "B1.d2084",
       "word": "articol",
-      "stress": "ar-ti-COL",
+      "stress": "ar-TI-col",
       "ru": "статья",
       "en": "article",
       "pos": "сущ., ср.",
@@ -8487,7 +8487,7 @@
     {
       "id": "B1.d2085",
       "word": "opinie",
-      "stress": "o-pi-NI-e",
+      "stress": "o-PI-ni-e",
       "ru": "мнение",
       "en": "opinion",
       "pos": "сущ., ж.",
@@ -8730,18 +8730,18 @@
       "id": "B1.d2096",
       "word": "risipă",
       "stress": "ri-SI-pă",
-      "ru": "расточительство, отходы",
+      "ru": "расточительство, напрасная трата",
       "en": "waste",
       "pos": "сущ., ж.",
       "forms": "o risipă, risipa",
       "examples": [
         {
           "ro": "Planul reduce risipa de alimente.",
-          "ru": "План уменьшает пищевые отходы."
+          "ru": "Этот план помогает сократить потери продовольствия."
         },
         {
           "ro": "Am discutat despre risipă fără să criticăm familiile.",
-          "ru": "Мы обсудили отходы, не критикуя семьи."
+          "ru": "Мы обсудили проблему расточительства, не критикуя семьи."
         }
       ],
       "productive": "risipa de alimente",
@@ -8971,19 +8971,19 @@
     {
       "id": "B1.d2107",
       "word": "obiecție",
-      "stress": "ob-IEC-ți-e",
+      "stress": "o-BIEC-ți-e",
       "ru": "возражение",
       "en": "objection",
       "pos": "сущ., ж.",
       "forms": "o obiecție / două obiecții",
       "examples": [
         {
-          "ro": "Am ascultat obiecția despre oră.",
-          "ru": "Я выслушал возражение о времени."
+          "ro": "Aveți vreo obiecție la ora propusă?",
+          "ru": "У вас есть возражения по поводу предложенного времени?"
         },
         {
-          "ro": "Obiecția despre ora serii a schimbat propunerea.",
-          "ru": "Возражение о вечернем времени изменило предложение."
+          "ro": "Am schimbat ora întâlnirii după ce am ascultat obiecțiile colegilor.",
+          "ru": "Выслушав возражения коллег, я изменил время встречи."
         }
       ],
       "productive": "o obiecție despre oră",
