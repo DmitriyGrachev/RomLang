@@ -58,8 +58,9 @@ test('newly authored variants preserve person, meaning, and explicit punctuation
   }
   const a1=deepChapters.filter(c=>c.level==='A1');
   for (const c of a1) for (const q of [...c.listening.questions,...c.listening.transferQuestions]) assert.ok(q.answers.length>1,q.prompt);
-  const maria=a1.flatMap(c=>c.exercises).find(e=>e.id==='G.A1.17.control.03')!;
-  assert.equal(gradeDeepAnswer('Unde e Maria?',maria).status,'correct');
+  const radu=a1.flatMap(c=>c.exercises).find(e=>e.id==='G.A1.17.control.03')!;
+  assert.equal(gradeDeepAnswer('Unde e Radu?', radu).status, 'correct');
+  assert.equal(gradeDeepAnswer('Unde e Maria?', radu).status, 'incorrect');
   const hour=deepChapters.find(c=>c.id==='G.A2.01')!.listening.questions[1];
   for(const value of ['la zece','la ora 10','10:00'])assert.equal(gradeDeepAnswer(value,{kind:'gap',...hour}).status,'correct');
   assert.equal(gradeDeepAnswer('la ora 9',{kind:'gap',...hour}).status,'incorrect');

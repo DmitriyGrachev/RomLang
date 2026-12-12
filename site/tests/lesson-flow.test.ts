@@ -101,7 +101,12 @@ test('authored practice translations and visible words preserve their language a
       translations++;
     }
   }
-  assert.equal(translations, 16);
+  assert.equal(translations, 21);
+  for (const number of ['01', '03', '05', '09', '11']) {
+    const item = chapter.exercises.find(exercise => exercise.id === 'G.A0.01.practice.' + number)!;
+    assert.match(item.translation!, /[а-яё]/iu, item.id);
+    assert.doesNotMatch(item.translation!, /\p{Script=Latin}/u, item.id);
+  }
   const exercise = {...chapter.exercises[0], prompt: 'Дополните Sunt la gară.', context: undefined, choices: undefined,
     translation: undefined, answers: ['mâine']};
   const help = renderToStaticMarkup(createElement(LessonLanguageHelp, {help: visibleLanguageSupport([exercise.prompt], chapter.id)}));
