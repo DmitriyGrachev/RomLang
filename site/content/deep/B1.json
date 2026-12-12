@@ -18420,7 +18420,15 @@
           "așa că",
           "de aceea",
           "prin urmare",
-          "astfel că"
+          "astfel că",
+          "drept urmare",
+          "așadar",
+          "în consecință",
+          "deci",
+          "ca urmare",
+          "astfel",
+          "ca atare",
+          "din acest motiv"
         ],
         "explanation": "Așa că, de aceea и prin urmare вводят результат. Era frig сообщает причину, а am intrat называет действие, которым ответили на холод. Если поменять части местами, получится Am intrat pentru că era frig. В таком порядке союз вводит причину. Здесь холод уже стоит в начале, поэтому после пропуска уточняется реакция на него. Из контекста задания ясно, что am intrat относится к одному говорящему.",
         "hint": "О холоде уже сказано. Пропущена связка, после которой сообщают, что сделали в ответ на него."
@@ -18455,7 +18463,15 @@
           "Nu aveam numerar, așa că am plătit cu cardul.",
           "Nu aveam numerar, de aceea am plătit cu cardul.",
           "Nu aveam numerar, prin urmare am plătit cu cardul.",
-          "Nu aveam numerar, astfel că am plătit cu cardul."
+          "Nu aveam numerar, astfel că am plătit cu cardul.",
+          "Nu aveam numerar, drept urmare am plătit cu cardul.",
+          "Nu aveam numerar, așadar am plătit cu cardul.",
+          "Nu aveam numerar, în consecință am plătit cu cardul.",
+          "Nu aveam numerar, deci am plătit cu cardul.",
+          "Nu aveam numerar, ca urmare am plătit cu cardul.",
+          "Nu aveam numerar, astfel am plătit cu cardul.",
+          "Nu aveam numerar, ca atare am plătit cu cardul.",
+          "Nu aveam numerar, din acest motiv am plătit cu cardul."
         ],
         "explanation": "Așa că, de aceea и prin urmare указывают, что оплата картой стала результатом отсутствия наличных. Ca să ввело бы цель и потребовало бы другую форму глагола. Слова am plătit сообщают, что человек уже расплатился картой. В заданной рамке сохраняется am plătit. Для цели пришлось бы назвать, зачем было выполнено другое действие, например чтобы потом суметь расплатиться картой.",
         "hint": "Наличных уже не было, а оплата картой состоялась. Поставьте связку, которая ведёт от первой ситуации ко второй."
@@ -18500,7 +18516,15 @@
           "Cursul era plin, așa că am ales altă grupă.",
           "Cursul era plin, de aceea am ales altă grupă.",
           "Cursul era plin, prin urmare am ales altă grupă.",
-          "Cursul era plin, astfel că am ales altă grupă."
+          "Cursul era plin, astfel că am ales altă grupă.",
+          "Cursul era plin, drept urmare am ales altă grupă.",
+          "Cursul era plin, așadar am ales altă grupă.",
+          "Cursul era plin, în consecință am ales altă grupă.",
+          "Cursul era plin, deci am ales altă grupă.",
+          "Cursul era plin, ca urmare am ales altă grupă.",
+          "Cursul era plin, astfel am ales altă grupă.",
+          "Cursul era plin, ca atare am ales altă grupă.",
+          "Cursul era plin, din acest motiv am ales altă grupă."
         ],
         "explanation": "В Cursul era plin, așa că am ales altă grupă выбор другой группы представлен как результат. De aceea и prin urmare тоже связывают это решение с заполненностью курса. Сначала названо отсутствие мест. Выбор другой группы следует за связкой. В первой части речь о заполненности курса, а altă относится к существительному grupă. Само действие am ales сохраняется: говорящий уже сделал выбор.",
         "hint": "Об отсутствии мест уже известно из первой части. Вторая часть даёт решение, принятое под влиянием этого факта.",
@@ -19521,7 +19545,17 @@
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "așa că",
-          "astfel că"
+          "astfel că",
+          "prin urmare",
+          "drept urmare",
+          "așadar",
+          "în consecință",
+          "deci",
+          "ca urmare",
+          "astfel",
+          "de aceea",
+          "ca atare",
+          "din acest motiv"
         ],
         "explanation": "Așa că соединяет поздний час с его последствием — уходом. Am plecat в perfect compus сообщает, что рассказчик действительно ушёл в этой ситуации. Первый глагол era обозначает обстоятельство. Положите рядом вопрос «что произошло из-за того, что было поздно?» и получите вторую часть.",
         "hint": "Уход уже состоялся из-за позднего часа. Вставьте связку со значением «поэтому»."
@@ -19551,7 +19585,17 @@
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "Am verificat, așa că acum știu.",
-          "Am verificat, astfel că acum știu."
+          "Am verificat, astfel că acum știu.",
+          "Am verificat, prin urmare acum știu.",
+          "Am verificat, drept urmare acum știu.",
+          "Am verificat, așadar acum știu.",
+          "Am verificat, în consecință acum știu.",
+          "Am verificat, deci acum știu.",
+          "Am verificat, ca urmare acum știu.",
+          "Am verificat, astfel acum știu.",
+          "Am verificat, de aceea acum știu.",
+          "Am verificat, ca atare acum știu.",
+          "Am verificat, din acest motiv acum știu."
         ],
         "explanation": "Așa că вводит следствие проверки, а acum știu сообщает о нынешнем знании как о результате. Связка причины со следствием подходит к уже данной форме știu. Если бы имелась в виду цель, после союза пришлось бы перестроить форму сказуемого и убрать утверждение о нынешнем положении дел.",
         "hint": "Знание появилось после проверки. Выберите связку, которая вводит полученный результат, и сохраните слова после неё."
@@ -19591,7 +19635,17 @@
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "Nu mai erau locuri, așa că am ales alt tren.",
-          "Nu mai erau locuri, astfel că am ales alt tren."
+          "Nu mai erau locuri, astfel că am ales alt tren.",
+          "Nu mai erau locuri, prin urmare am ales alt tren.",
+          "Nu mai erau locuri, drept urmare am ales alt tren.",
+          "Nu mai erau locuri, așadar am ales alt tren.",
+          "Nu mai erau locuri, în consecință am ales alt tren.",
+          "Nu mai erau locuri, deci am ales alt tren.",
+          "Nu mai erau locuri, ca urmare am ales alt tren.",
+          "Nu mai erau locuri, astfel am ales alt tren.",
+          "Nu mai erau locuri, de aceea am ales alt tren.",
+          "Nu mai erau locuri, ca atare am ales alt tren.",
+          "Nu mai erau locuri, din acest motiv am ales alt tren."
         ],
         "explanation": "Așa că связывает отсутствие мест с решением ехать другим поездом. В am ales назван совершённый выбор. Общее следствие здесь можно выразить без указания степени признака. В первой части erau относится к местам во множественном числе. Вторая меняет исполнителя: поезд выбрал сам рассказчик.",
         "hint": "Мест не оказалось, и это вызвало смену поезда. Подберите связку перед уже совершённым действием.",
@@ -21778,10 +21832,17 @@
         "answers": [
           "Prin urmare, alegem acest traseu.",
           "Așadar, alegem acest traseu.",
-          "În consecință, alegem acest traseu."
+          "În consecință, alegem acest traseu.",
+          "Drept urmare, alegem acest traseu.",
+          "Deci, alegem acest traseu.",
+          "Ca urmare, alegem acest traseu.",
+          "Astfel, alegem acest traseu.",
+          "De aceea, alegem acest traseu.",
+          "Ca atare, alegem acest traseu.",
+          "Din acest motiv, alegem acest traseu."
         ],
         "explanation": "В обороте Prin urmare существительное urmare означает следствие. Urmărește — личная форма глагола «следит», поэтому она не образует с prin нужного перехода к решению выбрать маршрут. Проверьте ход мысли: сначала читатель получает причины сравнить маршруты, а затем узнаёт, какой маршрут выбран на этих основаниях.",
-        "hint": "Выбор маршрута — результат рассуждения. Найдите устойчивое сочетание с данным предлогом."
+        "hint": "Выбор маршрута следует из предыдущих доводов. Замените всю выделенную группу переходом к этому решению."
       },
       {
         "id": "G.B1.20.practice.o1.4",
@@ -21830,16 +21891,14 @@
         "familyId": "G.B1.20.o1.retention.gap.1",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Отложенное извлечение: восстановите форму без таблицы. Вставьте только пропущенную группу. Значение: «В заключение, нам нужно изменение.».\n___, avem nevoie de o schimbare.",
+        "prompt": "Вы завершаете выступление и подводите общий итог. Вставьте оборот со значением «в заключение», который прямо указывает на конец речи.\n___, avem nevoie de o schimbare.",
         "context": "Сохраняйте заданные слова, смысл и участников; меняется только пропущенный или испорченный грамматический фрагмент. При необходимости референт назван перед вопросом.",
         "answers": [
           "În concluzie",
-          "Așadar",
-          "Prin urmare",
           "În încheiere"
         ],
-        "explanation": "În concluzie подводит общий итог, а Așadar и Prin urmare могут вывести решение из сказанного. Во всех трёх случаях необходимость перемен должна быть понятна из предыдущих доводов. Если перемены просто следующий пункт плана, фраза не подводит итог. В таком контексте нужна формулировка для перечисления.",
-        "hint": "Фраза о переменах должна завершить предшествующее рассуждение. Вставьте только переход."
+        "explanation": "În concluzie вводит общий итог выступления. În încheiere тоже указывает, что говорящий переходит к последним словам. В этой фразе он ещё раз формулирует главную мысль о необходимости перемен. Связка следствия показала бы связь с доводами, но сама по себе не обозначала бы конец речи.",
+        "hint": "Как объявить слушателям, что вы переходите к заключительной части выступления?"
       },
       {
         "id": "G.B1.20.practice.o2.1",
@@ -21984,7 +22043,13 @@
           "Nu aveam timp. De aceea, am amânat vizita.",
           "Nu aveam timp. Prin urmare, am amânat vizita.",
           "Nu aveam timp. Așadar, am amânat vizita.",
-          "Nu aveam timp. În consecință, am amânat vizita."
+          "Nu aveam timp. În consecință, am amânat vizita.",
+          "Nu aveam timp. Drept urmare, am amânat vizita.",
+          "Nu aveam timp. Deci, am amânat vizita.",
+          "Nu aveam timp. Ca urmare, am amânat vizita.",
+          "Nu aveam timp. Astfel, am amânat vizita.",
+          "Nu aveam timp. Ca atare, am amânat vizita.",
+          "Nu aveam timp. Din acest motiv, am amânat vizita."
         ],
         "explanation": "Вторая фраза сообщает результат нехватки времени. De aceea, Prin urmare и Așadar годятся для этого перехода. Pentru că потребовало бы поставить после себя саму причину, а в рамке дальше идёт перенос визита. В одном предложении порядок можно изменить: Am amânat vizita pentru că nu aveam timp. Так связка сразу присоединяет причину.",
         "hint": "Причина уже сформулирована до точки. Начните второе предложение с перехода к её последствию."
@@ -22046,7 +22111,13 @@
           "De aceea",
           "Prin urmare",
           "Așadar",
-          "În consecință"
+          "În consecință",
+          "Drept urmare",
+          "Deci",
+          "Ca urmare",
+          "Astfel",
+          "Ca atare",
+          "Din acest motiv"
         ],
         "explanation": "Отсутствие подписи объясняет, почему заявку считают неполной. De aceea отсылает к названной причине, а Prin urmare и Așadar оформляют тот же переход как вывод. Документ могут вернуть на доработку. Такой следующий шаг станет уже вторым следствием, а причину неполноты мы указали первым предложением.",
         "hint": "Поставьте между фактами мысленную стрелку от отсутствия подписи к статусу заявки."
@@ -22057,12 +22128,21 @@
         "familyId": "G.B1.20.retention.lectura-aplicata",
         "mode": "retention",
         "kind": "gap",
-        "prompt": "Заполните два слова для вывода: «Toate locurile s-au ocupat. ___, deschidem o listă de așteptare». Используйте выражение с urmare.",
+        "prompt": "Покажите, что из первой ситуации следует решение. Вставьте только связку в пропуск. «Toate locurile s-au ocupat. ___, deschidem o listă de așteptare.»",
         "answers": [
-          "Prin urmare"
+          "Prin urmare",
+          "Drept urmare",
+          "Așadar",
+          "În consecință",
+          "Deci",
+          "Ca urmare",
+          "Astfel",
+          "De aceea",
+          "Ca atare",
+          "Din acest motiv"
         ],
-        "explanation": "Prin urmare связывает заполнение всех мест и открытие листа ожидания. Сначала названо обстоятельство, из которого следует решение. Пропущен только двухсловный переход, запятая дана в рамке. Здесь постройте ровно одну связь: все места заняты, поэтому появился дополнительный способ собрать заявки от тех, кто хочет прийти.",
-        "hint": "Второе предложение сообщает принятое вследствие нехватки мест решение. Вспомните, с каким предлогом строится указанный оборот."
+        "explanation": "Все места заняты, поэтому организаторы открывают лист ожидания. Prin urmare и Drept urmare вводят такое решение как следствие. Можно также начать второе предложение с Așadar. Запятая после связки уже стоит в тексте. Маркер примера изменил бы смысл перехода.",
+        "hint": "Второе предложение сообщает, что решили сделать из-за нехватки мест. Подберите переход от причины к решению."
       }
     ],
     "writing": {
@@ -30930,7 +31010,14 @@
           "Datele erau clare, astfel că am continuat.",
           "Datele erau clare, de aceea am continuat.",
           "Datele erau clare, deci am continuat.",
-          "Datele erau clare, prin urmare am continuat."
+          "Datele erau clare, prin urmare am continuat.",
+          "Datele erau clare, drept urmare am continuat.",
+          "Datele erau clare, așadar am continuat.",
+          "Datele erau clare, în consecință am continuat.",
+          "Datele erau clare, ca urmare am continuat.",
+          "Datele erau clare, astfel am continuat.",
+          "Datele erau clare, ca atare am continuat.",
+          "Datele erau clare, din acest motiv am continuat."
         ],
         "explanation": "Вначале описано состояние данных, erau clare. Продолжение работы am continuat представлено как следствие этого состояния, поэтому используем așa că. Запятая в рамке отделяет две связанные части. Связка ca să вместо неё потребовала бы иной формы и изменила бы смысл на цель. Здесь ясность уже позволила продолжить работу.",
         "hint": "Продолжение уже произошло. Выберите связку, которая вводит последствие ясности данных.",
@@ -30994,7 +31081,21 @@
           "Nu am primit răspuns, deci am trimis o întrebare.",
           "N-am primit răspuns, deci am trimis o întrebare.",
           "Nu am primit răspuns, prin urmare am trimis o întrebare.",
-          "N-am primit răspuns, prin urmare am trimis o întrebare."
+          "N-am primit răspuns, prin urmare am trimis o întrebare.",
+          "Nu am primit răspuns, drept urmare am trimis o întrebare.",
+          "Nu am primit răspuns, așadar am trimis o întrebare.",
+          "Nu am primit răspuns, în consecință am trimis o întrebare.",
+          "Nu am primit răspuns, ca urmare am trimis o întrebare.",
+          "Nu am primit răspuns, astfel am trimis o întrebare.",
+          "Nu am primit răspuns, ca atare am trimis o întrebare.",
+          "Nu am primit răspuns, din acest motiv am trimis o întrebare.",
+          "N-am primit răspuns, drept urmare am trimis o întrebare.",
+          "N-am primit răspuns, așadar am trimis o întrebare.",
+          "N-am primit răspuns, în consecință am trimis o întrebare.",
+          "N-am primit răspuns, ca urmare am trimis o întrebare.",
+          "N-am primit răspuns, astfel am trimis o întrebare.",
+          "N-am primit răspuns, ca atare am trimis o întrebare.",
+          "N-am primit răspuns, din acest motiv am trimis o întrebare."
         ],
         "explanation": "Говорящий уже отправил вопрос вследствие отсутствия ответа, поэтому подходит așa că. Отрицание первого действия можно написать раздельно Nu am primit или в принятой сокращённой форме N-am primit. Здесь первая часть объясняет причину. Если бы отправку только планировали, вместо am trimis понадобилось бы обозначить намерение, и отчёт сообщил бы другой статус.",
         "hint": "Свяжите отсутствие ответа с фактической отправкой вопроса. Обе части уже содержат прошедшее время.",
