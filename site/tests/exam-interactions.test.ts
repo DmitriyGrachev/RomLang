@@ -16,6 +16,33 @@ function elements(tree: ReactNode): ReactElement<Record<string, unknown>>[] {
   return [tree, ...elements(tree.props.children as ReactNode)];
 }
 
+test('ExamLab hides the entire timed part until the local clock reaches its start', t => {
+  const start = Date.UTC(2026, 0, 1, 10, 30, 20);
+  let now = start - 19_000;
+  t.mock.method(Date, 'now', () => now);
+  let tick = () => {};
+  t.mock.method(globalThis, 'setInterval', (callback: () => void) => { tick = callback; });
+  const paper = examPapers[1];
+  const session = {
+    id:'timed', paper, profile:examProfile, partIndex:1, partStartedAt:new Date(start).toISOString(),
+    startedAt:new Date(start-1800_000).toISOString(), answers:{}, results:{}, reviews:[],
+    mode:'timed', novel:true, assisted:false,
+  };
+  const learning = {snapshot:{exams:{timed:session}}, status:'saved'} as unknown as Learning;
+  const view = mount().render(ExamLab, {learning, id:session.id, navigate:()=>{}});
+  const attempt = mount();
+  const render = () => elements(attempt.render(view.type, view.props));
+  const waiting = render();
+  assert.match((waiting.find(e => e.props.role === 'status')!.props.children as string[]).join(''), /через 19 с/);
+  assert.equal(waiting.some(e => e.props.part === 'language'), false);
+  assert.equal(waiting.filter(e => e.type === 'button').length, 1);
+  attempt.commit();
+  now = start;
+  tick();
+  assert.equal(render().find(e => e.props.part === 'language')?.props.remaining, 2700);
+  attempt.unmount();
+});
+
 test('ExamLab retains unsent writing across renders and retries the latest text after clock skew', () => {
   const paper = examPapers[1];
   const itemId = paper.writing[0].id;

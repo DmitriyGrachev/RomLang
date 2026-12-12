@@ -1,5 +1,5 @@
 import type {LearningEvent, Snapshot} from './types.ts';
-import {examRemaining} from './exam-engine.ts';
+import {examPartOpenedAt, examRemaining, examWaitSeconds} from './exam-engine.ts';
 import {MAX_CLOCK_SKEW} from './event-clock.ts';
 import type {StudyEvidence} from './deep-types.ts';
 import type {StudyValidationChapter} from './study-validation.ts';
@@ -82,13 +82,14 @@ export function orderNewContact(
     const session = snapshot.exams[String(sessionId)];
     const paper = action === 'start' ? paperId : session?.paper.id;
     if (typeof paper !== 'string') return event;
+    if (action !== 'start' && !['help','reveal','review'].includes(String(action)) && examWaitSeconds(session, now)) {
+      throw new Error(CLOCK_RETRY);
+    }
     if (['start','help','reveal','submit-part','review'].includes(String(action))) {
       at = Math.max(now, latestPaperContact(snapshot.exams, paper, action === 'submit-part' ? session.id : undefined) + 1);
     } else {
       // The previous submission can sort later than the start of this timer.
-      const previous = session.profile.parts[session.partIndex - 1]?.id;
-      const opened = previous ? session.results[previous]?.submittedAt : session.startedAt;
-      at = Math.max(now, Date.parse(opened ?? session.partStartedAt));
+      at = Math.max(now, examPartOpenedAt(session));
       if (action === 'answer') {
         const edit = session.answerAt?.[String(event.payload.itemId)];
         if (edit) at = Math.max(at, Date.parse(edit) + 1);
@@ -100,10 +101,7 @@ export function orderNewContact(
     }
     const timed = action === 'start' ? event.payload.mode === 'timed' : session.mode === 'timed';
     if (timed && at > now && at <= limit && (action === 'start' || action === 'answer' || action === 'submit-part')) {
-      // An edit on a slower device may coincide with the known section start.
-      const deviceTime = action === 'answer' ? Math.max(now, Date.parse(session.partStartedAt)) : now;
-      if (action === 'submit-part' && now < Date.parse(session.partStartedAt)) throw new Error(CLOCK_RETRY);
-      if (at > deviceTime) event = {...event, payload: {...event.payload, deviceAt: new Date(deviceTime).toISOString()}};
+      event = {...event, payload: {...event.payload, deviceAt: new Date(now).toISOString()}};
     }
   } else return event;
   if (at === undefined || at > limit) throw new Error(CLOCK_RETRY);

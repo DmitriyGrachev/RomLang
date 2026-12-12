@@ -12,9 +12,11 @@ export type ExamSession={
  startId?:string;
  exposurePolicy?:number;
  firstRevealAt?:string;
+ firstPolicyRevealAt?:string;
  lastRevealAt?:string;
  legacyHelp?:true;
  answerAt?:Record<string,string>;
+ priorAnswers?:Record<string,{at:string;answer:string}[]>;
  unheard?:boolean;
  revealPolicy?:number;
  id:string;paper:ExamPaper;profile:ExamProfile;mode:'learning'|'timed';startedAt:string;partIndex:number;partStartedAt:string;novel:boolean;assisted:boolean;answers:Record<string,string>;listens:Record<string,number>;recordingIds:string[];results:Partial<Record<ExamPart,ExamPartResult>>;submittedAt?:string;reviews:ExamReview[]};
