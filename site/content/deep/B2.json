@@ -26160,17 +26160,17 @@
     "objectives": [
       {
         "id": "G.B2.19.o1",
-        "label": "Ввести тезис и его основание",
+        "label": "Выбрать вводный оборот и союз причины",
         "skill": "reading"
       },
       {
         "id": "G.B2.19.o2",
-        "label": "Отделить пример от логического вывода",
+        "label": "Различить маркеры примера и логического вывода",
         "skill": "reading"
       },
       {
         "id": "G.B2.19.o3",
-        "label": "Ограничить область аргумента и назвать критерий",
+        "label": "Дополнить оборот о критерии или границах вывода",
         "skill": "reading"
       }
     ],
@@ -27099,64 +27099,64 @@
       }
     ],
     "writing": {
-      "prompt": "Pregătiți un răspuns pentru interviu. Susțineți o afirmație despre competența proprie cu o sarcină concretă, contribuția individuală și rezultatul echipei.",
-      "transferPrompt": "Argumentați pentru sau împotriva unui program de seară la bibliotecă. Arătați cum poate fi verificată o nevoie dincolo de un exemplu personal.",
+      "prompt": "Scrieți un răspuns pentru comisia de selecție a tutorilor. Numiți o competență pe care o aveți și explicați de ce contează pentru un tutore. Dați un exemplu din fișă, separați contribuția proprie de cea a echipei și trageți o concluzie despre sarcinile pe care le-ați putea prelua.",
+      "transferPrompt": "Recomandați conducerii bibliotecii să testeze sau să respingă programul de seară. Justificați poziția printr-un criteriu, folosiți mesajul ca exemplu și explicați ce date v-ar permite să trageți o concluzie despre nevoile celorlalți cititori.",
       "targetWords": [
         180,
         230
       ],
       "plan": [
-        "Pregătiți un răspuns pentru interviu. Susțineți o afirmație despre competența proprie cu o sarcină concretă, contribuția individuală și rezultatul echipei.",
-        "Contribuția individuală se distinge de rezultatul colectiv.",
-        "Exemplul susține competența exactă numită în teză."
+        "Сформулируйте тезис о навыке.",
+        "Объясните его ценность для наставника и приведите эпизод.",
+        "Ограничьте вывод тем, что сделали сами."
       ],
       "rubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Contribuția individuală se distinge de rezultatul colectiv."
+          "label": "Тезис",
+          "description": "Назван конкретный навык и объяснено, зачем он наставнику."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Ход аргумента",
+          "description": "Действия на семинаре служат примером, из которого следует вывод о будущей работе."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Exemplul susține competența exactă numită în teză."
+          "label": "Связки",
+          "description": "Фразы вводят причину, пример и вывод с разными функциями."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Границы вклада",
+          "description": "Собственные действия отделены от правки иллюстраций, одобрения и результата команды."
         }
       ],
       "transferPlan": [
-        "Argumentați pentru sau împotriva unui program de seară la bibliotecă. Arătați cum poate fi verificată o nevoie dincolo de un exemplu personal.",
-        "Experiența personală este un exemplu delimitat.",
-        "Există o propunere concretă de verificare a nevoilor altor cititori."
+        "Выберите критерий решения.",
+        "Объясните, что показывает случай читателя.",
+        "Предложите способ проверить спрос и сделайте вывод."
       ],
       "transferRubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Experiența personală este un exemplu delimitat."
+          "label": "Рекомендация",
+          "description": "Руководству предложено решение о пробном режиме с обоснованием."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Пример",
+          "description": "Случай читателя связан с критерием решения."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Există o propunere concretă de verificare a nevoilor altor cititori."
+          "label": "Проверка",
+          "description": "Назван способ собрать сведения о других читателях и объяснено, как они повлияют на вывод."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Масштаб",
+          "description": "Опыт одного человека отделён от пока неизвестного общего спроса."
         }
       ],
       "sources": [
@@ -27175,22 +27175,22 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Подготовьте аргумент о своей профессиональной компетенции: конкретная задача, ваше действие, результат и вклад команды.",
+      "prompt": "На собрании театральной студии по-румынски обоснуйте, стоит ли записывать репетиции. Объясните свой критерий, приведите пример из работы над сценой и сделайте вывод о том, когда запись полезна.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Чем запись поможет актёру после репетиции?",
+        "Что именно в вашем примере подтверждает тезис?",
+        "Изменится ли решение, если актёры согласятся только на звук?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Тезис подкреплён основанием и примером, вывод ограничен условиями записи."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "В ответ на новое условие говорящий применяет свой критерий к аудиозаписи."
         },
         {
           "key": "clarity",
@@ -27734,17 +27734,17 @@
     "objectives": [
       {
         "id": "G.B2.20.o1",
-        "label": "Признать возражение и уточнить область согласия",
+        "label": "Подобрать предлог или союз при выражении согласия",
         "skill": "reading"
       },
       {
         "id": "G.B2.20.o2",
-        "label": "Выразить уступку и сопоставить критерии",
+        "label": "Выбрать связку уступки или сопоставления",
         "skill": "reading"
       },
       {
         "id": "G.B2.20.o3",
-        "label": "Сформулировать условие пересмотра и точную коррекцию",
+        "label": "Различить обороты условия и поправки",
         "skill": "reading"
       }
     ],
@@ -28610,64 +28610,64 @@
       }
     ],
     "writing": {
-      "prompt": "Răspundeți unei obiecții serioase privind cursul online. Prezentați-o în forma acceptabilă pentru autor, apoi precizați condiția în care v-ați schimba recomandarea.",
-      "transferPrompt": "Răspundeți comerciantului în numele grupului de lucru. Păstrați motivul obiecției, formulați o alternativă și un criteriu de revizuire.",
+      "prompt": "Susțineți în fața organizatorilor o variantă de curs cu activități online. Redați cât mai convingător obiecția reprezentantei, recunoașteți ce vă limitează propunerea și răspundeți punctual. În ce condiții ați renunța la recomandare?",
+      "transferPrompt": "Răspundeți comerciantului în numele grupului de lucru. Reformulați obiecția lui și arătați unde sunteți de acord. Propuneți o excepție limitată care să țină seama și de siguranța pietonilor. Explicați ce rezultat al probei v-ar face să schimbați soluția.",
       "targetWords": [
         180,
         230
       ],
       "plan": [
-        "Răspundeți unei obiecții serioase privind cursul online. Prezentați-o în forma acceptabilă pentru autor, apoi precizați condiția în care v-ați schimba recomandarea.",
-        "Obiecția este formulată în versiunea ei cea mai relevantă.",
-        "Răspunsul conține o condiție de revizuire a recomandării."
+        "Опишите трудность иногородних.",
+        "Согласитесь с обоснованной частью возражения.",
+        "Предложите решение для двух модулей и условие пересмотра."
       ],
       "rubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Obiecția este formulată în versiunea ei cea mai relevantă."
+          "label": "Сила возражения",
+          "description": "Переданы и необходимость лаборатории, и недоступность инструментов для иногородних."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Соразмерность",
+          "description": "Ответ решает проблему двух модулей и объясняет выбор формата для остальных."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Răspunsul conține o condiție de revizuire a recomandării."
+          "label": "Уступка",
+          "description": "Явно обозначено, с чем автор согласен и при каком условии изменит рекомендацию."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Выполнимость",
+          "description": "Указано, что вместимость лаборатории в субботу ещё требуется проверить."
         }
       ],
       "transferPlan": [
-        "Răspundeți comerciantului în numele grupului de lucru. Păstrați motivul obiecției, formulați o alternativă și un criteriu de revizuire.",
-        "Interesul comerciantului este descris fără atribuirea unui motiv ascuns.",
-        "Propunerea răspunde efectului concret al restricției."
+        "Уточните, что поддерживает продавец.",
+        "Предложите ограниченное исключение для поставок.",
+        "Свяжите наблюдаемый результат с пересмотром решения."
       ],
       "transferRubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Interesul comerciantului este descris fără atribuirea unui motiv ascuns."
+          "label": "Позиция продавца",
+          "description": "Объяснена связь между закрытием улицы в семь и разгрузкой до открытия магазина."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Баланс интересов",
+          "description": "Предложено окно разгрузки с мерой защиты пешеходов."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Propunerea răspunde efectului concret al restricției."
+          "label": "Согласие и предел",
+          "description": "Языком уступки обозначены общая цель и границы исключения."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Критерий пересмотра",
+          "description": "Указано, при каком результате наблюдения за помехами доступу решение изменится."
         }
       ],
       "sources": [
@@ -28686,22 +28686,22 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Ответьте на сильное возражение против выбранного курса, назвав условия пересмотра своей рекомендации.",
+      "prompt": "Вы предлагаете проводить собрания жильцов во дворе. Сосед возражает, что вечером шум разбудит детей. По-румынски передайте его довод, признайте риск, предложите соразмерную поправку и назовите условие отказа от идеи.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Почему сосед против именно вечерних встреч?",
+        "Как учесть интересы тех, кто поздно приходит с работы?",
+        "При каком результате первой встречи вы смените место?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Возражение соседа передано точно, предлагаемая мера касается времени или шума."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "Ответ учитывает второй интерес и называет условие смены места."
         },
         {
           "key": "clarity",
@@ -32050,17 +32050,17 @@
     "objectives": [
       {
         "id": "G.B2.23.o1",
-        "label": "Различить предложение, обязательство и подтверждение",
+        "label": "Различить формулы предложения, обязательства и подтверждения",
         "skill": "reading"
       },
       {
         "id": "G.B2.23.o2",
-        "label": "Уточнить срок, объём и условие согласия",
+        "label": "Вставить слова для уточнения срока, объёма или условия",
         "skill": "reading"
       },
       {
         "id": "G.B2.23.o3",
-        "label": "Сформулировать уступку и предел гарантии",
+        "label": "Выбрать оборот уступки или ограничения гарантии",
         "skill": "reading"
       }
     ],
@@ -32960,71 +32960,71 @@
       }
     ],
     "writing": {
-      "prompt": "Redactați acordul de traducere. Consemnați volumul, termenul, condiția privind fișierul și criteriul de acceptare al primei versiuni.",
-      "transferPrompt": "Redactați minuta negocierii despre compensație. Despărțiți oferta, condiția și punctul încă deschis.",
+      "prompt": "Redactați pentru fotografă și organizatori un proiect de acord pe baza notițelor. Precizați volumul, termenul și criteriul de acceptare. Propuneți o concesie pentru cazul în care selecția întârzie și cereți confirmarea ei. Delimitați ce s-a convenit deja.",
+      "transferPrompt": "Redactați minuta negocierii pentru clientă și furnizor. Separați oferta de cererea clientei. Propuneți o concesie și precizați procentul, termenul și modul în care se poate verifica respectarea acordului. Indicați cine trebuie să răspundă și ce rămâne de negociat.",
       "targetWords": [
         180,
         230
       ],
       "plan": [
-        "Redactați acordul de traducere. Consemnați volumul, termenul, condiția privind fișierul și criteriul de acceptare al primei versiuni.",
-        "Acordul identifică volumul, predarea și responsabilul pentru observații.",
-        "Criteriul de acceptare este verificabil după primire."
+        "Разделите запрос и подтверждённые параметры.",
+        "Свяжите срок с датой отбора.",
+        "Предложите уступку и запросите согласие обеих сторон."
       ],
       "rubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Acordul identifică volumul, predarea și responsabilul pentru observații."
+          "label": "Объём и срок",
+          "description": "Для 30 снимков срок 12 мая связан с получением списка снимков 8 мая."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Приёмка",
+          "description": "Формат и минимальный размер по длинной стороне позволяют проверить результат."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Criteriul de acceptare este verificabil după primire."
+          "label": "Переговоры",
+          "description": "Предложена уступка при задержке отбора и запрошено её подтверждение."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Статус",
+          "description": "Согласованные параметры, условный срок и новое предложение различены."
         }
       ],
       "transferPlan": [
-        "Redactați minuta negocierii despre compensație. Despărțiți oferta, condiția și punctul încă deschis.",
-        "Oferta de compensație este redată distinct de acceptare.",
-        "Condițiile rămase deschise au responsabil sau termen de răspuns."
+        "Сопоставьте скидку и возврат.",
+        "Добавьте проверяемый вариант компромисса.",
+        "Отметьте, чей ответ ожидается в пятницу."
       ],
       "transferRubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Oferta de compensație este redată distinct de acceptare."
+          "label": "Позиции",
+          "description": "Скидка на следующий заказ и просьба вернуть часть оплаты отнесены к разным сторонам."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Условия",
+          "description": "Для компромисса названы размер, срок и способ проверки исполнения."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Condițiile rămase deschise au responsabil sau termen de răspuns."
+          "label": "Уступка",
+          "description": "Понятно, кто в чём уступает и что ещё предстоит согласовать."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Обязательство",
+          "description": "Клиентка обещала ответить в пятницу, согласие на скидку и новый заказ остаются открытыми."
         }
       ],
       "sources": [
         {
-          "title": "Notițe de negociere",
+          "title": "Fișa ședinței foto",
           "author": "Redacția cursului · document didactic fictiv",
-          "text": "Clientul cere zece pagini până vineri la 15. Traducătoarea acceptă dacă primește textul final miercuri la prânz. Clientul verifică terminologia în 24 de ore și trimite un singur document cu observații."
+          "text": "Organizatorii au cerut 30 de fotografii pentru catalog. Fotografa le poate preda pe 12 mai dacă primește selecția pe 8 mai. Ambele părți au acceptat formatul JPEG și o rezoluție de cel puțin 3000 de pixeli pe latura lungă. Pentru copertă sunt urgente două imagini."
         }
       ],
       "transferSources": [
@@ -33036,22 +33036,22 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Согласуйте перевод проекта: объём, реальный срок, качество первой версии и порядок замечаний.",
+      "prompt": "Заказчик хочет десять макетов к среде, вы успеваете сделать шесть. Проведите переговоры по-румынски. Предложите этапы сдачи, срок, критерий приёмки и уступку в обмен на условие. Подведите итог для подтверждения.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Какие макеты я получу первыми?",
+        "Как проверить готовность каждого?",
+        "На что вы согласитесь, если я пришлю образец сегодня?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Названы объём каждой партии, сроки и проверяемый признак готовности."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "Уступка связана с условием заказчика, итог предложен на подтверждение."
         },
         {
           "key": "clarity",
@@ -33562,17 +33562,17 @@
     "objectives": [
       {
         "id": "G.B2.24.o1",
-        "label": "Обозначить предмет письма и проверяемый факт",
+        "label": "Выбрать формулу темы письма и фразу о факте",
         "skill": "reading"
       },
       {
         "id": "G.B2.24.o2",
-        "label": "Сформулировать просьбу и желаемый ответ",
+        "label": "Дополнить вежливую просьбу и указание срока ответа",
         "skill": "reading"
       },
       {
         "id": "G.B2.24.o3",
-        "label": "Оформить приложение, адресата и завершение",
+        "label": "Согласовать формы обращения, приложения и прощания",
         "skill": "reading"
       }
     ],
@@ -34486,71 +34486,71 @@
       }
     ],
     "writing": {
-      "prompt": "Formulați o reclamație către furnizor. Includeți ce fusese convenit, diferența constatată, documentul disponibil și remediul pe care îl solicitați.",
-      "transferPrompt": "Trimiteți administrației o propunere formală pentru spațiul comun. Numiți limita fizică, documentele anexate și următoarea decizie cerută.",
+      "prompt": "Scrieți o reclamație oficială laboratorului foto. Identificați comanda și comparați ce ați primit cu ce ați plătit. Menționați dovezile anexate, cereți o soluție precisă și indicați până când aveți nevoie de un răspuns scris.",
+      "transferPrompt": "Adresați administrației o scrisoare oficială în numele locatarilor. Motivați alegerea locului pentru bancă, precizați ce spațiu trebuie păstrat liber și enumerați anexele. Cereți o decizie în scris până la o dată realistă.",
       "targetWords": [
         180,
         230
       ],
       "plan": [
-        "Formulați o reclamație către furnizor. Includeți ce fusese convenit, diferența constatată, documentul disponibil și remediul pe care îl solicitați.",
-        "Reclamația leagă diferența de o dată și o dovadă.",
-        "Soluția solicitată este precisă și poate primi un răspuns."
+        "Укажите номер и предмет заказа.",
+        "Сопоставьте заказ с содержимым и назовите приложения.",
+        "Запросите исправление и письменный ответ в разумный срок."
       ],
       "rubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Reclamația leagă diferența de o dată și o dovadă."
+          "label": "Предмет претензии",
+          "description": "Для заказа 73 сопоставлены 40 матовых снимков с фактическим составом конверта."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Доказательства",
+          "description": "Указаны квитанция и фото содержимого, понятна их связь с претензией."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Soluția solicitată este precisă și poate primi un răspuns."
+          "label": "Регистр",
+          "description": "Есть официальное обращение, вежливая просьба и завершение."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Результат",
+          "description": "Запрошено конкретное исправление для десяти снимков и указан срок письменного ответа с учётом 18 июня."
         }
       ],
       "transferPlan": [
-        "Trimiteți administrației o propunere formală pentru spațiul comun. Numiți limita fizică, documentele anexate și următoarea decizie cerută.",
-        "Propunerea indică beneficiarul și limita spațiului comun.",
-        "Anexele sunt numite, iar următorul pas este formulat explicit."
+        "Поясните, кому нужна скамья.",
+        "Свяжите место установки с ограничением и приложениями.",
+        "Сформулируйте запрос на решение."
       ],
       "transferRubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Propunerea indică beneficiarul și limita spațiului comun."
+          "label": "Польза",
+          "description": "Объяснён выбор места для скамьи с точки зрения жильцов."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Приложения",
+          "description": "План и две фотографии связаны с размещением скамьи."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Anexele sunt numite, iar următorul pas este formulat explicit."
+          "label": "Официальный запрос",
+          "description": "От имени жильцов вежливо запрошено письменное решение к указанному сроку."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Ограничение",
+          "description": "Сохранена требуемая ширина прохода в два метра, разрешение ещё ожидается."
         }
       ],
       "sources": [
         {
-          "title": "Confirmare de comandă",
+          "title": "Bon de comandă și notă de primire",
           "author": "Redacția cursului · document didactic fictiv",
-          "text": "Comanda 48: livrare joi, până la 17. Luni la 9 pachetul încă nu a sosit. Confirmați că aveți mesajul de comandă și de urmărire. Aveți nevoie de o nouă dată în scris."
+          "text": "Comanda nr. 73 cuprinde 40 de fotografii pe hârtie mată. La deschiderea plicului ați găsit 30 de fotografii mate și 10 lucioase. Aveți bonul și o fotografie a conținutului. Albumul trebuie să fie gata pe 18 iunie."
         }
       ],
       "transferSources": [
@@ -34562,22 +34562,22 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Напишите претензию о задержке услуги: ожидание, расхождение, подтверждение и конкретная просьба.",
+      "prompt": "Позвоните в прокат. Вы оплатили два микрофона, а в коробке один. По-румынски сообщите номер заказа, опишите расхождение, назовите доказательство и попросите решить вопрос до начала концерта. Уточните, как получите подтверждение.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Чем подтвердите, что оплатили два микрофона?",
+        "К какому часу нужен второй?",
+        "Что вас устроит, если курьер не успеет?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Сотрудник слышит номер заказа, факт недостачи, подтверждение и просьбу со сроком."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "При задержке курьера вежливо согласован запасной вариант и способ подтверждения."
         },
         {
           "key": "clarity",
@@ -35079,17 +35079,17 @@
     "objectives": [
       {
         "id": "G.B2.25.o1",
-        "label": "Организовать аргумент и различить функции связок",
+        "label": "Различить связки примера, добавления и итога",
         "skill": "reading"
       },
       {
         "id": "G.B2.25.o2",
-        "label": "Сохранить ограничение и логическое условие",
+        "label": "Подобрать слова для условия и ограничения вывода",
         "skill": "reading"
       },
       {
         "id": "G.B2.25.o3",
-        "label": "Построить согласованные фразы редакторского контроля",
+        "label": "Согласовать формы в замечаниях редактора",
         "skill": "reading"
       }
     ],
@@ -36058,65 +36058,64 @@
       }
     ],
     "writing": {
-      "prompt": "Redactați un eseu pentru revista facultății: ar fi oportună rezervarea unei părți din curte pentru studiu în aer liber? Alegeți un criteriu, susțineți-l cu un exemplu și răspundeți unei obiecții. La editare verificați pe rând ordinea argumentelor, limitele lor și forma frazelor.",
-      "transferPrompt": "Reduceți cu aproximativ o treime textul despre sala de lectură (144 de cuvinte). Păstrați un exemplu, limita lui, obiecția privind personalul și criteriul deciziei după perioada de probă.",
+      "prompt": "Scrieți un eseu pentru revista liceului. Ar trebui ca elevii să poată alege o parte din lecturile comune? Formulați o teză, dezvoltați două argumente în paragrafe distincte și răspundeți unei obiecții. Încheiați cu o recomandare condiționată. Revizuiți textul în trei etape, verificând mai întâi conținutul, apoi coerența și la final forma frazelor.",
+      "transferPrompt": "Reduceți cu aproximativ o treime textul pentru buletinul facultății. În două paragrafe, legați exemplul de limita lui și răspundeți obiecției privind personalul printr-o propunere de probă. Păstrați criteriul deciziei. Verificați pe rând conținutul, legăturile dintre idei și forma frazelor.",
       "targetWords": [
         180,
         230
       ],
       "plan": [
-        "Scrieți o introducere cu o teză care răspunde la întrebare.",
-        "Dezvoltați două argumente, fiecare într-un paragraf cu un exemplu și o legătură cu teza.",
-        "Răspundeți unei obiecții și păstrați în concluzie condițiile recomandării.",
-        "Revizuiți pe rând conținutul, coerența și forma frazelor."
+        "Проверьте содержание. Подкрепите каждый аргумент примером и ограничьте вывод.",
+        "Проверьте связность. Выделите абзацы, свяжите доводы с тезисом и ответьте на возражение.",
+        "Проверьте форму. Устраните двусмысленные отсылки, сверьте согласование и пунктуацию."
       ],
       "rubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Teza, dovada și contraargumentul pot fi izolate în text."
+          "label": "Содержание",
+          "description": "Тезис отвечает на вопрос, вывод учитывает опыт только одного класса."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Абзацы",
+          "description": "Два абзаца развивают по одному доводу с примером и связью с тезисом."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Concluzia păstrează limita declarată în argument."
+          "label": "Возражение",
+          "description": "Разобрана нехватка экземпляров, сформулировано условие рекомендации."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Вычитка",
+          "description": "Отсылки однозначны, формы согласованы, границы предложений ясны."
         }
       ],
       "transferPlan": [
-        "Marcați exemplul, obiecția și limita.",
-        "Eliminați repetițiile și comprimați episodul.",
-        "Verificați intervalul și condiția deciziei."
+        "Отберите факты и проверьте границы вывода.",
+        "Разделите обоснование и решение, удалите повторы.",
+        "Проверьте согласование, отсылки и объём сокращённого текста."
       ],
       "transferRubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Versiunea redusă păstrează exemplul, obiecția și domeniul recomandării."
+          "label": "Отбор",
+          "description": "Эпизод с двумя студентами сохранён вместе с ограничением вывода."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Связь абзацев",
+          "description": "Проблема расписания сотрудников связана с предложением временного режима."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Încadrarea în noul interval este obținută prin eliminarea reluărilor."
+          "label": "Сжатие",
+          "description": "Повторы убраны, отсылки и связи между фразами понятны."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Условия решения",
+          "description": "Сохранены четыре недели, вторник и четверг, сопоставление посещаемости после 18 часов со сверхурочной работой."
         }
       ],
       "transferSources": [
@@ -36132,29 +36131,29 @@
       ],
       "sources": [
         {
-          "title": "Nota administratorului",
+          "title": "Nota clubului de lectură",
           "author": "Redacția cursului · document didactic fictiv",
-          "text": "Curtea are o zonă cu umbră și patru mese. Asociația dorește să păstreze două dintre ele libere pentru prânz. Trei studenți au cerut un loc liniștit pentru lucru, dar nu s-a făcut un sondaj al tuturor utilizatorilor."
+          "text": "Într-o clasă, elevii au ales prin vot una dintre cele patru cărți citite împreună. La discuția despre cartea aleasă au luat cuvântul și trei elevi care de obicei doar ascultau. Profesoara arată că pentru unele titluri există puține exemplare. Nu avem date din alte clase."
         }
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Напишите эссе о публичном пространстве с ясным критерием, контраргументом и ограниченным выводом; отредактируйте в три прохода.",
+      "prompt": "На школьных дебатах обоснуйте по-румынски, стоит ли заменить один урок в месяц экскурсией. Разверните два довода с примерами, ответьте на возражение о пропущенном материале и уточните границы вывода.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Что даёт экскурсия именно по вашему предмету?",
+        "Как наверстать пропущенную тему?",
+        "При каком условии вы измените рекомендацию?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Два довода подкреплены примерами и ведут к условному выводу."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "Ответ на возражение учитывает время, нужное для изучения темы."
         },
         {
           "key": "clarity",
@@ -36706,17 +36705,17 @@
     "objectives": [
       {
         "id": "G.B2.26.o1",
-        "label": "Назвать источник и сохранить силу его утверждения",
+        "label": "Подобрать форму ссылки и глагол передачи чужой мысли",
         "skill": "reading"
       },
       {
         "id": "G.B2.26.o2",
-        "label": "Сопоставить общие и разные критерии",
+        "label": "Выбрать выражение совпадения или различия критериев",
         "skill": "reading"
       },
       {
         "id": "G.B2.26.o3",
-        "label": "Обозначить неизвестное без выдуманного вывода",
+        "label": "Дополнить фразу об отсутствии данных",
         "skill": "reading"
       }
     ],
@@ -37624,64 +37623,64 @@
       }
     ],
     "writing": {
-      "prompt": "Redactați pentru coordonatorul unei biblioteci o sinteză a celor două surse. Atribuiți corect cifra și misiunea bibliotecii. Propuneți o acțiune locală și precizați ce nu știm încă despre publicul ei.",
-      "transferPrompt": "Pentru un consiliu studențesc, sintetizați cele două documente despre competențe digitale. Comparați obiectul fiecăruia, propuneți o întrebare pentru studenții facultății și explicați de ce cifra națională nu dă singură răspunsul.",
+      "prompt": "Redactați cu propriile cuvinte o sinteză pentru coordonatorul bibliotecii din cartier. Puneți în legătură rezultatele anchetei și misiunea bibliotecii, precizând sursa fiecărei idei. Propuneți o acțiune locală și explicați ce nu se poate deduce despre publicul ei.",
+      "transferPrompt": "Pregătiți pentru Ana Pop, coordonatoarea grădinii comunitare, o sinteză în cuvinte proprii, fără a copia fraze. Ajutați-o să decidă cum să împartă parcelele. Prezentați poziția fiecărui grup, arătați ce au în comun și unde se despart. Explicați ce nu se poate deduce din mesaje și propuneți o verificare înainte de decizie.",
       "targetWords": [
         180,
         230
       ],
       "plan": [
-        "Notați autorul și tipul fiecărui document.",
-        "Alăturați un indicator și o misiune folosind verbe de atribuire.",
-        "Separați propunerea voastră de ceea ce spun sursele."
+        "Определите, что измерял опрос и что предлагает манифест.",
+        "Свяжите документы через задачу библиотеки.",
+        "Отделите своё предложение от выводов источников."
       ],
       "rubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Cifra apare cu sursa, anul, populația și definiția indicatorului."
+          "label": "Атрибуция",
+          "description": "Цифры о чтении отнесены к опросу, задачи библиотек к манифесту."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Адресат и цель",
+          "description": "Координатору предложено местное действие с опорой на оба документа."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Recomandarea leagă o misiune de o observație și păstrează limita ambelor."
+          "label": "Свои слова",
+          "description": "Сведения объединены в собственном изложении без копирования предложений."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Предел вывода",
+          "description": "Объяснено, почему из ответов о чтении нельзя вывести посещаемость местной библиотеки."
         }
       ],
       "transferPlan": [
-        "Extrageți populația indicatorului.",
-        "Precizați cui îi aparține prioritatea educațională.",
-        "Numiți informația locală care ar completa tabloul."
+        "Назовите общую цель двух групп.",
+        "Сопоставьте способы распределения и объясните мотивы.",
+        "Выделите пробел в данных и предложите Ане способ его проверить."
       ],
       "transferRubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Sinteza distinge obiectivul politicii de indicatorul măsurat."
+          "label": "Позиции сторон",
+          "description": "Переданы оба предложения и их мотивы. Семьи хотят разыграть все участки, волонтёры предлагают оставить два для совместной работы."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Решение для Аны",
+          "description": "Общая цель и разногласие связаны с выбором способа распределения, предложена проверка до решения."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Necesarul local este formulat ca întrebare care cere date noi."
+          "label": "Свои слова",
+          "description": "Текст сопоставляет доводы своими словами без копирования фраз из сообщений."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Границы вывода",
+          "description": "Названы недостающие данные и вывод, который без них делать рано."
         }
       ],
       "sources": [
@@ -37700,36 +37699,34 @@
       ],
       "transferSources": [
         {
-          "title": "Competențe digitale de bază",
-          "author": "Eurostat · Statistics on equality and non-discrimination in the EU, ed. 2024, p. 25 · sinteză didactică",
-          "text": "În 2023, indicatorul privind competențele digitale cel puțin de bază a fost de 27,7% în România și de 55,6% pentru UE. Populația de referință are între 16 și 74 de ani. Indicatorul reunește cinci domenii. Din rezultatul național nu putem afla câți studenți dintr-o anumită facultate au nevoie de un atelier.",
-          "url": "https://ec.europa.eu/eurostat/documents/7870049/20101952/KS-FT-24-002-EN-N.pdf#page=27"
+          "title": "O parcelă pentru fiecare familie",
+          "author": "Redacția cursului · document didactic fictiv",
+          "text": "Vorbim în numele familiilor care au îngrijit grădina anul trecut. Vrem ca toate cele douăsprezece parcele să fie folosite. Propunem să le împărțim prin tragere la sorți, câte una pentru fiecare familie aleasă. Când răspundem de aceeași bucată de pământ tot sezonul, ne putem organiza mai ușor. Dacă o familie se retrage, locul ei poate reveni altei familii."
         },
         {
-          "title": "Două direcții pentru educația digitală",
-          "author": "Comisia Europeană · Planul de acțiune pentru educația digitală 2021–2027 · sinteză didactică",
-          "text": "Planul urmărește atât îmbunătățirea mediului în care se desfășoară educația digitală, cât și dezvoltarea competențelor digitale. Sunt prevăzute acțiuni de sprijin pentru sistemele de educație și formare. O prioritate de politică publică poate orienta alegerea unui proiect local; ea nu dovedește că un anumit atelier a produs deja rezultate.",
-          "url": "https://education.ec.europa.eu/focus-topics/digital-education/actions"
+          "title": "Două parcele pentru cei care vin rar",
+          "author": "Redacția cursului · document didactic fictiv",
+          "text": "Și noi, voluntarii de la centrul de zi, vrem ca toate parcelele să fie cultivate. Am păstra însă două pentru lucru în comun, fără tragere la sorți. Unii dintre cei care vin la centru pot ajuta doar din când în când. Le-ar fi greu să îngrijească singuri o parcelă tot sezonul. Ne oferim să organizăm echipele pe săptămâni."
         }
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Сведите две позиции о центре района по критериям, явно назвав совпадение, различие и неизвестный показатель.",
+      "prompt": "Владельцы собак хотят открыть площадку с семи утра, соседи просят ждать до девяти из-за шума. Обе стороны согласны закрывать её в восемь вечера. Своими словами представьте по-румынски обе позиции управляющей дома. Укажите, чего вы пока не знаете, и предложите проверку.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "В чём стороны уже согласны?",
+        "Кому принадлежит аргумент о шуме?",
+        "Каких данных не хватает для выбора времени открытия?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "В устном сообщении управляющей сохранены обе позиции и общий пункт."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "В ответах различены опасения и сведения, которые ещё предстоит собрать."
         },
         {
           "key": "clarity",
@@ -44275,17 +44272,17 @@
     "objectives": [
       {
         "id": "G.B2.31.o1",
-        "label": "Различить описание, интерпретацию и оценку",
+        "label": "Различить слова описания, интерпретации и оценки",
         "skill": "reading"
       },
       {
         "id": "G.B2.31.o2",
-        "label": "Адресовать рекомендацию с согласованными формами",
+        "label": "Согласовать местоимения в рекомендации зрителю",
         "skill": "reading"
       },
       {
         "id": "G.B2.31.o3",
-        "label": "Сопоставить художественные критерии без ложного противоречия",
+        "label": "Выбрать оборот сравнения или противопоставления оценок",
         "skill": "reading"
       }
     ],
@@ -45150,64 +45147,64 @@
       }
     ],
     "writing": {
-      "prompt": "Scrieți o cronică pornind de la scena descrisă ori de la o operă pe care o cunoașteți. Descrieți două procedee observabile, propuneți o lectură și numiți publicul recomandării.",
-      "transferPrompt": "Comparați cele două cronici ale aceleiași scene. Atribuiți judecățile, separați criteriile și formulați o observație pe care ambii autori ar putea-o accepta.",
+      "prompt": "Scrieți pentru un cineclub o cronică a scenei din fișă. Descrieți două procedee observabile, propuneți o interpretare susținută de detalii și evaluați efectul lor. Cui i-ați recomanda filmul și de ce? Arătați cum ar putea un alt spectator să citească aceeași scenă.",
+      "transferPrompt": "Comparați pentru publicul cineclubului cele două cronici. Atribuiți fiecăruia dintre autori observațiile și criteriul de evaluare. Formulați o constatare comună și explicați dacă judecățile se contrazic. Încheiați cu propria recomandare pentru un anumit tip de spectator.",
       "targetWords": [
         180,
         230
       ],
       "plan": [
-        "Scrieți o cronică pornind de la scena descrisă ori de la o operă pe care o cunoașteți. Descrieți două procedee observabile, propuneți o lectură și numiți publicul recomandării.",
-        "Cele două procedee descrise sunt observabile în operă.",
-        "Interpretarea și recomandarea sunt motivate și au un destinatar."
+        "Выберите две детали изображения или звука.",
+        "Предложите своё прочтение и возможную альтернативу.",
+        "Оцените эффект и назовите аудиторию."
       ],
       "rubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Cele două procedee descrise sunt observabile în operă."
+          "label": "Наблюдения",
+          "description": "Описаны два приёма, которые можно увидеть или услышать в сцене."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Интерпретация",
+          "description": "Прочтение опирается на конкретную деталь и допускает другой взгляд."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Interpretarea și recomandarea sunt motivate și au un destinatar."
+          "label": "Рекомендация",
+          "description": "Оценка эффекта объясняет, кому и почему стоит посмотреть фильм."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Точность",
+          "description": "Предположения о событиях отделены от того, что показано и слышно."
         }
       ],
       "transferPlan": [
-        "Comparați cele două cronici ale aceleiași scene. Atribuiți judecățile, separați criteriile și formulați o observație pe care ambii autori ar putea-o accepta.",
-        "Criteriul fiecărei cronici este atribuit autorului său.",
-        "Textul distinge opoziția reală de evaluarea a două aspecte diferite."
+        "Выделите оценку каждого автора.",
+        "Сопоставьте критерии на общей детали.",
+        "Обоснуйте рекомендацию для зрителя."
       ],
       "transferRubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Criteriul fiecărei cronici este atribuit autorului său."
+          "label": "Авторство",
+          "description": "Замечания Ирины и Виктора переданы с указанием авторства."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Сравнение",
+          "description": "Выделено общее наблюдение и объяснено различие критериев."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Textul distinge opoziția reală de evaluarea a două aspecte diferite."
+          "label": "Собственное мнение",
+          "description": "Дана своя рекомендация конкретной аудитории с объяснением."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Граница несогласия",
+          "description": "Оценка длины паузы отделена от оценки изображения, степень расхождения обоснована."
         }
       ],
       "sources": [
@@ -45231,22 +45228,22 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Напишите рецензию на знакомую культурную работу: два наблюдаемых приёма, возможная интерпретация, оценка и адресат рекомендации.",
+      "prompt": "В эфире радиоклуба по-румынски отзовитесь о финале спектакля. Актёры снимают маски и молча поворачиваются спиной к залу. Опишите два приёма, предложите прочтение, оцените эффект и посоветуйте спектакль определённой аудитории.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Какой жест поддерживает вашу трактовку?",
+        "Как иначе можно понять молчание?",
+        "Кому такой финал может не понравиться?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Наблюдаемые детали поддерживают интерпретацию и оценку для конкретных зрителей."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "На вопрос предложена иная трактовка той же детали."
         },
         {
           "key": "clarity",
@@ -45786,17 +45783,17 @@
     "objectives": [
       {
         "id": "G.B2.32.o1",
-        "label": "Сохранить время и модальность в комплексном проекте",
+        "label": "Выбрать глагольную форму для времени или предположения",
         "skill": "reading"
       },
       {
         "id": "G.B2.32.o2",
-        "label": "Построить клитики и относительные группы в новой ситуации",
+        "label": "Согласовать клитики и относительные местоимения в предложении",
         "skill": "reading"
       },
       {
         "id": "G.B2.32.o3",
-        "label": "Связать источники, аргумент и проверяемый следующий шаг",
+        "label": "Подобрать обороты ссылки, уступки и вывода",
         "skill": "reading"
       }
     ],
@@ -46668,64 +46665,64 @@
       }
     ],
     "writing": {
-      "prompt": "Elaborați o propunere pentru centrul de cartier din registru, cererea studenților și mesajul administratoarei. Precizați cui îi aparține fiecare informație, ce rămâne necunoscut și ce probă ar permite o decizie. Păstrați în plan termenul, responsabilul și indicatorul.",
-      "transferPrompt": "După consultația reprodusă mai jos, redactați un plan pentru client. Stabiliți două obiective observabile și câte o probă independentă, cu material nou, pentru fiecare. Explicați ce informație veți urmări și ce rezultat ar cere reluarea exercițiului.",
+      "prompt": "Prezentați conducerii centrului de cartier un proiect pentru serile de joi. Confruntați registrul, cererea și mesajul administratoarei. Justificați o soluție care respectă limitele sălilor și precizați ce rămâne necunoscut. Propuneți o probă cu termen, responsabil, indicator și criteriu de revizuire.",
+      "transferPrompt": "După consultația de mai jos, redactați un plan adresat clientului pentru cele două întâlniri. Propuneți două obiective observabile, câte o probă independentă pe material nou și criterii de reușită. Ce rezultat ar impune reluarea fiecărui exercițiu?",
       "targetWords": [
         180,
         230
       ],
       "plan": [
-        "Grupați informațiile după autor și notați ce numără registrul.",
-        "Sunt reconciliate cele două surse scrise și precizarea orală.",
-        "Pilotul are responsabil, indicator și criteriu de revizuire."
+        "Уточните единицу подсчёта и запрос студентов.",
+        "Сопоставьте доступность помещений и условие сотрудницы.",
+        "Определите, кто, когда и по какому показателю оценит пробный режим."
       ],
       "rubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Sunt reconciliate cele două surse scrise și precizarea orală."
+          "label": "Источники",
+          "description": "Сопоставлены журнал входов, просьба восьми студентов и условие сотрудницы."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "Особенности запуска",
+          "description": "Обосновано использование комнат в первую неделю с учётом подтверждения в среду."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Pilotul are responsabil, indicator și criteriu de revizuire."
+          "label": "План проверки",
+          "description": "Названы ответственный, срок, измеримый показатель и повод изменить режим."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Неизвестное",
+          "description": "Число входов отделено от числа людей, объяснено, каких данных о спросе после 19 часов нет."
         }
       ],
       "transferPlan": [
-        "Separați dificultatea de interpretare numerică de cea de atribuire a sursei.",
-        "Cele două obiective ale clientului au rezultate observabile distincte.",
-        "Pentru fiecare obiectiv există o sarcină pe material nou și un criteriu verificabil."
+        "Выделите две трудности клиента.",
+        "Подберите для каждой задание с новым материалом.",
+        "Распределите проверки по встречам и укажите условия повтора."
       ],
       "transferRubric": [
         {
           "key": "task",
-          "label": "Conținut",
-          "description": "Cele două obiective ale clientului au rezultate observabile distincte."
+          "label": "Цели",
+          "description": "Разделены описание числового изменения и передача авторства идеи."
         },
         {
           "key": "organisation",
-          "label": "Organizare",
-          "description": "Cititorul poate urmări ordinea informațiilor și poate identifica referentul fiecărui pronume."
+          "label": "План встреч",
+          "description": "В две встречи включены самостоятельные задания по новой таблице и новому обсуждению."
         },
         {
           "key": "range",
-          "label": "Resurse de exprimare",
-          "description": "Pentru fiecare obiectiv există o sarcină pe material nou și un criteriu verificabil."
+          "label": "Проверяемый результат",
+          "description": "Названы наблюдаемые признаки успеха для письменной заметки и устного пересказа."
         },
         {
           "key": "accuracy",
-          "label": "Revizie",
-          "description": "Formele, legăturile dintre propoziții și ortografia permit o lectură precisă a pasajului."
+          "label": "Решение о повторе",
+          "description": "Для каждой пробы указано, какая ошибка потребует повторной работы."
         }
       ],
       "sources": [
@@ -46754,22 +46751,22 @@
       ]
     },
     "speaking": {
-      "prompt": "Подготовьте двухминутное выступление по ситуации: Разработайте проект решения для районного центра на основе двух позиций и одного устного сообщения; укажите неизвестное и предложите проверяемый пилот.",
+      "prompt": "Защитите по-румынски проект бесплатного ремонта одежды. В журнале 40 обращений, один человек мог обратиться несколько раз. Шесть мастеров готовы помочь по субботам, директор даёт зал на месяц при наличии координатора. Сопоставьте сведения, укажите пробел и предложите пробный запуск с ответственным, сроком и критерием продолжения.",
       "followUps": [
-        "Какой факт заставил бы вас пересмотреть вывод?",
-        "Как вы объясните это человеку с противоположным приоритетом?",
-        "Сформулируйте тот же основной смысл короче и в более нейтральном регистре."
+        "Почему 40 обращений не означают 40 клиентов?",
+        "Кто подтвердит участие мастеров, если координатор заболеет?",
+        "По какому результату через месяц продлите проект?"
       ],
       "rubric": [
         {
           "key": "task",
           "label": "Решение задачи",
-          "description": "Позиция и её основания понятны; ответ соответствует ситуации."
+          "description": "Решение учитывает журнал, позиции мастеров и директора, срок и показатель успеха."
         },
         {
           "key": "interaction",
           "label": "Взаимодействие",
-          "description": "Уточняет вопрос, отвечает на возражение и признаёт неизвестное."
+          "description": "В ответах уточнены границы данных и порядок действий при изменении условий."
         },
         {
           "key": "clarity",

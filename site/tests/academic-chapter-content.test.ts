@@ -47,15 +47,53 @@ test('B2 reflections, case files and writing criteria remain tied to the chapter
     assert.equal(/[А-Яа-яЁё]/u.test(task.prompt+' '+task.transferPrompt),false,chapter.id);
   }
   const synthesis=deepChapterMap.get('G.B2.26')!.writing;
-  for(const files of [synthesis.sources!,synthesis.transferSources!]){
-    assert.equal(files.length,2);
-    assert.equal(new Set(files.map(f=>new URL(f.url!).href)).size,2);
+  assert.equal(synthesis.sources!.length,2);
+  assert.equal(new Set(synthesis.sources!.map(f=>new URL(f.url!).href)).size,2);
+  const transfer = synthesis.transferSources!;
+  assert.equal(transfer.length, 2);
+  assert.equal(new Set(transfer.map(source => source.text)).size, 2);
+  for (const source of transfer) {
+    assert.match(source.author, /^Redacția cursului/);
+    assert.ok(source.text);
+    assert.equal(source.url, undefined);
   }
   const editing=deepChapterMap.get('G.B2.25')!.writing;
   const extractLength=editing.transferSources![0].text!.split(/\s+/).length;
   assert.ok(editing.transferTargetWords![0]<=extractLength*2/3);
   assert.ok(editing.transferTargetWords![1]>=extractLength*2/3);
   assert.ok(editing.transferTargetWords![1]<editing.targetWords[0]);
+});
+
+test('discourse chapters keep assessment keys and give each scenario its own material and criteria', () => {
+  const followUps = new Set<string>();
+  for (const [level, numbers] of Object.entries({
+    B1: [20, 21, 22, 26, 27, 28],
+    B2: [19, 20, 23, 24, 25, 26, 31, 32],
+  })) {
+    for (const number of numbers) {
+      const id = `G.${level}.${number}`;
+      const {writing, speaking} = deepChapterMap.get(id)!;
+      assert.ok(writing.sources?.length && writing.transferSources?.length, id);
+      assert.notDeepEqual(writing.transferSources, writing.sources, id);
+      assert.notDeepEqual(writing.transferRubric, writing.rubric, id);
+      assert.ok(writing.transferRubric, id);
+      for (const rubric of [writing.rubric, writing.transferRubric, speaking.rubric]) {
+        const keys = rubric === speaking.rubric
+          ? ['task', 'interaction', 'clarity', 'accuracy']
+          : ['task', 'organisation', 'range', 'accuracy'];
+        assert.deepEqual(rubric.map(item => item.key), keys, id);
+        for (const criterion of rubric) {
+          assert.match(criterion.label, /[а-яё]/iu, id);
+          assert.match(criterion.description, /[а-яё]/iu, id);
+        }
+      }
+      assert.doesNotMatch(speaking.prompt, /напишите|перепишите|отредактируйте/iu, id);
+      for (const question of speaking.followUps) {
+        assert.ok(!followUps.has(question), id);
+        followUps.add(question);
+      }
+    }
+  }
 });
 
 test('A2 comprehension uses evidence from each situation and distinguishes a proposal from a confirmed appointment',()=>{
