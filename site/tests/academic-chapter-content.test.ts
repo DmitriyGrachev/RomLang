@@ -135,5 +135,9 @@ test('A2 clitic practice distinguishes the caller, recipient and dative without 
   assert.equal(original.length,12);
   const oldAnswers:StudyEvidence[]=original.map((item,i)=>({id:'previous-'+i,at:'2026-11-20T12:00:00Z',chapterId:chapter.id,chapterVersion:DEEP_VERSION,action:'attempt',mode:'practice',exerciseId:item.id,skill:'grammar',assisted:false,status:'correct'}));
   assert.deepEqual(chapterPracticeProgress(chapter,oldAnswers,DEEP_VERSION),{practiceAnswered:12,practiceTotal:12,practiceComplete:true});
-  assert.deepEqual(chapterPracticeProgress(chapter,[],DEEP_VERSION),{practiceAnswered:0,practiceTotal:15,practiceComplete:false});
+  const second=chapter.exercises.filter(e=>e.mode==='practice'&&(e.practiceRevision??1)<=2);
+  assert.equal(second.length,15);
+  const completed=second.map((item,i)=>({...oldAnswers[0],id:'second-'+i,exerciseId:item.id,practiceRevision:2}));
+  assert.deepEqual(chapterPracticeProgress(chapter,completed,DEEP_VERSION),{practiceAnswered:15,practiceTotal:15,practiceComplete:true});
+  assert.deepEqual(chapterPracticeProgress(chapter,[],DEEP_VERSION),{practiceAnswered:0,practiceTotal:17,practiceComplete:false});
 });

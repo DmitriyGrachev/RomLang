@@ -91,7 +91,10 @@ test('inserted grammar chapters stay beside their anchors without diverting retu
     ['G.A2.15', 'G.A2.29', 'G.A2.20', 'G.A2.21'],
     ['G.B1.15', 'G.B1.29', 'G.B1.20', 'G.B1.21'],
     ['G.B2.08', 'G.B2.33', 'G.B2.20', 'G.B2.21'],
+    ['G.B2.12', 'G.B2.35', 'G.B2.20', 'G.B2.21'],
     ['G.B2.13', 'G.B2.34', 'G.B2.20', 'G.B2.21'],
+    ['G.A2.16', 'G.A2.30', 'G.A2.20', 'G.A2.21'],
+    ['G.B1.22', 'G.B1.30', 'G.B1.25', 'G.B1.26'],
   ]) {
     const chapter = deepChapterMap.get(completed)!;
     const history = [

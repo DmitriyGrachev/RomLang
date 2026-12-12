@@ -8,7 +8,7 @@ import {SCHEDULE_POLICY} from './retention-schedule.ts';
 import {DAY_MS, FAMILIAR_CHECK_DAYS} from './review-schedules.ts';
 import type {DeepChapter,DeepExercise,StudyEvidence,StudyEvaluation} from './deep-types.ts';
 
-type ExerciseKey = Pick<DeepExercise,'id'|'objectiveId'|'familyId'|'mode'|'practiceRevision'|'answers'|'kind'|'caseSensitive'|'punctuationSensitive'>;
+type ExerciseKey = Pick<DeepExercise,'id'|'objectiveId'|'familyId'|'mode'|'practiceRevision'|'sinceSchedulePolicy'|'answers'|'kind'|'caseSensitive'|'punctuationSensitive'>;
 type RubricKey = {key: string};
 export type StudyValidationChapter = {
   editionIndex?: DeepChapter['editionIndex'];
@@ -80,7 +80,8 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   }
   if (p.intent !== undefined && p.intent !== 'training') throw new Error('Неизвестный режим попытки');
   const explicitHelp = submissionHelp(p, context);
-  if (p.schedulePolicy !== undefined && p.schedulePolicy !== 1 && p.schedulePolicy !== 2 && p.schedulePolicy !== SCHEDULE_POLICY) {
+  if (p.schedulePolicy !== undefined && p.schedulePolicy !== 1 && p.schedulePolicy !== 2
+    && p.schedulePolicy !== 3 && p.schedulePolicy !== SCHEDULE_POLICY) {
     throw new Error('Неизвестная версия расписания');
   }
   const answer=readText(p.answer,4000,true);
@@ -105,9 +106,13 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   // A backup may contain controls taken before the delayed pool grew. Only
   // exercises present in that catalog can carry its policy on import. Live
   // submissions and receipts always use the current pool, even from old tabs.
-  const previousPool = context === 'import' && p.schedulePolicy === 2
-    && importAnswerKey(chapter, exercise, 4) !== null;
-  const schedulePolicy = replay ? p.schedulePolicy : previousPool ? 2 : SCHEDULE_POLICY;
+  let schedulePolicy = replay ? p.schedulePolicy : SCHEDULE_POLICY;
+  if (context === 'import' && (p.schedulePolicy === 2 || p.schedulePolicy === 3)) {
+    // The rules-4 snapshot predates the first pool expansion. Later additions
+    // carry an explicit minimum policy independent of their grading keys.
+    const introduced = exercise.sinceSchedulePolicy ?? (importAnswerKey(chapter, exercise, 4) === null ? 3 : 2);
+    if (p.schedulePolicy >= introduced) schedulePolicy = p.schedulePolicy;
+  }
   let practiceRevision:number|undefined;
   if(exercise.mode==='practice'){
    const current=currentPracticeRevision(chapter);

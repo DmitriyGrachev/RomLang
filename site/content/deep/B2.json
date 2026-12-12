@@ -11720,7 +11720,8 @@
         "title": "Как очертить круг получателей",
         "body": [
           "Каждому достаётся свой экземпляр? Представьте группу как последовательность отдельных людей. В Fiecăruia îi revine un exemplar глагол стоит в единственном числе по подлежащему un exemplar, а îi отсылает к одному получателю за раз. При нескольких экземплярах скажем Fiecăruia îi revin două exemplare. Число получателей на каждом шаге осталось прежним.",
-          "Когда условия различаются, поставьте две группы рядом. Unora le convine ora, altora le convine locul означает, что одних устраивает время, других место. Такое деление само по себе ещё не доказывает, что учтены все. Если нужно гарантировать охват, укажите, что решение согласовано с каждым участником."
+          "Когда условия различаются, поставьте две группы рядом. Unora le convine ora, altora le convine locul означает, что одних устраивает время, других место. Такое деление само по себе ещё не доказывает, что учтены все. Если нужно гарантировать охват, укажите, что решение согласовано с каждым участником.",
+          "Когда группа уже известна, можно распределить сообщения без повтора существительного. В ответе на «кому?» mulți переходит в multora, câțiva — в câtorva, а toți — в tuturor или tuturora. Перед существительным говорите tuturor elevilor. Более длинная форма tuturora употребляется самостоятельно."
         ]
       },
       {
@@ -11728,7 +11729,8 @@
         "title": "Свободный выбор и выбор из списка",
         "body": [
           "Сравните «Cineva mi-a încredințat cheia» (кто-то доверил мне ключ) и «Am încredințat cuiva cheia» (я доверил кому-то ключ). Действующее лицо обозначено формой cineva, а получатель — формой cuiva. Эту же форму встречаем у владельца в vocea cuiva (чей-то голос). Когда получатель или владелец другой, от altcineva образуем altcuiva. Представьте неверно доставленную посылку. Сначала курьер передал её кому-то, затем выяснилось, что её следовало передать кому-то другому.",
-          "Oricine poate intra открывает доступ всем желающим. В роли получателя этому oricine соответствует oricui. Если перед вами три конкретных консультанта, можно выбрать любого из трёх. Самостоятельная форма от oricare будет oricăruia dintre cei trei. Для трёх консультанток понадобится oricăreia dintre cele trei. Перед названной профессией вернитесь к oricărui consultant или oricărei consultante."
+          "Oricine poate intra открывает доступ всем желающим. В роли получателя этому oricine соответствует oricui. Если перед вами три конкретных консультанта, можно выбрать любого из трёх. Самостоятельная форма от oricare будет oricăruia dintre cei trei. Для трёх консультанток понадобится oricăreia dintre cele trei. Перед названной профессией вернитесь к oricărui consultant или oricărei consultante.",
+          "В вопросе о ком-нибудь из группы vreun coleg превращается в самостоятельное vreunul dintre colegi. Спросите теперь «кому?» и получите vreunuia dintre colegi. Для женской группы переход такой же по смыслу, vreuna → vreuneia. Вопрос оставляет открытым, нашёлся ли хоть один получатель."
         ]
       },
       {
@@ -12149,6 +12151,31 @@
         "ro": "Le-am făcut alor noștri o surpriză.",
         "ru": "Мы устроили нашим сюрприз.",
         "why": "Вместо полного названия группы говорящий употребил притяжательное местоимение. Краткое le указывает на нескольких человек, для которых и был приготовлен сюрприз."
+      },
+      {
+        "ro": "A sunat vreunul dintre colegi?",
+        "ru": "Кто-нибудь из коллег звонил?",
+        "why": "Звонит сам коллега, поэтому у подлежащего остаётся форма vreunul."
+      },
+      {
+        "ro": "I-ai răspuns vreunuia dintre colegi?",
+        "ru": "Ты ответил кому-нибудь из коллег?",
+        "why": "Коллега стал получателем ответа. На одного человека указывают и дательный vreunuia, и краткое i-."
+      },
+      {
+        "ro": "I-ai scris vreuneia dintre vecine?",
+        "ru": "Ты написал кому-нибудь из соседок?",
+        "why": "Получательница одна из нескольких соседок, поэтому нужна женская форма дательного."
+      },
+      {
+        "ro": "Multora le-am dat hărți, câtorva le-am dat busole.",
+        "ru": "Многим я дал карты, нескольким дал компасы.",
+        "why": "Обе группы получают предметы, но multora обозначает многих, а câtorva ограничивает число получателей."
+      },
+      {
+        "ro": "Le-am explicat tuturor traseul.",
+        "ru": "Я объяснил всем маршрут.",
+        "why": "Никого не исключили. После глагола без существительного допустимо также tuturora."
       }
     ],
     "contrasts": [
@@ -12745,6 +12772,122 @@
         ],
         "explanation": "Поздравления адресованы нашим игрокам, поэтому при глаголе стоит alor noștri. После felicitările названы родители самого тренера. Для них выбираем форму третьего лица alor săi.",
         "hint": "К кому относится слово «своих»? Разделите тех, кто поздравляет, и тех, кто принимает поздравления."
+      },
+      {
+        "id": "G.B2.33.practice.a093",
+        "objectiveId": "G.B2.33.o2",
+        "familyId": "G.B2.33.practice.a093",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "A venit vreun elev? Спросите теперь, дали ли кому-нибудь из этих учеников ключ. Преобразуйте vreun в самостоятельное местоимение. I-ai dat cheia ___ dintre elevi?",
+        "answers": [
+          "vreunuia"
+        ],
+        "explanation": "Ключ передают одному возможному получателю. После замены существительного нужен дательный мужского рода, хотя группа названа во множественном числе.",
+        "hint": "Задайте вопрос от глагола «дать».",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.33.control.a093",
+        "objectiveId": "G.B2.33.o2",
+        "familyId": "G.B2.33.control.a093",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "Vreuna dintre actrițe a sunat? Теперь спросите, послали ли кому-нибудь из них сценарий. Измените первое местоимение вопроса. I-ați trimis scenariul ___ dintre actrițe?",
+        "answers": [
+          "vreuneia"
+        ],
+        "explanation": "Актриса из возможной участницы звонка стала адресатом отправки. Женский род сохраняется, а падеж меняется на дательный.",
+        "hint": "Какая роль теперь у актрисы?",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.33.retention.a093",
+        "objectiveId": "G.B2.33.o2",
+        "familyId": "G.B2.33.retention.a093",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "Vreunul dintre turiști are nevoie de ajutor? Спросите на «вы» о предложенной помощи. Вставьте через пробел краткое местоимение вместе со вспомогательным глаголом прошедшего времени и форму исходного местоимения. ___ oferit ajutor ___ dintre turiști?",
+        "answers": [
+          "I-ați vreunuia"
+        ],
+        "explanation": "Помощь предлагают кому-то из туристов. Дательный относится к одному возможному адресату, а dintre turiști очерчивает группу.",
+        "hint": "Определите число адресатов по краткой форме перед глаголом.",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.33.control.a093-transfer",
+        "objectiveId": "G.B2.33.o2",
+        "familyId": "G.B2.33.control.a093-transfer",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "В анкете Vreuna dintre cliente a cerut o reducere? замените вопрос о просьбе вопросом о предоставлении скидки. Обратитесь на «ты». Запишите через пробел краткое местоимение со вспомогательным глаголом прошедшего времени и форму исходного местоимения. ___ acordat o reducere ___ dintre cliente?",
+        "answers": [
+          "I-ai vreuneia"
+        ],
+        "explanation": "Клиентка получает скидку. Самостоятельная форма женского рода отвечает на вопрос «кому?» и сохраняет неопределённость исходного вопроса.",
+        "hint": "Кому могли предоставить скидку?",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.33.practice.a094",
+        "objectiveId": "G.B2.33.o1",
+        "familyId": "G.B2.33.practice.a094",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Участники уже названы. Впишите два самостоятельных местоимения от mulți и câțiva через пробел. ___ le-am trimis programul, ___ le-am trimis și bilete.",
+        "answers": [
+          "multora câtorva"
+        ],
+        "explanation": "Программу получили многие, билеты лишь несколько человек. Оба слова обозначают получателей и потому стоят в дательном падеже.",
+        "hint": "Какие две группы получили разные письма?",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.33.control.a094",
+        "objectiveId": "G.B2.33.o1",
+        "familyId": "G.B2.33.control.a094",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "Все услышали объявление, нескольким дали перевод. Замените toți и câțiva формами получателей через пробел. ___ le-am citit anunțul, ___ le-am oferit o traducere.",
+        "answers": [
+          "tuturor câtorva",
+          "tuturora câtorva"
+        ],
+        "explanation": "У объявления нет исключённых адресатов. Вторая группа ограничена несколькими слушателями. Первое местоимение стоит самостоятельно и допускает обе формы.",
+        "hint": "Какая часть аудитории получила перевод?",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.33.retention.a094",
+        "objectiveId": "G.B2.33.o1",
+        "familyId": "G.B2.33.retention.a094",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "Многие получили советы, все получили ответ. Измените mulți и toți, запишите только местоимения через пробел. ___ le-am dat sfaturi, ___ le-am răspuns.",
+        "answers": [
+          "multora tuturor",
+          "multora tuturora"
+        ],
+        "explanation": "Получателей совета много, но ответ получили без исключения все. Во второй части за местоимением нет существительного, поэтому возможна и длинная форма.",
+        "hint": "Сопоставьте охват совета и ответа.",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.33.control.a094-transfer",
+        "objectiveId": "G.B2.33.o1",
+        "familyId": "G.B2.33.control.a094-transfer",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "В мастерской нескольким доверили инструменты, многим дали материалы. Поставьте câțiva и mulți в нужную форму через пробел. ___ le-am încredințat unelte, ___ le-am dat materiale.",
+        "answers": [
+          "câtorva multora"
+        ],
+        "explanation": "Первая группа невелика, вторая многочисленна. Местоимения сами называют получателей, а le в обеих частях показывает множественное число.",
+        "hint": "Кому выдали инструменты и кому материалы?",
+        "sinceSchedulePolicy": 4
       }
     ],
     "writing": {
@@ -14501,7 +14644,9 @@
         "title": "Как собрать зависимую группу",
         "body": [
           "Для de, la, pe, în, cu, despre в таблице используйте винительный (acuzativ), падеж, который виден, например, в pe mine и cu tine. У существительных его формы обычно совпадают с именительным. Обычная группа без уточнения после этих предлогов часто идёт без определённого артикля: la dezbatere. С указательным словом или уточнением возможны la această dezbatere и la dezbaterea de ieri.",
-          "Дательный (dativ) здесь обозначает, среди прочего, адресата, а родительный (genitiv) требуется, например, после împotriva. У существительных формы обоих падежей совпадают. Для известного предмета найдите форму: proiectul → proiectului, oferta → ofertei, regulile → regulilor. Если есть определитель, падеж может выражаться на нём: acest regulament → acestui regulament; toate dificultățile → tuturor dificultăților."
+          "Дательный (dativ) здесь обозначает, среди прочего, адресата, а родительный (genitiv) требуется, например, после împotriva. У существительных формы обоих падежей совпадают. Для известного предмета найдите форму: proiectul → proiectului, oferta → ofertei, regulile → regulilor. Если есть определитель, падеж может выражаться на нём: acest regulament → acestui regulament; toate dificultățile → tuturor dificultăților.",
+          "Чтобы назвать объект возражения, поставьте после împotriva («против») родительный падеж. В женском единственном числе меняется и определение после существительного, как в парах taxa nouă → taxei noi и regula strictă → regulii stricte. Сравните текст запрета и текст окончательного решения — textul unei interdicții и textul hotărârii finale. После unei форма interdicții обозначает один запрет.",
+          "При пересказе правила conform и potrivit в значении «согласно» без cu требуют дательного. В potrivit acestei legi источник назван формой acestei legi. Само potrivit как предлог сохраняет одну форму. Сравните формы источника в сочетаниях potrivit prevederilor statutului «согласно положениям устава» и conform unei surse «согласно одному источнику»."
         ]
       },
       {
@@ -14509,7 +14654,10 @@
         "title": "Выберите модель по роли",
         "body": [
           "Ответить можно человеку или на вопрос. Группа clientului обозначает адресата, la întrebare — стимул для ответа. С вопросом возможна и рамка răspund întrebării (дательный без предлога; книжный, административный стиль). В обычной речи и нейтральном тексте чаще răspund la întrebare. Обе рамки правильны. В Îi mulțumesc colegei форма îi заранее указывает на адресата и повторяет дательный colegei.",
-          "Предлог может задавать обстоятельство всей фразы: conform regulilor указывает норму, din cauza ploii — причину, în ciuda ploii — препятствие, вопреки которому что-то произошло. Таблица показывает, как построить и такие группы."
+          "Предлог может задавать обстоятельство всей фразы: conform regulilor указывает норму, din cauza ploii — причину, în ciuda ploii — препятствие, вопреки которому что-то произошло. Таблица показывает, как построить и такие группы.",
+          "Revin asupra означает «возвращаюсь к обсуждению». Предлог asupra требует родительного. Сравните revin la birou, где человек возвращается в офис, и revin asupra ideii, где он снова рассматривает мысль. Во множественном числе сравните lista concluziilor «список выводов» и lista întrebărilor «список вопросов».",
+          "De-a lungul с родительным показывает протяжённость в пространстве («вдоль») или во времени («на протяжении»). В de-a пишите дефис. Чтобы выбрать перевод, определите, можно ли пройти по названному пути или речь идёт о длительности. Родительный узнаётся и без предлога. Сравните malul canalului «берег канала», numărul anilor «число лет» и bilanțul întregii cariere «итоги всей карьеры».",
+          "Prin intermediul («через, посредством») выделяет канал связи или посредника. Cu ajutorul («с помощью») подчёркивает вклад помощника или инструмента. Оба оборота требуют родительного. Один и тот же человек может передать письмо или помочь его составить. Сравните adresa platformei «адрес платформы», sediul băncii «офис банка» и scara hărții digitale «масштаб цифровой карты». В последних двух группах перед окончанием меняется и корневая гласная."
         ]
       },
       {
@@ -14517,7 +14665,8 @@
         "title": "Как распознать падеж",
         "body": [
           "Форма echipei может быть дательной или родительной: datorită echipei — дательный, împotriva echipei — родительный. У местоимений различие заметнее: datorită ție и împotriva ta, где ta — притяжательная форма «твоя».",
-          "При нескольких зависимых группах меняйте только ту, которой управляет предлог. В împotriva deciziei consiliului форма deciziei задана через împotriva, а consiliului уже обозначает, чьё решение."
+          "При нескольких зависимых группах меняйте только ту, которой управляет предлог. В împotriva deciziei consiliului форма deciziei задана через împotriva, а consiliului уже обозначает, чьё решение.",
+          "В протоколе сравните две версии одной записи. După ședință, am schimbat programul просто помещает изменение после заседания. În urma ședinței, am schimbat programul предлагает прочесть его как итог заседания. После în urma нужен родительный. Сам оборот допускает и временное прочтение, поэтому для доказанной связи укажите, что именно привело к решению. Чтобы уточнить причину, можно назвать результат проверки (rezultatul controlului), ход переговоров (mersul negocierilor) или выводы анализа (concluziile analizei)."
         ]
       },
       {
@@ -14713,6 +14862,66 @@
         "ro": "Ea are încredere în echipă.",
         "ru": "Она доверяет команде.",
         "why": "În входит в рамку a avea încredere и вводит того, кому доверяют."
+      },
+      {
+        "ro": "Am votat împotriva măsurii propuse.",
+        "ru": "Мы проголосовали против предложенной меры.",
+        "why": "Măsura становится măsurii, а причастие propusă согласуется с ней в форме propuse."
+      },
+      {
+        "ro": "Părinții au protestat împotriva noilor tarife.",
+        "ru": "Родители протестовали против новых тарифов.",
+        "why": "Определение стоит первым, поэтому показатель родительного множественного числа получает noilor."
+      },
+      {
+        "ro": "Revin asupra bugetului.",
+        "ru": "Я возвращаюсь к обсуждению бюджета.",
+        "why": "Бюджет служит темой обсуждения, поэтому после asupra у слова bugetul появляется окончание -ui."
+      },
+      {
+        "ro": "Vom reveni asupra acestor obiecții.",
+        "ru": "Мы ещё вернёмся к этим возражениям.",
+        "why": "При нескольких возражениях падеж показывает acestor, а obiecții остаётся без артикля."
+      },
+      {
+        "ro": "Conform contractului, plata se face lunar.",
+        "ru": "Согласно договору, оплата производится ежемесячно.",
+        "why": "Вопрос «согласно чему?» ведёт к дательному contractului, хотя в русском переводе окончание другое."
+      },
+      {
+        "ro": "Potrivit noilor reguli, accesul este gratuit.",
+        "ru": "По новым правилам вход свободный.",
+        "why": "Показатель дательного множественного числа переходит на стоящее впереди прилагательное noilor."
+      },
+      {
+        "ro": "În urma discuțiilor, am redus taxa la cererea părinților.",
+        "ru": "По итогам обсуждений мы снизили сбор по просьбе родителей.",
+        "why": "Просьба объясняет решение. Родительный discuțiilor называет обсуждения, которые привели к результату."
+      },
+      {
+        "ro": "În urma vizitei, am primit un mesaj de mulțumire.",
+        "ru": "После визита я получил благодарственное сообщение.",
+        "why": "Форма vizitei задаётся оборотом în urma. Автор отмечает очередность событий и не утверждает, что сам визит был единственной причиной письма."
+      },
+      {
+        "ro": "Am mers de-a lungul râului.",
+        "ru": "Мы шли вдоль реки.",
+        "why": "Река задаёт линию движения. После de-a lungul употребляется родительный râului."
+      },
+      {
+        "ro": "De-a lungul secolelor, orașul s-a extins.",
+        "ru": "На протяжении веков город расширялся.",
+        "why": "Изменение охватывает длительный период, а форма secolelor указывает на несколько веков."
+      },
+      {
+        "ro": "Am trimis cererea prin intermediul agenției.",
+        "ru": "Я передал заявление через агентство.",
+        "why": "Агентство выступает посредником при передаче, поэтому его название получает форму agenției."
+      },
+      {
+        "ro": "Am completat cererea cu ajutorul traducătoarei.",
+        "ru": "Я заполнил заявление с помощью переводчицы.",
+        "why": "Переводчица помогла выполнить работу. После cu ajutorul нужна форма traducătoarei."
       }
     ],
     "contrasts": [
@@ -15351,6 +15560,354 @@
         ],
         "explanation": "После în ciuda вся группа стоит в родительном падеже. Значение полного охвата выражает tuturor, а определённое существительное во множественном числе получает форму regulilor.",
         "hint": "Сохраните значение «все» и проверьте падеж каждого слова группы."
+      },
+      {
+        "id": "G.B2.10.practice.a176",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.practice.a176",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Передайте «против» с помощью împotriva и измените taxa locală. Am votat ___.",
+        "answers": [
+          "împotriva taxei locale"
+        ],
+        "explanation": "Возражение направлено против конкретного сбора. После împotriva нужна форма taxei, и определение locală также меняется на locale. Форма local сохранила бы мужской род и нарушила согласование с названием сбора.",
+        "hint": "Проверьте оба окончания в женском роде."
+      },
+      {
+        "id": "G.B2.10.control.a176",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.control.a176",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Используйте изученный синоним предлога contra. Впишите только пропуск. Передайте «против» одним предлогом из модели голосования. Измените decizia finală без перестановки. Sindicatul a protestat ___.",
+        "answers": [
+          "împotriva deciziei finale"
+        ],
+        "explanation": "Профсоюз оспаривает решение. И împotriva, и contra требуют родительного deciziei, поэтому согласованное определение принимает форму finale. Сочетание deciziei finală оставило бы определение в исходной форме.",
+        "hint": "Падеж решения виден и по прилагательному."
+      },
+      {
+        "id": "G.B2.10.retention.a176",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.retention.a176",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Используйте изученный синоним предлога contra. Впишите только пропуск. Передайте «против» одним предлогом и добавьте группу слов в нужной форме без перестановки — această interdicție. Comercianții au semnat o petiție ___.",
+        "answers": [
+          "împotriva acestei interdicții"
+        ],
+        "explanation": "В петиции указано, какой именно запрет оспаривают. После împotriva родительный выражают указательное acestei и форма interdicții без дополнительного артикля. Окончание у interdicții здесь не означает, что запретов несколько.",
+        "hint": "Сначала измените указательное слово перед названием запрета."
+      },
+      {
+        "id": "G.B2.10.control.a176-transfer",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.control.a176-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Для спортивной заметки передайте «против» одним предлогом и измените echipa gazdă без перестановки. Am jucat ___.",
+        "answers": [
+          "împotriva echipei gazdă",
+          "contra echipei gazdă"
+        ],
+        "explanation": "Соперник назван в родительном падеже. В сочетании echipa gazdă второе существительное обозначает роль команды и сохраняет форму gazdă. Здесь речь идёт о спортивном сопернике, а не о протесте против команды.",
+        "hint": "Определите, какое слово называет команду, а какое уточняет её роль."
+      },
+      {
+        "id": "G.B2.10.practice.a177",
+        "objectiveId": "G.B2.10.o1",
+        "familyId": "G.B2.10.practice.a177",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Вернитесь к обсуждению проекта. Добавьте к глаголу asupra и измените proiectul. Revin ___.",
+        "answers": [
+          "asupra proiectului"
+        ],
+        "explanation": "Глагол уже дан. Предлог asupra вводит предмет повторного рассмотрения и требует формы proiectului с определённым артиклем родительного падежа. С предлогом la и винительным тоже можно вернуться к теме, но это другая модель управления.",
+        "hint": "Найдите окончание для одного известного проекта."
+      },
+      {
+        "id": "G.B2.10.control.a177",
+        "objectiveId": "G.B2.10.o1",
+        "familyId": "G.B2.10.control.a177",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Для стенограммы передайте «к этому вопросу» через предлог с родительным. Используйте această întrebare. Revin ___.",
+        "answers": [
+          "asupra acestei întrebări"
+        ],
+        "explanation": "Выступающий заново рассматривает вопрос. В модели revin asupra меняются обе части группы, поэтому после acestei пишем întrebări без артикля. Сочетание asupra această întrebare оставило бы всю группу в именительном падеже.",
+        "hint": "Указательное слово стоит перед существительным женского рода."
+      },
+      {
+        "id": "G.B2.10.retention.a177",
+        "objectiveId": "G.B2.10.o1",
+        "familyId": "G.B2.10.retention.a177",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. В рецензии вернитесь к обсуждению выводов через предлог с родительным. Преобразуйте concluziile. Autorul revine ___.",
+        "answers": [
+          "asupra concluziilor"
+        ],
+        "explanation": "Автор вновь обращается к выводам. В сочетании revine asupra предлог сохраняется при смене лица, а множественное число получает окончание -lor. Форма concluziei отнесла бы комментарий лишь к одному выводу автора.",
+        "hint": "Сохраните определённость нескольких выводов."
+      },
+      {
+        "id": "G.B2.10.control.a177-transfer",
+        "objectiveId": "G.B2.10.o1",
+        "familyId": "G.B2.10.control.a177-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. В письме сообщите о пересмотре решения через предлог с родительным. Измените decizia mea без перестановки. Am revenit ___.",
+        "answers": [
+          "asupra deciziei mele"
+        ],
+        "explanation": "В письме am revenit asupra может означать пересмотр решения. Форма deciziei требует согласовать притяжательное слово, поэтому вместо mea появляется mele. Порядок слов остаётся прежним, хотя окончания у обоих слов изменились.",
+        "hint": "Учитывайте, кому принадлежало решение, и согласуйте оба слова."
+      },
+      {
+        "id": "G.B2.10.practice.a178",
+        "objectiveId": "G.B2.10.o2",
+        "familyId": "G.B2.10.practice.a178",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Начните пересказ со слов «согласно уставу». Возьмите conform без cu и измените statutul. ___, votul este secret.",
+        "answers": [
+          "conform statutului"
+        ],
+        "explanation": "Устав задаёт норму голосования. После conform без cu требуется дательный statutului, тогда как statutul потребовал бы другой конструкции. Форма conform cu statutul уместна только при добавлении ещё одного предлога.",
+        "hint": "Измените артикль у названия документа."
+      },
+      {
+        "id": "G.B2.10.control.a178",
+        "objectiveId": "G.B2.10.o2",
+        "familyId": "G.B2.10.control.a178",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Назовите источник прогноза одним из двух предлогов «согласно» с дательным. Измените acest raport. ___, cererea va crește.",
+        "answers": [
+          "potrivit acestui raport",
+          "conform acestui raport"
+        ],
+        "explanation": "Прогноз взят из отчёта. Обе модели требуют дательного, который уже обозначен на acestui, так что у raport второго артикля нет. Ошибочное сочетание acestui raportului дважды обозначило бы определённость одного источника.",
+        "hint": "Дательный указывает на источник сведений."
+      },
+      {
+        "id": "G.B2.10.retention.a178",
+        "objectiveId": "G.B2.10.o2",
+        "familyId": "G.B2.10.retention.a178",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Перескажите норму допуска. Передайте «согласно» одним предлогом с дательным и измените instrucțiunile. ___, vizitatorii prezintă un act de identitate.",
+        "answers": [
+          "conform instrucțiunilor",
+          "potrivit instrucțiunilor"
+        ],
+        "explanation": "Инструкции служат основанием требования. Множественное число сохраняется в дательном instrucțiunilor, а предлог potrivit не согласуется с существительным. У единственного числа была бы другая форма, instrucțiunii.",
+        "hint": "Проверьте число названия источника."
+      },
+      {
+        "id": "G.B2.10.control.a178-transfer",
+        "objectiveId": "G.B2.10.o2",
+        "familyId": "G.B2.10.control.a178-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Для музейной этикетки передайте «согласно» одним предлогом с дательным и измените această sursă. ___, tabloul datează din 1890.",
+        "answers": [
+          "potrivit acestei surse",
+          "conform acestei surse"
+        ],
+        "explanation": "Датировку приписывают конкретному источнику. В женском роде дательный этой группы имеет форму acestei surse, без артикля после указательного слова. Окончание у surse само по себе ещё не указывает на множество источников.",
+        "hint": "Сохраните указание на один конкретный источник."
+      },
+      {
+        "id": "G.B2.10.practice.a182",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.practice.a182",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Замените нейтральное După control на «по итогам проверки» с помощью în urma и формы от controlul. ___, comisia a cerut corecturi.",
+        "answers": [
+          "în urma controlului"
+        ],
+        "explanation": "Комиссия потребовала исправлений по результатам проверки. Вместо винительного после după нужен родительный controlului, так как изменилась вся вводная группа. Простое după control не уточняет, что комиссия опиралась на результаты проверки.",
+        "hint": "Укажите связь результата с проверкой и измените артикль."
+      },
+      {
+        "id": "G.B2.10.control.a182",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.control.a182",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. В протоколе было După vot, am modificat statutul. Голосование определило правку. Замените вводную группу оборотом «по итогам» из двух слов с родительным от votul. ___, am modificat statutul.",
+        "answers": [
+          "în urma votului"
+        ],
+        "explanation": "В первой версии установлена лишь очередность. В новой записи în urma votului связывает изменение устава с итогом голосования и требует формы votului. Само окончание передаёт падеж, а основание для правки известно из условия.",
+        "hint": "Выберите оборот, допускающий чтение «в результате»."
+      },
+      {
+        "id": "G.B2.10.retention.a182",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.retention.a182",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Редактор написал După negocieri. Подчеркните, что скидка стала результатом переговоров. Начните двумя словами «по итогам» с родительным от negocierile. ___, am obținut o reducere.",
+        "answers": [
+          "în urma negocierilor"
+        ],
+        "explanation": "Переговоры привели к скидке. В отличие от după negocieri, сочетание în urma negocierilor подчёркивает результат и сохраняет множественное число в родительном падеже. Единственное negocierii обозначало бы один переговорный процесс.",
+        "hint": "Проверьте артикль названия нескольких переговоров."
+      },
+      {
+        "id": "G.B2.10.control.a182-transfer",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.control.a182-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "В отчёте написано «În urma analizei, directorul a plecat la prânz». Известно только, что директор ушёл обедать после анализа. Уберите намёк на причинную связь. Впишите предлог «после» и существительное analiză без артикля. ___, directorul a plecat la prânz.",
+        "answers": [
+          "după analiză"
+        ],
+        "explanation": "Известен порядок событий, а причина ухода не указана. Для простой последовательности подходит după с винительным падежом. Вместо родительного analizei после în urma берём форму analiză без артикля. Такой отчёт сообщает лишь порядок событий.",
+        "hint": "Проверьте, остался ли у названия процедуры показатель родительного падежа."
+      },
+      {
+        "id": "G.B2.10.practice.a183",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.practice.a183",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Покажите маршрут «вдоль канала». Соедините de-a lungul с формой от canalul. Pista continuă ___.",
+        "answers": [
+          "de-a lungul canalului"
+        ],
+        "explanation": "Дорожка тянется параллельно каналу. После de-a lungul название ориентира стоит в родительном canalului с артиклем единственного числа. Предлог pe поместил бы дорожку на самом канале и изменил смысл описания.",
+        "hint": "Путь повторяет линию канала."
+      },
+      {
+        "id": "G.B2.10.control.a183",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.control.a183",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. В отчёте передайте «на протяжении» оборотом со значением «вдоль». Измените anii и сохраните определённость. Cererea a crescut ___.",
+        "answers": [
+          "de-a lungul anilor"
+        ],
+        "explanation": "Рост продолжался годами. Пространственный образ пути переносится на время, и после de-a lungul форма anii меняется на anilor. У отдельного года была бы форма anului с другим артиклем.",
+        "hint": "Представьте годы как длинный путь."
+      },
+      {
+        "id": "G.B2.10.retention.a183",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.retention.a183",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Опишите ряд деревьев «вдоль этой улицы» составным предлогом протяжённости и формой от această stradă. Teii cresc ___.",
+        "answers": [
+          "de-a lungul acestei străzi"
+        ],
+        "explanation": "Липы расположены вдоль улицы. Предлог de-a lungul требует родительного, поэтому указательное слово становится acestei, а название улицы принимает форму străzi. Форма străzii подошла бы без указательного слова перед существительным.",
+        "hint": "Сохраните указание на конкретную улицу."
+      },
+      {
+        "id": "G.B2.10.control.a183-transfer",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.control.a183-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. В биографии передайте «на протяжении всей карьеры» оборотом со значением «вдоль». Измените întreaga carieră без перестановки. A predat ___.",
+        "answers": [
+          "de-a lungul întregii cariere"
+        ],
+        "explanation": "Период охватывает всю карьеру преподавателя. Артикль родительного падежа получает первое слово întregii, за ним идёт согласованная форма cariere. При другом порядке слов артикль перешёл бы на существительное, как в carierei întregi.",
+        "hint": "Определение перед названием периода несёт артикль."
+      },
+      {
+        "id": "G.B2.10.practice.a188",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.practice.a188",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Укажите канал передачи через prin intermediul и измените platforma. Am depus dosarul ___.",
+        "answers": [
+          "prin intermediul platformei"
+        ],
+        "explanation": "Платформа служит каналом подачи документов. Оборот prin intermediul требует родительного падежа, поэтому у существительного platforma меняется окончание на -ei. В центре внимания канал передачи документов, а не помощь в их подготовке.",
+        "hint": "Опишите путь документов к адресату."
+      },
+      {
+        "id": "G.B2.10.control.a188",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.control.a188",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Подчеркните помощь специалиста двумя словами со значением «с помощью» и измените acest expert. Am estimat costurile ___.",
+        "answers": [
+          "cu ajutorul acestui expert",
+          "cu sprijinul acestui expert"
+        ],
+        "explanation": "Специалист помог рассчитать затраты. Выбираем cu ajutorul, а падеж зависимой группы выражаем на указательном слове acestui перед expert. Форма expertului подошла бы без указательного слова перед названием специалиста.",
+        "hint": "Эксперт участвует в расчёте как помощник."
+      },
+      {
+        "id": "G.B2.10.retention.a188",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.retention.a188",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Укажите посредника при продаже двумя словами «через посредство» и измените banca. Am vândut acțiunile ___.",
+        "answers": [
+          "prin intermediul băncii",
+          "prin mijlocirea băncii"
+        ],
+        "explanation": "Банк проводит сделку как посредник. Для этой роли подходит prin intermediul, а родительный от banca имеет форму băncii с двумя конечными i. Форма banca оставила бы посредника в исходном падеже.",
+        "hint": "Вспомните форму unei bănci и добавьте определённость."
+      },
+      {
+        "id": "G.B2.10.control.a188-transfer",
+        "objectiveId": "G.B2.10.o3",
+        "familyId": "G.B2.10.control.a188-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Для отчёта экспедиции передайте «с помощью» двумя словами с существительным «помощь». Измените harta digitală без перестановки. Am găsit traseul ___.",
+        "answers": [
+          "cu ajutorul hărții digitale"
+        ],
+        "explanation": "Карта послужила инструментом поиска. После cu ajutorul изменяются и название карты hărții, и согласованное с ним определение digitale. Если сохранить digitală, определение не будет согласовано с формой hărții.",
+        "hint": "Вся группа с названием инструмента стоит в одном падеже."
       }
     ],
     "writing": {
@@ -19289,6 +19846,1235 @@
     ]
   },
   {
+    "id": "G.B2.35",
+    "level": "B2",
+    "strand": "syntax",
+    "sinceSchedulePolicy": 4,
+    "title": "Время, причины, цели и условия в объявлениях",
+    "summary": "Как указать срок или совпадение событий, объяснить решение и его цель, сформулировать правило и обязательное требование.",
+    "prerequisites": [
+      "G.B2.10",
+      "G.B2.12"
+    ],
+    "legacyLessonIds": [
+      "B2.09",
+      "B2.30",
+      "B2.31"
+    ],
+    "academyIds": [],
+    "objectives": [
+      {
+        "id": "G.B2.35.o1",
+        "label": "Указать период наблюдения и отличить одновременное начало событий от их последовательности",
+        "skill": "grammar"
+      },
+      {
+        "id": "G.B2.35.o2",
+        "label": "Объяснить результат через установленную причину и назвать исполнителя желаемого действия",
+        "skill": "grammar"
+      },
+      {
+        "id": "G.B2.35.o3",
+        "label": "Сократить общее условие до названия события и сформулировать обязательное требование к участнику",
+        "skill": "grammar"
+      }
+    ],
+    "sections": [
+      {
+        "key": "meaning",
+        "title": "Письмо из летнего кинотеатра",
+        "body": [
+          "В городском саду открыли кинотеатр. За неделю касса продала пятьсот билетов. Вечером в день открытия одновременно с началом сеанса включили подсветку дорожек. Зрители пожаловались на блики, и на следующий день техник повернул фонари. Вы пишете соседям, которые собираются на следующий показ. Какие сведения им пригодятся?",
+          "Для отчёта о продаже билетов нужен период. Чтобы объяснить, когда появился свет, достаточно назвать другое событие. Обосновывая решение техника, вы назовёте жалобы. А когда дойдёте до того, чего техник хотел добиться, понадобится ещё один участник — зритель. Наконец, соседи захотят узнать, что делать при дожде и на каких условиях их пустят в крытый зал."
+        ]
+      },
+      {
+        "key": "formation",
+        "title": "За какой срок и в какой момент",
+        "body": [
+          "În decursul означает «в течение» и требует родительного. При замене în timpul на în decursul падеж сохраняется. Первый оборот может просто указывать на одновременность, второй выделяет промежуток, за который что-то произошло. В конце периода можно подвести итог. В la sfârșitul semestrului («в конце семестра») название периода сохраняет тот же родительный.",
+          "Попробуйте заменить название периода. Из o lună («один месяц») получается unei luni, из anul trecut («прошлый год») — anului trecut. С указательным словом показатель падежа переходит на него. Сравните această vară и în decursul acestei veri («в течение этого лета»). У существительного женского рода при этом тоже меняется форма.",
+          "Odată cu («одновременно с») отмечает совпадение начала событий. После cu идёт винительный, как в odată cu sosirea trenului. Родительный trenului зависит от sosirea. Если дежурный начал обход позже, напишите după sosirea trenului («после прибытия поезда»). Для точного совпадения во времени подходят также simultan cu и concomitent cu. Сравните începutul cursurilor «начало занятий» и punerea în aplicare a legii «применение закона». Во втором сочетании между punerea и legii есть уточнение, поэтому нужен связующий артикль a, согласованный с punerea."
+        ]
+      },
+      {
+        "key": "usage",
+        "title": "От жалобы к решению и его цели",
+        "body": [
+          "В уведомлении ca urmare a («вследствие») вводит установленную причину результата. Сверните предложение с deoarece в название события и поставьте его в родительный. Для той же связи подходит и drept urmare a. Возьмём фразу Deoarece spectatorii s-au plâns, am mutat lămpile («Поскольку зрители пожаловались, мы переставили лампы»). Сначала назовите причину словами plângerile spectatorilor. Затем измените главное слово и получите Ca urmare a plângerilor spectatorilor, am mutat lămpile. Зависимое spectatorilor уже стоит в родительном.",
+          "В цели с разными исполнителями поставьте имя второго между ca и să. В Scriu ca voi să știți пишу я, а узнать должны вы. Форму после să выбирают по второму исполнителю. Теперь добавьте к решению техника его замысел. Am mutat lămpile ca spectatorii să vadă mai bine означает «Мы переставили лампы, чтобы зрители лучше видели». Узнать, удалось ли это, можно только после следующего показа."
+        ]
+      },
+      {
+        "key": "contrasts",
+        "title": "Что может случиться и чего требуют от зрителя",
+        "body": [
+          "Чтобы сократить инструкцию, замените условие с dacă и глаголом на în caz de («в случае») и название возможного события в винительном. В общем предупреждении артикль обычно не нужен. Если важно, кто действует, сохраните полное предложение. В объявлении Dacă plouă, deschidem sala mică можно заменить первые два слова на În caz de ploaie. Дождь может так и не пойти, а инструкция уже готова.",
+          "В оговорке cu condiția să («при условии, что») лицо может меняться. В Accept cu condiția să vii решаю я, а прийти должен ты. При замене адресата на нескольких человек измените только глагол после să. При обращении на ты говорят să plătești «чтобы ты заплатил», при обращении к группе — să returnați «чтобы вы вернули». В кинотеатре кассир говорит группе Vă primim cu condiția să prezentați biletele. Покажите билеты, иначе вас не впустят. Так кассир обозначает обязательное требование для входа."
+        ]
+      },
+      {
+        "key": "limits",
+        "title": "Что можно заключить из объявления",
+        "body": [
+          "Представьте, что вы читаете только заголовок Odată cu deschiderea cinematografului, s-a schimbat orarul autobuzelor («С открытием кинотеатра изменилось расписание автобусов»). Даты совпадают. Могло ли расписание измениться из-за начала каникул? Вполне. Прежде чем писать ca urmare a deschiderii, найдите сообщение перевозчика, где открытие кинотеатра прямо названо причиной перемены.",
+          "Проверьте также, можно ли восстановить участника по краткой формулировке. В надписи În caz de întârziere, sunați («В случае опоздания позвоните») неясно, кто опаздывает. Если от этого зависит порядок действий, верните глагол. Dacă întârzie autobuzul, sunați la casă означает «Если задерживается автобус, позвоните в кассу»."
+        ]
+      },
+      {
+        "key": "interference",
+        "title": "Где русский перевод сбивает с пути",
+        "body": [
+          "В русском «с открытием» легко увидеть только одну группу. В румынском odată cu deschiderea sălii полезно задать два вопроса. С чем совпало событие? С открытием, deschiderea. Что открыли? Зал, поэтому появляется зависимое sălii. Если открытие стало причиной перемены, форма первого существительного тоже изменится. Сравните ca urmare a deschiderii sălii.",
+          "Русское «чтобы вы пришли» по форме напоминает рассказ о прошлом. В сообщении о завтрашнем показе пишите ca voi să veniți. Произнесите конец фразы от имени тех, кто придёт, и проверьте лицо. У группы зрителей о себе получится să venim, а у организатора в обращении к этой группе — să veniți."
+        ]
+      },
+      {
+        "key": "depth",
+        "title": "Две версии одной новости",
+        "body": [
+          "Редактор получил короткую заметку. S-a stricat proiectorul. Am oprit filmul. Am chemat un tehnician. Выясните, какие связи подтверждены. Киномеханик объяснил, что показ прервали из-за поломки. Тогда можно написать Ca urmare a defectării proiectorului, am oprit filmul. Если бы это была памятка для будущих смен, начало звучало бы иначе — În caz de defecțiune, opriți filmul.",
+          "Теперь закончите новость словами Am chemat un tehnician ca el să repare aparatul («Мы вызвали техника, чтобы он починил аппарат»). Проверьте себя вопросом, можно ли сразу обещать зрителям продолжение сеанса. Пока известна только цель вызова. Для обещания нужна ещё одна реплика от техника о результате ремонта."
+        ]
+      }
+    ],
+    "forms": [
+      {
+        "title": "Что следует за оборотом",
+        "headers": [
+          "Задача",
+          "Форма",
+          "Пример"
+        ],
+        "rows": [
+          [
+            "Указать период",
+            "în decursul + родительный",
+            "în decursul vacanței"
+          ],
+          [
+            "Совместить события",
+            "odată cu + винительный",
+            "odată cu plecarea trenului"
+          ],
+          [
+            "Объяснить результат",
+            "ca urmare a + родительный",
+            "ca urmare a întârzierii"
+          ],
+          [
+            "Показать цель",
+            "ca + исполнитель + să + глагол",
+            "ca ei să înțeleagă"
+          ],
+          [
+            "Назвать возможный случай",
+            "în caz de + винительный",
+            "în caz de urgență"
+          ],
+          [
+            "Оговорить требование",
+            "cu condiția să + глагол",
+            "cu condiția să așteptați"
+          ]
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "ro": "În decursul unei săptămâni, am primit trei oferte.",
+        "ru": "В течение недели мы получили три предложения.",
+        "why": "Считаем предложения за один промежуток. Неопределённый артикль unei выражает родительный женского рода."
+      },
+      {
+        "ro": "În decursul lunii, au apărut două erori.",
+        "ru": "В течение месяца возникли две ошибки.",
+        "why": "Форма lunii обозначает известный месяц, внутри которого зарегистрированы оба случая."
+      },
+      {
+        "ro": "Odată cu venirea primăverii, se deschide terasa.",
+        "ru": "С приходом весны открывается терраса.",
+        "why": "Открытие совпадает с началом сезона. После cu сохраняется venirea, а название сезона принимает форму primăverii."
+      },
+      {
+        "ro": "Odată cu lansarea aplicației, începe campania.",
+        "ru": "Одновременно с запуском приложения начинается кампания.",
+        "why": "Запуск и кампания стартуют вместе. Родительный aplicației уточняет, что запускают."
+      },
+      {
+        "ro": "Ca urmare a furtunii, parcul a fost închis.",
+        "ru": "Вследствие бури парк закрыли.",
+        "why": "Буря стала причиной закрытия. После ca urmare a форма furtuna меняется на furtunii."
+      },
+      {
+        "ro": "Prețurile au scăzut ca urmare a reducerii taxelor.",
+        "ru": "Цены снизились вследствие снижения налогов.",
+        "why": "Оборот вводит причину снижения цен. Reducerea получает форму reducerii, а taxelor уточняет, что снизили."
+      },
+      {
+        "ro": "Ridic microfonul ca publicul să audă mai bine.",
+        "ru": "Я поднимаю микрофон, чтобы публика лучше слышала.",
+        "why": "Микрофон поднимает говорящий, а слышать должна публика. Слово publicul требует третьего лица."
+      },
+      {
+        "ro": "Ana notează adresa ca noi să găsim casa.",
+        "ru": "Ана записывает адрес, чтобы мы нашли дом.",
+        "why": "Местоимение noi между частями союза показывает, кто будет искать дом. Отсюда форма găsim."
+      },
+      {
+        "ro": "În caz de ploaie, concertul se mută în sală.",
+        "ru": "В случае дождя концерт переносят в зал.",
+        "why": "Вместо dacă plouă стоит название явления ploaie без артикля. Дождь пока лишь возможен."
+      },
+      {
+        "ro": "În caz de întârziere, sunați la recepție.",
+        "ru": "В случае опоздания позвоните на стойку регистрации.",
+        "why": "Сворачиваем dacă întârziați в именную группу. Обращение к адресату сохраняется в sunați."
+      },
+      {
+        "ro": "Vă împrumut mașina cu condiția să conduceți prudent.",
+        "ru": "Я одолжу вам машину при условии, что вы будете вести осторожно.",
+        "why": "Согласие даёт владелец, а требование относится к адресатам. Форма conduceți показывает, кто за рулём."
+      },
+      {
+        "ro": "Putem intra cu condiția să păstrăm liniștea.",
+        "ru": "Мы можем войти при условии, что будем соблюдать тишину.",
+        "why": "Входят и соблюдают тишину одни и те же люди, поэтому во второй части стоит păstrăm."
+      }
+    ],
+    "pitfalls": [
+      {
+        "wrong": "în decursul săptămâna",
+        "right": "în decursul săptămânii",
+        "why": "Название недели отвечает на вопрос «в течение чего?» и получает форму родительного."
+      },
+      {
+        "wrong": "odată cu plecării trenului",
+        "right": "odată cu plecarea trenului",
+        "why": "После cu остаётся plecarea. Лишь зависимое название поезда стоит в родительном."
+      },
+      {
+        "wrong": "ca urmare a schimbarea orei",
+        "right": "ca urmare a schimbării orei",
+        "why": "Нужно изменить главное слово группы, даже когда у зависимого уже есть окончание родительного."
+      },
+      {
+        "wrong": "ca ei să înțelegem",
+        "right": "ca ei să înțeleagă",
+        "why": "Форма первого лица относится к noi. Исполнители здесь обозначены местоимением ei."
+      },
+      {
+        "wrong": "în caz de plouă",
+        "right": "în caz de ploaie",
+        "why": "Личную форму plouă можно поставить после dacă. После de нужен предмет или событие, названное существительным."
+      },
+      {
+        "wrong": "Vă primesc cu condiția să vină voi la timp.",
+        "right": "Vă primesc cu condiția să veniți voi la timp.",
+        "why": "Местоимение voi выделяет адресатов. Форма vină относится к третьему лицу, а здесь требуется второе лицо множественного числа."
+      }
+    ],
+    "selfExplanation": [
+      "Что известно о времени двух событий, если заменить după на odată cu?",
+      "Как изменится смысл, если вместо причины решения назвать цель другого человека?",
+      "Какая часть объявления подскажет, кто обязан выполнить требование для входа?"
+    ],
+    "sourceIds": [
+      "ubb-b2",
+      "doom",
+      "essential-grammar"
+    ],
+    "exercises": [
+      {
+        "id": "G.B2.35.practice.01",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.practice.01",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "За каникулы дети прочли три книги. Поставьте vacanța после оборота времени. În decursul ___, copiii au citit trei cărți.",
+        "answers": [
+          "vacanței"
+        ],
+        "explanation": "Каникулы задают период подсчёта книг. Показатель родительного в форме vacanței присоединяется к основе vacanțe, знакомой по множественному числу.",
+        "hint": "Вспомните, как образуется родительный от существительных на -ță."
+      },
+      {
+        "id": "G.B2.35.practice.02",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.practice.02",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "За одну ночь выпало много снега. Измените o noapte целиком. În decursul ___ a nins mult.",
+        "answers": [
+          "unei nopți"
+        ],
+        "explanation": "Длительность выражена группой с неопределённым артиклем. В родительном женского рода меняются оба слова, и o noapte превращается в unei nopți.",
+        "hint": "Учтите чередование гласных в названии ночи."
+      },
+      {
+        "id": "G.B2.35.practice.03",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.practice.03",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Свет гаснет в момент начала спектакля. Соедините începerea и spectacolul в этом порядке. Lumina se stinge odată cu ___.",
+        "answers": [
+          "începerea spectacolului"
+        ],
+        "explanation": "Начало совпадает с выключением света. После cu остаётся форма începerea, а название спектакля зависит от неё и получает окончание родительного.",
+        "hint": "Сначала укажите событие, затем уточните, что начинается."
+      },
+      {
+        "id": "G.B2.35.practice.04",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.practice.04",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Звонок уже прозвучал, и лишь потом мы вошли. Вставьте предлог «после» перед названием события. Am intrat în clasă ___ semnalul sonor.",
+        "answers": [
+          "după"
+        ],
+        "explanation": "По условию сначала прозвучал сигнал. Предлог după сохраняет эту последовательность, тогда как odată cu связало бы вход с самим моментом сигнала.",
+        "hint": "Можно ли считать два момента совпадающими?"
+      },
+      {
+        "id": "G.B2.35.practice.05",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.practice.05",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Оба действия начинаются вместе. Вставьте выражение «одновременно с» из двух слов по одной из трёх моделей главы. Muzica începe ___ parada.",
+        "answers": [
+          "odată cu",
+          "simultan cu",
+          "concomitent cu"
+        ],
+        "explanation": "Начало парада задаёт точку отсчёта для музыки. Обороты odată cu, simultan cu и concomitent cu позволяют показать точное совпадение.",
+        "hint": "Укажите связь с другим событием, без подсчёта времени."
+      },
+      {
+        "id": "G.B2.35.practice.a184",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.practice.a184",
+        "mode": "practice",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Вместо în timpul используйте în decursul с формой от semestrul. Am organizat patru ateliere ___.",
+        "answers": [
+          "în decursul semestrului"
+        ],
+        "explanation": "Четыре занятия распределены внутри семестра. Оба оборота требуют родительного, и у названия учебного периода появляется форма semestrului. Форма semestrul после составного предлога оставила бы название периода без нужного падежа.",
+        "hint": "Укажите промежуток, за который подсчитали занятия."
+      },
+      {
+        "id": "G.B2.35.practice.a185",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.practice.a185",
+        "mode": "practice",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Замените după на odată cu и соберите «одновременно с открытием музея» из deschiderea и muzeul. Tururile încep ___.",
+        "answers": [
+          "odată cu deschiderea muzeului"
+        ],
+        "explanation": "Экскурсии начинаются в момент открытия. После cu сохраняем deschiderea, а от названия действия задаём вопрос «чего?» и получаем muzeului. С după начало экскурсий относилось бы к более позднему моменту.",
+        "hint": "Разделите название действия и зависимое от него слово."
+      },
+      {
+        "id": "G.B2.35.practice.06",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.practice.06",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Клиент уже подал жалобу. Измените reclamația, сохранив определённый артикль. Ca urmare a ___ clientului, am verificat factura.",
+        "answers": [
+          "reclamației"
+        ],
+        "explanation": "Счёт проверили в ответ на жалобу. Родительный требуется для самого названия причины, даже если дальше уже стоит форма clientului.",
+        "hint": "Найдите главное слово в группе «жалоба клиента»."
+      },
+      {
+        "id": "G.B2.35.practice.07",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.practice.07",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Проверка уже привела к исправлению. Вставьте три слова со значением «вследствие», используя существительное urmare. ___ controlului, am corectat suma.",
+        "answers": [
+          "ca urmare a",
+          "drept urmare a"
+        ],
+        "explanation": "Сумму исправили по результатам проверки. Обе конструкции с urmare заканчиваются на a перед названием причины в родительном падеже.",
+        "hint": "В данном случае нужно объяснить уже сделанную правку."
+      },
+      {
+        "id": "G.B2.35.practice.08",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.practice.08",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Поставщик несколько раз опоздал. Поставьте întârzierile repetate в нужный падеж. Ca urmare a ___, am schimbat furnizorul.",
+        "answers": [
+          "întârzierilor repetate"
+        ],
+        "explanation": "Решение вызвано целой серией задержек. Показатель родительного множественного числа получает первое слово întârzierilor, а определение остаётся во множественном числе.",
+        "hint": "Определите, какое слово несёт артикль."
+      },
+      {
+        "id": "G.B2.35.practice.09",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.practice.09",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Я открываю окно, чтобы ты услышал музыку. Вставьте союз цели с tu между его частями. Deschid fereastra ___ auzi muzica.",
+        "answers": [
+          "ca tu să",
+          "pentru ca tu să"
+        ],
+        "explanation": "Окно открывает говорящий. Местоимение tu между ca и să называет другого участника, который должен услышать музыку.",
+        "hint": "Кто станет слушателем?"
+      },
+      {
+        "id": "G.B2.35.practice.10",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.practice.10",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Соседка пишет крупнее, чтобы мы смогли разобрать адрес. Измените a putea. Vecina scrie mai mare ca noi să ___ citi adresa.",
+        "answers": [
+          "putem"
+        ],
+        "explanation": "Глагол в части цели относится к читающим. Местоимение noi задаёт первое лицо множественного числа, даже когда пишет один человек.",
+        "hint": "Посмотрите, какое местоимение стоит перед să."
+      },
+      {
+        "id": "G.B2.35.practice.a199",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.practice.a199",
+        "mode": "practice",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Выразите цель через ca, затем дети (copiii), să и форму a vedea. Mut scaunul ___ scena.",
+        "answers": [
+          "ca copiii să vadă"
+        ],
+        "explanation": "Стул передвигаю я, но увидеть сцену должны дети. Поэтому между ca и să называем copiii и выбираем форму третьего лица vadă. Форма văd выражала бы изъявительное наклонение.",
+        "hint": "Подберите форму глагола для тех, кому нужен обзор."
+      },
+      {
+        "id": "G.B2.35.practice.a214",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.practice.a214",
+        "mode": "practice",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Сверните Deoarece s-a produs o defecțiune. Начните уведомление с ca urmare a и измените defecțiunea. ___, liftul a fost oprit.",
+        "answers": [
+          "ca urmare a defecțiunii"
+        ],
+        "explanation": "Неисправность уже привела к остановке лифта. После ca urmare a причина принимает форму родительного defecțiunii с двумя конечными i. Предлог de после urmare здесь нарушил бы управление.",
+        "hint": "Проверьте окончание названия поломки."
+      },
+      {
+        "id": "G.B2.35.practice.11",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.practice.11",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Сократите «если будет туман» до названия ситуации. Превратите ceața в форму без артикля. În caz de ___, reduceți viteza.",
+        "answers": [
+          "ceață"
+        ],
+        "explanation": "Инструкция применима при любом тумане. После în caz de употребляем название явления без артикля, а обращение к водителям сохраняется в глаголе reduceți.",
+        "hint": "Как выглядит неопределённая форма существительного женского рода?"
+      },
+      {
+        "id": "G.B2.35.practice.12",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.practice.12",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Сверните Dacă se întrerupe curentul в краткое предупреждение. Вставьте три слова «в случае» перед названием отключения. ___ pană de curent, folosiți lanterna.",
+        "answers": [
+          "în caz de"
+        ],
+        "explanation": "Готовая группа pană de curent называет возможное событие. Перед ней подходит în caz de, а конструкция с dacă требовала бы глагола.",
+        "hint": "После пропуска уже стоит существительное."
+      },
+      {
+        "id": "G.B2.35.practice.13",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.practice.13",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Я разрешаю тебе петь при условии, что ты закроешь окно. Измените a închide. Te las să cânți cu condiția să ___ fereastra.",
+        "answers": [
+          "închizi"
+        ],
+        "explanation": "Тот же собеседник поёт и должен закрыть окно. Обращение te указывает на второе лицо единственного числа, которому соответствует форма închizi.",
+        "hint": "С кем разговаривает хозяин комнаты?"
+      },
+      {
+        "id": "G.B2.35.practice.14",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.practice.14",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Гости могут остаться, если будут соблюдать правила. Замените условие обязательным требованием, вставив три слова с condiția. Oaspeții pot rămâne ___ respecte regulile.",
+        "answers": [
+          "cu condiția să"
+        ],
+        "explanation": "За пропуском уже дана форма respecte. Сочетание cu condiția să связывает разрешение остаться с обязанностью гостей соблюдать правила.",
+        "hint": "Нужна оговорка перед глаголом в сослагательном наклонении."
+      },
+      {
+        "id": "G.B2.35.practice.a190",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.practice.a190",
+        "mode": "practice",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Сократите Dacă apare o problemă до «в случае проблемы». Перед названием события без артикля поставьте оборот из трёх слов с caz. ___, scrieți-ne.",
+        "answers": [
+          "în caz de problemă"
+        ],
+        "explanation": "Ситуация только возможна. После общего условия în caz de остаётся название события problemă без артикля, а глагол apare исчезает. Личная форма в инструкции указывает адресатам, что делать дальше.",
+        "hint": "Оставьте в условии одно существительное после оборота."
+      },
+      {
+        "id": "G.B2.35.practice.a208",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.practice.a208",
+        "mode": "practice",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Дайте оговорку через cu condiția să и форму a plăti для tu без местоимения. Accept comanda ___ în avans.",
+        "answers": [
+          "cu condiția să plătești"
+        ],
+        "explanation": "Заказ принимаю я, а оплатить должен собеседник. Оговорка требует формы să plătești второго лица единственного числа после cu condiția. Форма plătim включила бы в оплату говорящего.",
+        "hint": "Соотнесите оплату с покупателем."
+      },
+      {
+        "id": "G.B2.35.control.a184",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.control.a184",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Замените în timpul оборотом «в течение» из двух слов, который подчёркивает течение времени. Используйте существительное decurs и измените o zi. Am primit zece apeluri ___.",
+        "answers": [
+          "în decursul unei zile"
+        ],
+        "explanation": "Звонки подсчитаны за один день. После în decursul неопределённый артикль женского рода становится unei, а zi принимает форму zile. Несмотря на окончание zile, речь идёт об одном дне.",
+        "hint": "Сохраните неопределённый артикль дня."
+      },
+      {
+        "id": "G.B2.35.control.a184-transfer",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.control.a184-transfer",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Для дневника наблюдений замените în timpul оборотом с decurs и добавьте форму от o oră. Temperatura a scăzut cu trei grade ___.",
+        "answers": [
+          "în decursul unei ore"
+        ],
+        "explanation": "Указано, сколько времени заняло изменение температуры. Сочетание în decursul требует родительного unei ore, хотя исходная группа содержит артикль o. Форма unei oră нарушила бы согласование внутри группы времени.",
+        "hint": "Учитывайте женский род единицы времени."
+      },
+      {
+        "id": "G.B2.35.control.a185",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.control.a185",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Вместо «после» передайте «одновременно с» двумя словами без simultan и concomitent. Добавьте sosirea и echipa в нужных формах. Filmările încep ___.",
+        "answers": [
+          "odată cu sosirea echipei"
+        ],
+        "explanation": "Съёмки начинаются при самом прибытии команды. После odată cu пишем sosirea, а принадлежность действия команде выражает родительный echipei. Если написать sosirii, после cu ошибочно появится родительный вместо винительного. В свободной речи тот же смысл передают simultan cu и concomitent cu. По условию здесь требуется odată cu.",
+        "hint": "Укажите момент прибытия и того, кто прибыл."
+      },
+      {
+        "id": "G.B2.35.control.a185-transfer",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.control.a185-transfer",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. В объявлении о транспорте передайте «одновременно с» двумя словами по одной из трёх моделей главы. Добавьте intrarea în vigoare и legea. Tarifele se schimbă ___.",
+        "answers": [
+          "odată cu intrarea în vigoare a legii",
+          "simultan cu intrarea în vigoare a legii",
+          "concomitent cu intrarea în vigoare a legii"
+        ],
+        "explanation": "Тарифы меняются в момент вступления закона в силу. Между intrarea и зависимым legii стоит în vigoare, поэтому связь восстанавливает артикль a женского рода. Сам оборот с cu не требует менять intrarea на intrării. Здесь также подходят simultan cu и concomitent cu.",
+        "hint": "Между названием события и родительным есть уточнение. Восстановите связующий артикль."
+      },
+      {
+        "id": "G.B2.35.control.a199",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.control.a199",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Укажите цель «чтобы вы могли». Поставьте voi между частями союза цели и измените a putea. Las cheia la vecini ___ intra.",
+        "answers": [
+          "ca voi să puteți",
+          "pentru ca voi să puteți"
+        ],
+        "explanation": "Ключ оставляет говорящий, а войти смогут собеседники. В конструкции ca voi să puteți форма второго лица множественного числа согласуется с voi. Форма putem включила бы в число исполнителей самого говорящего.",
+        "hint": "Найдите исполнителя действия после союза."
+      },
+      {
+        "id": "G.B2.35.control.a199-transfer",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.control.a199-transfer",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. В записке соседу передайте «чтобы ты забрал». Поместите tu между частями союза цели и измените a lua. Am lăsat un bilet ___ coletul.",
+        "answers": [
+          "ca tu să iei",
+          "pentru ca tu să iei"
+        ],
+        "explanation": "Записку оставил один человек, а забрать посылку должен другой. Его обозначает tu, и от a lua нужна форма второго лица să iei. Форма ia относится к третьему лицу.",
+        "hint": "Проверьте необычную форму глагола для одного собеседника."
+      },
+      {
+        "id": "G.B2.35.control.a214",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.control.a214",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. В уведомлении замените Deoarece s-a anulat zborul на оборот «вследствие» из трёх слов с существительным urmare без слова drept и группу anularea zborului в нужном падеже. ___, vă restituim banii.",
+        "answers": [
+          "ca urmare a anulării zborului"
+        ],
+        "explanation": "Отмена рейса стала причиной возврата. После ca urmare a меняем главное слово anularea на anulării, а зависимое zborului уже стоит в родительном. Вариант с anularea сохранил бы исходный падеж. В свободной речи можно сказать и drept urmare a. В этом задании по условию нужен оборот ca urmare a.",
+        "hint": "Определите, какое из двух слов уже имеет нужную форму."
+      },
+      {
+        "id": "G.B2.35.control.a214-transfer",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.control.a214-transfer",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. В отчёте замените Deoarece cererea a crescut на три слова «вследствие» с существительным urmare и измените creșterea cererii. ___, fabrica a angajat personal.",
+        "answers": [
+          "ca urmare a creșterii cererii",
+          "drept urmare a creșterii cererii"
+        ],
+        "explanation": "Новых сотрудников наняли вследствие роста спроса. Оборот ca urmare a требует формы creșterii, а cererii сохраняет связь с названием изменения. Оборот цели означал бы, что персонал наняли для увеличения спроса. Вместо ca urmare a допустимо и drept urmare a.",
+        "hint": "Покажите уже наступившую причину найма и сохраните зависимое слово."
+      },
+      {
+        "id": "G.B2.35.control.a190",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.control.a190",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Сверните Dacă se produce o avarie в объявление. Используйте три слова «в случае» и avarie без артикля. ___, anunțați administratorul.",
+        "answers": [
+          "în caz de avarie"
+        ],
+        "explanation": "Объявление указывает, как действовать при возможной поломке. В сочетании în caz de avarie после de стоит винительный без артикля. Вариант în cazul în care потребовал бы продолжения с личным глаголом.",
+        "hint": "Замените всю часть с личным глаголом."
+      },
+      {
+        "id": "G.B2.35.control.a190-transfer",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.control.a190-transfer",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. В условиях бронирования сверните Dacă se anulează rezervarea. Дайте три слова «в случае» и anulare без артикля. ___, avansul se restituie.",
+        "answers": [
+          "în caz de anulare"
+        ],
+        "explanation": "Возврат зависит от возможной отмены. Формула în caz de anulare называет условие кратко, тогда как ca urmare a представило бы отмену как установленную причину. Глагол se restituie при этом остаётся в основной части правила.",
+        "hint": "Решите, состоялась ли уже отмена."
+      },
+      {
+        "id": "G.B2.35.control.a208",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.control.a208",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Передайте «при условии, что вы вернёте» оборотом из трёх слов с существительным «условие» и формой a returna для voi без местоимения. Vă dau cortul ___ tot echipamentul.",
+        "answers": [
+          "cu condiția să returnați"
+        ],
+        "explanation": "Говорящий одалживает палатку нескольким людям. Обязанность вернуть снаряжение относится к ним, поэтому в оговорке cu condiția să нужна форма returnați. Единственное returnezi изменило бы число адресатов.",
+        "hint": "Проверьте, на кого возложено требование о возврате."
+      },
+      {
+        "id": "G.B2.35.control.a208-transfer",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.control.a208-transfer",
+        "mode": "control",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. В правилах мастерской передайте «при условии, что ты наденешь» оборотом из трёх слов с существительным «условие» и формой a pune без местоимения. Te las să intri ___ mănușile.",
+        "answers": [
+          "cu condiția să pui"
+        ],
+        "explanation": "Вход разрешён при обязательном выполнении требования. Перчатки надевает собеседник, к которому обращаются на ты, поэтому после cu condiția să пишем pui. Окончание глагола позволяет опустить местоимение tu.",
+        "hint": "Учитывайте обращение в форме te."
+      },
+      {
+        "id": "G.B2.35.retention.a184",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.retention.a184",
+        "mode": "retention",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Скажите, за какой период сменилось руководство. Передайте «в течение» оборотом с decurs и измените acest an. ___, conducerea s-a schimbat de două ori.",
+        "answers": [
+          "în decursul acestui an"
+        ],
+        "explanation": "Речь идёт о двух сменах за текущий год. После în decursul родительный падеж показывает acestui, поэтому an стоит без артикля. Форма anului подошла бы для известного года без указательного слова.",
+        "hint": "Год уже определён указательным словом."
+      },
+      {
+        "id": "G.B2.35.retention.a185",
+        "objectiveId": "G.B2.35.o1",
+        "familyId": "G.B2.35.retention.a185",
+        "mode": "retention",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Исправьте смысл «после» на «одновременно с» изученным оборотом из двух слов без simultan и concomitent. Затем соедините începerea и cursurile. Biblioteca se redeschide ___.",
+        "answers": [
+          "odată cu începerea cursurilor"
+        ],
+        "explanation": "Библиотека открывается в момент начала занятий. В обороте odată cu începerea сохраняется винительный, а название занятий получает родительный множественного числа cursurilor. Сочетание după începerea cursurilor перенесло бы открытие на более поздний момент. В свободной речи тот же смысл передают simultan cu и concomitent cu. По условию здесь требуется odată cu.",
+        "hint": "Проверьте число слова, которое зависит от названия начала."
+      },
+      {
+        "id": "G.B2.35.retention.a199",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.retention.a199",
+        "mode": "retention",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Передайте «чтобы редактор прочёл» с redactorul между частями союза цели и формой a citi. Trimitem manuscrisul ___ textul integral.",
+        "answers": [
+          "ca redactorul să citească",
+          "pentru ca redactorul să citească"
+        ],
+        "explanation": "Рукопись отправляем мы, а читать будет редактор. Для третьего лица в цели нужна форма să citească, даже если в русском переводе стоит прошедшее время. Здесь описан желаемый результат отправки, и чтение ещё не подтверждено.",
+        "hint": "Отделите отправителей текста от будущего читателя."
+      },
+      {
+        "id": "G.B2.35.retention.a214",
+        "objectiveId": "G.B2.35.o2",
+        "familyId": "G.B2.35.retention.a214",
+        "mode": "retention",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Сверните Deoarece au avut loc inundații в начало сообщения. Передайте «вследствие» тремя словами с существительным urmare без слова drept и измените inundațiile. ___, școlile au rămas închise.",
+        "answers": [
+          "ca urmare a inundațiilor"
+        ],
+        "explanation": "Наводнения объясняют принятое решение. В обороте ca urmare a конечное a сохраняется, а у множественного inundațiile появляется форма родительного inundațiilor. Единственное inundației указывало бы на одно наводнение. В свободной речи можно сказать и drept urmare a. В этом задании по условию нужен оборот ca urmare a.",
+        "hint": "Число причины влияет на существительное после оборота."
+      },
+      {
+        "id": "G.B2.35.retention.a190",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.retention.a190",
+        "mode": "retention",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Для правил турнира сократите Dacă scorul este egal до трёх слов «в случае» и существительного egalitate без артикля. ___, se joacă o rundă suplimentară.",
+        "answers": [
+          "în caz de egalitate"
+        ],
+        "explanation": "Равный счёт служит условием дополнительного раунда. В обороте în caz de egalitate название ситуации заменяет подлежащее и сказуемое исходной фразы. Слово egalitate уже выражает смысл сочетания scorul este egal.",
+        "hint": "Назовите возможный исход вместо описания счёта."
+      },
+      {
+        "id": "G.B2.35.retention.a208",
+        "objectiveId": "G.B2.35.o3",
+        "familyId": "G.B2.35.retention.a208",
+        "mode": "retention",
+        "kind": "transform",
+        "prompt": "Впишите только пропущенный фрагмент. Перенесите обязанность с одного участника на всю нашу группу. Напишите «при условии, что мы закончим» оборотом из трёх слов с существительным «условие» и формой a termina без местоимения. Directorul acceptă ___ până vineri.",
+        "answers": [
+          "cu condiția să terminăm"
+        ],
+        "explanation": "Согласие даёт директор, но срок обязуемся выдержать мы. После cu condiția să первое лицо множественного числа выражается окончанием формы terminăm. Форма termine перенесла бы обязанность на третье лицо.",
+        "hint": "Отделите того, кто разрешает, от группы исполнителей."
+      }
+    ],
+    "contrasts": [
+      {
+        "left": {
+          "ro": "În decursul serii am primit trei mesaje.",
+          "ru": "За вечер я получил три сообщения.",
+          "why": "Вечер служит интервалом для подсчёта. Родительный serii обозначает период целиком."
+        },
+        "right": {
+          "ro": "Odată cu primul mesaj a sosit și fotografia.",
+          "ru": "Вместе с первым сообщением пришла и фотография.",
+          "why": "Первое сообщение задаёт момент появления фотографии. После cu группа primul mesaj сохраняет исходную форму."
+        },
+        "why": "Спросите, за какой период накопились сообщения и в какой именно момент пришло фото. В первом вопросе важна длительность, во втором — совпадение."
+      },
+      {
+        "left": {
+          "ro": "Am schimbat ora ca urmare a cererii elevilor.",
+          "ru": "Мы изменили время по просьбе учеников.",
+          "why": "Группа cererii elevilor называет уже поступившую просьбу, которая повлияла на решение."
+        },
+        "right": {
+          "ro": "Am schimbat ora ca elevii să poată veni.",
+          "ru": "Мы изменили время, чтобы ученики смогли прийти.",
+          "why": "Ученики теперь выступают исполнителями желаемого действия. Форму poată выбираем по слову elevii."
+        },
+        "why": "Время изменили в обоих случаях. Первое сообщение объясняет, что побудило к перемене, второе даёт понять, чего хотели добиться."
+      },
+      {
+        "left": {
+          "ro": "În caz de ninsoare, puteți rămâne aici.",
+          "ru": "В случае снегопада вы можете остаться здесь.",
+          "why": "Снегопад обозначает обстоятельство, при котором действует предложение."
+        },
+        "right": {
+          "ro": "Puteți rămâne aici cu condiția să faceți ordine.",
+          "ru": "Вы можете остаться здесь при условии, что наведёте порядок.",
+          "why": "Форма faceți показывает, что выполнить требование должны собеседники."
+        },
+        "why": "Один хозяин предлагает укрытие при непогоде, другой просит гостей взять на себя уборку в обмен на разрешение остаться."
+      }
+    ],
+    "listening": {
+      "title": "Паромная переправа и выездная мастерская",
+      "script": "Bună dimineața, sunt Irina de la biroul de informații din port. Înainte de prima plecare, aș vrea să răspund la câteva întrebări despre noul program al feribotului. În decursul lunii mai am primit treizeci de mesaje de la locuitorii de pe insulă. Aproape toți ne spuneau același lucru. Copiii terminau orele la două, iar ultima cursă spre insulă pleca exact atunci. Chiar dacă alergau până la debarcader, nu mai prindeau vaporul.\nCa urmare a acestor sesizări, am introdus o cursă la ora trei după-amiaza. Am rugat și școala să afișeze orarul la intrare, ca părinții să poată verifica ora de plecare înainte de a porni de acasă. Un tată ne întreabă dacă biletele pentru această cursă se vând numai la ghișeu. Le puteți cumpăra și pe telefon. Vânzarea online începe odată cu deschiderea casei de bilete, la opt dimineața.\nMai avem o întrebare despre biciclete. Le puteți lua la bord cu condiția să le fixați în suporturile de pe punte. Dacă aveți nevoie de ajutor, apelați la un membru al echipajului. În caz de ceață, așteptați anunțul căpitanului în sala de lângă debarcader. De acolo veți putea auzi și ora exactă la care se reiau cursele.",
+      "questions": [
+        {
+          "prompt": "Câte mesaje au trimis locuitorii insulei în luna mai?",
+          "answers": [
+            "treizeci",
+            "30",
+            "treizeci de mesaje",
+            "30 de mesaje"
+          ],
+          "frames": [
+            "Locuitorii au trimis {}.",
+            "Au trimis {}.",
+            "Locuitorii insulei au trimis {}."
+          ],
+          "explanation": "Ирина подводит итог за май. После în decursul lunii mai она называет число сообщений от жителей острова."
+        },
+        {
+          "prompt": "La ce oră pleacă noua cursă de după-amiază? Scrieți ora în cifre, în format de 24 de ore.",
+          "answers": [
+            "15",
+            "15:00",
+            "15.00",
+            "ora 15",
+            "ora 15:00",
+            "ora 15.00",
+            "la 15",
+            "la 15:00",
+            "la 15.00",
+            "la ora 15",
+            "la ora 15:00",
+            "la ora 15.00"
+          ],
+          "explanation": "Новый рейс ввели по обращениям жителей. Он отправляется в три часа дня, то есть в 15 часов. В два заканчиваются уроки.",
+          "format": "short"
+        },
+        {
+          "prompt": "Ce se deschide la ora opt, când începe și vânzarea online?",
+          "answers": [
+            "casa de bilete",
+            "ghișeul",
+            "ghișeul de bilete"
+          ],
+          "frames": [
+            "La ora opt se deschide {}.",
+            "Se deschide {}."
+          ],
+          "explanation": "Оборот odată cu связывает два события. В восемь утра касса открывается для посетителей и одновременно начинается продажа через интернет."
+        },
+        {
+          "prompt": "Ce trebuie să fixeze pasagerii în suporturile de pe punte?",
+          "answers": [
+            "bicicletele",
+            "bicicletele lor",
+            "propriile biciclete"
+          ],
+          "frames": [
+            "Pasagerii trebuie să fixeze {}.",
+            "Trebuie să fixeze {}."
+          ],
+          "explanation": "В части cu condiția să le fixați местоимение le отсылает к велосипедам. Их разрешено брать на борт только при условии, что пассажиры их закрепят."
+        }
+      ],
+      "transferScript": "Mara, mai ai puțin timp să trecem împreună prin programul atelierului de reparații de sâmbătă? La întâlnirea de ieri am promis că le trimit vecinilor un mesaj, dar nu sunt sigur ce să le spun despre locul de întâlnire.\nNe vedem în curtea școlii, Victor. În caz de ploaie, ne mutăm în sala de sport. Am vorbit deja cu directoarea. Ne lasă să folosim sala cu condiția să acoperim podeaua cu folii de protecție. Le aduc eu vineri seara. Tu poți să aduci mesele?\nSigur. Și câte aparate crezi că vom putea repara? În decursul unei singure dimineți, luna trecută, am reparat opt radiouri și două ventilatoare. La prânz încă mai așteptau destui oameni la poartă.\nTocmai de aceea, ca urmare a discuției cu voluntarii, am decis să lucrăm de data asta și după prânz. În plus, am invitat o colegă de la liceul tehnic. Va ține o scurtă lecție ca vecinii să învețe să schimbe singuri bateriile unui radio vechi. Lecția începe odată cu pauza de prânz a primei echipe. Ceilalți vor continua să lucreze la mese.\nAtunci le scriu să vină și cu aparate care încă funcționează, dacă vor doar să învețe ceva. O să precizez că participarea e gratuită și că înscrierile se încheie joi.",
+      "transferQuestions": [
+        {
+          "prompt": "Ce sală pot folosi voluntarii în caz de ploaie?",
+          "answers": [
+            "sala de sport",
+            "sala de sport a școlii"
+          ],
+          "frames": [
+            "Voluntarii pot folosi {}.",
+            "Pot folosi {}."
+          ],
+          "explanation": "В обычную погоду встречаются во дворе школы. Мара называет спортзал сразу после условия în caz de ploaie, когда объясняет запасной план."
+        },
+        {
+          "prompt": "Ce trebuie să acopere organizatorii pentru a putea folosi sala?",
+          "answers": [
+            "podeaua",
+            "podeaua sălii",
+            "podeaua sălii de sport",
+            "pardoseala"
+          ],
+          "frames": [
+            "Organizatorii trebuie să acopere {}.",
+            "Trebuie să acopere {}.",
+            "Trebuie să acopere {} cu folii de protecție."
+          ],
+          "explanation": "Директор разрешает занять зал с оговоркой. Защитной плёнкой организаторы должны закрыть пол, а столы Виктор принесёт отдельно."
+        },
+        {
+          "prompt": "Câte radiouri au reparat voluntarii în dimineața despre care vorbește Victor?",
+          "answers": [
+            "opt",
+            "8",
+            "opt radiouri",
+            "8 radiouri"
+          ],
+          "frames": [
+            "Voluntarii au reparat {}.",
+            "Au reparat {}."
+          ],
+          "explanation": "Виктор подводит итог за одно утро прошлого месяца. Он насчитал восемь радиоприёмников и отдельно упомянул два вентилятора."
+        },
+        {
+          "prompt": "Ce vor învăța vecinii să schimbe singuri la un radio vechi?",
+          "answers": [
+            "bateriile",
+            "bateriile radioului",
+            "bateriile unui radio vechi"
+          ],
+          "frames": [
+            "Vecinii vor învăța să schimbe {}.",
+            "Vor învăța să schimbe {}.",
+            "Vecinii vor învăța să schimbe singuri {}."
+          ],
+          "explanation": "Цель урока выражена словами ca vecinii să învețe. Приглашённая преподавательница покажет, как самостоятельно заменить батарейки в старом радиоприёмнике."
+        }
+      ]
+    },
+    "writing": {
+      "prompt": "Redactați pentru locatari un anunț despre grădina comună. Precizați perioada de probă și momentul deschiderii, explicați ce a determinat schimbarea programului și ce urmăriți prin ea. Formulați separat instrucțiunea pentru zilele cu vânt și condiția de acces la magazie.",
+      "transferPrompt": "Scrieți un mesaj profesorilor care însoțesc elevii la observator. Prezentați bilanțul înscrierilor și momentul începerii vizitei. Explicați motivul împărțirii pe grupe și scopul demonstrației. Deosebiți planul pentru cer înnorat de obligația fiecărui însoțitor.",
+      "targetWords": [
+        180,
+        230
+      ],
+      "plan": [
+        "Rezumați rezultatele perioadei de probă.",
+        "Explicați schimbarea orei de acces.",
+        "Spuneți ce fac locatarii în fiecare situație."
+      ],
+      "transferPlan": [
+        "Anunțați numărul de elevi și ora de întâlnire.",
+        "Justificați organizarea vizitei și rolul demonstrației.",
+        "Precizați alternativa și responsabilitatea profesorilor."
+      ],
+      "sources": [
+        {
+          "title": "Însemnările administratorului",
+          "author": "Redacția cursului · document didactic fictiv",
+          "text": "În cele două săptămâni de probă am primit 18 cereri de acces mai devreme. Din acest motiv, din iulie deschidem grădina la șapte, exact când se deschide și piața. Vrem ca locatarii să poată uda plantele înainte de a pleca la serviciu. Dacă bate vântul tare, strângeți umbrelele și anunțați administratorul. Pentru cheia magaziei trebuie să semnați în registru la fiecare vizită."
+        }
+      ],
+      "transferSources": [
+        {
+          "title": "Nota astronomului de serviciu",
+          "author": "Redacția cursului · document didactic fictiv",
+          "text": "În ultimele trei zile s-au înscris 42 de elevi. Vineri ne întâlnim la ora 19, chiar când se deschide cupola. Pe platformă încap doar 14 vizitatori, așa că am format trei grupe. Vom face o demonstrație înainte de prima observație. Elevii vor învăța astfel să regleze telescopul. Dacă sunt nori, vom folosi simulatorul. Permitem accesul unei grupe doar dacă profesorul prezintă lista elevilor la intrare."
+        }
+      ],
+      "rubric": [
+        {
+          "key": "task",
+          "label": "Объявление для соседей",
+          "description": "Указаны срок пробного режима, число обращений и новое время открытия сада."
+        },
+        {
+          "key": "organisation",
+          "label": "Порядок действий",
+          "description": "Расписание, действия при ветре и получение ключа легко найти в тексте."
+        },
+        {
+          "key": "range",
+          "label": "Причина и замысел",
+          "description": "Просьбы жильцов объясняют решение, а возможность полива до работы передана как цель."
+        },
+        {
+          "key": "accuracy",
+          "label": "Условия доступа",
+          "description": "Открытие сада совпадает с открытием рынка. Обязанность расписаться относится к каждому получению ключа."
+        }
+      ],
+      "transferRubric": [
+        {
+          "key": "task",
+          "label": "Письмо учителям",
+          "description": "Переданы число участников, длительность записи и время встречи при открытии купола."
+        },
+        {
+          "key": "organisation",
+          "label": "План визита",
+          "description": "За сведениями о группах следуют объяснение демонстрации и инструкции для сопровождающих."
+        },
+        {
+          "key": "range",
+          "label": "Связь событий",
+          "description": "Вместимость объясняет деление на группы. В части цели ученики выступают исполнителями действия."
+        },
+        {
+          "key": "accuracy",
+          "label": "Точность оговорки",
+          "description": "При облачности работает симулятор. Учитель в любом случае должен предъявить список для допуска группы."
+        }
+      ]
+    },
+    "speaking": {
+      "prompt": "Вы координируете прокат лодок. За выходные поступило двенадцать жалоб на очереди. Поэтому завтра одновременно с открытием причала в девять заработает вторая касса. Вы хотите, чтобы семьи быстрее получали лодки. При сильном ветре прокат приостанавливают. Лодку выдают только после того, как каждый надел жилет. За две минуты объясните новому сотруднику изменения, обсудите его возражения и договоритесь, кто проверит жилеты.",
+      "followUps": [
+        "Dacă deschidem al doilea ghișeu la zece, mai respectăm programul anunțat?",
+        "Putem promite deja familiilor că vor aștepta mai puțin?",
+        "Eu încasez banii. Cine verifică vestele și ce facem dacă începe să bată vântul puternic?"
+      ],
+      "rubric": [
+        {
+          "key": "task",
+          "label": "Инструктаж",
+          "description": "Сотрудник узнаёт, сколько жалоб поступило за выходные и во сколько начинают работу."
+        },
+        {
+          "key": "interaction",
+          "label": "Договорённость",
+          "description": "В ответ на возражения распределены обязанности и назван ответственный за жилеты."
+        },
+        {
+          "key": "clarity",
+          "label": "Ясность правил",
+          "description": "Слушатель понимает, когда прекращают прокат и что требуется от каждого пассажира."
+        },
+        {
+          "key": "accuracy",
+          "label": "Смысл решения",
+          "description": "Открытие кассы и причала совпадают. Жалобы объясняют решение, сокращение ожидания остаётся целью."
+        }
+      ]
+    },
+    "vocabulary": [
+      {
+        "ro": "în decursul",
+        "ru": "в течение",
+        "note": "Требует родительного падежа."
+      },
+      {
+        "ro": "unei nopți",
+        "ru": "одной ночи",
+        "note": "От o noapte, обратите внимание на изменение основы."
+      },
+      {
+        "ro": "unei ore",
+        "ru": "одного часа",
+        "note": "Родительный от o oră."
+      },
+      {
+        "ro": "unei zile",
+        "ru": "одного дня",
+        "note": "Форма zile обозначает один день после unei."
+      },
+      {
+        "ro": "acestui an",
+        "ru": "этого года",
+        "note": "Падеж обозначен указательным словом."
+      },
+      {
+        "ro": "semestrului",
+        "ru": "семестра",
+        "note": "Родительный от semestrul."
+      },
+      {
+        "ro": "vacanței",
+        "ru": "каникул",
+        "note": "Румынское vacanța стоит в единственном числе."
+      },
+      {
+        "ro": "odată cu",
+        "ru": "одновременно с",
+        "note": "Временное совпадение двух событий."
+      },
+      {
+        "ro": "simultan cu",
+        "ru": "в одно время с",
+        "note": "Также можно сказать concomitent cu."
+      },
+      {
+        "ro": "deschiderea",
+        "ru": "открытие",
+        "note": "Название действия от a deschide."
+      },
+      {
+        "ro": "muzeului",
+        "ru": "музея",
+        "note": "Родительный от muzeul."
+      },
+      {
+        "ro": "sosirea",
+        "ru": "прибытие",
+        "note": "Название действия от a sosi."
+      },
+      {
+        "ro": "echipei",
+        "ru": "команды",
+        "note": "Форма от echipa."
+      },
+      {
+        "ro": "începerea",
+        "ru": "начало",
+        "note": "Название действия от a începe."
+      },
+      {
+        "ro": "spectacolului",
+        "ru": "спектакля",
+        "note": "Форма от spectacolul."
+      },
+      {
+        "ro": "cursurilor",
+        "ru": "занятий",
+        "note": "Родительный множественного числа от cursurile."
+      },
+      {
+        "ro": "intrarea în vigoare",
+        "ru": "вступление в силу",
+        "note": "О законе или новом правиле."
+      },
+      {
+        "ro": "ca urmare a",
+        "ru": "вследствие",
+        "note": "Причину можно также ввести словами drept urmare a."
+      },
+      {
+        "ro": "reclamației",
+        "ru": "жалобы",
+        "note": "Родительный от reclamația."
+      },
+      {
+        "ro": "întârzierilor",
+        "ru": "задержек",
+        "note": "Форма множественного числа от întârzierile."
+      },
+      {
+        "ro": "defecțiunii",
+        "ru": "неисправности",
+        "note": "В конце формы от defecțiunea пишутся две i."
+      },
+      {
+        "ro": "anulării",
+        "ru": "отмены",
+        "note": "Родительный от anularea."
+      },
+      {
+        "ro": "zborului",
+        "ru": "рейса",
+        "note": "Уточняет, что именно отменено."
+      },
+      {
+        "ro": "inundațiilor",
+        "ru": "наводнений",
+        "note": "Множественное число от inundație в родительном."
+      },
+      {
+        "ro": "creșterii",
+        "ru": "роста",
+        "note": "Форма от creșterea."
+      },
+      {
+        "ro": "cererii",
+        "ru": "спроса",
+        "note": "В экономическом контексте cerere означает спрос."
+      },
+      {
+        "ro": "să vadă",
+        "ru": "чтобы он или они увидели",
+        "note": "Третье лицо от a vedea."
+      },
+      {
+        "ro": "să puteți",
+        "ru": "чтобы вы могли",
+        "note": "Второе лицо множественного числа от a putea."
+      },
+      {
+        "ro": "să putem",
+        "ru": "чтобы мы могли",
+        "note": "Первое лицо множественного числа."
+      },
+      {
+        "ro": "să citească",
+        "ru": "чтобы он прочитал",
+        "note": "Форма третьего лица от a citi."
+      },
+      {
+        "ro": "să iei",
+        "ru": "чтобы ты взял",
+        "note": "Второе лицо единственного числа от a lua."
+      },
+      {
+        "ro": "în caz de",
+        "ru": "в случае",
+        "note": "Вводит название возможного события."
+      },
+      {
+        "ro": "ceață",
+        "ru": "туман",
+        "note": "В предупреждении обычно без артикля."
+      },
+      {
+        "ro": "avarie",
+        "ru": "авария, поломка",
+        "note": "Здесь речь о технической неполадке."
+      },
+      {
+        "ro": "egalitate",
+        "ru": "равный счёт",
+        "note": "О результате игры."
+      },
+      {
+        "ro": "anulare",
+        "ru": "отмена",
+        "note": "Например, отмена брони."
+      },
+      {
+        "ro": "cu condiția să",
+        "ru": "при условии, что",
+        "note": "Перед глаголом в сослагательном наклонении."
+      },
+      {
+        "ro": "să închizi",
+        "ru": "чтобы ты закрыл",
+        "note": "Второе лицо от a închide."
+      },
+      {
+        "ro": "să plătești",
+        "ru": "чтобы ты заплатил",
+        "note": "Второе лицо от a plăti."
+      },
+      {
+        "ro": "să returnați",
+        "ru": "чтобы вы вернули",
+        "note": "О возврате имущества."
+      },
+      {
+        "ro": "să terminăm",
+        "ru": "чтобы мы закончили",
+        "note": "Форма для группы с участием говорящего."
+      },
+      {
+        "ro": "să pui",
+        "ru": "чтобы ты надел",
+        "note": "О перчатках, глагол a pune."
+      }
+    ]
+  },
+  {
     "id": "G.B2.13",
     "level": "B2",
     "strand": "syntax",
@@ -19341,7 +21127,8 @@
         "body": [
           "К принятому за факт препятствию добавьте deși или cu toate că и оставьте личный глагол: oferta e bună → Deși oferta e bună, cerem detalii. Для возможного препятствия типична модель chiar dacă с формой времени по смыслу: Chiar dacă va ploua, plecăm.",
           "Если препятствие выражено существительным, после în ciuda нужен генитив — родительный падеж. Для конкретных препятствий подойдёт определённая форма: în ciuda problemelor. Для неопределённых возможна группа с отдельным артиклем: în ciuda unor obstacole. Для costul замените -ul на -ului, получим costului. Для женского единственного обычно используйте основу неопределённого множественного числа: o întârziere / două întârzieri → întârzierii, o oboseală / oboseli → oboselii. Для множественного числа присоедините -lor к форме без артикля: riscuri → riscurilor, obstacole → obstacolelor.",
-          "Totuși («всё же») и în schimb («зато, в свою очередь») могут начинать отдельное предложение. Внутри высказывания используйте подходящую пунктуацию: E greu. Totuși, încercăm. / E greu, dar încercăm. Totuși также может стоять внутри части: Încercăm totuși."
+          "Totuși («всё же») и în schimb («зато, в свою очередь») могут начинать отдельное предложение. Внутри высказывания используйте подходящую пунктуацию: E greu. Totuși, încercăm. / E greu, dar încercăm. Totuși также может стоять внутри части: Încercăm totuși.",
+          "Чтобы назвать сразу два достоинства, поставьте nu numai перед первым и ci și или dar și перед вторым. Проверьте параллельность. Если сначала идёт прилагательное, после второй связки тоже нужно прилагательное. Сочетание nu… ci без numai и și снимает первый признак и оставляет второй."
         ]
       },
       {
@@ -20344,6 +22131,67 @@
         ],
         "explanation": "Кандидатов принимают из любого населённого пункта. В кратком объявлении достаточно indiferent de domiciliu. Форма domiciliului появилась бы после оборота с управлением родительным падежом.",
         "hint": "Место жительства не влияет на допуск. Проверьте связь с существительным."
+      },
+      {
+        "id": "G.B2.13.practice.a245",
+        "objectiveId": "G.B2.13.o3",
+        "familyId": "G.B2.13.practice.a245",
+        "mode": "practice",
+        "practiceRevision": 3,
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Назовите оба достоинства в данном порядке. Впишите всю парную конструкцию «не только… но и» с наречием со значением «только» из двух слогов. Используйте обе опоры без замены слов. Traseul este ___ (scurt · sigur).",
+        "answers": [
+          "nu numai scurt, ci și sigur",
+          "nu numai scurt, dar și sigur"
+        ],
+        "explanation": "Маршрут короткий и безопасный одновременно. Nu numai сохраняет первый признак. После запятой ci și или dar și добавляет к длине ещё один критерий оценки.",
+        "hint": "Оба прилагательных должны относиться к одному маршруту."
+      },
+      {
+        "id": "G.B2.13.control.a245",
+        "objectiveId": "G.B2.13.o3",
+        "familyId": "G.B2.13.control.a245",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Назовите оба достоинства в данном порядке. Впишите всю парную конструкцию «не только… но и» с наречием со значением «только» из двух слогов. Используйте обе опоры без замены слов. Atelierul oferă ___ (materiale · consultanță).",
+        "answers": [
+          "nu numai materiale, ci și consultanță",
+          "nu numai materiale, dar și consultanță"
+        ],
+        "explanation": "В мастерской можно получить материалы и консультацию. Оба существительных зависят от oferă. Слово și во второй половине показывает, что первая услуга остаётся в списке.",
+        "hint": "Проверьте, получит ли клиент и материалы, и совет."
+      },
+      {
+        "id": "G.B2.13.retention.a245",
+        "objectiveId": "G.B2.13.o3",
+        "familyId": "G.B2.13.retention.a245",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Назовите оба достоинства в данном порядке. Впишите всю парную конструкцию «не только… но и» с наречием со значением «только» из двух слогов. Используйте обе опоры без замены слов. Noua metodă este ___ (rapidă · precisă).",
+        "answers": [
+          "nu numai rapidă, ci și precisă",
+          "nu numai rapidă, dar și precisă"
+        ],
+        "explanation": "Метод сочетает быстроту с точностью. Обе характеристики согласованы с metodă. Если оставить только nu и ci, читатель поймёт, что оценку скорости пришлось исправить.",
+        "hint": "Сохраните женский род и положительную оценку скорости."
+      },
+      {
+        "id": "G.B2.13.control.a245-transfer",
+        "objectiveId": "G.B2.13.o3",
+        "familyId": "G.B2.13.control.a245-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Назовите оба достоинства в данном порядке. Впишите всю парную конструкцию «не только… но и» с наречием со значением «только» из двух слогов. Используйте обе опоры без замены слов. Для буклета библиотеки объедините два действия. Biblioteca ___ (împrumută cărți · organizează dezbateri).",
+        "answers": [
+          "nu numai împrumută cărți, ci și organizează dezbateri",
+          "nu numai împrumută cărți, dar și organizează dezbateri"
+        ],
+        "explanation": "Здесь параллельны целые действия с дополнениями. Поставьте первую часть рамки перед împrumută, вторую перед organizează. Тогда к выдаче книг добавятся дискуссии, которые проводит та же библиотека.",
+        "hint": "Определите границы двух глагольных групп."
       }
     ],
     "writing": {
@@ -22093,7 +23941,8 @@
         "title": "С чем важно различать",
         "body": [
           "Область отрицания — часть мысли, которую отрицает nu. В Nu cred că va veni отрицание стоит при cred и снимает утверждение об уверенности в приходе. В Cred că nu va veni говорящий выражает мнение о неприходе.",
-          "В обычном разговоре Nu cred că va veni часто тоже даёт понять, что прихода не ждут. Если важна точность, сравните ещё раз Nu sunt sigur că a refuzat «я не уверен, что она отказалась» и Sunt sigur că nu a refuzat «я уверен, что она не отказалась»."
+          "В обычном разговоре Nu cred că va veni часто тоже даёт понять, что прихода не ждут. Если важна точность, сравните ещё раз Nu sunt sigur că a refuzat «я не уверен, что она отказалась» и Sunt sigur că nu a refuzat «я уверен, что она не отказалась».",
+          "Если собеседник употребил nu cred că и от точности зависит решение, переспросите, сомневается ли он в событии или уверен в обратном. В вопросе к нему замените sunt на ești и поставьте отрицание перед тем глаголом, смысл которого хотите уточнить."
         ]
       },
       {
@@ -22932,6 +24781,69 @@
           "Sunt sigur că nu a sosit coletul.",
           "Nu sunt sigur că a sosit coletul."
         ]
+      },
+      {
+        "id": "G.B2.14.practice.a254",
+        "objectiveId": "G.B2.14.o3",
+        "familyId": "G.B2.14.practice.a254",
+        "mode": "practice",
+        "kind": "choice",
+        "prompt": "Коллега сказал «Nu cred că sala e liberă». Уточните, сомневается ли он в доступности зала или уверен, что зал занят. Выберите вопрос с обеими версиями в этом порядке.",
+        "answers": [
+          "Nu ești sigur că sala e liberă sau ești sigur că sala nu e liberă?"
+        ],
+        "explanation": "В первой части сомнение касается уверенности. Во второй коллега уверен, а отрицание относится к доступности зала.",
+        "hint": "Где зал может оказаться свободным?",
+        "choices": [
+          "Ești sigur că sala nu e liberă sau nu ești sigur că sala e liberă?",
+          "Nu ești sigur că sala e liberă sau ești sigur că sala nu e liberă?",
+          "Nu ești sigur că sala e liberă sau ești sigur că sala e liberă?"
+        ],
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.14.control.a254",
+        "objectiveId": "G.B2.14.o3",
+        "familyId": "G.B2.14.control.a254",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "После «Nu cred că au plătit» спросите сначала об уверенности в неуплате, затем о сомнении в оплате. Сохраните порядок слов и вставьте по одному отрицанию в каждую часть. Запишите весь вопрос. Ești sigur că au plătit sau ești sigur că au plătit?",
+        "answers": [
+          "Ești sigur că nu au plătit sau nu ești sigur că au plătit?",
+          "Ești sigur că n-au plătit sau nu ești sigur că au plătit?"
+        ],
+        "explanation": "Сначала под отрицание попадает оплата, затем уверенность. Перестановка меняет порядок версий и может исказить ответ бухгалтера.",
+        "hint": "Что именно отрицается в первой версии?",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.14.retention.a254",
+        "objectiveId": "G.B2.14.o3",
+        "familyId": "G.B2.14.retention.a254",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "Подруга говорит «Nu cred că trenul oprește aici». Переспросите сначала о сомнении в остановке, потом об уверенности в её отсутствии. Вставьте по одному отрицанию в каждую часть без перестановок. Напишите весь вопрос. Ești sigură că trenul oprește aici sau ești sigură că trenul oprește aici?",
+        "answers": [
+          "Nu ești sigură că trenul oprește aici sau ești sigură că trenul nu oprește aici?"
+        ],
+        "explanation": "В начале вопроса отрицается уверенность подруги. Во второй версии она уверена, что поезд проходит станцию без остановки.",
+        "hint": "При какой версии ещё стоит свериться с расписанием?",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.14.control.a254-transfer",
+        "objectiveId": "G.B2.14.o3",
+        "familyId": "G.B2.14.control.a254-transfer",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "Диспетчер сказал «Nu cred că merge liftul». Для заявки уточните сперва, уверен ли он в неисправности, затем сомневается ли в работе лифта. Вставьте по одному отрицанию в каждую часть без перестановок и запишите весь вопрос. Sunteți sigur că merge liftul sau sunteți sigur că merge liftul?",
+        "answers": [
+          "Sunteți sigur că nu merge liftul sau nu sunteți sigur că merge liftul?"
+        ],
+        "explanation": "В заявке важно различить уверенное сообщение о поломке и отсутствие уверенности в исправности. Вежливое обращение к диспетчеру сохраняется в обеих частях.",
+        "hint": "В какой части отрицание должно относиться к работе механизма?",
+        "sinceSchedulePolicy": 4
       }
     ],
     "writing": {
@@ -23456,7 +25368,8 @@
         "title": "Углубление и проверка понимания",
         "body": [
           "Для чтения полезен prezumtiv — формы, выражающие предположение, например O fi plecat deja. После o fi причастие plecat указывает на предполагаемый отъезд в прошлом, а герундий lucrând — неизменяемая форма с суффиксом -ând — может обозначать предполагаемый процесс сейчас.",
-          "В Până mâine, voi fi terminat будущий срок позволяет прочитать voi fi terminat как действие, завершённое к завтрашнему дню. Такая же цепочка с va fi и причастием может передавать догадку о прошлом: Va fi uitat adresa. При ar fi plecat ищите условие или ссылку на источник: форма может передавать и прошлую альтернативу, и сообщение со слов других."
+          "В Până mâine, voi fi terminat будущий срок позволяет прочитать voi fi terminat как действие, завершённое к завтрашнему дню. Такая же цепочка с va fi и причастием может передавать догадку о прошлом: Va fi uitat adresa. При ar fi plecat ищите условие или ссылку на источник: форма может передавать и прошлую альтернативу, и сообщение со слов других.",
+          "Временное значение этой формы называют viitor anterior. Найдите второе событие в будущем и проверьте, должно ли первое уже завершиться к этому моменту. Если речь о прошлом и говорящий лишь ищет объяснение, это предположение."
         ]
       }
     ],
@@ -23697,6 +25610,16 @@
         "ro": "Unde e Ana? O fi citind în grădină. Dar ziarul de ieri? L-o fi citit deja.",
         "ru": "Где Ана? Наверное, читает в саду. А вчерашняя газета? Наверное, она её уже прочитала.",
         "why": "Citind показывает занятие в момент разговора, а citit относится к предполагаемому результату."
+      },
+      {
+        "ro": "Când vei ajunge mâine, Ana va fi încheiat ședința.",
+        "ru": "Когда ты завтра придёшь, Ана уже закончит совещание.",
+        "why": "Приход ещё впереди. К этому моменту совещание уже завершится."
+      },
+      {
+        "ro": "Ana nu răspunde. Va fi încheiat deja ședința și va fi plecat acasă.",
+        "ru": "Ана не отвечает. Наверное, она уже закончила совещание и ушла домой.",
+        "why": "Говорящий пытается объяснить нынешнее молчание двумя догадками о прошлом."
       }
     ],
     "contrasts": [
@@ -24416,6 +26339,83 @@
         ],
         "explanation": "Прибытие могло уже состояться, поэтому сначала ставим o fi ajuns. Репетиция, вероятно, идёт сейчас, отсюда o fi repetând. Причастие repetat означало бы, что певица уже порепетировала.",
         "hint": "Первая догадка касается результата, вторая относится к текущему занятию."
+      },
+      {
+        "id": "G.B2.15.practice.a130",
+        "objectiveId": "G.B2.15.o1",
+        "familyId": "G.B2.15.practice.a130",
+        "mode": "practice",
+        "kind": "choice",
+        "prompt": "Как прочитать va fi trimis в двух сообщениях по порядку? 1. Până mâine la prânz, Dan va fi trimis dosarul. 2. Dosarul nu mai e aici. Dan îl va fi trimis ieri, dar nu știu sigur.",
+        "answers": [
+          "К сроку уже отправит / вероятно, отправил"
+        ],
+        "explanation": "Завтрашний полдень задаёт будущую границу отправки. Вчерашняя отправка во второй реплике лишь возможное объяснение исчезновения папки.",
+        "hint": "Какая отправка приходится на вчера?",
+        "choices": [
+          "Вероятно, отправил / к сроку уже отправит",
+          "К сроку уже отправит / вероятно, отправил",
+          "К сроку уже отправит / к сроку уже отправит"
+        ],
+        "practiceRevision": 3,
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.15.control.a130",
+        "objectiveId": "G.B2.15.o1",
+        "familyId": "G.B2.15.control.a130",
+        "mode": "control",
+        "kind": "choice",
+        "prompt": "Сопоставьте значения va fi citit. 1. Știe finalul. Va fi citit romanul în vacanța trecută. 2. Când vom discuta vineri, va fi citit deja romanul. Сегодня понедельник, обсуждение впереди.",
+        "answers": [
+          "Догадка о прошлом / завершение к обсуждению"
+        ],
+        "explanation": "Знание финала позволяет предположить чтение на прошлых каникулах. Второе прочтение должно завершиться до предстоящего обсуждения.",
+        "hint": "Как знание финала связано с каникулами?",
+        "choices": [
+          "Догадка о прошлом / завершение к обсуждению",
+          "Завершение к обсуждению / догадка о прошлом",
+          "Догадка о прошлом / догадка о прошлом"
+        ],
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.15.retention.a130",
+        "objectiveId": "G.B2.15.o1",
+        "familyId": "G.B2.15.retention.a130",
+        "mode": "retention",
+        "kind": "choice",
+        "prompt": "Сравните две реплики об урожае. 1. Până la prima ninsoare de luna viitoare, echipa va fi cules toate merele. 2. Pomii sunt goi. Echipa va fi cules merele azi-noapte. Что означает форма в каждом случае?",
+        "answers": [
+          "Завершение к сроку / возможно, собрали ночью"
+        ],
+        "explanation": "Снегопад следующего месяца служит точкой отсчёта для завершённого сбора. Пустые деревья служат косвенным свидетельством ночной работы.",
+        "hint": "Какая реплика объясняет то, что видно сейчас?",
+        "choices": [
+          "Возможно, собрали ночью / завершение к сроку",
+          "Закончат сбор к снегопаду / точно собрали ночью",
+          "Завершение к сроку / возможно, собрали ночью"
+        ],
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.15.control.a130-transfer",
+        "objectiveId": "G.B2.15.o1",
+        "familyId": "G.B2.15.control.a130-transfer",
+        "mode": "control",
+        "kind": "choice",
+        "prompt": "В отчёте о ремонте машины нужна завершённость к завтрашней проверке, в записке нужна догадка о вчерашнем ремонте. Где va fi reparat передаёт эти смыслы по порядку?",
+        "answers": [
+          "Până la verificarea de mâine, va fi reparat mașina. / Mașina merge. O va fi reparat ieri."
+        ],
+        "explanation": "В отчёте проверка задаёт будущий срок. В записке работающая машина позволяет предположить вчерашний ремонт, хотя свидетелей нет.",
+        "hint": "Сначала найдите срок, затем наблюдение, из которого делают вывод.",
+        "choices": [
+          "Mașina merge. O va fi reparat ieri. / Până la verificarea de mâine, va fi reparat mașina.",
+          "Până la verificarea de mâine, va fi reparat mașina. / Mașina merge. O va fi reparat ieri.",
+          "Până la verificarea de mâine, va fi reparat mașina. / Știu sigur că a reparat mașina ieri."
+        ],
+        "sinceSchedulePolicy": 4
       }
     ],
     "writing": {
@@ -28021,7 +30021,8 @@
         "title": "Какой смысл выражаем",
         "body": [
           "Тема — то, о чём вы сообщаете. Фокус — часть высказывания, которую вы особенно выделяете голосом, порядком слов или противопоставлением. В Cartea am citit-o ieri книга может быть темой: о ней уже говорили, теперь сообщаем, когда её прочитали. В Cartea am citit-o, nu articolul фокус падает на книгу в противопоставлении статье.",
-          "Клитика — короткое безударное местоимение, которое примыкает к глагольной группе. В am citit-o форма o повторяет вынесенное вперёд cartea. Такое повторение называют дублированием дополнения."
+          "Клитика — короткое безударное местоимение, которое примыкает к глагольной группе. В am citit-o форма o повторяет вынесенное вперёд cartea. Такое повторение называют дублированием дополнения.",
+          "Если из рассказа неясно, кто выполнил работу лично, назовите исполнителя и добавьте усилитель «сам, сама». Мужчина скажет eu însumi, женщина — eu însămi. О другом человеке скажите el însuși или ea însăși. При имени действуют те же формы третьего лица. Усилитель согласуется с исполнителем, даже если рядом стоит название предмета другого рода."
         ]
       },
       {
@@ -28248,6 +30249,21 @@
         "ro": "Rezultatele le-am comparat.",
         "ru": "Результаты я сравнил.",
         "why": "Вынесенное rezultatele — прямое дополнение. Средний род во множественном числе даёт le перед am."
+      },
+      {
+        "ro": "Eu însumi am reparat ușa.",
+        "ru": "Я сам починил дверь.",
+        "why": "Мужчина берёт работу на себя. Первое лицо задаёт окончание -mi, а род слова ușa здесь роли не играет."
+      },
+      {
+        "ro": "Eu însămi am pictat tabloul.",
+        "ru": "Я сама написала картину.",
+        "why": "Художница подчёркивает своё авторство формой женского рода первого лица."
+      },
+      {
+        "ro": "Ea însăși a ales culorile.",
+        "ru": "Она сама выбрала цвета.",
+        "why": "Здесь о художнице говорит другой человек, поэтому женский род сохраняется, а лицо меняется на третье."
       }
     ],
     "contrasts": [
@@ -28888,6 +30904,63 @@
           "primăria",
           "biblioteca"
         ]
+      },
+      {
+        "id": "G.B2.18.practice.a054",
+        "objectiveId": "G.B2.18.o3",
+        "familyId": "G.B2.18.practice.a054",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Кто собрал шкаф, мастер или хозяин? Хозяин отвечает за себя. Вставьте усилитель. Eu ___ am montat dulapul.",
+        "answers": [
+          "însumi"
+        ],
+        "explanation": "Говорит сам хозяин. При eu нужно первое лицо, а пол говорящего определяет мужскую форму усилителя.",
+        "hint": "От чьего имени звучит ответ?",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.18.control.a054",
+        "objectiveId": "G.B2.18.o3",
+        "familyId": "G.B2.18.control.a054",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "Редактор Dan и переводчица Irina обсуждают текст. Он сверил ссылки, она лично написала примечание. В отчёте замените двусмысленное местоимение именем с усилителем. ___ a scris nota.",
+        "answers": [
+          "Irina însăși"
+        ],
+        "explanation": "Примечание написала переводчица, а редактор проверил ссылки. Имя Irina однозначно указывает на автора. Усилитель при имени женщины стоит в третьем лице женского рода.",
+        "hint": "Отделите автора примечания от того, кто сверял ссылки.",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.18.retention.a054",
+        "objectiveId": "G.B2.18.o3",
+        "familyId": "G.B2.18.retention.a054",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "Вместо двусмысленного «она» назвали одну из двух сестёр. Подчеркните усилителем, что именно Мария лично вела машину. Maria ___ a condus mașina.",
+        "answers": [
+          "însăși"
+        ],
+        "explanation": "Имя устраняет неясность между сёстрами. Усилитель при имени Мария стоит в женском роде третьего лица и выделяет водителя.",
+        "hint": "Какое местоимение можно поставить вместо имени?",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.18.control.a054-transfer",
+        "objectiveId": "G.B2.18.o3",
+        "familyId": "G.B2.18.control.a054-transfer",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "Врачи Radu и Mihai работали в паре. Первый лично осмотрел пациентку, второй записал результаты. Впишите в протокол имя исполнителя с усилителем. ___ a examinat pacienta.",
+        "answers": [
+          "Radu însuși"
+        ],
+        "explanation": "Осмотр проводил Раду. Усилитель относится к названному врачу в третьем лице, пол пациентки на выбор формы не влияет.",
+        "hint": "Отделите исполнителя осмотра от пациента.",
+        "sinceSchedulePolicy": 4
       }
     ],
     "writing": {
@@ -29460,7 +31533,8 @@
         "title": "Какой смысл выражаем",
         "body": [
           "Тезис — позиция, которую вы предлагаете принять. Основание — факт или довод в её пользу. Критерий — признак, по которому оценивают варианты, например цена, время или доступность. Пример показывает, как общее утверждение проявляется в частном случае. Вывод — решение или утверждение, которое следует из основания.",
-          "В Consider că merită să testăm programul тезисом служит предложение испытать программу. Putem începe cu un singur grup даёт основание, если важна возможность провести малый тест. Назовите эту связь прямо, чтобы читатель понял, почему размер группы имеет значение."
+          "В Consider că merită să testăm programul тезисом служит предложение испытать программу. Putem începe cu un singur grup даёт основание, если важна возможность провести малый тест. Назовите эту связь прямо, чтобы читатель понял, почему размер группы имеет значение.",
+          "Сначала решите, где в рассуждении находится основание. Având în vedere că («учитывая, что») вводит факт с личным глаголом. После запятой укажите решение тех, кто учитывает этот факт. Посылка может относиться и к прошлому. В сочетании negocierile au eșuat («переговоры провалились») время задаёт форма au eșuat. Если основание уже названо, начните вывод словом așadar («итак»). Его можно запомнить как сочетание наречия со значением «так» и союза со значением «но», написанное слитно."
         ]
       },
       {
@@ -29484,7 +31558,8 @@
         "title": "С чем важно различать",
         "body": [
           "Чтобы прямо назвать основу аргумента, используйте se bazează pe + существительное, как в argumentul se bazează pe rezultate. Чтобы показать зависимость вывода от критерия, используйте depinde de, как в concluzia depinde de acest criteriu.",
-          "Din punctul meu de vedere отмечает точку зрения. Din experiența mea указывает, откуда взялось суждение. În general описывает общую тенденцию и оставляет место исключениям."
+          "Din punctul meu de vedere отмечает точку зрения. Din experiența mea указывает, откуда взялось суждение. În general описывает общую тенденцию и оставляет место исключениям.",
+          "Drept urmare («как следствие») открывает самостоятельное сообщение о результате. Здесь urmare стоит без артикля. В ca urmare a întârzierii («вследствие опоздания») после a требуется название причины в родительном падеже. Такое начало ещё не сообщает, чем закончилось дело."
         ]
       },
       {
@@ -29657,6 +31732,36 @@
         "ro": "În al doilea rând, estimăm costul.",
         "ru": "Во-вторых, мы оцениваем стоимость.",
         "why": "Выражение вводит второй шаг, когда первый уже назван."
+      },
+      {
+        "ro": "Având în vedere că sala e mică, limităm accesul.",
+        "ru": "Учитывая, что зал маленький, мы ограничиваем вход.",
+        "why": "Размер зала служит посылкой. Организаторы учитывают его, когда решают, сколько гостей впустить."
+      },
+      {
+        "ro": "Având în vedere că prețurile au crescut, refacem bugetul.",
+        "ru": "Учитывая, что цены выросли, мы пересматриваем бюджет.",
+        "why": "После că стоит сообщение об изменении цен. Решение о пересмотре принимает та же группа, которая оценила рост."
+      },
+      {
+        "ro": "Toți au votat pentru. Așadar, propunerea a fost acceptată.",
+        "ru": "Все проголосовали за. Итак, предложение принято.",
+        "why": "Говорящий подводит итог голосованию. Второе предложение сообщает вывод из первого."
+      },
+      {
+        "ro": "Mai avem două zile. Așadar, putem verifica cifrele.",
+        "ru": "У нас ещё два дня. Значит, мы можем проверить цифры.",
+        "why": "Из запаса времени следует возможность проверки. Саму проверку пока никто не подтвердил."
+      },
+      {
+        "ro": "A nins mult. Drept urmare, drumul e blocat.",
+        "ru": "Выпало много снега. В результате дорога перекрыта.",
+        "why": "Снегопад назван отдельно. После связки сразу начинается сообщение о состоянии дороги."
+      },
+      {
+        "ro": "Am ratat trenul. Drept urmare, am pierdut o zi.",
+        "ru": "Мы опоздали на поезд. В итоге мы потеряли день.",
+        "why": "Потерянный день — последствие опоздания. Для именной версии пришлось бы назвать причину заново, например ca urmare a întârzierii."
       }
     ],
     "contrasts": [
@@ -30405,6 +32510,184 @@
           "În rândul tuturor călătorilor de pe linie",
           "În acest grup"
         ]
+      },
+      {
+        "id": "G.B2.19.practice.a197",
+        "objectiveId": "G.B2.19.o1",
+        "familyId": "G.B2.19.practice.a197",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Впишите начало со значением «учитывая, что» на основе выражения a avea în vedere. Используйте герундий и добавьте факт из скобок в данном порядке, согласовав глагол в указанном времени. ___, comandăm porții în plus. (a veni, настоящее · zece invitați)",
+        "answers": [
+          "Având în vedere că vin zece invitați"
+        ],
+        "explanation": "Число гостей объясняет решение заказать дополнительные порции. Având открывает оборот, а că присоединяет факт с глаголом vin. Решение принимают те, кто планирует угощение.",
+        "hint": "Учитывается целое сообщение о гостях."
+      },
+      {
+        "id": "G.B2.19.control.a197",
+        "objectiveId": "G.B2.19.o1",
+        "familyId": "G.B2.19.control.a197",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Впишите начало со значением «учитывая, что» на основе выражения a avea în vedere. Используйте герундий и добавьте факт из скобок в данном порядке, согласовав глагол в указанном времени. ___, alegem alt furnizor. (livrarea · a dura, настоящее · o lună)",
+        "answers": [
+          "Având în vedere că livrarea durează o lună"
+        ],
+        "explanation": "Месячный срок доставки служит основанием для смены поставщика. У livrarea есть своё сказуемое durează, поэтому между вводным оборотом и фактом требуется союз că.",
+        "hint": "Отличите название доставки от сообщения о её продолжительности."
+      },
+      {
+        "id": "G.B2.19.retention.a197",
+        "objectiveId": "G.B2.19.o1",
+        "familyId": "G.B2.19.retention.a197",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Впишите начало со значением «учитывая, что» на основе выражения a avea în vedere. Используйте герундий и добавьте факт из скобок в данном порядке, согласовав глагол в указанном времени. ___, păstrăm versiunea veche. (testele · a eșua, perfect compus)",
+        "answers": [
+          "Având în vedere că testele au eșuat"
+        ],
+        "explanation": "Результаты испытаний уже известны команде. После формы având сохраняется сочетание în vedere. Союз că связывает его с сообщением о неудаче, которое предшествует решению.",
+        "hint": "Сохраните прошедшее время испытаний внутри посылки."
+      },
+      {
+        "id": "G.B2.19.control.a197-transfer",
+        "objectiveId": "G.B2.19.o1",
+        "familyId": "G.B2.19.control.a197-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Впишите начало со значением «учитывая, что» на основе выражения a avea în vedere. Используйте герундий и добавьте факт из скобок в данном порядке, согласовав глагол в указанном времени. В обращении к жителям обоснуйте изменение маршрута. ___, mutăm stația. (podul · a fi, настоящее · în reparație)",
+        "answers": [
+          "Având în vedere că podul este în reparație",
+          "Având în vedere că podul e în reparație"
+        ],
+        "explanation": "Состояние моста известно до решения о переносе остановки. Администрация учитывает это обстоятельство и от своего имени сообщает решение. Поэтому вводный оборот и mutăm относятся к одним и тем же людям.",
+        "hint": "Сначала сообщите факт о мосте, затем оставьте готовое решение."
+      },
+      {
+        "id": "G.B2.19.practice.a213",
+        "objectiveId": "G.B2.19.o2",
+        "familyId": "G.B2.19.practice.a213",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Подведите итог подсчёта. Выберите между de exemplu и așadar. Впишите связку, запятую и «у нас сейчас есть» от a avea без местоимения. Din cinci proiecte, două au fost retrase. ___ trei proiecte.",
+        "answers": [
+          "Așadar, avem acum",
+          "Așadar, acum avem"
+        ],
+        "explanation": "Ведущий пересчитывает заявки после отзыва двух проектов из пяти. Așadar связывает вывод с изменением списка. Наречие acum относится к новой ситуации, в которой осталось три проекта.",
+        "hint": "Начните вторую реплику со значения «итак»."
+      },
+      {
+        "id": "G.B2.19.control.a213",
+        "objectiveId": "G.B2.19.o2",
+        "familyId": "G.B2.19.control.a213",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Какая связка подходит председателю собрания, de exemplu или așadar? Допишите её с запятой и передайте «мы можем перейти» от a putea и a trece без местоимения. Nu există obiecții. ___ la vot.",
+        "answers": [
+          "Așadar, putem trece",
+          "Așadar, putem să trecem"
+        ],
+        "explanation": "Отсутствие возражений даёт возможность перейти к голосованию. Слитное așadar вводит вывод председателя. Сочетание putem trece показывает, что следующий шаг пока только возможен.",
+        "hint": "Свяжите отсутствие возражений с возможностью действовать."
+      },
+      {
+        "id": "G.B2.19.retention.a213",
+        "objectiveId": "G.B2.19.o2",
+        "familyId": "G.B2.19.retention.a213",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "В двух заметках распределите așadar и de exemplu по одному разу. Впишите только маркеры через косую черту.\nUnele obiecte pot fi refolosite. ___, un borcan poate deveni o vază.\nToate locurile au fost vândute. ___, nu mai putem cumpăra bilete.",
+        "answers": [
+          "De exemplu / Așadar",
+          "De exemplu/Așadar",
+          "De exemplu, Așadar"
+        ],
+        "explanation": "В первой заметке банка, ставшая вазой, иллюстрирует общее утверждение о повторном использовании вещей. Конкретный случай вводит de exemplu. Во второй заметке из продажи всех мест следует невозможность купить билеты. Этот вывод отмечаем словом așadar.",
+        "hint": "В какой заметке частный случай поясняет общее правило?"
+      },
+      {
+        "id": "G.B2.19.control.a213-transfer",
+        "objectiveId": "G.B2.19.o2",
+        "familyId": "G.B2.19.control.a213-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Ведущий заканчивает прогноз. Выберите между de exemplu и așadar, поставьте запятую и добавьте «мы ожидаем» от a se aștepta с нужным предлогом без подлежащего. Temperatura va coborî sub zero. ___ îngheț.",
+        "answers": [
+          "Așadar, ne așteptăm la"
+        ],
+        "explanation": "Прогноз температуры позволяет ожидать заморозков. Ведущий делает вывод о будущем, сохраняя значение ожидания в ne așteptăm la. Маркер итога отделяется от этих слов паузой.",
+        "hint": "Ожидание заморозков следует из прогноза температуры."
+      },
+      {
+        "id": "G.B2.19.practice.a215",
+        "objectiveId": "G.B2.19.o2",
+        "familyId": "G.B2.19.practice.a215",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "После сообщения об аварии укажите действие диспетчеров. Выберите между de exemplu и drept urmare. Добавьте запятую и «мы отключили» от a opri без подлежащего. A avut loc o avarie. ___ apa.",
+        "answers": [
+          "Drept urmare, am oprit"
+        ],
+        "explanation": "Авария послужила причиной отключения воды. Диспетчеры сообщают о результате через drept urmare. Действие уже завершилось, поэтому употребляем am oprit.",
+        "hint": "Причина уже названа. Перейдите к действию."
+      },
+      {
+        "id": "G.B2.19.control.a215",
+        "objectiveId": "G.B2.19.o2",
+        "familyId": "G.B2.19.control.a215",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "В сельскохозяйственной сводке выберите между drept urmare и spre exemplu. Впишите связку, запятую и «фермеры собрали» от fermier и a recolta в perfect compus. A fost secetă. ___ mai puțin grâu.",
+        "answers": [
+          "Drept urmare, fermierii au recoltat"
+        ],
+        "explanation": "Сокращение урожая стало следствием засухи. Связка drept urmare вводит этот результат. Несколько фермеров обозначены определённой формой fermierii, поэтому перед причастием recoltat ставим au.",
+        "hint": "Следующая группа называет земледельцев, которые собрали урожай."
+      },
+      {
+        "id": "G.B2.19.retention.a215",
+        "objectiveId": "G.B2.19.o2",
+        "familyId": "G.B2.19.retention.a215",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Для двух коротких сообщений распределите de exemplu и drept urmare по одному разу. Впишите только маркеры через косую черту.\nPodul este închis. ___, autobuzul trebuie să ocolească zona.\nOrașul oferă mai multe servicii gratuite. ___, elevii pot împrumuta biciclete.",
+        "answers": [
+          "Drept urmare / De exemplu",
+          "Drept urmare/De exemplu",
+          "Drept urmare, De exemplu"
+        ],
+        "explanation": "Автобус вынужден ехать в объезд из-за закрытого моста. Этот результат вводит drept urmare. Прокат велосипедов для школьников является частным случаем бесплатной городской услуги. Для пояснения через отдельный пример подходит de exemplu.",
+        "hint": "Где второе сообщение описывает вынужденное действие?"
+      },
+      {
+        "id": "G.B2.19.control.a215-transfer",
+        "objectiveId": "G.B2.19.o2",
+        "familyId": "G.B2.19.control.a215-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "В годовом отчёте выберите формулу de exemplu или drept urmare. Допишите запятую и «производство выросло» от producție и a crește в perfect compus. Am investit în utilaje. ___ cu 20%.",
+        "answers": [
+          "Drept urmare, producția a crescut"
+        ],
+        "explanation": "Рост производства в отчёте представлен как следствие вложений в оборудование. Оборот drept urmare вводит результат. У слова producția единственное число, поэтому в сложном прошедшем перед crescut нужна форма a.",
+        "hint": "Рост производства должен стать отдельным сообщением."
       }
     ],
     "writing": {
@@ -31017,6 +33300,21 @@
       {
         "ro": "timp de așteptare",
         "ru": "время ожидания"
+      },
+      {
+        "ro": "fermierii",
+        "ru": "фермеры",
+        "note": "Определённая форма множественного числа от fermier."
+      },
+      {
+        "ro": "a recoltat",
+        "ru": "собрал урожай",
+        "note": "Форма для одного человека. Для нескольких меняется вспомогательный глагол."
+      },
+      {
+        "ro": "producția",
+        "ru": "производство, объём выпуска",
+        "note": "Определённая форма от producție."
       }
     ]
   },
@@ -31071,7 +33369,8 @@
         "title": "Как устроена форма",
         "body": [
           "Соберите признание из Este adevărat că, Admit că или Recunosc că и целой мысли с глаголом. Для согласия с человеком или замечанием используйте sunt de acord cu. Тему признания можно назвать через în privința и форму со значением «чего?», как в Aveți dreptate în privința costului.",
-          "Чтобы исправить предмет разногласия, поставьте nu перед глаголом, назовите исключаемый предмет и добавьте ci перед точной заменой. В Nu contest scopul, ci metoda предмет спора — метод. Чтобы учесть оба пункта, подойдёт Nu doar scopul contează, ci și metoda."
+          "Чтобы исправить предмет разногласия, поставьте nu перед глаголом, назовите исключаемый предмет и добавьте ci перед точной заменой. В Nu contest scopul, ci metoda предмет спора — метод. Чтобы учесть оба пункта, подойдёт Nu doar scopul contează, ci și metoda.",
+          "Чтобы взвесить два довода в одной фразе, откройте первый словами pe de o parte, второй словами pe de altă parte. После каждой части рамки сделайте паузу. В первом обороте есть o, во втором перед parte стоит altă. Для симметрии сравните два свойства одного решения. При смене предмета оценки проверьте род прилагательного. Сравните un orar rigid («жёсткое расписание») и o regulă rigidă («жёсткое правило»), un motor zgomotos («шумный мотор») и o sală zgomotoasă («шумный зал»)."
         ]
       },
       {
@@ -31079,7 +33378,8 @@
         "title": "Как выбирать в речи",
         "body": [
           "Totuși и cu toate acestea помогают показать, что после признанной трудности остаётся возможность действовать. Пара pe de o parte и pe de altă parte позволяет сопоставить два соображения. Часто это разные критерии, например время и цена.",
-          "În schimb выделяет то, что получаем взамен или чем один вариант отличается от другого. Если важна зависимость решения от нового факта, используйте dacă. Например, Putem revizui decizia dacă apar date noi привязывает пересмотр к появлению данных."
+          "În schimb выделяет то, что получаем взамен или чем один вариант отличается от другого. Если важна зависимость решения от нового факта, используйте dacă. Например, Putem revizui decizia dacă apar date noi привязывает пересмотр к появлению данных.",
+          "În măsura în care («в той мере, в какой») задаёт предел согласия или действия. Спросите, какая часть предложения подходит и от чего зависит эта доля. Если достаточно простого «да или нет», условие можно ввести через dacă. В обороте степени предлог în появляется дважды, перед существительным и перед care. Если критерием служит защита прав, спросите, кто их защищает. Форма protejează («защищает» или «защищают») подходит для обоих чисел третьего лица."
         ]
       },
       {
@@ -31260,6 +33560,26 @@
         "ro": "Răspunsul depinde de impactul estimat.",
         "ru": "Ответ зависит от оценки воздействия.",
         "why": "Depinde de связывает выбор ответа с величиной предварительно оценённого эффекта."
+      },
+      {
+        "ro": "Accept planul în măsura în care îmi respectă prioritățile.",
+        "ru": "Я принимаю план в той мере, в какой он учитывает мои приоритеты.",
+        "why": "Согласие распространяется только на подходящие пункты плана. Оборот показывает границу поддержки."
+      },
+      {
+        "ro": "Plătim lucrările în măsura în care sunt finalizate.",
+        "ru": "Мы оплачиваем работы в той мере, в какой они завершены.",
+        "why": "Объём оплаты зависит от доли законченных работ. Здесь важна степень готовности."
+      },
+      {
+        "ro": "Pe de o parte, trenul e comod, pe de altă parte, circulă rar.",
+        "ru": "С одной стороны, поезд удобный, с другой стороны, ходит редко.",
+        "why": "Один вид транспорта оценивают по удобству и по частоте рейсов. Каждая оценка получает свою часть рамки."
+      },
+      {
+        "ro": "Pe de o parte, oferta e atractivă, pe de altă parte, riscul e mare.",
+        "ru": "С одной стороны, предложение привлекательно, с другой стороны, риск велик.",
+        "why": "Оборот с o вводит достоинство, а оборот с altă возвращает внимание к риску той же сделки."
       }
     ],
     "contrasts": [
@@ -31948,6 +34268,120 @@
         ],
         "explanation": "Am accepta обозначает возможное согласие. После dacă форма ați reduce связывает пересмотр решения с действием собеседника. Вспомогательный глагол согласован с вежливым адресатом.",
         "hint": "Покажите, при каком условии предложение примут."
+      },
+      {
+        "id": "G.B2.20.practice.a209",
+        "objectiveId": "G.B2.20.o3",
+        "familyId": "G.B2.20.practice.a209",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Ограничьте утверждение по степени. Впишите весь оборот «в той мере, в какой» с существительным măsură и продолжение из скобок в указанном порядке. Согласуйте глагол в настоящем времени. Susțin reforma ___ autonomia locală. (a proteja)",
+        "answers": [
+          "în măsura în care protejează"
+        ],
+        "explanation": "Поддержка касается той части реформы, которая защищает местную автономию. У măsură появляется определённый артикль. Перед относительным местоимением предлог нужно поставить ещё раз.",
+        "hint": "Ограничьте объём поддержки, сохранив оба предлога."
+      },
+      {
+        "id": "G.B2.20.control.a209",
+        "objectiveId": "G.B2.20.o3",
+        "familyId": "G.B2.20.control.a209",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Ограничьте утверждение по степени. Впишите весь оборот «в той мере, в какой» с существительным măsură и продолжение из скобок в указанном порядке. Согласуйте глагол в настоящем времени. Folosim datele ___ relevante. (acestea · a fi)",
+        "answers": [
+          "în măsura în care acestea sunt"
+        ],
+        "explanation": "Применимость данных зависит от их значимости для задачи. În măsura în care допускает, что подойдёт лишь часть материала. Местоимение acestea отсылает к datele.",
+        "hint": "Данные могут подходить для задачи лишь частично."
+      },
+      {
+        "id": "G.B2.20.retention.a209",
+        "objectiveId": "G.B2.20.o3",
+        "familyId": "G.B2.20.retention.a209",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Ограничьте утверждение по степени. Впишите весь оборот «в той мере, в какой» с существительным măsură и продолжение из скобок в указанном порядке. Согласуйте глагол в настоящем времени. Concluzia este valabilă ___ situații similare. (a analiza, мы, без местоимения)",
+        "answers": [
+          "în măsura în care analizăm"
+        ],
+        "explanation": "Граница применимости вывода определяется сходством ситуаций. Оборот степени связывает оценку valabilă с тем, насколько сравнимы случаи, которые мы анализируем.",
+        "hint": "Определите, чем ограничено действие вывода."
+      },
+      {
+        "id": "G.B2.20.control.a209-transfer",
+        "objectiveId": "G.B2.20.o3",
+        "familyId": "G.B2.20.control.a209-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Ограничьте утверждение по степени. Впишите весь оборот «в той мере, в какой» с существительным măsură и продолжение из скобок в указанном порядке. Согласуйте глагол в настоящем времени. В условиях гранта привяжите размер возмещения к подтверждённой доле затрат. Rambursăm cheltuielile ___ prin facturi. (a fi · justificate)",
+        "answers": [
+          "în măsura în care sunt justificate"
+        ],
+        "explanation": "Возмещение распространяется на документально подтверждённую часть расходов. Оборот со словом măsura позволяет выразить эту долю. Justificate согласуется с существительным cheltuielile во множественном числе.",
+        "hint": "Передайте зависимость суммы от объёма подтверждений."
+      },
+      {
+        "id": "G.B2.20.practice.a269",
+        "objectiveId": "G.B2.20.o2",
+        "familyId": "G.B2.20.practice.a269",
+        "mode": "practice",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Сопоставьте два критерия в одной фразе. Впишите обе полные связки «с одной стороны… с другой стороны» со словом parte и обе оценки в данном порядке. Согласуйте прилагательное в скобках и уберите внутренние скобки. Отделите связки и части фразы запятыми. О квартире. ___. (apartamentul e luminos / strada e (zgomotos))",
+        "answers": [
+          "Pe de o parte, apartamentul e luminos, pe de altă parte, strada e zgomotoasă."
+        ],
+        "explanation": "При выборе квартиры сопоставлены освещённость и шум. Первая часть рамки открывает довод в пользу квартиры, вторая вводит недостаток места, где она находится.",
+        "hint": "Сохраните обе точки зрения на жильё."
+      },
+      {
+        "id": "G.B2.20.control.a269",
+        "objectiveId": "G.B2.20.o2",
+        "familyId": "G.B2.20.control.a269",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Сопоставьте два критерия в одной фразе. Впишите обе полные связки «с одной стороны… с другой стороны» со словом parte и обе оценки в данном порядке. Согласуйте прилагательное в скобках и уберите внутренние скобки. Отделите связки и части фразы запятыми. О вакансии. ___. (salariul e bun / programul e (rigidă))",
+        "answers": [
+          "Pe de o parte, salariul e bun, pe de altă parte, programul e rigid."
+        ],
+        "explanation": "Условия работы оценивают по зарплате и графику. Начальный оборот с o создаёт ожидание второго довода. Оборот с altă вводит ограничение, важное при выборе вакансии.",
+        "hint": "Обрамите и довод за вакансию, и возражение."
+      },
+      {
+        "id": "G.B2.20.retention.a269",
+        "objectiveId": "G.B2.20.o2",
+        "familyId": "G.B2.20.retention.a269",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Сопоставьте два критерия в одной фразе. Впишите обе полные связки «с одной стороны… с другой стороны» со словом parte и обе оценки в данном порядке. Согласуйте прилагательное в скобках и уберите внутренние скобки. Отделите связки и части фразы запятыми. О курсе. ___. (cursul e gratuit / locurile sunt (limitat))",
+        "answers": [
+          "Pe de o parte, cursul e gratuit, pe de altă parte, locurile sunt limitate."
+        ],
+        "explanation": "Бесплатность курса выгодна участникам, но мест может не хватить. Полная пара с parte ставит стоимость и доступность мест в одинаковую позицию при обсуждении.",
+        "hint": "Сначала оцените цену, потом возможность попасть на курс."
+      },
+      {
+        "id": "G.B2.20.control.a269-transfer",
+        "objectiveId": "G.B2.20.o2",
+        "familyId": "G.B2.20.control.a269-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "gap",
+        "prompt": "Сопоставьте два критерия в одной фразе. Впишите обе полные связки «с одной стороны… с другой стороны» со словом parte и обе оценки в данном порядке. Согласуйте прилагательное в скобках и уберите внутренние скобки. Отделите связки и части фразы запятыми. В обзоре техники. ___. (camera e (ușor) / bateria ține puțin)",
+        "answers": [
+          "Pe de o parte, camera e ușoară, pe de altă parte, bateria ține puțin."
+        ],
+        "explanation": "В обзоре сопоставляют удобство переноски и время работы. Начало pe de o parte готовит читателя к смене критерия. Вторая связка вводит оценку батареи.",
+        "hint": "Отведите каждому критерию отдельную часть одной фразы."
       }
     ],
     "writing": {
@@ -32588,7 +35022,8 @@
         "title": "Границы и регистр",
         "body": [
           "Нейтральное Bună ziua и вежливое dumneavoastră подходят для первого контакта и без торжественных формул. Dorești возможно и в близком общении, а Vreau в обычном сообщении о своём намерении бывает уместно. Aș dori годится и для разговора, например при заказе.",
-          "Dumneata сочетает оттенок почтительности с меньшей дистанцией, меняющейся по среде и поколению, и требует формы единственного числа: Dumneata ce crezi? При первом деловом контакте выбирайте dumneavoastră. Dânsul и dânsa говорят о третьем лице. В некоторых регионах они близки к обычным el и ea, в других воспринимаются как более почтительные."
+          "Dumneata сочетает оттенок почтительности с меньшей дистанцией, меняющейся по среде и поколению, и требует формы единственного числа: Dumneata ce crezi? При первом деловом контакте выбирайте dumneavoastră. Dânsul и dânsa говорят о третьем лице. В некоторых регионах они близки к обычным el и ea, в других воспринимаются как более почтительные.",
+          "В официальной просьбе различайте адресата и человека, о котором говорите с уважением. Для третьего лица есть однозначно почтительные dumnealui «он» и dumneaei «она». У dânsul и dânsa оттенок зависит от местного употребления. Обращаясь к самому собеседнику, выбирайте второе лицо."
         ]
       },
       {
@@ -32814,6 +35249,16 @@
         "ro": "Vă mulțumesc anticipat.",
         "ru": "Заранее благодарю вас.",
         "why": "Anticipat уместно, если нужное действие адресата ещё предстоит."
+      },
+      {
+        "ro": "La noi se spune „Dânsul decide”. Vă rog să întrebați dacă dumnealui acceptă.",
+        "ru": "У нас говорят «Он решает». Прошу вас спросить, согласен ли он.",
+        "why": "Местное dânsul может быть нейтральным. В просьбе întrebați относится к собеседнику, а почтительное dumnealui — к мужчине, который решает."
+      },
+      {
+        "ro": "Dânsa conduce școala. Vă rog să verificați dacă dumneaei este aici.",
+        "ru": "Она руководит школой. Прошу вас проверить, здесь ли она.",
+        "why": "В первом предложении оттенок dânsa зависит от региона. В просьбе о директоре говорят подчёркнуто уважительно в третьем лице."
       }
     ],
     "contrasts": [
@@ -33452,6 +35897,63 @@
         ],
         "explanation": "Aș dori образует условную форму от первого лица единственного числа и звучит мягче прямого Vreau. После aș стоит dori, а названные сведения остаются целью просьбы.",
         "hint": "Смягчите желание от первого лица, используя a dori без начального a."
+      },
+      {
+        "id": "G.B2.21.practice.a103-a104",
+        "objectiveId": "G.B2.21.o3",
+        "familyId": "G.B2.21.practice.a103-a104",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "В местной речи «он» звучит как парная форма к dânsa. В приёмной о том же мужчине говорят однозначно почтительно. Впишите оба местоимения через пробел. ___ a sunat. Vă rog să aflați dacă ___ revine.",
+        "answers": [
+          "Dânsul dumnealui"
+        ],
+        "explanation": "Первое местоимение составляет мужскую пару к местной женской форме. Во второй фразе просят собеседника узнать о возвращении третьего лица.",
+        "hint": "Кто звонил и к кому обращена просьба?",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.21.control.a103-a104",
+        "objectiveId": "G.B2.21.o3",
+        "familyId": "G.B2.21.control.a103-a104",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "Здесь dânsul означает обычное «он». Впишите местную пару «она», затем оформите вежливую просьбу к секретарю от a preciza и назовите подписавшую женщину почтительным местоимением. Ответы через пробел. ___ semnează. Vă rog ___ dacă ___ a primit actul.",
+        "answers": [
+          "Dânsa să precizați dumneaei"
+        ],
+        "explanation": "Dânsa здесь служит местной парой к dânsul. После vă rog следует să с глаголом во втором лице множественного числа. К секретарю обращаются напрямую, а о подписавшей документ женщине говорят уважительно в третьем лице.",
+        "hint": "Отделите секретаря от женщины, подписывающей документ.",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.21.retention.a103-a104",
+        "objectiveId": "G.B2.21.o3",
+        "familyId": "G.B2.21.retention.a103-a104",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "В приёмной вежливо попросите сотрудника спросить о приезде профессора. Используйте a întreba и почтительное «он». В реплике соседа употребите мужскую пару к местному dânsa. Ответы через пробел. Vă rog ___ când vine ___. ___ spune că vine joi.",
+        "answers": [
+          "să întrebați dumnealui dânsul"
+        ],
+        "explanation": "Просьбу к сотруднику оформляем через să întrebați. В приёмной о профессоре говорят подчёркнуто почтительно. Сосед выбирает местную форму мужского рода, которая в его речи нейтральна.",
+        "hint": "В какой из двух реплик почтительность выражена однозначно?",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.21.control.a103-a104-transfer",
+        "objectiveId": "G.B2.21.o3",
+        "familyId": "G.B2.21.control.a103-a104-transfer",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "На радио местное «он» передают словом dânsul. Восстановите парное «она» о солистке, затем почтительное «она» в просьбе к организатору. Впишите через пробел оба местоимения и между ними глагол a confirma в форме для вежливой просьбы к организатору. ___ cântă azi. Vă rog să ___ dacă ___ va participa și mâine.",
+        "answers": [
+          "Dânsa confirmați dumneaei"
+        ],
+        "explanation": "Радиоведущий пользуется местной парой третьего лица. В просьбе организатору глагол confirmați адресован ему, а почтительное местоимение обозначает солистку.",
+        "hint": "Солистка участвует в разговоре или о ней говорят?",
+        "sinceSchedulePolicy": 4
       }
     ],
     "writing": {
@@ -33981,7 +36483,10 @@
         "title": "Как выбирать в речи",
         "body": [
           "Смягчение — способ уменьшить категоричность просьбы или предложения, сохранив понятное действие. После Ați putea возможны две конструкции: Ați putea preciza sensul? и Ați putea să precizați sensul? В первой используется инфинитив без a, во второй — să и глагол в форме для «вы». В Poate ar fi bine să verificăm используется conjunctiv, зависимая форма с să. Для noi у a verifica форма verificăm, для вежливого обращения Vă rog подходит să clarificați.",
-          "Условное наклонение выражает действие как возможное или желательное и может смягчать просьбу. В Ați putea вспомогательное ați относится к вежливому «вы» или группе. В Aș prefera вспомогательное aș указывает на «я», а следующее să confirmăm — на действие группы, в которую входит говорящий."
+          "Условное наклонение выражает действие как возможное или желательное и может смягчать просьбу. В Ați putea вспомогательное ați относится к вежливому «вы» или группе. В Aș prefera вспомогательное aș указывает на «я», а следующее să confirmăm — на действие группы, в которую входит говорящий.",
+          "В объявлении поставьте doar или numai непосредственно перед тем, что ограничиваете. Чтобы проверить смысл, назовите исключённую альтернативу. Если исключены другие дни, выделите день. Если исключены другие участники, выделите группу людей.",
+          "Похвала после неудачи может быть ироничной, но собеседник мог оценить другую деталь. Сформулируйте возможный смысл как вопрос. Если реплика похожа на намёк, предложите конкретное действие и дайте человеку возможность отказаться.",
+          "В дружеской беседе Glumești? означает «Ты шутишь?». В деловой обстановке такой вопрос может обидеть. Если проблема в размере текста, вместо оценки тона предложите действие. Сравните măresc «увеличиваю» и micșorez «уменьшаю»."
         ]
       },
       {
@@ -34166,6 +36671,21 @@
         "ro": "Aș prefera să confirmăm în scris.",
         "ru": "Я предпочёл бы, чтобы мы подтвердили письменно.",
         "why": "Prefera передаёт значение предпочтения, а aș указывает на первое лицо единственного числа условного наклонения. Confirmăm оставляет подтверждение за группой."
+      },
+      {
+        "ro": "Numai studenții intră gratuit.",
+        "ru": "Бесплатно входят только студенты.",
+        "why": "Ограничен круг посетителей с правом бесплатного входа. Для остальных вход может быть платным."
+      },
+      {
+        "ro": "— Ce liniște! — Spui asta ironic sau chiar e liniște?",
+        "ru": "— Какая тишина! — Ты говоришь это с иронией или и правда тихо?",
+        "why": "Вопрос оставляет открытыми обе трактовки восклицания."
+      },
+      {
+        "ro": "— E cam întuneric. — Vrei să aprind lumina?",
+        "ru": "— Темновато. — Хочешь, я включу свет?",
+        "why": "Наблюдение могло быть просьбой. Собеседник проверяет догадку, предлагая помощь."
       }
     ],
     "contrasts": [
@@ -34818,6 +37338,124 @@
           "ziua",
           "tipul activității"
         ]
+      },
+      {
+        "id": "G.B2.22.practice.a162",
+        "objectiveId": "G.B2.22.o3",
+        "familyId": "G.B2.22.practice.a162",
+        "mode": "practice",
+        "sinceSchedulePolicy": 4,
+        "practiceRevision": 2,
+        "kind": "transform",
+        "prompt": "В объявление «Marți primim cereri» вставьте перед нужным словом doar или numai. В другие дни заявления не принимают. Сохраните порядок исходных слов и напишите всё предложение.",
+        "answers": [
+          "Doar marți primim cereri",
+          "Numai marți primim cereri"
+        ],
+        "explanation": "Исключены остальные дни недели. Поэтому ограничитель стоит перед marți. Позиция перед cereri означала бы, что принимают лишь заявления, и ничего не говорила бы о других днях.",
+        "hint": "Определите, что исключили из расписания."
+      },
+      {
+        "id": "G.B2.22.control.a162",
+        "objectiveId": "G.B2.22.o3",
+        "familyId": "G.B2.22.control.a162",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Объявление «Doar vineri vindem bilete» ошибочно исключает другие дни. В пятницу продают билеты, но не абонементы. Переставьте ограничитель непосредственно к нужному слову, сохранив остальной порядок. Допустима замена на numai. Напишите объявление целиком.",
+        "answers": [
+          "Vineri vindem doar bilete",
+          "Vineri vindem numai bilete"
+        ],
+        "explanation": "В новой версии билеты противопоставлены абонементам. Doar перед bilete ограничивает ассортимент пятницы. В исходной позиции перед vineri то же слово ограничивало дни продажи билетов.",
+        "hint": "Какой товар остался в продаже?"
+      },
+      {
+        "id": "G.B2.22.retention.a162",
+        "objectiveId": "G.B2.22.o3",
+        "familyId": "G.B2.22.retention.a162",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Исправьте «Elevii vizitează numai muzeul». Музей посещают ученики, а родители ждут снаружи. Ограничьте группу посетителей, сохранив порядок остальных слов. Напишите фразу целиком с numai или doar.",
+        "answers": [
+          "Numai elevii vizitează muzeul",
+          "Doar elevii vizitează muzeul"
+        ],
+        "explanation": "Родители и ученики различаются как участники экскурсии. Ограничитель перед elevii выделяет посетителей. Поставленный перед muzeul, он исключал бы другие объекты экскурсии, например парк.",
+        "hint": "Сопоставьте тех, кто вошёл, и тех, кто остался снаружи."
+      },
+      {
+        "id": "G.B2.22.control.a162-transfer",
+        "objectiveId": "G.B2.22.o3",
+        "familyId": "G.B2.22.control.a162-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Редактор поясняет «Astăzi citim textul». Сегодня текст читаем, обсуждение будет завтра. Вставьте doar или numai прямо перед действием, которое выполняем сегодня. Сохраните порядок и запишите всю фразу.",
+        "answers": [
+          "Astăzi doar citim textul",
+          "Astăzi numai citim textul"
+        ],
+        "explanation": "Сегодняшняя работа ограничена чтением. Перед citim частица отделяет его от обсуждения. Если поставить её перед textul, получится ограничение по материалу, хотя редактор говорит об этапах работы.",
+        "hint": "Что именно откладывают до завтра?"
+      },
+      {
+        "id": "G.B2.22.practice.a268",
+        "objectiveId": "G.B2.22.o1",
+        "familyId": "G.B2.22.practice.a268",
+        "mode": "practice",
+        "sinceSchedulePolicy": 4,
+        "practiceRevision": 2,
+        "kind": "transform",
+        "prompt": "На приёме гость смотрит на открытую дверь и говорит «E cam frig». Уточните, хочет ли он, чтобы вы устранили сквозняк. Составьте вопрос на вы из ușa, să, vreți, închid или deschid. Без личных местоимений, дополнение в конце.",
+        "answers": [
+          "Vreți să închid ușa?"
+        ],
+        "explanation": "Гость мог просто поделиться ощущением. Вопрос Vreți să închid ușa? проверяет возможную просьбу. Закрытая дверь устранит сквозняк, а форма închid показывает, что действие предлагаете выполнить вы.",
+        "hint": "Дверь уже открыта. Какое действие может помочь гостю?"
+      },
+      {
+        "id": "G.B2.22.control.a268",
+        "objectiveId": "G.B2.22.o1",
+        "familyId": "G.B2.22.control.a268",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "После часового ожидания друг пишет «Ce repede!». Проверьте обе трактовки вопросом на ты. Сначала спросите, шутит ли он (a glumi), затем через sau — действительно ли всё прошло быстро (chiar, a merge в perfect compus, repede). Без местоимений, chiar перед глаголом.",
+        "answers": [
+          "Glumești sau chiar a mers repede?"
+        ],
+        "explanation": "Восклицание после долгого ожидания похоже на иронию. Glumești оставляет её предположением, а вторая часть допускает, что сама процедура прошла быстро. Союз sau даёт другу выбор между трактовками.",
+        "hint": "Разделите время в очереди и длительность самой процедуры."
+      },
+      {
+        "id": "G.B2.22.retention.a268",
+        "objectiveId": "G.B2.22.o1",
+        "familyId": "G.B2.22.retention.a268",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "После неудачной репетиции коллега говорит «Excelent!». Спросите на ты, говорит ли он это всерьёз или иронично, в таком порядке. Соберите вопрос из asta, ironic, spui, sau, serios. Поставьте asta сразу после глагола, не добавляйте местоимение подлежащего.",
+        "answers": [
+          "Spui asta serios sau ironic?"
+        ],
+        "explanation": "Коллега мог одобрить финал даже при неудачном начале. Вопрос сначала допускает искреннюю оценку serios и затем предлагает второе прочтение ironic. Говорящий не выдаёт своё впечатление за установленный факт.",
+        "hint": "Оставьте место искренней похвале в первой части вопроса."
+      },
+      {
+        "id": "G.B2.22.control.a268-transfer",
+        "objectiveId": "G.B2.22.o1",
+        "familyId": "G.B2.22.control.a268-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "В видеозвонке клиент говорит «Nu se vede tot tabelul». Проверьте намёк вопросом на вы. Предложите уменьшить изображение, чтобы таблица поместилась. Соберите вопрос из imaginea, să, doriți и подходящей формы для eu от a mări или a micșora. Без местоимений, объект в конце.",
+        "answers": [
+          "Doriți să micșorez imaginea?"
+        ],
+        "explanation": "Клиент описал проблему, но ещё не выбрал способ её решения. Doriți проверяет согласие, а micșorez называет ваше действие. Увеличение масштаба оставило бы ещё больше таблицы за краем экрана.",
+        "hint": "Выберите масштаб, при котором видно больше строк и столбцов."
       }
     ],
     "writing": {
@@ -36912,7 +39550,8 @@
         "title": "Предмет письма и просьба",
         "body": [
           "Официальное письмо помогает адресату понять, о каком заказе или заявлении идёт речь, что произошло и какого ответа ждёт автор. Укажите номер заказа, согласованную дату и фактическую дату. В претензии опишите расхождение, затем попросите проверить, пересчитать или исправить конкретный пункт.",
-          "Регистр — степень официальности речи. Vă rog подходит для вежливой просьбы, Solicit — для более прямого письменного запроса. Для обращения к одному незнакомому человеку употребляется dumneavoastră с формами глагола второго лица множественного числа."
+          "Регистр — степень официальности речи. Vă rog подходит для вежливой просьбы, Solicit — для более прямого письменного запроса. Для обращения к одному незнакомому человеку употребляется dumneavoastră с формами глагола второго лица множественного числа.",
+          "Тему делового письма можно ввести оборотом în privința «относительно». После него нужен родительный падеж. У определённого существительного женского рода в единственном числе возьмите форму множественного числа и добавьте -i (factură → facturi → facturii). Согласуйте и прилагательное (nouă → noi). У слов на -ul замените это окончание на -ului, а во множественном числе добавьте -lor к форме без артикля. Те же формы можно узнать в названиях реквизитов письма. Numărul comenzii означает «номер заказа», data plății — «дата платежа», durata abonamentului — «срок действия абонемента». Уточнение тоже меняет форму, как в copia unei facturi recente «копия недавнего счёта». Затем отдельной фразой сообщите проверяемый факт."
         ]
       },
       {
@@ -36929,7 +39568,8 @@
         "title": "Факт, приложение и ответ",
         "body": [
           "Pentru в era prevăzută pentru marți указывает на запланированную дату. Форма era описывает прежний план, поэтому фактическую дату сообщите отдельно. В Vă mulțumesc pentru atenție тот же предлог вводит повод для благодарности.",
-          "Если ждёте ответа к определённому моменту, укажите срок с până. Просьба Vă rog să răspundeți până luni оставляет точный час открытым. Aș dori o explicație scrisă задаёт форму ответа. Aș dori — условное наклонение, которое здесь смягчает просьбу."
+          "Если ждёте ответа к определённому моменту, укажите срок с până. Просьба Vă rog să răspundeți până luni оставляет точный час открытым. Aș dori o explicație scrisă задаёт форму ответа. Aș dori — условное наклонение, которое здесь смягчает просьбу.",
+          "От имени группы выбирайте scriem «пишем». В личном письме можно также сказать Vă contactez «связываюсь с вами». Если тема включает два существительных, проверьте связь между ними. В ora zborului «время рейса» второе слово отвечает на вопрос «чего?»."
         ]
       },
       {
@@ -37149,6 +39789,21 @@
         "ro": "Aș dori o explicație scrisă.",
         "ru": "Я хотел бы получить письменное объяснение.",
         "why": "Aș dori смягчает запрос. Scrisă согласуется с объяснением женского рода."
+      },
+      {
+        "ro": "Vă scriu în legătură cu factura din mai.",
+        "ru": "Пишу вам по поводу счёта за май.",
+        "why": "În legătură cu вводит тему, а din mai помогает получателю найти нужный счёт."
+      },
+      {
+        "ro": "Vă scriu în privința facturii noi. Suma este greșită.",
+        "ru": "Пишу вам по поводу нового счёта. Сумма указана неверно.",
+        "why": "Вместо factura nouă после în privința получаем facturii noi. Обе формы относятся к одному счёту, а следующая фраза указывает на ошибку."
+      },
+      {
+        "ro": "În privința contractului, vă confirm că am primit ambele exemplare.",
+        "ru": "Что касается договора, подтверждаю получение обоих экземпляров.",
+        "why": "Оборот în privința требует формы contractului от contractul. За темой следует подтверждение факта получения."
       }
     ],
     "contrasts": [
@@ -37808,6 +40463,129 @@
         ],
         "explanation": "Stimată — форма женского рода единственного числа от stimat. В обращении Stimată doamnă directoare она согласуется с doamnă. В письме после всего обращения обычно ставят запятую.",
         "hint": "Согласуйте начальное прилагательное со словом doamnă. Обращение стоит в начале, поэтому проверьте прописную букву."
+      },
+      {
+        "id": "G.B2.24.practice.a187",
+        "objectiveId": "G.B2.24.o1",
+        "familyId": "G.B2.24.practice.a187",
+        "mode": "practice",
+        "sinceSchedulePolicy": 4,
+        "practiceRevision": 2,
+        "kind": "transform",
+        "prompt": "Напишите «Пишу вам по поводу бронирования». Начните с Vă scriu, затем дайте трёхсловный оборот с существительным legătură и определённую форму от rezervare.",
+        "answers": [
+          "Vă scriu în legătură cu rezervarea"
+        ],
+        "explanation": "В обращении к адресату Vă стоит перед scriu. Тема вводится целым оборотом în legătură cu. После него конкретное бронирование названо определённой формой rezervarea, без изменения падежа по образцу asupra.",
+        "hint": "Вспомните оба предлога по сторонам слова со значением «связь»."
+      },
+      {
+        "id": "G.B2.24.control.a187",
+        "objectiveId": "G.B2.24.o1",
+        "familyId": "G.B2.24.control.a187",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "От имени отдела напишите «Пишем вам по поводу вашего запроса». Начните с Vă и формы a scrie для noi. Тему введите трёхсловным оборотом со словом legătură. Для запроса возьмите cerere или solicitare, обращение dumneavoastră напишите полностью в конце.",
+        "answers": [
+          "Vă scriem în legătură cu cererea dumneavoastră",
+          "Vă scriem în legătură cu solicitarea dumneavoastră"
+        ],
+        "explanation": "Отдел пишет от лица нескольких сотрудников, поэтому нужна форма scriem. После în legătură cu подходят и cererea, и solicitarea. Последнее слово dumneavoastră связывает запрос с получателем письма.",
+        "hint": "Проверьте число отправителей и форму существительного перед обращением."
+      },
+      {
+        "id": "G.B2.24.retention.a187",
+        "objectiveId": "G.B2.24.o1",
+        "familyId": "G.B2.24.retention.a187",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Начните письмо в школу «Связываюсь с вами в связи с записью на курс». От первого лица единственного числа, с Vă и a contacta, без eu. После глагола нужен трёхсловный оборот темы со словом legătură, затем înscriere в определённой форме и la curs.",
+        "answers": [
+          "Vă contactez în legătură cu înscrierea la curs"
+        ],
+        "explanation": "Один автор выбирает contactez. Оборот în legătură cu присоединяет тему înscrierea. Дальше la curs уточняет, куда записываются. У каждого предлога своя роль в этой фразе.",
+        "hint": "Различайте конец оборота темы и направление записи."
+      },
+      {
+        "id": "G.B2.24.control.a187-transfer",
+        "objectiveId": "G.B2.24.o1",
+        "familyId": "G.B2.24.control.a187-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "В ответе перевозчику напишите «Возвращаюсь к вопросу о задержке рейса». Начните с a reveni для eu без местоимения, далее трёхсловная формула со словом legătură. Выразите задержку рейса через întârziere и zbor, оба с определённым артиклем, без других слов.",
+        "answers": [
+          "Revin în legătură cu întârzierea zborului"
+        ],
+        "explanation": "Revin указывает на продолжение переписки. После în legătură cu стоит întârzierea. Родительный падеж zborului зависит от названия задержки и уточняет, какой именно случай разбирает перевозчик.",
+        "hint": "Сначала обозначьте возвращение к переписке, затем тему и принадлежность задержки."
+      },
+      {
+        "id": "G.B2.24.practice.a186",
+        "objectiveId": "G.B2.24.o1",
+        "familyId": "G.B2.24.practice.a186",
+        "mode": "practice",
+        "kind": "gap",
+        "context": "Vă scriu ___. Livrarea a întârziat două zile.",
+        "prompt": "Укажите тему «относительно заказа». Используйте оборот în privința и измените слово comanda так, как требует этот оборот.",
+        "translation": "Пишу вам ___. Доставка задержалась на два дня.",
+        "answers": [
+          "în privința comenzii"
+        ],
+        "explanation": "От comandă получаем множественное число comenzi. Добавляем -i и пишем în privința comenzii, когда тема письма касается одного известного заказа.",
+        "hint": "Для женского рода проверьте основу по множественному числу.",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.24.control.a186",
+        "objectiveId": "G.B2.24.o1",
+        "familyId": "G.B2.24.control.a186",
+        "mode": "control",
+        "kind": "gap",
+        "context": "___, vă informez că suma a fost debitată de două ori.",
+        "prompt": "Откройте письмо словами «относительно недавнего платежа». Образуйте оборот от privință и поставьте в нужную форму всю группу plata recentă «недавний платёж», сохранив этот выбор слов.",
+        "translation": "___, сообщаю вам, что сумму списали дважды.",
+        "answers": [
+          "În privința plății recente"
+        ],
+        "explanation": "После în privința форма plata меняется на plății по модели plăți + i. Прилагательное recentă согласуется с существительным и получает форму recente.",
+        "hint": "Проверьте, изменились ли оба слова, называющие один платёж.",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.24.retention.a186",
+        "objectiveId": "G.B2.24.o1",
+        "familyId": "G.B2.24.retention.a186",
+        "mode": "retention",
+        "kind": "gap",
+        "context": "Revin ___. Accesul este încă blocat.",
+        "prompt": "Впишите «относительно абонемента» тремя словами. Постройте формулу темы с существительным privință и преобразуйте abonamentul, сохранив определённость.",
+        "translation": "Снова обращаюсь к вам ___. Доступ по-прежнему заблокирован.",
+        "answers": [
+          "în privința abonamentului"
+        ],
+        "explanation": "В сочетании în privința abonamentului предлог требует родительного падежа. У abonamentul артикль -ul принимает форму -ului.",
+        "hint": "Найдите артикль единственного числа в названии темы и измените его падеж.",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.24.control.a186-transfer",
+        "objectiveId": "G.B2.24.o1",
+        "familyId": "G.B2.24.control.a186-transfer",
+        "mode": "control",
+        "kind": "gap",
+        "context": "___, vă confirmăm că am primit trei dosare.",
+        "prompt": "От имени комиссии ответьте о поданных заявлениях. Впишите всю начальную группу «относительно поданных заявлений» с оборотом от privință, преобразовав cererile depuse.",
+        "translation": "___, подтверждаем получение трёх комплектов документов.",
+        "answers": [
+          "În privința cererilor depuse"
+        ],
+        "explanation": "Тема касается нескольких заявлений. После în privința к cereri добавляем -lor, а форма depuse уже согласована с существительным во множественном числе.",
+        "hint": "Сохраните число заявлений и проверьте форму определённого артикля.",
+        "sinceSchedulePolicy": 4
       }
     ],
     "writing": {
@@ -40285,6 +43063,11 @@
         "ro": "Ambii autori compară prețurile, dar numai unul discută și calitatea.",
         "ru": "Оба автора сравнивают цены, но только один обсуждает ещё и качество.",
         "why": "Общая часть ограничена ценами. При ссылке на сами статьи начало меняется на Ambele articole."
+      },
+      {
+        "ro": "Primul autor susține reforma, în timp ce al doilea o critică.",
+        "ru": "Первый автор поддерживает реформу, тогда как второй её критикует.",
+        "why": "Оба оценивают одну реформу. Противоположные оценки придают связке значение контраста, даже если тексты написаны в разные годы."
       }
     ],
     "contrasts": [
@@ -40969,6 +43752,63 @@
         ],
         "explanation": "Оба отчёта фиксируют снижение, но расходятся в цифрах. У среднего рода raport множественное число rapoarte сочетается с ambele. Вариант ambii подошёл бы для авторов.",
         "hint": "Сравните направление изменения и величину. Вспомните множественное число названия документа."
+      },
+      {
+        "id": "G.B2.26.practice.a296",
+        "objectiveId": "G.B2.26.o2",
+        "familyId": "G.B2.26.practice.a296",
+        "mode": "practice",
+        "sinceSchedulePolicy": 4,
+        "practiceRevision": 3,
+        "kind": "transform",
+        "prompt": "Текст A хвалит план, текст B критикует его. Восстановите фразу «Textul A ___ planul, ___ textul B îl ___». Распределите laudă и critică, между частями поставьте трёхсловную связку «тогда как». Напишите предложение целиком.",
+        "answers": [
+          "Textul A laudă planul, în timp ce textul B îl critică"
+        ],
+        "explanation": "Первая оценка положительная, поэтому у текста A стоит laudă. Местоимение îl возвращает нас к тому же плану. Связка în timp ce противопоставляет похвалу критике во втором тексте.",
+        "hint": "Убедитесь, что оценка плана меняется вместе с источником."
+      },
+      {
+        "id": "G.B2.26.control.a296",
+        "objectiveId": "G.B2.26.o2",
+        "familyId": "G.B2.26.control.a296",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Первый автор отвергает идею, второй её принимает. Сведите мнения в одну фразу «Primul autor ___ ideea, ___ al doilea o ___». Распределите acceptă и respinge, для контраста возьмите трёхсловную связку, которая может выражать и одновременность. Запишите фразу целиком.",
+        "answers": [
+          "Primul autor respinge ideea, în timp ce al doilea o acceptă"
+        ],
+        "explanation": "Respinge передаёт отрицательную позицию первого автора. После în timp ce меняется источник, а o отсылает к ideea. Поэтому acceptă относится к той же идее и показывает разногласие.",
+        "hint": "Какая позиция принадлежит автору, названному первым?"
+      },
+      {
+        "id": "G.B2.26.retention.a296",
+        "objectiveId": "G.B2.26.o2",
+        "familyId": "G.B2.26.retention.a296",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "В отчёте A метод считают безопасным, в B — рискованным. Запишите целиком «Raportul A consideră metoda ___, ___ raportul B o consideră ___». Распределите riscantă и sigură, выберите трёхсловную связку «в то время как» для противопоставления.",
+        "answers": [
+          "Raportul A consideră metoda sigură, în timp ce raportul B o consideră riscantă"
+        ],
+        "explanation": "Оба отчёта оценивают безопасность одного метода. Sigură соответствует первому выводу, riscantă второму. Здесь în timp ce сопоставляет оценки, поэтому для такого вывода не требуется знать даты отчётов.",
+        "hint": "Проверьте, где авторы видят риск."
+      },
+      {
+        "id": "G.B2.26.control.a296-transfer",
+        "objectiveId": "G.B2.26.o2",
+        "familyId": "G.B2.26.control.a296-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Для обзора прессы объедините заголовки «Presa locală cere amânarea votului» и «Presa națională cere organizarea imediată a votului». Напишите целиком «Presa locală cere ___, ___ presa națională cere ___». Замените требования на vot imediat и amânare в нужном порядке. Свяжите части трёхсловным оборотом «тогда как».",
+        "answers": [
+          "Presa locală cere amânare, în timp ce presa națională cere vot imediat"
+        ],
+        "explanation": "Местная пресса хочет переноса голосования, общенациональная требует провести его сразу. Связка în timp ce удерживает различие между требованиями. Итоговый текст сообщает о позициях прессы, а решение о дате остаётся открытым.",
+        "hint": "Сопоставьте сроки, которых требуют газеты каждого уровня."
       }
     ],
     "writing": {
@@ -43154,7 +45994,9 @@
         "title": "Как выбирать в речи",
         "body": [
           "Смена части речи меняет построение фразы. В analizăm proiectul название проекта стоит сразу после глагола. После существительного analiza («анализ» с определённым артиклем) ставим proiectului — родительный падеж, который здесь отвечает на вопрос «чего?». Так же строятся claritatea mesajului и clarificarea termenului.",
-          "Если речь о длительности действия, подойдут clarificare, verificare, evaluare. Если оценивают качество результата, выбирают claritate. Colaborare — совместная работа, colaborator — участник. Explicativ подходит к text, который что-то объясняет; explicație называет само объяснение."
+          "Если речь о длительности действия, подойдут clarificare, verificare, evaluare. Если оценивают качество результата, выбирают claritate. Colaborare — совместная работа, colaborator — участник. Explicativ подходит к text, который что-то объясняет; explicație называет само объяснение.",
+          "Отрицательные ne- и in- выбирают с учётом конкретного слова. Сравните neobișnuit «необычный» и inutil «бесполезный». При согласовании меняется конец прилагательного, а приставка сохраняется.",
+          "В объявлениях о повторных действиях встречаются redeschidere «повторное открытие», republicare «повторная публикация», reinstalare «переустановка», а в расчётах — recalculare «пересчёт». Для проверки согласования сравните пары с разными отрицательными приставками. У ne- это adresă necunoscută «неизвестный адрес», pagini nesemnate «неподписанные страницы», carte neterminată «незаконченная книга». У in- это cod incorect «неверный код» и cont inactiv «неактивная учётная запись»."
         ]
       },
       {
@@ -44040,6 +46882,63 @@
         ],
         "explanation": "Незаполненный пункт делает анкету неполной. Здесь отрабатывается антоним incomplet с приставкой in-. Допустим и вариант necomplet с приставкой ne-. Обе формы согласованы с formularul в единственном числе.",
         "hint": "Подберите закреплённый в языке антоним к complet."
+      },
+      {
+        "id": "G.B2.28.practice.a165",
+        "objectiveId": "G.B2.28.o3",
+        "familyId": "G.B2.28.practice.a165",
+        "mode": "practice",
+        "sinceSchedulePolicy": 4,
+        "practiceRevision": 2,
+        "kind": "transform",
+        "prompt": "Напишите «повторное открытие, неизвестная дата». Образуйте слова от deschidere и cunoscut с подходящими приставками re-, ne- или in-. Запишите два фрагмента через запятую, без артиклей, во втором начните с dată.",
+        "answers": [
+          "redeschidere, dată necunoscută"
+        ],
+        "explanation": "Место открывают заново, поэтому к deschidere присоединяется re-. У неизвестной даты отрицается признак известности. Для cunoscut нужна приставка ne-, а женский род dată требует окончания -ă.",
+        "hint": "Различите повтор события и отсутствие сведений."
+      },
+      {
+        "id": "G.B2.28.control.a165",
+        "objectiveId": "G.B2.28.o3",
+        "familyId": "G.B2.28.control.a165",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Составьте две пометки «неверный ответ, пересчёт». Возьмите răspuns и основы corect, calculare. Выберите для каждой основы re-, ne- или in-. Начните с существительного răspuns, артикли не нужны. Разделите пометки запятой.",
+        "answers": [
+          "răspuns incorect, recalculare"
+        ],
+        "explanation": "У corect отрицание образуется с in-. При răspuns в единственном числе остаётся incorect. Пересчёт означает, что вычисление проводят снова, поэтому к calculare добавляется re-.",
+        "hint": "Какая пометка описывает ошибку, а какая назначает повторное действие?"
+      },
+      {
+        "id": "G.B2.28.retention.a165",
+        "objectiveId": "G.B2.28.o3",
+        "familyId": "G.B2.28.retention.a165",
+        "mode": "retention",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Запишите «повторная публикация, неподписанные документы». Добавьте к publicare и semnat подходящие приставки из ne-, re-, in-. Во второй части начните с documente и согласуйте признак. Без артиклей, между частями запятая.",
+        "answers": [
+          "republicare, documente nesemnate"
+        ],
+        "explanation": "Публикацию проводят ещё раз, что выражает re- в republicare. На документах отсутствуют подписи, отсюда ne- у semnat. Множественное число documente требует формы nesemnate с конечным -e.",
+        "hint": "Отличите отсутствие подписи от повторного подписания."
+      },
+      {
+        "id": "G.B2.28.control.a165-transfer",
+        "objectiveId": "G.B2.28.o3",
+        "familyId": "G.B2.28.control.a165-transfer",
+        "mode": "control",
+        "sinceSchedulePolicy": 4,
+        "kind": "transform",
+        "prompt": "Для отчёта запишите три пометки «нестабильная система, непроверенная работа, перепрограммирование». Возьмите sistem, lucrare и основы stabil, verificat, programare. Выберите in-, re- или ne- по смыслу. Существительные перед признаками, без артиклей, пометки через запятую.",
+        "answers": [
+          "sistem instabil, lucrare neverificată, reprogramare"
+        ],
+        "explanation": "Устойчивость отрицаем приставкой in- в слове instabil. Для непроверенной работы нужна форма neverificată женского рода. Программирование выполняют заново, поэтому только последнее слово reprogramare содержит приставку повтора.",
+        "hint": "У двух признаков разный род и разные отрицательные приставки. Последняя пометка называет действие."
       }
     ],
     "writing": {
@@ -44612,6 +47511,19 @@
       {
         "ro": "reorganizare",
         "ru": "реорганизация"
+      },
+      {
+        "ro": "un echilibru instabil",
+        "ru": "неустойчивое равновесие"
+      },
+      {
+        "ro": "o știre neverificată",
+        "ru": "непроверенная новость"
+      },
+      {
+        "ro": "o cerere de reprogramare",
+        "ru": "просьба перенести запись на другое время",
+        "note": "Контекст определяет, идёт ли речь о новой дате или о повторном программировании."
       }
     ]
   },
@@ -47624,7 +50536,8 @@
         "title": "Как построить форму",
         "body": [
           "Для места действия возьмите a se desfășura: o poveste se desfășoară, două povești se desfășoară. Для толкования добавьте ca «как» перед названием роли или смысла: interpretăm finalul ca o întrebare. В пассиве, где подлежащее подвергается действию, причастие (форма вроде descris или interpretat) согласуется: finalul poate fi interpretat, scena poate fi interpretată.",
-          "Для рекомендации в первом лице используйте condițional, условное наклонение: aș + инфинитив, то есть словарная форма без a. Клитика — короткое безударное местоимение около глагола. Когда вещь вынесена в начало фразы для выделения, она подхватывается клитикой: filmul l-aș recomanda, cartea aș recomanda-o. При обычном порядке можно поставить предмет после глагола: aș recomanda cartea."
+          "Для рекомендации в первом лице используйте condițional, условное наклонение: aș + инфинитив, то есть словарная форма без a. Клитика — короткое безударное местоимение около глагола. Когда вещь вынесена в начало фразы для выделения, она подхватывается клитикой: filmul l-aș recomanda, cartea aș recomanda-o. При обычном порядке можно поставить предмет после глагола: aș recomanda cartea.",
+          "Чтобы дать совет с другим глаголом, сохраните позицию краткого местоимения. Для мужского рода и среднего в единственном числе оно присоединяется к aș слева, для женского — к концу инфинитива справа. Сравните «Я бы её перечитал» (Aș reciti-o) и «Я бы её показал» (Aș arăta-o). В обоих случаях дефис соединяет инфинитив и местоимение."
         ]
       },
       {
@@ -48456,6 +51369,67 @@
         ],
         "explanation": "Музыка и монтаж оцениваются по разным критериям. Отсюда совместимость суждений даже при разной общей тональности. При подлежащем aprecieri во множественном числе требуется форма compatibile.",
         "hint": "Учитывайте, с каким существительным согласуется оценка совместимости."
+      },
+      {
+        "id": "G.B2.31.practice.a293",
+        "objectiveId": "G.B2.31.o2",
+        "familyId": "G.B2.31.practice.a293",
+        "mode": "practice",
+        "kind": "gap",
+        "prompt": "Поделитесь со зрителем советом о месте в зале. Вставьте «я бы его посмотрел» от a vedea с кратким местоимением. Spectacolul ___ din primul rând.",
+        "answers": [
+          "l-aș vedea",
+          "eu l-aș vedea"
+        ],
+        "explanation": "Слово spectacol среднего рода в единственном числе требует той же формы, что существительное мужского рода. Краткое местоимение присоединяется к вспомогательному глаголу слева.",
+        "hint": "Какого рода spectacol в единственном числе при согласовании?",
+        "practiceRevision": 2,
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.31.control.a293",
+        "objectiveId": "G.B2.31.o2",
+        "familyId": "G.B2.31.control.a293",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "Для школьного показа вы выбрали бы эту комедию. Вставьте только «я бы её выбрал» от a alege с кратким местоимением. Comedia ___ pentru elevi.",
+        "answers": [
+          "aș alege-o",
+          "eu aș alege-o"
+        ],
+        "explanation": "Вынесенное вперёд comedia обозначает один предмет женского рода. Краткое местоимение ставится после инфинитива и присоединяется дефисом. Удалив её, вы потеряете связь с вынесенной темой.",
+        "hint": "Какая часть группы принимает местоимение женского рода?",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.31.retention.a293",
+        "objectiveId": "G.B2.31.o2",
+        "familyId": "G.B2.31.retention.a293",
+        "mode": "retention",
+        "kind": "gap",
+        "prompt": "Совет слушателю о концерте. Вставьте «я бы его послушал» от a asculta с кратким местоимением. Concertul ___ în liniște.",
+        "answers": [
+          "l-aș asculta",
+          "eu l-aș asculta"
+        ],
+        "explanation": "Единственное число concertul требует краткой формы перед вспомогательным глаголом. Начальная гласная инфинитива на позицию местоимения не влияет. Дефис остаётся внутри первой части l-aș.",
+        "hint": "Согласуйте замену с concertul.",
+        "sinceSchedulePolicy": 4
+      },
+      {
+        "id": "G.B2.31.control.a293-transfer",
+        "objectiveId": "G.B2.31.o2",
+        "familyId": "G.B2.31.control.a293-transfer",
+        "mode": "control",
+        "kind": "gap",
+        "prompt": "Вы составляете программу выставки. Вставьте «я бы её выставил» от a expune с кратким местоимением. Fotografia ___ la intrare.",
+        "answers": [
+          "aș expune-o",
+          "eu aș expune-o"
+        ],
+        "explanation": "Рекомендация касается одной фотографии. Женская форма следует за expune, хотя фотография уже названа в начале предложения.",
+        "hint": "Где расположить краткую форму при инфинитиве?",
+        "sinceSchedulePolicy": 4
       }
     ],
     "writing": {
@@ -49057,6 +52031,16 @@
       {
         "ro": "toți",
         "ru": "все (мужской род мн. числа)"
+      },
+      {
+        "ro": "Alege-o pe cea verde!",
+        "ru": "Выбери зелёную!",
+        "note": "Здесь -o относится к вещи женского рода. Перед вами повелительное наклонение."
+      },
+      {
+        "ro": "Expune-o pe scurt!",
+        "ru": "Изложи её кратко!",
+        "note": "О мысли или позиции. В повелительном наклонении краткая форма стоит после глагола."
       }
     ]
   },

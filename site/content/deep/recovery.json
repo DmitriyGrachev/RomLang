@@ -244,6 +244,11 @@
     "Участник неизвестен. Дополните фразу местоимением «кто-то». [Cineva] a lăsat un fular pe bancă.",
     "Значение «больше не». Nu [mai] locuim aici."
   ],
+  "G.A2.30": [
+    "У двух братьев разные тренировки. Передайте «каждый из них приходит» с глаголом a veni в настоящем времени. [Fiecare dintre ei vine] la altă oră.",
+    "В кафе вы меняете ложку. Вставьте одно слово «другую» без названия предмета. Lingura a căzut. Îmi aduceți [alta]?",
+    "Вы проверили две аптеки. Ни одна не открыта. Впишите отрицательное местоимение и отрицание с глаголом a fi в настоящем времени. Am găsit două farmacii. [Niciuna nu este|Niciuna nu e|Niciuna nu-i] deschisă."
+  ],
   "G.A2.17": [
     "Укажи внутреннее место. Dosarul este [în] sertar.",
     "Укажи исходную точку из помещения. Ies [din] bucătărie.",
@@ -419,6 +424,11 @@
     "Смягчи просьбу через a putea. [Ați putea] trimite o copie, vă rog?",
     "Введи тему формулой «относительно». Cu privire [la] înscriere, am o întrebare."
   ],
+  "G.B1.30": [
+    "В статье впервые названы два брата. Продолжите о них же, поставив существительное frate с артиклем. Doi frați au deschis un atelier. [Frații] repară ceasuri.",
+    "В строке выездного расписания все слова напечатаны крупно. Сколько из них сохранят прописную в обычном предложении, включая начало? Ответьте румынским числительным. PLECĂM LUNI CU BOGDAN LA CONSTANȚA. [trei]",
+    "Продиктуйте прямой вопрос Ане о доставке. Введите все слова в данном порядке со знаками обращения и конца фразы. Ana / ai primit coletul → [Ana, ai primit coletul?]"
+  ],
   "G.B1.23": [
     "Образуй название действия с артиклем от a corecta. [Corectarea] textului durează.",
     "От «a traduce» назови мужчину-переводчика с неопределённым артиклем. Un [traducător] explică termenul.",
@@ -513,6 +523,11 @@
     "Координатор разослал план, чтобы мы нашли зал. Вставь связку и форму a găsi. Coordonatorul a trimis planul ca noi [să găsim] sala.",
     "Туман оказался таким густым, что мы остановились. Вырази степень перед прилагательным. Ceața era [atât de|așa de|într-atât de] densă, încât ne-am oprit.",
     "Мы уедем только при условии, что получим разрешение. Вставь оборот с condiția. Plecăm [cu condiția să|cu condiția ca noi să|doar cu condiția să|doar cu condiția ca noi să|numai cu condiția să|numai cu condiția ca noi să] primim autorizația."
+  ],
+  "G.B2.35": [
+    "Подведите итог за одну зиму. Выразите «в течение» оборотом с decurs и измените o iarnă. Lacul a înghețat de două ori [în decursul unei ierni].",
+    "В сообщении о переносе ярмарки передайте «вследствие» тремя словами с urmare и добавьте нужную форму от ninsoarea («снегопад»). [Ca urmare a ninsorii|Drept urmare a ninsorii], am amânat târgul.",
+    "Вы разрешаете детям взять настольные игры. Передайте «при условии, что вы принесёте» оборотом из трёх слов с существительным «условие» и формой a aduce для voi без местоимения. Puteți lua jocurile [cu condiția să aduceți] toate piesele înapoi."
   ],
   "G.B2.13": [
     "Укажи факт, уступку со значением «хотя». [Deși|Cu toate că|Chiar dacă|Măcar că|În ciuda faptului că|În pofida faptului că|Chit că] bugetul a crescut, termenul a rămas scurt.",

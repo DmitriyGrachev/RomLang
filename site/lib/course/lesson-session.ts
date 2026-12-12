@@ -17,7 +17,7 @@ import {DEEP_VERSION} from './deep-grading.ts';
 import type {StudyEvidence} from './deep-types.ts';
 import {orderedOptions} from './exercise-order.ts';
 import {newLearningEvent} from './learning-event.ts';
-import {lessonEditions} from './lesson-editions.ts';
+import {lessonEditions, stageFourEditions} from './lesson-editions.ts';
 import {lessonRepair, type LessonStep} from './lesson-steps.ts';
 import {needsStudyRepair} from './study-session-core.ts';
 import type {LearningEvent} from './types.ts';
@@ -131,7 +131,7 @@ export function lessonStorageKey(accountScope: string | null, chapterId: string,
   return storageKey(accountScope, chapterId, (hash >>> 0).toString(16), content.length);
 }
 
-type CheckpointKey = string | {current: string; previous: string; oldSteps: number};
+type CheckpointKey = string | {current: string; previous: string; oldSteps: number; ancestor?: CheckpointKey};
 
 export function lessonCheckpointKey(scope: string | null, chapterId: string, bundle: object): CheckpointKey {
   const current = lessonStorageKey(scope, chapterId, bundle);
@@ -139,7 +139,13 @@ export function lessonCheckpointKey(scope: string | null, chapterId: string, bun
   if (!pair) return current;
   const [oldHash, oldLength, hash, length, oldSteps] = pair;
   if (current !== storageKey(scope, chapterId, hash, length)) return current;
-  return {current, previous: storageKey(scope, chapterId, oldHash, oldLength), oldSteps};
+  const previous = storageKey(scope, chapterId, oldHash, oldLength);
+  const first = stageFourEditions.get(chapterId);
+  if (first && first[2] === oldHash && first[3] === oldLength) {
+    const ancestor = {current: previous, previous: storageKey(scope, chapterId, first[0], first[1]), oldSteps: first[4]};
+    return {current, previous, oldSteps, ancestor};
+  }
+  return {current, previous, oldSteps};
 }
 
 export function lessonExposureKey(accountScope: string | null, chapterId: string) {
@@ -259,7 +265,7 @@ export function readLessonSession(scope: string | null, key: CheckpointKey, step
     if (raw == null && typeof key !== 'string' && key.oldSteps < steps.length) {
       // Validate against the original queue, including its repair steps. Only
       // the repairs and summary move when new practice is appended.
-      const saved = readLessonSession(scope, key.previous, steps.slice(0, key.oldSteps), chapterId);
+      const saved = readLessonSession(scope, key.ancestor ?? key.previous, steps.slice(0, key.oldSteps), chapterId);
       if (!saved || saved.index < key.oldSteps) return saved;
       return {...saved, index: saved.index + steps.length - key.oldSteps};
     }
@@ -403,9 +409,11 @@ export function saveLessonSession(scope: string | null, key: CheckpointKey, sess
     }
     // Keep the previous copy on quota errors. A completed or restarted lesson
     // must not reopen an earlier draft on the next visit.
-    if (typeof key !== 'string') {
-      if (scope) window.sessionStorage.removeItem(key.previous);
-      else guestDrafts.delete(key.previous);
+    let prior = key;
+    while (typeof prior !== 'string') {
+      if (scope) window.sessionStorage.removeItem(prior.previous);
+      else guestDrafts.delete(prior.previous);
+      prior = prior.ancestor ?? prior.previous;
     }
   } catch {
     // As in PracticeRun, storage failure does not interrupt the current run.

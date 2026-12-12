@@ -18,7 +18,7 @@ import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {emptyLessonDraft, lessonExposureKey, lessonReportBudget, lessonReportText, prepareLessonReport, readLessonExposure,
   readLessonSession, lessonStorageKey, lessonCheckpointKey, saveLessonSession, reconcileLessonSession,
   firstUnansweredLessonStep, lessonResults, shouldKeepLessonCheckpoint, type LessonSession} from '../lib/course/lesson-session.ts';
-import {lessonEditions} from '../lib/course/lesson-editions.ts';
+import {lessonEditions, stageFourEditions, stageFiveEditions} from '../lib/course/lesson-editions.ts';
 import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
 import type {LearningCache} from '../lib/course/learning-cache.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
@@ -1468,7 +1468,8 @@ test('the B2.12 lesson resumes the typed draft at step four from the 60bc5af bun
 });
 
 test('only verified bundles in the same account inherit drafts and keep repairs after the extended queue', async () => {
-  assert.equal(lessonEditions.size, 14);
+  assert.equal(stageFourEditions.size, 14);
+  assert.equal(stageFiveEditions.size, 37);
   for (const [id, [hash, length]] of lessonEditions) {
     const values = storage();
     const bundle = await loadChapter(id);
@@ -1488,6 +1489,16 @@ test('only verified bundles in the same account inherit drafts and keep repairs 
     values.set(key.previous, JSON.stringify(old));
     const read = () => readLessonSession('a', key, steps, id);
     assert.deepEqual(read(), {...old, index: steps.length}, id);
+    if (stageFourEditions.has(id) && stageFiveEditions.has(id)) {
+      const first = key.ancestor;
+      assert.ok(first && typeof first !== 'string', id);
+      const earliest = {...old, index: first.oldSteps};
+      values.set(first.previous, JSON.stringify(earliest));
+      values.set(key.previous, JSON.stringify(draft));
+      assert.deepEqual(read(), draft, id);
+      values.delete(key.previous);
+      assert.deepEqual(read(), {...old, index: steps.length}, id);
+    }
     assert.equal(readLessonSession('b', lessonCheckpointKey('b', id, bundle), steps, id), undefined);
     assert.equal(readLessonSession('a', lessonCheckpointKey('a', id, {...bundle, changed: true}), steps, id), undefined);
     values.set(key.current, JSON.stringify({...old, index: 2}));
@@ -1520,7 +1531,8 @@ test('expanded lessons keep old answers, finish repairs and revisit every new st
       const last = old.at(-1)!;
       const question = 'Почему именно эта форма?';
       const repair = old[0].id + ':repair';
-      const drafts = phase === 'repair' ? {[repair]: {...emptyLessonDraft, answer: 'înc'}}
+      const partial = old[0].choices ? {answer: old[0].choices[0], selected: [0]} : {answer: 'înc', selected: []};
+      const drafts = phase === 'repair' ? {[repair]: {...emptyLessonDraft, ...partial}}
         : {[last.id]: {...emptyLessonDraft, answer: sample(last), report: question}};
       values.set(key.previous, JSON.stringify({index: phase === 'answer' ? base.indexOf(last) : key.oldSteps,
         receipts, drafts, repairIds: phase === 'repair' ? [old[0].exercise.id] : []}));
@@ -1539,7 +1551,8 @@ test('expanded lessons keep old answers, finish repairs and revisit every new st
       if (phase === 'repair') {
         const repeat = run.steps[run.session.index];
         assert.ok(repeat.kind === 'practice' && repeat.id === repair, id);
-        assert.equal(run.session.drafts[repair].answer, 'înc');
+        assert.equal(run.session.drafts[repair].answer, partial.answer, id);
+        assert.deepEqual(run.session.drafts[repair].selected, partial.selected, id);
         answer(repeat);
       } else if (phase === 'answer') {
         assert.equal(run.steps[run.session.index].id, last.id, id);
@@ -2599,13 +2612,13 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
       flow.unmount();
     }
   }
-  assert.equal(legacyOutput.length, 1942);
+  assert.equal(legacyOutput.length, 2053);
   assert.equal(empty, 224);
-  assert.equal(authored, 585); // Θ4 adds 105 tasks and increases authored phrase coverage by 57.
+  assert.equal(authored, 643); // Θ4b adds 111 practice tasks, 58 more with authored phrases.
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
   // Re-pinned after Θ4 chapters and practice extensions. Matcher unchanged.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    'e78c350453fef9f95fa820647c2e3811f4545ba38541cde14d7b49005dcc5eb9');
+    '43295eb9167676fd17b385757e4d31db8f9ed209dd06a708ecb6c2499c06a619');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
@@ -2657,5 +2670,5 @@ async function checkArticleLinks(section: 'related' | 'objectives') {
     }
     links += expected.length;
   }
-  assert.equal(links, section === 'related' ? 745 : 233);
+  assert.equal(links, section === 'related' ? 752 : 237);
 }

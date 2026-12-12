@@ -123,7 +123,7 @@ test('Progress matches Path by level and only an entirely retained chapter count
   const { levels, goals } = progressViewData(today, advanced, now);
   const path = pathProgress(index, route, today, advanced.study, now);
   assert.deepEqual(levels.map(row => row.retained), path.levels.map(row => row.completed));
-  assert.deepEqual(levels.map(row => row.total), [8, 24, 29, 29, 34]);
+  assert.deepEqual(levels.map(row => row.total), [8, 24, 30, 30, 35]);
   assert.deepEqual(levels.map(row => row.retained), [1, 0, 0, 0, 0]);
   assert.deepEqual(levels.map(row => row.studying), [1, 0, 0, 0, 0]);
   assert.equal(goals.independent, chapter.objectives.length + 1);
