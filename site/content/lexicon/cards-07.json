@@ -10,22 +10,21 @@
       "ACA.B2.17.w5"
     ],
     "lemma": "întreținere",
-    "stress": "întreținére",
-    "ru": "обслуживание; содержание (жилья)",
+    "stress": "întrețínere",
+    "ru": "обслуживание, содержание жилья, коммунальные расходы",
     "pos": "noun",
     "level": "B1",
     "theme": "home",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "întreținerea",
-      "uncountable": true
+      "plural": "întrețineri",
+      "definite": "întreținerea"
     },
     "example": {
-      "ro": "Clădirea are nevoie de lucrări de întreținere.",
-      "ru": "Зданию нужны работы по обслуживанию."
+      "ro": "Am plătit întreținerea pe luna trecută.",
+      "ru": "Я оплатил коммунальные услуги за прошлый месяц."
     },
-    "note": "Обычно неисчисляемое. Pensie de întreținere — «алименты»."
+    "note": "В значении «содержание жилья» обычно в ед. ч. A plăti întreținerea — «оплачивать коммунальные услуги»."
   },
   {
     "id": "B1.d2062",
@@ -41,8 +40,8 @@
       "definite": "lămurirea"
     },
     "example": {
-      "ro": "Am cerut o lămurire despre întrebare.",
-      "ru": "Я попросил разъяснения по вопросу."
+      "ro": "Am cerut lămuriri despre factura de gaz.",
+      "ru": "Я попросил разъяснить счёт за газ."
     }
   },
   {
@@ -56,7 +55,7 @@
     ],
     "lemma": "legătură",
     "stress": "legătúră",
-    "ru": "связь; контакт; соединение",
+    "ru": "связь, контакт, соединение, пересадка, ссылка",
     "pos": "noun",
     "level": "B1",
     "theme": "communication",
@@ -220,8 +219,8 @@
       "participle": "negociat"
     },
     "example": {
-      "ro": "Putem negocia ora, dar nu durata întâlnirii.",
-      "ru": "Время можно согласовать, но не продолжительность встречи."
+      "ro": "Am negociat chiria cu proprietarul.",
+      "ru": "Я обсуждал с хозяином квартиры размер арендной платы."
     },
     "note": "A negocia ceva cu cineva."
   },
@@ -244,8 +243,8 @@
       "definite": "obiecția"
     },
     "example": {
-      "ro": "Am ascultat obiecția despre oră.",
-      "ru": "Я выслушал возражение насчёт времени."
+      "ro": "Aveți vreo obiecție la propunerea mea?",
+      "ru": "У вас есть возражения против моего предложения?"
     }
   },
   {
@@ -262,8 +261,8 @@
       "definite": "obișnuința"
     },
     "example": {
-      "ro": "Am o obișnuință nouă după mutare.",
-      "ru": "После переезда у меня появилась новая привычка."
+      "ro": "Din obișnuință, am coborât la vechea stație.",
+      "ru": "По привычке я вышел на старой остановке."
     },
     "note": "В разговорной речи «привычка» чаще obicei; obișnuință — привычка как устойчивый навык."
   },
@@ -315,7 +314,7 @@
       "ACA.B1.15.w8"
     ],
     "lemma": "opinie",
-    "stress": "opiníe",
+    "stress": "opínie",
     "ru": "мнение",
     "pos": "noun",
     "level": "B1",
@@ -345,8 +344,8 @@
       "definite": "orientarea"
     },
     "example": {
-      "ro": "Aș avea nevoie de orientare la început.",
-      "ru": "Мне в начале понадобится введение в работу."
+      "ro": "În prima zi am avut o sesiune de orientare pentru noii angajați.",
+      "ru": "В первый день у нас была вводная встреча для новых сотрудников."
     },
     "note": "Orientare profesională — «профориентация»."
   },
@@ -481,7 +480,7 @@
   {
     "id": "B1.d009",
     "lemma": "perioadă",
-    "stress": "perióadă",
+    "stress": "perioádă",
     "ru": "период; промежуток времени",
     "pos": "noun",
     "level": "B1",
@@ -552,8 +551,8 @@
       "definite": "poziția"
     },
     "example": {
-      "ro": "Am ascultat poziția vecinei.",
-      "ru": "Я выслушал позицию соседки."
+      "ro": "Vecina și-a explicat poziția la ședință.",
+      "ru": "Соседка объяснила свою позицию на собрании."
     },
     "note": "Также «положение, поза»: poziție comodă."
   },
@@ -652,7 +651,7 @@
     "id": "B1.d2004",
     "lemma": "prilej",
     "stress": "priléj",
-    "ru": "случай; повод",
+    "ru": "случай, повод, возможность",
     "pos": "noun",
     "level": "B1",
     "theme": "abstract",
@@ -662,8 +661,8 @@
       "definite": "prilejul"
     },
     "example": {
-      "ro": "Clubul a fost un prilej să cunosc vecini.",
-      "ru": "Клуб стал поводом познакомиться с соседями."
+      "ro": "Petrecerea a fost un bun prilej de a-mi cunoaște vecinii.",
+      "ru": "Вечеринка стала хорошей возможностью познакомиться с соседями."
     },
     "note": "Cu acest prilej — «по этому случаю»."
   },
@@ -815,7 +814,7 @@
       "B2.d2035"
     ],
     "lemma": "propunere",
-    "stress": "propunére",
+    "stress": "propúnere",
     "ru": "предложение (идея); инициатива",
     "pos": "noun",
     "level": "B1",
@@ -887,8 +886,8 @@
       "definite": "recepționera"
     },
     "example": {
-      "ro": "Recepționera a verificat condițiile.",
-      "ru": "Сотрудница ресепшена проверила условия."
+      "ro": "Recepționera mi-a confirmat rezervarea.",
+      "ru": "Сотрудница на стойке регистрации подтвердила мою бронь."
     },
     "note": "М. р.: recepționer."
   },
@@ -1046,8 +1045,8 @@
       "participle": "remediat"
     },
     "example": {
-      "ro": "Încercăm să remediem problema de legătură.",
-      "ru": "Мы пытаемся устранить проблему со связью."
+      "ro": "Tehnicianul a remediat defecțiunea în câteva minute.",
+      "ru": "Техник устранил неисправность за несколько минут."
     }
   },
   {
@@ -1079,7 +1078,7 @@
     ],
     "lemma": "reuși",
     "stress": "reușí",
-    "ru": "удаваться; суметь; добиться",
+    "ru": "суметь, добиться успеха, удаваться",
     "pos": "verb",
     "level": "B1",
     "theme": "abstract",
@@ -1193,15 +1192,14 @@
     "theme": "shopping-money",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "risipa",
-      "uncountable": true
+      "plural": "risipe",
+      "definite": "risipa"
     },
     "example": {
-      "ro": "Planul reduce risipa de alimente.",
-      "ru": "План сокращает потери продуктов."
+      "ro": "Cum putem reduce risipa de alimente?",
+      "ru": "Как сократить количество еды, которую мы выбрасываем?"
     },
-    "note": "Обычно неисчисляемое. Risipă de timp — «трата времени впустую»."
+    "note": "В значении «расточительство» обычно в ед. ч. Risipă de timp — «пустая трата времени»."
   },
   {
     "id": "B1.d2059",
@@ -1217,8 +1215,8 @@
       "definite": "rolul"
     },
     "example": {
-      "ro": "Caut un rol potrivit experienței mele.",
-      "ru": "Я ищу роль, подходящую к моему опыту."
+      "ro": "Ce rol ai în echipă?",
+      "ru": "Какую роль ты играешь в команде?"
     }
   },
   {
@@ -1249,7 +1247,7 @@
     ],
     "lemma": "schimbare",
     "stress": "schimbáre",
-    "ru": "изменение; перемена; смена",
+    "ru": "изменение, перемена, смена, пересадка",
     "pos": "noun",
     "level": "B1",
     "theme": "abstract",
@@ -1295,8 +1293,8 @@
       "definite": "senzația"
     },
     "example": {
-      "ro": "Senzația s-a schimbat ieri.",
-      "ru": "Ощущение изменилось вчера."
+      "ro": "Am senzația că am uitat ceva.",
+      "ru": "У меня такое ощущение, что я что-то забыл."
     },
     "note": "A face senzație — «произвести фурор, сенсацию»."
   },
@@ -1333,10 +1331,10 @@
       "definite": "sesizarea"
     },
     "example": {
-      "ro": "Am trimis o sesizare despre indicator.",
-      "ru": "Я отправил обращение по поводу указателя."
+      "ro": "Am depus o sesizare la primărie privind iluminatul stradal.",
+      "ru": "Я подал в мэрию обращение по поводу уличного освещения."
     },
-    "note": "Однокоренной глагол a sesiza — «заметить; сообщить в органы»."
+    "note": "A sesiza o problemă — «заметить проблему», a sesiza autoritățile — «сообщить властям»."
   },
   {
     "id": "B1.d2073",
@@ -1410,8 +1408,8 @@
       "definite": "spațiul"
     },
     "example": {
-      "ro": "Ioana apreciază spațiul din locuință.",
-      "ru": "Иоана ценит пространство в жилье."
+      "ro": "Avem nevoie de mai mult spațiu de depozitare.",
+      "ru": "Нам нужно больше места для хранения вещей."
     }
   },
   {
@@ -1450,8 +1448,8 @@
       "participle": "stabilit"
     },
     "example": {
-      "ro": "Stabilim ora după răspunsurile vecinilor.",
-      "ru": "Мы назначаем время по ответам соседей."
+      "ro": "Am stabilit împreună ora întâlnirii.",
+      "ru": "Мы вместе назначили время встречи."
     }
   },
   {
@@ -1642,8 +1640,8 @@
       "definite": "traseul"
     },
     "example": {
-      "ro": "Compar două trasee spre curs.",
-      "ru": "Я сравниваю два маршрута до курса."
+      "ro": "Care este cel mai scurt traseu până la gară?",
+      "ru": "Какой маршрут до вокзала самый короткий?"
     }
   },
   {
@@ -1702,7 +1700,7 @@
     },
     "example": {
       "ro": "După verificare vom decide pasul următor.",
-      "ru": "После проверки мы решим следующий шаг."
+      "ru": "После проверки мы решим, что делать дальше."
     }
   },
   {
@@ -1740,15 +1738,14 @@
     "theme": "science-tech",
     "noun": {
       "gender": "n",
-      "plural": "",
-      "definite": "accesul",
-      "uncountable": true
+      "plural": "accesuri",
+      "definite": "accesul"
     },
     "example": {
-      "ro": "Accesul la înregistrări aparține doar echipei desemnate.",
-      "ru": "Доступ к записям имеет только назначенная команда."
+      "ro": "Doar membrii echipei au acces la înregistrări.",
+      "ru": "Доступ к записям есть только у членов команды."
     },
-    "note": "A avea acces la… — «иметь доступ к…». Мн. ч. accese — «приступы» (accese de tuse), не «доступы»."
+    "note": "A avea acces la ceva — «иметь доступ к чему-либо». В этом обороте acces стоит в ед. ч. У слова acces в значении «приступ» мн. ч. accese, например accese de tuse — «приступы кашля»."
   },
   {
     "id": "B2.d2003",
@@ -1812,9 +1809,9 @@
   {
     "id": "B2.d071",
     "lemma": "adică",
-    "stress": "ádică",
+    "stress": "adícă",
     "ru": "то есть",
-    "pos": "conj",
+    "pos": "adv",
     "level": "B2",
     "theme": "grammar-words",
     "example": {
@@ -1944,7 +1941,8 @@
     "example": {
       "ro": "Am consultat versiunea anterioară.",
       "ru": "Я посмотрел предыдущую версию."
-    }
+    },
+    "note": "Как наречие anterior означает «ранее». Am discutat anterior această problemă. — Мы уже обсуждали эту проблему."
   },
   {
     "id": "B2.d2009",
@@ -2017,10 +2015,10 @@
       "participle": "asistat"
     },
     "example": {
-      "ro": "Mirela nu a asistat la anunț.",
-      "ru": "Мирела не присутствовала при объявлении."
+      "ro": "Am asistat la ședința consiliului local.",
+      "ru": "Я присутствовал на заседании местного совета."
     },
-    "note": "A asista la ceva — «присутствовать на чём-то»; a asista pe cineva — «помогать, ассистировать»."
+    "note": "A asista la ceva — «присутствовать на чём-либо», a asista pe cineva — «помогать кому-либо, ассистировать»."
   },
   {
     "id": "B2.d2084",
@@ -2036,8 +2034,8 @@
       "definite": "asocierea"
     },
     "example": {
-      "ro": "Asocierea dintre program și înscrieri nu dovedește cauza.",
-      "ru": "Связь между программой и записями не доказывает причину."
+      "ro": "Există o asociere între durata somnului și rezultatele la examene.",
+      "ru": "Есть связь между продолжительностью сна и результатами экзаменов."
     }
   },
   {
@@ -2195,14 +2193,14 @@
     "theme": "abstract",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "cauzalitatea",
-      "uncountable": true
+      "plural": "cauzalități",
+      "definite": "cauzalitatea"
     },
     "example": {
-      "ro": "Cauzalitatea nu rezultă doar din ordinea evenimentelor.",
-      "ru": "Причинность не следует только из порядка событий."
-    }
+      "ro": "Există o relație de cauzalitate între cele două fenomene?",
+      "ru": "Есть ли причинно-следственная связь между этими двумя явлениями?"
+    },
+    "note": "Когда речь идёт о причинности как общем принципе, обычно употребляют ед. ч."
   },
   {
     "id": "B2.d2074",
@@ -2276,14 +2274,14 @@
     "theme": "abstract",
     "noun": {
       "gender": "f",
-      "plural": "",
-      "definite": "coerența",
-      "uncountable": true
+      "plural": "coerențe",
+      "definite": "coerența"
     },
     "example": {
-      "ro": "Coerența textului depinde de legătura dintre idei.",
-      "ru": "Связность текста зависит от связи между идеями."
-    }
+      "ro": "Exemplele dau coerență textului.",
+      "ru": "Примеры придают тексту связность."
+    },
+    "note": "О связности текста обычно говорят в ед. ч. Textul nu are coerență. — Тексту не хватает связности."
   },
   {
     "id": "B2.d061",
@@ -2317,8 +2315,8 @@
       "fpl": "comparabile"
     },
     "example": {
-      "ro": "Avem nevoie de un număr comparabil pentru fiecare perioadă.",
-      "ru": "Нам нужно сопоставимое число за каждый период."
+      "ro": "Chiria este comparabilă cu cea din cartierul vecin.",
+      "ru": "Арендная плата сопоставима с той, что в соседнем районе."
     }
   },
   {
@@ -2335,8 +2333,8 @@
       "definite": "compensația"
     },
     "example": {
-      "ro": "Daria propune o sesiune nouă ca posibilă compensație.",
-      "ru": "Дария предлагает новую сессию как возможную компенсацию."
+      "ro": "Am primit o compensație pentru întârzierea trenului.",
+      "ru": "Я получил компенсацию за задержку поезда."
     }
   },
   {
@@ -2371,8 +2369,8 @@
       "definite": "completarea"
     },
     "example": {
-      "ro": "Completarea formularului durează cât este necesar pentru verificare.",
-      "ru": "Заполнение формуляра длится столько, сколько нужно для проверки."
+      "ro": "Aveți nevoie de ajutor la completarea formularului?",
+      "ru": "Вам нужна помощь с заполнением бланка?"
     }
   },
   {
@@ -2413,8 +2411,8 @@
       "uncountable": true
     },
     "example": {
-      "ro": "Confidențialitatea cere un acces limitat la listă.",
-      "ru": "Конфиденциальность требует ограниченного доступа к списку."
+      "ro": "Vă rugăm să respectați confidențialitatea datelor personale.",
+      "ru": "Просим вас соблюдать конфиденциальность персональных данных."
     }
   },
   {
