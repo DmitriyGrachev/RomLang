@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
+import {communicationChapters} from './fixtures/communication-chapters.ts';
 import {publishedCoverage} from '../lib/course/coverage-material.ts';
 import {deepChapters, deepCounts} from '../lib/course/deep.ts';
 import {normalizeDeep} from '../lib/course/deep-grading.ts';
@@ -97,6 +98,7 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
   const ids: string[] = [];
   const prior: string[] = [];
   const stageFour: string[] = [];
+  const stageFive: string[] = [];
   for (const chapter of deepChapters) {
     const added = (id: string) => {
       const entry = chapter.editionIndex?.[id];
@@ -106,6 +108,7 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
     let extended = false;
     for (const step of buildLessonSteps(chapter, [], publishedCoverage)) {
       ids.push(step.id);
+      if (!communicationChapters.has(chapter.id)) stageFive.push(step.id);
       if (chapter.sinceSchedulePolicy !== 4
         && (step.kind === 'theory' || (step.exercise.sinceSchedulePolicy ?? 1) < 4)) stageFour.push(step.id);
       if (existing) {
@@ -131,8 +134,8 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
     }
   }
   assert.equal(ids.length, deepCounts.practice + deepChapters.reduce((sum, chapter) => sum + chapter.sections.length, 0));
-  assert.equal(ids.length, 2942);
-  assert.equal(createHash('sha256').update(ids.join('\n')).digest('hex'),
+  assert.equal(stageFive.length, 2942);
+  assert.equal(createHash('sha256').update(stageFive.join('\n')).digest('hex'),
     '6e1f9ee69df85fd6d0ff268a1651e6b97ce6f78313a84f1a7db6c91c68760a5e');
   assert.equal(prior.length, 2677);
   assert.equal(stageFour.length, 2810);

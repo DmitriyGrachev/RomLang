@@ -1,0 +1,20 @@
+// Topic order also fixes the pair of translated examples used for each row.
+export const communicationChapters = new Map([
+  ['G.A1.25', {after: 'G.A1.03', topics: 'F01 F02 F03 F04 F39 T01 T02 R07'.split(' ')}],
+  ['G.A1.26', {after: 'G.A1.22', topics: 'T11 T14 T15 T24 F65 F56 R04 F07'.split(' ')}],
+  ['G.A2.31', {after: 'G.A2.14', topics: 'F05 F06 F08 F09 F10 F11 T04 T31'.split(' ')}],
+  ['G.A2.32', {after: 'G.A2.17', topics: 'T33 T34 T27 T28 T29 F44 C01'.split(' ')}],
+  ['G.A2.33', {after: 'G.A2.24', topics: 'F26 F28 F30 F31 F32 F68 R01 R05 R06'.split(' ')}],
+  ['G.A2.34', {after: 'G.A2.25', topics: 'T06 T07 T12 F20 F23 F24 F67 T25 C04'.split(' ')}],
+  ['G.A2.35', {after: 'G.A2.28', topics: 'T16 T17 T20 T44 T49 F37 F42'.split(' ')}],
+  ['G.B1.31', {after: 'G.B1.21', topics: 'F14 F15 F16 F17 F18 F21 F22 F72'.split(' ')}],
+  ['G.B1.32', {after: 'G.B1.30', topics: 'F12 F25 F29 F33 F69 F71 F73 F74 T03 R03'.split(' ')}],
+  ['G.B1.33', {after: 'G.B1.26', topics: 'F38 F41 F51 F52 F53 F62 T54 C12'.split(' ')}],
+  ['G.B1.34', {after: 'G.B1.28', topics: 'T21 T22 T23 F27 F70 F75 F76 F77 C02 R11'.split(' ')}],
+  ['G.B1.35', {after: 'G.B1.27', topics: 'T30 T41 T42 T48 F34 F48 C10'.split(' ')}],
+  ['G.B2.36', {after: 'G.B2.04', topics: 'T35 C06 T32 T53 T43 T45'.split(' ')}],
+  ['G.B2.37', {after: 'G.B2.16', topics: 'T46 T47 C09 F57 F58 F59 F60'.split(' ')}],
+  ['G.B2.38', {after: 'G.B2.22', topics: 'R02 R08 R10 C07 C05 T40'.split(' ')}],
+  ['G.B2.39', {after: 'G.B2.30', topics: 'F40 T50 T51 T52 C03 C11'.split(' ')}],
+  ['G.B2.40', {after: 'G.B2.31', topics: 'T36 T37 T38 T39 C08 C13'.split(' ')}],
+]);
