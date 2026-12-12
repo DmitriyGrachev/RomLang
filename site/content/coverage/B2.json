@@ -1118,6 +1118,51 @@
     },
     "transferPrompt": "Două cronici despre același spectacol spun: „Decorul auster concentrează atenția”; „Pauzele prea lungi rup tensiunea”. Comparați criteriile și spuneți dacă observațiile se exclud."
   },
+  "G.B2.40.o1": {
+    "section": "formation",
+    "vocabulary": [
+      "intenția autoarei",
+      "compoziția tabloului"
+    ],
+    "example": "În prim-plan se văd două farfurii ciobite.",
+    "genre": "Подпись к картине",
+    "transferPrompt": "На холсте «Umbra» тень дерева занимает всё пространство перед зрителем, вдали виден человек без тени. Автор пояснил „Am vrut să arăt arșița”. Опишите композицию по-румынски, передайте заявленную цель и защитите своё прочтение двумя видимыми деталями. Проверьте, где кончаются слова автора.",
+    "source": {
+      "title": "CEFR Companion Volume · Analysis and criticism of creative texts, p. 107",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=107",
+      "note": "Оценка художественного решения с учётом особенностей произведения."
+    }
+  },
+  "G.B2.40.o2": {
+    "section": "usage",
+    "vocabulary": [
+      "tempoul interpretării",
+      "un plan general"
+    ],
+    "example": "În plan general, băiatul pare minuscul între macarale.",
+    "genre": "Комментарий к кинопоказу",
+    "transferPrompt": "В эпизоде «Gheața» виден весь каток и единственная пара коньков у бортика. Вместо музыки слышен скрип качелей. Оцените по-румынски, убедительно ли показано отсутствие детей. Свяжите оценку с изображением и звуком, затем предложите иной смысл скрипа. Проверьте обе опоры.",
+    "source": {
+      "title": "CEFR Companion Volume · Expressing a personal response to creative texts, p. 106",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=106",
+      "note": "Обоснованная личная реакция на произведение."
+    }
+  },
+  "G.B2.40.o3": {
+    "section": "contrasts",
+    "vocabulary": [
+      "criteriul de evaluare",
+      "versiunea extinsă"
+    ],
+    "example": "A doua cronică laudă ritmul, dar critică durata spectacolului.",
+    "genre": "Заметка для театрального клуба",
+    "transferPrompt": "О премьере «Stupul» написали „Fiecare cuvânt ajunge până la noi” и „Prea multe scene într-un singur minut”. Сопоставьте по-румынски критерии и порекомендуйте постановку или отговорите от неё зрителя, который боится потерять нить сюжета. Проверьте, что рекомендация учитывает оба мнения.",
+    "source": {
+      "title": "CEFR Companion Volume · Analysis and criticism of creative texts, p. 107",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/pdf/16809ea0d4#page=107",
+      "note": "Оценка художественного решения с учётом особенностей произведения."
+    }
+  },
   "G.B2.32.o1": {
     "section": "formation",
     "example": "Dacă am fi avut timp, am fi testat varianta.",
