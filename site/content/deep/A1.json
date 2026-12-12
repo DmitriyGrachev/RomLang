@@ -8822,7 +8822,7 @@
           "prompt": "Сколько новых стульев?",
           "answers": [
             "două",
-            "Două scaune noi",
+            "două scaune noi",
             "2",
             "2 scaune"
           ],
@@ -17576,7 +17576,7 @@
           "prompt": "Сколько стульев у двери?",
           "answers": [
             "două",
-            "Două scaune",
+            "două scaune",
             "2",
             "2 scaune"
           ],
@@ -20112,8 +20112,8 @@
           "prompt": "Сколько килограммов яблок?",
           "answers": [
             "două",
-            "Două kilograme",
-            "Două kilograme de mere",
+            "două kilograme",
+            "două kilograme de mere",
             "2",
             "2 kg"
           ],
@@ -20150,7 +20150,7 @@
           "prompt": "Сколько стаканов нужно?",
           "answers": [
             "șase",
-            "Șase pahare",
+            "șase pahare",
             "6",
             "6 pahare"
           ],
@@ -20163,8 +20163,8 @@
           "prompt": "Сколько бутылок воды берёт?",
           "answers": [
             "două",
-            "Două sticle",
-            "Două sticle de apă",
+            "două sticle",
+            "două sticle de apă",
             "2",
             "2 sticle"
           ],
@@ -21407,9 +21407,9 @@
           "prompt": "До какого часа может остаться Paul?",
           "answers": [
             "până la trei",
-            "Până la ora trei",
-            "Până la 15:00",
-            "Până la ora 15"
+            "până la ora trei",
+            "până la 15:00",
+            "până la ora 15"
           ],
           "frames": [
               "Paul poate sta {}.",
@@ -21423,8 +21423,8 @@
           "prompt": "Какие дни предложены?",
           "answers": [
             "miercuri și joi",
-            "Joi și miercuri",
-            "Miercuri sau joi"
+            "joi și miercuri",
+            "miercuri sau joi"
           ],
           "frames": [
               "Recepționera propune {}."
@@ -22661,7 +22661,7 @@
           "prompt": "Сколько стульев в наборе?",
           "answers": [
             "patru",
-            "Patru scaune",
+            "patru scaune",
             "4",
             "4 scaune"
           ],
@@ -25274,9 +25274,9 @@
           "prompt": "Во сколько Ana должна прийти?",
           "answers": [
             "la șase",
-            "La ora șase",
-            "La 6",
-            "La ora 6"
+            "la ora șase",
+            "la 6",
+            "la ora 6"
           ],
           "frames": [
               "Ana trebuie să vină {}.",
@@ -26679,9 +26679,9 @@
           "prompt": "Во сколько Paul придёт на вокзал?",
           "answers": [
             "la opt",
-            "La ora opt",
-            "La 8",
-            "La ora 8"
+            "la ora opt",
+            "la 8",
+            "la ora 8"
           ],
           "frames": [
               "Paul va veni la gară {}.",
@@ -26704,9 +26704,9 @@
           "prompt": "Во сколько она придёт?",
           "answers": [
             "la ora unsprezece",
-            "La unsprezece",
-            "La 11",
-            "La ora 11"
+            "la unsprezece",
+            "la 11",
+            "la ora 11"
           ],
           "frames": [
               "Irina va veni {}.",
@@ -30523,10 +30523,10 @@
           "prompt": "Во сколько приём?",
           "answers": [
             "la ora patru",
-            "La patru",
-            "La 16:00",
-            "La ora 16",
-            "La patru după-amiaza"
+            "la patru",
+            "la 16:00",
+            "la ora 16",
+            "la patru după-amiaza"
           ],
           "frames": [
               "Programarea este {}.",
@@ -31853,9 +31853,9 @@
           "prompt": "Какое новое время она предлагает?",
           "answers": [
             "vineri la nouă",
-            "Vineri la ora nouă",
-            "Vineri dimineața la nouă",
-            "Vineri la 9"
+            "vineri la ora nouă",
+            "vineri dimineața la nouă",
+            "vineri la 9"
           ],
           "frames": [
               "Irina poate veni {}.",

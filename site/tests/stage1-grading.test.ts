@@ -48,7 +48,7 @@ const results: [id: string, frame: string, markers?: string[]][] = [
   ['B2.19.retention.04', '___'],
   ['B2.19.retention.06', '___'],
   ['B2.25.practice.04', '___'],
-  ['B2.32.retention.04', '___', resultMarkers.filter(marker => marker !== 'deci')],
+  ['B2.32.retention.04', '___'],
   ['B2.32.control.11', '___'],
 ];
 
@@ -56,7 +56,6 @@ test('consequences preserve the requested sentence, register and logical relatio
   for (const [id, frame, markers = resultMarkers] of results) {
     const fill = (marker: string) => frame.replace('___', marker);
     const wrong = [...otherRelations, 'pentru că', 'ca să', 'în încheiere'];
-    if (id === 'B2.32.retention.04') wrong.push('deci');
     if (markers === clauseMarkers) wrong.push(...consecutive.map(marker => marker + ','));
     check(id, markers.map(fill), wrong.map(fill));
   }

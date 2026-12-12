@@ -9866,7 +9866,9 @@
         {
           "prompt": "Unde trebuie puse?",
           "answers": [
-            "pe masa din dreapta"
+            "pe masa din dreapta",
+            "pe masa de lângă fereastră",
+            "pe masa din dreapta, de lângă fereastră"
           ],
           "frames": [
             "Trebuie puse {}."
@@ -9877,11 +9879,13 @@
           "prompt": "Ce reper clarifică masa indicată de regizor?",
           "answers": [
             "fereastra",
-            "masa de lângă fereastră"
+            "masa de lângă fereastră",
+            "Reperul este fereastra",
+            "Masa este lângă fereastră",
+            "Masa indicată este lângă fereastră",
+            "Regizorul a indicat masa de lângă fereastră"
           ],
-          "frames": [
-            "Regizorul a indicat {}."
-          ],
+          "format": "full",
           "explanation": "Основание в новом фрагменте: Colaboratoarea a întrebat dacă masa din dreapta înseamnă dreapta publicului sau dreapta actorilor. Regizorul și-a dat seama că instrucțiunea rămăsese ambiguă, deși formula de politețe era corectă. A arătat masa aflată lângă fereastră și a adăugat acest reper pe fișa de recuzită. Echipa a lipit apoi o etichetă pe cutia fotografiilor, indicând scena în care sunt folosite. Un actor a propus să aducă toate obiectele de la început, ca să economisească timp. Propunerea a fost respinsă pentru că spațiul era mic și obiectele altor scene puteau fi încurcate. Fotografiile au rămas în cutie până după pauză, conform cererii inițiale."
         }
       ]
@@ -39134,7 +39138,6 @@
         {
           "prompt": "Ce înseamnă actual în exemplu?",
           "answers": [
-            "actualul",
             "de acum",
             "din prezent",
             "în vigoare",
@@ -46373,9 +46376,10 @@
           "Astfel",
           "De aceea",
           "Ca atare",
-          "Din acest motiv"
+          "Din acest motiv",
+          "Deci"
         ],
-        "explanation": "Prin urmare обозначает следствие предшествующего рассуждения, запрос дополнительных сведений. В начале фразы первое слово пишется с прописной буквы, а после маркера здесь стоит запятая.",
+        "explanation": "Prin urmare обозначает следствие предшествующего рассуждения, запрос дополнительных сведений. В начале фразы первое слово пишется с прописной буквы, а после маркера здесь стоит запятая. Deci тоже верно; в официальном письме обычно выбирают более книжное Prin urmare или În consecință.",
         "hint": "Выражение стоит в начале фразы. Выберите маркер следствия, который объясняет переход от основания к просьбе."
       },
       {

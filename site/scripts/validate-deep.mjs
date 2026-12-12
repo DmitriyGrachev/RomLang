@@ -63,9 +63,11 @@ for(const c of chapters){
   for (const [index, question] of c.listening[group].entries()) {
    const {format, frames} = question;
    const location = base + '.listening.' + group + '[' + index + ']';
-   ensure(format === undefined || format === 'short', location + ': invalid format');
+   ensure(format === undefined || format === 'short' || format === 'full', location + ': invalid format');
+   ensure(frames?.length || format, location + ': answer format not stated (add frames, format short or format full)');
+   if (format === 'full') ensure(question.answers.some(answer => words(answer) >= 3), location + ': format full needs a full-sentence key');
    if (frames === undefined) continue;
-   ensure(format !== 'short', location + ': short answers cannot have frames');
+   ensure(format === undefined, location + ': frames cannot be combined with format');
    ensure(Array.isArray(frames), location + ': expected frames array');
    if (!Array.isArray(frames)) continue;
    const seen = new Set();

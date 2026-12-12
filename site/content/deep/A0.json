@@ -3975,7 +3975,7 @@
         {
           "prompt": "В какой день Ana в гостинице?",
           "answers": [
-            "Joi"
+            "joi"
           ],
           "frames": [
               "{} Ana este la hotel.",
@@ -8421,7 +8421,7 @@
         {
           "prompt": "Когда Paul повторит?",
           "answers": [
-            "Mâine"
+            "mâine"
           ],
           "frames": [
               "{} Paul repetă.",

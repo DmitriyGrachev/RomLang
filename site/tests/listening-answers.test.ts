@@ -3,7 +3,7 @@ import test from 'node:test';
 import {catalog} from '../lib/course/data.ts';
 import {gradeDeepAnswer, listeningReceiptSummary} from '../lib/course/deep-engine.ts';
 import {GRADING_RULES} from '../lib/course/grading-rules.ts';
-import {listeningAnswerKey, listeningCoverageGaps} from '../lib/course/listening-answers.ts';
+import {listeningAnswerKey, listeningCoverageGaps, listeningFormatHint} from '../lib/course/listening-answers.ts';
 import {emptySnapshot, reduceEvents, validateEvent} from '../lib/course/record-engine.ts';
 import {serverCatalog} from '../lib/course/server-catalog.ts';
 import {createLearningSync} from '../lib/course/sync.ts';
@@ -36,17 +36,52 @@ test('each frame expands every answer once, including sentence-initial answers',
   const key = listeningAnswerKey({
     answers: ['el', 'Ion', 'el'], frames: ['{} a plecat primul.', 'Primul a plecat {}.'],
   });
-  assert.deepEqual(key.answers, ['el', 'Ion', 'el a plecat primul.', 'Ion a plecat primul.',
+  assert.deepEqual(key.answers, ['el', 'Ion', 'El a plecat primul.', 'Ion a plecat primul.',
     'Primul a plecat el.', 'Primul a plecat Ion.']);
   assert.equal(gradeDeepAnswer('El a plecat primul.', key).status, 'correct');
 });
 
-test('coverage reports only unmarked questions with all answers up to four words', () => {
+test('coverage reports every question whose answer format is not stated, whatever the key length', () => {
   const uncovered = {...question, frames: undefined};
+  const long = {...uncovered, answers: ['în sala de ședințe', 'Registrul era în sala de ședințe de la etaj']};
   assert.deepEqual(listeningCoverageGaps([{id: 'test', listening: {
     questions: [question, uncovered, {...uncovered, format: 'short'}],
-    transferQuestions: [{...uncovered, answers: ['da', 'da el a venit ieri']}, {...uncovered, frames: []}],
-  }}]), ['test.listening.questions[1] Unde era registrul?', 'test.listening.transferQuestions[1] Unde era registrul?']);
+    transferQuestions: [long, {...long, format: 'full'}, {...uncovered, frames: []}],
+  }}]), ['test.listening.questions[1] Unde era registrul?', 'test.listening.transferQuestions[0] Unde era registrul?',
+    'test.listening.transferQuestions[2] Unde era registrul?']);
+});
+
+test('the sample answer after checking is a properly capitalised sentence', () => {
+  const sample = (answer: string, q: {answers: string[]; frames: string[]}) => gradeDeepAnswer(answer, listeningAnswerKey(q));
+  const notebook = sample('caietul colegei nu avea etichetă', {answers: ['caietul colegei'], frames: ['{} nu avea etichetă.']});
+  assert.deepEqual(notebook, {status: 'correct', canonical: 'Caietul colegei nu avea etichetă.'});
+  const apples = sample('Ana cere două kilograme de mere.', {answers: ['două', 'două kilograme de mere'], frames: ['Ana cere {}.']});
+  assert.equal(apples.canonical, 'Ana cere două kilograme de mere.');
+  const name = sample('Pe ghid îl cheamă Mihai', {answers: ['Mihai'], frames: ['Pe ghid îl cheamă {}.']});
+  assert.equal(name.canonical, 'Pe ghid îl cheamă Mihai.');
+});
+
+test('typographic quotes in a frame may be typed as plain quotes', () => {
+  const key = listeningAnswerKey({answers: ['Ana'], frames: ['{} spune „Sunt aici”.']});
+  for (const answer of ['Ana spune „Sunt aici”.', 'Ana spune "Sunt aici".', 'ana spune "sunt aici"']) {
+    assert.equal(gradeDeepAnswer(answer, key).status, 'correct', answer);
+  }
+});
+
+test('each question carries its own answer-format instruction', () => {
+  assert.equal(listeningFormatHint({format: 'short'}), 'Ответьте кратко по-румынски.');
+  assert.equal(listeningFormatHint({frames: ['{}.']}), 'Можно ответить кратко или полным предложением.');
+  assert.equal(listeningFormatHint({format: 'full'}), 'Можно ответить кратко или полным предложением.');
+  assert.equal(listeningFormatHint({}), '');
+});
+
+test('G.B2.07 accepts the window as the landmark and rejects the window as the indicated object', () => {
+  const [where, landmark] = catalog.studyChapters!.get('G.B2.07')!.listening.transferQuestions.slice(2, 4);
+  const grade = (answer: string, q: typeof where) => gradeDeepAnswer(answer, listeningAnswerKey(q)).status;
+  assert.equal(grade('Reperul este fereastra.', landmark), 'correct');
+  assert.equal(grade('Regizorul a indicat masa de lângă fereastră.', landmark), 'correct');
+  assert.equal(grade('Regizorul a indicat fereastra.', landmark), 'incorrect');
+  assert.equal(grade('pe masa de lângă fereastră', where), 'correct');
 });
 
 function submission(answer: string): LearningEvent {
@@ -81,7 +116,7 @@ test('listening replay and display preserve old scores, import applies current r
   }
 });
 
-test('every short-answer listening question in the course is framed or marked short', async () => {
+test('every listening question in the course states its answer format', async () => {
   const {deepChapters} = await import('../lib/course/deep.ts');
   assert.deepEqual(listeningCoverageGaps(deepChapters), []);
 });
@@ -118,4 +153,25 @@ test('negation, another participant and contrast are rejected on every framed qu
     }
   }
   assert.ok(checked > 2000, `only ${checked} negative variants checked`);
+});
+
+test('a capitalised key inside a frame is a proper noun from the recording', async () => {
+  const {deepChapters} = await import('../lib/course/deep.ts');
+  const problems: string[] = [];
+  for (const chapter of deepChapters) {
+    const script = chapter.listening.script + ' ' + chapter.listening.transferScript;
+    const midSentence = new Set([...script.matchAll(/(?<![.!?:»"„]\s)(?<=\s)(\p{Lu}[\p{L}-]*)/gu)].map(match => match[1]));
+    for (const group of ['questions', 'transferQuestions'] as const) {
+      chapter.listening[group].forEach((question, index) => {
+        for (const frame of question.frames ?? []) {
+          if (frame.startsWith('{}')) continue;
+          for (const answer of question.answers) {
+            const word = answer.split(/[\s,]/u)[0];
+            if (/^\p{Lu}/u.test(answer) && !midSentence.has(word)) problems.push(`${chapter.id}.${group}[${index}] ${answer}`);
+          }
+        }
+      });
+    }
+  }
+  assert.deepEqual(problems, []);
 });

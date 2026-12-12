@@ -24,7 +24,7 @@ export type ListeningQuestion = {
  answers: string[];
  explanation: string;
  frames?: string[];
- format?: 'short';
+ format?: 'short' | 'full';
 };
 
 export type DeepChapter = {
