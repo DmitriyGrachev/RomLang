@@ -110,7 +110,7 @@ export function todayViewData({
   let nextReviewDue = review?.nextDue ?? Infinity;
   const dueChecks = projection.chapters.flatMap(chapter => {
     if (!history.has(chapter.id)) return [];
-    const due = Date.parse(nextStudyReview(chapter.id, snapshot.study, chapter) ?? '');
+    const due = Date.parse(nextStudyReview(chapter.id, history.get(chapter.id)!, chapter, now.getTime()) ?? '');
     if (due <= now.getTime()) return [{ chapter, due }];
     if (due < nextReviewDue) nextReviewDue = due;
     return [];

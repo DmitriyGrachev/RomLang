@@ -19,4 +19,4 @@ export function listeningReceiptSummary(history: readonly StudyEvidence[], id: s
   return {score: receipt.score, total: receipt.total, assisted: receipt.assisted};
 }
 
-export {familiarCheckAt,nextStudyReview,objectiveProgress,objectiveReviewSchedules,retentionReadyAt,retentionSeries,studyReviewMode} from './deep-progress.ts';
+export {familiarCheckAt,nextStudyReview,objectiveProgress,objectiveReviewSchedules,retentionAccess,retentionReadyAt,retentionSeries,studyReviewMode} from './deep-progress.ts';

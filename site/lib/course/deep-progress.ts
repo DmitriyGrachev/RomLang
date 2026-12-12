@@ -1,6 +1,6 @@
-import {bucharestDay} from './daily-event.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
-import {DAY_MS,FAMILIAR_CHECK_DAYS,OBJECTIVE_RETENTION_READY_DAYS,OBJECTIVE_RETRY_DAYS,objectiveIntervalDays} from './review-schedules.ts';
+import {DAY_MS,FAMILIAR_CHECK_DAYS} from './review-schedules.ts';
+import {retentionSchedule} from './retention-schedule.ts';
 import type {DeepChapter,DeepExercise,StudyEvidence} from './deep-types.ts';
 
 type ObjectiveChapter = {id: string; objectives: readonly Pick<DeepChapter['objectives'][number], 'id' | 'label'>[]};
@@ -12,76 +12,14 @@ function orderedAttempts(history:readonly StudyEvidence[],chapterId:string){
  return [...unique.values()].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)||a.id.localeCompare(b.id));
 }
 
-function checkedEvidence(items:StudyEvidence[]){
- const seen=new Set<string>();
- return items.filter(e=>{
-  if(!e.familyId||!['control','retention'].includes(e.mode??''))return false;
-  const first=!seen.has(e.familyId);
-  seen.add(e.familyId);
-  return !e.assisted&&(e.status==='correct'||e.status==='incorrect'||e.status==='spelling')&&((first&&e.novel)||e.reassessment);
- });
-}
-
-function goalEvidence(items:StudyEvidence[]){
- const checked=checkedEvidence(items);
- const baseline=checked.find(e=>e.mode==='control'&&e.status==='correct');
- const readyAt=baseline?Date.parse(baseline.at)+OBJECTIVE_RETENTION_READY_DAYS*DAY:undefined;
- const eligible=checked.filter(e=>e.mode==='control'||(readyAt!==undefined&&Date.parse(e.at)>=readyAt));
- let independent=false,retained=false,achieved=false,lastFailed:StudyEvidence|undefined;
- let lastCorrectFamily:string|undefined;
- const retentionDays=new Set<string>();
- const maintenanceDays = new Set<string>();
- let maintenanceAnchor: StudyEvidence | undefined;
- for(const e of eligible){
-  if(e.status!=='correct'){
-   independent=false;retained=false;lastFailed=e;lastCorrectFamily=undefined;retentionDays.clear();
-   maintenanceDays.clear();
-   maintenanceAnchor = undefined;
-   continue;
-  }
-  // Previous independent demonstrations remain evidence. A failure requires a
-  // different, unseen parallel task or two distinct spaced checks to recover.
-  const parallel=lastFailed&&e.novel&&e.familyId!==lastFailed.familyId;
-  if((lastCorrectFamily&&lastCorrectFamily!==e.familyId)||(achieved&&parallel))independent=true;
-  if(independent)achieved=true;
-  lastCorrectFamily=e.familyId;
-  if(independent&&e.mode==='retention'){
-   retained=true;
-   retentionDays.add(e.at.slice(0,10));
-   const maintenanceDay = bucharestDay(e.at);
-   if (maintenanceDay && !maintenanceAnchor) {
-    maintenanceDays.add(maintenanceDay);
-    if (maintenanceDays.size === 3) maintenanceAnchor = e;
-   }
-  }
- }
- const recent=eligible.slice(-2);
- return {independent,retained,readyAt,eligible,retentionDays,maintenanceAnchor,lastFailed,accuracy:recent.length?recent.filter(e=>e.status==='correct').length/recent.length:0};
-}
-
 export function objectiveProgress(chapter:ObjectiveChapter,history:readonly StudyEvidence[]){
  const relevant=orderedAttempts(history,chapter.id);
  return chapter.objectives.map(o=>{
   const all=relevant.filter(e=>e.objectiveId===o.id);
-  const {independent,retained,accuracy,eligible}=goalEvidence(all);
+  const {independent,retained,accuracy,eligible}=retentionSchedule(all);
   const assisted=all.some(e=>e.assisted&&e.status==='correct');
   return {id:o.id,label:o.label,attempts:all.length,assisted,independent,retained,accuracy,evidence:eligible};
  });
-}
-
-function objectiveReview(items:StudyEvidence[],{eligible,retentionDays,readyAt,independent}:ReturnType<typeof goalEvidence>){
- const last=eligible.at(-1);
- if(!last){
-  const first=items.find(e=>e.mode==='practice'&&!e.assisted&&e.status!=='pending');
-  return first?{at:Date.parse(first.at)+(first.status==='correct'?DAY:0),mode:'control' as const}:undefined;
- }
- if(last.status!=='correct'){
-  const mode=last.mode==='retention'?'retention' as const:'control' as const;
-  return {at:Date.parse(last.at),mode};
- }
- const interval=objectiveIntervalDays(retentionDays.size);
- const mode=readyAt!==undefined?'retention' as const:'control' as const;
- return {at:Date.parse(last.at)+(independent?interval:OBJECTIVE_RETRY_DAYS)*DAY,mode};
 }
 
 export function familiarCheckAt(item:Pick<DeepExercise,'id'|'familyId'>,history:readonly StudyEvidence[]):number|undefined{
@@ -103,13 +41,12 @@ function attemptsByGoal(attempts: StudyEvidence[]) {
 
 function scheduledObjectiveReview(
  id: string,
- items: StudyEvidence[],
+ progress: ReturnType<typeof retentionSchedule>,
  history: readonly StudyEvidence[],
  chapter?: CheckChapter,
- progress = goalEvidence(items),
 ) {
- const review = objectiveReview(items, progress);
- if (!review || !chapter) return {review};
+ if (!progress.review || !chapter || progress.maintenanceAnchor) return {review: progress.review};
+ const review = {...progress.review};
 
  const checks = chapter.exercises.filter(e => e.objectiveId === id && e.mode === review.mode);
  if (!checks.length) return {review: undefined};
@@ -126,15 +63,15 @@ function scheduledObjectiveReview(
  return {review};
 }
 
-export function objectiveReviewSchedules(chapter: ObjectiveChapter & CheckChapter, history: readonly StudyEvidence[]) {
+export function objectiveReviewSchedules(chapter: ObjectiveChapter & CheckChapter, history: readonly StudyEvidence[], now?: number) {
  const attempts = orderedAttempts(history, chapter.id);
  const byGoal = attemptsByGoal(attempts);
  return chapter.objectives.flatMap(({id}) => {
   const items = byGoal.get(id);
   if (!items) return [];
-  const progress = goalEvidence(items);
+  const progress = retentionSchedule(items, now);
   const {maintenanceAnchor} = progress;
-  const {review, retentionFallback} = scheduledObjectiveReview(id, items, history, chapter, progress);
+  const {review, retentionFallback} = scheduledObjectiveReview(id, progress, history, chapter);
   if (!review) return [];
   return [{
    id,
@@ -147,26 +84,37 @@ export function objectiveReviewSchedules(chapter: ObjectiveChapter & CheckChapte
  });
 }
 
-function firstReview(chapterId:string,history:readonly StudyEvidence[],chapter?:CheckChapter){
+function firstReview(chapterId:string,history:readonly StudyEvidence[],chapter?:CheckChapter,now?:number){
  const scheduled=[...attemptsByGoal(orderedAttempts(history,chapterId))].flatMap(([id,items])=>{
-  const {review,retentionFallback}=scheduledObjectiveReview(id,items,history,chapter);
+  const {review,retentionFallback}=scheduledObjectiveReview(id,retentionSchedule(items,now),history,chapter);
   if(retentionFallback)return [retentionFallback];
   return review?[review]:[];
  });
  return scheduled.sort((a,b)=>a.at-b.at)[0];
 }
 
-export function nextStudyReview(chapterId:string,history:readonly StudyEvidence[],chapter?:CheckChapter):string|undefined{
- const first=firstReview(chapterId,history,chapter);
+export function nextStudyReview(chapterId:string,history:readonly StudyEvidence[],chapter?:CheckChapter,now?:number):string|undefined{
+ const first=firstReview(chapterId,history,chapter,now);
  return first?new Date(first.at).toISOString():undefined;
 }
 
 export function studyReviewMode(chapterId:string,history:readonly StudyEvidence[],now=Date.now(),chapter?:CheckChapter):'practice'|'control'|'retention'{
- const review=firstReview(chapterId,history,chapter);
+ const review=firstReview(chapterId,history,chapter,now);
  return review?.mode==='retention'&&review.at>now?'practice':review?.mode??'control';
 }
-export function retentionReadyAt(chapterId:string,objectiveId:string,history:readonly StudyEvidence[]):number|undefined{
- return goalEvidence(orderedAttempts(history,chapterId).filter(e=>e.objectiveId===objectiveId)).readyAt;
+export function retentionReadyAt(chapterId:string,objectiveId:string,history:readonly StudyEvidence[],now?:number):number|undefined{
+ return retentionSchedule(orderedAttempts(history,chapterId).filter(e=>e.objectiveId===objectiveId),now).readyAt;
+}
+
+export function retentionAccess(chapter: DeepChapter, item: DeepExercise, history: readonly StudyEvidence[], now: number) {
+ const items = orderedAttempts(history, chapter.id).filter(e => e.objectiveId === item.objectiveId);
+ const progress = retentionSchedule(items, now);
+ const {review} = scheduledObjectiveReview(item.objectiveId, progress, history, chapter);
+ const due = review?.mode === 'retention' ? review.at : progress.readyAt;
+ const familiarAt = familiarCheckAt(item, history);
+ // On a training card show the objective's deadline, not the training card's cooldown.
+ const readyAt = due === undefined || item.mode === 'practice' ? due : Math.max(due, familiarAt ?? due);
+ return {readyAt, familiarAt, available: readyAt !== undefined && readyAt <= now};
 }
 
 export function retentionSeries(chapter:DeepChapter,history:readonly StudyEvidence[],now=Date.now()){
@@ -174,9 +122,11 @@ export function retentionSeries(chapter:DeepChapter,history:readonly StudyEviden
  const seen=new Set(relevant.map(e=>e.familyId));
  const result:DeepExercise[]=[];
  for(const objective of chapter.objectives){
+  const items = relevant.filter(e=>e.objectiveId===objective.id);
+  const ready = retentionSchedule(items, now).readyAt;
+  if (ready === undefined || ready > now) continue;
   const candidates=chapter.exercises.filter(e=>e.objectiveId===objective.id&&e.mode==='retention');
-  const ordinary=candidates.filter(e=>!e.recovery);
-  const latest=relevant.filter(e=>e.objectiveId===objective.id&&e.mode==='retention'&&(e.novel||e.reassessment)).at(-1);
+  const latest=items.filter(e=>e.mode==='retention'&&(e.novel||e.reassessment)).at(-1);
   const needsParallel=latest&&(latest.status!=='correct'||latest.assisted);
   const fresh=candidates.filter(e=>!seen.has(e.familyId));
   if(fresh.length)result.push((needsParallel&&fresh.find(e=>e.recovery))||fresh[0]);
@@ -189,8 +139,7 @@ export function retentionSeries(chapter:DeepChapter,history:readonly StudyEviden
    const delayed=ordered.find(e=>e.item.mode==='retention');
    const control=ordered.find(e=>e.item.mode==='control');
    if(control&&delayed&&control.available<=now&&delayed.available<=now)result.push(control.item);
-   if(delayed)result.push(delayed.item);
-   else if(ordinary.length)result.push(ordinary[0]);
+   if(delayed&&delayed.available<=now)result.push(delayed.item);
   }
  }
  return result;

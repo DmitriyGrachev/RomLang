@@ -150,6 +150,7 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     const unversioned: LearningEvent[] = events.map(event => {
       const payload = {...event.payload};
       delete payload.rules;
+      delete payload.schedulePolicy;
       if (event.type === 'study') delete payload.canonical;
       return {...event, payload};
     });

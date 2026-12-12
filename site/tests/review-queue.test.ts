@@ -379,13 +379,17 @@ test('maintenance waits for familiar tasks after hints and keeps the original de
   assert.equal(item.overdueDays, 20);
 });
 
-test('maintenance starts after three credited Bucharest days crossing UTC midnight', () => {
+test('legacy maintenance starts after three credited Bucharest days crossing UTC midnight', () => {
   const {snapshot, record, attempt} = seed();
   attempt('c1', -29);
   attempt('c2', -29);
-  const check = (family: string, at: string) => record('study', at, {
-    chapterId: chapter.id, action: 'attempt', exerciseId: `${chapter.id}.${family}`, answer: exercises[0].answers[0],
-  });
+  const check = (family: string, at: string) => {
+    record('study', at, {
+      chapterId: chapter.id, action: 'attempt', exerciseId: `${chapter.id}.${family}`, answer: exercises[0].answers[0],
+    });
+    // The historical checks were less than seven days apart, which only v1 credited.
+    delete snapshot.study.at(-1)!.schedulePolicy;
+  };
   check('r1', '2026-01-03T12:00:00Z');
   check('r2', '2026-01-04T23:30:00Z');
   check('r3', '2026-01-05T00:30:00Z');
