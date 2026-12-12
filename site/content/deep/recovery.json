@@ -302,12 +302,12 @@
   "G.B1.01": [
     "Поставь a ninge в imperfect для фона. Când am coborât, [ningea].",
     "Поставь a închide в perfect compus для завершённого события. Ieri, eu [am închis] biroul la cinci.",
-    "Опишите прежнюю привычку Дину. Раньше по вечерам он пил чай. Pe atunci, Dinu [bea] ceai în fiecare seară."
+    "Раньше Дину по вечерам пил чай. Передайте прежнюю привычку. Впишите только пропущенный фрагмент.\nPe atunci, Dinu [bea] ceai în fiecare seară."
   ],
   "G.B1.02": [
-    "Пока я писал, он читал. Вставьте временную связку.\n[În timp ce|Pe când|Când|În vreme ce] scriam, el citea.",
+    "Пока я писал, он читал. Восстановите временную связку. Впишите только пропущенный фрагмент.\n[În timp ce|Pe când|Când|În vreme ce|Cât timp|Câtă vreme] scriam, el citea.",
     "Поставь прошлую форму для мы. După ce [am terminat] raportul, am plecat. Глагол: a termina, perfect compus.",
-    "Продвиньте рассказ ко второму шагу одним словом со значением «затем». Întâi am măsurat camera, [apoi|ulterior] am comandat mobila."
+    "Передайте «затем» одним словом. Впишите только пропущенный фрагмент.\nÎntâi am măsurat camera, [apoi|ulterior] am comandat mobila."
   ],
   "G.B1.03": [
     "Укажи неопределённую владелицу. Caietul [unei] colege.",
@@ -321,11 +321,11 @@
   ],
   "G.B1.05": [
     "Дополни объектную связку. Filmul [pe care] l-a recomandat e aici.",
-    "Речь шла о выставке. Восстановите предлог со значением «о» при a vorbi. Expoziția [despre] care am vorbit se deschide joi.",
+    "Речь шла о выставке. Подберите предлог со значением «о» при a vorbi. Впишите только пропущенный фрагмент.\nExpoziția [despre|de] care am vorbit se deschide joi.",
     "Укажи получателя. Persoana [căreia] i-am telefonat a răspuns."
   ],
   "G.B1.06": [
-    "Встретим именно твою коллегу. Восстановите показатель прямого дополнения. O întâlnim [pe] colega ta.",
+    "Встретим именно твою коллегу. Восстановите показатель прямого дополнения. Впишите только пропущенный фрагмент.\nO întâlnim [pe] colega ta.",
     "Добавь ударную форму. Pe [mine] m-au chemat, nu pe tine.",
     "Верни клитику вынесенного объекта. Cheile [le] pun aici."
   ],
@@ -336,18 +336,18 @@
   ],
   "G.B1.08": [
     "Замени отчет местоимением в прошлом. Raportul? [L-am] predat ieri.",
-    "Вставьте краткое местоимение для dosarul. Напишите его отдельным словом, без стяжения.\nVreau să [îl] consult.",
+    "Замените dosarul кратким местоимением без стяжения. Впишите только пропущенный фрагмент отдельным словом.\nVreau să [îl] consult.",
     "Императив с существительным cartea, заменённым на местоимение. Ia cartea! → [Ia-o]!"
   ],
   "G.B1.09": [
     "Поставь вспомогательное для noi. Noi [am] prefera joi.",
-    "Перестройте «Merg cu voi» в предположение о себе. Aș [merge] cu voi dacă aș avea timp.",
-    "Смягчите просьбу с помощью a putea в условном наклонении. Обратитесь к одному человеку на «вы».\n[Ați putea|Dumneavoastră ați putea|Dvs. ați putea|Dv. ați putea] închide ușa, vă rog?"
+    "Перестройте «Merg cu voi» в предположение о себе. Впишите только пропущенный фрагмент.\nAș [merge] cu voi dacă aș avea timp.",
+    "Смягчите просьбу с помощью a putea в условном наклонении. Обратитесь к одному человеку на «вы». Впишите только пропущенный фрагмент.\n[Ați putea|Dumneavoastră ați putea|Dvs. ați putea|Dv. ați putea] închide ușa, vă rog?"
   ],
   "G.B1.10": [
     "Открытое условие о завтрашнем дне, a ploua в настоящем. Dacă [plouă], rămân acasă.",
-    "Представьте, что у вас есть сад. Вы говорите о себе, глагол a avea. Dacă [aș avea] o grădină, aș planta meri.",
-    "Передайте вопрос о неизвестном факте. «Придёт ли врач?» Mă întreb [dacă|de] vine medicul."
+    "Представьте, что у вас есть сад. Вы говорите о себе, глагол a avea. Впишите только пропущенный фрагмент.\nDacă [aș avea|eu aș avea] o grădină, aș planta meri.",
+    "Передайте косвенный вопрос «Придёт ли врач?». Впишите только пропущенный фрагмент.\nMă întreb [dacă|de] vine medicul."
   ],
   "G.B1.11": [
     "Согласуй причастие a afișa. Listele sunt [afișate] la intrare.",
@@ -355,18 +355,18 @@
     "Добавь выражение агентности из двух слов. Cererea a fost aprobată [de către] comisie."
   ],
   "G.B1.12": [
-    "В объявлении о продаже квартир поставьте a vinde в настоящем времени. În blocul nou se [vând] apartamente.",
+    "В объявлении о продаже квартир поставьте a vinde в настоящем времени. Впишите только пропущенный фрагмент.\nÎn blocul nou se [vând] apartamente.",
     "Поставь безличную форму a lucra. În acest atelier se [lucrează] și sâmbăta.",
-    "Покажите взаимность действия a saluta при встрече двух братьев. Frații [se salută] unul pe altul."
+    "Два капитана приветствуют друг друга перед матчем. Поставьте a saluta в возвратную форму настоящего времени. Впишите только пропущенный фрагмент.\nCei doi căpitani [se salută] înainte de meci."
   ],
   "G.B1.13": [
     "Вырази предстоящую задачу через supin. Mai avem trei pagini [de citit]. Глагол: a citi.",
-    "Сообщите о готовом результате ремонта, используя a repara. Bicicletele sunt deja [reparate].",
+    "Сообщите о результате ремонта, используя a repara. Впишите только пропущенный фрагмент.\nBicicletele sunt deja [reparate].",
     "Покажи назначение. O mașină [de cusut]. Глагол: a coase."
   ],
   "G.B1.14": [
     "Дай gerunziu от a scrie. [Scriind] des, a câștigat încredere.",
-    "Разверните «Urcând scările, am auzit muzică» во временную часть от первого лица с a urca в imperfect. În timp ce [urcam|eu urcam] scările, am auzit muzică.",
+    "Разверните «Urcând scările, am auzit muzică» во временную часть от первого лица с a urca в imperfect. Оба действия выполняет один человек или одна и та же группа. Впишите только пропущенный фрагмент.\nÎn timp ce [urcam|eu urcam|noi urcam] scările, am auzit muzică.",
     "Разверни «Citind mesajul, am înțeles.» через «когда я прочёл» в perfect compus. Când [am citit] mesajul, am înțeles."
   ],
   "G.B1.15": [
