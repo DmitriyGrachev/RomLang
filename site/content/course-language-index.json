@@ -19577,7 +19577,7 @@
     {
       "word": "sâmbătă",
       "ru": "суббота",
-      "note": "Исключение: слово на -ă, но ударение SÂM-ba-tă.",
+      "note": "Исключение для слова на -ă. Запомните ударение SÂM-bă-tă.",
       "scope": "G.A0.07",
       "source": "content/deep/A0.json"
     },
@@ -126642,22 +126642,22 @@
       "source": "content/deep/B2.json"
     },
     {
-      "word": "Fără să fi citit contractul, a semnat.",
-      "ru": "Не прочитав договор, он его подписал.",
+      "word": "Fără să fi verificat totalul, a plătit.",
+      "ru": "Не проверив итоговую сумму, он заплатил.",
       "note": "",
       "scope": "G.B2.03",
       "source": "content/deep/B2.json"
     },
     {
-      "word": "Oare să fi uitat adresa?",
-      "ru": "Неужели он забыл адрес?",
+      "word": "Oare să fi greșit adresa?",
+      "ru": "Неужели он ошибся адресом?",
       "note": "",
       "scope": "G.B2.03",
       "source": "content/deep/B2.json"
     },
     {
-      "word": "E posibil ca Dan să fi șters înregistrarea.",
-      "ru": "Возможно, Дан удалил запись.",
+      "word": "E posibil ca Ana să fi pierdut biletul.",
+      "ru": "Возможно, Ана потеряла билет.",
       "note": "",
       "scope": "G.B2.03",
       "source": "content/deep/B2.json"

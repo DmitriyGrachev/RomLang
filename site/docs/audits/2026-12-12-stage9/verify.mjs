@@ -14,28 +14,77 @@ const base = '212b7ad';
 const update = process.argv.includes('--write-identities');
 const snapshot = name => JSON.parse(execFileSync('git', ['show', base + ':site/content/deep/' + name + '.json'],
   {encoding: 'utf8', maxBuffer: 32 * 1024 * 1024}));
+// Narrow exceptions for corrections outside paragraphs and table notes.
+// Everything else, including every answer and every ID, is compared verbatim.
+const editorial = {
+  'G.A0.07': ['forms.1.rows.4.2', 'forms.3.rows.3.1', 'vocabulary.49.note', 'examples.3.why', 'practice.04.explanation'],
+  'G.A1.01': ['practice.16.prompt', 'practice.16.explanation', 'practice.16.hint'],
+  'G.B1.30': ['practice.02.prompt'],
+  'G.B2.03': ['forms.0.rows.2.2', 'forms.0.rows.4.0', 'forms.0.rows.4.1', 'forms.0.rows.4.2', 'examples.9.ro', 'examples.9.ru', 'examples.9.why', 'examples.10.ro', 'examples.10.ru', 'examples.10.why', 'examples.11.ro', 'examples.11.ru', 'examples.11.why'],
+  'G.B2.17': ['practice.19.explanation'],
+  'G.B2.22': ['practice.12.context'],
+  'G.B2.29': ['practice.01.context'],
+  'G.B2.30': ['practice.04.context'],
+};
+function originalText(chapter, prior) {
+  const copy = structuredClone(chapter);
+  for (const [i, section] of copy.sections.entries()) section.body = prior.sections[i].body;
+  for (const [i, form] of copy.forms.entries()) {
+    if ('note' in prior.forms[i]) form.note = prior.forms[i].note;
+    else delete form.note;
+  }
+  for (const field of editorial[chapter.id] ?? []) {
+    const path = field.split('.');
+    let old = prior, current = copy;
+    if (path[0] === 'practice') {
+      const id = chapter.id + '.' + path.splice(0, 2).join('.');
+      old = prior.exercises.find(item => item.id === id);
+      current = copy.exercises.find(item => item.id === id);
+    }
+    const last = path.pop();
+    for (const key of path) {
+      old = old[key];
+      current = current[key];
+    }
+    assert.equal(typeof old[last], 'string');
+    assert.equal(typeof current[last], 'string');
+    assert.notEqual(current[last], old[last], chapter.id + ' ' + field);
+    current[last] = old[last];
+  }
+  return copy;
+}
 const original = new Map();
 for (const level of studyLevels) {
   const prior = snapshot(level);
   const current = JSON.parse(readFileSync('content/deep/' + level + '.json', 'utf8'));
-  const protectedFields = group => group.map(chapter => ({
-    ...chapter, sections: chapter.sections.map(({key, title}) => ({key, title})),
-    forms: chapter.forms.map(({note, ...fields}) => fields),
-  }));
-  assert.deepEqual(protectedFields(current), protectedFields(prior), level);
+  assert.deepEqual(current.map((chapter, i) => originalText(chapter, prior[i])), prior, level);
   for (const chapter of prior) original.set(chapter.id, chapter);
 }
-for (const file of ['editions', 'recovery']) {
-  assert.deepEqual(JSON.parse(readFileSync('content/deep/' + file + '.json', 'utf8')), snapshot(file));
+assert.deepEqual(JSON.parse(readFileSync('content/deep/recovery.json', 'utf8')), snapshot('recovery'));
+const previousEditions = snapshot('editions');
+const previousIndex = JSON.parse(execFileSync('git', ['show', base + ':site/lib/course/edition-index.json'], {maxBuffer: 8 << 20}));
+const checkedEditions = structuredClone(editions);
+const checkedIndex = JSON.parse(readFileSync('lib/course/edition-index.json', 'utf8'));
+for (const id of ['G.A0.07.practice.04', 'G.B2.17.practice.19', 'G.B2.22.practice.12', 'G.B2.29.practice.01']) {
+  const name = id.split('.practice.')[0];
+  const old = original.get(name).exercises.find(e => e.id === id);
+  const fields = ['kind', 'answers', 'caseSensitive', 'punctuationSensitive', 'prompt', 'context', 'translation', 'choices', 'explanation', 'hint'];
+  const select = keys => Object.fromEntries(keys.filter(k => k in old).map(k => [k, old[k]]));
+  assert.deepEqual(checkedEditions.exercises[id].base, select(fields), id);
+  assert.deepEqual(checkedIndex[name][id].base, select(fields.slice(0, 4)), id);
+  delete checkedEditions.exercises[id].base;
+  delete checkedIndex[name][id].base;
 }
+assert.deepEqual(checkedEditions, previousEditions);
+assert.deepEqual(checkedIndex, previousIndex);
 
 // Reproduce the serializer and field order used by buildContentBundles.
-function bundle(chapter) {
+function bundle(chapter, archive = editions) {
   const keys = Object.keys(chapter.editionIndex ?? {});
   const subset = group => Object.fromEntries(keys.filter(key => group[key]).map(key => [key, group[key]]));
   return {
     chapter,
-    editions: keys.length ? {exercises: subset(editions.exercises), productive: subset(editions.productive)} : undefined,
+    editions: keys.length ? {exercises: subset(archive.exercises), productive: subset(archive.productive)} : undefined,
     sources: Object.fromEntries(chapter.sourceIds.map(id => [id, deepSources[id]])),
     visuals: visualsForChapter(chapter.id),
     coverage: Object.fromEntries(chapter.objectives.map(({id}) => [id, coverageLink(id)])),
@@ -77,7 +126,7 @@ function audit(chapter) {
   return {steps, max, screens, words, paragraphs: paragraphs.length};
 }
 
-const sequence = steps => steps.map(s => s.kind === 'practice' ? [s.id, s.exercise, s.choices] : [s.id, s.section.key]);
+const sequence = steps => steps.map(s => s.kind === 'practice' ? [s.id, s.exercise.id, s.exercise.objectiveId, s.exercise.answers, s.choices] : [s.id, s.section.key]);
 const raw = data => {
   const value = JSON.stringify(data);
   let hash = 2166136261;
@@ -88,12 +137,22 @@ const aliases = [], keys = [], counts = {};
 const totals = {steps: 0, practice: 0, paragraphs: 0, screens: 0, max: 0, words: 0, previousWords: 0, hidden: 0};
 for (const chapter of deepChapters) {
   const {id, level} = chapter;
-  const {sections, forms} = original.get(id);
-  const old = {...chapter, sections, forms};
+  const old = originalText(chapter, original.get(id));
+  // Multi-word keys used in an assessment must not newly appear in a paragraph.
+  const text = c => c.sections.flatMap(s => s.body).map(normalize);
+  const former = text(old), edited = text(chapter);
+  for (const exercise of chapter.exercises) {
+    if (exercise.mode === 'practice') continue;
+    const target = normalize(exercise.answers[0] ?? '');
+    if (target.trim().split(' ').length < 3) continue;
+    const match = paragraph => paragraph.includes(target);
+    assert.ok(!edited.some(match) || former.some(match), exercise.id);
+  }
   const previous = audit(old);
   const current = audit(chapter);
   assert.deepEqual(sequence(previous.steps), sequence(current.steps), id);
-  const before = bundle(old);
+  if (old.editionIndex) old.editionIndex = previousIndex[id];
+  const before = bundle(old, previousEditions);
   const after = bundle(chapter);
   const priorKey = lessonStorageKey(null, id, before);
   keys.push(priorKey);
@@ -138,7 +197,7 @@ const file = 'lib/course/theory-draft-keys.ts';
 const lines = aliases.map(([id, [hash, len, old, size]]) => "  ['" + id + "', ['" + hash + "', " + len + ", '" + old + "', " + size + "]],");
 const output = [
   '// Generated by docs/audits/2026-12-12-stage9/verify.mjs --write-identities.',
-  '// Same practice, choices and step order. Only the teaching text changed.',
+  '// Same task IDs, grading, choices and step order. Only teaching text changed.',
   'export const theoryDraftKeys = new Map<string, [hash: string, length: number, draftHash: string, draftLength: number]>([',
   ...lines, ']);', '',
 ].join('\n');

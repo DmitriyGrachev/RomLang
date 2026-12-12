@@ -2736,9 +2736,9 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
   assert.equal(empty, 231);
   assert.equal(authored, 728);
   // Snapshot of the old adapter on the same catalog, before extracting the matcher.
-  // Re-pinned for 244 practice tasks in 17 new chapters. Matcher unchanged.
+  // Stage 9 edited five instructions or contexts and the glossary. Matcher unchanged.
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    '63075f69618b960821bea0ede9c61f4861137b2a544744fd2db3ef12284607a1');
+    'f151fa02879d9b8eb6b2ac337aca32260369d33425b13dc01dae440d9ffa4910');
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
