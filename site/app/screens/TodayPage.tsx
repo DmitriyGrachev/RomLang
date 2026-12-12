@@ -28,7 +28,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
   /** Vocabulary of the current (or previous) chapter; the words of the day are picked from it. */
   vocabulary?: readonly VocabularyWord[];
 }) {
-  const { next, done, firstLesson, plan, minutes } = data;
+  const { next, extra, done, firstLesson, plan, minutes } = data;
   const words = useMemo(() => wordsOfDay(vocabulary, data.date), [vocabulary, data.date]);
   const segments = useMemo(() => planSegments(plan), [plan]);
   const startButton = useRef<HTMLButtonElement>(null);
@@ -61,16 +61,17 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
       </header>
       <div className="rl-today-layout">
         <div className="rl-today-main">
-          {done ? (
+          {done && (
             <Panel className="rl-today-next">
               <h2>План на сегодня выполнен</h2>
-              <Button onClick={() => navigate('training')}>Открыть тренировку</Button>
+              {!next && <Button onClick={() => navigate('training')}>Открыть тренировку</Button>}
             </Panel>
-          ) : next ? (
+          )}
+          {next && (
             <Panel className="rl-today-next" data-first={firstLesson || undefined}>
               <div className="rl-today-next-text">
                 {firstLesson ? <h2>Начните с первого урока</h2> : <>
-                  <p className="rl-today-context">{next.context}</p>
+                  <p className="rl-today-context">{next.optional && 'Дополнительно · '}{next.context}</p>
                   <ProgressSegments steps={next.steps} label="Прогресс раздела" />
                   {next.example && <div className="rl-today-example">
                     <p className="rl-today-phrase">
@@ -89,7 +90,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
                 {next.action} <kbd aria-hidden="true">Enter</kbd>
               </Button>
             </Panel>
-          ) : null}
+          )}
           {!firstLesson && <Panel>
             <div className="rl-today-plan-heading">
               <h2 id="rl-today-plan">План на сегодня</h2>
@@ -127,6 +128,15 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
               ))}
             </ol>
           </Panel>}
+          {!firstLesson && extra && <Panel>
+            <h2>Дополнительно · {extra.title}</h2>
+            <p>{extra.detail}</p>
+            {extra.done ? <p>Выполнено</p> : (
+              <Button onClick={() => navigate(extra.destination.page, extra.destination.id)}>
+                Открыть · {extra.minutes} мин
+              </Button>
+            )}
+          </Panel>}
           {backupReminder && <Panel className="rl-today-backup">
             <p>Сделай резервную копию прогресса</p>
             <Button onClick={() => navigate('progress')}>Открыть копию</Button>
@@ -152,7 +162,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
           </Panel>
           <Panel className="rl-today-card">
             <section className="rl-today-altitude">
-              <h2>До B2</h2>
+              <h2>{data.allRetained ? 'Формы всех глав закреплены' : 'До B2'}</h2>
               <div className="rl-today-altitude-body">
                 <div className="rl-today-meter" aria-hidden="true">
                   <span style={{ height: `${(altitudeShare(data.completed, data.chapterTotal) * 100).toFixed(1)}%` }} />
