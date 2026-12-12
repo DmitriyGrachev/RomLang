@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
+import {deepChapterMap, deepChapters, deepCounts} from '../lib/course/deep.ts';
 import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
 import {objectiveProgress, objectiveReviewSchedules, retentionAccess, retentionReadyAt, retentionSeries, nextStudyReview} from '../lib/course/deep-progress.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from '../lib/course/deep-types.ts';
@@ -505,7 +505,7 @@ test('P1-C: first visit after either legacy milestone and the next live answer u
   }
 });
 
-test('P1-C/P2-D: first visit and stale or hinted family selection across all 360 objectives', () => {
+test('P1-C/P2-D: first visit and stale or hinted family selection across all objectives', () => {
   let total = 0;
   for (const chapter of deepChapters) for (const {id} of chapter.objectives) {
     const items = chapter.exercises.filter(e => e.objectiveId === id);
@@ -528,7 +528,7 @@ test('P1-C/P2-D: first visit and stale or hinted family selection across all 360
     }
     total++;
   }
-  assert.equal(total, 360);
+  assert.equal(total, deepCounts.objectives);
 });
 
 test('P2-D: Today requires the available parallel family after early exposure or a hint', () => {

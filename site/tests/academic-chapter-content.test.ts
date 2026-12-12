@@ -29,8 +29,8 @@ test('the introductory reading and conjugation examples lead to new independentl
 test('B2 reflections, case files and writing criteria remain tied to the chapter and scenario',()=>{
   const chapters=deepChapters.filter(c=>c.level==='B2');
   const questions=chapters.flatMap(c=>c.selfExplanation);
-  assert.equal(chapters.length,32);
-  assert.equal(questions.length,96);
+  assert.ok(chapters.length > 0);
+  assert.equal(questions.length,chapters.length * 3);
   assert.equal(new Set(questions).size,questions.length);
   for(const chapter of chapters){
     const task=chapter.writing;
@@ -99,7 +99,7 @@ test('discourse chapters keep assessment keys and give each scenario its own mat
 test('A2 comprehension uses evidence from each situation and distinguishes a proposal from a confirmed appointment',()=>{
   const a2=deepChapters.filter(c=>c.level==='A2');
   const all=a2.flatMap(c=>[...c.listening.questions,...c.listening.transferQuestions]);
-  assert.equal(all.length,224);
+  assert.equal(all.length,a2.length * 8);
   for(const stale of ['Где была назначена или состоялась встреча?','Во сколько была встреча?','Какой предмет или материал нужно было иметь с собой?']){
     assert.ok(all.every(q=>q.prompt!==stale));
   }

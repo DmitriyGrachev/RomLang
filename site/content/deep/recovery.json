@@ -374,6 +374,11 @@
     "Вопрос об адресате. Mă întreabă [cui] i-am trimis cererea.",
     "Уточни число билетов. Nu știu [câte] bilete mai sunt."
   ],
+  "G.B1.29": [
+    "Рейс отменили. На завтра мы выбрали тот же час вылета. Вставьте одно слово перед существительным. Am ales [aceeași] oră de plecare pentru mâine.",
+    "Есть три свободных места у окна. Можно занять любое из них. Вставьте одно местоимение. Poți ocupa [oricare] dintre cele trei locuri libere.",
+    "Врач даёт советы тем, кто хочет лучше спать. Вставьте два слова вместо названия получателей. Medicul le dă sfaturi [celor care] vor să doarmă mai bine."
+  ],
   "G.B1.16": [
     "Передайте реплику Аны «Lucrez acasă» в косвенной речи. Впишите только пропущенный фрагмент.\nAna spune că [lucrează|ea lucrează] acasă.",
     "Нас попросили закрыть ворота. Восстановите действие с a închide. Впишите только пропущенный фрагмент.\nNe-a rugat [să închidem|ca noi să închidem] poarta.",

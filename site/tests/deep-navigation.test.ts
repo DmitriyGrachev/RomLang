@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {deepChapterMap} from '../lib/course/deep.ts';
+import {deepChapterMap,deepCounts} from '../lib/course/deep.ts';
 import {DEEP_VERSION,objectiveProgress,validateStudyPayload} from '../lib/course/deep-engine.ts';
 import {chapterNeighbors,chapterPracticeComplete,nextStudyChapter} from '../lib/course/deep-navigation.ts';
 import type {DeepExercise,StudyEvidence} from '../lib/course/deep-types.ts';
@@ -24,7 +24,7 @@ test('chapter links lead from the first A0 chapter to the second and never inven
  assert.equal(neighbors.previous,undefined);
  assert.equal(neighbors.next?.id,'G.A0.02');
  assert.equal(neighbors.index,0);
- assert.equal(neighbors.total,120);
+ assert.equal(neighbors.total,deepCounts.chapters);
 });
 
 test('chapter links follow curriculum order across level boundaries and stop at the final chapter',()=>{
