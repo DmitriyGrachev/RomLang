@@ -205,3 +205,14 @@ test('missing commas get feedback on new A0 attempts while stored grades survive
     assert.equal(commaFeedback(receipt.canonical, item, receipt), undefined);
   }
 });
+
+test('an imported archived A0 key still uses the current comma policy', () => {
+  const chapterId = 'G.A0.02';
+  const item = catalog.studyChapters.get(chapterId)!.exercises.find(e => e.id === 'G.A0.02.retention.02')!;
+  for (const source of [catalog, serverCatalog()]) {
+    const event = attempt(item, {chapterId, answer: 'Bună Ștefan!', status: 'incorrect'});
+    const imported = validateEvent(event, source, emptySnapshot(), 'import');
+    assert.equal(imported.payload.status, 'correct');
+    assert.equal(imported.payload.canonical, 'Bună, Ștefan!');
+  }
+});

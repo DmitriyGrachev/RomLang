@@ -110,8 +110,9 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
     (typeof p.rules === 'number' && Number.isInteger(p.rules) && p.rules >= 2 && p.rules < GRADING_RULES));
   const useEdition = context === 'import' || oldQueue;
   const key = useEdition ? importAnswerKey(chapter, exercise, p.rules) : exercise;
+  // Archived keys omit the exercise ID needed for level-specific grading.
   const result = replay ? {status:p.status,canonical:p.canonical}
-    : key ? gradeDeepAnswer(answer, key) : {status:'pending',canonical:''};
+    : key ? gradeDeepAnswer(answer, key.id ? key : {...key, id: exercise.id}) : {status:'pending',canonical:''};
   const status=chapterVersion===DEEP_VERSION?result.status:'pending';
   const objective=chapter.objectives.find(o=>o.id===exercise.objectiveId);if(!objective)throw contentError(exercise.objectiveId,'Нет учебной цели задания');
   // An offline answer can reach the server after a later attempt or hint.
