@@ -32,7 +32,20 @@ test("Цитаты, время и абзацы монолога сохраняю
 
 test("Каталог охватывает все сценарии и учитывает старую разметку", () => {
   const catalog = buildCatalog();
-  assert.equal(Object.keys(catalog).length, 288);
+  const keys = Object.keys(catalog);
+  const previous: string[] = [];
+  const added: string[] = [];
+  for (const [level, count] of Object.entries({ A0: 20, A1: 26, A2: 35, B1: 35, B2: 40 })) {
+    for (let n = 1; n <= count; n++) {
+      const id = `G.${level}.${String(n).padStart(2, "0")}`;
+      const group = level === "A0" && n >= 9 ? added : previous;
+      group.push(id + ".main", id + ".transfer");
+    }
+  }
+  assert.equal(previous.length, 288);
+  assert.equal(added.length, 24);
+  assert.equal(keys.length, 312);
+  for (const key of [...previous, ...added]) assert.ok(catalog[key]?.cues.length, key);
   assert.deepEqual(catalog["G.A0.01.main"].cues.map((cue: { speaker: string }) => cue.speaker),
     ["Ana", "Dan", "Ana", "Dan", "Ana"]);
   assert.deepEqual(catalog["G.A0.01.transfer"].speakers, ["Paul", "Irina"]);

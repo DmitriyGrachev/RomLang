@@ -59,7 +59,7 @@ export function inventory(profile) {
   return { add, clips };
 }
 
-function collectExercises(add, exercises, source, retired) {
+export function collectExercises(add, exercises, source, retired) {
   for (const e of exercises) {
     if (retired.has(e.id)) continue;
     const base = { ...source, id: e.id, edition: sha(JSON.stringify(e)).slice(0, 20) };
@@ -166,6 +166,10 @@ export function collect(profile, selected) {
   for (const level of selected) {
     collectChapters(add, level, catalog, retired);
     if (level !== "A0") collectLife(add, level);
+  }
+  for (const [id, mission] of Object.entries(read("phrase-missions"))) {
+    const level = id.split(".")[1];
+    if (selected.includes(level)) add(mission.ro, { level, file: "phrase-missions", id, field: "ro" });
   }
   collectCards(add, selected);
   return [...clips.values()];

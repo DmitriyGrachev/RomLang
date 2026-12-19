@@ -8,7 +8,7 @@ import {
   playCourseAudio, preferVoice, selectVoice, stopCourseAudio,
 } from "../lib/course/audio-playback.ts";
 import { clipUrl, lookupKey, type CourseCue } from "../lib/course/audio-manifest.ts";
-import { collect, sha, voiceProfile } from "../scripts/build-audio-manifest.mjs";
+import { collect, collectExercises, inventory, sha, voiceProfile } from "../scripts/build-audio-manifest.mjs";
 import { gapWord } from "../lib/course/gap-word.ts";
 
 const phrase = "Bună ziua!";
@@ -244,15 +244,44 @@ test("частичный звук расходует один старт без 
   assert.equal(b.attempt.onComplete.mock.callCount(), 0);
 });
 
+async function checkSpokenAnswer(b: ReturnType<typeof browser>, text: string, i: number) {
+  playCourseAudio({ ...b.attempt, cues: [{ text }] });
+  await until(() => b.spoken.length === i + 1);
+  assert.equal(b.spoken[i].text, text);
+  b.spoken[i].onend?.();
+  await until(() => b.attempt.onComplete.mock.callCount() === i + 1);
+}
+
+test("синтетические ответы на полное слово и фрагмент звучат как в описи", async t => {
+  const b = browser(t, "missing");
+  b.voices.push(voice);
+  const { add, clips } = inventory(voiceProfile("google"));
+  const cases = [
+    ["Напишите слово целиком: __r", "cer", "cer"],
+    ["Восстановите слово целиком: ___te", "ghete", "ghete"],
+    ["Вставьте фрагмент: bun___", "ă", "bună"],
+  ];
+  for (const [i, [prompt, answer, expected]] of cases.entries()) {
+    collectExercises(add, [{ id: expected, prompt, answers: [answer] }], {}, new Set());
+    const text = gapWord(prompt, answer) ?? answer;
+    assert.equal(text, expected);
+    const clip = [...clips.values()].find(c => c.origins.some((o: { id: string; field: string }) =>
+      o.id === expected && o.field === "answers.0"));
+    assert.equal(clip?.spokenText, text);
+    await checkSpokenAnswer(b, text, i);
+  }
+});
+
 test("ответы A0 на экране, в описи и в голосе браузера совпадают", async t => {
   const { deepChapterMap } = await import("../lib/course/deep.ts");
   const b = browser(t, "missing");
   b.voices.push(voice);
   const clips = collect(voiceProfile("google"), ["A0"]);
   const cases = [
-    ["G.A0.05.practice.14", "cer"],
-    ["G.A0.05.retention.03", "ghete"],
-    ["G.A0.02.practice.01", "bună"],
+    ["G.A0.05.practice.cer", "cer"],
+    ["G.A0.05.retention.ghete", "ghete"],
+    ["G.A0.09.practice.02", "Bună ziua!"],
+    ["G.A0.20.retention.01", "Nu vă aud deloc."],
   ];
   for (const [i, [id, expected]] of cases.entries()) {
     const chapter = deepChapterMap.get(id.split(".").slice(0, 3).join("."))!;
@@ -263,11 +292,7 @@ test("ответы A0 на экране, в описи и в голосе бра
       o.id === id && o.field === "answers.0"));
     assert.equal(text, expected);
     assert.equal(clip?.spokenText, text);
-    playCourseAudio({ ...b.attempt, cues: [{ text }] });
-    await until(() => b.spoken.length === i + 1);
-    assert.equal(b.spoken[i].text, text);
-    b.spoken[i].onend?.();
-    await until(() => b.attempt.onComplete.mock.callCount() === i + 1);
+    await checkSpokenAnswer(b, text, i);
   }
 });
 
