@@ -1,0 +1,1353 @@
+[
+  {
+    "id": "LX.A2.7200",
+    "lemma": "blugi",
+    "stress": "blúgi",
+    "ru": "джинсы",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "m",
+      "plural": "blugi",
+      "definite": "blugii"
+    },
+    "example": {
+      "ro": "Blugii ăștia îmi vin bine.",
+      "ru": "Эти джинсы на мне хорошо сидят."
+    },
+    "note": "O pereche de blugi — одна пара джинсов.",
+    "chapterIds": [
+      "G.A2.02"
+    ]
+  },
+  {
+    "id": "LX.A2.7201",
+    "lemma": "încălțăminte",
+    "stress": "încălțămínte",
+    "ru": "обувь",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "încălțămintea",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Caut încălțăminte pentru iarnă.",
+      "ru": "Ищу обувь на зиму."
+    },
+    "chapterIds": [
+      "G.A2.02"
+    ]
+  },
+  {
+    "id": "LX.A2.7202",
+    "lemma": "bumbac",
+    "stress": "bumbác",
+    "ru": "хлопок",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "bumbacul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Tricoul e din bumbac.",
+      "ru": "Футболка из хлопка."
+    },
+    "chapterIds": [
+      "G.A2.02"
+    ]
+  },
+  {
+    "id": "LX.A2.7203",
+    "lemma": "strâmt",
+    "stress": "strâmt",
+    "ru": "тесный; узкий",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "strâmtă",
+      "mpl": "strâmți",
+      "fpl": "strâmte"
+    },
+    "example": {
+      "ro": "Pantofii sunt prea strâmți.",
+      "ru": "Туфли слишком тесные."
+    },
+    "chapterIds": [
+      "G.A2.02"
+    ]
+  },
+  {
+    "id": "LX.A2.7204",
+    "lemma": "larg",
+    "stress": "larg",
+    "ru": "свободный; широкий",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "shopping-money",
+    "adj": {
+      "f": "largă",
+      "mpl": "largi",
+      "fpl": "largi"
+    },
+    "example": {
+      "ro": "Îmi plac cămășile largi.",
+      "ru": "Мне нравятся свободные рубашки."
+    },
+    "chapterIds": [
+      "G.A2.02"
+    ]
+  },
+  {
+    "id": "LX.A2.7205",
+    "lemma": "halat",
+    "stress": "halát",
+    "ru": "халат",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "halate",
+      "definite": "halatul"
+    },
+    "example": {
+      "ro": "Mi-am uitat halatul la hotel.",
+      "ru": "Я забыл халат в отеле."
+    },
+    "chapterIds": [
+      "G.A2.02"
+    ]
+  },
+  {
+    "id": "LX.A2.7206",
+    "lemma": "dungă",
+    "stress": "dúngă",
+    "ru": "полоска; полоса",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "dungi",
+      "definite": "dunga"
+    },
+    "example": {
+      "ro": "Ai un tricou în dungi?",
+      "ru": "У тебя есть футболка в полоску?"
+    },
+    "chapterIds": [
+      "G.A2.02"
+    ]
+  },
+  {
+    "id": "LX.A2.7207",
+    "lemma": "costum",
+    "stress": "costúm",
+    "ru": "костюм",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "n",
+      "plural": "costume",
+      "definite": "costumul"
+    },
+    "example": {
+      "ro": "La nuntă port costum.",
+      "ru": "На свадьбу я надену костюм."
+    },
+    "chapterIds": [
+      "G.A2.02"
+    ]
+  },
+  {
+    "id": "LX.A2.7208",
+    "lemma": "bijuterie",
+    "stress": "bijuteríe",
+    "ru": "украшение; драгоценность",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "f",
+      "plural": "bijuterii",
+      "definite": "bijuteria"
+    },
+    "example": {
+      "ro": "Nu port bijuterii la serviciu.",
+      "ru": "На работе я не ношу украшений."
+    },
+    "chapterIds": [
+      "G.A2.02"
+    ]
+  },
+  {
+    "id": "LX.A2.7209",
+    "lemma": "încălța",
+    "stress": "încălțá",
+    "ru": "обуваться",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "shopping-money",
+    "verb": {
+      "conjugation": "I",
+      "eu": "încalț",
+      "el": "încalță",
+      "participle": "încălțat",
+      "reflexive": "se"
+    },
+    "example": {
+      "ro": "Mă încalț și vin!",
+      "ru": "Сейчас обуюсь и приду!"
+    },
+    "note": "A se încălța — обуваться. Tu te încalți — ты обуваешься.",
+    "chapterIds": [
+      "G.A2.02"
+    ]
+  },
+  {
+    "id": "LX.A2.7210",
+    "lemma": "găină",
+    "stress": "găínă",
+    "ru": "курица",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "găini",
+      "definite": "găina"
+    },
+    "example": {
+      "ro": "Bunica are trei găini.",
+      "ru": "У бабушки три курицы."
+    },
+    "chapterIds": [
+      "G.A2.26"
+    ]
+  },
+  {
+    "id": "LX.A2.7211",
+    "lemma": "rață",
+    "stress": "ráță",
+    "ru": "утка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "rațe",
+      "definite": "rața"
+    },
+    "example": {
+      "ro": "Uite o rață cu pui!",
+      "ru": "Смотри, утка с утятами!"
+    },
+    "chapterIds": [
+      "G.A2.26"
+    ]
+  },
+  {
+    "id": "LX.A2.7212",
+    "lemma": "gâscă",
+    "stress": "gấscă",
+    "ru": "гусыня",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "gâște",
+      "definite": "gâsca"
+    },
+    "example": {
+      "ro": "Gâsca aleargă după mine!",
+      "ru": "За мной бежит гусыня!"
+    },
+    "chapterIds": [
+      "G.A2.26"
+    ]
+  },
+  {
+    "id": "LX.A2.7213",
+    "lemma": "fluture",
+    "stress": "flúture",
+    "ru": "бабочка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "m",
+      "plural": "fluturi",
+      "definite": "fluturele"
+    },
+    "example": {
+      "ro": "Un fluture a intrat în casă.",
+      "ru": "В дом залетела бабочка."
+    },
+    "chapterIds": [
+      "G.A2.26"
+    ]
+  },
+  {
+    "id": "LX.A2.7214",
+    "lemma": "țânțar",
+    "stress": "țânțár",
+    "ru": "комар",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "m",
+      "plural": "țânțari",
+      "definite": "țânțarul"
+    },
+    "example": {
+      "ro": "M-a înțepat un țânțar.",
+      "ru": "Меня укусил комар."
+    },
+    "chapterIds": [
+      "G.A2.26"
+    ]
+  },
+  {
+    "id": "LX.A2.7215",
+    "lemma": "gândac",
+    "stress": "gândác",
+    "ru": "жук",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "m",
+      "plural": "gândaci",
+      "definite": "gândacul"
+    },
+    "example": {
+      "ro": "Ai un gândac pe mânecă.",
+      "ru": "У тебя на рукаве жук."
+    },
+    "note": "Gândac de bucătărie — таракан.",
+    "chapterIds": [
+      "G.A2.26"
+    ]
+  },
+  {
+    "id": "LX.A2.7216",
+    "lemma": "tradiție",
+    "stress": "tradíție",
+    "ru": "традиция",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "tradiții",
+      "definite": "tradiția"
+    },
+    "example": {
+      "ro": "E o tradiție de familie.",
+      "ru": "Это семейная традиция."
+    },
+    "chapterIds": [
+      "G.A2.31"
+    ]
+  },
+  {
+    "id": "LX.A2.7217",
+    "lemma": "sarma",
+    "stress": "sarmá",
+    "ru": "голубец",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "sarmale",
+      "definite": "sarmaua"
+    },
+    "example": {
+      "ro": "Mai vrei o sarma?",
+      "ru": "Хочешь ещё один голубец?"
+    },
+    "note": "Один голубец — o sarma, два — două sarmale.",
+    "chapterIds": [
+      "G.A2.31"
+    ]
+  },
+  {
+    "id": "LX.A2.7218",
+    "lemma": "adidași",
+    "stress": "adidáși",
+    "ru": "кроссовки",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "shopping-money",
+    "noun": {
+      "gender": "m",
+      "plural": "adidași",
+      "definite": "adidașii"
+    },
+    "example": {
+      "ro": "Pot să probez adidașii ăștia?",
+      "ru": "Можно примерить эти кроссовки?"
+    },
+    "note": "Одна кроссовка — un adidas. Пара кроссовок — o pereche de adidași.",
+    "chapterIds": [
+      "G.A2.02"
+    ]
+  },
+  {
+    "id": "LX.A2.7219",
+    "lemma": "pasăre",
+    "stress": "pásăre",
+    "ru": "птица",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "nature-weather",
+    "noun": {
+      "gender": "f",
+      "plural": "păsări",
+      "definite": "pasărea"
+    },
+    "example": {
+      "ro": "Ce pasăre cântă așa?",
+      "ru": "Что за птица так поёт?"
+    },
+    "chapterIds": [
+      "G.A2.26"
+    ]
+  },
+  {
+    "id": "LX.A2.7220",
+    "lemma": "petrecere",
+    "stress": "petrécere",
+    "ru": "вечеринка; праздник",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "petreceri",
+      "definite": "petrecerea"
+    },
+    "example": {
+      "ro": "Vii la petrecere sâmbătă?",
+      "ru": "Придёшь на вечеринку в субботу?"
+    },
+    "chapterIds": [
+      "G.A2.31"
+    ]
+  },
+  {
+    "id": "LX.A2.7300",
+    "lemma": "zmeură",
+    "stress": "zméură",
+    "ru": "малина",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "zmeura",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Cât costă o caserolă de zmeură?",
+      "ru": "Сколько стоит лоток малины?"
+    },
+    "chapterIds": [
+      "G.A2.15"
+    ]
+  },
+  {
+    "id": "LX.A2.7301",
+    "lemma": "piersică",
+    "stress": "piérsică",
+    "ru": "персик",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "piersici",
+      "definite": "piersica"
+    },
+    "example": {
+      "ro": "Piersicile astea sunt mai dulci.",
+      "ru": "Эти персики слаще."
+    },
+    "chapterIds": [
+      "G.A2.22"
+    ]
+  },
+  {
+    "id": "LX.A2.7302",
+    "lemma": "caisă",
+    "stress": "caísă",
+    "ru": "абрикос",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "caise",
+      "definite": "caisa"
+    },
+    "example": {
+      "ro": "Pot să gust o caisă?",
+      "ru": "Можно попробовать абрикос?"
+    },
+    "chapterIds": [
+      "G.A2.14"
+    ]
+  },
+  {
+    "id": "LX.A2.7303",
+    "lemma": "nucă",
+    "stress": "núcă",
+    "ru": "грецкий орех",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "nuci",
+      "definite": "nuca"
+    },
+    "example": {
+      "ro": "Pune și o mână de nuci.",
+      "ru": "Добавь ещё горсть грецких орехов."
+    },
+    "chapterIds": [
+      "G.A2.15"
+    ]
+  },
+  {
+    "id": "LX.A2.7304",
+    "lemma": "dovlecel",
+    "stress": "dovlecél",
+    "ru": "кабачок",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "dovlecei",
+      "definite": "dovlecelul"
+    },
+    "example": {
+      "ro": "Ne ajung doi dovlecei?",
+      "ru": "Нам хватит двух кабачков?"
+    },
+    "chapterIds": [
+      "G.A2.15"
+    ]
+  },
+  {
+    "id": "LX.A2.7305",
+    "lemma": "vânătă",
+    "stress": "vấnătă",
+    "ru": "баклажан",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "vinete",
+      "definite": "vânăta"
+    },
+    "example": {
+      "ro": "Aș vrea două vinete, vă rog.",
+      "ru": "Мне два баклажана, пожалуйста."
+    },
+    "chapterIds": [
+      "G.A2.14"
+    ]
+  },
+  {
+    "id": "LX.A2.7306",
+    "lemma": "conopidă",
+    "stress": "conopídă",
+    "ru": "цветная капуста",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "conopide",
+      "definite": "conopida"
+    },
+    "example": {
+      "ro": "Unde e conopida pe care ai cumpărat-o?",
+      "ru": "Где цветная капуста, которую ты купил?"
+    },
+    "chapterIds": [
+      "G.A2.19"
+    ]
+  },
+  {
+    "id": "LX.A2.7307",
+    "lemma": "spanac",
+    "stress": "spanác",
+    "ru": "шпинат",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "",
+      "definite": "spanacul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Cât spanac pun în omletă?",
+      "ru": "Сколько шпината положить в омлет?"
+    },
+    "chapterIds": [
+      "G.A2.15"
+    ]
+  },
+  {
+    "id": "LX.A2.7308",
+    "lemma": "ridiche",
+    "stress": "ridíche",
+    "ru": "редиска",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "ridichi",
+      "definite": "ridichea"
+    },
+    "example": {
+      "ro": "Mai luăm o legătură de ridichi?",
+      "ru": "Возьмём ещё пучок редиски?"
+    },
+    "chapterIds": [
+      "G.A2.15"
+    ]
+  },
+  {
+    "id": "LX.A2.7309",
+    "lemma": "dovleac",
+    "stress": "dovleác",
+    "ru": "тыква",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "dovleci",
+      "definite": "dovleacul"
+    },
+    "example": {
+      "ro": "Aveți un dovleac mai mic?",
+      "ru": "У вас есть тыква поменьше?"
+    },
+    "chapterIds": [
+      "G.A2.22"
+    ]
+  },
+  {
+    "id": "LX.A2.7310",
+    "lemma": "porumb",
+    "stress": "porúmb",
+    "ru": "кукуруза",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "",
+      "definite": "porumbul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Am luat doi știuleți de porumb.",
+      "ru": "Я купил два початка кукурузы."
+    },
+    "chapterIds": [
+      "G.A2.15"
+    ]
+  },
+  {
+    "id": "LX.A2.7311",
+    "lemma": "mărar",
+    "stress": "mărár",
+    "ru": "укроп",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "",
+      "definite": "mărarul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "La final, adaugă mărarul tocat.",
+      "ru": "В конце добавь нарезанный укроп."
+    },
+    "chapterIds": [
+      "G.A2.21"
+    ]
+  },
+  {
+    "id": "LX.A2.7312",
+    "lemma": "mură",
+    "stress": "múră",
+    "ru": "ежевика",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "mure",
+      "definite": "mura"
+    },
+    "example": {
+      "ro": "Murele sunt mai ieftine decât afinele.",
+      "ru": "Ежевика дешевле черники."
+    },
+    "chapterIds": [
+      "G.A2.22"
+    ]
+  },
+  {
+    "id": "LX.A2.7313",
+    "lemma": "salam",
+    "stress": "salám",
+    "ru": "колбаса",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "salamuri",
+      "definite": "salamul"
+    },
+    "example": {
+      "ro": "Taie salamul în felii subțiri.",
+      "ru": "Нарежь колбасу тонкими ломтиками."
+    },
+    "chapterIds": [
+      "G.A2.13"
+    ]
+  },
+  {
+    "id": "LX.A2.7314",
+    "lemma": "gem",
+    "stress": "gem",
+    "ru": "джем",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "n",
+      "plural": "gemuri",
+      "definite": "gemul"
+    },
+    "example": {
+      "ro": "Îmi dai gemul de caise, te rog?",
+      "ru": "Передашь мне абрикосовый джем, пожалуйста?"
+    },
+    "chapterIds": [
+      "G.A2.14"
+    ]
+  },
+  {
+    "id": "LX.A2.7315",
+    "lemma": "curcan",
+    "stress": "curcán",
+    "ru": "индюк; индейка (мясо)",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "curcani",
+      "definite": "curcanul"
+    },
+    "example": {
+      "ro": "Preferi carne de pui sau de curcan?",
+      "ru": "Тебе больше нравится курица или индейка?"
+    },
+    "chapterIds": [
+      "G.A2.22"
+    ]
+  },
+  {
+    "id": "LX.A2.7316",
+    "lemma": "miel",
+    "stress": "miel",
+    "ru": "ягнёнок; ягнятина",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "miei",
+      "definite": "mielul"
+    },
+    "example": {
+      "ro": "De Paște facem friptură de miel.",
+      "ru": "На Пасху мы запекаем ягнятину."
+    },
+    "chapterIds": [
+      "G.A2.31"
+    ]
+  },
+  {
+    "id": "LX.A2.7317",
+    "lemma": "crevete",
+    "stress": "crevéte",
+    "ru": "креветка",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "m",
+      "plural": "creveți",
+      "definite": "crevetele"
+    },
+    "example": {
+      "ro": "Apoi pune creveții în tigaie.",
+      "ru": "Затем выложи креветки на сковороду."
+    },
+    "chapterIds": [
+      "G.A2.21"
+    ]
+  },
+  {
+    "id": "LX.A2.7318",
+    "lemma": "prepara",
+    "stress": "prepará",
+    "ru": "готовить; приготовить",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "food",
+    "verb": {
+      "conjugation": "I",
+      "eu": "prepar",
+      "el": "prepară",
+      "participle": "preparat"
+    },
+    "example": {
+      "ro": "Vrei să prepar eu sosul?",
+      "ru": "Хочешь, я приготовлю соус?"
+    },
+    "chapterIds": [
+      "G.A2.12"
+    ]
+  },
+  {
+    "id": "LX.A2.7319",
+    "lemma": "unge",
+    "stress": "únge",
+    "ru": "смазывать; намазывать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "food",
+    "verb": {
+      "conjugation": "III",
+      "eu": "ung",
+      "el": "unge",
+      "participle": "uns"
+    },
+    "example": {
+      "ro": "Unge tava cu puțin unt.",
+      "ru": "Слегка смажь противень сливочным маслом."
+    },
+    "chapterIds": [
+      "G.A2.13"
+    ]
+  },
+  {
+    "id": "LX.A2.7400",
+    "lemma": "oftalmolog",
+    "stress": "oftalmológ",
+    "ru": "офтальмолог",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "body-health",
+    "noun": {
+      "gender": "m",
+      "plural": "oftalmologi",
+      "definite": "oftalmologul"
+    },
+    "example": {
+      "ro": "Am programare la oftalmolog.",
+      "ru": "Я записан к офтальмологу."
+    },
+    "chapterIds": [
+      "G.A2.27"
+    ]
+  },
+  {
+    "id": "LX.A2.7401",
+    "lemma": "cardiolog",
+    "stress": "cardiológ",
+    "ru": "кардиолог",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "body-health",
+    "noun": {
+      "gender": "m",
+      "plural": "cardiologi",
+      "definite": "cardiologul"
+    },
+    "example": {
+      "ro": "Când mă poate primi cardiologul?",
+      "ru": "Когда кардиолог может меня принять?"
+    },
+    "chapterIds": [
+      "G.A2.27"
+    ]
+  },
+  {
+    "id": "LX.A2.7402",
+    "lemma": "medicină",
+    "stress": "medicínă",
+    "ru": "медицина",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "",
+      "definite": "medicina",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Sora mea studiază medicina.",
+      "ru": "Моя сестра изучает медицину."
+    },
+    "chapterIds": [
+      "G.A2.27"
+    ]
+  },
+  {
+    "id": "LX.A2.7403",
+    "lemma": "vitamină",
+    "stress": "vitamínă",
+    "ru": "витамин",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "vitamine",
+      "definite": "vitamina"
+    },
+    "example": {
+      "ro": "Ce vitamine iei acum?",
+      "ru": "Какие витамины ты сейчас принимаешь?"
+    },
+    "chapterIds": [
+      "G.A2.27"
+    ]
+  },
+  {
+    "id": "LX.A2.7404",
+    "lemma": "vindeca",
+    "stress": "vindecá",
+    "ru": "вылечить, залечить",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "body-health",
+    "verb": {
+      "conjugation": "I",
+      "eu": "vindec",
+      "el": "vindecă",
+      "participle": "vindecat"
+    },
+    "example": {
+      "ro": "Cum pot să vindec rana mai repede?",
+      "ru": "Как мне быстрее залечить рану?"
+    },
+    "note": "A se vindeca — выздоравливать, заживать.",
+    "chapterIds": [
+      "G.A2.27"
+    ]
+  },
+  {
+    "id": "LX.A2.7405",
+    "lemma": "alimentație",
+    "stress": "alimentáție",
+    "ru": "питание",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "alimentații",
+      "definite": "alimentația"
+    },
+    "example": {
+      "ro": "Medicul mă întreabă despre alimentație.",
+      "ru": "Врач спрашивает, как я питаюсь."
+    },
+    "chapterIds": [
+      "G.A2.27"
+    ]
+  },
+  {
+    "id": "LX.A2.7406",
+    "lemma": "grăsime",
+    "stress": "grăsíme",
+    "ru": "жир",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "grăsimi",
+      "definite": "grăsimea"
+    },
+    "example": {
+      "ro": "Câtă grăsime are iaurtul?",
+      "ru": "Сколько жира в йогурте?"
+    },
+    "chapterIds": [
+      "G.A2.15"
+    ]
+  },
+  {
+    "id": "LX.A2.7407",
+    "lemma": "telefona",
+    "stress": "telefoná",
+    "ru": "звонить по телефону",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "telefonez",
+      "el": "telefonează",
+      "participle": "telefonat"
+    },
+    "example": {
+      "ro": "Vă telefonez după prânz.",
+      "ru": "Я вам позвоню после обеда."
+    },
+    "chapterIds": [
+      "G.A2.35"
+    ]
+  },
+  {
+    "id": "LX.A2.7408",
+    "lemma": "ierta",
+    "stress": "iertá",
+    "ru": "прощать; простить",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "I",
+      "eu": "iert",
+      "el": "iartă",
+      "participle": "iertat"
+    },
+    "example": {
+      "ro": "Mă ierți că am întârziat?",
+      "ru": "Простишь меня за опоздание?"
+    },
+    "chapterIds": [
+      "G.A2.33"
+    ]
+  },
+  {
+    "id": "LX.A2.7409",
+    "lemma": "tăcea",
+    "stress": "tăceá",
+    "ru": "молчать; замолчать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "communication",
+    "verb": {
+      "conjugation": "II",
+      "eu": "tac",
+      "el": "tace",
+      "participle": "tăcut"
+    },
+    "example": {
+      "ro": "De ce taci?",
+      "ru": "Почему ты молчишь?"
+    },
+    "chapterIds": [
+      "G.A2.33"
+    ]
+  },
+  {
+    "id": "LX.A2.7410",
+    "lemma": "speria",
+    "stress": "speriá",
+    "ru": "пугаться; испугаться",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "feelings-character",
+    "verb": {
+      "conjugation": "I",
+      "eu": "sperii",
+      "el": "sperie",
+      "participle": "speriat",
+      "reflexive": "se"
+    },
+    "example": {
+      "ro": "Mă sperii de tunete.",
+      "ru": "Я пугаюсь грома."
+    },
+    "chapterIds": [
+      "G.A2.07"
+    ]
+  },
+  {
+    "id": "LX.A2.7411",
+    "lemma": "visa",
+    "stress": "visá",
+    "ru": "видеть во сне; мечтать",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "feelings-character",
+    "verb": {
+      "conjugation": "I",
+      "eu": "visez",
+      "el": "visează",
+      "participle": "visat"
+    },
+    "example": {
+      "ro": "Visez la o vacanță.",
+      "ru": "Мечтаю об отпуске."
+    },
+    "note": "A visa la ceva — мечтать о чём-то.",
+    "chapterIds": [
+      "G.A2.18"
+    ]
+  },
+  {
+    "id": "LX.A2.7412",
+    "lemma": "cuminte",
+    "stress": "cumínte",
+    "ru": "послушный; благоразумный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "cuminte",
+      "mpl": "cuminți",
+      "fpl": "cuminți"
+    },
+    "example": {
+      "ro": "Fii cuminte la bunica!",
+      "ru": "Веди себя хорошо у бабушки!"
+    },
+    "chapterIds": [
+      "G.A2.13"
+    ]
+  },
+  {
+    "id": "LX.A2.7413",
+    "lemma": "încântat",
+    "stress": "încântát",
+    "ru": "очень рад; в восторге",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "încântată",
+      "mpl": "încântați",
+      "fpl": "încântate"
+    },
+    "example": {
+      "ro": "Sunt încântat de idee!",
+      "ru": "Я в восторге от этой идеи!"
+    },
+    "chapterIds": [
+      "G.A2.24"
+    ]
+  },
+  {
+    "id": "LX.A2.7414",
+    "lemma": "darnic",
+    "stress": "dárnic",
+    "ru": "щедрый",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "darnică",
+      "mpl": "darnici",
+      "fpl": "darnice"
+    },
+    "example": {
+      "ro": "Bunicul e darnic de Crăciun.",
+      "ru": "На Рождество дедушка щедр на подарки."
+    },
+    "chapterIds": [
+      "G.A2.31"
+    ]
+  },
+  {
+    "id": "LX.A2.7415",
+    "lemma": "deștept",
+    "stress": "deștépt",
+    "ru": "умный; сообразительный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "feelings-character",
+    "adj": {
+      "f": "deșteaptă",
+      "mpl": "deștepți",
+      "fpl": "deștepte"
+    },
+    "example": {
+      "ro": "E mai deștept decât mine.",
+      "ru": "Он умнее меня."
+    },
+    "chapterIds": [
+      "G.A2.22"
+    ]
+  },
+  {
+    "id": "LX.A2.7416",
+    "lemma": "situat",
+    "stress": "situát",
+    "ru": "расположенный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "travel",
+    "adj": {
+      "f": "situată",
+      "mpl": "situați",
+      "fpl": "situate"
+    },
+    "example": {
+      "ro": "Hotelul e situat lângă gară.",
+      "ru": "Отель находится рядом с вокзалом."
+    },
+    "chapterIds": [
+      "G.A2.17"
+    ]
+  },
+  {
+    "id": "LX.A2.7417",
+    "lemma": "lat",
+    "stress": "lat",
+    "ru": "широкий",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "city-transport",
+    "adj": {
+      "f": "lată",
+      "mpl": "lați",
+      "fpl": "late"
+    },
+    "example": {
+      "ro": "Drumul acesta e mai lat.",
+      "ru": "Эта дорога шире."
+    },
+    "chapterIds": [
+      "G.A2.22"
+    ]
+  },
+  {
+    "id": "LX.A2.7418",
+    "lemma": "depărtare",
+    "stress": "depărtáre",
+    "ru": "даль; расстояние",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "depărtări",
+      "definite": "depărtarea"
+    },
+    "example": {
+      "ro": "În depărtare se văd munții.",
+      "ru": "Вдали видны горы."
+    },
+    "note": "În depărtare — вдали.",
+    "chapterIds": [
+      "G.A2.17"
+    ]
+  },
+  {
+    "id": "LX.A2.7419",
+    "lemma": "cetate",
+    "stress": "cetáte",
+    "ru": "крепость",
+    "pos": "noun",
+    "level": "A2",
+    "theme": "travel",
+    "noun": {
+      "gender": "f",
+      "plural": "cetăți",
+      "definite": "cetatea"
+    },
+    "example": {
+      "ro": "Cum ajungem la cetate?",
+      "ru": "Как нам добраться до крепости?"
+    },
+    "chapterIds": [
+      "G.A2.32"
+    ]
+  },
+  {
+    "id": "LX.A2.7420",
+    "lemma": "superb",
+    "stress": "supérb",
+    "ru": "великолепный",
+    "pos": "adj",
+    "level": "A2",
+    "theme": "travel",
+    "adj": {
+      "f": "superbă",
+      "mpl": "superbi",
+      "fpl": "superbe"
+    },
+    "example": {
+      "ro": "De aici avem o priveliște superbă.",
+      "ru": "Отсюда открывается великолепный вид."
+    },
+    "chapterIds": [
+      "G.A2.32"
+    ]
+  },
+  {
+    "id": "LX.A2.7421",
+    "lemma": "lovi",
+    "stress": "loví",
+    "ru": "ударить; задеть",
+    "pos": "verb",
+    "level": "A2",
+    "theme": "travel",
+    "verb": {
+      "conjugation": "IV",
+      "eu": "lovesc",
+      "el": "lovește",
+      "participle": "lovit"
+    },
+    "example": {
+      "ro": "Am lovit bordura cu roata.",
+      "ru": "Я задел колесом бордюр."
+    },
+    "note": "A se lovi — удариться, ушибиться.",
+    "chapterIds": [
+      "G.A2.09"
+    ]
+  }
+]

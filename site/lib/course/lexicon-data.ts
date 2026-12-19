@@ -11,12 +11,14 @@ import lexA1Batch01 from '../../content/lexicon/A1-01.json' with {type:'json'};
 import lexA1Batch02 from '../../content/lexicon/A1-02.json' with {type:'json'};
 import lexA1Batch03 from '../../content/lexicon/A1-03.json' with {type:'json'};
 import lexA1Batch04 from '../../content/lexicon/A1-04.json' with {type:'json'};
+import lexA1Batch05 from '../../content/lexicon/A1-05.json' with {type:'json'};
 import lexA2Batch01 from '../../content/lexicon/A2-01.json' with {type:'json'};
 import lexA2Batch02 from '../../content/lexicon/A2-02.json' with {type:'json'};
 import lexA2Batch03 from '../../content/lexicon/A2-03.json' with {type:'json'};
 import lexA2Batch04 from '../../content/lexicon/A2-04.json' with {type:'json'};
 import lexA2Batch05 from '../../content/lexicon/A2-05.json' with {type:'json'};
 import lexA2Batch06 from '../../content/lexicon/A2-06.json' with {type:'json'};
+import lexA2Batch07 from '../../content/lexicon/A2-07.json' with {type:'json'};
 import lexB1Batch01 from '../../content/lexicon/B1-01.json' with {type:'json'};
 import lexB1Batch02 from '../../content/lexicon/B1-02.json' with {type:'json'};
 import lexB1Batch03 from '../../content/lexicon/B1-03.json' with {type:'json'};
@@ -25,6 +27,7 @@ import lexB1Batch05 from '../../content/lexicon/B1-05.json' with {type:'json'};
 import lexB1Batch06 from '../../content/lexicon/B1-06.json' with {type:'json'};
 import lexB1Batch07 from '../../content/lexicon/B1-07.json' with {type:'json'};
 import lexB1Batch08 from '../../content/lexicon/B1-08.json' with {type:'json'};
+import lexB1Batch09 from '../../content/lexicon/B1-09.json' with {type:'json'};
 import lexB2Batch01 from '../../content/lexicon/B2-01.json' with {type:'json'};
 import lexB2Batch02 from '../../content/lexicon/B2-02.json' with {type:'json'};
 import lexB2Batch03 from '../../content/lexicon/B2-03.json' with {type:'json'};
@@ -50,12 +53,14 @@ export const lexiconBatches = {
   'A1-02': lexA1Batch02,
   'A1-03': lexA1Batch03,
   'A1-04': lexA1Batch04,
+  'A1-05': lexA1Batch05,
   'A2-01': lexA2Batch01,
   'A2-02': lexA2Batch02,
   'A2-03': lexA2Batch03,
   'A2-04': lexA2Batch04,
   'A2-05': lexA2Batch05,
   'A2-06': lexA2Batch06,
+  'A2-07': lexA2Batch07,
   'B1-01': lexB1Batch01,
   'B1-02': lexB1Batch02,
   'B1-03': lexB1Batch03,
@@ -64,6 +69,7 @@ export const lexiconBatches = {
   'B1-06': lexB1Batch06,
   'B1-07': lexB1Batch07,
   'B1-08': lexB1Batch08,
+  'B1-09': lexB1Batch09,
   'B2-01': lexB2Batch01,
   'B2-02': lexB2Batch02,
   'B2-03': lexB2Batch03,

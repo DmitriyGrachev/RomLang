@@ -1,0 +1,299 @@
+[
+  {
+    "id": "LX.B1.7500",
+    "lemma": "carieră",
+    "stress": "cariéră",
+    "ru": "карьера",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "cariere",
+      "definite": "cariera"
+    },
+    "example": {
+      "ro": "Vreau o carieră în cercetare.",
+      "ru": "Хочу сделать карьеру в науке."
+    },
+    "chapterIds": [
+      "G.B1.34"
+    ]
+  },
+  {
+    "id": "LX.B1.7501",
+    "lemma": "învățământ",
+    "stress": "învățămấnt",
+    "ru": "образование, система образования",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "study",
+    "noun": {
+      "gender": "n",
+      "plural": "",
+      "definite": "învățământul",
+      "uncountable": true
+    },
+    "example": {
+      "ro": "Lucrez în învățământ de zece ani.",
+      "ru": "Я уже десять лет работаю в сфере образования."
+    },
+    "chapterIds": [
+      "G.B1.34"
+    ],
+    "note": "В значении «образование» употребляй в единственном числе. A trage învățăminte — извлечь уроки."
+  },
+  {
+    "id": "LX.B1.7502",
+    "lemma": "știință",
+    "stress": "știínță",
+    "ru": "наука",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "f",
+      "plural": "științe",
+      "definite": "știința"
+    },
+    "example": {
+      "ro": "Avem un club de știință la școală.",
+      "ru": "У нас в школе есть научный кружок."
+    },
+    "chapterIds": [
+      "G.B1.34"
+    ]
+  },
+  {
+    "id": "LX.B1.7503",
+    "lemma": "colectiv",
+    "stress": "colectív",
+    "ru": "коллектив",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "work",
+    "noun": {
+      "gender": "n",
+      "plural": "colective",
+      "definite": "colectivul"
+    },
+    "example": {
+      "ro": "Mă simt bine în noul colectiv.",
+      "ru": "Мне нравится в новом коллективе."
+    },
+    "chapterIds": [
+      "G.B1.34"
+    ]
+  },
+  {
+    "id": "LX.B1.7504",
+    "lemma": "rezistență",
+    "stress": "rezisténță",
+    "ru": "сопротивление; выносливость",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "abstract",
+    "noun": {
+      "gender": "f",
+      "plural": "rezistențe",
+      "definite": "rezistența"
+    },
+    "example": {
+      "ro": "Propunerea a întâmpinat rezistență din partea colegilor.",
+      "ru": "Коллеги выступили против этого предложения."
+    },
+    "chapterIds": [
+      "G.B1.24"
+    ]
+  },
+  {
+    "id": "LX.B1.7505",
+    "lemma": "folositor",
+    "stress": "folositór",
+    "ru": "полезный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "study",
+    "adj": {
+      "f": "folositoare",
+      "mpl": "folositori",
+      "fpl": "folositoare"
+    },
+    "example": {
+      "ro": "Exemplele tale mi-au fost foarte folositoare.",
+      "ru": "Твои примеры мне очень пригодились."
+    },
+    "chapterIds": [
+      "G.B1.34"
+    ]
+  },
+  {
+    "id": "LX.B1.7506",
+    "lemma": "emisiune",
+    "stress": "emisiúne",
+    "ru": "передача на радио или телевидении",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "emisiuni",
+      "definite": "emisiunea"
+    },
+    "example": {
+      "ro": "Am auzit știrea într-o emisiune la radio.",
+      "ru": "Я услышал эту новость в радиопередаче."
+    },
+    "chapterIds": [
+      "G.B1.35"
+    ]
+  },
+  {
+    "id": "LX.B1.7507",
+    "lemma": "arhitectură",
+    "stress": "arhitectúră",
+    "ru": "архитектура",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "arhitecturi",
+      "definite": "arhitectura"
+    },
+    "example": {
+      "ro": "Îmi place arhitectura centrului vechi.",
+      "ru": "Мне нравится архитектура старого центра."
+    },
+    "chapterIds": [
+      "G.B1.03"
+    ]
+  },
+  {
+    "id": "LX.B1.7508",
+    "lemma": "război",
+    "stress": "răzbói",
+    "ru": "война",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "society-law",
+    "noun": {
+      "gender": "n",
+      "plural": "războaie",
+      "definite": "războiul"
+    },
+    "example": {
+      "ro": "Bunica era copil când a început războiul.",
+      "ru": "Когда началась война, бабушка была ребёнком."
+    },
+    "chapterIds": [
+      "G.B1.01"
+    ]
+  },
+  {
+    "id": "LX.B1.7509",
+    "lemma": "civilizație",
+    "stress": "civilizáție",
+    "ru": "цивилизация",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "civilizații",
+      "definite": "civilizația"
+    },
+    "example": {
+      "ro": "Articolul descrie viața cotidiană în civilizația romană.",
+      "ru": "В статье рассказывается о повседневной жизни древних римлян."
+    },
+    "chapterIds": [
+      "G.B1.27"
+    ]
+  },
+  {
+    "id": "LX.B1.7510",
+    "lemma": "personalitate",
+    "stress": "personalitáte",
+    "ru": "личность; выдающийся человек",
+    "pos": "noun",
+    "level": "B1",
+    "theme": "culture-media",
+    "noun": {
+      "gender": "f",
+      "plural": "personalități",
+      "definite": "personalitatea"
+    },
+    "example": {
+      "ro": "Filmul prezintă trei personalități ale culturii române.",
+      "ru": "Фильм рассказывает о трёх выдающихся деятелях румынской культуры."
+    },
+    "chapterIds": [
+      "G.B1.27"
+    ]
+  },
+  {
+    "id": "LX.B1.7511",
+    "lemma": "simboliza",
+    "stress": "simbolizá",
+    "ru": "символизировать",
+    "pos": "verb",
+    "level": "B1",
+    "theme": "culture-media",
+    "verb": {
+      "conjugation": "I",
+      "eu": "simbolizez",
+      "el": "simbolizează",
+      "participle": "simbolizat"
+    },
+    "example": {
+      "ro": "Știi ce simbolizează ramura de măslin?",
+      "ru": "Знаешь, что символизирует оливковая ветвь?"
+    },
+    "chapterIds": [
+      "G.B1.15"
+    ]
+  },
+  {
+    "id": "LX.B1.7512",
+    "lemma": "divers",
+    "stress": "divérs",
+    "ru": "разный, различный; разнообразный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "culture-media",
+    "adj": {
+      "f": "diversă",
+      "mpl": "diverși",
+      "fpl": "diverse"
+    },
+    "example": {
+      "ro": "Am citit diverse interpretări ale romanului.",
+      "ru": "Я читал разные толкования романа."
+    },
+    "chapterIds": [
+      "G.B1.27"
+    ]
+  },
+  {
+    "id": "LX.B1.7513",
+    "lemma": "natural",
+    "stress": "naturál",
+    "ru": "естественный; натуральный",
+    "pos": "adj",
+    "level": "B1",
+    "theme": "communication",
+    "adj": {
+      "f": "naturală",
+      "mpl": "naturali",
+      "fpl": "naturale"
+    },
+    "example": {
+      "ro": "Prefer un ton natural în interviuri.",
+      "ru": "Мне нравится, когда в интервью говорят естественно."
+    },
+    "chapterIds": [
+      "G.B1.21"
+    ]
+  }
+]

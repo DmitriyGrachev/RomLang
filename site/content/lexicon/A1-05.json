@@ -1,0 +1,596 @@
+[
+  {
+    "id": "LX.A1.7000",
+    "lemma": "sănătos",
+    "stress": "sănătós",
+    "ru": "здоровый",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "body-health",
+    "adj": {
+      "f": "sănătoasă",
+      "mpl": "sănătoși",
+      "fpl": "sănătoase"
+    },
+    "example": {
+      "ro": "Acum sunt sănătoasă.",
+      "ru": "Теперь я здорова."
+    },
+    "chapterIds": [
+      "G.A1.23"
+    ]
+  },
+  {
+    "id": "LX.A1.7001",
+    "lemma": "stomac",
+    "stress": "stomác",
+    "ru": "желудок",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "body-health",
+    "noun": {
+      "gender": "n",
+      "plural": "stomacuri",
+      "definite": "stomacul"
+    },
+    "example": {
+      "ro": "Mă doare stomacul după masă.",
+      "ru": "После еды у меня болит желудок."
+    },
+    "chapterIds": [
+      "G.A1.23"
+    ]
+  },
+  {
+    "id": "LX.A1.7002",
+    "lemma": "gripă",
+    "stress": "grípă",
+    "ru": "грипп",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "gripe",
+      "definite": "gripa"
+    },
+    "example": {
+      "ro": "Am gripă și stau acasă.",
+      "ru": "У меня грипп, сижу дома."
+    },
+    "chapterIds": [
+      "G.A1.23"
+    ]
+  },
+  {
+    "id": "LX.A1.7003",
+    "lemma": "stomatolog",
+    "stress": "stomatológ",
+    "ru": "стоматолог",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "body-health",
+    "noun": {
+      "gender": "m",
+      "plural": "stomatologi",
+      "definite": "stomatologul"
+    },
+    "example": {
+      "ro": "Mâine merg la stomatolog.",
+      "ru": "Завтра иду к стоматологу."
+    },
+    "chapterIds": [
+      "G.A1.23"
+    ]
+  },
+  {
+    "id": "LX.A1.7004",
+    "lemma": "cremă",
+    "stress": "crémă",
+    "ru": "крем",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "body-health",
+    "noun": {
+      "gender": "f",
+      "plural": "creme",
+      "definite": "crema"
+    },
+    "example": {
+      "ro": "Aveți cremă de mâini?",
+      "ru": "У вас есть крем для рук?"
+    },
+    "chapterIds": [
+      "G.A1.23"
+    ]
+  },
+  {
+    "id": "LX.A1.7005",
+    "lemma": "plită",
+    "stress": "plítă",
+    "ru": "варочная панель",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "plite",
+      "definite": "plita"
+    },
+    "example": {
+      "ro": "Avem o plită electrică.",
+      "ru": "У нас электрическая варочная панель."
+    },
+    "chapterIds": [
+      "G.A1.05"
+    ]
+  },
+  {
+    "id": "LX.A1.7006",
+    "lemma": "șifonier",
+    "stress": "șifoniér",
+    "ru": "шкаф для одежды",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "șifoniere",
+      "definite": "șifonierul"
+    },
+    "example": {
+      "ro": "Am un șifonier în dormitor.",
+      "ru": "У меня в спальне шкаф для одежды."
+    },
+    "chapterIds": [
+      "G.A1.05"
+    ]
+  },
+  {
+    "id": "LX.A1.7007",
+    "lemma": "confortabil",
+    "stress": "confortábil",
+    "ru": "удобный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "home",
+    "adj": {
+      "f": "confortabilă",
+      "mpl": "confortabili",
+      "fpl": "confortabile"
+    },
+    "example": {
+      "ro": "Vreau un pat confortabil.",
+      "ru": "Хочу удобную кровать."
+    },
+    "chapterIds": [
+      "G.A1.05"
+    ]
+  },
+  {
+    "id": "LX.A1.7008",
+    "lemma": "șampon",
+    "stress": "șampón",
+    "ru": "шампунь",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "n",
+      "plural": "șampoane",
+      "definite": "șamponul"
+    },
+    "example": {
+      "ro": "Mai avem șampon?",
+      "ru": "У нас ещё остался шампунь?"
+    },
+    "chapterIds": [
+      "G.A1.11"
+    ]
+  },
+  {
+    "id": "LX.A1.7009",
+    "lemma": "descuia",
+    "stress": "descuiá",
+    "ru": "отпирать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "home",
+    "verb": {
+      "conjugation": "I",
+      "eu": "descui",
+      "el": "descuie",
+      "participle": "descuiat"
+    },
+    "example": {
+      "ro": "Descui ușa cu cheia.",
+      "ru": "Я открываю дверь ключом."
+    },
+    "chapterIds": [
+      "G.A1.11"
+    ]
+  },
+  {
+    "id": "LX.A1.7010",
+    "lemma": "usca",
+    "stress": "uscá",
+    "ru": "сушить",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "home",
+    "verb": {
+      "conjugation": "I",
+      "eu": "usuc",
+      "el": "usucă",
+      "participle": "uscat"
+    },
+    "example": {
+      "ro": "Usuc rufele pe balcon.",
+      "ru": "Сушу бельё на балконе."
+    },
+    "chapterIds": [
+      "G.A1.11"
+    ]
+  },
+  {
+    "id": "LX.A1.7011",
+    "lemma": "murdar",
+    "stress": "murdár",
+    "ru": "грязный",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "home",
+    "adj": {
+      "f": "murdară",
+      "mpl": "murdari",
+      "fpl": "murdare"
+    },
+    "example": {
+      "ro": "Unde pun rufele murdare?",
+      "ru": "Куда положить грязное бельё?"
+    },
+    "chapterIds": [
+      "G.A1.11"
+    ]
+  },
+  {
+    "id": "LX.A1.7012",
+    "lemma": "sparge",
+    "stress": "spárge",
+    "ru": "разбивать",
+    "pos": "verb",
+    "level": "A1",
+    "theme": "home",
+    "verb": {
+      "conjugation": "III",
+      "eu": "sparg",
+      "el": "sparge",
+      "participle": "spart"
+    },
+    "example": {
+      "ro": "Ai grijă să nu spargi paharul!",
+      "ru": "Осторожно, не разбей стакан!"
+    },
+    "chapterIds": [
+      "G.A1.11"
+    ]
+  },
+  {
+    "id": "LX.A1.7013",
+    "lemma": "mămăligă",
+    "stress": "mămălígă",
+    "ru": "мамалыга",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "mămăligi",
+      "definite": "mămăliga"
+    },
+    "example": {
+      "ro": "Mai vrei puțină mămăligă?",
+      "ru": "Хочешь ещё немного мамалыги?"
+    },
+    "note": "Мамалыга — густая каша из кукурузной крупы.",
+    "chapterIds": [
+      "G.A1.15"
+    ]
+  },
+  {
+    "id": "LX.A1.7014",
+    "lemma": "cireașă",
+    "stress": "cireáșă",
+    "ru": "черешня",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "cireșe",
+      "definite": "cireașa"
+    },
+    "example": {
+      "ro": "Cât costă un kilogram de cireșe?",
+      "ru": "Сколько стоит килограмм черешни?"
+    },
+    "chapterIds": [
+      "G.A1.15"
+    ]
+  },
+  {
+    "id": "LX.A1.7015",
+    "lemma": "șuncă",
+    "stress": "șúncă",
+    "ru": "ветчина",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "food",
+    "noun": {
+      "gender": "f",
+      "plural": "șunci",
+      "definite": "șunca"
+    },
+    "example": {
+      "ro": "Aș vrea două felii de șuncă, vă rog.",
+      "ru": "Мне два ломтика ветчины, пожалуйста."
+    },
+    "chapterIds": [
+      "G.A1.15"
+    ]
+  },
+  {
+    "id": "LX.A1.7100",
+    "lemma": "educatoare",
+    "stress": "educatoáre",
+    "ru": "воспитательница в детском саду",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "work",
+    "noun": {
+      "gender": "f",
+      "plural": "educatoare",
+      "definite": "educatoarea"
+    },
+    "example": {
+      "ro": "Sora mea lucrează ca educatoare.",
+      "ru": "Моя сестра работает воспитательницей."
+    },
+    "chapterIds": [
+      "G.A1.10"
+    ]
+  },
+  {
+    "id": "LX.A1.7101",
+    "lemma": "economist",
+    "stress": "economíst",
+    "ru": "экономист",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "economiști",
+      "definite": "economistul"
+    },
+    "example": {
+      "ro": "Tata e economist la o bancă.",
+      "ru": "Папа работает экономистом в банке."
+    },
+    "chapterIds": [
+      "G.A1.10"
+    ]
+  },
+  {
+    "id": "LX.A1.7102",
+    "lemma": "chirurg",
+    "stress": "chirúrg",
+    "ru": "хирург",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "chirurgi",
+      "definite": "chirurgul"
+    },
+    "example": {
+      "ro": "Unchiul meu e chirurg.",
+      "ru": "Мой дядя — хирург."
+    },
+    "chapterIds": [
+      "G.A1.10"
+    ]
+  },
+  {
+    "id": "LX.A1.7103",
+    "lemma": "muncitor",
+    "stress": "muncitór",
+    "ru": "рабочий",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "work",
+    "noun": {
+      "gender": "m",
+      "plural": "muncitori",
+      "definite": "muncitorul"
+    },
+    "example": {
+      "ro": "Doi muncitori repară gardul.",
+      "ru": "Двое рабочих чинят забор."
+    },
+    "chapterIds": [
+      "G.A1.10"
+    ]
+  },
+  {
+    "id": "LX.A1.7104",
+    "lemma": "auriu",
+    "stress": "auríu",
+    "ru": "золотистый",
+    "pos": "adj",
+    "level": "A1",
+    "theme": "abstract",
+    "adj": {
+      "f": "aurie",
+      "mpl": "aurii",
+      "fpl": "aurii"
+    },
+    "example": {
+      "ro": "Îmi place geanta aurie.",
+      "ru": "Мне нравится золотистая сумка."
+    },
+    "chapterIds": [
+      "G.A1.06"
+    ]
+  },
+  {
+    "id": "LX.A1.7105",
+    "lemma": "mall",
+    "stress": "mall",
+    "ru": "торговый центр",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "n",
+      "plural": "malluri",
+      "definite": "mallul"
+    },
+    "example": {
+      "ro": "Când mergem la mall?",
+      "ru": "Когда пойдём в торговый центр?"
+    },
+    "note": "Читается «мол».",
+    "chapterIds": [
+      "G.A1.17"
+    ]
+  },
+  {
+    "id": "LX.A1.7106",
+    "lemma": "policlinică",
+    "stress": "policlínică",
+    "ru": "поликлиника",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "policlinici",
+      "definite": "policlinica"
+    },
+    "example": {
+      "ro": "Ce autobuz merge la policlinică?",
+      "ru": "Какой автобус идёт до поликлиники?"
+    },
+    "chapterIds": [
+      "G.A1.17"
+    ]
+  },
+  {
+    "id": "LX.A1.7107",
+    "lemma": "distracție",
+    "stress": "distrácție",
+    "ru": "веселье, развлечение",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "f",
+      "plural": "distracții",
+      "definite": "distracția"
+    },
+    "example": {
+      "ro": "Distracție plăcută la petrecere!",
+      "ru": "Хорошо повеселись на вечеринке!"
+    },
+    "chapterIds": [
+      "G.A1.22"
+    ]
+  },
+  {
+    "id": "LX.A1.7108",
+    "lemma": "camping",
+    "stress": "cámping",
+    "ru": "кемпинг, стоянка для палаток",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "leisure-sport",
+    "noun": {
+      "gender": "n",
+      "plural": "campinguri",
+      "definite": "campingul"
+    },
+    "example": {
+      "ro": "Stăm într-un camping lângă lac.",
+      "ru": "Мы остановились в кемпинге у озера."
+    },
+    "chapterIds": [
+      "G.A1.22"
+    ]
+  },
+  {
+    "id": "LX.A1.7109",
+    "lemma": "computer",
+    "stress": "compúter",
+    "ru": "компьютер",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "science-tech",
+    "noun": {
+      "gender": "n",
+      "plural": "computere",
+      "definite": "computerul"
+    },
+    "example": {
+      "ro": "Îmi place să desenez pe computer.",
+      "ru": "Мне нравится рисовать на компьютере."
+    },
+    "chapterIds": [
+      "G.A1.22"
+    ]
+  },
+  {
+    "id": "LX.A1.7110",
+    "lemma": "rufă",
+    "stress": "rúfă",
+    "ru": "бельё (одна вещь)",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "home",
+    "noun": {
+      "gender": "f",
+      "plural": "rufe",
+      "definite": "rufa"
+    },
+    "example": {
+      "ro": "Am multe rufe de spălat.",
+      "ru": "Мне надо постирать много белья."
+    },
+    "note": "Чаще говорят rufe. Например, rufe curate — чистое бельё.",
+    "chapterIds": [
+      "G.A1.11"
+    ]
+  },
+  {
+    "id": "LX.A1.7111",
+    "lemma": "poștă",
+    "stress": "póștă",
+    "ru": "почта, почтовое отделение",
+    "pos": "noun",
+    "level": "A1",
+    "theme": "city-transport",
+    "noun": {
+      "gender": "f",
+      "plural": "poște",
+      "definite": "poșta"
+    },
+    "example": {
+      "ro": "Unde e poșta?",
+      "ru": "Где почта?"
+    },
+    "chapterIds": [
+      "G.A1.17"
+    ]
+  }
+]

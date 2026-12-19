@@ -1,1 +1,4520 @@
-{}
+{
+  "G.A1.01": [
+    {
+      "roId": 4948874,
+      "ru": "Ты откуда?",
+      "ro": "De unde ești?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4948874",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8774062,
+      "ru": "Я учитель.",
+      "ro": "Eu sunt profesor.",
+      "roAuthor": "radubradu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8774062",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2348500,
+      "ru": "Мы хорошие друзья.",
+      "ro": "Suntem prieteni buni.",
+      "roAuthor": "mafteni",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2348500",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8616416,
+      "ru": "У меня всё хорошо, спасибо.",
+      "ro": "Sunt bine, mulțumesc.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8616416",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10525570,
+      "ru": "Я в офисе.",
+      "ro": "Sunt la birou.",
+      "roAuthor": "adrian25",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10525570",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11509768,
+      "ru": "Я у себя дома.",
+      "ro": "Sunt la mine acasă.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11509768",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12840722,
+      "ru": "Мы в саду.",
+      "ro": "Suntem în grădină.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12840722",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8632560,
+      "ru": "Вы все здесь?",
+      "ro": "Sunteți cu toții aici?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8632560",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4267533,
+      "ru": "Знаешь, где мы?",
+      "ro": "Știi unde suntem?",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4267533",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 3451674,
+      "ru": "Я не в школе.",
+      "ro": "Nu sunt la școală.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/3451674",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5677586,
+      "ru": "Я в библиотеке.",
+      "ro": "Sunt la bibliotecă.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5677586",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13130009,
+      "ru": "Где моя книга?",
+      "ro": "Unde este cartea mea?",
+      "roAuthor": "mraz",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13130009",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 705813,
+      "ru": "Я сейчас не занят.",
+      "ro": "Nu sunt ocupat acum.",
+      "roAuthor": "koosy",
+      "roUrl": "https://tatoeba.org/en/sentences/show/705813",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6587453,
+      "ru": "Ты не готов?",
+      "ro": "Nu ești gata?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6587453",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2705578,
+      "ru": "Я ещё не готов.",
+      "ro": "Încă nu sunt gata.",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2705578",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9632399,
+      "ru": "Ты в отпуске?",
+      "ro": "Ești în vacanță?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9632399",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.02": [
+    {
+      "roId": 13109770,
+      "ru": "У тебя есть карандаш?",
+      "ro": "Ai un creion?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13109770",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2317650,
+      "ru": "У меня есть словарь.",
+      "ro": "Am un dicționar.",
+      "roAuthor": "Wenceslaus",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2317650",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2709533,
+      "ru": "У тебя есть две книги?",
+      "ro": "Ai două cărți?",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2709533",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12169792,
+      "ru": "У меня нет ни одной книги.",
+      "ro": "Nu am nicio carte.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12169792",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4929912,
+      "ru": "Мне нужен интернет.",
+      "ro": "Am nevoie de internet.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4929912",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4845042,
+      "ru": "Что тебе нужно?",
+      "ro": "De ce ai nevoie?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4845042",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4845017,
+      "ru": "Мне это нужно.",
+      "ro": "Am nevoie de asta.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4845017",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2709604,
+      "ru": "Нам нужна твоя помощь!",
+      "ro": "Avem nevoie de ajutorul tău!",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2709604",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4929960,
+      "ru": "Нам нужно несколько минут.",
+      "ro": "Avem nevoie de câteva minute.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4929960",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5171122,
+      "ru": "У меня сейчас нет времени.",
+      "ro": "Nu am timp acum.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5171122",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5216590,
+      "ru": "У меня с собой нет денег.",
+      "ro": "Nu am bani la mine.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5216590",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1160422,
+      "ru": "У вас есть велосипед?",
+      "ro": "Aveți o bicicletă?",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1160422",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1142892,
+      "ru": "Сколько тебе лет?",
+      "ro": "Câți ani ai?",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1142892",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9014843,
+      "ru": "Мне двадцать семь лет.",
+      "ro": "Am douăzeci și șapte de ani.",
+      "roAuthor": "adelinaandrei",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9014843",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1156751,
+      "ru": "Мне нужны новые туфли.",
+      "ro": "Am nevoie de pantofi noi.",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1156751",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.03": [
+    {
+      "roId": 11499668,
+      "ru": "Я не ухожу.",
+      "ro": "Eu nu plec.",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11499668",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5138087,
+      "ru": "Он мой начальник.",
+      "ro": "El este șeful meu.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5138087",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4809215,
+      "ru": "Она занята.",
+      "ro": "Ea este ocupată.",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4809215",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4839783,
+      "ru": "Она не пьёт кофе.",
+      "ro": "Ea nu bea cafea.",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4839783",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1118254,
+      "ru": "У нас нет сахара.",
+      "ro": "Noi nu avem zahăr.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1118254",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2635109,
+      "ru": "Вы мои друзья.",
+      "ro": "Voi sunteți prietenii mei.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2635109",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1997725,
+      "ru": "Где они?",
+      "ro": "Unde sunt ei?",
+      "roAuthor": "Balamax",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1997725",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5120294,
+      "ru": "Они на кухне.",
+      "ro": "Ei sunt în bucătărie.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5120294",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1108779,
+      "ru": "Они сегодня не придут.",
+      "ro": "Ei nu vin astăzi.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1108779",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4932279,
+      "ru": "У них нет машины.",
+      "ro": "Ei nu au mașină.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4932279",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11481934,
+      "ru": "Они едят овощи.",
+      "ro": "Ele mănâncă legume.",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11481934",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13459827,
+      "ru": "Они заботятся о собаке?",
+      "ro": "Ele au grijă de câine?",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13459827",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10790214,
+      "ru": "У меня к вам всего один вопрос.",
+      "ro": "Am doar o întrebare pentru dumneavoastră.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10790214",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12351066,
+      "ru": "Я с вами не согласен.",
+      "ro": "Nu sunt de acord cu dumneavoastră.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12351066",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.25": [
+    {
+      "roId": 399273,
+      "ru": "Добро пожаловать!",
+      "ro": "Bine ați venit!",
+      "roAuthor": "Dorenda",
+      "roUrl": "https://tatoeba.org/en/sentences/show/399273",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 399623,
+      "ru": "Добрый вечер, как у вас дела?",
+      "ro": "Bună seara, ce mai faceți?",
+      "roAuthor": "Dorenda",
+      "roUrl": "https://tatoeba.org/en/sentences/show/399623",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5076278,
+      "ru": "А у тебя как дела?",
+      "ro": "Și tu, ce mai faci?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5076278",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13247603,
+      "ru": "Извините, как вас зовут?",
+      "ro": "Scuzați-mă, care e numele dumneavoastră?",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13247603",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4948752,
+      "ru": "Как тебя зовут?",
+      "ro": "Cum te cheamă?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4948752",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6824576,
+      "ru": "Какое красивое имя!",
+      "ro": "Ce nume frumos!",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6824576",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6609903,
+      "ru": "Какая у тебя фамилия?",
+      "ro": "Care este numele tău de familie?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6609903",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 584800,
+      "ru": "Говорите помедленнее, пожалуйста.",
+      "ro": "Vorbiți mai rar, vă rog.",
+      "roAuthor": "adynee",
+      "roUrl": "https://tatoeba.org/en/sentences/show/584800",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6602949,
+      "ru": "Ты неправильно написал моё имя.",
+      "ro": "Ai scris greșit numele meu.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6602949",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4948761,
+      "ru": "Приятно с вами познакомиться!",
+      "ro": "Îmi pare bine să vă cunosc!",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4948761",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8862603,
+      "ru": "Я тоже рад с вами познакомиться.",
+      "ro": "Și eu mă bucur să vă cunosc.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8862603",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5179483,
+      "ru": "Это мой друг.",
+      "ro": "Acesta e prietenul meu.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5179483",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 3146798,
+      "ru": "Во сколько ты придёшь?",
+      "ro": "La ce oră vii?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/3146798",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4812471,
+      "ru": "Было приятно с тобой познакомиться.",
+      "ro": "A fost o plăcere să te cunosc.",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4812471",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1108692,
+      "ru": "Увидимся завтра!",
+      "ro": "Ne vedem mâine!",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1108692",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.04": [
+    {
+      "roId": 12704254,
+      "ru": "У меня двое детей.",
+      "ro": "Am doi copii.",
+      "roAuthor": "maaster",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12704254",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 923856,
+      "ru": "У нас две девочки и два мальчика.",
+      "ro": "Avem două fete și doi băieți.",
+      "roAuthor": "cris",
+      "roUrl": "https://tatoeba.org/en/sentences/show/923856",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4121525,
+      "ru": "У нас есть собака и кошка.",
+      "ro": "Avem un câine și o pisică.",
+      "roAuthor": "pilotzolee",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4121525",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2433776,
+      "ru": "У меня три собаки.",
+      "ro": "Eu am trei câini.",
+      "roAuthor": "Ion",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2433776",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2651096,
+      "ru": "Читаю книгу.",
+      "ro": "Citesc o carte.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2651096",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5349476,
+      "ru": "Сколько стоит одно яблоко?",
+      "ro": "Cât costă un măr?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5349476",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 709013,
+      "ru": "Сколько яблок ты хочешь?",
+      "ro": "Câte mere vrei?",
+      "roAuthor": "koosy",
+      "roUrl": "https://tatoeba.org/en/sentences/show/709013",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 3438790,
+      "ru": "У тебя есть машина?",
+      "ro": "Ai o mașină?",
+      "roAuthor": "radubradu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/3438790",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12019708,
+      "ru": "Велосипед стоит между двумя машинами.",
+      "ro": "Bicicleta este între două mașini.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12019708",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5210418,
+      "ru": "У тебя есть минутка?",
+      "ro": "Ai un minut?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5210418",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2810028,
+      "ru": "Уже два дня идёт дождь.",
+      "ro": "De două zile plouă.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2810028",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "ro": "El mănâncă două mere roșii.",
+      "roId": 13658446,
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13658446",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "ru": "Он ест два красных яблока.",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.05": [
+    {
+      "roId": 13606025,
+      "ru": "Я ищу книгу.",
+      "ro": "Caut o carte.",
+      "roAuthor": "Ioana_Dobre",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13606025",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13006060,
+      "ru": "У тебя есть старший брат?",
+      "ro": "Ai un frate mai mare?",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13006060",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12347736,
+      "ru": "Хочу купить себе новый стул.",
+      "ro": "Vreau să-mi cumpăr un scaun nou.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12347736",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10790215,
+      "ru": "У меня к тебе всего один вопрос.",
+      "ro": "Am doar o întrebare pentru tine.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10790215",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5018866,
+      "ru": "Мне бы столик у окна.",
+      "ro": "Aș dori o masă la fereastră.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5018866",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12916326,
+      "ru": "Мне бы стакан воды.",
+      "ro": "Aș dori un pahar cu apă.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12916326",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8862493,
+      "ru": "Мне кофе, пожалуйста.",
+      "ro": "Aș dori o cafea, vă rog.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8862493",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4211103,
+      "ru": "На столе лежит несколько апельсинов.",
+      "ro": "Sunt niște portocale pe masă.",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4211103",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6555339,
+      "ru": "У тебя есть немного молока?",
+      "ro": "Ai niște lapte?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6555339",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7058601,
+      "ru": "Дашь мне немного сока, пожалуйста?",
+      "ro": "Îmi dai niște suc, te rog?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7058601",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10795231,
+      "ru": "Хочешь ещё кофе?",
+      "ro": "Mai vrei niște cafea?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10795231",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6824579,
+      "ru": "Купи мне цветов.",
+      "ro": "Cumpără-mi niște flori.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6824579",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10048224,
+      "ru": "Я купил кое-что из одежды.",
+      "ro": "Am cumpărat niște haine.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10048224",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10513777,
+      "ru": "Мне нужна кое-какая информация.",
+      "ro": "Am nevoie de niște informații.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10513777",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1059690,
+      "ru": "Можешь дать мне немного денег?",
+      "ro": "Îmi poți da niște bani?",
+      "roAuthor": "poxa",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1059690",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.06": [
+    {
+      "roId": 12337178,
+      "ru": "Эта книга твоя?",
+      "ro": "Cartea asta e a ta?",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12337178",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2634367,
+      "ru": "Книги на столе.",
+      "ro": "Cărțile sunt pe masă.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2634367",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10796616,
+      "ru": "Куда ты положил ключи?",
+      "ro": "Unde ai pus cheile?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10796616",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8961086,
+      "ru": "Не могу найти ключи от машины.",
+      "ro": "Nu găsesc cheile de la mașină.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8961086",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1348388,
+      "ru": "Дверь не закрывается.",
+      "ro": "Ușa nu se închide.",
+      "roAuthor": "zgarbas",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1348388",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10356680,
+      "ru": "У меня телефон не работает.",
+      "ro": "Telefonul meu nu merge.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10356680",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10793594,
+      "ru": "Где мой зонт?",
+      "ro": "Unde mi-e umbrela?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10793594",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8567484,
+      "ru": "Положи хлеб на место.",
+      "ro": "Pune pâinea la loc.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8567484",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6578390,
+      "ru": "Ты выпил всё молоко?",
+      "ro": "Ai băut tot laptele?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6578390",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8914819,
+      "ru": "Кофе за мой счёт.",
+      "ro": "Cafeaua este din partea mea.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8914819",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2708414,
+      "ru": "По воскресеньям магазин закрыт.",
+      "ro": "Magazinul este închis duminica.",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2708414",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9666403,
+      "ru": "Поезд здесь не останавливается.",
+      "ro": "Trenul nu se oprește aici.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9666403",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13626105,
+      "ru": "Где ты покупаешь себе одежду?",
+      "ro": "De unde îți cumperi hainele?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13626105",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7723601,
+      "ru": "Не знаю, где мои туфли.",
+      "ro": "Nu știu unde îmi sunt pantofii.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7723601",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6133312,
+      "ru": "Где мои фотографии?",
+      "ro": "Unde sunt pozele mele?",
+      "roAuthor": "radubradu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6133312",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11671343,
+      "ru": "На столе полно фруктов.",
+      "ro": "Masa este plină de fructe.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11671343",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.10": [
+    {
+      "roId": 5908748,
+      "ru": "Какую книгу ты читаешь?",
+      "ro": "Ce carte citești?",
+      "roAuthor": "astru",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5908748",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13706920,
+      "ru": "Я каждый день читаю книги.",
+      "ro": "Citesc cărți în fiecare zi.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13706920",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12356379,
+      "ru": "Я ещё читаю.",
+      "ro": "Încă mai citesc.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12356379",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5191436,
+      "ru": "Я живу в городе.",
+      "ro": "Locuiesc în oraș.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5191436",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5165142,
+      "ru": "Я живу недалеко отсюда.",
+      "ro": "Locuiesc aproape de aici.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5165142",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10850026,
+      "ru": "Моя семья живёт в городе.",
+      "ro": "Familia mea locuiește în oraș.",
+      "roAuthor": "janTuki",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10850026",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6607687,
+      "ru": "Ты сегодня не работаешь?",
+      "ro": "Nu lucrezi astăzi?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6607687",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12376731,
+      "ru": "Сегодня вечером я не работаю.",
+      "ro": "Nu lucrez diseară.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12376731",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 708944,
+      "ru": "Я работаю там уже три месяца.",
+      "ro": "Lucrez acolo de trei luni.",
+      "roAuthor": "koosy",
+      "roUrl": "https://tatoeba.org/en/sentences/show/708944",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2650816,
+      "ru": "Она работает в школе.",
+      "ro": "Ea lucrează la școală.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2650816",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11175158,
+      "ru": "Он работает по ночам.",
+      "ro": "El lucrează noaptea.",
+      "roAuthor": "emitxab111",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11175158",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5184435,
+      "ru": "Кто поёт эту песню?",
+      "ro": "Cine cântă cântecul ăsta?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5184435",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4468499,
+      "ru": "Мне хочется спать, я ещё немного посплю.",
+      "ro": "Îmi este somn și mai dorm puțin.",
+      "roAuthor": "Wenceslaus",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4468499",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1397246,
+      "ru": "Я слишком много сплю и всё время чувствую себя уставшим.",
+      "ro": "Dorm prea mult și sunt mereu obosit.",
+      "roAuthor": "zgarbas",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1397246",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10844665,
+      "ru": "Я слишком быстро говорю?",
+      "ro": "Vorbesc prea repede?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10844665",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13969117,
+      "ru": "Я учу новый язык.",
+      "ro": "Învăț o limbă nouă.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13969117",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.11": [
+    {
+      "roId": 10102936,
+      "ru": "Куда ты сегодня идёшь?",
+      "ro": "Unde mergi astăzi?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10102936",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11491161,
+      "ru": "Я иду в магазин.",
+      "ro": "Merg la magazin.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11491161",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12161042,
+      "ru": "Ты идёшь пешком?",
+      "ro": "Mergi pe jos?",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12161042",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12775790,
+      "ru": "Я еду на автобусе.",
+      "ro": "Eu iau autobuzul.",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12775790",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9174296,
+      "ru": "Мы идём на рынок.",
+      "ro": "Noi mergem la piață.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9174296",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12769737,
+      "ru": "Берём этот хлеб!",
+      "ro": "Luăm pâinea asta!",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12769737",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9479951,
+      "ru": "Что ты делаешь после работы?",
+      "ro": "Ce faci după muncă?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9479951",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13554767,
+      "ru": "Я готовлю чай с мёдом.",
+      "ro": "Fac un ceai cu miere.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13554767",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12123704,
+      "ru": "Мы ужинаем вместе.",
+      "ro": "Luăm cina împreună.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12123704",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8979763,
+      "ru": "Ты придёшь позже?",
+      "ro": "Vii mai târziu?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8979763",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8190743,
+      "ru": "Я прихожу каждый день.",
+      "ro": "Vin în fiecare zi.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8190743",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6607392,
+      "ru": "Ты с нами не пойдёшь?",
+      "ro": "Nu vii cu noi?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6607392",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 3693502,
+      "ru": "Пойдём немного прогуляемся?",
+      "ro": "Mergem la o mică plimbare?",
+      "roAuthor": "ncsaba",
+      "roUrl": "https://tatoeba.org/en/sentences/show/3693502",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10989228,
+      "ru": "Когда ты идёшь на работу?",
+      "ro": "Când mergi la muncă?",
+      "roAuthor": "Polgar1",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10989228",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11164492,
+      "ru": "Как дела на работе?",
+      "ro": "Cum merge munca?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11164492",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6607385,
+      "ru": "Мы делаем это прямо сейчас.",
+      "ro": "Facem asta chiar acum.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6607385",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.15": [
+    {
+      "roId": 3610739,
+      "ru": "Сколько стоит это платье?",
+      "ro": "Cât costă rochia aceasta?",
+      "roAuthor": "xLilithx",
+      "roUrl": "https://tatoeba.org/en/sentences/show/3610739",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13322727,
+      "ru": "Сколько стоят яблоки?",
+      "ro": "Cât costă merele?",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13322727",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4989838,
+      "ru": "У нас всего два доллара.",
+      "ro": "Noi avem doar doi dolari.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4989838",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7992893,
+      "ru": "У меня три билета.",
+      "ro": "Am trei bilete.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7992893",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11206386,
+      "ru": "Билет стоит двадцать долларов.",
+      "ro": "Biletul costă douăzeci de dolari.",
+      "roAuthor": "janTuki",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11206386",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12987138,
+      "ru": "Этот стоит тридцать евро.",
+      "ro": "Acesta costă treizeci de euro.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12987138",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9742088,
+      "ru": "Сколько у вас детей?",
+      "ro": "Câți copii aveți?",
+      "roAuthor": "valibota",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9742088",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8843904,
+      "ru": "Мне тридцать лет.",
+      "ro": "Am treizeci de ani.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8843904",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8873848,
+      "ru": "Она говорит на двух иностранных языках.",
+      "ro": "Ea vorbește două limbi străine.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8873848",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6909632,
+      "ru": "Ты можешь сделать это за тридцать минут?",
+      "ro": "Poți să faci asta în treizeci de minute?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6909632",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1143147,
+      "ru": "Сколько стоит комната?",
+      "ro": "Cât costă o cameră?",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1143147",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13011905,
+      "ru": "На сколько дней?",
+      "ro": "Pentru câte zile?",
+      "roAuthor": "abiniz",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13011905",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6871461,
+      "ru": "Мы берём отпуск на две недели.",
+      "ro": "Ne luăm o vacanță de două săptămâni.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6871461",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4859775,
+      "ru": "У меня всего две руки.",
+      "ro": "Am doar două mâini.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4859775",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.16": [
+    {
+      "roId": 1142891,
+      "ru": "Который час?",
+      "ro": "Cât e ceasul?",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1142891",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4229284,
+      "ru": "Сейчас почти три часа.",
+      "ro": "Este aproape ora trei.",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4229284",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4961161,
+      "ru": "Сейчас без пяти шесть.",
+      "ro": "Este ora șase fără cinci.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4961161",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1805291,
+      "ru": "Сейчас восемь вечера.",
+      "ro": "Este ora opt seara.",
+      "roAuthor": "pityokas",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1805291",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 863624,
+      "ru": "Уже девять часов.",
+      "ro": "Este deja ora nouă.",
+      "roAuthor": "cris",
+      "roUrl": "https://tatoeba.org/en/sentences/show/863624",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13902164,
+      "ru": "Поезд прибывает около трёх.",
+      "ro": "Trenul ajunge pe la ora trei.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13902164",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4859782,
+      "ru": "Увидимся сегодня в два часа дня.",
+      "ro": "Ne vedem în această după-amiază la ora două.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4859782",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6824598,
+      "ru": "Как насчёт завтра в девять вечера?",
+      "ro": "Ce zici de mâine seară la nouă?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6824598",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2534190,
+      "ru": "Занятия начинаются в восемь тридцать?",
+      "ro": "Școala începe la opt treizeci?",
+      "roAuthor": "ijikure",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2534190",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8843823,
+      "ru": "Я всегда обедаю в два часа.",
+      "ro": "Întotdeauna iau prânzul la ora două.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8843823",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 3773123,
+      "ru": "Какое сегодня число?",
+      "ro": "Ce dată este astăzi?",
+      "roAuthor": "radubradu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/3773123",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9729605,
+      "ru": "Какой сегодня день недели?",
+      "ro": "Ce zi e azi?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9729605",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11164572,
+      "ru": "Понедельник подходит?",
+      "ro": "E bine luni?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11164572",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10740301,
+      "ru": "В понедельник я занята.",
+      "ro": "Luni sunt ocupată.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10740301",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7589348,
+      "ru": "Увидимся в понедельник в школе.",
+      "ro": "Ne vedem luni la școală.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7589348",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12345898,
+      "ru": "По воскресеньям мы обычно играем в теннис.",
+      "ro": "De obicei jucăm tenis duminica.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12345898",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.17": [
+    {
+      "roId": 5908758,
+      "ru": "Кто дома?",
+      "ro": "Cine este acasă?",
+      "roAuthor": "astru",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5908758",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5121540,
+      "ru": "Кто играет на пианино?",
+      "ro": "Cine cântă la pian?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5121540",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1555915,
+      "ru": "Кто здесь главный?",
+      "ro": "Cine este șeful aici?",
+      "roAuthor": "kibabubu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1555915",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5121416,
+      "ru": "Кто это знает?",
+      "ro": "Cine știe asta?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5121416",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2348444,
+      "ru": "Что ты не понимаешь?",
+      "ro": "Ce nu înțelegi?",
+      "roAuthor": "mafteni",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2348444",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5908763,
+      "ru": "Что на столе?",
+      "ro": "Ce e pe masă?",
+      "roAuthor": "astru",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5908763",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5908654,
+      "ru": "Какая сегодня погода?",
+      "ro": "Ce vreme e azi?",
+      "roAuthor": "astru",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5908654",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 698963,
+      "ru": "Куда ты идёшь?",
+      "ro": "Unde te duci?",
+      "roAuthor": "koosy",
+      "roUrl": "https://tatoeba.org/en/sentences/show/698963",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4118001,
+      "ru": "Где центр города?",
+      "ro": "Unde este centrul orașului?",
+      "roAuthor": "pilotzolee",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4118001",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2507882,
+      "ru": "Где можно оставить велосипед?",
+      "ro": "Unde pot lăsa bicicleta?",
+      "roAuthor": "cris",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2507882",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6589558,
+      "ru": "Когда у тебя поезд?",
+      "ro": "Când ai trenul?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6589558",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4316566,
+      "ru": "Когда ты хочешь поесть?",
+      "ro": "Când vrei să mănânci?",
+      "roAuthor": "adikinzor",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4316566",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4948832,
+      "ru": "Когда у тебя день рождения?",
+      "ro": "Când este ziua ta?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4948832",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1153870,
+      "ru": "Почему ты хочешь уехать сегодня?",
+      "ro": "De ce vrei să pleci azi?",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1153870",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2536692,
+      "ru": "Почему ты не ешь овощи?",
+      "ro": "De ce nu mănânci legume?",
+      "roAuthor": "ijikure",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2536692",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4982494,
+      "ru": "Почему ты не идёшь домой?",
+      "ro": "De ce nu mergi acasă?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4982494",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.18": [
+    {
+      "roId": 4231394,
+      "ru": "Можешь прийти завтра?",
+      "ro": "Poți veni mâine?",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4231394",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4184056,
+      "ru": "Можем поговорить позже?",
+      "ro": "Putem vorbi mai târziu?",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4184056",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4222676,
+      "ru": "Можно мне сегодня уйти пораньше?",
+      "ro": "Pot să plec mai devreme astăzi?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4222676",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2536446,
+      "ru": "Можно задать вопрос?",
+      "ro": "Pot să pun o întrebare?",
+      "roAuthor": "ijikure",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2536446",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4539077,
+      "ru": "Можно открыть окно?",
+      "ro": "Pot să deschid fereastra?",
+      "roAuthor": "mailohilohi",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4539077",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1982075,
+      "ru": "Я совсем не умею плавать.",
+      "ro": "Nu pot să înot deloc.",
+      "roAuthor": "AryKiss",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1982075",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1064444,
+      "ru": "Хочу чего-нибудь сладкого.",
+      "ro": "Vreau ceva dulce.",
+      "roAuthor": "cris",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1064444",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5018881,
+      "ru": "Хочешь место у окна?",
+      "ro": "Vrei un loc la fereastră?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5018881",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2709537,
+      "ru": "Хочу записаться на курс.",
+      "ro": "Vreau să mă înscriu la curs.",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2709537",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6061195,
+      "ru": "Хочешь куда-нибудь сходить сегодня вечером?",
+      "ro": "Vrei să mergi undeva în seara asta?",
+      "roAuthor": "viorel",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6061195",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5197053,
+      "ru": "Хочу поговорить с директором.",
+      "ro": "Vreau să vorbesc cu directorul.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5197053",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2705561,
+      "ru": "Мне нужно поторопиться.",
+      "ro": "Trebuie să mă grăbesc.",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2705561",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1136826,
+      "ru": "Мне нужно уйти прямо сейчас?",
+      "ro": "Trebuie să plec chiar acum?",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1136826",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2704860,
+      "ru": "Тебе нужно проснуться в шесть.",
+      "ro": "Trebuie să te trezești la șase.",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2704860",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1153835,
+      "ru": "Мне нужно быть на остановке в три часа.",
+      "ro": "Trebuie să fiu în stație la ora trei.",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1153835",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.19": [
+    {
+      "roId": 5018883,
+      "ru": "Хочу сидеть у окна.",
+      "ro": "Vreau să stau la fereastră.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5018883",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4898001,
+      "ru": "Хочу примерить это платье.",
+      "ro": "Vreau să încerc această rochie.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4898001",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6579799,
+      "ru": "Хочу съесть что-нибудь вкусное.",
+      "ro": "Vreau să mănânc ceva bun.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6579799",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6061227,
+      "ru": "Не хочу туда идти.",
+      "ro": "Nu vreau să merg acolo.",
+      "roAuthor": "viorel",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6061227",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12148405,
+      "ru": "Хочешь что-нибудь выпить?",
+      "ro": "Vrei să bei ceva?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12148405",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8863111,
+      "ru": "Хочешь пойти со мной в кино?",
+      "ro": "Vrei să vii la cinema cu mine?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8863111",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9709566,
+      "ru": "Хочешь попробовать?",
+      "ro": "Vrei să încerci?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9709566",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7864480,
+      "ru": "Куда он хочет пойти?",
+      "ro": "Unde vrea să meargă?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7864480",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2568492,
+      "ru": "Она не хочет об этом говорить.",
+      "ro": "Nu vrea să vorbească despre asta.",
+      "roAuthor": "ijikure",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2568492",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4143849,
+      "ru": "Мы не хотим этого делать.",
+      "ro": "Nu vrem să facem asta.",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4143849",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 3249529,
+      "ru": "Хотите что-нибудь поесть?",
+      "ro": "Vreți să mâncați ceva?",
+      "roAuthor": "radubradu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/3249529",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2708229,
+      "ru": "Мне нужно подождать здесь.",
+      "ro": "Trebuie să aștept aici.",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2708229",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 712076,
+      "ru": "Тебе нужно пойти со мной.",
+      "ro": "Trebuie să vii cu mine.",
+      "roAuthor": "dmf",
+      "roUrl": "https://tatoeba.org/en/sentences/show/712076",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8920975,
+      "ru": "Ему нужно это сделать.",
+      "ro": "El trebuie să facă asta.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8920975",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10795978,
+      "ru": "Хочешь, сыграем в карты после ужина?",
+      "ro": "Vrei să jucăm cărți după cină?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10795978",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6614200,
+      "ru": "Хочешь, я открою коробку?",
+      "ro": "Vrei să deschid cutia?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6614200",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 14137629,
+      "ru": "Просим вас не фотографировать.",
+      "ro": "Vă rugăm să nu faceți poze.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/14137629",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.20": [
+    {
+      "roId": 4988620,
+      "ru": "Во сколько ты уйдёшь?",
+      "ro": "La ce oră o să pleci?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4988620",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4222687,
+      "ru": "Думаю, я останусь здесь.",
+      "ro": "Cred că o să rămân aici.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4222687",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5141945,
+      "ru": "Они пойдут за покупками.",
+      "ro": "Ei o să meargă la cumpărături.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5141945",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10525967,
+      "ru": "Я приготовлю завтрак.",
+      "ro": "O să fac micul dejun.",
+      "roAuthor": "adrian25",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10525967",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10847583,
+      "ru": "Где ты будешь завтракать?",
+      "ro": "Unde o să iei micul dejun?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10847583",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10711909,
+      "ru": "Ты мне поможешь?",
+      "ro": "O să mă ajuți?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10711909",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10450569,
+      "ru": "Обещаю, что не забуду.",
+      "ro": "Promit că nu o să uit.",
+      "roAuthor": "Simply_Sardine",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10450569",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4539047,
+      "ru": "В следующем месяце я буду очень занята.",
+      "ro": "Luna viitoare o să fiu foarte ocupată.",
+      "roAuthor": "mailohilohi",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4539047",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8769092,
+      "ru": "Я скоро там буду.",
+      "ro": "O să fiu acolo în curând.",
+      "roAuthor": "radubradu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8769092",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8786226,
+      "ru": "Завтра я буду дома.",
+      "ro": "Voi fi acasă mâine.",
+      "roAuthor": "Luna_Sasha",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8786226",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 487329,
+      "ru": "Я тоже приду попозже.",
+      "ro": "Voi veni și eu mai târziu.",
+      "roAuthor": "koosy",
+      "roUrl": "https://tatoeba.org/en/sentences/show/487329",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 3869240,
+      "ru": "Я приготовлю кофе.",
+      "ro": "Voi face cafea.",
+      "roAuthor": "zanica",
+      "roUrl": "https://tatoeba.org/en/sentences/show/3869240",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6542154,
+      "ru": "Ты останешься дома?",
+      "ro": "Vei sta acasă?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6542154",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6690895,
+      "ru": "Я приду через несколько минут.",
+      "ro": "Voi veni în câteva minute.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6690895",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8427946,
+      "ru": "Я пойду домой пешком.",
+      "ro": "Voi merge pe jos acasă.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8427946",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7719165,
+      "ru": "Мы останемся здесь.",
+      "ro": "Vom sta aici.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7719165",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4943915,
+      "ru": "Я пойду, даже если будет дождь.",
+      "ro": "Voi merge chiar dacă plouă.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4943915",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.21": [
+    {
+      "roId": 4228161,
+      "ru": "Что ты вчера делал?",
+      "ro": "Ce ai făcut ieri?",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4228161",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5676445,
+      "ru": "Где ты был?",
+      "ro": "Unde ai fost?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5676445",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5090294,
+      "ru": "Я прогулялся по парку.",
+      "ro": "Am făcut o plimbare prin parc.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5090294",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2515869,
+      "ru": "Я поужинал в ресторане.",
+      "ro": "Am luat cina la un restaurant.",
+      "roAuthor": "cris",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2515869",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4179147,
+      "ru": "Ты хорошо спал?",
+      "ro": "Ai dormit bine?",
+      "roAuthor": "radubradu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4179147",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1397248,
+      "ru": "Я спал совсем плохо.",
+      "ro": "N-am dormit deloc bine.",
+      "roAuthor": "zgarbas",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1397248",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 610954,
+      "ru": "Ты уже пообедал?",
+      "ro": "Ai luat deja prânzul?",
+      "roAuthor": "adynee",
+      "roUrl": "https://tatoeba.org/en/sentences/show/610954",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11354321,
+      "ru": "Ты уже видел этот фильм?",
+      "ro": "Ai văzut deja filmul?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11354321",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2433791,
+      "ru": "Я прочитал всю книгу за один вечер.",
+      "ro": "Am citit toată cartea într-o seară.",
+      "roAuthor": "Ion",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2433791",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2507848,
+      "ru": "Я забыл деньги.",
+      "ro": "Am uitat banii.",
+      "roAuthor": "cris",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2507848",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4948861,
+      "ru": "Я опоздал на поезд.",
+      "ro": "Am pierdut trenul.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4948861",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7634287,
+      "ru": "Поезд приехал.",
+      "ro": "A venit trenul.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7634287",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7623533,
+      "ru": "Зазвонил телефон.",
+      "ro": "A sunat telefonul.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7623533",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6732264,
+      "ru": "Под вечер пошёл дождь.",
+      "ro": "A început să plouă spre seară.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6732264",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5090334,
+      "ru": "Мы занимались всю вторую половину дня.",
+      "ro": "Noi am studiat toată după-amiaza.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5090334",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4991348,
+      "ru": "Они уже приехали?",
+      "ro": "Au ajuns deja?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4991348",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.22": [
+    {
+      "roId": 1650213,
+      "ru": "Тебе нравится музыка?",
+      "ro": "Îți place muzica?",
+      "roAuthor": "pityokas",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1650213",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4225577,
+      "ru": "Мне не нравится классическая музыка.",
+      "ro": "Nu-mi place muzica clasică.",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4225577",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 3610039,
+      "ru": "Тебе нравится танцевать?",
+      "ro": "Îți place să dansezi?",
+      "roAuthor": "xLilithx",
+      "roUrl": "https://tatoeba.org/en/sentences/show/3610039",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1136802,
+      "ru": "Мне нравится петь.",
+      "ro": "Îmi place să cânt.",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1136802",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4539167,
+      "ru": "Мне нравится плавать.",
+      "ro": "Îmi place să înot.",
+      "roAuthor": "mailohilohi",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4539167",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1137015,
+      "ru": "Мне нравится играть в теннис.",
+      "ro": "Îmi place să joc tenis.",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1137015",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4945977,
+      "ru": "Ему нравится читать книги.",
+      "ro": "Îi place să citească cărți.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4945977",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1279240,
+      "ru": "Мне очень нравятся собаки.",
+      "ro": "Îmi plac foarte mult câinii.",
+      "roAuthor": "Johano",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1279240",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4809257,
+      "ru": "Тебе нравится чай?",
+      "ro": "Îți place ceaiul?",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4809257",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1138146,
+      "ru": "Мне больше нравится кофе.",
+      "ro": "Îmi place mai mult cafeaua.",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1138146",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2650836,
+      "ru": "Мне нравятся гамбургеры.",
+      "ro": "Îmi plac hamburgerii.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2650836",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11592732,
+      "ru": "Мне нравится греческая кухня.",
+      "ro": "Îmi place bucătăria grecească.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11592732",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1143568,
+      "ru": "Мне нравится ездить на поезде.",
+      "ro": "Îmi place să merg cu trenul.",
+      "roAuthor": "AryKiss",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1143568",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4946037,
+      "ru": "Мне не нравится ждать.",
+      "ro": "Nu îmi place să aștept.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4946037",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7772908,
+      "ru": "Вам нравится этот город?",
+      "ro": "Vă place orașul acesta?",
+      "roAuthor": "radubradu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7772908",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11529486,
+      "ru": "Какой из них тебе нравится больше всего?",
+      "ro": "Care îți place cel mai mult?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11529486",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.26": [
+    {
+      "roId": 4932309,
+      "ru": "До скольких вы открыты?",
+      "ro": "Până la ce oră aveți deschis?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4932309",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 14131843,
+      "ru": "Извините, у вас есть такое платье синего цвета?",
+      "ro": "Scuzați-mă, aveți această rochie pe albastru?",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/14131843",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8289112,
+      "ru": "Эта слишком большая.",
+      "ro": "Asta este prea mare.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8289112",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11521897,
+      "ru": "Хочешь такую же, только побольше?",
+      "ro": "Vrei una mai mare?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11521897",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13063158,
+      "ru": "По-моему, это слишком дорого.",
+      "ro": "Cred că e prea scump.",
+      "roAuthor": "Kira99",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13063158",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13626584,
+      "ru": "Столик на двоих, пожалуйста.",
+      "ro": "O masă pentru doi, vă rog.",
+      "roAuthor": "Ioana_Dobre",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13626584",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13626613,
+      "ru": "Без соуса, пожалуйста.",
+      "ro": "Fără sos, vă rog.",
+      "roAuthor": "Ioana_Dobre",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13626613",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12331566,
+      "ru": "Фруктовый сок, пожалуйста.",
+      "ro": "Un suc de fructe, vă rog.",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12331566",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12916323,
+      "ru": "Стакан воды, пожалуйста.",
+      "ro": "Un pahar cu apă, vă rog.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12916323",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2709568,
+      "ru": "У тебя есть время пообедать со мной?",
+      "ro": "Ai timp să iei prânzul cu mine?",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2709568",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4224437,
+      "ru": "Да, с удовольствием.",
+      "ro": "Da, cu plăcere.",
+      "roAuthor": "radubradu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4224437",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13506662,
+      "ru": "Ты завтра свободен?",
+      "ro": "Ești liber mâine?",
+      "roAuthor": "ninefi",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13506662",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10774463,
+      "ru": "Когда ты можешь прийти?",
+      "ro": "Când poți să vii?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10774463",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8760537,
+      "ru": "Встретимся в библиотеке?",
+      "ro": "Ne vedem la bibliotecă?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8760537",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9400429,
+      "ru": "Давай сыграем в футбол.",
+      "ro": "Hai să jucăm fotbal.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9400429",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10045629,
+      "ru": "Можно я сяду рядом с тобой?",
+      "ro": "Pot să stau lângă tine?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10045629",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A1.23": [
+    {
+      "roId": 1064173,
+      "ru": "Я немного голоден.",
+      "ro": "Îmi este puțin foame.",
+      "roAuthor": "cris",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1064173",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1120909,
+      "ru": "Я сейчас не хочу есть.",
+      "ro": "Nu mi-e foame acum.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1120909",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9371089,
+      "ru": "Ты хочешь есть или пить?",
+      "ro": "Ți-e foame sau sete?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9371089",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7794116,
+      "ru": "Мне очень хочется пить.",
+      "ro": "Mi-e foarte sete.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7794116",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4948869,
+      "ru": "Мне холодно.",
+      "ro": "Îmi este frig.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4948869",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 3610750,
+      "ru": "Я хочу спать!",
+      "ro": "Îmi este somn!",
+      "roAuthor": "xLilithx",
+      "roUrl": "https://tatoeba.org/en/sentences/show/3610750",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8616413,
+      "ru": "Насколько тебе больно?",
+      "ro": "Cât de tare te doare?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8616413",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5212277,
+      "ru": "У тебя болит голова?",
+      "ro": "Te doare capul?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5212277",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5358776,
+      "ru": "Голова у меня уже не болит.",
+      "ro": "Capul nu mă mai doare.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5358776",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10893470,
+      "ru": "У меня болит спина.",
+      "ro": "Mă doare spatele.",
+      "roAuthor": "janTuki",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10893470",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6587345,
+      "ru": "У меня болит нога.",
+      "ro": "Mă doare piciorul.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6587345",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2796573,
+      "ru": "Мне нужна помощь!",
+      "ro": "Am nevoie de ajutor!",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2796573",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 924380,
+      "ru": "Позвони мне, если тебе нужна помощь.",
+      "ro": "Sună-mă dacă ai nevoie de ajutor.",
+      "roAuthor": "cris",
+      "roUrl": "https://tatoeba.org/en/sentences/show/924380",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4930092,
+      "ru": "Нам нужно ещё немного времени.",
+      "ro": "Avem nevoie de un pic mai mult timp.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4930092",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A2.02": [
+    {
+      "roId": 11520538,
+      "ru": "Он у меня с собой.",
+      "ro": "Îl am la mine.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11520538",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11556064,
+      "ru": "Я его еле вижу.",
+      "ro": "De-abia îl văd.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11556064",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4987509,
+      "ru": "Откуда ты его знаешь?",
+      "ro": "De unde îl știi?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4987509",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6623272,
+      "ru": "Думаешь, ты можешь ему помочь?",
+      "ro": "Crezi că îl poți ajuta?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6623272",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2704999,
+      "ru": "Иногда я вижу его на улице.",
+      "ro": "Îl văd uneori pe stradă.",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2704999",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2536686,
+      "ru": "Я её редко вижу.",
+      "ro": "O văd rar.",
+      "roAuthor": "ijikure",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2536686",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12913357,
+      "ru": "Это книга, которую я читаю по вечерам.",
+      "ro": "Este cartea pe care o citesc seara.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12913357",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13302600,
+      "ru": "Мне стоит прочитать её прямо сейчас?",
+      "ro": "Ar trebui să o citesc chiar acum?",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13302600",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13731394,
+      "ru": "Кто-нибудь заберёт мою сестру с вокзала?",
+      "ro": "O ia cineva pe sora mea de la gară?",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13731394",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12057949,
+      "ru": "Я её не понимаю.",
+      "ro": "Nu o înțeleg.",
+      "roAuthor": "vladimir520",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12057949",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10333509,
+      "ru": "Я их здесь часто вижу.",
+      "ro": "Îi văd des aici.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10333509",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4859788,
+      "ru": "Я бы хотел увидеть их обоих.",
+      "ro": "Aș vrea să îi văd pe amândoi.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4859788",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5001615,
+      "ru": "Я знаю некоторых из детей.",
+      "ro": "Îi cunosc pe unii dintre copii.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5001615",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2534219,
+      "ru": "Ты их всех знаешь.",
+      "ro": "Îi știi pe toți.",
+      "roAuthor": "ijikure",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2534219",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13605984,
+      "ru": "Ключи у тебя?",
+      "ro": "Cheile le ai tu?",
+      "roAuthor": "Ioana_Dobre",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13605984",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12352659,
+      "ru": "Можно я возьму вот эти две?",
+      "ro": "Pot să le iau pe astea două?",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12352659",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2536250,
+      "ru": "Есть много слов, которых я не понимаю.",
+      "ro": "Există multe cuvinte pe care nu le înțeleg.",
+      "roAuthor": "ijikure",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2536250",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A2.03": [
+    {
+      "roId": 1555811,
+      "ru": "Сколько лет ты мне даёшь?",
+      "ro": "Ce vârstă îmi dai?",
+      "roAuthor": "kibabubu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1555811",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11265428,
+      "ru": "Не забудь нам написать.",
+      "ro": "Nu uita să ne scrii.",
+      "roAuthor": "Simply_Sardine",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11265428",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10450215,
+      "ru": "Что ты им скажешь?",
+      "ro": "Ce o să le spui?",
+      "roAuthor": "Simply_Sardine",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10450215",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8970762,
+      "ru": "Мне обязательно всё вам рассказывать?",
+      "ro": "Trebuie să vă spun totul?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8970762",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8948234,
+      "ru": "Ты читаешь своим детям книги?",
+      "ro": "Le citești cărți copiilor tăi?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8948234",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13573073,
+      "ru": "Зачем ты мне всё это говоришь?",
+      "ro": "De ce îmi spui toate astea?",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13573073",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11474833,
+      "ru": "Тебе нравится фильм?",
+      "ro": "Îți place filmul?",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11474833",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10895289,
+      "ru": "Мне нравится эта песня.",
+      "ro": "Îmi place cântecul ăsta.",
+      "roAuthor": "janTuki",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10895289",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7726490,
+      "ru": "Ей нравится снег.",
+      "ro": "Ei îi place zăpada.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7726490",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11949500,
+      "ru": "Вам нравятся кошки?",
+      "ro": "Vă plac pisicile?",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11949500",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11214102,
+      "ru": "Мне нравятся старые книги.",
+      "ro": "Îmi plac cărțile vechi.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11214102",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6732306,
+      "ru": "Мне нравится, как ты думаешь.",
+      "ro": "Îmi place cum gândești.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6732306",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12416692,
+      "ru": "Тебе холодно?",
+      "ro": "Îți este frig?",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12416692",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8429478,
+      "ru": "Мне плохо.",
+      "ro": "Îmi e rău.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8429478",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11947967,
+      "ru": "Дети хотят есть.",
+      "ro": "Copiilor le este foame.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11947967",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8380302,
+      "ru": "Я скучаю по дому.",
+      "ro": "Îmi este dor de acasă.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8380302",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A2.08": [
+    {
+      "roId": 12886540,
+      "ru": "Я там забыл ключи.",
+      "ro": "Am uitat cheile acolo.",
+      "roAuthor": "mraz",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12886540",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8871973,
+      "ru": "Ты приехал на машине?",
+      "ro": "Ai venit cu mașina?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8871973",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6546962,
+      "ru": "Когда ты уехал?",
+      "ro": "Când ai plecat?",
+      "roAuthor": "Balamax",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6546962",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6586088,
+      "ru": "Я ещё не закончил.",
+      "ro": "Nu am terminat încă.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6586088",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2516482,
+      "ru": "Она не пришла.",
+      "ro": "Ea nu a venit.",
+      "roAuthor": "cris",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2516482",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13111143,
+      "ru": "Это была моя вина.",
+      "ro": "A fost vina mea.",
+      "roAuthor": "mraz",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13111143",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13626442,
+      "ru": "По-моему, мы купили слишком много бананов.",
+      "ro": "Cred că noi am cumpărat prea multe banane.",
+      "roAuthor": "Ioana_Dobre",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13626442",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8829109,
+      "ru": "Вы закончили работу?",
+      "ro": "Ați terminat treaba?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8829109",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4539004,
+      "ru": "Почему вы не пришли?",
+      "ro": "De ce n-ați venit?",
+      "roAuthor": "mailohilohi",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4539004",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12810434,
+      "ru": "Вы что-нибудь ели вчера вечером?",
+      "ro": "Ați mâncat ceva aseară?",
+      "roAuthor": "vxern",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12810434",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5911268,
+      "ru": "Они сделали всё, что могли.",
+      "ro": "Au făcut tot ce au putut.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5911268",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6824667,
+      "ru": "Они ничего не сделали.",
+      "ro": "Ei nu au făcut nimic.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6824667",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11088881,
+      "ru": "Ты сегодня пил воду?",
+      "ro": "Ai băut apă azi?",
+      "roAuthor": "janTuki",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11088881",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10765888,
+      "ru": "Я этого не заметил.",
+      "ro": "N-am observat asta.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10765888",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5130605,
+      "ru": "Я не смог прийти из-за дождя.",
+      "ro": "Nu am putut veni din cauza ploii.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5130605",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13616862,
+      "ru": "Кто взял деньги?",
+      "ro": "Cine a luat banii?",
+      "roAuthor": "Ioana_Dobre",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13616862",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A2.13": [
+    {
+      "roId": 6555337,
+      "ru": "Добавь немного молока.",
+      "ro": "Pune puțin lapte.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6555337",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10734294,
+      "ru": "Не пей это.",
+      "ro": "Nu bea asta.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10734294",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10787875,
+      "ru": "Поставь коробку на пол.",
+      "ro": "Pune cutia jos.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10787875",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10766886,
+      "ru": "Наведи порядок у себя в комнате.",
+      "ro": "Fă ordine în camera ta.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10766886",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7581528,
+      "ru": "Не ходи туда!",
+      "ro": "Nu te du acolo!",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7581528",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2708232,
+      "ru": "Не открывай окно!",
+      "ro": "Nu deschide fereastra!",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2708232",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4984208,
+      "ru": "Приходи домой до шести.",
+      "ro": "Vino acasă înainte de șase.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4984208",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7058694,
+      "ru": "Стой на месте!",
+      "ro": "Stai pe loc!",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7058694",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12363159,
+      "ru": "Не уходи оттуда, я уже иду!",
+      "ro": "Nu pleca de acolo, vin!",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12363159",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4959963,
+      "ru": "Идите прямо.",
+      "ro": "Mergeți drept înainte.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4959963",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8433666,
+      "ru": "Потеснитесь, пожалуйста.",
+      "ro": "Faceți loc, vă rog.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8433666",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10569668,
+      "ru": "Не выходите из машины.",
+      "ro": "Nu vă dați jos din mașină.",
+      "roAuthor": "cls",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10569668",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11484357,
+      "ru": "Посмотрите на меня!",
+      "ro": "Uitați-vă la mine!",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11484357",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11509614,
+      "ru": "Дайте мне книгу, пожалуйста.",
+      "ro": "Dați-mi cartea, vă rog.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11509614",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12211437,
+      "ru": "Возьмите книги оттуда.",
+      "ro": "Luați cărțile de acolo.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12211437",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10787569,
+      "ru": "Не волнуйтесь.",
+      "ro": "Nu vă faceți griji.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10787569",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A2.14": [
+    {
+      "roId": 11018355,
+      "ru": "Можешь подойти сюда на минутку?",
+      "ro": "Poți să vii aici un minut?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11018355",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8829089,
+      "ru": "Хорошо, чем я могу вам помочь?",
+      "ro": "Bine, cum vă pot ajuta?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8829089",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5167193,
+      "ru": "Кто-нибудь может мне помочь?",
+      "ro": "Mă poate ajuta cineva?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5167193",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11949496,
+      "ru": "Можете дать мне стакан воды?",
+      "ro": "Puteți să-mi dați un pahar cu apă?",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11949496",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12840711,
+      "ru": "Можешь подсказать, пожалуйста, который час?",
+      "ro": "Poți să-mi spui cât e ceasul, te rog?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12840711",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13130008,
+      "ru": "Можешь сказать, когда отправляется поезд?",
+      "ro": "Poți să-mi spui când pleacă trenul?",
+      "roAuthor": "mraz",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13130008",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4948775,
+      "ru": "Что ты имеешь в виду?",
+      "ro": "Ce vrei să spui?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4948775",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2536243,
+      "ru": "Я не понимаю, что ты имеешь в виду.",
+      "ro": "Nu știu ce vrei să spui.",
+      "roAuthor": "ijikure",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2536243",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 475837,
+      "ru": "Пожалуйста, не говорите так быстро.",
+      "ro": "Vă rog să nu vorbiți atât de repede.",
+      "roAuthor": "Shazzan",
+      "roUrl": "https://tatoeba.org/en/sentences/show/475837",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12384857,
+      "ru": "Не могли бы вы говорить потише?",
+      "ro": "Ați putea să vorbiți mai încet?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12384857",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8914777,
+      "ru": "Ты мог бы это записать?",
+      "ro": "Ai putea scrie asta?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8914777",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5084398,
+      "ru": "Подожди минутку, пожалуйста.",
+      "ro": "Așteaptă un minut, te rog.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5084398",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2348471,
+      "ru": "Пожалуйста, закрой дверь, когда будешь уходить.",
+      "ro": "Te rog să închizi ușa când pleci.",
+      "roAuthor": "mafteni",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2348471",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13619629,
+      "ru": "Извини, я не могу.",
+      "ro": "Îmi pare rău, nu pot.",
+      "roAuthor": "Ioana_Dobre",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13619629",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 2536390,
+      "ru": "Извини, я не могу надолго остаться.",
+      "ro": "Îmi pare rău, nu pot sta mult.",
+      "roAuthor": "ijikure",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2536390",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 7864544,
+      "ru": "Извините, но прямо сейчас я не могу ответить.",
+      "ro": "Îmi pare rău, dar nu pot răspunde chiar acum.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/7864544",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A2.31": [
+    {
+      "roId": 986457,
+      "ru": "Сегодня у меня день рождения.",
+      "ro": "Astăzi este ziua mea.",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/986457",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 506869,
+      "ru": "С днём рождения!",
+      "ro": "La mulți ani!",
+      "roAuthor": "szivike",
+      "roUrl": "https://tatoeba.org/en/sentences/show/506869",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4989112,
+      "ru": "Зайдёшь ко мне завтра?",
+      "ro": "Vii mâine pe la mine?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4989112",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10727978,
+      "ru": "Хочешь прийти после работы?",
+      "ro": "Vrei să vii după muncă?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10727978",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5211290,
+      "ru": "Ты завтра на вечеринку не придёшь?",
+      "ro": "Nu vii mâine la petrecere?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5211290",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8940857,
+      "ru": "Надеюсь, ты сможешь прийти к нам на вечеринку.",
+      "ro": "Sper că poți ajunge la petrecerea noastră.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8940857",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8504219,
+      "ru": "Не знаю, смогу ли прийти.",
+      "ro": "Nu știu dacă pot veni.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8504219",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11555967,
+      "ru": "Можно и мне прийти?",
+      "ro": "Pot să vin și eu?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11555967",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10893483,
+      "ru": "Когда начнётся вечеринка?",
+      "ro": "Când va începe petrecerea?",
+      "roAuthor": "janTuki",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10893483",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5037517,
+      "ru": "Спасибо, что пришёл!",
+      "ro": "Îți mulțumesc că ai venit!",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5037517",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10784708,
+      "ru": "Рад, что тебе удалось прийти.",
+      "ro": "Mă bucur că ai reușit să ajungi.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10784708",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5171127,
+      "ru": "Этот подарок для тебя.",
+      "ro": "Acest cadou e pentru tine.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5171127",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10616435,
+      "ru": "Мама приготовила торт на мой день рождения.",
+      "ro": "Mama mea a pregătit un tort de ziua mea.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10616435",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10668243,
+      "ru": "Папа купил мне этот велосипед на день рождения.",
+      "ro": "Tata mi-a cumpărat bicicleta asta de ziua mea.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10668243",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8426205,
+      "ru": "Спасибо за компанию.",
+      "ro": "Mulțumesc pentru companie.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8426205",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A2.33": [
+    {
+      "roId": 5003969,
+      "ru": "Что-то случилось?",
+      "ro": "S-a întâmplat ceva?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5003969",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8410706,
+      "ru": "Всё в порядке.",
+      "ro": "Totul e în regulă.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8410706",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12974703,
+      "ru": "Даже не верится.",
+      "ro": "Nu-mi vine să cred.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12974703",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13707110,
+      "ru": "Я никогда такого не видел.",
+      "ro": "N-am văzut niciodată așa ceva.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13707110",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6579822,
+      "ru": "Ты ещё с этим не закончил?",
+      "ro": "N-ai terminat cu asta?",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6579822",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13708282,
+      "ru": "Я ничего не понял.",
+      "ro": "N-am înțeles nimic.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13708282",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11556602,
+      "ru": "Я не знал, чего ожидать.",
+      "ro": "Nu știam la ce să mă aștept.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11556602",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6828886,
+      "ru": "Надеюсь, всё закончилось.",
+      "ro": "Sper că s-a terminat.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6828886",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6582877,
+      "ru": "Надеюсь, всё пройдёт хорошо.",
+      "ro": "Sper că totul va merge bine.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6582877",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4879679,
+      "ru": "Я боюсь выступать перед людьми.",
+      "ro": "Mi-e teamă să vorbesc în public.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4879679",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8180959,
+      "ru": "Нам правда нужна твоя помощь.",
+      "ro": "Chiar avem nevoie de ajutorul tău.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8180959",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1136622,
+      "ru": "Помоги мне.",
+      "ro": "Dă-mi o mână de ajutor.",
+      "roAuthor": "ijikure2",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1136622",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11164669,
+      "ru": "Как мило с твоей стороны!",
+      "ro": "Ce drăguț din partea ta!",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11164669",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9709649,
+      "ru": "Так гораздо лучше.",
+      "ro": "Așa e mult mai bine.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9709649",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8774300,
+      "ru": "Какая красивая фотография!",
+      "ro": "Ce poză frumoasă!",
+      "roAuthor": "radubradu",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8774300",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13095273,
+      "ru": "Сколько времени прошло!",
+      "ro": "Ce mult timp a trecut!",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13095273",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 3146778,
+      "ru": "Рад тебя видеть.",
+      "ro": "Mă bucur să te văd.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/3146778",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A2.26": [
+    {
+      "roId": 2705007,
+      "ru": "Вы могли бы оформить для меня бронь?",
+      "ro": "Ați putea să îmi faceți o rezervare?",
+      "roAuthor": "peterbald",
+      "roUrl": "https://tatoeba.org/en/sentences/show/2705007",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12135744,
+      "ru": "Мест больше нет.",
+      "ro": "Nu mai sunt locuri.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12135744",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4878786,
+      "ru": "Я бы предпочёл, чтобы ты приехал завтра, а не сегодня.",
+      "ro": "Prefer să vii mâine în loc de astăzi.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4878786",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4222677,
+      "ru": "Можно мне сегодня уехать пораньше?",
+      "ro": "Aș putea să plec mai devreme astăzi?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4222677",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6061184,
+      "ru": "У вас есть расписание поездов?",
+      "ro": "Aveți mersul trenurilor?",
+      "roAuthor": "viorel",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6061184",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12019955,
+      "ru": "Этот поезд здесь не останавливается.",
+      "ro": "Acest tren nu se oprește aici.",
+      "roAuthor": "carlosalberto",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12019955",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12511265,
+      "ru": "Автобус уже ушёл.",
+      "ro": "A plecat deja autobuzul.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12511265",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9952602,
+      "ru": "Во сколько последний автобус?",
+      "ro": "La ce oră este ultimul autobuz?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9952602",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13723518,
+      "ru": "Ты уверен, что автобус здесь останавливается?",
+      "ro": "Ești sigur că autobuzul se oprește aici?",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13723518",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 1291106,
+      "ru": "Этот автобус идёт до вокзала?",
+      "ro": "Acest autobuz merge la gară?",
+      "roAuthor": "andreigromit",
+      "roUrl": "https://tatoeba.org/en/sentences/show/1291106",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6065166,
+      "ru": "Нет, я поеду на автобусе.",
+      "ro": "Nu, o să merg cu autobuzul.",
+      "roAuthor": "viorel",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6065166",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8871976,
+      "ru": "Туда на машине не добраться.",
+      "ro": "Nu se poate ajunge acolo cu mașina.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8871976",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 8400677,
+      "ru": "Я могу поехать на поезде.",
+      "ro": "Pot să merg cu trenul.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/8400677",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13886937,
+      "ru": "Самолёт не вылетел вовремя.",
+      "ro": "Avionul nu a plecat la timp.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13886937",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13082894,
+      "ru": "Наш самолёт прилетит через час.",
+      "ro": "Avionul nostru ajunge într-o oră.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13082894",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A2.27": [
+    {
+      "roId": 9611639,
+      "ru": "Сегодня я плохо себя чувствую.",
+      "ro": "Nu mă simt bine astăzi.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9611639",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6061218,
+      "ru": "Я хочу попасть к врачу.",
+      "ro": "Vreau să merg la un doctor.",
+      "roAuthor": "viorel",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6061218",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11018375,
+      "ru": "Как давно вы болеете?",
+      "ro": "De cât timp sunteți bolnav?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11018375",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10045598,
+      "ru": "Покажи, где у тебя болит.",
+      "ro": "Arată-mi unde te doare.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10045598",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 584798,
+      "ru": "У меня болят ноги.",
+      "ro": "Mă dor picioarele.",
+      "roAuthor": "adynee",
+      "roUrl": "https://tatoeba.org/en/sentences/show/584798",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5126427,
+      "ru": "Спина у меня всё ещё болит.",
+      "ro": "Spatele încă mă mai doare.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5126427",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13851176,
+      "ru": "Я не могу писать, потому что у меня болит рука.",
+      "ro": "Nu pot scrie pentru că mă doare mâna.",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13851176",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5185401,
+      "ru": "У тебя часто болит голова?",
+      "ro": "Te doare des capul?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5185401",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4228151,
+      "ru": "Как ты спал прошлой ночью?",
+      "ro": "Cum ai dormit noaptea trecută?",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4228151",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4144496,
+      "ru": "Я спал всего два часа.",
+      "ro": "Am dormit doar două ore.",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4144496",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 9400542,
+      "ru": "Что это за таблетки?",
+      "ro": "Ce fel de pastile sunt acelea?",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/9400542",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 6555437,
+      "ru": "Как ты сейчас себя чувствуешь?",
+      "ro": "Cum te simți acum?",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/6555437",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13136019,
+      "ru": "Со вчерашнего вечера мне лучше.",
+      "ro": "De aseară mă simt mai bine.",
+      "roAuthor": "mraz",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13136019",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ],
+  "G.A2.35": [
+    {
+      "roId": 5123350,
+      "ru": "Никто не взял трубку.",
+      "ro": "Nimeni nu a răspuns la telefon.",
+      "roAuthor": "fathe",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5123350",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 13830746,
+      "ru": "Извините, я ошибся номером!",
+      "ro": "Mă scuzați, am greșit numărul!",
+      "roAuthor": "Ioan_Cristian",
+      "roUrl": "https://tatoeba.org/en/sentences/show/13830746",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11979776,
+      "ru": "А вы можете нам помочь?",
+      "ro": "Ne puteți ajuta dumneavoastră?",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11979776",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 708935,
+      "ru": "Мне плохо слышно.",
+      "ro": "Nu aud foarte bine.",
+      "roAuthor": "koosy",
+      "roUrl": "https://tatoeba.org/en/sentences/show/708935",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 5676451,
+      "ru": "Я не понял.",
+      "ro": "Nu am înțeles.",
+      "roAuthor": "elenacristina260",
+      "roUrl": "https://tatoeba.org/en/sentences/show/5676451",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11983153,
+      "ru": "Я правильно вас понял?",
+      "ro": "V-am înțeles bine?",
+      "roAuthor": "ridisegnandone",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11983153",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11515222,
+      "ru": "Не подскажете, как добраться до вашего офиса?",
+      "ro": "Puteți să-mi spuneți cum să ajung la biroul dumneavoastră?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11515222",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11515796,
+      "ru": "Как можно заплатить?",
+      "ro": "Cum se poate plăti?",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11515796",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 4213344,
+      "ru": "Я получил ваше письмо позавчера.",
+      "ro": "Am primit scrisoarea dumneavoastră alaltăieri.",
+      "roAuthor": "AlbertaJ",
+      "roUrl": "https://tatoeba.org/en/sentences/show/4213344",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10365556,
+      "ru": "Я ещё не получил твоё письмо.",
+      "ro": "Încă nu am primit scrisoarea ta.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10365556",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 11018370,
+      "ru": "Мы пришлём кого-нибудь как можно скорее.",
+      "ro": "Vom trimite pe cineva cât mai curând posibil.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/11018370",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 12299494,
+      "ru": "Я позвоню тебе в три.",
+      "ro": "Te voi suna la trei.",
+      "roAuthor": "CataG",
+      "roUrl": "https://tatoeba.org/en/sentences/show/12299494",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    },
+    {
+      "roId": 10744513,
+      "ru": "Я передам им, что ты звонил.",
+      "ro": "O să le spun că ai sunat.",
+      "roAuthor": "megamanenm",
+      "roUrl": "https://tatoeba.org/en/sentences/show/10744513",
+      "license": "CC BY 2.0 FR",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "translationSource": "RomLang"
+    }
+  ]
+}
