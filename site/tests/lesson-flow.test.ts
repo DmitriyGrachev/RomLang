@@ -10,11 +10,13 @@ import {visibleLanguageSupport} from '../lib/course/romanian-glossary.ts';
 import {visualsForChapter} from '../lib/course/theory-visuals.ts';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url);
+// LessonArticle imports reference-text.tsx. Keep real React hooks for SSR.
+register('./fixtures/today-jsx-loader.mjs', import.meta.url);
 const {default: LessonFlow, LessonRun} = await import('../app/screens/LessonFlow.tsx');
 const {LessonRoute} = await import('../app/screens/lesson-route.tsx');
 const {LessonArticle} = await import('../app/screens/lesson-article.tsx');
 const {LessonLanguageHelp, LessonPrompt} = await import('../app/screens/lesson-help.tsx');
-const chapter = deepChapters[0];
+const chapter = deepChapters.find(chapter => chapter.id === 'G.A0.01')!;
 
 test('LessonFlow renders its loading shell and the loaded run renders the first card', () => {
   const learning: Learning = {
@@ -48,6 +50,19 @@ test('LessonFlow renders its loading shell and the loaded run renders the first 
   const short = {...chapter, sections: [{...chapter.sections[0], body: ['Краткое правило.']}], exercises: []};
   const compact = renderToString(createElement(LessonRun, {bundle: {...bundle, chapter: short}, learning, onClose: () => {}}));
   assert.equal(compact.match(/aria-label="Послушать"/g)?.length, 2);
+
+  const phrases = deepChapters.filter(item => item.profile === 'phrase');
+  assert.equal(phrases.length, 12);
+  for (const phrase of phrases) {
+    const html = renderToStaticMarkup(createElement(LessonRun, {
+      bundle: {...bundle, chapter: phrase}, learning, onClose: () => {},
+    }));
+    const example = phrase.examples[0];
+    const ro = html.indexOf(escaped(example.ro));
+    const ru = html.indexOf(escaped(example.ru), ro);
+    const heading = html.indexOf(`<h2>${escaped(phrase.sections[0].title)}</h2>`);
+    assert.ok(ro >= 0 && ru > ro && heading > ru, phrase.id);
+  }
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
@@ -130,7 +145,7 @@ test('listening hides the dictation and offers two labelled speeds until the ans
 test('the summary uses an available check, then the next learn route when there are no checks', async () => {
   const {lessonDestination} = await import('../lib/course/lesson-display.ts');
   const now = Date.now();
-  const next = deepChapters[1].id;
+  const next = deepChapters.find(item => item.id === 'G.A0.02')!.id;
   assert.deepEqual(lessonDestination(chapter, [], now, next), {
     page: 'deep-practice', id: chapter.id + '~control', label: 'Проверить себя',
   });

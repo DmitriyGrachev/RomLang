@@ -31,7 +31,10 @@ import {chapterLearningState} from '../lib/course/study-navigation.ts';
 import {readPracticeDraft, savePracticeDraft} from '../lib/course/practice-draft.ts';
 import {objectiveProgress, objectiveReviewSchedules, retentionAccess} from '../lib/course/deep-progress.ts';
 import {validateEvent as replayEvent} from '../lib/course/record-engine.ts';
-import {visibleLanguageSupport, romanianTextSegments, findRomanianPhraseMatches} from '../lib/course/romanian-glossary.ts';
+import {romanianGlossary, visibleLanguageSupport, romanianTextSegments, findRomanianPhraseMatches} from '../lib/course/romanian-glossary.ts';
+import {createGlossaryMatcher} from '../lib/course/glossary-match.ts';
+import {isRetiredExercise} from '../lib/course/learner-path.ts';
+import languageIndex from '../content/course-language-index.json' with {type: 'json'};
 import type {LearningEvent} from '../lib/course/types.ts';
 import {buildContentBundles} from '../scripts/build-content-bundles.mjs';
 import {ActiveStudySession} from '../lib/course/active-study-session.ts';
@@ -53,7 +56,7 @@ const {ChoiceOptions} = await import('../app/ds/ChoiceOptions.tsx');
 const {TypedAnswer} = await import('../app/ds/TypedAnswer.tsx');
 const {LessonLanguageHelp, loadLessonLanguage, lessonLanguageHelp} = await import('../app/screens/lesson-help.tsx');
 const {ExerciseLanguageHelp} = await import('../app/components/CourseLanguageHelp.tsx');
-const original = deepChapters[0];
+const original = deepChapters.find(chapter => chapter.id === 'G.A0.01')!;
 let accounts = 0;
 const bundleFor = (chapter: DeepChapter) => ({chapter, sources: {}, visuals: [], coverage: {}});
 const navigate = () => {};
@@ -291,13 +294,13 @@ test('the lazy lesson fallback closes by Escape or × and the loaded dialog hand
   appShell.unmount();
 });
 
-function openPractice(learning: Learning, id = original.id) {
+function openPractice(learning: Learning, id = original.id, chapter?: DeepChapter) {
   const renderer = mount();
   const route = DeepPracticeView({id, learning, navigate});
   assert.equal(typeof route.type, 'function');
   return {
     render(): ReactNode {
-      const tree = renderer.render(route.type, route.props);
+      const tree = renderer.render(route.type, chapter ? {...route.props, chapter} : route.props);
       renderer.commit();
       return tree;
     },
@@ -402,33 +405,49 @@ test('choice word help masks notes for both Ana and citește', async () => {
   })), markup);
 });
 
+// Only retired tasks need fresh IDs. Keep their wording, keys and families.
+function playable(item: DeepExercise): DeepExercise {
+  return isRetiredExercise(item.id) ? {...item, id: 'test.' + item.id} : item;
+}
+
+// Keep the pre-policy-5 pool for the timing and replay scenarios.
+const checks = {
+  ...original,
+  exercises: original.exercises.filter(item => (item.sinceSchedulePolicy ?? 1) < 5).map(playable),
+};
+function exercise(suffix: string, chapter: DeepChapter = checks) {
+  const id = chapter.id + '.' + suffix;
+  const item = chapter.exercises.find(item => item.id === id || item.id === 'test.' + id);
+  assert.ok(item, id);
+  return item;
+}
+
 test('P1-1: submission across the deadline needs confirmation and a synced future answer cannot promote training', t => {
   storage();
   const due = Date.parse('2026-01-09T10:00:00Z');
   t.mock.timers.enable({apis: ['Date'], now: due - 1000});
-  const item = (suffix: string) => original.exercises.find(item => item.id === original.id + '.' + suffix)!;
-  const c2 = item('control.02');
+  const c2 = exercise('control.02');
   const wrong = 'Ana este acolo.';
   assert.ok(c2.choices?.includes(wrong));
   const baseline = (suffix: string, time: number): LearningEvent => ({
     id: suffix, type: 'study', at: new Date(time).toISOString(),
-    payload: {chapterId: original.id, action: 'attempt', exerciseId: item(suffix).id, answer: item(suffix).answers[0]},
+    payload: {chapterId: original.id, action: 'attempt', exerciseId: exercise(suffix).id, answer: exercise(suffix).answers[0]},
   });
   const route = original.id + '~control~' + c2.objectiveId;
   for (const future of [false, true]) {
     const journal = [baseline('control.01', due - 8 * 86400000), baseline('retention.01', due - 7 * 86400000)];
     if (future) journal.push(baseline('control.02', due + 30000));
-    const {learning, sent, publish} = driver(original, journal);
+    const {learning, sent, publish} = driver(checks, journal);
     const study = learning.snapshot.study;
-    const draft = readPracticeDraft(learning.accountScope, route, original, 'control', study, c2.objectiveId);
+    const draft = readPracticeDraft(learning.accountScope, route, checks, 'control', study, c2.objectiveId);
     savePracticeDraft(learning.accountScope, route, {...draft, index: draft.ids.indexOf(c2.id), answer: wrong});
-    const screen = openPractice(learning, route);
+    const screen = openPractice(learning, route, checks);
     const submit = (tree: ReactNode) => {
       const form = find(tree, node => node.type === 'form');
       (form.props.onSubmit as (event: {preventDefault(): void}) => void)({preventDefault() {}});
     };
     const tree = screen.render();
-    assert.equal(retentionAccess(original, c2, study, Date.now()).role, 'training');
+    assert.equal(retentionAccess(checks, c2, study, Date.now()).role, 'training');
     assert.ok(find(tree, node => String(node.props.children).startsWith('Тренировка. Ответ')));
     if (!future) t.mock.timers.tick(1000);
     submit(tree);
@@ -442,9 +461,9 @@ test('P1-1: submission across the deadline needs confirmation and a synced futur
     assert.equal(Date.parse(sent[0].at), future ? due + 30001 : due);
     assert.equal(sent[0].payload.status, 'incorrect');
     assert.equal(sent[0].payload.intent, future ? 'training' : undefined);
-    assert.deepEqual(replayEvent(sent[0], withGradingData(lessonCatalog(original)), learning.snapshot, true), sent[0]);
+    assert.deepEqual(replayEvent(sent[0], withGradingData(lessonCatalog(checks)), learning.snapshot, true), sent[0]);
     publish();
-    const goal = objectiveProgress(original, learning.snapshot.study)[0];
+    const goal = objectiveProgress(checks, learning.snapshot.study)[0];
     assert.equal(goal.retained, future);
     assert.equal(goal.evidence.some(e => e.id === sent[0].id), !future);
     screen.unmount();
@@ -454,19 +473,19 @@ test('P1-1: submission across the deadline needs confirmation and a synced futur
 test('P1-2: a submitted receipt opens alongside the next check on the chapter and objective routes', async t => {
   storage();
   t.mock.timers.enable({apis: ['Date'], now: Date.parse('2026-01-09T10:00:00Z')});
-  const r = original.exercises.find(item => item.id === 'G.A0.01.retention.01')!;
-  const z = original.exercises.find(item => item.id === 'G.A0.01.o1.recovery')!;
+  const r = exercise('retention.01');
+  const z = exercise('o1.recovery');
   for (const goal of [undefined, r.objectiveId]) for (const wrong of [false, true]) {
-    const journal = [original.exercises.find(item => item.id === 'G.A0.01.control.01')!, r].map((item, i): LearningEvent => ({
+    const journal = [exercise('control.01'), r].map((item, i): LearningEvent => ({
       id: item.id, type: 'study', at: `2026-01-0${i + 1}T10:00:00Z`,
       payload: {chapterId: original.id, action: 'attempt', exerciseId: item.id, answer: wrong && i ? 'eroare' : item.answers[0]},
     }));
-    const {learning} = driver(original, journal);
+    const {learning} = driver(checks, journal);
     const route = [original.id, 'retention', goal].filter(Boolean).join('~');
     const study = learning.snapshot.study;
-    const saved = readPracticeDraft(learning.accountScope, route, original, 'retention', study.slice(0,1), goal);
+    const saved = readPracticeDraft(learning.accountScope, route, checks, 'retention', study.slice(0,1), goal);
     savePracticeDraft(learning.accountScope, route, {...saved, receipt: r.id, answer: study[1].answer!});
-    const screen = openPractice(learning, route);
+    const screen = openPractice(learning, route, checks);
     const tree = screen.render();
     assert.ok(find(tree, node => node.props.text === z.prompt));
     assert.ok(find(tree, node => node.type === 'summary' && Children.toArray(node.props.children as ReactNode).includes('Открыть предыдущий разбор')));
@@ -480,7 +499,6 @@ test('P1-2: a submitted receipt opens alongside the next check on the chapter an
 });
 
 const practiceDay = (day: number) => Date.UTC(2026, 0, day, 10);
-const exercise = (suffix: string) => original.exercises.find(item => item.id === original.id + '.' + suffix)!;
 function contact(suffix: string, time: number, kind?: 'wrong' | 'help'): LearningEvent {
   const item = exercise(suffix);
   const fields = kind === 'help' ? {action: 'help', targetId: item.id}
@@ -490,8 +508,8 @@ function contact(suffix: string, time: number, kind?: 'wrong' | 'help'): Learnin
 
 function credit(learning: Learning) {
   const {study} = learning.snapshot;
-  const {evidence, retained, independent} = objectiveProgress(original, study)[0];
-  const {nominal} = objectiveReviewSchedules(original, study)[0];
+  const {evidence, retained, independent} = objectiveProgress(checks, study)[0];
+  const {nominal} = objectiveReviewSchedules(checks, study)[0];
   return {evidence, retained, independent, nominal};
 }
 
@@ -632,14 +650,14 @@ test('F1d P1-1: skewed and equal-time local training leaves every known check an
     const journal = [contact('control.01', practiceDay(1))];
     if (!short) journal.push(contact('retention.01', practiceDay(2)));
     journal.push(contact('control.02', now + skew, wrong ? 'wrong' : undefined));
-    const {learning, sent, publish} = driver(original, journal);
+    const {learning, sent, publish} = driver(checks, journal);
     const before = credit(learning);
     assert.equal(before.independent, !wrong);
     assert.equal(before.retained, !short && !wrong);
-    const draft = readPracticeDraft(learning.accountScope, route, original, 'control', learning.snapshot.study, c2.objectiveId);
+    const draft = readPracticeDraft(learning.accountScope, route, checks, 'control', learning.snapshot.study, c2.objectiveId);
     const answer = 'Ana este acolo.';
     savePracticeDraft(learning.accountScope, route, {...draft, index: draft.ids.indexOf(c2.id), answer});
-    const screen = openPractice(learning, route);
+    const screen = openPractice(learning, route, checks);
     submitPractice(screen);
     if (skew === 60000) {
       assert.equal(sent.length, 0);
@@ -663,12 +681,12 @@ test('F1d P1-2: a later key is hidden until help is queued and cannot earn credi
   t.mock.timers.enable({apis: ['Date'], now: practiceDay(23)});
   const r = exercise('retention.01');
   for (const failure of ['send', 'queue', null]) {
-    const {learning, sent, publish} = driver(original, [contact('control.01', practiceDay(1)),
+    const {learning, sent, publish} = driver(checks, [contact('control.01', practiceDay(1)),
       contact('retention.01', practiceDay(2)), contact('o1.recovery', practiceDay(9), 'help')]);
     if (failure === 'send') learning.sendPrepared = () => { throw new Error('Ошибка записи'); };
     if (failure === 'queue') learning.whenQueued = async () => false;
     const before = credit(learning);
-    const screen = openPractice(learning, original.id + '~retention~' + r.objectiveId);
+    const screen = openPractice(learning, original.id + '~retention~' + r.objectiveId, checks);
     const keyVisible = () => descendants(screen.render()).some(n => n.props.lang === 'ro' && n.props.children === r.answers[0]);
     assert.equal(keyVisible(), false);
     await openPreviousReview(screen.render());
@@ -679,7 +697,7 @@ test('F1d P1-2: a later key is hidden until help is queued and cannot earn credi
     } else {
       assert.equal(sent[0].payload.action, 'help');
       assert.equal(sent[0].payload.targetId, r.id);
-      assert.equal(retentionAccess(original, r, learning.snapshot.study, Date.now()).role, 'training');
+      assert.equal(retentionAccess(checks, r, learning.snapshot.study, Date.now()).role, 'training');
       t.mock.timers.tick(60000);
       submitPractice(screen, 'Maria este aici');
       publish();
@@ -702,18 +720,27 @@ test('F1d P1-2: a later key is hidden until help is queued and cannot earn credi
 test('F1d P1-2: historical answers in the atlas, journal and saved session require durable help', async t => {
   storage();
   t.mock.timers.enable({apis: ['Date'], now: practiceDay(23)});
-  const {learning, sent, publish} = driver(original, [contact('control.01', practiceDay(1)),
-    contact('retention.01', practiceDay(2))]);
-  const r = exercise('retention.01');
+  await checkHistoricalAnswer(checks);
+  await checkHistoricalAnswer(original);
+});
+
+async function checkHistoricalAnswer(chapter: DeepChapter) {
+  const r = exercise('retention.01', chapter);
+  const journal = [exercise('control.01', chapter), r].map((item, index): LearningEvent => ({
+    id: item.id, type: 'study', at: new Date(practiceDay(index + 1)).toISOString(),
+    payload: {chapterId: chapter.id, action: 'attempt', exerciseId: item.id, answer: item.answers[0]},
+  }));
+  const {learning, sent, publish} = driver(chapter, journal);
   const renderer = mount();
   const render = () => renderer.render(SavedStudyAnswer, {
-    chapter: original, exerciseId: r.id, learning, children: r.answers[0],
+    chapter, exerciseId: r.id, learning, children: r.answers[0],
   });
   const button = 'Открыть ответ (считается подсказкой)';
   learning.whenQueued = async () => false;
   press(render(), button);
   await nextTurn();
   assert.ok(find(render(), n => n.props.role === 'alert'));
+  assert.notEqual(render(), r.answers[0]);
   learning.whenQueued = async () => true;
   press(render(), button);
   assert.notEqual(render(), r.answers[0]);
@@ -721,22 +748,22 @@ test('F1d P1-2: historical answers in the atlas, journal and saved session requi
   publish();
   assert.equal(render(), r.answers[0]);
   assert.equal(sent.at(-1)?.payload.targetId, r.id);
-  assert.equal(retentionAccess(original, r, learning.snapshot.study, Date.now()).available, false);
+  assert.equal(retentionAccess(chapter, r, learning.snapshot.study, Date.now()).available, false);
   renderer.unmount();
-});
+}
 
 test('F1d P2-3: both routes offer an independent blank start or the intact assisted answer', async t => {
   storage();
   t.mock.timers.enable({apis: ['Date'], now: practiceDay(23)});
   const r = exercise('retention.01');
   for (const goal of [undefined, r.objectiveId]) for (const resume of [true, false]) {
-    const {learning, sent, publish} = driver(original, [contact('control.01', practiceDay(1)),
+    const {learning, sent, publish} = driver(checks, [contact('control.01', practiceDay(1)),
       contact('retention.01', practiceDay(2), 'help'), contact('o1.recovery', practiceDay(3), 'help'),
       contact('control.01', practiceDay(4), 'help'), contact('control.02', practiceDay(4), 'help')]);
     const route = [original.id, 'retention', goal].filter(Boolean).join('~');
-    const read = () => readPracticeDraft(learning.accountScope, route, original, 'retention', learning.snapshot.study, goal);
+    const read = () => readPracticeDraft(learning.accountScope, route, checks, 'retention', learning.snapshot.study, goal);
     savePracticeDraft(learning.accountScope, route, {...read(), ids: [r.id], answer: 'Ana', help: true});
-    const screen = openPractice(learning, route);
+    const screen = openPractice(learning, route, checks);
     const hidden = () => !descendants(screen.render()).some(n => n.props.children === 'Ana' || n.props.text === r.hint);
     assert.ok(hidden());
     press(screen.render(), resume ? 'Продолжить с подсказкой' : 'Начать самостоятельно');
@@ -774,8 +801,8 @@ test('F1e P1-1: only revealing the assisted control draft at 09:55 restarts the 
   };
   for (const action of ['resume', 'leave', 'send error', 'queue error']) {
     t.mock.timers.setTime(practiceDay(1));
-    const {learning, sent, publish} = driver(original, [contact('practice.06', practiceDay(0))]);
-    const first = openPractice(learning, route);
+    const {learning, sent, publish} = driver(checks, [contact('practice.06', practiceDay(0))]);
+    const first = openPractice(learning, route, checks);
     press(first.render(), 'Показать подсказку');
     publish();
     const field = find(first.render(), n => n.type === 'textarea');
@@ -785,14 +812,14 @@ test('F1e P1-1: only revealing the assisted control draft at 09:55 restarts the 
     assert.equal(sent[0].payload.targetId, c1.id);
 
     t.mock.timers.setTime(practiceDay(2));
-    const other = openPractice(learning, original.id + '~control');
+    const other = openPractice(learning, original.id + '~control', checks);
     submitPractice(other, 'Paul este aici.');
     publish();
     other.unmount();
     assert.equal(sent[1].payload.exerciseId, exercise('control.02').id);
 
     t.mock.timers.setTime(practiceDay(22) - 5 * 60000);
-    const before = openPractice(learning, route);
+    const before = openPractice(learning, route, checks);
     hidden(before.render());
     assert.equal(sent.length, 2);
     if (action === 'leave') {
@@ -821,7 +848,7 @@ test('F1e P1-1: only revealing the assisted control draft at 09:55 restarts the 
     before.unmount();
 
     t.mock.timers.setTime(practiceDay(22) + 60000);
-    const after = openPractice(learning, route);
+    const after = openPractice(learning, route, checks);
     hidden(after.render());
     press(after.render(), 'Начать самостоятельно');
     assert.equal(find(after.render(), n => n.type === 'textarea').props.value, '');
@@ -1557,6 +1584,45 @@ test('all 144 lesson packages retain the exact pre-edit draft identities and iso
     '6cfe658322f98145b0ce81815d8c4e8d0e03a667c645218f1931f84dbf3371ae');
 });
 
+test('an old assisted gap draft survives migration without exposing or assisting the next live task', async () => {
+  const values = storage();
+  const bundle = await loadChapter('G.A0.02');
+  const {chapter, coverage} = bundle;
+  const {learning, sent} = driver(chapter);
+  const scope = learning.accountScope;
+  const steps = buildLessonSteps(chapter, [], coverage);
+  const key = lessonCheckpointKey(scope, chapter.id, bundle);
+  assert.ok(typeof key !== 'string');
+  const retired = 'G.A0.02.practice.08';
+  const next = 'G.A0.02.practice.09';
+  assert.equal(steps[11].id, retired);
+  assert.ok(isRetiredExercise(retired));
+  const draft = {...emptyLessonDraft, answer: 'Ș', hint: true, report: 'Здесь нужна прописная?'};
+  values.set(key.previous, JSON.stringify({index: 11, drafts: {[retired]: draft}, receipts: {}, repairIds: []}));
+
+  const renderer = mount();
+  const render = () => renderer.render(LessonRun, {bundle, learning, onClose: navigate});
+  const resumed = render();
+  assert.equal(stepKey(resumed), next);
+  assert.equal(fieldValue(resumed), '');
+  assert.ok(values.has(key.previous));
+  renderer.commit();
+  assert.equal(values.has(key.previous), false);
+  const migrated = readLessonSession(scope, key.current, steps, chapter.id);
+  assert.deepEqual(migrated?.drafts, {[retired]: draft});
+  assert.deepEqual([...readLessonExposure(scope, lessonExposureKey(scope, chapter.id), steps)], [retired]);
+  assert.ok(sent.every(event => event.payload.action === 'view'));
+
+  edit(render(), 'Bună ziua!');
+  feedback(render()).onAction();
+  const answer = sent.at(-1)!.payload;
+  assert.equal(answer.exerciseId, next);
+  assert.equal(answer.status, 'correct');
+  assert.equal(answer.assisted, false);
+  assert.deepEqual(readLessonSession(scope, key.current, steps, chapter.id)?.drafts[retired], draft);
+  renderer.unmount();
+});
+
 test('the B2.12 retention wording change preserves the complete lesson and its exact draft key', async () => {
   const bundle = await loadChapter('G.B2.12');
   const before = structuredClone(bundle);
@@ -1834,7 +1900,7 @@ test('closing a finished run keeps a queued final answer and a lost write can be
 test('a shown ă correction survives a held IndexedDB write, reload, failed lookup and restart', async () => {
   storage();
   const source = deepChapters.find(chapter => chapter.id === 'G.A0.02')!;
-  const exercise = source.exercises.find(exercise => exercise.id === 'G.A0.02.practice.01')!;
+  const exercise = playable(source.exercises.find(exercise => exercise.id === 'G.A0.02.practice.01')!);
   const chapter = {...source, sections: source.sections.slice(0, 1), exercises: [exercise]};
   const {catalog, transport} = lessonJournal(chapter);
   const queue = {pending: [], conflicts: []};
@@ -2668,7 +2734,7 @@ test('a submitted receipt absent from an optimistic snapshot waits for sync', as
 test('LessonFlow hides empty language help where PracticeRun has no help', async () => {
   storage();
   const chapter = deepChapters.find(chapter => chapter.id === 'G.A0.02')!;
-  const exercise = chapter.exercises.find(exercise => exercise.id === 'G.A0.02.practice.02')!;
+  const exercise = playable(chapter.exercises.find(exercise => exercise.id === 'G.A0.02.practice.02')!);
   const narrowed = {...chapter, sections: chapter.sections.slice(0, 1), exercises: [exercise]};
   const {learning, sent} = driver(narrowed);
   const flow = openLesson(narrowed, learning);
@@ -2687,9 +2753,42 @@ test('LessonFlow hides empty language help where PracticeRun has no help', async
   flow.unmount();
 });
 
+test('the pre-phrase glossary still reproduces the Stage 11 practice snapshot, including retired prompts', () => {
+  const phraseIds = new Set(deepChapters.filter(chapter => chapter.profile === 'phrase').map(chapter => chapter.id));
+  assert.equal(phraseIds.size, 12);
+  // Both sources add matches even in older chapters. Reconstruct the old
+  // vocabulary for this snapshot only, then exercise the full index below.
+  const previous = createGlossaryMatcher(romanianGlossary, {
+    words: languageIndex.words,
+    phrases: languageIndex.phrases.filter(entry =>
+      entry.source !== 'content/lexicon/phrases/A0.json' && !phraseIds.has(entry.scope ?? '')),
+  });
+  const legacyOutput = [];
+  let authored = 0;
+  let empty = 0;
+  for (const {id: chapterId, exercises} of deepChapters) {
+    if (phraseIds.has(chapterId)) continue;
+    for (const {id, mode, sinceSchedulePolicy, prompt, context, choices, translation} of exercises) {
+      if (mode !== 'practice' || sinceSchedulePolicy === 5) continue;
+      const texts = [prompt, context ?? '', ...choices ?? []];
+      const support = previous.visibleLanguageSupport(texts, chapterId);
+      if (support.phrases.length) authored++;
+      if (!support.phrases.length && !support.words.length && !translation) empty++;
+      legacyOutput.push([id, support, texts.map(text => previous.romanianTextSegments(text, {chapterId})),
+        texts.map(text => previous.findRomanianPhraseMatches(text, chapterId))]);
+    }
+  }
+  assert.equal(legacyOutput.length, 2297);
+  assert.equal(empty, 231);
+  assert.equal(authored, 728);
+  assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
+    'ab94faa926fc520aa6a9d1d5735763c49b067ac6f25bac80d23f02cc36f53779');
+});
+
 test('all practice help triggers match PracticeRun and the panel shows authored phrases and word notes', async () => {
   const matcher = await loadLessonLanguage();
-  const legacyOutput = [];
+  let total = 0;
+  let retired = 0;
   let authored = 0;
   let empty = 0;
   for (const chapter of deepChapters) {
@@ -2699,7 +2798,7 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
       const legacy = visibleLanguageSupport(texts, chapter.id);
       const segments = texts.map(text => romanianTextSegments(text, {chapterId: chapter.id}));
       const phrases = texts.map(text => findRomanianPhraseMatches(text, chapter.id));
-      legacyOutput.push([id, legacy, segments, phrases]);
+      total++;
       assert.deepEqual(matcher.visibleLanguageSupport(texts, chapter.id), legacy, id);
       assert.deepEqual(texts.map(text => matcher.romanianTextSegments(text, {chapterId: chapter.id})), segments, id);
       assert.deepEqual(texts.map(text => matcher.findRomanianPhraseMatches(text, chapter.id)), phrases, id);
@@ -2710,13 +2809,17 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
       if (!legacyOffersHelp) empty++;
 
       storage();
-      const narrowed = {...chapter, sections: chapter.sections.slice(0, 1), exercises: [exercise]};
-      const flow = openLesson(narrowed, driver(narrowed).learning);
+      const active = playable(exercise);
+      if (active.id !== id) retired++;
+      const narrowed = {...chapter, sections: chapter.sections.slice(0, 1), exercises: [active]};
+      const run = driver(narrowed);
+      const flow = openLesson(narrowed, run.learning);
       finishOpeningCard(flow.render);
       flow.render();
       await loadLessonLanguage();
       await Promise.resolve();
       const tree = flow.render();
+      assert.equal(stepKey(tree), active.id, id);
       assert.equal(descendants(tree).some(node => node.props.children === 'Слова и перевод задания'), legacyOffersHelp, id);
       const help = lessonLanguageHelp(exercise, chapter.id, matcher);
       const markup = help ? renderToStaticMarkup(LessonLanguageHelp({help})) : '';
@@ -2727,11 +2830,17 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
         const note = definitions[position][1].match(/<p class="ro-lookup-note">([\s\S]*?)<\/p>/)?.[1];
         assert.equal(note, entry.note ? escaped(entry.note) : undefined, `${id} · ${legacy.words[position].surface}`);
       }
-      if (legacy.phrases.length) {
-        authored++;
+      if (legacy.phrases.length) authored++;
+      if (legacyOffersHelp) {
         press(tree, 'Слова и перевод задания');
+        const helps = run.sent.filter(event => event.payload.action === 'help');
+        assert.deepEqual(helps.map(event => event.payload.targetId), [active.id], id);
+        if (exercise.audio) {
+          assert.ok(!descendants(flow.render()).some(node => node.type === LessonLanguageHelp), id);
+          await Promise.resolve();
+        }
         const panel = find(flow.render(), node => node.type === LessonLanguageHelp);
-        assert.deepEqual((panel.props.help as {phrases: unknown}).phrases, legacy.phrases, id);
+        assert.deepEqual(panel.props.help, {...legacy, translation}, id);
         if (id === 'G.A0.01.practice.cine-citeste') {
           assert.match(markup, /Ana citește\..*Ана читает\./);
         }
@@ -2739,13 +2848,10 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
       flow.unmount();
     }
   }
-  assert.equal(legacyOutput.length, 2297);
-  assert.equal(empty, 231);
-  assert.equal(authored, 728);
-  // Snapshot of the old adapter on the same catalog, before extracting the matcher.
-  // Stage 11 updated notes and lemma meanings on 80 practices. Same words and phrase matches.
-  assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    'ab94faa926fc520aa6a9d1d5735763c49b067ac6f25bac80d23f02cc36f53779');
+  assert.equal(total, 2425);
+  assert.equal(retired, 71);
+  assert.equal(empty, 239);
+  assert.equal(authored, 793);
 });
 
 const escaped = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7);
@@ -2763,6 +2869,7 @@ async function checkArticleLinks(section: 'related' | 'objectives') {
   const chapterTitles = new Map((await loadIndex()).deep.map(({id, title}) => [id, title]));
   const click = () => ({button: 0, preventDefault() {}});
   let links = 0;
+  let phraseLinks = 0;
   for (const chapter of deepChapters) {
     const expected: [string, string][] = [];
     const actual: [string, string][] = [];
@@ -2795,7 +2902,11 @@ async function checkArticleLinks(section: 'related' | 'objectives') {
       chapter.id);
       assert.deepEqual(anchors.map(node => node.props.children), legacyLinks.map(node => node.props.children), chapter.id);
     }
-    links += expected.length;
+    if (chapter.profile === 'phrase') {
+      if (section === 'related') assert.deepEqual(actual, [['theory', chapter.legacyLessonIds[0]]], chapter.id);
+      phraseLinks += expected.length;
+    } else links += expected.length;
   }
   assert.equal(links, section === 'related' ? 827 : 254);
+  assert.equal(phraseLinks, section === 'related' ? 12 : 0);
 }
