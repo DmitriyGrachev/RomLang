@@ -21,21 +21,25 @@ export function selectedLevels(value = levels.join(",")) {
   return levels.filter(level => list.includes(level));
 }
 
+const profiles = {
+  pending: { voices: ["pending"], version: "pending" },
+  google: { voices: ["ro-RO-Wavenet-B"], version: "WaveNet-v1" },
+  azure: { voices: ["ro-RO-AlinaNeural", "ro-RO-EmilNeural"], version: "Neural-v1" },
+};
+
 export function voiceProfile(provider = "pending", voice, model) {
-  const profiles = {
-    pending: ["pending", "pending"],
-    google: ["ro-RO-Wavenet-B", "WaveNet-v1"],
-    azure: ["ro-RO-AlinaNeural", "Neural-v1"],
-  };
   if (!Object.hasOwn(profiles, provider)) throw new Error("Нет поддерживаемого тарифа и адаптера D2 для поставщика");
-  const [name, version] = profiles[provider];
-  if ((voice && voice !== name && !(provider === "azure" && voice === "ro-RO-EmilNeural"))
-    || (model && model !== version)) throw new Error("Голос или модель без подтверждённого тарифа");
+  const { voices, version } = profiles[provider];
+  if ((voice !== undefined && !voices.includes(voice))
+    || (model !== undefined && model !== version)) throw new Error("Голос или модель без подтверждённого тарифа");
   return {
-    provider, modelVersion: version, voice: voice ?? name, styleVersion: "plain-v1",
+    provider, modelVersion: version, voice: voice ?? voices[0], styleVersion: "plain-v1",
     synthesisRate: 1, format: "ogg-opus", encoderVersion: "native-v1",
   };
 }
+
+export const pilotProfiles = Object.entries(profiles).flatMap(([provider, { voices }]) =>
+  provider === "pending" ? [] : voices.map(voice => voiceProfile(provider, voice)));
 
 export function inventory(profile) {
   const clips = new Map();
@@ -281,10 +285,17 @@ export function report(clips) {
 }
 
 function main() {
-  const { values } = parseArgs({ options: {
-    levels: { type: "string" }, provider: { type: "string" }, voice: { type: "string" },
-    check: { type: "boolean" }, "dry-run": { type: "boolean" }, "check-dist": { type: "boolean" },
-  } });
+  let values;
+  try {
+    ({ values } = parseArgs({ options: {
+      levels: { type: "string" }, provider: { type: "string" }, voice: { type: "string" },
+      check: { type: "boolean" }, "dry-run": { type: "boolean" }, "check-dist": { type: "boolean" },
+    } }));
+  } catch {
+    console.error("Проверь параметры. Секреты допустимы только в окружении");
+    process.exitCode = 1;
+    return;
+  }
   const profile = voiceProfile(values.provider, values.voice);
   const clips = collect(profile, selectedLevels(values.levels));
   const { paths, records } = buildManifest(clips, profile);

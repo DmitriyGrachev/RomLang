@@ -85,6 +85,8 @@ async function prepare(cue: CourseCue, signal: AbortSignal): Promise<Prepared | 
 type PlayOptions = {
   cues: CourseCue[];
   rate: number;
+  canPlay?: () => boolean;
+  // Только первый playing/onstart за весь запуск. При отказе записи остановить звук.
   onPlay?: () => boolean | void;
   onSource: (source: string) => void;
   onFallback: (message: string, index: number) => void;
@@ -100,11 +102,20 @@ type Attempt = {
 };
 
 function playFile({ clip, data }: Prepared, { signal, start, rate }: Attempt) {
-  const audio = new Audio();
-  const url = URL.createObjectURL(data);
+  let audio: HTMLAudioElement;
+  let url: string;
+  try {
+    audio = new Audio();
+    url = URL.createObjectURL(data);
+  } catch {
+    return false;
+  }
   return new Promise<boolean>((resolve, reject) => {
     let started = false;
+    let finished = false;
     function finish(reason?: string) {
+      if (finished) return;
+      finished = true;
       clearTimeout(timer);
       signal.removeEventListener("abort", cancel);
       audio.onended = audio.onerror = audio.onplaying = null;
@@ -118,7 +129,7 @@ function playFile({ clip, data }: Prepared, { signal, start, rate }: Attempt) {
     let timer = setTimeout(failed, 5000);
     signal.addEventListener("abort", cancel, { once: true });
     audio.onplaying = () => {
-      if (started) return;
+      if (finished || started) return;
       started = true;
       clearTimeout(timer);
       timer = setTimeout(failed, clip.durationMs / rate + 10000);
@@ -147,7 +158,10 @@ function speakSentence(text: string, voice: SpeechSynthesisVoice, { signal, star
     utterance.voice = voice;
     utterance.rate = rate;
     let started = false;
+    let finished = false;
     function finish(reason?: string) {
+      if (finished) return;
+      finished = true;
       clearTimeout(timer);
       signal.removeEventListener("abort", cancel);
       utterance.onend = utterance.onerror = utterance.onstart = null;
@@ -164,10 +178,11 @@ function speakSentence(text: string, voice: SpeechSynthesisVoice, { signal, star
     }, 12000 + text.length * 250 / rate);
     signal.addEventListener("abort", cancel, { once: true });
     utterance.onstart = () => {
+      if (finished || started) return;
       started = true;
       start("Браузер · " + voice.name + " · " + voice.lang + (voice.localService ? " · локально" : " · онлайн"));
     };
-    utterance.onend = () => finish();
+    utterance.onend = () => finish(started ? undefined : missingVoice);
     utterance.onerror = e => finish(e.error === "not-allowed" ? retry : started ? interrupted : missingVoice);
     try {
       window.speechSynthesis.speak(utterance);
@@ -214,20 +229,22 @@ export function playCourseAudio(options: PlayOptions) {
   async function run() {
     let index = options.from ?? 0;
     try {
-      const cues = options.cues;
+      const cues = options.cues.map(cue => ({ ...cue, text: courseSpeech(cue.text) ?? "" }));
       if (signal.aborted) return;
-      if (!cues[index] || cues.some(cue => !courseSpeech(cue.text))) throw unsuitable;
+      if (!cues[index] || cues.some(cue => !cue.text)) throw unsuitable;
+      let started = false;
+      const allowed = () => !signal.aborted && (started || options.canPlay?.() !== false);
       let next: ReturnType<typeof prepare> | undefined;
       for (; index < cues.length; index++) {
         const cue = cues[index];
         const file = await (next ?? prepare(cue, signal));
-        if (signal.aborted) return;
-        const voice = file ? undefined : await browserVoice(signal);
-        if (signal.aborted) return;
-        if (index === (options.from ?? 0) && options.onPlay?.() === false) return;
-        if (signal.aborted) return;
+        if (!allowed()) return;
         next = undefined;
         const start = (source: string) => {
+          if (!started) {
+            if (!allowed() || options.onPlay?.() === false) return cancel();
+            started = true;
+          }
           if (signal.aborted) return;
           const speed = String(options.rate).replace(".", ",") + "×";
           options.onSource("Синтез речи · " + source + " · " + speed);
@@ -237,7 +254,11 @@ export function playCourseAudio(options: PlayOptions) {
         const attempt = { signal, start, rate: options.rate };
         const played = file && await playFile(file, attempt);
         if (signal.aborted) return;
-        if (!played) await speakCue(cue, attempt, voice ?? await browserVoice(signal));
+        if (!played) {
+          const voice = await browserVoice(signal);
+          if (!allowed()) return;
+          await speakCue(cue, attempt, voice);
+        }
         if (signal.aborted) return;
       }
       options.onComplete?.();

@@ -27,6 +27,41 @@ function elements(tree: ReactNode): Element[] {
     ? [node, ...elements(node.props.children)] : []);
 }
 
+test('Позднее завершение повтора не засчитывается в новой попытке того же сценария', t => {
+  const renderer = mount();
+  t.after(() => renderer.unmount());
+  const assisted: boolean[] = [];
+  const learning = {
+    snapshot: {study: []},
+    send(_kind: string, payload: {assisted: boolean}) {
+      assisted.push(payload.assisted);
+      return {id: String(assisted.length)};
+    },
+  };
+  const render = () => elements(renderer.render(ListeningStudio, {id, learning, navigate: () => {}}));
+  const player = () => render().find(e => e.type === RomanianAudio)!;
+  const click = (text: string) => render().find(e => e.type === 'button' && e.props.children === text)!.props.onClick!();
+  const submit = () => {
+    render().filter(e => e.type === 'input').forEach(input => input.props.onChange!({target: {value: 'A'}}));
+    render().find(e => e.type === 'form')!.props.onSubmit!({preventDefault() {}});
+  };
+  player().props.onComplete!();
+  submit();
+  const repeat = player();
+  click('Попробовать ещё раз');
+  assert.notEqual(player().key, repeat.key);
+  repeat.props.onComplete!();
+  submit();
+  assert.deepEqual(assisted, [false, true]);
+  const previous = player();
+  click('Новый контекст');
+  click('Первый контекст');
+  assert.notEqual(player().key, previous.key);
+  previous.props.onComplete!();
+  submit();
+  assert.deepEqual(assisted, [false, true, true]);
+});
+
 test('ListeningStudio waits for the correct transcript receipt and distinguishes a later disclosure', async () => {
   const sync = await contactSync(catalog).client(Date.UTC(2026, 0, 1, 10));
   const renderer = mount();
