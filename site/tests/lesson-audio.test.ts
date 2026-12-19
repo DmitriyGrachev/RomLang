@@ -434,7 +434,15 @@ test('отложенный повтор требует нового прослу
   screen.render().props.feedback.onAction();
   sent.at(-1)!.payload.status = 'incorrect';
   publish();
-  screen.render().props.feedback.onAction();
+  const result = screen.render();
+  const audioStep = nodes(result).find(n => n.type === LessonAudio);
+  const question = nodes(result).find(n => n.type === 'details');
+  assert.ok(audioStep && question);
+  assert.notEqual(audioStep.key, question.key, 'Плеер и вопрос преподавателю должны иметь разные ключи');
+  result.props.feedback.onAction();
+  const players = nodes(screen.render()).filter(n => n.type === LessonAudio);
+  assert.equal(players.length, 1);
+  assert.notEqual(players[0].key, audioStep.key, 'Повтор требует нового плеера');
   select();
   assert.equal(screen.render().props.feedback.disabled, true);
   const audio = player(screen.render);

@@ -606,7 +606,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
             {promptSpeech && <SayButton text={promptSpeech} />}
           </div>
           {exercise.context && (!presentation?.task || presentation.context) && <p><LessonPrompt text={exercise.context} /></p>}
-          {exercise.audio && <LessonAudio key={practice.id} item={exercise} answered={!!result} busy={savingHelp}
+          {exercise.audio && <LessonAudio key={`audio:${practice.id}`} item={exercise} answered={!!result} busy={savingHelp}
             onPlayback={ok => setPlayed(ok ? practice.id : undefined)}
             onDefer={waiting ? undefined : () => advance(practice.id)}
             onHelp={waiting ? undefined : () => revealHelp('retryAssisted')} />}
@@ -672,7 +672,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
               setLanguageRetry(retry => retry + 1);
             }}>Повторить загрузку словаря</Button>}
           </>}
-          {((result && result.status !== 'correct') || draft.report?.trim() || editingReport === practice.id) && <details key={practice.id}>
+          {((result && result.status !== 'correct') || draft.report?.trim() || editingReport === practice.id) && <details key={`question:${practice.id}`}>
             <summary>Вопрос преподавателю</summary>
             {renderQuestion(practice)}
           </details>}
