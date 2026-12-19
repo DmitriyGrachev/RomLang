@@ -12,6 +12,7 @@ import {catalog, lifeUnits, modules, wordMap} from '../lib/course/data.ts';
 import editions from '../content/deep/editions.json' with {type: 'json'};
 import {isOptionalChapter, pathOrder, pathPrerequisites} from '../lib/course/learner-path.ts';
 import {deepSources} from '../lib/course/deep.ts';
+import {writingAssignment} from '../lib/course/deep-writing.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
 import {buildContentBundles, gradingCatalog, hashContent} from './build-content-bundles.mjs';
 
@@ -235,6 +236,13 @@ try {
           fields.push('translation');
         }
         assert.deepEqual(Object.keys(entry.before9).sort(), fields, id);
+      }
+      if (entry.before11) {
+        assert(/^G\.A2\.(02|03|08|13|14|26|27|31|33|35)$/.test(chapter.id), id);
+        assert.deepEqual(Object.keys(entry.before11).sort(), ['explanation', 'hint'], id);
+        assert.notDeepEqual(entry.before11, {hint: exercise.hint, explanation: exercise.explanation}, id);
+      }
+      if (entry.before9) {
         const {context, translation, choices} = exercise;
         const earlier = serialized({...(entry.before10 ?? answerKey(exercise)), context, translation, choices, ...entry.before9});
         const compatible = ['published', 'base', 'before7'].filter(key =>
@@ -245,11 +253,24 @@ try {
         published: answerKey(entry.published), base: answerKey(entry.base), before7: answerKey(entry.before7),
         before9: entry.before9 && true,
         before10: entry.before10,
+        before11: entry.before11 && true,
         compatibleDrafts,
       };
     }
     for (const [id, entry] of Object.entries(part.productive)) {
       assert(id.startsWith(chapter.id + '.'), id);
+      if (chapter.level === 'A1' || chapter.level === 'A2') {
+        const current = id.endsWith('.speaking') ? chapter.speaking
+          : writingAssignment(chapter, id.endsWith('.transfer') ? 'transfer' : 'main');
+        assert(entry.base && !entry.changedAt, id);
+        assert.equal(entry.edition, entry.previous ? 3 : 2, id);
+        const old = entry.previous ?? (entry.base === 'published' ? entry.published : entry.base);
+        assert.notDeepEqual(old, current, id);
+        if (entry.previous || (id.includes('.writing.') && !entry.published)) {
+          const rubric = old.rubric.map((row, i) => ({...row, label: current.rubric[i].label}));
+          assert.deepEqual({...old, prompt: current.prompt, rubric}, current, id);
+        }
+      }
       gradingIndex[id] = {edition: entry.edition, changedAt: entry.changedAt, published: entry.published && true};
     }
     // The full old transcripts stay out of student bundles. Only the prior

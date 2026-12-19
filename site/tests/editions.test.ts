@@ -101,9 +101,10 @@ test(`${chapterId} was added after both snapshots and has no published work or v
   const server = serverCatalog().studyChapters.get(chapterId)!;
   for (const suffix of ['writing.main', 'writing.transfer', 'speaking']) {
     const id = chapterId + '.' + suffix;
-    if (suffix === 'speaking' && editions.productive[id]) {
+    if (editions.productive[id]) {
+      assert.ok(suffix === 'speaking' || chapter.level === 'A1' || chapter.level === 'A2');
       assert.equal(editions.productive[id].published, undefined);
-      assert.equal(editions.productive[id].edition, 2);
+      assert.equal(editions.productive[id].edition, editions.productive[id].previous ? 3 : 2);
       assert.ok(editions.productive[id].base);
       continue;
     }
@@ -119,6 +120,8 @@ test(`${chapterId} was added after both snapshots and has no published work or v
       assert.ok(before7);
       assert.deepEqual(before7.answers, exercise.answers, exerciseId);
       assert.deepEqual({prompt: before7.prompt, hint: before7.hint, explanation: before7.explanation}, before9);
+    } else if (chapter.level === 'A2' && entry.before11) {
+      assert.deepEqual(entry, {published: null, base: null, before11: entry.before11}, exerciseId);
     } else {
       assert.deepEqual(entry, {published: null, base: null}, exerciseId);
     }

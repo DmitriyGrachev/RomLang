@@ -9,7 +9,7 @@ type Scenario = 'main' | 'transfer';
 type ExerciseText = DeepAnswerKey & Pick<DeepExercise, 'prompt' | 'context' | 'choices' | 'translation' | 'explanation' | 'hint'>;
 type ProductiveTask = ReturnType<typeof writingAssignment> | DeepChapter['speaking'];
 
-// undefined reuses today's task, null marks an exercise absent at that point.
+// undefined inherits the shared task (pre-11 feedback on A2), null means absent.
 type History<T> = {published?: T | null; base?: T | 'published' | null};
 type ExerciseHistory<T> = History<T> & {before7?: T | null};
 type WorkIndex = {
@@ -23,6 +23,7 @@ type WorkIndex = {
 type ExerciseIndex = ExerciseHistory<DeepAnswerKey> & {
   before9?: true;
   before10?: DeepAnswerKey;
+  before11?: true;
   compatibleDrafts?: (keyof ExerciseHistory<DeepAnswerKey>)[];
 };
 export type EditionIndex = Record<string, ExerciseIndex | WorkIndex>;
@@ -31,6 +32,7 @@ export type ChapterEditions = {
   exercises: Record<string, ExerciseHistory<ExerciseText> & {
     before9?: PreviousWording;
     before10?: DeepAnswerKey;
+    before11?: Pick<ExerciseText, 'hint' | 'explanation'>;
   }>;
   productive: Record<string, History<ProductiveTask> & {previous?: ProductiveTask} & Pick<WorkIndex, 'edition' | 'changedAt'>>;
 };
@@ -69,8 +71,14 @@ export function previousExercise(chapter: Chapter, id: string, rules: unknown) {
 
 export function previousExerciseText(chapter: Chapter, id: string, rules: unknown) {
   const entry = chapter.editionIndex?.[id];
+  if (entry && 'before11' in entry && entry.before11 && inheritsFeedback(entry, rules)) return true;
   if ((rules === 7 || rules === 8) && entry && 'before9' in entry && entry.before9) return true;
   return !!archivedKey(chapter, id, rules);
+}
+
+function inheritsFeedback(entry: ExerciseHistory<unknown>, rules: unknown) {
+  return (rules === undefined || (typeof rules === 'number' && rules < 11))
+    && historical(entry, rules) === undefined;
 }
 
 export function withPreviousWording(item: DeepExercise, wording: PreviousWording) {
@@ -81,17 +89,20 @@ export function withPreviousWording(item: DeepExercise, wording: PreviousWording
 }
 
 // Preserve property order for the serialized practice round fingerprint.
-export function priorPracticeExercise(item: DeepExercise, editions: ChapterEditions | undefined, rules: 8 | 9) {
+export function priorPracticeExercise(item: DeepExercise, editions: ChapterEditions | undefined, rules: 8 | 9 | 10) {
   const entry = editions?.exercises[item.id];
-  const prior = entry?.before10 ? {...item, answers: entry.before10.answers} : item;
+  const wording = entry?.before11 ? {...item, ...entry.before11} : item;
+  const prior = rules < 10 && entry?.before10 ? {...wording, answers: entry.before10.answers} : wording;
   return rules === 8 && entry?.before9 ? withPreviousWording(prior, entry.before9) : prior;
 }
 
 export function attemptReview(item: DeepExercise, receipt: StudyEvidence, editions?: ChapterEditions) {
   const entry = editions?.exercises[item.id];
   const old = historical(entry, receipt.rules);
-  const prior = receipt.rules === 7 || receipt.rules === 8 || receipt.rules === 9
-    ? priorPracticeExercise(item, editions, receipt.rules === 9 ? 9 : 8) : item;
+  const rules = receipt.rules === 7 ? 8 : receipt.rules;
+  const prior = rules === 8 || rules === 9 || rules === 10
+    ? priorPracticeExercise(item, editions, rules)
+    : entry?.before11 && inheritsFeedback(entry, rules) ? {...item, ...entry.before11} : item;
   // Optional fields absent in the original must not leak in from the revised task.
   const exercise = old
     ? {...item, context: undefined, translation: undefined, choices: undefined,
@@ -123,12 +134,12 @@ export function listeningEdition(chapter: Chapter, scenario: Scenario) {
   return index && 'edition' in index ? index : undefined;
 }
 
-// A changed speaking task after Stage 3 may have three distinct versions.
+// Both skills may have a distinct second edition between base and current.
 // Only unstamped events can predate a distinct local base.
 function workSource(chapter: Chapter, skill: ProductiveSkill, scenario: Scenario, event: {at: string; edition?: number}) {
   const index = workIndex(chapter, skill, scenario);
   if (!index || event.edition === index.edition) return 'current';
-  if (skill === 'speaking' && index.edition === 3 && event.edition === 2) return 'previous';
+  if (index.edition === 3 && event.edition === 2) return 'previous';
   if (event.edition === undefined && index.changedAt && Date.parse(event.at) < Date.parse(index.changedAt)) {
     return index.published ? 'published' : 'current';
   }

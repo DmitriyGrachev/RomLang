@@ -73,6 +73,25 @@ const correctedTranslations = new Set(['G.A1.10.control.vorba-cu-sora', 'G.A1.19
 const priorRef = '813fdc4';
 const prior = new Map(chapters(priorRef).map(chapter => [chapter.id, chapter]));
 const priorWork = read('editions', priorRef).productive;
+const wordingRef = '68e3813';
+const baseline = new Map(chapters(wordingRef).map(chapter => [chapter.id, chapter]));
+const baselineWork = read('editions', wordingRef).productive;
+const shortA2 = new Set(['02', '03', '08', '13', '14', '26', '27', '31', '33', '35'].map(n => 'G.A2.' + n));
+
+function revisedWork(id, previous, current) {
+  const entry = baselineWork[id];
+  if (equal(previous, current)) return entry;
+  const rubric = current.rubric.map(({label}, i) => ({...previous.rubric[i], label}));
+  if (rubric.length !== previous.rubric.length || !equal(current, {...previous, prompt: current.prompt, rubric})) {
+    throw new Error('Review changes beyond prompt and rubric labels for ' + id);
+  }
+  if (!entry) return {edition: 2, base: previous};
+  if (entry.edition !== 2 || !entry.base || entry.changedAt || entry.previous) {
+    throw new Error('Unexpected productive history for ' + id);
+  }
+  return {...entry, edition: 3, previous};
+}
+
 const listening = {};
 const exercises = {};
 const productive = {};
@@ -85,11 +104,17 @@ for (const chapter of chapters()) {
   const first = items(original);
   const second = items(local);
   const third = items(before7.get(chapter.id));
+  const previousChapter = baseline.get(chapter.id);
+  const previousA2 = chapter.level === 'A2' ? items(previousChapter) : undefined;
   for (const item of chapter.exercises) {
     const current = exerciseText(item);
-    const entry = history(first.get(item.id) ?? null, second.get(item.id) ?? null, current);
+    // For A2 a missing older snapshot inherits the pre-11 wording, so identical
+    // tasks do not need three extra copies of the old text and grading key.
+    const feedback = previousA2?.get(item.id);
+    const reference = feedback ?? current;
+    const entry = history(first.get(item.id) ?? null, second.get(item.id) ?? null, reference);
     const previous = third.get(item.id) ?? null;
-    if (!equal(previous, current)) entry.before7 = previous;
+    if (!equal(previous, reference)) entry.before7 = previous;
     const priorText = item.id === expandedId ? rules9 : current;
     if (item.id === expandedId) {
       if (!equal(current, {...rules9, answers: [...rules9.answers, 'după care']})) {
@@ -98,6 +123,13 @@ for (const chapter of chapters()) {
       entry.before10 = gradingKey(rules9);
     }
     const earlier = before9.get(item.id);
+    if (previousA2 && !equal(feedback, current)) {
+      if (!feedback || !shortA2.has(chapter.id)
+        || !equal(current, {...feedback, hint: current.hint, explanation: current.explanation})) {
+        throw new Error('Review changes beyond A2 feedback for ' + item.id);
+      }
+      entry.before11 = {hint: feedback.hint, explanation: feedback.explanation};
+    }
     if (earlier && !equal(earlier, priorText)) {
       const {prompt, hint, explanation} = earlier;
       const wording = {prompt, hint, explanation};
@@ -114,6 +146,7 @@ for (const chapter of chapters()) {
     exercises[item.id] = entry;
     ids[item.id] = {published: gradingKey(entry.published), base: gradingKey(entry.base), before7: gradingKey(entry.before7)};
     if (entry.before10) ids[item.id].before10 = entry.before10;
+    if (entry.before11) ids[item.id].before11 = true;
     if (entry.before9) {
       ids[item.id].before9 = true;
       // Only editions identical to the last A1 bank can keep drafts across this wording change.
@@ -137,6 +170,18 @@ for (const chapter of chapters()) {
         edition: 2, sameScript: script === chapter.listening[text] || undefined,
         previousQuestions: questions.map(({answers, frames}) => ({answers, frames})),
       };
+    }
+    if (chapter.level === 'A1' || chapter.level === 'A2') {
+      for (const scenario of ['speaking', 'main', 'transfer']) {
+        const id = chapter.id + (scenario === 'speaking' ? '.speaking' : '.writing.' + scenario);
+        const task = value => scenario === 'speaking' ? value.speaking : writingAssignment(value, scenario);
+        const entry = revisedWork(id, task(previousChapter), task(chapter));
+        if (!entry) continue;
+        productive[id] = entry;
+        ids[id] = {edition: entry.edition, published: entry.published && true};
+      }
+      if (Object.keys(ids).length) index[chapter.id] = ids;
+      continue;
     }
     if (!equal(old.speaking, chapter.speaking)) {
       const id = chapter.id + '.speaking';
@@ -181,6 +226,6 @@ writeFileSync(new URL('content/deep/editions.json', root), JSON.stringify({exerc
 writeFileSync(new URL('lib/course/edition-index.json', root), JSON.stringify(index) + '\n');
 for (const [label, entries] of Object.entries({exercises, productive})) {
   const count = key => Object.values(entries).filter(entry => entry[key] && entry[key] !== 'published').length;
-  const extra = label === 'exercises' ? `, ${count('before7')} before rules 7, ${count('before9')} before rules 9, ${count('before10')} before rules 10` : '';
+  const extra = label === 'exercises' ? `, ${count('before7')} before rules 7, ${count('before9')} before rules 9, ${count('before10')} before rules 10, ${count('before11')} before rules 11` : '';
   console.log(`${label}: ${count('published')} published, ${count('base')} base${extra}`);
 }

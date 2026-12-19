@@ -6,4 +6,5 @@
 // 7: before phrase recall distinguished decimal separators in prices.
 // 8: before written A0 answers accepted omitted commas.
 // 9: before G.A1.24.practice.04 accepted „după care”.
-export const GRADING_RULES = 10;
+// 10: before the short A2 hints and explanations. The grading keys are unchanged.
+export const GRADING_RULES = 11;
