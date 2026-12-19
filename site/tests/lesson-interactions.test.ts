@@ -18,6 +18,7 @@ import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {emptyLessonDraft, lessonExposureKey, lessonReportBudget, lessonReportText, prepareLessonReport, readLessonExposure,
   readLessonSession, lessonStorageKey, lessonCheckpointKey, saveLessonSession, reconcileLessonSession,
   firstUnansweredLessonStep, lessonResults, shouldKeepLessonCheckpoint, type LessonSession} from '../lib/course/lesson-session.ts';
+import {learnerEditions} from '../lib/course/learner-draft-keys.ts';
 import {lessonEditions, stageFourEditions, stageFiveEditions} from '../lib/course/lesson-editions.ts';
 import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
 import type {LearningCache} from '../lib/course/learning-cache.ts';
@@ -1538,7 +1539,13 @@ test('all 144 lesson packages retain the exact pre-edit draft identities and iso
   for (const chapter of deepChapters) {
     const bundle = await loadChapter(chapter.id);
     const key = lessonStorageKey(null, chapter.id, bundle);
-    keys.push(key);
+    if (chapter.profile !== 'phrase') {
+      if (learnerEditions.has(chapter.id)) {
+        const checkpoint = lessonCheckpointKey(null, chapter.id, bundle);
+        assert.ok(typeof checkpoint !== 'string', chapter.id);
+        keys.push(checkpoint.previous);
+      } else keys.push(key);
+    }
     assert.notEqual(lessonStorageKey('other', chapter.id, bundle), key, chapter.id);
     const changed = structuredClone(bundle);
     const section = changed.chapter.sections[0];

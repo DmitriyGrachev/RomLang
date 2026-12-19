@@ -19,6 +19,7 @@ import {orderedOptions} from './exercise-order.ts';
 import {newLearningEvent} from './learning-event.ts';
 import {equivalentLessons, lessonEditions, stageFiveEditions, stageFourEditions} from './lesson-editions.ts';
 import {audioDraftKeys} from './audio-draft-keys.ts';
+import {learnerDraftKeys, learnerEditions} from './learner-draft-keys.ts';
 import {theoryDraftKeys} from './theory-draft-keys.ts';
 import {isVisibleLessonStep, lessonRepair, type LessonStep} from './lesson-steps.ts';
 import {needsStudyRepair} from './study-session-core.ts';
@@ -133,7 +134,7 @@ export function lessonStorageKey(accountScope: string | null, chapterId: string,
   let hash = 2166136261;
   for (let i = 0; i < content.length; i++) hash = Math.imul(hash ^ content.charCodeAt(i), 16777619);
   const fingerprint = (hash >>> 0).toString(16);
-  for (const identities of [audioDraftKeys, theoryDraftKeys, equivalentLessons]) {
+  for (const identities of [learnerDraftKeys, audioDraftKeys, theoryDraftKeys, equivalentLessons]) {
     const same = identities.get(chapterId);
     if (same && same[0] === fingerprint && same[1] === content.length) {
       return storageKey(accountScope, chapterId, same[2], same[3]);
@@ -146,7 +147,9 @@ type CheckpointKey = string | {current: string; previous: string; oldSteps: numb
 
 export function lessonCheckpointKey(scope: string | null, chapterId: string, bundle: object): CheckpointKey {
   const current = lessonStorageKey(scope, chapterId, bundle);
-  const pair = lessonEditions.get(chapterId);
+  const added = learnerEditions.get(chapterId);
+  const pair = added && current === storageKey(scope, chapterId, added[2], added[3])
+    ? added : lessonEditions.get(chapterId);
   if (!pair) return current;
   const [oldHash, oldLength, hash, length, oldSteps] = pair;
   if (current !== storageKey(scope, chapterId, hash, length)) return current;

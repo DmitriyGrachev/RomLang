@@ -98,6 +98,7 @@ test('all chapters keep every section and practice task, in engine order within 
 
 test('compact screens preserve every block and all pre-pagination checkpoint positions', () => {
   const ids: string[] = [];
+  const current: string[] = [];
   const prior: string[] = [];
   const stageFour: string[] = [];
   const stageFive: string[] = [];
@@ -109,15 +110,18 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
     const existing = chapter.exercises.some(item => !added(item.id));
     let extended = false;
     for (const step of buildLessonSteps(chapter, [], publishedCoverage)) {
-      ids.push(step.id);
-      if (!communicationChapters.has(chapter.id)) stageFive.push(step.id);
-      if (chapter.sinceSchedulePolicy !== 4
-        && (step.kind === 'theory' || (step.exercise.sinceSchedulePolicy ?? 1) < 4)) stageFour.push(step.id);
-      if (existing) {
-        if (added(step.id)) extended = true;
-        else {
-          assert.equal(extended, false, step.id + ' moved behind a new item');
-          prior.push(step.id);
+      current.push(step.id);
+      if (chapter.profile !== 'phrase' && (step.kind === 'theory' || (step.exercise.sinceSchedulePolicy ?? 1) < 5)) {
+        ids.push(step.id);
+        if (!communicationChapters.has(chapter.id)) stageFive.push(step.id);
+        if (chapter.sinceSchedulePolicy !== 4
+          && (step.kind === 'theory' || (step.exercise.sinceSchedulePolicy ?? 1) < 4)) stageFour.push(step.id);
+        if (existing) {
+          if (added(step.id)) extended = true;
+          else {
+            assert.equal(extended, false, step.id + ' moved behind a new item');
+            prior.push(step.id);
+          }
         }
       }
       if (step.kind !== 'theory') continue;
@@ -135,7 +139,7 @@ test('compact screens preserve every block and all pre-pagination checkpoint pos
       }
     }
   }
-  assert.equal(ids.length, deepCounts.practice + deepChapters.reduce((sum, chapter) => sum + chapter.sections.length, 0));
+  assert.equal(current.length, deepCounts.practice + deepChapters.reduce((sum, chapter) => sum + chapter.sections.length, 0));
   assert.equal(ids.length, 3305);
   assert.equal(createHash('sha256').update(ids.join('\n')).digest('hex'),
     'b72ec0f8b3e0196db61c8905bab78e4e91d9c6b87cd5f631f6164ea72491ba06');
