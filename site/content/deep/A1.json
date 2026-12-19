@@ -10068,12 +10068,12 @@
         "mode": "retention",
         "kind": "gap",
         "sinceSchedulePolicy": 5,
-        "prompt": "Замени цвет на зелёный. O carte albă → o carte ___.",
+        "prompt": "«un pom ___» и «o carte ___». Какая форма слова «зелёный» подходит обеим группам?",
         "answers": [
           "verde"
         ],
-        "explanation": "Форма verde подходит и к книге, и к карандашу. В единственном числе этот цвет по родам не меняется.",
-        "hint": "Вспомни цвет с одной формой для обоих родов."
+        "explanation": "У прилагательного verde одна форма для обоих родов в единственном числе. Получается un pom verde и o carte verde.",
+        "hint": "Сравни с mare в сочетаниях un pom mare и o carte mare."
       }
     ],
     "writing": {
