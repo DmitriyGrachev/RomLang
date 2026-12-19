@@ -15,7 +15,10 @@ export function addRecoveryChecks(chapter: DeepChapter, reserveByChapter: Record
   if(!match)throw new Error('Нет задания для повторной проверки '+objective.id);
   const answers=match[1].split('|');
   const id=objective.id+'.recovery';
-  return {id,objectiveId:objective.id,familyId:id,mode:'retention',kind:'gap',recovery:true,
+  const task = chapter.profile === 'phrase'
+    ? {kind:'transform',template:'T5',acceptMissingMarks:true} as const
+    : {kind:'gap'} as const;
+  return {id,objectiveId:objective.id,familyId:id,mode:'retention',...task,recovery:true,
    prompt:template.replace(match[0],'___'),answers,hint:recoveryHints[id] ?? objective.label,
    explanation:template.replace(match[0],answers[0]),punctuationSensitive:answers.every(answer=>answer.endsWith('?'))};
  });

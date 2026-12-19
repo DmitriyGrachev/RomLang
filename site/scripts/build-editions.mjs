@@ -38,8 +38,8 @@ function firstChange(chapter, task, original) {
 
 function exerciseText(item) {
   if (!item) return null;
-  const {kind, caseSensitive, punctuationSensitive, answers, prompt, context, translation, choices, explanation, hint} = item;
-  return {kind, caseSensitive, punctuationSensitive, answers, prompt, context, translation, choices, explanation, hint};
+  const {kind, caseSensitive, punctuationSensitive, answers, prompt, context, translation, choices, explanation, hint, acceptMissingMarks} = item;
+  return {kind, caseSensitive, punctuationSensitive, answers, prompt, context, translation, choices, explanation, hint, acceptMissingMarks};
 }
 
 // Omitted means identical to current. null means the exercise did not yet exist.
@@ -52,8 +52,8 @@ function history(original, local, current) {
 
 function gradingKey(item) {
   if (!item || item === 'published') return item;
-  const {kind, answers, caseSensitive, punctuationSensitive} = item;
-  return {kind, answers, caseSensitive, punctuationSensitive};
+  const {kind, answers, caseSensitive, punctuationSensitive, acceptMissingMarks} = item;
+  return {kind, answers, caseSensitive, punctuationSensitive, acceptMissingMarks};
 }
 
 const originals = new Map(chapters(published).map(chapter => [chapter.id, chapter]));
