@@ -101,7 +101,7 @@ function unchangedEdit(item: DeepExercise, entered: string): Detail | undefined 
 export function answerNote(chapter: Chapter, item: DeepExercise, receipt?: StudyEvidence): Detail | undefined {
   if (receipt?.action !== 'attempt' || receipt.chapterId !== chapter.id || receipt.exerciseId !== item.id
     || receipt.chapterVersion !== DEEP_VERSION
-    || (receipt.rules !== 5 && receipt.rules !== 6 && receipt.rules !== 7 && receipt.rules !== GRADING_RULES)
+    || (receipt.rules !== 5 && receipt.rules !== 6 && receipt.rules !== 7 && receipt.rules !== 8 && receipt.rules !== GRADING_RULES)
     || (receipt.status !== 'incorrect' && receipt.status !== 'spelling')
     || item.kind === 'explain' || !item.answers.length || !receipt.answer) return;
 

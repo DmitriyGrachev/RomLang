@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {GRADING_RULES} from '../lib/course/grading-rules.ts';
 import type {ContentIndex, TodayProjection} from '../lib/course/content-client.ts';
 import {catalog, dictionary, wordMap, wordRecallMap} from '../lib/course/data.ts';
 import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
@@ -234,7 +235,7 @@ test('V2 защищает RU → RO после звука, показа текс
     if (exposure === solution) {
       const saved = (await send([first])).accepted[0];
       assert.equal(saved.payload.assisted, false);
-      assert.equal(saved.payload.rules, 8);
+      assert.equal(saved.payload.rules, GRADING_RULES);
     }
     for (const delta of [0, DAY_MS - 1, DAY_MS]) {
       const stale = prepareReviewAnswer(recall, 'Bună ziua!', undefined, false, emptySnapshot(), start + delta);

@@ -5,7 +5,7 @@ import {ContentLoadError, loadChapter, loadIndex, loadToday, type ContentIndex, 
 import {isOptionalChapter, pathPrerequisites, requiredPath} from '../../lib/course/learner-path.ts';
 import {courseContinuation} from '../../lib/course/next-action.ts';
 import {dailyStudyActivity} from '../../lib/course/daily-study.ts';
-import {DEEP_VERSION, gradeDeepAnswer} from '../../lib/course/deep-grading.ts';
+import {commaFeedback, DEEP_VERSION, gradeDeepAnswer} from '../../lib/course/deep-grading.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
 import {explainKeyTerms} from '../../lib/course/explain-check.ts';
 import {gapWord} from '../../lib/course/gap-word.ts';
@@ -535,7 +535,8 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (!keepSummaryCheckpoint) finishLessonSession(accountScope, storageKey, chapter.id, steps, session);
     navigate(page, id);
   };
-  const reason = result && exercise ? lessonReason(exercise, answer, result.canonical, result.status) : '';
+  const reason = result && exercise
+    ? commaFeedback(answer, exercise, receipt) ?? lessonReason(exercise, answer, result.canonical, result.status) : '';
   const detail = exercise && result ? lessonDetail(exercise, reason) : '';
   const feedback: FeedbackBarProps = result && practice ? {
     state: result.status === 'pending' ? 'idle' : marks[result.status],

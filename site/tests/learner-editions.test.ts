@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
+import {GRADING_RULES} from '../lib/course/grading-rules.ts';
 import {catalog, courseVersion} from '../lib/course/data.ts';
 import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
 import {DEEP_VERSION, gradeDeepAnswer} from '../lib/course/deep-grading.ts';
@@ -51,7 +52,7 @@ for (const {number, old, added} of cases) {
   const id = chapterId + '.practice.' + number;
   const item = chapter.exercises.find(exercise => exercise.id === id)!;
 
-  test(id + ' accepts both punctuation variants under rules 7 and 8 and keeps the requested conjunction', () => {
+  test(id + ' accepts both punctuation variants under rules 7 and the current rules and keeps the requested conjunction', () => {
     assert.deepEqual(new Set(item.answers), new Set([...old, ...added]));
     assert.match(item.explanation, /Nu vin, pentru că lucrez/);
     for (const source of [catalog, serverCatalog()]) {
@@ -59,7 +60,7 @@ for (const {number, old, added} of cases) {
         const raw = attempt(id, 5, answer);
         for (const context of [false, 'receipt'] as const) {
           const {payload} = validateEvent(raw, source, emptySnapshot(), context);
-          assert.deepEqual([payload.rules, payload.status, payload.canonical], [8, 'correct', answer]);
+          assert.deepEqual([payload.rules, payload.status, payload.canonical], [GRADING_RULES, 'correct', answer]);
         }
       }
       const saved = validateEvent(attempt(id, 7, comma), source, emptySnapshot(), 'import');

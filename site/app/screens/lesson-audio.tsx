@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {SayButton} from '../ds/SayButton.tsx';
 import {Button} from '../ds/Button.tsx';
 import type {DeepExercise, StudyEvidence} from '../../lib/course/deep-types.ts';
-import {normalizeForAnswerKey} from '../../lib/course/deep-grading.ts';
+import {commaFeedback, normalizeForAnswerKey} from '../../lib/course/deep-grading.ts';
 import {omitsRomanianMarks} from '../../lib/course/engine.ts';
 
 export function hasLessonAudio(item: DeepExercise) {
@@ -50,7 +50,9 @@ export function audioChoiceLanguage(item: DeepExercise) {
   return romanian ? 'ro' : 'ru';
 }
 
-export function savedMarksNote(item: DeepExercise, receipt?: Pick<StudyEvidence, 'status' | 'answer' | 'canonical'>) {
+export function savedMarksNote(item: DeepExercise, receipt?: Pick<StudyEvidence, 'status' | 'answer' | 'canonical' | 'rules' | 'exerciseId'>) {
+  const punctuation = receipt?.answer && commaFeedback(receipt.answer, item, receipt);
+  if (punctuation) return <p>{punctuation}</p>;
   if (receipt?.status !== 'correct' || !receipt.canonical || !receipt.answer) return null;
   const entered = normalizeForAnswerKey(receipt.answer, item);
   const expected = normalizeForAnswerKey(receipt.canonical, item);

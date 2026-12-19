@@ -122,7 +122,7 @@ test('Воспроизведение сохраняет прежнюю оцен�
   assert.equal(reduceEvents([replay], catalog).wordAttempts[wordId][0].correct, true);
   assert.equal(reduceEvents([event], catalog).wordAttempts[wordId][0].correct, false);
   const imported = validateEvent(stored, catalog, emptySnapshot(), 'import');
-  assert.equal(imported.payload.rules, 8);
+  assert.equal(imported.payload.rules, GRADING_RULES);
   assert.deepEqual(imported.payload.result, {correct: false, spelling: false, canonical: card('12.08').answers[0]});
 });
 

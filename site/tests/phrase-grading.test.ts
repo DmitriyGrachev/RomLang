@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {catalog} from '../lib/course/data.ts';
-import {DEEP_VERSION, studyAnswerFeedback} from '../lib/course/deep-grading.ts';
+import {commaFeedback, DEEP_VERSION, gradeDeepAnswer, studyAnswerFeedback} from '../lib/course/deep-grading.ts';
 import type {DeepExercise} from '../lib/course/deep-types.ts';
 import {objectiveProgress} from '../lib/course/deep-progress.ts';
 import {attemptReview} from '../lib/course/editions.ts';
@@ -52,7 +52,7 @@ test('a compact answer key preserves the explicit flag and leaves older keys unt
 });
 
 test('live, queued and imported attempts use the catalog flag and return the matched spelling', () => {
-  assert.equal(GRADING_RULES, 8);
+  assert.equal(GRADING_RULES, 9);
   for (const mode of ['practice', 'control', 'retention'] as const) {
     const item = phrase(mode);
     for (const source of sources(item)) {
@@ -133,7 +133,7 @@ test('trusted attempts keep their grade and canonical while imports recheck the 
   const chapter = catalog.studyChapters.get('G.A0.02')!;
   const item = chapter.exercises.find(exercise => exercise.id === id)!;
   for (const source of [catalog, serverCatalog()]) {
-    for (const rules of [undefined, 5, 6, 7, 8]) {
+    for (const rules of [undefined, 5, 6, 7, 8, GRADING_RULES]) {
       const event = attempt(item, {
         chapterId: chapter.id, chapterVersion: DEEP_VERSION, answer: 'Buna, Stefan!',
         ...(rules === undefined ? {} : {rules}), status: 'correct', canonical: 'stored', acceptMissingMarks: true,
@@ -161,4 +161,47 @@ test('the current flag cannot leak into a previous edition', () => {
   assert.equal(Object.hasOwn(review.exercise, 'acceptMissingMarks'), false);
   assert.equal(item.acceptMissingMarks, acceptMissingMarks);
   assert.deepEqual(review.result, {status: 'spelling', canonical});
+});
+
+test('A0 allows missing commas only at authored word boundaries', () => {
+  const item = {...phrase('practice'), answers: ['Da, una, vă rog.']};
+  for (const answer of ['Da una, vă rog', 'Da, una vă rog', 'Da una va rog']) {
+    assert.deepEqual(gradeDeepAnswer(answer, item), {status: 'correct', canonical: item.answers[0]});
+  }
+  for (const answer of ['Da una vă, rog', 'Da,, una vă rog', 'Dauna vă rog', 'Da una vă rog,', 'Da ună vă rog']) {
+    assert.equal(gradeDeepAnswer(answer, item).status, 'incorrect', answer);
+  }
+  for (const strict of [{id: 'G.A1.01.practice.01'}, {kind: 'choice' as const}, {punctuationSensitive: true}]) {
+    assert.equal(gradeDeepAnswer('Da una vă rog.', {...item, ...strict}).status, 'incorrect');
+  }
+  const price = {...item, answers: ['Da, 2,50 lei.']};
+  assert.equal(gradeDeepAnswer('Da 250 lei', price).status, 'incorrect');
+  assert.equal(gradeDeepAnswer('Da 2,50 lei', price).status, 'correct');
+  const strict = {...item, acceptMissingMarks: false};
+  assert.equal(gradeDeepAnswer('Da una vă rog', strict).status, 'correct');
+  assert.equal(gradeDeepAnswer('Da una va rog', strict).status, 'spelling');
+  const literal = 'Da una vă rog.';
+  assert.equal(gradeDeepAnswer(literal, {...item, answers: [...item.answers, literal]}).canonical, literal);
+});
+
+test('missing commas get feedback on new A0 attempts while stored grades survive replay', () => {
+  const item = catalog.studyChapters.get(chapterId)!.exercises.find(e => e.id === 'G.A0.09.practice.10')!;
+  const answer = 'La revedere Dan!';
+  for (const source of [catalog, serverCatalog()]) {
+    const event = attempt(item, {answer, chapterVersion: DEEP_VERSION, rules: 8, status: 'incorrect'});
+    const replay = validateEvent(event, source, emptySnapshot(), true);
+    const [old] = reduceEvents([replay], source).study;
+    assert.equal(studyAnswerFeedback(answer, item, old).status, 'incorrect');
+    assert.equal(commaFeedback(answer, item, old), undefined);
+    const imported = validateEvent(event, source, emptySnapshot(), 'import');
+    assert.equal(imported.payload.status, 'correct');
+    assert.equal(imported.payload.rules, 8);
+    const saved = validateEvent(attempt(item, {answer}), source, emptySnapshot());
+    const [receipt] = reduceEvents([saved], source).study;
+    assert.equal(receipt.status, 'correct');
+    assert.equal(receipt.canonical, 'La revedere, Dan!');
+    assert.equal(commaFeedback(answer, item, receipt), 'Пропущена запятая.');
+    assert.equal(commaFeedback(answer, item, {...receipt, rules: 8}), undefined);
+    assert.equal(commaFeedback(receipt.canonical, item, receipt), undefined);
+  }
 });

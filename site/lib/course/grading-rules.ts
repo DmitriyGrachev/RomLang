@@ -4,4 +4,5 @@
 // 5: before the listening scenarios and answer sets were revised in Stage 10.
 // 6: before selected written phrases accepted omitted Romanian marks.
 // 7: before phrase recall distinguished decimal separators in prices.
-export const GRADING_RULES = 8;
+// 8: before written A0 answers accepted omitted commas.
+export const GRADING_RULES = 9;

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {GRADING_RULES} from '../lib/course/grading-rules.ts';
 import {deepChapterMap, deepChapters, deepCounts} from '../lib/course/deep.ts';
 import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
 import {objectiveProgress, objectiveReviewSchedules, retentionAccess, retentionReadyAt, retentionSeries, nextStudyReview} from '../lib/course/deep-progress.ts';
@@ -596,7 +597,7 @@ test('P1-C/P2-D: first visit and stale or hinted family selection across all obj
     const live = deliver([initial, event('first', delayed[0], day(2))]);
     for (const {payload} of live) {
       assert.equal(payload.schedulePolicy, 5, id);
-      assert.equal(payload.rules, 8, id);
+      assert.equal(payload.rules, GRADING_RULES, id);
       assert.equal(payload.intent, undefined, id);
       assert.equal(payload.status, 'correct', id);
     }
