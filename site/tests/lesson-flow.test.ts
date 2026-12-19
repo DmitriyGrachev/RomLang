@@ -156,8 +156,13 @@ test('the summary uses an available check, then the next learn route when there 
 });
 
 test('the saved spelling pair explains missing marks without changing the grade', async () => {
-  const {lessonReason} = await import('../lib/course/lesson-display.ts');
+  const {lessonReason, lessonDetail} = await import('../lib/course/lesson-display.ts');
   const item = {...chapter.exercises[0], kind: 'gap' as const, explanation: 'Ответ подходит по смыслу.'};
+  const two = {...item, explanation: 'Эта фраза звучит утром. Вечером говорят Bună seara!'};
+  const reason = lessonReason(two, '', '', 'incorrect');
+  assert.equal(reason, 'Эта фраза звучит утром.');
+  assert.equal(lessonDetail(two, reason), 'Вечером говорят Bună seara!');
+  assert.notEqual(lessonDetail(item, item.explanation), item.explanation);
   assert.match(lessonReason(item, 'Buna', 'Bună', 'correct'), /диакритика/);
   assert.equal(lessonReason(item, 'Bună', 'Bună', 'correct'), item.explanation);
   assert.equal(lessonReason(item, 'Bunâ', 'Bună', 'incorrect'), item.explanation);

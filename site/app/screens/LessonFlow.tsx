@@ -26,7 +26,7 @@ import AudioRecorder from '../components/AudioRecorder.tsx';
 import {LessonReading} from './lesson-reading.tsx';
 import {LessonAudio, audioChoiceLanguage} from './lesson-audio.tsx';
 import {exercisePresentation} from '../../lib/course/exercise-presentation.ts';
-import {lessonDestination, lessonReason} from '../../lib/course/lesson-display.ts';
+import {lessonDestination, lessonDetail, lessonReason} from '../../lib/course/lesson-display.ts';
 import type {FeedbackBarProps} from '../ds/FeedbackBar.tsx';
 import {LessonShell} from '../ds/LessonShell.tsx';
 import type {SegmentState} from '../ds/ProgressSegments.tsx';
@@ -532,6 +532,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     navigate(page, id);
   };
   const reason = result && exercise ? lessonReason(exercise, answer, result.canonical, result.status) : '';
+  const detail = exercise && result ? lessonDetail(exercise, reason) : '';
   const feedback: FeedbackBarProps = result && practice ? {
     state: result.status === 'pending' ? 'idle' : marks[result.status],
     title: result.status === 'pending' ? 'Ответ сохранён для самопроверки' : undefined,
@@ -545,7 +546,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
       <details key={practice.id + ':' + receipt?.id}>
         <summary>Почему?</summary>
         {practice.exercise.kind === 'explain' && result.status === 'pending' && <ExplainChecklist answer={answer} terms={explainKeyTerms(practice.exercise)} />}
-        {practice.exercise.explanation && <p>{practice.exercise.explanation}</p>}
+        {detail && <p>{detail}</p>}
         {!unconfirmedAttempts.has(practice.id) && <AnswerDetail learning={learning} chapter={chapter} item={practice.exercise} receipt={receipt}/>}
       </details>
       {lessonRepair(practice, result.status) && <p>Задание вернётся в конце урока.</p>}
