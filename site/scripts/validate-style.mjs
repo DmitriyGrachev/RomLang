@@ -34,8 +34,8 @@ function allowsDigits(title = '') {
 
 // The final sentence gives the action. Keep quoted words in the situation count.
 function promptSituation(prompt) {
-  const plain = prompt.replace(quoted, reply => reply.replace(/[.!?…]/gu, ' '))
-  const parts = plain.trim().split(/[.!?…]+\s+/u)
+  const plain = prompt.replace(quoted, reply => reply.replace(/[.!?…·]/gu, ' '))
+  const parts = plain.trim().split(/[.!?…]+\s+|·/u)
   return parts.slice(0, -1).join(' ')
 }
 
