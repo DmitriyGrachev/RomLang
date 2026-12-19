@@ -6,6 +6,7 @@ import {gradeDeepAnswer, listeningReceiptSummary, studyAnswerFeedback, objective
 import {GRADING_RULES} from '../lib/course/grading-rules.ts';
 import {importAnswerKey} from '../lib/course/editions.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
+import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import {emptySnapshot, reduceEvents, validateEvent} from '../lib/course/records.ts';
 import {
   advanceStudySession,
@@ -790,7 +791,16 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
       delete payload.schedulePolicy;
       delete payload.exposurePolicy;
       delete payload.explicitHelp;
-      if (event.type === 'study') delete payload.canonical;
+      if (event.type === 'study') {
+        delete payload.canonical;
+        // The generator never requested training. Policy 5 adds this stamp
+        // during live validation of exercises still active in the old bank.
+        if (payload.intent !== undefined) {
+          assert.equal(payload.intent, 'training');
+          assert.ok(typeof payload.exerciseId === 'string' && isRetiredExercise(payload.exerciseId));
+          delete payload.intent;
+        }
+      }
       return {...event, payload};
     });
     const json = JSON.stringify(reduceEvents(unversioned, catalog));
