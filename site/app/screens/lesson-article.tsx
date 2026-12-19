@@ -1,4 +1,5 @@
 import {textbookAnchor} from '../../lib/course/textbook.ts';
+import {lessonExampleSpeech} from '../../lib/course/audio-manifest.ts';
 import type {MouseEvent} from 'react';
 import type {DeepChapter, DeepExample} from '../../lib/course/deep-types.ts';
 import type {TheoryVisual} from '../../lib/course/theory-visual-types.ts';
@@ -11,10 +12,11 @@ import {SayButton} from '../ds/SayButton.tsx';
 import {pageHref} from '../shell/routing.ts';
 
 export function LessonExample({example, explain}: {example: Pick<DeepExample, 'ro' | 'ru'> & {why?: string}; explain?: boolean}) {
+  const spoken = lessonExampleSpeech(example.ro);
   return (
     <div className="rl-lesson-example">
       <div className="rl-lesson-phrase">
-        <SayButton text={example.ro} />
+        {spoken && <SayButton text={spoken} />}
         <RomanianText>{example.ro}</RomanianText>
       </div>
       <p>{example.ru}</p>

@@ -377,8 +377,48 @@ function elements(tree: ReactNode): ReactElement<Record<string, unknown>>[] {
   return [tree, ...elements(tree.props.children as ReactNode)];
 }
 
+register("./fixtures/jsx-loader.mjs", import.meta.url, { data: { lessonInteractions: true, examInteractions: true } });
+
+test("G.A0.07: разметка видна, а кнопка, опись и голос используют обычное написание", async t => {
+  const { LessonExample } = await import("../app/screens/lesson-article.tsx");
+  const { SayButton } = await import("../app/ds/SayButton.tsx");
+  const { RomanianText } = await import("../app/ds/RomanianText.tsx");
+  const { deepChapterMap } = await import("../lib/course/deep.ts");
+  const chapter = deepChapterMap.get("G.A0.07")!;
+  const clips = collect(voiceProfile(), ["A0"]);
+  const b = browser(t, "missing");
+  b.voices.push(voice);
+  const words = [
+    "casă", "cafea", "masă", "București", "bună", "mulțumesc", "România", "aici", "oraș",
+    "frumos", "carte", "farmacie", "familie", "a cânta", "a merge", "lucrez", "pomi", "ochi",
+  ];
+  assert.equal(chapter.examples.length, words.length);
+  const cases = chapter.examples.map((example, i) => ({
+    example, field: `examples.${i}.ro`, expected: words[i],
+  }));
+  cases.push({ example: chapter.contrasts[3].right, field: "contrasts.3.right.ro", expected: "lucru" });
+  for (const [i, { example, field, expected }] of cases.entries()) {
+    const view = elements(LessonExample({ example }));
+    assert.equal(view.find(e => e.type === RomanianText)?.props.children, example.ro);
+    const text = view.find(e => e.type === SayButton)?.props.text;
+    assert.equal(text, expected, field);
+    const clip = clips.find(c => c.origins.some((o: { id: string; field: string; raw?: string }) =>
+      o.id === chapter.id && o.field === field && (o.raw ?? c.spokenText) === example.ro));
+    assert.equal(clip?.pace, "normal", field);
+    assert.equal(clip?.spokenText, text, field);
+    await checkSpokenAnswer(b, text, i);
+  }
+  for (const { left, right } of chapter.contrasts.slice(4)) {
+    for (const example of [left, right]) {
+      const view = elements(LessonExample({ example }));
+      assert.equal(view.find(e => e.type === RomanianText)?.props.children, example.ro);
+      assert.ok(!view.some(e => e.type === SayButton), example.ro);
+    }
+  }
+  assert.deepEqual(b.errors, []);
+});
+
 test("пробник перепроверяет таймер и лимит при ожидании голоса, разрешённый второй запуск доигрывает", async t => {
-  register("./fixtures/jsx-loader.mjs", import.meta.url, { data: { lessonInteractions: true, examInteractions: true } });
   const { default: ExamLab } = await import("../app/components/ExamLab.tsx");
   const { RomanianAudio } = await import("../app/components/StudyStudio.tsx");
   const { fullExamPapers, fullExamProfile } = await import("../lib/course/exams.ts");

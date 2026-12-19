@@ -5,8 +5,9 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { test, type TestContext } from "node:test";
 import {
-  clipIdentity, clipUrl, courseSpeech, normalizeSpeech, type Pace,
+  clipIdentity, clipUrl, courseSpeech, lessonExampleSpeech, normalizeSpeech, type Pace,
 } from "../lib/course/audio-manifest.ts";
+import { romanianMap } from "../lib/course/romanian-map.ts";
 import {
   buildManifest, checkBuild, collect, collectExercises, inspectOpus, inventory, levels, outputManifest, sha, voiceProfile,
 } from "../scripts/build-audio-manifest.mjs";
@@ -66,6 +67,44 @@ test("NFC, пробелы, темп и все параметры голоса у
   for (const text of ["ţară", "Şi", "Ana ___", "Nu / Da", "CA-să", "Mariaesteaici", "мар", "<i>Ana</i>"]) {
     assert.equal(courseSpeech(text), undefined);
   }
+});
+
+test("карта румынского: все 22 примера имеют источник, обычный темп и уровень главы", () => {
+  const file = "lib/course/romanian-map.ts";
+  const expected = romanianMap.flatMap(({ chapterId: id, examples }, i) =>
+    examples.map(({ ro }, j) => ({
+      level: id.split(".")[1], id, field: `romanianMap.${i}.examples.${j}.ro`, text: ro,
+    })));
+  assert.equal(expected.length, 22);
+  for (const selected of [levels, ["A0"]]) {
+    const sources = new Map<string, { level: string; id: string; text: string }>();
+    for (const clip of collect(voiceProfile(), selected)) {
+      for (const origin of clip.origins) {
+        if (origin.file !== file) continue;
+        assert.equal(clip.pace, "normal");
+        assert.equal(clip.textHash, sha(clip.spokenText));
+        assert.ok(!sources.has(origin.field));
+        sources.set(origin.field, { level: origin.level, id: origin.id, text: clip.spokenText });
+      }
+    }
+    const included = expected.filter(item => selected.includes(item.level));
+    assert.equal(sources.size, included.length);
+    for (const { field, level, id, text } of included) {
+      assert.deepEqual(sources.get(field), { level, id, text }, field);
+    }
+  }
+});
+
+test("пометы ударения разрешены только целиком в проверенных примерах", () => {
+  for (const text of ["CA", "FEA", "A-ce-le", "a-CE-le", "MO-de-le", "mo-DE-le", "ca-FEA!",
+    "Beau ca-FEA.", "CO-pil", "CA-SA", "CA-să / ca-FEA", "CA-să ___", "Mariaesteaici"]) {
+    assert.equal(lessonExampleSpeech(text), undefined, text);
+  }
+  assert.equal(lessonExampleSpeech("Dați-mi-le!"), "Dați-mi-le!");
+  assert.equal(courseSpeech("CA-să"), undefined);
+  const { add, clips } = inventory(profile);
+  add("CA-să", { field: "answers.0" });
+  assert.equal(clips.size, 0);
 });
 
 test("в описи целое слово не дублирует окончание, а фрагмент дополняется до слова", () => {

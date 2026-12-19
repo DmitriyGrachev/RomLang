@@ -57,6 +57,32 @@ export function courseSpeech(text: string) {
   return value;
 }
 
+// Только проверенные пометы из примеров и сравнений G.A0.07.
+// У омографов acele и modele снятие пометы уничтожило бы различие в ударении.
+const stressExamples = new Map([
+  ["CA-să", "casă"],
+  ["ca-FEA", "cafea"],
+  ["MA-să", "masă"],
+  ["bu-cu-REȘTI", "București"],
+  ["BU-nă", "bună"],
+  ["mul-țu-MESC", "mulțumesc"],
+  ["Ro-mâ-NI-a", "România"],
+  ["a-ICI", "aici"],
+  ["o-RAȘ", "oraș"],
+  ["fru-MOS", "frumos"],
+  ["CAR-te", "carte"],
+  ["far-ma-CI-e", "farmacie"],
+  ["fa-MI-li-e", "familie"],
+  ["a cân-TA", "a cânta"],
+  ["a MER-ge", "a merge"],
+  ["lu-CREZ", "lucrez"],
+  ["LU-cru", "lucru"],
+]);
+
+export function lessonExampleSpeech(text: string) {
+  return courseSpeech(stressExamples.get(text) ?? text);
+}
+
 export function paceRate(pace: Pace = "normal") {
   return { slow: 0.8, normal: 1, brisk: 1.1 }[pace];
 }
