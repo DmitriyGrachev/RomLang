@@ -2,11 +2,17 @@ export type StudyLevel = 'A0' | 'A1' | 'A2' | 'B1' | 'B2';
 export type StudySkill = 'grammar' | 'reading' | 'listening' | 'writing' | 'speaking';
 export type DeepExample = {ro:string;ru:string;why:string};
 export type DeepObjective = {id:string;label:string;skill:StudySkill};
+export type PhraseTemplate = 'T1' | 'T2' | 'T3' | 'T4' | 'T5' | 'T6' | 'T7';
 export type DeepExercise = {
  id:string; objectiveId:string; familyId:string;
  mode:'practice'|'control'|'retention';
  kind:'choice'|'gap'|'transform'|'edit'|'explain';
  prompt:string; context?:string; answers:string[]; choices?:string[];
+ template?:PhraseTemplate;
+ audio?:string;
+ tokens?:string[];
+ choicesInRomanian?:boolean;
+ acceptMissingMarks?:boolean;
  /** Translation of visible task text only; gaps and hidden answers stay hidden. */
  translation?:string;
  recovery?:boolean;
@@ -35,6 +41,9 @@ export type ListeningQuestion = {
 
 export type DeepChapter = {
  editionIndex?: import('./editions.ts').EditionIndex;
+ profile?:'phrase';
+ soundChapterId?:string;
+ grammarChapterId?:string;
  /** Minimum schedule for all tasks in a new chapter, including recovery. */
  sinceSchedulePolicy?:number;
  id:string;level:StudyLevel;strand:string;title:string;summary:string;

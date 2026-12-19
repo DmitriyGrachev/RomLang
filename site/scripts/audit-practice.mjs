@@ -12,10 +12,17 @@ const has = (s, part) => (' ' + s + ' ').includes(' ' + part + ' ');
 const discourse = /аргумент|посреднич|медиаци|синтез|переговор|письм[оауе]|писем|эссе|мнени|отч[её]т|доклад|перефраз|пересказ|вывод|обоснован|резюм|позици|адресат/iu;
 const instruction = /(?<!\p{L})(?:использу(?:йте|й)|use)\s*[:—-]?\s*[«"“‘']?\s*(?:a )?$/u;
 
+export function isDictation(e) {
+  return e.template === 'T6' && e.kind === 'transform' && e.answers.length === 1 && e.audio === e.answers[0];
+}
+
 export function detectKeys(exercise) {
   /** @type {Record<string, string>} */
   const matches = {};
-  for (const field of ['prompt', 'context', 'translation']) {
+  for (const field of ['prompt', 'context', 'translation', 'audio']) {
+    // Only the recording itself may supply a dictation key. Still audit its
+    // transcript against examples and theory, and inspect every visible field.
+    if (field === 'audio' && isDictation(exercise)) continue;
     const source = normalizeDeep(exercise[field] ?? '');
     if (!source) continue;
     for (const answer of exercise.answers) {
@@ -80,7 +87,10 @@ export function audit(chapters, allowlist = {}) {
     const theoryMatch = theoryMatcher(chapter, allowlist);
     for (const e of chapter.exercises) {
       const matches = detectKeys(e);
-      const raw = [e.prompt, e.context ?? ''];
+      const raw = [e.prompt, e.context ?? '', e.audio ?? ''];
+      if (chapter.profile === 'phrase' || e.sinceSchedulePolicy === 5) {
+        raw.push(e.translation ?? '', e.hint ?? '', ...(e.choices ?? []), e.tokens?.join(' ') ?? '');
+      }
       const normalized = raw.map(norm);
       const restore = s => e.answers.flatMap(a => [s.replace(/_{2,}/g, a), s.replace(/«[^»]+»/g, a)])
         .filter(result => result !== s);
