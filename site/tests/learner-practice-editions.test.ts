@@ -157,7 +157,7 @@ test('«Сегодня» и другой раунд сохраняют ручн�
   const client = createContentClient(async path => {
     if (path === '/content/index.json') return Response.json({contentHash: 'test',
       bundlePaths: {'today.json': 'today.json', [bundle]: bundle}, lessonExercises: {}, fragmentOwners: {exerciseBundles: {}}});
-    if (path === '/content/today.json') return Response.json({chapters: chapters.map((item, order) => ({...item, order}))});
+    if (path === '/content/today.json') return Response.json({sections: [], chapters: chapters.map((item, order) => ({...item, order}))});
     assert.equal(path, '/content/' + bundle);
     return Response.json({chapter});
   });

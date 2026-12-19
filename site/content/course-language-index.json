@@ -106204,14 +106204,14 @@
     },
     {
       "word": "Plătesc cu cardul.",
-      "ru": "Плачу картой.",
+      "ru": "Плачу́ картой.",
       "note": "Нейтрально",
       "scope": "G.A0.11",
       "source": "content/deep/A0.json"
     },
     {
       "word": "Plătesc în numerar.",
-      "ru": "Плачу наличными.",
+      "ru": "Плачу́ наличными.",
       "note": "Нейтрально",
       "scope": "G.A0.11",
       "source": "content/deep/A0.json"
@@ -169519,7 +169519,7 @@
     },
     {
       "word": "Plătesc în numerar.",
-      "ru": "Я плачу наличными. / Плачу наличными.",
+      "ru": "Я плачу наличными. / Плачу́ наличными.",
       "note": "Нейтрально",
       "source": "content/lexicon/cards-04.json"
     },
@@ -172657,7 +172657,7 @@
     },
     {
       "word": "Plătesc cu cardul.",
-      "ru": "Плачу картой.",
+      "ru": "Плачу́ картой.",
       "note": "Нейтрально",
       "source": "content/lexicon/phrases/A0.json"
     },

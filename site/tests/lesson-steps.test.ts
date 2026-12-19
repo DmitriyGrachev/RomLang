@@ -224,6 +224,7 @@ test('no canonical practice key remains hidden in a section already passed', () 
         }
         continue;
       }
+      if (!isVisibleLessonStep(step)) continue;
       assert.ok(chapter.sections.some(section => section.key === step.sectionKey), step.id);
       const key = step.exercise.answers[0];
       if (!key) continue;

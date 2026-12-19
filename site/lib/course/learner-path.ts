@@ -1,6 +1,4 @@
-import retired from '../../content/deep/retired.json' with {type: 'json'};
-
-const retiredIds = new Set<string>(retired);
+import {retiredIds} from './retired-ids.ts';
 
 export function isRetiredExercise(id: string, policy = 5) {
   return policy >= 5 && retiredIds.has(id);

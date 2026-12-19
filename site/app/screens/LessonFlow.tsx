@@ -14,7 +14,7 @@ import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair, theoryScreens} from '../../lib/course/lesson-steps.ts';
 import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonCheckpointKey,
   lessonReportBudget, missingLessonAnswer, prepareLessonReport, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
-  lessonCursor, lessonStepIncluded, lessonExposureKey, lessonRepairs, readLessonExposure, saveLessonExposure, shouldKeepLessonCheckpoint,
+  finishLessonSession, lessonCursor, lessonStepIncluded, lessonExposureKey, lessonRepairs, readLessonExposure, saveLessonExposure, shouldKeepLessonCheckpoint,
   type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
@@ -256,7 +256,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (ids.size !== previousSize) saveLessonExposure(accountScope, exposureKey, ids);
   }, [accountScope, base, exposureId, exposureKey, saved]);
   const presentation = exercise ? exercisePresentation(exercise) : undefined;
-  const promptSpeech = exercise && !exercise.audio ? speakablePrompt(exercise.prompt, exercise.kind) : undefined;
+  const promptSpeech = exercise && !isPhrase && !exercise.audio ? speakablePrompt(exercise.prompt, exercise.kind) : undefined;
   const hasExercise = Boolean(exercise);
   const [language, setLanguage] = useState<Awaited<ReturnType<typeof loadLessonLanguage>>>();
   const [languageError, setLanguageError] = useState(false);
@@ -436,7 +436,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
 
   function closeLesson() {
     if (!step && !keepSummaryCheckpoint) {
-      saveLessonSession(accountScope, storageKey);
+      finishLessonSession(accountScope, storageKey, chapter.id, steps, session);
     }
     onClose();
   }
@@ -528,7 +528,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     : undefined;
   const go = (page: string, id: string) => {
     if (!confirmed || !navigate) return;
-    if (!keepSummaryCheckpoint) saveLessonSession(accountScope, storageKey);
+    if (!keepSummaryCheckpoint) finishLessonSession(accountScope, storageKey, chapter.id, steps, session);
     navigate(page, id);
   };
   const reason = result && exercise ? lessonReason(exercise, answer, result.canonical, result.status) : '';
@@ -709,7 +709,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
           </div>
           <AudioRecorder scopeId={chapter.id}/>
         </section>}
-        {isPhrase && confirmed && <LessonMission chapterId={chapter.id}/>}
+        {isPhrase && confirmed && <LessonMission mission={bundle.mission}/>}
         {isPhrase && confirmed && navigate && <>
           {soundChapterId && <Button onClick={() => go('learn', soundChapterId)}>Подробнее о звуках</Button>}
           {grammarChapterId && <Button onClick={() => go('learn', grammarChapterId)}>Продолжить изучение правила</Button>}
@@ -750,7 +750,7 @@ function LessonSummary({chapterTitle, results, repairs, corrected, deferred, wai
       <p className="rl-lesson-label">{deferred ? 'В уроке остались задания' : 'Урок завершён'}</p>
       <h2>{chapterTitle}</h2>
       <dl className="rl-lesson-facts">
-        <div><dt>Верно без подсказок в новых заданиях</dt><dd>{firstRight} из {total}</dd></div>
+        {total > 0 && <div><dt>Верно без подсказок в новых заданиях</dt><dd>{firstRight} из {total}</dd></div>}
         {pending > 0 && <div><dt>На самопроверке</dt><dd>{pending}</dd></div>}
         {waiting > 0 && <div><dt>Ожидает подтверждения</dt><dd>{waiting}</dd></div>}
         {deferred > 0 && <div><dt>Отложено до восстановления звука</dt><dd>{deferred}</dd></div>}

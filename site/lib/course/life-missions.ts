@@ -38,10 +38,10 @@ function parseMission(raw: string | null): DailyMission | undefined {
   }
 }
 
-export function createMissionStore(catalog: Readonly<Record<string, Mission>>) {
+export function createMissionStore(initial: Readonly<Record<string, Mission>> = {}) {
   const memory = new Map<string, { value: DailyMission; pending: boolean }>();
 
-  return function forDay(scope: string | null, date: string, storage: StorageLike | null) {
+  return function forDay(scope: string | null, date: string, storage: StorageLike | null, catalog = initial) {
     const key = 'romlang:phrase-mission:' + JSON.stringify([scope, date]);
     const local = scope ? storage : null;
 

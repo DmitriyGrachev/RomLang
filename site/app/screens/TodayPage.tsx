@@ -283,7 +283,7 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
   }, [vocabularyKey]);
   if (data && loaded && 'content' in loaded) {
     return <TodayPageContent data={data} navigate={navigate} retryReview={loaded.retryReview} backupReminder={backupReminder}
-      mission={<MissionCard snapshot={snapshot} accountScope={accountScope} date={data.date}/>}
+      mission={<MissionCard projection={loaded.content.projection} snapshot={snapshot} accountScope={accountScope} date={data.date}/>}
       vocabulary={vocabulary?.ids === vocabularyKey ? vocabulary.words : undefined} />;
   }
 

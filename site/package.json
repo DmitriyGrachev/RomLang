@@ -28,7 +28,7 @@
     "check:explanations": "node scripts/validate-explanations.mjs",
     "check:language": "node --experimental-strip-types scripts/build-language-index.mjs --check && node scripts/validate-language-support.mjs",
     "check:depth": "node scripts/validate-depth.mjs",
-    "check:deep": "node scripts/validate-deep.mjs",
+    "check:deep": "node scripts/build-retired-index.mjs --check && node scripts/validate-deep.mjs",
     "check:visuals": "node --experimental-strip-types scripts/validate-theory-visuals.mjs",
     "precheck:bundles": "npm run generate:server-catalog",
     "check:bundles": "node --experimental-strip-types scripts/check-content-bundles.mjs && node --experimental-strip-types --test tests/server-catalog.test.ts",

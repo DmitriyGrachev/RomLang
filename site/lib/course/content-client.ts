@@ -18,6 +18,7 @@ import type {
 type Summary<L = Level> = { id: string; title: string; level: L };
 type DeepSummary = Summary<StudyLevel>;
 type ChapterBundle = {
+  mission?: import('./life-missions.ts').Mission;
   editions?: import('./editions.ts').ChapterEditions;
   chapter: DeepChapter;
   sources: typeof deepSources;
@@ -88,6 +89,7 @@ export type ChapterSkills = {
   writing?: { targetWords: [number, number] };
 };
 export type TodayProjection = Omit<PathProjection, 'chapters'> & {
+  phraseMissions?: Record<string, import('./life-missions.ts').Mission>;
   chapterVersion: string;
   chapters: (PathChapterProjection & Pick<DeepChapter, 'summary'> & {
     examples: Pick<DeepChapter['examples'][number], 'ro' | 'ru'>[];

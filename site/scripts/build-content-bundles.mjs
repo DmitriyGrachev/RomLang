@@ -5,6 +5,7 @@ import {dirname, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
 import editions from '../content/deep/editions.json' with {type: 'json'};
+import phraseMissions from '../content/phrase-missions.json' with {type: 'json'};
 import courseLanguageIndex from '../content/course-language-index.json' with {type: 'json'};
 import {
   academyCounts, academyMap, academySources, academyUnits, academyWritingTasks,
@@ -156,6 +157,7 @@ function todayProjection(path) {
   return {
     ...path,
     chapterVersion: DEEP_VERSION,
+    phraseMissions,
     chapters: path.chapters.map(entry => {
       const chapter = byId.get(entry.id);
       const phraseIds = chapterPhraseIds(chapter.id);
@@ -213,6 +215,7 @@ export function buildContentBundles(out) {
     const subset = group => Object.fromEntries(keys.filter(key => group[key]).map(key => [key, group[key]]));
     add('deep', chapter.id, {
       chapter,
+      mission: phraseMissions[chapter.id],
       editions: keys.length ? {exercises: subset(editions.exercises), productive: subset(editions.productive)} : undefined,
       sources: Object.fromEntries(chapter.sourceIds.map(id => [id, deepSources[id]])),
       visuals: visualsForChapter(chapter.id),

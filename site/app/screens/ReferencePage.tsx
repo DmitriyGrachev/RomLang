@@ -65,11 +65,7 @@ type MapTopic = {
 };
 
 async function loadMap() {
-  const modules = import.meta.glob('../../lib/course/romanian-map.ts');
-  const load = modules['../../lib/course/romanian-map.ts'];
-  if (!load) throw new Error('Карта недоступна');
-  const {romanianMap} = await load() as {romanianMap: MapTopic[]};
-  return romanianMap;
+  return (await import('../../lib/course/romanian-map.ts')).romanianMap;
 }
 
 export function RomanianMap({topics, read}: {topics: MapTopic[]; read: (id: string) => void}) {

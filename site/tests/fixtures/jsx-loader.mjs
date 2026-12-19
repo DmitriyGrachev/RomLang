@@ -15,6 +15,7 @@ const jsx = new Set([
   'screens/lesson-route.tsx',
   'screens/lesson-article.tsx',
   'screens/lesson-reading.tsx',
+  'screens/reference-text.tsx',
   'screens/lesson-audio.tsx',
   'components/AudioRecorder.tsx',
   'screens/lesson-help.tsx',

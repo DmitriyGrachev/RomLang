@@ -255,6 +255,8 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
     ['G.A1.24.control.05', 'Ana are o geantă. Ana este la curs'],
     ['G.A1.24.control.06', 'la unsprezece'],
     ['G.A1.24.o2.recovery', 'am'],
+    ['G.A1.24.practice.12', 'Nu vin pentru că lucrez.'],
+    ['G.A1.24.practice.14', 'Nu vin pentru că lucrez'],
     ['G.A1.24.retention.02', 'Ieri am mers la curs'],
     ['G.A1.22.control.04', 'Ana'],
     ["G.A2.01.control.o1.1","Curierul aduce pachetul."],
@@ -756,10 +758,10 @@ test('seeded unversioned histories replay to byte-identical snapshot JSON', () =
   const b213Order = '01 02 03 04 09 05 06 07 08 10 11 12 13 14 15 16 17 18 19 20'.split(' ');
   const historicalCatalog = {
     ...catalog,
-    studyChapters: new Map([...catalog.studyChapters!].map(([id, chapter]) => {
+    studyChapters: new Map([...catalog.studyChapters!].filter(([, chapter]) => chapter.exercises.some(item => (item.sinceSchedulePolicy ?? 1) < 5)).map(([id, chapter]) => {
       // The seeded generator indexes the entire bank. Later additions must
       // not shift the original positions or change the practice revision.
-      const original = chapter.exercises.filter(item => importAnswerKey(chapter, item, 4) !== null);
+      const original = chapter.exercises.filter(item => (item.sinceSchedulePolicy ?? 1) < 5 && importAnswerKey(chapter, item, 4) !== null);
       // Reproduce the original practice positions when generating historical inputs.
       const historicalPractice = id === 'G.B2.15' || id === 'G.B2.13'
         ? original.filter(item => item.mode === 'practice')

@@ -7,8 +7,8 @@ import type {LearningEvent} from '../lib/course/types.ts';
 // Isolated module graph. Simulate a withdrawal even before the authored list is integrated.
 const loader = `
   export async function resolve(name, context, next) {
-    if (!name.endsWith('/deep/retired.json')) return next(name, context);
-    return {shortCircuit: true, url: 'data:application/json,' + encodeURIComponent('["old","closed","reserve"]')};
+    if (!name.endsWith('/retired-ids.ts')) return next(name, context);
+    return {shortCircuit: true, url: 'data:text/javascript,' + encodeURIComponent('export const retiredIds = new Set(["old","closed","reserve"])')};
   }`;
 register('data:text/javascript,' + encodeURIComponent(loader));
 const {deepChapterMap} = await import('../lib/course/deep.ts');

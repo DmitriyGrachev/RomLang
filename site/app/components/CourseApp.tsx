@@ -3,7 +3,7 @@ import {lazy,Suspense,useCallback,useEffect,useMemo,useRef,useState,useSyncExter
 import {Check,Cloud,ArrowRight} from 'lucide-react';
 import {useLearning,type Learning} from './useLearning';
 import {useReviewCount} from './useReviewCount';
-import {RomanianTextProvider} from './RomanianText';
+import {RomanianText,RomanianTextProvider} from './RomanianText';
 import {preloadGlossary} from './useGlossary';
 import TodayPage from '../screens/TodayPage';
 import {LessonRoute} from '../screens/lesson-route';
@@ -166,7 +166,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'learn':
    case 'deep':return <DeepChapterView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'grammar-tables':return <GrammarTablesPage id={loc.id} navigate={navigate}/>;
-   case 'grammar-guide':return <GrammarSystemGuide navigate={navigate}/>;
+   case 'grammar-guide':return <GrammarSystemGuide navigate={navigate} renderExample={(text,id)=><RomanianText text={text} chapterId={id} navigate={navigate}/>}/>;
    case 'deep-practice':return <DeepPracticeView key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'listening':return <ListeningStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'speaking':return <SpeakingStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;

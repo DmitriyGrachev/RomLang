@@ -9,7 +9,7 @@ export const learnerDraftKeys = new Map<string, [hash: string, length: number, d
   ['G.A1.04', ['906a4bc3', 56026, '1c97bf9', 53919]],
   ['G.A1.05', ['d18e78c6', 64221, '9c1a6367', 63420]],
   ['G.A1.06', ['5de8953e', 75337, '3c6d8e7b', 74440]],
-  ['G.A1.07', ['48bfcf74', 55391, 'b724e9cb', 53874]],
+  ['G.A1.07', ['7e929b49', 55390, 'b724e9cb', 53874]],
   ['G.A1.08', ['9a48f50e', 57293, '94748390', 56482]],
   ['G.A1.09', ['1212364d', 56955, '59380389', 56246]],
   ['G.A1.10', ['9ab70609', 106463, 'ab5d8c8d', 104878]],
@@ -28,6 +28,7 @@ export const learnerDraftKeys = new Map<string, [hash: string, length: number, d
   ['G.A1.26', ['3838c39b', 40177, '245b7f89', 39244]],
   ['G.A1.23', ['68b0ec2c', 56490, '59cef465', 55674]],
   ['G.A1.24', ['9b3c3fe4', 68385, '1555a091', 64658]],
+  ['G.B1.15', ['3d6ce190', 85226, '1853694a', 81991]],
 ]);
 
 // Appended practice: preserve the old key as a predecessor, never alias the current key.
