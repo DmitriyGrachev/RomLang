@@ -1,5 +1,7 @@
 'use client';
 import {LessonAudio, audioChoiceLanguage, hasLessonAudio, savedMarksNote} from '../screens/lesson-audio.tsx';
+import {WordBank} from '../ds/WordBank.tsx';
+import {practiceTiles} from '../../lib/course/practice-draft';
 
 import {AnswerDetail} from './AnswerDetail.tsx';
 import {answerSentence, otherAnswerVariants} from '../../lib/course/exercise-feedback';
@@ -102,6 +104,7 @@ export default function LearningSession(props: Props) {
 function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const [initial] = useState(() => initializeRound(id, learning, sessionMemory.read()));
   const [round, setRound] = useState(initial.round);
+  const [selectedTiles, setSelectedTiles] = useState<number[]>();
   const [prepared, setPrepared] = useState(() => !!initial.resumed && !!initial.round
     && (initial.round.attempts.length > 0 || !!initial.round.draft.trim() || initial.round.helpedExerciseIds.length > 0));
   const roundRef = useRef(round);
@@ -161,6 +164,8 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const chapter = step ? deepChapterMap.get(step.item.chapterId) : route && route.source !== 'mistakes' ? deepChapterMap.get(route.source) : undefined;
   const item = step && chapter ? chapter.exercises.find(exercise => exercise.id === step.item.exerciseId) : undefined;
   const feedback = step?.feedback;
+  const tiles = item && round && practiceTiles(item, feedback?.answer ?? round.draft, selectedTiles, step?.pass === 'repair');
+  const invalidTiles = tiles?.selectedIndices === null;
   const feedbackText = feedback && item ? answerSentence(item,feedback.canonical) : '';
   const alternatives=feedback && item ? otherAnswerVariants(item,feedback.canonical) : [];
   const receiptFor = (attempt: StudySessionAttempt) => history.find(entry => entry.id === attempt.eventId
@@ -237,7 +242,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     const current = roundRef.current;
     const currentStep = current && studySessionStep(current);
     if (!current || !currentStep || currentStep.feedback || !current.draft.trim() || checking.current
-      || recording.current || needsPlayback) return;
+      || recording.current || needsPlayback || invalidTiles) return;
     checking.current = true;
     const {chapterId, exerciseId} = currentStep.item;
     const assisted = (current.route.source==='mistakes'&&deepChapterMap.get(chapterId)?.exercises.find(e=>e.id===exerciseId)?.mode!=='practice') || currentStep.pass === 'repair' || current.helpedExerciseIds.includes(exerciseId)
@@ -256,6 +261,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     const current = roundRef.current;
     if (!current) return;
     commit(advanceStudySession(current));
+    setSelectedTiles(undefined);
     setRuleOpen(false);
     setError('');
     setResumed(false);
@@ -414,7 +420,9 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     && !round.attempts.some(answer => answer.eventId === evidence.id));
   const progress = step.position - (feedback ? 0 : 1);
   const nextLabel = step.position < step.total ? 'Дальше' : step.pass === 'first' && report.repairRemaining ? 'К повтору ошибок' : 'Посмотреть результат';
-  const presentation = exercisePresentation(item);
+  const presentation = tiles
+    ? {instruction: 'Собери фразу', conditions: item.prompt, context: item.context, task: '', translation: '', gap: undefined, input: 'long'}
+    : exercisePresentation(item);
   const ruleTable = exerciseRuleTable(chapter, item);
   const ruleObjective = objectiveMarker(chapter, item.objectiveId, !!feedback);
   const shortField = <input ref={element => {answerRef.current = element;}} id="session-answer" type="text" lang="ro" className={'session-short-input' + (presentation.gap?.fragment ? ' is-fragment' : '')} maxLength={4000} autoComplete="off" autoCapitalize="off" spellCheck={false} value={round.draft} disabled={!!feedback} aria-label={presentation.gap?.fragment ? 'Пропущенный фрагмент' : 'Твой ответ'} onChange={event => editDraft(event.target.value)} onKeyDown={event => {if (event.key === 'Enter' && !event.nativeEvent.isComposing) {event.preventDefault(); check();}}}/>;
@@ -446,7 +454,14 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
           {presentation.translation && <p className="session-visible-translation"><span>Значение:</span> {presentation.translation}</p>}
           {presentation.context && <div className="session-context">{translatedText(presentation.context)}</div>}
           <form onSubmit={event => {event.preventDefault(); check();}}>
-            {presentation.gap ? <div className={'session-sentence' + (presentation.gap.fragment ? ' has-fragment' : '')} lang="ro"><span>{translatedText(presentation.gap.before)}</span>{shortField}<span>{translatedText(presentation.gap.after)}</span></div> : <>
+            {tiles ? <>
+              <WordBank tokens={tiles.tokens} selectedIndices={tiles.selectedIndices ?? []} checked={!!feedback}
+                onChange={indices => {
+                  setSelectedTiles(indices);
+                  editDraft(tiles.phrase(indices));
+                }}/>
+              {invalidTiles && <p>{feedback ? 'Твой ответ' : 'Собери фразу заново. Прежний черновик'} — <span lang="ro">{feedback?.answer ?? round.draft}</span></p>}
+            </> : presentation.gap ? <div className={'session-sentence' + (presentation.gap.fragment ? ' has-fragment' : '')} lang="ro"><span>{translatedText(presentation.gap.before)}</span>{shortField}<span>{translatedText(presentation.gap.after)}</span></div> : <>
               {presentation.task && <p className="session-prompt" lang="ro">{translatedText(presentation.task)}</p>}
               {item.kind === 'choice' && item.choices ? <fieldset className="session-options"><legend className="sr-only">Выбери один ответ</legend><ChoiceOptions name={`answer-${item.id}`} choices={orderedOptions(item.choices, round.id + ':' + item.id)} answer={round.draft} onChange={editDraft} gradeChoice={feedback ? choice => choice === feedback.answer ? feedback.status : gradeDeepAnswer(choice,item).status : undefined} renderChoice={choice => audioChoiceLanguage(item) === "ru" ? <span lang="ru">{choice}</span> : <RomanianText text={choice} chapterId={chapter.id} interactive={false}/>}/></fieldset> : <div className="session-written-answer">
                 <label htmlFor="session-answer">{item.kind === 'explain' ? 'Твоё объяснение' : presentation.input === 'long' ? 'Твой ответ целиком' : 'Твой ответ'}</label>
@@ -455,7 +470,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
                 {presentation.input === 'long' && <p className="session-keyboard-note">Ctrl / ⌘ + Enter — проверить · Enter — новая строка</p>}
               </div>}
             </>}
-            {item.kind !== 'choice' && item.kind !== 'explain' && <div className="session-diacritics" role="group" aria-label="Вставить румынскую букву">{['ă', 'â', 'î', 'ș', 'ț'].map(letter => <button key={letter} type="button" lang="ro" aria-label={`Вставить ${letter}`} disabled={!!feedback} onMouseDown={event => event.preventDefault()} onClick={() => insertLetter(letter)}>{letter}</button>)}</div>}
+            {!tiles && item.kind !== 'choice' && item.kind !== 'explain' && <div className="session-diacritics" role="group" aria-label="Вставить румынскую букву">{['ă', 'â', 'î', 'ș', 'ț'].map(letter => <button key={letter} type="button" lang="ro" aria-label={`Вставить ${letter}`} disabled={!!feedback} onMouseDown={event => event.preventDefault()} onClick={() => insertLetter(letter)}>{letter}</button>)}</div>}
             <div className="session-help-actions">
               {!feedback && <button className="text-button" type="button" disabled={recordingHelp} aria-expanded={hintOpen} aria-controls="session-hint" onClick={() => {
                 const current = roundRef.current;
@@ -467,7 +482,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
               <button ref={ruleToggleRef} className="text-button" type="button" aria-expanded={ruleOpen} aria-controls="session-rule" onClick={() => ruleOpen ? closeRule() : openRule()}>{ruleOpen ? 'Скрыть правило' : 'Посмотреть правило'}</button>
             </div>
             {hintOpen && <aside id="session-hint" className="session-hint"><strong>Подсказка</strong><p>{translatedText(item.hint)}</p></aside>}
-            {!feedback && <div className="session-submit"><button className="button green" type="submit" disabled={needsPlayback||recordingHelp||!round.draft.trim()}>{item.kind === 'explain' ? 'Сохранить и сверить' : 'Проверить'}</button></div>}
+            {!feedback && <div className="session-submit"><button className="button green" type="submit" disabled={needsPlayback||recordingHelp||invalidTiles||!round.draft.trim()}>{item.kind === 'explain' ? 'Сохранить и сверить' : 'Проверить'}</button></div>}
           </form>
           {!feedback && <p className="session-help-note" role={helped ? 'status' : undefined}>{helped ? step.pass === 'repair' ? 'Повтор после разбора учитывается как практика с опорой.' : 'Для этого ответа открыта помощь. Он учитывается как практика с опорой.' : 'Ответ с подсказкой учитывается как практика с опорой.'}</p>}
           {error && <p role="alert" className="session-error">{error}</p>}

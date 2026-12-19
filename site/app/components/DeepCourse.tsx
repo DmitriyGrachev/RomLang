@@ -1,5 +1,6 @@
 'use client';
 import {LessonAudio, audioChoiceLanguage, hasLessonAudio, savedMarksNote} from '../screens/lesson-audio.tsx';
+import {WordBank} from '../ds/WordBank.tsx';
 import {ArchivedAttempt} from './EditionHistory';
 import {draftEditionNote, previousExercise} from '../../lib/course/editions';
 import {queueStudyHelp, SavedStudyAnswer} from './SavedStudyAnswer';
@@ -23,7 +24,7 @@ import {RomanianText} from './RomanianText';
 import {ExerciseLanguageHelp} from './CourseLanguageHelp';
 import {chapterNeighbors,chapterPracticeComplete} from '../../lib/course/deep-navigation';
 import {selectStudyMistakes} from '../../lib/course/study-session';
-import {archiveAssistedInput,assistedInput,insertPracticeLetter,needsDraftChoice,PRACTICE_ANSWER_LIMIT,changePracticeItem,practiceItems,practiceSelection,preparePracticeAttempt,readPracticeDraft,savePracticeDraft} from '../../lib/course/practice-draft';
+import {archiveAssistedInput,assistedInput,insertPracticeLetter,needsDraftChoice,PRACTICE_ANSWER_LIMIT,changePracticeItem,practiceItems,practiceSelection,practiceTiles,preparePracticeAttempt,readPracticeDraft,savePracticeDraft} from '../../lib/course/practice-draft';
 import {DAILY_STUDY_TIME_ZONE} from '../../lib/course/daily-event';
 import {studyContinuation} from '../../lib/course/daily-study';
 import {chapterLearningState} from '../../lib/course/study-navigation';
@@ -157,6 +158,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const [ids,setIds]=useState(saved.ids);
  const [choiceRun,setChoiceRun]=useState(()=>typeof saved.choiceRun==='number'&&Number.isFinite(saved.choiceRun)?saved.choiceRun:history.length);
  const [answer,setAnswer]=useState(saved.answer);
+ const [selectedTiles, setSelectedTiles] = useState<number[]>();
  const [help,setHelp]=useState(saved.help);
  const [wordHelp,setWordHelp]=useState(saved.wordHelp);
  const [receipt,setReceipt]=useState(saved.receipt);
@@ -177,6 +179,8 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const [reportSaved,setReportSaved]=useState(false);
  const items=ids.map(id=>chapter.exercises.find(e=>e.id===id)!).filter(Boolean);
  const item=items[index];
+ const tiles = item && practiceTiles(item, answer, selectedTiles);
+ const invalidTiles = tiles?.selectedIndices === null;
  const needsPlayback = !!item?.audio && played !== item.id;
  const matched=item&&history.find(e=>e.id===receipt&&e.action==='attempt'&&e.exerciseId===item.id&&e.chapterId===chapter.id&&e.answer===answer);
  const result=matched&&item?studyAnswerFeedback(answer,item,matched):null;
@@ -200,7 +204,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
   savePracticeDraft(learning.accountScope,route,{version:DEEP_VERSION,mode,ids,index,answer,help,wordHelp,receipt,retrying:afterReview,choiceRun,inputs,previousReceipt});
  },[learning.accountScope,route,mode,ids,index,answer,help,wordHelp,receipt,afterReview,choiceRun,inputs,previousReceipt]);
  const languageTexts=item?[item.prompt,item.context??'',...(item.choices??[])]:[];
- const resetAnswer=()=>{setRestoringAssisted(false);setOpenReview('');setRetrying(false);setAnswer('');setReceipt('');setHelp(false);setWordHelp(false);setError('');setReport('');setReportSaved(false)};
+ const resetAnswer=()=>{setRestoringAssisted(false);setOpenReview('');setRetrying(false);setAnswer('');setSelectedTiles(undefined);setReceipt('');setHelp(false);setWordHelp(false);setError('');setReport('');setReportSaved(false)};
  const moveTo=(selection:ReturnType<typeof practiceSelection>,position=0)=>{
   setPlayed(undefined);
   setAudioHelpRequested(false);
@@ -244,7 +248,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  };
  const saveReport=()=>{if(!item)return;try{learning.send('study',{chapterId:chapter.id,action:'review',targetId:item.id,answer:`Мой ответ: ${answer}\nВопрос к проверке: ${report}`});setReportSaved(true);setError('')}catch(e){setError((e as Error).message)}};
  const check=(submittedAt:number)=>{
-  if(!item||!access||recording.current||chooseDraft||needsPlayback||paused||!answer.trim())return;
+  if(!item||!access||recording.current||chooseDraft||needsPlayback||paused||invalidTiles||!answer.trim())return;
   const at=studyContactTime(chapter,item.objectiveId,history,submittedAt);
   if(at===undefined){setError(CLOCK_RETRY);return;}
   const payload=preparePracticeAttempt(chapter,item,history,at,access.role,answer,assisted);
@@ -389,12 +393,19 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    <ExerciseLanguageHelp key={item.id+':language'} texts={languageTexts} chapterId={chapter.id} translation={item.translation} onHelp={recordWordHelp} navigate={navigate}/>
    {wordHelp&&<p className="deep-word-help-note" role="status">Перевод открыт. Эта попытка будет сохранена с помощью.</p>}
    <form onSubmit={e=>{e.preventDefault();if(!result)check(Date.now())}}>
-    {item.kind==='choice'&&item.choices?<fieldset className="deep-options"><legend className="sr-only">Выбери ответ</legend><ChoiceOptions name={item.id} choices={orderedOptions(item.choices,item.id+':'+choiceRun)} answer={answer} onChange={setAnswer} lang={audioChoiceLanguage(item)} gradeChoice={result?choice=>choice===answer?result.status:gradeDeepAnswer(choice,item).status:undefined}/></fieldset>:<>
+    {tiles ? <>
+      <WordBank tokens={tiles.tokens} selectedIndices={tiles.selectedIndices ?? []} checked={!!result}
+        onChange={indices => {
+          setSelectedTiles(indices);
+          setAnswer(tiles.phrase(indices));
+        }}/>
+      {invalidTiles && <p>{result ? 'Твой ответ' : 'Собери фразу заново. Прежний черновик'} — <span lang="ro">{answer}</span></p>}
+    </> : item.kind==='choice'&&item.choices?<fieldset className="deep-options"><legend className="sr-only">Выбери ответ</legend><ChoiceOptions name={item.id} choices={orderedOptions(item.choices,item.id+':'+choiceRun)} answer={answer} onChange={setAnswer} lang={audioChoiceLanguage(item)} gradeChoice={result?choice=>choice===answer?result.status:gradeDeepAnswer(choice,item).status:undefined}/></fieldset>:<>
      <label htmlFor="deep-answer" className="deep-input-label">{item.kind==='explain'?'Твоё объяснение':'Твой ответ'}<small>{item.kind==='explain'?'Можно объяснить по-русски.':'Введи только то, что просит задание: слово, фразу или знак.'}</small></label>
      <textarea ref={textarea} id="deep-answer" lang={item.kind==='explain'?'ru':'ro'} spellCheck={false} rows={item.kind==='explain'?5:3} value={answer} disabled={!!result} maxLength={PRACTICE_ANSWER_LIMIT} onChange={e=>setAnswer(e.target.value.slice(0,PRACTICE_ANSWER_LIMIT))} autoComplete="off"/>
      <div className="deep-diacritics" aria-label="Румынские буквы">{['ă','â','î','ș','ț'].map(c=><button key={c} type="button" disabled={!!result} onMouseDown={e=>e.preventDefault()} onClick={()=>insertLetter(c)}>{c}</button>)}</div>
     </>}
-    {!result&&<div className="deep-footer"><button className="button green" type="submit" disabled={needsPlayback||recordingHelp||!answer.trim()}>Проверить ответ</button><button className="text-button" type="button" disabled={recordingHelp||help} onClick={revealHelp}>Показать подсказку</button></div>}
+    {!result&&<div className="deep-footer"><button className="button green" type="submit" disabled={needsPlayback||recordingHelp||invalidTiles||!answer.trim()}>Проверить ответ</button><button className="text-button" type="button" disabled={recordingHelp||help} onClick={revealHelp}>Показать подсказку</button></div>}
    </form>
    {help&&<p className="deep-notice"><RomanianText text={item.hint} chapterId={chapter.id} navigate={navigate}/></p>}
    {result&&<div className={'deep-feedback '+result.status} role="status">

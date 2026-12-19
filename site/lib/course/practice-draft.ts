@@ -4,9 +4,26 @@ import {GRADING_RULES} from './grading-rules.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
 import {isRetiredExercise} from './learner-path.ts';
 import {controlSeries, retentionAccess, retentionSeries} from './deep-progress.ts';
+import {orderedOptions} from './exercise-order.ts';
+import {lessonAnswerSelection} from './lesson-session.ts';
 
 type Mode=DeepExercise['mode'];
 export const PRACTICE_ANSWER_LIMIT = 4000;
+
+/** Both practice routes store text. Keep the clicked positions while editing
+ * identical tiles, then recover a distinct set of positions on resume. */
+export function practiceTiles(item: DeepExercise, answer: string, selected?: number[], repair = false) {
+  if (item.template !== 'T3' || !item.tokens?.length) return;
+  const id = repair ? item.id + ':repair' : item.id;
+  const tokens = orderedOptions(item.tokens, id);
+  const phrase = (indices: number[]) => indices.map(index => tokens[index]).join(' ');
+  const selectedIndices = selected && selected.every(index => tokens[index] !== undefined)
+    && new Set(selected).size === selected.length && phrase(selected) === answer
+    ? selected
+    : lessonAnswerSelection({kind: 'practice', id, exercise: item, repair}, answer);
+  return {tokens, selectedIndices, phrase};
+}
+
 type Input = {answer:string;help:boolean;wordHelp:boolean;retrying?:boolean};
 type SavedInput = Input & {mode:Mode;id:string;archived?:boolean};
 
