@@ -1,9 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  lookupRomanianWord,
-  romanianTextSegments,
-} from '../lib/course/romanian-glossary.ts';
+import {register} from 'node:module';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {contextCardDraft} from '../lib/course/context-cards.ts';
+import {deepExerciseMap} from '../lib/course/deep.ts';
+import * as glossary from '../lib/course/romanian-glossary.ts';
+
+const {lookupRomanianWord, romanianTextSegments} = glossary;
 
 test('beginner pronouns and verb forms explain the form that was actually clicked', () => {
   assert.match(lookupRomanianWord('Noi', 'G.A0.01')?.ru ?? '', /^мы(?:;|$)/);
@@ -269,4 +273,71 @@ test('A0 word help keeps inflections and hyphenated requests intact and links th
   assert.equal(lookupRomanianWord('teatrul')?.lemma, 'teatru');
   assert.equal(lookupRomanianWord('teatru')?.ru, 'театр');
   assert.equal(romanianTextSegments('Scuzati-ma', {maskedWords: ['scuzați-mă']})[0].entry, undefined);
+});
+
+test('A0 word help and saved cards keep the selected form, including final a and ă', () => {
+  for (const [sentence, word, lemma, meaning] of [
+    ['Vă pot ajuta?', 'ajuta', 'a ajuta', /помочь/],
+    ['Mă puteți ajuta?', 'ajuta', 'a ajuta', /помочь/],
+    ['Casiera repetă.', 'casiera', 'casieră', /кассир/],
+    ['Cât costă punga?', 'punga', 'pungă', /пакет/],
+    ['La scara B.', 'scara', 'scară', /подъезд/],
+    ['Cât costă apa?', 'apa', 'apă', /вода/],
+    ['La casa de marcat.', 'casa', 'casă', /касса/],
+    ['Plata la casă.', 'plata', 'plată', /оплата/],
+    ['Înțeleg engleza.', 'engleza', 'engleză', /английский/],
+    ['Înțeleg rusa.', 'rusa', 'rusă', /русский/],
+  ] as const) {
+    const segment = romanianTextSegments(sentence).find(s => s.text.toLowerCase() === word);
+    assert.ok(segment?.entry, sentence);
+    const {entry, text} = segment;
+    assert.equal(entry.lemma, lemma, sentence);
+    assert.match(entry.ru, meaning, sentence);
+    assert.match(entry.note, word === 'ajuta' ? /инфинитив/i : /определённым артиклем/, sentence);
+    assert.deepEqual(contextCardDraft(entry, text, sentence), {ro: word, ru: entry.ru, example: sentence});
+    const accented = word.slice(0, -1) + 'ă';
+    assert.equal(lookupRomanianWord(accented.toUpperCase().normalize('NFD'))?.word, accented);
+  }
+  assert.match(lookupRomanianWord('ajută')!.ru, /помогает/);
+  assert.match(lookupRomanianWord('scrie')!.ru, /пишет.*написать/);
+  assert.match(lookupRomanianWord('casă')!.ru, /дом/);
+  assert.match(lookupRomanianWord('merge')!.ru, /идёт.*едет/);
+  assert.match(lookupRomanianWord('plată')!.ru, /оплата/);
+  assert.match(lookupRomanianWord('băut')!.ru, /пил/);
+});
+
+test('A0 lesson help displays the relevant senses in the word list even with phrase matches and answer masking', async () => {
+  register('./fixtures/jsx-loader.mjs', import.meta.url);
+  const {lessonLanguageHelp, LessonLanguageHelp} = await import('../app/screens/lesson-help.tsx');
+  for (const [id, word, meaning] of [
+    ['G.A0.10.practice.10', 'casiera', /кассир/],
+    ['G.A0.11.practice.07', 'casă', /касса/],
+    ['G.A0.12.practice.05', 'casă', /касса/],
+    ['G.A0.12.practice.08', 'plată', /без газа/],
+    ['G.A0.15.practice.01', 'ajuta', /помочь/],
+    ['G.A0.15.control.02', 'ajuta', /помочь/],
+    ['G.A0.16.practice.04', 'plată', /без газа/],
+    ['G.A0.16.practice.05', 'băut', /попить/],
+    ['G.A0.16.practice.10', 'plata', /оплата/],
+    ['G.A0.16.practice.10', 'casă', /касса/],
+    ['G.A0.18.practice.04', 'ajuta', /помочь/],
+    ['G.A0.19.practice.04', 'merge', /работает/],
+    ['G.A0.19.control.01', 'merge', /работает/],
+    ['G.A0.20.practice.05', 'ajuta', /помочь/],
+  ] as const) {
+    const exercise = deepExerciseMap.get(id);
+    assert.ok(exercise, id);
+    const chapterId = id.split('.').slice(0, 3).join('.');
+    const help = lessonLanguageHelp(exercise, chapterId, glossary);
+    assert.ok(help, id);
+    const index = help.words.findIndex(item => item.surface.toLowerCase() === word);
+    assert.equal(help.words[index]?.entry.word, word, id);
+    const html = renderToStaticMarkup(createElement(LessonLanguageHelp, {help, exercise}));
+    const list = html.split('aria-label="Значения слов">')[1];
+    const definition = [...list.matchAll(/<dd>([\s\S]*?)<\/dd>/g)][index][1];
+    assert.match(definition.split('<')[0], meaning, id);
+    if (word === 'casă') assert.match(definition, /la casă.*на кассе/i);
+    if (word === 'băut') assert.match(definition, /de băut.*попить/i);
+    if (word === 'plată') assert.ok(help.phrases.some(item => item.ro === 'apă plată' && /негазированная/.test(item.ru)));
+  }
 });
