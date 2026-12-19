@@ -49,6 +49,22 @@ function fixture() {
   return { client, requests, lazy: new LazyCatalog(client) };
 }
 
+test('Ключ фразы загружается отдельно для проверки и импорта', async () => {
+  const {client, requests, lazy} = fixture();
+  const wordId = 'phrase.A0.09.01';
+  const state = createAccumulator(catalog).snapshot;
+  const event: LearningEvent = {id: 'phrase.review', at: '2026-12-19T10:00:00Z', type: 'wordReview',
+    payload: {wordId, mode: 'recall', answer: 'Buna ziua!', assisted: false}};
+  const checked = await lazy.validatePending(event, state);
+  assert.deepEqual(checked, validateEvent(event, catalog, state));
+  assert.deepEqual(requests, [indexPath, itemPath('phrases', 'A0')]);
+  assert.ok((await client.loadToday()).wordIds.includes(wordId));
+  const forged = {...checked, payload: {...checked.payload, answer: 'greșit'}};
+  const imported = validateEvent(forged, catalog, state, 'import');
+  assert.equal(reduceEvents([imported], catalog).wordAttempts[wordId][0].correct, false);
+  assert.equal(reduceEvents([checked], catalog).wordAttempts[wordId][0].correct, true);
+});
+
 test('caches the index and deduplicates concurrent and repeated chapter loads', async () => {
   const { client, requests } = fixture();
   const id = catalog.studyChapters.keys().next().value!;

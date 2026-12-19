@@ -9,6 +9,7 @@ import courseLanguageIndex from '../content/course-language-index.json' with {ty
 import {
   academyCounts, academyMap, academySources, academyUnits, academyWritingTasks,
 } from '../lib/course/academy.ts';
+import {phraseMap, phraseRecall, chapterPhraseIds} from '../lib/course/phrase-catalog.ts';
 import {coverageLink} from '../lib/course/coverage-material.ts';
 import {curriculumCounts} from '../lib/course/curriculum.ts';
 import {
@@ -157,18 +158,20 @@ function todayProjection(path) {
     chapterVersion: DEEP_VERSION,
     chapters: path.chapters.map(entry => {
       const chapter = byId.get(entry.id);
+      const phraseIds = chapterPhraseIds(chapter.id);
       return {
         ...entry,
         summary: chapter.summary,
         examples: chapter.examples.slice(0, 1).map(({ro, ru}) => ({ro, ru})),
         objectives: chapter.objectives.map(({id, label}) => ({id, label})),
         exercises: chapter.exercises.map(exerciseMembership),
+        phraseIds: phraseIds.length ? phraseIds : undefined,
         lifeId: lifeUnits.find(unit => chapter.legacyLessonIds.includes(unit.anchorLessonId))?.id,
         academyId: chapter.academyIds.find(id => academyMap.has(id)),
       };
     }),
     // Today filters an unscoped due deck with no query and only displays counts.
-    wordIds: dictionary.map(({id}) => id),
+    wordIds: [...catalog.wordIds],
   };
 }
 
@@ -273,6 +276,7 @@ export function buildContentBundles(out) {
     const words = dictionary.filter(word => word.moduleId.split('.')[0] === level);
     add('dict', level, {words, recall: words.map(({id}) => catalog.wordRecall.get(id))});
   }
+  add('phrases', 'A0', {words: [...phraseMap.values()], recall: [...phraseRecall.values()]});
   for (const group of endingGroups) add('endings', group, endingCards.filter(card => card.group === group));
 
   add('search', 'language', courseLanguageIndex);
@@ -333,7 +337,10 @@ export function buildContentBundles(out) {
     ]),
     fragmentOwners: {
       exerciseBundles: Object.fromEntries(exerciseBundles),
-      words: Object.fromEntries(dictionary.map(word => [word.id, word.moduleId.split('.')[0]])),
+      words: Object.fromEntries([
+        ...dictionary.map(word => [word.id, word.moduleId.split('.')[0]]),
+        ...[...phraseMap.keys()].map(id => [id, 'A0']),
+      ]),
       endings: Object.fromEntries(endingCards.map(card => [card.id, card.group])),
       missions: Object.fromEntries(missions.map(mission => [
         mission.id, modules.find(module => module.id === mission.moduleId).checkpoint_id,

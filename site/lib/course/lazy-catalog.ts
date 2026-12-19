@@ -10,7 +10,7 @@ import type { ExerciseItem, LearningEvent, Level, Mission, Snapshot, WordRecallI
 import { writingCriteriaSchema, type WritingCriteriaSchema } from './writing.ts';
 
 type ContentClient = ReturnType<typeof contentClient.createContentClient>;
-type Fragment = [group: 'dict', id: Level] | [group: 'endings', id: EndingGroup] |
+type Fragment = [group: 'phrases', id: 'A0'] | [group: 'dict', id: Level] | [group: 'endings', id: EndingGroup] |
   [group: 'deep' | 'lesson' | 'academy' | 'life' | 'exam', id: string];
 type OwnerGroup = keyof ContentIndex['fragmentOwners'];
 
@@ -115,6 +115,7 @@ export class LazyCatalog implements Catalog {
         return lookup(owners[group], id);
       case 'words': {
         const level = lookup(owners.words, id);
+        if (level === 'A0') return ['phrases', level];
         if (level) return ['dict', level];
         break;
       }
@@ -313,6 +314,7 @@ export class LazyCatalog implements Catalog {
       case 'life':
         indexItems(this.exercises, (await load(group)).exercises);
         break;
+      case 'phrases':
       case 'dict':
         for (const item of (await load(group)).recall) set(this.wordRecall, item.wordId, item);
         break;
