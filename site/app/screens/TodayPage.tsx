@@ -64,12 +64,16 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
       </header>
       <div className="rl-today-layout">
         <div className="rl-today-main">
+          {data.awaitingResults && <Panel>
+            <p role="status">Ждём подтверждения сохранения. План обновится после ответа сервера.</p>
+          </Panel>}
           {done && (
             <Panel className="rl-today-next">
               <h2>План на сегодня выполнен</h2>
-              {!next && <Button onClick={() => navigate('training')}>Открыть тренировку</Button>}
+              {!next && <Button onClick={() => navigate('training')}>{data.waitingForCheck ? 'Дополнительная тренировка' : 'Открыть тренировку'}</Button>}
             </Panel>
           )}
+          {data.waitingForCheck && !data.awaitingResults && <p>{data.waitingForCheck}</p>}
           {next && (
             <Panel className="rl-today-next" data-first={firstLesson || undefined}>
               <div className="rl-today-next-text">
@@ -97,6 +101,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
                 </>}
               </div>
               <Button ref={startButton} variant="go" progress={firstLesson ? 0 : next.progress} aria-keyshortcuts="Enter"
+                aria-label={next.destination.page === 'deep-practice' ? next.action : undefined}
                 onClick={() => navigate(next.destination.page, next.destination.id)}>
                 {next.action} <kbd aria-hidden="true">Enter</kbd>
               </Button>
@@ -106,7 +111,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
               </nav>}
             </Panel>
           )}
-          {!firstLesson && <Panel>
+          {!firstLesson && !data.awaitingResults && <Panel>
             <div className="rl-today-plan-heading">
               <h2 id="rl-today-plan">План на сегодня</h2>
               {data.minutesRemaining > 0 && <span className="rl-ds-number">Осталось ≈ {data.minutesRemaining} мин</span>}
@@ -144,8 +149,8 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
               ))}
             </ol>
           </Panel>}
-          {mission}
-          {!firstLesson && extra && <Panel>
+          {!data.awaitingResults && mission}
+          {!firstLesson && !data.awaitingResults && extra && <Panel>
             <h2>Дополнительно · {extra.title}</h2>
             <p>{extra.detail}</p>
             {extra.done ? <p>Выполнено</p> : (
@@ -164,17 +169,19 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
           <Panel className="rl-today-card">
             <section>
               <h2 id="rl-today-goal">Дневная порция</h2>
-              <p>Заданий выполнено <strong className="rl-ds-number">{data.tasks}</strong> · цель {data.target}</p>
-              <progress aria-labelledby="rl-today-goal" max={data.target} value={Math.min(data.tasks, data.target)} />
+              {data.activityKnown ? <>
+                <p>{data.awaitingResults ? 'Заданий подтверждено ' : 'Заданий выполнено '}<strong className="rl-ds-number">{data.tasks}</strong> · цель {data.target}</p>
+                <progress aria-labelledby="rl-today-goal" max={data.target} value={Math.min(data.tasks, data.target)} />
+              </> : <p>Цель — {data.target} заданий. Ждём подтверждения.</p>}
             </section>
           </Panel>
-          <Panel className="rl-today-card">
+          {data.activityKnown && <Panel className="rl-today-card">
             <section>
               <h2>Серия</h2>
               <p className="rl-today-streak"><strong>{data.streak}</strong> <span>{russianCount(data.streak, ['день', 'дня', 'дней']).split(' ')[1]}</span></p>
               <Constellation days={data.weekdays} />
             </section>
-          </Panel>
+          </Panel>}
           <Panel className="rl-today-card">
             <section className="rl-today-altitude">
               <h2>{data.allRetained ? 'Формы всех глав закреплены' : 'Мой путь'}</h2>
@@ -212,7 +219,7 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
   navigate: Navigate;
   sessionMemory: ActiveStudySession;
 }) {
-  const { snapshot, accountScope, derived, watermark, status } = learning;
+  const { snapshot, accountScope, derived, watermark, status, pendingEventIds } = learning;
   const ready = status !== 'loading';
   const [now, setNow] = useState(() => new Date());
   const [retry, setRetry] = useState(0);
@@ -226,7 +233,10 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
     if (!ready) return;
     return subscribeTodayContent(
       { snapshot, accountScope, sessionMemory, storage: readingStorage() },
-      data => setResult({ snapshot, scope: accountScope, retry, data }),
+      data => {
+        setNow(new Date());
+        setResult({ snapshot, scope: accountScope, retry, data });
+      },
     );
   }, [snapshot, accountScope, retry, ready, sessionMemory, reviewRefresh]);
 
@@ -242,10 +252,10 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
   const data = useMemo(() => {
     if (!loaded || !('content' in loaded)) return;
     return todayViewData({
-      content: loaded.content, snapshot, now,
+      content: loaded.content, snapshot, now, pendingEventIds,
       daily: derived ? { derived, watermark: watermark ?? null } : undefined,
     });
-  }, [loaded, snapshot, now, derived, watermark]);
+  }, [loaded, snapshot, now, derived, watermark, pendingEventIds]);
   const [lastBackup, setLastBackup] = useState<number | null | undefined>(undefined);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the per-browser backup date after hydration so the server render matches.
   useEffect(() => setLastBackup(readLastBackup(browserLocalStorage(), accountScope)), [accountScope]);
