@@ -34,11 +34,10 @@ export function ReadingContents({items}: {items: {key: string; title: string}[]}
   return <nav aria-label="Оглавление" className="rl-reading-contents">
     <strong>Оглавление</strong>
     <ul>{items.map(({key, title}) => <li key={key}>
-      <a href={'#' + textbookAnchor(key)} onClick={event => {
-        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-        event.preventDefault();
-        focusReadingSection(event.currentTarget.closest('dialog') ?? document.body, key);
-      }}>{title}</a>
+      <button type="button" aria-controls={textbookAnchor(key)} onClick={event => {
+        const dialog = event.currentTarget.closest('dialog');
+        if (dialog) focusReadingSection(dialog, key);
+      }}>{title}</button>
     </li>)}</ul>
   </nav>;
 }

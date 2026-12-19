@@ -50,9 +50,31 @@
 .rl-reading-contents { padding: 1rem; border-radius: var(--rl-ds-radius-l); background: var(--rl-ds-surface); }
 .rl-reading-contents ul { columns: 2 17rem; margin: .5rem 0 0; }
 .rl-reading-contents li { break-inside: avoid; }
-.rl-reading-contents a { display: inline-block; padding-block: .3rem; }
+.rl-reading-contents button {
+  min-height: 44px;
+  padding-block: .3rem;
+  text-align: start;
+  color: var(--rl-ds-blue);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
 
-.rl-reading .grammar-system :is(.grammar-system-cards > div, .grammar-model-lab, .grammar-time-map > article,
+.rl-ds.rl-reading .grammar-system {
+  color: var(--rl-ds-ink);
+  background: var(--rl-ds-bg);
+}
+
+.rl-ds.rl-reading .grammar-system :is(.study-context, .deep-lead, .fine-print) {
+  color: var(--rl-ds-ink-2);
+  background: transparent;
+}
+
+.rl-ds.rl-reading .grammar-system :focus-visible,
+.rl-reading-contents button:focus-visible { outline: 3px solid var(--rl-ds-blue); outline-offset: 2px; }
+
+.rl-ds.rl-reading .grammar-system :is(.deep-notice, .deep-table-wrap, table, td, th, .button.outline,
+  .grammar-system-cards > div, .grammar-model-lab, .grammar-time-map > article,
   .grammar-form-result, .grammar-formula, .grammar-person-buttons button, select) {
   background: var(--rl-ds-surface);
   border-color: var(--rl-ds-line-2);
@@ -64,6 +86,13 @@
   color: var(--rl-ds-blue);
 }
 
-.rl-reading .grammar-person-buttons button.selected { background: var(--rl-ds-blue-soft); }
+.rl-ds.rl-reading .grammar-system :is(.grammar-ending, .grammar-system-number, .grammar-person-buttons button.selected) {
+  background: var(--rl-ds-blue-soft);
+  color: var(--rl-ds-ink);
+  border-color: var(--rl-ds-blue);
+  box-shadow: none;
+}
+
+.rl-ds.rl-reading .grammar-system .grammar-ending { text-decoration: underline; }
 .rl-reading .deep-table-wrap { overflow-x: auto; }
 .rl-reading .deep-table-wrap :is(td, th) { padding: .5rem; border-bottom: 1px solid var(--rl-ds-line); }

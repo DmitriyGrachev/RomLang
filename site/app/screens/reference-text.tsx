@@ -1,5 +1,5 @@
 import type { GrammarArticle } from '../../lib/course/grammar-tables/types.ts';
-import { lazy, Suspense, useState, useEffect, type MouseEvent } from 'react';
+import { useState, useEffect, type MouseEvent } from 'react';
 import type { Navigate } from '../components/CourseApp';
 import { RomanianText } from '../ds/RomanianText.tsx';
 import { pageHref } from '../shell/routing.ts';
@@ -22,14 +22,6 @@ export function referenceLink(navigate: Navigate, page: string, id?: string) {
       navigate(page, id);
     },
   };
-}
-
-const GrammarSystemGuide = lazy(() => import('../components/GrammarSystemGuide.tsx'));
-
-export function GrammarGuide({navigate}: {navigate: Navigate}) {
-  return <Suspense fallback={<p role="status">Загружаем обзор…</p>}>
-    <GrammarSystemGuide embedded navigate={navigate} />
-  </Suspense>;
 }
 
 type Source = {title: string; url: string; note: string};
