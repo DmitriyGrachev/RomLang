@@ -182,6 +182,12 @@ function checkExercises(c, ensure) {
   }
   checkPractice(c, groups.practice, ensure);
   ensure(groups.control.map(e => e.template).sort().join(' ') === 'T2 T5 T5 T6', c.id + ': control mix');
+  for (const {id} of c.objectives) {
+    for (const mode of ['control', 'retention']) {
+      const typed = groups[mode].some(e => e.objectiveId === id && e.template === 'T5' && !e.audio);
+      ensure(typed, id + ': missing independent text response in ' + mode);
+    }
+  }
   ensure(groups.retention.length >= 2 && groups.retention.length <= 3, c.id + ': expected 2–3 scheduled checks');
   ensure(c.exercises.filter(e => e.kind === 'choice' && !e.audio).length * 3 <= c.exercises.length,
     c.id + ': too many text choices');

@@ -23,7 +23,7 @@ function lesson() {
     const key = id + '.' + mode + '.' + String(n).padStart(2, '0');
     const choice = ['T1', 'T2', 'T4'].includes(template);
     const e: DeepExercise = {
-      id: key, objectiveId: objectives[(n - 1) % 2].id, familyId: key,
+      id: key, objectiveId: objectives[mode === 'control' ? Math.floor((n - 1) / 2) : (n - 1) % 2].id, familyId: key,
       mode, template, kind: choice ? 'choice' : 'transform', audio,
       prompt: 'La magazin. Ответь ' + n, hint: 'Учитывай ситуацию.',
       explanation: 'Эта реплика подходит для разговора с продавцом.', answers: [answer],
@@ -50,7 +50,7 @@ function lesson() {
   task('control', 'T6', 'Ne vedem mâine.', 'Ne vedem mâine.');
   task('control', 'T5', 'Mulțumesc mult!');
   task('retention', 'T5', 'Vă rog.');
-  task('retention', 'T6', 'Pe curând!', 'Pe curând!');
+  task('retention', 'T5', 'Pe curând!');
   for (const e of exercises) if (e.mode !== 'practice') e.context = 'У кассы ' + e.id;
   const examples = ['Bună ziua!', 'La revedere!', 'Bună seara!', 'Un ceai.', 'O cafea.', 'Cu cardul.',
     'Vă mulțumesc!', 'Pe mâine!'].map(ro => ({ro, ru: 'Перевод', why: 'Вежливо.'}));
@@ -82,6 +82,24 @@ function inspect({chapter, recovery, coverage}: ReturnType<typeof lesson>) {
     checkAuthoredPool(chapter, ensure);
   });
 }
+
+test('both goals can be checked and revisited independently without audio', () => {
+  const data = lesson();
+  const {chapter, recovery} = data;
+  const full = addRecoveryChecks(chapter, {[chapter.id]: recovery});
+  for (const {id} of chapter.objectives) {
+    const spare = full.exercises.find(e => e.objectiveId === id && e.recovery)!;
+    assert.equal(spare.template, 'T5');
+    assert.equal(spare.kind, 'transform');
+    assert.equal(spare.acceptMissingMarks, true);
+    assert.ok(!spare.audio);
+  }
+  for (const mode of ['control', 'retention']) {
+    const typed = chapter.exercises.find(e => e.mode === mode && e.template === 'T5')!;
+    typed.objectiveId = chapter.objectives[1].id;
+    assert.ok(inspect(data).includes('G.A0.09.o1: missing independent text response in ' + mode));
+  }
+});
 
 test('А0 допускает только исходную сетку или все 12 новых глав перед исходными', () => {
   const old = Array.from({length: 8}, (_, i) => ({id: 'G.A0.0' + (i + 1), level: 'A0'}));
@@ -229,8 +247,8 @@ test('неполный профиль, неверные связи, подмен
     (_, t) => { t[8] = {...t[8], kind: 'choice', choicesInRomanian: true, choices: [t[8].answers[0], 'Da.'],
       tokens: ['mulțumesc.', 'Nu,', 'eu'], acceptMissingMarks: undefined}; },
     (_, t) => { t[9].template = 'T5'; },
-    (_, t) => { t[10].familyId = t[12].familyId; },
-    (_, t) => { t[11].familyId = t[1].familyId; },
+    (_, t) => { t[10].familyId = t[11].familyId; },
+    (_, t) => { t[11].familyId = t[0].familyId; },
     (_, t) => { t[14].familyId = t[10].familyId; },
     (_, t) => { t.pop(); },
     (_, t) => { t.forEach(e => { e.prompt = 'Только русский текст.'; }); },
