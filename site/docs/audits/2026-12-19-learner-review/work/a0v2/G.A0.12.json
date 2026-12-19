@@ -363,11 +363,11 @@
       "kind": "transform",
       "prompt": "Dan: Cât costă? Запиши ответ киоскёра.",
       "answers": [
-        "Costă zece lei."
+        "Costă doi lei."
       ],
-      "explanation": "Costă zece lei означает «Стоит десять леев».",
+      "explanation": "Doi lei означает «два лея», а costă — «стоит».",
       "hint": "Продавец называет цену целой фразой.",
-      "audio": "Costă zece lei.",
+      "audio": "Costă doi lei.",
       "acceptMissingMarks": true
     },
     {

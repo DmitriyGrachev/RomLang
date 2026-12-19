@@ -25,7 +25,7 @@ import {LessonMission} from './today/MissionCard.tsx';
 import AudioRecorder from '../components/AudioRecorder.tsx';
 import {LessonReading} from './lesson-reading.tsx';
 import {LessonAudio, audioChoiceLanguage} from './lesson-audio.tsx';
-import {exercisePresentation} from '../../lib/course/exercise-presentation.ts';
+import {exercisePresentation, stressMarker} from '../../lib/course/exercise-presentation.ts';
 import {lessonDestination, lessonDetail, lessonReason} from '../../lib/course/lesson-display.ts';
 import type {FeedbackBarProps} from '../ds/FeedbackBar.tsx';
 import {LessonShell} from '../ds/LessonShell.tsx';
@@ -599,6 +599,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
           <div className="rl-lesson-prompt-row">
             <h2 className="rl-lesson-prompt">
               <LessonPrompt text={presentation?.task ? presentation.conditions || presentation.instruction : exercise.prompt} />
+              {stressMarker(exercise) && <span className="rl-ds-visually-hidden">{stressMarker(exercise)}</span>}
               {presentation?.task && presentation.translation && <span> · {presentation.translation}</span>}
               {presentation?.task && <RomanianText className="rl-lesson-task">{presentation.task}</RomanianText>}
             </h2>

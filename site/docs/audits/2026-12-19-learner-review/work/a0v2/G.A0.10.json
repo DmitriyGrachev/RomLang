@@ -360,11 +360,11 @@
       "kind": "transform",
       "prompt": "Dan: Vorbiți românește? Запиши ответ.",
       "answers": [
-        "Învăț română."
+        "Eu învăț română."
       ],
-      "explanation": "Învăț română означает, что ты учишь румынский.",
+      "explanation": "Eu значит «я». В разговоре можно и короче, без eu.",
       "hint": "Послушай начало первого слова.",
-      "audio": "Învăț română.",
+      "audio": "Eu învăț română.",
       "acceptMissingMarks": true
     },
     {

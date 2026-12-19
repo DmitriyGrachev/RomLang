@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {stressMarker} from '../lib/course/exercise-presentation.ts';
 import test from 'node:test';
 import retiredIds from '../content/deep/retired.json' with {type: 'json'};
 import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
@@ -185,6 +186,12 @@ test('G.A0.07.o1 требует прочитать выделение на ка�
   // В записи звучат только варианты. Ключи и отвлекающие слова заданы независимо от банка.
   function compare(item: DeepExercise, samples: string, audio: string, correct: string, wrong: string) {
     assert.ok(item.prompt.includes('«' + samples + '»'), item.id);
+    const rest = item.prompt.replace('«' + samples + '»', '').toLowerCase();
+    for (const word of samples.split(', ')) assert.ok(!rest.includes(word.toLowerCase()), item.id);
+    const marked = samples.split(', ').find(word => /[A-ZĂÎÂȘȚ]/u.test(word))!;
+    const syllable = marked.match(/[A-ZĂÎÂȘȚ]+/u)![0];
+    assert.equal(stressMarker(item), 'В слове ' + marked.toLowerCase() + ' выделен слог ' + syllable.toLowerCase() + '.');
+    assert.equal(stressMarker({...item, prompt: item.prompt.toLowerCase()}), undefined);
     assert.doesNotMatch(item.prompt, /[○●]|перв|втор|трет|последн|начал|конц|середин|предпосл|\d/iu);
     assert.equal(item.audio, audio, item.id);
     assert.deepEqual(item.answers, [correct], item.id);

@@ -276,11 +276,11 @@
       "kind": "transform",
       "prompt": "Mesaj de la Ana. Запиши на слух.",
       "answers": [
-        "Ne vedem mâine la zece."
+        "Ne vedem azi la zece."
       ],
       "hint": "Улови день и час.",
-      "explanation": "La zece обозначает время встречи, mâine — день.",
-      "audio": "Ne vedem mâine la zece.",
+      "explanation": "La zece обозначает время встречи, azi — день.",
+      "audio": "Ne vedem azi la zece.",
       "acceptMissingMarks": true
     },
     {

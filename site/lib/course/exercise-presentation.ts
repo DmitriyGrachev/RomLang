@@ -1,5 +1,15 @@
 import type {DeepChapter, DeepExercise} from './deep-types.ts';
 
+/** Read the capitalized syllable marker even if the screen reader ignores case. */
+export function stressMarker(item: Pick<DeepExercise, 'objectiveId' | 'prompt'>) {
+  if (item.objectiveId !== 'G.A0.07.o1') return;
+  const samples = /^«([^»]+)»/u.exec(item.prompt)?.[1];
+  const marked = samples?.split(/,\s*/u).find(word => /\p{Lu}/u.test(word));
+  const syllable = marked?.match(/\p{Lu}+/u)?.[0];
+  if (!marked || !syllable) return;
+  return 'В слове ' + marked.toLocaleLowerCase('ro') + ' выделен слог ' + syllable.toLocaleLowerCase('ro') + '.';
+}
+
 type ExerciseText = Pick<DeepExercise, 'kind' | 'prompt' | 'context' | 'template'>;
 export type ExercisePresentation = {
   instruction: string;

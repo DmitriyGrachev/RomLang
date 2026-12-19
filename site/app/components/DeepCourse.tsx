@@ -1,6 +1,7 @@
 'use client';
 import {LessonAudio, audioChoiceLanguage, hasLessonAudio, savedMarksNote} from '../screens/lesson-audio.tsx';
 import {WordBank} from '../ds/WordBank.tsx';
+import {stressMarker} from '../../lib/course/exercise-presentation.ts';
 import {ArchivedAttempt} from './EditionHistory';
 import {draftEditionNote, previousExercise} from '../../lib/course/editions';
 import {queueStudyHelp, SavedStudyAnswer} from './SavedStudyAnswer';
@@ -385,7 +386,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    <div className="deep-exercise-position"><span>{index+1} / {items.length}</span><span>{objectiveMarker(chapter,item.objectiveId,!!result)}</span></div>
    {!result&&access&&<p className="fine-print" role="status">{practiceStatus(access)}</p>}
    {item.context&&<blockquote className="deep-context"><RomanianText key={item.id+':context'} text={item.context} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></blockquote>}
-   <h2 className="deep-task-title"><RomanianText key={item.id+':prompt'} text={item.prompt} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></h2>
+   <h2 className="deep-task-title"><RomanianText key={item.id+':prompt'} text={item.prompt} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/>{stressMarker(item) && <span className="rl-ds-visually-hidden">{stressMarker(item)}</span>}</h2>
    {hasLessonAudio(item) && <LessonAudio key={mode + ':' + item.id + ':' + receipt} item={item} answered={!!result}
      busy={recordingHelp} onPlayback={ok => setPlayed(ok ? item.id : undefined)} onDefer={deferAudio}
      onHelp={() => recordAudioHelp(() => setRetrying(true))}/>}

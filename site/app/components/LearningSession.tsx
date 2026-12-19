@@ -5,7 +5,7 @@ import {practiceTiles} from '../../lib/course/practice-draft';
 
 import {AnswerDetail} from './AnswerDetail.tsx';
 import {answerSentence, otherAnswerVariants} from '../../lib/course/exercise-feedback';
-import {exercisePresentation, exerciseRuleTable} from '../../lib/course/exercise-presentation';
+import {exercisePresentation, exerciseRuleTable, stressMarker} from '../../lib/course/exercise-presentation';
 import {chapterCode, objectiveMarker} from '../../lib/course/exercise-visibility';
 import {orderedOptions} from '../../lib/course/exercise-order';
 import {useCallback, useEffect, useRef, useState} from 'react';
@@ -453,7 +453,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
         <SavedStudyAnswer learning={learning} chapter={chapter}
           exerciseId={resumed ? feedback?.exerciseId : undefined} skip={advance}>
         <article className="session-task" key={item.id + ':' + step.pass} aria-labelledby="session-task-title">
-          <h2 id="session-task-title" ref={taskHeadingRef} tabIndex={-1}>{translatedText(presentation.instruction)}</h2>
+          <h2 id="session-task-title" ref={taskHeadingRef} tabIndex={-1}>{translatedText(presentation.instruction)}{stressMarker(item) && <span className="rl-ds-visually-hidden">{stressMarker(item)}</span>}</h2>
           {hasLessonAudio(item) && <LessonAudio key={item.id + ':' + step.pass} item={item} answered={!!feedback}
             busy={recordingHelp} onPlayback={ok => setPlayed(ok ? focusKey : undefined)}
             onHelp={() => revealAudioHelp()} onDefer={() => {

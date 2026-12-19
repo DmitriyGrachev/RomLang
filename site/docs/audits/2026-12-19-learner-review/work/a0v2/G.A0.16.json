@@ -325,11 +325,11 @@
       "kind": "transform",
       "prompt": "Comandă la bar · Запиши ответ гостя.",
       "answers": [
-        "La pachet, vă rog."
+        "Un ceai la pachet, vă rog."
       ],
       "hint": "Прислушайся к выбору гостя.",
       "explanation": "La pachet значит «с собой». Перед vă rog поставь запятую.",
-      "audio": "La pachet, vă rog.",
+      "audio": "Un ceai la pachet, vă rog.",
       "acceptMissingMarks": true
     },
     {

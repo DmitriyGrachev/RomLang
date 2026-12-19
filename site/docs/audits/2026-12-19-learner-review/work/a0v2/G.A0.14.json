@@ -697,7 +697,7 @@
   ],
   "recovery": [
     "«Bine ați venit! Numele?» Как представиться именем Sorin? [Mă numesc Sorin.|Mă cheamă Sorin.|Sunt Sorin.|Eu sunt Sorin.]",
-    "«La ce etaj stați?» Как сказать, что живёшь на первом этаже? [Locuiesc la etajul unu.|Stau la etajul unu.|Locuiesc la primul etaj.|Stau la primul etaj.|La primul etaj.|La etajul unu.|La etajul întâi.|Locuiesc la etajul întâi.|Stau la etajul întâi.]"
+    "«La ce etaj stați?» Как сказать, что живёшь на первом этаже? [Locuiesc la etajul unu.|Stau la etajul unu.|Locuiesc la primul etaj.|Stau la primul etaj.|La primul etaj.|La etajul unu.|La etajul întâi.|Locuiesc la etajul întâi.|Stau la etajul întâi.|Locuiesc la etajul 1.|Stau la etajul 1.|La etajul 1.|Eu locuiesc la etajul 1.|Eu stau la etajul 1.|Eu locuiesc la etajul unu.|Eu stau la etajul unu.]"
   ],
   "coverage": {
     "G.A0.14.o1": {

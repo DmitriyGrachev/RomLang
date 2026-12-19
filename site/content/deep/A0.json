@@ -1036,11 +1036,11 @@
         "kind": "transform",
         "prompt": "Dan: Vorbiți românește? Запиши ответ.",
         "answers": [
-          "Învăț română."
+          "Eu învăț română."
         ],
-        "explanation": "Învăț română означает, что ты учишь румынский.",
+        "explanation": "Eu значит «я». В разговоре можно и короче, без eu.",
         "hint": "Послушай начало первого слова.",
-        "audio": "Învăț română.",
+        "audio": "Eu învăț română.",
         "acceptMissingMarks": true
       },
       {
@@ -2455,11 +2455,11 @@
         "kind": "transform",
         "prompt": "Dan: Cât costă? Запиши ответ киоскёра.",
         "answers": [
-          "Costă zece lei."
+          "Costă doi lei."
         ],
-        "explanation": "Costă zece lei означает «Стоит десять леев».",
+        "explanation": "Doi lei означает «два лея», а costă — «стоит».",
         "hint": "Продавец называет цену целой фразой.",
-        "audio": "Costă zece lei.",
+        "audio": "Costă doi lei.",
         "acceptMissingMarks": true
       },
       {
@@ -5189,11 +5189,11 @@
         "kind": "transform",
         "prompt": "Comandă la bar · Запиши ответ гостя.",
         "answers": [
-          "La pachet, vă rog."
+          "Un ceai la pachet, vă rog."
         ],
         "hint": "Прислушайся к выбору гостя.",
         "explanation": "La pachet значит «с собой». Перед vă rog поставь запятую.",
-        "audio": "La pachet, vă rog.",
+        "audio": "Un ceai la pachet, vă rog.",
         "acceptMissingMarks": true
       },
       {
@@ -5818,11 +5818,11 @@
         "kind": "transform",
         "prompt": "Mesaj de la Ana. Запиши на слух.",
         "answers": [
-          "Ne vedem mâine la zece."
+          "Ne vedem azi la zece."
         ],
         "hint": "Улови день и час.",
-        "explanation": "La zece обозначает время встречи, mâine — день.",
-        "audio": "Ne vedem mâine la zece.",
+        "explanation": "La zece обозначает время встречи, azi — день.",
+        "audio": "Ne vedem azi la zece.",
         "acceptMissingMarks": true
       },
       {
@@ -16457,7 +16457,7 @@
         "kind": "choice",
         "sinceSchedulePolicy": 5,
         "practiceRevision": 2,
-        "prompt": "«luCREZ, bună». В каком слове из записи ударение там же, где в lucrez?",
+        "prompt": "«luCREZ, bună». Ударный слог выделен заглавными буквами. В каком слове из записи ударение на месте выделенного слога?",
         "audio": "Casă. Cafea.",
         "choices": [
           "casă",
@@ -16514,7 +16514,7 @@
         "mode": "control",
         "kind": "transform",
         "sinceSchedulePolicy": 5,
-        "prompt": "«lecție, ciTEȘte». В каком слове из записи ударение там же, где в citește?",
+        "prompt": "«lecție, ciTEȘte». В каком слове из записи ударение на месте выделенного слога?",
         "audio": "Sâmbătă. Mașină.",
         "answers": [
           "mașină"
@@ -16529,7 +16529,7 @@
         "mode": "control",
         "kind": "transform",
         "sinceSchedulePolicy": 5,
-        "prompt": "«fruMOS, masă». В каком слове из записи ударение там же, где в frumos?",
+        "prompt": "«fruMOS, masă». В каком слове из записи ударение на месте выделенного слога?",
         "audio": "Copil. Carte.",
         "answers": [
           "copil"
@@ -16603,7 +16603,7 @@
         "mode": "retention",
         "kind": "transform",
         "sinceSchedulePolicy": 5,
-        "prompt": "«normal, LUcru». В каком слове из записи ударение там же, где в lucru?",
+        "prompt": "«normal, LUcru». В каком слове из записи ударение на месте выделенного слога?",
         "audio": "Oraș. Sunet.",
         "answers": [
           "sunet"
@@ -16649,7 +16649,7 @@
         "kind": "transform",
         "sinceSchedulePolicy": 5,
         "recovery": true,
-        "prompt": "«cuvintele, farmaCIe». В каком слове из записи ударение там же, где в farmacie?",
+        "prompt": "«cuvintele, farmaCIe». В каком слове из записи ударение на месте выделенного слога?",
         "audio": "România. Familie.",
         "answers": [
           "România"
