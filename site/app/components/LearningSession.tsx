@@ -5,7 +5,7 @@ import {practiceTiles} from '../../lib/course/practice-draft';
 
 import {AnswerDetail} from './AnswerDetail.tsx';
 import {answerSentence, otherAnswerVariants} from '../../lib/course/exercise-feedback';
-import {exercisePresentation, exerciseRuleTable, stressMarker} from '../../lib/course/exercise-presentation';
+import {exercisePresentation, exerciseRuleTable, phraseInstruction, stressMarker} from '../../lib/course/exercise-presentation';
 import {chapterCode, objectiveMarker} from '../../lib/course/exercise-visibility';
 import {orderedOptions} from '../../lib/course/exercise-order';
 import {useCallback, useEffect, useRef, useState} from 'react';
@@ -373,7 +373,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
             const last = answers.at(-1);
             const label = !last ? 'Пока без ответа' : last.status === 'pending' ? 'Самопроверка' : last.status !== 'correct' ? 'Нужно повторить' : last.pass === 'repair' ? 'Исправлено после разбора' : last.assisted ? 'Верно с помощью' : 'Верно без помощи';
             return <details key={reference.exerciseId} className={'session-report-item ' + (last?.status ?? 'unanswered')}>
-              <summary><span className="session-report-number">{index + 1}</span><span>{owner.title}<small>{kindLabels[exercise.kind]}</small></span><strong>{label}</strong></summary>
+              <summary><span className="session-report-number">{index + 1}</span><span>{owner.title}<small>{phraseInstruction(exercise.template) ?? kindLabels[exercise.kind]}</small></span><strong>{label}</strong></summary>
               <div className="session-report-content"><p className="session-report-prompt"><RomanianText text={exercise.prompt} chapterId={owner.id} navigate={navigate}/></p>
                 {exercise.context && <p><RomanianText text={exercise.context} chapterId={owner.id} navigate={navigate}/></p>}
                 <SavedStudyAnswer learning={learning} chapter={owner} exerciseId={last?.exerciseId}>

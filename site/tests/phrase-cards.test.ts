@@ -234,7 +234,7 @@ test('V2 защищает RU → RO после звука, показа текс
     if (exposure === solution) {
       const saved = (await send([first])).accepted[0];
       assert.equal(saved.payload.assisted, false);
-      assert.equal(saved.payload.rules, 7);
+      assert.equal(saved.payload.rules, 8);
     }
     for (const delta of [0, DAY_MS - 1, DAY_MS]) {
       const stale = prepareReviewAnswer(recall, 'Bună ziua!', undefined, false, emptySnapshot(), start + delta);

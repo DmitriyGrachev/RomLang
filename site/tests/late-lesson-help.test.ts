@@ -84,6 +84,7 @@ test('подсказка после ответа не подтверждает �
 
 test('поздняя помощь не меняет исторические результаты и сохранённую оценку', () => {
   assert.equal(restoredResult({...target, rules: 6}, [help]).firstRight, 1);
+  for (const rules of [7, 8]) assert.equal(restoredResult({...target, rules}, [help]).firstRight, 0);
   assert.equal(restoredResult({...target, schedulePolicy: 1}, [help]).firstRight, 1);
   const spelling = {...target, status: 'spelling' as const, canonical: 'Сохранённая форма'};
   assert.deepEqual(restoredResult(spelling, []), {firstRight: 0, total: 1, pending: 0});

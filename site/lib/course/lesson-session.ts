@@ -597,7 +597,7 @@ export function lessonResults(steps: readonly LessonStep[], attempts: ReadonlyMa
       pending++;
     } else if (receipt && (receipt.status === 'correct' || needsStudyRepair(receipt))) {
       total++;
-      const flags = receipt.rules === 7 ? effective?.get(receipt.id) ?? receipt : receipt;
+      const flags = (receipt.rules ?? 0) >= 7 ? effective?.get(receipt.id) ?? receipt : receipt;
       if (receipt.status === 'correct' && flags.novel === true && flags.assisted === false) firstRight++;
     }
   }

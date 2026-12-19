@@ -596,7 +596,7 @@ test('P1-C/P2-D: first visit and stale or hinted family selection across all obj
     const live = deliver([initial, event('first', delayed[0], day(2))]);
     for (const {payload} of live) {
       assert.equal(payload.schedulePolicy, 5, id);
-      assert.equal(payload.rules, 7, id);
+      assert.equal(payload.rules, 8, id);
       assert.equal(payload.intent, undefined, id);
       assert.equal(payload.status, 'correct', id);
     }

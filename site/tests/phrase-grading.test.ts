@@ -52,7 +52,7 @@ test('a compact answer key preserves the explicit flag and leaves older keys unt
 });
 
 test('live, queued and imported attempts use the catalog flag and return the matched spelling', () => {
-  assert.equal(GRADING_RULES, 7);
+  assert.equal(GRADING_RULES, 8);
   for (const mode of ['practice', 'control', 'retention'] as const) {
     const item = phrase(mode);
     for (const source of sources(item)) {
@@ -61,7 +61,7 @@ test('live, queued and imported attempts use the catalog flag and return the mat
           rules: context === 'import' ? 7 : 5, status: 'incorrect', canonical: 'forged', acceptMissingMarks: false,
         });
         const saved = validateEvent(input, source, emptySnapshot(), context);
-        assert.equal(saved.payload.rules, 7);
+        assert.equal(saved.payload.rules, context === 'import' ? 7 : GRADING_RULES);
         assert.equal(saved.payload.mode, mode);
         assert.equal(saved.payload.status, 'correct');
         assert.equal(saved.payload.canonical, canonical);
@@ -133,7 +133,7 @@ test('trusted attempts keep their grade and canonical while imports recheck the 
   const chapter = catalog.studyChapters.get('G.A0.02')!;
   const item = chapter.exercises.find(exercise => exercise.id === id)!;
   for (const source of [catalog, serverCatalog()]) {
-    for (const rules of [undefined, 5, 6, 7]) {
+    for (const rules of [undefined, 5, 6, 7, 8]) {
       const event = attempt(item, {
         chapterId: chapter.id, chapterVersion: DEEP_VERSION, answer: 'Buna, Stefan!',
         ...(rules === undefined ? {} : {rules}), status: 'correct', canonical: 'stored', acceptMissingMarks: true,

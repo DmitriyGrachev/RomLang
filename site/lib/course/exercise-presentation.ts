@@ -30,6 +30,16 @@ const instructions: Record<DeepExercise['kind'], string> = {
   edit: 'Исправь запись',
   explain: 'Объясни своими словами',
 };
+/** Template labels describe the learner's action, independent of the grading kind. */
+export function phraseInstruction(template: DeepExercise['template']) {
+  switch (template) {
+    case 'T3': return 'Собери фразу';
+    case 'T5': return 'Напиши по-румынски';
+    case 'T6': return 'Запиши на слух';
+    case 'T7': return 'Ответь собеседнику';
+  }
+}
+
 const hasCyrillic = (text: string) => /\p{Script=Cyrillic}/u.test(text);
 const isRomanianFrame = (text: string) => !!text.trim() && /[A-Za-zĂÂÎȘȚăâîșț]/u.test(text) && !hasCyrillic(text);
 
@@ -91,7 +101,7 @@ export function exercisePresentation(item: ExerciseText): ExercisePresentation {
   const simpleInstruction = !!task && condition.length <= 155 && !/\n/u.test(condition)
     && !/[.!?]\s+\p{Lu}/u.test(condition);
   const result: ExercisePresentation = {
-    instruction: simpleInstruction ? condition.replace(/[:.]$/u, '') : instructions[item.kind],
+    instruction: simpleInstruction ? condition.replace(/[:.]$/u, '') : phraseInstruction(item.template) ?? instructions[item.kind],
     conditions: simpleInstruction ? '' : condition,
     task, context, translation, input,
   };

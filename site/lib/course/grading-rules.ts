@@ -3,4 +3,5 @@
 // 4: before the 2026-12-12 stage 3 practice-quality rewrite (in-place items with new situations and keys).
 // 5: before the listening scenarios and answer sets were revised in Stage 10.
 // 6: before selected written phrases accepted omitted Romanian marks.
-export const GRADING_RULES = 7;
+// 7: before phrase recall distinguished decimal separators in prices.
+export const GRADING_RULES = 8;

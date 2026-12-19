@@ -51,7 +51,7 @@ for (const {number, old, added} of cases) {
   const id = chapterId + '.practice.' + number;
   const item = chapter.exercises.find(exercise => exercise.id === id)!;
 
-  test(id + ' accepts both punctuation variants under rules 7 and keeps the requested conjunction', () => {
+  test(id + ' accepts both punctuation variants under rules 7 and 8 and keeps the requested conjunction', () => {
     assert.deepEqual(new Set(item.answers), new Set([...old, ...added]));
     assert.match(item.explanation, /Nu vin, pentru că lucrez/);
     for (const source of [catalog, serverCatalog()]) {
@@ -59,10 +59,11 @@ for (const {number, old, added} of cases) {
         const raw = attempt(id, 5, answer);
         for (const context of [false, 'receipt'] as const) {
           const {payload} = validateEvent(raw, source, emptySnapshot(), context);
-          assert.deepEqual([payload.rules, payload.status, payload.canonical], [7, 'correct', answer]);
+          assert.deepEqual([payload.rules, payload.status, payload.canonical], [8, 'correct', answer]);
         }
       }
       const saved = validateEvent(attempt(id, 7, comma), source, emptySnapshot(), 'import');
+      assert.equal(saved.payload.rules, 7);
       assert.equal(saved.payload.status, 'correct');
       assert.equal(saved.payload.canonical, added[0]);
       assert.equal(attemptReview(item, reduceEvents([saved], source).study[0], editions).exercise, item);

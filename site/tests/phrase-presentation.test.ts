@@ -3,6 +3,17 @@ import test from 'node:test';
 import {deepExerciseMap} from '../lib/course/deep.ts';
 import {exercisePresentation} from '../lib/course/exercise-presentation.ts';
 
+test('В короткой практике A0 диктант и ответ собеседнику не требуют преобразовывать пример', () => {
+  const item = deepExerciseMap.get('G.A0.16.practice.06')!;
+  const shown = exercisePresentation(item);
+  assert.equal(shown.instruction, 'Запиши на слух');
+  assert.match(shown.conditions, /Запиши ответ гостя/);
+  for (const task of deepExerciseMap.values()) {
+    if (task.template) assert.notEqual(exercisePresentation(task).instruction, 'Преобразуй пример', task.id);
+  }
+  assert.equal(exercisePresentation({kind: 'transform', prompt: 'Измени форму.'}).instruction, 'Преобразуй пример');
+});
+
 function assertIntactPrompt(id: string) {
   const item = deepExerciseMap.get(id);
   assert.ok(item, id);
