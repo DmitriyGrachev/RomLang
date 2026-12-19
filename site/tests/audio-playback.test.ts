@@ -377,7 +377,32 @@ function elements(tree: ReactNode): ReactElement<Record<string, unknown>>[] {
   return [tree, ...elements(tree.props.children as ReactNode)];
 }
 
-register("./fixtures/jsx-loader.mjs", import.meta.url, { data: { lessonInteractions: true, examInteractions: true } });
+register("./fixtures/jsx-loader.mjs", import.meta.url, {
+  data: { lessonInteractions: true, examInteractions: true, sayButtonInteractions: true },
+});
+
+test("▶ оставляет статус пустым при озвучке и сообщает об отсутствии голоса", async t => {
+  const { SayButton } = await import("../app/ds/SayButton.tsx");
+  const b = browser(t, "missing");
+  b.voices.push(voice);
+  const button = mount();
+  t.after(() => button.unmount());
+  const view = () => {
+    const tree = button.render(SayButton, { text: phrase });
+    button.commit();
+    return elements(tree);
+  };
+  const status = () => view().find(e => e.props.role === "status")?.props.children;
+  const play = () => (view().find(e => e.props["aria-label"] === "Послушать")!.props.onClick as () => void)();
+  play();
+  await until(() => b.spoken.length === 1);
+  assert.equal(status(), "");
+  b.spoken[0].onend?.();
+  b.synth.speak = u => u.onerror?.({ error: "voice-unavailable" });
+  play();
+  await until(() => Boolean(status()));
+  assert.match(String(status()), /Румынский голос недоступен/);
+});
 
 test("G.A0.07: разметка видна, а кнопка, опись и голос используют обычное написание", async t => {
   const { LessonExample } = await import("../app/screens/lesson-article.tsx");

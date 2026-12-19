@@ -36,7 +36,6 @@ export function SayButton({ text, label = "Послушать", rate = 1, onFall
     stop.current = playCourseAudio({
       cues: [{ text }],
       rate,
-      onSource: setMessage,
       onFallback: onFallback ?? setMessage,
       onPlay,
       onComplete,
@@ -48,7 +47,7 @@ export function SayButton({ text, label = "Послушать", rate = 1, onFall
       <Button variant="icon" className="rl-ds-say" aria-label={label} onClick={speak}>
         <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>
       </Button>
-      {(!onFallback || message) && <span role="status">{message}</span>}
+      {!onFallback && <span role="status">{message}</span>}
     </span>
   );
 }

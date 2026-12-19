@@ -35,11 +35,13 @@ const css = new Set([
 ].map(path => new URL(path, app).href));
 
 let lessonInteractions = false;
+let sayButtonInteractions = false;
 let examInteractions = false;
 let progressInteractions = false;
 let cardsInteractions = false;
 export function initialize(data) {
   lessonInteractions = data?.lessonInteractions === true;
+  sayButtonInteractions = data?.sayButtonInteractions === true;
   examInteractions = data?.examInteractions === true;
   progressInteractions = data?.progressInteractions === true;
   cardsInteractions = data?.cardsInteractions === true;
@@ -48,6 +50,9 @@ export function initialize(data) {
 // Register from an individual test file before dynamically importing its screen.
 export function resolve(specifier, context, nextResolve) {
   const parent = context.parentURL;
+  if (sayButtonInteractions && parent === new URL('ds/SayButton.tsx', app).href && specifier === 'react') {
+    return nextResolve(new URL('lesson-hook-harness.mjs', import.meta.url).href, context);
+  }
   if (examInteractions && parent === new URL('components/ExamLab.tsx', app).href && specifier === 'react') {
     return nextResolve(new URL('lesson-hook-harness.mjs', import.meta.url).href, context);
   }

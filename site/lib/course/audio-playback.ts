@@ -88,7 +88,7 @@ type PlayOptions = {
   canPlay?: () => boolean;
   // Только первый playing/onstart за весь запуск. При отказе записи остановить звук.
   onPlay?: () => boolean | void;
-  onSource: (source: string) => void;
+  onSource?: (source: string) => void;
   onFallback: (message: string, index: number) => void;
   onComplete?: () => void;
   onStop?: () => void;
@@ -247,7 +247,7 @@ export function playCourseAudio(options: PlayOptions) {
           }
           if (signal.aborted) return;
           const speed = String(options.rate).replace(".", ",") + "×";
-          options.onSource("Синтез речи · " + source + " · " + speed);
+          options.onSource?.("Синтез речи · " + source + " · " + speed);
           const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
           if (!next && cues[index + 1] && !connection?.saveData) next = prepare(cues[index + 1], signal);
         };
