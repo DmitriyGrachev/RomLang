@@ -681,8 +681,8 @@
   },
   {
     "word": "scrie",
-    "ru": "пишет; пиши",
-    "note": "3-е лицо единственного числа настоящего времени; в инструкции Scrie! — Пиши!",
+    "ru": "пишет; пиши; писать, написать",
+    "note": "Ana scrie. — Ана пишет. Scrie! — Пиши! После puteți это инфинитив. Îmi puteți scrie un mesaj? — Можете написать мне сообщение?",
     "source": "A0: curated word/form",
     "lemma": "a scrie"
   },
@@ -702,8 +702,8 @@
   },
   {
     "word": "merge",
-    "ru": "идёт; едет",
-    "note": "3-е лицо единственного числа настоящего времени: el/ea merge.",
+    "ru": "идёт; едет; работает (о приборе); идти, ехать",
+    "note": "El merge. — Он идёт. Interfonul nu merge. — Домофон не работает. После voi стоит инфинитив. Voi merge. — Я пойду или поеду.",
     "source": "A0: curated word/form",
     "lemma": "a merge"
   },
@@ -1222,9 +1222,16 @@
   },
   {
     "word": "casă",
-    "ru": "дом",
-    "note": "Существительное женского рода: o casă / două case.",
+    "ru": "дом; касса",
+    "note": "Существительное женского рода. O casă — один дом, două case — два дома. В магазине la casă — у кассы, на кассе.",
     "source": "A0: curated word/form"
+  },
+  {
+    "word": "casa",
+    "ru": "дом; касса",
+    "note": "Casă с определённым артиклем. Casa mea — мой дом. Casa de marcat — кассовый аппарат, casa de bilete — билетная касса.",
+    "source": "A0: curated word/form",
+    "lemma": "casă"
   },
   {
     "word": "normal",
@@ -1473,6 +1480,19 @@
     "ru": "наличными",
     "note": "При оплате Plătesc cash значит то же, что Plătesc în numerar.",
     "source": "A0: curated word/form"
+  },
+  {
+    "word": "pungă",
+    "ru": "пакет",
+    "note": "Существительное женского рода. Doriți o pungă? — Хотите пакет?",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "punga",
+    "ru": "пакет",
+    "note": "Pungă с определённым артиклем. О конкретном пакете спроси Cât costă punga? — Сколько стоит пакет?",
+    "source": "A0: curated word/form",
+    "lemma": "pungă"
   },
   {
     "word": "pungi",
@@ -1860,5 +1880,86 @@
     "ru": "фотография; поза",
     "note": "Существительное женского рода. Fac o poză — Я делаю снимок.",
     "source": "A0: curated word/form"
+  },
+  {
+    "word": "ajuta",
+    "ru": "помочь, помогать",
+    "note": "После pot и puteți ставим инфинитив a ajuta без a. Vă pot ajuta? — Могу вам помочь? Mă puteți ajuta? — Можете мне помочь?",
+    "source": "A0: curated word/form",
+    "lemma": "a ajuta"
+  },
+  {
+    "word": "ajută",
+    "ru": "помогает; помогают; помоги",
+    "note": "В настоящем времени el ajută — он помогает, ei ajută — они помогают. Ajută! — Помоги!",
+    "source": "A0: curated word/form",
+    "lemma": "a ajuta"
+  },
+  {
+    "word": "casieră",
+    "ru": "кассир (женщина)",
+    "note": "Существительное женского рода. Ana e casieră. — Ана работает кассиром.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "casiera",
+    "ru": "кассир (женщина)",
+    "note": "Casieră с определённым артиклем. Casiera repetă. — Кассир повторяет.",
+    "source": "A0: curated word/form",
+    "lemma": "casieră"
+  },
+  {
+    "word": "scară",
+    "ru": "подъезд; лестница",
+    "note": "Существительное женского рода. La ce scară? — В каком подъезде? Pe scară — на лестнице.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "scara",
+    "ru": "подъезд; лестница",
+    "note": "Scară с определённым артиклем. La scara B. — В подъезде B. Urc scara. — Я поднимаюсь по лестнице.",
+    "source": "A0: curated word/form",
+    "lemma": "scară"
+  },
+  {
+    "word": "apa",
+    "ru": "вода",
+    "note": "Apă с определённым артиклем. Cât costă apa? — Сколько стоит вода?",
+    "source": "A0: curated word/form",
+    "lemma": "apă"
+  },
+  {
+    "word": "plată",
+    "ru": "без газа (о воде); плата, оплата, платёж",
+    "note": "Apă plată — вода без газа. Здесь plată — прилагательное. В выражении plată cu cardul (оплата картой) это существительное.",
+    "source": "A0: curated word/form"
+  },
+  {
+    "word": "plata",
+    "ru": "оплата, платёж",
+    "note": "Существительное plată с определённым артиклем. Plata la casă — оплата на кассе.",
+    "source": "A0: curated word/form",
+    "lemma": "plată"
+  },
+  {
+    "word": "băut",
+    "ru": "в de băut — попить; в прошедшем времени — пил, пила, пили",
+    "note": "От глагола a bea — пить. Ce vă aduc de băut? — Что вам принести попить? В прошедшем времени băut — причастие. Am băut apă. — Я пил воду.",
+    "source": "A0: curated word/form",
+    "lemma": "a bea"
+  },
+  {
+    "word": "engleza",
+    "ru": "английский язык",
+    "note": "Название языка engleză с определённым артиклем. Înțeleg engleza. — Я понимаю английский.",
+    "source": "A0: curated word/form",
+    "lemma": "engleză"
+  },
+  {
+    "word": "rusa",
+    "ru": "русский язык",
+    "note": "Название языка rusă с определённым артиклем. Înțeleg rusa. — Я понимаю русский.",
+    "source": "A0: curated word/form",
+    "lemma": "rusă"
   }
 ]
