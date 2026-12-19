@@ -142,14 +142,16 @@ export function explanationIssues(e, phrase) {
   const text = e.explanation ?? ''
   const issues = []
   if (words(text) < 6 || words(text) > (phrase ? 20 : 25)) issues.push('length')
-  const answer = (e.answers ?? []).some(a => {
-    const key = tokens(a).join(' ')
-    return key && (' ' + tokens(text).join(' ') + ' ').includes(' ' + key + ' ')
-  })
+  const explanation = tokens(text)
+  const normalized = ' ' + explanation.join(' ') + ' '
+  const answers = (e.answers ?? []).map(tokens)
+  const answer = answers.some(key => key.length && normalized.includes(' ' + key.join(' ') + ' '))
   const reason = /потому что|поэтому|так как|ведь|означает|значит|указывает|показывает|обозначает|называем|просишь|отвечаешь|благодаришь|предлагаешь|уточняешь|вежлив|звучит|слышно/iu
-  const forms = tokens([...(e.answers ?? []), e.audio, e.prompt].join(' ')).filter(t => /^[a-z]+$/.test(t))
-  const form = tokens(text).some(t => forms.includes(t))
-  if (!answer && !form && !reason.test(text)) issues.push('specific')
+  // A speaker's name in the prompt or audio says nothing about the chosen answer.
+  const forms = answers.flat().filter(t => /^[a-z][-a-z’']+$/u.test(t) && !['de', 'la', 'si', 'cu', 'in', 'pe'].includes(t))
+  const form = explanation.some(t => forms.includes(t))
+  const order = /(?:ид[её]т|стоит|ставим|пишем|говорим|следует)\s+(?:сразу\s+)?(?:перед|после)\s+\p{L}+/iu
+  if (!answer && !form && !reason.test(text) && !order.test(text)) issues.push('specific')
   return issues
 }
 

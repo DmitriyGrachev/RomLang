@@ -50,6 +50,57 @@ test('разбору нужна форма или причина, границы
   assert.deepEqual(explanationIssues({ explanation: 'Это наиболее подходящий ответ в такой ситуации.' }, true), ['specific'])
 })
 
+function phraseIssues(exercise: object, title = 'Приветствие') {
+  return violations([{
+    id: 'c', profile: 'phrase', title,
+    exercises: [{ id: 'e', answers: ['Bună ziua!'], explanation: 'Bună ziua подходит для встречи с соседом.', ...exercise }],
+  }])
+}
+
+test('имя из условия или аудио не заменяет форму ответа или объяснение связи', () => {
+  const generic = {
+    prompt: 'Ana: Salut! Поздоровайся.', audio: 'Ana: Salut!', answers: ['Bună ziua!'],
+    explanation: 'Ana выбирает самый подходящий ответ из списка',
+  }
+  const price = {
+    answers: ['zece lei'],
+    explanation: 'При десяти леях название валюты идёт сразу после числа',
+  }
+  for (const phrase of [true, false]) {
+    assert.deepEqual(explanationIssues(generic, phrase), ['specific'])
+    assert.deepEqual(explanationIssues(price, phrase), [])
+    assert.deepEqual(explanationIssues({ ...generic, explanation: 'Bună подходит для приветствия при встрече днём.' }, phrase), [])
+  }
+  assert.deepEqual(phraseIssues(generic), ['c|e|explanation|specific'])
+  assert.deepEqual(phraseIssues(price), [])
+})
+
+test('вежливая реплика допустима, прямое обращение на вы запрещено', () => {
+  assert.deepEqual(phraseIssues({ prompt: 'Скажи «Повторите, пожалуйста».' }), [])
+  for (const prompt of ['Повторите фразу', 'Скажите «Повторите, пожалуйста».']) {
+    assert.deepEqual(phraseIssues({ prompt }), ['c|e|prompt|address'])
+  }
+})
+
+test('ситуация в prompt ограничена 12 словами без действия, перевод проходит общие проверки', () => {
+  const prompt = 'Ты утром первый раз видишь нового соседа в подъезде своего дома после переезда. Поздоровайся.'
+  assert.deepEqual(phraseIssues({ prompt }), ['c|e|prompt|situation'])
+  assert.deepEqual(phraseIssues({ prompt: prompt.replace('утром ', '') }), [])
+  assert.deepEqual(phraseIssues({ translation: 'В этой главе /ə/.' }), [
+    'c|e|translation|boilerplate', 'c|e|translation|ipa',
+  ])
+})
+
+test('ответ цифрой разрешён только в темах чисел, времени и цен', () => {
+  const task = { prompt: 'Ответь цифрой', answers: ['3'], explanation: 'Trei означает три, поэтому подходит цифра 3.' }
+  for (const title of ['Как сказать, что ты сейчас дома', 'Множественное число', 'Настоящее время', 'Оценка']) {
+    assert.deepEqual(phraseIssues(task, title), ['c|e|prompt|digit'], title)
+  }
+  for (const title of ['Числа и количество', 'Который час?', 'Время', 'Цены', 'Сравнение цен', 'Сколько стоит хлеб?']) {
+    assert.deepEqual(phraseIssues(task, title), [], title)
+  }
+})
+
 test('старое произношение не подсказывает ответ в разговоре и наоборот', () => {
   const chapter = (id: string, word: string, answer: string, profile?: string) => ({
     ...section(id, word), level: 'A0', profile,

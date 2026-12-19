@@ -24,13 +24,31 @@ function sentences(text) {
   return text.split(/[.!?…]+/u).filter(s => words(s)).length || 1
 }
 
+const quoted = /«[^»]*»|“[^”]*”|„[^“]*“|"[^"]*"/gu
+const numericTopic = /(?<!\p{L})(?:чис(?:ло|ла|ел|лу|лом|лам|лах|лами)|врем(?:я|ени|енем)|час(?:а|ы|ов|ам|ах|ами)?|(?:цен|сумм)(?:а|ы|у|е|ой|ам|ах|ами)?|сколько стоит)(?!\p{L})/iu
+
+function allowsDigits(title = '') {
+  const grammar = /(?:множественн|единственн|настоящ|прошедш|будущ)\p{L}*\s+(?:числ|врем)\p{L}*/giu
+  return numericTopic.test(title.replace(grammar, ' '))
+}
+
+// The final sentence gives the action. Keep quoted words in the situation count.
+function promptSituation(prompt) {
+  const plain = prompt.replace(quoted, reply => reply.replace(/[.!?…]/gu, ' '))
+  const parts = plain.trim().split(/[.!?…]+\s+/u)
+  return parts.slice(0, -1).join(' ')
+}
+
 export function violations(chapters) {
   const result = []
   for (const c of chapters) {
     const phrase = c.profile === 'phrase'
     function field(id, path, text, rules = prose) {
       const flag = code => result.push([c.id, id, path, code].join('|'))
-      for (const [code, pattern] of Object.entries(rules)) if (pattern.test(text)) flag(code)
+      for (const [code, pattern] of Object.entries(rules)) {
+        const instruction = code === 'address' ? text.replace(quoted, ' ') : text
+        if (pattern.test(instruction)) flag(code)
+      }
       if ((text.match(/то есть/giu) ?? []).length > 1) flag('filler')
       if (words(text) > 14 * sentences(text)) flag('mean')
       return flag
@@ -55,12 +73,13 @@ export function violations(chapters) {
     for (const e of c.exercises ?? []) {
       const prompt = e.prompt ?? ''
       const flag = field(e.id, 'prompt', prompt, { ...prose, ...bannedTasks })
+      if (words(promptSituation(prompt)) > 12) flag('situation')
+      if (e.translation) field(e.id, 'translation', e.translation)
       for (const key of ['audio', 'choices', 'answers', 'tokens']) {
         const items = [e[key]].flat().filter(item => typeof item === 'string')
         items.forEach((text, i) => field(e.id, key + '.' + i, text))
       }
-      const numeric = /числ|врем|цен|час|сумм|сколько стоит/iu.test(c.title)
-      if (!numeric && (/цифрой|карточка №/iu.test(prompt) || /^\d+$/.test(e.answers?.[0]))) flag('digit')
+      if (!allowsDigits(c.title) && (/цифрой|карточка №/iu.test(prompt) || /^\d+$/.test(e.answers?.[0]))) flag('digit')
       for (const key of ['context', 'situation']) {
         if (!e[key]) continue
         const situation = field(e.id, key, e[key])
@@ -82,16 +101,17 @@ export function compareStyle(current, baseline) {
 }
 
 const site = dirname(dirname(fileURLToPath(import.meta.url)))
-const base = '2a77045'
+const baseCommit = '2a7704511b1026d700ca80ac3cf6ab8d441ac6f0'
+const base = baseCommit.slice(0, 7)
 function original(level) {
   const root = dirname(site).replaceAll('\\', '/')
-  return execFileSync('git', ['-c', 'safe.directory=' + root, 'show', base + ':site/content/deep/' + level + '.json'],
+  return execFileSync('git', ['-c', 'safe.directory=' + root, 'show', baseCommit + ':site/content/deep/' + level + '.json'],
     { cwd: site, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
 }
 
 const levels = ['A0', 'A1']
-function originalViolations() {
-  return violations(levels.flatMap(level => JSON.parse(original(level))))
+function originalChapters() {
+  return levels.flatMap(level => JSON.parse(original(level)))
 }
 
 async function run(args) {
@@ -103,10 +123,10 @@ async function run(args) {
   if (initial && (tighten || existsSync(file))) throw Error('Исходную линию можно создать только один раз')
   const fromBase = args.includes('--from-base')
   if (fromBase && (initial || tighten)) throw Error('--from-base только для чтения')
-  const chapters = levels.flatMap(level => {
+  const chapters = initial ? originalChapters() : levels.flatMap(level => {
     const path = join(dir, 'deep', level + '.json')
-    if (!initial && index >= 0 && !existsSync(path)) return []
-    return JSON.parse(initial ? original(level) : readFileSync(path, 'utf8'))
+    if (index >= 0 && !existsSync(path)) return []
+    return JSON.parse(readFileSync(path, 'utf8'))
   })
   if (!chapters.length) throw Error('Нет глав для проверки')
   if (!initial && index < 0) {
@@ -116,7 +136,7 @@ async function run(args) {
     }
   }
   const current = violations(chapters)
-  const baseline = initial ? current : fromBase ? originalViolations() : JSON.parse(readFileSync(file, 'utf8')).violations
+  const baseline = initial ? current : fromBase ? violations(originalChapters()) : JSON.parse(readFileSync(file, 'utf8')).violations
   const { added, kept } = compareStyle(current, baseline)
   for (const key of added) console.error('ERROR', key)
   if (added.length) process.exitCode = 1
