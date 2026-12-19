@@ -14,7 +14,8 @@
  * а две вкладки могут одновременно отметить главу прочитанной.
  */
 import {DEEP_VERSION} from './deep-grading.ts';
-import type {StudyEvidence} from './deep-types.ts';
+import {chapterProgress} from './deep-progress.ts';
+import type {DeepChapter, StudyEvidence} from './deep-types.ts';
 import {orderedOptions} from './exercise-order.ts';
 import {newLearningEvent} from './learning-event.ts';
 import {equivalentLessons, lessonEditions, stageFiveEditions, stageFourEditions} from './lesson-editions.ts';
@@ -579,7 +580,13 @@ export function finishLessonSession(scope: string | null, key: CheckpointKey, ch
 }
 
 export function lessonResults(steps: readonly LessonStep[], attempts: ReadonlyMap<string, StudyEvidence>,
-  unconfirmedAttempts: ReadonlySet<string>) {
+  unconfirmedAttempts: ReadonlySet<string>, context?: {chapter: DeepChapter; history: readonly StudyEvidence[]}) {
+  // Восстановленных квитанций может ещё не быть в снимке. Прогресс главы
+  // объединяет контакты по ID и учитывает их в порядке времени события.
+  const effective = context?.chapter.profile === 'phrase'
+    ? new Map(chapterProgress(context.chapter, [...context.history, ...attempts.values()]).attempts
+      .map(attempt => [attempt.id, attempt]))
+    : undefined;
   let firstRight = 0;
   let total = 0;
   let pending = 0;
@@ -590,7 +597,8 @@ export function lessonResults(steps: readonly LessonStep[], attempts: ReadonlyMa
       pending++;
     } else if (receipt && (receipt.status === 'correct' || needsStudyRepair(receipt))) {
       total++;
-      if (receipt.status === 'correct' && receipt.novel === true && receipt.assisted === false) firstRight++;
+      const flags = receipt.rules === 7 ? effective?.get(receipt.id) ?? receipt : receipt;
+      if (receipt.status === 'correct' && flags.novel === true && flags.assisted === false) firstRight++;
     }
   }
   return {firstRight, total, pending};
