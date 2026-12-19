@@ -1,6 +1,6 @@
 # Adaptive A1.1 content report
 
-Added `content/practice-a1.1.json` with four topic preparations for A1.01–A1.04. Each has a Russian rule explanation, translated Romanian examples, translated words and chunks, and eight new exercises: two each of choice, gap, order and read. The 32 IDs use `.e101`–`.e108` within their original lesson owner and reuse that lesson's review tags. Reading items show text; none requires audio. Contexts cover greetings and diacritics, ch/gh and who/what, `a fi` with negation and professions, and Dima's Ukrainian origin and Bucharest residence.
+Added `content/practice-a1.1.json` with four topic preparations for A1.01–A1.04. Each has a Russian rule explanation, translated Romanian examples, translated words and chunks, and eight new exercises: two each of choice, gap, order and read. The 32 IDs use `.e101`–`.e108` within their original lesson owner and reuse that lesson's review tags. Reading items show text; none requires audio. Contexts cover greetings and diacritics, ch/gh and who/what, `a fi` with negation and professions, and how to describe origin and residence in Bucharest.
 
 The bank includes 18 RU→RO recall prompts for A1.d001–d018. Nouns specify singular without article, profession nouns specify masculine where relevant, languages specify the bare form after `Vorbesc`, and `a fi` specifies the infinitive. Formula prompts distinguish greeting time, thanks and a polite request. Every entry has an explicit accepted answer and explanatory note.
 

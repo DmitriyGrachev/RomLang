@@ -1,6 +1,6 @@
 # Life/theory content contract1.4
 
-All content is original Romanian with Russian explanation/translation. Preserve all existing96lesson/960exercise IDs+answers and prior32practiceIDs. UserDima fromUkraine, livesBucharest/Militari; noTTS/audio assets. No livebusinessprices/schedules/law/medicaladvice; fictional scenarios clearly marked.
+All content is original Romanian with Russian explanation/translation. Preserve all existing96lesson/960exercise IDs+answers and prior32practiceIDs. Learner in Bucharest; noTTS/audio assets. No livebusinessprices/schedules/law/medicaladvice; fictional scenarios clearly marked.
 
 ## content/life-A1.json,life-A2.json,life-B1.json,life-B2.json
 Object {level:"A1"|"A2"|"B1"|"B2",units:LifeUnit[],theory?:TheorySupplement[],audit?:LessonAudit[]}.

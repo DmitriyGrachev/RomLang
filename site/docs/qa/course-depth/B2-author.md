@@ -1,6 +1,6 @@
 # B2 depth authoring report
 
-File: `/workspace/sites/romana-militari/content/depth-B2.json`
+File: `content/depth-B2.json`
 
 ## Scope and counts
 

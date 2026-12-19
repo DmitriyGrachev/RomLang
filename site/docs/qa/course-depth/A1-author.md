@@ -1,6 +1,6 @@
 # A1 depth author report
 
-Asset: `/workspace/sites/romana-militari/content/depth-A1.json`
+Asset: `content/depth-A1.json`
 
 ## Scope and counts
 

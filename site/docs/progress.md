@@ -14,16 +14,16 @@
 
 ## Revision 1.2 — learner feedback
 
-- Direct feedback overrides the original audio and combined-lesson decisions below: remove synthetic audio; separate theory/practice; simplify tasks; move independent production to module end; teach prerequisites and mission replies before testing; correct origin to Ukraine/Dnipro.
+- Direct feedback overrides the original audio and combined-lesson decisions below: remove synthetic audio; separate theory/practice; simplify tasks; move independent production to module end; teach prerequisites and mission replies before testing; avoid assumptions about learner origin.
 - Removed AudioButton, synthesis APIs and bundled MP3s. Converted former listening items to explicit reading without changing stable IDs. Historical adjudications and listening skill records remain unchanged.
 - Added separate theory route, explicit A1 vocabulary/chunks, translations for every phrase in all 24 missions, preparation/guided/independent dialogue stages, simplified practice and review screens, and repeat controls for finished lessons/checkpoints.
-- Browser QA: completed all eight A1.01 questions and repeated with blank answers; verified theory/practice separation, Ukraine introduction, translated guided dialogue and independent mode. Mobile 390×844 harness had no horizontal overflow, theory panels, production teasers or audio elements in practice. Preview is anonymous; authenticated production persistence was not browser-verified. No schema migration or learning-history reset.
+- Browser QA: completed all eight A1.01 questions and repeated with blank answers; verified theory/practice separation, self-introduction, translated guided dialogue and independent mode. Mobile 390×844 harness had no horizontal overflow, theory panels, production teasers or audio elements in practice. Preview is anonymous; authenticated production persistence was not browser-verified. No schema migration or learning-history reset.
 - Read-only review found and verified a fix for reopening completed exercises. Automated checks and source packaging are recorded in the publishing workflow.
 
 ## Original implementation history
 
 - 2026-10-25: user authorized site implementation; approved v1.1 and dashboard/lesson visual concepts.
-- Isolated new checkout /workspace/sites/romana-militari on build/romanian-course; no existing user code modified.
+- Isolated new checkout site/ on build/romanian-course; no existing user code modified.
 - Site registered once: appgprj_6addfd70b22c8191ac32e6e094a457dc; private owner audience.
 - Ruling: implement structured dialogues plus copy-to-ChatGPT practice; no paid runtime AI requested. Speech/writing remain explicitly self-assessed.
 - Ruling: independent level authoring is bounded content-asset work under Sites + parallel-agents guidance; owner implements/integrates app and publishes.

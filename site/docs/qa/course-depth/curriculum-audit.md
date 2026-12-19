@@ -1,6 +1,6 @@
 # Curriculum depth audit — 28 October 2026
 
-Scope: read-only review of the current course catalog, route and practice screens, `docs/romanian-site-design.md`, and `docs/briefs/course-depth-plan.md`. Learner: Ukrainian beginner in Bucharest/Militari, reading Russian and English, studying independently for 60–90 minutes on six days a week. This is a pedagogical audit, not a Romanian native-speaker edit or an assessment of the learner.
+Scope: read-only review of the current course catalog, route and practice screens, `docs/romanian-site-design.md`, and `docs/briefs/course-depth-plan.md`. Learner: beginner in Bucharest, studying independently for 60–90 minutes on six days a week. This is a pedagogical audit, not a Romanian native-speaker edit or an assessment of the learner.
 
 ## What the learner sees versus what exists
 
@@ -37,7 +37,7 @@ The largest missing specification is **what the 24 new modules teach and what ea
 ### P2 — Localize and make the map navigable
 
 9. **Show all modules per level, their four lessons, checks and dialogues**, plus true dynamic counts and a clear “you are viewing one module” label on the original six-node route. Include a next/previous sequence and direct theory/practice links. Name core lessons, optional life units, word drills and extended B2 work distinctly. Avoid counting planned or empty assets in a published overview.
-10. **Use Dima's actual context carefully.** Prioritize transport, apartment/building issues, shops, appointments, work, forms and everyday politeness in fictional Bucharest/Militari scenes. Present Russian explanation and selective RU/EN comparisons without implying Russian nationality; recognize Ukrainian as the learner's identity and optional bridge. Vary voices, interlocutors, register and conditions so dialogue isn't memorizing one script. Keep invented prices, policies and services visibly fictional.
+10. **Use everyday situations relevant to the learner.** Prioritize transport, apartment/building issues, shops, appointments, work, forms and everyday politeness in fictional Bucharest scenes. Present Russian explanation and selective RU/EN comparisons without assuming nationality. Vary voices, interlocutors, register and conditions so dialogue isn't memorizing one script. Keep invented prices, policies and services visibly fictional.
 
 ## Release claim and residual limitation
 

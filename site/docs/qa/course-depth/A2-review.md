@@ -1,6 +1,6 @@
 # Independent A2 catalog review
 
-Reviewed `/workspace/sites/romana-militari/content/depth-A2.json` directly, after the original author stopped. Scope: all 24 lesson cores, detail paragraphs, comparisons, examples, exercise keys, preparation supports and production models; 48 checkpoint items and six productive checkpoint models; 108 dictionary entries with two translated examples each; 12 mission variants, all node lines, options and translations.
+Reviewed `content/depth-A2.json` directly, after the original author stopped. Scope: all 24 lesson cores, detail paragraphs, comparisons, examples, exercise keys, preparation supports and production models; 48 checkpoint items and six productive checkpoint models; 108 dictionary entries with two translated examples each; 12 mission variants, all node lines, options and translations.
 
 ## Corrections
 

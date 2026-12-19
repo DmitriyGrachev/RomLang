@@ -23,7 +23,7 @@ Tests and report: `tests/final-review-regressions.test.ts`, `docs/briefs/text-co
 
 ## Final verification
 
-All commands ran from `/workspace/sites/romana-militari` after the final source changes; all exited 0.
+All commands ran from `site/` after the final source changes; all exited 0.
 
 | Command | Exact result summary |
 | --- | --- |

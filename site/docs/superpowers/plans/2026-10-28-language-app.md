@@ -8,7 +8,7 @@
 **Spec:** docs/superpowers/specs/2026-10-28-language-app-design.md
 
 ## Global Constraints
-Preserve IDs/schema/events/history/courseVersion1.2.0; no audio; separate theory; module-only production; Ukraine; owner-private same Site. Do not modify source identity/credentials. No new dependencies. Root handles Site operations/integration/publication.
+Preserve IDs/schema/events/history/courseVersion1.2.0; no audio; separate theory; module-only production; Bucharest; owner-private same Site. Do not modify source identity/credentials. No new dependencies. Root handles Site operations/integration/publication.
 
 ## Review Focus
 - Today's duplicate retries count once per question, local calendar dates.

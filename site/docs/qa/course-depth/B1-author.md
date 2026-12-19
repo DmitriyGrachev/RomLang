@@ -1,6 +1,6 @@
 # B1 depth authoring report
 
-- Asset: `/workspace/sites/romana-militari/content/depth-B1.json` (787,800 bytes, generated atomically).
+- Asset: `content/depth-B1.json` (787,800 bytes, generated atomically).
 - Six new modules B1.7–B1.12, 24 lessons B1.25–B1.48, six cumulative checkpoints (eight items each), and six missions (two variants each, four dialogue nodes per variant with a genuine repair branch). The successful path has three turns.
 - 288 lesson items (12 per lesson across choice, gap, order and reading) plus 48 checkpoint items; 108 dictionary entries (18 per module), each with forms, marked stress, productive phrase and two translated contextual examples.
 - Each lesson has four distinct theory paragraphs, four translated examples, four sheet rows and three sheet notes. Russian theory including core, detail and comparison: 262–323 words. Original Romanian lesson readings: 112–132 words by lexical-token count, each with three comprehension questions. Lesson writing models: 112–128 space-separated Romanian words, coherent narrative models. Checkpoint writing models: 106–108 words against 100–130-word prompts.

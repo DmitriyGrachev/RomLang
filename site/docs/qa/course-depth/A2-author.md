@@ -1,6 +1,6 @@
 # A2 depth author report
 
-- Deliverable: `/workspace/sites/romana-militari/content/depth-A2.json` only. Existing A2.01–A2.24 and their IDs were not edited.
+- Deliverable: `content/depth-A2.json` only. Existing A2.01–A2.24 and their IDs were not edited.
 - Added modules A2.7–A2.12, 24 lessons A2.25–A2.48, 288 lesson items (120 choice, 48 gap, 48 order, 72 reading), six checkpoints with 48 new items, six missions with two variants each, 108 dictionary entries, 24 lesson teaching supports and six mission supports.
 - Each lesson has six authored Russian detail paragraphs plus core and comparison; measured 227–313 Cyrillic words across those fields. Reading passages measure 72–89 whitespace-separated Romanian words. Sheet has four bilingual rows and three notes. Each mission variant has a three-turn success route and a repair branch; all node and option utterances are translated in missionTeaching.
 - Checkpoints use six newly authored module-wide reading scenarios and independent choice, gap, and order cases. Models were authored as connected lesson and checkpoint narratives; free production remains checklist based.

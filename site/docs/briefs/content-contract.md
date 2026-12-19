@@ -1,5 +1,5 @@
 # Romanian course content contract
-Work only in the assigned content/LEVEL.json. Original author course, Russian interface, learner RU/EN in Bucharest/Militari, beginner progressing A1–B2. Read docs/romanian-curriculum.json for exact lesson IDs/titles (never change IDs). Use all 24 lessons and six modules of your level.
+Work only in the assigned content/LEVEL.json. Original author course, Russian interface, learner in Bucharest, beginner progressing A1–B2. Read docs/romanian-curriculum.json for exact lesson IDs/titles (never change IDs). Use all 24 lessons and six modules of your level.
 
 JSON root: {"level":"A1","lessons":[],"dictionary":[],"checkpoints":[],"missions":[]}.
 Lesson schema:
@@ -14,6 +14,6 @@ Checkpoint each module {"id":"CHECK.A1.1","moduleId":"A1.1","exercises":[same sc
 
 Mission each module {"id":"MISSION.A1.1","moduleId":"A1.1","title":"...","variants":[{"setting":"...","goal":"...","nodes":[{"id":"start","speaker":"...","ro":"spoken interlocutor line","ru":"translation initially hidden","options":[{"text":"Romanian user response","next":"node2","feedback":"Russian consequence","good":true},{"text":"plausible response","next":"repair","feedback":"consequence","good":false}]},{"id":"repair",...},{"id":"node2",...,"options":[{"text":"...","next":"done","feedback":"...","good":true}]}]} x2+]}. next='done' ends. Branches must differ and always terminate after a bounded number of steps; repair should lead onward, not loop. New variant must change information/condition, not just name.
 
-No unverified service prices, medical/legal guidance, fake exact transport facts. Situations nearby: neighbour, cafe, shop, appointment, renting, work. Do not overuse Dima. Avoid false morphology explanations, mechanical English tense mapping, and infantilizing copy. Refer to official UBB minimal Romanian A1–B2 and CEFR sources in docs if needed. Do not open reserved ILR tests/audio.
+No unverified service prices, medical/legal guidance, fake exact transport facts. Situations nearby: neighbour, cafe, shop, appointment, renting, work. Vary character names. Avoid false morphology explanations, mechanical English tense mapping, and infantilizing copy. Refer to official UBB minimal Romanian A1–B2 and CEFR sources in docs if needed. Do not open reserved ILR tests/audio.
 
 Deliver JSON only in assigned file, validate with python json.tool. No source code, no git commits, no subagents. Return only counts + any editorial concern. Owner handles schema integration, media, site and publication.

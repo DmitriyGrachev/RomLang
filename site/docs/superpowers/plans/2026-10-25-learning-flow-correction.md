@@ -2,8 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Address Dima's four concrete usability/content failures in the existing private site.
-**Architecture:** Keep Vinext/D1/stableIDs. Separate theory page from practice page. Remove synthesized audio entirely; convert its comprehension items to explicitly labelled reading. Move productive speaking/writing to module checkpoint only. Add explicit vocabulary and guided mission preparation before simulation; personalize origins to Ukraine.
+**Goal:** Address the learner's four concrete usability/content failures in the existing private site.
+**Architecture:** Keep Vinext/D1/stableIDs. Separate theory page from practice page. Remove synthesized audio entirely; convert its comprehension items to explicitly labelled reading. Move productive speaking/writing to module checkpoint only. Add explicit vocabulary and guided mission preparation before simulation; avoid assumptions about learner origin.
 **Spec:** User feedback in current turn; docs/briefs/a1-scaffolding.md.
 
 ## Global Constraints
@@ -13,7 +13,7 @@
 - Theory has meaning/form/examples, explicit lexical support, then a clear practice link.
 - Independent production appears once at end of module (checkpoint), not each exercise or lesson.
 - New mission vocabulary is taught with translations and a guided rehearsal; simulated conversations follow preparation.
-- Dima is from Ukraine, not Russia. Existing valid progress remains accessible.
+- Do not infer learner nationality from language. Existing valid progress remains accessible.
 
 ## Review Focus
 - Old lesson cursors beyond8 must render a finished exercise screen rather than crash.
@@ -25,7 +25,7 @@
 ### Task1 Content support and model changes
 - [ ] Write regression tests for lesson/checkpoint completion distinction and pre-existing history; observe RED.
 - [ ] Add reading content type, remove TTS files/control/integration, keep attemptIDs and stored outcomes; add lexical support.
-- [ ] Author A1 support assets via bounded independent content task; personalize Ukraine; validate references/coverage.
+- [ ] Author A1 support assets via bounded independent content task; check learner context; validate references/coverage.
 
 ### Task2 Separate clean lesson flows
 - [ ] TheoryView and single-column practice; move production to module checkpoint component.

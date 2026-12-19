@@ -18,6 +18,6 @@
 
 ## Structural verification and limits
 
-Each file parses with four units, 64 unique anchored items (four choice, four gap, four order, four read per unit), seven theory supplements, and 24 audits. Passage lengths and preparation/supplement counts satisfy the contract. Answer positions vary. The scenarios are fictional and keep Dima from Ukraine and living in Bucharest/Militari; A2 health practices reporting and scheduling without diagnosing or treating symptoms, and the invented shop policy is not framed as law. No audio/TTS or automatic spoken-language assessment is claimed.
+Each file parses with four units, 64 unique anchored items (four choice, four gap, four order, four read per unit), seven theory supplements, and 24 audits. Passage lengths and preparation/supplement counts satisfy the contract. Answer positions vary. The scenarios are fictional and set in Bucharest; A2 health practices reporting and scheduling without diagnosing or treating symptoms, and the invented shop policy is not framed as law. No audio/TTS or automatic spoken-language assessment is claimed.
 
 `node scripts/validate-life.mjs` passed during this review: 16 life units and 46 supplements across levels, with no A1/A2 lexical-surface exceptions. Its checks cannot establish idiomatic Romanian, teaching novelty, or rendered UI ordering. The last two paragraph edits were checked directly in the files at the hashes above; their content does not change scored answers.

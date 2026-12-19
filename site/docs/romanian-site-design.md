@@ -6,7 +6,7 @@ Current UI design (2026-10-28): `docs/superpowers/specs/2026-10-28-language-app-
 
 ## Current revision 1.2 — direct learner feedback, 2026-10-25
 
-This section supersedes the original proposal below wherever they conflict. The learner is Dima, from Ukraine (Dnipro), and lives in Bucharest/Militari. Russian is a known language, not his country of origin.
+This section supersedes the original proposal below wherever they conflict. The learner lives in Bucharest. Do not infer nationality from language.
 
 Remove all synthetic audio, playback controls and bundled recordings. Former listening questions are explicitly reading questions; retain historical listening scores as historical records. Natural listening and conversational practice require real speech outside these text exercises. Do not claim the Site alone assesses listening or pronunciation.
 
@@ -20,7 +20,7 @@ Status: user approved curriculum v1.1, the dashboard/lesson visual concepts and 
 
 ## Intent and confirmed requirements
 
-Dima knows Russian and English and is a Romanian beginner living in Bucharest/Militari. He wants Romanian A1–B2 with a grammatical foundation, spontaneous communication, and the ability to continue learning independently. He has 60–90 minutes per day, six days per week. He specifically chooses a hosted website, prioritizes interactive practice, requests light game elements, and finds existing apps insufficient in theory and control of pace. He explicitly requests a dictionary and visual cheat sheets covering the theory and available for repeated reference.
+The learner is a Romanian beginner living in Bucharest. He wants Romanian A1–B2 with a grammatical foundation, spontaneous communication, and the ability to continue learning independently. He has 60–90 minutes per day, six days per week. He specifically chooses a hosted website, prioritizes interactive practice, requests light game elements, and finds existing apps insufficient in theory and control of pace. He explicitly requests a dictionary and visual cheat sheets covering the theory and available for repeated reference.
 
 ## Approaches
 

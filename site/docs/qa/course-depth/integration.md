@@ -1,6 +1,6 @@
 # Course depth integration
 
-Working tree: `/workspace/sites/romana-militari`, existing `build/romanian-course` branch. No commits, pushes, publication, database/authentication changes or dependency changes.
+Working tree: `site/`, existing `build/romanian-course` branch. No commits, pushes, publication, database/authentication changes or dependency changes.
 
 ## Engineering changes
 
