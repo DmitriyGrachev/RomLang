@@ -153,7 +153,9 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
    const current=currentPracticeRevision(chapter);
    // Saved events already carry courseVersion. Older exports and offline queues
    // predate practiceRevision and must retain the series originally answered.
-   const revision=p.practiceRevision??(p.courseVersion===undefined&&!publishedImport?current:1);
+   // A few v17 chapters already contained second-series exercises. A
+   // missing stamp cannot put those answers into a series before they existed.
+   const revision=p.practiceRevision??(publishedImport?(exercise.practiceRevision??1):p.courseVersion===undefined?current:1);
    if(typeof revision!=='number'||!Number.isInteger(revision)||revision<1)throw new Error('Некорректная версия тренировки');
    if(revision>current)throw contentError(exercise.id,'Некорректная версия тренировки');
    if(revision<(exercise.practiceRevision??1))throw contentError(exercise.id,'Некорректная версия тренировки','constraint');

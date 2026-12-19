@@ -114,6 +114,20 @@ test('a queued answer without Romanian marks stays assisted on delivery and repl
   }
 });
 
+test('v17 already contains second-revision practice in G.A1.06 even when the imported answer has no stamp', () => {
+  for (const source of [catalog, serverCatalog()]) {
+    const event: LearningEvent = {id: 'plant', type: 'study', at: '2026-12-01T10:00:00Z',
+      payload: {action: 'attempt', chapterId: 'G.A1.06', exerciseId: 'G.A1.06.practice.planta-bunicii', answer: 'o plantă, planta'}};
+    const imported = validateEvent(event, source, emptySnapshot(), 'import');
+    assert.equal(imported.payload.practiceRevision, 2);
+    assert.equal(imported.payload.schedulePolicy, 4);
+    assert.equal(imported.payload.status, 'correct');
+    assert.deepEqual(validateEvent(imported, source, emptySnapshot(), 'import').payload, imported.payload);
+    event.payload.practiceRevision = 1;
+    assert.throws(() => validateEvent(event, source, emptySnapshot(), 'import'), /версия тренировки/);
+  }
+});
+
 test('trusted attempts keep their grade and canonical while imports recheck the original key', () => {
   const id = 'G.A0.02.retention.02';
   const chapter = catalog.studyChapters.get('G.A0.02')!;
