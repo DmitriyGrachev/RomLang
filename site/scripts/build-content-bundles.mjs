@@ -46,6 +46,14 @@ function exerciseMembership({id, objectiveId, familyId, mode, practiceRevision, 
   return {id, objectiveId, familyId, mode, practiceRevision, sinceSchedulePolicy};
 }
 
+export function gradingExerciseKey(item) {
+  const {answers, kind, caseSensitive, punctuationSensitive, acceptMissingMarks} = item;
+  return {
+    ...exerciseMembership(item), answers, kind, caseSensitive, punctuationSensitive,
+    ...(acceptMissingMarks === undefined ? {} : {acceptMissingMarks}),
+  };
+}
+
 export function gradingCatalog() {
   const rubricKeys = rubric => rubric.map(({key}) => ({key}));
   const listeningKeys = questions => questions.map(({answers, frames}) => ({answers, frames}));
@@ -54,10 +62,7 @@ export function gradingCatalog() {
     return [id, {
       id,
       editionIndex: chapter.editionIndex,
-      exercises: exercises.map(item => {
-        const {answers, kind, caseSensitive, punctuationSensitive} = item;
-        return {...exerciseMembership(item), answers, kind, caseSensitive, punctuationSensitive};
-      }),
+      exercises: exercises.map(gradingExerciseKey),
       objectives: objectives.map(({id, skill}) => ({id, skill})),
       listening: {
         questions: listeningKeys(listening.questions),

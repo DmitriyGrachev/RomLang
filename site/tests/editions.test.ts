@@ -74,12 +74,12 @@ for (const [revision, rules] of [['6476988', undefined], ['fb2326e', 4]] as cons
           const receipt = {chapterId: raw.id, exerciseId: id, rules, answer: previous.answers[0]} as StudyEvidence;
           const {exercise} = attemptReview(item, receipt, editions);
           for (const field of ['prompt', 'context', 'choices', 'translation', 'answers', 'kind', 'caseSensitive',
-            'punctuationSensitive', 'explanation', 'hint'] as const) {
+            'punctuationSensitive', 'acceptMissingMarks', 'explanation', 'hint'] as const) {
             assert.deepEqual(exercise[field], previous[field], id + ' ' + field);
           }
           const serverKey = importAnswerKey(server, server.exercises.find(e => e.id === id)!, rules);
           assert.ok(serverKey, id);
-          for (const field of ['answers', 'kind', 'caseSensitive', 'punctuationSensitive'] as const) {
+          for (const field of ['answers', 'kind', 'caseSensitive', 'punctuationSensitive', 'acceptMissingMarks'] as const) {
             assert.deepEqual(serverKey[field], previous[field], id + ' ' + field);
           }
           if (previous.kind === 'explain') {
@@ -153,7 +153,7 @@ test('A1.22 keeps the published Ana question, base gap and current gap separate 
     assert.deepEqual(base.result, {status: 'correct', canonical: 'Îmi'});
     assert.equal(check('Ana', rules).result.status, 'incorrect');
   }
-  for (const rules of [5, 6]) assert.equal(check('Îmi', rules).exercise, exercise);
+  for (const rules of [5, 6, GRADING_RULES]) assert.equal(check('Îmi', rules).exercise, exercise);
 });
 
 test('import cannot earn control or retention credit for carte under any edition', async () => {

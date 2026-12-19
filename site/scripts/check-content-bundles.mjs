@@ -49,6 +49,12 @@ function verifyHash(files) {
 
 const serialized = value => JSON.parse(JSON.stringify(value));
 
+function answerKey(item) {
+  if (!item || item === 'published') return item;
+  const {answers, kind, caseSensitive, punctuationSensitive, acceptMissingMarks} = item;
+  return {answers, kind, caseSensitive, punctuationSensitive, acceptMissingMarks};
+}
+
 function verifyPath(items) {
   const route = items.get('route.json');
   const today = items.get('today.json');
@@ -187,14 +193,9 @@ try {
   for (const {chapter, editions: part} of items.values()) {
     if (!part || !chapter) continue;
     const gradingIndex = {};
-    const key = item => {
-      if (!item || item === 'published') return item;
-      const {answers, kind, caseSensitive, punctuationSensitive} = item;
-      return {answers, kind, caseSensitive, punctuationSensitive};
-    };
     for (const [id, entry] of Object.entries(part.exercises)) {
       assert(chapter.exercises.some(item => item.id === id), id);
-      gradingIndex[id] = {published: key(entry.published), base: key(entry.base)};
+      gradingIndex[id] = {published: answerKey(entry.published), base: answerKey(entry.base)};
     }
     for (const [id, entry] of Object.entries(part.productive)) {
       assert(id.startsWith(chapter.id + '.'), id);
@@ -229,6 +230,12 @@ try {
   const serverOutput = new URL('../.generated/server/grading-catalog.json', import.meta.url);
   assert(!files.has('grading-catalog.json'), 'Public content includes the server grading catalog');
   const serverBytes = readFileSync(serverOutput, 'utf8');
+  for (const [id, chapter] of JSON.parse(serverBytes).studyChapters) {
+    const keys = new Map(chapter.exercises.map(item => [item.id, answerKey(item)]));
+    for (const item of catalog.studyChapters.get(id).exercises) {
+      assert.deepStrictEqual(keys.get(item.id), answerKey(item), item.id);
+    }
+  }
   assert.equal(serverBytes, JSON.stringify(gradingCatalog()) + '\n',
     'Generated server grading catalog differs from its source projection');
   console.log(`Verified ${files.size} files, SHA-256, deterministic output and server catalog bytes.`);

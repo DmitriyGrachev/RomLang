@@ -53,6 +53,24 @@ for (const [name, answer, answers, status, flags] of cases) {
   });
 }
 
+test('only omitted marks are optional on flagged written answers, after exact matches', () => {
+  const key: GradingItem = {kind: 'transform', answers: ['Unde e gara?', 'Unde e stația?'], acceptMissingMarks: true};
+  for (const answer of ['Unde e statia?', '  UNDE  E STAȚIA ', 'Unde e staţia?']) {
+    assert.deepEqual(gradeDeepAnswer(answer, key), {status: 'correct', canonical: 'Unde e stația?'});
+  }
+  assert.deepEqual(gradeDeepAnswer('fată', {...key, answers: ['față', 'fată']}), {status: 'correct', canonical: 'fată'});
+  const strict = {...key, answers: ['Îmi dați o pâine?'], caseSensitive: true, punctuationSensitive: true};
+  for (const answer of ['Imi dati o paine?', 'Îmi dati o pâine?']) {
+    assert.deepEqual(gradeDeepAnswer(answer, strict), {status: 'correct', canonical: strict.answers[0]});
+  }
+  for (const answer of ['Îmi dați o păine?', 'Imi dati o pain?', 'imi dati o paine?', 'Imi dati o paine.', '']) {
+    assert.equal(gradeDeepAnswer(answer, strict).status, 'incorrect', answer);
+  }
+  assert.equal(gradeDeepAnswer('Unde e statia?', {...key, kind: 'choice'}).status, 'incorrect');
+  assert.equal(gradeDeepAnswer('Unde e statia?', {...key, kind: 'explain'}).status, 'pending');
+  assert.equal(gradeDeepAnswer('Unde e statia?', {...key, acceptMissingMarks: false}).status, 'spelling');
+});
+
 test('the Ștefan retention exercise checks capitalization throughout the answer', () => {
   const exercise = deepExerciseMap.get('G.A0.02.retention.02');
   assert.ok(exercise);

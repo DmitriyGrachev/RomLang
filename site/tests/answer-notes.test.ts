@@ -99,7 +99,10 @@ test('missing marks require a saved matching spelling variant, never a guess abo
 test('no diagnoses before a receipt, on stale grades, conflicting identifiers or free self-evaluation', () => {
   const {chapter, item} = bank.get(first)!;
   const evidence = attempt(first, 'este');
-  assert.ok(answerNote(chapter, item, {...evidence, rules: 5}));
+  for (const rules of [5, 6, GRADING_RULES]) {
+    assert.ok(answerNote(chapter, item, {...evidence, rules}));
+    assert.equal(answerNote(chapter, item, {...evidence, rules, canonical: 'eram'}), undefined);
+  }
   assert.equal(answerNote(chapter, item), undefined);
   assert.equal(answerNote(chapter, {...item, answers: ['altceva']}, evidence), undefined);
   assert.equal(answerNote(chapter, {...item, kind: 'explain'}, evidence), undefined);

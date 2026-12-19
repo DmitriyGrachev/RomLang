@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {catalog} from '../lib/course/data.ts';
+import {DEEP_VERSION, studyAnswerFeedback} from '../lib/course/deep-grading.ts';
+import type {DeepExercise} from '../lib/course/deep-types.ts';
+import {attemptReview} from '../lib/course/editions.ts';
+import {GRADING_RULES} from '../lib/course/grading-rules.ts';
+import {emptySnapshot, reduceEvents, validateEvent} from '../lib/course/record-engine.ts';
+import {serverCatalog} from '../lib/course/server-catalog.ts';
+import type {LearningEvent} from '../lib/course/types.ts';
+import {gradingExerciseKey} from '../scripts/build-content-bundles.mjs';
+
+const chapterId = 'G.A0.09';
+const answer = 'As dori o paine.';
+const canonical = 'Aș dori o pâine.';
+
+function phrase(mode: DeepExercise['mode']): DeepExercise {
+  return {
+    id: chapterId + '.' + mode + '.01', objectiveId: chapterId + '.o1', familyId: 'bread',
+    kind: 'transform', mode, prompt: 'Попроси хлеб.', answers: ['O pâine, vă rog.', canonical],
+    explanation: 'Вежливая просьба.', hint: 'Начни с Aș.', acceptMissingMarks: true,
+  };
+}
+
+function attempt(item: DeepExercise, fields: LearningEvent['payload']): LearningEvent {
+  return {
+    id: 'bread', type: 'study', at: '2026-12-12T12:00:00.000Z',
+    payload: {action: 'attempt', chapterId, exerciseId: item.id, answer, ...fields},
+  };
+}
+
+function sources(item: DeepExercise) {
+  const chapter = {
+    ...catalog.studyChapters.get('G.A0.01')!, id: chapterId,
+    objectives: [{id: item.objectiveId, skill: 'grammar' as const}], exercises: [item],
+    editionIndex: {[item.id]: {published: null, base: null}},
+  };
+  const compact = {...chapter, exercises: [JSON.parse(JSON.stringify(gradingExerciseKey(item)))]};
+  return [
+    {...catalog, studyChapters: new Map([[chapterId, chapter]])},
+    {...serverCatalog(), studyChapters: new Map([[chapterId, compact]])},
+  ];
+}
+
+test('a compact answer key preserves the explicit flag and leaves older keys untouched', () => {
+  const {acceptMissingMarks, ...old} = phrase('practice');
+  assert.equal(Object.hasOwn(gradingExerciseKey(old), 'acceptMissingMarks'), false);
+  for (const flag of [acceptMissingMarks, false]) {
+    assert.equal(gradingExerciseKey({...old, acceptMissingMarks: flag}).acceptMissingMarks, flag);
+  }
+});
+
+test('live, queued and imported attempts use the catalog flag and return the matched spelling', () => {
+  assert.equal(GRADING_RULES, 7);
+  for (const mode of ['practice', 'control', 'retention'] as const) {
+    const item = phrase(mode);
+    for (const source of sources(item)) {
+      for (const context of [false, 'receipt', 'import'] as const) {
+        const input = attempt(item, {
+          rules: context === 'import' ? 7 : 5, status: 'incorrect', canonical: 'forged', acceptMissingMarks: false,
+        });
+        const saved = validateEvent(input, source, emptySnapshot(), context);
+        assert.equal(saved.payload.rules, 7);
+        assert.equal(saved.payload.mode, mode);
+        assert.equal(saved.payload.status, 'correct');
+        assert.equal(saved.payload.canonical, canonical);
+        assert.equal(Object.hasOwn(saved.payload, 'acceptMissingMarks'), false);
+        const [receipt] = reduceEvents([saved], source).study;
+        assert.equal(receipt.answer, answer);
+        assert.deepEqual(studyAnswerFeedback(answer, item, receipt), {status: 'correct', canonical});
+        const wrong = attempt(item, {rules: 7, answer: 'Aș dori o păine.', status: 'correct', canonical});
+        const rejected = validateEvent(wrong, source, emptySnapshot(), context);
+        assert.equal(rejected.payload.status, 'incorrect');
+        assert.equal(Object.hasOwn(rejected.payload, 'canonical'), false);
+      }
+      const stale = attempt(item, {rules: 7, chapterVersion: '1.0.0', status: 'correct', canonical});
+      const pending = validateEvent(stale, source, emptySnapshot(), 'import');
+      assert.equal(pending.payload.status, 'pending');
+      assert.equal(Object.hasOwn(pending.payload, 'canonical'), false);
+      for (const rules of [undefined, 4]) {
+        const early = attempt(item, {rules, status: 'correct', canonical});
+        const saved = validateEvent(early, source, emptySnapshot(), 'import');
+        assert.equal(saved.payload.status, 'pending');
+        assert.equal(Object.hasOwn(saved.payload, 'canonical'), false);
+        assert.equal(Object.hasOwn(saved.payload, 'rules'), rules !== undefined);
+      }
+    }
+  }
+});
+
+test('trusted attempts keep their grade and canonical while imports recheck the original key', () => {
+  const id = 'G.A0.02.retention.02';
+  const chapter = catalog.studyChapters.get('G.A0.02')!;
+  const item = chapter.exercises.find(exercise => exercise.id === id)!;
+  for (const source of [catalog, serverCatalog()]) {
+    for (const rules of [undefined, 5, 6, 7]) {
+      const event = attempt(item, {
+        chapterId: chapter.id, chapterVersion: DEEP_VERSION, answer: 'Buna, Stefan!',
+        ...(rules === undefined ? {} : {rules}), status: 'correct', canonical: 'stored', acceptMissingMarks: true,
+      });
+      const replay = validateEvent(event, source, emptySnapshot(), true);
+      const [stored] = reduceEvents([replay], source).study;
+      assert.deepEqual(studyAnswerFeedback(stored.answer!, item, stored), {status: 'correct', canonical: 'stored'});
+      assert.equal(stored.rules, rules);
+      const imported = validateEvent(event, source, emptySnapshot(), 'import');
+      assert.equal(imported.payload.rules, rules);
+      assert.equal(Object.hasOwn(imported.payload, 'rules'), rules !== undefined);
+      assert.equal(imported.payload.status, 'spelling');
+      assert.equal(imported.payload.canonical, 'Bună, Ștefan!');
+      assert.equal(Object.hasOwn(imported.payload, 'acceptMissingMarks'), false);
+    }
+  }
+});
+
+test('the current flag cannot leak into a previous edition', () => {
+  const item = phrase('practice');
+  const {acceptMissingMarks, ...published} = item;
+  const editions = {exercises: {[item.id]: {published}}, productive: {}};
+  const [receipt] = reduceEvents([attempt(item, {status: 'spelling', canonical})], catalog).study;
+  const review = attemptReview(item, receipt, editions);
+  assert.equal(Object.hasOwn(review.exercise, 'acceptMissingMarks'), false);
+  assert.equal(item.acceptMissingMarks, acceptMissingMarks);
+  assert.deepEqual(review.result, {status: 'spelling', canonical});
+});
