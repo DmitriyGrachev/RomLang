@@ -1,0 +1,252 @@
+import {
+  audioMime, audioRoot, clipUrl, courseSpeech, isReadyClip, lookupKey, normalizeSpeech, paceRate,
+  type CourseCue, type ReadyClip,
+} from "./audio-manifest.ts";
+
+const missingVoice = "Румынский голос недоступен. Открой курс в Edge или добавь голос Andrei в Windows в параметрах речи и перезапусти браузер.";
+const retry = "Браузер заблокировал звук. Нажми «Послушать» ещё раз.";
+const interrupted = "Звук прервался. Повтори реплику.";
+const unsuitable = "Для этого фрагмента нет образца произношения.";
+
+export const isRomanian = ({ lang }: { lang: string }) => /^ro(?:[-_]|$)/i.test(lang);
+
+let preferred = "";
+export function preferVoice(uri: string) {
+  preferred = uri;
+}
+
+export function selectVoice(voices: readonly SpeechSynthesisVoice[]) {
+  const ro = voices.filter(isRomanian);
+  return ro.find(v => v.voiceURI === preferred) ?? ro.find(v => /^ro[-_]RO$/i.test(v.lang)) ?? ro[0];
+}
+
+function waitForVoice(synth: SpeechSynthesis, signal: AbortSignal) {
+  const current = selectVoice(synth.getVoices());
+  if (current) return Promise.resolve(current);
+  return new Promise<SpeechSynthesisVoice | undefined>(resolve => {
+    const finish = () => {
+      clearTimeout(timer);
+      synth.removeEventListener("voiceschanged", changed);
+      signal.removeEventListener("abort", finish);
+      resolve(signal.aborted ? undefined : selectVoice(synth.getVoices()));
+    };
+    const changed = () => { if (selectVoice(synth.getVoices())) finish(); };
+    const timer = setTimeout(finish, 2000);
+    signal.addEventListener("abort", finish, { once: true });
+    synth.addEventListener("voiceschanged", changed);
+    changed();
+  });
+}
+
+async function digest(bytes: ArrayBuffer) {
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return Array.from(hash, b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function readStatic(url: string, signal: AbortSignal) {
+  const response = await fetch(url, {
+    signal: AbortSignal.any([signal, AbortSignal.timeout(6000)]),
+    mode: "same-origin", redirect: "error",
+  });
+  if (!response.ok) throw new Error("Нет файла");
+  return response;
+}
+
+type Prepared = { clip: ReadyClip; data: Blob };
+let prefixes: string[] | undefined;
+
+async function prepare(cue: CourseCue, signal: AbortSignal): Promise<Prepared | undefined> {
+  try {
+    if (!new Audio().canPlayType('audio/ogg; codecs="opus"')) return;
+    if (!prefixes) {
+      const index = await (await readStatic(audioRoot + "/index.json", signal)).json() as { shards?: string[] };
+      if (!Array.isArray(index.shards)) return;
+      prefixes = index.shards;
+    }
+    if (!prefixes.length) return;
+    const hash = await digest(new TextEncoder().encode(normalizeSpeech(cue.text)).buffer);
+    const prefix = hash.slice(0, 2);
+    if (!prefixes.includes(prefix)) return;
+    const responseIndex = await readStatic(audioRoot + "/index/" + prefix + ".json", signal);
+    const shard = await responseIndex.json() as Record<string, ReadyClip>;
+    const clip = shard[lookupKey(hash, cue.pace)];
+    if (!isReadyClip(clip)) return;
+    const response = await readStatic(clipUrl(clip.key), signal);
+    if (response.headers.get("content-type")?.split(";")[0] !== audioMime) return;
+    const bytes = await response.arrayBuffer();
+    if (bytes.byteLength !== clip.bytes || await digest(bytes) !== clip.fileSha256) return;
+    return { clip, data: new Blob([bytes], { type: audioMime }) };
+  } catch {
+    // Даже при недоступности статики можно слушать голос браузера.
+    return;
+  }
+}
+
+type PlayOptions = {
+  cues: CourseCue[];
+  rate: number;
+  onPlay?: () => boolean | void;
+  onSource: (source: string) => void;
+  onFallback: (message: string, index: number) => void;
+  onComplete?: () => void;
+  onStop?: () => void;
+  from?: number;
+};
+
+type Attempt = {
+  signal: AbortSignal;
+  start: (source: string) => void;
+  rate: number;
+};
+
+function playFile({ clip, data }: Prepared, { signal, start, rate }: Attempt) {
+  const audio = new Audio();
+  const url = URL.createObjectURL(data);
+  return new Promise<boolean>((resolve, reject) => {
+    let started = false;
+    function finish(reason?: string) {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", cancel);
+      audio.onended = audio.onerror = audio.onplaying = null;
+      audio.pause();
+      URL.revokeObjectURL(url);
+      if (reason) reject(reason);
+      else resolve(started && !signal.aborted);
+    }
+    const cancel = () => finish();
+    const failed = () => finish(started ? interrupted : undefined);
+    let timer = setTimeout(failed, 5000);
+    signal.addEventListener("abort", cancel, { once: true });
+    audio.onplaying = () => {
+      if (started) return;
+      started = true;
+      clearTimeout(timer);
+      timer = setTimeout(failed, clip.durationMs / rate + 10000);
+      start("Файл · " + clip.voice);
+    };
+    audio.onended = cancel;
+    audio.onerror = failed;
+    try {
+      audio.src = url;
+      audio.preservesPitch = true;
+      audio.playbackRate = rate;
+      audio.play().catch(error => {
+        if (error?.name === "NotAllowedError") finish(retry);
+        else failed();
+      });
+    } catch {
+      failed();
+    }
+  });
+}
+
+function speakSentence(text: string, voice: SpeechSynthesisVoice, { signal, start, rate }: Attempt) {
+  return new Promise<void>((resolve, reject) => {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = voice.lang;
+    utterance.voice = voice;
+    utterance.rate = rate;
+    let started = false;
+    function finish(reason?: string) {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", cancel);
+      utterance.onend = utterance.onerror = utterance.onstart = null;
+      if (reason) reject(reason);
+      else resolve();
+    }
+    const cancel = () => {
+      finish();
+      window.speechSynthesis.cancel();
+    };
+    const timer = setTimeout(() => {
+      finish(started ? interrupted : missingVoice);
+      window.speechSynthesis.cancel();
+    }, 12000 + text.length * 250 / rate);
+    signal.addEventListener("abort", cancel, { once: true });
+    utterance.onstart = () => {
+      started = true;
+      start("Браузер · " + voice.name + " · " + voice.lang + (voice.localService ? " · локально" : " · онлайн"));
+    };
+    utterance.onend = () => finish();
+    utterance.onerror = e => finish(e.error === "not-allowed" ? retry : started ? interrupted : missingVoice);
+    try {
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      finish(missingVoice);
+    }
+  });
+}
+
+async function browserVoice(signal: AbortSignal) {
+  const synth = window.speechSynthesis;
+  const voice = synth && await waitForVoice(synth, signal);
+  if (!voice) throw missingVoice;
+  return voice;
+}
+
+async function speakCue(cue: CourseCue, attempt: Attempt, voice: SpeechSynthesisVoice) {
+  const rate = attempt.rate * paceRate(cue.pace);
+  for (const sentence of cue.text.split(/(?<=[.!?])\s+/u)) {
+    if (attempt.signal.aborted) return;
+    await speakSentence(sentence, voice, { ...attempt, rate });
+  }
+}
+
+let active: AbortController | undefined;
+export function stopCourseAudio() {
+  active?.abort();
+}
+
+// Один владелец звука для всех экранов. Очистка старой кнопки не остановит новую.
+export function playCourseAudio(options: PlayOptions) {
+  stopCourseAudio();
+  const controller = new AbortController();
+  const { signal } = controller;
+  active = controller;
+  const cancel = () => controller.abort();
+  signal.addEventListener("abort", () => {
+    if (active === controller) active = undefined;
+    window.removeEventListener("pagehide", cancel);
+    options.onStop?.();
+  }, { once: true });
+  window.addEventListener("pagehide", cancel);
+
+  async function run() {
+    let index = options.from ?? 0;
+    try {
+      const cues = options.cues;
+      if (signal.aborted) return;
+      if (!cues[index] || cues.some(cue => !courseSpeech(cue.text))) throw unsuitable;
+      let next: ReturnType<typeof prepare> | undefined;
+      for (; index < cues.length; index++) {
+        const cue = cues[index];
+        const file = await (next ?? prepare(cue, signal));
+        if (signal.aborted) return;
+        const voice = file ? undefined : await browserVoice(signal);
+        if (signal.aborted) return;
+        if (index === (options.from ?? 0) && options.onPlay?.() === false) return;
+        if (signal.aborted) return;
+        next = undefined;
+        const start = (source: string) => {
+          if (signal.aborted) return;
+          const speed = String(options.rate).replace(".", ",") + "×";
+          options.onSource("Синтез речи · " + source + " · " + speed);
+          const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+          if (!next && cues[index + 1] && !connection?.saveData) next = prepare(cues[index + 1], signal);
+        };
+        const attempt = { signal, start, rate: options.rate };
+        const played = file && await playFile(file, attempt);
+        if (signal.aborted) return;
+        if (!played) await speakCue(cue, attempt, voice ?? await browserVoice(signal));
+        if (signal.aborted) return;
+      }
+      options.onComplete?.();
+    } catch (error) {
+      if (!signal.aborted) options.onFallback(typeof error === "string" ? error : missingVoice, index);
+    } finally {
+      cancel();
+    }
+  }
+  void run();
+  return cancel;
+}
