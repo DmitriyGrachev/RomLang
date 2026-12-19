@@ -461,10 +461,10 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     setUnsavedDraft(save({...portion, draft: value}) ? undefined : {key, text: value});
   }
 
-  function showPhrase(action: 'compare' | 'text' | 'skip') {
+  function showPhrase(action: 'compare' | 'text' | 'skip', now: number) {
     if (target?.kind !== 'word' || revealed || checking || feedback) return;
     if (action === 'compare' && !answer.trim()) return;
-    const reveal = preparePhraseReveal(target, action, heardKey === key, textHelp, outbox, portion, learning.snapshot, Date.now());
+    const reveal = preparePhraseReveal(target, action, heardKey === key, textHelp, outbox, portion, learning.snapshot, now);
     if (reveal && write(reveal.writes)) setIndependentTranslation(reveal.locked);
   }
 
@@ -611,7 +611,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
       </h2>
       {phrase && !revealed && !feedback && <form className="rl-review-answer" onSubmit={event => {
         event.preventDefault();
-        showPhrase('compare');
+        showPhrase('compare', Date.now());
       }}>
         <label>Что это значит по-русски?
           <input className="rl-ds-input" data-autofocus="" lang="ru" autoComplete="off" maxLength={200}
@@ -619,8 +619,8 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
         </label>
         <div className="rl-review-actions">
           <Button type="submit" variant="primary" disabled={!answer.trim() || (!textHelp && heardKey !== key)}>Сравнить перевод</Button>
-          {!textHelp && <Button onClick={() => showPhrase('text')}>Без звука · показать текст</Button>}
-          <Button onClick={() => showPhrase('skip')}>Показать перевод</Button>
+          {!textHelp && <Button onClick={() => showPhrase('text', Date.now())}>Без звука · показать текст</Button>}
+          <Button onClick={() => showPhrase('skip', Date.now())}>Показать перевод</Button>
         </div>
         {textHelp && <p>Тренировка с текстом · без зачёта на слух</p>}
       </form>}

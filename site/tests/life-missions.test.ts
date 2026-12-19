@@ -129,7 +129,7 @@ register('./fixtures/jsx-loader.mjs', import.meta.url, { data: { lessonInteracti
 const { LessonMission } = await import('../app/screens/today/MissionCard.tsx');
 
 test('Итог урока показывает действие, реплику со звуком и перевод только по ID', () => {
-  const render = (chapterId: string) => renderToStaticMarkup(createElement(LessonMission, { chapterId }));
+  const render = (chapterId: string) => renderToStaticMarkup(createElement(LessonMission, { mission: missions[chapterId as keyof typeof missions] }));
   assert.equal(render('G.A0.01'), '');
   const html = render(id);
   assert.match(html, /lang="ro"/);
