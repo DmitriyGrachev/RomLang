@@ -1092,9 +1092,9 @@ test('the lesson journals opening and only the last theory acknowledgement, then
   assert.equal(learning.snapshot.xp, 60);
   feedback(flow.render()).onAction();
   const summary = find(flow.render(), node => Boolean(node.props.results));
-  assert.deepEqual(summary.props.results, {firstRight: 2, total: 5, pending: 1});
+  assert.deepEqual(summary.props.results, {firstRight: 3, total: 5, pending: 1});
   const html = renderToStaticMarkup((summary.type as (props: Node['props']) => ReactNode)(summary.props));
-  assert.match(html, /Верно без подсказок в новых заданиях<\/dt><dd>2 из 5/);
+  assert.match(html, /<dd>3 из 5/);
   assert.doesNotMatch(html, /Очки за урок/);
   assert.match(html, /На самопроверке<\/dt><dd>1/);
   assert.match(html, /Повторено заданий<\/dt><dd>1/);

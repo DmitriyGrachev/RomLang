@@ -67,11 +67,11 @@ function restoredResult(receipt: StudyEvidence, history: StudyEvidence[]) {
   return lessonResults(base, run.attempts, run.unconfirmedAttempts, {chapter, history});
 }
 
-test('для восстановленной квитанции важны более ранние контакты и точный ID попытки', () => {
+test('для восстановленной квитанции учитывается помощь, а попытки других проходов не снижают итог', () => {
   const later = {...target, id: 'repeat', at: '2026-12-19T11:00:00Z', novel: false};
   const earlier = {...target, id: 'first', at: help.at};
   assert.equal(restoredResult(target, [later]).firstRight, 1);
-  assert.equal(restoredResult(target, [later, earlier]).firstRight, 0);
+  assert.equal(restoredResult(target, [later, earlier]).firstRight, 1);
   assert.deepEqual(restoredResult(target, [{...help, at: target.at}]), {firstRight: 0, total: 1, pending: 0});
 });
 

@@ -591,14 +591,15 @@ export function lessonResults(steps: readonly LessonStep[], attempts: ReadonlyMa
   let total = 0;
   let pending = 0;
   for (const step of steps) {
-    if (step.kind !== 'practice' || !isVisibleLessonStep(step) || unconfirmedAttempts.has(step.id)) continue;
+    if (step.kind !== 'practice' || step.repair || !isVisibleLessonStep(step) || unconfirmedAttempts.has(step.id)) continue;
     const receipt = attempts.get(step.id);
     if (receipt?.status === 'pending') {
       pending++;
     } else if (receipt && (receipt.status === 'correct' || needsStudyRepair(receipt))) {
       total++;
       const flags = (receipt.rules ?? 0) >= 7 ? effective?.get(receipt.id) ?? receipt : receipt;
-      if (receipt.status === 'correct' && flags.novel === true && flags.assisted === false) firstRight++;
+      // Основной шаг хранит первую попытку этого прохода. Новизна семьи важна только для прогресса.
+      if (receipt.status === 'correct' && flags.assisted === false) firstRight++;
     }
   }
   return {firstRight, total, pending};
