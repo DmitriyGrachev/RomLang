@@ -1,7 +1,7 @@
 import {emptySnapshot,reduceEvents,validateEvent,createAccumulator,withGradingData} from './records.ts';
 import type {Catalog} from './records.ts';
 import type {LearningEvent,Snapshot} from './types.ts';
-import type {RecoveryStore,LearningConflict} from './recovery.ts';
+import {recoveryEventLimit, type RecoveryStore, type LearningConflict} from './recovery.ts';
 import type {LearningEnvelope,OrderKey} from './learning-state.ts';
 import {newLearningEvent} from './learning-event.ts';
 import {examRemaining} from './exam-engine.ts';
@@ -14,6 +14,10 @@ export function selectLearningBatch(pending:LearningEvent[],maximum=100,byteLimi
  for(const event of pending.slice(0,maximum)){const size=encoder.encode(JSON.stringify(event)).byteLength+1;if(bytes+size>byteLimit){if(!batch.length)throw new Error('Учебная запись слишком большая для сохранения');break}batch.push(event);bytes+=size}return batch;
 }
 
+function isStudyHelp(event: LearningEvent) {
+  return event.type === 'study' && event.payload.action === 'help';
+}
+
 // TODO(lazy): Keep the full catalog for v1 projection, recovery, reconciliation and restore.
 // When offline migration drops full-catalog replay, keep the outbox and wait for the server envelope.
 export function createLearningSync(transport:Transport,catalog:Catalog,recovery?:RecoveryStore,recoverV2Pending?:()=>Promise<LearningEvent[]>){
@@ -23,10 +27,20 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
  let timer:ReturnType<typeof setTimeout>|undefined;let sending=new Set<string>();let hydrated=false;let locked=false;let recoveryBlocked=false;let recoveryWarning='';
  let hasSnapshot = false;
  let hasServerSnapshot = false;
+ let lastHelpId: string | undefined;
+ let copiedHelpIds = new Set<string>();
+ const rememberCopy = () => {
+  copiedHelpIds = new Set(pending.filter(isStudyHelp).map(event => event.id));
+ };
  let state:SyncState={snapshot:emptySnapshot(),hasSnapshot,hasServerSnapshot:false,status:'loading',error:'',hasPending:false,recoveryWarning:'',conflicts:[]};const listeners=new Set<()=>void>();
  const persist=()=>{
   if(!recovery||!hydrated||locked||recoveryBlocked)return;
-  try{recovery.write({confirmed,pending,conflicts});recoveryWarning=''}catch{recoveryWarning='Локальная копия восстановления недоступна. Несохранённые ответы остаются в этой вкладке: дождись связи с сервером или экспортируй прогресс.'}
+  try {
+   if (confirmed.length + pending.length > recoveryEventLimit) throw new Error('Слишком много записей для восстановления');
+   recovery.write({confirmed,pending,conflicts});
+   rememberCopy();
+   recoveryWarning='';
+  } catch {recoveryWarning='Локальная копия восстановления недоступна. Несохранённые ответы остаются в этой вкладке: дождись связи с сервером или экспортируй прогресс.'}
  };
  const publish=(status:SyncState['status']=state.status,error=state.error)=>{
   persist();state={snapshot:reduceEvents([...confirmed,...pending],catalog),hasSnapshot,hasServerSnapshot,status,error,hasPending:pending.length>0,pendingEventIds:new Set(pending.map(event=>event.id)),recoveryWarning:recoveryWarning||rollbackWarning,conflicts};listeners.forEach(f=>f());
@@ -38,6 +52,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
    const accumulator=createAccumulator(catalog,cached.confirmed);const seen=new Set(cached.confirmed.map(e=>e.id));const restored:LearningEvent[]=[];
    for(const raw of cached.pending){if(seen.has(raw.id))continue;const event=validateEvent(raw,catalog,accumulator.snapshot,'receipt');restored.push(event);seen.add(event.id);accumulator.append(event)}
    confirmed=cached.confirmed;pending=restored;conflicts=cached.conflicts??[];
+   rememberCopy();
    hasSnapshot = confirmed.length > 0;
   }catch{recoveryBlocked=true;recoveryWarning='Не удалось прочитать локальную копию восстановления. Она оставлена без изменений; история загружается с сервера. Новые несохранённые ответы остаются в этой вкладке до подтверждения.'}
  };
@@ -75,7 +90,10 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
        const server = await transport.save(batch);
        if (locked) return;
        confirmed = server;
-       pending = pending.filter(event => !sending.has(event.id));
+       const missingHelp = new Set(batch.filter(isStudyHelp).map(event => event.id));
+       if (missingHelp.size) for (const event of server) missingHelp.delete(event.id);
+       pending = pending.filter(event => !sending.has(event.id) || missingHelp.has(event.id));
+       if (missingHelp.size) throw new Error('Сервер не подтвердил подсказку. Попробуй ещё раз.');
        publish('saving', '');
       } catch (problem) {
        const error = problem as Error & {status?: number; code?: string; eventId?: string};
@@ -107,7 +125,7 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   return task;
  };
  const send=(type:LearningEvent['type'],payload:LearningEvent['payload'])=>sendPrepared(newLearningEvent(type,payload));
- const sendPrepared=(prepared:LearningEvent)=>{
+ const enqueue=(prepared:LearningEvent)=>{
   if(locked)throw new Error('Перезагрузи страницу: эта вкладка привязана к прежнему аккаунту.');
   const e=validateIncomingEvent(prepared,withGradingData(catalog),state.snapshot);
   const queued=pending.find(event=>event.id===e.id);
@@ -118,8 +136,41 @@ export function createLearningSync(transport:Transport,catalog:Catalog,recovery?
   publish(state.status==='signin'?'signin':'saving',state.status==='signin'?state.error:'');
   if(key){if(timer)clearTimeout(timer);timer=setTimeout(()=>void run(),450)}else void run();return e;
  };
+ const sendPrepared = (prepared: LearningEvent) => {
+  const event = enqueue(prepared);
+  lastHelpId = isStudyHelp(event) ? event.id : undefined;
+  return event;
+ };
+ const whenQueued = async () => {
+  // Экраны вызывают whenQueued сразу после отправки. Следующая отправка
+  // не должна подменить ID, пока ждём подтверждения этой подсказки.
+  const id = lastHelpId;
+  if (locked) return false;
+  // У гостя нет ни хранилища аккаунта, ни серверной истории.
+  if (!id || (!recovery && !hasServerSnapshot)) return true;
+  const durable = () => !locked && (state.pendingEventIds?.has(id)
+   ? copiedHelpIds.has(id)
+   : confirmed.some(event => event.id === id));
+  if (durable()) return true;
+  const inFlight = task;
+  if (!inFlight) return false;
+  // Не ждём завершения чужих пачек, если этот ID уже сохранён.
+  return new Promise<boolean>(resolve => {
+   const check = () => {
+    if (durable()) {
+     listeners.delete(check);
+     resolve(true);
+    }
+   };
+   listeners.add(check);
+   const finish = () => {
+    if (listeners.delete(check)) resolve(durable());
+   };
+   void inFlight.then(finish, finish);
+  });
+ };
  return {
-  getState:()=>state,subscribe:(f:()=>void)=>{listeners.add(f);return()=>{listeners.delete(f)}},initialize:()=>run(),retry:()=>run(),send,sendPrepared,
+  getState:()=>state,subscribe:(f:()=>void)=>{listeners.add(f);return()=>{listeners.delete(f)}},initialize:()=>run(),retry:()=>run(),send,sendPrepared,whenQueued,
   refresh:()=>{if(locked||!ready||pending.length)return Promise.resolve();refreshWanted=true;return run()},
   restore:async(events:unknown[])=>{
    if(events.length>100000)throw new Error('В файле больше 100 000 записей');await run();if(state.status!=='saved')throw new Error(state.error);
@@ -175,7 +226,6 @@ export function settledSnapshotReceipts(state: Pick<SyncState, 'status' | 'snaps
 export function v1LearningAdapter(v1: ReturnType<typeof createLearningSync>) {
   return {
     ...v1,
-    whenQueued: () => Promise.resolve(true),
     receipts: async (ids: string[]) => settledSnapshotReceipts(v1.getState(), ids),
     lookupReceipts: async (ids: string[]) => {
       const state = v1.getState();
