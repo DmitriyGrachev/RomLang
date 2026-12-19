@@ -58,6 +58,8 @@ function gradingKey(item) {
 
 const originals = new Map(chapters(published).map(chapter => [chapter.id, chapter]));
 const locals = new Map(chapters(base).map(chapter => [chapter.id, chapter]));
+// Rules 5 and 6 shared the exercise bank immediately before rules 7.
+const before7 = new Map(chapters('2a77045').map(chapter => [chapter.id, chapter]));
 // The last release before the listening and speaking replacements. Keep the
 // previous rubric and key even when neither early snapshot had this chapter.
 const priorRef = '813fdc4';
@@ -74,11 +76,15 @@ for (const chapter of chapters()) {
   const items = snapshot => new Map(snapshot?.exercises.map(item => [item.id, exerciseText(item)]));
   const first = items(original);
   const second = items(local);
+  const third = items(before7.get(chapter.id));
   for (const item of chapter.exercises) {
-    const entry = history(first.get(item.id) ?? null, second.get(item.id) ?? null, exerciseText(item));
+    const current = exerciseText(item);
+    const entry = history(first.get(item.id) ?? null, second.get(item.id) ?? null, current);
+    const previous = third.get(item.id) ?? null;
+    if (!equal(previous, current)) entry.before7 = previous;
     if (!Object.keys(entry).length) continue;
     exercises[item.id] = entry;
-    ids[item.id] = {published: gradingKey(entry.published), base: gradingKey(entry.base)};
+    ids[item.id] = {published: gradingKey(entry.published), base: gradingKey(entry.base), before7: gradingKey(entry.before7)};
   }
 
   const old = prior.get(chapter.id);
@@ -138,5 +144,6 @@ writeFileSync(new URL('content/deep/editions.json', root), JSON.stringify({exerc
 writeFileSync(new URL('lib/course/edition-index.json', root), JSON.stringify(index) + '\n');
 for (const [label, entries] of Object.entries({exercises, productive})) {
   const count = key => Object.values(entries).filter(entry => entry[key] && entry[key] !== 'published').length;
-  console.log(`${label}: ${count('published')} published, ${count('base')} base`);
+  const extra = label === 'exercises' ? `, ${count('before7')} before rules 7` : '';
+  console.log(`${label}: ${count('published')} published, ${count('base')} base${extra}`);
 }

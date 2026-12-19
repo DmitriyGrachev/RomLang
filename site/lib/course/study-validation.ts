@@ -2,6 +2,7 @@ import {listeningAnswerKey, type ListeningKey} from './listening-answers.ts';
 import {DEEP_VERSION,gradeDeepAnswer,studyIssueCategories,type DeepAnswerKey} from './deep-grading.ts';
 import {contentReferenceError} from './content-reference.ts';
 import {importAnswerKey, listeningEdition, productiveEdition, productiveHelp} from './editions.ts';
+import {GRADING_RULES} from './grading-rules.ts';
 import {writingRubric} from './deep-writing.ts';
 import {currentPracticeRevision} from './practice-progress.ts';
 import {isRetiredExercise} from './learner-path.ts';
@@ -103,7 +104,12 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
     throw new Error('Неизвестная версия расписания');
   }
   const answer=readText(p.answer,4000,true);
-  const key = context === 'import' ? importAnswerKey(chapter, exercise, p.rules) : exercise;
+  // Only normalized offline attempts can refer to an earlier exercise on sync.
+  // Keep the same stamp when saving the grade so review selects the matching text.
+  const oldQueue = queued && (p.rules === undefined ||
+    (typeof p.rules === 'number' && Number.isInteger(p.rules) && p.rules >= 2 && p.rules < GRADING_RULES));
+  const useEdition = context === 'import' || oldQueue;
+  const key = useEdition ? importAnswerKey(chapter, exercise, p.rules) : exercise;
   const result = replay ? {status:p.status,canonical:p.canonical}
     : key ? gradeDeepAnswer(answer, key) : {status:'pending',canonical:''};
   const status=chapterVersion===DEEP_VERSION?result.status:'pending';
@@ -144,7 +150,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
    if(current>1)practiceRevision=revision;
   }
   return {...base,answer,exerciseId:exercise.id,objectiveId:objective.id,familyId:exercise.familyId,mode:exercise.mode,skill:objective.skill,
-   ...(context === 'import' ? {rules: p.rules} : {}),
+   ...(useEdition ? {rules: p.rules} : {}),
    ...(practiceRevision===undefined?{}:{practiceRevision}),
    ...(schedulePolicy===undefined?{}:{schedulePolicy}),
    ...(explicitHelp===undefined?{}:{explicitHelp}),
