@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -11,12 +12,16 @@ import {
 import type { Navigate } from '../components/CourseApp';
 import { Button } from '../ds/Button.tsx';
 import { Panel } from '../ds/Panel.tsx';
-import { MixedText, referenceLink } from './reference-text.tsx';
+import { ChapterReading, ReadingDialog } from './lesson-reading.tsx';
+import { LessonExample, ReadingContents } from './lesson-article.tsx';
+import { textbookAnchor } from '../../lib/course/textbook.ts';
+import { GrammarGuide, MixedText, referenceLink } from './reference-text.tsx';
 import './reference.css';
 
 const loadMaterials = async () => {
   const [index, route] = await Promise.all([loadIndex(), loadRoute()]);
-  return { rows: referenceMaterials(index, route), chapters: route.chapters.length };
+  const titles = new Map(index.deep.map(item => [item.id, item.title]));
+  return { rows: referenceMaterials(index, route), chapters: route.chapters.length, titles };
 };
 const loadSearchIndex = async () => {
   const [textbook, situations] = await Promise.all([loadSearch('textbook'), loadSearch('situations')]);
@@ -51,7 +56,47 @@ function LoadError({ message, retry }: { message: string; retry: () => void }) {
   </div>;
 }
 
-export default function ReferencePage({ navigate }: { navigate: Navigate }) {
+type MapTopic = {
+  title: string;
+  body: string[];
+  examples: {ro: string; ru: string}[];
+  chapterId: string;
+};
+
+async function loadMap() {
+  const modules = import.meta.glob('../../lib/course/romanian-map.ts');
+  const load = modules['../../lib/course/romanian-map.ts'];
+  if (!load) throw new Error('Карта недоступна');
+  const {romanianMap} = await load() as {romanianMap: MapTopic[]};
+  return romanianMap;
+}
+
+export function RomanianMap({topics, read}: {topics: MapTopic[]; read: (id: string) => void}) {
+  const items = topics.map(({title}, i) => ({title, key: 'map-' + i}));
+  return <>
+    <h2>Карта румынского</h2>
+    <ReadingContents items={items} />
+    {topics.map(({title, body, examples, chapterId}, i) => <section key={items[i].key}>
+      <h3 id={textbookAnchor(items[i].key)} tabIndex={-1}>{title}</h3>
+      {body.map((text, j) => <p key={j}><MixedText text={text} /></p>)}
+      {examples.map((example, j) => <LessonExample key={j} example={example} />)}
+      <Button onClick={() => read(chapterId)}>Читать главу {chapterId.slice(2)}</Button>
+    </section>)}
+  </>;
+}
+
+export default function ReferencePage({ navigate, initialId }: { navigate: Navigate; initialId?: string }) {
+  const [guide, setGuide] = useState<'romanian-map' | 'grammar-guide' | undefined>(
+    initialId === 'romanian-map' || initialId === 'grammar-guide' ? initialId : undefined,
+  );
+  const [reading, setReading] = useState(guide ? undefined : initialId);
+  const map = useReferenceContent(guide === 'romanian-map' ? loadMap : undefined);
+
+  function closeReader() {
+    if (initialId && (!guide || !reading)) navigate('reference', undefined, {replace: true});
+    if (reading) setReading(undefined);
+    else setGuide(undefined);
+  }
   const [query, setQuery] = useState('');
   const [searchStarted, setSearchStarted] = useState(false);
   const [searchLevel, setSearchLevel] = useState<StudyLevel | 'all'>('all');
@@ -73,6 +118,21 @@ export default function ReferencePage({ navigate }: { navigate: Navigate }) {
         Таблицы грамматики
       </a>
     </div>
+    <div className="rl-reference-heading">
+      <Button onClick={() => setGuide('romanian-map')}>Карта румынского</Button>
+      <Button onClick={() => setGuide('grammar-guide')}>Как устроена грамматика</Button>
+    </div>
+    {guide && <ReadingDialog title={guide === 'romanian-map' ? 'Карта румынского' : 'Как устроена грамматика'}
+      returnLabel="Вернуться в справочник" onClose={closeReader}>
+      {guide === 'grammar-guide'
+        ? <GrammarGuide navigate={(page, id) => page === 'deep' && id ? setReading(id) : navigate(page, id)} />
+        : map.failed ? <LoadError message="Не удалось загрузить карту." retry={map.retry} />
+          : map.value ? <RomanianMap topics={map.value} read={setReading} />
+            : <p role="status">Загружаем карту…</p>}
+    </ReadingDialog>}
+    {reading && <ChapterReading id={reading} navigate={navigate} chapterTitles={materials.value?.titles}
+      returnLabel={guide === 'romanian-map' ? 'Вернуться к карте' : guide ? 'Вернуться к обзору' : 'Вернуться в справочник'}
+      onClose={closeReader} />}
     <div role="search" className="rl-reference-search">
       <div className="rl-reference-fields">
         <label>
@@ -113,7 +173,7 @@ export default function ReferencePage({ navigate }: { navigate: Navigate }) {
         {results.map(result => {
           const id = referenceResultId(result);
           return <li key={result.chapter.id}>
-            <a className="rl-ds-button" {...referenceLink(navigate, 'learn', id)}>
+            <a className="rl-ds-button" {...referenceLink(() => setReading(id), 'reference', id)}>
               <span className="rl-reference-meta">{result.chapter.level}</span>
               <strong><MixedText text={result.chapter.title} /></strong>
               {result.matchedIn && <span className="rl-reference-meta"><MixedText text={result.matchedIn} /></span>}

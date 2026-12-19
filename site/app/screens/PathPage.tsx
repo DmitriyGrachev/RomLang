@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { ContentLoadError, loadSearch } from '../../lib/course/content-client.ts';
 import { connectionMessage } from '../../lib/course/learning-transport.ts';
-import { loadPath, pathDestination, pathProgress, pathSections, pathTargetId, resolvePathTarget, searchPath, type PathAction, type PathReturn, type PathSearchResult } from '../../lib/course/view-data/path.ts';
+import { loadPath, pathDestination, pathProgress, pathSections, pathTargetId, resolvePathTarget, searchPath, type PathAction, type PathSection, type PathReturn, type PathSearchResult } from '../../lib/course/view-data/path.ts';
 import type { StudyLevel } from '../../lib/course/deep-types.ts';
 import type { Navigate } from '../components/CourseApp';
 import type { Learning } from '../components/useLearning';
@@ -12,6 +12,17 @@ import { Button } from '../ds/Button.tsx';
 import { replacePathReturn } from '../shell/routing.ts';
 import './path.css';
 import './path-route.css';
+
+const ChapterReading = lazy(async () => ({ default: (await import('./lesson-reading.tsx')).ChapterReading }));
+
+export function withReading(section: PathSection): PathSection {
+  const title = 'Читать объяснение';
+  const entries = section.entries.map(({ chapter, rows }) => {
+    const reading = { key: 'explanation', title, actions: [{ title, page: 'reading', id: chapter.id }] };
+    return { chapter, rows: [...rows.slice(0, 1), reading, ...rows.slice(1)] };
+  });
+  return { ...section, entries };
+}
 
 type PathPageProps = { learning: Learning; navigate: Navigate; levelId?: string };
 
@@ -79,6 +90,7 @@ export default function PathPage({ learning, navigate, levelId }: PathPageProps)
 function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPageProps & Awaited<ReturnType<typeof loadPath>>) {
   const history = learning.snapshot.study;
   const { levels, next } = useMemo(() => pathProgress(index, route, today, history), [index, route, today, history]);
+  const [reading, setReading] = useState<string>();
   const [query, setQuery] = useState('');
   const [searchStarted, setSearchStarted] = useState(false);
   const [visit, setVisit] = useState<{ revision: number; restore: boolean; jump?: PathSearchResult }>({
@@ -96,7 +108,7 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
     ?? levels.at(-1);
   const activeLevel = level?.id;
   const search = usePathContent(searchStarted ? loadPathSearch : undefined);
-  const sections = useMemo(() => level ? pathSections(level.id, level.chapters, index, route) : [], [level, index, route]);
+  const sections = useMemo(() => level ? pathSections(level.id, level.chapters, index, route).map(withReading) : [], [level, index, route]);
   // Search spans every level; sections come from the projection only, so this loads no chapters.
   const allSections = useMemo(() => levels.flatMap(item => pathSections(item.id, item.chapters, index, route)), [levels, index, route]);
   const results = useMemo(() => activeLevel && search.value && query.trim()
@@ -124,6 +136,10 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
   }
 
   function openAction(action: PathAction, position: PathReturn) {
+    if (action.page === 'reading') {
+      setReading(action.id);
+      return;
+    }
     const target = pathDestination(action, index, learning.snapshot, Date.now());
     if (level && level.id !== levelId) {
       navigate('course', level.id, { replace: true });
@@ -137,6 +153,11 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
 
   if (!level) return <p>Главы пока недоступны.</p>;
   return <>
+    {reading && <Suspense fallback={<p role="status">Открываем объяснение…</p>}>
+      <ChapterReading id={reading} navigate={navigate} returnLabel="Вернуться к пути"
+        chapterTitles={new Map(index.deep.map(item => [item.id, item.title]))}
+        onClose={() => setReading(undefined)} />
+    </Suspense>}
     <div className="rl-path-search" role="search">
       <label htmlFor="rl-path-query">Поиск по курсу</label>
       <input className="rl-ds-input" id="rl-path-query" type="search" value={query} maxLength={200}

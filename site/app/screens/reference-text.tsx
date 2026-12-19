@@ -1,4 +1,5 @@
-import type { MouseEvent } from 'react';
+import type { GrammarArticle } from '../../lib/course/grammar-tables/types.ts';
+import { lazy, Suspense, useState, useEffect, type MouseEvent } from 'react';
 import type { Navigate } from '../components/CourseApp';
 import { RomanianText } from '../ds/RomanianText.tsx';
 import { pageHref } from '../shell/routing.ts';
@@ -21,4 +22,44 @@ export function referenceLink(navigate: Navigate, page: string, id?: string) {
       navigate(page, id);
     },
   };
+}
+
+const GrammarSystemGuide = lazy(() => import('../components/GrammarSystemGuide.tsx'));
+
+export function GrammarGuide({navigate}: {navigate: Navigate}) {
+  return <Suspense fallback={<p role="status">Загружаем обзор…</p>}>
+    <GrammarSystemGuide embedded navigate={navigate} />
+  </Suspense>;
+}
+
+type Source = {title: string; url: string; note: string};
+
+export function GrammarSource({source}: {source?: Source}) {
+  if (!source) return null;
+  return <p>Источник · <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a> {source.note}</p>;
+}
+
+type Rule = GrammarArticle & {source?: Source};
+
+export function ChapterSources({chapterId}: {chapterId: string}) {
+  const [rules, setRules] = useState<Rule[]>([]);
+  useEffect(() => {
+    let active = true;
+    import('../../lib/course/grammar-tables/catalog.ts').then(({grammarSections}) => {
+      if (!active) return;
+      const articles: Rule[] = grammarSections.flatMap(group => group.articles);
+      setRules(articles.filter(article => article.chapterId === chapterId && article.source));
+    }).catch(() => {
+      // The chapter's own references remain available offline.
+    });
+    return () => { active = false; };
+  }, [chapterId]);
+  if (!rules.length) return null;
+  return <section>
+    <h4>Правила из справочника</h4>
+    {rules.map(rule => <div key={rule.id}>
+      <a href={pageHref('grammar-tables', rule.id)} target="_blank" rel="noreferrer">{rule.title}</a>
+      <GrammarSource source={rule.source} />
+    </div>)}
+  </section>;
 }
