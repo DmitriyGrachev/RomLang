@@ -2792,7 +2792,8 @@ test('the pre-phrase glossary still reproduces the Stage 11 practice snapshot, i
   let authored = 0;
   let empty = 0;
   for (const {id: chapterId, exercises} of deepChapters) {
-    if (phraseIds.has(chapterId)) continue;
+    // A1 prompts are being rewritten. The live matcher parity test below still covers all A1 exercises.
+    if (phraseIds.has(chapterId) || chapterId.startsWith('G.A1.')) continue;
     for (const {id, mode, sinceSchedulePolicy, prompt, context, choices, translation} of exercises) {
       if (mode !== 'practice' || sinceSchedulePolicy === 5) continue;
       const texts = [prompt, context ?? '', ...choices ?? []];
@@ -2803,11 +2804,11 @@ test('the pre-phrase glossary still reproduces the Stage 11 practice snapshot, i
         texts.map(text => previous.findRomanianPhraseMatches(text, chapterId))]);
     }
   }
-  assert.equal(legacyOutput.length, 2297);
-  assert.equal(empty, 231);
-  assert.equal(authored, 728);
+  assert.equal(legacyOutput.length, 1874);
+  assert.equal(empty, 223);
+  assert.equal(authored, 586);
   assert.equal(createHash('sha256').update(JSON.stringify(legacyOutput)).digest('hex'),
-    'ab94faa926fc520aa6a9d1d5735763c49b067ac6f25bac80d23f02cc36f53779');
+    '651daddcd480c7b709f2119239008f8cf692e1b589e3e07436756ea1ec85cadf');
 });
 
 test('all practice help triggers match PracticeRun and the panel shows authored phrases and word notes', async () => {
