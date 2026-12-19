@@ -11,7 +11,8 @@ import {retentionAccess} from '../lib/course/deep-progress.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from '../lib/course/deep-types.ts';
 import {ActiveStudySession} from '../lib/course/active-study-session.ts';
 import {emptySnapshot} from '../lib/course/records.ts';
-import {emptyLessonDraft, emptyLessonSession, lessonCheckpointKey, saveLessonSession} from '../lib/course/lesson-session.ts';
+import {learnerEditions} from '../lib/course/learner-draft-keys.ts';
+import {emptyLessonDraft, emptyLessonSession, lessonCheckpointKey, lessonStorageKey, readArchivedLessonDrafts, saveLessonSession} from '../lib/course/lesson-session.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
 register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteractions: true}});
@@ -470,7 +471,7 @@ test('итог G.A0.20 предлагает обязательный урок и
   assert.deepEqual(navigate.mock.calls.map(call => call.arguments), [['learn','G.A1.01'], ['learn','G.A0.01']]);
 });
 
-test('снятая позиция, пропущенная замена и повтор не входят в счётчик или итог, переход минует факультатив', async () => {
+test('снятая позиция, пропущенная замена и повтор не входят в счётчик или итог, переход минует факультатив', async t => {
   const {lesson, learning, navigate} = fixture();
   const retired = {...choice, id: 'G.A0.01.practice.02', prompt: 'Снятый вопрос'};
   const replacement = {...choice, id: 'extra', practiceRevision: 2, sinceSchedulePolicy: 5};
@@ -481,12 +482,20 @@ test('снятая позиция, пропущенная замена и пов
     mode: 'practice', assisted: false, status: 'correct', novel: true, skill: 'listening', canonical: choice.answers[0],
   });
   learning.snapshot.study = [receipt('read', 'read'), receipt('r', 'attempt', retired.id),
-    receipt('live', 'attempt', choice.id), receipt('added', 'attempt', replacement.id),
-    receipt('repair', 'attempt', retired.id)];
-  saveLessonSession(learning.accountScope, lessonCheckpointKey(learning.accountScope, data.id, screen.bundle), {
-    ...emptyLessonSession, index: 1, skippedIds: [replacement.id], repairIds: [retired.id],
+    receipt('live', 'attempt', choice.id), receipt('repair', 'attempt', retired.id)];
+  // Only an authenticated predecessor plus receipts for its entire series
+  // can skip a replacement. A stored list of skipped IDs is not evidence.
+  const key = lessonStorageKey(learning.accountScope, data.id, screen.bundle);
+  const [, , hash, length] = JSON.parse(key.slice(key.indexOf('[')));
+  assert.equal(learnerEditions.has(data.id), false);
+  learnerEditions.set(data.id, ['earlier', 100, hash, length, 3]);
+  t.after(() => { learnerEditions.delete(data.id); });
+  const checkpoint = lessonCheckpointKey(learning.accountScope, data.id, screen.bundle);
+  assert.ok(typeof checkpoint !== 'string');
+  saveLessonSession(learning.accountScope, checkpoint.previous, {
+    ...emptyLessonSession, index: 1, repairIds: [retired.id],
     drafts: {[retired.id]: {...emptyLessonDraft, report: 'Мой вопрос'}},
-    receipts: {[retired.id]: 'r', [choice.id]: 'live', extra: 'added', [retired.id + ':repair']: 'repair'},
+    receipts: {[retired.id]: 'r', [choice.id]: 'live', [retired.id + ':repair']: 'repair'},
   });
   assert.equal(screen.render().props.counter, '2 из 2');
   click(screen.render(), 'Предыдущий шаг');
@@ -516,6 +525,14 @@ test('последняя выведенная позиция с черновик
     drafts: {[retired.id]: {...emptyLessonDraft, hint: true}}});
   for (let visit = 0; visit < 2; visit++) {
     const screen = lesson(data);
+    if (visit === 1) {
+      // The completed checkpoint is cleared, the retired draft is archived.
+      assert.equal(screen.render().props.stepKey, data.id + ':section:0');
+      const {buildLessonSteps} = await import('../lib/course/lesson-steps.ts');
+      const archive = readArchivedLessonDrafts(learning.accountScope, data.id, buildLessonSteps(data, [], {}));
+      assert.equal(archive[retired.id].hint, true);
+      screen.render().props.feedback.onAction();
+    }
     assert.equal(screen.render().props.stepKey, 'summary');
     await nextTurn();
     screen.render().props.feedback.onAction();

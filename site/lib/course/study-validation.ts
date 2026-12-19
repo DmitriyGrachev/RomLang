@@ -142,14 +142,18 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
   // one delivered from an old tab, is never eligible for this exception.
   const publishedImport = context === 'import' && p.rules === undefined && p.schedulePolicy === undefined
     && importAnswerKey(chapter, exercise, undefined) != null;
+  // Before the withdrawal, importing a v17 backup stamped policy 4.
+  // Keep that stamp through export and re-import. Marking it 5 would discard
+  // completed practice and use the replacement pool for historical checks.
+  if (publishedImport) schedulePolicy = 4;
   const training = p.intent === 'training'
-    || (!replay && !publishedImport && isRetiredExercise(exercise.id, Number(schedulePolicy)));
+    || (!replay && isRetiredExercise(exercise.id, Number(schedulePolicy)));
   let practiceRevision:number|undefined;
   if(exercise.mode==='practice'){
    const current=currentPracticeRevision(chapter);
    // Saved events already carry courseVersion. Older exports and offline queues
    // predate practiceRevision and must retain the series originally answered.
-   const revision=p.practiceRevision??(p.courseVersion===undefined?current:1);
+   const revision=p.practiceRevision??(p.courseVersion===undefined&&!publishedImport?current:1);
    if(typeof revision!=='number'||!Number.isInteger(revision)||revision<1)throw new Error('Некорректная версия тренировки');
    if(revision>current)throw contentError(exercise.id,'Некорректная версия тренировки');
    if(revision<(exercise.practiceRevision??1))throw contentError(exercise.id,'Некорректная версия тренировки','constraint');

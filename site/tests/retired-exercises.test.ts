@@ -89,12 +89,34 @@ test('reimporting unversioned and policy 2–4 answers regrades once and never d
   assert.equal((await importEvents(store, 'user', catalog, events, at)).accepted, 4);
   assert.equal((await importEvents(store, 'user', catalog, events, at)).skipped, 4);
   const study = (await getStateV2(store, 'user', catalog)).envelope.state.study;
-  assert.deepEqual(study.map(e => e.schedulePolicy), [5, 2, 3, 4]);
+  assert.deepEqual(study.map(e => e.schedulePolicy), [4, 2, 3, 4]);
   assert.ok(study.every(e => e.status === 'correct'));
   // Only actual imports without either stamp can restore published evidence.
   assert.equal(study[0].intent, undefined);
   const oldQueued = validateEvent(events[0], catalog, emptySnapshot(), 'receipt');
   assert.equal(oldQueued.payload.intent, 'training');
+});
+
+test('an unstamped published series stays complete after import, export and another import', () => {
+  const events = [old, keep, closed].map(item => {
+    const raw = attempt(item);
+    delete raw.payload.rules;
+    raw.payload.courseVersion = '17';
+    return raw;
+  });
+  const restore = (events: LearningEvent[]) => events.map(raw => validateEvent(raw, catalog, emptySnapshot(), 'import'));
+  const imported = restore(events);
+  for (const receipts of [imported, restore(JSON.parse(JSON.stringify(imported)))]) {
+    const history = reduceEvents(receipts, catalog).study;
+    assert.deepEqual(history.map(e => e.schedulePolicy), [4, 4, 4]);
+    assert.deepEqual(history.map(e => e.intent), [undefined, undefined, undefined]);
+    assert.deepEqual(chapterPracticeProgress(chapter, history, DEEP_VERSION),
+      {practiceComplete: true, practiceAnswered: 2, practiceTotal: 2});
+  }
+  for (const context of [false, 'receipt'] as const) {
+    const late = validateEvent(events[0], catalog, emptySnapshot(), context);
+    assert.deepEqual([late.payload.schedulePolicy, late.payload.intent], [5, 'training']);
+  }
 });
 
 test('each control uses its own delayed pool, including gaps and overlapping members of one family', () => {
