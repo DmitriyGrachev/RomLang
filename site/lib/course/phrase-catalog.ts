@@ -40,7 +40,6 @@ const alternatives: Record<string, string[]> = {
   'phrase.A0.12.02': ['Cât face în total?', 'Cât e în total?', 'Cât am de plată?'],
   'phrase.A0.12.03': ['1 leu.'],
   'phrase.A0.12.04': ['2 lei.'],
-  // grade убирает запятые и точки, поэтому «2,50 lei» совпало бы с «250 lei».
   'phrase.A0.12.05': [
     'Doi lei și cincizeci.', 'Doi lei și cincizeci de bani.', 'Doi lei cincizeci de bani.',
     '2 lei 50.', '2 lei și 50 de bani.', '2 lei 50 de bani.',
@@ -86,6 +85,7 @@ const alternatives: Record<string, string[]> = {
     'Eu locuiesc la etajul cinci.', 'Stau la etajul cinci.', 'Eu stau la etajul cinci.',
     'Locuiesc la etajul 5.', 'Eu locuiesc la etajul 5.', 'Stau la etajul 5.', 'Eu stau la etajul 5.',
     'Locuiesc la cinci.', 'Eu locuiesc la cinci.', 'Stau la cinci.', 'Eu stau la cinci.',
+    'Locuiesc la 5.', 'Eu locuiesc la 5.', 'Stau la 5.', 'Eu stau la 5.',
     'Locuiesc la etajul al cincilea.', 'Stau la etajul al cincilea.',
     'Locuiesc la al cincilea etaj.', 'Stau la al cincilea etaj.',
   ],
