@@ -46,7 +46,7 @@ test('masked targets have no lookup metadata even if capitalization or missing a
   assert.equal(romanianTextSegments('Noi citești.', {interactive: false}).some(segment => segment.entry), false);
 });
 
-test('all words in the opening chapter model sentences have a specific entry', () => {
+test('all words in the G.A0.01 model sentences have a specific entry', () => {
   const sentences = [
     'Ana este aici. Ana este aici? Eu sunt Ana. Nu sunt Ana.',
     'Tu ești aici. Ana are o carte. Bună ziua! Sunt aici.',
@@ -207,17 +207,66 @@ test('every curated entry has a specific meaning and grammatical or lexical expl
   }
 });
 
-test('actual first-chapter examples, listening and correct forms have lookup coverage', async () => {
+test('the first chapter and G.A0.01 cover examples, listening and correct forms', async () => {
   const {default: chapters} = await import('../content/deep/A0.json', {with: {type: 'json'}});
-  const chapter = chapters[0];
-  const text = [
-    ...chapter.examples.map(example => example.ro),
-    chapter.listening.script,
-    chapter.listening.transferScript,
-    ...chapter.pitfalls.map(example => example.right),
-    ...chapter.exercises.flatMap(exercise => exercise.answers),
-  ].join('\n');
-  for (const word of text.match(/[A-Za-zĂÂÎȘȚăâîșț]+/gu) ?? []) {
-    assert.ok(lookupRomanianWord(word, chapter.id), `missing first chapter word: ${word}`);
+  const first = chapters[0];
+  assert.equal(first.id, 'G.A0.09');
+  const original = chapters.find(chapter => chapter.id === 'G.A0.01');
+  assert.ok(original);
+  for (const chapter of [first, original]) {
+    const text = [
+      ...chapter.examples.map(example => example.ro),
+      chapter.listening.script,
+      chapter.listening.transferScript,
+      ...chapter.pitfalls.map(example => example.right),
+      ...chapter.exercises.flatMap(exercise => exercise.answers),
+    ].join('\n');
+    for (const word of text.match(/[A-Za-zĂÂÎȘȚăâîșț]+/gu) ?? []) {
+      assert.ok(lookupRomanianWord(word, chapter.id), `missing ${chapter.id} word: ${word}`);
+    }
   }
+});
+
+test('G.A0.09 prompts, choices and audio have word help, separate from phrase translations', async () => {
+  const {default: chapters} = await import('../content/deep/A0.json', {with: {type: 'json'}});
+  const first = chapters[0];
+  for (const exercise of first.exercises) {
+    for (const text of [exercise.prompt, exercise.audio ?? '', ...(exercise.choices ?? [])]) {
+      for (const segment of romanianTextSegments(text, {chapterId: first.id})) {
+        if (/\p{Script=Latin}/u.test(segment.text)) assert.ok(segment.entry, `${exercise.id}: ${segment.text}`);
+      }
+    }
+  }
+  const farewell = romanianTextSegments('La revedere!', {chapterId: first.id})
+    .find(segment => segment.text === 'revedere')?.entry;
+  assert.equal(farewell?.ru, 'повторная встреча');
+  assert.match(farewell.context?.ru ?? '', /до свидания/i);
+  const thanks = lookupRomanianWord('Mersi');
+  assert.equal(thanks?.ru, 'спасибо!');
+  assert.match(thanks.note, /разговорн/i);
+  for (const entry of [farewell, thanks]) {
+    assert.equal(entry.chapterId, first.id);
+    assert.equal(entry.chapterTitle, first.title);
+  }
+});
+
+test('A0 word help keeps inflections and hyphenated requests intact and links them to their lemmas', () => {
+  for (const [text, word, lemma, ru] of [
+    ['PUNGI', 'pungi', 'pungă', 'пакеты'],
+    ['etajul', 'etajul', 'etaj', 'этаж'],
+    ['Scuzati-ma', 'scuzați-mă', 'a scuza', 'извините меня'],
+    ['Scrieţi-mi', 'scrieți-mi', 'a scrie', 'напишите мне'],
+    ['N-avem', 'n-avem', 'a avea', 'у нас нет'],
+  ]) {
+    const segments = romanianTextSegments(text);
+    assert.equal(segments.length, 1, text);
+    assert.equal(segments[0].entry?.word, word);
+    assert.equal(segments[0].entry?.lemma, lemma);
+    assert.equal(segments[0].entry?.ru, ru);
+    const base = lemma.replace(/^a /, '');
+    assert.equal(lookupRomanianWord(base)?.word, base);
+  }
+  assert.equal(lookupRomanianWord('teatrul')?.lemma, 'teatru');
+  assert.equal(lookupRomanianWord('teatru')?.ru, 'театр');
+  assert.equal(romanianTextSegments('Scuzati-ma', {maskedWords: ['scuzați-mă']})[0].entry, undefined);
 });
