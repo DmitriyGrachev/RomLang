@@ -12,6 +12,7 @@ import { catalog } from '../lib/course/data.ts';
 import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
 import { listeningReceiptSummary } from '../lib/course/deep-engine.ts';
 import { CLOCK_RETRY, MAX_CLOCK_SKEW } from '../lib/course/learning-event.ts';
+import { isRetiredExercise } from '../lib/course/learner-path.ts';
 import { contactSync } from './fixtures/contact-sync.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
 import { envelopeFromEvents, resumeEnvelope } from '../lib/course/learning-state.ts';
@@ -36,7 +37,8 @@ const client = createContentClient(path => {
 });
 const { index, route, today } = await loadPath(client);
 const now = new Date('2026-12-05T10:00:00Z');
-const [chapter, partial, assisted, theory] = today.chapters;
+const [chapter, partial, assisted, theory] = ['G.A0.09', 'G.A0.10', 'G.A0.11', 'G.A0.12']
+  .map(id => today.chapters.find(item => item.id === id)!);
 const readingExercise = chapter.exercises[0];
 
 function evidence(id: string, fields: Partial<StudyEvidence> = {}): StudyEvidence {
@@ -118,17 +120,60 @@ test('productive activity and both feedback sources are independent of form cred
   assert.equal(row.retained, 0);
 });
 
-test('Progress matches Path by level and only an entirely retained chapter counts', () => {
+test('Прогресс учитывает все главы, при работе на обязательном пути число полностью закреплённых глав совпадает с «Путём»', () => {
   assert(partial.objectives.length > 1);
   const { levels, goals } = progressViewData(today, advanced, now);
   const path = pathProgress(index, route, today, advanced.study, now);
   assert.deepEqual(levels.map(row => row.retained), path.levels.map(row => row.completed));
-  assert.deepEqual(levels.map(row => row.total), [8, 26, 35, 35, 40]);
+  assert.deepEqual(levels.map(row => row.total), [20, 26, 35, 35, 40]);
+  assert.deepEqual(levels.map(row => row.total), path.levels.map(row => row.chapters.length));
+  assert.deepEqual(path.levels.map(row => row.requiredTotal), [12, 26, 35, 35, 40]);
   assert.deepEqual(levels.map(row => row.retained), [1, 0, 0, 0, 0]);
   assert.deepEqual(levels.map(row => row.studying), [1, 0, 0, 0, 0]);
   assert.equal(goals.independent, chapter.objectives.length + 1);
   assert.equal(goals.retained, chapter.objectives.length + 1);
   assert.equal(goals.total, today.chapters.reduce((sum, item) => sum + item.objectives.length, 0));
+});
+
+test('Прогресс сохраняет зачёт и статистику чтения v17 после вывода заданий и переноса глав в факультатив', () => {
+  const completed = 'G.A0.01';
+  const started = 'G.A0.02';
+  const saved = [
+    [completed, 'control.01', 'Maria este aici'],
+    [completed, 'control.03', 'citește'],
+    [completed, 'control.05', 'Dan este acolo?'],
+    [completed, 'retention.01', 'Ana este acasă.'],
+    [completed, 'retention.02', 'Ana'],
+    [completed, 'retention.03', 'Paul nu este aici'],
+    [started, 'practice.01', 'ă'],
+  ];
+  const journal = saved.map(([chapterId, key, answer], i) => ({
+    id: 'v17-reading-' + i, type: 'study' as const,
+    at: i < 3 ? '2026-11-28T09:00:00Z' : '2026-11-29T10:00:00Z',
+    payload: {
+      chapterId, chapterVersion: DEEP_VERSION, action: 'attempt', exerciseId: chapterId + '.' + key,
+      answer, status: 'correct', novel: true, assisted: chapterId === started,
+    },
+  }));
+  assert.deepEqual(journal.filter(e => isRetiredExercise(e.payload.exerciseId)).map(e => e.payload.exerciseId),
+    ['G.A0.01.control.01', 'G.A0.01.retention.01', 'G.A0.02.practice.01']);
+  const state = reduceEvents(journal.map(event => validateEvent(event, catalog, snapshot, true)), catalog);
+  assert.deepEqual(state.study.map(e => [e.exerciseId, e.answer, e.status, e.assisted]),
+    journal.map(({ payload: p }) => [p.exerciseId, p.answer, p.status, p.assisted]));
+  const { levels, goals, skills, activity } = progressViewData(today, state, now);
+  assert.equal(levels[0].retained, 1);
+  assert.equal(levels[0].studying, 1);
+  assert.equal(goals.independent, 3);
+  assert.equal(goals.retained, 3);
+  assert.deepEqual(skills.reading, { answers: 7, first: 7, correctFirst: 6 });
+  assert.equal(activity.activeDays, 2);
+
+  const path = pathProgress(index, route, today, state.study, now);
+  const a0 = path.levels[0];
+  assert.equal(a0.completed, 0);
+  assert.equal(a0.chapters.find(row => row.id === completed && row.optional)?.statusLabel, 'Формы закреплены');
+  assert.equal(a0.chapters.find(row => row.id === started && row.optional)?.status, 'studying');
+  assert.equal(path.next?.id, 'G.A0.09');
 });
 
 test('Progress counts all reading attempts through now and grades only the first of each exercise', () => {
@@ -476,14 +521,14 @@ test('Progress renders new and advanced learners and keeps the legacy history li
     createElement(ProgressPageContent, { data: progressViewData(today, state, now), navigate }),
   );
   const fresh = render(snapshot);
-  assert.match(fresh, /Формы закреплены в 0 из 8/);
+  assert.match(fresh, /Формы закреплены в 0 из 20/);
   assert.match(fresh, /Продуктивная работа · нет данных/);
   assert.equal([...fresh.matchAll(/ещё не было/g)].length, 4);
   assert.match(fresh, /href="\?page=course&amp;id=B2"/);
 
   const experienced = render({ ...advanced, study: [...advanced.study, evidence('essay', { action: 'writing' })] });
-  assert.match(experienced, /Формы закреплены в 1 из 8/);
-  assert.match(experienced, /Продуктивная работа · выполнена в 1 из 8/);
+  assert.match(experienced, /Формы закреплены в 1 из 20/);
+  assert.match(experienced, /Продуктивная работа · выполнена в 1 из 20/);
   assert.match(experienced, /изучается 1/);
   assert.match(experienced, /Сдано работ: 1/);
   assert.match(experienced, /data-active="true"/);
@@ -534,11 +579,11 @@ test('Progress offers a history retry when the catalog is ready but the first hi
   historyAvailable = true;
   await button.props.onClick();
   assert.equal(request.mock.callCount(), 2);
-  assert.match(renderToStaticMarkup(render()), /Формы закреплены в 0 из 8/);
+  assert.match(renderToStaticMarkup(render()), /Формы закреплены в 0 из 20/);
   historyAvailable = false;
   await sync.refresh();
   assert.equal(sync.getState().status, 'error');
-  assert.match(renderToStaticMarkup(render()), /Формы закреплены в 0 из 8/);
+  assert.match(renderToStaticMarkup(render()), /Формы закреплены в 0 из 20/);
 });
 
 test('Progress shows a guest chapter answer from v1 session history and reports a signed-in failure', async t => {

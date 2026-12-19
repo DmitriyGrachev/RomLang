@@ -9,6 +9,7 @@ import {playCourseAudio} from '../lib/course/audio-playback.ts';
 import {loadIndex} from '../lib/course/content-client.ts';
 import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
 import {deepChapters} from '../lib/course/deep.ts';
+import type {DeepChapter, DeepExercise} from '../lib/course/deep-types.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
 import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import type {LearningCache} from '../lib/course/learning-cache.ts';
@@ -30,12 +31,18 @@ const {TypedAnswer} = await import('../app/ds/TypedAnswer.tsx');
 const {FeedbackBar} = await import('../app/ds/FeedbackBar.tsx');
 const {SayButton} = await import('../app/ds/SayButton.tsx');
 
+function activeControl(exercise: DeepExercise) {
+  return exercise.mode === 'control' && !isRetiredExercise(exercise.id);
+}
+
+function practiceForReview(chapter: DeepChapter) {
+  return chapter.exercises.find(exercise => exercise.mode === 'practice' && !isRetiredExercise(exercise.id)
+    && chapter.exercises.some(control => activeControl(control) && control.objectiveId === exercise.objectiveId));
+}
+
 const requiredChapters = deepChapters.filter(chapter => chapter.level === 'A1');
 const chapter = requiredChapters[0];
-const [retryChapter, loadErrorChapter, ...otherChapters] = requiredChapters.slice(1).filter(chapter => chapter.exercises.some(exercise =>
-  exercise.mode === 'practice' && chapter.exercises.some(control =>
-    control.mode === 'control' && control.objectiveId === exercise.objectiveId))).slice(0, 8);
-const activeControl = (item: typeof chapter.exercises[number]) => item.mode === 'control' && !isRetiredExercise(item.id);
+const [retryChapter, loadErrorChapter, ...otherChapters] = requiredChapters.slice(1).filter(practiceForReview).slice(0, 8);
 const control = chapter.exercises.find(activeControl)!;
 const first = 'A1.review-1';
 const second = 'A1.review-2';
@@ -807,6 +814,7 @@ test('Review keeps the loaded queue and backs off after a failed deadline refres
   const {data} = await loadReviewQueueData(learning.snapshot, Date.now(), learning.accountScope);
   assert.equal(data.dueItems.length, 0);
   assert.ok(Number.isFinite(data.nextDue));
+  assert.equal(data.nextDue, Date.now() + 86_400_000);
   const fetchBundle = globalThis.fetch;
   let requests = 0;
   t.mock.method(globalThis, 'fetch', async (...args: Parameters<typeof fetch>) => {
@@ -1591,8 +1599,7 @@ test('Review loads at most four candidate chapters concurrently', async t => {
   const testCatalog = {...catalog, studyChapters: new Map(otherChapters.map(chapter => [chapter.id, chapter]))};
   const fold = createAccumulator(testCatalog);
   for (const chapter of otherChapters) {
-    const exercise = chapter.exercises.find(exercise => exercise.mode === 'practice' &&
-      chapter.exercises.some(control => control.mode === 'control' && control.objectiveId === exercise.objectiveId))!;
+    const exercise = practiceForReview(chapter)!;
     fold.append(validateEvent({id: chapter.id, at: '2026-12-02T12:00:00Z', type: 'study',
       payload: {chapterId: chapter.id, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0]},
     }, testCatalog, fold.snapshot));
