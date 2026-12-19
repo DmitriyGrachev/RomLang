@@ -1,7 +1,7 @@
 'use client';
 import {useState,useEffect,useSyncExternalStore} from 'react';
 import {activeCheckpointReceiptIds,createLearningCache} from '../../lib/course/learning-cache';
-import {createLearningTransport} from '../../lib/course/learning-transport';
+import {createLearningTransport,requestProgress} from '../../lib/course/learning-transport';
 import {createBrowserRecovery} from '../../lib/course/recovery';
 import {createDeferredLearningSync} from '../../lib/course/deferred-learning-sync';
 import {AccountScopeError} from '../../lib/course/account-scope';
@@ -9,7 +9,7 @@ import type {RecoveryStore} from '../../lib/course/recovery';
 import type {LearningEvent,Snapshot} from '../../lib/course/types';
 
 async function request(method:'GET'|'POST',expectedAccountScope:string|null,events?:LearningEvent[]){
- const r=await fetch('/api/learning',{method,cache:'no-store',...(method==='POST'?{headers:{'Content-Type':'application/json'},body:JSON.stringify({events,expectedAccountScope})}:{})});
+ const r=await requestProgress('/api/learning',{method,cache:'no-store',...(method==='POST'?{headers:{'Content-Type':'application/json'},body:JSON.stringify({events,expectedAccountScope})}:{})});
  const d=await r.json() as {snapshot?:Snapshot;accountScope?:string;error?:string;code?:string;eventId?:string};
  if(!r.ok||!d.snapshot){const e=new Error(d.error||'Нет связи. Повтори сохранение; не закрывай вкладку до подтверждения.') as Error&{status:number;code?:string;eventId?:string};e.status=r.status;e.code=d.code;e.eventId=d.eventId;throw e}
  if(d.accountScope!==expectedAccountScope)throw new AccountScopeError();

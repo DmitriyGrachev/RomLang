@@ -3,6 +3,26 @@ import type {LearningTransportV2} from './client-sync-v2.ts';
 import type {LearningEnvelope} from './learning-state.ts';
 import type {LearningEvent} from './types.ts';
 
+export function connectionMessage(address: Pick<Location, 'hostname' | 'port'> | undefined = globalThis.location) {
+  if (address?.hostname === '127.0.0.1' && address.port === '5173') {
+    return 'Нет связи с локальным курсом. Если сервер остановился, снова запусти START_LOCAL.cmd.';
+  }
+  if (address && ['127.0.0.1', 'localhost', '[::1]'].includes(address.hostname)) {
+    return 'Нет связи с локальным курсом. Проверь, что сервер запущен по прежнему адресу.';
+  }
+  return 'Нет связи с сервером курса. Проверь подключение.';
+}
+
+export async function requestProgress(path: string, init: RequestInit, request = fetch) {
+  try {
+    return await request(path, init);
+  } catch (cause) {
+    // Only a rejected fetch. HTTP errors and account checks have their own recovery steps.
+    if (!(cause instanceof TypeError)) throw cause;
+    throw new Error(connectionMessage(), {cause});
+  }
+}
+
 export function createLearningTransport(accountScope: string, request = fetch): LearningTransportV2 {
   async function json<T>(response: Response): Promise<T> {
     if (response.ok) return response.json();
@@ -13,17 +33,17 @@ export function createLearningTransport(accountScope: string, request = fetch): 
   }
 
   function get(path: string, etag?: string | null) {
-    return request('/api/learning' + path, {
+    return requestProgress('/api/learning' + path, {
       cache: 'no-store',
       headers: {'X-Learning-Account-Scope': accountScope, ...(etag ? {'If-None-Match': etag} : {})},
-    });
+    }, request);
   }
 
   async function post<T>(path: string, body: object): Promise<T> {
-    return json(await request('/api/learning' + path, {
+    return json(await requestProgress('/api/learning' + path, {
       method: 'POST', cache: 'no-store', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({...body, expectedAccountScope: accountScope}),
-    }));
+    }, request));
   }
 
   return {

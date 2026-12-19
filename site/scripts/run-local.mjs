@@ -1,8 +1,8 @@
-import { spawn } from 'node:child_process';
 import { copyFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSnapshot, isPortOpen } from './local-backup.mjs';
+import { startLocalWrangler } from './local-wrangler.mjs';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let host = '127.0.0.1';
@@ -51,12 +51,7 @@ if (sandbox) {
 copyFileSync(resolve(projectRoot, 'local/worker.mjs'), resolve(projectRoot, 'dist/server/local-worker.mjs'));
 console.log(`RomLang local: http://127.0.0.1:${port}/`);
 console.log(`Progress is stored in site/${stateDir}. Keep this terminal open; press Ctrl+C to stop.`);
-const child = spawn(process.execPath, [
-  resolve(projectRoot, 'node_modules/wrangler/bin/wrangler.js'),
-  'dev', '--config', 'wrangler.local.json', '--local',
-  '--persist-to', stateDir, '--ip', host, '--port', port,
-  '--inspector-port', '0',
-], { cwd: projectRoot, env: process.env, stdio: 'inherit' });
+const child = startLocalWrangler({ projectRoot, stateDir, host, port });
 
 child.on('error', error => {
   console.error(`Unable to start RomLang: ${error.message}`);

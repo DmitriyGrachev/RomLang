@@ -12,7 +12,7 @@ import {eventsByIds, exportPage, importEvents} from '../lib/course/learning-io.t
 import {envelopeFromEvents} from '../lib/course/learning-state.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
 import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
-import {createLearningTransport} from '../lib/course/learning-transport.ts';
+import {connectionMessage, createLearningTransport} from '../lib/course/learning-transport.ts';
 import {createBrowserRecovery} from '../lib/course/recovery.ts';
 import {createLearningSync, v1LearningAdapter} from '../lib/course/sync.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
@@ -80,7 +80,7 @@ async function fixture() {
   let failingImport = -1;
   let serverCatalog = catalog;
   const request: typeof fetch = async (url, init) => {
-    if (offline) throw new Error('offline');
+    if (offline) throw new TypeError('Failed to fetch');
     const path = new URL(String(url), 'https://local.invalid');
     const headers = new Headers(init?.headers);
     const accountScope = await learningAccountScope(user);
@@ -151,6 +151,50 @@ async function fixture() {
     setServerCatalog: (value: typeof catalog) => {serverCatalog = value},
   };
 }
+
+test('a local outage after a successful request preserves an A0 answer across reload and retry', async t => {
+  Object.defineProperty(globalThis, 'location', {configurable: true, value: new URL('http://127.0.0.1:5173/')});
+  t.after(() => { Reflect.deleteProperty(globalThis, 'location'); });
+  const remote = await fixture();
+  const first = remote.client();
+  await first.initialize();
+  const chapterId = 'G.A0.01';
+  const view = first.send('study', {chapterId, action: 'view'});
+  await first.retry();
+  assert.equal(first.getState().status, 'saved');
+
+  remote.goOffline(true);
+  const answer = first.send('study', {
+    chapterId, action: 'attempt', exerciseId: 'G.A0.01.practice.cine-citeste', answer: 'Ana',
+  });
+  await first.retry();
+  assert.match(first.getState().error, /START_LOCAL\.cmd/);
+  assert.equal(first.getState().hasPending, true);
+  assert.deepEqual((await remote.cache().read())?.pending.map(item => item.id), [answer.id]);
+
+  const reloaded = remote.client();
+  await reloaded.initialize();
+  assert.match(reloaded.getState().error, /START_LOCAL\.cmd/);
+  remote.goOffline(false);
+  await reloaded.retry();
+  await reloaded.retry();
+  assert.equal(reloaded.getState().status, 'saved');
+  assert.equal(reloaded.getState().hasPending, false);
+  assert.equal(await remote.store.count('learner'), 2);
+  assert.deepEqual(reloaded.getState().snapshot.study.map(item => item.id), [view.id, answer.id]);
+  assert.equal(reloaded.getState().snapshot.study[1].status, 'correct');
+});
+
+test('a hosted connection failure and an HTTP rejection keep distinct recovery messages', async () => {
+  for (const url of ['http://127.0.0.1:5174/', 'http://[::1]:5173/', 'http://localhost:5173/']) {
+    assert.match(connectionMessage(new URL(url)), /прежнему адресу/);
+  }
+  const offline = createLearningTransport('test', async () => { throw new TypeError('Failed to fetch'); });
+  await assert.rejects(offline.load(null), {message: 'Нет связи с сервером курса. Проверь подключение.'});
+  const rejected = createLearningTransport('test', async () =>
+    Response.json({code: 'busy', error: 'Сервер занят.'}, {status: 409}));
+  await assert.rejects(rejected.load(null), {message: 'Сервер занят.', status: 409, code: 'busy'});
+});
 
 test('a lost ACK retries the same ID and rebases without duplicating evidence', async () => {
   const remote = await fixture();

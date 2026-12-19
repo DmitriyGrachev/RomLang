@@ -13,7 +13,7 @@ if not exist "node_modules\wrangler\bin\wrangler.js" goto missing_dependencies
 if not exist "dist\server\index.js" goto missing_build
 if not exist "dist\client\" goto missing_build
 
-echo Starting RomLang v17. Keep this window open.
+echo Starting RomLang locally. Keep this window open.
 echo After the server is ready, open this address:
 echo http://127.0.0.1:5173/
 echo.
@@ -50,5 +50,6 @@ exit /b 1
 :failed
 echo.
 echo The server stopped. Keep the error above for troubleshooting.
+echo Keep the course tab open. Restart START_LOCAL.cmd and retry saving in the same tab.
 pause
 exit /b 1

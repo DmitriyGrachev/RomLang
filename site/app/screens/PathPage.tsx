@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { ContentLoadError, loadSearch } from '../../lib/course/content-client.ts';
+import { connectionMessage } from '../../lib/course/learning-transport.ts';
 import { loadPath, pathDestination, pathProgress, pathSections, pathTargetId, resolvePathTarget, searchPath, type PathAction, type PathReturn, type PathSearchResult } from '../../lib/course/view-data/path.ts';
 import type { StudyLevel } from '../../lib/course/deep-types.ts';
 import type { Navigate } from '../components/CourseApp';
@@ -37,10 +38,14 @@ function usePathContent<T>(load: (() => Promise<T>) | undefined) {
   };
 }
 
-function LoadError({ error, retry }: { error: unknown; retry: () => void }) {
-  const message = error instanceof ContentLoadError && error.kind === 'missing'
-    ? 'Материалы курса временно недоступны.'
-    : 'Не удалось загрузить материалы курса.';
+function LoadError({ error, retry, syncError }: { error: unknown; retry: () => void; syncError: boolean }) {
+  let message = 'Не удалось загрузить материалы курса.';
+  if (error instanceof ContentLoadError) {
+    if (error.kind === 'missing') message = 'Материалы курса временно недоступны.';
+    if (error.kind === 'network' && error.cause instanceof TypeError) {
+      message = syncError ? 'Когда связь восстановится, повтори загрузку материалов.' : connectionMessage();
+    }
+  }
   return <div className="rl-path-error">
     <p role="alert">{message}</p>
     <Button onClick={retry}>Повторить загрузку</Button>
@@ -66,7 +71,7 @@ export default function PathPage({ learning, navigate, levelId }: PathPageProps)
     {content.value
       ? <LoadedPath key={learning.accountScope} {...content.value} learning={learning} navigate={navigate} levelId={levelId} />
       : content.error
-        ? <LoadError error={content.error} retry={content.retry} />
+        ? <LoadError error={content.error} retry={content.retry} syncError={learning.status === 'error'} />
         : <p role="status">Загружаем путь курса…</p>}
   </section>;
 }
@@ -138,7 +143,7 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
         placeholder="Тема, форма или материал"
         onFocus={() => setSearchStarted(true)} onChange={event => setQuery(event.target.value)} />
       {query.trim() && <div className="rl-path-results">
-        {search.error ? <LoadError error={search.error} retry={search.retry} />
+        {search.error ? <LoadError error={search.error} retry={search.retry} syncError={learning.status === 'error'} />
           : !search.value ? <p role="status">Загружаем поиск…</p>
             : results.length ? <ul aria-label="Результаты поиска">
               {results.map(result => <li key={result.target}>

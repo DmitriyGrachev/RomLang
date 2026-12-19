@@ -140,7 +140,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
   go(id);
  };
  const focus=['session','lesson','legacy-review','endings','clinic','life','examB2','deep-practice','diagnostic','exam-lab'].includes(loc.page);
- const saveStatus=<span className="edition-save" aria-live="polite">{learning.status==='saved'?<Check size={14}/>:<Cloud size={14}/>} {guest?'Вход не выполнен':learning.conflicts.length?'Есть ответы для разбора':learning.status==='loading'?'Загружаем прогресс':learning.status==='saved'?'Прогресс сохранён':learning.status==='saving'?'Сохраняем…':learning.status==='signin'?'Войдите для сохранения':'Есть несохранённые ответы'}</span>;
+ const saveStatus=<span className="edition-save" aria-live="polite">{learning.status==='saved'?<Check size={14}/>:<Cloud size={14}/>} {guest?'Вход не выполнен':learning.conflicts.length?'Есть ответы для разбора':learning.status==='loading'?'Загружаем прогресс':learning.status==='saved'?'Прогресс сохранён':learning.status==='saving'?'Сохраняем…':learning.status==='signin'?'Войдите для сохранения':learning.hasPending?'Есть несохранённые ответы':'Не удалось обновить прогресс'}</span>;
  const primary=()=>{
   // Nothing to show without any progress data (the catalog or the first load failed): the banner above offers a retry.
   if(learning.status==='error'&&!learning.hasSnapshot)return null;
@@ -196,7 +196,10 @@ export function CourseWorkspace({learning}:{learning:Learning}){
   }
  };
  return <RomanianTextProvider learning={learning} resetKey={loc.page+'~'+(loc.id??'')}><AppShell page={loc.page} modalLesson={Boolean(chapterId)} sync={sync} reviewCount={reviewCount} savedWordCount={savedWordCount} navigate={navigate} onExitLesson={exitLesson} saveStatus={saveStatus} signInHref={guest ? signInHref : null} legacyFocus={focus}>
-    {learning.status==='error'||(!guest&&learning.status==='signin')?<div className="sync-banner" role="alert"><span>{learning.error}</span>{guest||learning.status==='signin'?<a href={signInHref} target="_top">Войти через ChatGPT <ArrowRight size={16}/></a>:<button onClick={()=>void Promise.resolve(learning.retry()).catch(()=>{})}>Повторить сохранение</button>}</div>:null}
+    {learning.status==='error'||(!guest&&learning.status==='signin')?<div className="sync-banner" role="alert">
+      <span>{learning.error}{learning.status==='error'&&learning.hasPending?' Не закрывай вкладку до подтверждения сохранения.':''}</span>
+      {guest||learning.status==='signin'?<a href={signInHref} target="_top">Войти через ChatGPT <ArrowRight size={16}/></a>:<button onClick={()=>void Promise.resolve(learning.retry()).catch(()=>{})}>{learning.hasPending?'Повторить сохранение':'Обновить прогресс'}</button>}
+    </div>:null}
    {learning.recoveryWarning?<div className="sync-banner" role="alert">{learning.recoveryWarning}</div>:null}
    {learning.provisional?<div className="sync-banner" role="status">Показан предварительный прогресс. После сверки с сервером результаты обновятся.</div>:null}
    {learning.conflicts.length?<div className="sync-banner" role="alert"><div><strong>{learning.conflicts.length} ответов требуют разбора.</strong><p>Сохранённая попытка изменилась в другой вкладке или на другом устройстве. Эти локальные ответы сохранены отдельно в текущей вкладке; завершённые результаты не изменены. Остальная работа синхронизируется.</p><details><summary>Посмотреть причины</summary>{learning.conflicts.map(c=><p key={c.event.id}>{String(c.event.payload.itemId??c.event.payload.exerciseId??c.event.payload.chapterId??c.event.id)}: {c.reason}</p>)}</details></div><button onClick={learning.exportConflicts}>Скачать ответы для разбора</button></div>:null}

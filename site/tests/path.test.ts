@@ -332,9 +332,11 @@ test('the B2 situation title has a Romanian language and font marker', () => {
   assert.match(output, /Ситуация · <span lang="ro" class="rl-ds-ro">Spațiul comun: propunere și obiecție<\/span>/);
 });
 
-function mountPath(t: TestContext) {
-  t.mock.method(globalThis, 'fetch', (path: string) =>
-    Promise.resolve(new Response(readFileSync(join(directory, decodeURI(path.slice('/content/'.length))), 'utf8'))));
+function mountPath(t: TestContext, offline?: (path: string) => boolean) {
+  t.mock.method(globalThis, 'fetch', async (path: string) => {
+    if (offline?.(path)) throw new TypeError('Failed to fetch');
+    return new Response(readFileSync(join(directory, decodeURI(path.slice('/content/'.length))), 'utf8'));
+  });
   const { container, root, close } = todayRoot();
   const storage = new Map<string, string>();
   const entries: { href: string; state: unknown }[] = [{ href: 'http://localhost/?page=course&id=A0', state: null }];
@@ -421,6 +423,25 @@ const routerState = { from: { page: 'today' }, __NA: true, routerTree: ['root'] 
 const levelCheck: PathReturn = {
   accountScope: 'account-a', level: 'A0', chapterId: null, target: pathTargetId('A0', 'level-check'), offset: 635,
 };
+
+test('Path reloads a failed route in the same tab when the local server returns', async t => {
+  Object.defineProperty(globalThis, 'location', { configurable: true, value: new URL('http://127.0.0.1:5173/') });
+  t.after(() => { Reflect.deleteProperty(globalThis, 'location'); });
+  let stopped = true;
+  const path = mountPath(t, url => stopped && url.endsWith('/route.json'));
+  try {
+    await path.show();
+    assert.match(path.container.textContent, /START_LOCAL\.cmd/);
+    const retry = path.container.findButton('Повторить загрузку');
+    assert.ok(retry);
+    stopped = false;
+    await act(async () => { retry.click(); });
+    assert.ok(path.container.findButton('B2'));
+    assert.doesNotMatch(path.container.textContent, /START_LOCAL\.cmd/);
+  } finally {
+    await path.close();
+  }
+});
 
 test('switching levels clears the return and keeps focus on the level button without moving the viewport', async t => {
   const path = mountPath(t);
