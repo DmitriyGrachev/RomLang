@@ -3759,7 +3759,7 @@
       {
         "wrong": "două sute grame",
         "right": "două sute de grame",
-        "why": "Сотни требуют de перед единицей количества."
+        "why": "После круглых сотен ставь de. Сравни o sută nouăsprezece grame и o sută douăzeci de grame."
       },
       {
         "wrong": "Taie le!",
