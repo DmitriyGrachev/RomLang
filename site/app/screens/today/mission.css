@@ -1,0 +1,25 @@
+.rl-life-mission {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--rl-ds-ink);
+}
+
+.rl-life-mission p { margin: 0; }
+.rl-life-mission p:last-child { color: var(--rl-ds-ink-2); }
+
+.rl-life-mission-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.rl-life-mission-row .rl-ds-ro {
+  font: 600 clamp(22px, 4vw, 30px)/1.25 var(--rl-ds-ro);
+}
+
+.rl-life-mission-row [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--rl-ds-green);
+}
