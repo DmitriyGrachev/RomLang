@@ -163,7 +163,7 @@ test('G.A1.07.o2 проверяет одну форму цвета у двух �
   assert.ok(item && !item.recovery);
   assert.match(item.prompt, /un pom ___/i);
   assert.match(item.prompt, /o carte ___/i);
-  assert.match(item.prompt, /обеим группам/);
+  assert.match(item.prompt, /одно слово.*в оба пропуска/u);
   assert.equal(gradeDeepAnswer('verzi', item).status, 'incorrect');
   assert.equal(gradeDeepAnswer('verde verdă', item).status, 'incorrect');
   attempt(chapter, history, item, now + DAY_MS, 'verde');

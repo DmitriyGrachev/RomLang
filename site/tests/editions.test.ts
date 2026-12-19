@@ -112,7 +112,16 @@ test(`${chapterId} was added after both snapshots and has no published work or v
   }
   for (const exercise of chapter.exercises) {
     const exerciseId = exercise.id;
-    assert.deepEqual(editions.exercises[exerciseId], {published: null, base: null}, exerciseId);
+    const entry = editions.exercises[exerciseId];
+    if (chapter.level === 'A1' && entry.before9) {
+      const {before7, before9, ...early} = entry;
+      assert.deepEqual(early, {published: null, base: null}, exerciseId);
+      assert.ok(before7);
+      assert.deepEqual(before7.answers, exercise.answers, exerciseId);
+      assert.deepEqual({prompt: before7.prompt, hint: before7.hint, explanation: before7.explanation}, before9);
+    } else {
+      assert.deepEqual(entry, {published: null, base: null}, exerciseId);
+    }
     for (const rules of [undefined, 2, 3, 4]) {
       assert.equal(importAnswerKey(chapter, exercise, rules), null, exerciseId);
       assert.equal(importAnswerKey(server, exercise, rules), null, exerciseId);
@@ -161,7 +170,13 @@ test('A1.22 keeps the published Ana question, base gap and current gap separate 
     assert.deepEqual(base.result, {status: 'correct', canonical: 'Îmi'});
     assert.equal(check('Ana', rules).result.status, 'incorrect');
   }
-  for (const rules of [5, 6, GRADING_RULES]) assert.equal(check('Îmi', rules).exercise, exercise);
+  for (const rules of [5, 6, 7, 8]) {
+    const reviewed = check('Îmi', rules);
+    assert.deepEqual(reviewed.exercise.answers, exercise.answers);
+    assert.deepEqual(reviewed.result, {status: 'correct', canonical: 'Îmi'});
+    assert.equal(reviewed.exercise.prompt, editions.exercises[exerciseId].before9?.prompt ?? exercise.prompt);
+  }
+  assert.equal(check('Îmi', GRADING_RULES).exercise, exercise);
 });
 
 test('import cannot earn control or retention credit for carte under any edition', async () => {

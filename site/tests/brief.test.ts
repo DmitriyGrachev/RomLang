@@ -8,7 +8,9 @@ import {deepChapters} from '../lib/course/deep.ts';
 import type {BriefScreen} from '../lib/course/deep-types.ts';
 import {buildLessonSteps, isVisibleLessonStep} from '../lib/course/lesson-steps.ts';
 import {retiredIds} from '../lib/course/retired-ids.ts';
-import {briefIssues} from '../scripts/validate-brief.mjs';
+import {lessonReason} from '../lib/course/lesson-display.ts';
+import {BANNED, briefIssues} from '../scripts/validate-brief.mjs';
+import {words} from '../scripts/explanations-metrics.mjs';
 
 const article = deepChapters.find(chapter => chapter.id === 'G.A1.06')!;
 const issues = (brief: BriefScreen[]): string[] => {
@@ -17,6 +19,32 @@ const issues = (brief: BriefScreen[]): string[] => {
 };
 const change = (index: number, patch: Partial<BriefScreen>) =>
   article.brief!.map((screen, position) => position === index ? {...screen, ...patch} : screen);
+
+test('all live A1 tasks have brief feedback and show the reason in full', () => {
+  let total = 0;
+  const chapters = deepChapters.filter(chapter => chapter.level === 'A1');
+  assert.equal(chapters.length, 26);
+  for (const chapter of chapters) {
+    assert.ok(chapter.brief?.length, chapter.id);
+    for (const item of chapter.exercises) {
+      if (retiredIds.has(item.id) || item.id.endsWith('.recovery')) continue;
+      total++;
+      const hint = words(item.hint ?? '');
+      const explanation = words(item.explanation);
+      assert.ok(hint > 0 && hint <= 12, item.id);
+      assert.ok(explanation >= 6 && explanation <= 20, item.id);
+      for (const [pattern] of BANNED) {
+        for (const text of [item.prompt, item.hint ?? '', item.explanation]) {
+          assert.doesNotMatch(text, pattern, item.id);
+        }
+      }
+      if (item.kind === 'explain') continue;
+      const canonical = item.answers[0];
+      assert.equal(lessonReason(item, canonical, canonical, 'correct'), item.explanation, item.id);
+    }
+  }
+  assert.equal(total, 751);
+});
 
 test('short theory keeps every lesson checkpoint position', () => {
   const ready = deepChapters.filter(chapter => chapter.brief);

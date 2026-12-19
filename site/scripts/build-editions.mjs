@@ -60,6 +60,11 @@ const originals = new Map(chapters(published).map(chapter => [chapter.id, chapte
 const locals = new Map(chapters(base).map(chapter => [chapter.id, chapter]));
 // Rules 5 and 6 shared the exercise bank immediately before rules 7.
 const before7 = new Map(chapters('2a77045').map(chapter => [chapter.id, chapter]));
+// Rules 7 and 8 shared the A1 bank. Only wording can be archived without a new grading key.
+const recoveryBefore9 = read('recovery', '57393dc');
+const before9 = new Map(read('A1', '57393dc').flatMap(chapter =>
+  addRecoveryChecks(chapter, recoveryBefore9).exercises.map(item => [item.id, exerciseText(item)])));
+const correctedTranslations = new Set(['G.A1.10.control.vorba-cu-sora', 'G.A1.19.retention.a279']);
 // The last release before the listening and speaking replacements. Keep the
 // previous rubric and key even when neither early snapshot had this chapter.
 const priorRef = '813fdc4';
@@ -82,9 +87,29 @@ for (const chapter of chapters()) {
     const entry = history(first.get(item.id) ?? null, second.get(item.id) ?? null, current);
     const previous = third.get(item.id) ?? null;
     if (!equal(previous, current)) entry.before7 = previous;
+    const earlier = before9.get(item.id);
+    if (earlier && !equal(earlier, current)) {
+      const {prompt, hint, explanation} = earlier;
+      const wording = {prompt, hint, explanation};
+      if (correctedTranslations.has(item.id) && earlier.translation !== current.translation
+        && earlier.translation?.trim() && current.translation?.trim()) {
+        wording.translation = earlier.translation;
+      }
+      if (!equal(earlier, {...current, ...wording})) {
+        throw new Error('Review changes beyond A1 wording for ' + item.id);
+      }
+      entry.before9 = wording;
+    }
     if (!Object.keys(entry).length) continue;
     exercises[item.id] = entry;
     ids[item.id] = {published: gradingKey(entry.published), base: gradingKey(entry.base), before7: gradingKey(entry.before7)};
+    if (entry.before9) {
+      ids[item.id].before9 = true;
+      // Only editions identical to the last A1 bank can keep drafts across this wording change.
+      const snapshots = {published: first.get(item.id), base: second.get(item.id), before7: previous};
+      const compatible = Object.keys(snapshots).filter(key => equal(snapshots[key], earlier));
+      if (compatible.length) ids[item.id].compatibleDrafts = compatible;
+    }
   }
 
   const old = prior.get(chapter.id);
@@ -144,6 +169,6 @@ writeFileSync(new URL('content/deep/editions.json', root), JSON.stringify({exerc
 writeFileSync(new URL('lib/course/edition-index.json', root), JSON.stringify(index) + '\n');
 for (const [label, entries] of Object.entries({exercises, productive})) {
   const count = key => Object.values(entries).filter(entry => entry[key] && entry[key] !== 'published').length;
-  const extra = label === 'exercises' ? `, ${count('before7')} before rules 7` : '';
+  const extra = label === 'exercises' ? `, ${count('before7')} before rules 7, ${count('before9')} before rules 9` : '';
   console.log(`${label}: ${count('published')} published, ${count('base')} base${extra}`);
 }

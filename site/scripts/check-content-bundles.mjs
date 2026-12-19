@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {isDeepStrictEqual} from 'node:util';
 import {createHash} from 'node:crypto';
 import {mkdtempSync, readFileSync, readdirSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -214,9 +215,29 @@ try {
     if (!part || !chapter) continue;
     const gradingIndex = {};
     for (const [id, entry] of Object.entries(part.exercises)) {
-      assert(chapter.exercises.some(item => item.id === id), id);
+      const exercise = chapter.exercises.find(item => item.id === id);
+      assert(exercise, id);
+      let compatibleDrafts;
+      if (entry.before9) {
+        assert.equal(chapter.level, 'A1', id);
+        const fields = ['explanation', 'hint', 'prompt'];
+        if ('translation' in entry.before9) {
+          assert(['G.A1.10.control.vorba-cu-sora', 'G.A1.19.retention.a279'].includes(id), id);
+          assert(entry.before9.translation.trim() && exercise.translation.trim(), id);
+          assert.notEqual(entry.before9.translation, exercise.translation, id);
+          fields.push('translation');
+        }
+        assert.deepEqual(Object.keys(entry.before9).sort(), fields, id);
+        const {context, translation, choices} = exercise;
+        const earlier = serialized({...answerKey(exercise), context, translation, choices, ...entry.before9});
+        const compatible = ['published', 'base', 'before7'].filter(key =>
+          isDeepStrictEqual(entry[key] === 'published' ? entry.published : entry[key], earlier));
+        if (compatible.length) compatibleDrafts = compatible;
+      }
       gradingIndex[id] = {
         published: answerKey(entry.published), base: answerKey(entry.base), before7: answerKey(entry.before7),
+        before9: entry.before9 && true,
+        compatibleDrafts,
       };
     }
     for (const [id, entry] of Object.entries(part.productive)) {

@@ -94,7 +94,8 @@ export async function loadTodayContent(
     if (candidate && candidate.chapterIds.every(id => known.has(id))) {
       const chapters = await loadSessionChapters(candidate.chapterIds);
       if (!sameRevision()) return;
-      const restored = restoreStudySession(candidate.raw, accountScope, history, { chapters });
+      const archive = new Map([...chapterBundles].flatMap(([id, bundle]) => bundle.editions ? [[id, bundle.editions] as const] : []));
+      const restored = restoreStudySession(candidate.raw, accountScope, history, { chapters, archive });
       if (!restored) discardRejectedStoredSession(storage, accountScope, candidate.raw);
       session = resumableStudySession(restored, accountScope);
     }

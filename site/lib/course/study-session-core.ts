@@ -1,4 +1,4 @@
-import {previousExercise} from './editions.ts';
+import {previousExercise, withPreviousWording, type ChapterEditions} from './editions.ts';
 import {spacePracticeAnswers} from './exercise-order.ts';
 import {DEEP_VERSION, normalizeDeep, studyAnswerFeedback} from './deep-grading.ts';
 import {isOptionalChapter, isRetiredExercise} from './learner-path.ts';
@@ -53,7 +53,7 @@ export type StudySessionStep = {
   total: number;
   feedback?: StudySessionAttempt;
 };
-type Options = {chapters: readonly DeepChapter[]; now?: number; id?: string};
+type Options = {chapters: readonly DeepChapter[]; now?: number; id?: string; archive?: ReadonlyMap<string, ChapterEditions>};
 type StorageReader = Pick<Storage, 'getItem'>;
 const MAX_IDLE_MS = 7 * 86_400_000;
 const validId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9_.:-]{1,100}$/.test(value);
@@ -135,9 +135,13 @@ export function studySessionPreparation(chapter: DeepChapter, current: DeepExerc
 }
 
 /** Detect changed authored exercises even when a content edit preserves DEEP_VERSION. */
-function contentKey(items: readonly StudySessionItem[], chapters: readonly DeepChapter[]) {
+function contentKey(items: readonly StudySessionItem[], chapters: readonly DeepChapter[], archive?: Options['archive']) {
   const index = chapterIndex(chapters);
-  const text = JSON.stringify(items.map(item => [item.chapterId, index.get(item.chapterId)?.exercises.find(exercise => exercise.id === item.exerciseId)]));
+  const text = JSON.stringify(items.map(({chapterId, exerciseId}) => {
+    const exercise = index.get(chapterId)?.exercises.find(item => item.id === exerciseId);
+    const wording = archive?.get(chapterId)?.exercises[exerciseId]?.before9;
+    return [chapterId, wording && exercise ? withPreviousWording(exercise, wording) : exercise];
+  }));
   let hash = 2166136261;
   for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
   return (hash >>> 0).toString(16);
@@ -322,6 +326,25 @@ export function readStoredStudySessionCandidate(storage: StorageReader, accountS
   return {raw, chapterIds: [...new Set(items.map(item => item.chapterId))]};
 }
 
+/** Only fetch archives for old A1 rounds. Parked mistake rounds can span chapters. */
+export function sessionArchiveIds(storage: StorageReader, accountScope: string | null, chapters: readonly DeepChapter[], source?: string) {
+  const key = studySessionStorageKey(accountScope);
+  if (!key) return [];
+  const ids = new Set<string>();
+  const index = chapterIndex(chapters);
+  for (const name of source === 'mistakes' ? [key, key + ':mistakes'] : [key]) {
+    try {
+      const saved = parseStoredSession(storage.getItem(name), accountScope, Date.now());
+      if (!saved || saved.contentKey === contentKey(saved.items, chapters)) continue;
+      for (const {chapterId, exerciseId} of saved.items) {
+        const entry = index.get(chapterId)?.editionIndex?.[exerciseId];
+        if (entry && 'before9' in entry && entry.before9) ids.add(chapterId);
+      }
+    } catch { /* Ignore malformed storage, as in storedRound. */ }
+  }
+  return [...ids];
+}
+
 /** Cached cursors are untrusted; grades and receipts are rebuilt from accepted history. */
 export function restoreStudySession(raw: unknown, accountScope: string | null, history: readonly StudyEvidence[], options: Options): StudySessionState | null {
   try {
@@ -337,7 +360,8 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
       if (!index.get(item.chapterId)?.exercises.some(exercise => exercise.id === item.exerciseId && (route.source==='mistakes'||exercise.mode === 'practice'))) return null;
     }
     for (const item of saved.items) selected.set(item.exerciseId, item.chapterId);
-    if (saved.contentKey !== contentKey(saved.items, chapters)) return null;
+    const currentKey = contentKey(saved.items, chapters);
+    if (saved.contentKey !== currentKey && (!options.archive || saved.contentKey !== contentKey(saved.items, chapters, options.archive))) return null;
     const byId = new Map(history.map(evidence => [evidence.id, evidence]));
     if (!Array.isArray(saved.baselineEventIds) || saved.baselineEventIds.length > 100_000
       || new Set(saved.baselineEventIds).size !== saved.baselineEventIds.length
@@ -360,7 +384,7 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
     let round: StudySessionState = {
       format: 'romana-short-session', version: 1, chapterVersion: DEEP_VERSION, accountScope,
       id: saved.id, route: {...route}, createdAt: saved.createdAt, updatedAt: saved.updatedAt,
-      contentKey: saved.contentKey, items: saved.items.map(item => ({...item})), baselineEventIds: [...saved.baselineEventIds],
+      contentKey: currentKey, items: saved.items.map(item => ({...item})), baselineEventIds: [...saved.baselineEventIds],
       attempts: [], acknowledged: 0, draft: '', helpedExerciseIds: [...saved.helpedExerciseIds], hintOpen: false, phase: 'first',
       ...(saved.retiredInputs && {retiredInputs: saved.retiredInputs}),
     };

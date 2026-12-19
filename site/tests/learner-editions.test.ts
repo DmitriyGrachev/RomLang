@@ -6,10 +6,12 @@ import {GRADING_RULES} from '../lib/course/grading-rules.ts';
 import {catalog, courseVersion} from '../lib/course/data.ts';
 import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
 import {DEEP_VERSION, gradeDeepAnswer} from '../lib/course/deep-grading.ts';
+import {answerSentence} from '../lib/course/exercise-feedback.ts';
+import {exercisePresentation} from '../lib/course/exercise-presentation.ts';
 import {addRecoveryChecks} from '../lib/course/deep-recovery.ts';
 import type {DeepChapter, StudyEvidence} from '../lib/course/deep-types.ts';
 import {
-  attemptReview, importAnswerKey, previousEditionNote, previousExercise, type ChapterEditions,
+  attemptReview, importAnswerKey, previousEditionNote, previousExercise, previousExerciseText, type ChapterEditions,
 } from '../lib/course/editions.ts';
 import {importEvents} from '../lib/course/learning-io.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
@@ -17,6 +19,8 @@ import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import {emptySnapshot, reduceEvents, validateEvent} from '../lib/course/record-engine.ts';
 import {SCHEDULE_POLICY} from '../lib/course/retention-schedule.ts';
 import {serverCatalog} from '../lib/course/server-catalog.ts';
+import {readPracticeDraft} from '../lib/course/practice-draft.ts';
+import {advanceStudySession, recordStudySessionAttempt, restoreStudySession, startStudySession} from '../lib/course/study-session-core.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
 const root = new URL('../', import.meta.url);
@@ -54,7 +58,7 @@ for (const {number, old, added} of cases) {
 
   test(id + ' accepts both punctuation variants under rules 7 and the current rules and keeps the requested conjunction', () => {
     assert.deepEqual(new Set(item.answers), new Set([...old, ...added]));
-    assert.match(item.explanation, /Nu vin, pentru că lucrez/);
+    assert.match(editions.exercises[id].before9?.explanation ?? item.explanation, /Nu vin, pentru că lucrez/);
     for (const source of [catalog, serverCatalog()]) {
       for (const answer of [...old, ...added]) {
         const raw = attempt(id, 5, answer);
@@ -67,7 +71,9 @@ for (const {number, old, added} of cases) {
       assert.equal(saved.payload.rules, 7);
       assert.equal(saved.payload.status, 'correct');
       assert.equal(saved.payload.canonical, added[0]);
-      assert.equal(attemptReview(item, reduceEvents([saved], source).study[0], editions).exercise, item);
+      const review = attemptReview(item, reduceEvents([saved], source).study[0], editions);
+      assert.deepEqual(review.exercise, {...item, ...editions.exercises[id].before9});
+      assert.deepEqual(review.result, {status: 'correct', canonical: added[0]});
     }
     assert.equal(gradeDeepAnswer('Nu vin, pentru ca lucrez.', item).status, 'spelling');
     assert.equal(gradeDeepAnswer('Nu vin pentru, că lucrez.', item).status, 'incorrect');
@@ -140,6 +146,84 @@ test('a later exercise cannot earn credit in a pre-7 import or normalized queue'
         const {payload} = validateEvent(queued, source, emptySnapshot(), context);
         assert.deepEqual([payload.rules, payload.status, payload.canonical], [rules, 'pending', undefined]);
       }
+    }
+  }
+});
+
+test('A1 preserves wording, grading and draft compatibility from 57393dc across all historical rules', t => {
+  try {
+    execFileSync('git', ['cat-file', '-e', '57393dc^{commit}'], {cwd: root, stdio: 'ignore'});
+  } catch {
+    return t.skip('Git history unavailable for 57393dc');
+  }
+  const read = (file: string) => JSON.parse(execFileSync('git', ['show', '57393dc:site/content/deep/' + file + '.json'],
+    {cwd: root, encoding: 'utf8', maxBuffer: 32 << 20}));
+  const recovery = read('recovery');
+  const scope = 'a'.repeat(64);
+  const indexBefore9 = JSON.parse(execFileSync('git', ['show', '57393dc:site/lib/course/edition-index.json'],
+    {cwd: root, encoding: 'utf8', maxBuffer: 32 << 20}));
+  for (const raw of read('A1') as DeepChapter[]) {
+    const earlier = {...addRecoveryChecks(raw, recovery), editionIndex: indexBefore9[raw.id]};
+    const current = deepChapterMap.get(raw.id)!;
+    const server = serverCatalog().studyChapters.get(raw.id)!;
+    assert.deepEqual(current.exercises.map(e => e.id), earlier.exercises.map(e => e.id));
+    for (const [index, item] of current.exercises.entries()) {
+      const old = earlier.exercises[index];
+      if (exercisePresentation(old).task) assert.ok(exercisePresentation(item).task, item.id);
+      if (answerSentence(old, 'X') !== 'X') assert.notEqual(answerSentence(item, 'X'), 'X', item.id);
+      const compact = server.exercises.find(key => key.id === item.id)!;
+      const translated = old.translation !== item.translation;
+      if (translated) {
+        assert.ok(['G.A1.10.control.vorba-cu-sora', 'G.A1.19.retention.a279'].includes(item.id), item.id);
+        assert.ok(old.translation?.trim() && item.translation?.trim(), item.id);
+      }
+      assert.equal(editions.exercises[item.id]?.before9?.translation, translated ? old.translation : undefined, item.id);
+      const changed = translated || old.prompt !== item.prompt || old.hint !== item.hint || old.explanation !== item.explanation;
+      for (const rules of [undefined, 2, 3, 4, 5, 6]) {
+        assert.equal(previousExercise(current, item.id, rules), previousExercise(earlier, item.id, rules),
+          `${item.id} rules ${rules}`);
+      }
+      for (const rules of [7, 8]) {
+        const receipt = {rules, answer: old.answers[0], status: 'incorrect'} as StudyEvidence;
+        const review = attemptReview(item, receipt, editions);
+        assert.deepEqual(review.exercise, old, item.id);
+        assert.equal(review.note, changed ? previousEditionNote : undefined, item.id);
+        assert.equal(previousExerciseText(current, item.id, rules), changed, item.id);
+        assert.equal(previousExercise(current, item.id, rules), false, item.id);
+        assert.equal(importAnswerKey(current, item, rules), item, item.id);
+        assert.equal(importAnswerKey(server, compact, rules), compact, item.id);
+      }
+    }
+    const route = {source: raw.id, id: raw.id + '~15', size: 15} as const;
+    const saved = startStudySession(route, [], scope, {chapters: [earlier]});
+    assert.ok(saved, raw.id);
+    const resumed = restoreStudySession({...saved, draft: 'Bun'}, scope, [], {
+      chapters: [current], archive: new Map([[raw.id, editions]]),
+    });
+    assert.equal(resumed?.draft, 'Bun', raw.id);
+
+    const short = startStudySession({source: raw.id, id: raw.id + '~5', size: 5}, [], scope, {chapters: [earlier]})!;
+    const first = earlier.exercises.find(item => item.id === short.items[0].exerciseId)!;
+    const receipt = {
+      id: 'attempt', action: 'attempt', chapterId: raw.id, exerciseId: first.id, mode: first.mode,
+      chapterVersion: DEEP_VERSION, rules: 6, at: short.createdAt, status: 'correct', answer: first.answers[0],
+    } as StudyEvidence;
+    const next = advanceStudySession(recordStudySessionAttempt(short, receipt, [earlier]));
+    const round = restoreStudySession({...next, draft: 'Salut'}, scope, [receipt], {
+      chapters: [current], archive: new Map([[raw.id, editions]]),
+    });
+    assert.equal(round?.draft, 'Salut', first.id);
+    assert.equal(round?.attempts[0].eventId, receipt.id);
+
+    const draft = readPracticeDraft(null, raw.id, earlier, 'practice', []);
+    const sessionStorage = {getItem: () => JSON.stringify({...draft, answer: 'Bun', rules: 6})};
+    Object.defineProperty(globalThis, 'window', {configurable: true, value: {sessionStorage}});
+    try {
+      const restored = readPracticeDraft(scope, raw.id, current, 'practice', []);
+      assert.equal(restored.answer, 'Bun', raw.id);
+      assert.equal(restored.droppedDraft, undefined, raw.id);
+    } finally {
+      Reflect.deleteProperty(globalThis, 'window');
     }
   }
 });

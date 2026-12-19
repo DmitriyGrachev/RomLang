@@ -2,7 +2,7 @@
 
 import {useState, type ReactNode} from 'react';
 import {ArchivedAttempt} from './EditionHistory';
-import {previousExercise} from '../../lib/course/editions';
+import {previousExerciseText} from '../../lib/course/editions';
 import type {DeepChapter, DeepExercise, StudyEvidence} from '../../lib/course/deep-types';
 import {CLOCK_RETRY, newLearningEvent, studyContactTime} from '../../lib/course/learning-event';
 import type {Learning} from './useLearning';
@@ -31,7 +31,7 @@ export function SavedStudyAnswer({learning, chapter, exerciseId, children, skip,
   const item = chapter?.exercises.find(e => e.id === exerciseId);
   if (!chapter || !item) return children;
   if (item.mode === 'practice' || opened === item.id) {
-    return receipt && previousExercise(chapter, item.id, receipt.rules)
+    return receipt && previousExerciseText(chapter, item.id, receipt.rules)
       ? <ArchivedAttempt item={item} receipt={receipt}/> : children;
   }
 

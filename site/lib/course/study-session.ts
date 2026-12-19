@@ -2,6 +2,25 @@ import {deepChapters} from './deep.ts';
 import * as core from './study-session-core.ts';
 import type {StudySessionRoute, StudySessionState} from './study-session-core.ts';
 import type {DeepChapter, StudyEvidence} from './deep-types.ts';
+import type {ChapterEditions} from './editions.ts';
+
+// Only public exercise texts are cached. Drafts are read again from the active account.
+export const sessionArchive = new Map<string, ChapterEditions>();
+
+export function prepareSessionArchive(scope: string | null, route?: string) {
+  if (!scope || typeof window === 'undefined') return;
+  let storage: Storage;
+  try { storage = window.sessionStorage; } catch { return; }
+  const ids = core.sessionArchiveIds(storage, scope, deepChapters, route?.split('~')[0])
+    .filter(id => !sessionArchive.has(id));
+  if (!ids.length) return;
+  return Promise.all(ids.map(async id => {
+    const {loadChapter} = await import('./content-client.ts');
+    const {editions} = await loadChapter(id);
+    if (!editions) throw new Error('Нет архива заданий для ' + id);
+    sessionArchive.set(id, editions);
+  }));
+}
 
 export {
   advanceStudySession, needsStudyRepair, readStoredStudySessionCandidate,
@@ -42,5 +61,5 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
 }
 
 export function readStoredStudySession(storage: Pick<Storage, 'getItem'>, accountScope: string | null, history: readonly StudyEvidence[], options: Options = {}) {
-  return core.readStoredStudySession(storage, accountScope, history, {...options, chapters: options.chapters ?? deepChapters});
+  return core.readStoredStudySession(storage, accountScope, history, {...options, chapters: options.chapters ?? deepChapters, archive: sessionArchive});
 }

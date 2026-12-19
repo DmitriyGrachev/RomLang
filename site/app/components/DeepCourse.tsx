@@ -3,7 +3,7 @@ import {LessonAudio, audioChoiceLanguage, hasLessonAudio, savedMarksNote} from '
 import {WordBank} from '../ds/WordBank.tsx';
 import {stressMarker} from '../../lib/course/exercise-presentation.ts';
 import {ArchivedAttempt} from './EditionHistory';
-import {draftEditionNote, previousExercise} from '../../lib/course/editions';
+import {draftEditionNote, previousExerciseText} from '../../lib/course/editions';
 import {queueStudyHelp, SavedStudyAnswer} from './SavedStudyAnswer';
 import CoverageAtlas from './CoverageAtlas';
 import {AnswerDetail} from './AnswerDetail.tsx';
@@ -188,7 +188,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const previous=history.findLast(e=>e.action==='attempt'&&e.chapterId===chapter.id&&(!objectiveId||e.objectiveId===objectiveId)&&
   (previousReceipt?e.id===previousReceipt:!result&&initialMode!=='practice'&&e.mode===initialMode&&e.chapterVersion===DEEP_VERSION));
  const previousItem=previous&&chapter.exercises.find(e=>e.id===previous.exerciseId);
- const archivedAttempt=previousItem&&previous&&previousExercise(chapter,previousItem.id,previous.rules);
+ const archivedAttempt=previousItem&&previous&&previousExerciseText(chapter,previousItem.id,previous.rules);
  const previousResult=previousItem&&previous&&!archivedAttempt&&studyAnswerFeedback(previous.answer??'',previousItem,previous);
  const reviewKey=previous?.id+':'+item?.id;
  const reviewHelps=previousItem && (previousItem.mode!=='practice' ||

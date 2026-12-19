@@ -2934,8 +2934,10 @@ test('all practice help triggers match PracticeRun and the panel shows authored 
   }
   assert.equal(total, 2425);
   assert.equal(retired, 71);
-  assert.equal(empty, 239 - newlyCovered);
-  assert.equal(originalAuthored, 746);
+  // A1.05.practice.15 now has a glossary entry. The simpler A1 instructions
+  // introduce five phrase matches and remove two dictionary labels.
+  assert.equal(empty, 238 - newlyCovered);
+  assert.equal(originalAuthored, 749);
   assert.equal(phraseChapterAuthored, 46);
 });
 

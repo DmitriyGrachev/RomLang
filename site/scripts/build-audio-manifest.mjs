@@ -6,6 +6,7 @@ import {
   audioMime, audioRoot, clipIdentity, clipUrl, courseSpeech, isReadyClip, lessonExampleSpeech, lookupKey, studioCues,
 } from "../lib/course/audio-manifest.ts";
 import { gapWord } from "../lib/course/gap-word.ts";
+import { tableRowSpeech } from "../lib/course/brief-speech.ts";
 import { speakablePrompt } from "../lib/course/lesson-chrome.ts";
 import { romanianMap } from "../lib/course/romanian-map.ts";
 import { buildCues } from "./build-listening-cues.mjs";
@@ -94,6 +95,12 @@ function collectChapters(add, level, catalog, retired) {
       for (const side of ["left", "right"]) {
         addExample(add, pair[side].ro, { ...source, field: "contrasts." + i + "." + side + ".ro" });
       }
+    });
+    chapter.brief?.forEach((screen, i) => {
+      screen.lines?.forEach(({ ro }, j) => add(ro, { ...source, field: `brief.${i}.lines.${j}.ro` }));
+      screen.table?.rows.forEach((row, j) => {
+        add(tableRowSpeech(row), { ...source, field: `brief.${i}.table.rows.${j}` });
+      });
     });
     collectExercises(add, chapter.exercises, source, retired);
     for (const variant of ["main", "transfer"]) {

@@ -20,9 +20,16 @@ type WorkIndex = {
   previousQuestions?: ListeningKey[];
   sameScript?: boolean;
 };
-export type EditionIndex = Record<string, ExerciseHistory<DeepAnswerKey> | WorkIndex>;
+type ExerciseIndex = ExerciseHistory<DeepAnswerKey> & {
+  before9?: true;
+  compatibleDrafts?: (keyof ExerciseHistory<DeepAnswerKey>)[];
+};
+export type EditionIndex = Record<string, ExerciseIndex | WorkIndex>;
+type PreviousWording = Pick<ExerciseText, 'prompt' | 'hint' | 'explanation' | 'translation'>;
 export type ChapterEditions = {
-  exercises: Record<string, ExerciseHistory<ExerciseText>>;
+  exercises: Record<string, ExerciseHistory<ExerciseText> & {
+    before9?: PreviousWording;
+  }>;
   productive: Record<string, History<ProductiveTask> & {previous?: ProductiveTask} & Pick<WorkIndex, 'edition' | 'changedAt'>>;
 };
 
@@ -48,20 +55,39 @@ export function importAnswerKey(chapter: Chapter, item: DeepAnswerKey & {id: str
 }
 
 export function previousExercise(chapter: Chapter, id: string, rules: unknown) {
+  if (!archivedKey(chapter, id, rules)) return false;
+  const entry = chapter.editionIndex?.[id];
+  const snapshot = rules === undefined ? 'published' : rules === 5 || rules === 6 ? 'before7' : 'base';
+  return !(entry && 'compatibleDrafts' in entry && entry.compatibleDrafts?.includes(snapshot));
+}
+
+export function previousExerciseText(chapter: Chapter, id: string, rules: unknown) {
+  const entry = chapter.editionIndex?.[id];
+  if (rules === 7 || rules === 8) return !!entry && 'before9' in entry && entry.before9 === true;
   return !!archivedKey(chapter, id, rules);
 }
 
+export function withPreviousWording(item: DeepExercise, wording: PreviousWording) {
+  const {prompt, hint, explanation, translation} = wording;
+  const earlier = {...item, prompt, hint, explanation};
+  if (translation !== undefined) earlier.translation = translation;
+  return earlier;
+}
+
 export function attemptReview(item: DeepExercise, receipt: StudyEvidence, editions?: ChapterEditions) {
-  const old = historical(editions?.exercises[item.id], receipt.rules);
+  const entry = editions?.exercises[item.id];
+  const old = historical(entry, receipt.rules);
+  // The A1 rewrite changed only the displayed wording. The key and open sessions stay valid.
+  const wording = receipt.rules === 7 || receipt.rules === 8 ? entry?.before9 : undefined;
   // Optional fields absent in the original must not leak in from the revised task.
   const exercise = old
     ? {...item, context: undefined, translation: undefined, choices: undefined,
         caseSensitive: undefined, punctuationSensitive: undefined, ...old}
-    : item;
+    : wording ? withPreviousWording(item, wording) : item;
   if (old && old.acceptMissingMarks === undefined) delete exercise.acceptMissingMarks;
   return {
     exercise,
-    note: old ? previousEditionNote : undefined,
+    note: old || wording ? previousEditionNote : undefined,
     result: studyAnswerFeedback(receipt.answer ?? '', exercise, receipt),
   };
 }

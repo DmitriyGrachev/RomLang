@@ -15,7 +15,7 @@ import {chapterNeighbors} from '../../lib/course/deep-navigation';
 import {chapterLearningState} from '../../lib/course/study-navigation';
 import {gradeDeepAnswer} from '../../lib/course/deep-engine';
 import {
-  advanceStudySession, reconcileStudySession,
+  advanceStudySession, reconcileStudySession, sessionArchive as archivedEditions,
   recordStudySessionAttempt, selectStudyMistakes, startStudySession, studySessionReport,
   studySessionStep, studySessionStorageKey, studySessionPreparation,
 } from '../../lib/course/study-session';
@@ -42,7 +42,7 @@ function initializeRound(id: string | undefined, learning: Learning, memory:Stud
     if (typeof window !== 'undefined' && studySessionStorageKey(learning.accountScope)) storage = window.sessionStorage;
   } catch {storageWarning = true;}
   return {
-    ...openStudySession(id, learning.snapshot.study, learning.accountScope, memory, storage, {chapters: deepChapters}),
+    ...openStudySession(id, learning.snapshot.study, learning.accountScope, memory, storage, {chapters: deepChapters, archive: archivedEditions}),
     storageWarning,
   };
 }

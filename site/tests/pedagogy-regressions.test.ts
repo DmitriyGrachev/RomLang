@@ -32,10 +32,10 @@ test('future formation follows the subjunctive forms it uses in the A2 route',()
 
 test('a potentially valid future sentence is constrained before asking for a present repair',()=>{
   const item=exercise('G.A1.11.practice.12');
-  assert.match(item.prompt,/местоимение/);
-  assert.match(item.prompt,/настоящего времени/);
+  assert.match(item.prompt,/Voi значит «вы»/u);
+  assert.match(item.prompt,/происходит сейчас/u);
   assert.equal(gradeDeepAnswer('Voi mergeți la curs.',item).status,'correct');
-  assert.match(item.explanation,/будущего/);
+  assert.match(item.explanation,/voi merge значит «я пойду»/u);
 });
 
 test('the mixed-conditional edit targets the present consequence, not the past condition',()=>{

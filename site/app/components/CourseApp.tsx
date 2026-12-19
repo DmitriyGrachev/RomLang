@@ -53,6 +53,20 @@ const GrammarTablesPage=lazy(()=>import('../screens/GrammarTablesPage').catch(()
 })));
 const screenFallback=<p role="status">Открываем раздел…</p>;
 
+// Wait before mounting a workspace that would otherwise overwrite an old draft.
+function SessionContent({scope, route, children}: {scope: string | null; route?: string; children: ReactNode}) {
+ const [state, setState] = useState<'waiting' | 'ready' | 'failed'>(scope ? 'waiting' : 'ready');
+ useEffect(() => {
+  if (state !== 'waiting') return;
+  let active = true;
+  void import('../../lib/course/study-session').then(module => module.prepareSessionArchive(scope, route))
+   .then(() => { if (active) setState('ready'); }, () => { if (active) setState('failed'); });
+  return () => { active = false; };
+ }, [scope, route, state]);
+ if (state === 'failed') return <p role="alert">Не удалось загрузить сохранённый подход. <button onClick={() => setState('waiting')}>Повторить</button></p>;
+ return state === 'ready' ? children : screenFallback;
+}
+
 // Preserve in-flight rounds on navigation, but only build a trainer after its first visit.
 function RetainedTrainer({active,children}:{active:boolean;children:ReactNode}){
  const [visited,setVisited]=useState(active);
@@ -123,14 +137,19 @@ export function CourseWorkspace({learning}:{learning:Learning}){
     if(!saved)try{saved=module.readStoredStudySession(window.sessionStorage,accountScope,learning.snapshot.study)}catch{}
     return resumeSessionDestination(id,saved,accountScope);
    };
-   if(studySession.current)return go(resume(studySession.current));
    // The round in memory needs no chapters; only the stored one does.
    if(!id||sessionMemory.read()){const saved=sessionMemory.read();return go(resumeSessionDestination(id,saved,accountScope))}
+   const preparing=studySession.current?.prepareSessionArchive(accountScope,id);
+   if(studySession.current&&!preparing)return go(resume(studySession.current));
    // Only the latest navigation counts: leaving or going Back while the module loads must not be undone.
    const startedAt=JSON.stringify(readLocation(window.location.search));
    const stillHere=()=>token===navSeq.current&&JSON.stringify(readLocation(window.location.search))===startedAt;
    sessionPending.current=true;
-   void import('../../lib/course/study-session').then(module=>{
+   const ready=preparing?preparing.then(()=>studySession.current!):import('../../lib/course/study-session').then(async module=>{
+    await module.prepareSessionArchive(accountScope,id);
+    return module;
+   });
+   void ready.then(module=>{
     sessionPending.current=false;
     studySession.current=module;
     if(stillHere())go(resume(module));
@@ -161,7 +180,9 @@ export function CourseWorkspace({learning}:{learning:Learning}){
   }
   switch(loc.page){
    case 'today':return <TodayPage learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
-   case 'session':return <LearningSession sessionMemory={sessionMemory} key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   case 'session':return <SessionContent key={`session:${accountScope}:${loc.id}`} scope={accountScope} route={loc.id}>
+    <LearningSession sessionMemory={sessionMemory} id={loc.id} learning={learning} navigate={navigate}/>
+   </SessionContent>;
    case 'contexts':return <ContextLibrary navigate={navigate}/>;
    case 'learn':
    case 'deep':return <DeepChapterView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
@@ -182,7 +203,9 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    }
    case 'theory':return <TheoryView key={loc.id} id={loc.id||'A1.01'} navigate={navigate}/>;
    case 'lesson':return <LessonView key={loc.id} id={loc.id||'A1.01'} learning={learning} navigate={navigate}/>;
-   case 'training':return <PracticeHub learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
+   case 'training':return <SessionContent key={`training:${accountScope}`} scope={accountScope}>
+    <PracticeHub learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>
+   </SessionContent>;
    case 'dictionary':return <Suspense fallback={screenFallback}><DictionaryPage key={loc.id} initialId={loc.id} learning={learning} navigate={navigate}/></Suspense>;
    case 'reference':return loc.id && loc.id !== 'romanian-map' && loc.id !== 'grammar-guide' && !loc.id.includes('~textbook-')
     ? <ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>
