@@ -8,7 +8,7 @@ import { textbookAnchor } from '../../lib/course/textbook.ts';
 import type { Navigate } from '../components/CourseApp';
 import { Button } from '../ds/Button.tsx';
 import { RomanianText } from '../ds/RomanianText.tsx';
-import { MixedText, referenceLink } from './reference-text.tsx';
+import { GrammarSource, MixedText, referenceLink } from './reference-text.tsx';
 import './grammar-tables.css';
 
 function Article({ article, navigate }: { article: GrammarArticle; navigate: Navigate }) {
@@ -16,6 +16,7 @@ function Article({ article, navigate }: { article: GrammarArticle; navigate: Nav
   return <article className="rl-grammar-article">
     <h1><MixedText text={title} /></h1>
     <p><MixedText text={summary} /></p>
+    <GrammarSource source={article.source} />
     {tables.map(({ caption, columns, rows, note }, i) => <div key={i}>
       <table>
         <caption><MixedText text={caption} /></caption>

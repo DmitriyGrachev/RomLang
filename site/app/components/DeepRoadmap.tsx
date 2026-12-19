@@ -3,6 +3,8 @@
 import {ArrowRight,BookOpen,Check,Target} from 'lucide-react';
 import {deepChapters,studyLevels} from '../../lib/course/deep';
 import {objectiveProgress} from '../../lib/course/deep-engine';
+import {practiceItems} from '../../lib/course/practice-draft';
+import {requiredPath} from '../../lib/course/learner-path';
 import {chapterPracticeComplete} from '../../lib/course/deep-navigation';
 import type {DeepChapter,StudyLevel} from '../../lib/course/deep-types';
 import type {Learning} from './useLearning';
@@ -12,7 +14,7 @@ const stageNames:Record<StudyLevel,string>={A0:'Основы с нуля',A1:'П
 
 export function CourseStages({level,onSelect,learning}:{level:StudyLevel;onSelect:(level:StudyLevel)=>void;learning:Learning}){
  return <nav className="deep-stages" aria-label="Этапы курса от A0 до B2">{studyLevels.map(l=>{
-  const chapters=deepChapters.filter(c=>c.level===l);
+  const chapters=requiredPath(deepChapters).filter(c=>c.level===l);
   const confirmed=chapters.filter(c=>objectiveProgress(c,learning.snapshot.study).every(g=>g.independent)).length;
   return <button type="button" key={l} aria-current={l===level?'step':undefined} className={l===level?'selected':''} onClick={()=>onSelect(l)}>
    <span className="deep-stage-level">{l}</span><strong>{stageNames[l]}</strong><small>{confirmed} / {chapters.length} глав проверено</small>
@@ -37,7 +39,7 @@ export function DeepRoadmap({chapters,learning,navigate,recommendedId,view}:{cha
     <div className="deep-roadmap-meta"><span>{chapter.level} · Глава {position}</span>{current&&<strong>Твой следующий шаг</strong>}</div>
     <button className="deep-chapter-title" onClick={()=>navigate('deep',chapter.id)}>{chapter.title}</button>
     <p>{chapter.summary}</p>
-    <div className="deep-chapter-meta"><span>{status}</span><span>{chapter.exercises.filter(e=>e.mode==='practice').length} тренировочных заданий</span></div>
+    <div className="deep-chapter-meta"><span>{status}</span><span>{practiceItems(chapter,'practice',learning.snapshot.study).length} тренировочных заданий</span></div>
     <div className="deep-roadmap-actions"><button className={current?'button green':'text-button'} onClick={()=>navigate('deep',chapter.id+'~study')}><BookOpen size={16}/>{viewed?'Продолжить главу':'Начать главу'}<ArrowRight size={16}/></button>{(viewed||practised||confirmed)&&<button className="text-button" onClick={()=>navigate('deep-practice',chapter.id)}><Target size={16}/>К упражнениям</button>}</div>
    </div>
   </li>;

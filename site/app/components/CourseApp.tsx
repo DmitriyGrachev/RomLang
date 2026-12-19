@@ -184,7 +184,9 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'lesson':return <LessonView key={loc.id} id={loc.id||'A1.01'} learning={learning} navigate={navigate}/>;
    case 'training':return <PracticeHub learning={learning} navigate={navigate} sessionMemory={sessionMemory}/>;
    case 'dictionary':return <Suspense fallback={screenFallback}><DictionaryPage key={loc.id} initialId={loc.id} learning={learning} navigate={navigate}/></Suspense>;
-   case 'reference':return loc.id?<ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>:<Suspense fallback={screenFallback}><ReferencePage navigate={navigate}/></Suspense>;
+   case 'reference':return loc.id && loc.id !== 'romanian-map' && loc.id !== 'grammar-guide' && !loc.id.includes('~textbook-')
+    ? <ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>
+    : <Suspense fallback={screenFallback}><ReferencePage key={loc.id} initialId={loc.id} navigate={navigate}/></Suspense>;
    case 'legacy-reference':return <ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>;
    case 'progress':return <Suspense fallback={screenFallback}><ProgressPage accountScope={accountScope} learning={learning} navigate={navigate}/></Suspense>;
    case 'legacy-progress':return <><ProgressOverview learning={learning} navigate={navigate}/><details className="workspace-more"><summary>Подробный журнал, навыки и история ответов</summary><StudyProgress learning={learning} navigate={navigate}/></details><details className="workspace-more"><summary>Экспорт, восстановление истории и прежний курс</summary><ProgressView learning={learning} navigate={navigate}/></details></>;

@@ -141,7 +141,7 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
             className="rl-path-disclosure" onClick={() => setExpanded({
               sectionId: isOpen ? undefined : section.id, chapterId: null,
             })}>
-            <span><small>Раздел {i + 1}{section.entries.length > 0 && ` · ${done} / ${section.entries.length} глав зачтено`}</small>
+            <span><small>{section.optional ? 'По желанию' : 'Раздел ' + (i + 1)}{section.entries.length > 0 && ` · ${done} / ${section.entries.length} глав зачтено`}</small>
               <strong>{section.title}</strong></span>
             <ChevronDown size={18} aria-hidden="true" />
           </button>

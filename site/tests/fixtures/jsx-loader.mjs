@@ -13,6 +13,9 @@ const jsx = new Set([
   'screens/LessonFlow.tsx',
   'screens/lesson-route.tsx',
   'screens/lesson-article.tsx',
+  'screens/lesson-reading.tsx',
+  'screens/lesson-audio.tsx',
+  'components/AudioRecorder.tsx',
   'screens/lesson-help.tsx',
   'screens/explain-checklist.tsx',
   'components/TheoryVisualFigure.tsx',
@@ -26,7 +29,7 @@ const jsx = new Set([
 ].map(path => new URL(path, app).href));
 const css = new Set([
   'ds/tokens.css', 'screens/today.css', 'screens/lesson.css', 'screens/path.css', 'screens/path-route.css',
-  'screens/progress.css', 'screens/review.css',
+  'screens/progress.css', 'screens/review.css', 'screens/lesson-reading.css',
 ].map(path => new URL(path, app).href));
 
 let lessonInteractions = false;
