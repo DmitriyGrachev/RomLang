@@ -61,6 +61,19 @@
   align-items: center;
 }
 
+.rl-today-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.rl-today-links a {
+  color: var(--rl-ds-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .rl-today-next-text {
   display: grid;
   gap: 12px;

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
 
+const reference = new URL('../../app/screens/reference-text.tsx', import.meta.url).href;
 const hub = new URL('../../app/components/PracticeHub.tsx', import.meta.url).href;
 
 export function resolve(specifier, context, nextResolve) {
@@ -11,7 +12,7 @@ export function resolve(specifier, context, nextResolve) {
 }
 
 export async function load(url, context, nextLoad) {
-  if (url !== hub) return nextLoad(url, context);
+  if (url !== hub && url !== reference) return nextLoad(url, context);
   const source = await readFile(new URL(url), 'utf8');
   const { outputText } = ts.transpileModule(source, {
     fileName: url,

@@ -18,6 +18,7 @@ import { Panel } from '../ds/Panel.tsx';
 import { ProgressSegments } from '../ds/ProgressSegments.tsx';
 import { RomanianText } from '../ds/RomanianText.tsx';
 import { SayButton } from '../ds/SayButton.tsx';
+import { referenceLink } from './reference-text.tsx';
 import { Constellation } from './today/Constellation.tsx';
 import { WordChips } from './today/WordChips.tsx';
 import '../ds/tokens.css';
@@ -28,7 +29,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
   /** Vocabulary of the current (or previous) chapter; the words of the day are picked from it. */
   vocabulary?: readonly VocabularyWord[];
 }) {
-  const { next, extra, done, firstLesson, plan, minutes } = data;
+  const { next, extra, done, firstLesson, plan } = data;
   const words = useMemo(() => wordsOfDay(vocabulary, data.date), [vocabulary, data.date]);
   const segments = useMemo(() => planSegments(plan), [plan]);
   const startButton = useRef<HTMLButtonElement>(null);
@@ -53,11 +54,11 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
     <section className="rl-ds rl-today" aria-labelledby="rl-today-title">
       {/* The visible heading is the greeting; the h1 stays for the page outline and screen readers. */}
       <header className="rl-today-heading">
-        <h1 id="rl-today-title" className="rl-ds-visually-hidden">Сегодня</h1>
-        <p className="rl-today-greeting">
+        <h1 id="rl-today-title" className={firstLesson ? undefined : 'rl-ds-visually-hidden'}>Сегодня</h1>
+        {!firstLesson && <p className="rl-today-greeting">
           <RomanianText>{data.greeting.ro}</RomanianText>
           <span>{data.greeting.ru}</span>
-        </p>
+        </p>}
       </header>
       <div className="rl-today-layout">
         <div className="rl-today-main">
@@ -70,7 +71,15 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
           {next && (
             <Panel className="rl-today-next" data-first={firstLesson || undefined}>
               <div className="rl-today-next-text">
-                {firstLesson ? <h2>Начните с первого урока</h2> : <>
+                {firstLesson ? <>
+                  <div className="rl-today-example">
+                    <p className="rl-today-phrase">
+                      <RomanianText>Bună ziua!</RomanianText> <SayButton text="Bună ziua!" label="Послушать «Bună ziua!»" />
+                    </p>
+                    <p>Добрый день!</p>
+                  </div>
+                  <h2>Начните с первого урока</h2>
+                </> : <>
                   <p className="rl-today-context">{next.optional && 'Дополнительно · '}{next.context}</p>
                   <ProgressSegments steps={next.steps} label="Прогресс раздела" />
                   {next.example && <div className="rl-today-example">
@@ -89,12 +98,16 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
                 onClick={() => navigate(next.destination.page, next.destination.id)}>
                 {next.action} <kbd aria-hidden="true">Enter</kbd>
               </Button>
+              {firstLesson && <nav className="rl-today-links" aria-label="С чего начать">
+                <a {...referenceLink(navigate, 'diagnostic')}>Уже учил румынский</a>
+                <a {...referenceLink(navigate, 'reference')}>Карта румынского</a>
+              </nav>}
             </Panel>
           )}
           {!firstLesson && <Panel>
             <div className="rl-today-plan-heading">
               <h2 id="rl-today-plan">План на сегодня</h2>
-              {data.minutesRemaining > 0 && <span className="rl-ds-number">≈ {minutes} мин</span>}
+              {data.minutesRemaining > 0 && <span className="rl-ds-number">Осталось ≈ {data.minutesRemaining} мин</span>}
             </div>
             <div className="rl-today-strip" aria-hidden="true">
               {segments.map((segment, index) => (
@@ -110,6 +123,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
                   <div>
                     <span className="rl-ds-visually-hidden">{index + 1}. {item.done ? 'Выполнено. ' : ''}</span>
                     <strong>{item.title}</strong>
+                    {item.destination.page === 'deep-practice' && <p>≈ {item.minutes} мин</p>}
                     {item.detail && <p>{item.detail}</p>}
                   </div>
                   {item.destination.page === 'review' && retryReview ? (
@@ -145,13 +159,11 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
 
         <aside className="rl-today-side" aria-label="Учебный прогресс">
           <Panel className="rl-today-card">
-            {data.minutesRemaining > 0 ? <section>
-              <h2 id="rl-today-goal">Цель дня</h2>
-              <p><strong className="rl-ds-number">{data.minutesDone}/{minutes}</strong> мин</p>
-              <progress aria-labelledby="rl-today-goal" max={minutes} value={data.minutesDone} />
-            </section> : <section>
-              <h2>Сегодня: <strong className="rl-ds-number">{data.minutesDone}</strong> мин</h2>
-            </section>}
+            <section>
+              <h2 id="rl-today-goal">Дневная порция</h2>
+              <p>Заданий выполнено <strong className="rl-ds-number">{data.tasks}</strong> · цель {data.target}</p>
+              <progress aria-labelledby="rl-today-goal" max={data.target} value={Math.min(data.tasks, data.target)} />
+            </section>
           </Panel>
           <Panel className="rl-today-card">
             <section>
@@ -162,13 +174,17 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
           </Panel>
           <Panel className="rl-today-card">
             <section className="rl-today-altitude">
-              <h2>{data.allRetained ? 'Формы всех глав закреплены' : 'До B2'}</h2>
+              <h2>{data.allRetained ? 'Формы всех глав закреплены' : 'Мой путь'}</h2>
               <div className="rl-today-altitude-body">
                 <div className="rl-today-meter" aria-hidden="true">
                   <span style={{ height: `${(altitudeShare(data.completed, data.chapterTotal) * 100).toFixed(1)}%` }} />
                 </div>
                 <div>
-                  <p>Формы закреплены в <strong className="rl-ds-number">{data.completed} из {data.chapterTotal}</strong> глав</p>
+                  <p>Пройдено ситуаций <strong>{data.practiced}</strong></p>
+                  <p>Самостоятельных проверок пройдено <strong>{data.independent}</strong></p>
+                  <p>Закреплено глав <strong>{data.completed}</strong></p>
+                  <p className="rl-today-goal">После повторной проверки через сутки</p>
+                  <p>Фраз без подсказок <strong>{data.phrases}</strong></p>
                   {!firstLesson && <Button onClick={() => navigate('course')}>Весь путь <ArrowRight size={15} aria-hidden="true" /></Button>}
                 </div>
               </div>

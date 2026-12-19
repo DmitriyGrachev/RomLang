@@ -1,4 +1,5 @@
 import * as contentClient from '../content-client.ts';
+import { isOptionalChapter } from '../learner-path.ts';
 import { courseContinuation } from '../next-action.ts';
 import { readingPlace } from '../reading-place.ts';
 import { resumableStudySession } from '../study-navigation.ts';
@@ -45,6 +46,16 @@ function matchesSessionContent(session: StudySessionState, chapters: readonly Ch
   return session.contentKey === (hash >>> 0).toString(16);
 }
 
+type Projection = Awaited<ReturnType<Client['loadToday']>>;
+
+export function requiredProjection(projection: Projection): Projection {
+  const chapters = projection.chapters.filter(chapter => !isOptionalChapter(chapter.id));
+  const sections = projection.sections.map(section => ({
+    ...section, chapterIds: section.chapterIds.filter(id => !isOptionalChapter(id)),
+  })).filter(section => section.chapterIds.length);
+  return { ...projection, chapters, sections };
+}
+
 export async function loadTodayContent(
   { snapshot, accountScope, sessionMemory, storage }: Request,
   client: Client = contentClient,
@@ -52,11 +63,13 @@ export async function loadTodayContent(
 ) {
   const { study: history, preferences } = snapshot;
   const index = await client.loadIndex();
-  const projection = await client.loadToday();
+  const projection = requiredProjection(await client.loadToday());
   const sameRevision = () => isCurrent() && client.currentContentHash() === index.contentHash;
   if (!sameRevision()) return;
 
   let session = resumableStudySession(sessionMemory?.read() ?? null, accountScope);
+  // Keep the entire optional or mixed round intact for manual resumption on the Path.
+  if (session?.items.some(item => isOptionalChapter(item.chapterId))) session = null;
   const chapterBundles = new Map<string, Awaited<ReturnType<Client['loadChapter']>>>();
   const known = new Set(projection.chapters.map(chapter => chapter.id));
   async function loadSessionChapters(ids: readonly string[]) {
@@ -112,7 +125,7 @@ export async function loadTodayContent(
 export type TodayContent = NonNullable<Awaited<ReturnType<typeof loadTodayContent>>>;
 /** The current chapter first, then the one before it in course order. */
 export function vocabularySourceIds(projection: Pick<TodayContent['projection'], 'chapters'>, chapterId: string) {
-  const chapters = projection.chapters.toSorted((a, b) => a.order - b.order);
+  const chapters = projection.chapters.filter(item => !isOptionalChapter(item.id)).toSorted((a, b) => a.order - b.order);
   const position = chapters.findIndex(chapter => chapter.id === chapterId);
   if (position < 0) return [];
   return [chapterId, ...(position > 0 ? [chapters[position - 1].id] : [])];

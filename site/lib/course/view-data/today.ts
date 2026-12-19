@@ -4,14 +4,15 @@ import { nextStudyReview } from '../deep-progress.ts';
 import { checkTitle, checkGoal } from '../exercise-visibility.ts';
 import type { StudyEvidence } from '../deep-types.ts';
 import type { LearningEnvelope } from '../learning-state.ts';
-import { chapterCheckTarget, completedChapterCount } from '../next-action.ts';
+import { isOptionalChapter } from '../learner-path.ts';
+import { courseContinuation, chapterCheckTarget, completedChapterCount } from '../next-action.ts';
 import type { ReviewKind } from '../review-queue.ts';
 import { chapterLearningState } from '../study-navigation.ts';
 import type { Snapshot } from '../types.ts';
 import { hasWritingDraft } from '../writing.ts';
 import { reviewPortion } from './review.ts';
 import { chapterProgressShare, greetingFor } from './today-visuals.ts';
-import type { TodayContent } from './today-content.ts';
+import { requiredProjection, type TodayContent } from './today-content.ts';
 
 type Destination = { page: 'learn' | 'session' | 'deep-practice' | 'review' | 'lesson' | 'life' | 'academy' | 'training'; id?: string };
 type PlanItem = {
@@ -27,6 +28,33 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', {
 });
 const weekdayFormat = new Intl.DateTimeFormat('ru-RU', { weekday: 'short', timeZone: 'UTC' });
 
+// Count distinct Romanian responses in the A0 situation lessons, never translation
+// choices, model views or assisted attempts. Use the grade saved with the answer.
+function confirmedPhrases(history: ReadonlyMap<string, StudyEvidence[]>) {
+  const phrases = new Set<string>();
+  for (const [chapterId, events] of history) {
+    if (!/^G\.A0\.(09|1\d|20)$/.test(chapterId)) continue;
+    for (const event of events) {
+      if (event.action !== 'attempt' || event.status !== 'correct' || event.assisted) continue;
+      const phrase = (event.canonical || event.answer || '').normalize('NFC').toLowerCase();
+      if (/\p{Script=Latin}/u.test(phrase) && !/\p{Script=Cyrillic}/u.test(phrase)) {
+        phrases.add(phrase.replace(/[.!?]+$/u, '').trim().replace(/\s+/gu, ' '));
+      }
+    }
+  }
+  return phrases.size;
+}
+
+function unresolvedMistakes(history: readonly StudyEvidence[], exercises: Set<string>) {
+  const open = new Set<string>();
+  for (const { action, exerciseId, status, assisted } of history) {
+    if (action !== 'attempt' || !exerciseId || !exercises.has(exerciseId)) continue;
+    if (status === 'incorrect' || status === 'spelling') open.add(exerciseId);
+    if (status === 'correct' && !assisted) open.delete(exerciseId);
+  }
+  return open.size;
+}
+
 function extraStep(
   { index, projection }: TodayContent,
   chapter: TodayContent['projection']['chapters'][number],
@@ -36,8 +64,7 @@ function extraStep(
   snapshot: Snapshot,
 ): PlanItem | undefined {
   const exerciseIds = new Set(chapter.exercises.map(item => item.id));
-  const mistakes = history.filter(event => event.action === 'attempt' && event.exerciseId
-    && exerciseIds.has(event.exerciseId) && (event.status === 'incorrect' || event.status === 'spelling')).length;
+  const mistakes = unresolvedMistakes(history, exerciseIds);
   const legacy = chapter.legacyLessonIds.map(id => index.lessons.find(item => item.id === id)).find(Boolean);
   if (mistakes >= 3 && legacy) {
     return {
@@ -73,6 +100,22 @@ function extraStep(
   }
 }
 
+function requiredActivity(snapshot: Snapshot, now: Date, daily?: Pick<LearningEnvelope, 'derived' | 'watermark'>) {
+  if (!daily) {
+    return dailyStudyActivity({
+      ...snapshot,
+      study: snapshot.study.filter(item => !isOptionalChapter(item.chapterId)),
+      events: snapshot.events.filter(event => event.type !== 'study' || !isOptionalChapter(String(event.payload.chapterId))),
+    }, now);
+  }
+  const days = Object.entries(daily.derived.daily).map(([day, bucket]) => [
+    day, { ...bucket, deep: bucket.deep?.filter(key => !isOptionalChapter(key.split('|')[0])) },
+  ]);
+  return dailyStudyActivity(snapshot, now, {
+    ...daily, derived: { ...daily.derived, daily: Object.fromEntries(days) },
+  });
+}
+
 export function todayViewData({
   content, snapshot, now, daily,
 }: {
@@ -81,8 +124,14 @@ export function todayViewData({
   now: Date;
   daily?: Pick<LearningEnvelope, 'derived' | 'watermark'>;
 }) {
-  const { index, projection, continuation, savedSession, bookmarked, example, review } = content;
-  const { today, week, streak } = dailyStudyActivity(snapshot, now, daily);
+  const { index, review } = content;
+  const projection = requiredProjection(content.projection);
+  const optional = content.continuation && isOptionalChapter(content.continuation.chapter.id);
+  const continuation = optional ? courseContinuation(snapshot, projection) : content.continuation;
+  const savedSession = !optional && content.savedSession;
+  const bookmarked = !optional && content.bookmarked;
+  const example = optional ? continuation?.chapter.examples[0] : content.example;
+  const { today, week, streak } = requiredActivity(snapshot, now, daily);
   const weekday = new Date(today.date).getUTCDay();
   const monday = shiftCalendarDay(today.date, -((weekday + 6) % 7))!;
   const weekdays = Array.from({ length: 7 }, (_, offset) => {
@@ -95,17 +144,27 @@ export function todayViewData({
     };
   });
 
+  const active = new Set(projection.chapters.map(chapter => chapter.id));
   const history = new Map<string, StudyEvidence[]>();
   for (const event of snapshot.study) {
+    if (!active.has(event.chapterId) || !(Date.parse(event.at) <= +now)) continue;
     if (event.chapterVersion !== projection.chapterVersion && event.action !== 'help' && event.action !== 'attempt') continue;
     const events = history.get(event.chapterId);
     if (events) events.push(event);
     else history.set(event.chapterId, [event]);
   }
-  const retained = new Set(projection.chapters.filter(chapter => {
+  let practiced = 0;
+  let independent = 0;
+  const retained = new Set<string>();
+  for (const chapter of projection.chapters) {
     const events = history.get(chapter.id);
-    return events && completedChapterCount([chapter], events, now) > 0;
-  }).map(chapter => chapter.id));
+    if (!events) continue;
+    const state = chapterLearningState(chapter, events);
+    if (state.practiceComplete) practiced++;
+    if (state.independent) independent++;
+    if (state.retained) retained.add(chapter.id);
+  }
+  const phrases = confirmedPhrases(history);
   const allRetained = projection.chapters.length > 0 && retained.size === projection.chapters.length;
 
   let nextReviewDue = review?.nextDue ?? Infinity;
@@ -139,7 +198,7 @@ export function todayViewData({
   }));
   const checkedRoutes = new Set(dueChecks.flatMap(check => check.routes ?? []));
   const dueItems = review?.dueItems.filter(item =>
-    item.kind !== 'objective' || !checkedRoutes.has(item.route ?? '')) ?? [];
+    item.kind !== 'objective' || (!isOptionalChapter(item.route?.split('~')[0] ?? '') && !checkedRoutes.has(item.route ?? ''))) ?? [];
   const reviewCount = dueItems.length;
   const reviewDone = !!review && reviewCount === 0 && dueChecks.length === 0;
   const plan: PlanItem[] = [];
@@ -211,11 +270,11 @@ export function todayViewData({
     const action = destination.page === 'deep-practice'
       ? (destination.id.endsWith('~retention') ? 'Повторить тему' : 'Проверить себя')
       : (resume ? 'Продолжить урок' : 'Начать урок');
-    if (!inDuePlan && !portionDone) {
+    if (!inDuePlan && (checking || !portionDone)) {
       plan.push({
         title: checking ? checkTitle(chapter) : `Урок «${title}»`,
-        detail: `Дневная порция — ${today.total} из ${target} заданий`,
-        minutes: Math.ceil((target - today.total) / 2), done: false, destination,
+        detail: checking ? undefined : `Дневная порция — ${today.total} из ${target} заданий`,
+        minutes: checking ? 2 : Math.ceil((target - today.total) / 2), done: false, destination,
       });
     }
     extra = extraStep(content, chapter, section, relevant, retained, snapshot);
@@ -226,7 +285,7 @@ export function todayViewData({
       steps, title: checking ? checkTitle(chapter) : title,
       goal: checking ? checkGoal(chapter, goalId) : chapter.objectives[0]?.label ?? chapter.summary,
       example: checking ? undefined : example, action, destination: assigned?.destination ?? destination,
-      progress: chapterProgressShare(progress), optional: portionDone && !inDuePlan,
+      progress: chapterProgressShare(progress), optional: portionDone && !checking,
     };
     firstLesson = !checking && !resume && history.size === 0 && today.total === 0 && reviewDone;
   }
@@ -242,8 +301,9 @@ export function todayViewData({
   const minutesRemaining = plan.reduce((sum, item) => sum + (item.done ? 0 : item.minutes), 0);
   return {
     date: today.date, dateLabel: dateFormat.format(now), greeting: greetingFor(now), weekdays, streak,
+    practiced, independent, phrases, target, tasks: today.total,
     completed: retained.size, chapterTotal: projection.chapters.length,
-    next, extra, plan, firstLesson, done: portionDone && reviewDone, allRetained,
+    next, extra, plan, firstLesson, done: portionDone && reviewDone && plan.every(item => item.done), allRetained,
     minutes: minutesDone + minutesRemaining,
     minutesDone, minutesRemaining, nextReviewDue,
   };
