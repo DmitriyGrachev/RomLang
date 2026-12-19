@@ -5,9 +5,12 @@ import {after, before, test, type TestContext} from 'node:test';
 import {isValidElement, type ReactElement, type ReactNode} from 'react';
 import type {Learning} from '../app/components/useLearning';
 import {createLearningSyncV2, type LearningTransportV2} from '../lib/course/client-sync-v2.ts';
+import {playCourseAudio} from '../lib/course/audio-playback.ts';
+import {loadIndex} from '../lib/course/content-client.ts';
 import {DEEP_VERSION} from '../lib/course/deep-grading.ts';
 import {deepChapters} from '../lib/course/deep.ts';
 import {endingCardMap} from '../lib/course/ending-practice.ts';
+import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import type {LearningCache} from '../lib/course/learning-cache.ts';
 import {InvalidEventError} from '../lib/course/learning-errors.ts';
 import {eventsByIds} from '../lib/course/learning-io.ts';
@@ -25,13 +28,15 @@ register('./fixtures/jsx-loader.mjs', import.meta.url, {data: {lessonInteraction
 const {default: ReviewPage} = await import('../app/screens/ReviewPage.tsx');
 const {TypedAnswer} = await import('../app/ds/TypedAnswer.tsx');
 const {FeedbackBar} = await import('../app/ds/FeedbackBar.tsx');
+const {SayButton} = await import('../app/ds/SayButton.tsx');
 
 const requiredChapters = deepChapters.filter(chapter => chapter.level === 'A1');
 const chapter = requiredChapters[0];
 const [retryChapter, loadErrorChapter, ...otherChapters] = requiredChapters.slice(1).filter(chapter => chapter.exercises.some(exercise =>
   exercise.mode === 'practice' && chapter.exercises.some(control =>
     control.mode === 'control' && control.objectiveId === exercise.objectiveId))).slice(0, 8);
-const control = chapter.exercises.find(exercise => exercise.mode === 'control')!;
+const activeControl = (item: typeof chapter.exercises[number]) => item.mode === 'control' && !isRetiredExercise(item.id);
+const control = chapter.exercises.find(activeControl)!;
 const first = 'A1.review-1';
 const second = 'A1.review-2';
 const custom = 'custom.review';
@@ -39,11 +44,14 @@ const endings = [...endingCardMap.values()].slice(0, 6);
 const recall = {wordId: second, prompt: 'вокзал', answers: ['gară'], note: ''};
 const words = [{id: first, word: 'carte', ru: 'книга'}, {id: second, word: 'gară', ru: 'вокзал'}];
 const phrase = {id: 'phrase.A0.09.01', ro: 'Bună ziua!', ru: 'Добрый день!'};
+const otherPhrase = {id: 'phrase.A0.10.01', ro: 'Bună seara!', ru: 'Добрый вечер!'};
 const phraseRecall = {wordId: phrase.id, prompt: phrase.ru, answers: [phrase.ro], note: ''};
 const phraseChapter = {id: 'G.A0.09', objectives: [], phraseIds: [phrase.id],
   exercises: [{id: 'G.A0.09.practice.01', mode: 'practice'}]};
+const otherPhraseChapter = {id: 'G.A0.10', objectives: [], phraseIds: [otherPhrase.id],
+  exercises: [{id: 'G.A0.10.practice.01', mode: 'practice'}]};
 const catalog: Catalog = {
-  wordIds: new Set([first, second, phrase.id]), wordRecall: new Map([[second, recall], [phrase.id, phraseRecall]]),
+  wordIds: new Set([first, second, phrase.id, otherPhrase.id]), wordRecall: new Map([[second, recall], [phrase.id, phraseRecall]]),
   studyChapters: new Map([chapter, retryChapter, loadErrorChapter].map(chapter => [chapter.id, chapter])), lessonIds: new Set(),
   missions: new Map(), lessonExercises: new Map(), exercises: new Map(),
 };
@@ -54,10 +62,11 @@ const paths = {'phrases/A0.json': 'phrases', 'today.json': 'today', 'dict/A1.jso
 const bundles: Record<string, unknown> = {
   index: {
     lessonExercises: {}, bundlePaths: paths,
-    fragmentOwners: {exerciseBundles: {}, words: {[phrase.id]: 'A0', [first]: 'A1', [second]: 'A1', 'B2.other': 'B2'}},
+    fragmentOwners: {exerciseBundles: {}, words: {[phrase.id]: 'A0', [otherPhrase.id]: 'A0', [first]: 'A1', [second]: 'A1', 'B2.other': 'B2'}},
   },
-  today: {chapters: [chapter, retryChapter, loadErrorChapter, ...otherChapters, phraseChapter], wordIds: [first, second, 'B2.other', phrase.id]},
-  phrases: {words: [phrase], recall: [phraseRecall]},
+  today: {chapters: [chapter, retryChapter, loadErrorChapter, ...otherChapters, phraseChapter, otherPhraseChapter],
+    wordIds: [first, second, 'B2.other', phrase.id, otherPhrase.id]},
+  phrases: {words: [phrase, otherPhrase], recall: [phraseRecall]},
   dictionary: {words, recall: [recall]},
   chapter: {chapter},
   'retry-chapter': {chapter: retryChapter},
@@ -257,13 +266,35 @@ async function openReview(props: Parameters<typeof ReviewPage>[0], onFocus?: (no
   return {render, settle, close: () => { renderer.unmount(); screen.unmount(); }};
 }
 
-function unlockPhrase(learning: Learning) {
+function unlockPhrase(learning: Learning, source = phraseChapter) {
   learning.snapshot.study.push({
-    id: 'practice', at: new Date(Date.now() - 86_400_000).toISOString(),
-    chapterVersion: DEEP_VERSION, chapterId: phraseChapter.id,
-    exerciseId: phraseChapter.exercises[0].id, mode: 'practice', action: 'attempt',
+    id: source.id, at: new Date(Date.now() - 86_400_000).toISOString(),
+    chapterVersion: DEEP_VERSION, chapterId: source.id,
+    exerciseId: source.exercises[0].id, mode: 'practice', action: 'attempt',
     skill: 'listening', assisted: false,
   });
+}
+
+type Review = Awaited<ReturnType<typeof openReview>>;
+
+function playback(tree: ReactNode) {
+  const {text, onComplete} = find(tree, node => node.type === SayButton).props;
+  assert.equal(typeof onComplete, 'function');
+  return {text: String(text), onComplete: onComplete as () => void};
+}
+
+function translate(page: Review, value = 'Здравствуйте') {
+  const field = find(page.render(), node => node.type === 'input' && node.props.lang === 'ru');
+  (field.props.onChange as (event: {currentTarget: {value: string}}) => void)({currentTarget: {value}});
+  const tree = page.render();
+  const button = find(tree, node => node.props.children === 'Сравнить перевод');
+  // Enter can reach the form independently of the button's disabled state.
+  (find(tree, node => node.type === 'form').props.onSubmit as (event: {preventDefault: () => void}) => void)({preventDefault() {}});
+  return button.props.disabled;
+}
+
+function rememberPhrase(tree: ReactNode) {
+  (find(tree, node => node.props['aria-keyshortcuts'] === '2').props.onClick as () => void)();
 }
 
 test('Фраза: фиксируем перевод до раскрытия, сохраняем самооценку и проверяем обратный ввод после возврата', async t => {
@@ -273,9 +304,9 @@ test('Фраза: фиксируем перевод до раскрытия, с�
   const first = await openReview(props);
   const tree = first.render();
   assert.ok(!nodes(tree).some(node => [phrase.ro, phrase.ru].includes(String(node.props.children))));
-  const field = find(tree, node => node.type === 'input' && node.props.lang === 'ru');
-  (field.props.onChange as (event: {currentTarget: {value: string}}) => void)({currentTarget: {value: 'Здравствуйте'}});
-  (find(first.render(), node => node.type === 'form').props.onSubmit as (event: {preventDefault: () => void}) => void)({preventDefault() {}});
+  playback(tree).onComplete();
+  assert.equal(translate(first), false);
+  t.mock.timers.tick(1);
   const revealed = await first.settle();
   assert.ok(nodes(revealed).some(node => node.props.children === phrase.ru));
   assert.ok(!nodes(revealed).some(node => node.type === 'input'));
@@ -289,10 +320,175 @@ test('Фраза: фиксируем перевод до раскрытия, с�
   check(second.render(), phrase.ro, second.render);
   await second.settle();
   assert.equal(learning.snapshot.wordReviews[phrase.id + ':recall'].streak, 0);
-  assert.deepEqual(calls.map(c => c.type), ['wordExposure', 'wordReview', 'wordReview', 'wordExposure']);
-  assert.equal(calls[3].payload.mode, 'recognition');
+  assert.deepEqual(calls.map(c => c.type), ['wordExposure', 'wordExposure', 'wordReview', 'wordReview', 'wordExposure']);
+  assert.deepEqual(calls.slice(0, 2).map(c => c.payload.mode), ['recognition', 'recall']);
+  assert.equal(calls[4].payload.mode, 'recognition');
   assert.equal(learning.snapshot.wordAttempts[phrase.id].length, 2);
   second.close();
+});
+
+test('Без завершённого звука, при отказе и отмене доступна только тренировка с помощью', async t => {
+  const {learning, navigate, writes} = driver(t);
+  unlockPhrase(learning);
+  const page = await openReview({learning, navigate});
+  assert.equal(translate(page), true);
+  const {text, onComplete} = playback(page.render());
+  const failures: string[] = [];
+  const play = () => playCourseAudio({cues: [{text}], rate: 1, onComplete,
+    onSource() {}, onFallback: message => failures.push(message)});
+  play();
+  await flush();
+  assert.equal(failures.length, 1);
+  assert.equal(translate(page), true);
+  const cancel = play();
+  cancel();
+  await flush();
+  assert.equal(failures.length, 1);
+  assert.equal(translate(page), true);
+  await page.settle();
+  assert.deepEqual(writes, []);
+  press(page.render(), 'Без звука · показать текст');
+  await page.settle();
+  assert.equal(translate(page), false);
+  rememberPhrase(await page.settle());
+  await page.settle();
+  assert.equal(learning.snapshot.wordAttempts[phrase.id][0].assisted, true);
+  page.close();
+});
+
+test('Завершение звука прошлой карточки не открывает сравнение на следующей', async t => {
+  const {learning, navigate} = driver(t);
+  unlockPhrase(learning);
+  unlockPhrase(learning, otherPhraseChapter);
+  const page = await openReview({learning, navigate});
+  const previous = playback(page.render());
+  previous.onComplete();
+  assert.equal(translate(page), false);
+  t.mock.timers.tick(1);
+  rememberPhrase(await page.settle());
+  advance(await page.settle());
+  const current = playback(page.render());
+  assert.notEqual(current.text, previous.text);
+  previous.onComplete();
+  assert.equal(translate(page), true);
+  current.onComplete();
+  assert.equal(translate(page, 'Добрый вечер'), false);
+  page.close();
+});
+
+test('Новая вкладка после сравнения без самооценки видит помощь из журнала в обоих направлениях', async t => {
+  const {learning, navigate, storage, writes} = driver(t);
+  unlockPhrase(learning);
+  const props = {learning, navigate};
+  const first = await openReview(props);
+  playback(first.render()).onComplete();
+  assert.equal(translate(first), false);
+  t.mock.timers.tick(1);
+  find(await first.settle(), node => node.props.children === phrase.ru);
+  first.close();
+  assert.equal(learning.snapshot.wordAttempts[phrase.id], undefined);
+  storage.clear();
+  t.mock.timers.tick(60_000);
+  const second = await openReview(props);
+  playback(second.render()).onComplete();
+  assert.equal(translate(second), false);
+  t.mock.timers.tick(1);
+  rememberPhrase(await second.settle());
+  await second.settle();
+  assert.equal(writes.at(-1)?.payload.assisted, true);
+  assert.equal(learning.snapshot.wordReviews[phrase.id + ':recognition'].streak, 0);
+  assert.equal(learning.snapshot.wordExposures[phrase.id + ':recall'], Date.parse(writes[3].at));
+  second.close();
+});
+
+test('Раскрытие из прежней версии с единственной отметкой recall тоже помогает при узнавании', async t => {
+  const {learning, navigate, record} = driver(t);
+  unlockPhrase(learning);
+  record('wordExposure', {wordId: phrase.id, mode: 'recall'}, -0.5);
+  const page = await openReview({learning, navigate});
+  playback(page.render()).onComplete();
+  assert.equal(translate(page), false);
+  t.mock.timers.tick(1);
+  rememberPhrase(await page.settle());
+  await page.settle();
+  assert.equal(learning.snapshot.wordAttempts[phrase.id][0].assisted, true);
+  page.close();
+});
+
+test('Отложенное подтверждение раскрытия сохраняет время зафиксированного перевода и единственную самооценку', async t => {
+  const {learning, navigate, writes, storage} = driver(t, true);
+  unlockPhrase(learning);
+  const page = await openReview({learning, navigate});
+  let release!: () => void;
+  const queued = new Promise<boolean>(resolve => { release = () => resolve(true); });
+  learning.whenQueued = () => queued;
+  const lockedAt = Date.now();
+  playback(page.render()).onComplete();
+  assert.equal(translate(page), false);
+  await page.settle();
+  assert.equal(writes.length, 0);
+  t.mock.timers.tick(1);
+  const waiting = await page.settle();
+  assert.equal(writes.length, 2);
+  assert.ok(!nodes(waiting).some(node => node.props.children === phrase.ru));
+  t.mock.timers.tick(90_000);
+  release();
+  const revealed = await page.settle();
+  find(revealed, node => node.props.children === phrase.ru);
+  // Reconcile both original IDs through receipts before the learner confirms the answer.
+  learning.snapshot = {...learning.snapshot};
+  await page.settle();
+  const saved = storage.get(reviewCheckpointKey(learning.accountScope!))!;
+  assert.deepEqual(JSON.parse(saved).outbox.prepared, []);
+  t.mock.timers.tick(60_000);
+  rememberPhrase(page.render());
+  await page.settle();
+  assert.equal(writes.length, 3);
+  assert.equal(Date.parse(writes[2].at), lockedAt);
+  assert.equal(writes[2].payload.assisted, false);
+  assert.equal(learning.snapshot.wordReviews[phrase.id + ':recognition'].streak, 1);
+  page.close();
+});
+
+test('Сбой пакета фраз не блокирует слово A1 и личную карточку, отложенные фразы можно загрузить снова', async t => {
+  const {learning, navigate, record, check, writes} = driver(t);
+  unlockPhrase(learning);
+  record('wordReview', {wordId: second, mode: 'recall', answer: 'gară'}, -4);
+  record('customCard', {cardId: custom, action: 'upsert', ro: 'bună', ru: 'привет'}, -2);
+  record('wordReview', {wordId: custom, mode: 'recall', answer: 'bună'}, -1);
+  // Use a distinct URL even if another test has already filled the content client's cache.
+  const {bundlePaths} = await loadIndex();
+  const old = bundlePaths['phrases/A0.json'];
+  bundlePaths['phrases/A0.json'] = 'phrases-retry';
+  t.after(() => { bundlePaths['phrases/A0.json'] = old; });
+  const fetchBundle = globalThis.fetch;
+  let requests = 0;
+  let offline = true;
+  t.mock.method(globalThis, 'fetch', async (...args: Parameters<typeof fetch>) => {
+    if (args[0] !== '/content/phrases-retry') return fetchBundle(...args);
+    requests++;
+    return offline ? new Response(null, {status: 503}) : Response.json(bundles.phrases);
+  });
+  const page = await openReview({learning, navigate});
+  find(page.render(), node => node.props.children === 'вокзал');
+  assert.equal(requests, 0);
+  check(page.render(), 'gară', page.render);
+  advance(await page.settle());
+  const failed = await page.settle();
+  assert.equal(requests, 1);
+  press(failed, 'Отложить и продолжить');
+  find(page.render(), node => node.props.children === 'привет');
+  check(page.render(), 'bună', page.render);
+  advance(await page.settle());
+  const more = find(page.render(), node => Array.isArray(node.props.children) && node.props.children.join('') === 'Ещё 2');
+  (more.props.onClick as () => void)();
+  const retry = await page.settle();
+  assert.ok(writes.every(event => event.payload.wordId !== phrase.id));
+  offline = false;
+  press(retry, 'Загрузить снова');
+  assert.equal(playback(await page.settle()).text, phrase.ro);
+  assert.equal(learning.snapshot.wordAttempts[phrase.id], undefined);
+  page.close();
 });
 
 for (const label of ['Показать перевод', 'Без звука · показать текст']) {
@@ -589,7 +785,7 @@ test('Review shows a queue error when the first load with history fails and can 
     if (args[0] === '/content/load-error-chapter' && ++requests === 1) return new Response(null, {status: 503});
     return fetchBundle(...args);
   });
-  const exercise = loadErrorChapter.exercises.find(exercise => exercise.mode === 'control')!;
+  const exercise = loadErrorChapter.exercises.find(activeControl)!;
   record('study', {chapterId: loadErrorChapter.id, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0]}, -3);
   Object.assign(learning, {snapshot: {...learning.snapshot}, status: 'saved'});
   const failed = await review.settle();
@@ -606,7 +802,7 @@ test('Review shows a queue error when the first load with history fails and can 
 
 test('Review keeps the loaded queue and backs off after a failed deadline refresh', async t => {
   const {learning, navigate, record} = driver(t, true);
-  const exercise = retryChapter.exercises.find(exercise => exercise.mode === 'control')!;
+  const exercise = retryChapter.exercises.find(activeControl)!;
   record('study', {chapterId: retryChapter.id, action: 'attempt', exerciseId: exercise.id, answer: exercise.answers[0]});
   const {data} = await loadReviewQueueData(learning.snapshot, Date.now(), learning.accountScope);
   assert.equal(data.dueItems.length, 0);
@@ -988,7 +1184,7 @@ test('Review resumes the next item and its draft after 29 minutes without redisp
   await review.settle();
   advance(review.render());
   t.mock.timers.tick(10 * 60_000);
-  check(review.render(), 'wrong', review.render);
+  check(await review.settle(), 'wrong', review.render);
   await review.settle();
   assert.equal(feedback(review.render()).state, 'bad');
   const before = [...writes];

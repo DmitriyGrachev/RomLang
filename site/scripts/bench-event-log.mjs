@@ -11,7 +11,7 @@ import {pathToFileURL} from 'node:url';
 import {isDeepStrictEqual, parseArgs} from 'node:util';
 import {gzipSync} from 'node:zlib';
 import {learningAccountScope} from '../lib/course/account-scope.ts';
-import {catalog, courseVersion} from '../lib/course/data.ts';
+import {catalog, courseVersion, wordRecallMap} from '../lib/course/data.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
 import {createAccumulator, reduceEvents, validateEvent} from '../lib/course/records.ts';
 
@@ -20,8 +20,8 @@ const batchSize = 10;
 const days = 365;
 const dayMs = 86_400_000;
 const start = Date.UTC(2024, 10, 29, 15);
-// The seeded pool excludes appended lexicon cards (LX.*) so growing the lexicon does not change the pinned histories.
-const words = [...catalog.wordRecall.values()].filter(item => !item.wordId.startsWith('LX.'));
+// Preserve the original pool and order independently of phrase cards and appended lexicon entries.
+const words = [...wordRecallMap.values()].filter(item => !item.wordId.startsWith('LX.'));
 const draftKeys = [...catalog.exercises.keys()];
 const writingIds = [...catalog.writingTasks.keys()];
 const paper = [...catalog.examPapers.values()].find(item => item.listening.length > 0);

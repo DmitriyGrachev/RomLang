@@ -12,7 +12,7 @@ import {
 } from '../review-queue.ts';
 import type {Grade, LearningEvent, Snapshot} from '../types.ts';
 import {reviewPortionMaxItems} from '../round-checkpoint.ts';
-import {wordIsAssisted} from '../word-ui.ts';
+import {hasRecentWordExposure, wordIsAssisted} from '../word-ui.ts';
 export const reviewBudgetMinutes = 15;
 
 /** The earlier-course exercises that can come back for review, and which of them are bank-only. */
@@ -172,6 +172,27 @@ export type ReviewOutbox = {
   endingShownAt: Record<string, number>;
 };
 export type ReviewCheckpoint = {v: 3; outbox: ReviewOutbox; portion: ReviewPortion | null};
+
+/** Leave unavailable cards out of both the completed keys and the next portion's exclusion list. */
+export function deferWordBundle(
+  portion: ReviewPortion, owners: ContentIndex['fragmentOwners']['words'], dueItems: ReviewItem[], now: number,
+) {
+  const {keys, index, previousKeys} = portion;
+  const current = reviewTarget(keys[index]);
+  if (current?.kind !== 'word') return;
+  const available = (key: string) => {
+    const item = reviewTarget(key);
+    return item?.kind !== 'word' || owners[item.refId] !== owners[current.refId];
+  };
+  const remaining = keys.slice(index).filter(available);
+  if (!remaining.length) {
+    // Five words from one failed bundle can occupy the entire portion.
+    const other = reviewPortion(dueItems.filter(item => available(item.key)), now, [...previousKeys, ...keys]);
+    remaining.push(...other.items.slice(0, keys.length - index).map(item => item.key));
+  }
+  if (!remaining.length) return;
+  return {...portion, keys: [...keys.slice(0, index), ...remaining], draft: undefined};
+}
 
 export const reviewPortionResumeMs = 30 * 60_000;
 const helpAge = 86_400_000;
@@ -334,6 +355,32 @@ export function hasReviewHelp(outbox: ReviewOutbox, portion: ReviewPortion, targ
   return portion.shownWordIds.includes(refId) || now - (outbox.shownAt[refId] ?? -Infinity) < helpAge;
 }
 
+type WordTarget = Extract<ReviewAnswerTarget, {kind: 'word'}>;
+
+function priorWordHelp({refId, mode}: WordTarget, snapshot: Snapshot, now: number) {
+  return wordIsAssisted(refId, mode, new Map(), [], snapshot.wordAttempts[refId] ?? [], now, snapshot.wordExposures);
+}
+
+export function preparePhraseReveal(
+  target: WordTarget, action: 'compare' | 'text' | 'skip', heard: boolean, textShown: boolean,
+  outbox: ReviewOutbox, portion: ReviewPortion, snapshot: Snapshot, now: number,
+) {
+  if (action === 'compare' && !heard && !textShown) return;
+  const wordId = target.refId;
+  // Capture help before the new exposures replace the last timestamps in the snapshot.
+  const independent = action === 'compare' && heard && !textShown
+    && !hasReviewHelp(outbox, portion, target, now) && !priorWordHelp(target, snapshot, now)
+    // Earlier comparisons recorded only the reverse direction.
+    && !hasRecentWordExposure(wordId, 'recall', snapshot.wordExposures, now);
+  // The self-assessment belongs to the answer locked at comparison, before either solution was shown.
+  const at = new Date(now + Number(independent)).toISOString();
+  const writes = textShown ? [] : [newLearningEvent('wordExposure', {wordId, mode: 'recognition'}, at)];
+  if (action === 'text') return {writes};
+  const translation = newLearningEvent('wordExposure', {wordId, mode: 'recall'}, at);
+  writes.push(translation);
+  return {writes, locked: independent ? {id: translation.id, at: now} : undefined};
+}
+
 /** Receipts never touch `updatedAt`: the resume window follows learner activity only. */
 export function settleReviewCheckpoint(
   checkpoint: ReviewCheckpoint, received: ReadonlyMap<string, LearningEvent>, rejected: ReadonlySet<string>,
@@ -374,9 +421,7 @@ export function prepareReviewAnswer(
     }, at);
   }
   const {refId: wordId, mode} = target;
-  const assisted = helped || wordIsAssisted(
-    wordId, mode, new Map(), [], snapshot.wordAttempts[wordId] ?? [], now, snapshot.wordExposures,
-  );
+  const assisted = helped || priorWordHelp(target, snapshot, now);
   return newLearningEvent('wordReview', {
     wordId, mode, assisted, ...(recalled === undefined ? {answer} : {recalled}),
   }, at);
