@@ -817,7 +817,7 @@
         "kind": "transform",
         "sinceSchedulePolicy": 5,
         "recovery": true,
-        "prompt": "У кого книга? Назови владельца по записи.",
+        "prompt": "У кого книга? Запиши только имя латиницей.",
         "audio": "Maria are o carte.",
         "answers": [
           "Maria"
@@ -1883,7 +1883,7 @@
         "objectiveId": "G.A0.02.o1",
         "familyId": "G.A0.02.control.pe-tabla",
         "mode": "control",
-        "kind": "transform",
+        "kind": "edit",
         "sinceSchedulePolicy": 5,
         "prompt": "На доске написано mar. Исправь подпись к яблоку.",
         "answers": [
@@ -3081,7 +3081,7 @@
         "objectiveId": "G.A0.03.o1",
         "familyId": "G.A0.03.control.incepe",
         "mode": "control",
-        "kind": "transform",
+        "kind": "edit",
         "sinceSchedulePolicy": 5,
         "prompt": "Исправь начало слова «начинает» в записи âncepe.",
         "answers": [
@@ -3148,7 +3148,7 @@
         "answers": [
           "vin"
         ],
-        "explanation": "В слове vin между v и n слышится отчётливый гласный, который на письме передаёт буква i.",
+        "explanation": "В vin между v и n слышна гласная. Её передаёт буква i.",
         "hint": "Гласная звучит между двумя согласными."
       },
       {
@@ -4340,13 +4340,13 @@
         "kind": "transform",
         "sinceSchedulePolicy": 5,
         "recovery": true,
-        "prompt": "Какой номер назвали? Запиши его словом.",
-        "audio": "șapte",
+        "prompt": "Кто придёт в четверг? Запиши имя из записи.",
+        "audio": "Ștefan vine joi.",
         "answers": [
-          "șapte"
+          "Ștefan"
         ],
-        "explanation": "В начале șapte слышен шипящий звук. На письме его от обычного s отличает запятая под буквой.",
-        "hint": "Слушай, как начинается название числа."
+        "explanation": "В начале имени Ștefan слышится «ш». Запятая под буквой отличает Ș от S.",
+        "hint": "Имя звучит в начале фразы."
       },
       {
         "id": "G.A0.04.practice.cheie",
@@ -4361,7 +4361,7 @@
         "answers": [
           "cheie"
         ],
-        "explanation": "В cheie сочетание ch перед e сохраняет звук «к». Отдельного звука у h здесь нет.",
+        "explanation": "В cheie начало похоже на мягкое «к». Буква h сама по себе не звучит.",
         "hint": "Первый звук похож на русский «к»."
       },
       {
@@ -4376,8 +4376,8 @@
         "answers": [
           "gheață"
         ],
-        "explanation": "В gheață перед e нужна h, иначе изменится начальный звук. Вместе буквы gh передают один согласный.",
-        "hint": "В начале слышится твёрдый «г»."
+        "explanation": "В gheață начало похоже на мягкое «г», дальше сразу слышится a. Буква h меняет чтение g.",
+        "hint": "В начале слышен звук, близкий к мягкому «г»."
       },
       {
         "id": "G.A0.04.control.taxi",
@@ -4410,7 +4410,7 @@
         "answers": [
           "hotel"
         ],
-        "explanation": "В hotel начальная h произносится сама. В cheie она лишь помогает сохранить твёрдое чтение c перед e.",
+        "explanation": "В hotel начальная h звучит сама. В cheie начало похоже на мягкое «к», h отдельно не звучит.",
         "hint": "Сравни начало обоих слов в записи."
       },
       {
@@ -5542,7 +5542,7 @@
         "objectiveId": "G.A0.05.o2",
         "familyId": "G.A0.05.control.chitara",
         "mode": "control",
-        "kind": "transform",
+        "kind": "edit",
         "sinceSchedulePolicy": 5,
         "prompt": "На ценнике написано citară. Исправь название гитары.",
         "answers": [
@@ -5605,7 +5605,7 @@
         "mode": "control",
         "kind": "gap",
         "sinceSchedulePolicy": 5,
-        "prompt": "Подпиши рисунок подснежника. Un ___.",
+        "prompt": "Послушай и допиши название подснежника. Un ___.",
         "audio": "ghiocel",
         "answers": [
           "ghiocel"
@@ -5633,14 +5633,14 @@
         "objectiveId": "G.A0.05.o3",
         "familyId": "G.A0.05.retention.gheata",
         "mode": "retention",
-        "kind": "transform",
+        "kind": "edit",
         "sinceSchedulePolicy": 5,
         "prompt": "Исправь надпись «geață» на пакете со льдом.",
         "answers": [
           "gheață"
         ],
-        "explanation": "В слове gheață первая согласная звучит как «г». Между g и e для этого нужна h.",
-        "hint": "У льда в начале слышится «г»."
+        "explanation": "В gheață после мягкого «г» сразу звучит a. Для этого между g и e нужна h.",
+        "hint": "В начале слова слышен звук, близкий к мягкому «г»."
       }
     ],
     "writing": {
@@ -6771,7 +6771,7 @@
         "kind": "gap",
         "sinceSchedulePolicy": 5,
         "recovery": true,
-        "prompt": "Раньше здесь стоял один дом. Теперь их два. O casă → ___.",
+        "prompt": "Был один дом, стало два. Напиши число словом и добавь существительное. O casă → ___.",
         "answers": [
           "două case"
         ],
@@ -8112,12 +8112,12 @@
         "mode": "control",
         "kind": "transform",
         "sinceSchedulePolicy": 5,
-        "prompt": "Где конечное i смягчает согласный и не образует слога?",
-        "audio": "Zi. Ochi.",
+        "prompt": "В каком слове конечное i не образует слога? Сравни «день» и «глаз». Напиши только существительное.",
+        "audio": "O zi. Un ochi.",
         "answers": [
           "ochi"
         ],
-        "explanation": "В ochi последняя буква смягчает согласный. В zi без гласного i вообще не получилось бы слога.",
+        "explanation": "В слове ochi сочетание chi передаёт один согласный. В zi без гласного i не получилось бы слога.",
         "hint": "Сравни, как звучит конец каждого слова."
       },
       {
@@ -8157,7 +8157,7 @@
         "mode": "control",
         "kind": "transform",
         "sinceSchedulePolicy": 5,
-        "prompt": "Собери сообщение «Ана просит кофе». Слова для него — cafea, Ana, cere.",
+        "prompt": "Составь фразу из cafea, Ana, cere. Начни с Аны, затем назови действие.",
         "answers": [
           "Ana cere cafea."
         ],
