@@ -1,4 +1,3 @@
-import type { GrammarArticle } from '../../lib/course/grammar-tables/types.ts';
 import { useState, useEffect, type MouseEvent } from 'react';
 import type { Navigate } from '../components/CourseApp';
 import { RomanianText } from '../ds/RomanianText.tsx';
@@ -31,21 +30,30 @@ export function GrammarSource({source}: {source?: Source}) {
   return <p>Источник · <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a> {source.note}</p>;
 }
 
-type Rule = GrammarArticle & {source?: Source};
+async function loadRuleLookup() {
+  const [{ grammarEntry }, { ruleIdsForMaterial }] = await Promise.all([
+    import('../../lib/course/grammar-tables/catalog.ts'),
+    import('../../lib/course/grammar-tables/registry.ts'),
+  ]);
+  return { grammarEntry, ruleIdsForMaterial };
+}
 
 export function ChapterSources({chapterId}: {chapterId: string}) {
-  const [rules, setRules] = useState<Rule[]>([]);
+  const [lookup, setLookup] = useState<Awaited<ReturnType<typeof loadRuleLookup>>>();
   useEffect(() => {
     let active = true;
-    import('../../lib/course/grammar-tables/catalog.ts').then(({grammarSections}) => {
-      if (!active) return;
-      const articles: Rule[] = grammarSections.flatMap(group => group.articles);
-      setRules(articles.filter(article => article.chapterId === chapterId && article.source));
+    loadRuleLookup().then(value => {
+      if (active) setLookup(value);
     }).catch(() => {
       // The chapter's own references remain available offline.
     });
     return () => { active = false; };
-  }, [chapterId]);
+  }, []);
+  if (!lookup) return null;
+  const rules = lookup.ruleIdsForMaterial(chapterId).flatMap(id => {
+    const article = lookup.grammarEntry(id)?.article;
+    return article ? [article] : [];
+  });
   if (!rules.length) return null;
   return <section>
     <h4>Правила из справочника</h4>
