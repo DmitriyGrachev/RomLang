@@ -133,33 +133,28 @@
 
 /* ---------- R5.3 «Воздух»: тихий экран урока ---------- */
 
-.rl-lesson-layout {
-  display: grid;
-  gap: 20px;
-  min-width: 0;
+.rl-lesson-scene, .rl-lesson-examples, .rl-lesson-example, .rl-lesson-feedback-detail {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-/* Desktop: the rule sticker sits to the right of the exercise column. */
-@media (min-width: 1024px) {
-  @supports selector(:has(a)) {
-    .rl-ds-lesson .rl-ds-step:has(> .rl-lesson-layout) { max-width: 1000px; }
-
-    .rl-lesson-layout:has(> .rl-lesson-sticker) {
-      grid-template-columns: minmax(0, 1fr) 15rem;
-      align-items: start;
-      column-gap: 32px;
-    }
-  }
-
-  .rl-lesson-sticker {
-    position: sticky;
-    top: 0;
-    margin-top: 2.5rem;
-    transform: rotate(1.2deg);
-  }
+.rl-lesson-listen, .rl-lesson-listen > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .625rem;
 }
+
+.rl-lesson-listen > p, .rl-lesson-listen > div:not(:empty) { flex-basis: 100%; }
+.rl-lesson-listen > div:empty { display: none; }
+.rl-lesson-scene .rl-ds-button { max-width: 100%; white-space: normal; }
+.rl-lesson-phrase, .rl-lesson-prompt { min-width: 0; max-width: 100%; }
+.rl-lesson-prompt .rl-lesson-task { display: block; margin-top: .5rem; }
+.rl-lesson-feedback-detail summary { cursor: pointer; color: var(--rl-ds-ink); }
+.rl-lesson-feedback-detail details[open] > * + * { margin-top: .5rem; }
 
 .rl-lesson-sticker {
+  margin-top: .5rem;
+  grid-template-columns: minmax(0, 1fr);
   box-sizing: border-box;
   display: grid;
   gap: .625rem;
@@ -221,7 +216,6 @@
 .rl-lesson-theory {
   box-sizing: border-box;
   width: 100%;
-  max-width: 68ch;
   justify-self: center;
 }
 
@@ -249,7 +243,6 @@
   box-sizing: border-box;
   justify-self: center;
   width: 100%;
-  max-width: 40rem;
   padding: clamp(1.25rem, 4vw, 2rem);
   border: 1px solid var(--rl-ds-glass-line);
   border-radius: var(--rl-ds-radius-l);
@@ -268,10 +261,6 @@
 
 /* The feedback sheet floats at the bottom in the exercise column's width. */
 .rl-ds-lesson .rl-ds-feedback-inner { max-width: 720px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .rl-lesson-sticker { transform: none; }
-}
 
 .rl-lesson-selfcheck-note {
   font-size: .8125rem;

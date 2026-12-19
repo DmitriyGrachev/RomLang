@@ -1,4 +1,5 @@
 'use client';
+import {LessonAudio, audioChoiceLanguage, hasLessonAudio} from '../screens/lesson-audio.tsx';
 
 import {AnswerDetail} from './AnswerDetail.tsx';
 import {answerSentence, otherAnswerVariants} from '../../lib/course/exercise-feedback';
@@ -172,7 +173,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     setError('');
   };
 
-  const markHelp = (showHint = false) => {
+  const markHelp = (showHint = false, transcript = false) => {
     const current = roundRef.current;
     const currentStep = current && studySessionStep(current);
     if (!current || !currentStep || currentStep.feedback) return;
@@ -181,9 +182,9 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     const recorded = history.some(evidence => evidence.action === 'help' && evidence.chapterId === chapterId && evidence.targetId === exerciseId);
     commit({...current, helpedExerciseIds: alreadyMarked ? current.helpedExerciseIds : [...current.helpedExerciseIds, exerciseId],
       hintOpen: current.hintOpen || showHint, updatedAt: new Date().toISOString()});
-    if (alreadyMarked || recorded) return;
+    if (recorded || (alreadyMarked && !transcript)) return true;
     // Keep the local assistance flag even if saving the help event fails.
-    try {learning.send('study', {chapterId, action: 'help', targetId: exerciseId});}
+    try {learning.send('study', {chapterId, action: 'help', targetId: exerciseId}); return true;}
     catch (cause) {setError((cause as Error).message);}
   };
 
@@ -385,13 +386,14 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
           exerciseId={resumed ? feedback?.exerciseId : undefined} skip={advance}>
         <article className="session-task" key={item.id + ':' + step.pass} aria-labelledby="session-task-title">
           <h2 id="session-task-title" ref={taskHeadingRef} tabIndex={-1}>{translatedText(presentation.instruction)}</h2>
+          {hasLessonAudio(item) && <LessonAudio key={item.id + ':' + step.pass} item={item} answered={!!feedback} onHelp={() => markHelp(false, true) === true}/>}
           {presentation.conditions && <div className="session-conditions">{translatedText(presentation.conditions)}</div>}
           {presentation.translation && <p className="session-visible-translation"><span>Значение:</span> {presentation.translation}</p>}
           {presentation.context && <div className="session-context">{translatedText(presentation.context)}</div>}
           <form onSubmit={event => {event.preventDefault(); check();}}>
             {presentation.gap ? <div className={'session-sentence' + (presentation.gap.fragment ? ' has-fragment' : '')} lang="ro"><span>{translatedText(presentation.gap.before)}</span>{shortField}<span>{translatedText(presentation.gap.after)}</span></div> : <>
               {presentation.task && <p className="session-prompt" lang="ro">{translatedText(presentation.task)}</p>}
-              {item.kind === 'choice' && item.choices ? <fieldset className="session-options"><legend className="sr-only">Выбери один ответ</legend><ChoiceOptions name={`answer-${item.id}`} choices={orderedOptions(item.choices, round.id + ':' + item.id)} answer={round.draft} onChange={editDraft} gradeChoice={feedback ? choice => choice === feedback.answer ? feedback.status : gradeDeepAnswer(choice,item).status : undefined} renderChoice={choice => <RomanianText text={choice} chapterId={chapter.id} interactive={false}/>}/></fieldset> : <div className="session-written-answer">
+              {item.kind === 'choice' && item.choices ? <fieldset className="session-options"><legend className="sr-only">Выбери один ответ</legend><ChoiceOptions name={`answer-${item.id}`} choices={orderedOptions(item.choices, round.id + ':' + item.id)} answer={round.draft} onChange={editDraft} gradeChoice={feedback ? choice => choice === feedback.answer ? feedback.status : gradeDeepAnswer(choice,item).status : undefined} renderChoice={choice => audioChoiceLanguage(item) === "ru" ? <span lang="ru">{choice}</span> : <RomanianText text={choice} chapterId={chapter.id} interactive={false}/>}/></fieldset> : <div className="session-written-answer">
                 <label htmlFor="session-answer">{item.kind === 'explain' ? 'Твоё объяснение' : presentation.input === 'long' ? 'Твой ответ целиком' : 'Твой ответ'}</label>
                 {presentation.input === 'short' ? shortField : <textarea ref={element => {answerRef.current = element;}} id="session-answer" lang={item.kind === 'explain' ? 'ru' : 'ro'} rows={item.kind === 'explain' ? 5 : 3} maxLength={4000} autoComplete="off" autoCapitalize="off" spellCheck={false} value={round.draft} disabled={!!feedback} onChange={event => editDraft(event.target.value)} onKeyDown={event => {if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !event.nativeEvent.isComposing) {event.preventDefault(); check();}}}/>}
                 {item.kind === 'explain' && <p className="session-input-note">Можно по-русски. После ответа появится ориентир для самопроверки.</p>}

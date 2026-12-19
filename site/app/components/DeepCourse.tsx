@@ -1,4 +1,5 @@
 'use client';
+import {LessonAudio, audioChoiceLanguage, hasLessonAudio} from '../screens/lesson-audio.tsx';
 import {ArchivedAttempt} from './EditionHistory';
 import {draftEditionNote, previousExercise} from '../../lib/course/editions';
 import {queueStudyHelp, SavedStudyAnswer} from './SavedStudyAnswer';
@@ -269,7 +270,17 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    setRestoringAssisted(false);
   });
  };
- const revealHelp=()=>{if(!item)return;try{learning.send('study',{chapterId:chapter.id,action:'help',targetId:item.id});setHelp(true)}catch(e){setError((e as Error).message)}};
+ const revealHelp = () => {
+   if (!item) return false;
+   try {
+     learning.send('study', {chapterId: chapter.id, action: 'help', targetId: item.id});
+     setHelp(true);
+     return true;
+   } catch (issue) {
+     setError((issue as Error).message);
+     return false;
+   }
+ };
  const recordWordHelp=()=>{if(!item||result||wordHelp)return;setWordHelp(true);try{learning.send('study',{chapterId:chapter.id,action:'help',targetId:item.id})}catch(e){setError((e as Error).message)}};
  const helpNavigate:Navigate=(page,target)=>{
   if(page==='deep'&&item&&!result&&!chooseDraft&&mode!=='practice'){
@@ -337,10 +348,11 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    {!result&&access&&<p className="fine-print" role="status">{practiceStatus(access)}</p>}
    {item.context&&<blockquote className="deep-context"><RomanianText key={item.id+':context'} text={item.context} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></blockquote>}
    <h2 className="deep-task-title"><RomanianText key={item.id+':prompt'} text={item.prompt} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></h2>
+   {hasLessonAudio(item) && <LessonAudio key={item.id} item={item} answered={!!result} onHelp={() => help || revealHelp()}/>}
    <ExerciseLanguageHelp key={item.id+':language'} texts={languageTexts} chapterId={chapter.id} translation={item.translation} onHelp={recordWordHelp} navigate={navigate}/>
    {wordHelp&&<p className="deep-word-help-note" role="status">Перевод открыт. Эта попытка будет сохранена с помощью.</p>}
    <form onSubmit={e=>{e.preventDefault();if(!result)check(Date.now())}}>
-    {item.kind==='choice'&&item.choices?<fieldset className="deep-options"><legend className="sr-only">Выбери ответ</legend><ChoiceOptions name={item.id} choices={orderedOptions(item.choices,item.id+':'+choiceRun)} answer={answer} onChange={setAnswer} lang="ro" gradeChoice={result?choice=>choice===answer?result.status:gradeDeepAnswer(choice,item).status:undefined}/></fieldset>:<>
+    {item.kind==='choice'&&item.choices?<fieldset className="deep-options"><legend className="sr-only">Выбери ответ</legend><ChoiceOptions name={item.id} choices={orderedOptions(item.choices,item.id+':'+choiceRun)} answer={answer} onChange={setAnswer} lang={audioChoiceLanguage(item)} gradeChoice={result?choice=>choice===answer?result.status:gradeDeepAnswer(choice,item).status:undefined}/></fieldset>:<>
      <label htmlFor="deep-answer" className="deep-input-label">{item.kind==='explain'?'Твоё объяснение':'Твой ответ'}<small>{item.kind==='explain'?'Можно объяснить по-русски.':'Введи только то, что просит задание: слово, фразу или знак.'}</small></label>
      <textarea ref={textarea} id="deep-answer" lang={item.kind==='explain'?'ru':'ro'} spellCheck={false} rows={item.kind==='explain'?5:3} value={answer} disabled={!!result} maxLength={PRACTICE_ANSWER_LIMIT} onChange={e=>setAnswer(e.target.value.slice(0,PRACTICE_ANSWER_LIMIT))} autoComplete="off"/>
      <div className="deep-diacritics" aria-label="Румынские буквы">{['ă','â','î','ș','ț'].map(c=><button key={c} type="button" disabled={!!result} onMouseDown={e=>e.preventDefault()} onClick={()=>insertLetter(c)}>{c}</button>)}</div>

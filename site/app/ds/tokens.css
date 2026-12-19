@@ -704,7 +704,7 @@
   height: 100%;
 }
 
-.rl-ds-lesson-grid { grid-template-rows: auto minmax(0, 1fr) auto; }
+.rl-ds-lesson-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
 
 .rl-ds-lesson-top {
   box-sizing: border-box;
@@ -741,8 +741,14 @@
   .rl-ds-lesson-title { display: none; }
 }
 
+.rl-ds-lesson .rl-ds-stage, .rl-ds-lesson .rl-ds-feedback { scrollbar-gutter: stable both-edges; }
+.rl-ds-lesson .rl-ds-feedback { overflow: hidden; }
+.rl-ds-lesson .rl-ds-feedback-copy { min-width: 0; max-height: 32dvh; }
+.rl-ds-lesson .rl-ds-feedback-inner > .rl-ds-button { max-width: 100%; white-space: normal; }
+
 .rl-ds-step {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   max-width: 720px;
   margin-inline: auto;
