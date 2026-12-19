@@ -1,3 +1,7 @@
+import { fastLessonIds, routeLessonIds } from '../speaking-route.ts';
+import { dialogueCompleted } from '../dialogues.ts';
+import { topicAfter, topicDone } from '../topics.ts';
+import { DEEP_VERSION } from '../deep-grading.ts';
 import { loadIndex, loadRoute, loadToday, type ContentIndex, type RouteProjection, type TodayProjection, type loadSearch } from '../content-client.ts';
 import { chapterCheckTarget, chapterDisplayStatus, courseContinuation, replayEntry, type ChapterDisplayStatus, completedChapterCount } from '../next-action.ts';
 import { isOptionalChapter, pathPrerequisites } from '../learner-path.ts';
@@ -12,6 +16,8 @@ type SearchIndex = Awaited<ReturnType<typeof loadSearch<'textbook'>>>;
 type SearchCatalog = Pick<ContentIndex, 'modules' | 'lessons' | 'academy' | 'life' | 'studyLevels'>;
 type ChapterProjection = RouteProjection['chapters'][number] & Pick<TodayProjection['chapters'][number], 'objectives' | 'exercises'>;
 export type PathChapter = ChapterSummary & ChapterProjection & {
+  preview?: string;
+  lesson?: ReturnType<typeof pathLesson>;
   optional: boolean;
   practiceComplete: boolean;
   status: ChapterDisplayStatus;
@@ -25,11 +31,11 @@ export type PathChapter = ChapterSummary & ChapterProjection & {
 };
 
 export const pathStatusLabels: Record<ChapterDisplayStatus, string> = {
-  unseen: 'Не начата',
+  unseen: 'Не начат',
   viewed: 'Теория открыта',
   studying: 'В процессе',
-  credited: 'Цели зачтены',
-  'pending-delayed-check': 'Ожидает отложенной проверки',
+  credited: 'Проверка пройдена',
+  'pending-delayed-check': 'Проверка через несколько дней',
 };
 
 export async function loadPath(client = { loadIndex, loadRoute, loadToday }) {
@@ -51,8 +57,8 @@ export function pathProgress(
   const byId = new Map(index.deep.map(chapter => [chapter.id, chapter]));
   const byProgress = new Map(today.chapters.map(chapter => [chapter.id, chapter]));
   const ordered = route.chapters.map(chapter => {
-    const { objectives, exercises } = byProgress.get(chapter.id)!;
-    return { ...byId.get(chapter.id)!, ...chapter, objectives, exercises };
+    const { objectives, exercises, examples } = byProgress.get(chapter.id)!;
+    return { ...byId.get(chapter.id)!, ...chapter, objectives, exercises, preview: examples?.[0]?.ro };
   }).sort((a, b) => a.order - b.order);
   const confirmed = new Set(ordered.filter(chapter => chapterLearningState(chapter, history).independent)
     .map(chapter => chapter.id));
@@ -70,7 +76,7 @@ export function pathProgress(
       return {
         ...chapter, position: i + 1, missing, optional: isOptionalChapter(chapter.id),
         status, practiceComplete: state.practiceComplete, credited: confirmed.has(chapter.id),
-        statusLabel: state.retained ? 'Формы закреплены' : pathStatusLabels[status],
+        statusLabel: state.retained ? 'Правило усвоено' : pathStatusLabels[status],
         productive: productiveLabels(productiveWork(events)),
         skillsDone: skillsDone(chapter.id, history),
       };
@@ -133,8 +139,8 @@ export function skillRows(chapter: Pick<PathChapter, 'id' | 'skills'> & Partial<
     const done = chapter.skillsDone?.[key] ?? false;
     rows.push({ ...actionRow(key, title, page, chapter.id, done ? 'выполнено' : 'по желанию', detail), done });
   };
-  if (skills.listening?.questions) add('listening', 'Аудирование', 'listening', questionsLabel(skills.listening.questions));
-  if (skills.speaking) add('speaking', 'Говорение', 'speaking', 'Самопроверка');
+  if (skills.listening?.questions) add('listening', 'На слух', 'listening', questionsLabel(skills.listening.questions));
+  if (skills.speaking) add('speaking', 'Речь', 'speaking', 'Самопроверка');
   if (skills.writing) {
     const [min, max] = skills.writing.targetWords;
     add('writing', 'Письмо', 'portfolio', 'Самопроверка · ' + min + '–' + max + ' слов');
@@ -146,14 +152,16 @@ export function chapterRows(
   chapter: PathChapter,
   index: Pick<ContentIndex, 'lessons' | 'academy'>,
 ): PathRow[] {
-  const checkTitle = chapter.optional && chapter.practiceComplete && !chapter.credited ? 'Проверить себя' : 'Проверка главы';
-  const rows = [
-    actionRow('lesson', 'Урок', 'learn', chapter.id, chapter.optional ? 'по желанию' : 'обязательно'),
-    {
-      key: 'check', title: checkTitle, label: 'для зачёта', detail: 'Без подсказок.',
-      actions: [{ title: checkTitle, page: 'deep-practice', id: chapter.id, check: chapter }],
-    },
-  ];
+  const rows = [actionRow('lesson', 'Урок', 'learn', chapter.id, chapter.optional ? 'по желанию' : undefined)];
+  if (/^G\.A[012]\./.test(chapter.id) && !isOptionalChapter(chapter.id)) {
+    rows.push(actionRow('talk', 'Разговор вслух', 'talk', chapter.id));
+  }
+  rows.push(actionRow('check', 'Проверить себя', 'check', chapter.id));
+  if (hasExtraPractice(chapter.id)) {
+    rows.push(actionRow('extra', 'Ещё практика по этой теме', 'extra', chapter.id));
+  }
+  const topic = topicAfter(chapter.id);
+  if (topic) rows.push(actionRow('topic', topic.title, 'topic', topic.id));
   rows.push(...skillRows(chapter));
   if (chapter.optional) rows.push(actionRow('session', 'Короткая практика', 'session', chapter.id, 'по желанию',
     'Здесь можно продолжить сохранённый подход по этой теме.'));
@@ -161,7 +169,7 @@ export function chapterRows(
   if (practice.length) {
     rows.push({
       key: 'practice',
-      title: 'Ещё практика по теме',
+      title: 'Другие упражнения',
       label: 'если трудно',
       detail: 'Если в главе три ошибки или больше, начни с первого урока ниже.',
       actions: practice.map(lesson => ({ title: lesson.title, page: 'lesson', id: lesson.id, replay: 'lesson' })),
@@ -180,8 +188,8 @@ export function chapterRows(
 }
 
 export function levelRows(level: StudyLevel): PathRow[] {
-  const rows = [actionRow('level-check', 'Проверка уровня ' + level, 'diagnostic', level, undefined,
-    'Короткая проверка опорных тем.')];
+  const rows = [actionRow('level-check', 'Узнать свой уровень · ' + level, 'diagnostic', level, undefined,
+    'Короткая проверка.')];
   if (level === 'B2') rows.push(actionRow('mock-exam', 'Пробный экзамен', 'exam-lab'));
   return rows;
 }
@@ -347,15 +355,19 @@ export function searchPath(
     ]),
     ...rows(current, levelRows(current), current, current),
   ]);
-  const chapters = search.chapters.map(chapter => ({
-    chapter,
-    titleMatch: matches(chapter.title + ' ' + chapter.id),
-  })).filter(({ chapter, titleMatch }) =>
+  const chapters = search.chapters.map(chapter => {
+    const caption = pathCaption(chapter).title;
+    return {
+      chapter,
+      caption,
+      titleMatch: matches(chapter.title + ' ' + chapter.id) || matches(caption),
+    };
+  }).filter(({ chapter, titleMatch }) =>
     titleMatch || terms.every(term => chapter.fields.some(field => field.normalized.includes(term))),
   ).sort((a, b) => Number(b.chapter.level === level) - Number(a.chapter.level === level));
   const chapterResults = (titleMatch: boolean) => chapters.filter(match => match.titleMatch === titleMatch)
-    .map(({ chapter }) => ({
-      level: chapter.level, title: chapter.title, chapterId: chapter.id, chapterTitle: true, target: pathTargetId(chapter.id),
+    .map(({ chapter, caption }) => ({
+      level: chapter.level, title: caption, chapterId: chapter.id, chapterTitle: true, target: pathTargetId(chapter.id),
     }));
 
   const visibleIds = new Set(sections.flatMap(section =>
@@ -382,4 +394,128 @@ export type PathNodeState = "done" | "current" | "todo";
 export function pathNodeState(chapter: { id: string; credited: boolean }, nextId?: string): PathNodeState {
   if (chapter.credited) return "done";
   return chapter.id === nextId ? "current" : "todo";
+}
+
+export function hasExtraPractice(id: string) {
+  return /^G\.A[12]\./.test(id) && fastLessonIds.includes(id);
+}
+
+export function pathLesson(
+  chapter: Pick<PathChapter, 'id' | 'exercises'>, snapshot: Snapshot,
+  completed: ReadonlyMap<string, number>, members: Readonly<Record<string, readonly string[]>>, now: number,
+) {
+  const ids = new Set(members[chapter.id] ?? chapter.exercises.filter(x => x.mode === 'practice').map(x => x.id));
+  const answered = new Set<string>();
+  for (const event of snapshot.study) {
+    if (event.chapterId === chapter.id && event.chapterVersion === DEEP_VERSION &&
+        event.action === 'attempt' && event.mode === 'practice' && event.studyIntent !== 'review' &&
+        event.intent !== 'training' && event.exerciseId && ids.has(event.exerciseId) && Date.parse(event.at) <= now) {
+      answered.add(event.exerciseId);
+    }
+  }
+  const topic = topicAfter(chapter.id);
+  return {
+    done: isOptionalChapter(chapter.id) ? ids.size > 0 && answered.size === ids.size
+      : (completed.get(chapter.id) ?? Infinity) <= now,
+    total: ids.size, answered: answered.size,
+    minutes: Math.max(3, Math.ceil(ids.size * .6)),
+    check: chapter.exercises.filter(x => x.mode === 'control').length,
+    talked: dialogueCompleted(snapshot, chapter.id),
+    topicDone: !!topic && topicDone(snapshot, topic),
+  };
+}
+
+export function pathGroups<T extends {id: string}>(items: readonly T[], route: 'fast' | 'full') {
+  const byId = new Map(items.map(item => [item.id, item]));
+  const ordered = routeLessonIds([...byId.keys()], route).map(id => byId.get(id)!);
+  const later = (item: T) => route === 'fast' && /^G\.A[12]\./.test(item.id) && !fastLessonIds.includes(item.id);
+  return {
+    main: ordered.filter(item => !isOptionalChapter(item.id) && !later(item)),
+    later: ordered.filter(later),
+    sounds: items.filter(item => isOptionalChapter(item.id)),
+  };
+}
+
+export function taskCount(total: number) {
+  const last = total % 10;
+  const word = total % 100 >= 11 && total % 100 <= 14 ? 'заданий'
+    : last === 1 ? 'задание' : last >= 2 && last <= 4 ? 'задания' : 'заданий';
+  return total + ' ' + word;
+}
+
+// Indexed by the published chapter number, independent of the selected order.
+const titles: Record<StudyLevel, string[]> = {
+  A0: [
+    'Составь первую фразу', 'Прочитай буквы ă, â, î, ș, ț', 'Различай семь гласных',
+    'Произнеси слова чётко', 'Прочитай ce, ci, ge, gi и слова с h', 'Услышь i в конце слова',
+    'Поставь ударение', 'Проверь себя на знакомых словах',
+  ],
+  A1: [
+    'Скажи, кто ты и где ты', 'Назови свой возраст и скажи, что у тебя есть', 'Скажи «я», «мы» и «не я»',
+    'Назови один предмет и несколько', 'Попроси что-нибудь в магазине', 'Уточни, о какой вещи речь',
+    'Опиши предметы', 'Покажи этот или тот предмет', 'Скажи, чья это вещь',
+    'Расскажи о своём дне', 'Скажи, куда идёшь и что берёшь', 'Представься и расскажи о своём утре',
+    'Объясни, где лежит вещь', 'Покажи дорогу', 'Назови количество', 'Назови дату и время',
+    'Спроси кто, где и когда', 'Скажи, что хочешь и можешь', 'Объясни, что хочешь сделать',
+    'Расскажи о планах', 'Расскажи, что было вчера', 'Поделись тем, что нравится',
+    'Расскажи о самочувствии', 'Напиши короткое сообщение', 'Начни знакомство', 'Обсуди покупки и досуг',
+  ],
+  A2: [
+    'Уточни, кто кому что даёт', 'Замени название вещи коротким словом', 'Скажи, кому пишешь и что чувствуешь',
+    'Назови человека, которого видишь', 'Уточни, чья вещь и кому она нужна', 'Скажи «мой» и «его»',
+    'Расскажи, как собираешься утром', 'Расскажи, что вы делали вчера', 'Скажи, что уже сделал с вещью',
+    'Вспомни, как было раньше', 'Объясни, что будешь делать', 'Назови того, кто будет действовать',
+    'Попроси сделать или остановиться', 'Уточни просьбу и вежливо откажись', 'Спроси, сколько купить',
+    'Скажи «никто» и «ещё не»', 'Объясни, куда направляешься', 'Скажи, какая нужна помощь',
+    'Уточни, кого или что имеешь в виду', 'Свяжи две мысли', 'Расскажи обо всём по порядку',
+    'Сравни и объясни выбор', 'Скажи, как давно здесь живёшь', 'Объясни, чему рад',
+    'Сообщи о поломке', 'Измени планы поездки', 'Запишись к врачу', 'Подай заявку',
+    'Назови номер, большую сумму или долю', 'Скажи «каждый» и «ни один»', 'Поздравь и ответь на приглашение',
+    'Опиши маршрут поездки', 'Покажи удивление в разговоре', 'Уточни условия аренды', 'Позвони в службу поддержки',
+  ],
+  B1: [
+    'Опиши, что происходило в тот момент', 'Расскажи о двух событиях сразу', 'Уточни, кому пишешь',
+    'Выдели нужную вещь из нескольких', 'Добавь подробности о людях и местах', 'Назови того, кого имеешь в виду',
+    'Объясни, кому и чью вещь отдаёшь', 'Не повторяй название вещи', 'Вежливо предложи вариант',
+    'Представь, что было бы, если…', 'Расскажи, что сделано и кем', 'Объясни, как здесь принято',
+    'Перечисли, что осталось сделать', 'Опиши два действия одного человека', 'Передай вопрос своими словами',
+    'Перескажи чужие слова', 'Объясни причину решения', 'Сравни планы с результатом',
+    'Покажи две стороны ситуации', 'Подкрепи мысль примером', 'Дай совет и вырази несогласие',
+    'Напиши другу и коллеге', 'Подбери родственные слова', 'Сочетай слова естественно',
+    'Поправь себя в разговоре', 'Передай мысль другими словами', 'Отдели факт от мнения',
+    'Подведи итоги и задай вопрос', 'Скажи «тот же», «другой» и «любой»', 'Проверь письмо перед отправкой',
+    'Обсуди сомнения и договорись', 'Поддержи собеседника', 'Проверь, что тебя поняли',
+    'Договорись о работе в команде', 'Уточни, что известно о событии',
+  ],
+  B2: [
+    'Расскажи, что случилось до этого', 'Представь другой исход событий', 'Передай неподтверждённые слова',
+    'Разберись во времени событий в книге', 'Скажи коротко, кому что даёшь', 'Расскажи, кто кому что дал',
+    'Попроси передать вещь', 'Уточни владельца и получателя', 'Объясни, кому принадлежит вещь',
+    'Выбери нужное слово после действия', 'Уточни, кто выполняет действие', 'Свяжи причины и последствия',
+    'Покажи, где вывод не работает', 'Передай вопрос и отрицание', 'Выскажи догадку осторожно',
+    'Уточни, кто отвечает за решение', 'Сократи деловой текст', 'Покажи, о ком именно речь',
+    'Обоснуй свою позицию', 'Ответь на сильное возражение', 'Расскажи об одном разным людям',
+    'Распознай намёк и иронию', 'Договорись об условиях и сроках', 'Напиши запрос или жалобу',
+    'Отредактируй эссе', 'Объедини два источника', 'Различай похожие слова',
+    'Разбери незнакомое слово', 'Подбери естественное сочетание', 'Объясни цифры и причины',
+    'Напиши отзыв', 'Представь свой проект', 'Скажи «каждому» и «никому»',
+    'Сравни с помощью «как будто»', 'Разберись в условиях объявления', 'Сравни рассказы об истории',
+    'Обсуди общественное решение', 'Улови скрытый смысл разговора', 'Проверь выводы по источникам',
+    'Объясни своё впечатление от искусства',
+  ],
+};
+
+const firstPhrases = [
+  'Приветствие, спасибо и прощание', 'Как переспросить и попросить говорить медленнее',
+  'Карта, пакет, чек и оплата', 'Сколько стоит, числа на слух', 'Этаж, квартира, «сейчас спущусь»',
+  'Имя, откуда ты, где живёшь', 'Дорога и остановка автобуса', 'Заказ в кафе',
+  'День, время и место', 'Боль и просьба о помощи', 'Вопросы об оплате и доме', 'Звонок и просьба написать',
+];
+
+export function pathCaption(chapter: Pick<PathChapter, 'id' | 'level' | 'title' | 'preview'>) {
+  const number = Number(chapter.id.split('.').at(-1));
+  return {
+    title: titles[chapter.level]?.[number - 1] ?? chapter.title,
+    hint: (chapter.level === 'A0' && firstPhrases[number - 9]) || chapter.preview || '',
+  };
 }

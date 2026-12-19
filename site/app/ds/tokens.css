@@ -507,8 +507,12 @@
   margin-inline-start: auto;
 }
 
+@media (width < 720px), (hover: none), (pointer: coarse) {
+  .rl-app-shell button kbd, .rl-ds .rl-ds-button kbd { display: none; }
+}
+
 /* The Enter hint is decoration only: the empty alternative keeps it out of the button's name. */
-@media (hover: hover) and (pointer: fine) {
+@media (width >= 720px) and (hover: hover) and (pointer: fine) {
   .rl-ds-feedback-inner > .rl-ds-button::after {
     content: "Enter";
     content: "Enter" / "";

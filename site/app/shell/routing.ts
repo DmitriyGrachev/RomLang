@@ -1,7 +1,7 @@
 import { withPathReturn, type PathReturn } from '../../lib/course/view-data/path.ts';
 
 export type Location = { page: string; id?: string };
-export type NavPage = 'today' | 'course' | 'review' | 'dictionary' | 'progress' | 'reference';
+export type NavPage = 'today' | 'talk' | 'course' | 'review' | 'dictionary' | 'progress' | 'reference';
 
 export function shouldExitLesson(
   event: Pick<KeyboardEvent, 'key' | 'defaultPrevented' | 'isComposing' | 'repeat'>,
@@ -17,6 +17,9 @@ export function readLocation(search: string): Location {
   const page = query.get('page') || 'today';
   const id = query.get('id') || undefined;
 
+  if ((page === 'learn' || page === 'deep') && /^(practice|control|retention)$/.test(id?.split('~')[1] ?? '')) {
+    return { page: 'check', id };
+  }
   if (page === 'route') return { page: 'course', id };
   if (page === 'textbook' || page === 'deep-reference') return { page: 'reference' };
   // B10: the old word trainer and the old practice menu duplicated Cards and the practice hub.
@@ -28,6 +31,7 @@ export function readLocation(search: string): Location {
 export function navPage(page: string): NavPage {
   switch (page) {
     case 'today':
+    case 'talk':
     case 'progress':
     case 'dictionary':
     case 'reference':

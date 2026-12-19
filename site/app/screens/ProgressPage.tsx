@@ -37,7 +37,7 @@ function ListeningProgress({ listening }: { listening: Listening }) {
     <details>
       <summary>По сценариям</summary>
       {listening.scenarios.map(row => <div key={row.chapterId + row.scenario + (row.edition ?? 1)}>
-        <strong>{row.chapterId} · {row.scenario === 'main' ? 'Основной сценарий' : 'Перенос'}{row.edition && ' · редакция ' + row.edition}</strong>
+        <strong>{row.chapterId} · {row.scenario === 'main' ? 'Основной сценарий' : 'Другой вариант'}{row.edition && ' · редакция ' + row.edition}</strong>
         <ListeningGroups counts={row} />
       </div>)}
     </details>
@@ -50,7 +50,7 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
   const skillRows = [
     ['Чтение', reading.answers ? `Ответов на задания: ${reading.answers}` : none,
       reading.first > 0 && `Верно с первого раза без подсказки: ${reading.correctFirst} из ${reading.first}`],
-    ['Аудирование', listening.submissions ? <ListeningProgress key="listening" listening={listening} /> : none],
+    ['На слух', listening.submissions ? <ListeningProgress key="listening" listening={listening} /> : none],
     ['Письмо', writing.submissions ? `Сдано работ: ${writing.submissions}` : none,
       writing.submissions > 0 && `С отзывом преподавателя: ${writing.teacherFeedback || none}`,
       writing.assisted > 0 && `С подсказкой: ${writing.assisted}`],
@@ -61,7 +61,7 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
 
   return <div className="rl-progress-grid">
     <Panel className="rl-progress-panel">
-      <h2>Главы по уровням</h2>
+      <h2>Уроки по уровням</h2>
       <ul className="rl-progress-levels">
         {levels.map(({ id, total, retained, studying, productive }) => <li key={id}>
           <a className="rl-progress-level" href={`?page=course&id=${id}`} onClick={event => {
@@ -71,19 +71,21 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
           }}>
             <strong>{id}</strong>
             <span className="rl-progress-level-main">
-              <span>Формы закреплены в {retained} из {total} глав</span>
+              <span>Правило усвоено в {retained} из {total} уроков</span>
               <span className="rl-progress-track" aria-hidden="true">
                 <span style={{ width: total ? `${100 * retained / total}%` : 0 }} />
               </span>
             </span>
             <span>изучается {studying}</span>
           </a>
-          <small>Продуктивная работа · {productive.done ? `выполнена в ${productive.done} из ${total} глав` : 'нет данных'}
-            {productive.done > 0 && <><br />Самопроверка · {productive.self || 'нет данных'} · Оценка преподавателя со слов ученика · {productive.teacher || 'нет данных'}</>}
-          </small>
+          {productive.done > 0 && <small>
+            Письмо и речь · работы в {productive.done} из {total} уроков
+            {productive.self > 0 && <><br />Самопроверка · {productive.self}</>}
+            {productive.teacher > 0 && <><br />Оценка преподавателя со слов ученика · {productive.teacher}</>}
+          </small>}
         </li>)}
       </ul>
-      <p className="rl-progress-goals">Цели: засчитано без подсказок {goals.independent}, закреплено {goals.retained} из {goals.total}.</p>
+      <p className="rl-progress-goals">Правил проверено без подсказок — {goals.independent} из {goals.total}. Повторно через несколько дней — {goals.retained}.</p>
     </Panel>
     <div className="rl-progress-aside">
       <Panel className="rl-progress-panel">
@@ -98,7 +100,6 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
       <Panel className="rl-progress-panel">
         <h2>Активность</h2>
         <dl className="rl-progress-activity">
-          <div><dt>Текущая серия</dt><dd>{activity.streak}</dd></div>
           <div><dt>Всего дней с занятиями</dt><dd>{activity.activeDaysAreMinimum ? 'не менее ' : ''}{activity.activeDays}</dd></div>
         </dl>
         <h3>Текущая неделя</h3>
@@ -116,7 +117,8 @@ export function ProgressPageContent({ data, navigate }: { data: ProgressData; na
   </div>;
 }
 
-export default function ProgressPage({ accountScope, learning, navigate }: {
+export default function ProgressPage({ accountScope, learning, navigate, days }: {
+  days?: { count: number; minimum: boolean };
   accountScope: string | null;
   learning: Pick<Learning, 'snapshot' | 'hasSnapshot' | 'derived' | 'watermark' | 'status' | 'retry' | 'exportProgress' | 'restore'>;
   navigate: Navigate;
@@ -151,7 +153,9 @@ export default function ProgressPage({ accountScope, learning, navigate }: {
 
   return <section className="rl-ds rl-progress" aria-labelledby="rl-progress-title">
     <h1 id="rl-progress-title">Прогресс</h1>
-    {data ? <ProgressPageContent data={data} navigate={navigate} />
+    {data ? <ProgressPageContent navigate={navigate} data={days ? {
+      ...data, activity: {...data.activity, activeDays: days.count, activeDaysAreMinimum: days.minimum},
+    } : data} />
       : historyFailed ? <Panel className="rl-progress-panel">
         <p role="alert">Не удалось загрузить историю занятий.</p>
         {status === 'error' && <Button onClick={learning.retry}>Повторить</Button>}
@@ -161,7 +165,7 @@ export default function ProgressPage({ accountScope, learning, navigate }: {
         <Button onClick={() => { setResult(undefined); setRequest(current => current + 1); }}>Повторить загрузку</Button>
       </Panel> : <p role="status">Загружаем прогресс…</p>}
     <BackupPanel accountScope={accountScope} learning={learning} />
-    <p className="rl-progress-note">Формы закреплены после самостоятельных ответов и отложенной проверки всех целей главы. Письмо, говорение и перенос учитываются отдельно. Сдача работы не означает положительной оценки. Уровень CEFR курс не присваивает.</p>
+    <p className="rl-progress-note">Правило усвоено, когда ты справляешься без помощи и повторяешь это через несколько дней. Письмо и речь считаются отдельно. Отправленная работа ещё не означает положительной оценки. Курс не присваивает уровень CEFR.</p>
     <a className="rl-progress-details" href="?page=legacy-progress" onClick={event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

@@ -1,3 +1,4 @@
+@import "./word-tap.css";
 .rl-lesson-scene {
   display: grid;
   gap: 1rem;
@@ -86,23 +87,12 @@
 }
 
 .rl-lesson-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
-  gap: .5rem;
-  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  color: var(--rl-ds-ink-2);
 }
-
-.rl-lesson-facts > div {
-  padding: .875rem;
-  border: 1px solid var(--rl-ds-line);
-  border-radius: .625rem;
-  background: var(--rl-ds-surface);
-}
-
-.rl-lesson-facts dd {
-  margin: 0;
-  font: 650 1.375rem var(--rl-ds-mono);
-}
+.rl-lesson-facts b { color: var(--rl-ds-ink); }
 
 .rl-lesson-table {
   overflow: auto;
@@ -148,7 +138,6 @@
 .rl-lesson-listen > div:empty { display: none; }
 .rl-lesson-scene .rl-ds-button { max-width: 100%; white-space: normal; }
 .rl-lesson-phrase, .rl-lesson-prompt { min-width: 0; max-width: 100%; }
-.rl-lesson-prompt .rl-lesson-task { display: block; margin-top: .5rem; }
 .rl-lesson-feedback-detail summary { cursor: pointer; color: var(--rl-ds-ink); }
 .rl-lesson-feedback-detail details[open] > * + * { margin-top: .5rem; }
 
@@ -187,15 +176,15 @@
    The SayButton sits next to the heading, not inside it, so the heading name stays clean. */
 .rl-lesson-prompt-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: .5rem .75rem;
+  gap: 18px;
+  margin-block: 14px 8px;
 }
 
 /* Beat `.rl-lesson-scene h2`: the Russian instruction stays in the UI font, only Romanian spans are serif. */
 .rl-lesson-scene .rl-lesson-prompt {
   margin: 0;
-  font: 500 clamp(1.25rem, 2.4vw, 1.5rem) / 1.3 var(--rl-ds-ui);
+  font: 600 20px/1.4 var(--rl-ds-ui);
 }
 
 .rl-lesson-prompt .rl-ds-ro { font-size: clamp(1.5rem, 3.4vw, 2.25rem); line-height: 1.3; }
@@ -245,26 +234,30 @@
 /* Обычная зона нажатия 44px вылезает за строку таблицы и даёт лишнюю прокрутку. */
 .rl-lesson-table .rl-ds-say.rl-ds-button::before { inset: -6px; }
 
-/* The end screen: a calm glass panel with one big number. */
 .rl-lesson-summary {
-  box-sizing: border-box;
   justify-self: center;
-  width: 100%;
-  padding: clamp(1.25rem, 4vw, 2rem);
-  border: 1px solid var(--rl-ds-glass-line);
-  border-radius: var(--rl-ds-radius-l);
-  background: var(--rl-ds-glass);
+  width: min(660px, 100%);
+  gap: 18px;
+}
+.rl-lesson-summary h2 { font: 600 32px/1.2 var(--rl-ds-display); }
+.rl-lesson-highlights {
+  background: var(--rl-ds-surface);
+  border-radius: 22px;
+  padding: 10px 22px;
   box-shadow: var(--rl-ds-shadow);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  backdrop-filter: blur(18px) saturate(1.3);
 }
-
-.rl-lesson-summary .rl-lesson-facts dd {
-  font: 700 clamp(1.5rem, 5vw, 2.25rem) / 1.1 var(--rl-ds-display);
-  letter-spacing: -.02em;
+.rl-lesson-highlights .rl-lesson-example {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 14px 0;
+  border: none;
+  border-radius: 0;
 }
-
-.rl-lesson-summary .rl-lesson-facts > div { background: var(--rl-ds-sunken); border-color: transparent; }
+.rl-lesson-highlights .rl-lesson-example + .rl-lesson-example { border-top: 1px solid var(--rl-ds-line); }
+.rl-lesson-highlights .rl-lesson-phrase { display: contents; }
+.rl-lesson-highlights .rl-ds-ro { font-size: 23px; }
+.rl-lesson-highlights .rl-ds-say { grid-row: span 2; align-self: center; }
+.rl-lesson-highlights p { grid-column: 2; }
 
 /* The feedback sheet floats at the bottom in the exercise column's width. */
 .rl-ds-lesson .rl-ds-feedback-inner { max-width: 720px; }
@@ -307,4 +300,95 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.rl-ds-lesson-top:has(.rl-lesson-sound) { max-width: 760px; gap: 14px; }
+.rl-ds-lesson-top:has(.rl-lesson-sound) .rl-ds-lesson-title { display: none; }
+.rl-ds-lesson-top:has(.rl-lesson-sound) .rl-ds-segments { min-width: 0; order: 2; }
+.rl-ds-lesson-top:has(.rl-lesson-sound) .rl-ds-lesson-counter { order: 3; }
+.rl-ds-lesson-top .rl-lesson-back { order: 1; font-size: 0; }
+.rl-ds-lesson-top .rl-lesson-back::after { content: "←"; font: 24px/1 var(--rl-ds-ui); }
+.rl-lesson-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  order: 4;
+  min-height: 44px;
+  padding-inline: 10px;
+  color: var(--rl-ds-ink-2);
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.rl-lesson-sound[aria-pressed=true] { color: var(--rl-ds-blue); }
+
+.rl-lesson-prompt-row .rl-ds-say { width: 56px; height: 56px; flex: none; }
+.rl-lesson-prompt-row .rl-lesson-task {
+  min-width: 0;
+  padding: 15px 22px;
+  border-radius: 22px 22px 22px 6px;
+  box-shadow: var(--rl-ds-shadow);
+  background: var(--rl-ds-surface);
+  font: 500 30px/1.3 var(--rl-ds-ro);
+}
+.rl-lesson-scene .rl-ds-slot {
+  box-sizing: border-box;
+  min-height: 68px;
+  padding: 9px;
+  gap: 9px;
+  border: 2px dashed var(--rl-ds-line-2);
+  border-radius: 18px;
+}
+.rl-lesson-scene .rl-ds-bank { min-height: 50px; gap: 10px; }
+.rl-lesson-scene :is(.rl-ds-bank, .rl-ds-slot) .rl-ds-button {
+  border-radius: 13px;
+  padding: 9px 17px;
+  border: 1px solid var(--rl-ds-line-2);
+  border-bottom-width: 3px;
+  overflow-wrap: anywhere;
+  font: 600 20px/1.3 var(--rl-ds-ro);
+}
+.rl-lesson-help { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 6px; }
+.rl-lesson-help > span { position: relative; display: flex; align-items: center; color: var(--rl-ds-ink-2); }
+.rl-lesson-help svg { position: absolute; pointer-events: none; z-index: 1; }
+.rl-lesson-help .rl-ds-button {
+  color: inherit;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 8px 0 8px 26px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.rl-lesson-help .rl-ds-button:is(:hover, [aria-expanded=true]) { color: var(--rl-ds-ink); }
+.rl-lesson-scene .rl-lesson-sticker {
+  border: 0;
+  box-shadow: none;
+  border-radius: 14px;
+  background: var(--rl-ds-yellow-soft);
+  color: var(--rl-ds-ink);
+  padding: 12px 16px;
+  margin-top: 0;
+}
+.rl-ds-lesson-grid:has(.rl-lesson-summary) .rl-ds-feedback-inner {
+  max-width: 660px;
+  flex-direction: row-reverse;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
+.rl-ds-lesson-grid:has(.rl-lesson-summary) .rl-ds-feedback-inner > .rl-ds-button { margin-inline: 0; }
+@media (max-width: 560px) {
+  .rl-ds-lesson-top:has(.rl-lesson-sound) { gap: 4px; padding-inline: 8px; }
+  .rl-ds-lesson-top:has(.rl-lesson-sound) .rl-ds-segments li { min-width: 0; }
+  .rl-lesson-sound span { display: none; }
+  .rl-lesson-prompt-row .rl-lesson-task { font-size: 23px; padding: 12px 16px; }
+  .rl-lesson-summary h2 { font-size: 24px; }
+  .rl-lesson-help { gap: 0 14px; }
+  .rl-ds-lesson-grid:has(.rl-lesson-sound) .rl-ds-feedback-inner { flex-direction: column; align-items: stretch; }
+  .rl-ds-lesson-grid:has(.rl-lesson-sound) .rl-ds-feedback-message { flex: auto; }
+  .rl-ds-lesson-grid:has(.rl-lesson-sound) .rl-ds-feedback-inner > .rl-ds-button { margin: 0; }
+  .rl-ds-lesson-grid:has(.rl-lesson-summary) .rl-ds-feedback-inner { flex-direction: column-reverse; }
 }

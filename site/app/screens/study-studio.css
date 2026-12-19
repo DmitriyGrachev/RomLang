@@ -1,0 +1,169 @@
+.rl-legacy-surface:has(> .rl-studio) {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--rl-ds-ink);
+  color-scheme: var(--rl-ds-scheme);
+}
+
+.rl-studio {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 22px 20px 26px;
+  font: 400 17px/1.5 var(--rl-ds-ui);
+  color: var(--rl-ds-ink);
+  overflow-wrap: anywhere;
+  color-scheme: var(--rl-ds-scheme);
+}
+
+.rl-studio h1 {
+  margin: 24px 0 14px;
+  font: 600 27px/1.2 var(--rl-ds-display);
+}
+.rl-studio h2 { margin: 26px 0 14px; font: 600 20px/1.3 var(--rl-ds-ui); }
+.rl-studio h3 { margin: 18px 0 8px; font: 600 17px/1.4 var(--rl-ds-ui); }
+.rl-studio p { margin: 8px 0; color: inherit; }
+.rl-studio :is(ol, ul) { padding-inline-start: 1.4em; }
+.rl-studio li { margin-block: 10px; }
+.rl-studio [lang="ro"] { font: 500 20px/1.45 var(--rl-ds-ro); }
+.rl-studio :is(.fine-print, small, .source-credit, .muted) {
+  color: var(--rl-ds-ink-2);
+  font: 400 14px/1.5 var(--rl-ds-ui);
+}
+.rl-studio :is(.error-text, [role="alert"]) { color: var(--rl-ds-red-text); }
+.rl-studio a { color: var(--rl-ds-blue); }
+
+.rl-studio-top, .rl-studio-tabs, .rl-studio-links nav, .rl-studio .button-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rl-studio-top { gap: 14px; font-size: 14px; color: var(--rl-ds-ink-2); }
+.rl-studio-steps { display: flex; flex: 1; gap: 5px; }
+.rl-studio-steps i { height: 6px; border-radius: 9px; flex: 1; background: var(--rl-ds-line-2); }
+.rl-studio-steps [data-state="done"] { background: var(--rl-ds-green); }
+.rl-studio-steps [data-state="current"] { background: var(--rl-ds-blue); }
+.rl-studio-tabs { margin: 18px 0 22px; }
+
+.rl-studio :is(.button, .text-button, .rl-studio-tabs :where(button), .rl-studio-links :where(button), .rl-studio-top :where(button), .rl-studio-primary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 17px;
+  border: 1px solid var(--rl-ds-line-2);
+  border-radius: 16px;
+  background: var(--rl-ds-surface);
+  color: var(--rl-ds-ink);
+  font: 600 16px/1.35 var(--rl-ds-ui);
+  white-space: normal;
+  cursor: pointer;
+}
+.rl-studio :is(.text-button, .rl-studio-top button) {
+  background: transparent;
+  border: 0;
+  padding: 8px 0;
+  color: var(--rl-ds-ink-2);
+}
+.rl-studio-top button[aria-label] { width: 44px; }
+.rl-studio .rl-studio-tabs button { border-radius: 99px; }
+.rl-studio .rl-studio-primary {
+  gap: 12px;
+  min-height: 54px;
+  padding: 15px 26px;
+  border: 0;
+  font-size: 17px;
+  font-weight: 700;
+  margin-block: 14px;
+}
+.rl-studio .rl-studio-primary, .rl-studio .rl-studio-tabs [aria-pressed="true"] {
+  color: var(--rl-ds-action-ink);
+  background: var(--rl-ds-action);
+  border-color: var(--rl-ds-action);
+}
+.rl-studio button:disabled { opacity: .55; cursor: default; }
+.rl-studio button:enabled:hover { box-shadow: 0 0 0 2px var(--rl-ds-line-2); }
+.rl-studio :focus-visible { outline: 3px solid var(--rl-ds-blue); outline-offset: 3px; }
+
+.rl-studio :is(.workshop-prompt, .deep-audio, .deep-recorder, .rl-studio-action, .rl-studio-work-link, blockquote) {
+  margin: 22px 0 12px;
+  max-width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--rl-ds-surface);
+  color: var(--rl-ds-ink);
+  box-shadow: var(--rl-ds-shadow);
+}
+.rl-studio :is(.workshop-prompt, blockquote) {
+  border-radius: 22px 22px 22px 6px;
+  padding: 15px 22px;
+  font-size: 20px;
+}
+.rl-studio blockquote[lang="ro"] { font-size: 30px; line-height: 1.3; }
+.rl-studio-action { display: flex; justify-content: flex-end; }
+.rl-studio .rl-studio-action .rl-studio-primary { margin: 0; }
+.rl-studio-work-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+}
+.rl-studio label { display: block; min-width: 0; margin: 14px 0; font-weight: 600; }
+.rl-studio :is(select, textarea, input:not([type="checkbox"])) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  font-size: 17px;
+  background: var(--rl-ds-surface);
+  color: var(--rl-ds-ink);
+  border: 1px solid var(--rl-ds-line-2);
+  border-radius: 13px;
+}
+.rl-studio textarea { resize: vertical; }
+.rl-studio input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--rl-ds-blue); }
+.rl-studio .deep-check-label { align-items: start; font-size: 16px; }
+.rl-studio :is(.deep-script, .workshop-sources) { border-color: var(--rl-ds-blue); padding-inline-start: 14px; }
+.rl-studio .deep-recorder-status { color: var(--rl-ds-ink); flex-wrap: wrap; }
+.rl-studio .deep-audio-controls { align-items: end; gap: 8px; }
+.rl-studio .deep-audio label { margin: 0; max-width: 100%; font-size: 14px; }
+.rl-studio .deep-audio .deep-voice-select { margin-top: 14px; }
+.rl-studio audio { display: block; margin: 16px 0; width: 100%; }
+.rl-studio details { border: 0; border-top: 1px solid var(--rl-ds-line); margin: 16px 0; padding: 0; }
+.rl-studio summary { padding: 12px 0; cursor: pointer; color: var(--rl-ds-ink-2); font-weight: 600; }
+.rl-studio .rl-studio-links { margin: 0; border: 0; font-size: 14px; }
+.rl-studio :is(.deep-notice, .deep-pitfall, .deep-issue-form, .rl-studio-result) {
+  margin: 14px 0;
+  border: 0;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--rl-ds-blue-soft);
+  color: var(--rl-ds-ink);
+}
+.rl-studio .rl-studio-result { background: var(--rl-ds-red-soft); }
+.rl-studio .rl-studio-result.correct { background: var(--rl-ds-green-soft); }
+.rl-studio-result strong { display: block; }
+.rl-studio .deep-resource-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.rl-studio .deep-resource-list a { background: var(--rl-ds-surface); color: var(--rl-ds-ink); border-color: var(--rl-ds-line); }
+.rl-studio .deep-resource-list span { color: var(--rl-ds-ink-2); }
+.rl-studio .deep-external { border: 0; margin: 0; }
+
+@media (max-width: 560px) {
+  .rl-studio { padding: 20px 0; }
+  .rl-studio h1 { font-size: 23px; }
+  .rl-studio blockquote[lang="ro"] { font-size: 23px; }
+  .rl-studio .rl-studio-primary { width: 100%; padding-inline: 14px; }
+  .rl-studio .rl-studio-tabs button { padding: 8px 13px; font-size: 14px; }
+  .rl-studio :is(.deep-audio, .deep-recorder, .rl-studio-action) { padding: 14px; }
+}

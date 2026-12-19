@@ -20,18 +20,35 @@ export function selectVoice(voices: readonly SpeechSynthesisVoice[]) {
   return ro.find(v => v.voiceURI === preferred) ?? ro.find(v => /^ro[-_]RO$/i.test(v.lang)) ?? ro[0];
 }
 
-function waitForVoice(synth: SpeechSynthesis, signal: AbortSignal) {
-  const current = selectVoice(synth.getVoices());
+export function roleVoice(voices: readonly SpeechSynthesisVoice[], role: number) {
+  const ro = voices.filter(isRomanian);
+  const first = ro.find(v => /Alina/i.test(v.name)) ?? selectVoice(ro);
+  const second = ro.find(v => v !== first && /Emil/i.test(v.name))
+    ?? ro.find(v => v.name !== first?.name)
+    ?? ro.find(v => v.voiceURI !== first?.voiceURI);
+  return role % 2 && second ? second : first;
+}
+
+function waitForVoice(synth: SpeechSynthesis, signal: AbortSignal, role?: number, timeout = 2000) {
+  const choose = () => {
+    try {
+      const voices = synth.getVoices();
+      return role === undefined ? selectVoice(voices) : roleVoice(voices, role);
+    } catch {
+      return undefined;
+    }
+  };
+  const current = choose();
   if (current) return Promise.resolve(current);
   return new Promise<SpeechSynthesisVoice | undefined>(resolve => {
     const finish = () => {
       clearTimeout(timer);
       synth.removeEventListener("voiceschanged", changed);
       signal.removeEventListener("abort", finish);
-      resolve(signal.aborted ? undefined : selectVoice(synth.getVoices()));
+      resolve(signal.aborted ? undefined : choose());
     };
-    const changed = () => { if (selectVoice(synth.getVoices())) finish(); };
-    const timer = setTimeout(finish, 2000);
+    const changed = () => { if (choose()) finish(); };
+    const timer = setTimeout(finish, timeout);
     signal.addEventListener("abort", finish, { once: true });
     synth.addEventListener("voiceschanged", changed);
     changed();
@@ -93,6 +110,9 @@ type PlayOptions = {
   onComplete?: () => void;
   onStop?: () => void;
   from?: number;
+  role?: number;
+  browserOnly?: boolean;
+  automatic?: boolean;
 };
 
 type Attempt = {
@@ -186,15 +206,15 @@ function speakSentence(text: string, voice: SpeechSynthesisVoice, { signal, star
     utterance.onerror = e => finish(e.error === "not-allowed" ? retry : started ? interrupted : missingVoice);
     try {
       window.speechSynthesis.speak(utterance);
-    } catch {
-      finish(missingVoice);
+    } catch (error) {
+      finish(error instanceof Error && error.name === "NotAllowedError" ? retry : missingVoice);
     }
   });
 }
 
-async function browserVoice(signal: AbortSignal) {
+async function browserVoice(signal: AbortSignal, options: PlayOptions) {
   const synth = window.speechSynthesis;
-  const voice = synth && await waitForVoice(synth, signal);
+  const voice = synth && await waitForVoice(synth, signal, options.role, options.browserOnly ? 5000 : 2000);
   if (!voice) throw missingVoice;
   return voice;
 }
@@ -237,7 +257,7 @@ export function playCourseAudio(options: PlayOptions) {
       let next: ReturnType<typeof prepare> | undefined;
       for (; index < cues.length; index++) {
         const cue = cues[index];
-        const file = await (next ?? prepare(cue, signal));
+        const file = options.browserOnly ? undefined : await (next ?? prepare(cue, signal));
         if (!allowed()) return;
         next = undefined;
         const start = (source: string) => {
@@ -249,13 +269,13 @@ export function playCourseAudio(options: PlayOptions) {
           const speed = String(options.rate).replace(".", ",") + "×";
           options.onSource?.("Синтез речи · " + source + " · " + speed);
           const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-          if (!next && cues[index + 1] && !connection?.saveData) next = prepare(cues[index + 1], signal);
+          if (!options.browserOnly && !next && cues[index + 1] && !connection?.saveData) next = prepare(cues[index + 1], signal);
         };
         const attempt = { signal, start, rate: options.rate };
         const played = file && await playFile(file, attempt);
         if (signal.aborted) return;
         if (!played) {
-          const voice = await browserVoice(signal);
+          const voice = await browserVoice(signal, options);
           if (!allowed()) return;
           await speakCue(cue, attempt, voice);
         }
@@ -263,7 +283,7 @@ export function playCourseAudio(options: PlayOptions) {
       }
       options.onComplete?.();
     } catch (error) {
-      if (!signal.aborted) options.onFallback(typeof error === "string" ? error : missingVoice, index);
+      if (!signal.aborted && !(options.automatic && error === retry)) options.onFallback(typeof error === "string" ? error : missingVoice, index);
     } finally {
       cancel();
     }

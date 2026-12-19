@@ -28,10 +28,10 @@ export function productiveWork(events: readonly StudyEvidence[]) {
 }
 
 export function productiveLabels(work: ReturnType<typeof productiveWork>) {
-  const tasks = [work.writing && 'письмо', work.speaking && 'говорение', work.transfer && 'перенос'].filter(Boolean);
+  const tasks = [work.writing && 'письмо', work.speaking && 'речь', work.transfer && 'новая ситуация'].filter(Boolean);
   const sources = [work.self && 'самопроверка', work.teacher && 'оценка преподавателя со слов ученика'].filter(Boolean);
   return {
-    work: work.done ? 'Продуктивная работа выполнена · ' + tasks.join(', ') : 'Продуктивная работа · нет данных',
-    assessment: 'Оценка работы · ' + (sources.join(', ') || 'нет данных'),
+    work: work.done ? 'Выполнено · ' + tasks.join(', ') : '',
+    assessment: sources.join(', '),
   };
 }

@@ -1,14 +1,17 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore, type FocusEvent, type ReactNode } from 'react';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState, useSyncExternalStore, type FocusEvent } from 'react';
+import { ArrowRight, BookOpen, Check, Hand, Ear, ShoppingCart, Coins, DoorOpen, Users, Bus,
+  Coffee, CalendarDays, HeartPulse, Building2, Phone, Volume2, MessageCircle, MapPin, Clock,
+  Pencil, Briefcase, FileText, BookMarked, Languages, MessagesSquare, GraduationCap, ListChecks,
+  Gift, Train, CloudSun, Shirt, House, Music, Dog, Palette, Apple, Brush, type LucideIcon } from 'lucide-react';
 import {
-  levelRows, pathNodeState, pathReturnTargets, pathScrollDelta, pathTargetId,
+  levelRows, pathCaption, pathGroups, taskCount, pathReturnTargets, pathScrollDelta, pathTargetId,
   resolvePathVisit, validatePathPosition,
   type PathAction, type PathPosition, type PathReturn, type PathRow, type PathSearchResult, type PathSection,
 } from '../../lib/course/view-data/path.ts';
 import type { StudyLevel } from '../../lib/course/deep-types.ts';
-import { Panel } from '../ds/Panel.tsx';
+
 import { RomanianText } from '../ds/RomanianText.tsx';
 import { replacePathReturn } from '../shell/routing.ts';
 
@@ -21,8 +24,7 @@ export function ChapterTitle({ title }: { title: string }) {
     : part);
 }
 
-// Two-column route + chapter card from 1024px; below it the chapter opens inline.
-const desktopQuery = '(min-width: 1024px)';
+const desktopQuery = '(min-width: 901px)';
 const hasMatchMedia = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function';
 function subscribeDesktop(notify: () => void) {
   if (!hasMatchMedia()) return () => {};
@@ -35,7 +37,8 @@ function useDesktopRoute() {
   return useSyncExternalStore(subscribeDesktop, desktopSnapshot, () => false);
 }
 
-export function PathLevel({ level, levelId, sections, nextId, accountScope = null, onAction, restore = false, jump, onJump }: {
+export function PathLevel({ mode = 'fast', level, levelId, sections, nextId, accountScope = null, onAction, restore = false, jump, onJump }: {
+  mode?: 'fast' | 'full';
   level: StudyLevel;
   levelId?: string;
   sections: PathSection[];
@@ -53,19 +56,29 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
   const [expanded, setExpanded] = useState<Pick<PathPosition, 'sectionId' | 'chapterId'> | undefined>(
     () => jump ? validatePathPosition(jump, level, sections) : entry.position,
   );
-  const defaultSection = sections.find(section => section.entries.some(entry => entry.chapter.id === nextId))
-    ?? sections[0];
+  const entries = sections.flatMap(section => section.entries).sort((a, b) => a.chapter.position - b.chapter.position);
+  const groups = pathGroups(entries.map(item => item.chapter), mode);
+  const ordered = [...groups.main, ...groups.later, ...groups.sounds];
   const desktop = useDesktopRoute();
   const settled = useRef(false);
   const focusCard = useRef(false);
   const lastChapter = useRef<string | null>(null);
   const wasDesktop = useRef(desktop);
-  const openSection = expanded ? expanded.sectionId : defaultSection?.id;
-  const openChapter = expanded ? expanded.chapterId :
-    defaultSection?.entries.find(entry => entry.chapter.id === nextId)?.chapter.id ?? null;
+  const selected = ordered.find(c => c.id === expanded?.chapterId)
+    ?? ordered.find(c => c.id === nextId)
+    ?? groups.main.find(c => !c.lesson?.done) ?? ordered[0];
+  const openChapter = selected?.id;
+  const openSection = selected?.sectionId;
   useEffect(() => {
     if (settled.current) return;
     if (entry.discard && window.history.state === entry.state) replacePathReturn();
+    const destination = jump?.target ?? entry.position?.target;
+    const element = destination && document.getElementById(destination);
+    if (element) {
+      for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+        if (parent.tagName === 'DETAILS') parent.setAttribute('open', '');
+      }
+    }
     if (jump) {
       const target = document.getElementById(jump.target);
       target?.focus({ preventScroll: true });
@@ -94,14 +107,16 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
     return () => window.cancelAnimationFrame(frame);
   }, [entry, jump, restore, desktop]);
 
-  // Opening a chapter by hand on desktop moves focus into the card; initial load and restore never do.
+  // An inline card above the new selection disappears on mobile, moving the row.
   useEffect(() => {
-    if (!focusCard.current || !desktop || !openChapter) return;
+    if (!focusCard.current || !openChapter) return;
     focusCard.current = false;
+    document.getElementById(pathTargetId(openChapter))?.scrollIntoView({ block: 'nearest' });
+    if (!desktop) return;
     document.getElementById(pathTargetId(openChapter, 'details'))?.focus({ preventScroll: true });
   }, [desktop, openChapter]);
 
-  // Crossing 1024px unmounts the block that held focus; hand it back to the chapter button.
+  // Crossing 901px unmounts the block that held focus; hand it back to the chapter button.
   useEffect(() => {
     if (wasDesktop.current === desktop) return;
     wasDesktop.current = desktop;
@@ -115,77 +130,81 @@ export function PathLevel({ level, levelId, sections, nextId, accountScope = nul
   }
 
   function openAction(action: PathAction, target: string, offset: number) {
-    onAction(action, { accountScope, level, sectionId: openSection, chapterId: openChapter, target, offset });
+    const section = sections.find(item => item.end.some(row => pathTargetId(item.id, row.key) === target));
+    onAction(action, {
+      accountScope, level, sectionId: section?.id ?? openSection,
+      chapterId: section ? null : openChapter ?? null, target, offset,
+    });
   }
 
-  const openEntry = desktop ? sections.flatMap(section => section.entries).find(entry => entry.chapter.id === openChapter) : undefined;
-  const card: ReactNode = openEntry && <aside id={pathTargetId(openEntry.chapter.id, 'details')} className="rl-path-card" tabIndex={-1} data-chapter={openEntry.chapter.id}
-    aria-label={'Глава ' + openEntry.chapter.position}>
-    <Panel>
-      <header>
-        <small>Глава {openEntry.chapter.position} · {openEntry.chapter.statusLabel}</small>
-        <h3><ChapterTitle title={openEntry.chapter.title} /></h3>
-      </header>
-      <ChapterBody rows={openEntry.rows} chapter={openEntry.chapter} onJump={onJump} onAction={openAction} />
-    </Panel>
+  const openEntry = entries.find(item => item.chapter.id === openChapter);
+  const card = openEntry && <aside key={openEntry.chapter.id} id={pathTargetId(openEntry.chapter.id, 'details')} className="rl-p-card rl-p-info"
+    tabIndex={-1} data-chapter={openEntry.chapter.id} aria-label="Выбранный урок">
+    <p>Урок {ordered.indexOf(openEntry.chapter) + 1}</p>
+    <h2><ChapterTitle title={pathCaption(openEntry.chapter).title} /></h2>
+    <ChapterBody {...openEntry} onJump={onJump} onAction={openAction} />
   </aside>;
-  const body = <div className="rl-path-sections" aria-label={'Разделы ' + level}>
-    {sections.map((section, i) => {
-      const isOpen = section.id === openSection;
-      const headingId = pathTargetId('section-' + section.id);
-      const bodyId = pathTargetId('section-content-' + section.id);
-      const done = section.entries.filter(entry => entry.chapter.credited).length;
-      return <Panel key={section.id} className="rl-path-section">
-        <h2>
-          <button type="button" id={headingId} aria-expanded={isOpen} aria-controls={bodyId}
-            className="rl-path-disclosure" onClick={() => setExpanded({
-              sectionId: isOpen ? undefined : section.id, chapterId: null,
-            })}>
-            <span><small>{section.optional ? 'По желанию' : 'Раздел ' + (i + 1)}{section.entries.length > 0 && ` · ${done} / ${section.entries.length} глав зачтено`}</small>
-              <strong>{section.title}</strong></span>
-            <ChevronDown size={18} aria-hidden="true" />
+
+  function lessons(list: typeof ordered) {
+    return list.map(chapter => {
+      const current = chapter.id === openChapter;
+      const { title, hint } = pathCaption(chapter);
+      const lesson = chapter.lesson;
+      const done = lesson?.done;
+      const Icon = done && !current ? Check : lessonIcon(chapter.id, title);
+      const rows = entries.find(item => item.chapter === chapter)!.rows;
+      const topic = rows.find(row => row.key === 'topic');
+      const TopicIcon = topicIcon(chapter.id);
+      const start = rows.find(row => row.key === 'lesson')?.actions[0];
+      return <div key={chapter.id} data-chapter={chapter.id}>
+        <div className="rl-p-lesson" data-selected={current || undefined} data-done={done || undefined}>
+          <button type="button" className="rl-p-pick" id={pathTargetId(chapter.id)}
+            aria-pressed={current} aria-controls={current ? pathTargetId(chapter.id, 'details') : undefined}
+            aria-current={chapter.id === nextId ? 'step' : undefined}
+            onClick={() => {
+              if (!current) focusCard.current = true;
+              setExpanded({ sectionId: chapter.sectionId, chapterId: chapter.id });
+            }}>
+            <span className="rl-p-pic"><Icon aria-hidden="true" size={23} /></span>
+            <span><b><ChapterTitle title={title} /></b>
+              <small>{done ? 'Пройден' : <ChapterTitle title={hint} />}</small>
+            </span>
           </button>
-        </h2>
-        <div id={bodyId} hidden={!isOpen}>
-          {isOpen && <>
-            {section.entries.length > 0 && <ol className="rl-path-chapters">
-              {section.entries.map(({ chapter, rows }) => {
-                const chapterOpen = chapter.id === openChapter;
-                const current = chapter.id === nextId;
-                const contentId = pathTargetId(chapter.id, 'details');
-                const content = chapterOpen && <ChapterBody rows={rows} chapter={chapter} onJump={onJump} onAction={openAction} />;
-                return <li key={chapter.id} className="rl-path-chapter" data-current={current || undefined}
-                  data-credited={chapter.credited || undefined} data-node={pathNodeState(chapter, nextId)}>
-                  <button type="button" className="rl-path-disclosure" id={pathTargetId(chapter.id)}
-                    aria-expanded={chapterOpen} aria-controls={desktop && !chapterOpen ? undefined : contentId}
-                    aria-current={current ? 'step' : undefined}
-                    onClick={() => {
-                      if (desktop && !chapterOpen) focusCard.current = true;
-                      setExpanded({ sectionId: section.id, chapterId: chapterOpen ? null : chapter.id });
-                    }}>
-                    <span className="rl-ds-number rl-path-chapter-number">{String(chapter.position).padStart(2, '0')}</span>
-                    <span><strong><ChapterTitle title={chapter.title} /></strong>
-                      <small>{chapter.statusLabel}{current && ' · Следующая глава'}</small></span>
-                    <ChevronDown size={16} aria-hidden="true" />
-                  </button>
-                  {!desktop && <div id={contentId} hidden={!chapterOpen} className="rl-path-chapter-content" data-chapter={chapter.id}>
-                    {content}
-                  </div>}
-                </li>;
-              })}
-            </ol>}
-            <PathRows rows={section.end} ownerId={section.id} onAction={openAction} />
-          </>}
+          {current && start ? <button type="button" className="rl-p-start"
+            onClick={event => openAction(start, pathTargetId(chapter.id), event.currentTarget.closest('.rl-p-lesson')!.getBoundingClientRect().top)}>
+            {done ? 'Повторить' : lesson?.answered || chapter.status !== 'unseen' ? 'Продолжить' : 'Начать'}
+          </button> : lesson && <span className="rl-p-time">{lesson.minutes} мин</span>}
         </div>
-      </Panel>;
-    })}
-    <Panel id={pathTargetId('level-' + level)} tabIndex={-1}>
-      <PathRows rows={levelRows(level)} ownerId={level} onAction={openAction} />
-    </Panel>
-  </div>;
-  return <div className="rl-path-route" data-desktop={desktop || undefined} onFocusCapture={trackFocus}>
-    {body}
-    {card}
+        {current && !desktop && card}
+        {topic && <button className="rl-p-topic" type="button" id={pathTargetId(chapter.id, topic.key)}
+          onClick={event => onAction(topic.actions[0], {
+            accountScope, level, sectionId: chapter.sectionId, chapterId: chapter.id,
+            target: event.currentTarget.id, offset: event.currentTarget.getBoundingClientRect().top,
+          })}>
+          <TopicIcon size={18} aria-hidden="true" />{topic.title}
+          <small>{lesson?.topicDone ? 'Пройдено' : 'По желанию'}</small>
+        </button>}
+      </div>;
+    });
+  }
+
+  return <div className="rl-p-grid" onFocusCapture={trackFocus}>
+    <div className="rl-p-card rl-p-list">
+      {lessons(groups.main)}
+      {!!groups.later.length && <><h2>Остальные уроки перед B1</h2>{lessons(groups.later)}</>}
+      {!!groups.sounds.length && <><h2>Звуки и чтение · по желанию</h2>{lessons(groups.sounds)}</>}
+      <details>
+        <summary>Разделы и проверки</summary>
+        {sections.map(section => <div key={section.id}>
+          <h3 id={pathTargetId('section-' + section.id)} tabIndex={-1}>{section.title}</h3>
+          <PathRows rows={section.end} ownerId={section.id} onAction={openAction} />
+        </div>)}
+        <div id={pathTargetId('level-' + level)} tabIndex={-1}>
+          <PathRows rows={levelRows(level)} ownerId={level} onAction={openAction} />
+        </div>
+      </details>
+    </div>
+    {desktop && card}
   </div>;
 }
 
@@ -195,18 +214,48 @@ function ChapterBody({ chapter, rows, onJump, onAction }: {
   onJump: (target: PathSearchResult) => void;
   onAction: (action: PathAction, target: string, top: number) => void;
 }) {
+  const { lesson, productive } = chapter;
+  const parts: Record<string, string> = {
+    lesson: lesson ? lesson.answered + ' из ' + taskCount(lesson.total) : '',
+    talk: lesson?.talked ? 'Пройден' : '2 минуты',
+    check: chapter.credited || chapter.status === 'pending-delayed-check'
+      ? chapter.statusLabel : lesson?.check ? taskCount(lesson.check) : 'Без подсказок',
+  };
+  const more = rows.filter(row => !['lesson', 'talk', 'check', 'topic', 'explanation', 'extra'].includes(row.key));
+  function link(row: PathRow) {
+    const id = pathTargetId(chapter.id, row.key);
+    const explanation = row.key === 'explanation';
+    return <div key={row.key} id={id} tabIndex={-1}>
+      <button type="button" className={explanation ? 'rl-p-read' : 'rl-p-link'}
+        onClick={event => onAction(row.actions[0], id, event.currentTarget.getBoundingClientRect().top)}>
+        {explanation ? <><BookOpen size={19} aria-hidden="true" />Полное объяснение</> : row.title}
+      </button>
+    </div>;
+  }
   return <>
-    <p>{chapter.productive.work}<br />{chapter.productive.assessment}</p>
-    {chapter.missing.length > 0 && <div className="rl-path-prerequisites">
-      <p>Рекомендуем сначала:</p>
-      <ul>{chapter.missing.map(required => <li key={required.id}>
-        <button type="button" onClick={() => onJump({
-          level: required.level, title: required.title, chapterId: required.id,
-          target: pathTargetId(required.id),
-        })}><ChapterTitle title={required.title} /></button>
-      </li>)}</ul>
-    </div>}
-    <PathRows rows={rows} ownerId={chapter.id} onAction={onAction} />
+    <ul className="rl-p-parts">
+      {rows.filter(row => Object.hasOwn(parts, row.key)).map(row => {
+        const id = pathTargetId(chapter.id, row.key);
+        return <li key={row.key} id={id} tabIndex={-1}>
+          <button type="button" onClick={event => onAction(row.actions[0], id, event.currentTarget.getBoundingClientRect().top)}>
+            <b>{row.title}</b><span>{parts[row.key]}</span>
+          </button>
+        </li>;
+      })}
+    </ul>
+    {rows.filter(row => row.key === 'explanation' || row.key === 'extra').map(link)}
+    {!!(more.length || chapter.missing.length || productive.work || productive.assessment) && <details key={chapter.id}>
+      <summary>Ещё к уроку</summary>
+      {productive.work && <p>{productive.work}</p>}
+      {productive.assessment && <p>{productive.assessment}</p>}
+      {!!chapter.missing.length && <div>Если трудно, начни с этих уроков
+        {chapter.missing.map(required => <button key={required.id} className="rl-p-link" type="button"
+          onClick={() => onJump({level: required.level, title: required.title, chapterId: required.id, target: pathTargetId(required.id)})}>
+          <ChapterTitle title={pathCaption(required).title} />
+        </button>)}
+      </div>}
+      <PathRows rows={more} ownerId={chapter.id} onAction={onAction} />
+    </details>}
   </>;
 }
 
@@ -240,4 +289,33 @@ function PathRows({ rows, ownerId, onAction }: {
       </ul>}
     </li>;
   })}</ul>;
+}
+
+const topicIcons: Record<string, LucideIcon> = {
+  'A1.02': Users, 'A1.05': House, 'A1.06': Palette, 'A1.10': Briefcase, 'A1.11': Brush,
+  'A1.15': Apple, 'A1.16': CloudSun, 'A1.17': Bus, 'A1.22': Music, 'A1.23': HeartPulse,
+  'A2.02': Shirt, 'A2.26': Dog, 'A2.31': Gift,
+};
+
+function topicIcon(id: string) {
+  return topicIcons[id.slice(2)] ?? BookMarked;
+}
+
+const everydayIcons = [Hand, Ear, ShoppingCart, Coins, DoorOpen, Users, Bus, Coffee, CalendarDays, HeartPulse, Building2, Phone];
+const lessonIcons: [RegExp, LucideIcon][] = [
+  [/знаком|человек|чуж|люд|собеседник|семь/i, Users],
+  [/врач|самочувств/i, HeartPulse], [/день|дат|план|вчера|завтра/i, CalendarDays],
+  [/покуп|магазин|купить/i, ShoppingCart], [/количеств|цифр|сумм/i, Coins],
+  [/врем|раньше|давно|момент|срок/i, Clock], [/дорог|маршрут|где|мест/i, MapPin],
+  [/поезд/i, Train], [/позвон/i, Phone], [/поздрав/i, Gift], [/аренд/i, House],
+  [/слов|букв/i, Languages], [/письм|напиши|эссе|отредакт/i, Pencil],
+  [/текст|рассказ|источни|прочитай/i, FileText], [/проект|учёб/i, GraduationCap],
+  [/делов|работ|решени/i, Briefcase], [/проверь|вывод|перечисли/i, ListChecks],
+  [/вопрос|разговор|ответ|просьб|договорись|передай/i, MessagesSquare],
+  [/скажи|расскажи|объясни|назови|уточни|опиши|попроси/i, MessageCircle],
+];
+
+function lessonIcon(id: string, title: string) {
+  if (id.startsWith('G.A0.')) return everydayIcons[Number(id.slice(-2)) - 9] ?? Volume2;
+  return lessonIcons.find(([pattern]) => pattern.test(title))?.[1] ?? BookOpen;
 }

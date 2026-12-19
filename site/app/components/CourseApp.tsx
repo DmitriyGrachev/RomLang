@@ -11,8 +11,8 @@ import PathPage from '../screens/PathPage';
 import {ActiveStudySession} from '../../lib/course/active-study-session';
 import {resumeSessionDestination} from '../../lib/course/study-navigation';
 import {isEndingGroup} from '../../lib/course/ending-practice';
-import {countSavedDictionaryWords} from '../../lib/course/cards';
-import {loadIndex} from '../../lib/course/content-client';
+import {studyDays} from '../shell/study-days';
+import {bucharestDay} from '../../lib/course/daily-event';
 import {chatGPTSignInPath} from '../../lib/auth-paths';
 import {AppShell} from '../shell/AppShell';
 import {pageHref,readLocation,writeLocation,lessonChapterId,lessonReturnLabel,showPathBack} from '../shell/routing';
@@ -28,7 +28,10 @@ const AcademyView=lazy(()=>import('./AcademyView'));
 const WritingStudio=lazy(()=>import('./WritingStudio'));
 const CardsView=lazy(()=>import('./CardsView'));
 const DeepChapterView=lazy(()=>import('./DeepCourse').then(m=>({default:m.DeepChapterView})));
-const DeepPracticeView=lazy(()=>import('./DeepCourse').then(m=>({default:m.DeepPracticeView})));
+const CheckFlow = lazy(() => import('../screens/CheckFlow').then(m => ({ default: m.CheckFlow })));
+const TopicLesson = lazy(() => import('../screens/TopicLesson').then(m => ({ default: m.TopicLesson })));
+const TalkPage = lazy(() => import('../screens/TalkPage').then(m => ({ default: m.TalkPage })));
+const ExtraPractice = lazy(() => import('../screens/ExtraPractice').then(m => ({ default: m.ExtraPractice })));
 const StudyProgress=lazy(()=>import('./DeepCourse').then(m=>({default:m.StudyProgress})));
 const ListeningStudio=lazy(()=>import('./StudyStudio').then(m=>({default:m.ListeningStudio})));
 const SpeakingStudio=lazy(()=>import('./StudyStudio').then(m=>({default:m.SpeakingStudio})));
@@ -96,23 +99,21 @@ export function CourseWorkspace({learning}:{learning:Learning}){
  const sync=new URLSearchParams(search).get('sync');
  const [sessionMemory]=useState(()=>new ActiveStudySession());
  const guest=accountScope===null&&learning.status!=='loading';
- const {savedWords}=learning.snapshot;
+ const {snapshot, derived, watermark, hasSnapshot} = learning;
  const showNav=loc.page!=='learn';
  const reviewCount=useReviewCount(learning.snapshot,accountScope,showNav&&learning.status!=='loading');
- // The dictionary ids come from the small content index, not from the bundled catalog; 0 until it loads.
- const [dictionaryIds,setDictionaryIds]=useState<ReadonlySet<string>|null>(null);
- const [indexAttempt,setIndexAttempt]=useState(0);
+ const [today, setToday] = useState(() => bucharestDay(Date.now()));
+ useEffect(() => {
+  const updateDay = () => setToday(bucharestDay(Date.now()));
+  const timer = window.setInterval(updateDay, 60_000);
+  window.addEventListener('focus', updateDay);
+  return () => { window.clearInterval(timer); window.removeEventListener('focus', updateDay); };
+ }, []);
+ const days = useMemo(() => showNav && today && (hasSnapshot || guest)
+  ? studyDays(snapshot, today, derived ? {derived, watermark: watermark ?? null} : undefined)
+  : undefined, [showNav, today, hasSnapshot, guest, snapshot, derived, watermark]);
  // Fetch the language index after hydration, off the first load, so word highlights appear within a moment.
  useEffect(()=>{const idle=window.requestIdleCallback?.bind(window)??((fn:()=>void)=>window.setTimeout(fn,200));idle(preloadGlossary);},[]);
- useEffect(()=>{
-  if(!showNav||dictionaryIds)return;
-  let live=true;
-  // A failed load is retried when the connection returns or when the menu is shown again.
-  const again=()=>setIndexAttempt(attempt=>attempt+1);
-  loadIndex().then(index=>{if(live)setDictionaryIds(new Set(index.wordIds))},()=>{if(live)window.addEventListener('online',again,{once:true})});
-  return()=>{live=false;window.removeEventListener('online',again)};
- },[showNav,dictionaryIds,indexAttempt]);
- const savedWordCount=useMemo(() => showNav&&dictionaryIds ? countSavedDictionaryWords(savedWords, dictionaryIds) : 0, [showNav, savedWords, dictionaryIds]);
  const signInHref=chatGPTSignInPath((typeof window==='undefined'?'/':window.location.pathname)+search);
  const exitLesson=useCallback(()=>{
   if(history.state?.from&&history.state.from.page!=='learn'){history.back();return;}
@@ -129,7 +130,10 @@ export function CourseWorkspace({learning}:{learning:Learning}){
   const go=(target:string|undefined)=>{
    writeLocation(history,loc,{page,id:target},sync,options?.replace);
    window.dispatchEvent(new Event('romana:navigate'));
-   if(!options?.replace)window.scrollTo({top:0,behavior:'instant'});
+   if (!options?.replace) {
+    document.querySelector('.rl-shell-content')?.scrollTo({top:0,behavior:'instant'});
+    window.scrollTo({top:0,behavior:'instant'});
+   }
   };
   if(page==='session'&&loc.page!=='session'){
    const resume=(module:NonNullable<typeof studySession.current>)=>{
@@ -188,7 +192,11 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'deep':return <DeepChapterView key={loc.page+loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'grammar-tables':return <GrammarTablesPage id={loc.id} navigate={navigate}/>;
    case 'grammar-guide':return <GrammarSystemGuide navigate={navigate} renderExample={(text,id)=><RomanianText text={text} chapterId={id} navigate={navigate}/>}/>;
-   case 'deep-practice':return <DeepPracticeView key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   case 'deep-practice':
+   case 'check':return <CheckFlow key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   case 'talk':return <TalkPage key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   case 'topic':return <TopicLesson key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
+   case 'extra':return <ExtraPractice key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'listening':return <ListeningStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'speaking':return <SpeakingStudio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
    case 'portfolio':return <WritingPortfolio key={loc.id} id={loc.id} learning={learning} navigate={navigate}/>;
@@ -211,7 +219,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
     ? <ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>
     : <Suspense fallback={screenFallback}><ReferencePage key={loc.id} initialId={loc.id} navigate={navigate}/></Suspense>;
    case 'legacy-reference':return <ReferenceView key={loc.id} id={loc.id} navigate={navigate}/>;
-   case 'progress':return <Suspense fallback={screenFallback}><ProgressPage accountScope={accountScope} learning={learning} navigate={navigate}/></Suspense>;
+   case 'progress':return <Suspense fallback={screenFallback}><ProgressPage days={days} accountScope={accountScope} learning={learning} navigate={navigate}/></Suspense>;
    case 'legacy-progress':return <><ProgressOverview learning={learning} navigate={navigate}/><details className="workspace-more"><summary>Подробный журнал, навыки и история ответов</summary><StudyProgress learning={learning} navigate={navigate}/></details><details className="workspace-more"><summary>Экспорт, восстановление истории и прежний курс</summary><ProgressView learning={learning} navigate={navigate}/></details></>;
    case 'mission':return <MissionView key={loc.id} id={loc.id||'MISSION.A1.1'} learning={learning} navigate={navigate}/>;
    case 'exam-lab':return <ExamLab id={loc.id} learning={learning} navigate={navigate}/>;
@@ -220,7 +228,7 @@ export function CourseWorkspace({learning}:{learning:Learning}){
    case 'course':default:return <PathPage learning={learning} navigate={navigate} levelId={loc.id}/>;
   }
  };
- return <RomanianTextProvider learning={learning} resetKey={loc.page+'~'+(loc.id??'')}><AppShell page={loc.page} modalLesson={Boolean(chapterId)} sync={sync} reviewCount={reviewCount} savedWordCount={savedWordCount} navigate={navigate} onExitLesson={exitLesson} saveStatus={saveStatus} signInHref={guest ? signInHref : null} legacyFocus={focus}>
+ return <RomanianTextProvider learning={learning} resetKey={loc.page+'~'+(loc.id??'')}><AppShell page={loc.page} modalLesson={Boolean(chapterId)} sync={sync} reviewCount={reviewCount} days={days} navigate={navigate} onExitLesson={exitLesson} saveStatus={saveStatus} signInHref={guest ? signInHref : null} legacyFocus={focus}>
     {learning.status==='error'||(!guest&&learning.status==='signin')?<div className="sync-banner" role="alert">
       <span>{learning.error}{learning.status==='error'&&learning.hasPending?' Не закрывай вкладку до подтверждения сохранения.':''}</span>
       {guest||learning.status==='signin'?<a href={signInHref} target="_top">Войти через ChatGPT <ArrowRight size={16}/></a>:<button onClick={()=>void Promise.resolve(learning.retry()).catch(()=>{})}>{learning.hasPending?'Повторить сохранение':'Обновить прогресс'}</button>}

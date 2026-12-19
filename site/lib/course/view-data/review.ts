@@ -1,7 +1,7 @@
 import {isOptionalChapter} from '../learner-path.ts';
 import {loadChapter, loadIndex, loadToday, type ContentIndex, type TodayProjection} from '../content-client.ts';
 import type {DeepChapter, StudyEvidence} from '../deep-types.ts';
-import {phraseSchedules} from '../phrase-schedules.ts';
+import {lessonWordSchedules, phraseSchedules} from '../phrase-schedules.ts';
 import {endingCardMap} from '../ending-practice.ts';
 import {newLearningEvent} from '../learning-event.ts';
 import {createAccumulator, validateEvent, type GradingCatalog} from '../record-engine.ts';
@@ -66,15 +66,16 @@ export function reviewQueueData({projection, index, chapters, snapshot, now, acc
     wordIds: new Set(projection.wordIds), phraseChapters: projection.chapters,
     studyChapters: new Map([...chapters].filter(([id]) => !isOptionalChapter(id))), legacy: legacyReviewCatalog(index),
   };
+  const lessonSchedule = lessonWordSchedules(snapshot, catalog, now);
   const dueItems = [wordSource, endingSource, objectiveSource, legacySource].flatMap(source =>
-    source.items(snapshot, now, catalog, accountScope),
+    source.items(snapshot, now, {...catalog, lessonSchedule}, accountScope),
   );
   const breakdown: Record<ReviewKind, number> = {word: 0, ending: 0, objective: 0, legacy: 0};
   for (const {kind} of dueItems) breakdown[kind]++;
 
   const legacy = todayReviewSummary(index, snapshot, new Date(now));
   const objectiveDates = new Map<string, string>();
-  let nextDue = legacy.nextDue;
+  let nextDue = Math.min(legacy.nextDue, lessonSchedule.nextDue);
   function consider(due: string) {
     const time = Date.parse(due);
     if (time > now) nextDue = Math.min(nextDue, time);

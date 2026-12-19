@@ -1,0 +1,114 @@
+.rl-ds button.rl-tap, button.rl-tap {
+  display: inline;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px dotted var(--rl-ds-line-2);
+  border-radius: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+button.rl-tap:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  border-color: var(--rl-ds-blue);
+  color: var(--rl-ds-blue);
+}
+
+.rl-ds.rl-tap-panel {
+  position: fixed;
+  inset: auto;
+  width: 270px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  margin: 0;
+  padding: 15px;
+  border: 1px solid var(--rl-ds-line-2);
+  border-radius: 16px;
+  background: #0b0d12;
+  color: white;
+  font: 500 15px/1.45 var(--rl-ds-ui);
+  letter-spacing: normal;
+  text-align: left;
+  white-space: normal;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  box-shadow: var(--rl-ds-shadow);
+}
+
+.rl-tap-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.rl-tap-panel .rl-tap-head b {
+  font: 600 19px var(--rl-ds-ro);
+}
+
+.rl-tap-head > button {
+  margin-left: auto;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 24px;
+}
+
+.rl-tap-head .rl-ds-say.rl-ds-button {
+  background: white;
+  color: #0b0d12;
+}
+
+.rl-tap-panel .rl-ds-speech [role="status"], .rl-tap-body {
+  display: block;
+  color: #c6cad6;
+  margin: 4px 0 11px;
+}
+
+.rl-tap-panel .rl-ds-speech [role="status"]:empty {
+  display: none;
+}
+
+.rl-tap-body > span {
+  display: block;
+  margin-top: 4px;
+}
+
+.rl-tap-panel .rl-tap-body [lang="ro"] {
+  font: 500 17px/1.35 var(--rl-ds-ro);
+  color: white;
+}
+
+.rl-tap-panel .rl-tap-save {
+  border: none;
+  border-radius: 9px;
+  padding: 6px 11px;
+  color: white;
+  background: rgb(255 255 255 / .15);
+  font: inherit;
+}
+
+.rl-tap-panel button:enabled {
+  cursor: pointer;
+}
+
+.rl-tap-panel .rl-tap-save:enabled:hover {
+  background: rgb(255 255 255 / .25);
+}
+
+@media (pointer: coarse) {
+  .rl-tap-panel .rl-tap-save, .rl-tap-head > button {
+    min-height: 44px;
+  }
+}

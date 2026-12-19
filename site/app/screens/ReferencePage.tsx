@@ -109,27 +109,7 @@ export default function ReferencePage({ navigate, initialId }: { navigate: Navig
   const rows = materials.value?.rows.filter(row => row.level === materialLevel);
 
   return <section className="rl-ds rl-reference" aria-labelledby="rl-reference-heading">
-    <div className="rl-reference-heading">
-      <h1 id="rl-reference-heading">Справочник</h1>
-      <a className="rl-ds-button" data-variant="primary" {...referenceLink(navigate, 'grammar-tables')}>
-        Таблицы грамматики
-      </a>
-    </div>
-    <div className="rl-reference-heading">
-      <Button onClick={() => setGuide('romanian-map')}>Карта румынского</Button>
-      <Button onClick={() => setGuide('grammar-guide')}>Как устроена грамматика</Button>
-    </div>
-    {guide && <ReadingDialog title={guide === 'romanian-map' ? 'Карта румынского' : 'Как устроена грамматика'}
-      returnLabel="Вернуться в справочник" onClose={closeReader}>
-      {guide === 'grammar-guide'
-        ? <GrammarSystemGuide embedded navigate={(page, id) => page === 'deep' && id ? setReading(id) : navigate(page, id)} />
-        : map.failed ? <LoadError message="Не удалось загрузить карту." retry={map.retry} />
-          : map.value ? <RomanianMap topics={map.value} read={setReading} />
-            : <p role="status">Загружаем карту…</p>}
-    </ReadingDialog>}
-    {reading && <ChapterReading id={reading} navigate={navigate} chapterTitles={materials.value?.titles}
-      returnLabel={guide === 'romanian-map' ? 'Вернуться к карте' : guide ? 'Вернуться к обзору' : 'Вернуться в справочник'}
-      onClose={closeReader} />}
+    <h1 id="rl-reference-heading">Найти</h1>
     <div role="search" aria-label="Поиск по учебнику" className="rl-reference-search">
       <div className="rl-reference-fields">
         <label>
@@ -181,6 +161,27 @@ export default function ReferencePage({ navigate, initialId }: { navigate: Navig
       </ul>}
     </div>
 
+    <div className="rl-reference-heading">
+      <h2>Справочник</h2>
+      <a className="rl-ds-button" {...referenceLink(navigate, 'grammar-tables')}>
+        Таблицы грамматики
+      </a>
+    </div>
+    <div className="rl-reference-heading">
+      <Button onClick={() => setGuide('romanian-map')}>Карта румынского</Button>
+      <Button onClick={() => setGuide('grammar-guide')}>Как устроена грамматика</Button>
+    </div>
+    {guide && <ReadingDialog title={guide === 'romanian-map' ? 'Карта румынского' : 'Как устроена грамматика'}
+      returnLabel="Вернуться в справочник" onClose={closeReader}>
+      {guide === 'grammar-guide'
+        ? <GrammarSystemGuide embedded navigate={(page, id) => page === 'deep' && id ? setReading(id) : navigate(page, id)} />
+        : map.failed ? <LoadError message="Не удалось загрузить карту." retry={map.retry} />
+          : map.value ? <RomanianMap topics={map.value} read={setReading} />
+            : <p role="status">Загружаем карту…</p>}
+    </ReadingDialog>}
+    {reading && <ChapterReading id={reading} navigate={navigate} chapterTitles={materials.value?.titles}
+      returnLabel={guide === 'romanian-map' ? 'Вернуться к карте' : guide ? 'Вернуться к обзору' : 'Вернуться в справочник'}
+      onClose={closeReader} />}
     <p className="rl-reference-note">В таблицах можно найти форму слова и сравнить примеры. Поиск по учебнику
       ведёт к объяснениям в главах. Ниже собраны уроки, тексты и ситуации из курса.</p>
 
@@ -199,7 +200,7 @@ export default function ReferencePage({ navigate, initialId }: { navigate: Navig
     </div>
     <Panel variant="solid">
       <div className="rl-reference-heading">
-        <h2>Дополнительная практика и где она в пути</h2>
+        <h2>Ещё практика</h2>
         {rows && <span className="rl-reference-meta" role="status">
           {russianCount(rows.length, ['материал', 'материала', 'материалов'])} · {materialLevel}
         </span>}

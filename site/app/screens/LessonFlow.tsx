@@ -2,17 +2,18 @@
 
 import {useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {ContentLoadError, loadChapter, loadIndex, loadToday, type ContentIndex, type TodayProjection} from '../../lib/course/content-client.ts';
-import {isOptionalChapter, pathPrerequisites, requiredPath} from '../../lib/course/learner-path.ts';
+import {BookText, CircleHelp, Languages, Lightbulb} from 'lucide-react';
+import {lessonWordIds} from '../../lib/course/lesson-words.ts';
+import {routeLessonIds} from '../../lib/course/speaking-route.ts';
+import {isOptionalChapter, pathPrerequisites, lessonNeighbours} from '../../lib/course/learner-path.ts';
 import {courseContinuation} from '../../lib/course/next-action.ts';
-import {dailyStudyActivity} from '../../lib/course/daily-study.ts';
 import {commaFeedback, DEEP_VERSION, gradeDeepAnswer} from '../../lib/course/deep-grading.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
 import {explainKeyTerms} from '../../lib/course/explain-check.ts';
 import {gapWord} from '../../lib/course/gap-word.ts';
-import {orderedOptions} from '../../lib/course/exercise-order.ts';
 import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, isVisibleLessonStep, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair, theoryScreens} from '../../lib/course/lesson-steps.ts';
-import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonCheckpointKey,
+import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, lessonTokens, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonCheckpointKey,
   lessonReportBudget, missingLessonAnswer, prepareLessonReport, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
   finishLessonSession, lessonCursor, lessonStepIncluded, lessonExposureKey, lessonRepairs, readLessonExposure, saveLessonExposure, shouldKeepLessonCheckpoint,
   type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
@@ -25,8 +26,8 @@ import {LessonMission} from './today/MissionCard.tsx';
 import AudioRecorder from '../components/AudioRecorder.tsx';
 import {LessonReading} from './lesson-reading.tsx';
 import {LessonAudio, audioChoiceLanguage} from './lesson-audio.tsx';
-import {exercisePresentation, stressMarker} from '../../lib/course/exercise-presentation.ts';
-import {lessonDestination, lessonDetail, lessonReason} from '../../lib/course/lesson-display.ts';
+import {exercisePresentation, lessonQuestion, stressMarker} from '../../lib/course/exercise-presentation.ts';
+import {lessonHighlights, lessonOutcome, lessonNext, lessonSpeech, lessonDetail, lessonReason} from '../../lib/course/lesson-display.ts';
 import type {FeedbackBarProps} from '../ds/FeedbackBar.tsx';
 import {LessonShell} from '../ds/LessonShell.tsx';
 import type {SegmentState} from '../ds/ProgressSegments.tsx';
@@ -39,7 +40,7 @@ import {loadDictionaryWords} from '../../lib/course/word-lookup.ts';
 import {lessonReturnLabel} from '../shell/routing.ts';
 import {ExplainChecklist} from './explain-checklist.tsx';
 import {LessonBrief, LessonExample} from './lesson-article.tsx';
-import {lessonLanguageHelp, LessonLanguageHelp, LessonPrompt, loadLessonLanguage} from './lesson-help.tsx';
+import {LessonWords, LessonControls, lessonLanguageHelp, LessonLanguageHelp, type LessonTap, LessonPrompt, loadLessonLanguage} from './lesson-help.tsx';
 import '../ds/tokens.css';
 import './lesson.css';
 
@@ -126,7 +127,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const [storageKey] = useState(() => lessonCheckpointKey(accountScope, chapter.id, bundle));
   const exposureKey = lessonExposureKey(accountScope, chapter.id);
   // Stable choice positions let an editable choice survive journal updates and reopen.
-  const base = useMemo(() => buildLessonSteps(chapter, [], coverage), [chapter, coverage]);
+  const base = useMemo(() => buildLessonSteps(chapter, [], coverage, 0, bundle.presentation), [chapter, coverage, bundle.presentation]);
   const lastTheoryIndex = base.findLastIndex(step => step.kind === 'theory' && isVisibleLessonStep(step));
   const chapterHistory = useMemo(() => learning.snapshot.study.filter(event =>
     event.chapterId === chapter.id && event.chapterVersion === DEEP_VERSION), [learning.snapshot.study, chapter.id]);
@@ -140,6 +141,10 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const [catalog, setCatalog] = useState<ContentIndex['deep']>();
   const [today, setToday] = useState<TodayProjection>();
   const chapterTitles = useMemo(() => catalog && new Map(catalog.map(entry => [entry.id, entry.title])), [catalog]);
+  const [voice, setVoice] = useState(false);
+  const feedbackRef = useRef<((correct: boolean, text?: string) => void) | null>(null);
+  const soundReceipt = useRef<string | null>(null);
+  const [panel, setPanel] = useState<'hint' | 'languageHelp' | 'rule' | 'answer'>();
   const [played, setPlayed] = useState<string>();
   const [savingHelp, setSavingHelp] = useState(false);
   const helpPending = useRef(false);
@@ -241,7 +246,24 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     const report = session.drafts[entry.id]?.report;
     return entry.kind === 'practice' && (report?.trim() || editingReport === entry.id) ? [entry] : [];
   });
-  const tokens = practice && exercise?.tokens ? orderedOptions(exercise.tokens, practice.id) : undefined;
+  const overlay = practice?.presentation;
+  const listen = overlay?.as === 'listen' && voice ? overlay.say : undefined;
+  const textOnly = draft.textOnly || (practice?.repair && session.drafts[practice.exercise.id]?.textOnly)
+    || Boolean(overlay && practice && answer && !lessonAnswerSelection(practice, answer));
+  const plainGap = overlay?.as === 'listen' && !voice && !answer && !receipt;
+  const choices = !textOnly && !plainGap ? practice?.choices : undefined;
+  const tokens = practice && !textOnly ? lessonTokens(practice) : undefined;
+  const showingAnswer = panel === 'answer' && draft.skipped === true && !result && !waiting;
+  const rule = chapter.brief?.find(screen => screen.tasks.some(task => chapter.id + '.' + task === exercise?.id))
+    ?? chapter.brief?.find(screen => screen.section === practice?.sectionKey);
+  const section = chapter.sections.find(section => section.key === practice?.sectionKey);
+  const fullSpeech = exercise && result ? lessonSpeech(exercise, result.canonical,
+    overlay?.as === 'listen' ? overlay.say : undefined) : undefined;
+  useEffect(() => {
+    if (!receipt || !result || soundReceipt.current !== receipt.id) return;
+    soundReceipt.current = null;
+    if (result.status !== 'pending') feedbackRef.current?.(result.status === 'correct', fullSpeech);
+  }, [receipt, result, fullSpeech]);
   const confirmedSelection = receipt && practice ? lessonAnswerSelection(practice, answer) : undefined;
   const romanianChoices = !exercise || audioChoiceLanguage(exercise) === 'ro';
   const exposureId = result && exercise && (result.canonical || practice?.choices || exercise.explanation)
@@ -262,7 +284,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (ids.size !== previousSize) saveLessonExposure(accountScope, exposureKey, ids);
   }, [accountScope, base, exposureId, exposureKey, saved]);
   const presentation = exercise ? exercisePresentation(exercise) : undefined;
-  const promptSpeech = exercise && !isPhrase && !exercise.audio ? speakablePrompt(exercise.prompt, exercise.kind) : undefined;
+  const promptSpeech = exercise && !listen && !exercise.audio ? speakablePrompt(exercise.prompt, exercise.kind) : undefined;
   const hasExercise = Boolean(exercise);
   const [language, setLanguage] = useState<Awaited<ReturnType<typeof loadLessonLanguage>>>();
   const [languageError, setLanguageError] = useState(false);
@@ -276,7 +298,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   }, [hasExercise, language, languageRetry]);
   const help = useMemo(() => exercise && lessonLanguageHelp(exercise, chapter.id, language), [exercise, chapter.id, language]);
   const [hintGrammar, setHintGrammar] = useState<{words: Awaited<ReturnType<typeof loadDictionaryWords>>} | {failed: true}>();
-  const showWordHelp = languageHelp && !result && !waiting && !!help?.words.length;
+  const showWordHelp = panel === 'languageHelp' && languageHelp && !result && !waiting && !!help?.words.length;
   useEffect(() => {
     if (!showWordHelp || hintGrammar) return;
     let active = true;
@@ -348,6 +370,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     try {
       if (lastTheory && !theoryRead) send('study', {chapterId: chapter.id, action: 'read'});
       advanced.current = session;
+      setPanel(undefined);
       setPart(undefined);
       setPlayed(undefined);
       if (clamped) {
@@ -366,12 +389,14 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   }
 
   function check() {
-    if (!practice || receipt || waiting || needsPlayback || helpPending.current || submitted.current === session || !answer.trim()) return;
+    if (!practice || receipt || waiting || showingAnswer || needsPlayback || helpPending.current || submitted.current === session || !answer.trim()) return;
     try {
       submitted.current = session;
       const assisted = hint || languageHelp || draft.retryAssisted === true || exposed.current?.has(practice.exercise.id) === true
         || chapterHistory.some(event => event.action === 'help' && event.targetId === practice.exercise.id);
       const event = send('study', lessonPracticePayload(chapter.id, practice, answer, assisted));
+      soundReceipt.current = event.id;
+      setPanel(undefined);
       checkpoint({receipts: {...session.receipts, [practice.id]: event.id},
         deferredIds: session.deferredIds?.filter(id => id !== practice.id)});
       setError('');
@@ -399,10 +424,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         if (!await learning.whenQueued()) throw new Error('Не удалось сохранить подсказку. Попробуй ещё раз.');
         if (activeStep.current?.id !== practice.id || activeStep.current.session.receipts[practice.id]) return false;
       }
-      const ids = exposed.current ?? new Set<string>();
-      ids.add(exercise.id);
-      exposed.current = ids;
-      saveLessonExposure(accountScope, exposureKey, ids);
+      markExposure(exercise.id);
       const current = exercise.audio ? activeStep.current!.session : session;
       const updated = {...(current.drafts[practice.id] ?? emptyLessonDraft), [kind]: true};
       const next = {...current, drafts: {...current.drafts, [practice.id]: updated}};
@@ -419,6 +441,40 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
       setSavingHelp(false);
     }
   }
+
+  function toggleHelp(next: 'hint' | 'languageHelp' | 'rule') {
+    if (panel === next) return setPanel(undefined);
+    const kind = next === 'rule' ? 'retryAssisted' : next;
+    if (draft[kind]) setPanel(next);
+    else return revealHelp(kind, () => setPanel(next));
+  }
+
+  function markExposure(exerciseId: string) {
+    const ids = exposed.current ?? new Set<string>();
+    ids.add(exerciseId);
+    exposed.current = ids;
+    saveLessonExposure(accountScope, exposureKey, ids);
+  }
+
+  function showAnswer() {
+    if (!practice || !exercise || waiting || receipt || helpPending.current) return;
+    markExposure(exercise.id);
+    // No receipt: reconciliation returns this same step after the regular queue.
+    editDraft({retryAssisted: true, skipped: true});
+    setPanel('answer');
+    setError('');
+  }
+
+  const tap = {chapterId: chapter.id, learning};
+  const questionTap: LessonTap | undefined = result || showingAnswer ? tap : waiting ? undefined : {
+    ...tap, mask: [...(exercise?.answers ?? []), ...(choices ?? [])],
+    onHelp: () => {
+      if (!exercise || draft.retryAssisted) return;
+      // WordTap opens synchronously even if the outbox is temporarily unavailable.
+      markExposure(exercise.id);
+      void revealHelp('retryAssisted');
+    },
+  };
 
   function saveReport(entry: NonNullable<typeof practice>) {
     if (savedReports.has(entry.id) || submittingReport.current === session) return;
@@ -452,6 +508,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
       + 'Неподтверждённые ответы и вопросы, сохранённые на этом устройстве, будут удалены из урока.')) return;
     saveLessonSession(accountScope, storageKey);
     advanced.current = null;
+    setPanel(undefined);
     setSession(null);
     setRestoreTheory(false);
     setEditingReport(undefined);
@@ -525,13 +582,10 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   // An old draft must survive navigation, but cannot require an answer to a withdrawn task.
   const confirmed = !step && !hasPending && status === 'saved' && !unconfirmedAttempts.size
     && attempts.size === Object.keys(session.receipts).length && !shouldKeepLessonCheckpoint(visibleSteps, session, progress);
-  const path = confirmed && catalog ? requiredPath(catalog) : [];
-  const position = path.findIndex(entry => entry.id === chapter.id);
-  const nextId = position >= 0 ? path[position + 1]?.id
-    : confirmed && today ? courseContinuation({study: snapshot.study}, today)?.chapter.id : undefined;
-  const destination = confirmed && navigate
-    ? lessonDestination(chapter, snapshot.study, Date.now(), nextId)
-    : undefined;
+  const route = confirmed && catalog ? routeLessonIds(catalog.map(entry => entry.id), snapshot.preferences?.route) : [];
+  const nextId = lessonNeighbours(route, chapter.id)?.next
+    ?? (confirmed && today ? courseContinuation({study: snapshot.study}, today)?.chapter.id : undefined);
+  const destination = confirmed && navigate ? lessonNext(chapter, nextId) : undefined;
   const go = (page: string, id: string) => {
     if (!confirmed || !navigate) return;
     if (!keepSummaryCheckpoint) finishLessonSession(accountScope, storageKey, chapter.id, steps, session);
@@ -548,36 +602,57 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     body: <div className="rl-lesson-feedback-detail">
       {result.canonical && (!romanianChoices || /\p{Script=Cyrillic}/u.test(result.canonical)
         ? <span>{result.canonical}</span>
-        : <GapAnswer prompt={practice.exercise.prompt} canonical={result.canonical} />)}
-      <p>{reason}</p>
+        : <GapAnswer tap={tap} speech={fullSpeech} prompt={practice.exercise.prompt} canonical={result.canonical} />)}
+      <p><LessonPrompt tap={tap} text={reason} /></p>
       <details key={practice.id + ':' + receipt?.id}>
         <summary>Почему?</summary>
         {practice.exercise.kind === 'explain' && result.status === 'pending' && <ExplainChecklist answer={answer} terms={explainKeyTerms(practice.exercise)} />}
-        {detail && <p>{detail}</p>}
+        {detail && <p><LessonPrompt tap={tap} text={detail} /></p>}
         {!unconfirmedAttempts.has(practice.id) && <AnswerDetail learning={learning} chapter={chapter} item={practice.exercise} receipt={receipt}/>}
       </details>
       {lessonRepair(practice, result.status) && <p>Задание вернётся в конце урока.</p>}
     </div>,
+  } : showingAnswer && practice ? {
+    state: 'idle', title: 'Посмотри разбор',
+    actionLabel: session.revisitId ? 'Попробовать ещё раз' : 'Дальше',
+    onAction: () => session.revisitId ? setPanel(undefined) : advance(),
   } : waiting && currentLookup?.error ? {
     state: 'idle', actionLabel: 'Проверить снова', onAction: retryLookup,
   } : waiting ? {
     state: 'idle', actionLabel: 'Ожидает подтверждения', disabled: true, onAction: check,
   } : step ? {
     state: 'idle',
+    body: tokens ? 'Собери ответ из слов' : choices ? 'Выбери ответ' : undefined,
     actionLabel: !exercise ? (lastTheory && !moreTheory ? 'Понятно' : 'Дальше') : exercise.kind === 'explain' ? 'Сохранить ответ' : 'Проверить',
     disabled: Boolean(exercise && (!answer.trim() || needsPlayback || savingHelp)),
     onAction: exercise ? check : moreTheory ? () => setPart({id: step.id, page: page + 1}) : () => advance(),
   } : destination?.label ? {
-    state: 'idle', actionLabel: destination.label, onAction: () => go(destination.page, destination.id),
+    state: 'idle', actionLabel: destination.label,
+    body: <Button onClick={() => {
+      if (!keepSummaryCheckpoint) finishLessonSession(accountScope, storageKey, chapter.id, steps, session);
+      navigate?.('today');
+    }}>Хватит на сегодня</Button>,
+    onAction: () => go(destination.page, destination.id),
   } : {state: 'idle', actionLabel: returnLabel, onAction: closeLesson};
 
   return (
-    <LessonShell title={`${chapter.level} · Глава`} steps={segments} counter={lessonStepCounter(visibleSteps.length, visibleIndex)} stepKey={page ? `${step.id}:${page}` : step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
+    <LessonShell title={`${chapter.level} · Глава`} steps={segments} counter={lessonStepCounter(visibleSteps.length, visibleIndex)} stepKey={showingAnswer ? `${step.id}:answer` : page ? `${step.id}:${page}` : step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
+      <LessonControls onVoice={setVoice} feedbackRef={feedbackRef}>
+        {step && (page > 0 || (previous >= 0 && !clamped && !session.revisitId && !waiting)) &&
+          <Button className="rl-lesson-back" variant="icon" aria-label="Предыдущий шаг" disabled={savingHelp} onClick={() => {
+            if (page > 0) return setPart({id: step.id, page: page - 1});
+            setPart(undefined);
+            setPanel(undefined);
+            setPlayed(undefined);
+            setError('');
+            checkpoint({index: previous});
+          }}>Предыдущий шаг</Button>}
+      </LessonControls>
       {step?.kind === 'theory' && (
         <section className="rl-lesson-scene rl-lesson-theory">
           <p className="rl-lesson-label">Теория · {brief ? chapter.id.slice(2) : chapter.title}</p>
-          {firstExample && <LessonExample example={firstExample} />}
-          {brief ? <LessonBrief screen={brief[page]} /> : <h2>{step.section.title}</h2>}
+          {firstExample && <LessonExample tap={tap} example={firstExample} />}
+          {brief ? <LessonBrief tap={tap} screen={brief[page]} /> : <h2>{step.section.title}</h2>}
           {parts > 1 && <p role="status">Часть {page + 1} из {parts}</p>}
           {!brief && <>
           {screen.paragraphs.map((paragraph, position) => <p key={position}>{paragraph}</p>)}
@@ -591,38 +666,47 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
             </div>
           ))}
           <div className="rl-lesson-examples">
-            {screen.examples.filter(example => !isPhrase || index !== 0 || example.ro !== chapter.examples[0]?.ro).map((example, position) => <LessonExample key={position} example={example} />)}
+            {screen.examples.filter(example => !isPhrase || index !== 0 || example.ro !== chapter.examples[0]?.ro).map((example, position) => <LessonExample tap={tap} key={position} example={example} />)}
           </div>
           </>}
-          {page > 0 && <Button onClick={() => setPart({id: step.id, page: page - 1})}>Предыдущая часть</Button>}
           <Button className="rl-lesson-more" onClick={() => setReadingOpen(true)}>Полное объяснение</Button>
         </section>
       )}
       {practice && exercise && (
         <section className="rl-lesson-scene" ref={scene}>
-          <p className="rl-lesson-label">{practice.repair ? 'Повтор задания' : exercise.audio ? 'Аудирование' : 'Практика'}</p>
-          <div className="rl-lesson-prompt-row">
-            <h2 className="rl-lesson-prompt">
-              <LessonPrompt text={presentation?.task ? presentation.conditions || presentation.instruction : exercise.prompt} />
-              {stressMarker(exercise) && <span className="rl-ds-visually-hidden">{stressMarker(exercise)}</span>}
-              {presentation?.task && presentation.translation && <span> · {presentation.translation}</span>}
-              {presentation?.task && <RomanianText className="rl-lesson-task">{presentation.task}</RomanianText>}
-            </h2>
+          {(practice.repair || session.revisitId || exercise.audio || listen) &&
+            <p className="rl-lesson-label">{practice.repair || session.revisitId ? 'Повтор задания' : 'На слух'}</p>}
+          {presentation?.task && <div className="rl-lesson-prompt-row">
             {promptSpeech && <SayButton text={promptSpeech} />}
-          </div>
-          {exercise.context && (!presentation?.task || presentation.context) && <p><LessonPrompt text={exercise.context} /></p>}
-          {exercise.audio && <LessonAudio key={`audio:${practice.id}`} item={exercise} answered={!!result} busy={savingHelp}
+            <RomanianText className="rl-lesson-task">
+              {questionTap ? <LessonWords {...questionTap} text={presentation.task} /> : presentation.task}
+            </RomanianText>
+          </div>}
+          <h2 className="rl-lesson-prompt">
+            <LessonPrompt tap={questionTap} text={lessonQuestion(exercise,
+              textOnly || (overlay?.as === 'listen' && !listen) ? undefined : overlay?.ask)} />
+            {stressMarker(exercise) && <span className="rl-ds-visually-hidden">{stressMarker(exercise)}</span>}
+            {presentation?.task && presentation.translation && <span> · {presentation.translation}</span>}
+          </h2>
+          {!presentation?.task && promptSpeech && <SayButton text={promptSpeech} />}
+          {exercise.context && (!presentation?.task || presentation.context) && <p><LessonPrompt tap={questionTap} text={exercise.context} /></p>}
+          {listen && <LessonAudio key={`listen:${practice.id}`} item={{...exercise, audio: listen}} answered={!!result || showingAnswer} />}
+          {exercise.audio && <LessonAudio key={`audio:${practice.id}`} item={exercise} answered={!!result || showingAnswer} busy={savingHelp}
             onPlayback={ok => setPlayed(ok ? practice.id : undefined)}
             onDefer={waiting ? undefined : () => advance(practice.id)}
             onHelp={waiting ? undefined : () => revealHelp('retryAssisted')} />}
-          {needsPlayback && !result && !waiting && <p>Перед проверкой прослушай запись.</p>}
-          {practice.choices ? (
-            <ChoiceOptions options={practice.choices} selectedIndex={receipt ? practice.choices.indexOf(answer) : selected[0] ?? null}
+          {needsPlayback && !result && !waiting && !showingAnswer && <p>Перед проверкой прослушай запись.</p>}
+          {showingAnswer ? <div role="status" className="rl-lesson-sticker">
+            {exercise.answers[0] && <LessonPrompt tap={tap} text={exercise.answers[0]} />}
+            <p><LessonPrompt tap={tap} text={exercise.explanation} /></p>
+            {!session.revisitId && <p>Задание вернётся в конце урока.</p>}
+          </div> : choices ? (
+            <ChoiceOptions options={choices} selectedIndex={receipt ? choices.indexOf(answer) : selected[0] ?? null}
               romanian={romanianChoices}
-              correctIndex={result && (result.status === 'correct' ? practice.choices.indexOf(answer)
-                : practice.choices.findIndex(choice => choice !== answer && (choice === result.canonical
+              correctIndex={result && (result.status === 'correct' ? choices.indexOf(answer)
+                : choices.findIndex(choice => choice !== answer && (choice === result.canonical
                   || (!result.canonical && gradeDeepAnswer(choice, exercise).status === 'correct'))))}
-              onSelect={choice => editDraft({selected: [choice], answer: practice.choices![choice]})} />
+              onSelect={choice => editDraft({selected: [choice], answer: choices[choice]})} />
           ) : tokens ? (
             <>
               <WordBank tokens={tokens} selectedIndices={receipt ? confirmedSelection ?? [] : selected} checked={Boolean(result) || waiting} onChange={indices => {
@@ -641,10 +725,10 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
                 event.preventDefault();
                 if (!feedback.disabled) feedback.onAction();
               }} />
-            {!result && <p className="rl-lesson-selfcheck-note">Сравни ответ с образцом. Самопроверка не идёт в зачёт.</p>}
+            {!result && <p className="rl-lesson-selfcheck-note">Сравни с образцом. Это для себя, без оценки.</p>}
           </>) : (
             <TypedAnswer label="Твой ответ" value={answer} readOnly={Boolean(result) || waiting} invalid={result?.status === 'incorrect'}
-              onChange={value => editDraft({answer: value.slice(0, 4000)})} />
+              onChange={value => editDraft({answer: value.slice(0, 4000), ...(plainGap && {textOnly: true})})} />
           )}
           {waiting && (currentLookup?.error
             ? <>
@@ -652,25 +736,37 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
               <Button onClick={restartLesson}>Начать урок заново</Button>
             </>
             : <p role="status">Ответ ожидает подтверждения.</p>)}
-          {session.revisitId === practice.id && !session.deferredIds?.includes(practice.id) && !receipt && !waiting && (rejection ?? error) !== missingLessonAnswer
+          {session.revisitId === practice.id && !draft.skipped && !session.deferredIds?.includes(practice.id) && !receipt && !waiting && (rejection ?? error) !== missingLessonAnswer
             && <p role="status">{missingLessonAnswer}</p>}
-          {!result && !waiting && <>
-            {exercise.hint && <div>
-              <Button aria-expanded={hint} disabled={hint || savingHelp} onClick={() => revealHelp('hint')}>Подсказка</Button>
-              <div role="status">{hint && <div className="rl-lesson-sticker">
-                <p className="rl-lesson-hint"><LessonPrompt text={exercise.hint} /></p>
-              </div>}</div>
+          {!result && !waiting && !showingAnswer && <>
+            <div className="rl-lesson-help" role="group" aria-label="Помощь">
+              {exercise.hint && <span><Lightbulb aria-hidden="true" size={18} /><Button aria-expanded={panel === 'hint'} disabled={savingHelp}
+                onClick={() => toggleHelp('hint')}>Подсказка</Button></span>}
+              {help && <span><Languages aria-hidden="true" size={18} /><Button aria-expanded={panel === 'languageHelp'} disabled={savingHelp}
+                onClick={() => toggleHelp('languageHelp')}>Перевод</Button></span>}
+              <span><BookText aria-hidden="true" size={18} /><Button aria-expanded={panel === 'rule'} disabled={savingHelp}
+                onClick={() => toggleHelp('rule')}>Правило</Button></span>
+              <span><CircleHelp aria-hidden="true" size={18} /><Button disabled={savingHelp} onClick={showAnswer}>Не знаю</Button></span>
+            </div>
+            {practice === visibleSteps.find(entry => entry.kind === 'practice') && !session.revisitId &&
+              <p className="rl-lesson-selfcheck-note">С помощью ответ не считается верным с первого раза.</p>}
+            {panel === 'hint' && hint && <div role="status" className="rl-lesson-sticker">
+              <p className="rl-lesson-hint"><LessonPrompt tap={questionTap} text={exercise.hint} /></p>
             </div>}
-            {help && <div>
-              <Button aria-expanded={languageHelp} disabled={languageHelp || savingHelp} onClick={() => revealHelp('languageHelp')}>Слова и перевод задания</Button>
-              <div aria-live="polite">{languageHelp && <div className="rl-lesson-sticker">
-                <LessonLanguageHelp help={help} exercise={exercise}
-                  dictionary={hintGrammar && 'words' in hintGrammar ? hintGrammar.words : undefined} />
-                {showWordHelp && hintGrammar && 'failed' in hintGrammar && <div>
-                  <p role="status">Не удалось загрузить грамматику.</p>
-                  <Button onClick={() => setHintGrammar(undefined)}>Повторить загрузку грамматики</Button>
-                </div>}
-              </div>}</div>
+            {panel === 'languageHelp' && languageHelp && help && <div className="rl-lesson-sticker" aria-live="polite">
+              <LessonLanguageHelp help={help} exercise={exercise}
+                dictionary={hintGrammar && 'words' in hintGrammar ? hintGrammar.words : undefined} />
+              {showWordHelp && hintGrammar && 'failed' in hintGrammar && <div>
+                <p role="status">Не удалось загрузить грамматику.</p>
+                <Button onClick={() => setHintGrammar(undefined)}>Повторить загрузку грамматики</Button>
+              </div>}
+            </div>}
+            {panel === 'rule' && draft.retryAssisted && <div className="rl-lesson-sticker">
+              {rule ? <LessonBrief tap={questionTap} screen={rule} /> : section && <>
+                <h3>{section.title}</h3>
+                {section.body.map((paragraph, i) => <p key={i}><LessonPrompt tap={questionTap} text={paragraph} /></p>)}
+              </>}
+              <Button onClick={() => setReadingOpen(true)}>Полное объяснение</Button>
             </div>}
             {languageError && <Button className="rl-lesson-more" onClick={() => {
               setLanguageError(false);
@@ -681,22 +777,12 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
             <summary>Вопрос преподавателю</summary>
             {renderQuestion(practice)}
           </details>}
-          {!waiting && <Button className="rl-lesson-more" disabled={savingHelp} onClick={() => {
-            if (result) setReadingOpen(true);
-            else void revealHelp('retryAssisted', () => setReadingOpen(true));
-          }}>Полное объяснение</Button>}
-          {!result && !waiting && <p className="rl-lesson-selfcheck-note">Подсказка, перевод и полное объяснение отмечают ответ как выполненный с помощью.</p>}
+          {result && <Button className="rl-lesson-more" onClick={() => setReadingOpen(true)}>Полное объяснение</Button>}
         </section>
       )}
-      {step && !page && previous >= 0 && !clamped && !session.revisitId && !waiting &&
-        <Button className="rl-lesson-more" disabled={savingHelp} onClick={() => {
-          setPart(undefined);
-          setPlayed(undefined);
-          setError('');
-          checkpoint({index: previous});
-        }}>Предыдущий шаг</Button>}
+
       {(rejection ?? error) && <p role="alert">{rejection ?? error}</p>}
-      {!step && <LessonSummary chapterTitle={chapter.title} deferred={deferred.length}
+      {!step && <LessonSummary chapter={chapter} deferred={deferred.length}
         results={lessonResults(base.filter(entry => lessonStepIncluded(entry, session)), attempts, unconfirmedAttempts,
           {chapter, history: snapshot.study})}
         corrected={visibleSteps.filter(entry => entry.kind === 'practice' && entry.repair
@@ -710,22 +796,25 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         }}>Вернуться к аудиозаданию · шаг {visibleSteps.indexOf(entry) + 1}</Button>)}
         {hasPending && <p role="status">Следующий шаг откроется после сохранения ответов.</p>}
         {status === 'error' && <Button onClick={() => void learning.retry()}>Повторить синхронизацию</Button>}
-        {destination?.date && <p>Следующая проверка по времени Бухареста — {destination.date}.</p>}
-        {destination?.label && <Button onClick={closeLesson}>{returnLabel}</Button>}
-        {isPhrase && chapter.speaking.model && <section className="rl-lesson-scene">
-          <h3>Скажи вслух</h3>
-          <p>Послушай образец, запиши себя и сравни звучание. Это самопроверка без зачёта.</p>
-          <div className="rl-lesson-phrase">
-            <RomanianText>{chapter.speaking.model}</RomanianText>
-            <SayButton text={chapter.speaking.model}/>
-          </div>
-          <AudioRecorder scopeId={chapter.id}/>
-        </section>}
-        {isPhrase && confirmed && <LessonMission mission={bundle.mission}/>}
-        {isPhrase && confirmed && navigate && <>
-          {soundChapterId && <Button onClick={() => go('learn', soundChapterId)}>Подробнее о звуках</Button>}
-          {grammarChapterId && <Button onClick={() => go('learn', grammarChapterId)}>Продолжить изучение правила</Button>}
-        </>}
+        {confirmed && navigate && destination?.page !== 'check' &&
+          <Button className="rl-lesson-more" onClick={() => go('check', chapter.id)}>Проверить себя</Button>}
+        {isPhrase && <details>
+          <summary>Ещё по теме</summary>
+          {chapter.speaking.model && <section className="rl-lesson-scene">
+            <h3>Скажи вслух</h3>
+            <p>Послушай образец, запиши себя и сравни звучание. Это для себя, без оценки.</p>
+            <div className="rl-lesson-phrase">
+              <RomanianText>{chapter.speaking.model}</RomanianText>
+              <SayButton text={chapter.speaking.model}/>
+            </div>
+            <AudioRecorder scopeId={chapter.id}/>
+          </section>}
+          {confirmed && <LessonMission mission={bundle.mission}/>}
+          {confirmed && navigate && <>
+            {soundChapterId && <Button onClick={() => go('learn', soundChapterId)}>Подробнее о звуках</Button>}
+            {grammarChapterId && <Button onClick={() => go('learn', grammarChapterId)}>Продолжить изучение правила</Button>}
+          </>}
+        </details>}
         {summaryQuestions.length > 0 && <section className="rl-lesson-scene">
           <h3>Вопросы преподавателю</h3>
           {summaryQuestions.map(entry => <div key={entry.id}>
@@ -735,7 +824,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         {keepSummaryCheckpoint && <Button onClick={restartLesson}>Начать урок заново</Button>}
       </LessonSummary>}
       {account}
-      {readingOpen && <LessonReading chapter={{...chapter, prerequisites: pathPrerequisites(chapter, catalog?.[0]?.id ?? '')}} visuals={visuals} sources={sources}
+      {readingOpen && <LessonReading tap={practice ? questionTap : tap} chapter={{...chapter, prerequisites: pathPrerequisites(chapter, catalog?.[0]?.id ?? '')}} visuals={visuals} sources={sources}
         chapterTitles={chapterTitles} navigate={navigate} onClose={() => setReadingOpen(false)}
         sectionKey={step?.kind === 'theory' ? brief?.[page]?.readingSection ?? step.section.key : practice?.sectionKey}
         returnLabel={practice ? 'Вернуться к заданию' : 'Вернуться к уроку'} />}
@@ -743,8 +832,8 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   );
 }
 
-function LessonSummary({chapterTitle, results, repairs, corrected, deferred, waiting, archivedWaiting, lookupFailure, learning, retryLookup, children}: {
-  chapterTitle: string;
+function LessonSummary({chapter, results, repairs, corrected, deferred, waiting, archivedWaiting, lookupFailure, learning, retryLookup, children}: {
+  chapter: ChapterBundle['chapter'];
   deferred: number;
   results: ReturnType<typeof lessonResults>;
   repairs: number;
@@ -757,40 +846,43 @@ function LessonSummary({chapterTitle, results, repairs, corrected, deferred, wai
   children?: ReactNode;
 }) {
   const {total, firstRight, pending} = results;
-  const {snapshot, derived, watermark} = learning;
-  const {streak} = dailyStudyActivity(snapshot, new Date(), derived ? {derived, watermark: watermark ?? null} : undefined);
+  const words = lessonWordIds(chapter.id).length;
+  const phrases = chapter.profile === 'phrase' ? chapter.vocabulary?.length : undefined;
+  const tap = {learning, chapterId: chapter.id};
   return (
     <section className="rl-lesson-scene rl-lesson-summary">
-      <p className="rl-lesson-label">{deferred ? 'В уроке остались задания' : 'Урок завершён'}</p>
-      <h2>{chapterTitle}</h2>
-      <dl className="rl-lesson-facts">
-        {total > 0 && <div><dt>Верно без подсказок в новых заданиях</dt><dd>{firstRight} из {total}</dd></div>}
-        {pending > 0 && <div><dt>На самопроверке</dt><dd>{pending}</dd></div>}
-        {waiting > 0 && <div><dt>Ожидает подтверждения</dt><dd>{waiting}</dd></div>}
-        {deferred > 0 && <div><dt>Отложено до восстановления звука</dt><dd>{deferred}</dd></div>}
-        {repairs > 0 && <div><dt>Повторено заданий</dt><dd>{repairs}</dd></div>}
-        {repairs > 0 && <div><dt>Исправлено при повторе</dt><dd>{corrected}</dd></div>}
-        <div><dt>Серия, дней</dt><dd>{streak}</dd></div>
-      </dl>
+      <p className="rl-lesson-label">{deferred ? 'В уроке остались задания' : waiting ? 'Сохраняем ответы' : 'Урок пройден'} · {chapter.title}</p>
+      {!deferred && !waiting && <h2>{lessonOutcome(chapter)}</h2>}
+      <div className="rl-lesson-highlights">
+        {lessonHighlights(chapter).map(example => <LessonExample key={example.ro} tap={tap} example={example} />)}
+      </div>
+      <div className="rl-lesson-facts">
+        {total > 0 && <span><b>{firstRight} из {total}</b> верно с первого раза</span>}
+        {repairs > 0 && <span>Исправлено <b>{corrected} из {repairs}</b></span>}
+        {words > 0 && !deferred && !waiting && <span>Слов для повторения <b>{words}</b></span>}
+        {!!phrases && <span>Фраз в уроке <b>{phrases}</b></span>}
+        {pending > 0 && <span>Самопроверка <b>{pending}</b></span>}
+        {waiting > 0 && <span>Ждут подтверждения <b>{waiting}</b></span>}
+        {deferred > 0 && <span>Без звука отложено <b>{deferred}</b></span>}
+      </div>
       {archivedWaiting > 0 && <p role="status">Проверяем сохранённые ответы на прежние задания · {archivedWaiting}</p>}
       {retryLookup && <>
         <p role="alert">{lookupFailure}</p>
         <Button onClick={retryLookup}>Проверить снова</Button>
       </>}
       {children}
-      <p>Освоение темы засчитается после самостоятельной проверки и проверки через сутки.</p>
     </section>
   );
 }
 
 // A fragment answer (ă in «bun___») is shown and voiced as the whole word.
-function GapAnswer({prompt, canonical}: {prompt: string; canonical: string}) {
+function GapAnswer({prompt, canonical, speech, tap}: {prompt: string; canonical: string; speech?: string; tap: LessonTap}) {
   const word = gapWord(prompt, canonical);
   return (
     <span className="rl-lesson-phrase">
-      <RomanianText>{word ?? canonical}</RomanianText>
-      <SayButton text={word ?? canonical} />
-      {word && <small className="rl-lesson-gap-fill">вставка: <span lang="ro">{canonical}</span></small>}
+      <RomanianText><LessonWords {...tap} text={speech ?? word ?? canonical} /></RomanianText>
+      {speech && <SayButton text={speech} />}
+      {(word || (speech && speech !== canonical)) && <small className="rl-lesson-gap-fill">вставка: <span lang="ro">{canonical}</span></small>}
     </span>
   );
 }

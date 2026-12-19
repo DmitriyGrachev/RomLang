@@ -1,210 +1,147 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { Check, Star } from 'lucide-react';
 import type { ActiveStudySession } from '../../lib/course/active-study-session.ts';
 import { ContentLoadError } from '../../lib/course/content-client.ts';
 import { backupReminderDue, browserLocalStorage, readLastBackup } from '../../lib/course/backup.ts';
 import { russianCount } from '../../lib/course/curriculum.ts';
 import { isLessonShortcut } from '../../lib/course/ds-keyboard.ts';
+import { DAILY_MINUTES } from '../../lib/course/daily-study.ts';
 import { readingStorage } from '../../lib/course/reading-place.ts';
-import { loadVocabulary, subscribeTodayContent, vocabularySourceIds, type TodayLoadResult } from '../../lib/course/view-data/today-content.ts';
-import { todayViewData, type TodayData } from '../../lib/course/view-data/today.ts';
-import { altitudeShare, planSegments, wordsOfDay, type VocabularyWord } from '../../lib/course/view-data/today-visuals.ts';
+import { subscribeTodayContent, type TodayLoadResult } from '../../lib/course/view-data/today-content.ts';
+import { minutesLabel, todayViewData, type TodayData } from '../../lib/course/view-data/today.ts';
+import type { VocabularyWord } from '../../lib/course/view-data/today-visuals.ts';
 import type { Navigate } from '../components/CourseApp';
 import type { Learning } from '../components/useLearning';
 import { Button } from '../ds/Button.tsx';
 import { Panel } from '../ds/Panel.tsx';
-import { ProgressSegments } from '../ds/ProgressSegments.tsx';
-import { RomanianText } from '../ds/RomanianText.tsx';
 import { SayButton } from '../ds/SayButton.tsx';
-import { referenceLink } from './reference-text.tsx';
-import { MissionCard } from './today/MissionCard.tsx';
-import { Constellation } from './today/Constellation.tsx';
-import { WordChips } from './today/WordChips.tsx';
+import { QuickReview, type QuickSource } from './today/QuickReview.tsx';
 import '../ds/tokens.css';
-import './today.css';
+import './today/plan.css';
 
-export function TodayPageContent({ data, navigate, retryReview, backupReminder, vocabulary, mission }: {
-  mission?: React.ReactNode;
-  data: TodayData; navigate: Navigate; retryReview?: () => void; backupReminder?: boolean;
-  /** Vocabulary of the current (or previous) chapter; the words of the day are picked from it. */
+type Preferences = Pick<TodayData['speaking'], 'minutes' | 'route'>;
+
+export function TodayPageContent({ data, navigate, retryReview, backupReminder, vocabulary, source, save, skip }: {
+  data: TodayData;
+  navigate: Navigate;
+  retryReview?: () => void;
+  backupReminder?: boolean;
   vocabulary?: readonly VocabularyWord[];
+  source?: QuickSource;
+  save?: (value: Preferences) => void;
+  skip?: (id: string) => void;
 }) {
-  const { next, extra, done, firstLesson, plan } = data;
-  const words = useMemo(() => wordsOfDay(vocabulary, data.date), [vocabulary, data.date]);
-  const segments = useMemo(() => planSegments(plan), [plan]);
-  const startButton = useRef<HTMLButtonElement>(null);
-  const reviewButton = useRef<HTMLButtonElement>(null);
-
+  const { speaking: plan, awaitingResults } = data;
+  const { steps, minutes, route, elapsed, skipId, nextId } = plan;
+  const active = steps.findIndex(step => !step.done);
+  const primary = useRef<HTMLButtonElement>(null);
+  const settings = useRef<HTMLDialogElement>(null);
+  const [quick, setQuick] = useState<QuickSource>();
+  const [editing, setEditing] = useState(false);
+  const [choice, setChoice] = useState<Preferences>({ minutes, route });
+  useEffect(() => {
+    if (editing) settings.current?.showModal();
+  }, [editing]);
+  const samples = data.samples.length ? data.samples : vocabulary ?? plan.examples;
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (!isLessonShortcut(event) || document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return;
       if (event.target instanceof Element && event.target.closest('button, a, input, select, textarea, [contenteditable], [role="button"]')) return;
-      const button = event.key === 'Enter' ? startButton.current
-        : event.key.toLowerCase() === 'r' ? reviewButton.current : null;
-      if (button) {
+      if (event.key === 'Enter' && primary.current) {
         event.preventDefault();
-        button.click();
+        primary.current.click();
+      } else if (event.key.toLowerCase() === 'r' && !awaitingResults && steps.some(s => s.page === 'review' && !s.done)) {
+        event.preventDefault();
+        navigate('review');
       }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [awaitingResults, steps, navigate]);
 
-  return (
-    <section className="rl-ds rl-today" aria-labelledby="rl-today-title">
-      {/* The visible heading is the greeting; the h1 stays for the page outline and screen readers. */}
-      <header className="rl-today-heading">
-        <h1 id="rl-today-title" className={firstLesson ? undefined : 'rl-ds-visually-hidden'}>Сегодня</h1>
-        {!firstLesson && <p className="rl-today-greeting">
-          <RomanianText>{data.greeting.ro}</RomanianText>
-          <span>{data.greeting.ru}</span>
-        </p>}
-      </header>
-      <div className="rl-today-layout">
-        <div className="rl-today-main">
-          {data.awaitingResults && <Panel>
-            <p role="status">Ждём подтверждения сохранения. План обновится после ответа сервера.</p>
-          </Panel>}
-          {done && (
-            <Panel className="rl-today-next">
-              <h2>План на сегодня выполнен</h2>
-              {!next && <Button onClick={() => navigate('training')}>{data.waitingForCheck ? 'Дополнительная тренировка' : 'Открыть тренировку'}</Button>}
-            </Panel>
-          )}
-          {data.waitingForCheck && !data.awaitingResults && <p>{data.waitingForCheck}</p>}
-          {next && (
-            <Panel className="rl-today-next" data-first={firstLesson || undefined}>
-              <div className="rl-today-next-text">
-                {firstLesson ? <>
-                  <div className="rl-today-example">
-                    <p className="rl-today-phrase">
-                      <RomanianText>Bună ziua!</RomanianText> <SayButton text="Bună ziua!" label="Послушать «Bună ziua!»" />
-                    </p>
-                    <p>Добрый день!</p>
-                  </div>
-                  <h2>Начни с первого урока</h2>
-                </> : <>
-                  <p className="rl-today-context">{next.optional && 'Дополнительно · '}{next.context}</p>
-                  <ProgressSegments steps={next.steps} label="Прогресс раздела" />
-                  {next.example && <div className="rl-today-example">
-                    <p className="rl-today-phrase">
-                      <RomanianText>{next.example.ro}</RomanianText> <SayButton text={next.example.ro} label="Послушать пример" />
-                    </p>
-                    <p>{next.example.ru}</p>
-                  </div>}
-                  <h2>{next.title.split(/(\p{Script=Latin}+(?:[ ,/'-]+\p{Script=Latin}+)*)/u).map((part, index) =>
-                    index % 2 ? <RomanianText key={index}>{part}</RomanianText> : part,
-                  )}</h2>
-                  <p className="rl-today-goal">{next.goal}</p>
-                </>}
+  return <section className="rl-ds rl-day" aria-labelledby="rl-day-title">
+    <div className="rl-day-card">
+      <h1 className="rl-day-label" id="rl-day-title">План на сегодня · {minutesLabel(minutes)}</h1>
+      {awaitingResults ? <p role="status">Ждём подтверждения сохранения. План обновится после ответа сервера.</p> : <>
+        <ol className="rl-day-steps" role="list">
+          {steps.map((step, i) => <li key={step.page} className={active === i ? 'rl-day-now' : undefined}
+            aria-current={active === i ? 'step' : undefined} data-done={step.done}>
+            {active === i ? <>
+              <p className="rl-day-label">{step.label}{step.minutes > 0 && ' · ' + minutesLabel(step.minutes)}</p>
+              <h2>{step.title}</h2>
+              <p>{step.description}</p>
+              <div className="rl-day-go">
+                <button className="rl-day-primary" ref={primary} aria-keyshortcuts="Enter"
+                  onClick={() => navigate(step.page, step.id)}>{step.action} <kbd aria-hidden="true">Enter</kbd></button>
               </div>
-              <Button ref={startButton} variant="go" progress={firstLesson ? 0 : next.progress} aria-keyshortcuts="Enter"
-                aria-label={next.destination.page === 'deep-practice' ? next.action : undefined}
-                onClick={() => navigate(next.destination.page, next.destination.id)}>
-                {next.action} <kbd aria-hidden="true">Enter</kbd>
-              </Button>
-              {firstLesson && <nav className="rl-today-links" aria-label="С чего начать">
-                <a {...referenceLink(navigate, 'diagnostic')}>Уже учил румынский</a>
-                <a {...referenceLink(navigate, 'reference', 'romanian-map')}>Карта румынского</a>
-              </nav>}
-            </Panel>
-          )}
-          {!firstLesson && !data.awaitingResults && <Panel>
-            <div className="rl-today-plan-heading">
-              <h2 id="rl-today-plan">План на сегодня</h2>
-              {data.minutesRemaining > 0 && <span className="rl-ds-number">Осталось ≈ {data.minutesRemaining} мин</span>}
-            </div>
-            <div className="rl-today-strip" aria-hidden="true">
-              {segments.map((segment, index) => (
-                <span key={index} data-state={segment.state} style={{ flexGrow: segment.share }} />
-              ))}
-            </div>
-            <ol className="rl-today-plan" role="list" aria-labelledby="rl-today-plan">
-              {plan.map((item, index) => (
-                <li key={`${item.destination.page}:${item.destination.id ?? ''}`} data-state={segments[index].state}>
-                  <span className="rl-today-check rl-ds-number" data-done={item.done} aria-hidden="true">
-                    {item.done ? <Check size={15} /> : index + 1}
-                  </span>
-                  <div>
-                    <span className="rl-ds-visually-hidden">{index + 1}. {item.done ? 'Выполнено. ' : ''}</span>
-                    <strong>{item.title}</strong>
-                    {item.destination.page === 'deep-practice' && <p>≈ {item.minutes} мин</p>}
-                    {item.detail && <p>{item.detail}</p>}
-                  </div>
-                  {item.destination.page === 'review' && retryReview ? (
-                    <Button onClick={retryReview}>Повторить</Button>
-                  ) : !item.done && item.destination !== next?.destination ? (
-                    <Button
-                      ref={item.destination.page === 'review' ? reviewButton : undefined}
-                      aria-label={item.destination.page === 'review' ? 'Начать повторение' : `Открыть «${item.title}»`}
-                      aria-keyshortcuts={item.destination.page === 'review' ? 'R' : undefined}
-                      onClick={() => navigate(item.destination.page, item.destination.id)}
-                    >
-                      {item.destination.page === 'review' ? <>Начать повторение <kbd aria-hidden="true">R</kbd></> : 'Открыть'}
-                    </Button>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          </Panel>}
-          {!data.awaitingResults && mission}
-          {!firstLesson && !data.awaitingResults && extra && <Panel>
-            <h2>Дополнительно · {extra.title}</h2>
-            <p>{extra.detail}</p>
-            {extra.done ? <p>Выполнено</p> : (
-              <Button onClick={() => navigate(extra.destination.page, extra.destination.id)}>
-                Открыть · {extra.minutes} мин
-              </Button>
-            )}
-          </Panel>}
-          {backupReminder && <Panel className="rl-today-backup">
-            <p>Сделай резервную копию прогресса</p>
-            <Button onClick={() => navigate('progress')}>Открыть копию</Button>
-          </Panel>}
+            </> : <>
+              <span className="rl-day-number" aria-hidden="true">{step.done ? <Check /> : i + 1}</span>
+              <strong>{step.title}</strong>
+              <span>{step.done ? 'сделано' : minutesLabel(step.minutes)}</span>
+            </>}
+          </li>)}
+        </ol>
+        <div className="rl-day-foot">
+          {skipId && nextId && <button className="rl-day-link" onClick={() => {
+            skip?.(skipId);
+            navigate('learn', nextId);
+          }}>Сразу к уроку</button>}
+          {source && (plan.examples.length > 0 || plan.vocabularyId || plan.wordIds.length > 0 || source.snapshot.savedWords.length > 0) && <button className="rl-day-link" onClick={() => setQuick(source)}>Есть только 3 минуты</button>}
+          <button className="rl-day-link" onClick={() => navigate('course')}>Выбрать другой урок</button>
         </div>
-
-        <aside className="rl-today-side" aria-label="Учебный прогресс">
-          <Panel className="rl-today-card">
-            <section>
-              <h2 id="rl-today-goal">Дневная порция</h2>
-              {data.activityKnown ? <>
-                <p>{data.awaitingResults ? 'Заданий подтверждено ' : 'Заданий выполнено '}<strong className="rl-ds-number">{data.tasks}</strong> · цель {data.target}</p>
-                <progress aria-labelledby="rl-today-goal" max={data.target} value={Math.min(data.tasks, data.target)} />
-              </> : <p>Цель — {data.target} заданий. Ждём подтверждения.</p>}
-            </section>
-          </Panel>
-          {data.activityKnown && <Panel className="rl-today-card">
-            <section>
-              <h2>Серия</h2>
-              <p className="rl-today-streak"><strong>{data.streak}</strong> <span>{russianCount(data.streak, ['день', 'дня', 'дней']).split(' ')[1]}</span></p>
-              <Constellation days={data.weekdays} />
-            </section>
-          </Panel>}
-          <Panel className="rl-today-card">
-            <section className="rl-today-altitude">
-              <h2>{data.allRetained ? 'Формы всех глав закреплены' : 'Мой путь'}</h2>
-              <div className="rl-today-altitude-body">
-                <div className="rl-today-meter" aria-hidden="true">
-                  <span style={{ height: `${(altitudeShare(data.completed, data.chapterTotal) * 100).toFixed(1)}%` }} />
-                </div>
-                <div>
-                  <p>Пройдено ситуаций <strong>{data.practiced}</strong></p>
-                  <p>Самостоятельных проверок пройдено <strong>{data.independent}</strong></p>
-                  <p>Закреплено глав <strong>{data.completed}</strong></p>
-                  <p className="rl-today-goal">После повторной проверки через сутки</p>
-                  <p>Фраз без подсказок <strong>{data.phrases}</strong></p>
-                  {!firstLesson && <Button onClick={() => navigate('course')}>Весь путь <ArrowRight size={15} aria-hidden="true" /></Button>}
-                </div>
-              </div>
-            </section>
-          </Panel>
-          <WordChips words={words} />
-        </aside>
+      </>}
+      {retryReview && <p role="status">Не удалось загрузить повторение. <button className="rl-day-link"
+        onClick={retryReview}>Попробовать ещё раз</button></p>}
+      {backupReminder && <button className="rl-day-link" onClick={() => navigate('progress')}>Сделать резервную копию прогресса</button>}
+    </div>
+    <aside aria-label="Учебный прогресс">
+      {(samples.length > 0 || data.phrases > 0) && <div className="rl-day-card">
+        <h2 className="rl-day-label">{data.phrases ? 'Уже умеешь сказать' : 'Послушай и повтори'}</h2>
+        {data.phrases > 0 && <p className="rl-day-count">{russianCount(data.phrases, ['фраза', 'фразы', 'фраз'])}</p>}
+        {data.phrases > 0 && !data.samples.length && samples.length > 0 && <p>Попробуй ещё</p>}
+        <ul>{samples.slice(0, 2).map(({ ro, ru }, i) => <li className="rl-day-phrase" key={i}>
+          <SayButton text={ro} label={'Послушать «' + ro + '»'} />
+          <span><span lang="ro">{ro}</span><small>{ru}</small></span>
+        </li>)}</ul>
+      </div>}
+      <div className="rl-day-card">
+        <h2 className="rl-day-label">{data.streak > 1 && data.activityKnown
+          ? russianCount(data.streak, ['день', 'дня', 'дней']) + ' подряд' : 'На этой неделе'}</h2>
+        <div className="rl-day-week">{data.weekdays.map(day => <span key={day.date}
+          aria-current={day.current ? 'date' : undefined} data-active={day.active}>
+          <Star aria-hidden="true" />{day.label}
+          {day.active && <span className="rl-ds-visually-hidden"> — день занятий</span>}
+        </span>)}</div>
+        {!awaitingResults && elapsed > 0 && <p role="status">Сегодня {minutesLabel(elapsed)}
+          {elapsed >= minutes && ' · План выполнен'}</p>}
+        <div className="rl-day-goal">
+          <span>{minutesLabel(minutes)} в день · {route === 'fast' ? 'Быстрый путь' : 'Весь курс'}</span>
+          {save && <button className="rl-day-link" onClick={() => {
+            setChoice({ minutes, route });
+            setEditing(true);
+          }}>Изменить</button>}
+        </div>
       </div>
-    </section>
-  );
+    </aside>
+    {save && editing && <dialog onClose={() => setEditing(false)} ref={settings} className="rl-day-modal" aria-labelledby="rl-day-settings">
+      <h2 id="rl-day-settings">Сколько минут в день?</h2>
+      <div role="group" aria-label="Минут в день">{DAILY_MINUTES.map(value =>
+        <button key={value} aria-pressed={choice.minutes === value}
+          onClick={() => setChoice({ ...choice, minutes: value })}>{value}</button>)}</div>
+      <div role="group" aria-label="Порядок уроков">{(['fast', 'full'] as const).map(value =>
+        <button key={value} aria-pressed={choice.route === value}
+          onClick={() => setChoice({ ...choice, route: value })}>{value === 'fast' ? 'Быстрый путь' : 'Весь курс'}</button>)}</div>
+      <p>{choice.route === 'fast' ? 'Сначала 41 урок для разговора, потом остальные.' : 'Все уроки идут по порядку.'}</p>
+      <button className="rl-day-primary" onClick={() => {
+        settings.current?.close();
+        if (choice.minutes !== minutes || choice.route !== route) save(choice);
+      }}>Сохранить</button>
+      <button className="rl-day-link" onClick={() => settings.current?.close()}>Отмена</button>
+    </dialog>}
+    {quick && <QuickReview source={quick} close={() => setQuick(undefined)} />}
+  </section>;
 }
 
 function scheduleTodayReview(nextDue: number, update: () => void) {
@@ -249,13 +186,19 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
 
   const loaded = ready && result?.snapshot === snapshot && result.scope === accountScope
     && result.retry === retry ? result.data : undefined;
+  const skipKey = 'romlang-today-skipped:' + (accountScope ?? 'guest');
   const data = useMemo(() => {
     if (!loaded || !('content' in loaded)) return;
+    let skipped = new Set<string>();
+    try {
+      skipped = new Set(readingStorage()?.getItem(skipKey)?.split(','));
+    } catch { /* Storage is optional. */ }
     return todayViewData({
+      skipped,
       content: loaded.content, snapshot, now, pendingEventIds,
       daily: derived ? { derived, watermark: watermark ?? null } : undefined,
     });
-  }, [loaded, snapshot, now, derived, watermark, pendingEventIds]);
+  }, [loaded, snapshot, now, derived, watermark, pendingEventIds, skipKey]);
   const [lastBackup, setLastBackup] = useState<number | null | undefined>(undefined);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the per-browser backup date after hydration so the server render matches.
   useEffect(() => setLastBackup(readLastBackup(browserLocalStorage(), accountScope)), [accountScope]);
@@ -267,30 +210,25 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
     setNow(new Date());
     setReviewRefresh(value => value + 1);
   }), [nextReviewDue, loaded]);
-  // The words of the day are decoration: loaded after the plan, silently absent on failure.
-  const content = loaded && 'content' in loaded ? loaded.content : undefined;
-  const vocabularyIds = useMemo(() => {
-    const id = content?.continuation?.chapter.id;
-    return content && id ? vocabularySourceIds(content.projection, id) : [];
-  }, [content]);
-  const [vocabulary, setVocabulary] = useState<{ ids: string; words: readonly VocabularyWord[] }>();
-  const vocabularyKey = vocabularyIds.join();
-  useEffect(() => {
-    if (!vocabularyKey) return;
-    let current = true;
-    void loadVocabulary(vocabularyKey.split(',')).then(words => { if (current) setVocabulary({ ids: vocabularyKey, words }); });
-    return () => { current = false; };
-  }, [vocabularyKey]);
   if (data && loaded && 'content' in loaded) {
-    return <TodayPageContent data={data} navigate={navigate} retryReview={loaded.retryReview} backupReminder={backupReminder}
-      mission={<MissionCard projection={loaded.content.projection} snapshot={snapshot} accountScope={accountScope} date={data.date}/>}
-      vocabulary={vocabulary?.ids === vocabularyKey ? vocabulary.words : undefined} />;
+    return <TodayPageContent key={accountScope ?? 'guest'} data={data} navigate={navigate}
+      retryReview={loaded.retryReview} backupReminder={backupReminder}
+      source={{ plan: data.speaking, index: loaded.content.index, snapshot }}
+      save={({ minutes, route }) => learning.send('preference', { ...snapshot.preferences, dailyMinutes: minutes, route })}
+      skip={id => {
+        try {
+          const storage = readingStorage();
+          const skipped = new Set(storage?.getItem(skipKey)?.split(','));
+          skipped.add(id);
+          storage?.setItem(skipKey, [...skipped].join(','));
+        } catch { /* The lesson still opens when storage is disabled. */ }
+      }} />;
   }
 
   return (
-    <section className="rl-ds rl-today" aria-labelledby="rl-today-title">
-      <header className="rl-today-heading"><h1 id="rl-today-title">Сегодня</h1></header>
-      {loaded && 'error' in loaded ? <Panel className="rl-today-next">
+    <section className="rl-ds rl-day-loading" aria-labelledby="rl-today-title">
+      <header className="rl-day-heading"><h1 id="rl-today-title">Сегодня</h1></header>
+      {loaded && 'error' in loaded ? <Panel className="rl-day-card">
         <p role="alert">{loaded.error instanceof ContentLoadError && loaded.error.kind === 'network'
           ? 'Не удалось загрузить материалы. Проверь подключение.'
           : 'Не удалось загрузить материалы курса.'}</p>

@@ -5,6 +5,10 @@ import {dirname, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
 import editions from '../content/deep/editions.json' with {type: 'json'};
+import A1 from '../content/presentation/A1.json' with {type: 'json'};
+import A2 from '../content/presentation/A2.json' with {type: 'json'};
+import B1 from '../content/presentation/B1.json' with {type: 'json'};
+import B2 from '../content/presentation/B2.json' with {type: 'json'};
 import phraseMissions from '../content/phrase-missions.json' with {type: 'json'};
 import courseLanguageIndex from '../content/course-language-index.json' with {type: 'json'};
 import {
@@ -195,6 +199,18 @@ function routeProjection(path) {
   };
 }
 
+/** @type {Record<string, Record<string, unknown>>} */
+const presentations = {A1, A2, B1, B2};
+
+export function chapterPresentation({level, exercises}, byLevel = presentations) {
+  const variants = byLevel[level];
+  if (!variants) return {};
+  const entries = exercises
+    .filter(({id, mode}) => mode === 'practice' && Object.hasOwn(variants, id))
+    .map(({id}) => [id, variants[id]]);
+  return entries.length ? {presentation: Object.fromEntries(entries)} : {};
+}
+
 export function buildContentBundles(out) {
   const items = new Map();
   const exerciseBundles = new Map();
@@ -215,6 +231,7 @@ export function buildContentBundles(out) {
     const subset = group => Object.fromEntries(keys.filter(key => group[key]).map(key => [key, group[key]]));
     add('deep', chapter.id, {
       chapter,
+      ...chapterPresentation(chapter),
       mission: phraseMissions[chapter.id],
       editions: keys.length ? {exercises: subset(editions.exercises), productive: subset(editions.productive)} : undefined,
       sources: Object.fromEntries(chapter.sourceIds.map(id => [id, deepSources[id]])),

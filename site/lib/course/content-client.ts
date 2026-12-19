@@ -6,6 +6,7 @@ import type { deepSources } from './deep.ts';
 import type { DeepChapter, StudyLevel } from './deep-types.ts';
 import type { EndingCard, EndingGroup } from './ending-cards.ts';
 import type { ExamPaper, ExamProfile } from './exam-types.ts';
+import type { Presentation } from './lesson-steps.ts';
 import type { RomanianGlossaryEntry } from './romanian-glossary.ts';
 import type { LessonTeaching, MissionTeaching } from './support.ts';
 import type { TextbookIndexEntry } from './textbook.ts';
@@ -21,6 +22,7 @@ type ChapterBundle = {
   mission?: import('./life-missions.ts').Mission;
   editions?: import('./editions.ts').ChapterEditions;
   chapter: DeepChapter;
+  presentation?: Record<string, Presentation>;
   sources: typeof deepSources;
   visuals: TheoryVisual[];
   coverage: Record<string, CoverageLink>;

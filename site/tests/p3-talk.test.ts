@@ -1,0 +1,84 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  chooseDialogue, dialogueCompleted, dialogueStep, dialogueTurns, missingLine,
+  resumeStep, talkPrompt, type Dialogue,
+} from '../lib/course/dialogues.ts';
+import { dialoguePayload } from '../lib/course/dialogue-ids.ts';
+import type { Snapshot, DialoguePayload } from '../lib/course/types.ts';
+import { talkResources } from '../lib/course/talk-resources.ts';
+
+const first: Dialogue = {
+  id: 'D.A1.03.1', chapterId: 'G.A1.03', title: 'В кафе', scene: 'Закажи чай.',
+  you: 'Гость', partner: { name: 'Официант', role: 'официант' },
+  checks: [{ ru: 'Гость хочет чай.', ok: true }, { ru: 'Гость хочет кофе.', ok: false }],
+  lines: [
+    { who: 'Гость', ro: 'Bună ziua!', ru: 'Добрый день!' },
+    { who: 'Официант', ro: 'Ce doriți?', ru: 'Что желаете?' },
+    { who: 'Гость', ro: 'Un ceai, vă rog.', ru: 'Чай, пожалуйста.' },
+    { who: 'Официант', ro: 'Imediat!', ru: 'Сейчас!' },
+  ],
+};
+const second = { ...first, id: 'D.A1.03.2' };
+const topic = { ...first, chapterId: 'T.FAMILY', id: 'D.T.FAMILY.1' };
+const old = {} as Snapshot;
+function saved(d: Dialogue, step: DialoguePayload['step'], ok = true) {
+  const payload = dialoguePayload({ dialogueId: d.id, chapterId: d.chapterId, step, ok });
+  return { ...old, dialogues: { [d.id]: { ...payload, at: '2026-01-01T10:00:00Z' } } };
+}
+
+test('старый снимок и пустой пакет не дают ложного прогресса', () => {
+  assert.equal(dialogueStep(old, first.id), 0);
+  assert.equal(dialogueCompleted(old, first.chapterId), false);
+  assert.equal(resumeStep(old, first.id), 1);
+  assert.equal(chooseDialogue(old, []), undefined);
+  assert.equal(chooseDialogue(old, [first], 'unknown'), undefined);
+});
+
+test('после успеха продолжаем со следующего шага, после повтора остаёмся на том же', () => {
+  assert.equal(resumeStep(saved(first, 1), first.id), 2);
+  assert.equal(resumeStep(saved(first, 3), first.id), 4);
+  assert.equal(resumeStep(saved(first, 4, false), first.id), 4);
+  assert.equal(dialogueCompleted(saved(first, 4, false), first.chapterId), false);
+  assert.equal(dialogueCompleted(saved(first, 4), first.chapterId), true);
+  assert.equal(resumeStep(saved(first, 4), first.id), 1);
+});
+
+test('адреса урока, отдельной сцены и темы выбирают нужный разговор', () => {
+  const all = [first, second, topic];
+  assert.equal(chooseDialogue(saved(second, 2), all, first.chapterId), second);
+  assert.equal(chooseDialogue(saved(first, 4), all, first.chapterId), second);
+  assert.equal(chooseDialogue(saved(first, 4), all, first.id), first);
+  assert.equal(chooseDialogue(saved(first, 4), all), topic);
+  assert.equal(chooseDialogue(old, all, topic.chapterId), topic);
+  assert.equal(dialogueCompleted(saved(topic, 4), topic.chapterId), true);
+});
+
+test('повторяем все реплики, отвечаем только за себя, включая первую реплику', () => {
+  assert.deepEqual(dialogueTurns(first, 2), [0, 1, 2, 3]);
+  assert.deepEqual(dialogueTurns(first, 3), [0, 2]);
+  assert.deepEqual(dialogueTurns(first, 4), [0, 2]);
+  const gap = missingLine(first)!;
+  assert.equal(gap.at, 2);
+  assert.equal(gap.choices.filter(s => s === gap.answer).length, 1);
+  assert.equal(missingLine({ ...first, lines: first.lines.slice(0, 2) }), undefined);
+});
+
+test('текст для вставки содержит только учебные данные, уровень темы берётся из урока', () => {
+  const prompt = talkPrompt({ ...first, privateNote: 'исключить' } as Dialogue);
+  for (const text of ['A1', first.scene, first.you, first.partner.role, 'doriți', 'Gata!']) {
+    assert.ok(prompt.includes(text));
+  }
+  assert.doesNotMatch(prompt, /исключить|D\.A1|https?:/);
+  assert.match(talkPrompt(topic, 'A2'), /A2/);
+});
+
+test('20 разных ссылок и 15 минут на каждое задание', () => {
+  assert.equal(talkResources.length, 20);
+  assert.equal(new Set(talkResources.map(row => row[1])).size, 20);
+  for (const [, url, access, , task] of talkResources) {
+    assert.equal(new URL(url).protocol, 'https:');
+    assert.match(access, /^[AB][12]/);
+    assert.equal([...task.matchAll(/(\d+) —/g)].reduce((sum, match) => sum + Number(match[1]), 0), 15);
+  }
+});

@@ -1,3 +1,7 @@
+import {courseSpeech, lessonExampleSpeech} from './audio-manifest.ts';
+import {exercisePresentation} from './exercise-presentation.ts';
+import {gapWord} from './gap-word.ts';
+import {isOptionalChapter} from './learner-path.ts';
 import {normalizeForAnswerKey} from './deep-grading.ts';
 import {nextStudyReview, retentionAccess} from './deep-progress.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
@@ -37,4 +41,67 @@ export function lessonDetail(item: DeepExercise, reason: string) {
   const full = item.explanation.trim();
   const rest = full.startsWith(reason) ? full.slice(reason.length).trim() : full;
   return rest || (item.hint && item.hint !== reason ? 'Как проверить себя · ' + item.hint : '');
+}
+
+export function lessonSpeech(item: DeepExercise, canonical: string, say?: string) {
+  if (say) return courseSpeech(say);
+  if (!canonical || /\p{Script=Cyrillic}/u.test(canonical)) return item.audio && courseSpeech(item.audio);
+  const word = gapWord(item.prompt, canonical);
+  const task = exercisePresentation(item).task;
+  if (item.kind === 'gap' && task.match(/_{2,}/gu)?.length === 1
+      && (word || !/\p{L}__|__\p{L}/u.test(task))) {
+    const phrase = courseSpeech(task.replace(/_{2,}/u, () => canonical));
+    if (phrase) return phrase;
+  }
+  return lessonExampleSpeech(word ?? canonical);
+}
+
+export function lessonNext(chapter: DeepChapter, nextId?: string) {
+  if (!isOptionalChapter(chapter.id) && ['A0', 'A1', 'A2'].includes(chapter.level)) {
+    return {page: 'talk', id: chapter.id, label: 'Разговор · 2 мин'};
+  }
+  return nextId ? {page: 'learn', id: nextId, label: 'Следующий урок'}
+    : {page: 'check', id: chapter.id, label: 'Проверить себя'};
+}
+
+export function lessonHighlights(chapter: DeepChapter) {
+  const spoken = new Set<string>();
+  const examples = chapter.examples.filter(({ro}) => {
+    const speech = lessonExampleSpeech(ro);
+    if (!speech || spoken.has(speech)) return false;
+    spoken.add(speech);
+    return true;
+  });
+  // In a conversation prefer lines the learner actually says.
+  if (chapter.profile === 'phrase') {
+    const practice = chapter.exercises.filter(item => item.mode === 'practice');
+    const preferred = ['T3', 'T6', 'T7'].flatMap(template => {
+      const match = practice.find(item => item.template === template
+        && examples.some(example => example.ro === item.answers[0]));
+      return match ? [match.answers[0]] : [];
+    });
+    const order = [...preferred, ...practice.flatMap(item => item.answers)];
+    const rank = (ro: string) => order.includes(ro) ? order.indexOf(ro) : order.length;
+    examples.sort((a, b) => rank(a.ro) - rank(b.ro));
+  }
+  return examples.slice(0, 3);
+}
+
+const outcomes: Record<string, string> = {
+  'G.A0.09': 'поздороваешься и поблагодаришь',
+  'G.A0.10': 'попросишь повторить',
+  'G.A0.11': 'ответишь на кассе',
+  'G.A0.12': 'спросишь цену и поймёшь сумму',
+  'G.A0.13': 'ответишь курьеру у домофона',
+  'G.A0.14': 'представишься соседу',
+  'G.A0.15': 'уточнишь, где остановка',
+  'G.A0.16': 'закажешь напиток',
+  'G.A0.17': 'договоришься о встрече',
+  'G.A0.18': 'объяснишь, что болит',
+  'G.A0.19': 'напишешь администратору дома',
+  'G.A0.20': 'попросишь прислать сообщение',
+};
+
+export function lessonOutcome(chapter: DeepChapter) {
+  return 'Теперь ты ' + (outcomes[chapter.id] ?? 'можешь сказать это по-румынски');
 }

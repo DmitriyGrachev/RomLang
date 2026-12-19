@@ -1,3 +1,4 @@
+import {LessonWords, type LessonTap} from './lesson-help.tsx';
 import {textbookAnchor} from '../../lib/course/textbook.ts';
 import {lessonExampleSpeech} from '../../lib/course/audio-manifest.ts';
 import {tableRowSpeech} from '../../lib/course/brief-speech.ts';
@@ -12,13 +13,13 @@ import {RomanianText} from '../ds/RomanianText.tsx';
 import {SayButton} from '../ds/SayButton.tsx';
 import {pageHref} from '../shell/routing.ts';
 
-export function LessonExample({example, explain}: {example: Pick<DeepExample, 'ro' | 'ru'> & {why?: string}; explain?: boolean}) {
+export function LessonExample({example, explain, tap}: {tap?: LessonTap; example: Pick<DeepExample, 'ro' | 'ru'> & {why?: string}; explain?: boolean}) {
   const spoken = lessonExampleSpeech(example.ro);
   return (
     <div className="rl-lesson-example">
       <div className="rl-lesson-phrase">
         {spoken && <SayButton text={spoken} />}
-        <RomanianText>{example.ro}</RomanianText>
+        <RomanianText>{tap ? <LessonWords {...tap} text={example.ro} /> : example.ro}</RomanianText>
       </div>
       <p>{example.ru}</p>
       {explain && <p>{example.why}</p>}
@@ -27,7 +28,7 @@ export function LessonExample({example, explain}: {example: Pick<DeepExample, 'r
 }
 
 /** Экран короткой теории: одна мысль и примеры со звуком. В режиме чтения заголовок меньше. */
-export function LessonBrief({screen, nested}: {screen: BriefScreen; nested?: boolean}) {
+export function LessonBrief({screen, nested, tap}: {tap?: LessonTap; screen: BriefScreen; nested?: boolean}) {
   const {title, text, lines, table, mistakes} = screen;
   const Heading = nested ? 'h5' : 'h2';
   return <>
@@ -48,7 +49,7 @@ export function LessonBrief({screen, nested}: {screen: BriefScreen; nested?: boo
       </table>
     </div>}
     {lines && <div className="rl-lesson-examples">
-      {lines.map(({note, ...line}, index) => <LessonExample key={index} example={{...line, why: note}} explain={Boolean(note)} />)}
+      {lines.map(({note, ...line}, index) => <LessonExample tap={tap} key={index} example={{...line, why: note}} explain={Boolean(note)} />)}
     </div>}
     {text?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
     {mistakes?.map(({wrong, right, why}, index) => <div key={index}>
@@ -85,7 +86,8 @@ function anchor(key: string) {
   return {id: textbookAnchor(key), tabIndex: -1};
 }
 
-export function LessonArticle({chapter, visuals, sources, chapterTitles, navigate}: {
+export function LessonArticle({chapter, visuals, sources, chapterTitles, navigate, tap}: {
+  tap?: LessonTap;
   chapter: DeepChapter;
   visuals: readonly TheoryVisual[];
   sources: Awaited<ReturnType<typeof loadChapter>>['sources'];
@@ -112,7 +114,7 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
       <p>{chapter.summary}</p>
       <ReadingContents items={[
         ...(chapter.brief ? [{key: 'brief', title: 'Коротко'}] : []),
-        {key: 'goals', title: 'О теме и учебных целях'},
+        {key: 'goals', title: 'Чему ты научишься'},
         ...sections, ...forms,
         {key: 'examples', title: 'Примеры с объяснением'},
         {key: 'comparison', title: 'Сравните смысл'},
@@ -126,10 +128,10 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
       ]} />
       {chapter.brief && <section>
         <h4 {...anchor('brief')}>Коротко</h4>
-        {chapter.brief.map((screen, index) => <LessonBrief key={index} screen={screen} nested />)}
+        {chapter.brief.map((screen, index) => <LessonBrief tap={tap} key={index} screen={screen} nested />)}
       </section>}
       <section>
-        <h4 {...anchor('goals')}>О теме и учебных целях</h4>
+        <h4 {...anchor('goals')}>Чему ты научишься</h4>
         <ul>{chapter.objectives.map(objective => <li key={objective.id}>{objective.label}</li>)}</ul>
         {chapter.prerequisites.length > 0 && <>
           <h5>Подготовка</h5>
@@ -158,13 +160,13 @@ export function LessonArticle({chapter, visuals, sources, chapterTitles, navigat
       </section>)}
       <section>
         <h4 {...anchor('examples')}>Примеры с объяснением</h4>
-        {chapter.examples.map((example, index) => <LessonExample key={index} example={example} explain />)}
+        {chapter.examples.map((example, index) => <LessonExample tap={tap} key={index} example={example} explain />)}
       </section>
       <section>
         <h4 {...anchor('comparison')}>Сравните смысл</h4>
         {chapter.contrasts.map(({left, right, why}, index) => <div key={index}>
-          <LessonExample example={left} />
-          <LessonExample example={right} />
+          <LessonExample tap={tap} example={left} />
+          <LessonExample tap={tap} example={right} />
           <p>{why}</p>
         </div>)}
       </section>

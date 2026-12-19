@@ -9,12 +9,18 @@ import type {LearningEvent} from './types.ts';
 type Section = DeepChapter['sections'][number];
 type LessonExercise = DeepExercise & {tokens?: readonly string[]; audio?: string; choicesInRomanian?: boolean};
 
+export type Presentation = {ask?: string} & (
+  | {as: 'choice'; options: string[]}
+  | {as: 'listen'; say: string; options?: string[]}
+  | {as: 'tiles'; tokens: string[]; extra?: string[]}
+);
+
 export type LessonStep =
   | {kind: 'theory'; id: string; section: Section; paragraphs: string[]; examples: DeepExample[];
       /** Есть у глав с короткой теорией. Пустой список — шаг скрыт, но место в уроке сохранено. */
       brief?: BriefScreen[];
       rows: {form: DeepChapter['forms'][number]; cells: string[]}[]}
-  | {kind: 'practice'; id: string; exercise: LessonExercise; sectionKey?: Section['key']; choices?: string[]; repair: boolean};
+  | {kind: 'practice'; id: string; exercise: LessonExercise; sectionKey?: Section['key']; choices?: string[]; presentation?: Presentation; repair: boolean};
 
 type TheoryCard = Extract<LessonStep, {kind: 'theory'}>;
 type TheoryScreen = Pick<TheoryCard, 'paragraphs' | 'rows' | 'examples'>;
@@ -141,7 +147,8 @@ function phraseSteps(chapter: DeepChapter, items: DeepExercise[], makePractice: 
   ]);
 }
 
-export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEvidence[], coverage: Record<string, CoverageLink> = {}, choiceSeed = history.length): LessonStep[] {
+export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEvidence[], coverage: Record<string, CoverageLink> = {}, choiceSeed = history.length,
+  presentation?: Readonly<Record<string, Presentation>>): LessonStep[] {
   const authored = chapter.exercises.filter(item => item.mode === 'practice');
   // Saved checkpoints use positions. Keep the existing batches (including
   // earlier interleaved revisions) and put subsequent additions after them.
@@ -151,10 +158,16 @@ export function buildLessonSteps(chapter: DeepChapter, history: readonly StudyEv
     return (item.practiceRevision ?? 1) > 1 && entry && 'base' in entry && entry.base === null;
   });
   const boundary = firstAddition > 0 ? firstAddition : authored.length;
-  const makePractice = (exercise: DeepExercise): LessonStep => ({
-    kind: 'practice', id: exercise.id, exercise, repair: false,
-    choices: exercise.choices && orderedOptions(exercise.choices, `${exercise.id}:${choiceSeed}`),
-  });
+  const makePractice = (exercise: DeepExercise): LessonStep => {
+    const view = chapter.level !== 'A0' && !exercise.audio && !exercise.tokens && !exercise.choices
+      && exercise.kind !== 'explain' ? presentation?.[exercise.id] : undefined;
+    const options = exercise.choices ?? (view?.as !== 'tiles' ? view?.options : undefined);
+    return {
+      kind: 'practice', id: exercise.id, exercise, repair: false,
+      choices: options && orderedOptions(options, `${exercise.id}:${choiceSeed}`),
+      ...(view && {presentation: view}),
+    };
+  };
   if ('profile' in chapter && chapter.profile === 'phrase') return phraseSteps(chapter, authored, makePractice);
   const batches = practiceBatches(authored.slice(0, boundary), chapter.sections.length - 1);
   const links = chapter.objectives.map(objective => coverage[objective.id]).filter(link => link !== undefined);

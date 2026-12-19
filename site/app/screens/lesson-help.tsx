@@ -1,3 +1,10 @@
+import {useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
+import {createPortal} from 'react-dom';
+import {Volume2, VolumeX} from 'lucide-react';
+import {useRomanianVoice} from '../../lib/course/lesson-sound.ts';
+import {useLessonSound} from './lesson-audio.tsx';
+import type {WordTap} from '../ds/WordTap.tsx';
+import type {ComponentProps} from 'react';
 import {loadSearch} from '../../lib/course/content-client.ts';
 import type {DeepExercise} from '../../lib/course/deep-types.ts';
 import {createGlossaryMatcher} from '../../lib/course/glossary-match.ts';
@@ -6,9 +13,25 @@ import type {WordEntry} from '../../lib/course/types.ts';
 import {lookupLexiconGrammar} from '../../lib/course/word-lookup.ts';
 import {RomanianText} from '../ds/RomanianText.tsx';
 
-export function LessonPrompt({text}: {text: string}) {
+export type LessonTap = Omit<ComponentProps<typeof WordTap>, 'text'>;
+
+// The dictionary also uses loadLessonLanguage. Load its interactive UI after hydration
+// so rendering a lesson never depends on the popup chunk or its styles.
+export function LessonWords(props: ComponentProps<typeof WordTap>) {
+  const [Tap, setTap] = useState<typeof WordTap>();
+  useEffect(() => {
+    let current = true;
+    void import('../ds/WordTap.tsx').then(({WordTap}) => {
+      if (current) setTap(() => WordTap);
+    }, () => { /* Keep the original text available offline. */ });
+    return () => { current = false; };
+  }, []);
+  return Tap ? <Tap {...props} /> : <>{props.text}</>;
+}
+
+export function LessonPrompt({text, tap}: {text: string; tap?: LessonTap}) {
   const parts = text.split(/([\p{Script=Latin}\p{M}][^\p{Script=Cyrillic}\n]*)/gu);
-  return <>{parts.map((part, index) => index % 2 ? <RomanianText key={index}>{part}</RomanianText> : part)}</>;
+  return <>{parts.map((part, index) => index % 2 ? <RomanianText key={index}>{tap ? <LessonWords {...tap} text={part} /> : part}</RomanianText> : part)}</>;
 }
 
 type Matcher = ReturnType<typeof createGlossaryMatcher>;
@@ -60,4 +83,33 @@ export function LessonLanguageHelp({help, dictionary, exercise}: {
       })}
     </dl>}
   </div>;
+}
+
+/** Keep the shared shell's focus handling, shortcut scope and progress bar. */
+export function LessonControls({children, onVoice, feedbackRef}: {
+  children: ReactNode;
+  onVoice: (available: boolean) => void;
+  feedbackRef: {current: ReturnType<typeof useLessonSound>['feedback'] | null};
+}) {
+  const marker = useRef<HTMLSpanElement>(null);
+  const [header, setHeader] = useState<HTMLElement | null>(null);
+  const voice = useRomanianVoice();
+  const {enabled, toggle, feedback} = useLessonSound();
+  useLayoutEffect(() => {
+    const top = marker.current?.closest('.rl-ds-lesson-grid')?.querySelector<HTMLElement>('.rl-ds-lesson-top');
+    if (top) setHeader(top);
+  }, []);
+  useLayoutEffect(() => { onVoice(voice); }, [onVoice, voice]);
+  useLayoutEffect(() => {
+    feedbackRef.current = feedback;
+    return () => { feedbackRef.current = null; };
+  }, [feedbackRef, feedback]);
+  const Icon = enabled ? Volume2 : VolumeX;
+  const controls = <>
+    {children}
+    <button type="button" className="rl-lesson-sound" aria-label="Звук" aria-pressed={enabled} onClick={toggle}>
+      <Icon aria-hidden="true" size={20} /><span>Звук</span>
+    </button>
+  </>;
+  return <><span hidden ref={marker} />{header ? createPortal(controls, header) : controls}</>;
 }

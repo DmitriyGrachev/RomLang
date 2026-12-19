@@ -25,3 +25,17 @@ export function pathPrerequisites(chapter: Chapter & {prerequisites: string[]}, 
   if (chapter.id === 'G.A1.25' && chapter.id === firstId) return [];
   return chapter.prerequisites.filter(id => !isOptionalChapter(id));
 }
+
+export type SpeakingRoute = 'fast' | 'full';
+
+export function preferredRoute(preferences?: {route?: unknown; minutes?: unknown}): SpeakingRoute {
+  return preferences?.route === 'full' ? 'full' : 'fast';
+}
+
+/** Navigation in an already ordered route. Extra chapters remain accessible separately. */
+export function lessonNeighbours(ids: readonly string[], chapterId: string) {
+  const required = ids.filter(id => !isOptionalChapter(id));
+  const index = required.indexOf(chapterId);
+  if (index < 0) return undefined;
+  return {previous: required[index - 1], next: required[index + 1], position: index + 1, total: required.length};
+}
