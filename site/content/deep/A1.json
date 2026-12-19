@@ -762,6 +762,20 @@
         ],
         "explanation": "Eu sunt Victor означает «Я Виктор». Слово eu указывает, что Виктор говорит о себе. В пропуске нужна форма sunt, которая связывает местоимение с именем.",
         "hint": "Виктор сам называет своё имя. Найдите форму для одного говорящего."
+      },
+      {
+        "id": "G.A1.01.control.club",
+        "objectiveId": "G.A1.01.o1",
+        "familyId": "G.A1.01.control.club",
+        "mode": "control",
+        "kind": "gap",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Спроси друзей, здесь ли они. Voi ___ aici?",
+        "answers": [
+          "sunteți"
+        ],
+        "explanation": "Ты обращаешься к нескольким друзьям, поэтому после voi нужна форма sunteți. Вопрос Voi sunteți aici? означает «Вы здесь?».",
+        "hint": "Ты обращаешься сразу к нескольким друзьям."
       }
     ],
     "writing": {
@@ -2060,6 +2074,20 @@
         ],
         "explanation": "Для noi нужна форма avem. Noi avem douăzeci de ani значит «Нам двадцать лет». Слово noi включает говорящего и других людей, а сочетание douăzeci de ani полностью выражает возраст.",
         "hint": "Посмотрите, от чьего имени написана строка. Число лет уже есть и не влияет на выбор глагола."
+      },
+      {
+        "id": "G.A1.02.control.bilete",
+        "objectiveId": "G.A1.02.o1",
+        "familyId": "G.A1.02.control.bilete",
+        "mode": "control",
+        "kind": "gap",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Уточни у друга, есть ли у него билеты. Tu ___ bilete?",
+        "answers": [
+          "ai"
+        ],
+        "explanation": "В вопросе Tu ai bilete? форма ai соответствует местоимению tu. Так ты спрашиваешь друга о билетах.",
+        "hint": "Собеседник один, вы на «ты»."
       }
     ],
     "writing": {
@@ -5756,6 +5784,41 @@
         ],
         "explanation": "Перед scaune ставим două, поскольку средний род во множественном использует ту же форму «два», что и женский. Само слово scaune в условии уже дано.",
         "hint": "Вспомните вторую половину пары с un scaun. Напишите только слово количества."
+      },
+      {
+        "id": "G.A1.04.control.hotel",
+        "objectiveId": "G.A1.04.o3",
+        "familyId": "G.A1.04.control.hotel",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "В списке значится un hotel. Как по-румынски «две гостиницы»?",
+        "answers": [
+          "două hoteluri"
+        ],
+        "explanation": "Слово hotel среднего рода. Об одной гостинице говорят un hotel, а о двух — două hoteluri.",
+        "hint": "При счёте двух предметов среднего рода вспомни женскую форму числительного."
+      },
+      {
+        "id": "G.A1.04.retention.telefon-rezerva",
+        "objectiveId": "G.A1.04.o3",
+        "familyId": "G.A1.04.retention.telefon-rezerva",
+        "mode": "retention",
+        "kind": "choice",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Один телефон — un telefon, два — două telefoane. Определи род.",
+        "choices": [
+          "masculin",
+          "neutru",
+          "feminin"
+        ],
+        "choicesInRomanian": true,
+        "answers": [
+          "neutru"
+        ],
+        "explanation": "Перед telefon стоит un, а перед telefoane стоит două. Такая смена при счёте характерна для среднего рода.",
+        "hint": "Сравни слова перед названием товара."
       }
     ],
     "writing": {
@@ -9997,6 +10060,20 @@
         ],
         "explanation": "Средний род во множественном числе требует формы прилагательного как для женского множественного. Два места — două locuri, а признак «свободные» передаёт libere.",
         "hint": "Посмотрите, на какой род указывает числительное при двух местах."
+      },
+      {
+        "id": "G.A1.07.retention.verde",
+        "objectiveId": "G.A1.07.o2",
+        "familyId": "G.A1.07.retention.verde",
+        "mode": "retention",
+        "kind": "gap",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Замени цвет на зелёный. O carte albă → o carte ___.",
+        "answers": [
+          "verde"
+        ],
+        "explanation": "Форма verde подходит и к книге, и к карандашу. В единственном числе этот цвет по родам не меняется.",
+        "hint": "Вспомни цвет с одной формой для обоих родов."
       }
     ],
     "writing": {
@@ -30021,6 +30098,20 @@
         ],
         "explanation": "В прошедшем времени причастие scris остаётся неизменным. На нескольких участниц указывает ele, поэтому перед причастием нужна форма третьего лица множественного числа au.",
         "hint": "Ориентируйтесь на тех, кто писал, а не на количество открыток."
+      },
+      {
+        "id": "G.A1.21.control.bilet",
+        "objectiveId": "G.A1.21.o2",
+        "familyId": "G.A1.21.control.bilet",
+        "mode": "control",
+        "kind": "gap",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Мы взяли билет. Поставь a lua. Ieri am ___ un bilet.",
+        "answers": [
+          "luat"
+        ],
+        "explanation": "В am luat причастие luat передаёт действие. Оно одинаково для «я взял» и «мы взяли».",
+        "hint": "Вспомогательный глагол для «мы» уже стоит."
       }
     ],
     "writing": {

@@ -762,6 +762,68 @@
         ],
         "explanation": "Паул говорит о себе и называет себя eu. Ирина обращается к нему на «ты», поэтому tu в её реплике обозначает того же человека. Латиницей его имя пишется Paul.",
         "hint": "Определите, к кому обращается Ирина."
+      },
+      {
+        "id": "G.A0.01.control.mesaj-dan",
+        "objectiveId": "G.A0.01.o1",
+        "familyId": "G.A0.01.control.mesaj-dan",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши под диктовку, что есть у Дана.",
+        "audio": "Dan are o carte.",
+        "answers": [
+          "Dan are o carte."
+        ],
+        "explanation": "В Dan are o carte имя и глагол пишутся отдельно. Перед carte стоит отдельное слово o.",
+        "hint": "Отдели имя от действия."
+      },
+      {
+        "id": "G.A0.01.retention.acasa",
+        "objectiveId": "G.A0.01.o1",
+        "familyId": "G.A0.01.retention.acasa",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши на слух сообщение о том, кто дома.",
+        "audio": "Irina este acasă.",
+        "answers": [
+          "Irina este acasă."
+        ],
+        "explanation": "Irina este acasă означает «Ирина дома». Имя, глагол и указание места пишутся раздельно.",
+        "hint": "Начни с имени и передай всё сообщение."
+      },
+      {
+        "id": "G.A0.01.retention.carte-rezerva",
+        "objectiveId": "G.A0.01.o1",
+        "familyId": "G.A0.01.retention.carte-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Запиши сообщение о занятии Паула под диктовку.",
+        "audio": "Paul citește acasă.",
+        "answers": [
+          "Paul citește acasă."
+        ],
+        "explanation": "Paul citește acasă значит «Паул читает дома». Слово acasă обозначает место и пишется отдельно от глагола.",
+        "hint": "После действия ты услышишь, где оно происходит."
+      },
+      {
+        "id": "G.A0.01.retention.cine-are-rezerva",
+        "objectiveId": "G.A0.01.o2",
+        "familyId": "G.A0.01.retention.cine-are-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "У кого книга? Назови владельца по записи.",
+        "audio": "Maria are o carte.",
+        "answers": [
+          "Maria"
+        ],
+        "explanation": "В Maria are o carte имя перед are указывает, кому принадлежит книга. Здесь это Мария.",
+        "hint": "Прислушайся к имени перед глаголом."
       }
     ],
     "writing": {
@@ -1784,6 +1846,132 @@
         ],
         "explanation": "В середине фразы имя Radu и название города Țăndărei начинаются с прописных. При этом знаки у Ț и обеих ă сохраняются.",
         "hint": "Проверьте начало каждого имени собственного и все особые буквы."
+      },
+      {
+        "id": "G.A0.02.practice.sapte",
+        "objectiveId": "G.A0.02.o1",
+        "familyId": "G.A0.02.practice.sapte",
+        "mode": "practice",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "practiceRevision": 2,
+        "prompt": "Послушай число и напиши его по-румынски.",
+        "audio": "șapte",
+        "answers": [
+          "șapte"
+        ],
+        "explanation": "Șapte значит «семь». Под начальной буквой нужна запятая, иначе вместо шипящего звука получился бы свистящий.",
+        "hint": "В начале слышится звук, похожий на «ш»."
+      },
+      {
+        "id": "G.A0.02.control.tara",
+        "objectiveId": "G.A0.02.o1",
+        "familyId": "G.A0.02.control.tara",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши услышанное слово со значением «страна».",
+        "audio": "țară",
+        "answers": [
+          "țară"
+        ],
+        "explanation": "В țară начальный звук похож на «ц». В конце слышна та же гласная, что и в bună.",
+        "hint": "Прислушайся к началу и концу слова."
+      },
+      {
+        "id": "G.A0.02.control.pe-tabla",
+        "objectiveId": "G.A0.02.o1",
+        "familyId": "G.A0.02.control.pe-tabla",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "На доске написано mar. Исправь подпись к яблоку.",
+        "answers": [
+          "măr"
+        ],
+        "explanation": "Слово măr означает «яблоко». Дужка над буквой меняет звук, поэтому простая a здесь не подходит.",
+        "hint": "Над гласной нужна дужка."
+      },
+      {
+        "id": "G.A0.02.retention.salut",
+        "objectiveId": "G.A0.02.o1",
+        "familyId": "G.A0.02.retention.salut",
+        "mode": "retention",
+        "kind": "choice",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Как пишется приветствие из записи?",
+        "audio": "Bună!",
+        "choices": [
+          "Buna!",
+          "Bună!",
+          "Bunâ!"
+        ],
+        "choicesInRomanian": true,
+        "answers": [
+          "Bună!"
+        ],
+        "explanation": "В приветствии Bună! слышна та же конечная гласная, что и в слове țară. Над a нужна дужка.",
+        "hint": "Прислушайся к последней гласной."
+      },
+      {
+        "id": "G.A0.02.retention.paine-rezerva",
+        "objectiveId": "G.A0.02.o1",
+        "familyId": "G.A0.02.retention.paine-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "В пекарне попросили хлеб. Запиши название по слуху.",
+        "audio": "pâine",
+        "answers": [
+          "pâine"
+        ],
+        "explanation": "В pâine звук после p передаёт буква â. Внутри этого слова пишется именно она.",
+        "hint": "Внутри слова слышится звук, похожий на «ы»."
+      },
+      {
+        "id": "G.A0.02.control.curs",
+        "objectiveId": "G.A0.02.o2",
+        "familyId": "G.A0.02.control.curs",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши слово «страница» под диктовку.",
+        "audio": "pagină",
+        "answers": [
+          "pagină"
+        ],
+        "explanation": "Pagină значит «страница». В конце слова слышится другой гласный, чем в начале, поэтому последняя буква пишется с дужкой.",
+        "hint": "Вслушайся в гласную на конце."
+      },
+      {
+        "id": "G.A0.02.control.mesaj",
+        "objectiveId": "G.A0.02.o2",
+        "familyId": "G.A0.02.control.mesaj",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Исправь сообщение с телефона «Sunt in tara».",
+        "answers": [
+          "Sunt în țară."
+        ],
+        "explanation": "Sunt în țară значит «Я в стране». Предлог начинается с î, а у слова țară два особых знака.",
+        "hint": "После глагола в обоих словах пропали знаки."
+      },
+      {
+        "id": "G.A0.02.retention.litere-rezerva",
+        "objectiveId": "G.A0.02.o3",
+        "familyId": "G.A0.02.retention.litere-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Как пишется «спасибо»? В середине стоит t с запятой снизу.",
+        "answers": [
+          "mulțumesc"
+        ],
+        "explanation": "В mulțumesc после l пишется ț. Запятая под буквой показывает, что здесь звучит что-то похожее на «ц».",
+        "hint": "Вспомни, как звучит благодарность при покупке."
       }
     ],
     "writing": {
@@ -2856,6 +3044,194 @@
         ],
         "explanation": "В сочетании un măr слово măr означает «яблоко». Между m и r нужен звук /ə/, который в записи обозначает ă с дугой. Пишем одну букву.",
         "hint": "Слово после un обозначает фрукт. Проверьте, какая форма верхнего знака нужна в его середине."
+      },
+      {
+        "id": "G.A0.03.practice.mar",
+        "objectiveId": "G.A0.03.o1",
+        "familyId": "G.A0.03.practice.mar",
+        "mode": "practice",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "practiceRevision": 2,
+        "prompt": "Напиши, какой фрукт назвали.",
+        "audio": "măr",
+        "answers": [
+          "măr"
+        ],
+        "explanation": "В слове măr слышится та же гласная, что в конце bună. Её обозначают буквой ă.",
+        "hint": "Сравни гласную с последним звуком в bună."
+      },
+      {
+        "id": "G.A0.03.control.masa",
+        "objectiveId": "G.A0.03.o1",
+        "familyId": "G.A0.03.control.masa",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши слово «стол» на слух.",
+        "audio": "masă",
+        "answers": [
+          "masă"
+        ],
+        "explanation": "В masă первая гласная открытая, а последнюю произносят иначе. Поэтому в начале пишем a, в конце ă.",
+        "hint": "Первая и последняя гласные звучат по-разному."
+      },
+      {
+        "id": "G.A0.03.control.incepe",
+        "objectiveId": "G.A0.03.o1",
+        "familyId": "G.A0.03.control.incepe",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Исправь начало слова «начинает» в записи âncepe.",
+        "answers": [
+          "începe"
+        ],
+        "explanation": "В слове începe первый звук похож на русский «ы». В начале слова его записывают буквой î.",
+        "hint": "Вспомни правило для начала слова."
+      },
+      {
+        "id": "G.A0.03.retention.tara-mea",
+        "objectiveId": "G.A0.03.o1",
+        "familyId": "G.A0.03.retention.tara-mea",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши название страны, которое услышишь.",
+        "audio": "România",
+        "answers": [
+          "România"
+        ],
+        "explanation": "В România после m пишется â. Такой же звук на первом месте в слове în передаёт î.",
+        "hint": "Вслушайся в гласную после m."
+      },
+      {
+        "id": "G.A0.03.retention.raspuns-rezerva",
+        "objectiveId": "G.A0.03.o1",
+        "familyId": "G.A0.03.retention.raspuns-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Друг согласился. Запиши его короткий ответ.",
+        "audio": "da",
+        "answers": [
+          "da"
+        ],
+        "explanation": "Da означает «да». Дужка изменила бы смысл ответа, ведь dă значит «даёт» или «дай».",
+        "hint": "В конце слышится открытая гласная."
+      },
+      {
+        "id": "G.A0.03.control.mers",
+        "objectiveId": "G.A0.03.o2",
+        "familyId": "G.A0.03.control.mers",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Что делает Ана? Запиши глагол из фразы.",
+        "audio": "Ana merge.",
+        "answers": [
+          "merge"
+        ],
+        "explanation": "В Ana merge глагол merge значит «идёт». Обе гласные на письме передаются одной и той же буквой e.",
+        "hint": "Обе гласные в этом слове одинаковые."
+      },
+      {
+        "id": "G.A0.03.retention.vin",
+        "objectiveId": "G.A0.03.o2",
+        "familyId": "G.A0.03.retention.vin",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши название напитка по слуху.",
+        "audio": "vin",
+        "answers": [
+          "vin"
+        ],
+        "explanation": "В слове vin между v и n слышится отчётливый гласный, который на письме передаёт буква i.",
+        "hint": "Гласная звучит между двумя согласными."
+      },
+      {
+        "id": "G.A0.03.retention.timp-rezerva",
+        "objectiveId": "G.A0.03.o2",
+        "familyId": "G.A0.03.retention.timp-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Как по-румынски «год»? Запиши слово из записи.",
+        "audio": "an",
+        "answers": [
+          "an"
+        ],
+        "explanation": "В an сначала звучит открытая гласная a. Похожее по написанию слово în означает «в».",
+        "hint": "Послушай, какая гласная стоит перед n."
+      },
+      {
+        "id": "G.A0.03.control.pe-drum",
+        "objectiveId": "G.A0.03.o3",
+        "familyId": "G.A0.03.control.pe-drum",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Послушай и запиши название транспорта.",
+        "audio": "taxi",
+        "answers": [
+          "taxi"
+        ],
+        "explanation": "В taxi последний гласный слышен отчётливо и образует слог. В слове pomi на конце слышна лишь мягкость согласного.",
+        "hint": "Дослушай слово до конца."
+      },
+      {
+        "id": "G.A0.03.control.fara-reducere",
+        "objectiveId": "G.A0.03.o3",
+        "familyId": "G.A0.03.control.fara-reducere",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши по слуху слово «оба».",
+        "audio": "amândoi",
+        "answers": [
+          "amândoi"
+        ],
+        "explanation": "В amândoi первая гласная остаётся открытой. На письме ей соответствует a, даже когда сильнее звучит конец слова.",
+        "hint": "Сохрани начальную гласную, хотя ударение дальше."
+      },
+      {
+        "id": "G.A0.03.retention.zi",
+        "objectiveId": "G.A0.03.o3",
+        "familyId": "G.A0.03.retention.zi",
+        "mode": "retention",
+        "kind": "choice",
+        "sinceSchedulePolicy": 5,
+        "prompt": "В каком слове слышен полноценный гласный в конце?",
+        "audio": "Pomi. Zi.",
+        "choices": [
+          "pomi",
+          "zi"
+        ],
+        "choicesInRomanian": true,
+        "answers": [
+          "zi"
+        ],
+        "explanation": "В zi слышишь гласный после z. В pomi последняя буква лишь смягчает согласный и своего слога не образует.",
+        "hint": "Послушай, заканчивается ли слово мягким согласным."
+      },
+      {
+        "id": "G.A0.03.retention.caiet-rezerva",
+        "objectiveId": "G.A0.03.o3",
+        "familyId": "G.A0.03.retention.caiet-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Запиши по слуху, что лежит на парте.",
+        "audio": "caiet",
+        "answers": [
+          "caiet"
+        ],
+        "explanation": "В caiet слышны две слоговые опоры. Даже до ударения первая гласная сохраняет ясное звучание a.",
+        "hint": "Послушай, как меняется голос после начального звука."
       }
     ],
     "writing": {
@@ -3925,6 +4301,149 @@
         ],
         "explanation": "Число «шесть» записано как șase, поэтому первая буква — ș. У слова sare начальная s без диакритики. Задание просит только один знак из записи числа.",
         "hint": "Выберите надпись с количеством, затем проверьте, есть ли под первой буквой у неё запятая."
+      },
+      {
+        "id": "G.A0.04.control.joc",
+        "objectiveId": "G.A0.04.o1",
+        "familyId": "G.A0.04.control.joc",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Что предложил друг? Запиши слово «игра» по слуху.",
+        "audio": "joc",
+        "answers": [
+          "joc"
+        ],
+        "explanation": "В joc звук в начале передаёт одна буква j. Так же начинается румынское название четверга.",
+        "hint": "Начало звучит похоже на русское «ж»."
+      },
+      {
+        "id": "G.A0.04.retention.joi",
+        "objectiveId": "G.A0.04.o1",
+        "familyId": "G.A0.04.retention.joi",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Когда он придёт? Запиши день недели из фразы.",
+        "audio": "Vine joi.",
+        "answers": [
+          "joi"
+        ],
+        "explanation": "В Vine joi последнее слово значит «в четверг». Его начало звучит как в joc и пишется с j.",
+        "hint": "После глагола назван день недели."
+      },
+      {
+        "id": "G.A0.04.retention.numar-rezerva",
+        "objectiveId": "G.A0.04.o1",
+        "familyId": "G.A0.04.retention.numar-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Какой номер назвали? Запиши его словом.",
+        "audio": "șapte",
+        "answers": [
+          "șapte"
+        ],
+        "explanation": "В начале șapte слышен шипящий звук. На письме его от обычного s отличает запятая под буквой.",
+        "hint": "Слушай, как начинается название числа."
+      },
+      {
+        "id": "G.A0.04.practice.cheie",
+        "objectiveId": "G.A0.04.o2",
+        "familyId": "G.A0.04.practice.cheie",
+        "mode": "practice",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "practiceRevision": 2,
+        "prompt": "Послушай и напиши, что открывает дверь.",
+        "audio": "cheie",
+        "answers": [
+          "cheie"
+        ],
+        "explanation": "В cheie сочетание ch перед e сохраняет звук «к». Отдельного звука у h здесь нет.",
+        "hint": "Первый звук похож на русский «к»."
+      },
+      {
+        "id": "G.A0.04.control.gheata",
+        "objectiveId": "G.A0.04.o2",
+        "familyId": "G.A0.04.control.gheata",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "В кафе просят лёд. Запиши это слово по слуху.",
+        "audio": "gheață",
+        "answers": [
+          "gheață"
+        ],
+        "explanation": "В gheață перед e нужна h, иначе изменится начальный звук. Вместе буквы gh передают один согласный.",
+        "hint": "В начале слышится твёрдый «г»."
+      },
+      {
+        "id": "G.A0.04.control.taxi",
+        "objectiveId": "G.A0.04.o2",
+        "familyId": "G.A0.04.control.taxi",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Исправь подпись к машине «tacsi».",
+        "answers": [
+          "taxi"
+        ],
+        "explanation": "В taxi сочетание звуков «кс» обозначает одна буква x. В этом слове писать их по отдельности не нужно.",
+        "hint": "Два согласных в середине можно передать одной буквой."
+      },
+      {
+        "id": "G.A0.04.retention.hotel",
+        "objectiveId": "G.A0.04.o2",
+        "familyId": "G.A0.04.retention.hotel",
+        "mode": "retention",
+        "kind": "choice",
+        "sinceSchedulePolicy": 5,
+        "prompt": "В каком слове слышен отдельный звук h?",
+        "audio": "Cheie. Hotel.",
+        "choices": [
+          "cheie",
+          "hotel"
+        ],
+        "choicesInRomanian": true,
+        "answers": [
+          "hotel"
+        ],
+        "explanation": "В hotel начальная h произносится сама. В cheie она лишь помогает сохранить твёрдое чтение c перед e.",
+        "hint": "Сравни начало обоих слов в записи."
+      },
+      {
+        "id": "G.A0.04.retention.test-rezerva",
+        "objectiveId": "G.A0.04.o2",
+        "familyId": "G.A0.04.retention.test-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Запиши, что сдаёт студент. Ты услышишь слово «экзамен».",
+        "audio": "examen",
+        "answers": [
+          "examen"
+        ],
+        "explanation": "В examen буква x передаёт близкое к «гз» сочетание звуков. Сравни с «кс» в taxi.",
+        "hint": "Два звука после первой гласной обозначены одной буквой."
+      },
+      {
+        "id": "G.A0.04.retention.cuvant-rezerva",
+        "objectiveId": "G.A0.04.o3",
+        "familyId": "G.A0.04.retention.cuvant-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Как по-румынски «слово»? Послушай и запиши.",
+        "audio": "cuvânt",
+        "answers": [
+          "cuvânt"
+        ],
+        "explanation": "В конце cuvânt сразу за n слышится t. На письме остаются оба согласных, даже если последний звучит коротко.",
+        "hint": "Не потеряй последний согласный."
       }
     ],
     "writing": {
@@ -4941,6 +5460,187 @@
         ],
         "explanation": "Перед первой e в cheie стоят ch. Вместе они дают звук, близкий к [к]. В ответ входят только эти две буквы, поскольку задача спрашивает о записи согласного.",
         "hint": "Остановитесь перед первой e. Найдите ровно те две буквы, которые вместе задают начальный согласный на бирке."
+      },
+      {
+        "id": "G.A0.05.control.ceai",
+        "objectiveId": "G.A0.05.o1",
+        "familyId": "G.A0.05.control.ceai",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши название напитка, который заказали.",
+        "audio": "ceai",
+        "answers": [
+          "ceai"
+        ],
+        "explanation": "В ceai буква c стоит перед e и читается примерно как русское «ч». Так начинается слово «чай».",
+        "hint": "Начало звучит примерно как «ч»."
+      },
+      {
+        "id": "G.A0.05.control.geam",
+        "objectiveId": "G.A0.05.o1",
+        "familyId": "G.A0.05.control.geam",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Какое слово начинается как girafă? Послушай и запиши.",
+        "audio": "Geam. Ghete.",
+        "answers": [
+          "geam"
+        ],
+        "explanation": "В geam буква g перед e даёт звучание, близкое к «дж». Дополнительная h изменила бы первый звук.",
+        "hint": "Сравни начальные согласные в обоих словах."
+      },
+      {
+        "id": "G.A0.05.retention.cina",
+        "objectiveId": "G.A0.05.o1",
+        "familyId": "G.A0.05.retention.cina",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Как называется вечерняя еда? Запиши ответ по слуху.",
+        "audio": "cină",
+        "answers": [
+          "cină"
+        ],
+        "explanation": "В слове cină перед i пишется c. Первые звуки совпадают с началом числительного cinci.",
+        "hint": "Сравни начало с числом «пять»."
+      },
+      {
+        "id": "G.A0.05.retention.gel-rezerva",
+        "objectiveId": "G.A0.05.o1",
+        "familyId": "G.A0.05.retention.gel-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "В аптеке предлагают гель. Запиши название по слуху.",
+        "audio": "gel",
+        "answers": [
+          "gel"
+        ],
+        "explanation": "В слове gel начальный звук похож на «дж». Его передаёт буква g непосредственно перед e.",
+        "hint": "Прислушайся к согласному перед e."
+      },
+      {
+        "id": "G.A0.05.control.ghid",
+        "objectiveId": "G.A0.05.o2",
+        "familyId": "G.A0.05.control.ghid",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши по слуху, кто ведёт экскурсию.",
+        "audio": "ghid",
+        "answers": [
+          "ghid"
+        ],
+        "explanation": "В ghid буква h сохраняет звучание «г» перед i. Вместе gh передают один согласный.",
+        "hint": "Перед i слышится «г»."
+      },
+      {
+        "id": "G.A0.05.control.chitara",
+        "objectiveId": "G.A0.05.o2",
+        "familyId": "G.A0.05.control.chitara",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "На ценнике написано citară. Исправь название гитары.",
+        "answers": [
+          "chitară"
+        ],
+        "explanation": "В chitară перед i стоит сочетание ch. Без h начало звучало бы примерно как «чи».",
+        "hint": "В начале нужен звук, похожий на «к»."
+      },
+      {
+        "id": "G.A0.05.retention.ghete",
+        "objectiveId": "G.A0.05.o2",
+        "familyId": "G.A0.05.retention.ghete",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши название обуви, которую ищет покупатель.",
+        "audio": "ghete",
+        "answers": [
+          "ghete"
+        ],
+        "explanation": "В ghete сочетание gh перед e читается как «г». Буква h сама звука здесь не даёт.",
+        "hint": "Сравни начало со словом «лёд»."
+      },
+      {
+        "id": "G.A0.05.retention.apel-rezerva",
+        "objectiveId": "G.A0.05.o2",
+        "familyId": "G.A0.05.retention.apel-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Друг говорит «зову». Запиши услышанный глагол.",
+        "audio": "chem",
+        "answers": [
+          "chem"
+        ],
+        "explanation": "В chem начальный звук близок к «к». Поэтому перед e пишется сочетание ch, как в слове cheie.",
+        "hint": "Послушай, как звучит согласный перед e."
+      },
+      {
+        "id": "G.A0.05.practice.cer",
+        "objectiveId": "G.A0.05.o3",
+        "familyId": "G.A0.05.practice.cer",
+        "mode": "practice",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "practiceRevision": 2,
+        "prompt": "Запиши слово «небо» вслед за диктором.",
+        "audio": "cer",
+        "answers": [
+          "cer"
+        ],
+        "explanation": "Слово cer начинается с ce. Буква c перед e даёт тот же звук, что в начале ceai.",
+        "hint": "После начального звука сразу слышна гласная."
+      },
+      {
+        "id": "G.A0.05.control.ghiocel",
+        "objectiveId": "G.A0.05.o3",
+        "familyId": "G.A0.05.control.ghiocel",
+        "mode": "control",
+        "kind": "gap",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Подпиши рисунок подснежника. Un ___.",
+        "audio": "ghiocel",
+        "answers": [
+          "ghiocel"
+        ],
+        "explanation": "В начале ghiocel пишется ghi, как в ghid. Ближе к концу слышится знакомое сочетание ce.",
+        "hint": "Вспомни, как начинается слово «гид»."
+      },
+      {
+        "id": "G.A0.05.control.ciorba",
+        "objectiveId": "G.A0.05.o3",
+        "familyId": "G.A0.05.control.ciorba",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Какое блюдо заказали? Запиши название по слуху.",
+        "audio": "ciorbă",
+        "answers": [
+          "ciorbă"
+        ],
+        "explanation": "В ciorbă после c пишется i. Вместе они передают звук, близкий к «ч» перед гласной o.",
+        "hint": "Прислушайся к тому, что звучит перед o."
+      },
+      {
+        "id": "G.A0.05.retention.gheata",
+        "objectiveId": "G.A0.05.o3",
+        "familyId": "G.A0.05.retention.gheata",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Исправь надпись «geață» на пакете со льдом.",
+        "answers": [
+          "gheață"
+        ],
+        "explanation": "В слове gheață первая согласная звучит как «г». Между g и e для этого нужна h.",
+        "hint": "У льда в начале слышится «г»."
       }
     ],
     "writing": {
@@ -6002,6 +6702,95 @@
         ],
         "explanation": "В подписи doi lupi слово doi уже написано, поэтому в пропуск вводим lupi. Для нескольких волков к lup добавляется -i, которая отдельного слога не образует.",
         "hint": "Doi уже показывает, что волков двое. Примените к названию волка ту же запись окончания, что в паре для одного дерева и двух."
+      },
+      {
+        "id": "G.A0.06.control.pomi",
+        "objectiveId": "G.A0.06.o1",
+        "familyId": "G.A0.06.control.pomi",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Где конечное i только смягчает согласный? Запиши слово.",
+        "audio": "Taxi. Pomi.",
+        "answers": [
+          "pomi"
+        ],
+        "explanation": "В pomi буква i смягчает предшествующий согласный. В taxi в конце слышен полноценный гласный звук.",
+        "hint": "Сравни, как заканчиваются оба слова."
+      },
+      {
+        "id": "G.A0.06.retention.zi",
+        "objectiveId": "G.A0.06.o1",
+        "familyId": "G.A0.06.retention.zi",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Где в конце слышен полный гласный? Запиши это слово.",
+        "audio": "Zi. Lupi.",
+        "answers": [
+          "zi"
+        ],
+        "explanation": "В zi звук i образует слог. В lupi на конце слышится мягкий согласный без дополнительного слога.",
+        "hint": "Послушай, в каком слове голос тянется до конца."
+      },
+      {
+        "id": "G.A0.06.retention.carti-rezerva",
+        "objectiveId": "G.A0.06.o1",
+        "familyId": "G.A0.06.retention.carti-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "У какого слова в записи конечное i не образует слога?",
+        "audio": "Cărți. Taxi.",
+        "answers": [
+          "cărți"
+        ],
+        "explanation": "В cărți конечное i указывает на мягкость согласного. У слова taxi последний гласный звучит отчётливо.",
+        "hint": "Прислушайся к тому, что слышно после ț."
+      },
+      {
+        "id": "G.A0.06.control.un-copil",
+        "objectiveId": "G.A0.06.o2",
+        "familyId": "G.A0.06.control.un-copil",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Было несколько детей, остался один. Исправь подпись «un copii».",
+        "answers": [
+          "un copil"
+        ],
+        "explanation": "Об одном ребёнке говорим un copil. Форма copii обозначает нескольких детей.",
+        "hint": "Нужна форма для одного ребёнка."
+      },
+      {
+        "id": "G.A0.06.retention.case-rezerva",
+        "objectiveId": "G.A0.06.o2",
+        "familyId": "G.A0.06.retention.case-rezerva",
+        "mode": "retention",
+        "kind": "gap",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Раньше здесь стоял один дом. Теперь их два. O casă → ___.",
+        "answers": [
+          "două case"
+        ],
+        "explanation": "Два дома по-румынски două case. Во множественном числе у названия дома конечная ă меняется на e.",
+        "hint": "Вспомни пару для существительного женского рода."
+      },
+      {
+        "id": "G.A0.06.retention.studenti",
+        "objectiveId": "G.A0.06.o3",
+        "familyId": "G.A0.06.retention.studenti",
+        "mode": "retention",
+        "kind": "gap",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Студентов уже представили. Допиши «Студенты здесь». ___ sunt aici.",
+        "answers": [
+          "Studenții"
+        ],
+        "explanation": "В studenții первое i входит в форму множественного числа studenți. Второе i показывает, что группа уже известна.",
+        "hint": "Речь о знакомой группе, поэтому нужен артикль."
       }
     ],
     "writing": {
@@ -7227,6 +8016,246 @@
         ],
         "explanation": "В cafea два слога: ca и fea. Слово оканчивается на -ea, ударение на втором слоге, поэтому на карточке выделено FEA. Без пометки ударение на письме не видно, записываем строчными fea.",
         "hint": "Перепишите только заглавную часть пометки строчными буквами."
+      },
+      {
+        "id": "G.A0.07.practice.cafea",
+        "objectiveId": "G.A0.07.o1",
+        "familyId": "G.A0.07.practice.cafea",
+        "mode": "practice",
+        "kind": "choice",
+        "sinceSchedulePolicy": 5,
+        "practiceRevision": 2,
+        "prompt": "Знак ● показывает ударение. Какое слово звучит по схеме ○ ●?",
+        "audio": "Casă. Cafea.",
+        "choices": [
+          "casă",
+          "cafea"
+        ],
+        "choicesInRomanian": true,
+        "answers": [
+          "cafea"
+        ],
+        "explanation": "В cafea ударение падает на конец слова. В casă сильнее звучит начало, хотя оба слова начинаются одинаково.",
+        "hint": "Сравни, где голос выделяет гласную."
+      },
+      {
+        "id": "G.A0.07.practice.studenti",
+        "objectiveId": "G.A0.07.o2",
+        "familyId": "G.A0.07.practice.studenti",
+        "mode": "practice",
+        "kind": "choice",
+        "sinceSchedulePolicy": 5,
+        "practiceRevision": 2,
+        "prompt": "Где конечное i смягчает согласный без нового слога?",
+        "audio": "Studenți. Zi.",
+        "choices": [
+          "zi",
+          "studenți"
+        ],
+        "choicesInRomanian": true,
+        "answers": [
+          "studenți"
+        ],
+        "explanation": "В studenți буква i смягчает последний согласный. В слове zi она передаёт полноценный гласный звук.",
+        "hint": "Прислушайся к концу каждого слова."
+      },
+      {
+        "id": "G.A0.07.practice.dimineata",
+        "objectiveId": "G.A0.07.o3",
+        "familyId": "G.A0.07.practice.dimineata",
+        "mode": "practice",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "practiceRevision": 2,
+        "prompt": "Запиши утреннее приветствие по слуху.",
+        "audio": "Bună dimineața!",
+        "answers": [
+          "Bună dimineața!"
+        ],
+        "explanation": "В приветствии Bună dimineața! каждое слово пишется отдельно. Первое означает «доброе», второе называет утро.",
+        "hint": "Сначала пожелание, затем название времени суток."
+      },
+      {
+        "id": "G.A0.07.control.masina",
+        "objectiveId": "G.A0.07.o1",
+        "familyId": "G.A0.07.control.masina",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Где ударение совпадает со схемой ○ ● ○? Послушай и запиши слово.",
+        "audio": "Sâmbătă. Mașină.",
+        "answers": [
+          "mașină"
+        ],
+        "explanation": "В mașină сильнее звучит гласная после ș. В sâmbătă голос выделяет уже начало слова.",
+        "hint": "Послушай, какая гласная выделяется между двумя другими."
+      },
+      {
+        "id": "G.A0.07.control.accent-final",
+        "objectiveId": "G.A0.07.o1",
+        "familyId": "G.A0.07.control.accent-final",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Какое из двух следующих слов совпадает с frumos по месту ударения?",
+        "audio": "Frumos. Copil. Carte.",
+        "answers": [
+          "copil"
+        ],
+        "explanation": "В frumos и copil ударение падает на последний слог. У слова carte сильнее звучит начало.",
+        "hint": "Сначала послушай образец, затем сравни с ним оба слова."
+      },
+      {
+        "id": "G.A0.07.control.ochi",
+        "objectiveId": "G.A0.07.o2",
+        "familyId": "G.A0.07.control.ochi",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Где конечное i смягчает согласный и не образует слога?",
+        "audio": "Zi. Ochi.",
+        "answers": [
+          "ochi"
+        ],
+        "explanation": "В ochi последняя буква смягчает согласный. В zi без гласного i вообще не получилось бы слога.",
+        "hint": "Сравни, как звучит конец каждого слова."
+      },
+      {
+        "id": "G.A0.07.control.hiat",
+        "objectiveId": "G.A0.07.o2",
+        "familyId": "G.A0.07.control.hiat",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Где i перед другой гласной образует свой слог?",
+        "audio": "România. Ciorbă.",
+        "answers": [
+          "România"
+        ],
+        "explanation": "В România ударное i и следующее a образуют разные слоги. В ciorbă буква i помогает прочитать c.",
+        "hint": "Вслушайся в переход от i к следующей гласной."
+      },
+      {
+        "id": "G.A0.07.control.oras",
+        "objectiveId": "G.A0.07.o3",
+        "familyId": "G.A0.07.control.oras",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши под диктовку сообщение о том, где Паул.",
+        "audio": "Paul este în București.",
+        "answers": [
+          "Paul este în București."
+        ],
+        "explanation": "Paul este în București значит «Паул в Бухаресте». Короткое în и название города пишутся отдельно.",
+        "hint": "Предлог перед городом пишется отдельно."
+      },
+      {
+        "id": "G.A0.07.control.cere",
+        "objectiveId": "G.A0.07.o3",
+        "familyId": "G.A0.07.control.cere",
+        "mode": "control",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Собери сообщение «Ана просит кофе». Слова для него — cafea, Ana, cere.",
+        "answers": [
+          "Ana cere cafea."
+        ],
+        "explanation": "Ana cere cafea сообщает о просьбе Аны. Глагол cere отделяется пробелами от имени и названия напитка.",
+        "hint": "Начни с имени, затем назови действие."
+      },
+      {
+        "id": "G.A0.07.retention.sunet",
+        "objectiveId": "G.A0.07.o1",
+        "familyId": "G.A0.07.retention.sunet",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Какое слово подходит к схеме ударения ● ○?",
+        "audio": "Oraș. Sunet.",
+        "answers": [
+          "sunet"
+        ],
+        "explanation": "В sunet ударный слог первый, хотя слово заканчивается согласной. В oraș ударение падает на конец.",
+        "hint": "Сравни силу первого и последнего слогов."
+      },
+      {
+        "id": "G.A0.07.retention.lupi",
+        "objectiveId": "G.A0.07.o2",
+        "familyId": "G.A0.07.retention.lupi",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Где после u слышен лишь мягкий согласный?",
+        "audio": "Lupi. Lucru.",
+        "answers": [
+          "lupi"
+        ],
+        "explanation": "В lupi конечное i смягчает согласный и своего слога не образует. В lucru оба гласных u образуют слоги.",
+        "hint": "Не каждое написанное i звучит как гласный."
+      },
+      {
+        "id": "G.A0.07.retention.seara",
+        "objectiveId": "G.A0.07.o3",
+        "familyId": "G.A0.07.retention.seara",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "prompt": "Запиши вечернее приветствие из записи.",
+        "audio": "Bună seara!",
+        "answers": [
+          "Bună seara!"
+        ],
+        "explanation": "В Bună seara! слова звучат почти без паузы. На письме пожелание и название времени суток разделяет пробел.",
+        "hint": "Оба слова знакомы по приветствиям."
+      },
+      {
+        "id": "G.A0.07.retention.tara-rezerva",
+        "objectiveId": "G.A0.07.o1",
+        "familyId": "G.A0.07.retention.tara-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "На схеме ○ ○ ● ○ ударение ближе к концу. Какое слово подходит?",
+        "audio": "România. Familie.",
+        "answers": [
+          "România"
+        ],
+        "explanation": "В România ударение падает на i перед последней гласной. В familie голос выделяет первое i.",
+        "hint": "Сравни, где сильнее звучит голос в каждом слове."
+      },
+      {
+        "id": "G.A0.07.retention.oras-rezerva",
+        "objectiveId": "G.A0.07.o2",
+        "familyId": "G.A0.07.retention.oras-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "В каком слове конечное i не даёт нового слога?",
+        "audio": "Taxi. București.",
+        "answers": [
+          "București"
+        ],
+        "explanation": "В București последняя буква лишь смягчает согласный. В taxi на конце слышен полноценный гласный i.",
+        "hint": "Сравни, как заканчиваются имя города и название транспорта."
+      },
+      {
+        "id": "G.A0.07.retention.la-curs-rezerva",
+        "objectiveId": "G.A0.07.o3",
+        "familyId": "G.A0.07.retention.la-curs-rezerva",
+        "mode": "retention",
+        "kind": "transform",
+        "sinceSchedulePolicy": 5,
+        "recovery": true,
+        "prompt": "Запиши сообщение с занятия под диктовку.",
+        "audio": "Eu sunt la curs.",
+        "answers": [
+          "Eu sunt la curs."
+        ],
+        "explanation": "Eu sunt la curs означает «Я на занятии». Короткое слово la пишется отдельно от следующего существительного.",
+        "hint": "После глагола ты услышишь предлог и название занятия."
       }
     ],
     "writing": {
