@@ -1,0 +1,20 @@
+# V1 · I1 · CHANGES REQUESTED
+
+Проверен `feat/lf-i1-lesson-ui` на `cda9dd1876bc320a010068fde9759445a7ef47e0`. Diff от `88ffb9d`, требования SPEC-UI, SPEC-A0 и SPEC-DATA на `ee257bc`. Пути от `site/`, строки по I1.
+
+| Приоритет и место | Сценарий и нужная правка |
+|---|---|
+| **P1** · `app/components/LearningSession.tsx:182–187,389` | В «Разборе ошибок» открыть текст G.A0.09.control.03 после помощи и ошибки 22 дня назад. Воспроизвёл на синтетической истории. Любой старый `help` разрешает показать ключ без нового события. Если уйти без ответа, `retentionAccess` по-прежнему даёт `evidence` на тот же диктант. При новом раскрытии контрольного ключа записывать текущий контакт, независимо от старой помощи. |
+| **P1** · `app/components/DeepCourse.tsx:273–278,351`, `app/screens/lesson-audio.tsx:24–27` | При сбое хранения и отсутствии сети `send` возвращает событие до записи очереди. Для того же T6 при `whenQueued → false` обработчик вернул `true`, вызовов `whenQueued` было 0. После потери очереди и чистого старта увиденный ответ доступен для зачёта. В обоих экранах проверки дождаться `queueStudyHelp` из `SavedStudyAnswer.tsx:10–17` до раскрытия, при отказе оставить ключ скрытым и разрешить повтор. |
+| **P2** · `app/screens/lesson-audio.tsx:21–27`, `LessonFlow.tsx:506–510,552`, `app/components/DeepCourse.tsx:351,360,373` | Без файла и голоса на T6 можно раскрыть текст или ответить вслепую. Продолжить серию без знакомства с заданием нельзя. По SPEC-UI, строка 31, нужно «Отложить» с возвратом после восстановления звука, без `help`, `attempt` и зачёта пропуска. Проверить также короткий подход. |
+| **P2** · `app/screens/LessonFlow.tsx:273–275,473–476` | При недоступном контроле в конце G.A0.20 следующий ID берётся из полного каталога. При порядке SPEC-DATA кнопка ведёт в факультатив G.A0.01. При сведении с I3 выбирать следующую обязательную главу через `isOptionalChapter`, сохранив отдельную ссылку на звуки. |
+| **P2** · `app/components/DeepCourse.tsx:364–369`, `LearningSession.tsx:413–417` | При правилах 7 ответ `Multumesc, Dan!` на G.A0.09.control.03 получит `correct`. Видна нормативная форма, но пояснение о пропущенной диакритике есть только в LessonFlow. `AnswerDetail` отбрасывает `correct` и в I3g. Вывести замечание по сохранённой паре без переоценки. |
+| **P3** · `app/screens/lesson-audio.tsx:31–32`, `app/components/DeepCourse.tsx:355` | В 24 из 24 текущих T1 в `work/a0v2` поле `choicesInRomanian` опущено. Функция возвращает `ro` для русских вариантов, и скринридер получает неверный язык. Использовать определение по кириллице из `LessonFlow.tsx:227`. |
+
+### Проверки
+
+- `git diff 88ffb9d..feat/lf-i1-lesson-ui -- site` и `git show` просмотрены, `git diff --check` на этом диапазоне чист. В синтетическом воспроизведении `lessonFeedback` сохранил старые статус и форму вопреки текущему ключу.
+- Из I1/site запускал `node --experimental-strip-types --test tests/lesson-interactions.test.ts tests/lesson-steps.test.ts tests/lesson-flow.test.ts tests/lesson-reading-flow.test.ts`. Прошли 11 тестов шагов, три файла остановились на импорте I2. `node node_modules/typescript/bin/tsc --noEmit --incremental false --pretty false` дал TS2307 для `lesson-reading.tsx` и несгенерированного `.generated/server/grading-catalog.json`.
+- Через `node --experimental-strip-types --input-type=module` и `registerHooks` подключил чтение из I2 (`0733e00`) в памяти. Воспроизвёл ошибку загрузки `AudioRecorder.tsx`. С дополнительной обработкой двух TSX из I1 прошли 92/92 взаимодействий, 6/6 экрана и 2/2 чтения. Отдельно проверил обработчики помощи через `lesson-hook-harness`. Это не прогон сведённой ветки.
+
+**Координатору.** В `tests/fixtures/jsx-loader.mjs:8–30` добавить `components/AudioRecorder.tsx`, `screens/lesson-audio.tsx`, `screens/lesson-reading.tsx`, `screens/reference-text.tsx` и CSS чтения. Подключение T9 оставлено координатору по SPEC-UI. Открытый вопрос для V5 — озвучивает ли скринридер вердикт при пересоздании `role="status"` из-за `key={state}` в `app/ds/FeedbackBar.tsx:39–40`. Браузер, сервер, валидаторы, полную сборку и полный набор тестов не запускал. Коммитов нет.
