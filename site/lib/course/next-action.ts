@@ -1,3 +1,4 @@
+import {isOptionalChapter, isRetiredExercise} from './learner-path.ts';
 import {replayIntent} from './activity.ts';
 import {dailyStudyTarget, studyContinuation} from './daily-study.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
@@ -20,7 +21,7 @@ export function courseContinuation<Chapter extends StudyProgressChapter & {order
   state: ContinuationState,
   projections: {chapters: readonly Chapter[]},
 ) {
-  const chapters = projections.chapters.toSorted((a, b) => a.order - b.order);
+  const chapters = projections.chapters.filter(chapter => !isOptionalChapter(chapter.id)).toSorted((a, b) => a.order - b.order);
   const byId = new Map(chapters.map(chapter => [chapter.id, chapter]));
   const saved = resumableStudySession(state.session ?? null, state.accountScope ?? null);
   const place = state.bookmark;
@@ -29,12 +30,12 @@ export function courseContinuation<Chapter extends StudyProgressChapter & {order
     event.chapterVersion === DEEP_VERSION && byId.has(event.chapterId)
       && (event.action === 'attempt' || event.action === 'read')
       ? Math.max(latest, Date.parse(event.at) || 0) : latest, 0) : 0;
-  const step = saved && studySessionStep(saved);
-  const savedChapter = step && byId.get(step.item.chapterId);
+  const step = saved && !saved.items.some(item => isOptionalChapter(item.chapterId)) && studySessionStep(saved);
+  const savedChapter = step && !isRetiredExercise(step.item.exerciseId) ? byId.get(step.item.chapterId) : undefined;
   const chapter = savedChapter ?? (place && place.at >= latestWorkAt ? bookmark : undefined)
     ?? studyContinuation(chapters, state.study)?.chapter;
   if (!chapter) return;
-  if (saved) return {chapter, page: 'session', id: saved.route.id};
+  if (saved && savedChapter) return {chapter, page: 'session', id: saved.route.id};
   const next = chapterNextAction(chapter, state.study);
   return {chapter, page: next.page, id: next.stage === 'practice' ? chapter.id + '~' + dailyStudyTarget(state.preferences) : next.id};
 }

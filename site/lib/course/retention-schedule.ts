@@ -1,5 +1,6 @@
 import {bucharestDay, DAILY_STUDY_TIME_ZONE, shiftCalendarDay} from './daily-event.ts';
-import type {StudyEvidence} from './deep-types.ts';
+import {isRetiredExercise} from './learner-path.ts';
+import type {DeepExercise, StudyEvidence} from './deep-types.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
 import {
   DAY_MS, FAMILIAR_CHECK_DAYS, MAINTENANCE_STEPS_DAYS, OBJECTIVE_RETENTION_READY_DAYS, OBJECTIVE_RETRY_DAYS,
@@ -7,7 +8,8 @@ import {
 } from './review-schedules.ts';
 
 // 2 introduced admission by prior contacts. 3 and 4 extend the delayed pools.
-export const SCHEDULE_POLICY = 4;
+// 5 also closes individual exercises, including members of shared families.
+export const SCHEDULE_POLICY = 5;
 
 const zoneOffset = new Intl.DateTimeFormat('en-CA', {
   timeZone: DAILY_STUDY_TIME_ZONE,
@@ -37,7 +39,7 @@ export function compareContacts(a: StudyEvidence, b: StudyEvidence) {
 /** Project receipts without mutating the journal or regrading an answer. */
 export function effectiveAttempts(
   contacts: readonly StudyEvidence[], families: ReadonlyMap<string, string>,
-  delayed: ReadonlyMap<string, string[]>, delayedSince: ReadonlyMap<string, number>,
+  delayed: ReadonlyMap<string, Pick<DeepExercise, 'id' | 'familyId' | 'sinceSchedulePolicy'>[]>,
 ) {
   const last = new Map<string, number>();
   const delayedAt = new Map<string, number>();
@@ -53,7 +55,9 @@ export function effectiveAttempts(
       // A family added later cannot retroactively admit a control that arrived
       // while every delayed check in the learner's edition was cooling down.
       const pool = delayed.get(e.objectiveId!);
-      const available = pool?.filter(id => (delayedSince.get(id) ?? 1) <= e.schedulePolicy!);
+      const policy = e.schedulePolicy!;
+      const available = pool?.filter(item => (item.sinceSchedulePolicy ?? 1) <= policy && !isRetiredExercise(item.id, policy))
+        .map(item => item.familyId);
       delayedAt.set(e.id, firstFamilyReady(available, last));
     }
     const previous = last.get(family);

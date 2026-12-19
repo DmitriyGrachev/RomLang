@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {deepChapterMap, deepChapters, deepCounts} from '../lib/course/deep.ts';
+import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import {importAnswerKey} from '../lib/course/editions.ts';
 import {exportPage, importEvents} from '../lib/course/learning-io.ts';
 import {MemoryLearningStore} from '../lib/course/learning-store.ts';
@@ -104,16 +105,16 @@ for (const policy of [2, 3] as const) test(`new delayed families cannot admit an
       const importedNew = await importEvents(restored, 'new', catalog, [fresh], jan(14));
       assert.equal(importedNew.accepted, 1, id);
       const last = (await getStateV2(restored, 'new', catalog)).envelope.state.study.find(e => e.id === addition.id)!;
-      assert.equal(last.schedulePolicy, 4, id);
+      assert.equal(last.schedulePolicy, 5, id);
       assert.equal(last.status, 'incorrect', id);
       // The next live attempt has the new pool, even if the client supplies an old stamp.
       const stale = events.pop()!;
       const live = validateEvent(stale, catalog, state(events));
-      assert.equal(live.payload.schedulePolicy, 4);
+      assert.equal(live.payload.schedulePolicy, 5);
       const delivery = await postEventsV2(source, 'old', catalog, {
         baseRevision: backup.revision, events: [{...stale, id: 'submitted-again'}],
       }, jan(12));
-      assert.equal(delivery.accepted[0].payload.schedulePolicy, 4, id);
+      assert.equal(delivery.accepted[0].payload.schedulePolicy, 5, id);
       const next = state([...events, live]).study;
       assert.equal(objectiveProgress(current, next).find(o => o.id === id)!.retained, false, id);
     }
@@ -129,7 +130,7 @@ function answer(events: LearningEvent[], suffix: string, at: string, wrong = fal
     answer: wrong ? 'eroare' : item.answers[0], schedulePolicy: 1,
   };
   const event = validateEvent({id: item.id + at.slice(0, 10), type: 'study', at, payload}, catalog, state(events));
-  assert.equal(event.payload.schedulePolicy, 4);
+  assert.equal(event.payload.schedulePolicy, 5);
   return event;
 }
 
@@ -279,7 +280,7 @@ test('none of the objectives offers a fresh second check on the following day', 
   for (const chapter of deepChapters) for (const {id} of chapter.objectives) {
     const history: StudyEvidence[] = [];
     for (const [index, mode] of ['control', 'retention'].entries()) {
-      const item = chapter.exercises.find(e => e.objectiveId === id && e.mode === mode)!;
+      const item = chapter.exercises.find(e => e.objectiveId === id && e.mode === mode && !isRetiredExercise(e.id))!;
       const at = jan(index + 1);
       const payload = validateStudyPayload({
         action: 'attempt', chapterId: chapter.id, exerciseId: item.id, answer: item.answers[0],
@@ -304,11 +305,13 @@ function hint(events: LearningEvent[], suffix: string, at: string) {
 }
 
 test('P1-2/P2-E: a stale recovery answer starts a cooldown without changing the nominal date in all two-family objectives', () => {
-  let count = 0;
+  let count = 0, priorPairs = 0;
   for (const chapter of deepChapters) for (const {id} of chapter.objectives) {
-    const candidates = chapter.exercises.filter(item => item.mode === 'retention' && item.objectiveId === id);
+    const pool = chapter.exercises.filter(item => item.mode === 'retention' && item.objectiveId === id);
+    if (new Set(pool.filter(item => item.sinceSchedulePolicy !== 5).map(item => item.familyId)).size === 2) priorPairs++;
+    const candidates = pool.filter(item => !isRetiredExercise(item.id));
     if (new Set(candidates.map(item => item.familyId)).size !== 2) continue;
-    const control = chapter.exercises.find(item => item.objectiveId === id && item.mode === 'control')!;
+    const control = chapter.exercises.find(item => item.objectiveId === id && item.mode === 'control' && !isRetiredExercise(item.id))!;
     const first = candidates[0];
     const recovery = candidates.find(item => item.familyId !== first.familyId)!;
     function submit(events: LearningEvent[], item: typeof control, day: number) {
@@ -345,7 +348,8 @@ test('P1-2/P2-E: a stale recovery answer starts a cooldown without changing the 
     assert.deepEqual(evidence(state([...merged, due]).study), evidence(expected.study), id);
     count++;
   }
-  assert.equal(count, 166);
+  assert.equal(priorPairs, 166);
+  assert.ok(count > 0);
 });
 
 test('P1-3: late hints block first credit and spaced successes or failures without rewriting grades', () => {

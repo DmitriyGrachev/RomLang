@@ -2,6 +2,7 @@ import type {DeepChapter,DeepExercise,StudyEvidence} from './deep-types.ts';
 import {previousExercise} from './editions.ts';
 import {GRADING_RULES} from './grading-rules.ts';
 import {DEEP_VERSION} from './deep-grading.ts';
+import {isRetiredExercise} from './learner-path.ts';
 import {controlSeries, retentionAccess, retentionSeries} from './deep-progress.ts';
 
 type Mode=DeepExercise['mode'];
@@ -43,10 +44,10 @@ export function preparePracticeAttempt(
 }
 
 export function practiceItems(chapter:DeepChapter,mode:Mode,history:StudyEvidence[],objectiveId?:string,now?:number){
- const items=mode==='retention'?retentionSeries(chapter,history,now):mode==='control'?controlSeries(chapter,history,now):chapter.exercises.filter(e=>e.mode===mode);
+ const items=mode==='retention'?retentionSeries(chapter,history,now):mode==='control'?controlSeries(chapter,history,now):chapter.exercises.filter(e=>e.mode===mode&&!isRetiredExercise(e.id));
  const selected=objectiveId?items.filter(e=>e.objectiveId===objectiveId):items;
  if (mode !== 'retention' || selected.length) return selected;
- const practice = chapter.exercises.filter(e=>e.mode==='practice'&&(!objectiveId||e.objectiveId===objectiveId));
+ const practice = chapter.exercises.filter(e=>e.mode==='practice'&&!isRetiredExercise(e.id)&&(!objectiveId||e.objectiveId===objectiveId));
  const seen = new Set(history.filter(e=>e.action==='attempt'&&e.chapterVersion===DEEP_VERSION).map(e=>e.exerciseId));
  const familiar = practice.filter(item=>seen.has(item.id));
  return familiar.length ? familiar : practice;
@@ -89,7 +90,7 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
   // A control can have a separate input in the delayed series. JSON may
   // escape a character as six bytes, even though the input limit is 4000.
   if(!raw||raw.length>(1+4*chapter.exercises.length)*26000)return fresh;
-  const saved=JSON.parse(raw) as PracticeDraft;
+  let saved=JSON.parse(raw) as PracticeDraft;
   if(saved.version!==DEEP_VERSION||!['practice','control','retention'].includes(saved.mode)||!Array.isArray(saved.ids)||
    !saved.ids.length||saved.ids.length>chapter.exercises.length||new Set(saved.ids).size!==saved.ids.length||
    !Number.isInteger(saved.index)||saved.index<0||saved.index>saved.ids.length||typeof saved.receipt!=='string')return fresh;
@@ -123,6 +124,17 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
     delete saved.retrying;
   }
   delete saved.rules;
+  if (saved.ids.some(id => isRetiredExercise(id))) {
+    const ids = saved.ids.filter(id => !isRetiredExercise(id));
+    const index = saved.ids.slice(0, saved.index).filter(id => !isRetiredExercise(id)).length;
+    if (currentId && isRetiredExercise(currentId)) {
+      if (saved.mode !== fresh.mode || index >= ids.length) return changePracticeItem(saved, fresh);
+      saved = changePracticeItem(saved, {mode: saved.mode, ids, index});
+    } else {
+      saved.ids = ids;
+      saved.index = index;
+    }
+  }
   const first = chapter.exercises.find(item => item.id === fresh.ids[0]);
   const active = chapter.exercises.find(item => item.id === saved.ids[saved.index]);
   if (!active || saved.mode !== fresh.mode) return changePracticeItem(saved, fresh);
@@ -136,6 +148,10 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
         return changePracticeItem(saved, fresh);
       }
     }
+  }
+  if (saved.mode === 'control') {
+    const additions = fresh.ids.filter(id => !saved.ids.includes(id));
+    if (additions.length) return {...saved, ids: [...saved.ids, ...additions]};
   }
   if(saved.mode==='practice'){
    const inDraft=new Set(saved.ids);

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {deepChapterMap} from '../lib/course/deep.ts';
 import {chapterPracticeComplete} from '../lib/course/deep-navigation.ts';
+import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import {importAnswerKey} from '../lib/course/editions.ts';
 import {stageFiveEditions, stageFourEditions} from '../lib/course/lesson-editions.ts';
 import {currentPracticeRevision} from '../lib/course/practice-progress.ts';
@@ -14,7 +15,7 @@ import type {LearningEvent} from '../lib/course/types.ts';
 
 const chapter=deepChapterMap.get('G.A1.05')!;
 const next=deepChapterMap.get('G.A1.06')!;
-const originalItems=chapter.exercises.filter(item=>item.mode==='practice'&&!item.practiceRevision).slice(0,3);
+const originalItems=chapter.exercises.filter(item=>item.mode==='practice'&&!item.practiceRevision&&!isRetiredExercise(item.id)).slice(0,3);
 const extension:DeepExercise={...originalItems[0],id:chapter.id+'.new',familyId:chapter.id+'.new',practiceRevision:2};
 const oldChapter={...chapter,exercises:originalItems};
 const currentChapter={...chapter,exercises:[...originalItems,extension]};
@@ -47,8 +48,8 @@ test('completed grammar series survive expansion and the new practice remains ac
     assert.equal(before.practiceTotal, prior.length);
     assert.deepEqual(chapterLearningState(current, history), before, current.id);
     const draft = readPracticeDraft(null, current.id + '~practice', current, 'practice', history);
-    for (const item of additions) assert.ok(draft.ids.includes(item.id), item.id);
-    assert.equal(chapterLearningState(current, []).practiceTotal, prior.length + additions.length);
+    for (const item of additions) assert.equal(draft.ids.includes(item.id), !isRetiredExercise(item.id), item.id);
+    assert.equal(chapterLearningState(current, []).practiceTotal, [...prior, ...additions].filter(item => !isRetiredExercise(item.id)).length);
   }
 });
 

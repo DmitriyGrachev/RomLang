@@ -9,7 +9,7 @@ import {emptySnapshot,validateEvent,reduceEvents} from '../lib/course/records.ts
 import type {StudyEvidence} from '../lib/course/deep-types.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 
-const chapter=deepChapters[0];
+const [chapter, second, third] = deepChapters.filter(item => item.level === 'A2');
 const at='2026-11-24T10:00:00.000Z';
 const catalog={exercises:new Map(),lessonIds:new Set<string>(),wordIds:new Set<string>(),missions:new Map(),lessonExercises:new Map(),studyChapters:new Map(deepChapters.map(item=>[item.id,item]))};
 const evidence=(action:StudyEvidence['action'],extra:Partial<StudyEvidence>={}):StudyEvidence=>({id:action,chapterId:chapter.id,chapterVersion:DEEP_VERSION,action,at,assisted:false,skill:'grammar',...extra});
@@ -34,8 +34,8 @@ test('a later read in another chapter leaves the exact unfinished round and draf
   assert.ok(saved);
   saved.draft='Ana este aici?';
   saved.helpedExerciseIds=[saved.items[0].exerciseId];
-  const laterRead=evidence('read',{chapterId:deepChapters[2].id,at:'2026-11-24T12:00:00.000Z'});
-  assert.equal(studyContinuation(deepChapters,[laterRead])?.chapter.id,deepChapters[2].id);
+  const laterRead=evidence('read',{chapterId:third.id,at:'2026-11-24T12:00:00.000Z'});
+  assert.equal(studyContinuation(deepChapters,[laterRead])?.chapter.id,third.id);
   const resumed=resumableStudySession(saved,'learner');
   assert.equal(resumed,saved);
   assert.equal(resumed.route.id,chapter.id+'~'+size);
@@ -91,7 +91,7 @@ test('explicit reading survives validated export replay but grants neither maste
 });
 
 test('a read acknowledgement anchors the explicitly selected topic',()=>{
- const selected=deepChapters[2];
+ const selected=third;
  const history=[evidence('read',{chapterId:selected.id})];
  assert.equal(studyContinuation(deepChapters,history)?.chapter.id,selected.id);
 });
@@ -111,5 +111,5 @@ test('independent evidence advances the guided course without manufacturing a re
  const state=chapterLearningState(chapter,history);
  assert.equal(state.independent,true);
  assert.equal(state.theoryRead,false);
- assert.equal(studyContinuation(deepChapters,history)?.chapter.id,deepChapters[1].id);
+ assert.equal(studyContinuation(deepChapters,history)?.chapter.id,second.id);
 });

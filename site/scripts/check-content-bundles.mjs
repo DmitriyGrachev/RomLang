@@ -7,6 +7,7 @@ import {brotliCompressSync} from 'node:zlib';
 import {academyUnits} from '../lib/course/academy.ts';
 import {catalog, lifeUnits, modules, wordMap} from '../lib/course/data.ts';
 import editions from '../content/deep/editions.json' with {type: 'json'};
+import {isOptionalChapter, pathOrder, pathPrerequisites} from '../lib/course/learner-path.ts';
 import {deepSources} from '../lib/course/deep.ts';
 import {endingCards} from '../lib/course/ending-cards.ts';
 import {buildContentBundles, gradingCatalog, hashContent} from './build-content-bundles.mjs';
@@ -55,13 +56,23 @@ function answerKey(item) {
   return {answers, kind, caseSensitive, punctuationSensitive, acceptMissingMarks};
 }
 
-function verifyPath(items) {
+function verifyPath(items, index) {
   const route = items.get('route.json');
   const today = items.get('today.json');
   assert.deepStrictEqual(today.chapters.map(({id, level, order, strand, legacyLessonIds, academyIds, sectionId}) =>
     ({id, level, order, strand, legacyLessonIds, academyIds, sectionId})), route.chapters);
   for (const key of ['academy', 'life', 'sections']) assert.deepStrictEqual(today[key], route[key], key);
-  const expected = [...catalog.studyChapters.values()].map(({id, level, strand, legacyLessonIds, academyIds}, index) => {
+  const ordered = pathOrder([...catalog.studyChapters.values()]);
+  const first = catalog.studyChapters.has('G.A0.09') ? 'G.A0.09' : 'G.A1.25';
+  assert.equal(ordered[0].id, first);
+  assert.deepStrictEqual(index.deep.map(({id, order, prerequisites}) => [id, order, prerequisites]),
+    ordered.map((chapter, i) => [chapter.id, i + 1, pathPrerequisites(chapter, first)]));
+  for (const chapter of today.chapters) {
+    const source = catalog.studyChapters.get(chapter.id);
+    assert.deepEqual(chapter.exercises, serialized(source.exercises.map(({id, objectiveId, familyId, mode, practiceRevision, sinceSchedulePolicy}) =>
+      ({id, objectiveId, familyId, mode, practiceRevision, sinceSchedulePolicy}))));
+  }
+  const expected = ordered.map(({id, level, strand, legacyLessonIds, academyIds}, index) => {
     const sameLevel = modules.filter(module => module.level === level);
     const scores = sameLevel.map(module => module.lessons.filter(lesson => legacyLessonIds.includes(lesson.id)).length);
     const sectionId = level === 'A0' ? `A0:${encodeURIComponent(strand)}` : sameLevel[scores.indexOf(Math.max(...scores))]?.id;
@@ -74,7 +85,7 @@ function verifyPath(items) {
   })));
   const a0 = expected.filter(chapter => chapter.level === 'A0');
   const sections = [
-    ...[...new Map(a0.map(({sectionId, strand}) => [sectionId, strand]))].map(([id, title]) =>
+    ...[...new Map(a0.map(({id, sectionId, strand}) => [sectionId, isOptionalChapter(id) ? 'Звуки и письмо — подробно' : strand]))].map(([id, title]) =>
       ({id, title, level: 'A0', order: a0.find(chapter => chapter.sectionId === id).order})),
     ...modules.map(({id, title, level, checkpoint_id}, index) => ({id, title, level, order: index + 1, checkpointId: checkpoint_id})),
   ].map(section => ({
@@ -188,7 +199,7 @@ try {
   );
   const items = verifyHash(files);
   verifyMembership(items, index.fragmentOwners.exerciseBundles);
-  verifyPath(items);
+  verifyPath(items, index);
   const bundled = {exercises: {}, productive: {}, listening: {}};
   for (const {chapter, editions: part} of items.values()) {
     if (!part || !chapter) continue;
@@ -221,7 +232,7 @@ try {
   assert.deepEqual(bundled, editions);
   assert.deepStrictEqual(
     items.get('today.json').chapters.map(({id, examples}) => [id, examples]),
-    [...catalog.studyChapters.values()].map(chapter => [
+    pathOrder([...catalog.studyChapters.values()]).map(chapter => [
       chapter.id, chapter.examples.slice(0, 1).map(({ro, ru}) => ({ro, ru})),
     ]),
     'Today must include each selectable chapter’s first Romanian/Russian example',

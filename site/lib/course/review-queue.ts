@@ -1,5 +1,6 @@
 import {bucharestDay} from './daily-event.ts';
 import {objectiveProgress, objectiveReviewSchedules, retentionAccess, retentionReadyAt, familiarCheckAt, retentionSeries} from './deep-progress.ts';
+import {isRetiredExercise} from './learner-path.ts';
 import {familiarWait, maintenanceDue} from './retention-schedule.ts';
 import {DAY_MS, MAINTENANCE_STEPS_DAYS} from './review-schedules.ts';
 import {validateStudyPayload} from './study-validation.ts';
@@ -120,6 +121,7 @@ function creditablePractice(
   const at = new Date(now).toISOString();
   for (let index = draft.index; index < draft.ids.length; index++) {
     const item = chapter.exercises.find(item => item.id === draft.ids[index])!;
+    if (!historical && isRetiredExercise(item.id)) continue;
     const resumed = index === draft.index;
     if (resumed && history.some(e => e.id === draft.receipt && e.exerciseId === item.id && e.answer === draft.answer)) continue;
     if (historical && draft.mode === 'retention') {

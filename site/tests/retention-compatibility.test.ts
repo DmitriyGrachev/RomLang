@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as base from './fixtures/retention-9fd259e.ts';
 import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
+import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import * as progress from '../lib/course/deep-progress.ts';
 import * as navigation from '../lib/course/next-action.ts';
 import * as queue from '../lib/course/review-queue.ts';
@@ -49,6 +50,9 @@ function journal(chapter: DeepChapter, entries: Entry[]) {
 }
 
 function compare(chapter: DeepChapter, entries: Entry[], day: number) {
+  if (chapter.exercises.some(item => item.sinceSchedulePolicy === 5)) {
+    chapter = {...chapter, exercises: chapter.exercises.filter(item => item.sinceSchedulePolicy !== 5)};
+  }
   const study = journal(chapter, entries);
   const now = jan(day);
   const studyChapters = chapter === deepChapterMap.get(chapter.id) ? deepChapterMap : new Map([[chapter.id, chapter]]);
@@ -84,7 +88,8 @@ test('P3-5: two help-only exposures never qualified for a historical reassessmen
   const entries: Entry[] = [[1, item('control.01')], [2, item('retention.01'), 'help'], [2, item('o1.recovery'), 'help']];
   assert.deepEqual(compare(chapter, entries, 45).items, []);
   const study = journal(chapter, entries);
-  assert.equal(progress.retentionAccess(chapter, item('retention.01'), study, jan(45)).role, 'evidence');
+  assert.equal(progress.retentionAccess(chapter, item('retention.01'), study, jan(45)).role,
+    isRetiredExercise(item('retention.01').id) ? 'training' : 'evidence');
 });
 
 test('P3-7: historical status follows the old clock, live access admits a spaced family without changing credit', () => {
@@ -104,7 +109,10 @@ test('P3-7: historical status follows the old clock, live access admits a spaced
   assert.equal(navigation.chapterDisplayStatus(chapter, study), 'pending-delayed-check');
   assert.equal(navigation.chapterCheckTarget(chapter.id, study, jan(25), chapter).id, chapter.id + '~retention');
   assert.equal(progress.nextStudyReview(chapter.id, study, chapter, jan(25)), new Date(jan(23)).toISOString());
-  assert.equal(progress.retentionSeries(chapter, study, jan(25))[0].id, item('retention.01').id);
+  const next = progress.retentionSeries(chapter, study, jan(25))[0];
+  assert.ok(next && !isRetiredExercise(next.id));
+  assert.equal(next.objectiveId, item('retention.01').objectiveId);
+  if (!isRetiredExercise(item('retention.01').id)) assert.equal(next.id, item('retention.01').id);
 });
 
 test('P1-1: policy 1 retains the original admission after a later control failure', () => {
@@ -141,7 +149,9 @@ test('P1-1: policy 1 retains the original admission after a later control failur
 
 test('policy 1 matches 9fd259e for thirteen histories per objective and a full pass per chapter', () => {
   let total = 0, pairs = 0;
-  for (const chapter of deepChapters) {
+  for (const current of deepChapters) {
+    if (current.sinceSchedulePolicy === 5) continue;
+    const chapter = {...current, exercises: current.exercises.filter(item => item.sinceSchedulePolicy !== 5)};
     const full: Entry[] = [];
     for (const {id} of chapter.objectives) {
       const tasks = chapter.exercises.filter(item => item.objectiveId === id);
