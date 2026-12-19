@@ -1,0 +1,69 @@
+.rl-ds.rl-reading {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--rl-ds-ink);
+  background: var(--rl-ds-bg);
+  scroll-padding-top: calc(84px + env(safe-area-inset-top));
+}
+
+.rl-reading-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: calc(10px + env(safe-area-inset-top)) max(16px, (100% - 760px) / 2) 10px;
+  background: var(--rl-ds-surface);
+  border-bottom: 1px solid var(--rl-ds-line);
+}
+
+.rl-reading-body {
+  width: min(760px, 100% - 32px);
+  margin: 24px auto calc(64px + env(safe-area-inset-bottom));
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.rl-reading-body :is(h1, h2, h3, h4, h5) {
+  font: 650 1.25rem/1.3 var(--rl-ds-display);
+  margin: 1.5em 0 .6em;
+}
+
+.rl-reading-body :is(h1, h2:first-child, .rl-lesson-article > h3) {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-top: 0;
+}
+
+.rl-reading-body :is(p, .rl-lesson-example) { margin-block: .8rem; }
+.rl-reading-body .rl-lesson-example p { margin: 0; }
+.rl-reading-body :is(ul, ol) { padding-inline-start: 1.35rem; }
+.rl-reading-body ul { list-style: disc; }
+.rl-reading-body ol { list-style: decimal; }
+.rl-reading-body a { color: var(--rl-ds-blue); text-decoration: underline; text-underline-offset: .2em; }
+.rl-reading-contents { padding: 1rem; border-radius: var(--rl-ds-radius-l); background: var(--rl-ds-surface); }
+.rl-reading-contents ul { columns: 2 17rem; margin: .5rem 0 0; }
+.rl-reading-contents li { break-inside: avoid; }
+.rl-reading-contents a { display: inline-block; padding-block: .3rem; }
+
+.rl-reading .grammar-system :is(.grammar-system-cards > div, .grammar-model-lab, .grammar-time-map > article,
+  .grammar-form-result, .grammar-formula, .grammar-person-buttons button, select) {
+  background: var(--rl-ds-surface);
+  border-color: var(--rl-ds-line-2);
+  color: var(--rl-ds-ink);
+  min-width: 0;
+}
+
+.rl-reading .grammar-system :is(.grammar-stem, .grammar-time-map header span, .text-button) {
+  color: var(--rl-ds-blue);
+}
+
+.rl-reading .grammar-person-buttons button.selected { background: var(--rl-ds-blue-soft); }
+.rl-reading .deep-table-wrap { overflow-x: auto; }
+.rl-reading .deep-table-wrap :is(td, th) { padding: .5rem; border-bottom: 1px solid var(--rl-ds-line); }

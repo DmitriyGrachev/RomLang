@@ -103,7 +103,7 @@ test('Reference maps every material to its first chapter or actual situation sec
 type LinkClick = { button: number; ctrlKey?: boolean; preventDefault: () => void };
 type Element = ReactElement<{
   children?: ReactNode; type?: string; onClick?: (event?: LinkClick) => void; onFocus?: () => void;
-  href?: string; role?: string;
+  href?: string; role?: string; id?: string; title?: string; onClose?: () => void;
   retry?: () => void;
   onChange?: (event: { target: { value: string } }) => void; 'aria-label'?: string; 'aria-pressed'?: boolean;
 }>;
@@ -170,14 +170,19 @@ test('Reference fetches on focus or input, retries, opens a section and filters 
   const loaded = render();
   const resultList = elements(loaded).find(node => node.props['aria-label'] === 'Результаты поиска')!;
   const chapterLink = elements(resultList).find(node => node.type === 'a')!;
-  assert.equal(chapterLink.props.href, '?page=learn&id=G.A2.09%7Etextbook-formation');
+  assert.equal(chapterLink.props.href, '?page=reference&id=G.A2.09%7Etextbook-formation');
   const preventDefault = t.mock.fn();
   chapterLink.props.onClick!({ button: 0, ctrlKey: true, preventDefault });
   assert.equal(preventDefault.mock.callCount(), 0);
   assert.equal(destinations.length, 0);
   chapterLink.props.onClick!({ button: 0, preventDefault });
   assert.equal(preventDefault.mock.callCount(), 1);
-  assert.deepEqual(destinations.pop(), ['learn', 'G.A2.09~textbook-formation']);
+  assert.equal(destinations.length, 0);
+  const reading = elements(render()).find(node => node.props.id === 'G.A2.09~textbook-formation');
+  assert.ok(reading?.props.onClose);
+  reading.props.onClose();
+  assert.equal(elements(render()).find(node => node.props.onClose), undefined);
+  assert.ok(elements(render()).some(node => node.props.href === chapterLink.props.href));
   await t.test('Reference shows housing suggestions at all levels and A1', () => {
     const changeQuery = elements(loaded).find(node => node.props.type === 'search')!.props.onChange!;
     const changeLevel = elements(loaded).find(node => node.type === 'select')!.props.onChange!;
@@ -210,4 +215,25 @@ test('Reference fetches on focus or input, retries, opens a section and filters 
     materialButtons(filtered)[rowIndex].props.onClick!();
     assert.deepEqual(destinations.pop(), [page, b2[rowIndex].id]);
   }
+});
+
+test('Из Сегодня карта открывается сразу, из справочника доступны оба обзора', () => {
+  const destinations: [string, string | undefined][] = [];
+  const navigate = (page: string, id?: string) => destinations.push([page, id]);
+  const page = mount();
+  const render = () => elements(page.render(ReferencePage, {navigate}));
+  for (const title of ['Карта румынского', 'Как устроена грамматика']) {
+    render().find(node => node.props.children === title)!.props.onClick!();
+    const dialog = render().find(node => node.props.title === title);
+    assert.ok(dialog?.props.onClose);
+    dialog.props.onClose();
+    assert.ok(!render().some(node => node.props.onClose));
+  }
+  page.unmount();
+  assert.equal(destinations.length, 0);
+  const today = mount();
+  const tree = today.render(ReferencePage, {navigate, initialId: 'romanian-map'});
+  elements(tree).find(node => node.props.title === 'Карта румынского')!.props.onClose!();
+  assert.deepEqual(destinations, [['reference', undefined]]);
+  today.unmount();
 });
