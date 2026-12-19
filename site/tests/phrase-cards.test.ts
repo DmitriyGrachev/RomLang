@@ -10,9 +10,12 @@ import {getStateV2, postEventsV2} from '../lib/course/learning-sync-v2.ts';
 import {serverCatalog} from '../lib/course/server-catalog.ts';
 import type {LearningEvent} from '../lib/course/types.ts';
 import {phraseMap} from '../lib/course/phrase-catalog.ts';
-import {createAccumulator, emptySnapshot, validateEvent} from '../lib/course/records.ts';
+import {createAccumulator, emptySnapshot, reduceEvents, validateEvent} from '../lib/course/records.ts';
 import {DAY_MS} from '../lib/course/review-schedules.ts';
-import {deferWordBundle, reviewQueueData, restoreReviewPortion} from '../lib/course/view-data/review.ts';
+import {
+  deferWordBundle, newReviewCheckpoint, phraseAudioExposure, phraseSolutionExposure,
+  preparePhraseReveal, prepareReviewAnswer, reviewQueueData, restoreReviewPortion,
+} from '../lib/course/view-data/review.ts';
 import {generate} from '../scripts/bench-event-log.mjs';
 
 const id = 'phrase.A0.09.01';
@@ -149,6 +152,122 @@ test('Сервер принимает оба направления, повто�
   assert.equal(restored.wordAttempts[id].length, 2);
   assert.equal(restored.wordReviews[id + ':recognition'].streak, 1);
   assert.equal(restored.wordReviews[id + ':recall'].streak, 0);
+});
+
+const recognition = {kind: 'word', mode: 'recognition', refId: id} as const;
+const recall = {...recognition, mode: 'recall'} as const;
+
+function compareAt(time: number) {
+  const {outbox} = newReviewCheckpoint();
+  const portion = {keys: ['word:' + id + ':recognition'], index: 0, previousKeys: [], startedAt: time,
+    updatedAt: time, pendingIds: [], feedback: [], shownWordIds: []};
+  const audio = {...phraseAudioExposure(id), at: new Date(time).toISOString()};
+  const reveal = preparePhraseReveal(recognition, 'compare', true, false, outbox, portion, emptySnapshot(), time)!;
+  const {lockedAt, id: revealId} = reveal.translation!;
+  assert.equal(lockedAt, time);
+  const answer = prepareReviewAnswer(recognition, '', true, false, emptySnapshot(), time, revealId);
+  assert.equal(answer.payload.assisted, false);
+  return {audio, show: reveal.writes[0], answer};
+}
+
+test('V2 проверяет устаревшую самооценку на момент сравнения, исключая только собственное раскрытие', async () => {
+  const grading = serverCatalog();
+  for (const delta of [-DAY_MS, -DAY_MS + 1, -60_000, 0, 1]) {
+    const store = new MemoryLearningStore();
+    const send = (events: LearningEvent[]) =>
+      postEventsV2(store, 'race', grading, {events, baseRevision: 0}, at(2));
+    const foreign = compareAt(start + delta);
+    const own = compareAt(start);
+    await send([foreign.audio, foreign.show]);
+    await send([own.audio, own.show]);
+    // A newer reveal from a third device must not hide an earlier one or help retroactively.
+    await send([compareAt(start + 60_000).show]);
+    const assisted = delta <= 0 && delta > -DAY_MS;
+    const before = (await getStateV2(store, 'race', grading)).envelope;
+    assert.equal(resumeEnvelope(catalog, before).validate(own.answer).payload.assisted, assisted);
+    const receipt = await send([own.answer]);
+    assert.equal(receipt.accepted[0].payload.assisted, assisted, String(delta));
+    assert.equal((await send([own.audio, own.show, own.answer])).accepted.length, 0);
+    const after = (await getStateV2(store, 'race', grading)).envelope.state;
+    assert.equal(after.wordAttempts[id].length, 1);
+    assert.equal(after.wordReviews[id + ':recognition'].streak, assisted ? 0 : 1);
+  }
+});
+
+test('V2 защищает RU → RO после звука, показа текста и решения, даже при обратном порядке доставки', async () => {
+  const grading = serverCatalog();
+  const {audio, show} = compareAt(start);
+  const first = prepareReviewAnswer(recall, 'Bună ziua!', undefined, false, emptySnapshot(), start);
+  const solution = phraseSolutionExposure(first);
+  for (const exposure of [audio, show, solution]) {
+    const store = new MemoryLearningStore();
+    const send = (events: LearningEvent[]) =>
+      postEventsV2(store, 'recall', grading, {events, baseRevision: 0}, at(2));
+    await send([exposure, compareAt(start + 2 * DAY_MS).show]);
+    if (exposure === solution) {
+      const saved = (await send([first])).accepted[0];
+      assert.equal(saved.payload.assisted, false);
+      assert.equal(saved.payload.rules, 7);
+    }
+    for (const delta of [0, DAY_MS - 1, DAY_MS]) {
+      const stale = prepareReviewAnswer(recall, 'Bună ziua!', undefined, false, emptySnapshot(), start + delta);
+      const receipt = (await send([stale])).accepted[0];
+      assert.equal(receipt.payload.assisted, delta < DAY_MS);
+      assert.equal((await send([stale])).accepted.length, 0);
+    }
+    const {state} = (await getStateV2(store, 'recall', grading)).envelope;
+    assert.deepEqual(state.wordAttempts[id].slice(-3).map(attempt => attempt.assisted), [true, true, false]);
+  }
+});
+
+test('V2 учитывает более раннюю подсказку в хвосте общего пакета двух вкладок в обоих направлениях', async () => {
+  const grading = serverCatalog();
+  const store = new MemoryLearningStore();
+  const own = compareAt(start);
+  const earlier = compareAt(start - 60_000);
+  const typed = prepareReviewAnswer(recall, 'Bună ziua!', undefined, false, emptySnapshot(), start);
+  for (const [user, events] of [
+    ['listen', [own.show, own.answer, earlier.show]],
+    ['type', [typed, phraseSolutionExposure(typed), earlier.audio]],
+    ['independent', [typed, phraseSolutionExposure(typed)]],
+  ] as const) {
+    const result = await postEventsV2(store, user, grading, {events: [...events], baseRevision: 0}, at(2));
+    const assisted = user !== 'independent';
+    assert.equal(result.accepted.find(event => event.type === 'wordReview')?.payload.assisted, assisted);
+    const {state} = (await getStateV2(store, user, grading)).envelope;
+    assert.equal(state.wordAttempts[id][0].assisted, assisted);
+  }
+});
+
+test('V2 и импорт сохраняют срок ровно через сутки от самостоятельного сравнения', async () => {
+  const grading = serverCatalog();
+  const store = new MemoryLearningStore();
+  for (const day of [0, 1]) {
+    const {audio, show, answer} = compareAt(start + day * DAY_MS);
+    const events = [audio, show, answer];
+    assert.equal((await importEvents(store, 'import', grading, events, at(2))).accepted, 3);
+    await postEventsV2(store, 'live', grading, {events, baseRevision: day * 3}, at(2));
+  }
+  for (const user of ['live', 'import']) {
+    const {state} = (await getStateV2(store, user, grading)).envelope;
+    const review = state.wordReviews[id + ':recognition'];
+    assert.equal(review.streak, 2);
+    assert.equal(review.due, at(4));
+  }
+});
+
+test('Старое слово сохраняет направление показа, записанную оценку и прежнюю серию при воспроизведении', () => {
+  const wordId = 'A1.d001';
+  const shown: LearningEvent = {id: 'legacy.show', at: at(0), type: 'wordExposure', payload: {wordId, mode: 'recognition'}};
+  const checked: LearningEvent = {id: 'legacy.check', at: at(0), type: 'wordReview', payload: {
+    wordId, mode: 'recall', answer: 'старый вариант', assisted: false, rules: 6,
+    result: {correct: true, spelling: false, canonical: 'старый эталон'},
+  }};
+  const restored = reduceEvents([shown, checked], catalog);
+  assert.deepEqual(restored.wordExposures, {[wordId + ':recognition']: start});
+  assert.equal(restored.wordReviews[wordId + ':recall'].streak, 1);
+  assert.equal(restored.wordAttempts[wordId][0].canonical, 'старый эталон');
+  assert.equal(validateEvent(checked, catalog, restored).payload.assisted, false);
 });
 
 test('Возврат пропускает факультатив и не подставляет его черновик в следующую карточку', () => {

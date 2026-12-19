@@ -10,10 +10,12 @@ import {checkTitle, objectiveMarker} from '../../lib/course/exercise-visibility.
 import {newLearningEvent} from '../../lib/course/learning-event.ts';
 import {InvalidEventError} from '../../lib/course/learning-errors.ts';
 import {reviewCheckpointKey} from '../../lib/course/round-checkpoint.ts';
+import {isPhraseAudio} from '../../lib/course/word-memory.ts';
 import type {LearningEvent, Level, WordRecallItem} from '../../lib/course/types.ts';
 import {
   deferWordBundle, gradeGuestReview, guestReviewSnapshot, loadReviewQueueData, parseReviewCheckpoint, preparePhraseReveal, prepareReviewAnswer,
-  hasReviewHelp, isReviewPortionRecent, newReviewCheckpoint, recentReviewHelp, restoreReviewPortion, reviewOutcome,
+  hasReviewHelp, isReviewPortionRecent, newReviewCheckpoint, phraseAudioExposure, phraseSolutionExposure,
+  recentReviewHelp, restoreReviewPortion, reviewOutcome,
   reviewPortion, reviewTarget, settleReviewCheckpoint, withReviewHelpShown, withReviewWrites, type ReviewCheckpoint, type ReviewPortion,
 } from '../../lib/course/view-data/review.ts';
 import type {Navigate} from '../components/CourseApp';
@@ -330,7 +332,20 @@ function useReviewProgress(
     return true;
   }
 
-  return {checkpoint, provisional, syncError, writeError, retryWrites, markHelpShown, save};
+  function recordAudio(key: string, initial: ReviewPortion, wordId: string) {
+    // Playback may finish after a draft edit. Keep the current draft and ignore a previous card's callback.
+    const previous = current.current.portion;
+    const portion = previous ?? initial;
+    if (portion.keys[portion.index] !== key) return false;
+    try {
+      return save(previous, portion, [phraseAudioExposure(wordId)]);
+    } catch {
+      setWriteError('Браузер не сохранил отметку о прослушивании.');
+      return false;
+    }
+  }
+
+  return {checkpoint, provisional, syncError, writeError, retryWrites, markHelpShown, save, recordAudio};
 }
 
 function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props & {
@@ -350,7 +365,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   const key = keys[cursor];
   const pendingIds = new Set(portion.pendingIds);
   const pending = outbox.prepared.filter(write => pendingIds.has(write.event.id));
-  const checking = pending.some(write => write.key === key && !provisional.has(write.event.id));
+  const checking = pending.some(write => write.key === key && !isPhraseAudio(write.event) && !provisional.has(write.event.id));
   const pendingError = syncError || (!learning.hasSnapshot && learning.status === 'error' ? learning.error : '');
   const [pinnedContent, setPinnedContent] = useState<Loaded | null>(() => savedPortion ? loaded : null);
   const byKey = new Map([
@@ -363,12 +378,12 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   const outcomes = keys.flatMap(key => byKey.get(key) ?? []);
   const feedback = key && !checking ? byKey.get(key) : undefined;
   const exposures = [...portion.feedback, ...pending].filter(write => write.key === key && write.event.type === 'wordExposure');
-  const translation = exposures.find(write => write.event.payload.mode === 'recall');
-  const revealed = Boolean(translation);
-  const textHelp = exposures.some(write => write.event.payload.mode === 'recognition');
-  const [independentTranslation, setIndependentTranslation] = useState<{id: string; at: number}>();
-  const [heardKey, setHeardKey] = useState<string>();
+  const [translation, setTranslation] = useState<{id: string; lockedAt?: number}>();
   const target = key ? reviewTarget(key) : undefined;
+  const phrase = target?.kind === 'word' && target.refId.startsWith('phrase.A0.');
+  const revealed = exposures.some(({event}) => phrase ? event.id === translation?.id : event.payload.mode === 'recall');
+  const textHelp = exposures.some(write => write.event.payload.mode === 'recognition');
+  const [heardKey, setHeardKey] = useState<string>();
   const seen = new Set([...previousKeys, ...keys]);
   const remaining = data.dueItems.filter(item => !seen.has(item.key)).length;
   const current = target?.kind === 'objective' ? data.dueItems.find(item => item.key === key)
@@ -388,13 +403,12 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
   const remember = useRef<HTMLButtonElement>(null);
   const forget = useRef<HTMLButtonElement>(null);
   const recognition = target?.kind === 'word' && target.mode === 'recognition';
-  const phrase = level === 'A0';
   const word = target?.kind === 'word'
     ? custom ? (!custom.deleted ? {ro: custom.ro, ru: custom.ru, recall: {prompt: custom.ru, answers: [custom.ro]}} : undefined)
       : dictionary instanceof Map ? dictionary.get(target.refId) : undefined
     : undefined;
   const solution = feedback?.grade.canonical || ending?.answers[0] || word?.recall?.answers[0];
-  const showingHelp = Boolean(recognition ? word && !checking && (revealed || feedback)
+  const showingHelp = !phrase && Boolean(recognition ? word && !checking && (revealed || feedback)
     : feedback && !feedback.self && solution);
   const lastShownKey = useRef<string | undefined>(undefined);
 
@@ -465,7 +479,7 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     if (target?.kind !== 'word' || revealed || checking || feedback) return;
     if (action === 'compare' && !answer.trim()) return;
     const reveal = preparePhraseReveal(target, action, heardKey === key, textHelp, outbox, portion, learning.snapshot, now);
-    if (reveal && write(reveal.writes)) setIndependentTranslation(reveal.locked);
+    if (reveal && write(reveal.writes)) setTranslation(reveal.translation);
   }
 
   function openTranslation() {
@@ -487,14 +501,14 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     if (hasRecall ? !recognition || !revealed : recognition || (!typed && !reveal)) return;
     try {
       if (typed.length > 200) throw new Error('Ответ должен быть не длиннее 200 символов.');
-      const locked = phrase && hasRecall && independentTranslation?.id === translation?.event.id ? independentTranslation : undefined;
+      const locked = phrase && hasRecall && translation?.lockedAt !== undefined ? translation : undefined;
       const event = prepareReviewAnswer(target, typed, hasRecall ? response.recalled : undefined,
         phrase && hasRecall ? !locked
           : reveal || revealed || hasReviewHelp(outbox, portion, target, now),
-        learning.snapshot, locked?.at ?? now);
+        learning.snapshot, locked?.lockedAt ?? now, locked?.id);
       const writes = [event];
       if (phrase && target.kind === 'word' && !hasRecall) {
-        writes.push(newLearningEvent('wordExposure', {wordId: target.refId, mode: 'recognition'}, event.at));
+        writes.push(phraseSolutionExposure(event));
       } else if (target.kind === 'word' && !hasRecall) {
         // A replay of this answer must grade it before the solution it displays.
         writes.push(newLearningEvent('wordExposure', {wordId: target.refId, mode: 'recall'}, new Date(now + 1).toISOString()));
@@ -607,7 +621,9 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     card = <>
       <h2 className="rl-review-prompt">
         {phrase && !textHelp && !revealed && !feedback ? 'Послушай фразу' : <RomanianText>{word.ro}</RomanianText>}
-        {' '}<SayButton key={key} text={word.ro} onComplete={phrase ? () => setHeardKey(key) : undefined} />
+        {' '}<SayButton key={key} text={word.ro} onComplete={phrase ? () => {
+          if (progress.recordAudio(key, initialPortion, target.refId)) setHeardKey(key);
+        } : undefined} />
       </h2>
       {phrase && !revealed && !feedback && <form className="rl-review-answer" onSubmit={event => {
         event.preventDefault();
