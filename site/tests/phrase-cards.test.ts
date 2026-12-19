@@ -239,6 +239,41 @@ test('V2 учитывает более раннюю подсказку в хво
   }
 });
 
+test('Импорт учитывает помощь в обоих направлениях независимо от порядка событий в пакете', async () => {
+  const grading = serverCatalog();
+  const own = compareAt(start);
+  const earlier = compareAt(start - 60_000);
+  const typed = prepareReviewAnswer(recall, 'Bună ziua!', undefined, false, emptySnapshot(), start);
+  const solution = phraseSolutionExposure(typed);
+  for (const [mode, pair, exposure, assisted] of [
+    ['recall', [typed, solution], earlier.show, true],
+    ['recall', [typed, solution], earlier.audio, true],
+    ['recognition', [own.show, own.answer], earlier.show, true],
+    ['recognition', [own.show, own.answer], earlier.audio, false],
+    ['recall', [typed, solution], compareAt(start + 1).show, false],
+  ] as const) {
+    for (const events of [[...pair, exposure], [exposure, ...pair]]) {
+      const store = new MemoryLearningStore();
+      assert.deepEqual(await importEvents(store, 'batch', grading, events, at(2)), {accepted: 3, skipped: 0});
+      const {state} = (await getStateV2(store, 'batch', grading)).envelope;
+      assert.equal(state.wordAttempts[id][0].assisted, assisted, mode);
+      assert.equal(state.wordReviews[id + ':' + mode].streak, assisted ? 0 : 1, mode);
+    }
+  }
+});
+
+test('Импорт более ранней подсказки с дублем уже принятого ответа сохраняет его оценку', async () => {
+  const grading = serverCatalog();
+  const store = new MemoryLearningStore();
+  const {show, answer} = compareAt(start);
+  await importEvents(store, 'saved', grading, [show, answer], at(1));
+  const events = [answer, compareAt(start - 60_000).show];
+  assert.deepEqual(await importEvents(store, 'saved', grading, events, at(2)), {accepted: 1, skipped: 1});
+  const {state} = (await getStateV2(store, 'saved', grading)).envelope;
+  assert.deepEqual(state.wordAttempts[id].map(attempt => attempt.assisted), [false]);
+  assert.equal(state.wordReviews[id + ':recognition'].streak, 1);
+});
+
 test('V2 и импорт сохраняют срок ровно через сутки от самостоятельного сравнения', async () => {
   const grading = serverCatalog();
   const store = new MemoryLearningStore();

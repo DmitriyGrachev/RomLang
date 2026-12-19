@@ -333,7 +333,7 @@ function useReviewProgress(
   }
 
   function recordAudio(key: string, initial: ReviewPortion, wordId: string) {
-    // Playback may finish after a draft edit. Keep the current draft and ignore a previous card's callback.
+    // Playback may start after a draft edit. Keep the current draft and ignore a previous card's callback.
     const previous = current.current.portion;
     const portion = previous ?? initial;
     if (portion.keys[portion.index] !== key) return false;
@@ -621,9 +621,9 @@ function ReviewRound({loaded, storageKey, learning, navigate, progress}: Props &
     card = <>
       <h2 className="rl-review-prompt">
         {phrase && !textHelp && !revealed && !feedback ? 'Послушай фразу' : <RomanianText>{word.ro}</RomanianText>}
-        {' '}<SayButton key={key} text={word.ro} onComplete={phrase ? () => {
-          if (progress.recordAudio(key, initialPortion, target.refId)) setHeardKey(key);
-        } : undefined} />
+        {' '}<SayButton key={key} text={word.ro}
+          onPlay={phrase ? () => progress.recordAudio(key, initialPortion, target.refId) : undefined}
+          onComplete={phrase ? () => setHeardKey(key) : undefined} />
       </h2>
       {phrase && !revealed && !feedback && <form className="rl-review-answer" onSubmit={event => {
         event.preventDefault();

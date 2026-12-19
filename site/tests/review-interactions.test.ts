@@ -285,9 +285,16 @@ function unlockPhrase(learning: Learning, source = phraseChapter) {
 type Review = Awaited<ReturnType<typeof openReview>>;
 
 function playback(tree: ReactNode) {
-  const {text, onComplete} = find(tree, node => node.type === SayButton).props;
+  const {text, onPlay, onComplete} = find(tree, node => node.type === SayButton).props;
+  assert.equal(typeof onPlay, 'function');
   assert.equal(typeof onComplete, 'function');
-  return {text: String(text), onComplete: onComplete as () => void};
+  return {text: String(text), onPlay: onPlay as () => boolean | void, onComplete: onComplete as () => void};
+}
+
+function listen(tree: ReactNode) {
+  const audio = playback(tree);
+  assert.notEqual(audio.onPlay(), false);
+  audio.onComplete();
 }
 
 function translate(page: Review, value = 'Здравствуйте') {
@@ -311,7 +318,7 @@ test('Фраза: фиксируем перевод до раскрытия, с�
   const first = await openReview(props);
   const tree = first.render();
   assert.ok(!nodes(tree).some(node => [phrase.ro, phrase.ru].includes(String(node.props.children))));
-  playback(tree).onComplete();
+  listen(tree);
   assert.equal(translate(first), false);
   t.mock.timers.tick(1);
   const revealed = await first.settle();
@@ -334,7 +341,7 @@ test('Фраза: фиксируем перевод до раскрытия, с�
   second.close();
 });
 
-for (const help of ['текст', 'звук']) {
+for (const help of ['текст', 'звук', 'прерванный звук']) {
   test('Черновик RU → RO после помощи в другой вкладке · ' + help, async t => {
     const {learning, navigate, storage, record, check} = driver(t);
     unlockPhrase(learning);
@@ -351,11 +358,16 @@ for (const help of ['текст', 'звук']) {
     const second = await openReview(props);
     const tree = second.render();
     if (help === 'текст') press(tree, 'Без звука · показать текст');
-    else playback(tree).onComplete();
+    else if (help === 'звук') listen(tree);
+    else {
+      assert.notEqual(playback(tree).onPlay(), false);
+      assert.equal(translate(second), true);
+    }
     const before = await second.settle();
     assert.ok(!nodes(before).some(node => node.props.children === phrase.ru));
     find(before, node => node.type === 'input' && node.props.lang === 'ru');
     assert.equal(learning.snapshot.wordExposures[phrase.id + ':recall'], Date.now());
+    if (help === 'прерванный звук') t.mock.timers.tick(800);
     second.close();
     storage.clear();
     for (const [key, value] of tab) storage.set(key, value);
@@ -378,6 +390,8 @@ test('Дослушивание сохраняет ввод, а через ров
     const page = await openReview({learning, navigate});
     const audio = playback(page.render());
     assert.equal(translate(page), true);
+    assert.notEqual(audio.onPlay(), false);
+    assert.equal(translate(page), true);
     audio.onComplete();
     const input = find(page.render(), node => node.type === 'input');
     assert.equal(input.props.value, 'Здравствуйте');
@@ -399,9 +413,9 @@ test('Без завершённого звука, при отказе и отм�
   unlockPhrase(learning);
   const page = await openReview({learning, navigate});
   assert.equal(translate(page), true);
-  const {text, onComplete} = playback(page.render());
+  const {text, onPlay, onComplete} = playback(page.render());
   const failures: string[] = [];
-  const play = () => playCourseAudio({cues: [{text}], rate: 1, onComplete,
+  const play = () => playCourseAudio({cues: [{text}], rate: 1, onPlay, onComplete,
     onSource() {}, onFallback: message => failures.push(message)});
   play();
   await flush();
@@ -429,6 +443,7 @@ test('Завершение звука прошлой карточки не от�
   unlockPhrase(learning, otherPhraseChapter);
   const page = await openReview({learning, navigate});
   const previous = playback(page.render());
+  assert.notEqual(previous.onPlay(), false);
   previous.onComplete();
   assert.equal(translate(page), false);
   t.mock.timers.tick(1);
@@ -438,6 +453,7 @@ test('Завершение звука прошлой карточки не от�
   assert.notEqual(current.text, previous.text);
   previous.onComplete();
   assert.equal(translate(page), true);
+  assert.notEqual(current.onPlay(), false);
   current.onComplete();
   assert.equal(translate(page, 'Добрый вечер'), false);
   page.close();
@@ -448,7 +464,7 @@ test('Новая вкладка после сравнения без самоо�
   unlockPhrase(learning);
   const props = {learning, navigate};
   const first = await openReview(props);
-  playback(first.render()).onComplete();
+  listen(first.render());
   assert.equal(translate(first), false);
   t.mock.timers.tick(1);
   find(await first.settle(), node => node.props.children === phrase.ru);
@@ -457,7 +473,7 @@ test('Новая вкладка после сравнения без самоо�
   storage.clear();
   t.mock.timers.tick(60_000);
   const second = await openReview(props);
-  playback(second.render()).onComplete();
+  listen(second.render());
   assert.equal(translate(second), false);
   t.mock.timers.tick(1);
   rememberPhrase(await second.settle());
@@ -473,7 +489,7 @@ test('Раскрытие из прежней версии с единствен�
   unlockPhrase(learning);
   record('wordExposure', {wordId: phrase.id, mode: 'recall'}, -0.5);
   const page = await openReview({learning, navigate});
-  playback(page.render()).onComplete();
+  listen(page.render());
   assert.equal(translate(page), false);
   t.mock.timers.tick(1);
   rememberPhrase(await page.settle());
@@ -490,7 +506,7 @@ test('Отложенное подтверждение раскрытия сох�
   const queued = new Promise<boolean>(resolve => { release = () => resolve(true); });
   learning.whenQueued = () => queued;
   const lockedAt = Date.now();
-  playback(page.render()).onComplete();
+  listen(page.render());
   assert.equal(translate(page), false);
   await page.settle();
   assert.equal(writes.length, 2);
