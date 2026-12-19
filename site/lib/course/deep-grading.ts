@@ -4,7 +4,8 @@ import type {DeepExercise,StudyEvidence} from './deep-types.ts';
 export const DEEP_VERSION='3.0.0';
 export const studyIssueCategories={spelling:'Написание',form:'Форма слова',syntax:'Построение фразы',vocabulary:'Выбор слова',cohesion:'Связность',register:'Регистр и тон'};
 export function normalizeDeep(value:string){return value.normalize('NFC').toLocaleLowerCase('ro').replaceAll('ş','ș').replaceAll('ţ','ț').replace(/[’‘]/g,"'").replace(/[‐‑]/g,'-').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim()}
-export type DeepAnswerKey = Pick<DeepExercise, 'answers' | 'kind' | 'caseSensitive' | 'punctuationSensitive'>;
+export type DeepAnswerKey = Pick<DeepExercise,
+ 'answers' | 'kind' | 'caseSensitive' | 'punctuationSensitive' | 'acceptMissingMarks'>;
 
 export function normalizeForAnswerKey(s: string, item: DeepAnswerKey) {
  let normalized = s.normalize('NFC').replaceAll('ş', 'ș').replaceAll('ţ', 'ț').replaceAll('Ş', 'Ș').replaceAll('Ţ', 'Ț')
@@ -24,7 +25,10 @@ export function gradeDeepAnswer(answer:string,item:DeepAnswerKey):{status:'corre
  const value=normalizeForAnswerKey(answer,item);const canonical=item.answers.find(a=>normalizeForAnswerKey(a,item)===value);
  if(value&&canonical)return {status:'correct',canonical};
  const missing=spellingVariant(value,item);
- return {status:value&&missing?'spelling':'incorrect',canonical:missing??item.answers[0]??''};
+ if (value && missing) {
+  return {status: item.acceptMissingMarks === true ? 'correct' : 'spelling', canonical: missing};
+ }
+ return {status:'incorrect',canonical:item.answers[0]??''};
 }
 
 export function studyAnswerFeedback(answer: string, item: DeepExercise, receipt: StudyEvidence): ReturnType<typeof gradeDeepAnswer> {

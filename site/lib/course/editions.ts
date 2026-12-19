@@ -56,6 +56,7 @@ export function attemptReview(item: DeepExercise, receipt: StudyEvidence, editio
     ? {...item, context: undefined, translation: undefined, choices: undefined,
         caseSensitive: undefined, punctuationSensitive: undefined, ...old}
     : item;
+  if (old && old.acceptMissingMarks === undefined) delete exercise.acceptMissingMarks;
   return {
     exercise,
     note: old ? previousEditionNote : undefined,

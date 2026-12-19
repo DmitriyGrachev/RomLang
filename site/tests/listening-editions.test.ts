@@ -40,6 +40,11 @@ test('both grading catalogs distinguish the prior key from the replacement in ev
       const early = validateEvent(event('early',{...task, answers:before}),source,blank,'import');
       assert.equal(early.payload.score,before.length);
       assert.ok(!Object.hasOwn(early.payload,'rules'));
+      const rules6 = event('rules6', {...task, answers: now, rules: 6, score: 0});
+      const imported = validateEvent(rules6, source, blank, 'import');
+      assert.equal(imported.payload.edition, 2);
+      assert.equal(imported.payload.score, now.length);
+      assert.equal(imported.payload.rules, GRADING_RULES);
       for (const ctx of [false,'receipt','import'] as const) {
         const submission = event('current', {...task, answers:now, rules:ctx === 'import'?GRADING_RULES:5, edition:1});
         const current = validateEvent(submission,source,reduceEvents([restored],source),ctx);

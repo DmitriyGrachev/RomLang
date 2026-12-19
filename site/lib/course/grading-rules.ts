@@ -2,4 +2,5 @@
 // 3: before the 2026-12-11 grading backlog (batches 8–10, A0/A1).
 // 4: before the 2026-12-12 stage 3 practice-quality rewrite (in-place items with new situations and keys).
 // 5: before the listening scenarios and answer sets were revised in Stage 10.
-export const GRADING_RULES = 6;
+// 6: before selected written phrases accepted omitted Romanian marks.
+export const GRADING_RULES = 7;

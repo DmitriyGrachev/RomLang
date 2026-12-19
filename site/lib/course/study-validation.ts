@@ -1,5 +1,5 @@
 import {listeningAnswerKey, type ListeningKey} from './listening-answers.ts';
-import {DEEP_VERSION,gradeDeepAnswer,studyIssueCategories} from './deep-grading.ts';
+import {DEEP_VERSION,gradeDeepAnswer,studyIssueCategories,type DeepAnswerKey} from './deep-grading.ts';
 import {contentReferenceError} from './content-reference.ts';
 import {importAnswerKey, listeningEdition, productiveEdition, productiveHelp} from './editions.ts';
 import {writingRubric} from './deep-writing.ts';
@@ -8,7 +8,8 @@ import {SCHEDULE_POLICY} from './retention-schedule.ts';
 import {DAY_MS, FAMILIAR_CHECK_DAYS} from './review-schedules.ts';
 import type {DeepChapter,DeepExercise,StudyEvidence,StudyEvaluation} from './deep-types.ts';
 
-type ExerciseKey = Pick<DeepExercise,'id'|'objectiveId'|'familyId'|'mode'|'practiceRevision'|'sinceSchedulePolicy'|'answers'|'kind'|'caseSensitive'|'punctuationSensitive'>;
+type ExerciseKey = DeepAnswerKey & Pick<DeepExercise,
+  'id' | 'objectiveId' | 'familyId' | 'mode' | 'practiceRevision' | 'sinceSchedulePolicy'>;
 type RubricKey = {key: string};
 export type StudyValidationChapter = {
   editionIndex?: DeepChapter['editionIndex'];
