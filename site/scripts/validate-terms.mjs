@@ -42,10 +42,66 @@ function scanJson(counts, layer, id, path, value) {
   }
 }
 
+const inlineTags = new Set([
+  'a', 'abbr', 'b', 'bdi', 'bdo', 'cite', 'code', 'del', 'em', 'i', 'ins', 'kbd',
+  'mark', 'q', 's', 'samp', 'small', 'span', 'strong', 'sub', 'sup', 'time', 'u', 'var',
+]);
+
 // Читаем исходники как данные. Старая копия не требует установки зависимостей.
-function scanModule(counts, file, source) {
+export function scanModule(file, source, counts = {}) {
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest);
+  const occurrences = new Map();
+
+  function scanJsx(node, path, id) {
+    const tag = node.openingElement?.tagName.getText(tree) ?? 'fragment';
+    const key = [...path, tag].join('.');
+    const index = (occurrences.get(key) ?? 0) + 1;
+    occurrences.set(key, index);
+    const field = [...path, tag + '[' + index + ']'];
+    let text = '';
+    function flush() {
+      if (text.trim()) checkText(counts, [file, id, field.join('.')], text);
+      text = '';
+    }
+
+    // Внутри одного поля разметка не разрывает фразу. Блоки и неизвестные
+    // выражения проверяем отдельно, чтобы не склеивать соседние сообщения.
+    function collect(element) {
+      if (ts.isJsxElement(element)) visit(element.openingElement.attributes, field, id);
+      for (const child of element.children) {
+        if (ts.isJsxText(child)) {
+          text += child.text.replace(/&(?:nbsp|#160|#xA0);/gi, ' ');
+        } else if (ts.isJsxFragment(child) ||
+            (ts.isJsxElement(child) && inlineTags.has(child.openingElement.tagName.getText(tree)))) {
+          collect(child);
+        } else if (ts.isJsxExpression(child) && !child.expression) {
+          continue; // JSX-комментарий
+        } else if (ts.isJsxExpression(child) && ts.isStringLiteralLike(child.expression)) {
+          text += child.expression.text;
+        } else if (ts.isJsxSelfClosingElement(child) && child.tagName.getText(tree) === 'br') {
+          text += ' ';
+          visit(child.attributes, field, id);
+        } else {
+          flush();
+          visit(child, field, id);
+        }
+      }
+    }
+    collect(node);
+    flush();
+  }
+
   function visit(node, path, id) {
+    if (ts.isJsxElement(node) || ts.isJsxFragment(node)) return scanJsx(node, path, id);
+    if (ts.isJsxSelfClosingElement(node)) {
+      return visit(node.attributes, [...path, node.tagName.getText(tree)], id);
+    }
+    if (ts.isJsxAttribute(node)) {
+      const name = node.name.getText(tree);
+      if (node.initializer && !excluded(path, name)) visit(node.initializer, [...path, '@' + name], id);
+      return;
+    }
+    if (ts.isFunctionLike(node) && node.name) path = [...path, node.name.getText(tree)];
     if (ts.isObjectLiteralExpression(node)) {
       const field = node.properties.find(p => ts.isPropertyAssignment(p) &&
         ['id', 'chapterId'].includes(p.name.getText(tree)) && ts.isStringLiteral(p.initializer));
@@ -61,12 +117,13 @@ function scanModule(counts, file, source) {
       return;
     }
     if (ts.isVariableDeclaration(node)) path = [...path, node.name.getText(tree)];
-    if (ts.isStringLiteralLike(node) || ts.isJsxText(node) || ts.isTemplateLiteralToken(node)) {
+    if (ts.isStringLiteralLike(node) || ts.isTemplateLiteralToken(node)) {
       checkText(counts, [file, id, path.join('.') || 'text'], node.text);
     }
     ts.forEachChild(node, child => visit(child, path, id));
   }
   visit(tree, [], '');
+  return counts;
 }
 
 export function scanCatalog(root, read = file => readFileSync(join(root, file), 'utf8')) {
@@ -79,7 +136,7 @@ export function scanCatalog(root, read = file => readFileSync(join(root, file), 
             file === 'content/course-language-index.json') continue;
         scanJson(counts, file, '', [], JSON.parse(read(file)));
       } else if (/\.tsx?$/.test(file) && file !== 'lib/course/grammar-terms.ts') {
-        scanModule(counts, file, read(file));
+        scanModule(file, read(file), counts);
       }
     }
   }

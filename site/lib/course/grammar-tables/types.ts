@@ -5,9 +5,12 @@ export type GrammarTable = {
   note?: string;
 };
 
+export type GrammarSource = { title: string; url: string; note: string };
+
 export type GrammarArticle = {
   id: string;
-  source: { title: string; url: string; note: string };
+  source: GrammarSource;
+  additionalSources?: GrammarSource[];
   title: string;
   chapterId: string;
   summary: string;

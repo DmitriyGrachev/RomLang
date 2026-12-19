@@ -98,7 +98,7 @@ export const spelling: GrammarArticle[] = [
     title: 'Дефис в словах, которые звучат одинаково',
     chapterId: 'G.B1.30',
     summary: 'Найдите действие в прошедшем времени. В правом столбце дефис соединяет краткое местоимение со вспомогательным глаголом.',
-    keywords: ['омофоны', 'дефис', 'cratimă', 'sa s-a', 'sau s-au', 'la l-a', 'ia i-a'],
+    keywords: ['омофоны', 'дефис', 'cratimă', 'sa s-a', 'sau s-au', 'la l-a', 'ia i-a', 'короткое местоимение'],
     tables: [
       {
         caption: 'Как смысл подсказывает написание',
@@ -265,7 +265,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-comma-clauses',
-    source: punctuation('05._Virgula', '§§ 233–236'),
+    source: punctuation('05._Virgula', '§§ 233–236, § 237 · дополнение с dacă («ли»), § 246 · условие с dacă («если»)'),
     title: 'Запятые при союзах и перед care',
     chapterId: 'G.B1.30',
     summary: 'Проверьте, что связывает союз. Перед care решите, помогает ли уточнение выбрать нужных людей из группы или сообщает что-то обо всей группе.',

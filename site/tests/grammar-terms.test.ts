@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { grammarTerms } from '../lib/course/grammar-terms.ts';
-import { compareTerms, wordPattern } from '../scripts/validate-terms.mjs';
+import { compareTerms, scanModule, wordPattern } from '../scripts/validate-terms.mjs';
 
 test('Словарь R9 и границы слов', () => {
   assert.equal(new Set(grammarTerms.map(t => t.id)).size, 233);
@@ -17,6 +17,42 @@ test('Словарь R9 и границы слов', () => {
   assert(wordPattern('датив*').test('Ион (ДАТИВОМ)'));
   assert(wordPattern('Ștefan').test('Ștefan'));
   assert.deepEqual(compareTerms({ a: 2, b: 3, c: 1 }, { a: 3, b: 1, d: 1 }).retained, { a: 2, b: 1 });
+});
+
+const scanJsx = (source: string) => scanModule('app/Terms.tsx', source);
+
+test('Вложенная разметка JSX не скрывает термин и не удваивает число нарушений', () => {
+  const plain = scanJsx('<p>Сложное прошедшее</p>');
+  assert.deepEqual(Object.values(plain), [1]);
+  for (const source of [
+    '<p>Сложное <b>прошедшее</b></p>',
+    '<p><span>Сложное</span>{" "}<><em>про<strong>шедшее</strong></em></></p>',
+    '<p>Сложное&nbsp;{/* пояснение */}<i>прошедшее</i></p>',
+  ]) {
+    const current = scanJsx(source);
+    assert.deepEqual(current, plain);
+    assert.match(compareTerms(current, {}).added[0], /term-128.*\+1$/);
+  }
+  assert.deepEqual(scanJsx('<><p>Сложное</p><p>прошедшее</p></>'), {});
+  assert.deepEqual(scanJsx('<p>Краткое местоимение (<b>клитика</b>)</p>'), {});
+});
+
+test('Лимит JSX привязан к компоненту и полю внутри файла', () => {
+  const before = scanJsx('function A(){return <p>Генитив</p>} function B(){return <h1/>}');
+  for (const source of [
+    'function A(){return <p/>} function B(){return <h1>Генитив</h1>}',
+    'function B(){return <p>Генитив</p>}',
+    'function A(){return <h1>Генитив</h1>}',
+    'function A(){return <p title="Генитив"/>}',
+  ]) {
+    const { added, retained } = compareTerms(scanJsx(source), before);
+    assert.equal(added.length, 1, source);
+    assert.match(added[0], /term-066.*\+1$/);
+    assert.deepEqual(retained, {});
+  }
+  const first = scanJsx('const A = () => <><p>Генитив</p><p>Текст</p></>');
+  const second = scanJsx('const A = () => <><p>Текст</p><p>Генитив</p></>');
+  assert.equal(compareTerms(second, first).added.length, 1);
 });
 
 test('Испорченная копия главы, перенос, новые материалы и ужесточение', t => {

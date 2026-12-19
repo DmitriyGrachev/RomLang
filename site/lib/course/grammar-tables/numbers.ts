@@ -1,4 +1,4 @@
-import { grammar, doom } from './sources.ts';
+import { grammar, doom, nivelPrag } from './sources.ts';
 import type { GrammarArticle } from './types.ts';
 
 export const numbers: GrammarArticle[] = [
@@ -97,7 +97,8 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-clock',
-    source: doom('doi', 'Статья doi² · дата и время суток'),
+    source: nivelPrag(215, '4.3 · предлог la при указании времени, например la ora trei'),
+    additionalSources: [doom('doi', 'Статья doi² · форма числительного в ora două')],
     title: 'Который час и во сколько встреча',
     chapterId: 'G.A1.16',
     summary: 'Чтобы назвать текущее время, начните с Este ora. На вопрос La ce oră? («Во сколько?») отвечайте с la ora или коротко с la.',
@@ -132,7 +133,15 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-dates',
-    source: doom('doi', 'Статья doi² · дата и время суток'),
+    source: {
+      title: 'Universitatea Ovidius · Limba română pentru străini A1–A2',
+      url: 'https://dri.univ-ovidius.ro/en/images/2022-2023/Handbook%20-%20Romanian%20Language%20for%20Foreign%20Citizens%2C%20level%20A1-A2.pdf#page=33',
+      note: 'С. 33, упр. 3h · pe перед числом и месяцем',
+    },
+    additionalSources: [
+      nivelPrag(215, '4.3 · în перед месяцем или годом. Допускается и перед полной датой.'),
+      doom('doi', 'Статья doi² · варианты doi и două в дате'),
+    ],
     title: 'Как назвать дату и год',
     chapterId: 'G.A1.16',
     summary: 'Для даты поставьте pe перед числом и добавьте месяц. Первое число обычно называют întâi. Для месяца без числа и для года используйте în.',
