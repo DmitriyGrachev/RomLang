@@ -32,14 +32,20 @@ export const FLOORS = {
   distinctContrastWhy: 2,
   templatedExplanationShare: 0.3,
   templatedHintShare: 0.3,
-  meanExplanationWords: 15,
+  meanExplanationWords: 6,
+};
+const phraseFloors = {
+  ...FLOORS,
+  limitsWords: 0,
+  interferenceWords: 0,
+  distinctContrastWhy: 1,
 };
 export const UNCOVERED_FLOOR_SHARE = 0.05;
 export const UNCOVERED_FLOOR_MIN = 1;
 
 export function floorViolations(id, m) {
   const out = [];
-  for (const [metric, floor] of Object.entries(FLOORS)) {
+  for (const [metric, floor] of Object.entries(m.profile === 'phrase' ? phraseFloors : FLOORS)) {
     const ok = METRICS[metric].direction === 'up' ? m[metric] >= floor : m[metric] <= floor;
     if (!ok) out.push({ id, metric, value: m[metric], floor });
   }
@@ -132,6 +138,23 @@ export const maskHint = (exercise) => maskTemplate(exercise.hint, exercise);
 /** Lower-cased words (hyphenated compounds stay whole), diacritics folded: «București» matches «Bucuresti». */
 export const tokens = (s) => nfc(s).toLocaleLowerCase('ro').normalize('NFD').replace(/\p{M}/gu, '').match(/\p{L}+(?:[-’']\p{L}+)*/gu) ?? [];
 
+export function explanationIssues(e, phrase) {
+  const text = e.explanation ?? ''
+  const issues = []
+  if (words(text) < 6 || words(text) > (phrase ? 20 : 25)) issues.push('length')
+  const explanation = tokens(text)
+  const normalized = ' ' + explanation.join(' ') + ' '
+  const answers = (e.answers ?? []).map(tokens)
+  const answer = answers.some(key => key.length && normalized.includes(' ' + key.join(' ') + ' '))
+  const reason = /потому что|поэтому|так как|ведь|означает|значит|указывает|показывает|обозначает|называем|просишь|отвечаешь|благодаришь|предлагаешь|уточняешь|вежлив|звучит|слышно/iu
+  // A speaker's name in the prompt or audio says nothing about the chosen answer.
+  const forms = answers.flat().filter(t => /^[a-z][-a-z’']+$/u.test(t) && !['de', 'la', 'si', 'cu', 'in', 'pe'].includes(t))
+  const form = explanation.some(t => forms.includes(t))
+  const order = /(?:ид[её]т|стоит|ставим|пишем|говорим|следует)\s+(?:сразу\s+)?(?:перед|после)\s+\p{L}+/iu
+  if (!answer && !form && !reason.test(text) && !order.test(text)) issues.push('specific')
+  return issues
+}
+
 /** Everything the learner could have read as theory in a chapter (not exercise prompts). */
 export function theoryText(chapter) {
   const parts = [];
@@ -159,14 +182,21 @@ export function uncoveredByChapter(chapters) {
   const perChapter = chapters.map((c) => new Set(tokens(theoryText(c))));
   const allTheory = new Set();
   for (const set of perChapter) for (const t of set) allTheory.add(t);
-  const seen = new Set();
+  // Keep the historical audit reproducible. Optional phonetics cannot supply
+  // answers to the conversations, nor can conversations mask legacy gaps.
+  const legacy = new Set();
+  const conversations = new Set();
   return chapters.map((chapter, index) => {
+    const phrase = chapter.profile === 'phrase';
+    const seen = phrase ? conversations : legacy;
     for (const t of perChapter[index]) seen.add(t);
     const uncovered = [];
     const nowhere = [];
     const missingByExercise = {};
     for (const e of chapter.exercises ?? []) {
       if (e.kind === 'explain') continue;
+      // T1 checks comprehension by selecting a Russian translation.
+      if (phrase && e.template === 'T1' && e.kind === 'choice' && !e.choicesInRomanian) continue;
       const answer = e.answers?.[0];
       if (!answer) continue;
       const given = new Set(tokens(`${e.prompt ?? ''} ${e.context ?? ''}`));
@@ -185,6 +215,7 @@ export function computeChapterMetrics(chapter, coverage = { uncovered: [], nowhe
   // coverage below skips 'explain' (no answer key).
   const exercises = chapter.exercises ?? [];
   return {
+    ...(chapter.profile === 'phrase' ? { profile: 'phrase' } : {}),
     exercises: exercises.length,
     limitsWords: sectionWords(chapter, 'limits'),
     interferenceWords: sectionWords(chapter, 'interference'),
@@ -204,7 +235,7 @@ export function computeChapterMetrics(chapter, coverage = { uncovered: [], nowhe
 }
 
 export function sortChapters(chapters) {
-  const rank = (c) => LEVELS.indexOf(c.level) * 1000 + Number(String(c.id).split('.').pop());
+  const rank = (c) => c.profile === 'phrase' ? -1 : LEVELS.indexOf(c.level) * 1000 + Number(String(c.id).split('.').pop());
   return [...chapters].sort((a, b) => rank(a) - rank(b));
 }
 

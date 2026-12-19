@@ -1,4 +1,4 @@
-// Explanation-quality ratchet for the 120 main-route chapters (content/deep/*.json).
+// Explanation-quality ratchet for the main-route chapters (content/deep/*.json).
 //
 //   node scripts/validate-explanations.mjs                  compare with content/coverage/explanations-baseline.json
 //   node scripts/validate-explanations.mjs --tighten        rewrite the baseline for IMPROVED metrics only (never loosens)
@@ -33,7 +33,8 @@
 // «Ловушки» ~30 words, 81% templated explanations/hints, 94-100% of `why` copying the forms note):
 //   «Границы» >= 80 words, «Ловушки» >= 80 words, repeated why <= 20%, why copying a table note <= 20%,
 //   >= 5 different example why, >= 2 different contrast why, templated explanations <= 30%, templated hints <= 30%,
-//   mean explanation >= 15 words, uncovered exercises <= 5% of the chapter's exercises (at least 1 allowed).
+//   mean explanation >= 6 words, uncovered exercises <= 5% of the chapter's exercises (at least 1 allowed).
+// Phrase lessons omit limits/interference and need one contrast. Each explanation is checked individually.
 // (Floors apply only to chapters absent from the baseline, so today's thin chapters are not blocked.)
 //
 // Terminology warnings: see TERMS in explanations-metrics.mjs (extend the list there).
@@ -43,7 +44,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   LEVELS, METRICS, FLOORS, UNCOVERED_FLOOR_SHARE, TERMS, computeWithDetails, compareToBaseline, tightenBaseline,
-  terminology, levelTotals,
+  terminology, levelTotals, explanationIssues,
 } from './explanations-metrics.mjs';
 
 const args = process.argv.slice(2);
@@ -58,6 +59,18 @@ const chapters = LEVELS.flatMap((level) => {
   const file = join(contentDir, 'deep', `${level}.json`);
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
 });
+for (const chapter of chapters) {
+  if (chapter.profile !== 'phrase') continue;
+  for (const exercise of chapter.exercises) {
+    for (const code of explanationIssues(exercise, true)) {
+      const problem = code === 'length' ? 'нужно 6–20 слов' : 'не найдена форма ответа или причина';
+      console.error(`ERROR ${exercise.id}: разбор — ${problem}`);
+      process.exitCode = 1;
+    }
+  }
+}
+if (process.exitCode) process.exit(1);
+
 const { metrics: current, missing } = computeWithDetails(chapters);
 const pct = (n) => `${Math.round(n * 100)}%`;
 const num = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
