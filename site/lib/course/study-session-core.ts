@@ -1,4 +1,4 @@
-import {previousExercise, withPreviousWording, type ChapterEditions} from './editions.ts';
+import {previousExercise, priorPracticeExercise, type ChapterEditions} from './editions.ts';
 import {spacePracticeAnswers} from './exercise-order.ts';
 import {DEEP_VERSION, normalizeDeep, studyAnswerFeedback} from './deep-grading.ts';
 import {isOptionalChapter, isRetiredExercise} from './learner-path.ts';
@@ -135,12 +135,11 @@ export function studySessionPreparation(chapter: DeepChapter, current: DeepExerc
 }
 
 /** Detect changed authored exercises even when a content edit preserves DEEP_VERSION. */
-function contentKey(items: readonly StudySessionItem[], chapters: readonly DeepChapter[], archive?: Options['archive']) {
+function contentKey(items: readonly StudySessionItem[], chapters: readonly DeepChapter[], archive?: Options['archive'], rules?: 8 | 9 | 10) {
   const index = chapterIndex(chapters);
   const text = JSON.stringify(items.map(({chapterId, exerciseId}) => {
     const exercise = index.get(chapterId)?.exercises.find(item => item.id === exerciseId);
-    const wording = archive?.get(chapterId)?.exercises[exerciseId]?.before9;
-    return [chapterId, wording && exercise ? withPreviousWording(exercise, wording) : exercise];
+    return [chapterId, archive && exercise && rules ? priorPracticeExercise(exercise, archive.get(chapterId), rules) : exercise];
   }));
   let hash = 2166136261;
   for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
@@ -338,7 +337,8 @@ export function sessionArchiveIds(storage: StorageReader, accountScope: string |
       if (!saved || saved.contentKey === contentKey(saved.items, chapters)) continue;
       for (const {chapterId, exerciseId} of saved.items) {
         const entry = index.get(chapterId)?.editionIndex?.[exerciseId];
-        if (entry && 'before9' in entry && entry.before9) ids.add(chapterId);
+        if (entry && (('before9' in entry && entry.before9) || ('before10' in entry && entry.before10)
+          || ('before11' in entry && entry.before11))) ids.add(chapterId);
       }
     } catch { /* Ignore malformed storage, as in storedRound. */ }
   }
@@ -361,7 +361,12 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
     }
     for (const item of saved.items) selected.set(item.exerciseId, item.chapterId);
     const currentKey = contentKey(saved.items, chapters);
-    if (saved.contentKey !== currentKey && (!options.archive || saved.contentKey !== contentKey(saved.items, chapters, options.archive))) return null;
+    if (saved.contentKey !== currentKey) {
+      // Match the entire saved round against one edition, including mixed A1/A2 rounds.
+      const archive = options.archive;
+      if (!archive || !([10, 9, 8] as const).some(rules =>
+        saved.contentKey === contentKey(saved.items, chapters, archive, rules))) return null;
+    }
     const byId = new Map(history.map(evidence => [evidence.id, evidence]));
     if (!Array.isArray(saved.baselineEventIds) || saved.baselineEventIds.length > 100_000
       || new Set(saved.baselineEventIds).size !== saved.baselineEventIds.length

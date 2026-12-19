@@ -51,7 +51,7 @@ export function validateStudyPayload(p:Record<string,unknown>,chapters:Map<strin
  const queued = context === 'receipt' && p.courseVersion !== undefined && p.chapterVersion !== undefined;
  const editionFor = (skill: 'writing' | 'speaking', taskScenario: 'main' | 'transfer' = scenario) => {
    const current = productiveEdition(chapter, skill, taskScenario);
-   if (!replay && context !== 'import' && !(queued && skill === 'speaking')) return {edition: current};
+   if (!replay && context !== 'import' && !queued) return {edition: current};
    if (p.edition === undefined) return {};
    if (typeof p.edition !== 'number' || !Number.isInteger(p.edition) || p.edition < 1 || p.edition > current) {
      throw new Error('Неизвестная редакция задания');
