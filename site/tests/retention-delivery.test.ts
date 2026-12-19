@@ -28,6 +28,8 @@ const catalog = withGradingData({
 });
 const queueCatalog = {wordIds: new Set<string>(), studyChapters: deepChapterMap};
 const a0 = deepChapterMap.get('G.A0.01')!;
+// Today excludes optional A0 chapters. A1.09 has two active controls and two delayed families for o1.
+const a1 = deepChapterMap.get('G.A1.09')!;
 const b2 = deepChapterMap.get('G.B2.26')!;
 const previousChapters = new Map(deepChapters.filter(c => (c.sinceSchedulePolicy ?? 1) < 5).map(c =>
   [c.id, {...c, exercises: c.exercises.filter(e => (e.sinceSchedulePolicy ?? 1) < 5)}]));
@@ -126,53 +128,56 @@ const b = event('B', first, day(2));
 const shortCycle = [a, b, event('D', second, day(9)), event('E', reserve, day(30))];
 const maintenance = Date.parse('2026-03-30T21:00:00Z');
 
-const c1 = task(a0, 'control.02');
-const c2 = task(a0, 'control.mesaj-dan');
-const r = task(a0, 'retention.acasa');
-const z = task(a0, 'retention.carte-rezerva');
-const activePractice = task(a0, 'practice.04');
-const startA0 = [event('C1', c1, day(1)), event('R', r, day(2))];
-const chapterRoute = a0.id + '~retention';
+const c1 = task(a1, 'control.01');
+const c2 = task(a1, 'control.02');
+const r = task(a1, 'retention.01');
+const z = task(a1, 'o1.recovery');
+const startA1 = [event('C1', c1, day(1)), event('R', r, day(2))];
+const chapterRoute = a1.id + '~retention';
 const goalRoute = chapterRoute + '~' + r.objectiveId;
 
-// The first objective now has only two multiple-choice practice items.
-// Exercise the third editable slot and both mode changes on a written goal.
-const writtenCheck = task(a0, 'retention.03');
-const writtenReserve = task(a0, 'o3.recovery');
-const writtenStart = [event('C1', task(a0, 'control.05'), day(1)), event('R', writtenCheck, day(2))];
+// Use the third editable slot on a separate written goal for both mode changes.
+const writtenCheck = task(a1, 'retention.03');
+const writtenReserve = task(a1, 'o3.recovery');
+const writtenStart = [event('C1', task(a1, 'control.05'), day(1)), event('R', writtenCheck, day(2))];
 const writtenRoute = chapterRoute + '~' + writtenCheck.objectiveId;
 
+const activePractice = task(a0, 'practice.04');
+const activeControl = task(a0, 'control.02');
+const replacement = task(a0, 'retention.acasa');
+const startA0 = [event('C1', activeControl, day(1)), event('R', replacement, day(2))];
+
 test('F1d P1-1: local submissions follow known help, but offline receipts keep the actual contact order', () => {
-  const prior = deliver([startA0[0], event('hint', z, day(2) + 30000, 'help')]);
+  const prior = deliver([startA1[0], event('hint', z, day(2) + 30000, 'help')]);
   const state = snapshot(prior);
-  assert.equal(studyContactTime(a0, r.objectiveId, state.study, day(2)), day(2) + 30001);
+  assert.equal(studyContactTime(a1, r.objectiveId, state.study, day(2)), day(2) + 30001);
   const local = event('local', r, day(2));
   assert.equal(validateIncomingEvent(local, catalog, state).at, iso(day(2) + 30001));
   assert.equal(validateIncomingEvent(local, catalog, state, 'receipt').at, local.at);
   const later = event('later', c2, day(1) + 144 * 60000 + 30000);
   const early = event('other-device', c2, day(1) + 144 * 60000, 'wrong');
   early.payload.intent = 'training';
-  const base = deliver([startA0[0], later]);
-  assert.equal(objectiveProgress(a0, snapshot(base).study)[0].independent, true);
+  const base = deliver([startA1[0], later]);
+  assert.equal(objectiveProgress(a1, snapshot(base).study)[0].independent, true);
   const projected = snapshot([...base, validateIncomingEvent(early, catalog, snapshot(base), 'receipt')]);
-  assert.deepEqual(objectiveProgress(a0, projected.study)[0].evidence.map(e => e.id), ['C1']);
+  assert.deepEqual(objectiveProgress(a1, projected.study)[0].evidence.map(e => e.id), ['C1']);
 });
 
 test('F1d P2-3: the available independent route remains mandatory after a 21-day-old assisted draft', () => {
-  const events = deliver([startA0[0], event('rh', r, day(2), 'help'), event('zh', z, day(3), 'help'),
+  const events = deliver([startA1[0], event('rh', r, day(2), 'help'), event('zh', z, day(3), 'help'),
     event('ah', c1, day(4), 'help'), event('bh', c2, day(4), 'help')]);
   const {study} = snapshot(events);
   for (const route of [goalRoute, chapterRoute]) {
     const goal = route === goalRoute ? r.objectiveId : undefined;
-    const saved = readPracticeDraft(null, route, a0, 'retention', study.slice(0, 1), goal, day(2));
+    const saved = readPracticeDraft(null, route, a1, 'retention', study.slice(0, 1), goal, day(2));
     savePracticeDraft(null, route, {...saved, answer: 'Ana', help: true});
     try {
-      assert.equal(today(a0, events, day(23) - 1).done, true);
-      const plan = today(a0, events, day(23));
+      assert.equal(today(a1, events, day(23) - 1).done, true);
+      const plan = today(a1, events, day(23));
       assert.equal(plan.done, false);
       assert.equal(plan.destination, goalRoute);
       assert.equal(plan.dueItems[0].exerciseId, r.id);
-      const restored = readPracticeDraft(null, route, a0, 'retention', study, goal, day(23));
+      const restored = readPracticeDraft(null, route, a1, 'retention', study, goal, day(23));
       assert.equal(restored.answer, 'Ana');
       assert.equal(restored.help, true);
     } finally {
@@ -199,7 +204,7 @@ test('F1d P2-4: only receipt processing preserves inferred assistance separately
   assert.equal(live.payload.explicitHelp, true);
   assert.equal(objectiveProgress(a0, snapshot([...first, live]).study)[0].retained, false);
 
-  const withHint = snapshot(deliver([startA0[0], event('hint', r, day(2) - 1, 'help')]));
+  const withHint = snapshot(deliver([startA0[0], event('hint', replacement, day(2) - 1, 'help')]));
   const normalized = validateEvent(raw, catalog, withHint);
   assert.equal(normalized.payload.assisted, true);
   assert.equal(normalized.payload.explicitHelp, false);
@@ -225,9 +230,9 @@ test('F1d P2-4: only receipt processing preserves inferred assistance separately
 });
 
 test('F1d P3-6: a bad sibling or active input cannot erase Mar during a mode change', () => {
-  const practice = task(a0, 'practice.11');
+  const practice = task(a1, 'practice.16');
   const {study} = snapshot(deliver(writtenStart));
-  const read = () => readPracticeDraft(null, writtenRoute, a0, 'retention', study, writtenCheck.objectiveId, day(9));
+  const read = () => readPracticeDraft(null, writtenRoute, a1, 'retention', study, writtenCheck.objectiveId, day(9));
   const saved = read();
   const max = 'x'.repeat(4000);
   assert.equal(insertPracticeLetter(max, 'ș', 10, 10), max);
@@ -250,16 +255,16 @@ test('F1d P3-6: a bad sibling or active input cannot erase Mar during a mode cha
 test('F1d P3-7: tied Z help precedes C2 and blocks actual access until 23 January', () => {
   const contacts = [event('H', z, day(9), 'help'), event('C2', c2, day(9))];
   for (const order of [contacts, contacts.toReversed()]) {
-    const events = deliver([...startA0, ...order]);
+    const events = deliver([...startA1, ...order]);
     const {study} = snapshot(events);
-    const [schedule] = objectiveReviewSchedules(a0, study, day(9));
+    const [schedule] = objectiveReviewSchedules(a1, study, day(9));
     assert.deepEqual(schedule.evidence.map(e => e.id), ['C1', 'R']);
     assert.equal(schedule.retentionDue, day(9));
     assert.equal(schedule.review.at, day(23));
-    assert.equal(retentionReadyAt(a0, r.objectiveId, study), day(23));
-    assert.equal(retentionAccess(a0, r, study, day(9)).readyAt, day(23));
-    assert.equal(nextStudyReview(a0.id, study, a0), iso(day(23)));
-    assert.equal(today(a0, events, day(9)).nextReviewDue, day(23));
+    assert.equal(retentionReadyAt(a1, r.objectiveId, study), day(23));
+    assert.equal(retentionAccess(a1, r, study, day(9)).readyAt, day(23));
+    assert.equal(nextStudyReview(a1.id, study, a1), iso(day(23)));
+    assert.equal(today(a1, events, day(9)).nextReviewDue, day(23));
   }
 });
 
@@ -278,8 +283,9 @@ test('LessonRun schedules the first control but explicit PracticeRun training cr
 });
 
 test('P1-1: training intent survives sync, counts as exposure and never creates or moves a deadline', () => {
-  for (const [item, time] of [[task(a0, 'practice.06'), day(1)], [activePractice, day(1)], [c2, day(9)]] as const) {
-    const before = item === c2 ? startA0 : [];
+  const retry = task(a0, 'control.mesaj-dan');
+  for (const [item, time] of [[task(a0, 'practice.06'), day(1)], [activePractice, day(1)], [retry, day(9)]] as const) {
+    const before = item === retry ? startA0 : [];
     const attempt = event('training', item, time, 'wrong');
     attempt.payload.intent = 'training';
     const raw = [...before, attempt];
@@ -297,19 +303,19 @@ test('P1-1: training intent survives sync, counts as exposure and never creates 
 test('P1-2: a receipt preserves feedback without hiding the next check or immediate recovery on either route', () => {
   for (const route of [goalRoute, chapterRoute]) for (const wrong of [false, true]) {
     const goal = route === goalRoute ? r.objectiveId : undefined;
-    const events = deliver([startA0[0], event('R', r, day(2), wrong ? 'wrong' : undefined)]);
+    const events = deliver([startA1[0], event('R', r, day(2), wrong ? 'wrong' : undefined)]);
     const {study} = snapshot(events);
-    const saved = readPracticeDraft(null, route, a0, 'retention', study.slice(0,1), goal, day(2));
+    const saved = readPracticeDraft(null, route, a1, 'retention', study.slice(0,1), goal, day(2));
     assert.deepEqual(saved.ids, [r.id]);
     savePracticeDraft(null, route, {...saved, receipt: 'R', answer: study[1].answer!});
     try {
       for (const now of wrong ? [day(2)] : [day(9), day(40), day(120)]) {
-        const draft = readPracticeDraft(null, route, a0, 'retention', study, goal, now);
+        const draft = readPracticeDraft(null, route, a1, 'retention', study, goal, now);
         assert.equal(draft.previousReceipt, 'R');
         assert.equal(draft.receipt, '');
         assert.equal(draft.answer, '');
         assert.equal(draft.ids[draft.index], z.id);
-        const plan = today(a0, events, now);
+        const plan = today(a1, events, now);
         assert.equal(plan.done, false);
         assert.equal(plan.destination, goalRoute);
         assert.equal(plan.dueItems[0].route, plan.destination);
@@ -325,48 +331,48 @@ test('P1-2: a receipt preserves feedback without hiding the next check or immedi
 test('P2-3: previous versions expose the same exercise or family but supply no evidence', () => {
   const old = event('old', r, day(1) + 12 * 3600000);
   old.payload.chapterVersion = '2.0.0';
-  const events = deliver([startA0[0], old, startA0[1]]);
+  const events = deliver([startA1[0], old, startA1[1]]);
   assert.equal(events[1].payload.status, 'pending');
   assert.equal(events[2].payload.novel, false);
   const {study} = snapshot(events);
   for (const prior of [study[1], {...study[1], familyId: 'old-family'}, {...study[1], exerciseId: 'old-id'}]) {
     const history = [study[0], prior];
-    assert.equal(retentionAccess(a0, r, history, day(2)).familiarAt, day(22) + 12 * 3600000);
-    assert.equal(retentionAccess(a0, r, history, day(2)).role, 'training');
+    assert.equal(retentionAccess(a1, r, history, day(2)).familiarAt, day(22) + 12 * 3600000);
+    assert.equal(retentionAccess(a1, r, history, day(2)).role, 'training');
     history.push({...study[2], novel: true});
-    const goal = objectiveProgress(a0, history)[0];
+    const goal = objectiveProgress(a1, history)[0];
     assert.deepEqual(goal.evidence.map(e => e.id), ['C1']);
     assert.equal(goal.attempts, 2);
-    assert.notEqual(buildCoverage(a0, history)[0].evidenceState, 'fresh');
-    assert.equal(retentionSeries(a0, history, day(2))[0].id, z.id);
+    assert.notEqual(buildCoverage(a1, history)[0].evidenceState, 'fresh');
+    assert.equal(retentionSeries(a1, history, day(2))[0].id, z.id);
   }
-  assert.equal(today(a0, events, day(2)).dueItems[0].exerciseId, z.id);
+  assert.equal(today(a1, events, day(2)).dueItems[0].exerciseId, z.id);
   assert.equal(study[2].status, 'correct');
 });
 
 test('P2-4: control cannot bypass a delayed family cooldown after failure or help', () => {
   for (const kind of ['wrong', 'help'] as const) {
-    const raw = [...startA0, event('Z', z, day(9), kind)];
+    const raw = [...startA1, event('Z', z, day(9), kind)];
     const events = deliver(raw);
     const {study} = snapshot(events);
-    const access = retentionAccess(a0, c2, study, day(9));
+    const access = retentionAccess(a1, c2, study, day(9));
     assert.equal(access.role, 'training');
     assert.equal(access.available, false);
     assert.equal(access.readyAt, day(23));
-    assert.equal(nextStudyReview(a0.id, study, a0, day(9)), iso(day(23)));
-    assert.equal(today(a0, events, day(9)).done, true);
+    assert.equal(nextStudyReview(a1.id, study, a1, day(9)), iso(day(23)));
+    assert.equal(today(a1, events, day(9)).done, true);
     const after = snapshot(deliver([...raw, event('C2', c2, day(9) + 1, kind === 'help' ? 'wrong' : undefined)]));
-    assert.deepEqual(objectiveProgress(a0, after.study)[0].evidence, objectiveProgress(a0, study)[0].evidence);
-    assert.equal(nextStudyReview(a0.id, after.study, a0), iso(day(23)));
-    const atDue = retentionAccess(a0, c2, study, day(23));
+    assert.deepEqual(objectiveProgress(a1, after.study)[0].evidence, objectiveProgress(a1, study)[0].evidence);
+    assert.equal(nextStudyReview(a1.id, after.study, a1), iso(day(23)));
+    const atDue = retentionAccess(a1, c2, study, day(23));
     assert.equal(atDue.role, 'evidence');
     assert.equal(atDue.readyAt, day(23));
     const checks = objectiveQueueSchedules(deepChapterMap, study, day(23))[0].goals[0].checks;
     assert.deepEqual(checks.map(check => [check.mode, check.due, check.availableAt]), [
       ['retention', iso(day(9)), iso(day(23))], ['control', iso(day(9)), iso(day(23))],
     ]);
-    assert.equal(practiceSelection(a0, 'control', study, c2.objectiveId, day(23)).ids[0], c2.id);
-    assert.equal(today(a0, events, day(23)).dueItems.length, 1);
+    assert.equal(practiceSelection(a1, 'control', study, c2.objectiveId, day(23)).ids[0], c2.id);
+    assert.equal(today(a1, events, day(23)).dueItems.length, 1);
   }
 });
 
@@ -374,9 +380,9 @@ test('P2-5: changing mode in either direction keeps draft text on the original q
   const {study} = snapshot(deliver(writtenStart));
   const synced = snapshot(deliver([...writtenStart, event('Z', writtenReserve, day(9))])).study;
   const read = (now: number, history = study) =>
-    readPracticeDraft(null, writtenRoute, a0, 'retention', history, writtenCheck.objectiveId, now);
+    readPracticeDraft(null, writtenRoute, a1, 'retention', history, writtenCheck.objectiveId, now);
   const early = read(day(3));
-  const practice = task(a0, 'practice.11');
+  const practice = task(a1, 'practice.16');
   assert.equal(early.ids[2], practice.id);
   try {
     savePracticeDraft(null, writtenRoute, {...early, index: 2, answer: 'Mar'});
@@ -384,7 +390,7 @@ test('P2-5: changing mode in either direction keeps draft text on the original q
     assert.equal(due.ids[0], writtenReserve.id);
     assert.equal(due.answer, '');
     assert.equal(due.inputs?.[0].answer, 'Mar');
-    assert.equal(today(a0, deliver(writtenStart), day(9)).dueItems[0].exerciseId, writtenReserve.id);
+    assert.equal(today(a1, deliver(writtenStart), day(9)).dueItems[0].exerciseId, writtenReserve.id);
     savePracticeDraft(null, writtenRoute, {...due, answer: 'Radu este'});
     const back = read(day(10), synced);
     assert.equal(back.mode, 'practice');
@@ -401,25 +407,25 @@ test('P2-5: changing mode in either direction keeps draft text on the original q
 });
 
 test('P1-A: early insertion never changes legacy credit, including an entire chapter', () => {
-  const old = frozen(a0.objectives.flatMap(({id}) => ['control', 'retention'].map((mode, index) => {
-    const item = a0.exercises.find(e => e.objectiveId === id && e.mode === mode && (e.sinceSchedulePolicy ?? 1) < 5)!;
+  const old = frozen(a1.objectives.flatMap(({id}) => ['control', 'retention'].map((mode, index) => {
+    const item = a1.exercises.find(e => e.objectiveId === id && e.mode === mode && (e.sinceSchedulePolicy ?? 1) < 5)!;
     return event(item.id, item, day(index + 1));
   })));
-  const expected = objectiveProgress(a0, snapshot(old).study);
+  const expected = objectiveProgress(a1, snapshot(old).study);
   for (const kind of [undefined, 'wrong'] as const) {
-    const early = event('early', task(a0, 'retention.01'), day(1) + 43_200_000, kind);
+    const early = event('early', task(a1, 'retention.01'), day(1) + 43_200_000, kind);
     let count = 0;
     for (const order of permutations([...old, early])) {
       const {study} = snapshot(deliver(order));
-      const goals = objectiveProgress(a0, study);
+      const goals = objectiveProgress(a1, study);
       assert.deepEqual(goals.map(g => g.evidence), expected.map(g => g.evidence));
-      assert.equal(chapterDisplayStatus(a0, study), 'credited');
-      assert.equal(completedChapterCount([a0], study, day(9)), 1);
-      assert.equal(nextStudyReview(a0.id, study, a0), iso(day(9)));
+      assert.equal(chapterDisplayStatus(a1, study), 'credited');
+      assert.equal(completedChapterCount([a1], study, day(9)), 1);
+      assert.equal(nextStudyReview(a1.id, study, a1), iso(day(9)));
       count++;
     }
     assert.equal(count, 5040);
-    compareOrders(a0, [...old.slice(0, 2), early], day(9), 6);
+    compareOrders(a1, [...old.slice(0, 2), early], day(9), 6);
   }
 });
 
@@ -550,7 +556,7 @@ test('policies 2–4 keep the closed reserve cooldown on replay and import, poli
   for (const schedulePolicy of [2, 3, 4]) {
     const prior = {...a0, exercises: a0.exercises.filter(e => (e.sinceSchedulePolicy ?? 1) <= schedulePolicy)};
     const raw = [event('C', oldControl, day(1)), event('R', oldCheck, day(2)),
-      event('help', oldReserve, day(9), 'help'), event('blocked', c1, day(9) + 1, 'wrong')];
+      event('help', oldReserve, day(9), 'help'), event('blocked', activeControl, day(9) + 1, 'wrong')];
     const saved = frozen(raw).map(e => e.payload.action === 'help' ? e : {
       ...e, payload: {...e.payload, schedulePolicy, rules: schedulePolicy === 4 ? 6 : 5, explicitHelp: false},
     });
@@ -570,7 +576,7 @@ test('policies 2–4 keep the closed reserve cooldown on replay and import, poli
       const goal = objectiveProgress(a0, study)[0];
       assert.equal(goal.retained, true);
       assert.deepEqual(goal.evidence.map(e => e.id), ['C', 'R']);
-      assert.equal(retentionSeries(a0, study, day(9) + 2)[0].id, r.id);
+      assert.equal(retentionSeries(a0, study, day(9) + 2)[0].id, replacement.id);
       assert.equal(retentionAccess(a0, oldReserve, study, day(30)).role, 'training');
     }
     const offline = validateEvent(saved[0], catalog, emptySnapshot(), 'receipt');
@@ -617,8 +623,8 @@ test('P1-C/P2-D: first visit and stale or hinted family selection across all obj
 test('P2-D: Today requires the available parallel family after early exposure or a hint', () => {
   for (const kind of [undefined, 'help'] as const) {
     const raw = [event('A', c1, day(1)), event('B', r, day(1) + 43_200_000, kind)];
-    const {today: plan, series} = compareOrders(a0, raw, day(2), 2);
-    assert.deepEqual(series, ['G.A0.01.retention.carte-rezerva']);
+    const {today: plan, series} = compareOrders(a1, raw, day(2), 2);
+    assert.deepEqual(series, [z.id]);
     assert.equal(plan.dueItems[0].exerciseId, series[0]);
     assert.equal(plan.done, false);
   }
@@ -630,10 +636,10 @@ test('P2-E: training never revokes credit or advances to maintenance, including 
     for (const early of [day(3), day(9) - 1000]) {
       const raw = [event('A', c1, day(1)), event('B', r, day(2)),
         event('C', recovery, early), event('D', recovery, day(9), kind)];
-      const {goals, atlas, today: plan} = compareOrders(a0, raw, day(9), 24);
+      const {goals, atlas, today: plan} = compareOrders(a1, raw, day(9), 24);
       const {study} = snapshot(deliver(raw.slice(0, 3)));
-      assert.equal(retentionAccess(a0, recovery, study, day(9)).role, 'training');
-      assert.equal(retentionReadyAt(a0, recovery.objectiveId, study), day(23));
+      assert.equal(retentionAccess(a1, recovery, study, day(9)).role, 'training');
+      assert.equal(retentionReadyAt(a1, recovery.objectiveId, study), day(23));
       assert.deepEqual(goals[0].evidence.map(e => e.id), ['A', 'B']);
       assert.equal(goals[0].retained, true);
       assert.equal(atlas[0], 'fresh');
