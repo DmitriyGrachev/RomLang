@@ -7,6 +7,7 @@ const ru = s => text(s) && /[а-яё]/iu.test(s) && !/\p{Script=Latin}/u.test(s)
 const speech = s => ro(s) && !/[:\r\n<>_[\]]/u.test(s);
 const phraseIds = Array.from({length: 12}, (_, i) => 'G.A0.' + String(i + 9).padStart(2, '0'));
 const sounds = Array.from({length: 8}, (_, i) => 'G.A0.0' + (i + 1));
+export const isSoundChapter = id => sounds.includes(id);
 // Связи из таблицы SPEC-A0. Уроки старого курса берём из самих глав A1.
 const relatedA1 = {
   '09': ['03', '25'], '10': ['03', '17'], '11': ['04', '05', '26'], '12': ['15'],
@@ -80,11 +81,11 @@ function checkProduction(c, ensure) {
 }
 
 // Count equal tiles once per position. A tile may contain a group of words.
-function canBuild(answer, tiles) {
+function canBuild(answer, tiles, requireSpares) {
   const counts = new Map();
   for (const tile of tiles) counts.set(tile, (counts.get(tile) ?? 0) + 1);
   function take(rest, left) {
-    if (!rest) return left === 1 || left === 2;
+    if (!rest) return !requireSpares || left === 1 || left === 2;
     for (const [tile, count] of counts) {
       if (!count || (rest !== tile && !rest.startsWith(tile + ' '))) continue;
       counts.set(tile, count - 1);
@@ -93,7 +94,16 @@ function canBuild(answer, tiles) {
     }
     return false;
   }
-  return answer === answer.trim() && take(answer, tiles.length);
+  return text(answer) && answer === answer.trim() && take(answer, tiles.length);
+}
+
+function checkTiles(e, phrase, ensure) {
+  ensure(Array.isArray(e.tokens) && e.tokens.every(s => text(s) && s === s.trim() &&
+    (!phrase || ro(s) || /^\d+$/u.test(s))) &&
+    Array.isArray(e.answers) && e.answers.length && e.answers.every(a =>
+      canBuild(a, e.tokens, phrase) && (!phrase || !(' ' + e.tokens.join(' ') + ' ').includes(' ' + a + ' '))),
+    e.id + (phrase ? ': shuffle tiles and leave one or two spare positions for each exact answer'
+      : ': cannot build every answer with the supplied tiles'));
 }
 
 function checkChoice(e, ensure) {
@@ -106,7 +116,11 @@ function checkChoice(e, ensure) {
     e.id + ': expected distinct choices and one literal key');
 }
 
-function checkTemplate(e, ensure) {
+export function checkTemplate(e, ensure) {
+  if (!Array.isArray(e.answers) || !e.answers.length || !e.answers.every(text)) {
+    ensure(false, e.id + ': empty answer key');
+    return;
+  }
   const t = e.template;
   const choice = ['T1', 'T2', 'T4'].includes(t) || (t === 'T7' && e.kind === 'choice');
   const tiles = t === 'T3' || (t === 'T7' && !choice && e.tokens !== undefined);
@@ -120,12 +134,24 @@ function checkTemplate(e, ensure) {
     ensure(e.choices === undefined && e.choicesInRomanian === undefined && e.answers.every(ro) &&
       new Set(e.answers.map(fold)).size === e.answers.length, e.id + ': invalid or duplicate Romanian key');
   }
-  if (tiles) {
-    ensure(Array.isArray(e.tokens) && e.tokens.every(s => text(s) && (ro(s) || /^\d+$/u.test(s)) && s === s.trim()) &&
-      e.answers.every(a => canBuild(a, e.tokens) && !(' ' + e.tokens.join(' ') + ' ').includes(' ' + a + ' ')),
-      e.id + ': shuffle tiles and leave one or two spare positions for each exact answer');
-  } else ensure(e.tokens === undefined, e.id + ': unexpected tiles');
+  if (tiles) checkTiles(e, true, ensure);
+  else ensure(e.tokens === undefined, e.id + ': unexpected tiles');
   if (t === 'T6') ensure(e.answers.length === 1 && e.answers[0] === e.audio, e.id + ': dictation must match audio');
+  if (t === 'T7') ensure(e.mode === 'practice', e.id + ': dialogue only in practice');
+}
+
+export function checkAdditionalExercise(e, ensure) {
+  if (e.template !== undefined) checkTemplate(e, ensure);
+  else if (e.tokens !== undefined) checkTiles(e, false, ensure);
+}
+
+export function checkPhraseGoal(id, controls, delayed, ensure) {
+  const typed = e => !e.recovery && e.template === 'T5' && e.kind === 'transform' &&
+    e.acceptMissingMarks === true && !e.audio && !e.tokens;
+  ensure(controls.some(typed), id + ': missing independent text response in control');
+  ensure(controls.some(e => !e.recovery && (e.template === 'T2' || e.template === 'T6') && speech(e.audio)),
+    id + ': missing T2 or T6 in control');
+  ensure(delayed.some(typed), id + ': missing independent text response in retention');
 }
 
 const forbidden = /сколько (?:букв|слогов|слоговых)|посчитайте|цифрой|карточка №|только (?:конечный )?знак|слит|слил|исчезли пробелы|восстановите пробелы|выпишите (?:особую|только|ударный)|через (?:пробел|запятую)|в исходном порядке|по порядку через|вставьте только пропущенный фрагмент|учебн\S* помет/iu;
@@ -178,15 +204,12 @@ function checkExercises(c, ensure) {
     checkTaskText(id, e.prompt + ' ' + (e.context ?? ''), e.explanation, ensure);
     const size = e.explanation.trim().split(/\s+/u).length;
     ensure(size >= 6 && size <= 20, e.id + ': explanation must contain 6–20 words');
-    if (e.mode !== 'practice') ensure(e.template !== 'T7', e.id + ': dialogue only in practice');
   }
   checkPractice(c, groups.practice, ensure);
   ensure(groups.control.map(e => e.template).sort().join(' ') === 'T2 T5 T5 T6', c.id + ': control mix');
   for (const {id} of c.objectives) {
-    for (const mode of ['control', 'retention']) {
-      const typed = groups[mode].some(e => e.objectiveId === id && e.template === 'T5' && !e.audio);
-      ensure(typed, id + ': missing independent text response in ' + mode);
-    }
+    const own = e => e.objectiveId === id;
+    checkPhraseGoal(id, groups.control.filter(own), groups.retention.filter(own), ensure);
   }
   ensure(groups.retention.length >= 2 && groups.retention.length <= 3, c.id + ': expected 2–3 scheduled checks');
   ensure(c.exercises.filter(e => e.kind === 'choice' && !e.audio).length * 3 <= c.exercises.length,
@@ -198,7 +221,7 @@ function checkSupport(c, recovery, coverage, transfers, ensure) {
   for (const [i, {id}] of c.objectives.entries()) {
     const prompt = recovery?.[i];
     const match = text(prompt) && /^[^[\]]*\[([^[\]]+)\][^[\]]*$/u.exec(prompt);
-    ensure(match && match[1].split('|').every(text) && text(prompt.replace(/\[.*\]/u, '')), id + ': invalid recovery');
+    ensure(match && match[1].split('|').every(ro) && text(prompt.replace(/\[.*\]/u, '')), id + ': invalid recovery');
     if (text(prompt)) checkTaskText(id, prompt, '', ensure);
     const link = coverage[id];
     ensure(link && c.sections.some(s => s.key === link.section) && c.examples.some(e => e.ro === link.example) &&

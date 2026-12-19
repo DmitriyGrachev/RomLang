@@ -83,21 +83,65 @@ function inspect({chapter, recovery, coverage}: ReturnType<typeof lesson>) {
   });
 }
 
-test('both goals can be checked and revisited independently without audio', () => {
+test('каждой цели нужны собственные T5 и T2/T6, а также плановый T5 до добавления резерва', () => {
+  for (const change of ['swap', 'audio', 'retention'] as const) {
+    const {chapter, recovery, coverage} = lesson();
+    const [first, second] = chapter.objectives;
+    const [reply, written, dictation, , delayed] = chapter.exercises.filter(e => e.mode !== 'practice');
+    let expected: string;
+    if (change === 'swap') {
+      // Общий состав T2/T5/T6/T5 и по две семьи на цель сохранены.
+      written.objectiveId = second.id;
+      dictation.objectiveId = first.id;
+      expected = first.id + ': missing independent text response in control';
+    } else if (change === 'audio') {
+      reply.objectiveId = second.id;
+      expected = first.id + ': missing T2 or T6 in control';
+    } else {
+      Object.assign(delayed, {template: 'T4', kind: 'choice', choicesInRomanian: true,
+        choices: [delayed.answers[0], 'Da.']});
+      delete delayed.acceptMissingMarks;
+      expected = first.id + ': missing independent text response in retention';
+    }
+    const full = addRecoveryChecks(chapter, {[chapter.id]: recovery});
+    for (const issues of [
+      errors(ensure => checkPhraseProfile(chapter, deepChapterMap, recovery, coverage, new Set(), ensure)),
+      errors(ensure => checkAuthoredPool(chapter, ensure)),
+      errors(ensure => checkActivePools([full], [], ensure)),
+    ]) {
+      assert.ok(issues.includes(expected), change + ': ' + issues.join(', '));
+      if (change === 'swap') assert.ok(issues.includes(second.id + ': missing T2 or T6 in control'));
+    }
+  }
+});
+
+test('все варианты резерва проверяются в исходной строке и после генерации T5', () => {
   const data = lesson();
   const {chapter, recovery} = data;
+  for (const bad of ['Не знаю', 'Da|Не знаю', 'Nu|Ştiu|Da', 'Да|Nu']) {
+    recovery[0] = 'Что скажешь? [' + bad + ']';
+    assert.ok(inspect(data).includes('G.A0.09.o1: invalid recovery'));
+  }
+  recovery[0] = 'Что скажешь? [Mulțumesc!|Mersi!]';
+  assert.deepEqual(inspect(data), []);
   const full = addRecoveryChecks(chapter, {[chapter.id]: recovery});
+  assert.deepEqual(errors(ensure => checkActivePools([full], [], ensure)), []);
   for (const {id} of chapter.objectives) {
     const spare = full.exercises.find(e => e.objectiveId === id && e.recovery)!;
     assert.equal(spare.template, 'T5');
     assert.equal(spare.kind, 'transform');
     assert.equal(spare.acceptMissingMarks, true);
     assert.ok(!spare.audio);
-  }
-  for (const mode of ['control', 'retention']) {
-    const typed = chapter.exercises.find(e => e.mode === mode && e.template === 'T5')!;
-    typed.objectiveId = chapter.objectives[1].id;
-    assert.ok(inspect(data).includes('G.A0.09.o1: missing independent text response in ' + mode));
+    const changes: Partial<DeepExercise>[] = [
+      {template: undefined}, {template: 'T6', audio: 'Pa!', answers: ['Pa!']}, {kind: 'gap'},
+      {acceptMissingMarks: false}, {acceptMissingMarks: undefined}, {answers: ['Da', 'Не знаю']},
+      {audio: 'Ce faci?'}, {tokens: ['Pa!', 'Da.']},
+    ];
+    for (const change of changes) {
+      const exercises = full.exercises.map(e => e === spare ? {...e, ...change} : e);
+      const issues = errors(ensure => checkActivePools([{...full, exercises}], [], ensure));
+      assert.ok(issues.some(s => s.startsWith(spare.id + ':')), JSON.stringify(change));
+    }
   }
 });
 
@@ -148,6 +192,48 @@ test('в диктанте открыт только звук, все канал�
   assert.ok(violations([{...full, exercises: [...full.exercises, twin]}], {}).includes('other:repeatedCheck'));
 });
 
+test('расшифровка проверяется в каждой позиции отдельно от ключа и соседних вариантов', () => {
+  const {chapter} = lesson();
+  const task = {...chapter.exercises[10], audio: 'Cât e ora?', answers: ['E ora două.']};
+  for (const source of [chapter, deepChapterMap.get('G.A0.01')!]) {
+    const check = (choices: string[]) => violations([{...source,
+      exercises: [{...task, choices, sinceSchedulePolicy: 5}]}], {});
+    assert.deepEqual(check(['Cât e', 'ora?', task.answers[0]]), []);
+    for (const transcript of ['Cât e ora?', 'Spune, CAT   e ora!']) {
+      for (let i = 0; i < 4; i++) {
+        const choices = ['Da.', task.answers[0], 'Nu.'];
+        choices.splice(i, 0, transcript);
+        assert.deepEqual(check(choices), [task.id + ':transcript']);
+      }
+    }
+  }
+});
+
+test('в старой фонетике разрешено услышать слово, но нельзя прочитать его в условии или дистракторе', () => {
+  const chapter = deepChapterMap.get('G.A0.02')!;
+  const check = (e: DeepExercise) => violations([{...chapter, exercises: [e]}], {});
+  const spelling = chapter.exercises.find(e => e.id.endsWith('.retention.salut'))!;
+  assert.deepEqual(check(spelling), []);
+  for (const option of ['Bună!', 'BUNĂ', 'Scrie Buna!']) {
+    for (let i = 0; i <= spelling.choices!.length; i++) {
+      const choices = [...spelling.choices!];
+      choices.splice(i, 0, option);
+      assert.deepEqual(check({...spelling, choices}), [spelling.id + ':transcript']);
+    }
+  }
+  const dictation = chapter.exercises.find(e => e.id.endsWith('.control.tara'))!;
+  assert.deepEqual(check(dictation), []);
+  for (const field of ['prompt', 'translation', 'hint', 'context']) {
+    const issues = check({...dictation, [field]: 'Țară.'});
+    assert.ok(issues.includes(dictation.id + ':transcript'));
+    assert.ok(issues.includes(dictation.id + ':keyOpen'));
+  }
+  const repair = chapter.exercises.find(e => e.id.endsWith('.control.pe-tabla'))!;
+  assert.deepEqual(check(repair), []);
+  assert.deepEqual(check({...repair, acceptMissingMarks: true}), [repair.id + ':keyOpen']);
+  assert.deepEqual(check({...repair, hint: 'Măr.'}), [repair.id + ':keyOpen']);
+});
+
 test('вывод проверяется после генерации, резерв не заменяет плановую отсрочку', () => {
   const c = structuredClone(deepChapterMap.get('G.A0.01')!);
   const old = c.exercises.filter(e => (e.sinceSchedulePolicy ?? 1) < 5);
@@ -182,6 +268,36 @@ test('расширение не маскирует потерю старых м�
   c.exercises = c.exercises.filter(e => e !== control);
   c.exercises.push({...control, id: 'next', familyId: 'next', sinceSchedulePolicy: 5});
   assert.ok(check().some(s => s.includes('control 5/6')));
+});
+
+test('дополнения старых глав проверяют каждый ключ из плиток и объявленный шаблон', () => {
+  const source = deepChapterMap.get('G.A0.01')!;
+  const original = source.exercises.filter(e => (e.sinceSchedulePolicy ?? 1) < 5);
+  const extra: DeepExercise = {
+    ...lesson().chapter.exercises[2], id: 'extra', familyId: 'extra', objectiveId: source.objectives[0].id,
+    sinceSchedulePolicy: 5, practiceRevision: 2, answers: ['Eu sunt aici.'], tokens: ['aici.', 'Eu', 'tu', 'sunt'],
+  };
+  function check(change: Partial<DeepExercise>, pass: boolean) {
+    const chapter = {...source, exercises: [...original, {...extra, ...change}]};
+    const authored = {...chapter, exercises: chapter.exercises.filter(e => !e.recovery)};
+    for (const issues of [errors(ensure => checkAuthoredPool(authored, ensure)),
+      errors(ensure => checkActivePools([chapter], [], ensure))]) {
+      if (pass) assert.deepEqual(issues, []);
+      else assert.ok(issues.some(s => s.startsWith('extra:')), JSON.stringify(change));
+    }
+  }
+  for (const template of ['T3', undefined] as const) {
+    check({template}, true);
+    check({template, tokens: ['Eu', 'aici', 'tu']}, false);
+    check({template, answers: [...extra.answers, 'Eu sunt sunt aici.']}, false);
+    check({template, answers: [...extra.answers, 'Eu sunt acolo.']}, false);
+    check({template, answers: [...extra.answers, 'Eu sunt aici']}, false);
+  }
+  check({tokens: undefined}, false);
+  check({template: 'T5', tokens: undefined, acceptMissingMarks: true}, true);
+  check({template: 'T5', tokens: undefined}, false);
+  check({template: 'T6', tokens: undefined, acceptMissingMarks: true, audio: 'Tu ești aici.'}, false);
+  check({template: 'T7', mode: 'control', audio: 'Unde ești?'}, false);
 });
 
 test('профиль проходит с двумя самостоятельными целями и сгенерированными резервами', () => {
