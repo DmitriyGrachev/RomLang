@@ -9,6 +9,7 @@ export type SayButtonProps = {
   label?: string;
   rate?: number;
   onFallback?: (message: string) => void;
+  onPlay?: () => boolean | void;
   onComplete?: () => void;
 };
 
@@ -19,7 +20,7 @@ export function speechPlan(voices: readonly { lang: string }[], voicesChanged: b
   return voicesChanged || voices.length > 0 ? "missing-voice" : "speak-and-wait";
 }
 
-export function SayButton({ text, label = "Послушать", rate = 1, onFallback, onComplete }: SayButtonProps) {
+export function SayButton({ text, label = "Послушать", rate = 1, onFallback, onPlay, onComplete }: SayButtonProps) {
   const [message, setMessage] = useState("");
   const stop = useRef<() => void>(undefined);
 
@@ -37,6 +38,7 @@ export function SayButton({ text, label = "Послушать", rate = 1, onFall
       rate,
       onSource: setMessage,
       onFallback: onFallback ?? setMessage,
+      onPlay,
       onComplete,
     });
   }

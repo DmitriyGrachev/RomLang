@@ -2,7 +2,7 @@ import {validateIncomingEvent} from './learning-errors.ts';
 import type {OrderKey} from './learning-state.ts';
 import {commitLearningEvents, LEARNING_PAGE_LIMIT, nextCommitTimestamp, readLearningValidationState, type LearningStore, type StoredEvent} from './learning-store.ts';
 import type {GradingCatalog} from './record-engine.ts';
-import type {LearningEvent} from './types.ts';
+import type {LearningEvent, Snapshot} from './types.ts';
 
 export const EXPORT_PAGE_LIMIT = LEARNING_PAGE_LIMIT;
 export const EVENT_IDS_LIMIT = 200;
@@ -40,6 +40,23 @@ export async function eventsByIds(
   return rows.map(({event}) => event);
 }
 
+// A reveal delivered after an answer can precede its lock time. Recheck only
+// new phrase answers against the whole batch, leaving stored grades intact.
+export function recheckPhraseHelp(
+  fresh: StoredEvent[], catalog: GradingCatalog, snapshot: Snapshot, context: 'receipt' | 'import',
+) {
+  const revealed = new Set<string>();
+  for (let i = fresh.length - 1; i >= 0; i--) {
+    const row = fresh[i];
+    const {type, payload} = row.event;
+    if (typeof payload.wordId !== 'string' || !payload.wordId.startsWith('phrase.A0.')) continue;
+    if (type === 'wordExposure') revealed.add(payload.wordId);
+    if (type === 'wordReview' && !payload.assisted && revealed.has(payload.wordId)) {
+      row.event = validateIncomingEvent(row.event, catalog, snapshot, context);
+    }
+  }
+}
+
 export async function importEvents(
   store: LearningStore,
   userId: string,
@@ -65,6 +82,7 @@ export async function importEvents(
       seen.add(event.id);
       accumulator.append(event);
     }
+    recheckPhraseHelp(fresh, catalog, accumulator.snapshot, 'import');
     return {revision, fresh};
   });
   return {accepted: inserted.size, skipped: events.length - inserted.size};
