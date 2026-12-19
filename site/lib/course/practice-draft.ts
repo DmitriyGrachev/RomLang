@@ -64,7 +64,9 @@ export function changePracticeItem(saved: PracticeDraft, next: Pick<PracticeDraf
  const {mode, ids, index, answer, help, wordHelp, retrying, receipt} = saved;
  const id = ids[index];
  const inputs = (saved.inputs ?? []).filter(input => input.archived || input.mode !== mode || input.id !== id);
- if (id && !receipt && (answer || assistedInput(saved))) inputs.push({mode, id, answer, help, wordHelp, retrying});
+ if (id && !receipt && (answer || assistedInput(saved))) {
+   inputs.push({mode, id, answer, help, wordHelp, retrying, ...(isRetiredExercise(id) && {archived: true})});
+ }
  const match = inputs.find(input => !input.archived && input.mode === next.mode && input.id === next.ids[next.index]);
  const rest = inputs.filter(input => input !== match);
  const previousReceipt = receipt || saved.previousReceipt;
@@ -103,13 +105,15 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
   }
   if (Array.isArray(saved.inputs)) {
     saved.inputs = saved.inputs.filter(input => validInput(input) &&
-      (input.archived === undefined || (input.archived === true && assistedInput(input))) &&
+      (input.archived === undefined || (input.archived === true && (assistedInput(input) || isRetiredExercise(input.id)))) &&
       chapter.exercises.some(item => item.id === input.id && (!objectiveId || item.objectiveId === objectiveId) &&
         (item.mode === input.mode || (input.mode === 'retention' && item.mode === 'control'))))
-      .slice(0, chapter.exercises.length * 4);
+      .slice(0, chapter.exercises.length * 4)
+      .map(input => isRetiredExercise(input.id) ? {...input, archived: true} : input);
   } else delete saved.inputs;
   if(!saved.ids.every(id=>chapter.exercises.some(e=>e.id===id&&(!objectiveId||e.objectiveId===objectiveId)&&(e.mode===saved.mode||(saved.mode==='retention'&&e.mode==='control')))))return fresh;
-  const obsolete = (id: string) => previousExercise(chapter, id, saved.rules);
+  // Withdrawn inputs are archive-only. They never enter a revised question.
+  const obsolete = (id: string) => !isRetiredExercise(id) && previousExercise(chapter, id, saved.rules);
   if (saved.inputs?.some(input => obsolete(input.id))) {
     saved.inputs = saved.inputs.filter(input => !obsolete(input.id));
     saved.droppedDraft = true;
@@ -124,6 +128,14 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
     delete saved.retrying;
   }
   delete saved.rules;
+  // Append before mapping the cursor. A withdrawn last item can have a successor
+  // in the new edition, even if none of the original items survived.
+  if (saved.mode === 'practice' && saved.mode === fresh.mode && currentId) {
+    const inDraft = new Set(saved.ids);
+    for (const item of practiceItems(chapter, 'practice', history, objectiveId)) {
+      if ((item.practiceRevision ?? 1) > 1 && !inDraft.has(item.id)) saved.ids.push(item.id);
+    }
+  }
   if (saved.ids.some(id => isRetiredExercise(id))) {
     const ids = saved.ids.filter(id => !isRetiredExercise(id));
     const index = saved.ids.slice(0, saved.index).filter(id => !isRetiredExercise(id)).length;
@@ -152,11 +164,6 @@ export function readPracticeDraft(scope:string|null,route:string,chapter:DeepCha
   if (saved.mode === 'control') {
     const additions = fresh.ids.filter(id => !saved.ids.includes(id));
     if (additions.length) return {...saved, ids: [...saved.ids, ...additions]};
-  }
-  if(saved.mode==='practice'){
-   const inDraft=new Set(saved.ids);
-   const additions=practiceItems(chapter,'practice',history,objectiveId).filter(item=>(item.practiceRevision??1)>1&&!inDraft.has(item.id));
-   if(additions.length)return {...saved,ids:[...saved.ids,...additions.map(item=>item.id)]};
   }
   return saved;
  }catch{return fresh;}

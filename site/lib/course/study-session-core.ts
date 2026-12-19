@@ -1,7 +1,7 @@
 import {previousExercise} from './editions.ts';
 import {spacePracticeAnswers} from './exercise-order.ts';
 import {DEEP_VERSION, normalizeDeep, studyAnswerFeedback} from './deep-grading.ts';
-import {isRetiredExercise} from './learner-path.ts';
+import {isOptionalChapter, isRetiredExercise} from './learner-path.ts';
 import {studyContinuation} from './daily-study.ts';
 import type {DeepChapter, DeepExercise, StudyEvidence} from './deep-types.ts';
 
@@ -9,6 +9,12 @@ export type StudySessionSize = 5 | 10 | 15;
 export type StudySessionRoute = {id: string; source: string; size: StudySessionSize};
 export type StudySessionItem = {chapterId: string; exerciseId: string};
 type Pass = 'first' | 'repair';
+type RetiredInput = StudySessionItem & {
+  draft: string;
+  hintOpen: boolean;
+  helped: boolean;
+  pass: Pass;
+};
 export type StudySessionAttempt = StudySessionItem & {
   eventId: string;
   at: string;
@@ -36,6 +42,7 @@ export type StudySessionState = {
   acknowledged: number;
   draft: string;
   helpedExerciseIds: string[];
+  retiredInputs?: RetiredInput[];
   hintOpen: boolean;
   phase: Pass | 'complete';
 };
@@ -271,28 +278,47 @@ function parseStoredSession(raw: unknown, accountScope: string | null, now: numb
   if (!Number.isFinite(created) || !Number.isFinite(updated) || created > updated || updated > now + 60_000 || now - updated > MAX_IDLE_MS) return null;
   const route = saved.route;
   if (!route || ![5, 10, 15].includes(route.size) || route.id !== `${route.source}~${route.size}`) return null;
-  if (!Array.isArray(saved.items) || !saved.items.length || saved.items.length > route.size) return null;
+  if (!Array.isArray(saved.items) || saved.items.length > route.size) return null;
+  if (!saved.items.length && !(route.source === 'mistakes' && saved.retiredInputs?.length)) return null;
   const selected = new Set<string>();
   for (const item of saved.items) {
     if (!item || !validId(item.chapterId) || !validId(item.exerciseId) || selected.has(item.exerciseId)
       || (route.source !== 'mistakes' && item.chapterId !== route.source)) return null;
     selected.add(item.exerciseId);
   }
+  if (saved.retiredInputs !== undefined) {
+    if (!Array.isArray(saved.retiredInputs) || saved.retiredInputs.length > route.size) return null;
+    for (const input of saved.retiredInputs) {
+      if (!input || !validId(input.chapterId) || !validId(input.exerciseId) || selected.has(input.exerciseId)
+        || !isRetiredExercise(input.exerciseId) || (route.source !== 'mistakes' && input.chapterId !== route.source)
+        || typeof input.draft !== 'string' || input.draft.length > 4000 || typeof input.hintOpen !== 'boolean'
+        || typeof input.helped !== 'boolean' || !['first', 'repair'].includes(input.pass)) return null;
+      selected.add(input.exerciseId);
+    }
+  }
   return saved;
 }
 
-/** Identify the bundles to load. Use restoreStudySession before resuming the draft. */
-export function readStoredStudySessionCandidate(storage: StorageReader, accountScope: string | null, now = Date.now()) {
+function storedRound(storage: StorageReader, accountScope: string | null, now = Date.now()) {
   try {
     const key = studySessionStorageKey(accountScope);
     if (!key) return null;
     const raw = storage.getItem(key);
     if (!raw) return null;
     const saved = parseStoredSession(raw, accountScope, now);
-    return saved ? {raw, chapterIds: [...new Set(saved.items.map(item => item.chapterId))]} : null;
+    return saved ? {raw, saved} : null;
   } catch {
     return null;
   }
+}
+
+/** Identify the bundles to load. Use restoreStudySession before resuming the draft. */
+export function readStoredStudySessionCandidate(storage: StorageReader, accountScope: string | null, now = Date.now()) {
+  const candidate = storedRound(storage, accountScope, now);
+  if (!candidate) return null;
+  const {raw, saved} = candidate;
+  const items = [...saved.items, ...(saved.retiredInputs ?? [])];
+  return {raw, chapterIds: [...new Set(items.map(item => item.chapterId))]};
 }
 
 /** Cached cursors are untrusted; grades and receipts are rebuilt from accepted history. */
@@ -306,10 +332,10 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
     const created = Date.parse(saved.createdAt), updated = Date.parse(saved.updatedAt);
     const index = chapterIndex(chapters);
     const selected = new Map<string, string>();
-    for (const item of saved.items) {
+    for (const item of [...saved.items, ...(saved.retiredInputs ?? [])]) {
       if (!index.get(item.chapterId)?.exercises.some(exercise => exercise.id === item.exerciseId && (route.source==='mistakes'||exercise.mode === 'practice'))) return null;
-      selected.set(item.exerciseId, item.chapterId);
     }
+    for (const item of saved.items) selected.set(item.exerciseId, item.chapterId);
     if (saved.contentKey !== contentKey(saved.items, chapters)) return null;
     const byId = new Map(history.map(evidence => [evidence.id, evidence]));
     if (!Array.isArray(saved.baselineEventIds) || saved.baselineEventIds.length > 100_000
@@ -335,7 +361,9 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
       id: saved.id, route: {...route}, createdAt: saved.createdAt, updatedAt: saved.updatedAt,
       contentKey: saved.contentKey, items: saved.items.map(item => ({...item})), baselineEventIds: [...saved.baselineEventIds],
       attempts: [], acknowledged: 0, draft: '', helpedExerciseIds: [...saved.helpedExerciseIds], hintOpen: false, phase: 'first',
+      ...(saved.retiredInputs && {retiredInputs: saved.retiredInputs}),
     };
+    if (!round.items.length) round.phase = 'complete';
     const used = new Set<string>();
     const repaired = new Set<string>();
     for (let i = 0; i < saved.attempts.length; i++) {
@@ -374,10 +402,22 @@ export function restoreStudySession(raw: unknown, accountScope: string | null, h
     // Validate the entire saved round first. Removing closed items earlier would
     // shift attempts, repairs and a possibly assisted draft onto another question.
     if (round.items.some(item => isRetiredExercise(item.exerciseId))) {
-      const items = round.items.filter(item => !isRetiredExercise(item.exerciseId));
-      if (!items.length) return null;
       const active = (item: StudySessionItem) => !isRetiredExercise(item.exerciseId);
-      round = withPhase({...round, items, contentKey: contentKey(items, chapters),
+      const items = round.items.filter(active);
+      // The persisted cursor owns the text, even when a corrected grade has
+      // changed the repair queue during replay.
+      const retiredInputs = [...(round.retiredInputs ?? [])];
+      for (const {chapterId, exerciseId} of round.items.filter(item => !active(item))) {
+        const current = cachedStep?.item.exerciseId === exerciseId;
+        const hintOpen = current && saved.hintOpen;
+        retiredInputs.push({chapterId, exerciseId, draft: current ? saved.draft : '', hintOpen,
+          helped: hintOpen || saved.helpedExerciseIds.includes(exerciseId), pass: current ? cachedStep.pass : 'first'});
+      }
+      if (!items.length && route.source !== 'mistakes') {
+        const fresh = startStudySession(route, history, accountScope, {...options, id: round.id});
+        return fresh && {...fresh, retiredInputs};
+      }
+      round = withPhase({...round, items, retiredInputs, contentKey: contentKey(items, chapters),
         attempts: round.attempts.filter(active),
         acknowledged: round.attempts.slice(0, round.acknowledged).filter(active).length,
         baselineEventIds: round.baselineEventIds.filter(id => !isRetiredExercise(byId.get(id)!.exerciseId!)),
@@ -395,4 +435,31 @@ export function readStoredStudySession(storage: StorageReader, accountScope: str
   const now = options.now ?? Date.now();
   const candidate = readStoredStudySessionCandidate(storage, accountScope, now);
   return candidate ? restoreStudySession(candidate.raw, accountScope, history, {...options, now}) : null;
+}
+
+/** Before replacing the single active slot, park an optional chapter under its
+ * own account key. This also covers a pre-upgrade round never opened manually. */
+export function saveStoredStudySession(storage: Pick<Storage, 'getItem' | 'setItem'>, round: StudySessionState, now = Date.now()) {
+  const key = studySessionStorageKey(round.accountScope);
+  if (!key) return;
+  const prior = storedRound(storage, round.accountScope, now);
+  if (prior && isOptionalChapter(prior.saved.route.source) && prior.saved.route.source !== round.route.source) {
+    storage.setItem(key + ':' + prior.saved.route.source, prior.raw);
+  }
+  storage.setItem(key, JSON.stringify(round));
+}
+
+/** Only explicit chapter navigation consults the parked slot. Today uses the active slot. */
+export function readOptionalStudySession(storage: StorageReader, accountScope: string | null, chapterId: string,
+  history: readonly StudyEvidence[], options: Options) {
+  const key = studySessionStorageKey(accountScope);
+  if (!key || !isOptionalChapter(chapterId)) return null;
+  try {
+    const active = storedRound(storage, accountScope, options.now);
+    const raw = active?.saved.route.source === chapterId ? active.raw : storage.getItem(key + ':' + chapterId);
+    const round = restoreStudySession(raw, accountScope, history, options);
+    return round?.route.source === chapterId ? round : null;
+  } catch {
+    return null;
+  }
 }
