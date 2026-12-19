@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   FLOORS, compareToBaseline, computeChapterMetrics, computeWithDetails, duplicateShare, maskExplanation, maskHint, median,
-  tightenBaseline,
+  explanationIssues, tightenBaseline,
   repeatedWhyShare, whyCopiesNoteShare, distinctWhy, terminology, uncoveredByChapter, words,
 } from '../scripts/explanations-metrics.mjs';
 
@@ -30,6 +30,17 @@ test('words and median', () => {
   assert.equal(median([]), 0);
   assert.equal(median([1, 5, 3]), 3);
   assert.equal(median([1, 2, 3, 4]), 2.5);
+});
+
+test('в разборе фразы причинный союз сам по себе не объясняет выбор ответа', () => {
+  const check = (explanation: string) => explanationIssues(
+    exercise('G.A0.12.control.03', 'Zece lei.', explanation), true,
+  );
+  for (const link of ['ведь', 'потому что', 'так как', 'поэтому']) {
+    assert.deepEqual(check(`Это ответ на вопрос, ${link} он правильный`), ['specific'], link);
+  }
+  assert.deepEqual(check('Zece lei пишется без de, ведь десять меньше двадцати.'), []);
+  assert.deepEqual(check('Предлог не нужен, ведь название валюты идёт сразу после числа.'), []);
 });
 
 test('limits and interference section word counts', () => {

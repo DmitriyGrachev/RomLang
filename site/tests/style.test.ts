@@ -82,6 +82,19 @@ test('вежливая реплика допустима, прямое обра�
   }
 })
 
+test('пустой разбор с «ведь» попадает в нарушения стиля', () => {
+  const issues = phraseIssues({ answers: ['Zece lei.'], explanation: 'Это ответ на вопрос, ведь он правильный' })
+  assert.deepEqual(issues, ['c|e|explanation|specific'])
+})
+
+test('разделитель «·» отделяет действие от ситуации только вне цитаты', () => {
+  const prompt = 'Ты утром первый раз видишь нового соседа в подъезде своего дома после переезда · Поздоровайся.'
+  assert.deepEqual(phraseIssues({ prompt }), ['c|e|prompt|situation'])
+  assert.deepEqual(phraseIssues({ prompt: prompt.replace('утром ', '') }), [])
+  const quoted = 'Найди на табло время отправления первого утреннего поезда из Бухареста по маршруту «București · Brașov».'
+  assert.deepEqual(phraseIssues({ prompt: quoted }), [])
+})
+
 test('ситуация в prompt ограничена 12 словами без действия, перевод проходит общие проверки', () => {
   const prompt = 'Ты утром первый раз видишь нового соседа в подъезде своего дома после переезда. Поздоровайся.'
   assert.deepEqual(phraseIssues({ prompt }), ['c|e|prompt|situation'])
