@@ -1,8 +1,10 @@
+import { grammar } from './sources.ts';
 import type { GrammarArticle } from './types.ts';
 
 export const nouns: GrammarArticle[] = [
   {
     id: 'nouns-gender',
+    source: grammar('3.1.1'),
     title: 'Как определить род существительного',
     chapterId: 'G.A1.04',
     summary: 'Проверьте, как сказать «один» и «два». У среднего рода в единственном числе согласование как у мужского, во множественном как у женского.',
@@ -23,6 +25,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-plural',
+    source: grammar('3.1.2'),
     title: 'Множественное число и изменения основы',
     chapterId: 'G.A1.04',
     summary: 'Запоминайте обе формы слова вместе. Даже у слов одного рода с одинаковым окончанием множественное число может образовываться по-разному.',
@@ -58,6 +61,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-indefinite',
+    source: grammar('3.2.1'),
     title: 'Неопределённый артикль и количество',
     chapterId: 'G.A1.05',
     summary: 'Когда вводите новый предмет, поставьте перед ним un или o. Для неопределённого количества подходит niște.',
@@ -80,6 +84,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-definite',
+    source: grammar('3.2.1'),
     title: 'Определённый артикль в конце слова',
     chapterId: 'G.A1.06',
     summary: 'Определённый артикль помогает указать на уже известный предмет. В этих моделях он стоит в конце существительного. Во множественном числе сначала образуйте форму без артикля.',
@@ -112,6 +117,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-adjectives',
+    source: grammar('3.3.1–3.3.2'),
     title: 'Согласование прилагательных',
     chapterId: 'G.A1.07',
     summary: 'Выберите род и число по румынскому существительному. Согласование сохраняется и после este или sunt.',
@@ -135,6 +141,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-demonstratives',
+    source: grammar('3.4.6.3'),
     title: 'Указательные слова «этот» и «тот»',
     chapterId: 'G.A1.08',
     summary: 'Перед существительным используйте краткую форму и оставьте существительное без артикля. После существительного с определённым артиклем нужна полная форма.',
@@ -166,6 +173,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-possessives',
+    source: grammar('3.4.5.1'),
     title: 'Притяжательные формы рядом с предметом',
     chapterId: 'G.A1.09',
     summary: 'Выберите строку по владельцу, затем форму по роду и числу предмета. В сочетании cartea mea «моя книга» у существительного есть определённый артикль.',
@@ -209,6 +217,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-cases',
+    source: grammar('3.1.3'),
     title: 'Пять падежей и их роли',
     chapterId: 'G.A2.01',
     summary: 'Начните с роли слова в предложении. Именительный и винительный часто совпадают по форме. Родительный и дательный тоже образуют пару.',
@@ -224,13 +233,14 @@ export const nouns: GrammarArticle[] = [
           ['Дательный', 'Кому даю ключ?', 'Îi dau vecinului cheia.'],
           ['Звательный', 'Прямое обращение к собеседнику', 'Domnule Popescu!'],
         ],
-        note: 'С личным именем прямого объекта употребите pe и короткое местоимение перед глаголом в такой фразе, как Îl caut pe Radu — я ищу Раду. Для обычного предмета достаточно Caut cheia — я ищу ключ.',
+        note: 'С личным именем прямого объекта употребите pe и краткое местоимение перед глаголом в такой фразе, как Îl caut pe Radu — я ищу Раду. Для обычного предмета достаточно Caut cheia — я ищу ключ.',
       },
     ],
     example: { ro: 'Vecinul îi dă Anei cheia.', ru: 'Сосед даёт Ане ключ.' },
   },
   {
     id: 'nouns-genitive-dative',
+    source: grammar('3.1.3'),
     title: 'Родительный и дательный падежи существительных',
     chapterId: 'G.A2.05',
     summary: 'При существительном форма vecinei может обозначать владельца, при глаголе передачи — получателя. В обоих случаях выбор артикля зависит от того, известен ли человек.',
@@ -267,6 +277,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-possessive-article',
+    source: grammar('3.2.3'),
     title: 'Притяжательный артикль al, a, ai, ale',
     chapterId: 'G.A2.06',
     summary: 'Если предмет уже назван и вы отвечаете «чей?», согласуйте артикль с предметом. Владелец может оставаться одним и тем же во всех четырёх строках.',
@@ -297,6 +308,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-vocative',
+    source: grammar('3.1.3.5'),
     title: 'Звательный падеж и обращение по имени',
     chapterId: 'G.A2.14',
     summary: 'При прямом обращении возможна особая форма имени. Внутри реплики отделяйте обращение запятой.',
@@ -319,6 +331,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-comparison',
+    source: grammar('3.3.4'),
     title: 'Сравнение и степень признака',
     chapterId: 'G.A2.22',
     summary: 'Для различия используйте mai или mai puțin, для равенства — la fel de. Прилагательное согласуйте с тем, что описываете.',
@@ -349,6 +362,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-cel',
+    source: grammar('3.2.2'),
     title: 'Выбор по признаку и превосходная степень',
     chapterId: 'G.B1.04',
     summary: 'Когда предмет понятен, cel, cea, cei, cele позволяют его не повторять. Добавьте mai перед прилагательным, чтобы выделить самый выраженный признак.',
@@ -370,6 +384,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-same-other',
+    source: grammar('3.4.6.5, 3.4.7.6'),
     title: '«Тот же», «другой» и «тот, кто»',
     chapterId: 'G.B1.29',
     summary: 'Для совпадения выберите același и его формы, для второго варианта из двух — celălalt. Чтобы уточнить человека по действию, используйте cel care.',
@@ -400,6 +415,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-case-agreement',
+    source: grammar('3.3.3'),
     title: 'Согласование в родительном и дательном падежах',
     chapterId: 'G.B2.08',
     summary: 'Проверьте всю группу слов. В женском единственном числе изменяемое прилагательное тоже получает падежную форму. Если оно стоит первым, определённый артикль может перейти на него.',
@@ -422,6 +438,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-demonstrative-cases',
+    source: grammar('3.4.6.4'),
     title: 'Указательные формы в родительном и дательном падежах',
     chapterId: 'G.B2.08',
     summary: 'После существительного с артиклем нужна полная падежная форма указательного слова. Во множественном числе различие родов исчезает.',
@@ -450,6 +467,7 @@ export const nouns: GrammarArticle[] = [
   },
   {
     id: 'nouns-formal-address',
+    source: grammar('3.4.2.2'),
     title: 'Вежливое обращение в письме',
     chapterId: 'G.B2.21',
     summary: 'Согласуйте слово «уважаемый» с адресатом по роду и числу. После обращения поставьте запятую.',

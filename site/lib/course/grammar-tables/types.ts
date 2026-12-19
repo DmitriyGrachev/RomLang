@@ -7,6 +7,7 @@ export type GrammarTable = {
 
 export type GrammarArticle = {
   id: string;
+  source: { title: string; url: string; note: string };
   title: string;
   chapterId: string;
   summary: string;

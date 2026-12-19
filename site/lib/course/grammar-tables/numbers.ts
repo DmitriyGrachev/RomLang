@@ -1,8 +1,10 @@
+import { grammar, doom } from './sources.ts';
 import type { GrammarArticle } from './types.ts';
 
 export const numbers: GrammarArticle[] = [
   {
     id: 'numbers-counting',
+    source: grammar('3.5.2.1–3.5.2.4'),
     title: 'Счёт от нуля до девяноста девяти',
     chapterId: 'G.A1.15',
     summary: 'Числа от 11 до 19 пишутся слитно. От 21 до 99 соедините десяток и ненулевую единицу словом și («и»).',
@@ -44,6 +46,7 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-gender',
+    source: grammar('3.5.2.1–3.5.2.2'),
     title: 'Один, два и двенадцать по родам',
     chapterId: 'G.A1.15',
     summary: 'Перед названием одного предмета ставьте un или o. У среднего рода форма для одного предмета совпадает с мужской, а для двух и двенадцати — с женской.',
@@ -65,6 +68,11 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-de',
+    source: {
+      title: 'Camelia Stan · On the Grammaticality Status of Numerals in Romanian',
+      url: 'https://www.diacronia.ro/en/indexing/details/A344/pdf#page=8',
+      note: 'С. 244, пример (19) · 119 и 120',
+    },
     title: 'Когда после числа нужно de',
     chapterId: 'G.A1.15',
     summary: 'При подсчёте предметов от 1 до 19 присоединяйте существительное сразу, от 20 до 99 ставьте de. Начиная со ста смотрите на последние две цифры.',
@@ -89,6 +97,7 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-clock',
+    source: doom('doi', 'Статья doi² · дата и время суток'),
     title: 'Который час и во сколько встреча',
     chapterId: 'G.A1.16',
     summary: 'Чтобы назвать текущее время, начните с Este ora. На вопрос La ce oră? («Во сколько?») отвечайте с la ora или коротко с la.',
@@ -123,6 +132,7 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-dates',
+    source: doom('doi', 'Статья doi² · дата и время суток'),
     title: 'Как назвать дату и год',
     chapterId: 'G.A1.16',
     summary: 'Для даты поставьте pe перед числом и добавьте месяц. Первое число обычно называют întâi. Для месяца без числа и для года используйте în.',
@@ -146,6 +156,7 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-quantity',
+    source: grammar('3.5.1'),
     title: 'Сколько, мало, много и несколько',
     chapterId: 'G.A2.15',
     summary: 'Выберите форму по роду и числу существительного. О хлебе как продукте спрашивают Câtă pâine?, о числе буханок — Câte pâini?',
@@ -167,6 +178,7 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-measures',
+    source: grammar('3.5.4 · două kilograme de, с. 110'),
     title: 'Меры, упаковки и цена за единицу',
     chapterId: 'G.A2.15',
     summary: 'Число согласуйте с названием меры или упаковки. Между мерой и продуктом поставьте de. Для цены за единицу используйте pe.',
@@ -189,6 +201,7 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-ordinals',
+    source: grammar('3.5.5'),
     title: 'Порядковые числительные — этажи и страницы',
     chapterId: 'G.A2.29',
     summary: 'Перед существительным в единственном числе выберите primul или prima. Со второго места используйте al для мужского и среднего рода, a для женского.',
@@ -214,6 +227,7 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-hundreds',
+    source: grammar('3.5.2.5–3.5.2.7'),
     title: 'Сотни и тысячи',
     chapterId: 'G.A2.29',
     summary: 'Sută и mie женского рода. Назовите тысячи, затем сотни и остаток. Союз și нужен только между десятками и ненулевыми единицами.',
@@ -237,6 +251,7 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-repetition',
+    source: grammar('3.5.3.3'),
     title: 'Сколько раз повторилось действие',
     chapterId: 'G.A2.29',
     summary: 'На вопрос De câte ori? («Сколько раз?») для одного раза ответьте o dată. От двух до девятнадцати ставьте число между de и ori. Дальше проверяйте, нужно ли второе de перед ori, как перед существительным.',
@@ -259,6 +274,7 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-groups',
+    source: grammar('3.5.3.2'),
     title: 'Оба, обе и все трое',
     chapterId: 'G.A2.29',
     summary: 'После amândoi и amândouă у существительного есть определённый артикль. После ambii и ambele берите форму без артикля.',
@@ -278,6 +294,7 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-distribution',
+    source: grammar('3.5.3.1'),
     title: 'Распределение поровну — по одному, по два',
     chapterId: 'G.A2.29',
     summary: 'Поставьте câte перед количеством на каждого. Форма câte остаётся той же, а числительное зависит от рода существительного.',
@@ -298,6 +315,7 @@ export const numbers: GrammarArticle[] = [
   },
   {
     id: 'numbers-fractions',
+    source: grammar('3.5.3.5'),
     title: 'Дроби и доли целого',
     chapterId: 'G.A2.29',
     summary: 'Чтобы назвать часть конкретного целого, добавьте din. Для меры продукта используйте de.',

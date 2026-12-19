@@ -11,7 +11,7 @@ import { spelling } from './spelling.ts';
 export const grammarSections = [
   { title: 'Глаголы и спряжения', articles: verbs },
   { title: 'Времена и наклонения', articles: moods },
-  { title: 'Местоимения и клитики', articles: pronouns },
+  { title: 'Личные и другие местоимения', articles: pronouns },
   { title: 'Артикли, падежи и согласование', articles: nouns },
   { title: 'Числительные', articles: numbers },
   { title: 'Предлоги и управление', articles: prepositions },

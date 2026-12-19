@@ -1,8 +1,10 @@
+import { grammar, ubb } from './sources.ts';
 import type { GrammarArticle } from './types.ts';
 
 export const pronouns: GrammarArticle[] = [
   {
     id: 'pronouns-subject',
+    source: grammar('3.4.1.1'),
     title: 'Личные местоимения в именительном падеже',
     chapterId: 'G.A1.03',
     summary: 'Подлежащее отвечает на вопрос «кто?» или «что?». Если из ситуации и формы глагола ясно, о ком речь, местоимение можно опустить.',
@@ -26,6 +28,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-address',
+    source: grammar('3.4.2'),
     title: 'Обращение на «ты» и на «вы»',
     chapterId: 'G.B2.21',
     summary: 'При вежливом обращении dumneavoastră ставьте глагол во втором лице множественного числа даже в разговоре с одним человеком.',
@@ -54,9 +57,10 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-accusative',
+    source: grammar('3.4.1.2'),
     title: 'Винительный падеж личных местоимений. Кого видят?',
     chapterId: 'G.B1.06',
-    summary: 'Краткая безударная форма при глаголе называется клитикой. Чтобы выделить человека, добавьте ударную форму с pe и сохраните клитику.',
+    summary: 'Краткое местоимение при глаголе произносится без собственного ударения. Чтобы выделить человека, добавьте ударную форму с pe и сохраните краткое местоимение.',
     keywords: ['acuzativ', 'аккузатив', 'прямое дополнение', 'кого', 'что', 'ударные', 'безударные', 'pe mine'],
     tables: [
       {
@@ -76,7 +80,7 @@ export const pronouns: GrammarArticle[] = [
         note: 'После других предлогов тоже нужны полные формы, например cu mine — со мной, pentru tine — для тебя.',
       },
       {
-        caption: 'Что заменяет клитика, если речь о предметах',
+        caption: 'Что заменяет краткое местоимение, если речь о предметах',
         columns: ['Род в румынском', 'Один предмет', 'Несколько'],
         rows: [
           ['Мужской', 'pantoful → îl', 'pantofii → îi'],
@@ -89,6 +93,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-dative',
+    source: grammar('3.4.1.3'),
     title: 'Дательный падеж личных местоимений. Кому пишут?',
     chapterId: 'G.A2.03',
     summary: 'Краткое местоимение выбирайте по получателю. Если выделяете адресата ударным местоимением, при глаголе сохраните краткую форму.',
@@ -122,6 +127,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-experiencer',
+    source: grammar('3.4.1.6'),
     title: 'Кому нравится, кому холодно и у кого болит',
     chapterId: 'G.A1.23',
     summary: 'У a plăcea и в выражении mi-e frig человек обозначен дательным падежом. При боли с a durea нужен винительный.',
@@ -147,6 +153,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-reflexive',
+    source: grammar('3.4.3'),
     title: 'Возвратные местоимения. Себя, себе и своё',
     chapterId: 'G.B1.07',
     summary: 'Если действие направлено на самого исполнителя, выбирайте возвратную форму по подлежащему. Дательный также показывает, что вещь принадлежит исполнителю.',
@@ -181,6 +188,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-se',
+    source: grammar('4.4.1'),
     title: 'Что означает se',
     chapterId: 'G.B1.12',
     summary: 'Проверьте, действует ли человек сам, действуют ли люди друг на друга или говорящий просто сообщает, что происходит.',
@@ -203,31 +211,33 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-doubling',
+    source: grammar('3.4.9'),
     title: 'Дублирование дополнения и роль pe',
     chapterId: 'G.B1.06',
-    summary: 'При дублировании короткое местоимение и полная группа обозначают одного участника. Для имени человека в роли прямого дополнения используйте pe и клитику.',
+    summary: 'При дублировании краткое местоимение и полная группа обозначают одного участника. Для имени человека в роли прямого дополнения используйте pe и краткое местоимение.',
     keywords: ['дублирование', 'удвоение', 'прямое дополнение', 'адресат', 'pe cine', 'dublare', 'порядок слов'],
     tables: [
       {
         caption: 'Когда при глаголе появляется краткая форма',
-        columns: ['Ситуация', 'Пример', 'Что обозначает клитика'],
+        columns: ['Ситуация', 'Пример', 'Что обозначает краткое местоимение'],
         rows: [
           ['Имя человека', 'O chem pe Irina.', 'o — Ирину'],
           ['Выделяем человека', 'Pe el îl chem.', 'îl — именно его'],
-          ['Ищем любого врача', 'Caut un medic.', 'Клитики нет'],
+          ['Ищем любого врача', 'Caut un medic.', 'Краткого местоимения нет'],
           ['Обычный вопрос', 'Pe cine cauți?', 'Спрашиваем, кого ищут'],
-          ['Просто называем вещь', 'Verific lista.', 'Клитики нет'],
+          ['Просто называем вещь', 'Verific lista.', 'Краткого местоимения нет'],
           ['Вещь как тема', 'Lista o verific azi.', 'o — список'],
           ['Адресат', 'Îi scriu lui Dan.', 'îi — Дану'],
         ],
-        note: 'Дательный адресата обходится без pe. После глагола существительное в дательном возможно и без клитики, например Ofer ajutor vecinilor — предлагаю соседям помощь.',
+        note: 'Дательный адресата обходится без pe. После глагола существительное в дательном возможно и без краткого местоимения, например Ofer ajutor vecinilor — предлагаю соседям помощь.',
       },
     ],
     example: { ro: 'Pe Irina o chem azi, iar pe Dan îl chem mâine.', ru: 'Ирину я позову сегодня, а Дана завтра.' },
   },
   {
     id: 'pronouns-perfect',
-    title: 'Одна клитика в составном прошедшем',
+    source: grammar('3.4.1.4.2'),
+    title: 'Одно краткое местоимение в составном прошедшем',
     chapterId: 'G.A2.09',
     summary: 'В perfect compus большинство кратких форм соединяется дефисом со вспомогательным глаголом. Женское o присоединяется к причастию справа.',
     keywords: ['perfect compus', 'прошедшее время', 'винительный', 'возвратность', 'дефис', 's-a', 's-au'],
@@ -264,9 +274,10 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-position',
+    source: grammar('3.4.1.4, 4.2.2.2'),
     title: 'Где поставить îl и o в разных формах глагола',
     chapterId: 'G.B1.08',
-    summary: 'Сравните, как меняется место короткого местоимения при одном глаголе. Для отчёта raportul нужна форма îl, для книги cartea — o.',
+    summary: 'Сравните, как меняется место краткого местоимения при одном глаголе. Для отчёта raportul нужна форма îl, для книги cartea — o.',
     keywords: ['позиция клитики', 'порядок слов', 'будущее', 'conjunctiv', 'condițional', 'imperativ', 'gerunziu', 'сокращение'],
     tables: [
       {
@@ -292,6 +303,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-dative-se',
+    source: ubb('74', 'Mi se pare că'),
     title: 'Дательный перед se в выражении «мне кажется»',
     chapterId: 'G.B1.35',
     summary: 'В обороте mi se pare дательная форма показывает, у кого возникло впечатление. В составном прошедшем se сокращается и соединяется с a.',
@@ -315,7 +327,8 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-pairs',
-    title: 'Две клитики перед глаголом. Кому и что?',
+    source: grammar('3.4.1.7'),
+    title: 'Два кратких местоимения перед глаголом. Кому и что?',
     chapterId: 'G.B2.05',
     summary: 'Сначала выберите строку дательного по получателю, затем столбец винительного по роду и числу того, что передают. Здесь прямое дополнение стоит в третьем лице.',
     keywords: ['две клитики', 'двойные местоимения', 'сочетания клитик', 'дательный', 'винительный', 'настоящее время', 'mi-l', 'mi-o'],
@@ -351,7 +364,8 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-pairs-perfect',
-    title: 'Две клитики в составном прошедшем',
+    source: grammar('3.4.1.7.1'),
+    title: 'Два кратких местоимения в составном прошедшем',
     chapterId: 'G.B2.06',
     summary: 'В модели a dat («дал» или «дала») формы l, i и le соедините с a, оставив пробел после дательного. При женском o соедините дательный с a, а o поставьте после dat.',
     keywords: ['perfect compus', 'две клитики', 'прошедшее время', 'дефис', 'mi l-a dat', 'mi-a dat-o'],
@@ -387,7 +401,8 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-pairs-moods',
-    title: 'Порядок двух клитик в будущем и в конструкциях с «бы» и să',
+    source: grammar('3.4.1.7'),
+    title: 'Порядок двух кратких местоимений в будущем и в конструкциях с «бы» и să',
     chapterId: 'G.B2.05',
     summary: 'При будущем с va обе формы стоят до va, в конструкции с să — после să. При условном наклонении женское o переносится в конец глагольной группы.',
     keywords: ['две клитики', 'viitor', 'conjunctiv', 'условное наклонение', 'condițional prezent', 'condițional perfect', 'сослагательное'],
@@ -411,7 +426,8 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-pairs-imperative',
-    title: 'Клитики в команде, запрете и просьбе',
+    source: grammar('4.2.2.2'),
+    title: 'Краткие местоимения в команде, запрете и просьбе',
     chapterId: 'G.B2.07',
     summary: 'В утвердительной команде присоедините местоимения к глаголу дефисами. При запрете поставьте их между nu и глаголом. В паре первым идёт получатель.',
     keywords: ['imperativ', 'повелительное наклонение', 'приказ', 'две клитики', 'дефисы', 'nu', 'просьба'],
@@ -435,6 +451,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-demonstratives',
+    source: grammar('3.4.6'),
     title: 'Указательные местоимения «этот» и «тот»',
     chapterId: 'G.A1.08',
     summary: 'Перед существительным без определённого артикля ставьте краткую форму. После существительного с артиклем или самостоятельно используйте длинную форму.',
@@ -467,6 +484,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-possessives',
+    source: grammar('3.4.5'),
     title: 'Притяжательные формы и родительный падеж личных местоимений',
     chapterId: 'G.A2.06',
     summary: 'Сначала найдите владельца, затем согласуйте притяжательную форму с тем, что ему принадлежит. У lui, ei и lor форма зависит только от владельца.',
@@ -500,6 +518,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-al-cel',
+    source: grammar('3.2.2–3.2.3'),
     title: 'Как назвать вещь по владельцу или по признаку',
     chapterId: 'G.B1.04',
     summary: 'Если предмет уже известен, его название можно опустить. Для принадлежности выберите al, a, ai, ale, для выделения по признаку — cel, cea, cei, cele.',
@@ -521,6 +540,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-questions',
+    source: grammar('3.4.7, 3.5.1.1'),
     title: 'Вопросительные местоимения. Кто, что, который и сколько?',
     chapterId: 'G.A1.17',
     summary: 'Подберите вопрос по ожидаемому ответу. Для человека различайте исполнителя cine, прямое дополнение pe cine и адресата cui.',
@@ -554,6 +574,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-indefinite-negative',
+    source: grammar('3.4.8'),
     title: 'Неопределённые и отрицательные местоимения',
     chapterId: 'G.A2.16',
     summary: 'Выберите слово для человека или для вещи. В полном отрицательном предложении с nimeni, nimic или nimănui сохраняйте nu при глаголе.',
@@ -584,6 +605,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-each-other',
+    source: grammar('3.4.8, 3.5.1'),
     title: 'Каждый, несколько и другой',
     chapterId: 'G.A2.30',
     summary: 'Fiecare выделяет каждого по отдельности. Для нескольких участников выберите câțiva или câteva. При замене существительного у alt меняется окончание.',
@@ -615,6 +637,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-identity',
+    source: grammar('3.4.6.5, 3.4.8'),
     title: 'Тот же, другой из известных и любой',
     chapterId: 'G.B1.29',
     summary: 'Același указывает на совпадение, celălalt — на оставшийся вариант из известного набора. Свободный выбор передавайте через oricine, orice или oricare.',
@@ -645,9 +668,10 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-relative',
+    source: grammar('3.4.7.5'),
     title: 'Относительные местоимения care и pe care',
     chapterId: 'G.B1.05',
-    summary: 'Восстановите простое предложение внутри уточнения. Если названный предмет сам действует, берите care. Если это прямое дополнение, ставьте pe care и повторяйте его клитикой.',
+    summary: 'Восстановите простое предложение внутри уточнения. Если названный предмет сам действует, берите care. Если это прямое дополнение, ставьте pe care и повторяйте его кратким местоимением.',
     keywords: ['pronume relativ', 'относительные', 'который', 'которого', 'дублирование', 'предлог', 'придаточное'],
     tables: [
       {
@@ -663,7 +687,7 @@ export const pronouns: GrammarArticle[] = [
         note: 'У связок cu care и despre care предлог уже указывает роль участника. Для места можно также сказать orașul unde lucrez.',
       },
       {
-        caption: 'Клитика при pe care в настоящем времени',
+        caption: 'Краткое местоимение при pe care в настоящем времени',
         columns: ['Род и число', 'Форма', 'Пример'],
         rows: [
           ['М. / ср. ед.', 'îl', 'biletul pe care îl caut'],
@@ -671,13 +695,14 @@ export const pronouns: GrammarArticle[] = [
           ['М. мн.', 'îi', 'pantofii pe care îi caut'],
           ['Ж. / ср. мн.', 'le', 'biletele pe care le caut'],
         ],
-        note: 'В прошедшем место клитики зависит от формы. Сравните biletul pe care l-am găsit и cartea pe care am găsit-o.',
+        note: 'В прошедшем место краткого местоимения зависит от формы. Сравните biletul pe care l-am găsit и cartea pe care am găsit-o.',
       },
     ],
     example: { ro: 'Colega pe care o aștept lucrează aici.', ru: 'Коллега, которую я жду, работает здесь.' },
   },
   {
     id: 'pronouns-relative-free',
+    source: grammar('3.4.7.6–3.4.7.7'),
     title: 'Как сказать «тот, кто» и «то, что»',
     chapterId: 'G.B1.29',
     summary: 'Если имя опущено, сочетание cel care называет человека через его действие. У формы cel учитывайте роль в главной части, у care — роль внутри уточнения.',
@@ -708,6 +733,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-demonstrative-cases',
+    source: grammar('3.4.6.4'),
     title: 'Указательные формы в родительном и дательном падежах',
     chapterId: 'G.B2.08',
     summary: 'В вопросах «чей?» и «кому?» у указательных слов совпадают падежные формы. Перед существительным выберите короткую, после него — полную.',
@@ -731,6 +757,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-relative-cases',
+    source: grammar('3.4.7.5'),
     title: 'Как выразить «которому» и «чей» с помощью căruia и al cărui',
     chapterId: 'G.B2.09',
     summary: 'Для адресата выберите полную форму по получателю. В значении «чей» перед существительным выберите артикль по предмету, а cărui, cărei или căror — по владельцу.',
@@ -761,6 +788,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-indefinite-cases',
+    source: grammar('3.4.8.6'),
     title: 'Кому-то, любому и никому. Формы в косвенных падежах',
     chapterId: 'G.B2.33',
     summary: 'При глаголе передачи ищите получателя, при существительном — владельца или автора. У них одна форма, например îi scriu cuiva — пишу кому-то и scrisoarea cuiva — чьё-то письмо.',
@@ -793,6 +821,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-plural-cases',
+    source: grammar('3.4.8.6, 3.5.1.5'),
     title: 'Одним, другим, всем и своим близким',
     chapterId: 'G.B2.33',
     summary: 'Если получателей несколько, выберите форму множественного числа. В сочетании с существительным та же форма показывает принадлежность, например părerea altora — мнение других.',
@@ -826,6 +855,7 @@ export const pronouns: GrammarArticle[] = [
   },
   {
     id: 'pronouns-emphasis',
+    source: grammar('3.4.4'),
     title: 'Как подчеркнуть «сам» или «сама»',
     chapterId: 'G.B2.18',
     summary: 'Чтобы подчеркнуть, что человек сделал что-то лично, подберите усилительную форму по его лицу и роду.',
