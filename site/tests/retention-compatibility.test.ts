@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as base from './fixtures/retention-9fd259e.ts';
-import {archivedChapters, beforeRetirement} from './fixtures/practice-selection.mjs';
+import {archivedChapters} from './fixtures/practice-selection.mjs';
 import {deepChapterMap, deepChapters} from '../lib/course/deep.ts';
 import {isRetiredExercise} from '../lib/course/learner-path.ts';
 import * as progress from '../lib/course/deep-progress.ts';
@@ -86,24 +86,43 @@ function compare(chapter: DeepChapter, entries: Entry[], day: number) {
   return actual;
 }
 
+// A1.09 still has the classic two controls and two delayed families for o1.
+// Replay the same timeline independently, without reactivating retired A0 IDs.
+const classic = priorBank(deepChapterMap.get('G.A1.09')!);
+const classicCheck = classic.exercises.find(item => item.id === classic.id + '.retention.01')!;
+
+function helpOnly(chapter: DeepChapter): Entry[] {
+  const item = (suffix: string) => chapter.exercises.find(e => e.id === chapter.id + '.' + suffix)!;
+  return [[1, item('control.01')], [2, item('retention.01'), 'help'], [2, item('o1.recovery'), 'help']];
+}
+
 test('P3-5: two help-only exposures never qualified for a historical reassessment', () => {
   const chapter = deepChapterMap.get('G.A0.01')!;
   const item = (suffix: string) => chapter.exercises.find(e => e.id === chapter.id + '.' + suffix)!;
-  const entries: Entry[] = [[1, item('control.01')], [2, item('retention.01'), 'help'], [2, item('o1.recovery'), 'help']];
+  const entries = helpOnly(chapter);
   assert.deepEqual(compare(chapter, entries, 45).items, []);
   const study = journal(chapter, entries);
-  assert.equal(beforeRetirement.retentionAccess(priorBank(chapter), item('retention.01'), study, jan(45)).role, 'evidence');
+  const prior = helpOnly(classic);
+  assert.deepEqual(compare(classic, prior, 45).items, []);
+  const previous = journal(classic, prior);
+  assert.equal(progress.retentionAccess(classic, classicCheck, previous, jan(23) - 1).role, 'training');
+  assert.equal(progress.retentionAccess(classic, classicCheck, previous, jan(45)).role, 'evidence');
   assert.equal(progress.retentionAccess(chapter, item('retention.01'), study, jan(45)).role, 'training');
   assert.equal(progress.retentionAccess(chapter, item('retention.acasa'), study, jan(45)).role, 'evidence');
 });
 
-test('P3-7: historical status follows the old clock, live access admits a spaced family without changing credit', () => {
-  const chapter = deepChapterMap.get('G.A0.01')!;
+function failedRetry(chapter: DeepChapter): Entry[] {
   const item = (suffix: string) => chapter.exercises.find(exercise => exercise.id === chapter.id + '.' + suffix)!;
-  const entries: Entry[] = [
+  return [
     [1, item('control.01')], [2, item('retention.01')], [9, item('o1.recovery')],
     [22, item('control.01')], [23, item('control.02'), 'wrong', 'Ana este acolo.'],
   ];
+}
+
+test('P3-7: historical status follows the old clock, live access admits a spaced family without changing credit', () => {
+  const chapter = deepChapterMap.get('G.A0.01')!;
+  const item = (suffix: string) => chapter.exercises.find(exercise => exercise.id === chapter.id + '.' + suffix)!;
+  const entries = failedRetry(chapter);
   const historical = compare(chapter, entries, 25);
   assert.equal(historical.status, 'studying');
   assert.equal(historical.due, new Date(jan(43)).toISOString());
@@ -111,11 +130,15 @@ test('P3-7: historical status follows the old clock, live access admits a spaced
   assert.deepEqual(historical.items, []);
   const study = journal(chapter, entries);
   assert.deepEqual(progress.objectiveProgress(chapter, study), historical.goals);
-  const prior = priorBank(chapter);
-  assert.equal(beforeRetirement.chapterDisplayStatus(prior, study), 'pending-delayed-check');
-  assert.equal(beforeRetirement.chapterCheckTarget(prior.id, study, jan(25), prior).id, prior.id + '~retention');
-  assert.equal(beforeRetirement.nextStudyReview(prior.id, study, prior, jan(25)), new Date(jan(23)).toISOString());
-  assert.equal(beforeRetirement.retentionSeries(prior, study, jan(25))[0].id, item('retention.01').id);
+  const prior = failedRetry(classic);
+  const previous = journal(classic, prior);
+  const original = compare(classic, prior, 25);
+  assert.equal(original.due, historical.due);
+  assert.deepEqual(progress.objectiveProgress(classic, previous), original.goals);
+  assert.equal(navigation.chapterDisplayStatus(classic, previous), 'pending-delayed-check');
+  assert.equal(navigation.chapterCheckTarget(classic.id, previous, jan(25), classic).id, classic.id + '~retention');
+  assert.equal(progress.nextStudyReview(classic.id, previous, classic, jan(25)), new Date(jan(23)).toISOString());
+  assert.equal(progress.retentionSeries(classic, previous, jan(25))[0].id, classicCheck.id);
 
   // Both old controls were familiar. Policy 5 has an unseen control, so
   // the failed control can be retried immediately without moving the date.
