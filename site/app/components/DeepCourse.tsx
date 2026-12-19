@@ -1,5 +1,5 @@
 'use client';
-import {LessonAudio, audioChoiceLanguage, hasLessonAudio} from '../screens/lesson-audio.tsx';
+import {LessonAudio, audioChoiceLanguage, hasLessonAudio, savedMarksNote} from '../screens/lesson-audio.tsx';
 import {ArchivedAttempt} from './EditionHistory';
 import {draftEditionNote, previousExercise} from '../../lib/course/editions';
 import {queueStudyHelp, SavedStudyAnswer} from './SavedStudyAnswer';
@@ -144,7 +144,7 @@ export function DeepPracticeView({id,learning,navigate}:{id?:string;learning:Lea
  const chapter=deepChapterMap.get(chapterId);
  if(!chapter)return <MissingChapter navigate={navigate}/>;
  if(learning.status==='loading')return <p role="status">Восстанавливаем занятие…</p>;
- return <PracticeRun chapter={chapter} route={id??chapterId} initialMode={requested==='retention'?'retention':requested==='control'?'control':'practice'} objectiveId={objectiveId} learning={learning} navigate={navigate}/>;
+ return <PracticeRun key={JSON.stringify([learning.accountScope,id])} chapter={chapter} route={id??chapterId} initialMode={requested==='retention'?'retention':requested==='control'?'control':'practice'} objectiveId={objectiveId} learning={learning} navigate={navigate}/>;
 }
 
 function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{chapter:DeepChapter;route:string;initialMode:DeepExercise['mode'];objectiveId?:string;learning:Learning;navigate:Navigate}){
@@ -166,12 +166,18 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const [reviewedFamilies,setReviewedFamilies]=useState<string[]>([]);
  const [restoringAssisted,setRestoringAssisted]=useState(()=>needsDraftChoice(saved));
  const [recordingHelp,setRecordingHelp]=useState(false);
+ const recording = useRef(false);
+ const [played, setPlayed] = useState<string>();
+ const [audioHelpRequested, setAudioHelpRequested] = useState(false);
+ const [deferred, setDeferred] = useState<string[]>([]);
+ const [paused, setPaused] = useState(false);
  const [retrying,setRetrying]=useState(saved.retrying===true);
  const [error,setError]=useState('');
  const [report,setReport]=useState('');
  const [reportSaved,setReportSaved]=useState(false);
  const items=ids.map(id=>chapter.exercises.find(e=>e.id===id)!).filter(Boolean);
  const item=items[index];
+ const needsPlayback = !!item?.audio && played !== item.id;
  const matched=item&&history.find(e=>e.id===receipt&&e.action==='attempt'&&e.exerciseId===item.id&&e.chapterId===chapter.id&&e.answer===answer);
  const result=matched&&item?studyAnswerFeedback(answer,item,matched):null;
  const previous=history.findLast(e=>e.action==='attempt'&&e.chapterId===chapter.id&&(!objectiveId||e.objectiveId===objectiveId)&&
@@ -196,6 +202,9 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const languageTexts=item?[item.prompt,item.context??'',...(item.choices??[])]:[];
  const resetAnswer=()=>{setRestoringAssisted(false);setOpenReview('');setRetrying(false);setAnswer('');setReceipt('');setHelp(false);setWordHelp(false);setError('');setReport('');setReportSaved(false)};
  const moveTo=(selection:ReturnType<typeof practiceSelection>,position=0)=>{
+  setPlayed(undefined);
+  setAudioHelpRequested(false);
+  setPaused(false);
   const draft=changePracticeItem({version:DEEP_VERSION,mode,ids,index,answer,help,wordHelp,receipt,retrying:afterReview,inputs,previousReceipt},
     {...selection,index:position});
   resetAnswer();
@@ -205,6 +214,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
   setAnswer(draft.answer);setHelp(draft.help);setWordHelp(draft.wordHelp);setRetrying(!!draft.retrying);
  };
  const switchMode=(m:typeof mode)=>{
+  setDeferred([]);
   const selection=practiceSelection(chapter,m,history,objectiveId,now);
   setEarly(m==='retention'&&selection.mode==='practice');
   moveTo(selection);setChoiceRun(run=>run+1);
@@ -216,7 +226,9 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  const deferredSeries=mode==='retention'&&items.some(exercise=>!history.some(event=>event.action==='attempt'&&event.exerciseId===exercise.id));
  const access=item?retentionAccess(chapter,item,history,now,assisted):undefined;
  const readyAt=access?.readyAt;
- const waitForRetention=mode==='retention'&&item&&!result&&!access?.available&&!assisted&&
+ // An optimistic help event can close the retention window before whenQueued
+ // resolves. Keep this player mounted through the write and any retry.
+ const waitForRetention=mode==='retention'&&item&&!result&&!access?.available&&!assisted&&!audioHelpRequested&&
   !items.slice(index).some(next=>next.objectiveId===item.objectiveId&&reviewedFamilies.includes(next.familyId));
  const opensAt=readyAt!==undefined?new Date(readyAt).toLocaleString('ru-RU',{timeZone:DAILY_STUDY_TIME_ZONE}):undefined;
  const nextParallel=item&&result&&result.status!=='correct'&&result.status!=='pending'&&mode!=='practice'
@@ -232,7 +244,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
  };
  const saveReport=()=>{if(!item)return;try{learning.send('study',{chapterId:chapter.id,action:'review',targetId:item.id,answer:`Мой ответ: ${answer}\nВопрос к проверке: ${report}`});setReportSaved(true);setError('')}catch(e){setError((e as Error).message)}};
  const check=(submittedAt:number)=>{
-  if(!item||!access||recordingHelp||chooseDraft)return;
+  if(!item||!access||recording.current||chooseDraft||needsPlayback||paused||!answer.trim())return;
   const at=studyContactTime(chapter,item.objectiveId,history,submittedAt);
   if(at===undefined){setError(CLOCK_RETRY);return;}
   const payload=preparePracticeAttempt(chapter,item,history,at,access.role,answer,assisted);
@@ -247,15 +259,17 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
   }catch(e){setError((e as Error).message)}
  };
  const recordKeyHelp=async(target:DeepExercise,show:()=>void)=>{
-  if(recordingHelp)return;
+  if(recording.current)return false;
+  recording.current=true;
   setRecordingHelp(true);
   try{
    await queueStudyHelp(learning,chapter,target);
    setReviewedFamilies(families=>[...families,target.familyId]);
    setError('');
    show();
-  }catch(e){setError((e as Error).message)}
-  finally{setRecordingHelp(false)}
+   return true;
+  }catch(e){setError((e as Error).message);return false}
+  finally{recording.current=false;setRecordingHelp(false)}
  };
  const startClean=()=>{
   if(savedWithHelp)setInputs(archiveAssistedInput(inputs,mode,item.id,{answer,help,wordHelp,retrying}));
@@ -270,8 +284,13 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    setRestoringAssisted(false);
   });
  };
+ const recordAudioHelp = (show: () => void) => {
+   setAudioHelpRequested(true);
+   return recordKeyHelp(item, show);
+ };
  const revealHelp = () => {
    if (!item) return false;
+   if (item.audio) return recordAudioHelp(() => setHelp(true));
    try {
      learning.send('study', {chapterId: chapter.id, action: 'help', targetId: item.id});
      setHelp(true);
@@ -290,6 +309,16 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
   navigate(page,target);
  };
  const next=()=>moveTo({mode,ids},index+1);
+ // Rotate only the unanswered tail. The regular draft stores the reordered
+ // IDs and changePracticeItem keeps any typed answer with its own exercise.
+ const deferAudio = () => {
+   if (!item?.audio || result || recording.current) return;
+   const parked = [...new Set([...deferred, item.id])];
+   const tail = [...ids.slice(index + 1), item.id];
+   setDeferred(parked);
+   moveTo({mode, ids: [...ids.slice(0, index), ...tail]}, index);
+   setPaused(tail.every(id => parked.includes(id)));
+ };
  return <section className="deep-page deep-practice">
   <StudyHeader chapter={chapter} navigate={helpNavigate} title={practiceTitle(chapter,!item||!!result)}/>
   {saved.droppedDraft&&<p role="status" className="deep-notice">{draftEditionNote}</p>}
@@ -304,6 +333,7 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    <p>Твой ответ — {previous.answer}</p>
    <p>{previousResult.status==='correct'?'Верно':previousResult.status==='pending'?'Ожидает проверки':previousResult.status==='spelling'?'Проверь диакритику':'Неверно'}</p>
    {previousResult.canonical&&<p lang="ro">{previousResult.canonical}</p>}
+   {savedMarksNote(previousItem, previous)}
    <AnswerDetail learning={learning} chapter={chapter} item={previousItem} receipt={previous}/>
    <p>{previousItem.explanation}</p>
    </>:<ArchivedAttempt item={previousItem} receipt={previous}/>)}
@@ -326,7 +356,11 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
     :'Для проверки спустя время сначала ответь самостоятельно.'}
   </p>}
   {error&&<p role="alert" className="error-text">{error}</p>}
-  {chooseDraft?<div className="deep-notice">
+  {paused ? <div className="deep-notice">
+   <p role="status">Остались задания со звуком. Вернись к ним, когда сможешь прослушать запись.</p>
+   <button className="button green" onClick={() => setPaused(false)}>Вернуться к отложенным заданиям</button>
+   <button className="text-button" onClick={() => navigate('today')}>Продолжить позже</button>
+  </div> : chooseDraft?<div className="deep-notice">
    <p>Остался черновик с подсказкой. Если откроешь его, помощь запишется снова. Можно начать с пустого поля или уйти, сохранив черновик.</p>
    <div className="button-row">
     <button className="button green" disabled={recordingHelp} onClick={startClean}>Начать самостоятельно</button>
@@ -348,7 +382,10 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
    {!result&&access&&<p className="fine-print" role="status">{practiceStatus(access)}</p>}
    {item.context&&<blockquote className="deep-context"><RomanianText key={item.id+':context'} text={item.context} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></blockquote>}
    <h2 className="deep-task-title"><RomanianText key={item.id+':prompt'} text={item.prompt} chapterId={chapter.id} onLookup={recordWordHelp} navigate={navigate}/></h2>
-   {hasLessonAudio(item) && <LessonAudio key={item.id} item={item} answered={!!result} onHelp={() => help || revealHelp()}/>}
+   {hasLessonAudio(item) && <LessonAudio key={mode + ':' + item.id + ':' + receipt} item={item} answered={!!result}
+     busy={recordingHelp} onPlayback={ok => setPlayed(ok ? item.id : undefined)} onDefer={deferAudio}
+     onHelp={() => recordAudioHelp(() => setRetrying(true))}/>}
+   {needsPlayback && !result && <p>Перед проверкой прослушай запись.</p>}
    <ExerciseLanguageHelp key={item.id+':language'} texts={languageTexts} chapterId={chapter.id} translation={item.translation} onHelp={recordWordHelp} navigate={navigate}/>
    {wordHelp&&<p className="deep-word-help-note" role="status">Перевод открыт. Эта попытка будет сохранена с помощью.</p>}
    <form onSubmit={e=>{e.preventDefault();if(!result)check(Date.now())}}>
@@ -357,18 +394,19 @@ function PracticeRun({chapter,route,initialMode,objectiveId,learning,navigate}:{
      <textarea ref={textarea} id="deep-answer" lang={item.kind==='explain'?'ru':'ro'} spellCheck={false} rows={item.kind==='explain'?5:3} value={answer} disabled={!!result} maxLength={PRACTICE_ANSWER_LIMIT} onChange={e=>setAnswer(e.target.value.slice(0,PRACTICE_ANSWER_LIMIT))} autoComplete="off"/>
      <div className="deep-diacritics" aria-label="Румынские буквы">{['ă','â','î','ș','ț'].map(c=><button key={c} type="button" disabled={!!result} onMouseDown={e=>e.preventDefault()} onClick={()=>insertLetter(c)}>{c}</button>)}</div>
     </>}
-    {!result&&<div className="deep-footer"><button className="button green" type="submit" disabled={recordingHelp||!answer.trim()}>Проверить ответ</button><button className="text-button" type="button" onClick={revealHelp}>Показать подсказку</button></div>}
+    {!result&&<div className="deep-footer"><button className="button green" type="submit" disabled={needsPlayback||recordingHelp||!answer.trim()}>Проверить ответ</button><button className="text-button" type="button" disabled={recordingHelp||help} onClick={revealHelp}>Показать подсказку</button></div>}
    </form>
    {help&&<p className="deep-notice"><RomanianText text={item.hint} chapterId={chapter.id} navigate={navigate}/></p>}
    {result&&<div className={'deep-feedback '+result.status} role="status">
     <h3>{result.status==='correct'?'Верно':result.status==='spelling'?'Проверь диакритику':result.status==='pending'?'Объяснение сохранено':'Разберём ответ'}</h3>
     {result.canonical&&<p className="romanian"><RomanianText text={normalizeRomanianDiacritics(answerSentence(item,result.canonical))} chapterId={chapter.id} navigate={navigate}/></p>}
+    {savedMarksNote(item, matched)}
     <AnswerDetail learning={learning} chapter={chapter} item={item} receipt={matched}/>
     <p><RomanianText text={item.explanation} chapterId={chapter.id} navigate={navigate}/></p>
     {result.status==='pending'&&<p className="fine-print">Свободное объяснение требует проверки по смыслу. Оно не получает автоматическую оценку правильности.</p>}
     {result.status==='spelling'&&<p className="fine-print">Смысл распознан, но написание ещё нужно исправить. Для самостоятельного освоения требуется правильная форма.</p>}
     {result.status!=='correct'&&<details className="deep-related"><summary>Есть вопрос к оценке ответа?</summary><p className="fine-print">Если считаешь свой вариант допустимым, запиши объяснение для разбора с преподавателем. Эта заметка не меняет оценку автоматически.</p><label>Почему ответ может быть верным<textarea rows={3} value={report} onChange={e=>{setReport(e.target.value);setReportSaved(false)}}/></label><button className="text-button" disabled={!report.trim()||reportSaved} onClick={saveReport}>{reportSaved?'Вопрос записан в журнал':'Сохранить вопрос к проверке'}</button></details>}
-    {(result.status==='spelling'||result.status==='incorrect')&&<button type="button" className="button outline" onClick={()=>{resetAnswer();setRetrying(true)}}>Исправить после разбора</button>}
+    {(result.status==='spelling'||result.status==='incorrect')&&<button type="button" className="button outline" onClick={()=>{resetAnswer();setPlayed(undefined);setRetrying(true)}}>Исправить после разбора</button>}
     {nextParallel&&<button className="button outline" onClick={openParallel}>Проверить эту цель на новом примере<ArrowRight size={17}/></button>}
     <button className="button green" onClick={next}>{index===items.length-1?'Завершить серию':'Следующее задание'}<ArrowRight size={18}/></button>
    </div>}

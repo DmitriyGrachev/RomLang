@@ -42,6 +42,8 @@ export type LessonSession = {
   revisitId?: string;
   /** Appended replacements outside the completed series of a previous edition. */
   skippedIds?: string[];
+  /** Unanswered audio steps parked until the learner asks to retry them. */
+  deferredIds?: string[];
   drafts: Record<string, LessonDraft>;
   receipts: Record<string, string>;
   repairIds: string[];
@@ -338,7 +340,10 @@ function readPhysicalSession(scope: string | null, key: CheckpointKey, steps: re
         || queue.slice(0, index).some(step => step.kind === 'practice' && !Object.hasOwn(receipts, step.id))) return;
       return {index, drafts: step?.kind === 'practice' ? {[step.id]: recoveredDraft(draft, step, chapterId)} : {}, receipts, repairIds};
     }
-    if (Object.keys(saved).some(key => !['index', 'revisitId', 'drafts', 'receipts', 'repairIds', 'skippedIds'].includes(key))
+    if (Object.keys(saved).some(key => !['index', 'revisitId', 'drafts', 'receipts', 'repairIds', 'skippedIds', 'deferredIds'].includes(key))
+      || (saved.deferredIds !== undefined && (!Array.isArray(saved.deferredIds)
+        || new Set(saved.deferredIds).size !== saved.deferredIds.length
+        || saved.deferredIds.some(id => !practice.get(id)?.exercise.audio || Object.hasOwn(saved.receipts, id))))
       || (saved.skippedIds !== undefined && (!Array.isArray(saved.skippedIds) || saved.skippedIds.length > steps.length
         || saved.skippedIds.some(id => !steps.some(step => step.kind === 'practice' && step.id === id
           && step.exercise.sinceSchedulePolicy === 5 && (step.exercise.practiceRevision ?? 1) > 1))))
@@ -354,7 +359,8 @@ function readPhysicalSession(scope: string | null, key: CheckpointKey, steps: re
 }
 
 export function firstUnansweredLessonStep(steps: readonly LessonStep[], receipts: LessonSession['receipts'], session = emptyLessonSession) {
-  return steps.find(step => step.kind === 'practice' && lessonStepIncluded(step, session) && !Object.hasOwn(receipts, step.id))?.id;
+  return steps.find(step => step.kind === 'practice' && lessonStepIncluded(step, session)
+    && !session.deferredIds?.includes(step.id) && !Object.hasOwn(receipts, step.id))?.id;
 }
 
 export function shouldKeepLessonCheckpoint(steps: readonly LessonStep[], session: LessonSession, {
@@ -437,7 +443,7 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
   const reachedThrough = saved.revisitId ? saved.index - 1 : saved.index;
   const frozen = previousRepairs.filter((step, position) =>
     base.length + position <= reachedThrough || Object.hasOwn(saved.receipts, step.id)
-      || !isVisibleLessonStep(step) || Object.hasOwn(saved.drafts, step.id)
+      || !isVisibleLessonStep(step) || saved.deferredIds?.includes(step.id) || Object.hasOwn(saved.drafts, step.id)
       || needsStudyRepair({status: attempts.get(step.exercise.id)?.status}));
   const repairIds = new Set(frozen.map(step => step.exercise.id));
   for (const step of base) {

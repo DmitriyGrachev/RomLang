@@ -36,8 +36,8 @@ export function FeedbackBar({ state, title, body, actionLabel, disabled, onActio
         )}
         <div className="rl-ds-feedback-message">
           {verdict && <span className="rl-ds-verdict-icon" aria-hidden="true">{verdict.icon}</span>}
-          <div className="rl-ds-feedback-copy" key={state}>
-            <div role="status" aria-atomic="true">{title ?? verdict?.title}</div>
+          <div className="rl-ds-feedback-copy">
+            <div aria-atomic="true" role="status">{title ?? verdict?.title}</div>
             {body}
           </div>
         </div>

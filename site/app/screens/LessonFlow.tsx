@@ -1,7 +1,9 @@
 'use client';
 
 import {useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
-import {ContentLoadError, loadChapter, loadIndex} from '../../lib/course/content-client.ts';
+import {ContentLoadError, loadChapter, loadIndex, loadToday, type ContentIndex, type TodayProjection} from '../../lib/course/content-client.ts';
+import {isOptionalChapter, pathPrerequisites, requiredPath} from '../../lib/course/learner-path.ts';
+import {courseContinuation} from '../../lib/course/next-action.ts';
 import {dailyStudyActivity} from '../../lib/course/daily-study.ts';
 import {DEEP_VERSION, gradeDeepAnswer} from '../../lib/course/deep-grading.ts';
 import {isLessonShortcut} from '../../lib/course/ds-keyboard.ts';
@@ -12,7 +14,7 @@ import type {StudyEvidence} from '../../lib/course/deep-types.ts';
 import {buildLessonSteps, lessonEvidence, lessonFeedback, lessonPracticePayload, lessonRepair, theoryScreens} from '../../lib/course/lesson-steps.ts';
 import {editLessonReport, emptyLessonDraft, lessonAnswerSelection, emptyLessonSession, firstUnansweredLessonStep, lessonResults, lessonCheckpointKey,
   lessonReportBudget, missingLessonAnswer, prepareLessonReport, readLessonSession, reconcileLessonSession, rejectedLessonDraft, saveLessonSession,
-  lessonExposureKey, lessonRepairs, readLessonExposure, saveLessonExposure, shouldKeepLessonCheckpoint,
+  lessonCursor, lessonStepIncluded, lessonExposureKey, lessonRepairs, readLessonExposure, saveLessonExposure, shouldKeepLessonCheckpoint,
   type LessonDraft, type LessonSession} from '../../lib/course/lesson-session.ts';
 import type {Navigate} from '../components/CourseApp';
 import type {Learning} from '../components/useLearning';
@@ -21,7 +23,7 @@ import {AnswerDetail} from '../components/AnswerDetail.tsx';
 import {ChoiceOptions} from '../ds/ChoiceOptions.tsx';
 import AudioRecorder from '../components/AudioRecorder.tsx';
 import {LessonReading} from './lesson-reading.tsx';
-import {LessonAudio} from './lesson-audio.tsx';
+import {LessonAudio, audioChoiceLanguage} from './lesson-audio.tsx';
 import {exercisePresentation} from '../../lib/course/exercise-presentation.ts';
 import {lessonDestination, lessonReason} from '../../lib/course/lesson-display.ts';
 import type {FeedbackBarProps} from '../ds/FeedbackBar.tsx';
@@ -134,7 +136,12 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const [restoreTheory, setRestoreTheory] = useState(() =>
     !theoryRead && lastTheoryIndex >= 0 && (saved?.index ?? 0) > lastTheoryIndex);
   const [readingOpen, setReadingOpen] = useState(false);
-  const [chapterTitles, setChapterTitles] = useState<ReadonlyMap<string, string>>();
+  const [catalog, setCatalog] = useState<ContentIndex['deep']>();
+  const [today, setToday] = useState<TodayProjection>();
+  const chapterTitles = useMemo(() => catalog && new Map(catalog.map(entry => [entry.id, entry.title])), [catalog]);
+  const [played, setPlayed] = useState<string>();
+  const [savingHelp, setSavingHelp] = useState(false);
+  const helpPending = useRef(false);
   const [error, setError] = useState('');
   const [editingReport, setEditingReport] = useState<string>();
   const [lookup, setLookup] = useState<ReceiptLookup>();
@@ -187,6 +194,10 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const index = clamped ? lastTheoryIndex : session.revisitId
     ? steps.findIndex(step => step.id === session.revisitId) : session.index;
   const step = steps[index];
+  const visibleSteps = steps.filter(entry => lessonStepIncluded(entry, session));
+  const visibleIndex = step ? visibleSteps.indexOf(step) : undefined;
+  const deferred = visibleSteps.filter(entry => session.deferredIds?.includes(entry.id));
+  const previous = lessonCursor(steps, session, index - 1, -1);
   const [part, setPart] = useState<{id: string; page: number}>();
   const page = part && part.id === step?.id ? part.page : 0;
   const screens = step?.kind === 'theory' ? theoryScreens(step) : [];
@@ -207,14 +218,15 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   const practice = step?.kind === 'practice' ? step : undefined;
   const draft = (practice && session.drafts[practice.id]) ?? emptyLessonDraft;
   const exercise = practice?.exercise;
+  const needsPlayback = !!exercise?.audio && played !== practice?.id;
   const receipt = practice && attempts.get(practice.id);
   const result = receipt && exercise ? lessonFeedback(receipt, exercise) : undefined;
   const pending = result?.status === 'pending';
   const waiting = Boolean(practice && session.receipts[practice.id] && !receipt);
-  const waitingCount = Object.keys(session.receipts).length - attempts.size + unconfirmedAttempts.size;
-  const keepSummaryCheckpoint = !step && shouldKeepLessonCheckpoint(steps, session, {
-    attempts, savedReports, unconfirmedAttempts,
-  });
+  const waitingCount = visibleSteps.filter(entry => session.receipts[entry.id]
+    && (!attempts.has(entry.id) || unconfirmedAttempts.has(entry.id))).length;
+  const progress = {attempts, savedReports, unconfirmedAttempts};
+  const keepSummaryCheckpoint = !step && shouldKeepLessonCheckpoint(steps, session, progress);
   const lastTheory = index === lastTheoryIndex;
   const answer = receipt?.answer ?? draft.answer;
   const {selected, hint, languageHelp} = draft;
@@ -224,7 +236,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   });
   const tokens = practice && exercise?.tokens ? orderedOptions(exercise.tokens, practice.id) : undefined;
   const confirmedSelection = receipt && practice ? lessonAnswerSelection(practice, answer) : undefined;
-  const romanianChoices = exercise?.choicesInRomanian ?? !practice?.choices?.some(choice => /\p{Script=Cyrillic}/u.test(choice));
+  const romanianChoices = !exercise || audioChoiceLanguage(exercise) === 'ro';
   const exposureId = result && exercise && (result.canonical || practice?.choices || exercise.explanation)
     ? exercise.id : undefined;
   useLayoutEffect(() => {
@@ -268,13 +280,20 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   }, [showWordHelp, hintGrammar]);
 
   useEffect(() => {
-    if (chapterTitles || (step && (!readingOpen || !chapter.prerequisites.length))) return;
+    if (catalog || (step && (!readingOpen || !chapter.prerequisites.length))) return;
     let current = true;
     void loadIndex().then(index => {
-      if (current) setChapterTitles(new Map(index.deep.toSorted((a, b) => a.order - b.order).map(entry => [entry.id, entry.title])));
+      if (current) setCatalog(index.deep);
     }, () => {});
     return () => { current = false; };
-  }, [chapter.prerequisites.length, chapterTitles, readingOpen, step]);
+  }, [chapter.prerequisites.length, catalog, readingOpen, step]);
+
+  useEffect(() => {
+    if (step || today || !isOptionalChapter(chapter.id)) return;
+    let current = true;
+    void loadToday().then(value => { if (current) setToday(value); }, () => {});
+    return () => { current = false; };
+  }, [step, today, chapter.id]);
 
   useEffect(() => {
     if (pending) scene.current?.closest('dialog')?.querySelector<HTMLButtonElement>('.rl-ds-feedback-inner > button')
@@ -316,19 +335,22 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     setLookupRetry(retry => retry + 1);
   }
 
-  function advance() {
-    if (advanced.current === session) return;
+  function advance(deferId?: string) {
+    if (advanced.current === session || helpPending.current) return;
+    const deferredIds = deferId ? [...new Set([...(session.deferredIds ?? []), deferId])] : session.deferredIds;
     try {
       if (lastTheory && !theoryRead) send('study', {chapterId: chapter.id, action: 'read'});
       advanced.current = session;
       setPart(undefined);
+      setPlayed(undefined);
       if (clamped) {
         setRestoreTheory(false);
         checkpoint({});
       } else if (session.revisitId) {
-        checkpoint({revisitId: firstUnansweredLessonStep(steps.slice(0, session.index), session.receipts)});
+        checkpoint({deferredIds, revisitId: firstUnansweredLessonStep(steps.slice(0, session.index), session.receipts,
+          {...session, deferredIds})});
       } else {
-        checkpoint({index: session.index + 1});
+        checkpoint({deferredIds, index: lessonCursor(steps, session, session.index + 1)});
       }
       setError('');
     } catch (issue) {
@@ -337,12 +359,14 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   }
 
   function check() {
-    if (!practice || receipt || waiting || submitted.current === session || !answer.trim()) return;
+    if (!practice || receipt || waiting || needsPlayback || helpPending.current || submitted.current === session || !answer.trim()) return;
     try {
       submitted.current = session;
-      const assisted = hint || languageHelp || draft.retryAssisted === true || exposed.current?.has(practice.exercise.id) === true;
+      const assisted = hint || languageHelp || draft.retryAssisted === true || exposed.current?.has(practice.exercise.id) === true
+        || chapterHistory.some(event => event.action === 'help' && event.targetId === practice.exercise.id);
       const event = send('study', lessonPracticePayload(chapter.id, practice, answer, assisted));
-      checkpoint({receipts: {...session.receipts, [practice.id]: event.id}});
+      checkpoint({receipts: {...session.receipts, [practice.id]: event.id},
+        deferredIds: session.deferredIds?.filter(id => id !== practice.id)});
       setError('');
     } catch (issue) {
       submitted.current = null;
@@ -350,21 +374,42 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     }
   }
 
-  function revealHelp(kind: 'hint' | 'languageHelp' | 'retryAssisted') {
-    if (!exercise || receipt || waiting || (kind === 'languageHelp' && !help)) return false;
+  // Edits can arrive while the audio help event is being written to the outbox.
+  const activeStep = useRef<{id: string; session: LessonSession} | null>(null);
+  useLayoutEffect(() => {
+    activeStep.current = practice ? {id: practice.id, session} : null;
+    return () => { activeStep.current = null; };
+  }, [practice, session]);
+
+  async function revealHelp(kind: 'hint' | 'languageHelp' | 'retryAssisted', show?: () => void) {
+    if (!practice || !exercise || receipt || waiting || helpPending.current || (kind === 'languageHelp' && !help)) return false;
     if (draft[kind] && kind !== 'retryAssisted') return true;
     try {
       send('study', {chapterId: chapter.id, action: 'help', targetId: exercise.id});
+      if (exercise.audio) {
+        helpPending.current = true;
+        setSavingHelp(true);
+        if (!await learning.whenQueued()) throw new Error('Не удалось сохранить подсказку. Попробуй ещё раз.');
+        if (activeStep.current?.id !== practice.id || activeStep.current.session.receipts[practice.id]) return false;
+      }
       const ids = exposed.current ?? new Set<string>();
       ids.add(exercise.id);
       exposed.current = ids;
       saveLessonExposure(accountScope, exposureKey, ids);
-      editDraft({[kind]: true});
+      const current = exercise.audio ? activeStep.current!.session : session;
+      const updated = {...(current.drafts[practice.id] ?? emptyLessonDraft), [kind]: true};
+      const next = {...current, drafts: {...current.drafts, [practice.id]: updated}};
+      saveLessonSession(accountScope, storageKey, next);
+      setSession(next);
+      show?.();
       setError('');
       return true;
     } catch (issue) {
       setError(issue instanceof Error ? issue.message : 'Не удалось открыть подсказку.');
       return false;
+    } finally {
+      helpPending.current = false;
+      setSavingHelp(false);
     }
   }
 
@@ -413,7 +458,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     const reportSaved = savedReports.has(entry.id);
     const budget = lessonReportBudget((previous.reportContext ?? reportContext(entry, previous)).answer);
     const remaining = budget - report.length;
-    const prompt = entry.exercise.prompt;
+    const prompt = lessonStepIncluded(entry, session) ? entry.exercise.prompt : 'Вопрос к прежнему заданию';
     const label = inSummary ? <LessonPrompt text={prompt.length > 120 ? prompt.slice(0, 119).trimEnd() + '…' : prompt} />
       : 'Почему ответ может быть верным';
     const reportPending = reportEvent && (remote?.queuedEventIds.has(reportEvent.id)
@@ -462,22 +507,27 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     </>;
   }
 
-  const segments: SegmentState[] = steps.map((entry, position) => {
+  const segments: SegmentState[] = visibleSteps.map(entry => {
+    const position = steps.indexOf(entry);
     const attempt = attempts.get(entry.id);
     if (entry.kind === 'practice' && attempt) return marks[lessonFeedback(attempt, entry.exercise).status];
     if (position === index) return 'current';
     const visited = entry.kind === 'theory' ? position < (clamped ? index : session.index) : session.receipts[entry.id];
     return visited ? 'done' : entry.kind === 'theory' ? 'theory' : 'pending';
   });
-  const confirmed = !step && !waitingCount && !hasPending && !keepSummaryCheckpoint && status === 'saved';
-  const ids = confirmed && chapterTitles ? [...chapterTitles.keys()] : [];
-  const position = ids.indexOf(chapter.id);
+  // An old draft must survive navigation, but cannot require an answer to a withdrawn task.
+  const confirmed = !step && !hasPending && status === 'saved' && !unconfirmedAttempts.size
+    && attempts.size === Object.keys(session.receipts).length && !shouldKeepLessonCheckpoint(visibleSteps, session, progress);
+  const path = confirmed && catalog ? requiredPath(catalog) : [];
+  const position = path.findIndex(entry => entry.id === chapter.id);
+  const nextId = position >= 0 ? path[position + 1]?.id
+    : confirmed && today ? courseContinuation({study: snapshot.study}, today)?.chapter.id : undefined;
   const destination = confirmed && navigate
-    ? lessonDestination(chapter, snapshot.study, Date.now(), position >= 0 ? ids[position + 1] : undefined)
+    ? lessonDestination(chapter, snapshot.study, Date.now(), nextId)
     : undefined;
   const go = (page: string, id: string) => {
     if (!confirmed || !navigate) return;
-    saveLessonSession(accountScope, storageKey);
+    if (!keepSummaryCheckpoint) saveLessonSession(accountScope, storageKey);
     navigate(page, id);
   };
   const reason = result && exercise ? lessonReason(exercise, answer, result.canonical, result.status) : '';
@@ -485,7 +535,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     state: result.status === 'pending' ? 'idle' : marks[result.status],
     title: result.status === 'pending' ? 'Ответ сохранён для самопроверки' : undefined,
     actionLabel: 'Дальше',
-    onAction: advance,
+    onAction: () => advance(),
     body: <div className="rl-lesson-feedback-detail">
       {result.canonical && (!romanianChoices || /\p{Script=Cyrillic}/u.test(result.canonical)
         ? <span>{result.canonical}</span>
@@ -506,14 +556,14 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   } : step ? {
     state: 'idle',
     actionLabel: !exercise ? (lastTheory && !moreTheory ? 'Понятно' : 'Дальше') : exercise.kind === 'explain' ? 'Сохранить ответ' : 'Проверить',
-    disabled: Boolean(exercise && !answer.trim()),
-    onAction: exercise ? check : moreTheory ? () => setPart({id: step.id, page: page + 1}) : advance,
+    disabled: Boolean(exercise && (!answer.trim() || needsPlayback || savingHelp)),
+    onAction: exercise ? check : moreTheory ? () => setPart({id: step.id, page: page + 1}) : () => advance(),
   } : destination?.label ? {
     state: 'idle', actionLabel: destination.label, onAction: () => go(destination.page, destination.id),
   } : {state: 'idle', actionLabel: returnLabel, onAction: closeLesson};
 
   return (
-    <LessonShell title={`${chapter.level} · Глава`} steps={segments} counter={lessonStepCounter(steps.length, step ? index : undefined)} stepKey={page ? `${step.id}:${page}` : step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
+    <LessonShell title={`${chapter.level} · Глава`} steps={segments} counter={lessonStepCounter(visibleSteps.length, visibleIndex)} stepKey={page ? `${step.id}:${page}` : step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
       {step?.kind === 'theory' && (
         <section className="rl-lesson-scene rl-lesson-theory">
           <p className="rl-lesson-label">Теория · {chapter.title}</p>
@@ -549,8 +599,11 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
             {promptSpeech && <SayButton text={promptSpeech} />}
           </div>
           {exercise.context && (!presentation?.task || presentation.context) && <p><LessonPrompt text={exercise.context} /></p>}
-          {exercise.audio && <LessonAudio key={practice.id} item={exercise} answered={!!result}
+          {exercise.audio && <LessonAudio key={practice.id} item={exercise} answered={!!result} busy={savingHelp}
+            onPlayback={ok => setPlayed(ok ? practice.id : undefined)}
+            onDefer={waiting ? undefined : () => advance(practice.id)}
             onHelp={waiting ? undefined : () => revealHelp('retryAssisted')} />}
+          {needsPlayback && !result && !waiting && <p>Перед проверкой прослушай запись.</p>}
           {practice.choices ? (
             <ChoiceOptions options={practice.choices} selectedIndex={receipt ? practice.choices.indexOf(answer) : selected[0] ?? null}
               romanian={romanianChoices}
@@ -587,17 +640,17 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
               <Button onClick={restartLesson}>Начать урок заново</Button>
             </>
             : <p role="status">Ответ ожидает подтверждения.</p>)}
-          {session.revisitId === practice.id && !receipt && !waiting && (rejection ?? error) !== missingLessonAnswer
+          {session.revisitId === practice.id && !session.deferredIds?.includes(practice.id) && !receipt && !waiting && (rejection ?? error) !== missingLessonAnswer
             && <p role="status">{missingLessonAnswer}</p>}
           {!result && !waiting && <>
             {exercise.hint && <div>
-              <Button aria-expanded={hint} disabled={hint} onClick={() => revealHelp('hint')}>Подсказка</Button>
+              <Button aria-expanded={hint} disabled={hint || savingHelp} onClick={() => revealHelp('hint')}>Подсказка</Button>
               <div role="status">{hint && <div className="rl-lesson-sticker">
                 <p className="rl-lesson-hint"><LessonPrompt text={exercise.hint} /></p>
               </div>}</div>
             </div>}
             {help && <div>
-              <Button aria-expanded={languageHelp} disabled={languageHelp} onClick={() => revealHelp('languageHelp')}>Слова и перевод задания</Button>
+              <Button aria-expanded={languageHelp} disabled={languageHelp || savingHelp} onClick={() => revealHelp('languageHelp')}>Слова и перевод задания</Button>
               <div aria-live="polite">{languageHelp && <div className="rl-lesson-sticker">
                 <LessonLanguageHelp help={help} exercise={exercise}
                   dictionary={hintGrammar && 'words' in hintGrammar ? hintGrammar.words : undefined} />
@@ -616,18 +669,32 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
             <summary>Вопрос преподавателю</summary>
             {renderQuestion(practice)}
           </details>}
-          {!waiting && <Button className="rl-lesson-more" onClick={() => {
-            if (result || revealHelp('retryAssisted')) setReadingOpen(true);
+          {!waiting && <Button className="rl-lesson-more" disabled={savingHelp} onClick={() => {
+            if (result) setReadingOpen(true);
+            else void revealHelp('retryAssisted', () => setReadingOpen(true));
           }}>Полное объяснение</Button>}
           {!result && !waiting && <p className="rl-lesson-selfcheck-note">Подсказка, перевод и полное объяснение отмечают ответ как выполненный с помощью.</p>}
         </section>
       )}
+      {step && !page && previous >= 0 && !clamped && !session.revisitId && !waiting &&
+        <Button className="rl-lesson-more" disabled={savingHelp} onClick={() => {
+          setPart(undefined);
+          setPlayed(undefined);
+          setError('');
+          checkpoint({index: previous});
+        }}>Предыдущий шаг</Button>}
       {(rejection ?? error) && <p role="alert">{rejection ?? error}</p>}
-      {!step && <LessonSummary chapterTitle={chapter.title} results={lessonResults(base, attempts, unconfirmedAttempts)}
-        corrected={steps.filter(entry => entry.kind === 'practice' && entry.repair
+      {!step && <LessonSummary chapterTitle={chapter.title} deferred={deferred.length}
+        results={lessonResults(base.filter(entry => lessonStepIncluded(entry, session)), attempts, unconfirmedAttempts)}
+        corrected={visibleSteps.filter(entry => entry.kind === 'practice' && entry.repair
           && !unconfirmedAttempts.has(entry.id) && attempts.get(entry.id)?.status === 'correct').length}
-        repairs={steps.length - base.length} waiting={waitingCount} learning={learning}
+        repairs={visibleSteps.filter(entry => entry.kind === 'practice' && entry.repair && attempts.has(entry.id)
+          && !unconfirmedAttempts.has(entry.id)).length} waiting={waitingCount} learning={learning}
         retryLookup={currentLookup?.error ? retryLookup : undefined}>
+        {deferred.map(entry => <Button key={entry.id} onClick={() => {
+          setError('');
+          checkpoint({revisitId: entry.id});
+        }}>Вернуться к аудиозаданию · шаг {visibleSteps.indexOf(entry) + 1}</Button>)}
         {hasPending && <p role="status">Следующий шаг откроется после сохранения ответов.</p>}
         {status === 'error' && <Button onClick={() => void learning.retry()}>Повторить синхронизацию</Button>}
         {destination?.date && <p>Следующая проверка по времени Бухареста — {destination.date}.</p>}
@@ -654,7 +721,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         {keepSummaryCheckpoint && <Button onClick={restartLesson}>Начать урок заново</Button>}
       </LessonSummary>}
       {account}
-      {readingOpen && <LessonReading chapter={chapter} visuals={visuals} sources={sources}
+      {readingOpen && <LessonReading chapter={{...chapter, prerequisites: pathPrerequisites(chapter, catalog?.[0]?.id ?? '')}} visuals={visuals} sources={sources}
         chapterTitles={chapterTitles} navigate={navigate} onClose={() => setReadingOpen(false)}
         sectionKey={step?.kind === 'theory' ? step.section.key : practice?.sectionKey}
         returnLabel={practice ? 'Вернуться к заданию' : 'Вернуться к уроку'} />}
@@ -662,8 +729,9 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
   );
 }
 
-function LessonSummary({chapterTitle, results, repairs, corrected, waiting, learning, retryLookup, children}: {
+function LessonSummary({chapterTitle, results, repairs, corrected, deferred, waiting, learning, retryLookup, children}: {
   chapterTitle: string;
+  deferred: number;
   results: ReturnType<typeof lessonResults>;
   repairs: number;
   corrected: number;
@@ -677,12 +745,13 @@ function LessonSummary({chapterTitle, results, repairs, corrected, waiting, lear
   const {streak} = dailyStudyActivity(snapshot, new Date(), derived ? {derived, watermark: watermark ?? null} : undefined);
   return (
     <section className="rl-lesson-scene rl-lesson-summary">
-      <p className="rl-lesson-label">Урок завершён</p>
+      <p className="rl-lesson-label">{deferred ? 'В уроке остались задания' : 'Урок завершён'}</p>
       <h2>{chapterTitle}</h2>
       <dl className="rl-lesson-facts">
         <div><dt>Верно без подсказок в новых заданиях</dt><dd>{firstRight} из {total}</dd></div>
         {pending > 0 && <div><dt>На самопроверке</dt><dd>{pending}</dd></div>}
         {waiting > 0 && <div><dt>Ожидает подтверждения</dt><dd>{waiting}</dd></div>}
+        {deferred > 0 && <div><dt>Отложено до восстановления звука</dt><dd>{deferred}</dd></div>}
         {repairs > 0 && <div><dt>Повторено заданий</dt><dd>{repairs}</dd></div>}
         {repairs > 0 && <div><dt>Исправлено при повторе</dt><dd>{corrected}</dd></div>}
         <div><dt>Серия, дней</dt><dd>{streak}</dd></div>
