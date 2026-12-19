@@ -19,8 +19,8 @@ const loader = `
   export async function resolve(name, context, next) {
     const result = await next(name, context);
     if (!context.parentURL?.endsWith('?beforeRetirement')) return result;
-    if (result.url.endsWith('/deep/retired.json')) {
-      return {shortCircuit: true, url: 'data:application/json,%5B%5D'};
+    if (result.url.endsWith('/retired-ids.ts')) {
+      return {shortCircuit: true, url: 'data:text/javascript,' + encodeURIComponent('export const retiredIds = new Set()')};
     }
     if (result.url.includes('/lib/course/') && result.url.endsWith('.ts')) {
       return {...result, url: result.url + '?beforeRetirement'};
