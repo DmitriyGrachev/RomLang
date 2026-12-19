@@ -691,7 +691,8 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
         }}>Предыдущий шаг</Button>}
       {(rejection ?? error) && <p role="alert">{rejection ?? error}</p>}
       {!step && <LessonSummary chapterTitle={chapter.title} deferred={deferred.length}
-        results={lessonResults(base.filter(entry => lessonStepIncluded(entry, session)), attempts, unconfirmedAttempts)}
+        results={lessonResults(base.filter(entry => lessonStepIncluded(entry, session)), attempts, unconfirmedAttempts,
+          {chapter, history: snapshot.study})}
         corrected={visibleSteps.filter(entry => entry.kind === 'practice' && entry.repair
           && !unconfirmedAttempts.has(entry.id) && attempts.get(entry.id)?.status === 'correct').length}
         repairs={visibleSteps.filter(entry => entry.kind === 'practice' && entry.repair && attempts.has(entry.id)
