@@ -21,6 +21,7 @@ import {equivalentLessons, lessonEditions, stageFiveEditions, stageFourEditions}
 import {audioDraftKeys} from './audio-draft-keys.ts';
 import {theoryDraftKeys} from './theory-draft-keys.ts';
 import {isVisibleLessonStep, lessonRepair, type LessonStep} from './lesson-steps.ts';
+import {firstPracticeRevisions} from './practice-progress.ts';
 import {needsStudyRepair} from './study-session-core.ts';
 import type {LearningEvent} from './types.ts';
 
@@ -40,6 +41,8 @@ export type LessonSession = {
   // The regular queue position also keeps reached repairs in place during a revisit.
   index: number;
   revisitId?: string;
+  /** Verified physical prefix before replacements, retained across further releases. */
+  priorSeries?: {previous: string; oldSteps: number};
   /** Appended replacements outside the completed series of a previous edition. */
   skippedIds?: string[];
   drafts: Record<string, LessonDraft>;
@@ -291,6 +294,17 @@ function resumeVisibleStep(steps: readonly LessonStep[], saved: LessonSession) {
   return index === saved.index && revisitId === saved.revisitId ? saved : {...saved, index, revisitId};
 }
 
+function replacement(step: LessonStep) {
+  return step.kind === 'practice' && step.exercise.sinceSchedulePolicy === 5 && (step.exercise.practiceRevision ?? 1) > 1;
+}
+
+function verifiedSeries(key: CheckpointKey, steps: readonly LessonStep[], previous: string, oldSteps: number) {
+  for (let link: CheckpointKey | undefined = key; link && typeof link !== 'string'; link = link.ancestor) {
+    if (link.previous === previous && link.oldSteps === oldSteps && oldSteps > 0
+      && steps.slice(oldSteps).some(replacement)) return {previous, oldSteps};
+  }
+}
+
 export function readLessonSession(scope: string | null, key: CheckpointKey, steps: readonly LessonStep[], chapterId: string) {
   const saved = readPhysicalSession(scope, key, steps, chapterId);
   return saved && resumeVisibleStep([...steps, ...lessonRepairs(steps, saved.repairIds)], saved);
@@ -311,12 +325,10 @@ function readPhysicalSession(scope: string | null, key: CheckpointKey, steps: re
       const id = previous[saved.index]?.id;
       const index = id ? current.findIndex(step => step.id === id) : current.length;
       if (index < 0) return;
-      // Earlier expansions still use their original revisit rules. Policy 5
-      // replacements must not reopen an already finished practice series.
-      const skipped = saved.index < key.oldSteps ? [] : steps.slice(key.oldSteps)
-        .filter(step => step.kind === 'practice' && step.exercise.sinceSchedulePolicy === 5);
-      if (!skipped.length) return {...saved, index};
-      return {...saved, index, skippedIds: [...(saved.skippedIds ?? []), ...skipped.map(step => step.id)]};
+      // The summary may have gaps, and the last feedback may already be complete.
+      // Only reconciliation can decide which additions the learner still needs.
+      const priorSeries = saved.priorSeries ?? verifiedSeries(key, steps, key.previous, key.oldSteps);
+      return {...saved, index, ...(priorSeries && {priorSeries})};
     }
     // Per step: the attempt, quote and question plus the prepared payload, with JSON escaping.
     if (!raw || raw.length > 100_000 + steps.length * 2 * 74_000) return;
@@ -338,7 +350,7 @@ function readPhysicalSession(scope: string | null, key: CheckpointKey, steps: re
         || queue.slice(0, index).some(step => step.kind === 'practice' && !Object.hasOwn(receipts, step.id))) return;
       return {index, drafts: step?.kind === 'practice' ? {[step.id]: recoveredDraft(draft, step, chapterId)} : {}, receipts, repairIds};
     }
-    if (Object.keys(saved).some(key => !['index', 'revisitId', 'drafts', 'receipts', 'repairIds', 'skippedIds'].includes(key))
+    if (Object.keys(saved).some(key => !['index', 'revisitId', 'drafts', 'receipts', 'repairIds', 'skippedIds', 'priorSeries'].includes(key))
       || (saved.skippedIds !== undefined && (!Array.isArray(saved.skippedIds) || saved.skippedIds.length > steps.length
         || saved.skippedIds.some(id => !steps.some(step => step.kind === 'practice' && step.id === id
           && step.exercise.sinceSchedulePolicy === 5 && (step.exercise.practiceRevision ?? 1) > 1))))
@@ -347,6 +359,16 @@ function readPhysicalSession(scope: string | null, key: CheckpointKey, steps: re
         .some(step => step.kind === 'practice' && step.id === saved.revisitId))) return;
     const drafts = Object.fromEntries(Object.entries(saved.drafts)
       .map(([id, draft]) => [id, recoveredDraft(draft, practice.get(id)!, chapterId)]));
+    // Older checkpoints contained only skippedIds. Recover their verified
+    // edition when possible, never trust the stored list as proof of completion.
+    const priorSeries = saved.priorSeries
+      ? verifiedSeries(key, steps, saved.priorSeries.previous, saved.priorSeries.oldSteps)
+      : saved.skippedIds?.length && typeof key !== 'string'
+        ? verifiedSeries(key, steps, key.previous, key.oldSteps) : undefined;
+    if (!priorSeries) {
+      delete saved.priorSeries;
+      delete saved.skippedIds;
+    } else saved.priorSeries = priorSeries;
     return {...saved, drafts};
   } catch {
     // Invalid checkpoint or unavailable browser storage.
@@ -366,12 +388,7 @@ export function shouldKeepLessonCheckpoint(steps: readonly LessonStep[], session
 }) {
   const hasUnconfirmedAnswer = steps.some(step => step.kind === 'practice' &&
     (session.receipts[step.id] ? !attempts.has(step.id) || unconfirmedAttempts.has(step.id) : lessonStepIncluded(step, session)));
-  const hiddenDraft = steps.some(step => {
-    if (step.kind !== 'practice' || isVisibleLessonStep(step)) return false;
-    const draft = session.drafts[step.id];
-    return draft && (draft.answer || draft.hint || draft.languageHelp || draft.retryAssisted);
-  });
-  return hasUnconfirmedAnswer || hiddenDraft || Object.entries(session.drafts).some(([id, draft]) =>
+  return hasUnconfirmedAnswer || Object.entries(session.drafts).some(([id, draft]) =>
     draft.report?.trim() && !savedReports.has(id));
 }
 
@@ -414,7 +431,7 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
     if (!conflict && matchesLessonReceipt(receipt, chapterId, step)) {
       attempts.set(step.id, receipt);
       if (queued) unconfirmedAttempts.add(step.id);
-      if (!queued && Object.hasOwn(drafts, step.id) && !drafts[step.id].report?.trim()) {
+      if (!queued && isVisibleLessonStep(step) && Object.hasOwn(drafts, step.id) && !drafts[step.id].report?.trim()) {
         if (drafts === saved.drafts) drafts = {...drafts};
         delete drafts[step.id];
       }
@@ -447,10 +464,36 @@ export function reconcileLessonSession(base: readonly LessonStep[], saved: Lesso
   }
   const ids = [...repairIds];
   const steps = [...base, ...lessonRepairs(base, ids)];
-  const cursor = resumeVisibleStep(steps, saved);
+  let reconciled = saved;
+  if (saved.priorSeries) {
+    const {oldSteps} = saved.priorSeries;
+    const original = base.slice(0, oldSteps).filter(step => step.kind === 'practice');
+    const revision = Math.max(1, ...original.map(step => step.exercise.practiceRevision ?? 1));
+    const evidence = new Map(history);
+    for (const [id, event] of remote ?? []) evidence.set(id, event);
+    for (const id of conflicts.keys()) evidence.delete(id);
+    for (const id of pendingEventIds ?? []) if (!remote?.has(id)) evidence.delete(id);
+    for (const id of queuedEventIds ?? []) evidence.delete(id);
+    const revisions = firstPracticeRevisions(chapterId, evidence.values(), DEEP_VERSION);
+    const keepBoundary = original.length > 0 && original.every(step => {
+      if ((revisions.get(step.id) ?? Infinity) <= revision) return true;
+      // Defer this exact receipt until lookup/sync finishes. It still blocks
+      // departure, and unrelated queued answers cannot close the old series.
+      return receipts[step.id] && (!attempts.has(step.id) || unconfirmedAttempts.has(step.id));
+    });
+    const skipped = keepBoundary ? base.slice(oldSteps)
+      .filter(step => replacement(step) && !receipts[step.id] && !drafts[step.id])
+      .map(step => step.id) : [];
+    if (skipped.length !== (saved.skippedIds?.length ?? 0) || skipped.some((id, i) => saved.skippedIds?.[i] !== id)) {
+      reconciled = {...saved};
+      if (skipped.length) reconciled.skippedIds = skipped;
+      else delete reconciled.skippedIds;
+    }
+  }
+  const cursor = resumeVisibleStep(steps, receipts === saved.receipts ? reconciled : {...reconciled, receipts});
   const atSummary = cursor.index >= base.length + previousRepairs.length || cursor.index >= steps.length;
   const revisitId = cursor.revisitId ?? (atSummary
-    ? firstUnansweredLessonStep(steps.slice(0, cursor.index), receipts, saved) : undefined);
+    ? firstUnansweredLessonStep(steps.slice(0, cursor.index), receipts, cursor) : undefined);
   const unchanged = cursor === saved && drafts === saved.drafts && receipts === saved.receipts && revisitId === saved.revisitId
     && ids.length === saved.repairIds.length && ids.every((id, position) => id === saved.repairIds[position]);
   const session = unchanged ? saved : {...cursor, drafts, receipts, repairIds: ids, revisitId};
@@ -479,6 +522,51 @@ export function saveLessonSession(scope: string | null, key: CheckpointKey, sess
   } catch {
     // As in PracticeRun, storage failure does not interrupt the current run.
   }
+}
+
+function archiveKey(scope: string | null, chapterId: string) {
+  return `romana-lesson-archive-v1:${JSON.stringify([scope, chapterId])}`;
+}
+
+/** Unsent work on withdrawn questions is separate from the next lesson's cursor. */
+export function readArchivedLessonDrafts(scope: string | null, chapterId: string, base: readonly LessonStep[]) {
+  const drafts: LessonSession['drafts'] = {};
+  try {
+    const key = archiveKey(scope, chapterId);
+    const raw = scope ? window.sessionStorage.getItem(key) : guestDrafts.get(key);
+    if (!raw || raw.length > 100_000 + base.length * 2 * 74_000) return drafts;
+    const saved: unknown = JSON.parse(raw);
+    if (!record(saved)) return drafts;
+    for (const step of base) {
+      if (step.kind !== 'practice' || step.repair || isVisibleLessonStep(step)) continue;
+      for (const id of [step.id, step.id + ':repair']) {
+        if (Object.hasOwn(saved, id)) drafts[id] = recoveredDraft(saved[id], {...step, id}, chapterId);
+      }
+    }
+  } catch {
+    // The active checkpoint is independent of the archive.
+  }
+  return drafts;
+}
+
+/** Call on confirmed departure only. An explicit restart still clears the checkpoint. */
+export function finishLessonSession(scope: string | null, key: CheckpointKey, chapterId: string,
+  steps: readonly LessonStep[], session: LessonSession) {
+  const hidden = steps.filter(step => step.kind === 'practice' && !isVisibleLessonStep(step) && session.drafts[step.id]);
+  if (hidden.length) {
+    const archive = readArchivedLessonDrafts(scope, chapterId, steps);
+    for (const step of hidden) archive[step.id] = session.drafts[step.id];
+    try {
+      const target = archiveKey(scope, chapterId);
+      const value = JSON.stringify(archive);
+      if (scope) window.sessionStorage.setItem(target, value);
+      else guestDrafts.set(target, value);
+    } catch {
+      // Keep the checkpoint if the archive cannot be written.
+      return;
+    }
+  }
+  saveLessonSession(scope, key);
 }
 
 export function lessonResults(steps: readonly LessonStep[], attempts: ReadonlyMap<string, StudyEvidence>,

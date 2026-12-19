@@ -5,15 +5,22 @@ export function currentPracticeRevision(chapter:{exercises: Pick<DeepChapter['ex
  return chapter.exercises.reduce((latest,item)=>item.mode==='practice'?Math.max(latest,item.practiceRevision??1):latest,1);
 }
 
-export function chapterPracticeProgress(chapter:{id:string;exercises:readonly Pick<DeepChapter['exercises'][number],'id'|'mode'|'practiceRevision'>[]},history:readonly StudyEvidence[],chapterVersion:string){
- const practice=chapter.exercises.filter(item=>item.mode==='practice');
- const revisions=[...new Set(practice.map(item=>item.practiceRevision??1))].sort((a,b)=>b-a);
+export function firstPracticeRevisions(chapterId: string, history: Iterable<StudyEvidence>, chapterVersion: string) {
  const firstRevisionByExercise=new Map<string,number>();
  for(const event of history){
-  if(event.chapterId!==chapter.id||event.chapterVersion!==chapterVersion||event.action!=='attempt'||event.mode!=='practice'||!event.exerciseId)continue;
+  if(event.chapterId!==chapterId||event.chapterVersion!==chapterVersion||event.action!=='attempt'||event.mode!=='practice'||!event.exerciseId)continue;
+  // An offline submission can carry revision 1 even after the exercise was withdrawn.
+  if (isRetiredExercise(event.exerciseId, event.schedulePolicy ?? 1)) continue;
   const prior=firstRevisionByExercise.get(event.exerciseId)??Infinity;
   firstRevisionByExercise.set(event.exerciseId,Math.min(prior,event.practiceRevision??1));
  }
+ return firstRevisionByExercise;
+}
+
+export function chapterPracticeProgress(chapter:{id:string;exercises:readonly Pick<DeepChapter['exercises'][number],'id'|'mode'|'practiceRevision'>[]},history:readonly StudyEvidence[],chapterVersion:string){
+ const practice=chapter.exercises.filter(item=>item.mode==='practice');
+ const revisions=[...new Set(practice.map(item=>item.practiceRevision??1))].sort((a,b)=>b-a);
+ const firstRevisionByExercise = firstPracticeRevisions(chapter.id, history, chapterVersion);
  // Report the newest series the learner actually finished before it was extended.
  // If none is complete, earlier answers still count toward the current series.
  for(const revision of revisions){
