@@ -6,7 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { clipUrl, paceRate } from "../lib/course/audio-manifest.ts";
 import {
-  collect, inspectOpus, inventory, report, selectedLevels, site, verified, voiceProfile,
+  collect, inspectOpus, inventory, pilotProfiles, report, selectedLevels, site, verified, voiceProfile,
 } from "./build-audio-manifest.mjs";
 
 export const pilot = [
@@ -43,16 +43,37 @@ export function blindTrial(profiles) {
   return { answers, scores };
 }
 
-function saveTrial(work, root, profile) {
-  const { answers, scores } = blindTrial([profile]);
+export function saveTrial(work, root, profile) {
+  const available = pilotProfiles.filter(p => pilotClips(p).every(clip => verified(clip, root)));
+  if (!available.some(p => p.voice === profile.voice)) throw new Error("Нет полного пилота для выбранного голоса");
   const dir = join(work, "trial");
-  if (existsSync(join(dir, "scores.json"))) return;
+  const scoreFile = join(dir, "scores.json");
+  const answerFile = join(work, "answers.json");
+  const costFile = join(work, "actual-cost.json");
+  const { answers, scores } = blindTrial(available);
+  if (existsSync(scoreFile)) {
+    const previous = JSON.parse(readFileSync(answerFile, "utf8"));
+    const rows = JSON.parse(readFileSync(scoreFile, "utf8"));
+    const byKey = new Map(rows.map(row => [previous[row.id], row]));
+    const keys = new Set(Object.values(answers));
+    if (byKey.size !== rows.length || rows.length !== Object.keys(previous).length ||
+        [...byKey.keys()].some(key => !keys.has(key))) {
+      throw new Error("Проверь прежнюю таблицу пилота и наличие всех записей");
+    }
+    if (byKey.size === keys.size) return;
+    // После перемешивания буква варианта может измениться. Оценки следуют за файлом.
+    for (const row of scores) {
+      const saved = byKey.get(answers[row.id]);
+      if (saved) Object.assign(row, saved, { id: row.id, text: row.text });
+    }
+    atomic(join(work, "trial-previous.json"), JSON.stringify({ answers: previous, scores: rows }));
+  }
   for (const [id, key] of Object.entries(answers)) {
     atomic(join(dir, id + ".ogg"), readFileSync(join(root, "public", clipUrl(key))));
   }
-  atomic(join(work, "answers.json"), JSON.stringify(answers));
-  atomic(join(work, "actual-cost.json"), JSON.stringify({ provider: profile.provider, usd: null }));
-  atomic(join(dir, "scores.json"), JSON.stringify(scores, null, 2));
+  atomic(answerFile, JSON.stringify(answers));
+  if (!existsSync(costFile)) atomic(costFile, JSON.stringify({ provider: profile.provider, usd: null }));
+  atomic(scoreFile, JSON.stringify(scores, null, 2));
 }
 
 function atomic(file, data) {

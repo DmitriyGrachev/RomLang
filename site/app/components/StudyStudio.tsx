@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {Mic,Play,Square} from 'lucide-react';
 import {studioCues, type CourseCue} from '../../lib/course/audio-manifest.ts';
 import {isRomanian, playCourseAudio, preferVoice, selectVoice} from '../../lib/course/audio-playback.ts';
@@ -22,12 +22,13 @@ import '../written-workshop.css';
 type RomanianAudioProps = {
   text: string;
   cues?: CourseCue[];
+  canPlay?: () => boolean;
   onPlay?: () => boolean | void;
   onComplete?: () => void;
   disabled?: boolean;
 };
 
-export function RomanianAudio({text, cues, onPlay, onComplete, disabled = false}: RomanianAudioProps) {
+export function RomanianAudio({text, cues, canPlay, onPlay, onComplete, disabled = false}: RomanianAudioProps) {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [voiceURI, setVoiceURI] = useState("");
   const [rate, setRate] = useState(1);
@@ -35,6 +36,14 @@ export function RomanianAudio({text, cues, onPlay, onComplete, disabled = false}
   const [source, setSource] = useState("");
   const [failure, setFailure] = useState<{message: string; index: number}>();
   const stop = useRef<() => void>(undefined);
+  const access = useRef({disabled, canPlay, onPlay});
+  const started = useRef(false);
+
+  useLayoutEffect(() => {
+    access.current = {disabled, canPlay, onPlay};
+    // После списания второго прослушивания блокируется только следующий запуск.
+    if (disabled && !started.current) stop.current?.();
+  }, [disabled, canPlay, onPlay]);
 
   useEffect(() => {
     const synth = window.speechSynthesis;
@@ -49,13 +58,15 @@ export function RomanianAudio({text, cues, onPlay, onComplete, disabled = false}
     return () => synth.removeEventListener("voiceschanged", update);
   }, []);
 
-  useEffect(() => () => {
+  useLayoutEffect(() => () => {
     stop.current?.();
     setSource("");
     setFailure(undefined);
   }, [text]);
 
   function play(from = 0) {
+    if (disabled || playing) return;
+    started.current = false;
     setFailure(undefined);
     setSource("");
     setPlaying(true);
@@ -63,7 +74,11 @@ export function RomanianAudio({text, cues, onPlay, onComplete, disabled = false}
       cues: cues ?? [{ text }],
       rate,
       from,
-      onPlay,
+      canPlay: () => !access.current.disabled && access.current.canPlay?.() !== false,
+      onPlay: () => {
+        started.current = true;
+        return access.current.onPlay?.();
+      },
       onComplete,
       onSource: setSource,
       onStop: () => setPlaying(false),
@@ -103,15 +118,16 @@ export function NativeListeningResources({level}:{level:string}){const ids=level
 
 export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
  const chapter = deepChapterMap.get(id ?? '');
- const freshAttempt = (scenario: 'main' | 'transfer') => ({
-  id, scenario, answers: [] as string[], notes: '', played: false, details: false,
+ const freshAttempt = (scenario: 'main' | 'transfer', generation = 0) => ({
+  id, scenario, generation, answers: [] as string[], notes: '', played: false, details: false,
   transcript: false, request: null as symbol | null, error: '',
   results: null as ReturnType<typeof gradeDeepAnswer>[] | null,
   receiptId: null as string | null,
  });
  const [attempt, setAttempt] = useState(() => freshAttempt('main'));
+ const restart = (scenario: 'main' | 'transfer') => setAttempt(a => freshAttempt(scenario, a.generation + 1));
  if (attempt.id !== id) {
-  setAttempt(freshAttempt('main'));
+  restart('main');
   return null;
  }
  if (!chapter) return <MissingChapter navigate={navigate}/>;
@@ -159,8 +175,8 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
  return <section className="deep-page">
   <StudyHeader chapter={chapter} navigate={navigate} title={'Аудирование · '+(staged && !results ? chapter.id.slice(2) : chapter.title)}/>
   <div className="deep-tabs">
-   <button aria-pressed={main} className={main?'selected':''} onClick={()=>!main && setAttempt(freshAttempt('main'))}>Первый контекст</button>
-   <button aria-pressed={!main} className={!main?'selected':''} onClick={()=>main && setAttempt(freshAttempt('transfer'))}>Новый контекст</button>
+   <button aria-pressed={main} className={main?'selected':''} onClick={()=>!main && restart('main')}>Первый контекст</button>
+   <button aria-pressed={!main} className={!main?'selected':''} onClick={()=>main && restart('transfer')}>Новый контекст</button>
   </div>
   {main && (!staged || results) && <p className="deep-lead">{chapter.listening.title}</p>}
   {lecture && <>
@@ -174,9 +190,9 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
    </label>
    <p className="fine-print">Заметки не отправляются и исчезнут при смене задания.</p>
   </>}
-  <RomanianAudio key={chapter.id + scenario} text={cues.map(cue => cue.text).join('\n')} cues={cues} onComplete={()=>setAttempt(a =>
-   a.id === id && a.scenario === scenario ? {...a, played:true} : a)}/>
-  {results && <button className="button outline" onClick={()=>setAttempt(freshAttempt(scenario))}>Попробовать ещё раз</button>}
+  <RomanianAudio key={attempt.generation} text={cues.map(cue => cue.text).join('\n')} cues={cues} onComplete={()=>setAttempt(a =>
+   a.generation === attempt.generation ? {...a, played:true} : a)}/>
+  {results && <button className="button outline" onClick={()=>restart(scenario)}>Попробовать ещё раз</button>}
   <div className="deep-transcript">
    {transcript ? <>
     <h2>Текст для разбора</h2>

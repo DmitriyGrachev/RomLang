@@ -18,3 +18,18 @@ test('whole-word gaps, several gaps and long answers are left alone', () => {
 test('clitic hyphens stay inside the word', () => {
   assert.equal(gapWord('Completați: ___-am văzut', 'l'), 'l-am');
 });
+
+test('Для полного ответа на экране и в озвучке остаётся исходное слово без пометки о вставке', () => {
+  for (const [prompt, answer] of [
+    ['От подписи «небо» осталось «__r». Напишите слово целиком с начальным /tʃ/ перед e.', 'cer'],
+    ['В описи обуви пропало начало слова «ботинки» — «___te». Восстановите слово целиком.', 'ghete'],
+  ]) {
+    assert.equal(gapWord(prompt, answer), undefined);
+  }
+  assert.equal(gapWord('Вставьте только пропущенный фрагмент: ___r', 'ce'), 'cer');
+  assert.equal(gapWord('Вставьте только пропущенный фрагмент: ___te', 'ghe'), 'ghete');
+  assert.equal(gapWord('__r', 'cer'), undefined);
+  assert.equal(gapWord('___te', 'ghete'), undefined);
+  assert.equal(gapWord('Rom___nia', 'România'), undefined);
+  assert.equal(gapWord('Вставьте только пропущенный фрагмент: ___i', 'fi'), 'fii');
+});

@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
+import { register } from "node:module";
 import { test, type TestContext } from "node:test";
 import { setImmediate } from "node:timers/promises";
+import { isValidElement, type ReactElement, type ReactNode } from "react";
+import { mount } from "./fixtures/lesson-hook-harness.mjs";
 import {
   playCourseAudio, preferVoice, selectVoice, stopCourseAudio,
 } from "../lib/course/audio-playback.ts";
 import { clipUrl, lookupKey, type CourseCue } from "../lib/course/audio-manifest.ts";
-import { sha } from "../scripts/build-audio-manifest.mjs";
+import { collect, sha, voiceProfile } from "../scripts/build-audio-manifest.mjs";
+import { gapWord } from "../lib/course/gap-word.ts";
 
 const phrase = "Bună ziua!";
 const lines = [phrase, "Mulțumesc!", "Cu plăcere!"];
@@ -23,7 +27,7 @@ class Utterance {
   constructor(text: string) { this.text = text; }
 }
 
-type Mode = "ok" | "404" | "mime" | "corrupt" | "decode" | "blocked" | "missing";
+type Mode = "ok" | "404" | "mime" | "corrupt" | "decode" | "blocked" | "missing" | "pending";
 function browser(t: TestContext, mode: Mode) {
   const spoken: Utterance[] = [];
   const sources: string[] = [];
@@ -46,6 +50,7 @@ function browser(t: TestContext, mode: Mode) {
     canPlayType() { return "probably"; }
     async play() {
       media.push(this);
+      if (mode === "pending") return;
       if (mode === "blocked") throw new DOMException("", "NotAllowedError");
       if (mode === "decode") this.onerror?.();
       else this.onplaying?.();
@@ -192,7 +197,7 @@ test("отмена при ожидании голоса и во время ре�
   assert.deepEqual(b.errors, []);
 });
 
-test("смена кнопки, уход со страницы, поздние события и отказ onPlay", async t => {
+test("смена кнопки, уход со страницы, поздние события и отказ в допуске", async t => {
   const b = browser(t, "ok");
   const stop = playCourseAudio(b.attempt);
   await until(() => b.media.length === 1);
@@ -206,7 +211,7 @@ test("смена кнопки, уход со страницы, поздние с
   assert.equal(b.media[1].playbackRate, 1);
   b.win.dispatchEvent(new Event("pagehide"));
   assert.ok(b.media[1].paused);
-  playCourseAudio({ ...b.attempt, onPlay: () => false });
+  playCourseAudio({ ...b.attempt, canPlay: () => false });
   await until(() => b.attempt.onStop.mock.callCount() === 3);
   assert.equal(b.media.length, 2);
   assert.equal(b.attempt.onComplete.mock.callCount(), 0);
@@ -222,10 +227,11 @@ test("нельзя подменять язык, читать разметку и
   await until(() => b.errors.length === 2);
   assert.match(b.errors[1], /ещё раз/);
   assert.equal(b.spoken.length, 0);
+  assert.equal(b.attempt.onPlay.mock.callCount(), 0);
   assert.equal(b.attempt.onComplete.mock.callCount(), 0);
 });
 
-test("частичный звук не дублируется браузером и не засчитывается", async t => {
+test("частичный звук расходует один старт без повтора голосом и без завершения", async t => {
   const b = browser(t, "ok");
   b.voices.push(voice);
   playCourseAudio(b.attempt);
@@ -234,5 +240,185 @@ test("частичный звук не дублируется браузером
   await until(() => b.errors.length === 1);
   assert.match(b.errors[0], /Повтори/);
   assert.equal(b.spoken.length, 0);
+  assert.equal(b.attempt.onPlay.mock.callCount(), 1);
   assert.equal(b.attempt.onComplete.mock.callCount(), 0);
+});
+
+test("ответы A0 на экране, в описи и в голосе браузера совпадают", async t => {
+  const { deepChapterMap } = await import("../lib/course/deep.ts");
+  const b = browser(t, "missing");
+  b.voices.push(voice);
+  const clips = collect(voiceProfile("google"), ["A0"]);
+  const cases = [
+    ["G.A0.05.practice.14", "cer"],
+    ["G.A0.05.retention.03", "ghete"],
+    ["G.A0.02.practice.01", "bună"],
+  ];
+  for (const [i, [id, expected]] of cases.entries()) {
+    const chapter = deepChapterMap.get(id.split(".").slice(0, 3).join("."))!;
+    const exercise = chapter.exercises.find(e => e.id === id)!;
+    const canonical = exercise.answers![0];
+    const text = gapWord(exercise.prompt, canonical) ?? canonical;
+    const clip = clips.find(c => c.origins.some((o: { id: string; field: string }) =>
+      o.id === id && o.field === "answers.0"));
+    assert.equal(text, expected);
+    assert.equal(clip?.spokenText, text);
+    playCourseAudio({ ...b.attempt, cues: [{ text }] });
+    await until(() => b.spoken.length === i + 1);
+    assert.equal(b.spoken[i].text, text);
+    b.spoken[i].onend?.();
+    await until(() => b.attempt.onComplete.mock.callCount() === i + 1);
+  }
+});
+
+test("два отказа синтезатора после сбоя файла и конец без onstart не расходуют лимит", async t => {
+  const b = browser(t, "decode");
+  b.voices.push(voice);
+  b.synth.speak = u => b.spoken.push(u);
+  for (let i = 0; i < 3; i++) {
+    playCourseAudio(b.attempt);
+    await until(() => b.spoken.length === i + 1);
+    const u = b.spoken[i];
+    const lateStart = u.onstart;
+    if (i < 2) u.onerror?.({ error: "not-allowed" });
+    else u.onend?.();
+    lateStart?.();
+    await until(() => b.errors.length === i + 1);
+  }
+  assert.match(b.errors[0], /ещё раз/);
+  assert.equal(b.sources.length, 0);
+  assert.equal(b.attempt.onPlay.mock.callCount(), 0);
+  assert.equal(b.attempt.onComplete.mock.callCount(), 0);
+});
+
+test("запоздалый playing после ошибки файла, откат на голос и следующий файл списывают один старт", async t => {
+  const b = browser(t, "pending");
+  b.voices.push(voice);
+  b.synth.speak = u => b.spoken.push(u);
+  const canPlay = () => b.attempt.onPlay.mock.callCount() === 0;
+  playCourseAudio({ ...b.attempt, canPlay, cues: [{ text: " Buna\u0306  ziua! " }, { text: lines[1] }] });
+  await until(() => b.media.length === 1);
+  const stale = b.media[0].onplaying;
+  b.media[0].onerror?.();
+  stale?.();
+  await until(() => b.spoken.length === 1);
+  assert.equal(b.spoken[0].text, phrase);
+  assert.equal(b.attempt.onPlay.mock.callCount(), 0);
+  b.spoken[0].onstart?.();
+  b.spoken[0].onstart?.();
+  b.spoken[0].onend?.();
+  await until(() => b.media.length === 2);
+  b.media[1].onplaying?.();
+  b.media[1].onended?.();
+  await until(() => b.attempt.onComplete.mock.callCount() === 1);
+  assert.equal(b.attempt.onPlay.mock.callCount(), 1);
+  assert.equal(b.sources.length, 2);
+  assert.deepEqual(b.errors, []);
+});
+
+test("отзыв допуска во время декодирования исключает старт и откат", async t => {
+  const b = browser(t, "pending");
+  let allowed = true;
+  playCourseAudio({ ...b.attempt, canPlay: () => allowed });
+  await until(() => b.media.length === 1);
+  allowed = false;
+  b.media[0].onplaying?.();
+  await until(() => b.attempt.onStop.mock.callCount() === 1);
+  assert.equal(b.media[0].paused, true);
+  assert.equal(b.attempt.onPlay.mock.callCount(), 0);
+  assert.equal(b.spoken.length, 0);
+  assert.equal(b.attempt.onComplete.mock.callCount(), 0);
+});
+
+for (const mode of ["ok", "decode"] as const) {
+  test(mode + " → отказ записи listen сразу останавливает начавшийся звук", async t => {
+    const b = browser(t, mode);
+    b.voices.push(voice);
+    const onPlay = t.mock.fn(() => false);
+    playCourseAudio({ ...b.attempt, onPlay });
+    await until(() => b.attempt.onStop.mock.callCount() === 1);
+    assert.equal(onPlay.mock.callCount(), 1);
+    assert.equal(b.media[0].paused, true);
+    assert.equal(b.synth.cancel.mock.callCount(), mode === "ok" ? 0 : 1);
+    assert.equal(b.sources.length, 0);
+    assert.equal(b.attempt.onComplete.mock.callCount(), 0);
+    assert.deepEqual(b.errors, []);
+  });
+}
+
+function elements(tree: ReactNode): ReactElement<Record<string, unknown>>[] {
+  if (Array.isArray(tree)) return tree.flatMap(elements);
+  if (!isValidElement<Record<string, unknown>>(tree)) return [];
+  return [tree, ...elements(tree.props.children as ReactNode)];
+}
+
+test("пробник перепроверяет таймер и лимит при ожидании голоса, разрешённый второй запуск доигрывает", async t => {
+  register("./fixtures/jsx-loader.mjs", import.meta.url, { data: { lessonInteractions: true, examInteractions: true } });
+  const { default: ExamLab } = await import("../app/components/ExamLab.tsx");
+  const { RomanianAudio } = await import("../app/components/StudyStudio.tsx");
+  const { fullExamPapers, fullExamProfile } = await import("../lib/course/exams.ts");
+  const b = browser(t, "missing");
+  const paper = fullExamPapers[0];
+  const blockId = paper.listening[0].id;
+  const startedAt = new Date().toISOString();
+  const session = {
+    id: "timed", mode: "timed", paper, profile: fullExamProfile, partIndex: 0, startedAt, partStartedAt: startedAt,
+    answers: {}, results: {}, reviews: [], listens: { [blockId]: 1 },
+  };
+  const sent: unknown[] = [];
+  const learning = {
+    snapshot: { exams: { timed: session } },
+    send(kind: string, payload: unknown) {
+      sent.push({ kind, payload });
+      session.listens[blockId]++;
+    },
+  };
+  const view = mount().render(ExamLab, { id: session.id, learning, navigate() {} });
+  const attempt = mount(), section = mount(), player = mount();
+  t.after(() => player.unmount());
+  const render = () => {
+    const part = elements(attempt.render(view.type, view.props)).find(e => e.props.part === "listening")!;
+    const audio = elements(section.render(part.type, part.props)).find(e => e.type === RomanianAudio)!;
+    const controls = elements(player.render(audio.type, audio.props));
+    player.commit();
+    return controls.find(e => e.type === "button")!.props;
+  };
+  const click = () => (render().onClick as () => void)();
+  const ready = () => {
+    b.voices.push(voice);
+    b.synth.dispatchEvent(new Event("voiceschanged"));
+  };
+  render();
+  const listener = t.mock.method(b.synth, "addEventListener");
+  click();
+  await until(() => listener.mock.callCount() === 1);
+  session.listens[blockId] = 2;
+  render();
+  ready();
+  await setImmediate();
+  assert.equal(b.spoken.length, 0);
+  assert.deepEqual(sent, []);
+
+  session.listens[blockId] = 1;
+  b.voices.length = 0;
+  click();
+  await until(() => listener.mock.callCount() === 2);
+  const clock = t.mock.method(Date, "now", () => Date.parse(startedAt) + 3600000);
+  ready();
+  await setImmediate();
+  clock.mock.restore();
+  assert.equal(b.spoken.length, 0);
+  assert.deepEqual(sent, []);
+
+  b.synth.speak = u => b.spoken.push(u);
+  click();
+  await until(() => b.spoken.length === 1);
+  assert.deepEqual(sent, []);
+  b.spoken[0].onstart?.();
+  assert.equal(render().disabled, true);
+  b.spoken[0].onend?.();
+  await until(() => b.spoken.length === 2);
+  b.spoken[1].onstart?.();
+  assert.equal(b.synth.cancel.mock.callCount(), 0);
+  assert.deepEqual(sent, [{ kind: "exam", payload: { sessionId: session.id, action: "listen", blockId } }]);
 });

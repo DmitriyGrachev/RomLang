@@ -226,6 +226,7 @@ function ObjectivePart({part,session,remaining,answer,send,show,showHelp}:{
   return Math.max(0,open);
  });
  const block=blocks[index];
+ const listensAvailable = () => session.mode !== 'timed' || (session.listens[block.id] ?? 0) < 2;
  const blockHeading=useRef<HTMLHeadingElement>(null);
  function openBlock(next:number){
   setIndex(next);
@@ -241,7 +242,10 @@ function ObjectivePart({part,session,remaining,answer,send,show,showHelp}:{
    <div className="exam-reading-work"><div>
     <p className="exam-instructions" lang="ro">{block.instructions}</p>
     {part==='listening'?<>
-     <RomanianAudio text={block.script??''} disabled={remaining===0||(session.mode==='timed'&&(session.listens[block.id]??0)>=2)} onPlay={()=>send({action:'listen',blockId:block.id})}/>
+     <RomanianAudio key={session.id} text={block.script??''}
+      disabled={remaining === 0 || !listensAvailable()}
+      canPlay={() => examRemaining(session) !== 0 && listensAvailable()}
+      onPlay={()=>send({action:'listen',blockId:block.id})}/>
      <p className="fine-print">Воспроизведений · {session.listens[block.id]??0}{session.mode==='timed'?' / 2':''}</p>
      {showHelp&&<p lang="ro" className="deep-script">{block.script}</p>}
     </>:<p lang="ro" className="exam-reading-text">{block.text}</p>}

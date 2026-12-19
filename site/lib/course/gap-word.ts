@@ -9,13 +9,20 @@
  */
 const GAP_TOKEN = /[\p{Script=Latin}'’-]*_{2,}[\p{Script=Latin}'’-]*/gu;
 const FRAGMENT = /^[\p{Script=Latin}'’-]{1,12}$/u;
+const WHOLE_WORD = /(?:слово\s+(?:целиком|полностью)|(?:целое|полное|всё|все)\s+слово)/iu;
 
 export function gapWord(prompt: string, answer: string): string | undefined {
+  // В заданиях на полное слово видимые буквы уже входят в ответ.
+  if (WHOLE_WORD.test(prompt)) return undefined;
   const fragment = answer.normalize('NFC').trim();
   if (!FRAGMENT.test(fragment)) return undefined;
   const tokens = prompt.normalize('NFC').match(GAP_TOKEN) ?? [];
   if (tokens.length !== 1) return undefined;
   const [token] = tokens;
   if (/^_+$/.test(token)) return undefined;
-  return token.replace(/_{2,}/, fragment);
+  const [before, after] = token.split(/_{2,}/);
+  // В короткой подписи без инструкции ответ тоже может включать обе видимые части.
+  if (!/фрагмент/iu.test(prompt) && fragment.length > before.length + after.length
+      && fragment.startsWith(before) && fragment.endsWith(after)) return undefined;
+  return before + fragment + after;
 }
