@@ -97,6 +97,41 @@ test('Пустой выбор при отказе чтения не затира
   }
 });
 
+test('Если чтение вернулось к нажатию, карточка восстанавливает первую миссию без переноса ответа', () => {
+  const storage = fakeStorage();
+  const first = createMissionStore(missions)('a', date, storage);
+  first.select([ids[1]]);
+  const original = first.save({ chapterId: ids[1], result: 'done' });
+  const second = createMissionStore(missions);
+  const blocked = { ...storage, getItem() { throw Error('blocked'); } };
+  assert.deepEqual(second('a', date, blocked).select(ids), { chapterId: id });
+
+  const restored = second('a', date, storage).save({ chapterId: id, result: 'failed' });
+  assert.deepEqual(restored, original);
+  assert.deepEqual(second('a', date, null).select(ids), original);
+  assert.equal(second('a', date, storage).select([id]), undefined);
+  assert.deepEqual(createMissionStore(missions)('a', date, storage).select(ids), original);
+});
+
+test('При отказе чтения во время ответа отложенная отметка действует только для той же миссии', () => {
+  for (const chapterId of ids) {
+    const storage = fakeStorage();
+    const original = createMissionStore(missions)('a', date, storage).save({ chapterId, result: 'done' });
+    const second = createMissionStore(missions);
+    const blocked = { ...storage, getItem() { throw Error('blocked'); } };
+    const day = second('a', date, blocked);
+    assert.deepEqual(day.select(ids), { chapterId: id });
+    const answer = { chapterId: id, result: 'failed' as const };
+    assert.deepEqual(day.save(answer), answer);
+    assert.deepEqual(day.select(ids), answer);
+    assert.deepEqual(createMissionStore(missions)('a', date, storage).select(ids), original);
+
+    const expected = chapterId === id ? answer : original;
+    assert.deepEqual(second('a', date, storage).select(ids), expected);
+    assert.deepEqual(createMissionStore(missions)('a', date, storage).select(ids), expected);
+  }
+});
+
 test('После отказа записи новый ответ сохраняется при восстановлении доступа', () => {
   const storage = fakeStorage();
   const store = createMissionStore(missions);

@@ -45,8 +45,21 @@ export function createMissionStore(initial: Readonly<Record<string, Mission>> = 
     const key = 'romlang:phrase-mission:' + JSON.stringify([scope, date]);
     const local = scope ? storage : null;
 
-    function save(value: DailyMission) {
+    function read() {
       if (local) {
+        try {
+          const value = parseMission(local.getItem(key));
+          const disk = value && Object.hasOwn(catalog, value.chapterId) ? value : undefined;
+          return { readable: true, disk };
+        } catch {
+          // Даже если запись доступна, нельзя затереть непрочитанную миссию.
+        }
+      }
+      return { readable: false, disk: undefined };
+    }
+
+    function persist(value: DailyMission, readable: boolean) {
+      if (local && readable) {
         try {
           local.setItem(key, JSON.stringify(value));
           memory.set(key, { value, pending: false });
@@ -59,22 +72,22 @@ export function createMissionStore(initial: Readonly<Record<string, Mission>> = 
       return value;
     }
 
+    function save(value: DailyMission) {
+      const { readable, disk } = read();
+      if (disk && disk.chapterId !== value.chapterId) {
+        memory.set(key, { value: disk, pending: false });
+        return disk;
+      }
+      return persist(value, readable);
+    }
+
     function select(ids: readonly string[]) {
       const cached = memory.get(key);
-      let disk: DailyMission | undefined;
-      let readable = false;
-      if (local) {
-        try {
-          disk = parseMission(local.getItem(key));
-          readable = true;
-        } catch {
-          // Не записываем новый выбор поверх непрочитанной миссии.
-        }
-      }
+      const { readable, disk } = read();
 
       // Только несохранённый ответ на ту же миссию имеет приоритет над диском.
       const retry = cached?.pending && cached.value.result && cached.value.chapterId === disk?.chapterId;
-      if (disk && Object.hasOwn(catalog, disk.chapterId) && !retry) {
+      if (disk && !retry) {
         memory.set(key, { value: disk, pending: false });
         return chooseMission(ids, date, disk);
       }
@@ -83,10 +96,8 @@ export function createMissionStore(initial: Readonly<Record<string, Mission>> = 
       const known = saved && Object.hasOwn(catalog, saved.chapterId) ? saved : undefined;
       const choice = chooseMission(ids, date, known);
       if (!choice) return;
-      if (readable) return save(choice);
-      if (known) return known;
-      memory.set(key, { value: choice, pending: true });
-      return choice;
+      if (!readable && known) return known;
+      return persist(choice, readable);
     }
 
     return { select, save };

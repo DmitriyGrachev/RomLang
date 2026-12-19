@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { browserLocalStorage } from '../../../lib/course/backup.ts';
 import type { TodayProjection } from '../../../lib/course/content-client.ts';
 import {
@@ -42,15 +42,19 @@ function DayCard({ snapshot, accountScope, date, projection }: Props) {
   const { phraseMissions: catalog, chapters, chapterVersion } = projection;
   const [mission, setMission] = useState<DailyMission>();
   const { study } = snapshot;
+  const ids = useMemo(
+    () => catalog ? completedMissionIds(catalog, chapters, study, chapterVersion) : [],
+    [catalog, chapters, study, chapterVersion],
+  );
 
   useEffect(() => {
     if (!catalog) return;
-    const ids = completedMissionIds(catalog, chapters, study, chapterVersion);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Load the account's existing local choice after hydration.
     setMission(forDay(accountScope, date, browserLocalStorage(), catalog).select(ids));
-  }, [study, accountScope, date, catalog, chapters, chapterVersion]);
+  }, [accountScope, date, catalog, ids]);
 
-  if (!catalog || !mission) return null;
+  // При ответе может восстановиться миссия, ещё недоступная в этой вкладке.
+  if (!catalog || !mission || !ids.includes(mission.chapterId)) return null;
   const { chapterId, result } = mission;
   function answer(value: 'done' | 'failed') {
     setMission(forDay(accountScope, date, browserLocalStorage(), catalog).save({ chapterId, result: value }));
