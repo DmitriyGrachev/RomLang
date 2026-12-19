@@ -1,4 +1,916 @@
 {
+  "G.A0.09.main": {
+    "speakers": [
+      "Dan",
+      "Ana"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.09.main.97eac01b33c29da9b102.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Bună ziua!"
+      },
+      {
+        "id": "G.A0.09.main.c1df8c05d84080878710.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Bună ziua! Mulțumesc!"
+      },
+      {
+        "id": "G.A0.09.main.0292401f79f02d1d56c7.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Cu plăcere!"
+      },
+      {
+        "id": "G.A0.09.main.abc0a8fd6546c76cd1b5.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "La revedere!"
+      }
+    ]
+  },
+  "G.A0.09.transfer": {
+    "speakers": [
+      "Mara",
+      "Paul"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.09.transfer.63ab0b3f5e1c2d60ae00.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Bună seara!"
+      },
+      {
+        "id": "G.A0.09.transfer.3b7a865ca4f4dc310326.1.1",
+        "speaker": "Paul",
+        "pace": "normal",
+        "text": "Bună seara, Mara!"
+      },
+      {
+        "id": "G.A0.09.transfer.1840ad0fe866b2cce718.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Mersi, Paul!"
+      },
+      {
+        "id": "G.A0.09.transfer.afcb2128231fe44edfd1.1.1",
+        "speaker": "Paul",
+        "pace": "normal",
+        "text": "Cu plăcere!"
+      },
+      {
+        "id": "G.A0.09.transfer.6341876c6615a0878707.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "La revedere!"
+      }
+    ]
+  },
+  "G.A0.10.main": {
+    "speakers": [
+      "Ana",
+      "Dan"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.10.main.0cc56fd5538673ec0d66.2.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Doriți o pungă?"
+      },
+      {
+        "id": "G.A0.10.main.fab75e312c034084e2b5.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Scuzați-mă, nu înțeleg. Puteți să repetați?"
+      },
+      {
+        "id": "G.A0.10.main.0cc56fd5538673ec0d66.2.2",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Doriți o pungă?"
+      },
+      {
+        "id": "G.A0.10.main.28e97ab48a53ce759f1f.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Nu, mulțumesc!"
+      }
+    ]
+  },
+  "G.A0.10.transfer": {
+    "speakers": [
+      "Ioana",
+      "Paul"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.10.transfer.b7d8c5b17d6b5bae708a.1.1",
+        "speaker": "Ioana",
+        "pace": "normal",
+        "text": "Vorbiți engleză?"
+      },
+      {
+        "id": "G.A0.10.transfer.7315a424ed55c6ecc0d9.1.1",
+        "speaker": "Paul",
+        "pace": "normal",
+        "text": "Nu. Vorbiți rusă?"
+      },
+      {
+        "id": "G.A0.10.transfer.694aa1cdc890cee4f02d.1.1",
+        "speaker": "Ioana",
+        "pace": "normal",
+        "text": "Da."
+      },
+      {
+        "id": "G.A0.10.transfer.47aac88bc116e2f60ab2.1.1",
+        "speaker": "Paul",
+        "pace": "normal",
+        "text": "Ce înseamnă „pungă”?"
+      },
+      {
+        "id": "G.A0.10.transfer.ea458c1a3397383da302.1.1",
+        "speaker": "Ioana",
+        "pace": "normal",
+        "text": "Nu știu."
+      }
+    ]
+  },
+  "G.A0.11.main": {
+    "speakers": [
+      "Ana",
+      "Dan"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.11.main.97a0773cf39d66876ec8.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Aveți card de fidelitate?"
+      },
+      {
+        "id": "G.A0.11.main.9f4960e2393f2427fc20.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Nu am."
+      },
+      {
+        "id": "G.A0.11.main.0cc56fd5538673ec0d66.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Doriți o pungă?"
+      },
+      {
+        "id": "G.A0.11.main.519314b49590713fc193.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Da, una, vă rog. Plătesc cu cardul."
+      },
+      {
+        "id": "G.A0.11.main.1fd4cfac6a1146840005.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Doriți bonul?"
+      },
+      {
+        "id": "G.A0.11.main.efc61b1974c48836fe9f.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Nu, mulțumesc."
+      }
+    ]
+  },
+  "G.A0.11.transfer": {
+    "speakers": [
+      "Paul",
+      "Mara"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.11.transfer.d0475eecaef32e88871a.1.1",
+        "speaker": "Paul",
+        "pace": "normal",
+        "text": "Cum plătiți?"
+      },
+      {
+        "id": "G.A0.11.transfer.f13464813135f5ff1a64.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Plătesc în numerar."
+      },
+      {
+        "id": "G.A0.11.transfer.e7303595add2b67b5ca6.1.1",
+        "speaker": "Paul",
+        "pace": "normal",
+        "text": "Doriți bonul?"
+      },
+      {
+        "id": "G.A0.11.transfer.7f5d7ef255e72fbb22e6.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Da, vă rog."
+      },
+      {
+        "id": "G.A0.11.transfer.6224acb3ad4271367acf.1.1",
+        "speaker": "Paul",
+        "pace": "normal",
+        "text": "O zi bună!"
+      },
+      {
+        "id": "G.A0.11.transfer.b6827cdda5a57dd067e3.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Mulțumesc, la fel!"
+      }
+    ]
+  },
+  "G.A0.12.main": {
+    "speakers": [
+      "Dan",
+      "Ana"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.12.main.3564659c277be9668dee.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Cât costă?"
+      },
+      {
+        "id": "G.A0.12.main.4147323e33cb40d2ef68.2.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Doi lei cincizeci."
+      },
+      {
+        "id": "G.A0.12.main.b998146d6c4da3e048ad.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Puteți să repetați?"
+      },
+      {
+        "id": "G.A0.12.main.4147323e33cb40d2ef68.2.2",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Doi lei cincizeci."
+      },
+      {
+        "id": "G.A0.12.main.ff264f221c270b787ffb.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Mulțumesc!"
+      }
+    ]
+  },
+  "G.A0.12.transfer": {
+    "speakers": [
+      "Mara",
+      "Paul"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.12.transfer.34cef30dc060a00bc319.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Două pungi, vă rog."
+      },
+      {
+        "id": "G.A0.12.transfer.d182f6753b956f65cb1e.1.1",
+        "speaker": "Paul",
+        "pace": "normal",
+        "text": "Poftiți!"
+      },
+      {
+        "id": "G.A0.12.transfer.c730418db5aee317d554.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Cât face?"
+      },
+      {
+        "id": "G.A0.12.transfer.536b7fd1c474dfe0f480.1.1",
+        "speaker": "Paul",
+        "pace": "normal",
+        "text": "Douăzeci de lei."
+      },
+      {
+        "id": "G.A0.12.transfer.36535593cd469d7e68e0.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Mulțumesc!"
+      }
+    ]
+  },
+  "G.A0.13.main": {
+    "speakers": [
+      "Dan",
+      "Ana"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.13.main.22fa7333fb9a457c6ad0.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Alo, bună ziua! Sunt curierul."
+      },
+      {
+        "id": "G.A0.13.main.daaf0e0ca16a58e1af7d.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Bună ziua!"
+      },
+      {
+        "id": "G.A0.13.main.1b41acea8bfae0153164.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Sunt jos, la interfon."
+      },
+      {
+        "id": "G.A0.13.main.b81aad641cb43899677e.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Nu înțeleg. Puteți să repetați?"
+      },
+      {
+        "id": "G.A0.13.main.a38bff748fe35422fa91.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Sunt la interfon."
+      },
+      {
+        "id": "G.A0.13.main.51f7755cb5183f539898.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Cobor acum."
+      }
+    ]
+  },
+  "G.A0.13.transfer": {
+    "speakers": [
+      "Mara",
+      "Ion"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.13.transfer.750c8f9979800230dc06.1.1",
+        "speaker": "Mara",
+        "pace": "slow",
+        "text": "Am un colet pentru dumneavoastră. La ce apartament?"
+      },
+      {
+        "id": "G.A0.13.transfer.6eef55d34443cdeaa896.1.1",
+        "speaker": "Ion",
+        "pace": "slow",
+        "text": "Apartamentul zece, etajul doi."
+      },
+      {
+        "id": "G.A0.13.transfer.3ca81de928e177913c94.1.1",
+        "speaker": "Mara",
+        "pace": "slow",
+        "text": "Unde las coletul?"
+      },
+      {
+        "id": "G.A0.13.transfer.3cc037f03f7ba9ec70ea.1.1",
+        "speaker": "Ion",
+        "pace": "slow",
+        "text": "Lăsați coletul la ușă, vă rog."
+      }
+    ]
+  },
+  "G.A0.14.main": {
+    "speakers": [
+      "Dan",
+      "Ana"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.14.main.664813401cdb574909e9.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Bună ziua! Sunt vecinul nou."
+      },
+      {
+        "id": "G.A0.14.main.9c4f7eb30715007a938d.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Bună ziua! Eu stau la parter. Dumneavoastră?"
+      },
+      {
+        "id": "G.A0.14.main.b9220916e37ff0990e8d.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Locuiesc la etajul cinci."
+      },
+      {
+        "id": "G.A0.14.main.88ea9fd35c4130a02ef6.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Mă cheamă Ana. Pe dumneavoastră?"
+      },
+      {
+        "id": "G.A0.14.main.93c9fc6156aae75524ab.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Mă cheamă Dan."
+      },
+      {
+        "id": "G.A0.14.main.e118f0c79193536ae8b9.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Îmi pare bine!"
+      }
+    ]
+  },
+  "G.A0.14.transfer": {
+    "speakers": [
+      "Ion",
+      "Mara"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.14.transfer.dafe4fc47b9d0fa2ada9.1.1",
+        "speaker": "Ion",
+        "pace": "slow",
+        "text": "Bună seara! Sunt vecinul nou."
+      },
+      {
+        "id": "G.A0.14.transfer.20d188bf91001feb76cb.1.1",
+        "speaker": "Mara",
+        "pace": "slow",
+        "text": "Îmi pare bine! Mă numesc Mara."
+      },
+      {
+        "id": "G.A0.14.transfer.0d6b011e259ba8cf9c39.1.1",
+        "speaker": "Ion",
+        "pace": "slow",
+        "text": "Eu sunt Ion. Urcați?"
+      },
+      {
+        "id": "G.A0.14.transfer.1361b628cd618e737f6d.1.1",
+        "speaker": "Mara",
+        "pace": "slow",
+        "text": "Nu, cobor la parter."
+      },
+      {
+        "id": "G.A0.14.transfer.89c36d436fe8154681e0.1.1",
+        "speaker": "Ion",
+        "pace": "slow",
+        "text": "O seară bună!"
+      }
+    ]
+  },
+  "G.A0.15.main": {
+    "speakers": [
+      "Ion",
+      "Ana"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.15.main.0ea7995a437f1ff6b00e.1.1",
+        "speaker": "Ion",
+        "pace": "slow",
+        "text": "Bună ziua! Unde vă las?"
+      },
+      {
+        "id": "G.A0.15.main.a5db18b79400d6abe951.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Mă lăsați la intrare?"
+      },
+      {
+        "id": "G.A0.15.main.b55fc4579242dd6e4b22.1.1",
+        "speaker": "Ion",
+        "pace": "slow",
+        "text": "Da, sigur. Aici e bine?"
+      },
+      {
+        "id": "G.A0.15.main.472156514ac36a9e5087.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Opriți aici, vă rog."
+      },
+      {
+        "id": "G.A0.15.main.7b8bb90f1a3018206faf.1.1",
+        "speaker": "Ion",
+        "pace": "slow",
+        "text": "Am oprit."
+      },
+      {
+        "id": "G.A0.15.main.150259a9b33265420ccc.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Mulțumesc!"
+      }
+    ]
+  },
+  "G.A0.15.transfer": {
+    "speakers": [
+      "Dan",
+      "Mara"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.15.transfer.dd0f6f5adeca7873d4a9.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Autobuzul ăsta merge la gară?"
+      },
+      {
+        "id": "G.A0.15.transfer.75396ecc769f705a1264.1.1",
+        "speaker": "Mara",
+        "pace": "slow",
+        "text": "Da."
+      },
+      {
+        "id": "G.A0.15.transfer.fbca73a6a6b9a68b0f91.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Cât durează?"
+      },
+      {
+        "id": "G.A0.15.transfer.b35e7ed9c7bd48e0ba4d.1.1",
+        "speaker": "Mara",
+        "pace": "slow",
+        "text": "Zece minute."
+      },
+      {
+        "id": "G.A0.15.transfer.fe08a3b850f8125288d3.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "La ce stație cobor?"
+      },
+      {
+        "id": "G.A0.15.transfer.8e288cbd108d9dd74804.1.1",
+        "speaker": "Mara",
+        "pace": "slow",
+        "text": "La Gara de Nord."
+      }
+    ]
+  },
+  "G.A0.16.main": {
+    "speakers": [
+      "Mara",
+      "Ion"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.16.main.35273bf4a40e7454a3a1.1.1",
+        "speaker": "Mara",
+        "pace": "slow",
+        "text": "Un ceai, vă rog."
+      },
+      {
+        "id": "G.A0.16.main.10766cc6356c7ff159c9.1.1",
+        "speaker": "Ion",
+        "pace": "slow",
+        "text": "Mai doriți ceva?"
+      },
+      {
+        "id": "G.A0.16.main.b005ec7d59a08a403e5f.1.1",
+        "speaker": "Mara",
+        "pace": "slow",
+        "text": "Atât, mulțumesc."
+      },
+      {
+        "id": "G.A0.16.main.1887b0d44ea29315d90b.1.1",
+        "speaker": "Ion",
+        "pace": "slow",
+        "text": "Cum doriți să plătiți?"
+      },
+      {
+        "id": "G.A0.16.main.f03d8f99c3efb06a9509.1.1",
+        "speaker": "Mara",
+        "pace": "slow",
+        "text": "Pot să plătesc cu cardul?"
+      },
+      {
+        "id": "G.A0.16.main.ec4ce5b18c2a86c20746.1.1",
+        "speaker": "Ion",
+        "pace": "slow",
+        "text": "Da, sigur."
+      }
+    ]
+  },
+  "G.A0.16.transfer": {
+    "speakers": [
+      "Dan",
+      "Ana"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.16.transfer.968eff15094113c1231d.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Bună ziua! O cafea, vă rog."
+      },
+      {
+        "id": "G.A0.16.transfer.8e837fba922ec5cd190a.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Pentru aici sau la pachet?"
+      },
+      {
+        "id": "G.A0.16.transfer.8e5439b6a2ca7f06e642.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "La pachet, vă rog."
+      },
+      {
+        "id": "G.A0.16.transfer.4b65bb0503b34c1084b0.1.1",
+        "speaker": "Ana",
+        "pace": "slow",
+        "text": "Mai doriți ceva?"
+      },
+      {
+        "id": "G.A0.16.transfer.a87db309af532be3354c.1.1",
+        "speaker": "Dan",
+        "pace": "slow",
+        "text": "Atât, mulțumesc."
+      }
+    ]
+  },
+  "G.A0.17.main": {
+    "speakers": [
+      "Ana",
+      "Dan"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.17.main.e3304a8cec2ef0f4d2e8.1.1",
+        "speaker": "Ana",
+        "pace": "normal",
+        "text": "Ne vedem mâine?"
+      },
+      {
+        "id": "G.A0.17.main.facfd3b8775e749caa0a.1.1",
+        "speaker": "Dan",
+        "pace": "normal",
+        "text": "Da. La ce oră?"
+      },
+      {
+        "id": "G.A0.17.main.ee287a4fd913fbbf8009.1.1",
+        "speaker": "Ana",
+        "pace": "normal",
+        "text": "La zece."
+      },
+      {
+        "id": "G.A0.17.main.fd56cba34683eb41c342.1.1",
+        "speaker": "Dan",
+        "pace": "normal",
+        "text": "Bine, pe mâine!"
+      }
+    ]
+  },
+  "G.A0.17.transfer": {
+    "speakers": [
+      "Mara",
+      "Ion"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.17.transfer.8b2399e7318893020e7d.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Cât e ceasul?"
+      },
+      {
+        "id": "G.A0.17.transfer.b486ff0f4b2cc13d67e6.1.1",
+        "speaker": "Ion",
+        "pace": "normal",
+        "text": "E trei și jumătate."
+      },
+      {
+        "id": "G.A0.17.transfer.dd56a2ef1a7b8d072ca1.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Ne vedem azi la cinci?"
+      },
+      {
+        "id": "G.A0.17.transfer.4247c6ae1b20a577c178.1.1",
+        "speaker": "Ion",
+        "pace": "normal",
+        "text": "Da, la metrou."
+      }
+    ]
+  },
+  "G.A0.18.main": {
+    "speakers": [
+      "Ana",
+      "Ion"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.18.main.0002d90854c67c0d03f2.1.1",
+        "speaker": "Ana",
+        "pace": "normal",
+        "text": "Bună ziua! Cum vă simțiți?"
+      },
+      {
+        "id": "G.A0.18.main.2a5fac72cd394d562ad7.1.1",
+        "speaker": "Ion",
+        "pace": "normal",
+        "text": "Am o răceală. Mă simt rău. Mă doare gâtul."
+      },
+      {
+        "id": "G.A0.18.main.f20f4bbd850284f2a153.1.1",
+        "speaker": "Ana",
+        "pace": "normal",
+        "text": "Cu ce vă pot ajuta?"
+      },
+      {
+        "id": "G.A0.18.main.2bdcefe2ec09f850a17e.1.1",
+        "speaker": "Ion",
+        "pace": "normal",
+        "text": "Aveți ceva fără rețetă?"
+      }
+    ]
+  },
+  "G.A0.18.transfer": {
+    "speakers": [
+      "Dan",
+      "Mara"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.18.transfer.bee8f7d5718d72e12ec0.1.1",
+        "speaker": "Dan",
+        "pace": "normal",
+        "text": "Bună ziua! Am nevoie de ceva pentru răceală."
+      },
+      {
+        "id": "G.A0.18.transfer.4152db028ce30c9a06dd.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Ce vă doare?"
+      },
+      {
+        "id": "G.A0.18.transfer.44b5157d6b43aea7dbe1.1.1",
+        "speaker": "Dan",
+        "pace": "normal",
+        "text": "Mă doare capul."
+      },
+      {
+        "id": "G.A0.18.transfer.8c7823c1ef33f3efcfb0.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Aveți rețetă?"
+      },
+      {
+        "id": "G.A0.18.transfer.82e35775dc0efd0496a6.1.1",
+        "speaker": "Dan",
+        "pace": "normal",
+        "text": "Nu, nu am."
+      }
+    ]
+  },
+  "G.A0.19.main": {
+    "speakers": [
+      "Dan",
+      "Ana"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.19.main.fe4fdbe580049f492789.1.1",
+        "speaker": "Dan",
+        "pace": "normal",
+        "text": "Bună ziua! Liftul nu merge."
+      },
+      {
+        "id": "G.A0.19.main.0cebf267be2b7ddcad50.1.1",
+        "speaker": "Ana",
+        "pace": "normal",
+        "text": "Bună ziua! La ce scară?"
+      },
+      {
+        "id": "G.A0.19.main.090ddee477336ec23d09.1.1",
+        "speaker": "Dan",
+        "pace": "normal",
+        "text": "La scara B."
+      },
+      {
+        "id": "G.A0.19.main.d343c00aaea41d482556.1.1",
+        "speaker": "Ana",
+        "pace": "normal",
+        "text": "Sun acum."
+      },
+      {
+        "id": "G.A0.19.main.8888e4692e737c36d701.1.1",
+        "speaker": "Dan",
+        "pace": "normal",
+        "text": "Vă mulțumesc pentru ajutor."
+      }
+    ]
+  },
+  "G.A0.19.transfer": {
+    "speakers": [
+      "Ion",
+      "Mara"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.19.transfer.07f97978ef71f884e28b.1.1",
+        "speaker": "Ion",
+        "pace": "normal",
+        "text": "Nu avem apă caldă."
+      },
+      {
+        "id": "G.A0.19.transfer.e00d939507d9a9099b5f.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "La ce scară?"
+      },
+      {
+        "id": "G.A0.19.transfer.b08deaa634fd2afca146.1.1",
+        "speaker": "Ion",
+        "pace": "normal",
+        "text": "La scara A. Când vine administratorul?"
+      },
+      {
+        "id": "G.A0.19.transfer.ed0648a3f323da955160.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Vine azi la trei."
+      }
+    ]
+  },
+  "G.A0.20.main": {
+    "speakers": [
+      "Ana",
+      "Dan"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.20.main.10a10b170bb7c5e0e28e.1.1",
+        "speaker": "Ana",
+        "pace": "normal",
+        "text": "Alo?"
+      },
+      {
+        "id": "G.A0.20.main.bdbdb106deeed3b519b0.1.1",
+        "speaker": "Dan",
+        "pace": "normal",
+        "text": "Bună ziua! Sunt curierul."
+      },
+      {
+        "id": "G.A0.20.main.a136ed0d76335f7c9cf2.1.1",
+        "speaker": "Ana",
+        "pace": "normal",
+        "text": "Nu vă aud bine."
+      },
+      {
+        "id": "G.A0.20.main.978206247df634755c98.1.1",
+        "speaker": "Dan",
+        "pace": "normal",
+        "text": "Vă scriu pe WhatsApp?"
+      },
+      {
+        "id": "G.A0.20.main.042fde6dcc64d3149980.1.1",
+        "speaker": "Ana",
+        "pace": "normal",
+        "text": "Da, vă rog."
+      },
+      {
+        "id": "G.A0.20.main.d36d3a1323a00a273924.1.1",
+        "speaker": "Dan",
+        "pace": "normal",
+        "text": "Bine, o zi bună!"
+      }
+    ]
+  },
+  "G.A0.20.transfer": {
+    "speakers": [
+      "Ion",
+      "Mara"
+    ],
+    "cues": [
+      {
+        "id": "G.A0.20.transfer.4913dcd8a23c4b657c75.1.1",
+        "speaker": "Ion",
+        "pace": "normal",
+        "text": "Alo? Cu cine vorbesc?"
+      },
+      {
+        "id": "G.A0.20.transfer.707e77f46669ace02977.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Sunt Mara. Ați primit mesajul?"
+      },
+      {
+        "id": "G.A0.20.transfer.9b60a240e329122d7fe9.1.1",
+        "speaker": "Ion",
+        "pace": "normal",
+        "text": "Da, am primit mesajul. Vă sun eu în cinci minute."
+      },
+      {
+        "id": "G.A0.20.transfer.e564ef66b6be7fe99cd4.1.1",
+        "speaker": "Mara",
+        "pace": "normal",
+        "text": "Mulțumesc, o zi bună!"
+      }
+    ]
+  },
   "G.A0.01.main": {
     "speakers": [
       "Ana",

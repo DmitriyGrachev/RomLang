@@ -106028,6 +106028,811 @@
       "source": "content/academy/B2.json"
     },
     {
+      "word": "Bună ziua!",
+      "ru": "Добрый день!",
+      "note": "На «вы», днём",
+      "scope": "G.A0.09",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Bună dimineața!",
+      "ru": "Доброе утро!",
+      "note": "Нейтрально",
+      "scope": "G.A0.09",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Bună seara!",
+      "ru": "Добрый вечер!",
+      "note": "Нейтрально",
+      "scope": "G.A0.09",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Bună!",
+      "ru": "Привет!",
+      "note": "На «ты»",
+      "scope": "G.A0.09",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "La revedere!",
+      "ru": "До свидания!",
+      "note": "Нейтрально, подходит на «вы»",
+      "scope": "G.A0.09",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mulțumesc!",
+      "ru": "Спасибо! (нейтрально)",
+      "note": "Нейтрально",
+      "scope": "G.A0.09",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mersi!",
+      "ru": "Спасибо! (разговорное)",
+      "note": "Разговорное, на слух",
+      "scope": "G.A0.09",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Cu plăcere!",
+      "ru": "Пожалуйста! (в ответ на спасибо)",
+      "note": "Нейтрально",
+      "scope": "G.A0.09",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Vă rog.",
+      "ru": "Пожалуйста. (просьба на «вы»)",
+      "note": "На «вы»",
+      "scope": "G.A0.09",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Te rog.",
+      "ru": "Пожалуйста. (просьба на «ты»)",
+      "note": "На «ты»",
+      "scope": "G.A0.09",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Scuzați-mă!",
+      "ru": "Извините!",
+      "note": "На «вы»",
+      "scope": "G.A0.10",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Nu înțeleg.",
+      "ru": "Я не понимаю.",
+      "note": "Нейтрально",
+      "scope": "G.A0.10",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Puteți să repetați?",
+      "ru": "Можете повторить?",
+      "note": "На «вы»",
+      "scope": "G.A0.10",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Vorbiți mai rar, vă rog.",
+      "ru": "Говорите помедленнее, пожалуйста.",
+      "note": "На «вы»",
+      "scope": "G.A0.10",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Nu vorbesc bine românește.",
+      "ru": "Я плохо говорю по-румынски.",
+      "note": "Нейтрально",
+      "scope": "G.A0.10",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Învăț română.",
+      "ru": "Я учу румынский.",
+      "note": "Нейтрально",
+      "scope": "G.A0.10",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Vorbiți engleză?",
+      "ru": "Вы говорите по-английски?",
+      "note": "На «вы»",
+      "scope": "G.A0.10",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Vorbiți rusă?",
+      "ru": "Вы говорите по-русски?",
+      "note": "На «вы»",
+      "scope": "G.A0.10",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Ce înseamnă „pungă”?",
+      "ru": "Что значит «pungă»?",
+      "note": "Нейтрально",
+      "scope": "G.A0.10",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Nu știu.",
+      "ru": "Не знаю.",
+      "note": "Нейтрально",
+      "scope": "G.A0.10",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Aveți card de fidelitate?",
+      "ru": "У вас есть карта лояльности?",
+      "note": "На «вы», на слух",
+      "scope": "G.A0.11",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Nu am.",
+      "ru": "У меня нет.",
+      "note": "Нейтрально",
+      "scope": "G.A0.11",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Doriți o pungă?",
+      "ru": "Вам пакет?",
+      "note": "На «вы», на слух",
+      "scope": "G.A0.11",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Da, una, vă rog.",
+      "ru": "Да, один, пожалуйста.",
+      "note": "На «вы»",
+      "scope": "G.A0.11",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Nu, mulțumesc.",
+      "ru": "Нет, спасибо.",
+      "note": "Нейтрально",
+      "scope": "G.A0.11",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Plătesc cu cardul.",
+      "ru": "Плачу картой.",
+      "note": "Нейтрально",
+      "scope": "G.A0.11",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Plătesc în numerar.",
+      "ru": "Плачу наличными.",
+      "note": "Нейтрально",
+      "scope": "G.A0.11",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Doriți bonul?",
+      "ru": "Вам чек?",
+      "note": "На «вы», на слух",
+      "scope": "G.A0.11",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "O zi bună!",
+      "ru": "Хорошего дня!",
+      "note": "Нейтрально, на слух",
+      "scope": "G.A0.11",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mulțumesc, la fel!",
+      "ru": "Спасибо, и вам!",
+      "note": "Нейтрально",
+      "scope": "G.A0.11",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Cât costă?",
+      "ru": "Сколько стоит?",
+      "note": "Нейтрально",
+      "scope": "G.A0.12",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Cât face?",
+      "ru": "Сколько с меня?",
+      "note": "разг., об итоге",
+      "scope": "G.A0.12",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Un leu.",
+      "ru": "Один лей.",
+      "note": "Нейтрально",
+      "scope": "G.A0.12",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Doi lei.",
+      "ru": "Два лея.",
+      "note": "Нейтрально",
+      "scope": "G.A0.12",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Doi lei cincizeci.",
+      "ru": "Два лея пятьдесят баней.",
+      "note": "разг., на слух",
+      "scope": "G.A0.12",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Costă zece lei.",
+      "ru": "Стоит десять леев.",
+      "note": "Нейтрально",
+      "scope": "G.A0.12",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Unsprezece lei.",
+      "ru": "Одиннадцать леев.",
+      "note": "Нейтрально",
+      "scope": "G.A0.12",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Doisprezece lei.",
+      "ru": "Двенадцать леев.",
+      "note": "Нейтрально",
+      "scope": "G.A0.12",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Douăzeci de lei.",
+      "ru": "Двадцать леев.",
+      "note": "Нейтрально",
+      "scope": "G.A0.12",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Două pungi, vă rog.",
+      "ru": "Два пакета, пожалуйста.",
+      "note": "На «вы»",
+      "scope": "G.A0.12",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Bună ziua!",
+      "ru": "Добрый день! / Здравствуйте!",
+      "note": "Вежливое приветствие.",
+      "scope": "G.A0.13",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Am o comandă pentru dumneavoastră.",
+      "ru": "У меня для вас заказ.",
+      "note": "На «вы», на слух.",
+      "scope": "G.A0.13",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Sunt jos, la interfon.",
+      "ru": "Я внизу, у домофона.",
+      "note": "Нейтрально, на слух.",
+      "scope": "G.A0.13",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "La ce apartament?",
+      "ru": "В какую квартиру?",
+      "note": "Нейтрально, на слух.",
+      "scope": "G.A0.13",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Apartamentul zece, etajul doi.",
+      "ru": "Квартира десять, второй этаж.",
+      "note": "Нейтрально.",
+      "scope": "G.A0.13",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Vă deschid.",
+      "ru": "Открываю вам.",
+      "note": "На «вы».",
+      "scope": "G.A0.13",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Cobor acum.",
+      "ru": "Сейчас спущусь.",
+      "note": "Нейтрально.",
+      "scope": "G.A0.13",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Lăsați coletul la ușă, vă rog.",
+      "ru": "Оставьте посылку у двери, пожалуйста.",
+      "note": "На «вы».",
+      "scope": "G.A0.13",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Am plătit deja.",
+      "ru": "Я уже заплатил.",
+      "note": "Нейтрально.",
+      "scope": "G.A0.13",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Plătesc cu cardul.",
+      "ru": "Плачу́ картой.",
+      "note": "Нейтрально.",
+      "scope": "G.A0.13",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mă cheamă Ana.",
+      "ru": "Меня зовут Ана.",
+      "note": "Нейтрально.",
+      "scope": "G.A0.14",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Cum vă numiți?",
+      "ru": "Как вас зовут?",
+      "note": "На «вы».",
+      "scope": "G.A0.14",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Cum te cheamă?",
+      "ru": "Как тебя зовут?",
+      "note": "На «ты».",
+      "scope": "G.A0.14",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Îmi pare bine!",
+      "ru": "Приятно познакомиться!",
+      "note": "Нейтрально.",
+      "scope": "G.A0.14",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Sunt vecinul nou.",
+      "ru": "Я новый сосед.",
+      "note": "Нейтрально, говорит мужчина.",
+      "scope": "G.A0.14",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Sunt vecina nouă.",
+      "ru": "Я новая соседка.",
+      "note": "Нейтрально, говорит женщина.",
+      "scope": "G.A0.14",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Locuiesc la etajul cinci.",
+      "ru": "Я живу на пятом этаже.",
+      "note": "Нейтрально.",
+      "scope": "G.A0.14",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Ce mai faceți?",
+      "ru": "Как у вас дела?",
+      "note": "На «вы».",
+      "scope": "G.A0.14",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Bine, mulțumesc. Dumneavoastră?",
+      "ru": "Хорошо, спасибо. А у вас?",
+      "note": "На «вы».",
+      "scope": "G.A0.14",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "O seară bună!",
+      "ru": "Хорошего вечера!",
+      "note": "Нейтрально.",
+      "scope": "G.A0.14",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Unde e stația de autobuz?",
+      "ru": "Где автобусная остановка?",
+      "note": "Нейтрально.",
+      "scope": "G.A0.15",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Unde e metroul?",
+      "ru": "Где метро?",
+      "note": "Нейтрально.",
+      "scope": "G.A0.15",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Autobuzul ăsta merge la gară?",
+      "ru": "Этот автобус идёт к вокзалу?",
+      "note": "Разговорная речь.",
+      "scope": "G.A0.15",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "La ce stație cobor?",
+      "ru": "На какой остановке мне выходить?",
+      "note": "Нейтрально.",
+      "scope": "G.A0.15",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Opriți aici, vă rog.",
+      "ru": "Остановитесь здесь, пожалуйста.",
+      "note": "На «вы».",
+      "scope": "G.A0.15",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mă lăsați la intrare?",
+      "ru": "Высадите меня у входа?",
+      "note": "На «вы».",
+      "scope": "G.A0.15",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Cât durează?",
+      "ru": "Сколько времени займёт поездка?",
+      "note": "Нейтрально.",
+      "scope": "G.A0.15",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "E aglomerat.",
+      "ru": "На дороге много машин.",
+      "note": "Нейтрально, на слух, в машине.",
+      "scope": "G.A0.15",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Întârzii zece minute.",
+      "ru": "Опоздаю на десять минут.",
+      "note": "Нейтрально.",
+      "scope": "G.A0.15",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "O cafea, vă rog.",
+      "ru": "Кофе, пожалуйста.",
+      "note": "На «вы».",
+      "scope": "G.A0.16",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Un ceai, vă rog.",
+      "ru": "Чай, пожалуйста.",
+      "note": "На «вы».",
+      "scope": "G.A0.16",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "O apă plată, vă rog.",
+      "ru": "Воду без газа, пожалуйста.",
+      "note": "На «вы».",
+      "scope": "G.A0.16",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "O apă cu gaz, vă rog.",
+      "ru": "Воду с газом, пожалуйста.",
+      "note": "На «вы».",
+      "scope": "G.A0.16",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Pentru aici sau la pachet?",
+      "ru": "Здесь или с собой?",
+      "note": "Нейтрально, на слух.",
+      "scope": "G.A0.16",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "La pachet, vă rog.",
+      "ru": "С собой, пожалуйста.",
+      "note": "На «вы».",
+      "scope": "G.A0.16",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mai doriți ceva?",
+      "ru": "Ещё что-нибудь?",
+      "note": "На «вы», на слух.",
+      "scope": "G.A0.16",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Atât, mulțumesc.",
+      "ru": "Это всё, спасибо.",
+      "note": "Нейтрально.",
+      "scope": "G.A0.16",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Pot să plătesc cu cardul?",
+      "ru": "Можно заплатить картой?",
+      "note": "Нейтрально.",
+      "scope": "G.A0.16",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Nota, vă rog.",
+      "ru": "Счёт, пожалуйста.",
+      "note": "На «вы», за столиком.",
+      "scope": "G.A0.16",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Cât e ceasul?",
+      "ru": "Который час?",
+      "note": "нейтр.",
+      "scope": "G.A0.17",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "E ora trei.",
+      "ru": "Сейчас три часа.",
+      "note": "нейтр., слух",
+      "scope": "G.A0.17",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "E trei și jumătate.",
+      "ru": "Сейчас половина четвёртого.",
+      "note": "нейтр., слух",
+      "scope": "G.A0.17",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "La ce oră?",
+      "ru": "Во сколько?",
+      "note": "нейтр.",
+      "scope": "G.A0.17",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Sunt liber sâmbătă.",
+      "ru": "Я свободен в субботу.",
+      "note": "нейтр., говорит мужчина",
+      "scope": "G.A0.17",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Sunt liberă sâmbătă.",
+      "ru": "Я свободна в субботу.",
+      "note": "нейтр., говорит женщина",
+      "scope": "G.A0.17",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Azi sau mâine?",
+      "ru": "Сегодня или завтра?",
+      "note": "нейтр.",
+      "scope": "G.A0.17",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Ne vedem mâine la zece.",
+      "ru": "Увидимся завтра в десять.",
+      "note": "нейтр.",
+      "scope": "G.A0.17",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Pe curând!",
+      "ru": "До скорого!",
+      "note": "нейтр.",
+      "scope": "G.A0.17",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Pe mâine!",
+      "ru": "До завтра!",
+      "note": "нейтр.",
+      "scope": "G.A0.17",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mă doare capul.",
+      "ru": "У меня болит голова.",
+      "note": "нейтр.",
+      "scope": "G.A0.18",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mă doare gâtul.",
+      "ru": "У меня болит горло.",
+      "note": "нейтр., при простуде",
+      "scope": "G.A0.18",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mă doare burta.",
+      "ru": "У меня болит живот.",
+      "note": "разг.",
+      "scope": "G.A0.18",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Am nevoie de ceva pentru răceală.",
+      "ru": "Мне нужно что-нибудь от простуды.",
+      "note": "нейтр.",
+      "scope": "G.A0.18",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "De câte ori pe zi?",
+      "ru": "Сколько раз в день?",
+      "note": "нейтр.",
+      "scope": "G.A0.18",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Înainte sau după masă?",
+      "ru": "До или после еды?",
+      "note": "нейтр.",
+      "scope": "G.A0.18",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Aveți ceva fără rețetă?",
+      "ru": "У вас есть что-нибудь без рецепта?",
+      "note": "на «вы»",
+      "scope": "G.A0.18",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mă simt bine.",
+      "ru": "Я хорошо себя чувствую.",
+      "note": "нейтр.",
+      "scope": "G.A0.18",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mă simt rău.",
+      "ru": "Мне плохо.",
+      "note": "нейтр.",
+      "scope": "G.A0.18",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Unde se plătește întreținerea?",
+      "ru": "Где оплатить содержание дома и коммунальные услуги?",
+      "note": "нейтр.",
+      "scope": "G.A0.19",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Trebuie să dau indexul la apă.",
+      "ru": "Мне нужно передать показания счётчика воды.",
+      "note": "разг.",
+      "scope": "G.A0.19",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Liftul nu merge.",
+      "ru": "Лифт не работает.",
+      "note": "нейтр.",
+      "scope": "G.A0.19",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Nu avem apă caldă.",
+      "ru": "У нас нет горячей воды.",
+      "note": "нейтр.",
+      "scope": "G.A0.19",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Am pierdut cheile.",
+      "ru": "Я потерял(а) ключи.",
+      "note": "нейтр.",
+      "scope": "G.A0.19",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Trebuie să sun la administrație?",
+      "ru": "Мне нужно позвонить в домоуправление?",
+      "note": "нейтр.",
+      "scope": "G.A0.19",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Când vine administratorul?",
+      "ru": "Когда придёт администратор дома?",
+      "note": "нейтр.",
+      "scope": "G.A0.19",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Pe avizier scrie că liftul nu merge.",
+      "ru": "На доске объявлений написано, что лифт не работает.",
+      "note": "нейтр.",
+      "scope": "G.A0.19",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Vă mulțumesc pentru ajutor.",
+      "ru": "Спасибо вам за помощь.",
+      "note": "на «вы»",
+      "scope": "G.A0.19",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Alo?",
+      "ru": "Алло?",
+      "note": "нейтр.",
+      "scope": "G.A0.20",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Cu cine vorbesc?",
+      "ru": "С кем я говорю?",
+      "note": "нейтр.",
+      "scope": "G.A0.20",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Nu vă aud bine.",
+      "ru": "Я вас плохо слышу.",
+      "note": "на «вы», отрицание",
+      "scope": "G.A0.20",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Îmi puteți scrie un mesaj?",
+      "ru": "Можете написать мне сообщение?",
+      "note": "на «вы»",
+      "scope": "G.A0.20",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Am primit mesajul.",
+      "ru": "Я получил(а) сообщение.",
+      "note": "нейтр.",
+      "scope": "G.A0.20",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Mulțumesc, o zi bună!",
+      "ru": "Спасибо, хорошего дня!",
+      "note": "нейтр.",
+      "scope": "G.A0.20",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Vă sun eu în cinci minute.",
+      "ru": "Я вам перезвоню через пять минут.",
+      "note": "на «вы», в ответ на звонок",
+      "scope": "G.A0.20",
+      "source": "content/deep/A0.json"
+    },
+    {
+      "word": "Pe WhatsApp, vă rog.",
+      "ru": "В WhatsApp, пожалуйста.",
+      "note": "на «вы»",
+      "scope": "G.A0.20",
+      "source": "content/deep/A0.json"
+    },
+    {
       "word": "Ana citește.",
       "ru": "Ана читает.",
       "note": "",
@@ -147577,7 +148382,7 @@
     {
       "word": "Mă doare burta.",
       "ru": "У меня болит живот.",
-      "note": "",
+      "note": "разг.",
       "source": "content/lexicon/A0-01.json"
     },
     {
@@ -149785,7 +150590,7 @@
     {
       "word": "Cum te cheamă?",
       "ru": "Как тебя зовут?",
-      "note": "",
+      "note": "На «ты».",
       "source": "content/lexicon/A1-01.json"
     },
     {
@@ -168211,7 +169016,7 @@
     {
       "word": "Mă doare capul.",
       "ru": "У меня болит голова.",
-      "note": "",
+      "note": "нейтр.",
       "source": "content/lexicon/cards-03.json"
     },
     {
@@ -168457,7 +169262,7 @@
     {
       "word": "Mă doare gâtul.",
       "ru": "У меня болит горло.",
-      "note": "",
+      "note": "нейтр., при простуде",
       "source": "content/lexicon/cards-04.json"
     },
     {
@@ -168529,7 +169334,7 @@
     {
       "word": "Nu înțeleg.",
       "ru": "Я не понимаю.",
-      "note": "",
+      "note": "Нейтрально",
       "source": "content/lexicon/cards-04.json"
     },
     {
@@ -168714,8 +169519,8 @@
     },
     {
       "word": "Plătesc în numerar.",
-      "ru": "Я плачу наличными.",
-      "note": "",
+      "ru": "Я плачу наличными. / Плачу наличными.",
+      "note": "Нейтрально",
       "source": "content/lexicon/cards-04.json"
     },
     {
@@ -171707,6 +172512,648 @@
       "source": "content/lexicon/cards-08.json"
     },
     {
+      "word": "Bună ziua!",
+      "ru": "Добрый день!",
+      "note": "На «вы», днём",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Bună dimineața!",
+      "ru": "Доброе утро!",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Bună seara!",
+      "ru": "Добрый вечер!",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Bună!",
+      "ru": "Привет!",
+      "note": "На «ты»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "La revedere!",
+      "ru": "До свидания!",
+      "note": "Нейтрально, подходит на «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Mulțumesc!",
+      "ru": "Спасибо! (нейтрально) / Спасибо!",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Mersi!",
+      "ru": "Спасибо! (разговорное)",
+      "note": "Разговорное, на слух",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Cu plăcere!",
+      "ru": "Пожалуйста! (в ответ на спасибо)",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Vă rog.",
+      "ru": "Пожалуйста. (просьба на «вы»)",
+      "note": "На «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Te rog.",
+      "ru": "Пожалуйста. (просьба на «ты»)",
+      "note": "На «ты»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Scuzați-mă!",
+      "ru": "Извините!",
+      "note": "На «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Puteți să repetați?",
+      "ru": "Можете повторить?",
+      "note": "На «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Vorbiți mai rar, vă rog.",
+      "ru": "Говорите помедленнее, пожалуйста.",
+      "note": "На «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Nu vorbesc bine românește.",
+      "ru": "Я плохо говорю по-румынски.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Învăț română.",
+      "ru": "Я учу румынский.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Vorbiți engleză?",
+      "ru": "Вы говорите по-английски?",
+      "note": "На «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Vorbiți rusă?",
+      "ru": "Вы говорите по-русски?",
+      "note": "На «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Ce înseamnă „pungă”?",
+      "ru": "Что значит «pungă»?",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Nu știu.",
+      "ru": "Не знаю.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Aveți card de fidelitate?",
+      "ru": "У вас есть карта лояльности?",
+      "note": "На «вы», на слух",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Nu am.",
+      "ru": "У меня нет.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Doriți o pungă?",
+      "ru": "Вам пакет?",
+      "note": "На «вы», на слух",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Da, una, vă rog.",
+      "ru": "Да, один, пожалуйста.",
+      "note": "На «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Nu, mulțumesc.",
+      "ru": "Нет, спасибо.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Plătesc cu cardul.",
+      "ru": "Плачу картой.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Doriți bonul?",
+      "ru": "Вам чек?",
+      "note": "На «вы», на слух",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "O zi bună!",
+      "ru": "Хорошего дня!",
+      "note": "Нейтрально, на слух",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Mulțumesc, la fel!",
+      "ru": "Спасибо, и вам!",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Cât costă?",
+      "ru": "Сколько стоит?",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Cât face?",
+      "ru": "Сколько с меня?",
+      "note": "разг., об итоге",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Un leu.",
+      "ru": "Один лей.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Doi lei.",
+      "ru": "Два лея.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Doi lei cincizeci.",
+      "ru": "Два лея пятьдесят баней.",
+      "note": "разг., на слух",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Costă zece lei.",
+      "ru": "Стоит десять леев.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Unsprezece lei.",
+      "ru": "Одиннадцать леев.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Doisprezece lei.",
+      "ru": "Двенадцать леев.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Douăzeci de lei.",
+      "ru": "Двадцать леев.",
+      "note": "Нейтрально",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Două pungi, vă rog.",
+      "ru": "Два пакета, пожалуйста.",
+      "note": "На «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Am o comandă pentru dumneavoastră.",
+      "ru": "У меня для вас заказ.",
+      "note": "На «вы», на слух.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Sunt jos, la interfon.",
+      "ru": "Я внизу, у домофона.",
+      "note": "Нейтрально, на слух.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "La ce apartament?",
+      "ru": "В какую квартиру?",
+      "note": "Нейтрально, на слух.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Apartamentul zece, etajul doi.",
+      "ru": "Квартира десять, второй этаж.",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Vă deschid.",
+      "ru": "Открываю вам.",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Cobor acum.",
+      "ru": "Сейчас спущусь.",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Lăsați coletul la ușă, vă rog.",
+      "ru": "Оставьте посылку у двери, пожалуйста.",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Am plătit deja.",
+      "ru": "Я уже заплатил.",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Mă cheamă Ana.",
+      "ru": "Меня зовут Ана.",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Cum vă numiți?",
+      "ru": "Как вас зовут?",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Îmi pare bine!",
+      "ru": "Приятно познакомиться!",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Sunt vecinul nou.",
+      "ru": "Я новый сосед.",
+      "note": "Нейтрально, говорит мужчина.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Sunt vecina nouă.",
+      "ru": "Я новая соседка.",
+      "note": "Нейтрально, говорит женщина.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Locuiesc la etajul cinci.",
+      "ru": "Я живу на пятом этаже.",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Ce mai faceți?",
+      "ru": "Как у вас дела?",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Bine, mulțumesc. Dumneavoastră?",
+      "ru": "Хорошо, спасибо. А у вас?",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "O seară bună!",
+      "ru": "Хорошего вечера!",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Unde e stația de autobuz?",
+      "ru": "Где автобусная остановка?",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Unde e metroul?",
+      "ru": "Где метро?",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Autobuzul ăsta merge la gară?",
+      "ru": "Этот автобус идёт к вокзалу?",
+      "note": "Разговорная речь.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "La ce stație cobor?",
+      "ru": "На какой остановке мне выходить?",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Opriți aici, vă rog.",
+      "ru": "Остановитесь здесь, пожалуйста.",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Mă lăsați la intrare?",
+      "ru": "Высадите меня у входа?",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Cât durează?",
+      "ru": "Сколько времени займёт поездка?",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "E aglomerat.",
+      "ru": "На дороге много машин.",
+      "note": "Нейтрально, на слух, в машине.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Întârzii zece minute.",
+      "ru": "Опоздаю на десять минут.",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "O cafea, vă rog.",
+      "ru": "Кофе, пожалуйста.",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Un ceai, vă rog.",
+      "ru": "Чай, пожалуйста.",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "O apă plată, vă rog.",
+      "ru": "Воду без газа, пожалуйста.",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "O apă cu gaz, vă rog.",
+      "ru": "Воду с газом, пожалуйста.",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Pentru aici sau la pachet?",
+      "ru": "Здесь или с собой?",
+      "note": "Нейтрально, на слух.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "La pachet, vă rog.",
+      "ru": "С собой, пожалуйста.",
+      "note": "На «вы».",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Mai doriți ceva?",
+      "ru": "Ещё что-нибудь?",
+      "note": "На «вы», на слух.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Atât, mulțumesc.",
+      "ru": "Это всё, спасибо.",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Pot să plătesc cu cardul?",
+      "ru": "Можно заплатить картой?",
+      "note": "Нейтрально.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Nota, vă rog.",
+      "ru": "Счёт, пожалуйста.",
+      "note": "На «вы», за столиком.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Cât e ceasul?",
+      "ru": "Который час?",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "E ora trei.",
+      "ru": "Сейчас три часа.",
+      "note": "нейтр., слух",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "E trei și jumătate.",
+      "ru": "Сейчас половина четвёртого.",
+      "note": "нейтр., слух",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "La ce oră?",
+      "ru": "Во сколько?",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Sunt liber sâmbătă.",
+      "ru": "Я свободен в субботу.",
+      "note": "нейтр., говорит мужчина",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Sunt liberă sâmbătă.",
+      "ru": "Я свободна в субботу.",
+      "note": "нейтр., говорит женщина",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Azi sau mâine?",
+      "ru": "Сегодня или завтра?",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Ne vedem mâine la zece.",
+      "ru": "Увидимся завтра в десять.",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Pe curând!",
+      "ru": "До скорого!",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Pe mâine!",
+      "ru": "До завтра!",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Am nevoie de ceva pentru răceală.",
+      "ru": "Мне нужно что-нибудь от простуды.",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "De câte ori pe zi?",
+      "ru": "Сколько раз в день?",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Înainte sau după masă?",
+      "ru": "До или после еды?",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Aveți ceva fără rețetă?",
+      "ru": "У вас есть что-нибудь без рецепта?",
+      "note": "на «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Mă simt bine.",
+      "ru": "Я хорошо себя чувствую.",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Mă simt rău.",
+      "ru": "Мне плохо.",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Unde se plătește întreținerea?",
+      "ru": "Где оплатить содержание дома и коммунальные услуги?",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Trebuie să dau indexul la apă.",
+      "ru": "Мне нужно передать показания счётчика воды.",
+      "note": "разг.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Liftul nu merge.",
+      "ru": "Лифт не работает.",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Nu avem apă caldă.",
+      "ru": "У нас нет горячей воды.",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Am pierdut cheile.",
+      "ru": "Я потерял(а) ключи.",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Trebuie să sun la administrație?",
+      "ru": "Мне нужно позвонить в домоуправление?",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Când vine administratorul?",
+      "ru": "Когда придёт администратор дома?",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Pe avizier scrie că liftul nu merge.",
+      "ru": "На доске объявлений написано, что лифт не работает.",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Vă mulțumesc pentru ajutor.",
+      "ru": "Спасибо вам за помощь.",
+      "note": "на «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Alo?",
+      "ru": "Алло?",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Cu cine vorbesc?",
+      "ru": "С кем я говорю?",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Nu vă aud bine.",
+      "ru": "Я вас плохо слышу.",
+      "note": "на «вы», отрицание",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Îmi puteți scrie un mesaj?",
+      "ru": "Можете написать мне сообщение?",
+      "note": "на «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Am primit mesajul.",
+      "ru": "Я получил(а) сообщение.",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Mulțumesc, o zi bună!",
+      "ru": "Спасибо, хорошего дня!",
+      "note": "нейтр.",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Vă sun eu în cinci minute.",
+      "ru": "Я вам перезвоню через пять минут.",
+      "note": "на «вы», в ответ на звонок",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
+      "word": "Pe WhatsApp, vă rog.",
+      "ru": "В WhatsApp, пожалуйста.",
+      "note": "на «вы»",
+      "source": "content/lexicon/phrases/A0.json"
+    },
+    {
       "word": "Aveți acest tricou în mărimea M?",
       "ru": "У вас есть эта футболка размера M?",
       "note": "",
@@ -172121,12 +173568,6 @@
       "source": "content/life-A1.json"
     },
     {
-      "word": "Cum vă numiți?",
-      "ru": "Как вас зовут?",
-      "note": "",
-      "source": "content/life-A1.json"
-    },
-    {
       "word": "Dumneavoastră sunteți vecina?",
       "ru": "Вы соседка?",
       "note": "",
@@ -172355,12 +173796,6 @@
       "source": "content/life-A1.json"
     },
     {
-      "word": "Bună ziua!",
-      "ru": "Добрый день!",
-      "note": "",
-      "source": "content/life-A1.json"
-    },
-    {
       "word": "Vreau un abonament.",
       "ru": "Я хочу абонемент.",
       "note": "",
@@ -172489,12 +173924,6 @@
     {
       "word": "Mai încet, vă rog.",
       "ru": "Помедленнее, пожалуйста.",
-      "note": "",
-      "source": "content/life-A1.json"
-    },
-    {
-      "word": "Mulțumesc!",
-      "ru": "Спасибо!",
       "note": "",
       "source": "content/life-A1.json"
     },
