@@ -1,0 +1,91 @@
+export const audioRoot = "/audio/v1";
+export const audioMime = "audio/ogg";
+export type Pace = "normal" | "slow" | "brisk";
+export type CourseCue = { text: string; pace?: Pace };
+
+// Сборщик сверяет проекцию со всеми listening-cues. В клиент не попадает каталог сценариев.
+const paragraphDialogs = new Set(["G.B2.34.main", "G.B2.34.transfer", "G.B2.35.transfer", "G.B2.37.transfer"]);
+
+export function studioCues(key: string, script: string, pace: Pace = "normal"): CourseCue[] {
+  const lines = script.trim().split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  if (key.startsWith("G.A0.01.") && lines.length === 1) {
+    return lines[0].split(/(?<=[.!?])\s+(?=(?:Ana|Dan|Paul|Irina):\s)/)
+      .map(line => ({ text: line.replace(/^\p{Lu}[\p{L}-]*:\s*/u, ""), pace }));
+  }
+  const label = /^\p{Lu}[\p{L}-]*:\s*/u;
+  if (lines.length > 1 && lines.every(line => label.test(line))) {
+    return lines.map(line => ({ text: line.replace(label, ""), pace }));
+  }
+  return (paragraphDialogs.has(key) ? lines : [script.trim()]).map(text => ({ text, pace }));
+}
+
+export type VoiceProfile = {
+  provider: string;
+  modelVersion: string;
+  voice: string;
+  styleVersion: string;
+  synthesisRate: number;
+  format: string;
+  encoderVersion: string;
+};
+
+export type ReadyClip = {
+  key: string;
+  voice: string;
+  bytes: number;
+  fileSha256: string;
+  durationMs: number;
+};
+
+export function normalizeSpeech(text: string) {
+  return text.normalize("NFC").replace(/\s+/gu, " ").trim();
+}
+
+// Ошибки и разметка ударения в старых упражнениях не служат образцом речи.
+const silent = new Set([
+  "Mariaesteaici", "tara", "mar", "doi pom", "Ea este douăzeci de ani.",
+  "Radu alege un cadou pentru Radu.", "Actorul îi spune lui că e gata.",
+  "CA", "FEA", "MA", "REȘTI", "BU", "MESC", "NI", "ICI", "fea",
+]);
+
+export function courseSpeech(text: string) {
+  const value = normalizeSpeech(text);
+  if (!/[a-zăâîșț]/iu.test(value) || silent.has(value)) return;
+  if (/[^a-zăâîșț0-9 .,!?;:„“”"'’«»%–—‑‐…-]/iu.test(value)) return;
+  if (/\.{3}|…(?![”»])|[,:;]$|(?:^| )\d+\.\s/u.test(value)) return;
+  if (/(?:^|[ -])[A-ZĂÂÎȘȚ]{2,}-|-[A-ZĂÂÎȘȚ]{2,}|^A-ce-le$/u.test(value)) return;
+  return value;
+}
+
+export function paceRate(pace: Pace = "normal") {
+  return { slow: 0.8, normal: 1, brisk: 1.1 }[pace];
+}
+
+// Фиксированный порядок полей одинаков при пересборке и при генерации.
+export function clipIdentity(text: string, profile: VoiceProfile, pace: Pace = "normal") {
+  return JSON.stringify([
+    1, "ro-RO", normalizeSpeech(text), profile.provider, profile.modelVersion,
+    profile.voice, profile.styleVersion, pace, profile.synthesisRate,
+    profile.format, profile.encoderVersion,
+  ]);
+}
+
+export function isDigest(value: unknown): value is string {
+  return typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+}
+
+export function clipUrl(key: string) {
+  if (!isDigest(key)) throw new Error("Неверный ключ аудио");
+  return audioRoot + "/" + key.slice(0, 2) + "/" + key + ".ogg";
+}
+
+export function lookupKey(textHash: string, pace: Pace = "normal") {
+  return textHash + "." + pace;
+}
+
+export function isReadyClip(clip: Partial<ReadyClip> | undefined): clip is ReadyClip {
+  return !!clip && isDigest(clip.key) && isDigest(clip.fileSha256)
+    && typeof clip.voice === "string" && !!clip.voice.trim()
+    && Number.isSafeInteger(clip.bytes) && clip.bytes! > 0 && clip.bytes! <= 25 * 1024 ** 2
+    && Number.isSafeInteger(clip.durationMs) && clip.durationMs! > 0;
+}

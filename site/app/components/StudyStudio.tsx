@@ -1,6 +1,8 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import {Mic,Play,Square} from 'lucide-react';
+import {studioCues, type CourseCue} from '../../lib/course/audio-manifest.ts';
+import {isRomanian, playCourseAudio, preferVoice, selectVoice} from '../../lib/course/audio-playback.ts';
 import {deepChapters,deepChapterMap,deepSources} from '../../lib/course/deep';
 import {listeningAnswerKey,listeningFormatHint} from '../../lib/course/listening-answers';
 import {gradeDeepAnswer,listeningReceiptSummary,studyIssueCategories} from '../../lib/course/deep-engine';
@@ -17,17 +19,86 @@ import {speakingTurn} from '../../lib/course/speaking-turn';
 import {RomanianText} from './RomanianText';
 import '../written-workshop.css';
 
-export function RomanianAudio({text,onPlay,onComplete,disabled=false}:{text:string;onPlay?:()=>boolean|void;onComplete?:()=>void;disabled?:boolean}){
- const [voices,setVoices]=useState<SpeechSynthesisVoice[]>([]);const [voiceURI,setVoiceURI]=useState('');const [rate,setRate]=useState(1);const [playing,setPlaying]=useState(false);const [error,setError]=useState('');const sequence=useRef(0);
- // eslint-disable-next-line react-hooks/set-state-in-effect -- Read browser voice availability and report missing support after hydration.
- useEffect(()=>{if(!('speechSynthesis' in window)){setError('В этом браузере нет синтеза речи. Открой аудиоматериалы по ссылкам ниже.');return}const update=()=>setVoices(window.speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('ro')));update();window.speechSynthesis.addEventListener('voiceschanged',update);return()=>{window.speechSynthesis.removeEventListener('voiceschanged',update);sequence.current+=1;window.speechSynthesis.cancel()}},[]);
- const stop=()=>{sequence.current++;window.speechSynthesis?.cancel();setPlaying(false)};
- // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset the controls when the text change cancels browser playback.
- useEffect(()=>{if('speechSynthesis' in window){sequence.current++;window.speechSynthesis.cancel();setPlaying(false)}},[text]);
- const play=()=>{const voice=voices.find(v=>v.voiceURI===voiceURI)??voices[0];if(!voice){setError('Румынский голос ещё не доступен. Установи голос ro-RO в системе или используй записи носителей ниже.');return}stop();setError('');if(onPlay?.()===false)return;setPlaying(true);const token=++sequence.current;const sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)??[text];let n=0;const next=()=>{if(token!==sequence.current)return;if(n>=sentences.length){setPlaying(false);onComplete?.();return}const u=new SpeechSynthesisUtterance(sentences[n++]);u.voice=voice;u.lang='ro-RO';u.rate=rate;u.onend=next;u.onerror=e=>{if(token!==sequence.current)return;setPlaying(false);if(e.error!=='interrupted'&&e.error!=='canceled')setError('Не удалось воспроизвести этот голос. Попробуй другой или открой внешний ресурс.')};window.speechSynthesis.speak(u)};next()};
- return <div className="deep-audio"><div className="deep-audio-controls"><button className="button green" disabled={disabled||!voices.length||playing} onClick={play}><Play size={18}/>Прослушать</button><button className="button outline" disabled={!playing} onClick={stop}><Square size={16}/>Остановить</button><label>Темп<select aria-label="Темп озвучки" value={rate} disabled={playing} onChange={e=>setRate(Number(e.target.value))}><option value="0.8">0,8×</option><option value="1">1×</option><option value="1.1">1,1×</option></select></label></div><label className="deep-voice-select">Румынский голос<select value={voiceURI||voices[0]?.voiceURI||''} disabled={playing||!voices.length} onChange={e=>setVoiceURI(e.target.value)}>{!voices.length?<option value="">Румынский голос не найден</option>:voices.map(v=><option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}</select></label><p className="fine-print">Синтетическая учебная озвучка средствами браузера. Голоса зависят от устройства; этот режим не заменяет понимание естественной речи.</p>{!voices.length&&!error&&<p className="deep-notice">Румынский голос не найден. Добавь голос ro-RO в настройках речи устройства или открой аудиоматериалы носителей ниже.</p>}{error&&<p role="alert" className="error-text">{error}</p>}</div>
-}
+type RomanianAudioProps = {
+  text: string;
+  cues?: CourseCue[];
+  onPlay?: () => boolean | void;
+  onComplete?: () => void;
+  disabled?: boolean;
+};
 
+export function RomanianAudio({text, cues, onPlay, onComplete, disabled = false}: RomanianAudioProps) {
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [voiceURI, setVoiceURI] = useState("");
+  const [rate, setRate] = useState(1);
+  const [playing, setPlaying] = useState(false);
+  const [source, setSource] = useState("");
+  const [failure, setFailure] = useState<{message: string; index: number}>();
+  const stop = useRef<() => void>(undefined);
+
+  useEffect(() => {
+    const synth = window.speechSynthesis;
+    if (!synth) return;
+    const update = () => {
+      const available = synth.getVoices().filter(isRomanian);
+      setVoices(available);
+      setVoiceURI(selectVoice(available)?.voiceURI ?? "");
+    };
+    update();
+    synth.addEventListener("voiceschanged", update);
+    return () => synth.removeEventListener("voiceschanged", update);
+  }, []);
+
+  useEffect(() => () => {
+    stop.current?.();
+    setSource("");
+    setFailure(undefined);
+  }, [text]);
+
+  function play(from = 0) {
+    setFailure(undefined);
+    setSource("");
+    setPlaying(true);
+    stop.current = playCourseAudio({
+      cues: cues ?? [{ text }],
+      rate,
+      from,
+      onPlay,
+      onComplete,
+      onSource: setSource,
+      onStop: () => setPlaying(false),
+      onFallback: (message, index) => setFailure({message, index}),
+    });
+  }
+
+  return <div className="deep-audio">
+    <div className="deep-audio-controls">
+      <button type="button" className="button green" disabled={disabled || playing} onClick={() => play()}>
+        <Play size={18}/>Прослушать
+      </button>
+      {failure && failure.index > 0 && <button type="button" className="button outline"
+        disabled={disabled || playing} onClick={() => play(failure.index)}>Повторить реплику</button>}
+      <button type="button" className="button outline" disabled={!playing} onClick={() => stop.current?.()}>
+        <Square size={16}/>Остановить
+      </button>
+      <label>Темп<select aria-label="Темп озвучки" value={rate} disabled={playing}
+        onChange={e => setRate(Number(e.target.value))}>
+        <option value="0.75">0,75×</option><option value="0.8">0,8×</option>
+        <option value="1">1×</option><option value="1.1">1,1×</option>
+      </select></label>
+    </div>
+    <label className="deep-voice-select">Румынский голос<select value={voiceURI}
+      disabled={playing || !voices.length} onChange={e => {
+        preferVoice(e.target.value);
+        setVoiceURI(e.target.value);
+      }}>
+      {!voices.length ? <option value="">В браузере нет румынского голоса</option>
+        : voices.map(v => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}
+    </select></label>
+    <p className="fine-print" role="status">{source || "Сначала проверим запись курса. Если её нет, используем голос браузера."}</p>
+    {failure && <p role="alert" className="error-text">{failure.message}</p>}
+  </div>
+}
 export function NativeListeningResources({level}:{level:string}){const ids=level==='A0'||level==='A1'||level==='A2'?['myro','ubb-a1a2']:level==='B1'?['ubb-b1','roexam']:['ubb-b2','roexam'];return <section className="deep-external"><h2>Записи носителей</h2><p>Добавляй естественную речь к тренировке. Материалы открываются на сайтах авторов; условия доступа и использования указаны там.</p><div className="deep-resource-list">{ids.map(id=><a key={id} href={deepSources[id].url} target="_blank" rel="noopener noreferrer"><strong>{deepSources[id].title} ↗</strong><span>{deepSources[id].use}</span></a>)}</div>{level==='B2'&&<details className="deep-related"><summary>Послушать официальный образец RoExam</summary><p>Запись носителей с сайта RoExam. Вопросы, расшифровка и ключ доступны в официальном образце по ссылке выше. Если плеер недоступен, открой страницу источника.</p><audio controls preload="none" src="https://roexam.com/wp-content/uploads/2022/12/modelB2.mp3" aria-label="Официальный аудиообразец RoExam B2"/><p className="fine-print">Аудиофайл воспроизводится с сервера автора. После разбора этот образец становится знакомым учебным материалом.</p></details>}<p className="fine-print">Порядок работы: первое прослушивание без текста → краткий пересказ → повтор → сверка с расшифровкой или ключом → новое аудио.</p></section>}
 
 export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Learning;navigate:Navigate}){
@@ -52,7 +123,7 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
  const staged = questions[0]?.focus === 'gist';
  const firstPass = staged && !details;
  const visible = firstPass ? questions.slice(0, 1) : questions;
- const spoken = staged ? script.replace(/^\p{Lu}[\p{L}-]+:\s*/gmu, '') : script;
+ const cues = studioCues(chapter.id + '.' + scenario, script, main ? chapter.listening.pace : chapter.listening.transferPace);
  const ready = (!firstPass || played || transcript) && visible.every((_, i) => answers[i]?.trim() && answers[i].length <= 1000);
  const summary = receiptId ? listeningReceiptSummary(learning.snapshot.study, receiptId) : null;
  const openTranscript = async () => {
@@ -103,7 +174,7 @@ export function ListeningStudio({id,learning,navigate}:{id?:string;learning:Lear
    </label>
    <p className="fine-print">Заметки не отправляются и исчезнут при смене задания.</p>
   </>}
-  <RomanianAudio key={scenario} text={spoken} onComplete={()=>setAttempt(a =>
+  <RomanianAudio key={chapter.id + scenario} text={cues.map(cue => cue.text).join('\n')} cues={cues} onComplete={()=>setAttempt(a =>
    a.id === id && a.scenario === scenario ? {...a, played:true} : a)}/>
   {results && <button className="button outline" onClick={()=>setAttempt(freshAttempt(scenario))}>Попробовать ещё раз</button>}
   <div className="deep-transcript">
