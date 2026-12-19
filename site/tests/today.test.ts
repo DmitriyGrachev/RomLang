@@ -17,6 +17,7 @@ import { dueStudyChapters } from '../lib/course/daily-study.ts';
 import { exerciseMap, practiceExerciseMap } from '../lib/course/data.ts';
 import { deepChapterMap, deepChapters } from '../lib/course/deep.ts';
 import { DEEP_VERSION } from '../lib/course/deep-grading.ts';
+import { isOptionalChapter } from '../lib/course/learner-path.ts';
 import { GRADING_RULES } from '../lib/course/grading-rules.ts';
 import type { StudyEvidence } from '../lib/course/deep-types.ts';
 import { endingCardMap } from '../lib/course/ending-practice.ts';
@@ -29,7 +30,7 @@ import {
   startStudySession, studySessionStep, studySessionStorageKey,
 } from '../lib/course/study-session.ts';
 import type { Snapshot } from '../lib/course/types.ts';
-import { loadTodayContent, loadVocabulary, subscribeTodayContent, vocabularySourceIds, type TodayLoadResult } from '../lib/course/view-data/today-content.ts';
+import { requiredProjection, loadTodayContent, loadVocabulary, subscribeTodayContent, vocabularySourceIds, type TodayLoadResult } from '../lib/course/view-data/today-content.ts';
 import { legacyReviewCatalog, reviewQueueData, todayReviewSummary } from '../lib/course/view-data/review.ts';
 import { legacySource } from '../lib/course/review-queue.ts';
 import { todayViewData } from '../lib/course/view-data/today.ts';
@@ -46,8 +47,9 @@ const directory = mkdtempSync(join(tmpdir(), 'romlang-today-'));
 after(() => rmSync(directory, { recursive: true, force: true }));
 const { bundlePaths } = buildContentBundles(directory);
 const index = JSON.parse(readFileSync(join(directory, 'index.json'), 'utf8')) as ContentIndex;
-const projection = JSON.parse(readFileSync(join(directory, bundlePaths['today.json']), 'utf8')) as TodayProjection;
-const first = projection.chapters[0];
+const fullProjection = JSON.parse(readFileSync(join(directory, bundlePaths['today.json']), 'utf8')) as TodayProjection;
+const projection = requiredProjection(fullProjection);
+const first = projection.chapters.toSorted((a, b) => a.order - b.order)[0];
 const studyChapter = projection.chapters.find(chapter => chapter.id === 'G.A1.03')!;
 const today = '2026-11-30T22:00:00Z';
 const beforeToday = '2026-11-30T21:59:59Z';
@@ -110,7 +112,12 @@ test('the first lesson has one start action and the loading shell renders with s
   assert.equal(data.firstLesson, true);
   assert.deepEqual(data.next?.destination, { page: 'learn', id: first.id });
   assert.match(render(data), /Начните с первого урока/);
-  assert.equal((render(data).match(/<button/g) ?? []).length, 1);
+  const html = render(data);
+  assert.match(html, /Послушать «Bună ziua!»/);
+  assert.match(html, /Добрый день!/);
+  assert.match(html, /href="\?page=diagnostic">Уже учил румынский/);
+  assert.match(html, /href="\?page=reference">Карта румынского/);
+  assert.equal((html.match(/data-variant="go"/g) ?? []).length, 1);
   const learning = { snapshot: emptySnapshot(), accountScope: null, status: 'saved' } as Learning;
   const shell = renderToString(createElement(TodayPage, { learning, navigate() {}, sessionMemory: new ActiveStudySession() }));
   assert.match(shell, /Загружаем план на сегодня/);
@@ -240,17 +247,20 @@ test('guest memory and current-account memory take precedence, and invalid stora
   assert.equal(sessionMemory.read(), guest);
 });
 
-test('completed practice opens control as an optional extra after the daily target', () => {
+test('completed practice opens control separately after the daily target', () => {
   const practice = first.exercises.filter(item => item.mode === 'practice').map(item => studyAttempt(first, item));
   const snapshot = { ...emptySnapshot(), study: practice };
   const control = view(snapshot);
   assert.deepEqual(control.next?.destination, { page: 'deep-practice', id: first.id + '~control' });
   assert.equal(control.next?.example, undefined);
   assert.equal(control.next?.goal, 'Проверь себя самостоятельно');
-  assert.match(control.next?.title ?? '', /^Проверка главы A0/);
-  assert.equal(control.next?.optional, true);
-  assert.equal(control.done, true);
-  assert.ok(control.plan.every(item => item.done));
+  assert.match(control.next?.title ?? '', /^Проверка главы/);
+  assert.equal(control.next?.optional, false);
+  assert.equal(control.done, false);
+  assert.equal(control.practiced, 1);
+  assert.equal(control.independent, 0);
+  assert.equal(control.minutesRemaining, 2);
+  assert.match(render(control), /Дневная порция выполнена/);
   assert.equal((render(control).match(/data-variant="go"/g) ?? []).length, 1);
   assert.match(render(control), /aria-keyshortcuts="Enter"[^>]*>(?:<[^>]*>|[^<])*?Проверить себя/);
 });
@@ -306,7 +316,7 @@ test('due chapter checks follow scheduler order and remove their rules from the 
 });
 
 test('Today keeps rules for the other mode of a due chapter check', () => {
-  const chapter = projection.chapters.find(chapter => chapter.id === 'G.A0.01')!;
+  const chapter = studyChapter;
   const practice = chapter.exercises.find(item => item.objectiveId === chapter.objectives[0].id && item.mode === 'practice')!;
   const control = chapter.exercises.find(item => item.objectiveId === chapter.objectives[1].id && item.mode === 'control')!;
   const attemptedAt = new Date(+now - 3 * 86_400_000).toISOString();
@@ -317,15 +327,15 @@ test('Today keeps rules for the other mode of a due chapter check', () => {
   const snapshot = request(study).snapshot;
   const queue = reviewQueueData({ index, projection, chapters: deepChapterMap, snapshot, now: +now });
   assert.deepEqual(new Set(queue.dueItems.map(item => item.route)), new Set([
-    'G.A0.01~control~G.A0.01.o1', 'G.A0.01~retention~G.A0.01.o2',
+    'G.A1.03~control~G.A1.03.o1', 'G.A1.03~retention~G.A1.03.o2',
   ]));
 
   const { plan } = view(snapshot);
-  assert.deepEqual(plan.filter(item => item.destination.page === 'deep-practice').map(item => item.destination.id), ['G.A0.01~control~G.A0.01.o1']);
+  assert.deepEqual(plan.filter(item => item.destination.page === 'deep-practice').map(item => item.destination.id), ['G.A1.03~control~G.A1.03.o1']);
   assert.equal(plan.find(item => item.destination.page === 'review')?.detail, '1 правило');
 });
 
-test('the B2 count and label require delayed confirmation of all objectives', () => {
+test('the consolidated chapter count and label require delayed confirmation of all objectives', () => {
   const controls = first.exercises.filter(item => item.mode === 'control').map(item =>
     studyAttempt(first, item, '2026-11-27T22:00:00Z'));
   const delayed = first.objectives.map(objective => studyAttempt(first,
@@ -338,12 +348,14 @@ test('the B2 count and label require delayed confirmation of all objectives', ()
     const data = view({ ...emptySnapshot(), study: [...study] });
     assert.equal(completedChapterCount(projection.chapters, study, now), expected);
     assert.equal(data.completed, expected);
-    assert.match(render(data).replaceAll('<!-- -->', ''), new RegExp(`Формы закреплены в <strong[^>]*>${expected} из ${deepChapters.length}</strong> глав`));
+    assert.equal(data.independent, study.length ? 1 : 0);
+    assert.equal(data.practiced, 0);
+    assert.match(render(data), new RegExp(`Закреплено глав <strong>${expected}</strong>`));
   }
 });
 
-function retainedStudy(): StudyEvidence[] {
-  return projection.chapters.flatMap(chapter => chapter.objectives.flatMap(objective =>
+function retainedStudy(catalog = projection): StudyEvidence[] {
+  return catalog.chapters.flatMap(chapter => chapter.objectives.flatMap(objective =>
     (['control', 'control', 'retention'] as const).map((mode, i) => ({
       ...visit(chapter, `2026-11-${24 + i}T10:00:00Z`), id: objective.id + '.' + i, action: 'attempt',
       status: 'correct', novel: true, mode, exerciseId: objective.id + '.e' + i,
@@ -399,7 +411,7 @@ test('replaying a saved portion preserves historical grades and counts a duplica
 });
 
 test('a completed chapter only closes the day when the portion is complete', () => {
-  for (const count of [1, deepChapters.length - 1, deepChapters.length]) {
+  for (const count of [1, projection.chapters.length - 1, projection.chapters.length]) {
     const ids = new Set(projection.chapters.slice(0, count).map(chapter => chapter.id));
     const study = retainedStudy().filter(event => ids.has(event.chapterId) && !event.id.endsWith('.1'))
       .map(event => ({ ...event, at: event.mode === 'retention' ? '2026-01-02T10:00:00Z' : '2026-01-01T10:00:00Z' }));
@@ -408,12 +420,12 @@ test('a completed chapter only closes the day when the portion is complete', () 
     const data = view(snapshot, new Date('2026-01-02T11:00:00Z'));
     assert.equal(data.completed, count);
     assert.equal(data.done, count > 1);
-    assert.equal(data.allRetained, count === deepChapters.length);
+    assert.equal(data.allRetained, count === projection.chapters.length);
     assert.equal(data.minutesRemaining === 0, count > 1);
     assert.equal(data.plan.every(item => item.done), count > 1);
     if (count === 1) assert.ok(data.plan.some(item => item.title === 'Формы закреплены'));
-    assert.equal(render(data).includes('Формы всех глав закреплены'), count === deepChapters.length);
-    if (count < deepChapters.length) {
+    assert.equal(render(data).includes('Формы всех глав закреплены'), count === projection.chapters.length);
+    if (count < projection.chapters.length) {
       assert.equal(data.next?.optional, count > 1);
       assert.equal(view(snapshot, new Date('2026-01-03T11:00:00Z')).done, false);
     }
@@ -428,7 +440,7 @@ test('P2-6: the last delayed check of a chapter counts as one of fifteen activit
     const items = first.exercises.filter(item => item.objectiveId === goal.id);
     snapshot.study.push(
       studyAttempt(first, items.find(item => item.mode === 'control')!, '2026-01-01T10:00:00Z'),
-      studyAttempt(first, items.find(item => item.mode === 'retention')!, `2026-01-0${i === 2 ? 3 : 2}T10:00:00Z`),
+      studyAttempt(first, items.find(item => item.mode === 'retention')!, `2026-01-0${i === first.objectives.length - 1 ? 3 : 2}T10:00:00Z`),
     );
   }
   const data = view(snapshot, new Date('2026-01-03T11:00:00Z'));
@@ -440,7 +452,7 @@ test('P2-6: the last delayed check of a chapter counts as one of fifteen activit
 });
 
 test('a completed plan with an empty Review screen opens the practice hub', async () => {
-  const snapshot = { ...emptySnapshot(), study: retainedStudy() };
+  const snapshot = { ...emptySnapshot(), study: retainedStudy(fullProjection) };
   assert.equal(view(snapshot).done, false);
   snapshot.preferences.dailyTarget = 5;
   for (const id of Object.values(index.lessonExercises).flat().slice(0, 5)) snapshot.attempts[id] = [legacyAttempt(id)];
@@ -448,7 +460,7 @@ test('a completed plan with an empty Review screen opens the practice hub', asyn
     new Set(practiceExerciseMap.keys())), now);
   assert.deepEqual(sources, { due: [], errors: [], fresh: [] });
   const data = view(snapshot);
-  assert.equal(data.completed, deepChapters.length);
+  assert.equal(data.completed, projection.chapters.length);
   assert.equal(data.done, true);
   const { container, root, close } = todayRoot();
   const destinations: string[] = [];
@@ -727,7 +739,7 @@ test('finishing the last review keeps the earned minute and the remaining portio
   assert.equal(after.minutesDone, 1);
   assert.equal(after.minutes, 6);
   const html = render(after);
-  assert.match(html.replaceAll('<!-- -->', ''), /1\/6<\/strong> мин/);
+  assert.match(html, /Заданий выполнено <strong[^>]*>1<\/strong>/);
   assert.doesNotMatch(html, /1\/0|План на сегодня выполнен/);
 });
 
@@ -741,7 +753,7 @@ test('the goal includes earned work alongside the remaining plan', () => {
 
 test('opening Today loads zero chapters for a new learner and for a learner with views of every chapter', async () => {
   const history = projection.chapters.map(chapter => visit(chapter));
-  assert.equal(history.length, deepChapters.length);
+  assert.equal(history.length, deepChapters.filter(chapter => !isOptionalChapter(chapter.id)).length);
   for (const study of [[], history]) {
     const { client, chapterLoads } = fixture();
     const content = await loadTodayContent(request(study), client);
@@ -782,6 +794,89 @@ test('an old extra stays completed without crediting five minutes today', () => 
   assert.equal(data.extra?.minutes, 5);
   assert.equal(data.extra?.done, true);
   assert.equal(data.minutesDone, 0);
+});
+
+test('only independent corrections remove mistakes, and a new error reopens them', () => {
+  const chapter = projection.chapters.find(item => item.legacyLessonIds.length &&
+    item.exercises.filter(exercise => exercise.mode === 'practice').length >= 5)!;
+  const items = chapter.exercises.filter(item => item.mode === 'practice').slice(0, 3);
+  const study = items.map(item => ({ ...studyAttempt(chapter, item, beforeToday), status: 'spelling' as const }));
+  const corrections = items.map(item => studyAttempt(chapter, item));
+  const extra = (...events: StudyEvidence[]) => view(request([...study, ...events]).snapshot).extra?.title;
+  assert.equal(extra(...corrections.map(event => ({ ...event, assisted: true }))), 'Ещё практика по теме');
+  assert.notEqual(extra(...corrections), 'Ещё практика по теме');
+  assert.equal(extra(...corrections, ...study.map(event => ({ ...event, at: today }))), 'Ещё практика по теме');
+});
+
+test('correcting practice removes the extra but keeps a scheduled check exactly once', async t => {
+  t.mock.method(Date, 'now', () => +now);
+  const chapter = projection.chapters.find(item => item.legacyLessonIds.length &&
+    item.exercises.filter(exercise => exercise.mode === 'practice').length >= 5)!;
+  const items = chapter.exercises.filter(item => item.mode === 'practice').slice(0, 3);
+  const study = [
+    ...items.map(item => ({ ...studyAttempt(chapter, item, '2026-11-25T10:00:00Z'), status: 'incorrect' as const })),
+    ...items.map(item => studyAttempt(chapter, item, '2026-11-25T11:00:00Z')),
+  ];
+  const { client } = fixture();
+  const input = request(study);
+  const content = (await loadTodayContent(input, client))!;
+  const data = todayViewData({ content, snapshot: input.snapshot, now });
+  assert.notEqual(data.extra?.title, 'Ещё практика по теме');
+  assert.ok(content.review?.dueItems.some(item => item.kind === 'objective'));
+  assert.equal(data.plan.filter(item => item.destination.page === 'deep-practice').length, 1);
+  assert.equal(data.plan.some(item => item.destination.page === 'review'), false);
+});
+
+test('optional history, bookmark and saved round stay available outside Today', async () => {
+  const chapter = fullProjection.chapters.find(item => item.id === 'G.A0.01')!;
+  const source = chapter.id;
+  const study = chapter.exercises.filter(item => item.mode === 'practice').map(item =>
+    ({ ...studyAttempt(chapter, item), status: 'incorrect' as const }));
+  const round = startStudySession({ source, id: source + '~5', size: 5 }, [], accountScope,
+    { chapters: [deepChapterMap.get(source)!] })!;
+  const sessionMemory = new ActiveStudySession();
+  sessionMemory.remember(round);
+  const storage = {
+    getItem(key: string) {
+      return JSON.stringify(key === studySessionStorageKey(accountScope) ? round : {
+        chapterId: source, at: +now, section: 'textbook-a', layer: 'core', offset: 0, label: 'A0',
+      });
+    },
+    setItem() { assert.fail(); }, removeItem() { assert.fail(); },
+  };
+  const { client, chapterLoads } = fixture();
+  const snapshot = request(study).snapshot;
+  const content = (await loadTodayContent({ snapshot, accountScope, storage, sessionMemory }, client))!;
+  assert.equal(sessionMemory.read(), round);
+  assert.equal(content.savedSession, false);
+  assert.equal(content.bookmarked, false);
+  assert.equal(content.continuation?.chapter.id, first.id);
+  assert.equal(content.review?.dueItems.length, 0);
+  assert.equal(content.review?.nextDue, Infinity);
+  assert.deepEqual(chapterLoads(), []);
+  const data = todayViewData({ content, snapshot, now });
+  assert.equal(data.tasks, 0);
+  assert.equal(data.practiced, 0);
+  assert.equal(data.firstLesson, true);
+  assert.equal(data.date, '2026-12-01');
+  assert.equal(data.chapterTotal, projection.chapters.length);
+  const daily = { watermark: null, derived: { missionDone: {}, reports: [], streakBefore: 0,
+    daily: { [data.date]: { deep: [source + '|old', first.id + '|new'] } } } };
+  assert.equal(todayViewData({ content, snapshot, now, daily }).tasks, 1);
+});
+
+test('phrase count uses distinct confirmed Romanian responses in situation lessons', () => {
+  const chapter = { ...first, id: 'G.A0.09' };
+  const attempt = studyAttempt(chapter, first.exercises[0]);
+  const snapshot = request([visit(chapter), { ...attempt, canonical: 'Bună ziua!' },
+    { ...attempt, canonical: 'bună ziua' }, { ...attempt, canonical: 'Добрый день!' },
+    { ...attempt, canonical: 'Salut!', assisted: true }, { ...attempt, status: 'incorrect' },
+  ]).snapshot;
+  const data = todayViewData({ snapshot, now, content: {
+    index, projection: { ...projection, chapters: [chapter] }, continuation: undefined,
+    savedSession: false, bookmarked: false, example: undefined, review: null,
+  } });
+  assert.equal(data.phrases, 1);
 });
 
 test('the Academy extra matches unitEvidence for the projected required writing task', () => {
@@ -964,7 +1059,7 @@ test('the Air layout: greeting, hero ring, plan strip, constellation, altitude',
   assert.equal((html.match(/<span data-state="(done|current|pending)" style="flex-grow:/g) ?? []).length, data.plan.length);
   assert.match(html, /aria-label="Дни с практикой на этой неделе"/);
   assert.equal((html.match(/class="rl-today-star"/g) ?? []).length, 7);
-  assert.match(html.replaceAll('<!-- -->', ''), /Формы закреплены в <strong[^>]*>\d+ из \d+<\/strong> глав/);
+  assert.match(html, /Закреплено глав/);
   assert.match(html, /class="rl-today-meter" aria-hidden="true"/);
   assert.doesNotMatch(html, /Слова дня/, 'without vocabulary no chips are drawn');
 });
