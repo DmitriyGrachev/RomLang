@@ -55,6 +55,22 @@ test('Лимит JSX привязан к компоненту и полю вну
   assert.equal(compareTerms(second, first).added.length, 1);
 });
 
+test('У соседних самозакрывающихся элементов независимые лимиты aria-label', () => {
+  for (const tag of ['input', 'br', 'Field']) {
+    const scan = (first: string, second: string) => scanJsx(
+      `function A(){return <><${tag} aria-label="${first}"/><${tag} aria-label="${second}"/></>}`,
+    );
+    const before = scan('Генитив', 'Цена');
+    const after = scan('Цена', 'Генитив');
+    const { added, retained } = compareTerms(after, before);
+    assert.equal(added.length, 1, tag);
+    assert.ok(added[0].includes(`A.fragment[1].${tag}[2].@aria-label|term-066|`), added[0]);
+    assert.deepEqual(retained, {});
+    assert.deepEqual(Object.values(scan('Генитив', 'Генитив')), [1, 1]);
+  }
+  assert.deepEqual(scanJsx('<p>Сложное<br/>прошедшее</p>'), scanJsx('<p>Сложное прошедшее</p>'));
+});
+
 test('Испорченная копия главы, перенос, новые материалы и ужесточение', t => {
   const root = mkdtempSync(join(tmpdir(), 'romlang-terms-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));

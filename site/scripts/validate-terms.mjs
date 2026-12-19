@@ -52,12 +52,16 @@ export function scanModule(file, source, counts = {}) {
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest);
   const occurrences = new Map();
 
-  function scanJsx(node, path, id) {
-    const tag = node.openingElement?.tagName.getText(tree) ?? 'fragment';
+  function jsxField(path, tag) {
     const key = [...path, tag].join('.');
     const index = (occurrences.get(key) ?? 0) + 1;
     occurrences.set(key, index);
-    const field = [...path, tag + '[' + index + ']'];
+    return [...path, tag + '[' + index + ']'];
+  }
+
+  function scanJsx(node, path, id) {
+    const tag = node.openingElement?.tagName.getText(tree) ?? 'fragment';
+    const field = jsxField(path, tag);
     let text = '';
     function flush() {
       if (text.trim()) checkText(counts, [file, id, field.join('.')], text);
@@ -80,7 +84,7 @@ export function scanModule(file, source, counts = {}) {
           text += child.expression.text;
         } else if (ts.isJsxSelfClosingElement(child) && child.tagName.getText(tree) === 'br') {
           text += ' ';
-          visit(child.attributes, field, id);
+          visit(child, field, id);
         } else {
           flush();
           visit(child, field, id);
@@ -94,7 +98,7 @@ export function scanModule(file, source, counts = {}) {
   function visit(node, path, id) {
     if (ts.isJsxElement(node) || ts.isJsxFragment(node)) return scanJsx(node, path, id);
     if (ts.isJsxSelfClosingElement(node)) {
-      return visit(node.attributes, [...path, node.tagName.getText(tree)], id);
+      return visit(node.attributes, jsxField(path, node.tagName.getText(tree)), id);
     }
     if (ts.isJsxAttribute(node)) {
       const name = node.name.getText(tree);
