@@ -8,15 +8,16 @@ import {chapterCode, objectiveMarker} from '../../lib/course/exercise-visibility
 import {orderedOptions} from '../../lib/course/exercise-order';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Pause, RotateCcw, X} from 'lucide-react';
-import {deepChapterMap} from '../../lib/course/deep';
+import {deepChapterMap, deepChapters} from '../../lib/course/deep';
 import {chapterNeighbors} from '../../lib/course/deep-navigation';
 import {chapterLearningState} from '../../lib/course/study-navigation';
 import {gradeDeepAnswer} from '../../lib/course/deep-engine';
 import {
-  advanceStudySession, parseStudySessionRoute, readStoredStudySession, reconcileStudySession,
+  advanceStudySession, reconcileStudySession,
   recordStudySessionAttempt, selectStudyMistakes, startStudySession, studySessionReport,
   studySessionStep, studySessionStorageKey, studySessionPreparation,
 } from '../../lib/course/study-session';
+import {openStudySession, saveStoredStudySession} from '../../lib/course/study-session-core';
 import type {StudySessionAttempt, StudySessionSize, StudySessionState} from '../../lib/course/study-session';
 import type {ActiveStudySession} from '../../lib/course/active-study-session';
 import type {DeepChapter, StudyEvidence} from '../../lib/course/deep-types';
@@ -33,19 +34,30 @@ const sizes: StudySessionSize[] = [5, 10, 15];
 const kindLabels = {choice: 'Выбери вариант', gap: 'Восстанови форму', transform: 'Преобразуй пример', edit: 'Исправь запись', explain: 'Объясни своими словами'};
 
 function initializeRound(id: string | undefined, learning: Learning, memory:StudySessionState|null) {
-  let saved: StudySessionState | null = memory?.accountScope===learning.accountScope?memory:null;
+  let storage: Storage | null = null;
   let storageWarning = false;
   try {
-    if (typeof window !== 'undefined' && !saved && studySessionStorageKey(learning.accountScope)) saved = readStoredStudySession(window.sessionStorage, learning.accountScope, learning.snapshot.study);
+    if (typeof window !== 'undefined' && studySessionStorageKey(learning.accountScope)) storage = window.sessionStorage;
   } catch {storageWarning = true;}
-  const route = !id && saved ? saved.route : parseStudySessionRoute(id, learning.snapshot.study);
-  const resume = !!route && saved?.route.id === route.id;
   return {
-    route,
-    round: resume ? saved : route ? startStudySession(route, learning.snapshot.study, learning.accountScope) : null,
-    resumed: resume,
+    ...openStudySession(id, learning.snapshot.study, learning.accountScope, memory, storage, {chapters: deepChapters}),
     storageWarning,
   };
+}
+
+function sessionArchive(round: StudySessionState) {
+  const inputs = round.retiredInputs?.filter(input => input.draft || input.helped || input.hintOpen);
+  if (!inputs?.length) return null;
+  return <details className="session-prep-support">
+    <summary>Архив снятых заданий</summary>
+    <p>Эти задания больше не входят в практику. Твой ввод и отметки о помощи остались здесь.</p>
+    <ul>{inputs.map(input => <li key={input.exerciseId}>
+      {round.route.source === 'mistakes' && <strong>{deepChapterMap.get(input.chapterId)?.title} </strong>}
+      {input.pass === 'repair' ? 'Повтор' : 'Задание'}
+      {input.draft && <> — <span className="session-saved-answer">{input.draft}</span></>}
+      {(input.helped || input.hintOpen) && <small className="session-help-label">с помощью</small>}
+    </li>)}</ul>
+  </details>;
 }
 
 function feedbackTitle(result: StudySessionAttempt) {
@@ -111,7 +123,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const resultHeadingRef = useRef<HTMLHeadingElement>(null);
   const priorFocus = useRef('');
   const history = learning.snapshot.study;
-  const route = initial.route;
+  const route = round?.route ?? initial.route;
   const {accountScope, whenQueued} = learning;
   const guest = !accountScope;
   const guestNotice = guest ? <p className="session-guest-note" role="status">Черновик доступен до обновления страницы. Войди, чтобы сохранить результаты в аккаунте.</p> : null;
@@ -123,7 +135,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
     void whenQueued().then(durable => {
       if (!durable || roundRef.current !== value) return;
       try {
-        window.sessionStorage.setItem(key, JSON.stringify(value));
+        saveStoredStudySession(window.sessionStorage, value);
         setStorageWarning(false);
       } catch {setStorageWarning(true);}
     });
@@ -275,10 +287,12 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
   const startFresh = (size: StudySessionSize) => {
     if (!route) return;
     const target = `${route.source}~${size}`;
-    if (target !== route.id) {navigate('session', target); return;}
-    const next = startStudySession(route, history, learning.accountScope);
+    const next = startStudySession({source: route.source, size, id: target}, history, learning.accountScope);
     if (!next) {setNotice('Все ошибки из этой очереди уже разобраны. Можно продолжить свой маршрут.'); return;}
-    commit(next);
+    // Remember the explicit choice before navigation can resume the old size.
+    // A generic ~10 link may already be showing a parked ~5 or ~15 round at this URL.
+    commit(round?.retiredInputs ? {...next, retiredInputs: round.retiredInputs} : next);
+    if (target !== route.id && target !== id) {navigate('session', target); return;}
     setPrepared(false); setError(''); setNotice(''); setResumed(false); setRuleOpen(false);
   };
 
@@ -321,6 +335,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
         {chapter ? <h2 className="session-result-title" ref={resultHeadingRef} tabIndex={-1}>{report.answered ? 'Подход завершён' : 'Пока нет ответов'}</h2> : <h1 className="session-result-title" ref={resultHeadingRef} tabIndex={-1}>{report.answered ? 'Подход завершён' : 'Пока нет ответов'}</h1>}
         <p className="session-result-count">Выполнено <strong>{report.answered} из {report.total}</strong> заданий</p>
         {guestNotice}
+        {sessionArchive(round)}
         <dl className="session-result-grid">{metrics.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd><span>{metric.detail}</span></div>)}</dl>
         {(report.repaired > 0 || report.deferred > 0 || report.pending > 0) && <p className="session-result-repairs">{report.repaired > 0 && <span>Исправлено после разбора: <strong>{report.repaired}</strong>.</span>}{report.deferred > 0 && <span>Нужно повторить: <strong>{report.deferred}</strong>.</span>}{report.pending > 0 && <span>Объяснений для самопроверки: <strong>{report.pending}</strong>. Они не получают автоматической оценки.</span>}</p>}
         <p className="session-result-note">Это результат практики. Верные ответы без помощи и исправления сохраняются отдельно; освоение темы подтверждается самостоятельной проверкой и повторением через время.</p>
@@ -373,6 +388,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
       <div className="session-prep-body">
         <p className="session-eyebrow">{chapter.level} · короткий подход</p>
         <h2>{route.source === 'mistakes' ? 'Вернёмся к сложным примерам' : chapter.title}</h2>
+        {sessionArchive(round)}
         <p className="session-lead">{route.source === 'mistakes' ? 'Повторим ошибки из знакомых тем. После каждого ответа будет объяснение.' : 'Один пример за раз. Проверь ответ, прочитай объяснение и двигайся дальше.'} Правило и перевод можно открыть в любой момент.</p>
         {guestNotice}
         <section className="session-prep-goals"><h3>{route.source === 'mistakes' ? 'Темы подхода' : 'Что потренируем'}</h3>
@@ -382,7 +398,7 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
           {support.vocabulary.length > 0 && <dl>{support.vocabulary.map(word => <div key={word.ro}><dt lang="ro"><RomanianText text={word.ro} chapterId={chapter.id} onLookup={() => markHelp()} navigate={helpNavigate}/></dt><dd>{word.ru}</dd></div>)}</dl>}
           {support.example && <div className="session-prep-example"><strong lang="ro"><RomanianText text={support.example.ro} chapterId={chapter.id} onLookup={() => markHelp()} navigate={helpNavigate}/></strong><p>{support.example.ru}</p><p className="session-fine-print"><RomanianText text={support.example.why} chapterId={chapter.id} onLookup={() => markHelp()} navigate={helpNavigate}/></p></div>}
         </details>}
-        <div className="session-prep-start"><h3>Сколько заданий возьмём?</h3><div className="session-size-choice" role="group" aria-label="Количество заданий в подходе">{sizes.map(size => <button type="button" key={size} className={route.size === size ? 'selected' : ''} aria-pressed={route.size === size} onClick={() => {if (route.size !== size) navigate('session', `${route.source}~${size}`);}}>{size}<span>заданий</span></button>)}</div>
+        <div className="session-prep-start"><h3>Сколько заданий возьмём?</h3><div className="session-size-choice" role="group" aria-label="Количество заданий в подходе">{sizes.map(size => <button type="button" key={size} className={route.size === size ? 'selected' : ''} aria-pressed={route.size === size} onClick={() => {if (route.size !== size) startFresh(size);}}>{size}<span>заданий</span></button>)}</div>
           <p className="session-fine-print">{round.items.length < route.size ? `Сейчас доступно ${round.items.length} заданий. ` : ''}Каждый сложный пример вернётся ещё один раз после разбора.</p>
           <button className="button green" onClick={() => {setPrepared(true); setResumed(false); requestAnimationFrame(() => focusSessionHeading(taskHeadingRef.current));}}>Начать практику<ArrowRight size={18}/></button>
         </div>
@@ -410,7 +426,8 @@ function SessionWorkspace({id, learning, navigate, sessionMemory}: Props) {
       <div className="session-main">
         <div className="session-progress"><div className="session-progress-label"><span>{step.pass === 'repair' ? 'Повтор' : 'Задание'} {step.position} из {step.total}</span><span>{step.pass === 'repair' ? 'После разбора' : 'Практика с опорой'}</span></div><progress max={step.total} value={progress} aria-label={step.pass === 'repair' ? 'Прогресс повтора ошибок' : 'Прогресс практики'}/></div>
         {guestNotice}
-        {resumed && <p className="session-notice" role="status">Продолжаем с того же места. Твой ответ сохранён.</p>}
+        {resumed && <p className="session-notice" role="status">Продолжаем сохранённый подход.</p>}
+        {sessionArchive(round)}
         {storageWarning && <p className="session-storage-note" role="status">Продолжение после обновления сейчас недоступно. Ответы сохраняются отдельно в истории курса.</p>}
         <SavedStudyAnswer learning={learning} chapter={chapter}
           exerciseId={resumed ? feedback?.exerciseId : undefined} skip={advance}>

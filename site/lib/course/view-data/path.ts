@@ -155,7 +155,8 @@ export function chapterRows(
     },
   ];
   rows.push(...skillRows(chapter));
-  if (chapter.optional) rows.push(actionRow('session', 'Короткая практика', 'session', chapter.id, 'по желанию'));
+  if (chapter.optional) rows.push(actionRow('session', 'Короткая практика', 'session', chapter.id, 'по желанию',
+    'Здесь можно продолжить сохранённый подход по этой теме.'));
   const practice = chapter.legacyLessonIds.flatMap(id => index.lessons.filter(lesson => lesson.id === id));
   if (practice.length) {
     rows.push({

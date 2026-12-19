@@ -287,7 +287,8 @@ function parseStoredSession(raw: unknown, accountScope: string | null, now: numb
     selected.add(item.exerciseId);
   }
   if (saved.retiredInputs !== undefined) {
-    if (!Array.isArray(saved.retiredInputs) || saved.retiredInputs.length > route.size) return null;
+    // A shorter follow-up round can still carry the previous round's archive.
+    if (!Array.isArray(saved.retiredInputs) || saved.retiredInputs.length > 15) return null;
     for (const input of saved.retiredInputs) {
       if (!input || !validId(input.chapterId) || !validId(input.exerciseId) || selected.has(input.exerciseId)
         || !isRetiredExercise(input.exerciseId) || (route.source !== 'mistakes' && input.chapterId !== route.source)
@@ -462,4 +463,27 @@ export function readOptionalStudySession(storage: StorageReader, accountScope: s
   } catch {
     return null;
   }
+}
+
+/** A chapter link may resume a parked round. An untargeted entry follows the required path. */
+export function openStudySession(id: string | undefined, history: readonly StudyEvidence[], accountScope: string | null,
+  memory: StudySessionState | null, storage: StorageReader | null, options: Options) {
+  const requested = parseStudySessionRoute(id, history, options.chapters);
+  const optional = requested && isOptionalChapter(requested.source);
+  let saved = memory?.accountScope === accountScope && memory.chapterVersion === DEEP_VERSION ? memory : null;
+  if (saved?.items.some(item => isRetiredExercise(item.exerciseId))) {
+    saved = restoreStudySession(saved, accountScope, history, options);
+  }
+  if (storage && optional && saved?.route.source !== requested.source) {
+    saved = readOptionalStudySession(storage, accountScope, requested.source, history, options);
+  } else if (storage && !saved) {
+    saved = readStoredStudySession(storage, accountScope, history, options);
+  }
+  if (!id && saved && (isOptionalChapter(saved.route.source) || saved.items.some(item => isOptionalChapter(item.chapterId)))) {
+    saved = null;
+  }
+  if (saved && (!id || saved.route.id === requested?.id || (optional && saved.route.source === requested.source))) {
+    return {route: saved.route, round: saved, resumed: true};
+  }
+  return {route: requested, round: requested && startStudySession(requested, history, accountScope, options), resumed: false};
 }
