@@ -7,6 +7,8 @@ import type {AnswerNote, NoteKind} from './types.ts';
 import {choiceA0} from './choiceA0.ts';
 import {choiceA1} from './choiceA1.ts';
 import {choiceB} from './choiceB.ts';
+import {choiceA0Dialogs} from './choiceA0Dialogs.ts';
+import {choiceAdditions} from './choiceAdditions.ts';
 import {basics} from './basics.ts';
 import {a1} from './a1.ts';
 import {a2forms} from './a2forms.ts';
@@ -17,6 +19,7 @@ import {edits} from './edits.ts';
 
 export const authoredNotes: readonly AnswerNote[] = [
   ...choiceA0, ...choiceA1, ...choiceB, ...basics, ...a1, ...a2forms, ...a2usage, ...b1, ...b2, ...edits,
+  ...choiceA0Dialogs, ...choiceAdditions,
 ];
 const notesById = new Map<string, AnswerNote[]>();
 for (const note of authoredNotes) {
