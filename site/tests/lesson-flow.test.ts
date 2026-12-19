@@ -115,3 +115,35 @@ test('authored practice translations and visible words preserve their language a
   const prompt = renderToStaticMarkup(createElement(LessonPrompt, {text: exercise.prompt}));
   assert.match(prompt, /^Дополните <span[^>]*lang="ro"[^>]*>Sunt la gară\.<\/span>$/);
 });
+
+test('listening hides the dictation and offers two labelled speeds until the answer', async () => {
+  const {LessonAudio} = await import('../app/screens/lesson-audio.tsx');
+  const item = {...chapter.exercises[0], audio: 'Puteți repeta?'};
+  const render = (answered: boolean) => renderToStaticMarkup(createElement(LessonAudio, {item, answered}));
+  const prompt = render(false);
+  assert.match(prompt, /Послушать в обычном темпе/);
+  assert.match(prompt, /Послушать медленно/);
+  assert.doesNotMatch(prompt, /Puteți repeta/);
+  assert.match(render(true), /lang="ro">Puteți repeta\?/);
+});
+
+test('the summary uses an available check, then the next learn route when there are no checks', async () => {
+  const {lessonDestination} = await import('../lib/course/lesson-display.ts');
+  const now = Date.now();
+  const next = deepChapters[1].id;
+  assert.deepEqual(lessonDestination(chapter, [], now, next), {
+    page: 'deep-practice', id: chapter.id + '~control', label: 'Проверить себя',
+  });
+  const practice = {...chapter, exercises: chapter.exercises.filter(item => item.mode === 'practice')};
+  assert.equal(lessonDestination(practice, [], now, next).page, 'learn');
+  assert.equal(lessonDestination(practice, [], now, next).id, next);
+  assert.equal(lessonDestination(practice, [], now).label, undefined);
+});
+
+test('the saved spelling pair explains missing marks without changing the grade', async () => {
+  const {lessonReason} = await import('../lib/course/lesson-display.ts');
+  const item = {...chapter.exercises[0], kind: 'gap' as const, explanation: 'Ответ подходит по смыслу.'};
+  assert.match(lessonReason(item, 'Buna', 'Bună', 'correct'), /диакритика/);
+  assert.equal(lessonReason(item, 'Bună', 'Bună', 'correct'), item.explanation);
+  assert.equal(lessonReason(item, 'Bunâ', 'Bună', 'incorrect'), item.explanation);
+});
