@@ -1,5 +1,6 @@
 import {textbookAnchor} from '../../lib/course/textbook.ts';
 import {lessonExampleSpeech} from '../../lib/course/audio-manifest.ts';
+import {tableRowSpeech} from '../../lib/course/brief-speech.ts';
 import type {MouseEvent} from 'react';
 import type {BriefScreen, DeepChapter, DeepExample} from '../../lib/course/deep-types.ts';
 import type {TheoryVisual} from '../../lib/course/theory-visual-types.ts';
@@ -25,19 +26,12 @@ export function LessonExample({example, explain}: {example: Pick<DeepExample, 'r
   );
 }
 
-// «un bilet · билет» → «un bilet». Русские пояснения и отдельные окончания («-ul») вслух не читаем.
-function tableRowSpeech(row: readonly string[]) {
-  return row.map(cell => cell.split(' · ')[0])
-    .filter(cell => /^\p{Script=Latin}/u.test(cell) && !/\p{Script=Cyrillic}/u.test(cell)).join(', ');
-}
-
 /** Экран короткой теории: одна мысль и примеры со звуком. В режиме чтения заголовок меньше. */
 export function LessonBrief({screen, nested}: {screen: BriefScreen; nested?: boolean}) {
   const {title, text, lines, table, mistakes} = screen;
   const Heading = nested ? 'h5' : 'h2';
   return <>
     <Heading>{title}</Heading>
-    {text?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
     {table && <div className="rl-lesson-table" tabIndex={0} role="region" aria-label={title}>
       <table>
         <thead><tr>
@@ -56,8 +50,13 @@ export function LessonBrief({screen, nested}: {screen: BriefScreen; nested?: boo
     {lines && <div className="rl-lesson-examples">
       {lines.map(({note, ...line}, index) => <LessonExample key={index} example={{...line, why: note}} explain={Boolean(note)} />)}
     </div>}
+    {text?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
     {mistakes?.map(({wrong, right, why}, index) => <div key={index}>
-      <p><s><RomanianText>{wrong}</RomanianText></s> → <RomanianText>{right}</RomanianText></p>
+      <p>
+        <span className="rl-ds-visually-hidden">Ошибка: </span><s><RomanianText>{wrong}</RomanianText></s>
+        <span aria-hidden="true"> → </span>
+        <span className="rl-ds-visually-hidden">Правильно: </span><RomanianText>{right}</RomanianText>
+      </p>
       <p>{why}</p>
     </div>)}
   </>;

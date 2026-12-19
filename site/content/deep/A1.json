@@ -7880,6 +7880,7 @@
       },
       {
         "section": "depth",
+        "readingSection": "limits",
         "tasks": [
           "practice.a174",
           "control.a174",
@@ -7902,7 +7903,7 @@
           {
             "ro": "cu autobuzul",
             "ru": "на автобусе",
-            "note": "После cu окончание остаётся."
+            "note": "Но cu o cheie значит «ключом»."
           }
         ]
       }
@@ -9530,6 +9531,218 @@
         "skill": "grammar"
       }
     ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.13",
+          "control.01",
+          "retention.01"
+        ],
+        "title": "Хороший или хорошая",
+        "text": [
+          "Сначала назови человека, потом скажи, какой он."
+        ],
+        "lines": [
+          {
+            "ro": "un prieten bun",
+            "ru": "хороший друг",
+            "note": "Мужской род. С un оставь bun."
+          },
+          {
+            "ro": "o prietenă bună",
+            "ru": "хорошая подруга",
+            "note": "Женский род. С o добавь -ă."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.03",
+          "practice.04",
+          "practice.11",
+          "practice.14",
+          "control.01"
+        ],
+        "title": "Два друга или две подруги",
+        "lines": [
+          {
+            "ro": "doi prieteni buni",
+            "ru": "два хороших друга",
+            "note": "С doi добавь к bun букву i."
+          },
+          {
+            "ro": "două prietene bune",
+            "ru": "две хорошие подруги",
+            "note": "С două добавь e."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.10",
+          "practice.14",
+          "practice.16",
+          "control.06",
+          "retention.03",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Средний род у стула и отеля",
+        "text": [
+          "Сравни un scaun и două scaune.",
+          "Для одного бери мужскую форму, для нескольких — женскую."
+        ],
+        "table": {
+          "headers": [
+            "Подсказка",
+            "Белый",
+            "Свободный"
+          ],
+          "rows": [
+            [
+              "un",
+              "alb",
+              "liber"
+            ],
+            [
+              "o",
+              "albă",
+              "liberă"
+            ],
+            [
+              "doi",
+              "albi",
+              "liberi"
+            ],
+            [
+              "două",
+              "albe",
+              "libere"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.07",
+          "practice.08",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "retention.02",
+          "retention.verde"
+        ],
+        "title": "Здесь род не важен",
+        "lines": [
+          {
+            "ro": "Patul este mare.",
+            "ru": "Кровать большая.",
+            "note": "Один предмет. Так же с camera — комната."
+          },
+          {
+            "ro": "Paturile sunt mari.",
+            "ru": "Кровати большие.",
+            "note": "Несколько. Так же с camerele — комнаты."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Значение",
+            "Один предмет",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "большой",
+              "mare",
+              "mari"
+            ],
+            [
+              "зелёный",
+              "verde",
+              "verzi"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.09",
+          "control.02",
+          "control.05",
+          "retention.01"
+        ],
+        "title": "Выбирай по румынскому слову",
+        "text": [
+          "Un apartament — квартира, а o masă — стол.",
+          "У комнаты женский род — o cameră."
+        ],
+        "table": {
+          "headers": [
+            "Подсказка",
+            "Маленький",
+            "Новый"
+          ],
+          "rows": [
+            [
+              "un",
+              "mic",
+              "nou"
+            ],
+            [
+              "o",
+              "mică",
+              "nouă"
+            ],
+            [
+              "doi",
+              "mici",
+              "noi"
+            ],
+            [
+              "două",
+              "mici",
+              "noi"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.16",
+          "control.03",
+          "control.05",
+          "control.06",
+          "retention.03"
+        ],
+        "title": "Одна комната или несколько",
+        "lines": [
+          {
+            "ro": "Camera este liberă.",
+            "ru": "Комната свободна.",
+            "note": "Вспомни o cameră. После este тоже нужна liberă."
+          },
+          {
+            "ro": "Camerele sunt libere.",
+            "ru": "Комнаты свободны.",
+            "note": "Camere — комнаты, camerele — те самые комнаты."
+          },
+          {
+            "ro": "camerele libere",
+            "ru": "свободные комнаты"
+          }
+        ]
+      }
+    ],
     "sections": [
       {
         "key": "meaning",
@@ -10809,6 +11022,239 @@
         "id": "G.A1.08.o3",
         "label": "Различать ближнее и дальнее указание",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.01",
+          "practice.03",
+          "practice.05",
+          "practice.12",
+          "practice.14",
+          "control.01"
+        ],
+        "title": "Этот, эта или эти",
+        "lines": [
+          {
+            "ro": "acest bilet",
+            "ru": "этот билет",
+            "note": "Замени un на acest. Сравни un scaun."
+          },
+          {
+            "ro": "această hartă",
+            "ru": "эта карта",
+            "note": "Замени o на această. Сравни o carte."
+          },
+          {
+            "ro": "acești prieteni",
+            "ru": "эти друзья",
+            "note": "Мужской род, несколько человек. Так же băieți, studenți."
+          }
+        ]
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.06",
+          "practice.09",
+          "practice.11",
+          "practice.12",
+          "practice.13",
+          "practice.14",
+          "control.02",
+          "control.06",
+          "retention.01"
+        ],
+        "title": "Когда «эти» звучит иначе",
+        "text": [
+          "Scaun (стул) и pix (ручка) среднего рода. Со scaune и pixuri поступай как с bilete."
+        ],
+        "table": {
+          "headers": [
+            "Род",
+            "Один предмет",
+            "Несколько"
+          ],
+          "rows": [
+            [
+              "женский",
+              "această hartă",
+              "aceste hărți · эти карты"
+            ],
+            [
+              "средний",
+              "acest bilet",
+              "aceste bilete · эти билеты"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.02",
+          "practice.07",
+          "practice.09",
+          "practice.10",
+          "practice.12",
+          "practice.13",
+          "practice.15",
+          "control.03",
+          "retention.02",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Как меняются оба слова",
+        "text": [
+          "Если «этот» впереди, убери окончание «тот самый». Если «этот» в конце, верни окончание."
+        ],
+        "table": {
+          "headers": [
+            "Перевод",
+            "Впереди",
+            "В конце"
+          ],
+          "rows": [
+            [
+              "этот билет",
+              "acest bilet",
+              "biletul acesta"
+            ],
+            [
+              "эта карта",
+              "această hartă",
+              "harta aceasta"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.02",
+          "practice.07",
+          "practice.10",
+          "practice.12",
+          "practice.13",
+          "control.03",
+          "control.04"
+        ],
+        "title": "Как перенести «эта» в конец",
+        "lines": [
+          {
+            "ro": "această floare",
+            "ru": "этот цветок",
+            "note": "Как carte, слово floare женского рода."
+          },
+          {
+            "ro": "floarea aceasta",
+            "ru": "этот цветок",
+            "note": "Смысл тот же. Меняй оба слова."
+          },
+          {
+            "ro": "floarea aceea",
+            "ru": "тот цветок",
+            "note": "Подальше — aceea с двумя e."
+          }
+        ]
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.02",
+          "practice.07",
+          "practice.08",
+          "practice.10",
+          "practice.13",
+          "practice.15",
+          "control.03",
+          "control.04",
+          "retention.02",
+          "retention.03",
+          "retention.lectura-aplicata"
+        ],
+        "title": "Что поставить после названия",
+        "text": [
+          "Сравни carte → cartea, cameră → camera, geantă → geanta. В разговоре услышишь и geanta asta («эта сумка»)."
+        ],
+        "table": {
+          "headers": [
+            "Слово",
+            "Рядом",
+            "Подальше"
+          ],
+          "rows": [
+            [
+              "biletul · билет",
+              "acesta",
+              "acela"
+            ],
+            [
+              "geanta · сумка",
+              "aceasta",
+              "aceea"
+            ],
+            [
+              "prietenii · друзья",
+              "aceștia",
+              "aceia"
+            ],
+            [
+              "florile · цветы",
+              "acestea",
+              "acelea"
+            ],
+            [
+              "biletele · билеты",
+              "acestea",
+              "acelea"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.04",
+          "practice.16",
+          "control.05",
+          "control.06",
+          "retention.03"
+        ],
+        "title": "Тот, та или те перед словом",
+        "text": [
+          "Перед словом пиши acea с одной e."
+        ],
+        "table": {
+          "headers": [
+            "Слово",
+            "Рядом",
+            "Подальше"
+          ],
+          "rows": [
+            [
+              "bilet · билет",
+              "acest",
+              "acel"
+            ],
+            [
+              "hartă · карта",
+              "această",
+              "acea"
+            ],
+            [
+              "prieteni · друзья",
+              "acești",
+              "acei"
+            ],
+            [
+              "bilete · билеты",
+              "aceste",
+              "acele"
+            ]
+          ]
+        }
       }
     ],
     "sections": [
@@ -13472,6 +13918,455 @@
         "id": "G.A1.10.o3",
         "label": "Строить отрицание и вопрос в настоящем",
         "skill": "grammar"
+      }
+    ],
+    "brief": [
+      {
+        "section": "meaning",
+        "tasks": [
+          "practice.persoana-cititorului",
+          "practice.cititor-tu",
+          "practice.somn-tu",
+          "control.carte-grup",
+          "control.intrebare-mesaj",
+          "control.a157-transfer",
+          "retention.lectura-aplicata",
+          "retention.colega-invitatie",
+          "retention.dorm-copil"
+        ],
+        "title": "Кто читает",
+        "lines": [
+          {
+            "ro": "Dan citește.",
+            "ru": "Дан читает.",
+            "note": "Дан — это el."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "a citi · читать",
+            "a dormi · спать"
+          ],
+          "rows": [
+            [
+              "eu · я",
+              "citesc",
+              "dorm"
+            ],
+            [
+              "tu · ты",
+              "citești",
+              "dormi"
+            ],
+            [
+              "el/ea · он/она",
+              "citește",
+              "doarme"
+            ],
+            [
+              "noi · мы",
+              "citim",
+              "dormim"
+            ],
+            [
+              "voi · вы",
+              "citiți",
+              "dormiți"
+            ],
+            [
+              "ei/ele · они",
+              "citesc",
+              "dorm"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.duet-la-repetitie",
+          "practice.01",
+          "practice.02",
+          "practice.05",
+          "practice.desen-la-atelier",
+          "practice.06",
+          "practice.08",
+          "practice.09",
+          "practice.11",
+          "practice.13",
+          "practice.14",
+          "practice.a159",
+          "control.solisti-si-ora",
+          "control.02",
+          "control.03",
+          "control.05",
+          "control.a159",
+          "retention.programul-la-festival",
+          "retention.01",
+          "retention.03"
+        ],
+        "title": "Работать и петь",
+        "text": [
+          "Для a desena замени lucr- на desen-."
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "a lucra · работать",
+            "a cânta · петь"
+          ],
+          "rows": [
+            [
+              "eu",
+              "lucrez",
+              "cânt"
+            ],
+            [
+              "tu",
+              "lucrezi",
+              "cânți"
+            ],
+            [
+              "el/ea",
+              "lucrează",
+              "cântă"
+            ],
+            [
+              "noi",
+              "lucrăm",
+              "cântăm"
+            ],
+            [
+              "voi",
+              "lucrați",
+              "cântați"
+            ],
+            [
+              "ei/ele",
+              "lucrează",
+              "cântă"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "formation",
+        "tasks": [
+          "practice.01",
+          "practice.02",
+          "practice.05",
+          "practice.06",
+          "practice.11",
+          "practice.13",
+          "control.03",
+          "control.motor-in-fiecare-zi",
+          "retention.02"
+        ],
+        "title": "Когда",
+        "lines": [
+          {
+            "ro": "Cânt luni.",
+            "ru": "Я пою в понедельник."
+          },
+          {
+            "ro": "Cânt lunea.",
+            "ru": "Я пою по понедельникам."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Когда",
+            "Перевод"
+          ],
+          "rows": [
+            [
+              "acum",
+              "сейчас"
+            ],
+            [
+              "dimineața",
+              "утром"
+            ],
+            [
+              "seara",
+              "вечером"
+            ],
+            [
+              "în fiecare dimineață",
+              "каждое утро"
+            ],
+            [
+              "duminica",
+              "по воскресеньям"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.harta-de-la-ghid",
+          "practice.03",
+          "practice.04",
+          "practice.07",
+          "practice.10",
+          "practice.12",
+          "practice.16",
+          "control.grup-la-parter",
+          "control.01",
+          "control.06",
+          "retention.programul-la-festival"
+        ],
+        "title": "Жить и просить",
+        "text": [
+          "Locuiesc — живу или живут."
+        ],
+        "table": {
+          "headers": [
+            "Кто",
+            "a locui · жить",
+            "a cere · просить"
+          ],
+          "rows": [
+            [
+              "eu",
+              "locuiesc",
+              "cer"
+            ],
+            [
+              "tu",
+              "locuiești",
+              "ceri"
+            ],
+            [
+              "el/ea",
+              "locuiește",
+              "cere"
+            ],
+            [
+              "noi",
+              "locuim",
+              "cerem"
+            ],
+            [
+              "voi",
+              "locuiți",
+              "cereți"
+            ],
+            [
+              "ei/ele",
+              "locuiesc",
+              "cer"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "usage",
+        "tasks": [
+          "practice.harta-de-la-ghid",
+          "practice.a157",
+          "control.vorba-cu-sora",
+          "control.motor-in-fiecare-zi",
+          "control.a157",
+          "retention.eticheta-pentru-colet",
+          "retention.a157"
+        ],
+        "title": "По образцу «читать»",
+        "text": [
+          "Замени cit- на vorb-, porn- или lip-."
+        ],
+        "table": {
+          "headers": [
+            "Пример",
+            "Перевод"
+          ],
+          "rows": [
+            [
+              "vorbesc",
+              "говорю, говорят"
+            ],
+            [
+              "vorbești",
+              "говоришь"
+            ],
+            [
+              "vorbește",
+              "говорит"
+            ],
+            [
+              "vorbim",
+              "говорим"
+            ],
+            [
+              "a porni, pornim",
+              "запускать, запускаем"
+            ],
+            [
+              "a lipi, lipesc",
+              "клеить, клею"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.traseu-pana-in-vale",
+          "control.solisti-si-ora",
+          "control.grup-la-parter",
+          "retention.ziua-pentru-film",
+          "retention.autobuz-statie",
+          "retention.a159"
+        ],
+        "title": "Решать и спускаться",
+        "table": {
+          "headers": [
+            "Кто",
+            "a hotărî · решать",
+            "a coborî · спускаться"
+          ],
+          "rows": [
+            [
+              "eu",
+              "hotărăsc",
+              "cobor"
+            ],
+            [
+              "el/ea",
+              "hotărăște",
+              "coboară"
+            ],
+            [
+              "noi",
+              "hotărâm",
+              "coborâm"
+            ],
+            [
+              "voi",
+              "hotărâți",
+              "coborâți"
+            ],
+            [
+              "ei/ele",
+              "hotărăsc",
+              "coboară"
+            ]
+          ]
+        }
+      },
+      {
+        "section": "contrasts",
+        "tasks": [
+          "practice.05",
+          "practice.06",
+          "practice.07",
+          "practice.11",
+          "practice.12",
+          "practice.16",
+          "practice.a157",
+          "control.vorba-cu-sora",
+          "control.05",
+          "control.06",
+          "control.intrebare-mesaj",
+          "control.a157",
+          "control.a157-transfer",
+          "control.a159-transfer",
+          "retention.autobuz-statie",
+          "retention.03",
+          "retention.colega-invitatie",
+          "retention.a157"
+        ],
+        "title": "Как переспросить",
+        "lines": [
+          {
+            "ro": "Tu cânți?",
+            "ru": "Ты поёшь?",
+            "note": "Меняется только интонация."
+          },
+          {
+            "ro": "Ana nu cântă.",
+            "ru": "Ана не поёт.",
+            "note": "Ставь nu перед глаголом."
+          },
+          {
+            "ro": "Dumneavoastră nu cântați?",
+            "ru": "Вы не поёте?",
+            "note": "Вежливое «Вы» — как voi."
+          }
+        ]
+      },
+      {
+        "section": "interference",
+        "tasks": [
+          "practice.15",
+          "practice.a159",
+          "control.04",
+          "control.orar-de-somn",
+          "control.a159",
+          "control.a159-transfer",
+          "retention.ziua-pentru-film",
+          "retention.a159"
+        ],
+        "title": "Обычно",
+        "lines": [
+          {
+            "ro": "De obicei, citesc seara.",
+            "ru": "Обычно я читаю вечером.",
+            "note": "Здесь eu можно опустить."
+          },
+          {
+            "ro": "Citesc de obicei seara.",
+            "ru": "Я обычно читаю вечером."
+          }
+        ]
+      },
+      {
+        "section": "depth",
+        "tasks": [
+          "practice.a157",
+          "control.vorba-cu-sora",
+          "control.a157",
+          "control.a157-transfer",
+          "retention.a157"
+        ],
+        "title": "Как говорят",
+        "lines": [
+          {
+            "ro": "Ea vorbește românește.",
+            "ru": "Она говорит по-румынски.",
+            "note": "Românește не меняется."
+          },
+          {
+            "ro": "Vorbesc franceză.",
+            "ru": "Я говорю по-французски."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Как",
+            "Перевод"
+          ],
+          "rows": [
+            [
+              "englezește",
+              "по-английски"
+            ],
+            [
+              "franțuzește",
+              "по-французски"
+            ],
+            [
+              "nemțește",
+              "по-немецки"
+            ],
+            [
+              "copilărește",
+              "по-детски"
+            ]
+          ]
+        }
       }
     ],
     "sections": [

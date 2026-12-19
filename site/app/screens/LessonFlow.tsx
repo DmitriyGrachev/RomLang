@@ -575,7 +575,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     <LessonShell title={`${chapter.level} · Глава`} steps={segments} counter={lessonStepCounter(visibleSteps.length, visibleIndex)} stepKey={page ? `${step.id}:${page}` : step?.id ?? 'summary'} feedback={feedback} onClose={closeLesson}>
       {step?.kind === 'theory' && (
         <section className="rl-lesson-scene rl-lesson-theory">
-          <p className="rl-lesson-label">Теория · {chapter.title}</p>
+          <p className="rl-lesson-label">Теория · {brief ? chapter.id.slice(2) : chapter.title}</p>
           {firstExample && <LessonExample example={firstExample} />}
           {brief ? <LessonBrief screen={brief[page]} /> : <h2>{step.section.title}</h2>}
           {parts > 1 && <p role="status">Часть {page + 1} из {parts}</p>}
@@ -737,7 +737,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
       {account}
       {readingOpen && <LessonReading chapter={{...chapter, prerequisites: pathPrerequisites(chapter, catalog?.[0]?.id ?? '')}} visuals={visuals} sources={sources}
         chapterTitles={chapterTitles} navigate={navigate} onClose={() => setReadingOpen(false)}
-        sectionKey={step?.kind === 'theory' ? step.section.key : practice?.sectionKey}
+        sectionKey={step?.kind === 'theory' ? brief?.[page]?.readingSection ?? step.section.key : practice?.sectionKey}
         returnLabel={practice ? 'Вернуться к заданию' : 'Вернуться к уроку'} />}
     </LessonShell>
   );

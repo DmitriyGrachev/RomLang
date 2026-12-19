@@ -43,6 +43,8 @@ export type ListeningQuestion = {
 export type BriefScreen = {
   /** Раздел, вместо которого в уроке показан экран. ID и порядок шагов урока не меняются. */
   section: DeepChapter['sections'][number]['key'];
+  /** Где искать полное объяснение, если его раздел отличается от позиции в уроке. */
+  readingSection?: DeepChapter['sections'][number]['key'];
   /** Задания, которые нельзя решить без этого экрана, без ID главы: practice.01, control.04. */
   tasks: string[];
   title: string;

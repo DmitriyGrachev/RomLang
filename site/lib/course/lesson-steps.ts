@@ -65,7 +65,9 @@ function prepareTheory(chapter: DeepChapter, steps: LessonStep[], coverage: Reco
     const key = words(step.exercise.answers[0] ?? '');
     const matches = (text: string) => key.length > 2 && words(text).includes(key);
     const source = linked?.body.some(matches) ? linked : chapter.sections.find(section => section.body.some(matches));
-    step.sectionKey = source?.key ?? linked?.key ?? card.section.key;
+    const reading = chapter.brief?.find(screen => screen.readingSection &&
+      screen.tasks.some(task => chapter.id + '.' + task === step.exercise.id));
+    step.sectionKey = reading?.readingSection ?? source?.key ?? linked?.key ?? card.section.key;
     // Короткие экраны готовит автор: длинные абзацы в урок не подтягиваем.
     if (short) continue;
     // Bring forward the prerequisites along with the matching rule.

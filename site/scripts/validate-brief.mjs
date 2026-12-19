@@ -5,6 +5,8 @@
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {words} from './explanations-metrics.mjs';
+import {courseSpeech} from '../lib/course/audio-manifest.ts';
+import {tableRowSpeech} from '../lib/course/brief-speech.ts';
 
 export const LIMITS = {
   screens: [3, 7], chapterWords: 220, screenWords: 45, textSentences: 2, sentenceWords: 12,
@@ -37,6 +39,36 @@ const screenText = ({title, text = [], lines = [], table, mistakes = []}) => [
   ...mistakes.flatMap(({wrong, right, why}) => [wrong, right, why]),
 ];
 
+// Сравниваем целые предложения. Форма из таблицы может быть частью фразы задания.
+function shownExamples({lines = [], table, mistakes = []}) {
+  const examples = [
+    ...lines.map(line => line.ro ?? ''),
+    ...(table?.rows.flat().map(cell => cell.split(' · ')[0]) ?? []),
+    ...mistakes.map(pair => pair.right),
+  ];
+  return new Set(examples.flatMap(example => example.split(/[.!?…]+/u)).map(plain));
+}
+
+function completedAnswers({answers, prompt, context}) {
+  const result = new Set();
+  for (const answer of answers) {
+    if (words(answer) > 1) result.add(plain(answer));
+    for (const source of [prompt, context]) {
+      if (!source?.includes('___')) continue;
+      const count = source.split('___').length - 1;
+      const parts = count === 1 ? [answer] : answer.split(/[,;/]/u);
+      if (parts.length !== count) continue;
+      let next = 0;
+      for (const phrase of source.split(/[.!?:«»„“”"—\p{Script=Cyrillic}]+/u)) {
+        if (!phrase.includes('___')) continue;
+        const filled = phrase.replaceAll('___', () => parts[next++].trim());
+        if (words(filled) > 1) result.add(plain(filled));
+      }
+    }
+  }
+  return result;
+}
+
 /**
  * @param chapter глава с полем brief
  * @param steps видимые шаги урока в том порядке, в каком их встречает ученик
@@ -65,11 +97,16 @@ export function briefIssues(chapter, steps, retired = new Set()) {
     for (const sentence of text.flatMap(sentences)) if (words(sentence) > limits.sentenceWords) flag(index, `длинное предложение: «${sentence.trim()}»`);
     for (const {why} of mistakes) if (words(why) > limits.whyWords) flag(index, `длинная причина: «${why}»`);
     for (const {ro, ru, note} of lines) {
+      if (!courseSpeech(ro ?? '')) flag(index, 'нельзя озвучить пример «' + ro + '»');
       if (cyrillic.test(ro) || !cyrillic.test(ru)) flag(index, `перепутаны языки: «${ro}» — «${ru}»`);
       if (note && words(note) > limits.noteWords) flag(index, `длинное пояснение: «${note}»`);
     }
     for (const {wrong, right} of mistakes) if (cyrillic.test(wrong + right) || wrong === right) flag(index, `неверная пара ошибки: «${wrong}» → «${right}»`);
     if (lines.length > limits.lines || mistakes.length > limits.mistakes) flag(index, 'слишком много строк');
+    if (table && !table.rows.length) flag(index, 'таблица без строк');
+    table?.rows.forEach((row, i) => {
+      if (!tableRowSpeech(row)) flag(index, 'нельзя озвучить строку таблицы ' + (i + 1));
+    });
     if (table && (table.headers.length > limits.columns || table.rows.length > limits.rows
       || table.rows.some(row => row.length !== table.headers.length))) flag(index, `таблица: до ${limits.columns} столбцов и ${limits.rows} строк одинаковой длины`);
     if (badMarks.test(all.join(' '))) flag(index, 'ş и ţ с седилью вместо ș и ț');
@@ -94,6 +131,7 @@ export function briefIssues(chapter, steps, retired = new Set()) {
       taught.set(id, [...taught.get(id) ?? [], index]);
     }
   });
+  const examples = brief.map(shownExamples);
   for (const exercise of chapter.exercises) {
     // Резервные задания (….recovery) собираются из готовых примеров главы, автор их не размечает.
     if (retired.has(exercise.id) || exercise.id.endsWith('.recovery')) continue;
@@ -102,22 +140,15 @@ export function briefIssues(chapter, steps, retired = new Set()) {
       flag(undefined, `${exercise.id}: ни один экран не учит этому заданию`);
       continue;
     }
-    if (exercise.mode !== 'practice') continue;
-    for (const index of screens) {
-      if (position.get(brief[index]) > position.get(exercise.id)) flag(index, `показан после задания ${exercise.id}`);
+    const practice = exercise.mode === 'practice';
+    if (practice) for (const index of screens) {
+      if (position.get(brief[index]) > position.get(exercise.id)) flag(index, 'показан после задания ' + exercise.id);
     }
-  }
-
-  // Пример не должен подсказывать ответ следующих заданий слово в слово.
-  let shown = [];
-  for (const step of steps) {
-    if (step.kind === 'theory') {
-      shown = step.brief?.flatMap(screen => (screen.lines ?? []).map(line => plain(line.ro))) ?? [];
-      continue;
-    }
-    const {id, prompt, answers} = step.exercise;
-    const full = answers.flatMap(answer => [answer, ...prompt.includes('___') ? [prompt.split(/[.:]\s/u).find(part => part.includes('___'))?.replace('___', answer) ?? ''] : []]);
-    if (full.some(answer => words(answer) > 1 && shown.some(line => line.includes(plain(answer))))) flag(undefined, `${id}: готовый ответ стоит в примере прямо перед заданием`);
+    const answers = [...completedAnswers(exercise)];
+    examples.forEach((shown, index) => {
+      if (practice && !(position.get(brief[index]) < position.get(exercise.id))) return;
+      if (answers.some(answer => shown.has(answer))) flag(index, exercise.id + ': готовый ответ стоит в примере');
+    });
   }
   return issues;
 }
