@@ -369,10 +369,13 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
     if (!practice || receipt || waiting || needsPlayback || helpPending.current || submitted.current === session || !answer.trim()) return;
     try {
       submitted.current = session;
-      const assisted = hint || languageHelp || draft.retryAssisted === true || exposed.current?.has(practice.exercise.id) === true
+      const usedHelp = hint || languageHelp || draft.retryAssisted === true;
+      const assisted = usedHelp || exposed.current?.has(practice.exercise.id) === true
         || chapterHistory.some(event => event.action === 'help' && event.targetId === practice.exercise.id);
       const event = send('study', lessonPracticePayload(chapter.id, practice, answer, assisted));
       checkpoint({receipts: {...session.receipts, [practice.id]: event.id},
+        // Only disambiguate assistance we sent. Later server corrections still count.
+        ...(assisted ? {runHelp: {...session.runHelp, [event.id]: usedHelp}} : {}),
         deferredIds: session.deferredIds?.filter(id => id !== practice.id)});
       setError('');
     } catch (issue) {
@@ -698,7 +701,7 @@ export function LessonRun({bundle, learning, onClose, navigate, returnLabel = le
       {(rejection ?? error) && <p role="alert">{rejection ?? error}</p>}
       {!step && <LessonSummary chapterTitle={chapter.title} deferred={deferred.length}
         results={lessonResults(base.filter(entry => lessonStepIncluded(entry, session)), attempts, unconfirmedAttempts,
-          {chapter, history: snapshot.study})}
+          {chapter, history: snapshot.study, runHelp: session.runHelp})}
         corrected={visibleSteps.filter(entry => entry.kind === 'practice' && entry.repair
           && !unconfirmedAttempts.has(entry.id) && attempts.get(entry.id)?.status === 'correct').length}
         repairs={visibleSteps.filter(entry => entry.kind === 'practice' && entry.repair && attempts.has(entry.id)
@@ -764,7 +767,7 @@ function LessonSummary({chapterTitle, results, repairs, corrected, deferred, wai
       <p className="rl-lesson-label">{deferred ? 'В уроке остались задания' : 'Урок завершён'}</p>
       <h2>{chapterTitle}</h2>
       <dl className="rl-lesson-facts">
-        {total > 0 && <div><dt>Верно без подсказок в новых заданиях</dt><dd>{firstRight} из {total}</dd></div>}
+        {total > 0 && <div><dt>Верно с первого раза без помощи</dt><dd>{firstRight} из {total}</dd></div>}
         {pending > 0 && <div><dt>На самопроверке</dt><dd>{pending}</dd></div>}
         {waiting > 0 && <div><dt>Ожидает подтверждения</dt><dd>{waiting}</dd></div>}
         {deferred > 0 && <div><dt>Отложено до восстановления звука</dt><dd>{deferred}</dd></div>}

@@ -13,7 +13,7 @@
 
 | Проверки из `site/` | Итог |
 |---|---|
-| `git -c safe.directory=C:/Users/dimag/RomLang diff -U0 e9e8033 -- content/deep lib/course app` и `node --experimental-strip-types --input-type=commonjs` через stdin | Сверены изменения и разметка. Вызваны validateStudyPayload, gradeDeepAnswer, practiceTiles, validateEvent, gradeGuestReview, answerNote, exercisePresentation и stressMarker. Все 19 проверок карточек совпали у гостя и сервера. |
+| `git -c safe.directory="$env:USERPROFILE/RomLang" diff -U0 e9e8033 -- content/deep lib/course app` и `node --experimental-strip-types --input-type=commonjs` через stdin | Сверены изменения и разметка. Вызваны validateStudyPayload, gradeDeepAnswer, practiceTiles, validateEvent, gradeGuestReview, answerNote, exercisePresentation и stressMarker. Все 19 проверок карточек совпали у гостя и сервера. |
 
 Прошли 4/4 целевых теста из `site/`.
 

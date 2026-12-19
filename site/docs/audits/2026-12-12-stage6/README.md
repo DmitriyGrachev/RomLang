@@ -1,6 +1,6 @@
 # Этап 6 · Общение, культура и реальные ситуации
 
-Рабочий каталог `C:\Users\dimag\RomLang`, ветка `stage6/communication-culture`, база `5ac136b` в локальной `feat/pre-waves`. Состав правок виден в `git diff --histogram --stat 5ac136b..HEAD`. Точный коммит и состояние рабочей копии сопровождают запрос постоянному ревьюеру.
+Рабочий каталог `%USERPROFILE%\RomLang`, ветка `stage6/communication-culture`, база `5ac136b` в локальной `feat/pre-waves`. Состав правок виден в `git diff --histogram --stat 5ac136b..HEAD`. Точный коммит и состояние рабочей копии сопровождают запрос постоянному ревьюеру.
 
 ## Что проверяем
 

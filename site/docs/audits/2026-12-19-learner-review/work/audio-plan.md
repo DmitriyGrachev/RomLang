@@ -90,7 +90,7 @@ node scripts/generate-audio.mjs --provider azure --voice ro-RO-AlinaNeural --sam
 
 | Выполнено | Результат |
 |---|---|
-| Из корня `git -c safe.directory=C:/Users/dimag/RomLang rev-parse HEAD 2a77045` | SHA совпали. Разовый параметр из-за разных владельцев каталога и процесса |
+| Из корня `git -c safe.directory="$env:USERPROFILE/RomLang" rev-parse HEAD 2a77045` | SHA совпали. Разовый параметр из-за разных владельцев каталога и процесса |
 | Из site/ `node scripts/build-listening-cues.mjs` без флага записи | Успех, 288 сценариев и 555 реплик совпали с каталогом |
 | Из site/ `node --experimental-strip-types -` со скриптом ниже через stdin, Node 22.23.2 | Пять уровней, совпадение базовых чисел §3.5, пересчёт таблицы |
 | Внешняя проверка | Официальные ссылки в разделах выше. Ставка Azure S0 требует региона и тарифа |

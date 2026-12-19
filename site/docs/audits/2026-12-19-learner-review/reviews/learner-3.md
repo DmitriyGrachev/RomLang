@@ -62,7 +62,7 @@
 
 | Команды из site/ | Результат |
 |---|---|
-| `git -c safe.directory=C:/Users/dimag/RomLang rev-parse da235c6`, `git show` для трёх SHA, `git diff --name-only da235c6 -- content/deep` | Проверенные главы и резерв совпали с базой. Сверены 12 исходников, 24 резерва и 12 миссий. |
+| `git -c safe.directory="$env:USERPROFILE/RomLang" rev-parse da235c6`, `git show` для трёх SHA, `git diff --name-only da235c6 -- content/deep` | Проверенные главы и резерв совпали с базой. Сверены 12 исходников, 24 резерва и 12 миссий. |
 | `node` со скриптом через стандартный ввод PowerShell, выборки в памяти через `addRecoveryChecks`, `buildLessonSteps`, `theoryScreens`, `exercisePresentation`, `practiceItems` | 12 × 14 шагов. Все варианты T4 даны заранее. 24/24 сборки выполнимы, 24/24 диктанта совпали с ключом. Разрывы текста воспроизведены. |
 | `node` с `gradeDeepAnswer`, `writingAssignment` и выборкой `listening` | 216/216 первых ключей, 103/103 со снятыми диакритиками при разрешённом пропуске. Вновь проверены отказы выше. У 72 отдельных вопросов указано «Ответьте кратко по-румынски». |
 

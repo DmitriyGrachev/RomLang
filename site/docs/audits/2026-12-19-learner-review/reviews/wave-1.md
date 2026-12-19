@@ -16,7 +16,7 @@
 
 ## Проверки и границы
 
-- `git -c safe.directory=C:/Users/dimag/RomLang diff --stat 2a77045 88ffb9d -- site/lib/course site/app site/scripts site/content "site/docs/superpowers/specs/2026-12-19-SPEC-*.md"` — пять проектов, код и контент совпадают с базой.
+- `git -c safe.directory="$env:USERPROFILE/RomLang" diff --stat 2a77045 88ffb9d -- site/lib/course site/app site/scripts site/content "site/docs/superpowers/specs/2026-12-19-SPEC-*.md"` — пять проектов, код и контент совпадают с базой.
 - `Import-Csv -Delimiter ';'` по R1 и выборки `node -e` по A0/A1 — сверены ID, цели и задания. Из `site/` через `node --experimental-strip-types --input-type=module -` проверены в памяти две проекции очереди, поздняя доставка, допуск через сутки, резерв, раскрытие и интервалы карточек. Результаты приведены в таблице.
 - Граница импорта уточнена по `docs/content-editions.md`, 19–27. Для нового ID с пустыми архивными ключами версии 5 и 6 используют текущий ключ, отсутствие версии и 4 дают `pending`. Это соответствует действующему контракту.
 - Создан только этот отчёт, без коммита. Тестовые наборы, валидаторы, tsc, сборку и браузер не запускал. Открытое решение для координатора — способ проверки G.A0.07.o1 в пределах B.3.

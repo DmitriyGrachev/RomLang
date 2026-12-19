@@ -1,6 +1,6 @@
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
-const imp = f=>import('file:///C:/Users/dimag/RomLang/site/lib/course/'+f+'.ts')
+const imp = f=>import(new URL('../../../../lib/course/'+f+'.ts',import.meta.url).href)
 const {deepChapters:C,deepChapterMap:M}=await imp('deep')
 const {gradeDeepAnswer:grade,DEEP_VERSION:V}=await imp('deep-grading')
 const {validateStudyPayload:validate}=await imp('study-validation')
@@ -36,7 +36,7 @@ study(ah,aud,{action:'help',targetId:aud.id+'.listen.main'})
 study(ah,aud,{action:'listening',answers:key,assisted:true})
 log(ah.map(({score,assisted,novel,targetId})=>({score,assisted,novel,targetId})),progress({chapters:C},snap(ah),new Date(time(2))).skills.listening)
 log('later',study(ah,aud,{action:'listening',answers:key,assisted:false},3).assisted)
-const git=(...args)=>execFileSync('git',['-C','C:/Users/dimag/RomLang',...args],{encoding:'utf8',maxBuffer:20e6})
+const git=(...args)=>execFileSync('git',['-C',new URL('../../../../../',import.meta.url).pathname.replace(/^\/(?=[A-Za-z]:)/,''),...args],{encoding:'utf8',maxBuffer:20e6})
 for(const f of ['deep-grading','engine','study-validation'])assert.equal(git('diff','HEAD','cc6b68c','--','site/lib/course/'+f+'.ts'),'')
 for(const rev of ['HEAD','cc6b68c'])for(const level of ['B1','B2']){
  const src=git('show',rev+':site/content/deep/'+level+'.json')

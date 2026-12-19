@@ -26,7 +26,7 @@
 
 | Команда | Результат |
 |---|---|
-| `git -c safe.directory=C:/Users/dimag/RomLang diff -U0 da235c6 575f9f3 -- content/deep/A0.json content/romanian-glossary.json lib/course app`, `git show` и выборки Node | Сверены 12 глав с полями исходников `work/a0v2`, 22 статьи словаря, 4 изменения фраз индекса, 96 текстов аудиозаданий с манифестом. |
+| `git -c safe.directory="$env:USERPROFILE/RomLang" diff -U0 da235c6 575f9f3 -- content/deep/A0.json content/romanian-glossary.json lib/course app`, `git show` и выборки Node | Сверены 12 глав с полями исходников `work/a0v2`, 22 статьи словаря, 4 изменения фраз индекса, 96 текстов аудиозаданий с манифестом. |
 | `node --experimental-strip-types --input-type=commonjs` через stdin, `gradeDeepAnswer`, `answerNote`, `practiceTiles`, `validateStudyPayload`, `validateEvent`, `gradeGuestReview` | 216 заданий, 740/740 ключей, 655/655 разрешённых вводов без знаков, 60/60 выборов с одной верной кнопкой, 105/105 разборов ошибок, 25 сборок в 24 заданиях, 24 диктанта, 20+6 вопросов без «?». Сверены 72 вопроса диалогов и 113 карточек с 307 альтернативами. Дефекты выше воспроизведены. |
 | `node --experimental-strip-types --test --test-reporter=dot tests/phrase-accepted.test.ts tests/phrase-recovery-reasons.test.ts tests/phrase-tiles.test.ts tests/phrase-presentation.test.ts tests/romanian-glossary.test.ts` | 42/42 прошли. |
 

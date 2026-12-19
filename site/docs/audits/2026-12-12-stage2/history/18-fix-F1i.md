@@ -1,9 +1,9 @@
 # Stage 2 fix F1i — re-review #9 findings (RomLang)
 
 Read `AGENTS.md` first and follow it. Stage-2 handoff with all binding decisions: `site/docs/audits/2026-12-12-stage2/README.md`, `site/docs/audits/2026-12-12-stage2/history/` (esp. `14-fix-F1g.md`, `16-fix-F1h.md`) and `site/docs/exam-exposure.md`.
-Repo `C:\Users\dimag\RomLang`; your worktree starts at `2d314be` (branch `stage2/progress-integrity`). Windows: `npm.cmd`/`npx.cmd` from `site/`. Report in Russian.
+Repo `%USERPROFILE%\RomLang`; your worktree starts at `2d314be` (branch `stage2/progress-integrity`). Windows: `npm.cmd`/`npx.cmd` from `site/`. Report in Russian.
 
-Findings with journals and runnable scripts (`control9.mjs`, `cases6.mjs`, `matrix9.mjs` next to it): `C:\Users\dimag\AppData\Local\Temp\review-2d314be-a6448950\review.md`. Fix:
+Findings with journals and runnable scripts (`control9.mjs`, `cases6.mjs`, `matrix9.mjs` next to it): `%USERPROFILE%\AppData\Local\Temp\review-2d314be-a6448950\review.md`. Fix:
 
 1. **P2-1 — old submits replay with 9fd259e answer semantics.** The «edits after submit are cut off» rule (F1h) applies per part only to submits of the new policy. For an old submit (no new-policy marker on that `submit-part`), replay accepted edits exactly as 9fd259e did, including edits ordered after the submit by time, so `session.answers` and `results.<part>.answers` match 9fd259e. Decide policy per part (the final submit may already be new). Test the three variants from the review (A→B, B→A, no initial choice) against the 9fd259e reference for both `session.answers` and `results`; stored scores/met unchanged; the new-policy case keeps the F1h behaviour.
 2. **P2-2 — `unheard` from timestamps, not counts.** For a new listening `submit-part` of a full-format exam, `unheard` is computed from the first-play time of each block compared with the submit's ordering time (store first-play times per block until the part closes); when the client creates the submit, known plays count like known edits (Principle A), so clock skew cannot drop a block already heard. A late play after the submit never changes that part's `unheard`/assisted in either delivery order. Stored `unheard` is never recomputed on replay of old events. Tests: both delivery orders of the review's journal (unheard=true, «с помощью» in both), control with play before submit (unheard=false), skew case.

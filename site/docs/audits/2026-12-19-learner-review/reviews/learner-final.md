@@ -78,7 +78,7 @@
 
 | Команды | Результат |
 |---|---|
-| `git -c safe.directory=C:/Users/dimag/RomLang rev-parse HEAD 575f9f3`, `git show`, `git diff` по проверяемым файлам | В ходе ревью HEAD сменился. A0, резерв, сборка шагов и проверка ключей совпадают с базой. В изменениях студии сверил подсчёт баллов. |
+| `git -c safe.directory="$env:USERPROFILE/RomLang" rev-parse HEAD 575f9f3`, `git show`, `git diff` по проверяемым файлам | В ходе ревью HEAD сменился. A0, резерв, сборка шагов и проверка ключей совпадают с базой. В изменениях студии сверил подсчёт баллов. |
 | Из `site/` через `node --experimental-strip-types --input-type=commonjs`, скрипты в памяти · addRecoveryChecks, buildLessonSteps, theoryScreens, exercisePresentation, practiceTiles | Сверены упражнения и аудирование с 12 исходниками. 168 шагов, все варианты T4 показаны заранее, 24/24 диктанта совпали с первым ключом. |
 | Та же команда · gradeDeepAnswer, grade, createGlossaryMatcher, listeningAnswerKey, validateStudyPayload на пустой истории | 740/740 ключей, 655/655 вводов без диакритики, 60/60 наборов с одной верной кнопкой, 113/113 эталонов карточек. Отказы из таблицы воспроизведены. |
 

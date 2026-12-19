@@ -4,10 +4,10 @@
 
 ## Запуск
 
-В PowerShell запусти уже собранную версию.
+Открой PowerShell в корне репозитория и запусти уже собранную версию.
 
 ```powershell
-Set-Location C:\Users\dimag\RomLang\site
+Set-Location .\site
 npm.cmd run local:sandbox
 ```
 

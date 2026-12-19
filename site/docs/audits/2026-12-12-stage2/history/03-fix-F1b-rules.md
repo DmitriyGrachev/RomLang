@@ -1,11 +1,11 @@
 # Stage 2 fix F1b — policy-2 scheduling rules, order-independent (RomLang)
 
 Read `AGENTS.md` first and follow it; then the common constraints of
-`C:\Users\dimag\AppData\Local\Temp\claude\62725b02b0b2ad25\71f4c833-57b7-4b74-961a-be435574531e\scratchpad\stage2-brief.md`.
-Repo `C:\Users\dimag\RomLang`; your worktree starts at `5ba3113` (branch `stage2/progress-integrity`). Windows: `npm.cmd`/`npx.cmd` from `site/`. Report in Russian.
+`%USERPROFILE%\AppData\Local\Temp\claude\62725b02b0b2ad25\71f4c833-57b7-4b74-961a-be435574531e\scratchpad\stage2-brief.md`.
+Repo `%USERPROFILE%\RomLang`; your worktree starts at `5ba3113` (branch `stage2/progress-integrity`). Windows: `npm.cmd`/`npx.cmd` from `site/`. Report in Russian.
 
 The second independent review found new defects in the policy-2 logic; the full report with exact journals is
-`C:\Users\dimag\AppData\Local\Temp\review-5ba3113-7749\review.md` (P1-A, P1-B, P1-C, P2-D, P2-E, P3-F). Patching journal by journal does not converge. Re-implement the policy-2 part on the following rules (coordinator's design decision). Keep the policy-1 compatibility harness (`tests/retention-compatibility.test.ts`, fixture `tests/fixtures/retention-9fd259e.ts`) green and unchanged in meaning.
+`%USERPROFILE%\AppData\Local\Temp\review-5ba3113-7749\review.md` (P1-A, P1-B, P1-C, P2-D, P2-E, P3-F). Patching journal by journal does not converge. Re-implement the policy-2 part on the following rules (coordinator's design decision). Keep the policy-1 compatibility harness (`tests/retention-compatibility.test.ts`, fixture `tests/fixtures/retention-9fd259e.ts`) green and unchanged in meaning.
 
 ## Rules
 1. **Policy-1 events are frozen.** Events without `schedulePolicy` are evaluated only with their stored fields (`novel`, `assisted`, `reassessment`, `result`) and the legacy logic. No policy-2 event may change how a policy-1 event counts (fixes P1-A: a late policy-2 event dated between old events must not remove old credit).

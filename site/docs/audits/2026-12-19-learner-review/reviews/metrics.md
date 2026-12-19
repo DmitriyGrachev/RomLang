@@ -57,6 +57,6 @@
 
 ## Целевые проверки
 
-- `git -c safe.directory=C:/Users/dimag/RomLang rev-parse HEAD`, `git show`, `git diff` — сверены три версии, проверяемые данные совпадают с базой.
+- `git -c safe.directory="$env:USERPROFILE/RomLang" rev-parse HEAD`, `git show`, `git diff` — сверены три версии, проверяемые данные совпадают с базой.
 - Из `site/` через `node --experimental-strip-types --input-type=commonjs` в памяти — `addRecoveryChecks`, `buildLessonSteps`, `theoryScreens`, `validateStudyPayload`, `gradeDeepAnswer`. Пересчитаны 236 и 216 заданий, подтверждены 168 шагов и сценарии таблицы.
 - Браузер, сервер, генерацию, сборку, тестовые наборы, tsc и валидаторы не запускал.

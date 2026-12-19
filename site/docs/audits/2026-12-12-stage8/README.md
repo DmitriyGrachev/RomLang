@@ -1,6 +1,6 @@
 # Этап 8 · Θ8 · Разбор конкретного ответа
 
-Рабочий каталог `C:\Users\dimag\RomLang`. Ветка `stage8/error-explanations` от `60ddbc7`. Проверяемый HEAD указан в запросе ревьюеру. Состав показывает `git diff --stat 60ddbc7..HEAD`. Перед передачей остаётся посторонний `scratch.txt` в корне.
+Рабочий каталог `%USERPROFILE%\RomLang`. Ветка `stage8/error-explanations` от `60ddbc7`. Проверяемый HEAD указан в запросе ревьюеру. Состав показывает `git diff --stat 60ddbc7..HEAD`. Перед передачей остаётся посторонний `scratch.txt` в корне.
 
 ## Задача и решение
 

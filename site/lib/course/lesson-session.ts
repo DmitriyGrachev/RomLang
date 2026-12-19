@@ -51,6 +51,8 @@ export type LessonSession = {
   deferredIds?: string[];
   drafts: Record<string, LessonDraft>;
   receipts: Record<string, string>;
+  /** For attempts sent as assisted, distinguish current help from earlier exposure. Display only. */
+  runHelp?: Record<string, boolean>;
   repairIds: string[];
 };
 
@@ -356,7 +358,7 @@ function readPhysicalSession(scope: string | null, key: CheckpointKey, steps: re
         || queue.slice(0, index).some(step => step.kind === 'practice' && !Object.hasOwn(receipts, step.id))) return;
       return {index, drafts: step?.kind === 'practice' ? {[step.id]: recoveredDraft(draft, step, chapterId)} : {}, receipts, repairIds};
     }
-    if (Object.keys(saved).some(key => !['index', 'revisitId', 'drafts', 'receipts', 'repairIds', 'skippedIds', 'deferredIds', 'priorSeries'].includes(key))
+    if (Object.keys(saved).some(key => !['index', 'revisitId', 'drafts', 'receipts', 'runHelp', 'repairIds', 'skippedIds', 'deferredIds', 'priorSeries'].includes(key))
       || (saved.deferredIds !== undefined && (!Array.isArray(saved.deferredIds)
         || new Set(saved.deferredIds).size !== saved.deferredIds.length
         || saved.deferredIds.some(id => !practice.get(id)?.exercise.audio || Object.hasOwn(saved.receipts, id))))
@@ -366,6 +368,11 @@ function readPhysicalSession(scope: string | null, key: CheckpointKey, steps: re
       || !record(saved.drafts) || Object.keys(saved.drafts).some(id => !practice.has(id))
       || (saved.revisitId !== undefined && !queue.slice(0, saved.index)
         .some(step => step.kind === 'practice' && step.id === saved.revisitId))) return;
+    if (record(saved.runHelp)) {
+      const help = saved.runHelp;
+      saved.runHelp = Object.fromEntries(receipts.flatMap(([, id]) =>
+        typeof help[id] === 'boolean' ? [[id, help[id]]] : []));
+    } else delete saved.runHelp;
     const drafts = Object.fromEntries(Object.entries(saved.drafts)
       .map(([id, draft]) => [id, recoveredDraft(draft, practice.get(id)!, chapterId)]));
     // Older checkpoints contained only skippedIds. Recover their verified
@@ -580,7 +587,7 @@ export function finishLessonSession(scope: string | null, key: CheckpointKey, ch
 }
 
 export function lessonResults(steps: readonly LessonStep[], attempts: ReadonlyMap<string, StudyEvidence>,
-  unconfirmedAttempts: ReadonlySet<string>, context?: {chapter: DeepChapter; history: readonly StudyEvidence[]}) {
+  unconfirmedAttempts: ReadonlySet<string>, context?: {chapter: DeepChapter; history: readonly StudyEvidence[]; runHelp?: LessonSession['runHelp']}) {
   // Восстановленных квитанций может ещё не быть в снимке. Прогресс главы
   // объединяет контакты по ID и учитывает их в порядке времени события.
   const effective = context?.chapter.profile === 'phrase'
@@ -598,8 +605,9 @@ export function lessonResults(steps: readonly LessonStep[], attempts: ReadonlyMa
     } else if (receipt && (receipt.status === 'correct' || needsStudyRepair(receipt))) {
       total++;
       const flags = (receipt.rules ?? 0) >= 7 ? effective?.get(receipt.id) ?? receipt : receipt;
-      // Основной шаг хранит первую попытку этого прохода. Новизна семьи важна только для прогресса.
-      if (receipt.status === 'correct' && flags.assisted === false) firstRight++;
+      // Respect the journal for legacy receipts and assistance reported only by the server.
+      const assisted = context?.runHelp?.[receipt.id] ?? flags.assisted;
+      if (receipt.status === 'correct' && assisted === false) firstRight++;
     }
   }
   return {firstRight, total, pending};

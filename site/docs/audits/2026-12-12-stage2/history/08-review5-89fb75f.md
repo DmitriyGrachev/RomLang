@@ -8,7 +8,7 @@
 
 ### P1-1. Перед сроком экран сам показывает старый ответ с подсказкой, после срока допускает самостоятельный зачёт
 
-[DeepCourse.tsx, строки 184–187](C:/Users/dimag/RomLang/site/app/components/DeepCourse.tsx:184), [258–273](C:/Users/dimag/RomLang/site/app/components/DeepCourse.tsx:258), [345–350](C:/Users/dimag/RomLang/site/app/components/DeepCourse.tsx:345). [Компонентный сценарий](./draft5.test.ts) и [вывод](./draft5.txt).
+[DeepCourse.tsx, строки 184–187](../../../../app/components/DeepCourse.tsx#L184), [258–273](../../../../app/components/DeepCourse.tsx#L258), [345–350](../../../../app/components/DeepCourse.tsx#L345). [Компонентный сценарий](./draft5.test.ts) и [вывод](./draft5.txt).
 
 1. 31.12.2025 10:00 верно ответить «carte» на G.A0.01.practice.06. На следующий день в 10:00 открыть G.A0.01~control~G.A0.01.o1. Для G.A0.01.control.01 нажать «Показать подсказку», набрать «Maria este aici» и уйти без отправки. В журнале есть help от 01.01, в черновике остались текст и флаг помощи.
 2. 02.01 10:00 открыть проверку всей главы G.A0.01~control. Первым идёт G.A0.01.control.02, ответить «Paul este aici.».
@@ -23,7 +23,7 @@
 
 ### P1-2. Ключи в параллельной попытке того же резерва не влияют на самостоятельный результат
 
-[ExamLab.tsx, строки 70–71](C:/Users/dimag/RomLang/site/app/components/ExamLab.tsx:70), [184](C:/Users/dimag/RomLang/site/app/components/ExamLab.tsx:184), [225](C:/Users/dimag/RomLang/site/app/components/ExamLab.tsx:225), [exam-engine.ts, строки 110 и 132](C:/Users/dimag/RomLang/site/lib/course/exam-engine.ts:110), [166–182](C:/Users/dimag/RomLang/site/lib/course/exam-engine.ts:166). [Сценарий parallel](./cases5.mjs) и [вывод](./cases5.txt).
+[ExamLab.tsx, строки 70–71](../../../../app/components/ExamLab.tsx#L70), [184](../../../../app/components/ExamLab.tsx#L184), [225](../../../../app/components/ExamLab.tsx#L225), [exam-engine.ts, строки 110 и 132](../../../../lib/course/exam-engine.ts#L110), [166–182](../../../../lib/course/exam-engine.ts#L166). [Сценарий parallel](./cases5.mjs) и [вывод](./cases5.txt).
 
 - 01.01 10:00 начать EX.B2.R1 версии 2.0.0 с таймером, sessionId=timed-1. Через «Все пробники» в 10:00:10 открыть тот же R1 без таймера, sessionId=learn. В 10:00:20 нажать «Открыть ключи и пояснения». Все шесть ключей первого блока совпадают с текущей проверкой, хотя порядок вариантов меняется.
 - Вернуться в timed-1. С 10:00:30 отправить правильные ответы и завершить части. 02.01 10:00 пройти EX.B2.R2, sessionId=timed-2, без помощи. Для точного повтора скрипт отправляет по порядку заданий первый принятый ответ для чтения и языка, после каждого раздела submit-part, два непустых текста письма, submit-part и review от teacher-reported по 2 балла за каждый из восьми критериев. Шаг 10 секунд, перед каждым текстом дополнительно 15 минут. Тексты моделей используются только как воспроизводимые тестовые данные.
@@ -33,7 +33,7 @@
 
 ### P1-3. Поздняя синхронизация первого открытия оставляет знакомый резерв в зачёте
 
-[exam-engine.ts, строка 76](C:/Users/dimag/RomLang/site/lib/course/exam-engine.ts:76), [141–143](C:/Users/dimag/RomLang/site/lib/course/exam-engine.ts:141), [166–182](C:/Users/dimag/RomLang/site/lib/course/exam-engine.ts:166), [learning-sync-v2.ts, строки 29–43](C:/Users/dimag/RomLang/site/lib/course/learning-sync-v2.ts:29). [Сценарий late](./cases5.mjs).
+[exam-engine.ts, строка 76](../../../../lib/course/exam-engine.ts#L76), [141–143](../../../../lib/course/exam-engine.ts#L141), [166–182](../../../../lib/course/exam-engine.ts#L166), [learning-sync-v2.ts, строки 29–43](../../../../lib/course/learning-sync-v2.ts#L29). [Сценарий late](./cases5.mjs).
 
 Повторить предыдущий журнал, но открыть learn на устройстве A без сети в 09:00:10 и показать ключи в 09:00:20. Сначала пройти timed-1 на устройстве Б в 10:00 и timed-2 на следующий день. Квитанции устройств проверены по отдельности. Оба порядка доставки проведены через postEventsV2 и getStateV2 в MemoryLearningStore.
 
@@ -48,7 +48,7 @@
 
 ### P2-4. Более поздняя расшифровка может стереть первую самостоятельную попытку аудирования из статистики
 
-[StudyStudio.tsx, строки 36–37](C:/Users/dimag/RomLang/site/app/components/StudyStudio.tsx:36), [study-validation.ts, строка 38](C:/Users/dimag/RomLang/site/lib/course/study-validation.ts:38), [115](C:/Users/dimag/RomLang/site/lib/course/study-validation.ts:115), [progress.ts, строки 24–42](C:/Users/dimag/RomLang/site/lib/course/view-data/progress.ts:24). [Сценарий audio](./cases5.mjs).
+[StudyStudio.tsx, строки 36–37](../../../../app/components/StudyStudio.tsx#L36), [study-validation.ts, строка 38](../../../../lib/course/study-validation.ts#L38), [115](../../../../lib/course/study-validation.ts#L115), [progress.ts, строки 24–42](../../../../lib/course/view-data/progress.ts#L24). [Сценарий audio](./cases5.mjs).
 
 01.01 устройство А воспроизводит запись G.B2.01, основной сценарий, без текста. В 10:00 отправляет listening с assisted=false и ответами «eroare», «în sala de ședințe», «o fișă de circulație a documentelor», «galbenă». В 11:00 устройство Б открывает расшифровку, help с targetId=G.B2.01.listen.main. Если А был без сети, его ответ приходит позднее.
 

@@ -54,7 +54,7 @@ NN обозначает `work/a0v2/G.A0.NN.json`, @ — строку в нём. 
 
 ## Проверки и передача
 
-Из корня, Git с разовым `-c safe.directory=C:/Users/dimag/RomLang`. HEAD отличался, проверял объекты указанного SHA.
+Из корня, Git с разовым `-c safe.directory="$env:USERPROFILE/RomLang"`. HEAD отличался, проверял объекты указанного SHA.
 
 | Команда | Результат |
 |---|---|

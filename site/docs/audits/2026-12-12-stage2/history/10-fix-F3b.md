@@ -1,11 +1,11 @@
 # Stage 2 fix F3b — re-review #5 exam findings P1-2 and P1-3 (RomLang)
 
 Read `AGENTS.md` first and follow it; then the common constraints of
-`C:\Users\dimag\AppData\Local\Temp\claude\62725b02b0b2ad25\71f4c833-57b7-4b74-961a-be435574531e\scratchpad\stage2-brief.md` (W3 = exam source and novelty).
-Repo `C:\Users\dimag\RomLang`; your worktree starts at `89fb75f` (branch `stage2/progress-integrity`). Windows: `npm.cmd`/`npx.cmd` from `site/`. Report in Russian.
+`%USERPROFILE%\AppData\Local\Temp\claude\62725b02b0b2ad25\71f4c833-57b7-4b74-961a-be435574531e\scratchpad\stage2-brief.md` (W3 = exam source and novelty).
+Repo `%USERPROFILE%\RomLang`; your worktree starts at `89fb75f` (branch `stage2/progress-integrity`). Windows: `npm.cmd`/`npx.cmd` from `site/`. Report in Russian.
 A parallel fixer handles practice drafts and listening statistics (`DeepCourse.tsx`, `practice-draft.ts`, `StudyStudio.tsx`, `view-data/progress.ts`, study validation) — do not touch those files.
 
-Findings with journals and scripts: `C:\Users\dimag\AppData\Local\Temp\review-89fb75f-832147710\review.md` (P1-2, P1-3; scenario `cases5.mjs` «parallel» and «late» next to it).
+Findings with journals and scripts: `%USERPROFILE%\AppData\Local\Temp\review-89fb75f-832147710\review.md` (P1-2, P1-3; scenario `cases5.mjs` «parallel» and «late» next to it).
 
 Decision (coordinator): **exam eligibility is derived from the full chronology of exposure to the paper, not from flags fixed at acceptance time.**
 1. An attempt of paper P counts as an independent (eligible) attempt only if no exposure of P happened before or during it: any earlier opening of P in any format (timed, learn, sample of the same material), and any key/explanation reveal of P (in any session, incl. a finished repeat's key screen) at a time before that attempt's completion. Determine this at reduce/view time from all known events, so both delivery orders give the same result. Ties: define a stable rule (reveal/open counts first, then id) and test it.

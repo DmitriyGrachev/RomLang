@@ -2,7 +2,7 @@
 
 Read `AGENTS.md` at the repo root first and follow it strictly. Report in Russian.
 
-Repo `C:\Users\dimag\RomLang`; your worktree starts at the current `feat/pre-waves` head (stage 1 approved and merged). Windows: `npm.cmd` / `npx.cmd`, run from `site/`. The app is in `site/`.
+Repo `%USERPROFILE%\RomLang`; your worktree starts at the current `feat/pre-waves` head (stage 1 approved and merged). Windows: `npm.cmd` / `npx.cmd`, run from `site/`. The app is in `site/`.
 
 Source documents (read the parts named in your workstream):
 - plan: `site/docs/audits/2026-12-12-stage0/README.md`, section «Этап 2. Честный учёт прогресса и экзаменов»;

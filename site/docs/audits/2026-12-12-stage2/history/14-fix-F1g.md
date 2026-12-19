@@ -1,9 +1,9 @@
 # Stage 2 fix F1g — re-review #7 exam findings (RomLang)
 
 Read `AGENTS.md` first and follow it. Stage-2 handoff with all binding decisions: `site/docs/audits/2026-12-12-stage2/README.md` and `site/docs/audits/2026-12-12-stage2/history/` (esp. `10-fix-F3b.md`, `12-fix-F1f.md`) and `site/docs/exam-exposure.md`.
-Repo `C:\Users\dimag\RomLang`; your worktree starts at `fa698c1` (branch `stage2/progress-integrity`). Windows: `npm.cmd`/`npx.cmd` from `site/`. Report in Russian.
+Repo `%USERPROFILE%\RomLang`; your worktree starts at `fa698c1` (branch `stage2/progress-integrity`). Windows: `npm.cmd`/`npx.cmd` from `site/`. Report in Russian.
 
-Findings with journals and runnable scripts (`extra.mjs`, `cases6.mjs`, `9fd259e.ts`, `6feea97.ts` next to it): `C:\Users\dimag\AppData\Local\Temp\review-62f306b-74e4910c\review.md`. Fix:
+Findings with journals and runnable scripts (`extra.mjs`, `cases6.mjs`, `9fd259e.ts`, `6feea97.ts` next to it): `%USERPROFILE%\AppData\Local\Temp\review-62f306b-74e4910c\review.md`. Fix:
 
 1. **P1-1 — legacy help keeps its legacy meaning.** A `help` without `exposurePolicy` inside an attempt whose completing submit is also without `exposurePolicy` keeps the 9fd259e meaning: it marks the attempt assisted regardless of device timestamps (the old validator accepted help only before completion, so its presence proves it happened during the work). The time-based rule applies only to new-policy receipts/attempts. Replay in both delivery orders; test the review's legacy journal (9fd259e and 6feea97 give assisted=true, met=false — so must we) and a new-policy post-completion reveal (does not change the completed attempt).
 2. **P1-2 — ordering time ≠ timer time.** The contact-time clamp (Principle A) may move the *ordering* timestamp of a manual `submit-part`, but the next part's timer must start from the original (device) submit time, bounded by the original deadline — never from the clamped time. Store the original time in an optional field if needed (strictly validated, live only). Section length available to the learner must stay exactly the configured duration. Test: the review's journal (control 2 700 s, answer at 11:15:10 rejected, 49.6 → met=false; with the parallel start the result must be the same), plus auto-submit, `secondsUsed`, both delivery orders.

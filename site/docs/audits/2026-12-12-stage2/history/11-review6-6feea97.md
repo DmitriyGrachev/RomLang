@@ -10,7 +10,7 @@
 
 ### P1-1. При поздней доставке теряется уже показанный ключ, если на другом устройстве сменили раздел
 
-[exam-engine.ts:107–127](C:/Users/dimag/RomLang/site/lib/course/exam-engine.ts:107), [ExamLab.tsx:138–144](C:/Users/dimag/RomLang/site/app/components/ExamLab.tsx:138), [client-sync-v2.ts:353–368](C:/Users/dimag/RomLang/site/lib/course/client-sync-v2.ts:353). [Прогон клиента](./cases6.mjs#L142), строки actual queued/conflicts/met.
+[exam-engine.ts:107–127](../../../../lib/course/exam-engine.ts#L107), [ExamLab.tsx:138–144](../../../../app/components/ExamLab.tsx#L138), [client-sync-v2.ts:353–368](../../../../lib/course/client-sync-v2.ts#L353). [Прогон клиента](./cases6.mjs#L142), строки actual queued/conflicts/met.
 
 1. На устройстве А без сети в 10:00:20 открыть в learn «Открыть ключи и пояснения». Клиент принимает exam/help, whenQueued возвращает true, экран разрешает показ.
 2. На Б открыть ту же learn и в 10:00:30 сдать чтение пустым, подтвердить переход к языковой части. Вернуть сеть на А. Никакого расхождения часов нет.
@@ -22,7 +22,7 @@
 
 ### P1-2. Часы второго устройства меняют порядок уже известных показа и сдачи
 
-[learning-errors.ts:16–28](C:/Users/dimag/RomLang/site/lib/course/learning-errors.ts:16), [exam-engine.ts:201–218](C:/Users/dimag/RomLang/site/lib/course/exam-engine.ts:201), [ExamLab.tsx:123](C:/Users/dimag/RomLang/site/app/components/ExamLab.tsx:123). Вывод skew before/after и before/after postcompletion reveal.
+[learning-errors.ts:16–28](../../../../lib/course/learning-errors.ts#L16), [exam-engine.ts:201–218](../../../../lib/course/exam-engine.ts#L201), [ExamLab.tsx:123](../../../../app/components/ExamLab.tsx#L123). Вывод skew before/after и before/after postcompletion reveal.
 
 - В первом журнале последняя запись текста в timed-1 в 10:42:20. На А открыть ключи learn с отметкой 10:42:50. Дождаться синхронизации, на Б обновить состояние. Б уже видит firstRevealAt=10:42:50, timed-1 исключён. На Б со слегка отстающими часами сдать письмо в 10:42:30. Теперь timed-1 снова считается первым и самостоятельным. С оценкой преподавателя и R2 получено met=true. Ожидалось false, ключи раскрыты до сдачи, устройство об этом знало.
 - Обратный журнал без R2. Сдать timed-1 в 10:42:30, внести оценку в 10:42:40. Б загрузило завершённую работу и видит её в eligible. На Б открыть ключи learn, часы Б показывают 10:42:10. Запись проходит, eligible становится пустым. Ожидалось сохранение timed-1. Сам интерфейс предупреждает о последствиях лишь для незавершённых работ.
@@ -31,7 +31,7 @@
 
 ### P2-3. Два первых открытия одного R1 на границе политик
 
-[exam-engine.ts:88–92](C:/Users/dimag/RomLang/site/lib/course/exam-engine.ts:88), [209–218](C:/Users/dimag/RomLang/site/lib/course/exam-engine.ts:209), [ExamLab.tsx:80](C:/Users/dimag/RomLang/site/app/components/ExamLab.tsx:80). Вывод legacy via V2.
+[exam-engine.ts:88–92](../../../../lib/course/exam-engine.ts#L88), [209–218](../../../../lib/course/exam-engine.ts#L209), [ExamLab.tsx:80](../../../../app/components/ExamLab.tsx#L80). Вывод legacy via V2.
 
 До обновления А без сети открыло learn для R1 в 09:00:10 01.01. На Б обе работы базового журнала сданы и получили оценки до обновления. В хранилище они без exposurePolicy. После обновления А доставляет старую квитанцию старта без поля версии. Для воспроизведения исторические работы помещены в MemoryLearningStore как уже принятые, отложенная квитанция отправлена через postEventsV2.
 
@@ -41,7 +41,7 @@
 
 ### P2-4. При уже известной расшифровке статистика может засчитать самостоятельное аудирование
 
-[StudyStudio.tsx:36–37](C:/Users/dimag/RomLang/site/app/components/StudyStudio.tsx:36), [learning-errors.ts:17–25](C:/Users/dimag/RomLang/site/lib/course/learning-errors.ts:17), [study-validation.ts:119–123](C:/Users/dimag/RomLang/site/lib/course/study-validation.ts:119). Последний блок actual audio.
+[StudyStudio.tsx:36–37](../../../../app/components/StudyStudio.tsx#L36), [learning-errors.ts:17–25](../../../../lib/course/learning-errors.ts#L17), [study-validation.ts:119–123](../../../../lib/course/study-validation.ts#L119). Последний блок actual audio.
 
 01.01 на Б прослушать G.B2.01 main, набрать «eroare», «în sala de ședințe», «o fișă de circulație a documentelor», «galbenă». На А открыть расшифровку, help для G.B2.01.listen.main в 11:00:00. На Б получить это событие через refresh и после этого отправить готовую форму. На часах Б 10:59:50, в самой форме transcript=false и played=true.
 
@@ -49,7 +49,7 @@
 
 ### P2-5. После поздней доставки расшифровки экран ответа расходится с прогрессом
 
-[deep-engine.ts:16–19](C:/Users/dimag/RomLang/site/lib/course/deep-engine.ts:16), [StudyStudio.tsx:34–38](C:/Users/dimag/RomLang/site/app/components/StudyStudio.tsx:34), [progress.ts:42–44](C:/Users/dimag/RomLang/site/lib/course/view-data/progress.ts:42). Вывод audio receipt и первый блок actual audio.
+[deep-engine.ts:16–19](../../../../lib/course/deep-engine.ts#L16), [StudyStudio.tsx:34–38](../../../../app/components/StudyStudio.tsx#L34), [progress.ts:42–44](../../../../lib/course/view-data/progress.ts#L42). Вывод audio receipt и первый блок actual audio.
 
 Те же ответы. А открывает текст в 11:00 без сети. Б в 12:00 отвечает после прослушивания, отправляет первым и оставляет экран результата открытым. А синхронизируется. На Б вернуться на вкладку, чтобы сработало обновление. В полном состоянии help стоит перед listening. progressViewData относит 3/4 к помощи. listeningReceiptSummary возвращает assisted=false, StudyStudio показывает «Учебная проверка синтетической речи». В другом порядке доставки для тех же действий показывает «Результат с помощью».
 
@@ -57,8 +57,8 @@
 
 ## Неблокирующие замечания
 
-- **P3-6**. [exam-engine.ts:71–92](C:/Users/dimag/RomLang/site/lib/course/exam-engine.ts:71). Для валидных start, help, submit-part и reveal передал вручную exposurePolicy со значениями 0, 3, «oops» и null. Все 16 запросов приняты и заменены на 2. Обхода политики нет, но требование строгой проверки входного поля не выполнено. При наличии поля проверять тип и допустимую версию до нормализации. Само reveal до завершения попытки отклоняется. Неверный explicitHelp у listening отклоняется.
-- **P3-7**. [study-validation.ts:41](C:/Users/dimag/RomLang/site/lib/course/study-validation.ts:41), [123](C:/Users/dimag/RomLang/site/lib/course/study-validation.ts:123). Два обычных listening G.B2.01 main в 10:00 и 12:00, без help. Хранимые novel и прямой reduceEvents дают [true,false]. Явный validateEvent(...,true) с последовательным добавлением возвращает [true,true] как для старых, так и для новых событий. При replay prior пуст. Сохранять записанный boolean novel при явном воспроизведении. Это существовавшее ранее отличие, на текущий подсчёт первой самостоятельной попытки не влияет. Для старых попыток упражнений без novel также сохраняется ранее известная разница явной проверки и прямой свёртки.
+- **P3-6**. [exam-engine.ts:71–92](../../../../lib/course/exam-engine.ts#L71). Для валидных start, help, submit-part и reveal передал вручную exposurePolicy со значениями 0, 3, «oops» и null. Все 16 запросов приняты и заменены на 2. Обхода политики нет, но требование строгой проверки входного поля не выполнено. При наличии поля проверять тип и допустимую версию до нормализации. Само reveal до завершения попытки отклоняется. Неверный explicitHelp у listening отклоняется.
+- **P3-7**. [study-validation.ts:41](../../../../lib/course/study-validation.ts#L41), [123](../../../../lib/course/study-validation.ts#L123). Два обычных listening G.B2.01 main в 10:00 и 12:00, без help. Хранимые novel и прямой reduceEvents дают [true,false]. Явный validateEvent(...,true) с последовательным добавлением возвращает [true,true] как для старых, так и для новых событий. При replay prior пуст. Сохранять записанный boolean novel при явном воспроизведении. Это существовавшее ранее отличие, на текущий подсчёт первой самостоятельной попытки не влияет. Для старых попыток упражнений без novel также сохраняется ранее известная разница явной проверки и прямой свёртки.
 
 ## Статус ревью № 5
 

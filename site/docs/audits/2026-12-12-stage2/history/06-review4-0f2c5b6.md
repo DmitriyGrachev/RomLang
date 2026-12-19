@@ -8,9 +8,9 @@
 
 ### P1-1. Тренировка вытесняет уже синхронизированную проверку
 
-[DeepCourse.tsx:214–225,278–280](C:/Users/dimag/RomLang/site/app/components/DeepCourse.tsx:214), [practice-draft.ts:11–18](C:/Users/dimag/RomLang/site/lib/course/practice-draft.ts:11), [retention-schedule.ts:54–72,177–182](C:/Users/dimag/RomLang/site/lib/course/retention-schedule.ts:54). Скрипты [ui.test.ts](./ui.test.ts) и [probe.mjs](./probe.mjs).
+[DeepCourse.tsx:214–225,278–280](../../../../app/components/DeepCourse.tsx#L214), [practice-draft.ts:11–18](../../../../lib/course/practice-draft.ts#L11), [retention-schedule.ts:54–72,177–182](../../../../lib/course/retention-schedule.ts#L54). Скрипты [ui.test.ts](./ui.test.ts) и [probe.mjs](./probe.mjs).
 
-1. C1 01.01, R 02.01. Синхронизировать C2 от 09.01 10:00:30. Часы устройства показывают 09.01 10:00:00. Такое опережение разрешено валидатором. На маршруте `G.A0.01~control~G.A0.01.o1` открыть C2, как в тесте [lesson-interactions.test.ts:397–443](C:/Users/dimag/RomLang/site/tests/lesson-interactions.test.ts:397).
+1. C1 01.01, R 02.01. Синхронизировать C2 от 09.01 10:00:30. Часы устройства показывают 09.01 10:00:00. Такое опережение разрешено валидатором. На маршруте `G.A0.01~control~G.A0.01.o1` открыть C2, как в тесте [lesson-interactions.test.ts:397–443](../../../../tests/lesson-interactions.test.ts#L397).
 2. Убедиться, что экран обещает тренировку без изменения зачёта и срока. В 10:00:00 отправить «Ana este acolo.». Для обеих строк таблицы новый ответ неверный и действительно имеет `intent='training'`.
 
 | Синхронизированный C2 | До тренировки | После тренировки |
@@ -26,7 +26,7 @@
 
 ### P1-2. Предыдущий разбор показывает ключ следующего задания без регистрации помощи
 
-[DeepCourse.tsx:170–174,228,240–247](C:/Users/dimag/RomLang/site/app/components/DeepCourse.tsx:170). Воспроизведено в [ui.test.ts](./ui.test.ts), вывод [ui.txt](./ui.txt).
+[DeepCourse.tsx:170–174,228,240–247](../../../../app/components/DeepCourse.tsx#L170). Воспроизведено в [ui.test.ts](./ui.test.ts), вывод [ui.txt](./ui.txt).
 
 - C1 01.01, R 02.01, help для Z 09.01. 23.01 открыть `G.A0.01~retention~G.A0.01.o1`. Серия состоит из C1 и R.
 - На C1 открыть «Открыть предыдущий разбор». В нём показан ключ R «Ana este acasă.». Обработчик onToggle не отправляет ни одного события, поскольку сравнивает семью разбора только с текущим C1.
@@ -36,7 +36,7 @@
 
 ### P2-3. Старый черновик с подсказкой скрывает доступную проверку и закрывает день
 
-[practice-draft.ts:75–94](C:/Users/dimag/RomLang/site/lib/course/practice-draft.ts:75), [review-queue.ts:111–130](C:/Users/dimag/RomLang/site/lib/course/review-queue.ts:111), [today.ts:110–145](C:/Users/dimag/RomLang/site/lib/course/view-data/today.ts:110). Скрипты [probe.mjs](./probe.mjs) и [edges.mjs](./edges.mjs).
+[practice-draft.ts:75–94](../../../../lib/course/practice-draft.ts#L75), [review-queue.ts:111–130](../../../../lib/course/review-queue.ts#L111), [today.ts:110–145](../../../../lib/course/view-data/today.ts#L110). Скрипты [probe.mjs](./probe.mjs) и [edges.mjs](./edges.mjs).
 
 C1 01.01. На маршруте цели 02.01 открыть R, запросить подсказку и оставить черновик `ids=[R], index=0, answer="Ana", help=true, wordHelp=false, receipt=""`. Добавить help для Z 03.01 и для C1, C2 04.01. Срез 23.01 ровно через 21 сутки после помощи по R.
 
@@ -46,7 +46,7 @@ C1 01.01. На маршруте цели 02.01 открыть R, запроси�
 
 ### P2-4. Валидатор пропускает некорректные поля, возможен зачёт при явной отметке помощи
 
-[study-validation.ts:72–77,89–97](C:/Users/dimag/RomLang/site/lib/course/study-validation.ts:72), [retention-schedule.ts:70–72,191](C:/Users/dimag/RomLang/site/lib/course/retention-schedule.ts:70). Скрипты [probe.mjs](./probe.mjs) и [edges.mjs](./edges.mjs).
+[study-validation.ts:72–77,89–97](../../../../lib/course/study-validation.ts#L72), [retention-schedule.ts:70–72,191](../../../../lib/course/retention-schedule.ts#L70). Скрипты [probe.mjs](./probe.mjs) и [edges.mjs](./edges.mjs).
 
 После C1 01.01 отправить 02.01 R «Ana este acasă.» через validateEvent. К обычному payload по отдельности добавить `intent:true`, `intent:"Training"`, `explicitHelp:"true"` или `explicitHelp:null`. Все четыре события приняты и дают retained=true. Неизвестный intent исчезает, ошибочный explicitHelp становится false. При явном replay также принимается `schedulePolicy:"oops"`.
 
@@ -58,7 +58,7 @@ C1 01.01. На маршруте цели 02.01 открыть R, запроси�
 
 ### P3-5. Историческая симуляция очереди использует новое правило переоценки после одной подсказки
 
-[review-queue.ts:133–146](C:/Users/dimag/RomLang/site/lib/course/review-queue.ts:133), [study-validation.ts:66–71](C:/Users/dimag/RomLang/site/lib/course/study-validation.ts:66), [retention-9fd259e.ts:309–312](C:/Users/dimag/RomLang/site/tests/fixtures/retention-9fd259e.ts:309). Скрипты [probe.mjs](./probe.mjs) и [sweep4.mjs](./sweep4.mjs).
+[review-queue.ts:133–146](../../../../lib/course/review-queue.ts#L133), [study-validation.ts:66–71](../../../../lib/course/study-validation.ts#L66), [retention-9fd259e.ts:309–312](../../../../tests/fixtures/retention-9fd259e.ts#L309). Скрипты [probe.mjs](./probe.mjs) и [sweep4.mjs](./sweep4.mjs).
 
 Только политика 1, валидатор 9fd259e. C1 01.01, 02.01 help для R и Z без ответов. На 14.02 исходная очередь пуста. historicalObjectiveSource выдаёт R с датой 02.01 и просрочкой 43 дня. На 3 600 срезах обнаружено 124 расхождения исторической очереди. Статусы глав после исправления P3-7 совпали во всех случаях.
 
@@ -66,7 +66,7 @@ C1 01.01. На маршруте цели 02.01 открыть R, запроси�
 
 ### P3-6. Один слишком длинный ответ уничтожает остальные сохранённые черновики
 
-[DeepCourse.tsx:207–211,288](C:/Users/dimag/RomLang/site/app/components/DeepCourse.tsx:207), [practice-draft.ts:53–54,68–74](C:/Users/dimag/RomLang/site/lib/course/practice-draft.ts:53). Скрипт [probe.mjs](./probe.mjs).
+[DeepCourse.tsx:207–211,288](../../../../app/components/DeepCourse.tsx#L207), [practice-draft.ts:53–54,68–74](../../../../lib/course/practice-draft.ts#L53). Скрипт [probe.mjs](./probe.mjs).
 
 После C1 на R вставить 4 001 символ, переключиться в practice на practice.06, набрать «Mar» и сохранить. После синхронизации верного R 02.01 вернуться 09.01 в retention. Активен Z, сохранённых ответов нет. При коротком вводе на R в inputs остаются оба текста. Поле на экране допускает ввод длиннее 4 000, проверка одного элемента inputs отвергает весь объект.
 
@@ -74,7 +74,7 @@ C1 01.01. На маршруте цели 02.01 открыть R, запроси�
 
 ### P3-7. Экспортированная функция срока расходится с расчётом цели
 
-[deep-progress.ts:142–148](C:/Users/dimag/RomLang/site/lib/course/deep-progress.ts:142), [retention-schedule.ts:51–53,178](C:/Users/dimag/RomLang/site/lib/course/retention-schedule.ts:51). Скрипт [edges.mjs](./edges.mjs).
+[deep-progress.ts:142–148](../../../../lib/course/deep-progress.ts#L142), [retention-schedule.ts:51–53,178](../../../../lib/course/retention-schedule.ts#L51). Скрипт [edges.mjs](./edges.mjs).
 
 C1 01.01, R 02.01, 09.01 help для Z и верный C2 в ту же миллисекунду. Подсказка обрабатывается первой. На этом журнале retentionReadyAt возвращает 16.01, objectiveReviewSchedules.retentionDue — 09.01, фактическое открытие — 23.01. Первая функция не получает метаданные главы, пропускает ограничение по доступности отложенных семей и засчитывает C2. Передавать метаданные и использовать единую проекцию либо явно ограничить функцию историческим режимом. В проверенных рабочих экранах вызова этой функции без метаданных не нашёл, поэтому приоритет низкий.
 
@@ -104,7 +104,7 @@ C1 01.01, R 02.01, 09.01 help для Z и верный C2 в ту же милл�
 ## Изменения тестов, совместимость и смежные проверки
 
 - В diff 5ba3113..0f2c5b6 оправданы приоритет нового control, привязка одиночной проверки к маршруту цели, учёт контакта при раннем ответе, отсчёт просрочки от номинальной даты, исключение неоткрытых целей, дополнительный режим на том же сроке и условие полной порции W4. Старые фикстуры сохранены. Удаление explicitHelp из синтетических старых записей соответствует их формату.
-- В сравнении LessonRun и PracticeRun удаление intent перед проверкой равенства скрывает разницу в расписании. На пустой истории верное practice.06 «carte» 01.01 в LessonRun назначает C1 на 02.01, в PracticeRun нет назначения. При «eroare» в LessonRun срок 01.01, в PracticeRun также нет назначения. См. [feedback.mjs](./feedback.mjs), [lesson-steps.ts:150–152](C:/Users/dimag/RomLang/site/lib/course/lesson-steps.ts:150) и [retention-schedule.ts:190–192](C:/Users/dimag/RomLang/site/lib/course/retention-schedule.ts:190). Отсутствие назначения при явной тренировке закреплено решением F1c. Это различие маршрутов стоит проверять явно, отдельным дефектом его не считаю.
+- В сравнении LessonRun и PracticeRun удаление intent перед проверкой равенства скрывает разницу в расписании. На пустой истории верное practice.06 «carte» 01.01 в LessonRun назначает C1 на 02.01, в PracticeRun нет назначения. При «eroare» в LessonRun срок 01.01, в PracticeRun также нет назначения. См. [feedback.mjs](./feedback.mjs), [lesson-steps.ts:150–152](../../../../lib/course/lesson-steps.ts#L150) и [retention-schedule.ts:190–192](../../../../lib/course/retention-schedule.ts#L190). Отсутствие назначения при явной тренировке закреплено решением F1c. Это различие маршрутов стоит проверять явно, отдельным дефектом его не считаю.
 - Журнал, ID, схема и версии GRADING_RULES=4 и DEEP_VERSION=3.0.0 сохранены. На 14 400 старых событиях явный replay воспроизвёл payload без расхождений. На 3 600 срезах совпали objectiveProgress, включая оценки, evidence и accuracy, исторические сроки, статусы, режимы, серии и расписания. Расхождение в симуляции очереди описано в P3-5. В sweep4.mjs для исторической ветки передан флаг в chapterDisplayStatus и исключено новое служебное поле controlAlternative при сравнении формы объектов. Прямая свёртка старых записей без novel сохраняет отсутствие поля, явный replay восстанавливает его по прежней логике.
 - Дополнительно прошли 144 перестановки с равными метками, подсказками и дублями. На границах суток Бухареста 29.03 21:00 UTC и 25.10 22:00 UTC за 1 мс проверка закрыта, в момент границы открыта. После серии помощи 30.03 доступ 20.04, просрочка 20 дней от 31.03.
 - W2 разделяет первую самостоятельную попытку, повторы и помощь. При одинаковом времени первые две самостоятельные попытки учитываются в порядке снимка. Для G.B2.01 с 1/4 и 4/4 перестановка меняет первый результат. Отдельное правило разрешения равных меток для аудирования не задано. W5 разделяет формы, виды работы и источник оценки. По W3/F3 проверены приоритет последней преподавательской оценки, исчерпание резерва, пробный образец и истечение таймеров. Две пустые попытки R1/R2 от 01.01 на 03.01 попали в impossible, pending пуст, резерв 0.

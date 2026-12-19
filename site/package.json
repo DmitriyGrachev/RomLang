@@ -1,5 +1,5 @@
 {
-  "name": "romana-militari",
+  "name": "romlang",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -33,6 +33,10 @@
     "precheck:bundles": "npm run generate:server-catalog",
     "check:bundles": "node --experimental-strip-types scripts/check-content-bundles.mjs && node --experimental-strip-types --test tests/server-catalog.test.ts",
     "check:style": "node scripts/validate-style.mjs",
+    "check:presentation": "node --experimental-strip-types scripts/validate-presentation.mjs --partial",
+    "check:dialogues": "node --experimental-strip-types scripts/validate-dialogues.mjs --partial",
+    "check:lesson-words": "node --experimental-strip-types scripts/validate-lesson-words.mjs --partial",
+    "check:topics": "node --experimental-strip-types scripts/validate-topics.mjs --partial",
     "check:brief": "node --experimental-strip-types scripts/validate-brief.mjs",
     "check:terms": "node --experimental-strip-types scripts/validate-terms.mjs",
     "check:lexicon": "node --experimental-strip-types scripts/validate-lexicon.mjs",

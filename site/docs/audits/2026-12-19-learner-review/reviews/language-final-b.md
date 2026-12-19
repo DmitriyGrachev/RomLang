@@ -21,7 +21,7 @@
 
 ## Проверки и границы
 
-- `git -c safe.directory=C:/Users/dimag/RomLang diff -U0 da235c6 575f9f3 -- site/content/deep/A0.json site/content/romanian-glossary.json site/lib/course`, `git show` и выборки JSON в памяти. В базе `audio/manifest-v1.json:362,778–781` отстал от A0:4524,8135. В `a4d68bb` уже исправлено, все 96 аудиозаданий совпадают. Голос не слушал.
+- `git -c safe.directory="$env:USERPROFILE/RomLang" diff -U0 da235c6 575f9f3 -- site/content/deep/A0.json site/content/romanian-glossary.json site/lib/course`, `git show` и выборки JSON в памяти. В базе `audio/manifest-v1.json:362,778–781` отстал от A0:4524,8135. В `a4d68bb` уже исправлено, все 96 аудиозаданий совпадают. Голос не слушал.
 - Из `site/` команда `node --experimental-strip-types --test --test-reporter=spec tests/phrase-accepted.test.ts tests/phrase-recovery-reasons.test.ts tests/phrase-presentation.test.ts tests/phrase-tiles.test.ts tests/romanian-glossary.test.ts` дала **42/42**. Рабочая ветка двигалась. Оценки сервера повторно проверены на модулях базы через `git show` в памяти.
 - `node --experimental-strip-types --input-type=commonjs` через stdin, включая `validateEvent`, `validateStudyPayload`, `gradeDeepAnswer`, `practiceTiles`, `answerNote`. Сверены 113 образцов и 307 альтернатив, прошли 740/740 ключей в 216 заданиях и 655/655 допустимых вводов без диакритики. У 60 заданий одна верная кнопка, сработали 105/105 разборов неверного выбора.
 

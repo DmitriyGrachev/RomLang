@@ -1,12 +1,12 @@
 # Stage 2 fix F1c — re-review #3 findings (RomLang)
 
 Read `AGENTS.md` first and follow it; then the common constraints of
-`C:\Users\dimag\AppData\Local\Temp\claude\62725b02b0b2ad25\71f4c833-57b7-4b74-961a-be435574531e\scratchpad\stage2-brief.md`
+`%USERPROFILE%\AppData\Local\Temp\claude\62725b02b0b2ad25\71f4c833-57b7-4b74-961a-be435574531e\scratchpad\stage2-brief.md`
 and the design rules of the previous fix
-`C:\Users\dimag\AppData\Local\Temp\claude\62725b02b0b2ad25\71f4c833-57b7-4b74-961a-be435574531e\scratchpad\stage2-f1b.md` (still binding).
-Repo `C:\Users\dimag\RomLang`; your worktree starts at `8e22162` (branch `stage2/progress-integrity`). Windows: `npm.cmd`/`npx.cmd` from `site/`. Report in Russian.
+`%USERPROFILE%\AppData\Local\Temp\claude\62725b02b0b2ad25\71f4c833-57b7-4b74-961a-be435574531e\scratchpad\stage2-f1b.md` (still binding).
+Repo `%USERPROFILE%\RomLang`; your worktree starts at `8e22162` (branch `stage2/progress-integrity`). Windows: `npm.cmd`/`npx.cmd` from `site/`. Report in Russian.
 
-Findings with exact journals and repro scripts: `C:\Users\dimag\AppData\Local\Temp\review-8e22162-53777\review.md` (scripts `*.mjs` next to it; run from `site/` with `node --experimental-strip-types <abs path>`). Fix all of P1-1, P1-2, P2-3, P2-4, P2-5, P2-6, P3-7 using these coordinator decisions:
+Findings with exact journals and repro scripts: `%USERPROFILE%\AppData\Local\Temp\review-8e22162-53777\review.md` (scripts `*.mjs` next to it; run from `site/` with `node --experimental-strip-types <abs path>`). Fix all of P1-1, P1-2, P2-3, P2-4, P2-5, P2-6, P3-7 using these coordinator decisions:
 
 1. **P1-1 — the role shown is a ceiling.** When the screen shows «тренировка», the submitted attempt stores an optional payload field (e.g. `intent: 'training'`, stamped by live validation only from the client's request; absent on old events). At reduce time an attempt with that intent is never evidence, never changes credit, intervals or due dates (it only counts as exposure). A «проверка» shown may still be downgraded to training at reduce time (lowering is safe). Additionally, recompute the role right before submit using the actual submit time; if it changed from training to check, do not submit — show the warning and require a new press. Cover both review journals (minute boundary; future-dated synced C2 within clock skew) with tests. Append-only: the field is optional, replay keeps stored values; no GRADING_RULES/DEEP_VERSION change unless grading of answers changes (it must not).
 2. **P1-2 — a receipt never blocks access.** Separate «show previous result» from «what can be done next»: a saved state whose only items are already answered (receipt present) must not hide an evidence-capable item in the queue, «Сегодня» or the screen; the route offers the available item (e.g. Z) and keeps a way to open the previous review. Queue simulation and «Сегодня» must use the same key/route logic (both `G.A0.01~retention` and `G.A0.01~retention~G.A0.01.o1`). Test both routes, incl. the case where an error requires immediate recovery.

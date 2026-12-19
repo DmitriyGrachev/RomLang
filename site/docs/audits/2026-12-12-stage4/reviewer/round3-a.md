@@ -4,7 +4,7 @@
 
 ### R01 · P1 — возможная потеря зачёта при импорте резервной копии
 
-В [study-validation.ts:105](C:/Users/dimag/RomLang/site/lib/course/study-validation.ts:105) осталась логика:
+В [study-validation.ts:105](../../../../lib/course/study-validation.ts#L105) осталась логика:
 
 ```ts
 const schedulePolicy = replay ? p.schedulePolicy : SCHEDULE_POLICY;
@@ -12,7 +12,7 @@ const schedulePolicy = replay ? p.schedulePolicy : SCHEDULE_POLICY;
 
 При `context === 'import'` переменная `replay` равна `false`. Поэтому импорт переводит историческую попытку политики 2 на политику 3.
 
-Новый [тест совместимости](C:/Users/dimag/RomLang/site/tests/retention-schedule.test.ts:27) уже содержит сценарий, в котором такая замена меняет `retained: true` на `false`.
+Новый [тест совместимости](../../../../tests/retention-schedule.test.ts#L27) уже содержит сценарий, в котором такая замена меняет `retained: true` на `false`.
 
 **Прошу обязательное воспроизведение.** Для всех 19 затронутых целей взять историю из этого теста, включая ошибку десятого дня, и сравнить:
 
@@ -26,7 +26,7 @@ const schedulePolicy = replay ? p.schedulePolicy : SCHEDULE_POLICY;
 
 ### R02 · P2 — проверить завершение расширенного урока после восстановления
 
-[lesson-session.ts:255](C:/Users/dimag/RomLang/site/lib/course/lesson-session.ts:255) сдвигает сохранённую позицию после прежней очереди на количество добавленных шагов.
+[lesson-session.ts:255](../../../../lib/course/lesson-session.ts#L255) сдвигает сохранённую позицию после прежней очереди на количество добавленных шагов.
 
 Это логично для сохранения позиции на повторе. Однако текущий тест проверяет восстановленный индекс, не проходя последующую логику `reconcileLessonSession` и итогового экрана.
 

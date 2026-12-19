@@ -2,8 +2,8 @@
 // Same physical queue: preserve the historical storage identity.
 export const learnerDraftKeys = new Map<string, [hash: string, length: number, draftHash: string, draftLength: number]>([
   ['G.A0.01', ['f14c99dd', 54690, '2bff43cc', 51687]],
-  ['G.A1.01', ['d29262f9', 89382, 'e15bf670', 55421]],
-  ['G.A1.02', ['c810fc91', 87514, 'c045eada', 56713]],
+  ['G.A1.01', ['b73ad527', 89381, 'e15bf670', 55421]],
+  ['G.A1.02', ['fc8ccd3b', 87526, 'c045eada', 56713]],
   ['G.A1.03', ['89cdfdec', 90945, '6ba0af06', 57051]],
   ['G.A1.25', ['c987aecf', 68780, '22a6f06c', 42157]],
   ['G.A1.04', ['d436ec65', 84551, '1c97bf9', 53919]],
@@ -19,7 +19,7 @@ export const learnerDraftKeys = new Map<string, [hash: string, length: number, d
   ['G.A1.14', ['676f039', 95504, '67d2a814', 59855]],
   ['G.A1.15', ['47976b6e', 86333, 'd0a3fe03', 56648]],
   ['G.A1.16', ['4bd592d9', 81493, '336d0f5d', 53382]],
-  ['G.A1.17', ['fb567699', 93199, '98b0d7b1', 58095]],
+  ['G.A1.17', ['ff51ea5e', 93220, '98b0d7b1', 58095]],
   ['G.A1.18', ['7dcce4b6', 88062, 'ca2e4a38', 54773]],
   ['G.A1.19', ['b68ddfd7', 101151, 'd19c52bc', 65571]],
   ['G.A1.20', ['c95ca11', 87624, '7ca882b5', 54814]],
@@ -27,7 +27,7 @@ export const learnerDraftKeys = new Map<string, [hash: string, length: number, d
   ['G.A1.22', ['911196c0', 82833, '26e95cc0', 54221]],
   ['G.A1.26', ['3f04941e', 63565, '245b7f89', 39244]],
   ['G.A1.23', ['40ea728b', 86661, '59cef465', 55674]],
-  ['G.A1.24', ['7d4f2de0', 103400, '1555a091', 64658]],
+  ['G.A1.24', ['1ab1c814', 103576, '1555a091', 64658]],
   ['G.B1.15', ['3d6ce190', 85226, '1853694a', 81991]],
 ]);
 

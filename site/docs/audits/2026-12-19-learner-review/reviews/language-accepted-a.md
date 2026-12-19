@@ -13,6 +13,6 @@
 
 **Координатору · P3**. В `lib/course/grading-rules.ts:6` по-прежнему 7. Для `1,2 lei` в 12.08 воспроизведение сохраняет прежний зачёт, импорт правильно отклоняет ответ, обе оценки помечены 7. При сведении учесть изменение сравнения сумм в версии правил по §6.2.
 
-**Проверки из `site/`**. `git -c safe.directory=C:/Users/dimag/RomLang diff -U1 e9e8033 4e8059a` по указанным файлам и `node --experimental-strip-types --input-type=commonjs` через stdin. Сверены изменённые поля с `work/a0v2`. Проверки через `validateStudyPayload`, `gradeDeepAnswer`, `practiceTiles`, `validateEvent`, `gradeGuestReview`, `answerNote` и `stressMarker` прошли.
+**Проверки из `site/`**. `git -c safe.directory="$env:USERPROFILE/RomLang" diff -U1 e9e8033 4e8059a` по указанным файлам и `node --experimental-strip-types --input-type=commonjs` через stdin. Сверены изменённые поля с `work/a0v2`. Проверки через `validateStudyPayload`, `gradeDeepAnswer`, `practiceTiles`, `validateEvent`, `gradeGuestReview`, `answerNote` и `stressMarker` прошли.
 
 Живую речь диктора и аудио не слушал. В `audio/manifest-v1.json:49,168,476,543` у четырёх записей статус `missing`. Браузер, сервер, генерацию, сборку, общие прогоны, валидаторы и tsc не запускал.

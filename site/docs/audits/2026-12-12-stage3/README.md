@@ -4,7 +4,7 @@
 
 | Что | Где |
 | --- | --- |
-| Рабочий каталог | `C:\Users\dimag\RomLang` |
+| Рабочий каталог | `%USERPROFILE%\RomLang` |
 | Ветка | `stage3/practice-quality` |
 | База | `fb2326e` (`feat/pre-waves` после APPROVED этапа 2) |
 | Голова | коммит с этим файлом. Код и контент раунда 2 — `81f017f`, раунда 1 — `8f0f588` |

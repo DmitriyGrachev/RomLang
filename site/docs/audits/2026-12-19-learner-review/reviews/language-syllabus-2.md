@@ -15,7 +15,7 @@
 
 ## Проверки и границы
 
-- Из корня `git -c safe.directory=C:/Users/dimag/RomLang rev-parse HEAD '2a77045^{commit}'` дал одинаковые SHA. `Get-FileHash -LiteralPath "$root/work/a0v2-syllabus.md" -Algorithm SHA256` до и после сверки дал один хеш. `$root` — каталог аудита.
+- Из корня `git -c safe.directory="$env:USERPROFILE/RomLang" rev-parse HEAD '2a77045^{commit}'` дал одинаковые SHA. `Get-FileHash -LiteralPath "$root/work/a0v2-syllabus.md" -Algorithm SHA256` до и после сверки дал один хеш. `$root` — каталог аудита.
 - Через `Get-Content` прочитал оба документа, вручную прошёл шесть сценариев. Дополнительная сверка строк в PowerShell через `-match` подтвердила 6 из 6 правок.
 - Вопросов к тексту нет. Для будущей озвучки остаётся проверить две записи цены и чтение B по звуку. В программе есть только указания для записи.
 - Добавлен только этот отчёт, без коммита. Правки общих файлов не нужны. Браузер, сервер, тесты, tsc, линт, валидаторы и сборку не запускал. Изменение ограничено Markdown.

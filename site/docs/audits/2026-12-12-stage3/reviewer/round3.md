@@ -26,7 +26,7 @@
 
 **Перед добавлением новых глав необходимо адаптировать генератор архива.**
 
-Воспроизвёл в памяти добавление главы `G.A2.29`. [build-editions.mjs:78–87](C:/Users/dimag/RomLang/site/scripts/build-editions.mjs:78) обращается к отсутствующей прежней главе и падает с `Cannot read properties of undefined (reading 'writing')`.
+Воспроизвёл в памяти добавление главы `G.A2.29`. [build-editions.mjs:78–87](../../../../scripts/build-editions.mjs#L78) обращается к отсутствующей прежней главе и падает с `Cannot read properties of undefined (reading 'writing')`.
 
 Включить исправление и регрессионный тест в первую партию этапа 4. Приёмку текущего этапа это не блокирует.
 

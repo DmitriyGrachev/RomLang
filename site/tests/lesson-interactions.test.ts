@@ -2038,6 +2038,35 @@ test('exposure survives reload, malformed checkpoints and content-hash changes',
   }
 });
 
+test('same tab repeat counts only help in this run after restoring the summary', () => {
+  storage();
+  const {learning, publish, sent} = driver(single);
+  const scope = learning.accountScope;
+  const exposure = lessonExposureKey(scope, single.id);
+  const steps = buildLessonSteps(single, []);
+  for (const [run, hint] of [false, false, true, false].entries()) {
+    if (run) assert.ok(readLessonExposure(scope, exposure, steps).has(single.exercises[0].id));
+    if (run === 3) assert.ok(learning.snapshot.study.some(event => event.action === 'help'));
+    const flow = openLesson(single, learning);
+    feedback(flow.render()).onAction();
+    if (hint) press(flow.render(), 'Подсказка');
+    edit(flow.render(), 'aici');
+    feedback(flow.render()).onAction();
+    const attempt = sent.at(-1)!;
+    assert.equal(attempt.payload.assisted, run > 0);
+    publish();
+    feedback(flow.render()).onAction();
+    const expected = {firstRight: hint ? 0 : 1, total: 1, pending: 0};
+    assert.deepEqual(find(flow.render(), node => Boolean(node.props.results)).props.results, expected);
+    flow.unmount();
+    const restored = openLesson(single, learning);
+    const summary = restored.render();
+    assert.deepEqual(find(summary, node => Boolean(node.props.results)).props.results, expected);
+    (find(summary, node => typeof node.props.onClose === 'function').props.onClose as () => void)();
+    restored.unmount();
+  }
+});
+
 test('the exposure decoder keeps only distinct current exercise IDs from bounded storage', () => {
   const values = storage();
   const {learning: {accountScope}} = driver(single);

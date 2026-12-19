@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Рабочий каталог | `C:\Users\dimag\RomLang` |
+| Рабочий каталог | `%USERPROFILE%\RomLang` |
 | Ветка | `stage2/progress-integrity` (локально, не отправлена) |
 | База | `9fd259e` (`feat/pre-waves`, этап 1 APPROVED и влит) |
 | Голова | коммит с этим файлом, код — `7a3a6d2` |

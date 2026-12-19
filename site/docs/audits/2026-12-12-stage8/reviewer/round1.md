@@ -1,6 +1,6 @@
 **CHANGES REQUESTED** · Θ8 · `9761027`
 
-**R01. Индивидуальный разбор появляется до подтверждения попытки.** [LessonFlow.tsx:469](C:/Users/dimag/RomLang/site/app/screens/LessonFlow.tsx:469), [lesson-session.ts:361](C:/Users/dimag/RomLang/site/lib/course/lesson-session.ts:361).
+**R01. Индивидуальный разбор появляется до подтверждения попытки.** [LessonFlow.tsx:469](../../../../app/screens/LessonFlow.tsx#L469), [lesson-session.ts:361](../../../../lib/course/lesson-session.ts#L361).
 
 Воспроизведено на `G.A1.01.practice.01` с ответом `Eu este`. При `publish({pending: true})`, статусе `saving` и наличии ID попытки в `pendingEventIds` уже показывается «В твоём ответе · Eu уже стоит перед пропуском…». Существующий тест пропускает это промежуточное состояние. Аналогичная проверка подтверждения отсутствует в практике и короткой сессии.
 

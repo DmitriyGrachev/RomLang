@@ -22,7 +22,7 @@
 
 ## Проверки и границы
 
-- `git -c safe.directory=C:/Users/dimag/RomLang diff --stat 88ffb9d -- "site/docs/superpowers/specs/2026-12-19-SPEC-*.md"` — 5 файлов, 26 добавленных строк. С тем же путём `diff --check 88ffb9d` прошёл, `diff --name-only HEAD` пуст. Прочитаны все пять файлов целиком.
+- `git -c safe.directory="$env:USERPROFILE/RomLang" diff --stat 88ffb9d -- "site/docs/superpowers/specs/2026-12-19-SPEC-*.md"` — 5 файлов, 26 добавленных строк. С тем же путём `diff --check 88ffb9d` прошёл, `diff --name-only HEAD` пуст. Прочитаны все пять файлов целиком.
 - `Import-Csv -Delimiter ';'` по R1 и выборки `node -e` по A0 подтвердили вывод 14 заданий G.A0.07.o1, включая оба контроля. Сверены обработчики ReviewPage, RomanianAudio, ExamLab и указанные в R6 и R9 места курса.
 - Из `site/` через `node --experimental-strip-types --input-type=module -` проверены в памяти функции базы. Пара .02 → .01 с явным training у второго ответа не даёт зачёт при доставке, прежняя пара при replay с политикой 4 и без версии даёт. После одного верного T5 на цель до суток доступно 0 отсрочек, через сутки 2. Старый резерв дал `spelling` за пропуск и `incorrect` за замену. Интервалы карточек без помощи 1/3/7 дней, с помощью 1/1/1.
 

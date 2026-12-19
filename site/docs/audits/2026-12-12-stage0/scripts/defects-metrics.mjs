@@ -1,5 +1,5 @@
 import {writeFileSync} from 'node:fs'
-const imp=f=>import('file:///C:/Users/dimag/RomLang/site/lib/course/'+f+'.ts')
+const imp=f=>import(new URL('../../../../lib/course/'+f+'.ts',import.meta.url).href)
 const {deepChapters:C,studyLevels:levels}=await imp('deep')
 const {normalizeDeep:n}=await imp('deep-grading')
 const {publishedCoverage}=await imp('coverage-material')
