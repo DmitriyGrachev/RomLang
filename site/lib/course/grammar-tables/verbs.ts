@@ -1,8 +1,10 @@
+import { grammar } from './sources.ts';
 import type { GrammarArticle } from './types.ts';
 
 export const verbs: GrammarArticle[] = [
   {
     id: 'verbs-fi',
+    source: grammar('4.2.1.1.6'),
     title: 'Как сказать, кто вы и где вы находитесь',
     chapterId: 'G.A1.01',
     summary: 'В настоящем времени румынский глагол a fi «быть» нужен даже там, где по-русски достаточно сказать «я дома».',
@@ -24,6 +26,7 @@ export const verbs: GrammarArticle[] = [
   },
   {
     id: 'verbs-avea',
+    source: grammar('4.2.1.1.6'),
     title: 'Как сказать «у меня есть» и назвать возраст',
     chapterId: 'G.A1.02',
     summary: 'Выбирайте форму a avea «иметь» по тому, у кого что-то есть или чей возраст вы называете.',
@@ -45,6 +48,7 @@ export const verbs: GrammarArticle[] = [
   },
   {
     id: 'verbs-first',
+    source: grammar('4.2.1.1.1'),
     title: 'Первое спряжение на -a с суффиксом -ez- и без него',
     chapterId: 'G.A1.10',
     summary: 'Настоящее время описывает и действие сейчас, и привычку. Чтобы выбрать модель на -a, учите вместе инфинитив и форму «я» — a lucra и lucrez, a cânta и cânt.',
@@ -66,6 +70,7 @@ export const verbs: GrammarArticle[] = [
   },
   {
     id: 'verbs-second',
+    source: grammar('4.2.1.1.2'),
     title: 'Второе спряжение на -ea. Как сказать «вижу» и «пью»',
     chapterId: 'G.A1.11',
     summary: 'У a vedea и a bea меняется основа. Для «мы» и «вы» сравните vedem, vedeți с короткими bem, beți.',
@@ -87,6 +92,7 @@ export const verbs: GrammarArticle[] = [
   },
   {
     id: 'verbs-third',
+    source: grammar('4.2.1.1.3'),
     title: 'Третье спряжение на -e. Идти, делать и просить',
     chapterId: 'G.A1.11',
     summary: 'В этих трёх моделях к форме «я» добавьте -i для «ты», -e для «он» или «она», -em для «мы» и -eți для «вы».',
@@ -108,6 +114,7 @@ export const verbs: GrammarArticle[] = [
   },
   {
     id: 'verbs-fourth',
+    source: grammar('4.2.1.1.4–4.2.1.1.5'),
     title: 'Четвёртое спряжение на -i и -î с суффиксом и без него',
     chapterId: 'G.A1.10',
     summary: 'Проверьте форму «я». В citesc, locuiesc и hotărăsc есть суффикс, который исчезает у noi и voi. У dorm и cobor такого суффикса нет.',
@@ -144,6 +151,7 @@ export const verbs: GrammarArticle[] = [
   },
   {
     id: 'verbs-lua-veni',
+    source: grammar('4.2.1.1.6'),
     title: 'Трудные формы глаголов «брать» и «приходить»',
     chapterId: 'G.A1.11',
     summary: 'У a lua начало lu- видно только у noi и voi. У a veni в этих же двух строках появляется ven-.',
@@ -165,6 +173,7 @@ export const verbs: GrammarArticle[] = [
   },
   {
     id: 'verbs-da-sta-manca',
+    source: grammar('4.2.1.1.6'),
     title: 'Частые глаголы на -a. Давать, оставаться и есть',
     chapterId: 'G.A1.11',
     summary: 'Учите a da и a sta парами — dau и stau, dai и stai. У a mânca для «мы» и «вы» нужна короткая основа mânc-.',
@@ -186,6 +195,7 @@ export const verbs: GrammarArticle[] = [
   },
   {
     id: 'verbs-modal',
+    source: grammar('4.2.3.3, 7.3.1'),
     title: 'Как выразить возможность, желание и необходимость',
     chapterId: 'G.A1.18',
     summary: 'У a putea «мочь» и a vrea «хотеть» выберите форму по лицу. В безличном обороте trebuie să «нужно» лицо видно по глаголу после să.',
@@ -207,6 +217,7 @@ export const verbs: GrammarArticle[] = [
   },
   {
     id: 'verbs-reflexive',
+    source: grammar('4.4.1'),
     title: 'Возвратные глаголы с mă, te и se',
     chapterId: 'G.A1.12',
     summary: 'Если в словаре стоит a se, выберите по одной строке и местоимение, и глагол. Местоимение остаётся, даже когда вы опускаете eu или tu.',
@@ -228,6 +239,7 @@ export const verbs: GrammarArticle[] = [
   },
   {
     id: 'verbs-reflexive-dative',
+    source: grammar('3.4.5.4, 4.4.1'),
     title: 'Как сказать «покупаю себе»',
     chapterId: 'G.B1.07',
     summary: 'Когда покупатель и получатель совпадают, используйте возвратную форму дательного падежа. В третьем лице для «себе» нужна форма își.',
@@ -249,6 +261,7 @@ export const verbs: GrammarArticle[] = [
   },
   {
     id: 'verbs-participles',
+    source: grammar('4.1.4'),
     title: 'Как найти причастие по инфинитиву',
     chapterId: 'G.A2.08',
     summary: 'Для perfect compus учите причастие вместе с инфинитивом. После вспомогательного глагола оно сохраняет одну форму для всех лиц и обоих чисел.',

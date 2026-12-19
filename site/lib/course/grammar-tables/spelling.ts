@@ -1,8 +1,10 @@
+import { doom, punctuation } from './sources.ts';
 import type { GrammarArticle } from './types.ts';
 
 export const spelling: GrammarArticle[] = [
   {
     id: 'spelling-diacritics',
+    source: doom('semne_grafice', '§ 1.1 · Literele'),
     title: 'Пять букв с диакритикой',
     chapterId: 'G.A0.02',
     summary: 'Сохраняйте знаки и у прописных букв. Для одного и того же звука выбирайте â или î по месту в слове.',
@@ -25,6 +27,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-protective-h',
+    source: doom('reguli_scriere_pronuntare', '§§ 2.2.6, 2.2.9 · ce/che, ci/chi, ge/ghe, gi/ghi'),
     title: 'Когда нужна h после c и g',
     chapterId: 'G.A0.05',
     summary: 'Перед e и i буква h сохраняет у c и g звуки, близкие к русским «к» и «г». Сама h в этих сочетаниях не звучит.',
@@ -45,6 +48,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-final-i',
+    source: doom('reguli_scriere_pronuntare', '§ 2.2.10 · -i, -ii, -iii'),
     title: 'Одна, две или три i в конце существительного',
     chapterId: 'G.A0.06',
     summary: 'Сначала вспомните множественное число. В этих словах определённый артикль добавляет к нему ещё одну i.',
@@ -67,6 +71,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-fi-fii',
+    source: doom('reguli_scriere_pronuntare', '§ 2.2.10 · fi, fii'),
     title: 'Как выбрать fi или fii у глагола «быть»',
     chapterId: 'G.B1.30',
     summary: 'При обращении на «ты» пишите Fii! в утвердительной команде и Nu fi! в запрете. После să проверьте, о каком времени идёт речь.',
@@ -89,9 +94,10 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-homophones',
+    source: doom('semne_grafice', '§ 1.2.4 · Cratima'),
     title: 'Дефис в словах, которые звучат одинаково',
     chapterId: 'G.B1.30',
-    summary: 'Найдите действие в прошедшем времени. В правом столбце дефис соединяет короткое местоимение со вспомогательным глаголом.',
+    summary: 'Найдите действие в прошедшем времени. В правом столбце дефис соединяет краткое местоимение со вспомогательным глаголом.',
     keywords: ['омофоны', 'дефис', 'cratimă', 'sa s-a', 'sau s-au', 'la l-a', 'ia i-a'],
     tables: [
       {
@@ -109,6 +115,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-past-pronouns',
+    source: doom('semne_grafice', '§ 1.2.4 · Cratima'),
     title: 'Дефис и пробел в прошедшем времени',
     chapterId: 'G.B2.06',
     summary: 'В perfect compus найдите вспомогательный глагол. Местоимение o со значением «её» присоедините к концу причастия.',
@@ -129,6 +136,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-commands',
+    source: doom('semne_grafice', '§ 1.2.4 · Cratima'),
     title: 'Как писать местоимения в просьбе и запрете',
     chapterId: 'G.B2.07',
     summary: 'В утвердительной команде присоедините местоимения к глаголу дефисами. В запрете перенесите их перед глаголом и проверьте, как пишется сама пара.',
@@ -149,6 +157,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-once',
+    source: doom('scriere_compuse', '§§ 4.1.2, 4.3 · odată / o dată'),
     title: 'Слитно или раздельно писать o dată и odată',
     chapterId: 'G.A2.29',
     summary: 'Если считаете, сколько раз произошло событие, пишите o dată в два слова. В значении «когда-то» пишите odată слитно.',
@@ -169,6 +178,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-negatives',
+    source: doom('scriere_compuse', '§§ 4.1.2, 4.1.7 · niciodată, niciun, nicio'),
     title: 'Слитные отрицательные слова и отдельное nu',
     chapterId: 'G.A2.16',
     summary: 'В значении «ни один» перед существительным пишите niciun или nicio слитно. В полном предложении сохраняйте отрицание nu при глаголе.',
@@ -190,6 +200,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-capitals',
+    source: doom('scriere_litera_mare_mica', '§§ 3.1–3.2 · прописные и строчные буквы'),
     title: 'Прописная и строчная буква в середине фразы',
     chapterId: 'G.B1.30',
     summary: 'Имена людей и названия городов сохраняют прописную после предлога. Дни недели, месяцы и языки внутри предложения обычно пишутся со строчной.',
@@ -212,6 +223,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-question-mark',
+    source: punctuation('03._Semnul_%C3%AEntreb%C4%83rii', '§§ 193–195'),
     title: 'Точка или вопросительный знак при dacă',
     chapterId: 'G.B1.30',
     summary: 'Проверьте, ждёте ли вы ответа на всю реплику. Внутри сообщения косвенный вопрос сам по себе не требует вопросительного знака.',
@@ -231,6 +243,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-comma-address',
+    source: punctuation('05._Virgula', '§ 228'),
     title: 'Запятые при обращении и вводном обороте',
     chapterId: 'G.B1.30',
     summary: 'Отделите имя собеседника или вводный оборот от основной мысли. Если вставка стоит в середине, отметьте обе её границы.',
@@ -252,6 +265,7 @@ export const spelling: GrammarArticle[] = [
   },
   {
     id: 'spelling-comma-clauses',
+    source: punctuation('05._Virgula', '§§ 233–236'),
     title: 'Запятые при союзах и перед care',
     chapterId: 'G.B1.30',
     summary: 'Проверьте, что связывает союз. Перед care решите, помогает ли уточнение выбрать нужных людей из группы или сообщает что-то обо всей группе.',

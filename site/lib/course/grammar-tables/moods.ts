@@ -1,8 +1,10 @@
+import { grammar } from './sources.ts';
 import type { GrammarArticle } from './types.ts';
 
 export const moods: GrammarArticle[] = [
   {
     id: 'moods-indicativ-prezent',
+    source: grammar('4.2.1.1'),
     title: 'Настоящее время для действия, привычки и плана',
     chapterId: 'G.A1.10',
     summary: 'В изъявительном наклонении (indicativ) мы сообщаем о действии. Одна форма настоящего времени может описывать разные ситуации. Уточните, когда происходит действие.',
@@ -22,6 +24,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-participiu',
+    source: grammar('4.3.2'),
     title: 'Причастие для составных времён',
     chapterId: 'G.A1.21',
     summary: 'Причастие (participiu) удобно запоминать в паре с инфинитивом. В составном прошедшем оно стоит после вспомогательного глагола, как в am citit «я прочитал».',
@@ -45,6 +48,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-perfect-compus',
+    source: grammar('4.2.1.2'),
     title: 'Составное прошедшее для события или целого периода',
     chapterId: 'G.A2.08',
     summary: 'В perfect compus первую часть выбирают по лицу. За ней ставят причастие, например citit в am citit «я прочитал». Так можно сообщить и об одном событии, и о целом дне работы.',
@@ -68,6 +72,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-imperfect',
+    source: grammar('4.2.1.3'),
     title: 'Прошедшее для фона и привычки',
     chapterId: 'G.A2.10',
     summary: 'Выбирайте imperfect, чтобы описать обстановку, действие в процессе или прежнюю привычку. Событие на этом фоне часто передают через perfect compus.',
@@ -91,6 +96,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-conjunctiv-prezent',
+    source: grammar('4.2.3.1'),
     title: 'Настоящее с să после желания, просьбы или требования',
     chapterId: 'G.A2.12',
     summary: 'В conjunctiv prezent выбирайте форму по тому, кто выполняет действие после să. Сравните Vreau să vin «хочу прийти» и Vreau să vii «хочу, чтобы ты пришёл».',
@@ -128,6 +134,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-viitor',
+    source: grammar('4.2.1.6'),
     title: 'Три способа сказать о будущем',
     chapterId: 'G.A2.11',
     summary: 'В разговоре часто говорят o să vin, о своём намерении можно сказать am să vin. Форма voi veni подходит и для письма, и для устной речи. Все три варианта означают «я приду».',
@@ -162,6 +169,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-imperativ',
+    source: grammar('4.2.2'),
     title: 'Повелительное наклонение для просьбы и запрета',
     chapterId: 'G.A2.13',
     summary: 'Для команды на «ты» проверьте форму конкретного глагола. Для запрета на «ты» берите nu и инфинитив без a. Для обращения к группе или на «вы» обычно подходит настоящее время для voi. У глагола a fi особые формы команды и запрета — Fiți! и Nu fiți!',
@@ -182,7 +190,7 @@ export const moods: GrammarArticle[] = [
         note: 'На «вы» добавьте nu перед той же формой, например Nu veniți! Для «ты» у a fi важна разница в написании Fii! и Nu fi!',
       },
       {
-        caption: 'Место короткого местоимения',
+        caption: 'Место краткого местоимения',
         columns: ['Значение', 'После команды', 'Перед глаголом в запрете'],
         rows: [
           ['торопиться', 'Grăbește-te!', 'Nu te grăbi!'],
@@ -194,6 +202,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-conditional-prezent',
+    source: grammar('4.2.4.1'),
     title: 'Условное наклонение для желания, просьбы и гипотезы',
     chapterId: 'G.B1.09',
     summary: 'Чтобы сказать, что вы сделали бы сейчас или позже, поставьте после aș, ai, ar, am или ați инфинитив без a. Этой же формой можно смягчить просьбу.',
@@ -226,6 +235,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-pasiv',
+    source: grammar('4.4.2'),
     title: 'Страдательный залог с a fi',
     chapterId: 'G.B1.11',
     summary: 'Чтобы поставить в центр сообщения то, что проверяют или отправляют, сделайте этот предмет подлежащим. Выберите время и число a fi, а причастие согласуйте с подлежащим в роде и числе.',
@@ -258,6 +268,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-pasiv-se',
+    source: grammar('4.4.1–4.4.2'),
     title: 'Пассив с se и безличные сообщения',
     chapterId: 'G.B1.12',
     summary: 'В пассиве с se число глагола зависит от того, что продают или принимают. В безличном сообщении вроде «здесь работают» глагол стоит в третьем лице единственного числа.',
@@ -279,6 +290,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-supin',
+    source: grammar('4.3.4'),
     title: 'Супин для задачи и назначения предмета',
     chapterId: 'G.B1.13',
     summary: 'В сочетании с de супин выглядит как неизменяемое причастие. Сравните am citit «я прочитал» и am de citit «мне нужно прочитать».',
@@ -301,6 +313,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-gerunziu',
+    source: grammar('4.3.3'),
     title: 'Герундий для сопутствующего действия',
     chapterId: 'G.B1.14',
     summary: 'Gerunziu часто переводится русским деепричастием. В начале фразы такой оборот обычно относится к тому, кто выполняет главное действие. Он может передавать время, причину или способ действия.',
@@ -325,6 +338,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-mai-mult-ca-perfect',
+    source: grammar('4.2.1.5'),
     title: 'Предпрошедшее для действия до другого момента в прошлом',
     chapterId: 'G.B2.01',
     summary: 'Сначала найдите прошлый момент отсчёта. Если к нему действие уже произошло, это можно показать формой mai-mult-ca-perfect. Она пишется одним словом.',
@@ -357,6 +371,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-conditional-perfect',
+    source: grammar('4.2.4.2'),
     title: 'Условное прошедшее и смешанное условие',
     chapterId: 'G.B2.02',
     summary: 'Если вы представляете другой исход прошлого события, добавьте после вспомогательной формы fi и причастие. Если следствие относится к сегодняшнему дню, выберите для него условное настоящее.',
@@ -391,6 +406,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-conjunctiv-perfect',
+    source: grammar('4.2.3.2'),
     title: 'Прошедшая форма с să fi',
     chapterId: 'G.B2.03',
     summary: 'Conjunctiv perfect показывает, что действие предшествует выбранному моменту. В действительном залоге сочетание să fi с причастием одинаково для всех лиц. При необходимости назовите исполнителя между ca и să.',
@@ -412,6 +428,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-perfect-simplu',
+    source: grammar('4.2.1.4'),
     title: 'Простое прошедшее в рассказе и выбор между четырьмя временами',
     chapterId: 'G.B2.04',
     summary: 'В литературном рассказе perfect simplu часто передаёт очередное событие. В нейтральном пересказе обычно выбирают perfect compus. В некоторых регионах, особенно в Олтении, простое прошедшее встречается и в разговоре.',
@@ -446,6 +463,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-viitor-in-trecut',
+    source: grammar('4.2.1.8'),
     title: 'Будущее в прошлом',
     chapterId: 'G.B2.04',
     summary: 'Рассказчик мысленно возвращается в прошлое. Для события, которое на тот момент ещё впереди, можно взять imperfect глагола a avea и добавить să с личной формой.',
@@ -466,6 +484,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-infinitiv',
+    source: grammar('4.3.1'),
     title: 'Инфинитив с a и без a',
     chapterId: 'G.B2.11',
     summary: 'Инфинитив называет действие без указания лица. Словарную форму с a сохраняют в оборотах цели, времени и образа действия. После pot и в будущем с voi начальное a опускают.',
@@ -490,6 +509,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-viitor-anterior',
+    source: grammar('4.2.1.7'),
     title: 'Предбудущее для результата к будущему сроку',
     chapterId: 'G.B2.15',
     summary: 'Viitor anterior показывает, что к будущему моменту действие уже завершится. Выберите вспомогательную форму будущего по лицу и добавьте fi с причастием.',
@@ -513,6 +533,7 @@ export const moods: GrammarArticle[] = [
   },
   {
     id: 'moods-prezumtiv',
+    source: grammar('4.2.5'),
     title: 'Предположительное наклонение для догадки',
     chapterId: 'G.B2.15',
     summary: 'В разговоре о том, что, возможно, происходит сейчас, после o fi часто ставят герундий. Для догадки о том, что уже случилось, выбирают причастие.',

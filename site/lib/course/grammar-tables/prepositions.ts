@@ -1,8 +1,10 @@
+import { grammar, ubb } from './sources.ts';
 import type { GrammarArticle } from './types.ts';
 
 export const prepositions: GrammarArticle[] = [
   {
     id: 'prepositions-place',
+    source: grammar('6.3.2'),
     title: 'Где находится предмет или человек?',
     chapterId: 'G.A1.13',
     summary: 'Выберите ориентир. Предлог la называет место в целом, а în подчёркивает, что вы внутри.',
@@ -25,6 +27,7 @@ export const prepositions: GrammarArticle[] = [
   },
   {
     id: 'prepositions-route',
+    source: grammar('6.3.2, 6.4'),
     title: 'Куда, откуда и на чём?',
     chapterId: 'G.A1.14',
     summary: 'La указывает цель пути, spre задаёт направление. Обратный путь удобно запоминать в парах с дорогой туда.',
@@ -55,6 +58,7 @@ export const prepositions: GrammarArticle[] = [
   },
   {
     id: 'prepositions-calendar',
+    source: grammar('6.3.2'),
     title: 'В какой день и во сколько?',
     chapterId: 'G.A1.16',
     summary: 'Русскому «в» перед часом соответствует la, перед месяцем — în. День недели можно назвать без предлога.',
@@ -77,6 +81,7 @@ export const prepositions: GrammarArticle[] = [
   },
   {
     id: 'prepositions-person',
+    source: grammar('3.1.3.2, 3.4.9.1.1'),
     title: 'Когда перед именем нужно pe?',
     chapterId: 'G.A2.04',
     summary: 'Если действие направлено прямо на названного по имени человека, в этих фразах перед именем ставим pe. Для адресата письма нужен дательный падеж.',
@@ -98,6 +103,7 @@ export const prepositions: GrammarArticle[] = [
   },
   {
     id: 'prepositions-landmarks',
+    source: grammar('6.2.2, 6.3.2'),
     title: 'Между зданиями, перед домом и за ним',
     chapterId: 'G.A2.17',
     summary: 'После între назовите два ориентира через și. После în fața и în spatele поставьте название ориентира в родительном падеже.',
@@ -118,6 +124,7 @@ export const prepositions: GrammarArticle[] = [
   },
   {
     id: 'prepositions-verbs',
+    source: grammar('6.2.1 · a avea nevoie de, с. 171'),
     title: 'Какой предлог выбрать после глагола?',
     chapterId: 'G.A2.18',
     summary: 'Запоминайте глагол вместе с предлогом. Даже русское «о поездке» переводится по-разному в зависимости от того, думаете вы о ней или говорите.',
@@ -150,6 +157,7 @@ export const prepositions: GrammarArticle[] = [
   },
   {
     id: 'prepositions-duration',
+    source: grammar('6.3.2'),
     title: 'С какого времени, как долго и к какому сроку?',
     chapterId: 'G.A2.23',
     summary: 'Для продолжающегося действия поставьте глагол в настоящем времени и добавьте de с длительностью. Для крайнего срока используйте până или până la.',
@@ -182,9 +190,10 @@ export const prepositions: GrammarArticle[] = [
   },
   {
     id: 'prepositions-relative',
+    source: grammar('3.4.7.5'),
     title: 'Как сохранить предлог перед care',
     chapterId: 'G.B1.05',
-    summary: 'Восстановите короткую фразу с глаголом. Предлоги с винительным падежом, например cu, la, de и despre, ставьте перед неизменяемым care. Для прямого дополнения используйте pe care и короткое местоимение.',
+    summary: 'Восстановите короткую фразу с глаголом. Предлоги с винительным падежом, например cu, la, de и despre, ставьте перед неизменяемым care. Для прямого дополнения используйте pe care и краткое местоимение.',
     keywords: ['который', 'относительное местоимение', 'придаточное', 'pe care', 'управление'],
     tables: [
       {
@@ -203,6 +212,7 @@ export const prepositions: GrammarArticle[] = [
   },
   {
     id: 'prepositions-cause',
+    source: grammar('6.3.1, 6.2.3'),
     title: 'Как сказать «из-за» и «благодаря»',
     chapterId: 'G.B1.17',
     summary: 'Для причины неприятного результата часто выбирают din cauza. Чтобы подчеркнуть, что кто-то или что-то помогло, подойдут datorită, grație и mulțumită.',
@@ -224,6 +234,7 @@ export const prepositions: GrammarArticle[] = [
   },
   {
     id: 'prepositions-cases',
+    source: grammar('6.2'),
     title: 'Как глагол и предлог определяют падеж',
     chapterId: 'G.B2.10',
     summary: 'Сначала найдите модель глагола, затем проверьте падеж всей зависимой группы. Формы родительного и дательного часто совпадают, поэтому одного окончания недостаточно.',
@@ -257,6 +268,7 @@ export const prepositions: GrammarArticle[] = [
   },
   {
     id: 'prepositions-compound',
+    source: grammar('6.2.2'),
     title: 'Составные предлоги в сообщениях и документах',
     chapterId: 'G.B2.10',
     summary: 'Запоминайте оборот целиком. В этих сочетаниях после него идёт родительный падеж, даже если в русском переводе нужен другой падеж.',
@@ -279,6 +291,7 @@ export const prepositions: GrammarArticle[] = [
   },
   {
     id: 'prepositions-notices',
+    source: ubb('68', 'În cazul unui accident'),
     title: 'Сроки и условия в объявлениях',
     chapterId: 'G.B2.35',
     summary: 'Различайте период, совпадение событий, причину и возможный случай. Внешне похожие обороты с în могут требовать разных падежей.',

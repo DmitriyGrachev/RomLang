@@ -1,8 +1,10 @@
+import { grammar, ubb } from './sources.ts';
 import type { GrammarArticle } from './types.ts';
 
 export const connectors: GrammarArticle[] = [
   {
     id: 'connectors-join',
+    source: grammar('7.2'),
     title: 'Как соединить две мысли',
     chapterId: 'G.A1.24',
     summary: 'Для добавления подойдёт și, для выбора — sau. Если вторая мысль меняет ожидание, поставьте dar.',
@@ -24,6 +26,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-clause',
+    source: grammar('7.3.1–7.3.2'),
     title: 'Что, чтобы, ли или когда',
     chapterId: 'G.A2.20',
     summary: 'Восстановите смысл зависимой части. Сообщение передайте через că, желаемое действие — через să, вопрос с ответом «да» или «нет» — через dacă.',
@@ -45,6 +48,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-comparison',
+    source: grammar('3.3.4.1'),
     title: 'Сравнение по одному признаку',
     chapterId: 'G.A2.22',
     summary: 'После mai или mai puțin назовите признак и введите второй предмет через decât. Для равенства используйте la fel de … ca.',
@@ -64,6 +68,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-time',
+    source: grammar('7.3.2'),
     title: 'Порядок событий и границы во времени',
     chapterId: 'G.B1.02',
     summary: 'Для цепочки шагов подойдут mai întâi, apoi, la final. Если одно действие задаёт время другого, выберите союз и форму глагола.',
@@ -87,6 +92,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-condition',
+    source: grammar('7.3.2, 4.2.4'),
     title: 'Реальное и воображаемое условие',
     chapterId: 'G.B1.10',
     summary: 'Если план в силе, после dacă часто достаточно настоящего времени даже для будущего. Для воображаемой ситуации можно поставить обе части в condițional prezent.',
@@ -106,6 +112,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-cause',
+    source: grammar('7.3.2, 7.2'),
     title: 'Причина и следствие',
     chapterId: 'G.B1.17',
     summary: 'Задайте вопрос «почему?». После pentru că идёт ответ на него. Если причина уже названа, așa că вводит следствие.',
@@ -128,6 +135,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-purpose',
+    source: grammar('7.3.2'),
     title: 'Цель или достигнутый результат',
     chapterId: 'G.B1.18',
     summary: 'Цель объясняет, зачем действовали. Из фразы с ca să ещё не ясно, удалось ли добиться желаемого.',
@@ -149,6 +157,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-concession',
+    source: grammar('7.3.2'),
     title: 'Уступка и результат вопреки ожиданию',
     chapterId: 'G.B1.19',
     summary: 'Для признанного препятствия выберите deși или cu toate că. С chiar dacă можно допустить даже такое препятствие, которое пока только возможно.',
@@ -171,6 +180,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-past-condition',
+    source: grammar('4.2.4.2, 7.3.2'),
     title: 'Если бы тогда и что было бы сейчас',
     chapterId: 'G.B2.02',
     summary: 'Для несбывшегося условия в прошлом возьмите condițional perfect. Время следствия выбирайте отдельно.',
@@ -190,6 +200,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-basis',
+    source: grammar('7.3.2'),
     title: 'Основание решения и обязательное условие',
     chapterId: 'G.B2.12',
     summary: 'Уже известное обстоятельство может обосновывать решение. Если решение зависит от будущего события, укажите условие.',
@@ -212,6 +223,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-contrast',
+    source: grammar('7.2.2–7.2.3'),
     title: 'Контраст, исправление и добавление',
     chapterId: 'G.B2.13',
     summary: 'Чтобы исправить одну деталь, поставьте nu перед ней и ci перед заменой. Чтобы сохранить обе детали, используйте nu numai … ci și …',
@@ -234,6 +246,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-analogy',
+    source: ubb('84', 'Corelative · cu cât … cu atât'),
     title: 'Как будто и чем… тем…',
     chapterId: 'G.B2.34',
     summary: 'Для воображаемого сравнения выберите время относительно наблюдаемого действия. Для двух связанных изменений используйте парный оборот cu cât … cu atât …',
@@ -254,6 +267,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-balance',
+    source: ubb('1', 'Пример парного оборота pe de o parte … pe de altă parte'),
     title: 'Две стороны аргумента',
     chapterId: 'G.B2.20',
     summary: 'Для двух сторон одного решения откройте первый довод словами pe de o parte, второй — pe de altă parte.',
@@ -273,6 +287,7 @@ export const connectors: GrammarArticle[] = [
   },
   {
     id: 'connectors-argument',
+    source: grammar('7.2'),
     title: 'От тезиса к примеру и выводу',
     chapterId: 'G.B2.25',
     summary: 'Проверьте, что делает следующая фраза. Пример поясняет довод, следствие вытекает из него, а итог отвечает на исходный вопрос.',
