@@ -8,11 +8,15 @@ import {
   clipIdentity, clipUrl, courseSpeech, normalizeSpeech, type Pace,
 } from "../lib/course/audio-manifest.ts";
 import {
-  buildManifest, checkBuild, collect, inspectOpus, inventory, levels, outputManifest, sha, voiceProfile,
+  buildManifest, checkBuild, collect, collectExercises, inspectOpus, inventory, levels, outputManifest, sha, voiceProfile,
 } from "../scripts/build-audio-manifest.mjs";
 import {
   blindTrial, budget, executeBatch, generate, pilotClips, saveTrial,
 } from "../scripts/generate-audio.mjs";
+
+import retired from "../content/deep/retired.json" with { type: "json" };
+import missions from "../content/phrase-missions.json" with { type: "json" };
+import cues from "../content/deep/listening-cues.json" with { type: "json" };
 
 const profile = voiceProfile("google");
 function sandbox(t: TestContext) {
@@ -64,24 +68,59 @@ test("NFC, пробелы, темп и все параметры голоса у
   }
 });
 
+test("в описи целое слово не дублирует окончание, а фрагмент дополняется до слова", () => {
+  const { add, clips } = inventory(profile);
+  collectExercises(add, [
+    { id: "sky", prompt: "Напишите слово целиком: __r", answers: ["cer"] },
+    { id: "boots", prompt: "Восстановите слово целиком: ___te", answers: ["ghete"] },
+    { id: "hello", prompt: "Вставьте фрагмент: bun___", answers: ["ă"] },
+  ], {}, new Set());
+  const answers = [...clips.values()].flatMap(clip => clip.origins
+    .filter((o: { field: string }) => o.field === "answers.0")
+    .map((o: { id: string; fragment?: string }) => [o.id, clip.spokenText, o.fragment]));
+  assert.deepEqual(answers, [["sky", "cer", undefined], ["boots", "ghete", undefined], ["hello", "bună", "ă"]]);
+});
+
 test("опись собрана только из учебных полей, сверены сценарии и сохранены источники", () => {
   const clips = collect(profile, levels);
+  const excluded = new Set(retired);
+  const silentPrompts = new Set<string>();
+  for (const level of levels) {
+    const chapters = JSON.parse(readFileSync(new URL(`../content/deep/${level}.json`, import.meta.url), "utf8"));
+    for (const chapter of chapters) {
+      for (const exercise of chapter.exercises) {
+        if (exercise.kind === "edit" || exercise.kind === "explain") silentPrompts.add(exercise.id);
+      }
+    }
+  }
+  const sources = new Map<string, string>();
   const fields = new Set<string>();
   for (const clip of clips) {
     for (const origin of clip.origins) {
       assert.ok(origin.level && origin.id && origin.file);
+      assert.ok(!excluded.has(origin.id), origin.id);
+      if (origin.field === "prompt") assert.ok(!silentPrompts.has(origin.id), origin.id);
+      if (origin.cueId || origin.file === "phrase-missions" || origin.field === "answers.0") {
+        const key = origin.cueId ?? origin.id + ":" + origin.field;
+        assert.ok(!sources.has(key), key);
+        sources.set(key, clip.spokenText);
+      }
       fields.add(origin.field.split(".")[0]);
       assert.doesNotMatch(origin.file, /recovery|editions|recordings/);
     }
   }
   for (const name of ["examples", "vocabulary", "contrasts", "listening", "answers", "prompt", "lemma",
     "cardForms", "cardSenses", "phrases", "transfer", "theory"]) assert.ok(fields.has(name), name);
-  assert.ok(clips.some(c => c.spokenText === "bună" && c.origins.some((o: { fragment?: string }) => o.fragment === "ă")));
-  for (const [id, word] of [["G.A0.05.practice.14", "cer"], ["G.A0.05.retention.03", "ghete"]]) {
-    const answers = clips.flatMap(clip => clip.origins
-      .filter((o: { id: string; field: string }) => o.id === id && o.field === "answers.0")
-      .map((o: { fragment?: string }) => [clip.spokenText, o.fragment]));
-    assert.deepEqual(answers, [[word, undefined]]);
+  for (const [id, word] of [["G.A0.05.practice.cer", "cer"], ["G.A0.05.retention.ghete", "ghete"],
+    ["G.A0.09.practice.02", "Bună ziua!"], ["G.A0.20.retention.01", "Nu vă aud deloc."]]) {
+    assert.equal(sources.get(id + ":answers.0"), word);
+  }
+  for (const [id, mission] of Object.entries(missions)) {
+    assert.equal(sources.get(id + ":ro"), normalizeSpeech(mission.ro), id);
+  }
+  assert.equal(Object.keys(cues).length, 312);
+  for (const scenario of Object.values(cues)) {
+    for (const cue of scenario.cues) assert.equal(sources.get(cue.id), normalizeSpeech(cue.text), cue.id);
   }
   assert.ok(!clips.some(c => /^(cerr|ghetete)$/.test(c.spokenText)));
   assert.ok(clips.some(c => c.origins.some((o: { cueId?: string }) => o.cueId?.startsWith("G.A0.01.main."))));
