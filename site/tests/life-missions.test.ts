@@ -33,7 +33,7 @@ test('Выбор меняется в полночь Бухареста, пуст
   const after = bucharestDay('2026-12-19T22:00:00Z')!;
   assert.equal(chooseMission([], before), undefined);
   assert.notDeepEqual(chooseMission(ids, before), chooseMission(ids, after));
-  assert.deepEqual(chooseMission([id], after, { chapterId: ids[1], result: 'done' }), { chapterId: id });
+  assert.equal(chooseMission([id], after, { chapterId: ids[1], result: 'done' }), undefined);
 });
 
 function fakeStorage() {
@@ -46,19 +46,71 @@ function fakeStorage() {
 
 test('Первый выбор и ответ переживают перезагрузку только в своём аккаунте и дне', () => {
   const storage = fakeStorage();
-  const day = createMissionStore()('a', date, storage);
+  const day = createMissionStore(missions)('a', date, storage);
   const first = ids.find(candidate => candidate !== chooseMission(ids, date)?.chapterId)!;
   day.select([first]);
-  assert.deepEqual(createMissionStore()('a', date, storage).select(ids), { chapterId: first });
+  assert.deepEqual(createMissionStore(missions)('a', date, storage).select(ids), { chapterId: first });
   const result = { chapterId: first, result: 'done' as const };
   day.save(result);
-  assert.deepEqual(createMissionStore()('a', date, storage).select(ids), result);
-  assert.deepEqual(createMissionStore()('b', date, storage).select(ids), chooseMission(ids, date));
-  assert.deepEqual(createMissionStore()('a', '2026-12-20', storage).select([id]), { chapterId: id });
+  assert.deepEqual(createMissionStore(missions)('a', date, storage).select(ids), result);
+  assert.deepEqual(createMissionStore(missions)('b', date, storage).select(ids), chooseMission(ids, date));
+  assert.deepEqual(createMissionStore(missions)('a', '2026-12-20', storage).select([id]), { chapterId: id });
+});
+
+test('Старый снимок во второй вкладке скрывает первую миссию и сохраняет ответ', () => {
+  const storage = fakeStorage();
+  const first = createMissionStore(missions)('a', date, storage);
+  const second = createMissionStore(missions)('a', date, storage);
+  assert.deepEqual(first.select(ids), { chapterId: id });
+  const answer = first.save({ chapterId: id, result: 'done' });
+  assert.equal(second.select([ids[1]]), undefined);
+  assert.deepEqual(second.select(ids), answer);
+  assert.deepEqual(createMissionStore(missions)('a', date, storage).select(ids), answer);
+});
+
+test('Неизвестный ID не блокирует выбор из каталога', () => {
+  const day = createMissionStore(missions)('a', date, fakeStorage());
+  day.save({ chapterId: 'toString', result: 'done' });
+  assert.deepEqual(day.select(ids), { chapterId: id });
+});
+
+test('Временная потеря доступа сохраняет отметку, после восстановления виден ответ другой вкладки', () => {
+  const storage = fakeStorage();
+  const store = createMissionStore(missions);
+  const day = store('a', date, storage);
+  const answer = day.save({ chapterId: id, result: 'failed' });
+  assert.deepEqual(store('a', date, null).select(ids), answer);
+  assert.deepEqual(day.select(ids), answer);
+  const other = createMissionStore(missions)('a', date, storage);
+  const updated = other.save({ chapterId: id, result: 'done' });
+  assert.deepEqual(day.select(ids), updated);
+  assert.deepEqual(store('a', date, null).select(ids), updated);
+});
+
+test('Пустой выбор при отказе чтения не затирает ответ на диске', () => {
+  const storage = fakeStorage();
+  const answer = createMissionStore(missions)('a', date, storage).save({ chapterId: ids[1], result: 'failed' });
+  for (const unavailable of [null, { ...storage, getItem() { throw Error('blocked'); } }]) {
+    const store = createMissionStore(missions);
+    assert.deepEqual(store('a', date, unavailable).select(ids), { chapterId: id });
+    assert.deepEqual(store('a', date, storage).select(ids), answer);
+  }
+});
+
+test('После отказа записи новый ответ сохраняется при восстановлении доступа', () => {
+  const storage = fakeStorage();
+  const store = createMissionStore(missions);
+  const day = store('a', date, storage);
+  day.save({ chapterId: id, result: 'done' });
+  const blocked = { ...storage, setItem() { throw Error('blocked'); } };
+  const answer = store('a', date, blocked).save({ chapterId: id, result: 'failed' });
+  assert.deepEqual(store('a', date, null).select(ids), answer);
+  assert.deepEqual(day.select(ids), answer);
+  assert.deepEqual(createMissionStore(missions)('a', date, storage).select(ids), answer);
 });
 
 test('Гость не обращается к диску, отказ записи сохраняет новый ответ в памяти', () => {
-  const store = createMissionStore();
+  const store = createMissionStore(missions);
   const storage = fakeStorage();
   const result = { chapterId: id, result: 'failed' as const };
   let calls = 0;

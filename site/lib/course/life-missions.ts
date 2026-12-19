@@ -21,15 +21,15 @@ export function completedMissionIds(
 
 // date — календарный день из «Сегодня» (Europe/Bucharest), без времени.
 export function chooseMission(ids: readonly string[], date: string, saved?: DailyMission) {
-  if (saved && ids.includes(saved.chapterId)) return saved;
+  if (saved) return ids.includes(saved.chapterId) ? saved : undefined;
   const day = Date.parse(date) / 86_400_000;
   if (!ids.length || !Number.isInteger(day)) return;
   return { chapterId: ids[((day % ids.length) + ids.length) % ids.length] };
 }
 
-function readMission(storage: StorageLike, key: string): DailyMission | undefined {
+function parseMission(raw: string | null): DailyMission | undefined {
   try {
-    const value = JSON.parse(storage.getItem(key) ?? 'null');
+    const value = JSON.parse(raw ?? 'null');
     if (typeof value?.chapterId !== 'string') return;
     const { chapterId, result } = value;
     return result === 'done' || result === 'failed' ? { chapterId, result } : { chapterId };
@@ -38,29 +38,55 @@ function readMission(storage: StorageLike, key: string): DailyMission | undefine
   }
 }
 
-export function createMissionStore() {
-  const memory = new Map<string, DailyMission>();
+export function createMissionStore(catalog: Readonly<Record<string, Mission>>) {
+  const memory = new Map<string, { value: DailyMission; pending: boolean }>();
 
   return function forDay(scope: string | null, date: string, storage: StorageLike | null) {
     const key = 'romlang:phrase-mission:' + JSON.stringify([scope, date]);
     const local = scope ? storage : null;
 
     function save(value: DailyMission) {
-      memory.set(key, value);
-      try {
-        local?.setItem(key, JSON.stringify(value));
-        if (local) memory.delete(key);
-      } catch {
-        // При переполнении хранилища ответ в памяти новее записи на диске.
+      if (local) {
+        try {
+          local.setItem(key, JSON.stringify(value));
+          memory.set(key, { value, pending: false });
+          return value;
+        } catch {
+          // При следующем чтении повторим запись ответа.
+        }
       }
+      memory.set(key, { value, pending: true });
       return value;
     }
 
     function select(ids: readonly string[]) {
-      const saved = memory.get(key) ?? (local ? readMission(local, key) : undefined);
-      const choice = chooseMission(ids, date, saved);
-      if (!choice || choice === saved) return choice;
-      return save(choice);
+      const cached = memory.get(key);
+      let disk: DailyMission | undefined;
+      let readable = false;
+      if (local) {
+        try {
+          disk = parseMission(local.getItem(key));
+          readable = true;
+        } catch {
+          // Не записываем новый выбор поверх непрочитанной миссии.
+        }
+      }
+
+      // Только несохранённый ответ на ту же миссию имеет приоритет над диском.
+      const retry = cached?.pending && cached.value.result && cached.value.chapterId === disk?.chapterId;
+      if (disk && Object.hasOwn(catalog, disk.chapterId) && !retry) {
+        memory.set(key, { value: disk, pending: false });
+        return chooseMission(ids, date, disk);
+      }
+
+      const saved = cached?.value;
+      const known = saved && Object.hasOwn(catalog, saved.chapterId) ? saved : undefined;
+      const choice = chooseMission(ids, date, known);
+      if (!choice) return;
+      if (readable) return save(choice);
+      if (known) return known;
+      memory.set(key, { value: choice, pending: true });
+      return choice;
     }
 
     return { select, save };

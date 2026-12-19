@@ -15,7 +15,7 @@ import { SayButton } from '../../ds/SayButton.tsx';
 import './mission.css';
 
 const catalog: Record<string, Mission> = missions;
-const forDay = createMissionStore();
+const forDay = createMissionStore(catalog);
 type Props = { snapshot: Snapshot; accountScope: string | null; date: string };
 
 export function LessonMission({ chapterId }: { chapterId: string }) {
