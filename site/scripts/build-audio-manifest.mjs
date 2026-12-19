@@ -3,10 +3,11 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import {
-  audioMime, audioRoot, clipIdentity, clipUrl, courseSpeech, isReadyClip, lookupKey, studioCues,
+  audioMime, audioRoot, clipIdentity, clipUrl, courseSpeech, isReadyClip, lessonExampleSpeech, lookupKey, studioCues,
 } from "../lib/course/audio-manifest.ts";
 import { gapWord } from "../lib/course/gap-word.ts";
 import { speakablePrompt } from "../lib/course/lesson-chrome.ts";
+import { romanianMap } from "../lib/course/romanian-map.ts";
 import { buildCues } from "./build-listening-cues.mjs";
 
 export const site = resolve(import.meta.dirname, "..");
@@ -78,16 +79,20 @@ export function collectExercises(add, exercises, source, retired) {
   }
 }
 
+function addExample(add, raw, origin) {
+  const text = lessonExampleSpeech(raw);
+  if (text) add(text, text === raw ? origin : { ...origin, raw });
+}
+
 function collectChapters(add, level, catalog, retired) {
   const file = "deep/" + level;
   for (const chapter of read(file)) {
     const source = { level, file, id: chapter.id };
-    for (const field of ["examples", "vocabulary"]) {
-      chapter[field].forEach((item, i) => add(item.ro, { ...source, field: field + "." + i + ".ro" }));
-    }
+    chapter.examples.forEach((item, i) => addExample(add, item.ro, { ...source, field: "examples." + i + ".ro" }));
+    chapter.vocabulary.forEach((item, i) => add(item.ro, { ...source, field: "vocabulary." + i + ".ro" }));
     chapter.contrasts.forEach((pair, i) => {
       for (const side of ["left", "right"]) {
-        add(pair[side].ro, { ...source, field: "contrasts." + i + "." + side + ".ro" });
+        addExample(add, pair[side].ro, { ...source, field: "contrasts." + i + "." + side + ".ro" });
       }
     });
     collectExercises(add, chapter.exercises, source, retired);
@@ -171,6 +176,13 @@ export function collect(profile, selected) {
     const level = id.split(".")[1];
     if (selected.includes(level)) add(mission.ro, { level, file: "phrase-missions", id, field: "ro" });
   }
+  romanianMap.forEach(({ chapterId: id, examples }, i) => {
+    const level = id.split(".")[1];
+    if (!selected.includes(level)) return;
+    examples.forEach(({ ro }, j) => addExample(add, ro, {
+      level, file: "lib/course/romanian-map.ts", id, field: `romanianMap.${i}.examples.${j}.ro`,
+    }));
+  });
   collectCards(add, selected);
   return [...clips.values()];
 }
