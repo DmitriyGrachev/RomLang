@@ -118,7 +118,7 @@ test('typographic quotes in a frame may be typed as plain quotes', () => {
 });
 
 test('each question carries its own answer-format instruction', () => {
-  assert.equal(listeningFormatHint({format: 'short'}), 'Ответьте кратко по-румынски.');
+  assert.equal(listeningFormatHint({format: 'short'}), 'Ответь кратко по-румынски.');
   assert.equal(listeningFormatHint({frames: ['{}.']}), 'Можно ответить кратко или полным предложением.');
   assert.equal(listeningFormatHint({format: 'full'}), 'Можно ответить кратко или полным предложением.');
   assert.equal(listeningFormatHint({}), '');

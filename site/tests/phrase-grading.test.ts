@@ -3,6 +3,7 @@ import test from 'node:test';
 import {catalog} from '../lib/course/data.ts';
 import {DEEP_VERSION, studyAnswerFeedback} from '../lib/course/deep-grading.ts';
 import type {DeepExercise} from '../lib/course/deep-types.ts';
+import {objectiveProgress} from '../lib/course/deep-progress.ts';
 import {attemptReview} from '../lib/course/editions.ts';
 import {GRADING_RULES} from '../lib/course/grading-rules.ts';
 import {emptySnapshot, reduceEvents, validateEvent} from '../lib/course/record-engine.ts';
@@ -84,6 +85,31 @@ test('live, queued and imported attempts use the catalog flag and return the mat
         assert.equal(Object.hasOwn(saved.payload, 'canonical'), false);
         assert.equal(Object.hasOwn(saved.payload, 'rules'), rules !== undefined);
       }
+    }
+  }
+});
+
+test('a queued answer without Romanian marks stays assisted on delivery and replay in both catalogs', () => {
+  const item = phrase('control');
+  const chapter = {...catalog.studyChapters.get('G.A0.09')!, exercises: [item]};
+  for (const source of sources(item)) {
+    const hint = validateEvent({
+      id: 'help-bread', type: 'study', at: '2026-12-12T11:59:59.000Z',
+      payload: {action: 'help', chapterId, targetId: item.id},
+    }, source, emptySnapshot());
+    const before = reduceEvents([hint], source);
+    const queued = validateEvent(attempt(item, {}), source, before);
+    assert.ok(queued.payload.courseVersion);
+    assert.equal(queued.payload.chapterVersion, DEEP_VERSION);
+    const delivered = validateEvent(JSON.parse(JSON.stringify(queued)), source, before, 'receipt');
+    const replay = validateEvent(delivered, source, before, true);
+    for (const event of [queued, delivered, replay]) {
+      assert.equal(event.payload.status, 'correct');
+      assert.equal(event.payload.canonical, canonical);
+      assert.equal(event.payload.assisted, true);
+      const {study} = reduceEvents([hint, event], source);
+      const goal = objectiveProgress(chapter, study).find(o => o.id === item.objectiveId)!;
+      assert.equal(goal.independent, false);
     }
   }
 });

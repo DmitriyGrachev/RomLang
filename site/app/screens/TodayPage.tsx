@@ -84,7 +84,7 @@ export function TodayPageContent({ data, navigate, retryReview, backupReminder, 
                     </p>
                     <p>Добрый день!</p>
                   </div>
-                  <h2>Начните с первого урока</h2>
+                  <h2>Начни с первого урока</h2>
                 </> : <>
                   <p className="rl-today-context">{next.optional && 'Дополнительно · '}{next.context}</p>
                   <ProgressSegments steps={next.steps} label="Прогресс раздела" />
@@ -292,7 +292,7 @@ export default function TodayPage({ learning, navigate, sessionMemory }: {
       <header className="rl-today-heading"><h1 id="rl-today-title">Сегодня</h1></header>
       {loaded && 'error' in loaded ? <Panel className="rl-today-next">
         <p role="alert">{loaded.error instanceof ContentLoadError && loaded.error.kind === 'network'
-          ? 'Не удалось загрузить материалы. Проверьте подключение.'
+          ? 'Не удалось загрузить материалы. Проверь подключение.'
           : 'Не удалось загрузить материалы курса.'}</p>
         <Button onClick={() => setRetry(value => value + 1)}>Повторить загрузку</Button>
       </Panel> : <p role="status">Загружаем план на сегодня…</p>}

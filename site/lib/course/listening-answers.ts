@@ -33,7 +33,7 @@ export function listeningAnswerKey({answers, frames = []}: ListeningKey) {
 
 /** Instruction shown under a listening question. */
 export function listeningFormatHint({frames, format}: Pick<ListeningQuestion, 'frames' | 'format'>) {
-  return format === 'short' ? 'Ответьте кратко по-румынски.' :
+  return format === 'short' ? 'Ответь кратко по-румынски.' :
     frames?.length || format === 'full' ? 'Можно ответить кратко или полным предложением.' : '';
 }
 

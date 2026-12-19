@@ -114,7 +114,7 @@ test('the first lesson has one start action and the loading shell renders with s
   const data = view();
   assert.equal(data.firstLesson, true);
   assert.deepEqual(data.next?.destination, { page: 'learn', id: first.id });
-  assert.match(render(data), /Начните с первого урока/);
+  assert.match(render(data), /Начни с первого урока/);
   const html = render(data);
   assert.match(html, /Послушать «Bună ziua!»/);
   assert.match(html, /Добрый день!/);

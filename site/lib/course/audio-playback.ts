@@ -3,7 +3,7 @@ import {
   type CourseCue, type ReadyClip,
 } from "./audio-manifest.ts";
 
-const missingVoice = "Румынский голос недоступен. Открой курс в Edge или добавь голос Andrei в Windows в параметрах речи и перезапусти браузер.";
+const missingVoice = "Румынский голос недоступен. Попробуй Edge. Если голоса нет и там, добавь румынский голос Andrei в параметрах речи Windows и перезапусти браузер.";
 const retry = "Браузер заблокировал звук. Нажми «Послушать» ещё раз.";
 const interrupted = "Звук прервался. Повтори реплику.";
 const unsuitable = "Для этого фрагмента нет образца произношения.";

@@ -2767,7 +2767,14 @@ const stage11Words = new Set(`
   copilul desenul nesilabic silabică studenți studenții transport vocală școală casă normal rar ajutor corectare
   exemple exemplele fișe fișele greșeală pronunțare reluare scriere scrierea sens încercare
 `.trim().split(/\s+/u));
-const stage11Glossary = romanianGlossary.filter(entry => stage11Words.has(entry.word));
+// Older definitions did not yet distinguish infinitives or the cash desk.
+const earlierMeanings = new Map([
+  ['scrie', {ru: 'пишет; пиши', note: '3-е лицо единственного числа настоящего времени; в инструкции Scrie! — Пиши!'}],
+  ['merge', {ru: 'идёт; едет', note: '3-е лицо единственного числа настоящего времени: el/ea merge.'}],
+  ['casă', {ru: 'дом', note: 'Существительное женского рода: o casă / două case.'}],
+]);
+const stage11Glossary = romanianGlossary.filter(entry => stage11Words.has(entry.word))
+  .map(entry => ({...entry, ...earlierMeanings.get(entry.word)}));
 
 test('the pre-phrase glossary still reproduces the Stage 11 practice snapshot, including retired prompts', () => {
   const phraseIds = new Set(deepChapters.filter(chapter => chapter.profile === 'phrase').map(chapter => chapter.id));

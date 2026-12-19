@@ -181,7 +181,15 @@ function LoadedPath({ index, route, today, learning, navigate, levelId }: PathPa
   return <>
     {reading && <PathReading id={reading} navigate={navigate}
       chapterTitles={new Map(index.deep.map(item => [item.id, item.title]))}
-      onClose={() => setReading(undefined)} />}
+      onClose={() => {
+        setReading(undefined);
+        // Crossing the desktop breakpoint can replace the opener while the dialog is open.
+        requestAnimationFrame(() => {
+          if (document.activeElement !== document.body) return;
+          const row = document.getElementById(pathTargetId(reading, 'explanation'));
+          (row?.querySelector('button') ?? document.getElementById(pathTargetId(reading)))?.focus();
+        });
+      }} />}
     <div className="rl-path-search" role="search">
       <label htmlFor="rl-path-query">Поиск по курсу</label>
       <input className="rl-ds-input" id="rl-path-query" type="search" value={query} maxLength={200}

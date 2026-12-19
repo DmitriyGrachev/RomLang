@@ -86,7 +86,7 @@ export default function GrammarTablesPage({ id, navigate }: { id?: string; navig
   return <section className="rl-ds rl-grammar" aria-labelledby="rl-grammar-title">
     <a className="rl-grammar-back" {...referenceLink(navigate, 'reference')}>← Справочник</a>
     <h1 id="rl-grammar-title">Таблицы грамматики</h1>
-    {id && <p role="alert">Такой статьи нет. Выберите тему из списка.</p>}
+    {id && <p role="alert">Такой статьи нет. Выбери тему из списка.</p>}
     <div role="search" className="rl-grammar-fields">
       <label>Слово, форма или правило
         <input type="search" className="rl-ds-input" maxLength={200} value={query}
@@ -108,7 +108,7 @@ export default function GrammarTablesPage({ id, navigate }: { id?: string; navig
     <div className="rl-grammar-actions">
       <p role="status" aria-atomic="true">{results.length
         ? russianCount(results.length, ['статья', 'статьи', 'статей'])
-        : 'Совпадений нет. Измените запрос или выберите другой раздел.'}</p>
+        : 'Совпадений нет. Измени запрос или выбери другой раздел.'}</p>
       {filtered && <Button onClick={() => setFilter({ query: '', section: '' })}>Сбросить</Button>}
     </div>
     {filtered ? <ul className="rl-grammar-results">
