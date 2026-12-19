@@ -1,3 +1,5 @@
+import {checkAdditionalExercise, checkPhraseGoal, checkTemplate} from './validate-phrase-profile.mjs';
+
 // Только эти четыре цели чтения проверяют распознавание без ввода ответа.
 const recognitionOnlyA0 = new Set(['G.A0.01.o2', 'G.A0.02.o3', 'G.A0.08.o1', 'G.A0.08.o2']);
 const families = items => new Set(items.map(e => e.familyId));
@@ -17,6 +19,7 @@ function checkGoals(chapter, items, withReserves, ensure) {
     ensure(recognition || controls.some(e => e.kind !== 'choice' && !e.tokens), id + ': no generated control response');
     ensure(regular.size > 0, id + ': no fresh scheduled retention context');
     if (chapter.profile === 'phrase') {
+      checkPhraseGoal(id, controls, delayed, ensure);
       ensure(own.filter(e => e.mode === 'retention').length === delayed.length,
         id + ': retention repeats a practice or control family');
     }
@@ -54,6 +57,7 @@ export function checkAuthoredPool(chapter, ensure) {
   const revision = Math.max(1, ...original.filter(e => e.mode === 'practice').map(e => e.practiceRevision ?? 1));
   for (const e of exercises.slice(original.length)) {
     ensure(e.sinceSchedulePolicy === 5, e.id + ': append policy 5 additions after the original series');
+    checkAdditionalExercise(e, ensure);
     if (e.mode === 'practice') ensure(e.practiceRevision === revision + 1, e.id + ': incorrect practiceRevision');
   }
 }
@@ -76,9 +80,13 @@ export function checkActivePools(chapters, retired, ensure) {
         e.id + ': family shared between objectives');
       owners.set(e.familyId, e.objectiveId);
       if (removed.has(e.id)) ensure((e.sinceSchedulePolicy ?? 1) < 5, e.id + ': cannot retire a new exercise');
+      if (chapter.profile === 'phrase') checkTemplate(e, ensure);
+      else if (e.sinceSchedulePolicy === 5) checkAdditionalExercise(e, ensure);
       if (e.recovery) {
-        ensure(e.mode === 'retention' && e.answers.length && e.answers.every(a => a.trim()),
-          e.id + ': invalid recovery');
+        const valid = Array.isArray(e.answers) && e.answers.length &&
+          e.answers.every(a => typeof a === 'string' && a.trim());
+        ensure(e.mode === 'retention' && valid, e.id + ': invalid recovery');
+        if (chapter.profile === 'phrase') ensure(e.template === 'T5', e.id + ': expected T5 recovery');
       }
     }
     checkGoals(chapter, chapter.exercises.filter(e => !removed.has(e.id)), true, ensure);

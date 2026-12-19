@@ -4,11 +4,38 @@ import { parseArgs } from 'node:util';
 import { deepChapters } from '../lib/course/deep.ts';
 import { audit, detectKeys, isDictation } from './audit-practice.mjs';
 import { checkActivePools } from './validate-profile-pools.mjs';
+import { isSoundChapter } from './validate-phrase-profile.mjs';
 import { normalizeDeep } from '../lib/course/deep-grading.ts';
 
-const phraseText = s => normalizeDeep(s ?? '').replace(/[ăâîșț]/gu, c => c.normalize('NFD')[0])
-  .replace(/[^\p{L}\p{N}'-]+/gu, ' ').trim();
+const markedText = s => normalizeDeep(s ?? '').replace(/[^\p{L}\p{N}'-]+/gu, ' ').trim();
+const phraseText = s => markedText(s).replace(/[ăâîșț]/gu, c => c.normalize('NFD')[0]);
 const contains = (text, key) => key && (' ' + text + ' ').includes(' ' + key + ' ');
+
+// В дополнениях к главам о звуках ученик записывает услышанное или
+// выделяет одно слово из записи. В открытом тексте ключ по-прежнему запрещён.
+function soundTask(chapter, e) {
+  return isSoundChapter(chapter.id) && !chapter.profile && e.sinceSchedulePolicy === 5 &&
+    e.template === undefined && !e.acceptMissingMarks;
+}
+
+function soundInput(chapter, e) {
+  if (!soundTask(chapter, e) || !e.audio || e.answers.length !== 1) return false;
+  const word = markedText(e.answers[0]);
+  return e.answers[0] === e.audio || (!word.includes(' ') && contains(markedText(e.audio), word));
+}
+
+function choiceTranscript(e, audio, spelling) {
+  const options = e.choices ?? [];
+  // При выборе написания одного слова (Bună! / Buna! / Bunâ!) пропускаем
+  // только одну позицию ключа. Даже его повтор в другой позиции — утечка.
+  const key = spelling ? options.indexOf(e.answers[0]) : -1;
+  return options.some((option, i) => {
+    if (i === key) return false;
+    const text = phraseText(option);
+    if (spelling && text === audio) return markedText(option) === markedText(e.audio);
+    return contains(text, audio);
+  });
+}
 
 // For new tasks check all accepted variants, including keys without marks.
 // The ordinary audit intentionally treats choice and translation as informational.
@@ -20,12 +47,16 @@ function phraseLeaks(chapter) {
   const checked = new Set();
   for (const e of chapter.exercises) {
     if (chapter.profile !== 'phrase' && e.sinceSchedulePolicy !== 5) continue;
-    const visible = [e.prompt, e.context, e.translation, e.hint, e.tokens?.join(' ')].map(phraseText);
+    const fields = [e.prompt, e.context, e.translation, e.hint, e.tokens?.join(' ')];
     const audio = phraseText(e.audio);
-    if (visible.some(s => contains(s, audio))) issues.push(e.id + ':transcript');
-    const keys = e.answers.map(phraseText);
-    const sources = isDictation(e) ? visible : [...visible, audio];
-    if (keys.some(key => sources.some(s => contains(s, key)))) {
+    const heard = soundInput(chapter, e);
+    const spelling = heard && e.kind === 'choice' && e.audio === e.answers[0] && !audio.includes(' ');
+    if (audio && (fields.some(s => contains(phraseText(s), audio)) || choiceTranscript(e, audio, spelling))) {
+      issues.push(e.id + ':transcript');
+    }
+    const normalize = soundTask(chapter, e) ? markedText : phraseText;
+    const sources = (isDictation(e) || heard ? fields : [...fields, e.audio]).map(normalize);
+    if (e.answers.map(normalize).some(key => sources.some(s => contains(s, key)))) {
       issues.push(e.id + (e.kind === 'choice' ? ':keyChoice' : ':keyOpen'));
     }
     const situation = [e.prompt, e.context, e.audio].map(phraseText).join('|');
@@ -34,7 +65,7 @@ function phraseLeaks(chapter) {
     }
     situations.set(situation, e.mode);
     if (e.mode === 'practice') continue;
-    const long = keys.filter(key => key.split(' ').length >= 3);
+    const long = e.answers.map(phraseText).filter(key => key.split(' ').length >= 3);
     if (long.some(key => practiced.some(s => contains(s, key)))) issues.push(e.id + ':practiceCopy');
     if (long.some(key => checked.has(key))) issues.push(e.id + ':repeatedCheck');
     for (const key of long) checked.add(key);
@@ -49,7 +80,8 @@ export function violations(chapters, allowlist) {
   const issues = chapters.filter(c => c.profile === 'phrase' || c.exercises.some(e => e.sinceSchedulePolicy === 5))
     .flatMap(phraseLeaks);
   // Translation is audit-only for literal matches. Explicit instructions always fail.
-  const exercises = new Map(chapters.flatMap(c => c.exercises.map(e => [e.id, e])));
+  const exercises = new Map(chapters.flatMap(c => c.exercises.map(e =>
+    [e.id, soundInput(c, e) ? {...e, audio: undefined} : e])));
   for (const { id, mode, matches } of audit(chapters, allowlist)) {
     if (matches.instruction) issues.push(id + ':instruction');
     if (matches.keyOpen && !Object.hasOwn(allowlist, id) &&
